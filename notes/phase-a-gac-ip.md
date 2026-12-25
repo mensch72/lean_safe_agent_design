@@ -46,8 +46,9 @@ stated, after an extension of the realised laws to all lotteries on `[0, 1]` (Se
 `QuasiArithRepSeq`, `InvariantGeneratorScale` and `InvariantGeneratorShift` are used by no proof of
 this note. The restricted scaling result that `FirstTheoremIP34E` needs is proved directly
 (Section 6, about 250 lines of Lean). Since 24 December 2026 Q3 is a theorem
-(`additiveOuter_holds`, `SafeAgents/Axiomatics/ClassicalProofs.lean`); `AdditiveOuter` stays as a
-named hypothesis in the statements.
+(`additiveOuter_holds`, `SafeAgents/Axiomatics/ClassicalProofs.lean`), and so is Q2 for shifts
+(`invariantGeneratorShift_holds`, `ClassicalProofsShift.lean`); both stay as named hypotheses in
+the statements. Q1 and `InvariantGeneratorScale` are unproved.
 
 ## 2. The values on the Round domain, and the realisation lemmas
 
@@ -668,7 +669,11 @@ under the standing rule of `HANDOVER.md`, Section 7; item 4 by ruling 100.
   `coverageDomain` a relevant human has a goal that contains the state, of capability 1 (`gac` is
   1 in the goal), so its sum is at least `f 1` [by hand]. A conclusion at every positive sum
   would fail [a sketch]: a human that is not relevant can have a sum in `(0, f 1)`, where (I7-Zr)
-  and (I7-Sr) leave `F` free.
+  and (I7-Sr) leave `F` free. *Doubt* (24 December 2026) [by hand]: `coverageDomain` asks nothing of
+  the record's own policies (`H.cond`, `H.joint`), so capabilities outside `[0, 1]` seem possible
+  and the statement may be false as it stands. Repairs to consider: the record's policies well
+  formed, as `IsSemiMarkov` asks, or the conclusion only where the capabilities lie in `[0, 1]`;
+  neither is stated in Lean.
 - *Codes* (item 6): (I7-Zr) for `AxiomI7ZGenRel` and (I7-Sr) for `AxiomI7SGenRel`, in
   `notes/power-axiomatics.md`, Section 2.
 

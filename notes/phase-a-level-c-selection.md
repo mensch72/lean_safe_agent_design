@@ -265,7 +265,8 @@ SemiMarkov domain (`SMZ2` had Q3 already), Q1 on the Tick domain (`TickZ2` keeps
    the powers merge with `ζ` at the level I (`∑ (c^s)^ζ = ∑ c^(sζ)`, as in Section 2 of
    `notes/power-axiomatics.md`), so (CD-t) may suffice for the levels I and P [a sketch].
 3. *The named hypotheses* (settled by ruling 106: kept as hypotheses; Section 5): the restated statements take Q1 (and Q3), a departure
-   from "nothing else changes" by rule 8a; without them a proof would have to prove Q1.
+   from "nothing else changes" by rule 8a; without them a proof would have to prove Q1
+   (Q3 is a theorem since 24 December 2026, `additiveOuter_holds`).
 4. *Operations as relations* (settled by ruling 107: relations, as in the responsibility library;
    Section 1): a construction of a wait on every timed situation would
    add a chance mover to the signature; the relations with the model operations avoid it.

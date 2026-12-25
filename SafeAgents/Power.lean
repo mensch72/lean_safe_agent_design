@@ -189,9 +189,14 @@ import SafeAgents.Power.Axioms.SMPowMono
 import SafeAgents.Power.Axioms.TickPowMono
 import SafeAgents.Power.Axioms.SMFirstIPPowClaim
 import SafeAgents.Power.Axioms.I6VerdictsClaim
+import SafeAgents.Power.Axioms.CountAct
+import SafeAgents.Power.Axioms.CountSMChain
+import SafeAgents.Power.Axioms.I6aMonoClaim
+import SafeAgents.Power.Axioms.I6nI2aPow
 import SafeAgents.Power.EmbeddingGAC
 import SafeAgents.Power.LPBellman
 import SafeAgents.Power.PolicyModelCompare
 import SafeAgents.Power.RelabelLinear
 import SafeAgents.Power.TrajCountPaths
 import SafeAgents.Power.TrajCountSeq
+import SafeAgents.Power.EmbeddingRank

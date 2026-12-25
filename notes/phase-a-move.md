@@ -329,7 +329,9 @@ moved twice.
    in this form until then.
    *Decided* (ruling 99, 15 December 2026): they stay in this form until then.
    *Since* (24 December 2026): `AdditiveOuter` is proved (`additiveOuter_holds`,
-   `SafeAgents/Axiomatics/ClassicalProofs.lean`); its definition stays in `Classical.lean`.
+   `SafeAgents/Axiomatics/ClassicalProofs.lean`), and `InvariantGeneratorShift`
+   (`invariantGeneratorShift_holds`, `ClassicalProofsShift.lean`); their definitions stay in
+   `Classical.lean`. `InvariantGeneratorScale` is still unproved.
 4. **Examples later** (Section 8).
 5. **Library comments that name trial files, unchanged by rule 37.** Two documentation comments of
    moved declarations point into the trial: the section heading over `HumanModel.capability` in

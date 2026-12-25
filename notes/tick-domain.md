@@ -409,6 +409,12 @@ The second row satisfies Proposition 1's conditions (F(f(0)) = 0, F(f(1)) = 1/2 
   I(1, y, y) → I(1, 1, 1) > I(1, 1, 0) = I(1, 1) as y → 1. Under WC k = 0 is allowed and the same
   argument runs with (y, y) against (1). With the gap of the Round domain, I = k + S/(1 + S),
   S = Σ x^ζ, satisfies (I1a) to (I5a) and (I6n) [by hand, earlier].
+  *Status (24 December 2026).* The argument also reads I(1, 1, 0), I(1, 0, 0) and I(1, 0). With
+  these profiles realised too, or for every capability of the power form with no profile assumed,
+  the conflict is proved in Lean on the Tick and the SemiMarkov domain, without (I1a) and the
+  scaled profiles (`findingI6nI2aTickZero`, `findingI6nI2aTickPow` and the same with `SM`,
+  `SafeAgents/Power/Axioms/I6nI2aZero.lean`, `I6nI2aPow.lean`). `FindingI6nI2aTick` itself is open
+  in Lean and false as stated [by hand].
 - **(M8)** [by hand; the scaling and translation theorems cited]. *Under WC the printed delay
   axioms have content.* With (1) and (2):
   - (I6a) and (I6e): s₁ is a new state in no goal from which s₂ is reached after a random number of

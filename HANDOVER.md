@@ -33,24 +33,23 @@ Keep this file current: update it whenever the state changes, and push.
     `Trial/Aspiration/`, `Trial/Mind/InferenceOpen.lean`, `Trial/Measurable/Stated.lean`,
     `Trial/Levels/Hierarchy.lean`, a goal-coupled `SplitOf`, `FirstTheoremIPZRel`, G5 and G6,
     proofs of the named hypotheses Q2 and Q3, the worked example over ℚ, task 3.9.
-- **Usage limits (the binding constraint).** A five-hour usage window is used up in about ten
-  minutes when all seventeen agents here and the two helper sessions with their eleven agents
-  run, and a large part of that goes into re-reading contexts after a resume (an agent's
-  context is about 250 000 tokens). Windows so far: launch 10:04 UTC, all stopped 10:13; reset
-  14:20, resumed 14:27, all stopped by 14:38; reset 19:20. Rules since the third window:
-  (1) merge first, with nothing else running; (2) resume few agents, by priority, and let
-  each run to a finished round; (3) registers by an agent on a cheaper model. Priority: the
-  criteria of Checkpoint 3 (tasks 3.1, 3.2, 3.3, 3.6, the worked example over ℚ, step (g)),
-  then the open claims of Phase A, then Stages 4 to 9. Resumed at 19:42 UTC: S3BA, S3BB,
-  S3BC, S3BD, S3BE, S3TG here; S3TI, S3TF, S3TK, S3TH in helper A; S3BG, S7A in helper B.
-  Stopped, with their work saved (private `wip/`, files in the main checkout): S3TA, S3TB,
-  S3TC, S3TD, S3TE, S3BF, S3BH, S4B, S4C, S5A, S5B here; S4A, S4D in helper A; S9A, S9B, S6A
-  in helper B. Resume them with `SendMessage` (ids: private
-  `drafts/briefs-2026-12-24/agents.txt`) as rounds finish or in the next window. The
-  scheduled task "Wave 12 watchdog" (`trig_015Bnc1RdwxrDKMjox8xkmjx`, hourly at minute 26)
-  wakes this session after each reset; it disables itself after 08:30 UTC on 25 December.
-  The machine was restarted during the second pause: background scripts die then, and the
+- **Usage limits (the binding constraint) and automatic resumption.** Five-hour usage windows so
+  far: launch 10:04 UTC, all stopped 10:13; reset 14:20, all stopped by 14:38; reset 19:20, all
+  stopped at 19:58; reset 00:20 on 25 December, everything resumed at 00:26. The user's
+  instructions: "make sure to always automatically resume all sessions when the limit resets!",
+  "and keep autoresuming"; and when the limit of one model is used up, continue on the other.
+  How: the scheduled task "Wave 12 watchdog" (`trig_015Bnc1RdwxrDKMjox8xkmjx`, hourly at minute
+  26, no end time) wakes this session, which resumes its agents with `SendMessage` (ids: private
+  `drafts/briefs-2026-12-24/agents.txt`); two more scheduled tasks wake helper A at minute 23 and
+  helper B at minute 24 of 00, 05, 10, 15 and 20 UTC. If the reset times drift, the hourly task
+  still reaches everyone. Rules: (1) merge waiting rounds first; (2) an agent whose context has
+  grown beyond about 200 000 tokens is retired after its round, and a fresh agent continues from
+  its report and files, because every call re-reads the context; (3) registers by one agent on a
+  cheaper model; (4) the machine is restarted during the pauses: background scripts die, and the
   first Lean build afterwards reads from a cold disk.
+  Running since 00:26 UTC: S3BA round 4, S3BB round 3, S3BC, S3BD, S3BE, S3TG, S3TB, S3TD, S3TE,
+  S3BH round 2 here; S3TA, S3TC, S3BF, S4B, S4C, S5A, S5B here with fresh agents that continue
+  from the saved notes; S3TF, S3TK, S4A, S3TH in helper A; S3BG, S7A, S9A, S9B, S6A in helper B.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -123,10 +122,52 @@ Keep this file current: update it whenever the state changes, and push.
     `GameSig.Relabelling`, `EventGameForm.RelabelledAlong`, `StatePolicy.RelabelledAlong`
     (`Trial/Power/Relabel.lean`). Readings inside library theorems: γ_h is χ_h(1)
     (`EmbeddingGAC.lean`); L is read through 2^(−κL) with κ·lamL = 1 (`LPBellman.lean`).
-  - Open housekeeping: the Phase B files sit directly in `SafeAgents/Power/`, which the plan's
-    Section 7.3 and the header of `SafeAgents/Power.lean` do not yet describe; several trial
-    files could now enter `Audit/Sketch.lean` (their rows in `Trial/README.md` give stale
-    reasons for staying out).
+  - Open housekeeping: the header of `SafeAgents/Power.lean` does not yet describe the Phase B
+    files that sit directly in `SafeAgents/Power/` (the plan's Section 7.3 does since batch 3).
+- **Merge batch 3 (gate passed on 24 December at 19:53 UTC, committed on 25 December after the
+  pause): Q2 proved, step (g) on models, level C of the embedding, the worked example over ℚ.**
+  - S3TK round 2: the named hypothesis Q2, `InvariantGeneratorShift`, is proved
+    (`invariantGeneratorShift_holds`, `SafeAgents/Axiomatics/ClassicalProofsShift.lean`). With Q3
+    (batch 1) only Q1 (`QuasiArithRepSeq`) and the trial variant `InvariantGeneratorScale` have no
+    proof here yet. The statements keep Q1 to Q3 as named arguments (rule 8a).
+  - S3TG round 1 (step (g), item G3 on SemiMarkov models): `firstTheoremCountSMT` and
+    `firstTheoremCountSM` proved (`Trial/Power/CountSM.lean`, `CountSMFirst.lean`; lemmas in
+    `SafeAgents/Power/Axioms/CountSMChain.lean`): the splitting axioms force
+    δ(d) = a^(ζd) and c(d) = (1 − a^(ζd))/(1 − a^ζ), or c(d) = d. Open: G4.
+  - S3TH round 2 (item G6 at the level of the kernel): `actSplit_iff` (which weights the axiom on
+    splitting an action allows) and `actKernel_forced` (the kernel at θ = 1) in
+    `Trial/Power/CountAct.lean`. Whether θ = 1 or θ = 0 is meant is a point for review.
+  - S3BA round 2 (task 3.1): the rank from acyclicity (`SafeAgents/Power/EmbeddingRank.lean`) and
+    the agreement with the trial `paperC` (`paperGAC_onRound_eq_paperC`). Levels I, P, L open.
+  - S3TD round 1: four repaired variants proved, `FindingI6nI2aSMZero`, `FindingI6nI2aTickZero`,
+    `FindingI6nI2aSMPow`, `FindingI6nI2aTickPow`. The originals `FindingI6nI2aSM` and
+    `FindingI6nI2aTick` are false by hand; their disproofs in Lean are still missing.
+  - S3TB round 1: `FindingI6aPowerWCCDtEndMono` proved (`SafeAgents/Power/Axioms/I6aMono*.lean`;
+    its trial file is deleted). Whether any object meets its hypotheses is open, so the finding
+    may hold only emptily; the same caution applies to the two other monotone claims on Tick.
+  - S3BG round 1: `Trial/Examples/PowerRound.lean`, a Round model over ℚ with 8 states, 3 rounds
+    and chance moves: 48 exact capability values and exact count-level values of levels I, P, L.
+    Missing for the criterion of Checkpoint 3: `model.WF`, the review of its definitions, the
+    move to `Examples/`.
+  - S7A round 1: seven of the ten statements of `Trial/Measurable/Stated.lean` proved; open are
+    `measurable_linValue`, `pathLaw_toKernelForm`, `WaitLaw.laplaceWeight_toMeasure`.
+  - S3TI and S3TF round 2, not decided: `FirstTheoremIPZRel` (a doubt by hand that it is false as
+    stated); the split variants of `Trial/Power/SMSplitGoalUnit.lean`, `SMSplitGoalSit.lean`.
+  - `Audit/Sketch.lean` now covers every trial module without `sorry` in its imports (84), and
+    `Trial/README.md` agrees with it.
+  - **For the user's review (plan rule 37):** for G3 `SMCountObject`, `CountObject.onSemiMarkov`,
+    `SemiMarkovModel.ofDur`, `DurDomain`, `durDagDomain`, `durDagDomainT`, `durPairs`,
+    `CountRecD`, `AxiomCN1D`, `AxiomG3SplitSM`, `AxiomG3ZeroSM`, `AxiomG3UnitSM`,
+    `AxiomG3CompatSM`, `G3ShapeWith` (which wait a terminal state has; the shape as a premise);
+    for G6 `AxiomG6ActSplit`, `actKernel`; for the embedding `RoundForm.Next`,
+    `RoundForm.Acyclic`, `RoundForm.PaperLaws`; for the split `TimedSit.GoalSplitOfStrict`,
+    `SplitCond` and the predicates built on it (`Trial/Power/SMSplitGoalUnit.lean`); the example's
+    model, policies and exponents (`Trial/Examples/PowerRound.lean`); the reading of
+    `AxiomI6aTick`, which compares any two states with proportional capabilities.
+  - Docstrings to correct in the next batches: `I6VerdictsClaim.lean:12`,
+    `LevelCEndClaims.lean:193` (call a proved claim open); `SMScaledReal`, `TickScaledReal`,
+    `TickPowMono`, `LevelCSelectionForms.lean:317` (name the deleted trial file); the headers of
+    `SMSplitGoalUnit.lean` and `FirstIPVerdictZ.lean`.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

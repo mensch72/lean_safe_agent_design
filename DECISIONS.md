@@ -2887,11 +2887,12 @@ stays; the repairs `FindingI6aPowerSMMono`, `FindingI6dPowerSMMono` add
 on both domains (with (CD-t), (CF-t), (CD-tr), at the end of the event) fall to the same
 counter-model where they read the steps at the end of the event: `FindingI6dPowerSMCDtEnd`,
 `…SMCFtEnd` are false, and `FindingI6aPowerSMCDtEnd`, `…SMCFtEnd`, `FindingI6aPowerWC`, `…WCCDtEnd`,
-`…WCCDtrEnd` false given the same premise (`Trial/Power/I6Verdicts.lean`), each with a `…Mono`
-repair beside it; those read at the start of the event hold emptily; `SMZ2`, `TickZ2` and their
-restatements assume (I5a), which the zero power fails, and stay open. Ruling 100 is not reopened:
-the sum forms stay as defined, and the repairs that ask `f` increasing stand beside the claims (the
-method of rulings 107 to 112). Y7 (necessity at level P) is open; the leak does not refute those
+`…WCCDtrEnd` false given the same premise (now `SafeAgents/Power/Axioms/I6VerdictsClaim.lean`), each
+with a `…Mono` repair beside it; those read at the start of the event hold emptily; `SMZ2`, `TickZ2`
+and their restatements assume (I5a), which the zero power fails, and stay open. Ruling 100 is not
+reopened: the sum forms stay as defined, and the repairs that ask `f` increasing stand beside the
+claims (the method of rulings 107 to 112). Y7 (necessity at level P) is open; the leak does not
+refute those
 claims [by hand].
 Wave 11 (S3SE): step (g), G0 on singleton trees, is proved (J5 to J7): the first theorems of the
 count `FirstTheoremCountTree`, `FirstTheoremCountTreeN2`, the compatibility `CountCompatRound` with
@@ -3198,7 +3199,7 @@ increasing.** The scaled profiles of `levelCEndGAC 1` are realised on both domai
 (`SMScaled.scaledRealisedSM_levelCEndGAC`, `TickScaled.scaledRealised_levelCEndGAC`): the
 profile is built afresh, on the SemiMarkov domain by a wait with a cut clock whose discount weight
 exceeds 1, on the Tick domain by a gadget over coins. So the conditional refutations of (I6a)
-hold outright (`not_findingI6aPowerSM` and five restatements in `Trial/Power/I6Verdicts.lean`).
+hold outright (`not_findingI6aPowerSM` and five restatements, now in `I6VerdictsClaim.lean`).
 Eight of the nine repairs with `f` strictly increasing on `[0, 1]` are proved, through a scaling
 argument (F2 and F3) on gadgets with a sure or random wait (`SMPowMono*.lean`,
 `TickPowMono.lean`). `FindingI6aPowerWCCDtEndMono` stays open: it does not reduce to
@@ -3232,7 +3233,7 @@ library.** The no-`sorry` closure of the proved I6 claims moved without a change
 and `I6VerdictsClaim.lean`. Seventy-nine declarations were checked verbatim against their trial
 sources; only status comments changed afterwards. The original claims and their eight proved
 monotone repairs are therefore library results beside the disproofs, while
-`FindingI6aPowerWCCDtEndMono` stays open in `Trial/Power/I6Verdicts.lean`. Round 8 (b), that open
+`FindingI6aPowerWCCDtEndMono` stays open in the trial (proved in wave 12). Round 8 (b), that open
 claim, and (c), `SMZ2` and `TickZ2`, remain the next S3SH proof tasks.
 
 **Wave 11, S3SG round 7 (a), migration of 21 December 2026: pair-capability bounds with waypoint
@@ -3565,6 +3566,107 @@ tie rule, the uniqueness of the joint backward induction, the candidate theorem 
 counterexample for the actual policy on those definitions. The candidate theorem is expected to hold
 [by hand] in the form in which power is evaluated under policy models that read the capability
 components only.
+
+**Wave 12, S3TG round 1 (24 December 2026): step (g), G3 on models with durations.**
+`Trial/Power/CountSM.lean` states G3 on SemiMarkov models in which the round from a state takes a
+fixed time (`SemiMarkovModel.ofDur`), in the reading on realised data, on 𝒟₃ (`durDagDomain`) and on
+its part with terminal waits 1 (`durDagDomainT`). `CountSMFirst.lean` proves on either domain: the
+compatibility with G1, the shape `c(d) + δ(d) Σ q^ζ' V` with `δ > 0` monotone or antitone, and the
+split of a wait give N2 with some `a, ζ > 0` at unit waits and the functions of D-t
+(`firstTheoremCountSMT`, `firstTheoremCountSM`); for `a = 1` the first function is `d` if it is
+monotone. The tools are in the library (`CountSMChain.lean`). Open in Lean: that the exponent `ζ'`
+of the shape is the `ζ` of N2, D-t and the per-state count as counts on models, and G4. For the
+user: the wait of a terminal state (which of the two domains is meant), the split read on realised
+data and not as a relation between models (ruling 107), and the shape as a premise.
+
+**Wave 12, S3BA round 2 (24 December 2026): task 3.1, point (a) and the agreement with `paperC`.**
+`Trial/Power/Embedding.lean` states the EMPO paper's condition on the data alone, without a rank:
+`RoundForm.Next`, `RoundForm.Acyclic`, `RoundForm.PaperLaws`, for review. On a finite state space
+a form with these laws has a rank with which it obeys the laws of the Round domain
+(`RoundForm.PaperLaws.exists_rank`), and conversely. The capability does not read the rank
+(`RoundModel.embedded_cap_rank`, `SafeAgents/Power/EmbeddingRank.lean`), since equation (1) has one
+solution. No second structure without a rank is added; acyclicity is asked of all transitions under
+the menus, not only of those a policy charges. `paperGAC` restricted to the Round domain is `paperC`
+with `γ_h = χ_h(1)` (`paperGAC_onRound_eq_paperC`). Open: the levels I, P and L.
+
+**Wave 12, S3TD round 1 (24 December 2026): (I6n) against (I2a), repaired forms proved.** Under
+rulings 108 and 112, (M7) of `notes/tick-domain.md` is proved on the Tick and the SemiMarkov domain
+in two forms: with the three profiles with an entry 0 that its argument reads also assumed realised
+(`findingI6nI2aSMZero`, `findingI6nI2aTickZero`), and for every capability of the power form, with
+no profile assumed (`findingI6nI2aSMPow`, `findingI6nI2aTickPow`). (I1a) and the scaled profiles are
+not needed. The original claims `FindingI6nI2aSM` and `FindingI6nI2aTick` stay open in the trial;
+they are false as stated [by hand] only, by a capability cut down to the few profiles that they
+assume. `FindingP5aExpSM` and `FindingP5aExpWC` are open. For the user: the four new claims, which
+stand in the library with their proofs.
+
+**Wave 12, S3TB round 1 (24 December 2026): `FindingI6aPowerWCCDtEndMono` proved; whether it is
+empty is open.** The claim moved unchanged to `SafeAgents/Power/Axioms/I6aMonoClaim.lean`, and
+`Trial/Power/I6Verdicts.lean` is deleted. (I6a) on states does not ask for a wait, so the scaled
+profile is realised afresh in a gadget with a side branch. On the Tick domain the level C read at
+the end of the event, the sum form with `f` strictly increasing and (I6a) force a power
+(`I6aMono.power_of_levelC`); (CD-t), Q1 for lotteries and `ScaledRealised` are not needed. That some
+objects meet the hypotheses is not proved: only the zero power is known in Lean to meet
+`AxiomI6aTick`, and a strictly increasing `f` excludes it, so the finding may be empty; a witness is
+claimed [by hand] only. The same holds for `FindingI6aPowerWCMono` and
+`FindingI6aPowerWCCDtrEndMono`. For the user: `AxiomI6aTick` compares any two states of a situation
+with proportional capabilities, also where neither is a wait before the other.
+
+**Wave 12, S3TK round 2 (24 December 2026): Q2 for shifts proved.** `invariantGeneratorShift_holds`
+(`SafeAgents/Axiomatics/ClassicalProofsShift.lean`) proves the named hypothesis
+`InvariantGeneratorShift`, whose statement is unchanged; the continuity of `f` is not used. So Q2 in
+this form and Q3 are theorems, Q1 is not, and neither is the trial's `InvariantGeneratorScale`.
+The statements keep Q2 and Q3 as named arguments. The corollaries without Q3 are the five of round
+1; none without Q2 is written, though the first theorems of the level L take it. For the user:
+whether a variant of Q2 without the continuity should stand beside it, and whether both forms of
+the theorems are kept (default: yes).
+
+**Wave 12, S3TI, a doubt about `FirstTheoremIPZRel` (24 December 2026).** The statement stays open
+and is no longer expected to hold without a change [by hand]: `coverageDomain` asks nothing of the
+record's own policies, so capabilities outside `[0, 1]` seem possible. Repairs to consider: ask that
+these policies are well formed, as `IsSemiMarkov` does, or draw the conclusion only where the
+capabilities lie in `[0, 1]`. Neither is stated in Lean, and no counter-model is written.
+
+**Wave 12, S3TH round 2 (24 December 2026): step (g), G6, the weight of an action.** On the kernel
+of one contribution, `AxiomG6ActSplit θ ζ W` (`Trial/Power/CountAct.lean`, for review) splits an
+action by volume, a copy being reached with the share of its volume to the power `θ`. A weight that
+is not negative meets it exactly if it is `c v^(1 − θζ)` on `(0, 1]` (`actSplit_iff`). At `θ = 1`
+(the tie rule of ruling 64) the axiom is (W2) in the volume, and with (W2) in the mass and the
+normalisation it forces the kernel `(v p / p₀)^(1 − ζ) q^ζ` (`actKernel_forced`; `weightTheorem_two`
+in the library). For the user: `θ = 1` or `θ = 0`, where a human can aim at a copy. Open: models
+with weighted actions, random waits with them, weights on humans at the level P, several robots.
+
+**Wave 12, S3TF round 2 (24 December 2026): the repairs of the goal-coupled split side by side.**
+`Trial/Power/SMSplitGoalUnit.lean` states the readings once for any split condition and adds
+`TimedSit.GoalSplitOfStrict`, in which no goal holds at a new state; six variants of the two claims
+(ruling 112) are stated, and none of them, nor the two of round 1, is decided. `SMSplitGoalSit.lean`
+builds the split with the record of the humans pulled back (`SMSplitGoal.gsit`) and proves that it
+is a strict goal-coupled split. The four variants of the exposure follow from two open claims:
+`SMSplitGoal.AimSitWorld`, which is technical, and `SMSplitGoal.GoalSplitCoverage`, the weak
+coverage of that split. For the user: no goal at the new states, and start states only at the old
+starts and the midpoints of the waits that are cut.
+
+**Wave 12, S3BG round 1, completed (24 December 2026): the worked example over ℚ.**
+`Trial/Examples/PowerRound.lean` is a model of the Round domain with two humans, one robot, three
+rounds, chance moves and three goals per human. Proved by the kernel: the capability at all 48
+values, read from the library's definition (`cap_val`); `countPower` for `ζ = 1, 2`,
+`countAggregate` and `countLongTerm` for small natural exponents, each at all eight states; and the
+Bellman equation of the positive sum at the first state (`countLongTerm_bellman_s0`). Open: that the
+model has the laws of the Round domain (`model.WF`). For Checkpoint 3 the example is at count level
+only and stays in the trial until its definitions are reviewed.
+
+**Wave 12, S7A round 1, completed (24 December 2026): seven of ten statements of the measurable
+layer proved.** `Trial/Measurable/ProofsLaws.lean` adds, under their names and unchanged,
+`KernelForm.isProbabilityMeasure_moveLaw`, `KernelForm.stepAt_le_one` and
+`KernelForm.pathLaw_isProb`. `Stated.lean` has 3 `sorry` left: `measurable_linValue`,
+`pathLaw_toKernelForm` (E6) and `WaitLaw.laplaceWeight_toMeasure`.
+
+**Wave 12, S4D round 2, in progress (24 December 2026): task 4.4, the swap of two sub-moves.**
+`Trial/Models/Reorder.lean` states, as a relation between two models with their policies and weights
+(ruling 107), that two adjacent sub-moves of one event are exchanged at a state, neither mover
+seeing the other's action (`EventGameForm.IsSwapAt`, for review), and proves that the kernel of the
+waypoint chain at that state is the same (`IsSwapAt.nextWaypointAt_eq`). The whole chain, the linear
+metrics and the correspondence of profiles are not in this file. No invariance is claimed for
+responsibility (ruling 53).
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

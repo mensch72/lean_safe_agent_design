@@ -59,9 +59,13 @@ theorem measurableEmbedding_sigmaMk {ι : Type} {β : ι → Type} [∀ i, Measu
 measurable if it is measurable on every component
 
 * `α`: the first factor
-* `ι`: the indices, countable
-* `β`: the components
+* `ι`: the indices
 * `γ`: the values
+* `β`: the components
+* `[MeasurableSpace α]`: the σ-algebra on the first factor
+* `[∀ i, MeasurableSpace (β i)]`: the σ-algebras on the components
+* `[MeasurableSpace γ]`: the σ-algebra on the values
+* `[Countable ι]`: the indices are countable
 * `f`: the function
 * `hf`: `f` is measurable on `α × β i`, for every `i`
 

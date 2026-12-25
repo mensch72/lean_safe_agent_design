@@ -20,7 +20,7 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | `SMFirstTheoremGAC` (S4), existing claim | expected to hold [a sketch] | 3.2 | Y4 |
 | `SMFirstTheoremIPSep` (new): separable, without (I7-S) | false (wave 11); repair with (C01) proved (wave 11) | 3.3 | Y6 |
 | `SMFirstTheoremIP` (new): log form, (I5a) as printed | false (wave 11); repair with (C01) proved (wave 11), by static race products | 3.3 | Y6 |
-| `FindingI6aPowerSM`, `FindingI6dPowerSM` (existing) | false (wave 11; I6a outright since round 7, the scaled profiles realised); repairs with `f` increasing proved (wave 11), on the restatements eight of nine, `FindingI6aPowerWCCDtEndMono` [open] | 3.3 | Y6 |
+| `FindingI6aPowerSM`, `FindingI6dPowerSM` (existing) | false (wave 11; I6a outright since round 7, the scaled profiles realised); repairs with `f` increasing proved (wave 11), on the restatements eight of nine, the ninth, `FindingI6aPowerWCCDtEndMono`, in wave 12; that the hypotheses of the three repairs on the Tick domain are met is [open] | 3.3 | Y6 |
 | `SMFirstTheoremPOne` (new), one counted human, and its (C01) variant | proved (wave 11), (C01) not used | 3.4 | Y7 |
 | `SMFirstTheoremPSum` (new), weighted variant beside it | `SMFirstTheoremPSum`, `…PWeightedScale` and their (C01) and WF variants proved (wave 11), (C01) not used; the hypotheses of the first two are met (`exists_axiomsPSum`, `exists_axiomsPWScale`), of the (C01) variants too (`SMPSumC01.exists_axiomsPSumC01`, `…PWScaleC01`); `SMFirstTheoremPWeighted` false (wave 11) | 3.4 | Y7 |
 | `SMFirstTheoremPMean` (new; false on the Round domain), `…PMeanNonneg`, (C01) variants | proved (wave 11), (C01) not used; the hypotheses of each are met (`exists_axiomsPMean`, `SMPMeanC01.exists_axiomsPMeanC01`) | 3.4 | Y7 |
@@ -34,10 +34,11 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | G1: N2 on acyclic graphs, compatibility read as (CN1) on 𝒟₁ | proved (wave 11) | 5.1 | J8 |
 | G1 (B4): REC forces every chance event into the sequence, `ζ ≠ 1` | proved for the count of goals as states (wave 11) | 5.1 | J8 |
 | G2: N2-w from the invariance under splitting | proved (wave 11), the shape of (W2) assumed; without it false (count axioms on triples), with compatibility at every mass proved (wave 11) | 5.2 | J9 |
-| G3: the split of a wait gives D-t; D-t is N2 at unit durations | proved on the rule (wave 11) | 5.3 | J10 |
+| G3: the split of a wait gives D-t; D-t is N2 at unit durations | proved on the rule (wave 11) and, with the shape as a premise, on models (wave 12, trial) | 5.3 | J10 |
 | G3: D-t and the SemiMarkov sum form with singleton goals differ | proved on the rule for the note's per-state count (wave 11) | 5.3 | J10 |
 | G5: a random wait on the rule of a state: the event rule and the capability rule, each characterised; both kernels only at `ζ = 1` | proved on the rule (wave 12, trial); models and several robots [open] | 5.5 | – |
-| G4, G6 | [a sketch] / [open] | 5.4, 5.6 | – |
+| G6: the weight of an action by volume, `1 − θζ` its exponent; `θ = 1` gives the kernel `(v p / p₀)^(1 − ζ) q^ζ` | proved on the kernel (wave 12, trial); models [open] | 5.6 | – |
+| G4 | [a sketch] | 5.4 | – |
 
 ## 2. Shared tools
 
@@ -340,10 +341,10 @@ fails on the new domain is reported (rule 37).
 |---|---|---|---|
 | G1 | acyclic graphs, trajectory goals = paths | count of the unfolding | N2 on graphs, proved |
 | G2 | weights on states, `w = Ψ/p₀` | splitting into micro-states | N2-w [by hand] |
-| G3 | durations per event | the split of a wait; N2 at `d = 1` | D-t [by hand] |
+| G3 | durations per event | the split of a wait; N2 at `d = 1` | D-t, proved with the shape as a premise |
 | G4 | information maps | full information gives G3 | form unchanged [a sketch] |
 | G5 | continuous time, several robots | sure waits give G3 | two rules, proved on the rule; models [open] |
-| G6 | weights on humans and actions | unit weights give G5 | (Split) at P; actions [open] |
+| G6 | weights on humans and actions | unit weights give G5 | (Split) at P; actions: proved on the kernel, models [open] |
 
 ### 5.1 G1: acyclic graphs and B4
 
@@ -388,7 +389,7 @@ duration 0 with `q = 1` changes nothing. With the shape `V(s) = c(d) + δ(d) Σ_
 unit weights), (a) gives `δ(d₁ + d₂) = δ(d₁) δ(d₂)` and `c(d₁ + d₂) = c(d₁) + δ(d₁) c(d₂)`, so by
 Lemma D `δ(d) = a^(ζd)` and `c(d) = (1 − a^(ζd))/(1 − a^ζ)` with (b); (c) holds (`c(0) = 0`). This
 is D-t; at `d = 1` it is N2 (proved on the rule of a state with `δ` monotone or antitone, wave 11:
-`firstTheoremCountDuration`, `dtRule_unit`; SemiMarkov models with durations are not built); on the
+`firstTheoremCountDuration`, `dtRule_unit`; on models: see the status paragraph below); on the
 Tick domain only `d ∈ {0, 1}` occur.
 
 **A second reading** [by hand]. The SemiMarkov sum form with singleton goals and `φ ∘ f⁻¹ = x^ζ`
@@ -398,6 +399,23 @@ gives the per-state count `V(s) = 1 + a^(ζd) Σ_c q_c^ζ V(c)`, which meets (b)
 derivation from the sum form is not formalised): a split or an insertion adds a goal (of capability
 `a^(d₁)`, or 1). Both are REC; they stand side by side (ruling 109). D-t is the sum form with each
 goal `{g}` weighted by `c(d_g)`, `d_g` the duration of `g` [by hand].
+
+**Status on models (wave 12, trial).** G3 is stated on SemiMarkov models with durations
+(`Trial/Power/CountSM.lean`; the definitions are for review): the model `SemiMarkovModel.ofDur M d`
+(a model `M` of 𝒟₁ in which the round from `s` takes the fixed time `d(s) ≥ 0`; `d = 1` is
+`SemiMarkovModel.ofRound M`), the domain 𝒟₃ (`durDagDomain`) and its part in which every terminal
+state has the wait 1 (`durDagDomainT`: the game form never runs the wait of a terminal state), and
+(a), (b), (c), the compatibility with G1 and the shape, in the reading on realised data of G0 to
+G2 (`AxiomG3SplitSM`, `AxiomG3UnitSM`, `AxiomG3ZeroSM`, `AxiomG3CompatSM`, `G3ShapeWith`). Proved
+in Lean (`Trial/Power/CountSMFirst.lean`: `firstTheoremCountSMT`, `firstTheoremCountSM`): the
+compatibility with G1, the shape with `δ > 0` monotone or antitone, and (a), on either domain,
+give N2 with some `a, ζ > 0` at unit waits, `δ(d) = a^(ζd)` and, for `a ≠ 1`,
+`c(d) = (1 − a^(ζd))/(1 − a^ζ)`; for `a = 1` and `c` monotone, `c(d) = d`. (a) is read in the
+chain of four states (`chain4Model`, `SafeAgents/Power/Axioms/CountSMChain.lean`) before a
+successor of count 1 and before one of count `1 + a^ζ`. [open in Lean]: that the exponent of the
+shape is the `ζ` of N2 (a fan of two leaves with `q = ½`) [by hand]; D-t and the per-state count
+as counts on models, with (a), (b), (c) for the first and the failure of (a) and (c) for the
+second.
 
 ### 5.4 G4: partial observability
 
@@ -437,6 +455,19 @@ Open: models with random waits, and the definition of `q` with several robots on
 Weights on humans enter at level P through (Split) (3.4), not in the count. Weights on actions
 (D-a): the invariance under splitting an action, with the volumes of ruling 64; the exponent of
 `w` is [open].
+
+**Status (24 December 2026, wave 12): proved on the kernel of one contribution**
+(`Trial/Power/CountAct.lean`, the definitions for review; `SafeAgents/Power/Axioms/CountAct.lean`).
+A goal "the action of volume `v`, then the state of mass `p`", aimed at with the discounted
+probability `q`, contributes `W(v, p) q^ζ`. `AxiomG6ActSplit θ ζ W` splits an action into two copies
+of volumes `v₁`, `v₂` with the same consequences, each reached with the probability
+`q (vᵢ/(v₁ + v₂))^θ`. A weight that is not negative meets it exactly if `W(v) = c v^(1 − θζ)` on
+`(0, 1]`, `c ≥ 0` (`actSplit_iff`). At `θ = 1`, the volumes of ruling 64, it is (W2) in the volume
+(`actSplit_one_iff`), and with (W2) in the mass and the normalisation it forces the kernel
+`(v p / p₀)^(1 − ζ) q^ζ` (`weightTheorem_two`, `actKernel_forced`), which at the unit volume is that
+of G2 (`actKernel_unit`); at `θ = 0`, where a human can aim at a copy, the exponent is 1. Which `θ`
+is meant is for the user. [open]: models with weighted actions, random waits together with weights
+on actions, the weights on humans at P, several robots.
 
 ## 6. Lean steps
 
@@ -592,24 +623,24 @@ emptily (`SMLeak.tickIPSumForm_zeroI`, `SMLeak.axiomI6aTick_zeroI`); a gadget of
 with the one goal `later` realises `{1}` for `levelCEndGAC 1` (`SMLeak.tick_realise_one`;
 library `SafeAgents/Power/Axioms/SMFirstIPTick.lean`). At the start states `levelCEndGAC ω` is
 `selCPaper ω`, so `levelCEndGAC 1` meets (CD-t) and (CF-t) on the timed part and (CD-t) and
-(CD-tr) on the Tick domain, and has `TickGACPowForm` (trial `Trial/Power/I6Verdicts.lean`).
-Verdicts there, proved: `FindingI6dPowerSMCDtEnd` and `FindingI6dPowerSMCFtEnd` are false under
-Q1 for lotteries and Q3 (`not_findingI6dPowerSMCDtEnd`, `not_findingI6dPowerSMCFtEnd`);
-`FindingI6aPowerSMCDtEnd`, `FindingI6aPowerSMCFtEnd`, `FindingI6aPowerWC`,
-`FindingI6aPowerWCCDtEnd` and `FindingI6aPowerWCCDtrEnd` are false if the scaled profiles of
-`levelCEndGAC 1` are realised on the domain (`ScaledRealisedSM`, `ScaledRealised`; expected to
-hold [by hand], unproved: it needs a wait put before the start state of an arbitrary admissible
-situation). The repairs `…Mono` add `StrictMonoOn f (Set.Icc 0 1)`, open. The claims of
-`Trial/Power/LevelCSelection.lean` read at the start of the event hold emptily and are not
-touched. `SMZ2`, `TickZ2` and their restatements assume (I5a), which the zero power fails wherever
-two profiles `{x, y} + r` and `{x − δ, y + δ} + r` with `x < y` are realised [by hand]: not
-refuted by it, open. `SMFirstTheoremIPSepC01` and `SMFirstTheoremIPC01`: open; the proof needs
-(i) a timed gadget with `n` goals realising every profile in `[0, 1]^n` with a positive entry
-(the form `SMGACForm` of the level C turns the hitting times into the capabilities), and (ii) the
-argument from Q1 for sequences on these profiles with a common inner function across the sizes
-(the analogue of `ip7S_separable` without (I7-S)); with (C01) and (C2a) no other profile is
-realised, so the leak does no harm. Y7 (`SMFirstTheoremPOne`, `…PSum`, `…PMean`, `…PMeanNonneg`,
-`…PWeightedScale`): open, on top of these.
+(CD-tr) on the Tick domain, and has `TickGACPowForm` (now
+`SafeAgents/Power/Axioms/I6VerdictsClaim.lean`). Verdicts there, proved: `FindingI6dPowerSMCDtEnd`
+and `FindingI6dPowerSMCFtEnd` are false under Q1 for lotteries and Q3
+(`not_findingI6dPowerSMCDtEnd`, `not_findingI6dPowerSMCFtEnd`); `FindingI6aPowerSMCDtEnd`,
+`FindingI6aPowerSMCFtEnd`, `FindingI6aPowerWC`, `FindingI6aPowerWCCDtEnd` and
+`FindingI6aPowerWCCDtrEnd` are false if the scaled profiles of `levelCEndGAC 1` are realised on the
+domain (`ScaledRealisedSM`, `ScaledRealised`; expected to hold [by hand], unproved: it needs a wait
+put before the start state of an arbitrary admissible situation). The repairs `…Mono` add
+`StrictMonoOn f (Set.Icc 0 1)`, open. The claims of `Trial/Power/LevelCSelection.lean` read at the
+start of the event hold emptily and are not touched. `SMZ2`, `TickZ2` and their restatements assume
+(I5a), which the zero power fails wherever two profiles `{x, y} + r` and `{x − δ, y + δ} + r` with
+`x < y` are realised [by hand]: not refuted by it, open. `SMFirstTheoremIPSepC01` and
+`SMFirstTheoremIPC01`: open; the proof needs (i) a timed gadget with `n` goals realising every
+profile in `[0, 1]^n` with a positive entry (the form `SMGACForm` of the level C turns the hitting
+times into the capabilities), and (ii) the argument from Q1 for sequences on these profiles with a
+common inner function across the sizes (the analogue of `ip7S_separable` without (I7-S)); with (C01)
+and (C2a) no other profile is realised, so the leak does no harm. Y7 (`SMFirstTheoremPOne`, `…PSum`,
+`…PMean`, `…PMeanNonneg`, `…PWeightedScale`): open, on top of these.
 
 **Status (18 December 2026, wave 11; (P4a) on the SemiMarkov domain).** Library
 `SafeAgents/Power/Axioms/SMLevelsWF.lean`: `AxiomP4aSMWF`, the reading (P4a) with the laws of
@@ -1012,24 +1043,24 @@ with entries `≥ 0` and one positive is realised. On the Tick domain a gadget o
 every profile in `[0, 1]ⁿ` with a positive entry. So the conditional refutations hold outright:
 `not_findingI6aPowerSM` (`Trial/Power/SMFirstIPPow.lean`), and `not_findingI6aPowerWC`,
 `not_findingI6aPowerSMCDtEnd`, `not_findingI6aPowerSMCFtEnd`, `not_findingI6aPowerWCCDtEnd`,
-`not_findingI6aPowerWCCDtrEnd` (`Trial/Power/I6Verdicts.lean`). Eight of the nine repairs with `f`
-strictly increasing on `[0, 1]` are proved. `FindingI6aPowerSMMono` and `FindingI6dPowerSMMono`
-follow by `SMPowMono.power_of_i6a` and `SMPowMono.power_of_i6d`
-(`SafeAgents/Power/Axioms/SMPowMono.lean`): on a gadget with a sure wait before an event with two
-ends, the pairs at `mid ()` and their scalings at `root` give the strict order kept under every
-`c ∈ (0, 1)`. Continuity then gives the Jensen equalities, and F2 and F3 the power
-(`SMPowMono.power_of_scale`, `SafeAgents/Power/Axioms/SMPowMonoScale.lean`); for (I6d) a third goal
-with the target `root` is the own goal. The four restatements with (CD-t) or (CF-t) follow through
-`smFirstTheoremGACPowEnd` and `smFirstTheoremGACIdEnd`. `FindingI6aPowerWCMono` follows by
+`not_findingI6aPowerWCCDtrEnd` (now `SafeAgents/Power/Axioms/I6VerdictsClaim.lean`).
+Eight of the nine repairs with `f` strictly increasing on `[0, 1]` are proved.
+`FindingI6aPowerSMMono` and `FindingI6dPowerSMMono` follow by `SMPowMono.power_of_i6a` and
+`SMPowMono.power_of_i6d` (`SafeAgents/Power/Axioms/SMPowMono.lean`): on a gadget with a sure wait
+before an event with two ends, the pairs at `mid ()` and their scalings at `root` give the strict
+order kept under every `c ∈ (0, 1)`. Continuity then gives the Jensen equalities, and F2 and F3 the
+power (`SMPowMono.power_of_scale`, `SafeAgents/Power/Axioms/SMPowMonoScale.lean`); for (I6d) a third
+goal with the target `root` is the own goal. The four restatements with (CD-t) or (CF-t) follow
+through `smFirstTheoremGACPowEnd` and `smFirstTheoremGACIdEnd`. `FindingI6aPowerWCMono` follows by
 `TickPowMono.power_of_i6a` (`SafeAgents/Power/Axioms/TickPowMono.lean`). There the profile is
-`k · {x} + m · {1}` at `node false 0`, and the random wait at `root` scales it by any
-`c ∈ (0, 1)`. (I6a) gives `f (c x) = f c / f 1 · f x` through the rationals, and
-`FindingI6aPowerWCCDtrEndMono` follows from it. Open: `FindingI6aPowerWCCDtEndMono`. Under its
-log-periodic `C` (`not_tickFirstTheoremGACPowEnd`) a random wait need not scale every capability
-alike. (I5a): the zero power fails it for `levelCEndGAC 1` on both domains
-(`SMScaled.not_axiomI5aSM_zeroI`, `TickScaled.not_axiomI5aTick_zeroI`; the profiles `{1/4, 1/2}`
-and `{1/8, 5/8}`), so the counter-model does not touch `SMZ2`, `TickZ2` and their restatements,
-which stay open.
+`k · {x} + m · {1}` at `node false 0`, and the random wait at `root` scales it by any `c ∈ (0, 1)`.
+(I6a) gives `f (c x) = f c / f 1 · f x` through the rationals, and `FindingI6aPowerWCCDtrEndMono`
+follows from it. Open then, and proved in wave 12 (last status of this section):
+`FindingI6aPowerWCCDtEndMono`. Under its log-periodic `C` (`not_tickFirstTheoremGACPowEnd`) a random
+wait need not scale every capability alike. (I5a): the zero power fails it for `levelCEndGAC 1` on
+both domains (`SMScaled.not_axiomI5aSM_zeroI`, `TickScaled.not_axiomI5aTick_zeroI`; the profiles
+`{1/4, 1/2}` and `{1/8, 5/8}`), so the counter-model does not touch `SMZ2`, `TickZ2` and their
+restatements, which stay open.
 
 **Status (18 December 2026, wave 11; the instant path of a play and the instant forms of T, ruling
 112).** Library `SafeAgents/Power/Axioms/SMInstPath.lean`: for an admissible timed situation and a
@@ -1082,8 +1113,8 @@ the steps read at the end of the event, the six settled restated I6 claims, and
 two monotone repairs); `I6VerdictsClaim.lean` (the supporting lemmas, the outright restated
 refutations, and the six proved monotone repairs there). Seventy-nine declarations were checked
 verbatim against the base; only status comments changed afterwards. The trial copies are removed,
-and only `FindingI6aPowerWCCDtEndMono` of these claims remains open in
-`Trial/Power/I6Verdicts.lean`. The full `SafeAgents.Power`, `Trial` and `Audit` build passed with
+and only `FindingI6aPowerWCCDtEndMono` of these claims remained open in the trial (proved in wave
+12, below). The full `SafeAgents.Power`, `Trial` and `Audit` build passed with
 standard axioms only (12198 `SafeAgents`, 3820 `Trial` declarations). The full gate is GATE-OK;
 focused `check.sh`, `check_cites` (121 citations in 45 documents), `check_sources` (216 files) and
 `check_argdocs` (0 of 156 arguments without an entry) passed as well.
@@ -1101,6 +1132,32 @@ has none. The repairs restricted to situations with unit weights, `SMGoalSplitEx
 "under Q3" holds without it; four of them are restated so in
 `SafeAgents/Power/Axioms/UncondQ3.lean` (`logMeanForm_uncond`, `logSumForm_uncond`,
 `weightedForm_uncond`, `separable_of_C01_uncond`). Q1 remains an argument.
+
+**Status (24 December 2026, wave 12, second round).**
+
+- *Q2.* `InvariantGeneratorShift` is a theorem too (`invariantGeneratorShift_holds`,
+  `SafeAgents/Axiomatics/ClassicalProofsShift.lean`; the continuity of `f` is not used), so the
+  claims of the level L that take it hold without it; the statements keep it as a named argument,
+  and no corollaries without it are written.
+- *(I6a) with increasing `f`.* `FindingI6aPowerWCCDtEndMono` is proved
+  (`findingI6aPowerWCCDtEndMono`, `SafeAgents/Power/Axioms/I6aMonoClaim.lean`). (I6a) on states does
+  not ask for a wait, so the scaled profile is realised afresh in a gadget with a side branch. The
+  level C at the end of the event, the sum form with `f` strictly increasing and (I6a) suffice
+  (`I6aMono.power_of_levelC`); Q1, (CD-t) and `ScaledRealised` are not used. That some objects meet
+  the hypotheses is [open], here and for the two other repairs on the Tick domain
+  (`FindingI6aPowerWCMono`, `FindingI6aPowerWCCDtrEndMono`): in Lean only the zero power is known to
+  meet `AxiomI6aTick`, and a strictly increasing `f` excludes it, so the findings may be empty. A
+  witness, `levelCEndGAC 1` with the sum of its capabilities, is claimed [by hand] only.
+- *(M7), (I6n) against (I2a).* Proved on both domains in two repaired forms: with the profiles
+  `{1, 1, 0}`, `{1, 0, 0}`, `{1, 0}` that the argument reads also assumed realised
+  (`findingI6nI2aSMZero`, `findingI6nI2aTickZero`), and for every capability of the power form with
+  no profile assumed (`findingI6nI2aSMPow`, `findingI6nI2aTickPow`). The original claims
+  `FindingI6nI2aSM` and `FindingI6nI2aTick` are open in Lean and false as stated [by hand].
+- *The split coupled with goals.* The repairs with and without unit weights, and with no goal at a
+  new state, stand side by side in `Trial/Power/SMSplitGoalUnit.lean`; all are open. The split with
+  the record of the humans pulled back (`SMSplitGoal.gsit`, `Trial/Power/SMSplitGoalSit.lean`) is a
+  strict goal-coupled split, and the four exposure variants follow from two open claims:
+  `SMSplitGoal.AimSitWorld` (technical) and `SMSplitGoal.GoalSplitCoverage` (weak coverage).
 
 ## 7. Points for the user
 

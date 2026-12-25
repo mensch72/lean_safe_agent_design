@@ -101,7 +101,11 @@ more special still, so uniqueness may fail there even where it holds on S-ADT.
   field the functional equations have further solutions. Algebraic steps (for example the
   selection of f and F by (CF), (CR), (CD) in Section 2) are stated over K. Logarithms appear only
   over ℝ.
-- Q1–Q3 and other established theorems enter as named hypotheses (rule 8a).
+- Q1–Q3 and other established theorems enter as named hypotheses (rule 8a). Since 24 December 2026
+  Q2 for shifts and Q3 are proved (`invariantGeneratorShift_holds`, `additiveOuter_holds`,
+  `SafeAgents/Axiomatics/ClassicalProofs*.lean`); the statements keep them as named arguments, and
+  `SafeAgents/Power/Axioms/UncondQ3.lean` has five corollaries without Q3. Q1 and the trial's
+  `InvariantGeneratorScale` are unproved.
 
 **Decided already:** the order of the chain, GAC, IP, PP, TP, LP (the user); the location (plan
 decision 17, Section 7.3): the domain and the operations in `Models/`, the abstract objects, the
@@ -321,7 +325,8 @@ makes a human relevant at a pair only where it is relevant in both components; w
 Both enter `FirstTheoremIPZRel`, whose conclusion is formula (2) for relevant humans
 (`IPPaperFormGenRel`); open. Its last step, from the forms of the inner and the outer function to
 formula (2), is proved (`ipPaperFormGenRel_of_forms`, `Trial/Power/Axioms/FirstIPVerdictZ.lean`,
-24 December 2026).
+24 December 2026). Whether the statement holds as it stands is in doubt [by hand]
+(`notes/phase-a-gac-ip.md`, the second round of repairs, item `F 0`).
 
 **Later: axioms on IP without goals** (the user, 3 December 2026). At some point, a further set of
 axioms that states properties of IP directly, as a function of the game form, the human's policy
@@ -954,7 +959,8 @@ note of Checkpoint 2: an object is defined also outside the domain, where no axi
 the two lists differ in their arguments, so part (e) needs definitions that fix the path-law profile
 and the aiming map in the Round domain; twelve structures that differ only in their arguments.
 `Trial/Power/Objects.lean` is not in the axiom audit of the trial files, because it imports a file
-with `sorry`; it has no theorem.
+with `sorry`; it has no theorem. (Since 24 December 2026 it is covered: no file it reaches has
+`sorry`.)
 
 ### 6.4 Part (d): the operations on models (3 December 2026)
 

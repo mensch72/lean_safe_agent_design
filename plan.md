@@ -3766,7 +3766,7 @@ module table, extended by the layers of decision 17.
 | `Models/Domains` | Domains (decision 16): classes of event game forms with their goal and policy data, each with the statements that the named operations do not lead out of it; the operations on models that axioms speak about (products, prepending, adding a human, a goal or a final state, splitting and merging) | `Core/Fin`, `Models/Goals`, `Models/Round` (amended by the move of Phase A, 15 December 2026: the operations and the Tick and SemiMarkov types are built on `RoundModel`; `notes/phase-a-move.md`) |
 | `Models/Round` | The Round domain: synchronous rounds of equal length, a state that everyone observes at each step, one robot; the EMPO paper's stochastic game form (terminating) and its interpretation as an event game form | `Core/Fin`, `Models/Goals` (amended 15 December 2026: the order with `Models/Domains` is reversed) |
 | `Axiomatics/` | `Axiomatics/Classical`: established theorems as named hypotheses (rule 8a), each with its source, shared by all strands; the representation results Q1 to Q3 (task 3.8) | Mathlib |
-| `Power` | The power metrics of EMPO (GAC, IP, PP, TP, LP, the trajectory count). `Power/Axioms`: the abstract objects of the levels and of the count; the paper's axioms as predicates on a domain; necessity, independence and impossibility theorems (Phase A of Stage 3). `Power/Metrics`: formulas, as rows of the verdict matrix or as the forms the axioms select, with their sufficiency proofs and consequences (Phase B) | `Power/Axioms`: `Models/`, `Axiomatics/Classical`, and for now `Power/Metrics` (`Power/Axioms/Capability` reads `gac` and `seqCap`, through which weak coverage and the admissible pairs of the Tick and SemiMarkov domains are defined; until those move to `Models/`; no cycle of modules, 15 December 2026); `Power/Metrics`: `Core/Fin`, `Models/`, and `Power/Axioms` from Phase A on |
+| `Power` | The power metrics of EMPO (GAC, IP, PP, TP, LP, the trajectory count). `Power/Axioms`: the abstract objects of the levels and of the count; the paper's axioms as predicates on a domain; necessity, independence and impossibility theorems (Phase A of Stage 3). `Power/Metrics`: formulas, as rows of the verdict matrix or as the forms the axioms select, with their sufficiency proofs and consequences (Phase B). `Power/` itself holds the files of Phase B beside these two folders: the embedding, the trajectory count, the Bellman equation of the level L, relabelling and the policy model | `Power/Axioms`: `Models/`, `Axiomatics/Classical`, and for now `Power/Metrics` (`Power/Axioms/Capability` reads `gac` and `seqCap`, through which weak coverage and the admissible pairs of the Tick and SemiMarkov domains are defined; until those move to `Models/`; no cycle of modules, 15 December 2026); `Power/Metrics`: `Core/Fin`, `Models/`, and `Power/Axioms` from Phase A on |
 | `Steerability` | The same two parts for steerability (Stage 4): `Steerability/Axioms` (for example the characterisation of the fleet aggregate F, question C14), `Steerability/Metrics` | `Models/`, `Axiomatics/Classical` |
 | `CIRL` | Assistance games (CIRL is their technical name), with the same two parts: `CIRL/Axioms`, `CIRL/Metrics` (Stage 5) | `Models/` (with `Models/Agents`), `Axiomatics/Classical` |
 | `ActiveInference` | Expected free energy and the results of Stage 9 on it, with the same two parts; set up when Stage 9 begins | `Models/` (with `Models/Agents` and the views) |
@@ -4317,7 +4317,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   theorems to prove rather than named hypotheses: uniqueness of an additive generator (two variables
   suffice), scaling invariance with factors in (0, b) on [0, a], and the logarithm from multipliers
   whose logarithms generate a dense submonoid. In Phase A they are to replace the present
-  hypotheses.
+  hypotheses. Since 24 December 2026 `InvariantGeneratorShift` and `AdditiveOuter` are theorems
+  (`SafeAgents/Axiomatics/ClassicalProofs*.lean`); the other three are unproved.
   (f) The tests of the core's shape that Section 6.2 assigns to this task: holding times under L4,
   the recursion for ρ = 1 under L5, path-dependent cells under L6, policies under full observation
   and joint goal-conditioned policies under L11, the joint recursion of decision 13 under L12. They
@@ -4490,10 +4491,9 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   to check early that the two layers can share their vocabulary.
   Done (14 December 2026; specification and result in `notes/measurable-layer.md`; ruling 87):
   `Trial/Measurable/Form.lean`, `Embed.lean` and `Clock.lean` without `sorry`, and
-  `Trial/Measurable/Stated.lean` with ten statements left with `sorry` (six since 24 December 2026,
-  the others proved in `Trial/Measurable/Proofs*.lean`); the law of the waiting
-  time is one per whole move. The second half of the test of L4 is passed, with the
-  qualifications of ruling 87.
+  `Trial/Measurable/Stated.lean` with ten statements left with `sorry` (three since 24 December
+  2026, the others proved in `Trial/Measurable/Proofs*.lean`); the law of the waiting time is one
+  per whole move. The second half of the test of L4 is passed, with the qualifications of ruling 87.
 - 2.12 The design counterexamples over ℚ, *with proofs* (they are cheap; (a) to (c) justify
   decision 1, and (d) bears on decision 13): (a) options do not determine counts: two models
   whose macro processes on the retained states have the same attainable joint laws of return
@@ -4842,15 +4842,17 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   (`not_firstTheoremCountWeightedAx`, `CountWeightedAx.lean`), and with the compatibility at every
   mass it is proved, without (CW4) and (CW6) (`firstTheoremCountWeightedAll`,
   `CountWeightedAll.lean`). G3 is proved on the rule of a state (`firstTheoremCountDuration`,
-  `CountDuration.lean`; SemiMarkov models with durations are not built); G4 is next. Result (24
-  December 2026): the random waits of G5 are settled on the rule of a state
-  (`Trial/Power/CountRand*.lean`, definitions for review); models and several robots are open.
+  `CountDuration.lean`). Result (24 December 2026): G3 is proved on SemiMarkov models with
+  durations, the shape taken as a premise (`Trial/Power/CountSM*.lean`); the random waits of G5 are
+  settled on the rule of a state (`Trial/Power/CountRand*.lean`), and G6 for the weights of actions
+  on the kernel of one contribution (`Trial/Power/CountAct.lean`); the definitions are for review.
+  Open: G4, the counts D-t and per state on models, and G5 and G6 on models and with several robots.
   (h) Later, not yet scheduled (the user, 3 December 2026): axioms that state properties of IP
   directly, without reference to goals, to find which of them distinguish the power metrics from
-  metrics based on channel capacity, in particular `KlyubinEmpowerment` (`notes/power-axiomatics.md`).
-  The goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig 2026) proves a chain from a floor
-  of IP through goal revelation to `KlyubinEmpowerment`, and its Propositions 2 and 3 are test
-  cases for such axioms (`notes/revealing-goals.md`).
+  metrics based on channel capacity, in particular `KlyubinEmpowerment`
+  (`notes/power-axiomatics.md`). The goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig 2026)
+  proves a chain from a floor of IP through goal revelation to `KlyubinEmpowerment`, and its
+  Propositions 2 and 3 are test cases for such axioms (`notes/revealing-goals.md`).
 
   *Workflow for characterisations* (provisional, 3 December 2026; modelled on the responsibility
   work, whose prompt log is in private storage; may change). (1) Axioms first: a level's work starts
@@ -4884,7 +4886,11 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   a logarithm, an exponential or affine (functional equations of Cauchy and Pexider type under
   monotonicity); (Q3) composition additivity forces F to be a multiple of log₂. Each
   characterisation is then an algebraic reduction of the level's axioms to the hypotheses of Q1 to
-  Q3. Q1 to Q3 are stated in the trial of task 2.1 (e); the first step of Phase A carries out the
+  Q3. Since 24 December 2026 Q2 for shifts and Q3 are proved in the library
+  (`invariantGeneratorShift_holds`, `additiveOuter_holds`); the statements keep them as named
+  arguments, and five corollaries without Q3 are in `SafeAgents/Power/Axioms/UncondQ3.lean`. Q1 and
+  the trial's `InvariantGeneratorScale` remain unproved.
+  Q1 to Q3 are stated in the trial of task 2.1 (e); the first step of Phase A carries out the
   reduction for the first levels of the chain, GAC and then IP. The characterisations have the form
   "the axioms imply the functional form"; the paper does not claim the converse, which the
   sufficiency part adds. No theorem "the metrics satisfy their axioms" is stated without a check of
@@ -5035,8 +5041,9 @@ user's choice among the candidates. Until then a formula appears here only as a 
   policy profiles of the two models correspond at the level of the waypoint chain (one composed
   kernel per event); the correspondence is stated explicitly, and this part of the task has a time
   box.
-  State (24 December 2026): level C proved (`SafeAgents/Power/EmbeddingGAC.lean`); open: point (a),
-  the agreement with `paperC`, the levels I, P and L.
+  State (24 December 2026): level C and point (a) proved (`SafeAgents/Power/EmbeddingGAC.lean`,
+  `EmbeddingRank.lean`), with the agreement with `paperC` and the paper's acyclic form in
+  `Trial/Power/Embedding.lean`, whose definitions are for review; open: the levels I, P and L.
 - 3.2 GAC as a linear metric. Individual power in its two definitions (Section 5.6): (a) the paper's
   I_h for any goal set, computed pointwise from the GAC values, in the exact layer as the
   count-level quantity Σ_g C^ζ with natural ζ and over ℝ through logarithms; (b) the weighted
@@ -5132,6 +5139,12 @@ task 3.6 with the harmful policy model as the switching basis (ruling 74); one w
 with exact numbers. For the stage: a claims audit, which compares the scope of every claim in the
 stage's documents with the Lean statement cited for it; a checkpoint note. Tasks 3.7, 3.9, 3.10
 and 3.11 are not criteria (for task 3.9: question A2, answered).
+State of the worked example (24 December 2026): `Trial/Examples/PowerRound.lean` has a model of the
+Round domain over ℚ with two humans, one robot and three rounds, and proves by the kernel exact
+numbers for the capability, the individual power, the aggregate and the long-term sum, all at count
+level (natural exponents, no logarithms, ρ = 1). Still missing: a proof that the model has the laws
+of the domain (`model.WF`), the review of the definitions it uses, and the move to `Examples/`. The
+paper's logarithmic quantities are not in it; whether the count level suffices is for the user.
 
 #### Stage 4: responsibility, steerability, ambiguity and groups
 
@@ -5197,6 +5210,9 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   the two moves exchanges the values (an inference, not yet a Lean theorem). For responsibility,
   reordering is a property per measure, group and group-information model, to be stated as an axiom
   in the library's own repository, and the order of sub-moves is data of a responsibility model.
+  State (24 December 2026): begun in the trial (`Trial/Models/Reorder.lean`, for review): the kernel
+  of the waypoint chain at one state is the same after a swap of two adjacent sub-moves; open: the
+  whole chain, the linear metrics and the correspondence of profiles.
   Decided by ruling 53 (questions C6 and C33; register ST-16): by default every decision node of an
   embedded tree is its own event (every move is a waypoint); the modeller may declare a group of
   decisions simultaneous, which makes the group one event. "Within an event" therefore covers a
