@@ -59,6 +59,8 @@ of plan Version 2 (`Views/SG`, `Views/EFG`, `Views/Macro`, `Hierarchy/`, `Agents
 | `phase-b-policy-model.md` | Phase B, task 3.6: power when the behaviour of the AI players is a model that may read the metric |
 | `hierarchy-metric.md` | the weighted metric of the published note on a hierarchy of models, in Lean: definitions, axioms for a hierarchy, verdicts |
 | `weighted-metric.md` | which axioms force the complete weighted metric (paths as goals, weights, waits), with a rival formula for each axiom; a draft, the proof in Lean is in work (plan task 3.12) |
+| `groups.md` | groups of agents (plan task 4.7): a group's strategy is the tuple of its members' policies; when sharing all information adds nothing; messages; the two models of what a group cannot tell apart |
+| `ambiguity.md` | ambiguity (plan task 4.6): the worst case computed state by state; one unknown fact as a hidden choice at the start; examples in which no policy is best at all states, in which the worst case for many goals has three versions, and in which responsibility depends on the place of the ambiguity |
 | `updating-axioms.md` | candidate axioms on rules for updating beliefs and models (for plan task 2.5) |
 | `browser-design.md` | the design of the project browser (`tools/browser/`) |
 | `helper-sessions.md` | how the helper sessions of wave 12 work (24 December 2026) |

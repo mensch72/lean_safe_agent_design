@@ -1416,7 +1416,8 @@ support it such models are admitted as assumed kernels (ruling 34 (3)).
   responsibility values; but for a single likelihood of an event determined by states, under fixed
   policies of the other movers, the minimum and the maximum over resolutions per history equal those
   per state, because the value from a state does not depend on how it was reached (backward
-  induction on the rank; to be proved, Stage 2, task 2.3). For events that depend on the history
+  induction on the rank; proved in the trial, task 4.6: `isLeast_worstValue`,
+  `isLeast_worstValue_hist`). For events that depend on the history
   (prevention goals that refer to actions, responsibility measures on nodes) only bounds hold:
   minima per history are below those per state, maxima above (Stage 4).
 
@@ -5392,6 +5393,15 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   reduction does not preserve every value: not for the responsibility paper's variants 0 and 1,
   which fail the decision part of its axiom (IAT) on moving ambiguity forward, and not for ambiguity
   that can react to the group's choice.
+  State (25 December 2026): done in the trial (`Trial/Ambiguity/`; `notes/ambiguity.md`). For a
+  quantity that is linear in the path law the least value over all resolutions is the recursion with
+  a minimum at each state. The reduction to one hidden choice at the start keeps every metric that is
+  a function of the path law, for sure choices; for linear ones random choices give nothing more. No
+  policy need be best against ambiguity from all states, and for metrics that count many goals the
+  worst case has three versions with different values (examples over ℚ). For responsibility two
+  examples show what changes: the variants 0 and 1 if an ambiguity is moved before a choice, variant
+  3 if one common choice replaces an ambiguity that can react. Beside the library's adversarial basis
+  stands the version over the AI players only (`Trial/Power/AdversaryPlayers.lean`).
 - 4.7 Groups: product information maps; message actions; the group information models of
   `responsibility_theory`, reused. Amendment (approved at Checkpoint 0, 3 December 2026; register
   ST-7): "product information maps" is read as follows: each member's policy reads only its own
@@ -5400,6 +5410,11 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   parameter of the extensive-form view (the group-information model): by default the library's
   `ownerInfo`, the model of the responsibility paper, with its `groupRecall` as the named
   alternative. No product-information model is claimed for responsibility (question C7).
+  State (25 December 2026): done in the trial (`Trial/Groups/`; `notes/groups.md`). Strategies that
+  read what all members know add nothing to the tuples exactly if, at every draw with a real choice,
+  the mover's own information determines that of the group; pooling is a property of the model
+  (`pooledForm`), and a message is an ordinary move. The two group-information models give different
+  responsibility on an example.
 - 4.8 The open question of decision 3: which responsibility measures change when agents other than
   the assessed one may randomise.
   Open (question C8; register DR-12): the library has pure profiles only, but it proves what happens

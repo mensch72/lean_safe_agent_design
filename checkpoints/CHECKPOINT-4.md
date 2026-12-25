@@ -8,7 +8,7 @@ freeze here (Section 5) wait for their tests.*
 
 The criteria are those of `plan.md`, paragraph "*Checkpoint 4*". "Met (trial)" means: proved in Lean,
 without `sorry`, with the standard axioms only, in `Trial/`; the meaning of the definitions is listed
-for objection in `notes/definitions-settled.md`, Sections 3, 11 and 15.
+for objection in `notes/definitions-settled.md`, Sections 3, 11, 15 and 16.
 
 | Criterion | State | Where |
 |---|---|---|
@@ -18,7 +18,8 @@ for objection in `notes/definitions-settled.md`, Sections 3, 11 and 15.
 | 4.5, steerability, in the scope of rulings 51 and 52 | met (trial) | `Trial/Steer/*.lean`; `notes/steerability.md` |
 | A claims audit; this note | **to do**; draft | Section 8 |
 
-Beside the criteria: 4.3, recall, is done in the trial (`Trial/Resp/Recall.lean`); 4.8, what changes
+Beside the criteria: 4.3, recall, is done in the trial (`Trial/Resp/Recall.lean`); so are 4.6,
+ambiguity (`notes/ambiguity.md`), and 4.7, groups (`notes/groups.md`); 4.8, what changes
 when others randomise, is answered by theorems of the responsibility library, recorded in decision 3 of
 the plan.
 
@@ -94,9 +95,14 @@ Lean.
 ## 5. The decisions that freeze with this stage
 
 * *Decision 5, ambiguity:* the ambiguity agent chooses anew at each of its moves; ambiguity about whole
-  trajectories is a hidden first move. Task 4.6 tests the reduction. Until then it does not freeze.
+  trajectories is a hidden first move. Task 4.6 has tested the reduction: with fixed policies it keeps
+  every metric that is a function of the path law. It does not say which of three versions of the worst
+  case a metric with many goals uses, nor what happens to responsibility; `notes/ambiguity.md` lists
+  both.
 * *Decision 9, groups:* each member's plan reads its own information only; information is shared by
-  messages that are actions. Task 4.7 tests it. Until then it does not freeze.
+  messages that are actions. Task 4.7 has tested it: both notions of strategy, with and without
+  shared information, are definable on the core as it is, and the difference is characterised
+  (`pooling_adds_nothing_iff`).
 
 ## 6. The changes of the core
 
@@ -124,7 +130,6 @@ comments and docstrings by `scripts/check_doc_only.py`; none was added or remove
 
 * The claims audit of `notes/steerability.md`, of the parts on Stage 4 in `plan.md` and
   `notes/questions.md`, and of this note.
-* Tasks 4.6 and 4.7.
 * The move of the definitions to the library, once no row of `notes/definitions-settled.md` that they
   use is under objection.
 * Not examined: whether the axioms of F⁰, and those of Propositions 1 and 14, are independent.

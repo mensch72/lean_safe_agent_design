@@ -1,4 +1,9 @@
 import Audit.Axioms
+import Trial.Ambiguity.ForwardEx
+import Trial.Ambiguity.Hidden
+import Trial.Ambiguity.PowerEx
+import Trial.Ambiguity.RobustEx
+import Trial.Ambiguity.WorstCase
 import Trial.Aspiration.Rule
 import Trial.Aspiration.RuleCounter
 import Trial.Aspiration.RuleExists
@@ -29,6 +34,9 @@ import Trial.Examples.PowerPolicyModel
 import Trial.Examples.PowerRound
 import Trial.Examples.PowerRoundPaper
 import Trial.Examples.PowerRoundWF
+import Trial.Groups.GroupInfoEx
+import Trial.Groups.Pooling
+import Trial.Groups.PoolingEx
 import Trial.Levels.Entity
 import Trial.Levels.Hierarchy
 import Trial.Levels.HierarchyOptions
@@ -102,6 +110,7 @@ import Trial.Parallel.StuckEvent
 import Trial.Parallel.SubMoveWait
 import Trial.Parallel.TickProduct
 import Trial.Parallel.UnitDiscount
+import Trial.Power.AdversaryPlayers
 import Trial.Power.Axioms.Counters
 import Trial.Power.Axioms.Duration
 import Trial.Power.Axioms.Findings

@@ -155,13 +155,26 @@ The readings are in `notes/hierarchy-metric.md`, Sections 1 and 6. In short:
 | `eventCapOpt` | The best chance of a prevention goal when the overseer may use the robot's earlier moves in the same event. | `ObservesEvents` says when the overseer's information is enough for this. |
 | `IsEventGreedy` | The greedy overseer has one plan for each cell and keeps it until the tested event ends. | The recursion of the note read word for word counts moves twice (`not_literalBound`). |
 
-## 16. Open, with the default used
+## 16. Groups and ambiguity
+
+| Definition | Meaning | Beside it, or left out |
+|---|---|---|
+| `Groups.ReadsOwn` | A group's strategy is a tuple of policies; each member reads its own information state only (decision 9). | Pooled strategies, which read what all members know, stay the form of what a modeller believes of others (ruling 4). |
+| `Groups.OwnSettles`, `Groups.OwnSettlesChoices` | A member's information determines that of the whole group, at the draws from a set of states; in the second version only where the member has at least two actions. | |
+| `Groups.pooledForm` | The model in which every member observes what any member observes. | A message is a move of the model; it has no construct of its own. |
+| What a group cannot tell apart | `ownerInfo` by default, `groupRecall` beside it. | Neither follows from the members' information maps (`notes/groups.md`, Section 4). |
+| `Ambiguity.worstValue` | The worst case with a minimum at each move of the ambiguity agent. | For quantities linear in the path law only. |
+| `Ambiguity.hiddenForm` | Ambiguity about a whole model: one choice at the start, stored in the state, seen by nobody. | The list of models is finite. |
+| `GACObject.IsAdversarialOfPlayers` | The worst behaviour of the AI players, with the ambiguity resolved as the given profile says. | `GACObject.IsAdversarialOf` resolves the ambiguity in the worst way as well. |
+
+## 17. Open, with the default used
 
 An open point does not hold up work: the default is used, or the variants stand side by side.
 
 | Point | Default |
 |---|---|
-| Does the worst case include the ambiguity of the world, or the AI players only (ruling 69 (b) names the AI players)? | The Lean definition includes it, and the notes say so. |
+| Does the worst case include the ambiguity of the world, or the AI players only (ruling 69 (b) names the AI players)? | Both versions, side by side (Section 16). |
+| The worst case for a count of many goals: each goal alone, or one resolution for all of them, random or sure (`notes/ambiguity.md`, Section 4)? | For an adversarial robot the library takes each goal alone at level C and one policy for the whole at level L; for the ambiguity agent no version is fixed. |
 | Does a capability continue from states of the world or from beliefs, for a person who observes only part of the world? | Both recursions. |
 | Is a harmful change judged on the path of long-term power as well? | No, at the points of decision only. |
 | The unit of the robot's parameter `β`. | The unit of the values that the rule reads. |
