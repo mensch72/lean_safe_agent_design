@@ -128,6 +128,7 @@ meets the split with the share exponent `θ` is `v^(1 − θζ)`; at `θ = 1` (t
 * `h`: the split
 * `hW1`: `W 1 = 1`
 * `v`: the volume, with `hv`, `hv1`: `0 < v ≤ 1`
+* `hv`, `hv1`: the volume `v` is in `(0, 1]`
 
 The result is `W v = v ^ (1 − θ * ζ)`. -/
 theorem actSplit_form {θ ζ : ℝ} {W : ℝ → ℝ} (hnn : ∀ v, 0 < v → v ≤ 1 → 0 ≤ W v)
@@ -152,6 +153,7 @@ mass at the unit volume, has the kernel `W v p · q^ζ = (v p / p₀)^(1 − ζ)
 * `hS`: (W2) in the mass at the unit volume
 * `v`, `p`, `q`: the volume, the mass and the probability; `hv`, `hv1`, `hp`, `hp1`: `v`, `p`
   in `(0, 1]`
+* `hv`, `hv1`, `hp`, `hp1`: the volume `v` and the mass `p` are in `(0, 1]`
 
 The result is `W v p * q ^ ζ = actKernel ζ p₀ v p q`. -/
 theorem actKernel_forced {ζ p₀ : ℝ} {W : ℝ → ℝ → ℝ} (h0 : 0 < p₀) (h1 : p₀ ≤ 1)

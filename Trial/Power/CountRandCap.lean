@@ -46,6 +46,7 @@ theorem eventRule_capZ (a ζ : ℝ) : AxiomG5CapZ (eventRule a ζ) a ζ := by
 * `hζ`: `0 < ζ`
 * `hS`: the compatibility axiom
 * `hK`: the variant of (Cap)
+* `D`: the wait, a law of durations
 
 The result is that `R D m = eventRule a ζ D m` on random waits. -/
 theorem eventRule_of_capZ {R : Multiset (ℝ × ℝ) → Multiset (ℝ × ℝ) → ℝ} {a ζ : ℝ}
