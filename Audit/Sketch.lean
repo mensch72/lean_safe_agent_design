@@ -4,6 +4,12 @@ import Trial.Ambiguity.Hidden
 import Trial.Ambiguity.PowerEx
 import Trial.Ambiguity.RobustEx
 import Trial.Ambiguity.WorstCase
+import Trial.Analyst.Interp
+import Trial.Analyst.Misspec
+import Trial.Analyst.MisspecCount
+import Trial.Analyst.MisspecEx
+import Trial.Analyst.MisspecLaws
+import Trial.Analyst.TwoAI
 import Trial.Aspiration.Rule
 import Trial.Aspiration.RuleCounter
 import Trial.Aspiration.RuleExists

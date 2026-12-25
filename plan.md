@@ -5655,11 +5655,19 @@ hidden information resolves such ties. Uniformisation adds waypoints and so chan
 - 8.2 Interpretation maps; exactness when they commute with the dynamics; a misspecification bound
   for at least one metric. The representation of interpretation maps freezes at this stage; that of
   codes froze at Stage 5 (default, to be confirmed; register HX-4).
+  State (25 December 2026, trial, for review): exactness is proved for path laws, linear metrics,
+  capabilities and the power count; the error of a misspecified model is given exactly for linear
+  metrics and bounded for capabilities and the power count, with examples in which the bounds are
+  attained (`Trial/Analyst/`; `notes/analyst.md`). Open: real exponents, maps on a part of the
+  states, other waiting times.
 - 8.3 Several AI players with a shared no-disempowerment objective and different principals;
   information sharing; examples. As in task 5.5, the statements of Section 5.10 on teams and on
   strategic communication stay motivation, and the task proves exact examples only
   (default; question C20).
+  State (25 December 2026, trial, for review): one example with two AI players, one message and
+  different principals (`Trial/Analyst/TwoAI.lean`).
 - 8.4 Decision 13 revisited in this setting.
+  State (25 December 2026): `notes/analyst.md`, Section 4.
 
 *Checkpoint 8.* At least one misspecification bound; one example with several AI players; a claims
 audit; a checkpoint note.

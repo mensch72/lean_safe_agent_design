@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 13:02 UTC)
+## Resume here (25 December 2026, 13:09 UTC)
 
-- **State.** `main` is at merge batch 25 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 26 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   and 4 are complete: Checkpoint 3 (`checkpoints/CHECKPOINT-3.md`), audited in five passes, and
   Checkpoint 4 (`checkpoints/CHECKPOINT-4.md`), audited in two; of Stage 4 task 4.2 is done for the
   variants 0 to 4 and 4.4 for metrics that read a model at its waypoints. The definitions are in the
@@ -17,23 +17,22 @@ Keep this file current: update it whenever the state changes, and push.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
   S5F (task 5.5, second round: sharing as an event and messages, tied to the library's filter; an
-  example in which sharing changes estimated power; `Trial/Mind/Share*.lean`, `drafts/task-s5f/`);
-  S8A (tasks 8.2 to 8.4: interpretation maps, misspecification, an example with several AI players,
-  `Trial/Analyst/`, `drafts/task-s8a/`). The main session extends the theorem on the complete
-  weighted metric to waits with any law (`drafts/task-anylaw/`; `RandTime.lean` is its first file).
-  BD and S5E are finished and retired. The private paper draft has its second round
-  (`drafts/paper-power/`, `REPORT-round2.md`). The helper sessions A and B are idle. After a usage
-  limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three minutes
-  after the resets at the full hour) starts the main session again; it is to follow the minute of
-  the resets if that moves.
+  example in which sharing changes estimated power; `Trial/Mind/Share*.lean`, `drafts/task-s5f/`).
+  The main session extends the theorem on the complete weighted metric to waits with any law
+  (`drafts/task-anylaw/`; `RandTime.lean` is its first file). S8A, BD and S5E are finished and
+  retired. The private paper draft has its second round (`drafts/paper-power/`, `REPORT-round2.md`).
+  The helper sessions A and B are idle. After a usage limit the container is new: the hourly
+  scheduled task "Wave 12 watchdog" (minute 3, three minutes after the resets at the full hour)
+  starts the main session again; it is to follow the minute of the resets if that moves.
 - **Next, in this order.** The theorem on the weighted metric for waits with any law, with
-  SemiMarkov models as a special case (plan task 3.12). The reports of S5F and S8A: review, merge,
-  notes. A third round of the private paper draft (compile, cut). Then the claims audit and the note
-  of Checkpoint 5. Without an owner: task 3.9; the eight claims at the end of the event with the
-  repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of
-  `notes/constrained-rules.md`, Section 10; the open points of `drafts/task-births/REPORT.md` (the
-  mean per human and the critical level characterised). An objection of the user to a row of
-  `notes/definitions-settled.md` reopens its definition (ruling 117).
+  SemiMarkov models as a special case (plan task 3.12). The report of S5F: review, merge, notes. A
+  third round of the private paper draft (compile, cut). Then the claims audit and the note of
+  Checkpoint 5, and the audit of `notes/analyst.md` for Checkpoint 8. Without an owner: tasks 3.9
+  and 8.1; the eight claims at the end of the event with the repaired axioms
+  (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of `notes/constrained-rules.md`,
+  Section 10; the open points of `drafts/task-births/REPORT.md` (the mean per human and the critical
+  level characterised). An objection of the user to a row of `notes/definitions-settled.md` reopens
+  its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -69,7 +68,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 25 below.
+  of the merge batches 1 to 26 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -654,6 +653,13 @@ Keep this file current: update it whenever the state changes, and push.
   exactly if their priors are proportional on each set of hypotheses that a record leaves possible.
   The two quantities of question C18 are two applications of one metric, and their order is proved
   for reach goals (`notes/mind.md`, Result section).
+- **Merge batch 26 (25 December, GATE-OK at 13:09 UTC): the analyst's model and the AI players'
+  models** (S8A, plan tasks 8.2 to 8.4; `Trial/Analyst/`, six files; `notes/analyst.md`). A model is
+  exact along an interpretation map if the map commutes with the dynamics: path laws, linear
+  metrics, capabilities and the power count agree. If it does not commute, the error of a linear
+  metric is given exactly and that of a capability is at most `q ε ∑_{i<n} (q (1 - ε))^i`, attained
+  for every `q`, `ε` and `n`. In one example two AI players agree on the power function and disagree
+  on its value, and one message changes an action.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

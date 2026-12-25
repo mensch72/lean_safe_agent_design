@@ -4733,6 +4733,11 @@ the same data agree exactly if their priors are proportional where a record leav
 proved in two readings and false in a mixed one (`Trial/Mind/ShareAgree.lean`). The two quantities
 of question C18 are two applications of one metric (`Trial/Mind/HypothesesMean.lean`).
 
+**Wave 12, S8A round 1 (25 December 2026): tasks 8.2 to 8.4.** Exactness of an AI player's model is
+the lumping relation that the library had; the trial adds maps that forget states and a bound for
+the error when a map does not commute (`Trial/Analyst/`; `notes/analyst.md`). The bound for a
+capability is attained for every discount factor, misspecification and number of events.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

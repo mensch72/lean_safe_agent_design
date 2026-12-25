@@ -65,3 +65,4 @@ of plan Version 2 (`Views/SG`, `Views/EFG`, `Views/Macro`, `Hierarchy/`, `Agents
 | `updating-axioms.md` | candidate axioms on rules for updating beliefs and models (for plan task 2.5) |
 | `browser-design.md` | the design of the project browser (`tools/browser/`) |
 | `helper-sessions.md` | how the helper sessions of wave 12 work (24 December 2026) |
+| `analyst.md` | plan tasks 8.2 to 8.4 (25 December 2026): interpretation maps and exactness, bounds for misspecified models, an example with two AI players and one message, and decision 13 in this setting; the Lean files are in `Trial/Analyst/` |

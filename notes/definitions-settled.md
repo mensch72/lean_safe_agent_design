@@ -201,7 +201,17 @@ The axioms that hold exactly for this metric (`notes/weighted-metric.md`; none i
 | `Ambiguity.hiddenForm` | Ambiguity about a whole model: one choice at the start, stored in the state; if the models have the same information maps, no player sees it (`hiddenForm_info`). | The list of models is finite. |
 | `GACObject.IsAdversarialOfPlayers` | The worst behaviour of the AI players, with the ambiguity resolved as the given profile says. | `GACObject.IsAdversarialOf` resolves the ambiguity in the worst way as well. |
 
-## 17. Open, with the default used
+## 17. The analyst's model and the AI players' models
+
+| Definition | Meaning | Beside it, or left out |
+|---|---|---|
+| `InterpMap` | Three maps, for states, event types and actions, from reality to a model. Every state of reality has an image; the map may forget and need not reach every state of the model. | Maps on a part of the states only; maps of movers and information states (the believed policy is the image of the policy in force, by denotation). |
+| `InterpMap.CommutesOpen`, `InterpMap.Commutes` | Exactness draw by draw and landing by landing, without policies; and for the law of one move, under given policies. | The first gives the second if the policies correspond. Models with coarser steps are macro models. |
+| `InterpMap.misPre`, `InterpMap.misLand` | Total variation distance between the image of reality's law and the model's law, for the draws and for the landings. | The difference in the integrand at hand, which depends on the goal (`gac_error_le_integrand`). |
+| `InterpMap.Comparable` | Terminal flags, waypoint flags and weights agree along the map, and weights lie in `[0, q]`. | Models with other waiting times. |
+| `TwoAI.keep`, `TwoAI.most` | Two readings of "do not lower this person's power": no less than after doing nothing; no own action leaves more. | Both, side by side; the example separates them. |
+
+## 18. Open, with the default used
 
 An open point does not hold up work: the default is used, or the variants stand side by side.
 
