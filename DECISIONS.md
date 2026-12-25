@@ -3359,6 +3359,16 @@ directly, starts no branch of its own, and before work fetches `main` and merges
 session pushed. The merge itself is recorded in `notes/branch-merge-2026-12-19.md`. Ruling 113 (push
 at least every 15 minutes) applies to `main`.
 
+### Ruling 115. How the user is asked: a clear, self-contained question with pros and cons and a recommendation
+
+Ruled on 25 December 2026. The user, after a mention of "the freeze question" that did not say what
+the question was: "always ask a clear self contained question with pros and cons and a
+recommendation". So a question to the user explains in plain words what is asked and why, uses no
+working title or label of the plan without its meaning, and gives for each option what speaks for
+it and what against it, with one recommendation and its reason. As before, questions come one at a
+time, in a question box with answer buttons, and only on what is hard to reverse (ruling 112);
+nothing that can go on waits for the answer.
+
 **Wave 11, S3SE round 9 (22 December 2026): split exposure and the end-state instant-path claim
 proved.** `SafeAgents/Power/Axioms/SMSplitExposure.lean` constructs an admissible unit-weight
 split at any absolute time `T`. It doubles old ranks, gives midpoint states odd intermediate
@@ -4503,6 +4513,13 @@ deleted. On the image of the layered model in the core, the optimal prevention c
 optimum is attained by policies that read what the overseer can observe (`prevCapOpt_attained`,
 question D11), by one family for all prevention goals at once (`autoOpt_attained`). With S4B this
 completes the narrow scope of task 4.5: all 28 statements are proved.
+
+**Claims audit of Checkpoint 3, fourth pass (25 December 2026).** The seven notes of Phase B, step (g)
+with hidden states and kinds of events, and the note of Checkpoint 3 were compared with Lean: about
+825 claims, 53 entries, of them 6 wrong, 11 overstated, 25 with a missing hypothesis; all are
+corrected. For decision 1 the note now says that the characterisations take the axioms (CN0) to
+(CN6) together, for goals that are single states, and that a kind of event is assumed to count
+where no other kind occurs. Still to be audited: `notes/goals.md`.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

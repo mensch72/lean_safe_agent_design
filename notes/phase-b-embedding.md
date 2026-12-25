@@ -32,9 +32,9 @@ Files in `SafeAgents/Power/`: `EmbeddingGAC.lean` (C), `EmbeddingRank.lean` (poi
 | Level | Object of the general layer | Paper's form it has on the image | Theorem |
 |---|---|---|---|
 | C | `cap` with any discount `δ` of a wait, `δ(none) = 1` | equation (1) with `γ_h = δ(1)`: `C(s) = 1[s ∈ g] + 1[s ∉ g, s ∉ 𝒮^⊤] γ_h E C(s')` | `RoundModel.embedded_cap_eq_gac`, `RoundModel.embedded_cap_step` |
-| C | `paperGAC` | the same with `γ_h = χ_h(1)`; `E[γ_h^τ]` | `paperGAC_onRound_step`, `paperGAC_onRound_gacForm`; `paperGAC_onRound_eq_paperC` (trial) |
+| C | `paperGAC` | the same with `γ_h = χ_h(1)`; if `0 < γ_h < 1`, the form of Proposition 1; `E[γ_h^τ]` | `paperGAC_onRound_step`, `paperGAC_onRound_gacForm`; `paperGAC_onRound_eq_paperC` (trial) |
 | I | any `F(∑_g f(C^g))` | the same over the listed goals | `IPObject.onRound_sumForm` |
-| I | `λ ld ∑_g (C^g)^ζ`, as a form | equation (2) | `IPObject.onRound_paperForm` |
+| I | `λ ld ∑_g (C^g)^ζ`, as a form, with `λ > 0` and `ζ > 1` | equation (2) | `IPObject.onRound_paperForm` |
 | I | `smLdSumIP` (`ζ = 1`) | equation (2) with `ζ = 1` | `smLdSumIP_onRound`, `smLdSumIP_onRound_sumForm` |
 | P | any `H_n(∑_h w_h e(I_h))` | the same with `w_h = 1` | `PPObject.onRound_outerSum` |
 | P | `smWLogSumPP`, `smLogMeanPP` | equation (3); its log-mean variant | `smWLogSumPP_onRound`, `smLogMeanPP_onRound` |
@@ -56,6 +56,8 @@ The step from level P to the levels T and L is a statement on laws, proved first
 start states of the events; it does not depend on the form of T.
 
 **Levels T and L need `γ ≠ 1`** (`smEvTP` divides by `1 − γ`); equation (7) needs `0 ≤ γ` as well.
+The equations of level L, here and in Section 5, are for a list of counted humans that is not empty
+and has no repetition.
 
 ## 3. The six points
 
@@ -146,19 +148,20 @@ the factor with `κ λ_L = 1` of equation (7), which undoes the scale of the log
 * `γ_h = χ_h(1)`: the paper's factor per round is the factor function of the human's pair at the
   duration 1.  `γ_r` in the same way.
 * `ρ λ_T = 1` is the paper's `ρ = 1` with `λ_T = 1`; `κ λ_L = 1` is 1 = 1 for the paper's `λ_L = 1`.
-* `ζ`: **the library names no individual power on the general layer with `ζ ≠ 1`.**  Its candidate
-  `smLdSumIP` has `ζ = 1`.  So the paper's equation (2), with `ζ > 1`, is covered as a form
-  (`IPObject.onRound_paperForm`: every general object of that form restricts to the paper's), and not
-  by a named object.  A general candidate with the exponent `ζ` would be covered at once; whether to
-  name one is a choice for the review.
+* `ζ`: **the library has no candidate for individual power on the general layer with `ζ ≠ 1`**; its
+  candidate `smLdSumIP` has `ζ = 1`.  So the paper's equation (2), with `ζ > 1`, is covered as a
+  form (`IPObject.onRound_paperForm`: every general object of that form, with `λ > 0`, restricts to
+  the paper's).  Objects of that form serve only the proofs of single claims (such as
+  `Z2Gadget.powIP`, any `λ` and `ζ`).  Whether to name one as a candidate is a choice for the
+  review.
 
 ## 7. What is not covered
 
 * The LP sum with `ρ ≠ 1` in exact arithmetic: equation (4) holds on the image for every `ρ`, over ℝ
   (`smEvLP_onRound_paper`), but the recursion (7) is for `ρ = 1`.
-* The reading of level T per instant of time on the general layer (the library's instant
-  candidates): Section 5 treats the time integral on the paper's trajectories, not the restriction of
-  those objects.  `[open]`
+* The reading of level T per instant of time on the general layer (the forms `SMTPInstSum` and
+  `SMTPInstEndSum`; no object of such a form is named): Section 5 treats the time integral on the
+  paper's trajectories, not the restriction of such an object.  `[open]`
 * A named definition of the LP sum on the general layer: `EventGameForm.occSum` is a proposal.
 * The converse in point (b) (Section 4).  `[open]`
 

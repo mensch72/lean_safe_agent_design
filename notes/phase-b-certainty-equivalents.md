@@ -62,8 +62,8 @@ So for `β ≠ 0`, (a) and (b) are one rule only for `κ = 1`
 
 `Trial/Power/CertEquivConsistent.lean`. The metric sums up successors too. For `ρ = 1` its
 recursion is `2^(−κ L(s)) = u + γ E 2^(−κ L(s′))` with the present term `u = c(s)`
-(`notes/normalisation.md`, Section 2.2; `stateL`). Candidate axioms of consistency, each separate
-from the others:
+(`notes/normalisation.md`, Section 2.2; `stateL`), for `κ ≠ 0`, `γ > 0` and `u ≥ 0`. Candidate
+axioms of consistency, each separate from the others:
 
 | axiom | Lean | meaning | forces `λ = κ` |
 |---|---|---|---|

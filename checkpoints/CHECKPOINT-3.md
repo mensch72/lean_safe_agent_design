@@ -1,7 +1,7 @@
 # Checkpoint 3: EMPO end to end on the finite layer
 
 25 December 2026. *Status: for the user's decision (Section 4). Still in work: the claims audit of
-the notes of Phase B.*
+`notes/goals.md`.*
 
 ## 1. The criteria, one by one
 
@@ -16,22 +16,22 @@ definitions they use await the user's review.
 | Question E2 settled by a theorem | met | below |
 | Tasks 3.4 (weights) and 3.5 (goals) | met | `weightTheorem`; `notes/goals.md` |
 | The user's choices recorded | met | `DECISIONS.md`, rulings 97 to 114 |
-| Decision 1: the count characterised, B4 settled by it | met; the freeze: for the user | Section 4 |
+| Decision 1: the count characterised, B4 settled by it | met on trees and acyclic graphs, also with weights; trial for lengths, hidden states and kinds of events; the freeze: for the user | Section 4 |
 | Task 3.1, the paper's setting as a special case | met | `notes/phase-b-embedding.md` |
 | Task 3.2, individual and long-term power | met (trial) | below |
 | Task 3.3, relabelling | met (trial) | `Trial/Power/Relabel*.lean` |
 | Task 3.6, the policy model, for `ρ = 1` | met (trial) | `notes/phase-b-policy-model.md` |
 | No change of the core | met | Section 5 |
 | A worked example over ℚ with exact numbers | met (trial) | `Trial/Examples/PowerPolicy.lean` |
-| A claims audit; this note | met for Phase A, in work for the notes of Phase B | Section 6 |
+| A claims audit; this note | met, but for `notes/goals.md`, which no pass has covered yet | Section 6 |
 
 **Necessity** (library). On the Round domain the axioms force these forms and no others:
 
 * GAC: `C = 1` in the goal, `0` at the other terminal states, else `F(E f(C(s′)))`
   (`firstTheoremGAC_uncond`).
 * IP: `I = λ ld Σ_g φ(C_g)`, with the corrected axiom (I7-S) (`firstTheoremIPRound_uncond`).
-* PP: `P = κ I` for one human (`firstTheoremPOne`); for several the log-sum form, or the log-mean
-  form at powers `≥ 0` (`firstTheoremPRoundSum`, `firstTheoremPRoundMeanNonneg`).
+* PP: `P = κ I` for one human (`firstTheoremPOne`); for several the log-sum form, or, with (P7a)
+  read at powers `≥ 0`, the log-mean form (`firstTheoremPRoundSum`, `firstTheoremPRoundMeanNonneg`).
 
 They hold on the SemiMarkov domain too: for GAC if a step is read at the end of its event, for IP if
 capabilities lie in `[0, 1]` (`smFirstTheoremGACEnd_uncond`, `smFirstTheoremIPC01`,
@@ -44,11 +44,12 @@ for additivity only if one of the two components has no moves left.
 **Task 3.2.** The weighted trajectory count, read as individual power `λ ld V`, meets (I2), (I3) and
 (I4). It fails (I1) and (I5a), as its goals have volumes, and (I6n) and (I7) even with volume 1
 (`not_TrajPowerNeutral`, `not_TrajPowerTransfer`, `not_TrajPowerScale`, `not_TrajPowerProduct`). On
-the Round domain it is the count N2 of Section 4, with weights
-(`HumanModel.ReadsRound.trajCount_eq_n2WeightCount`).
+the Round domain, where the goals are the single states, it is the count N2 of Section 4, with
+positive weights (`HumanModel.ReadsRound.trajCount_eq_n2WeightCount`).
 
-**Limits.** 3.1 covers equation (2) as a form only: no object of the library has an exponent `ζ ≠
-1`. 3.2 defines the sum of long-term power on the Round domain only. 3.6 leaves open `ρ ≠ 1` and AI
+**Limits.** 3.1 covers equation (2) as a form only: on general models the library has no candidate
+with an exponent `ζ ≠ 1`, only objects that serve the proof of single claims (`Z2Gadget.powIP`).
+3.2 defines the sum of long-term power on the Round domain only. 3.6 leaves open `ρ ≠ 1` and AI
 players that do not observe the state. The example has no logarithms.
 
 ## 2. The representation choices of Stage 3 and their tests
@@ -62,7 +63,8 @@ players that do not observe the state. The example has no logarithms.
 * *The count* solves a linear system of the core (`HumanModel.trajCount`). Test: it is the integral
   over all trajectory goals (`HumanModel.trajCount_isPowerCountReal`).
 * *The switching basis* keeps two capabilities per goal, before and after the change
-  (`switchStaged`). Test: a flag in the state gives the same values (`switchValue_eq_flagForm`).
+  (`switchStaged`). Test: a flag in the state gives the same capabilities, if the policy models read
+  capabilities only (`switchValue_eq_flagForm`).
 * *The embedding* reads a round as one event: sub-moves take no time, the landing takes one unit.
   Test: whole trajectories have the paper's law (`RoundModel.embedded_path_law`).
 * *Relabelling is a relation between models* (ruling 107). Test: each model has exactly one
@@ -113,13 +115,16 @@ The others, by topic:
 ## 4. The comparison question: decision 1
 
 Decision 1 says: events are waypoints, sub-moves never are, and other agents' events count for every
-human. Its freeze was postponed to this stage, until the count of goals is derived from axioms (step
-(g) of task 3.8). Question B4 asks which events enter the sequence of a goal. You expected that
-recursive computability forces every event to enter. **On the domains below this is proved.**
+human; only the event that ends a model under a terminal hazard is no waypoint (amendment of
+Checkpoint 0). Its freeze was postponed to this stage, until the count of goals is derived from
+axioms (step (g) of task 3.8). Question B4 asks which events enter the sequence of a goal. You
+expected that recursive computability forces every event to enter. **On the domains below this is
+proved, from recursion together with the other axioms named there.**
 
 **The count.** N2 is `V(s) = 1 + Σ_c (a q(s,c))^ζ V(c)`: `c` runs over the next states, `q(s,c)` is
-the probability to reach `c` when the human aims at `c`, `a` is the discount per round. The human
-aims at one target at a time.
+the probability to reach `c` when the human aims at `c`, `a` is the discount per round. In all rows
+of the table the goals of every human are the single states, all of them and no others, and the
+human aims at one target at a time.
 
 **The axioms**, (CN0) to (CN6). A state without successors counts 1. *Recursion, (CN1):* `V(s)`
 depends only on the pairs `(q(s,c), V(c))`. Disjoint sets of successors add up; a successor that
@@ -136,18 +141,20 @@ and probabilities of the reachable goals matter. What a successor adds is propor
 
 "Trial" marks theorems whose definitions await your review. "Split": to split a state, or a wait,
 into two changes nothing. "Shape": the count of a round of length `d` is `c(d) + δ(d) Σ q^ζ V` for
-some `c` and `δ`; terminal states have the length 1. D-t is the case `δ(d) = a^(ζ d)`, in which
+some `c` and `δ`, where `δ` is positive and either never falls or never rises with `d`; this form is
+assumed, not derived. Terminal states have the length 1. D-t is the case `δ(d) = a^(ζ d)`, in which
 every unit of time counts once. "All masses": where all states weigh the same, whatever the weight,
-the axioms of the first row hold. The fourth row also assumes what the third does. The last row
-assumes the axioms of the first for each kind alone, and (CN1) with one rule per kind; for one
-exponent `ζ` in all kinds also that only the kinds along a goal and its probability matter.
+the axioms of the first row hold. The fourth row also assumes what the third does, for the models in
+which everything is observed. The last row assumes the axioms of the first for each kind alone, so
+also that a kind of event counts where no other kind occurs, and (CN1) with one rule per kind; for
+one exponent `ζ` in all kinds also that only the kinds along a goal and its probability matter.
 
 **Sub-moves.** Let a round be played in two sub-rounds, with the same aims, and let later states
 record the first outcome. Under D-t the count stays the same exactly if no time passes after the
 first sub-round (`dtCount_subRounds`, `dtCount_subRound_iff`, trial; the one other case is `Σ q^ζ =
 1` in the first). So sub-moves are no waypoints because they take no time: with a unit of time for
-each, the first outcomes would count as goals (`n2Count_subRound`). Robots that act at once are one
-robot with joint actions (`robotsCount_eq_n2`).
+each, the first outcomes would count as goals (`n2Count_subRound`, trial). Robots that act at once
+are one robot with joint actions (`robotsCount_eq_n2`, trial).
 
 **Excluded.** A count of goals as end states, however they are reached, meets (CN1) on graphs only
 for `ζ = 1` (`stateGoalCountFailsREC`). A count that is N2 on trees and meets (CN1) on graphs is N2
@@ -155,31 +162,34 @@ on graphs, whatever its goals mean (`countGraphOfTree`, trial). To leave out a k
 violates one of the axioms of the last row (`firstTheoremCountKindRule`, trial).
 
 **Goals read from what a human observes** (trial; rounds of length 1; a goal is one cell of the
-observation, no union of cells). Two axioms are possible, and each selects one count:
+observation, no union of cells). Let the count be N2 where the human observes everything. Then two
+further axioms are possible, and each selects one count:
 
 * (CN1) on the world states: a change that the human does not see is a waypoint too
   (`obsReadingRec`). Decision 1 holds as worded.
 * The count depends only on the sequences of observations: the waypoints are the observed states
   (`obsReadingC1`). This count obeys the recursion on the human's beliefs (`beliefCount_rec`).
 
-For `ζ ≠ 1` the two exclude each other (`seqCount_rec_iff`, `cellCount_c1_iff`). Both stay in the
-library as candidates.
+For `ζ ≠ 1` the two exclude each other (`seqCount_rec_iff`, `cellCount_c1_iff`). Both stay as
+candidates, in `Trial/`.
 
 **Not fixed by the axioms**, so a choice of those who use the metric: the discount of each kind of
 event, that is, how long its events count as lasting (`kindDiscounts_free`, trial); whether an event
 of no duration counts; and `ζ ≠ 1`, which comes from the axioms (I5) and (I6) of individual power.
 For `ζ = 1` the merging of paths changes nothing.
 
-**Not covered by a theorem:** a model of robots that act one after the other (read here as
-sub-rounds); kinds of events together with weights, random waits or partial observation; observed
-goals with other lengths; random waits and weights of actions, beyond the rule of one state; a
-recursion from one chosen event to the next.
+**Not covered by a theorem:** goals that are sets of several states, but for the observed ones
+above; weights of states together with lengths or hidden states; a model of robots that act one
+after the other (read here as sub-rounds); kinds of events together with weights, lengths, random
+waits or partial observation; observed goals with other lengths; random waits and weights of
+actions, beyond the rule of one state; a recursion from one chosen event to the next; the exception
+for terminal hazards.
 
 **The question to you: the freeze.**
 
-* *Freeze for the covered domains* (proposed). Decision 1 then names its domains and its axiom,
-  (CN1) on the world states; elsewhere it stays a hypothesis, and the count on observed states stays
-  a candidate beside it.
+* *Freeze for the covered domains* (proposed). Decision 1 then names its domains and its axioms:
+  (CN0) to (CN6), with (CN1) on the world states, and what the table assumes besides. Elsewhere it
+  stays a hypothesis, and the count on observed states stays a candidate beside it.
 * *Freeze as worded.* Decision 1 then also binds where there is no theorem. A later result against
   it would reopen a frozen decision.
 * *Postpone.* Stage 4 then uses decision 1 as a hypothesis, as Stage 3 did; nothing changes in Lean.
@@ -193,17 +203,21 @@ same versions. So no batched change was needed.
 
 ## 6. Claims audit (rule 34)
 
-Three passes compared about 2000 claims with the Lean statements cited for them. They cover eleven
-documents: the README (status and rules), seven notes of Phase A and three on domains and axioms.
+Four passes compared about 2800 claims with the Lean statements cited for them. They cover nineteen
+documents: the README (status and rules), six notes of Phase A, four on domains and axioms, seven of
+Phase B, and this note.
 
 | Kind of entry | wrong | overstated | hypothesis missing | out of date | cosmetic | all |
 |---|---|---|---|---|---|---|
-| Number | 14 | 10 | 25 | 45 | 11 | 105 |
+| Number | 20 | 21 | 50 | 50 | 17 | 158 |
 
-No Lean statement was found to be in error. All corrections of the documents are applied. Not
-audited: proofs; derivations by hand as such; about a third of the helper lemmas; the measurable
-layer; `plan.md`, `DECISIONS.md`, `NAMES.md`; what was written on 24 and 25 December. The notes of
-Phase B are among the stage's documents, so the criterion needs them too: that pass is in work.
+Three definitions of the library were found not to say what was meant: (I7-Z) on the Tick and
+SemiMarkov domains (`AxiomI7Z`, `AxiomI7ZSM`) and the split of a wait (`TimedSit.SplitOf`). No other
+error was found in a Lean statement. All corrections of the documents are applied. Not audited:
+proofs; derivations by hand as such; about a third of the helper lemmas; the measurable layer;
+`plan.md`, `DECISIONS.md`, `NAMES.md`; what was added to the notes of Phase A on 24 and 25 December,
+but for step (g) with hidden states and kinds of events. Still to do: `notes/goals.md` (task 3.5),
+which no pass covers; the criterion needs it too.
 
 ## 7. What the user decided since Checkpoint 2, and what is left
 
@@ -224,15 +238,16 @@ Phase B are among the stage's documents, so the criterion needs them too: that p
 **Open, for you**, each with what holds if you do not answer:
 
 1. The freeze of decision 1 (Section 4). *Default:* postponed.
-2. For a human who does not observe everything: recursion on world states or on beliefs (Section 4).
-   *Default:* both counts stay side by side.
+2. For a human who does not observe everything: (CN1) on the world states, or a count that depends
+   only on the sequences of observations (Section 4). *Default:* both counts stay side by side.
 3. The definitions of Section 3. *Default:* they and the theorems on them stay in `Trial/`.
 4. Decisions 6, 10, 13 and 16 freeze with this stage (Section 8). *Default:* as amended.
 5. Is the example enough at the level of counts? *Default:* yes; it moves to `Examples/` once you
    have reviewed its model.
 6. Does `β_r` carry the unit of `L` (question B2)? *Default:* both forms stay.
 7. The end value of the time integral. *Default:* one unit of time, as in the theorem.
-8. Should the library name an individual power with `ζ ≠ 1`? *Default:* yes, as a candidate.
+8. Should the library name an individual power on general models with `ζ ≠ 1` as a candidate?
+   *Default:* yes.
 9. Should a harmful change also be on the path of `L` (Section 3, item 1)? *Default:* no, as now; the
    other form becomes a candidate beside it.
 
@@ -241,7 +256,8 @@ Phase B are among the stage's documents, so the criterion needs them too: that p
 *By the plan* decisions 6 (human models), 10 (goal types), 13 (policy models; again at Stage 8) and
 16 (axioms first; domains) freeze with this stage. For decision 1 see Section 4.
 
-*False as first stated*, with the theorem that refutes it and the repair that is proved:
+*False as first stated*, with the theorem that refutes it (most of them trial) and the repair that
+is proved:
 
 * Proposition 2 of the EMPO paper on the Round domain: `not_firstTheoremIP_uncond`; (I7-S).
 * Levels P and T there: `not_firstTheoremPRoundMean`, `not_firstTheoremTRound`; powers `≥ 0`,
@@ -253,10 +269,11 @@ Phase B are among the stage's documents, so the criterion needs them too: that p
 * Binding gains nothing, for the actual policy: `not_bindingGainsNothingActual`; no repair, it can
   gain.
 
-*True, but empty*, since nothing meets the hypotheses: `firstTheoremIPZ`, `firstTheoremIPZRel`,
-`smFirstTheoremGAC`, `tickFirstTheoremGACPow`; `smFirstTheoremTStep` covers only plays of duration
-0. The delay axiom (I6a) as printed demands nothing on a part of the Round domain
-(`FindingI6aEmpty`).
+*True, but empty*, since nothing meets the hypotheses (all trial): `firstTheoremIPZ`,
+`firstTheoremIPZRel`, `smFirstTheoremGAC`, `tickFirstTheoremGACPow`, and the claims with (I7-Z) as
+stated on the SemiMarkov and Tick domains (`smZ2`, `smP8Z`, `tickZ2`, `tickP8Z`).
+`smFirstTheoremTStep` covers only plays of duration 0. The delay axiom (I6a) as printed demands
+nothing on a part of the Round domain (`FindingI6aEmpty`).
 
 *Classical theorems that had to be proved*, for lack of them in Mathlib: additive separability and
 expected utility (`quasiArithRepSeq_holds`, `quasiArithRepLottery_holds`), generators that keep
@@ -266,7 +283,7 @@ their order under shifts and scalings (`invariantGeneratorShift_holds`,
 
 ## 9. Next
 
-*Of Stage 3 runs on:* the claims audit of the notes of Phase B; 3.7, the model of Proposition 7;
+*Of Stage 3 runs on:* the claims audit of `notes/goals.md`; 3.7, the model of Proposition 7;
 3.9, the bridge to GameTheory, with one `sorry`; 3.10 (b), whose statements go to you first. 3.11 is
 done.
 

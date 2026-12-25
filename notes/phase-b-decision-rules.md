@@ -16,9 +16,11 @@ random successor of the action `a`, `κ = ηρ`, and `q(a) = E[2^(−κ L(s′))
 | (b) | `π(a) ∝ q(a)^(−β/κ)` | `2^(β Q(a))` with `Q` rescaled like `L` |
 | (c) | `π(a) ∝ q(a)^(−β)` | the paper's policy, unchanged at the count level |
 
-**The answer in short.** Luce's axiom, invariance under a shift of `L` and monotonicity force a
-power of the cost that is read. On the count-level cost this gives (b) and (c), which are one
-family; which of the two it is depends only on whether the parameter `β` carries the unit of `L`.
+**The answer in short.** For at least three actions, Luce's axiom, invariance under a shift of `L`
+and monotonicity force a power of the cost that is read, if besides neither names nor order of the
+actions matter and every action has a positive probability. On the count-level cost this gives (b)
+and (c), which are one family; which of the two it is depends only on whether the parameter `β`
+carries the unit of `L`.
 Form (a) meets the same axioms for another cost, and for `κ ≠ 1` it can favour the action with the
 lower long-term power. No axiom and no form is chosen here (ruling 46).
 
@@ -77,14 +79,16 @@ Form (a) reads another expectation than `q`, so the three forms are rules that r
 action, the law of `L` at its successors (`policyFormA`, `policyFormB`, `policyFormC` in
 `Trial/Power/DecisionFormsLaw.lean`; `countCost κ` is the cost `E 2^(−κL)` of a law).
 
-- `lawForm_iff`: for at least three actions, (D2), (D3), (D4), a shift of `L` (`AxiomD5Law`) and
-  (D6) for the cost `E 2^(−κL)` hold exactly for `π(a) ∝ (E 2^(−κL))^(−n)`, `n ≥ 0`. (D1) for that
-  cost follows. With `κ = ηρ` these are the forms (b) and (c), with `κ = 1` the forms (a).
+- `lawForm_iff`: for `κ > 0` and at least three actions, (D2), (D3), (D4), a shift of `L`
+  (`AxiomD5Law`) and (D6) for the cost `E 2^(−κL)` hold exactly for `π(a) ∝ (E 2^(−κL))^(−n)`,
+  `n ≥ 0`. (D1) for that cost follows. With `κ = ηρ` these are the forms (b) and (c), with `κ = 1`
+  the forms (a).
 - `policyForm_family`: if also `L` can be rescaled together with `β` where every action has one
   successor (`AxiomD7Det`), then `n = k β` for one constant `k ≥ 0` (for each `κ`).
-- `policyFormB_family`, `policyFormC_family`: over all `κ`, a change of the unit of `L` leaves
-  exactly the forms (b) if `β` is measured in that unit (`AxiomD7Unit`), and exactly the forms (c)
-  if `β` is a number (`AxiomD7Unitless`), each up to one constant factor of `β`.
+- `policyFormB_family`, `policyFormC_family`: for a family of rules in `κ` and `β` that meets the
+  axioms of `policyForm_family` at `κ = 1`. If a change of the unit of `L` changes nothing, then
+  every rule of the family has the form (b) if `β` is measured in that unit (`AxiomD7Unit`), and the
+  form (c) if `β` is a number (`AxiomD7Unitless`), up to one constant factor `≥ 0` of `β`.
 
 Verdicts for `κ > 0`, `β > 0` (`Trial/Power/DecisionVerdictsLaw.lean`):
 

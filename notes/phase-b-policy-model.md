@@ -24,8 +24,9 @@ capability, and the basis of the aggregation over time.
 * `leastRule t`: all weight on the actions of least value, divided by the tie rule `t`.  The
   values are costs: the aggregate below is `2^(−L)` in the paper, so least cost is largest `Q_r`.
 * `volumeTie vol` (`Trial/Power/PolicyModelVolume.lean`): the tie rule by action volume of ruling
-  64; proved: its laws for positive volumes (`volumeTie_isTie`), and that equal volumes give
-  `uniformTie` (`volumeTie_one`).  Proved over `ℝ`: for positive costs `q`, the weights
+  64; proved: its laws for positive volumes (`volumeTie_isTie`), and that it is `uniformTie` if
+  every volume is 1 (`volumeTie_one`).  Proved over `ℝ`: for positive volumes and costs `q`, the
+  weights
   `vol a · q(a)^(−β) / ∑_b vol b · q(b)^(−β)` of the paper's power law tend for `β → ∞` to those
   of `leastRule (volumeTie vol)` (`tendsto_softWeight`).
 * `PolicyModel S X K V := S.E → X → (S.A → V) → FinDist K S.A` with the laws `PolicyModel.IsModel`:
@@ -111,8 +112,9 @@ the adversary of the aim ("evil").  There are two Lean forms.
 * Proved: the laws (`PolicyModel.switching_isModel`, `PolicyModel.switching_readsFst`), so the
   joint induction and its uniqueness apply as they stand; `bindingGainsNothing_switching`.
 * Proved: `jointValue_adversary_le`.  At every state, the adversary of an aim gives the least
-  capability component of this aim over all policy models.  The minimum is taken state by state; for
-  AI players that do not observe the state it is only a lower bound (ruling 65).
+  capability component of this aim over all policy models, if no weight of these components is
+  negative.  The minimum is taken state by state; for AI players that do not observe the state it is
+  only a lower bound (ruling 65).
 
 **A change with a probability per unit of time** (`Trial/Power/PolicyModelChange.lean`).  Whether
 the change has happened is part of the state of the computation of capability.  So each aim `g` has
@@ -131,7 +133,8 @@ the two rates, `leave` the rest of its discount weight.  Proved (`PolicyModelCha
 `PolicyModelChangeLaws.lean`, `PolicyModelChangeBinding.lean`):
 
 * `switchStaged_existsUnique`: the joint induction has exactly one solution (D10);
-* `switchValue_after`: a component after the change is the capability under the alternative;
+* `switchValue_after`: if the alternative reads the capability components only, a component after
+  the change is the capability under the alternative;
 * `switchValue_never`: with probability 0 of a change it is the induction of Section 2;
 * `bindingGainsNothing_change`: binding gains nothing if the models before and after the change
   read the capability components only, at any probability of the change;
@@ -222,7 +225,7 @@ the state, and only the actions that the status allows are on the menu.
   `Trial/Power/PolicyModelCommit.lean`): if power is evaluated under the *same* models that read the
   capability components only, a commitment gains nothing.
 * `adversary_le_commitment`: a commitment binds the adversary too, so under the adversarial basis
-  no capability falls.
+  no capability falls (if no weight of the capability components is negative).
 * Disproved: `CommitmentGainsNothingAdversary` (`not_commitmentGainsNothingAdversary`,
   `Trial/Power/PolicyModelTree1Commit.lean`).  On Tree 1, with the robot committed to `toA` at `s1`
   and `toB` at `s1p` and power evaluated under the adversary of each goal, the aggregate falls from

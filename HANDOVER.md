@@ -29,6 +29,8 @@ Keep this file current: update it whenever the state changes, and push.
   `leancheck` and `privpush`). The agents and their state: private
   `drafts/briefs-2026-12-24/agents.txt`; standing brief for a fresh agent: `takeover.md` there;
   each agent keeps `PROGRESS.md`, its reports and copies of its files in `drafts/task-<name>/`.
+- **Questions to the user** (ruling 115, 25 December): "always ask a clear self contained question
+  with pros and cons and a recommendation"; one at a time, in a question box.
 - **Usage limits and automatic resumption.** The limit is a window of five hours; resets at 00:20,
   05:20, 10:20, 15:20 and 20:20 UTC (on 25 December one more at about 07:00). The user's
   instructions: "make sure to always automatically resume all sessions when the limit resets!",

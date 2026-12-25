@@ -116,7 +116,7 @@ Limits.
   volume 1, `V_h(x) = ∑_g C_h(g)(x)^ζ`.
 * All trajectories on a tree [proved] (`Trial/Power/TrajCountTree.lean`, `TrajCountPower.lean`),
   as a statement about the state goals `{s}`, one for each state `s` of positive importance
-  (`GoalSet.statePoints`). The hypotheses:
+  (`GoalSet.statePoints`). The hypotheses, besides `p₀ > 0` and those of Section 4:
   1. a tree (`EventGameForm.WaypointTree`): a state that can be the next waypoint of two states
      reached from `x₀` is the next waypoint of one only. "Can" is read from the menus and the
      draws of the form, not from a policy;
@@ -129,9 +129,9 @@ Limits.
   `HumanModel.trajCount_tree_real` for real `ζ > 0`), and for individual power
   `I_h = λ ld ∑_s C_h({s})^ζ` (`GoalSet.IsIndividualPowerReal`) `2^(I_h/λ) = V_h(x₀)`
   (`HumanModel.two_rpow_individualPower_tree`), the relation of the plan's Section 5.6.
-* On any graph `2^(I_h/λ) = V_h(x)` holds with `I_h` taken over the trajectory goals themselves
-  (`HumanModel.two_rpow_individualPower_trajectory`). The tree is needed only to replace a
-  trajectory by its last state.
+* On any graph without cycles `2^(I_h/λ) = V_h(x)` holds with `I_h` taken over the trajectory goals
+  themselves (`HumanModel.two_rpow_individualPower_trajectory`; the game form is well-formed,
+  `p₀ > 0`, `ζ > 0`). The tree is needed only to replace a trajectory by its last state.
 * The hypotheses of the tree case hold together [proved] (`Trial/Power/TrajCountTreeModel.lean`):
   on every model of the domain 𝒟₀ of the Round domain (a tree with one goal `{t}` for each state
   and Assumption T) with equal masses (`RoundModel.exists_treeHypotheses`). A concrete one is the
@@ -162,7 +162,7 @@ goals have volumes: `V_h = ∑_g μ(g)^(1−ζ) C(g)^ζ`. The paper's axioms are
 | Axiom | Verdict | Reason | Lean |
 |---|---|---|---|
 | (I1a), (I1b), (I1c) | fail | volumes matter, within one model and for one policy (1) | `not_TrajPowerNeutral` |
-| in place of (I1) | holds | only the pairs `(μ(g), C(g))` with `C(g) ≠ 0` matter | `TrajPowerAt.eq_of_volume` |
+| in place of (I1) | holds | a one-to-one renaming of the goals that keeps volumes and capabilities changes nothing, nor do further goals of capability 0 | `TrajPowerAt.eq_of_volume` |
 | relabelling of the states | holds | | `HumanModel.RelabelledAlong.trajCount_eq` |
 | (I2a), (I2b) | hold | strictly increasing and continuous in every capability | `TrajPowerAt.lt_of_le`, `TrajPowerAt.continuous_entry` |
 | (I3), goal by goal | holds | `V` is a sum over the goals | `TrajPowerAt.lt_iff_of_eq` |
@@ -205,9 +205,11 @@ as printed (`GoalSet.IsIndividualPowerReal.eq_of_volume`,
 `GoalSet.IsIndividualPowerReal.lt_of_transfer`); (I6n) and (I7) fail there too.
 
 (I7) in the paper is additivity over products of games. The splitting of a state is an axiom of
-step (g): together with the other count axioms it singles out the weighted count on the Round
-domain (`countWeighted_of_compatAll`). The count axioms (CN0), (CW1) to (CW4) and (CW6) are
-proved there for `n2WeightCount` (`n2WeightCount_axiomsW`) and read for `V_h` through the bridge.
+step (g): together with the compatibility at all masses (`AxiomG2CompatAll`), (CN0) and (CW1) to
+(CW3) it singles out the weighted count on the Round models without cycles in which every state is
+one goal and has a mass in `(0, 1]` (`countWeighted_of_compatAll`, for `0 < p₀ ≤ 1`). The count
+axioms (CN0), (CW1) to (CW4) and (CW6) are proved there for `n2WeightCount`
+(`n2WeightCount_axiomsW`) and read for `V_h` through the bridge.
 
 ## 7. Lean names
 

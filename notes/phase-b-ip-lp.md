@@ -34,7 +34,8 @@ domain, with `γ ≥ 0`, `ρ · lamT = 1` and `κ · lamL = 1`.  Proved in
 * `RoundModel.lpBellman_paper_signed`: the same with the paper's signs, equation (7).
 
 The condition `ρ · lamT = 1` says that the sum enters the expectation with the exponent `1`.
-All statements hold for every policy of the robot (ruling 71: no decision rule is fixed).
+All statements hold for every policy of the robot (ruling 71: no decision rule is fixed), and for
+every list of counted humans that is not empty and has no repetition.
 
 | scale | `lamT` | `lamL` | `ρ` | `κ` | the recursion is for |
 |---|---|---|---|---|---|
@@ -56,18 +57,17 @@ On the rescaled scale `T° = −(1/η) ld Z` and `L° = −(1/(η r)) ld E Z^r` 
 `longCostPow_one`).
 
 Why the positive form first: the linear core solves `V = c + k V` over semirings, without
-subtraction, and its order laws (`linSolve_nonneg`, `linSolve_mono`) are for costs that are not
-negative; the signed form needs a ring and is the negative of the positive one.
+subtraction, and its order laws need weights of `k` that are not negative: then the solution grows
+with the cost (`linSolve_mono`), and it is not negative if the cost is not (`linSolve_nonneg`); the
+signed form needs a ring and is the negative of the positive one.
 
 `[open]`:
 
-* the same sum on the general layer (an event game form) as an instance of `linValue`, each
-  waypoint landing contributing its cost; how the sum reads the durations of the steps outside
-  the Round domain is not decided (`notes/model-design.md`, Section 6.6), and the embedding
-  theorem (task 3.1) treats long-term power under per-event aggregation, so the definition
-  should be made once, there or here;
-* candidates for the robot's decision rule (ruling 71: `∝ q^(−n)` with the exponent as a
-  parameter; the family `∝ (E W^(1/(η ρ)))^(−β)`), as definitions for review;
+* the same sum on the general layer (an event game form): a proposal stands for review
+  (`EventGameForm.occSum`, `Trial/Power/EmbeddingOcc.lean`: the time integral over the waits); the
+  library's long-term power per event is `smEvLP` (`notes/phase-b-embedding.md`);
+* the robot's decision rule (ruling 71): candidates and axioms stand for review, none is chosen
+  (`notes/phase-b-decision-rules.md`, `notes/phase-b-certainty-equivalents.md`);
 * for `ρ ≠ 1` no one-step recursion is claimed; general `ρ` beyond the definition
   `longCostPow` is deferred, as the plan's default says.
 
@@ -101,7 +101,8 @@ contributions `μ(g) · (C(g)/μ(g))^ζ`.
   capabilities only through their values at the goals of the carrier;
   `GoalSet.isPowerCount_of_listed`: for a listed carrier it is the sum of the contributions;
   `GoalSet.isPowerCount_unweighted`: for an unweighted listed goal set it is the paper's sum
-  `listPowSum`; `GoalSet.one_le_of_isPowerCount`: a certain goal gives a count `≥ 1`.
+  `listPowSum`; `GoalSet.one_le_of_isPowerCount`: for an unweighted listed goal set and capabilities
+  `≥ 0`, a certain goal gives a count `≥ 1`.
 
 **Over `ℝ`**: individual power on the scale `lam` is `lam · ld` of the count (`lam = 1` on the
 paper's scale, `lam = 1/ζ` on the rescaled scale of ruling 70).
@@ -112,12 +113,15 @@ paper's scale, `lam = 1/ζ` on the rescaled scale of ruling 70).
   power by `lam · z · ld γ` (`ζ ld γ` on the paper's scale, `ld γ` on the rescaled scale);
 * `RoundGACObject.rpow_sum_eq_powerCount`: for the real exponent `(z : ℝ)` the sum in
   `IPPaperForm` is the count of the exact layer;
-* the Round domain (`Trial/Power/IPPointwiseRound.lean`): `RoundGACObject.one_le_powerCount`
-  (coverage (G1)), `powerCount_le_length`, `powerCount_nonneg`; for `I` of the paper's form with
-  a natural exponent: `ipPointwise_eq_scaledLogb`, `ipPointwise_nonneg` (`I ≥ 0` under (G1)),
-  `ipPointwise_two_rpow` (`2^(κ I) = ∑_g C^z`);
+* the Round domain (`Trial/Power/IPPointwiseRound.lean`): `RoundGACObject.one_le_powerCount` (under
+  coverage (G1), for capabilities `≥ 0` that are 1 in the goal), `powerCount_le_length`,
+  `powerCount_nonneg`; for `I` of the paper's form with a natural exponent:
+  `ipPointwise_eq_scaledLogb` and, under the conditions of `one_le_powerCount`,
+  `ipPointwise_nonneg` (`I ≥ 0`, for `lam ≥ 0`) and `ipPointwise_two_rpow` (`2^(κ I) = ∑_g C^z`, for
+  `κ · lam = 1`);
 * the general layer: `ipPointwise_gen_form` (`Trial/Power/IPPointwiseGen.lean`): `I` of the
-  form `IPSumFormGen` with `x ↦ x^z`, `y ↦ lam · ld y` is `lam · ld` of the count;
+  form `IPSumFormGen` with `x ↦ x^z`, `y ↦ lam · ld y` is `lam · ld` of the count, at an unweighted
+  listed goal set;
   `GoalSet.IsIndividualPower` (`Trial/Power/IPPointwiseLog.lean`): the relation
   `i = lam · ld v` for a positive count `v`, with `unique`, `two_rpow`, `rescale`,
   `isIndividualPower_unweighted` and `nonneg`.
@@ -125,6 +129,7 @@ paper's scale, `lam = 1/ζ` on the rescaled scale of ruling 70).
 Cautions: `Real.logb 2 0 = 0`, so positivity of the count is a hypothesis wherever the logarithm
 is inverted or compared; (G1) enters as a hypothesis, as the plan asks.
 
-`[open]`: goal sets with volumes and a real exponent `ζ` over `ℝ` (the unweighted case is the
-library's `IPPaperFormGen`); that the count of the Round image for the linear-metric capability
-is `powerCount` (it belongs to the embedding theorem, task 3.1).
+Goal sets with volumes and a real exponent `ζ` over `ℝ` are defined since, for review:
+`GoalSet.IsPowerCountReal` (`Trial/Power/TrajCountReal.lean`) and `GoalSet.IsIndividualPowerReal`
+(`Trial/Power/TrajCountPower.lean`). `[open]`: that the count of the Round image for the
+linear-metric capability is `powerCount` (it belongs to the embedding theorem, task 3.1).

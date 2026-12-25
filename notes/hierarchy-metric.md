@@ -78,14 +78,17 @@ fixes its scale, and a form without logarithms on the level of counts.
   `metricQMove`, `metricPiMove`); `V_L` is the mean of this one over the robot's rule
   (`lowCount_mix`), not of the first. If all moves have one duration, both order the actions alike
   (`actLow_of_duration`).
-* **Scale.** If `P` is constant, `L` is that constant minus `(1/η) log₂(1/ω_r)`
-  (`metricL_const`). With `ω_h ≥ 1` the total `P` is at most every `I_h` (`levelP_le`), and it is at
-  least their minimum minus `(1/ξ) log₂ ∑ ω_h` (`le_levelP`).
+* **Scale.** If `P` has the constant value `c`, also beyond the edge (`V̄_L = 2^(−η c)/ω_r`), then
+  `L` is `c` minus `(1/η) log₂(1/ω_r)` (`metricL_const`). With `ω_h ≥ 1` the total `P` is at most
+  every `I_h` (`levelP_le`), and it is at least their minimum minus `(1/ξ) log₂ ∑ ω_h`
+  (`le_levelP`).
 
 ## 3. The axioms for a hierarchy, and the verdicts
 
-The predicates are about any count on hierarchies (`HierCount`), in `CompoundAxioms.lean`. That a
-model is added is a relation between two hierarchies (`AddsModel`, ruling 107).
+The predicates of (H1) to (H3) are about any count on hierarchies (`HierCount`), in
+`CompoundAxioms.lean`; (H4) is about one decision (`CompoundSame.lean`), (GR) about the candidate
+count only (`CompoundGeneric.lean`). That a model is added is a relation between two hierarchies
+(`AddsModel`, ruling 107).
 
 | Axiom | Predicate | Verdict for the candidate count |
 |---|---|---|
@@ -94,7 +97,7 @@ model is added is a relation between two hierarchies (`AddsModel`, ruling 107).
 | (H2) locality, inside and outside the stretch | `AxiomH2In`, `AxiomH2Out` | true for every term (`axiomH2In_compoundCount`, `axiomH2Out_compoundCount`) |
 | (H3) monotone refinement | `AxiomH3` | true for `ζ ≥ 1` (`axiomH3_compoundCount`) |
 | (H4) one hierarchy for all actions | `SameHierarchy` | a condition on the decision; `metricQ` and `metricPi` meet it by construction; without it two actions with the same consequence can get the values 2 and 3 (`evalOn_differ`) |
-| (GR) generic refinement | `AxiomGR` | true exactly for the yardstick `p₁ = p₀ C^(1/(ζ−1))` (`axiomGR_iff`), so with one yardstick only for `C = 1` (`axiomGR_same_iff`) |
+| (GR) generic refinement | `AxiomGR` | for `ζ ≠ 1` and one human with one action: true exactly for the yardstick `p₁ = p₀ C^(1/(ζ−1))`, `C > 0` the factor of the random split (`grFactor`; `axiomGR_iff`), so with one yardstick only for `C = 1` (`axiomGR_same_iff`) |
 
 * **Why (H1) fails.** The count after a refinement is the count of the goals that end inside the
   new model plus the contribution of the itineraries through it (`count_eq_within_add`), and under
@@ -122,14 +125,16 @@ model is added is a relation between two hierarchies (`AddsModel`, ruling 107).
 * `CompoundSplit.lean`: `handoverNeutral_iff`: for `ζ > 1` a hand-over is neutral exactly if the
   volume of the waypoint is split in proportion to the probabilities of the hand-over.
 * `CompoundSplitAct.lean`: the same from the axiom on splitting an action (`AxiomG6ActSplit`): at
-  `θ = 1` the axiom is the neutrality of the proportional split (`actSplit_one_iff_neutral`), for
-  every weight that meets it this split is the only neutral one (`weightNeutral_iff`), and for
-  another `θ` it is not neutral (`actSplit_neutral_iff_theta`).
+  `θ = 1` the axiom is the neutrality of the proportional split into two
+  (`actSplit_one_iff_neutral`), for `ζ > 1` and every weight `≥ 0` that meets it and is not 0 at
+  volume 1 this split is the only neutral one (`weightNeutral_iff`), and for another `θ` it is not
+  neutral (`actSplit_neutral_iff_theta`).
 * `CompoundSingle.lean`: a hierarchy of one model has the count of that model; for the reading
   `RoundModel.wayModel` of a Round model this is the weighted count N2-w
   (`RoundModel.single_count_eq_n2Weight`).
 * `CompoundLow.lean`, `CompoundAct.lean`: the equations of `V_L` and of the values of actions.
-* `CompoundSound.lean`: with sound data every count is at least 1 (`one_le_count`).
+* `CompoundSound.lean`: with sound data and continuation counts at least 1 every count is at least 1
+  (`one_le_count`).
 
 ## 5. Not yet defined or proved
 

@@ -43,7 +43,7 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | G3: D-t and the SemiMarkov sum form with singleton goals differ | proved for the note's per-state count, on the rule (wave 11) and on models (wave 12, trial: `dtCount_ne_perStateCount`) | 5.3 | J10 |
 | G5: a random wait on the rule of a state: the event rule and the capability rule, each characterised; both kernels only at `ζ = 1` | proved on the rule (wave 12, trial); models and several robots [open] | 5.5 | – |
 | G6: the weight of an action by volume, `1 − θζ` its exponent; `θ = 1` gives the kernel `(v p / p₀)^(1 − ζ) q^ζ` | proved on the kernel (wave 12, trial); models [open] | 5.6 | – |
-| G4 | [a sketch] | 5.4 | – |
+| G4: partial observability; events of different kinds in one model | proved (wave 12, trial): world states or observed states as waypoints, each selected by an axiom; durations with observed states [open] | 5.4, 5.4a | – |
 
 ## 2. Shared tools
 
@@ -369,7 +369,7 @@ fails on the new domain is reported (rule 37).
 | G1 | acyclic graphs, trajectory goals = paths | count of the unfolding | N2 on graphs, proved |
 | G2 | weights on states, `w = Ψ/p₀` | splitting into micro-states | N2-w, proved with the shape as a premise, or without it with the compatibility at every mass |
 | G3 | durations per event | the split of a wait; N2 at `d = 1` | D-t, proved with the shape as a premise |
-| G4 | information maps | full information gives G3 | form unchanged [a sketch] |
+| G4 | information maps | full information gives G3 | form unchanged with world states as waypoints, proved (trial, 5.4) |
 | G5 | continuous time, several robots | sure waits give G3 | two rules, proved on the rule; models [open] |
 | G6 | weights on humans and actions | unit weights give G5 | (Split) at P; actions: proved on the kernel; on models the invariance only (trial) |
 
@@ -481,9 +481,10 @@ are for review). Both readings of the waypoints are stated and proved in Lean.
 
 * *World states.* REC on the world successors, or (C1) at unit waits, together with the agreement
   with G3 under full information, gives the count of the same model with full information
-  (`infoCount_eq_of_rec`, `infoCount_eq_of_c1`); with the axioms of G3 it is D-t
-  (`firstTheoremCountInfo`), and the axioms can be met together (`forgetInfo_axioms`). So the
-  form is unchanged, and the information enters only through the policies.
+  (`infoCount_eq_of_rec`, `infoCount_eq_of_c1`); with the axioms of G3, the shape among them, it is
+  D-t if `a ≠ 1` (`firstTheoremCountInfo`), and the axioms can be met together
+  (`forgetInfo_axioms`). So the form is unchanged, and the information enters only through the
+  policies.
 * *Observed states*, at unit waits (`Trial/Power/CountInfoObs.lean`). The goals are the cells of
   `b_h`, a trajectory goal is a sequence of them, and the count is `Σ (a^k P(g₁ … g_k))^ζ`
   (`seqCount`). It meets (C1) and is N2 with full information (`seqCount_c1`, `seqCount_full`).
@@ -503,7 +504,8 @@ are for review). Both readings of the waypoints are stated and proved in Lean.
   for every `ζ` (`cellCount_full`, `cellCount_rec`), is the only one that does for `a, ζ > 0`
   (`obsReadingRec`), and for `a > 0` meets (C1) on the observed sequences if and only if `ζ = 1`
   (`cellCount_c1_iff`).
-* *Observed states, REC on beliefs.* For every `ζ > 0` the same count meets the recursion of N2
+* *Observed states, REC on beliefs.* For every `ζ > 0` the count of the observed sequences,
+  `seqCount a ζ` (`beliefCount_pure`), meets the recursion of N2
   on the laws `μ` of the hidden state, `V(μ) = 1 + Σ_g (a q(μ, g))^ζ V(μ | g)`, with `q(μ, g)`
   the probability that `g` is observed next while the human aims at it (`beliefCount_rec`,
   `Trial/Power/CountInfoBelief.lean`).
@@ -570,7 +572,8 @@ it is played in two sub-rounds with the wait at the first, the aims agreeing and
   state. For `a = ½`, `ζ = 2` the pairs at `x` are `(½, 5/4)` twice, and `V(x)` is 9/8 with two end
   states and 5/4 with a common one. (a) and (R0) are as in row 1 or 2, by the weight given to the
   chosen kinds. (Sub) holds if the first sub-round is the kind left out.
-* Row 5: `firstTheoremCountKinds`, `kind_one_exponent`; the last three entries are those of row 1,
+* Row 5: `kindCount_pure_eq` for (K), `kindCount_rec` for (REC), `kind_one_exponent` with
+  `kindCount_axioms` for (C1); the last three entries are those of row 1,
   by `kindCount_eq_perStateCount`.
 
 **What follows for decision 1** (events are waypoints, sub-moves never are, other agents' events
