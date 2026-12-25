@@ -16,7 +16,8 @@ metric reads `D.against b`, with the behaviour that the robot expects of the oth
 | `AxiomUncertain` | holds | fails for the worst own act |
 | `AxiomUncertainPower` | holds for `ζ ≥ 1` | |
 | `AxiomAnnex`, `AxiomCoalition` | hold | fail for the worst own act |
-| `AxiomGroupAtMost`, `AxiomGroupAtLeast` | fail (`OthersGroups.lean`) | |
+| `AxiomGroupAtMost` | fails (`OthersGames.lean`) | |
+| `AxiomGroupAtLeast` | exactly for two parts of a human (`OthersGames.lean`) | |
 
 * `AxiomRightsOnly`: **what a human has power over follows from the rules of the game**, not from
   what the others are believed to do. This is the strict reading: the chance of each goal is the

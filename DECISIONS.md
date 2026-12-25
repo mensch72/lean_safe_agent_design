@@ -4831,6 +4831,21 @@ does not depend on the belief, as long as it excludes no act, but how likely the
 power of a group is not a sum of the powers of its members: it can be far more, and for two members
 of one human each it can be less (`Others.lean`, `OthersGames.lean`).
 
+**The pool of candidate axioms: several humans, chance, time, and options (wave 12, 25 December
+2026; plan task 3.13).** About fifty axioms more, each for players that stand for several humans,
+with verdicts for the metric of the published note and for the two orders that begin with the time
+of each life; all of them in one place with their sentences: `notes/axiom-pool.md`. For `ξ = η = θ`
+the three orders are one metric. For `ξ ≠ η` the axioms divide them: those that look at each
+situation hold for the note's metric, those that look at each life do not. A gain of the weaker in
+one situation outweighs every loss of as many stronger exactly from `1/ξ` bits on
+(`AxiomWeakerFirst`). Of two actions of the robot, the one that keeps at least the same options open
+for every human at every later time gives at least as much long-term power, for each order exactly
+if the power of a menu does not fall when the menu grows (`keepOpen_iff`). Refuted in the literal
+wording for the note's metric, with a weaker reading that holds beside each: a coin between two
+groups as a gain, a preference for those who had less before, stays of the same duration as
+exchangeable, and a metric that tells whose later power is lost if both groups would have had the
+same.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

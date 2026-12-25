@@ -1,0 +1,171 @@
+# The pool of candidate axioms, with numbers of humans
+
+Plan task 3.13, ruling 120. This note lists sentences that one may want a measure of human power to
+meet. Each is stated in Lean for a general class of measures, and it is proved whether the metric of the
+published note meets it, and what other metrics do. **No axiom is required, and no metric is singled
+out**: a characterisation picks a list of axioms, and the reader chooses which (rulings 109, 118, 119).
+
+The work is in progress: Section 6 says what is still to come.
+
+## 1. How to read the tables
+
+- **Numbers of humans.** A player of a model may stand for several humans. So a population is a multiset
+  of pairs (number of humans `ω`, life or menu), with positive real numbers; all axioms on several humans
+  are stated for these.
+- **The metric of the note.** The power of one human is `I = (1/ζ) log₂ V` with the count `V` of goals; the
+  power of all is `P = −(1/ξ) log₂ ∑_h ω_h 2^(−ξ I_h)`; long-term power adds up `2^(−η P)` over time and
+  chance, discounted with the rate `r`. In the note `ζ > 1`; `ξ`, `η`, `r` are positive.
+- **Other orders of adding up.** `humansTimeChance` adds up first over the humans, then over time, then
+  over chance, with exponents `ξ`, `η`, `θ`; the note's metric is the case `θ = η`. `timeHumansChance`
+  and `timeChanceHumans` add up over the time of each life first. In the last column of the Sections 2
+  and 3 the entry before a semicolon is for `timeHumansChance`, the one after it for `timeChanceHumans`;
+  a single entry is for both.
+- **Which reading.** Where a sentence allows several readings, the one that the note's metric is more
+  likely to meet comes first, as long as it still excludes some metric (ruling 120). Where a stricter
+  reading was examined too, both are listed. "Better" and "worse" only say that the value of the metric
+  in question is greater or smaller.
+- "iff" means: exactly for these numbers. All verdicts are theorems without `sorry`; the files are in
+  `Trial/AxiomPool/` unless another folder is given.
+
+## 2. Several humans: whose power, and when
+
+`Trades*.lean`, `OwnTrade.lean`, `Transfers*.lean`, `AcrossHumans.lean`, `LaterLives.lean`,
+`Trial/Power/WeightedLives.lean`. A human's own long-term power is the value of the world with this one
+human.
+
+| Axiom | Sentence | The note's metric | The other orders |
+|---|---|---|---|
+| `AxiomLives` | It does not matter which human lives which life. | holds | hold |
+| `AxiomMoments` | In each situation it only matters how many humans have which power. | holds | iff `ξ = η`; iff `ξ = η = θ` |
+| `AxiomPareto` | The metric reads lives only through each human's own long-term power, and rises with it. | iff `ξ = η` | iff `ξ = θ`; holds |
+| `AxiomUnconcerned` | Which of two versions of some lives has the greater value does not depend on the lives of the others. | iff `ξ = η` | iff `ξ = θ`; holds |
+| `AxiomReplication` | With `k` times as many humans of every kind the value changes by `−c log₂ k`. | holds, `c = 1/ξ` | hold |
+| `AxiomTransferMoment` | Moving power, in one situation, from humans with more to humans with less raises the value. | holds | iff `ξ = η`; iff `ξ = η = θ` |
+| `AxiomTransferEvenly` | The same, if the same is moved in every situation. | holds | hold |
+| `AxiomTransferLives` | The same for own long-term power, whichever situations are touched. | iff `ξ = η` | hold |
+| `AxiomWeakerFirst g` | A gain of at least `g` bits for the weaker outweighs every loss of as many stronger. | iff `g ≥ 1/ξ` | also `ξ = η`; also `ξ = η = θ` |
+| `AxiomWeakerFirst 0` | *Any* gain of the weaker outweighs *any* loss of the stronger. | fails | fail |
+| `AxiomOwnTrade` | If humans change their own life and keep their own long-term power, the value stays. | iff `ξ = η` | iff `ξ = θ`; holds |
+| `AxiomTellsTrades` | The metric tells whether a later loss falls on the traders or on others who would have had the same. | fails | iff `ξ ≠ η`; iff not `ξ = η = θ` |
+| `AxiomTellsLosers` | The same, if the others may have had another later power. | holds | hold |
+| `AxiomCrossNotBetter` | From equal lives, to take later power from others is not better than to give up one's own. | holds, with equality | iff `ξ ≥ η` |
+| `AxiomCrossWorse` | From equal lives it is worse. | fails | iff `ξ > η` |
+| `AxiomCrossNeverBetter` | It is never better, from any lives with the same later powers. | holds, with equality | iff `ξ = η`; iff `ξ = η = θ` |
+| `AxiomNeutralNoGain` | If a trade with oneself changes nothing, the same trade against others is no gain. | iff `ξ = η` | iff `ξ ≥ η` |
+| `AxiomNeutralCostly` | … it is a loss. | fails | iff `ξ > η` |
+| `AxiomSmoothing` | Moving power from a later period with more to an earlier one with less raises the value (one group). | holds | hold |
+| `AxiomLaterLife r` | A change in `ω` lives counts as much as the same change, later by `t`, in `ω e^(r t)` lives. | iff `ξ = η` | iff `ξ = η` |
+
+`AddBits.lean`: a metric that adds up bits over humans, time and chance fails `AxiomTellsLosers`,
+`AxiomTransferMoment`, `AxiomTransferEvenly` and `AxiomReplication`.
+
+## 3. Chance and time
+
+`Chance*.lean`, `Recursion*.lean`, `OverTime.lean`, `Stretches.lean`, `FutureRates.lean`.
+
+| Axiom | Sentence | The note's metric | The other orders |
+|---|---|---|---|
+| `AxiomStatewise` | What is at least as good in every outcome, up to who lives which life, is at least as good. | holds | holds; iff `ξ = θ` |
+| `AxiomMixing` | A common part of two lotteries does not matter. | holds | holds; iff `ξ = θ` |
+| `AxiomFairCoin` | To let a fair coin decide who is worse off is not worse than to fix it. | holds, with equality | holds; iff `θ ≤ ξ` |
+| `AxiomFairCoinBetter` | … it is better. | fails | fails; iff `θ < ξ` |
+| `AxiomCommonFate` | If every human's chances stay the same, a common fate is not worse than different fates. | iff `η ≤ ξ` | iff `θ ≤ ξ`; holds |
+| `AxiomNoCatastrophe` | … it is not better: a chance that all are weak together does not pay. | iff `ξ ≤ η` | iff `ξ ≤ θ`; holds |
+| `AxiomEqualWorlds` | Where all humans live the same life, the metric ranks as for one of them alone. | holds | hold |
+| `AxiomGroups` | The values of two groups in one world fix the value of the whole. | iff `ξ = η` | iff `ξ = θ`; holds |
+| `AxiomTiming` | It does not matter when chance is resolved. | holds | hold |
+| `AxiomPast` | Only what can still come counts. | holds | hold |
+| `AxiomSameLater` | Two futures compare in the same way before and after a sure move. | holds | iff `ξ = η = θ` |
+| `AxiomRecursion` | The value is a function of the power now and of one mean of the next values (sure waits). | holds | iff `ξ = η = θ` |
+| `AxiomCutHumans` | What lies beyond a cut matters only through one value per human. | iff `ξ = η` | iff `ξ = η = θ`; iff `θ = η` |
+| `AxiomPrefix` | A common first stay does not matter. | holds | iff `ξ = η` |
+| `AxiomTimes` | Times at which two worlds agree do not matter. | holds | iff `ξ = η` |
+| `AxiomWeakPast` | Who had less before does not count for less now. | holds, with equality | iff `η ≤ ξ` |
+| `AxiomWeakPastMore` | Who had less before counts for more now. | fails | iff `η < ξ` |
+| `AxiomExchangeTimes` | What happens during two stays may be exchanged if they have the same discounted length. | holds | hold |
+| | The same for stays of the same duration. | fails | fail |
+| `AxiomStretch` | A stretch of time may be replaced if no human alone sees a difference (sure stretches). | iff `ξ = η` | hold |
+| `AxiomFutureEquity` | If the present gives up at most what every later time gains, and stays the stronger, that is not worse. | iff `1/2 ≤ e^(−r D)`, with `D` the longest present stay | at most under the same condition |
+| | The same for any gain of the later times. | fails for `D > 0` | fail |
+| `AxiomPrefixRates` | A common first stay does not matter, also if humans discount at different rates. | holds: it uses one rate for all | a metric with own rates iff `ξ = η` and all rates are equal |
+
+## 4. Births and deaths: who is counted
+
+`Trial/Power/Births*.lean`, `Newborn.lean`. The columns are four rules for who counts in the sum over the
+humans: all humans of the model (the note), those who are alive at some time, those alive in the
+situation in question, and those alive now.
+
+| Axiom | Sentence | all (the note) | ever alive | alive there | alive now |
+|---|---|---|---|---|---|
+| `AxiomDummy` | A human who is alive in no situation changes nothing. | fails | holds | holds | holds |
+| `AxiomAbsent` | A human who is alive in no situation that can still come changes nothing now. | fails | fails | holds | holds |
+| `AxiomDead` | The dead do not count. | fails | fails | holds | holds |
+| `AxiomUnborn` | The unborn do not count. | fails | fails | fails | holds |
+| `AxiomDeath` | An earlier death is no gain. | holds, equal | holds, equal | fails | holds, equal |
+| `AxiomDeathPasses` | An earlier death is no gain, also where the dying acted before: the dead have at most the power they would have had alive. | holds | holds | fails | holds |
+| `AxiomCutSet` | A model can be cut if the values at the cut are given for the same set of humans. | holds | holds | holds | holds |
+| `AxiomCutOwn` | It can be cut if the rule's own values at the cut are given. | holds | holds | holds | fails |
+| `AxiomSameOrder` | The robot ranks alike now and later. | holds | holds | holds | fails |
+| `AxiomNewborn` | Of two branches that run alike for all others, the one that gives humans who are not yet born more power has the greater value now. | holds | holds | holds | fails |
+| `AxiomNewbornNext` | The same from the next situation on, where the newborn already live. | holds | holds | holds | holds |
+| `AxiomLaterLoss` | A loss of power of humans who are not yet born is a loss now. | holds | holds | holds | fails |
+| `AxiomTradeLater` | A trade that takes later power from humans who are not yet born is no better than the same trade against one's own future. | holds, equal | holds, equal | holds, equal | fails |
+| `AxiomOneLevel c` | Births and deaths have one level: a birth into the power `x`, or to live on with `x` instead of dying, changes nothing exactly if `x = c`. | holds | fails | fails | fails |
+
+For one moment, `Trial/Power/BirthsMoment*.lean` has eleven more axioms (mere addition, repugnant and
+sadistic conclusion, critical levels and others) for the total, the mean and a critical level.
+
+## 5. What one human or one group can bring about
+
+`Others*.lean`, `Volumes.lean`, `Rewriting.lean`, `KeepOpen.lean`. A round with a second player is read
+through the human's menu against the believed behaviour of the other.
+
+| Axiom | Sentence | The note's metric | Another version |
+|---|---|---|---|
+| `AxiomRightsOnly` | Power follows from the rules of the game: every goal has the same chance for all beliefs about the other player. | fails | the guaranteed chance meets it |
+| `AxiomSameScope` | Which goals are within reach at all follows from the rules, for all beliefs that exclude no act of the other. | holds | fails for "within reach from the chance 1/2 on" |
+| `AxiomOthersLose` | If the other player loses options, no goal becomes less attainable. | fails | the guaranteed chance meets it |
+| `AxiomUncertain`, `AxiomUncertainPower` | Not to know which of two behaviours the other has does not help: no goal, and no power, above the greater of the two cases. | hold, the second for `ζ ≥ 1` | fails for the worst own act |
+| `AxiomAnnex` | To take over the decision of the other player does not lower power. | holds | fails for the worst own act |
+| `AxiomCoalition` | A group that decides jointly has at least the power of each member, for the same goals. | holds | fails for the worst own act |
+| `AxiomGroupAtMost` | The power of a group is at most the sum of the powers of its members, each times its number of humans. | fails for all numbers of humans | |
+| `AxiomGroupAtLeast` | It is at least this sum. | iff the two members stand for at most one human together | |
+| `AxiomNullHuman` | Humans without any choice do not change which of two situations has more power, if the same happens to them in both. | holds | |
+| `AxiomNullHumanAny` | The same without the condition. | fails for `ζ > 1` | iff all menus of one option have the same power |
+| `AxiomUncontrollable` | A goal that the human cannot influence does not change comparisons, if its chance is the same in both situations. | holds | |
+| `AxiomUncontrollableAny` | The same without the condition. | fails | |
+| `AxiomLessDemanding` | A less demanding goal is at least as attainable. | holds | fails for one who chooses in proportion to the chances |
+| `AxiomMediated` | Power through another agent is bounded by each link. | iff `ζ ≥ 1` | |
+| `AxiomDeathLeast` | A dead human has at most the power of the same human alive, who can also do nothing. | holds | fails for the worst own act |
+| `AxiomDeathLeastAny` | … at most the power of any living human. | fails for `ζ > 1` | holds for `ζ = 1`, equal volumes, no waiting |
+| `AxiomDefer` | To choose after an observation gives at least the power of choosing before it. | holds | fails for the worst own act |
+| `AxiomRewrite` | Rewriting a game changes nothing, if the goals and what the plans attain of them stay the same. | holds | fails for the number of options |
+| `AxiomAtOnce` | Several choices in a row, written as the one choice of a plan, give the same power. | fails: it also counts what is reached on the way | holds for the count of complete plays |
+| `AxiomSymmetric` | Two humans in symmetric positions have equal power. | holds | fails for the chance of one named outcome |
+| `AxiomKeepOpen` | Of two actions of the robot, one that keeps at least the same options open for every human at every later time gives at least as much long-term power. | holds | for each order iff the power of a menu grows with the menu; fails for the rise of power over time |
+
+`Volumes.lean`: the note's metric never rises when outcomes pass through a channel and their volumes with
+them, for `ζ ≥ 1`; for `0 < ζ < 1` it can.
+
+## 6. What is still to come, and what is open
+
+- To come: the other axioms on freedom of choice, and the axioms that need no goals (channels, information,
+  several rounds).
+- `AxiomCommonFate` and `AxiomNoCatastrophe` for `humansTimeChance` with `θ ≠ η`: only the necessity of
+  `θ ≤ ξ` and of `ξ ≤ θ` is proved.
+- `AxiomFutureEquity` for the orders that begin with the time of each life, with `ξ ≠ η`: whether the
+  condition suffices is not examined.
+- `AxiomSmoothing` holds for all three orders and all numbers; no metric that fails it is given in Lean.
+- `AxiomCrossNotBetter`, `AxiomTransferLives`, `AxiomSmoothing`, `AxiomLaterLife` and
+  `AxiomNeutralNoGain` are stated for worlds without chance.
+
+## 7. A pattern in the tables
+
+For `ξ = η = θ` the three orders are one metric (`Agree.lean`), and it meets every axiom of the
+Sections 2 and 3 whose condition is one on these exponents alone, except those that ask for a strict
+difference: `AxiomTellsTrades`, `AxiomCrossWorse`, `AxiomNeutralCostly`, `AxiomFairCoinBetter` and
+`AxiomWeakPastMore`.
+For `ξ ≠ η` the axioms divide the orders: those that look at each situation (`AxiomMoments`,
+`AxiomPrefix`, `AxiomTimes`, `AxiomSameLater`, `AxiomRecursion`) hold for the note's metric and fail for
+the orders through lives; those that look at each life (`AxiomPareto`, `AxiomUnconcerned`,
+`AxiomOwnTrade`, `AxiomTransferLives`, `AxiomGroups`) do the opposite for `timeChanceHumans`.

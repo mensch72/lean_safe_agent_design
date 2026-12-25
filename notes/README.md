@@ -55,6 +55,7 @@ of plan Version 2 (`Views/SG`, `Views/EFG`, `Views/Macro`, `Hierarchy/`, `Agents
 | `phase-b-embedding.md` | Phase B, task 3.1: the setting of the EMPO paper as a special case |
 | `phase-b-decision-rules.md` | Phase B, task 3.2: axioms on the robot's decision rule, and three readings of the paper's soft rule |
 | `constrained-rules.md` | rules of the robot constrained by long-term power (rulings 90 and 118): versions of the reference level, sixteen axioms, all verdicts, which axioms exclude each other, an example with several solutions, how much long-term power the rule can lose per choice and over a play |
+| `axiom-pool.md` | the pool of candidate axioms with numbers of humans (ruling 120; task 3.13): each axiom as a sentence, with verdicts for the metric of the published note and for other metrics; several humans, chance and time, births and deaths, one human and groups |
 | `error-bounds.md` | plan tasks 6.3 and 7.4: error bounds for discretised models and for models cut after `n` events |
 | `phase-b-certainty-equivalents.md` | Phase B, task 3.2: how a decision rule reads an uncertain successor |
 | `phase-b-trajectory-count.md` | Phase B, task 3.2 (b): the count of path goals with weights, and its verdicts on (I1) to (I7) |

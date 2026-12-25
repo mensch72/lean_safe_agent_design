@@ -5226,8 +5226,13 @@ user's choice among the candidates. Until then a formula appears here only as a 
   the proof that the note's count over several rounds is a count of goals on the menu of plans.
   Done: births, deaths and trades with those who come later (`Trial/Power/Births*.lean`,
   `Trial/AxiomPool/Newborn.lean`); volumes of goals behind a channel (`Volumes.lean`); rounds with a
-  second player and the power of groups (`Others.lean`, `OthersGames.lean`). The other groups
-  follow.
+  second player and the power of groups (`Others.lean`, `OthersGames.lean`); humans and goals
+  without influence, links and delays (`OthersGoals.lean`); rewriting a game and symmetric positions
+  (`Rewriting.lean`); options kept open (`KeepOpen.lean`); trades and transfers between humans
+  (`Trades*.lean`, `OwnTrade.lean`, `Transfers*.lean`, `AcrossHumans.lean`, `LaterLives.lean`);
+  chance and time (`Chance*.lean`, `Recursion*.lean`, `OverTime.lean`, `Stretches.lean`,
+  `FutureRates.lean`). All verdicts: `notes/axiom-pool.md`. To come: the rest on freedom of choice,
+  and the axioms without goals.
 
 *Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
 axioms in the library, as reviewed at Checkpoint 2; the necessity results for the levels GAC, IP and

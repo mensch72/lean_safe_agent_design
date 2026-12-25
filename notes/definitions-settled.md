@@ -306,6 +306,13 @@ An open point does not hold up work: the default is used, or the variants stand 
 | `Pool.through` | An outcome behind a channel gets as its volume the mean volume that flows to it. | Volumes given anew behind the channel. |
 | `Births.AxiomDeathPasses` | The dead have at most the power that they would have had alive; the others are not affected. | A number for the dead that is given in advance. |
 | `Births.AxiomTradeLater` | A trade against those who are not yet born is no better than the same trade against the own future. | "Worse": no rule considered here meets it. |
+| `Pool.alone` | A human's own long-term power is the value that the metric itself gives to the world with this one human. | A summary of a life that is given apart from the metric. |
+| `Pool.AxiomFairCoin`, `Pool.AxiomWeakPast`, `Pool.AxiomCrossNotBetter` | "Not worse" or "not better" where the sentence says "better" or "worse"; the note's metric meets these with equality. | The strict forms stand beside them; the note's metric fails them. |
+| `Pool.AxiomWeakerFirst g` | A gain counts from `g` bits on; `g = 0` is the sentence itself. | |
+| `Pool.AxiomExchangeTimes` | The length of a stay is measured as the metric discounts time. | The duration; then the note's metric fails. |
+| `Pool.AxiomFutureEquity D` | The present stay lasts at most `D`, and gives up at most what every later time gains. | Any gain; then the note's metric fails for `D > 0`. |
+| `Pool.AxiomKeepOpen` | "At every later time" compares two uncertain futures through one law of pairs of courses with equal times. | |
+| `Pool.AxiomRewrite` | Two forms of a game are the same if their goals, with volumes, correspond and mixtures of plans attain them to the same mean degrees. | All choices written as one choice of a plan, with complete plays as outcomes (`Pool.AxiomAtOnce`), which the note's metric fails. |
 
 ## 23. Active inference and satisficing
 
