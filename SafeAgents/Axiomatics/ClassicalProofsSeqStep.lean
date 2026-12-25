@@ -30,26 +30,31 @@ open Set Function
 /-- **The hypotheses of Q1 for sequences, bundled** (a device of the proof), for a finite index
 type in which any two coordinates leave a third.
 
+* `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable equality
 * `ι`: the coordinates
 * `S`: the set of the entries
 * `Φ`: the function on the points `ι → ℝ`
 
-The fields: `S` is an interval; `Φ` is continuous on the points with entries in `S`, strictly
-increasing in each entry, and orders two points with a common entry independently of that entry;
-and for any two coordinates there is a third. -/
+The result is the proposition that all five fields hold. -/
 structure SepData {ι : Type} [Fintype ι] [DecidableEq ι] (S : Set ℝ) (Φ : (ι → ℝ) → ℝ) :
     Prop where
+  /-- `S` is an interval. -/
   ord : S.OrdConnected
+  /-- `Φ` is continuous on the points with entries in `S`. -/
   cont : ContinuousOn Φ {x | ∀ i, x i ∈ S}
+  /-- `Φ` is strictly increasing in each entry. -/
   mono : ∀ (i : ι) (x : ι → ℝ) (a b : ℝ), (∀ j, x j ∈ S) → a ∈ S → b ∈ S → a < b →
     Φ (update x i a) < Φ (update x i b)
+  /-- `Φ` orders two points with a common entry independently of that entry. -/
   indep : ∀ (i : ι) (x y : ι → ℝ) (a b : ℝ), (∀ j, x j ∈ S) → (∀ j, y j ∈ S) → a ∈ S → b ∈ S →
     (Φ (update x i a) < Φ (update y i a) ↔ Φ (update x i b) < Φ (update y i b))
+  /-- For any two coordinates there is a third. -/
   third : ∀ i j : ι, ∃ l, l ≠ i ∧ l ≠ j
 
 /-- **The step `a → b` in the coordinate `i` is at most the step `c → d` in `j`** (a device of the
 proof): going up from `a` to `b` in `i` and down from `d` to `c` in `j` does not raise `Φ`.
 
+* `[DecidableEq ι]`: the type of the coordinates, with decidable equality
 * `ι`: the coordinates
 * `S`, `Φ`: the set of the entries and the function
 * `i`, `a`, `b`: the first step
@@ -62,20 +67,25 @@ def StepLe {ι : Type} [DecidableEq ι] (S : Set ℝ) (Φ : (ι → ℝ) → ℝ
 
 /-- **A unit of length in every coordinate** (a device of the proof): matched steps `s → r i`.
 
+* `[DecidableEq ι]`: the type of the coordinates, with decidable equality
 * `ι`: the coordinates
 * `S`, `Φ`: the set of the entries and the function
 * `s`: the common start
 * `r`: the ends, one per coordinate
 
-The fields: the ends are in `S`, above `s`, and the steps of two coordinates match. -/
+The result is the proposition that all three fields hold. -/
 structure IsRuler {ι : Type} [DecidableEq ι] (S : Set ℝ) (Φ : (ι → ℝ) → ℝ) (s : ℝ) (r : ι → ℝ) :
     Prop where
+  /-- The ends are in `S`. -/
   mem : ∀ i, r i ∈ S
+  /-- The ends are above the start. -/
   lt : ∀ i, s < r i
+  /-- The units of two coordinates match. -/
   eq : ∀ i j, i ≠ j → StepLe S Φ i s (r i) j s (r j)
 
 /-- `b` is at most one unit above `a` in the coordinate `i`.
 
+* `[DecidableEq ι]`: the type of the coordinates, with decidable equality
 * `ι`, `S`, `Φ`, `s`, `r`: as in `IsRuler`
 * `i`, `a`, `b`: the coordinate and the two points
 
@@ -85,6 +95,7 @@ def SmallR {ι : Type} [DecidableEq ι] (S : Set ℝ) (Φ : (ι → ℝ) → ℝ
 
 /-- `b` is at least one unit above `a` in the coordinate `i`.
 
+* `[DecidableEq ι]`: the type of the coordinates, with decidable equality
 * `ι`, `S`, `Φ`, `s`, `r`: as in `IsRuler`
 * `i`, `a`, `b`: the coordinate and the two points
 
@@ -99,6 +110,11 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι] {S : Set ℝ} {Φ : (ι → �
 omit [Fintype ι] in
 /-- a point with entries in `S` keeps them when one entry is replaced.
 
+* `ι`, `[DecidableEq ι]`: the type of the coordinates, with decidable equality
+* `S`: the set of the entries
+* `k`: a coordinate
+* `x`: a point, given by its entries
+* `a`: a point of `S`
 * `hx`, `ha`: the entries of `x` and the new entry `a` are in `S`
 * `i`: the coordinate
 
@@ -111,6 +127,12 @@ theorem upd {x : ι → ℝ} (hx : ∀ k, x k ∈ S) {a : ℝ} (ha : a ∈ S) (i
 
 /-- `Φ` is monotone in two entries.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `i`, `j`: coordinates
+* `z`: a point, given by its entries
+* `b`, `b'`, `c`, `c'`: points of `S`
 * `H`: the hypotheses of Q1
 * `hij`: the coordinates `i` and `j` differ
 * `hz`, `hb`, `hb'`, `hc`, `hc'`: all entries are in `S`
@@ -132,6 +154,10 @@ theorem mono_two (H : SepData S Φ) {i j : ι} (hij : i ≠ j) {z : ι → ℝ} 
 
 /-- `Φ` is monotone in all entries together.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `x`, `y`: points, given by their entries
 * `H`: the hypotheses of Q1
 * `hx`, `hy`: the entries of `x` and `y` are in `S`
 * `h`: `x ≤ y` entry by entry
@@ -158,6 +184,11 @@ theorem mono_all (H : SepData S Φ) {x y : ι → ℝ} (hx : ∀ k, x k ∈ S) (
 
 /-- `Φ` is strictly monotone when one entry rises and none falls.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `j`: a coordinate
+* `x`, `y`: points, given by their entries
 * `H`: the hypotheses of Q1
 * `hx`, `hy`: the entries of `x` and `y` are in `S`
 * `h`: `x ≤ y` entry by entry
@@ -176,6 +207,12 @@ theorem lt_all (H : SepData S Φ) {x y : ι → ℝ} (hx : ∀ k, x k ∈ S) (hy
 
 /-- **One setting of the other coordinates decides** whether a step is at most another one.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `i`, `j`: coordinates
+* `z`: a point, given by its entries
+* `a`, `b`, `c`, `d`: points of `S`
 * `H`: the hypotheses of Q1
 * `hij`: the coordinates differ
 * `ha`, `hb`, `hc`, `hd`, `hz`: all entries are in `S`
@@ -219,6 +256,11 @@ theorem stepLe_of_one (H : SepData S Φ) {i j : ι} (hij : i ≠ j) {a b c d : �
 
 /-- Of two steps in different coordinates one is at most the other.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `i`, `j`: coordinates
+* `a`, `b`, `c`, `d`: points of `S`
 * `H`: the hypotheses of Q1
 * `hij`: the coordinates differ
 * `ha`, `hb`, `hc`, `hd`: the points are in `S`
@@ -235,9 +277,14 @@ theorem stepLe_total (H : SepData S Φ) {i j : ι} (hij : i ≠ j) {a b c d : �
 
 /-- **Transitivity over three coordinates.**
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `i`, `j`, `l`: coordinates
+* `a`, `b`, `c`, `d`, `e`, `f`: points of `S`
 * `H`: the hypotheses of Q1
 * `hij`, `hjl`, `hil`: the coordinates `i`, `j`, `l` differ
-* `ha`, `hb`, `hc`, `hd`, `he`, `hf`: the points are in `S`
+* `ha`, `hb`, `hc`, `he`, `hf`: the points are in `S`
 * `h1`, `h2`: the first step is at most the second, the second at most the third
 
 The result: the first step is at most the third. -/
@@ -261,6 +308,11 @@ theorem stepLe_trans (H : SepData S Φ) {i j l : ι} (hij : i ≠ j) (hjl : j �
 
 /-- a smaller first step or a larger second step keeps the relation.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `i`, `j`: coordinates
+* `a`, `a'`, `b`, `b'`, `c`, `c'`, `d`, `d'`: points of `S`
 * `H`: the hypotheses of Q1
 * `hij`: the coordinates differ
 * `ha`, `ha'`, `hb`, `hb'`, `hc`, `hc'`, `hd`, `hd'`: the points are in `S`
@@ -277,6 +329,11 @@ theorem stepLe_mono (H : SepData S Φ) {i j : ι} (hij : i ≠ j) {a a' b b' c c
 
 /-- a step that is at least a step up goes up.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `i`, `j`: coordinates
+* `a`, `b`, `c`, `d`: points of `S`
 * `H`: the hypotheses of Q1
 * `hij`: the coordinates differ
 * `ha`, `hb`, `hc`, `hd`: the points are in `S`
@@ -297,6 +354,11 @@ theorem lt_of_stepLe (H : SepData S Φ) {i j : ι} (hij : i ≠ j) {a b c d : �
 
 /-- the continuity of `Φ` in one entry, the entry of another coordinate fixed.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `z`: a point, given by its entries
+* `c`: a point of `S`
 * `H`: the hypotheses of Q1
 * `i`, `l`: the coordinate that moves and the one that is fixed
 * `hz`, `hc`: the entries of `z` and the entry `c` of `l` are in `S`
@@ -311,6 +373,11 @@ theorem cont_line (H : SepData S Φ) (i l : ι) {z : ι → ℝ} (hz : ∀ k, z 
 
 /-- **An exact copy** of a step in another coordinate, where there is room for it.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `i`, `l`: coordinates
+* `a`, `b`, `c`, `d`: points of `S`
 * `H`: the hypotheses of Q1
 * `hil`: the coordinates differ
 * `ha`, `hb`, `hc`, `hd`: the points are in `S`
@@ -337,6 +404,11 @@ theorem exists_exact (H : SepData S Φ) {i l : ι} (hil : i ≠ l) {a b c d : �
 
 /-- **A small step** in one coordinate, at most a given step up in another one.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `i`, `l`: coordinates
+* `a`, `b`, `c`, `d`: points of `S`
 * `H`: the hypotheses of Q1
 * `hil`: the coordinates differ
 * `ha`, `hb`, `hc`, `hd`: the points are in `S`
@@ -355,6 +427,11 @@ theorem exists_small (H : SepData S Φ) {i l : ι} (hil : i ≠ l) {a b c d : �
 /-- **A finite chain of small steps**: an interval in one coordinate is covered by finitely many
 steps, each at most a given step up in another coordinate.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `i`, `l`: coordinates
+* `a`, `b`, `c`, `d`: points of `S`
 * `H`: the hypotheses of Q1
 * `hil`: the coordinates differ
 * `ha`, `hb`, `hc`, `hd`: the points are in `S`
@@ -389,6 +466,12 @@ theorem exists_chain (H : SepData S Φ) {i l : ι} (hil : i ≠ l) {a b c d : �
 
 /-- one other coordinate decides `SmallR`.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `i`, `l`: coordinates
+* `s`, `r`: the start of the units and their ends, one per coordinate
+* `a`, `b`: points of `S`
 * `H`, `hr`, `hs`: the hypotheses of Q1, and `r` is a ruler from `s ∈ S`
 * `ha`, `hb`: the points are in `S`
 * `hl`: the coordinate `l` differs from `i`
@@ -404,6 +487,12 @@ theorem smallR_of_one (H : SepData S Φ) {s : ℝ} {r : ι → ℝ} (hr : IsRule
 
 /-- one other coordinate decides `BigR`.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `i`, `l`: coordinates
+* `s`, `r`: the start of the units and their ends, one per coordinate
+* `a`, `b`: points of `S`
 * `H`, `hr`, `hs`: the hypotheses of Q1, and `r` is a ruler from `s ∈ S`
 * `ha`, `hb`: the points are in `S`
 * `hl`: the coordinate `l` differs from `i`
@@ -420,7 +509,13 @@ theorem bigR_of_one (H : SepData S Φ) {s : ℝ} {r : ι → ℝ} (hr : IsRuler 
 /-- **The trade**: a step of at most one unit in one coordinate is at most a step of at least one
 unit in another one.
 
-* `H`, `hr`, `hs`: the hypotheses of Q1, and `r` is a ruler from `s ∈ S`
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `i`, `j`: coordinates
+* `s`, `r`: the start of the units and their ends, one per coordinate
+* `a`, `b`, `c`, `d`: points of `S`
+* `H`, `hs`: the hypotheses of Q1, and the start `s` of the units is in `S`
 * `hij`: the coordinates differ
 * `ha`, `hb`, `hc`, `hd`: the points are in `S`
 * `h1`, `h2`: `a → b` is at most one unit in `i`, `c → d` at least one unit in `j`
@@ -434,6 +529,10 @@ theorem trade (H : SepData S Φ) {s : ℝ} {r : ι → ℝ} (hs : s ∈ S) {i j 
 
 /-- the relations of a ruler are a step size.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `s`, `r`: the start of the units and their ends, one per coordinate
 * `H`, `hr`, `hs`: the hypotheses of Q1, and `r` is a ruler from `s ∈ S`
 * `i`: the coordinate
 
@@ -473,6 +572,11 @@ theorem stepPair (H : SepData S Φ) {s : ℝ} {r : ι → ℝ} (hr : IsRuler S �
 or goes down by at least `q k` units (and `p k = 0`), and the units up are fewer than the units
 down, then `Φ` falls.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `s`, `r`: the start of the units and their ends, one per coordinate
+* `p`, `q`: numbers of units, one per coordinate
 * `H`, `hr`, `hs`: the hypotheses of Q1, and `r` is a ruler from `s ∈ S`
 * `N`: the number of the units up
 * `x`, `x'`: the two points; `p`, `q`: the units up and down

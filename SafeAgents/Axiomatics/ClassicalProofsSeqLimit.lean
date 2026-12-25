@@ -26,6 +26,11 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι] {S : Set ℝ} {Φ : (ι → �
 
 /-- **Units of length that tend to zero.**
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`, `[Nonempty ι]`: the type of the coordinates, finite, with
+  decidable equality, not empty
+* `S`, `Φ`: the set of the entries and the function
+* `s`: a point of `S`
+* `s₁`: points of `S`
 * `H`: the hypotheses of Q1
 * `hs`, `hs₁`, `h`: two points `s < s₁` of `S`
 
@@ -90,6 +95,11 @@ theorem exists_rulers [Nonempty ι] (H : SepData S Φ) {s s₁ : ℝ} (hs : s �
 
 /-- finitely many units cover an interval.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `s`, `r`: the start of the units and their ends, one per coordinate
+* `a`, `b`: points of `S`
 * `H`, `hr`, `hs`: the hypotheses of Q1, and `r` is a ruler from `s ∈ S`
 * `i`: the coordinate
 * `ha`, `hb`, `hab`: `a ≤ b` in `S`
@@ -112,6 +122,11 @@ theorem exists_cov (H : SepData S Φ) {s : ℝ} {r : ι → ℝ} (hr : IsRuler S
 /-- the covering numbers of an interval in one coordinate are bounded by those of a step up in
 another one, uniformly in the unit.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `i`, `j`: coordinates
+* `a`, `b`, `c`, `d`: points of `S`
 * `H`: the hypotheses of Q1
 * `hij`: the coordinates differ
 * `ha`, `hb`, `hab`: `a < b` in `S`
@@ -163,6 +178,10 @@ theorem covNum_comparable_of_ne (H : SepData S Φ) {i j : ι} (hij : i ≠ j) {a
 
 /-- **The covering numbers of two intervals are comparable**, uniformly in the unit.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `a`, `b`, `c`, `d`: points of `S`
 * `H`: the hypotheses of Q1
 * `i`, `j`: the coordinates of the two intervals
 * `ha`, `hb`, `hab`: `a < b` in `S`
@@ -186,6 +205,11 @@ theorem covNum_comparable (H : SepData S Φ) (i j : ι) {a b c d : ℝ} (ha : a 
 
 /-- **The measure of an interval in each coordinate.**
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`, `[Nonempty ι]`: the type of the coordinates, finite, with
+  decidable equality, not empty
+* `S`, `Φ`: the set of the entries and the function
+* `s`: a point of `S`
+* `s₁`: points of `S`
 * `H`: the hypotheses of Q1
 * `hs`, `hs₁`, `h`: two points `s < s₁` of `S`
 

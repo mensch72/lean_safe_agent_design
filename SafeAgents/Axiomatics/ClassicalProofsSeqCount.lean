@@ -32,16 +32,22 @@ and "at least one step above", with the properties that the counting uses.
 * `Sm`: `Sm a b` says that `b` is at most one step above `a`
 * `Bg`: `Bg a b` says that `b` is at least one step above `a`
 
-The fields: no move is at most a step; both relations are monotone in the ends; a full step goes
-up; what is at most a step above `a` is below what is at least a step above `a`; and where `b` is
-more than a step above `a`, there is a point exactly one step above `a`, not above `b`. -/
+The result is the proposition that all seven fields hold. -/
 structure StepPair (S : Set ℝ) (Sm Bg : ℝ → ℝ → Prop) : Prop where
+  /-- No move is at most one step. -/
   refl : ∀ a ∈ S, Sm a a
+  /-- A higher start keeps "at most one step". -/
   sm_left : ∀ a ∈ S, ∀ a' ∈ S, ∀ b ∈ S, a ≤ a' → Sm a b → Sm a' b
+  /-- A lower start keeps "at least one step". -/
   bg_left : ∀ a ∈ S, ∀ a' ∈ S, ∀ b ∈ S, a' ≤ a → Bg a b → Bg a' b
+  /-- A higher end keeps "at least one step". -/
   bg_right : ∀ a ∈ S, ∀ b ∈ S, ∀ b' ∈ S, b ≤ b' → Bg a b → Bg a b'
+  /-- A full step goes up. -/
   bg_lt : ∀ a ∈ S, ∀ b ∈ S, Bg a b → a < b
+  /-- What is at most a step above `a` is not above what is at least a step above `a`. -/
   le_of : ∀ a ∈ S, ∀ c ∈ S, ∀ d ∈ S, Sm a c → Bg a d → c ≤ d
+  /-- If `b` is more than a step above `a`, some point not above `b` is exactly one step above
+  `a`. -/
   exact : ∀ a ∈ S, ∀ b ∈ S, ¬ Sm a b → ∃ c ∈ S, Sm a c ∧ Bg a c ∧ c ≤ b
 
 /-- `m` steps, each at most one step long, lead from `a` to at least `b`.
@@ -77,6 +83,9 @@ variable {S : Set ℝ} {Sm Bg : ℝ → ℝ → Prop}
 
 /-- a covering from `a` covers from every higher start.
 
+* `S`, `Sm`, `Bg`: the points and the relations "at most" and "at least one step above"
+* `a`, `a'`, `b`: points of `S`
+* `m`: a number of steps
 * `h`: the properties of the step size
 * `ha`, `ha'`, `haa`: `a ≤ a'` in `S`
 * the last argument: a covering of `[a, b]` by `m` steps
@@ -90,6 +99,8 @@ theorem covN_left (h : StepPair S Sm Bg) {m : ℕ} {a a' b : ℝ} (ha : a ∈ S)
 
 /-- any number of steps covers an end that is not above the start.
 
+* `S`, `Sm`, `Bg`: the points and the relations "at most" and "at least one step above"
+* `a`, `b`: points of `S`
 * `h`: the properties of the step size
 * `m`: the number of steps
 * `ha`, `hb`: `a ∈ S` and `b ≤ a`
@@ -103,6 +114,8 @@ theorem covN_of_le (h : StepPair S Sm Bg) (m : ℕ) {a b : ℝ} (ha : a ∈ S) (
 
 /-- coverings add up.
 
+* `S`, `Sm`, `Bg`: the points and the relations "at most" and "at least one step above"
+* `a`, `b`, `c`: points of `S`
 * `h`: the properties of the step size
 * `m`, `k`: the numbers of steps (implicit)
 * `ha`, `hb`: `a` and `b` are in `S`
@@ -119,6 +132,9 @@ theorem covN_add (h : StepPair S Sm Bg) {m k : ℕ} {a b c : ℝ} (ha : a ∈ S)
 
 /-- a packing lies between its ends.
 
+* `S`, `Sm`, `Bg`: the points and the relations "at most" and "at least one step above"
+* `a`, `b`: points of `S`
+* `m`: a number of steps
 * `h`: the properties of the step size
 * `hb`: the end `b` is in `S`
 * the last argument: a packing of `m` steps in `[a, b]`
@@ -132,6 +148,9 @@ theorem packN_le (h : StepPair S Sm Bg) {m : ℕ} {a b : ℝ} (hb : b ∈ S) :
 
 /-- a packing in `[a, b]` is one in every larger interval.
 
+* `S`, `Sm`, `Bg`: the points and the relations "at most" and "at least one step above"
+* `a`, `a'`, `b`, `b'`: points of `S`
+* `m`: a number of steps
 * `h`: the properties of the step size
 * `hb`, `hb'`: the ends `b` and `b'` are in `S`
 * `haa`, `hbb`: `a' ≤ a` and `b ≤ b'`
@@ -147,6 +166,8 @@ theorem packN_mono (h : StepPair S Sm Bg) {m : ℕ} {a a' b b' : ℝ} (hb : b �
 
 /-- packings add up.
 
+* `S`, `Sm`, `Bg`: the points and the relations "at most" and "at least one step above"
+* `a`, `b`, `c`: points of `S`
 * `h`: the properties of the step size
 * `m`, `k`: the numbers of steps (implicit)
 * `hb`, `hc`: `b` and `c` are in `S`
@@ -161,6 +182,9 @@ theorem packN_add (h : StepPair S Sm Bg) {m k : ℕ} {a b c : ℝ} (hb : b ∈ S
 
 /-- the first step of a packing.
 
+* `S`, `Sm`, `Bg`: the points and the relations "at most" and "at least one step above"
+* `a`, `b`: points of `S`
+* `m`: a number of steps
 * `h`: the properties of the step size
 * `ha`, `hb`: the ends are in `S`
 * the last argument: a packing of `m + 1` steps in `[a, b]`
@@ -178,6 +202,8 @@ theorem packN_uncons (h : StepPair S Sm Bg) {m : ℕ} {a b : ℝ} (ha : a ∈ S)
 
 /-- **A packing is never longer than a covering.**
 
+* `S`, `Sm`, `Bg`: the points and the relations "at most" and "at least one step above"
+* `a`, `b`: points of `S`
 * `h`: the properties of the step size
 * `m`, `k`: the numbers of steps (implicit)
 * `ha`, `hb`: the ends are in `S`
@@ -205,6 +231,8 @@ theorem packN_le_covN (h : StepPair S Sm Bg) {m k : ℕ} {a b : ℝ} (ha : a ∈
 
 /-- **What `m` steps do not cover holds `m` full steps.**
 
+* `S`, `Sm`, `Bg`: the points and the relations "at most" and "at least one step above"
+* `a`, `b`: points of `S`
 * `h`: the properties of the step size
 * `m`: the number of steps (implicit)
 * `ha`, `hb`: the ends are in `S`
@@ -225,6 +253,8 @@ theorem packN_of_not_covN (h : StepPair S Sm Bg) {m : ℕ} {a b : ℝ} (ha : a �
 
 /-- the covering number covers.
 
+* `S`, `Sm`: the points and the relation "at most one step above"
+* `a`, `b`: points of `S`
 * `hex`: some number of steps covers `[a, b]`
 
 The result is the covering of `[a, b]` by `covNum S Sm a b` steps. -/
@@ -233,6 +263,8 @@ theorem covN_covNum {a b : ℝ} (hex : ∃ m, covN S Sm m a b) : covN S Sm (covN
 
 /-- one step fewer than the covering number fit as full steps.
 
+* `S`, `Sm`, `Bg`: the points and the relations "at most" and "at least one step above"
+* `a`, `b`: points of `S`
 * `h`: the properties of the step size
 * `ha`, `hb`, `hab`: `a ≤ b` in `S`
 
@@ -245,6 +277,8 @@ theorem packN_covNum (h : StepPair S Sm Bg) {a b : ℝ} (ha : a ∈ S) (hb : b �
 
 /-- the covering number is subadditive.
 
+* `S`, `Sm`, `Bg`: the points and the relations "at most" and "at least one step above"
+* `a`, `b`, `c`: points of `S`
 * `h`: the properties of the step size
 * `ha`, `hb`: `a` and `b` are in `S`
 * `h1`, `h2`: some numbers of steps cover `[a, b]` and `[b, c]`
@@ -257,6 +291,8 @@ theorem covNum_add_le (h : StepPair S Sm Bg) {a b c : ℝ} (ha : a ∈ S) (hb : 
 
 /-- the covering number is superadditive up to 2.
 
+* `S`, `Sm`, `Bg`: the points and the relations "at most" and "at least one step above"
+* `a`, `b`, `c`: points of `S`
 * `h`: the properties of the step size
 * `ha`, `hb`, `hc`, `hab`, `hbc`: `a ≤ b ≤ c` in `S`
 * `h3`: some number of steps covers `[a, c]`

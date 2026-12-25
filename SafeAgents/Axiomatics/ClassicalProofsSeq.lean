@@ -26,6 +26,9 @@ open Set Function Filter Topology
 
 /-- a function on an interval has arbitrarily small increments over steps up.
 
+* `s`: a point of `S`
+* `ε`: the bound
+* `s₁`: points of `S`
 * `S`, `g`: the interval and the function (implicit)
 * `hS`: `S` is an interval
 * `hs`, `hs₁`, `h`: two points `s < s₁` of `S`
@@ -58,6 +61,8 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι] {S : Set ℝ} {Φ : (ι → �
 
 /-- a sum of functions of the entries after one entry is replaced.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
 * `f`: the functions, one per coordinate
 * `y`, `i`, `a`: the point, the coordinate and the new entry
 
@@ -74,6 +79,11 @@ theorem sum_upd (f : ι → ℝ → ℝ) (y : ι → ℝ) (i : ι) (a : ℝ) :
 /-- **Functions of the entries from the measure**: strictly increasing `f i` whose sum does not
 fall when `Φ` does not fall.
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`, `[Nonempty ι]`: the type of the coordinates, finite, with
+  decidable equality, not empty
+* `S`, `Φ`: the set of the entries and the function
+* `s`: a point of `S`
+* `s₁`: points of `S`
 * `H`: the hypotheses of Q1
 * `hs`, `hs₁`, `h`: two points `s < s₁` of `S`
 
@@ -111,6 +121,11 @@ theorem exists_scales [Nonempty ι] (H : SepData S Φ) {s s₁ : ℝ} (hs : s �
 
 /-- **The sum orders the points as `Φ` does.**
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `x`, `x'`: points, given by their entries
+* `f`: the functions, one per coordinate
 * `H`: the hypotheses of Q1
 * `hf`: the functions `f i` are strictly increasing on `S`
 * `hle`: their sum does not fall when `Φ` does not fall
@@ -150,6 +165,12 @@ theorem order_iff (H : SepData S Φ) {f : ι → ℝ → ℝ} (hf : ∀ i, Stric
 
 /-- **The functions `f i` are continuous.**
 
+* `ι`, `[Fintype ι]`, `[DecidableEq ι]`: the type of the coordinates, finite, with decidable
+  equality
+* `S`, `Φ`: the set of the entries and the function
+* `s`: a point of `S`
+* `s₁`: points of `S`
+* `f`: the functions, one per coordinate
 * `H`: the hypotheses of Q1
 * `hiff`: the sum of the `f i` orders the points as `Φ` does
 * `hs`, `hs₁`, `h`: two points `s < s₁` of `S`

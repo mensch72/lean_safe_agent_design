@@ -39,6 +39,8 @@ local notation "Indep(" S ", " Φ ")" => ∀ ℓ₁ ∈ finLotteries S, ∀ ℓ�
 
 /-- Substitution: equally good lotteries may replace each other in a mixture.
 
+* `α`: the weight
+* `ℓ₁`, `ℓ₂`, `ρ`: lotteries
 * `S`, `Φ`: the outcomes and the function (implicit)
 * `hind`: independence
 * `h₁`, `h₂`, `hρ`: `ℓ₁`, `ℓ₂` and `ρ` are lotteries on `S`
@@ -74,6 +76,7 @@ theorem lotteryExp_affine (f : ℝ → ℝ) (A B : ℝ) {ℓ : ℝ →₀ ℝ} (
 /-- **Calibration on `[a, b]`**: every lottery on `S ∩ [a, b]` is as good as the mixture of `δ_b`
 and `δ_a` whose weight on `b` is the expectation of the weights `p` of its sure outcomes.
 
+* `a`, `b`: points of `S`
 * `S`, `Φ`: the outcomes and the function (implicit)
 * `hmono`: `Φ` is strictly increasing on the sure outcomes
 * `hmix`: `Φ` is continuous along mixtures
@@ -137,6 +140,7 @@ theorem lottery_calibrate (hmono : ∀ x ∈ S, ∀ y ∈ S, x < y → Φ δ(x) 
 /-- **A normalised scale on `[a, b]`**: a function `q` with `q s₀ = 0` and `q s₁ = 1` whose
 expectation orders the lotteries on `S ∩ [a, b]` as `Φ` does.
 
+* `a`, `b`, `s₀`, `s₁`: points of `S`
 * `S`, `Φ`: the outcomes and the function (implicit)
 * `hmono`, `hmix`, `hind`: `Φ` is strictly increasing on the sure outcomes, continuous along
   mixtures, and independent
@@ -176,14 +180,16 @@ theorem lottery_scale (hmono : ∀ x ∈ S, ∀ y ∈ S, x < y → Φ δ(x) < Φ
 
 /-- **The normalised scales of two intervals agree** at every common point.
 
+* `s₀`, `s₁`: points of `S`
 * `S`, `Φ`: the outcomes and the function (implicit)
 * `hmono`, `hmix`, `hind`: `Φ` is strictly increasing on the sure outcomes, continuous along
   mixtures, and independent
 * `h₀`, `h₁`, `h₀₁`: `s₀ < s₁` are in `S`
 * `x`, `hx`: a point of `S`
-* `T`, `T'`: two sets of outcomes (implicit); `hT`, `hT'`: they contain the points of `S` between
-  `min x s₀` and `max x s₁`
-* `q`, `q'`: two scales (implicit); `q0`, `q1`, `q0'`, `q1'`: both are 0 at `s₀` and 1 at `s₁`
+* `T`, `T'`: two sets of outcomes (implicit)
+* `hT`, `hT'`: they contain the points of `S` between `min x s₀` and `max x s₁`
+* `q`, `q'`: two scales (implicit)
+* `q0`, `q1`, `q0'`, `q1'`: both scales are 0 at `s₀` and 1 at `s₁`
 * `hq`, `hq'`: their expectations order the lotteries on `T` and on `T'` as `Φ` does
 
 The result: `q x = q' x`. -/

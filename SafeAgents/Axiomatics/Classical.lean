@@ -9,7 +9,13 @@ The representation results of plan task 3.8 as named hypotheses: `QuasiArithRepS
 source and the result of the check against it (14 December 2026) in its docstring; a theorem that
 uses one takes it as an explicit argument. The fifth statement of the trial,
 `InvariantGeneratorScale`, is stronger than its sources and so is not a named hypothesis (rule 8a);
-it stays a trial statement.
+it is a theorem, `invariantGeneratorScale_holds` (`ClassicalProofsScale.lean`).
+
+**All four are proved in Lean** (24 and 25 December 2026), with the standard axioms only:
+`quasiArithRepSeq_holds` (`ClassicalProofsSeq.lean`), `quasiArithRepLottery_holds`
+(`ClassicalProofsLottery.lean`), `invariantGeneratorShift_holds` (`ClassicalProofsShift.lean`) and
+`additiveOuter_holds` (`ClassicalProofs.lean`). The theorems that use them keep them as arguments
+(rule 8a); corollaries without them are in `SafeAgents/Power/Axioms/Uncond*.lean`.
 
 Moved from `Trial/Power/Axioms/FirstTheorems.lean` in Phase A, step 1 (`notes/phase-a-move.md`),
 with names, statements, proofs and documentation comments unchanged. Specification: plan task 2.1
@@ -31,7 +37,7 @@ Press, 1960, Theorem 3 (for a continuous complete preorder on a product of at le
 connected separable spaces with independent factors).  Checked (14 December 2026): implied by
 that theorem (seen in Cowles Foundation Discussion Paper No. 76, 1959), which asks more than two
 essential factors and independence of every subset of factors; its uniqueness clause is not
-stated here.
+stated here.  Proved in Lean: `quasiArithRepSeq_holds` (`ClassicalProofsSeq.lean`).
 
 The claim has no parameters; inside it, for every length `n ≥ 3`, every interval `S`
 (`S.OrdConnected`) and every function `Φ` on the points `x : Fin n → ℝ` with entries in `S`, the
@@ -76,7 +82,8 @@ Source: J. von Neumann and O. Morgenstern, *Theory of Games and Economic Behavio
 Princeton University Press, 1947, Appendix; in the form for mixture sets, I. N. Herstein and
 J. Milnor, "An axiomatic approach to measurable utility", *Econometrica* 21 (1953), Theorem 8.
 Checked (14 December 2026; the source seen in secondary accounts only): implied by Theorem 8;
-`S.OrdConnected` is not needed, and the uniqueness clause is not stated here.
+`S.OrdConnected` is not needed, and the uniqueness clause is not stated here.  Proved in Lean:
+`quasiArithRepLottery_holds` (`ClassicalProofsLottery.lean`).
 
 The claim has no parameters; inside it, for every interval `S` and every function `Φ` on the
 finitely supported real functions (read on `finLotteries S`), the hypotheses are: on the sure
@@ -108,7 +115,8 @@ an exponential function, up to an affine change.
 
 Source: J. Pfanzagl, "A general theory of measurement: applications to utility", *Naval
 Research Logistics Quarterly* 6 (1959), as cited by the EMPO paper (not seen).  Checked (14
-December 2026): implied by Nagumo (1930), §6, "Satz", on the same domain.
+December 2026): implied by Nagumo (1930), §6, "Satz", on the same domain.  Proved in Lean:
+`invariantGeneratorShift_holds` (`ClassicalProofsShift.lean`).
 
 The claim has no parameters; inside it, for every continuous strictly increasing `f : ℝ → ℝ`,
 the hypothesis is: for every `n`, all points `x`, `y` of `ℝⁿ` and every `d < 0`, if
@@ -132,7 +140,8 @@ sums is a positive multiple of the logarithm to the base 2.
 Source: Cauchy's logarithmic equation under monotonicity; J. Aczél, *Lectures on Functional
 Equations and Their Applications*, Academic Press, 1966, Section 2.1 (not seen).  Checked (14
 December 2026): follows from Cauchy, *Cours d'analyse* (1821), Chapter V, §1, by an elementary
-step (a monotone additive map is linear).
+step (a monotone additive map is linear).  Proved in Lean: `additiveOuter_holds`
+(`ClassicalProofs.lean`).
 
 The claim has no parameters; inside it, for every `G : ℝ → ℝ`, the hypotheses are: `G` is
 strictly increasing on the positive reals, and `G (x y) = G x + G y` for all `x, y > 0`.  The

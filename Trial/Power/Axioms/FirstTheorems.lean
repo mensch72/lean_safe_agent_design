@@ -23,8 +23,8 @@ Everything here is a `def … : Prop`: a statement, neither assumed nor proved.
   `QuasiArithRepLottery` (Q1), `InvariantGeneratorScale` and `InvariantGeneratorShift` (Q2),
   `AdditiveOuter` (Q3).  They are written from the standard statements and from the form in
   which the EMPO paper uses them.  They were checked against their sources on 14 December 2026
-  (plan task 2.1 (e)): all five are true (Q2 in both forms and Q3 are now proved in Lean,
-  `SafeAgents/Axiomatics/ClassicalProofs*.lean`); the
+  (plan task 2.1 (e)): all five are true, and all five are now proved in Lean
+  (`SafeAgents/Axiomatics/ClassicalProofs*.lean`); the
   corrections the check proposes (uniqueness in Q1,
   no `OrdConnected`, restricted forms that the Round domain delivers) are for Phase A.
 * **Forms**: `GACForm` (Proposition 1 of the EMPO paper), `IPSeparable`, `IPConvex`, `IPPower`,
@@ -72,8 +72,9 @@ contradict each other (`ConflictI7Coverage`), so that part holds emptily.  The R
 the first part, with (I7-S) added, is `FirstTheoremIP7S` (ruling 97).
 
 The claim has no parameters; inside it, the hypotheses Q1 (`QuasiArithRepSeq`), Q2
-(`InvariantGeneratorScale`) and Q3 (`AdditiveOuter`) come first (Q2 and Q3 are theorems:
-`invariantGeneratorScale_holds`, `additiveOuter_holds`), then the capability `C` (the
+(`InvariantGeneratorScale`) and Q3 (`AdditiveOuter`) come first (all are theorems:
+`quasiArithRepSeq_holds`, `invariantGeneratorScale_holds`, `additiveOuter_holds`; so the claim is
+false outright, `not_firstTheoremIP_uncond`), then the capability `C` (the
 level C) and the individual power `I` (the level I) on the Round domain over ℝ, the readings
 (C1a), (C2a), (C3), (C4a), (C5a), (C6a) of the level C and the axioms (I1a) to (I4a).  Its
 conclusion is nested: `IPSeparable`, and with (I5a) `IPConvex`, and with (I6a) further `IPPower`,
