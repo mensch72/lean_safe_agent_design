@@ -172,22 +172,22 @@ Keep this file current: update it whenever the state changes, and push.
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
 <!-- wave12-status:start -->
-  Status at 24 December, 19:41 UTC (written by a script from the private progress commits):
-  S3BA: backup 19:40, "S3BA: round 1 report, PROGRESS"
-  S3BB: backup 19:41, "S3BB: round 1 report, wip, PROGRESS"
-  S3BC: backup 10:08, "S3BC: start, PROGRESS"
-  S3BD: backup 19:40, "S3BD: wip, both files of round 1 with completed docstrings (be"
-  S3BE: backup 19:40, "S3BE: backup of the library file, PROGRESS"
+  Status at 25 December, 00:29 UTC (written by a script from the private progress commits):
+  S3BA: backup 19:56, "S3BA: round 3 (levels I and P), report, PROGRESS"
+  S3BB: backup 19:52, "S3BB: round 2 report, wip, PROGRESS"
+  S3BC: backup 19:59, "S3BC: round 2 (count for any goal set, W = linSolve, paper ins"
+  S3BD: backup 20:00, "S3BD: round 2, report, progress and backup"
+  S3BE: backup 19:58, "S3BE: round 2, three trial files checked, interim report"
   S3BF: backup 14:33, "S3BF: start, PROGRESS (wave 12): design by hand for both items"
   S3TA: backup 10:10, "S3TA: start, PROGRESS (wave 12)"
-  S3TB: backup 10:09, "S3TB: progress file, plan of round 1"
+  S3TB: backup 19:55, "Task S3TB, round 2: the witness file (non-emptiness on the Tic"
   S3TC: backup 10:10, "S3TC: PROGRESS at start (wave 12)"
-  S3TD: backup 14:31, "S3TD: start, PROGRESS (wave 12): verdicts by hand and plan"
-  S3TE: backup 14:34, "S3TE: verdicts by hand, plan of round 1"
-  S3TG: backup 14:27, "S3TG: PROGRESS, design of round 1 (G3 on models)"
-  S3BH: backup 10:07, "S3BH: start, PROGRESS"
+  S3TD: backup 19:48, "S3TD round 1: (M7) repairs proved (Zero, Pow) on Tick and Semi"
+  S3TE: backup 19:52, "S3TE: round 1 report, 60 lines"
+  S3TG: backup 19:47, "S3TG: round 1 (G3 on models: statements, the split gives D-t),"
+  S3BH: backup 19:54, "S3BH: round 1 complete (N2-w for a hierarchy of one model prov"
   S4B: backup 14:27, "S4B: start, PROGRESS"
-  S4C: backup 14:27, "S4C: PROGRESS, verdicts by hand and design (wave 12)"
+  S4C: backup 00:27, "Merge tools of wave 12 (assemble, finish, heartbeat); S4C work"
   S5A: backup 14:37, "S5A: Belief.lean cut (no sorry), BeliefOpen, BeliefRecall (ite"
   S5B: backup 10:08, "S5B: start, PROGRESS"
 <!-- wave12-status:end -->
