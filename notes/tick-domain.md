@@ -426,8 +426,9 @@ The second row satisfies Proposition 1's conditions (F(f(0)) = 0, F(f(1)) = 1/2 
   these profiles realised too, or for every capability of the power form with no profile assumed,
   the conflict is proved in Lean on the Tick and the SemiMarkov domain, without (I1a) and the
   scaled profiles (`findingI6nI2aTickZero`, `findingI6nI2aTickPow` and the same with `SM`,
-  `SafeAgents/Power/Axioms/I6nI2aZero.lean`, `I6nI2aPow.lean`). `FindingI6nI2aTick` itself is open
-  in Lean and false as stated [by hand].
+  `SafeAgents/Power/Axioms/I6nI2aZero.lean`, `I6nI2aPow.lean`). `FindingI6nI2aTick` itself is false
+  as stated [proved in Lean, 25 December 2026: `not_FindingI6nI2aTick`,
+  `Trial/Power/I6nI2aNot.lean`, and `not_FindingI6nI2aSM`].
 - **(M8)** [by hand; the scaling and translation theorems cited]. *Under WC the printed delay
   axioms have content.* With (1) and (2):
   - (I6a) and (I6e): s₁ is a new state in no goal from which s₂ is reached after a random number of

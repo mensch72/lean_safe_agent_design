@@ -100,7 +100,8 @@ theorem halfline_additive_linear (g : ℝ → ℝ) (hmono : StrictMonoOn g (Set.
 * `H`: for tuples with entries `≥ 0`, a shift of all entries by `e > 0` keeps the strict
   ordering of the sums `∑ ψ (xᵢ)`;
 * `p`, `q`: the numbers of copies;
-* `u₁`, `u₂`, `v₁`, `v₂`: the entries, non-negative (`hu₁`, `hu₂`, `hv₁`, `hv₂`);
+* `u₁`, `u₂`, `v₁`, `v₂`: the entries;
+* `hu₁`, `hu₂`, `hv₁`, `hv₂`: they are non-negative;
 * `e`, `he`: the shift, positive;
 * `h`: the strict inequality of the weighted sums.
 
@@ -139,7 +140,8 @@ theorem halfline_two_weights (ψ : ℝ → ℝ)
 
 * `ψ`, `hψ`: the generator, strictly increasing on `[0, ∞)`;
 * `H`: the half-line shift hypothesis (as in `halfline_two_weights`);
-* `a`, `b`, `c`: three points, `0 ≤ a` (`ha`), `0 ≤ b` (`hb`), `a < c` (`hac`);
+* `a`, `b`, `c`: three points;
+* `ha`, `hb`, `hac`: `0 ≤ a`, `0 ≤ b` and `a < c`;
 * `e`, `he`: the shift, non-negative.
 
 The result: `(ψ (b + e) - ψ (a + e)) (ψ c - ψ a) = (ψ b - ψ a) (ψ (c + e) - ψ (a + e))`. -/

@@ -1,10 +1,11 @@
 # Phase B, task 3.2 (b): the weighted trajectory count
 
-**Status (24 December 2026)**: the count is defined by its count kernel on a finite model
-(definitions in `Trial/`, for review), `V = 1 + K_h V` and the agreement theorem are proved in
-Lean for natural exponents `ζ ≥ 1`, with the special case of volume 1. Open: real exponents,
-the special case on a tree as a statement about state goals, the bridge to the counts of the
-Round domain, and the verdicts on the axioms (Section 6).
+**Status (25 December 2026)**: the count is defined by its count kernel on a finite model
+(definitions in `Trial/`, for review). Proved in Lean: `V = 1 + K_h V`; the agreement theorem
+for natural exponents `ζ ≥ 1` over every field with a linear order and for real exponents
+`ζ > 0` over ℝ, each with the special case of volume 1; the special case on a tree as a
+statement about the state goals `{s}`, with `2^(I_h) = V_h`. Open: the bridge to the counts of
+the Round domain, and the verdicts on the axioms (Section 6).
 
 Specification: `notes/model-design.md`, Section 5.4; plan, task 3.2 (b), Sections 5.5 and 5.6;
 ruling 19 (Assumption T). The counts of the Round domain: `notes/phase-a-g-semimarkov.md`,
@@ -99,22 +100,44 @@ Limits.
 
 * `ζ = 0`: the integral does not exist when some state has positive importance and `p₀ ≠ 0`,
   since every goal then contributes its volume and there are infinitely many goals [by hand].
-* Real `ζ > 0` over ℝ: `μ^(1−ζ) · C^ζ` is multiplicative for positive volumes and capabilities
-  that are not negative, so the general theorem applies with `P = (0 < ·)`, `Q = (0 ≤ ·)` once
-  `q_h ≥ 0` is derived from the laws of the model [open in Lean].
+* Real `ζ > 0` over ℝ [proved]: `HumanModel.trajCount_isPowerCountReal`
+  (`Trial/Power/TrajCountReal.lean`). The contribution is `goalContributionReal ζ μ C =
+  μ · (C/μ)^ζ` with the real power; for `μ > 0` and `C ≥ 0` it is `μ^(1−ζ) · C^ζ`
+  (`goalContributionReal_eq_rpow`), and at a natural exponent it is `powContribution`. The
+  theorem asks more than the natural case: `p₀ > 0`, the laws of the game form, move weights
+  that are not negative, and that the closed policy for every aim is a policy at the draws.
+  From these, `q_h ≥ 0` (`HumanModel.aimStep_nonneg`).
 * A coarser resolution: the integral differs from the count (specification); not treated.
 
 ## 5. Special cases
 
-* Volume 1 (`HumanModel.trajCount_hasIntegral_unweighted`): if every trajectory goal has
+* Volume 1 (`HumanModel.trajCount_hasIntegral_unweighted` for natural `ζ`,
+  `HumanModel.trajCount_hasIntegral_real_unweighted` for real `ζ`): if every trajectory goal has
   volume 1, `V_h(x) = ∑_g C_h(g)(x)^ζ`.
-* All trajectories on a tree [by hand]: if the states of positive importance below `x` form a
-  tree under the steps of positive capability, the goals of nonzero capability from `x` are the
-  paths from `x`, one for each state `s` below `x`, and `V_h(x) = ∑_s (∏ along the path to s
-  of q_h)^ζ`. With volume 1 and Assumption T this is `2^(I_h/λ)` for the state goals, the
-  relation of the plan's Section 5.6. In the Round domain it is the count `n2Count`
-  (`n2Count_eq_sum`); the bridge from the count of this note to the counts of the Round domain
-  (`n2Count`, `n2WeightCount`) is [open in Lean].
+* All trajectories on a tree [proved] (`Trial/Power/TrajCountTree.lean`, `TrajCountPower.lean`),
+  as a statement about the state goals `{s}`, one for each state `s` of positive importance
+  (`GoalSet.statePoints`). The hypotheses:
+  1. a tree (`EventGameForm.WaypointTree`): a state that can be the next waypoint of two states
+     reached from `x₀` is the next waypoint of one only. "Can" is read from the menus and the
+     draws of the form, not from a policy;
+  2. Assumption T for these goals below `x₀` (`HumanModel.OneTargetAt`): while `h` aims at `s`,
+     the weight of the step from `x` to a next waypoint `a` through which `s` is reached is
+     `q_h(a | x)`;
+  3. volume 1: `Ψ({a}) = p₀` for every state `a` reached from `x₀`.
+
+  Then `V_h(x₀) = ∑_s C_h({s})(x₀)^ζ` (`HumanModel.trajCount_tree` for natural `ζ ≥ 1`,
+  `HumanModel.trajCount_tree_real` for real `ζ > 0`), and for individual power
+  `I_h = λ ld ∑_s C_h({s})^ζ` (`GoalSet.IsIndividualPowerReal`) `2^(I_h/λ) = V_h(x₀)`
+  (`HumanModel.two_rpow_individualPower_tree`), the relation of the plan's Section 5.6.
+* On any graph `2^(I_h/λ) = V_h(x)` holds with `I_h` taken over the trajectory goals themselves
+  (`HumanModel.two_rpow_individualPower_trajectory`). The tree is needed only to replace a
+  trajectory by its last state.
+* Limits of the tree case. It asks that the closed policy charge menu actions only for every
+  aim, also for states of importance 0, for which the laws of the record do not give it. No
+  concrete model that satisfies all the hypotheses together is checked in Lean.
+* The Round domain: there the count on a tree is `n2Count` (`n2Count_eq_sum`); the bridge from
+  the count of this note to the counts of the Round domain (`n2Count`, `n2WeightCount`) is
+  [open in Lean].
 
 ## 6. Verdicts on the axioms
 
@@ -139,3 +162,22 @@ for individual power the weighted count satisfies in place of (I1) is not examin
 * `Trial/Power/TrajCountAgree.lean` (proved): `HumanModel.cap_trajectory`,
   `HumanModel.trajContribution_eq_pathWeight`, `HumanModel.trajCount_hasIntegral_of`,
   `HumanModel.trajCount_hasIntegral`, `HumanModel.trajCount_hasIntegral_unweighted`.
+* `SafeAgents/Power/TrajCountReach.lean` (proved): `EventGameForm.gac_zero_eq_nextWaypointAt`,
+  `EventGameForm.gac_zero_rank_lt`, `linSolve_one_ofFn_unique`.
+* `SafeAgents/Power/TrajCountNonneg.lean` (proved): `EventGameForm.nextWaypointAt_nonneg`,
+  `map_sum_of_atMostOne`.
+* `Trial/Power/TrajCountGraph.lean`: definitions for review (`EventGameForm.IsNextWaypoint`,
+  `EventGameForm.WaypointReach`, `EventGameForm.WaypointTree`); proved:
+  `EventGameForm.isNextWaypoint_of_ne_zero`, `EventGameForm.waypointReach_of_gac_ne_zero`,
+  `EventGameForm.WaypointTree.next_unique`.
+* `Trial/Power/TrajCountReal.lean`: definitions for review (`goalContributionReal`,
+  `GoalSet.IsPowerCountReal`, the real form of `goalContribution` and `GoalSet.IsPowerCount`);
+  proved: `HumanModel.trajCount_isPowerCountReal`,
+  `HumanModel.trajCount_hasIntegral_real_unweighted`.
+* `Trial/Power/TrajCountTree.lean`: definitions for review (`GoalSet.statePoints`,
+  `HumanModel.OneTargetAt`; the device `HumanModel.stateCap`); proved:
+  `HumanModel.trajCount_tree_of`, for a contribution function `κ`.
+* `Trial/Power/TrajCountPower.lean`: definition for review (`GoalSet.IsIndividualPowerReal`);
+  proved: `HumanModel.one_le_trajCount`, `HumanModel.trajCount_tree`,
+  `HumanModel.trajCount_tree_isPowerCountReal`, `HumanModel.trajCount_tree_real`,
+  `HumanModel.two_rpow_individualPower_tree`, `HumanModel.two_rpow_individualPower_trajectory`.

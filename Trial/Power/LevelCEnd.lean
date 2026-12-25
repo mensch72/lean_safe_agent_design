@@ -330,10 +330,10 @@ theorem findingCRtTickEnd : FindingCRtTickEnd := by
 
 /-- **`TickZ2CDt` with the steps read at the end of the event** (wave 9): the claim `TickZ2CDt` with
 (C4-t) and (C5a) read on the steps `TickGACStepEnd` (`AxiomC4tEnd`, `AxiomC5aTickEnd`) in place of
-`AxiomC4t` and `AxiomC5aTick`; nothing else changes. Status [open]. As `TickZ2CDt`, it is expected
-to fail [a sketch], with a log-periodic capability. It follows from `TickZ2` and
-`TickFirstTheoremGACPowEnd` (`tickZ2CDtEnd_of_powEnd`, proved); that premise fails given
-`QuasiArithRepLottery` (`not_tickFirstTheoremGACPowEnd`), so the relation gives nothing.
+`AxiomC4t` and `AxiomC5aTick`; nothing else changes. Status [open]. (`TickZ2CDt` itself holds
+emptily, `tickZ2CDt`.) It is expected to fail [a sketch], with a log-periodic capability. It follows
+from `TickZ2` and `TickFirstTheoremGACPowEnd` (`tickZ2CDtEnd_of_powEnd`, proved); that premise fails
+given `QuasiArithRepLottery` (`not_tickFirstTheoremGACPowEnd`), so the relation gives nothing.
 `TickZ2CDtrEnd`, with (CD-tr), follows from the claim on the form alone.
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of `TickZ2CDt`,

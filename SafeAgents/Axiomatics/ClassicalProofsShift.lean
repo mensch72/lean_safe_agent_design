@@ -57,7 +57,8 @@ theorem shift_two_weights (f : ℝ → ℝ)
 
 /-- Two positive ratios with the same rational cuts are equal.
 
-* `N`, `D`, `N'`, `D'`: the numerators and denominators, positive (`hN`, `hN'`, `hD`, `hD'`);
+* `N`, `D`, `N'`, `D'`: the numerators and denominators;
+* `hN`, `hN'`, `hD`, `hD'`: they are positive;
 * `h₁`: every upper bound `m / k` of `N / D` (written `k N < m D`) bounds `N' / D'`;
 * `h₂`: every lower bound `m / k` of `N / D` bounds `N' / D'` from below.
 
@@ -104,7 +105,8 @@ theorem ratio_eq_of_nat_cuts {N D N' D' : ℝ} (hN : 0 < N) (hN' : 0 < N') (hD :
 
 * `f`, `hf`: the generator, strictly increasing;
 * `H`: the hypothesis of Q2 (shifts by `d < 0` keep the strict ordering of sums);
-* `a`, `b`, `c`: three points, `a < c` (`hac`);
+* `a`, `b`, `c`: three points;
+* `hac`: `a < c`;
 * `d`: the shift, of any sign.
 
 The result: `(f (b + d) - f (a + d)) (f c - f a) = (f b - f a) (f (c + d) - f (a + d))`. -/

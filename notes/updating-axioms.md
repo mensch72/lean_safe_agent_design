@@ -151,7 +151,8 @@ update), UZ (zeros), UA (ambiguity), UN (non-Bayesian), UP (dependency graphs).
   (b) *soft-policy consistency*: the soft policy computed at the start for the continuation
   after a reading equals the soft policy computed after it.
 - *Candidates.* Under (a): `tiltStep` satisfies it for the value from the start
-  (`beliefValue_eq_mean`, `notes/assistance-games.md`, Section 10.2; left `sorry` there);
+  (`beliefValue_eq_mean`, `notes/assistance-games.md`, Section 10.2; *proved* since 25 December
+  2026, `Trial/CIRL/BeliefMean.lean`);
   `cirlStep` does not where the labels discount differently (the example of Section 3.3 there;
   by hand). Under (b): not stated.
 - *Characterisation.* For an expected-utility optimiser on a finite tree with positive chance

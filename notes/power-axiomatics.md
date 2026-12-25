@@ -89,7 +89,9 @@ every capability profile of a human that a state realises has an entry 1, and a 
 not an operation on the models of this domain as it stands. The paper's proof of the IP proposition
 solves its equations on [0, γ_h]^n without the zero vector (a reading of the appendix by hand, not
 checked in Lean). Second, a conjecture: on trees with singleton goals (G0) the realised profiles are
-more special still, so uniqueness may fail there even where it holds on S-ADT.
+more special still, so uniqueness may fail there even where it holds on S-ADT. (For the count of G0,
+the axioms (CN0) to (CN5) leave one parameter `θ` free, `firstTheoremCountTree`;
+`notes/phase-a-g-semimarkov.md`, Section 4.)
 
 **Already decided, not questions** (plan decision 15 and the amendment to decision 7):
 
@@ -102,10 +104,12 @@ more special still, so uniqueness may fail there even where it holds on S-ADT.
   selection of f and F by (CF), (CR), (CD) in Section 2) are stated over K. Logarithms appear only
   over ℝ.
 - Q1–Q3 and other established theorems enter as named hypotheses (rule 8a). Since 24 December 2026
-  Q2 for shifts and Q3 are proved (`invariantGeneratorShift_holds`, `additiveOuter_holds`,
+  Q1 for lotteries, Q2 for shifts and for scaling, and Q3 are proved (`quasiArithRepLottery_holds`,
+  `invariantGeneratorShift_holds`, `invariantGeneratorScale_holds`, `additiveOuter_holds`,
   `SafeAgents/Axiomatics/ClassicalProofs*.lean`); the statements keep them as named arguments, and
-  `SafeAgents/Power/Axioms/UncondQ3.lean` has five corollaries without Q3. Q1 and the trial's
-  `InvariantGeneratorScale` are unproved.
+  `SafeAgents/Power/Axioms/UncondQ3.lean` and `UncondQ2.lean` have five corollaries each, without Q3
+  and without Q2. Q1 for sequences is proved since 25 December
+  (`quasiArithRepSeq_holds`); `UncondQ1.lean` has the first theorem of each level without it.
 
 **Decided already:** the order of the chain, GAC, IP, PP, TP, LP (the user); the location (plan
 decision 17, Section 7.3): the domain and the operations in `Models/`, the abstract objects, the
@@ -166,20 +170,25 @@ the law of the time at which g is first reached, plus (CD).
 Source note: (CD) is in the paper's source as a commented-out axiom (C7), "Consistent Delay
 Discounting", with the same content in ratio form.
 
-**Their readings in time** (ruling 101, 17 December 2026; proposed, statements in
-`Trial/Power/LevelCSelection.lean`, specification `notes/phase-a-level-c-selection.md`), on the
-timed part of the SemiMarkov domain and on the Tick domain, where the level C gives
-`f(C) = E a^(τ_g − t)`: **(CD-t)** (`AxiomCDtSM`, `AxiomCDtTick`), a sure wait of duration `d`
-before a state multiplies the capability by a factor `φ(d)`; **(CF-t)** (`AxiomCFtSM`,
-`AxiomCFtTick`), an independent risk `1 − p` of failure at the start multiplies it by `p`;
-**(CR-t)** (`AxiomCRtSM`, `AxiomCRtTick`), a risk at the end of a sure wait or at its start gives
-the same capability. By hand: on the SemiMarkov domain (CD-t) gives `f` a power (`SMGACPowForm`;
-`f(u v) = f(u) f(v)`, by Q3), and on both domains (CF-t) gives `f = id`; on the Tick domain (CD-t)
-does not select the power form (a log-periodic counter-model, `FindingCDtTickNotPow`); (CR-t)
-follows from the level C, though not from (C1c) alone. Ruling 104: on the Tick domain **(CD-tr)**
-(`AxiomCDtrTick`), a wait of one unit with probability `q`, else none, independent of the rest,
-multiplies the capability by a factor `φ(q)`; by hand it gives the power form
-(`TickFirstTheoremGACPowRand`, by Q3) and, under (C1c), (CD-t), which is weaker there; both stay as candidates.
+**Their readings in time** (ruling 101, 17 December 2026; for review; definitions in
+`SafeAgents/Power/Axioms/LevelCSelectionForms.lean` and `Trial/Power/LevelCSelection.lean`,
+specification `notes/phase-a-level-c-selection.md`), on the timed part of the SemiMarkov domain and
+on the Tick domain, where the level C gives `f(C) = E a^(τ_g − t)`: **(CD-t)** (`AxiomCDtSM`,
+`AxiomCDtTick`), a sure wait of duration `d` before a state multiplies the capability by a factor
+`φ(d)`; **(CF-t)** (`AxiomCFtSM`, `AxiomCFtTick`), an independent risk `1 − p` of failure at the
+start multiplies it by `p`; **(CR-t)** (`AxiomCRtSM`, `AxiomCRtTick`), a risk at the end of a sure
+wait or at its start gives the same capability. Proved with the steps of (C4-t) and (C5a) read at
+the end of the event (read at the start, no object meets the level C, and the same claims hold
+emptily): on the SemiMarkov domain (CD-t) gives `f` a power (`SMGACPowForm`;
+`smFirstTheoremGACPowEnd`), and on both domains (CF-t) gives `f = id` (`smFirstTheoremGACIdEnd`,
+`tickFirstTheoremGACIdEnd`); on the Tick domain (CD-t) does not select the power form, by a
+log-periodic counter-model (`not_tickFirstTheoremGACPowEnd`; the first statement of this,
+`FindingCDtTickNotPow`, reads the steps at the start and is false, `not_findingCDtTickNotPow`);
+(CR-t) follows from the level C (`findingCRtSMEnd`, `findingCRtTickEnd`), though not from (C1c)
+alone [by hand]. Ruling 104: on the Tick domain **(CD-tr)** (`AxiomCDtrTick`), a wait of one unit
+with probability `q`, else none, independent of the rest, multiplies the capability by a factor
+`φ(q)`; it gives the power form (`tickFirstTheoremGACPowRandEnd`) and, under (C1c), (CD-t)
+(`findingCDtrCDtTick`), which is weaker there; both stay as candidates.
 
 **Can (CF) be replaced by multiplicativity over independent success factors?** (the user's
 question, 3 December 2026; notes, not checked.)
@@ -217,7 +226,11 @@ question, 3 December 2026; notes, not checked.)
   checked.
 - *To become an impossibility theorem* (the user, 3 December 2026): no GAC/IP pair satisfies
   (C1)–(C6) with the strict part of (C3), within-step multiplicativity and (I1)–(I7) on one-shot
-  synchronous products (exact hypotheses to be fixed when it is stated).
+  synchronous products (exact hypotheses to be fixed when it is stated). Stated and proved since
+  (`SafeAgents/Power/Axioms/Conflicts.lean`), with (I7) for one-shot products only, (I7o):
+  `ConflictC3I7` on the Round domain, where it already follows from coverage without the strict part
+  of (C3) (`ConflictI7Coverage`), and `conflictC3I7Absorbing` on its part with absorbing goals,
+  given Q1 for sequences.
 - *The user's working view* (a view that guides the search, not a choice of axioms; ruling 46): (C3)
   is more important than (I7). Reason given: when γ_h^ζ > γ_r, the robot has an incentive to commit
   to everything at time zero and to cease to be flexible (an argument to be made precise; it relates
@@ -313,7 +326,7 @@ question, 3 December 2026; notes, not checked.)
 every mover, while `coverageDomain` asks coverage only of relevant humans and the product record
 makes a human relevant at a pair only where it is relevant in both components; with (I7-Z) or
 (I7-S) as stated, the separable form then gives `F 0 = F(k f(1)) + F 0` for every `k`, so
-`FirstTheoremIPZ` holds emptily [a sketch].
+`FirstTheoremIPZ` holds emptily (proved: `firstTheoremIPZ`, `Trial/Power/Axioms/Counters.lean`).
 
 - **(I7-Zr) (I7-Z) for relevant humans.** (I7-Z) on the parallel evolution, asked only where `h`
   is relevant at `x₁` in the first component and `μ h` at `r` in the second, as the SemiMarkov
@@ -326,7 +339,9 @@ Both enter `FirstTheoremIPZRel`, whose conclusion is formula (2) for relevant hu
 (`IPPaperFormGenRel`); open. Its last step, from the forms of the inner and the outer function to
 formula (2), is proved (`ipPaperFormGenRel_of_forms`, `Trial/Power/Axioms/FirstIPVerdictZ.lean`,
 24 December 2026). Whether the statement holds as it stands is in doubt [by hand]
-(`notes/phase-a-gac-ip.md`, the second round of repairs, item `F 0`).
+(`notes/phase-a-gac-ip.md`, the second round of repairs, item `F 0`); a repair with the laws of the
+record in the domain, `FirstTheoremIPZRelRec` (`Trial/Power/Axioms/FirstIPVerdictZRec.lean`), is
+stated and open.
 
 **Later: axioms on IP without goals** (the user, 3 December 2026). At some point, a further set of
 axioms that states properties of IP directly, as a function of the game form, the human's policy
@@ -370,7 +385,9 @@ earlier step is revisited.
 | G5 events in continuous time | the event game form; several robots | everything about steps | the measurable layer |
 | G6 weights on humans and on actions | weights w_h; action weights | (P1) anonymity | candidates from the user's draft (private) |
 
-The order of G2 and G3 is open. **The general goal-set version** (IP over an arbitrary 𝒢_h with
+The steps G0 to G6 are specified in `notes/phase-a-g-semimarkov.md`; the table of its Section 1
+gives the status of each in Lean. The order of G2 and G3 is open. **The general goal-set version**
+(IP over an arbitrary 𝒢_h with
 (G1)) is generalised afterwards, once the trajectory form works; it keeps the goal level.
 
 ## 4. Operations needed beyond the paper (to be made precise when their step comes)
@@ -394,6 +411,12 @@ The order of G2 and G3 is open. **The general goal-set version** (IP over an arb
 | TP(s_≥t) | (T1)–(T8) | three forms; the paper picks −λ ld Σ_u γ_r^(u−t) 2^(−η PP(s_u)), η > 0 |
 | LP(s) | (L1)–(L5) | three forms; the paper picks −λ ld E 2^(−ρ TP), ρ > 0 |
 
+The rows say what the propositions of the paper state. In two readings of the trial Lean refutes
+them on the Round domain: (I1a) to (I6a) do not give the separable form (`FindingIPLexCounter`),
+and, given Q1 for sequences, the readings of (T1) to (T8) in `FirstTheoremTRound` leave a further
+form (`not_firstTheoremTRound`). The corrected theorems are in `notes/phase-a-gac-ip.md` and
+`notes/phase-a-ptl-findings.md`.
+
 **Formulas for the generalisations.**
 
 | Id | Form | Step | Source |
@@ -404,7 +427,10 @@ The order of G2 and G3 is open. **The general goal-set version** (IP over an arb
 
 Questions already raised (to become verdicts): whether REC forces every event to be a step (B4);
 inserting a zero-duration deterministic event under absolute weights; whether D-t agrees with N2 at
-unit step length; the exponent of w in D-a.
+unit step length; the exponent of w in D-a. Answered since, in `notes/phase-a-g-semimarkov.md`: B4
+for the count of goals as states (Section 5.1), the inserted event for D-t with unit weights and
+the agreement at unit step length (Section 5.3), the exponent on the kernel of one contribution
+(Section 5.6).
 
 ## 6. Specifications of the parts of plan task 2.1 (plan rule 35)
 
@@ -438,21 +464,24 @@ changed.
 
 | Part | Then (Sections 6.1 to 6.4) | Now | Where |
 |---|---|---|---|
-| (a) | `PowerData` with `WF`, `Flat`, `AvgReadsInfo`; `GoalPolicy.aimVia`; the toy data | `WorldModel`, `GoalSet`, `HumanModel` with their laws; the flat case is `Unweighted`; the toy data are a record, `Toy.humanModel`, with its laws proved | `Trial/Models/World.lean`, `Goals.lean`, `Humans.lean`; `Trial/Power/Data.lean`; model design, Sections 4 to 6 |
+| (a) | `PowerData` with `WF`, `Flat`, `AvgReadsInfo`; `GoalPolicy.aimVia`; the toy data | `WorldModel`, `GoalSet`, `HumanModel` with their laws; the flat case is `Unweighted`; the toy data are a record, `Toy.humanModel`, with its laws proved | `SafeAgents/Models/World.lean`, `GoalSets.lean`, `Humans.lean`; `Trial/Power/Data.lean`; model design, Sections 4 to 6 |
 | (a) | `Profile.IsPolicyFor`, `LandingBound`, `FinDist.uniformOn` | unchanged in content; `uniformOn` is no longer used | `Trial/Power/Data.lean` |
-| (b) | `RoundModel` with a policy for each human and goal; `toGame` with the arguments `factor` and `mass`; `toPowerData`; `IsRound G D r stage` | `RoundModel` with the humans' believed joint laws and a weight on the states; `toGame` without those arguments, a round has the duration 1; `toWorld`, `toHumanModel`; `IsRound W H r humans stage` with new clauses (who counts, listed goal sets, time) | `Trial/Power/Round.lean`; model design, Sections 3.3, 8.2, 8.3 |
-| (c) | twelve objects on a form with `PowerData`, with profiles and an aiming map | twelve objects on a world model with a record, each with a discount rule of the metric (`DiscountRule`); `GACObjectAt` for models with blind spots; four objects per human for the other orders of aggregation | `Trial/Power/Objects.lean`; model design, Sections 8.1, 6.7 |
-| (d) | operations on `RoundModel` with policies per human; `PowerData.addGoal`, `PowerData.prod` | the same operations with joint laws; `HumanModel.addGoal`, `HumanModel.prod`, `WorldModel.syncProd` | `Trial/Power/Operations.lean`; model design, Section 8.4 |
+| (b) | `RoundModel` with a policy for each human and goal; `toGame` with the arguments `factor` and `mass`; `toPowerData`; `IsRound G D r stage` | `RoundModel` with the humans' believed joint laws and a weight on the states; `toGame` without those arguments, a round has the duration 1; `toWorld`, `toHumanModel`; `IsRound W H r humans stage` with new clauses (who counts, listed goal sets, time) | `SafeAgents/Models/Round.lean`; model design, Sections 3.3, 8.2, 8.3 |
+| (c) | twelve objects on a form with `PowerData`, with profiles and an aiming map | twelve objects on a world model with a record, each with a discount rule of the metric (`DiscountRule`); `GACObjectAt` for models with blind spots; four objects per human for the other orders of aggregation | `SafeAgents/Power/Axioms/Objects.lean`; model design, Sections 8.1, 6.7 |
+| (d) | operations on `RoundModel` with policies per human; `PowerData.addGoal`, `PowerData.prod` | the same operations with joint laws; `HumanModel.addGoal`, `HumanModel.prod`, `WorldModel.syncProd` | `SafeAgents/Models/Domains/Operations.lean`; model design, Section 8.4 |
 
 **Statements.** Proved in the library since the batch: the laws of the record of the image
 (`toHumanModel_wf`, given that the interpreted joint laws are probabilities at the draws); that
 the sub-moves of the image take no time; `addGoal_wf`; `addHuman_stepLaw`; `IsRound.addGoal`,
 adding a reach goal does not lead out of the Round domain as a predicate; and, after ruling 39,
-`IsRound.prod`, the product along a matching does not lead out of it either. Still without proof:
-`toGame_wf`, `toGame_waypointBeforeEnd`, `toGame_nextWaypointAt`, `toGame_isRound`,
-`addHuman_wf`, `prod_wf`, `prod_stepLaw`, `IsRound.prod_nextWaypointAt`, and one new obligation,
-`probAtDraws_of_isJoint` (`prod_wf` and `prod_stepLaw` proved since, step U1 of Phase A;
-`addHuman_wf`, step X3).
+`IsRound.prod`, the product along a matching does not lead out of it either. Proved in Phase A, and
+without proof at the time of the batch: `toGame_wf`, `toGame_waypointBeforeEnd`,
+`toGame_nextWaypointAt`, `toGame_isRound` and `probAtDraws_of_isJoint`
+(`SafeAgents/Models/RoundImage.lean`), `addHuman_wf`, `prod_wf` and `prod_stepLaw`
+(`SafeAgents/Models/Domains/Operations.lean`). The independence of the waypoint chain,
+`IsRound.ProdNextWaypointAt`, is false over a semiring that is not commutative
+(`IsRound.not_prodNextWaypointAt`, `Trial/Power/Operations.lean`) and proved over a commutative one
+(`IsRound.prod_nextWaypointAt_comm`, `SafeAgents/Models/Domains/OperationsProd.lean`).
 
 **A finding on the product (part (d)), and its repair.** The product of two members of the Round
 domain as a predicate, as the batch first defined it, need not be a member. The signature of
@@ -469,8 +498,9 @@ model design, Section 8.4). For step A4: the axioms about products, (I7), (P8), 
 can now be stated on the predicate as well as on the type.
 
 **What this means for the steps A1 to A4.** A1 to A3 are in the library on the new types. A4,
-the 35 axioms as predicates (part (e)), has not started; it is specified on the new types, and
-in addition to what Section 6.3 says, each general object now takes the metric's discount rule.
+the 35 axioms as predicates (part (e)), followed on the new types (`SafeAgents/Power/Axioms/C.lean`,
+`I.lean`, `P.lean`, `T.lean`, `L.lean`); in addition to what Section 6.3 says, each general object
+takes the metric's discount rule.
 
 ### 6.1 Part (a): the data that the power metrics read (3 December 2026)
 

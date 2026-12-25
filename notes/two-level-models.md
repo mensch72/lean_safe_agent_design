@@ -546,7 +546,7 @@ axiom audit does not cover it; `Entity.lean` has none. `Entity.lean` imports
 
 | File | Lines | Declarations | Check | `sorry` |
 |---|---|---|---|---|
-| `Trial/Levels/Hierarchy.lean` | 1,662 | 67 general; `BldgExample`, `LiveExample` | about 140 s, nearly all kernel evaluations | `macroForm_weight`, `macroForm_wf` |
+| `Trial/Levels/Hierarchy.lean` | 1,662 | 67 general; `BldgExample`, `LiveExample` | about 140 s, nearly all kernel evaluations | `macroForm_weight`, `macroForm_wf` (both proved since, Section 9.2) |
 | `Trial/Levels/Entity.lean` | 1,077 | 41 general; `CoinExample` | about 10 s | none |
 
 ### 9.1 What is proved
@@ -601,10 +601,13 @@ or mixed); `#print axioms` shows `propext`, `Classical.choice` and `Quot.sound` 
 
 ### 9.2 What is left (`sorry`)
 
-*24 December 2026: `macroForm_weight` is proved as `macroForm_weight'` in
-`Trial/Levels/HierarchyWeight.lean`, along the plan of the first item; its hypothesis `hnone` (the
-weight 1 at no wait) is not used. The statement with `sorry` stays in `Hierarchy.lean` for now;
-`macroForm_wf` is open.*
+*25 December 2026: nothing is left. Both statements are proved, unchanged and under their names:
+`macroForm_weight` in `Trial/Levels/HierarchyWeight.lean`, along the plan of the first item (its
+hypothesis `hnone`, the weight 1 at no wait, is not used), and `macroForm_wf` in
+`Trial/Levels/HierarchyWF.lean`. Beyond this step, exactness through the inputs is proved for every
+policy over the options, not only for one option (`linValueRepl_macro_options`,
+`Trial/Levels/HierarchyOptionsExact.lean`; plan, task 6.2). The two items below are the plan of
+13 December.*
 
 - `macroForm_weight`. Not proved. The proof along the definitions needs two inductions on the
   rank that are not written: the landing marginal of `exitDurL` is `exitKernelL` (denotations),
@@ -686,8 +689,8 @@ weight 1 at no wait) is not used. The statement with `sorry` stays in `Hierarchy
 - **L7.** `coarse_wf` holds by evaluation, with 280 zero-weight entries: zero-weight entries do
   not make the list layer fail. The general statement needs, beside `hterm`, the hypothesis
   `hlive`, whose failure the denotation shows as well (a landing law of mass 0), so it is no
-  failure of the list layer (finding 1). The general route (list or denotation) is not recorded,
-  since `macroForm_wf` is not proved.
+  failure of the list layer (finding 1). Since 25 December 2026 the general statement is proved
+  (`macroForm_wf`, `Trial/Levels/HierarchyWF.lean`).
 - **L2.** 54 states do not reach the test of L2 (task 2.17).
 - **L3.** `CoinExample` has one action type for its three movers; no statement outside the
   kernel evaluations needed a case split or an injection on it.

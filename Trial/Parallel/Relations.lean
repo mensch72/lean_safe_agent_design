@@ -10,8 +10,8 @@ import Trial.Parallel.StuckEvent
 # The parallel product: the Round domain, sampling, and (I7) on `parA` (task 2.19 (c), (d))
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
-file, unchanged, to `SafeAgents/Models/Domains/Parallel/Relations.lean`. What stays here: the
-theorems whose proofs are left as `sorry`, and (wave 11) five false statements, with the
+file, unchanged, to `SafeAgents/Models/Domains/Parallel/Relations.lean`. What stays here (no
+`sorry` is left): the statements that were open then, among them (wave 11) five false ones, with the
 disproofs of the first four and the repairs.
 
 Specification: `notes/parallel-evolution.md`, Sections 1.3, 4 and 5, with ties by ruling 55: the

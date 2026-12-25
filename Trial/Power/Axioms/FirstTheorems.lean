@@ -23,8 +23,8 @@ Everything here is a `def … : Prop`: a statement, neither assumed nor proved.
   `QuasiArithRepLottery` (Q1), `InvariantGeneratorScale` and `InvariantGeneratorShift` (Q2),
   `AdditiveOuter` (Q3).  They are written from the standard statements and from the form in
   which the EMPO paper uses them.  They were checked against their sources on 14 December 2026
-  (plan task 2.1 (e)): all five are true (Q2 in both forms and Q3 are now proved in Lean,
-  `SafeAgents/Axiomatics/ClassicalProofs*.lean`); the
+  (plan task 2.1 (e)): all five are true, and all five are now proved in Lean
+  (`SafeAgents/Axiomatics/ClassicalProofs*.lean`); the
   corrections the check proposes (uniqueness in Q1,
   no `OrdConnected`, restricted forms that the Round domain delivers) are for Phase A.
 * **Forms**: `GACForm` (Proposition 1 of the EMPO paper), `IPSeparable`, `IPConvex`, `IPPower`,
@@ -58,9 +58,9 @@ namespace SafeAgents
 separability, (I5) convexity, (I6) the power form, (I7) the logarithm.  The same claim with other
 readings is another statement.
 
-Status (by hand; `notes/phase-a-gac-ip.md`, Section 4; `Findings.lean`): on the Round domain none of
-the four parts is a theorem as it stands; since the three statements it assumes are true (the checks
-of 14 December 2026), it is false.  The capabilities that occur are `[0, γ_C] ∪ {1}` with `γ_C < 1`,
+Status (`notes/phase-a-gac-ip.md`, Section 4; `Findings.lean`): false (`not_firstTheoremIP_uncond`,
+proved in Lean).  On the Round domain the first three of the four parts fail; the fourth holds
+emptily.  The capabilities that occur are `[0, γ_C] ∪ {1}` with `γ_C < 1`,
 and for every `C` with (C1a) to (C6a) the lexicographic power `k(m) + S(m) / (1 + S(m))` of the
 profile `m` (`k(m)` its number of entries 1, `S(m)` the sum of the squares of its other entries)
 satisfies (I1a) to (I6a) and is not separable.  So the first part fails, and with it the second and
@@ -72,8 +72,9 @@ contradict each other (`ConflictI7Coverage`), so that part holds emptily.  The R
 the first part, with (I7-S) added, is `FirstTheoremIP7S` (ruling 97).
 
 The claim has no parameters; inside it, the hypotheses Q1 (`QuasiArithRepSeq`), Q2
-(`InvariantGeneratorScale`) and Q3 (`AdditiveOuter`) come first (Q2 and Q3 are theorems:
-`invariantGeneratorScale_holds`, `additiveOuter_holds`), then the capability `C` (the
+(`InvariantGeneratorScale`) and Q3 (`AdditiveOuter`) come first (all are theorems:
+`quasiArithRepSeq_holds`, `invariantGeneratorScale_holds`, `additiveOuter_holds`; so the claim is
+false outright, `not_firstTheoremIP_uncond`), then the capability `C` (the
 level C) and the individual power `I` (the level I) on the Round domain over ℝ, the readings
 (C1a), (C2a), (C3), (C4a), (C5a), (C6a) of the level C and the axioms (I1a) to (I4a).  Its
 conclusion is nested: `IPSeparable`, and with (I5a) `IPConvex`, and with (I6a) further `IPPower`,

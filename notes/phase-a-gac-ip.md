@@ -1,19 +1,19 @@
 # Phase A, first step: the reductions of GAC and IP to Q1–Q3 (specification)
 
 Draft of 14 December 2026, written before any proof (plan rule 35), for plan task 3.8 (d), first
-step: the necessity statements of the levels C and I, reduced to the named hypotheses Q1 to Q3
-(rule 8a) and to realisation lemmas, so that the proofs can be done one Lean step at a time
-(rule 39). The statements are those of the trial of task 2.1 (e), as the user reviewed them at
-Checkpoint 2: `SafeAgents.FirstTheoremGAC`, `SafeAgents.FirstTheoremIP`,
-`SafeAgents.FirstTheoremIP4S`, `SafeAgents.FirstTheoremIP34E` (in
+step: the necessity statements of the levels C and I, reduced to the named hypotheses Q1 to Q3 (rule
+8a; all of them proved in Lean since 25 December 2026, end of Section 1) and to realisation lemmas,
+so that the proofs can be done one Lean step at a time (rule 39). The statements are those of the
+trial of task 2.1 (e), as the user reviewed them at Checkpoint 2: `SafeAgents.FirstTheoremGAC`,
+`SafeAgents.FirstTheoremIP`, `SafeAgents.FirstTheoremIP4S`, `SafeAgents.FirstTheoremIP34E` (in
 `Trial/Power/Axioms/FirstTheorems.lean`; the first of them since step T1 in
 `SafeAgents/Power/Axioms/FirstGAC.lean`) and `SafeAgents.FirstTheoremIPZ` (in
 `Trial/Power/Axioms/Parallel.lean`); below, names are written without `SafeAgents.`. Codes (Mn)
-refer to `notes/tick-domain.md`, codes (Sn) to `notes/semi-markov-domain.md`. The trial files
-move into `SafeAgents/Power/Axioms` at the start of the phase without rewording (plan task 3.8,
-Phase A); the names below are the trial's and stay. Frame: rulings 46 (no axiom is required),
-82 to 85 (the domains), 96 (the core is frozen); plan rules 8a, 37, 39 and 41. This note puts no
-Lean file into the repository.
+refer to `notes/tick-domain.md`, codes (Sn) to `notes/semi-markov-domain.md`. The trial files move
+into `SafeAgents/Power/Axioms` at the start of the phase without rewording (plan task 3.8, Phase A);
+the names below are the trial's and stay. Frame: rulings 46 (no axiom is required), 82 to 85 (the
+domains), 96 (the core is frozen); plan rules 8a, 37, 39 and 41. This note puts no Lean file into
+the repository.
 
 **Status marks** (as in `notes/semi-markov-domain.md`). [read off]: read off the cited declaration
 on 14 December 2026, not compiled for this note; [stated in Lean]: a declaration with `sorry`;
@@ -29,7 +29,7 @@ are named but not all written; [open]; [proposed].
 | Statement | Status on the Round domain (last row: on `coverageDomain`) | Uses |
 |---|---|---|
 | `FirstTheoremGAC` | holds as stated [proved in Lean: `firstTheoremGAC`] | Q1 for lotteries; (C1a) not used |
-| `FirstTheoremIP` | false [proved in Lean under Q1, Q2 and Q3: `not_firstTheoremIP`; without Q3: `not_firstTheoremIP'`]: parts 1 to 3 fail [proved in Lean: `FindingIPLexCounter`], part 4 holds emptily [proved in Lean: `ConflictI7Coverage`] | – |
+| `FirstTheoremIP` | false [proved in Lean: `not_firstTheoremIP_uncond`, no hypothesis]: parts 1 to 3 fail [proved in Lean: `FindingIPLexCounter`], part 4 holds emptily [proved in Lean: `ConflictI7Coverage`] | – |
 | `FirstTheoremIP4S` | false [proved in Lean: `not_firstTheoremIP4S'`]: part 1 holds [proved in Lean]; part 2 fails as stated [proved in Lean: `FindingIP4SConvexCounter`], holds corrected [proved in Lean: `firstTheoremIP4SRound`] | Q3 |
 | `FirstTheoremIP34E` | holds as stated [proved in Lean: `firstTheoremIP34E`]; its hypothesis Q2 (scaling) is not used | Q3 |
 | `FirstTheoremIPZ` | holds emptily: its hypotheses contradict each other [proved in Lean: `FindingIPZEmpty`, `firstTheoremIPZ`] | – |
@@ -46,12 +46,13 @@ The named hypotheses, as stated, against the proofs below: `QuasiArithRepLottery
 stated, after an extension of the realised laws to all lotteries on `[0, 1]` (Section 3, step
 (H)); `AdditiveOuter` is applied as stated, after an extension of the multipliers (Section 5.1);
 `QuasiArithRepSeq`, `InvariantGeneratorScale` and `InvariantGeneratorShift` are used by no proof of
-this note (`not_firstTheoremIP'` takes the first two, premises of the claim that it refutes).
+this note (the first two are premises of the claim `FirstTheoremIP`, so its refutation uses them).
 The restricted scaling result that `FirstTheoremIP34E` needs is proved directly
-(Section 6, about 250 lines of Lean). Since 24 December 2026 Q3 is a theorem
-(`additiveOuter_holds`, `SafeAgents/Axiomatics/ClassicalProofs.lean`), and so is Q2 for shifts
-(`invariantGeneratorShift_holds`, `ClassicalProofsShift.lean`); both stay as named hypotheses in
-the statements. Q1 and `InvariantGeneratorScale` are unproved.
+(Section 6, about 250 lines of Lean). Since 25 December 2026 all five are theorems
+(`quasiArithRepSeq_holds`, `quasiArithRepLottery_holds`, `invariantGeneratorShift_holds`,
+`invariantGeneratorScale_holds`, `additiveOuter_holds`;
+`SafeAgents/Axiomatics/ClassicalProofs*.lean`); they stay as arguments of the statements, and the
+versions without them have the suffix `_uncond`.
 
 ## 2. The values on the Round domain, and the realisation lemmas
 
@@ -170,11 +171,10 @@ profile at the state. Then:
   `n`, so `f γ_C ≤ 0 = f 0`, against `StrictMonoOn f`.
 
 So the hypotheses of the first three parts hold and `IPSeparable` fails; `IPConvex` and `IPPower`
-imply the separable form and fail too. Since Q1 for sequences, Q2 and Q3 are true (the checks
-of 14 December 2026 recorded with their statements), `FirstTheoremIP` is false. In Lean,
-`¬ FirstTheoremIP` needs the three named hypotheses; the finding is stated without them (Section 9,
-step T2), and since 24 December 2026 the verdict is proved from Q1 and Q2 (`not_firstTheoremIP'`,
-`Trial/Power/Axioms/FirstIPVerdictUncond.lean`; Q3 is proved). The third part also fails with
+imply the separable form and fail too. Since Q1 for sequences, Q2 and Q3 are true (all proved),
+`FirstTheoremIP` is false [proved in Lean, without a hypothesis: `not_firstTheoremIP_uncond`,
+`Trial/Power/Axioms/FirstIPVerdictUncond.lean`]; the finding itself is stated without the claim
+(Section 9, step T2). The third part also fails with
 separability (`FindingIPPowerCounter`, [proved in Lean], at `γ_h = 1/2`); the fourth part holds
 emptily (`ConflictI7Coverage`, [proved in Lean], step U8). The docstring of `FirstTheoremIP`
 records these findings (Section 12).

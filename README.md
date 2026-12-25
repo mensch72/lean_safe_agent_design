@@ -17,9 +17,11 @@ power strand) is in progress.** The core interface is frozen at version 0.1
 (`checkpoints/CHECKPOINT-2.md`): finite distributions over a generic field, the finite event game
 form, the rank-based linear system with elimination, aggregation and bounds for the event cut,
 transfer lemmas, and bridges to Mathlib's `StdSimplex` and `PMF`. In Stage 3 the axioms of the
-power metrics are stated, and claims about them are proved or refuted, some under named classical
-hypotheses; nothing here should be cited as a result yet. The plan (Version 3) puts axioms before
-formulas: no formula of a power metric is adopted yet.
+power metrics are stated, and claims about them are proved or refuted. Some statements take
+classical representation theorems as explicit hypotheses; each of these is now proved in Lean as
+well (`SafeAgents/Axiomatics/ClassicalProofs*.lean`), so no result depends on an unproved one.
+Nothing here should be cited as a result yet. The plan (Version 3) puts axioms before formulas: no
+formula of a power metric is adopted yet.
 
 ## Documents
 

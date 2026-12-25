@@ -204,6 +204,10 @@ import SafeAgents.Power.Axioms.I6aMonoSM
 import SafeAgents.Power.Axioms.I6aMonoWitness
 import SafeAgents.Power.Axioms.ParUnitCap
 import SafeAgents.Power.Axioms.I6nI2aThinModel
+import SafeAgents.Power.Axioms.CountSMCherry
+import SafeAgents.Power.Axioms.CountSMFold
+import SafeAgents.Power.Axioms.FirstIPRelPar
+import SafeAgents.Power.Axioms.UncondQ1
 import SafeAgents.Power.EmbeddingGAC
 import SafeAgents.Power.LPBellman
 import SafeAgents.Power.PolicyModelCompare
@@ -215,3 +219,5 @@ import SafeAgents.Power.EmbeddingIP
 import SafeAgents.Power.TrajCountRank
 import SafeAgents.Power.LPBellmanLin
 import SafeAgents.Power.RelabelSeq
+import SafeAgents.Power.TrajCountNonneg
+import SafeAgents.Power.TrajCountReach

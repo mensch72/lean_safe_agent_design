@@ -11,8 +11,8 @@ import SafeAgents.Power.Axioms.LevelCOpsAdmSMClaim
 /-!
 # Trial: the selection of the level-C form on the SemiMarkov and Tick domains (ruling 101)
 
-Statements for the user's review (plan rule 37): the open ones are proofs with `sorry` and claims
-`def … : Prop`.  The specification is `notes/phase-a-level-c-selection.md`.
+Statements for the user's review (plan rule 37): claims `def … : Prop` and theorems, without
+`sorry`.  The specification is `notes/phase-a-level-c-selection.md`.
 
 Status: no capability object meets (C1c), (C2a) and (C5a) on the Tick domain, nor on the timed part
 of the SemiMarkov domain (`not_axiomsC1cC2aC5aTick`, `not_axiomsC1cC2aC5aSM`, in

@@ -304,6 +304,49 @@ Keep this file current: update it whenever the state changes, and push.
     `CIRL.cirlPolicy`. A question: `freeRobot K k` never satisfies `StratSetting.WF`, so two
     propositions of the strategic setting do not apply to it; a repair with weaker hypotheses is
     planned.
+- **Merge batch 7 (25 December, GATE-OK at 06:10 UTC): every named classical hypothesis is proved;
+  step (g) on models complete; tasks 3.2 (b) and 3.6 nearly complete.**
+  - **Q1 for sequences is proved** (helper A, S3TK round 5: `quasiArithRepSeq_holds`,
+    `SafeAgents/Axiomatics/ClassicalProofsSeq.lean`; Debreu's additive representation). So Q1 in
+    both forms, Q2 and Q3 are theorems. The statements keep them as arguments (rule 8a); the main
+    theorem of each level without hypotheses is in `SafeAgents/Power/Axioms/UncondQ1.lean`
+    (`firstTheoremGAC_uncond`, …, `smFirstTheoremLEv_uncond`), and `FirstTheoremIP`, as the paper
+    claims it, is false outright (`not_firstTheoremIP_uncond`).
+  - Step (g), S3TG round 2: on models with durations the count of G3 is D-t
+    (`firstTheoremCountSMFull`, `Trial/Power/CountSMUnique.lean`); it meets the axioms
+    (`dtCount_axioms`), the per-state count fails the splitting axiom
+    (`not_perStateCount_split`). Open for decision 1: events that are not observed (G4, running).
+  - Task 3.2 (b), S3BB round 3: the weighted trajectory count is the integral of the paper's
+    power count for every real exponent ζ > 0 (`HumanModel.trajCount_isPowerCountReal`), and on a
+    tree with volume 1 it is the count over state goals (`HumanModel.trajCount_tree_real`) with
+    2^(I_h/λ) = V_h (`HumanModel.two_rpow_individualPower_tree`). Open: which of the paper's
+    axioms the count satisfies, and the bridge to the count of step (g) (round 4, running).
+  - Task 3.6, S3BE round 2: a policy model that may turn harmful with a probability per unit of
+    time (`bindingGainsNothing_change`; false under the actual policy,
+    `not_bindingGainsNothingChange`, Tree 1), commitments as a form of their own
+    (`commitmentGainsNothing_form`, `not_commitmentGainsNothingAdversary`), the volume tie rule
+    (`Trial/Power/PolicyModelVolume.lean`). Open: ρ ≠ 1, unobserved states, the agreement of the
+    two forms of the switching basis.
+  - Task 3.3, S3BD round 2: relabelling on the general layer and on the SemiMarkov domain, all
+    five levels (`Trial/Power/RelabelPath.lean`, `RelabelLevels.lean`, `RelabelSM.lean`:
+    `paperForms_axiomRelabel`, `smAxiomRelabel_chain`). Running: the general count.
+  - Helper A: the coverage domain is closed under the parallel product (`coverageDomain_par`);
+    any order of the hidden sub-moves of simultaneous events is a reordering, and the metrics
+    read at waypoints do not change (`Trial/Models/Reorder*.lean`, `GroupEvents.isModelReordering`);
+    the unfolding of a model into a tree carries the likelihoods, and the round trip gives the
+    tree back up to renaming (`Trial/Resp/Unfold*.lean`, `EmbedRoundTrip.lean`).
+  - Helper B: the macro model is exact for policies over its options
+    (`linValueRepl_macro_options`, `Trial/Levels/HierarchyOptionsExact.lean`); `exists_rule` is
+    proved as stated (`Trial/Aspiration/RuleExists.lean`); `sophFixed_eq_linear` is false
+    (`not_sophFixedEqLinear`), with three proved repairs (`Trial/Mind/InferenceFixed.lean`).
+  - Docstrings that the claims audit found outdated are corrected (parts 1 and 2 of the audit:
+    commit `f862878`; part 3 is running).
+  - **For the user's review (plan rule 37):** `SemiMarkovModel.durAt`, `durShapeCount`, `dtCount`,
+    `dtCountOne`, `perStateCount`; `goalContributionReal`, `GoalSet.IsPowerCountReal`,
+    `GoalSet.IsIndividualPowerReal`, `GoalSet.statePoints`, `EventGameForm.IsNextWaypoint`,
+    `WaypointReach`, `WaypointTree`, `HumanModel.OneTargetAt`; `SwitchWeights.perTime`,
+    `switchStaged`, `EventGameForm.withCommitment`, `volumeTie`; `AxiomRelabelI` (…`P`, …`T`,
+    …`L`, …`Count`) and their SemiMarkov forms.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

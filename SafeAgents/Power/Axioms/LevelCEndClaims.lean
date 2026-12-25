@@ -100,7 +100,7 @@ theorem tickFirstTheoremGACPowRandEnd : TickFirstTheoremGACPowRandEnd := by
 
 /-- **`FindingI6aPowerSMCDt` with the steps read at the end of the event** (wave 9): the claim
 `FindingI6aPowerSMCDt` with (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`,
-`AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes. Status [open]: it
+`AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes. It
 follows from `FindingI6aPowerSM` alone (`findingI6aPowerSMCDtEnd_of_form`, proved, wave 11), since
 `SMFirstTheoremGACPowEnd` is proved. It follows from `FindingI6aPowerSM` and
 `SMFirstTheoremGACPowEnd` (`findingI6aPowerSMCDtEnd_of_powEnd`, proved). **Status (wave 11)**: false
@@ -120,7 +120,7 @@ def FindingI6aPowerSMCDtEnd : Prop :=
 
 /-- **`FindingI6dPowerSMCDt` with the steps read at the end of the event** (wave 9): the claim
 `FindingI6dPowerSMCDt` with (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`,
-`AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes. Status [open]: it
+`AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes. It
 follows from `FindingI6dPowerSM` alone (`findingI6dPowerSMCDtEnd_of_form`, proved, wave 11), since
 `SMFirstTheoremGACPowEnd` is proved. It follows from `FindingI6dPowerSM` and
 `SMFirstTheoremGACPowEnd` (`findingI6dPowerSMCDtEnd_of_powEnd`, proved). **Status (wave 11)**: false
@@ -140,7 +140,7 @@ def FindingI6dPowerSMCDtEnd : Prop :=
 
 /-- **`FindingI6aPowerSMCFt` with the steps read at the end of the event** (wave 9): the claim
 `FindingI6aPowerSMCFt` with (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`,
-`AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes. Status [open]: it
+`AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes. It
 follows from `FindingI6aPowerSM` alone (`findingI6aPowerSMCFtEnd_of_form`, proved, wave 11), since
 `SMFirstTheoremGACIdEnd` is proved. It follows from `FindingI6aPowerSM` and `SMFirstTheoremGACIdEnd`
 (`findingI6aPowerSMCFtEnd_of_idEnd`, proved): `SMGACIdForm` is `SMGACPowForm` with `s = 1`. **Status
@@ -161,7 +161,7 @@ def FindingI6aPowerSMCFtEnd : Prop :=
 
 /-- **`FindingI6dPowerSMCFt` with the steps read at the end of the event** (wave 9): the claim
 `FindingI6dPowerSMCFt` with (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`,
-`AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes. Status [open]: it
+`AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes. It
 follows from `FindingI6dPowerSM` alone (`findingI6dPowerSMCFtEnd_of_form`, proved, wave 11), since
 `SMFirstTheoremGACIdEnd` is proved. It follows from `FindingI6dPowerSM` and `SMFirstTheoremGACIdEnd`
 (`findingI6dPowerSMCFtEnd_of_idEnd`, proved): `SMGACIdForm` is `SMGACPowForm` with `s = 1`. **Status
@@ -182,7 +182,7 @@ def FindingI6dPowerSMCFtEnd : Prop :=
 
 /-- **`FindingI6aPowerWCCDt` with the steps read at the end of the event** (wave 9): the claim
 `FindingI6aPowerWCCDt` with (C4-t) and (C5a) read on the steps `TickGACStepEnd` (`AxiomC4tEnd`,
-`AxiomC5aTickEnd`) in place of `AxiomC4t` and `AxiomC5aTick`; nothing else changes. Status [open].
+`AxiomC5aTickEnd`) in place of `AxiomC4t` and `AxiomC5aTick`; nothing else changes.
 It follows from `FindingI6aPowerWC` and `TickFirstTheoremGACPowEnd`
 (`findingI6aPowerWCCDtEnd_of_powEnd`, proved); that premise fails given `QuasiArithRepLottery`
 (`not_tickFirstTheoremGACPowEnd`), so the relation gives nothing. `FindingI6aPowerWCCDtrEnd`, with
@@ -204,8 +204,8 @@ def FindingI6aPowerWCCDtEnd : Prop :=
 
 /-- **`FindingI6aPowerWCCDtr` with the steps read at the end of the event** (wave 9): the claim
 `FindingI6aPowerWCCDtr` with (C4-t) and (C5a) read on the steps `TickGACStepEnd` (`AxiomC4tEnd`,
-`AxiomC5aTickEnd`) in place of `AxiomC4t` and `AxiomC5aTick`; nothing else changes. Status [open]:
-it follows from `FindingI6aPowerWC` alone (`findingI6aPowerWCCDtrEnd_of_form`, proved, wave 11),
+`AxiomC5aTickEnd`) in place of `AxiomC4t` and `AxiomC5aTick`; nothing else changes.
+It follows from `FindingI6aPowerWC` alone (`findingI6aPowerWCCDtrEnd_of_form`, proved, wave 11),
 since `TickFirstTheoremGACPowRandEnd` is proved. It follows from `FindingI6aPowerWC` and
 `TickFirstTheoremGACPowRandEnd` (`findingI6aPowerWCCDtrEnd_of_powRandEnd`, proved). **Status (wave
 11)**: false under Q1 for lotteries and Q3 (`not_findingI6aPowerWCCDtrEnd`,

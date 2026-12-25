@@ -156,7 +156,7 @@ The example (Section 1.3) is P by the kernel.
 | Name | Type, in words | Mark | Rests on |
 |---|---|---|---|
 | `sophFixed_eq_linear` | for **every** rule U: if each memory is the belief given the memory on `withMind G see (U G σ see)` under `mindPolicy G r pol σ` from (x₀, b₀) (`IsBeliefAt … Prod.snd Prod.fst id`), with `G.WF`, σ a policy at the draws, `pol` a policy on the menus and n at least the rank of x₀, then `fixedValue … pol (x₀, b₀) = sophFixed … pol n b₀`. *Corrected in phase 2 (Section 10, correction 1): false as stated; the open file adds the pointwise form of `BelievesSuccessors`* | S | a new statement (value consistency in the path law, ruling 94 (a)); phase 2 tries it by induction on the rank with `linValue_eq` |
-| `sophFixed_eq_linear_bayes` | the hypothesis for `ownInput r dec bayes` under `SeesOwnPlay`, b₀ the point mass at x₀ | S | `Filter.exact`, `fwd_factor` (task 5.2, `sorry` on `main`) |
+| `sophFixed_eq_linear_bayes` | the hypothesis for `ownInput r dec bayes` under `SeesOwnPlay`, b₀ the point mass at x₀ | S | `Filter.exact`, `fwd_factor` (task 5.2; both proved, `Trial/Mind/BeliefExact.lean`, `BeliefFactor.lean`) |
 
 Its instances on the example, by the kernel, go into `Inference.lean` (Section 1.3).
 
@@ -461,13 +461,14 @@ the two doors (`TwoDoors.noUpdate_not_believesSuccessors`, through `sophV_fuel`)
 `sophFixed_eq_linear_bayes`, unchanged (it rests on `Filter.exact` and `fwd_factor`). No proof was
 attempted beyond the statements.
 
-*Status (24 December 2026).* Both stay open. General facts for a proof through the occupation
-measure are proved in `Trial/Mind/InferenceOcc.lean`: a linear metric with weight and factor 1 and
-continuation 0 is the occupation measure paired with the mean contribution of the next move
-(`linValue_eq_expect_occ`), and the flow equation (`expect_occ_eq`). A finding [by hand]:
-`sophFixed_eq_linear` as stated fails at the horizon `n = G.rank x₀` if the list `b₀` has entries
-that cancel, since `hU` reads the list (`Charges`) and `hbel` the measure; the proposed repair adds
-that every state charged by `b₀` has a rank below `n` (or at most `n`).
+*Status (25 December 2026).* `sophFixed_eq_linear` as stated is false [proved in Lean:
+`not_sophFixedEqLinear`, `Trial/Mind/InferenceCounter.lean`]: it fails at the horizon
+`n = G.rank x₀` if the list `b₀` has entries that cancel, since `hU` reads the list (`Charges`) and
+`hbel` the measure. Three repairs are proved in `Trial/Mind/InferenceFixed.lean`, through the
+occupation measure (`InferenceOcc.lean`) and the tower law for posteriors (`InferenceTower.lean`):
+every state that `b₀` lists has a rank at most `n` (`sophFixed_eq_linear_of_rank_le`), or `hU` reads
+the measures (`sophFixed_eq_linear_of_support`), or `b₀` is non-negative
+(`sophFixed_eq_linear_of_nonNeg`). `sophFixed_eq_linear_bayes` stays open.
 
 **The kernel's numbers against Section 1.3** (all in `Mind.TwoDoors`).
 

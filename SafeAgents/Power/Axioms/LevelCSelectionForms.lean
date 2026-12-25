@@ -268,9 +268,8 @@ every capability of a state alike by a wait before it (`notes/tick-domain.md`, S
 profiles [open]. No named hypothesis: the scaling step is to be proved directly, as in
 `notes/phase-a-gac-ip.md`, Section 6, steps 2 to 4, with F2 and F3
 (`SafeAgents/Axiomatics/Steps.lean`); the trial's `InvariantGeneratorScale` is excluded (rule 8a,
-ruling 99). **Status (wave 11)**: false if the scaled profiles of `levelCEndGAC 1` are realised
-(`not_findingI6aPowerSM_of`, `Trial/Power/SMFirstIPPow.lean`; that premise holds [by hand]):
-`SMIPSumForm` does not ask `f` increasing; the repair is `FindingI6aPowerSMMono` [proved].
+ruling 99). **Status**: false (`not_findingI6aPowerSM`, `SMFirstIPPowClaim.lean`): `SMIPSumForm`
+does not ask `f` increasing; the repair is `FindingI6aPowerSMMono` [proved].
 
 The claim has no parameters; inside it, for every capability object `C`, individual power `I` and
 functions `f`, `F` over ℝ, the hypotheses are: `C` has the form `SMGACPowForm`, `I` the sum form

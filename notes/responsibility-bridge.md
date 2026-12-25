@@ -725,8 +725,12 @@ alias, and a term built from the library's constructors is shown with the librar
 *24 December 2026: `roundTrip_renaming` is proved, with the statement verbatim, as
 `RoundTripProof.roundTrip_renaming` in `Trial/Resp/EmbedRoundTrip.lean` (tools in
 `EmbedRenaming.lean`); the hypothesis `T.WF` is not used. So the two hypotheses of question D7 are
-necessary (`roundTrip_needs`) and sufficient. The statement with `sorry` stays in `Embed.lean`,
-since `Examples.lean` uses it. The text below is the state of phase 2.*
+necessary (`roundTrip_needs`) and sufficient. Since 25 December 2026 the theorem is
+`roundTrip_renaming` in `EmbedRoundTrip.lean`, and `Embed.lean` has no `sorry` left. The correctness
+of the unfolding for likelihoods and for the probabilities of reaching a node (plan, task 4.1) is
+proved in `Trial/Resp/UnfoldLike.lean`, `UnfoldAttain.lean` and `UnfoldReach.lean`
+(`like_treeView`, `range_like_treeView`, `nodeProb_treeView`). The text below is the state of
+phase 2.*
 
 One statement of `Embed.lean` is `sorry`. It is stated in full.
 

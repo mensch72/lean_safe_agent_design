@@ -127,18 +127,19 @@ the induced rule.
 free movers, the linear value (`Staged.linear`) under `σ.updateGroup free τ`, with a continuation
 value in the continuation sets, lies in `feas` at every state. Proved.
 
-**Lemma 1 and completeness** (statements, `sorry`). The paper's Lemma 1 (Section 3): the
-feasibility set is the convex hull of the values of the pure Markov policies. Stated as
-`feas_eq_convexHull_pure`: under `G.WF`, `0 ≤ κ`, singleton continuation sets, and the hypothesis
-that the pre-event state of a move determines its source (`SourceDetermined`, so that a state
-policy can make every choice that the recursion makes), `feas x` is the convex hull of the linear
-values at x under `σ.updateGroup free τ` for the pure τ on the menu. Without `SourceDetermined`
-the statement is not made: two sources that draw the same pending move must share the state
-policy's law there, while the recursion chooses at each source (no counterexample is built in
-this step). With history-dependent policies (Section 5) no such hypothesis is used; that version
-is `feas_eq_values_hist`, also a statement. The paper's proof rests on Feinberg and
-Shwartz (occupation measures) and on the vertices of a polytope; Carathéodory's theorem then gives
-d + 1 policies (plan Section 5.11).
+**Lemma 1 and completeness** (the first open, the second proved in wave 12). The paper's Lemma 1
+(Section 3): the feasibility set is the convex hull of the values of the pure Markov policies.
+Stated as `feas_eq_convexHull_pure`: under `G.WF`, `0 ≤ κ`, singleton continuation sets, and the
+hypothesis that the pre-event state of a move determines its source (`SourceDetermined`, so that
+a state policy can make every choice that the recursion makes), `feas x` is the convex hull of
+the linear values at x under `σ.updateGroup free τ` for the pure τ on the menu. Without
+`SourceDetermined` the statement is not made: two sources that draw the same pending move must
+share the state policy's law there, while the recursion chooses at each source (no
+counterexample is built in this step). With history-dependent policies (Section 5) no such
+hypothesis is used; that version is `feas_eq_values_hist` (proved,
+`Trial/Aspiration/RuleGuarantee.lean`). The paper's proof rests on Feinberg and Shwartz
+(occupation measures) and on the vertices of a polytope; Carathéodory's theorem then gives d + 1
+policies (plan Section 5.11).
 
 **Self-supporting families.** A family `F` has sets `F.st x`, `F.pend x e y` and
 `F.act x e y a` at the three stages. `SelfSupporting F` says that `F` lies below the stages of
@@ -223,7 +224,7 @@ is a policy with a memory update on a model augmented by a memory type; question
   nor propagation; it is proved from `feas_eq_values_hist`, and the convexity of `ℰ₀` is not
   used. `exists_rule`: for a self-supporting family with convex sets and a non-empty
   `ℰ ⊆ F.st x₀` there is an `AspRule` with aspiration sets as labels whose value at (x₀, ℰ) lies
-  in `ℰ` (statement, `sorry`).
+  in `ℰ` (proved since; weaker than intended, see the status of 25 December in Section 9).
 
 **Route A: memory written by the action** (L3; question C26, (a)). `GameSig.withMemory S Mem mems`
 pairs every action of every mover with every memory of the list `mems`. Statements:
@@ -330,11 +331,17 @@ Without proof (`sorry`, task 9.2): `convexHull_subset_mix`, `SetSpec.feas_eq_con
 (Lemma 1), `SetSpec.exists_drawSplit`, `SetSpec.exists_actSplit`, `SetSpec.exists_landSplit`,
 `feas_eq_values_hist`, `exists_rule`.
 
-*Status (24 December 2026).* `convexHull_subset_mix`, `SetSpec.exists_drawSplit`,
+*Status (25 December 2026).* `convexHull_subset_mix`, `SetSpec.exists_drawSplit`,
 `SetSpec.exists_actSplit` and `SetSpec.exists_landSplit` are proved, statements unchanged, in
 `Trial/Aspiration/SetValuedSplit.lean`; the first holds without a hypothesis on the sets
-(`convexHull_subset_mix_of_any`). Open: Lemma 1, now in `Trial/Aspiration/SetValuedLemma1.lean`,
-`feas_eq_values_hist` and `exists_rule`.
+(`convexHull_subset_mix_of_any`). `feas_eq_values_hist` and `guarantee` are proved in
+`Trial/Aspiration/RuleGuarantee.lean`, `exists_rule` in `RuleExists.lean`. The last does not say
+what was intended: it asks only that the value of the rule lies in the aspiration, and labels that
+are sets can code the histories. The intended claim, that the rule keeps its aspirations inside the
+family, is `ExistsPropagatingRule` (`RulePropagates.lean`); it is false in general
+(`not_existsPropagatingRule`, `RuleCounter.lean`) and holds with `SourceDetermined`
+(`exists_rule_of_sourceDetermined`) or with the source stored in the label
+(`exists_rule_sourceLabel`). Open: Lemma 1, now in `Trial/Aspiration/SetValuedLemma1.lean`.
 
 Choices to revisit (easy to reverse): the data of the recursion as one record `SetSpec`; the
 value below the rank is `∅` for sets and `[]` for lists (never read under the rank law); the

@@ -1,6 +1,9 @@
 import Audit.Axioms
 import Trial.Aspiration.Rule
+import Trial.Aspiration.RuleCounter
+import Trial.Aspiration.RuleExists
 import Trial.Aspiration.RuleGuarantee
+import Trial.Aspiration.RulePropagates
 import Trial.Aspiration.SetValued
 import Trial.Aspiration.SetValuedSplit
 import Trial.CIRL.Belief
@@ -22,6 +25,10 @@ import Trial.Examples.PowerRound
 import Trial.Examples.PowerRoundPaper
 import Trial.Examples.PowerRoundWF
 import Trial.Levels.Hierarchy
+import Trial.Levels.HierarchyOptions
+import Trial.Levels.HierarchyOptionsExact
+import Trial.Levels.HierarchyOptionsValue
+import Trial.Levels.HierarchyOptionsWF
 import Trial.Levels.HierarchyWF
 import Trial.Levels.HierarchyWeight
 import Trial.Levels.Revision
@@ -46,13 +53,22 @@ import Trial.Mind.BeliefRecall
 import Trial.Mind.Code
 import Trial.Mind.Embedded
 import Trial.Mind.Inference
+import Trial.Mind.InferenceCounter
+import Trial.Mind.InferenceFixed
 import Trial.Mind.InferenceOcc
+import Trial.Mind.InferenceTower
 import Trial.Models.Discount
 import Trial.Models.GoalExamples
 import Trial.Models.Goals
 import Trial.Models.Humans
 import Trial.Models.Inputs
 import Trial.Models.Reorder
+import Trial.Models.ReorderChain
+import Trial.Models.ReorderClosure
+import Trial.Models.ReorderGoals
+import Trial.Models.ReorderMetrics
+import Trial.Models.ReorderPerm
+import Trial.Models.ReorderSwap
 import Trial.Parallel.Clocks
 import Trial.Parallel.Examples
 import Trial.Parallel.OffMenu
@@ -95,7 +111,10 @@ import Trial.Power.CountRand
 import Trial.Power.CountRandCap
 import Trial.Power.CountRandSplit
 import Trial.Power.CountSM
+import Trial.Power.CountSMCounts
 import Trial.Power.CountSMFirst
+import Trial.Power.CountSMReadings
+import Trial.Power.CountSMUnique
 import Trial.Power.CountTree
 import Trial.Power.Data
 import Trial.Power.Embedding
@@ -114,16 +133,26 @@ import Trial.Power.Operations
 import Trial.Power.OperationsProdCounter
 import Trial.Power.PolicyModel
 import Trial.Power.PolicyModelBinding
+import Trial.Power.PolicyModelChange
+import Trial.Power.PolicyModelChangeBinding
+import Trial.Power.PolicyModelChangeLaws
 import Trial.Power.PolicyModelCommit
+import Trial.Power.PolicyModelCommitForm
 import Trial.Power.PolicyModelJoint
 import Trial.Power.PolicyModelSwitch
 import Trial.Power.PolicyModelTree1
+import Trial.Power.PolicyModelTree1Change
+import Trial.Power.PolicyModelTree1Commit
+import Trial.Power.PolicyModelVolume
 import Trial.Power.Relabel
+import Trial.Power.RelabelLevels
 import Trial.Power.RelabelModels
+import Trial.Power.RelabelPath
 import Trial.Power.RelabelRound
 import Trial.Power.RelabelRoundClosure
 import Trial.Power.RelabelRoundCount
 import Trial.Power.RelabelRoundTL
+import Trial.Power.RelabelSM
 import Trial.Power.Round
 import Trial.Power.RoundCopy
 import Trial.Power.SMCounter
@@ -152,6 +181,10 @@ import Trial.Power.TickModel
 import Trial.Power.TickReadings
 import Trial.Power.TrajCount
 import Trial.Power.TrajCountAgree
+import Trial.Power.TrajCountGraph
+import Trial.Power.TrajCountPower
+import Trial.Power.TrajCountReal
+import Trial.Power.TrajCountTree
 import Trial.Resp.Embed
 import Trial.Resp.EmbedRenaming
 import Trial.Resp.EmbedRoundTrip
@@ -159,7 +192,13 @@ import Trial.Resp.Examples
 import Trial.Resp.Recall
 import Trial.Resp.RecallCheck
 import Trial.Resp.Unfold
+import Trial.Resp.UnfoldAttain
 import Trial.Resp.UnfoldClosed
+import Trial.Resp.UnfoldLike
+import Trial.Resp.UnfoldMark
+import Trial.Resp.UnfoldParts
+import Trial.Resp.UnfoldReach
+import Trial.Resp.UnfoldRes
 
 /-! Axiom audit of the trial definitions (`Trial/`), which are outside the main library: the same
 check as `Audit.Axioms`, for the modules under `Trial` that are imported here.  These are the trial

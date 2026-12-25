@@ -526,7 +526,8 @@ a hypothesis under which the options agree.
 ## 8. What is not in this step
 
 The proofs of the filter theorems, of `Filter.exact`, `fwd_factor` and `posterior_update` (task
-5.2); the Markov property of the augmented state as a theorem (task 5.1); assistance games and
+5.2) and the Markov property of the augmented state as a theorem (task 5.1), all done since (25
+December 2026; Result section, "Each `sorry`"); assistance games and
 the utility label (tasks 2.4 and 5.3); the theorems that evaluate inner models (task 5.4);
 several AI players, messages and information sharing (tasks 5.5 and 8.3; question C20);
 capabilities per hypothesis and the model with ϑ integrated out (task 5.6; question C18);
@@ -600,6 +601,14 @@ No axiom, no edit of the core or of another trial file. Checking the three files
 planned); `fibre_mass_le_one`, `perfectRecall_of_recordsView` (marked expected; not proved).
 `Code.lean` and `Embedded.lean` have none. Resting on a `sorry`: `posterior_update` (on
 `fwd_factor`), `bayes_pathConsistent` and `resetAt_pathConsistent` (on `fwd_eq_viewMass`).
+
+*Status (25 December 2026).* None is left: all seven statements and the three that rested on them
+are proved, unchanged, in `Trial/Mind/BeliefOcc.lean` (`fibre_mass_le_one`, `fwd_eq_fibre`),
+`BeliefPath.lean` (`occ_eq_pathLaw`, `fwd_eq_viewMass` and the two `…_pathConsistent`),
+`BeliefExact.lean` (`Filter.exact`, with `Filter.history_exact`), `BeliefFactor.lean` (`fwd_factor`,
+`posterior_update`) and `BeliefRecall.lean` (`perfectRecall_of_recordsView`). The Markov property of
+the state with the memory (task 5.1) is `pathLawHist_withMind` and `pathLawHist_eq_of_memAfter_eq`
+(`BeliefMarkov.lean`), for any semiring of weights and without the rank law.
 
 ### Updating rules (ruling 54; it supersedes Section 7.2 for M1 and M2)
 
@@ -684,8 +693,8 @@ stated as a predicate. M3 is unchanged: exactness is stated for one form.
 1. Section 9, finding 1, holds: 1 label on route M, 4 on route I.
 2. L14 holds on `Coin` at n = 30: the posterior by `fwdNormal` and the likelihood of a count by
    the table evaluator, with no listing of paths and no second definition of the path law; the
-   agreement with `pathLawFrom` (`fwd_eq_viewMass`) is checked by the kernel at n = 3 and not
-   proved.
+   agreement with `pathLawFrom` (`fwd_eq_viewMass`) is checked by the kernel at n = 3, and proved
+   in general since 25 December 2026.
 3. Finding 4 of Section 9 holds: the fibre of the unit memory has mass n + 2, so
    `fibre_mass_le_one` fails without `MemTicks`.
 4. `Refers` through reachability from the start state: a code read at its own start state
