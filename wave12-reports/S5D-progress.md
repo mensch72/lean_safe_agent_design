@@ -20,7 +20,13 @@ Done (compiled, committed):
   state `CodeSpec.atState`, `wellNested_atState`, met by `selfModel_wellNested_atState`;
   `selfModel_not_wellNested` (from its own start state the self-model contains itself).
 
-In progress: `CodeInner.lean` (the linear value that reads inner values), with instances.
+- `Trial/Mind/CodeInner.lean` (new, no `sorry`): goal (b). `InnerMetric`, `innerStep` (the linear
+  value of a code that reads the inner values where the moves land); `innerValue_existsUnique`,
+  `innerValue_eq_innerBelow` (independent of the order), `innerValue_cut`, `innerValue_cut_exists`
+  (the cut-off evaluation); `atState_eq_linValue` (a model that contains itself, read where it is
+  held, has an ordinary linear value with the factor `κ + lam`; no fixed point).
 
-Next: `CodeFixedPoint.lean` (the separate, marked construction (c)), with the examples without a
-solution and with several; the agreement (d).
+In progress: `CodeFixedPoint.lean` (the separate, marked construction (c)).
+
+Next: the examples (`CodeFixedPointEx.lean`): no solution, several solutions, levels of nesting
+against a model that contains itself; the agreement (d); then the report.
