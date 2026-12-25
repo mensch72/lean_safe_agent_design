@@ -308,25 +308,25 @@ Keep this file current: update it whenever the state changes, and push.
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
 <!-- wave12-status:start -->
-  Status at 25 December, 05:54 UTC (written by a script from the private progress commits):
-  S3BA: backup 05:49, "S3BA round 4: report"
-  S3BB: backup 05:49, "S3BB round 4: bridge from the trajectory count to n2WeightCoun"
+  Status at 25 December, 06:08 UTC (written by a script from the private progress commits):
+  S3BA: backup 05:58, "S3BA round 4: report complete"
+  S3BB: backup 06:07, "S3BB round 4: refutations of (I1) as printed, (I5), (I7) for t"
   S3BC: backup 00:33, "S3BC: round 2 report, line length"
-  S3BD: backup 05:51, "S3BD: counter-object checked; exactly one relabelled model (un"
+  S3BD: backup 05:57, "S3BD: round 2 closed: import lines of the trial files"
   S3BE: backup 05:48, "S3BE: round 2 closed: fourteen trial files, note, final report"
   S3BF: backup 00:44, "S3BF: menu function, rounding, Corollary 1 (work in progress)"
   S3TA: backup 10:10, "S3TA: start, PROGRESS (wave 12)"
   S3TB: backup 00:35, "Task S3TB, round 2: report, progress, final backups"
-  S3TC: backup 00:44, "S3TC: point 2 settled by hand (the hypotheses contradict each "
-  S3TD: backup 00:37, "S3TD round 2 (a): FindingI6nI2aSM and FindingI6nI2aTick dispro"
+  S3TC: backup 06:07, "S3TC: the four claims and the eight End claims proved, emptily"
+  S3TD: backup 06:07, "S3TD round 2 (b): Tick part of the P5a claims checks (backup)"
   S3TE: backup 00:35, "S3TE: round 2 report, 60 lines"
-  S3TG: backup 05:54, "S3TG: G4, the count of observed sequences meets REC for zeta ="
-  S3BH: backup 05:50, "S3BH: round 2, (H1) as worded: counter-model"
-  S4B: backup 00:44, "S4B round 1 done: Propositions 2, 7(c), 9(a) and (16) proved; "
+  S3TG: backup 06:07, "S3TG: G4, the tree of all sequences (draft)"
+  S3BH: backup 06:06, "S3BH: round 2, item (3), (H4), (GR)"
+  S4B: backup 06:07, "S4B round 2: report (items 1 and 2 done)"
   S4C: backup 00:44, "S4C: items 7 to 10 proved (wip)"
   S5A: backup 00:44, "S5A: all seven statements proved (BeliefExact, BeliefFactor)"
   S5B: backup 00:45, "S5B round 1: belief value reduction and exact posterior rule p"
-  S3BI: backup 05:49, "S3BI: counterexamples for two actions checked"
+  S3BI: backup 05:57, "S3BI round 1: report, note, forms (a) to (c), two actions"
 <!-- wave12-status:end -->
 
 - **Helper sessions (new).** Because Lean compute on one machine is the bottleneck, the tasks
