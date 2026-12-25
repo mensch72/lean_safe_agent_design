@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 20:55 UTC)
+## Resume here (25 December 2026, 21:01 UTC)
 
 - **State.** `main` is at merge batch 42 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -19,10 +19,10 @@ Keep this file current: update it whenever the state changes, and push.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
   one agent, GF3 (since 20:37 UTC), proves the uniqueness theorem under (1) below, in new files
-  `Trial/GoalFree/Reg*.lean` of the main checkout. GF1 and GF2 are finished and retired. The helper
-  sessions A and B are idle. After a usage limit the container is new: the hourly scheduled task
-  "Wave 12 watchdog" (minute 3, three minutes after the resets at the full hour) starts the main
-  session again; it is to follow the minute of the resets if that moves.
+  `Trial/GoalFree/Reg*.lean` of the main checkout; all but the last file are built. GF1 and GF2 are
+  finished and retired. The helper sessions A and B are idle. After a usage limit the container is
+  new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three minutes after the resets at the
+  full hour) starts the main session again; it is to follow the minute of the resets if that moves.
 - **Next, in this order.** (1) Ruling 122, the newest request of the user (20:15 UTC): "now include
   also the entropy-regularized version of E from the empo paper (where zeta-1 times the residual
   entropy is subtracted from the mutual information) and characterize that as well if possible." And
@@ -38,19 +38,27 @@ Keep this file current: update it whenever the state changes, and push.
   and `RoundsCapacity` (several rounds: `roundsCapacity_le`, the inequality for every number of
   rounds and every discount between 0 and 1; `regKlyubin_eq_of_sure`, without chance both are the
   same; two recursions that differ in the mean over chance). Open: with the mean in bits the list
-  holds exactly for the regularised version (GF3). (2) Batch 43 from the main checkout,
-  `Trial/GoalFree/`: `RoundsCapacity` (two recursions), `Bits*` (GF2: six axioms that hold exactly
-  for Klyubin's empowerment, `klyubin_iff`, done and checked), `Orders*` (a family with one number
-  `α` from empowerment to the individual power, done; docstrings to be completed), with sections in
-  `notes/goal-free.md` and the registers. (3) The paper draft: its Section 9 gets all of this; the
-  authors are open. (4) The open points of the pool (`notes/axiom-pool.md`, Section 9), and second
-  rounds of the tasks 6.1 and 6.6 (their states in `plan.md`). Without an owner: task 3.9; the eight
-  claims at the end of the event with the repaired axioms (`drafts/task-s3ti/REPORT-round1.md`,
-  Section 8); the open items of `notes/constrained-rules.md`, last section; the open points of
-  `drafts/task-births/REPORT.md` (the mean per human and the critical level characterised); from
-  S9A: exact beliefs for the Bayes filter, and soundness of macro aspirations from a relation of two
-  models; the points under "What is left" in the notes of the Checkpoints 6 to 9. An objection of
-  the user to a row of `notes/definitions-settled.md` reopens its definition (ruling 117).
+  holds exactly for the regularised version (GF3). The user's question of about 20:58 UTC ("did you
+  also formalize the ruiz serra paper's inequalities?", "it's about the goal predictability"): the
+  paper's inequalities are proved in the copied library `RevealingGoals/` by its authors (audit run
+  again at 21:00 UTC: 890 declarations, standard axioms only); the link to our three metrics was
+  missing and is in work as `Trial/GoalFree/Revelation.lean`: how well the outcome predicts the goal
+  lies between a floor in terms of the chances to hit the goal and `KlyubinEmpowerment`; and a lower
+  bound for the regularised version, `log₂ N − ζ f(e) ≤ E^ζ` with `e` the mean chance to miss (plan
+  task 3.10 (b)). (2) Batch 43 from the main checkout, `Trial/GoalFree/`: `RoundsCapacity` (two
+  recursions), `Bits*` (GF2: six axioms that hold exactly for Klyubin's empowerment, `klyubin_iff`,
+  done and checked), with the new version of `notes/goal-free.md` (written, in the gate worktree and
+  in the private folder) and the registers. `Orders*` (a family between the two metrics) waits: it
+  is to be rewritten in the numbers `(β, ζ, r)`. (3) The paper draft: its Section 9 gets all of
+  this; the authors are open. (4) The open points of the pool (`notes/axiom-pool.md`, Section 9),
+  and second rounds of the tasks 6.1 and 6.6 (their states in `plan.md`). Without an owner: task
+  3.9; the eight claims at the end of the event with the repaired axioms
+  (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of `notes/constrained-rules.md`,
+  last section; the open points of `drafts/task-births/REPORT.md` (the mean per human and the
+  critical level characterised); from S9A: exact beliefs for the Bayes filter, and soundness of
+  macro aspirations from a relation of two models; the points under "What is left" in the notes of
+  the Checkpoints 6 to 9. An objection of the user to a row of `notes/definitions-settled.md`
+  reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
