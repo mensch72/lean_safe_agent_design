@@ -216,6 +216,7 @@ import SafeAgents.Power.Axioms.CertEquivChain
 import SafeAgents.Power.Axioms.SMZ2
 import SafeAgents.Power.Axioms.SMZ2Forms
 import SafeAgents.Power.Axioms.TickP8ZRepair
+import SafeAgents.Power.Axioms.SMInstTBend
 import SafeAgents.Power.EmbeddingGAC
 import SafeAgents.Power.LPBellman
 import SafeAgents.Power.PolicyModelCompare

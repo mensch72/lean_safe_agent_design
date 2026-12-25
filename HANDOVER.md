@@ -3,25 +3,24 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 07:49 UTC)
+## Resume here (25 December 2026, 08:15 UTC)
 
-- **State.** `main` is at merge batch 14 of wave 12 (GATE-OK, standard axioms only). Stage 3
+- **State.** `main` is at merge batch 15 of wave 12 (GATE-OK, standard axioms only). Stage 3
   stands at Checkpoint 3: the note is `checkpoints/CHECKPOINT-3.md`, audited and corrected. The
   user has decided on decision 1 (ruling 116): frozen on the domains on which axioms force it, a
   hypothesis elsewhere. What Checkpoint 3 still needs is the claims audit of `notes/goals.md`
   (in work). No question to the user is open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a
-  blocker"): AUDIT-5 (claims audit of `notes/goals.md` and `notes/robot-policy-bases.md`); S4D
-  (Propositions 4, 5, 6, 8(b), 8(c), 9(b), 9(c), Observation 1 and Remark 1 of the steerability
-  note); S3TA (level T per instant: `SMFirstTheoremTInst`, `SMFirstTheoremTInstEnd`). The helper
+  blocker"): S4D (Propositions 4, 5, 6, 8(b), 8(c), 9(b), 9(c), Observation 1 and Remark 1 of
+  the steerability note); S4E (independence of the six axioms of the fleet aggregate, values ≤
+  0, Propositions 1, 14, 15); S4F (prevention goals read event by event, ruling 52). The helper
   sessions A and B have finished their lists and are idle.
-- **Next, in this order.** The corrections of AUDIT-5; the evidence tags of the published note
-  (proposal checked, to be applied). Then task 4.5 beyond its narrow scope (rulings 51 and 52;
-  briefs in the private file `drafts/briefs-2026-12-24/stage4-steer.md`): S4E (independence of
-  the six axioms, values ≤ 0, Propositions 1, 14, 15) and S4F (prevention goals event by event).
-  Then the repaired claims with (I7-Z) and (P8-Z). Without an owner: tasks 3.9, 4.6 to 4.8, 5.5,
-  5.6, Stage 8.
+- **Next, in this order.** S4G and S4H (tasks 4.6 and 4.7, ambiguity and groups; brief in the
+  private file `drafts/briefs-2026-12-24/stage4-ambiguity.md`), the repaired claims with (I7-Z)
+  and (P8-Z), then the audit and the note of Checkpoint 4. Without an owner: tasks 3.9, 5.5,
+  5.6, Stage 8. For the next Lean batch: seven docstrings that say more than their statements
+  (audit passes 4 and 5).
 - **How the work is organised.** All work goes to `main` (ruling 114); the public branch
   `ccr-bf0cd22b-nf1891` is kept at the same commit. Agents work with uncommitted files in the main
   checkout and never commit; the main session collects their files in a second worktree, runs the
@@ -46,7 +45,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 14 below.
+  of the merge batches 1 to 15 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -518,6 +517,21 @@ Keep this file current: update it whenever the state changes, and push.
   that read what the overseer can observe (`prevCapOpt_attained`, question D11), by one family
   for all prevention goals at once (`autoOpt_attained`). `SequentialOpen.lean` is deleted; the
   only `sorry` left in the trial is in `GameTheoryBridge.lean` (task 3.9).
+- **Merge batch 15 (25 December, GATE-OK at 08:15 UTC): level T under the instant reading.** S3TA,
+  round 2: the two first theorems are false (`not_SMFirstTheoremTInst`,
+  `not_SMFirstTheoremTInstEnd`). Under their axioms only plays of duration 0 have an instant
+  path, and there T stays free where P is negative: `T = min(P, 2P)` meets all axioms
+  (`SMInstT.exists_axiomsTInst_not_linear`). Two stricter splits of waits, for the user's
+  review, beside the two there were: `heldUnit` and `quietUnit`
+  (`Trial/Power/SMInstTCoupled.lean`); an example of duration 1 has a path under the first.
+  Open: a path for every play under the second; the first theorem in that reading; whether
+  (T8-SC) added to the present axioms suffices. The empty pointer
+  `Trial/Mind/InferenceOpen.lean` is deleted.
+- **Checkpoint 3 is complete (25 December).** The fifth and last audit pass (`notes/goals.md`,
+  `notes/robot-policy-bases.md`; about 205 claims, 19 corrections, 5 of them wrong claims) is
+  applied; no Lean statement was in error. Also corrected: `notes/model-design.md`, Section 5.6,
+  where boundary values up to the volume are not enough under the weaker landing bound
+  (counterexample by hand).
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

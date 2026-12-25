@@ -1,7 +1,7 @@
 # Checkpoint 3: EMPO end to end on the finite layer
 
-25 December 2026. *Status: decision 1 is decided (Section 4; ruling 116). Still in work: the claims
-audit of `notes/goals.md`.*
+25 December 2026. *Status: complete. All criteria are met; decision 1 is decided (Section 4; ruling 116).
+What Section 7 lists as open has a default and holds nothing up.*
 
 ## 1. The criteria, one by one
 
@@ -23,7 +23,7 @@ definitions they use await the user's review.
 | Task 3.6, the policy model, for `ρ = 1` | met (trial) | `notes/phase-b-policy-model.md` |
 | No change of the core | met | Section 5 |
 | A worked example over ℚ with exact numbers | met (trial) | `Trial/Examples/PowerPolicy.lean` |
-| A claims audit; this note | met, but for `notes/goals.md`, which no pass has covered yet | Section 6 |
+| A claims audit; this note | met | Section 6 |
 
 **Necessity** (library). On the Round domain the axioms force these forms and no others:
 
@@ -200,21 +200,20 @@ same versions. So no batched change was needed.
 
 ## 6. Claims audit (rule 34)
 
-Four passes compared about 2800 claims with the Lean statements cited for them. They cover nineteen
+Five passes compared about 3000 claims with the Lean statements cited for them. They cover twenty-one
 documents: the README (status and rules), six notes of Phase A, four on domains and axioms, seven of
-Phase B, and this note.
+Phase B, the notes on goals and on the policy bases, and this note.
 
 | Kind of entry | wrong | overstated | hypothesis missing | out of date | cosmetic | all |
 |---|---|---|---|---|---|---|
-| Number | 20 | 21 | 50 | 50 | 17 | 158 |
+| Number | 25 | 24 | 55 | 54 | 19 | 177 |
 
 Three definitions of the library were found not to say what was meant: (I7-Z) on the Tick and
 SemiMarkov domains (`AxiomI7Z`, `AxiomI7ZSM`) and the split of a wait (`TimedSit.SplitOf`). No other
 error was found in a Lean statement. All corrections of the documents are applied. Not audited:
 proofs; derivations by hand as such; about a third of the helper lemmas; the measurable layer;
 `plan.md`, `DECISIONS.md`, `NAMES.md`; what was added to the notes of Phase A on 24 and 25 December,
-but for step (g) with hidden states and kinds of events. Still to do: `notes/goals.md` (task 3.5),
-which no pass covers; the criterion needs it too.
+but for step (g) with hidden states and kinds of events.
 
 ## 7. What the user decided since Checkpoint 2, and what is left
 
@@ -280,11 +279,11 @@ their order under shifts and scalings (`invariantGeneratorShift_holds`,
 
 ## 9. Next
 
-*Of Stage 3 runs on:* the claims audit of `notes/goals.md`; 3.7, the model of Proposition 7;
+*Of Stage 3 runs on:* 3.7, the model of Proposition 7;
 3.9, the bridge to GameTheory, with one `sorry`; 3.10 (b), whose statements go to you first. 3.11 is
 done.
 
 *Stage 4* has begun, in `Trial/`. Proved are the unfolding into trees (4.1), the theorems of the
 responsibility library read on models (4.2), the recall predicates (4.3), the reordering of
 sub-moves for profiles (4.4), and the 28 statements on steerability of the narrow scope (4.5). Then
-follow ambiguity (4.6) and groups (4.7). If decision 1 stays open, Stage 4 uses it as a hypothesis.
+follow ambiguity (4.6) and groups (4.7). Where decision 1 is not frozen, Stage 4 uses it as a hypothesis.

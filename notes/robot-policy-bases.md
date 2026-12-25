@@ -3,7 +3,13 @@
 Draft of 13 December 2026, written before `Trial/Power/Bases.lean` (plan rule 35). The frame is
 rulings 63 and 69 (the bases), 65 (optima on information states), 56 and 62 (the Tick domain and
 its instant reading) and 74 (c) (the hedge against corruption) in `DECISIONS.md`; the abstract
-objects of `Trial/Power/Objects.lean`; the readings of part (e) in `Trial/Power/Axioms/`.
+objects of `SafeAgents/Power/Axioms/Objects.lean`; the readings of part (e) in
+`SafeAgents/Power/Axioms/`.
+
+*25 December 2026: since Phase A the definitions and the proved theorems are in the library
+(`SafeAgents/Power/Axioms/Bases.lean`); `Trial/Power/Bases.lean` keeps one counter-model
+(Section 5). The later results on the switching basis (plan task 3.6) are in the trial and described
+in `notes/phase-b-policy-model.md`, Section 5.*
 
 *14 December 2026: names updated for ruling 61 (task 2.18): `Profile.Legal`, `legalB`,
 `exists_legal`, `StatePolicy.Legal`, `StatePolicy.LegalAtDraws`, `InfoPolicy.LegalOn`,
@@ -34,21 +40,22 @@ two things (ruling 63 (a)):
   switching basis whose alternative is adversarial).
 
 A map is an operation on objects: from a candidate `C` and a basis `β` it gives a new candidate
-`β C` of the same type, so every reading of part (e) applies to it unchanged. A worst case is a
-named property relating two objects: `A` is the adversarial basis of `C` if, wherever the least
-value exists, `A` takes it (Section 4).
+`β C` of the same type, so every reading of part (e) can be asked of it (Section 7 says what it then
+means). A worst case is a named property relating two objects: `A` is the adversarial basis of `C`
+if, wherever the least value exists, `A` takes it (Section 4); on the general layer `A` must also
+have the discount rule of `C` (ruling 57).
 
 ## 2. The bases of C
 
 For a human `h`, a goal `g` and a state `s`:
 
 * **Planned**: `C(s, g)` under `πr` itself. This is the EMPO paper's basis, and the readings of
-  level C in `Trial/Power/Axioms/C.lean` are the readings for it (ruling 63 (c)).
+  level C in `SafeAgents/Power/Axioms/C.lean` are the readings for it (ruling 63 (c)).
 * **Passive** (ruling 69 (a)): `C(s, g)` under a reference policy `ρ` of the AI players.
-  `ρ` is arbitrary and a parameter of the basis: one candidate for each reference policy. A
-  reference policy is a policy of every model (on the Round domain, `ρ M : St → FinDist K Ar`);
-  "doing nothing" is one choice of it, not a datum of the framework. The passive value does not
-  read `πr`.
+  `ρ` is arbitrary and a parameter of the basis: one candidate for each reference policy. It gives
+  laws of the robot's actions for every model (on the Round domain, `ρ M : St → FinDist K Ar`); that
+  they are policies is a property of its own (`RoundReference.IsPolicy`). "Doing nothing" is one
+  choice of it, not a datum of the framework. The passive value does not read `πr`.
 * **Adversarial** (ruling 69 (b)): `min_σ C(s, g)` under `σ`, separately for each human and goal;
   different goals may have different minimisers.
 * **Switching** (ruling 69 (d)): the planned policy, left for a fixed alternative at most once and
@@ -64,8 +71,8 @@ trajectory keep the basis of C that T reads (on the Round domain, the planned po
 a basis is stated on the pair of a law of trajectories and the values of T:
 
 * **Planned**: the law of the trajectories under `πr` and the believed behaviour of the humans
-  without a goal; the readings of level L in `Trial/Power/Axioms/L.lean` (through `LPAt`) are the
-  readings for it.
+  without a goal; the readings of level L in `SafeAgents/Power/Axioms/L.lean` (most of them through
+  `LPAt`) are the readings for it.
 * **Passive**: the law under the reference policy `ρ`.
 * **Adversarial** (ruling 69 (c)): one minimiser for the whole aggregation from `s`: the least
   value, over the AI players' policies `σ`, of L computed with the law under `σ`. It is not a
@@ -80,7 +87,10 @@ An L that reads its law only through the law of the values of T (reading (L1a)) 
 
 The set of a model's policies is a set of functions into finite distributions. Over a generic
 ordered field a least value of `C` or `L` over it need not exist: the set of values is the image
-of a product of simplices, and an ordered field need not be complete. Three forms are possible:
+of a product of simplices, and an ordered field need not be complete. For the library's capability
+on the Round domain it does exist, also with a switch to the adversary, and a policy of the states
+attains it (`RoundModel.switchingValue_adversary_isLeast_cap`, trial, 25 December 2026). Three forms
+are possible:
 
 * (i) a **predicate** "`v` is the least value" (`IsLeast` of the set of values), and a candidate
   `A` is adversarial for `C` if it takes that value wherever it exists;
@@ -98,14 +108,21 @@ holds a minimiser. Which form a theorem takes is left to the theorem (Section 8,
 
 By ruling 65 the minimum ranges over the AI players' policies on their information states. On
 the general layer a `Profile` is already a law for each event type and information state, so the
-least value over legal profiles is that minimum; no other choice is needed (working default, as
-ruling 69 leaves it to the specification and ruling 65 settles it unless a reason against is
-found; none was found). On the Round domain the robot's policy reads the state, which is the
-special case in which the information map determines the state. The state-wise minimum of the
-library (`EventGameForm.gacMinOver`, the minimum over the menus of the given movers at each state)
-is then a lower bound of the adversarial capability, not its value: every profile gives one of
-the state-wise choices, so the state-wise minimum is at most the value under every profile
-(`Bases.lean`, `gacMinOver_le_profile`, stated).
+least value over legal profiles is that minimum. Where the model has an ambiguity agent, which
+settles what the model leaves open, a profile holds its choices too, and the minimum is also over
+them. No other choice is needed (working default, as ruling 69 leaves it to the specification and
+ruling 65 settles it unless a reason against is found; none was found). On the Round domain the
+robot's policy reads the state, which is the special case in which the information map determines
+the state.
+
+The state-wise minimum of the library (`EventGameForm.gacMinOver`, the minimum over the menus of the
+given movers at each state) is then a lower bound of the adversarial capability, not its value. It
+is at most the value under a profile `σ`, if `σ` is a policy, chance and the ambiguity agent follow
+the same `σ` on both sides, the believed players' policy is a policy, no move has a negative weight,
+and the world model meets its laws (`gacMinOver_le_profile_same`, proved,
+`SafeAgents/Power/Axioms/BasesMin.lean`). The form first stated here, with any other profile on the
+left, is false (`not_gacMinOver_le_profile`, `Trial/Power/Bases.lean`): there chance may follow a
+law that is no probability.
 
 ## 6. The switch flag, and events of duration 0
 
@@ -124,22 +141,32 @@ The probability that no switch happens during the wait of a move is then the dis
 the move's wait law at the switch rate: `e^(−λd)` for a fixed duration `d`, `Λ / (Λ + λ)` for a
 clock of rate `Λ`. An event with no wait, or with the fixed duration 0 where the factor of 0 is 1
 (over the real numbers it is), carries no switch (`switchStay_none`, `switchStay_fixed_zero`,
-proved). This is the instant reading of the Tick domain (rulings 56 and 62). The augmented form
-with the flag in the state is not built on the general layer here: it needs a chance draw for the
-switch inside an event game form, which the Tick domain's own files would supply (Section 8,
-question 3).
+proved), as ruling 69 (d) asks.
+
+Since 25 December 2026 the trial has the switching basis on the general layer in two forms
+(`notes/phase-b-policy-model.md`, Section 5): with the flag in the state, drawn when a move lands
+(`EventGameForm.withSwitchFlag`), and with the flag as an index of the recursion, for waits of any
+law (`switchStaged`). Both give the same capability if the robot's behaviour, before and after the
+switch, reads capabilities only, and if the switch is independent of the discounting given the move,
+which is exact for waits of fixed length (`switchValue_eq_flagForm`). A form with the flag in the
+state for random waits is open.
 
 ## 7. The readings for the planned basis; axioms for a basis as a parameter
 
-* **C.** The readings of `Trial/Power/Axioms/C.lean` take an object. With the planned basis the
-  object is `C` itself (`RoundGACObject.planned C = C`, by definition). A reading `A` stated for a
-  basis `β` is `A (β C) 𝒟` (`ForBasisC`); for the planned basis it is `A C 𝒟`
-  (`forBasisC_planned`, proved). This is meaningful for the readings that compare values of one
-  object at states, goals and models; for the passive basis the readings that vary the planned
-  policy hold trivially, since the value does not read it.
-* **L.** The readings of `Trial/Power/Axioms/L.lean` read the law of T through `LPAt`, whose law
-  of trajectories is the planned one. `LPAtB` takes the basis's law instead; `LPAtB` at the planned
-  basis is `LPAt` (`lpAtB_planned`, proved). (L1a) and (L1b) are restated with a basis as a
+* **C.** The readings of `SafeAgents/Power/Axioms/C.lean` take an object. With the planned basis
+  the object is `C` itself (`RoundGACObject.planned C = C`, by definition). A reading `A` stated for
+  a basis `β` is `A (β C) 𝒟` (`ForBasisC`); for the planned basis it is `A C 𝒟`
+  (`forBasisC_planned`, proved). All readings but (C3) and (C3w) compare the values with laws under
+  the planned policy: in (C1) of the trajectory or of the time of the goal, in (C2) of reaching the
+  goal, in (C4) to (C6) and (CM) of the capability one step later. The passive values are values
+  under `ρ`. So they can fail such a reading although `C` meets it [by hand]: in two models that
+  differ only in what the human does, two planned policies may both reach the goal for sure, while
+  `ρ` reaches it in one of the two only; this is against (C1b). Only one thing is trivial: a change
+  of the planned policy alone leaves the passive value as it is.
+* **L.** Most readings of `SafeAgents/Power/Axioms/L.lean` read the law of T through `LPAt`, whose
+  law of trajectories is the planned one; (L1b) and (L4b) read that law directly, and others, such
+  as (L5a), compare values of L without a law. `LPAtB` takes the basis's law instead; `LPAtB` at the
+  planned basis is `LPAt` (`lpAtB_planned`, proved). (L1a) and (L1b) are restated with a basis as a
   parameter (`AxiomL1aB`, `AxiomL1bB`) and equal the readings at the planned basis (proved); the
   candidate of a statistic satisfies (L1a) for its own basis (`RoundLPObject.ofLaw_axiomL1aB`,
   proved). The adversarial basis of L is not a law of trajectories but a least value over laws, so
@@ -153,9 +180,10 @@ Questions:
 1. Which form of the least value (Section 4) the theorems of Stage 3 take: the predicate (the
    working default for statements), a finite list of policies, or the infimum over the reals.
 2. The alternative of the switching basis when it is adversarial: in C, the per-goal minimiser of
-   the switching value (working default: `IsSwitchEvilOf` minimises the value after the switch,
-   per human and goal); in L, one minimiser of L for the whole aggregation (working default) or
-   the per-goal minimisers of C (which are not one behaviour, so they generate no law).
+   the switching value (working default: `IsSwitchEvilOf` takes, per human, goal and state, the
+   least switching value over the alternatives); in L, one minimiser of L for the whole aggregation
+   (working default) or the per-goal minimisers of C (which are not one behaviour, so they generate
+   no law).
 3. The switching basis on the general layer: the augmented form with the flag, and whether the
    switch during a random wait is drawn jointly with the discount (exact: the stay weight at the
    rate `ω + λ`) or independently (exact only for fixed waits).
@@ -178,7 +206,7 @@ By ruling 74 (c) the switching basis is the framework's only model of the hedge 
 that turns adversarial ("evil") or stops acting ("defunct"). No other form of that hedge is
 defined, and `Bases.lean` states none.
 
-## 10. Lean names (`Trial/Power/Bases.lean`)
+## 10. Lean names (`SafeAgents/Power/Axioms/Bases.lean`)
 
 | Name | What |
 |---|---|
@@ -193,4 +221,5 @@ defined, and `Bases.lean` states none.
 | `LPAtB`, `AxiomL1aB`, `AxiomL1bB` | the L readings with a basis as a parameter |
 | `GACObject.passive`, `GACObject.IsAdversarialOf` | general layer: passive; adversarial |
 | `switchStay`, `switchStay_none`, `switchStay_fixed_zero` | no switch during an instant event |
-| `gacMinOver_le_profile` | the state-wise minimum is a lower bound |
+| `gacMinOver_le_profile_same` (`BasesMin.lean`) | the state-wise minimum is a lower bound |
+| `not_gacMinOver_le_profile` (trial) | not with another profile on the left |

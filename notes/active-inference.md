@@ -151,10 +151,9 @@ maximises (here: minimises the EFE) is a reference point or a limit, never the r
 
 The example (Section 1.3) is P by the kernel.
 
-### 1.2 Statements of `Trial/Mind/InferenceOpen.lean`
+### 1.2 Statements that were open in `Trial/Mind/InferenceOpen.lean`
 
-*Status (25 December 2026): both are settled (Section 10, "Open (S)"); the file has no declaration
-any more.*
+*Status (25 December 2026): both are settled (Section 10, "Open (S)"); the file is deleted.*
 
 | Name | Type, in words | Mark | Rests on |
 |---|---|---|---|

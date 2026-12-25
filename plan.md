@@ -1978,8 +1978,9 @@ states this. In the note p₀ is also a law on every landing distribution (Assum
 the probability of landing in a target set A is at most the weight w(A) = Ψ(A)/p₀ of the set. The
 framework states this law as a named predicate (a law in the sense of L7), which the results that
 rest on it take as a hypothesis; at the finest resolution it implies that every sequence goal has a
-capability of at most its volume, under Assumption T (checked, not proved; `notes/model-design.md`,
-Section 5.6). Result (task 2.1 (a), 3 December 2026): the trial stored the weight per human
+capability of at most its volume, under Assumption T (`notes/model-design.md`, Section 5.6; since
+proved for every resolution, under the law at every draw,
+`HumanModel.capBelowVolume_of_landingBound`). Result (task 2.1 (a), 3 December 2026): the trial stored the weight per human
 (`PowerData.stateWeight`; the note calls p₀ a feature of the human) and states the law at the
 waypoint moves of the game form (`EventGameForm.LandingBound`), which is stronger than the note's
 form where an event has several sub-moves (question E12). `PowerData.stateWeight` went with the
@@ -5203,9 +5204,9 @@ its form, in the law of a round and in the values (at the level L along the plan
 3.2 (b) is proved, with the verdicts on (I1) to (I7) for the power of the trajectory count
 (definitions for review); LP on the general layer is open. No file of `SafeAgents/Core` has changed
 since 15 December 2026. The definitions that stand in the trial wait for the user's review. The
-claims audit is done and corrected in four passes, but for `notes/goals.md`; the note of Checkpoint
-3 is written (`checkpoints/CHECKPOINT-3.md`); decision 1 is frozen on the domains that the theorems
-cover (ruling 116).
+claims audit is done and corrected in five passes; decision 1 is frozen on the domains that the
+theorems cover (ruling 116). *Checkpoint 3 is complete (25 December 2026;
+`checkpoints/CHECKPOINT-3.md`): all its criteria are met.*
 State of the worked example (25 December 2026): `Trial/Examples/PowerRound.lean` and
 `PowerPolicyModel.lean` have two models of the Round domain over ℚ with two humans, one robot and
 three rounds; that they lie in the domain is proved (`model_wf`, `model_inRoundDomain`). On the

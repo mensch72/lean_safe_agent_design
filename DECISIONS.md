@@ -4541,6 +4541,27 @@ corrected. For decision 1 the note now says that the characterisations take the 
 (CN6) together, for goals that are single states, and that a kind of event is assumed to count
 where no other kind occurs. Still to be audited: `notes/goals.md`.
 
+**Claims audit of Checkpoint 3, fifth pass (25 December 2026).** `notes/goals.md` and
+`notes/robot-policy-bases.md`, about 205 claims: 5 wrong, 3 overstated, 5 without a hypothesis,
+4 out of date, 2 cosmetic; all corrected. Wrong were: that nothing is built on `AimPolicy`
+(`EventGameForm.capability` reads it, and two theorems of the trial use that); that the volume
+of a reach goal comes from Ψ; the lower bound `gacMinOver_le_profile` (disproved;
+`gacMinOver_le_profile_same` holds); that the readings of C hold trivially for the passive
+basis; and what `IsSwitchEvilOf` minimises. Open: `GACObject.IsAdversarialOf` minimises over the
+ambiguity agent too, while ruling 69 (b) names the AI players only; default until then: Lean
+unchanged, the note says so. With this pass all criteria of Checkpoint 3 are met.
+
+**Wave 12, S3TA round 2 (25 December 2026): the first theorems of the level T under the instant
+reading are false.** `not_SMFirstTheoremTInst` and `not_SMFirstTheoremTInstEnd`
+(`Trial/Power/SMInstClaims.lean`) follow from `SMInstT.exists_axiomsTInst_not_linear`
+(`SafeAgents/Power/Axioms/SMInstTBend.lean`): `T = min(P, 2P)` meets all their axioms, because only
+plays of duration 0 have an instant path and nothing ties the factor of T where P is negative. The
+literal claims stay beside their refutations. For the user's review, as variants of the instant
+reading: `heldUnit` and `quietUnit` (`Trial/Power/SMInstTCoupled.lean`), which keep more of a
+situation when a wait is divided; default until then: none is chosen. Open: whether every play has
+a path of P under `quietUnit`; the first theorem in that reading; whether (T8-SC) added to the
+present axioms suffices.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

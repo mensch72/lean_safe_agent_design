@@ -76,7 +76,6 @@ import Trial.Mind.InferenceCounter
 import Trial.Mind.InferenceFixed
 import Trial.Mind.InferenceFuel
 import Trial.Mind.InferenceOcc
-import Trial.Mind.InferenceOpen
 import Trial.Mind.InferenceRule
 import Trial.Mind.InferenceSelf
 import Trial.Mind.InferenceTower
@@ -262,6 +261,8 @@ import Trial.Power.SMFirstPSumWF
 import Trial.Power.SMFirstTEv
 import Trial.Power.SMIPC01
 import Trial.Power.SMInstClaims
+import Trial.Power.SMInstTCoupled
+import Trial.Power.SMInstTCoupledEx
 import Trial.Power.SMLevels
 import Trial.Power.SMSplitGoal
 import Trial.Power.SMSplitGoalCover

@@ -28,12 +28,12 @@ readings of the end (`SafeAgents/Power/Axioms/SMInstSums.lean`): `instSum`, the 
   (`SMStepZero`, `smTPStepSum_iff`); so it holds when every step play has the duration 0
   (`SMFirstTheoremTStepZero`, [proved]). Positive durations make the two instant sums differ
   (`instSum_lt_instEndSum`), so the end-weight-1 proof does not transfer.
-* **Under the instant readings** (`SMFirstTheoremTInst`, `SMFirstTheoremTInstEnd`): [open].
-  `SafeAgents/Power/Axioms/SMSplitExposure*.lean` proves exposure and the end-state path claim,
-  but exposure does not convert the instant readings of (T1) to (T7) into the event-level
-  hypotheses of `SMFirstTheoremTEv`.
+* **Under the instant readings** (`SMFirstTheoremTInst`, `SMFirstTheoremTInstEnd`): [disproved],
+  by `SMInstT.exists_axiomsTInst_not_linear` (`SMInstTBend.lean`): only plays of duration 0 have an
+  instant path, and there T stays free where P is negative.
+  `SafeAgents/Power/Axioms/SMSplitExposure*.lean` proves exposure and the end-state path claim.
 
-The open claims `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` are stated in
+The claims `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` are stated in
 `Trial/Power/SMInstClaims.lean`.
 -/
 

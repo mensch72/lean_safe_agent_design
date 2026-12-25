@@ -230,18 +230,18 @@ Corrected in wave 11: X8 does not extend (`not_shift_firstTKink`) and the claim 
 
 ### 3.6 Level T, instant reading
 
-[open] is the first theorem from the instant readings (`SMFirstTheoremTInst`,
-`SMFirstTheoremTInstEnd`; under their axioms only plays of the duration 0 have an instant path, last
-status of Section 6); the readings are `AxiomT1Inst` to `AxiomT7Inst` (wave 10), beside
-`AxiomR0SplitInst`. On a step path (the state constant between events) the instant sum
-`∫ γ^t 2^(−η P(x_t)) dt` is `(1 − γ)/ln(1/γ)` times the per-event sum with the weights `[d_k]`,
-except at the terminal state, which counts one unit per event and `1/(1 − γ)` units in the
-integral (proved: `smInstStepAgreement`); so the two readings agree on step paths up to the
-normalisation and the
-terminal weight. Inside a wait `P` changes with the age (`FindingSplitConflictSM`), so the step
-paths are not all paths; the histories do not record durations, so T reads the laws of the
-durations through the clock of the situation. Proposed: state the instant readings first, derive
-the form on step paths, extend by continuity in the paths.
+[disproved] is the first theorem from the instant readings (`not_SMFirstTheoremTInst`,
+`not_SMFirstTheoremTInstEnd`; under their axioms only plays of the duration 0 have an instant path,
+and there T stays free where P is negative; last status of Section 6); the readings are
+`AxiomT1Inst` to `AxiomT7Inst` (wave 10), beside `AxiomR0SplitInst`. On a step path (the state
+constant between events) the instant sum `∫ γ^t 2^(−η P(x_t)) dt` is `(1 − γ)/ln(1/γ)` times the
+per-event sum with the weights `[d_k]`, except at the terminal state, which counts one unit per
+event and `1/(1 − γ)` units in the integral (proved: `smInstStepAgreement`); so the two readings
+agree on step paths up to the normalisation and the terminal weight. Inside a wait `P` changes with
+the age (`FindingSplitConflictSM`), so the step paths are not all paths; the histories do not
+record durations, so T reads the laws of the durations through the clock of the situation.
+Proposed: state the instant readings first, derive the form on step paths, extend by continuity in
+the paths.
 
 ### 3.7 Level L
 
@@ -1264,15 +1264,14 @@ with an instant path, for both end weights (`SMTPSecondFormStep` to `SMTPThirdFo
 latter give the former, `smTPStepForms_of_inst`). With the end weight 1 the first theorem on step
 plays follows from the one per event: `SMFirstTheoremTStepEnd`, proved (`smFirstTheoremTStepEnd`).
 With the end weight `1/(1 − γ)`, `SMFirstTheoremTStep` was open (proved in wave 12, last status of
-this section). With the parameters of the form with
-the end weight 1 it holds exactly when every step play has the duration 0 (`SMStepZero`,
-`smTPStepSum_iff`), and under `SMStepZero` it is proved (`SMFirstTheoremTStepZero`,
-`smFirstTheoremTStepZero`); positive durations make the two instant sums differ. Under the instant
-readings, `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` are
-open. Their hypotheses are those of `SMFirstTheoremTEv` on C, I and P, `AxiomT1Inst` to
-`AxiomT7Inst` without (T4a), and (T8-S). Split exposure no longer blocks these claims: every age
-is exposed and `SMInstPathStepEndClaim` holds. The open first-theorem claims
-`SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` remain in
+this section). With the parameters of the form with the end weight 1 it holds exactly when every
+step play has the duration 0 (`SMStepZero`, `smTPStepSum_iff`), and under `SMStepZero` it is proved
+(`SMFirstTheoremTStepZero`, `smFirstTheoremTStepZero`); positive durations make the two instant
+sums differ. Under the instant readings, `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` were
+open at that time (disproved in wave 12, last status of this section). Their hypotheses are those
+of `SMFirstTheoremTEv` on C, I and P, `AxiomT1Inst` to `AxiomT7Inst` without (T4a), and (T8-S).
+Split exposure no longer blocks these claims: every age is exposed and `SMInstPathStepEndClaim`
+holds. The first-theorem claims `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` remain in
 `Trial/Power/SMInstClaims.lean`; the two path claims and their equivalence are in the library.
 
 **Status (21 December 2026, wave 11; S3SH round 8 (a), the I6 closure in the library).**
@@ -1348,11 +1347,21 @@ aggregates.
   only because under its axioms every step play has the duration 0 (`smStepZero_of_axioms`). The
   hypotheses of `SMFirstTheoremTStepEnd` are the same, so that theorem says nothing about plays of a
   positive duration either.
-- *All plays with an instant path.* `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` are open. On
-  the plays that remain the four instant forms are one statement, `T = κ P(end state)` with `κ > 0`
-  (`smTPInstForms_iff`), and the instant axioms say that T is a strictly increasing and continuous
-  function of P at the end state (`axiomT1Inst_iff`, `axiomT2Inst_iff`; the others follow from
-  these).
+- *All plays with an instant path.* `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` are disproved
+  (`not_SMFirstTheoremTInst`, `not_SMFirstTheoremTInstEnd`). On the plays that remain the four
+  instant forms are one statement, `T = κ P(end state)` with `κ > 0` (`smTPInstForms_iff`), but the
+  instant axioms only say that T is a strictly increasing and continuous function of P at the end
+  state (`axiomT1Inst_iff`, `axiomT2Inst_iff`; the others follow from these), and (T8-S) speaks of
+  one counted human, where this P is not negative. So `T = min(P, 2P)` meets them all, and (T4a)
+  (`SMInstT.exists_axiomsTInst_not_linear`): one human with two attained goals has P = 1 and T = 1,
+  two humans with one attained goal each have P = −1 and T = −2. By hand: (T8-SC) excludes this T;
+  whether it suffices is open.
+- *Splits that keep more* (for review, `Trial/Power/SMInstTCoupled.lean`). With `GoalSplitOf` alone
+  a play of a positive duration can still have no path (`TimedSit.not_instPathBy_goalUnit`). Two
+  stricter splits: new states have the goals of the state whose wait they divide (`heldUnit`; an
+  example of duration 1 has a path, `TimedSit.exists_instPathBy_heldUnit`), or besides reveal
+  nothing about the coming event (`quietUnit`: the path is then the power while nothing has
+  happened yet). Open: whether every play has a path under `quietUnit`, and the first theorem.
 - *What would say more.* A split that also carries the counted humans and their goals
   (`TimedSit.GoalSplitOf`, the two statuses of 24 December). No axiom of the level T is stated with
   it.

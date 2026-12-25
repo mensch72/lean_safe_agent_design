@@ -1973,12 +1973,18 @@ sequences D may be all states.
 
 *The landing bound implies it.* At the finest resolution, let the kernel to the next waypoint
 satisfy q(x′ | x) ≤ Ψ({x′})/p₀ for every policy. Then every sequence has a capability of at most
-its volume, under these hypotheses: boundary values 0 (or at most the volume of the cells not
-yet passed), `UnitWeight`, and Assumption T. **[checked]** by the mathematics review (0
-violations in 112 320 cases; with the boundary value 1, 27 336 violations). The landing bound is
-the finite counterpart of Assumption P of the trajectory note and is a different statement from
-`CapBelowVolume` at one resolution; the two keep different names. A smaller p₀ keeps the
-property and changes the count by the factor p₀^(ζ−1) for each event.
+its volume, under these hypotheses: boundary values 0, `UnitWeight`, and Assumption T.
+**[checked]** by the mathematics review (0 violations in 112 320 cases; with the boundary value 1,
+27 336 violations). *Corrected on 25 December 2026:* this section also allowed boundary values up
+to the volume of the cells not yet passed; that is false here. *[by hand]* From x, with
+probability 1/2 each, the next move is no waypoint and leads to a terminal state of boundary value
+1/2, or it is a waypoint into the cell c. Then the volume of [c] is 1/2 (with Ψ({c})/p₀ = 1/2) and
+its capability is 1/2 · 1/2 + 1/2 · 1 = 3/4. Such boundary values are allowed under the stronger
+landing bound at every draw (`WorldModel.LandingBound`), for which the statement is proved at
+every resolution (`SafeAgents/Power/Axioms/GoalLanding.lean`). The landing bound is the finite
+counterpart of Assumption P of the trajectory note and is a different statement from
+`CapBelowVolume` at one resolution; the two keep different names. A smaller p₀ keeps the property
+and changes the count by the factor p₀^(ζ−1) for each event.
 
 ### 5.7 What becomes of today's declarations
 

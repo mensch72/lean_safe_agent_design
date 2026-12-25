@@ -28,7 +28,9 @@ argmin of the EFE is a reference only.
 * **The classical EFE.**  `linList` with `linList_eq`; `ownDraw`, `ownDrawList`,
   `ownDrawList_toFinsupp`, `ownDrawLaw`, `obsAt`, `classicalEFE`.
 * **The linear form of a fixed procedure.**  `efeMoveCost`, `fixedValue`,
-  `fixedValue_eq_linList`; the statement that it equals `sophFixed` is in `InferenceOpen.lean`.
+  `fixedValue_eq_linList`.  That it equals `sophFixed` for every rule is false
+  (`not_sophFixedEqLinear`, `InferenceCounter.lean`); repairs in `InferenceFixed.lean` and
+  `InferenceBayes.lean`.
 * **The occupation measure through linear metrics.**  `linearCombination_occ`, `map_fibre_apply`,
   `mass_map_fibre`, `linList_congr`, `linList_zero`.
 * **Examples by the kernel.**  `Forgetful.resetAt_not_believesSuccessors`; the two doors
