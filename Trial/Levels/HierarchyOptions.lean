@@ -10,11 +10,16 @@ refinement is followed until the exit, and then the next option is chosen.
 
 * **The behaviour itself**: `EventGameForm.optionForm`, the fine form with the choice of an option
   as a move of the deciding player and the running option as a memory component of the state;
-  `MacroSpec.behaviour`, the state policy of that form that a policy over options induces.
-* **Its evaluation by the recursion over exits**: `optionsConst`, `optionsKernel`, `optionsValue`.
+  `MacroSpec.behaviour`, the state policy of that form that a policy over options induces.  Laws:
+  `EventGameForm.optionForm_isMove`, `EventGameForm.optionForm_rankLaw`,
+  `MacroSpec.behaviour_onMenu`.
+* **The value of a run**: `runValue`, `runValue_eq`.
 * **The hypotheses on the inputs**: `InputsAgree`.
-* **The theorem**, `linValueRepl_macro_options` (coarse value with inputs = fine value of the
-  induced behaviour, at every retained state.
+
+The other files: `HierarchyOptionsValue.lean` (the recursion over exits is the value of the
+induced behaviour), `HierarchyOptionsExact.lean` (the exactness theorem),
+`HierarchyOptionsCells.lean` (when the hypotheses hold), `HierarchyOptionsWF.lean` (the fine form
+with options is well-formed, and the induced behaviour is a policy and a profile).
 -/
 
 namespace SafeAgents
@@ -390,25 +395,28 @@ theorem MacroSpec.behaviour_onMenu [Semiring K] [NoWait D] (G : EventGameForm S 
 
 end OptionLaws
 
+/-! ### The hypotheses on the inputs -/
+
 section Exactness
 
-variable {S : GameSig} {X K V Xc C Bc O : Type} [Field K] [DecidableEq C] [DecidableEq Bc]
-  [DecidableEq O] [AddCommMonoid V] [Module K V]
+variable {S : GameSig} {X K V Xc C Bc O : Type} [Semiring K] [DecidableEq C] [AddCommMonoid V]
+  [Module K V]
 
 /-- **the inputs at a coarse state are the data of its retained fine states**, for one linear
 metric and every option: the named hypothesis under which the macro model is exact for the metric.
 The inputs `macroInputs` are means over the cell weights of the coarse state; the property asks
-that at every retained state `y` the mean is the value at `y`.  It holds in particular when the
-cell weight of `p y` is the point mass at `y` (`InputsAgree.of_pure`), and when the data do not
-depend on the state within the cell (exact lumping).
+that at every retained state `y` the mean is the value at `y`.  It holds when the data do not
+depend on the state within the cell (`InputsAgree.of_cells`), in particular when the cell weight of
+`p y` is the point mass at `y` (`InputsAgree.of_pure`) and under exact lumping
+(`InputsAgree.of_lump`; all in `Trial/Levels/HierarchyOptionsCells.lean`).
 
 * `S`: the fine signature
 * `X`: the fine states
 * `K`, `V`: the scalars and the values
 * `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
   states and the options
-* `[Field K]`, `[DecidableEq C]`, `[DecidableEq Bc]`, `[DecidableEq O]`: as in `macroInputs`
-* `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over `K`
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `[DecidableEq C]`: the comparison of the cells
 * `G`: the fine form
 * `M`: the data of the elimination
 * `w`: the weight of each fine move (the metric's discounting)
