@@ -351,25 +351,25 @@ Keep this file current: update it whenever the state changes, and push.
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
 <!-- wave12-status:start -->
-  Status at 25 December, 06:08 UTC (written by a script from the private progress commits):
+  Status at 25 December, 06:22 UTC (written by a script from the private progress commits):
   S3BA: backup 05:58, "S3BA round 4: report complete"
-  S3BB: backup 06:07, "S3BB round 4: refutations of (I1) as printed, (I5), (I7) for t"
+  S3BB: backup 06:20, "S3BB round 4: note updated, splitting of a state for the count"
   S3BC: backup 00:33, "S3BC: round 2 report, line length"
   S3BD: backup 05:57, "S3BD: round 2 closed: import lines of the trial files"
-  S3BE: backup 05:48, "S3BE: round 2 closed: fourteen trial files, note, final report"
+  S3BE: backup 06:09, "S3BE round 3: report corrected (the note is not on main yet)"
   S3BF: backup 00:44, "S3BF: menu function, rounding, Corollary 1 (work in progress)"
   S3TA: backup 10:10, "S3TA: start, PROGRESS (wave 12)"
   S3TB: backup 00:35, "Task S3TB, round 2: report, progress, final backups"
   S3TC: backup 06:07, "S3TC: the four claims and the eight End claims proved, emptily"
-  S3TD: backup 06:07, "S3TD round 2 (b): Tick part of the P5a claims checks (backup)"
+  S3TD: backup 06:21, "S3TD: corrected a time in the progress notes"
   S3TE: backup 00:35, "S3TE: round 2 report, 60 lines"
-  S3TG: backup 06:07, "S3TG: G4, the tree of all sequences (draft)"
-  S3BH: backup 06:06, "S3BH: round 2, item (3), (H4), (GR)"
-  S4B: backup 06:07, "S4B round 2: report (items 1 and 2 done)"
+  S3TG: backup 06:15, "S3TG: G4, REC and full information select the paths of world s"
+  S3BH: backup 06:20, "S3BH: round 2 closed, report and progress"
+  S4B: backup 06:21, "S4B: item 3, axioms and necessity (work in progress)"
   S4C: backup 00:44, "S4C: items 7 to 10 proved (wip)"
   S5A: backup 00:44, "S5A: all seven statements proved (BeliefExact, BeliefFactor)"
   S5B: backup 00:45, "S5B round 1: belief value reduction and exact posterior rule p"
-  S3BI: backup 05:57, "S3BI round 1: report, note, forms (a) to (c), two actions"
+  S3BI: backup 06:22, "S3BI round 2: note within the line limit, progress"
 <!-- wave12-status:end -->
 
 - **Helper sessions (new).** Because Lean compute on one machine is the bottleneck, the tasks
