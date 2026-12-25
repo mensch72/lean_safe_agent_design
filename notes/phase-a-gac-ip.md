@@ -593,6 +593,13 @@ a proof.
 
 ## 12. Record: the statements repaired (15 December 2026)
 
+*Status (25 December 2026).* `SMZ2` and `SMP8Z` hold only emptily (`Trial/Power/Z2Empty.lean`). With
+(I7-Zm) and (P8-Zm), asked only of products at which the capabilities multiply
+(`Trial/Power/Z2Match.lean`), the claims are proved with content: `smZ2MatchNonneg`, formula (2) on
+the timed part, with `0 ≤ f` on `[0, 1]`; `smP8ZMatch`, `P = μ I` on the whole domain. On the
+general layer formula (2) does not meet (I7-Z), nor its sum (P8-Z) (`not_axiomZGen_powIP`); (I7-Zf)
+and (P8-Zf) are the variants there.
+
 The trial statements of Sections 4 to 8 and of rulings 97 and 98, repaired as statements only (no
 proof; a claim is a `def … : Prop` and adds no `sorry`). [checked], after each of the four
 rounds below: `lake build Trial` completed; the warnings "declaration uses `sorry`" are 152, as

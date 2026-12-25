@@ -4684,6 +4684,30 @@ situation when a wait is divided; default until then: none is chosen. Open: whet
 a path of P under `quietUnit`; the first theorem in that reading; whether (T8-SC) added to the
 present axioms suffices.
 
+**Wave 12, S3TI round 5 (25 December 2026): variants of (I7-Z) and (P8-Z) with which the claims do
+not hold emptily.** (I7-Zm) and (P8-Zm) are the same equations, asked only of products that meet the
+conditions of (PE2) (`ParMatchAt`: the movers and the counted humans are matched, every play of both
+components ends with a waypoint move, a goal that holds at `r` holds after the event). They stand
+beside the present axioms, each of which implies its variant. With them and `f ≥ 0` on `[0, 1]`,
+formula (2) follows on the Tick domain and on the timed part of the SemiMarkov domain, and `P = μ I`
+on both (`Trial/Power/Z2MatchProof.lean`); `λ ld ∑ C^ζ` with `λ > 0`, `ζ > 1` and
+its sum over humans meet all hypotheses (`Z2MatchModel.lean`). Without the sign condition the claims
+on formula (2) are false, by `λ < 0 < ζ < 1` (`not_tickZ2Match`, `not_smZ2Match`). On the general
+layer (I7-Z) and (P8-Z) have the same gap: formula (2) with the EMPO paper's capability does not
+meet them (`not_axiomZGen_powIP`, `Z2MatchGen.lean`); the variants there are `AxiomI7ZGenFaithful`
+and, new, `AxiomP8ZGenFaithful`. The variants speak of players for one human each, as (P8-Z) does.
+Open: the eight claims at the end of the event with the variants.
+
+**Wave 12, S10B round 1 (25 December 2026): rulings 90 and 118 on whole models, and the form of the
+rule.** On a whole Round model each of six versions of the reference is followed by exactly one
+behaviour of the robot (`Constrained.whole_exactly_one`); the version whose reference is the
+long-term power under the rule itself by at least one, and in an example by at least three
+(`whole_own_exists`, `whole_own_three`). Two versions that read the start state are defined,
+`startRef` and `startScale`; both have solutions, `startRef` several in the example. At a given
+reference six axioms hold exactly for `π(a) ∝ exp(α q − b · shortfall + c · surplus)`, `α, b, c ≥
+0`, and none of the six can be left out (`shortfallForm_of_six`, `form_independent`). No version is
+singled out. Open: `notes/constrained-rules.md`, Section 10.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

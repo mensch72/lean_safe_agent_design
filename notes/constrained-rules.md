@@ -1,11 +1,11 @@
 # Rules of the robot constrained by long-term power, in Lean (trial, for review)
 
-Written 25 December 2026 (wave 12, first round). Sources: rulings 88 to 92, 118 and 119 of
-`DECISIONS.md`. Files: `Trial/Rules/Constrained*.lean` and `Trial/Rules/Reference*.lean`, namespace
-`SafeAgents.Constrained`. Nothing here is adopted. The versions of the rule stand side by side, and
-the note says which axioms each of them meets; it does not recommend one (ruling 119). Tags:
-**[Lean]** proved in Lean with the standard axioms and no `sorry`, **[by hand]**, **[numerically]**
-computed in floating point, **[open]**.
+Written 25 December 2026 (wave 12, first and second round). Sources: rulings 88 to 92, 118 and 119
+of `DECISIONS.md`. Files: `Trial/Rules/Constrained*.lean` and `Trial/Rules/Reference*.lean`,
+namespace `SafeAgents.Constrained`. Nothing here is adopted. The versions of the rule stand side by
+side, and the note says which axioms each of them meets; it does not recommend one (ruling 119).
+Tags: **[Lean]** proved in Lean with the standard axioms and no `sorry`, **[by hand]**,
+**[numerically]** computed in floating point, **[open]**.
 
 ## 1. The question
 
@@ -42,6 +42,8 @@ There are several ways to deal with this. Each is a *version of the reference*.
 | `powerOnly` | `Λ` at the choice `∝ exp(β_P ℓ a)` |
 | `softMaxRef`, `softMeanRef` | the soft maximum, the soft mean of `ℓ` over the menu |
 | `stateLevel` | a component of the state, set earlier |
+| `startRef` | the long-term power at the start state, one number for the whole model (Section 8) |
+| `startScale` | as another version; the number `m₀` in `B` is read at the start state (Section 8) |
 
 **In the models.** `roundPoint M L who πr q v s` is the choice point at a state of a model of the
 Round domain, for any object `L` of long-term power. For the paper's metric with `ρ = 1` it meets
@@ -94,6 +96,8 @@ The robot locks a door or keeps it open; the principal wants it locked (assistan
   one for `γ_r = 2/3`, `β_L = 20` and for `γ_r = 1/2` with `β_L = 20`, 40 or 60.
 
 ## 6. The axioms, and the verdicts
+
+This section is about one state; Section 8 has the verdicts for the start version on whole models.
 
 Fourteen candidate axioms (`ConstrainedAxioms.lean`, for review), none required. (K7), (K9) and
 (K10) compare with "the level at `s`". This can be the reference that the rule *uses* or the
@@ -152,20 +156,114 @@ The theorems are `own_meets`, `ownGreatest_meets`, … and `own_fails`, `ownGrea
 * **(K14)** fails for every version of the family that is defined, if there are three actions
   (`family_not_K14`). **[Lean]**
 
-## 8. What is not done yet
+## 8. Whole models
 
-* **[open]** The two versions that read the start state (the reference, or the number `m₀`). They
-  are statements about whole models.
-* **[open]** Whole models. For the versions that are determined at each state (all but `own`),
-  backward induction is expected to give exactly one policy, for `own` at least one; the locality
-  theorem of Section 1 and `round_own_exists` are the step. The assistance values are an input
-  here; if they are read off the model, their own recursion joins in.
-* **[open]** Characterisations: which axioms force the exponential form with a separate shortfall
-  term, and which axioms on a reference force each version.
+**The setting** (`ReferenceWhole.lean`, for review). A situation `Whole` is a model of the Round
+domain (acyclic, by a rank), the counted humans, the assistance value of every action at every
+state, and a number at every state (the `level`). The assistance value at a state may read the
+robot's choices at later states (`Whole.Ok`), as an expected utility does. A *behaviour* gives at
+every state that is not terminal a law on the available actions. It *follows* a rule (`Follows`) if
+at every such state its choice is one that the rule allows at the choice point there, where the
+later choices are its own. All statements hold for every metric with two properties: the value at a
+state reads the choices there and later (`LPFits`), and it is continuous in them (`LPCont`). The
+paper's metric with `ρ = 1` has both (`paperLP_fits`, `paperLP_cont` **[Lean]**; `0 ≤ γ_h`, `0 < ζ`,
+`0 ≤ γ_r`).
+
+* **Exactly one behaviour** for each of `ownGreatest`, `ownLeast`, `powerOnly`, `softMaxRef`,
+  `softMeanRef` and `stateLevel`: there is one that follows the rule at every state, and every other
+  one agrees with it at all states that are not terminal (`whole_exactly_one` **[Lean]**). The proof
+  is backward induction and uses (K1) and (K2), for any rule that reads only the data of the choice
+  point (`follows_exactly_one`).
+* **The own version**: at least one behaviour (`whole_own_exists`), and every solution on the later
+  states extends to the whole model (`whole_own_extends`). The solutions are the behaviours that
+  solve one equation at every state: the choice there is that of the family at the reference
+  `L(s)`, where `L` is the long-term power under this same behaviour (`follows_own_iff`). In the
+  model of the door at least three behaviours follow it (`whole_own_three`). **[Lean]**
+
+**The start versions** (`ReferenceStart.lean`). `startRef`: at every state the reference is the
+long-term power at the start, `L(s₀)`. `startScale V`: the reference is that of `V`, and
+`m₀ = max(L(s₀) − L_crit, m_min)`. Where the margin at the start is at least `m_min`, this is ruling
+90's `m(s₀)`. (Below `L_crit` that formula without the lower bound gives a negative penalty, so that
+shortfalls raise a probability.)
+
+* **What is circular.** At a given number `x` nothing is: the robot follows the rule in exactly one
+  way. But `x` must be the long-term power at the start under this policy. This is one equation
+  `F(x) = x` for one number on the whole model, with `F` continuous and bounded (`start_equation`
+  **[Lean]**), for `startRef`, and for `startScale V` with `V` one of `powerOnly`, `softMaxRef`,
+  `softMeanRef` and `stateLevel`, if the assistance values are continuous in the later choices.
+* **A solution exists** in every such model (`startRef_exists`, `startScale_exists` **[Lean]**).
+* **There can be several.** In the model of the door the robot's action has no effect after the
+  first choice. So the references that `startRef` can use there are the solutions of the own
+  equation at the door (`door_startRef_iff`): at least three, with locking at 98 % or more in one
+  and at 2 % or less in another (`startRef_three`). **[Lean]**
+
+The verdicts for `startRef` on whole models (`ReferenceStartExist.lean`,
+`ReferenceStartVerdicts.lean`), each **[Lean]**; the "no" entries are shown in the model of the
+door:
+
+| axiom, on whole models | `startRef` |
+|---|---|
+| (K1) a solution exists | yes |
+| (K2) it is determined | no |
+| (K3) the reference does not move with the assistance values | no |
+| (K4) the reference is the long-term power at the state | at the start yes, later no |
+| (K5) the choice at a state reads later states only | no |
+| (K7), (K8), (K10), used | yes, at every state |
+| (K9), used | yes, for all states at once |
+
+(K5) fails in this sense: if only the assistance values at the start change, the choice at a later
+state changes (`startRef_reads_start`). At a given number the rule is `stateLevel`, so all further
+verdicts of that version hold at a given number. (K6) and (K11) to (K14) are not treated on whole
+models.
+
+## 9. The form of the rule at a given reference
+
+At a given target `t` a rule reads the pair `(ℓ a, q a)` of each action. The form in question is
+`π(a) ∝ exp(α q a − b max(0, t − ℓ a) + c max(0, ℓ a − t))` with `α, b, c ≥ 0` (`kinkRule`):
+assistance, the shortfall below the target and the surplus above it are separate terms. The family
+is of this form, with `α = w β_A`, `b = B + (1 − w) β_P`, `c = (1 − w) β_P` (`rule_sameOn_kinkRule`
+**[Lean]**).
+
+* **A characterisation.** With at least three actions a rule on all pairs has this form exactly if
+  it meets the seven axioms of `FormAxiom` (`shortfallForm` **[Lean]**): (D2), names do not matter;
+  (D3), positive probabilities; (D4), Luce's axiom; (K8) at a given reference; and three further
+  candidates: (K15), a common summand of all assistance values changes nothing; (K16), where no
+  action lies above the target, a common shift of the levels that keeps this so changes nothing;
+  (K17), the same where no action lies below the target.
+* **(D2) follows from the others** (`names_of_rest`), so six axioms are enough
+  (`shortfallForm_of_six`). **Each of the six is needed** (`form_independent`): for each there is a
+  rule that breaks this one and meets the others. **[Lean]**
+
+| broken | the rule |
+|---|---|
+| (D3) | equal shares for the actions with the most assistance value |
+| (D4) | `∝ exp(n q a)`, `n` the number of available actions |
+| (K8) | `∝ exp(−q a)` |
+| (K15) | `∝ 1 + exp(q a)` |
+| (K16) | `∝ 1/(1 + max(0, t − ℓ a))` |
+| (K17) | `∝ 1 + max(0, ℓ a − t)` |
+
+* What the axioms leave open: the three numbers, which may depend on the target and on `L_crit`.
+  That the shortfall counts at least as much as the surplus, `b ≥ c`, is not among the consequences:
+  the form meets the axioms for all `α, b, c ≥ 0` (`kinkRule_axioms` **[Lean]**).
+* (K16) and (K17) speak of menus on one side of the target. On a menu with actions on both sides the
+  family itself is not invariant under a common shift at a fixed target.
+
+## 10. What is not done yet
+
+* **[open]** Whether the fourteen axioms, without (K15) to (K17), force the form. Expected: no; a
+  rule with `d + d²` in the place of the shortfall `d` breaks (K16), and it is expected to meet the
+  axioms that `stateLevel` meets.
+* **[open]** Which axioms on the numbers `α`, `b`, `c` as functions of the margin `r − L_crit` give
+  the family, and which axioms on a reference force each version.
 * **[open]** The remaining parts of ruling 90 (c): strict priority of long-term power against
   continuity, that the trade does not bring long-term power down to `L_crit`, and the bound of
   the total decline.
+* **[open]** `startScale`: whether it can have several solutions; existence for `V` one of `own`
+  **[by hand]** (Brouwer's theorem, for finitely many states), `ownGreatest` and `ownLeast` (there
+  `F` can jump). (K6) and (K11) to (K14) for the start versions.
 * **[open]** Whether the own version has exactly three solutions in the two examples; only "at
   least three" is proved.
 * The paper's metric is treated for `ρ = 1`. For another `ρ` the recursion of `2^(−L)` is not
-  available, so `roundPoint` is defined but `roundPoint_ok` is **[open]**.
+  available, so `roundPoint` is defined but `roundPoint_ok` is **[open]**, and with it `LPFits` and
+  `LPCont`. All statements of Section 8 would carry over with these two.

@@ -561,7 +561,11 @@ is the robot's policy where it is computed by (5).
 products in which the second component stops inside its event, and there it contradicts (I5a). So
 the claims (Z2) and (P8-Z) hold only emptily (`Trial/Power/Z2Empty.lean`). With (I7-Z)
 asked only at products that meet the conditions of (PE2), and f ≥ 0 on [0, 1], formula (2) is
-proved (`Z2Gadget.logPowTick_of_addsAtPairs`). The repaired axioms are not yet stated.
+proved (`Z2Gadget.logPowTick_of_addsAtPairs`). These variants are stated as (I7-Zm) and (P8-Zm)
+(`AxiomI7ZMatch`, `AxiomP8ZMatch`, `Trial/Power/Z2Match.lean`); with them the claims are proved, and
+not only emptily (`tickZ2MatchNonneg`, `tickP8ZMatch`; a power that meets all hypotheses:
+`z2MatchNonneg_hypotheses`, `p8ZMatch_hypotheses`). The condition f ≥ 0 on [0, 1] cannot be dropped
+(`not_tickZ2Match`).
 
 - **(M13)** [proved in Lean: `parA_decided_cap_of_carrier`]. *(PE2) holds on the Tick domain, if
   every play of both components ends with a waypoint move* (without this it fails,

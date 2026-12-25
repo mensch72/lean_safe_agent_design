@@ -25,8 +25,11 @@ lists it here.
 | `certEquiv` | The sure value that counts as equal to an uncertain long-term power: its mean, or `−(1/λ) log₂ E 2^(−λL)`. | Every `λ`, also below 0. |
 | (D1) to (D8), (M1) to (M6) | Axioms on rules and on certainty equivalents, among them that `λ` agrees with the recursion of L. | None is required. |
 | `Constrained.ChoicePoint`, `Constrained.Par.rule` | What a rule constrained by long-term power reads at one state: for each action the expected long-term power after it and its assistance value, and the long-term power at the state as a function of how the robot chooses there. The rule is that of ruling 90 with the reference level as an argument. | The assistance values are given from outside. |
-| `Constrained.own`, `.ownGreatest`, `.ownLeast`, `.powerOnly`, `.softMaxRef`, `.softMeanRef`, `.stateLevel` | Seven versions of the reference level. | Side by side, with a verdict for each axiom. Two versions that read the start state are not defined yet. |
+| `Constrained.own`, `.ownGreatest`, `.ownLeast`, `.powerOnly`, `.softMaxRef`, `.softMeanRef`, `.stateLevel` | Seven versions of the reference level. | Side by side, with a verdict for each axiom; beside them two that read the start state (next row but one). |
 | (K1) to (K14) | Axioms on such rules. Three of them compare with "the level at the state"; this is read once as the level that the rule uses and once as the level that people have. | None is required; some exclude each other. |
+| `Constrained.Whole`, `.Follows` | A whole Round model with assistance values; a behaviour follows a rule if at every state its choice is one that the rule allows, where the later choices are its own. | The assistance values read the robot's later choices only. |
+| `Constrained.startRef`, `.startScale` | Two ways to read the start state: the reference is the long-term power there; or only the scale of the penalty is, `m₀ = max(L(s₀) − L_crit, m_min)`. | Without the lower bound `m_min` a start below `L_crit` gives a negative penalty. |
+| (K15), (K16), (K17), `Constrained.kinkRule` | A common summand of all assistance values changes nothing; so does a common shift of all levels, if no action lies above the target, or if none lies below it. | On menus with actions on both sides of the target (K16) and (K17) say nothing. |
 
 ## 2. How the AI players behave in a model
 
@@ -94,6 +97,7 @@ lists it here.
 |---|---|---|
 | (I7-Zr), (I7-Sr) | The axioms on adding a second process are asked only of people who count in both processes. | Asked of everyone, no object meets the hypotheses of the theorem built on them (`FirstTheoremIPZ` holds emptily). |
 | `ParFaithful` | What the joint model does not read from a part is fixed by what it reads. | A named hypothesis. |
+| (I7-Zm), (P8-Zm), `ParMatchAt` | The axioms on adding a process that is decided at once are asked only of pairs of processes in which the capabilities multiply: movers and counted humans are matched, and every play of both ends with a waypoint move. | (I7-Z), (P8-Z) ask it of all pairs; then no power meets them together with (I5a). |
 | `ExactWaits` | Every wait takes a sure time. | A named hypothesis; random waits are left out there. |
 
 ## 10. The setting of the EMPO paper
