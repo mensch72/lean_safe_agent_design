@@ -5,9 +5,10 @@ import Trial.Examples.PowerRound
 
 `model_wf`: the model of `Trial/Examples/PowerRound.lean` satisfies `RoundModel.WF` (the laws
 of the form, the goal lists without repetition, the believed behaviour as joint laws, and
-coverage (G1)); with it `game_wf`, the laws of the image as an event game form.  The finite
-checks are by case analysis and kernel evaluation (`decide +kernel`); the joint laws are
-products, by the library's `prodJoint_isJoint`.  No `sorry`.
+coverage (G1)); with it `game_wf`, the laws of the image as an event game form, and
+`model_inRoundDomain`, the membership of the image in the Round domain (it needs `model_wf`
+only).  The finite checks are by case analysis and kernel evaluation (`decide +kernel`); the
+joint laws are products, by the library's `prodJoint_isJoint`.  No `sorry`.
 -/
 
 namespace SafeAgents.PowerRound
@@ -82,5 +83,9 @@ theorem model_wf : model.WF where
 
 /-- **The image of the example is a well-formed event game form** (`toGame_wf`). -/
 theorem game_wf : game.WF := model.toRoundForm.toGame_wf form_wf
+
+/-- **The image of the example lies in the Round domain** (`toGame_inRoundDomain`). -/
+theorem model_inRoundDomain : InRoundDomain model.toWorld model.toHumanModel :=
+  model.toGame_inRoundDomain model_wf
 
 end SafeAgents.PowerRound

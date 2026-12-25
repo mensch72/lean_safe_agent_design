@@ -49,8 +49,8 @@ def powerLawWeight [Field K] (M : RoundModel n St Ar Ah Γ K) (πr : St → FinD
    (or those of S3BB/S3BC, with bridging lemmas) are accepted and the files move.
 3. Not covered: the level T as a value per trajectory (only inside `W`); the trajectory count
    `V_h` of task 3.2 (b) (S3BB); the robot's policy solved self-consistently at all states
-   (`πr` is given; it equals the power-law policy at `s0` only); the model's `ProbAtDraws`
-   (needed for `toGame_inRoundDomain`, i.e. membership of the image in `roundDomain ℚ`).
+   (`πr` is given; it equals the power-law policy at `s0` only). [Corrected in round 3:
+   `toGame_inRoundDomain` needs only `model.WF`, which is proved, and not `ProbAtDraws`.]
 ## Points for the user's review
 - (ζ, a, b) ∈ {(1,1,1), (2,1,1), (1,2,1), (1,1,2)} and β_r = 1: chosen without a ruling; unchanged.
 - In this model the robot's action is irrelevant under `π⁰_H`; an example in which the

@@ -18,8 +18,10 @@ So the tables of `Trial/Examples/PowerRound.lean` are the values of `2^(I_h)`, `
 at all states (`paper_eq7`), the robot's action values at `s0` (`countAction_s0`) and the
 power-law policy at `s0` (`powerLawWeight_s0`), which is the even mixture that `πr` plays there:
 in this model the robot's action does not change the law of the next state while the humans
-follow `π⁰_H`.  The values of `I_h`, `P`, `L` themselves are logarithms of rationals and are
-not stated.  The proofs are by kernel evaluation (`decide +kernel`); no `sorry`.
+follow `π⁰_H`.  The paper assumes `ζ > 1`, so these three statements lie outside its range of
+parameters; `Trial/Examples/PowerPolicy.lean` has their counterparts at `ζ = 2`, on a model in
+which the robot's action matters.  The values of `I_h`, `P`, `L` themselves are logarithms of
+rationals and are not stated.  The proofs are by kernel evaluation (`decide +kernel`); no `sorry`.
 -/
 
 namespace SafeAgents.PowerCount
