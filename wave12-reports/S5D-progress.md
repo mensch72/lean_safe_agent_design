@@ -44,7 +44,5 @@ Done (compiled, committed):
   `twoLevels_agree` (instance for (d)); `self_readings_differ` (the two readings of a model that
   contains itself: 2 against 1; over two steps none against 5/2).
 
-In progress: `CodeStaged.lean` (an extension of (b): quantities with choices, such as maxima or soft
-choices, that read inner values; the linear value is only one case).
-
-Next: the report `wave12-reports/S5D-round1.md`.
+Round finished: `wave12-reports/S5D-round1.md`. `CodeStaged.lean` (inner values under a maximum or a
+soft choice) was only planned.
