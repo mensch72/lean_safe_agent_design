@@ -1,4 +1,4 @@
-import Trial.Resp.Embed
+import Trial.Resp.EmbedRoundTrip
 import Responsibility.Examples.Fig1
 import Responsibility.Examples.Fig1cd
 import Responsibility.Examples.Counterexamples
@@ -107,7 +107,7 @@ has no parameters. -/
 theorem noUnary_posProb : T.noUnaryB = true ∧ posB T = true := by decide +kernel
 
 /-- the round trip is a renaming of the tree: the instance of `roundTrip_renaming`, which is
-stated and not proved in `Trial/Resp/Embed.lean`.
+proved in `Trial/Resp/EmbedRoundTrip.lean`.
 It states that a `Renaming (rtSigHom …) (histOutcome T ag) U (T.mapO some)` exists: the round
 trip `U` is the tree `T` with its outcomes `o` read as `some o`, its labels and actions renamed,
 and its successors re-indexed.  It has no parameters. -/

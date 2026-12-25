@@ -38,7 +38,7 @@ Main results: `cap_val` (the table of `C_h^g(s)` at all states), `cap_s0_gA` to 
 `countPower_one_h0`, `…_h1`, `countPower_two_h0`, `…_h1` (`X_h` for `ζ = 1, 2`);
 `countAggregate_1_1`, `…_2_1`, `…_1_2` (`Y`); `countLongTerm_1_1_1`, `…_2_1_1`, `…_1_2_1`,
 `…_1_1_2` (`W`), each at all eight states; `countLongTerm_bellman_s0`.
-Not proved here: the laws `model.WF` of the model (no Boolean checker in the library) [open].
+The laws of the model (`model_wf`) are in `Trial/Examples/PowerRoundWF.lean`.
 -/
 
 namespace SafeAgents.PowerRound

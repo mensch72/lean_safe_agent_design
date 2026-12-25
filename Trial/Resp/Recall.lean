@@ -18,9 +18,8 @@ its decision points (`EventGameForm.PerfectRecall`).  This file adds
   (`perfectGroupRecall_single`, `perfectGroupRecallAll_single`); complete information ⟹ perfect
   group recall at decision points and no absent-mindedness; perfect group recall at decision
   points ⟹ no absent-mindedness;
-* a Boolean check of perfect group recall at decision points (`perfectGroupRecallB`, sound under
-  the rank law), and the toy as a separating example: its human has perfect recall at decision
-  points, but neither complete information nor perfect recall at all histories.
+* the Boolean check `perfectGroupRecallB` and the toy as a separating example are in
+  `Trial/Resp/RecallCheck.lean`.
 
 A "move of the group" is any move whose event type is owned by a member, as in the core's
 `PerfectRecall` (forced moves included); `NoAbsentMindedness` speaks of decision moves only

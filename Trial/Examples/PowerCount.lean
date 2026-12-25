@@ -29,6 +29,8 @@ variable {n : ℕ} {St Ar Ah Γ K : Type}
 /-- **Count-level individual power** `X_h(s) = Σ_{g ∈ 𝒢_h} C_h^g(s)^ζ`: the sum over the listed
 goals of the human `h` of the `ζ`-th powers of the capabilities.  Why this form: it is the
 quantity inside the logarithm of the paper's `I_h`, and it stays in the field for natural `ζ`.
+It is the same sum as `RoundGACObject.powerCount` / `listPowSum` of
+`Trial/Power/IPPointwise.lean` (the bridging lemma is written there).
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
   humans' actions, the goal labels and the scalars (implicit)

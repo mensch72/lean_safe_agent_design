@@ -30,6 +30,7 @@ variable {α K : Type} [DecidableEq α]
 /-- the weight of a point that is not listed is zero.
 
 * `α`, `K`: the points and the scalars
+* `[DecidableEq α]`, `[AddMonoid K]`: the equality test on the points and the sum of weights
 * `L`: the weighted list
 * `a`: the point
 * `h`: the hypothesis that `a` is not among the points of `L`
@@ -46,6 +47,7 @@ theorem weight_eq_zero_of_not_mem [AddMonoid K] {L : List (α × K)} {a : α}
 /-- in a list with distinct points, the weight of a listed point is its listed weight.
 
 * `α`, `K`: the points and the scalars
+* `[DecidableEq α]`, `[AddMonoid K]`: the equality test on the points and the sum of weights
 * `L`: the weighted list
 * the unnamed hypothesis: the points of `L` are distinct
 * `p`: an entry of `L` (with the unnamed hypothesis `p ∈ L`)
@@ -69,6 +71,8 @@ theorem weight_of_nodup [AddMonoid K] : ∀ (L : List (α × K)), (L.map Prod.fs
 list itself.**
 
 * `α`, `K`: the points and the scalars
+* `[DecidableEq α]`, `[AddMonoid K]`, `[DecidableEq K]`: the equality tests on the points and
+  the weights, and the sum of weights
 * `L`: the weighted list
 * `hnd`: the hypothesis that the points of `L` are distinct
 * `hne`: the hypothesis that no listed weight is zero
@@ -87,6 +91,8 @@ theorem normal_entries_of_nodup [AddMonoid K] [DecidableEq K] {L : List (α × K
 /-- the canonical form of a point mass is the point with weight 1.
 
 * `α`, `K`: the points and the scalars
+* `[DecidableEq α]`, `[AddMonoid K]`, `[DecidableEq K]`, `[One K]`: the equality tests on the
+  points and the weights, the sum of weights and the weight 1
 * `[NeZero (1 : K)]`: the weight 1 is not zero
 * `a`: the point
 
@@ -328,6 +334,7 @@ one tree per step of an ambiguity node `t`, each a renaming of the step's target
 
 * `S₁`, `S`, `O₁`, `O`, `K`: the signatures, the outcomes and the scalars of the two trees
 * `ψ`, `g`: the signature morphism and the map of the outcomes
+* `O'`: the outcomes of the target after the map `g'`; `g` maps into `O'`
 * `g'`: the map of the outcomes of the target (`t.mapO g'` is the target)
 * `d`: the default tree of `mkAmbiguity`
 * `L`: the list of the successors
@@ -360,6 +367,7 @@ renaming of the step's target, then `mkChance d L` is a renaming of `t`.
 * `S₁`, `S`, `O₁`, `O`, `K`: the signatures, the outcomes and the scalars of the two trees
 * `[One K]`, `[Zero K]`: the weights 1 and 0
 * `ψ`, `g`: the signature morphism and the map of the outcomes
+* `O'`: the outcomes of the target after the map `g'`; `g` maps into `O'`
 * `g'`: the map of the outcomes of the target (`t.mapO g'` is the target)
 * `d`: the default tree of `mkChance`
 * `L`: the list of the weights and successors
@@ -367,8 +375,8 @@ renaming of the step's target, then `mkChance d L` is a renaming of `t`.
 * `hn`: the hypothesis `nodeEv t = some .chn`
 * `hlen`: the hypothesis that `L` has one entry per step of `t`
 * `h2`: the hypothesis `2 ≤ L.length`
-* `H`: for entry `k` of `L` (named `u`) and step `k` of `Step.all t`, the weights agree and the tree is a
-  renaming of the step's target
+* `H`: for entry `k` of `L` (named `u`) and step `k` of `Step.all t`, the weights agree and the
+  tree is a renaming of the step's target
 
 The result is a renaming from `mkChance d L` to `t.mapO g'`. -/
 theorem renaming_chn_of [One K] [Zero K] {O' : Type} {g : O₁ → O'} (g' : O → O')

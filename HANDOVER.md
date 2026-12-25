@@ -168,6 +168,52 @@ Keep this file current: update it whenever the state changes, and push.
     `LevelCEndClaims.lean:193` (call a proved claim open); `SMScaledReal`, `TickScaledReal`,
     `TickPowMono`, `LevelCSelectionForms.lean:317` (name the deleted trial file); the headers of
     `SMSplitGoalUnit.lean` and `FirstIPVerdictZ.lean`.
+- **Merge batch 4 (25 December, GATE-OK at 00:36 UTC): both parallel claims proved, the
+  trajectory count, the candidate metric in the trial, levels I and P of the embedding.**
+  - S3TE round 1 (task 3.4): `parA_pair_ge_of_carrier` (Tick) and `parA_pair_ge_of_carrier'`
+    (SemiMarkov) proved and moved verbatim to `SafeAgents/Power/Axioms/ParPrime*.lean`; no
+    `sorry` is left in the two trial files of the parallel evolution.
+  - S3BB round 2 (task 3.2 (b)): the weighted trajectory count (`Trial/Power/TrajCount.lean`) and
+    its agreement with the Bellman form for natural ζ ≥ 1
+    (`HumanModel.trajCount_hasIntegral`, `Trial/Power/TrajCountAgree.lean`); note
+    `notes/phase-b-trajectory-count.md`. Open: real ζ > 0, the tree case, the bridge to N2.
+  - S3BH round 1 (the candidate metric on a hierarchy of models, trial definitions for review):
+    `Trial/Power/Compound.lean`; the recursion is well defined and unique (`CompoundRec.lean`),
+    the hand-over equation of the note (`Hierarchy.count_handover`), a hierarchy of one model
+    gives N2-w (`RoundModel.single_count_eq_n2Weight`), the neutral split
+    (`handoverNeutral_iff`, a statement about the term formula, not yet derived from an axiom);
+    note `notes/hierarchy-metric.md`. Not yet stated: the quantities I, P, L, Q_r and the
+    conditions (H1) to (H4), (GR).
+  - S3BA round 3 (task 3.1): levels I and P of the embedding per form
+    (`SafeAgents/Power/EmbeddingIP.lean`). Equation (2) of the paper is covered as a form only,
+    since the library names no general individual power with ζ ≠ 1. Open: level L, the note.
+  - S3TK round 3: the variant `InvariantGeneratorScale` of Q2 proved
+    (`invariantGeneratorScale_holds`, `SafeAgents/Axiomatics/ClassicalProofsScale.lean`) and
+    corollaries without Q2 (`SafeAgents/Power/Axioms/UncondQ2.lean`). **Q1 (`QuasiArithRepSeq`,
+    `QuasiArithRepLottery`) is the only classical hypothesis without a proof here**, and
+    ¬ `FirstTheoremIP` now needs Q1 alone (the corollary follows in the next batch).
+  - S3TF round 3: `SMSplitGoal.aimSitWorld` proved; every variant of the split now follows from
+    the single open claim `GoalSplitCoverage` (`Trial/Power/SMSplitGoalCover.lean`).
+  - S3TH rounds 3 and 4 (item G6 on models): the count with volumes on actions on a one-state
+    model and on whole trees, invariant under the split of the first action for every θ
+    (`Trial/Power/CountActModel.lean`, `CountActTree.lean`).
+  - S3TI round 3: a repaired claim `FirstTheoremIPZRelRec`, stated only.
+  - S4A rounds 1 and 2 (task 4.1): the round trip of the unfolding is proved up to renaming
+    (`roundTrip_renaming`, `Trial/Resp/EmbedRoundTrip.lean`); no `sorry` is left in `Trial/Resp/`.
+  - S4D round 2 (task 4.4): the swap of two adjacent hidden sub-moves
+    (`IsSwapAt.nextWaypointAt_eq`, `Trial/Models/Reorder.lean`). Open: the level of profiles.
+  - S7A round 2 (task 2.11): all ten statements of `Trial/Measurable/Stated.lean` proved.
+  - S3BG round 2 (worked example): `model_wf`, `game_wf` and equation (7) of the paper at all
+    eight states (`Trial/Examples/PowerRoundWF.lean`, `PowerRoundPaper.lean`). Two weaknesses:
+    these results are at ζ = 1, outside the paper's range ζ > 1; and the robot's action never
+    changes the law of the next state, so equation (5) is tested only trivially. Round 3 adds a
+    variant with ζ = 2 in which the robot's action matters.
+  - **For the user's review (plan rule 37):** `WorldModel.posStates`, `HumanModel.aimStep`,
+    `trajStep`, `trajKernel`, `trajCount`, `powContribution`; `WayModel`, `Hierarchy` with
+    `Sit`, `hand`, `settle`, `count`, `IsTree`, `IsSit`, `HandLaw`, `WayLaw`, `single`, and
+    `RoundModel.wayModel`; `ActModel`, `actCount`, `jointAim`, `ActTreeN`, `actTreeCount` (both
+    readings θ = 1 and θ = 0 stand side by side); `coverageRecDomain`; `countAction`,
+    `powerLawWeight` and the example's exponents.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

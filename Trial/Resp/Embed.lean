@@ -14,8 +14,8 @@ are the positions `Responsibility.Path T` (a node is named by its path from the 
   `embed_isDecision_iff`, `unfold_embed_wp`.
 * the round trip: `roundTrip`, `rtSigHom`, `rtOwner`, `histOutcome`, `liftEv`, the relation
   `Renaming` with `Renaming.toChain`, `Renaming.noUnary_iff`, `Renaming.posProb_iff`;
-  `roundTrip_wf` and `roundTrip_needs` (proved); `roundTrip_renaming` (stated, not proved: the
-  one `sorry` of the file).
+  `roundTrip_wf` and `roundTrip_needs` (proved); `roundTrip_renaming` is proved in
+  `Trial/Resp/EmbedRoundTrip.lean`.
 
 The library's namespace is not opened at file level (plan Section 8.6, rule 25).
 -/
@@ -1850,32 +1850,6 @@ The result is `DecidablePred (liftEv T ag ε)`. -/
 instance (ε : O → Prop) [DecidablePred ε] : DecidablePred (liftEv T ag ε) := fun h => by
   unfold liftEv
   split <;> infer_instance
-
-/-- **The round trip gives the tree back up to renaming** (ruling 49; question D7): for a
-well-formed tree without branches of probability zero and without unary nodes, and for every
-profile, the unfolding of the image is a renaming of the tree, the outcomes compared through
-`Option O`.
-
-* `S`, `O`, `K`, `I`: the tree signature (labels and their actions), the outcomes, the scalars (the
-  chance probabilities) and the agents of the tree
-* `[DecidableEq I]`, `[DecidableEq O]`, `[DecidableEq K]`: equality tests, as in `embSig`
-* `[Field K]`: the arithmetic of the probabilities
-* `T`: the tree that is embedded
-* `ag`: the owner map, from the labels of `T` to the agents `I`
-* `wp`: the waypoint flag at each position of `T`
-* `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the ordered field of the probabilities
-* `hT`: the hypothesis that `T` is well formed
-* `hpos`: the hypothesis that `T` has no branch of probability zero
-* `hun`: the hypothesis that `T` has no unary node
-* `π`: the profile (never read)
-
-The result is a renaming `Renaming (rtSigHom T ag wp) (histOutcome T ag)` from the round trip to
-`T.mapO some` (stated, not proved: `sorry`). -/
-theorem roundTrip_renaming [LinearOrder K] [IsStrictOrderedRing K] (hT : T.WF)
-    (hpos : PosProb T) (hun : T.NoUnary) (π : Profile (embSig T ag) K) :
-    Nonempty (Renaming (rtSigHom T ag wp) (histOutcome T ag) (roundTrip T ag wp π)
-      (T.mapO some)) := by
-  sorry
 
 /-- **the two hypotheses are needed**: if the round trip of a well-formed tree, for a profile that
 is a policy, is a renaming of the tree, then the tree has no branch of probability zero and no unary

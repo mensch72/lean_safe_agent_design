@@ -193,6 +193,9 @@ import SafeAgents.Power.Axioms.CountAct
 import SafeAgents.Power.Axioms.CountSMChain
 import SafeAgents.Power.Axioms.I6aMonoClaim
 import SafeAgents.Power.Axioms.I6nI2aPow
+import SafeAgents.Power.Axioms.ParPrimeSemiMarkov
+import SafeAgents.Power.Axioms.ParPrimeTick
+import SafeAgents.Power.Axioms.UncondQ2
 import SafeAgents.Power.EmbeddingGAC
 import SafeAgents.Power.LPBellman
 import SafeAgents.Power.PolicyModelCompare
@@ -200,3 +203,5 @@ import SafeAgents.Power.RelabelLinear
 import SafeAgents.Power.TrajCountPaths
 import SafeAgents.Power.TrajCountSeq
 import SafeAgents.Power.EmbeddingRank
+import SafeAgents.Power.EmbeddingIP
+import SafeAgents.Power.TrajCountRank
