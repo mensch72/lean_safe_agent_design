@@ -109,9 +109,9 @@ lists it here.
 |---|---|---|
 | `pathLawH`, `HistRes` | Policies and the resolution of ambiguity may read the whole history. | Resolution per state is a special case. |
 | `viewRb`, `viewRf` | Backward and forward responsibility on a model are those of the published library, read on the tree of the model's histories. | No new formula. |
-| `NoUncertainty` | The only thing left open is what the people assessed choose. | |
+| `NoUncertainty` | The only thing left open is what the opened players choose: the people assessed, and others whose choices are left open. | |
 | `DominantAlong` | At each of its moves, whatever the others do, the group could have played its part of the plan without making the outcome more probable. | Asked along one play, not everywhere. |
-| `CompleteInformationAtDraws` | At each of their moves the people assessed know the history. | |
+| `CompleteInformationAtDraws` | At each of their moves the people assessed know the history and the chance draw of the move. | `CompleteInformation` asks for the history only; that is not the library's complete information (`not_CompleteInformationCounts`). |
 
 ## 12. Beliefs, and policies written as code
 
@@ -153,12 +153,13 @@ The axioms that hold exactly for this metric (`notes/weighted-metric.md`; none i
 | A state modelled as two (`AxiomV6State`) | the two parts share the chance in proportion to their volumes | an action modelled as two (`AxiomV6Act`), whose copies share the chance or not |
 | The unit of the power of one player (`AxiomBits`) | halving a chance costs one bit | |
 | The unit of long-term power | a constant power is its own long-term power (`AxiomSteady`), or up to one constant (`AxiomSteadyUnit`) | |
+| "This axiom does not follow from the others" (`WholeMetric.OnlyBreaks`) | some power metric with (P0) and (L0) meets the other 30 axioms and not the list | (P0) and (L0) themselves are not tested in this way |
 
 ## 15. Steerability
 
 | Definition | Meaning | Beside it, or left out |
 |---|---|---|
-| `AxiomSP1a` to `AxiomSP8`, `sixAxioms` | The axioms of the steerability note on the aggregate of a fleet, read on lists of any real numbers or of numbers at most 0. | None is required; each of the six is independent of the others. |
+| `AxiomSP1a` to `AxiomSP8`, `sixAxioms` | The axioms of the steerability note on the aggregate of a fleet, read on lists of any real numbers or of numbers at most 0. | None is required; on lists of any real numbers each of the six is independent of the others. |
 | `FleetZeroForm`, `FleetAddForm`, `fleetW`, `KindForm` | The forms that the axioms leave: F⁰, the plain sum, weights for the robots, a weight for each kind of robot. | Side by side with F. |
 | `AxiomSP8off`, `KindAddOff` | Additivity for one robot up to a constant. | As stated in the note, additivity leaves no weights. |
 | `StratSetting.WFSupp`, `CellsIndep` | The laws of a setting are asked at outcomes that can occur, and independence only for the cells. | Stronger hypotheses, as in the note, imply these. |
@@ -178,7 +179,7 @@ The axioms that hold exactly for this metric (`notes/weighted-metric.md`; none i
 | `Groups.pooledForm` | The model in which every member observes what any member observes. | A message is a move of the model; it has no construct of its own. |
 | What a group cannot tell apart | `ownerInfo` by default, `groupRecall` beside it. | Neither follows from the members' information maps (`notes/groups.md`, Section 4). |
 | `Ambiguity.worstValue` | The worst case with a minimum at each move of the ambiguity agent. | For quantities linear in the path law only. |
-| `Ambiguity.hiddenForm` | Ambiguity about a whole model: one choice at the start, stored in the state, seen by nobody. | The list of models is finite. |
+| `Ambiguity.hiddenForm` | Ambiguity about a whole model: one choice at the start, stored in the state; if the models have the same information maps, no player sees it (`hiddenForm_info`). | The list of models is finite. |
 | `GACObject.IsAdversarialOfPlayers` | The worst behaviour of the AI players, with the ambiguity resolved as the given profile says. | `GACObject.IsAdversarialOf` resolves the ambiguity in the worst way as well. |
 
 ## 17. Open, with the default used

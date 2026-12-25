@@ -3743,7 +3743,7 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
 | 1 Finite core | Single-level finite model and linear machinery | Unique solution of V = c + KV; the generic recursion on the rank; the table evaluator with its agreement lemma; elimination and its transitivity; two aggregation lemmas; bounds for the event cut; transfer lemmas | Decisions 3, 12 (decision 1: postponed to Stage 3 at Checkpoint 1) | No `sorry`; generic field (the bridges into Mathlib's types excepted); examples over ℚ checked |
 | 2 Trial definitions | Test the core against every intended use | All trial files typecheck; the design counterexamples of task 2.12 proved; the axioms of the power strand stated on their Round domain (task 2.1); the files in the layout of Section 7.3 (task 2.18) | Core interface v0.1; decision 17; the representation of domains (decision 16) | No core change needed, or one batched change; user reviews the statements of task 2.1 and approves freeze |
 | 3 EMPO | Power metrics end to end: axioms first, formulas later | Phase A, from the axioms stated in Stage 2: characterisations or impossibility theorems, the weight theorem; Phase B: the selected forms, the embedding of the paper's setting, LP recursion, invariance under relabelling | Decisions 6, 10, 13, 16; decision 1 once the count is characterised (Checkpoint 3) | Phase A before Phase B; proved without core change |
-| 4 Responsibility, steerability | Reuse the responsibility library; add steerability | Unfolding into its tree type; its theorems applied directly; invariance of the waypoint chain and of the linear metrics under reordering hidden sub-moves (not of responsibility, for which the order is data of the model); prevention capabilities, with the recursion R_e as a bound | Decisions 5, 9 | Existing theorems applied, not re-proved or copied |
+| 4 Responsibility, steerability | Reuse the responsibility library; add steerability | Unfolding into its tree type; its theorems applied directly; invariance of the waypoint chain and of the linear metrics that read the model at its waypoints only, under reordering hidden sub-moves (not of responsibility, for which the order is data of the model); prevention capabilities, with the recursion R_e as a bound | Decisions 5, 9 | Existing theorems applied, not re-proved or copied |
 | 5 Beliefs, assistance games | Exact beliefs, learning, several AI players | Bayes filter = posterior; assistance game as a POMDP; model codes; sharing examples | Decision 4; L9; the representation of codes (default, to be confirmed; register HX-4) | Filter theorem over the generic field |
 | 6 Hierarchies | Levels and maps between models | Exactness of macro models; aggregation; error bounds; brackets for the likelihood of the undesired outcome set, under stated hypotheses (default; question C24) | Decision 14 (levels, maps) | Exactness theorem and one bound |
 | 7 Measurable layer | Continuous time and "reality" | Path law; agreement with the finite layer; flows; truncation bounds; LP in continuous time | Decisions 2, 11 | Agreement theorem |
@@ -5201,8 +5201,9 @@ user's choice among the candidates. Until then a formula appears here only as a 
   State (25 December 2026): proved, as a trial for review (`notes/weighted-metric.md`). A power metric
   on hierarchies meets the list exactly if it is that metric for exactly one choice of its six
   numbers (`metricAxiomsUnit_iff_unique`, `Trial/Power/WholeMetric*.lean`); ρ = 1 comes out. Within
-  the count, the aggregate and long-term power each axiom is independent of the others. Left:
-  independence from the complete list of all levels; the reading of SemiMarkov models as hierarchies.
+  the count, the aggregate and long-term power each axiom is independent of the others, and none of the
+  31 axioms can be left out of the complete list (`WholeMetric.exists_onlyBreaks`). Left: the reading
+  of SemiMarkov models as hierarchies.
 
 *Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
 axioms in the library, as reviewed at Checkpoint 2; the necessity results for the levels GAC, IP and
@@ -5435,7 +5436,8 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
 metrics only, and task 4.5 in the scope chosen under question C16; a claims audit; a checkpoint
 note. Bridge theorems are cross-checks and not criteria (question A2, answered).
 *State (25 December 2026; `checkpoints/CHECKPOINT-4.md`, a draft):* the four tasks are proved in the
-trial; the claims audit is left.
+trial, task 4.2 for the variants 0 to 4 only, and task 4.4 for the linear metrics that read the
+model at its waypoints only (for all linear metrics the claim is false); the claims audit is left.
 
 #### Stage 5: beliefs, assistance games and world-model updating
 

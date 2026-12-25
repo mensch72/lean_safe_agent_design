@@ -335,12 +335,16 @@ import Trial.Power.WholeLowRivals
 import Trial.Power.WholeLowRivalsB
 import Trial.Power.WholeLowRule
 import Trial.Power.WholeLowSat
+import Trial.Power.WholeLowSum
 import Trial.Power.WholeLowUnit
 import Trial.Power.WholeLowWorst
 import Trial.Power.WholeLowWorstRule
 import Trial.Power.WholeMetric
+import Trial.Power.WholeMetricClauses
 import Trial.Power.WholeMetricIff
+import Trial.Power.WholeMetricIndep
 import Trial.Power.WholeMetricNumbers
+import Trial.Power.WholeMetricRival
 import Trial.Power.WholeMetricRound
 import Trial.Power.Z2Empty
 import Trial.Power.Z2EmptyEnd

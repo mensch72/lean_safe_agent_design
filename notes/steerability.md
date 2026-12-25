@@ -613,9 +613,9 @@ disproved. Part (A), `Trial/Steer/StrategicProps.lean`: Propositions 2(a), 2(b) 
 `SequentialReal.lean`, `SequentialExact.lean`: Proposition 3(a) to (e), with the lower bound (14) on
 the steerability, R_0 = |G|, and the agreement of the recursions (11) and (12) with the exact
 capability under the hypotheses `SuccIndepRobot` or `RobotDeterministic`; open: the agreement with
-the image in the core and `prevCapOpt_attained` (both settled since, see below). `freeRobot K k` never
-satisfies `StratSetting.WF`, so `prop7b_prod` and `prop8a_prod` do not apply to it [by hand: no cell
-holds at an outcome `ω ≥ k`].
+the image in the core and `prevCapOpt_attained` (both settled since, see below). `freeRobot K k`
+never satisfies `StratSetting.WF` (`freeRobot_not_wf`, since: no cell holds at an outcome `ω ≥ k`),
+so `prop7b_prod` and `prop8a_prod` do not apply to it; `prop8a_freeRobots` covers it for `k ≥ 1`.
 
 *Status (25 December 2026, later).* `prop8a_prod`, `prop7b_transfer` and `prop7b_two` are proved
 as stated, so no statement of part (A) above is open and `Strategic.lean` has no `sorry`. The
@@ -625,7 +625,7 @@ factor, is characterised by six axioms over all reals (`fleetSumForm_iff`, `flee
 `Trial/Steer/StrategicFleet*.lean`), and so is the mean form (`fleetMeanForm_iff`). Not in Lean:
 that the six axioms are independent [by hand]; the case of values at most 0, which is that of the
 standard S_r, where the same axioms do not fix F [by hand]. Not yet stated: Propositions 8(b),
-8(c) and the prevention counterparts.
+8(c) and the prevention counterparts. (All of these are settled since, see below.)
 
 *Status (25 December 2026, part (B) complete).* The agreement with the image in the core is proved
 (`Trial/Steer/SequentialImage.lean`, `SequentialWorst.lean`), and so is `prevCapOpt_attained`
@@ -682,8 +682,8 @@ power has the power form (`IPPaperForm`), then its value at the start is λ log�
 γ)) with ζ > 1, which orders the robots as S⁺_r does (`overseerModel_paperForm`; for the metrics of
 the EMPO paper `overseerModel_paper`). For fleets: with ζ′₊ > 1 every list of reals is the list of
 the S⁺_r of a fleet (`exists_fleet_attSteer`), so `fleetSumForm_iff` and `fleet_iff` cover F⁺. The
-lists of the S_r are exactly those of numbers ≤ 0 (`fleet_steerR_iff`, `not_FleetSteerRAllReals`),
-so these theorems do not cover F.
+lists of the S_r, where every cell can be avoided with positive probability, are exactly those of
+numbers ≤ 0 (`fleet_steerR_iff`, `not_FleetSteerRAllReals`), so these theorems do not cover F.
 
 *Status (25 December 2026, characterisations).* The six axioms of F are independent
 (`sixAxioms_independent`). For values at most 0, those of the standard S_r, they do not fix F
@@ -701,5 +701,6 @@ them in all parts, for a greedy overseer whose plan for a cell lasts until the t
 the recursion (12) is read literally, with the state at the next waypoint as next state, it counts
 the overseer's moves in the tested event twice, and part (a) fails (`not_literalBound`). On the
 image of the note's model these goals have the capabilities `capExact` and `capExactGreedy` of the
-model (`EventImage.lean`), so nothing changes there. The optimum needs an overseer who observes the
-robot's moves in the event in progress (`eventCapOpt_isGreatest`, `not_attainedByState`).
+model (`EventImage.lean`), so nothing changes there. The optimum is attained by an overseer whose
+information shows the state, the number of completed events and the robot's moves in the event in
+progress (`eventCapOpt_isGreatest`); the state alone is not enough (`not_attainedByState`).
