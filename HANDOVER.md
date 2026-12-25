@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 21:01 UTC)
+## Resume here (25 December 2026, 21:12 UTC)
 
 - **State.** `main` is at merge batch 42 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -18,11 +18,12 @@ Keep this file current: update it whenever the state changes, and push.
   metrics of channel capacity). No question to the user is open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
-  one agent, GF3 (since 20:37 UTC), proves the uniqueness theorem under (1) below, in new files
-  `Trial/GoalFree/Reg*.lean` of the main checkout; all but the last file are built. GF1 and GF2 are
-  finished and retired. The helper sessions A and B are idle. After a usage limit the container is
-  new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three minutes after the resets at the
-  full hour) starts the main session again; it is to follow the minute of the resets if that moves.
+  no agent. GF3 has finished the uniqueness theorem for the regularised empowerment
+  (`regAxioms_iff`, `Trial/GoalFree/Reg*.lean` of the main checkout; checked by the main session,
+  standard axioms only); GF1 and GF2 are finished too. The helper sessions A and B are idle. After a
+  usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three
+  minutes after the resets at the full hour) starts the main session again; it is to follow the
+  minute of the resets if that moves.
 - **Next, in this order.** (1) Ruling 122, the newest request of the user (20:15 UTC): "now include
   also the entropy-regularized version of E from the empo paper (where zeta-1 times the residual
   entropy is subtracted from the mutual information) and characterize that as well if possible." And
@@ -37,15 +38,14 @@ Keep this file current: update it whenever the state changes, and push.
   the further axioms: on volumes, delays and the number of plans both metrics agree for all numbers)
   and `RoundsCapacity` (several rounds: `roundsCapacity_le`, the inequality for every number of
   rounds and every discount between 0 and 1; `regKlyubin_eq_of_sure`, without chance both are the
-  same; two recursions that differ in the mean over chance). Open: with the mean in bits the list
-  holds exactly for the regularised version (GF3). The user's question of about 20:58 UTC ("did you
-  also formalize the ruiz serra paper's inequalities?", "it's about the goal predictability"): the
-  paper's inequalities are proved in the copied library `RevealingGoals/` by its authors (audit run
-  again at 21:00 UTC: 890 declarations, standard axioms only); the link to our three metrics was
-  missing and is in work as `Trial/GoalFree/Revelation.lean`: how well the outcome predicts the goal
-  lies between a floor in terms of the chances to hit the goal and `KlyubinEmpowerment`; and a lower
-  bound for the regularised version, `log₂ N − ζ f(e) ≤ E^ζ` with `e` the mean chance to miss (plan
-  task 3.10 (b)). (2) Batch 43 from the main checkout, `Trial/GoalFree/`: `RoundsCapacity` (two
+  same; two recursions that differ in the mean over chance). With the mean in bits the list holds
+  exactly for the regularised version (`regAxioms_iff`, GF3). The user's question of about 20:58 UTC
+  ("did you also formalize the ruiz serra paper's inequalities?", "it's about the goal
+  predictability"): the paper's inequalities are proved in the copied library `RevealingGoals/` by
+  its authors (audit run again at 21:00 UTC: 890 declarations, standard axioms only); the link to
+  our metrics is proved now too (`Guess`, `Revelation`: the chain from the floor to
+  `KlyubinEmpowerment`; `Floor`: `log₂ N − ζ f(e) ≤ E^ζ`, attained; plan task 3.10 (b)). (2) Batch
+  43 from the main checkout, `Trial/GoalFree/` (27 files, in work): `RoundsCapacity` (two
   recursions), `Bits*` (GF2: six axioms that hold exactly for Klyubin's empowerment, `klyubin_iff`,
   done and checked), with the new version of `notes/goal-free.md` (written, in the gate worktree and
   in the private folder) and the registers. `Orders*` (a family between the two metrics) waits: it
