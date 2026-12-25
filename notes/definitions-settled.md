@@ -335,6 +335,11 @@ An open point does not hold up work: the default is used, or the variants stand 
 | `Pool.Tree.ways`, `Pool.Tree.sequences`, `Pool.Tree.ends` | "The number of outcomes" of a whole game counts every landing with the way to it; "the number of options" counts the sequences of options of all lengths. | Complete plays only (`Pool.Tree.ends`) and plans: then three axioms fail for the note's metric. |
 | `Pool.AxiomCoalitionWhole`, `Pool.AxiomAnnexWhole` | The power of all humans is meant, each player with the number of humans that it stands for. | The power of one player (`Pool.AxiomCoalition`). |
 | `Pool.Goals.Capable`, `Pool.AxiomProduct`, `Pool.AxiomHalf` | The short list speaks of proper families of goals of which at least one can be attained; "unrelated situations" have the pairs of a goal of each as goals. | Joint waypoints only (`Pool.AxiomProductJoint`): fails for the note's metric. |
+| `Pool.ToCome`, `Pool.unborn` | A birth is still to come at the evaluation; a world without it has the same players, never born, with the power `c` that is entered for those who do not live. | For one moment (`Trial/Power/BirthsMoment.lean`): a birth adds a player. |
+| `Pool.AxiomNoGainReplaceTime` | The dead have at most the power that they would have had alive. | |
+| `Pool.IsWaitMean` | One number sums up the pairs of a wait and a next value; a sure wait does not change it. | |
+| `Pool.AxiomStretchChance` | A single stretch is sure; chance comes before and after it, and decides which stretch is replaced. | Chance inside the stretch. |
+| `Pool.AxiomFutureEquityChance` | The present stay ends after at most `D`, with a future that may depend on chance; every later situation gains. | |
 
 ## 23. Active inference and satisficing
 

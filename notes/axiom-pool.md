@@ -103,11 +103,34 @@ common fate is better (iff `η < ξ`), or worse (iff `ξ < η`).
 | | The same for any gain of the later times. | fails for `D > 0` | fail |
 | `AxiomPrefixRates` | A common first stay does not matter, also if humans discount at different rates. | holds: it uses one rate for all | a metric with own rates iff `ξ = η` and all rates are equal |
 
+### Axioms of the Sections 2 and 3 with chance
+
+`GeneralLives.lean`, `GeneralTimes.lean`, `GeneralStretches.lean`. The following axioms are stated
+above for worlds without chance. Here they are stated for every prospect, that is, for every finite
+law of courses of events. Each implies the one above; `AxiomWeakPastChance` does so for metrics that
+read the situations only through the lives, as the three orders do. The note's metric is
+`humansTimeChance` with `θ = η`. In the last column the entry before a semicolon is for
+`timeHumansChance`, the one after it for `timeChanceHumans`; a single entry is for both.
+
+| Axiom | Sentence | The note's metric | `humansTimeChance`, any `θ` | The other orders |
+|---|---|---|---|---|
+| `AxiomTransferLivesChance` | To take own long-term power from humans with more, and to give the same total to humans with less, raises the value, on whatever courses and in whatever situations the powers change. | iff `ξ = η` | iff `ξ = η = θ` | iff `ξ = θ`; holds |
+| `AxiomExistenceLives` | Humans whose lives are the same in two versions do not matter for the comparison: neither which lives they have nor whether they exist. | iff `ξ = η` | iff `ξ = η = θ` | iff `ξ = θ`; holds |
+| `AxiomCrossNotBetterChance` | From equal lives, to take later power from others is not better than to give up one's own; the loss may come on some courses only. | holds, with equality | holds, with equality | iff `η ≤ ξ`; holds if `η ≤ θ ≤ ξ`, only if `η ≤ ξ` |
+| `AxiomWeakPastChance` | Who had less before does not count for less later. | holds, with equality | holds, with equality | iff `η ≤ ξ`; holds if `η ≤ θ ≤ ξ`, only if `η ≤ ξ` |
+| `AxiomPrefixChance` | The same first stay before every course of two prospects does not change how they compare. | holds | iff `θ = η` | iff `ξ = η = θ` |
+| `AxiomTimesChance` | Situations in which two worlds agree do not matter, whatever the chances are. | holds | iff `θ = η` | iff `ξ = η = θ` |
+| `AxiomSameLaterChance` | Two futures that differ only in what follows if the world gets to one situation, which has a chance, rank now as they rank there. | holds | iff `θ = η` | iff `ξ = η = θ` |
+| `AxiomRecursionWaits` | The value is a function of the power now, of the law of the wait, and of one number that sums up the next values with their waits. | holds | iff `θ = η` | iff `ξ = η = θ` |
+| `AxiomExchangeTimesChance` | On every course, or on some, what happens during two stays may be exchanged if they have the same discounted length. | holds; with the lengths discounted at another rate, or with the plain duration: fails | holds | hold |
+| `AxiomStretchChance` | On every course, or on some, a sure stretch of time may be replaced if no human alone sees a difference. | iff `ξ = η` | iff `ξ = η` | hold |
+| `AxiomFutureEquityChance` | If the present, which ends after at most `D`, gives up at most what every later situation gains, and stays the stronger, that is not worse. | iff `1/2 ≤ e^(−r D)`; if every later situation gains at least `δ ≥ 0` bits, whatever is given up: iff `1 ≤ e^(−r D) 2^(η δ)` | the same | only if so |
+
 ## 4. Births and deaths: who is counted
 
-`Trial/Power/Births*.lean`, `Newborn.lean`. The columns are four rules for who counts in the sum
-over the humans: all humans of the model (the note), those who are alive at some time, those alive
-in the situation in question, and those alive now.
+`Trial/Power/Births*.lean`, `Newborn.lean`, `GeneralBirths.lean`. The columns are four rules for who
+counts in the sum over the humans: all humans of the model (the note), those who are alive at some
+time, those alive in the situation in question, and those alive now.
 
 | Axiom | Sentence | all (the note) | ever alive | alive there | alive now |
 |---|---|---|---|---|---|
@@ -125,10 +148,20 @@ in the situation in question, and those alive now.
 | `AxiomLaterLoss` | A loss of power of humans who are not yet born is a loss now. | holds | holds | holds | fails |
 | `AxiomTradeLater` | A trade that takes later power from humans who are not yet born, and who would then have as much as the traders, is no better than the same trade against the traders' own future. | holds, equal | holds, equal | holds, equal | fails |
 | `AxiomOneLevel c` | Births and deaths have one level: a birth into the power `x`, or to live on with `x` instead of dying, changes nothing exactly if `x = c`, where `c` is the power that is entered for the unborn and the dead. | holds | fails | fails | fails |
+| `AxiomAdditionTime c` | Mere addition: from some power on, a birth that is still to come does not lower the value. | holds | fails | fails | holds |
+| `AxiomNeutralBirthsTime c` | A birth that is still to come does not change the value. | fails | fails | fails | holds |
+| `AxiomNoSadisticTime c b` | Births of humans who will all have less than `b` are never better than births of humans who will all have more. | iff `b = c` | fails | fails | holds |
+| `AxiomNoGainReplaceTime c` | The value does not rise if humans die and as many others are born in their place. | fails: it rises exactly if the newborn have more power than the dead would have had | holds | fails | holds |
+
+In the last five rows `c` is the power that is entered for the unborn and the dead. The rule "alive
+now" meets the last four because it does not count humans who are born later; for the same reason it
+fails `AxiomNewborn`.
 
 For one moment, `Trial/Power/BirthsMoment*.lean` has eleven more axioms (mere addition, repugnant
 and sadistic conclusion, critical levels and others) for the total, the mean, a critical level, and
-the total with the dead and the unborn at a given power.
+the total with the dead and the unborn at a given power. There a birth adds a player, so that for
+the total every birth lowers the value; in the table above the newborn are players of the model
+before their birth.
 
 ## 5. What one human or one group can bring about
 
@@ -316,6 +349,13 @@ The verdicts "fails" have one example: a person whom nothing can stop passes one
 second one. There is one plan and one complete play, but the count is 3; for a choice with one sure
 landing it is 2 (`not_power_ends`).
 
+If only the complete plays and the plans count, another version of the metric meets the three axioms
+on numbers (`GeneralRoundsEnds.lean`): the note's formula for one round, used on the choice of a
+plan, `(1/ζ) log₂(1 + B)` with the count `B` of complete plays. For positive `ζ` it meets the first axiom,
+the second for `r ≥ 0`, and the third for `r ≥ 0` exactly if `ζ ≥ 1` (`playsPower_numbers`).
+Whatever is counted in a game, the two versions cannot both meet the first axiom
+(`no_common_number`).
+
 ## 9. What is open
 
 - These axioms of Section 7 are stated for one round only: `AxiomSimulated`, `AxiomCoordinates`,
@@ -324,18 +364,17 @@ landing it is 2 (`not_power_ends`).
   `AxiomChannelOnes`, `AxiomCoarserOnes`, `AxiomLossNoGoal` and `AxiomNoiseAny`; `AxiomEndsOnly` is
   about two rounds. A failure in one round is one for whole models too; that an axiom holds is
   proved for one round only. (`AxiomStateCopies` is the general form of `AxiomSplit`.)
-- That some metric meets `AxiomSureNumberRounds`, `AxiomReachCeilingRounds` and
-  `AxiomOptionCeilingRounds` with complete plays and plans in the place of landings and sequences
-  is not proved.
+
 - The short lists of Section 11 are for one human and one round. Whether each axiom is needed is
   examined there; which of them could be weakened is not.
 - For goals on act and landing `AxiomPrevention` and `AxiomFailure` with a failure that is a
   waypoint are examined for landings of equal volume that take no time.
-- These axioms of the Sections 2 and 3 are stated for worlds without chance: `AxiomTransferLives`,
-  `AxiomCrossNotBetter`, `AxiomCrossWorse`, `AxiomNeutralNoGain`, `AxiomNeutralCostly`,
-  `AxiomSmoothing`, `AxiomLaterLife`, `AxiomPrefix`, `AxiomTimes`, `AxiomWeakPast`,
-  `AxiomWeakPastMore`, `AxiomExchangeTimes`, `AxiomStretch`, `AxiomFutureEquity`,
-  `AxiomPrefixRates`.
+- These axioms of the Sections 2 and 3 are stated for worlds without chance only: `AxiomCrossWorse`,
+  `AxiomNeutralNoGain`, `AxiomNeutralCostly`, `AxiomSmoothing`, `AxiomLaterLife`,
+  `AxiomWeakPastMore`, `AxiomPrefixRates`. In `AxiomStretchChance` the single stretch is sure.
+- `AxiomCrossNotBetterChance` and `AxiomWeakPastChance` for `timeChanceHumans`: whether `η ≤ θ ≤ ξ`
+  is needed is not proved.
+- No theorem links the axioms on births for one moment with those over time.
 
 ## 10. A pattern in the tables
 

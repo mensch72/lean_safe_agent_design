@@ -46,11 +46,16 @@ import Trial.AxiomPool.ChannelsSplit
 import Trial.AxiomPool.Compare
 import Trial.AxiomPool.FutureLives
 import Trial.AxiomPool.FutureRates
+import Trial.AxiomPool.GeneralBirths
+import Trial.AxiomPool.GeneralLives
 import Trial.AxiomPool.GeneralRounds
 import Trial.AxiomPool.GeneralRoundsChange
 import Trial.AxiomPool.GeneralRoundsChannels
+import Trial.AxiomPool.GeneralRoundsEnds
 import Trial.AxiomPool.GeneralRoundsNumbers
 import Trial.AxiomPool.GeneralRoundsSplit
+import Trial.AxiomPool.GeneralStretches
+import Trial.AxiomPool.GeneralTimes
 import Trial.AxiomPool.KeepOpen
 import Trial.AxiomPool.LaterLives
 import Trial.AxiomPool.Menus

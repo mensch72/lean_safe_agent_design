@@ -4927,6 +4927,19 @@ version for the power of all humans, with the numbers for which the players stan
 whatever the numbers of humans. In the simplest case, a change of places, it does so exactly if
 those who lose the decision are more humans.
 
+**The pool of candidate axioms: several humans with chance, and births still to come (wave 12, 25
+December 2026; plan task 3.13).** Eleven axioms on several humans and on time that were stated for
+worlds without chance are stated for every finite law of courses of events
+(`Trial/AxiomPool/GeneralLives.lean`, `GeneralTimes.lean`, `GeneralStretches.lean`;
+`notes/axiom-pool.md`, Section 3). The verdicts for the note's metric stay the same. For the general
+order `humansTimeChance` the exponent `θ` over chance now matters: it meets the four axioms on time
+exactly for `θ = η`, and those on transfers between lives exactly for `ξ = η = θ`. Mere addition,
+neutral births, the sadistic conclusion and the replacement of humans were stated for one moment;
+they are now stated for births and deaths that are still to come (`GeneralBirths.lean`, Section 4).
+There the newborn are players of the model before their birth, with a given power `c`; so for the
+rule of the note a birth into more power than `c` raises the value, mere addition holds, and the
+sadistic conclusion is avoided exactly for the level `c`.
+
 **Several constraints over a whole play (wave 12, 25 December 2026; rulings 90 (c), 91 and 118).**
 Over `k` choices the expected sum of all shortfalls, each times its factor, is at most `k (α U + log
 N)`, if some action always meets all targets. Long-term power stays above `L_crit` throughout a play

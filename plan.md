@@ -5239,9 +5239,10 @@ user's choice among the candidates. Until then a formula appears here only as a 
   2026). Numbers of humans where players join or are
   taken over (`OthersJoined.lean`), two short lists of axioms that single out the note's formula for
   one round and its ranking of menus (`ShortList*.lean`), and twelve axioms of the pool for games of
-  any number of rounds (`GeneralRounds*.lean`) are done. In progress: readings about several humans
-  that say less than the sentence (one moment, or a world without chance) stated in general. Open
-  points: `notes/axiom-pool.md`, Section 9.
+  any number of rounds (`GeneralRounds*.lean`) are done. So are the axioms on several humans and on
+  time for worlds with chance, and on births that are still to come (`GeneralLives.lean`,
+  `GeneralTimes.lean`, `GeneralStretches.lean`, `GeneralBirths.lean`). Open points:
+  `notes/axiom-pool.md`, Section 9.
 
 *Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
 axioms in the library, as reviewed at Checkpoint 2; the necessity results for the levels GAC, IP and
