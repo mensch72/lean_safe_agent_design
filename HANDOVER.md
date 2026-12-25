@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 09:28 UTC)
+## Resume here (25 December 2026, 09:31 UTC)
 
 - **State.** `main` is at merge batch 17 of wave 12 (GATE-OK, standard axioms only). Stage 3 is
   complete: Checkpoint 3, note `checkpoints/CHECKPOINT-3.md`, audited in five passes. Of Stage 4
@@ -25,7 +25,8 @@ Keep this file current: update it whenever the state changes, and push.
   the power metrics (ruling 117: after steerability; so it can start now). Then tasks 5.5, 5.6,
   8.2 to 8.4 (`stage5-8-left.md`). Without an owner: task 3.9. Done: `notes/definitions-settled.md`,
   the list of definitions whose meaning the main session has settled (ruling 117); an objection of
-  the user to a row reopens it.
+  the user to a row reopens it. `checkpoints/CHECKPOINT-4.md` is a draft: the claims audit and the
+  tasks 4.6, 4.7 are left.
 - **Answered to the user (25 December, 09:20 UTC): is the weighted metric of the published
   note characterised by formalised axioms?** Not as a whole. Forced: the state weights with path
   goals (acyclic Round models), the player weights and the time weights (SemiMarkov domain, goals

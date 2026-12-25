@@ -5414,6 +5414,8 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
 *Checkpoint 4.* Tasks 4.1, 4.2, 4.4 and 4.5 done, task 4.4 for the waypoint chain and the linear
 metrics only, and task 4.5 in the scope chosen under question C16; a claims audit; a checkpoint
 note. Bridge theorems are cross-checks and not criteria (question A2, answered).
+*State (25 December 2026; `checkpoints/CHECKPOINT-4.md`, a draft):* the four tasks are proved in the
+trial; the claims audit is left.
 
 #### Stage 5: beliefs, assistance games and world-model updating
 
