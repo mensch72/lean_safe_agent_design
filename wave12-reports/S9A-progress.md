@@ -10,10 +10,15 @@ Done (compiled, committed):
 - `Trial/Aspiration/RuleGuarantee.lean` (new): `feas_eq_values_hist` proved, `guarantee` with its
   proof, statements unchanged; helpers `hist_value_eq`, `hist_value_mem_feas`, `hist_value_congr`,
   `exists_hist_value_eq`.
+- `Trial/Aspiration/RuleExists.lean`: `exists_rule` proved, statement unchanged.  It is true for an
+  unintended reason: labels `Set V` can code the histories (`exists_rule_of_meets`).
+- `Trial/Aspiration/RulePropagates.lean` (new): the intended statement `ExistsPropagatingRule`
+  (closed `def`), the notions `AspRule.Reached`, `KeepsInside`, `PropagatesAt`; the repairs
+  `exists_rule_of_sourceDetermined` and `exists_rule_sourceLabel` proved.
+- `Trial/Aspiration/RuleCounter.lean` (new): `not_existsPropagatingRule` (the hidden coin).
 
 Open (statement unchanged, `sorry`):
-- `Trial/Aspiration/RuleExists.lean`: `exists_rule`.  Obstacle: the rule's law `r.pol ℓ e y` reads
-  the label and `(e, y)` but not the source `x`, while `ActSplit` depends on `x`.
 - `Trial/Aspiration/SetValuedLemma1.lean`: `SetSpec.feas_eq_convexHull_pure` (Lemma 1).
 
-Next step: decide `exists_rule` (true or false as stated), with a repair beside it; then Lemma 1.
+Next step: Lemma 1, by a joint induction over finite families of states with weights; then the
+report `wave12-reports/S9A-round1.md`.
