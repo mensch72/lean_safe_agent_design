@@ -9,24 +9,25 @@ the metrics of this repository meet. No axiom is required. This file is the comm
 axioms that concern **how power is added up over humans, over time and over chance**.
 
 **The data.**
-* A **course of events** (`Course S`) is one way in which things can go, without chance: finitely many
-  situations, each with the time spent there, and a last one that lasts for ever. A **prospect**
-  (`Prospect S`) is a finite probability law on courses.
+* A **course of events** (`Course S`) is one way in which things can go, without chance: finitely
+  many situations, each with the time spent there, and a last one that lasts for ever. A
+  **prospect** (`Prospect S`) is a finite probability law on courses.
 * A **population of lives** (`Population (S → ℝ)`) is a multiset of pairs `(ω, x)`: a player that
   stands for `ω > 0` humans, who act as one and have the power `x s` (in bits) in the situation `s`.
   So numbers of humans are part of the data of every axiom.
 
-**A metric** (`LongMetric`) gives each prospect with each population of lives a number, the long-term
-power of all humans in bits; more is better. An axiom of the pool is a property of such a metric.
+**A metric** (`LongMetric`) gives each prospect with each population of lives a number, the
+long-term power of all humans in bits; more is better. An axiom of the pool is a property of such a
+metric.
 
-**The three orders.** Each of the three steps is the same formula, `−(1/ζ) log₂ ∑ w 2^(−ζ x)`, with an
-exponent and weights of its own: over humans (`overHumans`, exponent `ξ`, weights: the numbers of
-humans), over time (`overTime`, exponent `η`, weights: the discounted times `κ e^(−r t)(1 − e^(−r d))`)
-and over chance (`overChance`, exponent `θ`, weights: the probabilities).
-* `humansTimeChance`: first over the humans in each situation, then over time, then over chance. With
-  `θ = η` this is **the metric of the published note**, `noteLong`: `noteLong_eq_recursion` proves that
-  it is the recursion of that note, `V(s) = E[κ(1 − e^(−rD)) 2^(−η P(s)) + e^(−rD) V(s′)]` with
-  `V = 2^(−η L)`, on every course of events with chance (`Flow`).
+**The three orders.** Each of the three steps is the same formula, `−(1/ζ) log₂ ∑ w 2^(−ζ x)`, with
+an exponent and weights of its own: over humans (`overHumans`, exponent `ξ`, weights: the numbers of
+humans), over time (`overTime`, exponent `η`, weights: the discounted times `κ e^(−r t)(1 − e^(−r
+d))`) and over chance (`overChance`, exponent `θ`, weights: the probabilities).
+* `humansTimeChance`: first over the humans in each situation, then over time, then over chance.
+  With `θ = η` this is **the metric of the published note**, `noteLong`: `noteLong_eq_recursion`
+  proves that it is the recursion of that note, `V(s) = E[κ(1 − e^(−rD)) 2^(−η P(s)) + e^(−rD)
+  V(s′)]` with `V = 2^(−η L)`, on every course of events with chance (`Flow`).
 * `timeChanceHumans`: first over the time of each life, then over chance, then over the humans.
 * `timeHumansChance`: first over the time of each life, then over the humans, then over chance.
 
@@ -80,9 +81,9 @@ def Course.sits : Course S → List S
   | .stay s => [s]
   | .move _ s c => s :: c.sits
 
-/-- **The discounted total along a course**: `∑ κ e^(−r t)(1 − e^(−r d)) y(s)` over the situations `s`
-of the course, where `t` is the time before `s` and `d` the time in `s`; the last situation lasts for
-ever and has the weight `κ e^(−r t)`. So all weights add up to `κ`.
+/-- **The discounted total along a course**: `∑ κ e^(−r t)(1 − e^(−r d)) y(s)` over the situations
+`s` of the course, where `t` is the time before `s` and `d` the time in `s`; the last situation
+lasts for ever and has the weight `κ e^(−r t)`. So all weights add up to `κ`.
 
 * `S`: the situations (implicit)
 * `r`: the rate of discounting
@@ -520,8 +521,8 @@ theorem overHumans_single {ξ : ℝ} (hξ : ξ ≠ 0) {ω : ℝ} (hω : 0 < ω) 
   rw [overHumans, aggOf, aggLow_singleton, levelL_mul _ hω (lowOf_pos _ _), levelL_lowOf hξ,
     add_comm]
 
-/-- **One group with a common life, first over the humans**: the own long-term power of each of them,
-minus `(1/ξ) log₂ ω`.
+/-- **One group with a common life, first over the humans**: the own long-term power of each of
+them, minus `(1/ξ) log₂ ω`.
 
 * `p`: the numbers
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
@@ -662,8 +663,8 @@ open Classical in
 * `S`: the situations (implicit)
 * `F`: from every situation the joint law of the wait and of the next situation, up to an edge
 
-The result is a prospect for each situation (`courses_edge`, `courses_step`). The last situation of the
-model lasts for ever. -/
+The result is a prospect for each situation (`courses_edge`, `courses_step`). The last situation of
+the model lasts for ever. -/
 noncomputable def _root_.SafeAgents.Births.Flow.courses (F : Flow S) : S → Prospect S :=
   rankFix F.rank (fun u v => if F.edge u then Meas.pure (.stay u) else
     Meas.bind (F.next u) fun m => Meas.map (Course.move m.1 u) (v m.2)) fun _ => 0
@@ -746,8 +747,8 @@ theorem longLow_eq_expect (F : Flow S) (p : LongPar) (y : S → ℝ) (s : S) :
       exact congrArg _ (Meas.expect_smul_fun (F.courses a.2) (discExp p.r a.1) _).symm
 
 /-- **The metric of the published note on prospects is the recursion of that note.** In every
-situation `s` of a course of events with chance, `2^(−η L)` for `L = noteLong p` is the solution at `s`
-of `V(u) = E[κ(1 − e^(−rD)) 2^(−η P(u)) + e^(−rD) V(u′)]` with
+situation `s` of a course of events with chance, `2^(−η L)` for `L = noteLong p` is the solution at
+`s` of `V(u) = E[κ(1 − e^(−rD)) 2^(−η P(u)) + e^(−rD) V(u′)]` with
 `2^(−η P(u)) = (∑ ω 2^(−ξ x(u)))^(η/ξ)`.
 
 * `F`: the course of events with chance

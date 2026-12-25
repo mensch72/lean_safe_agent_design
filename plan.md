@@ -5232,8 +5232,9 @@ user's choice among the candidates. Until then a formula appears here only as a 
   (`Trades*.lean`, `OwnTrade.lean`, `Transfers*.lean`, `AcrossHumans.lean`, `LaterLives.lean`);
   chance and time (`Chance*.lean`, `Recursion*.lean`, `OverTime.lean`, `Stretches.lean`,
   `FutureRates.lean`). All verdicts: `notes/axiom-pool.md`. Freedom of choice (`Options*.lean`) and
-  the axioms without goals on one round (`Channels*.lean`) are done too. To come: the axioms on
-  several rounds, and the verdicts for goals that read the own act.
+  the axioms without goals on one round (`Channels*.lean`) are done too, and
+  so are those on several rounds (`Rounds*.lean`) and the verdicts for goals that read the own act
+  (`OptionsNamed*.lean`, `OptionsApart.lean`). Open points: `notes/axiom-pool.md`, Section 9.
 
 *Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
 axioms in the library, as reviewed at Checkpoint 2; the necessity results for the levels GAC, IP and

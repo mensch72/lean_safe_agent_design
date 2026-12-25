@@ -18,8 +18,9 @@ and the present stays the stronger. `D` is the longest present stay.
 
 Both orders that first look at the time of each life meet the first two only under the same
 conditions, and fail the third (`OneLife.future_only`). For `ξ = η` they agree with
-`humansTimeChance` on sure courses (`LivesFirst.eq_htc`); for `ξ ≠ η` it is not examined here
-whether the conditions suffice.
+`humansTimeChance` on sure courses (`LivesFirst.eq_htc`); for `ξ ≠ η` the exact conditions, which
+are stricter for `ξ < η` and for trades in which at most the gain is given up, are in
+`FutureLives.lean`.
 
 **Rates of discounting of one's own** (`AxiomPrefixRates`): a metric that uses one rate for all
 meets the axiom whatever the own rates are, if it ignores a common first stay (`oneRate_prefix`);

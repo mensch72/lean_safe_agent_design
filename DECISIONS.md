@@ -4875,6 +4875,20 @@ information that the outcome can carry for a choice among many sure outcomes. Th
 adding up are compared, and open conditions of the earlier parts are closed (`OrdersCompared.lean`,
 `OptionsDifference.lean`, `AddBits.lean`).
 
+**The pool of candidate axioms: several rounds, and goals that read the own act (wave 12, 25
+December 2026; plan task 3.13).** The sixteen axioms that name no goal and speak about several
+rounds are stated with verdicts (`Trial/AxiomPool/Rounds*.lean`; `notes/axiom-pool.md`, Section 8).
+The note's metric meets those on two games if the goals of the pair are the pairs of a goal of each
+game; if the pair is one more game with joint waypoints, it does not: the count of a sequence is `V
++ B (V' − 1)`, with `B` the count of complete plays. With itineraries as goals, one who cannot see
+where one is has the same power as one who can. The axioms on freedom of choice now have verdicts
+for goals on act and landing too, the default of the note (`OptionsNamed.lean`,
+`OptionsNamedMore.lean`, `OptionsApart.lean`): nine that hold for goals on the landing fail there,
+because a copy of an act is a second act; six of them hold in a reading in which acts keep their
+names. That an option moves away from another can lower power there; that two options are drawn
+apart around the same middle raises it for `ζ > 1`. All entries of the catalogue of candidate axioms
+are now stated in Lean and decided for the note's metric in the reading given.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

@@ -8,7 +8,7 @@ import Trial.AxiomPool.OptionsChance
 | `AxiomPrevention`: to attain and to prevent rank alike | two outcomes: holds; more: fails | |
 | `AxiomBestOptionGoal`: for one goal only the best option counts | holds | fails for blind choice |
 | `AxiomBestOption`: a menu is as good as one of its options | only for a single outcome | |
-| `AxiomDifference`: only what the choice changes counts | only if `ζ = 1`, equal times | holds |
+| `AxiomDifference`: only what the choice changes counts | `ζ = 1`, equal times, two outcomes | |
 
 * `AxiomPrevention`: the verdicts are for outcomes of equal volume that take no time. With two
   outcomes, to prevent one is to attain the other. With three, a third sure option gives more to
@@ -18,8 +18,8 @@ import Trial.AxiomPool.OptionsChance
 * `AxiomDifference`: power reads only the widths, the greatest minus the least chance of each
   outcome. A metric that meets it does not count luck (`AxiomDifference.noChoice`), so that the
   note's metric can meet it only for `ζ = 1` and equal times; for two outcomes of equal volume that
-  take no time it does exactly for `ζ = 1` (`note_difference_two_iff`). The version `widthPower`
-  meets it, for every `ζ`.
+  take no time it does exactly for `ζ = 1` (`note_difference_two_iff`). The general condition is in
+  `OptionsDifference.lean`. The version `widthPower` meets the axiom, for every `ζ`.
 
 **Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
 review: `avoidGoals`, `Menu.width`, `widthPower`, the axioms.

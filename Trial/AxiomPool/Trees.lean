@@ -274,7 +274,8 @@ theorem ok_menu {T : Tree} (hT : T.Ok) : T.menu.Ok := by
   | round Y M w d next ih =>
     intro s
     refine ⟨fun x => mul_nonneg ((hT.1 s.1).1 x.1) ((ih x.1 (hT.2.2.2 x.1) (s.2 x.1)).1 x.2), ?_⟩
-    have h : ∑ x : (Σ y : Y, (next y).Play), M.law s.1 x.1 * (next x.1).playLaw (s.2 x.1) x.2 = 1 := by
+    have h : ∑ x : (Σ y : Y, (next y).Play),
+        M.law s.1 x.1 * (next x.1).playLaw (s.2 x.1) x.2 = 1 := by
       rw [Fintype.sum_sigma]
       simp only [← Finset.mul_sum]
       rw [Finset.sum_congr rfl fun y _ => by

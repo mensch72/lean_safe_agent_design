@@ -324,6 +324,10 @@ An open point does not hold up work: the default is used, or the variants stand 
 | `Pool.AxiomSureNumber` | "Power is the number of outcomes that one can choose" is read as: one strictly increasing function of this number. | `log₂ n` itself fails: to stay is a goal too. |
 | `Pool.AxiomLossMean`, `.AxiomAverage`, `.AxiomChanceSeen`, `.AxiomApart` | "Average" and "add up" hold on one fixed increasing scale of the power, the same for all situations. | On the scale of bits: `.AxiomLossMeanBits`, `.AxiomAverageBits`, `.AxiomChanceSeenBits`. |
 | `Pool.AxiomRate` | The greatest rate of messages is the greatest information over all laws of the option; that these agree is a classical theorem, not proved here. | |
+| `Pool.AxiomSameActs`, `.AxiomMoreActs`, `.AxiomCloseActs`, `.AxiomOverlapActs`, `.AxiomChanceMoreActs`, `.AxiomCoinPicks` | Acts keep their names: two menus are compared along a map of their acts, and two acts with the same law are two acts. | `Pool.AxiomMenuOnly`, `.AxiomMoreOptions`, `.AxiomCloseMenus`, `.AxiomOverlap`, `.AxiomChanceInclusion`, `.AxiomCoins`: a menu is a set of laws. |
+| `Pool.AxiomTogether`, `.AxiomAfter`, `.AxiomAnyOrder` | The goals of two games are the pairs of a goal of each game, and to stay is a goal of each; a game that comes later is discounted from its own start. | `Pool.AxiomTogetherTree`, `.AxiomAfterTree`, `.AxiomAnyOrderTree`: the pair is one more game with joint waypoints. |
+| `Pool.AxiomImpatient`, `.AxiomDelayOrder`, `.AxiomCutRound`, `.AxiomWritten` | A wait, or a record of a choice, ends at no waypoint: it is a part of the move that follows. | With a waypoint at its end: `Pool.Tree.pass`, `Pool.AxiomWrittenState`. |
+| `Pool.AxiomMoreRational` | "More rational" means: no goal is attained worse. | Softer and sharper choices with one number `β`: the same for one round (`softMean_mono`), not for several (`softValue_falls`). |
 
 ## 23. Active inference and satisficing
 

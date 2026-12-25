@@ -784,7 +784,8 @@ theorem aimedCount_le {ζ : ℝ} (hζ : 0 ≤ ζ) {G : Goals Ω} (hG : G.Ok) {M 
   Finset.sum_le_sum fun g _ => mul_le_mul_of_nonneg_left
     (Real.rpow_le_rpow (Finset.sum_nonneg fun i _ => mul_nonneg (h0 g i)
         (Finset.sum_nonneg fun ω _ => mul_nonneg ((hM i).1 ω) (hG.2 g ω).1))
-      ((Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (M.le_best (G.util g) i) (h0 g i)).trans
+      ((Finset.sum_le_sum fun i _ =>
+        mul_le_mul_of_nonneg_left (M.le_best (G.util g) i) (h0 g i)).trans
         (by rw [← Finset.sum_mul, h1, one_mul])) hζ)
     (Real.rpow_nonneg (hG.1 g).le _)
 

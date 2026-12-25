@@ -74,7 +74,8 @@ theorem count_luck {ζ : ℝ} (hζ : 0 < ζ) :
 
 The result is the strict inequality between the note's powers of a coin and of a sure outcome. -/
 theorem luck {ζ : ℝ} (hζ : 1 < ζ) :
-    noteMenu ζ (fun _ => 1) (fun _ => 1) coinMenu < noteMenu ζ (fun _ => 1) (fun _ => 1) sureTrue := by
+    noteMenu ζ (fun _ => 1) (fun _ => 1) coinMenu <
+      noteMenu ζ (fun _ => 1) (fun _ => 1) sureTrue := by
   have hz : 0 < ζ := zero_lt_one.trans hζ
   obtain ⟨e1, e2⟩ := count_luck hz
   have h1 : (1 / 2 : ℝ) ^ ζ < 1 / 2 := by
@@ -95,9 +96,9 @@ happens to them in both.
 The axiom quantifies over the two groups `m` and `m'` (somebody is there, positive numbers of
 humans), the number `n` of the humans without a choice, and the law `p` of what happens to them. The
 result is a proposition. -/
-def AxiomNullHuman (Z : Multiset (ℝ × Menu Ω) → ℝ) : Prop := ∀ (m m' : Multiset (ℝ × Menu Ω)) (n : ℝ)
-  (p : Ω → ℝ), m ≠ 0 → m' ≠ 0 → (∀ q ∈ m, 0 < q.1 ∧ q.2.Ok) → (∀ q ∈ m', 0 < q.1 ∧ q.2.Ok) → 0 < n →
-    (Menu.single p).Ok →
+def AxiomNullHuman (Z : Multiset (ℝ × Menu Ω) → ℝ) : Prop :=
+  ∀ (m m' : Multiset (ℝ × Menu Ω)) (n : ℝ) (p : Ω → ℝ), m ≠ 0 → m' ≠ 0 →
+    (∀ q ∈ m, 0 < q.1 ∧ q.2.Ok) → (∀ q ∈ m', 0 < q.1 ∧ q.2.Ok) → 0 < n → (Menu.single p).Ok →
       (Z ((n, Menu.single p) ::ₘ m) ≤ Z ((n, Menu.single p) ::ₘ m') ↔ Z m ≤ Z m')
 
 /-- the reading without the condition that the same happens to them in both situations.
@@ -185,7 +186,8 @@ theorem group_nullHumanAny_iff {ξ : ℝ} (hξ : 0 < ξ) (X : Menu Ω → ℝ) :
       by_contra hlt
       have hlt := (lowOf_lt_iff hξ).2 (not_le.1 hlt)
       have h1 : ∀ p : Ω → ℝ, (Menu.single p).Ok →
-          ∀ q ∈ ({(1, Menu.single p)} : Multiset (ℝ × Menu Ω)), 0 < q.1 ∧ q.2.Ok := fun p hp q hq => by
+          ∀ q ∈ ({(1, Menu.single p)} : Multiset (ℝ × Menu Ω)), 0 < q.1 ∧ q.2.Ok :=
+        fun p hp q hq => by
         rw [Multiset.mem_singleton.1 hq]
         exact ⟨one_pos, hp⟩
       have h := H {(1, Menu.single p)} {(1, Menu.single p')} 2 p' p (Multiset.singleton_ne_zero _)
@@ -200,7 +202,8 @@ theorem group_nullHumanAny_iff {ξ : ℝ} (hξ : 0 < ξ) (X : Menu Ω → ℝ) :
     exact fun p p' hp hp' => le_antisymm (key p p' hp hp') (key p' p hp' hp)
   · intro H m m' n p p' hm hm' h h' hn hp hp'
     rw [groupPower_cons_le hξ X (fun q hq => (h q hq).1) (fun q hq => (h' q hq).1) hn,
-      groupPower_le_iff hξ X hm hm' (fun q hq => (h q hq).1) (fun q hq => (h' q hq).1), H p p' hp hp']
+      groupPower_le_iff hξ X hm hm' (fun q hq => (h q hq).1) (fun q hq => (h' q hq).1),
+      H p p' hp hp']
     exact add_le_add_iff_left _
 
 /-- **the note's metric fails the reading without the condition**, for `ζ > 1`.
@@ -383,7 +386,8 @@ theorem not_goalPower_uncontrollableAny {ζ : ℝ} (hζ : 0 < ζ) :
   have h1 : ∀ i, ∑ ω, sureTrue.law i ω * isTrue ω = 1 := fun i => by
     show ∑ ω : Bool, (if ω then (1 : ℝ) else 0) * isTrue ω = 1
     simp [isTrue]
-  have h2 : ∀ i, ∑ ω, (Menu.single fun y : Bool => if y then (0 : ℝ) else 1).law i ω * isTrue ω = 0 :=
+  have h2 : ∀ i,
+      ∑ ω, (Menu.single fun y : Bool => if y then (0 : ℝ) else 1).law i ω * isTrue ω = 0 :=
     fun i => by
       show ∑ ω : Bool, (if ω then (0 : ℝ) else 1) * isTrue ω = 0
       simp [isTrue]
@@ -449,8 +453,10 @@ theorem not_proportional_lessDemanding :
         norm_num [Fin.sum_univ_three]
   have h := H sureOrToss ![1, 0, 0] ![1, 1, 0] hM fun ω => by fin_cases ω <;> norm_num
   have e : ∀ u : Fin 3 → ℝ, proportional sureOrToss u =
-      (u 0 ^ 2 + (1 / 2 * u 1 + 1 / 2 * u 2) ^ 2) / (u 0 + (1 / 2 * u 1 + 1 / 2 * u 2)) := fun u => by
-    show (∑ i : Bool, (∑ ω, (if i then (![1, 0, 0] : Fin 3 → ℝ) else ![0, 1 / 2, 1 / 2]) ω * u ω) ^ 2)
+      (u 0 ^ 2 + (1 / 2 * u 1 + 1 / 2 * u 2) ^ 2) / (u 0 + (1 / 2 * u 1 + 1 / 2 * u 2)) :=
+    fun u => by
+    show (∑ i : Bool,
+        (∑ ω, (if i then (![1, 0, 0] : Fin 3 → ℝ) else ![0, 1 / 2, 1 / 2]) ω * u ω) ^ 2)
       / ∑ i : Bool, ∑ ω, (if i then (![1, 0, 0] : Fin 3 → ℝ) else ![0, 1 / 2, 1 / 2]) ω * u ω = _
     simp [Fin.sum_univ_three]
   rw [e, e] at h
@@ -664,7 +670,8 @@ theorem not_worst_death_defer : ¬ AxiomDeathLeast (fun M : Menu Bool => M.worst
     have h1 : 1 / 2 ≤ (chooseBefore (fun _ : Bool => 1 / 2)
         fun c a ω => if ω = (c == a) then (1 : ℝ) else 0).worst isTrue :=
       Finset.le_inf' _ _ fun (a : Bool) _ => by
-        show 1 / 2 ≤ ∑ ω : Bool, (∑ c : Bool, 1 / 2 * if ω = (c == a) then (1 : ℝ) else 0) * isTrue ω
+        show 1 / 2 ≤
+          ∑ ω : Bool, (∑ c : Bool, 1 / 2 * if ω = (c == a) then (1 : ℝ) else 0) * isTrue ω
         cases a <;> norm_num [isTrue]
     have h2 : (chooseAfter (fun _ : Bool => 1 / 2)
         fun c a ω => if ω = (c == a) then (1 : ℝ) else 0).worst isTrue ≤ 0 := by
