@@ -2746,6 +2746,19 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
    is an interesting theoretical question; it is kept as a research question for task 4.8 (question
    C8), and the quantifiers stay pure meanwhile.
 
+   Checked (task 4.8, 25 December 2026; question C8, option (a)): the library
+   `responsibility_theory` compares a tree with the tree in which the decision of an agent outside
+   the group is a chance node with positive probabilities (its axiom (OCM), `RF.OCM`). Under strict
+   causation (variant 0) the group's backward responsibility stays the same (`clbodm_OCM`). Every
+   other measure examined there can rise, already with complete information and over every ordered
+   field (`odrsuw_not_OCM_K` for variant 6, and one theorem for each of the others). In the
+   smallest example the group goes on instead of stopping, the outsider either hands back or passes
+   to a lottery with an even chance of harm, and after handing back the group may take the same
+   lottery: the value rises from 1/2 to 3/4 when the outsider tosses a fair coin, because the two
+   answers of the outsider, two scenarios before, then count within one. So it matters for
+   responsibility whether a modeller describes others by open decisions or by probabilities, which
+   is why the extensive-form view takes the set of opened movers as an argument.
+
    Amendment (approved in rulings 4 and 12; recorded with the batch of 9 and 10 December 2026): the
    decision stays for individual policies: the modeller's own policy and the policies of
    individuals. Added: the behaviour that a modeller believes of the other players is a joint policy
@@ -5376,6 +5389,9 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   Alternatives: these results are the answer, and the task records them in decision 3; or a version
   of the measures with mixed scenarios is wanted, which is new theory for the library, with suprema
   in place of maxima. Working default: the first.
+  State (25 December 2026): done with the working default; the results, with the names of the
+  theorems, are recorded in decision 3. The second alternative stays a research question for
+  `responsibility_theory`.
 
 *Checkpoint 4.* Tasks 4.1, 4.2, 4.4 and 4.5 done, task 4.4 for the waypoint chain and the linear
 metrics only, and task 4.5 in the scope chosen under question C16; a claims audit; a checkpoint

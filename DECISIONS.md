@@ -3369,6 +3369,10 @@ it and what against it, with one recommendation and its reason. As before, quest
 time, in a question box with answer buttons, and only on what is hard to reverse (ruling 112);
 nothing that can go on waits for the answer.
 
+Only the main session asks. The same day, when the app showed a helper session as waiting for an
+answer: "are subsessions supposed to ask me questions??" They are not: agents and helper sessions
+report open points to the main session as statements, with the default that they used.
+
 ### Ruling 116. Decision 1 is frozen where the count is characterised (question B4)
 
 Ruled on 25 December 2026. Asked which events should count as the steps of a person's goal, as a

@@ -714,6 +714,8 @@ responsibility is assessed?**
   open conjecture there), not a task of reuse.
 - *Options.* (a) cite the existing verdicts; (b) define the measures with mixed scenarios.
 - *Default.* (a). Reason: theorems exist over every ordered field; (b) belongs to the library.
+- *Status (25 December 2026).* Option (a) is carried out: the verdicts stand in decision 3 of the
+  plan. Option (b) stays a research question.
 - *First needed.* Stage 4 (task 4.8).
 - *Sources.* rt-results-VQ5, -M1; rt-note Q8.
 
