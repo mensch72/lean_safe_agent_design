@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 20:25 UTC)
+## Resume here (25 December 2026, 20:42 UTC)
 
 - **State.** `main` is at merge batch 42 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -18,20 +18,24 @@ Keep this file current: update it whenever the state changes, and push.
   metrics of channel capacity). No question to the user is open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
-  no agent at the moment; the next one (GF3) proves the uniqueness theorem under (1) below. GF1 and
-  GF2 are finished and retired. The helper sessions A and B are idle. After a usage limit the
-  container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three minutes after the
-  resets at the full hour) starts the main session again; it is to follow the minute of the resets
-  if that moves.
+  one agent, GF3 (since 20:37 UTC), proves the uniqueness theorem under (1) below, in new files
+  `Trial/GoalFree/Reg*.lean` of the main checkout. GF1 and GF2 are finished and retired. The helper
+  sessions A and B are idle. After a usage limit the container is new: the hourly scheduled task
+  "Wave 12 watchdog" (minute 3, three minutes after the resets at the full hour) starts the main
+  session again; it is to follow the minute of the resets if that moves.
 - **Next, in this order.** (1) Ruling 122, the newest request of the user (20:15 UTC): "now include
   also the entropy-regularized version of E from the empo paper (where zeta-1 times the residual
-  entropy is subtracted from the mutual information) and characterize that as well if possible."
-  Checked on paper and in numbers: with volumes and discounting it is additive over rounds, is
-  averaged in bits by a lot that is seen, and its numbers of options `2^X` add up over a choice; it
-  never exceeds `ζ` times the individual power. Claim to prove: these axioms hold exactly for it,
-  with `ζ ≥ 1` and `r ≥ 0` free, and with the arithmetic mean of the numbers of options in the place
-  of the mean in bits exactly for the individual power. Definitions and the easy direction: main
-  session; uniqueness: agent GF3. (2) Batch 43 from the main checkout, `Trial/GoalFree/`:
+  entropy is subtracted from the mutual information) and characterize that as well if possible." And
+  (20:28 UTC): "and formalize the corresponding inequality from the empo paper (E^zeta <= I_h for
+  all zeta, not just for zeta=1)". **Proved in Lean, not merged yet** (main checkout,
+  `Trial/GoalFree/`, copies in the private folder `drafts/task-klyubin/wip/`): `PlanCapacity`,
+  `Regularised` (definition with volumes and delays, `regKlyubinEmpowerment_le`: the inequality for
+  every `ζ ≥ 0`), `Options` (the two lists), `RegularisedAxioms`, `RegularisedLots`
+  (`regAxioms_regKlyubin`: the regularised version meets its list), `OptionsMean`
+  (`optionsMean_iff`: with the arithmetic mean of the numbers of options `2^X` after a lot that is
+  seen, the list holds exactly for `ζ` times the individual power). Open: with the mean in bits it
+  holds exactly for the regularised version (GF3); the same over several rounds with a discount
+  (`RegularisedRounds`, main session). (2) Batch 43 from the main checkout, `Trial/GoalFree/`:
   `RoundsCapacity` (two recursions), `Bits*` (GF2: six axioms that hold exactly for Klyubin's
   empowerment, `klyubin_iff`, done and checked), `Orders*` (a family with one number `α` from
   empowerment to the individual power, done; docstrings to be completed), with sections in
