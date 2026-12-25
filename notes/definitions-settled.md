@@ -338,7 +338,7 @@ An open point does not hold up work: the default is used, or the variants stand 
 | `Pool.ToCome`, `Pool.unborn` | A birth is still to come at the evaluation; a world without it has the same players, never born, with the power `c` that is entered for those who do not live. | For one moment (`Trial/Power/BirthsMoment.lean`): a birth adds a player. |
 | `Pool.AxiomNoGainReplaceTime` | The dead have at most the power that they would have had alive. | |
 | `Pool.IsWaitMean` | One number sums up the pairs of a wait and a next value; a sure wait does not change it. | |
-| `Pool.AxiomStretchChance` | A single stretch is sure; chance comes before and after it, and decides which stretch is replaced. | Chance inside the stretch. |
+| `Pool.AxiomStretchChance`, `Pool.AxiomStretchLaws` | In the first a single stretch is sure; chance comes before and after it, and decides which stretch is replaced. In the second the stretch is a law of lists of stays, with random durations. No human alone sees a difference, whatever comes after the stretch. | |
 | `Pool.AxiomFutureEquityChance` | The present stay ends after at most `D`, with a future that may depend on chance; every later situation gains. | |
 
 ## 23. Active inference and satisficing

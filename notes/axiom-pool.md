@@ -105,12 +105,13 @@ common fate is better (iff `η < ξ`), or worse (iff `ξ < η`).
 
 ### Axioms of the Sections 2 and 3 with chance
 
-`GeneralLives.lean`, `GeneralTimes.lean`, `GeneralStretches.lean`. The following axioms are stated
-above for worlds without chance. Here they are stated for every prospect, that is, for every finite
-law of courses of events. Each implies the one above; `AxiomWeakPastChance` does so for metrics that
-read the situations only through the lives, as the three orders do. The note's metric is
-`humansTimeChance` with `θ = η`. In the last column the entry before a semicolon is for
-`timeHumansChance`, the one after it for `timeChanceHumans`; a single entry is for both.
+`GeneralLives.lean`, `GeneralTimes.lean`, `GeneralStretches.lean`, `GeneralStretchLaws.lean`. The
+following axioms are stated above for worlds without chance. Here they are stated for every
+prospect, that is, for every finite law of courses of events. Each implies the one above;
+`AxiomWeakPastChance` does so for metrics that read the situations only through the lives, as the
+three orders do. The note's metric is `humansTimeChance` with `θ = η`. In the last column the entry
+before a semicolon is for `timeHumansChance`, the one after it for `timeChanceHumans`; a single
+entry is for both.
 
 | Axiom | Sentence | The note's metric | `humansTimeChance`, any `θ` | The other orders |
 |---|---|---|---|---|
@@ -124,6 +125,7 @@ read the situations only through the lives, as the three orders do. The note's m
 | `AxiomRecursionWaits` | The value is a function of the power now, of the law of the wait, and of one number that sums up the next values with their waits. | holds | iff `θ = η` | iff `ξ = η = θ` |
 | `AxiomExchangeTimesChance` | On every course, or on some, what happens during two stays may be exchanged if they have the same discounted length. | holds; with the lengths discounted at another rate, or with the plain duration: fails | holds | hold |
 | `AxiomStretchChance` | On every course, or on some, a sure stretch of time may be replaced if no human alone sees a difference. | iff `ξ = η` | iff `ξ = η` | hold |
+| `AxiomStretchLaws` | The same for a stretch that is itself a matter of chance, also in its duration: two laws of the stretch with which no human alone sees a difference, whatever comes after it, may replace each other. | iff `ξ = η` | iff `ξ = η = θ` | iff `ξ = η = θ`; iff `θ = η` |
 | `AxiomFutureEquityChance` | If the present, which ends after at most `D`, gives up at most what every later situation gains, and stays the stronger, that is not worse. | iff `1/2 ≤ e^(−r D)`; if every later situation gains at least `δ ≥ 0` bits, whatever is given up: iff `1 ≤ e^(−r D) 2^(η δ)` | the same | only if so |
 
 ## 4. Births and deaths: who is counted
@@ -351,8 +353,8 @@ landing it is 2 (`not_power_ends`).
 
 If only the complete plays and the plans count, another version of the metric meets the three axioms
 on numbers (`GeneralRoundsEnds.lean`): the note's formula for one round, used on the choice of a
-plan, `(1/ζ) log₂(1 + B)` with the count `B` of complete plays. For positive `ζ` it meets the first axiom,
-the second for `r ≥ 0`, and the third for `r ≥ 0` exactly if `ζ ≥ 1` (`playsPower_numbers`).
+plan, `(1/ζ) log₂(1 + B)` with the count `B` of complete plays. For positive `ζ` it meets the first
+axiom, the second for `r ≥ 0`, and the third for `r ≥ 0` exactly if `ζ ≥ 1` (`playsPower_numbers`).
 Whatever is counted in a game, the two versions cannot both meet the first axiom
 (`no_common_number`).
 
@@ -371,7 +373,7 @@ Whatever is counted in a game, the two versions cannot both meet the first axiom
   waypoint are examined for landings of equal volume that take no time.
 - These axioms of the Sections 2 and 3 are stated for worlds without chance only: `AxiomCrossWorse`,
   `AxiomNeutralNoGain`, `AxiomNeutralCostly`, `AxiomSmoothing`, `AxiomLaterLife`,
-  `AxiomWeakPastMore`, `AxiomPrefixRates`. In `AxiomStretchChance` the single stretch is sure.
+  `AxiomWeakPastMore`, `AxiomPrefixRates`. 
 - `AxiomCrossNotBetterChance` and `AxiomWeakPastChance` for `timeChanceHumans`: whether `η ≤ θ ≤ ξ`
   is needed is not proved.
 - No theorem links the axioms on births for one moment with those over time.

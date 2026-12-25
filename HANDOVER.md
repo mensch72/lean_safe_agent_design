@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 17:46 UTC)
+## Resume here (25 December 2026, 17:54 UTC)
 
-- **State.** `main` is at merge batch 39 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 40 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so has Stage 6 on its criteria (`CHECKPOINT-6.md`), with the tasks 6.1 and 6.6 still to
   be done; of Stage 4 task 4.2 is done for the variants 0 to 4 and 4.4 for metrics that read a model
@@ -17,16 +17,17 @@ Keep this file current: update it whenever the state changes, and push.
   metrics are more likely to meet). No question to the user is open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
-  none at the moment; the packages of the pool of candidate axioms are done and merged. The helper
+  being started: the design of families of models of partial scope in Lean (task 6.1), entities as
+  players (task 6.6), and an audit of the parts of the pool of candidate axioms that are newer than
+  the last one, together with Stage 9. Their briefs are in `drafts/briefs-2026-12-24/`. The helper
   sessions A and B are idle. After a usage limit the container is new: the hourly scheduled task
   "Wave 12 watchdog" (minute 3, three minutes after the resets at the full hour) starts the main
   session again; it is to follow the minute of the resets if that moves.
-- **Next, in this order.** The user gets the new overview of the private catalogue
-  (`drafts/axiom-candidates/`). The private paper draft (`drafts/paper-power/`) went to the user at
-  17:29 UTC: the authors are open, and its appendix was read in parts only; the general readings of
-  the axioms are to be entered. Then the open points of the pool (`notes/axiom-pool.md`, Section 9).
-  Without an owner: tasks 3.9, 6.1 and 6.6; the eight claims at the end of the event with the
-  repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of
+- **Next, in this order.** The three packages above. The private paper draft (`drafts/paper-power/`)
+  went to the user at 17:29 UTC: the authors are open, and its appendix was read in parts only; the
+  general readings of the axioms are to be entered. Then the open points of the pool
+  (`notes/axiom-pool.md`, Section 9). Without an owner: task 3.9; the eight claims at the end of the
+  event with the repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of
   `notes/constrained-rules.md`, last section; the open points of `drafts/task-births/REPORT.md` (the
   mean per human and the critical level characterised); from S9A: exact beliefs for the Bayes
   filter, and soundness of macro aspirations from a relation of two models; the points under "What
@@ -68,7 +69,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 39 below.
+  of the merge batches 1 to 40 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -757,6 +758,12 @@ Keep this file current: update it whenever the state changes, and push.
   counts complete plays, and numbers). `notes/axiom-pool.md`, Sections 3, 4 and 9. With this every
   reading that the audit found narrower than its sentence is stated in general, or listed as open in
   Section 9.
+- **Merge batch 40 (25 December, GATE-OK at 17:54 UTC): stretches of time by chance.**
+  `Trial/AxiomPool/GeneralStretchLaws.lean` (G1's draft, finished by the main session): a stretch of
+  time whose course and duration are random; a sentence in the header of `GeneralLives.lean`
+  corrected. `notes/axiom-pool.md`, Sections 3 and 9. The user got the overview of the catalogue at
+  17:48 UTC (109 of 137 candidate axioms met by the note's metric for all its other numbers, 15 for
+  some, 13 in no reading listed).
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

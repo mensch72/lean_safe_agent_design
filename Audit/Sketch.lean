@@ -54,6 +54,7 @@ import Trial.AxiomPool.GeneralRoundsChannels
 import Trial.AxiomPool.GeneralRoundsEnds
 import Trial.AxiomPool.GeneralRoundsNumbers
 import Trial.AxiomPool.GeneralRoundsSplit
+import Trial.AxiomPool.GeneralStretchLaws
 import Trial.AxiomPool.GeneralStretches
 import Trial.AxiomPool.GeneralTimes
 import Trial.AxiomPool.KeepOpen

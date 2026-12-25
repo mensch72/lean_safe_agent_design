@@ -7,7 +7,9 @@ import Trial.Power.BirthsMoment
 # The pool of axioms in general: whole lives with chance (trial, for review)
 
 Four axioms of this folder on several humans were stated for worlds without chance, or for one
-moment. Here they are stated for every prospect, with numbers of humans; the old ones follow.
+moment. Here they are stated for every prospect, with numbers of humans. The old ones follow;
+`AxiomWeakPast` does so for metrics that read the situations only through the lives
+(`ReadsStreams`), as the three orders do.
 
 * `AxiomTransferLivesChance`: own long-term power is taken from `a` humans and given to `b` humans
   who have less of it, in whatever situations and on whatever courses the powers change;
