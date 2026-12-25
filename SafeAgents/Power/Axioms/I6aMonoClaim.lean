@@ -7,7 +7,7 @@ import SafeAgents.Axiomatics.Classical
 
 The last of the repairs with `f` strictly increasing on `[0, 1]` (ruling 112) of the restated
 claims (I6a) of `SafeAgents/Power/Axioms/I6VerdictsClaim.lean`: the one with (CD-t) on the Tick
-domain.  It was open in `Trial/Power/I6Verdicts.lean`, since under (CD-t) alone the capability
+domain.  It was open in the trial until wave 12, since under (CD-t) alone the capability
 need not be a power of formula (1) in time, and a wait then does not scale every capability alike.
 It holds all the same (`findingI6aPowerWCCDtEndMono`): (I6a) does not ask that its two states are
 related by a wait, and the gadgets with a side branch realise the scaled profile afresh

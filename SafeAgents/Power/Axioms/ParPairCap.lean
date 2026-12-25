@@ -6,8 +6,9 @@ import SafeAgents.Power.Axioms.ParDecidedCap
 
 The division-free value `parSGPrV` is a sub-solution on every phase, hence lies below the
 capability of the pair goal. At a fresh state whose component times agree it is exactly the
-product of the component capabilities. The assembled inequality requires the additional
-waypoint-entry hypothesis for component 2's goal used by the joint-second draw lemma.
+product of the component capabilities. The assembled inequality is stated here with the
+waypoint-entry hypothesis for component 2's goal used by the joint-second draw lemma;
+`ParPrimeCap.lean` proves it without that hypothesis.
 -/
 
 namespace SafeAgents
@@ -598,8 +599,8 @@ variable {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type}
 
 /-- **(PE1) on the SemiMarkov domain, with waypoint goal entry**: the capability of a pair of
 persistent goals is at least the product of the component capabilities at equal times. This is
-`parA_pair_ge_of_carrier'`, which remains open, with the additional hypothesis that component 2's
-goal is entered from outside only by a waypoint move.
+`parA_pair_ge_of_carrier'`, proved in `ParPrimeSemiMarkov.lean`, with the additional hypothesis
+that component 2's goal is entered from outside only by a waypoint move.
 
 * `S₁`, `S₂`: the signatures of the components
 * `Γ₁`, `Γ₂`: their goal labels
@@ -807,8 +808,8 @@ variable {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type}
 
 /-- **(PE1) on the Tick domain, with waypoint goal entry**: the capability of a pair of persistent
 goals is at least the product of the component capabilities at equal integer times. This is
-`parA_pair_ge_of_carrier`, which remains open, with the additional waypoint-entry hypothesis on
-component 2's goal.
+`parA_pair_ge_of_carrier`, proved in `ParPrimeTick.lean`, with the additional waypoint-entry
+hypothesis on component 2's goal.
 
 * `S₁`, `S₂`: the signatures of the components
 * `Γ₁`, `Γ₂`: their goal labels

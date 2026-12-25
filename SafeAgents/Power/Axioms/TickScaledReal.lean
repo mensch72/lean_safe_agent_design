@@ -6,7 +6,7 @@ import SafeAgents.Power.Axioms.SMFirstIPPow
 # The scaled profiles of `levelCEndGAC 1` are realised on the Tick domain
 
 The hypothesis `ScaledRealised (levelCEndGAC 1) I` of the conditional refutations of
-`Trial/Power/I6Verdicts.lean` (`notes/phase-a-g-semimarkov.md`, Section 6, step Y6) holds, for
+`I6VerdictsClaim.lean` (`notes/phase-a-g-semimarkov.md`, Section 6, step Y6) holds, for
 every individual power object `I` (`TickScaled.scaledRealised_levelCEndGAC`).  As on the
 SemiMarkov domain (`SMScaledReal.lean`), the scaled profile is realised afresh: the entries of a
 realised profile lie in `[0, 1]` (`TickScaled.capv_mem`), and a gadget with chains over the

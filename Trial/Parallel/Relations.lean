@@ -685,7 +685,9 @@ open parSGStuckCounter in
 /-- **`ParAGacPairGe` is false**: in the counter-model of `not_parAStateAtProd`, with `ω = 0`,
 the goal `s₁` of component 1 and the goal of all states of component 2 (both persistent), the
 components' capabilities at `s₀` are 1 and 1, the product's at `(s₀, s₀, fresh)` is 0 (ruling
-112).  The repair is `parA_gac_pair_ge_of_waypointEnd` (open).
+112).  The repair `parA_gac_pair_ge_of_waypointEnd` is false as a closed claim too
+(`not_ParAGacPairGeOfWaypointEnd`); the proved repair has sub-move discounts of at most 1
+(`parA_gac_pair_ge_of_waypointEnd_of_subUnit`, `SafeAgents/Power/Axioms/ParUnitCap.lean`).
 
 It has no parameters; the result is `¬ ParAGacPairGe`. -/
 theorem not_parAGacPairGe : ¬ ParAGacPairGe := by

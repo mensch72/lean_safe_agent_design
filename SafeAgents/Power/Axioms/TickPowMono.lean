@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.SMPowMono
 /-!
 # The power form of the inner function from (I6a) on the Tick domain
 
-The repair `FindingI6aPowerWCMono` of `Trial/Power/I6Verdicts.lean` (ruling 112) holds: under the
+The repair `FindingI6aPowerWCMono` of `I6VerdictsClaim.lean` (ruling 112) holds: under the
 form `TickGACPowForm` (here `TFormOn C s a`), the sum form (A-I) with `f` strictly increasing on
 `[0, 1]`, and (I6a) on the Tick domain, `f` is a power on `[0, 1]` (`TickPowMono.power_of_i6a`).
 

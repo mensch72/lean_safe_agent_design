@@ -6,7 +6,7 @@ import SafeAgents.Power.Axioms.SMFirstIPPow
 # The scaled profiles of `levelCEndGAC 1` are realised on the SemiMarkov domain
 
 The hypothesis `ScaledRealisedSM (levelCEndGAC 1) I` of the conditional refutations of
-`Trial/Power/SMFirstIPPow.lean` and `Trial/Power/I6Verdicts.lean` (`notes/phase-a-g-semimarkov.md`,
+`Trial/Power/SMFirstIPPow.lean` and `I6VerdictsClaim.lean` (`notes/phase-a-g-semimarkov.md`,
 Section 6, step Y6) holds, for every individual power object `I`
 (`SMScaled.scaledRealisedSM_levelCEndGAC`).  The proof does not put a wait before the start
 state of the given situation: it realises the scaled profile afresh.  A wait with a cut clock

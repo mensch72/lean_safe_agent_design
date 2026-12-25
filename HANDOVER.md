@@ -47,9 +47,13 @@ Keep this file current: update it whenever the state changes, and push.
   its report and files, because every call re-reads the context; (3) registers by one agent on a
   cheaper model; (4) the machine is restarted during the pauses: background scripts die, and the
   first Lean build afterwards reads from a cold disk.
-  Running since 00:26 UTC: S3BA round 4, S3BB round 3, S3BC, S3BD, S3BE, S3TG, S3TB, S3TD, S3TE,
-  S3BH round 2 here; S3TA, S3TC, S3BF, S4B, S4C, S5A, S5B here with fresh agents that continue
-  from the saved notes; S3TF, S3TK, S4A, S3TH in helper A; S3BG, S7A, S9A, S9B, S6A in helper B.
+  Since 00:41 UTC on 25 December the limit of the stronger model is used up until 30 December,
+  23:00 UTC. As instructed, everything continues on the other model: seven fresh agents took over
+  S3BA, S3BB, S3BD, S3BE, S3TG, S3BH and S3TD from the notes and files on disk (standing brief:
+  private `drafts/briefs-2026-12-24/takeover.md`); the helper sessions run on it, too.
+  Running here at 00:50 UTC: these seven, S3TA, S3TC, S3BF, S3BI, S4B, S4C, S5A, S5B, two claims
+  audits for Checkpoint 3, the register agent, and a review of the hierarchy metric; in helper A
+  S3TF, S3TK, S4A, then S4D and S3TI; in helper B S6A, S9A, S9B.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -143,8 +147,8 @@ Keep this file current: update it whenever the state changes, and push.
     `FindingI6nI2aSMPow`, `FindingI6nI2aTickPow`. The originals `FindingI6nI2aSM` and
     `FindingI6nI2aTick` are false by hand; their disproofs in Lean are still missing.
   - S3TB round 1: `FindingI6aPowerWCCDtEndMono` proved (`SafeAgents/Power/Axioms/I6aMono*.lean`;
-    its trial file is deleted). Whether any object meets its hypotheses is open, so the finding
-    may hold only emptily; the same caution applies to the two other monotone claims on Tick.
+    its trial file is deleted). That its hypotheses, and those of the two other monotone claims
+    on Tick, can be met was still open then; batch 5 proves it.
   - S3BG round 1: `Trial/Examples/PowerRound.lean`, a Round model over ℚ with 8 states, 3 rounds
     and chance moves: 48 exact capability values and exact count-level values of levels I, P, L.
     Missing for the criterion of Checkpoint 3: `model.WF`, the review of its definitions, the
@@ -214,6 +218,45 @@ Keep this file current: update it whenever the state changes, and push.
     `RoundModel.wayModel`; `ActModel`, `actCount`, `jointAim`, `ActTreeN`, `actTreeCount` (both
     readings θ = 1 and θ = 0 stand side by side); `coverageRecDomain`; `countAction`,
     `powerLawWeight` and the example's exponents.
+- **Merge batch 5 (25 December, GATE-OK at 00:48 UTC): equation (7) for the paper's L, the
+  unit-discount variant, witnesses for the monotone findings.**
+  - S3BC round 2 (task 3.2 (a) and level L): the positive sum of L is `linSolve` of the linear
+    core (`RoundModel.lpBellman_eq_linSolve`, `SafeAgents/Power/LPBellmanLin.lean`); equation (7)
+    holds for the trial `paperLP` at ρ = 1 (`paperLP_bellman`, `Trial/Power/LPBellman.lean`); the
+    count of any goal set with volumes as an integral of the contributions μ (C/μ)^z
+    (`GoalSet.IsPowerCount`, `Trial/Power/IPPointwiseGen.lean`), individual power as `lam · ld` of
+    a positive count (`GoalSet.IsIndividualPower`), and the Round domain
+    (`IPPointwiseRound.lean`, `IPPointwiseLog.lean`). Open: volumes with a real exponent ζ; the
+    long-term sum on the general layer (together with task 3.1).
+  - S3TE round 2 (task 3.4, finished): on the unit-discount domain the original pair-capability
+    claim holds (`parAGacPairGeOfWaypointEndOfUnitDiscount`, `Trial/Parallel/UnitDiscount.lean`);
+    the library theorem behind it asks only sub-move discounts of at most 1
+    (`parA_gac_pair_ge_of_waypointEnd_of_subUnit`, `SafeAgents/Power/Axioms/ParUnitCap.lean`).
+  - S3TB round 2 (finished): the hypotheses of the monotone findings can be met on both domains
+    (`I6aMono.exists_tick_hypotheses`, `I6aMono.exists_sm_hypotheses`, `I6aMonoWitness.lean`), and
+    the SemiMarkov counterpart holds from level C alone (`I6aMonoSM.power_of_levelC`).
+  - S3BG round 3 (the worked example of Checkpoint 3): a second model whose robot actions change
+    the law of the next state, at ζ = 2, ξ = η = ρ = β_r = 1, γ_h = γ_r = 1/2 (all in the paper's
+    range); its robot policy solves equation (5) exactly at every state that is not terminal
+    (`PowerPolicy.policy_solves`, `Trial/Examples/PowerPolicy.lean`, `PowerPolicyModel.lean`);
+    equations (1) to (4) and (7) hold with exact rational values at all states. The results of
+    rounds 1 and 2 at ζ = 1 are true but outside the paper's range ζ > 1; the docstrings say so.
+  - S9A round 1: completeness of the guarantee with policies that depend on the history
+    (`feas_eq_values_hist`), `guarantee` (`Trial/Aspiration/RuleGuarantee.lean`), the three split
+    lemmas and `convexHull_subset_mix` (`SetValuedSplit.lean`) proved, statements unchanged. Open:
+    `exists_rule` (`RuleExists.lean`; the rule does not read the source state, the splits do) and
+    `SetSpec.feas_eq_convexHull_pure`.
+  - S6A round 1: `macroForm_wf` and `macroForm_weight` proved under primed names
+    (`Trial/Levels/HierarchyWF.lean`, `HierarchyWeight.lean`); the renaming follows.
+  - The docstrings listed under batch 3 are corrected, and the header of `SafeAgents/Power.lean`
+    describes the files of Phase B.
+  - New tasks since 00:36 UTC: S3BI (candidate axioms on the robot's decision rule, ruling 71) and
+    an independent review of the hierarchy metric's definitions against the published note.
+  - **For the user's review (plan rule 37):** `goalContribution`, `GoalSet.IsPowerCount`,
+    `HumanModel.IsPowerCount`, `GoalSet.IsIndividualPower` (asks a positive count),
+    `RoundModel.longCost`, `RoundModel.actionCost`, `RoundModel.longCostPow`;
+    `EventGameForm.UnitDiscount` (relative to a weight, used in the claim) and
+    `EventGameForm.UnitDiscountAll`.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

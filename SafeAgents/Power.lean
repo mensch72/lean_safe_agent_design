@@ -2,7 +2,11 @@
 Root import file of the strand library `Power` (plan Section 7.3, decision 17): the power metrics,
 in the parts `Power/Axioms` and `Power/Metrics`.  Its files import the core, `Models/`,
 `Axiomatics/` and other files of `Power/` only (checked by `scripts/check_sources.py`).  The part
-`Power/Axioms` holds what Phase A moved there from the trial (`notes/phase-a-move.md`).
+`Power/Axioms` holds what Phase A moved there from the trial (`notes/phase-a-move.md`).  The files
+that sit directly in `Power/` belong to Phase B: the embedding of the paper's setting
+(`Embedding*.lean`), the trajectory count (`TrajCount*.lean`), the Bellman equation of level L
+(`LPBellman*.lean`), invariance under relabelling (`Relabel*.lean`) and the comparison of policy
+models (`PolicyModelCompare.lean`).
 -/
 import SafeAgents.Power.Metrics
 import SafeAgents.Power.Axioms.Common
@@ -196,6 +200,9 @@ import SafeAgents.Power.Axioms.I6nI2aPow
 import SafeAgents.Power.Axioms.ParPrimeSemiMarkov
 import SafeAgents.Power.Axioms.ParPrimeTick
 import SafeAgents.Power.Axioms.UncondQ2
+import SafeAgents.Power.Axioms.I6aMonoSM
+import SafeAgents.Power.Axioms.I6aMonoWitness
+import SafeAgents.Power.Axioms.ParUnitCap
 import SafeAgents.Power.EmbeddingGAC
 import SafeAgents.Power.LPBellman
 import SafeAgents.Power.PolicyModelCompare
@@ -205,3 +212,4 @@ import SafeAgents.Power.TrajCountSeq
 import SafeAgents.Power.EmbeddingRank
 import SafeAgents.Power.EmbeddingIP
 import SafeAgents.Power.TrajCountRank
+import SafeAgents.Power.LPBellmanLin

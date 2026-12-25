@@ -104,8 +104,7 @@ theorem tickFirstTheoremGACPowRandEnd : TickFirstTheoremGACPowRandEnd := by
 follows from `FindingI6aPowerSM` alone (`findingI6aPowerSMCDtEnd_of_form`, proved, wave 11), since
 `SMFirstTheoremGACPowEnd` is proved. It follows from `FindingI6aPowerSM` and
 `SMFirstTheoremGACPowEnd` (`findingI6aPowerSMCDtEnd_of_powEnd`, proved). **Status (wave 11)**: false
-under Q1 for lotteries and Q3 if the scaled profiles of `levelCEndGAC 1` are realised
-(`not_findingI6aPowerSMCDtEnd_of`, `Trial/Power/I6Verdicts.lean`; that premise [by hand]): the sum
+under Q1 for lotteries and Q3 (`not_findingI6aPowerSMCDtEnd`, `I6VerdictsClaim.lean`): the sum
 form does not ask `f` increasing; the repair is `FindingI6aPowerSMCDtEndMono` [proved].
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of
@@ -125,8 +124,8 @@ def FindingI6aPowerSMCDtEnd : Prop :=
 follows from `FindingI6dPowerSM` alone (`findingI6dPowerSMCDtEnd_of_form`, proved, wave 11), since
 `SMFirstTheoremGACPowEnd` is proved. It follows from `FindingI6dPowerSM` and
 `SMFirstTheoremGACPowEnd` (`findingI6dPowerSMCDtEnd_of_powEnd`, proved). **Status (wave 11)**: false
-under Q1 for lotteries and Q3 (`not_findingI6dPowerSMCDtEnd`, `Trial/Power/I6Verdicts.lean`): the
-sum form does not ask `f` increasing; the repair is `FindingI6dPowerSMCDtEndMono` [proved].
+under Q1 for lotteries and Q3 (`not_findingI6dPowerSMCDtEnd`, `I6VerdictsClaim.lean`): the sum
+form does not ask `f` increasing; the repair is `FindingI6dPowerSMCDtEndMono` [proved].
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of
 `FindingI6dPowerSMCDt`, with `AxiomC4tSMEnd C` and `AxiomC5aSMEnd C` in place of `AxiomC4tSM C` and
@@ -145,9 +144,9 @@ def FindingI6dPowerSMCDtEnd : Prop :=
 follows from `FindingI6aPowerSM` alone (`findingI6aPowerSMCFtEnd_of_form`, proved, wave 11), since
 `SMFirstTheoremGACIdEnd` is proved. It follows from `FindingI6aPowerSM` and `SMFirstTheoremGACIdEnd`
 (`findingI6aPowerSMCFtEnd_of_idEnd`, proved): `SMGACIdForm` is `SMGACPowForm` with `s = 1`. **Status
-(wave 11)**: false under Q1 for lotteries and Q3 if the scaled profiles of `levelCEndGAC 1` are
-realised (`not_findingI6aPowerSMCFtEnd_of`, `Trial/Power/I6Verdicts.lean`; that premise [by hand]):
-the sum form does not ask `f` increasing; the repair is `FindingI6aPowerSMCFtEndMono` [proved].
+(wave 11)**: false under Q1 for lotteries and Q3 (`not_findingI6aPowerSMCFtEnd`,
+`I6VerdictsClaim.lean`): the sum form does not ask `f` increasing; the repair is
+`FindingI6aPowerSMCFtEndMono` [proved].
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of
 `FindingI6aPowerSMCFt`, with `AxiomC4tSMEnd C` and `AxiomC5aSMEnd C` in place of `AxiomC4tSM C` and
@@ -167,7 +166,7 @@ follows from `FindingI6dPowerSM` alone (`findingI6dPowerSMCFtEnd_of_form`, prove
 `SMFirstTheoremGACIdEnd` is proved. It follows from `FindingI6dPowerSM` and `SMFirstTheoremGACIdEnd`
 (`findingI6dPowerSMCFtEnd_of_idEnd`, proved): `SMGACIdForm` is `SMGACPowForm` with `s = 1`. **Status
 (wave 11)**: false under Q1 for lotteries and Q3 (`not_findingI6dPowerSMCFtEnd`,
-`Trial/Power/I6Verdicts.lean`): the sum form does not ask `f` increasing; the repair is
+`I6VerdictsClaim.lean`): the sum form does not ask `f` increasing; the repair is
 `FindingI6dPowerSMCFtEndMono` [proved].
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of
@@ -188,9 +187,9 @@ It follows from `FindingI6aPowerWC` and `TickFirstTheoremGACPowEnd`
 (`findingI6aPowerWCCDtEnd_of_powEnd`, proved); that premise fails given `QuasiArithRepLottery`
 (`not_tickFirstTheoremGACPowEnd`), so the relation gives nothing. `FindingI6aPowerWCCDtrEnd`, with
 (CD-tr), follows from the claim on the form alone. **Status (wave 11)**: false under Q1 for
-lotteries if the scaled profiles of `levelCEndGAC 1` are realised (`not_findingI6aPowerWCCDtEnd_of`,
-`Trial/Power/I6Verdicts.lean`; that premise [by hand]): the sum form does not ask `f` increasing;
-the repair is `FindingI6aPowerWCCDtEndMono` [open].
+lotteries (`not_findingI6aPowerWCCDtEnd`, `I6VerdictsClaim.lean`): the sum form does not ask `f`
+increasing; the repair is `FindingI6aPowerWCCDtEndMono` [proved] (`findingI6aPowerWCCDtEndMono` in
+`I6aMonoClaim.lean`; its hypotheses can be met, `I6aMono.exists_tick_hypotheses`).
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of
 `FindingI6aPowerWCCDt`, with `AxiomC4tEnd C` and `AxiomC5aTickEnd C` in place of `AxiomC4t C` and
@@ -209,9 +208,9 @@ def FindingI6aPowerWCCDtEnd : Prop :=
 it follows from `FindingI6aPowerWC` alone (`findingI6aPowerWCCDtrEnd_of_form`, proved, wave 11),
 since `TickFirstTheoremGACPowRandEnd` is proved. It follows from `FindingI6aPowerWC` and
 `TickFirstTheoremGACPowRandEnd` (`findingI6aPowerWCCDtrEnd_of_powRandEnd`, proved). **Status (wave
-11)**: false under Q1 for lotteries and Q3 if the scaled profiles of `levelCEndGAC 1` are realised
-(`not_findingI6aPowerWCCDtrEnd_of`, `Trial/Power/I6Verdicts.lean`; that premise [by hand]): the sum
-form does not ask `f` increasing; the repair is `FindingI6aPowerWCCDtrEndMono` [proved].
+11)**: false under Q1 for lotteries and Q3 (`not_findingI6aPowerWCCDtrEnd`,
+`I6VerdictsClaim.lean`): the sum form does not ask `f` increasing; the repair is
+`FindingI6aPowerWCCDtrEndMono` [proved].
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of
 `FindingI6aPowerWCCDtr`, with `AxiomC4tEnd C` and `AxiomC5aTickEnd C` in place of `AxiomC4t C` and

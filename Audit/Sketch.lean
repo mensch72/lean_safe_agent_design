@@ -1,4 +1,6 @@
 import Audit.Axioms
+import Trial.Aspiration.Rule
+import Trial.Aspiration.RuleGuarantee
 import Trial.Aspiration.SetValued
 import Trial.Aspiration.SetValuedSplit
 import Trial.CoreSketch.Views
@@ -6,6 +8,8 @@ import Trial.Examples.Design
 import Trial.Examples.EvalRemedy
 import Trial.Examples.Grid
 import Trial.Examples.PowerCount
+import Trial.Examples.PowerPolicy
+import Trial.Examples.PowerPolicyModel
 import Trial.Examples.PowerRound
 import Trial.Examples.PowerRoundPaper
 import Trial.Examples.PowerRoundWF
@@ -37,6 +41,7 @@ import Trial.Parallel.SemiMarkovProduct
 import Trial.Parallel.StuckEvent
 import Trial.Parallel.SubMoveWait
 import Trial.Parallel.TickProduct
+import Trial.Parallel.UnitDiscount
 import Trial.Power.Axioms.Counters
 import Trial.Power.Axioms.Duration
 import Trial.Power.Axioms.Findings
@@ -73,6 +78,10 @@ import Trial.Power.CountTree
 import Trial.Power.Data
 import Trial.Power.Embedding
 import Trial.Power.IPPointwise
+import Trial.Power.IPPointwiseGen
+import Trial.Power.IPPointwiseLog
+import Trial.Power.IPPointwiseRound
+import Trial.Power.LPBellman
 import Trial.Power.LevelCEnd
 import Trial.Power.LevelCSelection
 import Trial.Power.LimitI

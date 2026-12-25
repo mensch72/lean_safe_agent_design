@@ -9,7 +9,9 @@ import SafeAgents.Power.Axioms.TickPowMono
 # Verdicts on the restated I6 power claims
 
 The supporting lemmas, outright disproofs, and seven proved monotone repairs are moved verbatim
-from `Trial/Power/I6Verdicts.lean`. `FindingI6aPowerWCCDtEndMono` remains open in the trial.
+from a trial file. The remaining repair, `FindingI6aPowerWCCDtEndMono`, is proved in
+`I6aMonoClaim.lean` (`findingI6aPowerWCCDtEndMono`). The hypotheses of the repairs of (I6a) can be
+met (`I6aMono.exists_tick_hypotheses`, `I6aMono.exists_sm_hypotheses`).
 -/
 
 namespace SafeAgents
