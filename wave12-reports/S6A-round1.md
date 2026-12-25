@@ -7,18 +7,20 @@ For `Trial.lean`: `import Trial.Levels.HierarchyWeight`, `import Trial.Levels.Hi
   `EventGameForm.WF`, under the hypotheses of the statement (with `hlive`, without which it fails:
   `LiveExample.not_wf`). Lemmas: `elimKernelL_isProb`, `elimDurL_charges`, `condHold_wf`,
   `macroForm_pre_charges`.
-- **proved** `macroForm_weight` (`Trial/Levels/HierarchyWeight.lean`): the weighted closed kernel of
-  the macro form is the mixture of the lumped exit kernels of the weighted fine kernel. The step
-  for one option is `macroForm_weight_option`; the lemmas on landing weights are `Meas.landWeight_*`,
-  `elimDur_landWeight`, `exitDurL_landWeight`, `condHold_weight`.
+- **proved** `macroForm_weight` (`Trial/Levels/HierarchyWeight.lean`): the weighted closed kernel
+  of the macro form is the mixture of the lumped exit kernels of the weighted fine kernel. The
+  step for one option is `macroForm_weight_option`; the lemmas on landing weights are
+  `Meas.landWeight_*`, `elimDur_landWeight`, `exitDurL_landWeight`, `condHold_weight`.
 - Nothing disproved; no new definition that carries meaning. No `sorry` is left in `Trial/Levels/`.
 - **open, not started**: the exactness theorem of Stage 6 for macro models (plan, Stage 6, first
   task).
 ## Moves
 - The two `sorry` statements left `Trial/Levels/Hierarchy.lean` (2738 lines before, 2659 now) for
-  the two files above, under their original names; the primed names of batches 1 and 3
-  (`macroForm_weight'`, `macroForm_wf'`) no longer exist. `Hierarchy.lean` points to the new files
-  in its header and at the two places. Nothing else in the repository used the two statements.
+  the two files above, under their original names. `Hierarchy.lean` points to the new files in its
+  header and at the two places. Nothing else in the repository used the two statements.
+- **Rename**: `macroForm_weight'` (on `main` since batch 1) is now `macroForm_weight`. On `main` the
+  primed name occurs in `DECISIONS.md` (near line 3497), `HANDOVER.md` (82), `Trial/README.md`
+  (125) and `notes/two-level-models.md` (604). `macroForm_wf'` never reached `main`.
 ## Checks
 - Unchanged statements: the texts are equal up to white space, and Lean derives each original
   statement, in its original variable context, from the moved theorem (scratch file: 0 errors).
@@ -26,7 +28,8 @@ For `Trial.lean`: `import Trial.Levels.HierarchyWeight`, `import Trial.Levels.Hi
   `HierarchyWeight.lean` (9 s), `HierarchyWF.lean` (7 s).
 - `lake build` of `Trial.Levels.HierarchyWF`, `Trial.Levels.Entity` and `Trial.Levels.Revision`
   (all modules that import `Hierarchy`): completed successfully.
-- `#print axioms` of `macroForm_wf` and `macroForm_weight`: `[propext, Classical.choice, Quot.sound]`.
+- `#print axioms` of `macroForm_wf` and `macroForm_weight`:
+  `[propext, Classical.choice, Quot.sound]`.
 ## Points for review
 - `macroForm_weight` does not use its hypothesis `hnone` (`δ noWait = 1`); the statement is kept as
   reviewed, and its docstring says so. A stronger form without `hnone` would have the same proof.

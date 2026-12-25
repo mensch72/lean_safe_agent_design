@@ -38,15 +38,15 @@ Chains: ProofsLaplace ← ProofsFamily; ProofsValue ← Form; ProofsPath ← Pro
 - `#print axioms` of each of the three: `[propext, Classical.choice, Quot.sound]`.
 ## Points for review
 - `measurable_linValue` holds without three of its hypotheses: the 3 warnings are the unused
-  `hσm`, `hb`, `hc` (since silenced, with the reason in the file). The proof uses only the measurability of the rank (from `hd`) and of
-  `w`, `cm`, `κ`, `cont`; neither the bounds `C` nor the s-finite instances are needed.
+  `hσm`, `hb`, `hc` (since silenced, with the reason in the file). The proof uses only the
+  measurability of the rank (from `hd`) and of `w`, `cm`, `κ`, `cont`; neither the bounds `C` nor
+  the s-finite instances are needed.
   The stronger form is `KernelForm.measurable_linValue_of_rank`. Reason: the Bochner integral
   of a measurable function against a kernel is measurable in the source, integrable or not.
   (The integral is 0 where the integrand is not integrable, so the bounds still give meaning.)
 - `WaitLaw.laplaceWeight_toMeasure`: the core's weight of a cut piece,
   `Λ/(Λ+ω) · (1 − s χ(d))/(1 − s)`, agrees with the conditioned exponential law exactly when
   `s = e^(−Λ d)`, as the hypothesis `hcut` says; no repair was needed.
-
 ## Proposed rows
 - `Trial/README.md`: `Measurable/Proofs{Laplace,Value,Path}.lean` as above; `Stated.lean`: the
   finite family as measures (definitions only, no `sorry`).
