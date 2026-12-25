@@ -130,6 +130,40 @@ noncomputable def optionsValue (G : EventGameForm S X K D) (M : MacroSpec S X K 
     (law : Xc → FinDist K O) : X → V :=
   linSolve G.rank (optionsConst G M w cm κ cont law) (optionsKernel G M w κ law)
 
+/-- where the recursion over exits goes on from `y`: `y` is not terminal, and the state is a
+charged exit of an option that the law charges.
+
+* `S`: the fine signature
+* `X`: the fine states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
+  states and the options
+* `[Semiring K]`: the scalars form a semiring
+* `[DecidableEq C]`: the comparison of the cells
+* `G`: the fine form
+* `M`: the data of the elimination
+* `w`, `κ`: the weight and the factor of each fine move
+* `law`: the law of the option at each coarse state
+* `y`, `y'`: the state at which an option is chosen, and the next such state
+* `hy`: `y'` has non-zero weight under `optionsKernel G M w κ law y`
+
+The result is that `y` is not terminal and that an option charged by the law at `p y` has `y'`
+among the states charged by its weighted exit law from `y`. -/
+theorem mem_support_optionsKernel (G : EventGameForm S X K D) (M : MacroSpec S X K Xc C Bc O)
+    (w κ : Move S X → K) (law : Xc → FinDist K O) {y y' : X}
+    (hy : y' ∈ (optionsKernel G M w κ law y).support) :
+    G.isTerminal y = false ∧ ∃ o, (law (M.p y)).Charges o ∧ y' ∈ (exitKernel G.rank
+      (G.linKernel (M.refine o) fun m => w m * κ m).toKern M.cellOf M.term y).support := by
+  unfold optionsKernel at hy
+  split_ifs at hy with ht
+  · simp at hy
+  · refine ⟨by simpa using ht, ?_⟩
+    rw [Finsupp.mem_support_iff, Meas.bind_apply, Meas.expect, Finsupp.sum] at hy
+    obtain ⟨o, ho, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero hy
+    exact ⟨o, FinDist.charges_of_mem_support ho,
+      Finsupp.mem_support_iff.2 fun h0 => hne (by rw [h0, smul_zero])⟩
+
 /-- the kernel of the recursion over exits lowers the rank.
 
 * `S`: the fine signature
@@ -152,17 +186,9 @@ theorem optionsKernel_rankDecreasing (G : EventGameForm S X K D) (M : MacroSpec 
     (hG : G.RankLaw) (hopt : ∀ o, (M.refine o).OnMenu G) (w κ : Move S X → K)
     (law : Xc → FinDist K O) : RankDecreasing G.rank (optionsKernel G M w κ law) := by
   intro y y' hy
-  unfold optionsKernel at hy
-  split_ifs at hy with ht
-  · simp at hy
-  · rw [Finsupp.mem_support_iff, Meas.bind_apply, Meas.expect, Finsupp.sum] at hy
-    obtain ⟨o, -, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero hy
-    refine (elimKernel_support (exitSet M.cellOf M.term y)
-      (G.linKernel_rankDecreasing hG (M.refine o) (hopt o) fun m => w m * κ m).toKern y y' ?_).2
-    exact Finsupp.mem_support_iff.2 fun h0 => hne (by
-      show _ • exitKernel G.rank _ M.cellOf M.term y y' = 0
-      rw [show exitKernel G.rank (G.linKernel (M.refine o) fun m => w m * κ m).toKern M.cellOf
-        M.term y y' = 0 from h0, smul_zero])
+  obtain ⟨-, o, -, ho⟩ := mem_support_optionsKernel G M w κ law hy
+  exact (elimKernel_support (exitSet M.cellOf M.term y)
+    (G.linKernel_rankDecreasing hG (M.refine o) (hopt o) fun m => w m * κ m).toKern y y' ho).2
 
 /-- **the defining equation of the recursion over exits**: at a terminal state the continuation,
 else the mean over the option drawn of the value of its run, with the recursion itself as the
@@ -378,5 +404,150 @@ theorem linValue_optionForm [DecidableEq Bc] [DecidableEq O] [NoWait D] (G : Eve
       by_cases hz : x'.1 ∈ runSet M.cellOf M.term r.2 <;> simp [Move.fineOf, hz]
 
 end Recursion
+
+section Exactness
+
+variable {S : GameSig} {X K V Xc C Bc O : Type} [Field K] [DecidableEq K] [DecidableEq C]
+  [DecidableEq Xc] [DecidableEq Bc] [DecidableEq O] [AddCommMonoid V] [Module K V]
+
+/-- **the coarse value is the recursion over exits**: with the inputs `macroInputs`, the coarse
+value under the policy over options `σc` is, at every retained fine state, the value by the
+recursion over exits.
+
+* `S`: the fine signature
+* `X`: the fine states
+* `K`, `V`: the scalars and the values
+* `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
+  states and the options
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
+  `[DecidableEq O]`: as in `macroForm`
+* `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over `K`
+* `G`: the fine form
+* `M`: the data of the elimination
+* `w`: the weight of each fine move (the metric's discounting)
+* `cm`: the contribution of each fine move
+* `κ`: the factor of each fine move on the value of its landing state
+* `cont`: the continuation value at the terminal fine states
+* `σc`: the policy over options, a law over options at each coarse state
+* `hG`: the rank law of `G`
+* `hopt`: the refinement of every option charges menu actions only
+* `hσc`: `σc` charges listed options only
+* `hc`: the coarse kernel with the inputs lowers the coarse rank
+* `ret`: the retained fine states
+* `hI`: at the retained states the inputs are the fine data
+* `y`: the fine state
+* `hy`: `y` is retained
+
+The result is the equation of the coarse value at `p y` and `optionsValue … y`. -/
+theorem linValueRepl_macro_optionsValue (G : EventGameForm S X K)
+    (M : MacroSpec S X K Xc C Bc O)
+    (w : Move S X → K) (cm : Move S X → V) (κ : Move S X → K) (cont : X → V)
+    (σc : StatePolicy (macroSig S M.who Bc O M.opts) Xc K)
+    (hG : G.RankLaw) (hopt : ∀ o, (M.refine o).OnMenu G)
+    (hσc : ∀ xc o, (σc () xc).Charges o → o ∈ M.opts)
+    (hc : RankDecreasing M.rankC ((G.macroForm M).replKernel (fun _ => 1)
+      (macroInputs G M w cm κ cont) σc (fun _ => 1)).toKern)
+    (ret : X → Prop) (hI : InputsAgree G M w cm κ cont ret) (y : X) (hy : ret y) :
+    (G.macroForm M).linValueRepl (fun _ => 1) (macroInputs G M w cm κ cont) σc
+        (fun _ => 0) (fun _ => 1) (M.p y)
+      = optionsValue G M w cm κ cont (σc ()) y := by
+  induction hn : G.rank y using Nat.strong_induction_on generalizing y with
+  | _ n ih =>
+    have hcst : (G.macroForm M).replConst (fun _ => 1) (macroInputs G M w cm κ cont) σc
+        (fun _ => 0) (M.p y) = optionsConst G M w cm κ cont (σc ()) y := by
+      unfold optionsConst
+      by_cases ht : G.isTerminal y = true
+      · have hpc : (G.macroForm M).pre (M.p y) = FinDist.zero := by
+          simp [EventGameForm.macroForm, hI.term y hy, ht]
+        rw [EventGameForm.replConst, EventGameForm.isTerminal, hpc, ite_eq_left ht,
+          FinDist.expect_zero, add_zero]
+        exact hI.bound y hy ht
+      · have hf : G.isTerminal y = false := by simpa using ht
+        have hpc : (G.macroForm M).pre (M.p y)
+            = FinDist.pure (α := (macroSig S M.who Bc O M.opts).E × Xc) ((), M.p y) := by
+          simp [EventGameForm.macroForm, hI.term y hy, hf]
+        rw [EventGameForm.replConst, EventGameForm.isTerminal, hpc, ite_eq_right ht,
+          FinDist.expect_pure]
+        refine (zero_add _).trans (FinDist.expect_congr _ _ _ fun o ho hne => ?_)
+        rw [← hI.const y hy hf o.1 (hσc _ o.1 ⟨o.2, ho, hne⟩)]
+        simp [EventGameForm.stepWith, macroInputs, FinDist.expect]
+    have hker : ((G.macroForm M).replKernel (fun _ => 1) (macroInputs G M w cm κ cont) σc
+        (fun _ => 1)).toKern (M.p y) = Meas.map M.p (optionsKernel G M w κ (σc ()) y) := by
+      unfold optionsKernel
+      by_cases ht : G.isTerminal y = true
+      · have hpc : (G.macroForm M).pre (M.p y) = FinDist.zero := by
+          simp [EventGameForm.macroForm, hI.term y hy, ht]
+        rw [FinKernel.toKern, EventGameForm.replKernel, hpc, ite_eq_left ht]
+        exact (Finsupp.mapDomain_zero).symm
+      · have hf : G.isTerminal y = false := by simpa using ht
+        have hpc : (G.macroForm M).pre (M.p y)
+            = FinDist.pure (α := (macroSig S M.who Bc O M.opts).E × Xc) ((), M.p y) := by
+          simp [EventGameForm.macroForm, hI.term y hy, hf]
+        rw [FinKernel.toKern, EventGameForm.replKernel, hpc, ite_eq_right ht, Meas.map_bind,
+          FinDist.toFinsupp_bind, FinDist.toFinsupp_pure, Meas.pure_bind, FinDist.toFinsupp_bind]
+        refine Meas.expect_congr fun o ho => ?_
+        rw [← hI.kern y hy hf o (hσc _ o (FinDist.charges_of_mem_support ho))]
+        simp only [EventGameForm.stepWith, macroInputs, Option.getD_some,
+          FinDist.toFinsupp_reweight, FinDist.toFinsupp_bind, FinDist.toFinsupp_map,
+          exitKernelL_toFinsupp]
+        exact Meas.bind_pure (K := K) _
+    unfold EventGameForm.linValueRepl
+    rw [linSolve_eq (rank := (G.macroForm M).rank) hc, hcst, hker, Meas.expect_map]
+    refine Eq.trans ?_ (linSolve_eq (optionsKernel_rankDecreasing G M hG hopt w κ (σc ()))
+      (optionsConst G M w cm κ cont (σc ())) y).symm
+    congr 1
+    refine Meas.expect_congr fun y' hy' => ?_
+    obtain ⟨-, o, ho, hyo⟩ := mem_support_optionsKernel G M w κ (σc ()) hy'
+    exact ih _ (hn ▸ optionsKernel_rankDecreasing G M hG hopt w κ (σc ()) y y' hy') y'
+      (hI.exits y hy o (hσc _ o ho) y' hyo) rfl
+
+/-- **the macro model is exact for policies over its options** (plan task 6.2; ruling 16): with
+the inputs `macroInputs`, the coarse value of a linear metric under the policy over options `σc`
+is, at every retained fine state `y`, the value of the metric under the behaviour that `σc`
+induces on the fine form with options, from `y` with an option to be chosen.  The metric reads the
+fine moves as before; the choice of an option has weight 1, contributes 0 and passes the factor 1.
+
+* `S`: the fine signature
+* `X`: the fine states
+* `K`, `V`: the scalars and the values
+* `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
+  states and the options
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
+  `[DecidableEq O]`: as in `macroForm`
+* `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over `K`
+* `G`: the fine form
+* `M`: the data of the elimination
+* `w`: the weight of each fine move (the metric's discounting)
+* `cm`: the contribution of each fine move
+* `κ`: the factor of each fine move on the value of its landing state
+* `cont`: the continuation value at the terminal fine states
+* `σc`: the policy over options, a law over options at each coarse state
+* `hG`: the rank law of `G`
+* `hopt`: the refinement of every option charges menu actions only
+* `hσc`: `σc` charges listed options only
+* `hc`: the coarse kernel with the inputs lowers the coarse rank
+* `ret`: the retained fine states
+* `hI`: at the retained states the inputs are the fine data
+* `y`: the fine state
+* `hy`: `y` is retained
+
+The result is the equation of the coarse value at `p y` and the fine value at `(y, none)`. -/
+theorem linValueRepl_macro_options (G : EventGameForm S X K) (M : MacroSpec S X K Xc C Bc O)
+    (w : Move S X → K) (cm : Move S X → V) (κ : Move S X → K) (cont : X → V)
+    (σc : StatePolicy (macroSig S M.who Bc O M.opts) Xc K)
+    (hG : G.RankLaw) (hopt : ∀ o, (M.refine o).OnMenu G) (hσc : σc.OnMenu (G.macroForm M))
+    (hc : RankDecreasing M.rankC ((G.macroForm M).replKernel (fun _ => 1)
+      (macroInputs G M w cm κ cont) σc (fun _ => 1)).toKern)
+    (ret : X → Prop) (hI : InputsAgree G M w cm κ cont ret) (y : X) (hy : ret y) :
+    (G.macroForm M).linValueRepl (fun _ => 1) (macroInputs G M w cm κ cont) σc
+        (fun _ => 0) (fun _ => 1) (M.p y)
+      = (G.optionForm M).linValue (fun m => m.fineOf.elim 1 w) (M.behaviour σc)
+          (fun m => m.fineOf.elim 0 cm) (fun m => m.fineOf.elim 1 κ) (fun z => cont z.1)
+          (y, none) := by
+  rw [linValueRepl_macro_optionsValue G M w cm κ cont σc hG hopt (fun xc o ho => hσc () xc o ho)
+    hc ret hI y hy]
+  exact (linValue_optionForm G M hG hopt σc (fun xc o ho => hσc () xc o ho) w cm κ cont y).1.symm
+
+end Exactness
 
 end SafeAgents
