@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 18:44 UTC)
+## Resume here (25 December 2026, 18:51 UTC)
 
 - **State.** `main` is at merge batch 41 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -18,10 +18,12 @@ Keep this file current: update it whenever the state changes, and push.
   metrics of channel capacity). No question to the user is open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
-  no agent. S6A, S6D and AU9 are finished and retired (more than 200 000 tokens each). The helper
-  sessions A and B are idle. After a usage limit the container is new: the hourly scheduled task
-  "Wave 12 watchdog" (minute 3, three minutes after the resets at the full hour) starts the main
-  session again; it is to follow the minute of the resets if that moves.
+  GF1 (verdicts of the note's metric and of Klyubin's empowerment on the goal-free axioms; brief
+  `drafts/briefs-2026-12-24/goal-free.md`; files `Own.lean`, `Capacity.lean`, `Differences.lean` in
+  `Trial/GoalFree/`; its folder `drafts/task-klyubin/gf1/`). The helper sessions A and B are idle.
+  After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3,
+  three minutes after the resets at the full hour) starts the main session again; it is to follow
+  the minute of the resets if that moves.
 - **Next, in this order.** (1) Ruling 121: axioms that name no goal and characterise the individual
   power metric of the published note, and which of them a metric of channel capacity (Klyubin's
   empowerment E) must fail (the user, about 18:35 UTC: "so ideally we would have some goalfree
@@ -29,19 +31,22 @@ Keep this file current: update it whenever the state changes, and push.
   capacity based alternative to I_h must violate"); plan task 3.8 (h). The design with the proofs on
   paper is `drafts/task-klyubin/DESIGN.md`: eight axioms on situations with volumes and delays hold
   exactly for the note's metric with `ζ ≥ 1`; E meets seven of them and fails "a fair lot instead of
-  a choice between two separate situations costs exactly one bit". Lean files `Trial/Klyubin/`
-  (`Basic.lean` is checked and lies in the main checkout, not merged), a note `notes/klyubin.md`
-  with the table of verdicts, a section of the private paper. (2) The paper draft
-  (`drafts/paper-power/`): its appendix was read against the Lean statements at 18:05 UTC, all names
-  of its index exist; the authors are open, and the general readings of the axioms are to be
-  entered. (3) The open points of the pool (`notes/axiom-pool.md`, Section 9), and second rounds of
-  the tasks 6.1 and 6.6 (their states in `plan.md`). Without an owner: task 3.9; the eight claims at
-  the end of the event with the repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8);
-  the open items of `notes/constrained-rules.md`, last section; the open points of
-  `drafts/task-births/REPORT.md` (the mean per human and the critical level characterised); from
-  S9A: exact beliefs for the Bayes filter, and soundness of macro aspirations from a relation of two
-  models; the points under "What is left" in the notes of the Checkpoints 6 to 9. An objection of
-  the user to a row of `notes/definitions-settled.md` reopens its definition (ruling 117).
+  a choice between two separate situations costs exactly one bit". Lean files in `Trial/GoalFree/`
+  (main checkout, not merged): `Information.lean` (the capacity), `Situations.lean` (definitions and
+  the eight axioms), `SituationsOk.lean`, `UniqueScale.lean`, `UniqueSteps.lean` are checked; the
+  main session writes the rest of the characterisation (`Unique*.lean`), then the link with courses
+  of several rounds (`Rounds.lean`), a note `notes/goal-free.md` with the table of verdicts, and a
+  section of the private paper. (2) The paper draft (`drafts/paper-power/`): its appendix was read
+  against the Lean statements at 18:05 UTC, all names of its index exist; the authors are open, and
+  the general readings of the axioms are to be entered. (3) The open points of the pool
+  (`notes/axiom-pool.md`, Section 9), and second rounds of the tasks 6.1 and 6.6 (their states in
+  `plan.md`). Without an owner: task 3.9; the eight claims at the end of the event with the repaired
+  axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of
+  `notes/constrained-rules.md`, last section; the open points of `drafts/task-births/REPORT.md` (the
+  mean per human and the critical level characterised); from S9A: exact beliefs for the Bayes
+  filter, and soundness of macro aspirations from a relation of two models; the points under "What
+  is left" in the notes of the Checkpoints 6 to 9. An objection of the user to a row of
+  `notes/definitions-settled.md` reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
