@@ -521,12 +521,12 @@ Keep this file current: update it whenever the state changes, and push.
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
 <!-- wave12-status:start -->
-  Status at 25 December, 07:44 UTC (written by a script from the private progress commits):
+  Status at 25 December, 07:58 UTC (written by a script from the private progress commits):
   S3BK: backup 07:19, "S3BK round 1: gap (ii) settled, report and verdict table"
   S3BE: backup 07:35, "S3BE round 4: report and progress"
   S3TC: backup 07:13, "S3TC round 1: report, repaired (Z2) and (P8-Z) on the Tick dom"
-  S3TA: backup 06:32, "S3TA: SMInstTObj checks (0 errors)"
-  S4C: backup 07:40, "S4C round 2: SequentialImage.lean, complete draft of items 11 "
+  S3TA: backup 07:55, "S3TA: counter-model checks; disproofs beside the claims (draft"
+  S4C: backup 07:48, "S4C round 2: report corrected (line count)"
   S4B: backup 06:33, "S4B round 3: report and hand-over for part C"
   S3BB: backup 06:28, "S3BB round 4: report, progress, final files"
   S3BI: backup 06:31, "S3BI round 2: closed"
