@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 21:15 UTC)
+## Resume here (25 December 2026, 21:31 UTC)
 
 - **State.** `main` is at merge batch 43 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -19,27 +19,28 @@ Keep this file current: update it whenever the state changes, and push.
   open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
-  no agent. GF3 has finished the uniqueness theorem for the regularised empowerment
-  (`regAxioms_iff`, `Trial/GoalFree/Reg*.lean` of the main checkout; checked by the main session,
-  standard axioms only); GF1 and GF2 are finished too. The helper sessions A and B are idle. After a
+  no agent; the main session writes the family of metrics between the two of batch 43 (new file
+  `Trial/GoalFree/Between.lean` of the main checkout, not in `main` yet, on the draft files
+  `Orders.lean` and `OrdersEnds.lean`), for batch 44. The helper sessions A and B are idle. After a
   usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three
   minutes after the resets at the full hour) starts the main session again; it is to follow the
   minute of the resets if that moves.
-- **Next, in this order.** (1) Rulings 121 and 122 and the user's question of 20:58 UTC on the
-  goal-revelation inequalities, what is left: Section 9 of the private paper (`drafts/paper-power/`)
-  gets the regularised version, the two lists, several rounds and goal predictability, then the new
-  version goes to the user; the family between the two metrics, to be written in the numbers `(β, ζ,
-  r)` (first version `Trial/GoalFree/Orders*.lean` in the main checkout, not to be merged as it is);
-  optional: a theorem that links the closed-loop capacity of `RevealingGoals/` with `klyubin` of a
-  play. (2) The paper draft: the authors are open, and the general readings of the axioms are to be
-  entered. (3) The open points of the pool (`notes/axiom-pool.md`, Section 9), and second rounds of
-  the tasks 6.1 and 6.6 (their states in `plan.md`). Without an owner: task 3.9; the eight claims at
-  the end of the event with the repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8);
-  the open items of `notes/constrained-rules.md`, last section; the open points of
-  `drafts/task-births/REPORT.md` (the mean per human and the critical level characterised); from
-  S9A: exact beliefs for the Bayes filter, and soundness of macro aspirations from a relation of two
-  models; the points under "What is left" in the notes of the Checkpoints 6 to 9. An objection of
-  the user to a row of `notes/definitions-settled.md` reopens its definition (ruling 117).
+- **Next, in this order.** (1) What is left of ruling 122: for each order `β` between 0 and 1 a
+  metric that takes the mean of order `β` of the numbers of options after a seen lot (`betweenPower
+  β ζ r`): its axioms, its bounds, its limits at `β = 0` (the regularised empowerment) and `β = 1`
+  (`ζ` times the individual power), and whether the axioms single it out. Section 9 of the private
+  paper (`drafts/paper-power/`) has the results of batch 43 and went to the user at 21:24 UTC; its
+  paragraph on this family follows with batch 44. Optional: a theorem that links the closed-loop
+  capacity of `RevealingGoals/` with `klyubin` of a play. (2) The paper draft: the authors are open,
+  and the general readings of the axioms are to be entered. (3) The open points of the pool
+  (`notes/axiom-pool.md`, Section 9), and second rounds of the tasks 6.1 and 6.6 (their states in
+  `plan.md`). Without an owner: task 3.9; the eight claims at the end of the event with the repaired
+  axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of
+  `notes/constrained-rules.md`, last section; the open points of `drafts/task-births/REPORT.md` (the
+  mean per human and the critical level characterised); from S9A: exact beliefs for the Bayes
+  filter, and soundness of macro aspirations from a relation of two models; the points under "What
+  is left" in the notes of the Checkpoints 6 to 9. An objection of the user to a row of
+  `notes/definitions-settled.md` reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
