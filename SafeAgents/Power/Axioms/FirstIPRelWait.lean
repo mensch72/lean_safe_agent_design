@@ -51,7 +51,8 @@ theorem paperGAC_wait (dr : Discount ℝ) (ω : ℝ) (hD : coverageDomain W H π
   have hgac : ∀ x, W.toEventGameForm.gac w σ tg (fun _ => 0) x
       = if tg x then 1 else W.toEventGameForm.gacBelow w σ tg (fun _ => 0) x := fun _ => rfl
   rw [hgac x₁, hx, ite_eq_right Bool.false_ne_true,
-    EventGameForm.gacBelow_eq _ hR w σ hσ.onMenu tg _ x₁, hw.not_terminal, ite_eq_right Bool.false_ne_true, zero_add, EventGameForm.moveLawAt,
+    EventGameForm.gacBelow_eq _ hR w σ hσ.onMenu tg _ x₁, hw.not_terminal,
+    ite_eq_right Bool.false_ne_true, zero_add, EventGameForm.moveLawAt,
     FinDist.expect_reweight, FinDist.expect_congr _ _ (fun _ => expFactor ω d *
       W.toEventGameForm.gac w σ tg (fun _ => 0) x₂) fun p hp hne => ?_]
   · have hP := W.toEventGameForm.moveLaw_isProb hD.1.form hσ hw.not_terminal

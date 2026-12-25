@@ -218,7 +218,8 @@ theorem inner_one_pos (hfm : StrictMonoOn f (Icc 0 1)) (hf0 : f 0 = 0) : 0 < f 1
   rwa [hf0] at this
 
 /-- **The outer function from the multiples**: if
-`F (m (f y + k f 1)) = F (f y + k f 1) + F (m f 1)` for `k, m ≥ 1` and `y ∈ [0, 1)`, then `F X = λ log₂ (X / f 1)` for `X ≥ f 1`, for some `λ > 0`.
+`F (m (f y + k f 1)) = F (f y + k f 1) + F (m f 1)` for `k, m ≥ 1` and `y ∈ [0, 1)`, then
+`F X = λ log₂ (X / f 1)` for `X ≥ f 1`, for some `λ > 0`.
 Every `X ≥ f 1` is `f y + k f 1` for `k = ⌊X / f 1⌋` and some `y ∈ [0, 1)`.
 
 * `f`, `F`: the inner and the outer function (implicit)
