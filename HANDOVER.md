@@ -3,36 +3,40 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 13:51 UTC)
+## Resume here (25 December 2026, 14:16 UTC)
 
-- **State.** `main` is at merge batch 28 of wave 12 (GATE-OK, standard axioms only). The Stages 3
-  to 5 are complete: Checkpoint 3 (`checkpoints/CHECKPOINT-3.md`), audited in five passes,
-  Checkpoint 4 (`CHECKPOINT-4.md`), audited in two, and Checkpoint 5 (`CHECKPOINT-5.md`), audited in
-  one; of Stage 4 task 4.2 is done for the variants 0 to 4 and 4.4 for metrics that read a model at
-  its waypoints. The definitions are in the trial, for review. Rulings of 25 December: 116 (decision 1), 117 (questions one at a
-  time, only what the main session cannot decide), 118 (no version of the robot's rule is singled
-  out; versions are told apart by axioms), 119 (the code base recommends nothing on normative
-  grounds, at most on technical ones; normative recommendations are reserved for papers). No
-  question to the user is open that holds work up.
+- **State.** `main` is at merge batch 29 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+  5 are complete: Checkpoint 3 (`checkpoints/CHECKPOINT-3.md`), audited in five passes, Checkpoint 4
+  (`CHECKPOINT-4.md`), audited in two, and Checkpoint 5 (`CHECKPOINT-5.md`), audited in one; of
+  Stage 4 task 4.2 is done for the variants 0 to 4 and 4.4 for metrics that read a model at its
+  waypoints. Of Stage 6 the tasks 6.2 (in part) to 6.5 have their first round. The definitions are
+  in the trial, for review. Rulings of 25 December: 116 (decision 1), 117 (questions one at a time,
+  only what the main session cannot decide), 118 (no version of the robot's rule is singled out;
+  versions are told apart by axioms), 119 (the code base recommends nothing on normative grounds, at
+  most on technical ones; normative recommendations are reserved for papers). No question to the
+  user is open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
-  S6C (tasks 6.3 and 7.4, errors of discretised and truncated models; `Trial/Levels/Discrete*.lean`,
-  `Trial/Measurable/Truncate*.lean`; `drafts/task-s6c/`). AU6 and S6B have delivered
-  (`drafts/audit-5/REPORT.md`, `drafts/task-s6b/REPORT-round1.md`) and are retired. The main session
-  updates the published note and prepares the next tasks of Stages 6 to 8. The private paper draft
-  has its second round (`drafts/paper-power/`, `REPORT-round2.md`). The helper sessions A and B are
-  idle. After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog"
-  (minute 3, three minutes after the resets at the full hour) starts the main session again; it is
-  to follow the minute of the resets if that moves.
-- **Next, in this order.** The scope sentence of the published note (durations of any law are
-  covered now). The report of S6C: review, merge, notes. The next tasks of Stages 6 to 8. A third
-  round of the
-  private paper draft (compile, cut). Without an owner: tasks 3.9, 6.6 and 8.1; the eight claims at
-  the end of the event with the repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8);
-  the open items of `notes/constrained-rules.md`, Section 10; the open points of
-  `drafts/task-births/REPORT.md` (the mean per human and the critical level characterised). An
-  objection of the user to a row of `notes/definitions-settled.md` reopens its definition (ruling
-  117).
+  S7A (tasks 7.1, 7.2, 7.3 and 7.5, draft of Checkpoint 7; new files `Trial/Measurable/Agree*.lean`,
+  `Occupation*.lean`, `Flow*.lean`, `LongTerm*.lean`, `Walk*.lean`; `drafts/task-s7a/`), S8B (tasks
+  8.1 and 8.2, draft of Checkpoint 8; `Trial/Analyst/*.lean`; `drafts/task-s8b/`), S9A (tasks 9.1
+  and 9.3; `Trial/Mind/Satisfice*.lean`, `InferenceReal*.lean`; `drafts/task-s9a/`). Their briefs:
+  `drafts/briefs-2026-12-24/stage7.md` and `stage8-9.md`. S6C has delivered and is retired. The main
+  session works on constrained rules with several constraints at once (`Trial/Rules/`; long-term
+  power, steerability, responsibility). The private paper draft has its second round
+  (`drafts/paper-power/`, `REPORT-round2.md`). The helper sessions A and B are idle. After a usage
+  limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three minutes
+  after the resets at the full hour) starts the main session again; it is to follow the minute of
+  the resets if that moves.
+- **Next, in this order.** Constrained rules with several constraints: the form, axioms with
+  verdicts, what the rule can lose. The reports of S7A, S8B and S9A: review, merge, notes. The
+  claims audit and the note of Checkpoint 6 (its criteria are met), then those of the Checkpoints 7
+  and 8, then a third round of the private paper draft (compile, cut). Without an owner: tasks 3.9,
+  6.1 and 6.6; the eight claims at the end of the event with the repaired axioms
+  (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of `notes/constrained-rules.md`,
+  last section; the open points of `drafts/task-births/REPORT.md` (the mean per human and the
+  critical level characterised). An objection of the user to a row of `notes/definitions-settled.md`
+  reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -68,7 +72,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 28 below.
+  of the merge batches 1 to 29 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -681,6 +685,16 @@ Keep this file current: update it whenever the state changes, and push.
   (`checkpoints/CHECKPOINT-5.md`). The hypothesis on references between model codes (register HX-4)
   and the reading of beliefs after readings of probability zero (L9) are settled with defaults, for
   objection (ruling 117).
+- **Merge batch 29 (25 December, GATE-OK at 14:16 UTC): errors of discretised and truncated models;
+  how much long-term power the constrained rule can lose.** S6C (tasks 6.3 and 7.4;
+  `Trial/Levels/Discrete*.lean`, `Trial/Measurable/Truncate*.lean`, `notes/error-bounds.md`): one
+  event per step with its time rounded up, error at most `n ω δ V`; several clocks drawn at once, at
+  most `R T Λ² δ / 2`, and the order `δ` is attained; models cut after `n` events, under a hazard of
+  the end and with a horizon. The main session (`Trial/Rules/ConstrainedGuarantee.lean`,
+  `ConstrainedDecline.lean`, `ReferenceDecline.lean`; `notes/constrained-rules.md`, Section 10): per
+  choice the expected decline is at most a fixed share of the margin above `L_crit`; trades for
+  little assistance do not reach `L_crit`; the losses over a whole play; the axioms (K18) and (K19)
+  with all verdicts.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

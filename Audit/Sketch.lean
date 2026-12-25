@@ -46,6 +46,12 @@ import Trial.Groups.PoolingEx
 import Trial.Levels.BracketLike
 import Trial.Levels.BracketRead
 import Trial.Levels.BracketSaddle
+import Trial.Levels.DiscreteClocks
+import Trial.Levels.DiscreteClocksEx
+import Trial.Levels.DiscreteCount
+import Trial.Levels.DiscreteModel
+import Trial.Levels.DiscreteTV
+import Trial.Levels.DiscreteWait
 import Trial.Levels.Entity
 import Trial.Levels.Hierarchy
 import Trial.Levels.HierarchyOptions
@@ -74,6 +80,10 @@ import Trial.Measurable.ProofsLaws
 import Trial.Measurable.ProofsPath
 import Trial.Measurable.ProofsValue
 import Trial.Measurable.Stated
+import Trial.Measurable.TruncateCut
+import Trial.Measurable.TruncateHazard
+import Trial.Measurable.TruncateHorizon
+import Trial.Measurable.TruncatePoisson
 import Trial.Mind.Belief
 import Trial.Mind.BeliefExact
 import Trial.Mind.BeliefFactor
@@ -427,6 +437,7 @@ import Trial.Resp.UnfoldRes
 import Trial.Rules.ConstrainedAxioms
 import Trial.Rules.ConstrainedContinuity
 import Trial.Rules.ConstrainedCounter
+import Trial.Rules.ConstrainedDecline
 import Trial.Rules.ConstrainedDoor
 import Trial.Rules.ConstrainedExclusion
 import Trial.Rules.ConstrainedExist
@@ -435,6 +446,7 @@ import Trial.Rules.ConstrainedFamily
 import Trial.Rules.ConstrainedForm
 import Trial.Rules.ConstrainedFormIndep
 import Trial.Rules.ConstrainedFormNames
+import Trial.Rules.ConstrainedGuarantee
 import Trial.Rules.ConstrainedNumbers
 import Trial.Rules.ConstrainedPriority
 import Trial.Rules.ConstrainedShape
@@ -442,6 +454,7 @@ import Trial.Rules.ConstrainedVerdictsFamily
 import Trial.Rules.ConstrainedVerdictsNo
 import Trial.Rules.ConstrainedVerdictsNoFun
 import Trial.Rules.ConstrainedVerdictsYes
+import Trial.Rules.ReferenceDecline
 import Trial.Rules.ReferenceFacts
 import Trial.Rules.ReferenceIdle
 import Trial.Rules.ReferenceRound

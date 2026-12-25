@@ -31,6 +31,8 @@ lists it here.
 | `Constrained.startRef`, `.startScale` | Two ways to read the start state: the reference is the long-term power there; or only the scale of the penalty is, `m₀ = max(L(s₀) − L_crit, m_min)`. | Without the lower bound `m_min` a start below `L_crit` gives a negative penalty. |
 | (K15), (K16), (K17), `Constrained.kinkRule` | A common summand of all assistance values changes nothing; so does a common shift of all levels, if no action lies above the target, or if none lies below it. | On menus with actions on both sides of the target (K16) and (K17) say nothing. |
 | `Constrained.HardPriority`, `.LexPriority`, `.StrictPriority` | Three strengths of "long-term power comes first": actions below the target are not used where some action meets it; the smaller shortfall is more probable; an action that meets the target is more probable than one below it. | Side by side; none is required. |
+| (K18), (K19) | A loss against a level that was set earlier counts: of two actions with the same assistance value the one that restores it is more probable. With a strong penalty the expected decline below `min(level at the state, best level)` is small. | (K19) for the level that the rule uses, and for the level that people have. None is required. |
+| `Constrained.Whole.laterMean`, `.summed` | The mean of a function of the state after `k` choices, and the expected sum of a number per choice; a play that has ended stays where it is. | |
 
 ## 2. How the AI players behave in a model
 
@@ -254,3 +256,15 @@ An open point does not hold up work: the default is used, or the variants stand 
 | `EventGameForm.optValue` | Every step of a coarse model is read by some function of the later values: the model's own law, an input, a sub-model, or one end of a bracket. Players who optimise choose state by state, so they see the state. | Optima over policies. The two agree where every draw is made from one state (`optValue_saddle`). |
 | `EventGameForm.coarseGamma`, `coarseMu` | The guaranteed likelihood γ and the minimax likelihood μ of a set of terminal states, as such optima. Which players are open is an argument. | γ and μ on the tree view of a refined model. |
 | `StepUpdate.Sound` | New inputs of a step are functions that hold for all later values. | Numbers that hold for the present values only (`optValue_kept_number`). |
+
+## 20. Discretised and truncated models
+
+`Trial/Levels/Discrete*.lean`, `Trial/Measurable/Truncate*.lean`; `notes/error-bounds.md`.
+
+| Definition | Meaning taken | Other readings |
+|---|---|---|
+| `waitValue` with `roundUp` | One event per step: every wait is rounded up to the next grid point, and the next clock starts there. So the errors add up over the events. | Only the times of the payments are rounded, so that several events may fall into one step: then one factor `e^(−ωδ)` covers the whole model [by hand]. |
+| `RateLE` | Events come at a rate of at most `Λ`: at every age of the wait the event has come with at most the probability of a clock of this rate. The rate may depend on the history. | A mean wait of at least `1/Λ`: not enough (`not_meanWaitBound`). Events forced by a fixed time are excluded. |
+| `reach`, `horizonStep`, `hazardStep` | The probability of at least `n` more events. The time left is part of the state; a hazard of the end acts as an additional discount. | |
+| `PartRates`, `syncStep`, `eulerStep` | Several parts, each with its own clock: during a step the rates stay as they were at its beginning, and each part changes at most once. | |
+| `emptyCount` | A step in which nothing happens is a waypoint. This is a choice of the model, and the results say what follows from it. | Only events are waypoints: then the count does not depend on the grid (`count_without_empty`). |

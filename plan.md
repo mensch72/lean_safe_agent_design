@@ -5587,6 +5587,12 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
   the trajectory count and the one-sided bounds.
 - 6.3 Error bounds for the synchronous discretisation of expected-value metrics, in terms of event
   rates and the step length.
+  State (25 December 2026): done in the trial for a fixed policy (`Trial/Levels/Discrete*.lean`;
+  `notes/error-bounds.md`, Sections 1 to 4 and 6). One event per step with its time rounded up: the
+  error is at most `n ω δ V` for at most `n` events. Several clocks drawn at once in a step: at most
+  `R T Λ² δ / 2`, and the order `δ` is attained. A power count that counts empty steps as waypoints
+  has no bound of the form `A δ`. Left: payments over time with several clocks; a maximum over
+  policies in Lean.
 - 6.4 Brackets for responsibility on macro models. What is bracketed is the likelihood of the
   undesired outcome set per option profile (the guaranteed likelihood γ and the minimax likelihood μ
   of the responsibility paper, under perfect information), not the degrees of responsibility, which
@@ -5668,6 +5674,11 @@ not counts, because it adds waypoints.
   event intensities at most Λ and no forced events, q is at most Λ/(Λ + λ_∂) under a terminal
   hazard, and under a time horizon T the probability of more than n events is at most
   P(Poisson(ΛT) > n). Counts are not bounded metrics; they have the separate bound of Stage 1.
+  State (25 December 2026): both bounds are proved in the trial (`cut_error_hazard`,
+  `cut_error_horizon`, `Trial/Measurable/Truncate*.lean`; `notes/error-bounds.md`, Section 5), with
+  a bound of the rates that may depend on the history; a mean wait of at least `1/Λ` is not enough.
+  Left: the probability of `n` more events as one under the path law of the library, and the part
+  that follows here.
   If the proposed amendment of decision 11 in Section 5.3 is approved (the termination event is
   not a waypoint, and the count at the terminal state is 1), this task also proves that under a
   terminal hazard at a constant rate λ_∂ the count is the count at the rate ω_h + λ_∂

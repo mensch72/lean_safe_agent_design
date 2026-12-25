@@ -1,6 +1,6 @@
 # Rules of the robot constrained by long-term power, in Lean (trial, for review)
 
-Written 25 December 2026 (wave 12, first and second round). Sources: rulings 88 to 92, 118 and 119
+Written 25 December 2026 (wave 12). Sources: rulings 88 to 92, 118 and 119
 of `DECISIONS.md`. Files: `Trial/Rules/Constrained*.lean` and `Trial/Rules/Reference*.lean`,
 namespace `SafeAgents.Constrained`. Nothing here is adopted. The versions of the rule stand side by
 side, and the note says which axioms each of them meets; it does not recommend one (ruling 119).
@@ -99,9 +99,10 @@ The robot locks a door or keeps it open; the principal wants it locked (assistan
 
 This section is about one state; Section 8 has the verdicts for the start version on whole models.
 
-Fourteen candidate axioms (`ConstrainedAxioms.lean`, for review), none required. (K7), (K9) and
-(K10) compare with "the level at `s`". This can be the reference that the rule *uses* or the
-*actual* long-term power at `s` under the law that results; under (K4) they agree.
+Sixteen candidate axioms (`ConstrainedAxioms.lean`, `ConstrainedDecline.lean`, for review), none
+required; (K15) to (K17) are in Section 9. (K7), (K9), (K10) and (K19) compare with "the level at
+`s`". This can be the reference that the rule *uses* or the *actual* long-term power at `s` under
+the law that results; under (K4) they agree.
 
 Every entry is proved **[Lean]**, for all numbers of the rule with the signs of `Par.Ok`. "Yes"
 holds for every type of actions; "no" is shown for a type of three actions, and at (K6) for every
@@ -126,13 +127,17 @@ type with two different actions.
 | (K12) relabelling | yes | yes | yes | yes | yes | yes | yes |
 | (K13) Luce across menus | no | no | no | no | no | no | yes |
 | (K14) copies | no | no | no | no | no | no | no |
+| (K18) a loss against a level set earlier counts | no | no | no | no | yes | no | yes |
+| (K19) small expected decline under a strong penalty, used | yes | yes | yes | yes | yes | yes | yes |
+| (K19), actual | yes | yes | yes | no | yes | no | no |
 
 ¹ With two or more actions some action always lies below the soft maximum, so (K7) holds only
 emptily (`softMaxRef_K7_empty`): wherever assistance counts, the rule trades it against long-term
 power.
 ² (K7) speaks only of menus on which all levels are equal (`softMeanRef_K7_only`).
 
-The theorems are `own_meets`, `ownGreatest_meets`, … and `own_fails`, `ownGreatest_fails`, …
+The theorems are `own_meets`, `ownGreatest_meets`, … and `own_fails`, `ownGreatest_fails`, …; for
+the last three rows `K18_verdicts`, `family_K19_used` and `K19_actual_verdicts`.
 
 * A solution at or below `L_crit` stays a solution for all assistance values (`own_assist`). With
   other assistance values a further solution above `L_crit` can arise beside it. Then the greatest
@@ -140,6 +145,14 @@ The theorems are `own_meets`, `ownGreatest_meets`, … and `own_fails`, `ownGrea
 * The exchange rate in (K10): up to the height `M` above `L_crit` at most
   `β_A max(M, m_min)/(β_L m₀)` bits of shortfall per unit of assistance (this number is in the
   proof of `family_K10_used`; the statement says that there is such a rate).
+* (K18): of two actions with the same assistance value, one below the level `v` that was set earlier
+  and one at or above it, the second is more probable. The own version asks for the present level
+  only, so after a loss nothing pulls it back up to `v`. The soft mean fails because it can lie
+  below both actions (`threePoint`).
+* (K19): for bounded data and every `ε > 0` there is a strength of the penalty from which on the
+  mean of the long-term power after the choice is at least `min(level at s, ℓ b) − ε`, for every
+  action `b`. Power only, the soft mean and the level can use a reference below the actual level;
+  then a decline down to that reference costs nothing, whatever the penalty is.
 
 ## 7. Axioms that exclude each other
 
@@ -155,6 +168,10 @@ The theorems are `own_meets`, `ownGreatest_meets`, … and `own_fails`, `ownGrea
   version cannot be removed by a clever choice among its solutions.
 * **(K14)** fails for every version of the family that is defined, if there are three actions
   (`family_not_K14`). **[Lean]**
+* **(K7) for the actual level with (K18)**: no rule that is defined everywhere meets both, if there
+  are two actions (`not_K1_K7_K18`, for any rule, not only the family). **[Lean]** If only
+  assistance counts wherever no action lowers the present level, a level that was lost earlier has
+  no effect.
 * **Priority of long-term power with continuity**, at a given target `t`
   (`ConstrainedPriority.lean`). An action *meets* the target if the long-term power after it is at
   least `t`. No continuous rule leaves all actions below the target unused wherever some action
@@ -258,15 +275,53 @@ is of this form, with `α = w β_A`, `b = B + (1 − w) β_P`, `c = (1 − w) β
 * (K16) and (K17) speak of menus on one side of the target. On a menu with actions on both sides the
   family itself is not invariant under a common shift at a fixed target.
 
-## 10. What is not done yet
+## 10. How much long-term power the rule can lose
+
+The rule is soft, so no level is kept for certain. The bounds of this section hold for every version
+of the reference `r`, if nothing else is said; `m = r − L_crit` is the margin. `N` is the number of
+actions, or a bound of it, and `U` a bound of the differences of two assistance values.
+
+**Per choice** (`ConstrainedGuarantee.lean` **[Lean]**).
+
+* For every action `b` the mean of `ℓ` under the rule is at least
+  `min(r, ℓ b) − (w β_A U + log N)/B(r)` (`mean_level_ge`). So if some action keeps the reference,
+  the expected decline is at most `δ max(m, m_min)` with `δ = (β_A U + log N)/(β_L m₀)`
+  (`mean_level_ge_share`): a fixed share of the margin. The term `log N` is due to the softness
+  alone; it stays if nothing depends on assistance.
+* In the band and below it the mean is also at least `ℓ b − (w β_A U + log N)/((1 − w) β_P)`
+  (`mean_level_ge_pull`). At and below `L_crit` this is `ℓ b − (log N)/β_P` (`mean_level_crisis`).
+* *Trades.* If an action with a shortfall is at least as probable as one without, for `Δ` more units
+  of assistance, then it takes at most the share `κ Δ` of the margin, where
+  `κ = β_A max(1, m_min/h)/(β_L m₀)` (`trade_margin`). With `κ Δ < 1` it does not reach `L_crit`
+  (`trade_stays_above`). At and below `L_crit` there are no such trades.
+
+**Over a play** (`ReferenceDecline.lean` **[Lean]**), for a behaviour that follows the own version
+in a whole model, its greatest and its least solution included:
+
+* The mean of the long-term power after `k` choices is at least `L(s)` less the expected sum, over
+  these choices, of the forced loss `max(0, L(s′) − ℓ b)`, for any available action `b` at each
+  state, and of `δ max(L(s′) − L_crit, m_min)` (`Follows.own_total`). With the soft maximum as the
+  reference the same holds, with the soft maximum in the second term (`Follows.softMax_total`).
+* Let some action keep the level at every state. If the margin is at least `m_min` everywhere, its
+  mean after `k` choices is at least `(1 − δ)^k m`. If it can be smaller, but `m + e ≥ m_min` holds
+  everywhere for a number `e ≥ 0`, the mean is at least `(1 − δ)^k (m + e) − e`
+  (`Follows.own_margin`). If moreover no margin is above `M`, the probability that the long-term
+  power is above `L_crit` after `k` choices is at least `((1 − δ)^k (m + e) − e)/M`
+  (`Follows.own_prob`).
+
+These are bounds of means. They do not exclude that some plays end far below, and the forced loss
+has no bound: it is what the model makes unavoidable.
+
+## Not done yet
 
 * The axioms that `stateLevel` meets do not force the form: the rule with `d + d²` in the place of
   the shortfall `d` meets them and has the form at no reference (`bentRule_levelAxioms`,
   `not_axiomsForceForm` **[Lean]**). It breaks (K16) **[by hand]**.
 * **[open]** Which axioms on the numbers `α`, `b`, `c` as functions of the margin `r − L_crit` give
   the family, and which axioms on a reference force each version.
-* **[open]** The remaining parts of ruling 90 (c): that the trade does not bring long-term power
-  down to `L_crit`, and the bound of the total decline.
+* **[open]** Whether power only, the soft mean and the level have a bound of the total decline in
+  whole models. At a single choice point they have none that vanishes with a strong penalty ((K19)
+  for the actual level).
 * **[open]** `startScale`: whether it can have several solutions; existence for `V` one of `own`
   **[by hand]** (Brouwer's theorem, for finitely many states), `ownGreatest` and `ownLeast` (there
   `F` can jump). (K6) and (K11) to (K14) for the start versions.

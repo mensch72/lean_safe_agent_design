@@ -4706,7 +4706,7 @@ long-term power under the rule itself by at least one, and in an example by at l
 `startRef` and `startScale`; both have solutions, `startRef` several in the example. At a given
 reference six axioms hold exactly for `π(a) ∝ exp(α q − b · shortfall + c · surplus)`, `α, b, c ≥
 0`, and none of the six can be left out (`shortfallForm_of_six`, `form_independent`). No version is
-singled out. Open: `notes/constrained-rules.md`, Section 10.
+singled out. Open: `notes/constrained-rules.md`, last section.
 
 **Wave 12, S10B round 2 (25 December 2026): the claim of ruling 90 (c) on strict priority and
 continuity.** Read literally it is false: a continuous rule can give strict priority to long-term
@@ -4763,6 +4763,19 @@ for a change. Settled with defaults, for objection (ruling 117; `notes/definitio
 Section 18): references between models are well nested, counted after at least one move (register
 HX-4); a held model is read from its own start state; beliefs after readings of probability zero
 keep the product form (L9), so that the theorems hold for every convention.
+
+**Errors of discretised and truncated models (wave 12, S6C, 25 December 2026; plan tasks 6.3 and
+7.4).** The bounds hold for a fixed policy (`notes/error-bounds.md`). The constant 1/2 for
+coinciding events holds if each part changes with its exact probability `1 − e^(−λδ)`, and is
+refuted for the Euler step with `λδ`. Whether a step in which nothing happens is a waypoint is a
+choice of the model; if it is, a power count has no error bound of order `δ`.
+
+**The decline of long-term power under the constrained rule (wave 12, 25 December 2026; the rest of
+ruling 90 (c)).** Per choice the expected decline is at most the fixed share
+`δ = (β_A U + log N)/(β_L m₀)` of the margin above `L_crit`, if some action keeps the reference; a
+trade for less than `1/κ` units of assistance does not reach `L_crit`. Over a play the losses add
+up; if some action always keeps the level, the mean margin falls at most geometrically. Two axioms
+more, (K18) and (K19), with a verdict for every version (`notes/constrained-rules.md`).
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
