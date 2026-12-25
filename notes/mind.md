@@ -364,6 +364,13 @@ of a count and the posterior of ϑ are to be evaluated by `fwdNormal` and by the
     (`refers_irrefl_of_wf`); it is the separate fixed-point construction of plan Section 5.11
     and is not built here.
 
+*Status (25 December 2026, task 5.4).* `RefersBelow lt` with `lt` well-founded holds only if there
+is no code (`isEmpty_of_refersBelow`, `Trial/Mind/CodeOrder.lean`), so it cannot serve as the
+standing hypothesis. The proposed repair counts references after at least one move and lets a state
+hold no code (`RefersAfter`, `WellNested`, `wellNested_iff_existsUnique`); for the user's decision.
+The fixed-point construction for codes that contain themselves is built, kept apart
+(`CodeFixedPoint.lean`).
+
 ## 4. Task 2.10: an embedded AI player
 
 ### 4.1 The toy reality

@@ -557,6 +557,12 @@ is the robot's policy where it is computed by (5).
 
 ### 3.6 (I7-Z), (PE3) and (P8-Z) on the Tick domain (point 8)
 
+*Status (25 December 2026).* The axiom (I7-Z) as stated in Lean (`AxiomI7Z`) is also asked of
+products in which the second component stops inside its event, and there it contradicts (I5a). So
+the claims (Z2) and (P8-Z) hold only emptily (`Trial/Power/Z2Empty.lean`). With (I7-Z)
+asked only at products that meet the conditions of (PE2), and f ≥ 0 on [0, 1], formula (2) is
+proved (`Z2Gadget.logPowTick_of_addsAtPairs`). The repaired axioms are not yet stated.
+
 - **(M13)** [proved in Lean: `parA_decided_cap_of_carrier`]. *(PE2) holds on the Tick domain, if
   every play of both components ends with a waypoint move* (without this it fails,
   `not_parADecidedCap`): for Γ² decided at once at r² (one event of
@@ -936,5 +942,7 @@ which must be in the library with it.
 - *The claims.* `TickFirstTheoremGAC` holds emptily (`tickFirstTheoremGAC`), its reading at the
   state where the event ends is proved (`tickFirstTheoremGACEnd`); see (M4). `FindingI6aPowerWC` is
   false (`not_findingI6aPowerWC`), since its sum form does not ask `f` increasing, and proved for
-  `f` strictly increasing on `[0, 1]` (`findingI6aPowerWCMono`). `FindingP5aExpWC`, `TickZ2` and
-  `TickP8Z` are open in Lean; they assume the power form of the capability (`TickGACPowForm`).
+  `f` strictly increasing on `[0, 1]` (`findingI6aPowerWCMono`). `FindingP5aExpWC` is proved
+  (`findingP5aExpWC`, `Trial/Power/P5aExpClaims.lean`); `TickZ2` and `TickP8Z` are proved, but hold
+  only emptily (`tickZ2`, `tickP8Z`, `Trial/Power/Z2Empty.lean`); they assume the power form of
+  the capability (`TickGACPowForm`).

@@ -103,6 +103,9 @@ first theorem, is false, and their versions with (CD-tr) follow.
 `SafeAgents/Power/Axioms/I6VerdictsClaim.lean`): the sum form does not ask that `f` increases. With
 `f` strictly increasing on `[0, 1]` all nine are proved (`findingI6aPowerSMMono`, …,
 `findingI6aPowerWCCDtEndMono`). The claims on (I7-Z), (P5a) and (P8-Z) stay open.
+*Status (25 December 2026):* they are proved. The four on (P5a) at the end of the event are proved
+(`Trial/Power/P5aExpClaims.lean`); the eight on (Z2) and (P8-Z) hold only emptily
+(`Trial/Power/Z2EmptyEnd.lean`). So none of the claims of this paragraph is open.
 Wave 11 (18 December 2026, S3SF): of the ten statements on the operations,
 `TickModel.delay_sureWait` and `SemiMarkovModel.delay_sureWait` are proved as stated (the clock `hc`
 is not needed). On the old states a delay, a risk of failure and the two copies of `shiftCopy`

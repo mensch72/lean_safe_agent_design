@@ -193,8 +193,8 @@ does not help (§1, after (1)) is not stated in this step.
 ### 2.3 Statements of the narrow scope that belong to (A)
 
 Each statement is written at count level over K with natural parameters, and in logarithmic form
-over ℝ for real parameters (decision 15's pattern; plan Section 3.3). All of them are `sorry` in
-phase 2.
+over ℝ for real parameters (decision 15's pattern; plan Section 3.3). All of them were `sorry` in
+phase 2; for their status see Section 9.
 
 - **Proposition 2** (stated for any list of capabilities in (0, 1] and specialised to a robot's
   cells, with n ≥ 1 the length of the list).
@@ -614,6 +614,16 @@ capability under the hypotheses `SuccIndepRobot` or `RobotDeterministic`; open: 
 the image in the core and `prevCapOpt_attained` (`SequentialOpen.lean`). `freeRobot K k` never
 satisfies `StratSetting.WF`, so `prop7b_prod` and `prop8a_prod` do not apply to it [by hand: no cell
 holds at an outcome `ω ≥ k`].
+
+*Status (25 December 2026, later).* `prop8a_prod`, `prop7b_transfer` and `prop7b_two` are proved
+as stated, so no statement of part (A) above is open and `Strategic.lean` has no `sorry`. The
+logarithmic form of Proposition 8(a) on product fleets needs a positive attainment sum
+(`prop8a_prod_of_pos`). The fleet aggregate F = −(1/ξ) log₂ Σ 2^(−ξ S_r), up to a positive
+factor, is characterised by six axioms over all reals (`fleetSumForm_iff`, `fleet_iff`,
+`Trial/Steer/StrategicFleet*.lean`), and so is the mean form (`fleetMeanForm_iff`). Not in Lean:
+that the six axioms are independent [by hand]; the case of values at most 0, which is that of the
+standard S_r, where the same axioms do not fix F [by hand]. Not yet stated: Propositions 8(b),
+8(c) and the prevention counterparts.
 
 Findings for the note of Checkpoint 2, beyond Section 8:
 

@@ -4358,6 +4358,131 @@ of a Round model itself, which need goals of the form "action, then state" that 
 the user: which reading of the split is meant, and whether G6 should add such goals to the model
 type.
 
+**Wave 12, S3BH round 2 (25 December 2026): the candidate metric in bits, and verdicts on its
+axioms (`Trial/Power/Compound*.lean`, note `notes/hierarchy-metric.md`; nothing adopted).** All
+levels of the metric are defined on the compound model of a hierarchy. On the count, (H1) as first
+worded is false (`not_axiomH1`: 2 before, 3 after), because goals that end between coarse events are
+new; with every fine move ending at an exit it holds (`axiomH1Step_compoundCount`). Locality holds
+(`axiomH2In_compoundCount`, `axiomH2Out_compoundCount`), and monotone refinement for `ζ ≥ 1`
+(`axiomH3_compoundCount`). Generic refinement, for `ζ ≠ 1`, holds exactly for one yardstick of the
+finer model, `p₁ = p₀ grFactor^(1/(ζ − 1))` (`axiomGR_iff`). Without recurrence the count of one
+model is the sum over all goals (`count_eq_sum_goals`). The public note on this metric was
+corrected in nine places the same day. For the user: whether a waypoint records the landing in the finest
+model, whether `Q_r` counts the duration of the move, how (H1) is restricted, and whether (GR) is an
+axiom or a rule for the yardstick.
+
+**Wave 12, S3TG round 3 (25 December 2026): step (g), G4, events that a human does not observe, and
+question B4 for any goals (`Trial/Power/CountInfo*.lean`).** If the recursion (REC) is asked of the
+world states, the count is that of the same model with full information, the policy still reading
+the information states (`infoCount_eq_of_rec`, `firstTheoremCountInfo`): the form of decision 1
+carries over. With the observed states as goals, at unit waits, (C1) on the observed sequences
+selects the observed states as waypoints (`obsReadingC1`) and (REC) on the world successors the
+paths of world states (`obsReadingRec`); both hold only for `ζ = 1` (`obsReadingExponentOne`,
+`seqCount_rec_iff`, `cellCount_c1_iff`), and the first meets the recursion on beliefs
+(`RoundModel.beliefCount_rec`). A count that is N2 on trees and meets (REC) is N2 on acyclic graphs,
+whatever its goals mean (`countGraphOfTree`), and a choice of events has no effect under one rule
+for all choices (`eventCount_eq_of_rec`). Open: observed states with durations. For the user: is
+(REC) asked of world states or of beliefs.
+
+**Wave 12, S3TD round 2, second part (25 December 2026): `FindingP5aExpSM` and `FindingP5aExpWC` are
+proved.** Both claims and their four restatements at the end of the event are proved
+(`Trial/Power/P5aExpClaims.lean`), not emptily. They are not sharp: (P5a) as stated compares
+situations with different numbers of counted humans, so only `f x = a e^(r x)` is left
+(`findingP5aExpSM_iff`, `findingP5aExpWC_iff`). With (P5a) asked between equally many counted
+humans (`AxiomP5aSMEq`, `AxiomP5aTickEq`, for review) the class of the claims is exact
+(`findingP5aExpSMEq_iff`, `findingP5aExpWCEq_iff`). For the user: may the second situation of (P5a)
+count another number of humans than the first? As stated it may, and this excludes
+`P = F(∑_h I_h)`.
+
+**Wave 12, S4A round 3 (25 December 2026): task 4.2, the variants 0 to 4 of the responsibility
+library on unfolded models (`Trial/Resp/Apply*.lean`).** The variants inherit ranges, monotonicity
+and luck statements, and no backward responsibility without an own decision move
+(`viewRb_eq_zero_of_no_decision`); without uncertainty there are no voids for the variants 0 and 3
+(`noVoid_clbodm`, `noVoid_odquws`); the forward responsibility of variant 3 is read in the closed
+model (`viewRf_odquws_isGreatest_closed`); there is no responsibility along a dominant plan for the
+variants 3 and 4 (`noBlame_of_dominant_odquws`, `noBlame_of_dominant_odquwns`).
+`CompleteInformationCounts` is false (`not_CompleteInformationCounts`): that the label determines
+the history does not give the library's complete information; the stronger
+`CompleteInformationAtDraws` does (`label_unique_of_completeInformation`). Every theorem names its
+measure; question C4 stays open. Not proved: perfect group recall in the library's sense from
+`PerfectGroupRecall`, the reading in the model for the other variants.
+
+**Wave 12, S5D round 1 (25 December 2026): task 5.4, model codes (`Trial/Mind/Code*.lean`).** The
+standing hypothesis on codes, as formalised (`RefersBelow` with a well-founded order), holds only if
+there is no code (`isEmpty_of_refersBelow`), so a theorem with it would hold emptily. The repair
+counts references after at least one move and lets a state hold no code (`RefersAfter`); every step
+that reads along a relation has exactly one solution exactly if it is well nested
+(`wellNested_iff_existsUnique`). Finitely many beliefs and codes are reachable
+(`reachable_beliefs`, `reachable_codes`), and evaluation cut off at depth `n` is exact for codes of
+nesting depth at most `n` (`rankRec_eq_of_nestLE`). Kept apart and marked: a fixed-point
+construction for codes that contain themselves, unique if the weight on inner values is at most
+`q < 1` (`fixedPoint_existsUnique`); without the bound there are self-references with no solution
+and with every value a solution (`self_noSolution`, `self_everySolution`). For the user: is
+`WellNested (RefersAfter …)` the standing hypothesis (HX-4), and which reading of a self-model is
+meant (`self_readings_differ`).
+
+**Wave 12, S3BB round 4 (25 December 2026): task 3.2 (b), the weighted trajectory count on the Round
+domain (`Trial/Power/TrajCount*.lean`).** On the Round domain the count is `n2WeightCount`, on any
+acyclic graph (`HumanModel.ReadsRound.trajCount_eq_n2WeightCount`). Its power `λ ld V` satisfies
+(I2), (I3) and (I4). (I1), (I5a), (I6n) and additivity over products fail, each by a small example
+(`not_TrajPowerNeutral`, `not_TrajPowerTransfer`, `not_TrajPowerScale`, `not_TrajPowerProduct`).
+Weaker forms hold in their place: only the pairs (volume, capability) matter
+(`TrajPowerAt.eq_of_volume`); for `ζ > 1` a transfer to a goal of at least the same density raises
+the power (`TrajPowerAt.lt_of_transfer`); (I6) holds where the same attained goals are left out in
+both profiles (`TrajPowerAt.lt_of_scale`). For review: `HumanModel.ReadsRound`, `TrajPowerAt`.
+
+**Wave 12, S3BI round 2 (25 December 2026): how a robot that randomises softly weighs an uncertain
+loss (note `notes/phase-b-certainty-equivalents.md`; a finding, not a ruling).** Four axioms on
+certainty equivalents of laws of `L` hold exactly for `−(1/λ) ld E 2^(−λ L)`, with the mean at
+`λ = 0` (`certEquiv_iff`), and a rule that reads laws through one of them is exactly
+`π ∝ 2^(β m_λ)` (`certRule_iff`, three actions). The form (a) of the decision rule is `λ = 1`, (b)
+and (c) are `λ = ηρ`. Consistency with the metric's recursion, a separate candidate axiom in three
+readings, forces `λ = ηρ` (`axiomM5_iff`, `axiomM6_iff`, `certRule_axiomD8_iff`; at `ρ = 1`), and
+with (D8) exactly form (b) is left (`policyFormB_iff`). Without (D3) only "least cost, ties
+uniform" is added (`powerForm_closed_iff`), the limit `β → ∞` (`tendsto_powerLaw_leastRule`). For
+the user: is consistency wanted as an axiom, and in which reading.
+
+**Wave 12, S4B round 2 (25 December 2026): task 4.5 (A), Propositions 8(a) and 7(b).** The last
+three open statements of this setting are proved as stated (`prop8a_prod`, `prop7b_transfer`,
+`prop7b_two`), and `Trial/Steer/Strategic.lean` has no `sorry` left. Of a product fleet the joint
+attainment steerability is the sum of the robots' also under weaker hypotheses
+(`prop8a_prod_of_pos`), and there is exactly one extension from one robot to fleets that ignores how
+robots are grouped (`prop7b_existsUnique`). The logarithmic form needs a positive attainment sum,
+since `log₂ 0 = 0` in Lean. Props. 8(b), 8(c) and the prevention counterparts are not yet stated.
+
+**Wave 12, S4B round 3 (25 December 2026): the fleet aggregate F is characterised
+(`Trial/Steer/StrategicFleet*.lean`).** Over all reals, `F = −(1/ξ) log₂ ∑ 2^(−ξ S_r)` up to a
+positive factor is characterised by six axioms (`fleetSumForm_iff`, `fleet_iff`), and so is the
+mean form (`fleetMeanForm_iff`). Not in Lean: that the six axioms are independent [by hand]; the
+case of values at most 0, which is that of the standard `S_r`, where the same axioms do not fix F
+[by hand]. For review: the axioms `AxiomSP1a` to `AxiomSP8`, `FleetSumForm`, `FleetMeanForm`.
+
+**Wave 12, S3TC round 1 (25 December 2026): (Z2) and (P8-Z) on the Tick and the SemiMarkov domain
+hold only emptily.** (I7-Z) is asked also at products whose second component stops inside its
+event; there the capabilities do not multiply, and no individual power meets (I7-Z) with (I5a) or
+with formula (2). So `SMZ2`, `SMP8Z`, `TickZ2`, `TickP8Z` (`Trial/Power/Z2Empty.lean`) and their
+eight restatements at the end of the event (`Z2EmptyEnd.lean`) are theorems without content. On the
+Tick domain the core of the repair is proved: with (I7-Z) only at products that meet the conditions
+of (PE2), and `f ≥ 0` on `[0, 1]`, formula (2) follows (`Z2Gadget.logPowTick_of_addsAtPairs`);
+additivity of P at such products makes `P = μ I` (`Z2Gadget.linear_of_pAddsAtPairs`). Open: the
+repaired axioms and claims as definitions, the disproof without the sign condition, a model of the
+repaired hypotheses on the Tick domain, the SemiMarkov versions. For the user: should (I7-Z) and
+(P8-Z) be asked only of products along a matching in which both components reach a waypoint before
+they end.
+
+**Wave 12, S3BK round 1 (25 December 2026): step (g), events of different kinds within one model
+(`Trial/Power/CountKind*.lean`, `notes/phase-a-g-semimarkov.md`, Section 5.4a).** If each kind alone
+is counted as in the first characterisation and (REC) holds with one rule per kind, every event of
+every kind counts, whoever decides it (`firstTheoremCountKindRule`, `firstTheoremCountKinds`,
+converse `kindCount_axioms`). The discounts of the kinds stay free (`kindDiscounts_free`): a
+discount per kind is a duration per kind (`kindCount_eq_perStateCount`). A round played in two
+sub-rounds keeps its D-t count exactly if no time passes after the first (or `Σ q^ζ = 1` in the
+first), given that the aims agree and later states record its outcome (`dtCount_subRounds`,
+`dtCount_subRound_iff`). Robots that act
+at once are one robot with joint actions (`robotsCount_eq_n2`). Open: a model of robots that act one
+after the other; kinds with weights, random waits or partial observation. For review:
+`RoundModel.SubRounds`, `AxiomKindPure`, `AxiomRecKind`, `AxiomC1Kind`, `kindCount`.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

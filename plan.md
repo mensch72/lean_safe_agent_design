@@ -5180,11 +5180,12 @@ stage's documents with the Lean statement cited for it; a checkpoint note. Tasks
 and 3.11 are not criteria (for task 3.9: question A2, answered).
 State of Phase B (25 December 2026): tasks 3.1 and 3.3 are proved. Task 3.6 is proved for ρ = 1,
 with the harmful policy model as the switching basis, which agrees with that of the Round domain in
-its form and in the law of a round; the corollary for the values is open. Of task 3.2 (b) only the
-last sentence is missing, which of the paper's axioms the count satisfies (in work); LP on the
-general layer is open as well. No file of `SafeAgents/Core` has changed since 15 December 2026. The
-definitions that stand in the trial wait for the user's review. The claims audit is done in its
-three parts and the corrections are made; the checkpoint note is not written.
+its form and in the law of a round; the corollary for the values is open. Task 3.2 (b) is proved,
+with the verdicts on (I1) to (I7) for the power of the trajectory count (definitions for review);
+LP on the general layer is open. No file of `SafeAgents/Core` has changed since 15 December 2026.
+The definitions that stand in the trial wait for the user's review. The claims audit is done in its
+three parts and the corrections are made; the note of Checkpoint 3 is written
+(`checkpoints/CHECKPOINT-3.md`), with the freeze of decision 1 left to the user.
 State of the worked example (25 December 2026): `Trial/Examples/PowerRound.lean` and
 `PowerPolicyModel.lean` have two models of the Round domain over ℚ with two humans, one robot and
 three rounds; that they lie in the domain is proved (`model_wf`, `model_inRoundDomain`). On the
@@ -5197,9 +5198,12 @@ count level suffices is for the user.
 State of step (g) (25 December 2026): the count is characterised on trees and on acyclic graphs,
 and, with the shape as a premise, with weights and with durations (task 3.8 (g); the definitions
 with durations await review). On B4 the count of goals as states is excluded on acyclic graphs
-unless `ζ = 1` (`stateGoalCountFailsREC`). Not covered: events that a human does not observe (G4),
-and events of different kinds within one model. Whether this suffices to freeze decision 1 is for
-the user.
+unless `ζ = 1` (`stateGoalCountFailsREC`). Events that a human does not observe (G4) and events of
+different kinds within one model are now covered in the trial (`firstTheoremCountInfo`,
+`firstTheoremCountKinds`; definitions for review). Not covered: robots that act one after the
+other; kinds together with weights, random waits or partial observation; observed states with
+durations. B4 is answered by theorems on the covered domains (`checkpoints/CHECKPOINT-3.md`,
+Section 4); whether this suffices to freeze decision 1 is for the user.
 
 #### Stage 4: responsibility, steerability, ambiguity and groups
 

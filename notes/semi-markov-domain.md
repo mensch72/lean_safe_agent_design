@@ -1006,8 +1006,10 @@ record, the finite family for the objects). This section says what changes in Se
   an inner function strictly increasing on `[0, 1]` (`findingI6aPowerSMMono`,
   `findingI6dPowerSMMono`); see (S5). `FindingI6nI2aSM` is false (`not_FindingI6nI2aSM`), and proved
   with realised profiles that contain a capability 0 or with the power form of the capability
-  (`findingI6nI2aSMZero`, `findingI6nI2aSMPow`). At commit f862878 `FindingP5aExpSM`, `SMZ2` and
-  `SMP8Z` had no proof or disproof in Lean.
+  (`findingI6nI2aSMZero`, `findingI6nI2aSMPow`). *Status (25 December 2026):* `FindingP5aExpSM`
+  is proved (`findingP5aExpSM`, `Trial/Power/P5aExpClaims.lean`); `SMZ2` and `SMP8Z` are proved, but
+  hold only emptily (`smZ2`, `smP8Z`, `Trial/Power/Z2Empty.lean`): no individual power meets their
+  hypotheses.
 - *The examples.* (S1) (`SemiMarkovExample.Ungraded`), the member with a clock and the four sums of
   (S7), with the inequality of their ratios, are checked in Lean; the instant column of (S7) is not.
 - *The axioms of the levels T and L*: (T2) to (T7) are stated per event (`AxiomT2wEv` to

@@ -386,8 +386,8 @@ Keep this file current: update it whenever the state changes, and push.
     (`axiomH1Step_compoundCount`), generic refinement exactly for the yardstick
     p₁ = p₀ C^(1/(ζ − 1)) (`axiomGR_iff`). Disproved: (H1) as first worded (`not_axiomH1`: 2 before,
     3 after). For one model without recurrence the count is the sum over all goals
-    (`count_eq_sum_goals`). The public note on this metric has errors in nine places; the
-    corrections follow.
+    (`count_eq_sum_goals`). The public note on this metric had errors in nine places; it is
+    corrected (25 December, 06:32 UTC).
   - S3TG (step (g), G4; `Trial/Power/CountInfo*.lean`): events that a human does not observe. If the
     recursion is asked of the world states, the count is that of the same model with full
     information (`infoCount_eq_of_rec`, `firstTheoremCountInfo`): decision 1 carries over. If

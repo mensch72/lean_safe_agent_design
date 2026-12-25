@@ -318,6 +318,10 @@ specification that follows from the answers is `model-design.md`.
   stay open until then. The freeze of decision 1 is postponed to Stage 3.
 - **Also open.** On which state components Ψ and p₀ (in finite models: w) are defined.
 - **Sources.** lit-traj-Q3, -D8, -D9. See also E12.
+- *Status (25 December 2026; step (g) of task 3.8).* Answered by theorems on the covered domains:
+  every event enters, and under partial observability the world states are the waypoints if the
+  recursion is asked of them (`checkpoints/CHECKPOINT-3.md`, Section 4, which lists what is not
+  covered). The freeze of decision 1 waits for the user.
 
 ### B5. The human model for trajectory goals: an aiming map, or a policy for whole goals?
 
@@ -1871,6 +1875,10 @@ note.
 - *Default.* The axiomatic characterisation of F is treated as unproved; no Lean theorem on it
   is planned.
 - *Matters for.* Stage 4. *Sources.* lit-steer-D14; lit-steer Findings, Section 1.6.
+- *Status (25 December 2026, task 4.5).* The default is overtaken: for S_r⁺ the fleet aggregate is
+  characterised by six axioms over all reals (`fleetSumForm_iff`, `fleet_iff`,
+  `Trial/Steer/StrategicFleet*.lean`; definitions for review). For the standard S_r, whose values
+  are at most 0, it stays unproved, and the same axioms do not fix F [by hand].
 
 **E15. Wording of the short paper against the note.** SP:97–101, 125, 129, 134, 145, 150, 160.
 - *Found.* The short paper drops "layered" (SP:145, 150), although the goal set needs it;
