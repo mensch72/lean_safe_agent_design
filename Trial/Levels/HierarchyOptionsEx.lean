@@ -7,7 +7,7 @@ The hypotheses of the exactness theorem `linValueRepl_macro_options` hold on `Bl
 (`Trial/Levels/Hierarchy.lean`; three rooms, two positions in each, two rounds), for a policy that
 changes its option and draws one, for uniform cell weights, and for a metric that collects inside
 the stretches: a reward 1 for room 2 at the end, minus an effort of 1/8 for each attempt to change
-the room.  How often an option attempts is not determined by the coarse dynamics.
+the room (the option `right` can attempt twice before it ends).
 
 * `effort_inputsAgree`: the inputs are the fine data (by exact lumping).
 * `mixed_exact`: the coarse value at `(2, 0)` is the value of the induced behaviour, from both

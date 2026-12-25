@@ -429,25 +429,59 @@ The result is a proposition, the conjunction of the five fields. -/
 structure InputsAgree (G : EventGameForm S X K) (M : MacroSpec S X K Xc C Bc O)
     (w : Move S X → K) (cm : Move S X → V) (κ : Move S X → K) (cont : X → V) (ret : X → Prop) :
     Prop where
-  /-- the exits of every option from a retained state are retained -/
+  /-- the exits of every option from a retained state are retained
+
+  * `S`, `X`, `K`, `V`, `Xc`, `C`, `Bc`, `O`, `[Semiring K]`, `[DecidableEq C]`,
+    `[AddCommMonoid V]`, `[Module K V]`, `G`, `M`, `w`, `cm`, `κ`, `cont`, `ret`: as in
+    `InputsAgree`
+  * `self`: the proof that the inputs agree
+  * `y`: the retained state
+  * `o`: the option
+  * `y'`: the exit -/
   exits : ∀ y, ret y → ∀ o ∈ M.opts, ∀ y' ∈ (exitKernel G.rank
     (G.linKernel (M.refine o) fun m => w m * κ m).toKern M.cellOf M.term y).support, ret y'
-  /-- what the metric collects along the stretch of an option has at `y` the mean of the cell -/
+  /-- what the metric collects along the stretch of an option has at `y` the mean of the cell
+
+  * `S`, `X`, `K`, `V`, `Xc`, `C`, `Bc`, `O`, `[Semiring K]`, `[DecidableEq C]`,
+    `[AddCommMonoid V]`, `[Module K V]`, `G`, `M`, `w`, `cm`, `κ`, `cont`, `ret`: as in
+    `InputsAgree`
+  * `self`: the proof that the inputs agree
+  * `y`: the retained state
+  * `o`: the option -/
   const : ∀ y, ret y → G.isTerminal y = false → ∀ o ∈ M.opts,
     (M.μ (M.p y)).expect (fun y' => elimConst G.rank
       (G.linConst (M.refine o) (fun m => w m • cm m) cont)
       (G.linKernel (M.refine o) fun m => w m * κ m).toKern (exitSet M.cellOf M.term y') y')
     = elimConst G.rank (G.linConst (M.refine o) (fun m => w m • cm m) cont)
       (G.linKernel (M.refine o) fun m => w m * κ m).toKern (exitSet M.cellOf M.term y) y
-  /-- the coarse image of the weighted exit law of an option has at `y` the mean of the cell -/
+  /-- the coarse image of the weighted exit law of an option has at `y` the mean of the cell
+
+  * `S`, `X`, `K`, `V`, `Xc`, `C`, `Bc`, `O`, `[Semiring K]`, `[DecidableEq C]`,
+    `[AddCommMonoid V]`, `[Module K V]`, `G`, `M`, `w`, `cm`, `κ`, `cont`, `ret`: as in
+    `InputsAgree`
+  * `self`: the proof that the inputs agree
+  * `y`: the retained state
+  * `o`: the option -/
   kern : ∀ y, ret y → G.isTerminal y = false → ∀ o ∈ M.opts,
     Meas.bind (M.μ (M.p y)).toFinsupp (fun y' => Meas.map M.p (exitKernel G.rank
       (G.linKernel (M.refine o) fun m => w m * κ m).toKern M.cellOf M.term y'))
     = Meas.map M.p (exitKernel G.rank (G.linKernel (M.refine o) fun m => w m * κ m).toKern
       M.cellOf M.term y)
-  /-- the coarse model ends at the image of a retained state exactly if the fine one ends there -/
+  /-- the coarse model ends at the image of a retained state exactly if the fine one ends there
+
+  * `S`, `X`, `K`, `V`, `Xc`, `C`, `Bc`, `O`, `[Semiring K]`, `[DecidableEq C]`,
+    `[AddCommMonoid V]`, `[Module K V]`, `G`, `M`, `w`, `cm`, `κ`, `cont`, `ret`: as in
+    `InputsAgree`
+  * `self`: the proof that the inputs agree
+  * `y`: the retained state -/
   term : ∀ y, ret y → M.termC (M.p y) = G.isTerminal y
-  /-- at a terminal retained state the continuation has the mean of the cell -/
+  /-- at a terminal retained state the continuation has the mean of the cell
+
+  * `S`, `X`, `K`, `V`, `Xc`, `C`, `Bc`, `O`, `[Semiring K]`, `[DecidableEq C]`,
+    `[AddCommMonoid V]`, `[Module K V]`, `G`, `M`, `w`, `cm`, `κ`, `cont`, `ret`: as in
+    `InputsAgree`
+  * `self`: the proof that the inputs agree
+  * `y`: the retained state -/
   bound : ∀ y, ret y → G.isTerminal y = true → (M.μ (M.p y)).expect cont = cont y
 
 end Exactness
