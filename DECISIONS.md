@@ -3389,6 +3389,22 @@ that is named where it is used: goals that are sets of states, robots that act o
 random waits, and what else `checkpoints/CHECKPOINT-3.md`, Section 4, lists as not covered. The
 count on observed states stays a candidate beside it. No Lean file changes.
 
+### Ruling 117. Questions one by one, only on what the main session cannot decide; a paper draft after steerability
+
+Ruled on 25 December 2026. The user's words: "and ask me one by one about things you can't
+decide on your own". The main session reads this as follows, and has told the user so: it
+settles the meaning of the remaining trial definitions itself where one reading is clearly
+meant, lists them with the choice made, and the user can object; it asks, one question at a time
+and in the form of ruling 115, only where it cannot decide. For the definitions that wait for
+the user's review (plan rule 37), this replaces the review of each single one before it moves to
+the library.
+
+The first question was whether one agent should now turn the results on people's power into a
+readable paper draft (axioms, verdict table, which axioms force which formula, what the EMPO
+paper's statements need), kept private. The user chose "Yes, but after steerability". So the
+draft starts when the steerability part of Stage 4 (task 4.5 in the scope of rulings 51 and 52)
+is finished.
+
 **Wave 11, S3SE round 9 (22 December 2026): split exposure and the end-state instant-path claim
 proved.** `SafeAgents/Power/Axioms/SMSplitExposure.lean` constructs an admissible unit-weight
 split at any absolute time `T`. It doubles old ranks, gives midpoint states odd intermediate

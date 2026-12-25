@@ -5,11 +5,11 @@ Keep this file current: update it whenever the state changes, and push.
 
 ## Resume here (25 December 2026, 08:15 UTC)
 
-- **State.** `main` is at merge batch 15 of wave 12 (GATE-OK, standard axioms only). Stage 3
-  stands at Checkpoint 3: the note is `checkpoints/CHECKPOINT-3.md`, audited and corrected. The
-  user has decided on decision 1 (ruling 116): frozen on the domains on which axioms force it, a
-  hypothesis elsewhere. What Checkpoint 3 still needs is the claims audit of `notes/goals.md`
-  (in work). No question to the user is open that holds work up.
+- **State.** `main` is at merge batch 15 of wave 12 (GATE-OK, standard axioms only). Stage 3 is
+  complete: Checkpoint 3, note `checkpoints/CHECKPOINT-3.md`, audited in five passes. The user
+  has decided on decision 1 (ruling 116) and on how questions are asked (ruling 117: one at a
+  time, only what the main session cannot decide). No question to the user is open that holds
+  work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a
   blocker"): S4D (Propositions 4, 5, 6, 8(b), 8(c), 9(b), 9(c), Observation 1 and Remark 1 of
@@ -18,9 +18,11 @@ Keep this file current: update it whenever the state changes, and push.
   sessions A and B have finished their lists and are idle.
 - **Next, in this order.** S4G and S4H (tasks 4.6 and 4.7, ambiguity and groups; brief in the
   private file `drafts/briefs-2026-12-24/stage4-ambiguity.md`), the repaired claims with (I7-Z)
-  and (P8-Z), then the audit and the note of Checkpoint 4. Without an owner: tasks 3.9, 5.5,
-  5.6, Stage 8. For the next Lean batch: seven docstrings that say more than their statements
-  (audit passes 4 and 5).
+  and (P8-Z) (brief `repair-z.md` there), then the audit and the note of Checkpoint 4. Once
+  steerability is finished, a private paper draft on the power metrics (ruling 117). Then tasks
+  5.5, 5.6, 8.2 to 8.4 (brief `stage5-8-left.md`). Without an owner: task 3.9. For the next Lean
+  batch: the docstrings of eight files that said more than their statements (corrected, in the
+  main checkout).
 - **How the work is organised.** All work goes to `main` (ruling 114); the public branch
   `ccr-bf0cd22b-nf1891` is kept at the same commit. Agents work with uncommitted files in the main
   checkout and never commit; the main session collects their files in a second worktree, runs the

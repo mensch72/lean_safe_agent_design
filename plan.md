@@ -5978,7 +5978,9 @@ committed before they had compiled. They bind every session and every agent.
     a reviewed statement. A statement that turns out to be wrong or unprovable goes back to review,
     with the reason.
     Claims are proved or disproved, not put to the user for approval (ruling 108); the user
-    reviews meanings: definitions, readings of axioms, modelling choices.
+    reviews meanings: definitions, readings of axioms, modelling choices. *Amended by ruling 117:*
+    where one reading is clearly meant, the main session settles it and lists it, and the user can
+    object; the user is asked, one question at a time, only where the main session cannot decide.
 38. **Nothing that does not compile enters the repository.** A Lean file is added to a folder that a
     Lake target compiles (the libraries and `Trial/`) only after `scripts/check.sh` has passed on
     it, and a commit that changes Lean files is made through `scripts/gate.sh`. A draft that does
