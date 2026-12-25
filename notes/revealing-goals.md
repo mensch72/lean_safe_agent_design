@@ -88,8 +88,8 @@ all over ℝ.
   `Game` structure of the copy. For one human, a Markov robot policy and first-outcome reach goals,
   the project's GAC (in `Power/Metrics`) equals `Game.capability` and IP equals their `indPower`;
   their chain then applies to the project's IP. Their `empow` is referred to as `KlyubinEmpowerment`
-  there. The copy, this bridge and, since ruling 121, the trial folder `Trial/GoalFree/` are the only
-  places where a channel-capacity quantity is defined or used (plan Section 2.4).
+  there. The copy, this bridge and, since ruling 121, the trial folder `Trial/GoalFree/` are the
+  only places where a channel-capacity quantity is defined or used (plan Section 2.4).
 - **When.** The bridge theorems: after the IP form is selected (Phase B of the IP level) and task
   3.8 (h) has begun; their statements go to the user first. They are not a criterion of Checkpoint
   3.
