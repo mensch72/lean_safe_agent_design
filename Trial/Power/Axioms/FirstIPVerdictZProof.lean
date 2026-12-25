@@ -185,6 +185,232 @@ theorem mem_still (m : ℕ) (hm : 1 ≤ m) : coverageExactDomain still (stillRec
   mem still_wf (fun _ h => (still_not_charges h.1).elim) true _ _ _ (List.nodup_finRange m)
     (fun _ _ => ⟨le_rfl, zero_le_one⟩) fun _ => ⟨⟨0, hm⟩, List.mem_finRange _, fun _ => rfl⟩
 
+/-! ### The powers of the components and of the pairs under the sum form -/
+
+section Powers
+
+variable {dr : Discount ℝ} {ω : ℝ} {I : IPObject ℝ} {f F : ℝ → ℝ}
+
+/-- **The power of the human at `root` of the first family**: `F (f (e^(−ω d) q) + k f 1)`.
+
+* `dr`, `ω`: the discount of the robot and the rate of the humans (implicit)
+* `I`, `f`, `F`: the individual power, the inner and the outer function (implicit)
+* `hsum`: the sum form of `I` on `coverageExactDomain`
+* `k`: the number of goals `some i`
+* `hk`: `1 ≤ k`
+* `d`: the duration of the choice (implicit)
+* `hd`: `0 ≤ d`
+* `q`: the probability of `hit` (implicit)
+* `hq`: `q ∈ [0, 1]`
+
+The result is that value. -/
+theorem power_goals (hsum : IPSumFormGen (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))) I
+    coverageExactDomain f F) (k : ℕ) (hk : 1 ≤ k) {d : ℝ} (hd : 0 ≤ d) {q : ℝ}
+    (hq : q ∈ Icc (0 : ℝ) 1) :
+    I.val (world 0 d) (record true (goals k) target (probs q)) prof false .root
+      = F (f (expFactor ω d * q) + k * f 1) := by
+  rw [hsum (world 0 d) (record true (goals k) target (probs q)) prof false .root (goals k)
+    (mem_goals k hk hd hq) (goals_nodup k) fun _ => Iff.rfl]
+  congr 1
+  refine (goals_sum k _ (f 1) fun i => ?_).trans ?_
+  · exact congrArg f ((cap_goals hd dr ω q (some i)).trans (by simp))
+  · congr 1
+    exact congrArg f ((cap_goals hd dr ω q none).trans (by simp))
+
+/-- **The power of the human in the static component**: `F (m f 1)`.
+
+* `dr`, `ω`, `I`, `f`, `F`: as in `power_goals` (implicit)
+* `hsum`: the sum form of `I` on `coverageExactDomain`
+* `m`: the number of goals
+* `hm`: `1 ≤ m`
+
+The result is that value. -/
+theorem power_still (hsum : IPSumFormGen (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))) I
+    coverageExactDomain f F) (m : ℕ) (hm : 1 ≤ m) :
+    I.val still (stillRecord m) prof false () = F (m * f 1) := by
+  rw [hsum still (stillRecord m) prof false () (List.finRange m) (mem_still m hm)
+    (List.nodup_finRange m) fun _ => Iff.rfl]
+  congr 1
+  refine (congrArg List.sum (List.map_congr_left (g := fun _ => f 1) fun i _ =>
+    congrArg f (cap_one _ still true _ _ _ false i () rfl))).trans ?_
+  simp
+
+/-- The moves of the gadget and of the static model are represented faithfully, whatever the data
+of the records.
+
+* `W₁`, `W₂`: the two world models, whose moves are all waypoint moves
+* `h₁`, `h₂`: the hypotheses that every flag is `true`
+* `H₁`, `H₂`: the records (implicit), with `own` false everywhere (`ho₁`, `ho₂`)
+
+The result is `ParFaithful` for the matching `id`. -/
+theorem faithful {X₁ X₂ Γ₁ Γ₂ : Type} (W₁ : WorldModel sig X₁ ℝ) (W₂ : WorldModel sig X₂ ℝ)
+    (h₁ : ∀ e y, W₁.wp e y = true) (h₂ : ∀ e y, W₂.wp e y = true)
+    {H₁ : HumanModel sig (GoalSet Γ₁ Γ₁ X₁ ℝ) Γ₁ X₁ ℝ}
+    {H₂ : HumanModel sig (GoalSet Γ₂ Γ₂ X₂ ℝ) Γ₂ X₂ ℝ} (ho₁ : ∀ i, H₁.own i = false)
+    (ho₂ : ∀ i, H₂.own i = false) : ParFaithful W₁ H₁ W₂ H₂ id where
+  own := fun i => (ho₂ i).trans (ho₁ i).symm
+  sub₁ := fun m _ h => absurd ((h₁ _ _).symm.trans h) (by simp)
+  sub₂ := fun m _ h => absurd ((h₂ _ _).symm.trans h) (by simp)
+  ends₁ := fun _ _ _ => h₁ _ _
+  ends₂ := fun _ _ _ => h₂ _ _
+
+/-- **The equation of (I7-Zf) for the two families**: with `y = e^(−ω d) p` for a positive duration
+`d` and `q` in the component decided at once,
+`F ((f (y q) + m f y) + k (f q + m f 1)) = F (f y + k f 1) + F (f q + m f 1)`.
+
+* `dr`, `ω`, `I`, `f`, `F`: as in `power_goals` (implicit)
+* `hsum`: the sum form of `I` on `coverageExactDomain`
+* `hZ`: (I7-Zf) for `I` on `coverageExactDomain`
+* `k`, `m`: the numbers of goals `some i` of the two components
+* `hk`, `hm`: they are at least 1
+* `d`: the duration of the choice in the first component (implicit)
+* `hd`: `0 < d`
+* `p`, `q`: the probabilities of `hit` in the two components (implicit)
+* `hp`, `hq`: they lie in `[0, 1]`
+
+The result is that equation. -/
+theorem eq_decided (hsum : IPSumFormGen (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))) I
+    coverageExactDomain f F) (hZ : AxiomI7ZGenFaithful I coverageExactDomain) (k m : ℕ)
+    (hk : 1 ≤ k) (hm : 1 ≤ m) {d : ℝ} (hd : 0 < d) {p q : ℝ} (hp : p ∈ Icc (0 : ℝ) 1)
+    (hq : q ∈ Icc (0 : ℝ) 1) :
+    F ((f (expFactor ω d * p * q) + m * f (expFactor ω d * p)) + k * (f q + m * f 1))
+      = F (f (expFactor ω d * p) + k * f 1) + F (f q + m * f 1) := by
+  have h₁ := mem_goals k hk hd.le hp
+  have h₂ := mem_goals m hm le_rfl hq
+  have hμ : GameSig.IsMatching sig sig id id := GameSig.IsMatching.id _
+  have hP := coverageExactDomain_par hμ (fun _ => rfl) (by intro _; rfl) (eventTimes hd.le)
+    (eventTimes le_rfl) h₁ h₂
+  have hdec := decided true (goals m) target (probs q) false (by
+    intro g _ hg
+    cases g
+    · simp [target] at hg
+    · exact ⟨rfl, rfl⟩)
+  have hx₁ : ∀ r, ((world 0 d).pre St.root).Charges r → time d St.root < eventTime d r.2 := by
+    intro r hr
+    have h : r = (false, .root) := FinDist.Charges.of_pure hr
+    subst h
+    exact hd
+  have hfaith : ParFaithful (world 0 d) (record true (goals k) target (probs p)) (world 0 0)
+      (record true (goals m) target (probs q)) id :=
+    faithful _ _ (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl) fun _ => rfl
+  have key := hZ (world 0 d) (record true (goals k) target (probs p)) prof (world 0 0)
+    (record true (goals m) target (probs q)) prof id id (time d) (eventTime d) (time 0)
+    (eventTime 0) false .root .root h₁ h₂ hμ (fun _ _ _ => rfl) hfaith (timeInState d)
+    (timeInState 0) (eventTimes hd.le) (eventTimes le_rfl) hdec rfl hx₁
+    (List.mem_singleton.2 rfl) (List.mem_singleton.2 rfl) hP
+  have e₂ := power_goals hsum m hm le_rfl hq
+  rw [expFactor_zero, one_mul] at e₂
+  have key' := key.trans (congrArg₂ (· + ·) (power_goals hsum k hk hd.le hp) e₂)
+  have e₃ := hsum ((world 0 d).par (world 0 0) id id (time d) (eventTime d) (time 0) (eventTime 0))
+    (HumanModel.par id id (record true (goals k) target (probs p))
+      (record true (goals m) target (probs q))) (Profile.par sig sig id prof prof) false
+    (.root, .root, .fresh) ((goals k).product (goals m)) hP
+    ((goals_nodup k).product (goals_nodup m)) fun g => List.pair_mem_product.symm
+  have hC : ∀ a ∈ goals k, ∀ b ∈ goals m,
+      (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))).val
+        ((world 0 d).par (world 0 0) id id (time d) (eventTime d) (time 0) (eventTime 0))
+        (HumanModel.par id id (record true (goals k) target (probs p))
+          (record true (goals m) target (probs q))) (Profile.par sig sig id prof prof) false (a, b)
+        (.root, .root, .fresh)
+      = (if a = none then expFactor ω d * p else 1) * (if b = none then q else 1) := by
+    intro a ha b hb
+    refine (paperGAC_par_decided dr ω hμ (fun _ _ _ => rfl) hfaith.own hfaith.sub₁
+      hfaith.ends₂ (timeInState d) (timeInState 0) (eventTimes hd.le) (eventTimes le_rfl) h₁.1.1
+      h₁.1.2 h₂.1.1 h₂.1.2 hdec rfl hx₁ (List.mem_singleton.2 rfl) (List.mem_singleton.2 rfl) ha
+      hb).trans ?_
+    refine congrArg₂ (· * ·) (cap_goals hd.le dr ω p a) ((cap_goals le_rfl dr ω q b).trans ?_)
+    rw [expFactor_zero, one_mul]
+  refine Eq.trans ?_ (e₃.symm.trans key')
+  refine congrArg F (Eq.trans ?_ (sum_map_product _ _ _).symm)
+  have inner : ∀ a ∈ goals k, ((goals m).map fun b =>
+      f ((paperGAC (RuleFamily.paper dr (Discount.ofRate ω))).val
+        ((world 0 d).par (world 0 0) id id (time d) (eventTime d) (time 0) (eventTime 0))
+        (HumanModel.par id id (record true (goals k) target (probs p))
+          (record true (goals m) target (probs q))) (Profile.par sig sig id prof prof) false (a, b)
+        (.root, .root, .fresh))).sum
+      = f ((if a = none then expFactor ω d * p else 1) * q)
+        + m * f (if a = none then expFactor ω d * p else 1) := by
+    intro a ha
+    refine (congrArg List.sum (List.map_congr_left fun b hb => congrArg f (hC a ha b hb))).trans ?_
+    refine (goals_sum m _ (f (if a = none then expFactor ω d * p else 1)) fun i => ?_).trans ?_
+    · simp
+    · simp
+  refine Eq.trans ?_ (congrArg List.sum (List.map_congr_left inner)).symm
+  refine Eq.trans ?_ (goals_sum k _ (f q + m * f 1) fun i => ?_).symm
+  · simp
+  · simp
+
+/-- **The equation of (I7-Sf) for the first family and the static component**: with
+`y = e^(−ω d) p`, `F (m (f y + k f 1)) = F (f y + k f 1) + F (m f 1)`.
+
+* `dr`, `ω`, `I`, `f`, `F`: as in `power_goals` (implicit)
+* `hsum`: the sum form of `I` on `coverageExactDomain`
+* `hS`: (I7-Sf) for `I` on `coverageExactDomain`
+* `k`, `m`: the numbers of goals `some i` and of goals of the static component
+* `hk`, `hm`: they are at least 1
+* `d`: the duration of the choice in the first component (implicit)
+* `hd`: `0 ≤ d`
+* `p`: the probability of `hit` (implicit)
+* `hp`: it lies in `[0, 1]`
+
+The result is that equation. -/
+theorem eq_static (hsum : IPSumFormGen (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))) I
+    coverageExactDomain f F) (hS : AxiomI7SGenFaithful I coverageExactDomain) (k m : ℕ)
+    (hk : 1 ≤ k) (hm : 1 ≤ m) {d : ℝ} (hd : 0 ≤ d) {p : ℝ} (hp : p ∈ Icc (0 : ℝ) 1) :
+    F (m * (f (expFactor ω d * p) + k * f 1))
+      = F (f (expFactor ω d * p) + k * f 1) + F (m * f 1) := by
+  have h₁ := mem_goals k hk hd hp
+  have h₂ := mem_still m hm
+  have hμ : GameSig.IsMatching sig sig id id := GameSig.IsMatching.id _
+  have hτ₂ : still.toEventGameForm.EventTimes (fun _ => (0 : ℝ)) (fun _ => 0) :=
+    ⟨fun _ _ _ => rfl, fun _ _ _ _ _ => rfl, fun _ _ _ => le_rfl⟩
+  have ht₂ : still.toEventGameForm.TimeInState WaitLaw.fixed (fun _ => (0 : ℝ)) :=
+    fun _ h => (still_not_charges h.1).elim
+  have hP := coverageExactDomain_par hμ (fun _ => rfl) (by intro _; rfl) (eventTimes hd) hτ₂ h₁ h₂
+  have hfaith : ParFaithful (world 0 d) (record true (goals k) target (probs p)) still
+      (stillRecord m) id :=
+    faithful _ _ (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl) fun _ => rfl
+  have key := hS (world 0 d) (record true (goals k) target (probs p)) prof still (stillRecord m)
+    prof id id (time d) (eventTime d) (fun _ => 0) (fun _ => 0) false .root () h₁ h₂ hμ
+    (fun _ _ _ => rfl) hfaith (timeInState d) ht₂ (eventTimes hd) hτ₂ (fun _ => rfl) rfl
+    (List.mem_singleton.2 rfl) (List.mem_singleton.2 rfl) hP
+  have key' := key.trans (congrArg₂ (· + ·) (power_goals hsum k hk hd hp) (power_still hsum m hm))
+  have e₃ := hsum ((world 0 d).par still id id (time d) (eventTime d) (fun _ => 0) (fun _ => 0))
+    (HumanModel.par id id (record true (goals k) target (probs p)) (stillRecord m))
+    (Profile.par sig sig id prof prof) false (.root, (), .fresh)
+    ((goals k).product (List.finRange m)) hP
+    ((goals_nodup k).product (List.nodup_finRange m)) fun g => List.pair_mem_product.symm
+  have hC : ∀ a ∈ goals k, ∀ b ∈ List.finRange m,
+      (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))).val
+        ((world 0 d).par still id id (time d) (eventTime d) (fun _ => 0) (fun _ => 0))
+        (HumanModel.par id id (record true (goals k) target (probs p)) (stillRecord m))
+        (Profile.par sig sig id prof prof) false (a, b) (.root, (), .fresh)
+      = if a = none then expFactor ω d * p else 1 := by
+    intro a ha b hb
+    refine (paperGAC_par_static dr ω hfaith.own hfaith.sub₁ (timeInState d) (eventTimes hd)
+      h₁.1.1 h₁.1.2 h₂.1.1 h₂.1.2 rfl rfl (List.mem_singleton.2 rfl) (List.mem_singleton.2 rfl) ha
+      hb).trans ?_
+    refine (congrArg₂ (· * ·) (cap_goals hd dr ω p a)
+      (cap_one _ still true _ _ _ false b () rfl)).trans (mul_one _)
+  refine Eq.trans ?_ (e₃.symm.trans key')
+  refine congrArg F (Eq.trans ?_ (sum_map_product _ _ _).symm)
+  have inner : ∀ a ∈ goals k, ((List.finRange m).map fun b =>
+      f ((paperGAC (RuleFamily.paper dr (Discount.ofRate ω))).val
+        ((world 0 d).par still id id (time d) (eventTime d) (fun _ => 0) (fun _ => 0))
+        (HumanModel.par id id (record true (goals k) target (probs p)) (stillRecord m))
+        (Profile.par sig sig id prof prof) false (a, b) (.root, (), .fresh))).sum
+      = m * f (if a = none then expFactor ω d * p else 1) := by
+    intro a ha
+    refine (congrArg List.sum (List.map_congr_left fun b hb => congrArg f (hC a ha b hb))).trans ?_
+    simp
+  refine Eq.trans ?_ (congrArg List.sum (List.map_congr_left inner)).symm
+  refine Eq.trans ?_ (goals_sum k _ (m * f 1) fun i => ?_).symm
+  · simp only [↓reduceIte]
+    ring
+  · simp
+
+end Powers
+
 end IPZGadget
 
 end SafeAgents
