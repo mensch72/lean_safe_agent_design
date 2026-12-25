@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 20:42 UTC)
+## Resume here (25 December 2026, 20:55 UTC)
 
 - **State.** `main` is at merge batch 42 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -33,12 +33,15 @@ Keep this file current: update it whenever the state changes, and push.
   every `ζ ≥ 0`), `Options` (the two lists), `RegularisedAxioms`, `RegularisedLots`
   (`regAxioms_regKlyubin`: the regularised version meets its list), `OptionsMean`
   (`optionsMean_iff`: with the arithmetic mean of the numbers of options `2^X` after a lot that is
-  seen, the list holds exactly for `ζ` times the individual power). Open: with the mean in bits it
-  holds exactly for the regularised version (GF3); the same over several rounds with a discount
-  (`RegularisedRounds`, main session). (2) Batch 43 from the main checkout, `Trial/GoalFree/`:
-  `RoundsCapacity` (two recursions), `Bits*` (GF2: six axioms that hold exactly for Klyubin's
-  empowerment, `klyubin_iff`, done and checked), `Orders*` (a family with one number `α` from
-  empowerment to the individual power, done; docstrings to be completed), with sections in
+  seen, the list holds exactly for `ζ` times the individual power), `RegularisedMore` (verdicts on
+  the further axioms: on volumes, delays and the number of plans both metrics agree for all numbers)
+  and `RoundsCapacity` (several rounds: `roundsCapacity_le`, the inequality for every number of
+  rounds and every discount between 0 and 1; `regKlyubin_eq_of_sure`, without chance both are the
+  same; two recursions that differ in the mean over chance). Open: with the mean in bits the list
+  holds exactly for the regularised version (GF3). (2) Batch 43 from the main checkout,
+  `Trial/GoalFree/`: `RoundsCapacity` (two recursions), `Bits*` (GF2: six axioms that hold exactly
+  for Klyubin's empowerment, `klyubin_iff`, done and checked), `Orders*` (a family with one number
+  `α` from empowerment to the individual power, done; docstrings to be completed), with sections in
   `notes/goal-free.md` and the registers. (3) The paper draft: its Section 9 gets all of this; the
   authors are open. (4) The open points of the pool (`notes/axiom-pool.md`, Section 9), and second
   rounds of the tasks 6.1 and 6.6 (their states in `plan.md`). Without an owner: task 3.9; the eight
