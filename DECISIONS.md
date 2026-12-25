@@ -4989,6 +4989,22 @@ objection: an exit is where the model stops, not where the world stops; the rule
 the inputs belong to the metric; a link carries no map of players or of actions; *consistent* is
 asked of the weights that the quantity reads, not of each datum alone.
 
+**Families of models, second round (wave 12, S6E, 25 December 2026; plan task 6.1).** At a
+hand-over with a spread entry law there are two ways to count goals: a goal is fixed before the
+entry state is known, or after. For `ζ > 1` the first gives at most the second, and the same number
+exactly if every next target of positive volume and count is equally likely from all entry states;
+both stand side by side (`EntryCount.inside`, `.mean`). The second is a value of a family
+(`countFamily`), and the hierarchy of `notes/hierarchy-metric.md` is a special case, so its count
+and its metric depend on the finest model and its state only (`Hierarchy.count_eq_of_head`,
+`.metricVL_eq_of_head`). If links lead back, a count system with exactly one solution can have a
+negative one; it is a count exactly if its value is nowhere negative
+(`ModelFamily.sums_bounded_iff`). Models that agree in behaviour, landing laws and durations, the
+durations given option and landing, are consistent at every rate; with the duration of an option as
+a whole this is false (`not_MarginalEnough`). Defaults for objection: where a family needs one
+count, it is the second, the published formula; the yardstick `p₀` may differ from model to model,
+the exponent and the discount may not; a waiting time is asked for each option and each landing
+state; two models are compared behaviour by behaviour, one pair for each aim.
+
 **Entities as players (wave 12, 25 December 2026; plan task 6.6; `notes/entities.md`).** The value of
 power that is right for a player that stands for several humans is proved for the three orders of
 adding up, with attained bounds for the errors of the mean and of the smallest power

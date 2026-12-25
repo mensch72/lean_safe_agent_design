@@ -39,7 +39,8 @@ in Lean with the standard axioms, **[by hand]**, **[open]**.
    (`HandLaw`, `WayLaw`, `RankLaw`). The note sums over itineraries of any length, so states may
    recur there. Then the sum is the solution of the linear system only if it is finite: one state
    with two loops of capability 9/10 and `ζ = 2` has an infinite sum, while the system has the
-   solution −50/31 [by hand].
+   solution −50/31. (In Lean for a family of models with two exits that both lead back:
+   `Loops.isValue_iff`, `Loops.sums_unbounded`, `Trial/Levels/FamilyCountLoops.lean`.)
 2. *Laws with finite support.* An exponential duration is no model here; with durations of any law
    (`RandTime`) it is one, `notes/weighted-metric.md`, Section 2. Nothing normalises a law;
    that entry and exit laws are probabilities is part of `Hierarchy.Sound`.

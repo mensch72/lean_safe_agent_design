@@ -17,8 +17,10 @@ stays the work of Stage 6 (plan Section 5.9, provisional under decision 14).
 policy": on the menu, and a probability where the menu is not empty.*
 
 *25 December 2026 (plan task 6.1): Section 9 added, the design in Lean with its first theorems. It
-corrects three statements of Sections 7.4, 7.6 and 8 (listed in Section 9.7); the older sections
-are kept as they were.*
+corrects three statements of Sections 7.4, 7.6 and 8 (listed in Section 9.7). Second round, the same
+day: Sections 9.9 to 9.11 (the count, the hierarchy of levels, the examples of Sections 3 and 6) and
+a part of Section 9.3. Section 7.6 and three rows of the table in Section 8 are corrected in place;
+the other older sections are kept as they were.*
 
 What is tested, and how far:
 
@@ -499,27 +501,51 @@ Exact rational arithmetic; the script (`overlap.py`) is in private storage.
 
 ### 7.6 The count across a hand-over
 
+*Corrected on 25 December 2026: the older text had only the first of the two formulas below, and
+said that it is the mixture of the counts "only if" ε is a point mass or ζ = 1. The statements
+are proved in `Trial/Levels/FamilyCount.lean`, `FamilyCountGoals.lean` and `FamilyCountRead.lean`.*
+
 The count (Section 3.3) is not linear in the probabilities when ζ ≠ 1: its kernel is
-K(x, x′) = μ([x′])^(1−ζ) · q(x′ | x)^ζ. At an exit e of A that is handed over with the law ε,
-the next target is a state y′ of B, and it is reached through the hand-over, which is a chance
-move and no waypoint. So
+K(x, x′) = μ([x′])^(1−ζ) · q(x′ | x)^ζ. At an exit e of A that is handed over with the law ε, the
+next target is a state y′ of B. It is reached through the hand-over, which is a chance move and no
+waypoint. There are two ways to count, and the framework fixes neither:
 
 ```text
-V(e) = 1 + Σ_{y′} μ_B([y′])^(1−ζ) · ( Σ_y ε(y) · q_B(y′ | y) )^ζ · V_B(y′)
+(i)   V(e) = 1 + Σ_{y′} μ_B([y′])^(1−ζ) · ( Σ_y ε(y) · q_B(y′ | y) )^ζ · V_B(y′)
+(ii)  V(e) = Σ_y ε(y) · V_B(y)
 ```
 
-- This is Σ_y ε(y) · V_B(y), the mixture of the counts of the entry states, only if ε is a
-  point mass or ζ = 1. Checked with ζ = 2 against an enumeration of the sequences: with a
-  spread law the two differ in 178 of 200 random examples, with a point mass in 0 of 200.
-- So Section 3.3 is right to use boundary values, because an exit map is a map. With a spread
-  hand-over, or with the entry law of Section 6, the count needs the hand-over inside the
-  kernel: the joined model, or an input that is the row of the kernel at e.
+The second is the formula of `hierarchy-metric.md`.
+
+- *Compared.* For ζ ≥ 1 the first is at most the second, for 0 ≤ ζ ≤ 1 at least, and for ζ = 1
+  they are equal. For ζ > 1 they are equal exactly if for every y′ of positive volume and count the
+  probability q_B(y′ | y) is the same for all entry states y that ε charges
+  (`EntryCount.inside_eq_mean_iff`). So they agree at a point mass, and also at a spread law whose
+  entry states have equal rows. For all rows at once they agree exactly if ε is a point mass.
+- *Example.* ζ = 2, ε = (1/2, 1/2), each entry state leads for sure to a target of its own, and
+  all volumes and counts are 1: 3/2 in (i) and 2 in (ii).
+- *What each expresses.* Both are sums over goals, and they differ in what a goal is. In (i) it is
+  one sequence of targets for all entry states: it is fixed before the entry state is known, and
+  its capability is the mean of its capabilities from the entry states. In (ii) it names the entry
+  state and the sequence from there on: it is fixed after the entry state is known, and its volume
+  and its capability are split in proportion to ε.
+- *What does not differ:* whether the human sees the entry state before they act. In both they do,
+  since q_B(· | y) belongs to the behaviour at y. A human who does not see it, and so has one
+  action for all entry states, has a third count, which is at most (i) (`EntryCount.unseen`).
+- Section 3.3 is right to use boundary values, because an exit map is a map; there the two ways
+  agree. With a spread hand-over, or with the entry law of Section 6, only (ii) is a boundary value:
+  it is computed from the counts at the entry states, and it is the count as a value of a family
+  (Section 9.9). (i) needs more than these counts, namely the row of the kernel at e: the joined
+  model, or an input that is computed from this row.
+- The check of the older text compared (i) with (ii) for ζ = 2: with a spread law they differ in
+  178 of 200 random examples, with a point mass in 0 of 200.
 
 ## 8. Consistent and contained, datum by datum (rulings 15, 23, 25)
 
 The types put no constraint on two models of one modeller. Ruling 15 names two special cases.
 This section says what they mean for each datum. The definitions are proposals of this note;
-those with a Lean statement in `model-design.md` are marked with its name.
+those with a Lean statement, in `model-design.md` or in the files of Section 9, are marked with its
+name.
 
 **The setting.** M₀ is the coarser model and M₁ the finer, on their common part. p maps the
 states of M₁ on that part to the states of M₀ (the correspondence is its graph). Where M₁ lies
@@ -530,12 +556,12 @@ datum of M₁ is what it becomes when the interior states are eliminated and p i
 
 | Datum | Consistent means | Lean statement |
 |---|---|---|
-| Landing laws | under corresponding behaviour, the law of the coarse landing state is the image under φ of the law of the exit of M₁ entered by ε: P₀(x′) = Σ_y ε(y) · P₁(the play from y ends in φ⁻¹(x′)) | none |
-| Durations | the law of the waiting time of the coarse move to x′ has, at every rate, the weight of the summary: the mixture over the fine paths that end in φ⁻¹(x′) of the sequence of their waits (`model-design.md`, Section 2.10) | `SameDiscount` (Section 2.8); the versions for two time units went with ruling 38 |
+| Landing laws | under corresponding behaviour, the law of the coarse landing state is the image under φ of the law of the exit of M₁ entered by ε: P₀(x′) = Σ_y ε(y) · P₁(the play from y ends in φ⁻¹(x′)) | at every real state `StepData.ConsistentWith.land` (Section 9.3); in the mean over ε `ModelFamily.ConsistentMean.landing` |
+| Durations | the law of the waiting time of the coarse move to x′ has, at every rate, the weight of the summary: the mixture over the fine paths that end in φ⁻¹(x′) of the sequence of their waits (`model-design.md`, Section 2.10). It is asked for each option and each x′; for the waiting time of an option as a whole it does not suffice (Section 9.3) | `StepData.ConsistentWith.wait`; for two laws of waiting times `SameDiscount` (Section 2.8); the versions for two time units went with ruling 38 |
 | The weight on the states | Ψ₀ on the common part is the image of Ψ₁ under p | `MergedAlong` |
 | Goal sets | the coarse goals are merged from the fine ones along a map of labels: the carriers correspond and the volumes add up; and the target of a merged goal, pulled back along p, is the union of the targets of its parts | `GoalSet.IsMerge` for carriers and volumes; none for the targets |
 | Relevant humans | at corresponding states the two lists carry the same labels, for the humans inside both parts; the members of a group player of M₀ are the relevant humans of M₁ that it stands for | none |
-| Believed behaviour | for π⁰_H and for every aim label of every human: with corresponding own policies, the two closed models are consistent in their landing laws and durations. The coarse believed policy is then the summary of the fine one, each coarse action standing for a fine partial strategy (ruling 18) | none |
+| Believed behaviour | for π⁰_H and for every aim label of every human: with corresponding own policies, the two closed models are consistent in their landing laws and durations. The coarse believed policy is then the summary of the fine one, each coarse action standing for a fine partial strategy (ruling 18) | `StepData.ConsistentWith.act`, for one pair of closed models, so one for each aim label |
 | The belief about the present state | the belief in M₀ is the image under p of the belief in M₁ (ruling 23) | `MergedAlong` |
 
 **Contained: the coarse datum is a set of possibilities, and the summary of the fine datum is
@@ -562,11 +588,12 @@ to the other rows is a reading of this note.
 
 ## 9. The design in Lean (plan task 6.1, 25 December 2026)
 
-Files: `Trial/Levels/Family.lean`, `FamilyStep.lean`, `FamilyPosed.lean`, `FamilyCycle.lean`,
-`FamilyConsistent.lean`, `FamilyMean.lean`, `FamilyContained.lean`, `FamilySide.lean`. It is trial
-code, and its definitions are for review. What this section states is proved there, unless it is
-marked `[by hand]` or `[open]`. Not yet in Lean: the count across a hand-over (Section 7.6), the
-chain of models of `hierarchy-metric.md` as a family, and the examples of Sections 3 and 6.
+Files in `Trial/Levels/`: `Family.lean`, `FamilyStep.lean`, `FamilyPosed.lean`,
+`FamilyCycle.lean`, `FamilyConsistent.lean`, `FamilyMean.lean`, `FamilyContained.lean`,
+`FamilySide.lean` (first round); `FamilyData*.lean` (Section 9.3), `FamilyCount*.lean` (Sections
+7.6 and 9.9), `FamilyCompound*.lean` (Section 9.10), `FamilyExamples*.lean` (Section 9.11) (second
+round). It is trial code, and its definitions are for review. What this section states is proved
+there, unless it is marked `[by hand]` or `[open]`.
 
 ### 9.1 The objects, and what is a choice
 
@@ -619,7 +646,7 @@ itself be a model of the family, and any finer model may take its place.
 
 | Datum of Section 8 | Consistent | Contained |
 |---|---|---|
-| Landing laws, durations and believed behaviour, together as the weights of a quantity's kernel; its payments | `PartModel.Summarises`, for a family `ModelFamily.Consistent`; in the mean over entry laws `ModelFamily.ConsistentMean` | `ModelFamily.Contained`: a set of families, each with its inputs |
+| Landing laws, durations and believed behaviour, together as the weights of a quantity's kernel; its payments | `PartModel.Summarises`, for a family `ModelFamily.Consistent`; in the mean over entry laws `ModelFamily.ConsistentMean`; one by one `StepData.ConsistentWith` | `ModelFamily.Contained`: a set of families, each with its inputs |
 | The weight on the states; the belief about the present state | `ImageAlong` | `ImageWithin`: a bracket, or the laws on the support of the belief |
 | Relevant humans; targets; every function of the state | `AgreesAlong` | `WithinAlong`: a set of values at each state, for a number a bracket |
 | Carriers and volumes of merged goals | `GoalSet.IsMerge` | none |
@@ -638,6 +665,21 @@ itself be a model of the family, and any finer model may take its place.
   means under these laws, and the moves carry the laws along, then in a well-posed family the value
   of each place is the mean of the real values under its law
   (`ModelFamily.ConsistentMean.value_eq`).
+- **One datum at a time.** Let the coarse model have at each state a law of the option that is
+  chosen, for each option a law of the next state, and for each option and next state a waiting time
+  (`StepData`). Let reality choose the option at the described states and follow it until the next
+  described state (`RealData`). `StepData.ConsistentWith` asks at every described real state:
+  (a) the law of the option is the same; (b) for each option the law of the next state is the image
+  of the law of the next described real state; (c) for each option and each next state the waiting
+  time has at every rate the weight of the real time until then. Then the weighted kernel is the
+  summary of reality at every rate (`StepData.ConsistentWith.kern_eq`), and so is the reading of
+  every quantity whose payments are consistent (`StepData.ConsistentWith.summarises`).
+- Rows (b) and (c) are also needed, if the model is to be consistent under every behaviour and with
+  no discounting among the rates (`rows_iff`). If (c) is asked of the waiting time of an option as a
+  whole, the claim is false (`MarginalEnough`, `not_MarginalEnough`): an option leads to one state
+  after 1 and to another after 2, with 1/2 each. With the weight 1/2 for one unit of time the
+  discounted landing weights are 1/4 and 1/8; the landing law times the mean weight of the time
+  gives 3/16 for both.
 
 ### 9.4 Contained: bounds on both sides
 
@@ -686,22 +728,88 @@ link in use; and a bracket, which is a set of possibilities in the sense of Sect
    (`ModelFamily.CompatibleRows.not_within`), so an exit is never related to the state at which
    the other model is entered. The repair compares places in use only (Section 9.5). The special
    case of Section 7.4, which is what Section 7.5 checked, is right as it stands.
-3. **Section 7.6, "only if ε is a point mass or ζ = 1"** `[by hand]`. For ζ > 1 the count at the
-   exit is at most the mixture of the counts of the entry states (the function u ↦ u^ζ is convex),
-   with equality exactly if for every next target y′ of positive volume and count the probability
-   q_B(y′ | y) is the same for all entry states y that ε charges. So a spread law over entry
-   states with equal rows gives equality too.
+3. **Section 7.6, "only if ε is a point mass or ζ = 1"**, was false (`not_OnlyIfPointMass`): a
+   spread law over entry states with equal rows gives equality too. Section 7.6 is corrected in
+   place. It now has both ways of counting at a hand-over, and when they agree.
 
 ### 9.8 Open
 
-- `[open]` That landing laws, durations and believed behaviour which are consistent one by one give
-  a consistent kernel for every rate; the tools are `WaitLaw.SameDiscount` and
-  `EventGameForm.Summarises` (`Trial/Levels/Hierarchy.lean`). Until then the property is asked of
-  the kernel.
-- `[open]` The same for quantities that are not linear: optima over the modeller's own policies,
-  the count (Section 7.6), the metric over levels of `hierarchy-metric.md`.
+- `[open]` Quantities that are not linear: optima over the modeller's own policies in a family, and
+  the metric with ρ ≠ 1.
+- `[open]` How the count of a coarse model and that of a finer one are related, if the finer one has
+  targets inside a coarse step. `ModelFamily.Consistent` asks that the terms of the coarse count are
+  the summary of those of the finer one, which says when the numbers agree, but not when a coarse
+  model is of that kind. For the metric over levels, `hierarchy-metric.md`, Section 3, has axioms on
+  refinement with their verdicts. One of them, (H1), fails because the goals that end inside a
+  step are new.
 - `[open]` Error bounds for a family that is consistent up to ε. For one map on a part of the states
   there are bounds in `Trial/Analyst/Partial.lean`.
 - `[open]` The rule of a metric is here a function of the place. A rule that depends on the past,
   for example "stay in the model that was entered last", needs that model in the place, as the
   family already has it, or a longer record.
+
+### 9.9 The count as a value of a family
+
+For a fixed behaviour the count of a human is linear in the counts at the next targets, with the
+terms μ^(1−ζ) · q^ζ as weights. So the objects of Section 9.1 and the joined system of Section 9.2
+apply to it as they stand; only the question of well-posedness is a different one.
+
+- **The reading.** What the count reads from one model is `WayModel.countPart`; its one value is the
+  count of the model (`WayModel.countPart_isValue_iff_count`). Models with links give a family
+  (`countFamily`), with the weights on states and actions and the discounting in the terms. A value
+  of it is Σ_y ε(y) · V(y) at a hand-over, the input at an exit at which no link is used, and
+  1 + Σ term · V elsewhere (`countFamily_isValue_iff`). This is the way (ii) of Section 7.6
+  (`countFamily_hand_mean`); for ζ ≥ 1 the way (i) gives at most that (`countFamily_inside_le`).
+- **Two questions instead of one.** The terms of a state can add up to more than 1, which is the
+  usual case for a human who can choose. Then the joined system can have exactly one solution that
+  is no count. Example: a human can reach each of two exits for sure, both lead back to the start, a
+  move is discounted by 9/10, all volumes are 1, and ζ = 2. The two terms add up to 81/50, the one
+  solution is −50/31, and the sum over the sequences is infinite (`not_WellPosedIsCount`,
+  `Loops.sums_unbounded`).
+- In a finite family with positive payments and inputs, and without a circle of hand-overs alone,
+  the sum over all sequences is finite exactly if the family is well posed *and* its value is
+  nowhere negative (`ModelFamily.sums_bounded_iff`). The value is then that sum
+  (`ModelFamily.value_eq_iSup`).
+- **A certificate.** For such a family, a function that is nowhere negative and lies above one step
+  of the joined system at every place shows that the family is well posed and that the value lies
+  between 0 and the function (`ModelFamily.value_le_of_upper`); links may lead back. For ζ ≥ 1,
+  larger probabilities and smaller volumes give an upper bound of the count
+  (`countFamily_value_le`).
+- Where the terms of every state add up to at most 1, one question is enough: the criterion of
+  Section 9.2 applies to the count (`countFamily_wellPosed_iff`), and the value of a well-posed
+  family is then nowhere negative (`ModelFamily.value_nonneg`).
+
+### 9.10 The hierarchy of levels as a family
+
+`hierarchy-metric.md` has a tree of models, in which a finer model takes over at the start of a
+stretch of its parent and hands back at its exits.
+
+- This is a family with two kinds of links, *entering* and *leaving* (`Hierarchy.passLink`,
+  `Hierarchy.family`). A situation of the hierarchy is a chain of states. Its *head*, the finest
+  model with its state, is a place of the family.
+- **Every quantity on the situations that is read model by model is the value of the family at the
+  head** (`Hierarchy.ReadBy.eq_value`). So is the count (`Hierarchy.count_eq_value`), and so are
+  the later levels of the candidate metric of that note (`Hierarchy.metricVL_eq_value`), whose
+  family reads its payments from the values of the first.
+- So these numbers depend only on the finest model and its state, and not on the states of the
+  coarser models on the chain (`Hierarchy.count_eq_of_head`, `Hierarchy.metricVL_eq_of_head`): an
+  exit law depends on the exit alone.
+- Not treated: the reading of the count that merges the landings with the same next situation
+  (`Hierarchy.mergedCount`), and the robot's rule (`Hierarchy.metricQ`).
+
+### 9.11 The examples of Sections 3 and 6
+
+- **Section 3** (`twoModels`, `twoLevels_isValue_iff`): with an exit map φ, a value on two levels is
+  a value of M₀ as it stands, and on M₁ the single-level formula with the boundary values V₀ ∘ φ,
+  for every linear quantity. For the count this is the formula of Section 3.3
+  (`twoLevels_count_iff`). That the count on two levels and that of M₀ alone differ is seen with one
+  more target inside a coarse step: 3 against 2 if all terms are 1 (`Inside.values`).
+- **Section 6.** A value of M₁ is affine in its boundary values, with C and Q as there
+  (`PartModel.isValue_iff_affine`). The routes A and B have the same values (`routes_agree`), also
+  if M₁ describes several steps, and if K* charges states that P₀ does not. In the consistent case
+  the finer model changes no coarse value (`routes_consistent`).
+- The factor form gives the number of the replacement exactly if what K* charges outside the support
+  of P₀ adds up to 0 (`factor_eq_iff`); the three examples are `Factor.loses_half`,
+  `Factor.weights` and `Factor.inside_multiplied`.
+- `[by hand]` The convention on waypoint flags: what is read on arrival at an exit is then
+  hit + (1 − hit) · B(φ(e)), a boundary value to which `PartModel.isValue_iff_affine` applies.

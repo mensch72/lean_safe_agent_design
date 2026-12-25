@@ -3,37 +3,38 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 23:19 UTC)
+## Resume here (25 December 2026, 23:37 UTC)
 
-- **State.** `main` is at merge batch 49 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 50 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
-  set-valued elimination is not stated); the tasks 6.1 and 6.6 have a first round; of Stage 4 task
-  4.2 is done for the variants 0 to 4 and 4.4 for metrics that read a model at its waypoints. The
-  definitions are in the trial, for review. Rulings of 25 December: 116 (decision 1), 117 (questions
-  one at a time, only what the main session cannot decide), 118 (no version of the robot's rule is
-  singled out; versions are told apart by axioms), 119 (the code base recommends nothing on
-  normative grounds, at most on technical ones), 120 (candidate axioms in Lean with numbers of
-  humans, in the reading that the note's metrics are more likely to meet), 121 (the comparison with
-  metrics of channel capacity), 122 (its entropy-regularised version). No question to the user is
-  open that holds work up.
-- **Running**, at most three agents at a time. One since 22:49 UTC (private brief `families-2.md`):
-  S6E works on the second round of task 6.1, the count of goals across a hand-over and the compound
-  hierarchy as a family of models (`Trial/Levels/Family{Count,Compound}*.lean`; folder
-  `drafts/task-s6a/`). The main session works on the axioms without goals for infinitely many plans
-  and outcomes (`Trial/GoalFree/`; plan task 3.8 (h)). The private paper draft
-  (`drafts/paper-power/`) holds the results up to batch 48. The helper sessions A and B are idle.
-  After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3)
-  starts the main session again; it is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) Review and merge the round of S6E (batch 50). (2) Infinitely many
-  plans or outcomes, then random delays of an outcome, without goals (`notes/goal-free.md`, Section
-  17). (3) The second round of task 6.6 (entities as players: variant 3 in the second step, variant
-  0 for any refinement of information). (4) The open points of `notes/constrained-rules.md` and of
-  `notes/weighted-metric.md`, Section 8. (5) The rest of task 3.10 (b): the capabilities of
-  `RevealingGoals/` against the project's. Without an owner: task 3.9; the open points of the pool
-  (`notes/axiom-pool.md`, Section 9), of `drafts/task-births/REPORT.md` and of S9A; the points under
-  "What is left" in the notes of the Checkpoints 6 to 9. An objection of the user to a row of
-  `notes/definitions-settled.md` reopens its definition (ruling 117).
+  set-valued elimination is not stated); task 6.1 has two rounds and task 6.6 a first one; of Stage
+  4 task 4.2 is done for the variants 0 to 4 and 4.4 for metrics that read a model at its waypoints.
+  The definitions are in the trial, for review. Rulings of 25 December: 116 (decision 1), 117
+  (questions one at a time, only what the main session cannot decide), 118 (no version of the
+  robot's rule is singled out; versions are told apart by axioms), 119 (the code base recommends
+  nothing on normative grounds, at most on technical ones), 120 (candidate axioms in Lean with
+  numbers of humans, in the reading that the note's metrics are more likely to meet), 121 (the
+  comparison with metrics of channel capacity), 122 (its entropy-regularised version). No question
+  to the user is open that holds work up.
+- **Running**, at most three agents at a time. None at the moment. The main session works on the
+  axioms without goals for random delays, plans that may come to nothing and any number of plans
+  (`Trial/GoalFree/Prospects*.lean`; plan task 3.8 (h)): the definitions and the proof that the
+  note's metric meets the axioms are written and not yet merged; the proof that no other metric does
+  is next. The private paper draft (`drafts/paper-power/`) holds the results up to batch 48. The
+  helper sessions A and B are idle. After a usage limit the container is new: the hourly scheduled
+  task "Wave 12 watchdog" (minute 3) starts the main session again; it is to follow the minute of
+  the resets if that moves.
+- **Next, in this order.** (1) The uniqueness proof on prospects, then its note section, registers
+  and paper part (batch 51). (2) Several persons and the long run on prospects; infinitely many
+  outcomes (`notes/goal-free.md`, Section 17). (3) The second round of task 6.6 (entities as
+  players: variant 3 in the second step, variant 0 for any refinement of information). (4) The open
+  points of `notes/constrained-rules.md` and of `notes/weighted-metric.md`, Section 8. (5) The rest
+  of task 3.10 (b): the capabilities of `RevealingGoals/` against the project's. Without an owner:
+  task 3.9; the open points of the pool (`notes/axiom-pool.md`, Section 9), of
+  `drafts/task-births/REPORT.md` and of S9A; the points under "What is left" in the notes of the
+  Checkpoints 6 to 9. An objection of the user to a row of `notes/definitions-settled.md` reopens
+  its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -70,7 +71,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 49 below.
+  of the merge batches 1 to 50 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -831,6 +832,15 @@ Keep this file current: update it whenever the state changes, and push.
   (`exists_rescaled_paperForm`). `P = μ I` needs neither the power form nor (I7-Zm)
   (`linear_of_axiomP8ZMatch_mean`). (P8-Zm) and (P8-Zf) are strictly weaker than (P8-Z). With this
   no claim of task 3.8 on (Z2) and (P8-Z) is open. Private: `drafts/task-s3ti/`.
+- **Merge batch 50 (25 December, GATE-OK at 23:37 UTC): families of models of partial scope, second
+  round (task 6.1).** Thirteen new files `Trial/Levels/Family{Count,Compound,Data,Examples}*.lean`
+  (S6E, reviewed by the main session). Goals across a hand-over can be counted in two ways, before
+  or after the entry state is known; for `ζ > 1` the first gives at most the second, with a
+  criterion for equality. The second is a value of a family of models, and the hierarchy of levels
+  is a special case: its count and its metric depend on the finest model and its state only. Models
+  that agree in behaviour, landing laws and durations (given option and landing) are consistent at
+  every rate. Three statements are false and stand as such, among them one of the note's Section
+  7.6, which is corrected. Private: `drafts/task-s6a/REPORT-round2.md`.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

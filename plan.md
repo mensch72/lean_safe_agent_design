@@ -5629,10 +5629,14 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
   *State (25 December 2026, first round, trial, for review):* the definitions, the joined system with
   an exact criterion for when it has one solution, *consistent* (at every real state and in the
   mean), *contained*, and two models side by side are proved in `Trial/Levels/Family*.lean`; three
-  statements of `notes/model-families.md` are corrected (its Section 9.7). To do: the count across a
-  hand-over, the hierarchy of `Trial/Power/Compound*.lean` as a special case, the examples of the
-  note's Sections 3 and 6, consistency from the separate data (landing laws, durations, behaviour),
-  error bounds, optima.
+  statements of `notes/model-families.md` are corrected (its Section 9.7).
+  *State (25 December 2026, second round, trial, for review):* the count across a hand-over in two
+  ways, the count as a value of a family with a criterion and bounds, the hierarchy of
+  `Trial/Power/Compound*.lean` as a special case, consistency from the separate data (landing laws,
+  durations, behaviour) and the examples of the note's Sections 3 and 6 are proved
+  (`Trial/Levels/FamilyCount*.lean`, `FamilyCompound*.lean`, `FamilyData*.lean`,
+  `FamilyExamples*.lean`). To do: optima over the modeller's own policies, `ρ ≠ 1`, error bounds,
+  rules that depend on the past, and when a coarse count agrees with a finer one (task 6.2).
 - 6.2 Exactness, which is a property per metric: a reduction is exact for a metric when the metric
   commutes with it, through the inputs at its blind spots and not through the dynamics alone. The
   macro model is exact, in this sense, for policies restricted to its options; its count inputs are

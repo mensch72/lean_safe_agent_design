@@ -368,6 +368,9 @@ An open point does not hold up work: the default is used, or the variants stand 
 | `PartLink` | A link carries the correspondence of the states and the entry laws; no map of players or of actions, which a linear value does not read. | |
 | `ModelFamily.Consistent` | Asked of the weights and payments that the quantity reads, at every real state that a model describes. | In the mean only (`ModelFamily.ConsistentMean`); datum by datum (`AgreesAlong`, `ImageAlong`). |
 | `ModelFamily.Contained` | Two-sided bounds from brackets on payments and landings; each side can be asked for alone. | |
+| `EntryCount.inside`, `EntryCount.mean` | Two counts at a hand-over with a spread entry law: a goal is fixed before the entry state is known, or after. A family uses the second, the published formula. | The first, which needs the row of the kernel at the exit and not only the values at the entry states; a human who does not see the entry state (`EntryCount.unseen`). |
+| `countFamily` | The yardstick `p₀` may differ from model to model; the exponent and the discount are the same in all. | |
+| `StepData.ConsistentWith` | Behaviour, landing laws and durations agree at every described real state, the durations for each option and each landing state; two models are compared for one behaviour, so once for each aim. | The duration of an option as a whole, which does not suffice (`not_MarginalEnough`). |
 | `Entity.StandsFor` | One player may stand for several humans if the value of the metric is the same whoever else lives. | For one given population only. |
 | `Entity.Team.member` | A member's own power is read against a believed behaviour of the others. | Against the worst behaviour (`Entity.Team.sure`). |
 | `Entity.RoundsWithin` | What happens in a round becomes known to all before the next one. | |
