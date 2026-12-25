@@ -9,6 +9,7 @@ Tick domain; `IsSync`, `IsMain` are now `IsRound`, `IsTick`.*
 | File | Content |
 |---|---|
 | `materials.md` | how the background materials fit together: the overview; start here |
+| `definitions-settled.md` | the trial definitions of waves 11 and 12 whose meaning the main session has settled (rulings 37 and 117): what each means, what stands beside it, how to object; the open points with the default used |
 | `discrepancies.md` | register of the discrepancies found between the plan and the sources, each with a resolution |
 | `questions.md` | questions for the user, in classes A (needed at Checkpoint 0) to E (possible errors in the sources) |
 | `normalisation.md` | the proposed normalisation of the EMPO scales and its consequences |

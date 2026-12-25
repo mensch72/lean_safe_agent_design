@@ -38,7 +38,7 @@ lists it here.
 
 | Definition | Meaning | Beside it, or left out |
 |---|---|---|
-| `IsHiddenPairAt`, `IsSwapAt`, `IsSwapOn` | Two neighbouring moves within an event may change places if the first is hidden from the second. | A relation between models, not a function (ruling 107). |
+| `IsHiddenPairAt`, `IsSwapAt`, `IsSwapOn` | Two neighbouring moves within an event may change places if the first is hidden: the second player sees nothing of it, or the two play one joint law. | A relation between models, not a function (ruling 107). |
 | `IsReordering` | A finite chain of such swaps leads from one model to the other. | Infinite chains are left out. |
 
 ## 4. Options and coarser models
@@ -79,13 +79,14 @@ lists it here.
 
 | Definition | Meaning | Beside it, or left out |
 |---|---|---|
-| `GameSig.Relabelling`, `RelabelledAlong` | Two models are the same up to names if bijections of players, event types, information states and actions carry one to the other. Menus are compared as ordered lists. | Duplicated actions are another relation, not a renaming. |
+| `GameSig.Relabelling`, `RelabelledAlong` | Two models are the same up to names if bijections of players, event types, information states and actions carry one to the other. Menus are compared as ordered lists. | Maps that merge names are left out. |
 | `AxiomRelabelC` to `AxiomRelabelL`, `AxiomRelabelCount` | The value of a metric does not change under renaming; one candidate axiom for each level. | None is required. |
 
 ## 9. Processes that run side by side
 
 | Definition | Meaning | Beside it, or left out |
 |---|---|---|
+| (I7-Zr), (I7-Sr) | The axioms on adding a second process are asked only of people who count in both processes. | Asked of everyone, no object meets the hypotheses of the theorem built on them (`FirstTheoremIPZ` holds emptily). |
 | `ParFaithful` | What the joint model does not read from a part is fixed by what it reads. | A named hypothesis. |
 | `ExactWaits` | Every wait takes a sure time. | A named hypothesis; random waits are left out there. |
 
@@ -96,8 +97,8 @@ lists it here.
 | `Acyclic`, `PaperLaws` | The paper's game form in which no state can recur, with the paper's laws. | Forms with recurring states are left out. |
 | `paperC` | The capability is the mean of `γ^τ`, `τ` the first time at which the goal holds. A goal that holds at the start counts 1. | |
 | `LossNotMadeUp` | One person's loss from the level `x` to `x₀` is not made up by any gains of a given number of others. | The number and the levels are arguments; the bound is a theorem. |
-| `MenuOptimal` | A menu size is optimal among a given set of sizes if none of them gives more power. | |
-| `AxiomP5aSMEq` | The axiom on delays of present power, asked only between situations with equally many counted people. | The paper's wording, without this condition, stands beside it. |
+| `MenuOptimal` | A menu size is optimal among a given set of sizes if none of them gives a larger sum over the goals. | |
+| `AxiomP5aSMEq` | The axiom (P5a), on a common factor on all capabilities, asked only between situations with equally many counted people. | The paper's wording, without this condition, stands beside it. |
 
 ## 11. Responsibility
 
@@ -147,7 +148,7 @@ The readings are in `notes/hierarchy-metric.md`, Sections 1 and 6. In short:
 | `FleetZeroForm`, `FleetAddForm`, `fleetW`, `KindForm` | The forms that the axioms leave: F⁰, the plain sum, weights for the robots, a weight for each kind of robot. | Side by side with F. |
 | `AxiomSP8off`, `KindAddOff` | Additivity for one robot up to a constant. | As stated in the note, additivity leaves no weights. |
 | `StratSetting.WFSupp`, `CellsIndep` | The laws of a setting are asked at outcomes that can occur, and independence only for the cells. | Stronger hypotheses, as in the note, imply these. |
-| `Uncompensable` | A robot's loss of `δ` at the level `x` is not made up by gains of `k` others within a given range. | |
+| `Uncompensable` | All robots have the value `x`; the loss of `δ` by one is not made up by any gains of `k` others within a given range. | |
 | `AttCaps`, `AttAxioms`, `PrevAxioms` | The axioms behind the two forms of one robot's steerability. Lists in which every capability is 0 are left out, since no real value is possible there. | |
 | `overseerModel` | The choice of one robot's behaviour as a model of one round, whose goals are the robot's cells and the set of all states. | Without the last goal it lies outside the domain. |
 | `EventBehaviour`, `EventGoalMet` | A prevention goal is read event by event (ruling 52): the robot's behaviour in an event is the ordered list of its moves there. The event in progress is not counted. | Counting the event in progress; goals by single moves. The recursions and Proposition 3 hold for both starts. |
