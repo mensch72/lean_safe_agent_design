@@ -33,6 +33,7 @@ variable {S : GameSig} {X K D : Type}
 * `hG`: `G` satisfies the rank law
 * `P`: the property of states
 * `h`: `P` holds at a state if it holds at the landing state of every move from it
+* `x`: the state (bound in the result)
 
 The result is `∀ x, P x`. -/
 theorem rank_induction [Zero K] (G : EventGameForm S X K D) (hG : G.RankLaw) (P : X → Prop)
@@ -188,7 +189,7 @@ theorem occ_support_inv [Semiring K] (G : EventGameForm S X K D) (σ : StatePoli
   by_contra hc
   apply hy
   have hxy : x ≠ y := fun h => hc (h ▸ hx)
-  have hp : (Meas.pure x : Meas K X) y = 0 := by simp [Meas.pure, Finsupp.single_apply, hxy]
+  have hp : (Meas.pure x : Meas K X) y = 0 := by simp [Meas.pure, hxy]
   rw [occ_eq G σ hG hσ, Finsupp.add_apply, hp, zero_add,
     ← Finsupp.lapply_apply (R := K), FD.map_expect,
     expect_moveLaw_congr G σ hσ x _ (fun _ => (0 : K)) fun m hm hs => ?_]
