@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 22:06 UTC)
+## Resume here (25 December 2026, 22:20 UTC)
 
 - **State.** `main` is at merge batch 45 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -19,25 +19,29 @@ Keep this file current: update it whenever the state changes, and push.
   open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
-  agent GF4 (since 21:43 UTC; brief `drafts/briefs-2026-12-24/goal-free-5.md`, working copies in
-  `drafts/task-klyubin/gf4/`): the proof that the axioms with the mean of order `β` hold for no
-  other metrics than `betweenPower β ζ r`; its files in the main checkout are
-  `Trial/GoalFree/Mean*.lean`, and it may change `RegBasics`, `RegDraws`, `RegWords`, `RegCopies`
-  and `RegLots` there. The helper sessions A and B are idle. After a usage limit the container is
-  new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three minutes after the resets at the
-  full hour) starts the main session again; it is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) What is left of ruling 122: merge GF4's result; then put the theorem
-  `family_iff` into `Trial/GoalFree/Family.lean`: the option axioms, some mean after a lot that is
-  seen, and `AxiomLotNoGain` hold exactly for `familyPower β ζ r`. It is finished in
-  `drafts/task-klyubin/wip/Family.lean`, with GF4's theorem as a hypothesis; and prove the formula
-  with a price `κ = ζ − 1 + 1/β` for the whole family (`Bent.lean` has the case `β = 1`). Section 9
-  of the private paper (`drafts/paper-power/`) has the results of batch 43 and went to the user at
-  21:24 UTC; its paragraph on this family is to be brought up to date. Optional: a theorem that
-  links the closed-loop capacity of `RevealingGoals/` with `klyubin` of a play. (2) The paper draft:
-  the authors are open, and the general readings of the axioms are to be entered. (3) The open
-  points of the pool (`notes/axiom-pool.md`, Section 9), and second rounds of the tasks 6.1 and 6.6
-  (their states in `plan.md`). Without an owner: task 3.9; the eight claims at the end of the event
-  with the repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of
+  agent GF4 (since 21:43 UTC, resumed at 22:08 UTC after a restart of the container; brief
+  `drafts/briefs-2026-12-24/goal-free-5.md`, working copies in `drafts/task-klyubin/gf4/`): the
+  proof that the axioms with the mean of order `β` hold for no other metrics than `betweenPower β ζ
+  r`; its files in the main checkout are `Trial/GoalFree/Mean*.lean` (not `MeanOrder.lean`), and it
+  may change `RegBasics`, `RegDraws`, `RegWords`, `RegCopies` and `RegLots` there. The helper
+  sessions A and B are idle. After a usage limit the container is new: the hourly scheduled task
+  "Wave 12 watchdog" (minute 3, three minutes after the resets at the full hour) starts the main
+  session again; it is to follow the minute of the resets if that moves.
+- **Next, in this order.** (1) Batch 46, ready in the main checkout and in
+  `drafts/task-klyubin/wip/`: `Trial/GoalFree/BetweenFirst.lean` (the first-order condition at a
+  best law) and `BetweenBent.lean` (each metric of the family is the best regularised empowerment
+  over all changes of the chances at the price `1/β + ζ − 1`; the prices that the axioms allow are
+  exactly those of at least `ζ`); its register entries are being written. (2) What is left of ruling
+  122: merge GF4's result; then put the theorem `family_iff` into `Trial/GoalFree/Family.lean`: the
+  option axioms, some mean after a lot that is seen, and `AxiomLotNoGain` hold exactly for
+  `familyPower β ζ r`. It is finished in `drafts/task-klyubin/wip/Family.lean`, with GF4's theorem
+  as a hypothesis. Section 9 of the private paper (`drafts/paper-power/`) has the family as Section
+  9.6 and is to follow each step. Optional: a theorem that links the closed-loop capacity of
+  `RevealingGoals/` with `klyubin` of a play. (3) The paper draft: the authors are open, and the
+  general readings of the axioms are to be entered. (4) The open points of the pool
+  (`notes/axiom-pool.md`, Section 9), and second rounds of the tasks 6.1 and 6.6 (their states in
+  `plan.md`). Without an owner: task 3.9; the eight claims at the end of the event with the repaired
+  axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of
   `notes/constrained-rules.md`, last section; the open points of `drafts/task-births/REPORT.md` (the
   mean per human and the critical level characterised); from S9A: exact beliefs for the Bayes
   filter, and soundness of macro aspirations from a relation of two models; the points under "What
