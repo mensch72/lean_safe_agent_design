@@ -43,6 +43,9 @@ import Trial.Examples.PowerRoundWF
 import Trial.Groups.GroupInfoEx
 import Trial.Groups.Pooling
 import Trial.Groups.PoolingEx
+import Trial.Levels.BracketLike
+import Trial.Levels.BracketRead
+import Trial.Levels.BracketSaddle
 import Trial.Levels.Entity
 import Trial.Levels.Hierarchy
 import Trial.Levels.HierarchyOptions
@@ -57,6 +60,9 @@ import Trial.Levels.HierarchyOptionsWF
 import Trial.Levels.HierarchyWF
 import Trial.Levels.HierarchyWeight
 import Trial.Levels.Revision
+import Trial.Levels.UpdateAccum
+import Trial.Levels.UpdateDrop
+import Trial.Levels.UpdateStep
 import Trial.Measurable.Clock
 import Trial.Measurable.Embed
 import Trial.Measurable.Form
@@ -262,8 +268,14 @@ import Trial.Power.PolicyModelTree1
 import Trial.Power.PolicyModelTree1Change
 import Trial.Power.PolicyModelTree1Commit
 import Trial.Power.PolicyModelVolume
+import Trial.Power.RandCells
+import Trial.Power.RandCount
+import Trial.Power.RandCountIff
 import Trial.Power.RandDisc
 import Trial.Power.RandLow
+import Trial.Power.RandMetric
+import Trial.Power.RandMetricIff
+import Trial.Power.RandMetricSure
 import Trial.Power.RandTime
 import Trial.Power.Relabel
 import Trial.Power.RelabelCountW
@@ -302,6 +314,7 @@ import Trial.Power.SMSplitGoalSit
 import Trial.Power.SMSplitGoalUnit
 import Trial.Power.SMSplitGoalVerdict
 import Trial.Power.SemiMarkovExamples
+import Trial.Power.SemiMarkovMetric
 import Trial.Power.SemiMarkovModel
 import Trial.Power.SemiMarkovReadings
 import Trial.Power.SemiMarkovWay

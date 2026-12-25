@@ -5209,10 +5209,11 @@ user's choice among the candidates. Until then a formula appears here only as a 
   long-term power `∞`, is included, with no further number (`metricAxiomsTop_iff_unique`,
   `Trial/Power/WholeMetricTop.lean`). Births and deaths: four versions at one moment and three rules
   over time stand side by side with verdict tables (`Trial/Power/Births*.lean`; the note, Section
-  6). SemiMarkov models are read as hierarchies (`Trial/Power/SemiMarkovWay.lean`). Waits with any
-  law, exponential clocks included (`RandTime`, `Trial/Power/RandTime.lean`): the rule for
-  long-term power is characterised (`WholeLow.lowRand_iff`, `RandLow.lean`); the count and the
-  whole metric are left.
+  6). Waits with any law, exponential clocks included (`RandTime`): the theorem holds there too,
+  again for exactly one choice of the six numbers (`timeMetricAxioms_iff_unique`,
+  `Trial/Power/Rand*.lean`). For SemiMarkov models it gives the four levels in recursive form
+  (`timeMetricAxioms_semiMarkov`, `SemiMarkovMetric.lean`). Left: landings with infinitely many
+  values, recurrence, models that are uncertain among several.
 
 *Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
 axioms in the library, as reviewed at Checkpoint 2; the necessity results for the levels GAC, IP and
@@ -5572,6 +5573,14 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
   non-emptiness and, for inputs kept from before a refinement, accumulation. The optima are taken
   state by state, so the theorems assume that the optimising mover's information map determines the
   state (default; question D11).
+  State (25 December 2026, trial, for review): proved for coarse models in which every step is read
+  by a function of the later values (`Trial/Levels/BracketRead.lean`, `BracketSaddle.lean`,
+  `BracketLike.lean`). Lower and upper readings give lower and upper values of γ and μ at every
+  state and after every option (`coarse_gamma_mu_bracket`). Where every draw is made from one state,
+  the optima taken state by state are optima over state policies (`optValue_saddle`,
+  `isLeast_coarseGamma`, `isLeast_coarseMu`). Ranges of the likelihood do not determine its
+  differences, by an example over ℚ (`not_RangesDetermineDifference`). Open: the refined model as a
+  model of its own, and the identity with γ and μ of the tree view.
 - 6.5 Consistency under updates: a refinement reduces back to the old model, exactly or inside its
   brackets, under the hypotheses of task 6.4. For linear metrics under fixed policies a local
   refinement leaves the rest of a coarse model unchanged. For minimum and maximum metrics and for
@@ -5580,6 +5589,13 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
   (default; question C21). Design counterexample over ℚ: the example `ex:drop` of the older
   nested-model draft, in which replacing a kept summary on refinement lowers the computed value, so
   that monotonicity needs accumulation.
+  State (25 December 2026, trial, for review): proved for the same models
+  (`Trial/Levels/UpdateStep.lean`, `UpdateAccum.lean`, `UpdateDrop.lean`). With the sub-model's own
+  input every coarse state has the refined value (`optValue_subInput`); a state from which the
+  refined step cannot be reached keeps its value for every input (`optValue_unreached`); a narrower
+  bracket at a step gives narrower brackets at all states (`optValue_refine_bracket`). The example
+  `ex:drop` is a theorem (`not_ReplaceNarrows`: −1/2 falls to −11/5), and with accumulated inputs
+  every sequence of refinements narrows the bracket (`accumulate_bracket`).
 - 6.6 Entities as players (Section 5.1): realisability of a coarse player's behaviour by its members
   (exactness), one-sided bounds otherwise; the members' power quantities as inputs of a metric at
   that blind spot (ruling 16) for entities that stand for several humans; an entity's responsibility

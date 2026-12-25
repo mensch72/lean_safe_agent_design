@@ -4743,6 +4743,19 @@ receiver's sensor reads, in two variants side by side: the sender's record, or a
 sender under the receiver's model of it (`Trial/Mind/ShareEvent.lean`). Neither assumes that
 messages are free of cost or true; question C20 is not touched.
 
+**Wave 12, main session (25 December 2026): task 3.12 for durations with any law.** The axioms are
+stated in a local form, on one function per level that a metric follows on every hierarchy
+(`TimeMetricAxioms`, `Trial/Power/RandMetric.lean`), and no longer on the values on hierarchies, as
+in `MetricAxiomsUnit`: the statements are shorter, and the proof needs no realisation of data.
+"Longer wait" is read as "by every time the arrival is at least as likely". Both are listed in
+`notes/definitions-settled.md`, Section 14.
+
+**Wave 12, S6B round 1 (25 December 2026): tasks 6.4 and 6.5.** A refinement is a reader of a coarse
+step, not a spliced model; optima are taken state by state (question D11, default). What is
+bracketed is γ and μ, not the degrees (question C24, default). Kept inputs are accumulated (question
+C21, default); that replacing them can lower a bound is proved (`Trial/Levels/Bracket*.lean`,
+`Update*.lean`).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

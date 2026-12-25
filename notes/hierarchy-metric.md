@@ -40,7 +40,8 @@ in Lean with the standard axioms, **[by hand]**, **[open]**.
    recur there. Then the sum is the solution of the linear system only if it is finite: one state
    with two loops of capability 9/10 and `ζ = 2` has an infinite sum, while the system has the
    solution −50/31 [by hand].
-2. *Laws with finite support.* An exponential duration is no model here. Nothing normalises a law;
+2. *Laws with finite support.* An exponential duration is no model here; with durations of any law
+   (`RandTime`) it is one, `notes/weighted-metric.md`, Section 2. Nothing normalises a law;
    that entry and exit laws are probabilities is part of `Hierarchy.Sound`.
 3. *What a waypoint of the compound model is.* The note's equation sums over the landing `x′` of
    the finest model and the settled situation `s′`, its text says `(a, s′)`. Both readings are

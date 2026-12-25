@@ -171,6 +171,9 @@ The axioms that hold exactly for this metric (`notes/weighted-metric.md`; none i
 | The unit of the power of one player (`AxiomBits`) | halving a chance costs one bit | |
 | The unit of long-term power | a constant power is its own long-term power (`AxiomSteady`), or up to one constant (`AxiomSteadyUnit`) | |
 | A move whose duration has any law (`WholeLow.AxiomLawOnly`) | only the joint law of the time and of the later long-term power counts, not how the model lists its branches | without it, the durations may also be read by something other than their probabilities |
+| "A longer wait does not count more", for random waits (`TimeCountAxioms.sooner`) | the arrival is at least as likely by every time | longer in the mean; or for sure waits only, as in the list for laws with finitely many values |
+| The axioms for durations with any law (`TimeMetricAxioms`) | for each of the four levels there is one function of the data that the level reads, the same on all hierarchies, and the axioms speak of these functions | axioms on the values on hierarchies, as in `MetricAxiomsUnit`. Every list of data with positive volumes occurs on some hierarchy, so the local form asks for no more [by hand]. |
+| The duration of a sequence of pieces (`RandTime.ofWait`) | the sum of independent times with the laws of the pieces | pieces that depend on each other |
 | "This axiom does not follow from the others" (`WholeMetric.OnlyBreaks`) | some power metric with (P0) and (L0) meets the other 30 axioms and not the list | (P0) and (L0) themselves are not tested in this way |
 | Which human lives which life (`Lives.AxiomLives`, `Lives.AxiomHumans`) | Only the number of humans who live each life counts; the numbers `ω_h` of the players go with the lives. | the same in each situation, taken alone (`Lives.AxiomMoments`), which asks for more; two players may exchange their lives whatever their numbers (`Lives.AxiomSwapPlayers`), which contradicts "split" (`Lives.not_swapPlayers`) |
 | `WholeLow.TopAxioms`, `MetricAxiomsTop` | The axioms where long-term power may be `∞`, at an edge after which nothing comes. Raising a later value to `∞` raises the long-term power; `∞ + c = ∞`. | Steady state, "more present power is more" and "no compensation" are asked for real later values only; for `∞` the second follows (`topRule_monoPower_top`). |
@@ -230,3 +233,13 @@ An open point does not hold up work: the default is used, or the variants stand 
 | Is (GR) an axiom or a rule for the yardstick? | An axiom, with the exact condition as a theorem. |
 | Forms that end in the middle of an event. | Only completed events are steps of a prevention goal. |
 | Responsibility when people outside the group choose at random. | A research question; no definition. |
+
+## 19. Coarse models and their brackets
+
+`Trial/Levels/`.
+
+| Definition | Meaning taken | Other readings |
+|---|---|---|
+| `EventGameForm.optValue` | Every step of a coarse model is read by some function of the later values: the model's own law, an input, a sub-model, or one end of a bracket. Players who optimise choose state by state, so they see the state. | Optima over policies. The two agree where every draw is made from one state (`optValue_saddle`). |
+| `EventGameForm.coarseGamma`, `coarseMu` | The guaranteed likelihood γ and the minimax likelihood μ of a set of terminal states, as such optima. Which players are open is an argument. | γ and μ on the tree view of a refined model. |
+| `StepUpdate.Sound` | New inputs of a step are functions that hold for all later values. | Numbers that hold for the present values only (`optValue_kept_number`). |

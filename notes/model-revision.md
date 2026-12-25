@@ -463,7 +463,16 @@ Neither blocks the step, since the statements are written for every value of the
   (finding 7).
 - Consistency under updates (task 6.5): the values above the pair change, the values below do not
   (`readValue_below`); what is said of inputs computed upstream is not in this step.
+  *State (25 December 2026, trial):* done where a refinement is a reader of the step
+  (`Trial/Levels/Update*.lean`). With the sub-model's own input every coarse state has the refined
+  value; states that do not reach the step keep theirs. For optima taken state by state the old and
+  the new bracket are nested. If a kept input is replaced, the lower bound can fall
+  (`not_ReplaceNarrows`); if inputs are accumulated, every sequence of refinements narrows the
+  bracket (`accumulate_bracket`).
 - Responsibility: the degrees, γ and μ, perfect information (task 6.4; question C24).
+  *State (25 December 2026, trial):* γ and μ of a set of terminal states are bracketed at every
+  state and after every option (`Trial/Levels/Bracket*.lean`). Their differences, and so the
+  degrees, are not determined by the ranges (`not_RangesDetermineDifference`).
 - Sequence goals across the pair (finding 8); candidate (iii), the vector of moments for ρ ≠ 1;
   metrics that are not linear in the weight of a step.
 - Belief updating (Stage 5; the other half of plan Section 5.7); EMPO metrics on models with

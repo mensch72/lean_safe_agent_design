@@ -4,8 +4,9 @@
 main theorem: `Trial/Power/WholeMetric.lean`, `WholeMetricIff.lean`, `WholeMetricNumbers.lean`,
 `WholeMetricRound.lean`; independence of the axioms: `WholeMetricClauses.lean`,
 `WholeMetricRival.lean`, `WholeMetricIndep.lean`; the parts: `WholeCount*.lean` (the count),
-`WholeAgg*.lean` (all players), `WholeLow*.lean` (long-term power). Tags: **[Lean]** proved with the
-standard axioms and no `sorry`, **[by hand]**, **[open]**.
+`WholeAgg*.lean` (all players), `WholeLow*.lean` (long-term power); durations with any law:
+`Rand*.lean`, `SemiMarkovMetric.lean`. Tags: **[Lean]** proved with the standard axioms and no
+`sorry`, **[by hand]**, **[open]**.
 
 No axiom here is required, and the note does not rate the axioms or the versions (rulings 46, 109
 and 119 of `DECISIONS.md`). It says which axioms tell the versions apart.
@@ -80,6 +81,36 @@ at the edge the long-term power is real, and nothing changes (`MetricAxiomsTop.c
 edge it is `∞` only where every play reaches such an edge without any time passing
 (`topRule_eq_top_iff` **[Lean]**, for one move). Files: `Trial/Power/WholeLowTop*.lean`,
 `WholeMetricTop.lean`.
+
+**Durations with any law.** The same holds if every wait in the models, until a waypoint or of a
+move, may have any law on `[0, ∞)` (`RandTime`); the landings still have finitely many values.
+**[Lean]** (`timeMetricAxioms_iff_unique`): *a power metric on these hierarchies meets the axioms
+`TimeMetricAxioms` if and only if there is exactly one choice of the six numbers for which it is the
+metric of Section 1, where a random wait `D` of a move is discounted by `E[e^(−ω_r D)]`.* If all
+waits are numbers it is the metric of the first theorem (`timeMetric_sure`). The axioms are those of
+Sections 3 to 6 in a local form: for each level there is one function of the data that this level
+reads, the same on all hierarchies, and the axioms speak of these four functions. Two of them read
+differently:
+
+* "Longer wait" compares random waits: if by every time the arrival is at least as likely, the
+  waypoint does not count less (`TimeCountAxioms.sooner`).
+* For long-term power only the joint law of the time and of the later power counts, one axiom more
+  (`WholeLow.AxiomLawOnly`, Section 6).
+
+The step from finitely many values to any law puts a law between two laws on a grid, one sooner and
+one later, whose discounted probabilities meet in the limit (`RandCells.lean`). That no axiom can be
+left out is shown for laws with finitely many values only; for all laws it is **[open]**.
+
+**Exponential clocks.** A model of the SemiMarkov domain is such a hierarchy with one model: the
+wait of a round is a mixture of sums of fixed durations, exponential clocks and cut clocks, and its
+law may depend on the state, on all actions and on the next state. There the axioms give, at every
+state that is not terminal (`timeMetricAxioms_semiMarkov` **[Lean]**, for positive weights),
+
+* `V_h(s) = 1 + ∑_c (Ψ(c)/p₀)^(1−ζ) C_h(c)^ζ V_h(c)` over the next states `c`, where `C_h(c)` is the
+  mean of `e^(−ω_H D)` on the event that the round ends at `c` while `h` aims at `c`;
+* `2^(−η L(s)) = E[κ (1 − β) 2^(−η P(s)) + β 2^(−η L(c))]`, where `β` is the mean of `e^(−ω_r D)`
+  given the state, the actions and the next state `c`. A clock of the rate `Λ` contributes the
+  factor `Λ/(Λ + ω_r)`.
 
 ## 3. The axioms on the count
 
@@ -279,8 +310,8 @@ who live where the sum is taken, (C) those who live where `L` is evaluated, at a
 ## 8. What is open
 
 * Models with recurrence, infinitely many players, landings with infinitely many values, and models
-  that are uncertain among several. Durations with any law: the long-term rule is done (Section 6),
-  the count and the whole metric are not.
+  that are uncertain among several. Durations with any law are covered (Section 2); whether each
+  axiom is needed there is not examined.
 * Births and deaths, beyond Section 6: the mean, the critical level and the rules (A) and (C) are
   compared, but not characterised by lists of axioms; the powers in the counterexamples are given,
   not computed from goals. On a hierarchy every player counts in every situation and for the same

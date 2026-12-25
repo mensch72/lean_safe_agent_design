@@ -204,7 +204,7 @@ variable {Hy : Hierarchy ℝ ℝ H A Ar ι St} {Vbar : H → Sit ι St → ℝ}
 
 /-- **The hand-overs end at settled situations.**
 
-* `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `Hy`: the hierarchy (implicit)
 * `hh`: hand-overs lower the rank
 * `s`: the situation
@@ -212,7 +212,8 @@ variable {Hy : Hierarchy ℝ ℝ H A Ar ι St} {Vbar : H → Sit ι St → ℝ}
 * `hs'`: the law of the settled situation from `s` charges `s'`
 
 The result is `Hy.hand s' = none`. -/
-theorem settle_settled (hh : Hy.HandLaw) (s : Sit ι St) {s' : Sit ι St}
+theorem settle_settled {D : Type} {Hy : Hierarchy ℝ D H A Ar ι St} (hh : Hy.HandLaw)
+    (s : Sit ι St) {s' : Sit ι St}
     (hs' : s' ∈ (Hy.settle s).support) : Hy.hand s' = none := by
   classical
   induction hn : Hy.rank s using Nat.strong_induction_on generalizing s with

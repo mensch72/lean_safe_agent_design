@@ -142,7 +142,7 @@ theorem exists_capRead (hb : BaseLaws Φ (WayDatum.Fits ψ)) (hζ0 : 0 < ζ)
     (h3 : CountAxiom.exchange.OnData Φ (WayDatum.Fits ψ)) :
     ∃ ω : ℝ, 0 ≤ ω ∧ ∀ μ, IsWaitLaw μ → lawGain Φ μ = capRead ζ ω μ := by
   refine reading_subst (B := lawGain Φ) hζ0 (lawGain_now hζ) (hb.lawGain_conv hζ)
-    (lawGain_longer h1) (lawGain_some hζ h2) fun μ μ' ν hμ hμ' hs hs' e => ?_
+    (lawGain_longer h1) (lawGain_some hζ h2) fun μ μ' ν hμ hμ' _ hs hs' e => ?_
   refine congrArg (· - 1) (h3 ⟨1, 1, 0, 1⟩ μ μ' ν 0 (lawDatum_fits hμ) (lawDatum_fits hμ')
     (lawDatum_fits hs) (lawDatum_fits hs') (fun a ha => absurd ha (Multiset.notMem_zero a)) ?_)
   exact sub_left_injective e

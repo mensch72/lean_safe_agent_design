@@ -3,34 +3,34 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 13:23 UTC)
+## Resume here (25 December 2026, 13:51 UTC)
 
-- **State.** `main` is at merge batch 27 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 28 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   and 4 are complete: Checkpoint 3 (`checkpoints/CHECKPOINT-3.md`), audited in five passes, and
   Checkpoint 4 (`checkpoints/CHECKPOINT-4.md`), audited in two; of Stage 4 task 4.2 is done for the
-  variants 0 to 4 and 4.4 for metrics that read a model at its waypoints. The definitions are in the
-  trial, for review. Rulings of 25 December: 116 (decision 1), 117 (questions one at a time, only
-  what the main session cannot decide), 118 (no version of the robot's rule is singled out; versions
-  are told apart by axioms), 119 (the code base recommends nothing on normative grounds, at most on
-  technical ones; normative recommendations are reserved for papers). No question to the user is
-  open that holds work up.
+  variants 0 to 4 and 4.4 for metrics that read a model at its waypoints. The claims audit for
+  Checkpoint 5 is done (`drafts/audit-5/`), its corrections and the note come next. The definitions
+  are in the trial, for review. Rulings of 25 December: 116 (decision 1), 117 (questions one at a
+  time, only what the main session cannot decide), 118 (no version of the robot's rule is singled
+  out; versions are told apart by axioms), 119 (the code base recommends nothing on normative
+  grounds, at most on technical ones; normative recommendations are reserved for papers). No
+  question to the user is open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
-  AU6 (claims audit of `notes/mind.md` for Checkpoint 5 and of `notes/analyst.md` for Checkpoint 8;
-  `drafts/audit-5/`), S6B (tasks 6.3 and 6.5; `Trial/Levels/Disc*.lean`,
-  `Trial/Levels/Update*.lean`; `drafts/task-s6b/`). The main session extends the theorem on the
-  complete weighted metric to waits with any law (`drafts/task-anylaw/`; next file
-  `Trial/Power/RandCount.lean`). S5F is finished and retired. The private paper draft has its second
-  round (`drafts/paper-power/`, `REPORT-round2.md`). The helper sessions A and B are idle. After a
-  usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three
-  minutes after the resets at the full hour) starts the main session again; it is to follow the
-  minute of the resets if that moves.
-- **Next, in this order.** The theorem on the weighted metric for waits with any law: the count, the
-  whole metric, SemiMarkov models as a special case (plan task 3.12). The report of AU6, then the
-  note of Checkpoint 5. The report of S6B: review, merge, notes. A third round of the private paper
-  draft (compile, cut). Without an owner: tasks 3.9, 6.4, 6.6 and 8.1; the eight claims at the end
-  of the event with the repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open
-  items of `notes/constrained-rules.md`, Section 10; the open points of
+  S6C (tasks 6.3 and 7.4, errors of discretised and truncated models; `Trial/Levels/Discrete*.lean`,
+  `Trial/Measurable/Truncate*.lean`; `drafts/task-s6c/`). AU6 and S6B have delivered
+  (`drafts/audit-5/REPORT.md`, `drafts/task-s6b/REPORT-round1.md`) and are retired. The main session
+  applies the corrections of the audit and writes the note of Checkpoint 5. The private paper draft
+  has its second round (`drafts/paper-power/`, `REPORT-round2.md`). The helper sessions A and B are
+  idle. After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog"
+  (minute 3, three minutes after the resets at the full hour) starts the main session again; it is
+  to follow the minute of the resets if that moves.
+- **Next, in this order.** The corrections of the claims audit (`drafts/audit-5/fix-1.py` to
+  `fix-7.py`) and the note of Checkpoint 5. The report of S6C: review, merge, notes. The scope
+  sentence of the published note (durations of any law are covered now). A third round of the
+  private paper draft (compile, cut). Without an owner: tasks 3.9, 6.6 and 8.1; the eight claims at
+  the end of the event with the repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8);
+  the open items of `notes/constrained-rules.md`, Section 10; the open points of
   `drafts/task-births/REPORT.md` (the mean per human and the critical level characterised). An
   objection of the user to a row of `notes/definitions-settled.md` reopens its definition (ruling
   117).
@@ -69,7 +69,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 27 below.
+  of the merge batches 1 to 28 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -669,6 +669,14 @@ Keep this file current: update it whenever the state changes, and push.
   session (task 3.12; `Trial/Power/RandDisc.lean`, `RandLow.lean`): for moves whose duration has any
   law the rule for long-term power is characterised by its axioms and one more, that only the joint
   law of the time and of the later power counts.
+- **Merge batch 28 (25 December, GATE-OK at 13:51 UTC): the weighted metric for durations of any
+  law; brackets on coarse models.** The main session (plan task 3.12; `Trial/Power/RandCount.lean`,
+  `RandCells.lean`, `RandCountIff.lean`, `RandMetric*.lean`, `SemiMarkovMetric.lean`): the axioms
+  characterise the complete weighted metric also where every duration has any law, exponential
+  clocks included, again for exactly one choice of the six numbers; for SemiMarkov models the four
+  levels in recursive form. S6B (tasks 6.4 and 6.5; `Trial/Levels/Bracket*.lean`, `Update*.lean`):
+  brackets for optima taken state by state and for γ and μ, nested under refinement; replacing a
+  kept input can lower a bound, accumulated inputs only narrow the bracket.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

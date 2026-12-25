@@ -508,8 +508,8 @@ theorem reading_subst {B : Meas ℝ ℝ → ℝ} {ζ : ℝ} (hζ : 0 < ζ)
     (hconv : ∀ μ ν, IsWaitLaw μ → IsWaitLaw ν → B (waitConv μ ν) = B μ * B ν)
     (hanti : ∀ d e : ℝ, 0 ≤ d → d ≤ e → B (Meas.pure e) ≤ B (Meas.pure d))
     (hsome : ∃ d : ℝ, 0 < d ∧ 0 < B (Meas.pure d))
-    (hsub : ∀ μ μ' ν, IsWaitLaw μ → IsWaitLaw μ' → IsWaitLaw (μ + ν) → IsWaitLaw (μ' + ν) →
-      B μ = B μ' → B (μ + ν) = B (μ' + ν)) :
+    (hsub : ∀ μ μ' ν, IsWaitLaw μ → IsWaitLaw μ' → IsWaitLaw ν → IsWaitLaw (μ + ν) →
+      IsWaitLaw (μ' + ν) → B μ = B μ' → B (μ + ν) = B (μ' + ν)) :
     ∃ ω : ℝ, 0 ≤ ω ∧ ∀ μ, IsWaitLaw μ → B μ = Meas.expect μ (discExp ω) ^ ζ := by
   obtain ⟨ω, hω, hs⟩ := exists_rate_rpow hζ hnow hconv hanti hsome
   refine ⟨ω, hω, fun μ hμ => ?_⟩
@@ -534,9 +534,9 @@ theorem reading_subst {B : Meas ℝ ℝ → ℝ} {ζ : ℝ} (hζ : 0 < ζ)
         rw [mass_smul, Meas.mass_pure, mul_one]
       have m3 : Meas.mass (Meas.expect ν (discExp ω) • (Meas.pure 0 : Meas ℝ ℝ)) =
           Meas.expect ν (discExp ω) := by rw [mass_smul, Meas.mass_pure, mul_one]
-      have e1 := hsub _ _ ν w1 w2 hμ (isWaitLaw_add w2 hν (by rw [m2]; linarith))
+      have e1 := hsub _ _ ν w1 w2 hν hμ (isWaitLaw_add w2 hν (by rw [m2]; linarith))
         (by rw [hs p d hp.le hp1 hd, hnow _ hq0 (hqp.trans hp1), Real.mul_rpow hp.le ha0])
-      have e2 := hsub ν _ ((p * discExp ω d) • Meas.pure 0) hν w3
+      have e2 := hsub ν _ ((p * discExp ω d) • Meas.pure 0) hν w3 w2
         (isWaitLaw_add hν w2 (by rw [m2]; linarith))
         (isWaitLaw_add w3 w2 (by rw [m2, m3]; linarith [hν0.2])) ih
       rw [e1, add_comm, e2, ← add_smul, Meas.expect_add, Meas.expect_smul, Meas.expect_pure,
