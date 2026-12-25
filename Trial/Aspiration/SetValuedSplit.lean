@@ -72,7 +72,7 @@ theorem setSum_singleton (d : FinDist K α) (f : α → V) :
 * `a`: the point
 
 The result is `∑ w` over the entries `(a, w)` of `l`. -/
-def wAt [DecidableEq α] (l : List (α × K)) (a : α) : K :=
+def listWeightAt [DecidableEq α] (l : List (α × K)) (a : α) : K :=
   ((l.filter fun q => q.1 = a).map Prod.snd).sum
 
 omit [LinearOrder K] in
@@ -88,18 +88,18 @@ the difference.
 * `a`: the point whose value is changed
 * `c`: the new value at `a`
 
-The result is `∑ w • (f[a ↦ c]) a' = ∑ w • f a' + wAt l a • (c - f a)` over `l`. -/
+The result is `∑ w • (f[a ↦ c]) a' = ∑ w • f a' + listWeightAt l a • (c - f a)` over `l`. -/
 theorem list_sum_update [DecidableEq α] (l : List (α × K)) (f : α → V) (a : α) (c : V) :
     (l.map fun q => q.2 • Function.update f a c q.1).sum
-      = (l.map fun q => q.2 • f q.1).sum + wAt l a • (c - f a) := by
+      = (l.map fun q => q.2 • f q.1).sum + listWeightAt l a • (c - f a) := by
   induction l with
-  | nil => simp [wAt]
+  | nil => simp [listWeightAt]
   | cons q l ih =>
     by_cases hq : q.1 = a
-    · have hw : wAt (q :: l) a = q.2 + wAt l a := by simp [wAt, hq]
+    · have hw : listWeightAt (q :: l) a = q.2 + listWeightAt l a := by simp [listWeightAt, hq]
       simp only [List.map_cons, List.sum_cons, ih, hw, hq, Function.update_self]
       module
-    · have hw : wAt (q :: l) a = wAt l a := by simp [wAt, hq]
+    · have hw : listWeightAt (q :: l) a = listWeightAt l a := by simp [listWeightAt, hq]
       simp only [List.map_cons, List.sum_cons, ih, hw, Function.update_of_ne hq]
       module
 
@@ -112,9 +112,9 @@ theorem list_sum_update [DecidableEq α] (l : List (α × K)) (f : α → V) (a 
 * `h0`: the hypothesis that every weight of `l` is `≥ 0`
 * `a`: the point
 
-The result is `0 ≤ wAt l a`. -/
-theorem wAt_nonneg [IsStrictOrderedRing K] [DecidableEq α] (l : List (α × K))
-    (h0 : ∀ p ∈ l, 0 ≤ p.2) (a : α) : 0 ≤ wAt l a := by
+The result is `0 ≤ listWeightAt l a`. -/
+theorem listWeightAt_nonneg [IsStrictOrderedRing K] [DecidableEq α] (l : List (α × K))
+    (h0 : ∀ p ∈ l, 0 ≤ p.2) (a : α) : 0 ≤ listWeightAt l a := by
   apply List.sum_nonneg
   intro w hw
   obtain ⟨q, hq, rfl⟩ := List.mem_map.1 hw
@@ -127,11 +127,11 @@ theorem wAt_nonneg [IsStrictOrderedRing K] [DecidableEq α] (l : List (α × K))
 * `[DecidableEq α]`: equality of points is decided
 * `l`: the list of weighted points
 * `a`: the point
-* `h`: the hypothesis `wAt l a ≠ 0`
+* `h`: the hypothesis `listWeightAt l a ≠ 0`
 
 The result is an entry `q` of `l` with `q.1 = a` and `q.2 ≠ 0`. -/
-theorem exists_of_wAt_ne_zero [DecidableEq α] (l : List (α × K)) (a : α) (h : wAt l a ≠ 0) :
-    ∃ q ∈ l, q.1 = a ∧ q.2 ≠ 0 := by
+theorem exists_of_listWeightAt_ne_zero [DecidableEq α] (l : List (α × K)) (a : α)
+    (h : listWeightAt l a ≠ 0) : ∃ q ∈ l, q.1 = a ∧ q.2 ≠ 0 := by
   by_contra hno
   apply h
   apply List.sum_eq_zero
@@ -178,17 +178,18 @@ theorem list_merge [IsStrictOrderedRing K] (F : α → Set V) :
       obtain ⟨v, hv, rfl⟩ := Set.mem_smul_set.1 ha
       obtain ⟨f', hf', hsum⟩ := list_merge F l h0l hCl b hb
       have hp0 : 0 ≤ p.2 := h0 p (by simp)
-      have hW : 0 ≤ wAt l p.1 := wAt_nonneg l h0l p.1
-      have hs : 0 < p.2 + wAt l p.1 := add_pos_of_pos_of_nonneg (lt_of_le_of_ne hp0 (Ne.symm hp)) hW
+      have hW : 0 ≤ listWeightAt l p.1 := listWeightAt_nonneg l h0l p.1
+      have hs : 0 < p.2 + listWeightAt l p.1 :=
+        add_pos_of_pos_of_nonneg (lt_of_le_of_ne hp0 (Ne.symm hp)) hW
       have hconv : Convex K (F p.1) := hC p (by simp) hp
-      set c : V := (p.2 + wAt l p.1)⁻¹ • (p.2 • v + wAt l p.1 • f' p.1) with hc
-      have hcs : (p.2 + wAt l p.1) • c = p.2 • v + wAt l p.1 • f' p.1 := by
+      set c : V := (p.2 + listWeightAt l p.1)⁻¹ • (p.2 • v + listWeightAt l p.1 • f' p.1) with hc
+      have hcs : (p.2 + listWeightAt l p.1) • c = p.2 • v + listWeightAt l p.1 • f' p.1 := by
         rw [hc, smul_smul, mul_inv_cancel₀ hs.ne', one_smul]
       have hcF : c ∈ F p.1 := by
-        by_cases hW0 : wAt l p.1 = 0
+        by_cases hW0 : listWeightAt l p.1 = 0
         · rw [hc, hW0, add_zero, zero_smul, add_zero, smul_smul, inv_mul_cancel₀ hp, one_smul]
           exact hv
-        · obtain ⟨q, hq, hq1, hq2⟩ := exists_of_wAt_ne_zero l p.1 hW0
+        · obtain ⟨q, hq, hq1, hq2⟩ := exists_of_listWeightAt_ne_zero l p.1 hW0
           have hfq : f' p.1 ∈ F p.1 := by
             have := hf' q hq hq2
             rwa [hq1] at this
@@ -207,8 +208,8 @@ theorem list_merge [IsStrictOrderedRing K] (F : α → Set V) :
           · exact hf' q hq hq0
       · simp only [List.map_cons, List.sum_cons, Function.update_self]
         rw [list_sum_update, hsum]
-        have : p.2 • c + (b + wAt l p.1 • (c - f' p.1))
-            = (p.2 + wAt l p.1) • c - wAt l p.1 • f' p.1 + b := by module
+        have : p.2 • c + (b + listWeightAt l p.1 • (c - f' p.1))
+            = (p.2 + listWeightAt l p.1) • c - listWeightAt l p.1 • f' p.1 + b := by module
         rw [this, hcs]
         abel
 
