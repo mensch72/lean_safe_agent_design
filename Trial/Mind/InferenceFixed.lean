@@ -1,4 +1,4 @@
-import Trial.Mind.InferenceTower
+import Trial.Mind.InferenceFuel
 
 /-!
 # Trial: the linear form of a fixed procedure (plan task 2.7)
@@ -27,8 +27,8 @@ The proof pairs the recursion with the occupation measure of the form with a min
   state may be drawn anew from the belief at the decision (the tower law);
 * `sophFixed_succ_eq`: at a memory that is a probability, one step of the recursion is the mean,
   over the memory, of the cost and the value after the next move on the form with a mind;
-* `sophFixed_fuel`: a horizon at least the ranks of all states held possible does not change the
-  value (compare `sophV_fuel`, for any decision rule, with ranks below the horizon).
+* `sophFixed_fuel` (`Trial/Mind/InferenceFuel.lean`): a horizon at least the ranks of all states
+  held possible does not change the value.
 -/
 
 namespace SafeAgents
@@ -171,99 +171,6 @@ theorem sophFixed_succ_eq [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Wai
         FinDist.expect_map]
     · simp only [zero_add, add_zero]
   rw [hL, hR, FinDist.expect_add_fun, FinDist.expect_add_fun, expect_draws_decBelief G hG b hb.1 φ]
-
-/-! ### The horizon -/
-
-/-- **a horizon at least the rank of every state that the memory holds possible does not change the
-value of a fixed procedure**, for a rule that believes only successors at the readings of moves.
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
-  the model
-* `Ω`: the readings
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field of weights
-* `[WaitWF D]`: well-formedness of the laws of waiting times
-* `V`: the values
-* `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over `K`
-* `G`: the model
-* `σ`: the state policy
-* `see`: the sensor
-* `U`: the updating rule
-* `r`: the agent
-* `cost`: the cost
-* `pol`: the procedure
-* `hG`: `G` is well formed
-* `hσ`: σ is a policy at the draws of `G`
-* `hpol`: for every memory the procedure is a policy
-* `Poss`: the states that a memory holds possible, a relation
-* `hPoss`: a memory holds every state of its support as a measure possible
-* `hU`: at `(G, σ, see)` and the reading of a move, a state that the updated memory holds possible
-  is a successor of a state that the memory held possible
-* `n`: the horizon (bound in the result)
-* `b`: the memory (bound in the result)
-
-The result is: if every state that `b` holds possible has a rank at most `n`, then
-`sophFixed … n b = sophFixed … (n + 1) b`. -/
-theorem sophFixed_fuel [Field K] [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D]
-    {V : Type} [AddCommMonoid V] [Module K V] (G : EventGameForm S X K D)
-    (σ : StatePolicy S X K) (see : Sensor S X Ω) (U : UpdateRule S X K D Ω) (r : S.M)
-    (cost : FinDist K X → S.E → S.B → S.A → V) (pol : FinDist K X → S.E → S.B → FinDist K S.A)
-    (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) (hpol : ∀ μ, Profile.IsPolicy (pol μ))
-    (Poss : FinDist K X → X → Prop) (hPoss : ∀ b x, b.toFinsupp x ≠ 0 → Poss b x)
-    (hU : ∀ b m x', G.IsMove m → Poss (U G σ see b (see.ofMove m)) x' →
-      ∃ x, Poss b x ∧ G.Succ x x') :
-    ∀ (n : ℕ) (b : FinDist K X), (∀ x, Poss b x → G.rank x ≤ n) →
-      sophFixed G σ see U r cost pol n b = sophFixed G σ see U r cost pol (n + 1) b := by
-  intro n
-  induction n with
-  | zero =>
-    intro b hb
-    rw [sophFixed, sophFixed, sophV_zero, sophV_succ, FinDist.expect_bind,
-      ← FinDist.expect_toFinsupp, normalise_toFinsupp, Meas.expect_smul,
-      Meas.expect_congr (g := fun _ => (0 : V)) fun x hx => ?_]
-    · rw [expect_const_meas, smul_zero, smul_zero]
-    · have ht := isTerminal_of_rank_eq_zero G σ hG hσ x
-        (Nat.le_zero.1 (hb x (hPoss b x (Finsupp.mem_support_iff.1 hx))))
-      simp only [FinDist.expect, List.isEmpty_iff.1 ht, List.map_nil, List.sum_nil]
-  | succ n ih =>
-    intro b hb
-    have key : ∀ m, G.IsMove m → sophFixed G σ see U r cost pol n (U G σ see b (see.ofMove m))
-        = sophFixed G σ see U r cost pol (n + 1) (U G σ see b (see.ofMove m)) := by
-      intro m hm
-      refine ih _ fun x' hx' => ?_
-      obtain ⟨x, hx, m', hm', hs, hd⟩ := hU b m x' hm hx'
-      have h1 := hG.rank_lt m' hm'
-      have h2 := hb x hx
-      rw [hs, hd] at h1
-      omega
-    rw [sophFixed, sophFixed, sophV_succ, sophV_succ]
-    refine FinDist.expect_congr _ _ _ fun q hq hq0 => ?_
-    obtain ⟨x, -, hx⟩ := FinDist.Charges.of_bind ⟨q.2, hq, hq0⟩
-    obtain ⟨⟨e, y⟩, w⟩ := q
-    simp only
-    split_ifs with h
-    · have hi : G.infoAt e y = G.info r y := by rw [infoAt, h]
-      refine FinDist.expect_congr _ _ _ fun a ha ha0 => ?_
-      simp only [sophQ]
-      congr 1
-      refine FinDist.expect_congr _ _ _ fun ω hω hω0 => ?_
-      -- a predicted reading is the reading of a move
-      obtain ⟨y', hy', hω'⟩ := FinDist.Charges.of_bind ⟨ω.2, hω, hω0⟩
-      obtain ⟨p, ⟨v, hv, hv0⟩, rfl⟩ := FinDist.charges_map_iff.1 (FinDist.charges_reweight hy')
-      obtain ⟨hv, hpe⟩ := List.mem_filter.1 hv
-      simp only [decide_eq_true_eq] at hpe
-      obtain ⟨x₁, -, hx₁⟩ := FinDist.Charges.of_bind ⟨v, hv, hv0⟩
-      obtain ⟨x', hx', hs⟩ := FinDist.charges_map_iff.1 hω'
-      have hmove : G.IsMove ⟨x₁, e, p.2, a.1, x'⟩ := by
-        refine ⟨by rw [← hpe.1]; exact hx₁, ?_, hx'⟩
-        show a.1 ∈ S.menu e (G.infoAt e p.2)
-        rw [← hpe.1, hpe.2, hpe.1, hi]
-        exact (hpol b).onMenu e _ a.1 ⟨a.2, by rw [← hi]; exact ha, ha0⟩
-      have := key _ hmove
-      simp only [Sensor.ofMove, hs] at this
-      exact this
-    · refine FinDist.expect_congr _ _ _ fun a ha ha0 => ?_
-      refine FinDist.expect_congr _ _ _ fun x' hx' hx'0 => ?_
-      exact key ⟨x, e, y, a.1, x'.1⟩ ⟨hx, hσ.onMenu _ _ _ ⟨a.2, ha, ha0⟩, ⟨x'.2, hx', hx'0⟩⟩
 
 /-! ### The linear form -/
 
