@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 16:39 UTC)
+## Resume here (25 December 2026, 17:06 UTC)
 
 - **State.** `main` is at merge batch 37 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,16 +17,23 @@ Keep this file current: update it whenever the state changes, and push.
   metrics are more likely to meet). No question to the user is open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
-  AU8 (claims audit of `notes/axiom-pool.md` and of Section 11 of `notes/constrained-rules.md`;
-  `drafts/audit-7/`). Briefs: `drafts/briefs-2026-12-24/`, `axiom-pool.md`, `axiom-pool-2.md`,
-  `audit-pool.md`. All packages of the pool (K1 to K7) are done. The main session goes on with the
-  constrained rules and the private paper draft. The helper sessions A and B are idle. After a usage
-  limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three minutes
-  after the resets at the full hour) starts the main session again; it is to follow the minute of
-  the resets if that moves.
-- **Next, in this order.** The findings of AU8 (`drafts/audit-7/`). Then the private paper draft,
-  whose third round is done (`drafts/paper-power/`: 20 pages of main text; left: a reading by the
-  main session, three wrong names in `claims.md`, the proofs of the Propositions 4 to 6 of the EMPO
+  G1 (general readings of candidate axioms on several humans, folder `drafts/task-pool/g1/`) and G2
+  (general readings on one human over several rounds, `drafts/task-pool/g2/`), both by the brief
+  `drafts/briefs-2026-12-24/pool-general.md`; resumed at 17:04 UTC after the reset of 17:00 UTC. The
+  independent audit of the pool (`drafts/audit-7/`) is done, and its 49 corrections of the texts are
+  in `main`. The main session has two new files in the main checkout, not yet committed (copies in
+  `drafts/task-pool/wip/`): `Trial/AxiomPool/OthersJoined.lean` (players who join or are taken over,
+  with the numbers of humans they stand for) and `Trial/AxiomPool/OptionsPrevent.lean` (to attain
+  and to prevent, with volumes and times); it also gives the constants of three axioms in the
+  statements (`AcrossHumans.lean`, `ChannelsNumbers.lean`). The helper sessions A and B are idle.
+  After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3,
+  three minutes after the resets at the full hour) starts the main session again; it is to follow
+  the minute of the resets if that moves.
+- **Next, in this order.** Merge batch 38: the files named above and those of G1 and G2 (their
+  reports first), then the pool's note, registers and the private catalogue
+  (`drafts/axiom-candidates/`; the user gets the new overview). Then the private paper draft, whose
+  third round is done (`drafts/paper-power/`: 20 pages of main text; left: a reading by the main
+  session, a compilation with scalable fonts, the proofs of the Propositions 4 to 6 of the EMPO
   paper), and the open points of the pool (`notes/axiom-pool.md`, Section 9). Without an owner:
   tasks 3.9, 6.1 and 6.6; the eight claims at the end of the event with the repaired axioms
   (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of `notes/constrained-rules.md`,
@@ -67,7 +74,6 @@ Keep this file current: update it whenever the state changes, and push.
   task if the minute of the resets has moved; two more scheduled tasks wake the helper sessions A
   and B, which are idle. An agent whose context has grown beyond about 250 000 tokens is retired
   after its round, and a fresh one continues from its report. The machine is restarted during the
-  pauses: background scripts die, among them the heartbeat below.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11, which
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
