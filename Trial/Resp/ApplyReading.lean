@@ -1,4 +1,5 @@
 import Trial.Resp.ApplyReach
+import Trial.Resp.ApplyNode
 
 /-!
 # Trial: the variants 1 and 3 read in the closed model (task 4.2)
@@ -11,7 +12,10 @@ well-formed model they are conditional probabilities of the closed model (`condL
   movers and the resolutions of ambiguity under which the node is possible;
 * `viewRf_odquws_isGreatest`: the forward responsibility of variant 3 (influence) at a decision
   node is the greatest difference of two such conditional probabilities, given one node that the
-  mover cannot tell from it, when only the choices of the group change.
+  mover cannot tell from it, when only the choices of the group change;
+* `viewRf_odquws_isGreatest_closed`: the same with the partial histories of the possible draws of
+  decision moves with the label in place of the nodes, so that the set speaks of the closed model
+  only.
 
 The backward and forward responsibility of variant 1 are built from `γ` (`Rb_lbods`, `Rf_lbods`,
 `dgamma_eq`), so the first statement reads both.  The claims name their measure; no main measure
@@ -189,6 +193,89 @@ theorem viewRf_odquws_isGreatest (hG : G.WF) (hπ : π.IsPolicy)
       (treeRes G opened π (occLabels G opened x₀) (G.rank x₀) ρ [] x₀))
     exact Responsibility.le_cmax Responsibility.ownerInfo _ Gr p _
       ((Responsibility.ownerInfo_mem_cls _ Gr hl q).2 hq)
+
+omit [IsStrictOrderedRing K] in
+/-- two events that mark the same node have the same probability, alone and together with the
+outcome set, so they give the same conditional probability.
+
+* `S`, `X`, `K`, `[Field K]`, `[LinearOrder K]`, `[DecidableEq K]`, `[DecidableEq X]`, `G`,
+  `opened`, `π`, `x₀`, `ε`, `[DecidablePred ε]`, `hG`, `hπ`: as in `isLeast_gamma_treeView`
+* `q`: the position of a node of the view
+* `P`, `P'`, `[DecidablePred P]`, `[DecidablePred P']`: two events and their decisions
+* `hm`, `hm'`: the hypotheses that they mark the node
+* `κ`: a pure profile of the opened movers
+* `ρ`: a resolution of ambiguity per history
+
+The result is `closedLike … κ P ρ = closedLike … κ P' ρ` and `condLike … κ ε P ρ =
+condLike … κ ε P' ρ`. -/
+theorem condLike_eq_of_marks (hG : G.WF) (hπ : π.IsPolicy)
+    (q : Responsibility.Path (treeView G opened π x₀)) (P P' : List (Move S X) → Prop)
+    [DecidablePred P] [DecidablePred P'] (hm : Marks P q) (hm' : Marks P' q)
+    (κ : Responsibility.Profile (treeSig S (occLabels G opened x₀))) (ρ : HistRes S X) :
+    closedLike G opened π (occLabels G opened x₀) κ P ρ (G.rank x₀) [] x₀ =
+        closedLike G opened π (occLabels G opened x₀) κ P' ρ (G.rank x₀) [] x₀ ∧
+      condLike G opened π x₀ κ ε P ρ = condLike G opened π x₀ κ ε P' ρ := by
+  have hocc : ∀ h', G.IsHistory x₀ h' → h'.length ≤ G.rank x₀ →
+      ∀ l ∈ G.decisionLabels opened h', l ∈ occLabels G opened x₀ := fun h' hh' hn l hl =>
+    (mem_occLabels G opened x₀ l).2 ⟨h', hh', hn, hl⟩
+  have h1 := (nodeProb_eq_closedLike G opened π _ hG hπ _ _ _ hocc q P hm κ ρ).symm.trans
+    (nodeProb_eq_closedLike G opened π _ hG hπ _ _ _ hocc q P' hm' κ ρ)
+  have h2 := (nodeProb_mul_likeAt_treeView G opened π hG hπ x₀ ∅ κ κ ρ q ε P hm).symm.trans
+    (nodeProb_mul_likeAt_treeView G opened π hG hπ x₀ ∅ κ κ ρ q ε P' hm')
+  simp only [ite_self] at h2
+  refine ⟨h1, ?_⟩
+  unfold condLike
+  rw [h1, h2]
+
+/-- **the forward responsibility of variant 3, in the closed model only** (influence): at a
+decision node with the label `l` it is the greatest difference of two conditional probabilities of
+the outcome set, given one and the same possible draw of a decision move with the label `l`, that
+a change of the group's choices makes.  No node of the tree occurs in the set.
+
+* `S`, `X`, `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq K]`,
+  `[DecidableEq X]`, `G`, `opened`, `π`, `x₀`, `ε`, `[DecidablePred ε]`, `hG`, `hπ`, `hL`: as in
+  `isLeast_gamma_treeView`
+* `Gr`: the group
+* `p`: a position of the view
+* `l`, `hl`: a label and the hypothesis that the node at `p` is a decision node with it
+
+The result is that `R_f(Gr; p)` for the measure `odquws (ownerInfos K)` (variant 3) is the
+greatest element of the set of the differences `condLike … κ ε s ρ - condLike … κ' ε s ρ`, where
+`s = PartHist.drawn k e y` is the partial history of some moves `k` and a draw `(e, y)` of a
+decision move of an opened mover with the label `l`, the pure profiles `κ` and `κ'` of the opened
+movers agree at the labels that the group does not own, and `s` has a probability that is not 0
+under `κ`, `ρ` and under `κ'`, `ρ`. -/
+theorem viewRf_odquws_isGreatest_closed (hG : G.WF) (hπ : π.IsPolicy)
+    (hL : G.NoAbsentMindedness opened x₀) (Gr : Responsibility.Group S.M)
+    (p : Responsibility.Path (treeView G opened π x₀))
+    (l : (treeSig S (occLabels G opened x₀)).Y) (hl : p.subtree.label? = some l) :
+    IsGreatest {v : K | ∃ (k : List (Move S X)) (e : S.E) (y : X)
+        (κ κ' : Responsibility.Profile (treeSig S (occLabels G opened x₀))) (ρ : HistRes S X),
+        G.isDecision opened e y = true ∧ G.label e y = l.1 ∧
+          (∀ l', treeOwner S (occLabels G opened x₀) l' ∉ Gr → κ l' = κ' l') ∧
+          closedLike G opened π (occLabels G opened x₀) κ (PartHist.drawn k e y).IsPrefix ρ
+            (G.rank x₀) [] x₀ ≠ 0 ∧
+          closedLike G opened π (occLabels G opened x₀) κ' (PartHist.drawn k e y).IsPrefix ρ
+            (G.rank x₀) [] x₀ ≠ 0 ∧
+          v = condLike G opened π x₀ κ ε (PartHist.drawn k e y).IsPrefix ρ -
+            condLike G opened π x₀ κ' ε (PartHist.drawn k e y).IsPrefix ρ}
+      (viewRf (Responsibility.odquws (Responsibility.ownerInfos K)) G opened π x₀ ε Gr p) := by
+  have h := viewRf_odquws_isGreatest G opened π x₀ ε hG hπ hL Gr p l hl
+  constructor
+  · obtain ⟨s, q, κ, κ', ρ, hq, hm, hag, h0, h0', hv⟩ := h.1
+    obtain ⟨s', hm', hs', -⟩ := nodeProb_treeView G opened π hG hπ x₀ q
+    obtain ⟨k, e, y, rfl, hdec, hle⟩ := hs' l hq
+    have h1 := condLike_eq_of_marks G opened π x₀ ε hG hπ q _ _ hm hm' κ ρ
+    have h2 := condLike_eq_of_marks G opened π x₀ ε hG hπ q _ _ hm hm' κ' ρ
+    rw [h1.1] at h0
+    rw [h2.1] at h0'
+    rw [h1.2, h2.2] at hv
+    exact ⟨k, e, y, κ, κ', ρ, hdec, hle, hag, h0, h0', hv⟩
+  · rintro v ⟨k, e, y, κ, κ', ρ, hdec, hle, hag, h0, h0', hv⟩
+    obtain ⟨q, ⟨l', hq, hl'⟩, hm⟩ :=
+      exists_node_of_possible G opened π x₀ hG hπ k e y hdec κ ρ h0
+    obtain rfl : l' = l := Subtype.ext (hl'.trans hle)
+    exact h.2 ⟨_, q, κ, κ', ρ, hq, hm, hag, h0, h0', hv⟩
 
 end Reading
 
