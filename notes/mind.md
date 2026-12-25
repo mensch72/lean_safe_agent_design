@@ -616,8 +616,22 @@ hidden from the humans too, the same metric is read on a second model (`HiddenSt
 goals that are sets of states, that model gives the same capability for one behaviour
 (`gac_hidden`), at most as much for the best behaviour (`hidden_best_le_mean`), and at most as much
 after the count with a natural exponent ζ (`hidden_powerCount_le`); after the logarithm neither
-order holds in general (`Landing.log_both_ways`, `Trial/Mind/HypothesesEx.lean`). Not done yet:
-sharing as an event, messages, and an example in which sharing changes estimated power.
+order holds in general (`Landing.log_both_ways`, `Trial/Mind/HypothesesEx.lean`). For the count as
+a function of given contributions the order holds for every real ζ ≥ 1 (`countReal_mean_le`,
+`HypothesesReal.lean`). Goals that are sequences of waypoints are not done.
+
+*Sharing as an event (task 5.5, second round; trial, for review).* Both characterisations of
+agreement hold for the beliefs that the filter computes (`filter_agree_iff_propOn`,
+`filter_agree_iff_scaledOn`, `Trial/Mind/ShareEvent.lean`). A sharing move has two variants.
+(V), a record that is shown: the receiver's sensor returns the record that the sender holds at that
+moment; the receiver's belief is then the belief given both records (`fwd_shown`). (M), a message:
+the sensor returns an action of the sender, which the receiver reads under its own model of the
+sender; the belief is reweighted by the probability of that action (`bayesStep_told`). If in this
+model only one record can send the message, and the message changes nothing else, (M) and (V) give
+the same belief (`told_eq_shown`). In the exact examples (`ShareEventEx.lean`) a wrong model of the
+sender takes the credence of the true record from 9/20 to 0 (`wrong_model`), and an exchange of all
+data changes two estimates of one person's power, from 33/20 and 29/20 to 43/24 and 17/11, so that
+their distance grows from 1/5 to 65/264 (`sharing_moves_estimates`).
 
 ### Each `sorry`
 

@@ -135,6 +135,9 @@ lists it here.
 | `RefersAfter`, `WellNested` | One program refers to another only after at least one move, and there is no endless chain of such references. | Programs that refer to each other in a circle have a meaning only as a fixed point; such constructions are marked. |
 | `Mind.powerUnderCredence` | "The power under uncertainty" is the mean, under the AI player's credence, of a metric that is computed for each hypothesis. | The same metric on a model in which the hypothesis is hidden from the humans too (`Mind.HiddenStart.form`). |
 | `Mind.agree_iff_propOn`, `Mind.agree_iff_scaledOn` | "The same belief after every record of positive probability": positive under both priors, or positive under at least one. | The mix of the two readings, which gives a false statement. |
+| `Mind.shownBy` | Sharing as a record that is shown: the receiver sees the record that the sender holds when it shares, so not what the sender learns by the sharing move itself. | `Mind.toldBy`, a message. |
+| `Mind.toldBy`, `Mind.TalksBy` | A message is an action of the sender from its menu. The receiver reads it under its own model of the sender, in which the law of the message depends on the sender's record only. | Neither variant assumes that messages are free of cost or true. |
+| `Mind.MessageOnly` | The message changes nothing in the world but what the receiver knows. | Messages with side effects; there `told_eq_shown` is not claimed. |
 
 ## 13. Aspirations
 
@@ -167,6 +170,7 @@ The axioms that hold exactly for this metric (`notes/weighted-metric.md`; none i
 | A state modelled as two (`AxiomV6State`) | the two parts share the chance in proportion to their volumes | an action modelled as two (`AxiomV6Act`), whose copies share the chance or not |
 | The unit of the power of one player (`AxiomBits`) | halving a chance costs one bit | |
 | The unit of long-term power | a constant power is its own long-term power (`AxiomSteady`), or up to one constant (`AxiomSteadyUnit`) | |
+| A move whose duration has any law (`WholeLow.AxiomLawOnly`) | only the joint law of the time and of the later long-term power counts, not how the model lists its branches | without it, the durations may also be read by something other than their probabilities |
 | "This axiom does not follow from the others" (`WholeMetric.OnlyBreaks`) | some power metric with (P0) and (L0) meets the other 30 axioms and not the list | (P0) and (L0) themselves are not tested in this way |
 | Which human lives which life (`Lives.AxiomLives`, `Lives.AxiomHumans`) | Only the number of humans who live each life counts; the numbers `ω_h` of the players go with the lives. | the same in each situation, taken alone (`Lives.AxiomMoments`), which asks for more; two players may exchange their lives whatever their numbers (`Lives.AxiomSwapPlayers`), which contradicts "split" (`Lives.not_swapPlayers`) |
 | `WholeLow.TopAxioms`, `MetricAxiomsTop` | The axioms where long-term power may be `∞`, at an edge after which nothing comes. Raising a later value to `∞` raises the long-term power; `∞ + c = ∞`. | Steady state, "more present power is more" and "no compensation" are asked for real later values only; for `∞` the second follows (`topRule_monoPower_top`). |

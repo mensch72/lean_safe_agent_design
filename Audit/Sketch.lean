@@ -86,6 +86,7 @@ import Trial.Mind.CodeOrder
 import Trial.Mind.Embedded
 import Trial.Mind.HypothesesEx
 import Trial.Mind.HypothesesMean
+import Trial.Mind.HypothesesReal
 import Trial.Mind.Inference
 import Trial.Mind.InferenceBayes
 import Trial.Mind.InferenceCounter
@@ -96,6 +97,8 @@ import Trial.Mind.InferenceRule
 import Trial.Mind.InferenceSelf
 import Trial.Mind.InferenceTower
 import Trial.Mind.ShareAgree
+import Trial.Mind.ShareEvent
+import Trial.Mind.ShareEventEx
 import Trial.Models.Discount
 import Trial.Models.GoalExamples
 import Trial.Models.Goals
@@ -259,6 +262,8 @@ import Trial.Power.PolicyModelTree1
 import Trial.Power.PolicyModelTree1Change
 import Trial.Power.PolicyModelTree1Commit
 import Trial.Power.PolicyModelVolume
+import Trial.Power.RandDisc
+import Trial.Power.RandLow
 import Trial.Power.RandTime
 import Trial.Power.Relabel
 import Trial.Power.RelabelCountW

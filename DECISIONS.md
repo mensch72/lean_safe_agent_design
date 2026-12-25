@@ -4738,6 +4738,11 @@ the lumping relation that the library had; the trial adds maps that forget state
 the error when a map does not commute (`Trial/Analyst/`; `notes/analyst.md`). The bound for a
 capability is attained for every discount factor, misspecification and number of events.
 
+**Wave 12, S5F round 1 (25 December 2026): task 5.5, second round.** Sharing is an event that the
+receiver's sensor reads, in two variants side by side: the sender's record, or an action of the
+sender under the receiver's model of it (`Trial/Mind/ShareEvent.lean`). Neither assumes that
+messages are free of cost or true; question C20 is not touched.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

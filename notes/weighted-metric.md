@@ -179,6 +179,16 @@ chance before and after a wait are those of Kreps and Porteus (1978) on the time
 uncertainty is resolved. The proof holds for waits in any ordered commutative monoid with a positive
 element, so for real waits and for ticks.
 
+*Moves whose duration has any law* (`RandTime`: probabilities on `[0, ∞)`, exponential clocks
+included) are such a monoid too, with the sum of independent durations. There the axioms leave more
+discounts than Laplace transforms, for example the product of two of them (by hand), because they
+do not say that a random duration is a chance over sure ones. One more axiom says this, "only the
+joint law of time and later power counts". The list then holds exactly for the formula of Section 1
+with `E[e^(−ω_r D)]` as the discount of a random duration `D`, for some `η`, `κ`, `ω_r > 0`
+(`WholeLow.lowRand_iff`, `Trial/Power/RandLow.lean` **[Lean]**). No continuity is assumed: a
+discount that is multiplicative over independent durations, positive, below 1 and affine under
+chance is a Laplace transform (`RandTime.isDisc_affine_iff`, `RandDisc.lean` **[Lean]**).
+
 ### 6.1 Which human lives which life
 
 A player stands for `ω_h` humans, who act as one and fare alike. "It does not matter which human
@@ -268,8 +278,9 @@ who live where the sum is taken, (C) those who live where `L` is evaluated, at a
 
 ## 8. What is open
 
-* Models with recurrence, infinitely many players, laws with infinite support, and models that are
-  uncertain among several.
+* Models with recurrence, infinitely many players, landings with infinitely many values, and models
+  that are uncertain among several. Durations with any law: the long-term rule is done (Section 6),
+  the count and the whole metric are not.
 * Births and deaths, beyond Section 6: the mean, the critical level and the rules (A) and (C) are
   compared, but not characterised by lists of axioms; the powers in the counterexamples are given,
   not computed from goals. On a hierarchy every player counts in every situation and for the same
