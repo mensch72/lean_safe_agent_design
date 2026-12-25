@@ -304,7 +304,7 @@ theorem start_ne_zero_of_isBeliefAt [Field K] [LinearOrder K] [IsStrictOrderedRi
   have h0 := occ_start_ne_zero _ _ (withMind_rankLaw G see upd hG.rank_lt) hτ.onMenu
     (moveLaw_nonNeg _ _ (withMind_wf G see upd hG) hτ) (x₀, μ₀)
   have h1 := hbel x₀
-  rw [map_fst_fibre_apply] at h1
+  rw [map_fst_fibre_snd_apply] at h1
   rw [← h1] at h0
   exact ⟨left_ne_zero_of_mul h0, right_ne_zero_of_mul h0⟩
 
@@ -347,7 +347,7 @@ theorem rank_le_of_isBeliefAt [Field K] [LinearOrder K] [IsStrictOrderedRing K] 
   have hτ := mindPolicy_isPolicyAtDraws G see upd r pol σ hpol hσ
   have hM := (start_ne_zero_of_isBeliefAt G σ see upd r pol hG hσ hpol x₀ μ₀ b hbel).2
   have h2 := hbel x
-  rw [map_fst_fibre_apply] at h2
+  rw [map_fst_fibre_snd_apply] at h2
   exact occ_support_inv _ _ hHr hτ.onMenu (fun z => G.rank z.1 ≤ G.rank x₀)
     (fun m hm hs => ((hHr m hm).le).trans hs) (x₀, μ₀) le_rfl (x, μ₀)
     (by rw [← h2]; exact mul_ne_zero hx hM)
