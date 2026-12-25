@@ -10,3 +10,4 @@ import SafeAgents.Axiomatics.Classical
 import SafeAgents.Axiomatics.ClassicalProofs
 import SafeAgents.Axiomatics.ClassicalProofsShift
 import SafeAgents.Axiomatics.ClassicalProofsScale
+import SafeAgents.Axiomatics.ClassicalProofsLottery

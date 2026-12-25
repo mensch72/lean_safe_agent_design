@@ -9,9 +9,9 @@ of ruling 86 (Section 10 there).  Nothing here changes the core or another trial
 * **Decidable equality of weighted lists**, by the entries (`finDistDecEq`; finding 2: the core
   states none).
 * **The two candidate updating rules** (ruling 86 (b)).  The posterior rule `cirlStep` (likelihood
-  `lik`, then normalise; the conditional probability of Section 2: `IsUtilBelief`,
-  `cirlStep_exact`, statement, task 5.3), and the tilted rule `tiltStep` (likelihood, weight of
-  the wait and stopping factor: `tilt`; Section 3.3).
+  `lik`, then normalise; the conditional probability of Section 2: `IsUtilBelief`; the theorem
+  `cirlStep_exact` is in `Trial/CIRL/BeliefPost.lean`), and the tilted rule `tiltStep`
+  (likelihood, weight of the wait and stopping factor: `tilt`; Section 3.3).
 * **The belief form** (Section 4.2).  `beliefForm` (the world, a memory and the source of the last
   move), `beliefPolicy` (the rule at the own moves, the predictive law elsewhere), `memPolicy`,
   `beliefValue` (the tilted contribution `tiltReward`, factor `tiltFactor` and final value
@@ -20,7 +20,7 @@ of ruling 86 (Section 10 there).  Nothing here changes the core or another trial
   `measFilter`, and the posterior's own carrier `postFilter`; `IsTilted`, `RespectsMeaning`,
   `ReadsMeaning`; `histFilter_isTilted`, `tiltFilter_isTilted`, `measFilter_isTilted`,
   `respectsMeaning_of_isTilted`; `memValue_congr`, `beliefValue_congr` (the congruence lemmas
-  of L1); `beliefValue_eq_mean` (the reduction).
+  of L1); the reduction `beliefValue_eq_mean` is in `Trial/CIRL/BeliefMean.lean`.
 * **Route A** (Section 5.2).  `UtilMeaning.pullMem`, `DrawKeeps`, `clampTo`, `tiltMemRule`,
   `otherTilt`, `routeAValue`; `tiltMemRule_onMenu`, `routeA_eq_routeM`.
 
@@ -152,40 +152,6 @@ belief), whose landing updates the belief by `cirlStep own σ` (`Mind.withMind`)
 def cirlForm [Field K] (G : EventGameForm S X K D) (own : S.M → Bool)
     (σ : Γ → StatePolicy S X K) : EventGameForm S ((X × Γ) × FinDist K Γ) K D :=
   Mind.withMind (withLabel G Γ) worldSensor (cirlStep own σ)
-
-/-- statement (task 5.3): **the posterior rule is exact**.  On the form with the label and the
-memory written by `cirlStep` from the prior, under the behaviour of the label of the state, the
-memory is a posterior of the label: of the image of the occupation measure restricted to the
-states with that memory, mixed over the prior.  The own movers behave alike under every label.
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
-* `Γ`: the labels
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
-* `[DecidableEq K]`, `[DecidableEq Γ]`: weights and labels are compared (beliefs as memories)
-* `[WaitWF D]`: the well-formedness of the laws of waiting times
-* `G`: the event game form of the world
-* `hG`: `G` is well formed
-* `own`: the AI player's own movers
-* `σ`: the behaviour given each label
-* `hσ`: every `σ θ` is a policy at the draws of `G`
-* `hown`: the own movers' behaviour does not depend on the label
-* `prior`: the prior on the labels, also the first memory
-* `hprior`: the prior is a probability
-* `x₀`: the start state of the world
-* `μ`: a memory (a belief)
-
-The result is that `μ` is a posterior (`Mind.IsPosteriorOf`) of the law of the label on the
-states with memory `μ` (open, `sorry`). -/
-theorem cirlStep_exact [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
-    [DecidableEq Γ] [WaitWF D] (G : EventGameForm S X K D) (hG : G.WF) (own : S.M → Bool)
-    (σ : Γ → StatePolicy S X K) (hσ : ∀ θ, (σ θ).IsPolicyAtDraws G)
-    (hown : ∀ θ θ' e y, own (S.owner e) = true → σ θ e y = σ θ' e y) (prior : FinDist K Γ)
-    (hprior : prior.IsProb) (x₀ : X) (μ : FinDist K Γ) :
-    Mind.IsPosteriorOf μ.toFinsupp
-      (Meas.map (fun z => z.1.2) (Mind.fibre Prod.snd
-        (prior.expect fun θ => Mind.occ (cirlForm G own σ) (fun e z => σ z.1.2 e z.1.1)
-          ((x₀, θ), prior)) μ)) := by
-  sorry
 
 /-! ### Section 3.3: the tilted rule -/
 
@@ -929,47 +895,6 @@ theorem beliefValue_congr [Field K] (G : EventGameForm S X K D) (hG : G.RankLaw)
       exact congrArg (fun j => Meas.bind j _) (hN μ μ' hμ)
   refine (FinDist.expect_congr _ _ _ fun a ha hwa => ?_).trans (expect_eq_of_toFinsupp hpol _)
   exact hland a.1 (hon p.1.1 (p.1.2, (μ, x)) a.1 ⟨a.2, ha, hwa⟩)
-
-/-- **the reduction** (Section 4.2): if the filter follows the tilted rule, the value of the
-belief form at a state is the mean of the values of the labels over the normalised meaning of
-its memory, for non-negative data; at the start, with the prior as the first meaning, this is
-the value of the assistance game for the rule
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
-* `Γ`: the labels
-* `Mem`: the memories
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
-* `G`: the event game form of the world
-* `hG`: the rank law of `G`
-* `𝒰`: the utility family
-* `own`: the AI player's own movers
-* `F`: the filter
-* `σ`: the behaviour given each label
-* `hσ`: each `σ θ` charges only menu actions of `G`
-* `hσn`: each `σ θ` has no negative weight
-* `rule`: the AI player's rule
-* `hr`: the rule charges only menu actions
-* `hpre`: the pre-event kernel of `G` has no negative weight
-* `hland`: the landing kernel of `G` has no negative weight
-* `hdisc`: every discount of a wait is `≥ 0`, under every label
-* `hfac`: every stopping factor is `≥ 0`, under every label
-* `hF`: `F` follows the tilted rule
-* `z`: the state of the belief form
-* `hz`: the meaning of the memory of `z` has no negative weight
-
-The result is `beliefValue … z = ∑_θ b̂(θ) memValue … θ z`, with `b̂` the normalised meaning of
-the memory of `z` (open, `sorry`). -/
-theorem beliefValue_eq_mean [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (G : EventGameForm S X K D) (hG : G.RankLaw) (𝒰 : UtilFamily S X K D Γ) (own : S.M → Bool)
-    (F : Mind.Filter (Move S X) Mem K Γ) (σ : Γ → StatePolicy S X K) (hσ : ∀ θ, (σ θ).OnMenu G)
-    (hσn : ∀ θ e y, (σ θ e y).NonNeg) (rule : Mem → S.E → S.B → FinDist K S.A)
-    (hr : RuleOnMenu rule) (hpre : ∀ x, (G.pre x).NonNeg) (hland : ∀ e y a, (G.land e y a).NonNeg)
-    (hdisc : ∀ θ m, 0 ≤ (𝒰.meaning θ).disc (G.hold m))
-    (hfac : ∀ θ m, 0 ≤ (𝒰.meaning θ).factor m) (hF : IsTilted G 𝒰 own σ F)
-    (z : X × (Mem × X)) (hz : (F.bel z.2.1).NonNeg) :
-    beliefValue G 𝒰 own F σ rule z
-      = (Mind.normalise (F.bel z.2.1)).expect fun θ => memValue G 𝒰 own F σ rule θ z := by
-  sorry
 
 /-! ### Section 5.2: route A, the rule writes the belief with its action -/
 

@@ -19,7 +19,8 @@ the instant path read with it, and the two claims.
   `not_SMGoalSplitExposure`, `not_SMGoalInstPathStepEndClaim`).  The counter-model is the chain
   of one link of duration 1 with the weight 2.
 * The repairs restrict the claims to situations with unit weights
-  (`SMGoalSplitExposureUnit`, `SMGoalInstPathStepEndClaimUnit`).  They are stated, `[open]`.
+  (`SMGoalSplitExposureUnit`, `SMGoalInstPathStepEndClaimUnit`).  They are stated here and
+  proved in `Trial/Power/SMSplitGoalVerdict.lean`.
 -/
 
 namespace SafeAgents
@@ -211,7 +212,7 @@ def SMGoalInstPathStepEndClaim : Prop :=
 
 /-- **The repair of `SMGoalSplitExposure`**: the claim for the situations with unit weights
 (the only ones that a goal-coupled split with unit weights can have, `GoalSplitOf.unit`).
-`[open]`
+Proved: `smGoalSplitExposureUnit` (`Trial/Power/SMSplitGoalVerdict.lean`).
 
 The claim has no parameters; the result is that proposition. -/
 def SMGoalSplitExposureUnit : Prop :=
@@ -219,7 +220,7 @@ def SMGoalSplitExposureUnit : Prop :=
     σ.IsPlay x hist → σ.GoalStepExposed x hist
 
 /-- **The repair of `SMGoalInstPathStepEndClaim`**: the claim for the situations with unit
-weights.  `[open]`
+weights.  Proved: `smGoalInstPathStepEndClaimUnit` (`Trial/Power/SMSplitGoalVerdict.lean`).
 
 The claim has no parameters; the result is that proposition. -/
 def SMGoalInstPathStepEndClaimUnit : Prop :=

@@ -3,6 +3,14 @@ import Trial.Aspiration.Rule
 import Trial.Aspiration.RuleGuarantee
 import Trial.Aspiration.SetValued
 import Trial.Aspiration.SetValuedSplit
+import Trial.CIRL.Belief
+import Trial.CIRL.BeliefAlg
+import Trial.CIRL.BeliefDefect
+import Trial.CIRL.BeliefMean
+import Trial.CIRL.BeliefPost
+import Trial.CIRL.Kitchen
+import Trial.CIRL.KitchenBelief
+import Trial.CIRL.Utility
 import Trial.CoreSketch.Views
 import Trial.Examples.Design
 import Trial.Examples.EvalRemedy
@@ -13,6 +21,9 @@ import Trial.Examples.PowerPolicyModel
 import Trial.Examples.PowerRound
 import Trial.Examples.PowerRoundPaper
 import Trial.Examples.PowerRoundWF
+import Trial.Levels.Hierarchy
+import Trial.Levels.HierarchyWF
+import Trial.Levels.HierarchyWeight
 import Trial.Levels.Revision
 import Trial.Measurable.Clock
 import Trial.Measurable.Embed
@@ -25,6 +36,17 @@ import Trial.Measurable.ProofsLaws
 import Trial.Measurable.ProofsPath
 import Trial.Measurable.ProofsValue
 import Trial.Measurable.Stated
+import Trial.Mind.Belief
+import Trial.Mind.BeliefExact
+import Trial.Mind.BeliefFactor
+import Trial.Mind.BeliefMarkov
+import Trial.Mind.BeliefOcc
+import Trial.Mind.BeliefPath
+import Trial.Mind.BeliefRecall
+import Trial.Mind.Code
+import Trial.Mind.Embedded
+import Trial.Mind.Inference
+import Trial.Mind.InferenceOcc
 import Trial.Models.Discount
 import Trial.Models.GoalExamples
 import Trial.Models.Goals
@@ -77,6 +99,7 @@ import Trial.Power.CountSMFirst
 import Trial.Power.CountTree
 import Trial.Power.Data
 import Trial.Power.Embedding
+import Trial.Power.I6nI2aNot
 import Trial.Power.IPPointwise
 import Trial.Power.IPPointwiseGen
 import Trial.Power.IPPointwiseLog
@@ -89,7 +112,18 @@ import Trial.Power.LimitPTL
 import Trial.Power.Objects
 import Trial.Power.Operations
 import Trial.Power.OperationsProdCounter
+import Trial.Power.PolicyModel
+import Trial.Power.PolicyModelBinding
+import Trial.Power.PolicyModelCommit
+import Trial.Power.PolicyModelJoint
+import Trial.Power.PolicyModelSwitch
+import Trial.Power.PolicyModelTree1
 import Trial.Power.Relabel
+import Trial.Power.RelabelModels
+import Trial.Power.RelabelRound
+import Trial.Power.RelabelRoundClosure
+import Trial.Power.RelabelRoundCount
+import Trial.Power.RelabelRoundTL
 import Trial.Power.Round
 import Trial.Power.RoundCopy
 import Trial.Power.SMCounter
@@ -105,8 +139,10 @@ import Trial.Power.SMInstClaims
 import Trial.Power.SMLevels
 import Trial.Power.SMSplitGoal
 import Trial.Power.SMSplitGoalCover
+import Trial.Power.SMSplitGoalGac
 import Trial.Power.SMSplitGoalSit
 import Trial.Power.SMSplitGoalUnit
+import Trial.Power.SMSplitGoalVerdict
 import Trial.Power.SemiMarkovExamples
 import Trial.Power.SemiMarkovModel
 import Trial.Power.SemiMarkovReadings
@@ -123,6 +159,7 @@ import Trial.Resp.Examples
 import Trial.Resp.Recall
 import Trial.Resp.RecallCheck
 import Trial.Resp.Unfold
+import Trial.Resp.UnfoldClosed
 
 /-! Axiom audit of the trial definitions (`Trial/`), which are outside the main library: the same
 check as `Audit.Axioms`, for the modules under `Trial` that are imported here.  These are the trial

@@ -11,17 +11,17 @@ candidate axioms.
 
 * **Sensors and views.**  `Sensor`, `Sensor.ofMove`, `view`, `ownSensor`, `SeesOwnPlay`.
 * **The occupation measure** (L14).  `occ` through `linValue` with values in `Meas K X`; its
-  defining equation `occ_eq`; `occ_eq_pathLaw` (statement, task 5.2).
+  defining equation `occ_eq`; `occ_eq_pathLaw` (task 5.2, moved).
 * **The Bayes candidate in forward form.**  `bayesStep`, `fwd`, `fwdNormal` with
-  `fwdNormal_toFinsupp`; `viewMass`; `fwd_eq_viewMass` (statement, task 5.2).
+  `fwdNormal_toFinsupp`; `viewMass`; `fwd_eq_viewMass` (task 5.2, moved).
 * **The posterior in product form** (L9 (c)).  `IsPosteriorOf`, `normalise`,
   `normalise_isPosteriorOf`, `normalise_isProb`, `normalise_zero`, `normalise_fold`.
 * **The memory as a state component** (L2).  `MemoryOf`, `RecordsView`, `MemTicks`, `fibre`,
-  `IsBeliefAt`, `fibre_mass_le_one`, `fwd_eq_fibre` (statement, task 5.2), `withMind`,
+  `IsBeliefAt`, `fibre_mass_le_one`, `fwd_eq_fibre` (task 5.2, moved), `withMind`,
   `augment_wf`, `mindPolicy`, `ReadsMind`; `Filter`, `Filter.IsBayes`, `Filter.history`,
-  `Filter.exact` (statement, task 5.2); `reachableBeliefs`.
+  `Filter.exact` (task 5.2, moved); `reachableBeliefs`.
 * **The own policy** (question C19).  `bayesStepFree`, `fwdFree`, `fwdFree_update`, `WithinMem`,
-  `fwd_factor` (statement, task 5.2), `posterior_update`; the example `Forgetful`.
+  `fwd_factor` (task 5.2, moved), `posterior_update`; the example `Forgetful`.
 * **Updating rules.**  `UpdateRule`, `UpdateRule.run`, `Filter.Implements`; candidates `bayes`,
   `noUpdate`, `predictOnly`, `resetAt`, `partialBayes`; candidate axioms `AgreesAtPositive`,
   `ProductForm`, `StaysProb`, `OrderIndependent`, `PathConsistent`, `Filter.Ticks`; which
@@ -30,6 +30,12 @@ candidate axioms.
   `augmentInfo_step`, `perfectRecall_of_recordsView`.
 * **Hypotheses ϑ.**  `HypFixed`, `withRoot`, `withRoot_wf`, `pathLawFrom_withRoot`,
   `fwd_withRoot`; the example `Coin`, by the kernel.
+
+The statements marked "moved" (`occ_eq_pathLaw`, `fwd_eq_viewMass`, `fwd_eq_fibre`,
+`Filter.exact`, `fwd_factor`), `fibre_mass_le_one`, `perfectRecall_of_recordsView` and the
+results that rest on them (`posterior_update`, `bayes_pathConsistent`,
+`resetAt_pathConsistent`) are in the files `Trial/Mind/Belief*.lean` that import this one.
+This file has no `sorry`.
 -/
 
 namespace SafeAgents
@@ -429,29 +435,6 @@ theorem occ_eq [Semiring K] (G : EventGameForm S X K D) (σ : StatePolicy S X K)
 The result is the list `x₀ :: c.map Move.dst`. -/
 def visits (x₀ : X) (c : List (Move S X)) : List X := x₀ :: c.map Move.dst
 
-/-- statement (task 5.2): the occupation measure at `x` is the mass of the complete histories
-from `x₀` that pass through `x` (by the rank law, at most once).
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
-  the form
-* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: an ordered semiring of weights
-* `[WaitWF D]`: well-formedness of the laws of waiting times
-* `[DecidableEq X]`: the test `x ∈ visits x₀ c`
-* `G`: the form
-* `σ`: the state policy
-* `hG`: `G` is well formed
-* `hσ`: σ is a policy at the draws
-* `x₀`: the start state
-* `x`: the state counted
-
-The result is the equation of `occ G σ x₀ x` and the mass of those histories (stated, not proved).
--/
-theorem occ_eq_pathLaw [Semiring K] [PartialOrder K] [IsOrderedRing K] [WaitWF D] [DecidableEq X]
-    (G : EventGameForm S X K D) (σ : StatePolicy S X K) (hG : G.WF) (hσ : σ.IsPolicyAtDraws G)
-    (x₀ x : X) :
-    occ G σ x₀ x = ((G.pathLawFrom σ x₀).filter fun c => decide (x ∈ visits x₀ c)).mass := by
-  sorry
-
 /-! ### The filter in forward form (Section 2.2) -/
 
 section Forward
@@ -624,32 +607,6 @@ def viewMass [DecidableEq X] (x₀ : X) (o : List Ω) (x : X) : K :=
       EventGameForm.endState x₀ (c.take o.length) = x)).mass
 
 end Forward
-
-/-- **the filter theorem, forward form** (statement, task 5.2).
-
-The filter from the point mass at `x₀` gives `x` the mass `viewMass`.
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
-  the form
-* `Ω`: the readings
-* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: an ordered semiring of weights
-* `[WaitWF D]`: well-formedness of the laws of waiting times
-* `[DecidableEq Ω]`, `[DecidableEq X]`: the tests of the readings and of the end state
-* `G`: the form
-* `σ`: the state policy
-* `see`: the sensor
-* `hG`: `G` is well formed
-* `hσ`: σ is a policy at the draws
-* `x₀`: the start state
-* `o`: the readings
-* `x`: the state
-
-The result is `(fwd G σ see (FinDist.pure x₀) o) x = viewMass G σ see x₀ o x`. -/
-theorem fwd_eq_viewMass [Semiring K] [PartialOrder K] [IsOrderedRing K] [WaitWF D]
-    [DecidableEq Ω] [DecidableEq X] (G : EventGameForm S X K D) (σ : StatePolicy S X K)
-    (see : Sensor S X Ω) (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) (x₀ : X) (o : List Ω) (x : X) :
-    (fwd G σ see (FinDist.pure x₀) o).toFinsupp x = viewMass G σ see x₀ o x := by
-  sorry
 
 /-! ### The posterior in product form (Section 2.3; L9) -/
 
@@ -1316,59 +1273,6 @@ theorem fibreMass_eq_table [CommSemiring K] [DecidableEq K] [DecidableEq X] [Dec
   rw [fibreMass, ← Staged.linear_value,
     ← Staged.table_eq (Staged.linear_local G σ hσ _ _ _) 0 xs h x hx]
 
-/-- statement (expected): under `MemTicks`, well-formedness and a policy at the draws, the mass of a
-fibre of the occupation measure is at most 1 (it is the mass of the complete histories that reach
-the memory `μ`).
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
-  the form
-* `Mem`: the memories
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field of weights
-* `[WaitWF D]`: well-formedness of the laws of waiting times
-* `[DecidableEq Mem]`: the fibres
-* `G`: the form
-* `σ`: the state policy
-* `x₀`: the start state
-* `mem`: the memory read in each state
-* `hG`: `G` is well formed
-* `hσ`: σ is a policy at the draws
-* `ht`: the memory ticks from `x₀`
-* `μ`: the memory
-
-The result is `Meas.mass (fibre mem (occ G σ x₀) μ) ≤ 1` (stated, not proved). -/
-theorem fibre_mass_le_one [Field K] [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D]
-    [DecidableEq Mem] (G : EventGameForm S X K D) (σ : StatePolicy S X K) (x₀ : X)
-    (mem : X → Mem) (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) (ht : MemTicks G x₀ mem) (μ : Mem) :
-    Meas.mass (fibre mem (occ G σ x₀) μ) ≤ 1 := by
-  sorry
-
-/-- **the filter theorem, rank form** (statement, task 5.2): for a memory that records the view,
-the filter from `x₀` is the fibre of the occupation measure at the readings.
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
-  the form
-* `Ω`: the readings
-* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: an ordered semiring of weights
-* `[WaitWF D]`: well-formedness of the laws of waiting times
-* `[DecidableEq Ω]`, `[DecidableEq X]`: the tests of readings and states
-* `G`: the form
-* `σ`: the state policy
-* `see`: the sensor
-* `mem`: the memory, a list of readings
-* `x₀`: the start state
-* `hG`: `G` is well formed
-* `hσ`: σ is a policy at the draws
-* `hr`: `mem` records the view from `x₀`
-* `o`: the readings
-
-The result is `(fwd G σ see (FinDist.pure x₀) o).toFinsupp = fibre mem (occ G σ x₀) o`. -/
-theorem fwd_eq_fibre [Semiring K] [PartialOrder K] [IsOrderedRing K] [WaitWF D] [DecidableEq Ω]
-    [DecidableEq X] (G : EventGameForm S X K D) (σ : StatePolicy S X K) (see : Sensor S X Ω)
-    (mem : X → List Ω) (x₀ : X) (hG : G.WF) (hσ : σ.IsPolicyAtDraws G)
-    (hr : RecordsView G see mem x₀) (o : List Ω) :
-    (fwd G σ see (FinDist.pure x₀) o).toFinsupp = fibre mem (occ G σ x₀) o := by
-  sorry
-
 /-! ### The form with a mind (plan Section 5.10) -/
 
 /-- **the form with a mind**: `augment` with the identity at the draw and the sensor at the
@@ -1653,38 +1557,6 @@ theorem Filter.history_isBayes [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   exact isPosteriorOf_reweight_const
     (normalise_isPosteriorOf (bayesStep_nonNeg G σ see hm (fwd_nonNeg G σ see hm hb o) ω)) _
 
-/-- statement (task 5.2): a Bayes filter whose first meaning is the point mass at the start
-state is the belief given the memory on the form with this memory, under the policy that does
-not read the memory.
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
-  the form
-* `Ω`: the readings
-* `Mem`: the memories
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field of weights
-* `[WaitWF D]`: well-formedness of the laws of waiting times
-* `[DecidableEq Ω]`, `[DecidableEq Mem]`: the test of the reading and the fibres
-* `F`: the filter
-* `G`: the form
-* `σ`: the state policy
-* `see`: the sensor
-* `hG`: `G` is well formed
-* `hσ`: σ is a policy at the draws
-* `hF`: `F` is a Bayes filter
-* `x₀`: the start state
-* `μ₀`: the start memory
-* `h₀`: the meaning of `μ₀` is a posterior of the point mass at `x₀`
-
-The result is `IsBeliefAt` on `withMind G see F.upd` from `(x₀, μ₀)`, about the first component,
-with the meaning `F.bel` (stated, not proved). -/
-theorem Filter.exact [Field K] [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D]
-    [DecidableEq Ω] [DecidableEq Mem] (F : Filter Ω Mem K X) (G : EventGameForm S X K D)
-    (σ : StatePolicy S X K) (see : Sensor S X Ω) (hG : G.WF) (hσ : σ.IsPolicyAtDraws G)
-    (hF : F.IsBayes G σ see) (x₀ : X) (μ₀ : Mem)
-    (h₀ : IsPosteriorOf (F.bel μ₀).toFinsupp (Meas.pure x₀)) :
-    IsBeliefAt (withMind G see F.upd) (fun e z => σ e z.1) (x₀, μ₀) Prod.snd Prod.fst F.bel := by
-  sorry
-
 /-- the reachable beliefs: the meanings of the memories at the reachable states.
 
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
@@ -1929,50 +1801,6 @@ theorem readsMind_of_eq (G : EventGameForm S X K D) (r : S.M) (mem : X → Mem)
   intro e he y y' hm hi
   rw [hpol e he, hpol e he, hm, hi]
 
-/-- **factorisation** (statement, task 5.2): if the sensor shows `r` its own play, the memory is
-written from the readings, `r`'s policy reads the state through the memory and its information
-only (in the form `pol (mem y) e (info r y)`), and the start belief lies within the memory `μ₀`,
-then the filter is the filter with the own actions as inputs times the product of the weights
-that `pol` gives to the actions shown.
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
-  the form
-* `Ω`: the readings
-* `Mem`: the memories
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field of weights
-* `[WaitWF D]`: well-formedness of the laws of waiting times
-* `[DecidableEq Ω]`: the test of the reading
-* `G`: the form
-* `σ`: the state policy
-* `r`: the AI player
-* `see`: the sensor
-* `dec`: the decoding
-* `mem`: the memory read in each state
-* `upd`: the update of the memory
-* `pol`: the decision procedure
-* `hG`: `G` is well formed
-* `hσ`: σ is a policy at the draws
-* `hsee`: the sensor shows `r` its own play
-* `hmem`: `mem` is a memory with the update `upd`
-* `hpol`: σ is `pol` at the moves of `r`
-* `b`: the start belief
-* `μ₀`: the start memory
-* `hb`: every state charged by `b` has the memory `μ₀`
-* `o`: the readings
-
-The result is `fwd G σ see b o = ownWeight pol upd dec μ₀ o • fwdFree G σ r see dec b o`,
-as measures (stated, not proved). -/
-theorem fwd_factor [Field K] [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D] [DecidableEq Ω]
-    (G : EventGameForm S X K D) (σ : StatePolicy S X K) (r : S.M) (see : Sensor S X Ω)
-    (dec : Ω → Option (S.Label × S.A)) (mem : X → Mem) (upd : Mem → Ω → Mem)
-    (pol : Mem → S.E → S.B → FinDist K S.A) (hG : G.WF) (hσ : σ.IsPolicyAtDraws G)
-    (hsee : SeesOwnPlay G r see dec) (hmem : MemoryOf G see mem upd)
-    (hpol : ∀ e, S.owner e = r → ∀ y, σ e y = pol (mem y) e (G.info r y))
-    (b : FinDist K X) (μ₀ : Mem) (hb : ∀ x, b.Charges x → mem x = μ₀) (o : List Ω) :
-    (fwd G σ see b o).toFinsupp
-      = ownWeight pol upd dec μ₀ o • (fwdFree G σ r see dec b o).toFinsupp := by
-  sorry
-
 /-- the normalisation denotes the measure divided by the mass.
 
 * `X`, `K`: the points and the weights
@@ -2018,64 +1846,6 @@ theorem normalise_toFinsupp_of_smul [Field K] {d : FinDist K X} {c : K} {F : Mea
   have hc : c ≠ 0 := fun h0 => hd (by rw [hm, h0, zero_mul])
   rw [normalise_toFinsupp, h, smul_smul, hm, mul_inv, mul_comm c⁻¹, mul_assoc, inv_mul_cancel₀ hc,
     mul_one]
-
-/-- **the posterior does not depend on the own policy** (from `fwd_factor` and
-`fwdFree_update`): for two policies that differ at the moves of `r` only, both of the form of
-`fwd_factor`, the normalised filters have the same denotation wherever both give the readings a
-non-zero mass.
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
-  the form
-* `Ω`: the readings
-* `Mem`: the memories
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field of weights
-* `[WaitWF D]`: well-formedness of the laws of waiting times
-* `[DecidableEq Ω]`: the test of the reading
-* `G`: the form
-* `σ₁`, `σ₂`: the two state policies
-* `r`: the AI player
-* `see`: the sensor
-* `dec`: the decoding
-* `mem`: the memory read in each state
-* `upd`: the update of the memory
-* `pol₁`, `pol₂`: the two decision procedures
-* `hG`: `G` is well formed
-* `hσ₁`, `hσ₂`: σ₁ and σ₂ are policies at the draws
-* `h₁₂`: σ₂ is σ₁ at the moves of the other movers
-* `hsee`: the sensor shows `r` its own play
-* `hmem`: `mem` is a memory with the update `upd`
-* `hpol₁`, `hpol₂`: σ₁ is `pol₁` and σ₂ is `pol₂` at the moves of `r`
-* `b`: the start belief
-* `μ₀`: the start memory
-* `hb`: every state charged by `b` has the memory `μ₀`
-* `o`: the readings
-* `hm₁`, `hm₂`: the two filters have non-zero mass
-
-The result is the equation of the denotations of the two normalised filters. -/
-theorem posterior_update [Field K] [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D]
-    [DecidableEq Ω] (G : EventGameForm S X K D) (σ₁ σ₂ : StatePolicy S X K) (r : S.M)
-    (see : Sensor S X Ω) (dec : Ω → Option (S.Label × S.A)) (mem : X → Mem) (upd : Mem → Ω → Mem)
-    (pol₁ pol₂ : Mem → S.E → S.B → FinDist K S.A) (hG : G.WF) (hσ₁ : σ₁.IsPolicyAtDraws G)
-    (hσ₂ : σ₂.IsPolicyAtDraws G) (h₁₂ : ∀ e, S.owner e ≠ r → σ₂ e = σ₁ e)
-    (hsee : SeesOwnPlay G r see dec) (hmem : MemoryOf G see mem upd)
-    (hpol₁ : ∀ e, S.owner e = r → ∀ y, σ₁ e y = pol₁ (mem y) e (G.info r y))
-    (hpol₂ : ∀ e, S.owner e = r → ∀ y, σ₂ e y = pol₂ (mem y) e (G.info r y))
-    (b : FinDist K X) (μ₀ : Mem) (hb : ∀ x, b.Charges x → mem x = μ₀) (o : List Ω)
-    (hm₁ : (fwd G σ₁ see b o).mass ≠ 0) (hm₂ : (fwd G σ₂ see b o).mass ≠ 0) :
-    (normalise (fwd G σ₁ see b o)).toFinsupp = (normalise (fwd G σ₂ see b o)).toFinsupp := by
-  have he : σ₂ = σ₁.update r σ₂ := by
-    funext e
-    simp only [StatePolicy.update]
-    split_ifs with h
-    · rfl
-    · exact h₁₂ e h
-  have hf : fwdFree G σ₂ r see dec b o = fwdFree G σ₁ r see dec b o := by
-    conv_lhs => rw [he]
-    exact fwdFree_update G σ₁ σ₂ r see dec hsee b o
-  rw [normalise_toFinsupp_of_smul
-      (fwd_factor G σ₁ r see dec mem upd pol₁ hG hσ₁ hsee hmem hpol₁ b μ₀ hb o) hm₁,
-    normalise_toFinsupp_of_smul
-      (fwd_factor G σ₂ r see dec mem upd pol₂ hG hσ₂ hsee hmem hpol₂ b μ₀ hb o) hm₂, hf]
 
 /-! ### Example: a sensor that does not show the own action -/
 
@@ -2658,27 +2428,6 @@ theorem viewLaw_apply [DecidableEq X] (G : EventGameForm S X K D) (σ : StatePol
   rw [Bool.and_comm (decide (EventGameForm.endState x₀ _ = x))]
   simp [Bool.and_assoc]
 
-/-- **`bayes` is consistent with the path law** (from the filter theorem `fwd_eq_viewMass`).
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
-  the form
-* `Ω`: the readings
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field of weights
-* `[WaitWF D]`: well-formedness of the laws of waiting times
-* `[DecidableEq Ω]`: the test of the reading
-
-The result is `PathConsistent bayes`. -/
-theorem bayes_pathConsistent : PathConsistent (bayes : UpdateRule S X K D Ω) := by
-  classical
-  intro G σ see x₀ o hG hσ
-  have hm := moveLaw_nonNeg G σ hG hσ
-  have hp : (FinDist.pure x₀ : FinDist K X).NonNeg := (FinDist.isProb_pure _).1
-  have hv : (fwd G σ see (FinDist.pure x₀) o).toFinsupp = (viewLaw G σ see x₀ o).toFinsupp := by
-    ext x
-    rw [fwd_eq_viewMass G σ see hG hσ, viewLaw_apply]
-  rw [← normalise_pure x₀, bayes_run, fwdPost_eq G σ see hm hp, ← hv]
-  exact normalise_isPosteriorOf (fwd_nonNeg G σ see hm hp o)
-
 omit [IsStrictOrderedRing K] [DecidableEq Ω] in
 /-- no update stays a probability.
 
@@ -2868,36 +2617,6 @@ theorem resetAt_run [DecidableEq K] (b₀ : FinDist K X) (G : EventGameForm S X 
         rw [hmass]; exact mul_ne_zero (inv_ne_zero hz) hz'
       simp only [resetAt, hne, ↓reduceIte]
       rw [normalise_congr hc, normalise_reweight_const _ (inv_ne_zero hz)]
-
-/-- **`resetAt` is consistent with the path law**.
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
-  the form
-* `Ω`: the readings
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field of weights
-* `[WaitWF D]`: well-formedness of the laws of waiting times
-* `[DecidableEq Ω]`: the test of the reading
-* `[DecidableEq K]`: the test of mass zero
-* `b₀`: the belief after a reading of probability zero
-
-The result is `PathConsistent (resetAt b₀)`. -/
-theorem resetAt_pathConsistent [DecidableEq K] (b₀ : FinDist K X) :
-    PathConsistent (resetAt b₀ : UpdateRule S X K D Ω) := by
-  classical
-  intro G σ see x₀ o hG hσ
-  have hm := moveLaw_nonNeg G σ hG hσ
-  have hp : (FinDist.pure x₀ : FinDist K X).NonNeg := (FinDist.isProb_pure _).1
-  have hv : (fwd G σ see (FinDist.pure x₀) o).toFinsupp = (viewLaw G σ see x₀ o).toFinsupp := by
-    ext x
-    rw [fwd_eq_viewMass G σ see hG hσ, viewLaw_apply]
-  rw [← hv]
-  rcases resetAt_run b₀ G σ see hG hσ x₀ o with h0 | h1
-  · rw [toFinsupp_eq_zero_of_mass_zero (fwd_nonNeg G σ see hm hp o) h0]
-    intro x
-    simp [Meas.mass]
-  · intro x
-    rw [h1]
-    exact normalise_isPosteriorOf (fwd_nonNeg G σ see hm hp o) x
 
 omit [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D] in
 /-- partial Bayes with the weight 1 on the evidence is `bayes`, up to denotation.
@@ -3304,34 +3023,6 @@ theorem augmentInfo_step [Semiring K] (σ : StatePolicy S (X × Mem) K) (z : X �
   rfl
 
 end RouteI
-
-/-- statement (expected): on route I, with the view as the memory, shown to `r` alone, and a
-sensor that shows `r` its own play, `r` has perfect recall and is not absent-minded from the
-start state with the empty memory.
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
-  the form
-* `Ω`: the readings
-* `[Zero K]`: the 0 of the weights
-* `[DecidableEq Ω]`: the readings in the memory
-* `G`: the form
-* `r`: the AI player
-* `see`: the sensor
-* `dec`: the decoding
-* `hsee`: the sensor shows `r` its own play
-* `x₀`: the start state
-
-The result is perfect recall of `r` and no absent-mindedness, both from
-`(x₀, [])` (stated, not proved). -/
-theorem perfectRecall_of_recordsView [Zero K] [DecidableEq Ω] (G : EventGameForm S X K D)
-    (r : S.M) (see : Sensor S X Ω) (dec : Ω → Option (S.Label × S.A))
-    (hsee : SeesOwnPlay G r see dec) (x₀ : X) :
-    (augmentInfo G (fun i (μ : List Ω) => if i = r then some μ else none) (fun μ _ _ _ => μ)
-        (fun μ e y a x' => μ ++ [see e y a x'])).PerfectRecall (x₀, []) r ∧
-      (augmentInfo G (fun i (μ : List Ω) => if i = r then some μ else none) (fun μ _ _ _ => μ)
-        (fun μ e y a x' => μ ++ [see e y a x'])).NoAbsentMindedness (fun i => decide (i = r))
-        (x₀, []) := by
-  sorry
 
 /-! ### Hypotheses ϑ and the root (Section 2.7) -/
 

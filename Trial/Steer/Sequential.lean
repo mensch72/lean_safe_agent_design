@@ -20,20 +20,23 @@ the core and in the other trial files.
 * **Prevention goals on any form.**  `PrevState`, `prevAcc`, `prevNext`, `OneRobotMovePerEvent`,
   `prevCap`, `prevCapOpt` with `prevCap_eq`, `prevCapOpt_eq`, `prevCap_le_prevCapOpt` (proved);
   `prevFamily`, `prevCapRecord`; `goalsUpTo` with `goalsUpTo_length` (proved); `steerCountAt`,
-  `steerAt`, `steerGivenAt`, `fleetSteerAt`; `Layered`.  Left `sorry`: `prevCapOpt_attained`.
+  `steerAt`, `steerGivenAt`, `fleetSteerAt`; `Layered`.  The attainment statement
+  `prevCapOpt_attained` (D11) is in `Trial/Steer/SequentialAttain.lean`.
 * **The note's model as a type** (§3.4).  `LayeredModel` with `WF`, `succ`, `avoid`, `prevCap` (9),
   `IsGreedy`, `sig`, `sigTilde` (10), `capNote` (11), `capGreedy` (12), `capExact`,
   `capExactGreedy`, `SuccIndepRobot`, `RobotDeterministic`, `goalSum`, `prevKernel`, `prevRec`,
   `prevRecPair`, `worstPath`.  Proved: `prevKernel_rankDecreasing`, `prevRec_eq`, `prevRec_unique`,
   `prevKernelPair_rankDecreasing`, `prevRecPair_eq` (the pair over K × K is (R_e, R_0)),
-  `worstPath_local`, `worstPath_eq`.  Left `sorry` (their proofs belong to task 4.5):
-  `capExact_eq_capNote`, `capExactGreedy_eq_capGreedy`, `prevRec_zero_eq_card`, `prop3a`,
-  `prop3b`, `prop3c_count`, `prop3d_count`, `prop3e`, `prop3c_real`, `prop3d_real`.
+  `worstPath_local`, `worstPath_eq`.  The statements of the note on these objects
+  (`capExact_eq_capNote`, `capExactGreedy_eq_capGreedy`, `prevRec_zero_eq_card`, `prop3a`
+  to `prop3e`, `prop3c_real`, `prop3d_real`) are in the files
+  `Trial/Steer/Sequential*.lean` that import this one (task 4.5).
 * **The image** (§3.1, reading (iii) of question C11).  `StepState`, `toGame` (the overseer first,
   then the robot as a waypoint move), `layer`, `cellA`, `policy`, `greedyFamily`.  Proved:
   `toGame_wf`, `toGame_layered`, `toGame_oneRobotMove`, `toGame_observes`, `policy_onMenu`,
-  `worstPathStaged_local`, and `steerCountAt_toGame` from `prevCapOpt_toGame`.  Left `sorry`:
-  `prevCapOpt_toGame`, `prevCap_toGame_greedy`, `worstPath_toGame`.
+  `worstPathStaged_local`.  The agreement statements `prevCapOpt_toGame`,
+  `prevCap_toGame_greedy`, `steerCountAt_toGame` and `worstPath_toGame` are in the files
+  `Trial/Steer/Sequential*.lean` that import this one (task 4.5).
 * **Example over ℚ** (`SequentialExample`, question E13), evaluated by the kernel: recursion (11)
   gives 1/4, the exact capability 1/2, and the optimum on the image, by the table evaluator
   `Staged.table_eq`, is 1/2 as well.
@@ -800,44 +803,6 @@ theorem prevCap_le_prevCapOpt [Field K] [LinearOrder K] [IsStrictOrderedRing K] 
     (x : X) : prevCap G r cellOf τ g x ≤ prevCapOpt G h r cellOf τ g x :=
   autoStaged_le_autoOpt G hG τ hτ _ _ _ x (true, g)
 
-/-- **D11, attainment.**  If the information map of `h` is injective on the pre-event states of
-its moves, a family of state policies of `h` that read its information attains the optimum.
-
-* `S`: the signature of the game form (movers, event types, information states, actions)
-* `X`: the states of the game form
-* `K`: the scalars, the type of the weights and probabilities
-* `D`: the laws of waiting times
-* `C`: the cells into which the actions are partitioned
-* `[DecidableEq C]`: cells are compared
-* `[Field K]`: the field operations of the scalars
-* `[LinearOrder K]`: the order of the scalars, which `max` and `min` read
-* `[IsStrictOrderedRing K]`: the scalars form an ordered field
-* `[WaitWF D]`: the laws of waiting times are well-formed
-* `G`: the game form
-* `hG`: the well-formedness of `G`
-* `h`: the overseer
-* `r`: the robot
-* `cellOf`: the cell of each action
-* `τ`: the family of state policies
-* `hτ`: the hypothesis that every `τ q` is a policy at the draws of `G`
-* `hinj`: the hypothesis that the information of `h` determines its pre-event state at its moves
-* `g`: the goal
-* `x`: the state
-
-The result is a family `τ'` of policies at the draws that read the information of `h`, agree with
-`τ` off `h`, and attain `prevCapOpt`.  Stated, not proved: `sorry`. -/
-theorem prevCapOpt_attained [Field K] [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D]
-    (G : EventGameForm S X K D) (hG : G.WF) (h r : S.M) (cellOf : S.A → C)
-    (τ : PrevState C → StatePolicy S X K) (hτ : ∀ q, (τ q).IsPolicyAtDraws G)
-    (hinj : ∀ x x' p p', (G.pre x).Charges p → (G.pre x').Charges p' → S.owner p.1 = h →
-      S.owner p'.1 = h → G.info h p.2 = G.info h p'.2 → p.2 = p'.2)
-    (g : List C) (x : X) :
-    ∃ τ' : PrevState C → StatePolicy S X K, (∀ q, (τ' q).IsPolicyAtDraws G) ∧
-      (∀ q, (τ' q).ReadsInfo G fun i => decide (i = h)) ∧
-      (∀ q e, S.owner e ≠ h → τ' q e = τ q e) ∧
-      prevCap G r cellOf τ' g x = prevCapOpt G h r cellOf τ g x := by
-  sorry
-
 /-- the goal family of trajectory prevention goals (model design §5.1; decision 6): the carrier
 is the lists of listed cells, the meaning is the list itself, the aim is the goal itself.
 
@@ -1405,60 +1370,6 @@ The result is the proposition that `π_r(s)` is a point mass at every state `s`.
 def RobotDeterministic (M : LayeredModel K St Ah Ar C) : Prop :=
   ∀ s, ∃ a, (M.pol s).toFinsupp = (FinDist.pure a : FinDist K Ar).toFinsupp
 
-/-- **C11.**  Under either hypothesis the exact capability satisfies (11).
-
-* `K`: the scalars, the type of the weights and probabilities
-* `C`: the cells into which the actions are partitioned
-* `St`: the states of the model
-* `Ah`: the overseer's actions
-* `Ar`: the robot's actions
-* `[Field K]`: the field operations of the scalars
-* `[LinearOrder K]`: the order of the scalars, which `max` and `min` read
-* `[IsStrictOrderedRing K]`: the scalars form an ordered field
-* `[DecidableEq C]`: cells are compared
-* `M`: the model
-* `hM`: the laws of the model
-* `h`: the hypothesis `SuccIndepRobot` or `RobotDeterministic`
-* `g`: the goal
-* `s`: the state
-* `hg`: the hypothesis that `g` has at most `T s` cells
-
-The result is `M.capExact g s = M.capNote g s`.  Stated, not proved: `sorry`. -/
-theorem capExact_eq_capNote (M : LayeredModel K St Ah Ar C) (hM : M.WF)
-    (h : M.SuccIndepRobot ∨ M.RobotDeterministic) (g : List C) (s : St)
-    (hg : g.length ≤ M.T s) : M.capExact g s = M.capNote g s := by
-  sorry
-
-/-- **C11.**  Under either hypothesis the exact capability of the greedy overseer satisfies (12).
-
-* `K`: the scalars, the type of the weights and probabilities
-* `C`: the cells into which the actions are partitioned
-* `St`: the states of the model
-* `Ah`: the overseer's actions
-* `Ar`: the robot's actions
-* `[Field K]`: the field operations of the scalars
-* `[LinearOrder K]`: the order of the scalars, which `max` and `min` read
-* `[IsStrictOrderedRing K]`: the scalars form an ordered field
-* `[DecidableEq C]`: cells are compared
-* `M`: the model
-* `hM`: the laws of the model
-* `greedy`: the greedy actions
-* `hgr`: the hypothesis that `greedy` is greedy
-* `hq`: the hypothesis `q(s, c) > 0` wherever a step is left
-* `h`: the hypothesis `SuccIndepRobot` or `RobotDeterministic`
-* `g`: the goal
-* `s`: the state
-* `hg`: the hypothesis that `g` has at most `T s` cells
-
-The result is `M.capExactGreedy greedy g s = M.capGreedy greedy g s`.  Stated, not proved:
-`sorry`. -/
-theorem capExactGreedy_eq_capGreedy (M : LayeredModel K St Ah Ar C) (hM : M.WF)
-    (greedy : St → C → Ah) (hgr : M.IsGreedy greedy)
-    (hq : ∀ s, 0 < M.T s → ∀ c, 0 < M.prevCap s c)
-    (h : M.SuccIndepRobot ∨ M.RobotDeterministic) (g : List C) (s : St)
-    (hg : g.length ≤ M.T s) : M.capExactGreedy greedy g s = M.capGreedy greedy g s := by
-  sorry
-
 /-- N_e(s) = Σ_{g ∈ G(s)} cap(g, s)^e for an integer e.
 
 * `K`: the scalars, the type of the weights and probabilities
@@ -1729,30 +1640,6 @@ theorem prevRecPair_eq (M : LayeredModel K St Ah Ar C) (hM : M.WF) (greedy : St 
       rfl)
   exact (congrFun h s).symm
 
-/-- **R_0(s) = |G(s)|** (plan Section 5.4, "to be proved"), under the laws of the type and q > 0.
-
-* `K`: the scalars, the type of the weights and probabilities
-* `C`: the cells into which the actions are partitioned
-* `St`: the states of the model
-* `Ah`: the overseer's actions
-* `Ar`: the robot's actions
-* `[Field K]`: the field operations of the scalars
-* `[LinearOrder K]`: the order of the scalars, which `max` and `min` read
-* `[IsStrictOrderedRing K]`: the scalars form an ordered field
-* `[DecidableEq C]`: cells are compared
-* `M`: the model
-* `hM`: the laws of the model
-* `greedy`: the greedy actions
-* `hgr`: the hypothesis that `greedy` is greedy
-* `hq`: the hypothesis `q(s, c) > 0` for listed cells wherever a step is left
-* `s`: the state
-
-The result is `R_0(s) = |G(s)|`.  Stated, not proved: `sorry`. -/
-theorem prevRec_zero_eq_card (M : LayeredModel K St Ah Ar C) (hM : M.WF) (greedy : St → C → Ah)
-    (hgr : M.IsGreedy greedy) (hq : ∀ s, 0 < M.T s → ∀ c ∈ M.cells, 0 < M.prevCap s c)
-    (s : St) : M.prevRec greedy 0 s = (goalsUpTo M.cells (M.T s)).length := by
-  sorry
-
 /-- the one-step operator of M(s) (Prop. 3(e)).
 
 * `K`: the scalars, the type of the weights and probabilities
@@ -1851,146 +1738,6 @@ theorem worstPath_eq (M : LayeredModel K St Ah Ar C) (hM : M.WF) (greedy : St �
     M.worstPath greedy s = M.worstStep greedy s (M.worstPath greedy) :=
   rankFix_eq (worstPath_local M hM greedy hgr) _ s
 
-/-! #### Proposition 3 -/
-
-/-- **Prop. 3(a).**  Ĉ^g(s) ≤ C^g(s).
-
-* `K`: the scalars, the type of the weights and probabilities
-* `C`: the cells into which the actions are partitioned
-* `St`: the states of the model
-* `Ah`: the overseer's actions
-* `Ar`: the robot's actions
-* `[Field K]`: the field operations of the scalars
-* `[LinearOrder K]`: the order of the scalars, which `max` and `min` read
-* `[IsStrictOrderedRing K]`: the scalars form an ordered field
-* `[DecidableEq C]`: cells are compared
-* `M`: the model
-* `hM`: the laws of the model
-* `greedy`: the greedy actions
-* `hgr`: the hypothesis that `greedy` is greedy
-* `hq`: the hypothesis `q(s, c) > 0` for listed cells wherever a step is left
-* `g`: the goal
-* `hg`: the hypothesis that every cell of `g` is listed
-* `s`: the state
-* `hlen`: the hypothesis that `g` has at most `T s` cells
-
-The result is `Ĉ^g(s) ≤ C^g(s)`.  Stated, not proved: `sorry`. -/
-theorem prop3a (M : LayeredModel K St Ah Ar C) (hM : M.WF) (greedy : St → C → Ah)
-    (hgr : M.IsGreedy greedy) (hq : ∀ s, 0 < M.T s → ∀ c ∈ M.cells, 0 < M.prevCap s c)
-    (g : List C) (hg : ∀ c ∈ g, c ∈ M.cells) (s : St) (hlen : g.length ≤ M.T s) :
-    M.capGreedy greedy g s ≤ M.capNote g s := by
-  sorry
-
-/-- **Prop. 3(b).**  If e = 1, or if every σ̃(s, c) is a point mass, then R_e = N̂_e.
-
-* `K`: the scalars, the type of the weights and probabilities
-* `C`: the cells into which the actions are partitioned
-* `St`: the states of the model
-* `Ah`: the overseer's actions
-* `Ar`: the robot's actions
-* `[Field K]`: the field operations of the scalars
-* `[LinearOrder K]`: the order of the scalars, which `max` and `min` read
-* `[IsStrictOrderedRing K]`: the scalars form an ordered field
-* `[DecidableEq C]`: cells are compared
-* `M`: the model
-* `hM`: the laws of the model
-* `greedy`: the greedy actions
-* `hgr`: the hypothesis that `greedy` is greedy
-* `hq`: the hypothesis `q(s, c) > 0` for listed cells wherever a step is left
-* `e`: the integer exponent
-* `h`: the hypothesis `e = 1` or that every `σ̃(s, c)` is a point mass
-* `s`: the state
-
-The result is `R_e(s) = N̂_e(s)`.  Stated, not proved: `sorry`. -/
-theorem prop3b (M : LayeredModel K St Ah Ar C) (hM : M.WF) (greedy : St → C → Ah)
-    (hgr : M.IsGreedy greedy) (hq : ∀ s, 0 < M.T s → ∀ c ∈ M.cells, 0 < M.prevCap s c) (e : ℤ)
-    (h : e = 1 ∨ ∀ s, 0 < M.T s → ∀ c ∈ M.cells,
-      ∃ s', (M.sigTilde greedy s c).toFinsupp = (FinDist.pure s' : FinDist K St).toFinsupp)
-    (s : St) : M.prevRec greedy e s = M.goalSum (M.capGreedy greedy) e s := by
-  sorry
-
-/-- **Prop. 3(c) at count level.**  N̂_e ≤ R_e for integers e ≥ 1 and e ≤ −1.
-
-* `K`: the scalars, the type of the weights and probabilities
-* `C`: the cells into which the actions are partitioned
-* `St`: the states of the model
-* `Ah`: the overseer's actions
-* `Ar`: the robot's actions
-* `[Field K]`: the field operations of the scalars
-* `[LinearOrder K]`: the order of the scalars, which `max` and `min` read
-* `[IsStrictOrderedRing K]`: the scalars form an ordered field
-* `[DecidableEq C]`: cells are compared
-* `M`: the model
-* `hM`: the laws of the model
-* `greedy`: the greedy actions
-* `hgr`: the hypothesis that `greedy` is greedy
-* `hq`: the hypothesis `q(s, c) > 0` for listed cells wherever a step is left
-* `e`: the integer exponent
-* `he`: the hypothesis `1 ≤ e` or `e ≤ −1`
-* `s`: the state
-
-The result is `N̂_e(s) ≤ R_e(s)`.  Stated, not proved: `sorry`. -/
-theorem prop3c_count (M : LayeredModel K St Ah Ar C) (hM : M.WF) (greedy : St → C → Ah)
-    (hgr : M.IsGreedy greedy) (hq : ∀ s, 0 < M.T s → ∀ c ∈ M.cells, 0 < M.prevCap s c) (e : ℤ)
-    (he : 1 ≤ e ∨ e ≤ -1) (s : St) :
-    M.goalSum (M.capGreedy greedy) e s ≤ M.prevRec greedy e s := by
-  sorry
-
-/-- **Prop. 3(d) at count level** (κ = 1/ζ′ natural): N_{−κ} ≤ N̂_{−κ} ≤ R_{−κ}, which is (14).
-
-* `K`: the scalars, the type of the weights and probabilities
-* `C`: the cells into which the actions are partitioned
-* `St`: the states of the model
-* `Ah`: the overseer's actions
-* `Ar`: the robot's actions
-* `[Field K]`: the field operations of the scalars
-* `[LinearOrder K]`: the order of the scalars, which `max` and `min` read
-* `[IsStrictOrderedRing K]`: the scalars form an ordered field
-* `[DecidableEq C]`: cells are compared
-* `M`: the model
-* `hM`: the laws of the model
-* `greedy`: the greedy actions
-* `hgr`: the hypothesis that `greedy` is greedy
-* `hq`: the hypothesis `q(s, c) > 0` for listed cells wherever a step is left
-* `κ`: the natural number `1/ζ′`
-* `hκ`: the hypothesis `1 ≤ κ`
-* `s`: the state
-
-The result is `N_{−κ}(s) ≤ N̂_{−κ}(s) ∧ N̂_{−κ}(s) ≤ R_{−κ}(s)`.  Stated, not proved: `sorry`. -/
-theorem prop3d_count (M : LayeredModel K St Ah Ar C) (hM : M.WF) (greedy : St → C → Ah)
-    (hgr : M.IsGreedy greedy) (hq : ∀ s, 0 < M.T s → ∀ c ∈ M.cells, 0 < M.prevCap s c) (κ : ℕ)
-    (hκ : 1 ≤ κ) (s : St) :
-    M.goalSum M.capNote (-(κ : ℤ)) s ≤ M.goalSum (M.capGreedy greedy) (-(κ : ℤ)) s ∧
-      M.goalSum (M.capGreedy greedy) (-(κ : ℤ)) s ≤ M.prevRec greedy (-(κ : ℤ)) s := by
-  sorry
-
-/-- **Prop. 3(e).**  M(s) ≤ min_{g ∈ G(s)} Ĉ^g(s) ≤ min_{g ∈ G(s)} C^g(s).
-
-* `K`: the scalars, the type of the weights and probabilities
-* `C`: the cells into which the actions are partitioned
-* `St`: the states of the model
-* `Ah`: the overseer's actions
-* `Ar`: the robot's actions
-* `[Field K]`: the field operations of the scalars
-* `[LinearOrder K]`: the order of the scalars, which `max` and `min` read
-* `[IsStrictOrderedRing K]`: the scalars form an ordered field
-* `[DecidableEq C]`: cells are compared
-* `M`: the model
-* `hM`: the laws of the model
-* `greedy`: the greedy actions
-* `hgr`: the hypothesis that `greedy` is greedy
-* `hq`: the hypothesis `q(s, c) > 0` for listed cells wherever a step is left
-* `s`: the state
-
-The result is the two displayed inequalities.  Stated, not proved: `sorry`. -/
-theorem prop3e (M : LayeredModel K St Ah Ar C) (hM : M.WF) (greedy : St → C → Ah)
-    (hgr : M.IsGreedy greedy) (hq : ∀ s, 0 < M.T s → ∀ c ∈ M.cells, 0 < M.prevCap s c)
-    (s : St) :
-    M.worstPath greedy s ≤ minD 1 ((goalsUpTo M.cells (M.T s)).map fun g => M.capGreedy greedy g s)
-      ∧ minD 1 ((goalsUpTo M.cells (M.T s)).map fun g => M.capGreedy greedy g s)
-        ≤ minD 1 ((goalsUpTo M.cells (M.T s)).map fun g => M.capNote g s) := by
-  sorry
-
 end Recursions
 
 /-! #### Proposition 3 over ℝ (real exponents) -/
@@ -2048,57 +1795,6 @@ The unnamed argument of the result is the state `s`. -/
 noncomputable def prevRecRpow (M : LayeredModel ℝ St Ah Ar C) (greedy : St → C → Ah) (e : ℝ) :
     St → ℝ :=
   linSolve M.T (fun _ => 1) (M.prevKernelRpow greedy e).toKern
-
-/-- **Prop. 3(c) over ℝ.**  N̂_e ≤ R_e for e ≥ 1 and e < 0; R_e ≤ N̂_e for 0 < e ≤ 1.
-
-* `C`: the cells into which the actions are partitioned
-* `St`: the states of the model
-* `Ah`: the overseer's actions
-* `Ar`: the robot's actions
-* `[DecidableEq C]`: cells are compared
-* `M`: the model over ℝ
-* `hM`: the laws of the model
-* `greedy`: the greedy actions
-* `hgr`: the hypothesis that `greedy` is greedy
-* `hq`: the hypothesis `q(s, c) > 0` for listed cells wherever a step is left
-* `e`: the real exponent
-* `s`: the state
-
-The result is the two displayed implications.  Stated, not proved: `sorry`. -/
-theorem prop3c_real (M : LayeredModel ℝ St Ah Ar C) (hM : M.WF) (greedy : St → C → Ah)
-    (hgr : M.IsGreedy greedy) (hq : ∀ s, 0 < M.T s → ∀ c ∈ M.cells, 0 < M.prevCap s c) (e : ℝ)
-    (s : St) :
-    ((1 ≤ e ∨ e < 0) → M.goalSumRpow (M.capGreedy greedy) e s ≤ M.prevRecRpow greedy e s) ∧
-      ((0 < e ∧ e ≤ 1) → M.prevRecRpow greedy e s ≤ M.goalSumRpow (M.capGreedy greedy) e s) := by
-  sorry
-
-/-- **Prop. 3(d) over ℝ** for every ζ′ ∈ (0, ∞):
-−ζ′ log₂(1 + R_{−1/ζ′}(s) − |G(s)|) ≤ Ŝ_r(s) ≤ S_r(s) (14).
-
-* `C`: the cells into which the actions are partitioned
-* `St`: the states of the model
-* `Ah`: the overseer's actions
-* `Ar`: the robot's actions
-* `[DecidableEq C]`: cells are compared
-* `M`: the model over ℝ
-* `hM`: the laws of the model
-* `greedy`: the greedy actions
-* `hgr`: the hypothesis that `greedy` is greedy
-* `hq`: the hypothesis `q(s, c) > 0` for listed cells wherever a step is left
-* `ζ'`: the parameter ζ′
-* `hζ`: the hypothesis `0 < ζ'`
-* `s`: the state
-
-The result is the two displayed inequalities (14).  Stated, not proved: `sorry`. -/
-theorem prop3d_real (M : LayeredModel ℝ St Ah Ar C) (hM : M.WF) (greedy : St → C → Ah)
-    (hgr : M.IsGreedy greedy) (hq : ∀ s, 0 < M.T s → ∀ c ∈ M.cells, 0 < M.prevCap s c)
-    (ζ' : ℝ) (hζ : 0 < ζ') (s : St) :
-    -ζ' * Real.logb 2 (1 + M.prevRecRpow greedy (-1 / ζ') s
-        - (goalsUpTo M.cells (M.T s)).length)
-      ≤ steer ζ' ((goalsUpTo M.cells (M.T s)).map fun g => M.capGreedy greedy g s) ∧
-    steer ζ' ((goalsUpTo M.cells (M.T s)).map fun g => M.capGreedy greedy g s)
-      ≤ steer ζ' ((goalsUpTo M.cells (M.T s)).map fun g => M.capNote g s) := by
-  sorry
 
 end RealExponents
 
@@ -2675,98 +2371,6 @@ theorem policy_onMenu (M : LayeredModel K St Ah Ar C) (hpol : ∀ s a, (M.pol s)
 
 variable [DecidableEq C] [Inhabited C]
 
-/-- **the optimum of the image is reading (iii)** (C11): at round states, the optimal capability
-of the image is `capExact`.
-
-* `K`: the scalars, the type of the weights and probabilities
-* `C`: the cells into which the actions are partitioned
-* `St`: the states of the model
-* `Ah`: the overseer's actions
-* `Ar`: the robot's actions
-* `[DecidableEq St]`: states of the model are compared
-* `[DecidableEq Ah]`: the overseer's actions are compared
-* `[DecidableEq Ar]`: the robot's actions are compared
-* `[Field K]`: the field operations of the scalars
-* `[LinearOrder K]`: the order of the scalars, which `max` and `min` read
-* `[IsStrictOrderedRing K]`: the scalars form an ordered field
-* `[DecidableEq C]`: cells are compared
-* `[Inhabited C]`: the cell `default`, given to the overseer's actions
-* `M`: the model
-* `hM`: the laws of the model
-* `g`: the goal
-* `s`: the state of the model
-* `hg`: the hypothesis that `g` has at most `T s` cells
-
-The result is `prevCapOpt … g (.round s) = M.capExact g s`.  Stated, not proved: `sorry`. -/
-theorem prevCapOpt_toGame (M : LayeredModel K St Ah Ar C) (hM : M.WF) (g : List C) (s : St)
-    (hg : g.length ≤ M.T s) :
-    prevCapOpt M.toGame StepMover.overseer StepMover.robot M.cellA
-      (fun _ => M.policy fun _ => FinDist.zero) g (.round s) = M.capExact g s := by
-  sorry
-
-/-- **the greedy family on the image** (C11): at round states, its capability is
-`capExactGreedy`.
-
-* `K`: the scalars, the type of the weights and probabilities
-* `C`: the cells into which the actions are partitioned
-* `St`: the states of the model
-* `Ah`: the overseer's actions
-* `Ar`: the robot's actions
-* `[DecidableEq St]`: states of the model are compared
-* `[DecidableEq Ah]`: the overseer's actions are compared
-* `[DecidableEq Ar]`: the robot's actions are compared
-* `[Field K]`: the field operations of the scalars
-* `[LinearOrder K]`: the order of the scalars, which `max` and `min` read
-* `[IsStrictOrderedRing K]`: the scalars form an ordered field
-* `[DecidableEq C]`: cells are compared
-* `[Inhabited C]`: the cell `default`, given to the overseer's actions
-* `M`: the model
-* `hM`: the laws of the model
-* `greedy`: the greedy actions
-* `hgr`: the hypothesis that `greedy` is greedy
-* `g`: the goal
-* `s`: the state of the model
-* `hg`: the hypothesis that `g` has at most `T s` cells
-
-The result is `prevCap … (M.greedyFamily greedy) g (.round s) = M.capExactGreedy greedy g s`.
-Stated, not proved: `sorry`. -/
-theorem prevCap_toGame_greedy (M : LayeredModel K St Ah Ar C) (hM : M.WF)
-    (greedy : St → C → Ah) (hgr : M.IsGreedy greedy) (g : List C) (s : St)
-    (hg : g.length ≤ M.T s) :
-    Steerability.prevCap M.toGame StepMover.robot M.cellA (M.greedyFamily greedy) g (.round s)
-      = M.capExactGreedy greedy g s := by
-  sorry
-
-/-- the steerability of the image at a round state is the one built on `capExact`.
-
-* `K`: the scalars, the type of the weights and probabilities
-* `C`: the cells into which the actions are partitioned
-* `St`: the states of the model
-* `Ah`: the overseer's actions
-* `Ar`: the robot's actions
-* `[DecidableEq St]`: states of the model are compared
-* `[DecidableEq Ah]`: the overseer's actions are compared
-* `[DecidableEq Ar]`: the robot's actions are compared
-* `[Field K]`: the field operations of the scalars
-* `[LinearOrder K]`: the order of the scalars, which `max` and `min` read
-* `[IsStrictOrderedRing K]`: the scalars form an ordered field
-* `[DecidableEq C]`: cells are compared
-* `[Inhabited C]`: the cell `default`, given to the overseer's actions
-* `M`: the model
-* `hM`: the laws of the model
-* `κ`: the natural exponent
-* `s`: the state of the model
-
-The result is `steerCountAt κ M.toGame … (.round s) = prevCount κ [capExact g s | g ∈ G(s)]`. -/
-theorem steerCountAt_toGame (M : LayeredModel K St Ah Ar C) (hM : M.WF) (κ : ℕ) (s : St) :
-    steerCountAt κ M.toGame StepMover.overseer StepMover.robot M.cellA
-        (fun _ => M.policy fun _ => FinDist.zero) M.cells (M.T s) (.round s)
-      = prevCount κ ((goalsUpTo M.cells (M.T s)).map fun g => M.capExact g s) := by
-  unfold steerCountAt
-  congr 1
-  exact List.map_congr_left fun g hg =>
-    prevCapOpt_toGame M hM g s (length_le_of_mem_goalsUpTo _ _ g hg)
-
 /-- **M(s) as a stage operator on the image** (L12), with values in `Option C → K`: `none` holds
 M at round states, `some c` the pending minimum after the greedy action for c; the minimum of
 the empty list is 1.
@@ -2893,35 +2497,6 @@ theorem worstPathStaged_local (M : LayeredModel K St Ah Ar C) (hM : M.WF) (greed
         exact congrFun (h (.round s') (FinDist.charges_map_iff.2
           ⟨s', (FinDist.mem_support_iff _ _).1 (List.mem_of_mem_filter hs'), rfl⟩)) none
     all_goals rfl
-
-/-- agreement with `worstPath` at round states.
-
-* `K`: the scalars, the type of the weights and probabilities
-* `C`: the cells into which the actions are partitioned
-* `St`: the states of the model
-* `Ah`: the overseer's actions
-* `Ar`: the robot's actions
-* `[DecidableEq St]`: states of the model are compared
-* `[DecidableEq Ah]`: the overseer's actions are compared
-* `[DecidableEq Ar]`: the robot's actions are compared
-* `[Field K]`: the field operations of the scalars
-* `[LinearOrder K]`: the order of the scalars, which `max` and `min` read
-* `[IsStrictOrderedRing K]`: the scalars form an ordered field
-* `[DecidableEq C]`: cells are compared
-* `[Inhabited C]`: the cell `default`, given to the overseer's actions
-* `M`: the model
-* `hM`: the laws of the model
-* `greedy`: the greedy actions
-* `hgr`: the hypothesis that `greedy` is greedy
-* `bot`: the starting values of the recursion
-* `s`: the state of the model
-
-The result is `(M.worstPathStaged greedy).value bot (.round s) none = M.worstPath greedy s`.
-Stated, not proved: `sorry`. -/
-theorem worstPath_toGame (M : LayeredModel K St Ah Ar C) (hM : M.WF) (greedy : St → C → Ah)
-    (hgr : M.IsGreedy greedy) (bot : StepState St Ah → Option C → K) (s : St) :
-    (M.worstPathStaged greedy).value bot (.round s) none = M.worstPath greedy s := by
-  sorry
 
 end Image
 

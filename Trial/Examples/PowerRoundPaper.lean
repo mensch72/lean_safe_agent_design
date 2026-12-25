@@ -101,7 +101,7 @@ the joint law of the humans.
 
 * `s`: the state
 
-The result is that equation at `s`. -/
+The result is that equation at `s`.  `ζ = 1` lies outside the paper's range `ζ > 1`. -/
 theorem paper_eq7 (s : St) :
     -countLongTerm model πr cap 1 1 1 [0, 1] (9 / 10) s =
       -countAggregate model cap 1 1 [0, 1] s ^ 1 +
@@ -113,7 +113,7 @@ theorem paper_eq7 (s : St) :
 
 /-- **The robot's count-level action values at `s0`**, `2^(−Q_r(s0, a_r))` for
 `ζ = ξ = η = 1`: the same for both actions, because the humans' even mixture makes the robot's
-help irrelevant for the law of the next state. -/
+help irrelevant for the law of the next state.  `ζ = 1` lies outside the paper's range `ζ > 1`. -/
 theorem countAction_s0 :
     [Ar.L, Ar.R].map (countAction model πr cap 1 1 1 [0, 1] (9 / 10) .s0) =
       [803320486711163 / 221416139862400, 803320486711163 / 221416139862400] := by
@@ -121,7 +121,7 @@ theorem countAction_s0 :
   decide +kernel
 
 /-- **The paper's power-law policy at `s0`** (equation (5), `β_r = 1`, `ζ = ξ = η = 1`) is the
-even mixture, which is what `πr` plays at `s0`. -/
+even mixture, which is what `πr` plays at `s0`.  `ζ = 1` lies outside the paper's range `ζ > 1`. -/
 theorem powerLawWeight_s0 :
     [Ar.L, Ar.R].map (powerLawWeight model πr cap 1 1 1 [0, 1] (9 / 10) 1 .s0) =
       [1 / 2, 1 / 2] := by

@@ -17,10 +17,13 @@ the level C that meets (C1a) to (C6a) (`PaperCSatisfies`).
   convexity of the inner function on all of `[0, 1]`) fails, the first part is the theorem
   `ipLogForm_of_separable`.
 
-The named hypotheses stay hypotheses: each claim is an implication from them, so its negation
-needs them.  The repairs exist already and are not restated here: for `FirstTheoremIP` the
-candidate with (I7-S) added, `FirstTheoremIP7S` (ruling 97); for `FirstTheoremIP4S` the statement
-with convexity on the realised capabilities only, `FirstTheoremIP4SRound` (ruling 98), proved as
+The hypotheses Q1, Q2 and Q3 stay arguments here: each claim is an implication from them, so its
+negation needs them.  Q2 and Q3 are theorems (`invariantGeneratorScale_holds`,
+`additiveOuter_holds`); `Trial/Power/Axioms/FirstIPVerdictUncond.lean` has the verdicts without
+them, `not_firstTheoremIP''` (Q1 only) and `not_firstTheoremIP4S'`.  The repairs exist already
+and are not restated here: for `FirstTheoremIP` the candidate with (I7-S) added,
+`FirstTheoremIP7S` (ruling 97); for `FirstTheoremIP4S` the statement with convexity on the
+realised capabilities only, `FirstTheoremIP4SRound` (ruling 98), proved as
 `firstTheoremIP4SRound` (`SafeAgents/Power/Axioms/FirstIP.lean`).
 -/
 

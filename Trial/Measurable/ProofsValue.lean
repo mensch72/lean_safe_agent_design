@@ -82,6 +82,8 @@ theorem measurable_linValue_of_rank (hr : Measurable G.rank) (σ : StatePolicy S
   rw [heq]
   exact hcomp
 
+-- The statement is kept as reviewed; the proof does not use `hσm`, `hb` and `hc`.
+set_option linter.unusedVariables false in
 /-- a linear metric with measurable bounded data is measurable in the state
 
 * `S`, `X`, `D`: the signature, the states and the laws of waiting times
@@ -102,7 +104,8 @@ theorem measurable_linValue_of_rank (hr : Measurable G.rank) (σ : StatePolicy S
 * `hb`: `|w|`, `|cm|` and `|κ|` are at most `C` at every move
 * `hc`: `|cont|` is at most `C` at every state
 
-The result is the measurability of `G.linValue w σ cm κ cont`. -/
+The result is the measurability of `G.linValue w σ cm κ cont`.  `measurable_linValue_of_rank` is
+stronger: it does without `hσm`, `hb` and `hc`, and of `hd` it needs only the measurable rank. -/
 theorem measurable_linValue [MeasurableSpace D] [IsSFiniteKernel G.pre]
     [IsSFiniteKernel G.landKernel] (hd : G.MeasurableData) {σ : StatePolicy S X ℝ}
     (hσm : σ.MeasurableIn) {w cm κ : Move S X → ℝ} {cont : X → ℝ} (hw : Measurable w)

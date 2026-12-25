@@ -51,9 +51,11 @@ Keep this file current: update it whenever the state changes, and push.
   23:00 UTC. As instructed, everything continues on the other model: seven fresh agents took over
   S3BA, S3BB, S3BD, S3BE, S3TG, S3BH and S3TD from the notes and files on disk (standing brief:
   private `drafts/briefs-2026-12-24/takeover.md`); the helper sessions run on it, too.
-  Running here at 00:50 UTC: these seven, S3TA, S3TC, S3BF, S3BI, S4B, S4C, S5A, S5B, two claims
-  audits for Checkpoint 3, the register agent, and a review of the hierarchy metric; in helper A
-  S3TF, S3TK, S4A, then S4D and S3TI; in helper B S6A, S9A, S9B.
+  All stopped again at 00:50 UTC (the window lasted 24 minutes with 19 agents); reset 05:20.
+  Resumed at 05:25 UTC, the tasks of Checkpoint 3 first: S3BA round 4, S3BB round 3, S3BD, S3BE,
+  S3TG round 2, two claims audits; with them S3BH round 2 and its reviewer, and S3BI. Next, as the
+  budget allows: S3TA, S3TC, S3TD, S3BF, S4B round 2, S4C, S5A, S5B, registers of batches 5 and 6.
+  Helper A: S4A, S4D, Q1 for sequences, then S3TI; helper B: S9A, S9B.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -257,6 +259,51 @@ Keep this file current: update it whenever the state changes, and push.
     `RoundModel.longCost`, `RoundModel.actionCost`, `RoundModel.longCostPow`;
     `EventGameForm.UnitDiscount` (relative to a weight, used in the claim) and
     `EventGameForm.UnitDiscountAll`.
+- **Merge batch 6 (25 December, GATE-OK at 05:39 UTC): exact beliefs, assistance games, first half
+  of tasks 3.3 and 3.6, Q1 for lotteries.**
+  - Classical theorems (helper A, S3TK round 4): the lottery form of Q1 is proved
+    (`quasiArithRepLottery_holds`, `SafeAgents/Axiomatics/ClassicalProofsLottery.lean`). With Q2
+    and Q3 proved earlier, only `QuasiArithRepSeq` (Q1 for sequences) has no proof; it is being
+    worked on. The statements keep all of them as named arguments (rule 8a).
+  - S3TF (helper A, finished): the split of an event with a record of its goal has weak coverage
+    (`SMSplitGoal.goalSplitCoverage`, `Trial/Power/SMSplitGoalGac.lean`), so all eight repaired
+    claims are theorems without a hypothesis (`SMSplitGoalVerdict.lean`); the two verbatim claims
+    stay false.
+  - S3BD round 2, first part (task 3.3): relabelling of goal labels, aims, records and whole world
+    models (`Trial/Power/RelabelModels.lean`); on the Round domain the invariance of all five
+    levels C, I, P, T, L follows from the form of the first theorem and (I1a), (P1a), (T1a), (L1a)
+    (`roundAxiomRelabel_chain`, `RelabelRoundTL.lean`); the relation is an equivalence
+    (`RelabelRoundClosure.lean`); the count on 𝒟₀ follows from (CN1) (`RelabelRoundCount.lean`).
+  - S3BE round 2, first part (task 3.6): the joint backward induction under two policy models, one
+    for evaluation and one for the path (`Trial/Power/PolicyModelJoint.lean`); binding later
+    choices gains nothing when the evaluation reads capabilities only (`bindingGainsNothing`),
+    also with a policy model that may turn harmful (`bindingGainsNothing_switching`, ruling 74);
+    it is false for the actual policy (`not_bindingGainsNothingActual`, Tree 1 over ℚ: 1237/950
+    against 47/36).
+  - S3TD round 2, first part: `FindingI6nI2aSM` and `FindingI6nI2aTick` are false as stated
+    (`Trial/Power/I6nI2aNot.lean`; the counter-model is the largest entry on a thin family of
+    profiles, `SafeAgents/Power/Axioms/I6nI2aThin.lean`, `I6nI2aThinModel.lean`).
+  - S5A round 1: all seven open statements on exact beliefs are proved, with three dependents, so
+    `Trial/Mind/Belief.lean` has no `sorry` (`Trial/Mind/BeliefOcc.lean`, `BeliefPath.lean`,
+    `BeliefExact.lean`, `BeliefFactor.lean`, `BeliefRecall.lean`, `BeliefMarkov.lean`).
+  - S5B round 1: `beliefValue_eq_mean` and `cirlStep_exact` are proved; the second does not cover
+    the game itself, since its own movers do not read the memory; the variant for every rule of
+    the AI player on its belief is `cirlStep_exact_rule` (`Trial/CIRL/BeliefPost.lean`), with the
+    kitchen example (`KitchenBelief.lean`). `Trial/CIRL/` has no `sorry`.
+  - S4B round 1 (steerability as cells of behaviour): Propositions 2, 7(c), 9(a) and equation (16)
+    proved (`Trial/Steer/StrategicProps.lean`); open: `prop8a_prod`, `prop7b_transfer`,
+    `prop7b_two`. S4C round 1 (steerability as trajectory goals): ten of fourteen statements
+    proved, among them Proposition 3 (a) to (e) at count level (`Trial/Steer/Sequential*.lean`).
+  - S6A round 1 (helper B, finished): `macroForm_wf` and `macroForm_weight` under their own names.
+    S4A round 2 (helper A): the model side of the unfolding (`Trial/Resp/UnfoldClosed.lean`).
+  - **For the user's review (plan rule 37):** `GoalSet.RelabelledAlong`,
+    `HumanModel.RelabelledAlong`, `WorldModel.RelabelledAlong`, `RoundModel.RelabelledAlong`,
+    `RoundRelabelPair` and the candidate axioms `AxiomRelabelC`, `RoundAxiomRelabelC` (…`I`, …`P`,
+    …`T`, …`L`, …`Count`); `DecisionRule`, `TieRule`, `PolicyModel` with its laws, `JointData`,
+    `jointValue`, `PolicyModel.switching`, `PolicyModel.adversary`; `CIRL.PlaysLabel`,
+    `CIRL.cirlPolicy`. A question: `freeRobot K k` never satisfies `StratSetting.WF`, so two
+    propositions of the strategic setting do not apply to it; a repair with weaker hypotheses is
+    planned.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
