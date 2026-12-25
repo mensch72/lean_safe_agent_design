@@ -7,9 +7,10 @@ import Trial.Power.SMSplitGoalUnit
 humans, weights and goals of `σ` (false at the new states), the conditioned policies lifted as
 the joint policy is, and as start states the old starts and the midpoints of the cut moves.
 It is a strict goal-coupled split of `σ` (`gsit_goalSplitOfStrict`) and a member of the
-SemiMarkov domain (`gsit_isSemiMarkov`, given `AimSitWorld`, `[open]`).  Weak coverage of it
-is the closed claim
-`GoalSplitCoverage`, `[open]`; from it every repair of the exposure follows
+SemiMarkov domain (`gsit_isSemiMarkov`, given `AimSitWorld`, proved as `aimSitWorld` in
+`Trial/Power/SMSplitGoalCover.lean`).  Weak coverage of it is the closed claim
+`GoalSplitCoverage`, proved as `goalSplitCoverage` in `Trial/Power/SMSplitGoalGac.lean`; from it
+every repair of the exposure follows
 (`exposure_strictW_of_coverage`, `exposure_strictUnit_of_coverage`,
 `smGoalSplitExposureUnit_of_coverage`).
 -/
@@ -32,8 +33,8 @@ abbrev aimSit (σ : TimedSit ℝ) (h : σ.S.M) (g : σ.Γ) : TimedSit ℝ :=
   { σ with H := { σ.H with joint := σ.H.cond h g } }
 
 /-- **The split world of `aimSit σ h g` is that of `σ`**: the world does not read the record.
-`[open]`: it holds by unfolding by hand, but `rfl` fails (also after destructuring `σ`), and
-the cause was not found in round 2.
+Proved: `aimSitWorld` (`Trial/Power/SMSplitGoalCover.lean`), by cases on the refined states; `rfl`
+fails, because the matchers of `splitWorld` carry the situation.
 
 The claim has no parameters; the result is that proposition. -/
 def AimSitWorld : Prop :=
@@ -182,8 +183,9 @@ theorem gsit_isSemiMarkov (hW : AimSitWorld) (σ : TimedSit ℝ) (T : ℝ) (hA :
 
 /-- **Weak coverage of the split with the record**: every counted human has, at every old
 start state and at the midpoint of every cut move, a goal that it reaches with positive
-probability.  `[open]`; by hand it holds, since the capability at `old x` is that of `σ` at
-`x` and that at the midpoint of `m` is that of `σ` at the destination of `m`, a start state.
+probability.  Proved: `goalSplitCoverage` (`Trial/Power/SMSplitGoalGac.lean`), since the
+capability at `old x` is that of `σ` at `x` and that at the midpoint of `m` is that of `σ` at the
+destination of `m`, a start state.
 
 The claim has no parameters; the result is that proposition. -/
 def GoalSplitCoverage : Prop :=

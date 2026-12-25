@@ -21,7 +21,8 @@ at the new states), the conditioned policies lifted as the joint policy is, and 
 the old starts and the midpoints of the cut moves only.  It is a strict goal-coupled split
 (`gsit_goalSplitOfStrict`) and a member of the SemiMarkov domain (`gsit_isSemiMarkov`); what
 admissibility lacks is weak coverage, the closed claim `SMSplitGoal.GoalSplitCoverage`.
-Every repair is proved from that one claim (`exposure_strictW_of_coverage` and below).
+Every repair is proved from that one claim (`exposure_strictW_of_coverage` and below), and the
+claim itself in `Trial/Power/SMSplitGoalGac.lean` (`goalSplitCoverage`).
 -/
 
 namespace SafeAgents

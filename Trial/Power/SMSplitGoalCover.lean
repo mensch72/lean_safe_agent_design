@@ -7,8 +7,9 @@ import Trial.Power.SMSplitGoalSit
   situation, so the equality is by cases on the refined states, not `rfl`).
 * `SplitExposureBy.instPathStepEnd`: the exposure gives the claim with P at the end state, for
   every class and split condition (the proof of `TimedSit.instPath_stepPath_iff`).
-* The repairs of round 1 and their variants then follow from `GoalSplitCoverage` alone, which
-  stays `[open]`.
+* The repairs of round 1 and their variants then follow from `GoalSplitCoverage` alone, which is
+  proved in `Trial/Power/SMSplitGoalGac.lean` (`goalSplitCoverage`); the claims without the
+  hypothesis are in `Trial/Power/SMSplitGoalVerdict.lean`.
 -/
 
 namespace SafeAgents

@@ -221,7 +221,8 @@ theorem closedLike_succ (ρ : HistRes S X) (n : ℕ) (h : List (Move S X)) {x : 
           (G.land p.1 p.2 a).expect fun x' =>
             closedLike G opened π occ σ ε (fun h' => ρ (⟨x, p.1, p.2, a, x'⟩ :: h')) n
               (h ++ [⟨x, p.1, p.2, a, x'⟩]) x' := by
-  simp only [closedLike, pathLawH, ht, ↓reduceIte, EventGameForm.moveLaw, FinDist.expect_bind,
+  simp only [closedLike, pathLawH, (Bool.not_eq_true _).mp ht, Bool.false_eq_true, ↓reduceIte,
+    EventGameForm.moveLaw, FinDist.expect_bind,
     FinDist.expect_map, List.append_assoc, List.cons_append, List.nil_append]
 
 /-- **for a resolution per state the closed model is the core's**: if `ρ` does not read the

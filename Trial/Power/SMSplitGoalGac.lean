@@ -3,9 +3,14 @@ import Trial.Power.SMSplitGoalCover
 /-!
 # Trial: the weak coverage of the split with the record
 
-The capability of a reach goal in the split world, with the target false at the new states, is
-that of the original world at the old states (`split_gacBelow_old`, by induction on the rank
-with `EventGameForm.gacBelow_eq`).
+* The capability of a reach goal in the split world, with the target false at the new states, is
+  that of the original world at the old states (`split_gacBelow_old`, by induction on the rank
+  with `EventGameForm.gacBelow_eq`; `split_gac_old`), and at the midpoint of a cut move that of
+  the original world at the destination of the move (`split_gac_mid`).
+* `gsit_gac`: the same for the policy of the split with the record while a human aims at a goal.
+* `goalSplitCoverage`: the split with the record has weak coverage (`GoalSplitCoverage`).
+
+**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents
