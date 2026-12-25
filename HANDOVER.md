@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 21:54 UTC)
+## Resume here (25 December 2026, 22:06 UTC)
 
-- **State.** `main` is at merge batch 44 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 45 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have a first round; of Stage 4 task
@@ -26,17 +26,18 @@ Keep this file current: update it whenever the state changes, and push.
   and `RegLots` there. The helper sessions A and B are idle. After a usage limit the container is
   new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three minutes after the resets at the
   full hour) starts the main session again; it is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) What is left of ruling 122: merge GF4's result; then one theorem for
-  the whole family, both ends included (`Trial/GoalFree/`, plan in `notes/goal-free.md`, Section
-  16): the common axioms and a seen lot that gives at least the mean in bits leave exactly the
-  metrics of Section 9, each with one triple `(β, ζ, r)`. Section 9 of the private paper
-  (`drafts/paper-power/`) has the results of batch 43 and went to the user at 21:24 UTC; its
-  paragraph on this family is to be brought up to date. Optional: a theorem that links the
-  closed-loop capacity of `RevealingGoals/` with `klyubin` of a play. (2) The paper draft: the
-  authors are open, and the general readings of the axioms are to be entered. (3) The open points of
-  the pool (`notes/axiom-pool.md`, Section 9), and second rounds of the tasks 6.1 and 6.6 (their
-  states in `plan.md`). Without an owner: task 3.9; the eight claims at the end of the event with
-  the repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of
+- **Next, in this order.** (1) What is left of ruling 122: merge GF4's result; then put the theorem
+  `family_iff` into `Trial/GoalFree/Family.lean`: the option axioms, some mean after a lot that is
+  seen, and `AxiomLotNoGain` hold exactly for `familyPower β ζ r`. It is finished in
+  `drafts/task-klyubin/wip/Family.lean`, with GF4's theorem as a hypothesis; and prove the formula
+  with a price `κ = ζ − 1 + 1/β` for the whole family (`Bent.lean` has the case `β = 1`). Section 9
+  of the private paper (`drafts/paper-power/`) has the results of batch 43 and went to the user at
+  21:24 UTC; its paragraph on this family is to be brought up to date. Optional: a theorem that
+  links the closed-loop capacity of `RevealingGoals/` with `klyubin` of a play. (2) The paper draft:
+  the authors are open, and the general readings of the axioms are to be entered. (3) The open
+  points of the pool (`notes/axiom-pool.md`, Section 9), and second rounds of the tasks 6.1 and 6.6
+  (their states in `plan.md`). Without an owner: task 3.9; the eight claims at the end of the event
+  with the repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of
   `notes/constrained-rules.md`, last section; the open points of `drafts/task-births/REPORT.md` (the
   mean per human and the critical level characterised); from S9A: exact beliefs for the Bayes
   filter, and soundness of macro aspirations from a relation of two models; the points under "What
@@ -78,7 +79,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 44 below.
+  of the merge batches 1 to 45 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -801,6 +802,14 @@ Keep this file current: update it whenever the state changes, and push.
   numbers of options; it grows with `β`, and its limits are the regularised empowerment for `β → 0`
   and `ζ` times the individual power for `β → 1`. The note now cites Proposition 3 and Conjecture 1
   of the public paper of Heitzig and Potham. Private: `drafts/task-klyubin/`.
+- **Merge batch 45 (25 December, GATE-OK at 22:06 UTC): the whole family in one definition;
+  individual power as empowerment at a price.** `Trial/GoalFree/` (`MeanOrder`, `Family`, `Bent`;
+  the main session; plan task 3.8 (h), ruling 122; `notes/goal-free.md`, Section 9): the order of
+  the mean after a lot that is seen is at most 1 and unique; `familyPower β ζ r` with both ends,
+  fixed by its three numbers; if the number of options does not rise on average when a lot is drawn,
+  only `ζ` times the individual power is left; and `ζ` times the individual power is the greatest
+  regularised empowerment over all changes of the chances, if each bit of change costs `ζ` bits.
+  Private: `drafts/task-klyubin/`.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

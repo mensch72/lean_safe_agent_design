@@ -124,6 +124,7 @@ import Trial.Examples.PowerPolicyModel
 import Trial.Examples.PowerRound
 import Trial.Examples.PowerRoundPaper
 import Trial.Examples.PowerRoundWF
+import Trial.GoalFree.Bent
 import Trial.GoalFree.Between
 import Trial.GoalFree.BetweenEnds
 import Trial.GoalFree.BetweenOrder
@@ -137,9 +138,11 @@ import Trial.GoalFree.BitsRatio
 import Trial.GoalFree.BitsSpread
 import Trial.GoalFree.Capacity
 import Trial.GoalFree.Differences
+import Trial.GoalFree.Family
 import Trial.GoalFree.Floor
 import Trial.GoalFree.Guess
 import Trial.GoalFree.Information
+import Trial.GoalFree.MeanOrder
 import Trial.GoalFree.Needed
 import Trial.GoalFree.NeededPlans
 import Trial.GoalFree.Options

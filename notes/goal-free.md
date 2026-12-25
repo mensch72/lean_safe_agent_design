@@ -33,6 +33,8 @@ Here the number of options is `2^X` for a metric `X` in bits.
   all situations in the same order as one of them (Sections 6 and 9).
 * Between `E^ζ` and `ζ I_h` lies a family of metrics with one more number `β` between 0 and 1, the
   order of the mean that is taken after a lot that is seen (Section 9).
+* `ζ I_h` is the greatest `E^ζ` over all worlds with other chances, if each bit of change costs `ζ`
+  bits (Section 9).
 * On the further axioms about volumes, delays and the number of plans, `I_h` and `E^ζ` agree for all
   numbers `ζ` and `r`. They differ where chance is averaged, and on a further plan that is for no
   outcome the surest way (Section 13).
@@ -253,6 +255,32 @@ the greatest value over the laws `p` on the plans. These metrics lie between the
   (`betweenPower_zero`, `tendsto_betweenPower_one`).
 * **Sure outcomes.** One sure outcome of volume `v` after the delay `d` has the same value for all
   `β`, `−(ζ − 1) log₂ v − ζ r log₂ e · d` (`betweenPower_sure`).
+* **Three numbers.** `familyPower β ζ r` joins the family and its two ends, `0 ≤ β ≤ 1`. The metric
+  fixes `β`, `ζ` and `r` (`family_numbers`).
+* **Which orders are possible.** Every metric that meets the five axioms and takes some mean after a
+  lot that is seen (`AxiomSeenLot`) takes it in bits or with one order `β ≤ 1` (`order_le_one`,
+  `order_unique`). Orders below 0 are excluded by `AxiomLotNoGain`: to draw a lot that is seen does
+  not raise the metric on average, `∑_c γ_c X(S_c) ≤ X(lot γ S)` (`bits_or_mean`). The whole family
+  meets it (`familyPower_axioms`).
+* **An inequality is enough for `β = 1`** (`options_noGain_iff`). If in addition the *number of
+  options* does not rise on average when a lot is drawn, `∑_c γ_c 2^(X(S_c)) ≤ 2^(X(lot γ S))`
+  (`AxiomLotNoGainOptions`), then only `ζ · power ζ r` is left.
+
+**Other chances at a price** (`Bent.lean`). Suppose that a person may count with other chances
+`Q(y | a)` in the place of the true ones. Nothing impossible may become possible, and each bit by
+which `Q` stands out against `P` costs `κ` bits: to `∑_a p_a c_a` in Section 8, taken with `Q`,
+comes the term `−κ ∑_a p_a ∑_y Q(y | a) log₂ (Q(y | a) / P(y | a))`.
+
+* **`power_bent`.** For `κ = ζ` the greatest value over all `Q` and `p` is `ζ · power ζ r`, for all
+  `ζ > 0` and real `r`.
+* For `κ = ζ − 1 + 1/β` it is `betweenPower β ζ r` [by hand]. If no change is allowed it is
+  `regKlyubin ζ r`, by definition.
+
+So `ζ I_h` counts as if luck could be had for `ζ` bits per bit, and `E^ζ` as if it could not be had
+at any price. An example [by hand]: each of 1024 plans hits a target of its own with the chance 1/8,
+and otherwise fails, all failures being the same outcome. Then `E = 10/8 = 1.25`, and `I_h` for
+`ζ = 1`, `r = 0` is `log₂ (1024/8 + 7/8) = 7.0`: a free choice among 1024 targets is worth 10 bits,
+and to count on a hit costs 3.
 
 ## 10. Several rounds
 
@@ -448,8 +476,10 @@ match the law of the plan on the `n` copies.
   and Section V; https://arxiv.org/abs/1003.3195).
 * For `ζ = 1`, `r = 0` the metrics `betweenPower β 1 0` of Section 9 are the capacities of order
   `α = 1/(1 − β)` of Rényi and Sibson. So `E` is the case `α = 1`, and the maximal leakage the case
-  `α = ∞`. The capacities of order `α < 1` meet the first four axioms of Section 4 too, with a scale
-  that depends on `α` [by hand]. The fifth holds in none of the cases `α < ∞` [by hand].
+  `α = ∞`. In this case the formula with the price `κ = 1/β = α/(α − 1)` is known; it goes back to
+  Csiszár (see Nakiboğlu 2019, equation 64; https://arxiv.org/abs/1803.07937). The capacities of
+  order `α < 1` meet the first four axioms of Section 4 too, with a scale that depends on `α` [by
+  hand]. The fifth holds in none of the cases `α < ∞` [by hand].
 * Related lists of axioms: Fullwood (2021; https://arxiv.org/abs/2108.12647) characterises mutual
   information, for a given law of the input; Gour (2021; https://arxiv.org/abs/2006.13340)
   characterises the relative entropy between two channels by monotony, additivity and a unit. We
@@ -460,8 +490,8 @@ match the law of the plan on the `n` copies.
 
 * Whether the five axioms of Section 9 and `AxiomSeenLotMean β` hold for no other metrics than
   `betweenPower β ζ r` with `ζ ≥ 1`, `r ≥ 0`: there is a proof by hand, and its Lean proof is in
-  work. For `β > 1` no metric meets the six axioms; for `β < 0` some do, among them the capacities
-  of order `α = 1/(1 − β)` [both by hand], but it is open whether there are others.
+  work. For `β < 0` some metrics meet the six axioms, among them the capacities of order
+  `α = 1/(1 − β)` [by hand], but it is open whether there are others.
 * The closed-loop capacity of `RevealingGoals/` (`empow`, a greatest value over all ways to act that
   may depend on the past) and `klyubin` of the play as one situation (a greatest value over laws on
   whole policies) should agree; there is no theorem yet that links the two definitions.
