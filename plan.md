@@ -5197,6 +5197,8 @@ user's choice among the candidates. Until then a formula appears here only as a 
   action weights and random waits; the aggregate over players; long-term power by its recursion,
   where the exponent ρ = 1 has to come out; the assembly. The version of the count that does not
   change when a wait is cut in two is characterised beside it, with a verdict table.
+  State (25 December 2026): `notes/weighted-metric.md`, a draft, has the axioms, the argument by hand
+  and for each axiom a formula that breaks only this one; the proof in Lean is in work.
 
 *Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
 axioms in the library, as reviewed at Checkpoint 2; the necessity results for the levels GAC, IP and

@@ -42,3 +42,23 @@ of plan Version 2 (`Views/SG`, `Views/EFG`, `Views/Macro`, `Hierarchy/`, `Agents
 | `robot-policy-bases.md` | specification of the robot-policy bases of rulings 63, 69 and 74 (task 2.1 (e), phase 2): planned, passive, adversarial and switching bases of capability and of the aggregation in L; least values over a generic field; the switch flag; open points (13 December 2026) |
 | `model-revision.md` | specification and result of plan task 2.15 (ported onto `main` on 19 December 2026): the revision of a model at one blind spot, the brackets and their bounds |
 | `active-inference.md` | specification of plan task 2.7, ported to any updating rule (19 December 2026): the expected free energy of a policy in the agent's own model, the sophisticated recursion on beliefs, the classical EFE, and the two-doors example |
+| `assistance-games.md` | plan task 2.4: assistance games as models in which the robot does not observe the human's goal; the trial and its example |
+| `goals.md` | plan task 3.5: sets of goals with volume, the bound for goals reached at a landing, goals about goals |
+| `measurable-layer.md` | plan task 2.11: the trial of a layer with general probability measures beside the finite one |
+| `semi-markov-domain.md` | the SemiMarkov domain: models with waits of any length, their data and laws |
+| `phase-a-move.md` | Phase A: the move of the reviewed definitions of the power strand into the library |
+| `phase-a-gac-ip.md` | Phase A, levels C and I on the Round domain: which axioms force the capability and the power of one person; the reductions to functional equations |
+| `phase-a-ip-findings.md` | Phase A: the proofs of single findings on the levels C and I, and the theorem with the corrected axiom (I7-S) |
+| `phase-a-ptl-findings.md` | Phase A, levels P, T and L on the Round domain: the power of all, along a play and in the long run |
+| `phase-a-level-c-selection.md` | Phase A: the axioms on waits and risks that select the form of the capability where a step can take time |
+| `phase-a-g-semimarkov.md` | Phase A: the first theorems on the SemiMarkov domain (Section 1 has a table of results), and the count of path goals (step (g)) |
+| `phase-b-embedding.md` | Phase B, task 3.1: the setting of the EMPO paper as a special case |
+| `phase-b-decision-rules.md` | Phase B, task 3.2: axioms on the robot's decision rule, and three readings of the paper's soft rule |
+| `phase-b-certainty-equivalents.md` | Phase B, task 3.2: how a decision rule reads an uncertain successor |
+| `phase-b-trajectory-count.md` | Phase B, task 3.2 (b): the count of path goals with weights, and its verdicts on (I1) to (I7) |
+| `phase-b-policy-model.md` | Phase B, task 3.6: power when the behaviour of the AI players is a model that may read the metric |
+| `hierarchy-metric.md` | the weighted metric of the published note on a hierarchy of models, in Lean: definitions, axioms for a hierarchy, verdicts |
+| `weighted-metric.md` | which axioms force the complete weighted metric (paths as goals, weights, waits), with a rival formula for each axiom; a draft, the proof in Lean is in work (plan task 3.12) |
+| `updating-axioms.md` | candidate axioms on rules for updating beliefs and models (for plan task 2.5) |
+| `browser-design.md` | the design of the project browser (`tools/browser/`) |
+| `helper-sessions.md` | how the helper sessions of wave 12 work (24 December 2026) |

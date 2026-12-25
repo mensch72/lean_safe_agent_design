@@ -87,13 +87,14 @@ for a greedy overseer with one plan per cell and event (`eventProp3a` to `eventP
 
 **Bridge to power.** The choice of one robot's behaviour is a model of the first domain, and the
 overseer's individual power there orders robots as the attainment steerability does
-(`overseerModel_paper`, for the metric of the EMPO paper with any `ζ > 0`). The links of the note between steerability and human power (Theorem 1,
-Propositions 10 to 13) are outside the scope and not in Lean.
+(`overseerModel_paper`, for the metric of the EMPO paper with any `ζ > 0`). The links of the note
+between steerability and human power (Theorem 1, Propositions 10 to 13) are outside the scope and not in
+Lean.
 
 ## 5. The decisions that freeze with this stage
 
-* *Decision 5, ambiguity:* the ambiguity agent chooses anew at each of its moves; ambiguity about whole trajectories as a
-  hidden first move. Task 4.6 tests the reduction. Until then it does not freeze.
+* *Decision 5, ambiguity:* the ambiguity agent chooses anew at each of its moves; ambiguity about whole
+  trajectories is a hidden first move. Task 4.6 tests the reduction. Until then it does not freeze.
 * *Decision 9, groups:* each member's plan reads its own information only; information is shared by
   messages that are actions. Task 4.7 tests it. Until then it does not freeze.
 

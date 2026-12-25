@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 09:31 UTC)
+## Resume here (25 December 2026, 09:36 UTC)
 
 - **State.** `main` is at merge batch 17 of wave 12 (GATE-OK, standard axioms only). Stage 3 is
   complete: Checkpoint 3, note `checkpoints/CHECKPOINT-3.md`, audited in five passes. Of Stage 4
@@ -27,6 +27,9 @@ Keep this file current: update it whenever the state changes, and push.
   the list of definitions whose meaning the main session has settled (ruling 117); an objection of
   the user to a row reopens it. `checkpoints/CHECKPOINT-4.md` is a draft: the claims audit and the
   tasks 4.6, 4.7 are left.
+  `notes/weighted-metric.md` is a draft of the answer to the user's question on the weighted metric:
+  the axioms, the argument by hand, a rival formula for each axiom (test script and table: private
+  `drafts/briefs-2026-12-24/weighted-metric*`); update its status when the files `Whole*` are merged.
 - **Answered to the user (25 December, 09:20 UTC): is the weighted metric of the published
   note characterised by formalised axioms?** Not as a whole. Forced: the state weights with path
   goals (acyclic Round models), the player weights and the time weights (SemiMarkov domain, goals
