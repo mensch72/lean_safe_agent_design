@@ -2339,7 +2339,8 @@ now have versions told apart by axioms (ruling 118). Three axioms exclude each o
 the margin above L_crit outweighs a fixed amount of everything else; the penalty on a loss of L
 stays finite; the steerability term keeps its weight at every margin. Any two can hold: with the
 first two the steerability term gives way at L_crit, with the first and the third the penalty grows
-at least like 1/(L − L_crit).
+at least like 1/(L − L_crit). Strict priority of L over the steerability term holds in the
+exponential form only if that term has no effect at all.
 
 ### Ruling 92. Ruling 88 concerns decision rules only (question Q1 of `notes/updating-axioms.md`)
 
@@ -4862,6 +4863,17 @@ without a choice is no power; their strict readings hold for the note's metric e
 and all waypoints are equally far in time, since for `ζ > 1` reliability counts. Whether a waypoint
 includes the own act decides three verdicts: with the act, a second way to the same landing adds
 power.
+
+**The pool of candidate axioms: channels, chance and information (wave 12, 25 December 2026; plan
+task 3.13).** The twenty-five axioms that name no goal and speak about one round (one: about two)
+are stated with verdicts for the note's metric (`Trial/AxiomPool/Channels*.lean`;
+`notes/axiom-pool.md`, Section 7; two of them are `AxiomCloseMenus` and `AxiomUncertainPower` of the
+Sections 6 and 5). For `ζ > 1` it meets those on channels, coarser descriptions, loss and noise if
+the volumes of the outcomes go through the channel with their chances; with volume 1 on both sides,
+or for every law of the noise, they fail. It is not a measure of information: power is below the
+information that the outcome can carry for a choice among many sure outcomes. The three orders of
+adding up are compared, and open conditions of the earlier parts are closed (`OrdersCompared.lean`,
+`OptionsDifference.lean`, `AddBits.lean`).
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

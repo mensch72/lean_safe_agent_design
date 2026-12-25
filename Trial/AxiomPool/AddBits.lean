@@ -1,5 +1,6 @@
 import Trial.AxiomPool.TransfersLives
 import Trial.AxiomPool.AcrossHumans
+import Trial.AxiomPool.LaterLives
 
 /-!
 # A metric that adds up bits (trial, for review)
@@ -8,6 +9,8 @@ Some axioms of this folder hold for all three orders and all numbers of the fami
 something: here is a metric that fails them. `addBits` adds up the powers of all humans, discounts
 them over time and takes the expectation. So a bit counts the same whoever has it. It fails
 `AxiomTellsLosers`, `AxiomTransferMoment`, `AxiomTransferEvenly` and `AxiomReplication`.
+Without discounting (`r = 0`) it counts only the last situation, which lasts for ever, and then it
+fails `AxiomSmoothing` too.
 
 **Status**: every theorem is proved with the standard axioms only; no `sorry`. Definition for
 review: `addBits`.
@@ -90,6 +93,24 @@ theorem addBits_not_replication (r : ℝ) {κ : ℝ} (hκ : κ ≠ 0) :
   simp only [addBits_stay, scale, Multiset.map_cons, Multiset.map_zero, Multiset.sum_cons,
     Multiset.sum_zero, Real.logb_self_eq_one one_lt_two] at h1
   exact hκ (by linarith [h1 0, h1 1])
+
+/-- **Without discounting only the last situation counts**, so it does not matter how power is
+spread over the time before.
+
+* `κ`: the factor
+
+The result is the negation of `AxiomSmoothing`. -/
+theorem addBits_not_smoothing (κ : ℝ) : ¬ AxiomSmoothing (addBits 0 κ) := fun H => by
+  -- one unit of time without power, one unit with 2 bits, then for ever without power
+  have h := H (Fin 3) (.move 1 0 (.move 1 1 (.stay 2))) 0 1 0 (1 + 0) 1 (1 / 2) 1 ![0, 2, 0]
+    ![0 + 1 / 2, 2 - 1 / 2, 0] ⟨zero_le_one, zero_le_one, trivial⟩ (.here 1 _ (by decide))
+    (.there 1 0 1 0 _ (by decide) (.here 1 _ (by decide))) (by norm_num) one_pos (by norm_num)
+    one_pos rfl rfl (fun s h0 h1 => by fin_cases s <;> simp_all) (by
+      show (0 : ℝ) + 1 / 2 ≤ 2 - 1 / 2
+      norm_num)
+  refine h.ne ?_
+  have hd : discExp 0 1 = 1 := by rw [discExp, zero_mul, neg_zero, Real.exp_zero]
+  simp [addBits, Meas.expect_pure, Course.total, hd]
 
 end Pool
 

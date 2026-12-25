@@ -361,6 +361,13 @@ action gives more than `U` units of assistance more than `a₀`).
   `E[d_p] ≤ max(m, e) (min(1, m/h) (α U + ∑_{j≠p} β_j d_j(a₀)) + log N)/K` in the second
   (`yield_share`).
 
+**One constraint strictly before another** (`SeveralPriority.lean`). `PriorityOver t p j`: of two
+actions that are alike apart from the constraints `p` and `j`, the one that meets the target of `p`
+is more probable than the one below it. This, continuity, and an effect of `j` where `p` is just met
+exclude each other (`priority_excl`). In the exponential form it holds if and only if `b_p > 0` and
+`b_j = c_j = 0` (`several_priority_iff`): either the two are exchanged at the rate of their factors,
+or the second has no effect.
+
 Not done: these bounds over a play in whole models; axioms that single out the weight `min(1, m/h)`
 and the penalty `K/max(m, e)` among all factors that give way.
 

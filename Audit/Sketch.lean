@@ -35,6 +35,14 @@ import Trial.AxiomPool.Chance
 import Trial.AxiomPool.ChanceFates
 import Trial.AxiomPool.ChanceHumans
 import Trial.AxiomPool.ChanceLemmas
+import Trial.AxiomPool.Channels
+import Trial.AxiomPool.ChannelsCoordinates
+import Trial.AxiomPool.ChannelsEnds
+import Trial.AxiomPool.ChannelsLoss
+import Trial.AxiomPool.ChannelsMeaning
+import Trial.AxiomPool.ChannelsMixtures
+import Trial.AxiomPool.ChannelsNumbers
+import Trial.AxiomPool.ChannelsSplit
 import Trial.AxiomPool.Compare
 import Trial.AxiomPool.FutureRates
 import Trial.AxiomPool.KeepOpen
@@ -44,11 +52,13 @@ import Trial.AxiomPool.Newborn
 import Trial.AxiomPool.Options
 import Trial.AxiomPool.OptionsActs
 import Trial.AxiomPool.OptionsChance
+import Trial.AxiomPool.OptionsDifference
 import Trial.AxiomPool.OptionsGoals
 import Trial.AxiomPool.OptionsLemmas
 import Trial.AxiomPool.OptionsRedundant
 import Trial.AxiomPool.OptionsWidths
 import Trial.AxiomPool.Orders
+import Trial.AxiomPool.OrdersCompared
 import Trial.AxiomPool.Others
 import Trial.AxiomPool.OthersGames
 import Trial.AxiomPool.OthersGoals
@@ -536,6 +546,7 @@ import Trial.Rules.SeveralForm
 import Trial.Rules.SeveralFormIff
 import Trial.Rules.SeveralGuarantee
 import Trial.Rules.SeveralMargin
+import Trial.Rules.SeveralPriority
 import Trial.Rules.SeveralVersions
 import Trial.Steer.EventAgree
 import Trial.Steer.EventCap

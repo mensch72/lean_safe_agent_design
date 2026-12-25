@@ -320,6 +320,10 @@ An open point does not hold up work: the default is used, or the variants stand 
 | `Pool.AxiomFurther` | "More dissimilar" is read along a line: the second option moves away from the first. | One number of difference for all pairs (`Pool.AxiomDissimilar`). |
 | `Pool.AxiomChanceFirst`, `Pool.AxiomFailure` | The result of a move of chance is a waypoint of its own; a failure is no waypoint. | `Pool.AxiomChanceHidden`, `Pool.AxiomChanceLinear`: the result is no waypoint. |
 | `Pool.AxiomPrevention` | The goals are to attain, or to prevent, one single outcome, all with the volume 1. | |
+| `Pool.AxiomChannel`, `.AxiomCoarser`, `.AxiomLoss`, `.AxiomNoise` | Behind a channel an outcome has the volume that the channel brings it: each outcome before it passes its volume on with the chances of the channel. | `Pool.AxiomChannelOnes`, `.AxiomCoarserOnes`: every outcome has the volume 1 on both sides; `.AxiomLossNoGoal`: to be lost belongs to no goal. |
+| `Pool.AxiomSureNumber` | "Power is the number of outcomes that one can choose" is read as: one strictly increasing function of this number. | `log₂ n` itself fails: to stay is a goal too. |
+| `Pool.AxiomLossMean`, `.AxiomAverage`, `.AxiomChanceSeen`, `.AxiomApart` | "Average" and "add up" hold on one fixed increasing scale of the power, the same for all situations. | On the scale of bits: `.AxiomLossMeanBits`, `.AxiomAverageBits`, `.AxiomChanceSeenBits`. |
+| `Pool.AxiomRate` | The greatest rate of messages is the greatest information over all laws of the option; that these agree is a classical theorem, not proved here. | |
 
 ## 23. Active inference and satisficing
 
