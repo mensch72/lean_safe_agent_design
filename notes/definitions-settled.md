@@ -370,3 +370,19 @@ An open point does not hold up work: the default is used, or the variants stand 
 | `Entity.StandsFor` | One player may stand for several humans if the value of the metric is the same whoever else lives. | For one given population only. |
 | `Entity.Team.member` | A member's own power is read against a believed behaviour of the others. | Against the worst behaviour (`Entity.Team.sure`). |
 | `Entity.RoundsWithin` | What happens in a round becomes known to all before the next one. | |
+
+## 25. Power without goals
+
+Namespace `SafeAgents.GoalFree`, `Trial/GoalFree/`; plan task 3.8 (h), ruling 121; note
+`notes/goal-free.md`.
+
+| Definition | Meaning taken | Other readings |
+|---|---|---|
+| `GoalFree.Situation` | What one human can bring about: finitely many outcomes with volumes and delays, and a menu of plans. | Without volumes and delays (`GoalFree.AxiomMenuOnly`). |
+| `GoalFree.Situation.noise` | The volumes go through a change that nobody steers as the chances do. | |
+| `GoalFree.lot` | The person sees the result of the lot before planning; it is a part of the outcome, and the results share the volumes in proportion to their chances. | The person does not see it: a mixture of the menus (`Pool.Menu.mix`). |
+| `GoalFree.Situation.coin` | The outcomes, volumes and delays are those of the choice in whose place the lot stands. | Volumes halved (`GoalFree.lot`). |
+| `GoalFree.Situation.andThen` | The plan for the second situation may depend on the outcome of the first. | One plan for both, made at the start. |
+| `GoalFree.AxiomSeenLot` | The mean is taken on some strictly increasing scale, one for all lots. | In bits (`GoalFree.AxiomSeenLotBits`). |
+| `GoalFree.courses` | The plans are the policies with a rule where to stop, the outcomes the courses of play up to the stop. | |
+| `GoalFree.klyubin` | The capacity of the channel from these plans to these outcomes. | Klyubin's own setting: sequences of acts chosen at the start, and the state at a fixed later time. |

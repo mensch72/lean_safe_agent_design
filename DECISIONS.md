@@ -4993,6 +4993,17 @@ change to the core. Open, and named in the note: set-valued elimination. An audi
 them no wrong Lean statement, covered this stage and the newest files of the pool of candidate
 axioms; its corrections are applied.
 
+**Power without goals (wave 12, 25 December 2026; ruling 121; plan task 3.8 (h); `notes/goal-free.md`).**
+Both metrics are read as functions of a *situation*: finitely many outcomes, each with a volume and a
+delay, and a menu of plans, each with a probability law on them. A model with several rounds gives
+one situation: the plans are the policies with a rule where to stop, the outcomes the courses of play
+up to the stop. Five axioms, none of which names a goal, hold exactly for the individual power of the
+published note (`Trial/GoalFree/`). Klyubin's empowerment meets four of them. Defaults for objection:
+what an outcome records (the landing only, or the own act too) belongs to the model and is the same
+for both metrics; the volumes go with the chances through a change that nobody steers and through a
+lot; a lot that is seen is a part of the outcome; the scale of the axiom on lots is not given, only
+that one exists; the unit is fixed by the loss of one bit in the fifth axiom.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

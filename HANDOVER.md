@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 19:30 UTC)
+## Resume here (25 December 2026, 19:40 UTC)
 
-- **State.** `main` is at merge batch 41 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 42 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have a first round; of Stage 4 task
@@ -16,24 +16,18 @@ Keep this file current: update it whenever the state changes, and push.
   normative grounds, at most on technical ones), 120 (candidate axioms in Lean with numbers of
   humans, in the reading that the note's metrics are more likely to meet), 121 (the comparison with
   metrics of channel capacity). No question to the user is open that holds work up.
-- **Running**, at most three agents at a time: GF1 (one Lean file,
-  `Trial/GoalFree/NeededPlans.lean`: the axiom on further plans cannot be left out). Its other files
-  are done and reviewed.
-- **Next, in this order.** (1) Ruling 121: axioms that name no goal and characterise the individual
-  power metric of the published note, and which of them a metric of channel capacity (Klyubin's
-  empowerment E) must fail (the user, about 18:35 UTC: "so ideally we would have some goalfree
-  axioms characterizing your write-up's I_h convincingly and can then show which of them a channel
-  capacity based alternative to I_h must violate"); plan task 3.8 (h). Proved in Lean at 19:30 UTC,
-  with the standard axioms only: five axioms on situations with volumes and delays hold exactly for
-  `power ζ r` with `ζ ≥ 1`, `r ≥ 0` (`goalFree_iff`, `goalFree_existsUnique`), and on plays of
-  several rounds this is the metric of the note (`goalFree_rounds`); E meets four of them and fails
-  "a fair lot instead of the choice between two separate situations costs exactly one bit", and so
-  does every metric that ranks situations as E does (`not_lotLoss_of_order`); among metrics that
-  read the menu only the five leave one, `log₂ ∑_y max_a W_a(y)` (`goalFree_menuOnly_iff`). The
-  files are in `Trial/GoalFree/` (main checkout, not merged; copies in `drafts/task-klyubin/wip/`),
-  all with docstrings. The user was told at 19:31 UTC. What is left: the file of GF1, the note
-  `notes/goal-free.md` with the table of verdicts, the registers, batch 42, and a section of the
-  private paper, which then goes to the user. (2) The paper draft (`drafts/paper-power/`): its
+- **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
+  economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
+  GF2 (`drafts/briefs-2026-12-24/goal-free-2.md`, folder `drafts/task-klyubin/gf2/`): six axioms
+  that hold exactly for Klyubin's empowerment, new files `Trial/GoalFree/Bits*.lean` in the main
+  checkout. GF1 is finished and retired. The helper sessions A and B are idle. After a usage limit
+  the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three minutes after
+  the resets at the full hour) starts the main session again; it is to follow the minute of the
+  resets if that moves.
+- **Next, in this order.** (1) Ruling 121, what is left: a section of the private paper
+  (`drafts/paper-power/`) with the five axioms, the theorems, the verdict table and the arguments on
+  both sides, then the new version goes to the user; Klyubin's empowerment over several rounds as a
+  recursion, next to that of the note (main session); GF2's result. (2) The paper draft: its
   appendix was read against the Lean statements at 18:05 UTC, all names of its index exist; the
   authors are open, and the general readings of the axioms are to be entered. (3) The open points of
   the pool (`notes/axiom-pool.md`, Section 9), and second rounds of the tasks 6.1 and 6.6 (their
@@ -80,7 +74,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 41 below.
+  of the merge batches 1 to 42 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -781,6 +775,12 @@ Keep this file current: update it whenever the state changes, and push.
   `notes/entities.md`), corrections of AU9's audit (51 findings, no wrong Lean statement) in 13 Lean
   files and four notes, `checkpoints/CHECKPOINT-9.md`. Reports: `drafts/task-s6a/`,
   `drafts/task-s6d/`, `drafts/audit-8/`.
+- **Merge batch 42 (25 December, GATE-OK at 19:40 UTC): five axioms without goals for the individual
+  power.** `Trial/GoalFree/` (17 files; the main session and GF1; plan task 3.8 (h), ruling 121;
+  `notes/goal-free.md`): five axioms on situations hold exactly for the individual power of the
+  published note, also over several rounds; none can be left out; Klyubin's empowerment, defined as
+  the channel capacity, meets four and fails the fifth, and so does every metric with the same
+  order; axioms on which the two differ. Private: `drafts/task-klyubin/`.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

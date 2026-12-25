@@ -46,6 +46,9 @@ all over ℝ.
    seem to differ there only by which trajectories are counted; the distinguishing axioms will
    then have to involve stochasticity (ζ > 1 penalises noise, capacity ignores it) or the policy
    model (bounded rationality), as the EMPO paper's Proposition 3 (`prop:klyubin`) suggests.
+   *State (25 December 2026):* `notes/goal-free.md` has goal-free axioms with verdicts for the
+   individual power of the published note and for `KlyubinEmpowerment`, without bounded rationality:
+   the two differ by how they read chance, as expected here.
 2. **Trajectory goals (G1, question B4, decision 10).** Definition 1 is a general GAC for goals
    that are sets of trajectories in a finite window, with the certificate time as the discount
    clock. It is a *candidate* (a row of the verdict matrix at step G1), not an axiom; but any

@@ -351,8 +351,8 @@ theorem with content, `FirstTheoremIPZFaithful`, proved (`firstTheoremIPZFaithfu
 - The domain `coverageExactDomain`: the laws of the record, and cut clocks that state their true
   survival probability (`EventGameForm.ExactWaits`).
 
-**Later: axioms on IP without goals** (the user, 3 December 2026). At some point, a further set of
-axioms that states properties of IP directly, as a function of the game form, the human's policy
+**Axioms on IP without goals** (the user, 3 December 2026; first round on 25 December 2026, ruling
+121: `notes/goal-free.md`). At some point, a further set of axioms that states properties of IP directly, as a function of the game form, the human's policy
 model and the state, without reference to goals. Purpose: to check which of them distinguish the
 power metrics from metrics based on channel capacity, in particular `KlyubinEmpowerment` (the
 maximal mutual information between a human's actions and later states; always called so, never
@@ -361,7 +361,7 @@ just "empowerment"). The paper's Proposition 3 (`prop:klyubin`) relates the two 
 ζ ≥ 1 a bound on an entropy-regularised version) and notes that the inequality breaks for a
 boundedly rational human. Candidates for distinguishing axioms (to be listed then): dependence on
 the human's policy model (bounded rationality), behaviour under adding uncontrollable noise
-(with ζ > 1 it lowers IP), and invariance under splitting a state. Not scheduled yet.
+(with ζ > 1 it lowers IP), and invariance under splitting a state.
 
 ## 3. Path of generalisation
 
