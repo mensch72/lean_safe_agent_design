@@ -41,6 +41,13 @@ import Trial.AxiomPool.KeepOpen
 import Trial.AxiomPool.LaterLives
 import Trial.AxiomPool.Menus
 import Trial.AxiomPool.Newborn
+import Trial.AxiomPool.Options
+import Trial.AxiomPool.OptionsActs
+import Trial.AxiomPool.OptionsChance
+import Trial.AxiomPool.OptionsGoals
+import Trial.AxiomPool.OptionsLemmas
+import Trial.AxiomPool.OptionsRedundant
+import Trial.AxiomPool.OptionsWidths
 import Trial.AxiomPool.Orders
 import Trial.AxiomPool.Others
 import Trial.AxiomPool.OthersGames
@@ -525,6 +532,11 @@ import Trial.Rules.ReferenceWholeCont
 import Trial.Rules.ReferenceWholeInduction
 import Trial.Rules.ReferenceWholeLP
 import Trial.Rules.ReferenceWholeVersions
+import Trial.Rules.SeveralForm
+import Trial.Rules.SeveralFormIff
+import Trial.Rules.SeveralGuarantee
+import Trial.Rules.SeveralMargin
+import Trial.Rules.SeveralVersions
 import Trial.Steer.EventAgree
 import Trial.Steer.EventCap
 import Trial.Steer.EventCells

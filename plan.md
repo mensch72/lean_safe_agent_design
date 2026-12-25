@@ -5231,8 +5231,9 @@ user's choice among the candidates. Until then a formula appears here only as a 
   (`Rewriting.lean`); options kept open (`KeepOpen.lean`); trades and transfers between humans
   (`Trades*.lean`, `OwnTrade.lean`, `Transfers*.lean`, `AcrossHumans.lean`, `LaterLives.lean`);
   chance and time (`Chance*.lean`, `Recursion*.lean`, `OverTime.lean`, `Stretches.lean`,
-  `FutureRates.lean`). All verdicts: `notes/axiom-pool.md`. To come: the rest on freedom of choice,
-  and the axioms without goals.
+  `FutureRates.lean`). All verdicts: `notes/axiom-pool.md`. Freedom of choice is done too
+  (`Options*.lean`). To come: the axioms without goals, and the verdicts for goals that read the own
+  act.
 
 *Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
 axioms in the library, as reviewed at Checkpoint 2; the necessity results for the levels GAC, IP and

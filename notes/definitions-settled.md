@@ -32,6 +32,9 @@ lists it here.
 | (K15), (K16), (K17), `Constrained.kinkRule` | A common summand of all assistance values changes nothing; so does a common shift of all levels, if no action lies above the target, or if none lies below it. | On menus with actions on both sides of the target (K16) and (K17) say nothing. |
 | `Constrained.HardPriority`, `.LexPriority`, `.StrictPriority` | Three strengths of "long-term power comes first": actions below the target are not used where some action meets it; the smaller shortfall is more probable; an action that meets the target is more probable than one below it. | Side by side; none is required. |
 | (K18), (K19) | A loss against a level that was set earlier counts: of two actions with the same assistance value the one that restores it is more probable. With a strong penalty the expected decline below `min(level at the state, best level)` is small. | (K19) for the level that the rule uses, and for the level that people have. None is required. |
+| `Constrained.severalRule`, `.SeveralAxiom` | Several constraints: each has a level after the action, where more is better, and a target; a quantity to be kept low enters with its negative. | |
+| `Constrained.OnlyShares`, `.Protects Δ`, `.FinitePenalty`, `.Stays`, `.AssistStays` | The margin is long-term power at the state less `L_crit`, and the level of long-term power after an action is the margin that it leaves; `Δ` is one number for units of assistance and of every other level. | Own units for each constraint: rescale its level. |
+| `Constrained.stayFactors`, `.yieldFactors` | Two versions: nothing gives way near `L_crit`, or everything but long-term power does. | Side by side; none is singled out. |
 | `Constrained.Whole.laterMean`, `.summed` | The mean of a function of the state after `k` choices, and the expected sum of a number per choice; a play that has ended stays where it is. | |
 
 ## 2. How the AI players behave in a model
@@ -313,6 +316,10 @@ An open point does not hold up work: the default is used, or the variants stand 
 | `Pool.AxiomFutureEquity D` | The present stay lasts at most `D`, and gives up at most what every later time gains. | Any gain; then the note's metric fails for `D > 0`. |
 | `Pool.AxiomKeepOpen` | "At every later time" compares two uncertain futures through one law of pairs of courses with equal times. | |
 | `Pool.AxiomRewrite` | Two forms of a game are the same if their goals, with volumes, correspond and mixtures of plans attain them to the same mean degrees. | All choices written as one choice of a plan, with complete plays as outcomes (`Pool.AxiomAtOnce`), which the note's metric fails. |
+| `Pool.noteMenu`, `Pool.noteActs` | The note's metric for goals that read the landing only, and for goals that read the own act and the landing, where each act has the volume 1. | |
+| `Pool.AxiomFurther` | "More dissimilar" is read along a line: the second option moves away from the first. | One number of difference for all pairs (`Pool.AxiomDissimilar`). |
+| `Pool.AxiomChanceFirst`, `Pool.AxiomFailure` | The result of a move of chance is a waypoint of its own; a failure is no waypoint. | `Pool.AxiomChanceHidden`, `Pool.AxiomChanceLinear`: the result is no waypoint. |
+| `Pool.AxiomPrevention` | The goals are to attain, or to prevent, one single outcome, all with the volume 1. | |
 
 ## 23. Active inference and satisficing
 

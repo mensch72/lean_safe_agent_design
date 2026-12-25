@@ -1,7 +1,7 @@
 # Rules of the robot constrained by long-term power, in Lean (trial, for review)
 
 Written 25 December 2026 (wave 12). Sources: rulings 88 to 92, 118 and 119
-of `DECISIONS.md`. Files: `Trial/Rules/Constrained*.lean` and `Trial/Rules/Reference*.lean`,
+of `DECISIONS.md`. Files: `Trial/Rules/Constrained*.lean`, `Reference*.lean` and `Several*.lean`,
 namespace `SafeAgents.Constrained`. Nothing here is adopted. The versions of the rule stand side by
 side, and the note says which axioms each of them meets; it does not recommend one (ruling 119).
 Tags: **[Lean]** proved in Lean with the standard axioms and no `sorry`, **[by hand]**,
@@ -312,13 +312,67 @@ in a whole model, its greatest and its least solution included:
 These are bounds of means. They do not exclude that some plays end far below, and the forced loss
 has no bound: it is what the model makes unavoidable.
 
+## 11. Several constraints at once
+
+`Trial/Rules/Several*.lean` **[Lean]**; the open points of ruling 91. A constraint `i` has a level
+`x_i(a)` after each action, where more is better, a target `t_i`, the shortfall `d_i = max(0, t_i −
+x_i)` and the surplus `s_i = max(0, x_i − t_i)`.
+
+**The form.** `π(a) ∝ exp(α q(a) + ∑_i (c_i s_i(a) − b_i d_i(a)))` with `α, b_i, c_i ≥ 0`. With at
+least three actions a rule on all data has it, for exactly one choice of the numbers, if and only if
+it meets the axioms of Section 9 with (K8) for all levels and with (K16) and (K17) for each
+constraint (`severalForm_iff_unique`). So that the constraints enter as separate terms is not an
+assumption. None of the axioms follows from the others (`severalForm_independent`). "Above its
+target a level changes nothing" holds exactly if `c_i = 0` (`enoughAt_iff`).
+
+**Near the critical level.** Let `p` be long-term power and `m = r − L_crit` the margin; the factors
+may depend on `m`. The level of `p` is counted from `L_crit`, so it is the margin that an action
+leaves.
+
+| axiom | in words | exactly if, for all `m > 0` |
+|---|---|---|
+| `OnlyShares` | only the share of the margin that an action leaves counts | `b_p = K/m`, `c_p = K′/m`, all others constant |
+| `Protects Δ` | the last of the margin outweighs `Δ` units of all else | `Δ (α + ∑_{j≠p} max(b_j, c_j)) ≤ m b_p` |
+| `FinitePenalty` | the odds against a loss of one unit of long-term power are bounded | `b_p` is bounded |
+| `Stays j` | the constraint `j` keeps its weight at every margin | `b_j` has a positive lower bound |
+| `AssistStays` | assistance keeps its weight at every margin | `α` has a positive lower bound |
+
+* **Three of them exclude each other**: `Protects Δ` for some `Δ > 0`, `FinitePenalty`, and `Stays
+  j` (or `AssistStays`) (`not_all_three`); each two can hold together (`each_two`). With the first
+  two all other factors go to 0 with the margin (`giveWay`). With the first and the third the
+  penalty grows at least like `1/m` (`penalty_grows`).
+* **Two versions**, for positive numbers `α, K, β_j, h, e`:
+
+| axiom | nothing gives way: `α`, `β_j`, `K/m` | all else gives way: `min(1, m/h)` times `α`, `β_j`; `K/max(m, e)` |
+|---|---|---|
+| `OnlyShares` | holds | fails |
+| `Protects Δ` | iff `Δ (α + ∑ β_j) ≤ K` | iff `Δ (α + ∑ β_j) max(1, e/h) ≤ K` |
+| `FinitePenalty` | fails | holds |
+| `Stays j`, `AssistStays` | hold | fail |
+
+**What the rule can lose at one choice** (`SeveralGuarantee.lean`; no surplus terms; `N` actions; no
+action gives more than `U` units of assistance more than `a₀`).
+
+* For every available action `a₀`: `∑_i b_i E[d_i] ≤ ∑_i b_i d_i(a₀) + α U + log N`
+  (`several_budget`). If some action meets all targets, the bound is `α U + log N`, however many
+  constraints there are (`several_kept`).
+* If no action meets all targets, let `a₀` be one that keeps long-term power. Then
+  `E[d_p] ≤ m (α U + ∑_{j≠p} β_j d_j(a₀) + log N)/K` in the first version (`stay_share`), and
+  `E[d_p] ≤ max(m, e) (min(1, m/h) (α U + ∑_{j≠p} β_j d_j(a₀)) + log N)/K` in the second
+  (`yield_share`).
+
+Not done: these bounds over a play in whole models; axioms that single out the weight `min(1, m/h)`
+and the penalty `K/max(m, e)` among all factors that give way.
+
 ## Not done yet
 
 * The axioms that `stateLevel` meets do not force the form: the rule with `d + d²` in the place of
   the shortfall `d` meets them and has the form at no reference (`bentRule_levelAxioms`,
   `not_axiomsForceForm` **[Lean]**). It breaks (K16) **[by hand]**.
-* **[open]** Which axioms on the numbers `α`, `b`, `c` as functions of the margin `r − L_crit` give
-  the family, and which axioms on a reference force each version.
+* Which axioms on the numbers `α`, `b`, `c` as functions of the margin `r − L_crit` give the family:
+  the penalty `K/m` with constant other factors is characterised (Section 11, `stay_iff`); the
+  weight `w(r)`, the least margin `m_min` and the pull `β_P` are **[open]**, and so is which axioms
+  on a reference force each version.
 * **[open]** Whether power only, the soft mean and the level have a bound of the total decline in
   whole models. At a single choice point they have none that vanishes with a strong penalty ((K19)
   for the actual level).

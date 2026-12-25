@@ -2334,6 +2334,13 @@ on a noise level that is not well known (halving ε lowers S_r by one bit).
 Open: the exchange between L and the steerability term (strict priority of L and continuity cannot
 hold together, ruling 90 (c)), and whether the steerability term gives way where L ≤ L_crit.
 
+*Studied on 25 December 2026* (wave 12; `notes/constrained-rules.md`, Section 11): both questions
+now have versions told apart by axioms (ruling 118). Three axioms exclude each other: the last of
+the margin above L_crit outweighs a fixed amount of everything else; the penalty on a loss of L
+stays finite; the steerability term keeps its weight at every margin. Any two can hold: with the
+first two the steerability term gives way at L_crit, with the first and the third the penalty grows
+at least like 1/(L − L_crit).
+
 ### Ruling 92. Ruling 88 concerns decision rules only (question Q1 of `notes/updating-axioms.md`)
 
 Ruled on 14 December 2026. Asked whether ruling 88 ("no robot optimises") also constrains updating
@@ -4845,6 +4852,16 @@ wording for the note's metric, with a weaker reading that holds beside each: a c
 groups as a gain, a preference for those who had less before, stays of the same duration as
 exchangeable, and a metric that tells whose later power is lost if both groups would have had the
 same.
+
+**The pool of candidate axioms: freedom of choice (wave 12, 25 December 2026; plan task 3.13).** The
+remaining twenty-six axioms of the literature on freedom of choice are stated for one human's menu,
+with verdicts for the note's metric (`Trial/AxiomPool/Options*.lean`; `notes/axiom-pool.md`, Section
+6). "A menu that serves every goal at least as well gives at least as much power" implies seven of
+the others, for every metric (`AxiomEveryGoal.rest`). Three axioms say that what a human gets
+without a choice is no power; their strict readings hold for the note's metric exactly if `ζ = 1`
+and all waypoints are equally far in time, since for `ζ > 1` reliability counts. Whether a waypoint
+includes the own act decides three verdicts: with the act, a second way to the same landing adds
+power.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
