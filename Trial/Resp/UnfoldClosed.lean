@@ -51,6 +51,8 @@ def pathLawH [Semiring K] (G : EventGameForm S X K) :
 * `[Semiring K]`: the arithmetic of the weights
 * `G`: the game form
 * `σ`: the state policy
+* `n`: the fuel
+* `x`: the state
 
 With the fuel `n` and the start state `x` (the unnamed arguments), the result is
 `pathLawH G n (fun _ => σ) x = G.pathLaw σ n x`. -/
@@ -180,6 +182,8 @@ variable (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K)
 * `S`, `X`, `K`, `G`, `opened`, `π`, `occ`, `σ`, `ε`: as in `closedLike`
 * `ρ`: the resolution of ambiguity
 * `h`, `x`: the history and the state
+* `[Field K]`: the arithmetic and the order of the weights, and equality tests
+* `[DecidablePred ε]`: the decision of the outcome set
 
 The result is `closedLike … ρ 0 h x = if ε h then 1 else 0`. -/
 theorem closedLike_zero (ρ : HistRes S X) (h : List (Move S X)) (x : X) :
@@ -193,6 +197,8 @@ theorem closedLike_zero (ρ : HistRes S X) (h : List (Move S X)) (x : X) :
 * `n`: the fuel
 * `h`, `x`: the history and the state
 * `ht`: the hypothesis that `x` is terminal
+* `[Field K]`: the arithmetic and the order of the weights, and equality tests
+* `[DecidablePred ε]`: the decision of the outcome set
 
 The result is `closedLike … ρ (n + 1) h x = if ε h then 1 else 0`. -/
 theorem closedLike_terminal (ρ : HistRes S X) (n : ℕ) (h : List (Move S X)) {x : X}
@@ -209,6 +215,8 @@ after the move, with the resolution read after that move.
 * `n`: the fuel
 * `h`, `x`: the history and the state
 * `ht`: the hypothesis that `x` is not terminal
+* `[Field K]`: the arithmetic and the order of the weights, and equality tests
+* `[DecidablePred ε]`: the decision of the outcome set
 
 The result is `closedLike … ρ (n + 1) h x = ∑_{(e,y)} R(x; e, y) ∑_a c(a | e, y)
 ∑_{x'} L_e(y, a; x') · closedLike … (ρ after m) n (h ++ [m]) x'` for the move
@@ -233,6 +241,8 @@ history, the probability of `ε` is the mass of `ε` under the core's path law o
 * `k`: the resolution of ambiguity per draw, a position in the menu
 * `n`: the fuel
 * `h`, `x`: the history and the state
+* `[Field K]`: the arithmetic and the order of the weights, and equality tests
+* `[DecidablePred ε]`: the decision of the outcome set
 
 The result is `closedLike … (fun _ => k) n h x = (G.pathLaw (closeStep … k) n x).expect
 (the indicator of h ++ · ∈ ε)`. -/

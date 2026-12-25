@@ -22,8 +22,9 @@ readings of the end (`SafeAgents/Power/Axioms/SMInstSums.lean`): `instSum`, the 
 * **End weight 1** (`SMFirstTheoremTStepEnd`): under the hypotheses of `SMFirstTheoremTEv` T has
   the instant form with the end weight 1 on step plays [proved]: the forms per event are those on
   step plays (`smTPSecondFormStepEnd_of_ev`, `instEndSum_stepPath`).
-* **End weight `1/(1 − γ)`** (`SMFirstTheoremTStep`): [open]. With the parameters of the form
-  with the end weight 1 it holds exactly when every step play has the duration 0
+* **End weight `1/(1 − γ)`** (`SMFirstTheoremTStep`): [proved] (`SMInstTZero.lean`), since under
+  its axioms every step play has the duration 0 (`smStepZero_of_axioms`). With the parameters of the
+  form with the end weight 1 it holds exactly when every step play has the duration 0
   (`SMStepZero`, `smTPStepSum_iff`); so it holds when every step play has the duration 0
   (`SMFirstTheoremTStepZero`, [proved]). Positive durations make the two instant sums differ
   (`instSum_lt_instEndSum`), so the end-weight-1 proof does not transfer.
@@ -32,8 +33,8 @@ readings of the end (`SafeAgents/Power/Axioms/SMInstSums.lean`): `instSum`, the 
   but exposure does not convert the instant readings of (T1) to (T7) into the event-level
   hypotheses of `SMFirstTheoremTEv`.
 
-The open claims `SMFirstTheoremTStep`, `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` are
-stated in `Trial/Power/SMInstClaims.lean`.
+The open claims `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` are stated in
+`Trial/Power/SMInstClaims.lean`.
 -/
 
 namespace SafeAgents

@@ -1,15 +1,24 @@
 import Trial.Power.Axioms.Parallel
 
 /-!
-# `FirstTheoremIPZRel`: the last step of the proof, and what remains
+# Formula (2) for relevant humans from its two forms: the last step of the proof
 
-`FirstTheoremIPZRel` (`Trial/Power/Axioms/Parallel.lean`) is expected to hold [by hand]; it is
-not proved here.  This file proves the last step, `ipPaperFormGenRel_of_forms`: the sum form
-with a power as inner function and `λ log₂ (· / α)` as outer function above `α` gives formula
-(2) for relevant humans.
+This file proves the last step of the necessity theorem on the general layer,
+`ipPaperFormGenRel_of_forms`: the sum form with a power as inner function and `λ log₂ (· / α)` as
+outer function above `α` gives formula (2) for relevant humans.
 
-What remains [open], in the general layer with `C = paperGAC (RuleFamily.paper dr
-(Discount.ofRate ω))` on `coverageDomain`, for the `f` and `F` of `IPSeparableGen`:
+**Status of the claims it serves** (25 December 2026). `FirstTheoremIPZRel`
+(`Trial/Power/Axioms/Parallel.lean`) and its first repair `FirstTheoremIPZRelRec` are proved, but
+they hold emptily: no individual power meets their hypotheses together (`firstTheoremIPZRel`,
+`firstTheoremIPZRelRec`, `FindingIPZRelEmpty`, `FindingIPZRelRecEmpty`;
+`FirstIPVerdictZEmpty.lean`). The repair with content, `FirstTheoremIPZFaithful`
+(`FirstIPVerdictZFaithful.lean`), is proved as `firstTheoremIPZFaithful`
+(`FirstIPVerdictZMain.lean`). No named hypothesis remains: Q1 to Q3 are theorems
+(`SafeAgents/Axiomatics/ClassicalProofs*.lean`).
+
+The steps before the last one, as they were planned for `coverageDomain` with `C = paperGAC
+(RuleFamily.paper dr (Discount.ofRate ω))` and the `f` and `F` of `IPSeparableGen`; the proof of
+`firstTheoremIPZFaithful` follows them on `coverageExactDomain`:
 
 1. the capabilities of carried goals lie in `[0, 1]`, and a relevant human has a goal of
    capability 1 at the state (hypotheses `hC` and `hge` below);
@@ -25,9 +34,7 @@ What remains [open], in the general layer with `C = paperGAC (RuleFamily.paper d
    duration with (I6-D), which keep the order of sums under every factor `e^(−ω d)`, then
    `power_of_scale` (the same file).
 
-Steps 2 and 3 are proved on the SemiMarkov domain for its axioms (`logForm_of_static`,
-`power_of_i6d`); the models used there have to be shown members of `coverageDomain`, which asks
-coverage at every state for relevant humans.
+On the SemiMarkov domain steps 2 and 3 are `logForm_of_static` and `power_of_i6d`.
 -/
 
 namespace SafeAgents

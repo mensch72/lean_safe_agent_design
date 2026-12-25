@@ -336,12 +336,20 @@ makes a human relevant at a pair only where it is relevant in both components; w
   at `x₁` and `x₂`. Lean: `AxiomI7SGenRel`.
 
 Both enter `FirstTheoremIPZRel`, whose conclusion is formula (2) for relevant humans
-(`IPPaperFormGenRel`); open. Its last step, from the forms of the inner and the outer function to
-formula (2), is proved (`ipPaperFormGenRel_of_forms`, `Trial/Power/Axioms/FirstIPVerdictZ.lean`,
-24 December 2026). Whether the statement holds as it stands is in doubt [by hand]
-(`notes/phase-a-gac-ip.md`, the second round of repairs, item `F 0`); a repair with the laws of the
-record in the domain, `FirstTheoremIPZRelRec` (`Trial/Power/Axioms/FirstIPVerdictZRec.lean`), is
-stated and open.
+(`IPPaperFormGenRel`). It is proved, like its repair with the laws of the record in the domain,
+`FirstTheoremIPZRelRec`, but both hold emptily: for the paper's capability the separable form excludes
+(I7-Zr) and (I7-Sr) (`FindingIPZRelEmpty`, `FindingIPZRelRecEmpty`,
+`Trial/Power/Axioms/FirstIPVerdictZEmpty.lean`, 25 December 2026). Three further restrictions give a
+theorem with content, `FirstTheoremIPZFaithful`, proved (`firstTheoremIPZFaithful`,
+`FirstIPVerdictZMain.lean`) and met by the paper's individual power (`FirstIPVerdictZSat.lean`):
+
+- **(I7-Zf), (I7-Sf)**: (I7-Zr) and (I7-Sr) only for components that the product represents
+  faithfully (`ParFaithful`): own movers matched with own movers, no wait inside an event, a waypoint
+  move at the end of every play. Lean: `AxiomI7ZGenFaithful`, `AxiomI7SGenFaithful`
+  (`FirstIPVerdictZFaithful.lean`).
+- **(I6-Dr)**: (I6-D) for relevant humans only. Lean: `AxiomI6DGenRel`.
+- The domain `coverageExactDomain`: the laws of the record, and cut clocks that state their true
+  survival probability (`EventGameForm.ExactWaits`).
 
 **Later: axioms on IP without goals** (the user, 3 December 2026). At some point, a further set of
 axioms that states properties of IP directly, as a function of the game form, the human's policy

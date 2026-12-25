@@ -347,29 +347,110 @@ Keep this file current: update it whenever the state changes, and push.
     `WaypointReach`, `WaypointTree`, `HumanModel.OneTargetAt`; `SwitchWeights.perTime`,
     `switchStaged`, `EventGameForm.withCommitment`, `volumeTie`; `AxiomRelabelI` (…`P`, …`T`,
     …`L`, …`Count`) and their SemiMarkov forms.
+- **Merge batch 8 (25 December, GATE-OK at 06:24 UTC): tasks 3.1 and 3.3 complete, 3.6 but for one
+  corollary; axioms on decision rules; results of the paper in corrected form.**
+  - Task 3.1, S3BA round 4 (complete): the paper's finite acyclic form is the synchronous special
+    case at all levels, with the law of whole paths (`RoundModel.embedded_path_law`), the level L
+    under per-event aggregation (`smEvLP_onRound_occ`, every ρ: `smEvLP_onRound_paper`) and as a
+    time integral with the factor (1 − γ_r)/ω_r (`smEvLP_onRound_integral`); the paper's product
+    data give `PaperSetting` (`RoundModel.toHumanModel_paperSetting_of_product`). Files
+    `SafeAgents/Power/Embedding*.lean`, note `notes/phase-b-embedding.md`.
+  - Task 3.3, S3BD round 2 (complete): invariance under relabelling on the Tick domain too
+    (`tickAxiomRelabel_chain`), of the general count (`HumanModel.RelabelledAlong.trajCount_eq`)
+    and of the counts on weights (`Trial/Power/RelabelCountW.lean`); each model has exactly one
+    relabelled model (`WorldModel.existsUnique_relabelled`); an object that reads names violates
+    the axiom (`not_axiomRelabelC_nameReader`).
+  - Task 3.6, S3BE round 3: the switching basis agrees with `RoundModel.withSwitch` in form and in
+    the law of a round (`RoundModel.withSwitch_toGame`, `RoundModel.withSwitch_lawAfter`), if the
+    flag is drawn once per round; not if it is drawn at every move. Open: the values, ρ ≠ 1.
+  - Ruling 71, S3BI round 1 (`notes/phase-b-decision-rules.md`): seven axioms on the robot's
+    decision rule. With at least three actions they give exactly the Luce form (`luceForm_iff`),
+    the power form (`powerForm_iff`), the exponential form (`expForm_iff`) and the uniform rule
+    (`uniformForm_iff`); with two actions they do not (`not_PowerFormAnyActions`, …). On laws of L
+    two forms remain, told apart by whether β_r carries the unit of L (`policyFormB_family`,
+    `policyFormC_family`); the third form can favour the action with the lower long-term power
+    (`policyFormA_reversal`). Both stay as candidates. Round 2 is running.
+  - Task 3.7, S3BF: Corollary 1 for any initial level, with the exact bound
+    (`Trial/Power/PaperResultsCor1.lean`), and Proposition 7: the best menu size is within 1 of
+    t* = (e^β − 1)/(ζ − 1), but not always the nearest integer (`not_menuNearestInteger`).
+  - S3TA: `SMFirstTheoremTStep` is proved, but only because under its axioms every step play has
+    the duration 0 (`SMInstTZero.lean`): the instant reading of level T says nothing on waits.
+  - Helper A: `FirstTheoremIPZRel` and `FirstTheoremIPZRelRec` hold emptily
+    (`FirstIPVerdictZEmpty.lean`); the repair for components that the product represents
+    faithfully is proved and its hypotheses are met (`firstTheoremIPZFaithful`). So no claim of
+    level I is open. Task 4.2 begun: the axioms of the responsibility library on unfolded models
+    (`Trial/Resp/Apply*.lean`).
+  - Helper B: Lemma 1 of the aspiration paper is proved (`SetSpec.feas_eq_convexHull_pure`), both
+    hypotheses are needed (`SetValuedCounter.lean`); `sophFixed_eq_linear_bayes` is proved, also
+    with a self-model in place of the own action (`InferenceSelf.lean`); the macro model is exact
+    on average (`linValueRepl_macro_mean`).
+  - Claims audit of Checkpoint 3: all three parts done, corrections in eleven documents.
+  - Build tools: Lake writes trace files in place, so the gate and the main checkout must not
+    share them; they are copied now, only `.olean` files are linked. Two declarations of the same
+    name stop the assembly.
+  - **For the user's review (plan rule 37):** `EventGameForm.occSum`; the axioms `AxiomD1` to
+    `AxiomD7`, `DataRule`, `powerLaw`, `expRule`, `policyFormA`, `policyFormB`, `policyFormC`;
+    `EventGameForm.withSwitchFlag`; `TickSit.RelabelledAlong`; `LossNotMadeUp`, `MenuOptimal`;
+    `ParFaithful`, `AxiomI7ZGenFaithful`, `AxiomI7SGenFaithful`, `AxiomI6DGenRel`.
+- **Merge batch 9 (25 December, GATE-OK at 06:31 UTC): the metric on a hierarchy of models, step (g)
+  with unobserved events, the claims (P5a) with (A-P).**
+  - S3BH (note `notes/hierarchy-metric.md`, files `Trial/Power/Compound*.lean`): the compound model
+    of a hierarchy, all levels of the metric on it, and the proposed axioms. Proved for the count:
+    locality (`axiomH2In_compoundCount`, `axiomH2Out_compoundCount`), monotone refinement for
+    ζ ≥ 1 (`axiomH3_compoundCount`), no gain from consistent detail for stretches of one fine move
+    (`axiomH1Step_compoundCount`), generic refinement exactly for the yardstick
+    p₁ = p₀ C^(1/(ζ − 1)) (`axiomGR_iff`). Disproved: (H1) as first worded (`not_axiomH1`: 2 before,
+    3 after). For one model without recurrence the count is the sum over all goals
+    (`count_eq_sum_goals`). The public note on this metric has errors in nine places; the
+    corrections follow.
+  - S3TG (step (g), G4; `Trial/Power/CountInfo*.lean`): events that a human does not observe. If the
+    recursion is asked of the world states, the count is that of the same model with full
+    information (`infoCount_eq_of_rec`, `firstTheoremCountInfo`): decision 1 carries over. If
+    composition is asked of the observed sequences, the waypoints are the observed states
+    (`obsReadingC1`). For ζ ≠ 1 the two exclude each other (`obsReadingExponentOne`,
+    `seqCount_rec_iff`, `cellCount_c1_iff`); the second meets the recursion on beliefs
+    (`RoundModel.beliefCount_rec`). A count that is N2 on trees and meets the recursion is N2 on
+    acyclic graphs, whatever its goals mean (`countGraphOfTree`); a choice of events has no effect
+    under one rule for all choices (`eventCount_eq_of_rec`). Left for decision 1: events of
+    different kinds within one model (agent S3BK works on it).
+  - S3TD: `FindingP5aExpSM` and `FindingP5aExpWC` are proved, with their restatements for the end
+    of the event; sharp forms `findingP5aExpSM_iff`, `findingP5aExpWC_iff`. So (P5a), read with
+    changing numbers of humans, leaves only f(x) = a e^(r x).
+  - Helper A, task 4.2 (`Trial/Resp/Apply*.lean`): what the variants 0 to 4 of the responsibility
+    library satisfy on unfolded models, no responsibility voids without uncertainty, variants 1
+    and 3 read in the closed model. Helper B, task 5.4 (`Trial/Mind/Code*.lean`): finitely many
+    beliefs and codes are reachable; the well-founded order of codes and finite nesting depth
+    are one hypothesis (`wellNested_iff_nestLE_refersAfter`).
+  - Build outputs are now checked against the hashes in their trace files before each merge; all
+    agree, so the time of shared build files has left no stale output.
+  - **For the user's review (plan rule 37):** `Hierarchy.metricV`, `…metricI`, `…metricP`,
+    `…metricVL`, `…metricL`, `…metricQ`, `…metricPi`, `Hierarchy.mergedCount`, `Consistent`,
+    `SubConsistent`, `Proportional`, `OneMove`, the axioms (H1) to (H4) and (GR); `InfoModel`,
+    `InfoAdm`, `AxiomRecWorld`, `AxiomC1Obs`, `AxiomRecObs`, `EventCountObject`; `AxiomP5aSMEq`,
+    `AxiomP5aTickEq` (may the second situation of (P5a) count a different number of humans?).
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
 <!-- wave12-status:start -->
-  Status at 25 December, 06:08 UTC (written by a script from the private progress commits):
+  Status at 25 December, 06:22 UTC (written by a script from the private progress commits):
   S3BA: backup 05:58, "S3BA round 4: report complete"
-  S3BB: backup 06:07, "S3BB round 4: refutations of (I1) as printed, (I5), (I7) for t"
+  S3BB: backup 06:20, "S3BB round 4: note updated, splitting of a state for the count"
   S3BC: backup 00:33, "S3BC: round 2 report, line length"
   S3BD: backup 05:57, "S3BD: round 2 closed: import lines of the trial files"
-  S3BE: backup 05:48, "S3BE: round 2 closed: fourteen trial files, note, final report"
+  S3BE: backup 06:09, "S3BE round 3: report corrected (the note is not on main yet)"
   S3BF: backup 00:44, "S3BF: menu function, rounding, Corollary 1 (work in progress)"
   S3TA: backup 10:10, "S3TA: start, PROGRESS (wave 12)"
   S3TB: backup 00:35, "Task S3TB, round 2: report, progress, final backups"
   S3TC: backup 06:07, "S3TC: the four claims and the eight End claims proved, emptily"
-  S3TD: backup 06:07, "S3TD round 2 (b): Tick part of the P5a claims checks (backup)"
+  S3TD: backup 06:21, "S3TD: corrected a time in the progress notes"
   S3TE: backup 00:35, "S3TE: round 2 report, 60 lines"
-  S3TG: backup 06:07, "S3TG: G4, the tree of all sequences (draft)"
-  S3BH: backup 06:06, "S3BH: round 2, item (3), (H4), (GR)"
-  S4B: backup 06:07, "S4B round 2: report (items 1 and 2 done)"
+  S3TG: backup 06:15, "S3TG: G4, REC and full information select the paths of world s"
+  S3BH: backup 06:20, "S3BH: round 2 closed, report and progress"
+  S4B: backup 06:21, "S4B: item 3, axioms and necessity (work in progress)"
   S4C: backup 00:44, "S4C: items 7 to 10 proved (wip)"
   S5A: backup 00:44, "S5A: all seven statements proved (BeliefExact, BeliefFactor)"
   S5B: backup 00:45, "S5B round 1: belief value reduction and exact posterior rule p"
-  S3BI: backup 05:57, "S3BI round 1: report, note, forms (a) to (c), two actions"
+  S3BI: backup 06:22, "S3BI round 2: note within the line limit, progress"
 <!-- wave12-status:end -->
 
 - **Helper sessions (new).** Because Lean compute on one machine is the bottleneck, the tasks

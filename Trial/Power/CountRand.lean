@@ -250,6 +250,7 @@ every random wait.
 * `a`, `ζ`: the discount and the exponent (implicit)
 * `hS`: the compatibility axiom
 * `hC`: (Chance)
+* `D`: the wait, a law of durations
 
 The result is that `R D m = eventRule a ζ D m` on random waits. -/
 theorem eventRule_of_axioms {R : Multiset (ℝ × ℝ) → Multiset (ℝ × ℝ) → ℝ} {a ζ : ℝ}
@@ -291,6 +292,7 @@ the capability of the sure wait `d` with `a^d = E a^D`.
 * `ha1`: `a < 1`
 * `hS`: the compatibility axiom
 * `hK`: (Cap)
+* `D`: the wait, a law of durations
 
 The result is that `R D m = capRule a ζ D m` on random waits. -/
 theorem capRule_of_axioms {R : Multiset (ℝ × ℝ) → Multiset (ℝ × ℝ) → ℝ} {a ζ : ℝ}

@@ -181,6 +181,61 @@ namespace PlayedForm
 
 variable [CommSemiring K] {W : X → Prop} {G G' : EventGameForm S X K} {w w' : Move S X → K}
 
+/-- **the sequence capability depends on the model only through the next-waypoint kernels and the
+terminal values of its legs**: two models that agree on these have the same sequence capability
+
+* `S`, `X`, `K`: the signature, the states and the scalars
+* `[CommSemiring K]`: weights commute
+* `W`: the states from which the models are compared
+* `G`, `G'`, `w`, `w'`: the two models with their weights
+* `hG`, `hG'`: the rank laws
+* `legs`, `legs'`, `hlegs`, `hlegs'`: the legs in the two models, on the menus
+* `h`: leg by leg the cells are the same; on `W` the values without contributions, for every
+  continuation value, and the next-waypoint kernels agree; and `W` contains the next waypoints of
+  its states
+* `cont`: the continuation value
+* `x`, `hx`: a state of `W`
+
+The result is that the sequence capabilities at `x` agree. -/
+theorem _root_.SafeAgents.EventGameForm.seqCap_congr (hG : G.RankLaw) (hG' : G'.RankLaw)
+    {legs legs' : List (EventGameForm.Leg S X K)} (hlegs : ∀ l ∈ legs, l.1.OnMenu G)
+    (hlegs' : ∀ l ∈ legs', l.1.OnMenu G')
+    (h : List.Forall₂ (fun l l' => l.2 = l'.2 ∧
+      (∀ cont x, W x → G.waypointValue w l.1 (fun _ => (0 : K)) (fun _ => 0) cont x
+        = G'.waypointValue w' l'.1 (fun _ => 0) (fun _ => 0) cont x) ∧
+      (∀ x, W x → G.nextWaypointAt w l.1 x = G'.nextWaypointAt w' l'.1 x) ∧
+      G.WaypointClosed w l.1 W) legs legs') (cont : X → ℕ → K) {x : X} (hx : W x) :
+    G.seqCap w legs cont x = G'.seqCap w' legs' cont x := by
+  have hlen := h.length_eq
+  suffices H : ∀ n j, legs.length ≤ j + n → ∀ x, W x →
+      G.seqFrom w legs cont j x = G'.seqFrom w' legs' cont j x from
+    H legs.length 0 (by omega) x hx
+  intro n
+  induction n with
+  | zero =>
+    intro j hj x _
+    rw [G.seqFrom_of_length_le hG w legs hlegs cont (by omega),
+      G'.seqFrom_of_length_le hG' w' legs' hlegs' cont (by omega)]
+  | succ n ih =>
+    intro j hj x hx
+    by_cases hlt : j < legs.length
+    · have hlt' : j < legs'.length := hlen ▸ hlt
+      obtain ⟨hcell, hval, hker, hcl⟩ := h.get hlt hlt'
+      have hl : legs[j]? = some legs[j] := List.getElem?_eq_getElem hlt
+      have hl' : legs'[j]? = some legs'[j] := List.getElem?_eq_getElem hlt'
+      rw [G.seqFrom_eq_waypointValue hG w legs hlegs cont hl,
+        G'.seqFrom_eq_waypointValue hG' w' legs' hlegs' cont hl',
+        G.waypointValue_eq_add hG w _ (hlegs _ (List.getElem_mem hlt)),
+        G'.waypointValue_eq_add hG' w' _ (hlegs' _ (List.getElem_mem hlt'))]
+      simp only [List.get_eq_getElem] at hval hker hcell hcl
+      rw [hval _ x hx, ← hker x hx]
+      congr 1
+      apply Meas.expect_congr
+      intro z hz
+      rw [hcell, ih (j + 1) (by omega) z (hcl x hx z hz)]
+    · rw [G.seqFrom_of_length_le hG w legs hlegs cont (by omega),
+        G'.seqFrom_of_length_le hG' w' legs' hlegs' cont (by omega)]
+
 /-- **invariance of the sequence capability under reorderings of hidden sub-moves**
 
 * `S`, `X`, `K`: the signature, the states and the scalars
@@ -200,38 +255,10 @@ theorem seqCap_eq (hG : G.RankLaw) (hG' : G'.RankLaw)
     (hlegs' : ∀ l ∈ legs', l.1.OnMenu G')
     (h : List.Forall₂ (fun l l' => l.2 = l'.2 ∧ IsReordering W ⟨G, l.1, w⟩ ⟨G', l'.1, w'⟩ ∧
       G.WaypointClosed w l.1 W) legs legs') (cont : X → ℕ → K) {x : X} (hx : W x) :
-    G.seqCap w legs cont x = G'.seqCap w' legs' cont x := by
-  have hlen := h.length_eq
-  suffices H : ∀ n j, legs.length ≤ j + n → ∀ x, W x →
-      G.seqFrom w legs cont j x = G'.seqFrom w' legs' cont j x from
-    H legs.length 0 (by omega) x hx
-  intro n
-  induction n with
-  | zero =>
-    intro j hj x _
-    rw [G.seqFrom_of_length_le hG w legs hlegs cont (by omega),
-      G'.seqFrom_of_length_le hG' w' legs' hlegs' cont (by omega)]
-  | succ n ih =>
-    intro j hj x hx
-    by_cases hlt : j < legs.length
-    · have hlt' : j < legs'.length := hlen ▸ hlt
-      obtain ⟨hcell, hre, hcl⟩ := h.get hlt hlt'
-      have hl : legs[j]? = some legs[j] := List.getElem?_eq_getElem hlt
-      have hl' : legs'[j]? = some legs'[j] := List.getElem?_eq_getElem hlt'
-      rw [G.seqFrom_eq_waypointValue hG w legs hlegs cont hl,
-        G'.seqFrom_eq_waypointValue hG' w' legs' hlegs' cont hl',
-        G.waypointValue_eq_add hG w _ (hlegs _ (List.getElem_mem hlt)),
-        G'.waypointValue_eq_add hG' w' _ (hlegs' _ (List.getElem_mem hlt'))]
-      have e1 := hre.waypointValue_eq (fun _ => (0 : K)) (fun _ => 0) (fun y => cont y j) hx
-      have e2 := hre.nextWaypointAt_eq hx
-      simp only [List.get_eq_getElem] at e1 e2 hcell hcl
-      rw [e1, ← e2]
-      congr 1
-      apply Meas.expect_congr
-      intro z hz
-      rw [hcell, ih (j + 1) (by omega) z (hcl x hx z hz)]
-    · rw [G.seqFrom_of_length_le hG w legs hlegs cont (by omega),
-        G'.seqFrom_of_length_le hG' w' legs' hlegs' cont (by omega)]
+    G.seqCap w legs cont x = G'.seqCap w' legs' cont x :=
+  EventGameForm.seqCap_congr hG hG' hlegs hlegs' (h.imp fun _ _ ⟨hcell, hre, hcl⟩ =>
+    ⟨hcell, fun cont _ hx => hre.waypointValue_eq _ _ cont hx,
+      fun _ hx => hre.nextWaypointAt_eq hx, hcl⟩) cont hx
 
 /-- **invariance of the capability of a goal, of either type, under reorderings of hidden
 sub-moves**: for every aiming map on the menus, two models related by a reordering give the same
@@ -270,49 +297,63 @@ theorem IsModelReordering.capability_eq (h : IsModelReordering W (G, w) (G', w')
 
 end PlayedForm
 
-/-- **the capability of a goal does not depend on the order in which the hidden moves of
-simultaneous events are written down**
+/-- **the capability of a goal, of either type, does not depend on the order in which the hidden
+moves of simultaneous events are written down**, for every aiming map on the menus
 
-* `S`, `X`, `K`: the signature, the states between events and the scalars
+* `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
 * `[CommSemiring K]`: weights commute
 * `M`: the model without the orders
 * `ord`, `ord'`: the two orders
 * `h`: the laws of the first order
 * `δ`, `hδ`: a weight function on laws of waiting times, 1 for no wait
 * `hp`: at every state the second order is a permutation of the first
-* `hfin`: they differ at finitely many states
 * `aim`, `haim`: the aiming map, whose profiles charge only actions of the menus
 * `cont`: the continuation value at terminal states
 * `goal`: the meaning of the goal
 * `z`: the state
 
 The result is that the capabilities of `goal` at `z` agree. -/
-theorem GroupEvents.capability_eq [CommSemiring K] {M : GroupEvents S X K}
+theorem GroupEvents.capability_eq [CommSemiring K] {R : Type} {M : GroupEvents S X R K}
     {ord ord' : X → List S.E} (h : M.Law ord) {δ : WaitLaw K → K} (hδ : δ WaitLaw.none = 1)
-    (hp : ∀ x, (ord x).Perm (ord' x)) (hfin : {x | ord x ≠ ord' x}.Finite)
-    {aim : AimPolicy S (X × (S.E → Option S.A)) K} (haim : ∀ c, (aim c).OnMenu)
-    (cont : X × (S.E → Option S.A) → K) (goal : Meaning (X × (S.E → Option S.A)))
-    (z : X × (S.E → Option S.A)) :
+    (hp : ∀ x, (ord x).Perm (ord' x)) {aim : AimPolicy S (X × (S.E → Option R)) K}
+    (haim : ∀ c, (aim c).OnMenu) (cont : X × (S.E → Option R) → K)
+    (goal : Meaning (X × (S.E → Option R))) (z : X × (S.E → Option R)) :
     (M.game ord).capability ((M.game ord).weight δ) aim cont goal z
-      = (M.game ord').capability ((M.game ord').weight δ) aim cont goal z :=
-  (isModelReordering h hδ hp hfin).capability_eq h.rankLaw (h.perm hp).rankLaw haim
-    (fun _ _ _ _ _ => trivial) cont goal trivial
+      = (M.game ord').capability ((M.game ord').weight δ) aim cont goal z := by
+  cases goal with
+  | reach g => exact gac_eq h hδ hp (haim g) g cont z
+  | waypoints cells =>
+    refine EventGameForm.seqCap_congr (W := fun _ => True) h.rankLaw (h.perm hp).rankLaw
+      ?_ ?_ ?_ _ trivial
+    · intro l hl
+      obtain ⟨c, _, rfl⟩ := List.mem_map.1 hl
+      exact fun e _ a ha => haim c e _ a ha
+    · intro l hl
+      obtain ⟨c, _, rfl⟩ := List.mem_map.1 hl
+      exact fun e _ a ha => haim c e _ a ha
+    · rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
+      exact fun c _ => ⟨rfl, fun cont x _ => waypointValue_eq h hδ hp (haim c) _ _ cont x,
+        fun x _ => nextWaypointAt_eq h hδ hp (haim c) x, fun _ _ _ _ => trivial⟩
 
 /-! ### The permutation theorems are not empty -/
 
-/-- **two orders of one event with three movers give different models that satisfy all laws**, so
-the theorems of `GroupEvents` relate different models.  It has no parameters; the result is the
-existence of such a model over `ℚ` with two orders of one group of three. -/
+/-- **two orders of one event with two players and a chance move give different models that satisfy
+all laws**, so the theorems of `GroupEvents` relate different models.  The member `0` of the group
+is chance, which tosses a fair coin; the members `1` and `2` are players with two actions.  It has
+no parameters; the result is the existence of such a model over `ℚ` with two orders. -/
 theorem GroupEvents.exists_orders_ne :
-    ∃ (S : GameSig) (M : GroupEvents S Bool ℚ) (ord ord' : Bool → List S.E),
+    ∃ (S : GameSig) (M : GroupEvents S Bool Bool ℚ) (ord ord' : Bool → List S.E),
       M.Law ord ∧ (∀ x, (ord x).Perm (ord' x)) ∧ (ord true).length = 3 ∧
-        M.game ord ≠ M.game ord' := by
+        (∃ e ∈ ord true, S.kind (S.owner e) = .chance) ∧ M.game ord ≠ M.game ord' := by
   let S : GameSig :=
-    { M := Fin 3, E := Fin 3, B := Unit, A := Bool, kind := fun _ => .player, owner := id
-      menu := fun _ _ => [false, true] }
-  refine ⟨S, ⟨fun _ _ => (), fun x _ => if x then FinDist.pure false else FinDist.zero,
-    fun _ _ _ => WaitLaw.none, fun _ => 0⟩, fun x => if x then [0, 1, 2] else [],
-    fun x => if x then [2, 1, 0] else [], ⟨?_, ?_⟩, ?_, rfl, ?_⟩
+    { M := Fin 3, E := Fin 3, B := Unit, A := Bool
+      kind := fun i => if i = 0 then .chance else .player, owner := id
+      menu := fun e _ => if e = 0 then [false] else [false, true] }
+  refine ⟨S, ⟨fun _ _ => (),
+    fun _ e a => if e = (0 : Fin 3) then ⟨[(false, 1 / 2), (true, 1 / 2)]⟩ else FinDist.pure a,
+    fun x _ => if x then FinDist.pure false else FinDist.zero, fun _ _ => WaitLaw.none,
+    fun _ => 0⟩, fun x => if x then [0, 1, 2] else [], fun x => if x then [2, 1, 0] else [],
+    ⟨?_, ?_⟩, ?_, rfl, ⟨(0 : Fin 3), by simp, rfl⟩, ?_⟩
   · intro x
     cases x
     · simp

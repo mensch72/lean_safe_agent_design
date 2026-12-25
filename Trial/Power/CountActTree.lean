@@ -47,6 +47,7 @@ def ActTreeN.mk {n : ℕ} (l : List (ℝ × List (ℝ × ℝ × ActTreeN n))) : 
 * `ζ`: the exponent
 * `p₀`: the precision
 * the two last arguments: the bound of the depth and the tree
+* `n`: the bound of the depth
 
 The result is a real. -/
 noncomputable def actTreeCount (θ ζ p₀ : ℝ) : (n : ℕ) → ActTreeN n → ℝ
@@ -86,6 +87,7 @@ action.
 * `v₁`, `v₂`: the volumes of the copies (implicit), positive by `h₁`, `h₂`
 * `cs`: the successors
 * `hq`: their aim probabilities are positive
+* `h₁`, `h₂`: the volumes `v₁` and `v₂` are positive
 
 The result is the equation. -/
 theorem scaleAim_sum (θ ζ p₀ : ℝ) {n : ℕ} {v₁ v₂ : ℝ} (h₁ : 0 < v₁) (h₂ : 0 < v₂)
@@ -114,6 +116,7 @@ of volumes `v₁`, `v₂` aimed at with `aim · (vᵢ/(v₁ + v₂))^θ` leaves 
 * `cs`: the successors of the action
 * `rest`: the other actions
 * `hq`: the aim probabilities of the action are positive
+* `h₁`, `h₂`: the volumes `v₁` and `v₂` are positive
 
 The result is the equation. -/
 theorem actTreeCount_split (θ ζ p₀ : ℝ) {n : ℕ} {v₁ v₂ : ℝ} (h₁ : 0 < v₁) (h₂ : 0 < v₂)

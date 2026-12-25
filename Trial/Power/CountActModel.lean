@@ -53,6 +53,7 @@ structure ActModel (A S : Type) where
 * `ζ`: the exponent
 * `p₀`: the precision
 * `M`: the model
+* `[Fintype A]`, `[Fintype S]`: the actions and the states are finitely many
 
 The result is a real. -/
 noncomputable def actCount {A S : Type} [Fintype A] [Fintype S] (θ ζ p₀ : ℝ)
@@ -88,6 +89,7 @@ noncomputable def splitAct {B S : Type} (θ : ℝ) (M : ActModel (Option B) S) (
 * `θ`, `ζ`: the exponents
 * `v₁`, `v₂`, `q`: the volumes of the copies and the aim probability (implicit), positive by
   `h₁`, `h₂`, `hq`
+* `h₁`, `h₂`, `hq`: the volumes `v₁`, `v₂` and the aim probability `q` are positive
 
 The result is the equation. -/
 theorem actSplit_term (θ ζ : ℝ) {v₁ v₂ q : ℝ} (h₁ : 0 < v₁) (h₂ : 0 < v₂) (hq : 0 < q) :
@@ -113,6 +115,8 @@ positive volumes summing to the volume of the action and its aim probabilities a
 * `v₁`, `v₂`: the volumes of the copies (implicit), positive by `h₁`, `h₂`
 * `hv`: `v₁ + v₂ = M.vol none`
 * `hq`: the aim probabilities of the split action are positive
+* `[Fintype B]`, `[Fintype S]`: the other actions and the states are finitely many
+* `h₁`, `h₂`: the volumes `v₁` and `v₂` are positive
 
 The result is the equation. -/
 theorem actCount_splitAct {B S : Type} [Fintype B] [Fintype S] (θ ζ p₀ : ℝ)
@@ -142,6 +146,7 @@ reaching it if the robots play the joint action `b`.
 * `B`: the actions of each robot, finite
 * `π`: the mixed action of each robot
 * `P`: the kernel, by the joint action of the robots
+* `[(i : Fin n) → Fintype (B i)]`: every robot has finitely many actions
 
 The result is a real. -/
 noncomputable def jointAim {n : ℕ} {B : Fin n → Type} [∀ i, Fintype (B i)]
@@ -153,6 +158,7 @@ noncomputable def jointAim {n : ℕ} {B : Fin n → Type} [∀ i, Fintype (B i)]
 * `n`, `B`: the robots and their actions
 * `π`: the mixed actions (implicit)
 * `hπ`: each sums to 1
+* `[(i : Fin n) → Fintype (B i)]`: every robot has finitely many actions
 
 The result is the equation. -/
 theorem profile_sum_one {n : ℕ} {B : Fin n → Type} [∀ i, Fintype (B i)]
@@ -168,6 +174,7 @@ theorem profile_sum_one {n : ℕ} {B : Fin n → Type} [∀ i, Fintype (B i)]
 * `π`: the mixed actions (implicit)
 * `hπ`: each sums to 1
 * `c`: the value of the kernel
+* `[(i : Fin n) → Fintype (B i)]`: every robot has finitely many actions
 
 The result is `jointAim π (fun _ => c) = c`. -/
 theorem jointAim_const {n : ℕ} {B : Fin n → Type} [∀ i, Fintype (B i)]
@@ -183,6 +190,7 @@ to 1) and a kernel in `[0, 1]`.
 * `h0`: `π` is not negative
 * `hπ`: each `π i` sums to 1
 * `hP`: `0 ≤ P b ≤ 1`
+* `[(i : Fin n) → Fintype (B i)]`: every robot has finitely many actions
 
 The result is `0 ≤ jointAim π P ∧ jointAim π P ≤ 1`. -/
 theorem jointAim_mem {n : ℕ} {B : Fin n → Type} [∀ i, Fintype (B i)]

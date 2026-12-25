@@ -11,7 +11,11 @@ both; the second carries the same flag in both.  This is a relation (ruling 107)
 
 The correspondence of policies is explicit, a field of the relation: the policy of `e₁` at `z`
 in `G` is its policy at every middle state of `G'`, and likewise for `e₂`.  For profiles this
-follows from equalities of information states [open: that lemma is not yet stated].
+follows from equalities of information states: `IsHiddenSwapAt.lift`
+(`Trial/Models/ReorderClosure.lean`), for the wider relation `IsHiddenSwapAt`, to which
+`IsSwapAt.isHiddenSwapAt` leads (`Trial/Models/ReorderSwap.lean`).  The general reordering, the
+invariance of the chain and the metrics are in `ReorderChain`, `ReorderSwap`, `ReorderClosure`,
+`ReorderMetrics`, `ReorderPerm` and `ReorderGoals` (same folder).
 
 Result here: `IsSwapAt.nextWaypointAt_eq`, the kernel of the waypoint chain at `z` is the same
 in both models (given, if the second sub-move is hidden too, that it is the same after the pair).

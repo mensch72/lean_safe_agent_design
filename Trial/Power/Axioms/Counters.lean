@@ -552,9 +552,9 @@ power below 2, so a separable form would give `n f(γ_C) < f(1)` for every `n`, 
 `f(γ_C) > f(0) = 0`.  (I3b) holds too; it is not stated here.  (C1a) and (C6a) are not used.
 
 The hypotheses hold for the EMPO paper's capability (`PaperCSatisfies`); with it and the three
-statements that `FirstTheoremIP` assumes (true by the checks of 14 December 2026, not proved in
-Lean), `FirstTheoremIP` is false.  `lexIP` fails (I7-S), so it does not refute
-`FirstTheoremIP7S`.
+statements that `FirstTheoremIP` assumes (all proved, in the files
+`SafeAgents/Axiomatics/ClassicalProofs*.lean`), `FirstTheoremIP` is false
+(`not_firstTheoremIP_uncond`). `lexIP` fails (I7-S), so it does not refute `FirstTheoremIP7S`.
 
 * `C`: a Round capability object over ℝ, bound by the statement; the unnamed hypotheses after it
   are (C1a), (C2a), (C3), (C4a), (C5a) and (C6a) for `C` on the Round domain, in this order
@@ -887,7 +887,7 @@ at `t = γ / (1 + a)` with `a = (k (1 − γ) − γ) / k`, the slope of `φ` ov
 (`convexCounter_slope`), against the convexity of `φ′`.
 
 So the hypotheses of `FirstTheoremIP4S` hold and the conclusion of its second part fails; with
-`PaperCSatisfies` and `AdditiveOuter` (true, not proved in Lean), `FirstTheoremIP4S` is false.
+`PaperCSatisfies` and `AdditiveOuter` (both proved), `FirstTheoremIP4S` is false.
 `convexCounterIP C` satisfies `IPLogFormConvexRealised` (`φ` is strictly convex on `[0, γ]`), so
 it does not refute `FirstTheoremIP4SRound`, the statement of ruling 98.
 

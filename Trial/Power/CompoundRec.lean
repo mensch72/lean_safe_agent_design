@@ -105,22 +105,18 @@ theorem settleStep_local (hh : Hy.HandLaw) : RankLocal Hy.rank Hy.settleStep := 
     show (μ.sum fun a w => w • v a) = μ.sum fun a w => w • v' a
     exact Finsupp.sum_congr fun s' hs' => by rw [hv s' (hh s μ hμ s' hs')]
 
-/-- **A settled situation stays**: the law `R` at a settled situation is the point mass.
+/-- **A settled situation stays**: the law `R` at a settled situation is the point mass. No rank
+law is needed.
 
 * `K`, `D`, `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `[Semiring K]`: the arithmetic of the weights
 * `Hy`: the hierarchy
-* `hh`: hand-overs lower the rank
 * `s`: the situation (implicit)
 * `hs`: `s` is settled
 
 The result is `Hy.settle s = Meas.pure s`. -/
-theorem settle_none (hh : Hy.HandLaw) {s : Sit ι St} (hs : Hy.hand s = none) :
-    Hy.settle s = Meas.pure s := by
-  have e : Hy.settle s = Hy.settleStep s Hy.settle :=
-    rankFix_eq (Hy.settleStep_local hh) Meas.pure s
-  rw [e]
-  exact Hy.settleStep_none hs _
+theorem settle_none {s : Sit ι St} (hs : Hy.hand s = none) : Hy.settle s = Meas.pure s :=
+  Hy.settleStep_none hs (rankRec Hy.settleStep Meas.pure (Hy.rank s))
 
 /-- **The recursion of the law of the settled situation**: one hand-over, then `R` again.
 
@@ -173,12 +169,14 @@ theorem moveKern_cons (term : K → K → K) (p₀ : K) (disc : D → K) (h : H)
 * `term`, `p₀`, `disc`: as in `WayModel.wayTerm`
 * `h`: the human
 * `s`: the situation
+* `hs`: `s` is settled
 * `s'`: a situation charged by the kernel of the moves at `s`
 * `hs'`: `s'` is charged
 
 The result is `Hy.rank s' < Hy.rank s`. -/
 theorem moveKern_rank_lt (hw : Hy.WayLaw) (term : K → K → K) (p₀ : K) (disc : D → K) (h : H)
-    (s s' : Sit ι St) (hs' : s' ∈ (Hy.moveKern term p₀ disc h s).support) :
+    (s : Sit ι St) (hs : Hy.hand s = none) (s' : Sit ι St)
+    (hs' : s' ∈ (Hy.moveKern term p₀ disc h s).support) :
     Hy.rank s' < Hy.rank s := by
   cases s with
   | nil => exact absurd hs' (by simp [moveKern])
@@ -191,7 +189,7 @@ theorem moveKern_rank_lt (hw : Hy.WayLaw) (term : K → K → K) (p₀ : K) (dis
         Finsupp.support_single_subset (Finsupp.support_smul hys)
       rw [Finset.mem_singleton] at h1
       subst h1
-      exact hw ix.1 ix.2 up (by simpa using ht) h y hy
+      exact hw ix.1 ix.2 up hs (by simpa using ht) h y hy
 
 /-- **The count is well defined**: under the rank laws the kernel of the count lowers the rank.
 
@@ -211,7 +209,7 @@ theorem countKern_rankDecreasing (hh : Hy.HandLaw) (hw : Hy.WayLaw) (term : K �
   cases hμ : Hy.hand s with
   | none =>
     rw [hμ] at hs'
-    exact Hy.moveKern_rank_lt hw term p₀ disc h s s' hs'
+    exact Hy.moveKern_rank_lt hw term p₀ disc h s hμ s' hs'
   | some μ =>
     rw [hμ] at hs'
     exact hh s μ hμ s' hs'
@@ -348,7 +346,7 @@ theorem count_settle (hh : Hy.HandLaw) (hw : Hy.WayLaw) (term : K → K → K) (
   induction hn : Hy.rank s using Nat.strong_induction_on generalizing s with
   | _ n ih =>
     cases hμ : Hy.hand s with
-    | none => rw [Hy.settle_none hh hμ, Meas.expect_pure]
+    | none => rw [Hy.settle_none hμ, Meas.expect_pure]
     | some μ =>
       rw [Hy.settle_some hh hμ, Meas.expect_bind,
         Hy.count_hand hh hw term p₀ disc Vbar h hμ]
@@ -356,7 +354,9 @@ theorem count_settle (hh : Hy.HandLaw) (hw : Hy.WayLaw) (term : K → K → K) (
 
 /-- **The equation of the note**: at a settled situation `s = ⟨i, x⟩ :: up` off the edge,
 `V_h(s) = 1 + ∑_y term(Ψ_h(y)/p₀, q_h(y | x)) ∑_s′ R(s′ | s, x′) V_h(s′)` over the waypoints
-`y = (a, x′)` of the finest model, with `R(· | s, x′) = Hy.settle (⟨i, x′⟩ :: up)`.
+`y = (a, x′)` of the finest model, with `R(· | s, x′) = Hy.settle (⟨i, x′⟩ :: up)`. For a term that
+a split in proportion leaves alone (`TermSplits`) this is the equation of one model with the
+waypoints `(a, x′, s′)`; for another term it is not the metric of the note.
 
 * `K`, `D`, `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `[Field K]`: the scalars form a field
