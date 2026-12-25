@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 22:20 UTC)
+## Resume here (25 December 2026, 22:27 UTC)
 
-- **State.** `main` is at merge batch 45 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 46 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have a first round; of Stage 4 task
@@ -27,26 +27,21 @@ Keep this file current: update it whenever the state changes, and push.
   sessions A and B are idle. After a usage limit the container is new: the hourly scheduled task
   "Wave 12 watchdog" (minute 3, three minutes after the resets at the full hour) starts the main
   session again; it is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) Batch 46, ready in the main checkout and in
-  `drafts/task-klyubin/wip/`: `Trial/GoalFree/BetweenFirst.lean` (the first-order condition at a
-  best law) and `BetweenBent.lean` (each metric of the family is the best regularised empowerment
-  over all changes of the chances at the price `1/β + ζ − 1`; the prices that the axioms allow are
-  exactly those of at least `ζ`); its register entries are being written. (2) What is left of ruling
-  122: merge GF4's result; then put the theorem `family_iff` into `Trial/GoalFree/Family.lean`: the
-  option axioms, some mean after a lot that is seen, and `AxiomLotNoGain` hold exactly for
-  `familyPower β ζ r`. It is finished in `drafts/task-klyubin/wip/Family.lean`, with GF4's theorem
-  as a hypothesis. Section 9 of the private paper (`drafts/paper-power/`) has the family as Section
-  9.6 and is to follow each step. Optional: a theorem that links the closed-loop capacity of
-  `RevealingGoals/` with `klyubin` of a play. (3) The paper draft: the authors are open, and the
-  general readings of the axioms are to be entered. (4) The open points of the pool
-  (`notes/axiom-pool.md`, Section 9), and second rounds of the tasks 6.1 and 6.6 (their states in
-  `plan.md`). Without an owner: task 3.9; the eight claims at the end of the event with the repaired
-  axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of
-  `notes/constrained-rules.md`, last section; the open points of `drafts/task-births/REPORT.md` (the
-  mean per human and the critical level characterised); from S9A: exact beliefs for the Bayes
-  filter, and soundness of macro aspirations from a relation of two models; the points under "What
-  is left" in the notes of the Checkpoints 6 to 9. An objection of the user to a row of
-  `notes/definitions-settled.md` reopens its definition (ruling 117).
+- **Next, in this order.** (1) What is left of ruling 122: merge GF4's result; then put the theorem
+  `family_iff` into `Trial/GoalFree/Family.lean`: the option axioms, some mean after a lot that is
+  seen, and `AxiomLotNoGain` hold exactly for `familyPower β ζ r`. It is finished in
+  `drafts/task-klyubin/wip/Family.lean`, with GF4's theorem as a hypothesis. Section 9 of the
+  private paper (`drafts/paper-power/`) has the family as Section 9.6 and is to follow each step.
+  Optional: a theorem that links the closed-loop capacity of `RevealingGoals/` with `klyubin` of a
+  play. (2) The paper draft: the authors are open, and the general readings of the axioms are to be
+  entered. (3) The open points of the pool (`notes/axiom-pool.md`, Section 9), and second rounds of
+  the tasks 6.1 and 6.6 (their states in `plan.md`). Without an owner: task 3.9; the eight claims at
+  the end of the event with the repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8);
+  the open items of `notes/constrained-rules.md`, last section; the open points of
+  `drafts/task-births/REPORT.md` (the mean per human and the critical level characterised); from
+  S9A: exact beliefs for the Bayes filter, and soundness of macro aspirations from a relation of two
+  models; the points under "What is left" in the notes of the Checkpoints 6 to 9. An objection of
+  the user to a row of `notes/definitions-settled.md` reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -83,7 +78,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 45 below.
+  of the merge batches 1 to 46 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -814,6 +809,12 @@ Keep this file current: update it whenever the state changes, and push.
   only `ζ` times the individual power is left; and `ζ` times the individual power is the greatest
   regularised empowerment over all changes of the chances, if each bit of change costs `ζ` bits.
   Private: `drafts/task-klyubin/`.
+- **Merge batch 46 (25 December, GATE-OK at 22:27 UTC): a price for luck.** `Trial/GoalFree/`
+  (`BetweenFirst`, `BetweenBent`; the main session; plan task 3.8 (h), ruling 122;
+  `notes/goal-free.md`, Section 9): each metric of the family between the regularised empowerment
+  and `ζ` times the individual power is the greatest regularised empowerment over all changes of the
+  chances, if each bit of change costs `ζ − 1 + 1/β` bits; and a price gives a metric that meets the
+  shared axioms iff it is at least `ζ`. Private: `drafts/task-klyubin/`.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

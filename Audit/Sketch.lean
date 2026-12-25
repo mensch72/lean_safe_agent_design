@@ -126,7 +126,9 @@ import Trial.Examples.PowerRoundPaper
 import Trial.Examples.PowerRoundWF
 import Trial.GoalFree.Bent
 import Trial.GoalFree.Between
+import Trial.GoalFree.BetweenBent
 import Trial.GoalFree.BetweenEnds
+import Trial.GoalFree.BetweenFirst
 import Trial.GoalFree.BetweenOrder
 import Trial.GoalFree.Bits
 import Trial.GoalFree.BitsAbove

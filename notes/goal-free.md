@@ -33,8 +33,9 @@ Here the number of options is `2^X` for a metric `X` in bits.
   all situations in the same order as one of them (Sections 6 and 9).
 * Between `E^ζ` and `ζ I_h` lies a family of metrics with one more number `β` between 0 and 1, the
   order of the mean that is taken after a lot that is seen (Section 9).
-* `ζ I_h` is the greatest `E^ζ` over all worlds with other chances, if each bit of change costs `ζ`
-  bits (Section 9).
+* Each metric of this family is the greatest `E^ζ` over all worlds with other chances, if each bit
+  of change costs `ζ − 1 + 1/β` bits. For `ζ I_h` this price is `ζ`, and at a lower one the axioms
+  that they share fail (Section 9).
 * On the further axioms about volumes, delays and the number of plans, `I_h` and `E^ζ` agree for all
   numbers `ζ` and `r`. They differ where chance is averaged, and on a further plan that is for no
   outcome the surest way (Section 13).
@@ -258,23 +259,30 @@ the greatest value over the laws `p` on the plans. These metrics lie between the
 * **Three numbers.** `familyPower β ζ r` joins the family and its two ends, `0 ≤ β ≤ 1`. The metric
   fixes `β`, `ζ` and `r` (`family_numbers`).
 * **Which orders are possible.** Every metric that meets the five axioms and takes some mean after a
-  lot that is seen (`AxiomSeenLot`) takes it in bits or with one order `β ≤ 1` (`order_le_one`,
-  `order_unique`). Orders below 0 are excluded by `AxiomLotNoGain`: to draw a lot that is seen does
-  not raise the metric on average, `∑_c γ_c X(S_c) ≤ X(lot γ S)` (`bits_or_mean`). The whole family
-  meets it (`familyPower_axioms`).
+  lot that is seen (`AxiomSeenLot`) takes it in bits or with an order `β ≤ 1` (`order_le_one`). It
+  has at most one positive order, and none if it takes the mean in bits (`order_unique`,
+  `not_mean_of_bits`). Orders below 0 are excluded by `AxiomLotNoGain`: to draw a lot that is seen
+  does not raise the metric on average, `∑_c γ_c X(S_c) ≤ X(lot γ S)` (`bits_or_mean`). The whole
+  family meets it (`familyPower_axioms`).
 * **An inequality is enough for `β = 1`** (`options_noGain_iff`). If in addition the *number of
   options* does not rise on average when a lot is drawn, `∑_c γ_c 2^(X(S_c)) ≤ 2^(X(lot γ S))`
   (`AxiomLotNoGainOptions`), then only `ζ · power ζ r` is left.
 
-**Other chances at a price** (`Bent.lean`). Suppose that a person may count with other chances
-`Q(y | a)` in the place of the true ones. Nothing impossible may become possible, and each bit by
-which `Q` stands out against `P` costs `κ` bits: to `∑_a p_a c_a` in Section 8, taken with `Q`,
-comes the term `−κ ∑_a p_a ∑_y Q(y | a) log₂ (Q(y | a) / P(y | a))`.
+**Other chances at a price** (`Bent.lean`, `BetweenBent.lean`). Suppose that a person may count
+with other chances `Q(y | a)` in the place of the true ones. Nothing impossible may become possible,
+and each bit by which `Q` stands out against `P` costs `κ` bits: to `∑_a p_a c_a` in Section 8,
+taken with `Q`, comes the term `−κ ∑_a p_a ∑_y Q(y | a) log₂ (Q(y | a) / P(y | a))`.
 
-* **`power_bent`.** For `κ = ζ` the greatest value over all `Q` and `p` is `ζ · power ζ r`, for all
-  `ζ > 0` and real `r`.
-* For `κ = ζ − 1 + 1/β` it is `betweenPower β ζ r` [by hand]. If no change is allowed it is
-  `regKlyubin ζ r`, by definition.
+* **`familyPower_bent`.** For `κ = ζ − 1 + 1/β`, with `0 < β ≤ 1`, `ζ ≥ 1` and any real `r`, the
+  greatest value over all `Q` and `p` is the metric of the family with the number `β`. So `β` can be
+  read as a price for luck. The price falls to `ζ` when `β` rises to 1, and there the metric is
+  `ζ · power ζ r` (`power_bent`, for all `ζ > 0`). For `β → 0` it grows without bound, and the
+  metric tends to `regKlyubin ζ r`, for which no change is allowed.
+* **`price_iff`.** Let `ζ ≥ 1` and `r ≥ 0`. The least upper bound of the values at the price `κ` is
+  a metric that meets the axioms shared by the family (the first four of Section 4) iff `κ ≥ ζ`. At
+  a lower price a change of the outcome that nobody steers can raise it (`price_ge`). Take two plans
+  with the same sure outcome, which are worth 0 bits, and let a fair coin split the outcome
+  afterwards. Each plan can then count with one side of the coin, and this is worth `ζ − κ` bits.
 
 So `ζ I_h` counts as if luck could be had for `ζ` bits per bit, and `E^ζ` as if it could not be had
 at any price. An example [by hand]: each of 1024 plans hits a target of its own with the chance 1/8,
@@ -454,6 +462,14 @@ outcome (`orderValue_andThen`). The ends follow from the characterisations: sinc
 monotone in `β` and bounded, both limits exist; the axioms carry over to them, and the mean of order
 `β` becomes the one in bits or the arithmetic one; so each limit is a metric of the known form, and
 the sure outcomes fix its two numbers.
+
+**The price for luck** (`Bent.lean`, `BetweenFirst.lean`, `BetweenBent.lean`). At a best law `p` no
+small step towards a single plan raises the sum. With `t = z / (1 − β)`, `B_y = ∑_a p_a P(y | a)^t`
+and `F` for the greatest sum this says that `∑_y u_y^β B_y^(−β) P(y | a)^t ≤ F` for every plan `a`,
+with equality for the plans that are drawn (`exists_betweenFirst`). So the terms, divided by `F`,
+are a law for each plan that is drawn, and this law is its best change. Every other change `Q` loses
+at least `(1/β − 1) D(Q(· | a) ‖ best change of a)`, averaged over the plans
+(`relEnt_add_bentWorth_between`).
 
 **The bits leave only `klyubin`, and with options that add up only `regKlyubin ζ r`** (`Bits*.lean`,
 `Reg*.lean`). Both use many independent copies of a situation. *Not more*: with public random

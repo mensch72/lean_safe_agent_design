@@ -11,7 +11,8 @@ import Trial.GoalFree.BitsChoice
 the shared axioms and for which options add up:
 
 * `order_le_one`: it is at most 1;
-* `order_unique`: a metric has only one. The mean in bits counts as the order 0.
+* `order_unique`: a metric has at most one positive order. The mean in bits counts as the order 0; a
+  metric that takes it has no other order (`not_mean_of_bits`).
 
 **Status**: proved with the standard axioms only; no `sorry`; no new definition.
 -/

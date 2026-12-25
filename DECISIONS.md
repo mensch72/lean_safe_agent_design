@@ -5026,7 +5026,10 @@ also formalize the ruiz serra paper's inequalities?"). Defaults for objection: w
 residual entropy is taken relative to them, and the mean delay is charged at the rate `ζ r`; the
 goals are outcomes or disjoint sets of outcomes, equally likely. Between the two metrics lies a
 family with one more number `β` in `(0, 1)`, the order of the mean after a lot that is seen
-(`betweenPower β ζ r`; `notes/goal-free.md`, Section 9).
+(`betweenPower β ζ r`; `notes/goal-free.md`, Section 9). It can be read as a price for luck: each
+metric of the family is the greatest regularised empowerment over all changed chances if a bit of
+change costs `ζ − 1 + 1/β` bits (`familyPower_bent`). Default for objection: the change is measured
+for each plan by the relative entropy of the new law to the true one.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
