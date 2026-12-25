@@ -14,11 +14,11 @@ states around `W`.
   waypoints and every linear metric that reads the model at its waypoints only are the same at the
   states of `W` (`PlayedForm.IsReordering.nextWaypointAt_eq`, `.waypointChain_eq`,
   `.waypointPath_eq`, `.waypointValue_eq`).
-* The policies correspond explicitly.  For profiles, `IsHiddenSwapAt.lift` derives the clauses on
-  the policies from the profiles at the information states; for one profile played in both models
-  they are the equality of the information states of each mover before and after the other's hidden
-  sub-move.  `PlayedForm.IsModelReordering` is the relation between models for which this holds
-  for every profile.
+* The policies correspond explicitly, by the joint law of the two actions of a swapped pair.  For
+  profiles, `IsHiddenSwapAt.lift` derives this from the profiles at the information states; for one
+  profile played in both models it follows from the equality of the information states of each mover
+  before and after the other's hidden sub-move.  `PlayedForm.IsModelReordering` is the relation
+  between models for which this holds for every profile.
 
 The relation is made for the invariance theorems and is wider than its name: two models that differ
 outside the common states, or whose weighted laws of one move agree although policy and weight
@@ -46,14 +46,20 @@ variable [CommSemiring K] {G G' : EventGameForm S X K} {σ σ' : StatePolicy S X
 * `S`, `X`, `K`: the signature, the states and the scalars
 * `[CommSemiring K]`: weights commute
 * `G`, `G'`, `σ`, `σ'`, `w`, `w'`: the two models with their policies and weights
-* `z`, `e₁`, `e₂`, `last`: the state where the pair starts, the event types and the flag
+* `z`, `e₁`, `e₂`, `ρ₂`, `ρ₁`, `last`: the state where the pair starts, the event types, the
+  conditional laws of the second actions and the flag
 * `h`: the swap relation
 
 The result is the swap relation from `G'` to `G`, with the event types exchanged. -/
-theorem IsHiddenSwapAt.symm {z : X} {e₁ e₂ : S.E} {last : Bool}
-    (h : IsHiddenSwapAt G G' σ σ' w w' z e₁ e₂ last) :
-    IsHiddenSwapAt G' G σ' σ w' w z e₂ e₁ last :=
-  ⟨h.snd, h.fst, fun a₂ ha₂ a₁ ha₁ => (h.law a₁ ha₁ a₂ ha₂).symm⟩
+theorem IsHiddenSwapAt.symm {z : X} {e₁ e₂ : S.E} {ρ₂ ρ₁ : S.A → FinDist K S.A} {last : Bool}
+    (h : IsHiddenSwapAt G G' σ σ' w w' z e₁ e₂ ρ₂ ρ₁ last) :
+    IsHiddenSwapAt G' G σ' σ w' w z e₂ e₁ ρ₁ ρ₂ last where
+  fst := h.snd
+  snd := h.fst
+  pol := by
+    rw [FinDist.toFinsupp_map, h.pol, FinDist.toFinsupp_map, Meas.map_map, Prod.swap_swap_eq]
+    exact Finsupp.mapDomain_id.symm
+  law a₂ ha₂ a₁ ha₁ := (h.law a₁ ha₁ a₂ ha₂).symm
 
 /-- taking the same step is symmetric
 
@@ -83,10 +89,14 @@ The result is the same with the models exchanged. -/
 theorem IsSwapOn.symm {C : X → Prop} (hσ : σ.OnMenu G) (hσ' : σ'.OnMenu G')
     (h : IsSwapOn C G G' σ σ' w w') : IsSwapOn C G' G σ' σ w' w := by
   intro x hx
-  rcases h x hx with ⟨hs, hland⟩ | ⟨e₁, e₂, last, hd, hland⟩
+  rcases h x hx with ⟨hs, hland⟩ | ⟨e₁, e₂, ρ₂, ρ₁, last, hd, hland⟩
   · exact Or.inl ⟨hs.symm, fun m hm => hland m (hs.law ▸ hm)⟩
-  · refine Or.inr ⟨e₂, e₁, last, hd.symm, fun a₂ a₁ ha₂ ha₁ x' hx' => hland a₁ a₂ ha₁ ha₂ x' ?_⟩
-    rw [hd.law _ (hσ _ _ _ ha₁) _ (hσ' _ _ _ ha₂)]
+  · refine Or.inr ⟨e₂, e₁, ρ₁, ρ₂, last, hd.symm, fun p hp x' hx' => ?_⟩
+    have hp' := hd.symm.swap_mem hp
+    have ha₁ : (σ e₁ x).Charges p.2 := (charges_of_jointLaw hp').1
+    refine hland p.swap hp' x' ?_
+    change x' ∈ (G.pairLaw w x e₁ e₂ p.2 p.1).toFinsupp.support
+    rw [hd.law _ (hσ _ _ _ ha₁) _ (hσ' _ _ _ (charges_of_jointLaw hp).1)]
     exact hx'
 
 /-- a model differs from itself by no swap at all
@@ -104,26 +114,31 @@ theorem IsSwapOn.refl (G : EventGameForm S X K) (σ : StatePolicy S X K) (w : Mo
 at the information states.  If `π' = π`, the two hypotheses follow from the equality of the
 information states: `e₁`'s owner has in `G'`, wherever the hidden sub-move `e₂` leads, the
 information state that it has in `G` at `z`, and `e₂`'s owner has in `G`, wherever the hidden
-sub-move `e₁` leads, the one that it has in `G'` at `z`.
+sub-move `e₁` leads, the one that it has in `G'` at `z`.  The two movers then act independently.
 
 * `S`, `X`, `K`: the signature, the states and the scalars
 * `[CommSemiring K]`: weights commute
 * `G`, `G'`, `σ`, `σ'`, `w`, `w'`: the two models with some policies and their weights
-* `z`, `e₁`, `e₂`, `last`: the state where the pair starts, the event types and the flag
-* `h`: the swap relation for the policies `σ`, `σ'` (its other clauses do not read them)
+* `z`, `e₁`, `e₂`, `ρ₂`, `ρ₁`, `last`: the state where the pair starts, the event types, the
+  conditional laws of the second actions under `σ`, `σ'` and the flag
+* `h`: the swap relation for the policies `σ`, `σ'` (its clauses on the moves do not read them)
 * `π`, `π'`: the profiles played in `G` and in `G'`
 * `h₁`: the law of `e₁`'s owner is the same in both models
 * `h₂`: the law of `e₂`'s owner is the same in both models
 
 The result is the swap relation for the state policies of the two profiles. -/
-theorem IsHiddenSwapAt.lift {z : X} {e₁ e₂ : S.E} {last : Bool}
-    (h : IsHiddenSwapAt G G' σ σ' w w' z e₁ e₂ last) (π π' : Profile S K)
+theorem IsHiddenSwapAt.lift {z : X} {e₁ e₂ : S.E} {ρ₂ ρ₁ : S.A → FinDist K S.A} {last : Bool}
+    (h : IsHiddenSwapAt G G' σ σ' w w' z e₁ e₂ ρ₂ ρ₁ last) (π π' : Profile S K)
     (h₁ : ∀ a₂ ∈ G'.menuAt e₂ z, ∀ y, (G'.land e₂ z a₂).Charges y →
       π' e₁ (G'.infoAt e₁ y) = π e₁ (G.infoAt e₁ z))
     (h₂ : ∀ a₁ ∈ G.menuAt e₁ z, ∀ y, (G.land e₁ z a₁).Charges y →
       π e₂ (G.infoAt e₂ y) = π' e₂ (G'.infoAt e₂ z)) :
-    IsHiddenSwapAt G G' (G.lift π) (G'.lift π') w w' z e₁ e₂ last :=
-  ⟨{ h.fst with pol₂ := h₂ }, { h.snd with pol₂ := h₁ }, h.law⟩
+    IsHiddenSwapAt G G' (G.lift π) (G'.lift π') w w' z e₁ e₂ (fun _ => G'.lift π' e₂ z)
+      (fun _ => G.lift π e₁ z) last where
+  fst := { h.fst with pol₂ := h₂ }
+  snd := { h.snd with pol₂ := h₁ }
+  pol := jointLaw_const _ _
+  law := h.law
 
 end Symm
 
@@ -182,7 +197,8 @@ def SwapStep (W : X → Prop) (A B : PlayedForm S X K) : Prop :=
     EventGameForm.IsSwapOn C A.form B.form A.policy B.policy A.weight B.weight
 
 /-- **`B` is a reordering of the hidden sub-moves of `A`** (ruling 107: a relation, not a
-function): a finite chain of swap steps leads from `A` to `B`
+function): a finite chain of swap steps leads from `A` to `B`.  Models that differ only at states
+outside the common states are related too
 
 * `S`, `X`, `K`: the signature, the states and the scalars
 * `[CommSemiring K]`: weights commute

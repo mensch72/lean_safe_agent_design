@@ -4,10 +4,13 @@ import Trial.Models.ReorderChain
 # Trial: models that differ by swapped pairs, and their waypoint chains (plan task 4.4)
 
 **The swap of two hidden sub-moves, general form** (`IsHiddenSwapAt`).  In `G` a sub-move of type
-`e₁` and then one of type `e₂` are played at `z`, in `G'` the other way round; the second mover sees
-nothing of the first sub-move, and the composed landing law of the pair given the two actions
-(`pairLaw`) is the same.  The first sub-move may land at random, so a hidden chance move can be one
-of the two.  `IsSwapAt` of `Trial/Models/Reorder.lean`, where the middle state is a function of the
+`e₁` and then one of type `e₂` are played at `z`, in `G'` the other way round; the composed landing
+law of the pair given the two actions (`pairLaw`) is the same, and so is the joint law of the two
+actions (`jointLaw`), which each model writes move by move in its own order.  This is the explicit
+correspondence of the policies.  If the movers act independently, it says that each has the same law
+in both orders; a correlated joint policy (plan, design principle 1) is allowed.  The first sub-move
+may land at random, so a hidden chance move can be one of the two.  `IsSwapAt` of
+`Trial/Models/Reorder.lean`, with independent movers and a middle state that is a function of the
 first action, is a special case (`IsSwapAt.isHiddenSwapAt`).
 
 **Swaps on a set of common states** (`IsSwapOn`).  At each state of a set `C` two models take the
@@ -225,9 +228,53 @@ def pairLaw (G : EventGameForm S X K) (w : Move S X → K) (z : X) (e₁ e₂ : 
   (G.land e₁ z a₁).bind fun y =>
     (G.land e₂ y a₂).reweight fun x' => w ⟨z, e₁, z, a₁, y⟩ * w ⟨y, e₂, y, a₂, x'⟩
 
-/-- **a pair of sub-moves whose second mover sees nothing of the first sub-move**: `e₁` is drawn at
-`z` and is hidden; wherever an action of its menu leads, `e₂` is drawn there, with the same
-waypoint flag and the same law of its action.
+/-- **the joint law of the two actions of a pair**, written move by move: the first action is drawn,
+then the second from a law that may depend on the first
+
+* `S`, `K`: the signature and the scalars
+* `[CommSemiring K]`: weights commute
+* `ρ₁`: the law of the first action
+* `ρ₂`: the law of the second action, given the first
+
+The result is a weighted list of pairs of actions, the first action first. -/
+def jointLaw (ρ₁ : FinDist K S.A) (ρ₂ : S.A → FinDist K S.A) : FinDist K (S.A × S.A) :=
+  ρ₁.bind fun a₁ => (ρ₂ a₁).map fun a₂ => (a₁, a₂)
+
+/-- independent actions have the same joint law in either order
+
+* `S`, `K`: the signature and the scalars
+* `[CommSemiring K]`: weights commute
+* `ρ₁`, `ρ₂`: the laws of the two actions
+
+The result is the equality of the two joint laws as measures, up to the order of the pair. -/
+theorem jointLaw_const (ρ₁ ρ₂ : FinDist K S.A) :
+    (jointLaw ρ₁ fun _ => ρ₂).toFinsupp
+      = ((jointLaw ρ₂ fun _ => ρ₁).map Prod.swap).toFinsupp := by
+  unfold FinDist.toFinsupp
+  simp only [jointLaw, FinDist.expect_bind, FinDist.expect_map, Prod.swap_prod_mk]
+  exact FinDist.expect_comm _ _ _
+
+/-- a pair of actions with a non-zero weight in the joint law consists of actions charged by the
+two laws
+
+* `S`, `K`: the signature and the scalars
+* `[CommSemiring K]`: weights commute
+* `ρ₁`, `ρ₂`: the law of the first action, and that of the second given the first
+* `p`, `hp`: a pair of actions in the support of their joint law
+
+The result is that `ρ₁` charges `p.1` and `ρ₂ p.1` charges `p.2`. -/
+theorem charges_of_jointLaw {ρ₁ : FinDist K S.A} {ρ₂ : S.A → FinDist K S.A} {p : S.A × S.A}
+    (hp : p ∈ (jointLaw ρ₁ ρ₂).toFinsupp.support) :
+    ρ₁.Charges p.1 ∧ (ρ₂ p.1).Charges p.2 := by
+  obtain ⟨a₁, h₁, h⟩ := FinDist.Charges.of_bind (FinDist.charges_of_mem_support hp)
+  obtain ⟨a₂, h₂, rfl⟩ := FinDist.charges_map_iff.1 h
+  exact ⟨h₁, h₂⟩
+
+/-- **a pair of sub-moves whose first one is hidden**: `e₁` is drawn at `z` without a waypoint;
+wherever an action of its menu leads, `e₂` is drawn there, with the same waypoint flag, and its
+action is drawn from a law that depends at most on the first action.  With a constant `ρ₂` the
+second mover sees nothing of the first sub-move; otherwise the pair plays a joint law of the two
+actions, written move by move.
 
 * `S`, `X`, `K`: the signature, the states and the scalars
 * `[CommSemiring K]`: weights commute
@@ -235,12 +282,12 @@ waypoint flag and the same law of its action.
 * `σ`: the state policy
 * `z`: the state where the pair starts
 * `e₁`, `e₂`: the types of the first and of the second sub-move
-* `ρ₂`: the law of the action of the second sub-move
+* `ρ₂`: the law of the action of the second sub-move, given the first action
 * `last`: the waypoint flag of the second sub-move
 
 The result is the proposition that the clauses below hold. -/
 structure IsHiddenPairAt (G : EventGameForm S X K) (σ : StatePolicy S X K) (z : X) (e₁ e₂ : S.E)
-    (ρ₂ : FinDist K S.A) (last : Bool) : Prop where
+    (ρ₂ : S.A → FinDist K S.A) (last : Bool) : Prop where
   /-- `e₁` is drawn at `z` -/
   pre : G.pre z = FinDist.pure (e₁, z)
   /-- the first sub-move is hidden -/
@@ -249,13 +296,13 @@ structure IsHiddenPairAt (G : EventGameForm S X K) (σ : StatePolicy S X K) (z :
   pre₂ : ∀ a₁ ∈ G.menuAt e₁ z, ∀ y, (G.land e₁ z a₁).Charges y → G.pre y = FinDist.pure (e₂, y)
   /-- the flag of the second sub-move -/
   wp₂ : ∀ a₁ ∈ G.menuAt e₁ z, ∀ y, (G.land e₁ z a₁).Charges y → G.wp e₂ y = last
-  /-- the law of the second action does not depend on the first sub-move -/
-  pol₂ : ∀ a₁ ∈ G.menuAt e₁ z, ∀ y, (G.land e₁ z a₁).Charges y → σ e₂ y = ρ₂
+  /-- the law of the second action depends at most on the first action -/
+  pol₂ : ∀ a₁ ∈ G.menuAt e₁ z, ∀ y, (G.land e₁ z a₁).Charges y → σ e₂ y = ρ₂ a₁
 
 /-- **`G'` is `G` with two adjacent hidden sub-moves swapped at `z`**, general form (a relation
 between models with their policies and weights; ruling 107).  In `G` the pair is `e₁`, `e₂`, in `G'`
-it is `e₂`, `e₁`; each mover has the same law of its action in both, whether it moves first or
-second; and the composed landing law of the pair given the two actions is the same.  The first
+it is `e₂`, `e₁`.  The policies correspond by the joint law of the two actions, which is the same in
+both models; and the composed landing law of the pair given the two actions is the same.  The first
 sub-move may land at random (a hidden chance move).
 
 * `S`, `X`, `K`: the signature, the states and the scalars
@@ -265,22 +312,47 @@ sub-move may land at random (a hidden chance move).
 * `w`, `w'`: their weights of moves
 * `z`: the state where the pair starts
 * `e₁`, `e₂`: the event types, in the order of `G`
+* `ρ₂`: in `G`, the law of the action of `e₂` given that of `e₁`
+* `ρ₁`: in `G'`, the law of the action of `e₁` given that of `e₂`
 * `last`: the waypoint flag of the second sub-move, the same in both models
 
 The result is the proposition that the clauses below hold. -/
 structure IsHiddenSwapAt (G G' : EventGameForm S X K) (σ σ' : StatePolicy S X K)
-    (w w' : Move S X → K) (z : X) (e₁ e₂ : S.E) (last : Bool) : Prop where
-  /-- in `G` the pair is `e₁`, `e₂`; the law of `e₂`'s action is that of `G'` at `z` -/
-  fst : IsHiddenPairAt G σ z e₁ e₂ (σ' e₂ z) last
-  /-- in `G'` the pair is `e₂`, `e₁`; the law of `e₁`'s action is that of `G` at `z` -/
-  snd : IsHiddenPairAt G' σ' z e₂ e₁ (σ e₁ z) last
+    (w w' : Move S X → K) (z : X) (e₁ e₂ : S.E) (ρ₂ ρ₁ : S.A → FinDist K S.A) (last : Bool) :
+    Prop where
+  /-- in `G` the pair is `e₁`, `e₂` -/
+  fst : IsHiddenPairAt G σ z e₁ e₂ ρ₂ last
+  /-- in `G'` the pair is `e₂`, `e₁` -/
+  snd : IsHiddenPairAt G' σ' z e₂ e₁ ρ₁ last
+  /-- the joint laws of the two actions are the same measure -/
+  pol : (jointLaw (σ e₁ z) ρ₂).toFinsupp = ((jointLaw (σ' e₂ z) ρ₁).map Prod.swap).toFinsupp
   /-- the composed landing laws of the pair are the same measure -/
   law : ∀ a₁ ∈ G.menuAt e₁ z, ∀ a₂ ∈ G'.menuAt e₂ z,
     (G.pairLaw w z e₁ e₂ a₁ a₂).toFinsupp = (G'.pairLaw w' z e₂ e₁ a₂ a₁).toFinsupp
 
 variable {G G' : EventGameForm S X K} {σ σ' : StatePolicy S X K} {w w' : Move S X → K}
 
-/-- the swap with deterministic middle states (`IsSwapAt`) is a case of the general one
+/-- the pairs of actions with a non-zero weight are charged in both orders
+
+* `S`, `X`, `K`: the signature, the states and the scalars
+* `[CommSemiring K]`: weights commute
+* `G`, `G'`, `σ`, `σ'`, `w`, `w'`: the two models with their policies and weights
+* `z`, `e₁`, `e₂`, `ρ₂`, `ρ₁`, `last`: the start, the types, the conditional laws and the flag
+* `h`: the swap relation
+* `p`, `hp`: a pair of actions in the support of the joint law of `G`
+
+The result is that `(p.2, p.1)` is in the support of the joint law of `G'`. -/
+theorem IsHiddenSwapAt.swap_mem {z : X} {e₁ e₂ : S.E} {ρ₂ ρ₁ : S.A → FinDist K S.A}
+    {last : Bool} (h : IsHiddenSwapAt G G' σ σ' w w' z e₁ e₂ ρ₂ ρ₁ last) {p : S.A × S.A}
+    (hp : p ∈ (jointLaw (σ e₁ z) ρ₂).toFinsupp.support) :
+    p.swap ∈ (jointLaw (σ' e₂ z) ρ₁).toFinsupp.support := by
+  classical
+  rw [h.pol, FinDist.toFinsupp_map] at hp
+  obtain ⟨q, hq, rfl⟩ := Finset.mem_image.1 (Finsupp.mapDomain_support hp)
+  simpa using hq
+
+/-- the swap with independent movers and deterministic middle states (`IsSwapAt`) is a case of the
+general one
 
 * `S`, `X`, `K`: the signature, the states and the scalars
 * `[CommSemiring K]`: weights commute
@@ -291,7 +363,8 @@ variable {G G' : EventGameForm S X K} {σ σ' : StatePolicy S X K} {w w' : Move 
 The result is the general swap relation for the event types and the flag of `d`. -/
 theorem IsSwapAt.isHiddenSwapAt {z : X} {d : SwapData S X K}
     (h : IsSwapAt G G' σ σ' w w' z d) :
-    IsHiddenSwapAt G G' σ σ' w w' z d.e₁ d.e₂ d.last where
+    IsHiddenSwapAt G G' σ σ' w w' z d.e₁ d.e₂ (fun _ => σ' d.e₂ z) (fun _ => σ d.e₁ z)
+      d.last where
   fst := by
     refine ⟨h.pre, h.wp₁, fun a₁ _ y hy => ?_, fun a₁ _ y hy => ?_, fun a₁ _ y hy => ?_⟩ <;>
       rw [h.land₁] at hy <;> rw [FinDist.Charges.of_pure hy]
@@ -300,6 +373,7 @@ theorem IsSwapAt.isHiddenSwapAt {z : X} {d : SwapData S X K}
     refine ⟨h.pre', h.wp₁', fun a₂ _ y hy => ?_, fun a₂ _ y hy => ?_, fun a₂ _ y hy => ?_⟩ <;>
       rw [h.land₁'] at hy <;> rw [FinDist.Charges.of_pure hy]
     exacts [h.pre₂' a₂, h.wp₂' a₂, h.pol₁ a₂]
+  pol := jointLaw_const _ _
   law a₁ _ a₂ _ := by
     unfold FinDist.toFinsupp
     simp only [pairLaw, h.land₁, h.land₁', h.land₂, h.land₂', h.weight, FinDist.expect_bind,
@@ -310,7 +384,8 @@ theorem IsSwapAt.isHiddenSwapAt {z : X} {d : SwapData S X K}
 * `S`, `X`, `K`: the signature, the states and the scalars
 * `[CommSemiring K]`: weights commute
 * `G`, `σ`, `w`: the model with its policy and weight
-* `z`, `e₁`, `e₂`, `ρ₂`, `last`: the start, the types, the law of the second action and the flag
+* `z`, `e₁`, `e₂`, `ρ₂`, `last`: the start, the types, the law of the second action given the
+  first, and the flag
 * `hG`: every move of `G` lowers the rank
 * `hσ`: `σ` charges only actions of the menus
 * `h`: the pair is played at `z`
@@ -318,9 +393,9 @@ theorem IsSwapAt.isHiddenSwapAt {z : X} {d : SwapData S X K}
 * `x'`, `hx'`: a landing state charged after them
 
 The result is `G.rank x' < G.rank z`. -/
-theorem IsHiddenPairAt.rank_lt {z : X} {e₁ e₂ : S.E} {ρ₂ : FinDist K S.A} {last : Bool}
+theorem IsHiddenPairAt.rank_lt {z : X} {e₁ e₂ : S.E} {ρ₂ : S.A → FinDist K S.A} {last : Bool}
     (hG : G.RankLaw) (hσ : σ.OnMenu G) (h : IsHiddenPairAt G σ z e₁ e₂ ρ₂ last) {a₁ a₂ : S.A}
-    (ha₁ : (σ e₁ z).Charges a₁) (ha₂ : ρ₂.Charges a₂) {x' : X}
+    (ha₁ : (σ e₁ z).Charges a₁) (ha₂ : (ρ₂ a₁).Charges a₂) {x' : X}
     (hx' : (G.pairLaw w z e₁ e₂ a₁ a₂).Charges x') : G.rank x' < G.rank z := by
   obtain ⟨y, hy, hx⟩ := FinDist.Charges.of_bind hx'
   have hx := FinDist.charges_reweight hx
@@ -353,38 +428,39 @@ def IsSwapOn (C : X → Prop) (G G' : EventGameForm S X K) (σ σ' : StatePolicy
   ∀ x, C x →
     (IsSameStepAt G G' σ σ' w w' x ∧
       ∀ m ∈ (G.moveLawAt w σ x).toFinsupp.support, C m.dst) ∨
-    ∃ e₁ e₂ last, IsHiddenSwapAt G G' σ σ' w w' x e₁ e₂ last ∧
-      ∀ a₁ a₂, (σ e₁ x).Charges a₁ → (σ' e₂ x).Charges a₂ →
-        ∀ x' ∈ (G.pairLaw w x e₁ e₂ a₁ a₂).toFinsupp.support, C x'
+    ∃ e₁ e₂ ρ₂ ρ₁ last, IsHiddenSwapAt G G' σ σ' w w' x e₁ e₂ ρ₂ ρ₁ last ∧
+      ∀ p ∈ (jointLaw (σ e₁ x) ρ₂).toFinsupp.support,
+        ∀ x' ∈ (G.pairLaw w x e₁ e₂ p.1 p.2).toFinsupp.support, C x'
 
 variable [AddCommMonoid V] [Module K V]
 
 /-- **a pair of hidden sub-moves acts by one composed kernel**: the value where the pair starts is
-the expectation over the two actions, drawn independently, and over the composed landing law
+the expectation over the two actions, by their joint law, and over the composed landing law
 
 * `S`, `X`, `K`, `V`: the signature, the states, the scalars and the values
 * `[CommSemiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over `K`
 * `G`, `σ`: the model with its policy
-* `z`, `e₁`, `e₂`, `ρ₂`, `last`: the start, the types, the law of the second action and the flag
+* `z`, `e₁`, `e₂`, `ρ₂`, `last`: the start, the types, the law of the second action given the
+  first, and the flag
 * `hG`: the rank law
 * `hσ`: the policy charges only actions of the menus
 * `h`: the pair is played at `z`
 * `w`: the weight of each move
 * `r`, `k`, `cont`: the contribution and the factor of a waypoint, the value at terminal states
 
-The result is the equation of the value `V` at `z`: `V(z) = E_{a₁} E_{a₂} E_{x'}[F(x')]` with
+The result is the equation of the value `V` at `z`: `V(z) = E_{(a₁, a₂)} E_{x'}[F(x')]` with
 `F(x') = r(x') + k(x') • V(x')` if the pair ends with a waypoint and `F(x') = V(x')` otherwise. -/
-theorem IsHiddenPairAt.waypointValue_eq {z : X} {e₁ e₂ : S.E} {ρ₂ : FinDist K S.A} {last : Bool}
-    (hG : G.RankLaw) (hσ : σ.OnMenu G) (h : IsHiddenPairAt G σ z e₁ e₂ ρ₂ last)
+theorem IsHiddenPairAt.waypointValue_eq {z : X} {e₁ e₂ : S.E} {ρ₂ : S.A → FinDist K S.A}
+    {last : Bool} (hG : G.RankLaw) (hσ : σ.OnMenu G) (h : IsHiddenPairAt G σ z e₁ e₂ ρ₂ last)
     (w : Move S X → K) (r : X → V) (k : X → K) (cont : X → V) :
     G.waypointValue w σ r k cont z
-      = (σ e₁ z).expect fun a₁ => ρ₂.expect fun a₂ => (G.pairLaw w z e₁ e₂ a₁ a₂).expect fun x' =>
+      = (jointLaw (σ e₁ z) ρ₂).expect fun p => (G.pairLaw w z e₁ e₂ p.1 p.2).expect fun x' =>
           if last = true then r x' + k x' • G.waypointValue w σ r k cont x'
           else G.waypointValue w σ r k cont x' := by
   have hz : G.isTerminal z = false := by simp [isTerminal, h.pre, FinDist.pure]
   rw [G.waypointValue_eq hG w σ hσ r k cont z, hz]
   simp only [moveLawAt, moveLaw, h.pre, h.wp, FinDist.expect_reweight, FinDist.expect_bind,
-    FinDist.expect_pure, FinDist.expect_map, Bool.false_eq_true, ite_false, zero_add]
+    FinDist.expect_pure, FinDist.expect_map, Bool.false_eq_true, ite_false, zero_add, jointLaw]
   refine FinDist.expect_congr _ _ _ fun p hp hp0 => ?_
   have ha := hσ e₁ z p.1 ⟨p.2, hp, hp0⟩
   simp only [pairLaw, FinDist.expect_bind, FinDist.expect_reweight]
@@ -422,7 +498,7 @@ theorem IsSwapOn.waypointValue_eq {C : X → Prop} (hG : G.RankLaw) (hG' : G'.Ra
   obtain ⟨N, hN⟩ : ∃ N, G.rank x = N := ⟨_, rfl⟩
   induction N using Nat.strong_induction_on generalizing x with
   | _ N ih =>
-    rcases h x hx with ⟨hs, hland⟩ | ⟨e₁, e₂, last, hd, hland⟩
+    rcases h x hx with ⟨hs, hland⟩ | ⟨e₁, e₂, ρ₂, ρ₁, last, hd, hland⟩
     · rw [G.waypointValue_eq hG w σ hσ, G'.waypointValue_eq hG' w' σ' hσ', hs.term, hc x hx]
       congr 1
       rw [← FinDist.expect_toFinsupp, ← FinDist.expect_toFinsupp, ← hs.law]
@@ -432,17 +508,26 @@ theorem IsSwapOn.waypointValue_eq {C : X → Prop} (hG : G.RankLaw) (hG' : G'.Ra
       have hlt := hG m hmove.2.1
       rw [hmove.1, hN] at hlt
       rw [hs.wp m hm, hr _ (hland m hm), hk _ (hland m hm), ih _ hlt (hland m hm) rfl]
-    · rw [hd.fst.waypointValue_eq hG hσ w r k cont, hd.snd.waypointValue_eq hG' hσ' w' r' k' cont',
-        FinDist.expect_comm]
-      refine FinDist.expect_congr _ _ _ fun q hq hq0 => FinDist.expect_congr _ _ _
-        fun p hp hp0 => ?_
-      have ha₁ : (σ e₁ x).Charges p.1 := ⟨p.2, hp, hp0⟩
-      have ha₂ : (σ' e₂ x).Charges q.1 := ⟨q.2, hq, hq0⟩
+    · have e : (jointLaw (σ' e₂ x) ρ₁).expect (fun p => (G'.pairLaw w' x e₂ e₁ p.1 p.2).expect
+          fun x' => if last = true then r' x' + k' x' • G'.waypointValue w' σ' r' k' cont' x'
+            else G'.waypointValue w' σ' r' k' cont' x')
+          = ((jointLaw (σ' e₂ x) ρ₁).map Prod.swap).toFinsupp.expect fun p =>
+            (G'.pairLaw w' x e₂ e₁ p.2 p.1).expect
+              fun x' => if last = true then r' x' + k' x' • G'.waypointValue w' σ' r' k' cont' x'
+                else G'.waypointValue w' σ' r' k' cont' x' := by
+        rw [FinDist.expect_toFinsupp, FinDist.expect_map]
+        rfl
+      rw [hd.fst.waypointValue_eq hG hσ w r k cont, hd.snd.waypointValue_eq hG' hσ' w' r' k' cont',
+        e, ← hd.pol, ← FinDist.expect_toFinsupp]
+      apply Meas.expect_congr
+      intro p hp
+      obtain ⟨ha₁, ha₂⟩ := charges_of_jointLaw hp
+      have ha₂' : (σ' e₂ x).Charges p.2 := (charges_of_jointLaw (hd.swap_mem hp)).1
       rw [← FinDist.expect_toFinsupp, ← FinDist.expect_toFinsupp,
-        ← hd.law _ (hσ _ _ _ ha₁) _ (hσ' _ _ _ ha₂)]
+        ← hd.law _ (hσ _ _ _ ha₁) _ (hσ' _ _ _ ha₂')]
       apply Meas.expect_congr
       intro x' hx'
-      have hC := hland _ _ ha₁ ha₂ x' hx'
+      have hC := hland p hp x' hx'
       have hlt := hd.fst.rank_lt hG hσ ha₁ ha₂ (FinDist.charges_of_mem_support hx')
       rw [hr _ hC, hk _ hC, ih _ (hN ▸ hlt) hC rfl]
 
@@ -570,11 +655,12 @@ theorem IsSwapAt.isSwapOn {C : X → Prop} {z : X} {d : SwapData S X K}
   intro x hx
   by_cases hxz : x = z
   · subst hxz
-    refine Or.inr ⟨d.e₁, d.e₂, d.last, h.isHiddenSwapAt, fun a₁ a₂ ha₁ ha₂ x' hx' => ?_⟩
+    refine Or.inr ⟨d.e₁, d.e₂, _, _, d.last, h.isHiddenSwapAt, fun p hp x' hx' => ?_⟩
+    obtain ⟨ha₁, ha₂⟩ := charges_of_jointLaw hp
     obtain ⟨y, hy, hx'⟩ := FinDist.Charges.of_bind (FinDist.charges_of_mem_support hx')
     rw [h.land₁] at hy
     rw [FinDist.Charges.of_pure hy] at hx'
-    exact hpair a₁ a₂ ha₁ ha₂ x' (h.land₂ a₁ a₂ ▸ FinDist.charges_reweight hx')
+    exact hpair _ _ ha₁ ha₂ x' (h.land₂ p.1 p.2 ▸ FinDist.charges_reweight hx')
   · exact Or.inl ⟨hsame x hx hxz, hstep x hx hxz⟩
 
 omit [AddCommMonoid V] [Module K V] in

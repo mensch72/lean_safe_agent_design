@@ -192,7 +192,7 @@ theorem isReordering : PlayedForm.IsReordering (fun _ => True) (play false) (pla
         ⟨false, true, fun _ => .mid false, fun _ => .mid true, fun _ _ => FinDist.pure .fin,
           true⟩ := by
       constructor <;> intros <;> rfl
-    exact Or.inr ⟨_, _, _, h.isHiddenSwapAt, fun _ _ _ _ _ _ => trivial⟩
+    exact Or.inr ⟨_, _, _, _, _, h.isHiddenSwapAt, fun _ _ _ _ => trivial⟩
   | mid e => exact Or.inl ⟨⟨rfl, rfl, fun _ _ => rfl⟩, fun _ _ => trivial⟩
   | fin => exact Or.inl ⟨⟨rfl, rfl, fun _ _ => rfl⟩, fun _ _ => trivial⟩
 

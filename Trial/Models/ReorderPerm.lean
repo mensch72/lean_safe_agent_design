@@ -251,7 +251,7 @@ theorem game_pair {δ : WaitLaw K → K} (hδ : δ WaitLaw.none = 1) (π : Profi
     (hl : ord z.1 = l₁ ++ e₁ :: e₂ :: l₂) (h₁ : ∀ e ∈ l₁, (z.2 e).isSome = true)
     (he₁ : z.2 e₁ = none) (he₂ : z.2 e₂ = none) :
     EventGameForm.IsHiddenPairAt (M.game ord) ((M.game ord).lift π) z e₁ e₂
-        (π e₂ (M.info (S.owner e₂) z.1))
+        (fun _ => π e₂ (M.info (S.owner e₂) z.1))
         ((ord z.1).all fun e => decide (e = e₁) || decide (e = e₂) || (z.2 e).isSome) ∧
       ∀ a₁ a₂, ((M.game ord).pairLaw ((M.game ord).weight δ) z e₁ e₂ a₁ a₂).toFinsupp
         = (M.draw z.1 e₁ a₁).expect fun o₁ => (M.draw z.1 e₂ a₂).expect fun o₂ =>
@@ -314,14 +314,17 @@ where the group has moved up to these two, whatever profile is played
   the second `l₁`, `e₂`, `e₁`, `l₂`, with `e₁ ≠ e₂`
 * `h₁`, `he₁`, `he₂`: all of `l₁` have moved, `e₁` and `e₂` have not
 
-The result is a flag for which the swap relation holds at `z`. -/
+The result is that the swap relation holds at `z` for a flag, the two members acting
+independently. -/
 theorem exists_isHiddenSwapAt (hp : ∀ x, (ord x).Perm (ord' x)) {δ : WaitLaw K → K}
     (hδ : δ WaitLaw.none = 1) (π : Profile S K) {z : X × (S.E → Option R)}
     {l₁ l₂ : List S.E} {e₁ e₂ : S.E} (hne : e₁ ≠ e₂) (hl : ord z.1 = l₁ ++ e₁ :: e₂ :: l₂)
     (hl' : ord' z.1 = l₁ ++ e₂ :: e₁ :: l₂) (h₁ : ∀ e ∈ l₁, (z.2 e).isSome = true)
     (he₁ : z.2 e₁ = none) (he₂ : z.2 e₂ = none) :
     ∃ last, EventGameForm.IsHiddenSwapAt (M.game ord) (M.game ord') ((M.game ord).lift π)
-      ((M.game ord').lift π) ((M.game ord).weight δ) ((M.game ord').weight δ) z e₁ e₂ last := by
+      ((M.game ord').lift π) ((M.game ord).weight δ) ((M.game ord').weight δ) z e₁ e₂
+      (fun _ => π e₂ (M.info (S.owner e₂) z.1)) (fun _ => π e₁ (M.info (S.owner e₁) z.1))
+      last := by
   have hlast : ((ord' z.1).all fun e => decide (e = e₂) || decide (e = e₁) || (z.2 e).isSome)
       = (ord z.1).all fun e => decide (e = e₁) || decide (e = e₂) || (z.2 e).isSome := by
     rw [all_perm (hp z.1).symm]
@@ -331,7 +334,7 @@ theorem exists_isHiddenSwapAt (hp : ∀ x, (ord x).Perm (ord' x)) {δ : WaitLaw 
   obtain ⟨p, pl⟩ := game_pair (M := M) hδ π hne hl h₁ he₁ he₂
   obtain ⟨q, ql⟩ := game_pair (M := M) hδ π hne.symm hl' h₁ he₂ he₁
   rw [hlast] at q
-  refine ⟨_, p, q, fun a₁ _ a₂ _ => ?_⟩
+  refine ⟨_, p, q, EventGameForm.jointLaw_const _ _, fun a₁ _ a₂ _ => ?_⟩
   rw [pl, ql, hlast, FinDist.expect_comm]
   simp only [Function.update_comm hne]
 
@@ -380,7 +383,7 @@ theorem isModelReordering_adjacent (h : M.Law ord) {δ : WaitLaw K → K}
       simp at this
     by_cases hall : (∀ e ∈ l₁, (z.2 e).isSome = true) ∧ z.2 e₁ = none ∧ z.2 e₂ = none
     · obtain ⟨last, hd⟩ := exists_isHiddenSwapAt hp hδ π hne hx hx' hall.1 hall.2.1 hall.2.2
-      exact Or.inr ⟨e₁, e₂, last, hd, fun _ _ _ _ _ _ => trivial⟩
+      exact Or.inr ⟨e₁, e₂, _, _, last, hd, fun _ _ _ _ => trivial⟩
     · refine Or.inl ⟨isSameStepAt hp δ π ?_, fun _ _ => trivial⟩
       simp only [next, hx, hx', List.find?_append, List.find?_cons]
       cases h0 : l₁.find? fun e => (z.2 e).isNone with
