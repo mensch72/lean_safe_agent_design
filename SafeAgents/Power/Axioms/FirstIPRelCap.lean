@@ -43,7 +43,8 @@ capability** under the aimed policy, with the weight of the humans' rate.
 The result is the equality of the capability with `gac`, as functions of the state. -/
 theorem paperGAC_eq_gac (dr dh : Discount ℝ) (W : WorldModel S X ℝ)
     (H : HumanModel S (GoalSet Γ Γ X ℝ) Γ X ℝ) (π : Profile S ℝ) (h : S.M) (g : Γ)
-    {tg : X → Bool} (hm : (H.goals h).meaning g = Meaning.reach tg) (ha : (H.goals h).aims g = [g]) :
+    {tg : X → Bool} (hm : (H.goals h).meaning g = Meaning.reach tg)
+    (ha : (H.goals h).aims g = [g]) :
     (paperGAC (RuleFamily.paper dr dh)).val W H π h g
       = W.toEventGameForm.gac (W.toEventGameForm.weight dh.weight)
           (H.aimed W.toEventGameForm π h g) tg fun _ => 0 := by
