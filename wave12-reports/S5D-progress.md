@@ -32,8 +32,12 @@ Done (compiled, committed):
   cut-off evaluation misses it by at most `qⁿ R`), `fixedPointValue = (1 - A)⁻¹ b`; goal (d) for
   matrices: `fixedPointValue_eq_innerBelow`.
 
-In progress: `CodeFixedPointModel.lean` (the coefficients `A`, `b` of a meaning map; the bound as an
-expected weight; (d) for models).
+- `Trial/Mind/CodeFixedPointModel.lean` (new, no `sorry`): (c) and (d) for codes with a meaning.
+  `LinearInnerMetric`, `innerConst` (b), `innerCoeff` (A, an expected weight), `innerStep_eq_coeff`;
+  `fixedPoint_model_existsUnique` (exactly one value if the expected total weight on inner values
+  is at most `q < 1`); `fixedPoint_model_eq_innerBelow` (agreement for well nested codes).
 
-Next: `CodeFixedPointEx.lean` (no solution, several solutions, two players that model each other);
-then the report.
+In progress: `CodeFixedPointEx.lean` (no solution, several solutions, levels of nesting, two
+players that model each other; the two readings of a self-model differ).
+
+Next: the report `wave12-reports/S5D-round1.md`.
