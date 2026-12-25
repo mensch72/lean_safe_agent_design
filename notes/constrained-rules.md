@@ -270,6 +270,7 @@ is of this form, with `α = w β_A`, `b = B + (1 − w) β_P`, `c = (1 − w) β
 | (K17) | `∝ 1 + max(0, ℓ a − t)` |
 
 * What the axioms leave open: the three numbers, which may depend on the target and on `L_crit`.
+  Axioms on how they depend on the margin are in Section 11.
   That the shortfall counts at least as much as the surplus, `b ≥ c`, is not among the consequences:
   the form meets the axioms for all `α, b, c ≥ 0` (`kinkRule_axioms` **[Lean]**).
 * (K16) and (K17) speak of menus on one side of the target. On a menu with actions on both sides the
@@ -322,22 +323,27 @@ x_i)` and the surplus `s_i = max(0, x_i − t_i)`.
 
 **The form.** `π(a) ∝ exp(α q(a) + ∑_i (c_i s_i(a) − b_i d_i(a)))` with `α, b_i, c_i ≥ 0`. With at
 least three actions a rule on all data has it, for exactly one choice of the numbers, if and only if
-it meets the axioms of Section 9 with (K8) for all levels and with (K16) and (K17) for each
-constraint (`severalForm_iff_unique`). So that the constraints enter as separate terms is not an
-assumption. None of the axioms follows from the others (`severalForm_independent`). "Above its
+it meets the axioms of Section 9 except (D2), which follows from the others, with (K8) for all
+levels and with (K16) and (K17) for each constraint (`severalForm_iff_unique`). So that the
+constraints enter as separate terms is not an assumption. If there is a constraint, none of these
+axioms follows from the others (`severalForm_independent`). "Above its
 target a level changes nothing" holds exactly if `c_i = 0` (`enoughAt_iff`).
 
-**Near the critical level.** Let `p` be long-term power and `m = r − L_crit` the margin; the factors
-may depend on `m`. The level of `p` is counted from `L_crit`, so it is the margin that an action
-leaves.
+**Near the critical level.** Let `p` be long-term power and `m = r − L_crit` the margin, with `r`
+the reference (for the version `own` the long-term power at the state); the factors may depend on
+`m`. The level of `p` is counted from `L_crit`, so it is the margin that an action leaves. All
+statements on it are for `m > 0`; at and below `L_crit` nothing is stated.
 
 | axiom | in words | exactly if, for all `m > 0` |
 |---|---|---|
 | `OnlyShares` | only the share of the margin that an action leaves counts | `b_p = K/m`, `c_p = K′/m`, all others constant |
-| `Protects Δ` | the last of the margin outweighs `Δ` units of all else | `Δ (α + ∑_{j≠p} max(b_j, c_j)) ≤ m b_p` |
+| `Protects Δ` | to keep the whole margin, however small, rather than none of it outweighs `Δ` units more of assistance and of every other level together | `Δ (α + ∑_{j≠p} max(b_j, c_j)) ≤ m b_p` |
 | `FinitePenalty` | the odds against a loss of one unit of long-term power are bounded | `b_p` is bounded |
-| `Stays j` | the constraint `j` keeps its weight at every margin | `b_j` has a positive lower bound |
+| `Stays j`, `j ≠ p` | the constraint `j` keeps its weight at every margin | `b_j` has a positive lower bound |
 | `AssistStays` | assistance keeps its weight at every margin | `α` has a positive lower bound |
+
+A family of rules that meets the axioms of the form at every margin has `OnlyShares` exactly if it
+is of the form of the first row (`stay_iff`).
 
 * **Three of them exclude each other**: `Protects Δ` for some `Δ > 0`, `FinitePenalty`, and `Stays
   j` (or `AssistStays`) (`not_all_three`); each two can hold together (`each_two`). With the first
@@ -434,7 +440,8 @@ other factors that read the margin:
   the shortfall `d` meets them and has the form at no reference (`bentRule_levelAxioms`,
   `not_axiomsForceForm` **[Lean]**). It breaks (K16) **[by hand]**.
 * Which axioms on the numbers `α`, `b`, `c` as functions of the margin `r − L_crit` give the family:
-  the penalty `K/m` with constant other factors is characterised (Section 11, `stay_iff`), and so is
+  the penalty `K/m`, with a surplus factor `K′/m` and constant other factors, is characterised
+  (Section 11, `stay_iff`), and so is
   the weight `min(1, m/k)` with the penalty `K/max(m, k)` (`yield_iff`). A least margin `m_min` that
   differs from the band `h`, and the pull `β_P`, are **[open]**, and so is which axioms on a
   reference force each version.

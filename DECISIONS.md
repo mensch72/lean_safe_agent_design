@@ -2339,8 +2339,9 @@ now have versions told apart by axioms (ruling 118). Three axioms exclude each o
 the margin above L_crit outweighs a fixed amount of everything else; the penalty on a loss of L
 stays finite; the steerability term keeps its weight at every margin. Any two can hold: with the
 first two the steerability term gives way at L_crit, with the first and the third the penalty grows
-at least like 1/(L − L_crit). Strict priority of L over the steerability term holds in the
-exponential form only if that term has no effect at all. The version in which the steerability term
+at least like 1/(L − L_crit). These statements are for margins above 0: what the rule does where
+L ≤ L_crit is not stated. Strict priority of L over the steerability term holds in the exponential
+form only if that term has no effect at all. The version in which the steerability term
 gives way is the only one with three further axioms: only the shares of the margin decide which
 action is more probable; near L_crit each unit of L counts alike; away from it the margin does not
 matter where all actions keep it (`Constrained.yield_iff`).
@@ -4835,20 +4836,22 @@ actions (register HX-4). Not frozen: the part of decision 14 on levels and maps,
 partial scope (task 6.1) have no design yet.
 
 **The pool of candidate axioms: births, and rounds with a second player (wave 12, 25 December 2026;
-plan task 3.13).** Who is counted is told apart by six axioms more; the rule of the published note
-meets all six (`Trial/AxiomPool/Newborn.lean`). A round with a second player is read through the
-menu against the believed behaviour of the other. For the note, which goals are within reach at all
+plan task 3.13).** Six axioms more on who is counted; five of them tell the four rules apart, and
+the rule of the published note meets all six (`Trial/AxiomPool/Newborn.lean`). A round with a
+second player is read through the menu against the believed behaviour of the other. For the note,
+which goals are within reach at all
 does not depend on the belief, as long as it excludes no act, but how likely they are does. The
-power of a group is not a sum of the powers of its members: it can be far more, and for two members
-of one human each it can be less (`Others.lean`, `OthersGames.lean`).
+power of a group is not a sum of the powers of its members: for `ζ ≥ 1` it can be far more, and for
+two members of one human each it can be less (`Others.lean`, `OthersGames.lean`).
 
 **The pool of candidate axioms: several humans, chance, time, and options (wave 12, 25 December
 2026; plan task 3.13).** About fifty axioms more, each for players that stand for several humans,
 with verdicts for the metric of the published note and for the two orders that begin with the time
 of each life; all of them in one place with their sentences: `notes/axiom-pool.md`. For `ξ = η = θ`
-the three orders are one metric. For `ξ ≠ η` the axioms divide them: those that look at each
-situation hold for the note's metric, those that look at each life do not. A gain of the weaker in
-one situation outweighs every loss of as many stronger exactly from `1/ξ` bits on
+the three orders are one metric. For `ξ ≠ η` the axioms divide them: with some exceptions, those
+that look at each situation hold for the note's metric, and those that look at each life do not
+(lists: `notes/axiom-pool.md`, Section 10). A gain of the weaker in one situation outweighs every
+loss of as many stronger who stay at least as strong exactly from `1/ξ` bits on
 (`AxiomWeakerFirst`). Of two actions of the robot, the one that keeps at least the same options open
 for every human at every later time gives at least as much long-term power, for each order exactly
 if the power of a menu does not fall when the menu grows (`keepOpen_iff`). Refuted in the literal
@@ -4864,8 +4867,8 @@ with verdicts for the note's metric (`Trial/AxiomPool/Options*.lean`; `notes/axi
 the others, for every metric (`AxiomEveryGoal.rest`). Three axioms say that what a human gets
 without a choice is no power; their strict readings hold for the note's metric exactly if `ζ = 1`
 and all waypoints are equally far in time, since for `ζ > 1` reliability counts. Whether a waypoint
-includes the own act decides three verdicts: with the act, a second way to the same landing adds
-power.
+includes the own act decides about half of the verdicts: with the act, a second way to the same
+landing adds power.
 
 **The pool of candidate axioms: channels, chance and information (wave 12, 25 December 2026; plan
 task 3.13).** The twenty-five axioms that name no goal and speak about one round (one: about two)
@@ -4873,10 +4876,10 @@ are stated with verdicts for the note's metric (`Trial/AxiomPool/Channels*.lean`
 `notes/axiom-pool.md`, Section 7; two of them are `AxiomCloseMenus` and `AxiomUncertainPower` of the
 Sections 6 and 5). For `ζ > 1` it meets those on channels, coarser descriptions, loss and noise if
 the volumes of the outcomes go through the channel with their chances; with volume 1 on both sides,
-or for every law of the noise, they fail. It is not a measure of information: power is below the
-information that the outcome can carry for a choice among many sure outcomes. The three orders of
-adding up are compared, and open conditions of the earlier parts are closed (`OrdersCompared.lean`,
-`OptionsDifference.lean`, `AddBits.lean`).
+or for every law of the noise, they fail. It is not a measure of information: for `ζ > 1` power is
+below the information that the outcome can carry for a choice among many sure outcomes. The three
+orders of adding up are compared, and open conditions of the earlier parts are closed
+(`OrdersCompared.lean`, `OptionsDifference.lean`, `AddBits.lean`).
 
 **The pool of candidate axioms: several rounds, and goals that read the own act (wave 12, 25
 December 2026; plan task 3.13).** The sixteen axioms that name no goal and speak about several
@@ -4886,11 +4889,23 @@ game; if the pair is one more game with joint waypoints, it does not: the count 
 + B (V' − 1)`, with `B` the count of complete plays. With itineraries as goals, one who cannot see
 where one is has the same power as one who can. The axioms on freedom of choice now have verdicts
 for goals on act and landing too, the default of the note (`OptionsNamed.lean`,
-`OptionsNamedMore.lean`, `OptionsApart.lean`): nine that hold for goals on the landing fail there,
-because a copy of an act is a second act; six of them hold in a reading in which acts keep their
-names. That an option moves away from another can lower power there; that two options are drawn
-apart around the same middle raises it for `ζ > 1`. All entries of the catalogue of candidate axioms
-are now stated in Lean and decided for the note's metric in the reading given.
+`OptionsNamedMore.lean`, `OptionsApart.lean`): seven that hold for goals on the landing fail there,
+because a copy of an act is a second act, and two more hold only for `ζ = 1` and landings equally
+far in time; six of these nine hold in a reading in which acts keep their names. That an option
+moves away from another can lower power there; that two options are drawn apart around the same
+middle raises it for `ζ > 1`. All entries of the catalogue of candidate axioms are now stated in
+Lean and decided for the note's metric in the reading given.
+
+**Claims audit of the pool of candidate axioms (wave 12, 25 December 2026).** An independent audit
+compared the 148 rows of the tables in `notes/axiom-pool.md`, the sentences around them, the tables
+in the headers of the Lean files, Section 11 of `notes/constrained-rules.md` and the entries above
+with the statements in Lean. Every row has a theorem. 49 passages were wrong, too strong or unclear
+and are corrected; no statement and no proof changed. The verdicts that change in the text:
+`AxiomDrawnApart` for goals on act and landing holds exactly for `ζ > 1` (the note had `ζ ≥ 1`);
+`AxiomChanceAverage` gives the mean only up to a fixed amount and a fixed factor; that a gain of the
+weaker from `1/ξ` bits on outweighs a loss of the stronger needs that these stay at least as strong.
+Every entry of the catalogue has a fair reading; 25 readings say less than the sentence (one round,
+one moment, or a world without chance) and are to be generalised.
 
 **Several constraints over a whole play (wave 12, 25 December 2026; rulings 90 (c), 91 and 118).**
 Over `k` choices the expected sum of all shortfalls, each times its factor, is at most `k (α U + log

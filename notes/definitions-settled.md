@@ -309,9 +309,9 @@ An open point does not hold up work: the default is used, or the variants stand 
 | `Pool.Tree` | One person's choices in a row; every landing is a waypoint with a volume and a time. | Landings that are no waypoints: their times add up. |
 | `Pool.Duel`, `.against`, `.together` | A round in which one other player moves at the same time; an act of the other may be a rule for answering. The human's menu is taken against the believed behaviour of the other; a group is one player who decides for both. | The guaranteed chance, against every act of the other (`Pool.Duel.guaranteed`). |
 | `Pool.AxiomSameScope` | "Power follows from the rules of the game" is read on which goals are within reach at all, for beliefs that exclude no act of the other. | The same chance for all beliefs (`Pool.AxiomRightsOnly`), which the note's metric fails. |
-| `Pool.through` | An outcome behind a channel gets as its volume the mean volume that flows to it. | Volumes given anew behind the channel. |
+| `Pool.through` | An outcome behind a channel gets as its volume the sum of the volumes before the channel, each times the chance to come to it. | Volumes given anew behind the channel. |
 | `Births.AxiomDeathPasses` | The dead have at most the power that they would have had alive; the others are not affected. | A number for the dead that is given in advance. |
-| `Births.AxiomTradeLater` | A trade against those who are not yet born is no better than the same trade against the own future. | "Worse": no rule considered here meets it. |
+| `Births.AxiomTradeLater` | A trade against those who are not yet born, and who would then have the power of the traders, is no better than the same trade against the own future. | "Worse": no rule considered here meets it. |
 | `Pool.alone` | A human's own long-term power is the value that the metric itself gives to the world with this one human. | A summary of a life that is given apart from the metric. |
 | `Pool.AxiomFairCoin`, `Pool.AxiomWeakPast`, `Pool.AxiomCrossNotBetter` | "Not worse" or "not better" where the sentence says "better" or "worse"; the note's metric meets these with equality. | The strict forms stand beside them; the note's metric fails them. |
 | `Pool.AxiomWeakerFirst g` | A gain counts from `g` bits on; `g = 0` is the sentence itself. | |

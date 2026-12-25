@@ -10,8 +10,9 @@ Section 9 says what is open.
 ## 1. How to read the tables
 
 - **Numbers of humans.** A player of a model may stand for several humans. So a population is a multiset
-  of pairs (number of humans `ω`, life or menu), with positive real numbers; all axioms on several humans
-  are stated for these.
+  of pairs (number of humans `ω`, life or menu), with positive real numbers; all axioms that add up
+  over humans are stated for these. Those on one human beside others (Section 5) compare the power
+  of single players.
 - **The metric of the note.** The power of one human is `I = (1/ζ) log₂ V` with the count `V` of goals; the
   power of all is `P = −(1/ξ) log₂ ∑_h ω_h 2^(−ξ I_h)`; long-term power adds up `2^(−η P)` over time and
   chance, discounted with the rate `r`. In the note `ζ > 1`; `ξ`, `η`, `r` are positive.
@@ -25,7 +26,8 @@ Section 9 says what is open.
   reading was examined too, both are listed. "Better" and "worse" only say that the value of the metric
   in question is greater or smaller.
 - "iff" means: exactly for these numbers. All verdicts are theorems without `sorry`; the files are in
-  `Trial/AxiomPool/` unless another folder is given.
+  `Trial/AxiomPool/` unless another folder is given. The constants in the rows `AxiomReplication`,
+  `AxiomSureNumber` and `AxiomToggle` are those of the proofs; the statements say that one exists.
 
 ## 2. Several humans: whose power, and when
 
@@ -40,28 +42,35 @@ human.
 | `AxiomPareto` | The metric reads lives only through each human's own long-term power, and rises with it. | iff `ξ = η` | iff `ξ = θ`; holds |
 | `AxiomUnconcerned` | Which of two versions of some lives has the greater value does not depend on the lives of the others. | iff `ξ = η` | iff `ξ = θ`; holds |
 | `AxiomReplication` | With `k` times as many humans of every kind the value changes by `−c log₂ k`. | holds, `c = 1/ξ` | hold |
-| `AxiomTransferMoment` | Moving power, in one situation, from humans with more to humans with less raises the value. | holds | iff `ξ = η`; iff `ξ = η = θ` |
+| `AxiomTransferMoment` | Moving power, in one situation, from humans with more to humans with less raises the value, as long as the first still have at least as much; the sum of the bits over the humans stays. | holds | iff `ξ = η`; iff `ξ = η = θ` |
 | `AxiomTransferEvenly` | The same, if the same is moved in every situation. | holds | hold |
 | `AxiomTransferLives` | The same for own long-term power, whichever situations are touched. | iff `ξ = η` | hold |
-| `AxiomWeakerFirst g` | A gain of at least `g` bits for the weaker outweighs every loss of as many stronger. | iff `g ≥ 1/ξ` | also `ξ = η`; also `ξ = η = θ` |
+| `AxiomWeakerFirst g` | In one situation, a gain of at least `g` bits for the weaker outweighs every loss of as many stronger, who still have at least as much. | iff `g ≥ 1/ξ` | also `ξ = η`; also `ξ = η = θ` |
 | `AxiomWeakerFirst 0` | *Any* gain of the weaker outweighs *any* loss of the stronger. | fails | fail |
 | `AxiomOwnTrade` | If humans change their own life and keep their own long-term power, the value stays. | iff `ξ = η` | iff `ξ = θ`; holds |
-| `AxiomTellsTrades` | The metric tells whether a later loss falls on the traders or on others who would have had the same. | fails | iff `ξ ≠ η`; iff not `ξ = η = θ` |
-| `AxiomTellsLosers` | The same, if the others may have had another later power. | holds | hold |
+| `AxiomTellsLosers` | The metric tells whether a later loss falls on the traders or on others, who may have had another later power. | holds | hold |
+| `AxiomTellsTrades` | The same, if the others would have had the same later power. | fails | iff `ξ ≠ η`; iff not `ξ = η = θ` |
 | `AxiomCrossNotBetter` | From equal lives, to take later power from others is not better than to give up one's own. | holds, with equality | iff `ξ ≥ η` |
 | `AxiomCrossWorse` | From equal lives it is worse. | fails | iff `ξ > η` |
 | `AxiomCrossNeverBetter` | It is never better, from any lives with the same later powers. | holds, with equality | iff `ξ = η`; iff `ξ = η = θ` |
-| `AxiomNeutralNoGain` | If a trade with oneself changes nothing, the same trade against others is no gain. | iff `ξ = η` | iff `ξ ≥ η` |
+| `AxiomNeutralNoGain` | If, from equal lives, a trade with oneself leaves one's own long-term power as it is, it leaves the value as it is, and the same trade against others is no gain. | iff `ξ = η` | iff `ξ ≥ η` |
 | `AxiomNeutralCostly` | … it is a loss. | fails | iff `ξ > η` |
-| `AxiomSmoothing` | Moving power from a later period with more to an earlier one with less raises the value (one group). | holds | hold; `addBits 0 κ`, which counts only the last situation, fails |
+| `AxiomSmoothing` | Moving power from a later period with more to an earlier one, equally long, with less raises the value, as long as the later one still has at least as much (one group). | holds | hold (`addBits 0 κ`, which counts only the last situation, fails) |
 | `AxiomLaterLife r` | A change in `ω` lives counts as much as the same change, later by `t`, in `ω e^(r t)` lives. | iff `ξ = η` | iff `ξ = η` |
 
 `AddBits.lean`: a metric that adds up bits over humans, time and chance fails `AxiomTellsLosers`,
 `AxiomTransferMoment`, `AxiomTransferEvenly` and `AxiomReplication`.
 
+Four more readings are in Lean and not in the tables. `AxiomOwnTradeSure`: the own long-term power
+stays in every outcome (the note's metric: iff `ξ = η`). `AxiomWeakerFirstLives g`: own long-term
+power in the place of the power in one situation, without chance (iff `ξ = η` and `g ≥ 1/ξ`).
+`AxiomCommonFateBetter` and `AxiomNoCatastropheBetter`: for a fair coin between two groups, the
+common fate is better (iff `η < ξ`), or worse (iff `ξ < η`).
+
 ## 3. Chance and time
 
-`Chance*.lean`, `Recursion*.lean`, `OverTime.lean`, `Stretches.lean`, `FutureRates.lean`.
+`Chance*.lean`, `Recursion*.lean`, `OverTime.lean`, `Stretches.lean`, `FutureRates.lean`,
+`FutureLives.lean`.
 
 | Axiom | Sentence | The note's metric | The other orders |
 |---|---|---|---|
@@ -109,26 +118,28 @@ situation in question, and those alive now.
 | `AxiomNewborn` | Of two branches that run alike for all others, the one that gives humans who are not yet born more power has the greater value now. | holds | holds | holds | fails |
 | `AxiomNewbornNext` | The same from the next situation on, where the newborn already live. | holds | holds | holds | holds |
 | `AxiomLaterLoss` | A loss of power of humans who are not yet born is a loss now. | holds | holds | holds | fails |
-| `AxiomTradeLater` | A trade that takes later power from humans who are not yet born is no better than the same trade against one's own future. | holds, equal | holds, equal | holds, equal | fails |
-| `AxiomOneLevel c` | Births and deaths have one level: a birth into the power `x`, or to live on with `x` instead of dying, changes nothing exactly if `x = c`. | holds | fails | fails | fails |
+| `AxiomTradeLater` | A trade that takes later power from humans who are not yet born, and who would then have as much as the traders, is no better than the same trade against the traders' own future. | holds, equal | holds, equal | holds, equal | fails |
+| `AxiomOneLevel c` | Births and deaths have one level: a birth into the power `x`, or to live on with `x` instead of dying, changes nothing exactly if `x = c`, where `c` is the power that is entered for the unborn and the dead. | holds | fails | fails | fails |
 
 For one moment, `Trial/Power/BirthsMoment*.lean` has eleven more axioms (mere addition, repugnant and
-sadistic conclusion, critical levels and others) for the total, the mean and a critical level.
+sadistic conclusion, critical levels and others) for the total, the mean, a critical level, and the
+total with the dead and the unborn at a given power.
 
 ## 5. What one human or one group can bring about
 
-`Others*.lean`, `Volumes.lean`, `Rewriting.lean`, `KeepOpen.lean`. A round with a second player is read
-through the human's menu against the believed behaviour of the other.
+`Others*.lean`, `Volumes.lean`, `Rewriting.lean`, `KeepOpen.lean`; `uncertain_iff` is in
+`ChannelsMixtures.lean`. A round with a second player is read through the human's menu against the
+believed behaviour of the other.
 
 | Axiom | Sentence | The note's metric | Another version |
 |---|---|---|---|
-| `AxiomRightsOnly` | Power follows from the rules of the game: every goal has the same chance for all beliefs about the other player. | fails | the guaranteed chance meets it |
-| `AxiomSameScope` | Which goals are within reach at all follows from the rules, for all beliefs that exclude no act of the other. | holds | fails for "within reach from the chance 1/2 on" |
+| `AxiomSameScope` | Which goals are within reach at all follows from the rules of the game, for all beliefs that exclude no act of the other player. | holds | fails for "within reach from the chance 1/2 on" |
+| `AxiomRightsOnly` | Power follows from the rules: every goal has the same chance for all beliefs about the other player. | fails | the guaranteed chance meets it |
 | `AxiomOthersLose` | If the other player loses options, no goal becomes less attainable. | fails | the guaranteed chance meets it |
 | `AxiomUncertain`, `AxiomUncertainPower` | Not to know which of two behaviours the other has does not help: the chance of a goal is at most the average of the two cases, and power at most the greater of the two. | hold, the second iff `ζ ≥ 1` | fails for the worst own act |
 | `AxiomAnnex` | To take over the decision of the other player does not lower power. | holds | fails for the worst own act |
 | `AxiomCoalition` | A group that decides jointly has at least the power of each member, for the same goals. | holds | fails for the worst own act |
-| `AxiomGroupAtMost` | The power of a group is at most the sum of the powers of its members, each times its number of humans. | fails for all numbers of humans | |
+| `AxiomGroupAtMost` | The power of a group is at most the sum of the powers of its members, each times its number of humans. | fails for all numbers of humans (`ζ ≥ 1`) | |
 | `AxiomGroupAtLeast` | It is at least this sum. | iff the two members stand for at most one human together | |
 | `AxiomNullHuman` | Humans without any choice do not change which of two situations has more power, if the same happens to them in both. | holds | |
 | `AxiomNullHumanAny` | The same without the condition. | fails for `ζ > 1` | iff all menus of one option have the same power |
@@ -145,7 +156,7 @@ through the human's menu against the believed behaviour of the other.
 | `AxiomKeepOpen` | Of two actions of the robot, one that keeps at least the same options open for every human at every later time gives at least as much long-term power. | holds | for each order iff the power of a menu grows with the menu; fails for the rise of power over time |
 
 `Volumes.lean`: the note's metric never rises when outcomes pass through a channel and their volumes with
-them, for `ζ ≥ 1`; for `0 < ζ < 1` it can.
+them, for `ζ ≥ 1` and if nothing comes earlier behind it; for `0 < ζ < 1` it can.
 
 ## 6. Freedom of choice: the options of one human
 
@@ -168,17 +179,17 @@ for several rounds too where it follows from `AxiomEveryGoal`, on the menu of pl
 | `AxiomCoins` | To toss a coin between options is no further option. | holds | fails; if the goals read the act that the coin picks (`AxiomCoinPicks`): holds | the number of different options |
 | `AxiomNeverBetter` | An option that is never the best one, for no goal that counts, adds nothing. | holds | fails: no further act is without use | the number of different options |
 | `AxiomCopy` | A second copy of an option adds nothing. | holds | fails | the number of options |
-| `AxiomNewOutcome` | A new option, the same for two menus, that leads to an outcome out of reach before does not change which menu has more power. | holds | holds | the chance of a goal that two outcomes attain |
+| `AxiomNewOutcome` | A new option, the same for two menus, that surely leads to an outcome out of reach before does not change which menu has more power. | holds | holds | the chance of a goal that two outcomes attain |
 | `AxiomCommonOption` | The same for any new option. | fails | holds | |
 | `AxiomFlexibility` | Of two or more different options, some one is missed if it is lost. | up to two outcomes | holds | |
 | `AxiomNoHelp` | Options that do not help a menu do not help a larger one either. | holds | holds: every further act helps | the chance of the outcome that is hardest to reach |
-| `AxiomOverlap` | The power of the options of two menus together, and that of the options that both have, is at most the sum of the two powers. | holds | fails; for sets of acts (`AxiomOverlapActs`): holds | the chance of the outcome that is hardest to reach |
+| `AxiomOverlap` | The power of the options of two menus together plus that of the options that both have is at most the sum of the two powers. | holds | fails; for sets of acts (`AxiomOverlapActs`): holds | the chance of the outcome that is hardest to reach |
 | `AxiomCloseMenus` | Menus that are close have close power. | holds | fails; if the acts correspond (`AxiomCloseActs`): holds | the number of different options |
-| `AxiomAttributes` | Where nothing depends on chance, power counts attributes, each with its weight, that some option has. | holds | holds | the number of options, without the logarithm |
+| `AxiomAttributes` | Where nothing depends on chance, power counts, on one scale `2^(κ I)`, attributes, each with its weight, that some option has. | holds | holds | the number of options, without the logarithm |
 | `AxiomTwoOptions` | Two different options give more power than each alone. | holds | holds | the chance of one outcome |
 | `AxiomFurther` | To move the second of two options further away from the first does not lower power. | holds | iff (A) | one who chooses blindly |
-| `AxiomDrawnApart` | Of two options that are drawn apart around the same middle, power does not fall. | holds | iff `ζ ≥ 1` | the note's metric with `ζ < 1` |
-| `AxiomDissimilar` | One number of difference for pairs of options tells which pair gives more power. | iff (A) | iff (A) | |
+| `AxiomDrawnApart` | Two options that are drawn apart around the same middle give more power. | holds | iff `ζ > 1` (two landings or more) | one who chooses blindly |
+| `AxiomDissimilar` | One number of difference for pairs of options, the same for each option and itself, tells which pair gives more power. | iff (A) | iff (A) | |
 | `AxiomChoiceHelps` | To be left with one of one's own options gives at most the power of the menu. | holds | holds | one who chooses blindly |
 | `AxiomLeastPower` | No choice is least power, whatever happens. | iff (A) | iff (A) | |
 | `AxiomSameFate` | Without a choice it does not matter which sure outcome comes, among outcomes of equal volume and time. | holds | holds | the chance of one outcome |
@@ -187,7 +198,7 @@ for several rounds too where it follows from `AxiomEveryGoal`, on the menu of pl
 | `AxiomBestOption` | For power it is as good as one of its options. | only for a single outcome | fails | |
 | `AxiomChanceInclusion` | If a larger menu gives more power than a part of it, it still does after the same move of chance. | holds | iff (A); if acts keep their names (`AxiomChanceMoreActs`): holds | the number of outcomes that can be made sure |
 | `AxiomChanceFirst` | The same move of chance before two situations does not change which has more power. | holds if the result of the move is a waypoint; else (`AxiomChanceHidden`) iff `ζ = 1` | holds; else fails | the longest play |
-| `AxiomChanceAverage` | On some scale the value before a move of chance is the mean of the values after it. | holds if the result of the move is a waypoint; else (`AxiomChanceLinear`) iff `ζ = 1` | holds; else fails | the longest play |
+| `AxiomChanceAverage` | On some scale the value before a move of chance is the mean of the values after it, up to a fixed amount and a fixed factor; the results of the move share one volume and take no time. | holds if the result of the move is a waypoint; else (`AxiomChanceLinear`) iff `ζ = 1` | holds; else fails | the longest play |
 | `AxiomFailure` | The same chance of a failure does not change which of two menus gives more power. | holds if the failure is no waypoint; else iff `ζ = 1` (two outcomes) | holds if the failure is no waypoint | the number of outcomes that can be made sure |
 | `AxiomDifference` | Only what the choice changes counts: the greatest minus the least chance of each outcome. | iff there are two outcomes and (A) | fails | holds for `widthPower` |
 | `AxiomPrevention` | The power to attain outcomes and the power to prevent them rank menus alike. | two outcomes: holds; more: fails (equal volumes, no time) | only if `ζ = 1` | |
@@ -213,7 +224,7 @@ both sides the verdicts differ.
 | `AxiomCoarser` | No power is gained by a coarser description; merged outcomes add up their volumes. | iff `ζ ≥ 1`; merged outcomes of volume 1 (`AxiomCoarserOnes`): iff `ζ ≤ 1` | |
 | `AxiomSimulated` | What can be simulated from a menu gives no more power than the menu. | iff `ζ ≥ 1` | the number of outcomes within reach |
 | `AxiomSplit` | A distinction that nobody controls changes nothing: the parts of an outcome share its volume. | holds | the number of outcomes within reach |
-| `AxiomReliable` | Two sure outcomes give more power than two lotteries over outcomes of the same volume. | iff `ζ > 1` | the number of outcomes within reach |
+| `AxiomReliable` | Two sure outcomes give more power than two lotteries, each over outcomes of its own, all of the same volume. | iff `ζ > 1` | the number of outcomes within reach |
 | `AxiomUnreachable` | An outcome that can never be reached changes nothing. | holds | the metric with all sets of outcomes as goals |
 | `AxiomCoordinates` | Other names for the outcomes change nothing, if volumes and times go along; also for a continuum of outcomes. | holds | volumes that are lengths in the coordinates in use, `ζ ≠ 1` |
 | `AxiomLoss` | A chance that the outcome is lost does not raise power; to be lost is an outcome with its share of the volume. | iff `ζ ≥ 1`; if to be lost belongs to no goal (`AxiomLossNoGoal`): holds | the number of outcomes within reach |
@@ -246,7 +257,7 @@ reading the pair is one more game with joint waypoints. Verdicts for `ζ > 0`.
 | `AxiomHorizon` | If the world goes on after some ends, power now does not fall. | holds | the count of complete plays only, `ζ > 1` |
 | `AxiomBetween` | If a second game depends on how the first ended, power lies between that with the worst and that with the best second game. | holds; with the sum of two powers in place of the sequence: the upper bound (`AxiomSumAtMost`) holds, the lower one (`AxiomSumAtLeast`) fails | a look-ahead of two rounds; the count of complete plays meets both bounds |
 | `AxiomTogether`, `AxiomSameGameTogether` | The power over two independent games played at the same time is the sum of the two powers; so the same game `n` times gives `n` times the power. | hold; as one game with joint waypoints (`AxiomTogetherTree`, `AxiomTwiceTree`): fail | the number of plans |
-| `AxiomAfter`, `AxiomAnyOrder` | The same for two games one after the other, each discounted from its own start; so their order does not matter. | hold; as one game with its itineraries (`AxiomAfterTree`, `AxiomAnyOrderTree`): fail | the number of plans; the count of complete plays meets all four |
+| `AxiomAfter`, `AxiomAnyOrder` | The same for two games one after the other, each discounted from its own start; so their order does not matter. | hold; as one game with its itineraries (`AxiomAfterTree`, `AxiomAnyOrderTree`): fail | the number of plans; the count of complete plays meets `AxiomAfterTree` and `AxiomAnyOrderTree` |
 | `AxiomImpatient` | If everything comes later, there is less power. | iff `r > 0`; if the wait ends at a waypoint of its own: fails | the metric without discounting |
 | `AxiomDelayOrder` | A common wait does not change which of two situations has more power. | holds, also if the wait ends at a waypoint; that it takes away the same number of bits everywhere (`AxiomDelayShift`): iff `r = 0` | the discount `1/(1 + d)`, `ζ ≠ 1` |
 | `AxiomCutRound` | A stretch in which nothing is decided may be described as an event of its own. | holds if it ends at no waypoint; else fails | a discount for each event in place of each unit of time |
@@ -270,13 +281,19 @@ reading the pair is one more game with joint waypoints. Verdicts for `ζ > 0`.
 ## 9. What is open
 
 - The axioms of Section 7 are about one round (`AxiomEndsOnly`: two). A failure holds for whole
-  models too; that an axiom holds is proved for one round only.
+  models too; that an axiom holds is proved for one round only. `AxiomSureNumber`,
+  `AxiomReachCeiling` and `AxiomOptionCeiling`, read with the ends of a game as outcomes, fail for
+  whole models, since stop-overs count too [by hand: one plan that surely passes two waypoints of
+  volume 1 has the count 3, a choice among one sure outcome has 2].
 - A list of axioms that singles out the formula with `AxiomSeparable` is not made.
 - `AxiomPrevention` for unequal volumes or times is not examined; with goals on act and landing it
   is not shown that `ζ = 1` is enough. `AxiomFailure` with a failure that is a waypoint and
   `AxiomProductJoint` are examined for goals on the landing only.
-- `AxiomCrossNotBetter`, `AxiomTransferLives`, `AxiomSmoothing`, `AxiomLaterLife` and
-  `AxiomNeutralNoGain` are stated for worlds without chance.
+- These axioms of the Sections 2 and 3 are stated for worlds without chance: `AxiomTransferLives`,
+  `AxiomCrossNotBetter`, `AxiomCrossWorse`, `AxiomNeutralNoGain`, `AxiomNeutralCostly`,
+  `AxiomSmoothing`, `AxiomLaterLife`, `AxiomPrefix`, `AxiomTimes`, `AxiomWeakPast`,
+  `AxiomWeakPastMore`, `AxiomExchangeTimes`, `AxiomStretch`, `AxiomFutureEquity`,
+  `AxiomPrefixRates`.
 
 ## 10. A pattern in the tables
 

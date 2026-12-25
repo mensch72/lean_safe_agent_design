@@ -5218,8 +5218,9 @@ user's choice among the candidates. Until then a formula appears here only as a 
   values, recurrence, models that are uncertain among several.
 - 3.13 The pool of candidate axioms (added 25 December 2026, on the user's question; ruling 120).
   Further axioms from the literature on social choice, on time and risk, on freedom of choice and on
-  information, stated in Lean for players that stand for several humans, each with its verdict for
-  the metric of the published note and, where the proof is short, for other metrics. State: the
+  information, stated in Lean (those that add up over humans for players that stand for several
+  humans), each with its verdict for the metric of the published note and, where the proof is short,
+  for other metrics. State: the
   common setting for adding up over humans, time and chance in three orders, with the proof that the
   first order is the recursion of the note (`Trial/AxiomPool/Orders.lean`); the setting for what one
   person can bring about, by one choice (`Menus.lean`) or by several in a row (`Trees.lean`), with
@@ -5234,7 +5235,10 @@ user's choice among the candidates. Until then a formula appears here only as a 
   `FutureRates.lean`). All verdicts: `notes/axiom-pool.md`. Freedom of choice (`Options*.lean`) and
   the axioms without goals on one round (`Channels*.lean`) are done too, and
   so are those on several rounds (`Rounds*.lean`) and the verdicts for goals that read the own act
-  (`OptionsNamed*.lean`, `OptionsApart.lean`). Open points: `notes/axiom-pool.md`, Section 9.
+  (`OptionsNamed*.lean`, `OptionsApart.lean`). An independent claims audit is done (25 December
+  2026). In progress: readings that say less than the sentence (one round, one moment, or a world
+  without chance) stated in general, and numbers of humans where players join. Open points:
+  `notes/axiom-pool.md`, Section 9.
 
 *Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
 axioms in the library, as reviewed at Checkpoint 2; the necessity results for the levels GAC, IP and
