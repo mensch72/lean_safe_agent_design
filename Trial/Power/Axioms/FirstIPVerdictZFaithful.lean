@@ -19,7 +19,9 @@ components, and the axioms (I7-Zr) and (I7-Sr) ask additivity there all the same
 * **`coverageExactDomain`**: the coverage domain with the laws of the record and exact cut clocks
   (`EventGameForm.ExactWaits`), where the capabilities of relevant humans lie in `[0, 1]`;
 * **`FirstTheoremIPZFaithful`**: the claim with these axioms on this domain; the named hypothesis
-  Q3 is a theorem now (`additiveOuter_holds`), so the claim does not ask it.
+  Q3 is a theorem now (`additiveOuter_holds`), so the claim does not ask it.  It is proved in
+  `FirstIPVerdictZMain.lean` (`firstTheoremIPZFaithful`), and its hypotheses are met by the paper's
+  individual power (`firstTheoremIPZFaithful_nonempty`, `FirstIPVerdictZSat.lean`).
 -/
 
 namespace SafeAgents
@@ -222,7 +224,7 @@ def AxiomI7SGenFaithful (I : IPObject K) (𝒟 : GenDomain K) : Prop :=
 a policy only for relevant humans; for another mover it may charge actions outside the menu, whose
 landings the laws of the form do not bind, and the capability before a wait is then not the
 discounted capability after it, so that (I6-D) and the separable form contradict each other
-[by hand].
+(`FindingI6DGenEmpty`, `Trial/Power/Axioms/FirstIPVerdictZWait.lean`).
 In a formula: if `I(x₂) < I(x₂')`, and `x₁`, `x₁'` wait the same duration `d ≥ 0` under nobody's
 influence and then move to `x₂`, `x₂'` for sure, each lying in a goal of its own, then
 `I(x₁) < I(x₁')`, for relevant humans.
