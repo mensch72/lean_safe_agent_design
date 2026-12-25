@@ -428,6 +428,35 @@ Keep this file current: update it whenever the state changes, and push.
     `SubConsistent`, `Proportional`, `OneMove`, the axioms (H1) to (H4) and (GR); `InfoModel`,
     `InfoAdm`, `AxiomRecWorld`, `AxiomC1Obs`, `AxiomRecObs`, `EventCountObject`; `AxiomP5aSMEq`,
     `AxiomP5aTickEq` (may the second situation of (P5a) count a different number of humans?).
+- **Merge batch 10 (25 December, GATE-OK at 07:05 UTC): the trajectory count on the Round domain, the
+  axioms behind the robot's decision rule, codes that contain themselves.**  The usage limit
+  stopped all agents at about 06:35 UTC; work goes on since 07:02 with fewer agents at a time, at
+  the user's request, Checkpoint 3 first.
+  - S3BB, round 4 (task 3.2 (b), complete; `Trial/Power/TrajCount*.lean`): the weighted trajectory
+    count is `n2WeightCount` on the Round domain
+    (`HumanModel.ReadsRound.trajCount_eq_n2WeightCount`). Its power satisfies (I2), (I3), (I4);
+    (I1), (I5a), (I6n) and additivity over products fail, each by a small example
+    (`not_TrajPowerNeutral`, `not_TrajPowerTransfer`, `not_TrajPowerScale`,
+    `not_TrajPowerProduct`); weaker forms that hold stand in their place, for instance: only the
+    pairs (volume, capability) matter (`TrajPowerAt.eq_of_volume`).
+  - S3BI, round 2 (`CertEquiv*.lean`, note `notes/phase-b-certainty-equivalents.md`): how a robot
+    that randomises softly weighs an uncertain loss L. Four axioms on certainty equivalents hold
+    exactly for −(1/λ) ld E 2^(−λ L), with the mean at λ = 0 (`certEquiv_iff`,
+    `certEquiv_unique`), and a decision rule built on them is exactly π ∝ 2^(β m), m being this
+    equivalent (`certRule_iff`). Agreement with the metric's own recursion forces λ = ηρ
+    (`axiomM5_iff`, `axiomM6_iff`, `certRule_axiomD8_iff`; at ρ = 1), which leaves form (b) of
+    the rule (`policyFormB_iff`). Without (D3) only "least cost, ties uniform" is added
+    (`powerForm_closed_iff`), the limit β → ∞ (`tendsto_powerLaw_leastRule`).
+  - Helper A, task 4.2: the variants 1 and 3 of responsibility read in the closed model
+    (`isLeast_gamma_treeView`, `viewRf_odquws_isGreatest`); every possible decision draw is a
+    node of the tree view (`exists_node_of_possible`); complete information of a group read off
+    the model (`label_unique_of_completeInformation`). Helper B, task 5.4: the separate, marked
+    fixed-point construction for codes that contain themselves (`fixedPoint_existsUnique`,
+    `fixedPoint_model_eq_innerBelow`), with examples that have one solution, none, or every value
+    as a solution (`self_fixedPoint_iff`).
+  - **For the user's review (plan rule 37):** `HumanModel.ReadsRound`, `TrajPowerAt`; `AxiomM1`
+    to `AxiomM6`, `IsCertEquiv`, `certEquiv`, `certRule`, `AxiomD1Cert`, `AxiomD8`;
+    `CompleteInformationAtDraws`; `IsFixedPointOfCodes`, `fixedPointValue`, `LinearInnerMetric`.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

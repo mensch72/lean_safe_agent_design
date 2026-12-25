@@ -120,6 +120,11 @@ Verdicts for `κ > 0`, `β > 0` (`Trial/Power/DecisionVerdictsLaw.lean`):
 
 ## 6. Open
 
+*Added on 25 December 2026, second round: all three points are theorems now, see
+`notes/phase-b-certainty-equivalents.md`: `certRule_iff` for the first (with `policyFormB_iff` for
+what singles out `λ = κ`), `powerForm_closed_iff` for the second, `tendsto_powerLaw_leastRule` for
+the third. The points are kept as they were written.*
+
 - Which cost of a law should be read is still put in by hand (in (D6)). `[a sketch]`: an
   independence axiom for mixtures, with the shift of `L` and monotonicity, should leave
   `π(a) ∝ (E 2^(−λL))^(−β/λ)` with one more parameter `λ`; (a) is `λ = 1`, (b) is `λ = κ`.

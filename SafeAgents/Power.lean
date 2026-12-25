@@ -212,6 +212,7 @@ import SafeAgents.Power.Axioms.DecisionRuleChain
 import SafeAgents.Power.Axioms.FirstIPRelWait
 import SafeAgents.Power.Axioms.SMInstTEnd
 import SafeAgents.Power.Axioms.P5aExpSatTick
+import SafeAgents.Power.Axioms.CertEquivChain
 import SafeAgents.Power.EmbeddingGAC
 import SafeAgents.Power.LPBellman
 import SafeAgents.Power.PolicyModelCompare

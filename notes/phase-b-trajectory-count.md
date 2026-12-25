@@ -4,8 +4,8 @@
 (definitions in `Trial/`, for review). Proved in Lean: `V = 1 + K_h V`; the agreement theorem
 for natural exponents `ζ ≥ 1` over every field with a linear order and for real exponents
 `ζ > 0` over ℝ, each with the special case of volume 1; the special case on a tree as a
-statement about the state goals `{s}`, with `2^(I_h) = V_h`. Open: the bridge to the counts of
-the Round domain, and the verdicts on the axioms (Section 6).
+statement about the state goals `{s}`, with `2^(I_h) = V_h`; the bridge to the counts of the
+Round domain (Section 5); the verdicts on the paper's axioms (Section 6).
 
 Specification: `notes/model-design.md`, Section 5.4; plan, task 3.2 (b), Sections 5.5 and 5.6;
 ruling 19 (Assumption T). The counts of the Round domain: `notes/phase-a-g-semimarkov.md`,
@@ -132,20 +132,82 @@ Limits.
 * On any graph `2^(I_h/λ) = V_h(x)` holds with `I_h` taken over the trajectory goals themselves
   (`HumanModel.two_rpow_individualPower_trajectory`). The tree is needed only to replace a
   trajectory by its last state.
-* Limits of the tree case. It asks that the closed policy charge menu actions only for every
-  aim, also for states of importance 0, for which the laws of the record do not give it. No
-  concrete model that satisfies all the hypotheses together is checked in Lean.
-* The Round domain: there the count on a tree is `n2Count` (`n2Count_eq_sum`); the bridge from
-  the count of this note to the counts of the Round domain (`n2Count`, `n2WeightCount`) is
-  [open in Lean].
+* The hypotheses of the tree case hold together [proved] (`Trial/Power/TrajCountTreeModel.lean`):
+  on every model of the domain 𝒟₀ of the Round domain (a tree with one goal `{t}` for each state
+  and Assumption T) with equal masses (`RoundModel.exists_treeHypotheses`). A concrete one is the
+  tree `0 → 1, 2` with aim probabilities 1/2, where `V = 3/2` for `ζ = 2`
+  (`cherryHalf_treeHypotheses`). The tree case asks that the closed policy is a policy for every
+  aim, also for states of importance 0; the laws of the record do not give this in general, but
+  these models have it.
+* **The Round domain** [proved] (`Trial/Power/TrajCountRound.lean`). Let `M` be a model of the
+  Round domain over ℝ with one goal `{t}` for each state and positive masses; its graph is acyclic
+  by the rank law. A record `H` *reads* `M` for `h` (`HumanModel.ReadsRound`, for review) if the
+  modelled agent owns the robot's moves only and if, while `h` aims at the start of a round in
+  `t`, the others behave as `M` believes for the goal `{t}`. Such a record exists for every
+  choice of goal families (`RoundModel.exists_readsRound`). Then, at the start of a round in `s`,
+  `V_h = n2WeightCount(a, ζ, p₀)(s)`, with `a` the discount of one round
+  (`HumanModel.ReadsRound.trajCount_eq_n2WeightCount`), and `V_h = n2Count(a, ζ)(s)` if every
+  mass is `p₀` (`HumanModel.ReadsRound.trajCount_eq_n2Count`). Both sides satisfy the recursion
+  `V(s) = 1 + ∑_c (Ψ(c)/p₀)^(1−ζ) (a q_h(c | s))^ζ V(c)` over the successors `c`. Neither a tree
+  nor Assumption T is needed.
 
 ## 6. Verdicts on the axioms
 
-[open]. The count axioms (CN0) to (CN6) and the axioms (G2) of the weighted count are stated on
-the Round domain, where they are proved for `n2Count` and `n2WeightCount`
-(`n2Count_axioms`, `n2WeightCount_shape`, `n2WeightCount_compat`, `n2WeightCount_split`). They
-transfer to the count of this note through the bridge of Section 5. Which of the paper's axioms
-for individual power the weighted count satisfies in place of (I1) is not examined yet.
+By Section 4, `I_h = λ ld V_h` is the paper's individual power of the trajectory goal set, whose
+goals have volumes: `V_h = ∑_g μ(g)^(1−ζ) C(g)^ζ`. The paper's axioms are read for this goal set.
+`TrajPowerAt 𝒢 λ ζ C i` (for review) says that in some lawful model the trajectory goal set is
+`𝒢`, its goals have the capabilities `C`, and the power of the count is `i`. It takes the place of
+`IPAt` of the Round domain, which reads the capabilities as a multiset, without the goals.
+
+| Axiom | Verdict | Reason | Lean |
+|---|---|---|---|
+| (I1a), (I1b), (I1c) | fail | volumes matter, within one model and for one policy (1) | `not_TrajPowerNeutral` |
+| in place of (I1) | holds | only the pairs `(μ(g), C(g))` with `C(g) ≠ 0` matter | `TrajPowerAt.eq_of_volume` |
+| relabelling of the states | holds | | `HumanModel.RelabelledAlong.trajCount_eq` |
+| (I2a), (I2b) | hold | strictly increasing and continuous in every capability | `TrajPowerAt.lt_of_le`, `TrajPowerAt.continuous_entry` |
+| (I3), goal by goal | holds | `V` is a sum over the goals | `TrajPowerAt.lt_iff_of_eq` |
+| (I4) | holds | goals of capability 0 add 0 | `TrajPowerAt.eq_of_volume` (`h0`) |
+| (I5a) | fails | a goal of small volume can lose more than the other gains (2) | `not_TrajPowerTransfer` |
+| in place of (I5) | holds, `ζ > 1` | transfer to a goal with at least the same density `C/μ` | `TrajPowerAt.lt_of_transfer` |
+| (I6a), (I6e) | no instance | the empty trajectory always has capability 1 | `TrajPowerAt.factor_eq_one` |
+| (I6n) | fails | as for the paper's own formula, with volume 1 (3) | `not_TrajPowerScale` |
+| in place of (I6) | holds | the same goals, attained in both profiles, are not scaled | `TrajPowerAt.lt_of_scale` |
+| (I7), (I7o), products | fail | on trees with volume 1 and one step left (4) | `not_TrajPowerProduct` |
+| splitting of a state | holds | `AxiomG2Split` of step (g), through the bridge | `HumanModel.ReadsRound.trajCount_split` |
+
+The counterexamples, all with `λ = 1`, `ζ = 2`, `p₀ = 1` and no discount:
+
+1. Two sure steps side by side in one model, `0 → 1` and `2 → 3`, with the volumes 1 of `[1]` and
+   1/2 of `[3]`. At `0` and at `2` two goals have capability 1 and all others 0, but `V(0) = 2` and
+   `V(2) = 3`.
+2. The tree `0 → 1, 2` with the volumes 1/4 and 1. The capabilities 1/4 and 1/2 give `V = 3/2`;
+   after a transfer of 1/8 they are 1/8 and 5/8, and `V = 93/64`.
+3. The same tree with volume 1. The capabilities 1, 0 give `V = 2`, and 9/10, 9/10 give 2.62. With
+   the factor 1/2 on the capabilities below 1 these become 2 and 1.405.
+4. Two sure steps `0 → 1` have `V = 2` each. Their synchronous product is one sure step with
+   `V = 2`, not 4.
+
+Remarks on the readings.
+
+* (I3a) and (I3b) speak of the multiset of the capabilities and presuppose (I1); the row (I3) is
+  the reading that names the goal, as (I3c), and it holds for any four realised situations.
+* (I4a) adds one goal to a model. The trajectory goal set is given by the world model, so a single
+  goal cannot be added; adding a state adds many trajectories, and they do not count as long as
+  their capability is 0.
+* (I5b) compares two states of one model. By hand it fails with the numbers of (2) on a graph in
+  which two states both lead to `1` and `2`; this is not in Lean.
+* (I6d), one sure step before each of two states: if the two states have the same importance their
+  order is kept, since the count before the step is `1 + κ V` with the same `κ > 0` [by hand].
+
+On a tree with equal importance and Assumption T, `V_h` is the paper's sum `∑_s C({s})^ζ` over the
+state goals (Section 5). For this goal set all volumes are 1, so (I1) and, for `ζ > 1`, (I5) hold
+as printed (`GoalSet.IsIndividualPowerReal.eq_of_volume`,
+`GoalSet.IsIndividualPowerReal.lt_of_transfer`); (I6n) and (I7) fail there too.
+
+(I7) in the paper is additivity over products of games. The splitting of a state is an axiom of
+step (g): together with the other count axioms it singles out the weighted count on the Round
+domain (`countWeighted_of_compatAll`). The count axioms (CN0), (CW1) to (CW4) and (CW6) are
+proved there for `n2WeightCount` (`n2WeightCount_axiomsW`) and read for `V_h` through the bridge.
 
 ## 7. Lean names
 
@@ -181,3 +243,24 @@ for individual power the weighted count satisfies in place of (I1) is not examin
   proved: `HumanModel.one_le_trajCount`, `HumanModel.trajCount_tree`,
   `HumanModel.trajCount_tree_isPowerCountReal`, `HumanModel.trajCount_tree_real`,
   `HumanModel.two_rpow_individualPower_tree`, `HumanModel.two_rpow_individualPower_trajectory`.
+* `Trial/Power/TrajCountRound.lean`: definition for review (`HumanModel.ReadsRound`); proved: the
+  bridge (Section 5), `HumanModel.ReadsRound.aimStep_child`,
+  `HumanModel.ReadsRound.isPolicyAtDraws`.
+* `Trial/Power/TrajCountTreeModel.lean` (proved): `RoundModel.isNextWaypoint_base`,
+  `RoundModel.waypointTree_round`, `HumanModel.ReadsRound.oneTargetAt`,
+  `RoundModel.exists_treeHypotheses`, `cherryHalf_treeHypotheses`.
+* `Trial/Power/TrajCountGoalAxioms.lean` (proved): the axioms for any goal set with volumes,
+  `GoalSet.IsIndividualPowerReal.eq_of_volume`, `….lt_of_le`, `….continuous_entry`,
+  `….lt_iff_of_terms`, `….lt_of_transfer`.
+* `Trial/Power/TrajCountAxioms.lean`: definition for review (`TrajPowerAt`); proved: the positive
+  verdicts of Section 6, `HumanModel.cap_eq_pathWeight`, `TrajPowerAt.facts`.
+* `Trial/Power/TrajCountRoundPower.lean`: the device `RoundModel.roundStep`; proved:
+  `RoundModel.exists_trajModel` (one model of the count for all states of a Round model),
+  `RoundModel.trajPowerAt`, `HumanModel.ReadsRound.trajCount_split`.
+* `Trial/Power/TrajCountSmallTrees.lean` (proved): devices, the count and the capabilities on the
+  tree `0 → 1, 2` and on two steps side by side (`twinTree`).
+* `Trial/Power/TrajCountAxiomsNot.lean`: the refuted claims `TrajPowerNeutral`,
+  `TrajPowerTransfer`, `TrajPowerScale`, `TrajPowerProduct`; the device `RoundCountObject.toIP`.
+* `Trial/Power/TrajCountListed.lean` (proved): `RoundGACObject.powerCount_eq_countPower`,
+  `GoalSet.listed_isPowerCountReal`, `PowerCount.countPower_isPowerCountReal`: the sums of powers
+  over the listed goals in the trial library are one quantity, `GoalSet.IsPowerCountReal`.

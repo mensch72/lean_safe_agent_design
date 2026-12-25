@@ -5055,11 +5055,11 @@ user's choice among the candidates. Until then a formula appears here only as a 
   kernel per event); the correspondence is stated explicitly, and this part of the task has a time
   box.
   State (25 December 2026): proved at every level (`SafeAgents/Power/Embedding*.lean`,
-  `notes/phase-b-embedding.md`), with the points (a) to (f): C, I and P; T and L per event, for ρ = 1
-  with the Bellman equation (7); the time integral as κ times the form per event. The paper's acyclic
-  form (`Trial/Power/Embedding.lean`) and the occupation sum over a field
-  (`Trial/Power/EmbeddingOcc.lean`) are definitions for review. Equation (2) with ζ ≠ 1 is covered as
-  a form only. Open: the converse of point (b).
+  `notes/phase-b-embedding.md`), with the points (a) to (f): C, I and P; T and L per event, for
+  ρ = 1 with the Bellman equation (7); the time integral as κ times the form per event. The paper's
+  acyclic form (`Trial/Power/Embedding.lean`) and the occupation sum over a field
+  (`Trial/Power/EmbeddingOcc.lean`) are definitions for review. Equation (2) with ζ ≠ 1 is covered
+  as a form only. Open: the converse of point (b).
 - 3.2 GAC as a linear metric. Individual power in its two definitions (Section 5.6): (a) the paper's
   I_h for any goal set, computed pointwise from the GAC values, in the exact layer as the
   count-level quantity Σ_g C^ζ with natural ζ and over ℝ through logarithms; (b) the weighted

@@ -1263,20 +1263,22 @@ sequences too (`quasiArithRepSeq_holds`).
   `Trial/Power/SMSplitGoalGac.lean`).
 
 **Status (25 December 2026, wave 12): the level T under the instant reading speaks of plays of the
-duration 0 only** (`SafeAgents/Power/Axioms/SMInstTZero.lean`, `SMInstTEnd.lean`). The path of P along
-a play (`InstPath`) asks that all admissible splits of waits with unit weights agree, and a split
-(`TimedSit.SplitOf`) leaves the counted humans and their goals free. So under (C2a), (C3-t), (I2a) and
-(P2a) no play of a positive duration has an instant path (`TimedSit.not_instPath_of_pos`): two
-situations that differ in the record only are splits of each other and have different aggregates.
+duration 0 only** (`SafeAgents/Power/Axioms/SMInstTZero.lean`, `SMInstTEnd.lean`). The path of P
+along a play (`InstPath`) asks that all admissible splits of waits with unit weights agree, and a
+split (`TimedSit.SplitOf`) leaves the counted humans and their goals free. So under (C2a), (C3-t),
+(I2a) and (P2a) no play of a positive duration has an instant path (`TimedSit.not_instPath_of_pos`):
+two situations that differ in the record only are splits of each other and have different
+aggregates.
 
-- *Step plays.* `SMFirstTheoremTStep` (end weight `1/(1 − γ)`) is proved (`smFirstTheoremTStep`), only
-  because under its axioms every step play has the duration 0 (`smStepZero_of_axioms`). The
+- *Step plays.* `SMFirstTheoremTStep` (end weight `1/(1 − γ)`) is proved (`smFirstTheoremTStep`),
+  only because under its axioms every step play has the duration 0 (`smStepZero_of_axioms`). The
   hypotheses of `SMFirstTheoremTStepEnd` are the same, so that theorem says nothing about plays of a
   positive duration either.
 - *All plays with an instant path.* `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` are open. On
   the plays that remain the four instant forms are one statement, `T = κ P(end state)` with `κ > 0`
   (`smTPInstForms_iff`), and the instant axioms say that T is a strictly increasing and continuous
-  function of P at the end state (`axiomT1Inst_iff`, `axiomT2Inst_iff`; the others follow from these).
+  function of P at the end state (`axiomT1Inst_iff`, `axiomT2Inst_iff`; the others follow from
+  these).
 - *What would say more.* A split that also carries the counted humans and their goals
   (`TimedSit.GoalSplitOf`, the two statuses of 24 December). No axiom of the level T is stated with
   it.

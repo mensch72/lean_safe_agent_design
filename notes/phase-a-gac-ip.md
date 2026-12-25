@@ -686,12 +686,12 @@ under the standing rule of `HANDOVER.md`, Section 7; item 4 by ruling 100.
   library; no trial statement changed for it.
 - *`F 0`* (item 5, the first option): `IPPaperFormGenRel` (new), formula (2) for relevant humans
   only, is the conclusion of both parts of `FirstTheoremIPZRel`; `F 0 = 0` is not assumed. On
-  `coverageDomain` a relevant human has a goal that contains the state, of capability 1 (`gac` is
-  1 in the goal), so its sum is at least `f 1` [by hand]. A conclusion at every positive sum
-  would fail [a sketch]: a human that is not relevant can have a sum in `(0, f 1)`, where (I7-Zr)
-  and (I7-Sr) leave `F` free. *Doubt* (24 December 2026), settled in Lean on 25 December: on
-  `coverageDomain`, which asks nothing of the record's own policies (`H.cond`, `H.joint`), every real
-  number is a capability (`coverageDomain_cap_any`). The claim is proved all the same
+  `coverageDomain` a relevant human has a goal that contains the state, of capability 1 (`gac` is 1
+  in the goal), so its sum is at least `f 1` [by hand]. A conclusion at every positive sum would
+  fail [a sketch]: a human that is not relevant can have a sum in `(0, f 1)`, where (I7-Zr) and
+  (I7-Sr) leave `F` free. *Doubt* (24 December 2026), settled in Lean on 25 December: on
+  `coverageDomain`, which asks nothing of the record's own policies (`H.cond`, `H.joint`), every
+  real number is a capability (`coverageDomain_cap_any`). The claim is proved all the same
   (`firstTheoremIPZRel`), but it holds emptily, like the repair that asks the laws of the record,
   `FirstTheoremIPZRelRec`: (I7-Zr) and (I7-Sr) contradict the separable form for the paper's
   capability (`FindingIPZRelEmpty`, `Trial/Power/Axioms/FirstIPVerdictZEmpty.lean`). The repair with
