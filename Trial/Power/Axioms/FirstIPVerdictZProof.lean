@@ -27,7 +27,7 @@ also a right inverse, own movers matched with own movers, and event times of bot
 
 * `S₁`, `S₂`, `Γ₁`, `Γ₂`, `X₁`, `X₂`: the signatures, the goal labels and the states (implicit)
 * `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared
-* `W₁`, `H₁`, `π₁`; `W₂`, `H₂`, `π₂`: the two triples (implicit)
+* `W₁`, `H₁`, `π₁`, `W₂`, `H₂`, `π₂`: the two triples (implicit)
 * `μ`, `κ`: the matching (implicit)
 * `t₁`, `τ₁`, `t₂`, `τ₂`: the times and event times of the two components (implicit)
 * `hμ`, `hκ`: `μ` and `κ` are a matching of the movers, and `μ (κ j) = j` for every mover `j`
@@ -241,7 +241,8 @@ of the records.
 * `X₁`, `X₂`, `Γ₁`, `Γ₂`: the states and the goal labels of the two components (implicit)
 * `W₁`, `W₂`: the two world models, whose moves are all waypoint moves
 * `h₁`, `h₂`: the hypotheses that every flag is `true`
-* `H₁`, `H₂`: the records (implicit), with `own` false everywhere (`ho₁`, `ho₂`)
+* `H₁`, `H₂`: the records (implicit)
+* `ho₁`, `ho₂`: no mover is own in them
 
 The result is `ParFaithful` for the matching `id`. -/
 theorem faithful {X₁ X₂ Γ₁ Γ₂ : Type} (W₁ : WorldModel sig X₁ ℝ) (W₂ : WorldModel sig X₂ ℝ)

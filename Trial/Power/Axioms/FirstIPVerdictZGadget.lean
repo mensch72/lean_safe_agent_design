@@ -528,6 +528,7 @@ theorem eventTimes (hd : 0 ≤ d) :
 /-- **With a choice of duration 0 the gadget is decided at once at `root`**, for goals that keep:
 a goal that contains `root` contains `hit` and `miss`.
 
+* `Γ`: the goal labels (implicit)
 * `rel`, `gl`, `tg`, `p`: the data of the record
 * `h`: the mover
 * `hk`: every listed goal that contains `root` contains `hit` and `miss`
