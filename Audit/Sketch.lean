@@ -323,6 +323,20 @@ import Trial.Resp.UnfoldPerState
 import Trial.Resp.UnfoldProfile
 import Trial.Resp.UnfoldReach
 import Trial.Resp.UnfoldRes
+import Trial.Steer.EventAgree
+import Trial.Steer.EventCap
+import Trial.Steer.EventCells
+import Trial.Steer.EventChain
+import Trial.Steer.EventChainPow
+import Trial.Steer.EventEx
+import Trial.Steer.EventGreedy
+import Trial.Steer.EventImage
+import Trial.Steer.EventLaw
+import Trial.Steer.EventLiteral
+import Trial.Steer.EventMove
+import Trial.Steer.EventObserve
+import Trial.Steer.EventProp3
+import Trial.Steer.EventSteer
 import Trial.Steer.Sequential
 import Trial.Steer.SequentialAttain
 import Trial.Steer.SequentialAux
@@ -336,10 +350,18 @@ import Trial.Steer.SequentialWorst
 import Trial.Steer.Strategic
 import Trial.Steer.StrategicDiscount
 import Trial.Steer.StrategicFleetAxioms
+import Trial.Steer.StrategicFleetIndep
 import Trial.Steer.StrategicFleetNec
 import Trial.Steer.StrategicFleetSep
 import Trial.Steer.StrategicFleetShift
 import Trial.Steer.StrategicFleetSuff
+import Trial.Steer.StrategicFleetZero
+import Trial.Steer.StrategicFleetZeroCont
+import Trial.Steer.StrategicFleetZeroNec
+import Trial.Steer.StrategicForm
+import Trial.Steer.StrategicFormAtt
+import Trial.Steer.StrategicFormAttCont
+import Trial.Steer.StrategicFormPref
 import Trial.Steer.StrategicFreeRobot
 import Trial.Steer.StrategicIndep
 import Trial.Steer.StrategicJoint
@@ -350,6 +372,7 @@ import Trial.Steer.StrategicJointPrevEx
 import Trial.Steer.StrategicJointPrevMono
 import Trial.Steer.StrategicJointPrevProd
 import Trial.Steer.StrategicJointPrevSim
+import Trial.Steer.StrategicKinds
 import Trial.Steer.StrategicLists
 import Trial.Steer.StrategicNull
 import Trial.Steer.StrategicNullEx
@@ -357,6 +380,7 @@ import Trial.Steer.StrategicNullPrev
 import Trial.Steer.StrategicNullPrevAdd
 import Trial.Steer.StrategicObs
 import Trial.Steer.StrategicObsModel
+import Trial.Steer.StrategicPower
 import Trial.Steer.StrategicProdCoord
 import Trial.Steer.StrategicProdLaw
 import Trial.Steer.StrategicProp7b
@@ -365,6 +389,9 @@ import Trial.Steer.StrategicProps
 import Trial.Steer.StrategicRange
 import Trial.Steer.StrategicSupp
 import Trial.Steer.StrategicUncomp
+import Trial.Steer.StrategicWeight
+import Trial.Steer.StrategicWeightNec
+import Trial.Steer.StrategicWeightSize
 
 /-! Axiom audit of the trial definitions (`Trial/`), which are outside the main library: the same
 check as `Audit.Axioms`, for the modules under `Trial` that are imported here.  These are the trial

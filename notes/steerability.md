@@ -336,7 +336,9 @@ law of the histories that the automaton accepts. These histories are cylinder se
 the j-th event after the current one. On a general form an event can contain several robot moves or
 none. The automaton counts the robot's moves. Every statement of this step about a general form
 assumes `OneRobotMovePerEvent`, under which robot moves and events are counted alike. What a step
-is without this hypothesis is not decided by any source (Section 6.2, question S2).
+is without this hypothesis no source decides (Section 6.2, question S2); ruling 52 does: step j is
+the j-th event, and its cells partition the robot's whole behaviour within one event
+(`Trial/Steer/Event*.lean`; status at the end of this note).
 
 **Capabilities** (question C12, default; question D11, default; plan 4.5):
 
@@ -682,3 +684,22 @@ the EMPO paper `overseerModel_paper`). For fleets: with ζ′₊ > 1 every list 
 the S⁺_r of a fleet (`exists_fleet_attSteer`), so `fleetSumForm_iff` and `fleet_iff` cover F⁺. The
 lists of the S_r are exactly those of numbers ≤ 0 (`fleet_steerR_iff`, `not_FleetSteerRAllReals`),
 so these theorems do not cover F.
+
+*Status (25 December 2026, characterisations).* The six axioms of F are independent
+(`sixAxioms_independent`). For values at most 0, those of the standard S_r, they do not fix F
+(`not_fleetNonposClaim`); with (sP4′) in place of (sP4) the forms are F⁰ and the plain sum, and
+(sP6) leaves F⁰ (`fleetZeroForm_iff`). Propositions 1 (`prop1a`, `prop1b`), 14
+(`fleetWeightForm_iff`, `kindForm_iff`; (sP8) only up to a constant, since as stated it leaves no
+weights) and 15 (`powerWeight_iff`) are proved in both directions.
+
+*Status (25 December 2026, goals read event by event).* The goals of ruling 52 are in
+`Trial/Steer/Event*.lean`, without `sorry`: step j is the j-th event after the one in progress, and
+its cells partition the list of the robot's moves in that event. They agree with the goals of
+Section 3.2 on forms with one robot move per event, if every move into a terminal state is a
+waypoint move; without this hypothesis they do not (`not_agreeAllForms`). Proposition 3 holds for
+them in all parts, for a greedy overseer whose plan for a cell lasts until the tested event ends. If
+the recursion (12) is read literally, with the state at the next waypoint as next state, it counts
+the overseer's moves in the tested event twice, and part (a) fails (`not_literalBound`). On the
+image of the note's model these goals have the capabilities `capExact` and `capExactGreedy` of the
+model (`EventImage.lean`), so nothing changes there. The optimum needs an overseer who observes the
+robot's moves in the event in progress (`eventCapOpt_isGreatest`, `not_attainedByState`).

@@ -5378,9 +5378,13 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   in the core and the attainment of the optimum (`Trial/Steer/Sequential*.lean`). F is
   characterised by six axioms over all reals (`fleet_iff`). Of the scope of rulings 51 and 52,
   Propositions 4, 5, 6, 8(b), 8(c), 9(b), 9(c), Observation 1 and Remark 1 are proved too
-  (`Trial/Steer/Strategic*.lean`; `notes/steerability.md`, end). Open: Propositions 1, 14 and 15;
-  the automaton that reads a whole event before it consumes a cell; for F, the independence of the
-  axioms and the case of values at most 0.
+  (`Trial/Steer/Strategic*.lean`; `notes/steerability.md`, end), and so are Propositions 1, 14 and
+  15 in both directions, the independence of the six axioms of F, and the forms for values at most 0
+  (F⁰ and the plain sum). The goals of ruling 52, read event by event, with their automaton, optimum
+  and Proposition 3, are in `Trial/Steer/Event*.lean`. They agree with the goals by single actions on
+  forms with one robot move per event if every move into a terminal state is a waypoint move, and
+  not without this condition (`not_agreeAllForms`). With this the task is done in the scope of
+  rulings 51 and 52; the review of the definitions is left.
 - 4.6 Ambiguity: rectangular ambiguity; the reduction of ambiguity over trajectories to a hidden
   initial ambiguity move, as a theorem about metrics under fixed policies. For responsibility the
   reduction does not preserve every value: not for the responsibility paper's variants 0 and 1,

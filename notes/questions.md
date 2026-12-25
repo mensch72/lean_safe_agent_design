@@ -804,6 +804,10 @@ responsibility is assessed?**
 - *User's decision (3 December 2026).* The note's axiomatic characterisation of F is to be proved as
   well, under decision 15 (sufficiency, independence, necessity; established theorems as named
   hypotheses). The rest of the question stays open.
+- *Status (25 December 2026).* Characterised in both directions: F over all reals (`fleet_iff`), with
+  the independence of its six axioms (`sixAxioms_independent`); F⁰ for values at most 0
+  (`fleet0_iff`); F with weights for the robots and for robots of several kinds
+  (`fleetWeightForm_iff`, `kindForm_iff`). No version is singled out (rulings 109 and 118).
 - *First needed.* Stage 4 (task 4.5); trial files 2.2 and 2.13 use the default.
 - *Sources.* lit-steer-Q4, -VQ4, -D3, -D7, -M4.
 
@@ -1881,6 +1885,11 @@ note.
   characterised by six axioms over all reals (`fleetSumForm_iff`, `fleet_iff`,
   `Trial/Steer/StrategicFleet*.lean`; definitions for review). For the standard S_r, whose values
   are at most 0, it stays unproved, and the same axioms do not fix F [by hand].
+- *Status (25 December 2026, later).* In Lean: for values at most 0 the axioms do not give F
+  (`not_fleetNonposClaim`); F over the standard S_r violates the additivity (sP8) at every finite ζ′
+  (`fleet_steer_not_sP8`) and the delay axiom (`fleet_steer_delay_fails`: ζ′ = 1, ξ′ = 3, factor
+  1/2). With (sP4′) in the place of (sP4) the forms for values at most 0 are F⁰ and the plain sum,
+  and (sP6) leaves F⁰ (`fleetZeroForm_iff`). F and F⁰ stand side by side, each with its axioms.
 
 **E15. Wording of the short paper against the note.** SP:97–101, 125, 129, 134, 145, 150, 160.
 - *Found.* The short paper drops "layered" (SP:145, 150), although the goal set needs it;

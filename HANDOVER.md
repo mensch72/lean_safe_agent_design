@@ -3,29 +3,29 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 09:23 UTC)
+## Resume here (25 December 2026, 09:27 UTC)
 
-- **State.** `main` is at merge batch 16 of wave 12 (GATE-OK, standard axioms only). Stage 3 is
-  complete: Checkpoint 3, note `checkpoints/CHECKPOINT-3.md`, audited in five passes. Rulings of
-  25 December: 116 (decision 1), 117 (questions one at a time, only what the main session cannot
-  decide), 118 (no version of the robot's rule is singled out; versions are told apart by axioms),
-  119 (the code base recommends nothing on normative grounds, at most on technical ones; normative
-  recommendations are reserved for papers). No question to the user is open that holds work up.
+- **State.** `main` is at merge batch 17 of wave 12 (GATE-OK, standard axioms only). Stage 3 is
+  complete: Checkpoint 3, note `checkpoints/CHECKPOINT-3.md`, audited in five passes. Of Stage 4
+  the tasks 4.1 to 4.5 are done; open are 4.6, 4.7, the claims audit and the note of Checkpoint 4.
+  Rulings of 25 December: 116 (decision 1), 117 (questions one at a time, only what the main
+  session cannot decide), 118 (no version of the robot's rule is singled out; versions are told
+  apart by axioms), 119 (the code base recommends nothing on normative grounds, at most on
+  technical ones; normative recommendations are reserved for papers). No question to the user is
+  open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a
-  blocker"): S4E (independence of the six axioms of the fleet aggregate, values ≤ 0,
-  Propositions 1, 14, 15); S4F (prevention goals read event by event, ruling 52); S10A (rules of
-  the robot constrained by long-term power, ruling 118 (e)). The helper sessions A and B have
-  finished their lists and are idle.
-- **Next, in this order.** One list of axioms for the complete weighted power metric (plan task
-  3.12, added on the user's question of about 10:00 UTC; brief `weighted-metric.md` in the private
-  folder `drafts/briefs-2026-12-24/`): agent W-A for the count of goals as soon as a slot is free,
-  then W-B for the levels P and L, then the assembly. Then S4G and S4H (tasks 4.6 and 4.7, brief
-  `stage4-ambiguity.md` there), the repaired claims with (I7-Z) and (P8-Z) (`repair-z.md`), then
-  the audit and the note of Checkpoint 4. Once steerability is finished, a private paper draft on
-  the power metrics (ruling 117). Then tasks 5.5, 5.6, 8.2 to 8.4 (`stage5-8-left.md`). Without an
-  owner: task 3.9. The main session also writes `notes/definitions-settled.md`, the list of
-  definitions whose meaning it has settled, for objection.
+  blocker"): S10A (rules of the robot constrained by long-term power, ruling 118 (e)); W-A and W-B
+  (plan task 3.12, one list of axioms for the complete weighted metric: the count of goals; the
+  levels P and L). The helper sessions A and B have finished their lists and are idle.
+- **Next, in this order.** The assembly of plan task 3.12 (Part D of the brief `weighted-metric.md`
+  in the private folder `drafts/briefs-2026-12-24/`). S4G and S4H (tasks 4.6 and 4.7, brief
+  `stage4-ambiguity.md` there), the repaired claims with (I7-Z) and (P8-Z) (`repair-z.md`), the
+  claims audit of the Stage 4 documents, then the note of Checkpoint 4. The private paper draft on
+  the power metrics (ruling 117: after steerability; so it can start now). Then tasks 5.5, 5.6,
+  8.2 to 8.4 (`stage5-8-left.md`). Without an owner: task 3.9. The main session also writes
+  `notes/definitions-settled.md`, the list of definitions whose meaning it has settled, for
+  objection.
 - **Answered to the user (25 December, about 10:00 UTC): is the weighted metric of the published
   note characterised by formalised axioms?** Not as a whole. Forced: the state weights with path
   goals (acyclic Round models), the player weights and the time weights (SemiMarkov domain, goals
@@ -56,7 +56,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 16 below.
+  of the merge batches 1 to 17 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -551,6 +551,18 @@ Keep this file current: update it whenever the state changes, and push.
   by the characterisation of the fleet aggregate, F is not, since S_r only takes values ≤ 0
   (`fleet_steerR_iff`). Docstrings of ten files corrected, no code. Ruling 118 (versions of the
   robot's rule side by side; a rule that refers to L(s) is an equation at s).
+
+- **Merge batch 17 (25 December, GATE-OK at 09:27 UTC): steerability complete in the scope of
+  rulings 51 and 52.** S4E (13 files `Trial/Steer/Strategic*.lean`): the six axioms of F are
+  independent (`sixAxioms_independent`); for values at most 0 the forms are F⁰ and the plain sum
+  (`fleetZeroForm_iff`); Propositions 1, 14 and 15 in both directions (`prop1a`, `prop1b`,
+  `kindForm_iff`, `powerWeight_iff`). False as written: Observation 1 for the standard S_r
+  (`not_fleetNonposClaim`); the additivity (sP8) in Proposition 14 leaves no weights
+  (`kind_sP8_iff`), repaired by (sP8) up to a constant. S4F (14 files `Trial/Steer/Event*.lean`):
+  the goals of ruling 52 with their automaton, optimum and Proposition 3; the agreement with goals
+  by single actions needs that every move into a terminal state is a waypoint move
+  (`not_agreeAllForms`); an overseer who only observes the states does not attain the optimum
+  (`not_attainedByState`). Definitions for review; open: the review.
 
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):

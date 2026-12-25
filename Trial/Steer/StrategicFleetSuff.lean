@@ -17,9 +17,10 @@ Over ℝ, for fleet functionals on lists of arbitrary reals, with the axioms of
 * **The characterisation of the mean form** (`fleetMeanForm_iff`), under the reading (sP1b) of
   anonymity: (sP4b) falls away, and one of (sP6a) and (sP7a) is needed.
 
-**Not in Lean yet.**  The count-level form over an ordered field, and the independence of the six
-axioms of `fleetSumForm_iff` [by hand]; a functional that violates only the axiom named (of the
-six), in each case:
+**Not in Lean yet.**  The count-level form over an ordered field.
+
+**Independence** of the six axioms of `fleetSumForm_iff` (`sixAxioms_independent`,
+`Trial/Steer/StrategicFleetIndep.lean`); a functional that violates only the axiom named:
 
 * (sP1a): `−log₂(2^(−v₀) + 2 ∑_{i>0} 2^(−v_i))`, by the lists `[0, 1]` and `[1, 0]`;
 * monotonicity: `Φ = 0`;
@@ -171,8 +172,8 @@ Observation 1; decision 15): a fleet functional on lists of arbitrary reals is a
 of `fleet ξ`, for some `ξ > 0`, iff it satisfies (sP1a) anonymity, monotonicity (part of (sP2a)),
 (sP3a) independence, (sP4b) weakest-link focus, (sP5n) delay invariance for fleets of one size and
 (sP8) additivity for a single robot.  The axiom (sP0) is the type.  Status of the equivalence
-[proved in Lean, standard axioms only]; that each of the six axioms is needed is shown by hand
-only (the models are in the header of this file).
+[proved in Lean, standard axioms only]; that each of the six axioms is needed is
+`sixAxioms_independent` in `Trial/Steer/StrategicFleetIndep.lean`.
 
 * `Φ`: the fleet functional (implicit)
 

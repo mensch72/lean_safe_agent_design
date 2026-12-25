@@ -1,0 +1,170 @@
+# Settled definitions: what each means, and how to object
+
+25 December 2026, for the steps of waves 11 and 12. Rulings 37 and 117 of `DECISIONS.md` ask for
+this list: a new definition that carries meaning is first written in `Trial/`; where the rulings,
+the plan or the source leave one sensible reading, the main session settles the meaning itself and
+lists it here.
+
+**How to read it.**
+
+* *Settled* means that the meaning is fixed so that work can go on. It does not mean that an axiom,
+  a metric or a rule is adopted (rulings 46 and 109), and nothing here is a recommendation (ruling
+  119). A default is a technical device.
+* The third column names what stands beside a definition or what it leaves out.
+* **An objection to a row reopens it.** Its definition is then changed in `Trial/` before anything
+  else is built on it, and the theorems that use it are proved again.
+* The full text of every definition is its docstring; `NAMES.md` lists the files.
+
+## 1. The robot's decision
+
+| Definition | Meaning | Beside it, or left out |
+|---|---|---|
+| `DecisionRule`, `IsRule` | A rule turns the values of the available actions into probabilities. It gives weight to available actions only, and reads nothing but their values. | A rule that reads more, such as a reference level of long-term power, is not one of these (ruling 118; work in progress). |
+| `uniformTie`, `volumeTie` | How a rule that takes the largest value divides the weight among equal ones: equally, or in proportion to the volumes of the actions. | Both; the tie rule is an argument. |
+| `policyFormA`, `policyFormB`, `policyFormC` | Three readings of the paper's soft rule when L is rescaled by `κ`: `π(a) ∝ (E 2^(−L))^(−β)`, `(E 2^(−κL))^(−β/κ)`, `(E 2^(−κL))^(−β)`. | All three, with a verdict table. |
+| `certEquiv` | The sure value that counts as equal to an uncertain long-term power: its mean, or `−(1/λ) log₂ E 2^(−λL)`. | Every `λ`, also below 0. |
+| (D1) to (D8), (M1) to (M6) | Axioms on rules and on certainty equivalents, among them that `λ` agrees with the recursion of L. | None is required. |
+
+## 2. How the AI players behave in a model
+
+| Definition | Meaning | Beside it, or left out |
+|---|---|---|
+| `PolicyModel` | The probabilities of an AI player's actions at a move may depend on the metric's values of these actions there. | Fixed behaviour is the special case that reads nothing. |
+| `roundStay` | In the Round domain a change of behaviour is drawn once per round, when the round lands. | In continuous time: a rate per unit of time, drawn together with the wait. The players do not see the change. |
+| `adversary` | The worst case is taken for each human and each goal: all weight on the actions with the least capability. | The ambiguity of the world is not part of it; see the last section. |
+| `withCommitment` | A commitment is visible to everyone: the information states show it, and the menus keep only what it allows. | Hidden commitments are not defined. |
+
+## 3. Hidden moves within one event
+
+| Definition | Meaning | Beside it, or left out |
+|---|---|---|
+| `IsHiddenPairAt`, `IsSwapAt`, `IsSwapOn` | Two neighbouring moves within an event may change places if the first is hidden from the second. | A relation between models, not a function (ruling 107). |
+| `IsReordering` | A finite chain of such swaps leads from one model to the other. | Infinite chains are left out. |
+
+## 4. Options and coarser models
+
+| Definition | Meaning | Beside it, or left out |
+|---|---|---|
+| `MacroSpec`, `macroForm` | A coarser model in which one player chooses options, each of which lasts until play enters a cell that ends it. | One deciding player at a time. |
+| `InputsAgree` | What the metric reads at a coarse state is what it reads at the fine states that it stands for. | A named hypothesis: the coarse model is exact under it, not in general. |
+| `optionForm`, `optionMemory` | The choice of an option is a move of its own; or the running option is part of the state. | Both. |
+
+## 5. Waits
+
+| Definition | Meaning | Beside it, or left out |
+|---|---|---|
+| `dtCount`, `perStateCount` | A state with a wait of length d counts `(1 − a^(ζd))/(1 − a^ζ)`; or every state counts 1, however long its wait. | Both. The first does not change when a wait is cut in two, the second does. |
+| `eventRule`, `capRule`, `capMeanRule` | A random wait enters the count by the mean over the wait; by the power `ζ` of the discounted probability; or by a mixture of the two. | All three; an axiom selects each of the first two. |
+| `SplitOf` | New states may be put inside a wait, if this changes neither the old states nor the law of the old states with their times. | A relation (ruling 107). |
+| `GoalSplitOf` | The same, with the humans, their weights, their goals and the volumes carried along. | At the new states the goals are free. |
+| `GoalSplitOfStrict`, `HeldSplitOf`, `QuietSplitOf` | At a new state no goal holds; or exactly those goals hold that hold during the wait; or, in addition, the new state brings no news about what comes. | All three. They differ in what power is during a wait. |
+
+## 6. What people observe
+
+| Definition | Meaning | Beside it, or left out |
+|---|---|---|
+| `InfoAdm`, `ObsAdm` | With partial observation, goals are states of the world, or what a person can observe. | Both; an axiom selects each. |
+| `seqCount`, `cellCount`, `beliefCount` | What is counted: sequences of observed goals; paths of world states with aims at observations; sequences of observations, starting from a belief about the hidden state. | All three. |
+| `EventCountObject` | Which events count as steps of a person's path goals is an argument of the count, for each person (ruling 116). | It is not part of the world model. |
+| `KindCountObject`, `SubRounds` | The kind of an event (who decides, which part of a round) is a label that the count may read; one round may be played in two parts. | A count that ignores the label is a special case. |
+
+## 7. Goals and their weights
+
+| Definition | Meaning | Beside it, or left out |
+|---|---|---|
+| `ActModel`, `actCount` | A goal may be "this action, then this state". `θ` says what happens when an action is split into two copies: with `θ = 1` the copies share the chance of success in proportion to their volumes, with `θ = 0` each copy can be aimed at by itself. | Both readings; for `ζ ≠ 0` they exclude each other. |
+| `OneTargetAt` | A person aims at one waypoint at a time, so the chance of a path is the product of the chances of its steps. | Assumption T of the note on trajectories, read below the state from which one counts. |
+
+## 8. Renaming
+
+| Definition | Meaning | Beside it, or left out |
+|---|---|---|
+| `GameSig.Relabelling`, `RelabelledAlong` | Two models are the same up to names if bijections of players, event types, information states and actions carry one to the other. Menus are compared as ordered lists. | Duplicated actions are another relation, not a renaming. |
+| `AxiomRelabelC` to `AxiomRelabelL`, `AxiomRelabelCount` | The value of a metric does not change under renaming; one candidate axiom for each level. | None is required. |
+
+## 9. Processes that run side by side
+
+| Definition | Meaning | Beside it, or left out |
+|---|---|---|
+| `ParFaithful` | What the joint model does not read from a part is fixed by what it reads. | A named hypothesis. |
+| `ExactWaits` | Every wait takes a sure time. | A named hypothesis; random waits are left out there. |
+
+## 10. The setting of the EMPO paper
+
+| Definition | Meaning | Beside it, or left out |
+|---|---|---|
+| `Acyclic`, `PaperLaws` | The paper's game form in which no state can recur, with the paper's laws. | Forms with recurring states are left out. |
+| `paperC` | The capability is the mean of `γ^τ`, `τ` the first time at which the goal holds. A goal that holds at the start counts 1. | |
+| `LossNotMadeUp` | One person's loss from the level `x` to `x₀` is not made up by any gains of a given number of others. | The number and the levels are arguments; the bound is a theorem. |
+| `MenuOptimal` | A menu size is optimal among a given set of sizes if none of them gives more power. | |
+| `AxiomP5aSMEq` | The axiom on delays of present power, asked only between situations with equally many counted people. | The paper's wording, without this condition, stands beside it. |
+
+## 11. Responsibility
+
+| Definition | Meaning | Beside it, or left out |
+|---|---|---|
+| `pathLawH`, `HistRes` | Policies and the resolution of ambiguity may read the whole history. | Resolution per state is a special case. |
+| `viewRb`, `viewRf` | Backward and forward responsibility on a model are those of the published library, read on the tree of the model's histories. | No new formula. |
+| `NoUncertainty` | The only thing left open is what the people assessed choose. | |
+| `DominantAlong` | At each of its moves, whatever the others do, the group could have played its part of the plan without making the outcome more probable. | Asked along one play, not everywhere. |
+| `CompleteInformationAtDraws` | At each of their moves the people assessed know the history. | |
+
+## 12. Beliefs, and policies written as code
+
+| Definition | Meaning | Beside it, or left out |
+|---|---|---|
+| `Filter`, `IsBeliefAt` | A memory with a rule for updating it, and a map from memories to beliefs; the belief at a memory is the posterior given that memory. | At memories of probability 0 the belief is free. |
+| `PlaysLabel` | The others follow the behaviour that belongs to the label (their hidden goal); the robot's own moves do not read the label. | |
+| `ReadsMenu` | A rule reads the values of the actions on its menu only. | |
+| `RefersAfter`, `WellNested` | One program refers to another only after at least one move, and there is no endless chain of such references. | Programs that refer to each other in a circle have a meaning only as a fixed point; such constructions are marked. |
+
+## 13. Aspirations
+
+| Definition | Meaning | Beside it, or left out |
+|---|---|---|
+| `PropagatesFrom` | From some point on, every aspiration is a non-empty set that the rule splits among what can come next. | The weak reading. |
+| `PropagatesAt` | The aspiration is passed on step by step, as in the paper's first algorithm. | The strong reading. |
+
+## 14. The power metric on a hierarchy of models
+
+The readings are in `notes/hierarchy-metric.md`, Sections 1 and 6. In short:
+
+| Point | Used | Beside it |
+|---|---|---|
+| A waypoint | the action, the landing and the state after the hand-over (`Hierarchy.count`) | the action and the state after the hand-over (`mergedCount`) |
+| The value of the robot's action | reads only what comes after the choice (`metricQ`) | counts the move itself (`metricQMove`); ruling 118 |
+| (H1), no gain from consistent detail | asked for stretches of one fine move (`AxiomH1Step`) | as worded, which the count does not meet (`not_axiomH1_real`) |
+| "Consistent" detail | the capabilities of the parts add up to at least that of the whole | equality |
+| (GR), generic refinement | an axiom about the yardstick `p₀` of each model | a rule for choosing the yardstick |
+| Discounting | the models hold durations, the discount is a parameter of the metric | probabilities that are discounted in the model |
+| The list of waypoints | a given list, so that a waypoint of probability 0 is a goal when `ζ = 0` | the support of a law |
+
+## 15. Steerability
+
+| Definition | Meaning | Beside it, or left out |
+|---|---|---|
+| `AxiomSP1a` to `AxiomSP8`, `sixAxioms` | The axioms of the steerability note on the aggregate of a fleet, read on lists of any real numbers or of numbers at most 0. | None is required; each of the six is independent of the others. |
+| `FleetZeroForm`, `FleetAddForm`, `fleetW`, `KindForm` | The forms that the axioms leave: F⁰, the plain sum, weights for the robots, a weight for each kind of robot. | Side by side with F. |
+| `AxiomSP8off`, `KindAddOff` | Additivity for one robot up to a constant. | As stated in the note, additivity leaves no weights. |
+| `StratSetting.WFSupp`, `CellsIndep` | The laws of a setting are asked at outcomes that can occur, and independence only for the cells. | Stronger hypotheses, as in the note, imply these. |
+| `Uncompensable` | A robot's loss of `δ` at the level `x` is not made up by gains of `k` others within a given range. | |
+| `AttCaps`, `AttAxioms`, `PrevAxioms` | The axioms behind the two forms of one robot's steerability. Lists in which every capability is 0 are left out, since no real value is possible there. | |
+| `overseerModel` | The choice of one robot's behaviour as a model of one round, whose goals are the robot's cells and the set of all states. | Without the last goal it lies outside the domain. |
+| `EventBehaviour`, `EventGoalMet` | A prevention goal is read event by event (ruling 52): the robot's behaviour in an event is the ordered list of its moves there. The event in progress is not counted. | Counting the event in progress; goals by single moves. The recursions and Proposition 3 hold for both starts. |
+| `eventCapOpt` | The best chance of a prevention goal when the overseer may use the robot's earlier moves in the same event. | `ObservesEvents` says when the overseer's information is enough for this. |
+| `IsEventGreedy` | The greedy overseer has one plan for each cell and keeps it until the tested event ends. | The recursion of the note read word for word counts moves twice (`not_literalBound`). |
+
+## 16. Open, with the default used
+
+An open point does not hold up work: the default is used, or the variants stand side by side.
+
+| Point | Default |
+|---|---|
+| Does the worst case include the ambiguity of the world, or the AI players only (ruling 69 (b) names the AI players)? | The Lean definition includes it, and the notes say so. |
+| Does a capability continue from states of the world or from beliefs, for a person who observes only part of the world? | Both recursions. |
+| Is a harmful change judged on the path of long-term power as well? | No, at the points of decision only. |
+| The unit of the robot's parameter `β`. | The unit of the values that the rule reads. |
+| What a goal is during a wait: `HeldSplitOf`, `QuietSplitOf` or `GoalSplitOfStrict`. | All three. |
+| Is (GR) an axiom or a rule for the yardstick? | An axiom, with the exact condition as a theorem. |
+| Forms that end in the middle of an event. | Only completed events are steps of a prevention goal. |
+| Responsibility when people outside the group choose at random. | A research question; no definition. |
