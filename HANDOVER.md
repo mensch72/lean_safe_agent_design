@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 17:06 UTC)
+## Resume here (25 December 2026, 17:23 UTC)
 
 - **State.** `main` is at merge batch 37 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -21,14 +21,16 @@ Keep this file current: update it whenever the state changes, and push.
   (general readings on one human over several rounds, `drafts/task-pool/g2/`), both by the brief
   `drafts/briefs-2026-12-24/pool-general.md`; resumed at 17:04 UTC after the reset of 17:00 UTC. The
   independent audit of the pool (`drafts/audit-7/`) is done, and its 49 corrections of the texts are
-  in `main`. The main session has two new files in the main checkout, not yet committed (copies in
-  `drafts/task-pool/wip/`): `Trial/AxiomPool/OthersJoined.lean` (players who join or are taken over,
-  with the numbers of humans they stand for) and `Trial/AxiomPool/OptionsPrevent.lean` (to attain
-  and to prevent, with volumes and times); it also gives the constants of three axioms in the
-  statements (`AcrossHumans.lean`, `ChannelsNumbers.lean`). The helper sessions A and B are idle.
-  After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3,
-  three minutes after the resets at the full hour) starts the main session again; it is to follow
-  the minute of the resets if that moves.
+  in `main`. The main session has five new files in the main checkout, not yet committed (copies in
+  `drafts/task-pool/wip/`; all check without errors): `Trial/AxiomPool/OthersJoined.lean` (players
+  who join or are taken over, with the numbers of humans they stand for), `OptionsPrevent.lean` (to
+  attain and to prevent, with volumes and times), `ShortList.lean`, `ShortListNeeded.lean` and
+  `ShortListMenus.lean` (short lists of axioms that single out the note's metric for one round, with
+  a proof that no axiom of a list can be dropped); it also gives the constants of three axioms in
+  the statements (`AcrossHumans.lean`, `ChannelsNumbers.lean`). The helper sessions A and B are
+  idle. After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog"
+  (minute 3, three minutes after the resets at the full hour) starts the main session again; it is
+  to follow the minute of the resets if that moves.
 - **Next, in this order.** Merge batch 38: the files named above and those of G1 and G2 (their
   reports first), then the pool's note, registers and the private catalogue
   (`drafts/axiom-candidates/`; the user gets the new overview). Then the private paper draft, whose
