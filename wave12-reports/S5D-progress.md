@@ -26,7 +26,14 @@ Done (compiled, committed):
   (the cut-off evaluation); `atState_eq_linValue` (a model that contains itself, read where it is
   held, has an ordinary linear value with the factor `κ + lam`; no fixed point).
 
-In progress: `CodeFixedPoint.lean` (the separate, marked construction (c)).
+- `Trial/Mind/CodeFixedPoint.lean` (new, no `sorry`): goal (c), the MARKED fixed-point construction
+  for `v = b + A v` over a field: `fixedPoint_existsUnique` (total weight at most `q < 1`),
+  `fixedPoint_alternative` (the weights alone decide), `fixedPoint_abs_le`, `fixedPoint_cut` (the
+  cut-off evaluation misses it by at most `qⁿ R`), `fixedPointValue = (1 - A)⁻¹ b`; goal (d) for
+  matrices: `fixedPointValue_eq_innerBelow`.
 
-Next: the examples (`CodeFixedPointEx.lean`): no solution, several solutions, levels of nesting
-against a model that contains itself; the agreement (d); then the report.
+In progress: `CodeFixedPointModel.lean` (the coefficients `A`, `b` of a meaning map; the bound as an
+expected weight; (d) for models).
+
+Next: `CodeFixedPointEx.lean` (no solution, several solutions, two players that model each other);
+then the report.
