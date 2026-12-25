@@ -19,8 +19,10 @@ self-supporting family" means, and proves it where the source of a move can be r
   conclusion `KeepsInside`.  It is false (`not_existsPropagatingRule` in
   `Trial/Aspiration/RuleCounter.lean`): the rule's law does not read the source of a move.
 * **The repairs.**  `exists_rule_of_sourceDetermined`: with `SourceDetermined G` one rule
-  propagates (strong reading) from every state and every non-empty aspiration in the family.
-  `exists_rule_sourceLabel`: the same for every form, with the source stored in the label.
+  propagates (strong reading) from every state and every non-empty aspiration in the family
+  (`sourceDetermined_of_pre_self`: the hypothesis holds where every event is drawn at the source
+  itself).  `exists_rule_sourceLabel`: the same for every form, with the source stored in the
+  label.
 -/
 
 namespace SafeAgents
@@ -589,6 +591,86 @@ theorem exists_rule_of_sourceDetermined [WaitWF D] {G : EventGameForm S X K D} (
   refine ⟨r, rfl, hon, hpol, fun x ℰ hℰ hne => ?_⟩
   have hk := AspRule.keepsInside_of_propagatesAt hprop (x, ℰ) hℰ hne
   exact ⟨hprop x ℰ hℰ hne, hk, hk.value_mem hG.rank_lt hon hσ.onMenu⟩
+
+/-- **a second repair, without a hypothesis on the form: the source is stored in the label.**  The
+labels are pairs of a state and an aspiration, with the aspiration as meaning; the draw writes the
+source of the pending move into the first component, and the law reads it there.  In this form one
+rule propagates every non-empty aspiration inside the family from every state.  The rule then
+acts on the source even where the information of the mover at the pre-event state does not show it
+(question D11: the memory of a rule is not part of the information states).
+
+* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
+* `V`: the vectors of values
+* `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`, `[IsStrictOrderedRing K]`: the
+  ordered field of the weights and the arithmetic of the vectors
+* `[WaitWF D]`: the well-formedness of the laws of waiting times
+* `G`: the event game form
+* `hG`: the hypothesis that `G` is well formed
+* `P`: the set-valued specification
+* `hσ`: the hypothesis that `P.σ` is a policy at the draws
+* `contV`: the continuation value at terminal states
+* `hcont`: the hypothesis that the continuation sets are the singletons `{contV x}`
+* `F`: the family of sets, at the states, the pending moves and the actions
+* `hF`: the hypothesis that `F` is self-supporting for `P`
+* `hst`, `hpend`, `hact`: the hypotheses that the sets of `F` are convex
+
+The result is a rule `r` with labels `X × Set V`, `r.mean = Prod.snd`, on the menus of `G`, whose
+laws are policies at the draws, such that for every state `x`, every non-empty `ℰ ⊆ F.st x` and
+every state `z` stored beside it the rule propagates at `(x, (z, ℰ))`, keeps its aspirations
+inside `F` from there, and has its value there in `ℰ`. -/
+theorem exists_rule_sourceLabel [WaitWF D] {G : EventGameForm S X K D} (hG : G.WF)
+    (P : SetSpec G V) (hσ : P.σ.IsPolicyAtDraws G) (contV : X → V)
+    (hcont : ∀ x, P.cont x = {contV x}) {F : Family G V} (hF : P.SelfSupporting F)
+    (hst : ∀ x, Convex K (F.st x)) (hpend : ∀ x e y, Convex K (F.pend x e y))
+    (hact : ∀ x e y a, Convex K (F.act x e y a)) :
+    ∃ r : AspRule S X K V (X × Set V), r.mean = Prod.snd ∧ r.OnMenu G ∧
+      (∀ ℓ, StatePolicy.IsPolicyAtDraws (r.pol ℓ) G) ∧
+      ∀ (x : X) (ℰ : Set V), ℰ ⊆ F.st x → ℰ.Nonempty → ∀ z : X,
+        r.PropagatesAt P contV F x (z, ℰ) ∧ r.KeepsInside P contV F (x, (z, ℰ)) ∧
+          r.value P contV (x, (z, ℰ)) ∈ ℰ := by
+  classical
+  have hD : ∀ (x : X) (ℓ : Set V), ∃ D' : S.E → X → Set V,
+      G.isTerminal x = false → ℓ ⊆ F.st x → ℓ.Nonempty → SetSpec.DrawSplit F x ℓ D' := by
+    intro x ℓ
+    by_cases h : G.isTerminal x = false ∧ ℓ ⊆ F.st x ∧ ℓ.Nonempty
+    · obtain ⟨D', hD'⟩ := P.exists_drawSplit hG hF hpend x h.1 ℓ h.2.1 h.2.2
+      exact ⟨D', fun _ _ _ => hD'⟩
+    · exact ⟨fun _ _ => ∅, fun h1 h2 h3 => absurd ⟨h1, h2, h3⟩ h⟩
+  choose D' hD using hD
+  choose q L hmenu hprob hcross using exists_crossing hG P hσ hF hst hact
+  let r : AspRule S X K V (X × Set V) :=
+    { mean := Prod.snd
+      pol := fun ℓ e y => q ℓ.1 e y ℓ.2
+      updDraw := fun ℓ x e y => (x, D' x ℓ.2 e y)
+      updLand := fun ℓ e y a x' => (ℓ.1, L ℓ.1 e y ℓ.2 a x') }
+  have hpol : ∀ ℓ, StatePolicy.IsPolicyAtDraws (r.pol ℓ) G := fun ℓ =>
+    ⟨fun e y a ha => hmenu ℓ.1 e y ℓ.2 a ha, fun x p hp hne => by
+      rcases hprob ℓ.1 p.1 p.2 ℓ.2 with h | h
+      · change (q ℓ.1 p.1 p.2 ℓ.2).IsProb
+        rw [h]
+        exact hσ.prob x p hp hne
+      · exact h⟩
+  have hon : r.OnMenu G := fun ℓ e y a ha => (hpol ℓ).onMenu e y a ha
+  have hprop : ∀ x ℓ, r.mean ℓ ⊆ F.st x → (r.mean ℓ).Nonempty → r.PropagatesAt P contV F x ℓ :=
+    propagatesAt_of_crossing P contV hcont hF r D' hD q L hcross (fun _ _ _ _ => rfl)
+      (fun _ _ _ _ _ => rfl) (fun _ _ _ _ _ _ _ => rfl)
+  refine ⟨r, rfl, hon, hpol, fun x ℰ hℰ hne z => ?_⟩
+  have hk := AspRule.keepsInside_of_propagatesAt hprop (x, (z, ℰ)) hℰ hne
+  exact ⟨hprop x (z, ℰ) hℰ hne, hk, hk.value_mem hG.rank_lt hon hσ.onMenu⟩
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- the hypothesis `SourceDetermined` holds where the pre-event state is the source itself, as in
+the decision processes of the aspiration paper (a state, an action, the next state).
+
+* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
+* `[Field K]`: the arithmetic of the weights
+* `G`: the event game form
+* `h`: the hypothesis that every charged draw from `x` has the pre-event state `x`
+
+The result is `SourceDetermined G`. -/
+theorem sourceDetermined_of_pre_self {G : EventGameForm S X K D}
+    (h : ∀ x p, (G.pre x).Charges p → p.2 = x) : SourceDetermined G :=
+  fun _ _ hm hm' hy => ((h _ _ hm.1).symm.trans hy).trans (h _ _ hm'.1)
 
 end Repair
 
