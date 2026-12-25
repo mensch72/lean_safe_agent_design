@@ -1,31 +1,23 @@
 # S9B progress (round 1)
 
-Task: the two open statements of `Trial/Mind/InferenceOpen.lean` (plan task 2.7).
+Task: the two open statements of `Trial/Mind/InferenceOpen.lean` (plan task 2.7). Both settled.
 
-## Done
-- `Trial/Mind/InferenceOcc.lean` (0 errors): `rank_induction`, `expect_moveLaw_congr`,
-  `linValue_eq_expect_occ`, `expect_occ_eq`, `occ_nonNeg`, `occ_support_inv`, `FD.expect_comm`,
-  `add_right_cancel_of_module`.
-- `Trial/Mind/InferenceCounter.lean` (0 errors, built, no `sorryAx`): `sophFixed_eq_linear` is
-  false as stated: the closed claim `SophFixedEqLinear` (verbatim) with `not_sophFixedEqLinear`;
-  counter-model `Phantom` (chain 3 → 2 → 1 → 0, start 2, horizon 2): linear 2, sophisticated 7/4.
+## Done (every file: 0 errors, 0 warnings, built, no `sorryAx`, pushed)
+- `Trial/Mind/InferenceCounter.lean`: `sophFixed_eq_linear` is false as stated: the closed claim
+  `SophFixedEqLinear` (verbatim) with `not_sophFixedEqLinear`; counter-model `Phantom`.
+- `Trial/Mind/InferenceFixed.lean`: the repairs `sophFixed_eq_linear_of_rank_le` (horizon at least
+  the rank of every state listed by the start memory; the bound `≤ n` is enough and sharp),
+  `sophFixed_eq_linear_of_support`, `sophFixed_eq_linear_of_nonNeg`; all from
+  `sophFixed_eq_linear_general`.
+- `Trial/Mind/InferenceBayes.lean`: `sophFixed_eq_linear_bayes` proved, unchanged, without
+  `Filter.exact` and `fwd_factor` (not even as hypotheses); `ownInput_bayes_isBeliefAt`,
+  `isBeliefAt_of_step`.
+- `Trial/Mind/InferenceTower.lean`, `Trial/Mind/InferenceOcc.lean`: the general facts.
+- `Trial/Mind/InferenceOpen.lean`: a pointer without declarations.
 
-## Plan of the proof of the repair (duality with the occupation measure) [by hand]
-Write o = occ on the form with a mind from (x₀, b₀), W_n = `sophFixed … n`.
-1. fixedValue = ⟨o, mean cost of the next move⟩ (`linValue_eq_expect_occ`).
-2. ⟨o, k⟩ = k z₀ + ⟨o, P k⟩ for every test function k (`expect_occ_eq`).
-3. Tower law for a label with posteriors: used for `hbel` (label = memory) and for the draws
-   (label = event type and information state, posterior = `decBelief`).
-4. One step: at a memory of mass 1 and non-negative as a measure, W_(n+1) is the mean over the
-   memory of the mean of cost + W_n under the next move of the form with a mind.
-5. Horizon: W_n = W_(n+1) where every listed state has rank ≤ n (well-formedness: rank 0 is
-   terminal).  So the extra hypothesis is `∀ x, b₀.Charges x → G.rank x ≤ n`; it replaces `hn`.
-6. ⟨o, W_n ∘ snd⟩ = ⟨o, W_(n+1) ∘ snd⟩, expand both sides, cancel.
-
-## Plan for `sophFixed_eq_linear_bayes` [by hand]
-A direct proof without `Filter.exact` and `fwd_factor`: one step of `ownInput r dec bayes` is a
-posterior of the moves with the reading (factor `pol`'s weight of the action shown), then
-induction on the rank.  The point mass at x₀ charges x₀ only, so `≤ n` holds by `hn`.
+## In progress (an extension, not needed for the task)
+- `Trial/Mind/InferenceRule.lean`: the value that a decision rule computes is the linear value of
+  its own procedure (ruling 94 (a) in the path law, for rules that read their action values).
 
 ## Next
-- `Trial/Mind/InferenceFixed.lean`: steps 3 to 6; then the second statement.
+- The report `wave12-reports/S9B-round1.md`.
