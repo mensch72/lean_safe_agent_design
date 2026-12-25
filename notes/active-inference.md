@@ -54,7 +54,11 @@ exponential, both parameters.
   `Mathlib.Analysis.SpecialFunctions.Log.Base` (`Real.logb`, `Real.log`, `Real.exp`). Namespace
   `Mind` (under `SafeAgents`), as `Belief.lean`; the example in `Mind.TwoDoors`. No `sorry`.
 - `Trial/Mind/InferenceOpen.lean`: the statements marked S; imports `Inference.lean`; nothing
-  imports it.
+  imports it. Deleted on 25 December 2026 (Section 1.2).
+- Added since, all in `Trial/Mind/`: `InferenceCounter.lean`, `InferenceFixed.lean`,
+  `InferenceOcc.lean`, `InferenceTower.lean`, `InferenceBayes.lean`, `InferenceRule.lean` and
+  `InferenceSelf.lean` (Section 10); `InferenceFuel.lean`, a horizon at least the largest rank for
+  rules that read the menu only (`sophV_fuel_of_moves`); `InferenceReal*.lean` (Section 7).
 
 Marks: def; P (proved in phase 2); S (a statement that may stay `sorry`, in the open file).
 
@@ -153,7 +157,9 @@ The example (Section 1.3) is P by the kernel.
 
 ### 1.2 Statements that were open in `Trial/Mind/InferenceOpen.lean`
 
-*Status (25 December 2026): both are settled (Section 10, "Open (S)"); the file is deleted.*
+*Status (25 December 2026): both are settled, and the file is deleted. The first is false, also with
+the hypothesis added in phase 2 (`not_sophFixedEqLinear`), and holds with one of three repairs; the
+second is proved (`sophFixed_eq_linear_bayes`). Section 10, "Open (S)".*
 
 | Name | Type, in words | Mark | Rests on |
 |---|---|---|---|
@@ -257,7 +263,7 @@ utility goals; the EFE's cost is not linear in the belief, so it is not an insta
 | `sophPolicy_readsMind`, `sophPolicy_isPolicyAtDraws`, `softWith_isPolicy` | every rule | rule's laws on the menus; ex positive |
 | `soph_update` (r's self-model does not matter) | rules that do not read r's part at (G, see) | for `ownInput r dec bayes`: `SeesOwnPlay` (proved); `noUpdate` (trivially); `predictOnly`, `partialBayes λ` read it (by hand) |
 | `sophV_fuel`, `sophPol_consistent` (ruling 94 (b) at a fixed horizon) | rules with `BelievesSuccessors` (pointwise) | `bayes`, `predictOnly`, `partialBayes λ` (proved); fails for `noUpdate` (item 3) and `resetAt b₀` (`Forgetful`) |
-| `sophFixed_eq_linear` (ruling 94 (a) in the path law) | rules whose memories are beliefs given the memory and that believe only successors (Section 10, correction 1) | S for every such rule; S for `ownInput r dec bayes` (via `Filter.exact`, `fwd_factor`); both settled on 25 December 2026 (Section 10); fails for `noUpdate` (item 5) |
+| `sophFixed_eq_linear` (ruling 94 (a) in the path law) | rules whose memories are beliefs given the memory and that believe only successors (Section 10, correction 1) | a first belief without negative weights (`sophFixed_eq_linear_of_nonNeg`); without that it is false (`not_sophFixedEqLinear`). Proved for `ownInput r dec bayes` (`sophFixed_eq_linear_bayes`); fails for `noUpdate` (item 5) |
 | the example's choice "look, then the door shown" | `bayes` (uniform self-model), `ownInput r dec bayes` | `ownInput r dec predictOnly` prefers looking (3 < 4) without using the bit |
 
 `BelievesSuccessors` and `AgreesAtPositive` are independent: `predictOnly` satisfies the first and
@@ -371,18 +377,24 @@ observation and as the hidden state (descriptive, the analyst's).
   p̃_g for each goal; the definitions already take any mover r).
   *Status (25 December 2026, `Trial/Mind/InferenceReal*.lean`, with the real logarithm).* The cost
   of one step is minus the expected log-preference of the reading minus the expected information
-  about the state, which is never negative, and 0 exactly if reading and state are independent. The
-  classical value is a convex function of expected totals of linear metrics; positive preference
-  weights are needed only for the sign of the risk, not for convexity. For a fixed behaviour and
-  beliefs that are exact at the agent's own moves (`ExactAtDraws`), the mean of the costs at these
-  beliefs is the classical value plus the expected information, so the classical value is never
-  larger; that the beliefs of `bayes` are exact in this sense is not proved in Lean. As a model of a
-  human with a goal, `efeGoalPolicy` is a policy of full support; which of two actions it favours is
-  decided by the chance of the goal and the information together (`efeCostAt_lt_iff`), so an action
-  that only looks can rank before one that reaches the goal (`LookGo.go_lt_look_iff`: exactly if the
-  preference factor of the goal is below 2 there).
-- **Task 9.3** (satisficing active inference); the limit of `efeSoftmax` as β grows (the
-  reference rule as a limit, ruling 88).
+  about the state (`efeCostAt_eq_info`), which is never negative, and 0 exactly if reading and state
+  are independent. Where the state counts the agent's moves (`CountsMoves`), the classical value is
+  a convex function of expected totals of linear metrics (`classicalEFE_eq_efeOf`,
+  `efeOf_convexOn`); positive preference weights with a sum of at most 1 are needed only for the
+  sign of the risk, not for convexity. For a fixed behaviour and beliefs that are exact at the
+  agent's own moves (`ExactAtDraws`), the mean of the costs at these beliefs is the classical value
+  plus another expected information: that of the reading about what the agent knows and does, its
+  label, the event type and the action (`sum_cost_eq_classicalEFE_add_info`). So the classical
+  value is not larger, over a number of moves that the agent surely makes
+  (`classicalEFE_le_sum_cost`). That the beliefs of `bayes` are exact in this sense is not proved
+  in Lean. As a model of a human with a goal, `efeGoalPolicy` is a policy of full support. Which
+  of two actions has the lower cost of one step is decided by the chance of the goal and the
+  information together (`efeCostAt_lt_iff`), so an action that only looks can have a lower cost
+  than one that reaches the goal (`LookGo.go_lt_look_iff`: exactly if the preference factor of the
+  goal is below 2 there). No theorem compares the probabilities that `efeGoalPolicy` gives to two
+  actions; with more than one step left they also read the later costs.
+- **Task 9.3** (satisficing active inference; since done, `notes/aspiration.md`, Section 9); the
+  limit of `efeSoftmax` as β grows (the reference rule as a limit, ruling 88; still open).
 - **Stage 5**: the filter theorem (task 5.2; the proof of `sophFixed_eq_linear_bayes` does without
   it, Section 10); the
   partially observed decision problem (task 5.3), for which `sophV` is a candidate form.
@@ -418,11 +430,13 @@ needed list forms in a semiring with `Inv`), the size of the five-rule evaluatio
 4. **Value consistency has two readings here.** In r's own predictive law it holds for every
    rule by definition; in the path law it needs memories that are beliefs given the memory, and
    fails for `noUpdate` (1 against 3). By phase 2 (Section 10, correction 1), beliefs given the
-   memory do not suffice either; the open statement also assumes that the rule believes only
-   successors.
+   memory do not suffice either; the statement also needs that the rule believes only successors and
+   that the first belief has no negative weight (`sophFixed_eq_linear_of_nonNeg`,
+   `not_sophFixedEqLinear`).
 5. **A horizon that covers the play exists only for some rules.** Under `BelievesSuccessors` the
-   values stop changing once the horizon passes every rank; under `noUpdate` they grow without
-   bound. The new axiom and `AgreesAtPositive` are independent.
+   values stop changing once the horizon passes every rank; under `noUpdate` they grow with the
+   horizon in the example (`sophQ_noUpdate`, up to 2; without bound [by hand]). The new axiom and
+   `AgreesAtPositive` are independent.
 6. **Ω reads no policy on `main`.** The others' believed behaviour enters only through the
    update, which is rule-dependent (finding 5 of the earlier version: Ω read the others' policies).
 7. **Ruling 88 changes the example's rule, not its numbers.** The argmin values 2 and 4 are a
@@ -460,9 +474,10 @@ every general statement is over the generic law type `D`.
 **Proved for every rule** (any `UpdateRule`). The observation model (`ownObs_isProb`,
 `decBelief_isPosteriorOf`, `predObs_isProb`); the cost (`efeCost_split`, `riskList_eq`,
 `entList_eq`, `efeCost_list`); `ownInput_bayes`, `ownInput_bayes_update`; `sophV_succ`,
-`sophQ_eq`; `soph_update`, `sophQ_update`, `soph_update_bayes`; `sophV_fuel`, `sophV_fuel_le`,
-`sophQ_fuel_le`, `sophPol_consistent` (under `G.RankLaw` and the pointwise form of
-`BelievesSuccessors`, with no hypothesis on menus or signs); `softWith_isPolicy`;
+`sophQ_eq`; `soph_update`, `sophQ_update` (for a rule that does not read r's part, Section 3),
+`soph_update_bayes`; `sophV_fuel`, `sophV_fuel_le`, `sophQ_fuel_le`, `sophPol_consistent` (under
+`G.RankLaw` and the pointwise form of `BelievesSuccessors`, with no hypothesis on menus or signs);
+`softWith_isPolicy`;
 `sophPolicy_readsMind`, `sophPolicy_isPolicyAtDraws`; `linList_eq`, `ownDrawList_toFinsupp`,
 `fixedValue_eq_linList`; the occupation measure through linear metrics
 (`linearCombination_occ`, `map_fibre_apply`, `mass_map_fibre`, `linList_congr`, `linList_zero`).
@@ -524,8 +539,9 @@ is 1, not 2 (correction 2).
    normalised occupation measure `bStar` (terminal states included), and the recursion applies
    it at every move; its values 3 − 3 · (3/4)^n tend to 3 and never reach it. The statement in
    the open file adds the pointwise form of `BelievesSuccessors` (`hU`), under which a memory
-   cannot recur along a play and the rank of the start is a sufficient horizon. The row
-   `sophFixed_eq_linear` of Section 3 and finding 4 hold with this hypothesis.
+   cannot recur along a play and the rank of the start is a sufficient horizon. (25 December: only
+   for a `b₀` without entries that cancel, see the status above.) The row `sophFixed_eq_linear` of
+   Section 3 and finding 4 hold with this hypothesis and a `b₀` without negative weights.
    `sophFixed_eq_linear_bayes` keeps its form: `ownInput r dec bayes` charges only successors at
    the readings of moves on the menu, the only readings that occur.
 2. *The classical EFE on the readings of `see` counts the entropy of r's own action.* The sensor

@@ -33,9 +33,9 @@ moment. Here they are stated for every prospect, with numbers of humans. The old
 | `AxiomExistenceLives` | iff `ξ = η` | iff `ξ = η = θ` | iff `ξ = θ` | holds |
 
 With chance the exponent `θ` matters: on sure courses `timeHumansChance` adds up over the humans
-last, so there it meets the first and the last axiom for all numbers; with chance it meets them
-only for `ξ = θ`. For `timeChanceHumans` the two axioms in the middle need `η ≤ ξ` in any case;
-whether they need `η ≤ θ ≤ ξ` is not proved here.
+last, so there it meets the first (`LivesSure.transferLives`) and the last axiom [by hand] for all
+numbers; with chance it meets them only for `ξ = θ`. For `timeChanceHumans` the two axioms in the
+middle need `η ≤ ξ` in any case; whether they need `η ≤ θ ≤ ξ` is not proved here.
 
 **Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
 review: the four axioms and `momentOf`.

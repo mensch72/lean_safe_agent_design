@@ -10,8 +10,9 @@ stated for every prospect, with numbers of humans; the old ones follow.
 * `AxiomExchangeTimesChance`: on every course two stays of the same length may change places.
 * `AxiomStretchChance`: on every course a stretch may be replaced by one that no human alone can
   tell apart from it.
-* `AxiomFutureEquityChance`: **equity for the future**: the present, which ends after at most `D`,
-  gives up power, every situation that may come later gains, and the present stays the stronger.
+* `AxiomFutureEquityChance`: **equity for the future**: if the present, which ends after at most
+  `D`, gives up power, every situation that may come later gains, and the present stays the
+  stronger, then the value is not lower. Two versions say which trades count (table).
 
 **Verdicts**. The metric of the published note is `humansTimeChance` with `θ = η`; the entries of
 this column do not depend on `θ`.
@@ -22,6 +23,11 @@ this column do not depend on `θ`.
 | stretch | iff `ξ = η` | holds | holds |
 | future, at most the gain is given up | iff `1/2 ≤ e^(−r D)` | only if so | only if so |
 | future, a gain of `δ ≥ 0` bits or more | iff `1 ≤ e^(−r D) 2^(η δ)` | only if so | only if so |
+
+The entries "only if so" follow from `AxiomFutureEquityChance.sure` and `OneLife.future_only`. The
+exact conditions without chance (`FutureLives.lean`) are needed too: for `ξ ≠ η` the version where
+at most the gain is given up holds for these two orders at most for `D = 0`
+(`LivesSure.future_fair_iff`). Whether they are enough with chance is not proved.
 
 **Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
 review: the three axioms, `StaysExchanged` and `StretchReplaced`.

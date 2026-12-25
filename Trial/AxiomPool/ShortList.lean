@@ -14,7 +14,7 @@ The metric gives a number to each family of goals (with volumes) and each menu o
   adds reads its volume and the greatest expected degree to which it can be attained, and grows
   strictly with this degree from 0.
 * `AxiomProduct` (`OptionsGoals.lean`): the power over two unrelated situations is the sum of the
-  powers over each, if the goals are the pairs of goals.
+  powers over each, if the goals are the pairs of goals and to stay is a goal of each situation.
 * `AxiomSplitGoals`: a goal that a lot, which nobody influences, divides into two parts counts as
   before, if the parts share the volume in proportion to their chances.
 * `AxiomHalf`: if every goal can be attained half as well only, power falls by one bit.

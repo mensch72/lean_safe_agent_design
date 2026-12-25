@@ -16,10 +16,10 @@ pre-event state.  The sophisticated evaluation of a fixed behaviour takes the me
 * `sum_cost_eq_classicalEFE_add_info`: **the mean of the costs is the classical expected free energy
   plus the sum over the steps of the expected information of the reading about label and action**,
   for every function in the place of the logarithm.
-* `classicalEFE_le_sum_cost`: so, with the real logarithm, the classical value is at most the mean
-  of
-  the costs (Jensen), and `classicalEFE_eq_sum_cost_iff`: with equality exactly if at every step the
-  law of the reading is the same for all labels, event types and actions of positive probability.
+* `classicalEFE_le_sum_cost`: so, with the real logarithm and `T` moves that `r` surely makes, the
+  classical value is at most the mean of the costs (Jensen), and `classicalEFE_eq_sum_cost_iff`:
+  with equality exactly if at every step the law of the reading is the same for all labels, event
+  types and actions of positive probability.
 -/
 
 namespace SafeAgents

@@ -3,47 +3,44 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 18:39 UTC)
+## Resume here (25 December 2026, 18:44 UTC)
 
-- **State.** `main` is at merge batch 40 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 41 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
-  `-8`), and so has Stage 6 on its criteria (`CHECKPOINT-6.md`), with the tasks 6.1 and 6.6 still to
-  be done; of Stage 4 task 4.2 is done for the variants 0 to 4 and 4.4 for metrics that read a model
-  at its waypoints; of Stage 9 all tasks have their first round. The definitions are in the trial,
-  for review. Rulings of 25 December: 116 (decision 1), 117 (questions one at a time, only what the
-  main session cannot decide), 118 (no version of the robot's rule is singled out; versions are told
-  apart by axioms), 119 (the code base recommends nothing on normative grounds, at most on technical
-  ones), 120 (candidate axioms in Lean with numbers of humans, in the reading that the note's
-  metrics are more likely to meet), 121 (the comparison with metrics of channel capacity). No question
-  to the user is open that holds work up.
+  `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
+  set-valued elimination is not stated); the tasks 6.1 and 6.6 have a first round; of Stage 4 task
+  4.2 is done for the variants 0 to 4 and 4.4 for metrics that read a model at its waypoints. The
+  definitions are in the trial, for review. Rulings of 25 December: 116 (decision 1), 117 (questions
+  one at a time, only what the main session cannot decide), 118 (no version of the robot's rule is
+  singled out; versions are told apart by axioms), 119 (the code base recommends nothing on
+  normative grounds, at most on technical ones), 120 (candidate axioms in Lean with numbers of
+  humans, in the reading that the note's metrics are more likely to meet), 121 (the comparison with
+  metrics of channel capacity). No question to the user is open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
-  no agent. S6A (families of models of partial scope, task 6.1), S6D (a player that stands for
-  several humans or a group, task 6.6) and AU9 (audit of the newest pool files and of Stage 9) have
-  handed back at 18:25 to 18:40 UTC; their files lie in the main checkout, not committed, their
-  reports in `drafts/task-s6a/`, `drafts/task-s6d/`, `drafts/audit-8/`; the main session merges them
-  as batch 41. The helper sessions A and B are idle. After a usage limit the container is new: the
-  hourly scheduled task "Wave 12 watchdog" (minute 3, three minutes after the resets at the full
-  hour) starts the main session again; it is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) Batch 41 (the three packages). (2) Ruling 121: axioms that name no
-  goal and characterise the individual power metric of the published note, and which of them a
-  metric of channel capacity (Klyubin's empowerment E) must fail (the user, about 18:35 UTC: "so
-  ideally we would have some goalfree axioms characterizing your write-up's I_h convincingly and can
-  then show which of them a channel capacity based alternative to I_h must violate"); plan task 3.8
-  (h). The design with the proofs on paper is `drafts/task-klyubin/DESIGN.md`: eight axioms on
-  situations with volumes and delays hold exactly for the note's metric with `ζ ≥ 1` (own acts and
-  landings, courses of play with a stop); E meets seven of them and fails "a fair lot instead of a
-  choice between two separate situations costs exactly one bit". Lean files `Trial/Klyubin/` (the
-  first, `Basic.lean`, is checked and lies in the main checkout), a note `notes/klyubin.md` with the
-  table of verdicts, a section of the private paper. (3) The paper draft (`drafts/paper-power/`):
-  its appendix was read against the Lean statements at 18:05 UTC, all names of its index exist; the
-  authors are open, and the general readings of the axioms are to be entered. Then the open points
-  of the pool (`notes/axiom-pool.md`, Section 9). Without an owner: task 3.9; the eight claims at
+  no agent. S6A, S6D and AU9 are finished and retired (more than 200 000 tokens each). The helper
+  sessions A and B are idle. After a usage limit the container is new: the hourly scheduled task
+  "Wave 12 watchdog" (minute 3, three minutes after the resets at the full hour) starts the main
+  session again; it is to follow the minute of the resets if that moves.
+- **Next, in this order.** (1) Ruling 121: axioms that name no goal and characterise the individual
+  power metric of the published note, and which of them a metric of channel capacity (Klyubin's
+  empowerment E) must fail (the user, about 18:35 UTC: "so ideally we would have some goalfree
+  axioms characterizing your write-up's I_h convincingly and can then show which of them a channel
+  capacity based alternative to I_h must violate"); plan task 3.8 (h). The design with the proofs on
+  paper is `drafts/task-klyubin/DESIGN.md`: eight axioms on situations with volumes and delays hold
+  exactly for the note's metric with `ζ ≥ 1`; E meets seven of them and fails "a fair lot instead of
+  a choice between two separate situations costs exactly one bit". Lean files `Trial/Klyubin/`
+  (`Basic.lean` is checked and lies in the main checkout, not merged), a note `notes/klyubin.md`
+  with the table of verdicts, a section of the private paper. (2) The paper draft
+  (`drafts/paper-power/`): its appendix was read against the Lean statements at 18:05 UTC, all names
+  of its index exist; the authors are open, and the general readings of the axioms are to be
+  entered. (3) The open points of the pool (`notes/axiom-pool.md`, Section 9), and second rounds of
+  the tasks 6.1 and 6.6 (their states in `plan.md`). Without an owner: task 3.9; the eight claims at
   the end of the event with the repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8);
   the open items of `notes/constrained-rules.md`, last section; the open points of
   `drafts/task-births/REPORT.md` (the mean per human and the critical level characterised); from
   S9A: exact beliefs for the Bayes filter, and soundness of macro aspirations from a relation of two
-  models; the points under "What is left" in the notes of the Checkpoints 6 to 8. An objection of
+  models; the points under "What is left" in the notes of the Checkpoints 6 to 9. An objection of
   the user to a row of `notes/definitions-settled.md` reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
@@ -81,7 +78,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 40 below.
+  of the merge batches 1 to 41 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -776,6 +773,12 @@ Keep this file current: update it whenever the state changes, and push.
   corrected. `notes/axiom-pool.md`, Sections 3 and 9. The user got the overview of the catalogue at
   17:48 UTC (109 of 137 candidate axioms met by the note's metric for all its other numbers, 15 for
   some, 13 in no reading listed).
+- **Merge batch 41 (25 December, GATE-OK at 18:44 UTC): families of models, players for several
+  humans, Checkpoint 9.** `Trial/Levels/Family*.lean` (S6A, task 6.1, first round;
+  `notes/model-families.md`, Section 9), `Trial/Levels/Entity*.lean` (S6D, task 6.6, first round;
+  `notes/entities.md`), corrections of AU9's audit (51 findings, no wrong Lean statement) in 13 Lean
+  files and four notes, `checkpoints/CHECKPOINT-9.md`. Reports: `drafts/task-s6a/`,
+  `drafts/task-s6d/`, `drafts/audit-8/`.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

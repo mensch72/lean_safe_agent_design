@@ -20,6 +20,8 @@ of the set-valued recursion (`efeSpec`), the vector of totals of a behaviour is 
 * `histTotals_isProb`: with a fixed length (every play has at least `T` moves of `r`) the totals at
   every step are a probability.  No other theorem here has a hypothesis on the length, and none one
   on the dimension.
+
+The theorems on `histEFE` assume that the state counts the moves of `r` (`CountsMoves`).
 -/
 
 namespace SafeAgents

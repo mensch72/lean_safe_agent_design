@@ -26,7 +26,7 @@ choice. The numbers of humans decide in the simplest case.
 
 * **`takeover_iff`**: if the second player alone had decided, and the first now decides in its
   place, then the power of all does not fall exactly if the second stands for at most as many humans
-  as the first.
+  as the first; this needs that to decide gives more power than to have no choice.
 
 The file also has the axioms on a second player for **any goals** (`goals_annex_coalition`,
 `goals_average`, `goals_uncertain`): the menu may be that of the plans for several rounds, and the
@@ -440,9 +440,9 @@ theorem takeover_iff {ξ : ℝ} (hξ : 0 < ξ) {X : Menu Ω → ℝ} {L M : Menu
 
 /-! ### The axioms on a second player for any goals -/
 
-/-- **annexations and coalitions for any goals**: neither lowers the power of one who takes part,
-for every family of goals of which one is to stay. The outcomes may be itineraries, and the acts
-plans for several rounds.
+/-- **annexations and coalitions for any goals**: an annexation does not lower the power of the one
+who annexes, and a coalition does not lower the power of a member, for every family of goals of
+which one is to stay. The outcomes may be itineraries, and the acts plans for several rounds.
 
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `G`: the goals (implicit), with `hG`: positive volumes and degrees between 0 and 1, `hS`: to stay

@@ -23,9 +23,11 @@ rule reads `c` for humans who are never born.
 * `AxiomNeutralBirthsTime`: a birth does not change the value.
 * `AxiomNoSadisticTime`: **no sadistic conclusion**: births of humans with less than `b` are never
   better than births of humans with more than `b`.
-* `AxiomNoGainReplaceTime`: the value does not rise if humans die and as many others are born.
+* `AxiomNoGainReplaceTime`: the value does not rise if humans die and as many others are born; the
+  dead have at most the power that they would have had alive.
 * For `countAll` a replacement raises the value exactly if the newborn have more power than those
-  who die would have had (`countAll_replace_iff`).
+  who die would have had, if both powers are constant from the replacement on, and the replacement
+  can come and lasts for some time (`countAll_replace_iff`).
 * `countNow` meets all four because it does not count humans who are born after `s`; for the same
   reason it fails `AxiomNewborn`.
 * For one moment `countEver` and `countThere` are the same rule. With time a replacement leaves a

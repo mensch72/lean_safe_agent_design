@@ -16,14 +16,16 @@ channel acts on the landings of any round, of the last one for example, and at a
 | `AxiomNoiseRounds` | holds exactly for `ζ ≥ 1` | fails for the number of landings in reach |
 
 * `AxiomChannelRounds`: **no power is gained behind a channel.** In some rounds of the game the
-  landing passes a channel that nobody steers. Volumes and times go through the channel, as in one
-  round. Two landings can lead to the same new landing only if the same game comes after them.
+  landing passes a channel that nobody steers. The volumes go through the channel, and no new
+  landing comes earlier than a landing that can lead to it, as in one round. Two landings can
+  lead to the same new landing only if the same game comes after them.
 * `AxiomCoarserRounds`: **no power is gained by a coarser description of the landings.** Landings
   after which the same game comes are no longer told apart.
 * `AxiomLossRounds`: **a chance that the landing is lost does not raise power.** After the loss
-  nothing comes any more.
-* `AxiomNoiseRounds`: **noise from a fixed source in the last round does not raise power.** The same
-  is asked for an earlier round, if the same game comes after all its landings.
+  nothing comes any more, and the loss comes no earlier than any landing.
+* `AxiomNoiseRounds`: **noise from a fixed source in the last round does not raise power.** The
+  noise spreads in proportion to the volumes, and all landings of the round come after the same
+  time. The same is asked for an earlier round, if the same game comes after all its landings.
 
 Each axiom implies the one for one round (`channelRounds_oneRound`; for `onOneRound` and `nextRound`
 see `GeneralRounds.lean`), and the first implies the second and the fourth
@@ -230,7 +232,7 @@ def AxiomCoarserRounds (X : Tree → ℝ) : Prop :=
   ∀ T T' : Tree, T.Ok → Tree.Somewhere Tree.Merged T T' → X T' ≤ X T
 
 /-- **a chance that the landing is lost does not raise power, in any round of a game.** After the
-loss nothing comes any more.
+loss nothing comes any more, and the loss comes no earlier than any landing (`Tree.Lossy`).
 
 * `X`: the metric
 
@@ -240,7 +242,8 @@ def AxiomLossRounds (X : Tree → ℝ) : Prop :=
   ∀ T T' : Tree, T.Ok → Tree.Somewhere Tree.Lossy T T' → X T' ≤ X T
 
 /-- **noise from a fixed source in the last round of a game does not raise power**, nor does it in
-an earlier round, if the same game comes after all its landings.
+an earlier round, if the same game comes after all its landings. The noise spreads in proportion to
+the volumes, and all landings of the round come after the same time (`Tree.Noisy`).
 
 * `X`: the metric
 

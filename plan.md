@@ -2359,44 +2359,43 @@ Special cases are theorems about the core; views are constructions on it.
   designed anew at Stage 6 (Section 5.9; `notes/model-design.md`, Section 9).
 - **View: the AI player's view** (Section 5.7, world-model updating: belief updating).
 
-### 5.9 Hierarchies of models (provisional, decision 14)
+### 5.9 Families of models of partial scope (provisional, decision 14)
 
-Overtaken in part by rulings 11 and 13 to 16 (`notes/model-design.md`, Section 9): models of partial
-scope must be natively possible. Several models of one modeller may overlap only in parts of
-reality; a model is a summary of a part of reality, described by which part it covers (where it
-starts and where it stops) and by how coarsely it describes it (rulings 11 and 13). The types put no
-constraint between two models of one modeller: they are separate beliefs and may disagree, with
-*consistent* and *contained* as named special cases (ruling 15). Where a narrower model is entered
-beneath a wider one, the entry law belongs to the link between the two, next to the exit map, and to
-neither model (ruling 24). The maps between models are partial. Items 1 to 3 below do not meet
-rulings 11 and 16 and are designed anew at Stage 6; no family of models is built before then (ruling
-14). They are kept as the record of the earlier design.
+First design, 25 December 2026, in the trial library and for review: `Trial/Levels/Family*.lean`,
+`notes/model-families.md`, Section 9 (rulings 11, 13 to 16, 23 and 24). It replaces the earlier
+design of a partially ordered set of levels with total maps.
 
-A **hierarchical model** consists of:
+A modeller holds a **family of models**:
 
-1. A finite *partially ordered* set of levels. It need not be a chain: two different
-   coarse-grainings of the same fine level (say, one in space and one in time) are allowed.
-2. For each level, a single-level model, finite or measurable. The data from which a metric is
-   computed on the level, for a linear metric a constant c and a kernel K̃ per discount rate, with
-   the weights of that metric (Section 5.4, "What a metric needs at a coarse step"; Section 5.8,
-   macro view), are inputs of the metric's formula at the blind spots of the level, held next to the
-   metric, and not data of the level (ruling 16). For a macro model to be a level, its profiles of
-   simultaneously chosen options are written as sub-moves (Section 5.8).
-3. Maps between levels:
-   - *state maps* from finer to coarser levels (coarse-graining);
-   - *action refinements* in the opposite direction: each coarse action is refined into an option
-     on the finer level, i.e. a finer policy that runs until it ends;
-   - *actor maps*: a coarse player is a group of finer players, i.e. an entity whose members are
-     resolved only at the finer level (Section 5.1);
-   - coarse events are the fine events at which the coarse state changes or an option ends.
+1. Finitely many *models of partial scope*. Each is a model of its own and not a piece of a larger
+   one: it describes a part of reality, which starts somewhere and stops at its *exits*, more or
+   less coarsely. No order on the models is asked for. What a linear metric reads from one model,
+   for a fixed behaviour, is its exits, its payments and its weighted moves (`PartModel`); every
+   game form gives such a reading, and the metric's own value function solves it
+   (`EventGameForm.part_isValue`), so the types of a single-level model need nothing new.
+2. For each ordered pair of models a *link* (`PartLink`): which states of the two correspond, a
+   partial relation, and at some states of the first a *hand-over* into the second with its entry
+   law (ruling 24). The way back out of a finer model is the hand-over of the link in the other
+   direction. A hand-over from a step under one action starts at a place of the reading by states
+   and steps (`stepPart`).
+3. What belongs to a metric and not to the family: the rule that says which link is used where
+   (`PassRule`, ruling 15) and the inputs at the exits at which none is used (ruling 16). With them
+   the family is one linear system, the single-level formula on the disjoint union of the states
+   (`ModelFamily.IsValue`). It can be solved at once, or model by model with inputs taken from
+   the others (`ModelFamily.isValue_iff_cut`). With finitely many states it has exactly one solution
+   exactly if from every place play can reach a place that loses weight, by the end of a
+   description, the end of the world or the passing of time (`ModelFamily.wellPosed_iff`).
+4. For each model a belief about its present state. The beliefs of two models may disagree.
 
-   Whenever there are two paths between two levels in the partial order, the composed maps must
-   agree (the diagram must commute).
-4. For each level, a prior on what the current state at that level is. Priors at different levels
-   may disagree. *Consistency*, meaning that each coarse prior is the image of the finer prior under
-   the state map, is an optional property that theorems may assume.
+No law relates two models. *Consistent* and *contained* are named properties, for each datum
+(ruling 15; the table in the note's Section 9.3). In a consistent family the value in every model,
+with the inputs at its blind spots taken from the others, is the value of reality at every state
+that the model describes (`ModelFamily.Consistent.cut_value_eq`). That the landing laws of a coarse
+model are the images of the finer ones is not enough for that (`not_LandingEnough`). A contained
+family gives bounds on both sides, each with a certificate of its own
+(`ModelFamily.Contained.lower`, `.upper`).
 
-A coarse level is *exact* for a metric when the metric commutes with the reduction that produces the
+A coarse model is *exact* for a metric when the metric commutes with the reduction that produces the
 level (requirement R2): computed on the coarse level with the inputs at its blind spots, it equals
 the metric of the finer level. Exactness is a property per metric and is stated through the inputs,
 not through the dynamics alone. That the coarse dynamics are the image of the finer
@@ -2410,15 +2409,8 @@ function q^ω is constant on source cells) makes the count exact at every state.
 are error bounds or brackets. This generalises the macro view of Section 5.8 and is the precise form
 of requirement R2 ("hierarchy with weights"; the weights are inputs of the metrics, ruling 16).
 
-Open (question C22; register HX-1): the hierarchy above (global levels, total state maps, one
-option per coarse action) does not express the nested-model drafts (local sub-models beneath
-single state–action pairs, a set of implementations per coarse action, containment between
-levels); the alternatives are (a) to add local refinement to this section, (b) to keep it and
-treat nested models as flat models with ambiguity moves and a refinement relation, or (c) to add
-action aggregation as a fourth reduction, with its sets in `Core/Sets`. The working default is (b)
-until Stage 6, where (c) is examined if (b) does not meet requirement R7. Overtaken by rulings 11
-and 13 to 16: the working default does not meet them, and models of partial scope are designed anew
-at Stage 6 (above; `notes/model-design.md`, Section 9).
+Question C22 (register HX-1) is overtaken: a finer model beneath a part of a coarser one is a link with
+hand-overs.
 
 ### 5.10 The analyst, AI players and non-AI players (provisional, decision 14)
 
@@ -3027,7 +3019,8 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
 14. **Analyst, AI players and non-AI players; hierarchical models** (provisional, 1 December 2026).
     Sections 5.9 and 5.10. *Levels and maps freeze at Stage 6; the representation of codes freezes
     at Stage 5, where it is first used, and interpretation maps freeze at Stage 8 (register HX-4;
-    both done, Checkpoints 5 and 8). Levels and maps are not frozen: they wait for task 6.1.*
+    both done, Checkpoints 5 and 8). Levels and maps are replaced by families of models of partial scope with links (Section 5.9); their first
+    design is in the trial library since 25 December 2026 (task 6.1), for review and not frozen.*
 
     Open (question C22; register HX-1): the hierarchy of Section 5.9 (global levels, total state
     maps, one option per coarse action) does not express the nested-model drafts (local sub-models
@@ -5244,7 +5237,8 @@ user's choice among the candidates. Until then a formula appears here only as a 
   one round and its ranking of menus (`ShortList*.lean`), and twelve axioms of the pool for games of
   any number of rounds (`GeneralRounds*.lean`) are done. So are the axioms on several humans and on
   time for worlds with chance, and on births that are still to come (`GeneralLives.lean`,
-  `GeneralTimes.lean`, `GeneralStretches.lean`, `GeneralBirths.lean`). Open points:
+  `GeneralTimes.lean`, `GeneralStretches.lean`, `GeneralStretchLaws.lean`,
+  `GeneralBirths.lean`). Open points:
   `notes/axiom-pool.md`, Section 9.
 
 *Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
@@ -5596,6 +5590,13 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
   with ambiguity moves and a refinement relation, which must still meet requirement R7; (c) add
   action aggregation as a fourth reduction, with the sets in `Core/Sets`. The working default (b)
   lapses.
+  *State (25 December 2026, first round, trial, for review):* the definitions, the joined system with
+  an exact criterion for when it has one solution, *consistent* (at every real state and in the
+  mean), *contained*, and two models side by side are proved in `Trial/Levels/Family*.lean`; three
+  statements of `notes/model-families.md` are corrected (its Section 9.7). To do: the count across a
+  hand-over, the hierarchy of `Trial/Power/Compound*.lean` as a special case, the examples of the
+  note's Sections 3 and 6, consistency from the separate data (landing laws, durations, behaviour),
+  error bounds, optima.
 - 6.2 Exactness, which is a property per metric: a reduction is exact for a metric when the metric
   commutes with it, through the inputs at its blind spots and not through the dynamics alone. The
   macro model is exact, in this sense, for policies restricted to its options; its count inputs are
@@ -5673,6 +5674,15 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
   variants 0 and 1 of Heitzig and Hiller; for three others, among them the library's main measure,
   only a bound is to be expected: merging never raises the group's degree (the library's (IGC⁻) and
   (ASM), over every ordered field).
+  *State (25 December 2026, trial, for review; `notes/entities.md`):* proved: the right input of a
+  player that stands for several humans (`Entity.onePlayer_iff`, `Entity.note_standsFor_iff`),
+  attained error bounds for the mean and the smallest power, the group's power as an upper bound
+  without a bound on its error (`Entity.Team.oneValue_le`, `Entity.gap_unbounded`), counts under
+  realisability (`Entity.powerFrom_eq_of_both`), and the degree of responsibility as one player
+  against the group's degree in three steps (`Entity.degree_asOne`, `Entity.degree_oneMove`, the
+  example `Entity.startCoin_eodpsuw` and the theorems beside it). Open: variant 3 in the second step;
+  variant 0 for any refinement of information; a direct bridge from two-level models to the trees of
+  the responsibility library.
 
 *Checkpoint 6.* An exactness theorem and at least one error bound; a claims audit; a checkpoint
 note.
@@ -5680,10 +5690,9 @@ note.
 the trial: the macro model is exact for policies over its options where its inputs are the fine
 data (`linValueRepl_macro_options`), and the errors of discretised models are bounded for a fixed
 policy (`waitValue_roundUp_mem`, `value_sync_le`). The claims audit is done. The tasks 6.1
-(families of models of partial scope; so far on paper, `notes/model-families.md`) and 6.6
-(entities as players; so far the trial of task 2.13) are no criteria and are still to be done.
-The part of decision 14 on levels and maps does not freeze before task 6.1 has its design
-(default).
+(families of models of partial scope) and 6.6 (entities as players) are no criteria; both have a
+first round in the trial (their states above). The part of decision 14 on levels and maps does not
+freeze before the definitions of task 6.1 are reviewed (default).
 
 *Pitfalls.* Where wrong beliefs break consistent goal pursuit, a coarse goal can overstate counts.
 Uniformisation, which inserts fictitious self-transitions, preserves expected discounted sums but
@@ -5818,8 +5827,13 @@ The claims audit is done.
   sophisticated expected free energy as a backward induction on the graph of reachable beliefs;
   convexity of classical expected free energy in expected totals; active inference as a model of
   human behaviour.
-  State (25 December 2026, trial): proved with the real logarithm: the reading by information,
-  convexity, and the classical value as a lower bound of the mean cost at exact beliefs
+  State (25 December 2026, trial): the sophisticated value is a recursion on beliefs with a horizon,
+  not on a graph (`sophV_succ`, `sophV_fuel`, `Trial/Mind/Inference.lean`). Proved with the real
+  logarithm: the reading by information (`efeCostAt_eq_info`); convexity, where the state counts
+  the agent's moves (`classicalEFE_eq_efeOf`, `efeOf_convexOn`); for one fixed behaviour, the
+  classical value as a lower bound of the mean cost at exact beliefs, over moves that the agent
+  surely makes (`classicalEFE_le_sum_cost`); for a human with a goal, a policy of full support
+  (`efeGoalPolicy_pos`)
   (`Trial/Mind/InferenceReal*.lean`; `notes/active-inference.md`, Section 7). Open: that the beliefs
   of the Bayes filter are exact in this sense; the human model inside a power metric.
 - 9.2 Aspiration-based rules (Dima et al. 2025), restated by this project over the generic field and
@@ -5842,25 +5856,32 @@ The claims audit is done.
   (default; question C26). All these theorems assume that the AI player's information map determines
   the state; without this hypothesis the state-wise sets are only a bound (default; question D11).
   Soundness of macro aspirations under refinement. No theorem on the cost of computation is planned.
-  State (25 December 2026, trial): completeness for history-dependent policies and the guarantee are
-  proved (`feas_eq_values_hist`, `guarantee`, `Trial/Aspiration/RuleGuarantee.lean`), so are the
-  propagation steps. That a rule with aspiration sets as labels keeps its aspirations inside a
+  State (25 December 2026, trial): completeness and the guarantee are proved for policies that read
+  the history and the state (`feas_eq_values_hist`, `guarantee`,
+  `Trial/Aspiration/RuleGuarantee.lean`), so are the propagation steps.
+  That a rule with aspiration sets as labels keeps its aspirations inside a
   self-supporting family is false in general (`not_existsPropagatingRule`) and proved where the
   pre-event state of a move determines its source or the label stores the source
   (`Trial/Aspiration/RuleRepair.lean`). Lemma 1 of the paper is proved
-  (`SetSpec.feas_eq_convexHull_pure`, `SetValuedLemma1.lean`), and both its hypotheses are needed
-  (`SetValuedCounter.lean`). Macro aspirations are sound under a condition on one step
-  (`Trial/Mind/SatisficeMacro.lean`). Open: this condition from a relation between two models.
+  (`SetSpec.feas_eq_convexHull_pure`, `SetValuedLemma1.lean`), and can fail if pre-event states do
+  not determine their sources or if a factor is negative (`SetValuedCounter.lean`). Macro
+  aspirations are sound under a condition on one step (`Trial/Mind/SatisficeMacro.lean`). Open:
+  this condition from a relation between two models; set-valued elimination, which no file states.
 - 9.3 Satisficing active inference (Section 5.11), stated through the statements of task 9.2: for a
   convex set A ⊆ ℝ^d that meets the feasibility set at x₀ there is a policy whose value lies in A.
   Here d = T(|O| − 1) + 1 for T steps and |O| outcomes, or the theorem makes no assumption on the
   dimension; a fixed episode length is a hypothesis; the set {G ≤ G₀} is not a polytope and needs ℝ.
-  State (25 December 2026, trial): proved with no assumption on the dimension and none on the
-  length of the play, which matters only for reading the totals as probabilities
+  State (25 December 2026, trial): proved for models whose state counts the agent's moves
+  (`CountsMoves`), with no assumption on the dimension and none on the length of the play, which
+  matters only for reading the totals as probabilities
   (`exists_histEFE_le_iff`, `Trial/Mind/Satisfice*.lean`; `notes/aspiration.md`, Section 9).
 
 *Checkpoint 9.* These results are proved through the extension points, with no change to the core; a
 claims audit.
+*State (25 December 2026; `checkpoints/CHECKPOINT-9.md`):* the criteria are met in the trial, except
+that set-valued elimination, a part of task 9.2, is not stated; the results of task 9.3 hold for
+models whose state counts the agent's moves. The core is unchanged but for docstrings. The claims
+audit is done; the review of the definitions is open.
 
 ---
 

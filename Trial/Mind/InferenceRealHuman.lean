@@ -10,7 +10,8 @@ import Trial.Mind.InferenceRealInfo
   the menus and gives every action of a menu a positive probability.
 * **Preferences made of a goal.**  `goalPref g c w`: the readings in `g` have `c` times the weight
   of the others.  `efeCostAt_goalPref`: the cost is `− ln w − ln c · P(g) − I`.
-* **When the ranking is that of the probabilities of reaching `g`.**  `efeCostAt_lt_iff`: exactly;
+* **When the ranking by the cost of one step is that of the probabilities of reaching `g`.**
+  `efeCostAt_lt_iff`: exactly;
   `efeCostAt_lt_of_gap`: if `ln c · δ` exceeds a bound of the expected information, where `δ` is a
   lower bound of the differences; `infoWith_le_log_card`: `ln` of the number of readings is one.
 * `LookGo.go_lt_look_iff`: an exact example in which the ranking is that of the probabilities

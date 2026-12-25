@@ -316,8 +316,9 @@ theorem AxiomSameLaterChance.sameLater (h : AxiomSameLaterChance K) : AxiomSameL
       hx fun _ ha hne => absurd (congrArg Prod.snd (eq_of_mem_support_pure (hn ▸ ha))) hne
 
 /-- **The metric of the published note keeps the ranking over time, whatever may come next**, for
-all its numbers: the difference between the two futures in `s` is their difference in `u`, times the
-expected discount factor of the ways to `u`.
+all its numbers. In the proof: on the scale `2^(−η X)` of the values `X`, the difference between
+the two futures in `s` is their difference in `u`, times the expected discount factor of the ways
+to `u`.
 
 * `p`: the numbers
 
@@ -389,8 +390,8 @@ structure IsWaitMean (M : Meas ℝ (ℝ × ℝ) → ℝ) : Prop where
 
 /-- **A recursion with a certainty equivalent, also if the wait is a matter of chance**: the value
 of a situation is a function of the power there, of the law of the wait, and of one number that sums
-up the values of the next situations and the waits until them. Reading: "the power there" is the
-value if the situation lasted for ever.
+up the values of the next situations and the waits until them; it grows strictly with this number.
+Reading: "the power there" is the value if the situation lasted for ever.
 
 * `K`: the metric
 

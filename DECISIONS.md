@@ -4967,6 +4967,32 @@ and gives every action a positive probability, protects it for ever in every pla
 (`SeveralRepeat.lean`). The version with a finite penalty is characterised (`SeveralOrderForm.lean`;
 `notes/constrained-rules.md`, Section 11).
 
+**Families of models of partial scope (wave 12, 25 December 2026; plan task 6.1; rulings 11, 13 to 16,
+23 and 24).** They have a first design in Lean (`Trial/Levels/Family*.lean`; `notes/model-families.md`,
+Section 9; plan Section 5.9): models as readings, links that carry the entry laws, no law between
+models. The joined system has one value exactly if play always reaches a place that loses weight. In
+a consistent family every model gives the values of reality; that the landing laws are images of the
+finer ones is not enough for that. A contained family gives bounds on both sides. Defaults for
+objection: an exit is where the model stops, not where the world stops; the rule for the links and
+the inputs belong to the metric; a link carries no map of players or of actions; *consistent* is
+asked of the weights that the quantity reads, not of each datum alone.
+
+**Entities as players (wave 12, 25 December 2026; plan task 6.6; `notes/entities.md`).** The value of
+power that is right for a player that stands for several humans is proved for the three orders of
+adding up, with attained bounds for the errors of the mean and of the smallest power
+(`Trial/Levels/Entity*.lean`). The power of the group as one player is an upper bound for it, without
+a bound on its error. Counts are exact under both readings of realisability and one-sided under one.
+Degrees of responsibility: equal for variants 0 and 1 while the information stays, at most the
+group's for the main measure, and of no fixed sign where the player knows more. Defaults for
+objection: "right" means the same value of the metric whoever else lives; a member's own power is
+read against a believed behaviour of the others; what happens in a round becomes known to all.
+
+**Checkpoint 9 (wave 12, 25 December 2026; `checkpoints/CHECKPOINT-9.md`).** The results on active
+inference, aspirations and satisficing are proved in the trial through the extension points, without a
+change to the core. Open, and named in the note: set-valued elimination. An audit of 51 findings, among
+them no wrong Lean statement, covered this stage and the newest files of the pool of candidate
+axioms; its corrections are applied.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

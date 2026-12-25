@@ -330,8 +330,8 @@ menu `M`; all goals are replaced at once. The result is a proposition. -/
 def AxiomSureBetter (X : GoalMetric) : Prop := ∀ (Ω : Type) [Fintype Ω] (G : Goals Ω)
   (M : Menu Ω), G.Ok → M.Ok → G.Capable M → X Ω G.twoHalves M < X Ω G M
 
-/-- **the formula of the note meets `AxiomSureBetter` exactly if `ζ > 1`**; the power falls by
-`(ζ − 1)/ζ` bits.
+/-- **the formula of the note meets `AxiomSureBetter` exactly if `ζ > 1`.** In the proof: the power
+falls by `(ζ − 1)/ζ` bits.
 
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `X`: the metric (implicit), with `h`: it agrees with `goalPower ζ`

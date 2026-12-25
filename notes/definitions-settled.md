@@ -351,6 +351,22 @@ An open point does not hold up work: the default is used, or the variants stand 
 | `CountsMoves` | The state shows how many moves the agent has made. | A counter added by memory. |
 | `histEFE` | The classical expected free energy of a behaviour that remembers all moves. | Of a behaviour that reads the state only. |
 | `infoWith` | The expected information of a reading about the state: entropy of the predicted reading minus its mean entropy given the state. | |
-| `goalPref` | Readings in the goal weigh a factor `c` more than the others; not normalised. | Normalised weights: the same ranking of actions. |
+| `goalPref` | Readings in the goal weigh a factor `c` more than the others; not normalised. | Normalised weights: the same ranking of actions by the cost of one step (`efeCostAt_goalPref`). |
 | `ExactAtDraws` | What the agent believes about the state before its move is the true law given what it knows. | |
 | `SetSpec.MacroSound` | A macro set is reachable in one micro step from the macro sets that follow. | Derived from a relation between the two models: open. |
+
+## 24. Families of models, and players that stand for several humans
+
+`Trial/Levels/Family*.lean`, `Trial/Levels/Entity*.lean`; `notes/model-families.md`, Section 9;
+`notes/entities.md`.
+
+| Definition | Meaning taken | Other readings |
+|---|---|---|
+| `PartModel`, its exits | An exit is where the description of the model stops, not where the world stops. | |
+| `PassRule` | Which link is used where, and the numbers at the blind spots, belong to the metric and not to the family. | A rule as a part of the family. |
+| `PartLink` | A link carries the correspondence of the states and the entry laws; no map of players or of actions, which a linear value does not read. | |
+| `ModelFamily.Consistent` | Asked of the weights and payments that the quantity reads, at every real state that a model describes. | In the mean only (`ModelFamily.ConsistentMean`); datum by datum (`AgreesAlong`, `ImageAlong`). |
+| `ModelFamily.Contained` | Two-sided bounds from brackets on payments and landings; each side can be asked for alone. | |
+| `Entity.StandsFor` | One player may stand for several humans if the value of the metric is the same whoever else lives. | For one given population only. |
+| `Entity.Team.member` | A member's own power is read against a believed behaviour of the others. | Against the worst behaviour (`Entity.Team.sure`). |
+| `Entity.RoundsWithin` | What happens in a round becomes known to all before the next one. | |

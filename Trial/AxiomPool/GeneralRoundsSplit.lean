@@ -210,8 +210,9 @@ theorem note_unreachableRounds {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
   have e := (note_unreachable hζ).1 _ _ f w (worth ζ r c d next) M inj (fun z => (ok z).1) ht hT.1
   exact le_antisymm ((worth_le_iff hζ r hc hT' hT).1 e.le) ((worth_le_iff hζ r hc hT hT').1 e.ge)
 
-/-- **for the note's metric two separate sets of options add up on the scale `2^(ζ X) − 1`**, with
-any games after them, for every positive `ζ`.
+/-- **for the note's metric two separate sets of options add up on one scale**, with any games after
+them, for every positive `ζ`. The statement says that a scale exists; in the proof it is
+`2^(ζ X) − 1`.
 
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate

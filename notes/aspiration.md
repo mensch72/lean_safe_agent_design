@@ -102,7 +102,7 @@ act stage of a free mover; the draw stage and the act stage of other movers are 
 sums like (4). The paper writes (5) as the union over laws p of `Σ_a p(a) 𝒬(s, a)`; for convex
 non-empty `𝒬(s, a)` this is the hull of the union, the form taken here (Section 4).
 
-**Locality.** `setStaged_local`: each stage reads its argument only where the form has non-zero
+**Locality.** `SetSpec.stages_local`: each stage reads its argument only where the form has non-zero
 weight, given `σ.OnMenu G`. Hence the defining equation and uniqueness (`Staged.value_eq`,
 `Staged.value_unique`) under the rank law alone (`feas_eq`, `feas_unique`). The value at states
 is `feas`; the values at the two inner stages, `feasPend` (pending moves) and `feasAct`
@@ -157,8 +157,9 @@ non-empty sets (`convexHull_subset_mix`) is a statement (proved since, Section 9
   sets"). Proved by induction on the rank, from the monotonicity of the stages.
 - `refFamily R`: the reference hulls of a finite list `R` of state policies, each of the form
   `σ.updateGroup free τ` with τ legal at the draws: the convex hulls of the values of the
-  linear recursion under the members of `R` at the three stages. `refFamily_selfSupporting`: it is
-  self-supporting, for every finite size of `R` and with no assumption on dimension (the paper
+  linear recursion under the members of `R` at the three stages. `refFamily_selfSupporting`: for
+  convex continuation sets it is self-supporting, for every finite size of `R` and with no
+  assumption on dimension (the paper
   says "It is immediate", Section 3, for d + 1 policies; the nondegeneracy assumption of Section
   4.1 is not used, plan Section 5.11). Proved.
 
@@ -177,10 +178,11 @@ aspiration is a set `ℰ ⊆ V`. There are three kinds of step, one per stage:
 
 The draw and the moves of other players are fixed-probability splits like the landing; only the
 free mover's move chooses probabilities. Statements `exists_drawSplit`, `exists_actSplit`,
-`exists_landSplit` (proved since, Section 9): for a self-supporting family and a non-empty
-aspiration inside its set at that stage, a split exists (singletons suffice, as the paper's footnote
-to Section 3 notes; at a free mover's move, merging the points that belong to the same action needs
-the convexity of `F.act`). The paper's shift-and-shrink maps (Section 4) are particular splits and
+`exists_landSplit` (proved since, Section 9): for a self-supporting family whose sets at the next
+stage are convex and a non-empty aspiration inside its set at that stage, a split exists
+(singletons suffice, as the paper's footnote to Section 3 notes; merging the points that belong to
+the same draw, action or landing state needs the convexity of `F.pend`, `F.act` or `F.st`).
+The paper's shift-and-shrink maps (Section 4) are particular splits and
 are not defined here.
 
 ## 5. Memory and the aspiration
@@ -219,11 +221,12 @@ is a policy with a memory update on a model augmented by a memory type; question
   every label reached from (x₀, []) is a history from x₀ that ends at the state
   (`ofHistory_reach`); so the reached labels are finitely many, and an index into them is an
   equivalent label. Proved.
-- The guarantee (plan Section 5.11, test case 2, "Statement"): `guarantee`: if `ℰ₀` is convex and
-  meets `feas x₀`, some state policy of the history unfolding (a history-dependent policy of the
-  free movers) has its value at (x₀, []) in `ℰ₀`. As an existence statement it needs neither memory
-  nor propagation; it is proved from `feas_eq_values_hist`, and the convexity of `ℰ₀` is not
-  used. `exists_rule`: for a self-supporting family with convex sets and a non-empty
+- The guarantee (plan Section 5.11, test case 2, "Statement"): `guarantee`: if `ℰ₀`, convex or
+  not, meets `feas x₀`, some state policy of the history unfolding (a policy of the free movers that
+  reads the history of moves and the state, question D11) has its value at (x₀, []) in `ℰ₀`. As an
+  existence statement it needs neither memory nor propagation; it is proved from
+  `feas_eq_values_hist`.
+  `exists_rule`: for a self-supporting family with convex sets and a non-empty
   `ℰ ⊆ F.st x₀` there is an `AspRule` with aspiration sets as labels whose value at (x₀, ℰ) lies
   in `ℰ` (proved since; weaker than intended, see the status of 25 December in Section 9).
 
@@ -347,16 +350,18 @@ family, is `ExistsPropagatingRule` (`RulePropagates.lean`); it is false in gener
 of a randomised state policy (`SetSpec.feas_eq_values_markov`), and neither `SourceDetermined` nor
 `0 ≤ κ` can be dropped (`SetValuedCounter.lean`). So no statement of this list is open.
 
-*Satisficing active inference* (task 9.3, `Trial/Mind/Satisfice*.lean`). Some behaviour with memory
-has a classical expected free energy of at most G₀ exactly if the convex set of the totals with this
-value or less meets the feasibility set at the start (`exists_histEFE_le_iff`), with no hypothesis
-on the dimension or on the length of the play. A fixed number of steps is needed only for reading
-the totals as probabilities; without it a risk term can be negative. Every value between two
-attained ones is attained. In an example with two actions every behaviour below a threshold must
+*Satisficing active inference* (task 9.3, `Trial/Mind/Satisfice*.lean`). Where the state counts
+the agent's moves (`CountsMoves`), some behaviour with memory has a classical expected free energy
+of at most G₀ exactly if the convex set of the totals with this value or less meets the feasibility
+set at the start (`exists_histEFE_le_iff`), with no hypothesis on the dimension or on the length of
+the play. A fixed number of steps is needed only for reading the totals as probabilities; without
+it a risk term can be negative. Every value between two attained ones is attained. In an example
+with two actions every behaviour below a threshold must
 choose at random (`TwoActs.only_randomised`). *Macro aspirations* (`SatisficeMacro.lean`): macro
 sets that lie, state by state, in one step of the recursion of the micro model lie in its
-feasibility sets, so an aspiration met in the macro model is met in the micro model
-(`MacroSound.guarantee`). Open: this condition derived from a relation between the two models.
+feasibility sets, so an aspiration that meets the macro set of the start is met in the micro model
+(`MacroSound.guarantee`). The macro sets are given; no macro model is in the statement. Open: this
+condition derived from a relation between the two models.
 
 Choices to revisit (easy to reverse): the data of the recursion as one record `SetSpec`; the
 value below the rank is `∅` for sets and `[]` for lists (never read under the rank law); the

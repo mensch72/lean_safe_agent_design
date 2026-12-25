@@ -16,6 +16,10 @@ stays the work of Stage 6 (plan Section 5.9, provisional under decision 14).
 `NAMES.md`); no statement changed beyond the names. Where the prose says "legal", it means "a
 policy": on the menu, and a probability where the menu is not empty.*
 
+*25 December 2026 (plan task 6.1): Section 9 added, the design in Lean with its first theorems. It
+corrects three statements of Sections 7.4, 7.6 and 8 (listed in Section 9.7); the older sections
+are kept as they were.*
+
 What is tested, and how far:
 
 - the user's own example of two levels (Section 3): derived by hand; the count of Section 3.3
@@ -555,3 +559,149 @@ the union of their parts.
 and possible later requirements (ruling 25). No type asks them. Ruling 15 was given for the
 descriptions of a part of reality and ruling 25 for the weights; that the same two cases apply
 to the other rows is a reading of this note.
+
+## 9. The design in Lean (plan task 6.1, 25 December 2026)
+
+Files: `Trial/Levels/Family.lean`, `FamilyStep.lean`, `FamilyPosed.lean`, `FamilyCycle.lean`,
+`FamilyConsistent.lean`, `FamilyMean.lean`, `FamilyContained.lean`, `FamilySide.lean`. It is trial
+code, and its definitions are for review. What this section states is proved there, unless it is
+marked `[by hand]` or `[open]`. Not yet in Lean: the count across a hand-over (Section 7.6), the
+chain of models of `hierarchy-metric.md` as a family, and the examples of Sections 3 and 6.
+
+### 9.1 The objects, and what is a choice
+
+- **What a linear quantity reads from one model** (`PartModel`): the exits, the payments c and the
+  weighted moves K of Section 7.2, for a fixed behaviour of all players and with the weights of the
+  metric. It is a reading and not the model. A game form gives one for each weight, policy and
+  meaning of a goal (`EventGameForm.part`), and the metric's own value function is a value of that
+  reading (`EventGameForm.part_isValue`). So the single-level types need nothing new.
+- *Choice: an exit is where the model stops, not where the world stops.* At an exit the value is an
+  input. A state at which the world ends is no exit: it has a payment and no moves.
+- **A link** (`PartLink`) from one model to another: the correspondence of states, and at some
+  states a hand-over, each with its entry law (ruling 24). There is a link for each ordered pair of
+  models. The map back from a finer model into the coarse one is the hand-over of the link in the
+  other direction. That entry laws stay in the correspondence (`PartLink.Fits`) and have the mass 1
+  (`PartLink.EntryProb`) are named properties and no laws.
+- *Choice: a hand-over may lie at an exit or at any other state.* Where it is used, it replaces what
+  the model itself says there, as a finer model beneath a part of a coarser one does. A hand-over
+  from a *step* under one action needs that step as a place of its own; the reading by states and
+  steps (`stepPart`) has it and changes no value (`stepPart_isValue_iff`).
+- **The family** (`ModelFamily`): the models and the links. No order, no commutation and no
+  agreement is asked (rulings 13 and 15).
+- *Choice: which link is used where is a rule of the metric* (`PassRule`, ruling 15), and so are the
+  inputs at the exits at which none is used (ruling 16). Neither is part of the family.
+
+### 9.2 The joined system
+
+- `ModelFamily.IsValue` is the system of Section 7.2 in its three lines, for any set of models. It
+  is one linear system of the form that the core solves (`ModelFamily.isValue_iff`).
+- **The route by inputs**: a function solves the joined system exactly if in each model by itself it
+  solves that model's system, with the inputs at its blind spots computed from the values in the
+  others (`ModelFamily.isValue_iff_cut`).
+- **When it is well posed.** For finitely many models with finitely many states, entry laws of mass
+  1 and weights of a move that sum to at most 1: exactly if from every place one can pass, by moves
+  and hand-overs of positive weight, to a place that loses weight. Such a place is an exit at which
+  no link is used, or a state in use whose weights sum to less than 1, because time passes or the
+  world can end there (`ModelFamily.wellPosed_iff`). Hand-overs alone lose nothing.
+- Hand-overs that go one way only, with finite play in each model, give a rank for the whole family
+  (`ModelFamily.joinKern_rank_of_oneWay`); then the value is the core's `linSolve`
+  (`ModelFamily.value_eq_linSolve`).
+- The example of Section 7.3 is well posed exactly if w_A · w_B ≠ 1
+  (`FamilyCycle.wellPosed_iff_weights`); with the weights 1 and 1, and with two circles of weight
+  1/2 each, there is no value (`FamilyCycle.no_value`, `halves_no_value`).
+
+### 9.3 Consistent, datum by datum
+
+Reality is a play that ends, with its payments and weighted moves on its states Ω. A model i reads
+it by a partial map `read i : Ω → Option (St i)`. The map gives nothing where the real state lies
+outside the model's part, and nothing in the middle of one of the model's steps. Reality may
+itself be a model of the family, and any finer model may take its place.
+
+| Datum of Section 8 | Consistent | Contained |
+|---|---|---|
+| Landing laws, durations and believed behaviour, together as the weights of a quantity's kernel; its payments | `PartModel.Summarises`, for a family `ModelFamily.Consistent`; in the mean over entry laws `ModelFamily.ConsistentMean` | `ModelFamily.Contained`: a set of families, each with its inputs |
+| The weight on the states; the belief about the present state | `ImageAlong` | `ImageWithin`: a bracket, or the laws on the support of the belief |
+| Relevant humans; targets; every function of the state | `AgreesAlong` | `WithinAlong`: a set of values at each state, for a number a bracket |
+| Carriers and volumes of merged goals | `GoalSet.IsMerge` | none |
+| The correspondence of two models | `ModelFamily.SameAlong` | none |
+
+- **The theorem.** In a consistent family without a circle of hand-overs alone, the value at every
+  state by which a model describes a real state is the value of reality there
+  (`ModelFamily.Consistent.value_eq`). So is the value in any model by itself, with the inputs at
+  its blind spots taken from the values in the others (`ModelFamily.Consistent.cut_value_eq`).
+  Two models that describe one real state agree there (`ModelFamily.Consistent.value_overlap`).
+- This form asks that all real states of one coarse state have the same summary, and a model with
+  given exits that satisfies it exists exactly in that case (`exists_summarises_iff`). Entry laws
+  are then point masses.
+- **In the mean.** If a coarse state stands for real states with different futures, each place has a
+  law of the real state, given that the family is there. If the payments, hand-overs and inputs are
+  means under these laws, and the moves carry the laws along, then in a well-posed family the value
+  of each place is the mean of the real values under its law
+  (`ModelFamily.ConsistentMean.value_eq`).
+
+### 9.4 Contained: bounds on both sides
+
+- The value of reality is the value of one of the possibilities, the same one for all states
+  (`ModelFamily.Contained.exists_value`). So whatever bounds the values of all possibilities from
+  below or from above bounds the real value (`ModelFamily.Contained.bounds`).
+- For weights that are not negative each side has a certificate of its own, which needs no solution
+  of the possibilities: a function below one step of every possibility at every place is a lower
+  bound (`ModelFamily.Contained.lower`), one above is an upper bound (`.upper`). Fewer
+  possibilities keep every such bound (`ModelFamily.IsLower.anti`, `IsUpper.anti`).
+- A bracket of the payments and inputs gives both bounds, for payments of any sign
+  (`isLower_of_pay`, `isUpper_of_pay`). A bracket of the weights too gives a bound where the
+  bounding function is not negative (`isLower_of_bracket`, `isUpper_of_bracket`). With negative
+  payments the values with the extreme weights are no bounds (`not_WeightBracket`).
+
+### 9.5 Two models side by side
+
+- If all models refine one common description, the values are those of this description, for every
+  rule under which they do (`ModelFamily.RefinesCommon.isValue`).
+- More generally, take an equivalence relation on the places such that related places *in use*
+  have equal constants and equal weights into every class, and a hand-over has the mass 1 and
+  stays in its class (`ModelFamily.Compatible`). In a well-posed finite family related places then
+  have equal values (`ModelFamily.Compatible.value_eq`), and two such rules with rows that agree
+  give the same values, so the hand-overs can be moved along the correspondence
+  (`ModelFamily.Compatible.value_rule`).
+
+### 9.6 What the inputs at a blind spot are
+
+The three forms of the input of ruling 16 have the same place in the design, the argument `b`: a
+number that is estimated; a number computed from another model, which `ModelFamily.inputs` is for a
+link in use; and a bracket, which is a set of possibilities in the sense of Section 9.4.
+
+### 9.7 Corrections to the older sections
+
+1. **Section 8, the row of the landing laws, does not give equal values.** The row asks that the
+   coarse landing law is the image of the fine one, started from the entry law of the coarse state.
+   Take a real start from which play goes to s₁ for sure, where 1 is paid, and a coarse state that
+   stands for s₁ and for a state s₂ that pays nothing, with the law (1/2, 1/2). All rows are
+   consistent, the coarse start has the value 1/2, and the real value is 1 (`LandingEnough`,
+   `not_LandingEnough`). Two repairs: the summary at every real state (`ModelFamily.Consistent`),
+   or moves that also reproduce the law of the state on which they land
+   (`ModelFamily.ConsistentMean`). The second gives the row (`ModelFamily.ConsistentMean.landing`).
+2. **Section 7.4, the condition, says nothing at a hand-over.** It counts an exit that is handed
+   over as a state with the contribution 0 and the entry law as its kernel, and compares it with
+   the states that correspond to it. In a well-posed family no hand-over then stays in its class
+   (`ModelFamily.CompatibleRows.not_within`), so an exit is never related to the state at which
+   the other model is entered. The repair compares places in use only (Section 9.5). The special
+   case of Section 7.4, which is what Section 7.5 checked, is right as it stands.
+3. **Section 7.6, "only if ε is a point mass or ζ = 1"** `[by hand]`. For ζ > 1 the count at the
+   exit is at most the mixture of the counts of the entry states (the function u ↦ u^ζ is convex),
+   with equality exactly if for every next target y′ of positive volume and count the probability
+   q_B(y′ | y) is the same for all entry states y that ε charges. So a spread law over entry
+   states with equal rows gives equality too.
+
+### 9.8 Open
+
+- `[open]` That landing laws, durations and believed behaviour which are consistent one by one give
+  a consistent kernel for every rate; the tools are `WaitLaw.SameDiscount` and
+  `EventGameForm.Summarises` (`Trial/Levels/Hierarchy.lean`). Until then the property is asked of
+  the kernel.
+- `[open]` The same for quantities that are not linear: optima over the modeller's own policies,
+  the count (Section 7.6), the metric over levels of `hierarchy-metric.md`.
+- `[open]` Error bounds for a family that is consistent up to ε. For one map on a part of the states
+  there are bounds in `Trial/Analyst/Partial.lean`.
+- `[open]` The rule of a metric is here a function of the place. A rule that depends on the past,
+  for example "stay in the model that was entered last", needs that model in the place, as the
+  family already has it, or a longer record.

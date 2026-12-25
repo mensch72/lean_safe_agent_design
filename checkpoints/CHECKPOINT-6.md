@@ -90,8 +90,8 @@ the open players do; μ is the lowest bound on it that a group can secure agains
 
 ## 7. What is left
 
-6.1, prepared on paper in `notes/model-families.md`; 6.6, for which `Entity.lean` exists (task
-2.13). 6.2: the count of a macro model; one-sided bounds. 6.3: payments over time with several
+6.1 and 6.6 have a first round since the evening of 25 December (`Trial/Levels/Family*.lean`,
+`Entity*.lean`; what is open there stands in the plan). 6.2: the count of a macro model; one-sided bounds. 6.3: payments over time with several
 clocks; optimal policies. 6.4: γ and μ on information states (ruling 65), and their identity with
 those of the tree view. 6.5: one model spliced from the coarse and the finer one. Question C23,
 power metrics under ambiguity. The review of the definitions, and the move to the library.

@@ -21,6 +21,9 @@ There are two ways to count, and they lead to different verdicts: only the ends 
 | | the option sequences (`Tree.sequences`) | for `r ≥ 0` holds exactly for `ζ ≥ 1` |
 | `AxiomInfoFloorRounds` | | holds exactly for `ζ ≤ 1` |
 
+All four speak of landings of volume 1 (`AxiomOptionCeilingRounds`: at least 1); in the first and
+the last nobody has to wait.
+
 * `AxiomSureNumberRounds N`: **if nothing is random, power tells the number `N`** of things that the
   person can choose. The reading: it is one strictly increasing function of this number.
 * `AxiomReachCeilingRounds N`, `AxiomOptionCeilingRounds N`: **chance creates no power.** Power is
