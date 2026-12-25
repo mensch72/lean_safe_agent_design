@@ -297,8 +297,8 @@ is marked by the partial history that ends with the draw of `m`.
 * `hG`: the hypothesis that `G` is well formed
 * `hπ`: the hypothesis that `π` is a policy
 * `n`, `h`, `x`: the fuel, the history before the state and the state
-* `q₀`, `H`: a position of the unfolding and a history
-* `k`, `m`: the moves before the draw and the move
+* bound in the statement: a position of the unfolding and a history
+* and: the moves before the draw and the move
 
 Its unnamed arguments are, in order, the hypothesis that `occ` contains the label of every
 decision move on a history from `x` of at most `n` moves, and the hypotheses that `H` is the

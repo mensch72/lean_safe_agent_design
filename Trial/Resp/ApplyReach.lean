@@ -118,7 +118,7 @@ not touch the labels that occur from the node on.
 * `Sg`, `O`: the tree signature and the outcomes
 * `t`: the tree
 * `q`: the position of the node
-* `r₀`: a resolution of the ambiguity from the node on
+* the last argument: a resolution of the ambiguity from the node on
 
 With the hypotheses `t.WF` and `posB t = true` (the unnamed arguments), the result is a map `M` of
 profiles and a resolution `r'` of `t` such that `r'` is `r₀` from the node on, the node is reached
@@ -209,8 +209,7 @@ ambiguity is resolved per history.
 Mathematically `P^{κ,π,ρ}_{x₀}[ε | P] = P[ε ∩ P] / P[P]` (0 if the event has the probability 0).
 
 * `S`, `X`, `K`: the signature, the states and the scalars of `G`
-* `[Field K]`, `[LinearOrder K]`, `[DecidableEq K]`, `[DecidableEq X]`: the arithmetic and the
-  order of the weights and the equality tests
+* `[Field K]`, `[DecidableEq K]`: the arithmetic of the weights and their equality test
 * `G`: the finite model
 * `opened`: the opened movers
 * `π`: the profile of the closed movers

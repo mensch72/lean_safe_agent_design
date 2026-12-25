@@ -29,8 +29,9 @@ variable {K : Type} {Sg : Responsibility.Sig} {O : Type}
 /-- every tree has a leaf.
 
 * `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `t`: the tree
 
-For a tree `t` (the unnamed argument), the result is a position `q` of `t` and an outcome `o` with
+The result is a position `q` of `t` and an outcome `o` with
 `q.outcome? = some o`. -/
 theorem exists_leaf : ∀ t : Responsibility.GTree Sg O K,
     ∃ (q : Responsibility.Path t) (o : O), q.outcome? = some o
@@ -332,8 +333,8 @@ theorem countLabel_eq_two :
 end TwoDraws
 
 /-- **complete information about the history alone does not give the library's complete
-information.**  In `TwoDraws` the label determines the history before the move, but not the draw, and
-it is at two nodes of the tree view.  The result is `¬ CompleteInformationCounts`. -/
+information.**  In `TwoDraws` the label determines the history before the move, but not the draw,
+and it is at two nodes of the tree view.  The result is `¬ CompleteInformationCounts`. -/
 theorem not_CompleteInformationCounts : ¬ CompleteInformationCounts := by
   intro h
   have h1 := h TwoDraws.sig TwoDraws.St TwoDraws.game TwoDraws.opened TwoDraws.prof .s0 {()}
