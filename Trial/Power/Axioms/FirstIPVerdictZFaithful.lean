@@ -14,6 +14,8 @@ components, and the axioms (I7-Zr) and (I7-Sr) ask additivity there all the same
   components are read off from the product (`paperGAC_par_static`, `paperGAC_par_decided`);
 * **(I7-Zf)**, **(I7-Sf)**, `AxiomI7ZGenFaithful`, `AxiomI7SGenFaithful`: (I7-Zr) and (I7-Sr) for
   such components only;
+* **(I6-Dr)**, `AxiomI6DGenRel`: (I6-D) for relevant humans only: the record's laws say nothing of
+  the conditioned policies of the other movers;
 * **`coverageExactDomain`**: the coverage domain with the laws of the record and exact cut clocks
   (`EventGameForm.ExactWaits`), where the capabilities of relevant humans lie in `[0, 1]`;
 * **`FirstTheoremIPZFaithful`**: the claim with these axioms on this domain; the named hypothesis
@@ -215,22 +217,51 @@ def AxiomI7SGenFaithful (I : IPObject K) (𝒟 : GenDomain K) : Prop :=
         h (x₁, x₂, .fresh)
       = I.val W₁ H₁ π₁ h x₁ + I.val W₂ H₂ π₂ (μ h) x₂
 
+/-- **(I6-Dr), (I6-D) for relevant humans**: `AxiomI6D` where `h` is relevant at `x₁` and `x₂`, and
+`h'` at `x₁'` and `x₂'`.  Why this form: the laws of the record (`HumanModel.WF`) make `H.cond h a`
+a policy only for relevant humans; for another mover it may charge actions outside the menu, whose
+landings the laws of the form do not bind, and the capability before a wait is then not the
+discounted capability after it, so that (I6-D) and the separable form contradict each other
+[by hand].
+In a formula: if `I(x₂) < I(x₂')`, and `x₁`, `x₁'` wait the same duration `d ≥ 0` under nobody's
+influence and then move to `x₂`, `x₂'` for sure, each lying in a goal of its own, then
+`I(x₁) < I(x₁')`, for relevant humans.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
+* `I`: individual power on the general layer (level I), the object the axiom constrains
+* `𝒟`: the domain on the general layer on which the axiom is asked
+
+The result is the proposition that `I` meets (I6-Dr) on `𝒟`. -/
+def AxiomI6DGenRel (I : IPObject K) (𝒟 : GenDomain K) : Prop :=
+  ∀ {S : GameSig} {Γ X : Type} [DecidableEq X] (W : WorldModel S X K)
+    (H : HumanModel S (GoalSet Γ Γ X K) Γ X K) (π : Profile S K) (h : S.M) (x₁ x₂ : X)
+    {S' : GameSig} {Γ' X' : Type} [DecidableEq X'] (W' : WorldModel S' X' K)
+    (H' : HumanModel S' (GoalSet Γ' Γ' X' K) Γ' X' K) (π' : Profile S' K) (h' : S'.M)
+    (x₁' x₂' : X') (d : K),
+    𝒟 W H π → 𝒟 W' H' π' → h ∈ H.relevant x₁ → h ∈ H.relevant x₂ → h' ∈ H'.relevant x₁' →
+    h' ∈ H'.relevant x₂' → 0 ≤ d →
+    W.toEventGameForm.WaitsThen x₁ x₂ d → W'.toEventGameForm.WaitsThen x₁' x₂' d →
+    H.OwnGoalAt h x₁ → H'.OwnGoalAt h' x₁' →
+    I.val W H π h x₂ < I.val W' H' π' h' x₂' →
+    I.val W H π h x₁ < I.val W' H' π' h' x₁'
+
 /-- **Proposition 2 in the world model with continuous time, for relevant humans, faithful pairs
 and exact waits** (the repair of `FirstTheoremIPZRel` and `FirstTheoremIPZRelRec`, ruling 112): the
-claim `FirstTheoremIPZRel` with (I7-Zf) and (I7-Sf) in place of (I7-Zr) and (I7-Sr), on
-`coverageExactDomain` in place of `coverageDomain`, and without the named hypothesis Q3, which is
-a theorem.
+claim `FirstTheoremIPZRel` with (I7-Zf), (I7-Sf) and (I6-Dr) in place of (I7-Zr), (I7-Sr) and
+(I6-D), on `coverageExactDomain` in place of `coverageDomain`, and without the named hypothesis Q3,
+which is a theorem.
 
 The claim has no parameters; inside it, for every `I`, every rate `ω > 0` and robot discount `dr`,
 with `C = paperGAC (RuleFamily.paper dr (Discount.ofRate ω))` on `coverageExactDomain`: (a) the
 separable form and (I7-Zf) give `IPPaperFormGenRel C I coverageExactDomain 0`; (b) the separable
-form, (I7-Sf) and (I6-D) give the same.  Its conclusion is the conjunction of (a) and (b). -/
+form, (I7-Sf) and (I6-Dr) give the same.  Its conclusion is the conjunction of (a) and (b). -/
 def FirstTheoremIPZFaithful : Prop :=
   ∀ (I : IPObject ℝ) (ω : ℝ) (dr : Discount ℝ), 0 < ω →
     let C := paperGAC (RuleFamily.paper dr (Discount.ofRate ω))
     (IPSeparableGen C I coverageExactDomain → AxiomI7ZGenFaithful I coverageExactDomain →
       IPPaperFormGenRel C I coverageExactDomain 0) ∧
     (IPSeparableGen C I coverageExactDomain → AxiomI7SGenFaithful I coverageExactDomain →
-      AxiomI6D I coverageExactDomain → IPPaperFormGenRel C I coverageExactDomain 0)
+      AxiomI6DGenRel I coverageExactDomain → IPPaperFormGenRel C I coverageExactDomain 0)
 
 end SafeAgents

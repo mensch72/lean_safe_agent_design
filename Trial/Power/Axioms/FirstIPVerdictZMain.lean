@@ -3,7 +3,7 @@ import Trial.Power.Axioms.FirstIPVerdictZProof
 /-!
 # `FirstTheoremIPZFaithful`: the wait, the two functions, and the theorem
 
-* `IPZGadget.order_wait`: (I6-D) keeps the order of the sums `f x + f y` under every factor
+* `IPZGadget.order_wait`: (I6-Dr) keeps the order of the sums `f x + f y` under every factor
   `e^(−ω d₀)`;
 * `outer_of_multiples`, `inner_of_product`: the outer function is `λ log₂ (· / f 1)` on
   `[f 1, ∞)`, the inner function is `f 1 · x^ζ` on `[0, 1]`;
@@ -19,31 +19,39 @@ namespace IPZGadget
 
 /-! ### The wait -/
 
-/-- the target states of the goals of the wait: `none` is the state `wait` alone, `some b` is
-`hit`.
+/-- the target states of the goals of the wait: `none` is the state `wait` alone, `some none` every
+other state, `some (some b)` is `hit`.
 
 * The arguments are the goal and the state, by cases.
 
 The result is whether the state lies in the goal. -/
-def waitTarget : Option Bool → St → Bool
+def waitTarget : Option (Option Bool) → St → Bool
   | none, x => decide (x = .wait)
-  | some _, x => decide (x = .hit)
+  | some none, x => decide (x ≠ .wait)
+  | some (some _), x => decide (x = .hit)
 
-/-- the probabilities of the goals of the wait: `x` for `some false`, `y` for `some true`.
+/-- the probabilities of the goals of the wait: `x` for `some (some false)`, `y` for
+`some (some true)`.
 
 * `x`, `y`: the two probabilities
 * The last argument is the aim, by cases.
 
 The result is the probability of the choice `true`. -/
-def waitProbs (x y : ℝ) : Option Bool → ℝ
-  | none => 0
-  | some b => if b then y else x
+def waitProbs (x y : ℝ) : Option (Option Bool) → ℝ
+  | some (some b) => if b then y else x
+  | _ => 0
+
+/-- the goals of the wait.
+
+It has no parameters; the result is the list of the four goals. -/
+def waitGoals : List (Option (Option Bool)) :=
+  [none, some none, some (some false), some (some true)]
 
 section Wait
 
 variable {dr : Discount ℝ} {ω : ℝ} {I : IPObject ℝ} {f F : ℝ → ℝ}
 
-/-- The gadget with a wait lies in `coverageExactDomain`, with no relevant human.
+/-- The gadget with a wait lies in `coverageExactDomain`, with the human relevant at every state.
 
 * `d₀`: the duration of the wait (implicit)
 * `h₀`: `0 ≤ d₀`
@@ -53,19 +61,23 @@ variable {dr : Discount ℝ} {ω : ℝ} {I : IPObject ℝ} {f F : ℝ → ℝ}
 The result is its membership. -/
 theorem mem_wait {d₀ : ℝ} (h₀ : 0 ≤ d₀) {x y : ℝ} (hx : x ∈ Icc (0 : ℝ) 1)
     (hy : y ∈ Icc (0 : ℝ) 1) :
-    coverageExactDomain (world d₀ 0)
-      (record false [none, some false, some true] waitTarget (waitProbs x y)) prof :=
-  mem (world_wf h₀ le_rfl) (world_exact d₀ 0) false _ _ _ (by simp)
+    coverageExactDomain (world d₀ 0) (record true waitGoals waitTarget (waitProbs x y)) prof :=
+  mem (world_wf h₀ le_rfl) (world_exact d₀ 0) true _ _ _ (by simp [waitGoals])
     (fun a _ => by
-      rcases a with _ | _ | _
+      rcases a with _ | _ | _ | _
+      · exact ⟨le_rfl, zero_le_one⟩
       · exact ⟨le_rfl, zero_le_one⟩
       · exact hx
       · exact hy)
-    fun h => absurd h (by simp)
+    fun _ x => by
+      by_cases h : x = .wait
+      · exact ⟨none, by simp [waitGoals], decide_eq_true h⟩
+      · exact ⟨some none, by simp [waitGoals], decide_eq_true h⟩
 
 /-- **The power of the human at `root` and at `wait`** in the gadget with a wait `d₀`, for the goal
-`wait` and two goals `hit` of the probabilities `x`, `y`: `F (f x + f y)` at `root` and
-`F (f 1 + (f (c x) + f (c y)))` at `wait`, with `c = e^(−ω d₀)`.
+`wait`, the goal of every other state, and two goals `hit` of the probabilities `x`, `y`:
+`F (f 1 + (f x + f y))` at `root` and `F (f 1 + (f c + (f (c x) + f (c y))))` at `wait`, with
+`c = e^(−ω d₀)`.
 
 * `dr`, `ω`, `I`, `f`, `F`: the data of the sum form (implicit)
 * `hsum`: the sum form of `I` on `coverageExactDomain`
@@ -79,44 +91,55 @@ The result is the conjunction of the two values. -/
 theorem power_wait (hsum : IPSumFormGen (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))) I
     coverageExactDomain f F) (hf0 : f 0 = 0) {d₀ : ℝ} (h₀ : 0 ≤ d₀) {x y : ℝ}
     (hx : x ∈ Icc (0 : ℝ) 1) (hy : y ∈ Icc (0 : ℝ) 1) :
-    I.val (world d₀ 0) (record false [none, some false, some true] waitTarget (waitProbs x y)) prof
-        false .root = F (f x + f y) ∧
-      I.val (world d₀ 0) (record false [none, some false, some true] waitTarget (waitProbs x y))
-        prof false .wait
-        = F (f 1 + (f (expFactor ω d₀ * x) + f (expFactor ω d₀ * y))) := by
-  have hr : ∀ a, (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))).val (world d₀ 0)
-      (record false [none, some false, some true] waitTarget (waitProbs x y)) prof false a .root
-      = waitProbs x y a := by
-    intro a
-    refine (cap_root h₀ le_rfl dr ω false _ waitTarget (waitProbs x y) false a (by
-      rcases a with _ | _ <;> simp [waitTarget])).trans ?_
+    I.val (world d₀ 0) (record true waitGoals waitTarget (waitProbs x y)) prof false .root
+        = F (f 1 + (f x + f y)) ∧
+      I.val (world d₀ 0) (record true waitGoals waitTarget (waitProbs x y)) prof false .wait
+        = F (f 1 + (f (expFactor ω d₀)
+            + (f (expFactor ω d₀ * x) + f (expFactor ω d₀ * y)))) := by
+  have hr0 : (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))).val (world d₀ 0)
+      (record true waitGoals waitTarget (waitProbs x y)) prof false none .root = 0 := by
+    refine (cap_root h₀ le_rfl dr ω true _ waitTarget (waitProbs x y) false none (by
+      simp [waitTarget])).trans ?_
+    simp [waitTarget]
+  have hr1 : (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))).val (world d₀ 0)
+      (record true waitGoals waitTarget (waitProbs x y)) prof false (some none) .root = 1 :=
+    cap_one _ _ _ _ _ _ _ _ _ (by simp [waitTarget])
+  have hr2 : ∀ b, (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))).val (world d₀ 0)
+      (record true waitGoals waitTarget (waitProbs x y)) prof false (some (some b)) .root
+      = if b then y else x := by
+    intro b
+    refine (cap_root h₀ le_rfl dr ω true _ waitTarget (waitProbs x y) false (some (some b)) (by
+      simp [waitTarget])).trans ?_
     rw [expFactor_zero, one_mul]
-    rcases a with _ | _ <;> simp [waitTarget, waitProbs]
+    simp [waitTarget, waitProbs]
   have hw : ∀ b, (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))).val (world d₀ 0)
-      (record false [none, some false, some true] waitTarget (waitProbs x y)) prof false (some b)
-        .wait = expFactor ω d₀ * waitProbs x y (some b) := fun b =>
-    (cap_wait h₀ le_rfl dr ω false _ waitTarget (waitProbs x y) false (some b) (by
-      simp [waitTarget])).trans (congrArg _ (hr (some b)))
+      (record true waitGoals waitTarget (waitProbs x y)) prof false (some b) .wait
+      = expFactor ω d₀ * (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))).val (world d₀ 0)
+        (record true waitGoals waitTarget (waitProbs x y)) prof false (some b) .root := fun b =>
+    cap_wait h₀ le_rfl dr ω true _ waitTarget (waitProbs x y) false (some b) (by
+      cases b <;> simp [waitTarget])
   have h1 : (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))).val (world d₀ 0)
-      (record false [none, some false, some true] waitTarget (waitProbs x y)) prof false none .wait
-      = 1 := cap_one _ _ _ _ _ _ _ _ _ (by simp [waitTarget])
+      (record true waitGoals waitTarget (waitProbs x y)) prof false none .wait = 1 :=
+    cap_one _ _ _ _ _ _ _ _ _ (by simp [waitTarget])
+  have hn : waitGoals.Nodup := by simp [waitGoals]
   constructor
-  · refine (hsum (world d₀ 0) _ prof false .root [none, some false, some true] (mem_wait h₀ hx hy)
-      (by simp) fun _ => Iff.rfl).trans (congrArg F ?_)
-    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
-    refine (congrArg₂ (· + ·) (congrArg f (hr none)) (congrArg₂ (· + ·)
-      (congrArg f (hr (some false))) (congrArg f (hr (some true))))).trans ?_
-    simp [waitProbs, hf0]
-  · refine (hsum (world d₀ 0) _ prof false .wait [none, some false, some true] (mem_wait h₀ hx hy)
-      (by simp) fun _ => Iff.rfl).trans (congrArg F ?_)
-    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
+  · refine (hsum (world d₀ 0) _ prof false .root waitGoals (mem_wait h₀ hx hy) hn
+      fun _ => Iff.rfl).trans (congrArg F ?_)
+    simp only [waitGoals, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
+    refine (congrArg₂ (· + ·) (congrArg f hr0) (congrArg₂ (· + ·) (congrArg f hr1)
+      (congrArg₂ (· + ·) (congrArg f (hr2 false)) (congrArg f (hr2 true))))).trans ?_
+    simp [hf0]
+  · refine (hsum (world d₀ 0) _ prof false .wait waitGoals (mem_wait h₀ hx hy) hn
+      fun _ => Iff.rfl).trans (congrArg F ?_)
+    simp only [waitGoals, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
     refine (congrArg₂ (· + ·) (congrArg f h1) (congrArg₂ (· + ·)
-      (congrArg f (hw false)) (congrArg f (hw true)))).trans ?_
-    simp [waitProbs]
+      (congrArg f ((hw none).trans (congrArg _ hr1))) (congrArg₂ (· + ·)
+      (congrArg f ((hw (some false)).trans (congrArg _ (hr2 false))))
+      (congrArg f ((hw (some true)).trans (congrArg _ (hr2 true))))))).trans ?_
+    simp
 
-/-- **(I6-D) keeps the order of the sums under every factor** `c = e^(−ω d₀)`: if
-`f x + f y < f x' + f y'` for two pairs in `[0, 1]` with `0 < f x + f y`, then
-`f (c x) + f (c y) < f (c x') + f (c y')`.
+/-- **(I6-Dr) keeps the order of the sums under every factor** `c = e^(−ω d₀)`: if
+`f x + f y < f x' + f y'` for two pairs in `[0, 1]`, then `f (c x) + f (c y) < f (c x') + f (c y')`.
 
 * `dr`, `ω`, `I`, `f`, `F`: the data of the sum form (implicit)
 * `hsum`: the sum form of `I` on `coverageExactDomain`
@@ -124,48 +147,53 @@ theorem power_wait (hsum : IPSumFormGen (paperGAC (RuleFamily.paper dr (Discount
 * `hnn`: `f` is not negative on `[0, 1]`
 * `hF`: `F` is strictly increasing on the positive reals
 * `hf1`: `0 < f 1`
-* `hD`: (I6-D) for `I` on `coverageExactDomain`
+* `hD`: (I6-Dr) for `I` on `coverageExactDomain`
 * `hω`: `0 < ω`
 * `d₀`: the duration of the wait (implicit)
 * `h₀`: `0 ≤ d₀`
 * `x`, `y`, `x'`, `y'`: the two pairs (implicit)
 * `hx`, `hy`, `hx'`, `hy'`: they lie in `[0, 1]`
-* `hpos`: `0 < f x + f y`
 * `hlt`: `f x + f y < f x' + f y'`
 
 The result is the order of the scaled sums. -/
 theorem order_wait (hsum : IPSumFormGen (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))) I
     coverageExactDomain f F) (hf0 : f 0 = 0) (hnn : ∀ x ∈ Icc (0 : ℝ) 1, 0 ≤ f x)
-    (hF : StrictMonoOn F (Ioi 0)) (hf1 : 0 < f 1) (hD : AxiomI6D I coverageExactDomain)
+    (hF : StrictMonoOn F (Ioi 0)) (hf1 : 0 < f 1) (hD : AxiomI6DGenRel I coverageExactDomain)
     (hω : 0 < ω) {d₀ : ℝ} (h₀ : 0 ≤ d₀) {x y x' y' : ℝ} (hx : x ∈ Icc (0 : ℝ) 1)
     (hy : y ∈ Icc (0 : ℝ) 1) (hx' : x' ∈ Icc (0 : ℝ) 1) (hy' : y' ∈ Icc (0 : ℝ) 1)
-    (hpos : 0 < f x + f y) (hlt : f x + f y < f x' + f y') :
+    (hlt : f x + f y < f x' + f y') :
     f (expFactor ω d₀ * x) + f (expFactor ω d₀ * y)
       < f (expFactor ω d₀ * x') + f (expFactor ω d₀ * y') := by
   obtain ⟨r, w⟩ := power_wait hsum hf0 h₀ hx hy
   obtain ⟨r', w'⟩ := power_wait hsum hf0 h₀ hx' hy'
-  have hown : ∀ u v, (record false [none, some false, some true] waitTarget
-      (waitProbs u v)).OwnGoalAt false St.wait := fun u v =>
-    ⟨none, by simp [record, GoalSet.listed], rfl, fun g _ hne => by
-      rcases g with _ | b
+  have hown : ∀ u v, (record true waitGoals waitTarget (waitProbs u v)).OwnGoalAt false St.wait :=
+    fun u v => ⟨none, by simp [record, GoalSet.listed, waitGoals], rfl, fun g _ hne => by
+      rcases g with _ | _ | b
       · exact absurd rfl hne
+      · exact ⟨_, rfl, by simp [waitTarget]⟩
       · exact ⟨_, rfl, by simp [waitTarget]⟩⟩
-  have h := hD (world d₀ 0) (record false [none, some false, some true] waitTarget
-    (waitProbs x y)) prof false .wait .root (world d₀ 0) (record false [none, some false, some true]
-    waitTarget (waitProbs x' y')) prof false .wait .root d₀ (mem_wait h₀ hx hy)
-    (mem_wait h₀ hx' hy') h₀ (waitsThen d₀ 0) (waitsThen d₀ 0) (hown x y) (hown x' y')
-    (by rw [r, r']; exact hF hpos (hpos.trans hlt) hlt)
+  have hs : 0 < f 1 + (f x + f y) := by linarith [hnn x hx, hnn y hy]
+  have hs' : f 1 + (f x + f y) < f 1 + (f x' + f y') := by linarith
+  have h := hD (world d₀ 0) (record true waitGoals waitTarget (waitProbs x y)) prof false .wait
+    .root (world d₀ 0) (record true waitGoals waitTarget (waitProbs x' y')) prof false .wait .root
+    d₀ (mem_wait h₀ hx hy) (mem_wait h₀ hx' hy') (List.mem_singleton.2 rfl)
+    (List.mem_singleton.2 rfl) (List.mem_singleton.2 rfl) (List.mem_singleton.2 rfl) h₀
+    (waitsThen d₀ 0) (waitsThen d₀ 0) (hown x y) (hown x' y')
+    (by
+      rw [r, r']
+      exact hF hs (mem_Ioi.2 (hs.trans hs')) hs')
   rw [w, w'] at h
-  have hc : ∀ u ∈ Icc (0 : ℝ) 1, expFactor ω d₀ * u ∈ Icc (0 : ℝ) 1 := fun u hu =>
-    unitInterval.mul_mem ⟨(expFactor_pos _ _).le, expFactor_le_one hω.le h₀⟩ hu
-  have hp : ∀ u ∈ Icc (0 : ℝ) 1, ∀ v ∈ Icc (0 : ℝ) 1,
-      0 < f 1 + (f (expFactor ω d₀ * u) + f (expFactor ω d₀ * v)) := fun u hu v hv => by
-    have := hnn _ (hc u hu)
-    have := hnn _ (hc v hv)
-    linarith
+  have hc1 : expFactor ω d₀ ∈ Icc (0 : ℝ) 1 :=
+    ⟨(expFactor_pos _ _).le, expFactor_le_one hω.le h₀⟩
+  have hc : ∀ u ∈ Icc (0 : ℝ) 1, 0 ≤ f (expFactor ω d₀ * u) := fun u hu =>
+    hnn _ (unitInterval.mul_mem hc1 hu)
+  have hp : ∀ u ∈ Icc (0 : ℝ) 1, ∀ v ∈ Icc (0 : ℝ) 1, 0 < f 1 + (f (expFactor ω d₀)
+      + (f (expFactor ω d₀ * u) + f (expFactor ω d₀ * v))) := fun u hu v hv => by
+    linarith [hc u hu, hc v hv, hnn _ hc1]
   by_contra hn
-  have hle : f 1 + (f (expFactor ω d₀ * x') + f (expFactor ω d₀ * y'))
-      ≤ f 1 + (f (expFactor ω d₀ * x) + f (expFactor ω d₀ * y)) := by linarith
+  have hle : f 1 + (f (expFactor ω d₀) + (f (expFactor ω d₀ * x') + f (expFactor ω d₀ * y')))
+      ≤ f 1 + (f (expFactor ω d₀) + (f (expFactor ω d₀ * x) + f (expFactor ω d₀ * y))) := by
+    linarith [not_lt.1 hn]
   exact absurd h (not_lt.2 (hF.monotoneOn (hp x' hx' y' hy') (hp x hx y hy) hle))
 
 end Wait
@@ -189,8 +217,8 @@ theorem inner_one_pos (hfm : StrictMonoOn f (Icc 0 1)) (hf0 : f 0 = 0) : 0 < f 1
   have := hfm ⟨le_refl (0 : ℝ), zero_le_one⟩ ⟨zero_le_one, le_refl (1 : ℝ)⟩ zero_lt_one
   rwa [hf0] at this
 
-/-- **The outer function from the multiples**: if `F (m (f y + k f 1)) = F (f y + k f 1) + F (m f 1)`
-for `k, m ≥ 1` and `y ∈ [0, 1)`, then `F X = λ log₂ (X / f 1)` for `X ≥ f 1`, for some `λ > 0`.
+/-- **The outer function from the multiples**: if
+`F (m (f y + k f 1)) = F (f y + k f 1) + F (m f 1)` for `k, m ≥ 1` and `y ∈ [0, 1)`, then `F X = λ log₂ (X / f 1)` for `X ≥ f 1`, for some `λ > 0`.
 Every `X ≥ f 1` is `f y + k f 1` for `k = ⌊X / f 1⌋` and some `y ∈ [0, 1)`.
 
 * `f`, `F`: the inner and the outer function (implicit)
@@ -284,8 +312,8 @@ theorem exists_wait {ω : ℝ} (hω : 0 < ω) {c : ℝ} (h0 : 0 < c) (h1 : c < 1
 
 /-! ### The last step and the theorem -/
 
-/-- **Formula (2) on `coverageExactDomain` from the two functions**: the hypotheses `hC` and `hge` of
-`ipPaperFormGenRel_of_forms`, for relevant humans, are theorems there (`paperGAC_mem_Icc`,
+/-- **Formula (2) on `coverageExactDomain` from the two functions**: the hypotheses `hC` and `hge`
+of `ipPaperFormGenRel_of_forms`, for relevant humans, are theorems there (`paperGAC_mem_Icc`,
 `one_le_sum_paperGAC`).
 
 * `dr`: the discount of the robot (implicit)
@@ -322,7 +350,7 @@ theorem ipPaperFormGenRel_of_exact {dr : Discount ℝ} {ω : ℝ} (hω : 0 ≤ �
 
 /-- **`FirstTheoremIPZFaithful` holds** [proved]: on the coverage domain with the laws of the record
 and exact waits, (a) the separable form and (I7-Zf), or (b) the separable form, (I7-Sf) and
-(I6-D), give the EMPO paper's formula (2) with `λ, ζ > 0` for relevant humans.
+(I6-Dr), give the EMPO paper's formula (2) with `λ, ζ > 0` for relevant humans.
 
 It has no parameters; the result is the claim. -/
 theorem firstTheoremIPZFaithful : FirstTheoremIPZFaithful := by
@@ -369,15 +397,13 @@ theorem firstTheoremIPZFaithful : FirstTheoremIPZFaithful := by
     obtain ⟨lam, hlam, hF⟩ := outer_of_multiples hfc hfm hf0 hFc hFm fun k m hk hm y hy => by
       obtain ⟨d, p, hd, hp, rfl⟩ := hreal y hy
       exact IPZGadget.eq_static hsum hS k m hk hm hd.le hp
-    obtain ⟨α, ζ, hζ, hf⟩ := SMPowMono.power_of_scale hfc hfm hf0 fun c hc0 hc1 x y x' y' h h' hlt => by
+    obtain ⟨α, ζ, hζ, hf⟩ := SMPowMono.power_of_scale hfc hfm hf0 fun c hc0 hc1 x y x' y' h h'
+        hlt => by
       obtain ⟨d, hd, rfl⟩ := exists_wait hω hc0 hc1
       have hx : x ∈ Icc (0 : ℝ) 1 := ⟨h.1, h.2.1.trans h.2.2.2⟩
       have hy : y ∈ Icc (0 : ℝ) 1 := ⟨h.2.2.1.le, h.2.2.2⟩
-      have hypos : 0 < f y := by
-        rw [← hf0]
-        exact hfm ⟨le_rfl, zero_le_one⟩ hy h.2.2.1
       exact IPZGadget.order_wait hsum hf0 hnn hFm hα hD hω hd.le hx hy
-        ⟨h'.1, h'.2.1.trans h'.2.2.2⟩ ⟨h'.2.2.1.le, h'.2.2.2⟩ (by linarith [hnn x hx]) hlt
+        ⟨h'.1, h'.2.1.trans h'.2.2.2⟩ ⟨h'.2.2.1.le, h'.2.2.2⟩ hlt
     exact ipPaperFormGenRel_of_exact hω.le hlam hζ hα hsum (hone hf) hF
 
 end SafeAgents

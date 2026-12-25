@@ -12,7 +12,7 @@ and the product formula, `F (k m α + k f q + m f y + f (y q)) = F (k α + f y) 
 `α f (y q) = f y · f q`, hence `f` is a power (`power_of_mul`).
 
 Part (b): the gadget in parallel with a static component with `m` goals gives the first equation;
-the gadget with a wait gives, by (I6-D), that the order of the sums `f x + f y` is kept under every
+the gadget with a wait gives, by (I6-Dr), that the order of the sums `f x + f y` is kept under every
 factor `e^(−ω d₀)`, hence `f` is a power (`power_of_scale`).
 -/
 
@@ -144,7 +144,7 @@ theorem mem_goals (k : ℕ) (hk : 1 ≤ k) {d : ℝ} (hd : 0 ≤ d) {q : ℝ} (h
     coverageExactDomain (world 0 d) (record true (goals k) target (probs q)) prof :=
   mem (world_wf le_rfl hd) (world_exact 0 d) true _ _ _ (goals_nodup k)
     (fun a _ => by cases a <;> simp [probs, hq.1, hq.2])
-    fun _ => ⟨some ⟨0, hk⟩, by simp [goals], fun _ => rfl⟩
+    fun _ _ => ⟨some ⟨0, hk⟩, by simp [goals], rfl⟩
 
 /-- The capabilities of the first family at `root`: 1 for `some i`, `e^(−ω d) q` for `none`.
 
@@ -183,7 +183,7 @@ def stillRecord (m : ℕ) : HumanModel sig (GoalSet (Fin m) (Fin m) Unit ℝ) (F
 The result is its membership. -/
 theorem mem_still (m : ℕ) (hm : 1 ≤ m) : coverageExactDomain still (stillRecord m) prof :=
   mem still_wf (fun _ h => (still_not_charges h.1).elim) true _ _ _ (List.nodup_finRange m)
-    (fun _ _ => ⟨le_rfl, zero_le_one⟩) fun _ => ⟨⟨0, hm⟩, List.mem_finRange _, fun _ => rfl⟩
+    (fun _ _ => ⟨le_rfl, zero_le_one⟩) fun _ _ => ⟨⟨0, hm⟩, List.mem_finRange _, rfl⟩
 
 /-! ### The powers of the components and of the pairs under the sum form -/
 

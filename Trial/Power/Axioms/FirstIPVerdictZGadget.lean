@@ -294,20 +294,20 @@ signature of the gadget, with the record of the gadget.
 * `rel`, `gl`, `tg`, `p`: the data of the record
 * `hn`: the list of the goals has no repetitions
 * `hp`: `p a ∈ [0, 1]` for the listed goals
-* `hc`: if the human is relevant, some listed goal contains every state
+* `hc`: if the human is relevant, every state lies in a listed goal
 
 The result is the membership of `(W, record rel gl tg p, prof)`. -/
 theorem mem {X : Type} {W : WorldModel sig X ℝ} (hW : W.WF)
     (hE : W.toEventGameForm.ExactWaits) (rel : Bool) (gl : List Γ) (tg : Γ → X → Bool)
     (p : Γ → ℝ) (hn : gl.Nodup) (hp : ∀ a ∈ gl, p a ∈ Set.Icc (0 : ℝ) 1)
-    (hc : rel = true → ∃ g ∈ gl, ∀ x, tg g x = true) :
+    (hc : rel = true → ∀ x, ∃ g ∈ gl, tg g x = true) :
     coverageExactDomain W (record rel gl tg p) prof := by
   refine ⟨⟨⟨hW, prof_isPolicy, fun _ => ⟨gl, hn, fun _ => Iff.rfl⟩, fun _ _ _ => ⟨⟨_, rfl⟩, rfl⟩,
     fun x h hh => ?_⟩, record_wf _ rel gl tg p hp⟩, hE⟩
   cases rel
   · simp [record] at hh
-  · obtain ⟨g, hg, hx⟩ := hc rfl
-    exact ⟨g, tg g, hg, rfl, hx x⟩
+  · obtain ⟨g, hg, hx⟩ := hc rfl x
+    exact ⟨g, tg g, hg, rfl, hx⟩
 
 /-! ### The capabilities -/
 
