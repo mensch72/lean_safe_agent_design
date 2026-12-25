@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 21:31 UTC)
+## Resume here (25 December 2026, 21:54 UTC)
 
-- **State.** `main` is at merge batch 43 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 44 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have a first round; of Stage 4 task
@@ -19,23 +19,24 @@ Keep this file current: update it whenever the state changes, and push.
   open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
-  no agent; the main session writes the family of metrics between the two of batch 43 (new file
-  `Trial/GoalFree/Between.lean` of the main checkout, not in `main` yet, on the draft files
-  `Orders.lean` and `OrdersEnds.lean`), for batch 44. The helper sessions A and B are idle. After a
-  usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three
-  minutes after the resets at the full hour) starts the main session again; it is to follow the
-  minute of the resets if that moves.
-- **Next, in this order.** (1) What is left of ruling 122: for each order `β` between 0 and 1 a
-  metric that takes the mean of order `β` of the numbers of options after a seen lot (`betweenPower
-  β ζ r`): its axioms, its bounds, its limits at `β = 0` (the regularised empowerment) and `β = 1`
-  (`ζ` times the individual power), and whether the axioms single it out. Section 9 of the private
-  paper (`drafts/paper-power/`) has the results of batch 43 and went to the user at 21:24 UTC; its
-  paragraph on this family follows with batch 44. Optional: a theorem that links the closed-loop
-  capacity of `RevealingGoals/` with `klyubin` of a play. (2) The paper draft: the authors are open,
-  and the general readings of the axioms are to be entered. (3) The open points of the pool
-  (`notes/axiom-pool.md`, Section 9), and second rounds of the tasks 6.1 and 6.6 (their states in
-  `plan.md`). Without an owner: task 3.9; the eight claims at the end of the event with the repaired
-  axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of
+  agent GF4 (since 21:43 UTC; brief `drafts/briefs-2026-12-24/goal-free-5.md`, working copies in
+  `drafts/task-klyubin/gf4/`): the proof that the axioms with the mean of order `β` hold for no
+  other metrics than `betweenPower β ζ r`; its files in the main checkout are
+  `Trial/GoalFree/Mean*.lean`, and it may change `RegBasics`, `RegDraws`, `RegWords`, `RegCopies`
+  and `RegLots` there. The helper sessions A and B are idle. After a usage limit the container is
+  new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three minutes after the resets at the
+  full hour) starts the main session again; it is to follow the minute of the resets if that moves.
+- **Next, in this order.** (1) What is left of ruling 122: merge GF4's result; then one theorem for
+  the whole family, both ends included (`Trial/GoalFree/`, plan in `notes/goal-free.md`, Section
+  16): the common axioms and a seen lot that gives at least the mean in bits leave exactly the
+  metrics of Section 9, each with one triple `(β, ζ, r)`. Section 9 of the private paper
+  (`drafts/paper-power/`) has the results of batch 43 and went to the user at 21:24 UTC; its
+  paragraph on this family is to be brought up to date. Optional: a theorem that links the
+  closed-loop capacity of `RevealingGoals/` with `klyubin` of a play. (2) The paper draft: the
+  authors are open, and the general readings of the axioms are to be entered. (3) The open points of
+  the pool (`notes/axiom-pool.md`, Section 9), and second rounds of the tasks 6.1 and 6.6 (their
+  states in `plan.md`). Without an owner: task 3.9; the eight claims at the end of the event with
+  the repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of
   `notes/constrained-rules.md`, last section; the open points of `drafts/task-births/REPORT.md` (the
   mean per human and the critical level characterised); from S9A: exact beliefs for the Bayes
   filter, and soundness of macro aspirations from a relation of two models; the points under "What
@@ -77,7 +78,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 43 below.
+  of the merge batches 1 to 44 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -792,6 +793,14 @@ Keep this file current: update it whenever the state changes, and push.
   in one mean hold exactly for these two metrics; how well the outcome predicts the goal lies
   between a floor and the empowerment, and the regularised version has a lower bound by the
   individual power. Private: `drafts/task-klyubin/`.
+- **Merge batch 44 (25 December, GATE-OK at 21:54 UTC): a family of metrics between the two of batch
+  43.** `Trial/GoalFree/` (six files: `OrderMeans`, `Orders`, `OrdersChoice`, `Between`,
+  `BetweenOrder`, `BetweenEnds`; the main session; plan task 3.8 (h), ruling 122;
+  `notes/goal-free.md`, Section 9): for each `β` between 0 and 1 the metric `betweenPower β ζ r`
+  meets the five common axioms and takes, after a lot that is seen, the mean of order `β` of the
+  numbers of options; it grows with `β`, and its limits are the regularised empowerment for `β → 0`
+  and `ζ` times the individual power for `β → 1`. The note now cites Proposition 3 and Conjecture 1
+  of the public paper of Heitzig and Potham. Private: `drafts/task-klyubin/`.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

@@ -5024,7 +5024,9 @@ version. The goal-revelation inequalities of Ruiz-Serra, Gavenčiak and Heitzig,
 `RevealingGoals/`, are stated for situations too, on the user's question of 25 December ("did you
 also formalize the ruiz serra paper's inequalities?"). Defaults for objection: with volumes the
 residual entropy is taken relative to them, and the mean delay is charged at the rate `ζ r`; the
-goals are outcomes or disjoint sets of outcomes, equally likely.
+goals are outcomes or disjoint sets of outcomes, equally likely. Between the two metrics lies a
+family with one more number `β` in `(0, 1)`, the order of the mean after a lot that is seen
+(`betweenPower β ζ r`; `notes/goal-free.md`, Section 9).
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

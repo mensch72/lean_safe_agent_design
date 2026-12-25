@@ -31,6 +31,8 @@ Here the number of options is `2^X` for a metric `X` in bits.
   with a small chance to miss it (Section 11).
 * `E` and `E^ζ` fail the axiom on a lot in the place of a choice, and so does every metric that puts
   all situations in the same order as one of them (Sections 6 and 9).
+* Between `E^ζ` and `ζ I_h` lies a family of metrics with one more number `β` between 0 and 1, the
+  order of the mean that is taken after a lot that is seen (Section 9).
 * On the further axioms about volumes, delays and the number of plans, `I_h` and `E^ζ` agree for all
   numbers `ζ` and `r`. They differ where chance is averaged, and on a further plan that is for no
   outcome the surest way (Section 13).
@@ -188,7 +190,9 @@ outcomes of a single plan raises it from `−(ζ − 1)` to 0 (`not_unsteered_me
 **Compared with `I_h`:**
 
 * **`regKlyubinEmpowerment_le`.** `E^ζ ≤ log₂ ∑_y (max_a P(y | a))^ζ` for every menu and every
-  `ζ ≥ 0`. The right side is `ζ I_h` for volumes 1 and `r = 0`.
+  `ζ ≥ 0`. The right side is `ζ I_h` for volumes 1 and `r = 0`. For `ζ ≥ 1` this is the inequality
+  of Proposition 3 of Heitzig and Potham (2026; https://arxiv.org/abs/2608.08240), whose goals are
+  the single outcomes and whose individual power has no factor `1/ζ`.
 * **`regKlyubin_le`.** `regKlyubin ζ r S ≤ ζ · power ζ r S` for every situation, `ζ > 0` and real
   `r`.
 * **`regKlyubin_eq_of_certain`.** The two sides are equal if every plan leads to one outcome for
@@ -196,7 +200,8 @@ outcomes of a single plan raises it from `−(ζ − 1)` to 0 (`not_unsteered_me
 * **The range.** For menus with `k` outcomes and `ζ ≥ 1`, both sides of the first inequality lie
   between `−(ζ − 1) log₂ k` and `log₂ k`, and both reach both ends: the lower one with a single plan
   that leaves everything to an even lot, the upper one with a free choice among `k` sure outcomes
-  (`regKlyubinEmpowerment_ge`, `logb_sum_reach_le`, `…_even`, `…_pickOne`).
+  (`regKlyubinEmpowerment_ge`, `logb_sum_reach_le`, `…_even`, `…_pickOne`). For `ζ = 2` this is the
+  range `[−log₂ k, log₂ k]` that the appendix of that paper names.
 
 ## 9. One axiom apart: `ζ I_h` and `E^ζ`
 
@@ -229,6 +234,26 @@ orders the situations as `regKlyubin ζ r` does loses the same through every suc
 (`not_lotLoss_of_regOrder`); the two examples of Section 6 show it, since without chance all these
 metrics count sure outcomes.
 
+**Means of the orders between.** For a number `β` with `0 < β < 1`, the axiom `AxiomSeenLotMean β`
+asks for the mean of order `β` of the numbers of options after a lot that is seen:
+
+`2^(β X (lot γ S)) = ∑_c γ_c 2^(β X (S_c))`.
+
+One metric for each `ζ ≥ 1` and `r ≥ 0` meets it together with the five axioms
+(`betweenPower_axioms`). With `u_y = v_y^(1−ζ) e^(−ζ r d_y)`, `betweenPower β ζ r` is
+
+`X = (1/β) log₂ max_p ∑_y u_y^β (∑_a p_a P(y | a)^((1 + (ζ−1) β)/(1 − β)))^(1 − β)`,
+
+the greatest value over the laws `p` on the plans. These metrics lie between the two others:
+
+* **The order.** `betweenPower β ζ r` does not fall if `β` grows (`betweenPower_mono`), and
+  `regKlyubin ζ r ≤ betweenPower β ζ r ≤ ζ · power ζ r` (`regKlyubin_le_betweenPower`,
+  `betweenPower_le_power`).
+* **The ends.** The left side is the limit for `β → 0` and the right side the limit for `β → 1`
+  (`betweenPower_zero`, `tendsto_betweenPower_one`).
+* **Sure outcomes.** One sure outcome of volume `v` after the delay `d` has the same value for all
+  `β`, `−(ζ − 1) log₂ v − ζ r log₂ e · d` (`betweenPower_sure`).
+
 ## 10. Several rounds
 
 `courses T` is the situation of a play `T` over several rounds in which the person may stop at every
@@ -248,7 +273,10 @@ place, as in the published note. All results are in `RoundsCapacity.lean`.
   before it `max_p (I(p) + ∑_a p_a (c_a + γ ∑_y P(y | a) E_y))`. For volumes 1 and delays 0, `c_a`
   is minus `ζ − 1` times the entropy of the waypoint given the act. **`roundsCapacity_le`**: for
   `0 ≤ γ ≤ 1` and `ζ ≥ 0` this is at most `log₂ V`, whatever the number of rounds. With `γ = 1` it
-  is the regularised version of whole courses to the end (`roundsCapacity_one`).
+  is the regularised version of whole courses to the end (`roundsCapacity_one`). This recursion is
+  the metric of Conjecture 1 of Heitzig and Potham (2026), which expects such an inequality for a
+  suitable set of goals. The theorem gives one for plays that end: the goals are the courses of play
+  up to a stop.
 
 The count `V` has one term for each course up to a stop. This matters: with one term for each state
 in the place of one for each course, the last inequality fails if courses can merge. With `n` rounds
@@ -390,6 +418,15 @@ the axiom on options fixes the factor.
 upper bound `max_a (D(P(· | a) ‖ q) + c_a)` for the capacity with the worth `c_a` of the plans. The
 law with `q_y` in proportion to `v_y^(1−ζ) (e^(−r d_y) m_y)^ζ` gives `ζ I_h`.
 
+**The family with the mean of order `β`** (`Orders*.lean`, `Between*.lean`). With
+`z = 1 + (ζ − 1) β`, the sum under `max_p` is `∑_y u_y^β M_y^z`, where `M_y` is the mean of order
+`z / (1 − β)` of the chances `P(y | a)` under `p` (`betweenSum_eq_orderSum`). A best `p` exists.
+For two situations one after the other the greatest values multiply, by a recursion over the first
+outcome (`orderValue_andThen`). The ends follow from the characterisations: since the family is
+monotone in `β` and bounded, both limits exist; the axioms carry over to them, and the mean of order
+`β` becomes the one in bits or the arithmetic one; so each limit is a metric of the known form, and
+the sure outcomes fix its two numbers.
+
 **The bits leave only `klyubin`, and with options that add up only `regKlyubin ζ r`** (`Bits*.lean`,
 `Reg*.lean`). Both use many independent copies of a situation. *Not more*: with public random
 numbers a free choice among about `2^(n E)` sure outcomes imitates `n` copies, up to a small error.
@@ -409,9 +446,10 @@ match the law of the plan on the `n` copies.
   theorem, Bennett, Shor, Smolin and Thapliyal 2002; https://arxiv.org/abs/quant-ph/0106052),
   `log₂ ∑_y max_a P(y | a)` if it must be exact (Cubitt, Leung, Matthews and Winter 2011, Theorem 16
   and Section V; https://arxiv.org/abs/1003.3195).
-* The capacities of order `0 < α < ∞` of Rényi and Sibson, of which `E` is the case `α = 1`, meet
-  the first four axioms of Section 4, with a scale that depends on `α`, and fail the fifth [by
-  hand].
+* For `ζ = 1`, `r = 0` the metrics `betweenPower β 1 0` of Section 9 are the capacities of order
+  `α = 1/(1 − β)` of Rényi and Sibson. So `E` is the case `α = 1`, and the maximal leakage the case
+  `α = ∞`. The capacities of order `α < 1` meet the first four axioms of Section 4 too, with a scale
+  that depends on `α` [by hand]. The fifth holds in none of the cases `α < ∞` [by hand].
 * Related lists of axioms: Fullwood (2021; https://arxiv.org/abs/2108.12647) characterises mutual
   information, for a given law of the input; Gour (2021; https://arxiv.org/abs/2006.13340)
   characterises the relative entropy between two channels by monotony, additivity and a unit. We
@@ -420,10 +458,10 @@ match the law of the plan on the `n` copies.
 
 ## 16. Open
 
-* A family between the two metrics of Section 9: for each `β` between 0 and 1, metrics that meet the
-  same five axioms and take, after a lot that is seen, the mean of order `β` of the numbers of
-  options. For `ζ = 1` these are capacities of order `α = 1/(1 − β)` [by hand; the Lean proof is in
-  work]. Whether the axioms hold exactly for them is open.
+* Whether the five axioms of Section 9 and `AxiomSeenLotMean β` hold for no other metrics than
+  `betweenPower β ζ r` with `ζ ≥ 1`, `r ≥ 0`: there is a proof by hand, and its Lean proof is in
+  work. For `β > 1` no metric meets the six axioms; for `β < 0` some do, among them the capacities
+  of order `α = 1/(1 − β)` [both by hand], but it is open whether there are others.
 * The closed-loop capacity of `RevealingGoals/` (`empow`, a greatest value over all ways to act that
   may depend on the past) and `klyubin` of the play as one situation (a greatest value over laws on
   whole policies) should agree; there is no theorem yet that links the two definitions.

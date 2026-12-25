@@ -4892,8 +4892,10 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   IP (`optionsMean_iff`), with the geometric mean exactly for `E^ζ` (`regAxioms_iff`). How well the
   outcome predicts a person's goal lies between a floor in terms of the chances to attain the goals
   and `KlyubinEmpowerment` (`floor_le_goalInfo`, `goalInfo_le`), and `E^ζ` has a lower bound in terms
-  of IP (`regKlyubinEmpowerment_between`). Open: a family between `E^ζ` and `ζ` times IP; infinitely
-  many plans or outcomes. The goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig 2026)
+  of IP (`regKlyubinEmpowerment_between`). Between the two lies a family with one more number `β` between 0 and 1, the order of the mean after
+  a seen lot (`betweenPower_axioms`); it grows with `β` and tends to `E^ζ` for `β → 0` and to `ζ`
+  times IP for `β → 1` (`betweenPower_zero`, `tendsto_betweenPower_one`). Open: whether its axioms
+  hold for no other metric; infinitely many plans or outcomes. The goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig 2026)
   proves a chain from a floor of IP through goal revelation to `KlyubinEmpowerment`, and its
   Propositions 2 and 3 are test cases for such axioms (`notes/revealing-goals.md`).
 
