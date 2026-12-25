@@ -34,7 +34,7 @@ The result is the tie rule with the weight `vol a / ∑_{b ∈ l} vol b` at each
 def volumeTie [DivisionRing K] (vol : A → K) : TieRule K A := fun l =>
   ⟨l.map fun a => (a, vol a / (l.map vol).sum)⟩
 
-/-- Equal volumes give the uniform tie rule.
+/-- If every action has the volume 1, the tie rule by volume is the uniform one.
 
 * `K`: the scalars
 * `A`: the actions

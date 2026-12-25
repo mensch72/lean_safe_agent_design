@@ -16,10 +16,13 @@ real durations. Nothing here is adopted (ruling 109).
   `V_h` (`metricV`), `I_h = (1/ζ) log₂ V_h` (`metricI`),
   `P = −(1/ξ) log₂ ∑_h ω_h 2^(−ξ I_h)` (`metricP`), `V_L` (`metricVL`),
   `L = −(1/η) log₂ V_L` (`metricL`).
-* **The rule**, in two forms side by side (none is chosen): the note writes
-  `Q_r(s, a) = −(1/η) log₂ E[∑_s′ R(s′ | s, x′) V_L(s′) | a]` (`metricQ`, `metricPi`), which leaves
-  out the duration of the move; `metricQMove`, `metricPiMove` count the move, so that they take
-  the value of the action in the recursion of `V_L` (`Hierarchy.lowCount_mix`).
+* **The rule**, in two forms side by side (ruling 118; none is chosen). That of the note,
+  `Q_r(s, a) = −(1/η) log₂ E[∑_s′ R(s′ | s, x′) V_L(s′) | a]` (`metricQ`, `metricPi`), reads
+  only what comes after the choice, so it is computed backwards. How long an action takes is
+  counted in the state after the choice; in a coarse model whose moves have durations that depend
+  on the action, the running action must be a state of its own. `metricQMove`, `metricPiMove` count
+  the move itself and take the value of the action in the recursion of `V_L`
+  (`Hierarchy.lowCount_mix`); there `P(s)` depends on the rule at `s`, so the rule is an equation.
 * **Without logarithms** (`metricP_eq`, `metricVL_eq`, `metricPi_eq`): for sound data `V_L` solves
   the linear system with the weights `(∑_h ω_h V_h^(−ξ/ζ))^(η/ξ)`, and `π_r ∝ W^(−β_r/η)`.
 * **The checks of the note**: `I_h ≥ 0` (`metricI_nonneg`); the weight of a stay is the integral
@@ -177,8 +180,9 @@ noncomputable def metricL [Fintype H] (Vbar : H → Sit ι St → ℝ) (VLbar : 
   levelL m.η (Hy.metricVL m Vbar VLbar s)
 
 /-- **The value of an action as the note writes it**:
-`Q_r(s, a) = −(1/η) log₂ E[∑_s′ R(s′ | s, x′) V_L(s′) | a]`. The duration of the move is left out:
-neither its powerlessness nor its discount enters (compare `metricQMove`).
+`Q_r(s, a) = −(1/η) log₂ E[∑_s′ R(s′ | s, x′) V_L(s′) | a]`. It reads only the states after the
+choice (ruling 118): neither the powerlessness nor the discount of the move from `s` enters (compare
+`metricQMove`), so the time that an action takes has to pass in the state that it leads to.
 
 * `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `Hy`: the hierarchy

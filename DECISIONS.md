@@ -3405,6 +3405,96 @@ paper's statements need), kept private. The user chose "Yes, but after steerabil
 draft starts when the steerability part of Stage 4 (task 4.5 in the scope of rulings 51 and 52)
 is finished.
 
+### Ruling 118. The robot's rule: versions side by side, told apart by axioms; what a rating reads
+
+Ruled on 25 December 2026, in a discussion that began with a question of the main session: should
+the main formula for the robot's rating of an action count how long the action takes
+(`metricQMove`) or not (`metricQ`)? The user's words, in this order: "shouldn't that follow from how
+the existing formalization handles durations?"; "as worlds are acyclic, no circular dependency can
+arise I believe"; "but the robot's action at s does not depend on P(s) but only on L(s') for future
+states s'?"; "or is the circularity appearing in the case where the robot's policy is not softmax L
+but is a complicated choice constrained by no decline in L? because then indeed L(s) is the
+reference value for that constraint..."; "and remember, we are not settling on any one policy but
+instead characterize different versions via different axioms, as always".
+
+(a) *No version of the robot's rule is singled out*, as for the metrics (rulings 46 and 109). Each
+version is defined beside the others, with a verdict on every axiom and theorems on which axioms
+force it. This holds for the rule of ruling 90 too.
+
+(b) *The soft rule on long-term power* rates an action by what comes after the choice,
+`Q_r(s, a) = −(1/η) log₂ E[V_L(s′) | a]`. It reads neither `P(s)` nor the duration of the move from
+`s`, so in an acyclic world it is computed backwards and nothing is circular. Durations follow from
+the design: in the finest models the wait is fixed before the choice (`plan.md`, Section 5.1, ruling
+87), so the time that the chosen action takes is the wait in the state after the choice, and `L(s′)`
+counts it. In a coarse model the duration of a move may depend on the action (ruling 20 (i)). There
+an action of the robot that runs for a while must be a state of its own ("a is under way");
+otherwise the rating does not tell one minute from one hour.
+
+(c) *The version that counts the move itself* (`metricQMove`) has the powerlessness during the move
+and the discount under the expectation. `P(s)` depends on how the robot chooses at `s`, so the rule
+is an equation at every state, and it can have several solutions in an acyclic model. Example: `ζ =
+η = 2`, `β_r = 8`; a quick action with the value 0.3; a slow one with the discount 1/2, 20 goals and
+the value 0.2 after it. The probability `p` of the slow action solves `p = slow⁻⁴/(slow⁻⁴ + quick⁻⁴)`
+with `quick = 0.3`, `slow = 1/(2V) + 0.1`, `V = 1 + 5p² + (1 − p)²`, for `p = 1/2`, `p ≈ 0.41` and
+`p ≈ 0.73` (by hand and in exact arithmetic).
+
+(d) *The rule constrained by "no decline in L"* (ruling 90) reads `L(s)` twice, as the reference of
+`ΔL(a) = E[L(s′) | s, a] − L(s)` and in the margin `m(s) = L(s) − L_crit`. `L(s)` depends on how the
+robot chooses at `s`, so this rule is an equation at `s` as well. First findings of the main session
+(by hand and numerically, to be proved):
+1. A solution exists at every state, because the rule is continuous in the one number `L(s)` and
+   `L(s)` stays between two bounds (intermediate value theorem). It need not be unique.
+2. *Harm that the robot is certain to do is already part of `L(s)`.* Example, with the discount 1/2
+   per step and `ζ = η = 2`: the robot keeps a door open (three states with the count 4 and the
+   powerlessness 1/4) or locks it (one state with the count 4/3 and the powerlessness 3/4), and the
+   principal wants it locked. With one set of parameters (`w = 1`, `β_A Q_A = 4`, `β_L = 20`, `β = 5`)
+   the probabilities 0.023, 0.422 and 0.982 of locking all solve the equation. In the last case `L`
+   is 0.209 before and 0.208 after locking: hardly a decline.
+3. The penalty is scaled by the margin `m(s₀)` at the start state. This depends on all later
+   choices, which read the penalty: a circle between states, also in an acyclic world. A fixed
+   number in the place of `m(s₀)` removes it.
+
+First versions of the reference, with first verdicts (by hand):
+
+| Reference | exactly one solution | does not depend on the choice at `s` | is the long-term power that people have at `s` |
+|---|---|---|---|
+| `L(s)` under the rule itself | no | no | yes |
+| `L(s)` as if the robot chose at `s` softly for `L` alone | yes | yes | no |
+| a soft maximum of `E[L(s′)]` over the actions | yes | yes | no |
+| a level that is part of the state, set earlier | yes | yes | no |
+
+The last two properties exclude each other wherever `L(s)` depends on the choice at `s`.
+
+(e) *Work*: a package on constrained rules (the rule family of ruling 90 with the reference as a
+parameter, the axioms of ruling 90 (c) and those above, verdicts, characterisations, the example of
+the door). The published note on the candidate metric states the condition on coarse models and the
+two equations; `notes/hierarchy-metric.md`, Section 2.
+
+### Ruling 119. The code base recommends nothing on normative grounds
+
+Ruled on 25 December 2026, after the main session had called one version of the robot's rule "not
+recommended" and had taken this back. The user: "yes. we must not make recommendations in the code
+base on normative grounds, at most technical ones. normative recommendations are reserved for
+papers. the only way normativity may enter the code base is by me lightly curating which axioms and
+candidates to study in the first place."
+
+Read as follows.
+* *The code base* is everything in this repository: the Lean files and their docstrings, the notes,
+  the plan, the registers and the checkpoint notes. No sentence in it recommends an axiom, a metric,
+  a rule or the value of a parameter, or advises against one, because of what is good, safe or fair.
+  What a version does is stated as a fact: which axioms it satisfies, which axioms force it, what it
+  yields in an example, what it costs.
+* *Technical recommendations* are allowed and are named as such: what can be computed or proved,
+  which data a definition has to read, which form fits the library, which hypothesis is needed. A
+  working default is a technical device and says nothing about which version is better.
+* *Normative recommendations* belong in papers.
+* *What is studied* is curated by the user. The registers record this as a focus (ruling 109), not
+  as an argument for a version.
+
+This extends rulings 46 and 109 and plan rule 41. A search of the repository on the same day found
+no other recommendation on normative grounds that is still in force; the remaining ones are
+technical, or records of questions that the user has answered.
+
 **Wave 11, S3SE round 9 (22 December 2026): split exposure and the end-state instant-path claim
 proved.** `SafeAgents/Power/Axioms/SMSplitExposure.lean` constructs an admissible unit-weight
 split at any absolute time `T`. It doubles old ranks, gives midpoint states odd intermediate

@@ -301,8 +301,9 @@ theorem HumanModel.two_rpow_individualPower_tree [DecidableEq X]
   ⟨⟨_, _, hv, one_pos.trans_le (H.one_le_trajCount_real W w π h hp₀ hζ hW hw hσ x₀), rfl⟩,
     fun _ hi => hi.two_rpow hlam hv⟩
 
-/-- **`2^(I_h) = V_h` on any graph, for the trajectory goals themselves**: the individual power of
-the trajectory goal set at the finest resolution (the logarithm of the integral of the contributions
+/-- **`2^(I_h) = V_h` for the trajectory goals themselves**, whatever the shape of the graph, for
+every model that meets its laws (`hW`) and `p₀ > 0`, `ζ > 0`: the individual power of the
+trajectory goal set at the finest resolution (the logarithm of the integral of the contributions
 `μ(g)^(1−ζ) · C(g)^ζ`) exists and satisfies `2^(I_h/lam) = V_h(x)`.  No tree and no volume 1 is
 needed; for volumes 1 the integral is `∑_g C(g)^ζ`
 (`HumanModel.trajCount_hasIntegral_real_unweighted`).

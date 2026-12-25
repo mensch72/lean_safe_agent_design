@@ -18,6 +18,8 @@ rule are in `Trial/Power/CompoundMetric.lean`.
   `actLow = low(s) tw(d) + discR(d) afterLow`. So with one duration for all actions the two order
   the actions alike. With different durations they need not: `afterLow` depends on the law of the
   landing only (`afterLow_congr`), while `actLow` also weighs the time that the move takes.
+* The rule of the note reads `afterLow` (ruling 118). Where the time that an action takes passes in
+  the state after the choice, the value of that state counts it, and nothing is left out.
 
 **Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/

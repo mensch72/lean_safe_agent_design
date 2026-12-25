@@ -12,8 +12,9 @@ state: `WorldModel.seqCap_le_volume`, and for the record
 every waypoint move lands in the cell of the leg `i` with mass at most `vᵢ`, the capability of
 the legs is at most `∏ᵢ vᵢ`.
 
-Specification: `notes/goals.md`, Section 3 (`notes/model-design.md`, Section 5.6, had the
-statement at the finest resolution, checked and not proved).  The theorems read `seqCap` and
+Specification: `notes/goals.md`, Section 3.  (`notes/model-design.md`, Section 5.6, has a
+statement at the finest resolution under a weaker hypothesis, a bound on the law of the next
+waypoint; that one is checked on finite models and not proved here.)  The theorems read `seqCap` and
 `HumanModel.cap` of the library `Power`, which `Models/` may not import, so they stand here rather
 than beside `WorldModel.LandingBound` in `Models/GoalTypes`.
 -/

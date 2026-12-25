@@ -3,26 +3,28 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 08:15 UTC)
+## Resume here (25 December 2026, 09:14 UTC)
 
-- **State.** `main` is at merge batch 15 of wave 12 (GATE-OK, standard axioms only). Stage 3 is
-  complete: Checkpoint 3, note `checkpoints/CHECKPOINT-3.md`, audited in five passes. The user
-  has decided on decision 1 (ruling 116) and on how questions are asked (ruling 117: one at a
-  time, only what the main session cannot decide). No question to the user is open that holds
-  work up.
+- **State.** `main` is at merge batch 16 of wave 12 (GATE-OK, standard axioms only). Stage 3 is
+  complete: Checkpoint 3, note `checkpoints/CHECKPOINT-3.md`, audited in five passes. Rulings of
+  25 December: 116 (decision 1), 117 (questions one at a time, only what the main session cannot
+  decide), 118 (no version of the robot's rule is singled out; versions are told apart by axioms),
+  119 (the code base recommends nothing on normative grounds, at most on technical ones; normative
+  recommendations are reserved for papers). No question to the user is open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a
-  blocker"): S4D (Propositions 4, 5, 6, 8(b), 8(c), 9(b), 9(c), Observation 1 and Remark 1 of
-  the steerability note); S4E (independence of the six axioms of the fleet aggregate, values ≤
-  0, Propositions 1, 14, 15); S4F (prevention goals read event by event, ruling 52). The helper
-  sessions A and B have finished their lists and are idle.
-- **Next, in this order.** S4G and S4H (tasks 4.6 and 4.7, ambiguity and groups; brief in the
-  private file `drafts/briefs-2026-12-24/stage4-ambiguity.md`), the repaired claims with (I7-Z)
-  and (P8-Z) (brief `repair-z.md` there), then the audit and the note of Checkpoint 4. Once
-  steerability is finished, a private paper draft on the power metrics (ruling 117). Then tasks
-  5.5, 5.6, 8.2 to 8.4 (brief `stage5-8-left.md`). Without an owner: task 3.9. For the next Lean
-  batch: the docstrings of eight files that said more than their statements (corrected, in the
-  main checkout).
+  blocker"): S4E (independence of the six axioms of the fleet aggregate, values ≤ 0,
+  Propositions 1, 14, 15); S4F (prevention goals read event by event, ruling 52); S10A (rules of
+  the robot constrained by long-term power, ruling 118 (e)). The helper sessions A and B have
+  finished their lists and are idle.
+- **Next, in this order.** One theorem that forces the complete weighted power metric (goal,
+  action, player and time weights together; brief `weighted-metric.md` in the private folder
+  `drafts/briefs-2026-12-24/`), S4G and S4H (tasks 4.6 and 4.7, brief `stage4-ambiguity.md`
+  there), the repaired claims with (I7-Z) and (P8-Z) (`repair-z.md`), then the audit and the note
+  of Checkpoint 4. Once steerability is finished, a private paper draft on the power metrics
+  (ruling 117). Then tasks 5.5, 5.6, 8.2 to 8.4 (`stage5-8-left.md`). Without an owner: task 3.9.
+  The main session also writes `notes/definitions-settled.md`, the list of definitions whose
+  meaning it has settled, for objection.
 - **How the work is organised.** All work goes to `main` (ruling 114); the public branch
   `ccr-bf0cd22b-nf1891` is kept at the same commit. Agents work with uncommitted files in the main
   checkout and never commit; the main session collects their files in a second worktree, runs the
@@ -47,7 +49,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 15 below.
+  of the merge batches 1 to 16 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -534,6 +536,15 @@ Keep this file current: update it whenever the state changes, and push.
   applied; no Lean statement was in error. Also corrected: `notes/model-design.md`, Section 5.6,
   where boundary values up to the volume are not enough under the weaker landing bound
   (counterexample by hand).
+- **Merge batch 16 (25 December, GATE-OK at 09:14 UTC): more of the steerability note.** S4D:
+  Propositions 4, 5, 6, 8(b), 8(c), 9(b), 9(c), Observation 1 and Remark 1 are proved, 19 files
+  `Trial/Steer/Strategic*.lean`. Stronger than the note: 8(c) holds exactly for exponents up to 1
+  (`prop8c_iff`), S_R ≥ S_r for every exponent (`prop9b_all`). False as written: in the
+  shared-coin example the joint cells have capability 1 (`not_SharedCoinAllHalf`). F⁺ is covered
+  by the characterisation of the fleet aggregate, F is not, since S_r only takes values ≤ 0
+  (`fleet_steerR_iff`). Docstrings of ten files corrected, no code. Ruling 118 (versions of the
+  robot's rule side by side; a rule that refers to L(s) is an equation at s).
+
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

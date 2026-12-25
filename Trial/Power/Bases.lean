@@ -21,7 +21,8 @@ alternative at most once and for good, with a probability per unit of time (swit
 
 * **Bases that are maps** are operations on objects (`RoundGACObject.planned`, `.passive`,
   `.switching`; `RoundLBasis.planned`, `.passive`, `.switching`), so every reading of part (e)
-  applies to the candidate they give.
+  can be asked of the candidate they give.  Most readings compare the values with laws under the
+  planned policy, so the candidate of another basis can fail them.
 * **Bases that are worst cases** are named properties relating two objects: `B` is adversarial
   for `C` if it takes the least value wherever one exists (`RoundGACObject.IsAdversarialOf`,
   `.IsSwitchEvilOf`, `RoundLPObject.IsAdversarialOf`, `GACObject.IsAdversarialOf`).  Over a

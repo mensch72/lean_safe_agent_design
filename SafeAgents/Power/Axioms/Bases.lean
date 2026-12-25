@@ -20,9 +20,11 @@ variable {K : Type} {n : ℕ}
 
 /-! ### Reference policies and the switch flag on the Round domain -/
 
-/-- **a reference policy of the AI players** on the Round domain: a policy of the robot for every
-model.  It is arbitrary; "doing nothing" is one choice of it.  Mathematically a map `M ↦ ρ(M)` from
-the models of the Round domain to robot policies `ρ(M) : St → Δ(Ar)`.
+/-- **a reference policy of the AI players** on the Round domain: for every model, weights on the
+robot's actions at each state.  That they are policies is a property of its own
+(`RoundReference.IsPolicy`).  The choice is arbitrary; "doing nothing" is one of them.
+Mathematically a map `M ↦ ρ(M)` from the models of the Round domain to maps `ρ(M)` from the states
+to weighted lists of actions.
 
 * `K`: the scalars
 

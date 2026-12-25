@@ -650,3 +650,35 @@ menu have no draw; one behaviour type for all robots, and the capability of no s
 merges take their blocks through a permutation hypothesis; `Transfer` reads (sP6) as in Table 1 of
 the note.
 
+*Status (25 December 2026, part (A), more statements on given models).* Proved in
+`Trial/Steer/Strategic*.lean`: Propositions 6 (`prop6a`, `prop6b`), 8(b) and (c) (`prop8b`,
+`prop8c`), 9(b) and (c) (`prop9b`, `prop9c`, `prop9c_prod`, `prop9c_indep`, with the limits ζ′ → 0),
+4 and 5 (`prop4`, `prop4_sI7`, `prop5_setting`, `prop5_sI7prime_setting`), and the examples. A
+setting needs its laws only at the outcomes that occur (`StratSetting.WFSupp`), and independence
+only for the cells (`CellsIndep`). Stronger than in the note: 8(c) holds for 0 < ζ′₊ ≤ 1, and S⁺_r ≤
+S⁺_R in all settings for no other ζ′₊ > 0 (`prop8c_iff`); S_R ≥ S_r (`prop9b_all`) and, under
+independence, S^∧_R ≤ ∑ S_r for every ζ′ > 0; 4 and 5 do not need the continuity of φ. Different
+from the note: in the shared-coin example the joint cells have prevention capability 1, not 1/2
+(`not_SharedCoinAllHalf`); the last claim of Proposition 5 needs the value −∞ (`prop5_no_real`) and
+goal sets that are partitions (`prop5_no_extension`).
+
+*Remark 1, claim by claim.* The shift by ζ T log₂ γ: `attSteer_discounted` (S⁺_r),
+`jointAttSteer_discounted` (S⁺_R), `fleetAttSteer_discounted` (F⁺), `steerAtt_discounted` (I_h).
+Unaffected: the bounds of Theorem 1 and the first claim of Corollary 2 are inequalities A + a ≤ B
+between two such values (`steerAtt_discounted_add_le`); equation (16) (`eq16_discounted`);
+Proposition 6(a) (`fleet_shift_lt_iff` with `prop6a`); S⁺_R ≥ S⁺_r (`prop8c_discounted`). For
+undiscounted quantities only: S⁺_r ≥ 0 (`attSteer_discounted_neg`) and S⁺_R ≤ ∑ S⁺_r
+(`prop8b_discounted_fails`). The second claim of Corollary 2 is unaffected, too
+(`sum_discounted_le_joint`). Theorem 1, Corollary 2 and Propositions 10 to 13 themselves are not in
+Lean.
+
+*Observation 1.* A model in which the behaviours of one robot are states and its cells are goals
+lies in the Round domain once the goal of all states is added (`overseerModel`,
+`overseerModel_adm`), since there every state lies in a goal. If the capability satisfies (C2a),
+(C3) and (C4a) and is γ x for a goal reached after one round with probability x, and individual
+power has the power form (`IPPaperForm`), then its value at the start is λ log₂(1 + 2^(S⁺_r + ζ log₂
+γ)) with ζ > 1, which orders the robots as S⁺_r does (`overseerModel_paperForm`; for the metrics of
+the EMPO paper `overseerModel_paper`). For fleets: with ζ′₊ > 1 every list of reals is the list of
+the S⁺_r of a fleet (`exists_fleet_attSteer`), so `fleetSumForm_iff` and `fleet_iff` cover F⁺. The
+lists of the S_r are exactly those of numbers ≤ 0 (`fleet_steerR_iff`, `not_FleetSteerRAllReals`),
+so these theorems do not cover F.

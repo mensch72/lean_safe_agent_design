@@ -211,7 +211,8 @@ theorem HumanModel.trajCount_hasIntegral_of [Field K] [LinearOrder K] [Decidable
 /-- **The agreement theorem of the weighted trajectory count** (natural exponent `ζ ≥ 1`): the
 count at `x` is the integral, over the trajectory goal set at the finest resolution, of
 `μ(g) · (C(g)(x)/μ(g))^ζ = μ(g)^(1−ζ) · C(g)(x)^ζ`, with `μ(g)` the volume of the goal `g` and
-`C(g)` its capability read from the record with the boundary values 0 (Assumption T).  In a
+`C(g)` its capability read from the record with the boundary values 0 (Assumption T).  The equality
+of the two forms needs `μ(g) ≠ 0`; a goal of volume 0 contributes 0 (`powContribution`).  In a
 formula: `V_h(x) = ∑_g μ(g)^(1−ζ) · C_h(g)(x)^ζ`.
 
 * `S`, `X`, `K`: the signature, the states and the scalars

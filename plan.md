@@ -5364,9 +5364,10 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   (`Trial/Steer/Strategic*.lean`); in setting (B) Proposition 3(a) to (e), equation (11) as the
   exact capability under the hypothesis above (`capExact_eq_capNote`), the agreement with the image
   in the core and the attainment of the optimum (`Trial/Steer/Sequential*.lean`). F is
-  characterised by six axioms over all reals (`fleet_iff`). Open, of the scope of rulings 51 and
-  52: Propositions 1, 4, 5, 6, 8(b), 8(c), 9(b), 9(c), 14 and 15, Observation 1 and Remark 1; the
-  automaton that reads a whole event before it consumes a cell; for F, the independence of the
+  characterised by six axioms over all reals (`fleet_iff`). Of the scope of rulings 51 and 52,
+  Propositions 4, 5, 6, 8(b), 8(c), 9(b), 9(c), Observation 1 and Remark 1 are proved too
+  (`Trial/Steer/Strategic*.lean`; `notes/steerability.md`, end). Open: Propositions 1, 14 and 15;
+  the automaton that reads a whole event before it consumes a cell; for F, the independence of the
   axioms and the case of values at most 0.
 - 4.6 Ambiguity: rectangular ambiguity; the reduction of ambiguity over trajectories to a hidden
   initial ambiguity move, as a theorem about metrics under fixed policies. For responsibility the
@@ -6006,6 +6007,10 @@ committed before they had compiled. They bind every session and every agent.
     are more desirable guide the search for candidates and the order of the work, and are
     recorded as working views; the choice of axioms is ultimately society's, and the theory
     states which metrics result from each choice.
+    The code base (Lean files, notes, plan, registers) recommends nothing on normative grounds, at
+    most on technical ones, named as such; normative recommendations are reserved for papers.
+    Normativity enters only through the user's choice of the axioms and candidates that are studied
+    (ruling 119).
 
 ---
 
@@ -6243,11 +6248,11 @@ Ask each question when the stage in brackets begins, together with your proposal
     78): the type; on the Tick domain two counts disagreed, and the checkpoint note states both.
 14. (Stage 2, before task 2.1 (e) is closed) The three questions of `notes/model-design.md`, Section
     11.3: whether ρ = 1 is accepted for the candidates that are to satisfy the truncation axiom
-    (rulings 29 and 31; recommended: yes, with ρ ≠ 1 kept as a candidate known to fail it); which of
-    the proposed axioms on who is counted the user wants (ruling 28; no recommendation, a value
-    judgement); and whether, within one round, a person's information may record the action that
-    this person has just chosen, which only the later draws of the joint law read (design principle
-    1 of Section 5.1; recommended: yes). The first is answered (the user, 10 December 2026; ruling
+    (rulings 29 and 31; the axiom forces it, and ρ ≠ 1 stays as a candidate known to fail it); which
+    of the proposed axioms on who is counted the user wants (ruling 28; a value judgement); and
+    whether, within one round, a person's information may record the action that this person has just
+    chosen, which only the later draws of the joint law read (design principle 1 of Section 5.1; a
+    technical question). The first is answered (the user, 10 December 2026; ruling
     41): yes. The second is deferred by the user until the table of the proposed axioms is complete
     (ruling 42), and then withdrawn: no axiom is required, the table is a result (ruling 46). The
     third is answered (ruling 43): yes, the record. The batch was started before

@@ -334,18 +334,37 @@ import Trial.Steer.SequentialProp3
 import Trial.Steer.SequentialReal
 import Trial.Steer.SequentialWorst
 import Trial.Steer.Strategic
+import Trial.Steer.StrategicDiscount
 import Trial.Steer.StrategicFleetAxioms
 import Trial.Steer.StrategicFleetNec
 import Trial.Steer.StrategicFleetSep
 import Trial.Steer.StrategicFleetShift
 import Trial.Steer.StrategicFleetSuff
 import Trial.Steer.StrategicFreeRobot
+import Trial.Steer.StrategicIndep
+import Trial.Steer.StrategicJoint
+import Trial.Steer.StrategicJointEx
+import Trial.Steer.StrategicJointNoise
+import Trial.Steer.StrategicJointPrev
+import Trial.Steer.StrategicJointPrevEx
+import Trial.Steer.StrategicJointPrevMono
+import Trial.Steer.StrategicJointPrevProd
+import Trial.Steer.StrategicJointPrevSim
 import Trial.Steer.StrategicLists
+import Trial.Steer.StrategicNull
+import Trial.Steer.StrategicNullEx
+import Trial.Steer.StrategicNullPrev
+import Trial.Steer.StrategicNullPrevAdd
+import Trial.Steer.StrategicObs
+import Trial.Steer.StrategicObsModel
 import Trial.Steer.StrategicProdCoord
 import Trial.Steer.StrategicProdLaw
 import Trial.Steer.StrategicProp7b
 import Trial.Steer.StrategicProp8
 import Trial.Steer.StrategicProps
+import Trial.Steer.StrategicRange
+import Trial.Steer.StrategicSupp
+import Trial.Steer.StrategicUncomp
 
 /-! Axiom audit of the trial definitions (`Trial/`), which are outside the main library: the same
 check as `Audit.Axioms`, for the modules under `Trial` that are imported here.  These are the trial

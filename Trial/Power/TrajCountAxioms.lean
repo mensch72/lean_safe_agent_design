@@ -7,8 +7,9 @@ By the agreement theorem the scaled logarithm of the weighted trajectory count i
 individual power of the trajectory goal set, whose goals have volumes.  `TrajPowerAt` is the
 relation "this power is realised with these capabilities".  The verdicts, axiom by axiom:
 
-* **(I1)** fails as printed (`not_TrajPowerNeutral`); in its place `TrajPowerAt.eq_of_volume`: the
-  power depends only on the pairs (volume, capability) of the goals of capability other than 0.
+* **(I1)** fails as printed (`not_TrajPowerNeutral`); in its place `TrajPowerAt.eq_of_volume`: a
+  one-to-one renaming of the goals that keeps volume and capability does not change the power, nor
+  do further goals of capability 0.
 * **(I2)** holds: `TrajPowerAt.lt_of_le` (strictly increasing), `TrajPowerAt.continuous_entry`.
 * **(I3)** holds: `TrajPowerAt.lt_iff_of_eq`.
 * **(I4)** holds: the hypothesis `h0` of `TrajPowerAt.eq_of_volume`.
@@ -138,8 +139,10 @@ theorem TrajPowerAt.facts (hζ : 0 < ζ) {C : List X → ℝ} {i : ℝ} (h : Tra
     exact (nodup_of_pathWeight_ne_zero (rank := W.rank) (fun y a hy =>
       W.toEventGameForm.nextWaypointAt_rank_lt hW.rank_lt w _ (hσ a).onMenu y a hy) l x hne).1
 
-/-- **In place of (I1), and (I4)**, for the weighted trajectory count: the power depends only on the
-pairs (volume, capability) of the trajectory goals of capability other than 0.  Axiom (I1) as
+/-- **In place of (I1), and (I4)**, for the weighted trajectory count: a one-to-one renaming of the
+trajectory goals that keeps volume and capability does not change the power, nor do further goals of
+capability 0 in the second situation.  Every goal of the first situation needs a partner in the
+second, also a goal of capability 0.  Axiom (I1) as
 printed reads the capabilities alone, and fails (`not_TrajPowerNeutral`).
 
 * `X`, `X'`, `[DecidableEq X]`, `[DecidableEq X']`: the states of the two situations (implicit),

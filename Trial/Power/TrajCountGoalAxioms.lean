@@ -8,8 +8,9 @@ The individual power of a goal set with volumes is `I = lam · ld V`, `V = ∑_g
 goal set with fixed volumes; `Trial/Power/TrajCountAxioms.lean` applies the results to the weighted
 trajectory count.
 
-* **In place of (I1), and (I4)** (`GoalSet.IsIndividualPowerReal.eq_of_volume`): the power depends
-  only on the pairs (volume, capability) of the goals of capability other than 0.
+* **In place of (I1), and (I4)** (`GoalSet.IsIndividualPowerReal.eq_of_volume`): a one-to-one
+  renaming of the goals that keeps volume and capability does not change the power, nor do further
+  goals of capability 0.
 * **(I2)** (`….lt_of_le`, `….continuous_entry`): strictly increasing and continuous in every
   capability.
 * **(I3) and a part of (I6)** (`….lt_iff_of_terms`): the order depends on the differences of the
@@ -189,8 +190,10 @@ section Goals
 
 variable {𝒢 : GoalSet Γ A X ℝ} {lam ζ : ℝ}
 
-/-- **Only the pairs (volume, capability) of the goals of capability other than 0 matter**, for any
-two goal sets with volumes: the weighted form of (I1), and (I4).
+/-- **A one-to-one renaming of the goals that keeps volume and capability does not change the
+power**, nor do further goals of capability 0 in the second set, for any two goal sets with volumes:
+the weighted form of (I1), and (I4).  Every goal of the first set needs a partner in the second,
+also a goal of capability 0.
 
 * `X`, `Γ`, `A`, `X'`, `Γ'`, `A'`: the states, the goal labels and the aims of the two goal sets
 * `𝒢`, `𝒢'`: the goal sets (implicit)
