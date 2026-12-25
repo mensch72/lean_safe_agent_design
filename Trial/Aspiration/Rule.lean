@@ -16,8 +16,8 @@ in the other trial files.
   invariant that implies `Splits` holds; the correctness of the paper's Algorithm 1).
 * **L6: pass.**  `AspRule.ofHistory` (the history as the label); `ofHistory_reach` (the labels
   reached are histories from the start state that end at the state); `ReadsOwnRecord`.
-* **The guarantee.**  `guarantee` is proved from `feas_eq_values_hist`; statements (`sorry`, task
-  9.2): `feas_eq_values_hist`, `exists_rule`.
+* **The guarantee** (moved, task 9.2).  `feas_eq_values_hist` and `guarantee` are in
+  `Trial/Aspiration/RuleGuarantee.lean`, `exists_rule` in `Trial/Aspiration/RuleExists.lean`.
 * **L3: a finding.**  `GameSig.withMemory` makes chance menus `|mems|` long, so a form over it
   with a charged chance draw is well-formed only if `|mems| = 1` (`GameSig.withMemory_not_wf`);
   the variant `GameSig.withMemoryFor` pairs only the free movers' actions (written here, in the
@@ -523,108 +523,6 @@ theorem ofHistory_reach [Zero K] (G : EventGameForm S X K D) (x₀ : X)
     refine ⟨isHistory_append_singleton G _ x₀ _ ih.1 rfl ?_, endState_append_singleton _ _ _⟩
     rw [ih.2]
     simpa [Move.forget] using hmv
-
-/-! ### The guarantee and the existence of a rule (statements) -/
-
-section Guarantee
-
-variable [Field K] [LinearOrder K] [AddCommGroup V] [Module K V] [IsStrictOrderedRing K]
-
-/-- **completeness with history-dependent policies**: the feasibility set at `x₀` is the set of the
-values at `(x₀, [])` of the free movers' history-dependent policies on the menu, for singleton
-continuation sets (statement; task 9.2).  No hypothesis like `SourceDetermined` is needed: the
-history records the source.
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
-* `V`: the vectors of values
-* `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`, `[IsStrictOrderedRing K]`: the
-  ordered field of the weights and the arithmetic of the vectors
-* `[WaitWF D]`: the well-formedness of the laws of waiting times
-* `G`: the event game form
-* `hG`: the hypothesis that `G` is well formed
-* `P`: the set-valued specification: free movers, `σ`, `cm`, `κ` and continuation sets
-* `hσ`: the hypothesis that `P.σ` is a policy at the draws
-* `contV`: the continuation value at terminal states
-* `hcont`: the hypothesis that the continuation sets are the singletons `{contV x}`
-* `x₀`: the start state
-
-The result is the equality of `P.feas x₀` with the set of the values `(AspRule.ofHistory x₀ (fun
-_ => Set.univ) pol).value P contV (x₀, [])` over the history-dependent policies `pol` that are
-policies at the draws. -/
-theorem feas_eq_values_hist [WaitWF D] {G : EventGameForm S X K D} (hG : G.WF)
-    (P : SetSpec G V) (hσ : P.σ.IsPolicyAtDraws G) (contV : X → V)
-    (hcont : ∀ x, P.cont x = {contV x}) (x₀ : X) :
-    P.feas x₀ = {u | ∃ pol : List (Move S X) → StatePolicy S X K, (∀ h, (pol h).IsPolicyAtDraws G) ∧
-      u = (AspRule.ofHistory x₀ (fun _ => Set.univ) pol).value P contV (x₀, [])} := by
-  sorry
-
-/-- **the guarantee** (plan Section 5.11, test case 2): if the aspiration meets the feasibility set
-at `x₀`, some history-dependent policy on the menu of the free movers has its value at `x₀` in the
-aspiration.  As an existence statement it needs neither memory nor propagation; it follows from
-`feas_eq_values_hist`, and the convexity of the aspiration is not used.
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
-* `V`: the vectors of values
-* `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`, `[IsStrictOrderedRing K]`: the
-  ordered field of the weights and the arithmetic of the vectors
-* `[WaitWF D]`: the well-formedness of the laws of waiting times
-* `G`: the event game form
-* `hG`: the hypothesis that `G` is well formed
-* `P`: the set-valued specification: free movers, `σ`, `cm`, `κ` and continuation sets
-* `hσ`: the hypothesis that `P.σ` is a policy at the draws
-* `contV`: the continuation value at terminal states
-* `hcont`: the hypothesis that the continuation sets are the singletons `{contV x}`
-* `x₀`: the start state
-* `ℰ₀`: the aspiration at `x₀`
-* `hmeet`: the hypothesis that `ℰ₀` meets the feasibility set `P.feas x₀`
-
-The result is a history-dependent policy `pol`, a policy at the draws after every history, whose
-value at `(x₀, [])` lies in `ℰ₀`. -/
-theorem guarantee [WaitWF D] {G : EventGameForm S X K D} (hG : G.WF) (P : SetSpec G V)
-    (hσ : P.σ.IsPolicyAtDraws G) (contV : X → V) (hcont : ∀ x, P.cont x = {contV x}) (x₀ : X)
-    (ℰ₀ : Set V) (hmeet : (ℰ₀ ∩ P.feas x₀).Nonempty) :
-    ∃ pol : List (Move S X) → StatePolicy S X K, (∀ h, (pol h).IsPolicyAtDraws G) ∧
-      (AspRule.ofHistory x₀ (fun _ => Set.univ) pol).value P contV (x₀, []) ∈ ℰ₀ := by
-  obtain ⟨u, hu, hf⟩ := hmeet
-  rw [feas_eq_values_hist hG P hσ contV hcont x₀] at hf
-  obtain ⟨pol, hpol, rfl⟩ := hf
-  exact ⟨pol, hpol, hu⟩
-
-/-- **a rule that propagates inside a self-supporting family**: for every non-empty aspiration
-inside the family's set at `x₀` there is a rule, with aspiration sets as labels, whose value lies
-in the aspiration (statement; from the three existence statements of the splits and
-`AspRule.value_mem`; task 9.2).
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
-* `V`: the vectors of values
-* `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`, `[IsStrictOrderedRing K]`: the
-  ordered field of the weights and the arithmetic of the vectors
-* `[WaitWF D]`: the well-formedness of the laws of waiting times
-* `G`: the event game form
-* `hG`: the hypothesis that `G` is well formed
-* `P`: the set-valued specification
-* `hσ`: the hypothesis that `P.σ` is a policy at the draws
-* `contV`: the continuation value at terminal states
-* `hcont`: the hypothesis that the continuation sets are the singletons `{contV x}`
-* `F`: the family of sets, at the states, the pending moves and the actions
-* `hF`: the hypothesis that `F` is self-supporting for `P`
-* `hst`, `hpend`, `hact`: the hypotheses that the sets of `F` are convex
-* `x₀`: the start state
-* `ℰ`: the aspiration at `x₀`
-* `hℰ`: the hypothesis `ℰ ⊆ F.st x₀`
-* `hne`: the hypothesis that `ℰ` is not empty
-
-The result is a rule `r` with labels `Set V`, `r.mean = id`, on the menus of `G`, with
-`r.value P contV (x₀, ℰ) ∈ ℰ`. -/
-theorem exists_rule [WaitWF D] {G : EventGameForm S X K D} (hG : G.WF) (P : SetSpec G V)
-    (hσ : P.σ.IsPolicyAtDraws G) (contV : X → V) (hcont : ∀ x, P.cont x = {contV x})
-    {F : Family G V} (hF : P.SelfSupporting F) (hst : ∀ x, Convex K (F.st x))
-    (hpend : ∀ x e y, Convex K (F.pend x e y)) (hact : ∀ x e y a, Convex K (F.act x e y a))
-    (x₀ : X) (ℰ : Set V) (hℰ : ℰ ⊆ F.st x₀) (hne : ℰ.Nonempty) :
-    ∃ r : AspRule S X K V (Set V), r.mean = id ∧ r.OnMenu G ∧ r.value P contV (x₀, ℰ) ∈ ℰ := by
-  sorry
-
-end Guarantee
 
 end Aspiration
 
