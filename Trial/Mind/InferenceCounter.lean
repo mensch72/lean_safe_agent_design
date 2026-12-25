@@ -16,9 +16,11 @@ later time is too short for the states of the earlier time.
 * `Phantom.values`: the linear value is 2, the sophisticated value at the horizon 2 (the rank of
   the start) is 7/4, and at the horizon 3 it is 2.
 
-The start memory lists the state 3, of rank one above the horizon.  With the hypothesis that every
-state listed by the start memory has a rank at most the horizon the claim holds
-(`Trial/Mind/InferenceFixed.lean`), so this bound cannot be raised by one.
+The repairs are in `Trial/Mind/InferenceFixed.lean`: every state that the start memory lists has a
+rank at most the horizon (`sophFixed_eq_linear_of_rank_le`); or the second hypothesis reads the
+measure as the first does (`sophFixed_eq_linear_of_support`); or the start memory is non-negative
+(`sophFixed_eq_linear_of_nonNeg`).  Here the start memory lists the state 3, of rank one above the
+horizon, so the bound of the first repair cannot be raised by one (`Phantom.rank_le_succ`).
 -/
 
 namespace SafeAgents
@@ -32,7 +34,8 @@ believes only successors at `(G, σ, see)`, at a horizon at least the rank of th
 
 It has no parameters; the result is the proposition, closed over the signature, the model, the
 ordered field of weights, the module of values, the rule, the cost, the procedure, the start state
-and memory and the horizon.  Its repair is `sophFixed_eq_linear_of_rank_le`. -/
+and memory and the horizon.  Its repairs are `sophFixed_eq_linear_of_rank_le`,
+`sophFixed_eq_linear_of_support` and `sophFixed_eq_linear_of_nonNeg`. -/
 def SophFixedEqLinear : Prop :=
   ∀ {S : GameSig} {X K D Ω : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D]
     [DecidableEq (FinDist K X)] {V : Type} [AddCommMonoid V] [Module K V]
@@ -221,6 +224,17 @@ theorem values :
       ∧ sophFixed game unif see rule () cost proc 3 b₀ = 2 := by
   rw [fixedValue_eq_linList game unif see _ () cost proc game_wf.rank_lt proc_isPolicy
     unif_isPolicy 3 _ (by decide +kernel)]
+  decide +kernel
+
+/-- every state that the start memory lists has a rank at most one above the horizon 2: the bound of
+`sophFixed_eq_linear_of_rank_le` cannot be raised by one.
+
+* `x`: the state
+* `h`: `b₀` charges `x`
+
+The result is `game.rank x ≤ 2 + 1`. -/
+theorem rank_le_succ (x : Fin 4) (h : b₀.Charges x) : game.rank x ≤ 2 + 1 := by
+  revert x
   decide +kernel
 
 end Phantom
