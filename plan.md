@@ -4433,7 +4433,7 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   model; the sophisticated-inference recursion on reachable beliefs.
   Done (19 December 2026, for any updating rule; put off at Checkpoint 2, ruling 77, then asked for
   by the user; specification and result in `notes/active-inference.md`, Section 10):
-  `Trial/Mind/Inference.lean` (no `sorry`) and `InferenceOpen.lean` (two statements). The
+  `Trial/Mind/Inference.lean`, and two statements left open there, settled since (below). The
   expected free energy for any updating rule: the observation of an action is the reading of
   r's own move, the cost is risk plus ambiguity with a logarithm as a parameter, and the
   sophisticated recursion runs on beliefs with the rule's update. Value consistency in r's own
@@ -4443,10 +4443,12 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   of a fixed procedure needs that axiom besides memories that are beliefs given the memory: without
   it the example has 3 against 111/64. Since 25 December 2026 it is proved with one small further
   condition, in three variants (`Trial/Mind/InferenceFixed.lean`); without any it is false
-  (`not_sophFixedEqLinear`). The two-doors example
-  by the kernel; one number of the specification differs (the classical EFE of "look, open the
-  door shown" is 1, not 2: the reading shows the action). Questions C38 to C40 have no working
-  default.
+  (`not_sophFixedEqLinear`). Under `bayes` with the own action as an input it is proved as stated
+  (`sophFixed_eq_linear_bayes`, `InferenceBayes.lean`), and for decision rules that read the action
+  values on the menu, soft rules among them (`sophV_eq_linear_bayes`, `InferenceRule.lean`). The
+  two-doors example by the kernel; one number of the specification differs (the classical EFE of
+  "look, open the door shown" is 1, not 2: the reading shows the action). Questions C38 to C40 have
+  no working default.
 - 2.8 Extension point B: the set-valued recursion with explicit stages (state; drawn event type
   and pre-event state; action), as an instance of the generic recursion of task 1.9;
   self-supporting families; how an aspiration crosses the events of other players (signatures
@@ -4459,7 +4461,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   reference hulls of any finite list of policies are self-supporting without an assumption of
   nondegeneracy; five statements (Lemma 1 of the aspiration paper, the converse of
   `mix_subset_convexHull`, the existence of the three propagation steps) are left for task 9.2;
-  all but Lemma 1 are proved since 24 December 2026 (`Trial/Aspiration/SetValuedSplit.lean`).
+  all are proved since 25 December 2026 (`Trial/Aspiration/SetValuedSplit.lean`,
+  `SetValuedLemma1.lean`).
   Question C32 (how an aspiration crosses events the AI player does not observe) has no working
   default.
 - 2.9 Hierarchy: a two-level model with a state map, an action refinement into options, and the
@@ -4790,8 +4793,9 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   positive weights; unweighted statements take unit weights as a hypothesis, and T and L have two
   readings, per event and per instant (ruling 85). Step (d)'s order of work follows (6) of the
   workflow below: the paper's setting first, then the SemiMarkov domain.
-  On the Round domain (I1) to (I4) do not give the separable form; the finding is recorded and a
-  candidate with (I7-S) added is stated, open (ruling 97; `notes/phase-a-gac-ip.md`, Section 4).
+  On the Round domain (I1) to (I4) do not give the separable form; the finding is recorded, and with
+  (I7-S) added they do (`firstTheoremIP7S`, from Q1 for sequences, which is proved; ruling 97;
+  `notes/phase-a-gac-ip.md`, Section 4).
   The second part concludes there strict convexity on `[0, c]` for every capability `c < 1` that
   occurs, the printed form on the SemiMarkov domain (ruling 98).
   *Done, step 1 of Phase A (15 December 2026):* the move of the reviewed definitions of the power
@@ -4852,7 +4856,8 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   (`firstTheoremCountSMFull`, `dtCount_axioms`, `Trial/Power/CountSM*.lean`), while the per-state
   count fails the split of a wait and (R0) (`not_perStateCount_split`). The random waits of G5 are
   settled on the rule of a state (`Trial/Power/CountRand*.lean`), and G6 for the weights of actions
-  on the kernel of one contribution (`Trial/Power/CountAct.lean`); the definitions are for review.
+  on the kernel of one contribution (`Trial/Power/CountAct.lean`) and on trees whose actions have
+  volumes (`CountActTree.lean`, `CountActLink.lean`); the definitions are for review.
   Open: G4, and G5 and G6 on models and with several robots.
   (h) Later, not yet scheduled (the user, 3 December 2026): axioms that state properties of IP
   directly, without reference to goals, to find which of them distinguish the power metrics from
@@ -5173,6 +5178,13 @@ task 3.6 with the harmful policy model as the switching basis (ruling 74); one w
 with exact numbers. For the stage: a claims audit, which compares the scope of every claim in the
 stage's documents with the Lean statement cited for it; a checkpoint note. Tasks 3.7, 3.9, 3.10
 and 3.11 are not criteria (for task 3.9: question A2, answered).
+State of Phase B (25 December 2026): tasks 3.1 and 3.3 are proved. Task 3.6 is proved for ρ = 1,
+with the harmful policy model as the switching basis, which agrees with that of the Round domain in
+its form and in the law of a round; the corollary for the values is open. Of task 3.2 (b) only the
+last sentence is missing, which of the paper's axioms the count satisfies (in work); LP on the
+general layer is open as well. No file of `SafeAgents/Core` has changed since 15 December 2026. The
+definitions that stand in the trial wait for the user's review. The claims audit is done in its
+three parts and the corrections are made; the checkpoint note is not written.
 State of the worked example (25 December 2026): `Trial/Examples/PowerRound.lean` and
 `PowerPolicyModel.lean` have two models of the Round domain over ℚ with two humans, one robot and
 three rounds; that they lie in the domain is proved (`model_wf`, `model_inRoundDomain`). On the
@@ -5443,9 +5455,11 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
   whole); where they fail, aggregation can overstate the count, which an acyclic counterexample
   shows (the note's own example is cyclic).
   State (25 December 2026, trial, for review): the macro model with its inputs is exact for every
-  linear metric and every policy over its options, under hypotheses that no example is checked to
-  meet yet (`linValueRepl_macro_options`, `Trial/Levels/HierarchyOptionsExact.lean`). Open: the
-  exact aggregation of the trajectory count and the one-sided bounds.
+  linear metric and every policy over its options (`linValueRepl_macro_options`,
+  `Trial/Levels/HierarchyOptionsExact.lean`); an example meets the hypotheses
+  (`HierarchyOptionsEx.lean`). Where the data differ within a cell it is exact on average, if the
+  options keep the weights of the cells (`linValueRepl_macro_mean`). Open: the exact aggregation of
+  the trajectory count and the one-sided bounds.
 - 6.3 Error bounds for the synchronous discretisation of expected-value metrics, in terms of event
   rates and the step length.
 - 6.4 Brackets for responsibility on macro models. What is bracketed is the likelihood of the
@@ -5590,7 +5604,9 @@ audit; a checkpoint note.
   propagation steps. That a rule with aspiration sets as labels keeps its aspirations inside a
   self-supporting family is false in general (`not_existsPropagatingRule`) and proved where the
   pre-event state of a move determines its source or the label stores the source
-  (`Trial/Aspiration/RulePropagates.lean`). Open: Lemma 1 (`SetValuedLemma1.lean`).
+  (`Trial/Aspiration/RuleRepair.lean`). Lemma 1 of the paper is proved
+  (`SetSpec.feas_eq_convexHull_pure`, `SetValuedLemma1.lean`), and both its hypotheses are needed
+  (`SetValuedCounter.lean`). Open: macro aspirations under refinement.
 - 9.3 Satisficing active inference (Section 5.11), stated through the statements of task 9.2: for a
   convex set A ⊆ ℝ^d that meets the feasibility set at x₀ there is a policy whose value lies in A.
   Here d = T(|O| − 1) + 1 for T steps and |O| outcomes, or the theorem makes no assumption on the

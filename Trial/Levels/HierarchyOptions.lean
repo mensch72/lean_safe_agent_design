@@ -19,7 +19,10 @@ refinement is followed until the exit, and then the next option is chosen.
 The other files: `HierarchyOptionsValue.lean` (the recursion over exits is the value of the
 induced behaviour), `HierarchyOptionsExact.lean` (the exactness theorem),
 `HierarchyOptionsCells.lean` (when the hypotheses hold), `HierarchyOptionsWF.lean` (the fine form
-with options is well-formed, and the induced behaviour is a policy and a profile).
+with options is well-formed, and the induced behaviour is a policy and a profile),
+`HierarchyOptionsMem.lean` (the variant without a move for the choice),
+`HierarchyOptionsMean.lean` (exactness on average), `HierarchyOptionsEx.lean` and
+`HierarchyOptionsExMean.lean` (both theorems on `BldgExample`).
 -/
 
 namespace SafeAgents

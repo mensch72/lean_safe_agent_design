@@ -348,7 +348,8 @@ theorem pol_onMenu (d₀ d q : ℝ) :
 /-- **The capability at `root`** of a goal that does not contain `root`: the discounted
 probability that the choice lands in the goal.
 
-* `d₀`, `d`: the durations
+* `Γ`: the goal labels (implicit)
+* `d₀`, `d`: the durations (implicit)
 * `h₀`, `hd`: they are not negative
 * `dr`, `ω`: the discount of the robot and the rate of the humans
 * `rel`, `gl`, `tg`, `p`: the data of the record
@@ -400,7 +401,8 @@ theorem cap_root (h₀ : 0 ≤ d₀) (hd : 0 ≤ d) (dr : Discount ℝ) (ω : �
 /-- **The capability at `wait`** of a goal that does not contain `wait`: the discounted capability
 at `root`.
 
-* `d₀`, `d`: the durations
+* `Γ`: the goal labels (implicit)
+* `d₀`, `d`: the durations (implicit)
 * `h₀`, `hd`: they are not negative
 * `dr`, `ω`: the discount of the robot and the rate of the humans
 * `rel`, `gl`, `tg`, `p`: the data of the record

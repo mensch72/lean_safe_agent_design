@@ -392,6 +392,42 @@ Keep this file current: update it whenever the state changes, and push.
     `AxiomD7`, `DataRule`, `powerLaw`, `expRule`, `policyFormA`, `policyFormB`, `policyFormC`;
     `EventGameForm.withSwitchFlag`; `TickSit.RelabelledAlong`; `LossNotMadeUp`, `MenuOptimal`;
     `ParFaithful`, `AxiomI7ZGenFaithful`, `AxiomI7SGenFaithful`, `AxiomI6DGenRel`.
+- **Merge batch 9 (25 December, GATE-OK at 06:31 UTC): the metric on a hierarchy of models, step (g)
+  with unobserved events, the claims (P5a) with (A-P).**
+  - S3BH (note `notes/hierarchy-metric.md`, files `Trial/Power/Compound*.lean`): the compound model
+    of a hierarchy, all levels of the metric on it, and the proposed axioms. Proved for the count:
+    locality (`axiomH2In_compoundCount`, `axiomH2Out_compoundCount`), monotone refinement for
+    ζ ≥ 1 (`axiomH3_compoundCount`), no gain from consistent detail for stretches of one fine move
+    (`axiomH1Step_compoundCount`), generic refinement exactly for the yardstick
+    p₁ = p₀ C^(1/(ζ − 1)) (`axiomGR_iff`). Disproved: (H1) as first worded (`not_axiomH1`: 2 before,
+    3 after). For one model without recurrence the count is the sum over all goals
+    (`count_eq_sum_goals`). The public note on this metric has errors in nine places; the
+    corrections follow.
+  - S3TG (step (g), G4; `Trial/Power/CountInfo*.lean`): events that a human does not observe. If the
+    recursion is asked of the world states, the count is that of the same model with full
+    information (`infoCount_eq_of_rec`, `firstTheoremCountInfo`): decision 1 carries over. If
+    composition is asked of the observed sequences, the waypoints are the observed states
+    (`obsReadingC1`). For ζ ≠ 1 the two exclude each other (`obsReadingExponentOne`,
+    `seqCount_rec_iff`, `cellCount_c1_iff`); the second meets the recursion on beliefs
+    (`RoundModel.beliefCount_rec`). A count that is N2 on trees and meets the recursion is N2 on
+    acyclic graphs, whatever its goals mean (`countGraphOfTree`); a choice of events has no effect
+    under one rule for all choices (`eventCount_eq_of_rec`). Left for decision 1: events of
+    different kinds within one model (agent S3BK works on it).
+  - S3TD: `FindingP5aExpSM` and `FindingP5aExpWC` are proved, with their restatements for the end
+    of the event; sharp forms `findingP5aExpSM_iff`, `findingP5aExpWC_iff`. So (P5a), read with
+    changing numbers of humans, leaves only f(x) = a e^(r x).
+  - Helper A, task 4.2 (`Trial/Resp/Apply*.lean`): what the variants 0 to 4 of the responsibility
+    library satisfy on unfolded models, no responsibility voids without uncertainty, variants 1
+    and 3 read in the closed model. Helper B, task 5.4 (`Trial/Mind/Code*.lean`): finitely many
+    beliefs and codes are reachable; the well-founded order of codes and finite nesting depth
+    are one hypothesis (`wellNested_iff_nestLE_refersAfter`).
+  - Build outputs are now checked against the hashes in their trace files before each merge; all
+    agree, so the time of shared build files has left no stale output.
+  - **For the user's review (plan rule 37):** `Hierarchy.metricV`, `…metricI`, `…metricP`,
+    `…metricVL`, `…metricL`, `…metricQ`, `…metricPi`, `Hierarchy.mergedCount`, `Consistent`,
+    `SubConsistent`, `Proportional`, `OneMove`, the axioms (H1) to (H4) and (GR); `InfoModel`,
+    `InfoAdm`, `AxiomRecWorld`, `AxiomC1Obs`, `AxiomRecObs`, `EventCountObject`; `AxiomP5aSMEq`,
+    `AxiomP5aTickEq` (may the second situation of (P5a) count a different number of humans?).
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

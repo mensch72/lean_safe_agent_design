@@ -238,6 +238,7 @@ theorem power_still (hsum : IPSumFormGen (paperGAC (RuleFamily.paper dr (Discoun
 /-- The moves of the gadget and of the static model are represented faithfully, whatever the data
 of the records.
 
+* `X₁`, `X₂`, `Γ₁`, `Γ₂`: the states and the goal labels of the two components (implicit)
 * `W₁`, `W₂`: the two world models, whose moves are all waypoint moves
 * `h₁`, `h₂`: the hypotheses that every flag is `true`
 * `H₁`, `H₂`: the records (implicit), with `own` false everywhere (`ho₁`, `ho₂`)

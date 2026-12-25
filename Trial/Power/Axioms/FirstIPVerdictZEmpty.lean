@@ -322,18 +322,20 @@ function at the capabilities 1 and 1 if the robot is own, 1 and 0 if it is belie
 
 * `dr`, `ω`: the data of the paper's family of rules (implicit)
 * `I`: the individual power (implicit)
+* `𝒟`: the domain (implicit)
 * `f`, `F`: the inner and the outer function (implicit)
-* `hsum`: the sum form of `I` on `coverageRecDomain`
+* `hsum`: the sum form of `I` on `𝒟`
 * `o`: whether the robot is own
+* `hD`: the choice with this record is a member of `𝒟`
 
 The result is `I = F (f 1 + f 1)` for `o = true` and `I = F (f 1 + f 0)` for `o = false`. -/
-theorem power_choice {dr : Discount ℝ} {ω : ℝ} {I : IPObject ℝ} {f F : ℝ → ℝ}
-    (hsum : IPSumFormGen (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))) I coverageRecDomain
-      f F) (o : Bool) :
+theorem power_choice {dr : Discount ℝ} {ω : ℝ} {I : IPObject ℝ} {𝒟 : GenDomain ℝ} {f F : ℝ → ℝ}
+    (hsum : IPSumFormGen (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))) I 𝒟 f F) (o : Bool)
+    (hD : 𝒟 choice (record o [true, false] good) prof) :
     I.val choice (record o [true, false] good) prof false none
       = F (f 1 + f (if o then 1 else 0)) := by
-  rw [hsum choice (record o [true, false] good) prof false none [true, false]
-    (mem choice_wf o _ _ (by simp) (by simp)) (by simp) fun _ => Iff.rfl]
+  rw [hsum choice (record o [true, false] good) prof false none [true, false] hD (by simp)
+    fun _ => Iff.rfl]
   simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
   rw [cap_one _ _ _ _ _ _ true none rfl, cap_choice]
 
@@ -401,9 +403,8 @@ theorem par_choice_still (gl₂ : List Bool) (good₂ : Unit → Bool) :
 end IPZRel
 
 open IPZRel in
-/-- **The separable form for the paper's capability excludes (I7-Zr) and (I7-Sr)** on the coverage
-domain with the laws of the record, hence on every larger domain, the coverage domain included
-(`FindingIPZRelEmpty`) [proved].
+/-- **The separable form for the paper's capability excludes (I7-Zr) and (I7-Sr) on every domain
+that contains the instance** [proved].
 
 Both axioms take a matching of an own mover with a believed one.  The instance: the static model
 `IPZRel.still` with every mover believed, and the robot's choice `IPZRel.choice` in two versions,
@@ -411,6 +412,68 @@ the robot own and the robot believed.  The two versions have the same parallel e
 static model (`par_still_choice`, `par_choice_still`), so either axiom gives the human the same
 power at their roots; the separable form gives `F (2 f 1)` and `F (f 1)`, and `F` is strictly
 increasing on the positive reals.
+
+* `𝒟`: the domain (implicit)
+* `dr`: the robot's discount
+* `ω`: the rate of the humans (any real number)
+* `I`: the individual power on the general layer
+* `hs`: the separable form of `I` for the paper's capability on `𝒟`
+* `hC`: both versions of the choice are members of `𝒟`
+* `hT`: the static model is a member of `𝒟`
+* `hP₁`, `hP₂`: the parallel evolutions of the static model and the choice with the robot believed,
+  in both orders, are members of `𝒟`
+
+The result is that (I7-Zr) and (I7-Sr) both fail for `I` on `𝒟`. -/
+theorem ipzRel_empty_of_mem {𝒟 : GenDomain ℝ} (dr : Discount ℝ) (ω : ℝ) (I : IPObject ℝ)
+    (hs : IPSeparableGen (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))) I 𝒟)
+    (hC : ∀ o, 𝒟 choice (record o [true, false] good) prof)
+    (hT : 𝒟 still (record false [true] fun _ => true) prof)
+    (hP₁ : 𝒟 (still.par choice id id (fun _ => 0) (fun _ => 0) (fun _ => 0) fun _ => 0)
+      (HumanModel.par id id (record false [true] fun _ => true) (record false [true, false] good))
+      (Profile.par sig sig id prof prof))
+    (hP₂ : 𝒟 (choice.par still id id (fun _ => 0) (fun _ => 0) (fun _ => 0) fun _ => 0)
+      (HumanModel.par id id (record false [true, false] good) (record false [true] fun _ => true))
+      (Profile.par sig sig id prof prof)) :
+    ¬ AxiomI7ZGenRel I 𝒟 ∧ ¬ AxiomI7SGenRel I 𝒟 := by
+  obtain ⟨f, F, -, hf, hf0, -, hF, hsum⟩ := hs
+  have hf1 : 0 < f 1 := by
+    have := hf ⟨le_refl (0 : ℝ), zero_le_one⟩ ⟨zero_le_one, le_refl (1 : ℝ)⟩ zero_lt_one
+    rwa [hf0] at this
+  -- the two versions of the choice have different powers at the root
+  have hne : I.val choice (record true [true, false] good) prof false none
+      ≠ I.val choice (record false [true, false] good) prof false none := by
+    rw [power_choice hsum true (hC true), power_choice hsum false (hC false)]
+    simp only [↓reduceIte, Bool.false_eq_true, hf0, add_zero]
+    exact (hF (Set.mem_Ioi.2 hf1) (Set.mem_Ioi.2 (by linarith)) (by linarith)).ne'
+  have hμ : GameSig.IsMatching sig sig id id := GameSig.IsMatching.id _
+  constructor
+  · intro hZ
+    have h := fun o (hD : 𝒟 _ _ _) =>
+      hZ still (record false [true] fun _ => true) prof choice (record o [true, false] good) prof
+        id id (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0) false () none hT (hC o) hμ
+        (fun _ _ _ => rfl) (fun _ hm => (still_not_charges hm.1).elim) choice_timeInState
+        (eventTimes _) (eventTimes _) (choice_decided o _) rfl
+        (fun _ hp => (still_not_charges hp).elim) (List.mem_singleton.2 rfl)
+        (List.mem_singleton.2 rfl) hD
+    have h1 := h true hP₁
+    have h2 := h false hP₁
+    exact hne (add_left_cancel (h1.symm.trans h2))
+  · intro hS'
+    have h := fun o (hD : 𝒟 _ _ _) =>
+      hS' choice (record o [true, false] good) prof still (record false [true] fun _ => true) prof
+        id id (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0) false none () (hC o) hT hμ
+        (fun _ _ _ => rfl) choice_timeInState (fun _ hm => (still_not_charges hm.1).elim)
+        (eventTimes _) (eventTimes _) (fun _ => rfl) rfl (List.mem_singleton.2 rfl)
+        (List.mem_singleton.2 rfl) hD
+    have h1 := h true (by rw [par_choice_still]; exact hP₂)
+    have h2 := h false hP₂
+    rw [par_choice_still] at h1
+    exact hne (add_right_cancel (h1.symm.trans h2))
+
+open IPZRel in
+/-- **The separable form for the paper's capability excludes (I7-Zr) and (I7-Sr)** on the coverage
+domain with the laws of the record, hence on every larger domain, the coverage domain included
+(`FindingIPZRelEmpty`) [proved], by `ipzRel_empty_of_mem`.
 
 * `dr`: the robot's discount
 * `ω`: the rate of the humans (any real number)
@@ -422,50 +485,16 @@ theorem FindingIPZRelRecEmpty (dr : Discount ℝ) (ω : ℝ) (I : IPObject ℝ)
     (hs : IPSeparableGen (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))) I
       coverageRecDomain) :
     ¬ AxiomI7ZGenRel I coverageRecDomain ∧ ¬ AxiomI7SGenRel I coverageRecDomain := by
-  obtain ⟨f, F, -, hf, hf0, -, hF, hsum⟩ := hs
-  have hf1 : 0 < f 1 := by
-    have := hf ⟨le_refl (0 : ℝ), zero_le_one⟩ ⟨zero_le_one, le_refl (1 : ℝ)⟩ zero_lt_one
-    rwa [hf0] at this
-  -- the two versions of the choice have different powers at the root
-  have hne : I.val choice (record true [true, false] good) prof false none
-      ≠ I.val choice (record false [true, false] good) prof false none := by
-    rw [power_choice hsum true, power_choice hsum false]
-    simp only [↓reduceIte, Bool.false_eq_true, hf0, add_zero]
-    exact (hF (Set.mem_Ioi.2 hf1) (Set.mem_Ioi.2 (by linarith)) (by linarith)).ne'
-  have hS : ∀ o, coverageRecDomain choice (record o [true, false] good) prof := fun o =>
+  have hC : ∀ o, coverageRecDomain choice (record o [true, false] good) prof := fun o =>
     mem choice_wf o _ _ (by simp) (by simp)
   have hT : coverageRecDomain still (record false [true] fun _ => true) prof :=
     mem still_wf false _ _ (by simp) (by simp)
   have hμ : GameSig.IsMatching sig sig id id := GameSig.IsMatching.id _
-  constructor
-  · intro hZ
-    have h := fun o (hD : coverageRecDomain _ _ _) =>
-      hZ still (record false [true] fun _ => true) prof choice (record o [true, false] good) prof
-        id id (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0) false () none hT (hS o) hμ
-        (fun _ _ _ => rfl) (fun _ hm => (still_not_charges hm.1).elim) choice_timeInState
-        (eventTimes _) (eventTimes _) (choice_decided o _) rfl
-        (fun _ hp => (still_not_charges hp).elim) (List.mem_singleton.2 rfl)
-        (List.mem_singleton.2 rfl) hD
-    have hP := coverageRecDomain_par (t₁ := fun _ => 0) (τ₁ := fun _ => 0) (t₂ := fun _ => 0)
-      (τ₂ := fun _ => 0) hμ (fun _ => rfl)
-      (by intro _; rfl) (eventTimes _) (eventTimes _) hT (hS false)
-    have h1 := h true hP
-    have h2 := h false hP
-    exact hne (add_left_cancel (h1.symm.trans h2))
-  · intro hS'
-    have h := fun o (hD : coverageRecDomain _ _ _) =>
-      hS' choice (record o [true, false] good) prof still (record false [true] fun _ => true) prof
-        id id (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0) false none () (hS o) hT hμ
-        (fun _ _ _ => rfl) choice_timeInState (fun _ hm => (still_not_charges hm.1).elim)
-        (eventTimes _) (eventTimes _) (fun _ => rfl) rfl (List.mem_singleton.2 rfl)
-        (List.mem_singleton.2 rfl) hD
-    have hP := coverageRecDomain_par (t₁ := fun _ => 0) (τ₁ := fun _ => 0) (t₂ := fun _ => 0)
-      (τ₂ := fun _ => 0) hμ (fun _ => rfl)
-      (by intro _; rfl) (eventTimes _) (eventTimes _) (hS false) hT
-    have h1 := h true (by rw [par_choice_still]; exact hP)
-    have h2 := h false hP
-    rw [par_choice_still] at h1
-    exact hne (add_right_cancel (h1.symm.trans h2))
+  exact ipzRel_empty_of_mem dr ω I hs hC hT
+    (coverageRecDomain_par hμ (fun _ => rfl) (by intro _; rfl) (eventTimes _) (eventTimes _) hT
+      (hC false))
+    (coverageRecDomain_par hμ (fun _ => rfl) (by intro _; rfl) (eventTimes _) (eventTimes _)
+      (hC false) hT)
 
 /-- **The separable form passes to a smaller domain**.
 

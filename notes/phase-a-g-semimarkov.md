@@ -391,6 +391,14 @@ and `diamondChain`: `stateGoalCountFailsREC`), and REC forces every chance event
 sequence; for `ζ = 1` the mixture is linear and skipping is consistent. This confirms the
 intuition recorded with question B4.
 
+**Status of B4 for any goals (25 December 2026, wave 12, trial).** The claim that REC forces
+every event into the sequence is proved in Lean without a choice of the goals
+(`Trial/Power/CountInfoB4.lean`; the definitions of the second item are for review). A count that
+is N2 on the trees 𝒟₀ and meets (CN1) on 𝒟₁ is N2 on 𝒟₁ (`countGraphOfTree`). A count that may
+read a choice of events, is N2 where every round is chosen and meets REC with one rule for all
+choices, is N2 for every choice (`eventCount_eq_of_rec`). Not excluded: a recursion from chosen
+event to chosen event in place of one from round to round.
+
 ### 5.2 G2: weights on states
 
 **Domain.** As G1, with the weights `w = Ψ/p₀` of the Round model (`weight`, ruling 25).
@@ -466,6 +474,44 @@ Assumption T holds per information state, the recursion is unchanged and the for
 [a sketch]. [open]: whether the waypoints are world states or observed states; (C1) and REC are
 the axioms at risk.
 
+**Status on models (25 December 2026, wave 12, trial).** The models with durations get an
+information map `b_h` for each human and one for the robot; menus, believed behaviour and the
+robot's policy read them (`InfoModel`, `InfoAdm`, `Trial/Power/CountInfo.lean`; the definitions
+are for review). Both readings of the waypoints are stated and proved in Lean.
+
+* *World states.* REC on the world successors, or (C1) at unit waits, together with the agreement
+  with G3 under full information, gives the count of the same model with full information
+  (`infoCount_eq_of_rec`, `infoCount_eq_of_c1`); with the axioms of G3 it is D-t
+  (`firstTheoremCountInfo`), and the axioms can be met together (`forgetInfo_axioms`). So the
+  form is unchanged, and the information enters only through the policies.
+* *Observed states*, at unit waits (`Trial/Power/CountInfoObs.lean`). The goals are the cells of
+  `b_h`, a trajectory goal is a sequence of them, and the count is `Σ (a^k P(g₁ … g_k))^ζ`
+  (`seqCount`). It meets (C1) and is N2 with full information (`seqCount_c1`, `seqCount_full`).
+  For `a, ζ > 0` it meets REC on the world states if and only if `ζ = 1` (`seqCount_rec_iff`),
+  and no count that is N2 with full information meets both (C1) and REC for `ζ ≠ 1`
+  (`obsReadingExponentOne`): two hidden states behind one observation have the same count whether
+  or not the human tells their successors apart, and the sequences differ.
+* *Observed states, (C1) alone.* A count that is N2 with full information and meets (C1) on the
+  observed sequences is `seqCount a ζ` in every admissible situation (`obsReadingC1`,
+  `Trial/Power/CountInfoC1.lean`): the observed sequences are the paths of a tree with full
+  information.
+* *Observed states, REC alone.* A count that is N2 with full information and a function of the
+  pairs (probability, count) of the world successors, as (CN1) asks, is `V(s) = 1 + Σ_c (a P(s →
+  c | aim at the observation of c))^ζ V(c)` over the world successors (`obsReadingBlind`,
+  `Trial/Power/CountInfoBlind.lean`): the paths of world states, although the goals are the
+  observations. This count, `cellCount a ζ` (`Trial/Power/CountInfoCell.lean`), meets both axioms
+  for every `ζ` (`cellCount_full`, `cellCount_rec`), is the only one that does for `a, ζ > 0`
+  (`obsReadingRec`), and for `a > 0` meets (C1) on the observed sequences if and only if `ζ = 1`
+  (`cellCount_c1_iff`).
+* *Observed states, REC on beliefs.* For every `ζ > 0` the same count meets the recursion of N2
+  on the laws `μ` of the hidden state, `V(μ) = 1 + Σ_g (a q(μ, g))^ζ V(μ | g)`, with `q(μ, g)`
+  the probability that `g` is observed next while the human aims at it (`beliefCount_rec`,
+  `Trial/Power/CountInfoBelief.lean`).
+
+So REC on the world states selects the world states as waypoints and (C1) on the observed
+sequences selects the observed states; for `ζ ≠ 1` they exclude each other, and observed states
+as waypoints need REC on beliefs. [open]: observed states with durations.
+
 ### 5.5 G5: continuous time, several robots
 
 A random wait is a chance event followed by sure waits: the capability-based kernel
@@ -510,8 +556,10 @@ of volumes `v₁`, `v₂` with the same consequences, each reached with the prob
 of G2 (`actKernel_unit`); at `θ = 0`, where a human can aim at a copy, the exponent is 1. Which `θ`
 is meant is for the user. On models (trial): the count keeps its value when an action is split, for
 every `θ` and positive aim probabilities, on one state (`actCount_splitAct`,
-`Trial/Power/CountActModel.lean`) and at the first action of the root of a tree
-(`actTreeCount_split`, `Trial/Power/CountActTree.lean`). [open]: the characterisation on models,
+`Trial/Power/CountActModel.lean`) and at any action of a tree (`actTreeCount_of_split`,
+`Trial/Power/CountActLink.lean`). With unit volumes it is `n2Count` on the tree of a Round model
+(`actTreeCount_roundActTree`), for every `θ`; the readings `θ = 1` and `θ = 0` of the split exclude
+each other for `ζ ≠ 0` (`actTreeCount_split_cross`). [open]: the characterisation on models,
 random waits together with weights on actions, the weights on humans at P, several robots (the aim
 probability with several robots, `jointAim`, is a definition for review).
 

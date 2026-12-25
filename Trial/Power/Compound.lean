@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import SafeAgents.Core.Linear
+import Trial.Power.TrajCount
 
 /-!
 # Trial: the candidate metric on a hierarchy of models: the compound model and its count
@@ -17,7 +18,8 @@ are to be stated as predicates beside it.
 * **The count of one model** (`WayModel.count`): the solution of
   `V_h(x) = 1 + ∑_y term(Ψ_h(y)/p₀, q_h(y | x)) V_h(x′)`, `V_h = V̄_h` at the terminal states, by
   the core's `linSolve`. The term of a waypoint is a parameter: `termReal ζ` is
-  `w^(1−ζ) q^ζ` over ℝ, `termNat n` is `w (q/w)^n` over a field (the exact layer).
+  `w^(1−ζ) q^ζ` over ℝ, `powContribution n` (`Trial/Power/TrajCount.lean`) is `w (q/w)^n` over a
+  field (the exact layer). It must be split in proportion by a hand-over (`TermSplits`).
 * **A hierarchy** (`Hierarchy`): a family of models indexed by the nodes of a tree (`root`,
   `parent`, `depth`), with the entry law of a child at each state that starts a refined stretch
   (`enter`), the exit law of each model (`exit`), the number of humans of each player (`humans`)
@@ -27,6 +29,14 @@ are to be stated as predicates beside it.
   the start of a refined stretch, and takes no time; `Hierarchy.settle` is the law `R` of the
   settled situation; `Hierarchy.count` is the count `V_h` on the situations.
 * **A hierarchy of one model** (`Hierarchy.single`).
+
+**Scope.** (1) Only acyclic models: the ranks are not only witnesses, they exclude every model in
+which a state can recur, while the note also sums over the infinitely many itineraries of such a
+model. (2) Every law has finite support (`Meas`), so a duration with an exponential law is not a
+model here. (3) A waypoint of the compound model is the triple `(a, x′, s′)` of the action, the
+landing in the finest model and the settled situation after the hand-overs, as in the note's
+written-out equation; the note's text says `(a, s′)`. The two readings stand side by side in
+`Trial/Power/CompoundMerge.lean`; none is chosen.
 
 **Status**: definitions only; the theorems are in `CompoundRec.lean`, `CompoundSingle.lean` and
 `CompoundSplit.lean`.
@@ -47,7 +57,7 @@ the action `a` of `h` in the move (`none` if `h` does not act) and the landing `
 * `X`: the states
 * `[Zero K]`: the weight 0 of a law
 
-The result is the type of such readings. -/
+Every law has finite support. The result is the type of such readings. -/
 structure WayModel (K D H A Ar X : Type) [Zero K] where
   /-- the states at which the model ends: its exits, and for the root of a hierarchy its edge -/
   terminal : X → Bool
@@ -64,7 +74,10 @@ structure WayModel (K D H A Ar X : Type) [Zero K] where
   /-- under `π⁰_H` (nobody aims at anything) and `π_r`: the joint law of the duration and the
   landing of the move from `x` -/
   moveLaw : X → Meas K (D × X)
-  /-- under `π⁰_H`, given the robot's action: the joint law of the duration and the landing -/
+  /-- the actions that the robot can take at each state -/
+  robotMenu : X → Finset Ar
+  /-- under `π⁰_H`, given the robot's action: the joint law of the duration and the landing (read
+  at the actions of the menu only) -/
   moveLawOf : X → Ar → Meas K (D × X)
   /-- a rank that every move lowers: it witnesses that the model is acyclic -/
   rank : X → ℕ
@@ -79,17 +92,19 @@ structure WayModel (K D H A Ar X : Type) [Zero K] where
 The result is a real. -/
 noncomputable def termReal (ζ w q : ℝ) : ℝ := w ^ (1 - ζ) * q ^ ζ
 
-/-- **The term of a waypoint, natural exponent** (the exact layer): `w (q/w)^n`, which is
-`w^(1−n) q^n` without a negative power.
+/-- **A term that a split in proportion leaves alone**: `term (w r) (q r) = term(w, q) r` for
+arguments that are not negative. Why it is asked: a hand-over splits the volume and the
+capability of a waypoint in proportion to its law `R`, so the count of the compound model is the
+count of one model exactly for such terms; `termReal ζ` and `powContribution n` are two
+(`termReal_splits`, `powContribution_splits`, `CompoundSplit.lean`), `q ^ 2` alone is none.
 
 * `K`: the scalars (implicit)
-* `[Field K]`: the scalars form a field
-* `n`: the exponent of the level I
-* `w`: the volume of the waypoint
-* `q`: the discounted probability of reaching it when aiming at it
+* `[Semiring K]`, `[LE K]`: their arithmetic and order
+* `term`: the term of a waypoint from its volume and its discounted probability
 
-The result is a scalar. -/
-def termNat {K : Type} [Field K] (n : ℕ) (w q : K) : K := w * (q / w) ^ n
+The result is a proposition. -/
+def TermSplits {K : Type} [Semiring K] [LE K] (term : K → K → K) : Prop :=
+  ∀ w q r : K, 0 ≤ w → 0 ≤ q → 0 ≤ r → term (w * r) (q * r) = term w q * r
 
 namespace WayModel
 
@@ -196,6 +211,28 @@ state of lower rank.
 The result is a proposition. -/
 def RankLaw [Zero K] (M : WayModel K D H A Ar X) : Prop :=
   ∀ x, M.terminal x = false → ∀ h, ∀ y ∈ M.ways h x, M.rank y.2 < M.rank x
+
+open Classical in
+/-- **A player who does not appear in the model**: it does not act in the moves of the model, all
+landings of a move are its waypoints, and its aim changes nothing: the move ends at `x′` as under
+`π⁰_H`. (The note: "a player who does not appear in the finest model does not act in its moves",
+and "the aim does not change the behaviour".)
+
+* `K`, `D`, `H`, `A`, `Ar`, `X`: as in `WayModel` (implicit)
+* `[Semiring K]`: the arithmetic of the weights
+* `M`: the model
+* `h`: the player
+
+The result is a proposition, the conjunction of the fields. -/
+structure Absent [Semiring K] (M : WayModel K D H A Ar X) (h : H) : Prop where
+  /-- the waypoints of the player record no action -/
+  no_action : ∀ x, ∀ y ∈ M.ways h x, y.1 = none
+  /-- every landing of a move is a waypoint of the player -/
+  all_landings : ∀ x, M.terminal x = false → ∀ m ∈ (M.moveLaw x).support,
+    ((none : Option A), m.2) ∈ M.ways h x
+  /-- the law of the duration on the event that the move ends at `x′` is that under `π⁰_H` -/
+  aim_eq : ∀ x, M.terminal x = false → ∀ x', M.aimLaw h x (none, x') =
+    Meas.map Prod.fst ((M.moveLaw x).filter fun m => m.2 = x')
 
 end WayModel
 
@@ -349,8 +386,9 @@ The result is a proposition. -/
 def HandLaw : Prop :=
   ∀ s μ, Hy.hand s = some μ → ∀ s' ∈ μ.support, Hy.rank s' < Hy.rank s
 
-/-- **Moves lower the rank**: in every chain, a waypoint of the finest model lands at a
-situation of lower rank.
+/-- **Moves lower the rank**: at every settled chain, a waypoint of the finest model lands at a
+situation of lower rank. Nothing is asked at a state whose stretch a child refines, because the
+compound model never makes the coarse move there.
 
 * `K`, `D`, `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `[Semiring K]`: the arithmetic of the weights
@@ -358,8 +396,8 @@ situation of lower rank.
 
 The result is a proposition. -/
 def WayLaw : Prop :=
-  ∀ (i : ι) (x : St i) (up : Sit ι St), (Hy.model i).terminal x = false →
-    ∀ h, ∀ y ∈ (Hy.model i).ways h x,
+  ∀ (i : ι) (x : St i) (up : Sit ι St), Hy.hand ((⟨i, x⟩ : Σ i, St i) :: up) = none →
+    (Hy.model i).terminal x = false → ∀ h, ∀ y ∈ (Hy.model i).ways h x,
       Hy.rank ((⟨i, y.2⟩ : Σ i, St i) :: up) < Hy.rank ((⟨i, x⟩ : Σ i, St i) :: up)
 
 /-- **The laws of the tree**: the root is its own parent, every other model lies deeper than
@@ -379,7 +417,9 @@ structure IsTree : Prop where
   enter_child : ∀ i x cμ, Hy.enter i x = some cμ → Hy.parent cμ.1 = i ∧ cμ.1 ≠ Hy.root
 
 /-- **The situations of the hierarchy**: the chains from the root down, in which each state
-starts the stretch that the next finer model of the chain refines.
+starts the stretch that the next finer model of the chain refines. (The note says that the state
+lies in the stretch; here a coarse state stays at the start of its stretch until the exit, so the
+two differ only for a situation that is observed in the middle of a coarse move.)
 
 * `K`, `D`, `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `[Semiring K]`: the arithmetic of the weights
@@ -453,7 +493,11 @@ noncomputable def countConst (Vbar : Sit ι St → K) (s : Sit ι St) : K :=
 the linear system with `countConst` and `countKern`, by the core's `linSolve`. At a settled
 situation `s = ⟨i, x⟩ :: up` off the edge it is
 `V_h(s) = 1 + ∑_y term(Ψ_h(y)/p₀, q_h(y | x)) ∑_s′ R(s′ | s, x′) V_h(s′)` over the waypoints
-`y = (a, x′)` of `h` in the finest model (`count_handover`, `CompoundRec.lean`).
+`y = (a, x′)` of `h` in the finest model (`count_handover`, `CompoundRec.lean`). It is the count
+of one model, applied to the compound model with the waypoints `(a, x′, s′)`, for a term that a
+split in proportion leaves alone (`TermSplits`; `termReal ζ` and `powContribution n` are such). The
+reading with the waypoints `(a, s′)` of the note's text is `Hierarchy.mergedCount`
+(`CompoundMerge.lean`): it differs when two landings lead to the same `s′`.
 
 * `K`, `D`, `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `[Field K]`: the scalars form a field

@@ -127,15 +127,16 @@ the induced rule.
 free movers, the linear value (`Staged.linear`) under `σ.updateGroup free τ`, with a continuation
 value in the continuation sets, lies in `feas` at every state. Proved.
 
-**Lemma 1 and completeness** (the first open, the second proved in wave 12). The paper's Lemma 1
+**Lemma 1 and completeness** (both proved in wave 12). The paper's Lemma 1
 (Section 3): the feasibility set is the convex hull of the values of the pure Markov policies.
 Stated as `feas_eq_convexHull_pure`: under `G.WF`, `0 ≤ κ`, singleton continuation sets, and the
 hypothesis that the pre-event state of a move determines its source (`SourceDetermined`, so that
 a state policy can make every choice that the recursion makes), `feas x` is the convex hull of
 the linear values at x under `σ.updateGroup free τ` for the pure τ on the menu. Without
-`SourceDetermined` the statement is not made: two sources that draw the same pending move must
-share the state policy's law there, while the recursion chooses at each source (no
-counterexample is built in this step). With history-dependent policies (Section 5) no such
+`SourceDetermined` it fails: two sources that draw the same pending move must share the state
+policy's law there, while the recursion chooses at each source (counterexample:
+`HiddenCoin.feas_ne_convexHull_pure`, `Trial/Aspiration/SetValuedCounter.lean`, which also has one
+for a negative factor). With history-dependent policies (Section 5) no such
 hypothesis is used; that version is `feas_eq_values_hist` (proved,
 `Trial/Aspiration/RuleGuarantee.lean`). The paper's proof rests on Feinberg and Shwartz
 (occupation measures) and on the vertices of a polytope; Carathéodory's theorem then gives d + 1
@@ -341,7 +342,10 @@ are sets can code the histories. The intended claim, that the rule keeps its asp
 family, is `ExistsPropagatingRule` (`RulePropagates.lean`); it is false in general
 (`not_existsPropagatingRule`, `RuleCounter.lean`) and holds with `SourceDetermined`
 (`exists_rule_of_sourceDetermined`) or with the source stored in the label
-(`exists_rule_sourceLabel`). Open: Lemma 1, now in `Trial/Aspiration/SetValuedLemma1.lean`.
+(`exists_rule_sourceLabel`), both in `RuleRepair.lean`. Lemma 1 is proved, statement unchanged, in
+`Trial/Aspiration/SetValuedLemma1.lean`; under its hypotheses every feasible value is also the value
+of a randomised state policy (`SetSpec.feas_eq_values_markov`), and neither `SourceDetermined` nor
+`0 ≤ κ` can be dropped (`SetValuedCounter.lean`). So no statement of this list is open.
 
 Choices to revisit (easy to reverse): the data of the recursion as one record `SetSpec`; the
 value below the rank is `∅` for sets and `[]` for lists (never read under the rank law); the

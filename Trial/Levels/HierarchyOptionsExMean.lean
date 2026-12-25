@@ -196,8 +196,8 @@ theorem mixed_disc_coarse : discCoarse = -235 / 2048 := by
 /-- **the inputs are not the fine data for the discounted metric**: `InputsAgree` fails for every
 set of retained states that contains the two positions of room 0 at two rounds left, since the
 exactness theorem would give both the same value.  So the hypothesis of
-`linValueRepl_macro_options` is not met by every metric, and exactness on average is more than
-exactness at each state.
+`linValueRepl_macro_options` is not met by every metric, and `linValueRepl_macro_mean` applies to
+a metric to which it does not.
 
 * `ret`: the retained fine states
 * `h0`, `h1`: the two positions of room 0 at two rounds left are retained

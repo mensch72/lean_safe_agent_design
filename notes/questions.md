@@ -370,6 +370,11 @@ specification that follows from the answers is `model-design.md`.
   agent's information map distinguish all states. The view resolves per history; the two agree on
   tree-shaped models and, to be proved, for one likelihood of an event determined by states;
   bounds otherwise. Rectangularity is defined by where ambiguity moves sit (lit-namdp-D4).
+- **Findings (25 December 2026, trial).** On tree-shaped models the two attain the same likelihoods
+  (`range_like_treeView_treeShaped`, `Trial/Resp/UnfoldCore.lean`). In general they do not: for an
+  event that reads the path, a resolution per history can give the likelihood 1 where every
+  resolution per state gives 1/2 (`not_PerDrawAttains`, `Trial/Resp/UnfoldPerState.lean`). For an
+  event determined by states the agreement is still to be proved.
 - **First needed.** Stage 1 (task 1.3); trial file 2.3.
 - **Sources.** rt-core-Q3, -D5; rt-results-Q4, -D7; lit-resp-Q1, -VQ1, -D4; rt-note Q6;
   lit-namdp-D4; brief C7.

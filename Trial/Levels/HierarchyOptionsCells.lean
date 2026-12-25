@@ -208,8 +208,10 @@ variable {S : GameSig} {X K D V Xc C Bc O : Type} [Semiring K] [AddCommMonoid V]
 
 /-- **with one option used throughout, the induced behaviour is the refinement of this option**,
 as far as linear metrics can tell: its value on the fine form with options, where an option is to
-be chosen, is the value of the refinement on the fine form.  So `linValueRepl_macro_options`
-contains `linValueRepl_macro`, and the choices of an option add nothing to a value.
+be chosen, is the value of the refinement on the fine form.  So the choices of an option add
+nothing to a value, and for one option `linValueRepl_macro_options` has the conclusion of
+`linValueRepl_macro` (its hypotheses are stronger: they speak of all options, and of the terminal
+states in both directions).
 
 * `S`: the fine signature
 * `X`: the fine states

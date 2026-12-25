@@ -7,8 +7,9 @@ import SafeAgents.Power.Axioms.CountWeighted
 For the definitions of `Trial/Power/Compound.lean`; specification: `notes/hierarchy-metric.md`,
 Section 2.
 
-* The count of one model is the unique function with `V̄` at the terminal states and
-  `1 + ∑_y term_y V(landing of y)` elsewhere (`WayModel.count_unique`).
+* The count of one model has `V̄` at the terminal states (`WayModel.count_terminal`) and
+  `1 + ∑_y term_y V(landing of y)` elsewhere (`WayModel.count_move`), and it is the only function
+  that does (`WayModel.count_unique`).
 * A hierarchy of one model has the count of that model (`Hierarchy.single_count`): its
   situations of one state are settled, and nothing is handed over.
 * **The reading of a Round model** (`RoundModel.wayModel`, for review): the waypoints of a human
@@ -86,6 +87,52 @@ theorem count_unique [Field K] {M : WayModel K D H A Ar X} (hM : M.RankLaw) (ter
     refine congrArg (1 + ·) (Finset.sum_congr rfl fun y _ => ?_)
     rw [Meas.expect_smul, Meas.expect_pure, smul_eq_mul]
 
+/-- the count of one model at a terminal state is the continuation count.
+
+* `K`, `D`, `H`, `A`, `Ar`, `X`: as in `WayModel` (implicit)
+* `[Field K]`: the scalars form a field
+* `M`: the model
+* `term`, `p₀`, `disc`, `Vbar`: as in `WayModel.count`
+* `h`: the human
+* `x`: the state (implicit)
+* `hx`: `x` is terminal
+
+The result is `M.count term p₀ disc Vbar h x = Vbar h x`. No rank law is needed. -/
+theorem count_terminal [Field K] (M : WayModel K D H A Ar X) (term : K → K → K) (p₀ : K)
+    (disc : D → K) (Vbar : H → X → K) (h : H) {x : X} (hx : M.terminal x = true) :
+    M.count term p₀ disc Vbar h x = Vbar h x := by
+  have hk : M.countKern term p₀ disc h x = 0 := by simp [countKern, hx]
+  have e : M.count term p₀ disc Vbar h x = M.countConst (Vbar h) x :=
+    linSolve_of_zero (M.countConst (Vbar h)) x hk
+  rw [e]
+  simp [countConst, hx]
+
+/-- **The equation of the count of one model**, at a state that is not terminal.
+
+* `K`, `D`, `H`, `A`, `Ar`, `X`: as in `WayModel` (implicit)
+* `[Field K]`: the scalars form a field
+* `M`: the model (implicit)
+* `hM`: the rank law
+* `term`, `p₀`, `disc`, `Vbar`: as in `WayModel.count`
+* `h`: the human
+* `x`: the state (implicit)
+* `hx`: `x` is not terminal
+
+The result is `V(x) = 1 + ∑ y ∈ M.ways h x, term_y * V(y.2)` for `V = M.count …`. -/
+theorem count_move [Field K] {M : WayModel K D H A Ar X} (hM : M.RankLaw) (term : K → K → K)
+    (p₀ : K) (disc : D → K) (Vbar : H → X → K) (h : H) {x : X} (hx : M.terminal x = false) :
+    M.count term p₀ disc Vbar h x = 1 + ∑ y ∈ M.ways h x,
+      M.wayTerm term p₀ disc h x y * M.count term p₀ disc Vbar h y.2 := by
+  have e : M.count term p₀ disc Vbar h x = M.countConst (Vbar h) x +
+      Meas.expect (M.countKern term p₀ disc h x) (M.count term p₀ disc Vbar h) :=
+    linSolve_eq (countKern_rankDecreasing hM term p₀ disc h) _ x
+  have hc : M.countConst (Vbar h) x = 1 := by simp [countConst, hx]
+  have hk : M.countKern term p₀ disc h x = ∑ y ∈ M.ways h x,
+      M.wayTerm term p₀ disc h x y • Meas.pure y.2 := by simp [countKern, hx]
+  rw [e, hc, hk, compound_expect_sum]
+  refine congrArg (1 + ·) (Finset.sum_congr rfl fun y _ => ?_)
+  rw [Meas.expect_smul, Meas.expect_pure, smul_eq_mul]
+
 end WayModel
 
 namespace Hierarchy
@@ -144,7 +191,7 @@ theorem single_handLaw [Semiring K] (M : WayModel K D H A Ar X) (ω : H → K) :
 
 The result is `(single M ω).WayLaw`. -/
 theorem single_wayLaw [Semiring K] {M : WayModel K D H A Ar X} (hM : M.RankLaw) (ω : H → K) :
-    (single M ω).WayLaw := fun _ x _ ht h y hy => hM x ht h y hy
+    (single M ω).WayLaw := fun _ x _ _ ht h y hy => hM x ht h y hy
 
 /-- **A hierarchy of one model has the count of that model**, at the situation of each state.
 
@@ -198,6 +245,7 @@ noncomputable def wayModel (M : RoundModel n St Ar Ah Γ ℝ) (πr : St → FinD
   ways _ s := (M.children s).image fun c => (none, c)
   aimLaw h s y := M.aimProb πr h s y.2 • Meas.pure 1
   moveLaw s := Meas.map (fun c => ((1 : ℝ), c)) (M.stepLaw πr M.joint s).toFinsupp
+  robotMenu s := (M.robotMenu s).toFinset
   moveLawOf s ar :=
     Meas.map (fun c => ((1 : ℝ), c)) ((M.joint s).bind fun as => M.trans s ar as).toFinsupp
   rank := M.rank

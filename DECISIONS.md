@@ -3482,15 +3482,15 @@ is left for a later step (done on 25 December).
 unchanged. The last is true for an unintended reason: it asks only that the value of the rule lies
 in the aspiration, so labels that are sets can code the histories (`exists_rule_of_meets`). The
 intended statement, a rule that keeps its aspirations inside a self-supporting family, is
-`ExistsPropagatingRule` (`RulePropagates.lean`, with `AspRule.Reached`, `AspRule.KeepsInside` and
-the stage-by-stage reading `AspRule.PropagatesAt`), and it is false: `not_existsPropagatingRule`
+`ExistsPropagatingRule` (`RulePropagates.lean`, with `AspRule.Reached`, `AspRule.PropagatesFrom`
+and the stage-by-stage reading `AspRule.PropagatesAt`), and it is false: `not_existsPropagatingRule`
 (`RuleCounter.lean`; the player guesses a coin whose result the pre-event state does not show, and
 the set-valued recursion chooses separately after each result). Two repairs are proved in the strong
 reading (ruling 112): with the hypothesis that the pre-event state of a move determines its source
 (`exists_rule_of_sourceDetermined`; it holds where every event is drawn at the source itself,
 `sourceDetermined_of_pre_self`), and for every form if the label also stores the source
 (`exists_rule_sourceLabel`; the memory of a rule is not part of the information states, question
-D11). Open: Lemma 1 (`SetValuedLemma1.lean`). For the user: which repair states what the paper
+D11). Open: Lemma 1 (proved since, below). For the user: which repair states what the paper
 means, and whether `exists_rule` keeps its name.
 
 **Wave 12, S9B round 1 (24 December 2026): the occupation measure and linear metrics.**
@@ -3515,7 +3515,8 @@ start memory lists has a rank at most the horizon; the counter-model shows that 
 raised by one), `sophFixed_eq_linear_of_support` ("believes only successors" read on the measures)
 and `sophFixed_eq_linear_of_nonNeg` (a non-negative start memory). So the sophisticated value of a
 fixed procedure is its linear value on the form with a mind under each of them, no longer only by
-hand. Open: `sophFixed_eq_linear_bayes`. For the user: which repair becomes the statement.
+hand. Open: `sophFixed_eq_linear_bayes` (proved since, below). For the user: which repair becomes
+the statement.
 
 **Wave 12, S7A round 1 (24 December 2026): four statements of the measurable layer proved.** Under
 their names and unchanged: `restLaw_expWait` and `raceKernel_eq_race`
@@ -3773,8 +3774,9 @@ lies in `[0, 1]` (`jointAim_mem`); the count does not take it yet.
 volumes (`ActTreeN`). A split of the first action of the root leaves it unchanged, again for
 positive aim probabilities (`actTreeCount_split`). A state with one action of volume 1 whose
 successors all have the mass `p₀ ≠ 0` has the count of the rule N2 on its pairs of an aim
-probability and a count (`actTreeCount_unit`). Open: the split of any action at any depth, aim
-probabilities 0, the link to the models of the library, random waits, several robots in the count.
+probability and a count (`actTreeCount_unit`). Open: the split of any action at any depth and the
+link to the models of the library (both done in round 5, below), aim probabilities 0, random waits,
+several robots in the count.
 
 **Wave 12, S3BB round 2 (25 December 2026): task 3.2 (b), the weighted trajectory count on finite
 models.** `HumanModel.trajCount` (`Trial/Power/TrajCount.lean`, for review) is defined by its count
@@ -4091,8 +4093,9 @@ model has the value of this behaviour (`linValueRepl_macro_options`, `HierarchyO
 for every linear metric, under the rank laws of the two forms and the condition that the inputs,
 which are means over a cell, agree with the fine data at each retained state (`InputsAgree`). That a
 model meets these hypotheses is not checked in Lean. Open: the hypotheses on the example
-`BldgExample`; the form in which the option is drawn at the landing, without an extra move; the
-exact aggregation of the trajectory count and the one-sided bounds of the same task.
+`BldgExample`; the form in which the option is drawn at the landing, without an extra move (both
+settled in the completed round, below); the exact aggregation of the trajectory count and the
+one-sided bounds of the same task.
 
 **Wave 12, S3TI round 4 (25 December 2026): the coverage domain is closed under the parallel
 product.** `coverageDomain_par` (`SafeAgents/Power/Axioms/FirstIPRelPar.lean`): the parallel product
@@ -4281,6 +4284,79 @@ and the same GAC, without a bound on the number of states at which they differ
 of the task is used up. Open: a permutation of three or more sub-moves as a chain of swaps in models
 that are not of the form `GroupEvents.game`; that the rounds of the library are of this form; an
 example with a correlated joint policy; the comparison with GameTheory.
+
+**Wave 12, S6A round 2, completed (25 December 2026): task 6.2, the macro model on an example, on
+average, and with the option as a memory.** The hypotheses of the exactness theorem
+`linValueRepl_macro_options` hold on `BldgExample`, for a policy over options that changes its
+option and draws one, and for a metric that collects inside the stretches: the coarse value at the
+start and the value of the induced behaviour, from both positions in the room, are 5/64
+(`BldgExample.mixed_exact`, `BldgExample.mixed_value`, `Trial/Levels/HierarchyOptionsEx.lean`);
+three sufficient conditions for the inputs to agree are in `HierarchyOptionsCells.lean`. A policy
+that forgets the running option and draws anew in every round has the value 7/64
+(`BldgExample.anew_value`), so the running option must be a part of the state. Where the fine data
+differ within a cell, the coarse value is the mean of the fine values over the weights of the cell,
+if every option keeps these weights (`CellsKept`, `linValueRepl_macro_mean`,
+`HierarchyOptionsMean.lean`); with discounting this is the case on the same example, where the two
+fine values differ (`BldgExample.mixed_disc_mean`, `BldgExample.mixed_disc_value`,
+`HierarchyOptionsExMean.lean`). A second reading of the behaviour stands beside the first (ruling
+112): the running option is a memory that the landing writes, without an extra move
+(`EventGameForm.optionMemory`, `HierarchyOptionsMem.lean`); the draw of an option is then a part of
+the landing law and no move of the deciding player, and the exactness theorem holds as well
+(`linValueRepl_macro_optionMemory`). For review: `CellsKept`, `EventGameForm.augmentLaw`,
+`EventGameForm.optionMemory`, `MacroSpec.followOption`. Open: the exact aggregation of the
+trajectory count and the one-sided bounds of the same task.
+
+**Wave 12, S9A round 1, second completion (25 December 2026): Lemma 1 of the aspiration paper.**
+`SetSpec.feas_eq_convexHull_pure` is proved, statement unchanged
+(`Trial/Aspiration/SetValuedLemma1.lean`): where the pre-event state of a move determines its source
+(`SourceDetermined`) and the factors are not negative, the feasibility set of a state is the convex
+hull of the values of the pure state policies. Under the same hypotheses it is the set of the values
+of the randomised state policies (`SetSpec.feas_eq_values_markov`), so neither the history nor a
+memory is needed to reach a feasible value. Both hypotheses are needed: with either dropped, the
+equality fails in a small form over ℚ that meets all the others
+(`HiddenCoin.feas_ne_convexHull_pure`, `SignedFactor.feas_ne_convexHull_pure`,
+`SetValuedCounter.lean`). The repairs of the claim on propagating rules now have a common form
+(`RuleRepair.lean`): one rule with aspiration sets as labels keeps every non-empty aspiration of a
+self-supporting family of convex sets, from every state, if the sets of the family, the
+contributions and the factors do not depend on the source where two states share a draw
+(`SharedDrawsAgree`, for review; `exists_rule_of_sharedDrawsAgree`). This covers `SourceDetermined`
+and, for the family of the feasibility sets, all contributions and factors that do not read the
+source (`sharedDrawsAgree_feasFamily`). No file of `Trial/Aspiration/` has a `sorry`. Open in task
+9.2: the aspirations of macro actions under refinement, and the two questions for the user of the
+paragraph before.
+
+**Wave 12, S9B round 1, second completion (25 December 2026): the linear form under Bayes, and for
+decision rules.** `sophFixed_eq_linear_bayes` is proved, statement unchanged
+(`Trial/Mind/InferenceBayes.lean`): if `r` updates by `bayes` with its own action as an input and
+its sensor shows it its own play, then from the point mass at the start the sophisticated value of a
+fixed procedure is its linear value on the form with a mind. The proof needs neither `Filter.exact`
+nor `fwd_factor`: under this rule every memory is the belief given the memory, even though the
+procedure reads the memory (`ownInput_bayes_isBeliefAt`). So the two open statements of task 2.7 are
+settled, one false with three repairs, one proved, and `InferenceOpen.lean` has no declaration any
+more. Extensions, proved: the same for a decision rule that reads its action values on the menu only
+(`ReadsMenu`, for review), as a soft rule does; the value that the recursion computes at the start
+is then the linear value of the rule's own play (`sophV_eq_linear_bayes`, `InferenceRule.lean`;
+ruling 94 (a)), in the two-doors example 676/289 on both sides (`TwoDoors.sophV_soft_eq_linear`);
+and both statements for plain `bayes`, if the self-model of `r`, which need not be right, gives a
+weight other than 0 to every action that the procedure plays, for a decision rule to every action on
+the menu (`sophFixed_eq_linear_bayes_self`, `sophV_eq_linear_bayes_self`, `InferenceSelf.lean`).
+Without this condition the equation can fail (`TwoDoors.fixed_bayes_uncovered`: 2 against 1). For
+the user: whether `BelievesSuccessors` should read the measure of a memory in place of its list.
+
+**Wave 12, S3TH round 5 (25 December 2026): step (g), G6, the split of any action of a tree, and the
+link to the Round models.** In `Trial/Power/CountActLink.lean` the split of one action into two
+copies, at any state of a tree, is a relation between trees (`ActTreeSplit θ`, ruling 107, for
+review); for positive aim probabilities the count `actTreeCount θ` is unchanged under it
+(`actTreeCount_of_split`). The two readings of the split, `θ = 1` and `θ = 0`, cannot be combined:
+for `θ ≠ θ'`, `ζ ≠ 0` and `p₀ ≠ 0` some split read with `θ'` changes `actTreeCount θ`
+(`actTreeCount_split_cross`). With unit weights the count without weights returns: on the tree of a
+Round model below a state, in which each state has one action of volume 1 (`roundActTree`, for
+review; the goals of a Round model are sets of states and distinguish no action), the count is the
+library's `n2Count a ζ`, for every `θ` (`actTreeCount_roundActTree`). Open: volumes on the actions
+of a Round model itself, which need goals of the form "action, then state" that the type
+`RoundModel` does not have; SemiMarkov models; aim probabilities 0; several robots in the count. For
+the user: which reading of the split is meant, and whether G6 should add such goals to the model
+type.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

@@ -13,8 +13,9 @@ the room (the option `right` can attempt twice before it ends).
 * `mixed_exact`: the coarse value at `(2, 0)` is the value of the induced behaviour, from both
   positions; `mixed_value`, `mixed_coarse`: it is 5/64.
 * `anew_value`: the policy without memory that draws an option anew in every round has the value
-  7/64.  So the running option must be a part of the state: the coarse state `(time, room)` changes
-  while an option runs, and the option that it would choose there differs.
+  7/64.  So it is not the induced behaviour: the coarse state `(time, room)` changes while an option
+  runs, and the option that `mixed` chooses there differs.  (This does not say that no policy
+  without memory has the value 5/64.)
 -/
 
 namespace SafeAgents.BldgExample
@@ -225,9 +226,9 @@ The result is a law over the actions of the fine form. -/
 def anew : StatePolicy sig St ℚ := fun e y =>
   (show FinDist ℚ Opt from mixed () (cell y)).bind fun o => refine o e y
 
-/-- **without the memory the value is another one**: the policy `anew` has the value 7/64, not
-5/64, from both positions.  After a failed attempt in the first round the option `right` runs on
-and attempts again, while `anew` reads the coarse state `(1, 0)` and stays.
+/-- **drawing anew in every round is not following the options**: the policy `anew` has the value
+7/64, not 5/64, from both positions.  After a failed attempt in the first round the option `right`
+runs on and attempts again, while `anew` reads the coarse state `(1, 0)` and stays.
 
 * `s`: the position in room 0
 
