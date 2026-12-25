@@ -260,7 +260,7 @@ theorem unfoldAfter_parts (n : ℕ) (h : List (Move S X)) (x : X) (e : S.E) (y :
     ChanceOne (unfoldAfter G opened π occ n h x e y a) ∧
       AllLeaves (PartHist.acted h e y a).IsPrefix (unfoldAfter G opened π occ n h x e y a) ∧
       NodeSplit (unfoldAfter G opened π occ n h x e y a) (G.land e y a).normal.entries
-        (fun xw => unfold G opened π occ n (h ++ [⟨x, e, y, a, xw.1⟩]) xw.1) := by
+        (fun xw => unfold G opened π occ n (h ++ [⟨x, e, y, a, xw.1⟩]) xw.1) none := by
   obtain ⟨hne, hnd⟩ := normal_entries_ok hland
   refine ⟨mkChance_chanceOne _ (fun p hp => ?_) ?_,
     mkChance_allLeaves_of_ne_nil _ (by simpa using hne) fun p hp => ?_,
@@ -285,13 +285,16 @@ menu, and it inherits their outcomes and their total weights.
 * `hπ`: the hypothesis that `π` is a policy
 
 The result is a list `as` of actions of the menu (all of them at a decision or ambiguity node,
-the first at a forced move, those of non-zero weight for a closed player) for which the three
-statements hold. -/
+the first at a forced move, those of non-zero weight for a closed player) and the label `L` of the
+root (the label of the draw at a decision move, else `none`) for which the three statements
+hold. -/
 theorem unfoldNode_parts (n : ℕ) (h : List (Move S X)) (x : X) (e : S.E) (y : X)
     (hmenu : G.menuAt e y ≠ []) (hnd : (G.menuAt e y).Nodup)
     (hocc : G.isDecision opened e y = true → G.label e y ∈ occ) (hπ : π.IsPolicy) :
-    ∃ as : List S.A, (∀ a ∈ as, a ∈ G.menuAt e y) ∧
-      NodeSplit (unfoldNode G opened π occ n h x e y) as (unfoldAfter G opened π occ n h x e y) ∧
+    ∃ (as : List S.A) (L : Option (treeSig S occ).Y), (∀ a ∈ as, a ∈ G.menuAt e y) ∧
+      (∀ l, L = some l → G.isDecision opened e y = true ∧ G.label e y = l.1) ∧
+      NodeSplit (unfoldNode G opened π occ n h x e y) as (unfoldAfter G opened π occ n h x e y)
+        L ∧
       (∀ P : List (Move S X) → Prop,
         (∀ a ∈ as, AllLeaves P (unfoldAfter G opened π occ n h x e y a)) →
           AllLeaves P (unfoldNode G opened π occ n h x e y)) ∧
@@ -300,8 +303,10 @@ theorem unfoldNode_parts (n : ℕ) (h : List (Move S X)) (x : X) (e : S.E) (y : 
   have hpos : 0 < (G.menuAt e y).length := List.length_pos_iff.2 hmenu
   -- the statement for an ambiguity node over a list of actions
   have hamb : ∀ as : List S.A, as ≠ [] → as.Nodup →
-      NodeSplit (mkAmbiguity (.outcome h) (as.map (unfoldAfter G opened π occ n h x e y))) as
-          (unfoldAfter G opened π occ n h x e y) ∧
+      (∀ l : (treeSig S occ).Y, none = some l →
+          G.isDecision opened e y = true ∧ G.label e y = l.1) ∧
+        NodeSplit (mkAmbiguity (.outcome h) (as.map (unfoldAfter G opened π occ n h x e y))) as
+          (unfoldAfter G opened π occ n h x e y) none ∧
         (∀ P : List (Move S X) → Prop,
           (∀ a ∈ as, AllLeaves P (unfoldAfter G opened π occ n h x e y a)) →
             AllLeaves P
@@ -310,7 +315,8 @@ theorem unfoldNode_parts (n : ℕ) (h : List (Move S X)) (x : X) (e : S.E) (y : 
           ChanceOne
             (mkAmbiguity (.outcome h) (as.map (unfoldAfter G opened π occ n h x e y)))) := by
     intro as hne hnd
-    refine ⟨mkAmbiguity_split as hne hnd, fun P hP => ?_, fun hP => ?_⟩
+    refine ⟨fun _ hl => (nomatch hl), mkAmbiguity_split as hne hnd, fun P hP => ?_,
+      fun hP => ?_⟩
     · refine mkAmbiguity_allLeaves_of_ne_nil _ (by simpa using hne) fun t ht => ?_
       obtain ⟨a, ha, rfl⟩ := List.mem_map.1 ht
       exact hP a ha
@@ -323,8 +329,8 @@ theorem unfoldNode_parts (n : ℕ) (h : List (Move S X)) (x : X) (e : S.E) (y : 
   have h1nd : ((G.menuAt e y).take 1).Nodup := hnd.sublist (List.take_sublist _ _)
   unfold unfoldNode
   split
-  · exact ⟨_, fun _ h => h, hamb _ hmenu hnd⟩
-  · exact ⟨_, fun _ h => List.mem_of_mem_take h, hamb _ h1ne h1nd⟩
+  · exact ⟨_, none, fun _ h => h, hamb _ hmenu hnd⟩
+  · exact ⟨_, none, fun _ h => List.mem_of_mem_take h, hamb _ h1ne h1nd⟩
   · split
     · rename_i hdec
       have hl := hocc hdec
@@ -334,7 +340,9 @@ theorem unfoldNode_parts (n : ℕ) (h : List (Move S X)) (x : X) (e : S.E) (y : 
       have ho : ∀ i : (treeSig S occ).Act ⟨G.label e y, hl⟩,
           ∃ a ∈ G.menuAt e y, (G.menuAt e y)[i.val]? = some a := fun i =>
         ⟨_, List.getElem_mem (hlt i), List.getElem?_eq_getElem (hlt i)⟩
-      refine ⟨G.menuAt e y, fun _ h => h, ?_, fun P hP => ?_, fun hP i => ?_⟩
+      refine ⟨G.menuAt e y, some ⟨G.label e y, hl⟩, fun _ h => h, fun l h => ?_, ?_,
+        fun P hP => ?_, fun hP i => ?_⟩
+      · exact ⟨hdec, congrArg Subtype.val (Option.some.inj h)⟩
       · refine decision_split (Sg := treeSig S occ) _ _ _ ho fun i j a hi hj => ?_
         exact Fin.ext ((List.Nodup.getElem?_inj (hlt i) hnd).1 (hi.trans hj.symm))
       · refine decision_allLeaves fun i => ?_
@@ -348,18 +356,18 @@ theorem unfoldNode_parts (n : ℕ) (h : List (Move S X)) (x : X) (e : S.E) (y : 
         rw [hia]
         exact hP a ha
     · split
-      · exact ⟨_, fun _ h => List.mem_of_mem_take h, hamb _ h1ne h1nd⟩
+      · exact ⟨_, none, fun _ h => List.mem_of_mem_take h, hamb _ h1ne h1nd⟩
       · have hprob := hπ.prob e (G.infoAt e y) hmenu
         obtain ⟨hne, hnd'⟩ := normal_entries_ok hprob.2
-        refine ⟨(π e (G.infoAt e y)).normal.entries.map Prod.fst, fun a ha => ?_, fun q => ?_,
-          fun P hP => ?_, fun hP => ?_⟩
+        refine ⟨(π e (G.infoAt e y)).normal.entries.map Prod.fst, none, fun a ha => ?_,
+          fun _ hl => (nomatch hl), fun q => ?_, fun P hP => ?_, fun hP => ?_⟩
         · obtain ⟨aw, haw, rfl⟩ := List.mem_map.1 ha
           exact hπ.onMenu _ _ _ (charges_of_mem_normal haw)
         · rcases mkChance_split (f := fun aw : S.A × K =>
             (aw.2, unfoldAfter G opened π occ n h x e y aw.1)) _ hne hnd' q with hr | hr
           · exact Or.inl hr
-          · obtain ⟨aw, haw, q', hq'⟩ := hr
-            refine Or.inr ⟨aw.1, List.mem_map_of_mem haw, q', fun P hoff hm => ?_⟩
+          · obtain ⟨aw, haw, q', hsub, hq'⟩ := hr
+            refine Or.inr ⟨aw.1, List.mem_map_of_mem haw, q', hsub, fun P hoff hm => ?_⟩
             refine hq' P (fun bw hbw hne' => ?_) hm
             exact hoff bw.1 (List.mem_map_of_mem hbw) fun h =>
               hne' (normal_entries_inj hbw haw h)

@@ -220,21 +220,22 @@ end Like
 
 /-! ### Trees made of a root and of disjoint parts -/
 
-/-- **a tree made of its root and of disjoint parts**: every position of `t` is the root or a
-position of one of the parts `f a`, `a ∈ xs`; an event that marks it in the part and contains no
-outcome of the other parts marks it in `t`.
+/-- **a tree made of its root and of disjoint parts**: every position of `t` is the root, whose
+label is `L`, or a position of one of the parts `f a`, `a ∈ xs`, with the same subtree; an event
+that marks it in the part and contains no outcome of the other parts marks it in `t`.
 
 * `K`, `Sg`, `O`, `α`: the scalars, the tree signature, the outcomes, the entries
 * `t`: the tree
 * `xs`: the entries
 * `f`: the part of an entry
+* `L`: the label of the root, `none` if it is not a decision node
 
 The result is a proposition. -/
 def NodeSplit (t : Responsibility.GTree Sg O K) (xs : List α)
-    (f : α → Responsibility.GTree Sg O K) : Prop :=
+    (f : α → Responsibility.GTree Sg O K) (L : Option Sg.Y) : Prop :=
   ∀ q : Responsibility.Path t,
-    (∀ P : O → Prop, AllLeaves P t → Marks P q) ∨
-      ∃ a ∈ xs, ∃ q' : Responsibility.Path (f a), ∀ P : O → Prop,
+    (q.subtree.label? = L ∧ ∀ P : O → Prop, AllLeaves P t → Marks P q) ∨
+      ∃ a ∈ xs, ∃ q' : Responsibility.Path (f a), q.subtree = q'.subtree ∧ ∀ P : O → Prop,
         (∀ b ∈ xs, b ≠ a → AllLeaves (fun o => ¬ P o) (f b)) → Marks P q' → Marks P q
 
 /-- a position is carried along an equality of trees, with the events that mark it.
@@ -243,12 +244,14 @@ def NodeSplit (t : Responsibility.GTree Sg O K) (xs : List α)
 * `t`, `t'`, `h`: two trees and the proof that they are equal
 * `q`: a position of `t`
 
-The result is a position `q'` of `t'` such that every event that marks `q'` marks `q`. -/
+The result is a position `q'` of `t'` with the same subtree such that every event that marks `q'`
+marks `q`. -/
 theorem exists_path_of_eq {t t' : Responsibility.GTree Sg O K} (h : t = t')
     (q : Responsibility.Path t) :
-    ∃ q' : Responsibility.Path t', ∀ P : O → Prop, Marks P q' → Marks P q := by
+    ∃ q' : Responsibility.Path t', q.subtree = q'.subtree ∧
+      ∀ P : O → Prop, Marks P q' → Marks P q := by
   subst h
-  exact ⟨q, fun _ h => h⟩
+  exact ⟨q, rfl, fun _ h => h⟩
 
 /-- the entry at a position of a mapped list.
 
@@ -269,17 +272,17 @@ theorem getD_map_eq {β : Type} (f : α → β) (e : β) (xs : List α) (i : ℕ
 * `f`: the pair (weight, subtree) of an entry
 
 For a list `xs` that is not empty and has no repetitions (the unnamed arguments), the result is
-`NodeSplit (mkChance d (xs.map f)) xs (fun a => (f a).2)`. -/
+`NodeSplit (mkChance d (xs.map f)) xs (fun a => (f a).2) none`. -/
 theorem mkChance_split [Zero K] {d : Responsibility.GTree Sg O K}
     {f : α → K × Responsibility.GTree Sg O K} :
     ∀ xs : List α, xs ≠ [] → xs.Nodup →
-      NodeSplit (mkChance d (xs.map f)) xs fun a => (f a).2
+      NodeSplit (mkChance d (xs.map f)) xs (fun a => (f a).2) none
   | [], h, _ => absurd rfl h
-  | [a], _, _ => fun q => Or.inr ⟨a, List.mem_cons_self, q, fun _ _ h => h⟩
+  | [a], _, _ => fun q => Or.inr ⟨a, List.mem_cons_self, q, rfl, fun _ _ h => h⟩
   | a :: b :: l, _, hnd => by
       intro q
       cases q with
-      | here => exact Or.inl fun P h => ⟨h, trivial⟩
+      | here => exact Or.inl ⟨rfl, fun P h => ⟨h, trivial⟩⟩
       | cons s q =>
           cases s with
           | chn i =>
@@ -289,8 +292,8 @@ theorem mkChance_split [Zero K] {d : Responsibility.GTree Sg O K}
                   (((a :: b :: l).map f).getD j.val (0, d)).2 =
                     (f ((a :: b :: l)[j.val]'(hlt j))).2 := fun j => by
                 rw [getD_map_eq f (0, d) _ _ (hlt j)]
-              obtain ⟨q', hq'⟩ := exists_path_of_eq (heq i) q
-              refine Or.inr ⟨_, List.getElem_mem (hlt i), q', fun P hoff hm => ?_⟩
+              obtain ⟨q', hsub, hq'⟩ := exists_path_of_eq (heq i) q
+              refine Or.inr ⟨_, List.getElem_mem (hlt i), q', hsub, fun P hoff hm => ?_⟩
               refine ⟨(hq' P hm).1, fun j hj => ?_, (hq' P hm).2⟩
               show AllLeaves (fun o => ¬ P o) (((a :: b :: l).map f).getD j.val (0, d)).2
               rw [heq j]
@@ -304,16 +307,16 @@ theorem mkChance_split [Zero K] {d : Responsibility.GTree Sg O K}
 * `f`: the subtree of an entry
 
 For a list `xs` that is not empty and has no repetitions (the unnamed arguments), the result is
-`NodeSplit (mkAmbiguity d (xs.map f)) xs f`. -/
+`NodeSplit (mkAmbiguity d (xs.map f)) xs f none`. -/
 theorem mkAmbiguity_split {d : Responsibility.GTree Sg O K}
     {f : α → Responsibility.GTree Sg O K} :
-    ∀ xs : List α, xs ≠ [] → xs.Nodup → NodeSplit (mkAmbiguity d (xs.map f)) xs f
+    ∀ xs : List α, xs ≠ [] → xs.Nodup → NodeSplit (mkAmbiguity d (xs.map f)) xs f none
   | [], h, _ => absurd rfl h
-  | [a], _, _ => fun q => Or.inr ⟨a, List.mem_cons_self, q, fun _ _ h => h⟩
+  | [a], _, _ => fun q => Or.inr ⟨a, List.mem_cons_self, q, rfl, fun _ _ h => h⟩
   | a :: b :: l, _, hnd => by
       intro q
       cases q with
-      | here => exact Or.inl fun P h => ⟨h, trivial⟩
+      | here => exact Or.inl ⟨rfl, fun P h => ⟨h, trivial⟩⟩
       | cons s q =>
           cases s with
           | amb i =>
@@ -322,8 +325,8 @@ theorem mkAmbiguity_split {d : Responsibility.GTree Sg O K}
               have heq : ∀ j : Fin ((l.map f).length + 1 + 1),
                   ((a :: b :: l).map f).getD j.val d =
                     f ((a :: b :: l)[j.val]'(hlt j)) := fun j => getD_map_eq f d _ _ (hlt j)
-              obtain ⟨q', hq'⟩ := exists_path_of_eq (heq i) q
-              refine Or.inr ⟨_, List.getElem_mem (hlt i), q', fun P hoff hm => ?_⟩
+              obtain ⟨q', hsub, hq'⟩ := exists_path_of_eq (heq i) q
+              refine Or.inr ⟨_, List.getElem_mem (hlt i), q', hsub, fun P hoff hm => ?_⟩
               refine ⟨(hq' P hm).1, fun j hj => ?_, (hq' P hm).2⟩
               show AllLeaves (fun o => ¬ P o) (((a :: b :: l).map f).getD j.val d)
               rw [heq j]
@@ -342,17 +345,17 @@ theorem mkAmbiguity_split {d : Responsibility.GTree Sg O K}
 * `ho`: the hypothesis that `o` gives an action in `xs` at every position
 * `hinj`: the hypothesis that `o` gives distinct actions to distinct positions
 
-The result is `NodeSplit` of the decision node for `xs` and `f`. -/
+The result is `NodeSplit` of the decision node for `xs`, `f` and the label `y`. -/
 theorem decision_split {S : GameSig} {d : Responsibility.GTree Sg O K}
     {f : S.A → Responsibility.GTree Sg O K} (y : Sg.Y) (o : Sg.Act y → Option S.A)
     (xs : List S.A) (ho : ∀ i, ∃ a ∈ xs, o i = some a)
     (hinj : ∀ i j a, o i = some a → o j = some a → i = j) :
     NodeSplit (.decision y fun i => match o i with
       | some a => f a
-      | none => d) xs f := by
+      | none => d) xs f (some y) := by
   intro q
   cases q with
-  | here => exact Or.inl fun P h => ⟨h, trivial⟩
+  | here => exact Or.inl ⟨rfl, fun P h => ⟨h, trivial⟩⟩
   | cons s q =>
       cases s with
       | dec i =>
@@ -361,8 +364,8 @@ theorem decision_split {S : GameSig} {d : Responsibility.GTree Sg O K}
                 | some a => f a
                 | none => d) = f a := fun j a h => by rw [h]
           obtain ⟨a, ha, hia⟩ := ho i
-          obtain ⟨q', hq'⟩ := exists_path_of_eq (heq i a hia) q
-          refine Or.inr ⟨a, ha, q', fun P hoff hm => ?_⟩
+          obtain ⟨q', hsub, hq'⟩ := exists_path_of_eq (heq i a hia) q
+          refine Or.inr ⟨a, ha, q', hsub, fun P hoff hm => ?_⟩
           refine ⟨(hq' P hm).1, fun j hj => ?_, (hq' P hm).2⟩
           obtain ⟨b, hb, hjb⟩ := ho j
           show AllLeaves (fun o => ¬ P o) (match o j with
