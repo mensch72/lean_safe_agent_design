@@ -19,11 +19,14 @@ lists it here.
 
 | Definition | Meaning | Beside it, or left out |
 |---|---|---|
-| `DecisionRule`, `IsRule` | A rule turns the values of the available actions into probabilities. It gives weight to available actions only, and reads nothing but their values. | A rule that reads more, such as a reference level of long-term power, is not one of these (ruling 118; work in progress). |
+| `DecisionRule`, `IsRule` | A rule turns the values of the available actions into probabilities. It gives weight to available actions only, and reads nothing but their values. | A rule that reads more, such as a reference level of long-term power, is not one of these; see the last rows. |
 | `uniformTie`, `volumeTie` | How a rule that takes the largest value divides the weight among equal ones: equally, or in proportion to the volumes of the actions. | Both; the tie rule is an argument. |
 | `policyFormA`, `policyFormB`, `policyFormC` | Three readings of the paper's soft rule when L is rescaled by `κ`: `π(a) ∝ (E 2^(−L))^(−β)`, `(E 2^(−κL))^(−β/κ)`, `(E 2^(−κL))^(−β)`. | All three, with a verdict table. |
 | `certEquiv` | The sure value that counts as equal to an uncertain long-term power: its mean, or `−(1/λ) log₂ E 2^(−λL)`. | Every `λ`, also below 0. |
 | (D1) to (D8), (M1) to (M6) | Axioms on rules and on certainty equivalents, among them that `λ` agrees with the recursion of L. | None is required. |
+| `Constrained.ChoicePoint`, `Constrained.Par.rule` | What a rule constrained by long-term power reads at one state: for each action the expected long-term power after it and its assistance value, and the long-term power at the state as a function of how the robot chooses there. The rule is that of ruling 90 with the reference level as an argument. | The assistance values are given from outside. |
+| `Constrained.own`, `.ownGreatest`, `.ownLeast`, `.powerOnly`, `.softMaxRef`, `.softMeanRef`, `.stateLevel` | Seven versions of the reference level. | Side by side, with a verdict for each axiom. Two versions that read the start state are not defined yet. |
+| (K1) to (K14) | Axioms on such rules. Three of them compare with "the level at the state"; this is read once as the level that the rule uses and once as the level that people have. | None is required; some exclude each other. |
 
 ## 2. How the AI players behave in a model
 

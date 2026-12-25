@@ -54,6 +54,7 @@ of plan Version 2 (`Views/SG`, `Views/EFG`, `Views/Macro`, `Hierarchy/`, `Agents
 | `phase-a-g-semimarkov.md` | Phase A: the first theorems on the SemiMarkov domain (Section 1 has a table of results), and the count of path goals (step (g)) |
 | `phase-b-embedding.md` | Phase B, task 3.1: the setting of the EMPO paper as a special case |
 | `phase-b-decision-rules.md` | Phase B, task 3.2: axioms on the robot's decision rule, and three readings of the paper's soft rule |
+| `constrained-rules.md` | rules of the robot constrained by long-term power (rulings 90 and 118): versions of the reference level, fourteen axioms, all verdicts, which axioms exclude each other, an example with several solutions |
 | `phase-b-certainty-equivalents.md` | Phase B, task 3.2: how a decision rule reads an uncertain successor |
 | `phase-b-trajectory-count.md` | Phase B, task 3.2 (b): the count of path goals with weights, and its verdicts on (I1) to (I7) |
 | `phase-b-policy-model.md` | Phase B, task 3.6: power when the behaviour of the AI players is a model that may read the metric |

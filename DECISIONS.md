@@ -3472,6 +3472,16 @@ parameter, the axioms of ruling 90 (c) and those above, verdicts, characterisati
 the door). The published note on the candidate metric states the condition on coarse models and the
 two equations; `notes/hierarchy-metric.md`, Section 2.
 
+*Applied (25 December 2026, first round; `Trial/Rules/`, `notes/constrained-rules.md`):* the versions
+of (d) are defined in Lean, with a proved verdict of each on fourteen axioms. Finding 1 of (d) is
+proved for the EMPO paper's metric with `ρ = 1` in every model of the Round domain
+(`round_own_exists`). For finding 2 at least three solutions are proved, abstractly
+(`door_three_solutions`) and in a finite Round model (`round_three_solutions`). That a reference which
+does not depend on the choice at `s` cannot be the level that people have there is a theorem for any
+determined rule (`exclusion`), and no version of the family has both the true level and a continuous
+selection (`not_K4_K6`). Left: whole models, the two versions that read the start state,
+characterisations.
+
 ### Ruling 119. The code base recommends nothing on normative grounds
 
 Ruled on 25 December 2026, after the main session had called one version of the robot's rule "not

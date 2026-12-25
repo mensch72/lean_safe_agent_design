@@ -3,33 +3,31 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 10:16 UTC)
+## Resume here (25 December 2026, 10:29 UTC)
 
-- **State.** `main` is at merge batch 18 of wave 12 (GATE-OK, standard axioms only). Stage 3 is
-  complete: Checkpoint 3, note `checkpoints/CHECKPOINT-3.md`, audited in five passes. Of Stage 4
-  the tasks 4.1 to 4.7 are done in the trial; open are the claims audit and the note of
-  Checkpoint 4. Rulings of 25 December: 116 (decision 1), 117 (questions one at a time, only what
-  the main session cannot decide), 118 (no version of the robot's rule is singled out; versions are
-  told apart by axioms), 119 (the code base recommends nothing on normative grounds, at most on
-  technical ones; normative recommendations are reserved for papers). No question to the user is
-  open that holds work up.
+- **State.** `main` is at merge batch 19 of wave 12 (GATE-OK, standard axioms only). Stage 3 is
+  complete: Checkpoint 3, note `checkpoints/CHECKPOINT-3.md`, audited in five passes. Of Stage 4 the
+  tasks 4.1 to 4.7 are done in the trial; open are the claims audit and the note of Checkpoint 4.
+  Rulings of 25 December: 116 (decision 1), 117 (questions one at a time, only what the main session
+  cannot decide), 118 (no version of the robot's rule is singled out; versions are told apart by
+  axioms), 119 (the code base recommends nothing on normative grounds, at most on technical ones;
+  normative recommendations are reserved for papers). No question to the user is open that holds
+  work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
-  economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a
-  blocker"): S10A (rules of the robot constrained by long-term power, ruling 118 (e)); W-A and W-B
-  (plan task 3.12, one list of axioms for the complete weighted metric: the count of goals; the
-  levels P and L). The helper sessions A and B have finished their lists and are idle.
-- **Next, in this order.** When W-A and W-B report: review, merge, then the assembly of plan task
-  3.12 (Part D of the brief `weighted-metric.md` in the private folder
-  `drafts/briefs-2026-12-24/`). The claims audit of the Stage 4 documents by an independent agent,
-  then the note of Checkpoint 4 (`checkpoints/CHECKPOINT-4.md` is a draft). The private paper draft
-  on the power metrics (ruling 117: after steerability; so it can start as soon as an agent slot is
-  free; brief `paper-power.md` there). The repaired claims with (I7-Z) and (P8-Z) (`repair-z.md`).
-  Then tasks 5.5, 5.6, 8.2 to 8.4 (`stage5-8-left.md`). Without an owner: task 3.9. An objection of
-  the user to a row of `notes/definitions-settled.md` reopens its definition (ruling 117).
-  `notes/weighted-metric.md` is a draft of the answer to the user's question on the weighted metric:
-  the axioms, the argument by hand, a rival formula for each axiom (test script and table: private
-  `drafts/briefs-2026-12-24/weighted-metric*`); update its status when the files `Whole*` are
-  merged.
+  economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
+  W-A and W-B (plan task 3.12, one list of axioms for the complete weighted metric: the count of
+  goals; the levels P and L), whose main theorems are proved and who now do the rival formulas; P1
+  (private paper draft on the power metrics, ruling 117). The main session has proved the assembly
+  (`Trial/Power/WholeMetric.lean`, `WholeMetricIff.lean`, uncommitted in the main checkout until
+  batch 20: `metricAxioms_iff`, both directions). The helper sessions A and B are idle.
+- **Next, in this order.** When W-A and W-B report: review, merge as batch 20 with the assembly,
+  then update `notes/weighted-metric.md` (status, the axioms on I, "With continuity") and the open
+  points of the published note. The claims audit of the Stage 4 documents by an independent agent,
+  then the note of Checkpoint 4 (`checkpoints/CHECKPOINT-4.md` is a draft). The repaired claims with
+  (I7-Z) and (P8-Z) (brief `repair-z.md` in the private folder `drafts/briefs-2026-12-24/`). The
+  second round of the constrained rules (`constrained-rules.md` there, statements 5 to 7). Then
+  tasks 5.5, 5.6, 8.2 to 8.4 (`stage5-8-left.md`). Without an owner: task 3.9. An objection of the
+  user to a row of `notes/definitions-settled.md` reopens its definition (ruling 117).
 - **Answered to the user (25 December, 09:20 UTC): is the weighted metric of the published
   note characterised by formalised axioms?** Not as a whole. Forced: the state weights with path
   goals (acyclic Round models), the player weights and the time weights (SemiMarkov domain, goals
@@ -60,7 +58,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 18 below.
+  of the merge batches 1 to 19 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -579,6 +577,16 @@ Keep this file current: update it whenever the state changes, and push.
   (`TwoBoxes.no_policy_best_at_both`), the worst case for a count of many goals has three versions
   (`TwoBoxes.three_versions`: 0, 1/8, 1/4), responsibility and the place of an ambiguity
   (`ForwardEx`). `Trial/Power/AdversaryPlayers.lean`: the worst case over the AI players only.
+- **Merge batch 19 (25 December, GATE-OK at 10:29 UTC): rules of the robot constrained by long-term
+  power** (S10A, 19 files `Trial/Rules/`; `notes/constrained-rules.md`; rulings 90 and 118). The
+  rule of ruling 90 is a family with the reference level as an argument (`Constrained.Par.rule`);
+  seven versions of the level (`own`, `ownGreatest`, `ownLeast`, `powerOnly`, `softMaxRef`,
+  `softMeanRef`, `stateLevel`); fourteen axioms (K1) to (K14), every verdict proved. For the own
+  version a solution exists in every Round model with the paper's metric, `ρ = 1`
+  (`round_own_exists`), and there can be several (`door_three_solutions`, `round_three_solutions`).
+  Axioms that exclude each other: `exclusion`, `not_K1_K3_K4`, `not_K1_K4_K5`, `not_K4_K6`. Left for
+  a second round: whole models, the two versions that read the start state, characterisations
+  (statements 5 to 7 of the brief `constrained-rules.md`).
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
