@@ -1,4 +1,5 @@
-import Trial.Power.CompoundRec
+import Trial.Power.CompoundLow
+import Trial.Power.CompoundSound
 import SafeAgents.Power.Axioms.CountWeighted
 
 /-!
@@ -15,6 +16,10 @@ Section 2.
 * **The reading of a Round model** (`RoundModel.wayModel`, for review): the waypoints of a human
   are the successors of the state, with no action recorded; the weight of a state is its mass;
   every round has the duration 1; `π⁰_H` is the joint law of the model.
+* **The reading is sound** (`RoundModel.wayModel_sound`): with positive masses and a policy on the
+  robot's menus its laws are laws, and each move takes the time 1 and lowers the rank
+  (`RoundModel.wayModel_move`). So a hierarchy of one Round model has all that the theorems on
+  hierarchies ask (`Hierarchy.single_lawful`, `single_sound`, `single_flowLaw`).
 * **A hierarchy of one model gives N2-w** (`RoundModel.single_count_eq_n2Weight`): for a Round
   model with the laws of the form, the count of the hierarchy of its reading, with the term
   `termReal ζ`, a discount with `disc 1 = a` and the continuation count 1, is
@@ -153,7 +158,7 @@ theorem single_hand_one [Semiring K] (M : WayModel K D H A Ar X) (ω : H → K)
   rw [hand_cons]
   split_ifs <;> rfl
 
-/-- a hierarchy of one model meets `HandLaw`: no hand-over charges a situation.
+/-- a hierarchy of one model meets `HandLaw`: a hand-over shortens the chain by one state.
 
 * `K`, `D`, `H`, `A`, `Ar`, `X`: as in `WayModel` (implicit)
 * `[Semiring K]`: the arithmetic of the weights
@@ -172,11 +177,14 @@ theorem single_handLaw [Semiring K] (M : WayModel K D H A Ar X) (ω : H → K) :
     · cases up with
       | nil => exact absurd hμ (by simp [exitStep])
       | cons jy up' =>
-        have e : (single M ω).exitStep ix.1 ix.2 (jy :: up') = some 0 :=
-          congrArg some Finsupp.mapDomain_zero
+        have e : (single M ω).exitStep ix.1 ix.2 (jy :: up') =
+            some (Finsupp.single ((⟨(), ix.2⟩ : Σ _ : Unit, X) :: up') 1) :=
+          congrArg some Finsupp.mapDomain_single
         rw [e] at hμ
         rw [← Option.some.inj hμ] at hs'
-        exact absurd hs' (by simp)
+        rw [Finset.mem_singleton.1 (Finsupp.support_single_subset hs')]
+        simp only [single, List.map_cons, List.sum_cons]
+        omega
     · have e : (single M ω).enterStep ix.1 ix.2 up = none := rfl
       rw [e] at hμ
       exact absurd hμ (by simp)
@@ -191,7 +199,59 @@ theorem single_handLaw [Semiring K] (M : WayModel K D H A Ar X) (ω : H → K) :
 
 The result is `(single M ω).WayLaw`. -/
 theorem single_wayLaw [Semiring K] {M : WayModel K D H A Ar X} (hM : M.RankLaw) (ω : H → K) :
-    (single M ω).WayLaw := fun _ x _ _ ht h y hy => hM x ht h y hy
+    (single M ω).WayLaw := fun _ x up _ ht h y hy => by
+  have e := hM x ht h y hy
+  simp only [single, List.map_cons, List.sum_cons]
+  omega
+
+/-- a hierarchy of one model has lawful ranks when the model meets its rank law.
+
+* `K`, `D`, `H`, `A`, `Ar`, `X`: as in `WayModel` (implicit)
+* `[Field K]`: the scalars form a field
+* `M`: the model (implicit)
+* `hM`: the rank law of `M`
+* `ω`: the number of humans of each player
+
+The result is `(single M ω).Lawful`. -/
+theorem single_lawful [Field K] {M : WayModel K D H A Ar X} (hM : M.RankLaw) (ω : H → K) :
+    (single M ω).Lawful :=
+  ⟨single_handLaw M ω, single_wayLaw hM ω, fun _ => hM⟩
+
+/-- the moves under `π⁰_H` lower the rank of a hierarchy of one model when they lower the rank of
+the model.
+
+* `K`, `D`, `H`, `A`, `Ar`, `X`: as in `WayModel` (implicit)
+* `[Field K]`: the scalars form a field
+* `M`: the model (implicit)
+* `hM`: every landing of a move at which nobody aims has a lower rank
+* `ω`: the number of humans of each player
+
+The result is `(single M ω).FlowLaw`. -/
+theorem single_flowLaw [Field K] {M : WayModel K D H A Ar X}
+    (hM : ∀ x, M.terminal x = false → ∀ m ∈ (M.moveLaw x).support, M.rank m.2 < M.rank x)
+    (ω : H → K) : (single M ω).FlowLaw := fun _ x up _ ht m hm => by
+  have e := hM x ht m hm
+  simp only [single, List.map_cons, List.sum_cons]
+  omega
+
+/-- a hierarchy of one model has sound data when the model has, and every player stands for a
+positive number of humans.
+
+* `K`, `D`, `H`, `A`, `Ar`, `X`: as in `WayModel` (implicit)
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form an ordered field
+* `M`: the model (implicit)
+* `hM`: its data are sound
+* `ω`: the number of humans of each player (implicit)
+* `hω`: these numbers are positive
+
+The result is `(single M ω).Sound`. -/
+theorem single_sound [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {M : WayModel K D H A Ar X} (hM : M.Sound) {ω : H → K} (hω : ∀ h, 0 < ω h) :
+    (single M ω).Sound where
+  model _ := hM
+  humans_pos := hω
+  enter_prob _ _ _ h := by cases h
+  exit_prob _ e _ := Meas.isProb_pure e
 
 /-- **A hierarchy of one model has the count of that model**, at the situation of each state.
 
@@ -228,8 +288,9 @@ open Classical in
 /-- **The reading of a model of the Round domain by the candidate metric** (for review). The
 waypoints of every human from a state are its successors, with no action recorded (`none`, so
 the weight of a waypoint is the mass of the landing); every round has the duration 1; while `h`
-aims at the successor `c`, the move ends there with the aim probability `q_h(s, c)`; the
-behaviour that aims at nothing is the joint law `M.joint`.
+aims at the successor `c`, the move ends there with the aim probability `q_h(s, c)` (at a terminal
+state, where no move begins, the law of the aim is 0); the behaviour that aims at nothing is the
+joint law `M.joint`.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`: the number of humans, the states, the robot's and the humans'
   actions and the goal labels (implicit)
@@ -243,7 +304,7 @@ noncomputable def wayModel (M : RoundModel n St Ar Ah Γ ℝ) (πr : St → FinD
   stateW := M.mass
   actW _ _ := 1
   ways _ s := (M.children s).image fun c => (none, c)
-  aimLaw h s y := M.aimProb πr h s y.2 • Meas.pure 1
+  aimLaw h s y := if M.terminal s then 0 else M.aimProb πr h s y.2 • Meas.pure 1
   moveLaw s := Meas.map (fun c => ((1 : ℝ), c)) (M.stepLaw πr M.joint s).toFinsupp
   robotMenu s := (M.robotMenu s).toFinset
   moveLawOf s ar :=
@@ -264,6 +325,83 @@ theorem wayModel_rankLaw {M : RoundModel n St Ar Ah Γ ℝ} (hM : M.toRoundForm.
   intro s _ h y hy
   obtain ⟨c, hc, rfl⟩ := Finset.mem_image.1 hy
   exact rank_lt_of_isChild hM (mem_children.1 hc)
+
+/-- the weights `q_h(s, c)` of the reading lie between 0 and 1, at every state that is not terminal
+and for every other state `c`.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`: as in `wayModel` (implicit)
+* `M`: the model (implicit)
+* `hM`: its laws
+* `πr`: the robot's policy (implicit)
+* `hπ`: it is a policy on the robot's menus
+* `h`: the human
+* `s`: the state (implicit)
+* `hs`: it is not terminal
+* `c`: the other state
+
+The result is `0 ≤ q_h(s, c) ≤ 1`. -/
+theorem aimProb_mem {M : RoundModel n St Ar Ah Γ ℝ} (hM : M.WF) {πr : St → FinDist ℝ Ar}
+    (hπ : IsPolicy M.robotMenu πr) (h : Fin n) {s : St} (hs : M.terminal s = false) (c : St) :
+    0 ≤ M.aimProb πr h s c ∧ M.aimProb πr h s c ≤ 1 := by
+  refine ⟨?_, aimProb_le_one hM hπ hs⟩
+  unfold aimProb
+  split_ifs with hg
+  · exact (stepLaw_isProb hM hπ (hM.cond_joint h _ hg.choose_spec.1) hs).1.toFinsupp c
+  · exact le_rfl
+
+/-- every move of the reading of a Round model takes the time 1 and lowers the rank.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`: as in `wayModel` (implicit)
+* `M`: the model (implicit)
+* `hM`: its laws
+* `πr`: the robot's policy (implicit)
+* `hπ`: it is a policy on the robot's menus
+* `s`: the state
+* `hs`: it is not terminal
+* `m`: a duration and a landing of the move
+* `hm`: they have a positive probability
+
+The result is `m.1 = 1` and `M.rank m.2 < M.rank s`. -/
+theorem wayModel_move {M : RoundModel n St Ar Ah Γ ℝ} (hM : M.WF) {πr : St → FinDist ℝ Ar}
+    (hπ : IsPolicy M.robotMenu πr) (s : St) (hs : M.terminal s = false) (m : ℝ × St)
+    (hm : m ∈ ((M.wayModel πr).moveLaw s).support) : m.1 = 1 ∧ M.rank m.2 < M.rank s := by
+  classical
+  obtain ⟨c, hc, rfl⟩ := Finset.mem_image.1 (Finsupp.mapDomain_support hm)
+  exact ⟨rfl, stepLaw_rank_lt hM hπ hM.joint_joint hs (FinDist.charges_of_mem_support hc)⟩
+
+/-- **The reading of a Round model has sound data**, for a model with positive masses and a policy
+on the robot's menus.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`: as in `wayModel` (implicit)
+* `M`: the model (implicit)
+* `hM`: its laws
+* `πr`: the robot's policy (implicit)
+* `hπ`: it is a policy on the robot's menus
+* `hmass`: the masses of the states are positive
+
+The result is `(M.wayModel πr).Sound`. -/
+theorem wayModel_sound {M : RoundModel n St Ar Ah Γ ℝ} (hM : M.WF) {πr : St → FinDist ℝ Ar}
+    (hπ : IsPolicy M.robotMenu πr) (hmass : ∀ s, 0 < M.mass s) : (M.wayModel πr).Sound where
+  stateW_pos := hmass
+  actW_pos _ _ := one_pos
+  aim_sub h s y := by
+    show Meas.IsSubProb (if M.terminal s then (0 : Meas ℝ ℝ)
+      else M.aimProb πr h s y.2 • Meas.pure (1 : ℝ))
+    split_ifs with hs
+    · exact ⟨fun _ => le_rfl, by simp [Meas.mass]⟩
+    · obtain ⟨h0, h1⟩ := aimProb_mem hM hπ h (Bool.eq_false_iff.2 hs) y.2
+      refine ⟨fun d => mul_nonneg h0 ((Meas.isProb_pure (1 : ℝ)).1 d), ?_⟩
+      rwa [Meas.mass_eq_expect, Meas.expect_smul, Meas.expect_pure, smul_eq_mul, mul_one]
+  move_prob s hs := (stepLaw_isProb hM hπ hM.joint_joint hs).toFinsupp.map _
+  menu_nonempty s hs := by
+    classical
+    obtain ⟨a, ha⟩ := List.exists_mem_of_ne_nil _ (hM.form.robotMenu_ok s hs).1
+    exact ⟨a, List.mem_toFinset.2 ha⟩
+  moveOf_prob s hs a ha := by
+    classical
+    exact (FinDist.IsProb.bind (hM.joint_joint s hs).1 fun q hq hq0 =>
+      hM.form.trans_prob s hs a (List.mem_toFinset.1 ha) q.1
+        ((hM.joint_joint s hs).2 q.1 ⟨q.2, hq, hq0⟩)).toFinsupp.map _
 
 open Classical in
 /-- **The count of the reading of a Round model is N2-w.**
@@ -287,12 +425,15 @@ theorem wayModel_count_eq_n2Weight {M : RoundModel n St Ar Ah Γ ℝ} (hM : M.to
     (s : St) :
     (M.wayModel πr).count (termReal ζ) p₀ disc (fun _ _ => 1) h s =
       (n2WeightCount a ζ p₀).val M πr h s := by
-  have hterm : ∀ s c, (M.wayModel πr).wayTerm (termReal ζ) p₀ disc h s (none, c) =
-      (M.mass c / p₀) ^ (1 - ζ) * (a * M.aimProb πr h s c) ^ ζ := by
-    intro s c
+  have hterm : ∀ s c, M.terminal s = false →
+      (M.wayModel πr).wayTerm (termReal ζ) p₀ disc h s (none, c) =
+        (M.mass c / p₀) ^ (1 - ζ) * (a * M.aimProb πr h s c) ^ ζ := by
+    intro s c hs
     have hq : (M.wayModel πr).aimQ disc h s (none, c) = a * M.aimProb πr h s c := by
-      show Meas.expect (M.aimProb πr h s c • Meas.pure (1 : ℝ)) disc = _
-      rw [Meas.expect_smul, Meas.expect_pure, hd, smul_eq_mul, mul_comm]
+      show Meas.expect (if M.terminal s then (0 : Meas ℝ ℝ)
+        else M.aimProb πr h s c • Meas.pure (1 : ℝ)) disc = _
+      rw [ite_eq_right (by rw [hs]; exact Bool.false_ne_true), Meas.expect_smul, Meas.expect_pure,
+        hd, smul_eq_mul, mul_comm]
     have hw : (M.wayModel πr).wayW h (none, c) = M.mass c := by
       show (1 : ℝ) * M.mass c = M.mass c
       rw [one_mul]
@@ -309,7 +450,7 @@ theorem wayModel_count_eq_n2Weight {M : RoundModel n St Ar Ah Γ ℝ} (hM : M.to
       exact absurd h1 (by simp)
     show (n2WeightCount a ζ p₀).val M πr h s = 1
     rw [n2WeightCount_eq a ζ p₀ hM πr h s, hch, Finset.sum_empty, add_zero]
-  · intro s _
+  · intro s hs
     show (n2WeightCount a ζ p₀).val M πr h s =
       1 + ∑ y ∈ (M.children s).image (fun c => ((none : Option Ah), c)),
         (M.wayModel πr).wayTerm (termReal ζ) p₀ disc h s y *
@@ -317,7 +458,7 @@ theorem wayModel_count_eq_n2Weight {M : RoundModel n St Ar Ah Γ ℝ} (hM : M.to
     rw [n2WeightCount_eq a ζ p₀ hM πr h s,
       Finset.sum_image (fun c _ c' _ hcc => (Prod.mk.inj hcc).2)]
     refine congrArg (1 + ·) (Finset.sum_congr rfl fun c _ => ?_)
-    rw [hterm]
+    rw [hterm s c hs]
 
 /-- **A hierarchy of one model gives the weighted count N2-w**: for a Round model with the laws
 of the form, the count of the hierarchy of its reading, at the situation of the state `s`, with

@@ -3,37 +3,33 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 10:29 UTC)
+## Resume here (25 December 2026, 10:55 UTC)
 
-- **State.** `main` is at merge batch 19 of wave 12 (GATE-OK, standard axioms only). Stage 3 is
+- **State.** `main` is at merge batch 20 of wave 12 (GATE-OK, standard axioms only). Stage 3 is
   complete: Checkpoint 3, note `checkpoints/CHECKPOINT-3.md`, audited in five passes. Of Stage 4 the
-  tasks 4.1 to 4.7 are done in the trial; open are the claims audit and the note of Checkpoint 4.
-  Rulings of 25 December: 116 (decision 1), 117 (questions one at a time, only what the main session
-  cannot decide), 118 (no version of the robot's rule is singled out; versions are told apart by
-  axioms), 119 (the code base recommends nothing on normative grounds, at most on technical ones;
-  normative recommendations are reserved for papers). No question to the user is open that holds
-  work up.
+  tasks 4.1 to 4.7 are done in the trial; open are the claims audit (running) and the note of
+  Checkpoint 4. Rulings of 25 December: 116 (decision 1), 117 (questions one at a time, only what
+  the main session cannot decide), 118 (no version of the robot's rule is singled out; versions are
+  told apart by axioms), 119 (the code base recommends nothing on normative grounds, at most on
+  technical ones; normative recommendations are reserved for papers). No question to the user is
+  open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
-  W-A and W-B (plan task 3.12, one list of axioms for the complete weighted metric: the count of
-  goals; the levels P and L), whose main theorems are proved and who now do the rival formulas; P1
-  (private paper draft on the power metrics, ruling 117). The main session has proved the assembly
-  (`Trial/Power/WholeMetric.lean`, `WholeMetricIff.lean`, uncommitted in the main checkout until
-  batch 20: `metricAxioms_iff`, both directions). The helper sessions A and B are idle.
-- **Next, in this order.** When W-A and W-B report: review, merge as batch 20 with the assembly,
-  then update `notes/weighted-metric.md` (status, the axioms on I, "With continuity") and the open
-  points of the published note. The claims audit of the Stage 4 documents by an independent agent,
-  then the note of Checkpoint 4 (`checkpoints/CHECKPOINT-4.md` is a draft). The repaired claims with
-  (I7-Z) and (P8-Z) (brief `repair-z.md` in the private folder `drafts/briefs-2026-12-24/`). The
-  second round of the constrained rules (`constrained-rules.md` there, statements 5 to 7). Then
-  tasks 5.5, 5.6, 8.2 to 8.4 (`stage5-8-left.md`). Without an owner: task 3.9. An objection of the
-  user to a row of `notes/definitions-settled.md` reopens its definition (ruling 117).
-- **Answered to the user (25 December, 09:20 UTC): is the weighted metric of the published
-  note characterised by formalised axioms?** Not as a whole. Forced: the state weights with path
-  goals (acyclic Round models), the player weights and the time weights (SemiMarkov domain, goals
-  that are sets of states). Open: action weights beyond one term, waits in the count of path goals
-  (the note's count is not the one that a cut of a wait leaves unchanged), the logarithm in I_h for
-  path goals, ρ = 1 in Lean, all levels together, the hierarchy. The web note lists these points.
+  P1 (private paper draft on the power metrics, ruling 117); AU4 (claims audit of the Stage 4
+  documents, private folder `drafts/audit-4/`). The main session proves that each axiom on the
+  weighted metric is independent of the complete list. The helper sessions A and B are idle.
+- **Next, in this order.** The report of AU4: corrections, then close `checkpoints/CHECKPOINT-4.md`.
+  The second round of the constrained rules (`constrained-rules.md` in the private folder
+  `drafts/briefs-2026-12-24/`, statements 5 to 7) by a fresh agent. The repaired claims with (I7-Z)
+  and (P8-Z) (brief `repair-z.md` there). Then tasks 5.5, 5.6, 8.2 to 8.4 (`stage5-8-left.md`).
+  Without an owner: task 3.9. An objection of the user to a row of `notes/definitions-settled.md`
+  reopens its definition (ruling 117).
+- **The user's question of 25 December, 09:20 UTC: is the weighted metric of the published note
+  characterised by formalised axioms?** Since batch 20 yes, as a whole: one list of axioms holds
+  exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
+  `notes/weighted-metric.md`), on hierarchies without recurrence. The definitions are trial
+  definitions for review. The axioms leave the six numbers, the weights and `p₀` open. The published
+  note has a section on it.
 - **How the work is organised.** All work goes to `main` (ruling 114); the public branch
   `ccr-bf0cd22b-nf1891` is kept at the same commit. Agents work with uncommitted files in the main
   checkout and never commit; the main session collects their files in a second worktree, runs the
@@ -58,7 +54,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 19 below.
+  of the merge batches 1 to 20 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -587,6 +583,17 @@ Keep this file current: update it whenever the state changes, and push.
   Axioms that exclude each other: `exclusion`, `not_K1_K3_K4`, `not_K1_K4_K5`, `not_K4_K6`. Left for
   a second round: whole models, the two versions that read the start state, characterisations
   (statements 5 to 7 of the brief `constrained-rules.md`).
+- **Merge batch 20 (25 December, GATE-OK at 10:55 UTC): one list of axioms for the complete weighted
+  metric** (plan task 3.12; W-A, W-B and the main session; 42 files `Trial/Power/Whole*.lean`;
+  `notes/weighted-metric.md`, rewritten). A power metric on hierarchies meets the list exactly if
+  there is exactly one choice of its six numbers for which it is the metric of `Compound*.lean`
+  (`metricAxiomsUnit_iff_unique`; with a fixed unit `metricAxioms_iff`). Parts: `countAxioms_iff`,
+  `aggHierAxioms_iff`, `longAxioms_iff_real`; within each part every axiom is independent of the
+  others (`countAxioms_independent`, `exists_not_split` and four more, `exists_onlyFails`). Rivals
+  of the count characterised: `countAxiomsMean_iff`, `countAxiomsCopies_iff`. Round models:
+  `metricAxiomsUnit_round`. `Hierarchy.single` was repaired (its exit law was 0) and proved lawful
+  and sound. Left: independence from the whole list (in work, `WholeMetricClauses.lean`,
+  `WholeMetricIndep.lean`), a cut of quiet waits on hierarchies, SemiMarkov models as hierarchies.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

@@ -1,121 +1,190 @@
-# The complete weighted power metric: which axioms force it
+# The complete weighted power metric: the axioms that hold exactly for it
 
-25 December 2026. *Status: a draft. The axioms and the argument are derived by hand, and every row of
-the tables is tested with random numbers; the proof in Lean is in work (plan task 3.12). Parts of the
-metric are characterised in Lean on other kinds of models; they are named in Section 6.*
+25 December 2026. *Status: proved in Lean, as a trial for review (plan task 3.12).* Definitions and
+main theorem: `Trial/Power/WholeMetric.lean`, `WholeMetricIff.lean`, `WholeMetricNumbers.lean`,
+`WholeMetricRound.lean`; the parts: `WholeCount*.lean` (the count), `WholeAgg*.lean` (all players),
+`WholeLow*.lean` (long-term power). Tags: **[Lean]** proved with the standard axioms and no `sorry`,
+**[by hand]**, **[open]**.
 
-No axiom here is required, and none is better than its rival (rulings 46, 109 and 119 of
-`DECISIONS.md`). The note says which axioms tell the versions apart.
+No axiom here is required, and the note does not rate the axioms or the versions (rulings 46, 109 and
+119 of `DECISIONS.md`). It says which axioms tell the versions apart.
 
 ## 1. The metric
 
-A model is a set of states without recurrence. A *player* `h` is a person or a group that acts as one,
-with a weight `ω_h > 0`. At a state, a *waypoint* `y` of `h` is an action of `h` together with the state
-that comes next. The metric reads three things of it:
+The metric is that of `notes/hierarchy-metric.md`. It reads a *hierarchy* of acyclic models of
+different detail as one model, in which every region is described by its finest model; a single model
+is the case without refinements. A *player* `h` is a person or a group that acts as one and stands
+for `ω_h > 0` humans. In a situation `s`, a *waypoint* `y` of `h` is an action of `h` together with
+the state that comes next. The metric reads three things of it:
 
-* its volume `v_y > 0`: the weight of the action times the weight of the state, divided by the yardstick
-  `p₀` of the model;
-* the law `μ_y` of the time until `y` is reached while `h` aims at it. Its total mass is the probability
-  of success. With a discount `a` per unit of time, `0 < a < 1`, the *capability* is `κ_y = E a^t`, where
-  failure counts 0;
-* the state after it, with its own count.
+* its volume `v_y > 0`: the weight of the action times the weight of the state, divided by the
+  yardstick `p₀` of the model;
+* the law `μ_y` of the time until `y` is reached while `h` aims at it; its total mass is the
+  probability of success;
+* the situation after it.
 
-The three levels are
+The four levels are
 
-* the count of the paths that `h` can bring about: `V(s) = 1 + ∑_y v_y^(1−ζ) κ_y^ζ V(y)`, and `V = 1`
-  at the end of play;
-* the power of all players now: `P(s) = −(1/ξ) log₂ ∑_h ω_h 2^(−ξ I_h(s))` with
-  `I_h = (1/ζ) log₂ V_h`;
-* long-term power: `2^(−η L(s)) = E[(1 − γ^D) 2^(−η P(s)) + γ^D 2^(−η L(s′))]`, where `D` is the random
-  wait until the next state `s′`, and `L` has given values at the end of play.
+* the count of the paths that `h` can bring about, `V_h(s) = 1 + ∑_y v_y^(1−ζ) κ_y^ζ E V_h(after y)`,
+  with the capability `κ_y = ∫ e^(−ω_H t) dμ_y`; at the edge of the models `V_h` is given;
+* the power of one player, `I_h = (1/ζ) log₂ V_h`;
+* the power of all players now, `P(s) = −(1/ξ) log₂ ∑_h ω_h 2^(−ξ I_h(s))`;
+* long-term power, `2^(−η L(s)) = E[κ (1 − e^(−ω_r D)) 2^(−η P(s)) + e^(−ω_r D) 2^(−η L(s′))]`,
+  where `D` is the random wait until the next situation `s′` when nobody aims at anything; at the
+  edge `L` is given. The published note has `κ = 1/ω_r`; with `κ = 1` a power that never changes is
+  its own long-term power.
 
-On a hierarchy of models of different detail the same formulas are read off one model, in which every
-region is described by its finest model (`notes/hierarchy-metric.md`).
+## 2. The theorem
 
-## 2. The count
+A *power metric on hierarchies* (`HierMetric`) assigns four functions `V`, `I`, `P`, `L` to every
+hierarchy, for every finite type of players. The axioms are read on all hierarchies whose data are
+sound: laws with finite support, no recurrence, positive weights, no negative wait, and counts of at
+least 1 at the edge (`MetricClass`). The long-term power given at the edge is any real number.
 
-The axioms are about the value `V(s)` of any count. The third column names a formula that breaks this
-axiom and meets all the others, so none of them follows from the rest.
+**[Lean]** (`metricAxiomsUnit_iff_unique`) *A power metric meets the axioms of Sections 3 to 6 if
+and only if there is exactly one choice of six numbers `ζ > 0`, `ω_H ≥ 0`, `ξ > 0`, `η > 0`,
+`ω_r > 0`, `κ > 0` for which it is the metric of Section 1 on every such hierarchy, for every finite
+type of players that is not empty.*
+
+* With the stronger form of the axiom on the steady state the unit is `κ = 1` (`metricAxioms_iff`).
+* The metric of the published note meets the axioms, for all values of its numbers
+  (`noteMetric_axiomsUnit`).
+* No axiom asks for continuity. That the count grows with the later counts, that `P` grows with every
+  `I_h`, and that the exponents over chance and over time agree in `L` (`ρ = 1`) are results.
+* The axioms leave the six numbers open. The weights of states and actions, the numbers of humans and
+  `p₀` belong to the models.
+
+**In rounds.** A model of the Round domain, in which everybody acts in rounds, is a hierarchy of one
+model. There the axioms give the count N2-w with the discount `e^(−ω_H)` per round, and with
+`γ = e^(−ω_r)` and `κ = 1/(1 − γ)` the recursion `2^(−η L(s)) = 2^(−η P(s)) + γ E[2^(−η L(s′))]`,
+the one of the EMPO paper at its exponent `ρ = 1` (`metricAxiomsUnit_round`, `hier_metricL_paper`
+**[Lean]**).
+
+## 3. The axioms on the count
+
+They speak about the value `V(s)` of any count. The last column names a count that breaks this axiom
+and meets the eleven others, so none follows from the rest (`countAxioms_independent` **[Lean]**).
+
+| Axiom | In words | A count that breaks only this one |
+|---|---|---|
+| (V0) edge | Where the models end, the count is the given one. | always 1 at the edge |
+| (V0) hand-over | Where the description passes to another model, the count is its mean over the next situation. | 0 at such places |
+| (V0) end of play | With no waypoint left the count is 1. | `2 + ∑ κ V(y)` |
+| (V1) same waypoints | The count is a function of the volumes, laws and later counts of the waypoints, the same in all hierarchies and for all players. | an exponent `ζ` that depends on `ω_h` |
+| (V2) separate | What a waypoint adds does not depend on the other waypoints. | `1 + (V − 1)²` for the count `V` |
+| (V3) flat | A path is a goal: the paths through a waypoint may be listed as waypoints themselves, with the products of the volumes and the law of the total wait. | `1 + ∑ κ √V(y)` |
+| (V4) longer wait | A longer wait does not count more. | a negative discount rate |
+| (V4) some wait | Some wait leaves something. | only what is reached at once counts |
+| (V4) exchange | Two laws of the wait that count alike may be exchanged where a third law is added to both. | `1 + ∑ v⁻¹ q (∫ e^(−t) dμ) V(y)`, `q` the mass of `μ` |
+| (V5) likelier | A larger probability counts more. | `1 + ∑ v V(y)`: chance plays no role |
+| (V5) unit | One more sure goal as good as staying doubles the count. | `1 + ∑ κ (V(y) + 1)` |
+| (V6) split of a state | A state may be modelled as two, with parts of its volume, and with parts of the chance in the same proportion. | `1 + ∑ v κ V(y)` |
+
+*Why.* "Separate" writes the count as 1 plus a sum of terms `t(v, μ, V(y))`. "Flat", for one step and
+for two steps that follow, makes the term proportional to the later count: `t = τ(v, μ) V(y)`, with a
+multiplicative `τ`. The three clauses of (V4) with (V5) make `τ` a power `κ^ζ` of a discounted
+probability of success, and "split" gives the volume the exponent `1 − ζ`. So the exponents of state
+weights, action weights and random waits come from the same lines.
+
+One more axiom compares hierarchies with different types of players: **who else plays does not
+matter** (`AxiomSameAcross`). A discount rate that depends on the number of players breaks it alone
+**[by hand]**.
+
+## 4. The axioms on the power of one player
+
+| Axiom | In words | A power that breaks only this one **[by hand]** |
+|---|---|---|
+| Equal counts, equal power (`AxiomSamePower`) | `I` depends on the count alone, whoever the player is. | one bit more in hierarchies without a dead end |
+| Halving a chance costs one bit (`AxiomBits`) | If a gate that opens with the probability `c` and leads to `s` counts as much as a sure step to `s′`, then `I(s′) = I(s) + log₂ c`. | `V − 1` |
+| No waypoint, no power (`AxiomNoPower`) | `I = 0` where no waypoint is left. | `I + 1` |
+
+With the count of Section 3 they hold exactly for `I = (1/ζ) log₂ V` (`WholeMetric.power_eq`
+**[Lean]**). So the logarithm and the factor `1/ζ` come from an axiom about chances. An axiom on two
+processes side by side forces the logarithm where goals are sets of states; for paths as goals it
+does not, since the counts of two processes do not multiply.
+
+## 5. The axioms on the power of all players now
+
+(P0): `P(s)` is a function of the pairs `(ω_h, I_h(s))`. For this function:
 
 | Axiom | In words | A formula that breaks only this one |
 |---|---|---|
-| End | At the end of play the count is 1. | twice the count |
-| Local | `V(s)` reads only the volumes, the laws and the later counts of the waypoints at `s`. | an exponent that depends on the number of players |
-| Separate | What a waypoint adds does not depend on the other waypoints. | an increasing function of the count, such as `(V² + 2)/3` |
-| Flat | A path is a goal: a path of two steps adds the same as one step with the product of the volumes and the sum of the waits. | a count in which later steps weigh less, or not at all |
-| Capability | A law `μ_y` is read only through `κ_y`. | the mean over the waits, `∑ v^(1−ζ) q^(ζ−1) ∫ a^(ζt) dμ V(y)` |
-| Monotone | More capability of a waypoint raises the count. | `ζ ≤ 0`; the constant 1 |
-| Split | A waypoint may be divided into two with parts of its volume and of its capability in the same proportion. | any other exponent of the volume |
+| (P1) split | A player who stands for `ω + ω′` humans counts as two players for `ω` and `ω′` humans with the same power. | the numbers of humans are ignored |
+| (P2) separable | One and the same further player does not change the comparison of two groups. | an exponent `ξ` that depends on the total number |
+| (P3) ratio | The same amount added to all `I_h` is added to `P`. | the mean on another scale, `1/(∑ ω_h/(1 + I_h)) − 1` |
+| (P4) no compensation | `P` stays bounded if the power of one player alone grows. | a negative exponent |
+| (P5) unit | One player for one human has `P = I`. | a constant added |
 
-**Result.** A count that meets all of them is `V` for some `ζ > 0`.
+They hold exactly for the formula of Section 1 with some `ξ > 0` (`aggHierAxioms_iff`), and each of
+(P1) to (P5) is independent of the other four (`exists_not_split`, `exists_not_separable`,
+`exists_not_ratio`, `exists_not_noComp`, `exists_not_unit`) **[Lean]**. Without the last two axioms
+the same formula remains with any `ξ ≠ 0`, plus a constant (`aggForms_iff`). The least power
+`min_h I_h` is the limit `ξ → ∞`; it breaks (P2).
 
-*Why.* By the third axiom `V = 1 + ∑ t(v, κ, V(y))`. "Flat" for one and for two steps that follow makes `t`
-additive in the later count, hence proportional to it: `t = τ(v, κ) V(y)` with `τ` multiplicative. A
-monotone multiplicative function of `κ` is a power `κ^ζ`. "Split" makes `τ(v, 1) v^ζ` additive in `v`, so
-`τ(v, 1) = v^(1−ζ)`. So the exponents of state weights, action weights and random waits come from the
-same three lines.
+## 6. The axioms on long-term power
 
-## 3. The power of all players now
+(L0): at the edge `L` is given; elsewhere `L(s)` is a function of `P(s)` and of the joint law of the
+wait and of the later `L`. For this function:
 
-`P` is a function of the pairs `(ω_h, V_h)`.
-
-| Axiom | In words | A formula that breaks only this one |
+| Axiom | In words | A rule that breaks only this one |
 |---|---|---|
-| Split of a player | A group may be divided into two groups with the same count. | weights that enter squared, or not at all |
-| Separable | A player whom nothing touches does not change a comparison. | an exponent `ξ` that depends on the total weight |
-| Ratio | A common factor on all `V_h^(1/ζ)` shifts `P` by its logarithm. | the mean on another scale, such as `1/(1 + I)` |
-| No compensation | `P` stays bounded if the count of one player alone grows. | `ξ < 0` |
-| Unit | One player of weight 1 has `P = I`. | `P + 1` |
+| (L1) no time, no power | In a move that takes no time the present power plays no role. | an average centred at the present power |
+| (L2) two chances | Two chance moves without a wait are one. | half the expectation, half the worst branch |
+| (L2) cut of a wait | A wait at constant power may be cut in two. | the weight `1/(1 + d)` instead of `e^(−ω_r d)` |
+| (L2) chance before a wait | It may be drawn first which sure move follows. | the discount of the mean wait |
+| (L2) chance after a wait | The landing may be drawn after the wait. | exponent 1 over time and 2 over chance |
+| (L3) common shift | The same amount added to all powers is added to `L`. | the mean on another scale, `−1/(1 + e^x)` |
+| (L4) later power | More power later is more. | only the worst branch counts |
+| (L4) present power | More power now is more, in a move that takes time. | only the end counts |
+| (L5) steady state | A power that never changes is its own long-term power; or (L5′), up to one constant. | the factor 2 on the first term, for (L5) |
+| (L6) no compensation | No amount of power for some time makes up for a later value. | discounted sums of power |
 
-**Result.** With continuity, `P` is the formula of Section 1 for some `ξ > 0`. The least power
-`min_h I_h` is the limit `ξ → ∞`; it breaks "separable" in the strict form used here.
+They hold exactly for the formula of Section 1, with (L5) for `κ = 1` and with (L5′) for some
+`κ > 0` (`longAxioms_iff_real`, `longAxiomsUnit_iff_real`), and each of the ten clauses with (L5) is
+independent of the other nine (`exists_onlyFails`) **[Lean]**. The metric of the published note meets
+(L5) itself only for `ω_r = 1`, and (L5′) always (`noteLong_longAxioms_iff`, `noteLong_axioms`).
 
-The logarithm in `I_h` is a unit here. For goals that are sets of states it follows from an axiom on two
-processes side by side; for paths as goals it does not, since the counts of two processes do not
-multiply.
+*Why.* "Two chances" gives an average on some scale. The two clauses on chance and waits make the
+effect of a wait affine on this scale, and "cut of a wait" makes its factor `e^(−ω_r d)`. The common
+shift leaves exponential scales and the linear one; the last axiom leaves `η > 0`. The clauses on
+chance before and after a wait are those of Kreps and Porteus (1978) on the time at which uncertainty
+is resolved. The proof holds for waits in any ordered commutative monoid with a positive element, so
+for real waits and for ticks.
 
-## 4. Long-term power
-
-`L(s)` is a function of `P(s)` and of the joint law of the wait and of the later `L`.
-
-| Axiom | In words | A formula that breaks only this one |
-|---|---|---|
-| No time, no power | At a wait of 0 the present power plays no role. | chance judged by gains and losses against the present power |
-| Two chances are one | Two chance moves in a row, without a wait, count as one. | extra weight on the worst case |
-| A wait may be cut | A wait at constant power may be cut in two. | hyperbolic discounting, `1/(1 + d)` in place of `γ^d` |
-| Early or late news | It does not matter whether chance is resolved before or after a wait at constant power. | an exponent `ρ ≠ 1` on the bracket |
-| Common shift | The same amount added to all powers is added to `L`. | the mean on another scale, such as `1/(1 + e^x)` |
-| Increasing | More power now, or later, is more. | only the end counts, `γ = 1` |
-| Steady state | Constant power for ever has this value. | a constant factor on the first term |
-| No compensation | `L` stays bounded if only the present power grows. | `η < 0`, or the mean of `P` |
-
-**Result.** With continuity, `L` is the formula of Section 1 for some `η > 0` and `0 < γ < 1`.
-
-*Why.* "Two chances are one" gives a mean on some scale `u`. "Early or late news" makes the effect of a
-wait affine on this scale, and "a wait may be cut" makes its factor `γ^d`. The common shift leaves
-exponential scales and the linear one; the last axiom leaves `η > 0`. The exponent `ρ = 1` of the
-recursion is thus a result. The axiom on early and late news is that of Kreps and Porteus (1978) on the
-timing of the resolution of uncertainty.
-
-## 5. Beside it
+## 7. Beside it
 
 * *Waits that count.* If a wait may be cut in two in the count as well, a wait of length `d` counts
-  `(1 − a^(ζd))/(1 − a^ζ)` and not 1. This axiom contradicts the list of Section 2, for which a state at
-  which nothing happens is a goal like any other. Both versions stand side by side.
-* *Copies of an action.* If each of two copies of an action can be aimed at by itself, their
-  capabilities are equal and not divided, and the volume of an action enters with the exponent 1
-  instead of `1 − ζ`.
-* *The numbers.* The axioms leave `ζ, a, ξ, η, γ`, the weights and the yardstick `p₀` open.
-* *Hierarchies* add one axiom: the value is read off the model that joins the finest descriptions.
+  `(1 − a^(ζd))/(1 − a^ζ)` and not 1. This axiom contradicts the list of Section 3, for which a state
+  at which nothing happens is a goal like any other. Both versions stand side by side
+  (`firstTheoremCountSMFull`; for random waits `eventRule_of_axioms`, `capRule_of_axioms`).
+* *The mean over the wait.* With the axiom that the count is the mean over the length of the wait, in
+  place of "exchange", `q^(ζ−1) ∫ e^(−ζ ω_H t) dμ` takes the place of `κ^ζ`, where `q` is the mass of
+  `μ` (`countAxiomsMean_iff` **[Lean]**). The two agree exactly for `ζ = 1` or `ω_H = 0`
+  (`countAxioms_mean_iff`).
+* *Copies of an action.* Let the count read the weight of the action and that of the state apart, and
+  let an action be modelled as two copies that succeed with the share `(α/(α + α′))^θ` of its
+  chance. Then the weight of an action enters with the exponent `1 − θζ`
+  (`countAxiomsCopies_iff` **[Lean]**, for at least three actions). `θ = 1` is the count above and
+  the only case with (V1); for `θ = 0` each copy can be aimed at as well as the action itself, and
+  the exponent is 1.
+* *A capability in one axiom.* The axioms "longer wait", "some wait", "exchange" and "likelier" may be
+  replaced by one: the law of the wait is read only through a capability, and more of it counts
+  more (`countAxioms_iff_cap` **[Lean]**).
+* *Long-term power from whole plays.* The axioms of the EMPO paper build `L` from the power along
+  whole plays. On laws of plays, such an `L` is fixed by its values after a first stretch exactly in
+  the third of the three forms that they leave, and exactly for `ρ λ_T = 1` (`cutPlays_third_iff`,
+  `not_cutPlays_first`, `not_cutPlays_second` **[Lean]**).
+* *Earlier theorems* characterise parts of the metric on other kinds of models: the state weights on
+  Round models (`firstTheoremCountWeightedAll`); the weights of players and the form of `P` for goals
+  that are sets of states (`smFirstTheoremPWeightedScale`); time weights and `η > 0` on the same
+  models (`smFirstTheoremTEv_uncond`, `smFirstTheoremLEv_uncond`).
 
-## 6. What is proved in Lean so far
+## 8. What is open
 
-* State weights and the exponent `ζ`, for paths of states on acyclic models with steps of equal length
-  (`firstTheoremCountWeightedAll`).
-* Weights of players and the form of `P`, for goals that are sets of states, with waits of any length
-  (`smFirstTheoremPWeightedScale`).
-* Time weights and `η > 0`, on the same models (`smFirstTheoremTEv_uncond`, `smFirstTheoremLEv_uncond`).
-* The two versions for waits (`firstTheoremCountSMFull`; for random waits `eventRule_of_axioms`,
-  `capRule_of_axioms`), and the exponents of an action's volume for one term (`weightTheorem_two`).
-
-The theorem of this note joins these parts on one kind of model.
+* Independence of each axiom from the complete list of all levels. Within the count, `P` and `L` it is
+  proved.
+* Models with recurrence, infinitely many players, laws with infinite support, and models that are
+  uncertain among several.
+* An edge after which nothing comes, `2^(−η L) = 0`, that is `L = ∞` there.
+* The robot's rule is not part of the list (`notes/phase-b-decision-rules.md`,
+  `notes/constrained-rules.md`).

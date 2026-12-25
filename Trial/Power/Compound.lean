@@ -513,17 +513,19 @@ noncomputable def count (term : K → K → K) (p₀ : K) (disc : D → K) (Vbar
 
 end Field
 
-/-- **A hierarchy of one model**: the tree has one node, no stretch is refined and nothing is
-handed over; the rank of a situation is the rank of its first state.
+/-- **A hierarchy of one model**: the tree has one node, no stretch is refined, and nothing is
+handed over in a situation of one state. The other chains do not occur; the exit law (stay at the
+state where the model ends) and the rank (the ranks of all states of the chain, each plus 1) are
+such that the laws of a hierarchy hold for them too.
 
 * `K`, `D`, `H`, `A`, `Ar`: as in `Hierarchy` (implicit)
 * `X`: the states of the model (implicit)
-* `[Zero K]`: the weight 0
+* `[Semiring K]`: the arithmetic of the weights
 * `M`: the model
 * `ω`: the number of humans of each player
 
 The result is a hierarchy on the tree `Unit`. -/
-def single {X : Type} [Zero K] (M : WayModel K D H A Ar X) (ω : H → K) :
+noncomputable def single {X : Type} [Semiring K] (M : WayModel K D H A Ar X) (ω : H → K) :
     Hierarchy K D H A Ar Unit (fun _ => X) where
   model _ := M
   humans := ω
@@ -531,10 +533,8 @@ def single {X : Type} [Zero K] (M : WayModel K D H A Ar X) (ω : H → K) :
   parent _ := ()
   depth _ := 0
   enter _ _ := none
-  exit _ _ := 0
-  rank s := match s with
-    | [] => 0
-    | ix :: _ => M.rank ix.2
+  exit _ e := Meas.pure e
+  rank s := (s.map fun ix => M.rank ix.2 + 1).sum
 
 /-- the edge data of a hierarchy of one model: the continuation count of the model at the
 situation of one state, and 1 elsewhere.

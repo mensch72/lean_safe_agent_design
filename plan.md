@@ -5198,8 +5198,11 @@ user's choice among the candidates. Until then a formula appears here only as a 
   action weights and random waits; the aggregate over players; long-term power by its recursion,
   where the exponent ρ = 1 has to come out; the assembly. The version of the count that does not
   change when a wait is cut in two is characterised beside it, with a verdict table.
-  State (25 December 2026): `notes/weighted-metric.md`, a draft, has the axioms, the argument by hand
-  and for each axiom a formula that breaks only this one; the proof in Lean is in work.
+  State (25 December 2026): proved, as a trial for review (`notes/weighted-metric.md`). A power metric
+  on hierarchies meets the list exactly if it is that metric for exactly one choice of its six
+  numbers (`metricAxiomsUnit_iff_unique`, `Trial/Power/WholeMetric*.lean`); ρ = 1 comes out. Within
+  the count, the aggregate and long-term power each axiom is independent of the others. Left:
+  independence from the complete list of all levels; the reading of SemiMarkov models as hierarchies.
 
 *Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
 axioms in the library, as reviewed at Checkpoint 2; the necessity results for the levels GAC, IP and

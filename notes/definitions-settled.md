@@ -143,6 +143,17 @@ The readings are in `notes/hierarchy-metric.md`, Sections 1 and 6. In short:
 | Discounting | the models hold durations, the discount is a parameter of the metric | probabilities that are discounted in the model |
 | The list of waypoints | a given list, so that a waypoint of probability 0 is a goal when `ζ = 0` | the support of a law |
 
+The axioms that hold exactly for this metric (`notes/weighted-metric.md`; none is required):
+
+| Point | Used | Beside it |
+|---|---|---|
+| What a power metric is (`HierMetric`) | four functions `V`, `I`, `P`, `L` of the hierarchy and of the given values at its edge, for every finite type of players | |
+| The models on which the axioms are read (`MetricClass`) | sound laws with finite support, no recurrence, positive weights, no negative wait, counts of at least 1 at the edge; the model that the robot expects has laws of total mass 1 | |
+| What the count at a situation reads (`AxiomV1`) | the list of its waypoints with volume, law of the wait and later count, the volume as one product | the weight of the action and that of the state apart (`AxiomV1Apart`) |
+| A state modelled as two (`AxiomV6State`) | the two parts share the chance in proportion to their volumes | an action modelled as two (`AxiomV6Act`), whose copies share the chance or not |
+| The unit of the power of one player (`AxiomBits`) | halving a chance costs one bit | |
+| The unit of long-term power | a constant power is its own long-term power (`AxiomSteady`), or up to one constant (`AxiomSteadyUnit`) | |
+
 ## 15. Steerability
 
 | Definition | Meaning | Beside it, or left out |
