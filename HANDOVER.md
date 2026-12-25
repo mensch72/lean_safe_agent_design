@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 16:15 UTC)
+## Resume here (25 December 2026, 16:39 UTC)
 
-- **State.** `main` is at merge batch 36 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 37 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so has Stage 6 on its criteria (`CHECKPOINT-6.md`), with the tasks 6.1 and 6.6 still to
   be done; of Stage 4 task 4.2 is done for the variants 0 to 4 and 4.4 for metrics that read a model
@@ -20,19 +20,21 @@ Keep this file current: update it whenever the state changes, and push.
   AU8 (claims audit of `notes/axiom-pool.md` and of Section 11 of `notes/constrained-rules.md`;
   `drafts/audit-7/`). Briefs: `drafts/briefs-2026-12-24/`, `axiom-pool.md`, `axiom-pool-2.md`,
   `audit-pool.md`. All packages of the pool (K1 to K7) are done. The main session goes on with the
-  open points of the pool (Section 8 of the note). The helper sessions A and B are idle. After a
-  usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three
-  minutes after the resets at the full hour) starts the main session again; it is to follow the
-  minute of the resets if that moves.
-- **Next, in this order.** The pool of candidate axioms (plan task 3.13): the private overview
-  brought up to date and sent to the user, the findings of AU8. Then: a third round of the private
-  paper draft (compile, cut). Without an owner: tasks 3.9, 6.1 and 6.6; the eight claims at the end
-  of the event with the repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open
-  items of `notes/constrained-rules.md`, last section; the open points of
-  `drafts/task-births/REPORT.md` (the mean per human and the critical level characterised); from
-  S9A: exact beliefs for the Bayes filter, and soundness of macro aspirations from a relation of two
-  models; the points under "What is left" in the notes of the Checkpoints 6 to 8. An objection of
-  the user to a row of `notes/definitions-settled.md` reopens its definition (ruling 117).
+  constrained rules and the private paper draft. The helper sessions A and B are idle. After a usage
+  limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three minutes
+  after the resets at the full hour) starts the main session again; it is to follow the minute of
+  the resets if that moves.
+- **Next, in this order.** The findings of AU8 (`drafts/audit-7/`). Then the private paper draft,
+  whose third round is done (`drafts/paper-power/`: 20 pages of main text; left: a reading by the
+  main session, three wrong names in `claims.md`, the proofs of the Propositions 4 to 6 of the EMPO
+  paper), and the open points of the pool (`notes/axiom-pool.md`, Section 9). Without an owner:
+  tasks 3.9, 6.1 and 6.6; the eight claims at the end of the event with the repaired axioms
+  (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of `notes/constrained-rules.md`,
+  last section; the open points of `drafts/task-births/REPORT.md` (the mean per human and the
+  critical level characterised); from S9A: exact beliefs for the Bayes filter, and soundness of
+  macro aspirations from a relation of two models; the points under "What is left" in the notes of
+  the Checkpoints 6 to 8. An objection of the user to a row of `notes/definitions-settled.md`
+  reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -70,7 +72,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 36 below.
+  of the merge batches 1 to 37 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -740,6 +742,11 @@ Keep this file current: update it whenever the state changes, and push.
   session (`OptionsApart.lean`, `FutureLives.lean`). All 137 entries of the private catalogue are
   now stated in Lean and decided for the published note's metric in the reading given; tables in
   `notes/axiom-pool.md`.
+- **Merge batch 37 (25 December, GATE-OK at 16:39 UTC): constrained rules over a whole play.** The
+  main session: `Trial/Rules/PlayBounds.lean`, `SeveralPlay.lean`, `SeveralRepeat.lean`,
+  `SeveralOrder.lean`, `SeveralOrderForm.lean`; line breaks repaired in ten files (the tool that
+  breaks lines had put declarations on the line that closes a docstring; it is repaired).
+  `notes/constrained-rules.md`, Sections 10 and 11.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

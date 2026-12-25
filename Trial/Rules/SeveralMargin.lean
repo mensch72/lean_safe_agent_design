@@ -20,8 +20,7 @@ that reads the margin is a family of rules, one for each `m > 0`; in `marginRule
 |---|---|---|
 | `OnlyShares p` | only the share of the margin that an action leaves counts | `onlyShares_iff` |
 | `Protects p Δ` | the last of the margin outweighs `Δ` units of all else | `protects_iff` |
-| `FinitePenalty p` | the odds against a loss of one unit of power are bounded | `finitePenalty_iff`
-|
+| `FinitePenalty p` | the odds against a loss of one unit are bounded | `finitePenalty_iff` |
 | `Stays j` | the constraint `j` keeps its weight at every margin | `stays_iff` |
 | `AssistStays` | assistance keeps its weight at every margin | `assistStays_iff` |
 
@@ -102,9 +101,10 @@ structure Factors.Ok (F : Factors I) : Prop where
 * `m`: the margin
 
 The result is a rule on the data of the actions; the level of `p` is the margin that an action
-leaves. -/ noncomputable def marginRule [Fintype I] [DecidableEq I] (p : I) (t : I → ℝ) (F : Factors
-I) (m : ℝ) :
-    DataRule (ManyData I) A := severalRule (aimAt p t m) (F.assist m) (F.short m) (F.surplus m)
+leaves. -/
+noncomputable def marginRule [Fintype I] [DecidableEq I] (p : I) (t : I → ℝ) (F : Factors I)
+    (m : ℝ) : DataRule (ManyData I) A :=
+  severalRule (aimAt p t m) (F.assist m) (F.short m) (F.surplus m)
 
 /-- **The margin that an action leaves, multiplied by `s`**; the other data unchanged.
 

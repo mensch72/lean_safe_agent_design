@@ -357,8 +357,8 @@ def AxiomChanceSeen (X : MenuMetric) : Prop := ∃ φ : ℝ → ℝ, StrictMono 
 
 The axiom quantifies over the results `C` of the draw, their chances `γ`, the outcomes `Ω`, the
 volumes `w`, the discount factors `t` and the menu `M` in each situation. The result is a
-proposition. -/ def AxiomChanceSeenBits (X : MenuMetric) : Prop := ∀ (C Ω : Type) [Fintype C]
-[Fintype Ω]
+proposition. -/
+def AxiomChanceSeenBits (X : MenuMetric) : Prop := ∀ (C Ω : Type) [Fintype C] [Fintype Ω]
   (γ : C → ℝ) (w t : C → Ω → ℝ) (M : C → Menu Ω), (∀ c, 0 < γ c) → ∑ c, γ c = 1 →
     (∀ c y, 0 < w c y) → (∀ c y, 0 < t c y ∧ t c y ≤ 1) → (∀ c, (M c).Ok) →
       X (C × Ω) (fun z => w z.1 z.2 * γ z.1) (fun z => t z.1 z.2) (chanceSeen γ M)

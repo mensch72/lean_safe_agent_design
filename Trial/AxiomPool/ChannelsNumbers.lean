@@ -127,7 +127,8 @@ creates no power. The outcomes have at least the volume 1.
 
 The axiom quantifies over the outcomes `Ω`, their volumes `w` and discount factors `t`, the menu
 `M`, and the set `B` of sure outcomes, at least as many as the options. The result is a proposition.
--/ def AxiomOptionCeiling (X : MenuMetric) : Prop := ∀ (Ω B : Type) [Fintype Ω] [Fintype B]
+-/
+def AxiomOptionCeiling (X : MenuMetric) : Prop := ∀ (Ω B : Type) [Fintype Ω] [Fintype B]
   [Nonempty B] (w t : Ω → ℝ) (M : Menu Ω), (∀ y, 1 ≤ w y) → (∀ y, 0 < t y ∧ t y ≤ 1) → M.Ok →
     Fintype.card M.Opt ≤ Fintype.card B → X Ω w t M ≤ X B (fun _ => 1) (fun _ => 1) (pickOne B)
 

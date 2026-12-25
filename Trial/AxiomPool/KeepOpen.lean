@@ -184,7 +184,8 @@ theorem chance_beside {θ : ℝ} (hθ : 0 < θ) {γ : Meas ℝ (Course S × Cour
 * `X`: the power of a menu, with `hX`: it does not fall when the menu grows
 
 The result is the conjunction for the three orders; the first with `θ = η` is the published note's.
--/ theorem keepOpen_of_grows (p : Exps) {X : Menu Ω → ℝ} (hX : Grows X) :
+-/
+theorem keepOpen_of_grows (p : Exps) {X : Menu Ω → ℝ} (hX : Grows X) :
     AxiomKeepOpen X (humansTimeChance p) ∧ AxiomKeepOpen X (timeHumansChance p) ∧
       AxiomKeepOpen X (timeChanceHumans p) := by
   refine ⟨fun S m γ hm hq hγ h => ?_, fun S m γ hm hq hγ h => ?_, fun S m γ hm hq hγ h => ?_⟩

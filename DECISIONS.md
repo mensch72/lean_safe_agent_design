@@ -2340,7 +2340,10 @@ the margin above L_crit outweighs a fixed amount of everything else; the penalty
 stays finite; the steerability term keeps its weight at every margin. Any two can hold: with the
 first two the steerability term gives way at L_crit, with the first and the third the penalty grows
 at least like 1/(L − L_crit). Strict priority of L over the steerability term holds in the
-exponential form only if that term has no effect at all.
+exponential form only if that term has no effect at all. The version in which the steerability term
+gives way is the only one with three further axioms: only the shares of the margin decide which
+action is more probable; near L_crit each unit of L counts alike; away from it the margin does not
+matter where all actions keep it (`Constrained.yield_iff`).
 
 ### Ruling 92. Ruling 88 concerns decision rules only (question Q1 of `notes/updating-axioms.md`)
 
@@ -4888,6 +4891,16 @@ because a copy of an act is a second act; six of them hold in a reading in which
 names. That an option moves away from another can lower power there; that two options are drawn
 apart around the same middle raises it for `ζ > 1`. All entries of the catalogue of candidate axioms
 are now stated in Lean and decided for the note's metric in the reading given.
+
+**Several constraints over a whole play (wave 12, 25 December 2026; rulings 90 (c), 91 and 118).**
+Over `k` choices the expected sum of all shortfalls, each times its factor, is at most `k (α U + log
+N)`, if some action always meets all targets. Long-term power stays above `L_crit` throughout a play
+of at most `n` choices with probability at least `(1 − ε) m/M`, if the penalty is `K/m` with `K ≥ n
+C/ε`, where `C` is the most that a choice can cost in assistance, softness and the other constraints
+(`Trial/Rules/SeveralPlay.lean`). No rule that reads only the present margin and the present choice,
+and gives every action a positive probability, protects it for ever in every play
+(`SeveralRepeat.lean`). The version with a finite penalty is characterised (`SeveralOrderForm.lean`;
+`notes/constrained-rules.md`, Section 11).
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

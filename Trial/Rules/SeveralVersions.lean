@@ -32,8 +32,8 @@ penalty `K/max(m, e)`.
 are constant.
 
 **Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `stayFactors`, `yieldFactors`. Open: axioms that single out the weight `min(1, m/h)` and the
-penalty `K/max(m, e)` among all factors that give way.
+review: `stayFactors`, `yieldFactors`. The axioms that single out the second version, with equal
+thresholds, are in `SeveralOrderForm.lean`.
 -/
 
 namespace SafeAgents.Constrained
@@ -499,7 +499,8 @@ power are inverse to the margin and all other factors are constant.
   rule, `h`: and meets the axioms
 
 The result is the equivalence; `b p` and `c p` are the factors of long-term power at the margin 1.
--/ theorem stay_iff [Fintype I] [DecidableEq I] (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z) (p : I)
+-/
+theorem stay_iff [Fintype I] [DecidableEq I] (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z) (p : I)
     (t : I → ℝ) {R : ℝ → DataRule (ManyData I) A} (hR : ∀ m, 0 < m → (R m).IsRuleOn Set.univ)
     (h : ∀ m, 0 < m → ∀ X : SeveralAxiom I, X.Holds (aimAt p t m) (R m)) :
     OnlyShares p R ↔ ∃ (α : ℝ) (b c : I → ℝ), 0 ≤ α ∧ (∀ i, 0 ≤ b i) ∧ (∀ i, 0 ≤ c i) ∧

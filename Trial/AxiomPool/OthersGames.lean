@@ -281,8 +281,8 @@ of humans that it stands for.
 
 The axiom quantifies over the outcomes, their volumes `w` and discount factors `t`, the round `D`,
 and the beliefs `b` and `c` about the acts of the second and the first member. The result is a
-proposition. -/ def AxiomGroupAtMost (n₁ n₂ : ℝ) (X : MenuMetric) : Prop := ∀ (Ω : Type) [Fintype Ω]
-(w t : Ω → ℝ)
+proposition. -/
+def AxiomGroupAtMost (n₁ n₂ : ℝ) (X : MenuMetric) : Prop := ∀ (Ω : Type) [Fintype Ω] (w t : Ω → ℝ)
   (D : Duel Ω) (b : D.Other → ℝ) (c : D.Own → ℝ), (∀ y, 0 < w y) → (∀ y, 0 < t y ∧ t y ≤ 1) →
     D.Ok → D.Belief b → D.swap.Belief c →
       X Ω w t D.together ≤ n₁ * X Ω w t (D.against b) + n₂ * X Ω w t (D.swap.against c)

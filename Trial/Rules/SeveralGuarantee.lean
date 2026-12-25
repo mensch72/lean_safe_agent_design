@@ -279,8 +279,8 @@ long-term power.**
   `a₀`
 
 The result is the bound: the weight `min(1, m/h)` stands before what the others and assistance can
-take. -/ theorem yield_share [Fintype I] [DecidableEq I] (p : I) (t : I → ℝ) {α K h e : ℝ} {β : I →
-ℝ}
+take. -/
+theorem yield_share [Fintype I] [DecidableEq I] (p : I) (t : I → ℝ) {α K h e : ℝ} {β : I → ℝ}
     (hα : 0 ≤ α) (hK : 0 < K) (hh : 0 < h) (hβ : ∀ j, 0 ≤ β j) {m : ℝ} (hm : 0 < m) {l : List A}
     (hn : l.Nodup) (x : A → ManyData I) {a₀ : A} (ha : a₀ ∈ l) (h₀ : m ≤ (x a₀).1 p) {U : ℝ}
     (hU : ∀ a ∈ l, (x a).2 - (x a₀).2 ≤ U) :

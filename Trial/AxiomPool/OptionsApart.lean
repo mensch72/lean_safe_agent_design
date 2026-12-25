@@ -204,7 +204,8 @@ theorem blind_not_drawnApart (X : Menu Bool → ℝ) : ¬ AxiomDrawnApart (blind
   ring
 
 /-- **The number of different options does not read how far apart they are**, so the axiom excludes
-it. -/ theorem lawCount_not_drawnApart : ¬ AxiomDrawnApart (lawCount : Menu Bool → ℝ) := fun H => by
+it. -/
+theorem lawCount_not_drawnApart : ¬ AxiomDrawnApart (lawCount : Menu Bool → ℝ) := fun H => by
   have ne : sureOf true ≠ sureOf false := fun e => by
     have := congrFun e true
     simp [sureOf] at this

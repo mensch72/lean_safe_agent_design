@@ -111,7 +111,8 @@ theorem roots_sum [Fintype H] [Nonempty H] {Λ : (Y → ℝ) → ℝ}
 * `m`: the population (implicit), with `hm`: somebody is there, with positive numbers
 
 The result: first over the humans gives at most as much for `η ≤ ξ`, and at least as much for `ξ ≤
-η`. -/ theorem time_humans (p : Exps) {c : Course S} (hc : c.Ok) {m : Population (S → ℝ)}
+η`. -/
+theorem time_humans (p : Exps) {c : Course S} (hc : c.Ok) {m : Population (S → ℝ)}
     (hm : Peopled m) :
     (p.η ≤ p.ξ → overTime p.η p.r p.κ (fun s => overHumans p.ξ (profile m s)) c ≤
         overHumans p.ξ (m.map fun q => (q.1, overTime p.η p.r p.κ q.2 c))) ∧

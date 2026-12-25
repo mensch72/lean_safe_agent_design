@@ -307,7 +307,9 @@ in a whole model, its greatest and its least solution included:
   everywhere for a number `e ≥ 0`, the mean is at least `(1 − δ)^k (m + e) − e`
   (`Follows.own_margin`). If moreover no margin is above `M`, the probability that the long-term
   power is above `L_crit` after `k` choices is at least `((1 − δ)^k (m + e) − e)/M`
-  (`Follows.own_prob`).
+  (`Follows.own_prob`). The same number bounds the probability that it is above `L_crit` now and
+  after **each** of the `k` choices, and then the hypotheses are needed only at the states where it
+  is (`Follows.own_never`, `Trial/Rules/PlayBounds.lean`).
 
 These are bounds of means. They do not exclude that some plays end far below, and the forced loss
 has no bound: it is what the model makes unavoidable.
@@ -368,8 +370,63 @@ exclude each other (`priority_excl`). In the exponential form it holds if and on
 `b_j = c_j = 0` (`several_priority_iff`): either the two are exchanged at the rate of their factors,
 or the second has no effect.
 
-Not done: these bounds over a play in whole models; axioms that single out the weight `min(1, m/h)`
-and the penalty `K/max(m, e)` among all factors that give way.
+**Over a whole play** (`PlayBounds.lean`, `SeveralPlay.lean`, `SeveralRepeat.lean`). A play has at
+every state a menu, after each action a law of the next state (chance and the humans' behaviour
+together), and the data of each action (`ManyPlay`). These data may depend on how the robot chooses
+later, as a long-term power does; the bounds hold for the data that belong to the behaviour that is
+studied. At each state let `a₀(s)` be an available action; no action gives more than `U` units of
+assistance more than it does, and there are at most `N` actions.
+
+* *One budget.* The expected sum, over the next `k` choices, of all shortfalls, each times its
+  factor, is at most the expected sum of `α U + log N` and of the shortfalls of `a₀`, each times its
+  factor (`play_budget`). If `a₀` always meets all targets, that is `k (α U + log N)`, however many
+  constraints there are (`play_kept`).
+* *A level that is a function of the state*, whose target is its present value, as steerability:
+  after `k` choices its mean is at least its present value less `k (α U + log N)/b_j`, if `a₀`
+  always meets all targets (`play_level`).
+* *Long-term power.* Let the level of `p` after an action be the mean of the next margin, let `a₀`
+  keep the margin and leave every other constraint `j` a shortfall of at most `D_j`, and let `C =
+  ∑_{j≠p} β_j D_j + α U + log N`, with `C ≤ K`. Let the margin be at most `M`. The table bounds the
+  probability `P_k` that the margin is positive now and after each of the next `k` choices, from a
+  state with the margin `m > 0`.
+
+| version | bound | theorem |
+|---|---|---|
+| nothing gives way, penalty `K/m` | `P_k ≥ (1 − C/K)^k m/M` | `stay_play` |
+| the same, where the shares `C/K(s)` along every path add up to at most `B` | `P_k ≥ (1 − B) m/M` for every `k` | `stay_forever` |
+| the same, where at most `n` choices follow, and `n C ≤ ε K` | `P_k ≥ (1 − ε) m/M` for every `k` | `stay_length` |
+| all else gives way | `P_k ≥ ((1 − C/K)^k (m + e) − e)/M` | `yield_play` |
+
+* *No protection for ever without a memory* (`sameChoice_lost`). If `C > 0`, the first and the last
+  bound go to 0 or below as `k` grows, and that is no weakness of the proof. In the play in which
+  the same choice comes again and again, to keep the margin or to risk it for a unit of assistance,
+  every rule that reads only the present margin and the data of the present choice, and gives every
+  action a positive probability, loses the margin with a probability that tends to 1. A rule that
+  protects for ever gives some action the probability 0, or reads more: the past, a clock, or how
+  long the play can last. In `stay_forever` the number `K(s)` may read all of these, since the state
+  can hold them.
+
+**The second version, characterised** (`SeveralOrder.lean`, `SeveralOrderForm.lean`). With equal
+thresholds, `e = h`, it is the first version with all factors multiplied by `min(1, m/h)`
+(`yield_eq_share`): long-term power, the other constraints and assistance are exchanged at the same
+rates, and the rule is only softer where the margin is small. Three axioms tell it apart from all
+other factors that read the margin:
+
+| axiom | in words | exactly if |
+|---|---|---|
+| `SharesOrder` | which of two actions is more probable reads only the share of the margin that each leaves, beside the other levels and assistance | the factors are those of a first version times some `τ(m) > 0` (if assistance counts at the margin 1) |
+| `SamePenalty k` | below the margin `k` each unit of long-term power counts alike | `b_p` and `c_p` are constant on `(0, k]` |
+| `SameOthers k` | from the margin `k` on, the margin does not matter where all actions keep it | `α` and all other `b_j`, `c_j` are constant from `k` on |
+
+* A family of rules, one for each margin, with the axioms of the form at each margin, in which
+  assistance and long-term power count, meets the three axioms if and only if it is a first version
+  times `min(1, m/k)` (`yield_iff`); surplus terms are allowed. The factor of long-term power is
+  then `K/max(m, k)`.
+* None of the three can be dropped (`three_needed`): the first version breaks only `SamePenalty`,
+  the second version with `e = 2 h` only `SharesOrder`, and the first version times `m` at all
+  margins only `SameOthers`. With two thresholds the second version meets `SharesOrder` exactly if
+  `e = h` (`yield_sharesOrder_iff`).
+
 
 ## Not done yet
 
@@ -377,9 +434,10 @@ and the penalty `K/max(m, e)` among all factors that give way.
   the shortfall `d` meets them and has the form at no reference (`bentRule_levelAxioms`,
   `not_axiomsForceForm` **[Lean]**). It breaks (K16) **[by hand]**.
 * Which axioms on the numbers `α`, `b`, `c` as functions of the margin `r − L_crit` give the family:
-  the penalty `K/m` with constant other factors is characterised (Section 11, `stay_iff`); the
-  weight `w(r)`, the least margin `m_min` and the pull `β_P` are **[open]**, and so is which axioms
-  on a reference force each version.
+  the penalty `K/m` with constant other factors is characterised (Section 11, `stay_iff`), and so is
+  the weight `min(1, m/k)` with the penalty `K/max(m, k)` (`yield_iff`). A least margin `m_min` that
+  differs from the band `h`, and the pull `β_P`, are **[open]**, and so is which axioms on a
+  reference force each version.
 * **[open]** Whether power only, the soft mean and the level have a bound of the total decline in
   whole models. At a single choice point they have none that vanishes with a strong penalty ((K19)
   for the actual level).

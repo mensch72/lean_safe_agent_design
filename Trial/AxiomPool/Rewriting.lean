@@ -249,7 +249,8 @@ way.
 * the tree
 
 The result is a real: 1 at the end, and `∑_y w_y^(1−ζ) (e^(−r d_y) max_a P(y|a))^ζ B(y)` for a
-round. -/ noncomputable def endCount (ζ r : ℝ) : Tree → ℝ
+round. -/
+noncomputable def endCount (ζ r : ℝ) : Tree → ℝ
   | .stop => 1
   | @round _ _ M w d next =>
     ∑ y, w y ^ (1 - ζ) * (discExp r (d y) * M.reach y) ^ ζ * (next y).endCount ζ r

@@ -537,6 +537,7 @@ import Trial.Rules.ConstrainedVerdictsFamily
 import Trial.Rules.ConstrainedVerdictsNo
 import Trial.Rules.ConstrainedVerdictsNoFun
 import Trial.Rules.ConstrainedVerdictsYes
+import Trial.Rules.PlayBounds
 import Trial.Rules.ReferenceDecline
 import Trial.Rules.ReferenceFacts
 import Trial.Rules.ReferenceIdle
@@ -558,7 +559,11 @@ import Trial.Rules.SeveralForm
 import Trial.Rules.SeveralFormIff
 import Trial.Rules.SeveralGuarantee
 import Trial.Rules.SeveralMargin
+import Trial.Rules.SeveralOrder
+import Trial.Rules.SeveralOrderForm
+import Trial.Rules.SeveralPlay
 import Trial.Rules.SeveralPriority
+import Trial.Rules.SeveralRepeat
 import Trial.Rules.SeveralVersions
 import Trial.Steer.EventAgree
 import Trial.Steer.EventCap

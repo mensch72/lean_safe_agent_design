@@ -36,6 +36,9 @@ lists it here.
 | `Constrained.OnlyShares`, `.Protects Δ`, `.FinitePenalty`, `.Stays`, `.AssistStays` | The margin is long-term power at the state less `L_crit`, and the level of long-term power after an action is the margin that it leaves; `Δ` is one number for units of assistance and of every other level. | Own units for each constraint: rescale its level. |
 | `Constrained.stayFactors`, `.yieldFactors` | Two versions: nothing gives way near `L_crit`, or everything but long-term power does. | Side by side; none is singled out. |
 | `Constrained.Whole.laterMean`, `.summed` | The mean of a function of the state after `k` choices, and the expected sum of a number per choice; a play that has ended stays where it is. | |
+| `Constrained.staysOf` | The probability that the margin is positive now and after each of the next `k` choices. | Stronger than being positive after `k` choices. |
+| `Constrained.ManyPlay`, `.ManyPlay.Keeps` | A play with several constraints: the humans' behaviour is part of the law of the next state; the level of long-term power after an action is the mean of the next margin; some action keeps the margin at every state. | The data of an action may depend on how the robot chooses later. |
+| `Constrained.SharesOrder`, `.SamePenalty`, `.SameOthers` | The order of the actions by probability is unchanged if the margin and the margins that the actions leave are multiplied by the same number; below a margin `k` a shift of all of them changes no probability among actions that differ in long-term power only; from `k` on it changes none among actions that keep the margin. | None is required; they tell versions apart. |
 
 ## 2. How the AI players behave in a model
 
