@@ -9,11 +9,14 @@ General facts used by `Trial/Mind/InferenceFixed.lean` and `Trial/Mind/Inference
   label `l`, for every `l`, then the mean of `φ (label) (point)` is the mean of the mean of
   `φ (label)` under `c (label)`.  Its parts: `expect_const_meas`, `expect_eq_sum_fibre`,
   `expect_of_posterior`.
-* **Posteriors of measures.**  `apply_eq_zero_of_mass_zero`; `normalise_isPosteriorOf_meas` (the
-  normalisation of a list that is non-negative as a measure is a posterior);
-  `pendingBelief_toFinsupp` (the pending belief as a part of the law of the draw);
-  `map_fst_fibre_apply`, `isProb_of_posterior_fibre` (a memory that occurs, if it is the belief
-  given the memory, is a probability).
+* **Posteriors of measures.**  `apply_eq_zero_of_mass_zero`; `normalise_isPosteriorOf_smul`,
+  `normalise_isPosteriorOf_meas` (the normalisation of a list is a posterior of it, and of a
+  multiple of it, that is non-negative as a measure); `isProb_of_posterior` (a posterior of a
+  measure of positive mass is a probability); `pendingBelief_toFinsupp` (the pending belief as a
+  part of the law of the draw); `map_fst_fibre_apply`, `isProb_of_posterior_fibre` (a memory that
+  occurs, if it is the belief given the memory, is a probability).
+* **Means over weighted lists.**  `expect_zero_fun`, `smul_expect`, `expect_filter_ite`,
+  `expect_eq_weight_smul`; `exists_of_bind_ne_zero`.
 * **Forms.**  `isTerminal_of_rank_eq_zero`; `occ_start_ne_zero`; `expect_moveLaw_withMind` (the
   law of the next move on the form with a mind, unfolded).
 -/
@@ -148,8 +151,30 @@ theorem apply_eq_zero_of_mass_zero [Semiring K] [LinearOrder K] [IsStrictOrdered
     Finset.single_le_sum (f := fun y => j y) (fun y _ => hj y) (Finsupp.mem_support_iff.2 ha)
   exact ha (le_antisymm (h1.trans h.le) (hj a))
 
-/-- **the normalisation of a list that is non-negative as a measure is a posterior of it** (its
-list may have negative entries that cancel; compare `normalise_isPosteriorOf`).
+/-- **the normalisation of a list is a posterior of every multiple of the list that is non-negative
+as a measure** (the list may have negative entries that cancel; compare
+`normalise_isPosteriorOf`).
+
+* `X`, `K`: the points and the weights
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field of weights
+* `d`: the weighted list
+* `c`: the factor
+* `h`: `c` times the measure that `d` denotes is non-negative
+
+The result is `IsPosteriorOf (normalise d).toFinsupp (c • d.toFinsupp)`. -/
+theorem normalise_isPosteriorOf_smul [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (d : FinDist K X) (c : K) (h : Meas.NonNeg (c • d.toFinsupp)) :
+    IsPosteriorOf (normalise d).toFinsupp (c • d.toFinsupp) := by
+  intro x
+  have hm : Meas.mass (c • d.toFinsupp) = c * d.mass := by
+    rw [mass_smul, FinDist.mass_toFinsupp]
+  by_cases h0 : d.mass = 0
+  · have hm0 : Meas.mass (c • d.toFinsupp) = 0 := by rw [hm, h0, mul_zero]
+    rw [hm0, mul_zero, apply_eq_zero_of_mass_zero _ h hm0 x]
+  · rw [hm, normalise_toFinsupp, Finsupp.smul_apply, Finsupp.smul_apply, smul_eq_mul, smul_eq_mul]
+    field_simp
+
+/-- the normalisation of a list that is non-negative as a measure is a posterior of it.
 
 * `X`, `K`: the points and the weights
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field of weights
@@ -160,11 +185,34 @@ The result is `IsPosteriorOf (normalise d).toFinsupp d.toFinsupp`. -/
 theorem normalise_isPosteriorOf_meas [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     (d : FinDist K X) (hd : Meas.NonNeg d.toFinsupp) :
     IsPosteriorOf (normalise d).toFinsupp d.toFinsupp := by
-  intro x
-  rw [normalise_toFinsupp, FinDist.mass_toFinsupp, Finsupp.smul_apply, smul_eq_mul]
-  by_cases h : d.mass = 0
-  · rw [apply_eq_zero_of_mass_zero _ hd (by rw [FinDist.mass_toFinsupp, h]) x, mul_zero, zero_mul]
-  · rw [mul_right_comm, inv_mul_cancel₀ h, one_mul]
+  have h := normalise_isPosteriorOf_smul d 1 (by rwa [one_smul])
+  rwa [one_smul] at h
+
+/-- **a posterior of a non-negative measure of mass other than 0 is a probability**.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field of weights
+* `α`: the points
+* `c`: the posterior
+* `j`: the measure
+* `hj`: `j` is non-negative
+* `hM`: the mass of `j` is not 0
+* `h`: `c` is a posterior of `j`
+
+The result is `Meas.IsProb c`. -/
+theorem isProb_of_posterior [Field K] [LinearOrder K] [IsStrictOrderedRing K] {α : Type}
+    (c j : Meas K α) (hj : Meas.NonNeg j) (hM : Meas.mass j ≠ 0) (h : IsPosteriorOf c j) :
+    Meas.IsProb c := by
+  have hMp : 0 < Meas.mass j :=
+    lt_of_le_of_ne (Finset.sum_nonneg fun x _ => hj x) (Ne.symm hM)
+  refine ⟨fun x => ?_, ?_⟩
+  · by_contra hneg
+    have : c x * Meas.mass j < 0 := mul_neg_of_neg_of_pos (not_le.1 hneg) hMp
+    rw [h x] at this
+    exact absurd (hj x) (not_le.2 this)
+  · have h1 := expect_of_posterior _ _ h fun _ => (1 : K)
+    rw [← Meas.mass_eq_expect, ← Meas.mass_eq_expect, smul_eq_mul] at h1
+    exact mul_left_cancel₀ hM (h1.symm.trans (mul_one _).symm)
 
 /-- the pending belief is the image of the part of the law of the draw with one label.
 
@@ -236,17 +284,105 @@ theorem isProb_of_posterior_fibre [Field K] [LinearOrder K] [IsStrictOrderedRing
     have := apply_eq_zero_of_mass_zero _ hj h0 z.1
     rw [map_fst_fibre_apply] at this
     exact hz this
-  have hMp : 0 < Meas.mass (Meas.map Prod.fst (fibre Prod.snd o z.2)) :=
-    lt_of_le_of_ne (Finset.sum_nonneg fun x _ => hj x) (Ne.symm hM)
-  refine ⟨fun x => ?_, ?_⟩
-  · by_contra hneg
-    have : b x * Meas.mass (Meas.map Prod.fst (fibre Prod.snd o z.2)) < 0 :=
-      mul_neg_of_neg_of_pos (not_le.1 hneg) hMp
-    rw [hb x] at this
-    exact absurd (hj x) (not_le.2 this)
-  · have h1 := expect_of_posterior _ _ hb fun _ => (1 : K)
-    rw [← Meas.mass_eq_expect, ← Meas.mass_eq_expect, smul_eq_mul] at h1
-    exact mul_left_cancel₀ hM (h1.symm.trans (mul_one _).symm)
+  exact isProb_of_posterior _ _ hj hM hb
+
+/-! ### Means over weighted lists -/
+
+/-- the mean of the constant 0 is 0.
+
+* `K`: the scalars
+* `[Semiring K]`: sums and products of weights
+* `α`: the points
+* `V`: the values
+* `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over `K`
+* `d`: the weighted list
+
+The result is `d.expect (fun _ => 0) = 0`. -/
+theorem expect_zero_fun [Semiring K] {α V : Type} [AddCommMonoid V] [Module K V]
+    (d : FinDist K α) : d.expect (fun _ => (0 : V)) = 0 := by
+  rw [← FinDist.expect_toFinsupp, expect_const_meas, smul_zero]
+
+/-- a scalar factor of a mean is a factor of the integrand.
+
+* `K`: the scalars
+* `[CommSemiring K]`: a commutative semiring of weights
+* `α`: the points
+* `V`: the values
+* `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over `K`
+* `c`: the factor
+* `d`: the weighted list
+* `f`: the integrand
+
+The result is `c • d.expect f = d.expect fun a => c • f a`. -/
+theorem smul_expect [CommSemiring K] {α V : Type} [AddCommMonoid V] [Module K V] (c : K)
+    (d : FinDist K α) (f : α → V) : c • d.expect f = d.expect fun a => c • f a :=
+  FD.map_expect (LinearMap.lsmul K V c) d f
+
+/-- the mean over a filtered list is the mean of the integrand set to 0 off the test.
+
+* `K`: the scalars
+* `[Semiring K]`: sums and products of weights
+* `α`: the points
+* `V`: the values
+* `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over `K`
+* `d`: the weighted list
+* `P`: the test
+* `[DecidablePred P]`: the test is decidable
+* `f`: the integrand
+
+The result is the equation of the two means. -/
+theorem expect_filter_ite [Semiring K] {α V : Type} [AddCommMonoid V] [Module K V]
+    (d : FinDist K α) (P : α → Prop) [DecidablePred P] (f : α → V) :
+    (d.filter fun a => decide (P a)).expect f = d.expect fun a => if P a then f a else 0 := by
+  obtain ⟨l⟩ := d
+  simp only [FinDist.expect, FinDist.filter]
+  induction l with
+  | nil => rfl
+  | cons q l ih => by_cases h : P q.1 <;> simp [h, ih]
+
+/-- the mean of an integrand that is 0 off one point is the weight of the point times its value.
+
+* `K`: the scalars
+* `[Semiring K]`: sums and products of weights
+* `α`: the points
+* `V`: the values
+* `[DecidableEq α]`: the weight of a point
+* `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over `K`
+* `d`: the weighted list
+* `a`: the point
+* `f`: the integrand
+* `h`: `f` is 0 at every other point
+
+The result is `d.expect f = d.weight a • f a`. -/
+theorem expect_eq_weight_smul [Semiring K] {α V : Type} [DecidableEq α] [AddCommMonoid V]
+    [Module K V] (d : FinDist K α) (a : α) (f : α → V) (h : ∀ a', a' ≠ a → f a' = 0) :
+    d.expect f = d.weight a • f a := by
+  rw [← FinDist.expect_toFinsupp, Meas.expect, Finsupp.sum, Finset.sum_eq_single a,
+    FinDist.toFinsupp_apply]
+  · intro a' _ ha'
+    rw [h a' ha', smul_zero]
+  · intro ha
+    rw [Finsupp.notMem_support_iff.1 ha, zero_smul]
+
+/-- a point that a composition charges is charged from a point that the first measure charges.
+
+* `K`: the scalars
+* `[Semiring K]`: sums and products of weights
+* `α`, `β`: the points of the first and of the second draw
+* `d`: the measure of the first draw
+* `k`: the kernel of the second draw
+* `b`: the point
+* `h`: the composition has a weight other than 0 at `b`
+
+The result is a point `a` with `d a ≠ 0` and `k a b ≠ 0`. -/
+theorem exists_of_bind_ne_zero [Semiring K] {α β : Type} (d : Meas K α) (k : α → Meas K β) (b : β)
+    (h : Meas.bind d k b ≠ 0) : ∃ a, d a ≠ 0 ∧ k a b ≠ 0 := by
+  by_contra hc
+  apply h
+  rw [Meas.bind_apply, Meas.expect_congr (g := fun _ => (0 : K)) fun a ha => ?_,
+    expect_const_meas, smul_zero]
+  by_contra h0
+  exact hc ⟨a, Finsupp.mem_support_iff.1 ha, h0⟩
 
 /-! ### Forms -/
 
