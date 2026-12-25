@@ -39,6 +39,9 @@ unfolding have total weight one.
   order of the weights and the equality tests
 * `hG`: the hypothesis that `G` is well formed
 * `hπ`: the hypothesis that `π` is a policy
+* `n`: the fuel
+* `h`: the history so far
+* `x`: the state
 
 Its unnamed arguments are the fuel `n`, the history `h` before the state `x`, and the hypothesis
 that `occ` contains the label of every decision move on a history from `x` of at most `n` moves.
@@ -187,6 +190,8 @@ def leavesBelow {t : Responsibility.GTree Sg O K} (q : Responsibility.Path t) : 
 
 * `K`, `Sg`, `O`: the scalars, the tree signature, the outcomes
 * `P`, `Q`, `h`: two events and the hypothesis that `Q` is contained in `P`
+* `t`: the tree
+* `q`: a position in the tree
 
 For a position `q` of a tree (the unnamed argument), the result is
 `OffPath P q → OffPath Q q`. -/
@@ -293,6 +298,8 @@ model, of the set of the histories at the leaves below the node.
 * `S`, `X`, `K`, `G`, `opened`, `π`, `hG`, `hπ`, `x₀`, `q`: as in `nodeProb_treeView`
 * `κ`: the pure profile of the opened movers
 * `ρ`: the resolution of ambiguity per history
+* `[Field K]`, `[LinearOrder K]`, `[DecidableEq K]`, `[DecidableEq X]`: the arithmetic and the
+  order of the weights, and equality tests
 
 The result is `nodeProb κ (treeRes … ρ) q = closedLike … κ (leavesBelow q) ρ (rank x₀) [] x₀`. -/
 theorem nodeProb_treeView_leavesBelow (hG : G.WF) (hπ : π.IsPolicy) (x₀ : X)

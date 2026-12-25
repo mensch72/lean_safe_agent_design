@@ -28,6 +28,8 @@ variable {K : Type} [Field K] {Sg : Responsibility.Sig} {O I : Type} [DecidableE
   and the agents
 * `ag`, `Gr`, `σ`, `τ`: as in the library's `like`
 * `ε`, `ε'`, `[DecidablePred ε]`, `[DecidablePred ε']`: two events and their decisions
+* `t`: the tree
+* `r`: a resolution of the ambiguity of the tree
 
 For a tree `t`, a resolution `r` and the hypothesis that `ε` and `ε'` agree at every outcome of
 `t` (the unnamed arguments), the result is `like ag Gr ε σ τ t r = like ag Gr ε' σ τ t r`. -/
@@ -55,6 +57,9 @@ probability of reaching the node times the likelihood of `ε` from the node.
 * `K`, `[Field K]`, `Sg`, `O`, `I`, `[DecidableEq I]`, `ag`, `Gr`, `σ`, `τ`: as in
   `like_congr_leaves`
 * `ε`, `P`, `[DecidablePred ε]`, `[DecidablePred P]`: two events and their decisions
+* `t`: the tree
+* `r`: a resolution of the ambiguity of the tree
+* `q`: a position in the tree
 
 For a tree `t`, a resolution `r`, a position `q` of `t` and the hypothesis `Marks P q` (the
 unnamed arguments), the result is `like (ε ∩ P) t r = nodeProb κ r q · like ε q.subtree
@@ -158,6 +163,10 @@ model**, given an event that marks the node.
 * `S`, `X`, `K`, `G`, `opened`, `π`, `hG`, `hπ`, `x₀`, `Gr`, `σ`, `τ`, `ρ`, `q`, `ε`, `P`, `hm`:
   as in `nodeProb_mul_likeAt_treeView`
 * `h0`: the hypothesis that the probability of `P` in the closed model is not 0
+* `[Field K]`, `[LinearOrder K]`, `[DecidableEq K]`, `[DecidableEq X]`: the arithmetic and the
+  order of the weights, and equality tests
+* `[DecidablePred ε]`: the decision of the outcome set
+* `[DecidablePred P]`: the decision of `P`
 
 The result is `likeAt … (treeRes … ρ) q = closedLike … (ε ∩ P) ρ / closedLike … P ρ`. -/
 theorem likeAt_treeView_eq_div (hG : G.WF) (hπ : π.IsPolicy) (x₀ : X)

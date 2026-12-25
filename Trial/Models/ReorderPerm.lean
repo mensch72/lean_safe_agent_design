@@ -106,11 +106,29 @@ structure Law [Zero K] (M : GroupEvents S X R K) (ord : X → List S.E) : Prop w
   /-- an event lowers the rank by at least the size of the next group -/
   rank : ∀ x f x', (M.land x f).Charges x' → M.rank x' + (ord x').length ≤ M.rank x
 
+/-- a test of all entries does not depend on their order.
+
+* `α`: the type of the entries
+* `l`, `l'`: two lists
+* `h`: `l'` is a permutation of `l`
+* `p`: the test
+
+The result is the equality of the two answers. -/
 private theorem all_perm {α : Type} {l l' : List α} (h : l.Perm l') (p : α → Bool) :
     l.all p = l'.all p := by
   rw [Bool.eq_iff_iff, List.all_eq_true, List.all_eq_true]
   exact forall_congr' fun a => by rw [h.mem_iff]
 
+/-- a stronger test that fails at an entry where the weaker one holds counts fewer entries.
+
+* `α`: the type of the entries
+* `p`, `q`: the weaker and the stronger test
+* `h`: `q` implies `p`
+* `a`: an entry
+* `hp`, `hq`: `p` holds and `q` fails at `a`
+* `l`: a list that contains `a` (the unnamed hypothesis)
+
+The result is the strict inequality of the two counts. -/
 private theorem countP_lt {α : Type} {p q : α → Bool} (h : ∀ x, q x = true → p x = true) {a : α}
     (hp : p a = true) (hq : q a = false) :
     ∀ {l : List α}, a ∈ l → l.countP q < l.countP p
@@ -183,6 +201,14 @@ section Swap
 
 variable [CommSemiring K] {M : GroupEvents S X R K} {ord ord' : X → List S.E}
 
+/-- which events are recorded after a new entry.
+
+* `S`, `R`: the signature and the type of the recorded values
+* `f`: the record
+* `e`, `o`: the event that gets an entry, and the entry
+* `e'`: the event that is read
+
+The result: `e'` has an entry afterwards exactly when it is `e` or had one before. -/
 private theorem isSome_update {f : S.E → Option R} {e : S.E} (o : R) (e' : S.E) :
     (Function.update f e (some o) e').isSome = (decide (e' = e) || (f e').isSome) := by
   by_cases h : e' = e

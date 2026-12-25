@@ -143,6 +143,8 @@ agree there give the same expectations.
 * `S`, `X`, `K`, `[Field K]`, `G`: the signature, the states, the scalars and the model
 * `σ`, `σ'`: two state policies
 * `hσ`: the hypothesis that `σ` gives weight to actions of the menus only
+* `n`: the fuel
+* `x`: the state
 
 For a fuel `n`, a state `x`, the hypothesis that `σ` and `σ'` agree at every draw after a history
 from `x` of fewer than `n` moves, and a function `F` of histories (the unnamed arguments), the
@@ -226,6 +228,9 @@ are `closeProfile … κ kA`, for all positions `kA` of the ambiguity agent.
   `like_treeView_closeProfile`
 * `hT`: the hypothesis that every state is reached by at most one history from `x₀`
 * `hA`: the hypothesis that the ambiguity agent observes the state
+* `[Field K]`, `[LinearOrder K]`, `[DecidableEq K]`, `[DecidableEq X]`: the arithmetic and the
+  order of the weights, and equality tests
+* `[DecidablePred ε]`: the decision of the outcome set
 
 The result is `{like (treeView …) r | r} = {P_{x₀}[ε] under closeProfile … κ kA | kA}`. -/
 theorem range_like_treeView_closeProfile (hG : G.WF) (hπ : π.IsPolicy) {x₀ : X}

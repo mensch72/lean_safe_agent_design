@@ -108,6 +108,9 @@ the same probabilities.
 * `hk`: the hypothesis that they agree at every draw of the ambiguity agent after a history from
   `x₀`
 * `ε`, `[DecidablePred ε]`: the outcome set and its decision
+* `n`: the fuel
+* `h`: the history so far
+* `x`: the state
 
 For a fuel `n` and a history `h` from `x₀` that ends at `x` (the unnamed arguments), the result
 is that `closedLike` from `(h, x)` is the same for `ρ` (read after `h`) and for `k`. -/
@@ -242,6 +245,9 @@ probability under the core's path law**, for every resolution of the tree.
   `like_treeView_const`
 * `hA`: the hypothesis that no event type is owned by the ambiguity agent
 * `r`: a resolution of the ambiguity of the tree (there is none to resolve)
+* `[Field K]`, `[LinearOrder K]`, `[DecidableEq K]`, `[DecidableEq X]`: the arithmetic and the
+  order of the weights, and equality tests
+* `[DecidablePred ε]`: the decision of the outcome set
 
 The result is `like (treeView …) r = P_{x₀}[ε]` for the path law of the closing policy. -/
 theorem like_treeView_of_no_ambiguity (hG : G.WF) (hπ : π.IsPolicy) (x₀ : X)
@@ -265,6 +271,9 @@ are the probabilities under the core's path law, over all resolutions per draw**
 * `S`, `X`, `K`, `G`, `opened`, `π`, `ε`, `hG`, `hπ`, `x₀`, `Gr`, `κ`: as in
   `like_treeView_const`
 * `hT`: the hypothesis that every state is reached by at most one history from `x₀`
+* `[Field K]`, `[LinearOrder K]`, `[DecidableEq K]`, `[DecidableEq X]`: the arithmetic and the
+  order of the weights, and equality tests
+* `[DecidablePred ε]`: the decision of the outcome set
 
 The result is `{like (treeView …) r | r} = {P_{x₀}[ε] under closeStep … κ k | k}`. -/
 theorem range_like_treeView_treeShaped (hG : G.WF) (hπ : π.IsPolicy) {x₀ : X}

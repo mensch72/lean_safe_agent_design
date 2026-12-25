@@ -118,6 +118,9 @@ information state.  It has no parameters; the result is a signature. -/
 /-- the states: before the event, after the first sub-move (by the mover `e`), after the event -/
 inductive St
   | start
+  /-- after the first sub-move
+
+  * `e`: the mover of that sub-move -/
   | mid (e : Bool)
   | fin
   deriving DecidableEq

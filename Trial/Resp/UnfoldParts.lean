@@ -27,18 +27,15 @@ The result is the type with the three cases below. -/
 inductive PartHist (S : GameSig) (X : Type) : Type
   /-- complete moves, the next draw not yet made
 
-  * `S`, `X`: as in `PartHist`
   * `h`: the moves made -/
   | moves (h : List (Move S X))
   /-- complete moves and the next draw, the action not yet taken
 
-  * `S`, `X`: as in `PartHist`
   * `h`: the moves made
   * `e`, `y`: the draw, an event type and a pre-event state -/
   | drawn (h : List (Move S X)) (e : S.E) (y : X)
   /-- complete moves, the next draw and the action, the landing state not yet drawn
 
-  * `S`, `X`: as in `PartHist`
   * `h`: the moves made
   * `e`, `y`: the draw, an event type and a pre-event state
   * `a`: the action -/
@@ -116,6 +113,7 @@ variable {K : Type} [Field K] {Sg : Responsibility.Sig} {O : Type}
 
 * `K`, `[Field K]`, `Sg`, `O`: the scalars, their arithmetic, the tree signature, the outcomes
 * `d`: the default tree
+* `l`: the list
 
 For a list `l` of (weight, subtree) pairs whose subtrees satisfy `ChanceOne` and whose weights
 sum to one (the unnamed arguments), the result is `ChanceOne (mkChance d l)`. -/
@@ -139,6 +137,7 @@ theorem mkChance_chanceOne {d : Responsibility.GTree Sg O K} :
 
 * `K`, `[Field K]`, `Sg`, `O`: the scalars, their arithmetic, the tree signature, the outcomes
 * `d`: the default tree
+* `l`: the list
 
 For a list `l` of trees with `ChanceOne` that is not empty (the unnamed arguments), the result is
 `ChanceOne (mkAmbiguity d l)`. -/
@@ -200,6 +199,9 @@ omit [LinearOrder K] in
 
 * `S`, `X`, `K`, `G`, `opened`, `π`, `occ`: as in `unfold`
 * `[Field K]`, `[DecidableEq K]`, `[DecidableEq X]`: as in `unfold`
+* `n`: the fuel
+* `h`: the history so far
+* `x`: the state
 
 For a fuel `n`, a history `h` and a state `x` (the unnamed arguments), the result is
 `AllLeaves (h <+: ·) (unfold G opened π occ n h x)`. -/

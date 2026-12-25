@@ -50,9 +50,8 @@ theorem weight_eq_zero_of_not_mem [AddMonoid K] {L : List (α × K)} {a : α}
 * `[DecidableEq α]`, `[AddMonoid K]`: the equality test on the points and the sum of weights
 * `L`: the weighted list
 * the unnamed hypothesis: the points of `L` are distinct
-* `p`: an entry of `L` (with the unnamed hypothesis `p ∈ L`)
 
-The result is `weight ⟨L⟩ p.1 = p.2`. -/
+The result, for every entry `p` of `L`, is `weight ⟨L⟩ p.1 = p.2`. -/
 theorem weight_of_nodup [AddMonoid K] : ∀ (L : List (α × K)), (L.map Prod.fst).Nodup →
     ∀ p ∈ L, (⟨L⟩ : FinDist K α).weight p.1 = p.2
   | [], _, _, hp => by cases hp

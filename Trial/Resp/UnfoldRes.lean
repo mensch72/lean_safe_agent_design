@@ -30,6 +30,8 @@ variable {K : Type} {Sg : Responsibility.Sig} {O α : Type}
 * `d`, `rd`: the default tree and its resolution
 * `f`: the pair of an entry
 * `g`: a resolution of the subtree of every entry
+* `xs`: the list
+* `i`: a position in the list
 
 Applied to the list `xs` and the position `i` (the unnamed arguments), the result is `g xs[i]`,
 or `rd` if `xs` has no position `i`. -/
@@ -46,6 +48,8 @@ def resGet [Zero K] {d : Responsibility.GTree Sg O K} (rd : Responsibility.Res d
 * `d`, `rd`: the default tree and its resolution
 * `f`: the tree of an entry
 * `g`: a resolution of the tree of every entry
+* `xs`: the list
+* `i`: a position in the list
 
 Applied to the list `xs` and the position `i` (the unnamed arguments), the result is `g xs[i]`,
 or `rd` if `xs` has no position `i`. -/
@@ -63,6 +67,7 @@ def resGetA {d : Responsibility.GTree Sg O K} (rd : Responsibility.Res d)
 * `d`, `rd`: the default tree and its resolution
 * `f`: the pair (weight, subtree) of an entry
 * `g`: a resolution of the subtree of every entry
+* `xs`: the list
 
 Applied to a list `xs` (the unnamed argument), the result is the resolution of
 `mkChance d (xs.map f)` that is `g a` on the subtree of every entry `a`. -/
@@ -81,6 +86,7 @@ subtrees.
 * `f`: the subtree of an entry
 * `g`: a resolution of the subtree of every entry
 * `k`: the position of the chosen successor, cut off at the last one
+* `xs`: the list
 
 Applied to a list `xs` (the unnamed argument), the result is the resolution of
 `mkAmbiguity d (xs.map f)` that chooses the successor at the position `k` and is `g a` on the
@@ -98,6 +104,7 @@ def resAmb {d : Responsibility.GTree Sg O K} (rd : Responsibility.Res d)
 * `K`, `Sg`, `O`: the scalars, the tree signature, the outcomes
 * `A`, `B`, `C`: the trees for the ambiguity agent, for chance and for a player
 * `ra`, `rb`, `rc`: their resolutions
+* `k`: the kind of the mover
 
 Applied to a kind (the unnamed argument), the result is the resolution of the tree of that
 kind. -/
@@ -151,6 +158,7 @@ def resDite {c : Prop} [inst : Decidable c] {A : c → Responsibility.GTree Sg O
 * `d`, `rd`: the default tree and its resolution
 * `f`: the tree of an action
 * `g`: a resolution of the tree of every action
+* `o`: an optional action
 
 Applied to an optional action (the unnamed argument), the result is `g a` for `some a` and `rd`
 for `none`. -/
@@ -314,6 +322,7 @@ chooses the successor at the position `ρ h' e y` of the menu (cut off at the la
 
 * `S`, `X`, `K`, `G`, `opened`, `π`, `occ`: as in `unfold`
 * `[Field K]`, `[DecidableEq K]`, `[DecidableEq X]`: as in `unfold`
+* `n`: the fuel
 
 Its unnamed arguments are the fuel `n`, the resolution `ρ` per history, read at the moves made
 since `h`, the history `h` and the state `x`; the result is a resolution of

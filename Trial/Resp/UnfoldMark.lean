@@ -30,6 +30,7 @@ Mathematically `P^{κ,r}[the play passes through q]`.
 * `K`, `Sg`, `O`: the scalars, the tree signature, the outcomes
 * `[Field K]`: the arithmetic of the probabilities
 * `κ`: a pure profile, an action for every label
+* `t`: the tree
 
 Its unnamed arguments are a resolution `r` of the ambiguity of a tree `t` and a position `q` in
 `t`; the result is an element of `K`. -/
@@ -44,6 +45,7 @@ def nodeProb [Field K] (κ : Responsibility.Profile Sg) :
 
 * `K`, `Sg`, `O`: the scalars, the tree signature, the outcomes
 * `P`: the set of outcomes
+* `t`: the tree
 
 Applied to a position `q` of a tree `t` (the unnamed argument), the result is the proposition
 that every outcome of `t` at a leaf that is not below `q` lies outside `P`. -/
@@ -84,7 +86,10 @@ def ChanceOne [Field K] : Responsibility.GTree Sg O K → Prop
 
 /-- the enumeration of an index type has no repetitions.
 
-The unnamed argument is the shape `ι` of the index type; the result is `ι.elems.Nodup`. -/
+The unnamed argument is the shape `ι` of the index type; the result is `ι.elems.Nodup`.
+
+* `ι`: the finite index type
+-/
 theorem nodup_elems : (ι : Responsibility.Ix) → ι.elems.Nodup
   | .fin _ => List.nodup_finRange _
   | .sum a b => by
@@ -105,6 +110,7 @@ theorem nodup_elems : (ι : Responsibility.Ix) → ι.elems.Nodup
 * `α`: the entries
 * `F`: the terms
 * `j`: the entry whose term remains
+* `l`: the list
 
 For a list without repetitions that contains `j` and whose other entries have the term 0 (the
 unnamed arguments), the result is `∑_{i ∈ l} F i = F j`. -/
@@ -136,6 +142,8 @@ likelihood 1.
 * `K`, `[Field K]`, `Sg`, `O`, `I`, `[DecidableEq I]`: the scalars, the signature, the outcomes
   and the agents
 * `ag`, `Gr`, `ε`, `[DecidablePred ε]`, `σ`, `τ`: as in the library's `like`
+* `t`: the tree
+* `r`: a resolution of the ambiguity of the tree
 
 For a tree `t`, a resolution `r`, the hypotheses `ChanceOne t` and `AllLeaves ε t` (the unnamed
 arguments), the result is `like ag Gr ε σ τ t r = 1`. -/
@@ -157,6 +165,8 @@ theorem like_eq_one : ∀ (t : Responsibility.GTree Sg O K) (r : Responsibility.
 
 * `K`, `[Field K]`, `Sg`, `O`, `I`, `[DecidableEq I]`, `ag`, `Gr`, `ε`, `[DecidablePred ε]`, `σ`,
   `τ`: as in `like_eq_one`
+* `t`: the tree
+* `r`: a resolution of the ambiguity of the tree
 
 For a tree `t`, a resolution `r` and the hypothesis that no outcome of `t` lies in `ε` (the
 unnamed arguments), the result is `like ag Gr ε σ τ t r = 0`. -/
@@ -179,6 +189,9 @@ a tree whose chance nodes have total weight one.
 
 * `K`, `[Field K]`, `Sg`, `O`, `I`, `[DecidableEq I]`, `ag`, `Gr`, `ε`, `[DecidablePred ε]`, `σ`,
   `τ`: as in `like_eq_one`
+* `t`: the tree
+* `r`: a resolution of the ambiguity of the tree
+* `q`: a position in the tree
 
 For a tree `t`, a resolution `r`, a position `q` of `t`, and the hypotheses `ChanceOne t` and
 `Marks ε q` (the unnamed arguments), the result is `like ag Gr ε σ τ t r = nodeProb κ r q` for
@@ -270,6 +283,7 @@ theorem getD_map_eq {β : Type} (f : α → β) (e : β) (xs : List α) (i : ℕ
 * `K`, `[Zero K]`, `Sg`, `O`, `α`: the scalars, the tree signature, the outcomes, the entries
 * `d`: the default tree
 * `f`: the pair (weight, subtree) of an entry
+* `xs`: the list
 
 For a list `xs` that is not empty and has no repetitions (the unnamed arguments), the result is
 `NodeSplit (mkChance d (xs.map f)) xs (fun a => (f a).2) none`. -/
@@ -305,6 +319,7 @@ theorem mkChance_split [Zero K] {d : Responsibility.GTree Sg O K}
 * `K`, `Sg`, `O`, `α`: the scalars, the tree signature, the outcomes, the entries
 * `d`: the default tree
 * `f`: the subtree of an entry
+* `xs`: the list
 
 For a list `xs` that is not empty and has no repetitions (the unnamed arguments), the result is
 `NodeSplit (mkAmbiguity d (xs.map f)) xs f none`. -/

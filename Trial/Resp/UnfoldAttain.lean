@@ -28,6 +28,7 @@ variable {K : Type} {Sg : Responsibility.Sig} {O α : Type}
 
 * `K`, `[Zero K]`, `Sg`, `O`, `α`, `d`, `rd`, `f`: as in `resGet`
 * `g`, `g'`: two families of resolutions
+* `xs`: the list
 
 For a list `xs` on whose entries `g` and `g'` agree, and a position `i` (the unnamed arguments),
 the result is `resGet rd g xs i = resGet rd g' xs i`. -/
@@ -42,6 +43,7 @@ theorem resGet_congr [Zero K] {d : Responsibility.GTree Sg O K} (rd : Responsibi
 
 * `K`, `Sg`, `O`, `α`, `d`, `rd`, `f`: as in `resGetA`
 * `g`, `g'`: two families of resolutions
+* `xs`: the list
 
 For a list `xs` on whose entries `g` and `g'` agree, and a position `i` (the unnamed arguments),
 the result is `resGetA rd g xs i = resGetA rd g' xs i`. -/
@@ -56,6 +58,7 @@ theorem resGetA_congr {d : Responsibility.GTree Sg O K} (rd : Responsibility.Res
 
 * `K`, `[Zero K]`, `Sg`, `O`, `α`, `d`, `rd`, `f`: as in `resChance`
 * `g`, `g'`: two families of resolutions
+* `xs`: the list
 
 For a list `xs` on whose entries `g` and `g'` agree (the unnamed arguments), the result is
 `resChance rd g xs = resChance rd g' xs`. -/
@@ -70,6 +73,7 @@ theorem resChance_congr [Zero K] {d : Responsibility.GTree Sg O K} (rd : Respons
 family on the entries.
 
 * `K`, `[Zero K]`, `Sg`, `O`, `α`, `d`, `rd`, `f`: as in `resGet`
+* `xs`: the list
 
 For a list `xs` without repetitions and resolutions `r i` at its positions (the unnamed
 arguments), the result is a family `g` with `resGet rd g xs i = r i` at every position. -/
@@ -96,6 +100,7 @@ theorem resGet_surj [Zero K] {d : Responsibility.GTree Sg O K} (rd : Responsibil
 /-- the same for lists of trees.
 
 * `K`, `Sg`, `O`, `α`, `d`, `rd`, `f`: as in `resGetA`
+* `xs`: the list
 
 For a list `xs` without repetitions and resolutions `r i` at its positions (the unnamed
 arguments), the result is a family `g` with `resGetA rd g xs i = r i` at every position. -/
@@ -123,6 +128,7 @@ theorem resGetA_surj {d : Responsibility.GTree Sg O K} (rd : Responsibility.Res 
 
 * `K`, `[Zero K]`, `Sg`, `O`, `α`, `d`, `rd`, `f`: as in `resChance`
 * `hd`: the hypothesis that the default tree has the single resolution `rd`
+* `xs`: the list
 
 For a list `xs` without repetitions and a resolution `r` of `mkChance d (xs.map f)` (the unnamed
 arguments), the result is a family `g` with `resChance rd g xs = r`. -/
@@ -143,6 +149,7 @@ theorem resChance_surj [Zero K] {d : Responsibility.GTree Sg O K} (rd : Responsi
 
 * `K`, `Sg`, `O`, `α`, `d`, `rd`, `f`: as in `resAmb`
 * `hd`: the hypothesis that the default tree has the single resolution `rd`
+* `xs`: the list
 
 For a list `xs` without repetitions and a resolution `r` of `mkAmbiguity d (xs.map f)` (the
 unnamed arguments), the result is a position `k` and a family `g` with
@@ -216,10 +223,12 @@ theorem resAmb_take_one {d : Responsibility.GTree Sg O K} (rd : Responsibility.R
 
 /-- every resolution of an alternative comes from a parameter, if this holds in both cases.
 
-* `K`, `Sg`, `O`, `c`, `inst`, `A`, `B`: as in `resIte`
+* `K`, `Sg`, `O`, `c`, `A`, `B`: as in `resIte`
 * `Z`: the parameters
 * `ra`, `rb`: the resolutions of the two trees for a parameter
 * `ha`, `hb`: the hypotheses that every resolution of the tree of the case comes from a parameter
+* `[Decidable c]`: the decision of `c`
+* `r`: a resolution of the ambiguity of the tree
 
 The result is that every resolution of `if c then A else B` is `resIte (ra z) (rb z)` for some
 `z`. -/
@@ -233,10 +242,12 @@ theorem resIte_surj {Z : Type} {c : Prop} [inst : Decidable c]
 
 /-- the same for an alternative whose first tree reads the condition.
 
-* `K`, `Sg`, `O`, `c`, `inst`, `A`, `B`: as in `resDite`
+* `K`, `Sg`, `O`, `c`, `A`, `B`: as in `resDite`
 * `Z`: the parameters
 * `ra`, `rb`: the resolutions of the two trees for a parameter
 * `ha`, `hb`: the hypotheses that every resolution of the tree of the case comes from a parameter
+* `[Decidable c]`: the decision of `c`
+* `r`: a resolution of the ambiguity of the tree
 
 The result is that every resolution of `if h : c then A h else B` is `resDite (ra z) (rb z)` for
 some `z`. -/
@@ -353,6 +364,10 @@ ambiguity per history** (task 4.1, question B6).
 * `[Field K]`, `[LinearOrder K]`, `[DecidableEq K]`, `[DecidableEq X]`: the arithmetic and the
   order of the weights and the equality tests
 * `hG`: the hypothesis that `G` is well formed; only the menus without repetitions are used
+* `n`: the fuel
+* `h`: the history so far
+* `x`: the state
+* `r`: a resolution of the ambiguity of the tree
 
 For a fuel `n`, a history `h`, a state `x` and a resolution `r` of `unfold G opened π occ n h x`
 (the unnamed arguments), the result is a resolution `ρ` per history with
@@ -443,6 +458,9 @@ closed model over the resolutions per history.
 
 * `S`, `X`, `K`, `G`, `opened`, `π`, `ε`, `hG`, `hπ`, `x₀`, `Gr`, `σ`, `τ`: as in
   `range_like_treeView`
+* `[Field K]`, `[LinearOrder K]`, `[DecidableEq K]`, `[DecidableEq X]`: the arithmetic and the
+  order of the weights, and equality tests
+* `[DecidablePred ε]`: the decision of the outcome set
 
 The result is that the library's `rmin` of the likelihood over the resolutions of the view is the
 least element of `{closedLike … κ ε ρ (rank x₀) [] x₀ | ρ}`. -/
@@ -469,6 +487,9 @@ in the closed model over the resolutions per history.
 
 * `S`, `X`, `K`, `G`, `opened`, `π`, `ε`, `hG`, `hπ`, `x₀`, `Gr`, `σ`, `τ`: as in
   `range_like_treeView`
+* `[Field K]`, `[LinearOrder K]`, `[DecidableEq K]`, `[DecidableEq X]`: the arithmetic and the
+  order of the weights, and equality tests
+* `[DecidablePred ε]`: the decision of the outcome set
 
 The result is that the library's `rmax` of the likelihood over the resolutions of the view is the
 greatest element of `{closedLike … κ ε ρ (rank x₀) [] x₀ | ρ}`. -/
