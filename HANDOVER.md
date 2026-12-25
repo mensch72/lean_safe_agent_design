@@ -3,21 +3,20 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 07:22 UTC)
+## Resume here (25 December 2026, 07:40 UTC)
 
-- **State.** `main` is at merge batch 12 of wave 12 (GATE-OK, standard axioms only). Stage 3 stands
+- **State.** `main` is at merge batch 13 of wave 12 (GATE-OK, standard axioms only). Stage 3 stands
   at Checkpoint 3: the note is `checkpoints/CHECKPOINT-3.md`. **It waits for one decision of the
   user: the freeze of decision 1** (Section 4 of the note). Until then decision 1 is a hypothesis
   of Stage 4, and nothing else waits.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
-  economically"): S3BE, round 4 (values of the switching basis on the Round domain, the last open
-  statement of task 3.6); the claims audit of the notes of Phase B; the registers of the batches 8
-  to 12. The helper sessions A and B have finished their lists and are idle.
+  economically"): the claims audit of the notes of Phase B and of the checkpoint note; the check of
+  the evidence tags of the published note on the power metric. The helper sessions A and B have
+  finished their lists and are idle.
 - **Next, in this order.** The corrections of the audit. Then, as usage allows: S3TA (level T per
   instant: `SMFirstTheoremTInst`, `SMFirstTheoremTInstEnd`), S4C (the four statements left in
   `Trial/Steer/SequentialOpen.lean`), S4B part C (values ≤ 0, independence of the axioms), the
-  evidence tags of the published note on the power metric, the repaired claims with (I7-Z) and
-  (P8-Z). Without an owner: tasks 3.9, 4.6 to 4.8, 5.5, 5.6, Stage 8.
+  repaired claims with (I7-Z) and (P8-Z). Without an owner: tasks 3.9, 4.6 to 4.8, 5.5, 5.6, Stage 8.
 - **How the work is organised.** All work goes to `main` (ruling 114); the public branch
   `ccr-bf0cd22b-nf1891` is kept at the same commit. Agents work with uncommitted files in the main
   checkout and never commit; the main session collects their files in a second worktree, runs the
@@ -40,7 +39,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 12 below.
+  of the merge batches 1 to 13 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -488,6 +487,21 @@ Keep this file current: update it whenever the state changes, and push.
   - **For the user's review (plan rule 37):** `RoundModel.SubRounds`, `SubRoundAims`,
     `SubRoundRecorded`, `SubRoundWaits`; `KindCountObject`, `AxiomKindPure`, `AxiomRecKind`,
     `AxiomC1Kind`, `kindCount`; `robotsMenu`.
+- **Merge batch 13 (25 December, GATE-OK at 07:40 UTC): task 3.6 complete for ρ = 1.**
+  - S3BE, round 4 (`Trial/Power/PolicyModelRoundSwitch{Data,Rounds,Values,Evil,Levels,Path}.lean`):
+    the values of the switching basis on the Round domain are those of a change drawn once per
+    round, on the levels C, I, P and T, for a change to a reference policy
+    (`RoundModel.switchValue_perTime_paper`) and to the adversary
+    (`RoundModel.switchValue_perTime_paper_evil`). At the level L they are the values along the
+    planned path: the change enters through the capabilities only. With the change on the path as
+    well, L is another number (`not_levelLOnFlaggedModel`; 13/6 against 8/3 in an example). Open:
+    ρ ≠ 1 (`not_aggregateGivesRhoTwo` shows that the square of the aggregate is not the answer
+    for ρ = 2), policies on information states.
+  - Three docstrings that later results had overtaken (`Conflicts.lean`, `Views.lean`,
+    `Trial/Mind/Code.lean`); registers for the batches 9 to 13.
+  - **For the user's review (plan rule 37):** whether a harmful change is also on the path of L;
+    `RoundModel.powerData`, `RoundModel.switchingValue`, `RoundModel.CarriesLevels`,
+    `RoundModel.paperIPOf`, `RoundModel.paperPPOf`.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

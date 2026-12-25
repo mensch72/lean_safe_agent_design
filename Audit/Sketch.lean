@@ -224,6 +224,12 @@ import Trial.Power.PolicyModelCommitForm
 import Trial.Power.PolicyModelFlagForm
 import Trial.Power.PolicyModelJoint
 import Trial.Power.PolicyModelRoundSwitch
+import Trial.Power.PolicyModelRoundSwitchData
+import Trial.Power.PolicyModelRoundSwitchEvil
+import Trial.Power.PolicyModelRoundSwitchLevels
+import Trial.Power.PolicyModelRoundSwitchPath
+import Trial.Power.PolicyModelRoundSwitchRounds
+import Trial.Power.PolicyModelRoundSwitchValues
 import Trial.Power.PolicyModelSwitch
 import Trial.Power.PolicyModelTree1
 import Trial.Power.PolicyModelTree1Change

@@ -1,7 +1,7 @@
 # Checkpoint 3: EMPO end to end on the finite layer
 
 25 December 2026. *Status: for the user's decision (Section 4). Still in work: the claims audit of
-the notes of Phase B, and one equality of values in task 3.6.*
+the notes of Phase B.*
 
 ## 1. The criteria, one by one
 
@@ -48,8 +48,8 @@ the Round domain it is the count N2 of Section 4, with weights
 (`HumanModel.ReadsRound.trajCount_eq_n2WeightCount`).
 
 **Limits.** 3.1 covers equation (2) as a form only: no object of the library has an exponent `ζ ≠
-1`. 3.2 defines the sum of long-term power on the Round domain only. 3.6 leaves open `ρ ≠ 1`, AI
-players that do not observe the state, and one equality of values. The example has no logarithms.
+1`. 3.2 defines the sum of long-term power on the Round domain only. 3.6 leaves open `ρ ≠ 1` and AI
+players that do not observe the state. The example has no logarithms.
 
 ## 2. The representation choices of Stage 3 and their tests
 
@@ -76,7 +76,10 @@ The six that matter most:
 
 1. *The AI player that may turn harmful* (`SwitchWeights.perTime`, `PolicyModel.adversary`) changes
    at most once and for good, at a rate per unit of time, to a reference policy or to the worst case
-   for each goal. Decides: the power the robot thinks people have, and so all its choices.
+   for each goal. The change enters `L` through people's capabilities; the path along which `L` is
+   summed is the planned one. With the change on the path too, `L` is another number (`2^(−L)` is
+   13/6 in place of 8/3 in an example, `not_aggregateOnFlaggedModel`). Decides: the power the robot
+   thinks people have, and so all its choices.
 2. *Individual power with volumes* (`GoalSet.IsIndividualPowerReal`) is `λ ld Σ_g μ(g)
    (C(g)/μ(g))^ζ`, `μ(g)` the volume of the goal. Decides: how coarse and fine goals weigh, at every
    level above.
@@ -230,6 +233,8 @@ Phase B are among the stage's documents, so the criterion needs them too: that p
 6. Does `β_r` carry the unit of `L` (question B2)? *Default:* both forms stay.
 7. The end value of the time integral. *Default:* one unit of time, as in the theorem.
 8. Should the library name an individual power with `ζ ≠ 1`? *Default:* yes, as a candidate.
+9. Should a harmful change also be on the path of `L` (Section 3, item 1)? *Default:* no, as now; the
+   other form becomes a candidate beside it.
 
 ## 8. What froze, and what was harder than expected
 

@@ -649,6 +649,11 @@ def Refers [Zero K] (cs : CodeSpec C S X K D) (start : C → X) (codeOf : X → 
 
 /-- every code that `c` refers to is below `c` in `lt`.
 
+**Beware**: `Refers` also counts the start state of a meaning.  If a model starts in the state that
+holds its own code, the code refers to itself; and for a well-founded `lt` this proposition holds
+only if there is no code at all (`isEmpty_of_refersBelow`, `Trial/Mind/CodeOrder.lean`).  The form
+with content is `WellNested` of `RefersAfter` there, for review (HX-4).
+
 * `S`, `X`, `K`, `D`: as in `Refers`
 * `C`: the codes
 * `[Zero K]`: as in `Refers`

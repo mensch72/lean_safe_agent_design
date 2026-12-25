@@ -4483,6 +4483,18 @@ at once are one robot with joint actions (`robotsCount_eq_n2`). Open: a model of
 after the other; kinds with weights, random waits or partial observation. For review:
 `RoundModel.SubRounds`, `AxiomKindPure`, `AxiomRecKind`, `AxiomC1Kind`, `kindCount`.
 
+**Wave 12, S3BE round 4 (25 December 2026): task 3.6, the values of the switching basis on the Round
+domain (`Trial/Power/PolicyModelRoundSwitch{Data,Rounds,Values,Evil,Levels,Path}.lean`).** For
+`ρ = 1` and policies of the states, the values of the switching basis with a rate per unit of time
+are those of the change drawn once per round, on the levels C, I, P and T, for a change to a
+reference policy (`RoundModel.switchValue_perTime_paper`) and to the adversary
+(`RoundModel.switchValue_perTime_paper_evil`). At the level L the aggregate is `2^(−L)` along the
+*planned* path: the change enters through the capabilities only. With the change on the path as well
+the value differs, 13/6 against 8/3 in an example (`not_aggregateOnFlaggedModel`,
+`not_levelLOnFlaggedModel`). For `ρ = 2` the square of the aggregate is not `2^(−L)`
+(`not_aggregateGivesRhoTwo`). For the user: is the change meant to be on the path of L, too. Open: a
+recursion for `ρ ≠ 1`; policies on information states.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

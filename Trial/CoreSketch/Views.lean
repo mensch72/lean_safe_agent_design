@@ -370,7 +370,10 @@ Further statements of the view, to be written against the real library (comments
   In general the per-state resolutions are a subset, so minima over `Res` are below and maxima
   above the per-state ones.  `G.TreeShaped x₀` is not enough for equality when resolutions read
   information states (Stage 0 check: a tree-shaped form where every per-state resolution gives
-  1/2 and the per-history minimum 0); the condition for equality is open (plan question B6).
+  1/2 and the per-history minimum 0).  For resolutions that read the draw itself, its event type
+  and state, equality holds on tree-shaped models (`range_like_treeView_treeShaped`,
+  `Trial/Resp/UnfoldCore.lean`) and fails in general (`not_PerDrawAttains`,
+  `Trial/Resp/UnfoldPerState.lean`); plan question B6.
 * likelihood: for `ε : List (Move S X) → Prop` decidable,
   `Responsibility.like ag Grp ε σ τ (treeView …) r
      = ((G.pathLawFrom (G.lift π') x₀).filter ε).mass`

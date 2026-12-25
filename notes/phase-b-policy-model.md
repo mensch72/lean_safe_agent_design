@@ -185,6 +185,29 @@ before it, which take no time.
 `[open]`: the equality of the values, `switchValue` on `M.toGame` against the capability on
 `RoundModel.withSwitch M p` under `RoundModel.switchPolicy`.
 
+**Update of 2026-12-25: the values on the Round domain**, for policies of the states and `ρ = 1`
+(`Trial/Power/PolicyModelRoundSwitchLevels.lean` and the files it imports).  For a model `M` of the
+Round domain, the switching basis with a rate per unit of time (`SwitchWeights.perTime`, on the data
+`RoundModel.powerData`) is the change drawn once per round with probability `p = 1 - sw.factor 1`
+(`RoundModel.switchValue_perTime`).  Its values carry the five levels of the paper's metric
+(`RoundModel.CarriesLevels`):
+
+* C: the components, from both flags, are the capabilities on `RoundModel.withSwitch M p` under
+  `RoundModel.switchPolicy` (`RoundModel.switchingValue_eq_cap` over every ordered field,
+  `RoundModel.switchingValue_eq_paperC` for the paper's formula).  With the adversary of the aim as
+  the alternative they are the least values over all alternatives
+  (`RoundModel.switchingValue_adversary_isLeast`), as in `RoundGACObject.IsSwitchEvilOf`.
+* I and P: the paper's functions of the components; for the change to a reference policy also the
+  values on the model with the flag (`RoundModel.switchingValue_eq_paperPP`).
+* T: along every list of states, from the components before the change
+  (`RoundModel.switchingValue_eq_paperT`).
+* L: the aggregate is `2^(−L)` for the *planned* basis of L (`RoundModel.switchingValue_eq_paperL`).
+* Disproved: the same for L computed on the model with the flag, where the change is on the path
+  too (`not_aggregateOnFlaggedModel`, `not_levelLOnFlaggedModel`).  In an example with two rounds
+  the aggregate is 8/3 and the sum on the model with the flag is 13/6.
+* `ρ ≠ 1`: C, I, P and T do not contain `ρ`.  Disproved for `ρ = 2`: that the square of the
+  aggregate is `2^(−L)` (`not_aggregateGivesRhoTwo`).  `[open]`: a recursion for L with `ρ ≠ 1`.
+
 ## 6. Commitments
 
 Decision 13 calls a commitment a state component that restricts availability (L3), a device apart
@@ -235,6 +258,9 @@ Task 3.6 and its amendments, sentence by sentence.
    The agreement with `RoundModel.withSwitch` is proved for the forms and the laws of a round
    (`RoundModel.withSwitch_toGame`, `RoundModel.withSwitch_lawAfter`), and `[open]` for the values
    (Section 5).
+   Update of 2026-12-25: proved for the values as well, for policies of the states and `ρ = 1`
+   (`RoundModel.switchValue_perTime_paper`, `RoundModel.switchValue_perTime_paper_evil`), with the
+   planned basis of L.
 10. *Ruling 74 (c): the sign-flip forms are not defined.*  None is; there is nothing to prove.
 
 ## 8. Limits and points for review

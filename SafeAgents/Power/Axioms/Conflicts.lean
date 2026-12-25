@@ -526,8 +526,8 @@ theorem ConflictP8CoverageArch (K : Type) [Field K] [LinearOrder K] [IsStrictOrd
 on the part of the Round domain with absorbing goals, where the
 conflict of `ConflictI7Coverage` does not arise and the strict part of (C3) is what (I7o)
 contradicts.  The named hypothesis Q1 (`QuasiArithRepSeq`, rule 8a) was added on 15 December 2026,
-since the only argument found uses it (`notes/phase-a-ip-findings.md`, Section 2.6); whether the
-statement holds without it is open.
+since the only argument found uses it (`notes/phase-a-ip-findings.md`, Section 2.6).  Q1 is now a
+theorem (`quasiArithRepSeq_holds`), so the conflict holds without a hypothesis.
 
 The claim has no parameters; inside it, the named hypothesis Q1 (`QuasiArithRepSeq`) comes first.
 Its conclusion: no capability `C` and individual power `I` on the part of the Round domain over ℝ

@@ -5123,8 +5123,12 @@ user's choice among the candidates. Until then a formula appears here only as a 
   its counterexample for the actual policy (`not_bindingGainsNothingActual`), the switching basis
   and commitments. The switching basis agrees with that of the Round domain,
   `RoundModel.withSwitch`, in the form and in the laws of a round (`RoundModel.withSwitch_toGame`,
-  `RoundModel.withSwitch_lawAfter`). Open: the corollary for the values, ρ ≠ 1, AI players that do
-  not observe the state (ruling 65), rules with a memory update.
+  `RoundModel.withSwitch_lawAfter`), and for policies of the states in the values of all five
+  levels (`RoundModel.switchValue_perTime_paper`, `RoundModel.switchValue_perTime_paper_evil`). At
+  the level L these are the values along the planned path: the change enters L through the
+  capabilities only; with the change on the path as well L is another number
+  (`not_levelLOnFlaggedModel`). Open: which of the two is meant (for the user), ρ ≠ 1, AI players
+  that do not observe the state (ruling 65), rules with a memory update.
 - 3.7 Selected results of the paper that are within reach. Start with two. (a) The corollary that
   protects a person's last bit of power (Corollary 1: if k ≤ 2^ξ − 1, reducing one person's power
   from 1 bit to 0 cannot be made up by raising k others' powers from 1 bit each to any values). (b)
@@ -5180,7 +5184,8 @@ stage's documents with the Lean statement cited for it; a checkpoint note. Tasks
 and 3.11 are not criteria (for task 3.9: question A2, answered).
 State of Phase B (25 December 2026): tasks 3.1 and 3.3 are proved. Task 3.6 is proved for ρ = 1,
 with the harmful policy model as the switching basis, which agrees with that of the Round domain in
-its form and in the law of a round; the corollary for the values is open. Task 3.2 (b) is proved,
+its form, in the law of a round and in the values (at the level L along the planned path). Task
+3.2 (b) is proved,
 with the verdicts on (I1) to (I7) for the power of the trajectory count (definitions for review);
 LP on the general layer is open. No file of `SafeAgents/Core` has changed since 15 December 2026.
 The definitions that stand in the trial wait for the user's review. The claims audit is done in its
