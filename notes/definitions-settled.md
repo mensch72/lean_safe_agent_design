@@ -290,3 +290,20 @@ An open point does not hold up work: the default is used, or the variants stand 
 | `Pool.Course`, `Pool.Prospect` | A course of events is a finite list of stays with durations, the last one for ever; a prospect is a finite probability law of courses. | Streams with equal steps, which are the case of equal durations. |
 | `Pool.LongMetric` | A metric reads a prospect and a population of lives, that is how many humans have which power in which situation, and gives a number in bits. | |
 | `Pool.Exps` | One exponent for each of the three sums, all three on powers in bits; so the three orders agree if all exponents are equal, and on a population with one common life they always agree. | The exponents of the published note: there the one over chance is a factor of the one over time. |
+| `Pool.Menu` | The options of one person at one choice, each a law of the outcome; the others' believed behaviour and chance are folded in. An outcome may contain the own act (`recorded`), as the waypoints of the note do. | Sets of laws; then a second copy of an option is no option. |
+| `Pool.goalCount`, `Pool.noteMenu` | The person aims well: for each goal the option that serves it best. | `Pool.aimedCount`: a given behaviour for each goal. |
+| `Pool.Tree` | One person's choices in a row; every landing is a waypoint with a volume and a time. | Landings that are no waypoints: their times add up. |
+
+## 23. Active inference and satisficing
+
+`Trial/Mind/InferenceReal*.lean`, `Trial/Mind/Satisfice*.lean`; `notes/active-inference.md`, Section
+7; `notes/aspiration.md`, Section 9.
+
+| Definition | Meaning taken | Other readings |
+|---|---|---|
+| `CountsMoves` | The state shows how many moves the agent has made. | A counter added by memory. |
+| `histEFE` | The classical expected free energy of a behaviour that remembers all moves. | Of a behaviour that reads the state only. |
+| `infoWith` | The expected information of a reading about the state: entropy of the predicted reading minus its mean entropy given the state. | |
+| `goalPref` | Readings in the goal weigh a factor `c` more than the others; not normalised. | Normalised weights: the same ranking of actions. |
+| `ExactAtDraws` | What the agent believes about the state before its move is the true law given what it knows. | |
+| `SetSpec.MacroSound` | A macro set is reachable in one micro step from the macro sets that follow. | Derived from a relation between the two models: open. |

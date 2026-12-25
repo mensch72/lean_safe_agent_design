@@ -5221,8 +5221,10 @@ user's choice among the candidates. Until then a formula appears here only as a 
   information, stated in Lean for players that stand for several humans, each with its verdict for
   the metric of the published note and, where the proof is short, for other metrics. State: the
   common setting for adding up over humans, time and chance in three orders, with the proof that the
-  first order is the recursion of the note (`Trial/AxiomPool/Orders.lean`); births and deaths are
-  done (`Trial/Power/Births*.lean`); the other groups follow.
+  first order is the recursion of the note (`Trial/AxiomPool/Orders.lean`); the setting for what one
+  person can bring about, by one choice (`Menus.lean`) or by several in a row (`Trees.lean`), with
+  the proof that the note's count over several rounds is a count of goals on the menu of plans;
+  births and deaths are done (`Trial/Power/Births*.lean`); the other groups follow.
 
 *Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
 axioms in the library, as reviewed at Checkpoint 2; the necessity results for the levels GAC, IP and
@@ -5764,6 +5766,10 @@ audit; a checkpoint note.
   sophisticated expected free energy as a backward induction on the graph of reachable beliefs;
   convexity of classical expected free energy in expected totals; active inference as a model of
   human behaviour.
+  State (25 December 2026, trial): proved with the real logarithm: the reading by information,
+  convexity, and the classical value as a lower bound of the mean cost at exact beliefs
+  (`Trial/Mind/InferenceReal*.lean`; `notes/active-inference.md`, Section 7). Open: that the beliefs
+  of the Bayes filter are exact in this sense; the human model inside a power metric.
 - 9.2 Aspiration-based rules (Dima et al. 2025), restated by this project over the generic field and
   without the paper's nondegeneracy assumption, which cannot hold: coefficient vectors replace the
   paper's tracing maps, reference families have any finite size, and the sets are called reference
@@ -5791,11 +5797,15 @@ audit; a checkpoint note.
   pre-event state of a move determines its source or the label stores the source
   (`Trial/Aspiration/RuleRepair.lean`). Lemma 1 of the paper is proved
   (`SetSpec.feas_eq_convexHull_pure`, `SetValuedLemma1.lean`), and both its hypotheses are needed
-  (`SetValuedCounter.lean`). Open: macro aspirations under refinement.
+  (`SetValuedCounter.lean`). Macro aspirations are sound under a condition on one step
+  (`Trial/Mind/SatisficeMacro.lean`). Open: this condition from a relation between two models.
 - 9.3 Satisficing active inference (Section 5.11), stated through the statements of task 9.2: for a
   convex set A ⊆ ℝ^d that meets the feasibility set at x₀ there is a policy whose value lies in A.
   Here d = T(|O| − 1) + 1 for T steps and |O| outcomes, or the theorem makes no assumption on the
   dimension; a fixed episode length is a hypothesis; the set {G ≤ G₀} is not a polytope and needs ℝ.
+  State (25 December 2026, trial): proved with no assumption on the dimension and none on the
+  length of the play, which matters only for reading the totals as probabilities
+  (`exists_histEFE_le_iff`, `Trial/Mind/Satisfice*.lean`; `notes/aspiration.md`, Section 9).
 
 *Checkpoint 9.* These results are proved through the extension points, with no change to the core; a
 claims audit.

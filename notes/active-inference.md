@@ -369,6 +369,18 @@ observation and as the hidden state (descriptive, the analyst's).
   the classical EFE in expected totals, "classical ≤ sophisticated" in general, active inference
   as a human model in an analyst's model (`sophPolicy` with `efeSoftmax` as believed behaviour,
   p̃_g for each goal; the definitions already take any mover r).
+  *Status (25 December 2026, `Trial/Mind/InferenceReal*.lean`, with the real logarithm).* The cost
+  of one step is minus the expected log-preference of the reading minus the expected information
+  about the state, which is never negative, and 0 exactly if reading and state are independent. The
+  classical value is a convex function of expected totals of linear metrics; positive preference
+  weights are needed only for the sign of the risk, not for convexity. For a fixed behaviour and
+  beliefs that are exact at the agent's own moves (`ExactAtDraws`), the mean of the costs at these
+  beliefs is the classical value plus the expected information, so the classical value is never
+  larger; that the beliefs of `bayes` are exact in this sense is not proved in Lean. As a model of a
+  human with a goal, `efeGoalPolicy` is a policy of full support; which of two actions it favours is
+  decided by the chance of the goal and the information together (`efeCostAt_lt_iff`), so an action
+  that only looks can rank before one that reaches the goal (`LookGo.go_lt_look_iff`: exactly if the
+  preference factor of the goal is below 2 there).
 - **Task 9.3** (satisficing active inference); the limit of `efeSoftmax` as β grows (the
   reference rule as a limit, ruling 88).
 - **Stage 5**: the filter theorem (task 5.2; the proof of `sophFixed_eq_linear_bayes` does without

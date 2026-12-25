@@ -347,6 +347,17 @@ family, is `ExistsPropagatingRule` (`RulePropagates.lean`); it is false in gener
 of a randomised state policy (`SetSpec.feas_eq_values_markov`), and neither `SourceDetermined` nor
 `0 ≤ κ` can be dropped (`SetValuedCounter.lean`). So no statement of this list is open.
 
+*Satisficing active inference* (task 9.3, `Trial/Mind/Satisfice*.lean`). Some behaviour with memory
+has a classical expected free energy of at most G₀ exactly if the convex set of the totals with this
+value or less meets the feasibility set at the start (`exists_histEFE_le_iff`), with no hypothesis
+on the dimension or on the length of the play. A fixed number of steps is needed only for reading
+the totals as probabilities; without it a risk term can be negative. Every value between two
+attained ones is attained. In an example with two actions every behaviour below a threshold must
+choose at random (`TwoActs.only_randomised`). *Macro aspirations* (`SatisficeMacro.lean`): macro
+sets that lie, state by state, in one step of the recursion of the micro model lie in its
+feasibility sets, so an aspiration met in the macro model is met in the micro model
+(`MacroSound.guarantee`). Open: this condition derived from a relation between the two models.
+
 Choices to revisit (easy to reverse): the data of the recursion as one record `SetSpec`; the
 value below the rank is `∅` for sets and `[]` for lists (never read under the rank law); the
 draw splits are stated at states that are not terminal only; `AspRule.Splits` joins the act and

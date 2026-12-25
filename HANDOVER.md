@@ -3,43 +3,41 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 14:32 UTC)
+## Resume here (25 December 2026, 14:48 UTC)
 
-- **State.** `main` is at merge batch 30 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 31 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5 are complete: Checkpoint 3 (`checkpoints/CHECKPOINT-3.md`), audited in five passes, Checkpoint 4
   (`CHECKPOINT-4.md`), audited in two, and Checkpoint 5 (`CHECKPOINT-5.md`), audited in one; of
   Stage 4 task 4.2 is done for the variants 0 to 4 and 4.4 for metrics that read a model at its
   waypoints. Of Stage 6 the tasks 6.2 (in part) to 6.5 have their first round, of Stage 7 all but
-  7.6, of Stage 8 all. The definitions are in the trial, for review. Rulings of 25 December: 116
-  (decision 1), 117 (questions one at a time, only what the main session cannot decide), 118 (no
-  version of the robot's rule is singled out; versions are told apart by axioms), 119 (the code base
-  recommends nothing on normative grounds, at most on technical ones), 120 (candidate axioms in Lean
-  with numbers of humans, in the reading that the note's metrics are more likely to meet). No
-  question to the user is open that holds work up.
+  7.6, of Stage 8 all, of Stage 9 all. The definitions are in the trial, for review. Rulings of 25
+  December: 116 (decision 1), 117 (questions one at a time, only what the main session cannot
+  decide), 118 (no version of the robot's rule is singled out; versions are told apart by axioms),
+  119 (the code base recommends nothing on normative grounds, at most on technical ones), 120
+  (candidate axioms in Lean with numbers of humans, in the reading that the note's metrics are more
+  likely to meet). No question to the user is open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
-  K1 (candidate axioms on adding up over humans and on trades; `Trial/AxiomPool/Trades.lean`,
-  `AcrossHumans.lean`; `drafts/task-pool/k1/`), K2 (those on chance and time;
-  `Trial/AxiomPool/Chance.lean`, `OverTime.lean`, `Recursion.lean`; `drafts/task-pool/k2/`), S9A
-  (tasks 9.1 and 9.3; `Trial/Mind/Satisfice*.lean`, `InferenceReal*.lean`; `drafts/task-s9a/`).
-  Briefs: `drafts/briefs-2026-12-24/axiom-pool.md` and `stage8-9.md`. The main session prepares the
-  setting for the axioms on freedom of choice and those without goals (packages K4 to K7) and does
-  the rest of the axioms on births (K3). Parked: `Trial/Rules/SeveralForm.lean`, constrained rules
-  with several constraints (the form is proved; copy in `drafts/task-rules/wip/`). S7A and S8B have
-  delivered and are retired. The helper sessions A and B are idle. After a usage limit the container
-  is new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three minutes after the resets at
-  the full hour) starts the main session again; it is to follow the minute of the resets if that
-  moves.
-- **Next, in this order.** The pool of candidate axioms (plan task 3.13): merge K1 and K2, start the
-  packages on freedom of choice and on axioms without goals, a public note with the verdict table,
-  the private overview brought up to date and sent to the user. Then: the report of S9A; constrained
-  rules with several constraints; the claims audits and the notes of the Checkpoints 6, 7 and 8; a
-  third round of the private paper draft (compile, cut). Without an owner: tasks 3.9, 6.1 and 6.6;
-  the eight claims at the end of the event with the repaired axioms
-  (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of `notes/constrained-rules.md`,
-  last section; the open points of `drafts/task-births/REPORT.md` (the mean per human and the
-  critical level characterised). An objection of the user to a row of `notes/definitions-settled.md`
-  reopens its definition (ruling 117).
+  K1 (candidate axioms on adding up over humans and on trades; `Trial/AxiomPool/`;
+  `drafts/task-pool/k1/`), K2 (those on chance and time; `drafts/task-pool/k2/`), AU7 (claims audit
+  of the Checkpoints 6, 7 and 8; `drafts/audit-6/`). Briefs: `drafts/briefs-2026-12-24/`,
+  `axiom-pool.md`, `audit-6-8.md`. Ready to start when a place is free: K4 to K7 (freedom of choice,
+  axioms without goals; brief `axiom-pool-2.md`). The main session does the rest of the axioms on
+  births (K3). Parked: `Trial/Rules/SeveralForm.lean`, constrained rules with several constraints
+  (the form is proved; copy in `drafts/task-rules/wip/`). S7A, S8B and S9A have delivered and are
+  retired. The helper sessions A and B are idle. After a usage limit the container is new: the
+  hourly scheduled task "Wave 12 watchdog" (minute 3, three minutes after the resets at the full
+  hour) starts the main session again; it is to follow the minute of the resets if that moves.
+- **Next, in this order.** The pool of candidate axioms (plan task 3.13): merge K1 and K2, start K4
+  to K7 as places become free, a public note with the verdict table, the private overview brought up
+  to date and sent to the user. Then: the notes of the Checkpoints 6, 7 and 8 from the audit;
+  constrained rules with several constraints; a third round of the private paper draft (compile,
+  cut). Without an owner: tasks 3.9, 6.1 and 6.6; the eight claims at the end of the event with the
+  repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of
+  `notes/constrained-rules.md`, last section; the open points of `drafts/task-births/REPORT.md` (the
+  mean per human and the critical level characterised); from S9A: exact beliefs for the Bayes
+  filter, and soundness of macro aspirations from a relation of two models. An objection of the user
+  to a row of `notes/definitions-settled.md` reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -77,7 +75,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 30 below.
+  of the merge batches 1 to 31 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -709,6 +707,13 @@ Keep this file current: update it whenever the state changes, and push.
   the drafts of the Checkpoints 7 and 8 are in the private folders of these tasks. The main session:
   `Trial/AxiomPool/Orders.lean`, the common setting for the candidate axioms (ruling 120, plan task
   3.13), with the proof that its first order of adding up is the recursion of the published note.
+- **Merge batch 31 (25 December, GATE-OK at 14:48 UTC): active inference with the real logarithm,
+  satisficing; menus and trees for the axiom pool.** S9A (tasks 9.1 and 9.3; nine files
+  `Trial/Mind/InferenceReal*.lean` and `Satisfice*.lean`; `notes/active-inference.md`, Section 7;
+  `notes/aspiration.md`, Section 9). The main session: `Trial/AxiomPool/Menus.lean` and
+  `Trees.lean`, the setting for the axioms on freedom of choice and those without goals, with the
+  proof that the count of the published note over several rounds is a count of goals on the menu of
+  plans (`Tree.count_eq_goalCount`).
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

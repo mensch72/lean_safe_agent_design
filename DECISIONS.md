@@ -4807,6 +4807,13 @@ asks that a family of laws of the state at every time exists, and the model does
 with a bounded intensity of events and without forced events have all four
 (`notes/measurable-layer.md`, Section 12; not yet audited).
 
+**Active inference with the real logarithm, and satisficing (wave 12, S9A, 25 December 2026; plan
+tasks 9.1 and 9.3).** A threshold for the classical expected free energy is met by some behaviour
+with memory exactly if a convex set of totals meets the feasibility set; no hypothesis on dimension
+or length is needed (`exists_histEFE_le_iff`). For beliefs that are exact at the agent's own moves
+the classical value is at most the mean of the costs at these beliefs, and the difference is the
+expected information (`sum_cost_eq_classicalEFE_add_info`); the exactness is a named hypothesis.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
