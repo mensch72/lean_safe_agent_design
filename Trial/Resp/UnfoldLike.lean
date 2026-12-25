@@ -14,7 +14,8 @@ opened movers and a resolution `ρ` of ambiguity per history (question B6).  Res
   labels of the group, `τ` on the others);
 * `like_treeView`: the same for the view from the start state, for a well-formed model and a
   profile of the closed movers that is a policy.  The rank law is not needed: the tree and the
-  closed model stop together when the fuel is used up.
+  closed model stop together when the fuel is used up;
+* `like_treeView_profile`: the same with one pure profile `κ` for all opened movers.
 -/
 
 namespace SafeAgents.Resp

@@ -5,7 +5,8 @@ import SafeAgents.Examples.Toy
 # Trial: resolution of ambiguity per history and per draw differ (task 4.1, question B6)
 
 `PerDrawAttains` claims that every likelihood that the tree view attains under some resolution of
-its ambiguity is attained by a resolution per draw, as the core's path law reads it.  The claim
+its ambiguity is attained by a resolution per draw, as the core's path law reads it (a function
+of the event type and the pre-event state; the plan says "per state").  The claim
 is false (`not_PerDrawAttains`): in the model `Merge` chance draws `l` or `r` with probability
 1/2 each, both moves land in the state `z`, and there the ambiguity agent selects `a` or `b`.
 For the event "`l` and then `a`, or `r` and then `b`" a resolution per history reaches the
