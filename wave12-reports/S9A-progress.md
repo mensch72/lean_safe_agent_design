@@ -25,4 +25,4 @@ Done (compiled, committed):
   (`HiddenCoin.feas_ne_convexHull_pure`) and with a negative factor
   (`SignedFactor.feas_ne_convexHull_pure`).
 
-No `sorry` is left in `Trial/Aspiration/`.  Next step: the report `wave12-reports/S9A-round1.md`.
+No `sorry` is left in `Trial/Aspiration/`.  Report: `wave12-reports/S9A-round1.md`.
