@@ -5004,6 +5004,18 @@ for both metrics; the volumes go with the chances through a change that nobody s
 lot; a lot that is seen is a part of the outcome; the scale of the axiom on lots is not given, only
 that one exists; the unit is fixed by the loss of one bit in the fifth axiom.
 
+### Ruling 122. The entropy-regularised version of Klyubin's empowerment joins the comparison
+
+25 December 2026, 20:15 UTC, in the user's words: "wonderful! now include also the entropy-regularized
+version of E from the empo paper (where zeta-1 times the residual entropy is subtracted from the
+mutual information) and characterize that as well if possible."
+
+How it is carried out: the version is `max_p (I(p) − (ζ−1) H(outcome | plan))`, over the laws `p` by
+which the plan is drawn. With volumes the residual entropy is taken relative to them, so that the
+value does not depend on how finely the outcomes are described; with all volumes equal to 1 it is the
+formula of the paper. It is compared by axioms on situations, like the other metrics (Ruling 121),
+and gets a list of axioms of its own if there is one. Plan task 3.8 (h).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
