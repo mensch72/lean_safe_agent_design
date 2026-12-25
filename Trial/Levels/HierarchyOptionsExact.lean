@@ -243,6 +243,7 @@ option running.
 * `[DecidableEq C]`, `[DecidableEq Bc]`, `[DecidableEq O]`, `[NoWait D]`: as in `optionForm`
 * `G`: the fine form
 * `M`: the data of the elimination
+* `knows`: the movers who know which option runs
 * `σc`: the policy over options
 * `F`: a function of the moves
 * `x`: the fine state
@@ -250,18 +251,18 @@ option running.
 The result is the equation of the sum of `F` over the draw, the action and the landing state from
 `(x, none)` and the mean of `F` over the choices of an option. -/
 theorem optionForm_expect_none [DecidableEq Bc] [DecidableEq O] [NoWait D]
-    (G : EventGameForm S X K D) (M : MacroSpec S X K Xc C Bc O)
+    (G : EventGameForm S X K D) (M : MacroSpec S X K Xc C Bc O) (knows : S.M → Bool)
     (σc : StatePolicy (macroSig S M.who Bc O M.opts) Xc K)
     (F : Move (optionSig S M.who Bc O M.opts) (X × Option (O × C)) → V) (x : X) :
-    ((G.optionForm M).pre (x, none)).expect (fun q => (M.behaviour σc q.1 q.2).expect fun a =>
-        ((G.optionForm M).land q.1 q.2 a).expect fun z => F ⟨(x, none), q.1, q.2, a, z⟩)
+    ((G.optionForm M knows).pre (x, none)).expect (fun q => (M.behaviour σc q.1 q.2).expect fun a =>
+        ((G.optionForm M knows).land q.1 q.2 a).expect fun z => F ⟨(x, none), q.1, q.2, a, z⟩)
       = if G.isTerminal x then 0 else (show FinDist K O from σc () (M.p x)).expect fun o =>
           F ⟨(x, none), none, (x, none), .inr o, (x, some (o, M.cellOf x))⟩ := by
   by_cases ht : G.isTerminal x = true
-  · have hp : (G.optionForm M).pre (x, none) = FinDist.zero := by
+  · have hp : (G.optionForm M knows).pre (x, none) = FinDist.zero := by
       simp [EventGameForm.optionForm, ht]
     rw [hp, FinDist.expect_zero, ite_eq_left ht]
-  · have hp : (G.optionForm M).pre (x, none) = FinDist.pure ((none : Option S.E), (x, none)) :=
+  · have hp : (G.optionForm M knows).pre (x, none) = FinDist.pure ((none : Option S.E), (x, none)) :=
       ite_eq_right ht
     rw [hp, ite_eq_right ht]
     refine (FinDist.expect_pure _ _).trans ((FinDist.expect_map _ _ _).trans ?_)
@@ -280,6 +281,7 @@ the refinement of the option; the option goes on at the states of `runSet` and e
 * `[DecidableEq C]`, `[DecidableEq Bc]`, `[DecidableEq O]`, `[NoWait D]`: as in `optionForm`
 * `G`: the fine form
 * `M`: the data of the elimination
+* `knows`: the movers who know which option runs
 * `σc`: the policy over options (not read while an option runs)
 * `F`: a function of the moves
 * `x`: the fine state
@@ -288,21 +290,21 @@ the refinement of the option; the option goes on at the states of `runSet` and e
 The result is the equation of the sum of `F` over the draw, the action and the landing state from
 `(x, some r)` and the same sum for `G` under the refinement. -/
 theorem optionForm_expect_some [DecidableEq Bc] [DecidableEq O] [NoWait D]
-    (G : EventGameForm S X K D) (M : MacroSpec S X K Xc C Bc O)
+    (G : EventGameForm S X K D) (M : MacroSpec S X K Xc C Bc O) (knows : S.M → Bool)
     (σc : StatePolicy (macroSig S M.who Bc O M.opts) Xc K)
     (F : Move (optionSig S M.who Bc O M.opts) (X × Option (O × C)) → V) (x : X) (r : O × C) :
-    ((G.optionForm M).pre (x, some r)).expect (fun q => (M.behaviour σc q.1 q.2).expect fun a =>
-        ((G.optionForm M).land q.1 q.2 a).expect fun z => F ⟨(x, some r), q.1, q.2, a, z⟩)
+    ((G.optionForm M knows).pre (x, some r)).expect (fun q => (M.behaviour σc q.1 q.2).expect fun a =>
+        ((G.optionForm M knows).land q.1 q.2 a).expect fun z => F ⟨(x, some r), q.1, q.2, a, z⟩)
       = (G.pre x).expect fun q => (M.refine r.1 q.1 q.2).expect fun a =>
           (G.land q.1 q.2 a).expect fun x' => F ⟨(x, some r), some q.1, (q.2, some r), .inl a,
             (x', if x' ∈ runSet M.cellOf M.term r.2 then some r else none)⟩ := by
   show (FinDist.map (fun q : S.E × X => ((some q.1 : Option S.E), (q.2, some r)))
     (G.pre x)).expect (fun q => (M.behaviour σc q.1 q.2).expect fun a =>
-      ((G.optionForm M).land q.1 q.2 a).expect fun z => F ⟨(x, some r), q.1, q.2, a, z⟩) = _
+      ((G.optionForm M knows).land q.1 q.2 a).expect fun z => F ⟨(x, some r), q.1, q.2, a, z⟩) = _
   rw [FinDist.expect_map]
   refine FinDist.expect_congr _ _ _ fun q _ _ => ?_
   show (FinDist.map (Sum.inl : S.A → S.A ⊕ O) (M.refine r.1 q.1.1 q.1.2)).expect (fun a =>
-    ((G.optionForm M).land (some q.1.1) (q.1.2, some r) a).expect fun z =>
+    ((G.optionForm M knows).land (some q.1.1) (q.1.2, some r) a).expect fun z =>
       F ⟨(x, some r), some q.1.1, (q.1.2, some r), a, z⟩) = _
   rw [FinDist.expect_map]
   refine FinDist.expect_congr _ _ _ fun a _ _ => ?_
@@ -329,6 +331,7 @@ passes the factor 1.
 * `[DecidableEq C]`, `[DecidableEq Bc]`, `[DecidableEq O]`, `[NoWait D]`: as in `optionForm`
 * `G`: the fine form
 * `M`: the data of the elimination
+* `knows`: the movers who know which option runs (the values do not depend on it)
 * `hG`: the rank law of `G`
 * `hopt`: the refinement of every option charges menu actions only
 * `σc`: the policy over options
@@ -341,23 +344,23 @@ passes the factor 1.
 
 The result is the two equations. -/
 theorem linValue_optionForm [DecidableEq Bc] [DecidableEq O] [NoWait D] (G : EventGameForm S X K D)
-    (M : MacroSpec S X K Xc C Bc O) (hG : G.RankLaw) (hopt : ∀ o, (M.refine o).OnMenu G)
-    (σc : StatePolicy (macroSig S M.who Bc O M.opts) Xc K)
+    (M : MacroSpec S X K Xc C Bc O) (knows : S.M → Bool) (hG : G.RankLaw)
+    (hopt : ∀ o, (M.refine o).OnMenu G) (σc : StatePolicy (macroSig S M.who Bc O M.opts) Xc K)
     (hσc : ∀ xc o, (σc () xc).Charges o → o ∈ M.opts)
     (w : Move S X → K) (cm : Move S X → V) (κ : Move S X → K) (cont : X → V) (x : X) :
-    (G.optionForm M).linValue (fun m => m.fineOf.elim 1 w) (M.behaviour σc)
+    (G.optionForm M knows).linValue (fun m => m.fineOf.elim 1 w) (M.behaviour σc)
         (fun m => m.fineOf.elim 0 cm) (fun m => m.fineOf.elim 1 κ) (fun z => cont z.1) (x, none)
       = optionsValue G M w cm κ cont (σc ()) x ∧
-    ∀ r : O × C, (G.optionForm M).linValue (fun m => m.fineOf.elim 1 w) (M.behaviour σc)
+    ∀ r : O × C, (G.optionForm M knows).linValue (fun m => m.fineOf.elim 1 w) (M.behaviour σc)
         (fun m => m.fineOf.elim 0 cm) (fun m => m.fineOf.elim 1 κ) (fun z => cont z.1) (x, some r)
       = runValue G.rank (G.linConst (M.refine r.1) (fun m => w m • cm m) cont)
           (G.linKernel (M.refine r.1) fun m => w m * κ m).toKern (runSet M.cellOf M.term r.2)
           (optionsValue G M w cm κ cont (σc ())) x := by
-  have hk := ((G.optionForm M).linKernel_rankDecreasing (G.optionForm_rankLaw M hG)
-    (M.behaviour σc) (M.behaviour_onMenu G σc hopt hσc)
+  have hk := ((G.optionForm M knows).linKernel_rankDecreasing (G.optionForm_rankLaw M knows hG)
+    (M.behaviour σc) (M.behaviour_onMenu G knows σc hopt hσc)
     fun m => m.fineOf.elim 1 w * m.fineOf.elim 1 κ).toKern
   have key := linSolve_unique hk
-    ((G.optionForm M).linConst (M.behaviour σc)
+    ((G.optionForm M knows).linConst (M.behaviour σc)
       (fun m => m.fineOf.elim 1 w • m.fineOf.elim 0 cm) fun z => cont z.1)
     (fun z => match z.2 with
       | none => optionsValue G M w cm κ cont (σc ()) z.1
@@ -371,7 +374,7 @@ theorem linValue_optionForm [DecidableEq Bc] [DecidableEq O] [NoWait D] (G : Eve
     rw [EventGameForm.linConst_add_expect]
     cases r with
     | none =>
-      rw [optionForm_expect_none G M σc (fun m => m.fineOf.elim 1 w • m.fineOf.elim 0 cm
+      rw [optionForm_expect_none G M knows σc (fun m => m.fineOf.elim 1 w • m.fineOf.elim 0 cm
         + (m.fineOf.elim 1 w * m.fineOf.elim 1 κ) • (match m.dst.2 with
           | none => optionsValue G M w cm κ cont (σc ()) m.dst.1
           | some r => runValue G.rank (G.linConst (M.refine r.1) (fun m => w m • cm m) cont)
@@ -385,7 +388,7 @@ theorem linValue_optionForm [DecidableEq Bc] [DecidableEq O] [NoWait D] (G : Eve
         refine FinDist.expect_congr _ _ _ fun o _ _ => ?_
         simp [Move.fineOf]
     | some r =>
-      rw [optionForm_expect_some G M σc (fun m => m.fineOf.elim 1 w • m.fineOf.elim 0 cm
+      rw [optionForm_expect_some G M knows σc (fun m => m.fineOf.elim 1 w • m.fineOf.elim 0 cm
         + (m.fineOf.elim 1 w * m.fineOf.elim 1 κ) • (match m.dst.2 with
           | none => optionsValue G M w cm κ cont (σc ()) m.dst.1
           | some r => runValue G.rank (G.linConst (M.refine r.1) (fun m => w m • cm m) cont)
@@ -517,6 +520,7 @@ fine moves as before; the choice of an option has weight 1, contributes 0 and pa
 * `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over `K`
 * `G`: the fine form
 * `M`: the data of the elimination
+* `knows`: the movers who know which option runs (the values do not depend on it)
 * `w`: the weight of each fine move (the metric's discounting)
 * `cm`: the contribution of each fine move
 * `κ`: the factor of each fine move on the value of its landing state
@@ -533,6 +537,7 @@ fine moves as before; the choice of an option has weight 1, contributes 0 and pa
 
 The result is the equation of the coarse value at `p y` and the fine value at `(y, none)`. -/
 theorem linValueRepl_macro_options (G : EventGameForm S X K) (M : MacroSpec S X K Xc C Bc O)
+    (knows : S.M → Bool)
     (w : Move S X → K) (cm : Move S X → V) (κ : Move S X → K) (cont : X → V)
     (σc : StatePolicy (macroSig S M.who Bc O M.opts) Xc K)
     (hG : G.RankLaw) (hopt : ∀ o, (M.refine o).OnMenu G) (hσc : σc.OnMenu (G.macroForm M))
@@ -541,12 +546,12 @@ theorem linValueRepl_macro_options (G : EventGameForm S X K) (M : MacroSpec S X 
     (ret : X → Prop) (hI : InputsAgree G M w cm κ cont ret) (y : X) (hy : ret y) :
     (G.macroForm M).linValueRepl (fun _ => 1) (macroInputs G M w cm κ cont) σc
         (fun _ => 0) (fun _ => 1) (M.p y)
-      = (G.optionForm M).linValue (fun m => m.fineOf.elim 1 w) (M.behaviour σc)
+      = (G.optionForm M knows).linValue (fun m => m.fineOf.elim 1 w) (M.behaviour σc)
           (fun m => m.fineOf.elim 0 cm) (fun m => m.fineOf.elim 1 κ) (fun z => cont z.1)
           (y, none) := by
   rw [linValueRepl_macro_optionsValue G M w cm κ cont σc hG hopt (fun xc o ho => hσc () xc o ho)
     hc ret hI y hy]
-  exact (linValue_optionForm G M hG hopt σc (fun xc o ho => hσc () xc o ho) w cm κ cont y).1.symm
+  exact (linValue_optionForm G M knows hG hopt σc (fun xc o ho => hσc () xc o ho) w cm κ cont y).1.symm
 
 end Exactness
 
