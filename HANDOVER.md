@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 19:40 UTC)
+## Resume here (25 December 2026, 19:48 UTC)
 
 - **State.** `main` is at merge batch 42 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -24,15 +24,17 @@ Keep this file current: update it whenever the state changes, and push.
   the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three minutes after
   the resets at the full hour) starts the main session again; it is to follow the minute of the
   resets if that moves.
-- **Next, in this order.** (1) Ruling 121, what is left: a section of the private paper
-  (`drafts/paper-power/`) with the five axioms, the theorems, the verdict table and the arguments on
-  both sides, then the new version goes to the user; Klyubin's empowerment over several rounds as a
-  recursion, next to that of the note (main session); GF2's result. (2) The paper draft: its
-  appendix was read against the Lean statements at 18:05 UTC, all names of its index exist; the
-  authors are open, and the general readings of the axioms are to be entered. (3) The open points of
-  the pool (`notes/axiom-pool.md`, Section 9), and second rounds of the tasks 6.1 and 6.6 (their
-  states in `plan.md`). Without an owner: task 3.9; the eight claims at the end of the event with
-  the repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of
+- **Next, in this order.** (1) Ruling 121: the paper draft has its section on power without goals
+  (Section 9; sent to the user at 19:49 UTC). What is left: batch 43 with
+  `Trial/GoalFree/RoundsCapacity.lean` (done and checked, in the main checkout; copy in
+  `drafts/task-klyubin/wip/`): Klyubin's empowerment over several rounds as a recursion next to that
+  of the note, and a section on it in `notes/goal-free.md`; then GF2's result, which goes into the
+  note and the paper (open problems, Section 9). (2) The paper draft: its appendix was read against
+  the Lean statements at 18:05 UTC, all names of its index exist; the authors are open, and the
+  general readings of the axioms are to be entered. (3) The open points of the pool
+  (`notes/axiom-pool.md`, Section 9), and second rounds of the tasks 6.1 and 6.6 (their states in
+  `plan.md`). Without an owner: task 3.9; the eight claims at the end of the event with the repaired
+  axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of
   `notes/constrained-rules.md`, last section; the open points of `drafts/task-births/REPORT.md` (the
   mean per human and the critical level characterised); from S9A: exact beliefs for the Bayes
   filter, and soundness of macro aspirations from a relation of two models; the points under "What
