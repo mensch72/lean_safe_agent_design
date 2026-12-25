@@ -8,7 +8,12 @@ Done (compiled, committed):
   characterisations; `innerBelow` along an order: existence, uniqueness, independence of the
   order; `wellNested_iff_existsUnique` (the hypothesis is also necessary, over all steps).
 
-In progress: `Trial/Mind/CodeFinite.lean` (goal (a): finitely many reachable beliefs and codes).
+- `Trial/Mind/CodeFinite.lean` (new, no `sorry`): goal (a). `reachable_beliefs` (finitely many, for
+  every updating rule, at most as many as the reading histories), `reachable_codes`,
+  `withMind_reach_iff` (the memory is the fold of the update over the readings); the numbers
+  `readingHistories_ncard_le` and `reachable_counts_ncard_le`.
+
+In progress: `CodeDepth.lean`.
 
 Next: `CodeDepth.lean` (nesting depth, the cut-off evaluation, the order by the horizon, codes
 paired with a state); `CodeInner.lean` (the linear value that reads inner values), with instances;
