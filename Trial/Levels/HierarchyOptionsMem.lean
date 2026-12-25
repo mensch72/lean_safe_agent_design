@@ -67,7 +67,8 @@ theorem EventGameForm.augmentLaw_pure [MulOneClass K] (G : EventGameForm S X K D
     (G.augmentLaw fun μ e y a x' => FinDist.pure (u μ e y a x'))
       = G.augment (fun μ _ _ _ => μ) u := by
   have h : ∀ (d : FinDist K X) (f : X → Mem),
-      (d.bind fun x' => (FinDist.pure (f x')).map fun μ => (x', μ)) = d.map fun x' => (x', f x') := by
+      (d.bind fun x' => (FinDist.pure (f x')).map fun μ => (x', μ))
+        = d.map fun x' => (x', f x') := by
     rintro ⟨l⟩ f
     simp only [FinDist.bind, FinDist.map, FinDist.pure, List.map_cons, List.map_nil, mul_one,
       FinDist.mk.injEq]

@@ -126,8 +126,9 @@ forbids (plan Section 5.8).
 * `G`: the fine form
 * `M`: the data of the elimination, of which the options, the cells, the terminal fine states, the
   deciding player and its information are read (not the refinements)
-* `knows`: the movers who know which option runs (at least those whose policy depends on it,
-  `MacroSpec.behaviour_eq_lift`); the values of a fixed behaviour do not depend on it
+* `knows`: the movers who know which option runs (at least those whose policy depends on it:
+  `MacroSpec.behaviour_eq_lift` in `Trial/Levels/HierarchyOptionsWF.lean`); the values of a fixed
+  behaviour do not depend on it
 
 The result is a form over `optionSig` on the fine states with the memory. -/
 def EventGameForm.optionForm [One K] [NoWait D] (G : EventGameForm S X K D)
@@ -405,10 +406,11 @@ variable {S : GameSig} {X K V Xc C Bc O : Type} [Semiring K] [DecidableEq C] [Ad
 /-- **the inputs at a coarse state are the data of its retained fine states**, for one linear
 metric and every option: the named hypothesis under which the macro model is exact for the metric.
 The inputs `macroInputs` are means over the cell weights of the coarse state; the property asks
-that at every retained state `y` the mean is the value at `y`.  It holds when the data do not
-depend on the state within the cell (`InputsAgree.of_cells`), in particular when the cell weight of
-`p y` is the point mass at `y` (`InputsAgree.of_pure`) and under exact lumping
-(`InputsAgree.of_lump`; all in `Trial/Levels/HierarchyOptionsCells.lean`).
+that at every retained state `y` the mean is the value at `y`.  Three sufficient conditions are
+proved in `Trial/Levels/HierarchyOptionsCells.lean`: the data do not depend on the state within the
+cell (`InputsAgree.of_cells`); the cell weight of `p y` is the point mass at `y`
+(`InputsAgree.of_pure`); the options lump exactly (`InputsAgree.of_lump`).  It is met on an example
+in `Trial/Levels/HierarchyOptionsEx.lean` (`BldgExample.effort_inputsAgree`).
 
 * `S`: the fine signature
 * `X`: the fine states

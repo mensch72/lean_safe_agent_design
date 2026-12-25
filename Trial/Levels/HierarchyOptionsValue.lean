@@ -257,8 +257,8 @@ theorem optionForm_expect_none [DecidableEq Bc] [DecidableEq O] [NoWait D]
   · have hp : (G.optionForm M knows).pre (x, none) = FinDist.zero := by
       simp [EventGameForm.optionForm, ht]
     rw [hp, FinDist.expect_zero, ite_eq_left ht]
-  · have hp : (G.optionForm M knows).pre (x, none) = FinDist.pure ((none : Option S.E), (x, none)) :=
-      ite_eq_right ht
+  · have hp : (G.optionForm M knows).pre (x, none)
+        = FinDist.pure ((none : Option S.E), (x, none)) := ite_eq_right ht
     rw [hp, ite_eq_right ht]
     refine (FinDist.expect_pure _ _).trans ((FinDist.expect_map _ _ _).trans ?_)
     exact FinDist.expect_congr _ _ _ fun o _ _ => FinDist.expect_pure _ _
@@ -288,8 +288,9 @@ theorem optionForm_expect_some [DecidableEq Bc] [DecidableEq O] [NoWait D]
     (G : EventGameForm S X K D) (M : MacroSpec S X K Xc C Bc O) (knows : S.M → Bool)
     (σc : StatePolicy (macroSig S M.who Bc O M.opts) Xc K)
     (F : Move (optionSig S M.who Bc O M.opts) (X × Option (O × C)) → V) (x : X) (r : O × C) :
-    ((G.optionForm M knows).pre (x, some r)).expect (fun q => (M.behaviour σc q.1 q.2).expect fun a =>
-        ((G.optionForm M knows).land q.1 q.2 a).expect fun z => F ⟨(x, some r), q.1, q.2, a, z⟩)
+    ((G.optionForm M knows).pre (x, some r)).expect (fun q =>
+        (M.behaviour σc q.1 q.2).expect fun a =>
+          ((G.optionForm M knows).land q.1 q.2 a).expect fun z => F ⟨(x, some r), q.1, q.2, a, z⟩)
       = (G.pre x).expect fun q => (M.refine r.1 q.1 q.2).expect fun a =>
           (G.land q.1 q.2 a).expect fun x' => F ⟨(x, some r), some q.1, (q.2, some r), .inl a,
             (x', if x' ∈ runSet M.cellOf M.term r.2 then some r else none)⟩ := by

@@ -315,7 +315,8 @@ theorem linValueRepl_macro_options (G : EventGameForm S X K) (M : MacroSpec S X 
           (y, none) := by
   rw [linValueRepl_macro_optionsValue G M w cm κ cont σc hG hopt (fun xc o ho => hσc () xc o ho)
     hGc ret hI y hy]
-  exact (linValue_optionForm G M knows hG hopt σc (fun xc o ho => hσc () xc o ho) w cm κ cont y).1.symm
+  exact (linValue_optionForm G M knows hG hopt σc (fun xc o ho => hσc () xc o ho) w cm κ cont
+    y).1.symm
 
 end Exactness
 
