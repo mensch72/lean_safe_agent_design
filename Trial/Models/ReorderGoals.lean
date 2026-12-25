@@ -273,7 +273,7 @@ end PlayedForm
 /-- **the capability of a goal does not depend on the order in which the hidden moves of
 simultaneous events are written down**
 
-* `S`, `X`, `K`: the signature, the states between events and the scalars
+* `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
 * `[CommSemiring K]`: weights commute
 * `M`: the model without the orders
 * `ord`, `ord'`: the two orders
@@ -287,12 +287,12 @@ simultaneous events are written down**
 * `z`: the state
 
 The result is that the capabilities of `goal` at `z` agree. -/
-theorem GroupEvents.capability_eq [CommSemiring K] {M : GroupEvents S X K}
+theorem GroupEvents.capability_eq [CommSemiring K] {R : Type} {M : GroupEvents S X R K}
     {ord ord' : X → List S.E} (h : M.Law ord) {δ : WaitLaw K → K} (hδ : δ WaitLaw.none = 1)
     (hp : ∀ x, (ord x).Perm (ord' x)) (hfin : {x | ord x ≠ ord' x}.Finite)
-    {aim : AimPolicy S (X × (S.E → Option S.A)) K} (haim : ∀ c, (aim c).OnMenu)
-    (cont : X × (S.E → Option S.A) → K) (goal : Meaning (X × (S.E → Option S.A)))
-    (z : X × (S.E → Option S.A)) :
+    {aim : AimPolicy S (X × (S.E → Option R)) K} (haim : ∀ c, (aim c).OnMenu)
+    (cont : X × (S.E → Option R) → K) (goal : Meaning (X × (S.E → Option R)))
+    (z : X × (S.E → Option R)) :
     (M.game ord).capability ((M.game ord).weight δ) aim cont goal z
       = (M.game ord').capability ((M.game ord').weight δ) aim cont goal z :=
   (isModelReordering h hδ hp hfin).capability_eq h.rankLaw (h.perm hp).rankLaw haim
@@ -300,19 +300,23 @@ theorem GroupEvents.capability_eq [CommSemiring K] {M : GroupEvents S X K}
 
 /-! ### The permutation theorems are not empty -/
 
-/-- **two orders of one event with three movers give different models that satisfy all laws**, so
-the theorems of `GroupEvents` relate different models.  It has no parameters; the result is the
-existence of such a model over `ℚ` with two orders of one group of three. -/
+/-- **two orders of one event with two players and a chance move give different models that satisfy
+all laws**, so the theorems of `GroupEvents` relate different models.  The member `0` of the group
+is chance, which tosses a fair coin; the members `1` and `2` are players with two actions.  It has
+no parameters; the result is the existence of such a model over `ℚ` with two orders. -/
 theorem GroupEvents.exists_orders_ne :
-    ∃ (S : GameSig) (M : GroupEvents S Bool ℚ) (ord ord' : Bool → List S.E),
+    ∃ (S : GameSig) (M : GroupEvents S Bool Bool ℚ) (ord ord' : Bool → List S.E),
       M.Law ord ∧ (∀ x, (ord x).Perm (ord' x)) ∧ (ord true).length = 3 ∧
-        M.game ord ≠ M.game ord' := by
+        (∃ e ∈ ord true, S.kind (S.owner e) = .chance) ∧ M.game ord ≠ M.game ord' := by
   let S : GameSig :=
-    { M := Fin 3, E := Fin 3, B := Unit, A := Bool, kind := fun _ => .player, owner := id
-      menu := fun _ _ => [false, true] }
-  refine ⟨S, ⟨fun _ _ => (), fun x _ => if x then FinDist.pure false else FinDist.zero,
-    fun _ _ _ => WaitLaw.none, fun _ => 0⟩, fun x => if x then [0, 1, 2] else [],
-    fun x => if x then [2, 1, 0] else [], ⟨?_, ?_⟩, ?_, rfl, ?_⟩
+    { M := Fin 3, E := Fin 3, B := Unit, A := Bool
+      kind := fun i => if i = 0 then .chance else .player, owner := id
+      menu := fun e _ => if e = 0 then [false] else [false, true] }
+  refine ⟨S, ⟨fun _ _ => (),
+    fun _ e a => if e = (0 : Fin 3) then ⟨[(false, 1 / 2), (true, 1 / 2)]⟩ else FinDist.pure a,
+    fun x _ => if x then FinDist.pure false else FinDist.zero, fun _ _ => WaitLaw.none,
+    fun _ => 0⟩, fun x => if x then [0, 1, 2] else [], fun x => if x then [2, 1, 0] else [],
+    ⟨?_, ?_⟩, ?_, rfl, ⟨(0 : Fin 3), by simp, rfl⟩, ?_⟩
   · intro x
     cases x
     · simp

@@ -7,89 +7,97 @@ import Trial.Models.ReorderMetrics
 that it contains what the plan means by reordering the hidden sub-moves within an event, for any
 number of sub-moves: in the models of `GroupEvents.game`, whose events are simultaneous moves of a
 group written one after the other, any permutation of the order in which the group of one event
-moves is a reordering, whatever profile is played (`GroupEvents.isModelReordering`).
+moves is a reordering, whatever profile is played (`GroupEvents.isModelReordering`).  The members
+of a group may be players and chance.
 
-The states are pairs of a state between events and the record of the actions already taken in the
-current event, so the middle states of every order are states of one and the same model.  The movers
-see the state between events only.
+The states are pairs of a state between events and the record of the sub-moves already made in the
+current event, so the middle states of every order are states of one and the same model.  The
+movers see the state between events only.
 -/
 
 namespace SafeAgents
 
 /-- **a model whose events are simultaneous moves of a group**, without the order in which the
 members of a group are written down.  Each member of the group moves once in the event and sees
-only the state before the event; the event ends when all have moved.
+only the state before the event; what it does is recorded; the event ends when all have moved.
 
-* `S`: the signature
+* `S`: the signature; a member of a group is an event type, moved by its owner
 * `X`: the states between events
+* `R`: the records of one sub-move
 * `K`: the scalars
 
 The result is a type of records. -/
-structure GroupEvents (S : GameSig) (X K : Type) where
+structure GroupEvents (S : GameSig) (X R K : Type) where
   /-- what each mover sees at a state between events -/
   info : S.M → X → S.B
-  /-- the landing law of an event from the state before it, given the actions taken -/
-  land : X → (S.E → Option S.A) → FinDist K X
-  /-- the law of the waiting time of an event, given the actions taken and the state after it -/
-  hold : X → (S.E → Option S.A) → X → WaitLaw K
+  /-- the law of the record of a sub-move, given the state before the event, the member and its
+  action: for a player the action itself (`R = S.A`, a point mass), for chance the outcome -/
+  draw : X → S.E → S.A → FinDist K R
+  /-- the landing law of an event from the state before it, given the records of its group -/
+  land : X → (S.E → Option R) → FinDist K X
+  /-- the law of the waiting time of an event, given the states before and after it; what else it
+  depends on has to be recorded in the state after it -/
+  hold : X → X → WaitLaw K
   /-- the rank of a state between events -/
   rank : X → ℕ
 
 namespace GroupEvents
 
-variable {S : GameSig} {X K : Type}
+variable {S : GameSig} {X R K : Type}
 
-/-- the member of the group that moves next: the first one in the order with no action recorded
+/-- the member of the group that moves next: the first one in the order with no record
 
-* `S`: the signature
+* `S`, `R`: the signature and the records
 * `l`: the order of the group
-* `f`: the actions recorded so far
+* `f`: the records so far
 
 The result is an event type, or `none` if all have moved. -/
-def next (l : List S.E) (f : S.E → Option S.A) : Option S.E := l.find? fun e => (f e).isNone
+def next (l : List S.E) (f : S.E → Option R) : Option S.E := l.find? fun e => (f e).isNone
 
-/-- the whole group has moved
+/-- all members of the group but `e` have moved, so that the sub-move of `e` ends the event
 
-* `S`: the signature
+* `S`, `R`: the signature and the records
 * `l`: the order of the group
-* `f`: the actions recorded so far
+* `f`: the records so far
+* `e`: a member of the group
 
 The result is a Boolean. -/
-def done (l : List S.E) (f : S.E → Option S.A) : Bool := l.all fun e => (f e).isSome
+def isLast (l : List S.E) (f : S.E → Option R) (e : S.E) : Bool :=
+  l.all fun e' => decide (e' = e) || (f e').isSome
 
 /-- **the model in which the group of the event at `x` moves in the order `ord x`**: one hidden
-sub-move for each member, which records its action, and the last one lands by the law of the event,
-as a waypoint, with an empty record.  A state with an empty group is terminal.  Only the last
-sub-move takes time.
+sub-move for each member, which records what it does, and the last one lands by the law of the
+event, as a waypoint, with an empty record.  A state with an empty group is terminal.  Only the
+last sub-move takes time.
 
-* `S`, `X`, `K`: the signature, the states between events and the scalars
+* `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
 * `[Semiring K]`: the scalars form a semiring
 * `M`: the model without the orders
 * `ord`: the order in which the group of the event at each state moves
 
-The result is an event game form on the pairs of a state between events and a record. -/
-def game [Semiring K] (M : GroupEvents S X K) (ord : X → List S.E) :
-    EventGameForm S (X × (S.E → Option S.A)) K where
+The result is an event game form on the pairs of a state between events and a table of records. -/
+def game [Semiring K] (M : GroupEvents S X R K) (ord : X → List S.E) :
+    EventGameForm S (X × (S.E → Option R)) K where
   info i z := M.info i z.1
   pre z := (next (ord z.1) z.2).elim FinDist.zero fun e => FinDist.pure (e, z)
-  land e z a := if done (ord z.1) (Function.update z.2 e (some a)) then
-      (M.land z.1 (Function.update z.2 e (some a))).map fun x' => (x', fun _ => none)
-    else FinDist.pure (z.1, Function.update z.2 e (some a))
-  hold m := if done (ord m.y.1) (Function.update m.y.2 m.e (some m.a)) then
-      M.hold m.y.1 (Function.update m.y.2 m.e (some m.a)) m.dst.1 else WaitLaw.none
-  wp e z := (ord z.1).all fun e' => decide (e' = e) || (z.2 e').isSome
+  land e z a := (M.draw z.1 e a).bind fun o =>
+    if isLast (ord z.1) z.2 e then
+      (M.land z.1 (Function.update z.2 e (some o))).map fun x' => (x', fun _ => none)
+    else FinDist.pure (z.1, Function.update z.2 e (some o))
+  hold m := if isLast (ord m.y.1) m.y.2 m.e then M.hold m.y.1 m.dst.1 else WaitLaw.none
+  wp e z := isLast (ord z.1) z.2 e
   rank z := M.rank z.1 + (ord z.1).countP fun e => (z.2 e).isNone
 
 /-- the laws of the orders: no member is listed twice, and an event lowers the rank by at least the
 size of the next group, which leaves room for its sub-moves
 
-* `S`, `X`, `K`: the signature, the states between events and the scalars
+* `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
 * `[Zero K]`: the weight 0
 * `M`: the model without the orders
 * `ord`: the order in which the group of the event at each state moves
 
 The result is the proposition that both clauses below hold. -/
-structure Law [Zero K] (M : GroupEvents S X K) (ord : X → List S.E) : Prop where
+structure Law [Zero K] (M : GroupEvents S X R K) (ord : X → List S.E) : Prop where
   /-- no member is listed twice -/
   nodup : ∀ x, (ord x).Nodup
   /-- an event lowers the rank by at least the size of the next group -/
@@ -115,7 +123,7 @@ private theorem countP_lt {α : Type} {p q : α → Bool} (h : ∀ x, q x = true
 
 /-- the laws of the orders are kept by permutations
 
-* `S`, `X`, `K`: the signature, the states between events and the scalars
+* `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
 * `[Zero K]`: the weight 0
 * `M`: the model without the orders
 * `ord`, `ord'`: two orders
@@ -123,21 +131,21 @@ private theorem countP_lt {α : Type} {p q : α → Bool} (h : ∀ x, q x = true
 * `hp`: at every state the second is a permutation of the first
 
 The result is the laws for the second. -/
-theorem Law.perm [Zero K] {M : GroupEvents S X K} {ord ord' : X → List S.E} (h : M.Law ord)
+theorem Law.perm [Zero K] {M : GroupEvents S X R K} {ord ord' : X → List S.E} (h : M.Law ord)
     (hp : ∀ x, (ord x).Perm (ord' x)) : M.Law ord' where
   nodup x := (hp x).nodup_iff.1 (h.nodup x)
   rank x f x' hx := (hp x').length_eq ▸ h.rank x f x' hx
 
 /-- every move of the model lowers the rank
 
-* `S`, `X`, `K`: the signature, the states between events and the scalars
+* `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
 * `[Semiring K]`: the scalars form a semiring
 * `M`: the model without the orders
 * `ord`: the orders
 * `h`: the laws of the orders
 
 The result is the rank law of `M.game ord`. -/
-theorem Law.rankLaw [Semiring K] {M : GroupEvents S X K} {ord : X → List S.E} (h : M.Law ord) :
+theorem Law.rankLaw [Semiring K] {M : GroupEvents S X R K} {ord : X → List S.E} (h : M.Law ord) :
     (M.game ord).RankLaw := by
   rintro ⟨z, e, y, a, z'⟩ ⟨hp, -, hl⟩
   simp only [game] at hp hl ⊢
@@ -151,6 +159,7 @@ theorem Law.rankLaw [Semiring K] {M : GroupEvents S X K} {ord : X → List S.E} 
     obtain ⟨rfl, rfl⟩ := Prod.mk.inj (FinDist.Charges.of_pure hp)
     have hmem := List.mem_of_find?_eq_some hn
     have hnone := List.find?_some hn
+    obtain ⟨o, _, hl⟩ := FinDist.Charges.of_bind hl
     split_ifs at hl with hd
     · obtain ⟨x', hx', rfl⟩ := FinDist.charges_map_iff.1 hl
       have h1 := h.rank _ _ _ hx'
@@ -169,17 +178,17 @@ theorem Law.rankLaw [Semiring K] {M : GroupEvents S X K} {ord : X → List S.E} 
 
 section Swap
 
-variable [CommSemiring K] {M : GroupEvents S X K} {ord ord' : X → List S.E}
+variable [CommSemiring K] {M : GroupEvents S X R K} {ord ord' : X → List S.E}
 
-private theorem isSome_update {f : S.E → Option S.A} {e : S.E} (a : S.A) (e' : S.E) :
-    (Function.update f e (some a) e').isSome = (decide (e' = e) || (f e').isSome) := by
+private theorem isSome_update {f : S.E → Option R} {e : S.E} (o : R) (e' : S.E) :
+    (Function.update f e (some o) e').isSome = (decide (e' = e) || (f e').isSome) := by
   by_cases h : e' = e
   · subst h; simp
   · simp [h]
 
 /-- where the same member moves next, the two models take the same step
 
-* `S`, `X`, `K`: the signature, the states between events and the scalars
+* `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
 * `[CommSemiring K]`: weights commute
 * `M`: the model without the orders
 * `ord`, `ord'`: two orders
@@ -191,71 +200,106 @@ private theorem isSome_update {f : S.E → Option S.A} {e : S.E} (a : S.A) (e' :
 
 The result is that the two models, with `π` played, take the same step at `z`. -/
 theorem isSameStepAt (hp : ∀ x, (ord x).Perm (ord' x)) (δ : WaitLaw K → K) (π : Profile S K)
-    {z : X × (S.E → Option S.A)} (hn : next (ord z.1) z.2 = next (ord' z.1) z.2) :
+    {z : X × (S.E → Option R)} (hn : next (ord z.1) z.2 = next (ord' z.1) z.2) :
     EventGameForm.IsSameStepAt (M.game ord) (M.game ord') ((M.game ord).lift π)
       ((M.game ord').lift π) ((M.game ord).weight δ) ((M.game ord').weight δ) z := by
-  have hd : ∀ x f, done (ord x) f = done (ord' x) f := fun x f => all_perm (hp x) _
+  have hd : ∀ x f e, isLast (R := R) (ord x) f e = isLast (ord' x) f e :=
+    fun x f e => all_perm (hp x) _
   refine .of_data (by simp only [game, hn]) (fun _ _ _ => rfl) (fun e y a _ => ?_)
     (fun e y _ => all_perm (hp y.1) _) (fun e y a x' _ => ?_)
   · simp only [game, hd]
   · simp only [EventGameForm.weight, game, hd]
 
-/-- what a model does at a state where the group has moved up to two adjacent members: the first of
-them moves, hidden, then the second, whatever the first has done
+/-- the weighted law of the state after the last two sub-moves considered, given all records
 
-* `S`, `X`, `K`: the signature, the states between events and the scalars
+* `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
+* `[CommSemiring K]`: weights commute
+* `M`: the model without the orders
+* `δ`: the weight function on laws of waiting times
+* `x`: the state before the event
+* `last`: the event ends here
+* `g`: the records
+
+The result is the landing law of the event with its weight if the event ends, and the point mass at
+the records otherwise. -/
+noncomputable def after (M : GroupEvents S X R K) (δ : WaitLaw K → K) (x : X) (last : Bool)
+    (g : S.E → Option R) : Meas K (X × (S.E → Option R)) :=
+  (if last then (M.land x g).map fun x' => (x', fun _ => none) else FinDist.pure (x, g)).expect
+    fun z' => δ (if last then M.hold x z'.1 else WaitLaw.none) • Finsupp.single z' (1 : K)
+
+/-- what a model does at a state where the group has moved up to two adjacent members: the first of
+them moves, hidden, then the second, whatever the record of the first; and the composed landing law
+of the two
+
+* `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
 * `[CommSemiring K]`: weights commute
 * `M`: the model without the orders
 * `ord`: the orders
 * `δ`, `hδ`: a weight function on laws of waiting times, 1 for no wait
+* `π`: the profile
 * `z`: the state
 * `l₁`, `l₂`, `e₁`, `e₂`, `hne`, `hl`: the order at `z.1` is `l₁`, `e₁`, `e₂`, `l₂`, with `e₁ ≠ e₂`
 * `h₁`, `he₁`, `he₂`: all of `l₁` have moved, `e₁` and `e₂` have not
 
-The result is the conjunction of the draw, the landing, the flag and the weight of the first
-sub-move, and of the draw and the flag of the second. -/
-theorem game_pair {δ : WaitLaw K → K} (hδ : δ WaitLaw.none = 1) {z : X × (S.E → Option S.A)}
-    {l₁ l₂ : List S.E} {e₁ e₂ : S.E} (hne : e₁ ≠ e₂) (hl : ord z.1 = l₁ ++ e₁ :: e₂ :: l₂)
-    (h₁ : ∀ e ∈ l₁, (z.2 e).isSome = true) (he₁ : z.2 e₁ = none) (he₂ : z.2 e₂ = none) :
-    (M.game ord).pre z = FinDist.pure (e₁, z) ∧
-    (∀ a, (M.game ord).land e₁ z a = FinDist.pure (z.1, Function.update z.2 e₁ (some a))) ∧
-    (M.game ord).wp e₁ z = false ∧
-    (∀ a x', (M.game ord).weight δ ⟨z, e₁, z, a, x'⟩ = 1) ∧
-    (∀ a, (M.game ord).pre (z.1, Function.update z.2 e₁ (some a))
-      = FinDist.pure (e₂, (z.1, Function.update z.2 e₁ (some a)))) ∧
-    (∀ a, (M.game ord).wp e₂ (z.1, Function.update z.2 e₁ (some a))
-      = (ord z.1).all fun e => decide (e = e₁) || decide (e = e₂) || (z.2 e).isSome) := by
-  have hmem : e₂ ∈ ord z.1 := by simp [hl]
-  have hd : ∀ a, done (ord z.1) (Function.update z.2 e₁ (some a)) = false := by
-    intro a
-    refine List.all_eq_false.2 ⟨e₂, hmem, ?_⟩
-    simp [Function.update_of_ne hne.symm, he₂]
+The result is the pair of hidden sub-moves at `z` and, for all actions, its composed landing law:
+the two records are drawn independently and entered in the table. -/
+theorem game_pair {δ : WaitLaw K → K} (hδ : δ WaitLaw.none = 1) (π : Profile S K)
+    {z : X × (S.E → Option R)} {l₁ l₂ : List S.E} {e₁ e₂ : S.E} (hne : e₁ ≠ e₂)
+    (hl : ord z.1 = l₁ ++ e₁ :: e₂ :: l₂) (h₁ : ∀ e ∈ l₁, (z.2 e).isSome = true)
+    (he₁ : z.2 e₁ = none) (he₂ : z.2 e₂ = none) :
+    EventGameForm.IsHiddenPairAt (M.game ord) ((M.game ord).lift π) z e₁ e₂
+        (π e₂ (M.info (S.owner e₂) z.1))
+        ((ord z.1).all fun e => decide (e = e₁) || decide (e = e₂) || (z.2 e).isSome) ∧
+      ∀ a₁ a₂, ((M.game ord).pairLaw ((M.game ord).weight δ) z e₁ e₂ a₁ a₂).toFinsupp
+        = (M.draw z.1 e₁ a₁).expect fun o₁ => (M.draw z.1 e₂ a₂).expect fun o₂ =>
+            M.after δ z.1 ((ord z.1).all fun e => decide (e = e₁) || decide (e = e₂) ||
+              (z.2 e).isSome)
+              (Function.update (Function.update z.2 e₁ (some o₁)) e₂ (some o₂)) := by
+  have hf : isLast (ord z.1) z.2 e₁ = false := by
+    refine List.all_eq_false.2 ⟨e₂, by simp [hl], ?_⟩
+    simp [he₂, hne.symm]
   have hn : next (ord z.1) z.2 = some e₁ := by
     have : l₁.find? (fun e => (z.2 e).isNone) = none :=
       List.find?_eq_none.2 fun e he => by simp [Option.isSome_iff_ne_none.1 (h₁ e he)]
     simp [next, hl, this, he₁]
-  have hn₂ : ∀ a, next (ord z.1) (Function.update z.2 e₁ (some a)) = some e₂ := by
-    intro a
-    have : l₁.find? (fun e => (Function.update z.2 e₁ (some a) e).isNone) = none := by
+  have hn₂ : ∀ o, next (ord z.1) (Function.update z.2 e₁ (some o)) = some e₂ := by
+    intro o
+    have : l₁.find? (fun e => (Function.update z.2 e₁ (some o) e).isNone) = none := by
       refine List.find?_eq_none.2 fun e he => ?_
-      have := isSome_update (f := z.2) (e := e₁) a e
+      have := isSome_update (f := z.2) (e := e₁) o e
       rw [h₁ e he, Bool.or_true] at this
       simp [Option.isSome_iff_ne_none.1 this]
     simp [next, hl, this, Function.update_of_ne hne.symm, he₂]
-  refine ⟨by simp [game, hn], fun a => by simp [game, hd], ?_, fun a x' => ?_,
-    fun a => by simp [game, hn₂], fun a => ?_⟩
-  · refine List.all_eq_false.2 ⟨e₂, hmem, ?_⟩
-    simp [he₂, hne.symm]
-  · simp [EventGameForm.weight, game, hd, hδ]
-  · simp only [game, isSome_update]
+  have hf₂ : ∀ o, isLast (ord z.1) (Function.update z.2 e₁ (some o)) e₂
+      = (ord z.1).all fun e => decide (e = e₁) || decide (e = e₂) || (z.2 e).isSome := by
+    intro o
+    simp only [isLast, isSome_update]
     congr 1
     funext e
     cases decide (e = e₁) <;> cases decide (e = e₂) <;> rfl
+  have hy : ∀ a₁ y, ((M.game ord).land e₁ z a₁).Charges y →
+      ∃ o, y = (z.1, Function.update z.2 e₁ (some o)) := by
+    intro a₁ y hy
+    obtain ⟨o, _, hy⟩ := FinDist.Charges.of_bind hy
+    rw [hf] at hy
+    exact ⟨o, FinDist.Charges.of_pure hy⟩
+  refine ⟨⟨by simp [game, hn], hf, fun a₁ _ y h => ?_, fun a₁ _ y h => ?_, fun a₁ _ y h => ?_⟩,
+    fun a₁ a₂ => ?_⟩
+  · obtain ⟨o, rfl⟩ := hy a₁ y h
+    simp [game, hn₂]
+  · obtain ⟨o, rfl⟩ := hy a₁ y h
+    exact hf₂ o
+  · obtain ⟨o, rfl⟩ := hy a₁ y h
+    rfl
+  · unfold FinDist.toFinsupp
+    simp only [EventGameForm.pairLaw, EventGameForm.weight, game, FinDist.expect_bind,
+      FinDist.expect_reweight, hf, hf₂, Bool.false_eq_true, ite_false, FinDist.expect_pure, hδ,
+      one_mul, after]
 
-/-- **exchanging two adjacent members of the group is a swap** at the states where the group has
-moved up to these two, whatever profile is played
+/-- **exchanging two adjacent members of the group is a swap of hidden sub-moves** at the states
+where the group has moved up to these two, whatever profile is played
 
-* `S`, `X`, `K`: the signature, the states between events and the scalars
+* `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
 * `[CommSemiring K]`: weights commute
 * `M`: the model without the orders
 * `ord`, `ord'`: the two orders
@@ -267,30 +311,26 @@ moved up to these two, whatever profile is played
   the second `l₁`, `e₂`, `e₁`, `l₂`, with `e₁ ≠ e₂`
 * `h₁`, `he₁`, `he₂`: all of `l₁` have moved, `e₁` and `e₂` have not
 
-The result is data of a swap for which the swap relation holds at `z`. -/
-theorem exists_isSwapAt (hp : ∀ x, (ord x).Perm (ord' x)) {δ : WaitLaw K → K}
-    (hδ : δ WaitLaw.none = 1) (π : Profile S K) {z : X × (S.E → Option S.A)}
+The result is a flag for which the swap relation holds at `z`. -/
+theorem exists_isHiddenSwapAt (hp : ∀ x, (ord x).Perm (ord' x)) {δ : WaitLaw K → K}
+    (hδ : δ WaitLaw.none = 1) (π : Profile S K) {z : X × (S.E → Option R)}
     {l₁ l₂ : List S.E} {e₁ e₂ : S.E} (hne : e₁ ≠ e₂) (hl : ord z.1 = l₁ ++ e₁ :: e₂ :: l₂)
     (hl' : ord' z.1 = l₁ ++ e₂ :: e₁ :: l₂) (h₁ : ∀ e ∈ l₁, (z.2 e).isSome = true)
     (he₁ : z.2 e₁ = none) (he₂ : z.2 e₂ = none) :
-    ∃ d, EventGameForm.IsSwapAt (M.game ord) (M.game ord') ((M.game ord).lift π)
-      ((M.game ord').lift π) ((M.game ord).weight δ) ((M.game ord').weight δ) z d := by
-  have hd : ∀ x f, done (ord x) f = done (ord' x) f := fun x f => all_perm (hp x) _
-  obtain ⟨p1, p2, p3, p4, p5, p6⟩ := game_pair (M := M) hδ hne hl h₁ he₁ he₂
-  obtain ⟨q1, q2, q3, q4, q5, q6⟩ := game_pair (M := M) hδ hne.symm hl' h₁ he₂ he₁
-  refine ⟨⟨e₁, e₂, fun a => (z.1, Function.update z.2 e₁ (some a)),
-    fun a => (z.1, Function.update z.2 e₂ (some a)),
-    fun a₁ a₂ => (M.game ord).land e₂ (z.1, Function.update z.2 e₁ (some a₁)) a₂,
-    (ord z.1).all fun e => decide (e = e₁) || decide (e = e₂) || (z.2 e).isSome⟩,
-    p1, p2, p3, p5, fun _ _ => rfl, p6, q1, q2, q3, q5, fun a₁ a₂ => ?_, fun a₂ => ?_,
-    fun _ => rfl, fun _ => rfl, fun a₁ a₂ x' => ?_⟩
-  · simp only [game, ← hd, Function.update_comm hne]
-  · rw [q6, all_perm (hp z.1).symm]
+    ∃ last, EventGameForm.IsHiddenSwapAt (M.game ord) (M.game ord') ((M.game ord).lift π)
+      ((M.game ord').lift π) ((M.game ord).weight δ) ((M.game ord').weight δ) z e₁ e₂ last := by
+  have hlast : ((ord' z.1).all fun e => decide (e = e₂) || decide (e = e₁) || (z.2 e).isSome)
+      = (ord z.1).all fun e => decide (e = e₁) || decide (e = e₂) || (z.2 e).isSome := by
+    rw [all_perm (hp z.1).symm]
     congr 1
     funext e
     cases decide (e = e₁) <;> cases decide (e = e₂) <;> rfl
-  · rw [p4, q4, one_mul, one_mul]
-    simp only [EventGameForm.weight, game, ← hd, Function.update_comm hne]
+  obtain ⟨p, pl⟩ := game_pair (M := M) hδ π hne hl h₁ he₁ he₂
+  obtain ⟨q, ql⟩ := game_pair (M := M) hδ π hne.symm hl' h₁ he₂ he₁
+  rw [hlast] at q
+  refine ⟨_, p, q, fun a₁ _ a₂ _ => ?_⟩
+  rw [pl, ql, hlast, FinDist.expect_comm]
+  simp only [Function.update_comm hne]
 
 end Swap
 
@@ -298,12 +338,12 @@ end Swap
 
 section Main
 
-variable [CommSemiring K] {M : GroupEvents S X K} {ord ord' : X → List S.E}
+variable [CommSemiring K] {M : GroupEvents S X R K} {ord ord' : X → List S.E}
 
 /-- orders that differ at each state by at most one exchange of two adjacent members give a
 reordering of models in one step
 
-* `S`, `X`, `K`: the signature, the states between events and the scalars
+* `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
 * `[CommSemiring K]`: weights commute
 * `M`: the model without the orders
 * `ord`, `ord'`: the two orders
@@ -336,8 +376,8 @@ theorem isModelReordering_adjacent (h : M.Law ord) {δ : WaitLaw K → K}
       rintro rfl
       simp at this
     by_cases hall : (∀ e ∈ l₁, (z.2 e).isSome = true) ∧ z.2 e₁ = none ∧ z.2 e₂ = none
-    · obtain ⟨d, hd⟩ := exists_isSwapAt hp hδ π hne hx hx' hall.1 hall.2.1 hall.2.2
-      exact Or.inr ⟨d, hd, fun _ _ _ _ _ _ => trivial⟩
+    · obtain ⟨last, hd⟩ := exists_isHiddenSwapAt hp hδ π hne hx hx' hall.1 hall.2.1 hall.2.2
+      exact Or.inr ⟨e₁, e₂, last, hd, fun _ _ _ _ _ _ => trivial⟩
     · refine Or.inl ⟨isSameStepAt hp δ π ?_, fun _ _ => trivial⟩
       simp only [next, hx, hx', List.find?_append, List.find?_cons]
       cases h0 : l₁.find? fun e => (z.2 e).isNone with
@@ -356,7 +396,7 @@ theorem isModelReordering_adjacent (h : M.Law ord) {δ : WaitLaw K → K}
 /-- **any permutation of the order within one event is a reordering**: the orders agree at every
 state but `x₀`, and there the second is a permutation of the first
 
-* `S`, `X`, `K`: the signature, the states between events and the scalars
+* `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
 * `[CommSemiring K]`: weights commute
 * `M`: the model without the orders
 * `ord`, `ord'`: the two orders
@@ -409,7 +449,7 @@ theorem isModelReordering_event (h : M.Law ord) {δ : WaitLaw K → K} (hδ : δ
 
 /-- **any permutations of the orders within finitely many events are a reordering**
 
-* `S`, `X`, `K`: the signature, the states between events and the scalars
+* `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
 * `[CommSemiring K]`: weights commute
 * `M`: the model without the orders
 * `ord`, `ord'`: the two orders
@@ -455,7 +495,7 @@ theorem isModelReordering (h : M.Law ord) {δ : WaitLaw K → K} (hδ : δ WaitL
 /-- **the waypoint chain does not depend on the order in which the hidden moves of a simultaneous
 event are written down**, whatever profile is played
 
-* `S`, `X`, `K`: the signature, the states between events and the scalars
+* `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
 * `[CommSemiring K]`: weights commute
 * `M`: the model without the orders
 * `ord`, `ord'`: the two orders
@@ -470,7 +510,7 @@ event are written down**, whatever profile is played
 The result is that the laws of the `n`-th waypoint from `z` agree. -/
 theorem waypointChain_eq (h : M.Law ord) {δ : WaitLaw K → K} (hδ : δ WaitLaw.none = 1)
     (hp : ∀ x, (ord x).Perm (ord' x)) (hfin : {x | ord x ≠ ord' x}.Finite) {π : Profile S K}
-    (hπ : π.OnMenu) (n : ℕ) (z : X × (S.E → Option S.A)) :
+    (hπ : π.OnMenu) (n : ℕ) (z : X × (S.E → Option R)) :
     (M.game ord).waypointChain ((M.game ord).weight δ) ((M.game ord).lift π) n z
       = (M.game ord').waypointChain ((M.game ord').weight δ) ((M.game ord').lift π) n z :=
   ((isModelReordering h hδ hp hfin).isReordering hπ).waypointChain_eq n trivial
@@ -478,7 +518,7 @@ theorem waypointChain_eq (h : M.Law ord) {δ : WaitLaw K → K} (hδ : δ WaitLa
 /-- **GAC does not depend on the order in which the hidden moves of a simultaneous event are
 written down**, whatever profile is played
 
-* `S`, `X`, `K`: the signature, the states between events and the scalars
+* `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
 * `[CommSemiring K]`: weights commute
 * `M`: the model without the orders
 * `ord`, `ord'`: the two orders
@@ -494,8 +534,8 @@ written down**, whatever profile is played
 The result is that the goal-attainment capabilities at `z` agree. -/
 theorem gac_eq (h : M.Law ord) {δ : WaitLaw K → K} (hδ : δ WaitLaw.none = 1)
     (hp : ∀ x, (ord x).Perm (ord' x)) (hfin : {x | ord x ≠ ord' x}.Finite) {π : Profile S K}
-    (hπ : π.OnMenu) (g : X × (S.E → Option S.A) → Bool) (cont : X × (S.E → Option S.A) → K)
-    (z : X × (S.E → Option S.A)) :
+    (hπ : π.OnMenu) (g : X × (S.E → Option R) → Bool) (cont : X × (S.E → Option R) → K)
+    (z : X × (S.E → Option R)) :
     (M.game ord).gac ((M.game ord).weight δ) ((M.game ord).lift π) g cont z
       = (M.game ord').gac ((M.game ord').weight δ) ((M.game ord').lift π) g cont z :=
   ((isModelReordering h hδ hp hfin).isReordering hπ).gac_eq g cont trivial

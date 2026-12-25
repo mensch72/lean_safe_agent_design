@@ -187,9 +187,12 @@ theorem isReordering : PlayedForm.IsReordering (fun _ => True) (play false) (pla
   intro x _
   cases x with
   | start =>
-    refine Or.inr ⟨⟨false, true, fun _ => .mid false, fun _ => .mid true,
-      fun _ _ => FinDist.pure .fin, true⟩, ?_, fun _ _ _ _ _ _ => trivial⟩
-    constructor <;> intros <;> rfl
+    have h : EventGameForm.IsSwapAt (play false).form (play true).form (play false).policy
+        (play true).policy (play false).weight (play true).weight .start
+        ⟨false, true, fun _ => .mid false, fun _ => .mid true, fun _ _ => FinDist.pure .fin,
+          true⟩ := by
+      constructor <;> intros <;> rfl
+    exact Or.inr ⟨_, _, _, h.isHiddenSwapAt, fun _ _ _ _ _ _ => trivial⟩
   | mid e => exact Or.inl ⟨⟨rfl, rfl, fun _ _ => rfl⟩, fun _ _ => trivial⟩
   | fin => exact Or.inl ⟨⟨rfl, rfl, fun _ _ => rfl⟩, fun _ _ => trivial⟩
 
