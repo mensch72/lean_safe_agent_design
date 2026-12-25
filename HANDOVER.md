@@ -538,7 +538,7 @@ Keep this file current: update it whenever the state changes, and push.
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
 <!-- wave12-status:start -->
-  Status at 25 December, 08:40 UTC (written by a script from the private progress commits):
+  Status at 25 December, 08:54 UTC (written by a script from the private progress commits):
   S3BK: backup 07:19, "S3BK round 1: gap (ii) settled, report and verdict table"
   S3BE: backup 07:35, "S3BE round 4: report and progress"
   S3TC: backup 07:13, "S3TC round 1: report, repaired (Z2) and (P8-Z) on the Tick dom"
@@ -555,9 +555,9 @@ Keep this file current: update it whenever the state changes, and push.
   S3BF: backup 00:44, "S3BF: menu function, rounding, Corollary 1 (work in progress)"
   S5A: backup 00:44, "S5A: all seven statements proved (BeliefExact, BeliefFactor)"
   S5B: backup 00:45, "S5B round 1: belief value reduction and exact posterior rule p"
-  S4D: backup 08:40, "S4D: Prop. 4 with (sI5), (sI7) written"
-  S4E: backup 08:39, "S4E: item 2 checked; weights, necessity for one size (unchecke"
-  S4F: backup 08:37, "S4F: EventAgree checked (part d)"
+  S4D: backup 08:54, "S4D: Remark 1 checked; Observation 1 begun"
+  S4E: backup 08:53, "S4E: Proposition 1(b) and 1(c) (unchecked)"
+  S4F: backup 08:53, "S4F: event-to-event recursion checked"
 <!-- wave12-status:end -->
 
 - **Helper sessions (new).** Because Lean compute on one machine is the bottleneck, the tasks
