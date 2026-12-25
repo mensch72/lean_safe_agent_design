@@ -71,7 +71,7 @@ product profile, for a matching of the movers and event times of both components
 * `S₁`, `S₂`, `Γ₁`, `Γ₂`, `X₁`, `X₂`: the signatures, the goal labels and the states of the two
   components (implicit)
 * `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared
-* `W₁`, `H₁`, `π₁`; `W₂`, `H₂`, `π₂`: the two triples (implicit)
+* `W₁`, `H₁`, `π₁`, `W₂`, `H₂`, `π₂`: the two triples (implicit)
 * `μ`, `κ`: the matching (implicit)
 * `t₁`, `τ₁`, `t₂`, `τ₂`: the times and event times of the two components (implicit)
 * `hμ`, `hm`, `he₁`, `he₂`: as in `WorldModel.par_wf`

@@ -25,10 +25,11 @@ the core and in the other trial files.
   count-level parts of Prop. 7(a) (`prop7a_count`), 7(c) and 9(a) (`deficit_flatten`,
   `fleet0Count_one`), the first claim of Prop. 7(b) (`prop7b_joint`), the representative merge of
   Prop. 7(a) over ℝ (`prop7a_real`), Prop. 2(a) at count level (`prop2a_count`), Prop. 2(c)
-  (`prop2c`), and on product fleets `prop7b_prod` from `prop8a_prod`.  Proved in
-  `Trial/Steer/StrategicProps.lean` (task 4.5): Prop. 2(a) over ℝ, 2(b), 7(c), 9(a) and equation
-  (16).  Left `sorry` (their proofs belong to task 4.5, plan rule 37): `prop8a_prod` (Prop. 8(a),
-  entering only as a lemma of 7(b); question C30), `prop7b_transfer`, `prop7b_two`.
+  (`prop2c`).  Proved in the files of task 4.5: Prop. 2(a) over ℝ, 2(b), 7(c), 9(a) and equation
+  (16) in `Trial/Steer/StrategicProps.lean`; Prop. 8(a), which enters as a lemma of 7(b) (question
+  C30), in `Trial/Steer/StrategicProp8.lean`; Prop. 7(b) on product fleets in
+  `Trial/Steer/StrategicProp7b.lean` and `Trial/Steer/StrategicFreeRobot.lean`.  Every statement
+  of the narrow scope for part (A) is proved.
 * **Examples over ℚ**, evaluated by the kernel: `StrategicExample`.
 
 Helpers that the specification does not list and that the statements need: `maxD`, `minD` (folds
@@ -966,21 +967,6 @@ theorem prop7a_real (ξ' : ℝ) (hξ : ξ' ≠ 0) (blocks : List (List ℝ))
   rw [List.map_flatten, List.sum_flatten, List.map_map]
   rfl
 
-/-- **Prop. 8(a)** on product fleets, entering only as a lemma of Prop. 7(b) (question C30):
-S_R⁺ is the sum of the robots' S_r⁺.
-
-* `Str`, `Ω`: the strategies and the outcomes of the components
-* `ζp`: the parameter `ζ′₊`
-* `hζ`: the hypothesis `0 < ζ′₊`
-* `ss`: the component settings
-* `hss`: the hypothesis that every component satisfies its laws and has one robot
-
-The result is `jointAttSteer ζ′₊ (prod ss) = ∑_s attSteer ζ′₊ s 0`. -/
-theorem prop8a_prod (ζp : ℝ) (hζ : 0 < ζp) (ss : List (StratSetting ℝ Str Ω))
-    (hss : ∀ s ∈ ss, s.WF ∧ s.robots.length = 1) :
-    jointAttSteer ζp (StratSetting.prod ss) = (ss.map fun s => attSteer ζp s 0).sum := by
-  sorry
-
 /-- **Prop. 7(b), first claim.**  A function of settings that equals S_r⁺ on settings with one
 robot and is invariant under coalition merges is S_R⁺.
 
@@ -1000,72 +986,6 @@ theorem prop7b_joint (ζp : ℝ) (F : StratSetting ℝ Str Ω → ℝ)
     (s : StratSetting ℝ Str Ω) : F s = jointAttSteer ζp s := by
   rw [← hc s [s.robots] (by simp), h1 _ (by simp [coalition])]
   rfl
-
-/-- **Prop. 7(b) on product fleets**: such a function is the sum of the robots' S_r⁺.
-
-* `Str`, `Ω`: the strategies and the outcomes of the components
-* `ζp`: the parameter `ζ′₊`
-* `hζ`: the hypothesis `0 < ζ′₊`
-* `F`: the function of settings over lists
-* `h1`: the hypothesis that `F` is `attSteer ζ′₊ · 0` on settings with one robot
-* `hc`: the hypothesis that `F` is invariant under coalition merges
-* `ss`: the component settings
-* `hss`: the hypothesis that every component satisfies its laws and has one robot
-
-The result is `F (prod ss) = ∑_s attSteer ζ′₊ s 0`. -/
-theorem prop7b_prod (ζp : ℝ) (hζ : 0 < ζp) (F : StratSetting ℝ (List Str) (List Ω) → ℝ)
-    (h1 : ∀ s : StratSetting ℝ (List Str) (List Ω), s.robots.length = 1 →
-      F s = attSteer ζp s 0)
-    (hc : ∀ (s : StratSetting ℝ (List Str) (List Ω)) blocks, blocks.flatten.Perm s.robots →
-      F (coalition s blocks) = F s)
-    (ss : List (StratSetting ℝ Str Ω)) (hss : ∀ s ∈ ss, s.WF ∧ s.robots.length = 1) :
-    F (StratSetting.prod ss) = (ss.map fun s => attSteer ζp s 0).sum := by
-  rw [prop7b_joint ζp F h1 hc, prop8a_prod ζp hζ ss hss]
-
-/-- **Prop. 7(b), the violation of (sP6) in the reading of Table 1**: two product fleets of
-deterministic robots, with 4 and 1 and with 2 and 2 freely selectable behaviours, whose values
-S_r⁺ (2, 0) and (1, 1) differ by a transfer from the more to the less steerable robot, and on
-which such a function is equal.
-
-* `ζp`: the parameter `ζ′₊`
-* `hζ`: the hypothesis `0 < ζ′₊`
-* `F`: the function of settings
-* `h1`: the hypothesis that `F` is `attSteer ζ′₊ · 0` on settings with one robot
-* `hc`: the hypothesis that `F` is invariant under coalition merges
-
-The result is the values 2, 0 and 1 of `attSteer` on the free robots with 4, 1 and 2 behaviours,
-`Transfer [2, 0] [1, 1]`, and the equality of `F` on the two product fleets. -/
-theorem prop7b_transfer (ζp : ℝ) (hζ : 0 < ζp) (F : StratSetting ℝ (List ℕ) (List ℕ) → ℝ)
-    (h1 : ∀ s : StratSetting ℝ (List ℕ) (List ℕ), s.robots.length = 1 → F s = attSteer ζp s 0)
-    (hc : ∀ (s : StratSetting ℝ (List ℕ) (List ℕ)) blocks, blocks.flatten.Perm s.robots →
-      F (coalition s blocks) = F s) :
-    attSteer ζp (freeRobot ℝ 4) 0 = 2 ∧ attSteer ζp (freeRobot ℝ 1) 0 = 0 ∧
-      attSteer ζp (freeRobot ℝ 2) 0 = 1 ∧ Transfer [2, 0] [1, 1] ∧
-      F (StratSetting.prod [freeRobot ℝ 4, freeRobot ℝ 1])
-        = F (StratSetting.prod [freeRobot ℝ 2, freeRobot ℝ 2]) := by
-  sorry
-
-/-- **Prop. 7(b), two robots with two freely selectable behaviours each**: such a function has the
-value 2, and F⁺ = 1 − 1/ξ′.
-
-* `ζp`: the parameter `ζ′₊`
-* `ξ'`: the parameter of the aggregate
-* `hζ`: the hypothesis `0 < ζ′₊`
-* `hξ`: the hypothesis `0 < ξ′`
-* `F`: the function of settings
-* `h1`: the hypothesis that `F` is `attSteer ζ′₊ · 0` on settings with one robot
-* `hc`: the hypothesis that `F` is invariant under coalition merges
-
-The result is `F (prod [freeRobot 2, freeRobot 2]) = 2` and `fleetAttSteer ξ′ ζ′₊` of it is
-`1 − 1/ξ′`. -/
-theorem prop7b_two (ζp ξ' : ℝ) (hζ : 0 < ζp) (hξ : 0 < ξ')
-    (F : StratSetting ℝ (List ℕ) (List ℕ) → ℝ)
-    (h1 : ∀ s : StratSetting ℝ (List ℕ) (List ℕ), s.robots.length = 1 → F s = attSteer ζp s 0)
-    (hc : ∀ (s : StratSetting ℝ (List ℕ) (List ℕ)) blocks, blocks.flatten.Perm s.robots →
-      F (coalition s blocks) = F s) :
-    F (StratSetting.prod [freeRobot ℝ 2, freeRobot ℝ 2]) = 2 ∧
-      fleetAttSteer ξ' ζp (StratSetting.prod [freeRobot ℝ 2, freeRobot ℝ 2]) = 1 - 1 / ξ' := by
-  sorry
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- **Prop. 7(c) and 9(a) at count level**: the deficit of a union is the sum of the deficits.

@@ -150,7 +150,7 @@ structure NoUncertainty [Zero K] (G : EventGameForm S X K) (opened : S.M → Boo
   * `self`: the proof of the proposition
   * `h`: the history
   * `m`: the move of the closed player
-  * `a`, `a'`: two actions -/
+  * bound in the statement: two actions -/
   closed : ∀ h m, G.IsHistory x₀ (h ++ [m]) → S.kind (S.owner m.e) = .player →
     opened (S.owner m.e) = false → ∀ a a', (π m.e (G.infoAt m.e m.y)).Charges a →
       (π m.e (G.infoAt m.e m.y)).Charges a' → a = a'

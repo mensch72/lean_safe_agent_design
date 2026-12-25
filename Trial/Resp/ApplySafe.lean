@@ -73,7 +73,7 @@ variable {S : GameSig} {X K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRi
 at the leaves of the view with a backward responsibility of the group that is not 0.
 
 * `S`, `X`, `K`: the signature, the states and the scalars of `G`
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, a linearly ordered field
+* `[Field K]`: the arithmetic of the scalars
 * `[DecidableEq K]`, `[DecidableEq X]`: the equality tests of the view
 * `R`: the measure
 * `G`: the finite model

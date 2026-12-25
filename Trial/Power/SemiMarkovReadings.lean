@@ -68,7 +68,7 @@ T that they read.
 
 ## Statements
 
-* Proved: `FindingSplitConflictSM`.
+* Proved and moved to `SafeAgents/Power/Axioms/SemiMarkovReadings.lean`: `FindingSplitConflictSM`.
 * Proved and moved to `SafeAgents/Power/Axioms/TickFindingsC.lean`: `FindingC3StatesC1cSM`,
   `FindingC4aC3tSM`.
 * Stated as propositions: `SMFirstTheoremGAC`, `FindingI6nI2aSM`, `FindingI6aPowerSM`,
@@ -76,6 +76,9 @@ T that they read.
   (`notes/phase-a-gac-ip.md`, Section 12) `FindingI6aPowerSM`, `FindingI6dPowerSM` and `SMZ2`
   take `SMGACPowForm`, and `SMZ2` also `SMIPSumFormPar`; `FindingP5aExpSM` and `SMP8Z` take
   `SMGACPowForm` and `SMIPPaperForm`, and `SMP8Z` also `SMPPOfIPPar`.
+* Their status: `FindingP5aExpSM` is proved (`Trial/Power/P5aExpClaims.lean`); `SMZ2` and `SMP8Z`
+  hold, but only emptily (`Trial/Power/Z2Empty.lean`); `FindingI6aPowerSM` and `FindingI6dPowerSM`
+  are disproved (`SafeAgents/Power/Axioms/SMFirstIPPowClaim.lean`).
 
 ## Choices to revisit
 

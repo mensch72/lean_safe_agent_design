@@ -200,6 +200,12 @@ def IPPaperFormGenRel (C : GACObject ℝ) (I : IPObject ℝ) (𝒟 : GenDomain �
 `AxiomI7SGenRel`), and formula (2) concluded only for relevant humans (`IPPaperFormGenRel`).
 For review (rule 37).
 
+**Proved, but it holds emptily** (`FirstIPVerdictZEmpty.lean`, `FindingIPZRelEmpty`): no `I` of the
+separable form meets (I7-Zr) or (I7-Sr) on `coverageDomain`, since a product may match a mover
+that is own in one component with one that is only believed in the other.  The repair with content
+is `FirstTheoremIPZFaithful` (`FirstIPVerdictZFaithful.lean`), with the axioms asked of faithful
+products only.  The argument below is that of the statement as intended.
+
 The argument intended [by hand]: (a) with a component decided at once whose root lies in the goal
 of all its states and one further goal holds at an outcome of probability `p ∈ (0, 1)`, the
 profile at the pair is the profile of the first component together with its multiple by `p`, so

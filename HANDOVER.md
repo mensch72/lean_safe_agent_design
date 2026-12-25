@@ -457,6 +457,34 @@ Keep this file current: update it whenever the state changes, and push.
   - **For the user's review (plan rule 37):** `HumanModel.ReadsRound`, `TrajPowerAt`; `AxiomM1`
     to `AxiomM6`, `IsCertEquiv`, `certEquiv`, `certRule`, `AxiomD1Cert`, `AxiomD8`;
     `CompleteInformationAtDraws`; `IsFixedPointOfCodes`, `fixedPointValue`, `LinearInnerMetric`.
+- **Merge batch 11 (25 December, GATE-OK at 07:19 UTC): how the steerability of a fleet of robots adds
+  up, the product claims on the Tick and SemiMarkov domains, responsibility on models.**
+  - S4B, rounds 2 and 3 (task 4.5 (A); `Trial/Steer/Strategic*.lean`): the last three open
+    statements of this part are proved. Of a product fleet the joint attainment steerability is
+    the sum of the robots' (`prop8a_prod`, `prop8a_prod_count`), and there is exactly one
+    extension from one robot to fleets that ignores how robots are grouped
+    (`prop7b_existsUnique`). New: the fleet aggregate F = −(1/ξ) log₂ Σ 2^(−ξ S_r), up to a
+    positive factor, is characterised by six axioms over all reals (`fleetSumForm_iff`,
+    `fleet_iff`), and so is the mean form (`fleetMeanForm_iff`). By hand only: that the axioms
+    are independent, and the case of values ≤ 0, which is that of the standard S_r (part C of
+    this task, not begun).
+  - S3TC (`SafeAgents/Power/Axioms/{TickZ2*,TickP8ZRepair,SMZ2*}.lean`): the claims `TickZ2`,
+    `TickP8Z`, `SMZ2`, `SMP8Z` and their eight forms with the step read at the end of the event
+    hold, but only emptily (`Trial/Power/Z2Empty.lean`, `Z2EmptyEnd.lean`): (I7-Z) is also asked
+    of products in which one component stops inside its event, and this contradicts (I5a). The
+    core of the repair is proved on the Tick domain: with the axiom asked of good products only,
+    additivity gives formula (2) (`Z2Gadget.logPowTick_of_addsAtPairs`), and additive P means
+    P = μ I (`Z2Gadget.linear_of_pAddsAtPairs`). The repaired axioms and claims are not yet
+    stated as such.
+  - Helper A, task 4.2, complete: theorems on the variants 0 to 4 of the responsibility library
+    stated on models, among them no responsibility along a dominant plan
+    (`Trial/Resp/ApplyDominant.lean`). The repaired first theorem of level I on general models is
+    not empty (`firstTheoremIPZFaithful_nonempty`, `paperForm_iff`). Helper B: task 5.4 complete;
+    both helpers have no running agent.
+  - **For the user's review (plan rule 37):** the axioms (sP1a) to (sP8) as `AxiomSP1a` to
+    `AxiomSP8`, `FleetSumForm`, `FleetMeanForm`; whether (I7-Z) and (P8-Z) are asked only of
+    products along a matching in which both components reach a waypoint before they end; whether
+    (I6-D) should bind only the humans that count (`AxiomI6DGenRel`).
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

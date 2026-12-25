@@ -56,19 +56,20 @@ old statements stand as they are (ruling 109).  The relations `SureWait`, `FailR
   disproofs to `SafeAgents/Power/Axioms/LevelCEndClaims.lean` and `I6VerdictsClaim.lean`:
   `FindingI6aPowerSMCDtEnd`, `FindingI6dPowerSMCDtEnd`, `FindingI6aPowerSMCFtEnd`,
   `FindingI6dPowerSMCFtEnd`, `FindingI6aPowerWCCDtEnd`, `FindingI6aPowerWCCDtrEnd`.
-* The other twelve restated claims of the levels I and P, open: `SMZ2CDtEnd`,
-  `FindingP5aExpSMCDtEnd`, `SMP8ZCDtEnd`, `SMZ2CFtEnd`, `FindingP5aExpSMCFtEnd`, `SMP8ZCFtEnd`,
-  `TickZ2CDtEnd`, `FindingP5aExpWCCDtEnd`, `TickP8ZCDtEnd`, `TickZ2CDtrEnd`,
-  `FindingP5aExpWCCDtrEnd`, `TickP8ZCDtrEnd`.
+* The other twelve restated claims of the levels I and P, all proved (wave 12):
+  `FindingP5aExpSMCDtEnd`, `FindingP5aExpSMCFtEnd`, `FindingP5aExpWCCDtEnd`,
+  `FindingP5aExpWCCDtrEnd` in `Trial/Power/P5aExpClaims.lean`; and, but only emptily, in
+  `Trial/Power/Z2EmptyEnd.lean`: `SMZ2CDtEnd`, `SMP8ZCDtEnd`, `SMZ2CFtEnd`, `SMP8ZCFtEnd`,
+  `TickZ2CDtEnd`, `TickP8ZCDtEnd`, `TickZ2CDtrEnd`, `TickP8ZCDtrEnd`.
 * Proved (wave 10): each of the eighteen statements of the levels I and P follows from the
   claim on the form of the level C that it comes from (`FindingI6aPowerSM`, `FindingI6dPowerSM`,
-  `SMZ2`, `FindingP5aExpSM`, `SMP8Z`, `FindingI6aPowerWC`, `TickZ2`, `FindingP5aExpWC`,
-  `TickP8Z`, open) and the restated first theorem of its axiom (`…End_of_powEnd`,
-  `…End_of_idEnd`, `…End_of_powRandEnd`); with `smGACPowForm_of_smGACIdForm`.
+  `FindingI6aPowerWC`, disproved; `FindingP5aExpSM`, `FindingP5aExpWC`, proved; `SMZ2`, `SMP8Z`,
+  `TickZ2`, `TickP8Z`, true emptily) and the restated first theorem of its axiom
+  (`…End_of_powEnd`, `…End_of_idEnd`, `…End_of_powRandEnd`); with `smGACPowForm_of_smGACIdForm`.
 * Proved (wave 11): fourteen of the eighteen follow from the claim on the form alone, the
   restated first theorem discharged (`…End_of_form`): the five with (CD-t) and the five with
-  (CF-t) on the timed part, and the four with (CD-tr) on the Tick domain.  The four with (CD-t) on
-  the Tick domain need `TickFirstTheoremGACPowEnd`, which fails; they stay open.
+  (CF-t) on the timed part, and the four with (CD-tr) on the Tick domain.  For the four with
+  (CD-t) on the Tick domain this way is closed, since `TickFirstTheoremGACPowEnd` fails.
 * Proved and moved to `SafeAgents/Power/Axioms/LevelCEndFind.lean` (wave 10), with their
   statements unchanged: `FindingC4aC3tEnd`, `FindingC4aC3tSMEnd` (M3), by `findingC4aC3tEnd`,
   `findingC4aC3tSMEnd`, in a counter-situation with the durations 0 and 1 whose events end at
@@ -141,9 +142,10 @@ theorem findingCRtSMEnd : FindingCRtSMEnd := by
 
 /-- **`SMZ2CDt` with the steps read at the end of the event** (wave 9): the claim `SMZ2CDt` with
 (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`, `AxiomC5aSMEnd`) in place of
-`AxiomC4tSM` and `AxiomC5aSM`; nothing else changes.  Status [open]: it follows from `SMZ2` alone
-(`smZ2CDtEnd_of_form`, proved, wave 11), since `SMFirstTheoremGACPowEnd` is proved. It follows from
-`SMZ2` and `SMFirstTheoremGACPowEnd` (`smZ2CDtEnd_of_powEnd`, proved).
+`AxiomC4tSM` and `AxiomC5aSM`; nothing else changes. **Proved, but it holds only emptily**
+(`smZ2CDtEnd`, `Trial/Power/Z2EmptyEnd.lean`). It follows from `SMZ2` alone (`smZ2CDtEnd_of_form`,
+proved, wave 11), since `SMFirstTheoremGACPowEnd` is proved. It follows from `SMZ2` and
+`SMFirstTheoremGACPowEnd` (`smZ2CDtEnd_of_powEnd`, proved).
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of `SMZ2CDt`,
 with `AxiomC4tSMEnd C` and `AxiomC5aSMEnd C` in place of `AxiomC4tSM C` and `AxiomC5aSM C`. -/
@@ -157,10 +159,11 @@ def SMZ2CDtEnd : Prop :=
 
 /-- **`FindingP5aExpSMCDt` with the steps read at the end of the event** (wave 9): the claim
 `FindingP5aExpSMCDt` with (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`,
-`AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes.  Status [open]: it
-follows from `FindingP5aExpSM` alone (`findingP5aExpSMCDtEnd_of_form`, proved, wave 11), since
-`SMFirstTheoremGACPowEnd` is proved. It follows from `FindingP5aExpSM` and `SMFirstTheoremGACPowEnd`
-(`findingP5aExpSMCDtEnd_of_powEnd`, proved).
+`AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes. **Proved**
+(`findingP5aExpSMCDtEnd`, `Trial/Power/P5aExpClaims.lean`). It follows from `FindingP5aExpSM` alone
+(`findingP5aExpSMCDtEnd_of_form`, proved, wave 11), since `SMFirstTheoremGACPowEnd` is proved. It
+follows from `FindingP5aExpSM` and `SMFirstTheoremGACPowEnd` (`findingP5aExpSMCDtEnd_of_powEnd`,
+proved).
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of
 `FindingP5aExpSMCDt`, with `AxiomC4tSMEnd C` and `AxiomC5aSMEnd C` in place of `AxiomC4tSM C` and
@@ -176,9 +179,10 @@ def FindingP5aExpSMCDtEnd : Prop :=
 
 /-- **`SMP8ZCDt` with the steps read at the end of the event** (wave 9): the claim `SMP8ZCDt` with
 (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`, `AxiomC5aSMEnd`) in place of
-`AxiomC4tSM` and `AxiomC5aSM`; nothing else changes.  Status [open]: it follows from `SMP8Z` alone
-(`smP8ZCDtEnd_of_form`, proved, wave 11), since `SMFirstTheoremGACPowEnd` is proved. It follows from
-`SMP8Z` and `SMFirstTheoremGACPowEnd` (`smP8ZCDtEnd_of_powEnd`, proved).
+`AxiomC4tSM` and `AxiomC5aSM`; nothing else changes. **Proved, but it holds only emptily**
+(`smP8ZCDtEnd`, `Trial/Power/Z2EmptyEnd.lean`). It follows from `SMP8Z` alone
+(`smP8ZCDtEnd_of_form`, proved, wave 11), since `SMFirstTheoremGACPowEnd` is proved. It follows
+from `SMP8Z` and `SMFirstTheoremGACPowEnd` (`smP8ZCDtEnd_of_powEnd`, proved).
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of `SMP8ZCDt`,
 with `AxiomC4tSMEnd C` and `AxiomC5aSMEnd C` in place of `AxiomC4tSM C` and `AxiomC5aSM C`. -/
@@ -196,10 +200,11 @@ def SMP8ZCDtEnd : Prop :=
 
 /-- **`SMZ2CFt` with the steps read at the end of the event** (wave 9): the claim `SMZ2CFt` with
 (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`, `AxiomC5aSMEnd`) in place of
-`AxiomC4tSM` and `AxiomC5aSM`; nothing else changes.  Status [open]: it follows from `SMZ2` alone
-(`smZ2CFtEnd_of_form`, proved, wave 11), since `SMFirstTheoremGACIdEnd` is proved. It follows from
-`SMZ2` and `SMFirstTheoremGACIdEnd` (`smZ2CFtEnd_of_idEnd`, proved): `SMGACIdForm` is `SMGACPowForm`
-with `s = 1`.
+`AxiomC4tSM` and `AxiomC5aSM`; nothing else changes. **Proved, but it holds only emptily**
+(`smZ2CFtEnd`, `Trial/Power/Z2EmptyEnd.lean`). It follows from `SMZ2` alone (`smZ2CFtEnd_of_form`,
+proved, wave 11), since `SMFirstTheoremGACIdEnd` is proved. It follows from `SMZ2` and
+`SMFirstTheoremGACIdEnd` (`smZ2CFtEnd_of_idEnd`, proved): `SMGACIdForm` is `SMGACPowForm` with `s =
+1`.
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of `SMZ2CFt`,
 with `AxiomC4tSMEnd C` and `AxiomC5aSMEnd C` in place of `AxiomC4tSM C` and `AxiomC5aSM C`. -/
@@ -213,10 +218,11 @@ def SMZ2CFtEnd : Prop :=
 
 /-- **`FindingP5aExpSMCFt` with the steps read at the end of the event** (wave 9): the claim
 `FindingP5aExpSMCFt` with (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`,
-`AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes.  Status [open]: it
-follows from `FindingP5aExpSM` alone (`findingP5aExpSMCFtEnd_of_form`, proved, wave 11), since
-`SMFirstTheoremGACIdEnd` is proved. It follows from `FindingP5aExpSM` and `SMFirstTheoremGACIdEnd`
-(`findingP5aExpSMCFtEnd_of_idEnd`, proved): `SMGACIdForm` is `SMGACPowForm` with `s = 1`.
+`AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes. **Proved**
+(`findingP5aExpSMCFtEnd`, `Trial/Power/P5aExpClaims.lean`). It follows from `FindingP5aExpSM` alone
+(`findingP5aExpSMCFtEnd_of_form`, proved, wave 11), since `SMFirstTheoremGACIdEnd` is proved. It
+follows from `FindingP5aExpSM` and `SMFirstTheoremGACIdEnd` (`findingP5aExpSMCFtEnd_of_idEnd`,
+proved): `SMGACIdForm` is `SMGACPowForm` with `s = 1`.
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of
 `FindingP5aExpSMCFt`, with `AxiomC4tSMEnd C` and `AxiomC5aSMEnd C` in place of `AxiomC4tSM C` and
@@ -232,7 +238,8 @@ def FindingP5aExpSMCFtEnd : Prop :=
 
 /-- **`SMP8ZCFt` with the steps read at the end of the event** (wave 9): the claim `SMP8ZCFt` with
 (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`, `AxiomC5aSMEnd`) in place of
-`AxiomC4tSM` and `AxiomC5aSM`; nothing else changes.  Status [open]: it follows from `SMP8Z` alone
+`AxiomC4tSM` and `AxiomC5aSM`; nothing else changes. **Proved, but it holds only emptily**
+(`smP8ZCFtEnd`, `Trial/Power/Z2EmptyEnd.lean`). It follows from `SMP8Z` alone
 (`smP8ZCFtEnd_of_form`, proved, wave 11), since `SMFirstTheoremGACIdEnd` is proved. It follows from
 `SMP8Z` and `SMFirstTheoremGACIdEnd` (`smP8ZCFtEnd_of_idEnd`, proved): `SMGACIdForm` is
 `SMGACPowForm` with `s = 1`.
@@ -330,11 +337,11 @@ theorem findingCRtTickEnd : FindingCRtTickEnd := by
 
 /-- **`TickZ2CDt` with the steps read at the end of the event** (wave 9): the claim `TickZ2CDt` with
 (C4-t) and (C5a) read on the steps `TickGACStepEnd` (`AxiomC4tEnd`, `AxiomC5aTickEnd`) in place of
-`AxiomC4t` and `AxiomC5aTick`; nothing else changes. Status [open]. (`TickZ2CDt` itself holds
-emptily, `tickZ2CDt`.) It is expected to fail [a sketch], with a log-periodic capability. It follows
-from `TickZ2` and `TickFirstTheoremGACPowEnd` (`tickZ2CDtEnd_of_powEnd`, proved); that premise fails
-given `QuasiArithRepLottery` (`not_tickFirstTheoremGACPowEnd`), so the relation gives nothing.
-`TickZ2CDtrEnd`, with (CD-tr), follows from the claim on the form alone.
+`AxiomC4t` and `AxiomC5aTick`; nothing else changes. **Proved, but it holds only emptily**
+(`tickZ2CDtEnd`, `Trial/Power/Z2EmptyEnd.lean`). (`TickZ2CDt` itself holds emptily, `tickZ2CDt`.)
+It follows from `TickZ2` and `TickFirstTheoremGACPowEnd` (`tickZ2CDtEnd_of_powEnd`, proved); that
+premise fails given `QuasiArithRepLottery` (`not_tickFirstTheoremGACPowEnd`), so the relation gives
+nothing. `TickZ2CDtrEnd`, with (CD-tr), follows from the claim on the form alone.
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of `TickZ2CDt`,
 with `AxiomC4tEnd C` and `AxiomC5aTickEnd C` in place of `AxiomC4t C` and `AxiomC5aTick C`. -/
@@ -348,11 +355,11 @@ def TickZ2CDtEnd : Prop :=
 
 /-- **`FindingP5aExpWCCDt` with the steps read at the end of the event** (wave 9): the claim
 `FindingP5aExpWCCDt` with (C4-t) and (C5a) read on the steps `TickGACStepEnd` (`AxiomC4tEnd`,
-`AxiomC5aTickEnd`) in place of `AxiomC4t` and `AxiomC5aTick`; nothing else changes. Status [open].
-It follows from `FindingP5aExpWC` and `TickFirstTheoremGACPowEnd`
-(`findingP5aExpWCCDtEnd_of_powEnd`, proved); that premise fails given `QuasiArithRepLottery`
-(`not_tickFirstTheoremGACPowEnd`), so the relation gives nothing. `FindingP5aExpWCCDtrEnd`, with
-(CD-tr), follows from the claim on the form alone.
+`AxiomC5aTickEnd`) in place of `AxiomC4t` and `AxiomC5aTick`; nothing else changes. **Proved**
+(`findingP5aExpWCCDtEnd`, `Trial/Power/P5aExpClaims.lean`). It follows from `FindingP5aExpWC` and
+`TickFirstTheoremGACPowEnd` (`findingP5aExpWCCDtEnd_of_powEnd`, proved); that premise fails given
+`QuasiArithRepLottery` (`not_tickFirstTheoremGACPowEnd`), so the relation gives nothing.
+`FindingP5aExpWCCDtrEnd`, with (CD-tr), follows from the claim on the form alone.
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of
 `FindingP5aExpWCCDt`, with `AxiomC4tEnd C` and `AxiomC5aTickEnd C` in place of `AxiomC4t C` and
@@ -367,8 +374,9 @@ def FindingP5aExpWCCDtEnd : Prop :=
     ∃ a b r : ℝ, a ≠ 0 ∧ ((∀ x, f x = a * x + b) ∨ ∀ x, f x = a * Real.exp (r * x) + b)
 
 /-- **`TickP8ZCDt` with the steps read at the end of the event** (wave 9): the claim `TickP8ZCDt`
-with (C4-t) and (C5a) read on the steps `TickGACStepEnd` (`AxiomC4tEnd`, `AxiomC5aTickEnd`) in place
-of `AxiomC4t` and `AxiomC5aTick`; nothing else changes. Status [open]. It follows from `TickP8Z` and
+with (C4-t) and (C5a) read on the steps `TickGACStepEnd` (`AxiomC4tEnd`, `AxiomC5aTickEnd`) in
+place of `AxiomC4t` and `AxiomC5aTick`; nothing else changes. **Proved, but it holds only emptily**
+(`tickP8ZCDtEnd`, `Trial/Power/Z2EmptyEnd.lean`). It follows from `TickP8Z` and
 `TickFirstTheoremGACPowEnd` (`tickP8ZCDtEnd_of_powEnd`, proved); that premise fails given
 `QuasiArithRepLottery` (`not_tickFirstTheoremGACPowEnd`), so the relation gives nothing.
 `TickP8ZCDtrEnd`, with (CD-tr), follows from the claim on the form alone.
@@ -388,11 +396,11 @@ def TickP8ZCDtEnd : Prop :=
 
 
 /-- **`TickZ2CDtr` with the steps read at the end of the event** (wave 9): the claim `TickZ2CDtr`
-with (C4-t) and (C5a) read on the steps `TickGACStepEnd` (`AxiomC4tEnd`, `AxiomC5aTickEnd`) in place
-of `AxiomC4t` and `AxiomC5aTick`; nothing else changes.  Status [open]: it follows from `TickZ2`
-alone (`tickZ2CDtrEnd_of_form`, proved, wave 11), since `TickFirstTheoremGACPowRandEnd` is proved.
-It follows from `TickZ2` and `TickFirstTheoremGACPowRandEnd` (`tickZ2CDtrEnd_of_powRandEnd`,
-proved).
+with (C4-t) and (C5a) read on the steps `TickGACStepEnd` (`AxiomC4tEnd`, `AxiomC5aTickEnd`) in
+place of `AxiomC4t` and `AxiomC5aTick`; nothing else changes. **Proved, but it holds only emptily**
+(`tickZ2CDtrEnd`, `Trial/Power/Z2EmptyEnd.lean`). It follows from `TickZ2` alone
+(`tickZ2CDtrEnd_of_form`, proved, wave 11), since `TickFirstTheoremGACPowRandEnd` is proved. It
+follows from `TickZ2` and `TickFirstTheoremGACPowRandEnd` (`tickZ2CDtrEnd_of_powRandEnd`, proved).
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of `TickZ2CDtr`,
 with `AxiomC4tEnd C` and `AxiomC5aTickEnd C` in place of `AxiomC4t C` and `AxiomC5aTick C`. -/
@@ -406,10 +414,11 @@ def TickZ2CDtrEnd : Prop :=
 
 /-- **`FindingP5aExpWCCDtr` with the steps read at the end of the event** (wave 9): the claim
 `FindingP5aExpWCCDtr` with (C4-t) and (C5a) read on the steps `TickGACStepEnd` (`AxiomC4tEnd`,
-`AxiomC5aTickEnd`) in place of `AxiomC4t` and `AxiomC5aTick`; nothing else changes.  Status [open]:
-it follows from `FindingP5aExpWC` alone (`findingP5aExpWCCDtrEnd_of_form`, proved, wave 11), since
-`TickFirstTheoremGACPowRandEnd` is proved. It follows from `FindingP5aExpWC` and
-`TickFirstTheoremGACPowRandEnd` (`findingP5aExpWCCDtrEnd_of_powRandEnd`, proved).
+`AxiomC5aTickEnd`) in place of `AxiomC4t` and `AxiomC5aTick`; nothing else changes. **Proved**
+(`findingP5aExpWCCDtrEnd`, `Trial/Power/P5aExpClaims.lean`). It follows from `FindingP5aExpWC`
+alone (`findingP5aExpWCCDtrEnd_of_form`, proved, wave 11), since `TickFirstTheoremGACPowRandEnd` is
+proved. It follows from `FindingP5aExpWC` and `TickFirstTheoremGACPowRandEnd`
+(`findingP5aExpWCCDtrEnd_of_powRandEnd`, proved).
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of
 `FindingP5aExpWCCDtr`, with `AxiomC4tEnd C` and `AxiomC5aTickEnd C` in place of `AxiomC4t C` and
@@ -424,10 +433,11 @@ def FindingP5aExpWCCDtrEnd : Prop :=
     ∃ a b r : ℝ, a ≠ 0 ∧ ((∀ x, f x = a * x + b) ∨ ∀ x, f x = a * Real.exp (r * x) + b)
 
 /-- **`TickP8ZCDtr` with the steps read at the end of the event** (wave 9): the claim `TickP8ZCDtr`
-with (C4-t) and (C5a) read on the steps `TickGACStepEnd` (`AxiomC4tEnd`, `AxiomC5aTickEnd`) in place
-of `AxiomC4t` and `AxiomC5aTick`; nothing else changes.  Status [open]: it follows from `TickP8Z`
-alone (`tickP8ZCDtrEnd_of_form`, proved, wave 11), since `TickFirstTheoremGACPowRandEnd` is proved.
-It follows from `TickP8Z` and `TickFirstTheoremGACPowRandEnd` (`tickP8ZCDtrEnd_of_powRandEnd`,
+with (C4-t) and (C5a) read on the steps `TickGACStepEnd` (`AxiomC4tEnd`, `AxiomC5aTickEnd`) in
+place of `AxiomC4t` and `AxiomC5aTick`; nothing else changes. **Proved, but it holds only emptily**
+(`tickP8ZCDtrEnd`, `Trial/Power/Z2EmptyEnd.lean`). It follows from `TickP8Z` alone
+(`tickP8ZCDtrEnd_of_form`, proved, wave 11), since `TickFirstTheoremGACPowRandEnd` is proved. It
+follows from `TickP8Z` and `TickFirstTheoremGACPowRandEnd` (`tickP8ZCDtrEnd_of_powRandEnd`,
 proved).
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of
@@ -453,10 +463,10 @@ Each claim of the levels I and P restated here has the hypotheses on `C` of a re
 theorem of the level C in place of the form of the level C (`SMGACPowForm`, `TickGACPowForm`)
 that the claim it comes from assumes (`Trial/Power/SemiMarkovReadings.lean`,
 `Trial/Power/TickReadings.lean`), and that claim's other hypotheses and conclusion.  So it follows
-from that claim and that first theorem; the relations below prove so (wave 10).  The claims on the
-forms are open; of the first theorems, `TickFirstTheoremGACPowEnd` fails given
-`QuasiArithRepLottery` and the other three are proved (wave 11), so fourteen of the claims follow
-from the claims on the forms alone (`…End_of_form`, at the end). -/
+from that claim and that first theorem; the relations below prove so (wave 10).  Of the first
+theorems, `TickFirstTheoremGACPowEnd` fails (given `QuasiArithRepLottery`, now a theorem) and the
+other three are proved (wave 11), so fourteen of the claims follow from the claims on the forms
+alone (`…End_of_form`, at the end). -/
 
 /-- **`FindingI6aPowerSMCDtEnd` follows from `FindingI6aPowerSM` and `SMFirstTheoremGACPowEnd`**
 [proved]: `SMFirstTheoremGACPowEnd` gives the form `SMGACPowForm`, the hypothesis on `C` of
@@ -1202,8 +1212,8 @@ theorem not_tickFirstTheoremGACPowEnd (hQ : QuasiArithRepLottery) :
 With `SMFirstTheoremGACPowEnd`, `SMFirstTheoremGACIdEnd` and `TickFirstTheoremGACPowRandEnd`
 proved, fourteen of the relations above need only the claim on the form.  The four claims with
 (CD-t) on the Tick domain (`FindingI6aPowerWCCDtEnd`, `TickZ2CDtEnd`, `FindingP5aExpWCCDtEnd`,
-`TickP8ZCDtEnd`) need `TickFirstTheoremGACPowEnd`, which fails given `QuasiArithRepLottery`
-(`not_tickFirstTheoremGACPowEnd`); they stay open. -/
+`TickP8ZCDtEnd`) would need `TickFirstTheoremGACPowEnd`, which fails given `QuasiArithRepLottery`
+(`not_tickFirstTheoremGACPowEnd`); the first is disproved, the other three are proved otherwise. -/
 
 /-- **`FindingI6aPowerSMCDtEnd` follows from `FindingI6aPowerSM` alone** [proved]:
 `findingI6aPowerSMCDtEnd_of_powEnd` with `SMFirstTheoremGACPowEnd` (`smFirstTheoremGACPowEnd`).

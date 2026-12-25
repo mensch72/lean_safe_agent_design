@@ -81,7 +81,8 @@ theorem exists_label_of_isGdec {I : Type} [DecidableEq I] (ag : Responsibility.O
 
 * `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
 * `P`: the event
-* `o`: an outcome with the property (hypothesis `ho : P o`)
+* `o`: an outcome
+* `ho`: it has the property, `P o`
 * `t`: the tree
 * `q`: the position of the node
 * `q'`: the position of the leaf
@@ -119,8 +120,8 @@ theorem exists_append_of_offPath {P : O → Prop} {o : O} (ho : P o) :
 * `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
 * `t`: the tree
 * `q`: the position of a leaf
-* `o`, `hq`: its outcome and the hypothesis `q.outcome? = some o`
-* `p`: a position of the subtree at `q`
+* `o`: its outcome (with the unnamed hypothesis `q.outcome? = some o`)
+* the last argument: a position of the subtree at `q`
 
 The result is `q.append p = q`. -/
 theorem append_eq_of_outcome {t : Responsibility.GTree Sg O K} :
@@ -230,6 +231,7 @@ play.
 * `S`, `X`, `K`, `[Field K]`, `[LinearOrder K]`, `[DecidableEq K]`, `[DecidableEq X]`, `G`,
   `opened`, `π`, `x₀`, `hG`, `hπ`: as in `leaf_unique`
 * `q`, `H`, `hq`: a leaf of the view, its history and the hypothesis `q.outcome? = some H`
+* `x`: a position of the view
 * `Gr`: the group
 * `hno`: the hypothesis that no decision move of `H` is made by a member of `Gr`
 

@@ -85,6 +85,9 @@ a theorem, without proof.
 * Stated as propositions (claims whose argument is a sketch or cites a theorem):
   `TickFirstTheoremGAC`, `FindingI6nI2aTick`, `FindingI6aPowerWC`, `FindingP5aExpWC`, `TickZ2`,
   `TickP8Z`.
+* Their status: `FindingP5aExpWC` is proved (`Trial/Power/P5aExpClaims.lean`); `TickZ2` and
+  `TickP8Z` hold, but only emptily (`Trial/Power/Z2Empty.lean`); `FindingI6aPowerWC` is disproved
+  (`SafeAgents/Power/Axioms/I6VerdictsClaim.lean`).
 
 ## Choices to revisit
 

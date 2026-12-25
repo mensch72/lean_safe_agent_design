@@ -29,6 +29,7 @@ import Trial.Examples.PowerPolicyModel
 import Trial.Examples.PowerRound
 import Trial.Examples.PowerRoundPaper
 import Trial.Examples.PowerRoundWF
+import Trial.Levels.Entity
 import Trial.Levels.Hierarchy
 import Trial.Levels.HierarchyOptions
 import Trial.Levels.HierarchyOptionsCells
@@ -277,7 +278,11 @@ import Trial.Power.TrajCountRoundPower
 import Trial.Power.TrajCountSmallTrees
 import Trial.Power.TrajCountTree
 import Trial.Power.TrajCountTreeModel
+import Trial.Power.Z2Empty
+import Trial.Power.Z2EmptyEnd
 import Trial.Resp.Apply
+import Trial.Resp.ApplyCheck
+import Trial.Resp.ApplyDominant
 import Trial.Resp.ApplyGroups
 import Trial.Resp.ApplyNode
 import Trial.Resp.ApplyPlay
@@ -305,6 +310,26 @@ import Trial.Resp.UnfoldPerState
 import Trial.Resp.UnfoldProfile
 import Trial.Resp.UnfoldReach
 import Trial.Resp.UnfoldRes
+import Trial.Steer.Sequential
+import Trial.Steer.SequentialAux
+import Trial.Steer.SequentialBounds
+import Trial.Steer.SequentialCount
+import Trial.Steer.SequentialExact
+import Trial.Steer.SequentialProp3
+import Trial.Steer.SequentialReal
+import Trial.Steer.Strategic
+import Trial.Steer.StrategicFleetAxioms
+import Trial.Steer.StrategicFleetNec
+import Trial.Steer.StrategicFleetSep
+import Trial.Steer.StrategicFleetShift
+import Trial.Steer.StrategicFleetSuff
+import Trial.Steer.StrategicFreeRobot
+import Trial.Steer.StrategicLists
+import Trial.Steer.StrategicProdCoord
+import Trial.Steer.StrategicProdLaw
+import Trial.Steer.StrategicProp7b
+import Trial.Steer.StrategicProp8
+import Trial.Steer.StrategicProps
 
 /-! Axiom audit of the trial definitions (`Trial/`), which are outside the main library: the same
 check as `Audit.Axioms`, for the modules under `Trial` that are imported here.  These are the trial

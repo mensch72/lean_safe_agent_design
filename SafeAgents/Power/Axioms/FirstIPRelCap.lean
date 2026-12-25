@@ -135,7 +135,7 @@ product of the capabilities.**
 
 * `S₁`, `S₂`, `Γ₁`, `Γ₂`, `X₁`, `X₂`: the signatures, the goal labels and the states (implicit)
 * `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared
-* `W₁`, `H₁`, `π₁`; `W₂`, `H₂`, `π₂`: the two triples (implicit)
+* `W₁`, `H₁`, `π₁`, `W₂`, `H₂`, `π₂`: the two triples (implicit)
 * `μ`, `κ`: the matching (implicit)
 * `t₁`, `τ₁`, `t₂`, `τ₂`: the times and event times of the two components (implicit)
 * `dr`, `ω`: the discount of the robot and the rate of the humans
@@ -144,7 +144,7 @@ product of the capabilities.**
 * `hs₁`: a move of `W₁` inside an event has no wait
 * `he₂`: every play of `W₂` ends with a waypoint move
 * `ht₁`, `ht₂`, `hτ₁`, `hτ₂`: the times are in the states, and the event times
-* `h₁`, `hH₁`; `h₂`, `hH₂`: both triples lie in `coverageDomain`, with the laws of the record
+* `h₁`, `hH₁`, `h₂`, `hH₂`: both triples lie in `coverageDomain`, with the laws of the record
 * `h`, `x₁`, `r`: the human, and the states of the two components (implicit)
 * `hr`: component 2 is decided at once at `r` for the goals of `μ h`
 * `hx`: the two states have the same time
@@ -205,14 +205,14 @@ the capabilities.**
 
 * `S₁`, `S₂`, `Γ₁`, `Γ₂`, `X₁`, `X₂`: the signatures, the goal labels and the states (implicit)
 * `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared
-* `W₁`, `H₁`, `π₁`; `W₂`, `H₂`, `π₂`: the two triples (implicit)
+* `W₁`, `H₁`, `π₁`, `W₂`, `H₂`, `π₂`: the two triples (implicit)
 * `μ`, `κ`: the matching (implicit)
 * `t₁`, `τ₁`, `t₂`, `τ₂`: the times and event times of the two components (implicit)
 * `dr`, `ω`: the discount of the robot and the rate of the humans
 * `ho`: a mover is own in `H₁` exactly if its match is own in `H₂`
 * `hs₁`: a move of `W₁` inside an event has no wait
 * `ht₁`, `hτ₁`: the time is in the states of `W₁`, and its event times
-* `h₁`, `hH₁`; `h₂`, `hH₂`: both triples lie in `coverageDomain`, with the laws of the record
+* `h₁`, `hH₁`, `h₂`, `hH₂`: both triples lie in `coverageDomain`, with the laws of the record
 * `h`, `x₁`, `x₂`: the human, and the states of the two components (implicit)
 * `hst`: `x₂` is terminal
 * `hx`: the two states have the same time

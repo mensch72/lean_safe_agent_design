@@ -117,8 +117,7 @@ theorem additive_clbodm (hG : G.WF) (hπ : π.IsPolicy) (hL : G.NoAbsentMindedne
   field
 * `Sg`, `O`: the tree signature and the outcomes
 * `t`: the tree
-* `h`: the hypothesis that `t` has no uncertainty
-* `q`: a position of `t`
+* the unnamed arguments: the hypothesis that `t` has no uncertainty, and a position of `t`
 
 The result is `q.noChn = true`. -/
 theorem noChn_of_noUncertainty {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
