@@ -16,6 +16,15 @@ goal specifications, the humans' policy models) and `SafeAgents/Power/Metrics.le
 probabilities, sequence capabilities, `capability`, with their variants and lemmas); no statement
 and no name changed.*
 
+*Since phase 2 (Section 10): Sections 1 to 9 are the specification of phase 1, written before ruling
+55. `parT`, the product with the redraw and the order of the components at ties, was not built, and
+no name with `parT` is in Lean. The product is `parA`, with the pending draw in the state and one
+joint event at a tie. On `parA` the statements of Sections 4.2, 5.1 and 5.2 on the law at common
+times, on (PE1) and on (PE2) need further hypotheses, named there. On `parC` two statements of
+Section 1.2 do: `parC_wf` asks `0 ≤ Λ₁`, `parC_gac_and_add_or` asks `0 ≤ ω`. The definitions are in
+`SafeAgents/Models/Domains/Parallel/`, the theorems on capabilities in `SafeAgents/Power/Axioms/`
+(files `Par*.lean`).*
+
 *14 December 2026: renamed by ruling 83: "first domain" is now the Round domain, "main domain" the
 Tick domain; `IsSync`, `IsMain` are now `IsRound`, `IsTick`.*
 
@@ -512,7 +521,10 @@ horizons it is the synchronous product"):
   forms with one move per event].
 
 So the statement that holds is (c1), with (c1′); with the joint rule of question QP1 the comparison
-is open.
+is open. *Since*: with that rule (ruling 55) one event of `parA` has the law of one round of
+`syncProd`, from round states with equal horizons and under product policies, and the capabilities
+of a pair of reach goals agree there, persistent or not (`parA_sync_round`, `parA_sync_gac`,
+proved).
 
 ### 4.2 Sampling at common ticks
 
@@ -532,7 +544,11 @@ not depend on the order of ties. The law at the ticks k·Δ is then the product 
 sampled components (ruling 47 (d), claim 1: [checked, 11 December], for clocks and for fixed
 durations). With the time in the state the tick state of a component is Markov: the remaining part
 of a pending fixed wait is read from `t (x)` and the tick time, which claim 1 of ruling 47 (d) asks
-for ("the tick state must record what remains of a pending wait").
+for ("the tick state must record what remains of a pending wait"). *Since*: on `parA` the statements
+hold where every play of both components ends with a waypoint move (`WaypointBeforeEnd`;
+`parA_stateAt_prod_of_waypointEnd`, `parA_statesAt_prod_of_waypointEnd`, proved, without
+`InstantSubmoves`); without that hypothesis they are false (`not_parAStateAtProd`,
+`not_parAStatesAtProd`).
 
 **(c3), in words.** The synchronous product of the sampled components is the sampled product
 restricted to product policies; a policy that reacts within an interval to the other component is
@@ -541,7 +557,8 @@ actions are policies for an interval, an infinite set in general (claim 3 of rul
 
 ### 4.3 Clocks: the generator
 
-**`parC_rates`** [by hand]: at a state where neither component is instant, the product's draw law
+**`parC_rates`** [proved]: at a state where neither component is instant and `r₁ + r₂ ≠ 0`, the
+product's draw law
 times `r₁ + r₂` is `(r₁ · G₁.pre x¹).map emb₁ + (r₂ · G₂.pre x²).map emb₂`: the jump intensities of
 the product are those of the components, Q = Q¹ ⊗ I + I ⊗ Q² at the level of the next draw. That
 e^(QΔ) = e^(Q¹Δ) ⊗ e^(Q²Δ) is a statement over ℝ ([checked, 11 December]) for task 7.2, not here.
@@ -581,7 +598,12 @@ equation (2) violates (I7) read on the parallel evolution, for every ω > 0 [by 
 inequality in examples like `ClockExample`]; the statement on the metric is task 3.8's, since no
 metric of level I is defined in the trial. **`parT_gac_pair_ge`** (S): the same on `parT` over ℝ,
 with `WaitLaw.discount ω (expFactor ω)`; the proof needs the factorisation (c2), since the event
-times are not memoryless.
+times are not memoryless. *Since*: on `parA` this is false as stated (`not_parAGacPairGe`), and also
+where every play of both components ends with a waypoint move (`not_ParAGacPairGeOfWaypointEnd`),
+since `WF` admits a wait whose discount is above 1. With that hypothesis on the plays it holds on
+the unit-discount domain, where the discount of the wait of every move of both components is at most
+1 (`parAGacPairGeOfWaypointEndOfUnitDiscount`, `Trial/Parallel/UnitDiscount.lean`); the sub-moves
+are enough (`parA_gac_pair_ge_of_waypointEnd_of_subUnit`).
 
 ### 5.2 A component decided at once (PE2)
 
@@ -600,7 +622,10 @@ landing is in g², and C₂(r) = 1) and where x¹ ∈ g¹ (then C₁ = 1). The h
 instant is needed: with an event of duration 0 pending at x¹, component 1 moves first and the
 product depends on the order (`TieExample`: 0 against 1/2). This is (PE2) ([checked, 11 December]).
 **`parT_gac_decided`** (S): the same on `parT`, with "no draw of x¹ has the event time `t₁ x¹`" for
-"x¹ is not instant".
+"x¹ is not instant". *Since*: on `parA` it is false as stated (`not_parAGacDecided`), and also where
+every play of both components ends with a waypoint move (`not_parAGacDecidedOfWaypointEnd`); it is
+proved where in addition the moves of component 1 inside an event have no wait
+(`parA_gac_decided_of_subNoWait`).
 
 ### 5.3 What is proved where, and what is new
 
@@ -813,8 +838,9 @@ in Lean; [stated] with `sorry` (rule 37); [evaluated] by the kernel over ℚ.
   `roundEventTime`. [Proved]: `IsRound.timeInState`, `IsRound.eventTimes` (a member of the Round
   domain with a horizon has the time in the state, with `t = -T` and event times `1 - T`).
   [Stated]: `parA_sync_round` (c1), `parA_sync_gac` (c1′), `parA_stateAt_prod` (c2),
-  `parA_statesAt_prod` (c2′), `parA_gac_pair_ge` (PE1 on `parA`, over ℝ), `parA_gac_decided`
-  (PE2 on `parA`).
+  `parA_statesAt_prod` (c2′), `parA_gac_pair_ge` (PE1 on `parA`, over ℝ), `parA_gac_decided` (PE2 on
+  `parA`) (the first two are proved since; the other four are false as stated: see the status
+  paragraphs at the end).
 - `Trial/Parallel/Examples.lean`: Section 10.3 [evaluated], one evaluation at a time; the peak
   memory of the check was about 6.7 GB.
 
@@ -828,8 +854,10 @@ the instant and stores its landing (`jointMid`). Then component 2's stored draw 
 and its last move lands both components and is the only waypoint of the joint event. The product
 needs no division: `parA` is defined over an ordered ring. Stored data that does not fit the
 component states makes a state terminal: a pending draw that is not a draw of the component state,
-or a joint event whose stored times are out of order. With these guards the four laws of
-Section 10.1 should hold at every state [by hand], not only at the states a play reaches.
+or a joint event whose stored times are out of order. With these guards three of the four laws of
+Section 10.1 hold at every state, not only at the states a play reaches (`parA_rankLaw`,
+`parA_timeInState`, `parA_wf`, proved); the fourth, `parA_waypointBeforeEnd`, needs `TimeInState` of
+component 1 (`not_parAWaypointBeforeEnd`, `parA_waypointBeforeEnd_of_timeInState`).
 
 ### 10.3 What depends on the rule at ties, restated for the joint event
 
@@ -838,8 +866,8 @@ Section 10.1 should hold at every state [by hand], not only at the states a play
 | Law of the pair of states after an instant, product policies | does not depend on the order | the same law [by hand] |
 | `TieExample`, the pair `{s} × {ta}` | 0 (component 1 first) or 1/2 (component 2 first) | **0 in both orders** [evaluated], also as a product of instants in `parC` [evaluated] |
 | `ObserveExample`, a human who reads the other component at the tie | 171/200, above the best blind profile (9/20) | **81/200**: the human sees component 1 before the instant and plays as the blind "later"; the best profile is blind "now", 9/20 [evaluated] |
-| (c1) on the Round domain with equal horizons | two events of the product per round; agreement in law and for persistent pair goals only | **one joint event per round**: the next waypoint law of `parA` is that of `syncProd` under product policies [stated] |
-| (c1′) pair goals that hold only at an instant | χ(1) in the product against 0 in `syncProd` | **agreement for all pairs of reach goals** [stated]; `RoundTieExample` was not built, the discrepancy it was to show is gone |
+| (c1) on the Round domain with equal horizons | two events of the product per round; agreement in law and for persistent pair goals only | **one joint event per round**: the next waypoint law of `parA` is that of `syncProd` under product policies [proved since] |
+| (c1′) pair goals that hold only at an instant | χ(1) in the product against 0 in `syncProd` | **agreement for all pairs of reach goals** under product policies [proved since]; `RoundTieExample` was not built, the discrepancy it was to show is gone |
 | (PE2), the proviso | needed: 0 against 1/2 | **still needed**: in `TieExample` the pair is 0 while `C¹(s) C²(r) = 1/2` [evaluated] |
 
 The other numbers of Section 6 are unchanged [evaluated]: the race 1/3 and 2/3; the weighted
@@ -850,9 +878,9 @@ equal to `C¹`.
 
 ### 10.4 Which findings of Section 9 change
 
-1. Finding 1 changes. With the joint event, (c) holds as the plan states it: one event of the
-   product is one round of the synchronous product, and pair goals of every reach kind agree. Both
-   are stated, not proved.
+1. Finding 1 changes. With the joint event, (c) holds under product policies: from round states with
+   equal horizons one event of the product has the law of one round of the synchronous product, and
+   pair goals of every reach kind agree. Both are proved since (`parA_sync_round`, `parA_sync_gac`).
 2. Finding 2 stands: the product reads of `D` only `fixed` and `noWait`.
 3. Finding 3 changes. `parA` needs no division; the redraw product of Section 2.4 needed one.
    `parC` still divides, by the sum of the rates.
@@ -891,6 +919,10 @@ New findings:
 5. In `parC` an instant component moves before a clock, and two instants form a joint event.
 6. Not built: `Side`, `parT`, `parA_law`, `liftInfo_par`, `RoundTieExample`. Each is either no
    longer needed or would test a construction that is not the default.
+
+The status paragraphs below stand in the order in which they were written: where a later one settles
+a claim that an earlier one calls open, the later one holds. None of the claims named in them is
+open today.
 
 **Status (18 December 2026, wave 11, S3SG).** Product: `parA_rankLaw`, `parA_timeInState` and
 `parA_wf` are proved and moved verbatim to `SafeAgents/Models/Domains/Parallel/ProductProof.lean`.
@@ -1074,7 +1106,8 @@ round 5 (ruling 112):
   closed policy is replaced by its part on the menu, as in round 5; that part is a policy at the
   draws of the product, because those draws are draws of the components
   (`parSG_gac_pos_closeWith`).
-- `parA_pair_ge_of_carrier` and `parA_pair_ge_of_carrier'` stay open, and are likely true: the
+- `parA_pair_ge_of_carrier` and `parA_pair_ge_of_carrier'` stay open, and are likely true (proved
+  since, see the last paragraph): the
   goal in the goal set rules out the off-menu counter-model, and `IsSemiMarkov` (moves inside an
   event have no wait) rules out the sub-move-wait counter-model. A proof needs a sub-solution of
   the product's discounted linear system by induction on the rank. Where a draw is stored, the
@@ -1096,7 +1129,8 @@ round 5 (ruling 112):
 **Status (21 December 2026, wave 11, S3SG round 7 (a)).** The pair bound now has a division-free
 proof with an explicit additional hypothesis. `parA_pair_ge_of_carrier_of_goalAtWaypoint` and
 `parA_pair_ge_of_carrier_of_goalAtWaypoint'` are proved in
-`SafeAgents/Power/Axioms/ParPairCap.lean`; the original `parA_pair_ge_of_carrier(')` stay open.
+`SafeAgents/Power/Axioms/ParPairCap.lean`; the original `parA_pair_ge_of_carrier(')` stay open
+(proved since, without the hypothesis; see the last paragraph).
 The extra hypothesis `parSGGoalAtWaypoint G₂ g₂` says that component 2's goal is entered from
 outside only by a waypoint move. It is needed at `jointMid` and `joint₂`: if component 1 is
 already in its goal, persistence alone permits component 2 to enter its goal by a sub-move, but
@@ -1222,3 +1256,15 @@ definitions**. The counterexample essentially uses the fact that `WF` does not b
 discounts by 1: a unit-discount domain excludes `badWait`, and the disproof says nothing about
 the claim restricted to that stronger domain. Whether `WF` itself should impose that bound is a
 separate model-design question.
+
+**Status (25 December 2026, wave 12, pair capability).** `parA_pair_ge_of_carrier` and
+`parA_pair_ge_of_carrier'` are proved, with the statements unchanged
+(`SafeAgents/Power/Axioms/ParPrimeTick.lean`, `ParPrimeSemiMarkov.lean`): (PE1) on the Tick domain
+and on the timed part of the SemiMarkov domain, for persistent goals in the goal sets, where every
+play of both components ends with a waypoint move. The hypothesis `parSGGoalAtWaypoint` of round 7
+(a) is not needed. The claim of round 7 (b) holds on the unit-discount domain, where the discount of
+the wait of every move of both components is at most 1 (`parAGacPairGeOfWaypointEndOfUnitDiscount`,
+`Trial/Parallel/UnitDiscount.lean`); its counter-model is outside that domain at rate 1
+(`not_unitDiscount_parOriginalCapCounter`). In the library,
+`parA_gac_pair_ge_of_waypointEnd_of_subUnit` (`ParUnitCap.lean`) asks the bound only of the
+sub-moves.

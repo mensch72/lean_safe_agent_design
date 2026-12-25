@@ -1,18 +1,19 @@
 # Phase A, first step: the reductions of GAC and IP to Q1–Q3 (specification)
 
 Draft of 14 December 2026, written before any proof (plan rule 35), for plan task 3.8 (d), first
-step: the necessity statements of the levels C and I, reduced to the named hypotheses Q1 to Q3
-(rule 8a) and to realisation lemmas, so that the proofs can be done one Lean step at a time
-(rule 39). The statements are those of the trial of task 2.1 (e), as the user reviewed them at
-Checkpoint 2: `SafeAgents.FirstTheoremGAC`, `SafeAgents.FirstTheoremIP`,
-`SafeAgents.FirstTheoremIP4S`, `SafeAgents.FirstTheoremIP34E` (in
-`Trial/Power/Axioms/FirstTheorems.lean`) and `SafeAgents.FirstTheoremIPZ` (in
+step: the necessity statements of the levels C and I, reduced to the named hypotheses Q1 to Q3 (rule
+8a; all of them proved in Lean since 25 December 2026, end of Section 1) and to realisation lemmas,
+so that the proofs can be done one Lean step at a time (rule 39). The statements are those of the
+trial of task 2.1 (e), as the user reviewed them at Checkpoint 2: `SafeAgents.FirstTheoremGAC`,
+`SafeAgents.FirstTheoremIP`, `SafeAgents.FirstTheoremIP4S`, `SafeAgents.FirstTheoremIP34E` (in
+`Trial/Power/Axioms/FirstTheorems.lean`; the first of them since step T1 in
+`SafeAgents/Power/Axioms/FirstGAC.lean`) and `SafeAgents.FirstTheoremIPZ` (in
 `Trial/Power/Axioms/Parallel.lean`); below, names are written without `SafeAgents.`. Codes (Mn)
-refer to `notes/tick-domain.md`, codes (Sn) to `notes/semi-markov-domain.md`. The trial files
-move into `SafeAgents/Power/Axioms` at the start of the phase without rewording (plan task 3.8,
-Phase A); the names below are the trial's and stay. Frame: rulings 46 (no axiom is required),
-82 to 85 (the domains), 96 (the core is frozen); plan rules 8a, 37, 39 and 41. This note puts no
-Lean file into the repository.
+refer to `notes/tick-domain.md`, codes (Sn) to `notes/semi-markov-domain.md`. The trial files move
+into `SafeAgents/Power/Axioms` at the start of the phase without rewording (plan task 3.8, Phase A);
+the names below are the trial's and stay. Frame: rulings 46 (no axiom is required), 82 to 85 (the
+domains), 96 (the core is frozen); plan rules 8a, 37, 39 and 41. This note puts no Lean file into
+the repository.
 
 **Status marks** (as in `notes/semi-markov-domain.md`). [read off]: read off the cited declaration
 on 14 December 2026, not compiled for this note; [stated in Lean]: a declaration with `sorry`;
@@ -25,11 +26,11 @@ are named but not all written; [open]; [proposed].
 
 ## 1. Results in brief
 
-| Statement | Status on the Round domain | Uses |
+| Statement | Status on the Round domain (last row: on `coverageDomain`) | Uses |
 |---|---|---|
 | `FirstTheoremGAC` | holds as stated [proved in Lean: `firstTheoremGAC`] | Q1 for lotteries; (C1a) not used |
-| `FirstTheoremIP` | parts 1 to 3 fail [proved in Lean: `FindingIPLexCounter`], part 4 holds emptily [by hand] | – |
-| `FirstTheoremIP4S` | part 1 holds [proved in Lean]; part 2 fails as stated [proved in Lean: `FindingIP4SConvexCounter`], holds corrected [proved in Lean: `firstTheoremIP4SRound`] | Q3 |
+| `FirstTheoremIP` | false [proved in Lean: `not_firstTheoremIP_uncond`, no hypothesis]: parts 1 to 3 fail [proved in Lean: `FindingIPLexCounter`], part 4 holds emptily [proved in Lean: `ConflictI7Coverage`] | – |
+| `FirstTheoremIP4S` | false [proved in Lean: `not_firstTheoremIP4S'`]: part 1 holds [proved in Lean]; part 2 fails as stated [proved in Lean: `FindingIP4SConvexCounter`], holds corrected [proved in Lean: `firstTheoremIP4SRound`] | Q3 |
 | `FirstTheoremIP34E` | holds as stated [proved in Lean: `firstTheoremIP34E`]; its hypothesis Q2 (scaling) is not used | Q3 |
 | `FirstTheoremIPZ` | holds emptily: its hypotheses contradict each other [proved in Lean: `FindingIPZEmpty`, `firstTheoremIPZ`] | – |
 
@@ -37,15 +38,21 @@ The common cause of the failures is a gap: on the Round domain the capabilities 
 `[0, γ_C] ∪ {1}` with `γ_C < 1` (Section 2), and every realised profile has an entry 1
 (`FindingProfileHasOne`, [proved in Lean]). The representation results ask connected sets of
 values; the gap lets the number of entries 1 dominate everything else (Section 4). On the
-SemiMarkov and Tick domains the values fill `[0, 1]` (`notes/tick-domain.md`, (M6)), and the
-failures of Sections 4 and 5 do not arise there (Section 8).
+SemiMarkov and Tick domains the values fill `[0, 1]` (`notes/tick-domain.md`, (M6)), so this
+cause does not arise there; on the SemiMarkov domain the separable form still fails without the
+premise (C01), for another reason (Section 8).
 
 The named hypotheses, as stated, against the proofs below: `QuasiArithRepLottery` is applied as
 stated, after an extension of the realised laws to all lotteries on `[0, 1]` (Section 3, step
 (H)); `AdditiveOuter` is applied as stated, after an extension of the multipliers (Section 5.1);
 `QuasiArithRepSeq`, `InvariantGeneratorScale` and `InvariantGeneratorShift` are used by no proof of
-this note. The restricted scaling result that `FirstTheoremIP34E` needs is proved directly
-(Section 6, about 250 lines of Lean).
+this note (the first two are premises of the claim `FirstTheoremIP`, so its refutation uses them).
+The restricted scaling result that `FirstTheoremIP34E` needs is proved directly
+(Section 6, about 250 lines of Lean). Since 25 December 2026 all five are theorems
+(`quasiArithRepSeq_holds`, `quasiArithRepLottery_holds`, `invariantGeneratorShift_holds`,
+`invariantGeneratorScale_holds`, `additiveOuter_holds`;
+`SafeAgents/Axiomatics/ClassicalProofs*.lean`); they stay as arguments of the statements, and the
+versions without them have the suffix `_uncond`.
 
 ## 2. The values on the Round domain, and the realisation lemmas
 
@@ -152,7 +159,7 @@ profile at the state. Then:
   changes `S / (1 + S)`, which lies in `[0, 1)`, by less than 1. Continuity: for `δ < 1 − γ_C`
   two profiles within `δ` (`NearProfile`) pair entries 1 with entries 1 (V3), so `k` stays and `S`
   is continuous.
-- (I3a), even (I3b): the order of the powers is the lexicographic order of `(k, S)`, since
+- (I3a), and (I3b) by hand: the order of the powers is the lexicographic order of `(k, S)`, since
   `S / (1 + S) < 1`; replacing a common entry adds the same to both `k` or to both `S`.
 - (I4a): with `GACSim` the old goals keep their capabilities under `addGoal`; an entry 0 changes
   neither `k` nor `S`.
@@ -164,24 +171,26 @@ profile at the state. Then:
   `n`, so `f γ_C ≤ 0 = f 0`, against `StrictMonoOn f`.
 
 So the hypotheses of the first three parts hold and `IPSeparable` fails; `IPConvex` and `IPPower`
-imply the separable form and fail too. Since Q1 for sequences, Q2 and Q3 are true (the checks
-of 14 December 2026 recorded with their statements), `FirstTheoremIP` is false. In Lean,
-`¬ FirstTheoremIP` would need proofs of the three named hypotheses; the finding is stated without
-them (Section 9, step T2). The third part also fails with separability (`FindingIPPowerCounter`,
-[stated in Lean]); the fourth part holds emptily (`ConflictI7Coverage`, [proved in Lean], step
-U8). The docstring of `FirstTheoremIP`, which says that the third and fourth parts are not
-theorems, leaves out that the first two are not either.
+imply the separable form and fail too. Since Q1 for sequences, Q2 and Q3 are true (all proved),
+`FirstTheoremIP` is false [proved in Lean, without a hypothesis: `not_firstTheoremIP_uncond`,
+`Trial/Power/Axioms/FirstIPVerdictUncond.lean`]; the finding itself is stated without the claim
+(Section 9, step T2). The third part also fails with
+separability (`FindingIPPowerCounter`, [proved in Lean], at `γ_h = 1/2`); the fourth part holds
+emptily (`ConflictI7Coverage`, [proved in Lean], step U8). The docstring of `FirstTheoremIP`
+records these findings (Section 12).
 
 **Why the paper's argument fails.** Debreu's theorem (Q1 for sequences) asks a product of
 connected sets; the realised profiles of a size are `{1} × V₀ⁿ`, with `V₀` not connected.
 
-**A possible corrected first part** [a sketch; open]: with (I7-S) added, on the profiles with `k`
+**A corrected first part** (`FirstTheoremIP7S`, ruling 97) [proved in Lean from Q1 for sequences:
+`firstTheoremIP7S`, by the route of `notes/phase-a-ip-findings.md`, Section 6]. The sketch made
+here before that proof: with (I7-S) added, on the profiles with `k`
 entries 1, Q1 for sequences on `[0, γ_C]ⁿ` (`n ≥ 3` by entries 0 and (I4a)) gives an additive form
 for each `k`; a uniqueness lemma for additive generators (Q1 as stated has no uniqueness clause)
 glues the sizes; (I7-S) with static components (V5) relates the forms for different `k`. The
 lexicographic model fails (I7-S) (`k = 2`: `2 k(m) + T(2S) ≠ k(m) + T(S) + 2` in general,
-`T(S) = S / (1 + S)`), so it does not refute this candidate. Whether the pieces glue is not
-checked (point 1 of Section 11). By ruling 97 the candidate is stated on the Round domain.
+`T(S) = S / (1 + S)`), so it does not refute this candidate. By ruling 97 the
+candidate is stated on the Round domain.
 
 ## 5. `FirstTheoremIP4S`
 
@@ -212,6 +221,8 @@ Counterexample. For `C` with (C1a) to (C6a), write `γ = γ_C`; take an integer
 But the profiles `{1, 1}` and `{1, x}` force `λ = 1` and `φ′ = φ` on `[0, γ]` for any `λ`, `φ′`
 of `IPLogFormConvex`; a convex `φ′` with these values has `φ′ 1 ≥ 1/2 + (k / 2γ)(1 − γ) > 1`,
 against `φ′ 1 = 1`. With the paper's capability and `γ_h = 1/4`: `φ x = 8 x²` on `[0, 1/4]`.
+Hence `¬ FirstTheoremIP4S`, without a hypothesis since Q3 is proved (`not_firstTheoremIP4S'`,
+`Trial/Power/Axioms/FirstIPVerdictUncond.lean`, 24 December 2026).
 
 ### 5.3 Part 2 corrected [proved in Lean]
 
@@ -219,8 +230,9 @@ against `φ′ 1 = 1`. With the paper's capability and `γ_h = 1/4`: `φ x = 8 x
 capability `c < 1` that occurs (on the Round domain: on `[0, γ_C]`). Proof: (I5a) on the realised
 profiles `{1, x, y}` and continuity give `φ(m − δ) + φ(m + δ) ≥ 2 φ m` on `[0, γ_C]`, so `φ` is
 convex there; if it were affine on a subinterval, a transfer inside it would keep `∑ φ`, against
-(I5a). On the SemiMarkov domain the printed part 2 is expected to hold [a sketch], since there the
-transfers fill `[0, 1]`.
+(I5a). On the SemiMarkov domain the printed part 2 holds with the premise (C01), that the
+capabilities lie in `[0, 1]` (`smFirstTheoremIPC01`, [proved in Lean] from Q1 for sequences and
+for lotteries and Q3).
 
 ## 6. `FirstTheoremIP34E`: holds as stated [proved in Lean: `firstTheoremIP34E`]
 
@@ -257,18 +269,20 @@ here.
 `IPSumFormGen` covers every human `h` of a member of `coverageDomain`, including one without goals
 (value `F 0`); `coverageDomain` asks coverage only of relevant humans, and `HumanModel.par` makes a
 human relevant in the product only where it is relevant in both components
-(`Trial/Parallel/Product.lean`). Take component 1 with `h` relevant at a terminal state `x₁` that
-lies in `k` goals, and component 2 with one terminal state `r` at which `μ h` has no goals and is
+(`SafeAgents/Models/Domains/Parallel/Product.lean`). Take component 1 with `h` relevant at a
+terminal state `x₁` that lies in `k` goals, and component 2 with one terminal state `r` at which
+`μ h` has no goals and is
 not relevant. The side conditions of (I7-S) and (I7-Z) hold (for (I7-Z): the goal part of
 `DecidedAtOnceFor` is empty, its event part holds if no draw starts at the terminal state `r`,
 and no event is pending at the terminal state `x₁`). The pair has no goals for
 `h`, so `F 0 = F(k f 1) + F 0` for every `k`, against `StrictMonoOn F (Set.Ioi 0)`. Hence the
 separable form contradicts (I7-S) and (I7-Z) on `coverageDomain`, for every `I`; both parts hold
 emptily. The instance (the two members, the matching, the times, and the product in
-`coverageDomain`) is to be checked in Lean. Also `Real.logb 2 0 = 0`, so the paper's own power
-fails (I7-S) of the general layer at such a pair for `k ≥ 2`.
+`coverageDomain`) is checked in Lean (`FindingIPZEmpty`). Also `Real.logb 2 0 = 0`, so the
+paper's own power fails (I7-S) of the general layer at such a pair for `k ≥ 2`.
 
-*Correction* [proposed]: (I7-Z) and (I7-S) of the general layer only for `h` relevant at `x₁` and
+*Correction* (now the claim `FirstTheoremIPZRel`, open; Section 12): (I7-Z) and (I7-S) of the
+general layer only for `h` relevant at `x₁` and
 `μ h` relevant at `r`, as the SemiMarkov reading `AxiomI7ZSM` asks `h ∈ σ₁.humans`.
 
 ## 8. Domains
@@ -279,20 +293,26 @@ fails (I7-S) of the general layer at such a pair for `k ≥ 2`.
 `RoundIPObject` on `RoundModel`), except `FirstTheoremIPZ`, which is on the general layer. On the
 SemiMarkov domain:
 
-- GAC: the claim is `SMFirstTheoremGAC` ((S4), `Trial/Power/SemiMarkovReadings.lean`, line 349)
+- GAC: the claim is `SMFirstTheoremGAC` ((S4), `Trial/Power/SemiMarkovReadings.lean`)
   with other readings, (C1c), (C2a), (C3-t), (C4-t), (C5a) for each duration, since (C1c) conflicts
-  with (C3) read at states (M2) and (C4a) with (C3-t) (M3). A step of duration 0 gives `f` [a
+  with (C3) read at states (M2) and (C4a) with (C3-t) (M3). As stated it holds emptily: no object
+  meets (C1c), (C2a) and (C5a) there (`not_axiomsC1cC2aC5aSM`). With (C4-t) and (C5a) read on the
+  steps at the end of the event it is `SMFirstTheoremGACEnd`, proved (`smFirstTheoremGACEnd`)
+  without use of its two named hypotheses. The sketch: a step of duration 0 gives `f` [a
   sketch]: (C1c) makes compound steps of duration 0 equal to their reduced step, which with (C5a)
   gives the independence of the lottery theorem; the values fill `[0, 1]`, so
   `QuasiArithRepLottery` applies with `S = [0, 1]` and no extension. Sure steps of durations
   `d₁ + d₂` multiply the factors, and `AdditiveOuter` (after a change of variable) gives
   `a_d = aᵈ`.
-- IP, first and second part: the values fill `[0, 1]`; the argument of the paper is expected to
-  hold there [a sketch]. The result differs from the Round domain, so by ruling 82 (c) it is to be
-  stated there; it is not yet stated.
-- `FirstTheoremIP4S`: part 2 as printed is expected to hold (Section 5.3).
+- IP, first part: stated there as `SMFirstTheoremIPSep` and false under its named hypotheses
+  (`not_smFirstTheoremIPSep`), since the axioms of the level C bind the values on the timed part
+  only; with the premise (C01), that the capabilities lie in `[0, 1]`, it is proved, without
+  (I7-S) (`smFirstTheoremIPSepC01`, from Q1 for sequences and for lotteries and Q3). The result
+  differs from the Round domain (ruling 82 (c)). The second part without (I7-S) is not stated.
+- `FirstTheoremIP4S`: with (C01), part 2 holds as printed (`smFirstTheoremIPC01`; Section 5.3).
 - `FirstTheoremIP34E`: sure waits of every duration give the factors `e^{−ω d}`, which fill
-  `(0, 1]`, so no random gadget is needed ((S5); `FirstTheoremIPZ` (b), once corrected).
+  `(0, 1]`, so no random gadget is needed ((S5): `findingI6dPowerSMMono`, for the sum form with `f`
+  strictly increasing on `[0, 1]`; `FindingI6dPowerSM`, without that premise, is false).
 - Weights and readings: individual power is not weighted, and the forms sum over the goals of one
   human; the positive weights of the counted players (ruling 85 (b)) enter at level P, not here.
   Neither reading of T is read by GAC or IP. Durations of any law enter GAC only through the
@@ -528,7 +548,7 @@ every `C` with (C1a) to (C6a), the paper's capability among them by T5; T7's hyp
 some `I`). T7 is stated for every family of rules, which `FirstTheoremIPZ` is a case of. That the
 statements T2 and T4 refute are false needs one such `C`, the paper's capability (T5). The corrected
 part 2 of Section 5.3 is proved (about 65 lines with F7; the T3 paragraph above); the Round
-candidate of Section 4 (ruling 97) is a statement, its proof open.
+candidate of Section 4 (ruling 97) is proved since (`firstTheoremIP7S`; Section 11, point 1).
 
 **What would change the plan.** `RoundModel.WF` asks the laws of the form, goal lists without
 repetition, joint laws for the believed behaviours (which may depend on the goal, as R3 uses) and
@@ -551,8 +571,9 @@ a proof.
 ## 11. Points for the user
 
 1. **Proposition 2, first part, on the Round domain.** The paper's claim that (I1) to (I4) give
-   the separable form is false there (Section 4), because of the gap in the capabilities; it is
-   expected to hold on the SemiMarkov domain, where ruling 82 (c) asks it to be stated. Options:
+   the separable form is false there (Section 4), because of the gap in the capabilities; on the
+   SemiMarkov domain, where ruling 82 (c) asks it to be stated, it holds with the premise (C01)
+   and fails without it (Section 8). Options:
    (a) on the Round domain, record the finding only; the corrected statements keep the separable
    form as a hypothesis, as `FirstTheoremIP4S` and `FirstTheoremIP34E` already do;
    (b) as (a), and also state a Round candidate in which (I7-S) is added to (I1) to (I4).
@@ -581,8 +602,8 @@ before. The other marks are those of this note.
 - `FirstTheoremIP` (`Trial/Power/Axioms/FirstTheorems.lean`): the docstring says that the first
   and second parts fail too (Section 4), and names `FirstTheoremIP7S`; the statement is unchanged.
 - `FirstTheoremIP7S` (new, ruling 97): `QuasiArithRepSeq`, (C1a) to (C6a), (I1a) to (I4a) and
-  (I7-S) give `IPSeparable` on the Round domain; open [a sketch]. Q1 for sequences is the only
-  named hypothesis that the sketch of Section 4 uses.
+  (I7-S) give `IPSeparable` on the Round domain; open on that day, proved since
+  (`firstTheoremIP7S`). Q1 for sequences is its only named hypothesis.
 - `FirstTheoremIP4S`: the docstring says that its second part is false on the Round domain
   (Section 5.2) and is kept for the SemiMarkov domain (ruling 98); the statement is unchanged.
   `FirstTheoremIP4SRound` (new, ruling 98): the same hypotheses, the first part unchanged, the
@@ -644,6 +665,10 @@ under the standing rule of `HANDOVER.md`, Section 7; item 4 by ruling 100.
 - *Q2* (item 1, option (b)): `FindingI6aPowerSM`, `FindingI6aPowerWC` and `FindingI6dPowerSM`
   take no named hypothesis for the scaling step; their docstrings say that it is to be proved
   directly, as steps 2 to 4 of Section 6 do with F2 and F3 (`SafeAgents/Axiomatics/Steps.lean`).
+  As stated the three are false, since their sum forms do not ask `f` increasing
+  (`not_findingI6aPowerSM`, `not_findingI6aPowerWC`, `not_findingI6dPowerSM`); with `f` strictly
+  increasing on `[0, 1]` they are proved (`findingI6aPowerSMMono`, `findingI6aPowerWCMono`,
+  `findingI6dPowerSMMono`).
 - *Level C* (item 2, option (b)): `SMGACPowForm` and `TickGACPowForm` (new):
   `C = (E a^(τ_g − t))^s` with `s > 0` and `0 < a < 1` at the start states of admissible
   situations, which is `SMGACForm` (`TickGACForm`) with `f x = x^(1/s)` [by hand]; `s = 1` is the
@@ -652,7 +677,7 @@ under the standing rule of `HANDOVER.md`, Section 7; item 4 by ruling 100.
   "a power": the counter-model of item 2 needs `f` not a power, and with `C` a power of formula
   (1) in time a wait scales `C` and the capabilities at a pair of (I7-Z) multiply [a sketch].
   `f = id` is the case `s = 1`, the form that (CF), (CR) and (CD) of
-  `notes/power-axiomatics.md`, Section 2, select on the Round domain.
+  `notes/power-axiomatics.md`, Section 2, select on the Round domain [by hand].
 - *`Adm` against `ParAdm`* (item 3, option (a)): `SMIPSumFormPar` and `TickIPSumFormPar` (new):
   the sum form at the pairs of the proviso of every `ParAdm` product of (I7-Z), over the goals
   of the human in the product. `SMZ2` and `TickZ2` take it.
@@ -663,7 +688,11 @@ under the standing rule of `HANDOVER.md`, Section 7; item 4 by ruling 100.
   `coverageDomain` a relevant human has a goal that contains the state, of capability 1 (`gac` is
   1 in the goal), so its sum is at least `f 1` [by hand]. A conclusion at every positive sum
   would fail [a sketch]: a human that is not relevant can have a sum in `(0, f 1)`, where (I7-Zr)
-  and (I7-Sr) leave `F` free.
+  and (I7-Sr) leave `F` free. *Doubt* (24 December 2026) [by hand]: `coverageDomain` asks nothing of
+  the record's own policies (`H.cond`, `H.joint`), so capabilities outside `[0, 1]` seem possible
+  and the statement may be false as it stands. Repairs to consider: the record's policies well
+  formed, as `IsSemiMarkov` asks, or the conclusion only where the capabilities lie in `[0, 1]`;
+  neither is stated in Lean.
 - *Codes* (item 6): (I7-Zr) for `AxiomI7ZGenRel` and (I7-Sr) for `AxiomI7SGenRel`, in
   `notes/power-axiomatics.md`, Section 2.
 

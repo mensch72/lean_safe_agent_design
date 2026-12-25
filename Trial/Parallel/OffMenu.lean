@@ -38,7 +38,7 @@ which the product gives the fixed wait 1), component 1's is 0 (`world₁_cap_fal
 (`prod_cap_pair`).  The further repairs, with both goals in the goal sets, are
 `parA_decided_cap_of_carrier` and its primed form (proved, in
 `SafeAgents/Power/Axioms/ParDecidedCap.lean`) and `parA_pair_ge_of_carrier` and its primed form
-(stated without proof).
+(proved, in `SafeAgents/Power/Axioms/ParPrimeTick.lean` and `ParPrimeSemiMarkov.lean`).
 -/
 
 namespace SafeAgents

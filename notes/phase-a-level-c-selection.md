@@ -4,8 +4,9 @@ Draft of 17 December 2026, for ruling 101 (`DECISIONS.md`), written before any p
 35 and 37): statements only, for the user's review. Asked whether the axioms that fix `f` of
 plan task 3.8 (d) mean `f = id` or `f` a power, the user asked for "an axiomatic approach here
 with axioms and candidates, instead of settling on one candidate only", and chose "Axioms, then
-restate". The Lean file is `Trial/Power/LevelCSelection.lean` (all proofs `sorry`, every claim a
-`def … : Prop`); names below are written without `SafeAgents.`. Frame: rulings 46, 82 to 85, 99
+restate". The Lean file is `Trial/Power/LevelCSelection.lean` (at that date all proofs `sorry`,
+every claim a `def … : Prop`; today it has no `sorry`); names below are written without
+`SafeAgents.`. Frame: rulings 46, 82 to 85, 99
 (rule 8a), 100, 101; `notes/phase-a-gac-ip.md`, Sections 8 and 12; `notes/power-axiomatics.md`,
 Section 2, where (CF), (CR) and (CD) select `f = id` on the Round domain.
 
@@ -32,7 +33,8 @@ wave 9); the claims below stay as stated.
 The repair (17 December 2026, S3QG): with the next start state read at the end of the event
 (`nextLawEnd`, `SafeAgents/Power/Axioms/LevelCEnd.lean`), (C1c), (C2a), (C3-t), (C4-t-End) and
 (C5a-End) are met on both domains (`exists_axiomsC1cC2aC3tC4tC5aEnd_Tick`, `…_SM`,
-`LevelCEndSat.lean`); the claims are restated with it in `Trial/Power/LevelCEnd.lean`, open.
+`LevelCEndSat.lean`); the claims are restated with it in `Trial/Power/LevelCEnd.lean`, open at that
+date (for the first theorems see wave 11, S3SC, below).
 Wave 10 (18 December 2026): `FindingC4aC3tEnd` and `FindingC4aC3tSMEnd` are proved
 (`findingC4aC3tEnd`, `findingC4aC3tSMEnd`, moved to `SafeAgents/Power/Axioms/LevelCEndFind.lean`):
 the counter-situation of `FindingC4aC3t` (`domQBTimeC`) has events that end at start states
@@ -72,7 +74,7 @@ sure wait of one unit before the gadget with chains (`TickWaitGadget.sit`,
 of law 1, so a wait of one unit multiplies `lawCap` by `φ(1)`; `d ≥ 0` follows from the clause
 `not_past`, and no bound `d ≤ 1` is used. So on the Tick domain, under (C1c), (CD-tr) gives
 (CD-t), and it is strictly stronger (`selCCandLogPer_verdictCDtr`). The ten statements on the
-operations (Section 1 and Section 7) stay open.
+operations (Section 1 and Section 7) are decided below.
 Wave 11 (18 December 2026, S3SC): `SMFirstTheoremGACPowEnd`, `SMFirstTheoremGACIdEnd`,
 `TickFirstTheoremGACIdEnd`, `FindingCRtSMEnd` and `FindingCRtTickEnd` are proved
 (`smFirstTheoremGACPowEnd`, …, `findingCRtTickEnd`, `Trial/Power/LevelCEnd.lean`). Under (C1c),
@@ -94,6 +96,13 @@ forms alone (`findingI6aPowerSMCDtEnd_of_form`, …, `tickP8ZCDtrEnd_of_form`); 
 their premises. The four with (CD-t) on the Tick domain (`FindingI6aPowerWCCDtEnd`,
 `TickZ2CDtEnd`, `FindingP5aExpWCCDtEnd`, `TickP8ZCDtEnd`) stay open: their premise, the restated
 first theorem, is false, and their versions with (CD-tr) follow.
+*Since*: the claims on (I6a) and (I6d) are decided. The premises `FindingI6aPowerSM`,
+`FindingI6dPowerSM` and `FindingI6aPowerWC` are false (`not_findingI6aPowerSM`,
+`not_findingI6dPowerSM`, `not_findingI6aPowerWC`), and so are the six restated claims, given
+`QuasiArithRepLottery` and Q3 (`not_findingI6aPowerSMCDtEnd`, …,
+`SafeAgents/Power/Axioms/I6VerdictsClaim.lean`): the sum form does not ask that `f` increases. With
+`f` strictly increasing on `[0, 1]` all nine are proved (`findingI6aPowerSMMono`, …,
+`findingI6aPowerWCCDtEndMono`). The claims on (I7-Z), (P5a) and (P8-Z) stay open.
 Wave 11 (18 December 2026, S3SF): of the ten statements on the operations,
 `TickModel.delay_sureWait` and `SemiMarkovModel.delay_sureWait` are proved as stated (the clock `hc`
 is not needed). On the old states a delay, a risk of failure and the two copies of `shiftCopy`
@@ -110,6 +119,9 @@ of the situation of `M` and a goal of a counted human, under which the path laws
 lead out of the domain stay open: admissibility is not known to give the laws `M.WF` that the lemmas
 on the images ask; with `M.WF` as a further hypothesis the two on a delay are proved
 (`TickModel.levelCOps_delay_sit_adm_of_wf`, `SemiMarkovModel.delay_timedSit_adm_of_wf`).
+*Since* (18 December 2026, S3SH): the five are proved as stated, without `M.WF` (`delay_sit_adm`,
+`failRisk_sit_adm`, `randWait_sit_adm`, `SafeAgents/Power/Axioms/LevelCOpsAdmClaim.lean`;
+`delay_timedSit_adm`, `failRisk_timedSit_adm`, `LevelCOpsAdmSMClaim.lean`).
 
 ## 1. The operations
 
@@ -155,12 +167,20 @@ read inside one situation, as relations, as `SMGACStep` and the wait of (I6-D)
   one situation, the second reading of "timing of risk", a candidate axiom beside the first. The
   first gives it (`axiomCRtOneSM_of_axiomCRtSM`, `axiomCRtOneTick_of_axiomCRtTick`, proved), and
   (C1c) gives it, the two laws of the hitting time being equal (claims `FindingCRtOneSM`,
-  `FindingCRtOneTick`) [by hand].
+  `FindingCRtOneTick`) [proved: `findingCRtOneSM`, `findingCRtOneTick`].
 
 ## 3. The claims, with the hand derivations
 
 Each claim takes the named hypotheses of the first theorem it goes through (rule 8a): Q1
 (`QuasiArithRepLottery`) and Q3 (`AdditiveOuter`) on the SemiMarkov domain, Q1 on the Tick domain.
+
+**What Lean says of them.** As stated, the claims of this section with (C1c), (C2a) and (C5a) among
+the hypotheses hold emptily, since no object meets the three (status at the top). What the
+derivations below concern is their version with the steps read at the end of the event, on which the
+first theorems of the level C are proved (`smFirstTheoremGACEnd`, `tickFirstTheoremGACEnd`). In that
+version `SMFirstTheoremGACPow`, `SMFirstTheoremGACId`, `TickFirstTheoremGACId`, `FindingCRtSM` and
+`FindingCRtTick` are proved (`smFirstTheoremGACPowEnd`, …, `findingCRtTickEnd`), and
+`TickFirstTheoremGACPow` is false, given Q1 (`not_tickFirstTheoremGACPowEnd`).
 
 **(i) A step common to all** [a sketch]. By `SMFirstTheoremGAC` (`TickFirstTheoremGAC`) there are
 `f`, `a` with `f(C) = c`. The values of `C` lie in `[0, 1]`: `C ≤ 1` by (C3-t); `C ≥ 0` since a
@@ -168,7 +188,7 @@ negative value and the value 1 would, by (C5a) along the mixtures of two steps o
 the intermediate value theorem, give the value 0 at a state of positive probability, against
 (C2a). So `C = f⁻¹(c)`.
 
-**`SMFirstTheoremGACPow`**: the level C with (CD-t) gives `SMGACPowForm` [by hand, open].
+**`SMFirstTheoremGACPow`**: the level C with (CD-t) gives `SMGACPowForm` [by hand].
 (ii) At a sure wait, `c(x₀) = a^d c(x)`, so `f(C(x₀)) = a^d f(C(x))`. (iii) With `x` in the
 goal (`C(x) = 1` by (C3-t); realised by `SemiMarkovModel.delay_sureWait`), `f(φ(d)) = a^d`, so
 `φ(d) = f⁻¹(a^d)`, and `φ` maps `[0, ∞)` onto `(0, 1]`. (iv) The values `C(x)` at the states
@@ -184,29 +204,33 @@ durations 0 and 1 give in (iii) only `φ(0) = 1` and `φ = φ(1) = f⁻¹(a)`, a
 `f(φ u) = a f(u)`; the waits of `k` units give `φ^k`, no more. A log-periodic `f` meets this.
 Take `ψ(v) = v (1 + ε sin(2π ln v / ω))` with `a = e^(−ω)` and `ε = ω / (2 (ω + 2π))`: `ψ` is
 continuous and strictly increasing on `[0, 1]` (`ψ' ≥ 1 − ε (1 + 2π/ω) > 0`), `ψ(0) = 0`,
-`ψ(1) = 1`, and `ψ(a v) = a ψ(v)`. The candidate `C = ψ(c)` (`selCCandLogPer`) meets (C1c),
-(C2a), (C3-t), (C4-t) and (C5a) on the Tick domain (it has `TickGACForm` with `f = ψ⁻¹`, as every
+`ψ(1) = 1`, and `ψ(a v) = a ψ(v)`. The candidate `C = ψ(c)` (`selCCandLogPer`) meets (C1c), (C2a),
+(C3-t), (C4-t) and (C5a) on the Tick domain, the steps read at the end of the event (proved for
+`ω = 1`, `LevelCEndLP.levelCEndLogPerGAC`; it has `TickGACForm` with `f = ψ⁻¹`, as every
 such transform does, `notes/phase-a-gac-ip.md`, Section 12, item 2) and (CD-t) with `φ(1) = a`.
 It has not `TickGACPowForm`: at the laws that hit at time 0 with probability `q` and never else,
 `C = ψ(q)`; `ψ(q)/q` stays in `[1 − ε, 1 + ε]` and is not constant, which no `q^(s−1)` does.
-Stated as `FindingCDtTickNotPow` [stated in Lean]; so the claim fails wherever Q1 holds. The
+Stated as `FindingCDtTickNotPow`, which is false, since as stated no object meets (C1c), (C2a) and
+(C5a) (`not_findingCDtTickNotPow`); so the claim itself holds emptily (`tickFirstTheoremGACPow`),
+and its version at the end of the event fails, given Q1. The
 (M8) gadget of `FindingI6aPowerWC` is a *random* wait, which suggests a way out (Section 6).
 
 **`SMFirstTheoremGACId`**, **`TickFirstTheoremGACId`**: the level C with (CF-t) gives
-`SMGACIdForm` (`TickGACIdForm`), `C = E a^(τ_g − t)`, the form with `f = id` [by hand, open].
+`SMGACIdForm` (`TickGACIdForm`), `C = E a^(τ_g − t)`, the form with `f = id` [by hand].
 (ii) At a risk `1 − p` before `x`, `c(x₀) = p c(x)`, so `f(C(x₀)) = p f(C(x))`. (iii) With `x`
 in the goal (realised by `…FailRiskFailRisk` for every `p ∈ (0, 1]`), (CF-t) gives `f(p) = p`;
 with `f(0) = 0`, `f = id` on `[0, 1]`. Algebraic, no functional equation; the same on both
 domains, since the event of the risk has duration 0. Q3 enters only through `SMFirstTheoremGAC`.
 
-**`FindingCRtSM`**, **`FindingCRtTick`**: the level C gives (CR-t) [by hand, open]. By (i),
+**`FindingCRtSM`**, **`FindingCRtTick`**: the level C gives (CR-t) [by hand]. By (i),
 `f(C(x₀)) = a^d p f(C(x))` and `f(C(y₀)) = p a^d f(C(y))`, and `f` is injective on `[0, 1]`.
 
 ## 4. The verdict matrix
 
 The candidates are capability objects over ℝ built on `selCPaper ω`, the EMPO paper's capability
 (`paperGAC`) with the rate `ω > 0` for every person, `c = E e^(−ω τ)` on these domains [by hand]:
-`selCPaper ω` (`f = id`); `selCCandPow ω s`, `c^s` with `s ≠ 1`; `selCCandNonPow ω`, `g⁻¹(c)` for
+`selCPaper ω` (`f = id`); `selCCandPow ω s`, `c^s` with `s > 0`, `s ≠ 1`; `selCCandNonPow ω`,
+`g⁻¹(c)` for
 `g(x) = (x + x²)/2` (the counter-model of `notes/phase-a-gac-ip.md`, Section 12, item 2); and
 `selCCandLogPer ω`, `ψ(c)` as in Section 3. Verdicts [proved in Lean as `…_verdictSM`,
 `…_verdictTick`, wave 11]:
@@ -246,9 +270,10 @@ SemiMarkov domain (`SMZ2` had Q3 already), Q1 on the Tick domain (`TickZ2` keeps
   Each follows from its original and `SMFirstTheoremGACId` [by hand]: `SMGACIdForm` is
   `SMGACPowForm` with `s = 1`.
 - Tick: `FindingI6aPowerWCCDt`, `TickZ2CDt`, `FindingP5aExpWCCDt`, `TickP8ZCDt`; beside them
-  the same with (CD-tr) (ruling 104, Section 7, suffix `CDtr`). Open, the route
-  through the originals closed by `FindingCDtTickNotPow`. `TickZ2CDt` is expected to fail
-  [a sketch]: with `C = ψ(c)`, `I = λ ld ∑ (ψ⁻¹ C)^ζ` meets (I7-Z) at the pairs (the values `c`
+  the same with (CD-tr) (ruling 104, Section 7, suffix `CDtr`). As stated they hold emptily
+  (`tickZ2CDt`, …); for their versions at the end of the event see the status at the top. Of these
+  `TickZ2CDtEnd` is expected to fail [a sketch]: with `C = ψ(c)`, `I = λ ld ∑ (ψ⁻¹ C)^ζ` meets
+  (I7-Z) at the pairs (the values `c`
   multiply there), while the conclusion asks `λ' ld ∑ C^ζ'`.
 
 ## 6. Points for the user
@@ -265,7 +290,8 @@ SemiMarkov domain (`SMZ2` had Q3 already), Q1 on the Tick domain (`TickZ2` keeps
    the powers merge with `ζ` at the level I (`∑ (c^s)^ζ = ∑ c^(sζ)`, as in Section 2 of
    `notes/power-axiomatics.md`), so (CD-t) may suffice for the levels I and P [a sketch].
 3. *The named hypotheses* (settled by ruling 106: kept as hypotheses; Section 5): the restated statements take Q1 (and Q3), a departure
-   from "nothing else changes" by rule 8a; without them a proof would have to prove Q1.
+   from "nothing else changes" by rule 8a; without them a proof would have to prove Q1
+   (Q3 is a theorem since 24 December 2026, `additiveOuter_holds`).
 4. *Operations as relations* (settled by ruling 107: relations, as in the responsibility library;
    Section 1): a construction of a wait on every timed situation would
    add a chance mover to the signature; the relations with the model operations avoid it.
@@ -288,8 +314,9 @@ The user chose option (a) of point 1 of Section 6. Statements in `Trial/Power/Le
   [stated in Lean; status: wave 11, S3SF, at the top].
 - **(CD-tr)** (`AxiomCDtrTick`): there is `φ` with `C(x₀) = φ(q) C(x)` at every such wait; the law
   of the wait is fixed by `q`.
-- **`TickFirstTheoremGACPowRand`**: the level C with (CD-tr) gives `TickGACPowForm` [by hand,
-  open]. (i) As in Section 3, `C = f⁻¹(c)`. (ii) `c(x₀) = m(q) c(x)`, `m(q) = 1 − q (1 − a)`.
+- **`TickFirstTheoremGACPowRand`**: the level C with (CD-tr) gives `TickGACPowForm` [by hand; proved
+  in Lean with the steps read at the end of the event, `tickFirstTheoremGACPowRandEnd`]. (i) As in
+  Section 3, `C = f⁻¹(c)`. (ii) `c(x₀) = m(q) c(x)`, `m(q) = 1 − q (1 − a)`.
   (iii) With `x` in the goal, `φ(q) = f⁻¹(m(q))`; `m` maps `[0, 1]` onto `[a, 1]`, so the factors
   fill `[b, 1]`, `b = f⁻¹(a) ∈ (0, 1)`. (iv) The values before such waits fill `[0, 1]` ((M6)), so
   `f(v u) = f(v) f(u)` for `v ∈ [b, 1]`, `u ∈ [0, 1]`. (v) Every `v ∈ (0, 1]` is `w^k` with
@@ -301,7 +328,8 @@ The user chose option (a) of point 1 of Section 6. Statements in `Trial/Power/Le
   in Lean, `findingCDtrCDtTick`, wave 11]: a sure wait of duration 0 keeps the law (factor 1), and
   one of a unit has the law of the wait with `q = 1` before a state with the law of `x` (factor
   `φ(1)`), every law of a hitting time being realised [a sketch]. The converse fails under the level
-  C (`ψ`). So under (C1c) (CD-tr) is strictly stronger than (CD-t) on the Tick domain; both stay as
+  C read at the end of the event (`ψ`, given Q1). So under (C1c) (CD-tr) is strictly stronger than
+  (CD-t) on the Tick domain; both stay as
   candidate axioms, with their verdicts (no axiom replaces another).
 - **Verdicts** (`…_verdictCDtr`; the column CD-tr Tick of Section 4) [by hand; proved in Lean, wave
   11]: `f = id` and the powers meet (CD-tr); `g⁻¹` fails it already at `q = 1`. `ψ` fails it: with

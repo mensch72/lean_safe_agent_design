@@ -13,7 +13,7 @@ General facts used by `Trial/Mind/InferenceFixed.lean` and `Trial/Mind/Inference
   `normalise_isPosteriorOf_meas` (the normalisation of a list is a posterior of it, and of a
   multiple of it, that is non-negative as a measure); `isProb_of_posterior` (a posterior of a
   measure of positive mass is a probability); `pendingBelief_toFinsupp` (the pending belief as a
-  part of the law of the draw); `map_fst_fibre_snd_apply`; `isProb_of_posterior_fibre` (a memory
+  part of the law of the draw); `fst_fibre_mass_apply`; `isProb_of_posterior_fibre` (a memory
   that occurs, if it is the belief given the memory, is a probability).
 * **Means over weighted lists.**  `expect_zero_fun`, `smul_expect`, `expect_filter_ite`,
   `expect_eq_weight_smul`; `exists_of_bind_ne_zero`.
@@ -247,7 +247,7 @@ pair.
 * `x`: the state
 
 The result is `Meas.map Prod.fst (fibre Prod.snd j μ) x = j (x, μ)`. -/
-theorem map_fst_fibre_snd_apply [Semiring K] {Mem : Type} [DecidableEq Mem] (j : Meas K (X × Mem))
+theorem fst_fibre_mass_apply [Semiring K] {Mem : Type} [DecidableEq Mem] (j : Meas K (X × Mem))
     (μ : Mem) (x : X) : Meas.map Prod.fst (fibre Prod.snd j μ) x = j (x, μ) := by
   classical
   rw [map_fibre_apply, Finsupp.linearCombination_apply, Finsupp.sum,
@@ -278,11 +278,11 @@ theorem isProb_of_posterior_fibre [Field K] [LinearOrder K] [IsStrictOrderedRing
     (b : Meas K X) (hb : IsPosteriorOf b (Meas.map Prod.fst (fibre Prod.snd o z.2))) :
     Meas.IsProb b := by
   have hj : Meas.NonNeg (Meas.map Prod.fst (fibre Prod.snd o z.2)) := fun x => by
-    rw [map_fst_fibre_snd_apply]
+    rw [fst_fibre_mass_apply]
     exact ho _
   have hM : Meas.mass (Meas.map Prod.fst (fibre Prod.snd o z.2)) ≠ 0 := fun h0 => by
     have := apply_eq_zero_of_mass_zero _ hj h0 z.1
-    rw [map_fst_fibre_snd_apply] at this
+    rw [fst_fibre_mass_apply] at this
     exact hz this
   exact isProb_of_posterior _ _ hj hM hb
 
