@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 18:14 UTC)
+## Resume here (25 December 2026, 18:39 UTC)
 
 - **State.** `main` is at merge batch 40 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -18,20 +18,24 @@ Keep this file current: update it whenever the state changes, and push.
   to the user is open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
-  S6A (families of models of partial scope, task 6.1, brief `families.md`), S6D (a player that
-  stands for several humans or a group, task 6.6, brief `entities.md`), AU9 (audit of the newest
-  files of the pool of candidate axioms and of Stage 9, brief `audit-9.md`); the briefs are in
-  `drafts/briefs-2026-12-24/`. The main session works on the comparison with Klyubin's empowerment
-  (next paragraph). The helper sessions A and B are idle. After a usage limit the container is new:
-  the hourly scheduled task "Wave 12 watchdog" (minute 3, three minutes after the resets at the full
+  no agent. S6A (families of models of partial scope, task 6.1), S6D (a player that stands for
+  several humans or a group, task 6.6) and AU9 (audit of the newest pool files and of Stage 9) have
+  handed back at 18:25 to 18:40 UTC; their files lie in the main checkout, not committed, their
+  reports in `drafts/task-s6a/`, `drafts/task-s6d/`, `drafts/audit-8/`; the main session merges them
+  as batch 41. The helper sessions A and B are idle. After a usage limit the container is new: the
+  hourly scheduled task "Wave 12 watchdog" (minute 3, three minutes after the resets at the full
   hour) starts the main session again; it is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) Ruling 121 (the user, about 18:05 UTC, after reading the paper
-  draft): the individual power metrics are compared with metrics of channel capacity (Klyubin's
-  empowerment E) by axioms that are stated on models and not on goals; plan task 3.8 (h). Basis:
-  part IT of the private catalogue (`drafts/axiom-candidates/goal-free-information.md`), with
-  verdicts on paper for 41 axioms. Planned: Lean files `Trial/Klyubin/`, a note `notes/klyubin.md`
-  with the table of verdicts, a section of the private paper; working notes in
-  `drafts/task-klyubin/`. (2) The three packages above. (3) The paper draft (`drafts/paper-power/`):
+- **Next, in this order.** (1) Batch 41 (the three packages). (2) Ruling 121: axioms that name no
+  goal and characterise the individual power metric of the published note, and which of them a
+  metric of channel capacity (Klyubin's empowerment E) must fail (the user, about 18:35 UTC: "so
+  ideally we would have some goalfree axioms characterizing your write-up's I_h convincingly and can
+  then show which of them a channel capacity based alternative to I_h must violate"); plan task 3.8
+  (h). The design with the proofs on paper is `drafts/task-klyubin/DESIGN.md`: eight axioms on
+  situations with volumes and delays hold exactly for the note's metric with `ζ ≥ 1` (own acts and
+  landings, courses of play with a stop); E meets seven of them and fails "a fair lot instead of a
+  choice between two separate situations costs exactly one bit". Lean files `Trial/Klyubin/` (the
+  first, `Basic.lean`, is checked and lies in the main checkout), a note `notes/klyubin.md` with the
+  table of verdicts, a section of the private paper. (3) The paper draft (`drafts/paper-power/`):
   its appendix was read against the Lean statements at 18:05 UTC, all names of its index exist; the
   authors are open, and the general readings of the axioms are to be entered. Then the open points
   of the pool (`notes/axiom-pool.md`, Section 9). Without an owner: task 3.9; the eight claims at
