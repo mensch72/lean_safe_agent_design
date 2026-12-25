@@ -569,7 +569,7 @@ Keep this file current: update it whenever the state changes, and push.
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
 <!-- wave12-status:start -->
-  Status at 25 December, 09:22 UTC (written by a script from the private progress commits):
+  Status at 25 December, 09:36 UTC (written by a script from the private progress commits):
   S3BK: backup 07:19, "S3BK round 1: gap (ii) settled, report and verdict table"
   S3BE: backup 07:35, "S3BE round 4: report and progress"
   S3TC: backup 07:13, "S3TC round 1: report, repaired (Z2) and (P8-Z) on the Tick dom"
@@ -587,9 +587,9 @@ Keep this file current: update it whenever the state changes, and push.
   S5A: backup 00:44, "S5A: all seven statements proved (BeliefExact, BeliefFactor)"
   S5B: backup 00:45, "S5B round 1: belief value reduction and exact posterior rule p"
   S4D: backup 09:07, "S4D: round 1 complete, report"
-  S4E: backup 09:20, "S4E: all docstrings by ruling 102; 13 files checked"
-  S4F: backup 09:21, "S4F: report of round 1"
-  S10A: no backup yet
+  S4E: backup 09:23, "S4E: report of round 1; all five items done"
+  S4F: backup 09:23, "S4F: round 1 complete"
+  S10A: backup 09:36, "S10A: family, versions, existence of a solution (statement 1)"
 <!-- wave12-status:end -->
 
 - **Helper sessions (new).** Because Lean compute on one machine is the bottleneck, the tasks
