@@ -512,6 +512,77 @@ So REC on the world states selects the world states as waypoints and (C1) on the
 sequences selects the observed states; for `ζ ≠ 1` they exclude each other, and observed states
 as waypoints need REC on beliefs. [open]: observed states with durations.
 
+### 5.4a Events of different kinds within one model (question B4)
+
+**Status (25 December 2026, wave 12, trial; the definitions are for review).** One model may hold
+sub-rounds of one round, several robots, or events told apart by who decides. The kind of an event
+is a label on the round from a state and an argument of the count (`KindCountObject`), not a part
+of the model.
+
+* *Sub-rounds.* `RoundModel.SubRounds M M' e S`: the model `M'` plays the rounds of `M` from the
+  states of `S` in two sub-rounds (`Trial/Power/CountKindSplit.lean`). Let `q₁(y)` be the aim
+  probability at the outcome `y` of the first sub-round and `u` the part of the wait `d` at the
+  second. D-t gives both models the same count if `u = 0`, the aims agree and the successors
+  record `y` (`dtCount_subRounds`). In general, at the same counts of the successors, the split
+  round counts `a^(ζ(d − u)) c(u) (1 − Σ_y q₁(y)^ζ)` less than the whole one
+  (`dtCount_subRound_defect`), so for `0 < a ≠ 1` and `ζ ≠ 0` it counts the same exactly if
+  `u = 0` or `Σ_y q₁(y)^ζ = 1` (`dtCount_subRound_iff`). At unit waits N2 counts each `y` as a
+  goal (`n2Count_subRound`).
+* *Each condition is needed* [by hand; for the wait `dtCount_subRound_iff`]. Take `a = ½`, `ζ = 2`,
+  `d = 1`, a chance event with two outcomes of probability ½ and then a sure step. The whole round
+  counts 9/8. The split counts 9/8 with the wait at the first sub-round and 5/8 with the wait at
+  the last; 3/2 if each outcome `y` can be brought about surely in `M'` only (the aims differ);
+  9/8 against 5/4 for the whole round if both outcomes lead to one state (`y` is not recorded).
+  N2 counts 37/32.
+* *Kinds.* If every kind of event alone is counted as in G1 (`AxiomKindPure`) and REC holds with a
+  rule for each kind (`AxiomRecKind`), then `V(s) = 1 + Σ_c (a_k q(s, c))^(ζ_k) V(c)`, `k` the kind
+  of the round from `s` (`firstTheoremCountKindRule`): every event of every kind is a goal with the
+  weight 1. (C1) on the labelled sequences (`AxiomC1Kind`) forces one exponent, and the converse
+  holds (`firstTheoremCountKinds`, `kindCount_axioms`). The discounts `a_k` need not agree
+  (`kindDiscounts_free`); for `a_k ≤ 1` they are durations of the kinds in the per-state reading
+  of 5.3 (`kindCount_eq_perStateCount`). With one rule for all kinds a label has no effect
+  (`eventCount_eq_of_rec`, 5.1).
+* *Several robots that act at once* are one robot with joint actions and the product of the
+  policies, and one event (`robotsCount_eq_n2`, `Trial/Power/CountKindRobots.lean`); robots that
+  act one after the other are sub-rounds.
+
+**Verdict table.** (K): each kind alone is counted as in G1; (REC): with a rule for each kind or
+wait; (C1): on the labelled sequences; (a) and (R0) as in 5.3; (Sub): a round keeps its count when
+it is played in two sub-rounds with the wait at the first, the aims agreeing and `y` recorded.
+"h" means by hand; the other entries are proved, by the theorems named below the table.
+
+| Treatment of the events | (K) | (REC) | (C1) | (a) | (R0) | (Sub) |
+|---|---|---|---|---|---|---|
+| 1. every event, weight 1 | yes | yes | yes | no | no | no |
+| 2. no duration: merged with the next (D-t) | wait 1 only | yes | yes, h | yes | yes | yes |
+| 3. chosen kinds, the others not recorded | no, h | no, h | on trees, h | h | h | yes, h |
+| 4. own events only | no, h | no, h | on trees, h | h | h | yes, h |
+| 5. a rule for each kind | yes | yes | only with one `ζ` | no | no | no |
+
+* Row 1: `kindCount_axioms`; `not_perStateCount_split`, `not_perStateCount_zero`;
+  `durShapeCount_subRound` and `n2Count_subRound` (the additional goals `y`).
+* Row 2: `dtCount_axioms`, `dtCount_subRounds`. (K) at another wait fails [by hand]; (C1) holds if
+  the sequence of a goal also records the wait of its end state [by hand].
+* Rows 3 and 4 (4 is 3 with the kinds "own" and "others'"): `firstTheoremCountKindRule` proves that
+  (K) and (REC) do not both hold. By hand both fail. On a kind left out alone the count is 1, which
+  is not strictly increasing, (CN4). For (REC) with `ζ ≠ 1`: a chance event at `x` is left out, its
+  branches `y₁`, `y₂` have probability ½, and from each a chosen event leads surely to an end
+  state. For `a = ½`, `ζ = 2` the pairs at `x` are `(½, 5/4)` twice, and `V(x)` is 9/8 with two end
+  states and 5/4 with a common one. (a) and (R0) are as in row 1 or 2, by the weight given to the
+  chosen kinds. (Sub) holds if the first sub-round is the kind left out.
+* Row 5: `firstTheoremCountKinds`, `kind_one_exponent`; the last three entries are those of row 1,
+  by `kindCount_eq_perStateCount`.
+
+**What follows for decision 1** (events are waypoints, sub-moves never are, other agents' events
+count for every human). *Other agents' events*: the axioms of G1 do not ask who decides; if they
+hold for each kind alone and REC holds with a rule for each kind, every event counts, whoever
+decides. *Sub-moves*: under D-t a sub-move adds nothing if no time passes between it and the end of
+the round, the aims agree and later states record its outcome; if time passes after it, the state
+in which it passes counts, unless `Σ_y q₁(y)^ζ = 1`. *Left to society* (rulings 108 and 109): the
+discount of each kind, that is, how long its events are taken to last; the exponent `ζ`; and
+whether an event of no duration counts, (K) for every kind, or does not, (R0): these two exclude
+each other [by hand: a sure step of no duration to an end state counts `1 + a_k^ζ` or 1].
+
 ### 5.5 G5: continuous time, several robots
 
 A random wait is a chance event followed by sure waits: the capability-based kernel

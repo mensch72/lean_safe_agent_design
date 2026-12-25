@@ -172,6 +172,12 @@ import Trial.Power.CountInfoObs
 import Trial.Power.CountInfoPaths
 import Trial.Power.CountInfoRec
 import Trial.Power.CountInfoTree
+import Trial.Power.CountKind
+import Trial.Power.CountKindExp
+import Trial.Power.CountKindRobots
+import Trial.Power.CountKindSplit
+import Trial.Power.CountKindSplitCount
+import Trial.Power.CountKindThm
 import Trial.Power.CountRand
 import Trial.Power.CountRandCap
 import Trial.Power.CountRandSplit

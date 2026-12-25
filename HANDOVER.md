@@ -3,59 +3,44 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (24 December 2026)
+## Resume here (25 December 2026, 07:22 UTC)
 
-- **24 December 2026, 09:47 UTC: the session of waves 1 to 11 took over again** from the
-  session of 19 to 22 December, at the user's request ("pull the latest changes and continue
-  at maximum speed"; the window is about 22 hours). Both repositories are worked on in `main`
-  (ruling 114); the public branch `ccr-bf0cd22b-nf1891` is kept at the same commit as `main`.
-  The entry of 22 December below is the state taken over. A full gate of that state
-  (`72a455a`) in `/home/user/lsad-gate` gave GATE-OK at 10:05 UTC, from a cold cache in 13.5
-  minutes: 13285 declarations in `SafeAgents`, 3810 in `Trial`, standard axioms only.
-- **Wave 12 (launched at 10:04 UTC; seventeen agents run).** Stages 3, 4 and 5 run in
-  parallel (plan Section 7.2). Rules and briefs: private `drafts/briefs-2026-12-24/`
-  (`wave12-common.md`, then `wave12-briefs.md`, one section per agent); each agent keeps
-  `drafts/task-<name>/PROGRESS.md` and `wip/` there, pushed at least every 15 minutes, and
-  works in the main checkout without committing. Nothing of wave 12 is merged yet.
-  - Phase B: S3BA (task 3.1, the embedding theorem), S3BB (task 3.2 (b), the weighted
-    trajectory count), S3BC (task 3.2 (a) and the Bellman equation of LP), S3BD (task 3.3,
-    relabelling), S3BE (task 3.6, decision 13), S3BF (task 3.7, Corollary 1 and Proposition 7).
-  - Phase A: S3TA (`SMFirstTheoremTStep`, `…TInst`, `…TInstEnd`), S3TB
-    (`FindingI6aPowerWCCDtEndMono`), S3TC (`SMZ2`, `TickZ2`, `SMP8Z`, `TickP8Z`), S3TD
-    (`FindingI6nI2aSM`, `FindingP5aExpSM`, `FindingI6nI2aTick`, `FindingP5aExpWC`), S3TE (the
-    primed parallel claims, two `sorry`, the unit-discount variant), S3TG (step (g): G3 on
-    models, G4).
-  - S3BH: the candidate metric on a hierarchy of models (the public note of December 2026),
-    as trial definitions for review.
-  - Stage 4: S4B (`Trial/Steer/Strategic.lean`), S4C (`Trial/Steer/Sequential.lean`).
-    Stage 5: S5A (`Trial/Mind/Belief.lean`), S5B (`Trial/CIRL/Belief.lean`).
-  - Not yet started (second tranche): tasks 4.1 to 4.4, the trial statements of
-    `Trial/Aspiration/`, `Trial/Mind/InferenceOpen.lean`, `Trial/Measurable/Stated.lean`,
-    `Trial/Levels/Hierarchy.lean`, a goal-coupled `SplitOf`, `FirstTheoremIPZRel`, G5 and G6,
-    proofs of the named hypotheses Q2 and Q3, the worked example over ℚ, task 3.9.
-- **Usage limits (the binding constraint) and automatic resumption.** Five-hour usage windows so
-  far: launch 10:04 UTC, all stopped 10:13; reset 14:20, all stopped by 14:38; reset 19:20, all
-  stopped at 19:58; reset 00:20 on 25 December, everything resumed at 00:26. The user's
+- **State.** `main` is at merge batch 12 of wave 12 (GATE-OK, standard axioms only). Stage 3 stands
+  at Checkpoint 3: the note is `checkpoints/CHECKPOINT-3.md`. **It waits for one decision of the
+  user: the freeze of decision 1** (Section 4 of the note). Until then decision 1 is a hypothesis
+  of Stage 4, and nothing else waits.
+- **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
+  economically"): S3BE, round 4 (values of the switching basis on the Round domain, the last open
+  statement of task 3.6); the claims audit of the notes of Phase B; the registers of the batches 8
+  to 12. The helper sessions A and B have finished their lists and are idle.
+- **Next, in this order.** The corrections of the audit. Then, as usage allows: S3TA (level T per
+  instant: `SMFirstTheoremTInst`, `SMFirstTheoremTInstEnd`), S4C (the four statements left in
+  `Trial/Steer/SequentialOpen.lean`), S4B part C (values ≤ 0, independence of the axioms), the
+  evidence tags of the published note on the power metric, the repaired claims with (I7-Z) and
+  (P8-Z). Without an owner: tasks 3.9, 4.6 to 4.8, 5.5, 5.6, Stage 8.
+- **How the work is organised.** All work goes to `main` (ruling 114); the public branch
+  `ccr-bf0cd22b-nf1891` is kept at the same commit. Agents work with uncommitted files in the main
+  checkout and never commit; the main session collects their files in a second worktree, runs the
+  gate there, commits and pushes. The scripts for this are in the private folder
+  `drafts/merge-tools/` (read `MERGE.md` there first; `w12assemble`, then `w12chain`; agents use
+  `leancheck` and `privpush`). The agents and their state: private
+  `drafts/briefs-2026-12-24/agents.txt`; standing brief for a fresh agent: `takeover.md` there;
+  each agent keeps `PROGRESS.md`, its reports and copies of its files in `drafts/task-<name>/`.
+- **Usage limits and automatic resumption.** The limit is a window of five hours; resets at 00:20,
+  05:20, 10:20, 15:20 and 20:20 UTC (on 25 December one more at about 07:00). The user's
   instructions: "make sure to always automatically resume all sessions when the limit resets!",
-  "and keep autoresuming"; and when the limit of one model is used up, continue on the other.
-  How: the scheduled task "Wave 12 watchdog" (`trig_015Bnc1RdwxrDKMjox8xkmjx`, hourly at minute
-  26, no end time) wakes this session, which resumes its agents with `SendMessage` (ids: private
-  `drafts/briefs-2026-12-24/agents.txt`); two more scheduled tasks wake helper A at minute 23 and
-  helper B at minute 24 of 00, 05, 10, 15 and 20 UTC. If the reset times drift, the hourly task
-  still reaches everyone. Rules: (1) merge waiting rounds first; (2) an agent whose context has
-  grown beyond about 200 000 tokens is retired after its round, and a fresh agent continues from
-  its report and files, because every call re-reads the context; (3) registers by one agent on a
-  cheaper model; (4) the machine is restarted during the pauses: background scripts die, and the
-  first Lean build afterwards reads from a cold disk.
-  Since 00:41 UTC on 25 December the limit of the stronger model is used up until 30 December,
-  23:00 UTC. As instructed, everything continues on the other model: seven fresh agents took over
-  S3BA, S3BB, S3BD, S3BE, S3TG, S3BH and S3TD from the notes and files on disk (standing brief:
-  private `drafts/briefs-2026-12-24/takeover.md`); the helper sessions run on it, too.
-  All stopped again at 00:50 UTC (the window lasted 24 minutes with 19 agents); reset 05:20.
-  Resumed at 05:25 UTC, the tasks of Checkpoint 3 first: S3BA round 4, S3BB round 3, S3BD, S3BE,
-  S3TG round 2, two claims audits; with them S3BH round 2 and its reviewer, and S3BI. Next, as the
-  budget allows: S3TA, S3TC, S3TD, S3BF, S4B round 2, S4C, S5A, S5B, registers of batches 5 and 6.
-  Helper A: S4A, S4D, Q1 for sequences, then S3TI; helper B: S9A, S9B.
+  "and keep autoresuming"; if one model's limit is used up, continue on the other (since 00:41 UTC
+  on 25 December; until 30 December, 23:00 UTC). The scheduled task "Wave 12 watchdog"
+  (`trig_015Bnc1RdwxrDKMjox8xkmjx`, hourly at minute 26, no end time) wakes the main session, which
+  resumes its agents; two more scheduled tasks wake helper A at minute 23 and helper B at minute 24
+  of 00, 05, 10, 15 and 20 UTC. An agent whose context has grown beyond about 250 000 tokens is
+  retired after its round, and a fresh one continues from its report. The machine is restarted
+  during the pauses: background scripts die, among them the heartbeat below.
+- **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11, which
+  took over from the session of 19 to 22 December at the user's request (state taken over: the
+  entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
+  Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
+  of the merge batches 1 to 12 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -485,6 +470,24 @@ Keep this file current: update it whenever the state changes, and push.
     `AxiomSP8`, `FleetSumForm`, `FleetMeanForm`; whether (I7-Z) and (P8-Z) are asked only of
     products along a matching in which both components reach a waypoint before they end; whether
     (I6-D) should bind only the humans that count (`AxiomI6DGenRel`).
+- **Merge batch 12 (25 December, GATE-OK at 07:22 UTC): events of different kinds; the note of
+  Checkpoint 3.**
+  - S3BK (step (g) of task 3.8, the last gap for decision 1; `Trial/Power/CountKind*.lean`,
+    `notes/phase-a-g-semimarkov.md`, Section 5.4a). If each kind of event alone is counted as in
+    the first characterisation, and the recursion holds with one rule per kind, then every event
+    of every kind counts, whoever decides it (`firstTheoremCountKindRule`,
+    `firstTheoremCountKinds`; converse `kindCount_axioms`). The discount of a kind stays free
+    (`kindDiscounts_free`): it is a duration (`kindCount_eq_perStateCount`). A round played in two
+    sub-rounds keeps its D-t count exactly if no time passes after the first, provided that the
+    aims agree and later states record its outcome (`dtCount_subRounds`,
+    `dtCount_subRound_iff`). Robots that act at once are one robot with joint actions
+    (`robotsCount_eq_n2`). Open: a model of robots that act one after the other; kinds with
+    weights, random waits or partial observation.
+  - `checkpoints/CHECKPOINT-3.md`: the criteria one by one, the freeze of decision 1 for the
+    user, eight open points with their defaults.
+  - **For the user's review (plan rule 37):** `RoundModel.SubRounds`, `SubRoundAims`,
+    `SubRoundRecorded`, `SubRoundWaits`; `KindCountObject`, `AxiomKindPure`, `AxiomRecKind`,
+    `AxiomC1Kind`, `kindCount`; `robotsMenu`.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
