@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 10:14 UTC)
+## Resume here (26 December 2026, 10:23 UTC)
 
 - **State.** `main` is at merge batch 72 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -21,7 +21,9 @@ Keep this file current: update it whenever the state changes, and push.
   3, 4 to 6, 7 to 10; reports `check/report-A.md` to `-C.md` in the scratch folder `rev2/`); the
   main session works on batch 73 (repeated definitions become one): 15 groups are joined in the main
   checkout (180 files, uncommitted), new shared file `Trial/Basics.lean`, `Trial/CoreSketch/`
-  deleted; the lower files are being built. The user will go through the review pages tonight (26
+  deleted; everything above it is being built there (no error in the first half). The first report
+  of the three agents (parts 4 to 6) is in: 21 findings, all confirmed in the code, texts corrected
+  in the generator, not yet on the site. The user will go through the review pages tonight (26
   December) and asked at 09:30 UTC: "i can only do that tonight. keep working until then
   autonomously." So until then no questions. The ten review pages are now one private site with an
   overview (177 decisions behind the 58 main theorems, 18 of them put first: those that neither the
@@ -48,11 +50,10 @@ Keep this file current: update it whenever the state changes, and push.
   new dump, then the review pages.
 - **Next, in this order.** (1) Read the user's answers on the review site (private
   `drafts/review/README.md`); an objection reopens the definition. (2) Definitions that stand twice
-  in `Trial/` become one (batch 73; the section "Same definition, two names" of the map), and
-  docstring entries that name no argument are removed. (3) Definitions that the user has approved
-  move from `Trial/` to the library, with their proofs. (4) Only then new theorems: a level for the
-  present goal that is handed on from choice to choice (`notes/proposed-rule.md`, Section 4, "Well
-  enough"), and the open points of that note.
+  in `Trial/` become one (batch 73; the section "Same definition, two names" of the map). (3)
+  Definitions that the user has approved move from `Trial/` to the library, with their proofs. (4)
+  Only then new theorems: a level for the present goal that is handed on from choice to choice
+  (`notes/proposed-rule.md`, Section 4, "Well enough"), and the open points of that note.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
