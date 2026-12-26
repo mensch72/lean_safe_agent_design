@@ -43,7 +43,8 @@ def FlatAcross (Φ Φ' : Multiset TimeDatum → ℝ) : Prop :=
 /-- a count with at least the count 1 after each waypoint is at least 1.
 
 * `ζ`, `ω`: the exponent and the discount rate
-* `m`: the waypoints (implicit), with `hm`: good data
+* `m`: the waypoints (implicit)
+* `hm`: their data are good
 
 The result is that inequality. -/
 theorem one_le_timeCount (ζ ω : ℝ) {m : Multiset TimeDatum} (hm : ∀ e ∈ m, e.Good) :
@@ -58,8 +59,10 @@ theorem one_le_timeCount (ζ ω : ℝ) {m : Multiset TimeDatum} (hm : ∀ e ∈ 
 /-- **Two situations in a row have the same rule**: if the rule of each meets the axioms on the
 count, "a goal is a path" holds across them if and only if the rules agree on all good data.
 
-* `Φ`: the rule of the situation here (implicit), with `h`: the axioms
-* `Φ'`: the rule of the situation after a waypoint (implicit), with `h'`: the axioms
+* `Φ`: the rule of the situation here (implicit)
+* `h`: the axioms
+* `Φ'`: the rule of the situation after a waypoint (implicit)
+* `h'`: the axioms
 
 The result is the equivalence. -/
 theorem flatAcross_iff_eq {Φ Φ' : Multiset TimeDatum → ℝ} (h : TimeCountAxioms Φ)
@@ -100,8 +103,10 @@ theorem flatAcross_iff_eq {Φ Φ' : Multiset TimeDatum → ℝ} (h : TimeCountAx
 /-- **Own numbers in two situations in a row**: the axiom "a goal is a path" holds across them if
 and only if the numbers are the same.
 
-* `ζ`, `ω`: the numbers of the situation here (implicit), with `hζ`, `hω`: `ζ > 0`, `ω ≥ 0`
-* `ζ'`, `ω'`: those of the situation after a waypoint (implicit), with `hζ'`, `hω'`
+* `ζ`, `ω`: the numbers of the situation here (implicit)
+* `hζ`, `hω`: `ζ > 0`, `ω ≥ 0`
+* `ζ'`, `ω'`: those of the situation after a waypoint (implicit)
+* `hζ'`, `hω'`: `ζ' > 0`, `ω' ≥ 0`
 
 The result is the equivalence. -/
 theorem flatAcross_timeCount_iff {ζ ω ζ' ω' : ℝ} (hζ : 0 < ζ) (hω : 0 ≤ ω) (hζ' : 0 < ζ')
@@ -130,9 +135,12 @@ structure OwnCounts (next : S → S → Prop) (Φ : S → Multiset TimeDatum →
 
 * `S`: the situations (implicit)
 * `next`: which situation may come after which (implicit)
-* `Φ`: the rule of each situation (implicit), with `h`: `OwnCounts`
-* `s`, `s'`: two situations (implicit), with `hs`: some play leads from the first to the second
-* `m`: the data of waypoints, with `hm`: they are good
+* `Φ`: the rule of each situation (implicit)
+* `h`: `OwnCounts`
+* `s`, `s'`: two situations (implicit)
+* `hs`: some play leads from the first to the second
+* `m`: the data of waypoints
+* `hm`: they are good
 
 The result is that the two rules give the same count. -/
 theorem OwnCounts.same_along {next : S → S → Prop} {Φ : S → Multiset TimeDatum → ℝ}
@@ -172,7 +180,8 @@ numbers are the same in all situations that are connected by plays, forwards or 
 
 * `S`: the situations (implicit)
 * `next`: which situation may come after which
-* `ζ`, `ω`: the numbers of each situation (implicit), with `hζ`, `hω`: `ζ > 0`, `ω ≥ 0`
+* `ζ`, `ω`: the numbers of each situation (implicit)
+* `hζ`, `hω`: `ζ > 0`, `ω ≥ 0`
 
 The result is the equivalence. -/
 theorem ownNumbers_iff (next : S → S → Prop) {ζ ω : S → ℝ} (hζ : ∀ s, 0 < ζ s)
@@ -194,7 +203,8 @@ exponents and any discount rates that are not negative meet the axioms. Read `S`
 the axioms on the count allow own numbers for each person.
 
 * `S`: the situations, or the people (implicit)
-* `ζ`, `ω`: their numbers (implicit), with `hζ`, `hω`: `ζ > 0`, `ω ≥ 0`
+* `ζ`, `ω`: their numbers (implicit)
+* `hζ`, `hω`: `ζ > 0`, `ω ≥ 0`
 
 The result is `OwnCounts` for the relation that never holds. -/
 theorem ownNumbers_free {ζ ω : S → ℝ} (hζ : ∀ s, 0 < ζ s) (hω : ∀ s, 0 ≤ ω s) :

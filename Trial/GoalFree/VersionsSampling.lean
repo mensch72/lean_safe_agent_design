@@ -37,7 +37,8 @@ plan there is a plan whose value is at most the mean over the lot.
 * `[Fintype M]`: `M` is finite
 * `B`, `M`: the plans; the names of the numbers (implicit)
 * `q`: the lot
-* `g`: the numbers read off each plan (implicit), with `h0`, `h1`: between 0 and 1
+* `g`: the numbers read off each plan (implicit)
+* `h0`, `h1`: they lie between 0 and 1
 * `D`: the weights of the linear function
 
 The result is the plan. -/
@@ -65,7 +66,8 @@ theorem exists_le_mean {B M : Type} [Fintype M] (q : PMF B) {g : B → M → ℝ
 * `[Fintype M]`: `M` is finite
 * `B`, `M`: the plans; the names of the numbers (implicit)
 * `q`: the lot
-* `g`: the numbers read off each plan (implicit), with `h0`, `h1`: between 0 and 1
+* `g`: the numbers read off each plan (implicit)
+* `h0`, `h1`: they lie between 0 and 1
 * `n`: how many plans are drawn
 
 The result is the choice of the plans, repetitions allowed. -/
@@ -124,7 +126,8 @@ come by `t`, or one of the `K` times is not later than `t` and at most `1/K` com
 * `[IsFiniteMeasure μ]`: the mass is finite
 * `μ`: the law of the time
 * `h1`, `h0`: its mass is at most 1; nothing comes before now
-* `K`: how many times (implicit), with `hK`: at least one
+* `K`: how many times (implicit)
+* `hK`: there is at least one
 
 The result is the choice of the times. -/
 theorem exists_quantiles (μ : Measure ℝ) [IsFiniteMeasure μ] (h1 : μ univ ≤ 1)
@@ -197,9 +200,11 @@ theorem exists_quantiles (μ : Measure ℝ) [IsFiniteMeasure μ] (h1 : μ univ �
 
 * `[Fintype Ω]`: `Ω` is finite
 * `Ω`, `B`: the outcomes; the plans, any number of them (implicit)
-* `Q`: the law of the time of each outcome under each plan (implicit), with `h1`: each outcome comes
-  with at most the chance 1, `h0`: nothing comes before now
-* `δ`: the error (implicit), with `hδ`: positive
+* `Q`: the law of the time of each outcome under each plan (implicit)
+* `h1`: each outcome comes with at most the chance 1
+* `h0`: nothing comes before now
+* `δ`: the error (implicit)
+* `hδ`: it is positive
 
 The result is the number `n`, and for each lot `q` the choice `f` of the `n` plans. -/
 theorem exists_even_lot {Ω B : Type} [Fintype Ω] {Q : B → Ω → Measure ℝ}

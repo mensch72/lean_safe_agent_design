@@ -56,7 +56,8 @@ the metric of the published note for exactly one choice of its six numbers, with
 
 * `[Nonempty Ar]`: the robot has an action
 * `A`, `Ar`: the actions (implicit)
-* `p₀`: the yardstick (implicit), with `hp`: it is positive
+* `p₀`: the yardstick (implicit)
+* `hp`: it is positive
 * `M`: a power metric on hierarchies whose edge is given by prospects
 
 The result is the equivalence. -/

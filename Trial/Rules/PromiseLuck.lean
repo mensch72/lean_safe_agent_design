@@ -24,7 +24,7 @@ The properties (a rule is a function `R` from lots, levels and branches to level
 |---|---|
 | `AxiomKeeps` | the mean of the levels after the lot is the level before it |
 | `AxiomPossible` | no level is negative, and none is greater than what is possible in its branch |
-| `AxiomOwnBranch` | the level of a branch reads `B̄`, `y` and its own `B_i`, not how the rest is spread |
+| `AxiomOwnBranch` | the level of a branch reads only `B̄`, `y` and its own `B_i` |
 | `AxiomAlike` | branches with the same best chance get the same level |
 | `AxiomStages` | luck at once, or first a group and then a branch in it: no difference |
 
@@ -67,7 +67,7 @@ variable {ι κ : Type} [Fintype ι]
 
 /-- **The laws of a lot**: positive probabilities with sum 1, and chances between 0 and 1.
 
-* `ι`: the branches (implicit)
+* `ι`, `[Fintype ι]`: the branches, finitely many (implicit)
 * `L`: the lot
 
 The result is a proposition. -/
@@ -89,7 +89,7 @@ structure Ok (L : Luck ι) : Prop where
 
 /-- **The best chance before the lot**: the mean `B̄` of the best chances after it.
 
-* `ι`: the branches (implicit)
+* `ι`, `[Fintype ι]`: the branches, finitely many (implicit)
 * `L`: the lot
 
 The result is a real number. -/
@@ -97,7 +97,7 @@ def mean (L : Luck ι) : ℝ := ∑ i, L.prob i * L.best i
 
 /-- **A lot and a level that can be promised before it.**
 
-* `ι`: the branches (implicit)
+* `ι`, `[Fintype ι]`: the branches, finitely many (implicit)
 * `L`: the lot
 * `y`: the level
 
@@ -112,7 +112,8 @@ structure Fits (L : Luck ι) (y : ℝ) : Prop where
 
 /-- **Luck in stages, first stage**: which group of branches comes.
 
-* `ι`, `κ`: the branches and the groups (implicit)
+* `ι`, `[Fintype ι]`, `κ`, `[DecidableEq κ]`: the branches, finitely many, and the groups, which can
+  be compared (implicit)
 * `L`: the lot
 * `g`: the group of each branch
 
@@ -124,7 +125,8 @@ noncomputable def groups [DecidableEq κ] (L : Luck ι) (g : ι → κ) : Luck �
 
 /-- **Luck in stages, second stage**: which branch of the group comes.
 
-* `ι`, `κ`: the branches and the groups (implicit)
+* `ι`, `[Fintype ι]`, `κ`, `[DecidableEq κ]`: the branches, finitely many, and the groups, which can
+  be compared (implicit)
 * `L`: the lot
 * `g`: the group of each branch
 * `k`: the group that has come
@@ -201,7 +203,7 @@ variable {ι κ : Type} [Fintype ι]
 
 /-- the best chance before a lot lies between 0 and 1.
 
-* `ι`: the branches (implicit)
+* `ι`, `[Fintype ι]`: the branches, finitely many (implicit)
 * `L`, `h`: a lot that obeys its laws
 
 The result is both inequalities. -/
@@ -212,7 +214,7 @@ theorem Ok.mean_range {L : Luck ι} (h : L.Ok) : 0 ≤ L.mean ∧ L.mean ≤ 1 :
 
 /-- if nothing is possible before the lot, nothing is possible after it.
 
-* `ι`: the branches (implicit)
+* `ι`, `[Fintype ι]`: the branches, finitely many (implicit)
 * `L`, `h`: a lot that obeys its laws
 * `h0`: its mean is 0
 * `i`: a branch
@@ -225,7 +227,7 @@ theorem Ok.best_eq_zero {L : Luck ι} (h : L.Ok) (h0 : L.mean = 0) (i : ι) : L.
 
 /-- a level that is the mean of possible levels can be promised.
 
-* `ι`: the branches (implicit)
+* `ι`, `[Fintype ι]`: the branches, finitely many (implicit)
 * `L`, `h`: a lot that obeys its laws
 * `x`, `hx`: a level for each branch, possible there
 * `y`, `hy`: their mean
@@ -243,7 +245,8 @@ variable [DecidableEq κ] {L : Luck ι} {g : ι → κ}
 
 /-- every group can come.
 
-* `ι`, `κ`: the branches and the groups (implicit)
+* `ι`, `[Fintype ι]`, `κ`, `[DecidableEq κ]`: the branches, finitely many, and the groups, which can
+  be compared (implicit)
 * `L`, `h`: a lot that obeys its laws
 * `g`, `hg`: the group of each branch; no group is empty
 * `k`: the group
@@ -256,7 +259,8 @@ theorem Ok.group_pos (h : L.Ok) (hg : Function.Surjective g) (k : κ) :
 
 /-- the probability of a group times its best chance.
 
-* `ι`, `κ`: the branches and the groups (implicit)
+* `ι`, `[Fintype ι]`, `κ`, `[DecidableEq κ]`: the branches, finitely many, and the groups, which can
+  be compared (implicit)
 * `L`, `h`: a lot that obeys its laws
 * `g`, `hg`: the group of each branch; no group is empty
 * `k`: the group
@@ -268,7 +272,8 @@ theorem Ok.group_mul (h : L.Ok) (hg : Function.Surjective g) (k : κ) :
 
 /-- the lot between the groups has the same mean.
 
-* `ι`, `κ`, `[Fintype κ]`: the branches and the groups
+* `ι`, `[Fintype ι]`, `κ`, `[Fintype κ]`, `[DecidableEq κ]`: the branches and the groups, finitely
+  many each; groups can be compared
 * `L`, `h`: a lot that obeys its laws
 * `g`, `hg`: the group of each branch; no group is empty
 
@@ -280,7 +285,8 @@ theorem Ok.groups_mean [Fintype κ] (h : L.Ok) (hg : Function.Surjective g) :
 
 /-- the lot between the groups obeys the laws.
 
-* `ι`, `κ`, `[Fintype κ]`: the branches and the groups
+* `ι`, `[Fintype ι]`, `κ`, `[Fintype κ]`, `[DecidableEq κ]`: the branches and the groups, finitely
+  many each; groups can be compared
 * `L`, `h`: a lot that obeys its laws
 * `g`, `hg`: the group of each branch; no group is empty
 
@@ -296,7 +302,8 @@ theorem Ok.groups_ok [Fintype κ] (h : L.Ok) (hg : Function.Surjective g) : (L.g
 
 /-- the lot within a group obeys the laws, and its mean is the best chance of the group.
 
-* `ι`, `κ`: the branches and the groups (implicit)
+* `ι`, `[Fintype ι]`, `κ`, `[DecidableEq κ]`: the branches, finitely many, and the groups, which can
+  be compared (implicit)
 * `L`, `h`: a lot that obeys its laws
 * `g`, `hg`: the group of each branch; no group is empty
 * `k`: the group
@@ -378,7 +385,7 @@ theorem two_swap (p b c : ℝ) : (two p b c).prob ∘ not = (two (1 - p) c b).pr
 
 /-- **One branch against all others**: the lot that tells only whether branch `i` comes.
 
-* `ι`: the branches (implicit)
+* `ι`, `[Fintype ι]`: the branches, finitely many (implicit)
 * `L`: the lot
 * `i`: the branch
 
@@ -388,7 +395,7 @@ noncomputable def pair (L : Luck ι) (i : ι) : Luck Bool :=
 
 /-- the parts of the sums that belong to one branch and to the others.
 
-* `ι`: the branches (implicit)
+* `ι`, `[Fintype ι]`: the branches, finitely many (implicit)
 * `[DecidableEq ι]`: branches can be compared
 * `f`: a number for each branch
 * `i`: the branch
@@ -408,7 +415,7 @@ theorem sum_is [DecidableEq ι] (f : ι → ℝ) (i : ι) :
 
 /-- grouping one branch against all others gives that lot with two branches.
 
-* `ι`: the branches (implicit)
+* `ι`, `[Fintype ι]`: the branches, finitely many (implicit)
 * `[DecidableEq ι]`: branches can be compared
 * `L`, `h`: a lot that obeys its laws
 * `i`: the branch
@@ -434,7 +441,7 @@ theorem Ok.groups_is [DecidableEq ι] {L : Luck ι} (h : L.Ok) (i : ι) :
 /-- with two different branches, one of them against the rest is a lot that obeys the laws and has
 the same mean.
 
-* `ι`: the branches (implicit)
+* `ι`, `[Fintype ι]`: the branches, finitely many (implicit)
 * `L`, `h`: a lot that obeys its laws
 * `i`, `j`, `hij`: two different branches
 
@@ -486,8 +493,11 @@ same fraction in every branch.
 * `hV`: a branch gets what it gets in the lot of this branch against the rest
 * `hW`: in lots with two branches and the same mean, a first branch with the same best chance gets
   the same level, whatever its probability
+* `ι`, `[Fintype ι]`: the branches, finitely many (implicit)
+* `L`, `y`, `h`: a lot and a level that fit
+* `i`: the branch
 
-The result is the equation for all lots and levels that fit. -/
+The result is `y_i = (y/B̄)·B_i`. -/
 theorem fraction_core (hK : AxiomKeeps R) (hP : AxiomPossible R)
     (hV : ∀ (ι : Type) [Fintype ι] (L : Luck ι) (y : ℝ), L.Fits y → ∀ i j, j ≠ i →
       R ι L y i = R Bool (L.pair i) y true)

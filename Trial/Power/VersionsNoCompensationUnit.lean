@@ -41,6 +41,7 @@ structure LowAxiomsUnitFree (R : MoveRule D) : Prop where
 
 /-- the list of `WholeLowUnit.lean` is this list with (L6).
 
+* `D`, `[AddCommMonoid D]`, `[PartialOrder D]`: the durations (implicit)
 * `R`: the rule
 
 The result is the equivalence. -/
@@ -51,6 +52,7 @@ theorem lowAxiomsUnit_iff_free (R : MoveRule D) :
 
 /-- the free unit is a shift of the present power.
 
+* `D`, `[AddCommMonoid D]`, `[PartialOrder D]`: the durations (implicit)
 * `R`: the rule
 
 The result: the rule meets the list with (L5′) if and only if, for some constant `c`, the rule that
@@ -112,7 +114,9 @@ theorem lowAxiomsUnitFree_iff [IsOrderedAddMonoid D] (R : MoveRule D) : LowAxiom
 omit [AddCommMonoid D] [PartialOrder D] in
 /-- **The constant is the factor of the note** if the exponent is not 0.
 
-* `η`: the exponent (implicit), with `hη`: not 0
+* `D`: the durations (implicit)
+* `η`: the exponent (implicit)
+* `hη`: it is not 0
 * `c`: the constant
 * `a`: the discount
 * `p`: the present power

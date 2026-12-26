@@ -59,7 +59,9 @@ theorem match_orders : matchData.OrdersOk where
     rw [e]
     exact rank_move (by split_ifs <;> decide) up
 
-/-- The cell of the second end. -/
+/-- The cell of the second end.
+
+* `s`: the situation -/
 def second (s : Sit Bool Place) : Bool := s.head?.elim false fun ix => decide ((ix.2 : Fin 3) = 2)
 
 /-- What an order brings, on average, for a function that is 1 at the first end and 0 at the second.

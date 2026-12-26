@@ -38,7 +38,9 @@ abbrev U := roundTrip (T (K := ℚ)) ag (wpOutcomeChild T) Profile.first
 /-- the owner map of the tree view: which agent moves at which label.  It has no parameters. -/
 abbrev own := rtOwner (T (K := ℚ)) ag (wpOutcomeChild T)
 
-/-- the undesired outcomes, read on the tree view.  It has no parameters. -/
+/-- the undesired outcomes, read on the tree view.
+
+* `h`: the outcome of the tree view, a history of `game` -/
 abbrev bad := liftEv (T (K := ℚ)) ag ε
 
 /-- the model is well formed.  It has no parameters. -/

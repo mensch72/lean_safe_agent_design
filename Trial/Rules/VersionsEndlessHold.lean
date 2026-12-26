@@ -82,6 +82,7 @@ happen.
 * `Z`: the points (implicit)
 * `μ`, `hμ`: a measure that is not negative (the first implicit)
 * `f`, `h0`, `h`: the function, not negative there, with the mean 0 (the first implicit)
+* `z`: a point that may come up
 
 The result is an equation at every point of the support. -/
 theorem zero_of_expect {Z : Type} {μ : Meas ℝ Z} (hμ : Meas.NonNeg μ) {f : Z → ℝ}

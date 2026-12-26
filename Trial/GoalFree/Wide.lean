@@ -52,6 +52,7 @@ structure WideProspect where
   [meas : MeasurableSpace Out]
   /-- the plans, any number of them, at least one -/
   Opt : Type
+  /-- there is a plan -/
   [ne : Nonempty Opt]
   /-- for each plan the law of the outcome together with its time, a measure on the pairs of an
   outcome and a time; its mass is the chance that anything comes of the plan -/

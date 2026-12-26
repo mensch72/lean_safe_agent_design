@@ -75,7 +75,9 @@ namespace LowAxiomsWeak
 
 /-- without a wait the value is the later value.
 
-* `R`: the rule (implicit), with `h`: the weak axioms
+* `D`, `[AddCommMonoid D]`, `[PartialOrder D]`: the durations (implicit)
+* `R`: the rule (implicit)
+* `h`: the weak axioms
 * `p`: the present power
 * `x`: the later value
 
@@ -87,7 +89,9 @@ theorem sure_zero (h : LowAxiomsWeak R) (p x : ℝ) : valueSure R p (0 : D) x = 
 
 /-- **Chance alone is a weak certainty equivalent.**
 
-* `R`: the rule (implicit), with `h`: the weak axioms
+* `D`, `[AddCommMonoid D]`, `[PartialOrder D]`: the durations (implicit)
+* `R`: the rule (implicit)
+* `h`: the weak axioms
 * `p`: the present power
 
 The result is `IsWeakEquiv (valueChance R p)`. -/
@@ -177,7 +181,9 @@ noncomputable def pullRule (m : Meas ℝ ℝ → ℝ) (g : D → ℝ → ℝ) : 
 omit [AddCommMonoid D] [PartialOrder D] in
 /-- a sure move under such a rule.
 
-* `m`: the way to sum up chance (implicit), with `hm`: a weak certainty equivalent
+* `D`: the durations (implicit)
+* `m`: the way to sum up chance (implicit)
+* `hm`: it is a weak certainty equivalent
 * `g`: the effect of time
 * `p`, `d`, `x`: the present power, the wait and the later value
 
@@ -189,10 +195,13 @@ theorem valueSure_pullRule {m : Meas ℝ ℝ → ℝ} (hm : IsWeakEquiv m) (g : 
 omit [AddCommMonoid D] [PartialOrder D] in
 /-- the distances from the present power, in place of the values.
 
-* `m`: the way to sum up chance (implicit), with `hm`: a weak certainty equivalent
+* `D`: the durations (implicit)
+* `m`: the way to sum up chance (implicit)
+* `hm`: it is a weak certainty equivalent
 * `g`: the effect of time
 * `p`: the present power
-* `lam`: the law of the move (implicit), with `hlam`: a probability
+* `lam`: the law of the move (implicit)
+* `hlam`: it is a probability
 
 The result is `pullRule m g p lam = m (g_D(L′ − P)) + p`. -/
 theorem pullRule_eq {m : Meas ℝ ℝ → ℝ} (hm : IsWeakEquiv m) (g : D → ℝ → ℝ) (p : ℝ)
@@ -203,10 +212,15 @@ theorem pullRule_eq {m : Meas ℝ ℝ → ℝ} (hm : IsWeakEquiv m) (g : D → �
 
 /-- a better end on a part that need not be a mixture.
 
-* `m`: the way to sum up chance (implicit), with `hm`: a weak certainty equivalent
-* `ν`: the rest of the law (implicit), with `h0`: not negative
-* `q`: the probability of the end (implicit), with `hq`: positive, `h1`: all adds up to 1
-* `u`, `v`: the two ends (implicit), with `huv`: the first is not better
+* `m`: the way to sum up chance (implicit)
+* `hm`: it is a weak certainty equivalent
+* `ν`: the rest of the law (implicit)
+* `h0`: it is not negative
+* `q`: the probability of the end (implicit)
+* `hq`: it is positive
+* `h1`: all adds up to 1
+* `u`, `v`: the two ends (implicit)
+* `huv`: the first is not better
 
 The result is the inequality of the two laws. -/
 theorem IsWeakEquiv.mono_part {m : Meas ℝ ℝ → ℝ} (hm : IsWeakEquiv m) {ν : Meas ℝ ℝ}
@@ -235,9 +249,14 @@ theorem IsWeakEquiv.mono_part {m : Meas ℝ ℝ → ℝ} (hm : IsWeakEquiv m) {�
 
 /-- **Each effect of time that may be exchanged with chance gives a rule.**
 
-* `m`: the way to sum up chance (implicit), with `hm`: a weak certainty equivalent
-* `g`: the effect of time (implicit), with `hg`: its properties, `hk`: it may be exchanged
-* `R`: the rule (implicit), with `hR`: on laws of moves it is that of `m` and `g`
+* `D`, `[AddCommMonoid D]`, `[PartialOrder D]`, `[IsOrderedAddMonoid D]`: the durations (implicit)
+* `m`: the way to sum up chance (implicit)
+* `hm`: it is a weak certainty equivalent
+* `g`: the effect of time (implicit)
+* `hg`: it meets `IsPull`
+* `hk`: it may be exchanged
+* `R`: the rule (implicit)
+* `hR`: on laws of moves it is that of `m` and `g`
 
 The result is `LowAxiomsWeak R`. -/
 theorem lowAxiomsWeak_of_pull [IsOrderedAddMonoid D] {m : Meas ℝ ℝ → ℝ} (hm : IsWeakEquiv m)

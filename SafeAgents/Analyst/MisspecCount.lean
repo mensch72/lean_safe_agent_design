@@ -181,8 +181,8 @@ Then the error of the capability is at most `η ∑_{i<n} q^i`, where `n` is the
 * `h`: reality and the model can be compared (`Comparable`, with its parameters)
 * `g`: the goal, a set of states of the model
 * `cont`: the boundary values, at the states of the model
-* `η`: the tolerance for the integrand, with `hη`: `0 ≤ η`, and `hint`: it holds at every state
-  that is not terminal
+* `η`: the tolerance for the integrand
+* `hint`: it holds at every state that is not terminal
 * `n`: a bound on the number of further events
 * `x`: the state of reality, with `hx`: its rank is at most `n`
 

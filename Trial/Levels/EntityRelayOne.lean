@@ -316,7 +316,7 @@ theorem acts_ite (x : Σ y : ((S.addLabel (.opt ι)).addLabel (.sum (S.act y') �
   `M` can be decided; `M` is finite
 * `t`: the tree with the labels (implicit)
 * `S`, `O`, `K`, `y'`, `ι`, `E`, `M`, `ag`, `a`, `e`, `h1`, `h2`, `C`: as in `ownersFit_oneMove`
-* the unnamed arguments: a tree of the finer model (implicit) and a play of it with the new labels
+* `q`: a play of the tree with the new labels
 
 The result is the equation of the lists of acts. -/
 theorem gHist_relabelled (h1 : a (ag none) = e) (h2 : a (ag (some y')) = e)
@@ -344,8 +344,7 @@ theorem gHist_relabelled (h1 : a (ag none) = e) (h2 : a (ag (some y')) = e)
 * `T'`: the tree with merged moves (implicit)
 * `q`: a play or another position of the coarser tree
 * `S`, `O`, `K`, `y'`, `ι`, `E`, `M`, `ag`, `a`, `e`, `h1`, `h2`, `C`: as in `ownersFit_oneMove`
-* the unnamed arguments: the two trees (implicit), how the second comes from the first, and a play
-  of the second
+* `h`: how the second tree comes from the first
 
 The result is the equation of the lists of acts. -/
 theorem gHist_oneMove (h1 : a (ag none) = e) (h2 : a (ag (some y')) = e)
@@ -403,8 +402,8 @@ its members**, in every tree.
   the first one (implicit)
 * `ag`, `a`, `e`: the owners in the finer model, the actor map and the player (implicit), `h1`,
   `h2`: it acts for the owners of both moves
-* `T`, `T'`: the finer and the coarser tree (implicit), `hT'`: well formed, `h`: the second comes
-  from the first by merging two consecutive moves
+* `T`, `T'`: the finer and the coarser tree (implicit), `hT'`: well formed
+* `h`: the second comes from the first by merging two consecutive moves
 * `c4`, `c5`: the two moves do not occur unmerged in the coarser tree
 * `ε`, `C`: the undesired outcomes and the group of players of the coarser model
 * `q`: a play or another position of the coarser tree
@@ -444,6 +443,7 @@ these are two moves; for any other act it is one.
 * `e`: an event (implicit)
 * `T`: the tree with the labels (implicit)
 * `T'`: the tree with merged moves (implicit)
+* `h`: it comes from `T` by merging two consecutive moves
 * `ε`: the event
 * `C`: a group of players of the coarser model
 * `q`: a play or another position of the coarser tree

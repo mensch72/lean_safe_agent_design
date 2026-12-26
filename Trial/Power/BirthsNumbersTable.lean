@@ -95,6 +95,7 @@ variable {ξ : ℝ} {u : ℝ → ℝ} {Φ : Multiset (ℝ × ℝ) → ℝ}
 
 /-- The sum over the humans, read off the value.
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 * `m`, `hm`: a group
 
@@ -108,6 +109,7 @@ theorem low (h : HasDivisor ξ u Φ) {m : Multiset (ℝ × ℝ)} (hm : IsProfile
 
 /-- When the value is at most `y`.
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 * `m`, `hm`: a group
 * `y`: a power
@@ -120,6 +122,7 @@ theorem le_iff (h : HasDivisor ξ u Φ) {m : Multiset (ℝ × ℝ)} (hm : IsProf
 
 /-- When the value is at least `y`.
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 * `m`, `hm`: a group
 * `y`: a power
@@ -132,6 +135,7 @@ theorem ge_iff (h : HasDivisor ξ u Φ) {m : Multiset (ℝ × ℝ)} (hm : IsProf
 
 /-- When the value is `y`.
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 * `m`, `hm`: a group
 * `y`: a power
@@ -143,6 +147,7 @@ theorem eq_iff (h : HasDivisor ξ u Φ) {m : Multiset (ℝ × ℝ)} (hm : IsProf
 
 /-- **`N` equals can have any value from some value on.**
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 * `N`, `hN`: the number of humans
 * `y`, `hy`: a value, at least that of `N` humans with the power 0
@@ -162,6 +167,7 @@ theorem exists_equals (h : HasDivisor ξ u Φ) {N : ℝ} (hN : 0 < N) {y : ℝ} 
 
 /-- **A further player never changes a comparison, whatever the sizes**: the divisor is constant.
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 
 The result is the equivalence. -/
@@ -219,6 +225,7 @@ theorem separable_iff (h : HasDivisor ξ u Φ) :
 
 /-- **One human has its own power as the value**: the divisor of 1 is 1.
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 
 The result is the equivalence. -/
@@ -346,6 +353,7 @@ variable {ξ : ℝ} {u : ℝ → ℝ} {Φ : Multiset (ℝ × ℝ) → ℝ}
 
 /-- **Equals have their power as the value**: the divisor is the number of humans.
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 
 The result is the equivalence. -/
@@ -359,6 +367,7 @@ theorem equals_iff (h : HasDivisor ξ u Φ) : AxiomEquals Φ ↔ ∀ N, 0 < N �
 
 /-- **Only the shares count**: the divisor is a constant times the number of humans.
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 
 The result is the equivalence. -/
@@ -383,6 +392,7 @@ theorem shares_iff (h : HasDivisor ξ u Φ) : AxiomShares Φ ↔ ∀ N, 0 < N �
 /-- **Two equally good groups are as good together**: the divisor is a constant times the number of
 humans.
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 
 The result is the equivalence. -/
@@ -409,6 +419,7 @@ theorem join_iff (h : HasDivisor ξ u Φ) : AxiomJoin Φ ↔ ∀ N, 0 < N → u 
 
 /-- The sum over the humans when people are born with the present value.
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 * `ω`: how many are born
 * `m`, `hm`: the group
@@ -421,6 +432,7 @@ theorem low_present (h : HasDivisor ξ u Φ) (ω : ℝ) {m : Multiset (ℝ × �
 
 /-- A group of `N` equals whose value is at least 0.
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 * `N`, `hN`: the number of humans
 
@@ -433,6 +445,7 @@ theorem exists_nonneg (h : HasDivisor ξ u Φ) {N : ℝ} (hN : 0 < N) :
 /-- **People born with at least the present value never lower it**: the divisor minus the number of
 humans never falls.
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 
 The result is the equivalence. -/
@@ -459,6 +472,7 @@ theorem presentUp_iff (h : HasDivisor ξ u Φ) :
 /-- **People born with at most the present value never raise it**: the divisor minus the number of
 humans never rises.
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 
 The result is the equivalence. -/
@@ -485,6 +499,7 @@ theorem presentDown_iff (h : HasDivisor ξ u Φ) :
 /-- **People born with the present value change nothing**: the divisor is the number of humans plus
 a constant, as if `c` more humans without any lack of power were counted.
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 
 The result is the equivalence. -/
@@ -521,6 +536,7 @@ theorem present_iff (h : HasDivisor ξ u Φ) :
 
 /-- **Of two groups of equals the larger is at least as good**: the divisor per human never falls.
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 
 The result is the equivalence. -/

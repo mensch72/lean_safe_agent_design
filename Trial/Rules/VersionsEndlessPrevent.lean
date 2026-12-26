@@ -62,6 +62,7 @@ include hS hF hO
   under an order are probabilities
 * `c`: the cell
 * `p`, `hp`: a policy that gives laws on the menus (the first implicit)
+* `s`: a situation of the set
 
 The result is an equation at every situation of the set. -/
 theorem canHold_step (c : Sit ι St → Bool) {p : Sit ι St → Ar → ℝ} (hp : D.hier.LawsIn F p) :
@@ -83,6 +84,7 @@ the capability.
 * `c`: the cell
 * `p`, `hp`: a policy that gives laws on the menus (the first implicit)
 * `v`, `h1`, `h2`: values at most 1 that one step does not lower (the first implicit)
+* `s`: a situation of the set
 
 The result is an inequality at every situation of the set. -/
 theorem canHold_greatest (c : Sit ι St → Bool) {p : Sit ι St → Ar → ℝ} (hp : D.hier.LawsIn F p)
@@ -103,6 +105,7 @@ theorem canHold_greatest (c : Sit ι St → Bool) {p : Sit ι St → Ar → ℝ}
   under an order are probabilities
 * `c`: the cell
 * `p`, `hp`: a policy that gives laws on the menus (the first implicit)
+* `s`: a situation of the set
 
 The result is a pair of inequalities at every situation of the set. -/
 theorem canHold_range (c : Sit ι St → Bool) {p : Sit ι St → Ar → ℝ} (hp : D.hier.LawsIn F p) :
@@ -124,6 +127,7 @@ theorem canHold_range (c : Sit ι St → Bool) {p : Sit ι St → Ar → ℝ} (h
   (the first implicit)
 * `h0`: every action of a menu has a positive probability
 * `c`: the cell
+* `s`: a situation of the set
 
 The result is continuity in the parameter at every situation of the set. -/
 theorem canHold_continuous {X : Type} [TopologicalSpace X] {q : X → Sit ι St → Ar → ℝ}
@@ -151,6 +155,7 @@ keeps a chance.**
 * `q`, `hq`, `hc`: a policy for each parameter, with laws on the menus, continuous in the parameter
   (the first implicit)
 * `h0`: every action of a menu has a positive probability
+* `s`: a situation of the set
 
 The result is continuity in the parameter at every situation of the set. -/
 theorem holdLack_continuous (κ : ℕ) {ε : ℝ} (hε : 0 < ε) {X : Type} [TopologicalSpace X]
@@ -175,6 +180,7 @@ theorem holdLack_continuous (κ : ℕ) {ε : ℝ} (hε : 0 < ε) {X : Type} [Top
   under an order are probabilities
 * `κ`, `ε`, `hε`, `h1`: the exponent and the floor, positive and at most 1 (`ε` implicit)
 * `p`, `hp`: a policy that gives laws on the menus (the first implicit)
+* `s`: a situation of the set
 
 The result is a pair of inequalities at every situation of the set. -/
 theorem holdLack_range (κ : ℕ) {ε : ℝ} (hε : 0 < ε) (h1 : ε ≤ 1) {p : Sit ι St → Ar → ℝ}

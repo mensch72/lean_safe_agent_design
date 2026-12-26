@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 15:52 UTC)
+## Resume here (26 December 2026, 16:03 UTC)
 
-- **State.** `main` is at merge batch 78 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 79 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,19 +16,20 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: no helper; in the main checkout the big build of batch 79 (explanations for the last
-  arguments that had none; docstrings only, 53 files). The user's ruling 123 (26 December): "only
-  ask me decisions that cause lock ins. remember, we don't settle on any candidates, just
-  characterize them and might recommend some in papers".
-- **Next, in this order.** (1) Batch 79: gate and merge, then the generated files;
-  `scripts/check_argdocs.py --counts` should then find no argument without an entry. (2) The 39 open
-  statements of `notes/readings.md` go to three helpers (`versions-d`, `versions-e`, `versions-f`);
-  their briefs with sketches of the proofs are `versions-D.md`, `versions-E.md` and `versions-F.md`
-  in the private folder `drafts/briefs-2026-12-26/`. They start when batch 79 is merged. (3) The
-  private site with the texts of `notes/readings.md` after batch 79. (4) A Lean table of known
-  measures (entropy of the outcome, number of outcomes in reach, and others) against the five axioms
-  without goals. (5) The private paper draft: the remaining points of its internal review. (6) The
-  open points of `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
+- **Running**: three helpers on the 39 open statements of `notes/readings.md`: `versions-d` (the
+  metrics), `versions-e` (rules, responsibility, steerability), `versions-f` (beliefs, assistance
+  games, hierarchies, continuous models). They write in the main checkout, in new files only. The
+  user's ruling 123 (26 December): "only ask me decisions that cause lock ins. remember, we don't
+  settle on any candidates, just characterize them and might recommend some in papers".
+- **Next, in this order.** (1) The generated files after batch 79; `scripts/check_argdocs.py
+  --counts` should then find no argument without an entry. (2) The results of the three helpers as
+  batch 80, with the rows of `notes/readings.md`; their briefs with sketches of the proofs are
+  `versions-D.md`, `versions-E.md` and `versions-F.md` in the private folder
+  `drafts/briefs-2026-12-26/`. (3) The private site with the texts of `notes/readings.md`. (4) A
+  Lean table of known measures (entropy of the outcome, number of outcomes in reach, and others)
+  against the five axioms without goals. (5) The private paper draft: the remaining points of its
+  internal review. (6) The open points of `notes/proposed-rule.md`, Section 10, and of
+  `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -58,7 +59,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 78 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 79 below. (The entries before
   batch 70 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 70 (26 December, GATE-OK at 08:17 UTC): the rule with several principals, in three
   versions.** At one choice: one sum of all values, the worst off first (the mean over persons of
@@ -176,6 +177,12 @@ step, is in `HISTORY.md`.
   `notes/readings.md` 108 of 170 entries now have their other version in Lean and 44 a part of it;
   39 statements are open. The states in `NAMES.md` say again what is in the library and what is in
   `Trial/`, and no row waits for a review.
+- **Merge batch 79 (26 December, GATE-OK at 16:03 UTC): explanations for the last arguments that had
+  none.** Docstrings only, in 53 files (8 in `SafeAgents/`, 45 in `Trial/`): entries for the 398
+  arguments, in 194 declarations, that `scripts/check_argdocs.py` listed after batch 78. The only
+  change besides: the five hypotheses of the constructor `RoundModel.Reaches.step`
+  (`SafeAgents/Power/Axioms/LimitI.lean`) have names now, so that the explanation can refer to them.
+  No statement and no proof changed.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

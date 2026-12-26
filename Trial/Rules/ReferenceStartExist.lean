@@ -170,8 +170,16 @@ theorem start_equation [DecidableEq St] {L : RoundLPObject ℝ} (hL : LPFits L) 
 
 /-- **There is a solution**, for all these versions, in every whole model and at every start state.
 
-* `n`, `St`, `Ar`, `Ah`, `Γ`, `[DecidableEq St]`, `L`, `hL`, `hLc`, `W`, `hW`, `hA`, `P`, `hP`, `V`,
-  `hV`, `m`, `hm`, `hm0`, `lev`, `hlev`, `s₀`: as in `start_equation`
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `[DecidableEq St]`: the number of people, the states, the actions of
+  the robot and of the people, and the goals (implicit)
+* `L`, `hL`, `hLc`: the long-term power (implicit); it fits the model and is continuous
+* `W`, `hW`, `hA`: the situation (implicit); it obeys its laws, and its assistance values depend
+  continuously on the later choices
+* `P`, `hP`: the numbers of the rule (implicit), with the signs of `Par.Ok`
+* `V`, `hV`: one of the four versions with a continuous reference (implicit)
+* `m`, `hm`, `hm0`: the number `m₀` as a function of `x` (implicit), continuous and positive
+* `lev`, `hlev`: the levels as a function of `x` (implicit); they are continuous
+* `s₀`: the start state
 
 The result is a behaviour and a number that solve the rule. -/
 theorem start_exists [DecidableEq St] {L : RoundLPObject ℝ} (hL : LPFits L) (hLc : LPCont L)

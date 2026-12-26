@@ -60,6 +60,7 @@ The result is the type of situations. Its laws are in `Situation.Ok`. -/
 structure Situation where
   /-- the outcomes, finitely many -/
   Out : Type
+  /-- the list of the outcomes -/
   [fin : Fintype Out]
   /-- the plans, finitely many and at least one, each with a law on the outcomes -/
   menu : Menu Out

@@ -145,7 +145,8 @@ noncomputable def nowCount (ζ : ℝ) (m : Multiset TimeDatum) : ℝ :=
 
 /-- the chance to be there at once grows if by every time the arrival is at least as likely.
 
-* `μ`, `ν`: the laws (implicit), with `hν`: the second is the law of a wait
+* `μ`, `ν`: the laws (implicit)
+* `hν`: the second is the law of a wait
 * `h`: the comparison
 
 The result is the inequality. -/
@@ -161,7 +162,8 @@ theorem nowRead_mono {μ ν : Measure ℝ} (hν : IsTimeLaw ν) (h : ∀ t, μ (
 
 /-- a sure later time is read as 0.
 
-* `d`: the time (implicit), with `hd`: it is greater than 0
+* `d`: the time (implicit)
+* `hd`: it is greater than 0
 
 The result is `nowRead δ_d = 0`. -/
 theorem nowRead_dirac {d : ℝ} (hd : 0 < d) : nowRead (Measure.dirac d) = 0 := by
@@ -181,9 +183,12 @@ theorem nowCount_cons (ζ : ℝ) (e : TimeDatum) (m : Multiset TimeDatum) : nowC
 
 /-- **What comes later counts nothing, however soon it comes.**
 
-* `ζ`: the exponent (implicit), with `hζ`: it is positive
-* `k`: the waypoint, `m`: the others
-* `d`: the time of arrival (implicit), with `hd`: it is greater than 0
+* `ζ`: the exponent (implicit)
+* `hζ`: it is positive
+* `k`: the waypoint
+* `m`: the others
+* `d`: the time of arrival (implicit)
+* `hd`: it is greater than 0
 
 The result is that the waypoint adds nothing. -/
 theorem nowCount_later {ζ : ℝ} (hζ : 0 < ζ) (k : TimeDatum) (m : Multiset TimeDatum) {d : ℝ}
@@ -194,7 +199,8 @@ theorem nowCount_later {ζ : ℝ} (hζ : 0 < ζ) (k : TimeDatum) (m : Multiset T
 
 /-- **The count in which only what comes at once counts meets all the other axioms.**
 
-* `ζ`: the exponent (implicit), with `hζ`: it is positive
+* `ζ`: the exponent (implicit)
+* `hζ`: it is positive
 
 The result is `TimeCountRest (nowCount ζ)`. -/
 theorem timeCountRest_nowCount {ζ : ℝ} (hζ : 0 < ζ) : TimeCountRest (nowCount ζ) := by
@@ -243,7 +249,8 @@ theorem timeCountRest_nowCount {ζ : ℝ} (hζ : 0 < ζ) : TimeCountRest (nowCou
 
 /-- **In this count every wait is fatal.**
 
-* `ζ`: the exponent (implicit), with `hζ`: it is positive
+* `ζ`: the exponent (implicit)
+* `hζ`: it is positive
 
 The result is that the axiom left out fails. -/
 theorem not_someWait_nowCount {ζ : ℝ} (hζ : 0 < ζ) :

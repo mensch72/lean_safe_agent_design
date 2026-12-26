@@ -40,7 +40,8 @@ variable {b : ℝ → ℝ → ℝ}
 
 /-- the chance of the other end.
 
-* `p`: a chance (implicit), with `hp`: strictly between 0 and 1
+* `p`: a chance (implicit)
+* `hp`: it lies strictly between 0 and 1
 
 The result is that `1 − p` is one, too. -/
 theorem other_mem {p : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) : 1 - p ∈ Ioo (0 : ℝ) 1 :=
@@ -64,9 +65,13 @@ theorem flip (h : TwoEnds b) : TwoEnds fun p t => -b p (-t) where
 
 /-- a value with one end at 0 is at most the other end, if that is not below 0.
 
+* `b`: the values of the laws with one end at 0, by the chance of the other end and that end
+  (implicit)
 * `h`: the four properties
-* `p`: the chance (implicit), with `hp`
-* `t`: the other end (implicit), with `ht`: not below 0
+* `p`: the chance (implicit)
+* `hp`: it lies strictly between 0 and 1
+* `t`: the other end (implicit)
+* `ht`: it is not below 0
 
 The result is the inequality. -/
 theorem le_self (h : TwoEnds b) {p : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) {t : ℝ} (ht : 0 ≤ t) :
@@ -78,9 +83,14 @@ theorem le_self (h : TwoEnds b) {p : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) {t : ℝ}
 
 /-- a greater chance of a good end is never worse.
 
+* `b`: the values of the laws with one end at 0, by the chance of the other end and that end
+  (implicit)
 * `h`: the four properties
-* `p`, `q`: the two chances (implicit), with `hp`, `hq`, and `hpq`: the first is smaller
-* `t`: the good end (implicit), with `ht`: not below 0
+* `p`, `q`: the two chances (implicit)
+* `hp`, `hq`: they lie strictly between 0 and 1
+* `hpq`: the first is smaller
+* `t`: the good end (implicit)
+* `ht`: it is not below 0
 
 The result is the inequality. -/
 theorem chance_mono (h : TwoEnds b) {p q : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) (hq : q ∈ Ioo (0 : ℝ) 1)
@@ -96,10 +106,15 @@ theorem chance_mono (h : TwoEnds b) {p q : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) (hq
 /-- **One case in which the better end alone counts is enough**: if for one chance `p` and one end
 `c > 0` the value is `c`, then the better end counts always.
 
+* `b`: the values of the laws with one end at 0, by the chance of the other end and that end
+  (implicit)
 * `h`: the four properties
-* `p`: the chance (implicit), with `hp`
-* `c`: the end (implicit), with `hc`: positive
+* `p`: the chance (implicit)
+* `hp`: it lies strictly between 0 and 1
+* `c`: the end (implicit)
+* `hc`: it is positive
 * `e`: the value is that end
+* `q`: any chance
 
 The result is the equation for all chances and ends. -/
 theorem best_of_fixed (h : TwoEnds b) {p : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) {c : ℝ} (hc : 0 < c)
@@ -160,10 +175,15 @@ theorem best_of_fixed (h : TwoEnds b) {p : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) {c 
 /-- **One case in which the worse end alone counts is enough**: if for one chance and one end
 `y > 0` the value is 0, then the worse end counts always.
 
+* `b`: the values of the laws with one end at 0, by the chance of the other end and that end
+  (implicit)
 * `h`: the four properties
-* `p`: the chance (implicit), with `hp`
-* `y`: the end (implicit), with `hy`: positive
+* `p`: the chance (implicit)
+* `hp`: it lies strictly between 0 and 1
+* `y`: the end (implicit)
+* `hy`: it is positive
 * `e`: the value is 0
+* `q`: any chance
 
 The result is the equation for all chances and ends. -/
 theorem worst_of_zero (h : TwoEnds b) {p : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) {y : ℝ} (hy : 0 < y)
@@ -179,9 +199,14 @@ theorem worst_of_zero (h : TwoEnds b) {p : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) {y 
 
 /-- the case of an interval of good ends.
 
+* `b`: the values of the laws with one end at 0, by the chance of the other end and that end
+  (implicit)
 * `h`: the four properties
-* `α`: the chance (implicit), with `hα`
-* `x`, `y`: the ends of the interval (implicit), with `hx`: not below 0, `hxy`: in this order
+* `α`: the chance (implicit)
+* `hα`: it lies strictly between 0 and 1
+* `x`, `y`: the ends of the interval (implicit)
+* `hx`: it is not below 0
+* `hxy`: they are in this order
 * `e`: the values are the same
 
 The result: the better end counts always, or the worse end counts always. -/
@@ -248,9 +273,13 @@ theorem const_cases_pos (h : TwoEnds b) {α : ℝ} (hα : α ∈ Ioo (0 : ℝ) 1
 /-- **Where a mean stops to increase, only one end counts.** If for some chance the value is the
 same for two different ends, then either the better end counts always, or the worse end does.
 
+* `b`: the values of the laws with one end at 0, by the chance of the other end and that end
+  (implicit)
 * `h`: the four properties
-* `α`: the chance (implicit), with `hα`
-* `x`, `y`: the two ends (implicit), with `hxy`: in this order
+* `α`: the chance (implicit)
+* `hα`: it lies strictly between 0 and 1
+* `x`, `y`: the two ends (implicit)
+* `hxy`: they are in this order
 * `e`: the values are the same
 
 The result is the alternative, for all chances and ends. -/

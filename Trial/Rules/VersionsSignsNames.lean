@@ -61,6 +61,7 @@ include hw
 * `[Fintype I]`: `I` is finite
 * `w`, `hw`: the factors, positive (the first implicit)
 * `t`, `α`, `b`, `c`: the targets and the numbers
+* `p`: an action with its data
 
 The result is an inequality for every action and every datum. -/
 theorem namedWeight_pos (p : A × ManyData I) : 0 < w p.1 * severalWeight t α b c p.2 :=

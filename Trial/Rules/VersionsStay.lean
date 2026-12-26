@@ -211,6 +211,7 @@ theorem step_range (h : G.Ok) (x : X) {u : S → ℝ} (hu : ∀ s ∈ G.on, 0 �
 * `S`, `B`, `X`, `[TopologicalSpace X]`: as in `Ok` (implicit)
 * `G`, `h`: the play and its laws (the first implicit)
 * `x`, `k`: the parameter and the number of steps
+* `s`: a situation that matters
 
 The result is a conjunction for every situation that matters. -/
 theorem within_range (h : G.Ok) (x : X) (k : ℕ) :
@@ -254,6 +255,7 @@ the recursion with values at most 1.
 * `G`, `h`: the play and its laws (the first implicit)
 * `x`: the parameter
 * `v`, `h1`, `h2`: values at most 1 that one step does not lower (the first implicit)
+* `s`: a situation that matters
 
 The result is an inequality for every situation that matters. -/
 theorem le_stay (h : G.Ok) (x : X) {v : S → ℝ} (h1 : ∀ s ∈ G.on, v s ≤ 1)
@@ -269,6 +271,7 @@ theorem le_stay (h : G.Ok) (x : X) {v : S → ℝ} (h1 : ∀ s ∈ G.on, v s ≤
 * `S`, `B`, `X`, `[TopologicalSpace X]`: as in `Ok` (implicit)
 * `G`, `h`: the play and its laws (the first implicit)
 * `x`: the parameter
+* `s`: a situation that matters
 
 The result is a conjunction for every situation that matters. -/
 theorem stay_range (h : G.Ok) (x : X) : ∀ s ∈ G.on, 0 ≤ G.stay x s ∧ G.stay x s ≤ 1 :=
@@ -279,6 +282,7 @@ theorem stay_range (h : G.Ok) (x : X) : ∀ s ∈ G.on, 0 ≤ G.stay x s ∧ G.s
 * `S`, `B`, `X`, `[TopologicalSpace X]`: as in `Ok` (implicit)
 * `G`, `h`: the play and its laws (the first implicit)
 * `x`: the parameter
+* `s`: a situation that matters
 
 The result is an equation for every situation that matters. -/
 theorem stay_step (h : G.Ok) (x : X) : ∀ s ∈ G.on, G.stay x s = G.step x (G.stay x) s := by

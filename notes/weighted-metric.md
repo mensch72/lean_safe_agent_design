@@ -421,8 +421,8 @@ statements on rankings, hold for groups with the same number of humans. Then eac
 as a group of equally many humans who all have its mean (`rankEqual_iff`), and what is open is only
 how groups of equals with different numbers compare. If there is also a power `c ≥ 0` such that one
 more human with this power never changes the rank, and no compensation, the ranking is the one by
-`∑_h ω_h (2^(−ξ I_h) − 2^(−ξ c))`, where less ranks higher, for some `ξ > 0` (`critical_iff`), and `c`
-is determined (`critical_unique`, `BirthsCritical.lean`).
+`∑_h ω_h (2^(−ξ I_h) − 2^(−ξ c))`, where less ranks higher, for some `ξ > 0` (`critical_iff`), and
+`c` is determined (`critical_unique`, `BirthsCritical.lean`).
 
 *Over time*, for `ξ, η > 0`, there are three rules for the sum inside `L`: (A) all humans, (B) those
 who live where the sum is taken, (C) those who live where `L` is evaluated, at all later situations.

@@ -48,6 +48,7 @@ structure LowAxiomsFree (R : MoveRule D) : Prop where
 
 /-- the list of `WholeLowRule.lean` is this list with (L6).
 
+* `D`, `[AddCommMonoid D]`, `[PartialOrder D]`: the durations (implicit)
 * `R`: the rule
 
 The result is the equivalence. -/
@@ -57,7 +58,9 @@ theorem lowAxioms_iff_free (R : MoveRule D) : LowAxioms R ↔ LowAxiomsFree R �
 
 /-- the strict axioms give the weak ones.
 
-* `R`: the rule (implicit), with `h`: (L1) to (L5)
+* `D`, `[AddCommMonoid D]`, `[PartialOrder D]`: the durations (implicit)
+* `R`: the rule (implicit)
+* `h`: (L1) to (L5)
 
 The result is `LowAxiomsWeak R`. -/
 theorem LowAxiomsFree.weak (h : LowAxiomsFree R) : LowAxiomsWeak R :=
@@ -81,7 +84,9 @@ structure IsWeakDisc (a : D → ℝ) : Prop where
 
 /-- a discount is one in the weak sense.
 
-* `a`: the discount (implicit), with `ha`
+* `D`, `[AddCommMonoid D]`, `[PartialOrder D]`: the durations (implicit)
+* `a`: the discount (implicit)
+* `ha`: it is one in the strict sense
 
 The result is `IsWeakDisc a`. -/
 theorem IsDisc.weak {a : D → ℝ} (ha : IsDisc a) : IsWeakDisc a :=
@@ -101,7 +106,8 @@ noncomputable def lowRuleAny (η : ℝ) (a : D → ℝ) : MoveRule D := fun p la
 /-- the expectation of an affine function of numbers.
 
 * `α`: the outcomes (implicit)
-* `ℓ`: the law (implicit), with `hℓ`: a probability
+* `ℓ`: the law (implicit)
+* `hℓ`: it is a probability
 * `S`, `T`: the coefficients
 * `f`: the numbers
 
@@ -119,10 +125,13 @@ theorem expect_affine_fun {α : Type} {ℓ : Meas ℝ α} (hℓ : ℓ.IsProb) (S
 /-- **The formula in one form for all exponents**: the generator `φ` of the exponent (`certGen`)
 takes the value to the expectation of `(1 − a(D)) φ(P) + a(D) φ(L′)`.
 
+* `D`, `[AddCommMonoid D]`, `[PartialOrder D]`: the durations (implicit)
 * `η`: the exponent
-* `a`: the discount (implicit), with `ha`: between 0 and 1
+* `a`: the discount (implicit)
+* `ha`: it lies between 0 and 1
 * `p`: the present power
-* `lam`: the law of the move (implicit), with `hlam`
+* `lam`: the law of the move (implicit)
+* `hlam`: it is one
 
 The result is that equation. -/
 theorem certGen_lowRuleAny (η : ℝ) {a : D → ℝ} (ha : IsWeakDisc a) (p : ℝ) {lam : Meas ℝ (D × ℝ)}
@@ -150,7 +159,9 @@ theorem certGen_lowRuleAny (η : ℝ) {a : D → ℝ} (ha : IsWeakDisc a) (p : �
 
 /-- **From the weak axioms to the formula, if chance is summed up by a mean**.
 
-* `R`: the rule (implicit), with `h`: (L1) to (L5) with the weak form of (L4)
+* `D`, `[AddCommMonoid D]`, `[PartialOrder D]`, `[IsOrderedAddMonoid D]`: the durations (implicit)
+* `R`: the rule (implicit)
+* `h`: (L1) to (L5) with the weak form of (L4)
 * `η`: the exponent (implicit)
 * `hgen`: moves without duration are summed up by the mean with this exponent
 
@@ -233,9 +244,11 @@ theorem form_of_mean [IsOrderedAddMonoid D] (h : LowAxiomsWeak R) {η : ℝ}
 /-- **The formula meets the axioms**, for each exponent: in the weak form for a discount that may be
 0 or 1, in the strict form for a discount strictly between.
 
+* `D`, `[AddCommMonoid D]`, `[PartialOrder D]`, `[IsOrderedAddMonoid D]`: the durations (implicit)
 * `R`: the rule (implicit)
 * `η`: the exponent (implicit)
-* `a`: the discount (implicit), with `ha`
+* `a`: the discount (implicit)
+* `ha`: it is one in the weak sense
 * `hR`: on laws of moves the rule is the formula
 
 The result is the weak list, and the strict list if the discount is one in the strict sense. -/

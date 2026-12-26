@@ -45,8 +45,10 @@ def GainNow (Φ : Multiset TimeDatum → ℝ) (ζ : ℝ) : Prop := ∀ v c x, 0 
 /-- one waypoint whose time has finitely many values.
 
 * `Φ`, `ζ`: the function and the exponent (implicit)
-* `h`: the axioms, `hζ`: the gain of a landing at once
-* `e`: the waypoint (implicit), with `he`: its data are good
+* `h`: the axioms
+* `hζ`: the gain of a landing at once
+* `e`: the waypoint (implicit)
+* `he`: its data are good
 
 The result is that its count is `1 + w^(1−ζ) B x` with what its time leaves, `B`. -/
 theorem one_finite {ζ : ℝ} (h : TimeCountRest Φ) (hζ : GainNow Φ ζ) {e : WayDatum} (he : e.Good) :
@@ -61,8 +63,10 @@ theorem one_finite {ζ : ℝ} (h : TimeCountRest Φ) (hζ : GainNow Φ ζ) {e : 
 
 /-- what two laws leave is compared through the function.
 
-* `Φ`: the function (implicit), with `h`: the axioms
-* `μ`, `ν`: the laws (implicit), with `hμ`, `hν`: laws of waits
+* `Φ`: the function (implicit)
+* `h`: the axioms
+* `μ`, `ν`: the laws (implicit)
+* `hμ`, `hν`: laws of waits
 * `hle`: by every time the second has come with at least the same chance
 
 The result is the inequality of what they leave. -/
@@ -75,9 +79,11 @@ theorem lawGain_mono (h : TimeCountRest Φ) {μ ν : Meas ℝ ℝ} (hμ : IsWait
 
 /-- what two laws leave stays equal if the same law is added to both.
 
-* `Φ`: the function (implicit), with `h`: the axioms
-* `μ`, `μ'`, `ν`: the laws (implicit), with `hμ`, `hμ'`, `hν`: laws of waits, and `hs`, `hs'`: so
-  are the two sums
+* `Φ`: the function (implicit)
+* `h`: the axioms
+* `μ`, `μ'`, `ν`: the laws (implicit)
+* `hμ`, `hμ'`, `hν`: laws of waits
+* `hs`, `hs'`: the two sums are laws of waits, too
 * `e`: the first two leave the same
 
 The result is the equation for the sums. -/
@@ -103,8 +109,12 @@ theorem lawGain_exchange (h : TimeCountRest Φ) {μ μ' ν : Meas ℝ ℝ} (hμ 
 /-- **If one sure wait leaves something, some wait is not fatal.**
 
 * `Φ`, `ζ`: the function and the exponent (implicit)
-* `h`: the axioms, `h0`: `ζ > 0`, `hζ`: the gain of a landing at once
-* `d`: the wait (implicit), with `hd`: it is positive, `hc`: it leaves something
+* `h`: the axioms
+* `h0`: `ζ > 0`
+* `hζ`: the gain of a landing at once
+* `d`: the wait (implicit)
+* `hd`: it is positive
+* `hc`: it leaves something
 
 The result is the axiom that was left out. -/
 theorem someWait_of {ζ : ℝ} (h : TimeCountRest Φ) (h0 : 0 < ζ) (hζ : GainNow Φ ζ) {d : ℝ}
@@ -152,9 +162,12 @@ theorem someWait_of {ζ : ℝ} (h : TimeCountRest Φ) (h0 : 0 < ζ) (hζ : GainN
 /-- **If no sure wait leaves anything, only the chance to be there at once counts.**
 
 * `Φ`, `ζ`: the function and the exponent (implicit)
-* `h`: the axioms, `h0`: `ζ > 0`, `hζ`: the gain of a landing at once
+* `h`: the axioms
+* `h0`: `ζ > 0`
+* `hζ`: the gain of a landing at once
 * `hc`: no sure wait leaves anything
-* `e`: the waypoint (implicit), with `he`: its data are good
+* `e`: the waypoint (implicit)
+* `he`: its data are good
 
 The result is the formula for one waypoint. -/
 theorem one_now {ζ : ℝ} (h : TimeCountRest Φ) (h0 : 0 < ζ) (hζ : GainNow Φ ζ)
@@ -269,9 +282,14 @@ theorem one_now {ζ : ℝ} (h : TimeCountRest Φ) (h0 : 0 < ζ) (hζ : GainNow �
 /-- **What sure waits leave**: all of them something, or none of them anything.
 
 * `Φ`, `ζ`: the function and the exponent (implicit)
-* `h`: the axioms, `h0`: `ζ > 0`, `hζ`: the gain of a landing at once
-* `d₀`: a wait (implicit), with `hd₀`: it is positive, `hz`: it leaves nothing
-* `d`: any positive wait, with `hd`
+* `h`: the axioms
+* `h0`: `ζ > 0`
+* `hζ`: the gain of a landing at once
+* `d₀`: a wait (implicit)
+* `hd₀`: it is positive
+* `hz`: it leaves nothing
+* `d`: any positive wait
+* `hd`: it is positive
 
 The result is that it leaves nothing. -/
 theorem lawGain_none {ζ : ℝ} (h : TimeCountRest Φ) (h0 : 0 < ζ) (hζ : GainNow Φ ζ) {d₀ : ℝ}
@@ -315,8 +333,10 @@ theorem lawGain_none {ζ : ℝ} (h : TimeCountRest Φ) (h0 : 0 < ζ) (hζ : Gain
 
 /-- **If one sure wait counts nothing, only what comes at once counts.**
 
-* `Φ`: the function (implicit), with `h`: the axioms
-* `d₀`: a wait (implicit), with `hd₀`: it is positive
+* `Φ`: the function (implicit)
+* `h`: the axioms
+* `d₀`: a wait (implicit)
+* `hd₀`: it is positive
 * `hz`: one goal as good as staying, reached for sure after `d₀`, counts nothing
 
 The result is an exponent `ζ > 0` with `Φ = nowCount ζ` on all good data. -/
@@ -335,10 +355,15 @@ theorem deadline (h : TimeCountRest Φ) {d₀ : ℝ} (hd₀ : 0 < d₀)
 /-- **There is no later deadline**: if one goal as good as staying counts nothing after a sure wait
 `d₀ > 0`, then after any wait `d > 0` every waypoint counts nothing.
 
-* `Φ`: the function (implicit), with `h`: the axioms
-* `d₀`: a wait (implicit), with `hd₀`: it is positive, `hz`: it counts nothing
-* `k`, `n`: the waypoint (implicit) and the others (implicit), with `hk`, `hn`: their data are good
-* `d`: the time of arrival (implicit), with `hd`: it is greater than 0
+* `Φ`: the function (implicit)
+* `h`: the axioms
+* `d₀`: a wait (implicit)
+* `hd₀`: it is positive
+* `hz`: it counts nothing
+* `k`, `n`: the waypoint (implicit) and the others (implicit)
+* `hk`, `hn`: their data are good
+* `d`: the time of arrival (implicit)
+* `hd`: it is greater than 0
 
 The result is that the waypoint adds nothing to the count. -/
 theorem no_later_deadline (h : TimeCountRest Φ) {d₀ : ℝ} (hd₀ : 0 < d₀)

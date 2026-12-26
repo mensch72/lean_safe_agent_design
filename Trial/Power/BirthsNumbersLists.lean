@@ -52,6 +52,7 @@ variable {ξ : ℝ} {u : ℝ → ℝ} {Φ : Multiset (ℝ × ℝ) → ℝ}
 
 /-- **No birth raises the value**: the divisor never rises.
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 
 The result is the equivalence. -/
@@ -89,6 +90,7 @@ theorem birthsNoGain_iff (h : HasDivisor ξ u Φ) :
 
 /-- **No repugnant conclusion**: the divisor per human stays bounded from some number of humans on.
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 * `b`, `hb`: the level above which a power is called small, at least 0
 
@@ -136,6 +138,7 @@ theorem noRepugnant_iff (h : HasDivisor ξ u Φ) {b : ℝ} (hb : 0 ≤ b) :
 
 /-- **From some power on, a birth never lowers the value: impossible** for a value with a divisor.
 
+* `ξ`, `u`, `Φ`: the exponent, the divisor and the value of a group (implicit)
 * `h`: `Φ` has the divisor `u`
 
 The result is that there is no such power `c`; for every `c` some group is better off, by the
@@ -194,6 +197,7 @@ theorem meanOf_unique {lam lam' : ℝ}
 
 /-- **The exponent and the divisor are determined by the value.**
 
+* `Φ`: the value of a group (implicit)
 * `ξ`, `u`, `h`: one exponent and one divisor of `Φ`
 * `ξ'`, `u'`, `h'`: another exponent and another divisor of `Φ`
 

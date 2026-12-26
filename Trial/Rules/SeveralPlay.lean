@@ -565,7 +565,8 @@ least `(1 − ε) m/M`.
 * `K`: the number of the version (implicit), with `h0`: `K > 0`
 * `hv`: the rule is this version at every state with a positive margin
 * `len`: a bound of the number of choices that can follow (implicit), with `hl`: it falls by at
-  least one with every choice, and `n`, `hn`: it is at most `n`
+  least one with every choice
+* `n`: a bound of all these numbers (implicit), with `hn`: they are at most `n`
 * `ε`: a number (implicit), with `hε`: at most 1, and `hnK`: `n C ≤ ε K`
 
 The result is `(1 − ε) m ≤ M · (the probability)`. -/

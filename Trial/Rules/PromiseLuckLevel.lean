@@ -77,7 +77,7 @@ variable {ι : Type} [Fintype ι]
 
 /-- **The mean of the levels, if every branch gets the level `t` or what is possible there.**
 
-* `ι`: the branches (implicit)
+* `ι`, `[Fintype ι]`: the branches, finitely many (implicit)
 * `L`: the lot
 * `t`: the level
 
@@ -87,7 +87,7 @@ def Luck.capped (L : Luck ι) (t : ℝ) : ℝ := ∑ i, L.prob i * min (L.best i
 /-- **The common level**: the number `λ ≥ 0` for which the mean of `min(B_i, λ)` is `y`. If there is
 none, any number.
 
-* `ι`: the branches (implicit)
+* `ι`, `[Fintype ι]`: the branches, finitely many (implicit)
 * `L`: the lot
 * `y`: the level before the lot
 
@@ -97,7 +97,7 @@ noncomputable def Luck.commonLevel (L : Luck ι) (y : ℝ) : ℝ :=
 
 /-- a common level exists.
 
-* `ι`: the branches (implicit)
+* `ι`, `[Fintype ι]`: the branches, finitely many (implicit)
 * `L`, `y`, `h`: a lot and a level that fit
 
 The result: the common level is not negative, and the mean is `y`. -/
@@ -120,11 +120,12 @@ theorem Luck.Fits.commonLevel_spec {L : Luck ι} {y : ℝ} (h : L.Fits y) :
 
 /-- two common levels with the same mean give every branch the same.
 
-* `ι`: the branches (implicit)
+* `ι`, `[Fintype ι]`: the branches, finitely many (implicit)
 * `L`, `h`: a lot that obeys its laws
 * `t`, `u`, `e`: two levels with the same mean
+* `i`: the branch
 
-The result is `min(B_i, t) = min(B_i, u)` for every branch. -/
+The result is `min(B_i, t) = min(B_i, u)`. -/
 theorem Luck.Ok.capped_unique {L : Luck ι} (h : L.Ok) {t u : ℝ} (e : L.capped t = L.capped u)
     (i : ι) : min (L.best i) t = min (L.best i) u := by
   have key : ∀ t u : ℝ, t ≤ u → L.capped t = L.capped u →
@@ -310,7 +311,7 @@ theorem dual_dual (R : HandOn) (ι : Type) [Fintype ι] (L : Luck ι) (y : ℝ) 
 
 /-- a level fits iff its shortfall fits.
 
-* `ι`: the branches (implicit)
+* `ι`, `[Fintype ι]`: the branches, finitely many (implicit)
 * `L`, `y`, `h`: a lot and a level that fit
 
 The result is the proposition for the shortfall `B̄ − y`. -/

@@ -40,7 +40,8 @@ variable {p : LongPar} {c : WholeWeight} {Φ : WholePower}
 
 * `p`, `c`, `Φ`: the parameters, the weights and the power of groups (implicit)
 * `h`: the power has these weights
-* `S`, `F`: the situations, at least two, and the course of events (implicit)
+* `S`, `[Nontrivial S]`: the situations, at least two (implicit)
+* `F`: the course of events (implicit)
 * `m`, `m'`, `hm`, `hm'`: two populations (`m`, `m'` implicit)
 * `s`: the situation of the evaluation
 * `he`: the two sums agree where `s` can lead
@@ -57,7 +58,8 @@ theorem HasWholeWeights.at_congr (h : HasWholeWeights p.ξ c Φ) {S : Type} [Non
 
 * `p`, `c`, `Φ`: the parameters, the weights and the power of groups (implicit)
 * `h`: the power has these weights
-* `S`, `F`: the situations, at least two, and the course of events (implicit)
+* `S`, `[Nontrivial S]`: the situations, at least two (implicit)
+* `F`: the course of events (implicit)
 * `m`, `hm`: the population (`m` implicit)
 * `ω`, `l`, `hω`, `hl`: the further player (`ω`, `l` implicit)
 * `s`: the situation of the evaluation
@@ -75,7 +77,8 @@ theorem HasWholeWeights.cons_zero (h : HasWholeWeights p.ξ c Φ) {S : Type} [No
 
 * `p`, `c`, `Φ`: the parameters, the weights and the power of groups (implicit)
 * `h`: the power has these weights
-* `S`, `F`: the situations, at least two, and the course of events (implicit)
+* `S`, `[Nontrivial S]`: the situations, at least two (implicit)
+* `F`: the course of events (implicit)
 * `m`, `hm`: the population (`m` implicit)
 * `ω`, `l`, `l'`, `hω`, `hl`, `hl'`: the two players, for the same number of humans (`ω`, `l`, `l'`
   implicit)
@@ -228,7 +231,7 @@ evaluation takes place.
 * `p`, `c`, `Φ`: the parameters, the weights and the power of groups (implicit)
 * `h`: the power has these weights
 * `hO`: the axiom
-* `S`: the situations, at least two (implicit)
+* `S`, `[Nontrivial S]`: the situations, at least two (implicit)
 * `s`, `u`: the situation of the evaluation, and the place of the sum
 * `a`: the situations in which a human lives
 

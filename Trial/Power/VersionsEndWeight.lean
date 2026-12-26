@@ -102,6 +102,7 @@ def AxiomEndCut [Add D] [Zero D] [LE D] (R : EndRule D) : Prop :=
 
 /-- a map of a point mass.
 
+* `α`, `β`: the points before and after (implicit)
 * `f`: the map
 * `a`: the point
 
@@ -158,7 +159,8 @@ any form: no time, no power; cuts at unchanged power; common shift.
 * `h2`: a move may be cut in two where power is still the present one
 * `h3`: common shift, on moves that end at unchanged power
 * `p`: the present power
-* `lam`: the law of the move (implicit), with `h`: it is one
+* `lam`: the law of the move (implicit)
+* `h`: it is one
 
 The result is that the value is the one of the same move with the present power at its end. -/
 theorem endPower_unread (h1 : AxiomEndNoTime R) (h2 : AxiomEndCut R) (h3 : AxiomShift R.unchanged)
@@ -276,7 +278,8 @@ the end and the later value, each on the scale of the rule.
 * `w₀`, `w₁`, `a`: the three weights of a wait (implicit)
 * `h0`, `h1`: without a wait the first two are not negative
 * `h`: a move may be cut in two where power is still the present one
-* `d`: the wait (implicit), with `hd`: it is not negative
+* `d`: the wait (implicit)
+* `hd`: it is not negative
 
 The result is `w₁ d = 0`. -/
 theorem endWeight_zero [AddMonoid D] [Preorder D] {w₀ w₁ a : D → ℝ} (h0 : 0 ≤ w₀ 0) (h1 : 0 ≤ w₁ 0)
@@ -328,7 +331,8 @@ theorem riseRule_sure (a : D → ℝ) (w p : ℝ) (d : D) (q x : ℝ) :
 /-- **The rule that counts a rise allows cuts at unchanged power.**
 
 * `D`, `[AddCommMonoid D]`, `[PartialOrder D]`: the durations
-* `a`: the discount (implicit), with `ha`: it is one
+* `a`: the discount (implicit)
+* `ha`: it is one
 * `w`: the factor of the rise
 
 The result is `AxiomEndCut`. -/
@@ -379,8 +383,10 @@ theorem riseRule_steady (a : D → ℝ) (w p : ℝ) (d : D) :
 /-- **With `w ≠ 0` the present power is read in a move without a wait.**
 
 * `D`, `[AddCommMonoid D]`, `[PartialOrder D]`: the durations
-* `a`: the discount (implicit), with `ha`: it is one
-* `w`: the factor of the rise (implicit), with `hw`: it is not 0
+* `a`: the discount (implicit)
+* `ha`: it is one
+* `w`: the factor of the rise (implicit)
+* `hw`: it is not 0
 
 The result is that `AxiomEndNoTime` fails. -/
 theorem not_noTime_riseRule [AddCommMonoid D] [PartialOrder D] {a : D → ℝ} (ha : IsDisc a)
@@ -402,7 +408,8 @@ noncomputable def lineEnd (r d : ℝ) : ℝ := (1 - Real.exp (-(r * d)) * (1 + r
 
 /-- the weight of the power at the end is positive if power changes evenly.
 
-* `r`, `d`: the rate and the wait (implicit), with `hr`, `hd`: positive
+* `r`, `d`: the rate and the wait (implicit)
+* `hr`, `hd`: they are positive
 
 The result is `0 < lineEnd r d`. -/
 theorem lineEnd_pos {r d : ℝ} (hr : 0 < r) (hd : 0 < d) : 0 < lineEnd r d := by
@@ -414,8 +421,10 @@ theorem lineEnd_pos {r d : ℝ} (hr : 0 < r) (hd : 0 < d) : 0 < lineEnd r d := b
 /-- **An average of the power at the beginning and at the end allows cuts, if the power at the cut
 lies on the line between the two.**
 
-* `r`: the rate (implicit), with `hr`: positive
-* `d`, `d'`: the waits before and after the cut (implicit), with `hd`, `hd'`: positive
+* `r`: the rate (implicit)
+* `hr`: it is positive
+* `d`, `d'`: the waits before and after the cut (implicit)
+* `hd`, `hd'`: they are positive
 * `A`, `B`, `C`: the present power, the power at the end and the later value, on the scale of the
   rule
 

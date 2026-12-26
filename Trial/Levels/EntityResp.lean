@@ -219,8 +219,8 @@ measure with (IND) the degree of the player at an outcome is the group degree of
   `ι`: the actions of the first move besides the one that leads to the second
 * `ag`: the owners in the finer model; `none` is the first of the two moves
 * `a`, `e`: the actor map and the player, `h1`, `h2`: it acts for the owners of both moves
-* `T`, `T'`: the finer and the coarser tree (implicit), `hT`, `hT'`: well formed, `h`: the second
-  comes from the first by merging two consecutive moves
+* `T`, `T'`: the finer and the coarser tree (implicit), `hT`, `hT'`: well formed
+* `h`: the second comes from the first by merging two consecutive moves
 * `ε`, `C`: the undesired outcomes and the group of players of the coarser model
 * `c1`, `c2`, `c3`, `c4`, `c5`: the two moves and the merged one occur once, and the two do not
   occur in the coarser tree: this is what full knowledge means
@@ -252,7 +252,8 @@ most the group degree of the members.
 * `a`: what each member decides at
 * `e`: an event
 * `T`: the tree with the labels (implicit)
-* `T'`: an element of `Responsibility.GTree ((S.addLabel ι.opt).addLabel ((S.act y').sum ι)) O K`
+* `T'`: the tree with merged moves
+* `h`: it comes from `T` by merging two consecutive moves
 * `ε`: the undesired outcomes, a decidable set
 * `C`: an element of `Responsibility.Group E`
 * `q`: a path in the second tree

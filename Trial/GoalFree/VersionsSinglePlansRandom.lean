@@ -70,10 +70,13 @@ open Classical in
 the first, such that volumes add up, and let each plan of the first be no sooner and no surer than
 what the map makes of a plan of the second. Then the first has at most the power of the second.
 
-* `hX`, `hS`, `hT`, `hf`: `GoalFree.ProspectSingleShared X`; `S.Ok`; `T.Ok`; `Function.Surjective f`
-* `X`: the metric (implicit), with `hX`: the axioms
-* `S`, `T`: the two prospects (implicit), with `hS`, `hT`: their laws
-* `f`: the map of the outcomes, with `hf`: each outcome is hit, `hv`: volumes add up
+* `X`: the metric (implicit)
+* `hX`: the axioms
+* `S`, `T`: the two prospects (implicit)
+* `hS`, `hT`: they meet their laws
+* `f`: the map of the outcomes
+* `hf`: each outcome is hit
+* `hv`: volumes add up
 * `h`: to each plan of the first a plan of the second
 
 The result is the inequality. -/
@@ -193,9 +196,10 @@ theorem ProspectSingleShared.loss_pow (hX : ProspectSingleShared X) {p : ℝ} (h
 /-- **A small chance of failure costs little**: if the plan is carried out with a chance near 1, the
 loss is small.
 
-* `hX`: `GoalFree.ProspectSingleShared X`
-* `X`: the metric (implicit), with `hX`: the axioms
-* `ε`: a bound (implicit), with `hε`: positive
+* `X`: the metric (implicit)
+* `hX`: the axioms
+* `ε`: a bound (implicit)
+* `hε`: it is positive
 
 The result: for all chances below 1 that are near enough to 1, the loss is at most `ε`. -/
 theorem ProspectSingleShared.loss_near (hX : ProspectSingleShared X) {ε : ℝ} (hε : 0 < ε) :

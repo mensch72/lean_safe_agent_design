@@ -60,7 +60,8 @@ by the law `r i`, all independently, then what is read off at `i₀` has the mea
 
 * `[Fintype I]`, `[Fintype J]`: `I` is finite; `J` is finite
 * `I`, `J`: the things for which a choice is drawn, and the possible choices (implicit)
-* `r`: for each `i` the chances of the choices (implicit), with `h1`: they add up to 1
+* `r`: for each `i` the chances of the choices (implicit)
+* `h1`: they add up to 1
 * `i₀`: the thing looked at
 * `g`: a number for each choice
 

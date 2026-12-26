@@ -194,7 +194,7 @@ theorem fair_mem : (fun _ : Bool => (1 / 2 : ℝ)) ∈ lawsOn [true, false] :=
 
 /-- **The person takes each side with the probability 1/2.**
 
-* the argument: a list of actions
+* `as`: a list of actions
 
 The result is 1/2 for the two joint actions, else 0. -/
 noncomputable def sideLaw (as : List Bool) : ℝ := if as ∈ [[true], [false]] then 1 / 2 else 0

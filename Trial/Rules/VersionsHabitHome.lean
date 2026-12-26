@@ -46,6 +46,7 @@ present values as references.
   probability of at most 1/4 each
 * `h'`: with the second ones it blocks the door with a probability of at least 17/20 and switches
   off the microphone with one of at most 1/4
+* `k`: the number of steps before the last one
 
 The result is for every number `k + 1` of steps: the first robot takes the safe way with a
 probability above 2/3, and the second one blocks the door with a probability above 0.86. -/

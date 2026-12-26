@@ -26,8 +26,10 @@ open Set
 /-- the outcomes of a mixture of two laws are the outcomes of either.
 
 * `α`: the outcomes (implicit)
-* `d`, `d'`: the two laws (implicit), with `h`, `h'`: they are probabilities
-* `q`: the weight of the first (implicit), with `hq`: strictly between 0 and 1
+* `d`, `d'`: the two laws (implicit)
+* `h`, `h'`: they are probabilities
+* `q`: the weight of the first (implicit)
+* `hq`: it lies strictly between 0 and 1
 
 The result is the equation of the two sets of outcomes. -/
 theorem support_mixture {α : Type} {d d' : Meas ℝ α} (h : Meas.IsProb d) (h' : Meas.IsProb d')
@@ -48,7 +50,8 @@ law that draws first between one outcome and it, holds for all finite probabilit
 * `P`: the property of laws (implicit)
 * `pure`: it holds for the sure outcomes
 * `mix`: it passes to a first draw between an outcome `x` with the chance `q` and the law `ρ`
-* `ℓ`: a law, with `hℓ`: it is a probability
+* `ℓ`: a law
+* `hℓ`: it is a probability
 
 The result is that the law has the property. -/
 theorem isProb_induction {α : Type} {P : Meas ℝ α → Prop} (pure : ∀ x, P (Meas.pure x))
@@ -155,7 +158,8 @@ noncomputable def twoEndsOf (m : Meas ℝ ℝ → ℝ) (p t : ℝ) : ℝ :=
 
 /-- a law on the two ends is a probability.
 
-* `p`: the chance of the first (implicit), with `hp`
+* `p`: the chance of the first (implicit)
+* `hp`: it lies strictly between 0 and 1
 * `s`, `t`: the two ends
 
 The result is that statement. -/
@@ -167,9 +171,12 @@ namespace IsWeakEquiv
 
 /-- **A mixture is decided by the two equivalents and one law with two ends**.
 
-* `m`: the certainty equivalent (implicit), with `h`: the weak axioms
-* `ℓ`, `ρ`: the two parts (implicit), with `hℓ`, `hρ`: probabilities
-* `α`: the weight of the first (implicit), with `hα`
+* `m`: the certainty equivalent (implicit)
+* `h`: the weak axioms
+* `ℓ`, `ρ`: the two parts (implicit)
+* `hℓ`, `hρ`: they are probabilities
+* `α`: the weight of the first (implicit)
+* `hα`: it lies strictly between 0 and 1
 
 The result is `m (α ℓ + (1 − α) ρ) = m ρ + b(α, m ℓ − m ρ)`. -/
 theorem part (h : IsWeakEquiv m) {ℓ ρ : Meas ℝ ℝ} (hℓ : ℓ.IsProb) (hρ : ρ.IsProb) {α : ℝ}
@@ -185,7 +192,8 @@ theorem part (h : IsWeakEquiv m) {ℓ ρ : Meas ℝ ℝ} (hℓ : ℓ.IsProb) (h�
 
 /-- the laws with two ends have the four properties of `TwoEnds`.
 
-* `m`: the certainty equivalent (implicit), with `h`: the weak axioms
+* `m`: the certainty equivalent (implicit)
+* `h`: the weak axioms
 
 The result is `TwoEnds (twoEndsOf m)`. -/
 theorem twoEnds (h : IsWeakEquiv m) : TwoEnds (twoEndsOf m) where
@@ -212,10 +220,12 @@ theorem twoEnds (h : IsWeakEquiv m) : TwoEnds (twoEndsOf m) where
 /-- **A law may be drawn in two stages**: the outcomes of the first draw may be replaced by the
 equivalents of the laws that they draw.
 
-* `m`: the certainty equivalent (implicit), with `h`: the weak axioms
+* `m`: the certainty equivalent (implicit)
+* `h`: the weak axioms
 * `ι`: the outcomes of the first draw (implicit)
 * `k`: the laws that they draw (implicit)
-* `M`: the first draw, with `hM`: a probability
+* `M`: the first draw
+* `hM`: it is a probability
 * `hk`: the laws that can be drawn are probabilities
 
 The result is that equation. -/
@@ -247,7 +257,8 @@ end IsWeakEquiv
 follows shifts, is a weak certainty equivalent.
 
 * `m`: the function (implicit)
-* `f`: the operation (implicit), with `hf`: increasing in its first entry
+* `f`: the operation (implicit)
+* `hf`: it is increasing in its first entry
 * `h1`: a sure value is its own equivalent
 * `h2`: the equivalent of a mixture is the operation on the two equivalents
 * `h3`: shifts

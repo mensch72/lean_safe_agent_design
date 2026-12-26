@@ -77,6 +77,7 @@ theorem Ok.sure (h : G.Ok) (hR : G.SameReach) (x y : X) {s : S} (hs : s ∈ G.on
   topology (implicit)
 * `G`, `h`: the play and its laws (the first implicit)
 * `k`: the number of steps
+* `s`: a situation that matters
 
 The result is continuity at every situation that matters. -/
 theorem within_continuous (h : G.Ok) (k : ℕ) :
@@ -166,6 +167,7 @@ its own mean there, counted as 0 on the others and at the end, then it is 0.
 * `x₀`, `x`: the parameter for which the situations with the chance 1 are read, and another one
 * `f`, `h0`, `h2`: the function; it is 0 where the chance is 1 and where the play ends, and
   elsewhere it is its own mean (`f` implicit)
+* `s`: a situation that matters
 
 The result: the function is 0 at every situation that matters. -/
 theorem only_zero (x₀ x : X) {f : S → ℝ}
@@ -236,6 +238,7 @@ include h hR h1 in
   topology (implicit)
 * `G`, `h`, `hR`, `h1`: the play, its laws, that the parameter does not change what is possible, and
   that there is one choice in each situation (the first implicit)
+* `s`: a situation that matters
 
 The result is continuity in the parameter at every situation that matters. -/
 theorem only_continuous : ∀ s ∈ G.on, Continuous fun x => G.stay x s := by
@@ -362,6 +365,7 @@ parameter does not change what is possible at all.
   topology (implicit)
 * `G`, `h`, `hR`: the play, its laws, and that the parameter does not change what is possible (the
   first implicit)
+* `s`: a situation that matters
 
 The result is continuity in the parameter at every situation that matters. -/
 theorem stay_continuous (h : G.Ok) (hR : G.SameReach) :

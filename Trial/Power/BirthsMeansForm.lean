@@ -112,6 +112,7 @@ theorem mass_countOf (m : Multiset (ℝ × ℝ)) : Meas.mass (countOf m) = size 
 /-- The counts of a group with positive numbers are not negative.
 
 * `m`, `hm`: the group
+* `x`: the power
 
 The result is an inequality for each power. -/
 theorem countOf_nonneg {m : Multiset (ℝ × ℝ)} (hm : AllPos m) (x : ℝ) : 0 ≤ countOf m x := by

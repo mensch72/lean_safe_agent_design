@@ -52,8 +52,8 @@ def whoNowAndThere : Who := fun _ s u a => a s ∧ a u
 
 /-- **The metric of a rule is long-term powerlessness with those counted who are to count.**
 
-* `S`, `F`, `p`, `Φ`, `w`: the situations, at least two, the course of events, the parameters, the
-  metric and the rule (implicit)
+* `S`, `[Nontrivial S]`: the situations, at least two (implicit)
+* `F`, `p`, `Φ`, `w`: the course of events, the parameters, the metric and the rule (implicit)
 * `h`: the metric has the weights of the rule
 * `m`, `hm`: the population (`m` implicit)
 * `s`, `u`: the situation of the evaluation, and the one whose value is asked for
@@ -109,6 +109,7 @@ def Verdicts (p : LongPar) (w : Who) (r a b d o : Prop) : Prop :=
 moment.
 
 * `p`: the parameters
+* `w`: the rule
 
 The result is the conjunction over the rules. -/
 theorem who_axioms (p : LongPar) :

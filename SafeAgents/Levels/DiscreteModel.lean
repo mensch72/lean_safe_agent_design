@@ -96,6 +96,7 @@ theorem linSolve_ge_share {k k' : Kern ℝ X X} (h : RankDecreasing rank k)
 
 /-- a weight per target, at one target.
 
+* `X`: the targets (implicit)
 * `g`: the weight of each target
 * `d`: the finite measure
 * `a`: the target
@@ -122,6 +123,7 @@ noncomputable def waitValue (rank : X → ℕ) (c : X → ℝ) (p : Kern ℝ X X
 
 /-- weights do not add moves.
 
+* `X`: the states (implicit)
 * `rank`: the rank of each state, a bound for the number of events to come (implicit)
 * `h`: `RankDecreasing rank p`
 * `p`: the probabilities of the moves (implicit), with `h`: they lower the rank

@@ -42,8 +42,10 @@ theorem isPull_none : IsPull fun (_ : D) (u : ℝ) => u where
 /-- **(L6) in terms of the effect of time**: no present power makes up for what comes later if and
 only if some wait lifts every distance by at most some bound.
 
+* `D`, `[AddCommMonoid D]`, `[PartialOrder D]`: the durations (implicit)
 * `R`: the rule (implicit)
-* `m`: the way to sum up chance (implicit), with `hm`: a weak certainty equivalent
+* `m`: the way to sum up chance (implicit)
+* `hm`: it is a weak certainty equivalent
 * `g`: the effect of time (implicit)
 * `hR`: the rule is that of `m` and `g`
 
@@ -114,7 +116,8 @@ theorem weakChance_iff [IsOrderedAddMonoid D] (hD : ∃ d : D, 0 < d) (m : Meas 
 /-- the possible values after an effect that does not change the order.
 
 * `f`: the effect (implicit)
-* `ℓ`: the law (implicit), with `hℓ`: a probability
+* `ℓ`: the law (implicit)
+* `hℓ`: it is a probability
 
 The result is that they are the images of the possible values. -/
 theorem support_image (f : ℝ → ℝ) {ℓ : Meas ℝ ℝ} (hℓ : ℓ.IsProb) :
@@ -130,8 +133,10 @@ theorem support_image (f : ℝ → ℝ) {ℓ : Meas ℝ ℝ} (hℓ : ℓ.IsProb)
 each increasing function, so each effect of time gives a rule that meets the weak axioms.
 
 * `D`, `[AddCommMonoid D]`, `[PartialOrder D]`, `[IsOrderedAddMonoid D]`: the durations
-* `m`: the way to sum up chance (implicit), with `hm`: it is the worst end, or it is the best end
-* `g`: the effect of time (implicit), with `hg`: any one that meets `IsPull`
+* `m`: the way to sum up chance (implicit)
+* `hm`: it is the worst end, or it is the best end
+* `g`: the effect of time (implicit)
+* `hg`: it meets `IsPull`
 
 The result is `LowAxiomsWeak (pullRule m g)`. -/
 theorem lowAxiomsWeak_of_ends [IsOrderedAddMonoid D] {m : Meas ℝ ℝ → ℝ}
@@ -162,7 +167,8 @@ noncomputable def pullBy (k d u : ℝ) : ℝ := max (u - k * d) (min (u + k * d)
 
 /-- the pull of bounded speed is an effect of time.
 
-* `k`: the speed (implicit), with `hk`: not negative
+* `k`: the speed (implicit)
+* `hk`: it is not negative
 
 The result is `IsPull (pullBy k)`. -/
 theorem isPull_pullBy {k : ℝ} (hk : 0 ≤ k) : IsPull (pullBy k) where
@@ -186,8 +192,10 @@ theorem isPull_pullBy {k : ℝ} (hk : 0 ≤ k) : IsPull (pullBy k) where
 
 /-- with the pull of bounded speed no present power makes up for what comes later: (L6).
 
-* `k`: the speed (implicit), with `hk`: not negative
-* `m`: the way to sum up chance (implicit), with `hm`: a weak certainty equivalent
+* `k`: the speed (implicit)
+* `hk`: it is not negative
+* `m`: the way to sum up chance (implicit)
+* `hm`: it is a weak certainty equivalent
 
 The result is `AxiomNoComp (pullRule m (pullBy k))`. -/
 theorem pullBy_noComp {k : ℝ} (hk : 0 ≤ k) {m : Meas ℝ ℝ → ℝ} (hm : IsWeakEquiv m) :
@@ -199,7 +207,8 @@ theorem pullBy_noComp {k : ℝ} (hk : 0 ≤ k) {m : Meas ℝ ℝ → ℝ} (hm : 
 /-- **A mean of any kind may not be exchanged with the pull of bounded speed**: this fails for a
 coin on the distance 0 and a distance a little above the pull.
 
-* `k`: the speed (implicit), with `hk`: positive
+* `k`: the speed (implicit)
+* `hk`: it is positive
 * `lam`: the parameter of the mean
 
 The result is that failure. -/
@@ -243,8 +252,10 @@ theorem not_keepsPull_pullBy {k : ℝ} (hk : 0 < k) (lam : ℝ) :
 /-- a rule of this form with the weak axioms lets chance and time be exchanged.
 
 * `D`, `[AddCommMonoid D]`, `[PartialOrder D]`: the durations
-* `m`: the way to sum up chance (implicit), with `hm`: a weak certainty equivalent
-* `g`: the effect of time (implicit), with `hg`: no wait has no effect
+* `m`: the way to sum up chance (implicit)
+* `hm`: it is a weak certainty equivalent
+* `g`: the effect of time (implicit)
+* `hg`: a wait of length 0 has no effect
 * `h`: the rule of `m` and `g` meets the weak axioms
 
 The result is `KeepsPull m g`. -/
@@ -261,7 +272,8 @@ theorem keepsPull_of_rule {m : Meas ℝ ℝ → ℝ} (hm : IsWeakEquiv m) {g : D
 
 /-- **With a mean of any kind the pull of bounded speed breaks the axioms.**
 
-* `k`: the speed (implicit), with `hk`: positive
+* `k`: the speed (implicit)
+* `hk`: it is positive
 * `lam`: the parameter of the mean
 
 The result is that the rule does not meet the weak axioms. -/

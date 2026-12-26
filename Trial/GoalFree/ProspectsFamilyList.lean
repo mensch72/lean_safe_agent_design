@@ -69,11 +69,11 @@ theorem Prospect.Ok.idle {S : Prospect} (hS : S.Ok) {Ω : Type} [Fintype Ω] {v 
 
 /-- outcomes that no plan can bring about do not change the greatest sum.
 
-* `[Fintype Ω]`: `Ω` is finite
+* `Ω`, `[Fintype Ω]`: the further outcomes, finitely many (implicit)
 * `v`: a number for each outcome
 * `α`, `z`, `s`: a number (implicit)
 * `hα`, `hz`: `0 < α`; `0 < z`
-* `S`: the prospect, `Ω`: the further outcomes (implicit), `v`: their volumes
+* `S`: the prospect
 * `α`, `z`, `s` (implicit): the order, the exponent and the rate, with `hα`, `hz`: positive
 
 The result is the equation. -/

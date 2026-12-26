@@ -53,7 +53,8 @@ theorem isLaw_single {X : Type} [Fintype X] [DecidableEq X] (x : X) :
 
 /-- **What a hint does to a belief.**
 
-* `Θ`, `S`: the types of the principal and the signals, finitely many of each (implicit)
+* `Θ`, `[Fintype Θ]`: the types of the principal, finitely many (implicit)
+* `S`, `[Fintype S]`: the signals, finitely many (implicit)
 * `b`: the belief before the hint
 * `w`: the chance of each signal
 * `after`: the belief after each signal

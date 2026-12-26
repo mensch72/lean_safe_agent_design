@@ -2924,10 +2924,16 @@ inductive Reaches (M : RoundModel n St Ar Ah Γ K) (x : St) : St → Prop
 
   * `s`: the reachable state (implicit)
   * `s'`: the charged state (implicit)
-  * `ar`: the robot's action, from the menu at `s`
-  * `as`: the humans' joint action at `s` -/
-  | step {s s' : St} (ar : Ar) (as : List Ah) : Reaches M x s → M.terminal s = false →
-      ar ∈ M.robotMenu s → M.JointAction s as → (M.trans s ar as).Charges s' → Reaches M x s'
+  * `ar`: the robot's action
+  * `as`: the humans' joint action
+  * `hx`: `s` is reachable
+  * `ht`: `s` is not terminal
+  * `hr`: `ar` is on the robot's menu at `s`
+  * `ha`: `as` is a joint action at `s`
+  * `hs`: the transition can lead to `s'` -/
+  | step {s s' : St} (ar : Ar) (as : List Ah) (hx : Reaches M x s) (ht : M.terminal s = false)
+      (hr : ar ∈ M.robotMenu s) (ha : M.JointAction s as) (hs : (M.trans s ar as).Charges s') :
+      Reaches M x s'
 
 /-- **Prefix events are absorbing**: if every listed goal is the set of the states reachable from
 some state (on a tree, the plays that pass through it), the goals are absorbing, so plan task 3.11

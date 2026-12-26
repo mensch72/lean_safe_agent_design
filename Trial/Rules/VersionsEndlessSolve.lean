@@ -113,6 +113,7 @@ theorem utility_exists {θ : Θ} (hθ : θ ∈ D.types) {p : Sit ι St → Ar �
 * `θ`, `hθ`: a type that the robot thinks possible (the first implicit)
 * `p`, `hp`: a policy that gives laws on the menus (the first implicit)
 * `U`, `U'`, `h`, `h'`: two solutions (the first two implicit)
+* `s`: a situation of the set
 
 The result is an equation at every situation of the set. -/
 theorem utility_unique {θ : Θ} (hθ : θ ∈ D.types) {p : Sit ι St → Ar → ℝ}
@@ -135,6 +136,7 @@ theorem utility_unique {θ : Θ} (hθ : θ ∈ D.types) {p : Sit ι St → Ar �
 * `q`, `hq`, `hc`: a policy for each parameter, with laws on the menus, continuous in the parameter
   (the first implicit)
 * `U`, `hU`: the solution for each parameter (the first implicit)
+* `s`: a situation of the set
 
 The result is continuity in the parameter at every situation of the set. -/
 theorem utility_continuous {θ : Θ} (hθ : θ ∈ D.types) {X : Type} [TopologicalSpace X]
@@ -273,6 +275,7 @@ theorem attain_exists {p : Sit ι St → Ar → ℝ} (hp : D.hier.LawsIn F p) :
 * `γ`: the goal
 * `p`, `hp`: a policy that gives laws on the menus (the first implicit)
 * `G`, `G'`, `h`, `h'`: two solutions (the first two implicit)
+* `s`: a situation of the set
 
 The result is an equation at every situation of the set. -/
 theorem attain_unique {p : Sit ι St → Ar → ℝ} (hp : D.hier.LawsIn F p) {G G' : Sit ι St → ℝ}
@@ -295,6 +298,7 @@ theorem attain_unique {p : Sit ι St → Ar → ℝ} (hp : D.hier.LawsIn F p) {G
 * `q`, `hq`, `hc`: a policy for each parameter, with laws on the menus, continuous in the parameter
   (the first implicit)
 * `G`, `hG`: the solution for each parameter (the first implicit)
+* `s`: a situation of the set
 
 The result is continuity in the parameter at every situation of the set. -/
 theorem attain_continuous {X : Type} [TopologicalSpace X] {q : X → Sit ι St → Ar → ℝ}

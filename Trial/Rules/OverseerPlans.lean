@@ -186,6 +186,7 @@ chance** than the overseer's capability.
 * `p`, `hp`: a policy of the robot
 * `c`: the cell
 * `s`: the situation
+* `past`: what has happened before
 
 The result is the inequality, for all that may have happened before. -/
 theorem prevents_le (hN : D.hier.Ok) (hS : D.hier.Sound) (hO : D.OrdersOk)
@@ -228,6 +229,7 @@ overseer that sees the robot's present action.
 * `p`, `hp`: a policy of the robot
 * `c`: the cell
 * `s`: the situation
+* `past`: what has happened before
 
 The result is the inequality, for all that may have happened before. -/
 theorem prevents_le_seen (hN : D.hier.Ok) (hS : D.hier.Sound) (hO : D.OrdersOk)

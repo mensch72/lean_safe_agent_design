@@ -148,6 +148,7 @@ theorem discStep_linear (hH : N.base.HandLaw) (hS : N.Sound) (hF : N.StaysIn F)
 * `S`: the situations (implicit)
 * `F`, `T`, `h`: the set, the linear step, and that it gives back only 0 (the first two implicit)
 * `b`, `v`, `w`, `hv`, `hw`: the given part and two solutions (the first three implicit)
+* `s`: a situation of the set
 
 The result is an equation at every situation of the set. -/
 theorem LinearOn.unique {S : Type} {F : Finset S} {T : (S → ℝ) → S → ℝ} (h : LinearOn F T)
@@ -169,6 +170,7 @@ theorem LinearOn.unique {S : Type} {F : Finset S} {T : (S → ℝ) → S → ℝ
   (the first implicit)
 * `b`, `v`, `hb`, `hv`: the given part, continuous in the parameter, and the solutions (the first
   two implicit)
+* `s`: a situation of the set
 
 The result is continuity in the parameter at every situation of the set. -/
 theorem discStep_continuous {X : Type} [TopologicalSpace X] (hH : N.base.HandLaw) (hS : N.Sound)

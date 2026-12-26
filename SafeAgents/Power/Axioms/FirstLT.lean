@@ -1126,8 +1126,7 @@ individual power.
 * `C`: the capability object (level C) on the Round domain over ℝ (implicit)
 * `I`: the individual power object (level I) (implicit)
 * `P`: the object of present aggregate power (implicit)
-* `κ`, `ξ` (implicit), `hκ`, `hξ`, `hP`: the log-sum form of present aggregate power,
-  `P = −κ ld ∑ 2^(−ξ I)` with `κ, ξ > 0`
+* `hP`: the log-sum form of present aggregate power, `P = −κ ld ∑ 2^(−ξ I)`
 * `n`: one less than the number of humans
 * `L`: the length of the chain
 * `vss`: the individual powers placed along the chain

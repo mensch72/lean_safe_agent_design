@@ -63,7 +63,7 @@ def wholeGroup (m : Population (Life S)) (u : S) : Multiset ((S → Prop) × ℝ
 
 /-- **Long-term powerlessness made of such a power**, as counted from one evaluation.
 
-* `S`: the situations (implicit), at least two
+* `S`, `[Nontrivial S]`: the situations, at least two (implicit)
 * `F`, `p`: the course of events and the parameters
 * `Φ`: the power of groups
 * `m`: the population of lives
@@ -76,7 +76,7 @@ noncomputable def wholeFrom [Nontrivial S] (F : Flow S) (p : LongPar) (Φ : Whol
 
 /-- long-term powerlessness at the situation of the evaluation.
 
-* `S`: the situations (implicit), at least two
+* `S`, `[Nontrivial S]`: the situations, at least two (implicit)
 * `F`, `p`, `Φ`, `m`, `s`: as in `wholeFrom`
 
 The result is a real; long-term power is `−(1/η) log₂` of it. -/
@@ -84,7 +84,9 @@ noncomputable def wholeAt [Nontrivial S] (F : Flow S) (p : LongPar) (Φ : WholeP
     (m : Population (Life S)) (s : S) : ℝ :=
   wholeFrom F p Φ m s s
 
-/-- the life of humans who always live, as a kind. -/
+/-- the life of humans who always live, as a kind.
+
+* `S`: the situations -/
 def everywhere (S : Type) : S → Prop := fun _ => True
 
 /-- **The axioms at one moment**, for given parameters: those of `kinds_iff`, with the whole life as
@@ -379,7 +381,7 @@ theorem kindLow_whole_cons {S : Type} (ξ : ℝ) (d : (S → Prop) → ℝ) (ω 
 
 /-- the sums of the test: 1 for the human who always lives, and the weight of the further one.
 
-* `S`: the situations (implicit), at least two
+* `S`, `[Nontrivial S]`: the situations, at least two (implicit)
 * `p`, `c`, `Φ`: the parameters, the weights and the power of groups (implicit)
 * `h`: the power has these weights
 * `s`, `u`: the situation of the evaluation, and the place of the sum
@@ -403,7 +405,7 @@ theorem kindLow_lone (h : HasWholeWeights p.ξ c Φ) (s u : S) (a : S → Prop) 
 /-- **the test for a human who does not count**: if a further human changes nothing, its weight is
 0 wherever one can get, in every situation that lasts for some time.
 
-* `S`: the situations (implicit), at least two
+* `S`, `[Nontrivial S]`: the situations, at least two (implicit)
 * `p`, `c`, `Φ`: the parameters, the weights and the power of groups (implicit)
 * `h`: the power has these weights
 * `F`: the course of events (implicit)
@@ -431,7 +433,7 @@ theorem zero_of_same (h : HasWholeWeights p.ξ c Φ) {F : Flow S} {s u : S} (hu 
 /-- **the test where nothing happens, for two humans**: if they give the same value, they have the
 same weight.
 
-* `S`: the situations (implicit), at least two
+* `S`, `[Nontrivial S]`: the situations, at least two (implicit)
 * `p`, `c`, `Φ`: the parameters, the weights and the power of groups (implicit)
 * `h`: the power has these weights
 * `s`: the situation of the evaluation (implicit)
@@ -450,7 +452,7 @@ theorem stays_same (h : HasWholeWeights p.ξ c Φ) {s : S} {a a' : S → Prop}
 /-- **the test with one step, for two humans who count alike at first**: if they give the same
 value, they count alike after the step as well.
 
-* `S`: the situations (implicit), at least two
+* `S`, `[Nontrivial S]`: the situations, at least two (implicit)
 * `p`, `c`, `Φ`: the parameters, the weights and the power of groups (implicit)
 * `h`: the power has these weights
 * `s`, `u`, `hsu`: the two situations (`s`, `u` implicit)

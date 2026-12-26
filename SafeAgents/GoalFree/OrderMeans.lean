@@ -37,7 +37,7 @@ noncomputable def meanOrder (α : ℝ) (p x : ι → ℝ) : ℝ := (∑ i, p i *
 
 /-- the sum under the root is not negative.
 
-* `[Fintype ι]`: `ι` is finite
+* `ι`, `[Fintype ι]`: the index of the numbers, finitely many (implicit)
 * `hp`, `hx`: `∀ (i : ι), 0 ≤ p i`; `∀ (i : ι), 0 ≤ x i`
 * `α`: the order (implicit)
 * `p`, `x`: the weights and the numbers (implicit), with `hp`, `hx`: none is negative
@@ -49,7 +49,7 @@ theorem meanOrder_sum_nonneg {α : ℝ} {p x : ι → ℝ} (hp : ∀ i, 0 ≤ p 
 
 /-- the mean is not negative.
 
-* `[Fintype ι]`: `ι` is finite
+* `ι`, `[Fintype ι]`: the index of the numbers, finitely many (implicit)
 * `hp`, `hx`: `∀ (i : ι), 0 ≤ p i`; `∀ (i : ι), 0 ≤ x i`
 * `α`: the order (implicit)
 * `p`, `x`: the weights and the numbers (implicit), with `hp`, `hx`: none is negative
@@ -60,7 +60,7 @@ theorem meanOrder_nonneg {α : ℝ} {p x : ι → ℝ} (hp : ∀ i, 0 ≤ p i) (
 
 /-- a common factor of the numbers is a factor of the mean.
 
-* `[Fintype ι]`: `ι` is finite
+* `ι`, `[Fintype ι]`: the index of the numbers, finitely many (implicit)
 * `hα`, `hp`, `hx`, `hc`: `0 < α`; `∀ (i : ι), 0 ≤ p i`; `∀ (i : ι), 0 ≤ x i`; `0 ≤ c`
 * `α`: the order (implicit), with `hα`: positive
 * `p`, `x`: the weights and the numbers (implicit), with `hp`, `hx`: none is negative
@@ -80,7 +80,7 @@ theorem meanOrder_smul {α : ℝ} (hα : 0 < α) {p x : ι → ℝ} (hp : ∀ i,
 
 /-- the mean of the sums is at most the sum of the means (Minkowski's inequality).
 
-* `[Fintype ι]`: `ι` is finite
+* `ι`, `[Fintype ι]`: the index of the numbers, finitely many (implicit)
 * `hα`, `hp`, `hx`, `hy`: `1 ≤ α`; `∀ (i : ι), 0 ≤ p i`; `∀ (i : ι), 0 ≤ x i`; `∀ (i : ι), 0 ≤ y i`
 * `α`: the order (implicit), with `hα`: at least 1
 * `p`: the weights (implicit), with `hp`: none is negative
@@ -106,7 +106,7 @@ theorem meanOrder_add_le {α : ℝ} (hα : 1 ≤ α) {p x y : ι → ℝ} (hp : 
 
 /-- the same for a finite sum of families.
 
-* `[Fintype ι]`: `ι` is finite
+* `ι`, `[Fintype ι]`: the index of the numbers, finitely many (implicit)
 * `hα`, `hp`, `hg`: `1 ≤ α`; `∀ (i : ι), 0 ≤ p i`; `∀ (y : Ω) (i : ι), 0 ≤ g y i`
 * `Ω`: the index of the families (implicit)
 * `s`: the families that are added
@@ -134,7 +134,8 @@ theorem meanOrder_sum_le {Ω : Type*} (s : Finset Ω) {α : ℝ} (hα : 1 ≤ α
 /-- a mean under a mixture is the mixture of the means.
 
 * `K`: the parts of the mean, finitely many (implicit)
-* `[Fintype ι]`, `[Fintype K]`: `ι` is finite; `K` is finite
+* `ι`, `[Fintype ι]`: the index of the numbers, finitely many (implicit)
+* `[Fintype K]`: `K` is finite
 * `w`: the weights of the mixture
 * `s`: the families that are mixed
 * `F`: what is averaged
@@ -149,7 +150,8 @@ theorem sum_mix (w : K → ℝ) (s : K → ι → ℝ) (F : ι → ℝ) :
 /-- the law of a function of a random index.
 
 * `K`: the parts of the mean, finitely many (implicit)
-* `[Fintype ι]`, `[Fintype K]`: `ι` is finite; `K` is finite
+* `ι`, `[Fintype ι]`: the index of the numbers, finitely many (implicit)
+* `[Fintype K]`: `K` is finite
 * `hw`: `IsLaw w`
 * `w`: the law of the index (implicit), with `hw`: a law
 * `g`: the function

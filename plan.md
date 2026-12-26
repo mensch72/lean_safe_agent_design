@@ -5317,16 +5317,16 @@ user's choice among the candidates. Until then a formula appears here only as a 
   different numbers of humans leave exactly one function of this number, by which the sum over
   humans is divided, and each further axiom on births is a condition on this function
   (`Births.numbers_iff`; for the critical level `Births.critical_iff`). Over time, for metrics that
-  see who lives now and there or that may look at whole lives, each two of three axioms leave exactly
-  one of the three rules, and all three contradict each other (`Births.all_iff`, `.there_iff`,
-  `.now_iff`, `.not_all_three`; `.whole_needed`). Waits with any law, exponential clocks included
-  (`RandTime`): the theorem holds there too, again for exactly one choice of the six numbers
-  (`timeMetricAxioms_iff_unique`, `Power/Rand*.lean` in `SafeAgents/` and `Trial/`); of its 28
-  conditions, (L2) counted by its clauses, three follow from the others there, and each of the other
-  25 is needed (`time_needed`, `Trial/Power/RandNeeded*.lean`). For SemiMarkov models it gives the
-  four levels in recursive form (`timeMetricAxioms_semiMarkov`, `SemiMarkovMetric.lean`). Plays that
-  may never end, and situations that recur: with one axiom more, that the values are the limits of
-  those for plays that are cut after more and more steps, the theorem holds there too
+  see who lives now and there or that may look at whole lives, each two of three axioms leave
+  exactly one of the three rules, and all three contradict each other (`Births.all_iff`,
+  `.there_iff`, `.now_iff`, `.not_all_three`; `.whole_needed`). Waits with any law, exponential
+  clocks included (`RandTime`): the theorem holds there too, again for exactly one choice of the six
+  numbers (`timeMetricAxioms_iff_unique`, `Power/Rand*.lean` in `SafeAgents/` and `Trial/`); of its
+  28 conditions, (L2) counted by its clauses, three follow from the others there, and each of the
+  other 25 is needed (`time_needed`, `Trial/Power/RandNeeded*.lean`). For SemiMarkov models it gives
+  the four levels in recursive form (`timeMetricAxioms_semiMarkov`, `SemiMarkovMetric.lean`). Plays
+  that may never end, and situations that recur: with one axiom more, that the values are the limits
+  of those for plays that are cut after more and more steps, the theorem holds there too
   (`endless_iff_unique`, `Power/Endless*.lean` in `SafeAgents/` and `Trial/`); the count may be
   infinite, and long-term power is asked where time runs on. The note's rule for the robot where
   situations recur: some policy is consistent with it, and there may be several (`steady_exists`,

@@ -106,8 +106,8 @@ of the members.
 
 * `X`, `Xc`, `K`, `D`: the fine states, the coarse states, the scalars, the laws of waiting times
   (implicit)
-* `[LinearOrder K]`, `[Semiring K]`, `[Fintype Γ]`: `K` is linearly ordered; `K` is a semiring; `Γ`
-  is finite
+* `[LinearOrder K]`, `[Semiring K]`: `K` is linearly ordered; `K` is a semiring
+* `Γ`, `[Fintype Γ]`: the goals, finitely many (implicit)
 * `Sf`, `Sc`: the signature: who moves at an event, and with which actions (implicit)
 * `Gf`: the fine game form (implicit)
 * `Gc`: the coarse game form (implicit)

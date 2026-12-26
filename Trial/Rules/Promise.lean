@@ -573,6 +573,7 @@ structure ExactPromise (D : Proposal n St Ar Ah Γ Θ) (b : Strengths) (v : Vers
 * `hi`, `hhi`: the strength against doing more than enough, not negative
 * `hH`: the behaviour follows the rule with this further cost
 * `hv`: no contribution to harm is negative
+* `hB`: the factor of the harm is not negative
 * `h0`: the discount factor is not negative
 * `g`: the goal (implicit)
 * `U`, `hU`: a bound of the assistance forgone, not negative

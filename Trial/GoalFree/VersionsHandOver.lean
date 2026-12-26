@@ -64,8 +64,10 @@ def AxiomLaterFactor (γ : ℝ) (X : Prospect → ℝ) : Prop :=
 * `X`: the metric (implicit)
 * `hU`: what nobody steers adds no power
 * `hP`: more plans, no less power
-* `S`, `T`: the two prospects (implicit), with `hS`, `hT`: their laws
-* `e`: the correspondence of the outcomes, with `hv`: volumes agree
+* `S`, `T`: the two prospects (implicit)
+* `hS`, `hT`: they meet their laws
+* `e`: the correspondence of the outcomes
+* `hv`: volumes agree
 * `h`: each plan of the first has the laws of a plan of the second
 
 The result is `X S ≤ X T`. -/
@@ -109,7 +111,8 @@ theorem axiomNames_of (hU : AxiomUnsteered X) (hP : AxiomMorePlans X) : AxiomNam
 
 * `X`: the metric (implicit)
 * `hN`: names do not count
-* `T`: the prospect (implicit), with `hT`: its laws
+* `T`: the prospect (implicit)
+* `hT`: its laws
 
 The result is the equation. -/
 theorem AxiomNames.now_andThen (hN : AxiomNames X) {T : Prospect} (hT : T.Ok) :
@@ -155,11 +158,13 @@ theorem laterFactor_iff (hN : Prospect.AxiomNames X) (h1 : γ ≠ 1) :
 /-- **A fixed factor other than 0 and 1 leaves only `X = 0`.**
 
 * `X`: the metric (implicit)
-* `γ`: the factor (implicit), with `h0`, `h1`: it is neither 0 nor 1
+* `γ`: the factor (implicit)
+* `h0`, `h1`: it is neither 0 nor 1
 * `hU`: what nobody steers adds no power
 * `hP`: more plans, no less power
 * `h`: what comes later counts by the factor `γ`
-* `S`: the prospect (implicit), with `hS`: its laws
+* `S`: the prospect (implicit)
+* `hS`: its laws
 
 The result is `X S = 0`. -/
 theorem laterFactor_zero (hU : Prospect.AxiomUnsteered X) (hP : Prospect.AxiomMorePlans X)
@@ -188,7 +193,8 @@ structure FactorAxioms (γ : ℝ) (X : Prospect → ℝ) : Prop where
 `γ = 0`, and only 0 for every other `γ`.
 
 * `X`: the metric (implicit)
-* `γ`: the factor (implicit), with `h1`: it is not 1
+* `γ`: the factor (implicit)
+* `h1`: it is not 1
 
 The result is that equivalence. -/
 theorem factorAxioms_iff (h1 : γ ≠ 1) :
@@ -212,7 +218,8 @@ theorem factorAxioms_one : FactorAxioms 0 fun _ => 1 :=
 /-- **With a factor other than 1 a coin never costs one bit.**
 
 * `X`: the metric (implicit)
-* `γ`: the factor (implicit), with `h1`: it is not 1
+* `γ`: the factor (implicit)
+* `h1`: it is not 1
 * `h`: the four axioms with the factor `γ`
 
 The result is that `AxiomLotForChoice` fails. -/
@@ -250,7 +257,8 @@ theorem flatPower_le_iff (I : Prospect → ℝ) (S T : Prospect) :
 
 * `I`: a power (implicit)
 * `h`: the powers of two prospects, one after the other, add up
-* `S`, `T`: the two prospects (implicit), with `hS`, `hT`: their laws
+* `S`, `T`: the two prospects (implicit)
+* `hS`, `hT`: they meet their laws
 
 The result is `Y(S, then T) = Y(S) + (1 − Y(S)) Y(T)` for `Y = 1 − 2^(−I)`. -/
 theorem flatPower_later {I : Prospect → ℝ} (h : Prospect.AxiomOneAfterOther I) {S T : Prospect}

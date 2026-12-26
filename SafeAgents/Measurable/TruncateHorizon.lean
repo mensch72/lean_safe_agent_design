@@ -72,7 +72,8 @@ noncomputable def ringing (Λ : ℝ) : ℕ → Measure ℝ
 
 /-- the law of the time until the `n`-th ringing is a finite measure.
 
-* `Λ`: the rate; `n`: the number of the ringings
+* `Λ`: the rate
+* `n`: the number of the ringings
 
 The result is the instance. -/
 instance (n : ℕ) : SFinite (ringing Λ n) := by
@@ -186,9 +187,10 @@ theorem ae_horizonStep_nonneg (κ : X → Measure (ℝ × X)) (z : ℝ × X) :
 * `[MeasurableSpace X]`, `[∀ (x : X), MeasureTheory.SFinite (κ x)]`: the measurable sets of `X`; the
   measure is a sum of finite ones
 * `x`: a state
-* `Λ`: the rate of the clock; `n`: the number of its ringings
+* `Λ`: the rate of the clock
+* `n`: the number of its ringings
 * `κ`: the joint law of the wait and of the next state, with s-finite laws
-* `t`: the time left; `x`: the state
+* `t`: the time left
 
 The result is the probability that the wait and the `n` ringings after it take at most the time
 `t`. -/

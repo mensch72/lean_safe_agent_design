@@ -366,6 +366,7 @@ theorem compB (salts go : Bool) :
 (`salts`, `go`: as in `inForce`; `z`: a state that is not terminal, by `ht`)
 
 * `salts`, `go`: one of two cases
+* `z`: the state
 * `ht`: `((SeveralEx.minds salts).seenBy SeveralEx.Ai.b (SeveralEx.world (1 / 10))).isTerminal z =
   false` -/
 theorem nearB (salts go : Bool)

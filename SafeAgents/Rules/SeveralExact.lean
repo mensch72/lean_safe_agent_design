@@ -39,8 +39,9 @@ variable {I A : Type}
 
 * `I`, `[Fintype I]`: the constraints, finitely many
 * `t`, `E`: as in `AsGood`
-* `α`, `b`, `c`: the factors (implicit), with `hα`, `hb`: `α` and `b_i` are not negative, and `hE`,
-  `hE'`: `c_i` is not positive in `E` and not negative outside
+* `α`, `b`, `c`: the factors (implicit)
+* `hα`, `hb`: `α` and `b_i` are not negative
+* `hE`, `hE'`: `c_i` is not positive in `E`, and not negative outside
 * `y`, `z`, `h`: the data of two actions; those of the first are at least as good
 
 The result is the inequality. -/
@@ -65,8 +66,9 @@ theorem severalWeight_asGood [Fintype I] (t : I → ℝ) (E : I → Prop) {α : 
 
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `t`, `E`: as in `AsGood`
-* `α`, `b`, `c`: the factors (implicit), with `hα`, `hb`: `α` and `b_i` are not negative, and `hE`,
-  `hE'`: `c_i` is not positive in `E` and not negative outside
+* `α`, `b`, `c`: the factors (implicit)
+* `hα`, `hb`: `α` and `b_i` are not negative
+* `hE`, `hE'`: `c_i` is not positive in `E`, and not negative outside
 * `X`: the axiom
 
 The result is that the rule meets the axiom. -/
