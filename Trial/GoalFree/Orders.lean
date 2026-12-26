@@ -10,9 +10,9 @@ power takes the greatest chance. With the volumes `v_y`, the delays `d_y` and th
 `V = max_p ∑_y v_y^(1−ζ) (e^(−r d_y) (∑_i p_i W_i(y)^α)^(1/α))^ζ` (`orderValue α ζ r S`).
 
 **Main result.** `order_shared`: for `α ≥ 1`, `ζ ≥ 1` and `r ≥ 0` every positive multiple of
-`log₂ V` meets the four axioms that individual power and empowerment share. The scale on which it
-takes the mean over a lot that is seen is `V` itself (`orderValue_lot`). `Between.lean` writes the
-same sums in other numbers (`betweenSum_eq_orderSum`).
+`log₂ V` meets the four axioms that individual power and Klyubin's empowerment share. The scale on
+which it takes the mean over a lot that is seen is `V` itself (`orderValue_lot`). `Between.lean`
+writes the same sums in other numbers (`betweenSum_eq_orderSum`).
 
 **Status**: proved with the standard axioms only; no `sorry`. New definitions: `orderSum`,
 `orderValue`, devices of the proof.
@@ -448,7 +448,7 @@ theorem orderValue_lot {α ζ : ℝ} (hα : 0 < α) (hζ : 0 ≤ ζ) (r : ℝ) {
 /-! ### The four shared axioms -/
 
 /-- **every positive multiple of `log₂` of the greatest sum meets the four axioms that individual
-power and empowerment share.**
+power and Klyubin's empowerment share.**
 
 * `α`: the order (implicit), with `hα`: at least 1
 * `ζ`: the exponent of the chances (implicit), with `hζ`: at least 1

@@ -1,6 +1,6 @@
 # A player that stands for several humans, or for a group
 
-25 December 2026. *Status: a trial for review (plan task 6.6).* What names a Lean theorem is proved
+26 December 2026. *Status: a trial for review (plan task 6.6).* What names a Lean theorem is proved
 with the standard axioms and no `sorry`, in `Trial/Levels/Entity*.lean` (namespace
 `SafeAgents.Entity`) if no other place is named; **[by hand]** marks what is not. Decimal numbers
 are rounded.
@@ -47,6 +47,23 @@ Theorems: `note_standsFor_iff`; `thc_onePlayer`, `thc_standsFor_iff`; `tch_onePl
 is the value above in every situation. Related, in `Trial/AxiomPool/`: one value per human at a cut
 in time (`note_cut_iff`, `RecursionVerdicts.lean`), and when each human's own long-term power
 decides (`AcrossHumans.lean`).
+
+* **Births and deaths in the group** (`EntityBirths.lean`). Which life, with which number `N` of
+  humans, can take the place of the group in every course of events (`LivesFor`, `livesFor_iff`)?
+  It depends on who is counted (`Trial/Power/BirthsTime.lean`). At `u` there are `n(u)` members
+  alive.
+
+| who is counted | right input | is the value for one time right? |
+|---|---|---|
+| all players (the published note), or all who ever live | that value, over these members | yes |
+| those alive where the sum is taken | that of those alive, plus `(1/ξ) log₂ (N/n(u))` | see below |
+| those alive at the evaluation | one for each evaluation | not after a birth in the group |
+
+Theorems: `livesFor_all`, `livesFor_ever`; `livesFor_there`, `groupLife_power`, `there_unique`;
+`now_none`. In the second row the player is alive as long as some member is. There the value of
+those alive is right exactly if `n(u) = N` whenever somebody lives (`value_alive_iff`), and the
+value over all members exactly if always all of them live or none does (`value_all_iff`). Example
+`birth_example`: two humans with the power 0, one of whom is born, in all three rows.
 
 The value is no datum of the coarse model. It is an input of the metric at a blind spot, computed
 from a finer model or estimated, possibly as a bracket (ruling 16; `Trial/Levels/Entity.lean`).
@@ -119,8 +136,8 @@ of the library is the atom closure `eodpsuw_t`.
 | step | variant 0 | variant 1 | variant 3 | main measure |
 |---|---|---|---|---|
 | the player makes its members' moves | equal | equal | equal | at most |
-| it makes one move in place of two | equal | equal | at most [by hand] | at most |
-| it knows more when it moves | equal [by hand] | either way | either way | either way |
+| it makes one move in place of two | equal | equal | at most | at most |
+| it knows more when it moves | equal | either way | either way | either way |
 
 * *First step* (the tree stays): `degree_asOne`, `view_asOne`; `degree_asOne_le`. For an atom
   closure the degrees are equal if no member moves after another one (`degree_asOne_flat`). They can
@@ -128,9 +145,13 @@ of the library is the atom closure `eodpsuw_t`.
   the closure of variant 6); for `eodpsuw_t` see the library's `eodpsuw_t_not_IGC_K`.
 * *Second step* (two moves in a row, each in full knowledge of what has happened, and the first two
   steps taken together): `degree_oneMove`, `degree_oneMove_le`, from the library's axiom (IND).
-  Variant 3 adds up over the moves: 1 for the player and 2 for the members (`oneMove_odquws`).
-* *Third step*: an example. One member decides whether to start; a coin falls; the other one, who
-  does not see it, names a side. The player sees the coin. In each pair the player comes first
+  Variant 3 adds up over the moves (`degree_oneMove_odquws_le`): the two are equal exactly if for
+  every act one node and one scenario show the greatest risk of each move that carries it out
+  (`degree_oneMove_odquws_eq_iff`). Examples: 1 for the player and 2 for the members
+  (`oneMove_odquws`); 0 and 1 if two members choose at the same time (`match_odquws`).
+* *Third step*: variant 0 does not read the information (`degree_relabel_clbodm`). For the others
+  an example. One member decides whether to start; a coin falls; the other one, who does not see
+  it, names a side. The player sees the coin. In each pair the player comes first
   (`startCoin_clbodm`, `startCoin_lbods`, `startCoin_odquws`, `startCoin_eodpsuw_t`):
 
 | undesired; what happened | variant 0 | variant 1 | variant 3 | main measure |
@@ -140,10 +161,24 @@ of the library is the atom closure `eodpsuw_t`.
 | not started, or wrong side; not started | 1, 1 | 1, 1/2 | 1, 1/2 | 1, 1/2 |
 
 So a coarse model whose player knows what the member who moves does not know can understate and
-overstate the degree of the group. What a group cannot tell apart is a further parameter of the
+overstate the degree of the group, except for variant 0.
+
+* *All steps at once* (`carried`, `EntityRelay.lean`): each act of the player is carried out by any
+  number of moves of members, who know some function of what it knows and perhaps what was done
+  since. Variant 0 is equal (`degree_carried_clbodm`). If every plan of the player is what some
+  plans of the members amount to (`Covers`), variant 1 is equal (`degree_carried_lbods`) and
+  variant 3 at most (`degree_carried_le`, `degree_carried_eq_iff`). This is so if each member knows
+  at its move what the player knows (`covers_of_separate`); it need not know what the others have
+  just done. In the example of the coin it is not so (`not_covers`).
+* *From two-level models* (`EntityRounds*.lean`): in each round the entity chooses a pair of options
+  and its two members choose one each. The trees of the two forms belong together in this way
+  (`Rounds.treeView_fine`), for any number of rounds, so all this holds there (`Rounds.degrees`).
+
+What a group cannot tell apart is a further parameter of the
 variants 2 to 4 (`notes/groups.md`, Section 4); here it is the information set of whoever moves.
 
 ## 7. Open
 
-The second step for variant 3 as a theorem; a direct bridge from two-level models to the library's
-trees, in place of the three steps; counts over rounds in which somebody keeps something to itself.
+The main measure and the forward degrees for all steps at once; two-level models in which other
+players move and are opened, a member tells another one something, or there are more than two
+members; counts over rounds in which somebody keeps something to itself.

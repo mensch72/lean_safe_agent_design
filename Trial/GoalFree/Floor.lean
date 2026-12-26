@@ -2,15 +2,16 @@ import Trial.GoalFree.Guess
 import Trial.GoalFree.RegularisedLots
 
 /-!
-# How far the regularised empowerment and the individual power can be apart (trial, for review)
+# How far `regKlyubin ζ r` and `ζ` times the individual power can be apart (trial, for review)
 
 `regKlyubin_le` (`Regularised.lean`) says that the regularised version is at most `ζ` times the
 individual power. This file bounds the difference from the other side, by the chance to miss.
 
 * `regKlyubinEmpowerment_between`: For a menu with `N` outcomes and `V = ∑_y (max_a P(y | a))^ζ`:
   `log₂ N − ζ f(min(1 − V/N, 1 − 1/N)) ≤ E^ζ ≤ log₂ V`.
-* `regKlyubinEmpowerment_aim`: The lower bound is attained: with a plan for each outcome that hits
-  it with the chance `1 − x` and misses it evenly, `E^ζ = log₂ N − ζ f(x)`.
+* `regKlyubinEmpowerment_aim`: With the mean chance to miss, `1 − (∑_y max_a P(y | a))/N`, in the
+  place of `1 − V/N` the lower bound (`le_regKlyubinEmpowerment`) is attained: with a plan for each
+  outcome that hits it with the chance `1 − x` and misses it evenly, `E^ζ = log₂ N − ζ f(x)`.
 * `sub_regKlyubin_le`: For a situation with volumes and delays the regularised version is less than
   `ζ` times the individual power by at most `ζ f(e) + e Δ`.
 * `floor_le_regKlyubin`: The lower bound behind it, `log₂ U − ζ f(e) − e Δ`.
@@ -354,8 +355,9 @@ theorem regKlyubinEmpowerment_between {ζ : ℝ} (hζ : 1 ≤ ζ) {M : Menu Ω} 
 
 /-! ### The lower bound is attained -/
 
-/-- **The lower bound is attained**: if there is a plan for each of the `N` outcomes, which hits it
-with the chance `1 − x` and misses it evenly, the regularised version is `log₂ N − ζ f(x)`.
+/-- **The lower bound `le_regKlyubinEmpowerment` is attained**: if there is a plan for each of the
+`N` outcomes, which hits it with the chance `1 − x` and misses it evenly, the regularised version is
+`log₂ N − ζ f(x)`.
 
 * `G`: the outcomes, which are also the plans (implicit)
 * `ζ`: the number of the metric (implicit), with `hζ`: at least 1

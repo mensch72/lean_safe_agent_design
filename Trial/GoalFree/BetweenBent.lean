@@ -3,10 +3,10 @@ import Trial.GoalFree.BetweenFirst
 import Trial.GoalFree.Family
 
 /-!
-# The whole family as empowerment with chances that may be changed at a price (trial, for review)
+# The whole family as Klyubin's empowerment with chances changed at a price (trial, for review)
 
 `power_bent` (`Trial/GoalFree/Bent.lean`) shows that `ζ` times the individual power is the greatest
-regularised empowerment over all changes of the chances, if each bit of change costs `ζ`. This file
+`regKlyubin ζ r` over all changes of the chances, if each bit of change costs `ζ`. This file
 treats the metrics between the two, `betweenPower β ζ r` with `0 < β < 1`: they come out in the same
 way with the price `κ = 1/β + ζ − 1`. This price falls from arbitrarily high values to `ζ` when `β`
 runs from 0 to 1. So the number `β` can be read as a price for luck.
@@ -122,7 +122,7 @@ theorem relEnt_add_bentWorth_between (h0 : 0 < β) (h1 : β < 1) (ζ r : ℝ) {S
     one_mul] at s
   exact s
 
-/-- **The metric of order `β` is the greatest regularised empowerment over all changes of the
+/-- **The metric of order `β` is the greatest `regKlyubin ζ r` over all changes of the
 chances, if each bit of change costs `1/β + ζ − 1`.**
 
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
@@ -250,7 +250,7 @@ theorem betweenPower_bent (h0 : 0 < β) (h1 : β < 1) (hζ : 1 ≤ ζ) (r : ℝ)
     rw [mul_zero, sub_zero]
 
 /-- **The whole family at the price for luck.** For `0 < β ≤ 1` the metric with the numbers `β`,
-`ζ`, `r` is the greatest regularised empowerment over all changes of the chances, if each bit of
+`ζ`, `r` is the greatest `regKlyubin ζ r` over all changes of the chances, if each bit of
 change costs `1/β + ζ − 1`.
 
 * `β` (implicit), with `h0`: positive, `h1`: at most 1

@@ -4,15 +4,19 @@ import Trial.Power.WholeMetricNumbers
 /-!
 # Trial: the complete metric without goals
 
-Definitions for review (plan rule 37), and theorems: from the outlooks of all persons to long-term
+Definitions for review (plan rule 37), and theorems: from the situations of all persons to long-term
 power.
 
 * `Future`: what may come: in each state a group, how long the state lasts, and with which chance
   which state follows; at an end, a given long-term power.
-* `CompleteAxioms`: the axioms on several persons and "no compensation", the list `GoalFreeAxioms`
-  for one human alone, and the axioms on the rule for one move with a free unit
-  (`WholeLow.LowAxiomsUnit`). None of them names a goal.
-* **`complete_iff`**: they hold exactly for the metric of the published note: `I = power ζ r`,
+* `CompleteAxioms A`: the axioms on several persons and "no compensation", a list `A` of axioms for
+  one human alone, and the axioms on the rule for one move with a free unit
+  (`WholeLow.LowAxiomsUnit`). None of them names a goal if none in `A` does.
+* `complete_iff_of`: for every kind of outlook (`Outlook.lean`) and every list `A` with which powers
+  add up and every number from 0 on is a power.
+* **`complete_iff`**: with the list `GoalFreeAxioms` they hold exactly for the metric of the
+  published note with `ζ ≥ 1`, one fixed delay for each outcome and a free unit `κ` (the note has
+  `κ = 1/ω`; random times: `ProspectsPeople.lean`): `I = power ζ r`,
   `P = −(1/ξ) log₂ ∑ w 2^(−ξ I)`, and
   `2^(−η L) = E[κ (1 − e^(−ω D)) 2^(−η P) + e^(−ω D) 2^(−η L')]`. `complete_numbers`: the six
   numbers `ξ`, `ζ`, `r`, `η`, `ω`, `κ` are determined.
@@ -30,23 +34,25 @@ namespace GoalFree
 
 open WholeAgg WholeLow
 
-variable {X : Situation → ℝ} {Φ : Multiset (ℝ × Situation) → ℝ} {R : MoveRule ℝ}
+variable {σ : Type 1} [Outlook σ] {Φ : Multiset (ℝ × σ) → ℝ} {R : MoveRule ℝ}
 
 /-! ### Futures -/
 
-/-- **What may come, for a group of persons.** -/
-inductive Future : Type 1
+/-- **What may come, for a group of persons.**
+
+* `σ`: the kind of outlook that a person has, `Situation` or `Prospect` -/
+inductive Future (σ : Type 1) : Type 1
   /-- an end, with the long-term power `x` -/
-  | stop (x : ℝ) : Future
+  | stop (x : ℝ) : Future σ
   /-- one state.
 
-  * `m`: the group: how many humans each player stands for, and the situation of these humans
+  * `m`: the group: how many humans each player stands for, and the outlook of these humans
   * `K`: what can come next, with `[Fintype K]`: finitely many cases
   * `q`: their chances
   * `d`: how long the state lasts in each case
   * `next`: how it goes on in each case -/
-  | move (m : Multiset (ℝ × Situation)) (K : Type) [Fintype K] (q d : K → ℝ)
-      (next : K → Future) : Future
+  | move (m : Multiset (ℝ × σ)) (K : Type) [Fintype K] (q d : K → ℝ)
+      (next : K → Future σ) : Future σ
 
 /-- the law of the wait and of a later value.
 
@@ -67,11 +73,12 @@ negative.
 * the argument: the future
 
 The result is a proposition. -/
-def Ok : Future → Prop
+def Ok : Future σ → Prop
   | stop _ => True
-  | @move m _ _ q d next => IsPeople m ∧ ((∀ k, 0 ≤ q k) ∧ ∑ k, q k = 1) ∧ (∀ k, 0 ≤ d k) ∧
+  | @move _ m _ _ q d next => IsPeople m ∧ ((∀ k, 0 ≤ q k) ∧ ∑ k, q k = 1) ∧ (∀ k, 0 ≤ d k) ∧
       ∀ k, (next k).Ok
 
+omit [Outlook σ] in
 /-- **Long-term power**, for a value of groups and a rule for one move.
 
 * `Φ`: the value of a group
@@ -80,11 +87,12 @@ def Ok : Future → Prop
 * the last argument: the future
 
 The result is a real number. -/
-noncomputable def long (Φ : Multiset (ℝ × Situation) → ℝ) (R : MoveRule ℝ) : Future → ℝ
+noncomputable def long (Φ : Multiset (ℝ × σ) → ℝ) (R : MoveRule ℝ) : Future σ → ℝ
   | stop x => x
-  | @move m _ _ q d next => R (Φ m) (moveLaw q d fun k => (next k).long Φ R)
+  | @move _ m _ _ q d next => R (Φ m) (moveLaw q d fun k => (next k).long Φ R)
 
-/-- **The lack of long-term power** of the published note, as a recursion:
+omit [Outlook σ] in
+/-- **The lack of long-term power** of the published note, with a free unit `κ`, as a recursion:
 `W = E[κ (1 − e^(−ω D)) 2^(−η P) + e^(−ω D) W']`, and `W = 2^(−η x)` at an end.
 
 * `η`: the exponent
@@ -94,9 +102,9 @@ noncomputable def long (Φ : Multiset (ℝ × Situation) → ℝ) (R : MoveRule 
 * the last argument: the future
 
 The result is a real number. -/
-noncomputable def lack (η ω κ : ℝ) (P : Multiset (ℝ × Situation) → ℝ) : Future → ℝ
+noncomputable def lack (η ω κ : ℝ) (P : Multiset (ℝ × σ) → ℝ) : Future σ → ℝ
   | stop x => lowOf η x
-  | @move m _ _ q d next => ∑ k, q k *
+  | @move _ m _ _ q d next => ∑ k, q k *
       (κ * (1 - discExp ω (d k)) * lowOf η (P m) + discExp ω (d k) * (next k).lack η ω κ P)
 
 end Future
@@ -149,21 +157,72 @@ theorem isMoveLaw_moveLaw {K : Type} [Fintype K] {q d : K → ℝ} (x : K → �
 
 /-! ### The characterisation -/
 
-/-- **The axioms on the complete metric**, none of which names a goal.
+/-- **The axioms on the complete metric.** None of them names a goal if none in the list for one
+human does.
 
+* `A`: the list for one human, a property of a metric on outlooks
 * `Φ`: the value of a group
 * `R`: the rule for one move, which gives long-term power
 
 The result is a proposition, the conjunction of the fields. -/
-structure CompleteAxioms (Φ : Multiset (ℝ × Situation) → ℝ) (R : MoveRule ℝ) : Prop where
+structure CompleteAxioms (A : (σ → ℝ) → Prop) (Φ : Multiset (ℝ × σ) → ℝ) (R : MoveRule ℝ) :
+    Prop where
   /-- for one human alone: the list for the individual metric -/
-  one : GoalFreeAxioms (alone Φ)
+  one : A (alone Φ)
   /-- several persons -/
   people : PeopleAxioms Φ
   /-- no compensation between persons -/
   noComp : AxiomPeopleNoComp Φ
   /-- power over time -/
   time : LowAxiomsUnit R
+
+/-- **The axioms on power over time, for real times**: they hold exactly for the note's rule with a
+rate `ω` and a free unit `κ`.
+
+* `R`: the rule for one move
+
+The result is the equivalence. -/
+theorem lowAxiomsUnit_real_iff (R : MoveRule ℝ) :
+    LowAxiomsUnit R ↔ ∃ η ω κ : ℝ, (0 < η ∧ 0 < ω ∧ 0 < κ) ∧
+      ∀ (p : ℝ) (lam : Meas ℝ (ℝ × ℝ)), IsMoveLaw lam →
+        R p lam = lowRuleUnit η κ (discExp ω) p lam := by
+  constructor
+  · intro h
+    obtain ⟨η, κ, a, hη, hκ, ha, e⟩ := (lowAxiomsUnit_iff ⟨1, one_pos⟩ R).1 h
+    obtain ⟨γ, g0, g1, eγ⟩ := isDisc_real ha
+    have hω : 0 < -Real.log γ := neg_pos.2 (Real.log_neg g0 g1)
+    refine ⟨η, -Real.log γ, κ, ⟨hη, hω, hκ⟩, fun p lam hlam => ?_⟩
+    rw [e p lam hlam, lowRuleUnit, lowRuleUnit]
+    refine congrArg (levelL η) (Meas.expect_congr fun b hb => ?_)
+    have : a b.1 = discExp (-Real.log γ) b.1 := by
+      rw [eγ _ (hlam.wait_nonneg b hb), discExp, neg_mul, neg_neg, Real.rpow_def_of_pos g0]
+    rw [this]
+  · rintro ⟨η, ω, κ, ⟨hη, hω, hκ⟩, e⟩
+    exact (lowAxiomsUnit_iff ⟨1, one_pos⟩ R).2 ⟨η, κ, discExp ω, hη, hκ, isDisc_exp hω, e⟩
+
+/-- **The complete metric, for any kind of outlook and any list of axioms on one human** (compare
+`people_iff_of`).
+
+* `A`: the list (implicit), with
+  * `h1`: it says that the powers of two unrelated outlooks add up
+  * `h2`: it gives every number from 0 on as the power of some outlook
+  * `h3`: it reads a metric only on outlooks that meet their laws
+* `Φ`: the value of a group
+* `R`: the rule for one move
+
+The result is the equivalence. -/
+theorem complete_iff_of {A : (σ → ℝ) → Prop} (h1 : ∀ X, A X → Outlook.AxiomOneAfterOther X)
+    (h2 : ∀ X, A X → ∀ x, 0 ≤ x → ∃ T : σ, Outlook.Ok T ∧ X T = x)
+    (h3 : ∀ X Y, (∀ S : σ, Outlook.Ok S → X S = Y S) → A Y → A X)
+    (Φ : Multiset (ℝ × σ) → ℝ) (R : MoveRule ℝ) :
+    CompleteAxioms A Φ R ↔ (∃ (ξ : ℝ) (X : σ → ℝ), 0 < ξ ∧ A X ∧
+        ∀ m, IsPeople m → Φ m = peoplePower ξ X m) ∧
+      ∃ η ω κ : ℝ, (0 < η ∧ 0 < ω ∧ 0 < κ) ∧
+        ∀ (p : ℝ) (lam : Meas ℝ (ℝ × ℝ)), IsMoveLaw lam →
+          R p lam = lowRuleUnit η κ (discExp ω) p lam := by
+  rw [← people_iff_of h1 h2 h3 Φ, ← lowAxiomsUnit_real_iff R]
+  exact ⟨fun h => ⟨⟨h.people, h.noComp, h.one⟩, h.time⟩,
+    fun ⟨⟨a, b, c⟩, d⟩ => ⟨c, a, b, d⟩⟩
 
 /-- **The complete metric of the published note, characterised without goals.**
 
@@ -172,28 +231,40 @@ structure CompleteAxioms (Φ : Multiset (ℝ × Situation) → ℝ) (R : MoveRul
 
 The result is the equivalence: the axioms hold exactly if there are numbers `ξ > 0`, `ζ ≥ 1`,
 `r ≥ 0`, `η > 0`, `ω > 0` and `κ > 0` such that `Φ` is the power of all of the note and `R` its rule
-for long-term power. -/
+for long-term power with the unit `κ`. The note has `κ = 1/ω`; the axioms leave `κ` free. -/
 theorem complete_iff (Φ : Multiset (ℝ × Situation) → ℝ) (R : MoveRule ℝ) :
-    CompleteAxioms Φ R ↔ ∃ ξ ζ r η ω κ : ℝ, (0 < ξ ∧ 1 ≤ ζ ∧ 0 ≤ r) ∧ (0 < η ∧ 0 < ω ∧ 0 < κ) ∧
-      (∀ m, IsPeople m → Φ m = peoplePower ξ (power ζ r) m) ∧
+    CompleteAxioms GoalFreeAxioms Φ R ↔ ∃ ξ ζ r η ω κ : ℝ, (0 < ξ ∧ 1 ≤ ζ ∧ 0 ≤ r) ∧
+      (0 < η ∧ 0 < ω ∧ 0 < κ) ∧ (∀ m, IsPeople m → Φ m = peoplePower ξ (power ζ r) m) ∧
       ∀ (p : ℝ) (lam : Meas ℝ (ℝ × ℝ)), IsMoveLaw lam →
         R p lam = lowRuleUnit η κ (discExp ω) p lam := by
   constructor
   · rintro ⟨h1, h2, h3, h4⟩
     obtain ⟨ξ, ζ, r, hξ, hζ, hr, e⟩ := (people_iff Φ).1 ⟨h2, h3, h1⟩
-    obtain ⟨η, κ, a, hη, hκ, ha, e'⟩ := (lowAxiomsUnit_iff ⟨1, one_pos⟩ R).1 h4
-    obtain ⟨γ, g0, g1, eγ⟩ := isDisc_real ha
-    have hω : 0 < -Real.log γ := neg_pos.2 (Real.log_neg g0 g1)
-    refine ⟨ξ, ζ, r, η, -Real.log γ, κ, ⟨hξ, hζ, hr⟩, ⟨hη, hω, hκ⟩, e, fun p lam hlam => ?_⟩
-    rw [e' p lam hlam, lowRuleUnit, lowRuleUnit]
-    refine congrArg (levelL η) (Meas.expect_congr fun b hb => ?_)
-    have : a b.1 = discExp (-Real.log γ) b.1 := by
-      rw [eγ _ (hlam.wait_nonneg b hb), discExp, neg_mul, neg_neg, Real.rpow_def_of_pos g0]
-    rw [this]
-  · rintro ⟨ξ, ζ, r, η, ω, κ, ⟨hξ, hζ, hr⟩, ⟨hη, hω, hκ⟩, e, e'⟩
+    obtain ⟨η, ω, κ, h, e'⟩ := (lowAxiomsUnit_real_iff R).1 h4
+    exact ⟨ξ, ζ, r, η, ω, κ, ⟨hξ, hζ, hr⟩, h, e, e'⟩
+  · rintro ⟨ξ, ζ, r, η, ω, κ, ⟨hξ, hζ, hr⟩, h, e, e'⟩
     obtain ⟨h2, h3, h1⟩ := (people_iff Φ).2 ⟨ξ, ζ, r, hξ, hζ, hr, e⟩
-    exact ⟨h1, h2, h3, (lowAxiomsUnit_iff ⟨1, one_pos⟩ R).2
-      ⟨η, κ, discExp ω, hη, hκ, isDisc_exp hω, e'⟩⟩
+    exact ⟨h1, h2, h3, (lowAxiomsUnit_real_iff R).2 ⟨η, ω, κ, h, e'⟩⟩
+
+/-- **The rule for one move determines its three numbers.**
+
+* `η`, `ω`, `κ` and `η'`, `ω'`, `κ'`: the numbers (implicit), each positive
+* `h`: the two rules agree on all laws of a move, for the present power 0
+
+The result is the equality of the numbers. -/
+theorem lowRuleUnit_numbers {η ω κ η' ω' κ' : ℝ} (hη : 0 < η) (hω : 0 < ω) (hκ : 0 < κ)
+    (hη' : 0 < η') (hω' : 0 < ω') (hκ' : 0 < κ')
+    (h : ∀ lam : Meas ℝ (ℝ × ℝ), IsMoveLaw lam →
+      lowRuleUnit η κ (discExp ω) 0 lam = lowRuleUnit η' κ' (discExp ω') 0 lam) :
+    η = η' ∧ ω = ω' ∧ κ = κ' := by
+  obtain ⟨e1, e2, e3⟩ := WholeMetric.lowRule_numbers (c := 0 + levelL η κ) (c' := 0 + levelL η' κ')
+    hη hη' hω hω' fun lam hlam => by
+      rw [← lowRuleUnit_eq hη.ne' hκ, ← lowRuleUnit_eq hη'.ne' hκ']
+      exact h lam hlam
+  subst e1
+  rw [zero_add, zero_add] at e3
+  refine ⟨rfl, e2, ?_⟩
+  rw [← lowOf_levelL hη.ne' hκ, e3, lowOf_levelL hη.ne' hκ']
 
 /-- **The values determine the six numbers.**
 
@@ -209,16 +280,9 @@ theorem complete_numbers {ξ ζ r η ω κ ξ' ζ' r' η' ω' κ' : ℝ} (hξ : 
     (h : ∀ m, IsPeople m → peoplePower ξ (power ζ r) m = peoplePower ξ' (power ζ' r') m)
     (h' : ∀ (p : ℝ) (lam : Meas ℝ (ℝ × ℝ)), IsMoveLaw lam →
       lowRuleUnit η κ (discExp ω) p lam = lowRuleUnit η' κ' (discExp ω') p lam) :
-    (ξ = ξ' ∧ ζ = ζ' ∧ r = r') ∧ η = η' ∧ ω = ω' ∧ κ = κ' := by
-  refine ⟨people_numbers hξ hζ hr hξ' hζ' hr' h, ?_⟩
-  obtain ⟨e1, e2, e3⟩ := WholeMetric.lowRule_numbers (c := 0 + levelL η κ) (c' := 0 + levelL η' κ')
-    hη hη' hω hω' fun lam hlam => by
-      rw [← lowRuleUnit_eq hη.ne' hκ, ← lowRuleUnit_eq hη'.ne' hκ']
-      exact h' 0 lam hlam
-  subst e1
-  rw [zero_add, zero_add] at e3
-  refine ⟨rfl, e2, ?_⟩
-  rw [← lowOf_levelL hη.ne' hκ, e3, lowOf_levelL hη.ne' hκ']
+    (ξ = ξ' ∧ ζ = ζ' ∧ r = r') ∧ η = η' ∧ ω = ω' ∧ κ = κ' :=
+  ⟨people_numbers hξ hζ hr hξ' hζ' hr' h,
+    lowRuleUnit_numbers hη hω hκ hη' hω' hκ' (h' 0)⟩
 
 /-- **On a whole future** the metric is `−(1/η) log₂` of the solution of the note's recursion.
 
@@ -229,13 +293,13 @@ theorem complete_numbers {ξ ζ r η ω κ ξ' ζ' r' η' ω' κ' : ℝ} (hξ : 
 
 The result: for each sound future the lack of long-term power is positive, and long-term power is
 its level. -/
-theorem Future.long_eq {P : Multiset (ℝ × Situation) → ℝ} (hΦ : ∀ m, IsPeople m → Φ m = P m)
+theorem Future.long_eq {P : Multiset (ℝ × σ) → ℝ} (hΦ : ∀ m, IsPeople m → Φ m = P m)
     {η ω κ : ℝ} (hη : 0 < η) (hω : 0 < ω) (hκ : 0 < κ)
     (hR : ∀ (p : ℝ) (lam : Meas ℝ (ℝ × ℝ)), IsMoveLaw lam →
       R p lam = lowRuleUnit η κ (discExp ω) p lam) :
-    ∀ F : Future, F.Ok → 0 < F.lack η ω κ P ∧ F.long Φ R = levelL η (F.lack η ω κ P)
+    ∀ F : Future σ, F.Ok → 0 < F.lack η ω κ P ∧ F.long Φ R = levelL η (F.lack η ω κ P)
   | stop x, _ => ⟨lowOf_pos η x, (levelL_lowOf hη.ne' x).symm⟩
-  | @move m K _ q d next, h => by
+  | @move _ m K _ q d next, h => by
     obtain ⟨hm, ⟨h0, h1⟩, hd, hn⟩ := h
     have ih := fun k => long_eq hΦ hη hω hκ hR (next k) (hn k)
     have disc : ∀ k, 0 < discExp ω (d k) ∧ discExp ω (d k) ≤ 1 := fun k =>
@@ -274,7 +338,8 @@ decided already.
 * `x`: the long-term power after it
 
 The result is the strict inequality. -/
-theorem lot_long_lt (hR : LowAxiomsUnit R) {ξ : ℝ} (hξ : 0 < ξ) (hg : AxiomLotNoGain X)
+theorem lot_long_lt (hR : LowAxiomsUnit R) {X : Situation → ℝ} {ξ : ℝ} (hξ : 0 < ξ)
+    (hg : AxiomLotNoGain X)
     {S T : Situation} (hS : S.Ok) (hT : T.Ok) (hne : X S ≠ X T) {w : ℝ} (hw : 0 < w) {d : ℝ}
     (hd : 0 < d) (x : ℝ) :
     valueSure R (peoplePower ξ X {(w, S), (w, T)}) d x <

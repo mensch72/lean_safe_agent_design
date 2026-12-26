@@ -19,13 +19,14 @@ human who does not know yet which place in it they will have.
   `0 < β ≤ 1`, where `X` is the metric of the family of the same order `β`. For `β = 1` this is the
   logarithm of the number of options of all humans together.
 * **`not_veil_of_noComp`**: so with "no compensation" the veil axiom fails, whichever metric of the
-  family is taken for one human. Empowerment (`β = 0`) fails it even without "no compensation"
-  (`not_veil_of_bits`).
-* `peoplePower_times`: `k` times as many humans in the same situations raise the power of all by
+  family is taken for one human. `regKlyubin ζ r` (`β = 0`) fails it even without "no
+  compensation" (`not_veil_of_bits`).
+* `peoplePower_times`: `k` times as many humans in the same situations change the power of all by
   `−(1/ξ) log₂ k`; so the veil axiom, which speaks of one human in total, says for any other total
   that the value is the one of the lot plus a term that depends only on the number of humans.
 * `veil_spread`: whatever else holds, with the veil axiom and with no gain on average by drawing a
-  lot, a group of unequal powers is worth at least the mean of the powers, in bits.
+  lot, a group of one human in total is worth at least the mean of the powers of its shares, in
+  bits.
 
 **Status**: definitions, for review; theorems proved with the standard axioms only; no `sorry`.
 -/
@@ -264,7 +265,7 @@ theorem not_veil_of_noComp (hp : PeopleAxioms Φ) (hn : AxiomPeopleNoComp Φ)
   obtain ⟨a1, a2, a3⟩ := familyPower_axioms h0 h1 hζ hr
   exact not_mean_of_neg a1 a2 a3 (neg_neg_of_pos hξ) hm
 
-/-- **With the regularised empowerment for one human the veil axiom fails even without "no
+/-- **With the list of `regKlyubin ζ r` for one human the veil axiom fails even without "no
 compensation"**: for shares that sum to 1 it asks for the mean of the powers in bits, and no value
 of groups that the axioms on several persons allow is such a mean.
 

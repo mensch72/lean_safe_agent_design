@@ -162,7 +162,7 @@ theorem power_sum_first {ι Ω : Type} [Fintype ι] [Fintype Ω] (h0 : 0 < β) (
     rw [sub_zero, one_mul, zero_mul, add_zero] at h
     exact h.rpow_const (Or.inl hb.ne')
 
-/-- **a best law for the metrics between the regularised empowerment and `ζ` times the individual
+/-- **a best law for the metrics between `regKlyubin ζ r` and `ζ` times the individual
 power, with its first-order condition.**
 
 * `β` (implicit), with `h0`, `h1`: between 0 and 1

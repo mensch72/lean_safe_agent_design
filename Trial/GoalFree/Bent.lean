@@ -1,7 +1,7 @@
 import Trial.GoalFree.Regularised
 
 /-!
-# Individual power as empowerment with chances that may be changed at a price (trial, for review)
+# Individual power as Klyubin's empowerment with chances changed at a price (trial, for review)
 
 `regKlyubin ζ r`, the regularised version of Klyubin's empowerment, takes the chances of a situation
 as they are. Suppose now that the person may count with other chances: the plan `i` leads to the
@@ -146,7 +146,7 @@ theorem planCapacity_bent_le (hζ : 0 < ζ) (r : ℝ) {S : Situation} (hS : S.Ok
     exact mul_nonpos_of_nonneg_of_nonpos ((hQ i).1 y) (mul_nonpos_of_nonneg_of_nonpos hζ.le
       (sub_nonpos.2 (Real.logb_le_logb_of_le one_lt_two (m0 i y h) (S.menu.le_reach y i))))
 
-/-- **`ζ` times the individual power is the greatest regularised empowerment over all changes of the
+/-- **`ζ` times the individual power is the greatest `regKlyubin ζ r` over all changes of the
 chances, if each bit of change costs `ζ`.** The best change: draw an outcome in proportion to its
 term in the count of the individual power, and take the plan that is the surest for it; the plan
 gets the chances of the outcomes that it is drawn for.

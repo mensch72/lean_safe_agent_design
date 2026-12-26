@@ -53,10 +53,10 @@ def AxiomLotNoGainOptions (X : Situation → ℝ) : Prop := ∀ (C : Type) [Fint
   (S : C → Situation), (∀ c, 0 < γ c) → ∑ c, γ c = 1 → (∀ c, (S c).Ok) →
     ∑ c, γ c * 2 ^ X (S c) ≤ (2 : ℝ) ^ X (lot γ S)
 
-/-- **The metrics from the regularised empowerment to `ζ` times the individual power.**
+/-- **The metrics from `regKlyubin ζ r` to `ζ` times the individual power.**
 
-* `β`: the order of the mean after a lot that is seen, between 0 and 1: with 0 it is the regularised
-  empowerment `regKlyubin ζ r`, with 1 it is `ζ * power ζ r`
+* `β`: the order of the mean after a lot that is seen, between 0 and 1: with 0 it is
+  `regKlyubin ζ r`, with 1 it is `ζ * power ζ r`
 * `ζ`: the exponent of the matching individual power
 * `r`: its rate of time
 * `S`: the situation

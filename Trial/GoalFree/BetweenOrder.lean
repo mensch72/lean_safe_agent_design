@@ -1,7 +1,7 @@
 import Trial.GoalFree.Between
 
 /-!
-# The metrics between empowerment and power grow with their order (trial, for review)
+# The metrics between Klyubin's empowerment and power grow with their order (trial, for review)
 
 `betweenPower β ζ r` is the metric that takes the mean of order `β` of the numbers of options after
 a lot that is seen (`Between.lean`).

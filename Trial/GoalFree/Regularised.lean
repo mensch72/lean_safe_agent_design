@@ -12,11 +12,11 @@ of the outcome once the plan is known:
 
 * `regKlyubinEmpowerment ζ M`: this number for a menu `M`. It treats all outcomes alike.
 * `regKlyubin ζ r S`: the same for a situation, with volumes and delays. The entropy of a plan is
-  taken relative to the volumes, `−∑_y W_i(y) log₂ (W_i(y) / v_y)`, so that the value does not
-  depend on how finely the outcomes are described (`RegularisedAxioms.lean`), and the mean delay is
-  charged with `ζ r log₂ e` bits for each unit of time. With all volumes 1 and all delays 0 it is
-  the first one (`regKlyubin_unit`); with `ζ = 1`, `r = 0` it is Klyubin's empowerment
-  (`regKlyubin_one`).
+  taken relative to the volumes, `−∑_y W_i(y) log₂ (W_i(y) / v_y)`. So the value stays if an outcome
+  is split into parts that share its volume and its chances in the same proportion
+  (`RegularisedAxioms.lean`). The mean delay is charged with `ζ r log₂ e` bits for each unit of
+  time. With all volumes 1 and all delays 0 it is the first one (`regKlyubin_unit`); with `ζ = 1`,
+  `r = 0` it is Klyubin's empowerment (`regKlyubin_one`).
 * **`regKlyubinEmpowerment_le`: `E^ζ ≤ log₂ ∑_y (max_i W_i(y))^ζ` for every `ζ ≥ 0`**, not only for
   `ζ = 1`. The right side is the individual power of a person who can aim at each single outcome,
   before it is divided by `ζ`.

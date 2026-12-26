@@ -5015,6 +5015,21 @@ group's for the main measure, and of no fixed sign where the player knows more. 
 objection: "right" means the same value of the metric whoever else lives; a member's own power is
 read against a believed behaviour of the others; what happens in a round becomes known to all.
 
+**Entities as players, second round (wave 12, S6F, 26 December 2026; plan task 6.6).** The tree of
+a player and that of its members are related by one construction (`Entity.carried`): each act of
+the player is carried out by moves of members, who know some function of what it knows and perhaps
+what was done since. The player's degree of responsibility is the group degree of its members for
+variant 0 always, and for variant 1 if every plan of the player is one of its members'
+(`Entity.Covers`); for variant 3 it is then at most the group degree, with a condition for
+equality. Without the condition both directions occur for the variants 1 and 3. For two-level
+models with rounds and two members the trees of the two forms are proved to be related in this way.
+For a group whose members are born and die the right input depends on who is counted: the published
+note's rule keeps its formula; if those alive count, a term for their number is added; if those
+alive at the evaluation count, no single input serves all evaluations as soon as a member is born.
+Defaults for objection: `Covers` speaks of sure plans, as the measures do; if those alive count,
+every positive number of humans will do for the one player, so births and deaths enter through its
+power.
+
 **Checkpoint 9 (wave 12, 25 December 2026; `checkpoints/CHECKPOINT-9.md`).** The results on active
 inference, aspirations and satisficing are proved in the trial through the extension points, without a
 change to the core. Open, and named in the note: set-valued elimination. An audit of 51 findings, among
@@ -5071,6 +5086,17 @@ human in total, and for other totals the axioms give the value (`peoplePower_tim
 (`GoalFree.Future`) the situations of the players in each state are data, and nothing says that they
 fit the states that may follow. The versions with and without "no compensation" stand side by side
 (ruling 118); the note names what each axiom excludes and does not choose (ruling 119).
+
+**Random times and plans that may fail, without goals (wave 12, 26 December 2026; plan task 3.8
+(h); `notes/goal-free.md`, Section 15).** A prospect gives for each plan and each outcome a measure
+on the times; its mass is the chance that the outcome comes at all. Defaults for objection: with
+the rest of the chance nothing comes of the plan, and no outcome says so; of two prospects one
+after the other nothing comes if one of the two fails; the number of outcomes stays finite, while
+the plans may be infinitely many; in `Prospect.AxiomMorePlans` a plan adds nothing if some lot over
+the other plans brings each outcome by each time at least as surely. The axioms on groups and on
+the long run are stated for every kind of outlook (`GoalFree.Outlook`), and `CompleteAxioms` takes
+the list for one human as an argument; so a further kind of outlook needs no new definitions for
+groups.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

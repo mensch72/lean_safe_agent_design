@@ -16,7 +16,7 @@ other three and not this one, and for one human alone the whole list `GoalFreeAx
 | `AxiomPeopleNoComp` | a negative exponent (`exists_not_peopleNoComp`) |
 
 * `onPowers Ψ X`: a function `Ψ` on pairs (number of humans, power), read as a value of groups with
-  the metric `X` for one human. With `X ≥ 0` it meets an axiom on outlooks exactly if `Ψ` meets the
+  the metric `X` for one human. With `X ≥ 0` it meets an axiom on situations iff `Ψ` meets the
   axiom of the same content on numbers (`onPowers_split_iff` and its companions), so the examples of
   `Trial/Power/WholeAggRivals.lean` serve here too.
 * Of the five axioms for one human alone, `AxiomOneAfterOther` follows from `AxiomPeopleAlike`
@@ -85,7 +85,7 @@ variable {T : ℝ → Situation} (h0 : ∀ S : Situation, S.Ok → 0 ≤ X S)
 
 include h0 hT
 
-/-- the axiom on splitting a player, on outlooks and on numbers.
+/-- the axiom on splitting a player, on situations and on numbers.
 
 * `h0`: no power is negative
 * `T`: a situation for each number from 0 on (implicit), with `hT`
@@ -112,7 +112,7 @@ theorem onPowers_split_iff : AxiomPeopleSplit (onPowers Ψ X) ↔ AxiomSplit Ψ 
       simpa only [Multiset.map_cons] using hm.isProfile h0)
     simpa only [onPowers, Multiset.map_cons] using k
 
-/-- the axiom on a further player, on outlooks and on numbers.
+/-- the axiom on a further player, on situations and on numbers.
 
 * `h0`: no power is negative
 * `T`: a situation for each number from 0 on (implicit), with `hT`
@@ -130,7 +130,7 @@ theorem onPowers_separable_iff : AxiomPeopleSeparable (onPowers Ψ X) ↔ AxiomS
     have k := h (w, X S) _ _ hw (h0 S hS) (hm.isProfile h0) (hm'.isProfile h0)
     simpa only [onPowers, Multiset.map_cons] using k
 
-/-- the axiom on a common further situation, on outlooks and on numbers, if one human alone has
+/-- the axiom on a common further situation, on situations and on numbers, if one human alone has
 their own power.
 
 * `h0`: no power is negative
@@ -148,9 +148,8 @@ theorem onPowers_alike_iff (hX : AxiomOneAfterOther X) (hu : AxiomUnit Ψ) :
       (alike U m).map (fun q => (q.1, X q.2)) = raise (X U) (m.map fun q => (q.1, X q.2)) :=
     fun {U m} hU hm => by
       rw [alike, raise, Multiset.map_map, Multiset.map_map]
-      exact Multiset.map_congr rfl fun q hq => by
-        simp only [Function.comp]
-        rw [hX _ _ (hm.member q hq).2 hU]
+      exact Multiset.map_congr rfl fun q hq =>
+        congrArg (Prod.mk q.1) (hX _ _ (hm.member q hq).2 hU)
   constructor
   · intro h c p hc hp
     obtain ⟨g, e⟩ := isPeople_of_profile hT hp
@@ -161,7 +160,7 @@ theorem onPowers_alike_iff (hX : AxiomOneAfterOther X) (hu : AxiomUnit Ψ) :
     rw [one U hU, onPowers, r hU hm]
     exact h _ _ (h0 U hU) (hm.isProfile h0)
 
-/-- the axiom "no compensation", on outlooks and on numbers.
+/-- the axiom "no compensation", on situations and on numbers.
 
 * `h0`: no power is negative
 * `T`: a situation for each number from 0 on (implicit), with `hT`

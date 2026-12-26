@@ -8,8 +8,7 @@ import Trial.GoalFree.PeopleForm
 * **`people_iff`**: with the list `GoalFreeAxioms` the value of a group is the power of all of the
   published note, `−(1/ξ) log₂ ∑ w 2^(−ξ I(S))` with `I = power ζ r`. No axiom names a goal, and
   none names a separate metric for one human.
-* `people_reg_iff`: with the list `RegAxioms` the regularised empowerment stands in the place of
-  `I`.
+* `people_reg_iff`: with the list `RegAxioms`, `regKlyubin ζ r` stands in the place of `I`.
 * `people_family_iff`: with the list of `family_iff`, a metric of the family between the two.
 * `people_numbers`, `people_family_numbers`: the values determine all numbers.
 
@@ -80,7 +79,7 @@ theorem people_iff (Φ : Multiset (ℝ × Situation) → ℝ) :
   · rintro ⟨ξ, ζ, r, hξ, hζ, hr, e⟩
     exact ⟨ξ, power ζ r, hξ, power_axioms hζ hr, e⟩
 
-/-- **The same with the regularised empowerment for one human.**
+/-- **The same with `regKlyubin ζ r` for one human.**
 
 * `Φ`: the value of a group
 

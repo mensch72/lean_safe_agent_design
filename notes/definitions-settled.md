@@ -374,6 +374,9 @@ An open point does not hold up work: the default is used, or the variants stand 
 | `Entity.StandsFor` | One player may stand for several humans if the value of the metric is the same whoever else lives. | For one given population only. |
 | `Entity.Team.member` | A member's own power is read against a believed behaviour of the others. | Against the worst behaviour (`Entity.Team.sure`). |
 | `Entity.RoundsWithin` | What happens in a round becomes known to all before the next one. | |
+| `Entity.Covers` | The members can do together whatever their player can do: every sure plan of the player is what some sure plans of the members amount to, at the labels that occur. | Mixed plans; a condition on what each member knows (`Entity.covers_of_separate` is sufficient). |
+| `Entity.LivesFor` | One life and one number of humans for all courses of events, all others and all evaluations. | For one course of events only: then the sums need agree only where it can lead. |
+| `Entity.Rounds` | What others do is part of the draw of the next state; the second member is not told what the first has done. | Other players as movers of their own. |
 
 ## 25. Power without goals
 
@@ -406,3 +409,8 @@ Namespace `SafeAgents.GoalFree`, `Trial/GoalFree/`; plan task 3.8 (h), rulings 1
 | `GoalFree.AxiomVeil` | The shares of the group add up to one human in total, and the one human sees the result of the lot before planning. | The human does not see it (`Pool.Menu.mix`). |
 | `GoalFree.AxiomPeopleLotNoGain` | One lot for all, seen by all before planning. | A lot for each player. |
 | `GoalFree.Future` | The situations of the players in each state are data; nothing says that they fit the states that may follow. | Situations read off one model of all players. |
+| `GoalFree.Prospect` | For each plan and each outcome a measure on the times; with the rest of the chance nothing comes of the plan, and the person is told nothing more. | The failure as an outcome of its own, with a volume: then it is a situation. |
+| `GoalFree.Prospect.andThen` | The second prospect begins when the first outcome has come; nothing comes of the pair if one of the two fails. | The outcomes of the first part count even if the second one fails. |
+| `GoalFree.Prospect.AxiomMorePlans` | A plan adds nothing if some lot over the other plans brings each outcome by each time with at least the same chance. | Only mixtures and further plans (`GoalFree.AxiomMorePlans`), as on situations. |
+| `GoalFree.Prospect.goOn` | A plan names for each waypoint one plan of what comes after it, whenever the waypoint is reached. | One plan for each waypoint and each moment. |
+| `GoalFree.CompleteAxioms` | The list of axioms for one human alone is an argument. | One structure for each list. |

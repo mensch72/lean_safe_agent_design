@@ -4907,10 +4907,19 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   lists for `E^ζ` and for the family. An axiom that treats chance for one human and inequality
   between humans alike excludes "no compensation" (`people_veil_iff`, `not_veil_of_noComp`), and a
   lot that everybody sees is no gain on average for all if it is none for one human
-  (`peoplePower_lotNoGain`). Open: infinitely many plans or outcomes; random delays of an outcome.
-  The goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig 2026) proves a chain from a floor of
-  IP through goal revelation to `KlyubinEmpowerment`, and its Propositions 2 and 3 are test cases
-  for such axioms (`notes/revealing-goals.md`).
+  (`peoplePower_lotNoGain`). *Random times (26 December 2026; Section 15 of the note):* the same
+  five axioms, asked of prospects, in which the time to an outcome is random with any law, a plan
+  may come to nothing and there may be any number of plans, hold exactly for the metric of the
+  published note with its mean discount (`prospectAxioms_iff`); so do the axioms on groups and on
+  the rule for one move for its complete metric (`prospect_complete_iff`), and its count over
+  several rounds is the published recursion (`prospect_journeys`). That every plan comes to nothing
+  with the chance `1 − p` costs `log₂ (1/p)` bits (`HasNumbers.loss`). There no metric that meets
+  the first four axioms takes the mean in bits after a seen lot, if a choice is worth anything; so
+  `E^ζ` has no counterpart (`ProspectShared.not_bits`, `not_regProspect`). Open: infinitely many
+  outcomes; the family between the two on prospects. The goal-revelation paper (Ruiz-Serra,
+  Gavenčiak and Heitzig 2026) proves a chain from a floor of IP through goal revelation to
+  `KlyubinEmpowerment`, and its Propositions 2 and 3 are test cases for such axioms
+  (`notes/revealing-goals.md`).
 
   *Workflow for characterisations* (provisional, 3 December 2026; modelled on the responsibility
   work, whose prompt log is in private storage; may change). (1) Axioms first: a level's work starts
@@ -5720,9 +5729,15 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
   without a bound on its error (`Entity.Team.oneValue_le`, `Entity.gap_unbounded`), counts under
   realisability (`Entity.powerFrom_eq_of_both`), and the degree of responsibility as one player
   against the group's degree in three steps (`Entity.degree_asOne`, `Entity.degree_oneMove`, the
-  example `Entity.startCoin_eodpsuw` and the theorems beside it). Open: variant 3 in the second step;
-  variant 0 for any refinement of information; a direct bridge from two-level models to the trees of
-  the responsibility library.
+  example `Entity.startCoin_eodpsuw` and the theorems beside it). *Second round (26 December
+  2026):* variant 3 in the second step, at most, with the condition for equality
+  (`Entity.degree_oneMove_odquws_le`, `_eq_iff`); variant 0 equal for any refinement of information
+  (`Entity.degree_relabel_clbodm`); all steps at once (`Entity.degree_carried_le` and the theorems
+  beside it); the bridge to the trees of the responsibility library for rounds with two members
+  (`Entity.Rounds.treeView_fine`, `Entity.Rounds.degrees`); births and deaths inside a group
+  (`Entity.livesFor_there`, `Entity.now_none`). Open: the main measure and the forward degrees for
+  all steps at once; two-level models with other opened players, more than two members or messages
+  between members.
 
 *Checkpoint 6.* An exactness theorem and at least one error bound; a claims audit; a checkpoint
 note.

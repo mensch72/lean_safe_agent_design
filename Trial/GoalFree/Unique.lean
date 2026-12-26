@@ -11,8 +11,9 @@ The main theorems on the axioms of `Situations.lean`, none of which mentions a g
 | `goalFree_existsUnique` | For exactly one pair of numbers. |
 | `goalFree_strict_iff` | With two more axioms: exactly for `ζ > 1` and `r > 0`. |
 | `lotLoss_iff` | Without a unit: exactly for the positive multiples of these metrics. |
-| `not_lotLoss_of_bits` | A metric that averages bits after a seen lot fails the last axiom. |
+| `not_lotLoss_of_bits` | With axioms 1 to 4 and bits averaged after a seen lot, the last fails. |
 | `goalFree_menuOnly_iff` | If power may read the menu only: exactly for `ζ = 1` and `r = 0`. |
+| `power_menuOnly_iff` | Among all `ζ > 0` and real `r` it reads the menu only for these numbers. |
 | `outOfReach_of` | What no plan can bring about does not matter; this need not be an axiom. |
 | `oneBitTold_of` | To be told which of two cases occurred adds at most one bit; nor need this. |
 | `best_chance` | Only the best chance of each outcome matters. |
@@ -183,6 +184,29 @@ theorem goalFree_strict_iff (X : Situation → ℝ) :
       exact (smallTarget_iff z0 r).2 hζ a b δ ha hab hδ
     · rw [h _ (ok_sure ha hδ), h _ (ok_sure ha (hδ.trans hd.le))]
       exact (sooner_iff z0 r).2 hr a δ δ' ha hδ hd
+
+/-- **the metric reads nothing but the menu exactly for `ζ = 1` and `r = 0`.**
+
+* `ζ`, `r`: the exponent and the rate (implicit), with `hζ`: `0 < ζ`
+
+The result is the equivalence. -/
+theorem power_menuOnly_iff {ζ r : ℝ} (hζ : 0 < ζ) :
+    AxiomMenuOnly (power ζ r) ↔ ζ = 1 ∧ r = 0 := by
+  constructor
+  · intro hm
+    have l2 : Real.log 2 ≠ 0 := (Real.log_pos one_lt_two).ne'
+    have o := ok_sure one_pos (le_refl 0)
+    have a : power ζ r (sure 2 0) = power ζ r (sure 1 0) := hm Unit _ _ _ _ _ o.menu
+      (fun _ => two_pos) (fun _ => le_rfl) (fun _ => one_pos) fun _ => le_rfl
+    have b : power ζ r (sure 1 1) = power ζ r (sure 1 0) := hm Unit _ _ _ _ _ o.menu
+      (fun _ => one_pos) (fun _ => zero_le_one) (fun _ => one_pos) fun _ => le_rfl
+    rw [power_sure hζ r two_pos, power_sure hζ r one_pos] at a
+    rw [power_sure hζ r one_pos, power_sure hζ r one_pos] at b
+    simp only [Real.logb_self_eq_one one_lt_two, Real.logb_one, mul_zero, zero_div, sub_zero,
+      mul_one, zero_sub, neg_eq_zero, div_eq_zero_iff, hζ.ne', l2, or_false] at a b
+    exact ⟨by linarith, b⟩
+  · rintro ⟨rfl, rfl⟩ Ω _ M v d v' d' _ _ _ _ _
+    simp [power, value]
 
 /-- **Metrics that read the menu only**, neither volumes nor delays, as Klyubin's empowerment does:
 the five axioms leave exactly one, `log₂ ∑_y max_a W_a(y)`, where `W_a(y)` is the chance of the

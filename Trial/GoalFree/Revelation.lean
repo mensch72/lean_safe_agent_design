@@ -8,7 +8,7 @@ Ruiz-Serra, Gavenčiak and Heitzig ("Goal Revelation as a Bridge Between Informa
 Empowerment and Capability-Based Human Power", 2026, arXiv:2611.07247) compare Klyubin's empowerment
 with what an observer learns about a person's goal. Their own Lean development is in this repository
 as the library `RevealingGoals/`. This file states the comparison for situations, where it meets the
-individual power of the published note and the regularised version of empowerment.
+individual power of the published note and the regularised version of Klyubin's empowerment.
 
 A person has one of finitely many goals, and draws a plan with chances that depend on the goal
 (`pursuit`). `goalInfo` is the mutual information between the goal and the outcome.
@@ -89,7 +89,7 @@ The result is the relation between the two menus. -/
 theorem pursuit_within [Nonempty G] {M : Menu Ω} {σ : G → M.Opt → ℝ} (hσ : ∀ g, IsLaw (σ g)) :
     (pursuit M σ).Within M := fun g => ⟨σ g, (hσ g).1, (hσ g).2, fun _ => rfl⟩
 
-/-! ### At most the empowerment -/
+/-! ### At most Klyubin's empowerment -/
 
 omit [Fintype Ω] in
 /-- to draw a goal and then a plan is to draw a plan.

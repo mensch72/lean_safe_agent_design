@@ -1,4 +1,5 @@
 import Trial.GoalFree.Family
+import Trial.GoalFree.Outlook
 import Trial.Power.WholeAggForm
 
 /-!
@@ -39,6 +40,8 @@ namespace GoalFree
 
 open WholeAgg WholeLow
 
+variable {σ : Type*} [Outlook σ]
+
 /-! ### Groups of people and the axioms -/
 
 /-- **A group of people**: at least one player, each with a positive number of humans and a sound
@@ -47,11 +50,11 @@ situation.
 * `m`: the multiset of the pairs (number of humans, situation)
 
 The result is a proposition, the conjunction of the fields. -/
-structure IsPeople (m : Multiset (ℝ × Situation)) : Prop where
+structure IsPeople (m : Multiset (ℝ × σ)) : Prop where
   /-- there is a player -/
   ne_zero : m ≠ 0
   /-- every player stands for a positive number of humans and has a sound situation -/
-  member : ∀ q ∈ m, 0 < q.1 ∧ q.2.Ok
+  member : ∀ q ∈ m, 0 < q.1 ∧ Outlook.Ok q.2
 
 /-- **The value for one human alone.**
 
@@ -59,7 +62,7 @@ structure IsPeople (m : Multiset (ℝ × Situation)) : Prop where
 * `S`: the situation of the human
 
 The result is the value of the group that consists of this one human. -/
-def alone (Φ : Multiset (ℝ × Situation) → ℝ) (S : Situation) : ℝ := Φ {(1, S)}
+def alone (Φ : Multiset (ℝ × σ) → ℝ) (S : σ) : ℝ := Φ {(1, S)}
 
 /-- **Everybody has the same further situation afterwards**, unrelated to the first.
 
@@ -67,8 +70,8 @@ def alone (Φ : Multiset (ℝ × Situation) → ℝ) (S : Situation) : ℝ := Φ
 * `m`: the group
 
 The result is the group in which `S.andThen T` stands in the place of each situation `S`. -/
-noncomputable def alike (T : Situation) (m : Multiset (ℝ × Situation)) :
-    Multiset (ℝ × Situation) := m.map fun q => (q.1, q.2.andThen T)
+noncomputable def alike (T : σ) (m : Multiset (ℝ × σ)) :
+    Multiset (ℝ × σ) := m.map fun q => (q.1, Outlook.andThen q.2 T)
 
 /-- **Split**: a player who stands for `w + w′` humans counts as two players with the same situation
 who stand for `w` and for `w′` humans.
@@ -77,8 +80,8 @@ who stand for `w` and for `w′` humans.
 
 The axiom quantifies over the numbers `w`, `w'`, the situation `S` and the rest `m` of the group.
 The result is a proposition. -/
-def AxiomPeopleSplit (Φ : Multiset (ℝ × Situation) → ℝ) : Prop :=
-  ∀ (w w' : ℝ) (S : Situation) (m : Multiset (ℝ × Situation)),
+def AxiomPeopleSplit (Φ : Multiset (ℝ × σ) → ℝ) : Prop :=
+  ∀ (w w' : ℝ) (S : σ) (m : Multiset (ℝ × σ)),
     IsPeople ((w, S) ::ₘ (w', S) ::ₘ m) → Φ ((w + w', S) ::ₘ m) = Φ ((w, S) ::ₘ (w', S) ::ₘ m)
 
 /-- **Separable**: one and the same further player does not change the comparison of two groups,
@@ -88,8 +91,8 @@ whatever their sizes.
 
 The axiom quantifies over the further player, with the number `w` and the situation `S`, and the
 groups `m`, `m'`. The result is a proposition. -/
-def AxiomPeopleSeparable (Φ : Multiset (ℝ × Situation) → ℝ) : Prop :=
-  ∀ (w : ℝ) (S : Situation) (m m' : Multiset (ℝ × Situation)), 0 < w → S.Ok → IsPeople m →
+def AxiomPeopleSeparable (Φ : Multiset (ℝ × σ) → ℝ) : Prop :=
+  ∀ (w : ℝ) (S : σ) (m m' : Multiset (ℝ × σ)), 0 < w → Outlook.Ok S → IsPeople m →
     IsPeople m' → (Φ ((w, S) ::ₘ m) ≤ Φ ((w, S) ::ₘ m') ↔ Φ m ≤ Φ m')
 
 /-- **The same for everybody**: if afterwards everybody has the same further, unrelated situation,
@@ -99,8 +102,8 @@ the value rises by the value of that situation for one human alone.
 
 The axiom quantifies over the further situation `T` and the group `m`. The result is a
 proposition. -/
-def AxiomPeopleAlike (Φ : Multiset (ℝ × Situation) → ℝ) : Prop :=
-  ∀ (T : Situation) (m : Multiset (ℝ × Situation)), T.Ok → IsPeople m →
+def AxiomPeopleAlike (Φ : Multiset (ℝ × σ) → ℝ) : Prop :=
+  ∀ (T : σ) (m : Multiset (ℝ × σ)), Outlook.Ok T → IsPeople m →
     Φ (alike T m) = Φ m + alone Φ T
 
 /-- **No compensation**: for some group and some further player, no situation of that player makes
@@ -110,16 +113,16 @@ up for the rest.
 
 The axiom asks for the number `w` of humans for whom the further player stands, the bound `B` and
 the group `m`. The result is a proposition. -/
-def AxiomPeopleNoComp (Φ : Multiset (ℝ × Situation) → ℝ) : Prop :=
-  ∃ (w B : ℝ) (m : Multiset (ℝ × Situation)), 0 < w ∧ IsPeople m ∧
-    ∀ S : Situation, S.Ok → Φ ((w, S) ::ₘ m) ≤ B
+def AxiomPeopleNoComp (Φ : Multiset (ℝ × σ) → ℝ) : Prop :=
+  ∃ (w B : ℝ) (m : Multiset (ℝ × σ)), 0 < w ∧ IsPeople m ∧
+    ∀ S : σ, Outlook.Ok S → Φ ((w, S) ::ₘ m) ≤ B
 
 /-- **The axioms on several persons**, without "no compensation".
 
 * `Φ`: the value of a group
 
 The result is a proposition, the conjunction of the fields. -/
-structure PeopleAxioms (Φ : Multiset (ℝ × Situation) → ℝ) : Prop where
+structure PeopleAxioms (Φ : Multiset (ℝ × σ) → ℝ) : Prop where
   /-- a player for several humans can be split -/
   split : AxiomPeopleSplit Φ
   /-- a further player does not change a comparison of groups -/
@@ -134,7 +137,7 @@ structure PeopleAxioms (Φ : Multiset (ℝ × Situation) → ℝ) : Prop where
 * `m`: the group
 
 The result is a real, in bits. -/
-noncomputable def peoplePower (ξ : ℝ) (X : Situation → ℝ) (m : Multiset (ℝ × Situation)) : ℝ :=
+noncomputable def peoplePower (ξ : ℝ) (X : σ → ℝ) (m : Multiset (ℝ × σ)) : ℝ :=
   aggOf ξ (m.map fun q => (q.1, X q.2))
 
 /-! ### Joining two groups -/
@@ -145,7 +148,7 @@ noncomputable def peoplePower (ξ : ℝ) (X : Situation → ℝ) (m : Multiset (
 * `S`: the situation (implicit), with `hS`: sound
 
 The result is `IsPeople {(w, S)}`. -/
-theorem isPeople_one {w : ℝ} {S : Situation} (hw : 0 < w) (hS : S.Ok) : IsPeople {(w, S)} :=
+theorem isPeople_one {w : ℝ} {S : σ} (hw : 0 < w) (hS : Outlook.Ok S) : IsPeople {(w, S)} :=
   ⟨Multiset.singleton_ne_zero _, fun q hq => by
     rw [Multiset.mem_singleton.1 hq]
     exact ⟨hw, hS⟩⟩
@@ -155,7 +158,7 @@ theorem isPeople_one {w : ℝ} {S : Situation} (hw : 0 < w) (hS : S.Ok) : IsPeop
 * `m`, `m'`: the groups (implicit), with `hm`, `hm'`
 
 The result is `IsPeople (m + m')`. -/
-theorem IsPeople.add {m m' : Multiset (ℝ × Situation)} (hm : IsPeople m) (hm' : IsPeople m') :
+theorem IsPeople.add {m m' : Multiset (ℝ × σ)} (hm : IsPeople m) (hm' : IsPeople m') :
     IsPeople (m + m') :=
   ⟨fun h => hm.ne_zero (Multiset.eq_zero_of_forall_notMem fun q hq =>
       Multiset.notMem_zero q (h ▸ Multiset.mem_add.2 (Or.inl hq))),
@@ -167,26 +170,26 @@ theorem IsPeople.add {m m' : Multiset (ℝ × Situation)} (hm : IsPeople m) (hm'
 * `m`: the group (implicit), with `hm`
 
 The result is `IsPeople (alike T m)`. -/
-theorem IsPeople.alike {T : Situation} (hT : T.Ok) {m : Multiset (ℝ × Situation)}
+theorem IsPeople.alike {T : σ} (hT : Outlook.Ok T) {m : Multiset (ℝ × σ)}
     (hm : IsPeople m) : IsPeople (alike T m) :=
   ⟨fun h => hm.ne_zero (Multiset.map_eq_zero.1 h), fun q hq => by
     obtain ⟨p, hp, rfl⟩ := Multiset.mem_map.1 hq
-    exact ⟨(hm.member p hp).1, (hm.member p hp).2.andThen hT⟩⟩
+    exact ⟨(hm.member p hp).1, Outlook.ok_andThen (hm.member p hp).2 hT⟩⟩
 
 /-- **for one human alone**, "the same for everybody" is the axiom on two unrelated situations.
 
 * `Φ`: the value of a group (implicit), with `ha`: the axiom
 
 The result is `AxiomOneAfterOther (alone Φ)`. -/
-theorem oneAfterOther_of_alike {Φ : Multiset (ℝ × Situation) → ℝ} (ha : AxiomPeopleAlike Φ) :
-    AxiomOneAfterOther (alone Φ) := fun S T hS hT => by
+theorem oneAfterOther_of_alike {Φ : Multiset (ℝ × σ) → ℝ} (ha : AxiomPeopleAlike Φ) :
+    Outlook.AxiomOneAfterOther (alone Φ) := fun S T hS hT => by
   have e := ha T {(1, S)} hT (isPeople_one one_pos hS)
   rw [alike, Multiset.map_singleton] at e
   exact e
 
 section Join
 
-variable {Φ : Multiset (ℝ × Situation) → ℝ}
+variable {Φ : Multiset (ℝ × σ) → ℝ}
 
 /-- the same further players do not change a comparison.
 
@@ -195,14 +198,14 @@ variable {Φ : Multiset (ℝ × Situation) → ℝ}
 * `m`, `m'`: the groups (implicit), with `hm`, `hm'`
 
 The result is the equivalence of the two comparisons. -/
-theorem people_add_le (hs : AxiomPeopleSeparable Φ) {z m m' : Multiset (ℝ × Situation)}
-    (hz : ∀ q ∈ z, 0 < q.1 ∧ q.2.Ok) (hm : IsPeople m) (hm' : IsPeople m') :
+theorem people_add_le (hs : AxiomPeopleSeparable Φ) {z m m' : Multiset (ℝ × σ)}
+    (hz : ∀ q ∈ z, 0 < q.1 ∧ Outlook.Ok q.2) (hm : IsPeople m) (hm' : IsPeople m') :
     Φ (z + m) ≤ Φ (z + m') ↔ Φ m ≤ Φ m' := by
   induction z using Multiset.induction_on with
   | empty => rw [zero_add, zero_add]
   | cons q z ih =>
-    have hz' : ∀ r ∈ z, 0 < r.1 ∧ r.2.Ok := fun r hr => hz r (Multiset.mem_cons_of_mem hr)
-    have g : ∀ {n : Multiset (ℝ × Situation)}, IsPeople n → IsPeople (z + n) := fun {n} hn =>
+    have hz' : ∀ r ∈ z, 0 < r.1 ∧ Outlook.Ok r.2 := fun r hr => hz r (Multiset.mem_cons_of_mem hr)
+    have g : ∀ {n : Multiset (ℝ × σ)}, IsPeople n → IsPeople (z + n) := fun {n} hn =>
       ⟨fun h => hn.ne_zero (Multiset.eq_zero_of_forall_notMem fun q hq =>
         Multiset.notMem_zero q (h ▸ Multiset.mem_add.2 (Or.inr hq))),
         fun r hr => (Multiset.mem_add.1 hr).elim (hz' r) (hn.member r)⟩
@@ -217,10 +220,10 @@ theorem people_add_le (hs : AxiomPeopleSeparable Φ) {z m m' : Multiset (ℝ × 
 * `h`, `h'`: the values agree
 
 The result is `Φ (a + b) = Φ (a' + b')`. -/
-theorem people_congr (hs : AxiomPeopleSeparable Φ) {a a' b b' : Multiset (ℝ × Situation)}
+theorem people_congr (hs : AxiomPeopleSeparable Φ) {a a' b b' : Multiset (ℝ × σ)}
     (ha : IsPeople a) (ha' : IsPeople a') (hb : IsPeople b) (hb' : IsPeople b') (h : Φ a = Φ a')
     (h' : Φ b = Φ b') : Φ (a + b) = Φ (a' + b') := by
-  have key : ∀ {c n n' : Multiset (ℝ × Situation)}, IsPeople c → IsPeople n → IsPeople n' →
+  have key : ∀ {c n n' : Multiset (ℝ × σ)}, IsPeople c → IsPeople n → IsPeople n' →
       Φ n = Φ n' → Φ (c + n) = Φ (c + n') := fun hc hn hn' e =>
     le_antisymm ((people_add_le hs hc.member hn hn').2 e.le)
       ((people_add_le hs hc.member hn' hn).2 e.ge)
@@ -235,10 +238,10 @@ by one human whose situation has the value of the group, after both have been ra
 * `x`, `y`: the two values
 
 The result is a real. -/
-noncomputable def joinOf (Φ : Multiset (ℝ × Situation) → ℝ) (pt : ℝ → Situation) (x y : ℝ) : ℝ :=
+noncomputable def joinOf (Φ : Multiset (ℝ × σ) → ℝ) (pt : ℝ → σ) (x y : ℝ) : ℝ :=
   Φ ({(1, pt (x + (|x| + |y|)))} + {(1, pt (y + (|x| + |y|)))}) - (|x| + |y|)
 
-variable {pt : ℝ → Situation}
+variable {pt : ℝ → σ}
 
 /-- the amount by which the values are raised does not matter.
 
@@ -249,7 +252,7 @@ variable {pt : ℝ → Situation}
 
 The result is `joinOf Φ pt x y`, read at the amount `t`. -/
 theorem joinOf_eq (hs : AxiomPeopleSeparable Φ) (ha : AxiomPeopleAlike Φ)
-    (hpt : ∀ x, 0 ≤ x → (pt x).Ok ∧ alone Φ (pt x) = x) {x y t : ℝ} (hx : 0 ≤ x + t)
+    (hpt : ∀ x, 0 ≤ x → Outlook.Ok (pt x) ∧ alone Φ (pt x) = x) {x y t : ℝ} (hx : 0 ≤ x + t)
     (hy : 0 ≤ y + t) : joinOf Φ pt x y = Φ ({(1, pt (x + t))} + {(1, pt (y + t))}) - t := by
   have one : ∀ {z : ℝ}, 0 ≤ z → IsPeople {(1, pt z)} := fun hz => isPeople_one one_pos (hpt _ hz).1
   have key : ∀ s t : ℝ, s ≤ t → 0 ≤ x + s → 0 ≤ y + s →
@@ -287,14 +290,14 @@ theorem joinOf_eq (hs : AxiomPeopleSeparable Φ) (ha : AxiomPeopleAlike Φ)
 
 The result is `Φ (m + m') = joinOf Φ pt (Φ m) (Φ m')`. -/
 theorem people_add (hs : AxiomPeopleSeparable Φ) (ha : AxiomPeopleAlike Φ)
-    (hpt : ∀ x, 0 ≤ x → (pt x).Ok ∧ alone Φ (pt x) = x) {m m' : Multiset (ℝ × Situation)}
+    (hpt : ∀ x, 0 ≤ x → Outlook.Ok (pt x) ∧ alone Φ (pt x) = x) {m m' : Multiset (ℝ × σ)}
     (hm : IsPeople m) (hm' : IsPeople m') : Φ (m + m') = joinOf Φ pt (Φ m) (Φ m') := by
   obtain ⟨t, ht⟩ : ∃ t, t = |Φ m| + |Φ m'| := ⟨_, rfl⟩
   have t0 : 0 ≤ t := ht ▸ add_nonneg (abs_nonneg _) (abs_nonneg _)
   have h1 : 0 ≤ Φ m + t := by linarith [neg_abs_le (Φ m), abs_nonneg (Φ m')]
   have h2 : 0 ≤ Φ m' + t := by linarith [neg_abs_le (Φ m'), abs_nonneg (Φ m)]
   obtain ⟨oT, vT⟩ := hpt t t0
-  have e : ∀ {n : Multiset (ℝ × Situation)}, IsPeople n → 0 ≤ Φ n + t →
+  have e : ∀ {n : Multiset (ℝ × σ)}, IsPeople n → 0 ≤ Φ n + t →
       Φ (alike (pt t) n) = Φ {(1, pt (Φ n + t))} := fun {n} hn h0 => by
     rw [ha _ _ oT hn, vT]
     exact (hpt _ h0).2.symm
@@ -315,10 +318,10 @@ theorem people_add (hs : AxiomPeopleSeparable Φ) (ha : AxiomPeopleAlike Φ)
 The result is `JoinLaws` of `joinOf Φ pt` and of the value of a player with the situation `S`, as a
 function of the number of humans, less its value for one human. -/
 theorem people_joinLaws (h : PeopleAxioms Φ)
-    (hpt : ∀ x, 0 ≤ x → (pt x).Ok ∧ alone Φ (pt x) = x) {S : Situation} (hS : S.Ok) :
+    (hpt : ∀ x, 0 ≤ x → Outlook.Ok (pt x) ∧ alone Φ (pt x) = x) {S : σ} (hS : Outlook.Ok S) :
     JoinLaws (joinOf Φ pt) fun w => Φ {(w, S)} - alone Φ S := by
   have J := fun {x y t : ℝ} => joinOf_eq h.separable h.alike hpt (x := x) (y := y) (t := t)
-  have A := fun {m m' : Multiset (ℝ × Situation)} =>
+  have A := fun {m m' : Multiset (ℝ × σ)} =>
     people_add h.separable h.alike hpt (m := m) (m' := m')
   have one : ∀ {z : ℝ}, 0 ≤ z → IsPeople {(1, pt z)} := fun hz => isPeople_one one_pos (hpt _ hz).1
   have val : ∀ {z : ℝ}, 0 ≤ z → Φ {(1, pt z)} = z := fun hz => (hpt _ hz).2
@@ -384,37 +387,37 @@ end Join
 * `hr`: every number from 0 on is the value of some sound situation for one human alone
 
 The result is one number `ξ ≠ 0` for all groups. -/
-theorem people_form {Φ : Multiset (ℝ × Situation) → ℝ} (h : PeopleAxioms Φ)
-    (hr : ∀ x, 0 ≤ x → ∃ T : Situation, T.Ok ∧ alone Φ T = x) :
+theorem people_form {Φ : Multiset (ℝ × σ) → ℝ} (h : PeopleAxioms Φ)
+    (hr : ∀ x, 0 ≤ x → ∃ T : σ, Outlook.Ok T ∧ alone Φ T = x) :
     ∃ ξ : ℝ, ξ ≠ 0 ∧ ∀ m, IsPeople m → Φ m = peoplePower ξ (alone Φ) m := by
   classical
-  obtain ⟨pt, hpt⟩ : ∃ pt : ℝ → Situation, ∀ x, 0 ≤ x → (pt x).Ok ∧ alone Φ (pt x) = x :=
-    ⟨fun x => if hx : 0 ≤ x then (hr x hx).choose else sure 1 0, fun x hx => by
-      have e : (if hx : 0 ≤ x then (hr x hx).choose else sure 1 0) = (hr x hx).choose :=
+  obtain ⟨S₁, o1, _⟩ := hr 0 le_rfl
+  obtain ⟨pt, hpt⟩ : ∃ pt : ℝ → σ, ∀ x, 0 ≤ x → Outlook.Ok (pt x) ∧ alone Φ (pt x) = x :=
+    ⟨fun x => if hx : 0 ≤ x then (hr x hx).choose else S₁, fun x hx => by
+      have e : (if hx : 0 ≤ x then (hr x hx).choose else S₁) = (hr x hx).choose :=
         dite_eq_left hx
       simp only [e]
       exact (hr x hx).choose_spec⟩
-  have JL := fun {S : Situation} (hS : S.Ok) => people_joinLaws h hpt hS
+  have JL := fun {S : σ} (hS : Outlook.Ok S) => people_joinLaws h hpt hS
   -- the value of two humans in the same situation, less that of one, is the same for all situations
   obtain ⟨c, hc⟩ : ∃ c, c = joinOf Φ pt 0 0 := ⟨_, rfl⟩
-  have two : ∀ {S : Situation}, S.Ok → Φ {(2, S)} - alone Φ S = c := fun {S} hS => by
+  have two : ∀ {S : σ}, Outlook.Ok S → Φ {(2, S)} - alone Φ S = c := fun {S} hS => by
     have e := (JL hS).add 1 1 one_pos one_pos
     rw [(JL hS).one, one_add_one_eq_two] at e
     rw [hc]
     exact e
-  have o1 := ok_sure (a := 1) one_pos (le_refl (0 : ℝ))
   have c0 : c ≠ 0 := two o1 ▸ (JL o1).two_ne_zero
   obtain ⟨ξ, hξdef⟩ : ∃ ξ, ξ = -(1 / c) := ⟨_, rfl⟩
   have hξ : ξ ≠ 0 := by
     rw [hξdef]
     exact neg_ne_zero.2 (one_div_ne_zero c0)
   -- one player
-  have hW : ∀ {S : Situation}, S.Ok → ∀ {w : ℝ}, 0 < w → Φ {(w, S)} - alone Φ S = levelL ξ w :=
+  have hW : ∀ {S : σ}, Outlook.Ok S → ∀ {w : ℝ}, 0 < w → Φ {(w, S)} - alone Φ S = levelL ξ w :=
     fun {S} hS {w} hw => by
       have e : Φ {(w, S)} - alone Φ S = (Φ {(2, S)} - alone Φ S) * Real.logb 2 w :=
         (JL hS).eq_log hw
       rw [e, two hS, levelL, hξdef, one_div_neg_eq_neg_one_div, neg_neg, one_div_one_div]
-  have hone : ∀ {q : ℝ × Situation}, 0 < q.1 → q.2.Ok →
+  have hone : ∀ {q : ℝ × σ}, 0 < q.1 → Outlook.Ok q.2 →
       Φ {q} = levelL ξ (q.1 * lowOf ξ (alone Φ q.2)) := fun {q} hq hS => by
     rw [levelL_mul ξ hq (lowOf_pos ξ _), levelL_lowOf hξ, ← hW hS hq, sub_add_cancel]
   refine ⟨ξ, hξ, fun m => ?_⟩

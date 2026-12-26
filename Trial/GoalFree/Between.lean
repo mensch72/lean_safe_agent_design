@@ -4,7 +4,7 @@ import Trial.GoalFree.Options
 import Trial.GoalFree.Unique
 
 /-!
-# Metrics between empowerment and individual power (trial, for review)
+# Metrics between Klyubin's empowerment and individual power (trial, for review)
 
 **In short.** `ζ` times the individual power and the entropy-regularised version of Klyubin's
 empowerment meet the same axioms (`OptionAxioms`) and differ in one mean: after a lot that is seen,
@@ -70,7 +70,7 @@ The result is the greatest value of `betweenSum β ζ r S p` over all probabilit
 noncomputable def betweenValue (β ζ r : ℝ) (S : Situation) : ℝ :=
   ⨆ p : {p : S.menu.Opt → ℝ // IsLaw p}, betweenSum β ζ r S p.1
 
-/-- **The metric of order `β` between the regularised empowerment and `ζ` times the individual
+/-- **The metric of order `β` between `regKlyubin ζ r` and `ζ` times the individual
 power**, in bits: `1/β` times `log₂` of the greatest sum.
 
 * `β`: the order of the mean after a seen lot, meant to lie between 0 and 1

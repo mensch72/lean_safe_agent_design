@@ -3,12 +3,12 @@ import Trial.GoalFree.RegUnique
 import Trial.GoalFree.OptionsMean
 
 /-!
-# The two ends of the family between empowerment and power (trial, for review)
+# The two ends of the family between Klyubin's empowerment and power (trial, for review)
 
 `betweenPower β ζ r` takes the mean of order `β` of the numbers of options after a lot that is seen
 (`Between.lean`); it grows with `β` (`BetweenOrder.lean`).
 
-* `tendsto_betweenPower_zero`: for `β → 0` it tends to `regKlyubin ζ r`, the regularised version of
+* `betweenPower_zero`: for `β → 0` it tends to `regKlyubin ζ r`, the regularised version of
   Klyubin's empowerment, which takes the mean in bits.
 * `tendsto_betweenPower_one`: for `β → 1` it tends to `ζ * power ζ r`, which takes the arithmetic
   mean.
@@ -31,7 +31,7 @@ variable {β ζ r : ℝ}
 
 /-! ### A bound that does not depend on the order -/
 
-/-- the metric meets the four axioms that individual power and empowerment share.
+/-- the metric meets the four axioms that individual power and Klyubin's empowerment share.
 
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ` (implicit), with `hζ`: at least 1

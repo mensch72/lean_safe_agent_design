@@ -1,6 +1,6 @@
-# Power without goals: axioms for the individual power of the published note, and for two versions of empowerment
+# Power without goals: axioms for individual power and for two versions of Klyubin's empowerment
 
-Status (25 December 2026): everything is proved in Lean unless marked "[by hand]"
+Status (26 December 2026): everything is proved in Lean unless marked "[by hand]"
 (`Trial/GoalFree/`, plan task 3.8 (h), rulings 121 and 122). The definitions are for review.
 
 ## 1. The question and the answer in brief
@@ -27,16 +27,16 @@ Here the number of options is `2^X` for a metric `X` in bits.
 **How the metrics compare**
 
 * `E^ζ ≤ ζ I_h` for every `ζ > 0`, for every number of rounds, and with a discount for each round
-  (Sections 8 and 10). Without chance the two are equal.
+  (Sections 8 and 10). Without chance and without such a discount the two are equal.
 * `E^ζ` is bounded from below by `I_h` too: the two are close if every outcome can be brought about
   with a small chance to miss it (Section 11).
 * `E` and `E^ζ` fail the axiom on a lot in the place of a choice, and so does every metric that puts
   all situations in the same order as one of them (Sections 6 and 9).
 * The family from `E^ζ` to `ζ I_h` has one more number `β` between 0 and 1, the order of the mean
   that is taken after a lot that is seen: `β = 0` gives `E^ζ` and `β = 1` gives `ζ I_h` (Section 9).
-* Each metric of this family is the greatest `E^ζ` over all worlds with other chances, if each bit
-  of change costs `ζ − 1 + 1/β` bits. For `ζ I_h` this price is `ζ`, and at a lower one the axioms
-  that they share fail (Section 9).
+* For `β > 0` each metric of this family is the greatest `E^ζ` over all worlds with other chances,
+  if each bit of change costs `ζ − 1 + 1/β` bits. For `ζ I_h` this price is `ζ`, and at a lower
+  one the axioms that they share fail (Section 9).
 * On the further axioms about volumes, delays and the number of plans, `I_h` and `E^ζ` agree for all
   numbers `ζ` and `r`. They differ where chance is averaged, and on a further plan that is for no
   outcome the surest way (Section 13).
@@ -44,8 +44,14 @@ Here the number of options is `2^X` for a metric `X` in bits.
   in what they do is `E` of the whole play (Section 11).
 
 **Several persons, and power over time.** Four more axioms on groups and the known ones on power
-over time single out the complete metric of the published note, still without a goal; and the same
-works with `E^ζ` or with a metric of the family for one person (Section 14).
+over time single out the complete metric of the published note with `ζ ≥ 1`, up to the unit `κ` of
+long-term power, still without a goal. The step from one person to groups works in the same way
+with `E^ζ` or with a metric of the family for one person (Section 14).
+
+**Random times, and plans that may fail.** The same five axioms, asked of prospects in which the
+time to an outcome is random and a plan may come to nothing, hold exactly for the published note's
+metric with its mean discount. There a mean in bits after a seen lot is no longer possible, so `E^ζ`
+has no counterpart (Section 15).
 
 ## 2. Situations
 
@@ -84,7 +90,9 @@ Constructions, each of which gives a situation again:
   recursion gives (`power_courses`).
 * `klyubin S = max_p ∑_a p_a ∑_y P(y | a) log₂ (P(y | a) / P_p(y))`, with `P_p` the law of the
   outcome if the plan is drawn from `p`: the capacity in bits, `E`. It reads neither volumes nor
-  delays.
+  delays. In the paper of Klyubin, Polani and Nehaniv a plan is a fixed sequence of acts, and the
+  outcome is what the sensors show after the last act; here plans and outcomes are those of the
+  situation.
 * `regKlyubin ζ r S`: the entropy-regularised version `E^ζ`, for situations with volumes and delays.
   Section 8 has the definition.
 
@@ -131,7 +139,7 @@ Three properties follow and are therefore not on the list:
 ## 6. Klyubin's empowerment and the five axioms
 
 **It meets the first four** (`klyubin_shared`), the fourth on the scale of bits itself. **It fails
-the fifth.** With `e₁`, `e₂` for the empowerment of the two situations:
+the fifth.** With `e₁`, `e₂` for the values of `E` in the two situations:
 
 * after the fair lot it is `(e₁ + e₂) / 2` (`klyubin_coin`),
 * with the free choice it is `log₂ (2^e₁ + 2^e₂)` (`klyubin_choice`),
@@ -139,8 +147,8 @@ the fifth.** With `e₁`, `e₂` for the empowerment of the two situations:
 so the lot costs at least one bit, and exactly one bit only if `e₁ = e₂` (`klyubin_coin_le`,
 `klyubin_coin_eq_iff`).
 
-**It cannot be repaired by a rescaling.** Two lots with the same empowerment of 1 bit, and the
-choices in whose place they stand (`klyubin_two_lots`):
+**No rescaling changes this.** Two lots with the same value `E = 1`, and the choices in whose place
+they stand (`klyubin_two_lots`):
 
 | The two situations | `E` after the fair lot | The choice gives | `E` |
 |---|---|---|---|
@@ -193,9 +201,10 @@ delay is charged:
 `c_a = (ζ − 1) ∑_y P(y | a) log₂ (P(y | a) / v_y) − ζ r log₂ e · ∑_y P(y | a) d_y`.
 
 With all volumes 1 and all delays 0 this is the first formula (`regKlyubin_unit`), and with `ζ = 1`,
-`r = 0` it is `klyubin` (`regKlyubin_one`). The volumes make the number independent of how finely
-the outcomes are described. The formula for a menu is not: for `ζ > 1`, to merge two equally likely
-outcomes of a single plan raises it from `−(ζ − 1)` to 0 (`not_unsteered_menuVersion`).
+`r = 0` it is `klyubin` (`regKlyubin_one`). Thanks to the volumes the number stays if an outcome is
+split into parts that share its volume and its chances in the same proportion. The formula for a
+menu does not have this property: for `ζ > 1`, to merge two equally likely outcomes of a single
+plan raises it from `−(ζ − 1)` to 0 (`not_unsteered_menuVersion`).
 
 **Compared with `I_h`:**
 
@@ -231,8 +240,8 @@ knows what they will be able to choose from:
 | `AxiomSeenLotBits` | the geometric mean, `X (lot γ S) = ∑_c γ_c X (S_c)` | `regKlyubin ζ r` with `ζ ≥ 1`, `r ≥ 0` (**`regAxioms_iff`**) |
 
 In the second case `AxiomOutOfReach` follows from the others and is not asked for (`RegAxioms`). The
-metric fixes the two numbers (`existsUnique_regKlyubin`). No metric meets both axioms
-(`not_both_means`).
+metric fixes the two numbers (`existsUnique_regKlyubin`). No metric that meets the five axioms
+takes both means (`not_both_means`).
 
 The factor `ζ` is a matter of the unit: here the free choice between two sure outcomes of volume 1
 is worth one bit; in the list of Section 4 it is the loss through a lot in the place of a choice.
@@ -267,9 +276,10 @@ the greatest value over the laws `p` on the plans. These metrics lie between the
 * **Three numbers.** `familyPower β ζ r` joins the family and its two ends, `0 ≤ β ≤ 1`. The metric
   fixes `β`, `ζ` and `r` (`family_numbers`).
 * **Which orders are possible.** Every metric that meets the five axioms and takes some mean after a
-  lot that is seen (`AxiomSeenLot`) takes it in bits or with an order `β ≤ 1` (`order_le_one`). It
-  has at most one positive order, and none if it takes the mean in bits (`order_unique`,
-  `not_mean_of_bits`). Orders below 0 are excluded by `AxiomLotNoGain`: to draw a lot that is seen
+  lot that is seen (`AxiomSeenLot`) takes it in bits or with an order `β ≤ 1` (`seenLot_form`,
+  `order_le_one`). It has at most one positive order, and none if it takes the mean in bits
+  (`order_unique`, `not_mean_of_bits`).
+  Orders below 0 are excluded by `AxiomLotNoGain`: to draw a lot that is seen
   does not raise the metric on average, `∑_c γ_c X(S_c) ≤ X(lot γ S)` (`bits_or_mean`). The whole
   family meets it (`familyPower_axioms`).
 * **One list for all three numbers** (**`family_iff`**). So the five axioms, `AxiomSeenLot` and
@@ -353,9 +363,10 @@ the goal. In a play over several rounds the plans are whole policies.
 * **`goalInfo_le_info`, `goalInfo_le`.** `goalInfo ≤ I(plan; outcome) ≤ E`, whatever the goals are
   and however they are pursued. The first difference is what the outcome tells about the plan once
   the goal is known (`goalInfo_split`).
-* **`goalInfo_sub_le`, `exists_goalInfo_sub_eq`.** `E^ζ` is the greatest value, over all goals and
-  ways to pursue them, of `goalInfo − (ζ − 1) H(outcome | goal)`: how well the outcome predicts the
-  goal, minus `ζ − 1` times how badly the goal predicts the outcome.
+* **`goalInfo_sub_le`, `exists_goalInfo_sub_eq`.** For volumes 1 and no delays, `E^ζ` is the
+  greatest value, over all goals and ways to pursue them, of `goalInfo − (ζ − 1) H(outcome | goal)`:
+  how well the outcome predicts the goal, minus `ζ − 1` times how badly the goal predicts the
+  outcome.
 
 **From both sides.** If every outcome is a goal and is pursued with the plan that is the surest for
 it, the same estimate gives a lower bound of `E^ζ`:
@@ -426,7 +437,8 @@ Whether the remaining axioms of Section 9 can be left out is not examined.
 
 ## 13. Further axioms
 
-All verdicts are proved, for `ζ > 0` (`Differences.lean`, `RegularisedMore.lean`).
+All verdicts are proved, for `ζ > 0` (`Differences.lean`, `RegularisedMore.lean`, and
+`power_menuOnly_iff` in `Unique.lean`).
 
 | Axiom | In words | `power ζ r` | `regKlyubin ζ r` | `klyubin` |
 |---|---|---|---|---|
@@ -452,10 +464,11 @@ single plan that leaves the outcome to chance.
 So far there was one person. The steps to all persons and to the long run need no goal either
 (`People.lean`, `PeopleForm.lean`, `PeopleMetrics.lean`, `Complete.lean`).
 
-**Groups.** A group is a finite list of players. Each stands for `w > 0` humans, and each of these
-humans is in the same situation `S` (`IsPeople`). A value `Φ` gives a number to each group. Its
-value for one human alone, `alone Φ S = Φ {(1, S)}`, is the metric for one person that belongs to
-it; no other metric is given beforehand.
+**Groups.** A group is a finite list of players whose order does not matter (a multiset). Each
+player stands for `w > 0` humans, and each of these humans is in the same situation `S`
+(`IsPeople`). A value `Φ` gives a number to each group. Its value for one human alone,
+`alone Φ S = Φ {(1, S)}`, is the metric for one person that belongs to it; no other metric is
+given beforehand.
 
 | Axiom | In words | As a formula |
 |---|---|---|
@@ -466,8 +479,9 @@ it; no other metric is given beforehand.
 
 * **`people_form`.** The first three axioms leave exactly the forms
   `Φ(m) = −(1/ξ) log₂ ∑ w 2^(−ξ X(S))` with `X = alone Φ` and a number `ξ ≠ 0`, if `X` takes every
-  value from 0 on (the converse is `peoplePower_axioms`). In particular the situation of a player
-  matters only through the metric for one human alone. This is a consequence and not an axiom.
+  value from 0 on. The converse holds for every `X` with the third axiom of Section 4
+  (`peoplePower_axioms`). In particular the situation of a player matters only through the metric
+  for one human alone. This is a consequence and not an axiom.
 * **`people_iff`.** With the five axioms of Section 4 for one human alone and with "no
   compensation", exactly the power `P` of all of the published note remains, `X = power ζ r` and
   `ξ > 0`. `people_reg_iff` and `people_family_iff` say the same for the lists of `E^ζ` and of the
@@ -475,8 +489,9 @@ it; no other metric is given beforehand.
 * **`complete_iff`.** Add the axioms on the rule for one move that gives long-term power from
   present power and later long-term power (`WholeLow.LowAxiomsUnit`; `notes/weighted-metric.md`).
   They name no goal either. Together the axioms hold exactly for the complete metric of the
-  published note, with one choice of the six numbers `ξ`, `ζ`, `r`, `η`, `ω`, `κ`
-  (`complete_numbers`). `Future.long_eq` has the note's recursion for a whole play.
+  published note with `ζ ≥ 1`, one fixed delay for each outcome and a free unit `κ` of long-term
+  power (the published note has `κ = 1/ω`). The metric determines the six numbers `ξ`, `ζ`, `r`,
+  `η`, `ω`, `κ` (`complete_numbers`). `Future.long_eq` has the note's recursion for a whole play.
 * None of the four axioms on groups can be left out (`PeopleNeeded.lean`). The third axiom of
   Section 4 for one human alone follows from `AxiomPeopleAlike` (`oneAfterOther_of_alike`).
 
@@ -497,24 +512,104 @@ the group will be theirs.
   below the mean in bits: what one person can do does not make up for what another one cannot.
 * `not_veil_of_bits`: with the axioms of `E^ζ` for one human alone the veil axiom fails even without
   "no compensation".
-* `veil_spread`: with the veil axiom, a group in which powers differ is worth at least the mean of
-  the powers in bits, if for one human to draw a lot is no gain on average. `peoplePower_times`: for
-  `k` times as many humans in the same situations the power of all changes by `−(1/ξ) log₂ k`.
+* `veil_spread`: with the veil axiom, a group of one human in total, in which the powers of the
+  shares may differ, is worth at least the mean of these powers in bits, if for one human to draw a
+  lot is no gain on average. `peoplePower_times`: for `k` times as many humans in the same
+  situations the power of all changes by `−(1/ξ) log₂ k`.
 
 **A lot that everybody sees** (`CommonLot.lean`). Each result `c` of a lot, with the chance `γ_c`,
 gives each player `h` a situation `S_{c,h}`.
 
-* **`peoplePower_lotNoGain`.** If for one human to draw a lot is no gain on average, then neither
-  is it for all: the power of all before the draw is at least the mean of its values after the draw.
-  This holds for each `ξ > 0` and each metric of the family. If after a lot one human has the mean
-  of order `β` of the numbers of options, then all have at least that mean (`commonLot_mean`).
+* **`peoplePower_lotNoGain`.** For each metric of the family and each `ξ > 0`, to draw a lot is no
+  gain on average for all either: the power of all before the draw is at least the mean of its
+  values after the draw. If after a lot one human has the mean of order `β > 0` of the numbers of
+  options, then all have at least that mean (`commonLot_mean`).
 * `lot_for_the_better`: of two players for equally many humans, one will have the better of two
   situations. As long as the matter is open, a fair lot is worth more than to give the better
   situation to one of them at once. After the draw no difference is left; so in the long run the lot
   is worth more if some time passes before it is drawn (`lot_long_lt`). This is the example by which
   Diamond (1967) argues against a sum of expected utilities (Harsanyi 1955).
 
-## 15. The proofs in brief
+## 15. Random times, and plans that may fail
+
+In a situation each outcome comes after one fixed delay, exactly one outcome comes, and there are
+finitely many plans. The published note asks for less: the wait until a waypoint is random, and it
+takes the mean discount. This section drops all three restrictions (`Prospects.lean`).
+
+**Prospects.** A *prospect* has finitely many outcomes `y` with volumes `v_y > 0` and any set of
+plans that is not empty. For each plan `a` and each outcome `y` it has a measure `μ_{a,y}` on the
+times from 0 on: `μ_{a,y}(T)` is the chance that under `a` the outcome `y` comes, at a time in `T`.
+The chances of all outcomes together are at most 1. With the rest of the chance nothing comes of the
+plan. (Some plan brings about some outcome with a positive chance.) A situation is a prospect
+(`Situation.toProspect`). The metric of the published note reads
+
+`prospectPower ζ r S = (1/ζ) log₂ ∑_y v_y^(1−ζ) (sup_a ∫ e^(−r t) dμ_{a,y}(t))^ζ`.
+
+**The five axioms, asked of prospects.** They are the axioms of Section 4 with the same operations:
+
+* `AxiomUnsteered`, `AxiomSeenLot`, `AxiomLotForChoice`: word for word.
+* `AxiomMorePlans`: a further plan does not lower power. A mixture of plans adds nothing, and
+  neither does a plan under which each outcome comes no sooner and no more surely. In formulas:
+  suppose that for each plan of a first prospect some lot over the plans of a second one gives, for
+  all `y` and `t`, at least as great a chance that `y` has come by the time `t`. Then the second
+  prospect has at least the power of the first.
+* `AxiomOneAfterOther`: the second prospect begins when the first outcome has come; so the two waits
+  add up, and nothing comes of the pair if one of the two fails.
+
+None of them says how a random time or a chance to fail is to be counted.
+
+* **`prospectAxioms_iff`.** The five axioms hold exactly for `prospectPower ζ r` with `ζ ≥ 1` and
+  `r ≥ 0`. The metric determines both numbers (`prospectAxioms_existsUnique`). So the mean discount
+  of the published note is a consequence and not a further assumption.
+* **What failing costs** (`ProspectsLoss.lean`). If every plan of a prospect is carried out only
+  with the chance `p`, then the first four axioms already make the loss the same for all prospects
+  (`ProspectShared.thin_eq`). With the fifth it is `log₂ (1/p)` bits, whatever `ζ` and `r` are
+  (`HasNumbers.loss`).
+
+**The mean in bits does not survive** (`ProspectsBits.lean`). On situations the axioms of `E^ζ` and
+of `ζ I_h` differ in one mean only (Section 9). On prospects the first four axioms decide between
+the two. Suppose that the choice between two outcomes of volume 1 is worth more than one outcome of
+volume 2, all sure and at once.
+
+* **`ProspectShared.not_bits`.** Then the metric does not take the mean in bits after a seen lot.
+* **`ProspectShared.mean_order`.** After a seen lot, `2^(β X)` is the mean of its values, for some
+  number `β > 0`.
+* **`not_regProspect`.** So no metric on prospects meets the five axioms of `E^ζ`.
+
+The reason: to fail with the chance 1/2 costs at least what the choice between the two outcomes is
+worth, compared with the one of volume 2 (`half_loss`). To fail so `n` times in a row costs `n`
+times as much, without bound. But a fair lot one of whose two results is a prospect that almost
+surely fails keeps what the other result is worth, whatever happens in the first one. So the scale
+of the mean is bounded below, and the scale of bits is not. For the family of Section 9 the chance
+`p` costs `κ log₂ (1/p)` with the price `κ = ζ − 1 + 1/β` [by hand], in units in which `β = 1` gives
+`ζ I_h`; it grows without bound for `β → 0`.
+
+A remark on the word *fail*. If a failure is itself an outcome that the person sees, then it is an
+outcome in the list, with its volume, and all of this is a situation. Here it is not: nothing in the
+prospect says what happens then.
+
+**Several rounds** (`ProspectsRounds.lean`). In a play over finitely many rounds (`Journey`) each
+round is a prospect, whose outcomes are the waypoints that can come next. The count of the play is
+
+`V = 1 + ∑_y v_y^(1−ζ) q_y^ζ V_y`, with `q_y = sup_a ∫ e^(−r t) dμ_{a,y}(t)`,
+
+and this is the recursion of the published note with its random waits. By `prospect_journeys` a
+metric that meets the five axioms is on all plays `(1/ζ) log₂ V`. With fixed times it is the count
+of Section 10 (`Journey.count_ofTree`).
+
+**Several persons, and the long run** (`Outlook.lean`, `ProspectsPeople.lean`). The axioms of
+Section 14 use only two things of a situation: which ones meet their laws, and that an unrelated one
+can follow. They are stated for every kind of object that has these two. So the characterisations of
+the power of all and of the complete metric have a counterpart for prospects.
+
+* **`prospect_people_iff`.** The axioms on groups with "no compensation", and the five axioms on
+  prospects for one human alone, hold exactly for the power of all of the published note.
+* **`prospect_complete_iff`.** With the axioms on long-term power they hold exactly for the complete
+  metric with `ζ ≥ 1` and a free unit `κ`, now with random waits both for the outcome of a plan and
+  for the next state. The six numbers are determined (`prospect_complete_numbers`). `prospect_long`
+  has the recursion for a whole play.
+
+## 16. The proofs in brief
 
 **The five axioms leave only `power ζ r`.** `V = 2^(ζ X)` for the count. The proof shows that no
 other `V` is left than `∑_y v_y^(1−ζ) (e^(−r d_y) m_y)^ζ`.
@@ -529,11 +624,14 @@ other `V` is left than `∑_y v_y^(1−ζ) (e^(−r d_y) m_y)^ζ`.
    `ζ ≥ 1` (`UniqueCount.lean`, `UniqueForm.lean`).
 4. *Not more.* Draw an outcome `y` in proportion to `m_y` and let the plan accept or reject it, with
    the chance `P(y | a) / m_y` of accepting. A drawn outcome that is accepted has the law of the
-   plan. This simulates each situation by a lot over sure outcomes, up to an error that disappears
-   if the situation is repeated (`UniqueAbove.lean`).
-5. *Not less.* Let the plan aim at one outcome `y`, and report in addition whether the outcome
-   belongs to the part of chance `m` that all outcomes of about the same `m_y` share. The report
-   costs at most a fixed number of bits (`told_of`), which disappears if the situation is repeated
+   plan. If it is rejected, forget what was drawn. So one draw gives the situation with the chance
+   `1 / ∑_y m_y`, and else one further outcome, and `V` is at most `ζ` plus the sum. The summand `ζ`
+   disappears if a free choice among many sure outcomes follows (`UniqueAbove.lean`).
+5. *Not less.* Fix a level `m`. Let the plan aim at one of the outcomes with `m_y ≥ m`, and report
+   in addition whether the outcome is the part of chance `m` of the outcome aimed at. The report
+   costs at most a fixed number of bits (`told_of`), and what is left is a lot between a free choice
+   among these outcomes and one other outcome. The levels 1/2, 1/4, 1/8, … together give the sum up
+   to a factor that grows with their number. It disappears if the situation is repeated
    (`UniqueBelow.lean`).
 
 **The arithmetic mean leaves only `ζ · power ζ r`** (`OptionsMean.lean`). A fair lot in the place of
@@ -593,12 +691,34 @@ these laws are a law on the courses. By Gibbs' inequality the entropy of the cou
 cross entropy to that law, and then the bounds of all rounds add up to the value of the play. The
 policy that draws each act in the best way of the recursion attains this value.
 
-## 16. Known quantities
+**Prospects** (`ProspectsFixed.lean` to `ProspectsUnique.lean`). On situations the metric is
+`power ζ r` for some `ζ` and `r`, by Section 5.
+
+*Failing.* The loss is linear in `log₂ (1/p)`, since the chances that two plans in a row are carried
+out multiply. For `p = 1/2` it is at least one bit: the choice between two outcomes, each of which
+then comes with the chance 1/2 only, is no more than a fair lot between the two without a choice.
+And it is no more than that: two outcomes that come with the chance 1/4 each can be told in two
+ways. One is a fair lot after which the plan fails with the chance 1/2; the other one is an uneven
+lot after one result of which nothing fails. Only this price makes the two agree
+(`HasNumbers.loss`).
+
+*Random times.* For a prospect whose outcomes come by the time `N`, if at all, comparisons from
+above and from below fix `2^(ζ X)` up to a factor that grows with `N` like a power of `N`
+(`HasNumbers.count_le`, `HasNumbers.le_count`). From above: one plan that spreads the outcomes over
+the times `0, …, N` does as well as any plan, up to such a factor. From below: for each outcome some
+plan brings it by some full time with a chance that is worth a fair share of its mean discount. Now
+let the prospect be repeated `n` times. The counts become `n`-th powers, while the factor only grows
+like a power of `n N`; so the two agree (`HasNumbers.eq_of_bounded`). If the times are not bounded,
+then to lose the outcomes that come after `N` does not raise power, and to let them come at the time
+`N` already does not lower it. For `N → ∞` both counts have the same limit
+(`HasNumbers.count_eq`).
+
+## 17. Known quantities
 
 * `log₂ ∑_y max_a P(y | a)` is Sibson's mutual information of order infinity between plan and
   outcome, the same for all laws under which every plan can be drawn. It is known as *maximal
   leakage*: the greatest factor, as a logarithm, by which seeing the outcome raises the chance to
-  guess a function of the plan (Issa, Wagner and Kamath 2020, Theorem 1;
+  guess a function of the plan, which may use chance (Issa, Wagner and Kamath 2020, Theorem 1;
   https://arxiv.org/abs/1807.07878). `E` is the case of order 1, maximised over the law of the plan.
 * Both numbers are costs of imitating a channel by a noiseless one, in bits per use, for many uses
   and with shared random numbers: `E` if the imitation may have a small error (the reverse Shannon
@@ -612,20 +732,23 @@ policy that draws each act in the best way of the recursion attains this value.
   order `α < 1` meet the first four axioms of Section 4 too, with a scale that depends on `α` [by
   hand]. The fifth holds in none of the cases `α < ∞` [by hand].
 * Related lists of axioms: Fullwood (2021; https://arxiv.org/abs/2108.12647) characterises mutual
-  information, for a given law of the input; Gour (2021; https://arxiv.org/abs/2006.13340)
-  characterises the relative entropy between two channels by monotony, additivity and a unit. We
-  have not found a list in the literature that holds exactly for the capacity of a channel, as the
-  one of Section 7 does.
+  information, for a given law of the input; Gour (2021; https://arxiv.org/abs/2006.13340) shows
+  that the relative entropy of two laws has only one extension to classical channels with monotony,
+  additivity and a unit. We have not found a list in the literature that holds exactly for the
+  capacity of a channel, as the one of Section 7 does.
 
-## 17. Open
+## 18. Open
 
 * For `β < 0` some metrics meet the five axioms of Section 9 and `AxiomSeenLotMean β`, among them
   the capacities of order `α = 1/(1 − β)` [by hand]; it is open whether there are others.
 * The capabilities of `RevealingGoals/` are discounted up to the moment at which the goal is
   certain, those of the published note up to the last waypoint of the goal. No theorem links the
   two.
-* Infinitely many plans or outcomes.
-* In a situation each outcome comes after one delay. The published note allows a random delay of a
-  waypoint and takes the mean discount. No axiom of this note speaks about that case.
+* Infinitely many outcomes. (Infinitely many plans are allowed in Section 15.)
+* The metrics of the family with `0 < β < 1` on prospects: their formula [by hand] and whether the
+  axioms of Section 9 leave any other metric there.
+* In Section 15 a plan names for each waypoint one plan of what comes after it, not one for each
+  moment at which the waypoint may be reached. The published note's count would be the same [by
+  hand], since the best continuation for a given course does not depend on the moment.
 * Groups whose members change: births and deaths are compared by axioms in `notes/axiom-pool.md`,
   for any individual metric in bits, and not in the terms of Section 14.

@@ -29,7 +29,7 @@ Five axioms; none names a goal:
 
 `AxiomsShared` is the list of the first four, `GoalFreeAxioms` of all five. The one bit of the last
 axiom is the unit: `AxiomLotLoss` asks only that this loss is the same for all pairs of situations,
-and not 0.
+and greater than 0.
 
 | Result | File |
 |---|---|
