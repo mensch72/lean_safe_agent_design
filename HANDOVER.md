@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 16:03 UTC)
+## Resume here (26 December 2026, 16:13 UTC)
 
 - **State.** `main` is at merge batch 79 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -21,15 +21,15 @@ step, is in `HISTORY.md`.
   games, hierarchies, continuous models). They write in the main checkout, in new files only. The
   user's ruling 123 (26 December): "only ask me decisions that cause lock ins. remember, we don't
   settle on any candidates, just characterize them and might recommend some in papers".
-- **Next, in this order.** (1) The generated files after batch 79; `scripts/check_argdocs.py
-  --counts` should then find no argument without an entry. (2) The results of the three helpers as
-  batch 80, with the rows of `notes/readings.md`; their briefs with sketches of the proofs are
-  `versions-D.md`, `versions-E.md` and `versions-F.md` in the private folder
-  `drafts/briefs-2026-12-26/`. (3) The private site with the texts of `notes/readings.md`. (4) A
-  Lean table of known measures (entropy of the outcome, number of outcomes in reach, and others)
-  against the five axioms without goals. (5) The private paper draft: the remaining points of its
-  internal review. (6) The open points of `notes/proposed-rule.md`, Section 10, and of
-  `notes/weighted-metric.md`, Section 8.
+- **Next, in this order.** (1) Batch 80: the table of known measures
+  (`Trial/GoalFree/KnownMeasures.lean`, `KnownPlans.lean`, `KnownGoals.lean`, all three compile and
+  use only the standard axioms; the table for `notes/goal-free.md`, Section 17, is drafted) together
+  with the results of the three helpers and the rows of `notes/readings.md`. The briefs with
+  sketches of the proofs are `versions-D.md`, `versions-E.md` and `versions-F.md` in the private
+  folder `drafts/briefs-2026-12-26/`. (2) The private site with the texts of `notes/readings.md`
+  after that. (3) The private paper draft: the remaining points of its internal review. (4) The open
+  points of `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
+  (`scripts/check_argdocs.py --counts` finds no argument without an entry any more: 0 of 169,896.)
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
