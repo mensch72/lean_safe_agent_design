@@ -8,7 +8,8 @@ import SafeAgents.Power.Axioms.Objects
 `GACForm` (the form of Proposition 1 of the EMPO paper), `IPSumForm`, `IPSeparable`, `IPConvex`,
 `IPPower`, `IPPaperForm` (the four claims of its Proposition 2), and `IPLogForm`, `IPLogFormConvex`
 (the family that the composition with a static component leaves). The statements of the theorems
-themselves are claims (`def … : Prop`) and stay trial statements until they are proved.
+themselves are claims (`def … : Prop`) in files of their own, each beside its proof or its
+refutation.
 
 Specification: plan task 2.1 (e).
 -/

@@ -1,7 +1,7 @@
 import Trial.Rules.EndlessRoom
 
 /-!
-# Where situations recur, three policies may be consistent with the note's rule (trial)
+# Where situations recur, three policies may be consistent with the note's rule
 
 A robot is in a room. Each move takes the same time. The robot may stay, and then the same situation
 comes back; or it may leave for good, to a place where long-term power is low (`V_L = 15`; staying
@@ -20,8 +20,6 @@ Where every play ends there is exactly one consistent policy (`OpenHier.consiste
 So where situations recur something has to be added that tells which of the three is meant.
 `Trial/Rules/EndlessRuleExampleCut.lean` looks at one candidate, the limit of plays that are cut off
 later and later.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents.OpenHier.EndlessExample

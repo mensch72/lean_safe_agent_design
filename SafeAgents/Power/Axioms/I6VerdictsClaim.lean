@@ -8,10 +8,10 @@ import SafeAgents.Power.Axioms.TickPowMono
 /-!
 # Verdicts on the restated I6 power claims
 
-The supporting lemmas, outright disproofs, and seven proved monotone repairs are moved verbatim
-from a trial file. The remaining repair, `FindingI6aPowerWCCDtEndMono`, is proved in
-`I6aMonoClaim.lean` (`findingI6aPowerWCCDtEndMono`). The hypotheses of the repairs of (I6a) can be
-met (`I6aMono.exists_tick_hypotheses`, `I6aMono.exists_sm_hypotheses`).
+The supporting lemmas, outright disproofs, and seven proved monotone repairs. The remaining repair,
+`FindingI6aPowerWCCDtEndMono`, is proved in `I6aMonoClaim.lean` (`findingI6aPowerWCCDtEndMono`). The
+hypotheses of the repairs of (I6a) can be met (`I6aMono.exists_tick_hypotheses`,
+`I6aMono.exists_sm_hypotheses`).
 -/
 
 namespace SafeAgents
@@ -297,7 +297,7 @@ theorem not_findingI6aPowerWCCDtrEnd (hQL : QuasiArithRepLottery) (hAO : Additiv
   not_findingI6aPowerWCCDtrEnd_of hQL hAO (TickScaled.scaledRealised_levelCEndGAC _)
 
 /-- **`FindingI6aPowerWC` with an increasing inner function** (the repair of
-`FindingI6aPowerWC`). **Status**: [proved] (`findingI6aPowerWCMono`, 18 December 2026, by
+`FindingI6aPowerWC`). **Status**: [proved] (`findingI6aPowerWCMono`, by
 `TickPowMono.power_of_i6a`).  With `f` strictly increasing on `[0, 1]` and `f 0 = 0`, the sum of a
 profile with a positive entry is positive, where `F` is strictly increasing, so the zero power is
 excluded.  At `node false 0` of a gadget whose `root` waits `n` ticks with the
@@ -315,8 +315,8 @@ def FindingI6aPowerWCMono : Prop :=
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
 /-- **`FindingI6aPowerSMCDtEnd` with an increasing inner function** (the repair of
-`FindingI6aPowerSMCDtEnd`). **Status**: [proved] (`findingI6aPowerSMCDtEndMono`, 18 December
-2026): `smFirstTheoremGACPowEnd` gives `SMGACPowForm C`, and `SMPowMono.power_of_i6a` concludes.
+`FindingI6aPowerSMCDtEnd`). **Status**: [proved] (`findingI6aPowerSMCDtEndMono`):
+`smFirstTheoremGACPowEnd` gives `SMGACPowForm C`, and `SMPowMono.power_of_i6a` concludes.
 
 The claim has no parameters; inside it, the named hypotheses Q1 for lotteries and Q3 are
 arguments (rule 8a); for every `C`, `I`, `f`, `F` over ℝ, the hypotheses are those of
@@ -331,8 +331,8 @@ def FindingI6aPowerSMCDtEndMono : Prop :=
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
 /-- **`FindingI6dPowerSMCDtEnd` with an increasing inner function** (the repair of
-`FindingI6dPowerSMCDtEnd`). **Status**: [proved] (`findingI6dPowerSMCDtEndMono`, 18 December
-2026): `smFirstTheoremGACPowEnd` gives `SMGACPowForm C`, and `SMPowMono.power_of_i6d` concludes.
+`FindingI6dPowerSMCDtEnd`). **Status**: [proved] (`findingI6dPowerSMCDtEndMono`):
+`smFirstTheoremGACPowEnd` gives `SMGACPowForm C`, and `SMPowMono.power_of_i6d` concludes.
 
 The claim has no parameters; inside it, the named hypotheses Q1 for lotteries and Q3 are
 arguments (rule 8a); for every `C`, `I`, `f`, `F` over ℝ, the hypotheses are those of
@@ -347,9 +347,9 @@ def FindingI6dPowerSMCDtEndMono : Prop :=
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
 /-- **`FindingI6aPowerSMCFtEnd` with an increasing inner function** (the repair of
-`FindingI6aPowerSMCFtEnd`). **Status**: [proved] (`findingI6aPowerSMCFtEndMono`, 18 December
-2026): `smFirstTheoremGACIdEnd` gives `SMGACIdForm C`, so `SMGACPowForm C`
-(`smGACPowForm_of_smGACIdForm`), and `SMPowMono.power_of_i6a` concludes.
+`FindingI6aPowerSMCFtEnd`). **Status**: [proved] (`findingI6aPowerSMCFtEndMono`):
+`smFirstTheoremGACIdEnd` gives `SMGACIdForm C`, so `SMGACPowForm C` (`smGACPowForm_of_smGACIdForm`),
+and `SMPowMono.power_of_i6a` concludes.
 
 The claim has no parameters; inside it, the named hypotheses Q1 for lotteries and Q3 are
 arguments (rule 8a); for every `C`, `I`, `f`, `F` over ℝ, the hypotheses are those of
@@ -364,9 +364,9 @@ def FindingI6aPowerSMCFtEndMono : Prop :=
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
 /-- **`FindingI6dPowerSMCFtEnd` with an increasing inner function** (the repair of
-`FindingI6dPowerSMCFtEnd`). **Status**: [proved] (`findingI6dPowerSMCFtEndMono`, 18 December
-2026): `smFirstTheoremGACIdEnd` gives `SMGACIdForm C`, so `SMGACPowForm C`
-(`smGACPowForm_of_smGACIdForm`), and `SMPowMono.power_of_i6d` concludes.
+`FindingI6dPowerSMCFtEnd`). **Status**: [proved] (`findingI6dPowerSMCFtEndMono`):
+`smFirstTheoremGACIdEnd` gives `SMGACIdForm C`, so `SMGACPowForm C` (`smGACPowForm_of_smGACIdForm`),
+and `SMPowMono.power_of_i6d` concludes.
 
 The claim has no parameters; inside it, the named hypotheses Q1 for lotteries and Q3 are
 arguments (rule 8a); for every `C`, `I`, `f`, `F` over ℝ, the hypotheses are those of

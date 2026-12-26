@@ -1,7 +1,7 @@
 import Trial.Power.RelabelTick
 
 /-!
-# Trial: the relations of relabelling are reflexive, symmetric and transitive (plan task 3.3)
+# The relations of relabelling are reflexive, symmetric and transitive (plan task 3.3)
 
 "One model is another one relabelled" is a relation along bijections, stated entry by entry
 (`Trial/Power/Relabel.lean`, `Trial/Power/RelabelModels.lean`).  Here the closure properties of

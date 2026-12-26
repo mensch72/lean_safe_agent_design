@@ -2,12 +2,12 @@ import SafeAgents.Power.Axioms.LimitPTL
 import Trial.Power.Axioms.PaperP
 
 /-!
-# Trial: How far the EMPO paper's present and long-term power miss the composition axioms
+# How far the EMPO paper's present and long-term power miss the composition axioms
 
 Plan task 3.11, parts (d) and (e), for the EMPO paper's present aggregate power, its
 trajectory-specific power and its long-term power (`paperP`, `paperPP`, `paperT`, `paperTP`,
-`paperLP` of `Trial/Power/Axioms/Paper.lean`), on the product `RoundModel.prod` of two models of
-the Round domain. They name the paper's formulas, so they stay in the trial (plan rule 37); the
+`paperLP` of `SafeAgents/Power/Axioms/Paper.lean`), on the product `RoundModel.prod` of two models
+of the Round domain. They name the paper's formulas; the
 statements on sequences that they use are in `SafeAgents/Power/Axioms/LimitPTL.lean`. Where a
 statement needs parts (a) or (b) of the task (the level I), it takes their conclusion as a
 hypothesis: that `P` adds exactly at the pairs of states of the two plays.
@@ -33,10 +33,6 @@ hypothesis: that `P` adds exactly at the pairs of states of the two plays.
   uniformly (`limitPTL_paperT_defect_sq`), `Δ_T` is `O(γ_r)` (`limitPTL_paperT_defect_gamma`),
   and `(T + ld ∑_u γ_r^u) / η` tends to the normalised first form `∑_u γ_r^u P(s_u) / ∑_u γ_r^u`
   as `η → 0` (`limitPTL_paperT_tendsto`).
-
-It has no `sorry`.
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

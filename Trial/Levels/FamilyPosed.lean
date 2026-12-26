@@ -1,7 +1,7 @@
 import Trial.Levels.Family
 
 /-!
-# Trial: when the joined system of a family is well posed (plan task 6.1)
+# When the joined system of a family is well posed (plan task 6.1)
 
 Inside one model of finite play every quantity has one value. Across several models a play can pass
 from one to another and back, so *well posed* is a named property of a family with its rule and not

@@ -4,7 +4,7 @@ import Trial.Power.SMSplitGoalVerdict
 import Trial.Power.SMInstTCoupled
 
 /-!
-# Trial: Splitting a wait: one coupling of the goals leaves no path of power, another gives one
+# Splitting a wait: one coupling of the goals leaves no path of power, another gives one
 
 `notes/phase-a-g-semimarkov.md`, Section 3.6 (ruling 112). The variants of the coupling are
 defined and compared in `Trial/Power/SMInstTCoupled.lean`. Here, for the situations with one

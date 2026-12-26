@@ -1,9 +1,9 @@
-import Trial.Rules.ProposalHarm
+import SafeAgents.Rules.ProposalHarm
 
 /-!
-# The ranges of the quantities of the proposed rule (trial)
+# The ranges of the quantities of the proposed rule
 
-For every policy of the robot, in the notation of `Trial/Rules/Proposal.lean`:
+For every policy of the robot, in the notation of `SafeAgents/Rules/Proposal.lean`:
 
 * `Proposal.canPrevent_range`: the overseer's capability to prevent a cell lies between 0 and 1;
 * `Proposal.unprevented_nonneg`: so `M(s)`, what the overseer cannot prevent, is at least 0, if the
@@ -12,9 +12,7 @@ For every policy of the robot, in the notation of `Trial/Rules/Proposal.lean`:
   discount factor `patience` does.
 
 That the contributions to harm are at least 0 is `Proposal.harm_nonneg` in
-`Trial/Rules/ProposalHarm.lean`.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
+`SafeAgents/Rules/ProposalHarm.lean`.
 -/
 
 namespace SafeAgents.Constrained

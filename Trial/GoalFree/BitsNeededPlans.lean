@@ -1,8 +1,8 @@
 import Trial.GoalFree.BitsNeededNoise
-import Trial.GoalFree.Guess
+import SafeAgents.GoalFree.Guess
 
 /-!
-# Power without goals, in bits: the axiom on further plans is needed, and so all six are (trial)
+# Power without goals, in bits: the axiom on further plans is needed, and so all six are
 
 `BitsNeeded.lean` and `BitsNeededNoise.lean` show for five of the six axioms of the list
 `BitsAxioms` that they cannot be left out. The last one is `AxiomMorePlans`.
@@ -19,7 +19,7 @@ the two different plans alone have one bit.
 **Main results.** `bits_morePlans_needed`; **`bits_all_needed`**: for each of the six axioms there
 is a metric that meets the other five and not this one.
 
-**Status**: proved with the standard axioms only; no `sorry`. Definitions for review: `evenInfo`,
+Definitions: `evenInfo`,
 `twoAndOne`.
 -/
 
@@ -184,8 +184,8 @@ theorem even_pair {I Y J : Type} [Fintype I] [Finite Y] [Fintype J] [Nonempty J]
 /-! ### The metric -/
 
 /-- **The information between plan and outcome if every plan is equally likely**: the mutual
-information of `Information.lean` for even chances of the plans. Klyubin's empowerment takes the
-chances for which it is greatest.
+information of `SafeAgents/GoalFree/Information.lean` for even chances of the plans. Klyubin's
+empowerment takes the chances for which it is greatest.
 
 * `S`: the situation
 

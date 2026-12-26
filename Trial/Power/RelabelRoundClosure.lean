@@ -1,7 +1,7 @@
 import Trial.Power.RelabelRound
 
 /-!
-# Trial: Relabelling on models in rounds is an equivalence relation
+# Relabelling on models in rounds is an equivalence relation
 
 The relation `RoundModel.RelabelledAlong` of `Trial/Power/RelabelRound.lean` is closed under
 the identity, the inverse and composition of the bijections; so "is a relabelling of" is an

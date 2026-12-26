@@ -6,7 +6,7 @@ import SafeAgents.Power.Axioms.SMSuffI
 # The powers `λ ld ∑ C^ζ` at the pairs where the capabilities multiply
 
 The object of formula (2) for any factor `λ` and any exponent `ζ`, over the capability in time
-`levelCEndGAC ω`, on the SemiMarkov domain (wave 12, task S3TC).
+`levelCEndGAC ω`, on the SemiMarkov domain.
 
 * `selCPaper_capv_parSM`, `levelCEnd_capv_parSM`: the capabilities multiply at a pair with a
   component decided at once, along a matching, with a waypoint at the end of every play and the

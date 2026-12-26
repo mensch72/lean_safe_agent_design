@@ -1,7 +1,7 @@
 import Trial.Rules.RefAxiomsSeparate
 
 /-!
-# More references for which separate choices add up (trial)
+# More references for which separate choices add up
 
 (R26) of `Trial/Rules/RefAxiomsSeparate.lean`: for two separate choices made at once, whose data add
 up, the references add up. The soft means and the soft maxima meet it. This file shows that it does
@@ -14,7 +14,7 @@ not single them out:
   multiple of the logarithm of the number of actions (which the soft maxima are). So with three
   different actions it fails (R7), by `refGroups_iff`.
 
-**Status**: proved with the standard axioms only; no `sorry`. New definition, an example:
+New definition, an example:
 `twoMeans`.
 -/
 

@@ -10,12 +10,12 @@ the domain `singletonTreeDomain`, in the readings of `SafeAgents/Power/Axioms/Co
 * `CountSquareIndep` (`countSquareIndep`): the count with the local rule `q² + q (x − 1)` meets
   (CN0) to (CN4) and fails (CN5) (`squareCount`).
 * `CountMixIndep` (`countMixIndep`): the count `1 + ∑_g a^(k_g) (p_g + p_g²)/2` meets (CN0) and
-  (CN5) and fails (CN1); moved verbatim, with `mixCount`.
+  (CN5) and fails (CN1), with `mixCount`.
 * `CountMixIndepNote` (`not_countMixIndepNote`): the note's claim that it also meets (CN2), (CN3)
   and continuity is false in these readings, since (CN0) and (CN2) give (CN1)
   (`axiomCN1_of_CN2`).
 * `CountProdShort` (`countProdShort`): the product of two chains `0 → 1` lies in 𝒟₀ and N2 is
-  `1 + a^ζ` there and at each factor (the note's Section 4.6); moved verbatim, with `stepTree`.
+  `1 + a^ζ` there and at each factor (the note's Section 4.6), with `stepTree`.
 * **A reading of (CN2) on the children of one model** (`AxiomCN2Cut`, beside `AxiomCN2`): the
   children of a state of a tree model are split in two, and each part is cut off in turn
   (`FinTree.cutAt`), and `CountMixIndepCut` (`countMixIndepCut`): `mixCount a` meets (CN0), (CN2)

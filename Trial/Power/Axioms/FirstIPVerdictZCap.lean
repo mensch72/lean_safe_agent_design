@@ -1,7 +1,7 @@
 import Trial.Power.Axioms.FirstIPVerdictZRec
 
 /-!
-# Trial: Without laws for the policies assumed of the humans a capability can be any number
+# Without laws for the policies assumed of the humans a capability can be any number
 
 `coverageDomain` asks nothing of the conditioned policy `H.cond` of the record, and a `FinDist` is
 a weighted list with any weights.  So the capability of a goal, the weighted sum of the first hits

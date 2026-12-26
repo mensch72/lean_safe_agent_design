@@ -1,8 +1,8 @@
-import Trial.Mind.BeliefFactor
-import Trial.Mind.ShareAgree
+import SafeAgents.Mind.BeliefFactor
+import SafeAgents.Mind.ShareAgree
 
 /-!
-# Sharing between two AI players, stated with the filter (trial, task 5.5)
+# Sharing between two AI players, stated with the filter (task 5.5)
 
 Two AI players use one form `G` and one state policy; a hypothesis ϑ is a part of the state that no
 move changes (`HypFixed`).  They differ in their priors on ϑ and in their sensors.
@@ -10,7 +10,7 @@ move changes (`HypFixed`).  They differ in their priors on ϑ and in their senso
 * **The agreement theorem for the filter.**  `filterLik` is the mass that the filter gives to a
   record from the start state of ϑ.  The belief of the filter after a record, read on ϑ, is
   `postGiven` with this likelihood (`filter_read_hyp`); so the two characterisations of
-  `Trial/Mind/ShareAgree.lean` are statements about the filter (`filter_agree_iff_propOn`,
+  `SafeAgents/Mind/ShareAgree.lean` are statements about the filter (`filter_agree_iff_propOn`,
   `filter_agree_iff_scaledOn`), for the joint record with the sensor `bothSee see₁ see₂`.
 * **Sharing as an event, variant (V), verifiable** (`shownBy`): at a sharing move the receiver's
   sensor shows the sender's record.  The receiver conditions on this record (`bayesStep_shown`), and

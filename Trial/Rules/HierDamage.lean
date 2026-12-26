@@ -19,12 +19,12 @@ harm is a set of situations at the edge of the hierarchy. `h` is any number that
 * The two ways differ by the change of the **conflict** of the situation, which is never negative
   (`each_eq_all_add`, `conflictEnd_nonneg`): the first way charges less for a move into a conflict,
   and more for a move out of it.
-* With each of the two exactly one behaviour follows the rule of `Trial/Rules/HierProposal.lean`
-  (`HierProposal.several_exactly_one`), and if some action keeps everything in every situation, the
-  expected total damage of a play is at most that number of the start plus `k·C/b_R`
-  (`HierProposal.play_each`, `HierProposal.play_together`).
+* With each of the two exactly one behaviour follows the rule of
+  `SafeAgents/Rules/HierProposal.lean` (`HierProposal.several_exactly_one`), and if some action
+  keeps everything in every situation, the expected total damage of a play is at most that number of
+  the start plus `k·C/b_R` (`HierProposal.play_each`, `HierProposal.play_together`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Nothing is adopted.
+Nothing is adopted.
 -/
 
 namespace SafeAgents

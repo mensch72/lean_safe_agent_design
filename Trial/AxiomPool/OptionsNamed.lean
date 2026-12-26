@@ -3,7 +3,7 @@ import Trial.AxiomPool.OptionsGoals
 import Trial.AxiomPool.OptionsWidths
 
 /-!
-# The pool of axioms: options whose own act is a part of the waypoint (trial, for review)
+# The pool of axioms: options whose own act is a part of the waypoint
 
 In the published note a waypoint is by default the own act together with its landing; "the landing
 only" is a variant. The other files on options have the verdicts for the variant (`noteMenu`); this
@@ -45,8 +45,7 @@ about a coin is the literal one for lotteries over the pairs of an act and its l
 the pairs, `note_options` has them: it holds for every set of outcomes, so also for the set of
 pairs.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Menu.part` and the six axioms.
+Definitions: `Menu.part` and the six axioms.
 -/
 
 namespace SafeAgents

@@ -1,9 +1,9 @@
-import Trial.Resp.ApplyPlay
-import Trial.Resp.UnfoldAttain
+import SafeAgents.Resp.ApplyPlay
+import SafeAgents.Resp.UnfoldAttain
 import Trial.Resp.UnfoldAt
 
 /-!
-# Trial: every node of the tree view can be reached without changing the play after it (task 4.2)
+# Every node of the tree view can be reached without changing the play after it (task 4.2)
 
 The value functions of the library (`gamma`, `lam`, `rho`, `influence`) read likelihoods from a
 node under profiles and resolutions of the whole tree, also under those that do not reach the

@@ -10,8 +10,6 @@ import Trial.Measurable.Occupation
 * `atOnceMotion`: every event comes at once. The probability of at least `n` events within a time
   `T ≥ 0` is 1 for every `n` (`atOnce_reach`), so events accumulate (`atOnce_accumulates`); no bound
   on the rate holds. Properties 1 to 3 hold, with `M_0 = δ` and `M_s = 0` for `s > 0` [by hand].
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents.Motion

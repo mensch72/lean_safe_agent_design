@@ -1,8 +1,8 @@
 import Trial.Rules.RefAxioms
-import Trial.Rules.ReferenceFacts
+import SafeAgents.Rules.ReferenceFacts
 
 /-!
-# References that read levels only, as functions of the menu and the levels (trial)
+# References that read levels only, as functions of the menu and the levels
 
 Tools for the characterisations of the soft maximum and of the soft mean
 (`Trial/Rules/RefAxiomsSoftMax.lean`, `Trial/Rules/RefAxiomsSoftMean.lean`).
@@ -15,7 +15,7 @@ Tools for the characterisations of the soft maximum and of the soft mean
 * `SameRef.refOne` and its kin: an axiom that holds for a reference holds for every reference that
   is the same at the choice points with `ChoicePoint.Ok`.
 
-**Status**: proved with the standard axioms only; no `sorry`. New definitions: `plainPoint`,
+New definitions: `plainPoint`,
 `LevelMap`, devices of the proof.
 -/
 

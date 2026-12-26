@@ -1,7 +1,7 @@
 import Trial.Rules.ProposalExampleColumns
 
 /-!
-# Tea or salad: the choice probabilities (trial)
+# Tea or salad: the choice probabilities
 
 What the proposed rule does in the example of `Trial/Rules/ProposalExample.lean`, and what each of
 its four restraints changes.
@@ -23,8 +23,6 @@ they are. Bounds for `α = 2`, `r = log₂(12/7)` and `m = 0` (the levels that t
 * `home_only_one`: with one restraint alone, its action has a probability below 0.01, and each other
   fast way more than 0.3;
 * `home_all`: with all four the safe way has a probability above 0.83.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

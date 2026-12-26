@@ -3,7 +3,7 @@ import Trial.Steer.StrategicJointPrevMono
 import Trial.Steer.StrategicJointPrevSim
 
 /-!
-# Trial: Prevention values of two robots under one command, and of two with a shared coin
+# Prevention values of two robots under one command, and of two with a shared coin
 
 The text after Proposition 9 of the steerability note, on the settings of
 `Trial/Steer/StrategicJointEx.lean`.

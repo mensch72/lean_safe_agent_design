@@ -1,10 +1,10 @@
-import Trial.Levels.HierarchyOptions
+import SafeAgents.Levels.HierarchyOptions
 import Trial.Levels.HierarchyWeight
 
 /-!
-# Trial: the fine form with options is an admissible model (plan task 6.2, Stage 6)
+# The fine form with options is an admissible model (plan task 6.2, Stage 6)
 
-Checks of the definitions of `Trial/Levels/HierarchyOptions.lean`.
+Checks of the definitions of `SafeAgents/Levels/HierarchyOptions.lean`.
 
 * `optionForm_wf`: the fine form with options is well-formed when the fine form is.
 * `MacroSpec.behaviour_isPolicyAtDraws`: the behaviour that a policy over options induces is a

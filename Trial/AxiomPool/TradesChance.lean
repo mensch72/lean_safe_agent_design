@@ -1,7 +1,7 @@
 import Trial.AxiomPool.TradesLives
 
 /-!
-# Trades where only chance makes a difference (trial, for review)
+# Trades where only chance makes a difference
 
 The case that `TradesLives.lean` leaves open: `timeChanceHumans` with `ξ = η ≠ θ`. Without chance it
 then agrees with the metric of the published note, and no trade between equal later powers matters.
@@ -13,7 +13,7 @@ depending on what the human has at present (`eq_one_of_loss`). So, for `timeChan
 
 `AxiomTellsLosers` holds for all three orders (`htc_tellsLosers`, `orders_tellsLosers`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Technical
+Technical
 definitions: `future`, `lottery`, `lotteryTrade`.
 -/
 

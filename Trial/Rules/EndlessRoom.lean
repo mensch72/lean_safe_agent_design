@@ -1,7 +1,7 @@
 import Trial.Rules.EndlessRuleCut
 
 /-!
-# A room that the robot may leave: the smallest play in which a situation recurs (trial)
+# A room that the robot may leave: the smallest play in which a situation recurs
 
 A robot is in a room. It may stay, and then the same situation comes back; or it may leave, and then
 the play is at its edge. Each move takes the same time `d > 0`. The human may have waypoints. The
@@ -15,8 +15,6 @@ examples on the note's rule where situations recur are of this kind:
 This file proves the laws of the data for all of them (`EndlessRoom.sound`, `.staysIn`, `.timeRuns`)
 and computes the rule and the recursions in the room (`.rule_home`, `.goalsAdd`, `.lowStepRoom`,
 `.steady_home`, `.cut_home`).
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents.OpenHier.EndlessRoom

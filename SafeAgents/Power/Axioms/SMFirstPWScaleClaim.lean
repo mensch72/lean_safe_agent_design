@@ -15,7 +15,7 @@ the first claim follows from the second.
 namespace SafeAgents
 
 /-- **The weighted log-sum form with the scaling of the weights** (ruling 112, the repair of
-`SMFirstTheoremPWeighted`). **Status**: [proved] (`smFirstTheoremPWeightedScale`, wave 11): every
+`SMFirstTheoremPWeighted`). **Status**: [proved] (`smFirstTheoremPWeightedScale`): every
 non-empty weighted profile with positive weights is realised (the gadget of several humans with
 other weights, `SMWLat.realise`), so by (Split) a profile with whole weights has the aggregate of
 a profile with unit weights, where the log-sum form holds (`smFirstTheoremPSum`); the scaling by a
@@ -41,7 +41,7 @@ def SMFirstTheoremPWeightedScale : Prop :=
 
 /-- **The weighted log-sum form with the scaling of the weights, with (P4a) on well-formed
 models** (ruling 112, a variant of `SMFirstTheoremPWeightedScale`). **Status**: [proved]
-(`smFirstTheoremPWeightedScaleWF`, wave 11): `SMWLat.weightedForm`.
+(`smFirstTheoremPWeightedScaleWF`): `SMWLat.weightedForm`.
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
 and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
@@ -81,7 +81,7 @@ theorem smFirstTheoremPWeightedScale : SMFirstTheoremPWeightedScale :=
 
 /-- **The weighted log-sum form with the scaling of the weights, with (C01)** (ruling 112, a
 variant of `SMFirstTheoremPWeightedScale`). **Status**: [proved]
-(`smFirstTheoremPWeightedScaleC01`, wave 11): `smFirstTheoremPWeightedScale`, with (C01) unused.
+(`smFirstTheoremPWeightedScaleC01`): `smFirstTheoremPWeightedScale`, with (C01) unused.
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
 and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and

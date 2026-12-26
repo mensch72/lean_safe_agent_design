@@ -1,7 +1,7 @@
 import SafeAgents.Power.RelabelLinear
 
 /-!
-# Trial: relabelling of models, signatures and game forms (plan task 3.3)
+# Relabelling of models, signatures and game forms (plan task 3.3)
 
 A relabelling renames the movers, the event types, the information states and the actions of a
 signature and the states of a model, by bijections, and changes nothing else.  It is a relation
@@ -20,7 +20,7 @@ between two models (ruling 107), not an operation: `G.RelabelledAlong ρ f G'` s
   `SafeAgents/Power/RelabelLinear.lean`, which ask less: maps that need not be bijections, and
   laws that agree up to denotation.
 
-## Choices to revisit (for review)
+## Choices to revisit
 
 * **Entry by entry.**  The weighted lists of the second model are the images of those of the
   first, entry by entry and in the same order (the model is carried, not only what it denotes).

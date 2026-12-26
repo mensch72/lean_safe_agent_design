@@ -2,7 +2,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Trial.GoalFree.WideForm
 
 /-!
-# Power without goals: placing a marker on a line (trial, for review)
+# Power without goals: placing a marker on a line
 
 An example with infinitely many outcomes. A human puts a marker on a line of length `L`. The plan
 names the place, and the marker lands somewhere in an interval of length `ε`, with the same density
@@ -11,8 +11,6 @@ everywhere in it (`marker L ε`). The volume of a set of places is its length.
 * `power_marker`: the power is `log₂ (1/ε) + (1/ζ) log₂ L`. To halve the error gives one bit, to
   double the length of the line gives `1/ζ` bits.
 * `power_markerAny`: without a bound on the precision the power is `∞`.
-
-**Status**: definitions for review; no `sorry`.
 -/
 
 namespace SafeAgents

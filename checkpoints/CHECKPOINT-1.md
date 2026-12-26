@@ -120,11 +120,11 @@ a non-zero weight (`FinDist.Charges`).
   `SafeAgents.EventGameForm.pathWeight_mapK` (`SafeAgents/Core/Fin.lean:3154`); linear values,
   `SafeAgents.EventGameForm.linValue_mapK` (`SafeAgents/Core/Fin.lean:3179`); staged values,
   `SafeAgents.EventGameForm.Staged.value_map` (`SafeAgents/Core/Fin.lean:3220`); the metrics,
-  `SafeAgents.EventGameForm.gacMinOver_mapK` (`SafeAgents/Power/Metrics.lean:547`) and
-  `SafeAgents.EventGameForm.gacMaxOver_mapK` (`SafeAgents/Power/Metrics.lean:577`) (monotone φ
+  `SafeAgents.EventGameForm.gacMinOver_mapK` (`SafeAgents/Power/Metrics.lean:546`) and
+  `SafeAgents.EventGameForm.gacMaxOver_mapK` (`SafeAgents/Power/Metrics.lean:576`) (monotone φ
   between linear orders), `SafeAgents.EventGameForm.seqCap_mapK`
-  (`SafeAgents/Power/Metrics.lean:822`) and `SafeAgents.EventGameForm.capability_mapK`
-  (`SafeAgents/Power/Metrics.lean:871`).
+  (`SafeAgents/Power/Metrics.lean:821`) and `SafeAgents.EventGameForm.capability_mapK`
+  (`SafeAgents/Power/Metrics.lean:870`).
 - **1.8 Exact examples over ℚ.** `Examples/Toy`: two players, chance and an ambiguity move; exact
   values by the table evaluator on the list of reachable states
   (`SafeAgents.Toy.game_reachable_closed` (`SafeAgents/Examples/Toy.lean:217`)), and their

@@ -253,7 +253,7 @@ trajectories `R₁(s) = R₂(s)` (as `toFinsupp`), under `πᵢ` and `Mᵢ.cond 
    terminal).
 
 Uses (C2a), (C3w) (first part) and (C4a). Reuse: the lemmas on the law of the trajectories in
-`Trial/Power/Axioms/PaperC.lean` (`rank_pos`, `restLaw_isProb`, `restLawAux_succ`,
+`SafeAgents/Power/Axioms/PaperC.lean` (`rank_pos`, `restLaw_isProb`, `restLawAux_succ`,
 `restLawAux_eq_restLaw`, `expect_restLaw_step`); they name no paper object, are stated over ℝ and
 are needed over `K`, with a lemma for the conditioning (step U3).
 
@@ -377,10 +377,10 @@ Phase B; library once proved otherwise):
   uses it.
 - U4, U5, U15: `SafeAgents/Axiomatics/Steps.lean` (Mathlib only; Q1 is applied in U13). The
   private `ip34E_mul_of_pairs` of `Trial/Power/Axioms/FirstIP34E.lean` may then use U4.
-- U6, U10, U11: the trial (`Trial/Power/Axioms/`, beside `Paper.lean` and `PaperC.lean`); they name
-  `ldSumIP`, `paperC`, `paperIP`, `counterI`. U6 makes public and generalises the private helpers
-  of `Trial/Power/Axioms/Counters.lean` named in Section 4.1 (done: the new
-  `Trial/Power/Axioms/SumForm.lean`).
+- U6, U10, U11: the trial (`Trial/Power/Axioms/`, beside `SafeAgents/Power/Axioms/Paper.lean` and
+  `PaperC.lean`); they name `ldSumIP`, `paperC`, `paperIP`, `counterI`. U6 makes public and
+  generalises the private helpers of `Trial/Power/Axioms/Counters.lean` named in Section 4.1 (done:
+  the new `Trial/Power/Axioms/SumForm.lean`).
 - U12 to U14: `SafeAgents/Power/Axioms/FirstIP7S.lean` (done), with `FirstTheoremIP7S` moved
   there from the trial.
 
@@ -529,8 +529,8 @@ sum is `k φ 1`). `FindingIP4SConvexCounter` keeps its statement; it takes (I1a)
 inner function is convex on `[0, γ_C]` only; its docstring now names the parts and the helpers.
 `gacCurve_paperC`: `gacCurve (paperC γh) q = γh q` for all real `γh` and `q` (a computation at
 the root of R1 that does not need `succModel q` in the domain); `gacGap_paperC`:
-`gacGap (paperC γh) = γh`. `PaperC.lean` is unchanged. The line count includes the docstrings
-of ruling 102; `Counters.lean` is 193 lines shorter.
+`gacGap (paperC γh) = γh`. `SafeAgents/Power/Axioms/PaperC.lean` is unchanged. The line count
+includes the docstrings of ruling 102; `Trial/Power/Axioms/Counters.lean` is 193 lines shorter.
 
 **Status of U9** (17 December 2026) [proved in Lean, standard axioms only], in
 `SafeAgents/Power/Axioms/Findings.lean`, section `Relations` (the file now imports

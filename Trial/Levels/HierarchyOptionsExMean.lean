@@ -1,8 +1,8 @@
-import Trial.Levels.HierarchyOptionsEx
-import Trial.Levels.HierarchyOptionsMean
+import SafeAgents.Levels.HierarchyOptionsEx
+import SafeAgents.Levels.HierarchyOptionsMean
 
 /-!
-# Trial: exact on average, not at each state: the discounted building example (task 6.2, Stage 6)
+# Exact on average, not at each state: the discounted building example (task 6.2, Stage 6)
 
 With discounting, the value on `BldgExample` depends on the position in the room, which the coarse
 state forgets: chance's move takes the time 1 from position 0 and the time 2 from position 1.  For

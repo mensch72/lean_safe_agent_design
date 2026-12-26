@@ -2,7 +2,7 @@ import Trial.Examples.Design
 import Trial.Power.PolicyModelSwitch
 
 /-!
-# Trial: Binding later choices can gain if power is evaluated under the actual policy: an example
+# Binding later choices can gain if power is evaluated under the actual policy: an example
 
 The exact counterexample of decision 13 over ℚ, on the definitions of
 `Trial/Power/PolicyModelJoint.lean`.  Tree 1 is the form of `Trial/Examples/Design.lean`

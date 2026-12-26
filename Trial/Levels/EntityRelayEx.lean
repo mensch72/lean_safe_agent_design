@@ -2,7 +2,7 @@ import Trial.Levels.EntityRelayOne
 import Trial.Levels.EntityRelaySure
 
 /-!
-# Two examples on players and members that know different things (trial, for review)
+# Two examples on players and members that know different things
 
 Plan task 6.6, second round. Both are cases of `carried` (`EntityRelay.lean`), evaluated in the
 kernel.
@@ -18,8 +18,6 @@ kernel.
   one play and smaller on another, for the variants 1 and 3 (`startCoin_lbods`,
   `startCoin_odquws`). So the condition `Covers` is needed in `degree_carried_le` and in
   `degree_carried_lbods`; for variant 0 no condition is (`degree_carried_clbodm`).
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents

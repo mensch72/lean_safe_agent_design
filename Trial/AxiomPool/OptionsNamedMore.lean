@@ -1,7 +1,7 @@
 import Trial.AxiomPool.OptionsNamed
 
 /-!
-# The pool of axioms: more on options whose own act is a part of the waypoint (trial, for review)
+# The pool of axioms: more on options whose own act is a part of the waypoint
 
 What `OptionsNamed.lean` leaves open: a metric that each axiom with names excludes (`named_fail`),
 and the axioms that are not in its table, where a waypoint is the own act together with its landing
@@ -31,8 +31,7 @@ landings.
   there are two acts. So the version of the metric that counts only what the choice changes
   (`widthPower`) differs from the note's metric only for a human without a choice.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definition for
-review: `nameReader`.
+Definition: `nameReader`.
 -/
 
 namespace SafeAgents

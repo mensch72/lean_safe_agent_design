@@ -1,7 +1,7 @@
 import Trial.Resp.UnfoldCore
 
 /-!
-# Trial: the unfolded tree and the path law of a profile (task 4.1)
+# The unfolded tree and the path law of a profile (task 4.1)
 
 The closed model of the unfolding is the model under one profile of all movers, `closeProfile`:
 the opened movers play a pure profile `κ` on the labels of the tree, the ambiguity agent takes

@@ -1,7 +1,7 @@
 import Trial.AxiomPool.RecursionLemmas
 
 /-!
-# Trial: Axioms on recursion and on a stable ranking over time, for courses of events with chance
+# Axioms on recursion and on a stable ranking over time, for courses of events with chance
 
 Axioms on metrics that give a value to every situation of a course of events with chance (`Flow`),
 with numbers of humans. A metric on prospects is such a metric through the prospect of the
@@ -19,8 +19,7 @@ situation (`onFlow`). No axiom is required. `p` are the numbers of a metric: `ξ
 `AxiomRecursion` implies `AxiomSameLater` for every metric that meets `AxiomPast`
 (`AxiomRecursion.sameLater`). The proofs that need examples are in `RecursionVerdicts.lean`.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. For review:
-`FlowMetric`, `onFlow`, `IsMean` and the axioms.
+Definitions: `FlowMetric`, `onFlow`, `IsMean` and the axioms.
 -/
 
 namespace SafeAgents

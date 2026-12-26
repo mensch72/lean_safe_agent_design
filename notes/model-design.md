@@ -1191,11 +1191,11 @@ Ruling 76 (question K1 of Checkpoint 2): two results of the Stage 2 tests enter 
 batch before the freeze, and every file is checked again through the gate. This section specifies
 the change before the code (plan rule 35). The code changes in the two core files and in the two
 trial files that the additions come from; the other files that use the changed declarations stay
-as they are, up to dated comments (`Trial/Examples/Grid.lean`, `Trial/Mind/Belief.lean`). No
+as they are, up to dated comments (`Trial/Examples/Grid.lean`, `SafeAgents/Mind/Belief.lean`). No
 statement changes its form beyond two optional arguments of `reachableStates` and the two
 implicit arguments that its three lemmas take for them.
 
-**(a) Memory for a given set of movers** (from `Trial/Aspiration/Rule.lean`, plan task 2.16).
+**(a) Memory for a given set of movers** (from `SafeAgents/Aspiration/Rule.lean`, plan task 2.16).
 `GameSig.withMemory S Mem mems` pairs every action of every mover with every memory of `mems`, so
 a form over it with a charged chance draw is well formed only if `mems` has one element (the
 finding `GameSig.withMemory_not_wf`). The variant pairs only the actions of the movers in `who`:
@@ -1333,10 +1333,10 @@ theorem reachableStates_nodup (G : EventGameForm S X K D) {key : X → ℕ} {d :
 decreasing rank and closed under successors; the new lemma needs no rank law, since `ClosedL`
 carries the ranks. `mem_reachableStates`, `closedB_reachableStates` and `Staged.table_eq_reachable`
 keep their statements, now for every key and every `d`; the two are implicit, so every present call
-(`SafeAgents/Examples/Toy.lean`, `Trial/Examples/Grid.lean`, `Trial/Mind/Belief.lean`,
-`Trial/Mind/Code.lean`) stays valid with the defaults. `reachableStates_nodup` is new. The order
-within a rank may differ from that of `reachSorted`; no statement reads it. With the defaults the
-seen set is one list, as in the present search, and the listing evaluates in the kernel
+(`SafeAgents/Examples/Toy.lean`, `Trial/Examples/Grid.lean`, `SafeAgents/Mind/Belief.lean`,
+`SafeAgents/Mind/Code.lean`) stays valid with the defaults. `reachableStates_nodup` is new. The
+order within a rank may differ from that of `reachSorted`; no statement reads it. With the defaults
+the seen set is one list, as in the present search, and the listing evaluates in the kernel
 **[checked]** (on the toy model, by `decide +kernel`, in a scratch file).
 
 *The trial file.* `Trial/Examples/EvalRemedy.lean` keeps what is not in the core: the key `code`,
@@ -4317,11 +4317,11 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
 | Step | Files | What |
 |---|---|---|
 | 1. Plan and registers (one commit, rule 40) | `plan.md`, `DECISIONS.md`, `NAMES.md`, the registers | the texts of Sections 10.1 and 10.2 |
-| 2. Time (one commit) | new `SafeAgents/Core/Wait.lean`; `Core/Fin.lean`; `Metrics/Goals.lean` (since task 2.18 `Models/Goals.lean`, `Power/Metrics.lean`); `Bridges/Mathlib.lean`; `Examples/Toy.lean`; `Trial/CoreSketch/Views.lean`; `Trial/GameTheoryBridge.lean`; `Trial/Power/*.lean` as far as needed to compile | the family of laws; the field `hold` on moves; a weight per move in place of the rate (Section 2.12) |
+| 2. Time (one commit) | new `SafeAgents/Core/Wait.lean`; `Core/Fin.lean`; `Metrics/Goals.lean` (since task 2.18 `Models/Goals.lean`, `Power/Metrics.lean`); `Bridges/Mathlib.lean`; `Examples/Toy.lean`; `Trial/CoreSketch/Views.lean`; `Trial/GameTheoryBridge.lean`; `Power/*.lean` in `SafeAgents/` and `Trial/` as far as needed to compile | the family of laws; the field `hold` on moves; a weight per move in place of the rate (Section 2.12) |
 | 3. Policies (one commit) | the same files | `StatePolicy`, `lift`, `IsPolicyAtDraws`, `InfoPolicy`, `liftInfo`, `closeWith`; the machinery on state policies; `seqCap` with legs and with boundary values by the number of cells passed |
 | 4. The metric's weights | new `Trial/Models/Discount.lean` | the mean duration, `expFactor`, the fit, `SameDiscount`, the statements of Section 2 (`WaitLaw.discount` is in the core, see below) |
 | 5. World model and goals | new `Trial/Models/World.lean`, `Trial/Models/Goals.lean` | Sections 4 and 5 |
-| 6. The record and the inputs | new `Trial/Models/Humans.lean`, `Trial/Models/Inputs.lean` | Sections 6 and 7 |
+| 6. The record and the inputs | new `Trial/Models/Humans.lean`, `SafeAgents/Power/Inputs.lean` | Sections 6 and 7 |
 | 7. The Round domain (one commit) | `Trial/Power/Round.lean`; `Objects.lean` and `Operations.lean` as far as needed to compile | Sections 8.2 and 8.3; `Trial/Power/Data.lean` and `GoalSpec` go with their last user |
 | 8. Objects, then operations | `Trial/Power/Objects.lean`; `Operations.lean` | Sections 8.1, 8.4, 8.5 |
 | 9. Notes and handover | `notes/power-axiomatics.md`, `Trial/README.md`, `HANDOVER.md` | brought in line |
@@ -4341,13 +4341,13 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
     stated with `WaitLaw.discount` applied to the listed mixture, because a mixture written as
     a list has no dot notation for a law's functions.
   - Steps 5 and 6 are in the library (`Trial/Models/World.lean`, `Goals.lean`, `Humans.lean`,
-    `Inputs.lean`), ported from drafts that compiled on the reviewer's port of the core. The
-    statements are those of Sections 4 to 7; five proofs of `Inputs.lean` were redone on the
-    core's definitions. The head of each file lists the recommendations of Section 11.1 that
+    `SafeAgents/Power/Inputs.lean`), ported from drafts that compiled on the reviewer's port of the
+    core. The statements are those of Sections 4 to 7; five proofs of `Inputs.lean` were redone on
+    the core's definitions. The head of each file lists the recommendations of Section 11.1 that
     it follows and the names that this note does not print. `seqCap_nil` is the core's.
     `GoalSet` and `GoalFamily` stand beside the core's `GoalSpec` until step 7.
   - Step 3 keeps profiles where only individuals act: `AimPolicy` and `GoalPolicy` of
-    `Models/Goals.lean`, the staged hull (`Trial/Aspiration/Sets.lean`) and the bridge into
+    `Models/Goals.lean`, the staged hull (`SafeAgents/Aspiration/Sets.lean`) and the bridge into
     `GameTheory` are stated for profiles. `Leg` is a pair of a state policy and a cell;
     `believed` is a top-level function; `expect_mul_const`, `expect_const_mul` and
     `isProb_map_iff` stand in `Core/Wait.lean`. Section 3.3 was held back for step 7. The

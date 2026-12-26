@@ -3,11 +3,11 @@ import SafeAgents.Power.TrajCountSeq
 import Trial.Power.CountInfo
 
 /-!
-# Trial: The count under partial observation, with observed states as the events of a goal
+# The count under partial observation, with observed states as the events of a goal
 
 The second reading of step G4 of `notes/phase-a-g-semimarkov.md`, Section 5.4, at unit waits, beside
 the reading with world states as waypoints of `Trial/Power/CountInfo.lean`. The definitions carry
-meaning and are for review (plan rule 37); the claims are proved.
+meaning and are; the claims are proved.
 
 * **The goals are the cells of the information map** (`RoundModel.CellGoals`): for each information
   state `o` of the human the goal "the next observation is `o`", the set of the world states with
@@ -33,9 +33,6 @@ What the axioms force for this reading, each together with the compatibility:
 
 For every `ζ` the count `seqCount a ζ` meets REC on the laws of the hidden state
 (`RoundModel.beliefCount_rec`, `Trial/Power/CountInfoBelief.lean`).
-
-**Status**: every claim here is proved in Lean, with the standard axioms only; the definitions
-are for review.
 -/
 
 namespace SafeAgents

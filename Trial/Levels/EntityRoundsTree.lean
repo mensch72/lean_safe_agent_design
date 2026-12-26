@@ -1,7 +1,7 @@
 import Trial.Levels.EntityRounds
 
 /-!
-# The two trees of a two-level model with rounds (trial, for review)
+# The two trees of a two-level model with rounds
 
 Plan task 6.6, second round. For the class of `EntityRounds.lean`:
 
@@ -9,8 +9,6 @@ Plan task 6.6, second round. For the class of `EntityRounds.lean`:
   of the tree of the coarse form, in which their entity moves.
 
 `EntityRoundsUse.lean` draws the conclusions on degrees of responsibility.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents

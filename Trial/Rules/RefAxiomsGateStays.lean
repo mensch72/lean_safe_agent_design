@@ -1,9 +1,9 @@
 import Trial.Rules.RefAxiomsGate
 import Trial.Rules.ReferenceRoundDoorThree
-import Trial.Rules.ReferenceWholeVersions
+import SafeAgents.Rules.ReferenceWholeVersions
 
 /-!
-# Trial: The bound on the total decline needs a term for how low the reference lies: an example
+# The bound on the total decline needs a term for how low the reference lies: an example
 
 `Trial/Rules/RefAxiomsDecline.lean` bounds the total decline with any reference; the bound has a
 term for the gap by which the reference lies below the present level. With the paper's metric, too,
@@ -20,7 +20,7 @@ it with a probability of at least 96 %, although the open gate would keep more l
   after the choice is at least 2/25 below the present level less the loss that the open gate brings
   (the forced loss), for every strength of the penalty.
 
-**Status**: proved with the standard axioms only; no `sorry`. New definitions, an example:
+New definitions, an example:
 `gateAssist`, `gatePoint`, `gateWhole`, `gatePar`.
 -/
 

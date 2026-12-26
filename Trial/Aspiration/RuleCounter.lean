@@ -1,13 +1,13 @@
-import Trial.Aspiration.RulePropagates
+import SafeAgents.Aspiration.RulePropagates
 
 /-!
-# Trial: The claim that a propagating aspiration rule exists fails: a coin whose toss is hidden
+# The claim that a propagating aspiration rule exists fails: a coin whose toss is hidden
 
-The counter-model to `ExistsPropagatingRule` (`Trial/Aspiration/RulePropagates.lean`): chance tosses
-a coin, and the AI player guesses the result in a pre-event state that does not show it.  A right
-guess contributes `1`, a wrong one `-1`.  The set-valued recursion chooses separately after `heads`
-and after `tails`, so `1` is feasible at the start.  A rule that propagates the aspiration `{1}`
-inside the feasibility sets must hold it after both results, so its label at the guess is the
+The counter-model to `ExistsPropagatingRule` (`SafeAgents/Aspiration/RulePropagates.lean`): chance
+tosses a coin, and the AI player guesses the result in a pre-event state that does not show it.  A
+right guess contributes `1`, a wrong one `-1`.  The set-valued recursion chooses separately after
+`heads` and after `tails`, so `1` is feasible at the start.  A rule that propagates the aspiration
+`{1}` inside the feasibility sets must hold it after both results, so its label at the guess is the
 same, and one law would have to guess right in both cases.
 
 * `not_propagatesFrom`: no rule whose labels are told apart by their meaning propagates the

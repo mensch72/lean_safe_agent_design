@@ -1,8 +1,8 @@
-import Trial.Power.CountInfoB4
+import SafeAgents.Power.CountInfoB4
 import Trial.Power.CountInfoC1
 
 /-!
-# Trial: Observed states as events: the recursion axiom alone gives the paths of world states
+# Observed states as events: the recursion axiom alone gives the paths of world states
 
 With observed states as waypoints, at unit waits (`Trial/Power/CountInfoObs.lean`). REC as on the
 acyclic graphs, a function of the pairs (probability, count) of the world successors alone
@@ -16,8 +16,6 @@ world states: the goals are the observations, and still the states that the huma
 apart enter as waypoints of their own. `Trial/Power/CountInfoCell.lean` gives the count itself.
 Beside `obsReadingC1`: REC selects the world states, (C1) the observed states, and both hold only
 for `ζ = 1` (`obsReadingExponentOne`).
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

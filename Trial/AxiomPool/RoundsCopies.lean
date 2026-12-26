@@ -1,7 +1,8 @@
-import Trial.AxiomPool.RoundsPlans
+import SafeAgents.AxiomPool.RoundsPlans
+import SafeAgents.AxiomPool.Rounds
 
 /-!
-# The pool of axioms: copies of states, and records of choices (trial, for review)
+# The pool of axioms: copies of states, and records of choices
 
 Two axioms on how finely a game of several rounds is described.
 
@@ -26,8 +27,7 @@ Two axioms on how finely a game of several rounds is described.
 | `AxiomWritten` | holds, for any goals | fails for the number of plans |
 | `AxiomWrittenState` | fails | |
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Menu.split`, `Tree.Copies`, `Tree.plain`, `Tree.written`, the axioms.
+Definitions: `Menu.split`, `Tree.Copies`, `Tree.plain`, `Tree.written`, the axioms.
 -/
 
 namespace SafeAgents

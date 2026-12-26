@@ -1,7 +1,7 @@
 import Trial.Power.TrajCountGoalAxioms
 
 /-!
-# Trial: the axioms of the EMPO paper for the weighted trajectory count (task 3.2 (b))
+# The axioms of the EMPO paper for the weighted trajectory count (task 3.2 (b))
 
 By the agreement theorem the scaled logarithm of the weighted trajectory count is the EMPO paper's
 individual power of the trajectory goal set, whose goals have volumes.  `TrajPowerAt` is the
@@ -22,9 +22,6 @@ relation "this power is realised with these capabilities".  The verdicts, axiom 
 * **(I7)** fails (`not_TrajPowerProduct`).
 
 The refutations are in `Trial/Power/TrajCountAxiomsNot.lean`.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; the statements stay
-in `Trial/` because the definition `TrajPowerAt` is for review.
 -/
 
 namespace SafeAgents

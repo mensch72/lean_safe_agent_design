@@ -2,7 +2,7 @@ import SafeAgents.Examples.Toy
 import SafeAgents.Power.Axioms.Capability
 
 /-!
-# Trial: Helpers on distributions and policies, and the record of the toy model
+# Helpers on distributions and policies, and the record of the toy model
 
 Until step 8 of the batch (`notes/model-design.md`, Section 10.4) this file held `PowerData`, the
 data that the power metrics read beside an event game form (plan task 2.1 (a)).  The record of
@@ -30,7 +30,7 @@ unchanged in content, and the data of the toy model are restated for the record.
   ruling 58), with its laws (`Toy.humanModel_wf`), the flat case (`Toy.humanModel_unweighted`)
   and Assumption A (`Toy.game_landingBound`).
 
-Everything is proved; the file has no `sorry`.
+Everything is proved.
 
 ## Awkward spots
 

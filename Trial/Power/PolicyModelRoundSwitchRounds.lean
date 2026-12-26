@@ -1,7 +1,7 @@
 import Trial.Power.PolicyModelRoundSwitchData
 
 /-!
-# The switching basis on the Round domain, round by round (trial; plan task 3.6, ruling 74 (c))
+# The switching basis on the Round domain, round by round (plan task 3.6, ruling 74 (c))
 
 The recursion of `RoundModel.switchingValue` from one start of a round to the next, for all policy
 models before and after the change and for the path that obey their laws.

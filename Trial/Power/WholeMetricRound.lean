@@ -1,14 +1,14 @@
-import Trial.Power.WholeMetricNumbers
-import Trial.Power.CompoundSingle
+import SafeAgents.Power.WholeMetricNumbers
+import SafeAgents.Power.CompoundSingle
 
 /-!
-# Trial: the complete weighted metric on models of the Round domain
+# The complete weighted metric on models of the Round domain
 
-The characterisation of the complete weighted metric (`Trial/Power/WholeMetricIff.lean`) is about
-hierarchies of models. This file says what it means for one model of the Round domain, in which
-everybody acts in rounds. Such a model is read as a hierarchy of one model (`RoundModel.hier`): the
-waypoints of a human are the next states, the weight of a waypoint is the mass of that state, and
-every round takes the time 1.
+The characterisation of the complete weighted metric (`SafeAgents/Power/WholeMetricIff.lean`) is
+about hierarchies of models. This file says what it means for one model of the Round domain, in
+which everybody acts in rounds. Such a model is read as a hierarchy of one model
+(`RoundModel.hier`): the waypoints of a human are the next states, the weight of a waypoint is the
+mass of that state, and every round takes the time 1.
 
 * `RoundModel.hier_class`: with positive masses, positive numbers of humans and a policy on the
   robot's menus the reading belongs to the class of the axioms.
@@ -20,8 +20,6 @@ every round takes the time 1.
   (`hier_metricL_paper`).
 * `metricAxiomsUnit_round`: so whoever accepts the axioms on hierarchies has these formulas on every
   model of the Round domain, with the same numbers everywhere.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents
@@ -32,7 +30,7 @@ namespace RoundModel
 
 variable {n : ℕ} {St Ar Ah Γ : Type}
 
-/-- **A model of the Round domain as a hierarchy of one model** (for review): its reading
+/-- **A model of the Round domain as a hierarchy of one model**: its reading
 `wayModel`, with no refinement.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `RoundModel` (implicit)

@@ -1,12 +1,12 @@
 import Trial.Examples.PowerCount
-import Trial.Power.IPPointwise
+import SafeAgents.Power.IPPointwise
 import Trial.Power.TrajCountPower
 
 /-!
-# Trial: Three definitions of the count over a list of goals agree
+# Three definitions of the count over a list of goals agree
 
 Two files of the trial library write the sum `∑_{g ∈ 𝒢_h} C_h^g(s)^ζ` for the listed goals of a
-model of the Round domain: `RoundGACObject.powerCount` (`Trial/Power/IPPointwise.lean`) and
+model of the Round domain: `RoundGACObject.powerCount` (`SafeAgents/Power/IPPointwise.lean`) and
 `PowerCount.countPower` (`Trial/Examples/PowerCount.lean`).  The form with volumes and a real
 exponent is `GoalSet.IsPowerCountReal`, in which the agreement theorem of the weighted trajectory
 count is stated.
@@ -15,9 +15,6 @@ count is stated.
 * `GoalSet.listed_isPowerCountReal`: for listed goals with volumes, a real exponent and any
   capability, the power count is the sum over the list.
 * `PowerCount.countPower_isPowerCountReal`: with volume 1 and a natural exponent it is `countPower`.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; the statements stay
-in `Trial/` because the definitions they use are for review.
 -/
 
 namespace SafeAgents

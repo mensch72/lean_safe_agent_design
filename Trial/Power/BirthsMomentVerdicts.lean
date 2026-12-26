@@ -1,7 +1,7 @@
 import Trial.Power.BirthsMomentTable
 
 /-!
-# Trial: births and deaths at one moment, the tables of the four versions
+# Births and deaths at one moment, the tables of the four versions
 
 For `ξ > 0`, and levels `c ≥ 0`, `z ≥ 0`; `b` is the level that an axiom names:
 
@@ -26,14 +26,12 @@ given to it, and fails for `⊤` (`mean_emptyNotBest_iff`).
 The columns are `versions_split` with **`total_verdicts`**, **`level_verdicts`**,
 **`all_verdicts`**, and **`mean_verdicts`** of `BirthsMomentMean.lean`.
 
-**Which axioms of the list (P1) to (P5) of `WholeAggRule.lean` hold.** On all populations with
-somebody alive, of any size, the list as a whole holds exactly for the total: that is
-`WholeAgg.aggAxioms_iff`, whose profiles may have any size. The mean breaks (P2), separability,
+**Which axioms of the list (P1) to (P5) of `SafeAgents/Power/WholeAggRule.lean` hold.** On all
+populations with somebody alive, of any size, the list as a whole holds exactly for the total: that
+is `WholeAgg.aggAxioms_iff`, whose profiles may have any size. The mean breaks (P2), separability,
 alone (`mean_aggAxioms`). The critical level breaks (P3) and (P5) and meets the rest
 (`level_aggAxioms`). "All" breaks (P3), and (P5) if more than one human is counted
 (`all_not_ratio`, `all_lt_unit`).
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

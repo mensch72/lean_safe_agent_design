@@ -3,7 +3,7 @@ import Trial.Power.WholeLowSum
 import Trial.Power.WholeAggRivals
 
 /-!
-# Trial: each axiom on the complete weighted metric is independent of all the others
+# Each axiom on the complete weighted metric is independent of all the others
 
 For each of the 31 axioms of the list `MetricAxioms` (`MetricClause`,
 `Trial/Power/WholeMetricClauses.lean`) there is a power metric on hierarchies that is in the frame
@@ -26,8 +26,6 @@ The examples, with `V` the count and `I` the power of one player:
 state |
 
 In the last five lines all numbers of the note are 1, up to the yardstick `p₀`.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

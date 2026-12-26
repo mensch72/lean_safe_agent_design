@@ -1,8 +1,8 @@
-import Trial.GoalFree.ProspectsPeople
+import SafeAgents.GoalFree.ProspectsPeople
 import Trial.Power.RandNeededRules
 
 /-!
-# Trial: no axiom on several persons can be left out, for prospects
+# No axiom on several persons can be left out, for prospects
 
 `PeopleNeededLists.lean` shows this for situations with fixed times and finitely many plans. Its
 examples use that no power is negative, which holds there. The power of a *prospect* (random times,
@@ -23,8 +23,6 @@ For each axiom there is a value `Φ` of groups that meets the other three and no
 
 `groupPower_noComp`: for `ξ > 0` the form meets "no compensation", whatever the metric for one
 human is.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; no new definition.
 -/
 
 namespace SafeAgents

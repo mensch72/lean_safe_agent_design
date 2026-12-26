@@ -1,12 +1,13 @@
-import Trial.AxiomPool.ChannelsLoss
-import Trial.AxiomPool.GeneralRounds
+import SafeAgents.AxiomPool.ChannelsLoss
+import SafeAgents.AxiomPool.GeneralRounds
 
 /-!
-# The pool of axioms without goals: channels in a game of several rounds (trial, for review)
+# The pool of axioms without goals: channels in a game of several rounds
 
-`Channels.lean` and `ChannelsLoss.lean` say for a game of one round what happens to power when the
-outcome passes a channel that nobody steers. Here the same is said for a game of several rounds: the
-channel acts on the landings of any round, of the last one for example, and at any number of places.
+`SafeAgents/AxiomPool/Channels.lean` and `ChannelsLoss.lean` say for a game of one round what
+happens to power when the outcome passes a channel that nobody steers. Here the same is said for a
+game of several rounds: the channel acts on the landings of any round, of the last one for example,
+and at any number of places.
 
 | Axiom | the note's metric, for `ζ > 0` and `r ≥ 0` | another version |
 |---|---|---|
@@ -28,12 +29,11 @@ channel acts on the landings of any round, of the last one for example, and at a
   time. The same is asked for an earlier round, if the same game comes after all its landings.
 
 Each axiom implies the one for one round (`channelRounds_oneRound`; for `onOneRound` and `nextRound`
-see `GeneralRounds.lean`), and the first implies the second and the fourth
+see `SafeAgents/AxiomPool/GeneralRounds.lean`), and the first implies the second and the fourth
 (`AxiomChannelRounds.others`). To be lost is a landing of its own with a game of its own, the one
 that is over; so the third is stated apart.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Tree.Garbled`, `Tree.Merged`, `Tree.Lossy`, `Tree.Noisy`, the axioms.
+Definitions: `Tree.Garbled`, `Tree.Merged`, `Tree.Lossy`, `Tree.Noisy`, the axioms.
 -/
 
 namespace SafeAgents

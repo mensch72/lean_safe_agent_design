@@ -1,10 +1,10 @@
-import Trial.Rules.ConstrainedExclusion
+import SafeAgents.Rules.ConstrainedExclusion
 import Trial.Rules.ReferenceIdle
 import Trial.Rules.ReferenceRoundDoorThree
 import Trial.Rules.ReferenceStartExist
 
 /-!
-# The versions in the whole model of the door (trial)
+# The versions in the whole model of the door
 
 `doorModel` (`Trial/Rules/ReferenceRoundDoor.lean`) is a finite model of the Round domain in which
 the robot's action matters at one state only: at the start it locks a door or keeps it open. There
@@ -20,8 +20,6 @@ the start version of the reference and the own version are the same equation.
   reference is not the long-term power at later states; **`startRef_reads_start`**: the choice at a
   later state changes when only the assistance values at the start change, although the later state
   and everything after it stay the same, (K5).
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

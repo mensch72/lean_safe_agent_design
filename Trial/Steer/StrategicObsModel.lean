@@ -5,7 +5,7 @@ import Trial.Steer.StrategicJoint
 import Trial.Steer.StrategicJointPrev
 
 /-!
-# Trial: the overseer as the player of a power model (plan task 4.5, part (A))
+# The overseer as the player of a power model (plan task 4.5, part (A))
 
 Observation 1 of the steerability note: the axioms for individual power speak of one player with a
 goal-conditioned policy, goals that are events, and fixed policies of all others, so they apply to

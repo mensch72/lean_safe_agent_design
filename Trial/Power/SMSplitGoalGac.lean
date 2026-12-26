@@ -1,7 +1,7 @@
 import Trial.Power.SMSplitGoalCover
 
 /-!
-# Trial: Splitting a wait with the goals kept: capabilities stay the same, so weak coverage holds
+# Splitting a wait with the goals kept: capabilities stay the same, so weak coverage holds
 
 * The capability of a reach goal in the split world, with the target false at the new states, is
   that of the original world at the old states (`split_gacBelow_old`, by induction on the rank
@@ -9,8 +9,6 @@ import Trial.Power.SMSplitGoalCover
   the original world at the destination of the move (`split_gac_mid`).
 * `gsit_gac`: the same for the policy of the split with the record while a human aims at a goal.
 * `goalSplitCoverage`: the split with the record has weak coverage (`GoalSplitCoverage`).
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

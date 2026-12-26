@@ -8,7 +8,7 @@ A situation of the Tick domain is a timed situation of the SemiMarkov domain (`l
 `SafeAgents/Power/Axioms/LevelCDead.lean`), and the race product of two such situations is that of
 the timed situations.  So the axioms of the SemiMarkov domain give those of the Tick domain
 (`axiomI7Z_of_SM`, `axiomI5aTick_of_SM`, `tickGACPowForm_of_SM`), and the contradictions of
-`SafeAgents/Power/Axioms/TickZ2.lean` hold there too (wave 12, task S3TC):
+`SafeAgents/Power/Axioms/TickZ2.lean` hold there too:
 
 * `not_axiomI7ZSM_of_axiomI5aSM`: (I7-Z) (`AxiomI7ZSM`) contradicts (I5a);
 * `not_axiomI7ZSM_of_logPowSM`: it contradicts formula (2).

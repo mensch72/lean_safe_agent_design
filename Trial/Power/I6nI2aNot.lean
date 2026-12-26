@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.SMFirstIPPowClaim
 import Trial.Power.SemiMarkovReadings
 
 /-!
-# Trial: Two claims that a pair of axioms of individual power exclude each other are false
+# Two claims that a pair of axioms of individual power exclude each other are false
 
 The two claims (`Trial/Power/SemiMarkovReadings.lean`, `Trial/Power/TickReadings.lean`) say
 that (I2a) and (I6n) do not both hold for a pair of objects that meets (I1a) and (I4b), realises
@@ -40,7 +40,7 @@ not of the power form.
 
 namespace SafeAgents
 
-/-- **`FindingI6nI2aSM` is false** (25 December 2026): the thin filter of `levelCEndGAC 1` and
+/-- **`FindingI6nI2aSM` is false**: the thin filter of `levelCEndGAC 1` and
 its largest capability meet every hypothesis of the claim, (I2a) and (I6n) (`I6nI2a.thin_sm`).
 The claim does not ask that the profiles `{1, 1, 0}`, `{1, 0, 0}` and `{1, 0}` of the argument
 of (M7) are realised; the repairs `findingI6nI2aSMZero` and `findingI6nI2aSMPow` hold.
@@ -50,7 +50,7 @@ theorem not_FindingI6nI2aSM : ¬ FindingI6nI2aSM := fun h =>
   have ⟨h1, h4, hs, hy, h111, h11, h2, h6⟩ := I6nI2a.thin_sm smGACPowForm_levelCEndGAC
   h _ _ h1 h4 hs hy h111 h11 ⟨h2, h6⟩
 
-/-- **`FindingI6nI2aTick` is false** (25 December 2026): the thin filter of `levelCEndGAC 1`
+/-- **`FindingI6nI2aTick` is false**: the thin filter of `levelCEndGAC 1`
 and its largest capability meet every hypothesis of the claim, (I2a) and (I6n)
 (`I6nI2a.thin_tick`).  The claim does not ask that the profiles `{1, 1, 0}`, `{1, 0, 0}` and
 `{1, 0}` of the argument of (M7) are realised; the repairs `findingI6nI2aTickZero` and

@@ -5,7 +5,7 @@ import SafeAgents.Power.Axioms.SMIPC01Claim
 import SafeAgents.Power.Axioms.SMIPC01LogClaim
 
 /-!
-# Trial: Two claims on the form of individual power on models with durations are false
+# Two claims on the form of individual power on models with durations are false
 
 Verdicts on `SMFirstTheoremIPSep` and `SMFirstTheoremIP` of `Trial/Power/SMLevels.lean` (step Y6
 of `notes/phase-a-g-semimarkov.md`, Section 6), and their repairs (ruling 112).  The counter-models
@@ -27,7 +27,7 @@ have the entry 5.
 * `SMFirstTheoremIPSepC01`, `SMFirstTheoremIPC01`: the repairs, with (C01) (`AxiomC01SM`, the
   capability in `[0, 1]` on the whole domain), which the counter-models fail
   (`SMLeak.not_axiomC01SM_leakC`). Both are proved and were moved verbatim at the merges
-  (wave 11, S3SH): to `SafeAgents/Power/Axioms/SMIPC01Claim.lean` and `SMIPC01LogClaim.lean`.
+  (S3SH): to `SafeAgents/Power/Axioms/SMIPC01Claim.lean` and `SMIPC01LogClaim.lean`.
 -/
 
 namespace SafeAgents

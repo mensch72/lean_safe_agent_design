@@ -4,8 +4,8 @@ import Trial.Rules.ProposalPlus
 /-!
 # The proposed rule with several overseers
 
-In `Trial/Rules/Proposal.lean` one human, the overseer, can stop the robot, and `M(s)` measures what
-this overseer cannot prevent. Let now several humans `o` be overseers, and let `M_o(s)` be the
+In `SafeAgents/Rules/Proposal.lean` one human, the overseer, can stop the robot, and `M(s)` measures
+what this overseer cannot prevent. Let now several humans `o` be overseers, and let `M_o(s)` be the
 measure for each of them (`Proposal.unpreventedBy`): what `o` cannot prevent alone, if all others
 act as the model predicts. An action changes these numbers. The change for `o` is
 
@@ -31,8 +31,6 @@ The first two are further costs of the rule. The third one is the old rule with 
   overseer may lose everything: see the example in `Trial/Rules/OverseersExample.lean`.
 
 The versions stand side by side; nothing is adopted (rulings 91, 109 and 119).
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

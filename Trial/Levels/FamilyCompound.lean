@@ -1,11 +1,11 @@
 import Trial.Levels.FamilyConsistent
-import Trial.Power.CompoundRec
+import SafeAgents.Power.CompoundRec
 
 /-!
-# Trial: a hierarchy of refinements as a family of models (plan task 6.1)
+# A hierarchy of refinements as a family of models (plan task 6.1)
 
-A hierarchy (`Trial/Power/Compound.lean`) is a tree of models in which a finer model takes over at
-the start of a stretch of its parent and hands back at its exits. It is a family in the sense of
+A hierarchy (`SafeAgents/Power/Compound.lean`) is a tree of models in which a finer model takes over
+at the start of a stretch of its parent and hands back at its exits. It is a family in the sense of
 `Family.lean`, with two kinds of hand-overs:
 
 * **entering**: at a state at which a child refines the stretch, the description passes to the

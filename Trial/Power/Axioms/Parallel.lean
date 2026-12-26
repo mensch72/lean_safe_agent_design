@@ -4,13 +4,13 @@ import Trial.Parallel.Clocks
 import Trial.Power.Axioms.FirstTheorems
 
 /-!
-# Trial: Composition axioms on general models, and two claims on individual power that are empty
+# Composition axioms on general models, and two claims on individual power that are empty
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Domains/Basic.lean` and
 `SafeAgents/Power/Axioms/Parallel.lean`. What stays here: the claims `FirstTheoremIPZ` and
 `FirstTheoremIPZRel`, both proved since (`firstTheoremIPZ`, `firstTheoremIPZRel`). Added on
-15 December 2026, for review (rule 37): the corrected statement `FirstTheoremIPZRel` of
+15 December 2026: the corrected statement `FirstTheoremIPZRel` of
 `notes/phase-a-gac-ip.md`, Section 7, with its axioms `AxiomI7ZGenRel` and `AxiomI7SGenRel` and its
 conclusion `IPPaperFormGenRel`. On 21 December 2026 `paperGAC` moved unchanged to
 `SafeAgents/Power/Axioms/PaperGAC.lean`, as part of the no-`sorry` closure of the proved I6 claims.
@@ -75,7 +75,7 @@ components.  With `h` relevant at a terminal state `x₁` that lies in `k` goals
 component with one terminal state `r` at which `μ h` has no goals and is not relevant, the pair
 has no goals for `h`, and (I7-S) and (I7-Z) give `F 0 = F (k f 1) + F 0` for every `k`, against
 `StrictMonoOn F (Set.Ioi 0)`; the finding is `FindingIPZEmpty` (`Trial/Power/Axioms/Counters.lean`,
-step T7).  Kept as stated (rule 37);
+step T7).  The claim is kept as it was stated;
 the corrected statement is `FirstTheoremIPZRel`.
 
 The claim has no parameters; inside it, the named hypothesis Q3 (`AdditiveOuter`) comes first,
@@ -169,7 +169,7 @@ def AxiomI7SGenRel (I : IPObject K) (𝒟 : GenDomain K) : Prop :=
         h (x₁, x₂, .fresh)
       = I.val W₁ H₁ π₁ h x₁ + I.val W₂ H₂ π₂ (μ h) x₂
 
-/-- **formula (2) for relevant humans** (added 15 December 2026, for review, rule 37):
+/-- **formula (2) for relevant humans**:
 `IPPaperFormGen` asked only of a human relevant at the state.  On `coverageDomain` such a human
 has a goal that contains the state, of capability 1 under `paperGAC` (`gac` is 1 in the goal),
 so the sum is at least 1 [by hand].  At a sum 0 formula (2) has no value (`log₂ 0` is undefined;
@@ -197,7 +197,6 @@ def IPPaperFormGenRel (C : GACObject ℝ) (I : IPObject ℝ) (𝒟 : GenDomain �
 (`notes/phase-a-gac-ip.md`, Section 7, the correction proposed there): `FirstTheoremIPZ` with
 (I7-Z) and (I7-S) asked only for humans relevant in both components (`AxiomI7ZGenRel`,
 `AxiomI7SGenRel`), and formula (2) concluded only for relevant humans (`IPPaperFormGenRel`).
-For review (rule 37).
 
 **Proved, but it holds emptily** (`FirstIPVerdictZEmpty.lean`, `FindingIPZRelEmpty`): no `I` of the
 separable form meets (I7-Zr) or (I7-Sr) on `coverageDomain`, since a product may match a mover

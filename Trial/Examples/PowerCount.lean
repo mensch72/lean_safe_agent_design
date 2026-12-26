@@ -1,9 +1,9 @@
 import SafeAgents.Power.Axioms.Common
 
 /-!
-# Trial: Power and long-term power without logarithms, for models in rounds
+# Power and long-term power without logarithms, for models in rounds
 
-Definitions for review (plan rule 37), written for the worked example
+Definitions, written for the worked example
 `Trial/Examples/PowerRound.lean` (Checkpoint 3).  They are the quantities of plan Section 3.3
 ("count-level quantity") taken without logarithms, with natural exponents, over any field:
 
@@ -17,7 +17,7 @@ Definitions for review (plan rule 37), written for the worked example
 The capability is a parameter `C`, so that the same definitions read the library's reference
 capability, a table of its values, or the quantity a later file defines.  The trajectories and
 the discounted sum are the library's (`RoundForm.restLaw`, `discSum`).  The logarithmic scales
-over `ℝ` are not touched here (question B1).  All statements are proved; no `sorry`.
+over `ℝ` are not touched here (question B1).  All statements are proved.
 -/
 
 namespace SafeAgents.PowerCount
@@ -30,7 +30,7 @@ variable {n : ℕ} {St Ar Ah Γ K : Type}
 goals of the human `h` of the `ζ`-th powers of the capabilities.  Why this form: it is the
 quantity inside the logarithm of the paper's `I_h`, and it stays in the field for natural `ζ`.
 It is the same sum as `RoundGACObject.powerCount` / `listPowSum` of
-`Trial/Power/IPPointwise.lean` (the bridging lemma is written there).
+`SafeAgents/Power/IPPointwise.lean` (the bridging lemma is written there).
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
   humans' actions, the goal labels and the scalars (implicit)

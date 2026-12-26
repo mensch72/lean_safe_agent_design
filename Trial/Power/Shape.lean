@@ -5,11 +5,11 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 /-!
-# Trial: Tests that metrics can be written as recursions on event game forms
+# Tests that metrics can be written as recursions on event game forms
 
 The specification is `notes/power-axiomatics.md`, Section 6.5, tests (S1) to (S5).  Every
 definition here is a shape test, not a definition of a metric; Phase A of Stage 3 does not use
-them.  The file changes nothing in the core and has no `sorry`.  A test *passes* if its statements
+them.  The file changes nothing in the core.  A test *passes* if its statements
 are written and proved against the core as it is.
 
 * **(S1) Holding times: pass.**  `timeIntegral` (the expected discounted time integral of a

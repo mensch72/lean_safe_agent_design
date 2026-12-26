@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.CountTreeModel
 import SafeAgents.Power.TrajCountPaths
 
 /-!
-# Trial: The tree of all sequences of labels
+# The tree of all sequences of labels
 
 `seqTree Lb k`: the tree whose nodes are the lists of at most `k` labels from `Lb`; the children of
 a list append one label. Let `P` be a function of the lists with `P([]) = 1` that is non-negative
@@ -10,8 +10,6 @@ and does not increase when a label is appended. With the aim probability `P(l ++
 the child `l ++ [o]` the path from the root to `l` has the probability `P(l)`
 (`sum_depthProbs_seqTree`), if there are at least two labels (an only child is reached surely).
 `Trial/Power/CountInfoC1.lean` uses this for the sequences of observations.
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

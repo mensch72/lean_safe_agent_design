@@ -3,7 +3,7 @@ import SafeAgents.Power.Axioms.SMSuffPMean
 import SafeAgents.Power.Axioms.SMExistsLEv
 
 /-!
-# Trial: Relabelling changes no level of power above the capability, on the general layer
+# Relabelling changes no level of power above the capability, on the general layer
 
 The candidate axioms of invariance above GAC on the abstract objects of the general layer
 (`IPObject` to `LPObject`, `CountObject`), and the proof that the forms of the library satisfy
@@ -21,7 +21,7 @@ file covers "states, events and goal labels" of the plan's sentence for all five
 * The five levels at once: `paperForms_axiomRelabel`, for every rule family invariant under
   relabelling, in particular the paper's (`RuleFamily.paper_relabelInvariant`).
 
-## Choices to revisit (for review)
+## Choices to revisit
 
 * The lists of the humans whose power counts are carried in order (`who' (f x) = (who x).map ρ.M`),
   as the menus are.

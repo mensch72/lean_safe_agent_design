@@ -72,8 +72,8 @@ def GoalSet.CapBelowVolume [LE K] (𝒢 : GoalSet Γ A X K) (cap : Γ → X → 
 ```
 
 Goals of the utility kind are a `GoalFamily` whose kind of meaning is designed in task 2.4
-(`UtilFamily` in `Trial/CIRL/Utility.lean`, not fixed); they carry no volume, and the prior over
-them belongs to `CIRL` (ruling 21).
+(`UtilFamily` in `SafeAgents/CIRL/Utility.lean`, not fixed); they carry no volume, and the prior
+over them belongs to `CIRL` (ruling 21).
 
 ## 3. The landing bound (Assumption A) and capability at most volume
 

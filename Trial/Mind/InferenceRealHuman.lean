@@ -1,7 +1,8 @@
-import Trial.Mind.InferenceRealInfo
+import SafeAgents.Mind.InferenceRealInfo
+import SafeAgents.Models.Goals
 
 /-!
-# Trial: Expected free energy of a person with a goal: when it ranks one action before another
+# Expected free energy of a person with a goal: when it ranks one action before another
 
 * **A believed behaviour for each goal.**  `efeGoalPolicy`: the sophisticated rule with the
   exponential law, one preference for each goal label, is a goal-conditioned policy model

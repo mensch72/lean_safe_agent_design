@@ -3,7 +3,7 @@ import Trial.Rules.RefAxiomsLevel
 import Trial.Rules.ConstrainedContinuity
 
 /-!
-# Which axioms on a reference exclude each other (trial)
+# Which axioms on a reference exclude each other
 
 Axioms of `Trial/Rules/RefAxioms.lean`. First what follows from what:
 
@@ -26,7 +26,7 @@ and `refTwoSteps_agree_iff`: (R1) to (R6) with (R11) leave the best or the worst
 soft reference cannot both count a group as one action and agree; `refReached_best_iff`: (R1),
 (R13) and (R14), the best action reaches it and no action exceeds it, leave the best action.
 
-**Status**: proved with the standard axioms only; no `sorry`; no new definition. Quoted for the own
+Quoted for the own
 version: `not_K1_K3_K4` and `not_K4_K6`, exclusions of axioms on the rule.
 -/
 

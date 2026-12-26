@@ -255,7 +255,7 @@ def AxiomT3b (P : RoundPPObject K) (T : RoundTPObject K) (𝒟 : RoundDomain K) 
 /-- **Axiom (T4), reading (T4a)** (the form `lim_{y→∞} Φ(x₁, …, xₙ, y) = Φ(x₁, …, xₙ)` on
 sequences): on realised sequences of the values of `P`, a further final value `y` changes `T`
 by less than `ε` once `y` is large enough.  The readings (T4b) and (T4c), on models, need an
-operation that adds a final state; the trial has none.  In a formula: if `TPAt xs v`, then for
+operation that adds a final state, which is not defined.  In a formula: if `TPAt xs v`, then for
 every `ε > 0` there is `B` such that `TPAt (xs ++ [y]) v'` with `y > B` gives `|v' − v| < ε`.
 
 * `K`: the scalars
@@ -488,14 +488,13 @@ def AxiomT8bh (T : RoundTPObject K) (𝒟 : RoundDomain K) : Prop :=
 
 /-! ### The corrected form (T8-S) -/
 
-/-- **(T8-S), single-human composition with a static component** (a new axiom beside the
-readings, from the user's review of 13 December 2026): for models with one human, who is
-counted, and a static second model, the value of a possible trajectory of the product
-(`RoundModel.prodStatic`), on which the second component stays at its state `t₂`, is the value
-of the trajectory of the first component plus the value of the one-state trajectory of `t₂`.
-No time horizon is asked.  In a formula: for admissible `(M₁, π₁)`, `(M₂, π₂)` with `M₂` static
-and `M₁ ⊗ M₂` (`prodStatic`) in `𝒟`, and a possible trajectory `(s₁, rest₁)` of `M₁`:
-`T((s₁, t₂), [(s, t₂) | s ∈ rest₁]) = T_{M₁}(s₁, rest₁) + T_{M₂}(t₂, [])`.
+/-- **(T8-S), single-human composition with a static component** (a new axiom beside the readings):
+for models with one human, who is counted, and a static second model, the value of a possible
+trajectory of the product (`RoundModel.prodStatic`), on which the second component stays at its
+state `t₂`, is the value of the trajectory of the first component plus the value of the one-state
+trajectory of `t₂`. No time horizon is asked.  In a formula: for admissible `(M₁, π₁)`, `(M₂, π₂)`
+with `M₂` static and `M₁ ⊗ M₂` (`prodStatic`) in `𝒟`, and a possible trajectory `(s₁, rest₁)` of
+`M₁`: `T((s₁, t₂), [(s, t₂) | s ∈ rest₁]) = T_{M₁}(s₁, rest₁) + T_{M₂}(t₂, [])`.
 
 * `K`: the scalars
 * `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order

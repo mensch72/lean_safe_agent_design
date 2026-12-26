@@ -23,7 +23,7 @@ the weight 1 and the laws of the model (`SemiMarkovModel.WF`), which the reading
 The variant with the laws of the models (`AxiomP4aSMWF`) holds for `smLdSumIP (levelCEndGAC ω) λ`
 and `ξ > 0` (`smWLogSumPP_axiomP4aSMWF`, `SafeAgents/Power/Axioms/SMSuffP4.lean`), and so does
 (P4a) as read, on every model with admissible situations (`smWLogSumPP_axiomP4aSM`,
-`SafeAgents/Power/Axioms/SMSuffP4Plain.lean`, wave 11).
+`SafeAgents/Power/Axioms/SMSuffP4Plain.lean`).
 -/
 
 namespace SafeAgents

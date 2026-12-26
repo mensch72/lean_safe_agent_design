@@ -2,7 +2,7 @@ import Trial.Power.RandNeededMix
 import Trial.Power.RandNeededSteady
 
 /-!
-# Trial: with random times one clause of the axiom on cuts follows from the others
+# With random times one clause of the axiom on cuts follows from the others
 
 The axiom (L2) on cuts is the conjunction of four clauses (`axiomCut_iff`). The first one says that
 two chance moves without a wait are one. **If waits may have any law, it follows from the other
@@ -23,8 +23,6 @@ sure move with the random time `D` to `y`.
    waits of length 1 lead away by at least a fixed amount each, as long as the value stays on one
    side of some level.
 4. By (L3) every finite set of values can be shifted into such an interval.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; no new definition.
 -/
 
 namespace SafeAgents

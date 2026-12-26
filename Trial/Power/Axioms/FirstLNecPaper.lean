@@ -2,23 +2,19 @@ import SafeAgents.Power.Axioms.FirstLNec
 import Trial.Power.Axioms.PaperP
 
 /-!
-# Trial: The EMPO paper's metrics meet the axioms that leave the form of long-term power open
+# The EMPO paper's metrics meet the axioms that leave the form of long-term power open
 
 `firstL_forms_not_selected` (`SafeAgents/Power/Axioms/FirstLNec.lean`, step X10 of
 `notes/phase-a-ptl-findings.md`) takes the objects `C`, `I`, `P`, `T` of the levels C to T as
 given, with (C2a) to (C5a), `IPLogForm`, (I7-S), `PPLogSumForm` and `TPThirdForm`. This file
 shows that such objects exist, so that the theorem is not empty: the EMPO paper's capability,
 individual power, present aggregate power and trajectory-specific power (`paperC`, `paperIP`,
-`paperPP`, `paperTP` of `Trial/Power/Axioms/Paper.lean`) meet every one of these hypotheses for
+`paperPP`, `paperTP` of `SafeAgents/Power/Axioms/Paper.lean`) meet every one of these hypotheses for
 `γ_h ∈ (0, 1)`, `ζ, ξ, η > 0` and `γ_r ∈ (0, 1)` (`firstLNecPaper_hyps`), and the conclusion of
 `firstL_forms_not_selected` holds for the paper's `T` (`firstLNecPaper_not_selected`;
 `firstLNecPaper_nonempty` for the bare existence). The forms are those of `ldSumIP`, `ldSumPP`
 and `paperT` with the factor 1: `I = ld ∑_g C^ζ`, `P = −ld ∑_h 2^(−ξ I_h)`,
 `T = −ld ∑_u γ_r^u 2^(−η P(s_u))`.
-
-It names the paper's formulas, so it stays in the trial (plan rule 37); it has no `sorry`.
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

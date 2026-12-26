@@ -1,7 +1,7 @@
-import Trial.Steer.StrategicForm
+import SafeAgents.Steer.StrategicForm
 
 /-!
-# Trial: the form of one robot's attainment steerability (plan task 4.5, part (A))
+# The form of one robot's attainment steerability (plan task 4.5, part (A))
 
 Proposition 1(a) of the steerability note, and the form of S⁺ in its Observation 1: a functional
 `S` of the capabilities of a robot's goals that satisfies (sI1) to (sI4), (sI6) and (sI7) is

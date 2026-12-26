@@ -4,7 +4,7 @@ import Mathlib.Probability.Moments.SubGaussian
 /-!
 # A player that stands for many humans: the mean power in place of the right value
 
-Plan task 6.6 (trial, for review). `oneValue ξ m` is the value of power that is right for the player
+Plan task 6.6. `oneValue ξ m` is the value of power that is right for the player
 that stands for all humans of `m` (`EntityValue.lean`). What is the error if the player gets the
 mean of their powers? In the following, all powers lie between `a` and `a + Δ`.
 
@@ -20,8 +20,7 @@ mean of their powers? In the following, all powers lie between `a` and `a + Δ`.
 
 The smallest power, and the errors over whole lives, are in `EntityLeast.lean`.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `meanPower`, `meanGap`.
+Definitions: `meanPower`, `meanGap`.
 -/
 
 namespace SafeAgents

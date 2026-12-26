@@ -1,18 +1,16 @@
 import Trial.Rules.ProposalStrict
 
 /-!
-# The tree of a play is well formed (trial)
+# The tree of a play is well formed
 
 The theorems of the responsibility library ask for well-formed trees (`GTree.WF`): the weights at a
 chance node are not negative and sum up to 1, and no information set occurs twice on one way.
 
 **`Proposal.robotTree_wf`**: the decision tree of a play of the proposed rule
-(`Trial/Rules/ProposalTree.lean`) is well formed, from every start state. No information set occurs
-twice, since the information sets are the states and the rank of the state falls in every round. So
-the theorems of the library on the variants 0 to 4 hold for the degrees in
+(`SafeAgents/Rules/ProposalTree.lean`) is well formed, from every start state. No information set
+occurs twice, since the information sets are the states and the rank of the state falls in every
+round. So the theorems of the library on the variants 0 to 4 hold for the degrees in
 `Trial/Rules/ProposalDegree.lean` and `Trial/Rules/ProposalStrict.lean`.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

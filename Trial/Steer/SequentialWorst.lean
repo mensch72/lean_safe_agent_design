@@ -1,9 +1,9 @@
-import Trial.Steer.SequentialProp3
+import SafeAgents.Steer.SequentialProp3
 
 /-!
-# Trial: the worst-path product on the image of the note's model (task 4.5 (B))
+# The worst-path product on the image of the note's model (task 4.5 (B))
 
-`notes/steerability.md`, Section 3; the objects are those of `Trial/Steer/Sequential.lean`.
+`notes/steerability.md`, Section 3; the objects are those of `SafeAgents/Steer/Sequential.lean`.
 Proved as stated there: `worstPath_toGame`, the stage operator `worstPathStaged` on the image has
 at a round state the value `worstPath`.  The image takes the minimum first over the robot's
 actions and then over the successors; the recursion of the model takes it once, over the support

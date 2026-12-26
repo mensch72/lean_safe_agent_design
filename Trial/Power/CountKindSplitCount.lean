@@ -1,10 +1,10 @@
 import Trial.Power.CountKindSplit
 
 /-!
-# Trial: When the count with durations does not see that a round has two sub-rounds
+# When the count with durations does not see that a round has two sub-rounds
 
-The counts of step G3 (`Trial/Power/CountSMCounts.lean`) on a model `M` and on a model `M'` that
-plays some rounds of `M` in two sub-rounds (`RoundModel.SubRounds`,
+The counts of step G3 (`SafeAgents/Power/CountSMCounts.lean`) on a model `M` and on a model `M'`
+that plays some rounds of `M` in two sub-rounds (`RoundModel.SubRounds`,
 `Trial/Power/CountKindSplit.lean`). `d` is the wait of the whole round, `u` the part of it at the
 second sub-round.
 
@@ -22,8 +22,6 @@ second sub-round.
 * **Every round counts 1** (`n2Count_subRound`): N2 counts the outcomes `y` as goals, with the term
   `a^ζ Σ_y q₁(y)^ζ`, and discounts the successors once more. So the unit-wait count depends on how
   finely the model resolves its rounds.
-
-**Status**: every claim is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

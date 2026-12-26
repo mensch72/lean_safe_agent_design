@@ -2,7 +2,7 @@ import Trial.Power.PolicyModelCommitForm
 import Trial.Power.PolicyModelTree1
 
 /-!
-# Trial: A commitment can gain if power is evaluated against an adversary: an example
+# A commitment can gain if power is evaluated against an adversary: an example
 
 Tree 1 of `Trial/Examples/Design.lean` with the robot committed to `toA` at `s1` and to `toB` at
 `s1p`: a component of the state restricts the menus (`EventGameForm.withCommitment`).  Power is

@@ -1,13 +1,13 @@
-import Trial.Steer.StrategicWeight
+import SafeAgents.Steer.StrategicWeight
 
 /-!
-# Trial: the six axioms of the fleet aggregate F are independent (plan task 4.5, part (A))
+# The six axioms of the fleet aggregate F are independent (plan task 4.5, part (A))
 
-`fleetSumForm_iff` (`StrategicFleetSuff.lean`) characterises the fleet aggregate F, up to a
-positive factor, by six axioms on the functionals of lists of arbitrary reals: (sP1a) anonymity,
-strict monotonicity, (sP3a) independence, (sP4b) weakest-link focus, (sP5n) delay invariance and
-(sP8) additivity for a single robot.  Here each of them is shown not to follow from the other
-five: for each there is a functional that violates it and satisfies the other five
+`fleetSumForm_iff` (`SafeAgents/Steer/StrategicFleetSuff.lean`) characterises the fleet aggregate F,
+up to a positive factor, by six axioms on the functionals of lists of arbitrary reals: (sP1a)
+anonymity, strict monotonicity, (sP3a) independence, (sP4b) weakest-link focus, (sP5n) delay
+invariance and (sP8) additivity for a single robot.  Here each of them is shown not to follow from
+the other five: for each there is a functional that violates it and satisfies the other five
 (`sixAxioms_independent`), and also the axioms of the note that are not among the six, in the
 strongest readings that the functional allows (the theorems `indep_…`):
 

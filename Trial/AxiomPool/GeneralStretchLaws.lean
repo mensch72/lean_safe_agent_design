@@ -3,7 +3,7 @@ import Trial.AxiomPool.FutureRates
 import Trial.AxiomPool.GeneralStretches
 
 /-!
-# The pool of axioms in general: stretches of time by chance (trial, for review)
+# The pool of axioms in general: stretches of time by chance
 
 `AxiomStretch` and `AxiomStretchChance` replace a sure stretch of time by another one that no human
 alone can tell apart from it. Here the stretch itself is a matter of chance: a law of lists of
@@ -25,8 +25,7 @@ exponent over chance than over time, whether two random stretches are equally go
 came before them. With one sure stretch on every course the two orders on the right need no
 condition (`stretchChance_verdicts`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `IsStretch`, `withStretch`, `AxiomStretchLaws`.
+Definitions: `IsStretch`, `withStretch`, `AxiomStretchLaws`.
 -/
 
 namespace SafeAgents

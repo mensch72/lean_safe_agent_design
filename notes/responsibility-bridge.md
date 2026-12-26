@@ -38,7 +38,7 @@ not in this step. 9. Findings. 10. Result.
 
 There are three trial files. None of them changes the core, the library or any other trial file.
 
-- `Trial/Resp/Unfold.lean`: the unfolding of a finite model into `Responsibility.GTree` (the
+- `SafeAgents/Resp/Unfold.lean`: the unfolding of a finite model into `Responsibility.GTree` (the
   extensive-form view of L16), with its statements and the toy model's view.
 - `Trial/Resp/Embed.lean`: the embedding of a tree into an event game form, the properties of the
   image, and the round trip.
@@ -54,9 +54,9 @@ Section 8.6; `NAMES.md` 4.2). Local `open Responsibility (GTree Path Step OwnerM
 section is the most that is used.
 
 **What of `Trial/CoreSketch/Views.lean` is superseded** (deleted on 26 December 2026, batch 73;
-its set-valued operator is in `Trial/Aspiration/Sets.lean`). This step does not edit that file. Once
-the trial files of this step are in the repository, two parts of it are superseded, and the main
-session removes them later (`NAMES.md` 6, item 12):
+its set-valued operator is in `SafeAgents/Aspiration/Sets.lean`). This step does not edit that file.
+Once the trial files of this step are in the repository, two parts of it are superseded, and the
+main session removes them later (`NAMES.md` 6, item 12):
 - the copy `TreeTarget` (`Ix`, `Sig`, `GTree`, `countLabel`, `wfB`, `leaves`, `mkChance`,
   `mkAmbiguity`);
 - the section `EventGameForm` built on it (`occLabels`, `treeSig`, `treeOwner`, `unfold`,
@@ -78,7 +78,7 @@ K is a linearly ordered field (`[Field K] [LinearOrder K] [IsStrictOrderedRing K
 `[DecidableEq K]`, as in `Views.lean` (Section 5). The definitions need only `Field K` and
 `DecidableEq K`.
 
-### 1.1 Declarations of `Trial/Resp/Unfold.lean`
+### 1.1 Declarations of `SafeAgents/Resp/Unfold.lean`
 
 | Proposed name | Type, in words | Source |
 |---|---|---|
@@ -467,7 +467,7 @@ name is used.
   `Tree`, `ListMinMax`, `Likelihood`, `InfoModel`, `Values`, `RF`, `Transform/Ctx`,
   `Transform/Local`, `Axioms/Basic`, `Axioms/Axioms` and `Results/Convention`. The import for
   `GTree.PosProb` depends on question Q1.
-- `Embed.lean`: `Trial.Resp.Unfold` only. `SigHom`, `relabel`, `mapO`, `Ctx`, `Reindex` and
+- `Embed.lean`: `SafeAgents.Resp.Unfold` only. `SigHom`, `relabel`, `mapO`, `Ctx`, `Reindex` and
   `Path.outcome?` are in that closure.
 - `Examples.lean`: `Trial.Resp.Embed`, `Responsibility.Examples.Fig1`, `Fig1cd`,
   `Counterexamples` and `Climate`, each of which imports only `RF`.
@@ -486,7 +486,7 @@ long and approach the size of the whole library. The imported modules contain no
   the imported library modules as dependencies. The library keeps its own options
   (`autoImplicit` true), and the trial files keep `autoImplicit` false.
 - `scripts/gate.sh`: none.
-- `Audit/Sketch.lean`: add `import Trial.Resp.Unfold`, `Trial.Resp.Embed` and
+- `Audit/Sketch.lean`: add `import SafeAgents.Resp.Unfold`, `Trial.Resp.Embed` and
   `Trial.Resp.Examples` once they are free of `sorry`. The audit selects declarations by the
   module root `Trial`, so the library's declarations are not audited there; their audit is
   `AuditResponsibility`, which this step does not build.
@@ -660,8 +660,8 @@ argument of the embedding, and the examples compute with reading (a).
 
 | File | Lines | Imports | `sorry` | Check time |
 |---|---|---|---|---|
-| `Trial/Resp/Unfold.lean` | 1166 | `SafeAgents.Examples.Toy`, `Responsibility.Results.Convention` | 0 | 7 s |
-| `Trial/Resp/Embed.lean` | 1091 | `Trial.Resp.Unfold` | 1 | 7 s |
+| `SafeAgents/Resp/Unfold.lean` | 1166 | `SafeAgents.Examples.Toy`, `Responsibility.Results.Convention` | 0 | 7 s |
+| `Trial/Resp/Embed.lean` | 1091 | `SafeAgents.Resp.Unfold` | 1 | 7 s |
 | `Trial/Resp/Examples.lean` | 303 | `Trial.Resp.Embed`, `Responsibility.Examples.Fig1`, `Fig1cd`, `Counterexamples`, `Climate` | 0 | 9 s |
 
 Each file passes `scripts/check.sh` (`autoImplicit` off) with no error and no warning other than
@@ -739,7 +739,7 @@ alias, and a term built from the library's constructors is shown with the librar
 necessary (`roundTrip_needs`) and sufficient. Since 25 December 2026 the theorem is
 `roundTrip_renaming` in `EmbedRoundTrip.lean`, and `Embed.lean` has no `sorry` left. The correctness
 of the unfolding for likelihoods and for the probabilities of reaching a node (plan, task 4.1) is
-proved in `Trial/Resp/UnfoldLike.lean`, `UnfoldAttain.lean` and `UnfoldReach.lean`
+proved in `SafeAgents/Resp/UnfoldLike.lean`, `UnfoldAttain.lean` and `UnfoldReach.lean`
 (`like_treeView`, `range_like_treeView`, `nodeProb_treeView`), for a well-formed model and a policy,
 with ambiguity resolved per history. The text below is the state of phase 2.*
 

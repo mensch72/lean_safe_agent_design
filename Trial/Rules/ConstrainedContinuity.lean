@@ -1,7 +1,7 @@
 import Trial.Rules.ConstrainedVerdictsNoFun
 
 /-!
-# Trial: If the reference is people's true long-term power, the rule cannot be continuous
+# If the reference is people's true long-term power, the rule cannot be continuous
 
 Statement 3 of the work on constrained rules, the counterpart for (K6): with two actions no version
 of the reference meets (K4), "the reference is the long-term power that people have at `s`", and
@@ -17,8 +17,6 @@ solutions with the reference `x₀ + 1` the probability reaches `y₁` at `X = 3
 `k/4` and `3k/4` the branches overlap, and every choice among the solutions jumps somewhere. In
 words: the robot's own likely choice of `a` lowers the level against which the loss under `a`
 counts.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

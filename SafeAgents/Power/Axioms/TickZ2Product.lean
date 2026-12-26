@@ -6,7 +6,7 @@ import SafeAgents.Models.Domains.Parallel.SemiMarkovProductProof
 
 The race product of two gadgets of `SafeAgents/Power/Axioms/TickZ2Gadget.lean` along the identity
 matching (`Z2Gadget.par`), the first with an event of duration 1 and the second with an event of
-duration 0: the products of (I7-Z) and (P8-Z) (wave 12, task S3TC).
+duration 0: the products of (I7-Z) and (P8-Z).
 
 * `Z2Gadget.par_isTick`, `Z2Gadget.par_isPolicy`: the product meets the clauses of the Tick
   domain, for every state of the product and not only for the states that a start state reaches.

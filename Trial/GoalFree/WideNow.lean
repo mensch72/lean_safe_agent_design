@@ -1,7 +1,7 @@
 import Trial.GoalFree.WideFinite
 
 /-!
-# Power without goals: prospects with one plan and without a wait (trial, for review)
+# Power without goals: prospects with one plan and without a wait
 
 The upper bound of `WideUpper.lean` compares a prospect with one in which the outcome comes by
 itself, now, with a density that has finitely many values. Here the power of such a prospect is
@@ -14,8 +14,6 @@ bounded.
 * `FiveOn.nowAlone_le`: a metric that meets the five axioms gives the first no more power than the
   second. For the first comes from the second by a change that nobody steers: within a level the
   outcome is drawn according to the volume.
-
-**Status**: no definition for review, only means of proof; no `sorry`.
 -/
 
 namespace SafeAgents

@@ -1,8 +1,8 @@
 import Trial.Power.BirthsTimeVerdicts
-import Trial.Power.WholeLowReal
+import SafeAgents.Power.WholeLowReal
 
 /-!
-# Trial: births and deaths over time, on hierarchies
+# Births and deaths over time, on hierarchies
 
 `Hierarchy.flow` makes a course of events of every timed hierarchy, so the axioms that hold in
 `BirthsTime.lean` hold on hierarchies. This file shows the converse direction, for the axioms that
@@ -13,8 +13,6 @@ has at `s` in the course of events. So the counterexamples of `BirthsTimeVerdict
 statements about such values, occur in hierarchies, **with the powers and the lives as given data**:
 nobody has a goal in the model built here, so nothing is said about whether powers that are computed
 from goals take these values.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

@@ -1,7 +1,7 @@
-import Trial.Power.WholeCountIff
+import SafeAgents.Power.WholeCountIff
 
 /-!
-# Trial: for each axiom of the count, a count that meets all the others
+# For each axiom of the count, a count that meets all the others
 
 The examples for the independence of the twelve axioms of `CountAxioms`; the theorem is
 `countAxioms_independent` in `Trial/Power/WholeCountIndep.lean`.
@@ -29,8 +29,6 @@ In each of them a waypoint of volume 1 that is reached at once with the probabil
 count `x` after it, adds `c^ζ g(x)` with `ζ ≥ 0` and `g` strictly increasing (`exceptData_gate`, in
 the same file as the theorem). So the examples can be combined with axioms that speak of such a
 gate.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

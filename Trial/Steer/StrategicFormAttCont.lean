@@ -1,13 +1,13 @@
 import Trial.Steer.StrategicFormAtt
 
 /-!
-# Trial: continuity is not needed for the attainment form (plan task 4.5, part (A))
+# Continuity is not needed for the attainment form (plan task 4.5, part (A))
 
 `attForm_iff` (`StrategicFormAtt.lean`) requires continuity, as the steerability note does in (sI2).
 This file derives it from strict monotonicity, (sI1), (sI3), (sI4) and (sI7)
 (`attAxioms_iff_mono`).  So continuity follows from the other axioms in all characterisations of
-this strand: F on all reals (`StrategicFleetShift.lean`), F⁰ and the prevention form
-(`StrategicFleetZeroCont.lean`), and the attainment form.
+this strand: F on all reals (`SafeAgents/Steer/StrategicFleetShift.lean`), F⁰ and the prevention
+form (`Trial/Steer/StrategicFleetZeroCont.lean`), and the attainment form.
 
 Away from capabilities 0 a common factor moves the functional by a known amount, which gives the
 continuity.  The point is a jump when a capability leaves 0 (`AttAxiomsMono.no_jump`).  Suppose that

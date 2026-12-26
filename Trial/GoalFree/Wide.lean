@@ -1,14 +1,14 @@
 import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
-import Trial.GoalFree.ProspectsUnique
+import SafeAgents.GoalFree.ProspectsUnique
 import Trial.GoalFree.WideCells
 
 /-!
-# Trial: Power without goals for any set of outcomes: definitions, and a list of six axioms
+# Power without goals for any set of outcomes: definitions, and a list of six axioms
 
-A prospect (`Prospects.lean`) has finitely many outcomes. In a *wide prospect* the outcomes may be
-the points of a region, or any other set with a volume: a measure on the outcomes. A plan gives the
-law of the outcome together with its time. A single outcome may then have the volume 0, and no plan
-may reach a set of volume 0 with a positive chance.
+A prospect (`SafeAgents/GoalFree/Prospects.lean`) has finitely many outcomes. In a *wide prospect*
+the outcomes may be the points of a region, or any other set with a volume: a measure on the
+outcomes. A plan gives the law of the outcome together with its time. A single outcome may then have
+the volume 0, and no plan may reach a set of volume 0 with a positive chance.
 
 The metric is `widePower ζ r`: `(1/ζ) log₂ ∫ m^ζ dv`. Here `v` is the volume, and `m` is the density
 of the least measure that lies above the discounted laws of the outcome under all plans
@@ -22,15 +22,13 @@ says that nothing came.
 The axioms (`WideAxioms`):
 
 * finitely many outcomes give a real number (`WideAxioms.real`), and there the five axioms of
-  `Prospects.lean` hold (`WideAxioms.five`);
+  `SafeAgents/GoalFree/Prospects.lean` hold (`WideAxioms.five`);
 * power is what finite descriptions show: the supremum of the powers over all of them
   (`WideAxioms.seen`).
 
 `WideForm.lean` shows that these axioms hold exactly for `widePower ζ r` with `1 ≤ ζ` and `0 ≤ r`.
 `WideNoise.lean` shows for all wide prospects that a change of the outcome that nobody steers does
 not raise this power. `WideExample.lean` has an example: placing a marker on a line.
-
-**Status**: definitions for review; no `sorry`.
 -/
 
 namespace SafeAgents

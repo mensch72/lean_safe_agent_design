@@ -1,8 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Trial.Power.PolicyModel
+import SafeAgents.Power.PolicyModel
 
 /-!
-# The tie rule by action volume, and the limit of soft rules (trial; plan task 3.6)
+# The tie rule by action volume, and the limit of soft rules (plan task 3.6)
 
 Ruling 64: in models with weighted actions the default tie rule at β_r = ∞ puts on each best
 action a probability proportional to its volume; without weights this is the uniform distribution,

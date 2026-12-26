@@ -1,7 +1,7 @@
 import Trial.AxiomPool.Transfers
 
 /-!
-# Transfers of own long-term power (trial, for review)
+# Transfers of own long-term power
 
 As `Transfers.lean`, but now with a human's **own long-term power** in the place of the power in one
 situation. It is read as the metric itself sees it (`alone`).
@@ -24,8 +24,7 @@ situation. It is read as the metric itself sees it (`alone`).
 For `ξ ≠ η` the metric of the note does not read lives only through their own long-term power, so a
 transfer that raises it in one form lowers it in another.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: the three axioms.
+Definitions: the three axioms.
 -/
 
 namespace SafeAgents

@@ -1,7 +1,7 @@
 import SafeAgents.Power.Axioms.FirstTSCCore
 
 /-!
-# Joining two levels: soft maximum, maximum, and their mirror images (trial)
+# Joining two levels: soft maximum, maximum, and their mirror images
 
 The real-number core of `Trial/Rules/RefAxiomsSoftMax.lean`. If a group of actions counts as one
 action with the group's reference as its level, a reference that reads levels only is given by one
@@ -17,7 +17,7 @@ the join of `n` levels 0 is a multiple of `log n` (`JoinOn.copies_log`), since i
 into sums and rises with `n`; so the join is known for all levels that are logarithms of fractions,
 and it is monotone (`JoinOn.eq_soft_of_pos`). The case `0 ⊕ 0 < 0` is the mirror image.
 
-**Status**: proved with the standard axioms only; no `sorry`. New definitions: `JoinOn`,
+New definitions: `JoinOn`,
 `softJoin`, `joinCopies`, devices of the proof.
 -/
 

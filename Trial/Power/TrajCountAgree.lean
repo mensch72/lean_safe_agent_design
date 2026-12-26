@@ -1,9 +1,9 @@
-import Trial.Power.TrajCount
+import SafeAgents.Power.TrajCount
 
 /-!
-# Trial: The weighted count of trajectories is the sum over the goals, for a natural exponent
+# The weighted count of trajectories is the sum over the goals, for a natural exponent
 
-The weighted trajectory count `HumanModel.trajCount` (`Trial/Power/TrajCount.lean`) at a state
+The weighted trajectory count `HumanModel.trajCount` (`SafeAgents/Power/TrajCount.lean`) at a state
 `x` is the integral, over the trajectory goal set at the finest resolution
 (`GoalSet.trajectory W (fun s y => decide (y = s)) p₀`: the goals are the lists of states of
 positive importance), of the contributions of the goals, with the boundary values 0.
@@ -19,11 +19,6 @@ positive importance), of the contributions of the goals, with the boundary value
   exponent `ζ ≥ 1`, over every field with a linear order (no law of the model beyond the rank
   law and policies on the menus is used).
 * `HumanModel.trajCount_hasIntegral_unweighted`: with volume 1 the count is `∑_g C(g)^ζ`.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; the statements stay
-in `Trial/` because the definitions they name are for review.
-
-The trial imports `Trial.Power.TrajCount`.
 -/
 
 namespace SafeAgents

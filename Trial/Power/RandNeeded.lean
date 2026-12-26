@@ -1,16 +1,16 @@
-import Trial.Power.RandLow
+import SafeAgents.Power.RandLow
 import Trial.Power.WholeLowRivalsB
 
 /-!
-# Trial: Axioms on a move with random time: cutting a wait and monotony do not follow from others
+# Axioms on a move with random time: cutting a wait and monotony do not follow from others
 
-The list on one move, `LowAxiomsUnit` with `AxiomLawOnly` (`RandLow.lean`), says that only the joint
-law of the time and of the later value counts. `WholeLowIndep.lean` has examples for moves with
-sure times, but most of them read the description of the move in branches. This file,
-`RandNeededRules.lean` and `RandNeededChance.lean` give examples that read the joint law only. So
-each of them meets all clauses of the list but the one that is named, `AxiomLawOnly` included.
-Two conditions of the list follow from the others: see `RandNeededSteady.lean` and
-`RandNeededCuts.lean`.
+The list on one move, `LowAxiomsUnit` with `AxiomLawOnly` (`SafeAgents/Power/RandLow.lean`), says
+that only the joint law of the time and of the later value counts. `Trial/Power/WholeLowIndep.lean`
+has examples for moves with sure times, but most of them read the description of the move in
+branches. This file, `RandNeededRules.lean` and `RandNeededChance.lean` give examples that read the
+joint law only. So each of them meets all clauses of the list but the one that is named,
+`AxiomLawOnly` included. Two conditions of the list follow from the others: see
+`RandNeededSteady.lean` and `RandNeededCuts.lean`.
 
 * `integral_timeLaw_kernel`, `lawOnly_of_kernel`: an average over the branches of the mean of a
   function of the time and of the later value is an average over the joint law. This gives
@@ -25,8 +25,6 @@ With the rule `−log₂ E[(1 − a(D)) 2^(−P) + a(D) 2^(−L′)]` there are 
 | (L2) a wait may be cut in two | `(E e^(−D) + E e^(−2 D)) / 2` | `rand_cutWait_needed` |
 | (L4) in each later value | `P(D = 0)`: only what comes at once counts | `rand_monoLater_needed` |
 | (L4) in the present power | 1: only the end counts | `rand_monoPower_needed` |
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; no new definition.
 -/
 
 namespace SafeAgents

@@ -2,7 +2,7 @@ import Trial.Ambiguity.WorstCase
 import SafeAgents.Power.Axioms.ParPathLaw
 
 /-!
-# Ambiguity about whole trajectories: one hidden choice at the start (trial; plan task 4.6)
+# Ambiguity about whole trajectories: one hidden choice at the start (plan task 4.6)
 
 Often it is not known which of finitely many models `F ϑ` is right, and there is no probability over
 them.  The models share the signature and the states and differ in their laws.  This is not
@@ -19,14 +19,13 @@ trajectory.  This file reduces it to ambiguity at one move.
   every metric that is a function of the path law has the value that it has in `F ϑ`.
 * `hidden_expect`: if the ambiguity agent chooses at random, the mean of a function of the history
   is the mean of the means in the models.
-* `hidden_isLeast`, `hidden_core_isLeast`: **hence the least mean over all resolutions, random or not, is the least mean
-  over the models `ϑ`**; to know it, one evaluates each model once.
+* `hidden_isLeast`, `hidden_core_isLeast`: **hence the least mean over all resolutions, random or
+  not, is the least mean over the models `ϑ`**; to know it, one evaluates each model once.
 
 What this does not give is a best *policy* against the worst `ϑ`: see
 `Trial/Ambiguity/RobustEx.lean`.
 
-**Status**: definitions and theorems for review (plan rule 37); note: `notes/ambiguity.md`.  No
-`sorry`.
+**Status**: definitions and theorems; note: `notes/ambiguity.md`.
 -/
 
 namespace SafeAgents.Ambiguity

@@ -2,12 +2,12 @@ import Trial.Power.RandNeededCount
 import Trial.Power.WholeMetricRival
 
 /-!
-# Trial: a family of counts for durations with any law, and which conditions each member meets
+# A family of counts for durations with any law, and which conditions each member meets
 
-The counterpart of `WholeCountFamily.lean` for data whose times of arrival may have any law. The
-members are `f (1 + ∑ α_y^β v_y^α B(μ_y) g(x_y))` over the waypoints `y`, with the weight `α_y` of
-the action, the volume `v_y`, the law `μ_y` of the time of arrival and the count `x_y` after it
-(`timeFam`).
+The counterpart of `SafeAgents/Power/WholeCountFamily.lean` for data whose times of arrival may have
+any law. The members are `f (1 + ∑ α_y^β v_y^α B(μ_y) g(x_y))` over the waypoints `y`, with the
+weight `α_y` of the action, the volume `v_y`, the law `μ_y` of the time of arrival and the count
+`x_y` after it (`timeFam`).
 
 * `TimeFamCond` has a condition on `(f, g, β, α, B)` for each of the nine axioms on the count that
   are left (`TimeCountClause`); `timeFam_holds`: under this condition the member meets the axiom.
@@ -16,7 +16,7 @@ the action, the volume `v_y`, the law `μ_y` of the time of arrival and the coun
 
 `RandNeededCountRivals.lean` takes the examples from this family.
 
-**Status**: every theorem is proved in Lean, with the standard axioms only. Definitions for the
+Definitions for the
 proofs: `timeFam`, `TimeFamBase`, `TimeFamCond`.
 -/
 

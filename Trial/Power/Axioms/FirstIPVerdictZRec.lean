@@ -1,9 +1,9 @@
 import Trial.Power.Axioms.Parallel
 
 /-!
-# Trial: General models in which the records of the humans obey their laws, and an empty claim
+# General models in which the records of the humans obey their laws, and an empty claim
 
-For review (rule 37).  `coverageDomain` asks nothing of the record's policies `H.cond` and
+`coverageDomain` asks nothing of the record's policies `H.cond` and
 `H.joint`, under which the capability is evaluated (`HumanModel.aimed`), so capabilities
 outside `[0, 1]` occur there (`coverageDomain_cap_any`, `FirstIPVerdictZCap.lean`), where
 `IPSeparableGen` says nothing of the inner function.  The repair asks the laws of the record

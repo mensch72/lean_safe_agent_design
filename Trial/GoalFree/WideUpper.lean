@@ -1,7 +1,7 @@
 import Trial.GoalFree.WideWaits
 
 /-!
-# Power without goals: no more power than the metric (trial, for review)
+# Power without goals: no more power than the metric
 
 Let `Y` meet the five axioms on a class of wide prospects to which all bounded ones belong, and let
 `ζ` and `r` be the numbers that it shows on prospects with finitely many outcomes. Here
@@ -21,8 +21,6 @@ the one of the best plans.
 * `FiveOn.compare`: the comparison.
 * `FiveOn.le_simple`: the bound by a density with finitely many values that leaves a little room.
 * `FiveOn.le_widePower`: the bound by the metric.
-
-**Status**: no definition for review, only means of proof; no `sorry`.
 -/
 
 namespace SafeAgents

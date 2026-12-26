@@ -1,11 +1,11 @@
-import Trial.AxiomPool.ChannelsNumbers
-import Trial.AxiomPool.GeneralRounds
+import SafeAgents.AxiomPool.ChannelsNumbers
+import SafeAgents.AxiomPool.GeneralRounds
 
 /-!
-# The pool of axioms without goals: split and separate landings in a game (trial, for review)
+# The pool of axioms without goals: split and separate landings in a game
 
-`ChannelsSplit.lean` and `ChannelsNumbers.lean` state three axioms for a choice in one round. Here
-they are stated for a game of several rounds, with any games after the landings.
+`SafeAgents/AxiomPool/ChannelsSplit.lean` and `ChannelsNumbers.lean` state three axioms for a choice
+in one round. Here they are stated for a game of several rounds, with any games after the landings.
 
 | Axiom | the note's metric, for `ζ > 0` and every `r` | another version |
 |---|---|---|
@@ -26,8 +26,7 @@ they are stated for a game of several rounds, with any games after the landings.
 
 Each axiom implies the one for one round (`splitRounds_oneRound`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Tree.SplitUp`, `Tree.Added`, the axioms.
+Definitions: `Tree.SplitUp`, `Tree.Added`, the axioms.
 -/
 
 namespace SafeAgents

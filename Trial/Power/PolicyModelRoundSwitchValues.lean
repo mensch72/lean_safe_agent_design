@@ -1,10 +1,10 @@
 import SafeAgents.Power.EmbeddingRank
-import Trial.Power.Axioms.PaperC
-import Trial.Power.LPBellman
+import SafeAgents.Power.Axioms.PaperC
+import SafeAgents.Power.LPBellmanPaper
 import Trial.Power.PolicyModelRoundSwitchRounds
 
 /-!
-# The values of the switching basis on the Round domain (trial; plan task 3.6, ruling 74 (c))
+# The values of the switching basis on the Round domain (plan task 3.6, ruling 74 (c))
 
 For a model `M` of the Round domain and `ρ = 1`, the values of the switching basis
 (`RoundModel.switchingValue`: `switchValue` on the form of `M`, the change drawn once per round with

@@ -3,7 +3,7 @@ import Trial.Power.SemiMarkovExamples
 import Trial.Power.SemiMarkovReadings
 
 /-!
-# Trial: The EMPO paper's formulas do not change if the state also counts the rounds
+# The EMPO paper's formulas do not change if the state also counts the rounds
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Domains/RoundCopy.lean` and

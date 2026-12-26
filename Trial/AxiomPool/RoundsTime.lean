@@ -1,7 +1,7 @@
-import Trial.AxiomPool.Rounds
+import SafeAgents.AxiomPool.Rounds
 
 /-!
-# The pool of axioms: waiting (trial, for review)
+# The pool of axioms: waiting
 
 Axioms on what happens to the power of one person if everything comes later. The wait can be written
 in two ways: the time until the first waypoints grows (`Tree.delay`), or the wait is a move of its
@@ -28,8 +28,7 @@ the first way describes the wait as a part of the move that follows.
 order is kept exactly if `D (δ + a) D b = D (δ + b) D a`; this holds for `e^(−r d)` and fails for
 `1/(1 + d)`. A discount for each event instead of each unit of time fails `AxiomCutRound`.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Tree.countBy`, `Tree.powerBy`, `Timeline` and its three metrics, the axioms.
+Definitions: `Tree.countBy`, `Tree.powerBy`, `Timeline` and its three metrics, the axioms.
 -/
 
 namespace SafeAgents

@@ -2,7 +2,7 @@ import Trial.AxiomPool.Agree
 import Trial.AxiomPool.FutureRates
 
 /-!
-# The pool of axioms in general: stretches of time and the future, with chance (trial, for review)
+# The pool of axioms in general: stretches of time and the future, with chance
 
 Three more axioms of this folder on time were stated for sure courses of events. Here they are
 stated for every prospect, with numbers of humans; the old ones follow.
@@ -29,8 +29,7 @@ exact conditions without chance (`FutureLives.lean`) are needed too: for `ξ ≠
 at most the gain is given up holds for these two orders at most for `D = 0`
 (`LivesSure.future_fair_iff`). Whether they are enough with chance is not proved.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: the three axioms, `StaysExchanged` and `StretchReplaced`.
+Definitions: the three axioms, `StaysExchanged` and `StretchReplaced`.
 -/
 
 namespace SafeAgents

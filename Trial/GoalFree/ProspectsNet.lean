@@ -1,7 +1,7 @@
 import Trial.GoalFree.ProspectsFamilyList
 
 /-!
-# Prospects with fixed times are close to situations (trial, for review)
+# Prospects with fixed times are close to situations
 
 Steps on the way to `ProspectsAgree.lean`. A prospect all of whose outcomes have a fixed time each
 (`Prospect.timed`) differs from a situation in two respects: there may be infinitely many plans, and
@@ -14,7 +14,7 @@ in the chances (`exists_net`), and it can be shown at a bounded cost that nothin
 times `X` is, up to a constant that does not depend on the prospect, at most `Y` of the choice
 between the prospect and one sure outcome.
 
-**Status**: proved with the standard axioms only; no `sorry`. New definitions, devices of the
+New definitions, devices of the
 proof: `Prospect.timed`, `Prospect.shown`.
 -/
 

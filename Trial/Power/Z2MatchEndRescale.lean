@@ -1,12 +1,12 @@
 import Trial.Power.Z2MatchEndMap
 
 /-!
-# Trial: With whole time steps, formula (2) holds for a rescaled capability
+# With whole time steps, formula (2) holds for a rescaled capability
 
 `TickZ2CDtEndMatch` is false (`Trial/Power/Z2MatchEndNot.lean`): with (CD-t) on the Tick domain the
 capability is `C = G(E a^τ)` with a `G` that need not be a power, and formula (2) for `C` would make
 it one.  Under the same hypotheses formula (2) holds for a changed capability `H(C)`
-(`exists_rescaled_paperForm`; wave 12, second round of task S3TI): there is `H`, continuous and
+(`exists_rescaled_paperForm`): there is `H`, continuous and
 strictly increasing on `[0, 1]` with `H 0 = 0` and `H 1 = 1`, such that
 
 * `H(C)` has the power form, `H(C) = (E a^τ)^s`;

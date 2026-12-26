@@ -1,7 +1,7 @@
 import Trial.Power.PolicyModelChange
 
 /-!
-# Trial: Capability before and after a change to a harmful policy: two first facts
+# Capability before and after a change to a harmful policy: two first facts
 
 Theorems on `switchValue` of `Trial/Power/PolicyModelChange.lean` (rulings 69 (d) and 74 (c)).
 

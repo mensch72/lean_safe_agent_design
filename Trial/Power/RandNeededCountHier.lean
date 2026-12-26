@@ -2,12 +2,12 @@ import Trial.Power.RandNeededCountFan
 import Trial.Power.RandNeededCountList
 
 /-!
-# Trial: nothing can be left out of the shorter list for durations with any law
+# Nothing can be left out of the shorter list for durations with any law
 
-`timeMetricAxioms_iff_unique` (`RandMetricSure.lean`) characterises the complete metric of the
-published note on hierarchies with random durations by the axioms `TimeMetricAxioms`. By
-`timeMetricAxioms_iff_short` (`RandNeededCount.lean`) the 25 conditions of `TimeMetricClause` say
-the same: 28 conditions without three that follow from the rest.
+`timeMetricAxioms_iff_unique` (`SafeAgents/Power/RandMetricSure.lean`) characterises the complete
+metric of the published note on hierarchies with random durations by the axioms `TimeMetricAxioms`.
+By `timeMetricAxioms_iff_short` (`Trial/Power/RandNeededCount.lean`) the 25 conditions of
+`TimeMetricClause` say the same: 28 conditions without three that follow from the rest.
 
 So the shorter list holds exactly for the note's metric (`timeMetricShort_iff_unique`).
 
@@ -25,8 +25,7 @@ functions and has the values of the note's metric shows `Φ` on every list of da
 (`exists_timeData`), `f` on every count, `Ψ` on every profile and `R` on every law of a move at
 every present power. So the four functions are those of the note.
 
-**Status**: every theorem is proved in Lean, with the standard axioms only. A definition for review:
-`partsMetric`.
+Definition: `partsMetric`.
 -/
 
 namespace SafeAgents
@@ -38,7 +37,7 @@ variable {A Ar : Type}
 
 /-! ### Metrics on hierarchies that follow four functions -/
 
-/-- **The metric that follows the four functions** (for review).
+/-- **The metric that follows the four functions**.
 
 * `A`, `Ar`: the actions of the players and of the robot (implicit)
 * `p₀`: the yardstick, the weight of volume 1

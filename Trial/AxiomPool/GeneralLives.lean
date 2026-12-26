@@ -4,7 +4,7 @@ import Trial.AxiomPool.OverTime
 import Trial.Power.BirthsMoment
 
 /-!
-# The pool of axioms in general: whole lives with chance (trial, for review)
+# The pool of axioms in general: whole lives with chance
 
 Four axioms of this folder on several humans were stated for worlds without chance, or for one
 moment. Here they are stated for every prospect, with numbers of humans. The old ones follow;
@@ -37,8 +37,7 @@ last, so there it meets the first (`LivesSure.transferLives`) and the last axiom
 numbers; with chance it meets them only for `ξ = θ`. For `timeChanceHumans` the two axioms in the
 middle need `η ≤ ξ` in any case; whether they need `η ≤ θ ≤ ξ` is not proved here.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: the four axioms and `momentOf`.
+Definitions: the four axioms and `momentOf`.
 -/
 
 namespace SafeAgents

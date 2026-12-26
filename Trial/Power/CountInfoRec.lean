@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.CountWeightedAx
 import Trial.Power.CountInfoFork
 
 /-!
-# Trial: Observed states as events: two axioms on the count agree only for exponent 1
+# Observed states as events: two axioms on the count agree only for exponent 1
 
 What the axioms force when the waypoints of a trajectory goal are the observed states
 (`Trial/Power/CountInfoObs.lean`; `notes/phase-a-g-semimarkov.md`, Section 5.4), at unit waits.
@@ -23,8 +23,6 @@ The two situations of the proof share one world: from 0 the round leads to 1 or 
   `1 + a^ζ (1 + a^ζ)`.
 
 They agree only for `2 (½)^ζ = 1`.
-
-**Status**: proved in Lean, with the standard axioms only; the axioms are definitions for review.
 -/
 
 namespace SafeAgents

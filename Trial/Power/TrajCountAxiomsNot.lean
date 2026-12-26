@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.CountTreeExamples
 import Trial.Power.TrajCountSmallTrees
 
 /-!
-# Trial: axioms of the EMPO paper that the weighted trajectory count does not satisfy (task 3.2 (b))
+# Axioms of the EMPO paper that the weighted trajectory count does not satisfy (task 3.2 (b))
 
 The claims are false as stated and kept as propositions, each with its refutation on a small model.
 
@@ -21,9 +21,6 @@ The claims are false as stated and kept as propositions, each with its refutatio
   trajectory of the synchronous product is not a pair of trajectories.
 
 The models are models of the Round domain; `RoundModel.trajPowerAt` reads them.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; the statements stay
-in `Trial/` because the claims are for review.
 -/
 
 namespace SafeAgents

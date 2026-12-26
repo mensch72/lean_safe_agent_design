@@ -1,13 +1,13 @@
 import Trial.Power.WholeLowTopSat
-import Trial.Power.WholeMetricNumbers
+import SafeAgents.Power.WholeMetricNumbers
 
 /-!
-# Trial: the complete weighted metric with long-term power ∞ at the edge
+# The complete weighted metric with long-term power ∞ at the edge
 
-`WholeMetricIff.lean` characterises the weighted metric of the published note for real values of the
-long-term power at the edge of a hierarchy. The note also names the setting `V̄_L = 0`: the world
-ends at the model's horizon, and no powerlessness follows. Its long-term power at the edge is `∞`.
-This file admits that value.
+`SafeAgents/Power/WholeMetricIff.lean` characterises the weighted metric of the published note for
+real values of the long-term power at the edge of a hierarchy. The note also names the setting `V̄_L
+= 0`: the world ends at the model's horizon, and no powerlessness follows. Its long-term power at
+the edge is `∞`. This file admits that value.
 
 * `HierMetricTop`: a power metric whose long-term power reads, and has, values in `WithTop ℝ`, the
   reals with `⊤ = ∞`. The other three levels are as in `HierMetric`.
@@ -18,8 +18,6 @@ This file admits that value.
   **`metricAxiomsTop_iff_unique`**: with exactly one choice of its six numbers.
 * `MetricAxiomsTop.finite`, `MetricAxiomsTop.coe_finite`: with real values at the edge such a metric
   is real, and is a metric of the main theorem for real values. So the case `∞` needs no new number.
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents
@@ -224,7 +222,7 @@ theorem metricLTop_coe [Fintype H] {Hy : Hierarchy ℝ ℝ H A Ar ι St} (hT : H
 
 /-! ### Power metrics whose long-term power may be infinite -/
 
-/-- **A power metric on hierarchies whose long-term power may be `∞`** (for review): as
+/-- **A power metric on hierarchies whose long-term power may be `∞`**: as
 `HierMetric`, but `L` reads values in `WithTop ℝ` at the edge and has values there.
 
 * `A`: the players' actions
@@ -250,7 +248,7 @@ it is `∞`, which the axioms exclude, `MetricAxiomsTop.coe_finite`).
 * `A`, `Ar`: the actions (implicit)
 * `M`: the metric
 
-The result is a power metric in the sense of `WholeMetric.lean`. -/
+The result is a power metric in the sense of `SafeAgents/Power/WholeMetric.lean`. -/
 noncomputable def HierMetricTop.finite (M : HierMetricTop A Ar) : HierMetric A Ar where
   V := M.V
   I := M.I
@@ -284,7 +282,7 @@ def HierMetricTop.Same (M M' : HierMetricTop A Ar) : Prop :=
         M.P H ι St Hy Vbar = M'.P H ι St Hy Vbar ∧
           ∀ Lbar, M.L H ι St Hy Vbar Lbar = M'.L H ι St Hy Vbar Lbar
 
-/-- **The axioms on `L`, where its values may be `∞`** (for review): (L0), at the edge `L` is the
+/-- **The axioms on `L`, where its values may be `∞`**: (L0), at the edge `L` is the
 given value, and elsewhere it is a function `R` of the present power `P` and of the joint law of the
 wait and of the later `L`; and `R` meets `TopAxioms`.
 
@@ -301,7 +299,7 @@ def AxiomsLongTop (M : HierMetricTop A Ar) : Prop :=
         ∀ s, ¬ Hy.IsEdge s → M.L H ι St Hy Vbar Lbar s =
           R (M.P H ι St Hy Vbar s) (Hy.nextDataTop (M.L H ι St Hy Vbar Lbar) s)
 
-/-- **The axioms on the complete metric, where long-term power may be `∞`** (for review): those of
+/-- **The axioms on the complete metric, where long-term power may be `∞`**: those of
 `MetricAxiomsUnit` on `V`, `I` and `P`, and `AxiomsLongTop`.
 
 * `A`, `Ar`: the actions (implicit)

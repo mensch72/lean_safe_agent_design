@@ -5,7 +5,7 @@ import SafeAgents.Power.Axioms.CountGraph
 # Step G3 on models: the chain of four states, and the equations of the split
 
 Technical devices of the step G3 of `notes/phase-a-g-semimarkov.md`, Section 5.3, read on models
-(the statements are in `Trial/Power/CountSM.lean`). Nothing here carries a meaning of its own.
+(the statements are in `SafeAgents/Power/CountSM.lean`). Nothing here carries a meaning of its own.
 
 * **The chain** `0 → 1 → 2 → 3` (`chain4Tree`) and its tree model with the aim probabilities 1
   (`chain4Model`): it lies in the domain of acyclic graphs (`chain4_singletonDag`), its only

@@ -4,8 +4,8 @@ import SafeAgents.Power.Axioms.LevelCOpsAdm
 # Claim: the operations on models of the Tick domain keep admissibility
 
 The statements `TickModel.delay_sit_adm`, `TickModel.failRisk_sit_adm` and
-`TickModel.randWait_sit_adm` of the selection of the level-C form (ruling 101), moved here
-verbatim when proved, with the operations they speak of (`TickModel.failRisk`,
+`TickModel.randWait_sit_adm` of the selection of the level-C form (ruling 101),
+with the operations they speak of (`TickModel.failRisk`,
 `TickModel.shiftCopy`, `TickModel.randWait`, `TickModel.randWaitPolicy`).  None asks the laws
 `M.WF` of the model: admissibility gives the three laws that the image reads
 (`TickModel.levelCAdm_laws_of_adm`).

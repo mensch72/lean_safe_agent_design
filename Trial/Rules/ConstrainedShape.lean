@@ -1,13 +1,13 @@
-import Trial.Rules.ConstrainedForm
-import Trial.Rules.ConstrainedVerdictsYes
+import SafeAgents.Rules.ConstrainedForm
+import SafeAgents.Rules.ConstrainedVerdictsYes
 
 /-!
-# Trial: Fourteen axioms on rules constrained by long-term power do not force the exponential form
+# Fourteen axioms on rules constrained by long-term power do not force the exponential form
 
 The version `stateLevel` of the family, whose reference is a component of the state, meets twelve of
 the axioms (K1) to (K14), three of them in the reading `used` (`stateLevel_meets`). `LevelAxioms`
 lists them. Do they force that the rule at a given reference is of the exponential form `kinkRule`
-of `Trial/Rules/ConstrainedForm.lean`? The answer is no.
+of `SafeAgents/Rules/ConstrainedForm.lean`? The answer is no.
 
 * **`bentRule`**: the family with the shortfall `d` replaced by `d + d²`. It is `stateLevel` read at
   bent levels: a level `ℓ` below the reference `r` counts as `ℓ − (r − ℓ)²`, in the penalty and in
@@ -19,11 +19,8 @@ of `Trial/Rules/ConstrainedForm.lean`? The answer is no.
 * **`not_axiomsForceForm`**: so the closed claim `AxiomsForceForm` is false.
 
 For comparison, every version of the family has the form at every reference (`family_hasForm`). By
-hand: the changed rule meets (K15) and (K17) of `Trial/Rules/ConstrainedForm.lean` at a given
+hand: the changed rule meets (K15) and (K17) of `SafeAgents/Rules/ConstrainedForm.lean` at a given
 reference and breaks (K16), that below the target only differences of levels count.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. The definitions are
-for review (plan rule 37).
 -/
 
 namespace SafeAgents.Constrained

@@ -2,7 +2,7 @@ import Trial.AxiomPool.Agree
 import Trial.AxiomPool.OverTime
 
 /-!
-# The pool of axioms in general: time, with chance (trial, for review)
+# The pool of axioms in general: time, with chance
 
 Four axioms of this folder on time were stated for worlds without chance, or for a sure next
 situation. Here they are stated for every prospect and for every law of the next situation and of
@@ -24,8 +24,7 @@ the wait until it, with numbers of humans; the old ones follow.
 Without chance `humansTimeChance` meets the first two for every `θ`, and the two orders over the
 time of lives for `ξ = η`; so with chance the axioms say more.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: the four axioms and `IsWaitMean`.
+Definitions: the four axioms and `IsWaitMean`.
 -/
 
 namespace SafeAgents

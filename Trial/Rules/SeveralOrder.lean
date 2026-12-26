@@ -1,15 +1,15 @@
-import Trial.Rules.SeveralVersions
+import SafeAgents.Rules.SeveralVersions
 
 /-!
-# Trial: Rules for which only the share of the margin that an action leaves counts
+# Rules for which only the share of the margin that an action leaves counts
 
-`SeveralVersions.lean` has two versions of a rule with several constraints near the critical level.
-In the first the factors of assistance and of the other constraints are constant and the penalty on
-a loss of long-term power is `K/m`, where `m` is the margin (`stayFactors`); it is the only one in
-which only the share of the margin counts that an action leaves (`stay_iff`). In the second
-everything else gives way and the penalty stays finite (`yieldFactors`). This file has the axioms
-that single out the second, each with its exact condition on the factors; the characterisation is in
-`SeveralOrderForm.lean`.
+`SafeAgents/Rules/SeveralVersions.lean` has two versions of a rule with several constraints near the
+critical level. In the first the factors of assistance and of the other constraints are constant and
+the penalty on a loss of long-term power is `K/m`, where `m` is the margin (`stayFactors`); it is
+the only one in which only the share of the margin counts that an action leaves (`stay_iff`). In the
+second everything else gives way and the penalty stays finite (`yieldFactors`). This file has the
+axioms that single out the second, each with its exact condition on the factors; the
+characterisation is in `Trial/Rules/SeveralOrderForm.lean`.
 
 | axiom | in words | exact condition |
 |---|---|---|
@@ -26,8 +26,7 @@ for so many units; `τ(m)` says how strict the rule is, and the axiom leaves it 
 on `factors_of_order`: if assistance counts, the order of the scores of all actions fixes the
 factors up to a common multiple.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `scoreOf`, `shareFactors`, `SharesOrder`, `SamePenalty`, `SameOthers`, `AssistCounts`,
+Definitions: `scoreOf`, `shareFactors`, `SharesOrder`, `SamePenalty`, `SameOthers`, `AssistCounts`,
 `PowerCounts`.
 -/
 

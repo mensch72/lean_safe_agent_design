@@ -1,8 +1,9 @@
 # Errors of discretised and of truncated models (plan tasks 6.3 and 7.4)
 
 Status: 25 December 2026. Everything below that names a Lean theorem is proved in
-`Trial/Levels/Discrete*.lean` or `Trial/Measurable/Truncate*.lean`; [by hand] marks what is not.
-Decimal numbers are rounded values of the exact expressions beside them.
+`Levels/Discrete*.lean` in `SafeAgents/` and `Trial/` or `Measurable/Truncate*.lean` in
+`SafeAgents/` and `Trial/`; [by hand] marks what is not. Decimal numbers are rounded values of the
+exact expressions beside them.
 
 Notation: `Λ` is the rate of a clock or a bound of the rates, `ω` the discount rate, `δ` the length
 of a step, `T` a horizon, `n` a number of events, `V` the exact value of a metric, and `V_δ` its

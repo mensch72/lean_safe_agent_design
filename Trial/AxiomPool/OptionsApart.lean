@@ -2,7 +2,7 @@ import Trial.AxiomPool.OptionsNamed
 import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 
 /-!
-# The pool of axioms: options that are drawn apart (trial, for review)
+# The pool of axioms: options that are drawn apart
 
 `AxiomFurther` (`Options.lean`) moves one of two options away from the other. If the goals read the
 own act too, this can lower power, as the option that moves can become less reliable. Here both
@@ -19,8 +19,7 @@ The second verdict is for two landings or more.
 It excludes a human who chooses blindly (`blind_not_drawnApart`), and the number of different
 options.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Menu.drawn` and the axiom.
+Definitions: `Menu.drawn` and the axiom.
 -/
 
 namespace SafeAgents

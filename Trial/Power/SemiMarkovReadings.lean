@@ -16,7 +16,7 @@ import Trial.Power.Axioms.Parallel
 import Trial.Power.TickReadings
 
 /-!
-# Trial: The EMPO paper's formulas and five claims on axioms of power, on models with durations
+# The EMPO paper's formulas and five claims on axioms of power, on models with durations
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Power/Axioms/SemiMarkovReadings.lean`. What stays here: claims
@@ -111,7 +111,7 @@ every duration that the domain has.  The argument [a sketch] (`notes/phase-a-gac
 Section 8) applies the lottery representation to the steps of duration 0, whose values fill
 `[0, 1]`, and the logarithmic equation, after a change of variable, to the factors of the sure
 steps (`a_d = a^d`); both enter as named hypotheses (plan rule 8a), `QuasiArithRepLottery` and
-`AdditiveOuter` (added 15 December 2026).
+`AdditiveOuter`.
 
 The claim has no parameters; inside it, the named hypotheses Q1 for lotteries
 (`QuasiArithRepLottery`) and Q3 (`AdditiveOuter`) come first, then for every capability object
@@ -119,7 +119,7 @@ The claim has no parameters; inside it, the named hypotheses Q1 for lotteries
 part (`AxiomC1cSM`, `AxiomC2aSM`, `AxiomC3tSM`, `AxiomC4tSM`, `AxiomC5aSM`).  Its conclusion is
 the form of (S4), `SMGACForm C`.
 
-Status (wave 9): holds emptily, since no object meets (C1c), (C2a) and (C5a) on the timed part
+Status: holds emptily, since no object meets (C1c), (C2a) and (C5a) on the timed part
 (`not_axiomsC1cC2aC5aSM`); proved so as `smFirstTheoremGAC` (`Trial/Power/LevelCEnd.lean`), and
 restated with the steps read at the end of the event as `SMFirstTheoremGACEnd`. -/
 def SMFirstTheoremGAC : Prop :=
@@ -148,7 +148,7 @@ def FindingI6nI2aSM : Prop :=
 
 /-! ### Level P (unit weights) -/
 
-/-- **formula (2) on the domain** (added 15 December 2026, for review, rule 37):
+/-- **formula (2) on the domain**:
 `I = λ ld ∑ C^ζ` with `λ > 0` and `ζ > 1` on every realised profile, the conclusion of `SMZ2`
 (with (I5a)); the form of the level I below the claims of the level P (plan task 3.8 (d)), as
 `IPPaperForm` is on the Round domain.
@@ -164,7 +164,7 @@ def SMIPPaperForm (C : GACObject ℝ) (I : IPObject ℝ) : Prop :=
     v = lam * Real.logb 2 (m.map fun a => a ^ ζ).sum
 
 /-- **(M8) at level P on the domain**, as a claim: (P5a) with (A-P) leaves `f^P` affine or
-exponential.  Stated on the forms below (plan task 3.8 (d); added 15 December 2026):
+exponential.  Stated on the forms below (plan task 3.8 (d)):
 `SMGACPowForm`, with one `a` for every human, so that a wait scales every capability of every
 counted human alike, and `SMIPPaperForm`, under which it moves every `I_h` by the same `δ < 0`
 (`notes/tick-domain.md`, Section 3.3, (M8); `notes/semi-markov-domain.md`, Section 6.1, (S5)).
@@ -189,7 +189,7 @@ def FindingP5aExpSM : Prop :=
 
 /-! ### (I7-Z), (PE3) and (P8-Z) on the timed part -/
 
-/-- **the sum form at the pairs of (I7-Z)** (added 15 December 2026, for review, rule 37): at the
+/-- **the sum form at the pairs of (I7-Z)**: at the
 states of the proviso of every `ParAdm` race product of admissible timed situations, the power
 of a counted human of the first component is `F (∑ f(C))` over its goals in the product.
 `SMIPSumForm` gives this only where the product is admissible (`Adm`: weak coverage at every
@@ -217,7 +217,7 @@ def SMIPSumFormPar (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ) : 
 
 /-- **(M13), (PE3) on the domain**, as a claim.  The outer function is fixed by the logarithmic
 equation, as in step 3 of (M13) (`notes/tick-domain.md`, Section 3.6), which enters as the named
-hypothesis `AdditiveOuter` (plan rule 8a; added 15 December 2026).  Added the same day
+hypothesis `AdditiveOuter` (plan rule 8a).  Added the same day
 (`notes/phase-a-gac-ip.md`, Section 12): the level C as the form `SMGACPowForm` (plan task
 3.8 (d)), under which the capabilities at the pair multiply, `C^(g₁ × g₂) = C^(g₁) · C^(g₂)`
 [by hand]; and the sum form at the `ParAdm` products of `AxiomI7ZSM`, `SMIPSumFormPar`, since
@@ -237,15 +237,14 @@ def SMZ2 : Prop :=
     ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧ ∀ (m : Multiset ℝ) (v : ℝ), SMIPAt C I m v →
       v = lam * Real.logb 2 (m.map fun a => a ^ ζ).sum
 
-/-- **the relation `P = Ψ(I)` at the pairs of (P8-Z)** (added 15 December 2026, for review, rule
-37): at the states of the proviso of every `ParAdm` race product of admissible timed situations
-with unit weights and one counted human, the aggregate is `Ψ` of the individual power.  A
-relation asked at admissible situations (`Adm`) gives this only where the product is admissible,
-which a `ParAdm` product need not be; as `SMIPSumFormPar` at the level I.
-In a formula: for admissible timed situations `σ₁`, `σ₂` with unit weights, a matching `μ`, `κ`
-whose race product is admissible (`ParAdm`), the single counted human `h` of `σ₁` and a pair `(x₁,
-r)` of the proviso (`DecidedPairSM`): `P(x₁, r, fresh) = Ψ(I_h(x₁, r, fresh))` in the product
-`σ₁.par σ₂ μ κ`.
+/-- **the relation `P = Ψ(I)` at the pairs of (P8-Z)**: at the states of the proviso of every
+`ParAdm` race product of admissible timed situations with unit weights and one counted human, the
+aggregate is `Ψ` of the individual power.  A relation asked at admissible situations (`Adm`) gives
+this only where the product is admissible, which a `ParAdm` product need not be; as `SMIPSumFormPar`
+at the level I. In a formula: for admissible timed situations `σ₁`, `σ₂` with unit weights, a
+matching `μ`, `κ` whose race product is admissible (`ParAdm`), the single counted human `h` of `σ₁`
+and a pair `(x₁, r)` of the proviso (`DecidedPairSM`): `P(x₁, r, fresh) = Ψ(I_h(x₁, r, fresh))` in
+the product `σ₁.par σ₂ μ κ`.
 
 * `I`: the individual power object over ℝ (level I)
 * `P`: the aggregate object over ℝ (level P)
@@ -260,7 +259,7 @@ def SMPPOfIPPar (I : IPObject ℝ) (P : PPObject ℝ) (Ψ : ℝ → ℝ) : Prop 
 
 /-- **(M13), (P8-Z) on the domain**, as a claim: with one counted human, if the aggregate is a
 function `Ψ` of the individual power and (P8-Z) holds, the aggregate is `μ I`.  Stated on the
-forms below (plan task 3.8 (d); added 15 December 2026): `SMGACPowForm` and `SMIPPaperForm`,
+forms below (plan task 3.8 (d)): `SMGACPowForm` and `SMIPPaperForm`,
 under which the individual powers at the states of the proviso fill the line and those of the
 second component an interval `(0, λ)` (`notes/tick-domain.md`, Section 3.6) [a sketch]; and the
 relation at the `ParAdm` products of `AxiomP8ZSM`, `SMPPOfIPPar`, since the relation asked here

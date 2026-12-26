@@ -2,9 +2,9 @@ import Trial.Rules.ProposalPick
 import Trial.Rules.ProposalExampleTwo
 
 /-!
-# Tea or salad: which of the two solutions is picked (trial)
+# Tea or salad: which of the two solutions is picked
 
-In this example the user's formula, with the robot's own values as references, has a solution that
+In this example the proposed formula, with the robot's own values as references, has a solution that
 takes the safe way and one that blocks the garden door (`home_own_two` in
 `Trial/Rules/ProposalExampleTwo.lean`). A pick says which of them is meant
 (`Trial/Rules/ProposalPick.lean`).
@@ -16,8 +16,6 @@ probability above 0.86. For each of the two picks there is exactly one such beha
 **On the way** (`home_mute_le`): no solution of the formula switches off the microphone with a
 probability above 1/4, although switching it off for sure would count as no loss for a robot that
 is going to do so.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained
@@ -50,7 +48,7 @@ theorem exp_lt_line {y : ℝ} (h1 : 4 / 3 < y) (h2 : y ≤ 10) : Real.exp (y - 8
 
 /-- **No solution often switches off the microphone.**
 
-* `p`, `hp`: a behaviour that follows the user's formula in the example
+* `p`, `hp`: a behaviour that follows the proposed formula in the example
 
 The result is a probability of at most 1/4. -/
 theorem home_mute_le {p : HomeSt → HomeAct → ℝ} (hp : home.Obeys homeB homeOwn p) :
@@ -139,7 +137,7 @@ theorem home_later {p p' : HomeSt → HomeAct → ℝ}
     linarith
   | done m x => exact Bool.noConfusion (show true = false from hs)
 
-/-- **What the two picks do in the example.** Of all solutions of the user's formula, the one with
+/-- **What the two picks do in the example.** Of all solutions of the proposed formula, the one with
 the greatest long-term power takes the safe way with a probability above 2/3. The one with the least
 long-term power blocks the garden door with a probability above 0.86.
 

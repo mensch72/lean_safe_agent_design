@@ -16,7 +16,7 @@ namespace SafeAgents
 
 /-- **The log-sum form of the aggregate on the SemiMarkov domain** (the restatement of
 `FirstTheoremPRoundSum`; `notes/phase-a-g-semimarkov.md`, Section 3.4). **Status**: [proved]
-(`smFirstTheoremPSum`, wave 11): (P4a) speaks of the situations of models of the type
+(`smFirstTheoremPSum`): (P4a) speaks of the situations of models of the type
 `SemiMarkovModel`; the models with one terminal state in every goal (`SMLat.latModel`) realise
 the profiles of whole goal counts `{λ ld j}` with a bystander of any power `λ ld k`
 (`SMLat.latLimAt`), and that suffices: the Round steps carry with (P4a) at those profiles
@@ -39,7 +39,7 @@ def SMFirstTheoremPSum : Prop :=
     SMPPLogSumForm I P
 
 /-- **The log-sum form of the aggregate, with (P4a) on well-formed models** (ruling 112, a
-variant of `SMFirstTheoremPSum`). **Status**: [proved] (`smFirstTheoremPSumWF`, wave 11):
+variant of `SMFirstTheoremPSum`). **Status**: [proved] (`smFirstTheoremPSumWF`):
 `SMLat.logSumForm`; the models of the proof are well-formed (`SMLat.latModel_wf`,
 `SMLat.latAdd_wf`).
 
@@ -75,7 +75,7 @@ theorem smFirstTheoremPSum : SMFirstTheoremPSum :=
       (axiomP4aSMWF_of_axiomP4aSM hP4) hP5
 
 /-- **The log-sum form of the aggregate, with (C01)** (ruling 112, a variant of
-`SMFirstTheoremPSum`). **Status**: [proved] (`smFirstTheoremPSumC01`, wave 11):
+`SMFirstTheoremPSum`). **Status**: [proved] (`smFirstTheoremPSumC01`):
 `smFirstTheoremPSum`, with (C01) unused.
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries

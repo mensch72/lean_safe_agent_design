@@ -1,4 +1,4 @@
-import Trial.GoalFree.HierComplete
+import SafeAgents.GoalFree.HierComplete
 import Trial.GoalFree.ProspectsNeeded
 import Trial.GoalFree.ProspectsNeededPlans
 import Trial.GoalFree.ProspectsNeededPeople
@@ -6,11 +6,12 @@ import Trial.Power.RandNeededChance
 import Trial.Power.RandNeededCuts
 
 /-!
-# Trial: a list without redundant axioms, for groups with prospects and for moves with random times
+# A list without redundant axioms, for groups with prospects and for moves with random times
 
-`HierAxioms Φ R` (`HierComplete.lean`) has seventeen axioms: five on prospects for one human alone,
-four on groups, eight on the rule for one move. The axiom (L2) on cuts has four clauses
-(`WholeLow.axiomCut_iff`), so these are twenty conditions. Three of them follow from the others:
+`HierAxioms Φ R` (`SafeAgents/GoalFree/HierComplete.lean`) has seventeen axioms: five on prospects
+for one human alone, four on groups, eight on the rule for one move. The axiom (L2) on cuts has four
+clauses (`WholeLow.axiomCut_iff`), so these are twenty conditions. Three of them follow from the
+others:
 
 * that the powers of two unrelated prospects add up (`Prospect.AxiomOneAfterOther`), from the axiom
   that a common further prospect for everybody adds its value (`oneAfterOther_of_alike`);
@@ -36,7 +37,7 @@ The examples:
 
 `HierNeeded.lean` carries this over to metrics on hierarchies.
 
-**Status**: every theorem is proved in Lean, with the standard axioms only. Definitions for review:
+Definitions:
 `HierClause`, `HierClause.Holds`.
 -/
 
@@ -47,7 +48,7 @@ open MeasureTheory WholeAgg WholeLow WholeMetric GoalFree
 /-! ### The shorter list -/
 
 /-- **The conditions of the shorter list** for a value `Φ` of groups and a rule `R` for one move, by
-name (for review). They are the axioms of `HierAxioms` without the two that follow from the others;
+name. They are the axioms of `HierAxioms` without the two that follow from the others;
 the axiom (L2) on cuts is there by its clauses, without the one that follows. `HierClause.Holds`
 says what each name means. -/
 inductive GoalFree.HierClause
@@ -87,7 +88,7 @@ inductive GoalFree.HierClause
   /-- moves, (L7): only the joint law of the time and of the later value counts -/
   | lawOnly
 
-/-- **A condition of the shorter list holds** (for review).
+/-- **A condition of the shorter list holds**.
 
 * `Φ`: the value of a group
 * `R`: the rule for one move

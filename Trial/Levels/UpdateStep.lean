@@ -1,13 +1,14 @@
-import Trial.Levels.BracketRead
+import SafeAgents.Levels.BracketRead
 
 /-!
-# Trial: one refinement inside a whole coarse model (task 6.5)
+# One refinement inside a whole coarse model (task 6.5)
 
 A coarse acyclic model has one designated step whose continuation is known only through an input; a
 sub-model beneath the step is the refinement.
 
 * `subOpt`: the value at the step when movers of the sub-model optimise too, state by state;
-  `subValue`, `subGuar` and `subCeil` of `Revision.lean` are cases of it (`subOpt_cases`).
+  `subValue`, `subGuar` and `subCeil` of `SafeAgents/Levels/Revision.lean` are cases of it
+  (`subOpt_cases`).
 * Exactness, `optValue_subInput`: if the sub-model is closed by a fixed policy, its own input
   `subInput` gives every coarse state the refined value, for a linear metric under a fixed policy
   (no optimiser) and also with optimisers in the coarse model.
@@ -45,7 +46,8 @@ def subOpt [Semiring K] [LinearOrder K] (Gs : EventGameForm Ss Xs K Ds) (entry :
     (Rs : StepReading Ss Xs K) (f : X → K) : K :=
   entry.expect (Gs.optValue σs (fun s => f (exit s)) lows highs Rs)
 
-/-- the value, the guarantee and the ceiling of `Revision.lean` are cases of `subOpt`.
+/-- the value, the guarantee and the ceiling of `SafeAgents/Levels/Revision.lean` are cases of
+`subOpt`.
 
 * `[Semiring K]`, `[LinearOrder K]`: `K` is a semiring; `K` is linearly ordered
 * `Ss`, `Xs`, `Ds`, `X`, `K`, `Gs`, `entry`, `exit`, `σs`, `f`: as in `subOpt`

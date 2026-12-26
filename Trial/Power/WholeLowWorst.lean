@@ -1,7 +1,7 @@
 import Trial.Power.WholeLowRivals
 
 /-!
-# Trial: a share of the expectation and a share of the largest value
+# A share of the expectation and a share of the largest value
 
 A device for `WholeLowWorstRule.lean`, where rules for long-term power give extra weight to the
 worst branch. For a law with finitely many outcomes:
@@ -12,8 +12,6 @@ worst branch. For a law with finitely many outcomes:
   its behaviour at sure outcomes, images, affine functions and mixtures of two outcomes
 * `mem_support_map`, `mem_support_bind`: what occurs in an image, and in two steps in a row, when no
   weight is negative
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

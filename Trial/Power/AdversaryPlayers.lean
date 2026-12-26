@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.Bases
 import SafeAgents.Power.Axioms.PaperGAC
 
 /-!
-# The worst case over whom?  Two versions of the adversarial basis (trial; plan task 4.6)
+# The worst case over whom?  Two versions of the adversarial basis (plan task 4.6)
 
 A capability "against the worst behaviour of the AI players" is the least capability over their
 policies.  If the model has an ambiguity agent, there are two versions:
@@ -20,8 +20,7 @@ Both stand side by side; which of the two a metric uses is part of its definitio
 * `adversarial_is_players_at_worst`: the first is the second at the ambiguity agent's worst policy.
 * `AdversaryEx.versions_differ`: an example with the values 0 and 1.
 
-**Status**: definitions and theorems for review (plan rule 37); note: `notes/ambiguity.md`.  No
-`sorry`.
+**Status**: definitions and theorems; note: `notes/ambiguity.md`.
 -/
 
 namespace SafeAgents

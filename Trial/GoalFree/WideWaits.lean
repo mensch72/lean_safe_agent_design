@@ -1,7 +1,7 @@
 import Trial.GoalFree.WideNow
 
 /-!
-# Power without goals: random times split off the outcome (trial, for review)
+# Power without goals: random times split off the outcome
 
 In a wide prospect the time may depend on the outcome. The upper bound of `WideUpper.lean` compares
 such a prospect with two unrelated steps: first the outcome comes by itself and at once, then a wait
@@ -16,8 +16,6 @@ be chosen after each outcome.
 * `pace_law`: if the density `d` leaves a little room above the discounted law of `μ`, then an
   outcome of the density `d` with this wait does at least as well as `μ`, thinned by the factor
   `exp (-(r * K))`, for every set of outcomes and every time.
-
-**Status**: no definition for review, only means of proof; no `sorry`.
 -/
 
 namespace SafeAgents

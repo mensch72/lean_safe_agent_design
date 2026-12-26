@@ -4,9 +4,9 @@ import SafeAgents.Power.Axioms.TickP8ZRepair
 import Trial.Power.Z2MatchModel
 
 /-!
-# Trial: Individual and present power composed only where capabilities multiply: the proofs
+# Individual and present power composed only where capabilities multiply: the proofs
 
-The claims of `Trial/Power/Z2Match.lean` (wave 12, task S3TI); that their hypotheses hold together
+The claims of `Trial/Power/Z2Match.lean`; that their hypotheses hold together
 is proved in `Trial/Power/Z2MatchModel.lean`.
 
 * `tickZ2MatchNonneg`, `smZ2MatchNonneg`: with (I7-Zm), (I5a) and `f ≥ 0` on `[0, 1]` the individual

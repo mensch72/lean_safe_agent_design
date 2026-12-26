@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.Bases
 import Trial.Power.PolicyModelSwitch
 
 /-!
-# The change to a harmful policy, with a probability per unit of time (trial; plan task 3.6)
+# The change to a harmful policy, with a probability per unit of time (plan task 3.6)
 
 The switching basis of rulings 63, 69 (d) and 74 (c): the AI players follow one policy model and,
 at most once and for good, change to an alternative (a reference policy, or the adversary of the

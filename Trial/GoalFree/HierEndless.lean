@@ -1,12 +1,13 @@
 import Trial.Power.EndlessExample
-import Trial.GoalFree.HierComplete
+import SafeAgents.GoalFree.HierComplete
 
 /-!
-# Trial: the axioms without goals where plays may never end
+# The axioms without goals where plays may never end
 
 The complete metric of the published note is characterised on hierarchies of models by axioms none
-of which names a goal (`hier_iff_unique`, `HierComplete.lean`), as long as every play ends. This
-file drops that condition in the same way as `EndlessAxioms.lean` does for the axioms with goals:
+of which names a goal (`hier_iff_unique`, `SafeAgents/GoalFree/HierComplete.lean`), as long as every
+play ends. This file drops that condition in the same way as `EndlessAxioms.lean` does for the
+axioms with goals:
 
 * **where every play ends the metric meets the axioms without goals**
   (`EndlessOutlookMetric.Extends`);
@@ -27,9 +28,6 @@ count.
   least solution of the note's recursion that is at least 1, and it may be `∞`
   (`Hierarchy.Sound.endCount_solves`, `Hierarchy.Sound.endCount_le`, `EndlessRec.lean`).
 * There is exactly one such choice: `hierEndless_iff_unique` (`HierEndlessUnique.lean`).
-
-**Status**: every definition is for review; every theorem is proved in Lean, with the standard
-axioms only.
 -/
 
 namespace SafeAgents
@@ -41,7 +39,7 @@ variable {A Ar H ι : Type} {St : ι → Type}
 
 /-! ### The metric -/
 
-/-- **One can stay** (for review): some plan surely brings, at once, one of finitely many outcomes
+/-- **One can stay**: some plan surely brings, at once, one of finitely many outcomes
 whose volumes add up to 1, each with a chance equal to its volume. A player that can stay where it
 is, a single outcome of volume 1, is the simplest case; so is a choice between staying and anything
 else.
@@ -53,8 +51,8 @@ def GoalFree.Prospect.CanStay (S : Prospect) : Prop :=
   ∃ (a : S.Opt) (Y : Finset S.Out),
     (∀ y ∈ Y, S.law a y = ENNReal.ofReal (S.vol y) • Measure.dirac 0) ∧ ∑ y ∈ Y, S.vol y = 1
 
-/-- **A power metric on hierarchies whose plays may never end and whose edge is given by prospects**
-(for review); the counterpart of `OutlookMetric` with values that may be infinite: three values at
+/-- **A power metric on hierarchies whose plays may never end and whose edge is given by
+prospects**; the counterpart of `OutlookMetric` with values that may be infinite: three values at
 every situation, for every finite type `H` of players, every hierarchy and every choice of prospects
 at its edge.
 
@@ -74,7 +72,7 @@ structure EndlessOutlookMetric (A Ar : Type) where
     Hierarchy ℝ RandTime H A Ar ι St → (H → Sit ι St → Prospect) → (Sit ι St → ℝ) →
       Sit ι St → EReal
 
-/-- **The prospects at the edge of the cut hierarchy** (for review): where no step is left, one
+/-- **The prospects at the edge of the cut hierarchy**: where no step is left, one
 outcome of volume 1 that surely comes at once, as for a player that can only stay; elsewhere the
 prospect of the hierarchy that was cut.
 
@@ -87,9 +85,9 @@ The result is a prospect. -/
 noncomputable def cutProspect (B : Sit ι St → Prospect) (s : Sit ι fun i => St i × ℕ) : Prospect :=
   if cutLeft s = 0 then Prospect.point 1 1 0 else B (cutErase s)
 
-/-- **The complete metric of the published note, for plays that may never end, read from prospects**
-(for review): the metric `endlessMetric`, where the count at the edge is the count `prospectValue`
-of the prospect that stands there.
+/-- **The complete metric of the published note, for plays that may never end, read from
+prospects**: the metric `endlessMetric`, where the count at the edge is the count `prospectValue` of
+the prospect that stands there.
 
 * `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `n`: the six numbers `ζ`, `ω_H`, `ξ`, `η`, `ω_r`, `κ`
@@ -101,7 +99,7 @@ noncomputable def endlessOutlook (n : Numbers) (p₀ : ℝ) : EndlessOutlookMetr
   P H _ ι St Hy B := (endlessMetric n p₀).P H ι St Hy fun h s => prospectValue n.ζ n.ωH (B h s)
   L H _ ι St Hy B := (endlessMetric n p₀).L H ι St Hy fun h s => prospectValue n.ζ n.ωH (B h s)
 
-/-- **Where every play ends the metric has the values of `M₀`** (for review), if one can stay at the
+/-- **Where every play ends the metric has the values of `M₀`**, if one can stay at the
 edge.
 
 * `A`, `Ar`: the players' actions, the robot's actions (implicit)
@@ -118,7 +116,7 @@ def EndlessOutlookMetric.Extends (M : EndlessOutlookMetric A Ar) (M₀ : Outlook
         M.P H ι St Hy B s = (M₀.P H ι St Hy B s : EReal) ∧
         ∀ Lbar, M.L H ι St Hy B Lbar s = (M₀.L H ι St Hy B Lbar s : EReal)
 
-/-- **The values are the limits of those for the cut plays** (for review): for every hierarchy with
+/-- **The values are the limits of those for the cut plays**: for every hierarchy with
 sound data and with a state in each model, and prospects at the edge at which one can stay, the
 values of `M` at the situation with `k` steps to go, on the cut hierarchy, converge to its values at
 the situation. For long-term power this is asked where time runs on and the values at the edge are
@@ -143,7 +141,7 @@ def EndlessOutlookMetric.LimitOfCuts (M : EndlessOutlookMetric A Ar) : Prop :=
             (fun h => cutProspect (B h)) (cutEdge b Lbar) (cutStart k s)) atTop
               (𝓝 (M.L H ι St Hy B Lbar s))
 
-/-- **The axioms without goals for plays that may never end** (for review): where every play ends
+/-- **The axioms without goals for plays that may never end**: where every play ends
 the metric reads the outlooks of the players by a function `Φ` and one move by a rule `R` that meet
 the axioms without goals (`GoalFree.HierAxioms`), and its values are the limits of those for the cut
 plays.
@@ -157,7 +155,7 @@ def EndlessOutlookAxioms (M : EndlessOutlookMetric A Ar) (p₀ : ℝ) : Prop :=
   (∃ (Φ : Multiset (ℝ × Prospect) → ℝ) (R : MoveRule RandTime) (M₀ : OutlookMetric A Ar),
     HierAxioms Φ R ∧ M₀.Follows p₀ Φ R ∧ M.Extends M₀) ∧ M.LimitOfCuts
 
-/-- **Two metrics have the same values** (for review), on every hierarchy with sound data and
+/-- **Two metrics have the same values**, on every hierarchy with sound data and
 prospects at the edge at which one can stay, in which each model has a state or every play ends;
 long-term power is compared where every play ends, and where time runs on and the values at the edge
 are bounded below.

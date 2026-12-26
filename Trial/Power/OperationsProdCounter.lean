@@ -1,7 +1,7 @@
 import SafeAgents.Models.Domains.OperationsProd
 
 /-!
-# Trial: Two models side by side are not independent over a semiring that is not commutative
+# Two models side by side are not independent over a semiring that is not commutative
 
 `IsRound.ProdNextWaypointAt` (stated in `Trial/Power/Operations.lean`, formerly the theorem
 `IsRound.prod_nextWaypointAt`; disproved there by `IsRound.not_prodNextWaypointAt`) says over any

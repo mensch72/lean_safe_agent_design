@@ -30,8 +30,8 @@ rev = "v4.36.0"
 name = "SafeAgents"
 allowNonModules = true
 
-# Trial definitions (plan Sections 4.7 and 7.4, Stage 2): not part of the default build and never
-# imported by the main library. Build them explicitly with `lake build Trial`.
+# The trial layer (plan Sections 4.7 and 7.3): not part of the default build and never imported by
+# the main library. Build it explicitly with `lake build Trial`.
 [[lean_lib]]
 name = "Trial"
 globs = ["Trial.+"]
@@ -65,8 +65,8 @@ allowNonModules = true
 # The Lean development of Ruiz-Serra, Gavenčiak and Heitzig, "Goal Revelation as a Bridge Between
 # Information-Theoretic Empowerment and Capability-Based Human Power" (arXiv:2611.07247), copied
 # from `RuizSerra/revealing-goals` (branch `lean-v2`, commit 56efe0f), MIT licence
-# (`RevealingGoals/LICENSE`); credits and every change in `RevealingGoals/README.md`. Outside the
-# default build (plan task 3.10): `lake build RevealingGoals`.
+# (`RevealingGoals/LICENSE`); credits and every change in `RevealingGoals/README.md`. The default
+# build compiles only the modules that `SafeAgents/` imports; all of it: `lake build RevealingGoals`.
 [[lean_lib]]
 name = "RevealingGoals"
 allowNonModules = true

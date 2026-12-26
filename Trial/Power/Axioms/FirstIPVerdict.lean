@@ -1,8 +1,8 @@
 import Trial.Power.Axioms.Counters
-import Trial.Power.Axioms.PaperC
+import SafeAgents.Power.Axioms.PaperC
 
 /-!
-# Trial: The EMPO paper's Proposition 2 on individual power fails as stated: the counterexamples
+# The EMPO paper's Proposition 2 on individual power fails as stated: the counterexamples
 
 Both claims of `Trial/Power/Axioms/FirstTheorems.lean` are false under their named hypotheses.
 The counter-models are those of `Trial/Power/Axioms/Counters.lean` (`FindingIPLexCounter`,

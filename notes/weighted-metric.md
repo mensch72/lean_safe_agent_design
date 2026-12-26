@@ -1,12 +1,14 @@
 # The complete weighted power metric: the axioms that hold exactly for it
 
-26 December 2026. *Status: proved in Lean, as a trial for review (plan task 3.12).* Definitions and
-main theorem: `Trial/Power/WholeMetric.lean`, `WholeMetricIff.lean`, `WholeMetricNumbers.lean`,
-`WholeMetricRound.lean`; independence of the axioms: `WholeMetricClauses.lean`,
-`WholeMetricRival.lean`, `WholeMetricIndep.lean`; the parts: `WholeCount*.lean` (the count),
-`WholeAgg*.lean` (all players), `WholeLow*.lean` (long-term power); durations with any law:
-`Rand*.lean`, `SemiMarkovMetric.lean`; plays that may never end: `Endless*.lean`. Tags: **[Lean]**
-proved with the standard axioms and no `sorry`, **[by hand]**, **[open]**.
+26 December 2026. *Status: proved in Lean (plan task 3.12).* Definitions and
+main theorem: `SafeAgents/Power/WholeMetric.lean`, `WholeMetricIff.lean`, `WholeMetricNumbers.lean`,
+`Trial/Power/WholeMetricRound.lean`; independence of the axioms: `WholeMetricClauses.lean`,
+`WholeMetricRival.lean`, `WholeMetricIndep.lean`; the parts: `Power/WholeCount*.lean` in
+`SafeAgents/` and `Trial/` (the count), `Power/WholeAgg*.lean` in `SafeAgents/` and `Trial/` (all
+players), `Power/WholeLow*.lean` in `SafeAgents/` and `Trial/` (long-term power); durations with any
+law: `Power/Rand*.lean` in `SafeAgents/` and `Trial/`, `SemiMarkovMetric.lean`; plays that may never
+end: `Power/Endless*.lean` in `SafeAgents/` and `Trial/`. Tags: **[Lean]** proved with the standard
+axioms and no `sorry`, **[by hand]**, **[open]**.
 
 No axiom here is required, and the note does not rate the axioms or the versions (rulings 46, 109
 and 119 of `DECISIONS.md`). It says which axioms tell the versions apart.
@@ -135,8 +137,8 @@ limit (`endlessMetric`).*
   reads the long-term power of later situations is not covered: the laws of the moves and long-term
   power would have to be found together **[open]**.
 
-Files: `Trial/Power/Endless*.lean`. The same holds for the list of axioms that names no goal
-(`hierEndless_iff_unique`; `notes/goal-free.md`, Section 15).
+Files: `Power/Endless*.lean` in `SafeAgents/` and `Trial/`. The same holds for the list of axioms
+that names no goal (`hierEndless_iff_unique`; `notes/goal-free.md`, Section 15).
 
 **Exponential clocks.** A model of the SemiMarkov domain is such a hierarchy with one model: the
 wait of a round is a mixture of sums of fixed durations, exponential clocks and cut clocks, and its
@@ -253,7 +255,7 @@ discounts than Laplace transforms, for example the product of two of them (by ha
 do not say that a random duration is a chance over sure ones. One more axiom says this, "only the
 joint law of time and later power counts". The list then holds exactly for the formula of Section 1
 with `E[e^(−ω_r D)]` as the discount of a random duration `D`, for some `η`, `κ`, `ω_r > 0`
-(`WholeLow.lowRand_iff`, `Trial/Power/RandLow.lean` **[Lean]**). No continuity is assumed: a
+(`WholeLow.lowRand_iff`, `SafeAgents/Power/RandLow.lean` **[Lean]**). No continuity is assumed: a
 discount that is multiplicative over independent durations, positive, below 1 and affine under
 chance is a Laplace transform (`RandTime.isDisc_affine_iff`, `RandDisc.lean` **[Lean]**).
 
@@ -381,7 +383,7 @@ is consistent with it (`OpenHier.consistent_exactly_one` **[Lean]**; `notes/prop
 Section 8). Now let situations recur. A policy gives the robot's law in each situation, however
 often it comes back. The numbers `V_h` and `V_L` that belong to it solve the recursions of Section 1
 (`OpenHier.CountsOn`, `.LowsOn`), and the policy is consistent if the rule computed from them is the
-policy (`.Steady`; `Trial/Rules/EndlessRule.lean`).
+policy (`.Steady`; `SafeAgents/Rules/EndlessRule.lean`).
 
 Let a play stay in a finite set of situations (`.StaysIn`), and let time go on: each move takes time
 with positive probability, or else it leads to situations of lower rank only (`.TimeRuns`). Then

@@ -2,7 +2,7 @@ import Trial.Rules.RefAxiomsTwoSteps
 import Trial.Rules.RefAxiomsSoftMean
 
 /-!
-# The two-step axioms are independent of each other: four examples (trial)
+# The two-step axioms are independent of each other: four examples
 
 The characterisation `refTwoSteps_iff` (`Trial/Rules/RefAxiomsTwoSteps.lean`) uses six axioms. For
 each of them there is a reference that meets the other five and not this one; the theorem that says
@@ -15,7 +15,7 @@ so is `refTwoSteps_independent` in `Trial/Rules/RefAxiomsWild.lean`. Here are fo
 | (R3), a common shift | the plain sum of the levels, `sumRef`: `sumRef_twoSteps` |
 | (R6), a group counts as one action | the plain mean of the levels: `expMeanAt_zero_twoSteps` |
 
-**Status**: proved with the standard axioms only; no `sorry`. New definitions: `firstRef`, `sumRef`,
+New definitions: `firstRef`, `sumRef`,
 examples.
 -/
 

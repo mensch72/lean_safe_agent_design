@@ -1,13 +1,13 @@
 import Trial.Steer.StrategicJoint
-import Trial.Steer.StrategicProps
+import SafeAgents.Steer.StrategicProps
 
 /-!
-# Trial: Prevention steerability of a fleet as a whole, against that of its robots
+# Prevention steerability of a fleet as a whole, against that of its robots
 
 Prevention goals of a fleet, on any setting that satisfies its laws at the outcomes that occur
 (`StratSetting.WFSupp`).  Product fleets and independent behaviours are in
 `Trial/Steer/StrategicJointPrevProd.lean`, the examples in `Trial/Steer/StrategicJointPrevEx.lean`,
-part (a) of the proposition (the union goal set) in `Trial/Steer/StrategicProps.lean`.
+part (a) of the proposition (the union goal set) in `SafeAgents/Steer/StrategicProps.lean`.
 
 * **The two goal sets.**  The *joint-cell* goals keep the joint behaviour out of a joint cell
   `c = ∏_r c_r`; their capability is `s.prevCap` of the cells `jointCells s`, and `S_R` is

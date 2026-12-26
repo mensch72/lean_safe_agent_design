@@ -1,18 +1,16 @@
-import Trial.Rules.ProposalHarm
+import SafeAgents.Rules.ProposalHarm
 
 /-!
-# Small plays in which the robot alone decides (trial)
+# Small plays in which the robot alone decides
 
-A tool for examples of the proposed rule (`Trial/Rules/Proposal.lean`). The robot has two actions,
-`true` and `false`, at each state, and each action leads to one next state. One human waits. What
-the humans care about is given by a utility for each type.
+A tool for examples of the proposed rule (`SafeAgents/Rules/Proposal.lean`). The robot has two
+actions, `true` and `false`, at each state, and each action leads to one next state. One human
+waits. What the humans care about is given by a utility for each type.
 
 * **`Solo`**: the next state, the end states, and a rank that falls in each step.
 * **`Solo.data`**: the data of the proposed rule for such a play, for a law on types of the
   principal, their gains, and a set of harmful end states. They obey their laws (`Solo.ok`).
 * **`Solo.after_eq`**: the mean of a function after an action is its value at the next state.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

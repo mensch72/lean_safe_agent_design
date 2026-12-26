@@ -2,7 +2,7 @@ import Trial.Aspiration.RuleCounter
 import Trial.Aspiration.SetValuedLemma1
 
 /-!
-# Trial: The two hypotheses of Lemma 1 of the aspiration paper are needed
+# The two hypotheses of Lemma 1 of the aspiration paper are needed
 
 Lemma 1 (`SetSpec.feas_eq_convexHull_pure`) assumes that the pre-event state of a move determines
 its source (`SourceDetermined`) and that the factors are non-negative.  Each hypothesis is dropped

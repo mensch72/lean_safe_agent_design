@@ -2,7 +2,7 @@ import Trial.Levels.FamilyConsistent
 import Trial.Levels.HierarchyWeight
 
 /-!
-# Trial: The data of a coarse model and of reality, one by one
+# The data of a coarse model and of reality, one by one
 
 `PartModel.Summarises` (`FamilyConsistent.lean`) asks that the *weighted kernel* of a coarse model
 is the summary of reality: the believed behaviour, the landing laws and the durations at once, as a

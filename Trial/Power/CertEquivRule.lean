@@ -1,13 +1,13 @@
-import Trial.Power.CertEquiv
+import SafeAgents.Power.CertEquiv
 
 /-!
 # Decision rules that read laws of `L` through a certainty equivalent (trial; task 3.2, B2)
 
-A rule on laws of `L` (`Trial/Power/DecisionFormsLaw.lean`) decides in two steps: each law is
-summed up by a certainty equivalent (`Trial/Power/CertEquiv.lean`), and the numbers are compared.
-This file puts the axioms on both steps together; no cost is given beforehand.
+A rule on laws of `L` (`SafeAgents/Power/DecisionFormsLaw.lean`) decides in two steps: each law is
+summed up by a certainty equivalent (`SafeAgents/Power/CertEquiv.lean`), and the numbers are
+compared. This file puts the axioms on both steps together; no cost is given beforehand.
 
-* **Axioms** (for review): `AxiomD1Cert`, an action enters only through a certainty equivalent of
+* **Axioms**: `AxiomD1Cert`, an action enters only through a certainty equivalent of
   the law of `L` at its successors, whichever; `SureAxioms`, the axioms (D2), (D3), (D4), (D5) as
   a shift of `L`, and (D6), asked at sure values only (`onSure`).
 * **The forms** `certRule lam β`: `π(a) ∝ 2^(β m_λ(a))`, with two parameters. For `λ ≠ 0` this is
@@ -23,8 +23,6 @@ This file puts the axioms on both steps together; no cost is given beforehand.
 
 Which `λ` agrees with the long-term power metric itself is the subject of
 `Trial/Power/CertEquivConsistent.lean`.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents

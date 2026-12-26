@@ -1,8 +1,8 @@
-import Trial.Aspiration.RuleGuarantee
-import Trial.Aspiration.RuleRepair
+import SafeAgents.Aspiration.RuleGuarantee
+import SafeAgents.Aspiration.RuleRepair
 
 /-!
-# Trial: the value of a state policy, and pure state policies (plan task 9.2)
+# The value of a state policy, and pure state policies (plan task 9.2)
 
 The first half of the proof of Lemma 1 (`Trial/Aspiration/SetValuedLemma1.lean`): from a
 randomised state policy to pure ones.  `SetSpec.freeValue P contV τ x` is the linear value at `x`

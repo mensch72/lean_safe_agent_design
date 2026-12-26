@@ -1,10 +1,10 @@
 import Trial.Steer.StrategicIndep
 
 /-!
-# Trial: Attainment steerability of a fleet as a whole, against that of its robots
+# Attainment steerability of a fleet as a whole, against that of its robots
 
 Joint and individual attainment steerability on a setting that need not be a product fleet.  The
-definitions are those of `Trial/Steer/Strategic.lean`; part (a) of the proposition is in
+definitions are those of `SafeAgents/Steer/Strategic.lean`; part (a) of the proposition is in
 `Trial/Steer/StrategicProp8.lean`, the examples after it in `Trial/Steer/StrategicJointEx.lean`.
 
 * **Part (b)** (`prop8b`; `prop8b_count` without logarithms): if the behaviours are independent

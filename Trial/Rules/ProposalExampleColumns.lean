@@ -1,7 +1,7 @@
 import Trial.Rules.ProposalExampleTable
 
 /-!
-# Tea or salad: the columns for utility, prevention and harm (trial)
+# Tea or salad: the columns for utility, prevention and harm
 
 The rest of the table of `Trial/Rules/ProposalExampleTable.lean`: the assistance value `Q`
 (`home_assist`), what the person cannot prevent (`home_unprevented`), and the contribution to the
@@ -9,8 +9,6 @@ harm in both readings (`home_harm`). The table does not depend on the policy of 
 has one action only when it has served (`home_rest`).
 
 `Trial/Rules/ProposalExampleChoice.lean` puts the table into the rule.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

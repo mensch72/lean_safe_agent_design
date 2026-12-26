@@ -1,15 +1,15 @@
-import Trial.Power.DecisionFormsCost
+import SafeAgents.Power.DecisionFormsCost
 import Mathlib.Analysis.SpecialFunctions.Sigmoid
 
 /-!
-# The characterisations fail for two actions (trial; plan task 3.2, question B2)
+# The characterisations fail for two actions (plan task 3.2, question B2)
 
 Luce's axiom (D4) compares menus that share two actions. If only two actions exist, there is one
 such menu, and (D4) says nothing. So the claims (T1) to (T4) without a condition on the number of
 actions are false; they are kept here as closed claims with their disproofs (ruling 108), and
-`Trial/Power/DecisionForms.lean` and `Trial/Power/DecisionFormsCost.lean` prove them for at least
-three actions. In a model a robot with two actions at every state is an example; the condition is
-on the type of the actions over which the rule is defined, not on the single menu.
+`SafeAgents/Power/DecisionForms.lean` and `SafeAgents/Power/DecisionFormsCost.lean` prove them for
+at least three actions. In a model a robot with two actions at every state is an example; the
+condition is on the type of the actions over which the rule is defined, not on the single menu.
 
 * `pairRule h`: a rule for two actions whose log-odds are any antisymmetric function `h` of the
   two costs. It meets (D2), (D3), (D4), and (D5), (D5′), (D6) where `h` has the matching property
@@ -18,8 +18,6 @@ on the type of the actions over which the rule is defined, not on the single men
 * `LuceFormAnyActions`, `PowerFormAnyActions`, `ExpFormAnyActions`, `UniformFormAnyActions`: the
   four claims, each with its `not_…`. The witnesses are the cubes of `log y − log x` and of
   `y − x`, and the sign of `y − x`.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents

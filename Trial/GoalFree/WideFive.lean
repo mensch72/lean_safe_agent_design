@@ -1,7 +1,7 @@
 import Trial.GoalFree.WideOps
 
 /-!
-# Trial: Power without goals for any set of outcomes: the note's metric meets the five axioms
+# Power without goals for any set of outcomes: the note's metric meets the five axioms
 
 `Wide.lean` asks for the five axioms where there are finitely many outcomes, and for a sixth one:
 power is what finite descriptions show. Here the five axioms are asked of wide prospects directly.
@@ -16,8 +16,6 @@ power is what finite descriptions show. Here the five axioms are asked of wide p
   prospects.
 
 `WideIff.lean` shows for which class nothing else meets them.
-
-**Status**: definitions for review; no `sorry`.
 -/
 
 namespace SafeAgents
@@ -421,10 +419,10 @@ end WideProspect
 /-! ### The axioms -/
 
 /-- **The five axioms, asked of all wide prospects of a class.** They are the axioms of
-`Prospects.lean`, with sets of outcomes in the place of single outcomes; the first field says only
-that the power in a prospect with finitely many outcomes is a real number. An axiom speaks of a
-construction only where its parts belong to the class, and the first two also ask this of the
-result.
+`SafeAgents/GoalFree/Prospects.lean`, with sets of outcomes in the place of single outcomes; the
+first field says only that the power in a prospect with finitely many outcomes is a real number. An
+axiom speaks of a construction only where its parts belong to the class, and the first two also ask
+this of the result.
 
 * `D`: the class of wide prospects in which the axioms are asked for
 * `Y`: the metric, an extended real number for each wide prospect

@@ -14,12 +14,12 @@ namespace SafeAgents
 
 /-- **The log-mean form of the aggregate on the SemiMarkov domain** (the restatement of
 `FirstTheoremPRoundMean`, which is false on the Round domain, `not_firstTheoremPRoundMean`;
-`notes/phase-a-g-semimarkov.md`, Section 3.4). **Status**: [proved] (`smFirstTheoremPMean`, wave
-11): every real power is realised, so (P7a) is not idle; the gadget with several humans
-(`SMMulti.sit`) realises two profiles of one size at its two roots and, with the static situation
-`SMMulti.statN N k`, their shifts by `λ ld k` (`SMMulti.multiPair`), so (P5-S) applies; the Round
-lemma `pRound_logMean`, applied to the aggregate shifted into `[0, ∞)`, gives the form
-(`pLine_logMean`). A result that differs between the domains (ruling 82 (c)).
+`notes/phase-a-g-semimarkov.md`, Section 3.4). **Status**: [proved] (`smFirstTheoremPMean`): every
+real power is realised, so (P7a) is not idle; the gadget with several humans (`SMMulti.sit`)
+realises two profiles of one size at its two roots and, with the static situation `SMMulti.statN N
+k`, their shifts by `λ ld k` (`SMMulti.multiPair`), so (P5-S) applies; the Round lemma
+`pRound_logMean`, applied to the aggregate shifted into `[0, ∞)`, gives the form (`pLine_logMean`).
+A result that differs between the domains (ruling 82 (c)).
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
 and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
@@ -46,7 +46,7 @@ theorem smFirstTheoremPMean : SMFirstTheoremPMean :=
 
 /-- **The log-mean form with a witness `x₁ ≥ 0` of (P7a), on the SemiMarkov domain** (the
 restatement of `FirstTheoremPRoundMeanNonneg`; `notes/phase-a-g-semimarkov.md`, Section 3.4).
-**Status**: [proved] (`smFirstTheoremPMeanNonneg`, wave 11): (P7a) with `x₁ ≥ 0` implies (P7a),
+**Status**: [proved] (`smFirstTheoremPMeanNonneg`): (P7a) with `x₁ ≥ 0` implies (P7a),
 so `smFirstTheoremPMean` applies.
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries

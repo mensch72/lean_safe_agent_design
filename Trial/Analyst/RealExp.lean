@@ -1,12 +1,13 @@
-import Trial.Analyst.Partial
+import SafeAgents.Analyst.Partial
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.MeanInequalitiesPow
 
 /-!
-# Trial: the misspecification bound for the power count with real exponents (plan task 8.2)
+# The misspecification bound for the power count with real exponents (plan task 8.2)
 
-`MisspecCount.lean` bounds the error of the power count `∑_g v_g^ζ` for natural exponents.  Here
-`ζ` is real, over ℝ.  If every capability is wrong by at most `b`, the count of `N` goals is wrong
+`SafeAgents/Analyst/MisspecCount.lean` bounds the error of the power count `∑_g v_g^ζ` for natural
+exponents.  Here `ζ` is real, over ℝ.  If every capability is wrong by at most `b`, the count of `N`
+goals is wrong
 
 * for `ζ ≥ 1` by at most `N (1 - (1 - b)^ζ)`, which is at most `N ζ b` (`capCountR_sub_le`,
   `capCountR_sub_le_mul`), as for natural exponents;

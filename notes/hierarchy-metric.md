@@ -1,13 +1,13 @@
-# The candidate metric on a hierarchy of models, in Lean (trial, for review)
+# The candidate metric on a hierarchy of models, in Lean
 
 Written 24 December 2026, extended 25 December 2026 (wave 12, rounds 1 and 2). Source: the public
 note "A candidate power metric for a hierarchy of models" (21 December 2026), called "the note"
-below. This file says how the trial files `Trial/Power/Compound*.lean` render the note's objects,
-what is proved about them, and what is not yet defined. Nothing here is adopted (ruling 109): the
-metric is a candidate, and the note's axioms stand beside it as predicates. Tags: **[Lean]** proved
-in Lean with the standard axioms, **[by hand]**, **[open]**.
+below. This file says how the files `Power/Compound*.lean` in `SafeAgents/` and `Trial/` render the
+note's objects, what is proved about them, and what is not yet defined. Nothing here is adopted
+(ruling 109): the metric is a candidate, and the note's axioms stand beside it as predicates. Tags:
+**[Lean]** proved in Lean with the standard axioms, **[by hand]**, **[open]**.
 
-## 1. The count (`Compound.lean`; for review, plan rule 37)
+## 1. The count (`Compound.lean`)
 
 * **A model, as far as the metric reads it**: `WayModel K D H A Ar X`. The terminal states; the
   weights `Ψ` (`stateW`) and `Ψ_h` (`actW`; not acting is `none`, with the weight 1); the waypoints
@@ -19,8 +19,8 @@ in Lean with the standard axioms, **[by hand]**, **[open]**.
   expectation of the discount `disc` of the duration under `aimLaw`.
 * **The term of a waypoint**: `WayModel.wayTerm term p₀ disc`, with `term` a parameter:
   `termReal ζ w q = w^(1−ζ) q^ζ` over ℝ, `goalContribution n w q = w (q/w)^n` over a field
-  (`Trial/Power/TrajCount.lean`). `Hierarchy.count` is the metric of the note only for a term with
-  `term (w r) (q r) = r term(w, q)` (`TermSplits`); both terms have this property [Lean].
+  (`SafeAgents/Power/TrajCount.lean`). `Hierarchy.count` is the metric of the note only for a term
+  with `term (w r) (q r) = r term(w, q)` (`TermSplits`); both terms have this property [Lean].
 * **`V_h` on one model**: `WayModel.count`, the core's `linSolve` with the constant `V̄_h` at the
   terminal states and 1 elsewhere.
 * **The hierarchy**: `Hierarchy K D H A Ar ι St`. A model per node; `root`, `parent`, `depth`;
@@ -59,7 +59,7 @@ in Lean with the standard axioms, **[by hand]**, **[open]**.
 6. *One type of actions and one set of player labels for all models*; the edge data are a function
    of the situation, read at the edge only.
 
-## 2. The metric in bits (`CompoundMetric.lean`; for review)
+## 2. The metric in bits (`CompoundMetric.lean`)
 
 `MetricPar` holds the numbers `ζ, ξ, η, β, p₀, ω_H, ω_r`. Each quantity has the prefactor that
 fixes its scale, and a form without logarithms on the level of counts.
@@ -156,8 +156,9 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
   model (`moveLaw`) on the state only, so for a model that is entered from two places such a rule
   may not be expressible [by hand].
 
-## 6. Points for the user's review
+## 6. Where another definition is possible
 
+Nothing here waits for a decision (ruling 123): another version can be put beside each of these.
 The readings 1 to 6 of Section 1, the reading `RoundModel.wayModel`, and:
 
 1. waypoints `(a, x′, s′)` or `(a, s′)`;

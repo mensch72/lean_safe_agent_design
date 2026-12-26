@@ -17,7 +17,7 @@ tools/closure/closure.py tools/closure/hier_iff_unique.json /tmp/hier_iff_unique
 | `Closure.lean` | walks from the statement through the types of the declarations, the bodies of the definitions and the fields of the structures, and writes one JSON file |
 | `closure.py` | puts the definitions into the chapters of a topics file and writes a page that works when opened from disk |
 | `template.html` | the frame of the page |
-| `hier_iff_unique.json` | the topics file of the theorem on the complete power metric without goals (`Trial/GoalFree/HierComplete.lean`) |
+| `hier_iff_unique.json` | the topics file of the theorem on the complete power metric without goals (`SafeAgents/GoalFree/HierComplete.lean`) |
 
 `closure.py` stops if a definition is in no chapter or in two, or if a chapter names a definition
 on which the theorem does not depend. So a change of the definitions shows here. The page is not

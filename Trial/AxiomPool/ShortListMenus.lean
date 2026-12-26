@@ -1,15 +1,15 @@
 import Trial.AxiomPool.ShortList
 
 /-!
-# A short list of axioms that names no goal (trial, for review)
+# A short list of axioms that names no goal
 
 The metric reads the outcomes of one round with their volumes and discount factors, and the menu
 (`MenuMetric`); it names no goal. Three axioms:
 
 * `AxiomOutcomeSum`: power is a strictly increasing function of a sum over the outcomes. What an
   outcome adds reads its volume and the greatest discounted chance to reach it, and grows strictly
-  with this chance from 0. (`AxiomSeparable` in `ChannelsNumbers.lean` is the version that does not
-  ask for strict growth.)
+  with this chance from 0. (`AxiomSeparable` in `SafeAgents/AxiomPool/ChannelsNumbers.lean` is the
+  version that does not ask for strict growth.)
 * `AxiomCommonDelay`: if all outcomes come later by the same time, no comparison of two menus
   changes.
 * `AxiomSplitParts`: an outcome that a lot, which nobody influences, divides into parts counts as
@@ -22,8 +22,7 @@ axioms single out how menus are ranked, over all sets of outcomes; the scale sta
 axiom here speaks about it. No continuity is assumed. **`menuList_needed`**: none of the three can
 be dropped.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `AxiomOutcomeSum`, `AxiomCommonDelay`, `AxiomSplitParts`.
+Definitions: `AxiomOutcomeSum`, `AxiomCommonDelay`, `AxiomSplitParts`.
 -/
 
 namespace SafeAgents.Pool

@@ -1,7 +1,7 @@
-import Trial.GoalFree.Bits
+import SafeAgents.GoalFree.Bits
 
 /-!
-# Power without goals, in bits: which axioms cannot be left out (trial, for review)
+# Power without goals, in bits: which axioms cannot be left out
 
 An axiom of the list `BitsAxioms` cannot be left out if some metric meets the other five and not
 this one. The examples:
@@ -17,8 +17,7 @@ Here `m_y` is the greatest chance of the outcome `y` over all plans, and the dis
 is the total variation distance of their laws. For `AxiomUnsteered` and `AxiomMorePlans` this file
 has no example.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definition for
-review: `planGap`.
+Definition: `planGap`.
 -/
 
 namespace SafeAgents

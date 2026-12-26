@@ -17,7 +17,7 @@ variable {S : GameSig} {X Y K : Type}
 
 /-! ## Section 4.1: Ψ, and the consistency of two weights
 
-Ψ is a finite measure on the states and a datum of the world model (the user, answer 2); it need
+Ψ is a finite measure on the states and a datum of the world model; it need
 not sum to one.  Every model has its own weight on its states, its modeller's (ruling 25), and
 no type asks two weights to agree.  That one is the image of the other is the named property
 `MergedAlong`, for later requirements; it also relates two beliefs about the present state

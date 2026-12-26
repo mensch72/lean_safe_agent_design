@@ -1,9 +1,9 @@
 import Trial.AxiomPool.OptionsGoals
 import Trial.AxiomPool.OptionsWidths
-import Trial.AxiomPool.ChannelsLoss
+import SafeAgents.AxiomPool.ChannelsLoss
 
 /-!
-# To attain and to prevent, with volumes and times (trial, for review)
+# To attain and to prevent, with volumes and times
 
 `OptionsWidths.lean` compares the power to attain outcomes and the power to prevent them for
 outcomes of volume 1 that take no time (`AxiomPrevention`): with two outcomes both rank menus alike,
@@ -17,8 +17,7 @@ volume of this outcome, and it counts at the time of what comes instead (`preven
   the times. Who can choose between the two outcomes that come soonest can prevent every outcome as
   well as one who can choose among all.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definition for
-review: `preventGoals`.
+Definition: `preventGoals`.
 -/
 
 namespace SafeAgents.Pool

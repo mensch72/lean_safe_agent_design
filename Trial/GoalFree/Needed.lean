@@ -1,8 +1,8 @@
-import Trial.GoalFree.Own
-import Trial.GoalFree.Capacity
+import SafeAgents.GoalFree.Own
+import SafeAgents.GoalFree.Capacity
 
 /-!
-# Power without goals: which axioms cannot be left out (trial, for review)
+# Power without goals: which axioms cannot be left out
 
 An axiom of the list `GoalFreeAxioms` cannot be left out if some metric meets the other four and
 not this one. The examples:
@@ -21,10 +21,9 @@ its volume: `log₂ max_y e^(−r d_y) m_y / v_y`. It is the limit of `power ζ 
 lot may bring (`greatestRate_lot`), and that is a mean on no strictly increasing scale.
 
 Klyubin's empowerment does not meet the last axiom with the unit left open either (`AxiomLotLoss`,
-`not_lotLoss_klyubin` in `Capacity.lean`).
+`not_lotLoss_klyubin` in `SafeAgents/GoalFree/Capacity.lean`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `chanceRate`, `greatestRate`.
+Definitions: `chanceRate`, `greatestRate`.
 -/
 
 namespace SafeAgents

@@ -1,7 +1,8 @@
 import Trial.Rules.ProposalExample
+import SafeAgents.Models.RoundImage
 
 /-!
-# Tea or salad: the table of the example (trial)
+# Tea or salad: the table of the example
 
 For the example of `Trial/Rules/ProposalExample.lean` this file computes the five quantities of the
 proposed rule for the five ways to serve, at the start. They are the same for every policy of the
@@ -19,8 +20,6 @@ The theorems are `home_assist`, `home_reach`, `home_power`, `home_unprevented` a
 of the four restraints touches one action, and `safe` keeps everything. The measures are the
 paper's metric with `γ_h = ζ = ξ = η = ρ = 1` and `γ_r = 1/2`, and the deficit with `κ = 1` and the
 floor `ε = 1/10`; both readings of the contribution to harm give the last column.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

@@ -2,7 +2,7 @@ import Trial.Power.SMSplitGoal
 import SafeAgents.Power.Axioms.SMSplitExposureAdmissibility
 
 /-!
-# Trial: Splitting a wait with the goals kept: the repaired claims side by side
+# Splitting a wait with the goals kept: the repaired claims side by side
 
 Round 1 (`Trial/Power/SMSplitGoal.lean`) showed that the goal-coupled exposure read verbatim is
 false, because the exposing split must have unit weights while the coupling keeps the weights.

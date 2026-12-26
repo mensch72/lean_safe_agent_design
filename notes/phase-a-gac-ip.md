@@ -466,7 +466,7 @@ December 2026; standard axioms; 330 lines), with `RealisedCap`, `IPLogFormConvex
   `c < 1` that occurs lies in `[0, γ_C]` (V3). The route is that of F7 recorded above, not the
   limit and the affine pieces of Section 5.3; no other departure.
 
-T5 is in the trial file `Trial/Power/Axioms/PaperC.lean` (15 December 2026; standard axioms;
+T5 is in the trial file `SafeAgents/Power/Axioms/PaperC.lean` (15 December 2026; standard axioms;
 660 lines), with `PaperCSatisfies`, moved there from `Trial/Power/Axioms/Findings.lean` unchanged
 (rule 37), and proved; it stays in the trial with the paper's formulas until Phase B
 (`notes/phase-a-move.md`). `paperC` is the expectation of `limitIHit` (`γ_h^τ`, or 0) over the

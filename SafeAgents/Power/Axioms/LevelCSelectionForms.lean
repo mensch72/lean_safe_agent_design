@@ -4,10 +4,8 @@ import SafeAgents.Power.Axioms.LevelCEndPow
 /-!
 # Shared forms for the level-C selection and I6 claims
 
-The definitions and proved supporting lemmas in this file are the fully proved trial closure of
-the I6 claims migrated in `LevelCEndClaims`, `SMFirstIPPowClaim`, and `I6VerdictsClaim`.
-Their definitions, statements and proofs are moved verbatim from the trial modules, with the
-status comments made current; open claims remain in the trial.
+The definitions and lemmas that the claims on (I6) in `LevelCEndClaims`, `SMFirstIPPowClaim` and
+`I6VerdictsClaim` share.
 -/
 
 namespace SafeAgents
@@ -15,7 +13,7 @@ namespace SafeAgents
 /-! ### Power forms -/
 
 
-/-- **the form of (S4) with `f` a power** (added 15 December 2026, for review, rule 37): the
+/-- **the form of (S4) with `f` a power**: the
 capability is the `s`-th power of formula (1) in time, `C = (E a^(τ_g − t))^s`, at every start
 state of every admissible timed situation.  This is `SMGACForm` with `f x = x^(1/s)` [by hand];
 `s = 1` is the EMPO paper's capability with `γ_h = a`.  The claims of the levels I and P below
@@ -38,7 +36,7 @@ def SMGACPowForm (C : GACObject ℝ) : Prop :=
         | some k => Real.rpow a k
         | none => 0) ^ s
 
-/-- **the form of (M4) with `f` a power** (added 15 December 2026, for review, rule 37): the
+/-- **the form of (M4) with `f` a power**: the
 capability is the `s`-th power of formula (1) in time, `C = (E a^(τ_g − t))^s`, at every start
 state of every admissible situation.  This is `TickGACForm` with `f x = x^(1/s)` [by hand];
 `s = 1` is the EMPO paper's capability with `γ_h = a`.  The claims of the levels I and P below
@@ -261,7 +259,7 @@ def SMGACIdForm (C : GACObject ℝ) : Prop :=
 
 
 /-- **(M8) at level I on the domain**, as a claim: (I6a) with (A-I) gives the power form. The level
-C enters as the form `SMGACPowForm` (plan task 3.8 (d); added 15 December 2026): the argument scales
+C enters as the form `SMGACPowForm` (plan task 3.8 (d)): the argument scales
 every capability of a state alike by a wait before it (`notes/tick-domain.md`, Section 3.3, (M8);
 `notes/semi-markov-domain.md`, Section 6.1, (S5)), which a wait does where `C` is a power of formula
 (1) in time; for `f` of `SMGACForm` not a power the premise of (I6a) is met only for special
@@ -284,13 +282,13 @@ def FindingI6aPowerSM : Prop :=
 
 /-- **(S5)**, as a claim: with (A-I), (I6d) and the sure waits of every duration whose factors fill
 `(0, 1]`, the inner function is a power. The level C enters as the form `SMGACPowForm` (plan task
-3.8 (d); added 15 December 2026): a sure wait of duration `d` before a state multiplies its
+3.8 (d)): a sure wait of duration `d` before a state multiplies its
 capabilities by `a^(s d)`. Without it the claim fails [a sketch]: with `C = g⁻¹(E a^(τ_g − t))`,
 `g x = (x + x²) / 2`, and `I = ∑ g(C)²`, the inner function is `g²` (`notes/phase-a-gac-ip.md`,
 Section 12). No named hypothesis: the scaling step is to be proved directly, as in
 `notes/phase-a-gac-ip.md`, Section 6, steps 2 to 4, with F2 and F3
 (`SafeAgents/Axiomatics/Steps.lean`); `InvariantGeneratorScale` was excluded (rule 8a, ruling 99;
-now a theorem). **Status (wave 11)**: false (`not_findingI6dPowerSM`,
+now a theorem). **Status**: false (`not_findingI6dPowerSM`,
 `SafeAgents/Power/Axioms/SMFirstIPPowClaim.lean`):
 `SMIPSumForm` does not ask `f` increasing, so the zero power has it with `f x = −(x − x²)²`; the
 repair is `FindingI6dPowerSMMono` [proved].
@@ -307,13 +305,13 @@ def FindingI6dPowerSM : Prop :=
 
 /-- **(M8) at level I: under weak coverage (I6a) with (A-I) gives the power form**, as a claim: the
 inner function is `α x^ζ` on `[0, 1]`. The level C enters as the form `TickGACPowForm` (plan task
-3.8 (d); added 15 December 2026): the gadget of (M8) (`notes/tick-domain.md`, Section 3.3), a random
+3.8 (d)): the gadget of (M8) (`notes/tick-domain.md`, Section 3.3), a random
 wait before a state, scales every capability of the state alike where `C` is a power of formula (1)
 in time; for `f` of `TickGACForm` not a power the premise of (I6a) is met only for special profiles
 [open]. The argument of the specification cites the scaling theorem; no named hypothesis is taken
 for it: the scaling step is to be proved directly, as in `notes/phase-a-gac-ip.md`, Section 6, steps
 2 to 4, with F2 and F3 (`SafeAgents/Axiomatics/Steps.lean`); `InvariantGeneratorScale` was
-excluded (rule 8a, ruling 99; now a theorem). **Status (wave 11)**: false
+excluded (rule 8a, ruling 99; now a theorem). **Status**: false
 (`not_findingI6aPowerWC`, `I6VerdictsClaim.lean`): `TickIPSumForm` does not ask `f` increasing;
 the repair is `FindingI6aPowerWCMono` [proved].
 

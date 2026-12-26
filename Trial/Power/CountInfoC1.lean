@@ -2,9 +2,9 @@ import Trial.Power.CountInfoPaths
 import Trial.Power.CountInfoTree
 
 /-!
-# Trial: Observed states as events: which count depends on their probabilities alone?
+# Observed states as events: which count depends on their probabilities alone?
 
-With observed states as waypoints, at unit waits (`Trial/Power/CountInfoObs.lean`), wave 12.
+With observed states as waypoints, at unit waits (`Trial/Power/CountInfoObs.lean`).
 
 `obsReadingC1`: a count that depends only on the (length, probability) of the observed sequences
 (`AxiomC1Obs`) and is N2 with full information (`AxiomG4Unit V a ζ`) is
@@ -16,8 +16,6 @@ The proof realises the observed sequences as the paths of a tree with full infor
 (`exists_tree_seqGoals`): a node is a sequence, the aim probability of `gs ++ [g]` is
 `P(gs ++ [g]) / P(gs)`. A label `none` that is never met gives every node a sibling (`optProb`),
 since an only child is reached surely.
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

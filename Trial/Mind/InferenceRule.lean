@@ -1,7 +1,7 @@
 import Trial.Mind.InferenceBayes
 
 /-!
-# Trial: the value that a decision rule reads is the linear value of its own play (plan task 2.7)
+# The value that a decision rule reads is the linear value of its own play (plan task 2.7)
 
 Value consistency in the path law (ruling 94 (a)) for a decision rule that reads its action values,
 as a soft rule does, and not only for a fixed procedure: the value `sophV` that the recursion

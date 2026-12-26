@@ -2,7 +2,7 @@ import Trial.GoalFree.Needed
 import Trial.GoalFree.ProspectsBits
 
 /-!
-# Power without goals, with random times: three axioms that cannot be left out (trial, for review)
+# Power without goals, with random times: three axioms that cannot be left out
 
 The list `ProspectAxioms` has five axioms on the power of one human, where the time to an outcome
 may have any law and a plan may come to nothing. For three of them this file gives a metric on
@@ -22,8 +22,7 @@ can do without it.
 For situations, where all times are fixed, `Needed.lean` has other examples for the last two
 axioms: `greatestRate` and Klyubin's empowerment.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. A definition for
-review: `Prospect.twoExponents`.
+Definition: `Prospect.twoExponents`.
 -/
 
 namespace SafeAgents
@@ -112,7 +111,7 @@ theorem lotForChoice_needed {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) :
 
 /-! ### The mean of two metrics of the note -/
 
-/-- **The mean of the note's metrics with the exponents 1 and 2** (for review). An example only: it
+/-- **The mean of the note's metrics with the exponents 1 and 2**. An example only: it
 shows what the axiom on seen lots adds, namely that there is one exponent.
 
 * `r`: the rate

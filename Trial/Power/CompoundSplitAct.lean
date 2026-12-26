@@ -1,14 +1,14 @@
-import Trial.Power.CompoundSplit
+import SafeAgents.Power.CompoundSplit
 import Trial.Power.CountAct
 
 /-!
-# Trial: the split at a hand-over from the axiom on splitting an action
+# The split at a hand-over from the axiom on splitting an action
 
-`Trial/Power/CompoundSplit.lean` proves for the term `w^(1−ζ) q^ζ` that a hand-over is neutral only
-if it splits the volume of a waypoint in proportion to its probabilities (`handoverNeutral_iff`).
-Here the same follows from step G6 of the derivation of the metric, the axiom on splitting an
-action (`AxiomG6ActSplit θ ζ W`, `Trial/Power/CountAct.lean`), for a weight `W` of the volume that
-is not fixed in advance.
+`SafeAgents/Power/CompoundSplit.lean` proves for the term `w^(1−ζ) q^ζ` that a hand-over is neutral
+only if it splits the volume of a waypoint in proportion to its probabilities
+(`handoverNeutral_iff`). Here the same follows from step G6 of the derivation of the metric, the
+axiom on splitting an action (`AxiomG6ActSplit θ ζ W`, `Trial/Power/CountAct.lean`), for a weight
+`W` of the volume that is not fixed in advance.
 
 * `WeightNeutral t ζ W S R`: the parts of a waypoint, with the shares `S` of its volume and the
   probabilities `R`, contribute together what the waypoint contributes.
@@ -23,8 +23,6 @@ is not fixed in advance.
 * `actKernel_split`, `actSplit_forced_handover`: for the kernel with weights on actions and states,
   which G6 forces, the share of an outcome may sit on the weight of the action or on that of the
   state.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

@@ -3,8 +3,7 @@ import Trial.AxiomPool.FutureRates
 import Trial.AxiomPool.OrdersCompared
 
 /-!
-# The pool of axioms: equity for the future, for the orders that begin with lives (trial, for
-review)
+# The pool of axioms: equity for the future, for the orders that begin with lives
 
 `FutureRates.lean` gives the exact conditions of `AxiomFutureEquity` for the metric of the published
 note. Here they are for the two orders that first add up over the time of each life,
@@ -24,8 +23,7 @@ The reason for the difference: these orders also look at who is weak when. For `
 if the same humans are weak at both times, so a trade that keeps the power of every time can lower
 the value; for `ξ < η` it is the other way round.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definition for
-review: `mean2`.
+Definition: `mean2`.
 -/
 
 namespace SafeAgents

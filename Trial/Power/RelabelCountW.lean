@@ -3,7 +3,7 @@ import SafeAgents.Power.Axioms.CountWeightedAx
 import SafeAgents.Power.Axioms.CountGraphB4
 
 /-!
-# Trial: relabelling on the Round domain, counts on graphs and counts with masses (task 3.3)
+# Relabelling on the Round domain, counts on graphs and counts with masses (task 3.3)
 
 `Trial/Power/RelabelRoundCount.lean` decides invariance under relabelling of the count on trees
 (the domain 𝒟₀).  Here the same on graphs (𝒟₁) and with the masses of the states (𝒟₂), and for

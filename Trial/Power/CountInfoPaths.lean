@@ -1,7 +1,7 @@
 import Trial.Power.CountInfoObs
 
 /-!
-# Trial: Sequences of goals as paths of the graph
+# Sequences of goals as paths of the graph
 
 Tools for `Trial/Power/CountInfoC1.lean`, which shows that (C1) and N2 with full information force
 the count of the observed sequences.
@@ -9,8 +9,6 @@ the count of the observed sequences.
 * `RoundModel.seqGoals_eq_depthProbs`: with full information the goals reached as sequences are
   the paths of `RoundModel.depthProbs`.
 * `RoundModel.seqProb_append_le`: a longer sequence is not more probable.
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

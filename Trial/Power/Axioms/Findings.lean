@@ -4,17 +4,17 @@ import SafeAgents.Power.Axioms.TForms
 import SafeAgents.Power.Axioms.ProdStatic
 import SafeAgents.Power.Axioms.L2b
 import Trial.Power.Axioms.FirstTheorems
-import Trial.Power.Axioms.PaperC
+import SafeAgents.Power.Axioms.PaperC
 import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.SumForm
 
 /-!
-# Trial: Which axioms the EMPO paper's metrics meet and which they fail, level by level
+# Which axioms the EMPO paper's metrics meet and which they fail, level by level
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Domains/Basic.lean` and
 `SafeAgents/Power/Axioms/Findings.lean`. What stays here: the theorems that name the EMPO paper's
-objects (`paperC`, `paperIP`, `counterI`, `paperPP`, `counterP`; rule 37):
+objects (`paperC`, `paperIP`, `counterI`, `paperPP`, `counterP`):
 `PaperISatisfies`, `PaperIFails`, `FindingIPPowerCounter`, `PaperIFailsI6n` and `PaperICorrected`
 (steps U10 and U11 of `notes/phase-a-ip-findings.md`), `FindingPPExpCounter`,
 `FindingP5eExcludesCounter`, `PaperPSatisfies` and `PaperPFails` (steps W11 and W12 of

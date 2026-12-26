@@ -1,7 +1,7 @@
 import Trial.Power.CompoundH1Not
 
 /-!
-# Trial: All actions of one decision must be evaluated on the same hierarchy of models
+# All actions of one decision must be evaluated on the same hierarchy of models
 
 The public note "A candidate power metric for a hierarchy of models" asks in (H4): "at one
 decision, every action is evaluated on the same hierarchy". This is a condition on the use of the
@@ -15,10 +15,8 @@ metric, not on the count, so it is a predicate on the assignment `on` of hierarc
 * `evalOn_differ`: without (H4) this fails for the count of the candidate metric: two actions with
   the same consequence get the values 2 and 3, because the second is evaluated on a hierarchy with
   a consistent refinement more. The difference is one of resolution, not of power.
-* The metric of `Trial/Power/CompoundMetric.lean` meets (H4) by construction: `metricQ` and
+* The metric of `SafeAgents/Power/CompoundMetric.lean` meets (H4) by construction: `metricQ` and
   `metricPi` take one hierarchy for all actions.
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

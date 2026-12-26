@@ -3,7 +3,7 @@ import SafeAgents.Power.Axioms.LevelCSelectionForms
 /-!
 # A situation with one event, for (I7-Z) and (P8-Z) on the Tick domain
 
-The gadget of wave 12 (task S3TC) for the additivity of the individual power on a race product
+The gadget for the additivity of the individual power on a race product
 with a component decided at once ((I7-Z), `AxiomI7Z`).  One human owns one event: from the state
 `start` it leads to `hit` with a probability that depends on the goal that the human pursues, and
 to `miss` otherwise.  Three things are free: the duration `d` of the event, the flag `w` that says

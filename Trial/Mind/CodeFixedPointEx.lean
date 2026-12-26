@@ -1,7 +1,7 @@
-import Trial.Mind.CodeFixedPointModel
+import SafeAgents.Mind.CodeFixedPointModel
 
 /-!
-# Trial: examples for codes that refer to codes, and to themselves (plan task 5.4, HX-4)
+# Examples for codes that refer to codes, and to themselves (plan task 5.4, HX-4)
 
 **The guessing game.**  A player's guess is a constant plus a factor times the guess that it
 expects of the other player; the code of a player is its model of the game, and in this model the

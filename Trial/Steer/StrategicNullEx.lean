@@ -1,7 +1,7 @@
 import Trial.Steer.StrategicNull
 
 /-!
-# Trial: the attainment steerability with and without the null axiom (plan task 4.5, part (A))
+# The attainment steerability with and without the null axiom (plan task 4.5, part (A))
 
 The null axiom (sN) forces the exponent `ζ′₊ = 1` for the attainment steerability
 (`steerAtt_sN_iff`, `Trial/Steer/StrategicNull.lean`), the axioms for power give `ζ′₊ > 1`.  Two

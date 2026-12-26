@@ -1,7 +1,8 @@
-import Trial.AxiomPool.RoundsPlans
+import SafeAgents.AxiomPool.RoundsPlans
+import SafeAgents.AxiomPool.Rounds
 
 /-!
-# The pool of axioms: how the person would act (trial, for review)
+# The pool of axioms: how the person would act
 
 A metric may read, besides the goals and the options, **how the person would act for each goal**: a
 probability for each option (`BehaviourMetric`). The note's metric does not read it
@@ -33,8 +34,7 @@ probability for each option (`BehaviourMetric`). The note's metric does not read
 the one right door among many; with a greater one it is tempted by the hall, and still misses the
 door half of the time.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `BehaviourMetric`, `attained`, `AimsWell`, `soft`, `Tree.softValue`, the axioms.
+Definitions: `BehaviourMetric`, `attained`, `AimsWell`, `soft`, `Tree.softValue`, the axioms.
 -/
 
 namespace SafeAgents

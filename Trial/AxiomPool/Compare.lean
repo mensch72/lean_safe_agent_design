@@ -1,7 +1,7 @@
 import Trial.AxiomPool.Orders
 
 /-!
-# Trial: Tools on the three orders: one human alone, and more power in one situation
+# Tools on the three orders: one human alone, and more power in one situation
 
 Tools for the axioms of this folder that concern several humans.
 
@@ -16,8 +16,7 @@ Tools for the axioms of this folder that concern several humans.
 
 When the orders agree with each other is in `Agree.lean`.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `alone`, `Course.Spends`, `Prospect.Meets`.
+Definitions: `alone`, `Course.Spends`, `Prospect.Meets`.
 -/
 
 namespace SafeAgents

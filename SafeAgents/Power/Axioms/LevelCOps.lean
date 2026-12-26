@@ -894,7 +894,7 @@ variable {n : ℕ} {St St' Ar Ah Γ K : Type}
 
 /-- **`M'` simulates `M` along `ψ`**: at the copy `ψ s` of every state `s` of `M`, the model `M'`
 has the terminal flag, the menus, the rank, the targets and the joint laws of the humans of `s`,
-and the transitions of `s` carried along `ψ`.  The operations of the trial on the level-C
+and the transitions of `s` carried along `ψ`.  The operations of the level-C
 selection (a delay, a risk of failure, two copies) keep their old states this way.
 
 * `n`, `St`, `St'`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the two types of states, the

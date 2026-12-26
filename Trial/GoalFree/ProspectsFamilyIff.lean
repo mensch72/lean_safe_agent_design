@@ -1,13 +1,13 @@
 import Trial.GoalFree.ProspectsFamilyLimits
 
 /-!
-# The characterisation of the family of metrics for random times (trial, for review)
+# The characterisation of the family of metrics for random times
 
-`Family.lean` has a list of axioms that holds on situations exactly for a family of metrics with
-three numbers: the order `β` of the mean after a lot that is seen, the exponent `ζ` of the chances,
-and the rate `r` of time. There each outcome comes after a fixed delay, and each plan brings an
-outcome. This file asks the same axioms of prospects (`Prospects.lean`), where the times are random,
-nothing may come of a plan, and there may be any number of plans.
+`SafeAgents/GoalFree/Family.lean` has a list of axioms that holds on situations exactly for a family
+of metrics with three numbers: the order `β` of the mean after a lot that is seen, the exponent `ζ`
+of the chances, and the rate `r` of time. There each outcome comes after a fixed delay, and each
+plan brings an outcome. This file asks the same axioms of prospects (`Prospects.lean`), where the
+times are random, nothing may come of a plan, and there may be any number of plans.
 
 **Main results.**
 
@@ -22,7 +22,7 @@ nothing may come of a plan, and there may be any number of plans.
 The list on situations has one more axiom, that a lot that is drawn does not raise the metric on
 average (`AxiomLotNoGain`). On prospects it follows (`ProspectOptionAxioms.lotNoGain`).
 
-**Status**: proved with the standard axioms only; no `sorry`. No new definition.
+No new definition.
 -/
 
 namespace SafeAgents

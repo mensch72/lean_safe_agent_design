@@ -1,7 +1,7 @@
-import Trial.Resp.Unfold
+import SafeAgents.Resp.Unfold
 
 /-!
-# Trial: the embedding of a tree of the responsibility library into an event game form (task 2.3)
+# The embedding of a tree of the responsibility library into an event game form (task 2.3)
 
 The specification is `notes/responsibility-bridge.md`, Sections 1.2 and 3.  A tree
 `T : Responsibility.GTree S O K` with an owner map `ag` becomes an event game form whose states

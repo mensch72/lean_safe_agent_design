@@ -1,7 +1,7 @@
 import Trial.Models.ReorderChain
 
 /-!
-# Trial: models that differ by swapped pairs, and their waypoint chains (plan task 4.4)
+# Models that differ by swapped pairs, and their waypoint chains (plan task 4.4)
 
 **The swap of two hidden sub-moves, general form** (`IsHiddenSwapAt`).  In `G` a sub-move of type
 `e₁` and then one of type `e₂` are played at `z`, in `G'` the other way round; the composed landing

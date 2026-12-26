@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.ParUnitCap
 import Trial.Parallel.OriginalCap
 
 /-!
-# Trial: Two plays side by side: the claim on pairs of goals holds if no discount is above 1
+# Two plays side by side: the claim on pairs of goals holds if no discount is above 1
 
 `Trial/Parallel/OriginalCap.lean` disproves the original waypoint-ending pair-capability claim
 `ParAGacPairGeOfWaypointEnd` by a sub-move whose wait has a discount above 1: `WF` admits a cut
@@ -18,9 +18,6 @@ on which that cannot happen, as a predicate beside `WF`, and proves the original
   `parA_gac_pair_ge_of_waypointEnd_of_subUnit` (`SafeAgents/Power/Axioms/ParUnitCap.lean`).
 * `not_unitDiscount_parOriginalCapCounter`: the counter-model of the original claim is outside
   the domain at rate 1.
-
-The two predicates carry meaning and are for review. The claim stays here, proved, because it
-names them.
 -/
 
 namespace SafeAgents

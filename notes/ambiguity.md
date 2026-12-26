@@ -1,7 +1,7 @@
 # Ambiguity: when only a set of probabilities is known (plan task 4.6)
 
 *Status: 25 December 2026.  Definitions and theorems in `Trial/Ambiguity/` and
-`Trial/Power/AdversaryPlayers.lean`, for the user's review (plan rule 37).  Everything below that
+`Trial/Power/AdversaryPlayers.lean`.  Everything below that
 names a theorem is proved in Lean; what is argued by hand says so.*
 
 A model has an **ambiguity agent** if some transitions are known only up to a set of probability

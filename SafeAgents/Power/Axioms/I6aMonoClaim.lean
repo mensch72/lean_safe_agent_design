@@ -7,7 +7,7 @@ import SafeAgents.Axiomatics.Classical
 
 The last of the repairs with `f` strictly increasing on `[0, 1]` (ruling 112) of the restated
 claims (I6a) of `SafeAgents/Power/Axioms/I6VerdictsClaim.lean`: the one with (CD-t) on the Tick
-domain.  It was open in the trial until wave 12, since under (CD-t) alone the capability
+domain.  Under (CD-t) alone the capability
 need not be a power of formula (1) in time, and a wait then does not scale every capability alike.
 It holds all the same (`findingI6aPowerWCCDtEndMono`): (I6a) does not ask that its two states are
 related by a wait, and the gadgets with a side branch realise the scaled profile afresh
@@ -17,20 +17,18 @@ The proof uses of the hypotheses of the claim only the level C ((C1c), (C2a), (C
 (C5a) at the end of the event), the sum form, the monotonicity of `f` and (I6a).  Q1 for
 lotteries, (CD-t), `ScaledRealised` and the realisation of the singletons are not used.
 
-The definition is moved verbatim from the trial; only the status in its docstring changed.
 -/
 
 namespace SafeAgents
 
 /-- **`FindingI6aPowerWCCDtEnd` with an increasing inner function** (the repair of
-`FindingI6aPowerWCCDtEnd`). **Status**: [proved] (`findingI6aPowerWCCDtEndMono`, 24 December
-2026, by `I6aMono.power_of_levelC`).  It does not follow from `FindingI6aPowerWCMono` as the
-others do, since `TickFirstTheoremGACPowEnd` fails given Q1 for lotteries
-(`not_tickFirstTheoremGACPowEnd`): for its log-periodic `C`, a random wait need not scale every
-capability alike, so the argument of `TickPowMono.power_of_i6a` does not apply.  But (I6a)
-compares any two states whose capabilities differ by a common factor, and a gadget with a side
-branch has such states for every profile `k · {x} + m · {1}` and every factor, whatever the
-form of `C`.
+`FindingI6aPowerWCCDtEnd`). **Status**: [proved] (`findingI6aPowerWCCDtEndMono`, by
+`I6aMono.power_of_levelC`).  It does not follow from `FindingI6aPowerWCMono` as the others do, since
+`TickFirstTheoremGACPowEnd` fails given Q1 for lotteries (`not_tickFirstTheoremGACPowEnd`): for its
+log-periodic `C`, a random wait need not scale every capability alike, so the argument of
+`TickPowMono.power_of_i6a` does not apply.  But (I6a) compares any two states whose capabilities
+differ by a common factor, and a gadget with a side branch has such states for every profile `k ·
+{x} + m · {1}` and every factor, whatever the form of `C`.
 
 The claim has no parameters; inside it, the named hypothesis Q1 for lotteries is an argument
 (rule 8a); for every `C`, `I`, `f`, `F` over ℝ, the hypotheses are those of

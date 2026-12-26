@@ -1,17 +1,17 @@
 import Trial.Rules.ConstrainedCounter
 
 /-!
-# Which axioms each version of the reference fails (trial)
+# Which axioms each version of the reference fails
 
 Statement 4 of the work on constrained rules, third part: for each version of the reference one
-theorem that lists the axioms of `Trial/Rules/ConstrainedAxioms.lean` that the rule fails, on three
-actions and for **all** numbers with the signs of `Par.Ok`. The table is in
-`Trial/Rules/ConstrainedVerdictsYes.lean`; (K6) for the solutions of `Λ(π_r) = r` is in
+theorem that lists the axioms of `SafeAgents/Rules/ConstrainedAxioms.lean` that the rule fails, on
+three actions and for **all** numbers with the signs of `Par.Ok`. The table is in
+`SafeAgents/Rules/ConstrainedVerdictsYes.lean`; (K6) for the solutions of `Λ(π_r) = r` is in
 `Trial/Rules/ConstrainedContinuity.lean`.
 
 Where the failures come from:
 
-* (K3), (K4) and (K5): from the exclusion theorems of `Trial/Rules/ConstrainedExclusion.lean`.
+* (K3), (K4) and (K5): from the exclusion theorems of `SafeAgents/Rules/ConstrainedExclusion.lean`.
 * (K13), Luce's axiom across menus: a further action moves the reference, and with it the odds
   between the two others (`not_K13_present`, `not_K13_far`). At a **given** reference Luce's axiom
   holds (`rule_axiomD4`), so `stateLevel` meets it.
@@ -19,8 +19,6 @@ Where the failures come from:
   only solution is `L_crit`; other values open a second solution above it, and the rule moves there.
 * `door_not_K2`: with the present function of the metric and the numbers of the door, the rule that
   may use every solution is not determined.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

@@ -8,8 +8,8 @@ import SafeAgents.Power.Axioms.Objects
 
 The predicates take `C : RoundGACObject K` (only for (P5)), `I : RoundIPObject K`, `P :
 RoundPPObject K` and a domain. Every reading is a predicate of its own with a lettered name (ruling
-46); no axiom of this level has one reading only. Of the readings, the user takes (P1a) and (P4b)
-for the meaning of the EMPO paper.
+46); no axiom of this level has one reading only. Of the readings, (P1a) and (P4b) are what the EMPO
+paper means (its author).
 
 Specification: plan task 2.1 (e), level P.
 -/
@@ -611,7 +611,7 @@ def AxiomP8o (P : RoundPPObject K) (𝒟 : RoundDomain K) : Prop :=
 
 /-! ### Corrected forms of (P5) and (P8) on the Round domain as a type
 
-New axioms beside the readings (ruling 46), from the user's review of 13 December 2026.  The
+New axioms beside the readings (ruling 46).  The
 static component `M₂` is a model of the domain whose states are all terminal; at its state `t₂`
 every counted human lies in the same number `k` of goals (`RoundModel.goalCount`). -/
 

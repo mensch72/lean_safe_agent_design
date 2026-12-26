@@ -1,7 +1,7 @@
 import Trial.Levels.UpdateAccum
 
 /-!
-# Trial: a replaced input can lower the computed lower bound (task 6.5, the example `ex:drop`)
+# A replaced input can lower the computed lower bound (task 6.5, the example `ex:drop`)
 
 `ReplaceNarrows` is the claim that a lower value never falls when the kept input of a step is
 replaced by the input of a choice that is optimal at the current values.  `not_ReplaceNarrows`

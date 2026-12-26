@@ -1,12 +1,12 @@
-import Trial.Power.WholeMetricNumbers
+import SafeAgents.Power.WholeMetricNumbers
 import Trial.Power.WholeLowGen
 
 /-!
-# Trial: the list of axioms on the complete weighted metric, clause by clause
+# The list of axioms on the complete weighted metric, clause by clause
 
-`MetricAxioms` (`Trial/Power/WholeMetric.lean`) puts the axioms on the count `V`, on the power `I`
-of one player, on the power `P` of all players and on long-term power `L` into one list. This file
-gives each of them a name, so that one can speak about the list with one axiom left out
+`MetricAxioms` (`SafeAgents/Power/WholeMetric.lean`) puts the axioms on the count `V`, on the power
+`I` of one player, on the power `P` of all players and on long-term power `L` into one list. This
+file gives each of them a name, so that one can speak about the list with one axiom left out
 (`Trial/Power/WholeMetricIndep.lean`).
 
 * `AggClause`: the names of (P1) to (P5); `MetricClause`: the names of the 31 axioms, that is 12 on
@@ -19,8 +19,6 @@ gives each of them a name, so that one can speak about the list with one axiom l
 * `exists_profile_class`, `exists_move_class`: with the note's `V` and `I`, every profile occurs in
   the class, and with the note's `P` every pair of a present power and a law of a move. So `Φ` and
   `R` are determined by the metric where the axioms read them.
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents
@@ -94,7 +92,7 @@ inductive MetricClause
 
 /-! ### The frame -/
 
-/-- **(P0) for a power metric** (for review): the power of all players at a situation is `Φ` of the
+/-- **(P0) for a power metric**: the power of all players at a situation is `Φ` of the
 multiset of the pairs (number of humans, power) of the players.
 
 * `A`, `Ar`: the actions (implicit)
@@ -108,7 +106,7 @@ def _root_.SafeAgents.HierMetric.HasProfile (M : HierMetric A Ar) (Φ : Multiset
     (Hy : Hierarchy ℝ ℝ H A Ar ι St) (Vbar : H → Sit ι St → ℝ), MetricClass ι St Hy Vbar →
     ∀ s, M.P H ι St Hy Vbar s = Φ (Hy.profileAt (M.I H ι St Hy Vbar) s)
 
-/-- **(L0) for a power metric** (for review): at the edge long-term power is the given value, and
+/-- **(L0) for a power metric**: at the edge long-term power is the given value, and
 elsewhere it is `R` of the present power and of the joint law of the wait and of the later value.
 
 * `A`, `Ar`: the actions (implicit)
@@ -124,7 +122,7 @@ def _root_.SafeAgents.HierMetric.HasRule (M : HierMetric A Ar) (R : MoveRule ℝ
       ∀ s, ¬ Hy.IsEdge s → M.L H ι St Hy Vbar Lbar s =
         R (M.P H ι St Hy Vbar s) (Hy.nextData (M.L H ι St Hy Vbar Lbar) s)
 
-/-- **A power metric in the frame meets the axiom with the given name** (for review).
+/-- **A power metric in the frame meets the axiom with the given name**.
 
 * `A`, `Ar`: the actions (implicit)
 * `M`: the metric
@@ -172,7 +170,7 @@ theorem metricAxioms_iff_clauses (M : HierMetric A Ar) (p₀ : ℝ) :
 
 /-! ### Metrics in the frame -/
 
-/-- **The power metric with given parts** (for review): the counts, the powers of the players, the
+/-- **The power metric with given parts**: the counts, the powers of the players, the
 function of the profile and the rule for one move.
 
 * `A`, `Ar`: the actions (implicit)

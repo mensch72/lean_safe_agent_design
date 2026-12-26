@@ -1,9 +1,9 @@
 import Trial.Rules.RefAxiomsFollow
 import Trial.Rules.RefAxiomsOwn
-import Trial.Rules.ReferenceWholeVersions
+import SafeAgents.Rules.ReferenceWholeVersions
 
 /-!
-# Verdicts on references: the own versions and power only (trial)
+# Verdicts on references: the own versions and power only
 
 Which axioms of `Trial/Rules/RefAxioms.lean` (and (R21), (R22), (R25) of the files that follow) the
 versions of the reference meet that read the present function `Λ`. The numbers of the rule are any
@@ -17,11 +17,9 @@ with `Par.Ok`; the type of the actions has three different ones.
   from a choice point with two solutions.
 
 Under (R3) the numbers of the rule stay, the critical level among them. If it is shifted as well,
-the own versions shift too (`own_shift` of `Trial/Rules/ReferenceFacts.lean`).
+the own versions shift too (`own_shift` of `SafeAgents/Rules/ReferenceFacts.lean`).
 
 The other versions: `Trial/Rules/RefAxiomsVerdicts.lean`.
-
-**Status**: proved with the standard axioms only; no `sorry`; no new definition.
 -/
 
 namespace SafeAgents.Constrained

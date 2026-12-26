@@ -1,14 +1,14 @@
-import Trial.Levels.Hierarchy
-import Trial.Steer.Strategic
+import SafeAgents.Levels.Hierarchy
+import SafeAgents.Steer.Strategic
 import Trial.Power.Data
-import Trial.Models.Inputs
+import SafeAgents.Power.Inputs
+import SafeAgents.Levels.Revision
 
 /-!
-# Trial: two-level models, an entity as a player (plan task 2.13)
+# Two-level models, an entity as a player (plan task 2.13)
 
 The specification is `notes/two-level-models.md`, Sections 1.2 and 3.  One coarse player stands
-for several finer players (plan Section 5.1).  The file changes nothing in the core and nothing
-in the other trial files.
+for several finer players (plan Section 5.1).
 
 * **The actor map**: `ActorMap`, `ActorMap.members`.
 * **Realisability**, each reading a predicate of its own: `RealisesOutcome` (o),

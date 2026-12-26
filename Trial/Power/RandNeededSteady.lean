@@ -1,13 +1,14 @@
-import Trial.Power.RandLow
+import SafeAgents.Power.RandLow
 
 /-!
-# Trial: with random times the steady state axiom follows from the other axioms on a move
+# With random times the steady state axiom follows from the other axioms on a move
 
-The list on the rule for one move, `LowAxiomsUnit` with `AxiomLawOnly` (`RandLow.lean`), has the
-axiom (L5′): there is a number `c` such that a present power `p`, followed after any wait by the
-long-term power `p + c`, has the long-term power `p + c`. **If waits may have any law, this axiom
-can be left out** (`lowAxiomsUnit_iff_short`): it follows from the other six axioms and from (L7),
-that only the joint law of the time and of the later value counts.
+The list on the rule for one move, `LowAxiomsUnit` with `AxiomLawOnly`
+(`SafeAgents/Power/RandLow.lean`), has the axiom (L5′): there is a number `c` such that a present
+power `p`, followed after any wait by the long-term power `p + c`, has the long-term power `p + c`.
+**If waits may have any law, this axiom can be left out** (`lowAxiomsUnit_iff_short`): it follows
+from the other six axioms and from (L7), that only the joint law of the time and of the later value
+counts.
 
 For moves with sure waits it does not follow: `sumRule` in `WholeLowSum.lean` meets the others with
 the powerlessness `D · 2^(−P) + 2^(−L′)`, which adds up the time without a discount. A random time
@@ -25,8 +26,7 @@ with an infinite mean rules out this rule and all rules like it.
    sure wait. (L7) makes `B` the mean over the possible waits. So it would be infinite for a random
    time with an infinite mean (`exists_heavy`).
 
-**Status**: every theorem is proved in Lean, with the standard axioms only. A definition for
-review: `LowAxiomsShort`, the list without (L5′).
+Definition: `LowAxiomsShort`, the list without (L5′).
 -/
 
 namespace SafeAgents
@@ -40,7 +40,7 @@ section General
 
 variable {D : Type} [AddCommMonoid D] [PartialOrder D] {R : MoveRule D}
 
-/-- **The axioms on the rule for one move without the steady state** (for review): (L1) to (L4) and
+/-- **The axioms on the rule for one move without the steady state**: (L1) to (L4) and
 (L6), the fields of `LowAxiomsUnit` but (L5′).
 
 * `D`, `[AddCommMonoid D]`, `[PartialOrder D]`: the durations

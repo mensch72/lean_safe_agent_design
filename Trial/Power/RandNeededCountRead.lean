@@ -1,7 +1,7 @@
 import Trial.Power.RandNeededCountFam
 
 /-!
-# Trial: readings of the law of a time of arrival, for the examples
+# Readings of the law of a time of arrival, for the examples
 
 The members of the family `timeFam` read the law `μ` of the time of arrival by a function `B`
 (`RandNeededCountFam.lean`). This file has the three that the examples of
@@ -19,7 +19,7 @@ single values with positive chance only if both do.
 `LinRead.cond`, `LinRead.mul_cond`: which conditions of `TimeFamCond` such a reading, or a product
 of two of them, meets.
 
-**Status**: every theorem is proved in Lean, with the standard axioms only. Definitions for the
+Definitions for the
 proofs: `LinRead`, `atomRead`, `nowRead`.
 -/
 

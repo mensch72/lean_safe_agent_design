@@ -1,4 +1,4 @@
-import Trial.Rules.SeveralGuarantee
+import SafeAgents.Rules.SeveralGuarantee
 import Trial.Steer.StrategicNull
 
 /-!
@@ -31,8 +31,6 @@ The second theorem is of the kind known for the pooling of opinions; here the op
 rules of the persons, and the proof is given in full (`linear_of_cube`).
 
 The rules stand side by side; nothing is adopted (rulings 91, 109 and 119).
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

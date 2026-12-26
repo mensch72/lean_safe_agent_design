@@ -2,7 +2,7 @@ import Trial.Levels.EntityRelayRaise
 import Trial.Levels.EntityResp
 
 /-!
-# When members cover the plans of their player; one move in place of two (trial, for review)
+# When members cover the plans of their player; one move in place of two
 
 Plan task 6.6, second round.
 
@@ -17,7 +17,7 @@ Plan task 6.6, second round.
   The first round had this for the variants 0 and 1 and for the main measure (`degree_oneMove`,
   `degree_oneMove_le`) and for variant 3 one example with 1 against 2 (`oneMove_odquws`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Technical
+Technical
 definitions: `Relay.Once`, `Relay.Way.fill`, `afterFirst`, `oneMove`, `oneMoveWays`.
 -/
 

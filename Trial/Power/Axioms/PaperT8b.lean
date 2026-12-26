@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.T8b
 import Trial.Power.Axioms.Findings
 
 /-!
-# Trial: At the end of two games of equal length the EMPO paper's long-term power adds
+# At the end of two games of equal length the EMPO paper's long-term power adds
 
 Ruling 110 and step W18 of `notes/phase-a-ptl-findings.md` (Sections 4.3 and 7): the verdict on
 the readings (T8b-h) and (L5b-h) (`AxiomT8bh`, `AxiomL5bh`) for the EMPO paper's

@@ -1,7 +1,7 @@
-import Trial.Steer.EventCap
+import SafeAgents.Steer.EventCap
 
 /-!
-# Trial: goals read event by event and goals read move by move (ruling 52; task 4.5)
+# Goals read event by event and goals read move by move (ruling 52; task 4.5)
 
 Ruling 52 states that on forms with one robot move per event the two definitions of a trajectory
 prevention goal agree, when each cell of single actions is read as the cell of the behaviours that

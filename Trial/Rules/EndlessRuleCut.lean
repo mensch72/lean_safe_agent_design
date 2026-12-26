@@ -1,8 +1,8 @@
-import Trial.Rules.EndlessRuleExists
+import SafeAgents.Rules.EndlessRuleExists
 import Mathlib.Topology.Compactification.OnePoint.Basic
 
 /-!
-# The note's rule for plays that are cut off later and later (trial)
+# The note's rule for plays that are cut off later and later
 
 Where situations recur, several policies may be consistent with the note's rule
 (`Trial/Rules/EndlessRuleExample.lean`). One way to single one out is to cut the plays off after `n`
@@ -14,8 +14,6 @@ then the limit is a consistent policy with the numbers that belong to it.
 
 Which consistent policy this is may depend on the numbers that are assumed at the cut, see
 `Trial/Rules/EndlessRuleExampleCut.lean`. The theorem does not say that limits exist.
-
-**Status**: definition for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

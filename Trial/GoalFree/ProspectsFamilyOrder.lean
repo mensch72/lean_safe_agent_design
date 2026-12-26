@@ -1,8 +1,8 @@
-import Trial.GoalFree.Guess
+import SafeAgents.GoalFree.Guess
 import Trial.GoalFree.ProspectsFamilyLimits
 
 /-!
-# How the family of metrics on prospects depends on its order (trial, for review)
+# How the family of metrics on prospects depends on its order
 
 `prospectFamily β ζ r` with `0 < β ≤ 1` are the metrics that meet the list `ProspectOptionAxioms` on
 prospects with random times, where plans may come to nothing. For fixed `ζ ≥ 1` and `r ≥ 0`:
@@ -16,8 +16,6 @@ prospects with random times, where plans may come to nothing. For fixed `ζ ≥ 
 At the other end, `β → 0`, the metric on situations tends to the regularised version of Klyubin's
 empowerment (`betweenPower_zero`). On prospects no metric with these axioms has the order 0
 (`not_regProspect`).
-
-**Status**: proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents

@@ -3,13 +3,13 @@ import SafeAgents.Power.Axioms.SMFirstPWScale
 import SafeAgents.Power.Axioms.SMEvChainPlay
 
 /-!
-# Trial: Splitting a wait with the humans' goals kept: definitions, and two claims that are false
+# Splitting a wait with the humans' goals kept: definitions, and two claims that are false
 
 `TimedSit.SplitOf` relates the times and the law of the start states of a split to those of
 the original situation, and nothing of the humans' record: the split proved to exist in
 `SafeAgents/Power/Axioms/SMSplitExposure*.lean` has one universal goal, unit weights and no
 counted human.  This file states beside it the stronger relation in which the split carries the
-original humans and their goals (`TimedSit.GoalSplitOf`, a meaning for review), the exposure and
+original humans and their goals (`TimedSit.GoalSplitOf`), the exposure and
 the instant path read with it, and the two claims.
 
 * `SMGoalSplitExposure` and `SMGoalInstPathStepEndClaim`, the claims read verbatim (the split

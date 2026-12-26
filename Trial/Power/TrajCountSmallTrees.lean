@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.CountTreeGAC
 import Trial.Power.TrajCountRoundPower
 
 /-!
-# Trial: the weighted trajectory count on two small trees (task 3.2 (b))
+# The weighted trajectory count on two small trees (task 3.2 (b))
 
 Devices for the counterexamples of `Trial/Power/TrajCountAxiomsNot.lean`: the count and the
 capabilities of the trajectory goals on two trees of the Round domain, with `ζ = 2`, `p₀ = 1` and no
@@ -12,9 +12,6 @@ discount.
   `cherryTree_trajPowerAt`.
 * Two sure steps side by side, `0 → 1` and `2 → 3` (`twinTree`): `twinTree_capability`,
   `twinTree_count`.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; the statements stay
-in `Trial/` because the definitions they use are for review.
 -/
 
 namespace SafeAgents

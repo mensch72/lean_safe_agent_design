@@ -1,7 +1,7 @@
-import Trial.GoalFree.Regularised
+import SafeAgents.GoalFree.Regularised
 
 /-!
-# Individual power as Klyubin's empowerment with chances changed at a price (trial, for review)
+# Individual power as Klyubin's empowerment with chances changed at a price
 
 `regKlyubin ζ r`, the regularised version of Klyubin's empowerment, takes the chances of a situation
 as they are. Suppose now that the person may count with other chances: the plan `i` leads to the
@@ -13,8 +13,8 @@ out against the true chances costs `κ` bits. No outcome may become possible tha
 could be had at this price; the regularised version is the case in which it cannot be had at any
 price.
 
-**Status**: proved with the standard axioms only; no `sorry`. The definitions `Situation.withLaws`
-and `bentWorth` are for review.
+Definitions: `Situation.withLaws`
+and `bentWorth`.
 -/
 
 namespace SafeAgents

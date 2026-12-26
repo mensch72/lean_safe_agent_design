@@ -2,7 +2,7 @@ import Trial.Mind.HypothesesMean
 import Trial.Power.TrajCountReal
 
 /-!
-# Model uncertainty in the aggregate: the count with a real exponent (trial, task 5.6 (c))
+# Model uncertainty in the aggregate: the count with a real exponent (task 5.6 (c))
 
 `count_mean_le` (`Trial/Mind/HypothesesMean.lean`) compares the count of the mean capabilities with
 the mean of the counts for every natural ζ, over any ordered field.  Here ζ ≥ 1 is a real number and

@@ -15,7 +15,7 @@ The readings of the first theorems are set side by side as candidates (ruling 10
 Notation: `ld = log₂`; `A`, `B`, `X` the two-state models of `notes/phase-a-ip-findings.md`,
 Section 2.1 (`SafeAgents/Power/Axioms/TwoState.lean`); `P′ = counterP γh ζ`,
 `f′(x) = 2^(−x) + 4^(−x)`; `I^E = paperIP γh ζ`, `P^E = paperPP γh ζ ξ`, `T^E`, `L^E` the paper's
-objects (`Trial/Power/Axioms/Paper.lean`); `κ`, `λ`, `ξ`, `η`, `ρ` positive constants.
+objects (`SafeAgents/Power/Axioms/Paper.lean`); `κ`, `λ`, `ξ`, `η`, `ρ` positive constants.
 
 ## 1. Results in brief
 
@@ -540,9 +540,9 @@ beside it with (L-RA) or (L-T4) added, concluding the third form.
 
 ## 7. Lean steps
 
-Sizes are estimates. Library unless a declaration names an object of `Trial/Power/Axioms/Paper.lean`
-(`paperC`, `paperIP`, `paperPP`, `paperTP`, `paperLP`, `ldSumPP`, `counterP`), which stays in the
-trial.
+Sizes are estimates. Library unless a declaration names an object of
+`SafeAgents/Power/Axioms/Paper.lean` (`paperC`, `paperIP`, `paperPP`, `paperTP`, `paperLP`,
+`ldSumPP`, `counterP`), which stays in the trial.
 
 | Step | Declarations | Needs | Lines |
 |---|---|---|---|

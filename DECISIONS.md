@@ -21,6 +21,13 @@ supported functions). Measured times are single runs on a shared machine.
 Items L8 (versions and dependencies), L9 (beliefs after events of probability zero) and L17 (file
 format) are recorded in plan Section 6.2 only.
 
+An entry keeps the file names of its time. If a file of `Trial/` that it names no longer exists, it
+is in `SafeAgents/` under the same path (since merge batch 75, 26 December 2026; three have another
+name: `Trial/Basics.lean` is `SafeAgents/Models/Basics.lean`, `Trial/Models/Inputs.lean` is
+`SafeAgents/Power/Inputs.lean`, `Trial/Power/LPBellman.lean` is
+`SafeAgents/Power/LPBellmanPaper.lean`), or it was deleted (`Trial/REGISTER.md` says so). A
+definition or theorem is found by its name.
+
 ## 1. Representation choices L1 to L7 and L10 to L16
 
 ### L1. Finite distributions: `α →₀ K` is the reference, the weighted list is the data
@@ -5251,6 +5258,20 @@ theorems elsewhere (`Trial/REGISTER.md` names them). A covered file stays if ano
 definitions (`Power/PolicyModelCommit`, `Power/LPBellman`) or if it holds an example of its own
 (`Parallel/UnitDiscount`). A module is named in a comment by its path of today; where something was
 moved from is told by the history of the repository only.
+
+**What the main theorems rest on is in the library (batch 75, 26 December 2026).** The files with
+the 58 main theorems and all trial files that they rest on, 348, moved from `Trial/` to
+`SafeAgents/`, each as a whole and under the same path (three exceptions at the top of this file);
+no declaration changed its name or its statement. Rejected: to cut files so that only the
+declarations that a main theorem needs move. That would have moved 64,000 lines in place of 156,000,
+but it would have cut 199 files in two. A file moves later when a new main theorem needs it;
+`tools/map/map.py` fails if a main theorem rests on the trial layer. The folders keep their trial
+names and got layers (plan Section 7.3). The library imports 20 modules of `Responsibility`, 14 of
+`RevealingGoals` and one theorem of the package `fixed-point-theorems`; Version 3 of the plan had
+put such files into Lake libraries of their own, so that the default build need not compile the
+copied libraries, and it still compiles only the modules named here. Remarks that a definition is
+"for review" or "on trial" and that a file has no `sorry` are gone from the comments, since the
+first is overtaken by ruling 123 and the second is checked by the gate. All of this can be undone.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

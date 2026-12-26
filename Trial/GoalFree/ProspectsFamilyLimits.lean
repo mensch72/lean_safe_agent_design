@@ -1,8 +1,8 @@
 import Trial.GoalFree.ProspectsAgree
-import Trial.GoalFree.ProspectsUnique
+import SafeAgents.GoalFree.ProspectsUnique
 
 /-!
-# The family of metrics for random times, and times without a bound (trial, for review)
+# The family of metrics for random times, and times without a bound
 
 `ProspectsAgree.lean` compares two metrics on prospects whose outcomes come within some time. This
 file has the step to all prospects. What comes after the time `N` can be lost (`Prospect.cut`), or
@@ -15,7 +15,7 @@ it can come at `N` already (`Prospect.early`). For the metrics of the family bot
 `ProspectOptionAxioms` and is `familyPower β ζ r` on situations, with `0 < β ≤ 1`, `ζ ≥ 1` and
 `r ≥ 0`, is `prospectFamily β ζ r` on all prospects.
 
-**Status**: proved with the standard axioms only; no `sorry`. No new definition.
+No new definition.
 -/
 
 namespace SafeAgents

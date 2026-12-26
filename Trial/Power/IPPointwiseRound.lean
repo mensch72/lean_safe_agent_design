@@ -1,9 +1,9 @@
-import Trial.Power.IPPointwise
+import SafeAgents.Power.IPPointwise
 
 /-!
-# Trial: Individual power on models in rounds is not negative where every state lies in a goal
+# Individual power on models in rounds is not negative where every state lies in a goal
 
-Task 3.2 (a) of the plan (Phase B), continued from `Trial/Power/IPPointwise.lean`.  The laws of
+Task 3.2 (a) of the plan (Phase B), continued from `SafeAgents/Power/IPPointwise.lean`.  The laws of
 the power sum of a list are read here for the count `RoundGACObject.powerCount` of a model of
 the Round domain, and for an individual power object `I` that is the scaled logarithm of the
 paper's sum with a natural exponent (the instance of `IPPaperForm` at one state):

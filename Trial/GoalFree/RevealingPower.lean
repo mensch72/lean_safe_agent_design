@@ -1,8 +1,8 @@
-import Trial.GoalFree.RevealingGame
-import Trial.GoalFree.ProspectsUnique
+import SafeAgents.GoalFree.RevealingGame
+import SafeAgents.GoalFree.ProspectsUnique
 
 /-!
-# The individual power of the goal-revelation paper is the metric with random times (trial)
+# The individual power of the goal-revelation paper is the metric with random times
 
 The goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig 2026, arXiv:2611.07247; library
 `RevealingGoals/`) takes a play of `T` rounds, goals that are disjoint sets of courses, and for
@@ -22,8 +22,8 @@ Its individual power is `log₂ ∑_g C_g^ζ`.
 * `power_chain`: with the best ways to pursue the goals, the chain of the paper starts from a bound
   that reads only the metric of the prospect.
 
-**Status**: proved with the standard axioms only; no `sorry`. The definitions `certAt`,
-`courseUnder` and `goalOutlook` are for review.
+Definitions: `certAt`,
+`courseUnder` and `goalOutlook`.
 -/
 
 namespace SafeAgents

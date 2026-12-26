@@ -6,7 +6,7 @@ import SafeAgents.Power.Axioms.T
 import Trial.Power.Operations
 
 /-!
-# Trial: The least capability state by state is not a lower bound for every policy: an example
+# The least capability state by state is not a lower bound for every policy: an example
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Power/Axioms/Bases.lean`. What stays here: the comparison of the

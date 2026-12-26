@@ -1,4 +1,4 @@
-import Trial.Rules.HierProposal
+import SafeAgents.Rules.HierProposal
 
 /-!
 # The robot's rules on a hierarchy of models: an example with two models
@@ -17,11 +17,9 @@ power now, and this time counts as bad. In this example the rule has exactly thr
 each situation where the robot chooses: the long way has the probability 1/10, 1/5 or 3/5
 (`solves_iff`, `follows_iff`). The one with the greatest power now has 3/5 (`picked_long`).
 
-The data meet the laws that the theorems of `HierRule.lean`, `HierOwn.lean` and `HierProposal.lean`
-ask for (`ok`, `sound`, `assistOk`), and the two models form a tree (`tree`). So these theorems are
-not empty.
-
-**Status**: an example for review; every theorem is proved in Lean, with the standard axioms only.
+The data meet the laws that the theorems of `SafeAgents/Rules/HierRule.lean`, `HierOwn.lean` and
+`HierProposal.lean` ask for (`ok`, `sound`, `assistOk`), and the two models form a tree (`tree`). So
+these theorems are not empty.
 -/
 
 namespace SafeAgents

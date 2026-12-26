@@ -1,7 +1,7 @@
-import Trial.Resp.ApplyPlay
+import SafeAgents.Resp.ApplyPlay
 
 /-!
-# Trial: responsibility that a group can avoid, on unfolded models (task 4.2)
+# Responsibility that a group can avoid, on unfolded models (task 4.2)
 
 The library's axiom (NUR), "no unavoidable responsibility", says that every group has a strategy
 all of whose possible outcomes carry no backward responsibility.  The library proves it for the

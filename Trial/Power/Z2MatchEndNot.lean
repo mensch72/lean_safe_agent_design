@@ -2,14 +2,13 @@ import SafeAgents.Axiomatics.ClassicalProofsLottery
 import Trial.Power.Z2MatchEndMap
 
 /-!
-# Trial: With whole time steps one claim on formula (2) fails: a capability without the power form
+# With whole time steps one claim on formula (2) fails: a capability without the power form
 
 On the Tick domain (CD-t), a factor per duration of a sure wait, does not give the power form of the
 capability: the log-periodic `C = ψ(E e^(−τ))`, `ψ = selCLogPer 1` (`levelCEndLogPerGAC`), meets the
 axioms of the level C and (CD-t) and has no power form (`not_tickFirstTheoremGACPowEnd`).  This file
 gives an individual power for it that meets the other hypotheses of `TickZ2CDtEndMatch`:
-`I = ld ∑ (E e^(−τ))^8`, which is `F (∑ f(C))` with `f c = (ψ⁻¹ c)^8` and `F = ld` (wave 12, second
-round of task S3TI).
+`I = ld ∑ (E e^(−τ))^8`, which is `F (∑ f(C))` with `f c = (ψ⁻¹ c)^8` and `F = ld`.
 
 * (I7-Zm) and the sum form are those of the power for the capability `E e^(−τ)`; they do not depend
   on the function `ψ`.

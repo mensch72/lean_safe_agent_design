@@ -1,7 +1,7 @@
 import Trial.AxiomPool.Options
 
 /-!
-# The pool of axioms: options that make each other redundant (trial, for review)
+# The pool of axioms: options that make each other redundant
 
 Axioms on how the options of a menu work together. The first one is known from the theory of the
 preference for flexibility.
@@ -27,8 +27,7 @@ in several rounds too (`Tree.power_eq_goalPower`).
 * `AxiomAttributes`: **where nothing depends on chance, power counts attributes**, each with its
   weight, that some option has. In the note the attributes are its goals.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `hardest`, `surely`, `Menu.Near`, `sureMenu`, the axioms.
+Definitions: `hardest`, `surely`, `Menu.Near`, `sureMenu`, the axioms.
 -/
 
 namespace SafeAgents

@@ -1,7 +1,7 @@
 import Trial.Steer.StrategicSupp
 
 /-!
-# Trial: independent behaviours on the strategic setting (plan task 4.5, part (A))
+# Independent behaviours on the strategic setting (plan task 4.5, part (A))
 
 **Independence on the record** (`CellsIndep`).  The steerability note asks in Propositions 8(b) and
 9(c) that the behaviours `(b_r)_r` are independent under every pure strategy.  A `StratSetting`

@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Write `Trial/MAP.md`: which module of `Trial/` holds what, by topic, and which ones to read.
+"""Write `MAP.md`: which module of the library and of the trial holds what, by topic.
 
 The topics are in `topics.toml` beside this file (written by hand). What a theorem rests on is read
 from the raw dumps of `tools/browser/build.py` (`tools/browser/.cache/<library>.raw.json`), the
 title of a module from its header. Every module gets one mark:
 
-    R  it holds a definition that the statement of a main theorem uses: to be read and reviewed
+    R  it holds a definition that the statement of a main theorem uses
     P  no such definition, but the proof of a main theorem uses it
     otherwise its kind, from `kinds.tsv` beside this file (written by hand; module, kind, the name
-    of what covers it, remark; tabs between them), or a dot if it is not in that file
+    of what covers it, remark; tabs between them), or nothing if it is not in that file
 
-    python3 tools/map/map.py            write Trial/MAP.md
+    python3 tools/map/map.py            write MAP.md
     python3 tools/map/map.py --check    only look: 1 if a module has no topic or two, if a pattern
-                                        or a theorem of topics.toml does not exist
+                                        or a theorem of topics.toml does not exist, or if a main
+                                        theorem rests on a module of the trial
     python3 tools/map/map.py --topics   as --check, without the dumps (modules and patterns only)
 """
 
@@ -27,7 +28,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 CACHE = REPO / "tools" / "browser" / ".cache"
-OUT = REPO / "Trial" / "MAP.md"
+OUT = REPO / "MAP.md"
+ROOTS = ("SafeAgents", "Trial")
 DEF = {"def", "abbrev", "structure", "inductive", "class", "instance", "opaque"}
 WIDTH = 150
 KINDS = {
@@ -52,7 +54,14 @@ def pattern(p):
 
 
 def modules():
-    return sorted(str(f.relative_to(REPO / "Trial"))[:-5] for f in (REPO / "Trial").rglob("*.lean"))
+    """All modules as paths without `.lean`; the files that only import the others are left out."""
+    return sorted(str(f.relative_to(REPO))[:-5] for r in ROOTS for f in (REPO / r).rglob("*.lean")
+                  if not (r == "SafeAgents" and f.parent == REPO / r))
+
+
+def below(m):
+    """The path of a module below its library; the patterns of topics.toml speak of it."""
+    return m.split("/", 1)[1]
 
 
 def assign(topics, mods):
@@ -60,7 +69,7 @@ def assign(topics, mods):
     of, bad = {}, []
     for t in topics:
         for p in t["modules"]:
-            hit = [m for m in mods if pattern(p).match(m)]
+            hit = [m for m in mods if pattern(p).match(below(m))]
             if not hit:
                 bad.append(f"pattern without a module: {p} ({t['name']})")
             for m in hit:
@@ -72,7 +81,7 @@ def assign(topics, mods):
 
 
 def title(m):
-    text = (REPO / "Trial" / (m + ".lean")).read_text(encoding="utf-8")
+    text = (REPO / (m + ".lean")).read_text(encoding="utf-8")
     h = re.search(r"/-!\s*(.*?)-/", text, re.S)
     k = re.match(r"#+\s*(.*?)(\n\s*\n|\n(?=[A-Z*`]))", (h.group(1) if h else "") + "\n\n", re.S)
     t = re.sub(r"\s+", " ", re.sub(r"\n#+\s*", " ", k.group(1))) if k else ""
@@ -204,15 +213,14 @@ def repeats(recs):
             if b and len(b) >= 9:
                 groups[" ".join(b)].append(n)
     return sorted(([n for n in g] for g in groups.values()
-                   if len({recs[n]["file"] for n in g}) > 1
-                   and any(recs[n]["file"].startswith("Trial/") for n in g)), key=lambda g: g[0])
+                   if len({recs[n]["file"] for n in g}) > 1), key=lambda g: g[0])
 
 
 def stale(recs):
     """Whether the dump was made from other files than those here."""
     texts = {}
     for n, d in recs.items():
-        if d["kind"] == "theorem" and d.get("doc") and d["file"].startswith("Trial/"):
+        if d["kind"] == "theorem" and d.get("doc"):
             if not (REPO / d["file"]).is_file():
                 return d["file"]
             if n.rsplit(".", 1)[-1] not in source(d, texts):
@@ -246,56 +254,68 @@ def main():
     if bad:
         print("\n".join(bad))
         return 1
+    heads = [n for t in topics for n in t["main"]]
+    used = reach(heads, recs, kids, True)
+    in_use = {file_of(recs[x]) for x in used}
+    low = sorted(m for m in in_use if m.startswith("Trial/"))
+    if low:
+        print(f"map: main theorems rest on {len(low)} modules of the trial, e.g. {low[0]}")
+        return 1
     if args.check:
         print(f"map: {len(mods)} modules, {len(topics)} topics: ok")
         return 0
-    heads = [n for t in topics for n in t["main"]]
-    read = {x for h in heads for x in reach([h], recs, kids, False) if recs[x]["kind"] in DEF}
-    used = reach(heads, recs, kids, True)
-    n_read = collections.Counter(file_of(recs[x])[6:] for x in read
-                                 if recs[x]["file"].startswith("Trial/"))
-    in_use = {file_of(recs[x])[6:] for x in used if recs[x]["file"].startswith("Trial/")}
-    mark = {m: "R" if n_read[m] else "P" if m in in_use else "·" for m in mods}
+    read = {x for x in reach(heads, recs, kids, False) if recs[x]["kind"] in DEF}
+    n_read = collections.Counter(file_of(recs[x]) for x in read)
+    mark = {m: "R" if n_read[m] else "P" if m in in_use else "" for m in mods}
     c = collections.Counter(mark.values())
-    rest = [m for m in mods if mark[m] == "·"]
-    n_kind = collections.Counter(kind[m][0] for m in rest if m in kind)
-    without = [m for m in rest if m not in kind]
-    place = {k: i for i, k in enumerate(["R", "P", *KINDS, "·"])}
+    library = [m for m in mods if m.startswith("SafeAgents/")]
+    trial = [m for m in mods if m.startswith("Trial/")]
+    n_kind = collections.Counter(kind[m][0] for m in trial if m in kind)
+    without = [m for m in trial if m not in kind]
+    place = {k: i for i, k in enumerate(["R", "P", *KINDS, ""])}
+
+    def link(path, text=None):
+        return f"[`{text or path}`]({path}.lean)"
 
     def row(m):
         """The place of a module in the table of its topic, and its first and last cell."""
-        if mark[m] != "·":
+        if mark[m]:
             return mark[m], f"R ({n_read[m]})" if mark[m] == "R" else "P", ""
-        k, by, note = kind.get(m, ("·", "", ""))
+        k, by, note = kind.get(m, ("", "", ""))
         more = "; ".join(x for x in (f"contained in `{by}`" if by else "", note) if x)
         return k, k, f" ({more})" if more else ""
 
-    out = ["# Map of `Trial/`", "",
+    out = ["# Map of the repository", "",
            "Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and "
            "the compiled files; not to be edited by hand.", "",
-           f"The {len(mods)} modules stand under {len(topics)} topics. The mark in front of a module:", "",
+           f"* **The library**, `SafeAgents/`, {len(library)} modules: the {len(heads)} main theorems and "
+           "all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing "
+           "of the trial.",
+           f"* **The trial**, `Trial/`, {len(trial)} modules: other versions, links, verdicts, "
+           "counterexamples, worked examples. Its proofs are checked by Lean like those of the library"
+           " (one statement, in `Trial/GameTheoryBridge.lean`, is open).", "",
+           f"The modules stand under {len(topics)} topics. The mark in front of a module:", "",
            f"* **R**, {c['R']} modules: it holds a definition that the statement of a main theorem "
-           f"uses (in brackets how many). These {sum(n_read.values())} definitions are the ones to "
-           "review: if they say what they should, the main theorems say what they should.",
-           f"* **P**, {c['P']} modules: no such definition, but the proof of a main theorem uses it. "
-           "Lean checks proofs; they need no review.",
-           f"* The other {c['·']} modules are needed by no main theorem. Instead of a mark they have "
-           "their kind:"]
+           f"uses (in brackets how many, {sum(n_read.values())} in all). Whoever wants to know what a "
+           "main theorem says reads these.",
+           f"* **P**, {c['P']} modules: no such definition, but the proof of a main theorem uses it.",
+           "* No main theorem needs the others. For those of the trial the mark says of what kind they "
+           "are:"]
     out += [f"  * **{k}**, {n_kind[k]}: {v}" for k, v in KINDS.items() if n_kind[k]]
-    out += [f"  * **·**, {len(without)}: not sorted yet"] if without else []
+    out += [f"  * no mark, {len(without)}: not sorted yet"] if without else []
     out += ["",
            "## Topics", "",
-           "| topic | question | modules | R | P |", "|---|---|---|---|---|"]
+           "| topic | question | main theorems | library | trial |", "|---|---|---|---|---|"]
     part = None
     for t in topics:
         if t["part"] != part:
             part = t["part"]
             out.append(f"| **{part}** | | | | |")
         ms = [m for m in mods if of[m] is t]
-        k = collections.Counter(mark[m] for m in ms)
+        n_lib = sum(m.startswith("SafeAgents/") for m in ms)
         anchor = re.sub(r"[^\w\- ]", "", t["name"].lower()).replace(" ", "-")
-        out.append(f"| [{t['name']}](#{anchor}) | {t['ask']} | {len(ms)} | {k['R'] or ''} | "
-                   f"{k['P'] or ''} |")
+        out.append(f"| [{t['name']}](#{anchor}) | {t['ask']} | {len(t['main']) or ''} | {n_lib or ''} | "
+                   f"{len(ms) - n_lib or ''} |")
     part = None
     for t in topics:
         if t["part"] != part:
@@ -303,16 +323,20 @@ def main():
             out += ["", f"## {part}"]
         out += ["", f"### {t['name']}", "", t["ask"], ""]
         for n in t["main"]:
-            out.append(f"* **Main theorem** `{n.replace('SafeAgents.', '', 1)}` "
-                       f"(`{file_of(recs[n])}.lean`): {says(recs[n])}.")
+            out.append(f"* **Main theorem** [`{n.replace('SafeAgents.', '', 1)}`]"
+                       f"({recs[n]['file']}#L{recs[n]['firstLine']}): {says(recs[n])}.")
         for n in t.get("also", []):
-            out.append(f"* `{n.replace('SafeAgents.', '', 1)}` (`{file_of(recs[n])}.lean`): "
-                       f"{says(recs[n])}.")
+            out.append(f"* [`{n.replace('SafeAgents.', '', 1)}`]"
+                       f"({recs[n]['file']}#L{recs[n]['firstLine']}): {says(recs[n])}.")
         out.append(f"* **Read first**: {t['order']}")
-        out.append("* Notes: " + ", ".join(f"`notes/{x}.md`" for x in t["notes"]) + ".")
-        out += ["", "| | module | what it holds |", "|---|---|---|"]
-        for m in sorted((m for m in mods if of[m] is t), key=lambda m: (place[row(m)[0]], m)):
-            out.append(f"| {row(m)[1]} | `{m}` | {title(m)}{row(m)[2]} |")
+        if t["notes"]:
+            out.append("* Notes: " + ", ".join(f"[`{x}`](notes/{x}.md)" for x in t["notes"]) + ".")
+        for root, name in (("SafeAgents/", "library"), ("Trial/", "trial")):
+            ms = [m for m in mods if of[m] is t and m.startswith(root)]
+            if ms:
+                out += ["", f"| | in the {name}, `{root}` | what it holds |", "|---|---|---|"]
+                for m in sorted(ms, key=lambda m: (place[row(m)[0]], m)):
+                    out.append(f"| {row(m)[1]} | {link(m, below(m))} | {title(m)}{row(m)[2]} |")
     same = repeats(recs)
     out += ["", "## Same definition, two names", "",
             f"{len(same)} groups of definitions have the same body, up to the names of variables. "
@@ -325,9 +349,9 @@ def main():
         show = [f"`{s}` (`{file_of(recs[n])}`)" for s, n in zip(short, g)]
         out.append(f"| {show[0]} | {', '.join(show[1:])} | {why[0] if why else ''} |")
     OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
-    print(f"map: {len(mods)} modules, {len(topics)} topics; R {c['R']} ({sum(n_read.values())} "
-          f"definitions), P {c['P']}, · {c['·']} ({len(without)} without a kind); {len(heads)} main "
-          "theorems")
+    print(f"map: {len(library)} + {len(trial)} modules, {len(topics)} topics; R {c['R']} "
+          f"({sum(n_read.values())} definitions), P {c['P']}; {len(without)} modules of the trial "
+          f"without a kind; {len(heads)} main theorems; {len(same)} pairs of equal definitions")
     return 0
 
 

@@ -1,7 +1,7 @@
 import Trial.Power.PolicyModelBinding
 
 /-!
-# Commitments: restricted availability gains nothing (trial; plan task 3.6)
+# Commitments: restricted availability gains nothing (plan task 3.6)
 
 Decision 13: a commitment is a state component that restricts availability (L3), a device
 separate from hypothetical policy models.  Here the restriction is a map `menu'` that gives, at

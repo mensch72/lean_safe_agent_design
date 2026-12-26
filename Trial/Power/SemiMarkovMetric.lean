@@ -1,11 +1,11 @@
-import Trial.Measurable.ProofsLaplace
+import SafeAgents.Measurable.ProofsLaplace
 import Trial.Power.Axioms.FirstIPVerdictZFaithful
-import Trial.Power.RandMetricSure
+import SafeAgents.Power.RandMetricSure
 import Trial.Power.SemiMarkovWay
 import Trial.Power.WholeMetricRound
 
 /-!
-# Trial: the complete weighted metric on the SemiMarkov domain
+# The complete weighted metric on the SemiMarkov domain
 
 A model of the SemiMarkov domain (`SemiMarkovModel`) has a law of the wait for every round. Such a
 law is a finite mixture of sequences of pieces: fixed durations, exponential clocks, and exponential
@@ -18,8 +18,6 @@ clocks that are cut off.
 * `SemiMarkovModel.hier`: the model as a hierarchy with one node and with random durations.
 * `timeMetricAxioms_semiMarkov`: **what the axioms say on this domain**: the values `V`, `I`, `P`
   and `L` in closed recursive form, for six numbers.
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

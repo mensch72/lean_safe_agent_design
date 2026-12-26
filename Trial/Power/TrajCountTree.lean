@@ -2,7 +2,7 @@ import Trial.Power.TrajCountGraph
 import Trial.Power.TrajCountReal
 
 /-!
-# Trial: the weighted trajectory count on a tree is the count of the state goals (task 3.2 (b))
+# The weighted trajectory count on a tree is the count of the state goals (task 3.2 (b))
 
 The special case of the agreement theorem in the plan's task 3.2 (b) and Section 5.6: "for the goal
 set of all trajectories on a tree, under Assumption T and with volume 1", the weighted trajectory
@@ -10,16 +10,13 @@ count `V_h` and the EMPO paper's individual power `I_h` agree, as `2^(I_h) = V_h
 goals are sets of states; on a tree a trajectory from the root is known from its last state, so the
 goal set of all trajectories is the set of the goals `{s}`, one for each state.
 
-* **Definitions, for review** (plan rule 37): `GoalSet.statePoints` (the goals `{s}`, one for each
+* **Definitions**: `GoalSet.statePoints` (the goals `{s}`, one for each
   state of positive importance) and `HumanModel.OneTargetAt` (Assumption T for these goals: while
   `h` aims at `{s}`, a step towards `s` is taken as if `h` aimed at the state after this step).
   The tree is `EventGameForm.WaypointTree` (`Trial/Power/TrajCountGraph.lean`).
 * **The special case for a contribution function `κ`** (`HumanModel.trajCount_tree_of`): the count
   at a state `x` of the tree is `∑_s κ(Ψ({s})/p₀, C_h({s})(x))`, the sum over the state goals.  The
   forms with an exponent, and `2^(I_h) = V_h`, are in `Trial/Power/TrajCountPower.lean`.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; the statements stay
-in `Trial/` because the definitions are for review.
 -/
 
 namespace SafeAgents

@@ -1,7 +1,7 @@
 import Trial.Power.PolicyModelRoundSwitchLevels
 
 /-!
-# Trial: Long-term power if the policy may turn harmful: the change is not on the path
+# Long-term power if the policy may turn harmful: the change is not on the path
 
 The levels C, I and P of the switching basis are the values that the Round domain computes on the
 model with the flag (`Trial/Power/PolicyModelRoundSwitchLevels.lean`).  For level L this reading is

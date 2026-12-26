@@ -4,12 +4,11 @@ import Trial.Power.Axioms.Parallel
 import Trial.Power.Axioms.SumForm
 
 /-!
-# Trial: Three counterexamples to claims on the form of individual power
+# Three counterexamples to claims on the form of individual power
 
 Steps T2, T4 and T7 of `notes/phase-a-gac-ip.md`, Section 9: the findings of Sections 4, 5.2 and
-7 of that note, stated for review (plan rule 37) before any proof; reviewed by the main session
-on 15 December 2026 (the note's Section 9), and proved as stated (agents S3X, S3Y, S3Z, 15
-December 2026; standard axioms; (C1a) and (C6a) are not used). T7 has the theorem
+7 of that note, stated before any proof, and proved as stated
+((C1a) and (C6a) are not used). T7 has the theorem
 `firstTheoremIPZ` below it.
 
 * `lexIP` (with `lexOnes`, `lexSquares`, `lexPower`): the lexicographic power

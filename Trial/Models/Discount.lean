@@ -1,7 +1,7 @@
 import SafeAgents.Models.Discount
 
 /-!
-# Trial: Examples for the weight that a metric gives to a waiting time
+# Examples for the weight that a metric gives to a waiting time
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Discount.lean`. What stays here: the examples.
@@ -14,7 +14,7 @@ function* `χ`, where `χ d` stands for `e^(−ωd)`; over the real numbers it i
 This file holds: the closure of the well-formed laws; the mean duration and its condition; the
 laws of the standard weight; the fit of a model's numbers to a metric's, exactly over the real
 numbers and algebraically in an ordered field; `SameDiscount`; the terminal hazard, piece by
-piece.  Everything is proved; the file has no `sorry`.
+piece.  Everything is proved.
 
 ## Where the rest of Section 2 is
 

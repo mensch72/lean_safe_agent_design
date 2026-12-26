@@ -3,7 +3,7 @@ import Trial.Levels.EntityRelayOne
 import Trial.Levels.EntityRelaySure
 
 /-!
-# An entity and its members in a two-level model with rounds: their degrees (trial, for review)
+# An entity and its members in a two-level model with rounds: their degrees
 
 Plan task 6.6, second round. For the class of `EntityRounds.lean`: any number of rounds, in each of
 which an entity chooses a pair of options in the coarse form and its two members choose one option
@@ -23,8 +23,7 @@ What is missing for other two-level models: rounds in which other players move a
 than two members (a longer relay), and the message moves of `CoinExample.fine true`, whose second
 member learns something from the first.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definition for
-review: `Rounds.Told`; technical: `Rounds.ways`; example `Rounds.agree`.
+Definition: `Rounds.Told`; technical: `Rounds.ways`; example `Rounds.agree`.
 -/
 
 namespace SafeAgents

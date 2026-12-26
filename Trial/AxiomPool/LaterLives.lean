@@ -2,7 +2,7 @@ import Trial.AxiomPool.TradesLives
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
 /-!
-# Power now and later, and lives that begin later (trial, for review)
+# Power now and later, and lives that begin later
 
 Two axioms on time in a world without chance.
 
@@ -23,8 +23,7 @@ Two axioms on time in a world without chance.
 `AxiomSmoothing` is about one group alone. With others beside it, `humansTimeChance` also looks at
 what these have in the two periods.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Course.Once`, `Course.at` and the two axioms.
+Definitions: `Course.Once`, `Course.at` and the two axioms.
 -/
 
 namespace SafeAgents

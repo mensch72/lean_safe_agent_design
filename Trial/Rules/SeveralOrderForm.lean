@@ -1,11 +1,11 @@
 import Trial.Rules.SeveralOrder
 
 /-!
-# Trial: The rule whose penalty stays finite near the critical level, characterised
+# The rule whose penalty stays finite near the critical level, characterised
 
-The second version of `SeveralVersions.lean` lets everything but long-term power give way near the
-critical level, and its penalty stays finite: weight `min(1, m/h)` on assistance and on the other
-constraints, penalty `K/max(m, e)`, where `m` is the margin.
+The second version of `SafeAgents/Rules/SeveralVersions.lean` lets everything but long-term power
+give way near the critical level, and its penalty stays finite: weight `min(1, m/h)` on assistance
+and on the other constraints, penalty `K/max(m, e)`, where `m` is the margin.
 
 **The observation** (`yield_eq_share`). With equal thresholds, `e = h`, it is the first version
 (constant factors, penalty `K/m`) with all factors multiplied by `min(1, m/h)`. So both versions
@@ -24,8 +24,6 @@ exchange long-term power for assistance at the same rate at every margin; the se
 * **None of the three axioms can be dropped** (`three_needed`): the first version breaks only
   `SamePenalty`; the second one with `e > k = h` breaks only `SharesOrder`; the first version times
   `m`, at all margins, breaks only `SameOthers`.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

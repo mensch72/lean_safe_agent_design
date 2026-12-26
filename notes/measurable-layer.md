@@ -101,7 +101,7 @@ operational reading of Section 5.
    ruling 34's κ and occupation kernel, with the embedding, and with the timed clock. L4 is
    refuted by any of R1 to R5 (Section 5.4). Expected: it passes; ruling 34's κ is the case in
    which the law of a wait depends on the draw only (question MS1).
-5. **Phase 2.** `Trial/Measurable/Form.lean`, `Embed.lean`, `Clock.lean`, free of `sorry`, and
+5. **Phase 2.** `SafeAgents/Measurable/Form.lean`, `Embed.lean`, `Clock.lean`, free of `sorry`, and
    `Stated.lean` for the statements marked S (Section 6). P: the lemmas that make the definitions
    free of junk values, the embedding of the step laws and of the values, κ and its
    disintegration, the clock's value Λ/(Λ + ω) and the race's probability.
@@ -837,17 +837,17 @@ of its test is passed. Qualifications, recorded with the result:
 
 | File | Content | Estimate [by hand] |
 |---|---|---|
-| `Trial/Measurable/Form.lean` | σ-algebras on the carriers, moves and lists; `KernelForm`, its laws and named predicates; policies; step laws; path law; values; κ; the occupation kernel | 500 to 700 lines |
-| `Trial/Measurable/Embed.lean` | `Meas.toMeasure`, `toKernelForm`, E1 to E10, `mapLaw` | 250 to 400 lines |
-| `Trial/Measurable/Clock.lean` | `expWait` and its Laplace weight; the timed clock; `restLaw`, `race`, `raceKernel` | 250 to 400 lines |
-| `Trial/Measurable/Stated.lean` | the statements marked S, so that the three files above are free of `sorry` and enter the axiom audit (`Audit/Sketch.lean`) | under 100 lines |
+| `SafeAgents/Measurable/Form.lean` | σ-algebras on the carriers, moves and lists; `KernelForm`, its laws and named predicates; policies; step laws; path law; values; κ; the occupation kernel | 500 to 700 lines |
+| `SafeAgents/Measurable/Embed.lean` | `Meas.toMeasure`, `toKernelForm`, E1 to E10, `mapLaw` | 250 to 400 lines |
+| `SafeAgents/Measurable/Clock.lean` | `expWait` and its Laplace weight; the timed clock; `restLaw`, `race`, `raceKernel` | 250 to 400 lines |
+| `SafeAgents/Measurable/Stated.lean` | the statements marked S, so that the three files above are free of `sorry` and enter the axiom audit (`Audit/Sketch.lean`) | under 100 lines |
 
 The registers of rule 39 are updated in the commit of phase 2: the row of `Trial/README.md`, the
 names in `NAMES.md` (Section 5.3), `HANDOVER.md`, plan task 2.11 and the result in this note.
 Every Lean process runs under the lock of plan rule 9; each file is checked with
 `scripts/check.sh`, and the commit is made through `scripts/gate.sh`.
 
-### 6.2 `Trial/Measurable/Form.lean`
+### 6.2 `SafeAgents/Measurable/Form.lean`
 
 Instances and carriers: `GameSig.instMeasurableSpaceE`, `…B`, `…A` (the discrete σ-algebra) with
 their `DiscreteMeasurableSpace` instances; `Move.instMeasurableSpace`, `Move.equivProd` (P),
@@ -877,13 +877,13 @@ Laws of waits and κ (Section 2.9): `measurable_fixedWait`, `fixedWait_zero`,
 `measurable_laplaceWeight`, `weight_timeInState` (P); `holdKernel` with `holdKernel_apply` (P),
 `kappa`, `kappa_fst`, `kappa_disintegrate` (P); `Occupation`, `Occupation.Agrees`.
 
-### 6.3 `Trial/Measurable/Embed.lean`
+### 6.3 `SafeAgents/Measurable/Embed.lean`
 
 `Meas.toMeasure`; `lintegral_toMeasure`, `integral_toMeasure` (P: against point masses, for any
 function, with measurable singletons); `EventGameForm.toKernelForm`; E1 to E10 of Section 3.2
 (P); `KernelForm.mapLaw`, `weight_mapLaw` (P).
 
-### 6.4 `Trial/Measurable/Clock.lean`: the example
+### 6.4 `SafeAgents/Measurable/Clock.lean`: the example
 
 **The clock as a law.** `expWait Λ` (Section 4.4); `isProbabilityMeasure_expWait` (P, for
 0 < Λ); `laplaceWeight_expWait`: for 0 < Λ and 0 ≤ ω,
@@ -1057,8 +1057,8 @@ those sections keep their phase-1 text.
 
 ## 11. Result of phase 2 (14 December 2026)
 
-The four files of Section 6.1 are written; `lake build Trial.Measurable.Clock
-Trial.Measurable.Stated` passes [checked]. `Form.lean` (738 lines), `Embed.lean` (401) and
+The four files of Section 6.1 are written; `lake build SafeAgents.Measurable.Clock
+SafeAgents.Measurable.Stated` passes [checked]. `Form.lean` (738 lines), `Embed.lean` (401) and
 `Clock.lean` (377) have no `sorry`; `Stated.lean` (125) has 10, one per statement it lists.
 
 ### 11.1 What is proved, against Section 6.5
@@ -1076,11 +1076,12 @@ Trial.Measurable.Stated` passes [checked]. `Form.lean` (738 lines), `Embed.lean`
   `expWait Λ` conditioned on `[0, d)`; a sequence the image of the product under the sum).
 
 *Status (24 December 2026).* Seven of the ten statements are proved under their names and have left
-`Stated.lean`, which has 3 `sorry`: `measurable_cons` (`Trial/Measurable/ProofsCons.lean`), so the
-path law is not the junk value 0; `restLaw_expWait` and `raceKernel_eq_race` (`ProofsClock.lean`);
-`WaitLaw.isProbabilityMeasure_toMeasure` (`ProofsFamily.lean`); `isProbabilityMeasure_moveLaw`,
-`stepAt_le_one` and `pathLaw_isProb` (`ProofsLaws.lean`). Open: `measurable_linValue`,
-`pathLaw_toKernelForm` (E6) and `WaitLaw.laplaceWeight_toMeasure`.
+`Stated.lean`, which has 3 `sorry`: `measurable_cons` (`SafeAgents/Measurable/ProofsCons.lean`), so
+the path law is not the junk value 0; `restLaw_expWait` and `raceKernel_eq_race`
+(`ProofsClock.lean`); `WaitLaw.isProbabilityMeasure_toMeasure` (`ProofsFamily.lean`);
+`isProbabilityMeasure_moveLaw`, `stepAt_le_one` and `pathLaw_isProb`
+(`Trial/Measurable/ProofsLaws.lean`). Open: `measurable_linValue`, `pathLaw_toKernelForm` (E6) and
+`WaitLaw.laplaceWeight_toMeasure`.
 
 *Status (25 December 2026).* These three are proved, too, under their names (`ProofsValue.lean`,
 `ProofsPath.lean`, `ProofsLaplace.lean`). `Stated.lean` holds definitions only, and no file of

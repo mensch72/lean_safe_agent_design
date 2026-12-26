@@ -1,7 +1,7 @@
 import Trial.AxiomPool.OptionsChance
 
 /-!
-# The pool of axioms: whether the own act counts (trial, for review)
+# The pool of axioms: whether the own act counts
 
 In the published note a waypoint is a pair: the own act and the landing. If the goals read only the
 landing, two acts with the same landing are one way to reach it. This gives **two versions of the
@@ -19,8 +19,7 @@ the acts, so that no act makes another one redundant.
 A metric that fails `AxiomNewOutcome`: the chance of a goal that two outcomes attain
 (`oneGoal_fails`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `noteActs`, `Menu.drop`, the axioms.
+Definitions: `noteActs`, `Menu.drop`, the axioms.
 -/
 
 namespace SafeAgents

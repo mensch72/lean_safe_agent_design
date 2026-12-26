@@ -1,8 +1,8 @@
-import Trial.GoalFree.Guess
-import Trial.GoalFree.RegularisedLots
+import SafeAgents.GoalFree.Guess
+import SafeAgents.GoalFree.RegularisedLots
 
 /-!
-# How well the outcome predicts the goal (trial, for review)
+# How well the outcome predicts the goal
 
 Ruiz-Serra, Gavenčiak and Heitzig ("Goal Revelation as a Bridge Between Information-Theoretic
 Empowerment and Capability-Based Human Power", 2026, arXiv:2611.07247) compare Klyubin's empowerment
@@ -26,11 +26,11 @@ A person has one of finitely many goals, and draws a plan with chances that depe
 of goals: it is the greatest value, over all goals and ways to pursue them, of how well the outcome
 predicts the goal, minus `ζ − 1` times how badly the goal predicts the outcome.
 
-**Several rounds.** The play of a tree is a situation whose plans are whole policies (`Rounds.lean`,
-`untilEnd` in `RoundsCapacity.lean`). So the theorems hold for plays too.
+**Several rounds.** The play of a tree is a situation whose plans are whole policies
+(`SafeAgents/GoalFree/Rounds.lean`, `untilEnd` in `RoundsCapacity.lean`). So the theorems hold for
+plays too.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `pursuit`, `goalInfo`.
+Definitions: `pursuit`, `goalInfo`.
 -/
 
 namespace SafeAgents

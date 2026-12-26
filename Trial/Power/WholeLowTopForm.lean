@@ -1,25 +1,23 @@
 import Trial.Power.WholeLowTop
 
 /-!
-# Trial: the axioms on long-term power fix its values at ∞
+# The axioms on long-term power fix its values at ∞
 
-For the definitions of `WholeLowTop.lean`. The theorem `topRule_of_axioms`: a rule for one move whose
-later values may be `∞` and that meets `TopAxioms` is
+For the definitions of `WholeLowTop.lean`. The theorem `topRule_of_axioms`: a rule for one move
+whose later values may be `∞` and that meets `TopAxioms` is
 `L = −(1/η) log₂ E[κ (1 − a(D)) 2^(−η P) + a(D) 2^(−η L′)]`, with `2^(−η ∞) = 0`.
 
 The steps:
 
 * `TopAxioms.ne_top`: a move with real later values has a real value, since raising one later value
   to `∞` would still raise it. So the rule has a finite part (`finitePart`), which meets the axioms
-  of `WholeLowUnit.lean`, and the theorem there gives `η`, `κ` and `a`.
+  of `SafeAgents/Power/WholeLowUnit.lean`, and the theorem there gives `η`, `κ` and `a`.
 * `TopAxioms.low_even_top`: an even chance of `y` and `∞` has half the powerlessness of `y`; the
-  argument with two ways to draw one law is in the head of `WholeLowTop.lean`.
+  argument with two ways to draw one law is in the head of `Trial/Power/WholeLowTop.lean`.
 * `TopAxioms.low_chance`: the powerlessness of a chance move is the expectation of that of its
   landings, for every law. For this the law `μ` is mixed evenly with a real value, which keeps all
   values real.
 * `TopAxioms.low_sure_top` and `TopAxioms.low_eq`: waits, and then every move.
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

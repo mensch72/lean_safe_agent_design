@@ -23,19 +23,19 @@ locality. 4. Feasibility sets and self-supporting families. 5. Memory and the as
 ## 1. What the step delivers
 
 Two files in the Lake library `Trial`, namespace `SafeAgents.Aspiration`. Neither changes the
-core or another trial file. `SetValued.lean` imports `Trial/Aspiration/Sets.lean` for the
+core or another trial file. `SetValued.lean` imports `SafeAgents/Aspiration/Sets.lean` for the
 weighted Minkowski sum `FinDist.setSum` and the operator `hullStaged`, which it generalises
 (principle 5: no new operator where the existing one serves; the existing one has no state
 policy, no factor and no continuation sets, see Section 3).
 
-- `Trial/Aspiration/SetValued.lean` (task 2.8): the set-valued staged recursion `setStaged`, its
-  locality and defining equations; `hullStaged` as its special case; convexity and non-emptiness
+- `SafeAgents/Aspiration/SetValued.lean` (task 2.8): the set-valued staged recursion `setStaged`,
+  its locality and defining equations; `hullStaged` as its special case; convexity and non-emptiness
   of its values; the values of state policies lie in it (soundness); self-supporting families,
   the lemma that they lie inside the feasibility sets, and the reference hulls of a finite list of
   policies as a self-supporting family; the paper's Lemma 1 and the converse of soundness as
   statements; the three kinds of propagation step (signatures and existence statements); a
   computable version on lists of generators with an example over ℚ.
-- `Trial/Aspiration/Rule.lean` (task 2.16): a form augmented by a memory type (`augment`); the
+- `SafeAgents/Aspiration/Rule.lean` (task 2.16): a form augmented by a memory type (`augment`); the
   aspiration rule as a policy with a memory update on it (route M); the invariant theorem (the
   value of the rule lies in the meaning of its current label); the aspiration as a function of the
   history, stored as a label with a meaning map (L6); the guarantee as a statement; the rule that
@@ -138,7 +138,7 @@ policy's law there, while the recursion chooses at each source (counterexample:
 `HiddenCoin.feas_ne_convexHull_pure`, `Trial/Aspiration/SetValuedCounter.lean`, which also has one
 for a negative factor). With history-dependent policies (Section 5) no such
 hypothesis is used; that version is `feas_eq_values_hist` (proved,
-`Trial/Aspiration/RuleGuarantee.lean`). The paper's proof rests on Feinberg and Shwartz
+`SafeAgents/Aspiration/RuleGuarantee.lean`). The paper's proof rests on Feinberg and Shwartz
 (occupation measures) and on the vertices of a polytope; Carathéodory's theorem then gives d + 1
 policies (plan Section 5.11).
 
@@ -299,7 +299,7 @@ aspirations; the measurable layer; power under an aspiration rule (question C27)
 
 Both files compile with `scripts/check.sh` (the options of the build); no core change, no other
 trial file changed. `Rule.lean` imports `SetValued.lean`, which imports
-`Trial/Aspiration/Sets.lean`. The tests:
+`SafeAgents/Aspiration/Sets.lean`. The tests:
 
 - **L12 passes.** The set-valued operator with explicit stages, a state policy for the other
   movers, a factor per move and continuation sets is local (`SetSpec.stages_local`) and has its
@@ -337,31 +337,33 @@ Without proof (`sorry`, task 9.2): `convexHull_subset_mix`, `SetSpec.feas_eq_con
 
 *Status (25 December 2026).* `convexHull_subset_mix`, `SetSpec.exists_drawSplit`,
 `SetSpec.exists_actSplit` and `SetSpec.exists_landSplit` are proved, statements unchanged, in
-`Trial/Aspiration/SetValuedSplit.lean`; the first holds without a hypothesis on the sets
+`SafeAgents/Aspiration/SetValuedSplit.lean`; the first holds without a hypothesis on the sets
 (`convexHull_subset_mix_of_any`). `feas_eq_values_hist` and `guarantee` are proved in
-`Trial/Aspiration/RuleGuarantee.lean`, `exists_rule` in `RuleExists.lean`. The last does not say
-what was intended: it asks only that the value of the rule lies in the aspiration, and labels that
-are sets can code the histories. The intended claim, that the rule keeps its aspirations inside the
-family, is `ExistsPropagatingRule` (`RulePropagates.lean`); it is false in general
-(`not_existsPropagatingRule`, `RuleCounter.lean`) and holds with `SourceDetermined`
+`SafeAgents/Aspiration/RuleGuarantee.lean`, `exists_rule` in `Trial/Aspiration/RuleExists.lean`. The
+last does not say what was intended: it asks only that the value of the rule lies in the aspiration,
+and labels that are sets can code the histories. The intended claim, that the rule keeps its
+aspirations inside the family, is `ExistsPropagatingRule`
+(`SafeAgents/Aspiration/RulePropagates.lean`); it is false in general (`not_existsPropagatingRule`,
+`Trial/Aspiration/RuleCounter.lean`) and holds with `SourceDetermined`
 (`exists_rule_of_sourceDetermined`) or with the source stored in the label
-(`exists_rule_sourceLabel`), both in `RuleRepair.lean`. Lemma 1 is proved, statement unchanged, in
-`Trial/Aspiration/SetValuedLemma1.lean`; under its hypotheses every feasible value is also the value
-of a randomised state policy (`SetSpec.feas_eq_values_markov`), and neither `SourceDetermined` nor
-`0 ≤ κ` can be dropped (`SetValuedCounter.lean`). So no statement of this list is open.
+(`exists_rule_sourceLabel`), both in `SafeAgents/Aspiration/RuleRepair.lean`. Lemma 1 is proved,
+statement unchanged, in `Trial/Aspiration/SetValuedLemma1.lean`; under its hypotheses every feasible
+value is also the value of a randomised state policy (`SetSpec.feas_eq_values_markov`), and neither
+`SourceDetermined` nor `0 ≤ κ` can be dropped (`SetValuedCounter.lean`). So no statement of this
+list is open.
 
-*Satisficing active inference* (task 9.3, `Trial/Mind/Satisfice*.lean`). Where the state counts
-the agent's moves (`CountsMoves`), some behaviour with memory has a classical expected free energy
-of at most G₀ exactly if the convex set of the totals with this value or less meets the feasibility
-set at the start (`exists_histEFE_le_iff`), with no hypothesis on the dimension or on the length of
-the play. A fixed number of steps is needed only for reading the totals as probabilities; without
-it a risk term can be negative. Every value between two attained ones is attained. In an example
-with two actions every behaviour below a threshold must
-choose at random (`TwoActs.only_randomised`). *Macro aspirations* (`SatisficeMacro.lean`): macro
-sets that lie, state by state, in one step of the recursion of the micro model lie in its
-feasibility sets, so an aspiration that meets the macro set of the start is met in the micro model
-(`MacroSound.guarantee`). The macro sets are given; no macro model is in the statement. Open: this
-condition derived from a relation between the two models.
+*Satisficing active inference* (task 9.3, `Mind/Satisfice*.lean` in `SafeAgents/` and `Trial/`).
+Where the state counts the agent's moves (`CountsMoves`), some behaviour with memory has a classical
+expected free energy of at most G₀ exactly if the convex set of the totals with this value or less
+meets the feasibility set at the start (`exists_histEFE_le_iff`), with no hypothesis on the
+dimension or on the length of the play. A fixed number of steps is needed only for reading the
+totals as probabilities; without it a risk term can be negative. Every value between two attained
+ones is attained. In an example with two actions every behaviour below a threshold must
+choose at random (`TwoActs.only_randomised`). *Macro aspirations*
+(`Trial/Mind/SatisficeMacro.lean`): macro sets that lie, state by state, in one step of the
+recursion of the micro model lie in its feasibility sets, so an aspiration that meets the macro set
+of the start is met in the micro model (`MacroSound.guarantee`). The macro sets are given; no macro
+model is in the statement. Open: this condition derived from a relation between the two models.
 
 Choices to revisit (easy to reverse): the data of the recursion as one record `SetSpec`; the
 value below the rank is `∅` for sets and `[]` for lists (never read under the rank law); the

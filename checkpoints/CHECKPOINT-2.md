@@ -146,7 +146,7 @@ appears in the plan with a tie rule and in candidate theorems, as a limit, which
 allows; optima inside a metric (the value of an optimiser who observes the state, the
 adversarial bases of ruling 69) and equilibria in the bridges are not decision rules of a robot;
 expected free energy optimises only in its limit of infinite precision. The robot of the example
-of task 2.4 (`Trial/CIRL/Kitchen.lean`) asks below a fixed threshold and otherwise fetches the
+of task 2.4 (`SafeAgents/CIRL/Kitchen.lean`) asks below a fixed threshold and otherwise fetches the
 more likely item, a hard rule; it is a trial example and is unchanged.
 
 K6, the approval of the freeze, asked last: approved (ruling 96).

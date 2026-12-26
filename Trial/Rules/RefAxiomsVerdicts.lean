@@ -1,15 +1,13 @@
 import Trial.Rules.RefAxiomsVerdictsOwn
 
 /-!
-# Verdicts on references: soft maximum, soft mean, the level set earlier (trial)
+# Verdicts on references: soft maximum, soft mean, the level set earlier
 
 Which axioms of `Trial/Rules/RefAxioms.lean` (and (R21), (R22), (R25) of the files that follow) the
 versions of the reference meet that do not read the present function `Λ`: `softMaxRef_verdicts`,
 `softMeanRef_verdicts`, `stateLevel_verdicts`. The numbers of the rule are any with `Par.Ok`; the
 type of the actions has three different ones. The other versions are in
 `Trial/Rules/RefAxiomsVerdictsOwn.lean`; the table of all is in `notes/constrained-rules.md`.
-
-**Status**: proved with the standard axioms only; no `sorry`; no new definition.
 -/
 
 namespace SafeAgents.Constrained

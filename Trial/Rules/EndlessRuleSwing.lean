@@ -1,7 +1,7 @@
 import Trial.Rules.EndlessRoom
 
 /-!
-# Plays that are cut off later and later need not have a limit (trial)
+# Plays that are cut off later and later need not have a limit
 
 A robot is in a room with a human. It may stay, and then the same situation comes back; or it may do
 the human a favour and leave for good. The human can reach something from the room only by this
@@ -22,8 +22,6 @@ reads what it will do with `n` moves left, and does the opposite.
 
 So where situations recur, consistent policies cannot always be found by cutting the plays off later
 and later, not even where only one exists.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents.OpenHier.EndlessSwing

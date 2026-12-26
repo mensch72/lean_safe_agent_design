@@ -10,7 +10,7 @@ import SafeAgents.Power.Axioms.SMFirstTEvClaim
 import SafeAgents.Power.Axioms.SMFirstLEvClaim
 
 /-!
-# Trial: Three claims on the forms of individual and present power on models with durations
+# Three claims on the forms of individual and present power on models with durations
 
 The restatements of the Round first theorems on the SemiMarkov domain that
 `notes/phase-a-g-semimarkov.md`, Sections 3.3 to 3.7, proposes (steps Y5, Y7, Y8; ruling 82 (c):
@@ -32,16 +32,15 @@ arguments (rule 8a).
 `SafeAgents/Power/Axioms/SMFirstPOneClaim.lean`, `SMFirstTheoremPMean` and
 `SMFirstTheoremPMeanNonneg` to `SafeAgents/Power/Axioms/SMFirstPMeanClaim.lean`,
 `SMFirstTheoremPSum` to `SafeAgents/Power/Axioms/SMFirstPSumClaim.lean` and
-`SMFirstTheoremPWeightedScale` to `SafeAgents/Power/Axioms/SMFirstPWScaleClaim.lean` (wave 11,
-S3SH), `SMFirstTheoremTEvSC` and `SMFirstTheoremTEv` to
-`SafeAgents/Power/Axioms/SMFirstTEvClaim.lean` and the six `SMFirstTheoremLEv…` to
-`SafeAgents/Power/Axioms/SMFirstLEvClaim.lean` (wave 11, S3SE). `SMFirstTheoremIPSep` and
-`SMFirstTheoremIP` are false under their named hypotheses (`Trial/Power/SMFirstIP.lean`), with the
-repairs with (C01) proved, and so is `SMFirstTheoremPWeighted` (`not_smFirstTheoremPWeighted`,
-`Trial/Power/SMCounterP4.lean`), with the repair `SMFirstTheoremPWeightedScale` proved. At levels T
-and L the compositions (T8-S), (T8-SC), (L4-SC) and (L5-S) are read with a static second component,
-as on the Round domain; the note names the race readings `AxiomT8wEv` and `AxiomL5wEv`, which stand
-beside them. -/
+`SMFirstTheoremPWeightedScale` to `SafeAgents/Power/Axioms/SMFirstPWScaleClaim.lean` (S3SH),
+`SMFirstTheoremTEvSC` and `SMFirstTheoremTEv` to `SafeAgents/Power/Axioms/SMFirstTEvClaim.lean` and
+the six `SMFirstTheoremLEv…` to `SafeAgents/Power/Axioms/SMFirstLEvClaim.lean` (S3SE).
+`SMFirstTheoremIPSep` and `SMFirstTheoremIP` are false under their named hypotheses
+(`Trial/Power/SMFirstIP.lean`), with the repairs with (C01) proved, and so is
+`SMFirstTheoremPWeighted` (`not_smFirstTheoremPWeighted`, `Trial/Power/SMCounterP4.lean`), with the
+repair `SMFirstTheoremPWeightedScale` proved. At levels T and L the compositions (T8-S), (T8-SC),
+(L4-SC) and (L5-S) are read with a static second component, as on the Round domain; the note names
+the race readings `AxiomT8wEv` and `AxiomL5wEv`, which stand beside them. -/
 
 namespace SafeAgents
 
@@ -49,11 +48,11 @@ namespace SafeAgents
 
 /-- **The separable form of individual power on the SemiMarkov domain** (the restatement of
 `FirstTheoremIP7S` without (I7-S); `notes/phase-a-g-semimarkov.md`, Section 3.3). **Status**: false
-under its named hypotheses (`not_smFirstTheoremIPSep`, `Trial/Power/SMFirstIP.lean`, wave 11): the
+under its named hypotheses (`not_smFirstTheoremIPSep`, `Trial/Power/SMFirstIP.lean`): the
 axioms of the level C bind the capability on the timed part only, so where no time is in the state a
 realised profile can leave `[0, 1]` (`SMLeak.leakC`); the repair with (C01) is
 `SMFirstTheoremIPSepC01`, proved (`smFirstTheoremIPSepC01`,
-`SafeAgents/Power/Axioms/SMIPC01Claim.lean`, wave 11), without (I7-S). The sketch read only the
+`SafeAgents/Power/Axioms/SMIPC01Claim.lean`), without (I7-S). The sketch read only the
 timed part: the profiles realised with `n` goals fill `[0, 1]^n`, so Q1 for sequences applies at
 each size, and (I4b) glues the sizes. On the Round domain the separable form needs (I7-S)
 (`FindingIPLexCounter`): a result that differs between the domains.
@@ -73,9 +72,9 @@ def SMFirstTheoremIPSep : Prop :=
 
 /-- **The first theorem of the level I on the SemiMarkov domain** (the restatement of
 `FirstTheoremIPRound`; `notes/phase-a-g-semimarkov.md`, Section 3.3). **Status**: false under its
-named hypotheses (`not_smFirstTheoremIP`, `Trial/Power/SMFirstIP.lean`, wave 11), as
+named hypotheses (`not_smFirstTheoremIP`, `Trial/Power/SMFirstIP.lean`), as
 `SMFirstTheoremIPSep`; the repair with (C01) is `SMFirstTheoremIPC01`, proved
-(`smFirstTheoremIPC01`, `SafeAgents/Power/Axioms/SMIPC01LogClaim.lean`, wave 11). The sketch read
+(`smFirstTheoremIPC01`, `SafeAgents/Power/Axioms/SMIPC01LogClaim.lean`). The sketch read
 only the timed part: the steps P6 to P9 of `firstTheoremIP7S` on profiles that need not contain a 1;
 with (I5a) the convexity holds on the whole `[0, 1]` (the printed form), not only on the realised
 `[0, c]` as on the Round domain (`IPLogFormConvexRealised`).
@@ -97,7 +96,7 @@ def SMFirstTheoremIP : Prop :=
 
 /-- **The weighted log-sum form on the SemiMarkov domain** (ruling 85 (b);
 `notes/phase-a-g-semimarkov.md`, Section 3.4). **Status**: false under its named hypotheses
-(`not_smFirstTheoremPWeighted`, `Trial/Power/SMCounterP4.lean`, wave 11): the objects `smLdSumIP`
+(`not_smFirstTheoremPWeighted`, `Trial/Power/SMCounterP4.lean`): the objects `smLdSumIP`
 and `smWLogSumPP` meet (P4a) (`smWLogSumPP_axiomP4aSM`,
 `SafeAgents/Power/Axioms/SMSuffP4Plain.lean`), so the refutation up to (P4a) applies
 (`not_smFirstTheoremPWeighted_of_P4a`, `Trial/Power/SMCounter.lean`; outright for any objects that
@@ -107,9 +106,9 @@ so the aggregate of `SMPPWeightedLogSumForm` plus `sin (π Σ_h w_h)` (`PPObject
 (P1a) and (Split) for weighted players, the continuity in a weight and, since the total weight of a
 profile with unit weights is a whole number, every hypothesis with unit weights; it differs from the
 form wherever a profile of a total weight that is not a whole number is realised. A repair is
-`SMFirstTheoremPWeightedScale`, proved (`SafeAgents/Power/Axioms/SMFirstPWScaleClaim.lean`, wave
-11). With the variant `AxiomP4aSMWF` (the laws of the models) in place of (P4a), the claim is false
-outright (`not_smFirstTheoremPWeightedWF`, `Trial/Power/SMCounterWF.lean`).
+`SMFirstTheoremPWeightedScale`, proved (`SafeAgents/Power/Axioms/SMFirstPWScaleClaim.lean`). With
+the variant `AxiomP4aSMWF` (the laws of the models) in place of (P4a), the claim is false outright
+(`not_smFirstTheoremPWeightedWF`, `Trial/Power/SMCounterWF.lean`).
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
 and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
@@ -131,11 +130,11 @@ def SMFirstTheoremPWeighted : Prop :=
 /-! ### Level T, per event
 
 `SMFirstTheoremTEvSC` and `SMFirstTheoremTEv` were proved and moved verbatim to
-`SafeAgents/Power/Axioms/SMFirstTEvClaim.lean` (wave 11, S3SE). -/
+`SafeAgents/Power/Axioms/SMFirstTEvClaim.lean` (S3SE). -/
 
 /-! ### Level L, on T per event
 
 The six `SMFirstTheoremLEv…` were proved and moved verbatim to
-`SafeAgents/Power/Axioms/SMFirstLEvClaim.lean` (wave 11, S3SE). -/
+`SafeAgents/Power/Axioms/SMFirstLEvClaim.lean` (S3SE). -/
 
 end SafeAgents

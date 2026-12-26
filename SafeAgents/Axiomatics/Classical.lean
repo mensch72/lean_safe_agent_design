@@ -6,16 +6,15 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 The representation results of plan task 3.8 as named hypotheses: `QuasiArithRepSeq` and
 `QuasiArithRepLottery` (Q1, with the finite lotteries `finLotteries`), `InvariantGeneratorShift`
 (Q2, translation) and `AdditiveOuter` (Q3). Each is a `def … : Prop` in Mathlib's types, with its
-source and the result of the check against it (14 December 2026) in its docstring; a theorem that
-uses one takes it as an explicit argument. The fifth statement of the trial,
+source and the result of the check against it in its docstring; a theorem that
+uses one takes it as an explicit argument. A fifth statement,
 `InvariantGeneratorScale`, is stronger than its sources and so is not a named hypothesis (rule 8a);
-it is a theorem, `invariantGeneratorScale_holds` (`ClassicalProofsScale.lean`).
-
-**All four are proved in Lean** (24 and 25 December 2026), with the standard axioms only:
-`quasiArithRepSeq_holds` (`ClassicalProofsSeq.lean`), `quasiArithRepLottery_holds`
-(`ClassicalProofsLottery.lean`), `invariantGeneratorShift_holds` (`ClassicalProofsShift.lean`) and
-`additiveOuter_holds` (`ClassicalProofs.lean`). The theorems that use them keep them as arguments
-(rule 8a); corollaries without them are in `SafeAgents/Power/Axioms/Uncond*.lean`.
+it is a theorem, `invariantGeneratorScale_holds` (`ClassicalProofsScale.lean`). **All four are
+proved in Lean**, with the standard axioms only: `quasiArithRepSeq_holds`
+(`ClassicalProofsSeq.lean`), `quasiArithRepLottery_holds` (`ClassicalProofsLottery.lean`),
+`invariantGeneratorShift_holds` (`ClassicalProofsShift.lean`) and `additiveOuter_holds`
+(`ClassicalProofs.lean`). The theorems that use them keep them as arguments (rule 8a); corollaries
+without them are in `SafeAgents/Power/Axioms/Uncond*.lean`.
 
 Specification: plan task 2.1 (e) and rule 8a.
 -/
@@ -32,7 +31,7 @@ strictly increasing `fᵢ` and `F`.
 Source: G. Debreu, "Topological methods in cardinal utility theory", in K. J. Arrow, S. Karlin
 and P. Suppes (eds.), *Mathematical Methods in the Social Sciences 1959*, Stanford University
 Press, 1960, Theorem 3 (for a continuous complete preorder on a product of at least three
-connected separable spaces with independent factors).  Checked (14 December 2026): implied by
+connected separable spaces with independent factors).  Checked: implied by
 that theorem (seen in Cowles Foundation Discussion Paper No. 76, 1959), which asks more than two
 essential factors and independence of every subset of factors; its uniqueness clause is not
 stated here.  Proved in Lean: `quasiArithRepSeq_holds` (`ClassicalProofsSeq.lean`).
@@ -112,9 +111,9 @@ adding a negative number to all entries keeps the ordering of the sums `∑ f (x
 an exponential function, up to an affine change.
 
 Source: J. Pfanzagl, "A general theory of measurement: applications to utility", *Naval
-Research Logistics Quarterly* 6 (1959), as cited by the EMPO paper (not seen).  Checked (14
-December 2026): implied by Nagumo (1930), §6, "Satz", on the same domain.  Proved in Lean:
-`invariantGeneratorShift_holds` (`ClassicalProofsShift.lean`).
+Research Logistics Quarterly* 6 (1959), as cited by the EMPO paper (not seen).  Checked: implied by
+Nagumo (1930), §6, "Satz", on the same domain.  Proved in Lean: `invariantGeneratorShift_holds`
+(`ClassicalProofsShift.lean`).
 
 The claim has no parameters; inside it, for every continuous strictly increasing `f : ℝ → ℝ`,
 the hypothesis is: for every `n`, all points `x`, `y` of `ℝⁿ` and every `d < 0`, if
@@ -136,10 +135,9 @@ def InvariantGeneratorShift : Prop :=
 sums is a positive multiple of the logarithm to the base 2.
 
 Source: Cauchy's logarithmic equation under monotonicity; J. Aczél, *Lectures on Functional
-Equations and Their Applications*, Academic Press, 1966, Section 2.1 (not seen).  Checked (14
-December 2026): follows from Cauchy, *Cours d'analyse* (1821), Chapter V, §1, by an elementary
-step (a monotone additive map is linear).  Proved in Lean: `additiveOuter_holds`
-(`ClassicalProofs.lean`).
+Equations and Their Applications*, Academic Press, 1966, Section 2.1 (not seen).  Checked: follows
+from Cauchy, *Cours d'analyse* (1821), Chapter V, §1, by an elementary step (a monotone additive map
+is linear).  Proved in Lean: `additiveOuter_holds` (`ClassicalProofs.lean`).
 
 The claim has no parameters; inside it, for every `G : ℝ → ℝ`, the hypotheses are: `G` is
 strictly increasing on the positive reals, and `G (x y) = G x + G y` for all `x, y > 0`.  The

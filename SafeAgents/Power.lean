@@ -1,12 +1,13 @@
 /-
-Root import file of the strand library `Power` (plan Section 7.3, decision 17): the power metrics,
-in the parts `Power/Axioms` and `Power/Metrics`.  Its files import the core, `Models/`,
-`Axiomatics/` and other files of `Power/` only (checked by `scripts/check_sources.py`).  The part
-`Power/Axioms` holds what Phase A moved there from the trial (`notes/phase-a-move.md`).  The files
-that sit directly in `Power/` belong to Phase B: the embedding of the paper's setting
-(`Embedding*.lean`), the trajectory count (`TrajCount*.lean`), the Bellman equation of level L
-(`LPBellman*.lean`), invariance under relabelling (`Relabel*.lean`) and the comparison of policy
-models (`PolicyModelCompare.lean`).
+Root import file of the library folder `Power/` (plan Section 7.3): the power metrics.  The part
+`Power/Axioms` has the axioms of the EMPO paper, what holds of them, what fails and what repairs it.
+The files directly in `Power/` have the weighted metric of the published note on hierarchies of
+models and its axioms (`RandCount*`, `RandMetric*`, `Whole*`, `Hier*`, `Endless*`), the embedding of
+the paper's setting (`Embedding*`), the trajectory count (`TrajCount*`, `Count*`), the Bellman
+equation of long-term power (`LPBellman*`), invariance under relabelling (`Relabel*`) and policy
+models (`PolicyModel*`).  `MAP.md` has all modules by topic.  Its files import the core, `Models/`,
+`Axiomatics/`, `Bridges/`, `Aspiration/`, `Resp/` and other files of `Power/` only (checked by
+`scripts/check_sources.py`).
 -/
 import SafeAgents.Power.Metrics
 import SafeAgents.Power.Axioms.Common
@@ -235,3 +236,82 @@ import SafeAgents.Power.EmbeddingPaperSetting
 import SafeAgents.Power.PaperResultsLoss
 import SafeAgents.Power.PaperResultsMenuRound
 import SafeAgents.Power.RelabelWaypoint
+import SafeAgents.Power.Axioms.Paper
+import SafeAgents.Power.Axioms.PaperC
+import SafeAgents.Power.CertEquiv
+import SafeAgents.Power.Compound
+import SafeAgents.Power.CompoundAct
+import SafeAgents.Power.CompoundAxioms
+import SafeAgents.Power.CompoundGoals
+import SafeAgents.Power.CompoundLevels
+import SafeAgents.Power.CompoundLow
+import SafeAgents.Power.CompoundMerge
+import SafeAgents.Power.CompoundMetric
+import SafeAgents.Power.CompoundRec
+import SafeAgents.Power.CompoundRefine
+import SafeAgents.Power.CompoundSingle
+import SafeAgents.Power.CompoundSound
+import SafeAgents.Power.CompoundSplit
+import SafeAgents.Power.CompoundStretch
+import SafeAgents.Power.CountInfoB4
+import SafeAgents.Power.CountKind
+import SafeAgents.Power.CountKindExp
+import SafeAgents.Power.CountKindThm
+import SafeAgents.Power.CountSM
+import SafeAgents.Power.CountSMCounts
+import SafeAgents.Power.DecisionAxioms
+import SafeAgents.Power.DecisionForms
+import SafeAgents.Power.DecisionFormsCost
+import SafeAgents.Power.DecisionFormsLaw
+import SafeAgents.Power.DecisionVerdicts
+import SafeAgents.Power.DecisionVerdictsLaw
+import SafeAgents.Power.EndlessAxioms
+import SafeAgents.Power.EndlessCut
+import SafeAgents.Power.EndlessIff
+import SafeAgents.Power.EndlessKernels
+import SafeAgents.Power.EndlessLimit
+import SafeAgents.Power.EndlessMetric
+import SafeAgents.Power.EndlessRec
+import SafeAgents.Power.EndlessValues
+import SafeAgents.Power.HierUnder
+import SafeAgents.Power.IPPointwise
+import SafeAgents.Power.IPPointwiseGen
+import SafeAgents.Power.Inputs
+import SafeAgents.Power.LPBellmanPaper
+import SafeAgents.Power.PolicyModel
+import SafeAgents.Power.RandCells
+import SafeAgents.Power.RandCount
+import SafeAgents.Power.RandCountIff
+import SafeAgents.Power.RandDisc
+import SafeAgents.Power.RandLow
+import SafeAgents.Power.RandMetric
+import SafeAgents.Power.RandMetricIff
+import SafeAgents.Power.RandMetricSure
+import SafeAgents.Power.RandTime
+import SafeAgents.Power.TrajCount
+import SafeAgents.Power.WholeAggCore
+import SafeAgents.Power.WholeAggForm
+import SafeAgents.Power.WholeAggHier
+import SafeAgents.Power.WholeAggJoin
+import SafeAgents.Power.WholeAggRule
+import SafeAgents.Power.WholeCountAxioms
+import SafeAgents.Power.WholeCountCore
+import SafeAgents.Power.WholeCountData
+import SafeAgents.Power.WholeCountFamily
+import SafeAgents.Power.WholeCountFan
+import SafeAgents.Power.WholeCountForm
+import SafeAgents.Power.WholeCountIff
+import SafeAgents.Power.WholeCountLocal
+import SafeAgents.Power.WholeCountSolve
+import SafeAgents.Power.WholeCountWait
+import SafeAgents.Power.WholeLowCore
+import SafeAgents.Power.WholeLowCut
+import SafeAgents.Power.WholeLowHier
+import SafeAgents.Power.WholeLowMetric
+import SafeAgents.Power.WholeLowReal
+import SafeAgents.Power.WholeLowRule
+import SafeAgents.Power.WholeLowSat
+import SafeAgents.Power.WholeLowUnit
+import SafeAgents.Power.WholeMetric
+import SafeAgents.Power.WholeMetricIff
+import SafeAgents.Power.WholeMetricNumbers

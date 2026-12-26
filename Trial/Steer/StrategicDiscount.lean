@@ -1,9 +1,9 @@
-import Trial.Steer.StrategicFleetSuff
+import SafeAgents.Steer.StrategicFleetSuff
 import Trial.Steer.StrategicJoint
 import Trial.Steer.StrategicNull
 
 /-!
-# Trial: discounting the attainment steerability (plan task 4.5, part (A))
+# Discounting the attainment steerability (plan task 4.5, part (A))
 
 Remark 1 of the steerability note.  If all goals are resolved at a common time `T`, discounting
 multiplies every attainment capability by the same factor `γ^T` (`discounted`).  The remark is about

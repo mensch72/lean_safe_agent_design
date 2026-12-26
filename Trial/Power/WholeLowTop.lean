@@ -1,13 +1,13 @@
-import Trial.Power.WholeLowUnit
+import SafeAgents.Power.WholeLowUnit
 
 /-!
-# Trial: long-term power that may be infinite, for one move
+# Long-term power that may be infinite, for one move
 
 At the edge of a hierarchy the note reads a number from outside, the powerlessness `V̄_L` that is
-expected beyond the edge. Its level is the long-term power `L̄ = −(1/η) log₂ V̄_L` there. The setting
-`V̄_L = 0`, no powerlessness beyond, is the value `L̄ = ∞`, and the axioms of `WholeLowRule.lean`
-speak of real values only. This file states them for later values in `WithTop ℝ`, the reals with
-one more value `⊤ = ∞`.
+expected beyond the edge. Its level is the long-term power `L̄ = −(1/η) log₂ V̄_L` there. The
+setting `V̄_L = 0`, no powerlessness beyond, is the value `L̄ = ∞`, and the axioms of
+`SafeAgents/Power/WholeLowRule.lean` speak of real values only. This file states them for later
+values in `WithTop ℝ`, the reals with one more value `⊤ = ∞`.
 
 * `lowTop η`: the powerlessness `2^(−η x)` with the value 0 at `∞`; `levelTop η`, its inverse on the
   numbers `≥ 0`.
@@ -25,8 +25,6 @@ How the value of a chance between 0 and `∞` is found: let `g` be the powerless
 of 0 and `∞`. The law `½ y + ¼ 0 + ¼ ∞` can be drawn in two ways, as an even chance of `y` and of
 that chance, or as an even chance of (`y` or 0) and (`y` or `∞`). With `u = 2^(−η y)` this gives
 `½ u + ½ g = ½ (½ u + ½) + ½ g u` for every `y`, so `g = ½`.
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents
@@ -43,7 +41,8 @@ namespace WholeLow
 The result is a real number, not negative. -/
 noncomputable def lowTop (η : ℝ) (x : WithTop ℝ) : ℝ := WithTop.recTopCoe 0 (lowOf η) x
 
-/-- **The level of a powerlessness that may be 0**: `−(1/η) log₂ y` for `y > 0`, and `∞` for `y = 0`.
+/-- **The level of a powerlessness that may be 0**: `−(1/η) log₂ y` for `y > 0`, and `∞` for `y =
+0`.
 
 * `η`: the exponent
 * `y`: the powerlessness, not negative
@@ -164,9 +163,9 @@ theorem levelTop_lowTop {η : ℝ} (hη : η ≠ 0) (x : WithTop ℝ) : levelTop
 
 /-! ### Rules for one move with later values that may be infinite -/
 
-/-- **A rule for one move, where the later value may be infinite**: the long-term power of a situation
-as a function of the present power, a real number, and of the joint law of the wait and of the
-long-term power after the landing.
+/-- **A rule for one move, where the later value may be infinite**: the long-term power of a
+situation as a function of the present power, a real number, and of the joint law of the wait and of
+the long-term power after the landing.
 
 * `D`: the durations
 
@@ -204,7 +203,7 @@ noncomputable def twoMovesTop {D : Type} [Add D] (M : Meas ℝ (D × Meas ℝ (D
     Meas ℝ (D × WithTop ℝ) :=
   Meas.bind M fun m => Meas.map (fun n => (m.1 + n.1, n.2)) m.2
 
-/-- **The axioms on a rule for one move whose later value may be infinite** (for review): the axioms
+/-- **The axioms on a rule for one move whose later value may be infinite**: the axioms
 of `LowAxiomsUnit`. (L1) to (L3) speak of all such laws, and (L4) also of raising a later value to
 `∞`. The last three speak of real later values only, so less is asked.
 
@@ -220,7 +219,8 @@ structure TopAxioms {D : Type} [AddCommMonoid D] [PartialOrder D] (R : TopRule D
   cut : ∀ (p : ℝ) (M : Meas ℝ (D × Meas ℝ (D × WithTop ℝ))), Meas.IsProb M →
     (∀ m ∈ M.support, 0 ≤ m.1 ∧ IsTopLaw m.2) →
     R p (twoMovesTop M) = R p (Meas.map (fun m => (m.1, R p m.2)) M)
-  /-- (L3) a common shift of the present power and of all later values shifts the value; `∞ + c = ∞` -/
+  /-- (L3) a common shift of the present power and of all later values shifts the value; `∞ + c = ∞`
+  -/
   shift : ∀ (p c : ℝ) (lam : Meas ℝ (D × WithTop ℝ)), IsTopLaw lam →
     R (p + c) (Meas.map (fun m => (m.1, m.2 + (c : WithTop ℝ))) lam) = R p lam + (c : WithTop ℝ)
   /-- (L4) strictly increasing in each later value, also where it is raised to `∞` -/

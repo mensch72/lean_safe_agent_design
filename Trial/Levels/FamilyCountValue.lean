@@ -2,12 +2,12 @@ import Trial.Levels.FamilyCountGoals
 import Trial.Levels.FamilyConsistent
 
 /-!
-# Trial: the count of trajectory goals as a value of a family (plan task 6.1)
+# The count of trajectory goals as a value of a family (plan task 6.1)
 
 In one model the count of a human is linear in the count at the next waypoints, with the terms of
-the waypoints as weights (`Trial/Power/Compound.lean`). So it is read from a model like any linear
-quantity, and the design of `Family.lean` applies to it as it stands: the weights `Ψ` of the states
-and actions, the exponent, the yardstick and the discounting enter the terms.
+the waypoints as weights (`SafeAgents/Power/Compound.lean`). So it is read from a model like any
+linear quantity, and the design of `Family.lean` applies to it as it stands: the weights `Ψ` of the
+states and actions, the exponent, the yardstick and the discounting enter the terms.
 
 * `WayModel.countPart`: what the count reads from one model. Its value is the count of the model
   and nothing else (`WayModel.countPart_isValue_iff_count`).

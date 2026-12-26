@@ -1,7 +1,7 @@
 import Trial.AxiomPool.TransfersLives
 
 /-!
-# A player that stands for many humans: which one value of power it gets (trial, for review)
+# A player that stands for many humans: which one value of power it gets
 
 Plan task 6.6. A coarse model has one player where a finer one has several, each with a number of
 humans and a power. The formula of the note takes one power per player. This file proves which one
@@ -21,8 +21,7 @@ is right.
   the members' own long-term powers.
   `EntityStream.lean` says when one stream suffices there too.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `number`, `oneValue`, `coarsen`, `oneStream`, `StandsFor`.
+Definitions: `number`, `oneValue`, `coarsen`, `oneStream`, `StandsFor`.
 -/
 
 namespace SafeAgents

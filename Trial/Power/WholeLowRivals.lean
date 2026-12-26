@@ -1,7 +1,7 @@
 import Trial.Power.WholeLowGen
 
 /-!
-# Trial: five clauses on long-term power that do not follow from the others
+# Five clauses on long-term power that do not follow from the others
 
 For each clause below, a rule for one move, with real waits, that meets exactly the other nine of
 the ten clauses of `WholeLowGen.lean`. The first four average a generator `g` with weights `a`,
@@ -14,8 +14,6 @@ the ten clauses of `WholeLowGen.lean`. The first four average a generator `g` wi
 | (L3) common shift | `g(x) = −1/(1 + e^x)` (`onlyFails_shift`) |
 | (L6) no compensation | `g(x) = x`: discounted sums of power (`onlyFails_noComp`) |
 | (L5) steady state | the factor `κ = 2` on the present powerlessness (`onlyFails_steady`) |
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

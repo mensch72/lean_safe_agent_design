@@ -1,7 +1,7 @@
-import Trial.Rules.ProposalRefs
+import SafeAgents.Rules.ProposalRefs
 
 /-!
-# An example for the proposed rule: tea or salad (trial)
+# An example for the proposed rule: tea or salad
 
 A robot serves one person at home. The person is the principal, can stop the robot, and is the one
 whose power counts. The robot has five ways to serve (`HomeAct`):
@@ -24,9 +24,6 @@ that the person can still reach.
 
 This file has the model and proves its laws (`home_ok`). The table of its numbers is in
 `Trial/Rules/ProposalExampleTable.lean`: each of the four restraints touches exactly one action.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. The model is an
-example, for review.
 -/
 
 namespace SafeAgents.Constrained

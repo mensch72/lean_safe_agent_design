@@ -2,10 +2,10 @@ import Trial.Steer.StrategicProdCoord
 import Trial.Steer.StrategicProp7b
 
 /-!
-# Trial: A robot whose behaviour the overseer selects freely: its values, alone and in a fleet
+# A robot whose behaviour the overseer selects freely: its values, alone and in a fleet
 
-The free robot with `k` behaviours (`freeRobot`, `Trial/Steer/Strategic.lean`) is the deterministic
-robot whose behaviour the overseer selects freely.
+The free robot with `k` behaviours (`freeRobot`, `SafeAgents/Steer/Strategic.lean`) is the
+deterministic robot whose behaviour the overseer selects freely.
 
 * Its attainment capabilities are all 1 (`freeRobot_attCaps`), so S_r⁺ = log₂ k for every `ζ′₊`
   (`freeRobot_attSteer`; at count level `freeRobot_attSteerCount`).

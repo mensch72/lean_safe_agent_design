@@ -24,7 +24,7 @@ metrics"); Section 5.8 (macro view); Section 5.9; the glossary entry "Continuati
 Stage 6 (tasks 6.1, 6.4, 6.5); `DECISIONS.md`, rulings 13 to 16, 18, 24, 30 and 31, and ruling 11
 (`notes/what-belongs-where.md`, Section 1); questions C21, C22, C24 and D11 (`notes/questions.md`);
 `notes/model-design.md`, Sections 7.1, 7.2, 7.4 and 9; `notes/two-level-models.md`, all of it; the
-code `Trial/Models/Inputs.lean`, `Trial/Levels/Hierarchy.lean`, `Trial/Levels/Entity.lean`,
+code `SafeAgents/Power/Inputs.lean`, `SafeAgents/Levels/Hierarchy.lean`, `Trial/Levels/Entity.lean`,
 `SafeAgents/Core/Fin.lean`, `Core/Linear.lean`, `Core/Eval.lean`, `SafeAgents/Metrics/Goals.lean`
 and `Trial/README.md`. This note is phase 1 of the step. It contains no Lean file. Phase 2 writes
 the trial file after the main session has reviewed this note. Statements marked **[checked]** were
@@ -36,8 +36,9 @@ example of Section 1.2, evaluated by the kernel.
 that a metric needs at that step computed from the sub-model when they are needed, without being
 stored? (b) Are the guarantee and the ceiling the minimum and the maximum over the choices that the
 sub-model leaves unresolved, as functions of the continuation values? (c) Do the existing types
-(the core, `Trial/Models/Inputs.lean`, `Trial/Levels/Hierarchy.lean`) carry this without a change
-of the core? A change of the core is a finding, with the change it would need; none is made here.
+(the core, `SafeAgents/Power/Inputs.lean`, `SafeAgents/Levels/Hierarchy.lean`) carry this without a
+change of the core? A change of the core is a finding, with the change it would need; none is made
+here.
 
 **Method (ruling 46; plan rule 41).** No axiom is required, kept, dropped, wanted or chosen. Which
 numbers a candidate metric takes at a blind spot, and how it uses them, is part of each candidate
@@ -66,17 +67,18 @@ the note of Checkpoint 2.
 
 ## 1. What the step delivers
 
-One trial file, `Trial/Levels/Revision.lean`, the path the brief proposes. Reasons: it is a
-two-level construction like `Hierarchy.lean` and `Entity.lean`; its general part (the reader of a
-function of the continuation values, the values computed from a sub-model) belongs to the inputs at
-blind spots of the row `Models/Macro` of plan Section 7.3, and the entry law and the exit map to the
-links of `Models/Hierarchy`, which Stage 6 designs. It imports `Trial.Models.Inputs` only (which on
-the branch brought `SafeAgents.Core.Fin`, `SafeAgents.Models.Goals` and `Trial.Models.Discount`;
-until task 2.18 `Metrics/Goals.lean`; on `main` it imports `Trial.Models.Humans`, and with it
-`SafeAgents.Power.Axioms.Capability`; port). It does not import `Hierarchy.lean` (nothing of it is
-needed, Section 3) nor `Entity.lean` (which imports `Trial/Steer/Strategic.lean`, a file with
-`sorry`, and so would keep the new file out of the audit). It changes neither the core, nor
-`Inputs.lean`, nor another trial file.
+One trial file, `SafeAgents/Levels/Revision.lean`, the path the brief proposes. Reasons: it is a
+two-level construction like `Hierarchy.lean` and `Trial/Levels/Entity.lean`; its general part (the
+reader of a function of the continuation values, the values computed from a sub-model) belongs to
+the inputs at blind spots of the row `Models/Macro` of plan Section 7.3, and the entry law and the
+exit map to the links of `Models/Hierarchy`, which Stage 6 designs. It imports
+`SafeAgents.Power.Inputs` only (which on the branch brought `SafeAgents.Core.Fin`,
+`SafeAgents.Models.Goals` and `Trial.Models.Discount`; until task 2.18 `Metrics/Goals.lean`; on
+`main` it imports `Trial.Models.Humans`, and with it `SafeAgents.Power.Axioms.Capability`; port). It
+does not import `SafeAgents/Levels/Hierarchy.lean` (nothing of it is needed, Section 3) nor
+`Trial/Levels/Entity.lean` (which imports `SafeAgents/Steer/Strategic.lean`, a file with `sorry`,
+and so would keep the new file out of the audit). It changes neither the core, nor `Inputs.lean`,
+nor another trial file.
 
 General declarations are in the namespace `SafeAgents`, so that they can move to `Models/Macro`
 unchanged; the example is in `SafeAgents.RevisionExample`. The names are proposals, fixed in phase
@@ -88,9 +90,9 @@ cannot be written, or cannot be proved, without such a change; a failure is a fi
 change it would need. Phase 2 proves the statements marked P and evaluates the example by the
 kernel; statements marked S may stay `sorry` (rule 37) and are attempted. As in task 2.9, a
 statement left without proof is moved at the review to a file of its own that nothing imports
-(here `Trial/Levels/RevisionOpen.lean`), so that `Revision.lean` enters the audit.
+(here `Trial/Levels/RevisionOpen.lean`), so that `SafeAgents/Levels/Revision.lean` enters the audit.
 
-### 1.1 Declarations of `Trial/Levels/Revision.lean`
+### 1.1 Declarations of `SafeAgents/Levels/Revision.lean`
 
 K is a semiring where nothing else is needed, a semiring with a linear order for the minimum and
 the maximum, a commutative semiring for the superposition statement, and a linearly ordered
@@ -319,7 +321,7 @@ port); `Staged.linear`, `Staged.withChoice`, `Staged.value`, `Staged.linear_valu
 `linSolve`, `linSolve_add`, `linSolve_unique`, `linSolve_mono`; `elimKernel`, `elimination_step`,
 `elimKernel_support`; `elimKernelL`, `elimKernelL_toFinsupp`; `FinDist.normal`, `toFinsupp_normal`,
 `expect_congr`, `expect_bind`, `expect_add_fun`; `WaitLaw.weightOf`. From
-`Trial/Models/Inputs.lean`: `StepInput`, `StepInputs`, `stepWith`, `ownStep`, `linValueRepl`,
+`SafeAgents/Power/Inputs.lean`: `StepInput`, `StepInputs`, `stepWith`, `ownStep`, `linValueRepl`,
 `linValueRepl_eq`, `InputsLower`, `factorStep`, and `gacRepl` as the form of the example's metric.
 From `Metrics/Goals.lean`: `hit`. All **[checked]** to exist with the signatures cited (by `#check`
 or by use in the scratch file).
@@ -342,9 +344,9 @@ or by use in the scratch file).
   with the hit terms, which the general definitions cover.
 - `Link` (`notes/model-design.md`, Section 9.1): not in the code; designed at Stage 6. The entry
   law and the exit map are plain arguments here.
-- `maxD`, `minD` (`Trial/Steer/Strategic.lean`): a file with `sorry`; the minimum over a list of
-  inputs is a fold of its own in `inputsGuar`.
-- The set-valued recursion of `Trial/Aspiration/SetValued.lean`: sets of value vectors under a
+- `maxD`, `minD` (`SafeAgents/Steer/Strategic.lean`): a file with `sorry`; the minimum over a list
+  of inputs is a fold of its own in `inputsGuar`.
+- The set-valued recursion of `SafeAgents/Aspiration/SetValued.lean`: sets of value vectors under a
   policy, not sets of inputs over resolutions; not needed for brackets of scalars.
 
 **New** (trial definitions, Section 1.1): the reader `readValue` with `StepReadsBelow`; the values
@@ -355,9 +357,9 @@ or by use in the scratch file).
 **What would need a change** (findings, none made here). Of the core: nothing for this step. The
 splice as one event game form would need a sum of two signatures with an exit event, since the
 waypoint flag reads the draw and not the landing (finding 7); it is not needed. Of
-`Trial/Models/Inputs.lean`: inputs per leg for sequence goals (finding 8), and the generalisation
-to any type of laws (finding 5; on `main` made by ruling 85 (a), port); neither is needed for
-this step.
+`SafeAgents/Power/Inputs.lean`: inputs per leg for sequence goals (finding 8), and the
+generalisation to any type of laws (finding 5; on `main` made by ruling 85 (a), port); neither is
+needed for this step.
 
 ---
 
@@ -476,10 +478,10 @@ Neither blocks the step, since the statements are written for every value of the
 - Responsibility: the degrees, γ and μ, perfect information (task 6.4; question C24).
   *State (25 December 2026, trial):* γ and μ of a set of terminal states, as optima taken state by
   state, are bracketed at every state and after every option (`coarse_gamma_mu_bracket`,
-  `Trial/Levels/Bracket*.lean`). Where every draw is made from one state they are optima over state
-  policies (`isLeast_coarseGamma`, `isLeast_coarseMu`); for a mover who observes less, the minimum
-  is a lower bound (`optValue_le_policy`). The ranges do not determine the difference of γ at two
-  states (`not_RangesDetermineDifference`), and so not the degrees, which are built from such
+  `SafeAgents/Levels/Bracket*.lean`). Where every draw is made from one state they are optima over
+  state policies (`isLeast_coarseGamma`, `isLeast_coarseMu`); for a mover who observes less, the
+  minimum is a lower bound (`optValue_le_policy`). The ranges do not determine the difference of γ
+  at two states (`not_RangesDetermineDifference`), and so not the degrees, which are built from such
   differences [by hand]. That these optima are γ and μ of the tree view is not proved.
 - Sequence goals across the pair (finding 8); candidate (iii), the vector of moments for ρ ≠ 1;
   metrics that are not linear in the weight of a step.
@@ -511,10 +513,10 @@ non-terminal states eliminated, and the list copy) and of the two S statements o
   and linear-order instances only (lesson of task 2.9: `[Field ℚ]` slows kernel checks).
 
 **Cost, measured in phase 1** (scratch, under the lock, `LEAN_NUM_THREADS=2`): the imports of
-`Trial.Models.Inputs` alone take 5 s and 6.65 GB at their peak; the definitions with all the
+`SafeAgents.Power.Inputs` alone take 5 s and 6.65 GB at their peak; the definitions with all the
 example's facts of Section 1.2 take 6 s and 6.73 GB. The example adds about a second and under
 0.1 GB; the import baseline is above the brief's 4 GB, as for every file that imports
-`Trial.Models.Inputs`. Lists stay short (K* has at most two entries), so the fuel recursion
+`SafeAgents.Power.Inputs`. Lists stay short (K* has at most two entries), so the fuel recursion
 suffices and no table is needed (L15: the table evaluator is for large models).
 
 ---
@@ -544,7 +546,7 @@ put off (rulings 77 and 96). The findings stay as written.*
    law charges. A step read by an input that charges others is therefore not a local staged
    recursion; `readValue` is written with `rankFix` and `RankLocal`, as `linValueRepl` is with
    `linSolve`. No change.
-5. `Trial/Models/Inputs.lean` is stated for the default type of laws `WaitLaw K`; ruling 48 asks
+5. `SafeAgents/Power/Inputs.lean` is stated for the default type of laws `WaitLaw K`; ruling 48 asks
    for a fully general type of duration laws. The coarse model of a delegation must therefore use
    the finite family; the sub-model may use any type. Generalising `Inputs.lean` would lift this
    (a change of a trial file, not needed here). *Port: overtaken on `main`, where ruling 85 (a)
@@ -576,10 +578,10 @@ put off (rulings 77 and 96). The findings stay as written.*
 
 ## 9. Result (18 December 2026)
 
-Phase 2 wrote `Trial/Levels/Revision.lean` and `Trial/Levels/RevisionOpen.lean` (both untracked).
-`Revision.lean` imports `Trial.Models.Inputs` only, has no `sorry` and no axiom, and changes no
-other file. Sections 1 to 8 are left as reviewed; where phase 2 shows them wrong, this section says
-so (Section 9.4).
+Phase 2 wrote `SafeAgents/Levels/Revision.lean` and `Trial/Levels/RevisionOpen.lean` (both
+untracked). `SafeAgents/Levels/Revision.lean` imports `SafeAgents.Power.Inputs` only, has no `sorry`
+and no axiom, and changes no other file. Sections 1 to 8 are left as reviewed; where phase 2 shows
+them wrong, this section says so (Section 9.4).
 
 ### 9.1 The tests
 
@@ -679,23 +681,23 @@ minimum and the maximum are the two ends of a bracket.
 
 Measured under the lock with `LEAN_NUM_THREADS=2`:
 
-- `lake env lean Trial/Levels/Revision.lean`: 6.9 s, peak 7.55 GB (the general part alone: 4.9 s,
-  7.47 GB; the imports alone: 6.65 GB, Section 7). The example, with the three checks of
+- `lake env lean SafeAgents/Levels/Revision.lean`: 6.9 s, peak 7.55 GB (the general part alone: 4.9
+  s, 7.47 GB; the imports alone: 6.65 GB, Section 7). The example, with the three checks of
   well-formedness, adds about 2 s and 0.1 GB.
-- `lake build Trial.Levels.Revision Trial.Levels.RevisionOpen`: passed without warnings, 15.6 s
+- `lake build SafeAgents.Levels.Revision Trial.Levels.RevisionOpen`: passed without warnings, 15.6 s
   wall time (5.0 s and 3.1 s for the two modules), peak 7.73 GB; rerun after the last edit to the
   module docstring: 16.3 s (6.3 s and 3.6 s), peak 7.72 GB.
 - *Port (19 December 2026), on `main`, with the docstrings of ruling 102:* `scripts/check.sh
-  Trial/Levels/Revision.lean` passed without a message in 43 s wall time; `lake build
-  Trial.Levels.Revision` passed in 19 s (the module 7.9 s).
+  SafeAgents/Levels/Revision.lean` passed without a message in 43 s wall time; `lake build
+  SafeAgents.Levels.Revision` passed in 19 s (the module 7.9 s).
 
 ### 9.6 Line counts
 
-- `Trial/Levels/Revision.lean`: 1589 lines; the general part 1235 lines (50 public and 24 private
-  declarations), the example `RevisionExample` 354 lines (three forms, 18 theorems, about 65 facts
-  evaluated by the kernel).
+- `SafeAgents/Levels/Revision.lean`: 1589 lines; the general part 1235 lines (50 public and 24
+  private declarations), the example `RevisionExample` 354 lines (three forms, 18 theorems, about 65
+  facts evaluated by the kernel).
 - `Trial/Levels/RevisionOpen.lean`: 17 lines, no declaration.
-- *Port (19 December 2026):* on `main`, `Trial/Levels/Revision.lean` has 3061 lines: the same
+- *Port (19 December 2026):* on `main`, `SafeAgents/Levels/Revision.lean` has 3061 lines: the same
   statements and proofs, with `LegalAtDraws` renamed to `IsPolicyAtDraws` and every docstring in
   the form of ruling 102 (the constructors of the example's types included).
 

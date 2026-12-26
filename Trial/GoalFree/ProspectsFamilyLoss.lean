@@ -1,7 +1,7 @@
 import Trial.GoalFree.ProspectsFamilyIff
 
 /-!
-# What failing and waiting cost in the family of metrics (trial, for review)
+# What failing and waiting cost in the family of metrics
 
 No axiom of the list `ProspectOptionAxioms` says how a random wait counts, or what a chance to fail
 costs. For the metrics that meet it (`prospectOptionAxioms_iff`) both follow. With the number
@@ -13,7 +13,7 @@ costs. For the metrics that meet it (`prospectOptionAxioms_iff`) both follow. Wi
   `κ log₂ E[e^(−(ζ r / κ) D)]`. A fixed wait `d` costs `ζ r d / ln 2` bits for each `β`
   (`prospectFamily_wait_fixed`).
 
-**Status**: proved with the standard axioms only; no `sorry`. Definition for review:
+Definition:
 `Prospect.wait`, an example.
 -/
 

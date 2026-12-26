@@ -1,10 +1,10 @@
-import Trial.Measurable.ProofsCons
-import Trial.Measurable.Embed
+import SafeAgents.Measurable.ProofsCons
+import SafeAgents.Measurable.Embed
 
 /-!
-# Trial: In a continuous model the laws of one move and of whole paths are probabilities
+# In a continuous model the laws of one move and of whole paths are probabilities
 
-Proofs of three statements of `Trial/Measurable/Stated.lean` (specification
+Proofs of three statements of `SafeAgents/Measurable/Stated.lean` (specification
 `notes/measurable-layer.md`, Section 6.5), under their names:
 
 * `KernelForm.isProbabilityMeasure_moveLaw`: the law of one move from a state that is not

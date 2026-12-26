@@ -2,9 +2,9 @@ import Trial.Power.Z2MatchGen
 import Trial.Power.Axioms.FirstIPVerdictZSat
 
 /-!
-# Trial: On general models, formula (2) meets the weaker composition axiom of present power
+# On general models, formula (2) meets the weaker composition axiom of present power
 
-Three facts beside `Trial/Power/Z2MatchGen.lean` (wave 12, second round of task S3TI).
+Three facts beside `Trial/Power/Z2MatchGen.lean`.
 
 * `axiomP8ZGenFaithful_sumOfIP`: (I7-Zf) for the individual power gives (P8-Zf)
   (`AxiomP8ZGenFaithful`) for the sum over the relevant humans.

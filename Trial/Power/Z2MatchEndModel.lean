@@ -3,7 +3,7 @@ import SafeAgents.Power.Axioms.I6VerdictsClaim
 import Trial.Power.Z2MatchEnd
 
 /-!
-# Trial: The axioms of the claims in Z2MatchEnd can be met together
+# The axioms of the claims in Z2MatchEnd can be met together
 
 A model that meets all hypotheses of the claims of `Trial/Power/Z2MatchEnd.lean`, for all `λ > 0`
 and `ζ > 1`: the capability `levelCEndGAC 1`, `E e^(−τ)` at the start states of the timed part, the

@@ -6,7 +6,7 @@ import SafeAgents.Power.Axioms.ParPrimeCap
 `parA_pair_ge_of_carrier`: for two members of the Tick domain whose plays end with a waypoint move,
 and two persistent goals in the goal sets of a counted human, the capability of the pair goal in
 the race product is at least the product of the component capabilities, at a fresh state with
-equal integer component times. The statement was open in the trial folder; the proof is that of
+equal integer component times. The proof is that of
 `parA_pair_ge_of_carrier_of_goalAtWaypoint` with the assembly of `ParPrimeCap`, which needs no
 hypothesis on how component 2's goal is entered.
 -/

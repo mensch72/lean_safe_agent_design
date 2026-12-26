@@ -1,10 +1,10 @@
 import SafeAgents.Power.Axioms.FirstIP
 import SafeAgents.Power.Axioms.FirstTheorems
 import SafeAgents.Axiomatics.ClassicalProofsScale
-import Trial.Power.Axioms.Paper
+import SafeAgents.Power.Axioms.Paper
 
 /-!
-# Trial: Three statements of the EMPO paper's Proposition 2 on individual power
+# Three statements of the EMPO paper's Proposition 2 on individual power
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Axiomatics/Classical.lean` and
@@ -13,7 +13,7 @@ of them settled since: `not_firstTheoremIP`, `not_firstTheoremIP4S`, `firstTheor
 `InvariantGeneratorScale` (stronger than its sources, so never a named
 hypothesis, plan rule 8a) is proved and moved to
 `SafeAgents/Axiomatics/ClassicalProofsScale.lean` (`invariantGeneratorScale_holds`, 24 December
-2026). Added on 15 December 2026, for review (rule 37): the statements
+2026). Added on 15 December 2026: the statements
 of rulings 97 and 98, `FirstTheoremIP7S` and `FirstTheoremIP4SRound`, with the two definitions
 the second needs, `RealisedCap` and `IPLogFormConvexRealised`.
 
@@ -35,12 +35,11 @@ Everything here is a `def … : Prop`, a statement; the theorems about it are in
   the library (`SafeAgents/Power/Axioms/FirstGAC.lean`, step T1).  The paper's claims are
   stated, not endorsed: `notes/phase-a-gac-ip.md` (Sections 4 to 7) and `Findings.lean` state
   which parts fail on the Round domain.
-* **Corrected statements of Proposition 2** (the user's review of 13 December 2026: kept beside
-  the original, with other axioms where the original does not hold or holds emptily):
-  `FirstTheoremIP4S` (part 4 with (I7-S)), `FirstTheoremIP34E` (parts 3 and 4 with (I7-S) and
-  (I6-E) or (I-RK)); `FirstTheoremIP7S`, the Round candidate for part 1 with (I7-S) (ruling 97),
-  and `FirstTheoremIPRound` (ruling 103), proved and moved to the library
-  (`SafeAgents/Power/Axioms/FirstIP7S.lean`, steps U12 to U14 of
+* **Corrected statements of Proposition 2** (kept beside the original, with other axioms where the
+  original does not hold or holds emptily): `FirstTheoremIP4S` (part 4 with (I7-S)),
+  `FirstTheoremIP34E` (parts 3 and 4 with (I7-S) and (I6-E) or (I-RK)); `FirstTheoremIP7S`, the
+  Round candidate for part 1 with (I7-S) (ruling 97), and `FirstTheoremIPRound` (ruling 103), proved
+  and moved to the library (`SafeAgents/Power/Axioms/FirstIP7S.lean`, steps U12 to U14 of
   `notes/phase-a-ip-findings.md`); `FirstTheoremIP4SRound`, `FirstTheoremIP4S` with the
   conclusion of ruling 98 in its second part, proved and moved to the library with `RealisedCap`
   and `IPLogFormConvexRealised` (`SafeAgents/Power/Axioms/FirstIP.lean`, step T3);

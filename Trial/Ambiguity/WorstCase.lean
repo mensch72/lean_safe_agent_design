@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.ParPathLaw
 import Trial.Groups.Pooling
 
 /-!
-# Ambiguity: the worst case is computed state by state (trial; plan task 4.6)
+# Ambiguity: the worst case is computed state by state (plan task 4.6)
 
 Some movers, for example the ambiguity agent, choose among probability distributions without any
 probabilities over them.  A **resolution** is what they choose.  For a quantity that is linear in
@@ -25,8 +25,7 @@ all resolutions with the backward recursion that takes a minimum at each of thei
 What fails if the quantity depends on the history is shown in `Trial/Resp/UnfoldPerState.lean`
 (`not_PerDrawAttains`).  The greatest value: apply the theorems to the negated contributions.
 
-**Status**: definitions and theorems for review (plan rule 37); note: `notes/ambiguity.md`.  No
-`sorry`.
+**Status**: definitions and theorems; note: `notes/ambiguity.md`.
 -/
 
 namespace SafeAgents.Ambiguity

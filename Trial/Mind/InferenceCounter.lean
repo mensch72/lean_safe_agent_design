@@ -1,7 +1,7 @@
-import Trial.Mind.Inference
+import SafeAgents.Mind.Inference
 
 /-!
-# Trial: a fixed procedure whose sophisticated value is not its linear value (plan task 2.7)
+# A fixed procedure whose sophisticated value is not its linear value (plan task 2.7)
 
 The claim `SophFixedEqLinear` (the statement `sophFixed_eq_linear` of plan task 2.7, verbatim) is
 false: `not_sophFixedEqLinear`.  The hypothesis that every memory is the belief given the memory

@@ -2,12 +2,12 @@ import Trial.GoalFree.ProspectsFamilyIff
 import Trial.GoalFree.ProspectsNeededPeople
 
 /-!
-# Several persons and the long run, with the family of metrics on prospects (trial, for review)
+# Several persons and the long run, with the family of metrics on prospects
 
-`ProspectsPeople.lean` characterises the value of a group of persons, and of its long-term power,
-with the five axioms on prospects for one human alone. This file has the same with the list
-`ProspectOptionAxioms` in their place, which holds exactly for the metrics `prospectFamily β ζ r`
-with `0 < β ≤ 1` (`prospectOptionAxioms_iff`).
+`SafeAgents/GoalFree/ProspectsPeople.lean` characterises the value of a group of persons, and of its
+long-term power, with the five axioms on prospects for one human alone. This file has the same with
+the list `ProspectOptionAxioms` in their place, which holds exactly for the metrics `prospectFamily
+β ζ r` with `0 < β ≤ 1` (`prospectOptionAxioms_iff`).
 
 * **`prospect_people_family_iff`**: the axioms on several persons, "no compensation", and that list
   for one human alone hold exactly for `−(1/ξ) log₂ ∑ w 2^(−ξ X)` with `ξ > 0` and
@@ -18,7 +18,7 @@ with `0 < β ≤ 1` (`prospectOptionAxioms_iff`).
 * `prospect_people_family_needed`: with this list, too, none of the four axioms on groups can be
   left out.
 
-**Status**: proved with the standard axioms only; no `sorry`. No new definition.
+No new definition.
 -/
 
 namespace SafeAgents

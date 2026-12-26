@@ -1,11 +1,11 @@
 import SafeAgents.Core.Linear
 
 /-!
-# Trial: families of models of partial scope: the definitions (plan task 6.1)
+# Families of models of partial scope: the definitions (plan task 6.1)
 
 A modeller holds several models at the same time. Each describes a part of reality, starts
 somewhere and stops at its *exits*, and describes its part more or less coarsely. Specification:
-`notes/model-families.md`, Sections 2, 7 and 9. Definitions for review (plan rule 37).
+`notes/model-families.md`, Sections 2, 7 and 9.
 
 * `PartModel`: what a linear quantity reads from one model under a fixed behaviour: the exits, the
   payments, the weighted moves. No order, no rank and no weight of a state is asked for.

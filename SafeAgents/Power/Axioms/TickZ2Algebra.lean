@@ -4,12 +4,12 @@ import SafeAgents.Power.Axioms.LemmaMD
 /-!
 # The algebra of (I7-Z): the inner function is a power, the outer one a logarithm
 
-The real analysis behind (M13) and (PE3) with (I7-Z) asked at products along a matching (wave 12,
-task S3TC).  Let the individual power be `F (∑ g E)`, with `E` the mean discounts of the hitting
-times of the goals and `g` the inner function read at them.  At a product with a component decided
-at once the mean discounts multiply, so (I7-Z) at the gadgets of `TickZ2Gadget.lean` reads
-`F (∑ᵢⱼ g (Eᵢ E'ⱼ)) = F (∑ᵢ g Eᵢ) + F (∑ⱼ g E'ⱼ)`.  If `g ≥ 0`, (I5a) makes `g` strictly
-increasing (`strictMonoOn_of_super`).  Then:
+The real analysis behind (M13) and (PE3) with (I7-Z) asked at products along a matching.  Let the
+individual power be `F (∑ g E)`, with `E` the mean discounts of the hitting times of the goals and
+`g` the inner function read at them.  At a product with a component decided at once the mean
+discounts multiply, so (I7-Z) at the gadgets of `TickZ2Gadget.lean` reads `F (∑ᵢⱼ g (Eᵢ E'ⱼ)) = F
+(∑ᵢ g Eᵢ) + F (∑ⱼ g E'ⱼ)`.  If `g ≥ 0`, (I5a) makes `g` strictly increasing
+(`strictMonoOn_of_super`).  Then:
 
 * `outer_log`: one component with `k` goals that hold already gives
   `F (k S) = F S + F (k g(1))` for every `S > 0`, hence `F S = λ ld (S / g(1))` for every `S > 0`;

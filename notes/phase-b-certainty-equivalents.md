@@ -19,7 +19,7 @@ metric, a separate axiom; form (a) meets it only for `κ = 1`. Nothing is chosen
 ## 2. Certainty equivalents
 
 A certainty equivalent `m` gives a law of `L` the sure value that is as good
-(`Trial/Power/CertEquiv.lean`; laws are finitely supported probabilities on the reals):
+(`SafeAgents/Power/CertEquiv.lean`; laws are finitely supported probabilities on the reals):
 
 | axiom | Lean | meaning |
 |---|---|---|

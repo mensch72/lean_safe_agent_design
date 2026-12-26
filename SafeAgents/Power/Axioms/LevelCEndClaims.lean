@@ -9,10 +9,10 @@ claims, with their verdicts, are in `Trial/Power/LevelCEnd.lean`.
 
 namespace SafeAgents
 
-/-- **`SMFirstTheoremGACPow` with the steps read at the end of the event** (wave 9): the claim
+/-- **`SMFirstTheoremGACPow` with the steps read at the end of the event**: the claim
 `SMFirstTheoremGACPow` with (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`,
-`AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes.  Status [proved]
-(wave 11): `smFirstTheoremGACPowEnd`, without its classical hypotheses, by the argument of
+`AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes.  Status [proved]:
+`smFirstTheoremGACPowEnd`, without its classical hypotheses, by the argument of
 `SMFirstTheoremGACPow` (`notes/phase-a-level-c-selection.md`, Section 3) with `SMFirstTheoremGACEnd`
 for its step (i) (`LevelCEndPow.sm_capv_eq`, `LevelCEndPow.sm_powForm`).
 
@@ -37,12 +37,12 @@ theorem smFirstTheoremGACPowEnd : SMFirstTheoremGACPowEnd := by
       ⟨rfl, rfl, rfl, rfl, SMGadget.eventDuration_root _,
         LevelCEndPow.sm_nextLaw_root_one (SMFirstGAC.one_wf hd le_rfl hu)⟩
 
-/-- **`SMFirstTheoremGACId` with the steps read at the end of the event** (wave 9): the claim
+/-- **`SMFirstTheoremGACId` with the steps read at the end of the event**: the claim
 `SMFirstTheoremGACId` with (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`,
-`AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes.  Status [proved]
-(wave 11): `smFirstTheoremGACIdEnd`, without its classical hypotheses, by the argument of
-`SMFirstTheoremGACId` (`notes/phase-a-level-c-selection.md`, Section 3) with `SMFirstTheoremGACEnd`
-for its step (i) (`LevelCEndPow.sm_capv_eq`, `LevelCEndPow.sm_idForm`).
+`AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes.  Status [proved]:
+`smFirstTheoremGACIdEnd`, without its classical hypotheses, by the argument of `SMFirstTheoremGACId`
+(`notes/phase-a-level-c-selection.md`, Section 3) with `SMFirstTheoremGACEnd` for its step (i)
+(`LevelCEndPow.sm_capv_eq`, `LevelCEndPow.sm_idForm`).
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of
 `SMFirstTheoremGACId`, with `AxiomC4tSMEnd C` and `AxiomC5aSMEnd C` in place of `AxiomC4tSM C` and
@@ -64,10 +64,10 @@ theorem smFirstTheoremGACIdEnd : SMFirstTheoremGACIdEnd := by
       ⟨rfl, rfl, rfl, rfl, SMGadget.eventDuration_mid _ (), SMGadget.St.dead (), by simp, rfl,
         rfl, LevelCEndPow.sm_nextLaw_mid _ _ _ ()⟩
 
-/-- **`TickFirstTheoremGACPowRand` with the steps read at the end of the event** (wave 9): the claim
+/-- **`TickFirstTheoremGACPowRand` with the steps read at the end of the event**: the claim
 `TickFirstTheoremGACPowRand` with (C4-t) and (C5a) read on the steps `TickGACStepEnd`
 (`AxiomC4tEnd`, `AxiomC5aTickEnd`) in place of `AxiomC4t` and `AxiomC5aTick`; nothing else changes.
-Status [proved] (wave 11): `tickFirstTheoremGACPowRandEnd`, without its classical hypotheses, by the
+Status [proved]: `tickFirstTheoremGACPowRandEnd`, without its classical hypotheses, by the
 argument of `TickFirstTheoremGACPowRand` (`notes/phase-a-level-c-selection.md`, Section 7) with
 `TickFirstTheoremGACEnd` for its step (i) (`LevelCEndPow.tick_powForm_rand`).
 
@@ -97,12 +97,12 @@ theorem tickFirstTheoremGACPowRandEnd : TickFirstTheoremGACPowRandEnd := by
         by rw [TickGadget.hitTimeLaw_node, TickGadget.hitTimeLaw_node]; rfl,
         LevelCEndPow.randSpec_nextLaw_root q u⟩
 
-/-- **`FindingI6aPowerSMCDt` with the steps read at the end of the event** (wave 9): the claim
+/-- **`FindingI6aPowerSMCDt` with the steps read at the end of the event**: the claim
 `FindingI6aPowerSMCDt` with (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`,
 `AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes. It
-follows from `FindingI6aPowerSM` alone (`findingI6aPowerSMCDtEnd_of_form`, proved, wave 11), since
+follows from `FindingI6aPowerSM` alone (`findingI6aPowerSMCDtEnd_of_form`, proved), since
 `SMFirstTheoremGACPowEnd` is proved. It follows from `FindingI6aPowerSM` and
-`SMFirstTheoremGACPowEnd` (`findingI6aPowerSMCDtEnd_of_powEnd`, proved). **Status (wave 11)**: false
+`SMFirstTheoremGACPowEnd` (`findingI6aPowerSMCDtEnd_of_powEnd`, proved). **Status**: false
 under Q1 for lotteries and Q3 (`not_findingI6aPowerSMCDtEnd`, `I6VerdictsClaim.lean`): the sum
 form does not ask `f` increasing; the repair is `FindingI6aPowerSMCDtEndMono` [proved].
 
@@ -117,12 +117,12 @@ def FindingI6aPowerSMCDtEnd : Prop :=
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, SMIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
-/-- **`FindingI6dPowerSMCDt` with the steps read at the end of the event** (wave 9): the claim
+/-- **`FindingI6dPowerSMCDt` with the steps read at the end of the event**: the claim
 `FindingI6dPowerSMCDt` with (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`,
 `AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes. It
-follows from `FindingI6dPowerSM` alone (`findingI6dPowerSMCDtEnd_of_form`, proved, wave 11), since
+follows from `FindingI6dPowerSM` alone (`findingI6dPowerSMCDtEnd_of_form`, proved), since
 `SMFirstTheoremGACPowEnd` is proved. It follows from `FindingI6dPowerSM` and
-`SMFirstTheoremGACPowEnd` (`findingI6dPowerSMCDtEnd_of_powEnd`, proved). **Status (wave 11)**: false
+`SMFirstTheoremGACPowEnd` (`findingI6dPowerSMCDtEnd_of_powEnd`, proved). **Status**: false
 under Q1 for lotteries and Q3 (`not_findingI6dPowerSMCDtEnd`, `I6VerdictsClaim.lean`): the sum
 form does not ask `f` increasing; the repair is `FindingI6dPowerSMCDtEndMono` [proved].
 
@@ -137,13 +137,13 @@ def FindingI6dPowerSMCDtEnd : Prop :=
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, SMIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
-/-- **`FindingI6aPowerSMCFt` with the steps read at the end of the event** (wave 9): the claim
+/-- **`FindingI6aPowerSMCFt` with the steps read at the end of the event**: the claim
 `FindingI6aPowerSMCFt` with (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`,
 `AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes. It
-follows from `FindingI6aPowerSM` alone (`findingI6aPowerSMCFtEnd_of_form`, proved, wave 11), since
+follows from `FindingI6aPowerSM` alone (`findingI6aPowerSMCFtEnd_of_form`, proved), since
 `SMFirstTheoremGACIdEnd` is proved. It follows from `FindingI6aPowerSM` and `SMFirstTheoremGACIdEnd`
-(`findingI6aPowerSMCFtEnd_of_idEnd`, proved): `SMGACIdForm` is `SMGACPowForm` with `s = 1`. **Status
-(wave 11)**: false under Q1 for lotteries and Q3 (`not_findingI6aPowerSMCFtEnd`,
+(`findingI6aPowerSMCFtEnd_of_idEnd`, proved): `SMGACIdForm` is `SMGACPowForm` with `s = 1`.
+**Status**: false under Q1 for lotteries and Q3 (`not_findingI6aPowerSMCFtEnd`,
 `I6VerdictsClaim.lean`): the sum form does not ask `f` increasing; the repair is
 `FindingI6aPowerSMCFtEndMono` [proved].
 
@@ -158,13 +158,13 @@ def FindingI6aPowerSMCFtEnd : Prop :=
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, SMIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
-/-- **`FindingI6dPowerSMCFt` with the steps read at the end of the event** (wave 9): the claim
+/-- **`FindingI6dPowerSMCFt` with the steps read at the end of the event**: the claim
 `FindingI6dPowerSMCFt` with (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`,
 `AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes. It
-follows from `FindingI6dPowerSM` alone (`findingI6dPowerSMCFtEnd_of_form`, proved, wave 11), since
+follows from `FindingI6dPowerSM` alone (`findingI6dPowerSMCFtEnd_of_form`, proved), since
 `SMFirstTheoremGACIdEnd` is proved. It follows from `FindingI6dPowerSM` and `SMFirstTheoremGACIdEnd`
-(`findingI6dPowerSMCFtEnd_of_idEnd`, proved): `SMGACIdForm` is `SMGACPowForm` with `s = 1`. **Status
-(wave 11)**: false under Q1 for lotteries and Q3 (`not_findingI6dPowerSMCFtEnd`,
+(`findingI6dPowerSMCFtEnd_of_idEnd`, proved): `SMGACIdForm` is `SMGACPowForm` with `s = 1`.
+**Status**: false under Q1 for lotteries and Q3 (`not_findingI6dPowerSMCFtEnd`,
 `I6VerdictsClaim.lean`): the sum form does not ask `f` increasing; the repair is
 `FindingI6dPowerSMCFtEndMono` [proved].
 
@@ -179,13 +179,13 @@ def FindingI6dPowerSMCFtEnd : Prop :=
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, SMIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
-/-- **`FindingI6aPowerWCCDt` with the steps read at the end of the event** (wave 9): the claim
+/-- **`FindingI6aPowerWCCDt` with the steps read at the end of the event**: the claim
 `FindingI6aPowerWCCDt` with (C4-t) and (C5a) read on the steps `TickGACStepEnd` (`AxiomC4tEnd`,
 `AxiomC5aTickEnd`) in place of `AxiomC4t` and `AxiomC5aTick`; nothing else changes.
 It follows from `FindingI6aPowerWC` and `TickFirstTheoremGACPowEnd`
 (`findingI6aPowerWCCDtEnd_of_powEnd`, proved); that premise fails given `QuasiArithRepLottery`
 (`not_tickFirstTheoremGACPowEnd`), so the relation gives nothing. `FindingI6aPowerWCCDtrEnd`, with
-(CD-tr), follows from the claim on the form alone. **Status (wave 11)**: false under Q1 for
+(CD-tr), follows from the claim on the form alone. **Status**: false under Q1 for
 lotteries (`not_findingI6aPowerWCCDtEnd`, `I6VerdictsClaim.lean`): the sum form does not ask `f`
 increasing; the repair is `FindingI6aPowerWCCDtEndMono` [proved] (`findingI6aPowerWCCDtEndMono` in
 `I6aMonoClaim.lean`; its hypotheses can be met, `I6aMono.exists_tick_hypotheses`).
@@ -201,15 +201,14 @@ def FindingI6aPowerWCCDtEnd : Prop :=
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, TickIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
-/-- **`FindingI6aPowerWCCDtr` with the steps read at the end of the event** (wave 9): the claim
+/-- **`FindingI6aPowerWCCDtr` with the steps read at the end of the event**: the claim
 `FindingI6aPowerWCCDtr` with (C4-t) and (C5a) read on the steps `TickGACStepEnd` (`AxiomC4tEnd`,
 `AxiomC5aTickEnd`) in place of `AxiomC4t` and `AxiomC5aTick`; nothing else changes.
-It follows from `FindingI6aPowerWC` alone (`findingI6aPowerWCCDtrEnd_of_form`, proved, wave 11),
+It follows from `FindingI6aPowerWC` alone (`findingI6aPowerWCCDtrEnd_of_form`, proved),
 since `TickFirstTheoremGACPowRandEnd` is proved. It follows from `FindingI6aPowerWC` and
-`TickFirstTheoremGACPowRandEnd` (`findingI6aPowerWCCDtrEnd_of_powRandEnd`, proved). **Status (wave
-11)**: false under Q1 for lotteries and Q3 (`not_findingI6aPowerWCCDtrEnd`,
-`I6VerdictsClaim.lean`): the sum form does not ask `f` increasing; the repair is
-`FindingI6aPowerWCCDtrEndMono` [proved].
+`TickFirstTheoremGACPowRandEnd` (`findingI6aPowerWCCDtrEnd_of_powRandEnd`, proved). **Status**:
+false under Q1 for lotteries and Q3 (`not_findingI6aPowerWCCDtrEnd`, `I6VerdictsClaim.lean`): the
+sum form does not ask `f` increasing; the repair is `FindingI6aPowerWCCDtrEndMono` [proved].
 
 The claim has no parameters; inside it, the hypotheses and the conclusion are those of
 `FindingI6aPowerWCCDtr`, with `AxiomC4tEnd C` and `AxiomC5aTickEnd C` in place of `AxiomC4t C` and

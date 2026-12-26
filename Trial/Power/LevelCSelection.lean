@@ -9,10 +9,10 @@ import SafeAgents.Power.Axioms.LevelCOpsAdmClaim
 import SafeAgents.Power.Axioms.LevelCOpsAdmSMClaim
 
 /-!
-# Trial: Candidate axioms for the form of a capability on models with durations, with verdicts
+# Candidate axioms for the form of a capability on models with durations, with verdicts
 
-Statements for the user's review (plan rule 37): claims `def … : Prop` and theorems, without
-`sorry`.  The specification is `notes/phase-a-level-c-selection.md`.
+Statements: claims `def … : Prop` and theorems.  The specification is
+`notes/phase-a-level-c-selection.md`.
 
 Status: no capability object meets (C1c), (C2a) and (C5a) on the Tick domain, nor on the timed part
 of the SemiMarkov domain (`not_axiomsC1cC2aC5aTick`, `not_axiomsC1cC2aC5aSM`, in
@@ -39,7 +39,7 @@ with admissibility and a goal of a counted human (`failRisk_failRisk_adm`, `rand
 the five statements that the operations do not lead out of the domain (`TickModel.delay_sit_adm`, …,
 `TickModel.randWait_sit_adm`) are proved as stated, without `M.WF`, and moved verbatim with the
 operations `failRisk`, `shiftCopy`, `randWait`, `randWaitPolicy` and `SemiMarkovModel.timedSit` to
-`SafeAgents/Power/Axioms/LevelCOpsAdmClaim.lean` and `LevelCOpsAdmSMClaim.lean` (wave 11, S3SH):
+`SafeAgents/Power/Axioms/LevelCOpsAdmClaim.lean` and `LevelCOpsAdmSMClaim.lean` (S3SH):
 admissibility gives the laws that the image reads (`levelCAdm_laws_of_adm`), though not `M.WF`
 (`TickModel.not_levelCAdmGivesWF`); the two on a delay were proved before with `M.WF` as a further
 hypothesis (`TickModel.levelCOps_delay_sit_adm_of_wf`, `SemiMarkovModel.delay_timedSit_adm_of_wf`).
@@ -56,7 +56,7 @@ restated with (CD-t) in place of the assumed form.
   realised by operations on the models: `TickModel.delay` and `SemiMarkovModel.delay` (a sure wait),
   and `TickModel.failRisk` and `SemiMarkovModel.failRisk` (a risk of failure), read as timed
   situations by `TickModel.sit` and `SemiMarkovModel.timedSit` (these moved to the library,
-  `SafeAgents/Power/Axioms/LevelCOpsAdmClaim.lean` and `LevelCOpsAdmSMClaim.lean`, wave 11); the
+  `SafeAgents/Power/Axioms/LevelCOpsAdmClaim.lean` and `LevelCOpsAdmSMClaim.lean`); the
   statements that they do not lead out of the domain are proved there (`…_of_wf` here: with `M.WF`);
   those that they realise the relations are proved (`delay_sureWait`) or false and repaired
   (`FailRiskFailRisk`: `not_failRiskFailRisk`, `failRisk_failRisk_adm`).

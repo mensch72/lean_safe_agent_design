@@ -35,7 +35,7 @@ After a refactoring, the usual sequence is `lake build`, `tools/browser/build.py
 moved); `scripts/check_argdocs.py` lists, per file, the arguments without an entry in their
 docstring (ruling 102; `--strict` exits with code 1 if there are any, `--counts` for one line
 per file). Both scripts say so if Lean files have changed since the dump was made. Then
-`tools/map/map.py` writes the map of the trial layer, `Trial/MAP.md`, from the same dump.
+`tools/map/map.py` writes the map of the repository, `MAP.md`, from the same dump.
 
 All of these are generated: never edit them by hand. `index.html`, `summary.md` and `decls.json.gz`
 are committed at checkpoints only (rule 18); the shards in `data/` are never committed.

@@ -2,14 +2,14 @@ import Trial.Power.Axioms.FirstIPVerdictZProof
 import Trial.Power.Z2MatchProof
 
 /-!
-# Trial: On general models, formula (2) fails the composition axioms asked for all pairs
+# On general models, formula (2) fails the composition axioms asked for all pairs
 
 `AxiomI7ZGen` and `AxiomP8ZGen` (`SafeAgents/Power/Axioms/Parallel.lean`) do not ask for a waypoint
-move at the end of every play.  So they have the gap of the Tick domain (wave 12, task S3TI):
+move at the end of every play.  So they have the gap of the Tick domain:
 formula (2) does not meet (I7-Z), and its sum does not meet (P8-Z) (`not_axiomZGen_powIP`).  The
 variant of (I7-Z) is `AxiomI7ZGenFaithful`, which formula (2) meets
 (`firstTheoremIPZFaithful_nonempty`, `Trial/Power/Axioms/FirstIPVerdictZSat.lean`); that of (P8-Z)
-is `AxiomP8ZGenFaithful`, stated here for review (rule 37).
+is `AxiomP8ZGenFaithful`, stated here.
 -/
 
 namespace SafeAgents

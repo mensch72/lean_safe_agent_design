@@ -3,7 +3,7 @@ import Trial.Power.WholeCountIndep
 import Trial.Power.WholeLowIndep
 
 /-!
-# Trial: power metrics that break exactly one axiom on the count
+# Power metrics that break exactly one axiom on the count
 
 First half of the proof that each axiom of the complete list is independent of all the others; the
 second half and the theorem are in `Trial/Power/WholeMetricIndep.lean`.
@@ -24,8 +24,6 @@ second half and the theorem are in `Trial/Power/WholeMetricIndep.lean`.
 |---|---|
 | `sameData` | the weight of an action plays no role: `V = 1 + ∑ v_state^(−1) κ² V(s′)` |
 | `likelier` | `ζ = −1`: `V = 1 + ∑ v² κ^(−1) V(s′)`, a smaller chance counts more |
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents
@@ -38,7 +36,7 @@ variable {A Ar : Type}
 
 /-! ### What is shown -/
 
-/-- **A power metric that breaks exactly one axiom of the list** (for review).
+/-- **A power metric that breaks exactly one axiom of the list**.
 
 * `A`, `Ar`: the actions (implicit)
 * `M`: the metric
@@ -91,7 +89,7 @@ theorem low_holds (c : LowClause) : c.Holds (lowRule 1 expDisc) :=
 
 /-! ### Rival counts, with the power that goes with them -/
 
-/-- **The power of one player that goes with a rival count** (for review):
+/-- **The power of one player that goes with a rival count**:
 `(1/ζ) log₂ (g(x)/g(f(1)))` at the count `x`, where `f(1)` is the count without a waypoint.
 
 * `f`, `g`: the scale of the count, and how the count after a waypoint is read

@@ -1,7 +1,7 @@
 import Trial.Resp.EmbedRenaming
 
 /-!
-# Trial: A tree turned into a model and back is the same tree up to renaming
+# A tree turned into a model and back is the same tree up to renaming
 
 The proof of `roundTrip_renaming`, the statement left open at the end of `Trial/Resp/Embed.lean`
 (ruling 49; question D7): for a tree without branches of probability zero and without unary

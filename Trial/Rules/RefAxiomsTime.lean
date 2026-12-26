@@ -1,7 +1,7 @@
 import Trial.Rules.RefAxiomsVerdicts
 
 /-!
-# References that are carried over time, and the start value (trial)
+# References that are carried over time, and the start value
 
 At one choice point the start value is a level that was set earlier (`startRef_state` of
 `Trial/Rules/ReferenceStartExist.lean`), so the axioms of `Trial/Rules/RefAxioms.lean` do not
@@ -33,7 +33,7 @@ gives the new reference from the old one `r` and the new present level `x`.
   present level never does; so (R19) at every state and (T4) exclude each other where a decline is
   possible.
 
-**Status**: proved with the standard axioms only; no `sorry`. New definitions: the maps and the
+New definitions: the maps and the
 seven axioms; `carried`, `stepBy`.
 -/
 

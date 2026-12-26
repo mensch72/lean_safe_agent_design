@@ -453,7 +453,7 @@ end Convex
 second part**: `FirstTheoremIP4S` on the Round domain with `φ` strictly convex on `[0, c]` for
 every capability `c < 1` that occurs (`IPLogFormConvexRealised`), that is on `[0, γ_C]`, in place
 of all of `[0, 1]`.  The printed second part is kept in `FirstTheoremIP4S`, for the SemiMarkov
-domain.  Reviewed (ruling 98); proved below, `firstTheoremIP4SRound`.
+domain.  Proved below, `firstTheoremIP4SRound`.
 
 The proof by hand (`notes/phase-a-gac-ip.md`, Sections 5.1 and 5.3; in Lean F7 replaces the
 step on affine pieces): the first part as in `FirstTheoremIP4S`; for the second, (I5a) on the

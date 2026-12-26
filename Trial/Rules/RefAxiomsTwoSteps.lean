@@ -1,7 +1,7 @@
 import Trial.Rules.RefAxiomsSoftMax
 
 /-!
-# The soft maximum as a reference, characterised by a choice in two steps (trial)
+# The soft maximum as a reference, characterised by a choice in two steps
 
 Axioms of `Trial/Rules/RefAxioms.lean`, for a type with at least three actions.
 
@@ -20,8 +20,6 @@ Axioms of `Trial/Rules/RefAxioms.lean`, for a type with at least three actions.
 
 Neither continuity nor strict monotonicity is asked. That the reference of a single action is the
 level after it is not asked either; it follows (`JoinData.single`).
-
-**Status**: proved with the standard axioms only; no `sorry`; no new definition.
 -/
 
 namespace SafeAgents.Constrained

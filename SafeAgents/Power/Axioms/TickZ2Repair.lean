@@ -3,7 +3,7 @@ import SafeAgents.Power.Axioms.TickZ2Power
 /-!
 # (M13), (PE3) on the Tick domain with (I7-Z) at the pairs where the capabilities multiply
 
-The core of the repaired claim (wave 12, task S3TC).  (I7-Z) is used only at products of the
+The core of the repaired claim.  (I7-Z) is used only at products of the
 gadgets of `TickZ2Gadget.lean` whose events end by a waypoint move (`AddsAtPairs`), which meet
 every condition of (PE2); (I7-Z) with these conditions is not yet stated as an axiom.  The
 individual power has the sum form `F (∑ f(C))` with `f ≥ 0` on `[0, 1]`, and (I5a) holds.

@@ -1,7 +1,7 @@
 import Trial.Steer.StrategicProdLaw
 
 /-!
-# Trial: the robots of a product fleet keep their capabilities (plan task 4.5, part (A))
+# The robots of a product fleet keep their capabilities (plan task 4.5, part (A))
 
 In a product fleet (`StratSetting.prod`) robot `i` reads coordinate `i` of the outcome.  If every
 component has a strategy and its laws have mass 1, then robot `i` of the fleet has the attainment

@@ -1,10 +1,10 @@
-import Trial.Rules.StepRule
+import SafeAgents.Rules.StepRule
 
 /-!
-# The proposed rule with own levels: one more sentence leaves exactly one behaviour (trial)
+# The proposed rule with own levels: one more sentence leaves exactly one behaviour
 
-In the user's formula (`Trial/Rules/Proposal.lean`) both references are the robot's own present
-values, `r(s) = L(s)` and `m(s) = M(s)`. Then some behaviour follows the rule
+In the proposed formula (`SafeAgents/Rules/Proposal.lean`) both references are the robot's own
+present values, `r(s) = L(s)` and `m(s) = M(s)`. Then some behaviour follows the rule
 (`own_obeys_exists`), and there can be several (`home_own_two`). This file adds a sentence that says
 which of them is meant.
 
@@ -19,7 +19,7 @@ other order; `Pick.powerLeast` takes the least long-term power first.
 behaviour follows the rule and is picked in this way, if the two numbers together determine `r` and
 `m`. The levels may read the present choice and later ones, and have to be continuous. The strength
 `b_L` has to be a continuous function of `r`.
-**`own_picked_exactly_one`** says this for the user's formula with the project's measures.
+**`own_picked_exactly_one`** says this for the proposed formula with the project's measures.
 
 **The proof.** Given the later choices, the solutions at a state form a compact set that is not
 empty, so the two numbers have a greatest value on it. The levels `r` and `m` and the later choices
@@ -28,8 +28,6 @@ behaviour.
 
 **What is not said**: that the picked behaviour has the greatest long-term power among all solutions
 of the whole play. The comparison is made state by state, with the later choices given.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained
@@ -552,8 +550,8 @@ theorem own_fromNow (hD : D.Ok) {L : RoundLPObject ℝ} (hL : LPFits L) (κ : �
       (h s (Or.inr rfl)) fun s' h' => h s' (Or.inl h'),
     fun _ _ _ _ _ _ h => Proposal.unprevented_reads κ ε h⟩
 
-/-- **The user's formula with one more sentence has exactly one solution**: both references are the
-robot's own values, `r(s) = L(s)` and `m(s) = M(s)`, and a pick says which solution is meant.
+/-- **The proposed formula with one more sentence has exactly one solution**: both references are
+the robot's own values, `r(s) = L(s)` and `m(s) = M(s)`, and a pick says which solution is meant.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
   humans' actions, the goals of the humans, the types that the principal may have (implicit)

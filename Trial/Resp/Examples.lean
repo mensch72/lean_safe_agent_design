@@ -1,16 +1,17 @@
 import Trial.Resp.EmbedRoundTrip
+import Trial.Resp.UnfoldToy
 import Responsibility.Examples.Fig1
 import Responsibility.Examples.Fig1cd
 import Responsibility.Examples.Counterexamples
 import Responsibility.Examples.Climate
 
 /-!
-# Trial: embedded library examples and evaluated degrees (task 2.3)
+# Embedded library examples and evaluated degrees (task 2.3)
 
 The specification is `notes/responsibility-bridge.md`, Sections 1.3 and 4.  Trees of the
 responsibility library are embedded into event game forms (`Trial/Resp/Embed.lean`) and unfolded
-again (`Trial/Resp/Unfold.lean`); the kernel evaluates degrees of `Responsibility/RF.lean` over ℚ
-on the round trip and on the original, at all positions (lists along `allPos`).  The toy model's
+again (`SafeAgents/Resp/Unfold.lean`); the kernel evaluates degrees of `Responsibility/RF.lean` over
+ℚ on the round trip and on the original, at all positions (lists along `allPos`).  The toy model's
 view is evaluated in the same way (L13, L15).
 
 Every claim names its measure: "variant k" is variant k of Heitzig and Hiller (`RF.lean`);

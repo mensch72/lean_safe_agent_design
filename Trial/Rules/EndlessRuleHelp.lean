@@ -2,7 +2,7 @@ import Trial.Rules.EndlessRoom
 import Trial.Rules.EndlessRuleOne
 
 /-!
-# Where situations recur: power that feeds on itself, three consistent policies with `β = η` (trial)
+# Where situations recur: power that feeds on itself, three consistent policies with `β = η`
 
 `Trial/Rules/EndlessRuleOne.lean` proves that exactly one policy is consistent with the note's rule
 if `β ≤ η`, if all moves from a situation take the same time, and if the robot has no hand in what
@@ -16,8 +16,6 @@ has the robot to stay and help. A habit of helping keeps itself up, and so does 
 
 * **`three`**: with `β = η = 4` and the numbers below three policies are consistent. The robot helps
   with a chance above `1/2`, between `1/10` and `1/2`, or below `1/10`.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents.OpenHier.EndlessHelp

@@ -2,7 +2,7 @@ import SafeAgents.Models.Domains.Parallel.ProductProof
 import Trial.Power.Operations
 
 /-!
-# Trial: Two plays side by side: the product may end inside an event, a counterexample
+# Two plays side by side: the product may end inside an event, a counterexample
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Domains/Parallel/Product.lean`. What stays here: a statement
@@ -39,7 +39,7 @@ of the joint event is a waypoint.  The product reads of `D` only `fixed` and `No
   its state before the instant); `HumanModel.par_unitWeights` (14 December 2026, ruling 58: the
   record of the product takes the weights of the first component, so it has unit weights if
   that component has).
-* Proved in Stage 3 (wave 11), in `SafeAgents/Models/Domains/Parallel/ProductProof.lean`, with
+* Proved in Stage 3, in `SafeAgents/Models/Domains/Parallel/ProductProof.lean`, with
   the statements unchanged: `parA_rankLaw`, `parA_timeInState`, `parA_wf`; their copies here, with
   `sorry`, were removed at the merge.
 * **False as stated**: the statement formerly named `parA_waypointBeforeEnd` is the proposition

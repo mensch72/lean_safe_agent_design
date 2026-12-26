@@ -1,7 +1,7 @@
-import Trial.Resp.ApplyPlay
+import SafeAgents.Resp.ApplyPlay
 
 /-!
-# Trial: every possible decision draw is a node of the tree view (task 4.2)
+# Every possible decision draw is a node of the tree view (task 4.2)
 
 `nodeProb_treeView` gives a partial history for every node of the tree view.  This file proves the
 converse for the draws of decision moves, which round 2 of the work left open:

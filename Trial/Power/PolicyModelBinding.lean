@@ -1,7 +1,7 @@
 import Trial.Power.PolicyModelJoint
 
 /-!
-# Binding later choices gains nothing (trial; plan task 3.6, the candidate theorem)
+# Binding later choices gains nothing (plan task 3.6, the candidate theorem)
 
 The candidate theorem of decision 13 and ruling 63, proved on the joint backward induction of
 `Trial/Power/PolicyModelJoint.lean` (aggregate stage linear: ρ = 1).

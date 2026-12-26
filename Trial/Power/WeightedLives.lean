@@ -1,9 +1,9 @@
-import Trial.Power.WholeMetricIff
+import SafeAgents.Power.WholeMetricIff
 
 /-!
-# Trial: which human lives which life, for players that stand for several humans
+# Which human lives which life, for players that stand for several humans
 
-Definitions for review (plan rule 37). A player of a model may stand for several humans, who act as
+A player of a model may stand for several humans, who act as
 one and fare alike; `ω > 0` is their number. The axiom "it does not matter which human lives which
 life" is about humans. Read for players it has two versions, and they differ as soon as two players
 stand for different numbers of humans.
@@ -32,11 +32,10 @@ number of humans has each power, whoever they are.
 
 * `AxiomMoments.lives`: the second implies the first.
 * **`MetricAxiomsUnit.moments`**, `MetricAxiomsUnit.lives`: every metric that meets the list of
-  axioms of `WholeMetric.lean` meets both, so the weighted metric of the published note does.
+  axioms of `SafeAgents/Power/WholeMetric.lean` meets both, so the weighted metric of the published
+  note does.
 
 No axiom is required.
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents
@@ -133,7 +132,7 @@ theorem humans_nonneg {m : Population X} (h : PosNumbers m) (x : X) : 0 ≤ huma
 
 /-! ### The axioms -/
 
-/-- **It does not matter which human has which `x`** (for review): the value depends only on how
+/-- **It does not matter which human has which `x`**: the value depends only on how
 many humans have which `x`. With a power for `x` this is anonymity at one moment, with a course of
 powers it is anonymity of whole lives.
 
@@ -145,7 +144,7 @@ The result is a proposition: `m`, `m'` are two populations with positive numbers
 def AxiomHumans (Φ : Population X → V) : Prop :=
   ∀ m m' : Population X, PosNumbers m → PosNumbers m' → humans m = humans m' → Φ m = Φ m'
 
-/-- **Split** (for review): a player for `a + b` humans counts as two players, for `a` and for `b`
+/-- **Split**: a player for `a + b` humans counts as two players, for `a` and for `b`
 humans, who have the same.
 
 * `X`: what a human can have (implicit)
@@ -157,7 +156,7 @@ def AxiomSplitPlayer (Φ : Population X → V) : Prop :=
   ∀ (a b : ℝ) (x : X) (m : Population X), 0 < a → 0 < b → PosNumbers m →
     Φ ((a + b, x) ::ₘ m) = Φ ((a, x) ::ₘ (b, x) ::ₘ m)
 
-/-- **The reading that forgets the numbers** (for review): two players may exchange what they have,
+/-- **The reading that forgets the numbers**: two players may exchange what they have,
 whatever numbers of humans they stand for.
 
 * `X`: what a human can have (implicit)
@@ -474,7 +473,7 @@ theorem profileAt_eq_map {H ι : Type} {St : ι → Type} [Fintype H] (Hy : Hier
   rw [livesOf, Multiset.map_map]
   rfl
 
-/-- **It does not matter which human lives which life** (for review): if two hierarchies have the
+/-- **It does not matter which human lives which life**: if two hierarchies have the
 same course of events, and for every course of power the same number of humans lives it, then
 long-term power is the same. The players may be others, and stand for other numbers of humans.
 
@@ -491,7 +490,7 @@ def AxiomLives (M : HierMetric A Ar) : Prop :=
     humans (livesOf Hy (M.I H ι St Hy Vbar)) = humans (livesOf Hy' (M.I H' ι St Hy' Vbar')) →
     ∀ Lbar, M.L H ι St Hy Vbar Lbar = M.L H' ι St Hy' Vbar' Lbar
 
-/-- **It does not matter, in each situation, which human has which power** (for review): as
+/-- **It does not matter, in each situation, which human has which power**: as
 `AxiomLives`, but it is enough that in every situation, taken alone, the same number of humans has
 each power. So the lives themselves may differ: two humans may change places from one situation to
 the next.

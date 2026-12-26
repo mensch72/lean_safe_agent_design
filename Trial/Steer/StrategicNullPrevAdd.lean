@@ -1,7 +1,7 @@
 import Trial.Steer.StrategicNullPrev
 
 /-!
-# Trial: the null axiom with single-goal additivity, prevention goals (plan task 4.5, part (A))
+# The null axiom with single-goal additivity, prevention goals (plan task 4.5, part (A))
 
 The last claim of Proposition 5 of the steerability note: with Single-Goal Composition Additivity
 (sI7′), the steerability is `log₂(1 − μ_r)`.  Its values lie in `[−∞, ∞)`, here `WithBot ℝ`.

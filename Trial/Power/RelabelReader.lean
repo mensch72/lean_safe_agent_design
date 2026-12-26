@@ -1,7 +1,7 @@
 import Trial.Power.RelabelModels
 
 /-!
-# Trial: a capability object that is not invariant under relabelling (plan task 3.3)
+# A capability object that is not invariant under relabelling (plan task 3.3)
 
 The candidate axiom `AxiomRelabelC` is not empty: an abstract object is any function of the
 model, and one that reads the name of a state violates it.  The object `nameReader` gives 1 at

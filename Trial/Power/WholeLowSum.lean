@@ -1,7 +1,7 @@
 import Trial.Power.WholeLowIndep
 
 /-!
-# Trial: the steady state with a free unit does not follow from the other clauses
+# The steady state with a free unit does not follow from the other clauses
 
 `sumRule` is the undiscounted sum of powerlessness, `V(s) = E[D 2^(−P(s)) + V(s′)]` with
 `L = −log₂ V`: the present powerlessness counts for as long as it lasts, and what comes later counts
@@ -13,8 +13,6 @@ other clauses do not force a discount.
 `exists_onlyBreaks_low`: for each clause there is a rule that meets the other nine, with the strong
 form (L5) of the steady state among them, and that does not meet the list with the weak form, (L5′).
 So each clause is independent in both lists, `LowAxioms` and `LowAxiomsUnit`.
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

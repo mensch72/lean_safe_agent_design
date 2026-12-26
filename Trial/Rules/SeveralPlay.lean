@@ -1,15 +1,15 @@
-import Trial.Rules.PlayBounds
-import Trial.Rules.SeveralGuarantee
+import SafeAgents.Rules.PlayBounds
+import SafeAgents.Rules.SeveralGuarantee
 
 /-!
-# Several constraints over a whole play (trial, for review)
+# Several constraints over a whole play
 
-`SeveralGuarantee.lean` bounds what the exponential rule with several constraints can lose at one
-choice. This file adds the losses up over a play (`ManyPlay`): at every state a menu, after each
-action a law of the next state, and for each action a level per constraint and an assistance value.
-The humans' behaviour is a part of the law of the next state. The data of an action may depend on
-how the robot will choose later, as a long-term power does; the results hold for the data that
-belong to the behaviour that is studied.
+`SafeAgents/Rules/SeveralGuarantee.lean` bounds what the exponential rule with several constraints
+can lose at one choice. This file adds the losses up over a play (`ManyPlay`): at every state a
+menu, after each action a law of the next state, and for each action a level per constraint and an
+assistance value. The humans' behaviour is a part of the law of the next state. The data of an
+action may depend on how the robot will choose later, as a long-term power does; the results hold
+for the data that belong to the behaviour that is studied.
 
 Let `N` bound the number of available actions, and let no action give more than `U` units of
 assistance more than an action `a₀(s)` that is singled out at each state.
@@ -34,8 +34,7 @@ assistance more than an action `a₀(s)` that is singled out at each state.
   All three ask their hypotheses at the states with a positive margin only (`ManyPlay.Keeps`). That
   a condition as in `stay_forever` is needed is shown in `SeveralRepeat.lean`.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `ManyPlay`, `ManyPlay.Ok`, `ManyPlay.step`, `othersCost`, `ManyPlay.Keeps`.
+Definitions: `ManyPlay`, `ManyPlay.Ok`, `ManyPlay.step`, `othersCost`, `ManyPlay.Keeps`.
 -/
 
 namespace SafeAgents.Constrained

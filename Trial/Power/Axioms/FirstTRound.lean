@@ -3,7 +3,7 @@ import SafeAgents.Power.Axioms.FirstTSC
 import Trial.Power.Axioms.SumForm
 
 /-!
-# Trial: A claim that singles out the form of trajectory power on models in rounds is false
+# A claim that singles out the form of trajectory power on models in rounds is false
 
 The candidate claim `FirstTheoremTRound` of step X8 of `notes/phase-a-ptl-findings.md` (Section
 6.3), stated; it is false as stated (ruling 108): `not_firstTheoremTRound` [proved] refutes it,
@@ -14,9 +14,6 @@ repaired claim `FirstTheoremTRoundSC` (ruling 112), with the candidate axiom (T8
 (`AxiomT8SC`) added to the hypotheses, is proved and lives in
 `SafeAgents/Power/Axioms/FirstTSC.lean` (`firstTheoremTRoundSC`); the counter-model fails
 (T8-SC) (`firstTCounter_not_T8SC`, `firstTSC_indep_T8SC`), so (T8-SC) cannot be dropped.
-
-The trial imports `SafeAgents.Power.Axioms.FirstTSC` (for `FirstTheoremTRoundSC`) and
-`Trial.Power.Axioms.SumForm` (for `ldSumIP` and `paperC`); it has no `sorry`.
 -/
 
 namespace SafeAgents

@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.SemiMarkovReadings
 # Level C: the next start state read at the end of the event
 
 A second reading of the next start state on the Tick domain and on the timed part of the
-SemiMarkov domain, beside `TickSit.nextLaw` and `TimedSit.nextLaw` (`DECISIONS.md`, wave 9).
+SemiMarkov domain, beside `TickSit.nextLaw` and `TimedSit.nextLaw` (`DECISIONS.md`).
 These read a history whose event ends, by a sub-move, at a terminal state that is not a start
 state as staying at the state where the event began; with that reading no capability object meets
 (C1c), (C2a) and (C5a) (`not_axiomsC1cC2aC5aTick`, `not_axiomsC1cC2aC5aSM`,

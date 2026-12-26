@@ -1,14 +1,14 @@
 import SafeAgents.Power.TrajCountNonneg
 import Trial.Power.TrajCountAgree
-import Trial.Power.IPPointwiseGen
+import SafeAgents.Power.IPPointwiseGen
 
 /-!
-# Trial: The weighted count of trajectories is the sum over the goals, for any real exponent
+# The weighted count of trajectories is the sum over the goals, for any real exponent
 
 The plan's task 3.2 states the contribution of a goal, `μ(g)^(1−ζ) · C(g)^ζ`, for a real exponent
 `ζ > 0`; the exact layer has natural exponents (`goalContribution`).
 
-* **Definitions, for review** (plan rule 37), one real form for the two parts of the task:
+* **Definitions**, one real form for the two parts of the task:
   `goalContributionReal` (the contribution `μ · (c/μ)^ζ`, `ζ` real) and `GoalSet.IsPowerCountReal`
   (the count of a goal set, the integral of the contributions).  At a natural exponent they are
   the forms of the exact layer (`goalContributionReal_natCast`,
@@ -17,9 +17,6 @@ The plan's task 3.2 states the contribution of a goal, `μ(g)^(1−ζ) · C(g)^�
   the weighted trajectory count is the integral of `μ(g)^(1−ζ) · C(g)^ζ` over the trajectory goal
   set at the finest resolution, with the boundary values 0; for volume 1 it is the integral of
   `C(g)^ζ` (`HumanModel.trajCount_hasIntegral_real_unweighted`).
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; the statements stay
-in `Trial/` because the definitions are for review.
 -/
 
 namespace SafeAgents

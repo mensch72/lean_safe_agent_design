@@ -1,7 +1,7 @@
 import Trial.Aspiration.SetValuedMarkov
 
 /-!
-# Trial: one state policy for a joint feasible point (plan task 9.2)
+# One state policy for a joint feasible point (plan task 9.2)
 
 The second half of the proof of Lemma 1 (`Trial/Aspiration/SetValuedLemma1.lean`).  A point of the
 feasibility set is made of separate choices at every occurrence of a state, while a state policy

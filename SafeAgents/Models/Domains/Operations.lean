@@ -439,7 +439,7 @@ goal is a pair of goals, attained where both are attained at the same time, the 
 the humans are products (`prodJointLaw`), and the weight on the states is the product of the
 weights.
 
-The product is a partial operation (the user's ruling, 3 December 2026): it is considered at
+The product is a partial operation (a ruling of the author): it is considered at
 pairs of states with the same time horizon (`RoundForm.HasHorizon`), where both components stop at
 the same step (`prod_terminal_eq`).  The definition is total; at a pair with different horizons,
 which no play from a pair with equal horizons reaches (`prod_horizon_eq`), it stops as soon as

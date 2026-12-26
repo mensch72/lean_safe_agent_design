@@ -2,7 +2,7 @@ import Trial.GoalFree.BitsNeeded
 import Trial.GoalFree.RegularisedMore
 
 /-!
-# Power without goals, in bits: the axiom on changes that nobody steers is needed (trial)
+# Power without goals, in bits: the axiom on changes that nobody steers is needed
 
 `BitsNeeded.lean` shows for four of the six axioms of the list `BitsAxioms` that they cannot be left
 out. This file does it for `AxiomUnsteered`: some metric meets the other five and not this one.
@@ -22,7 +22,7 @@ once for the uncertainty about the outcome that is left when the plan is known.
 
 **Main result.** `bits_unsteered_needed`.
 
-**Status**: proved with the standard axioms only; no `sorry`. Definition for review: `entropyMean`.
+Definition: `entropyMean`.
 -/
 
 namespace SafeAgents

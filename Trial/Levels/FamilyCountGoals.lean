@@ -1,12 +1,12 @@
 import Trial.Levels.FamilyCount
-import Trial.Power.CompoundGoals
+import SafeAgents.Power.CompoundGoals
 
 /-!
-# Trial: which goals the two ways of counting at a hand-over count (plan task 6.1)
+# Which goals the two ways of counting at a hand-over count (plan task 6.1)
 
 The count of a model is a sum over goals, which are sequences of waypoints
-(`Trial/Power/CompoundGoals.lean`). So are the two counts of `FamilyCount.lean` at a hand-over with
-the entry law `ε`, and they differ in what a goal is there:
+(`SafeAgents/Power/CompoundGoals.lean`). So are the two counts of `FamilyCount.lean` at a hand-over
+with the entry law `ε`, and they differ in what a goal is there:
 
 * `inside`: a goal is one sequence `g` for all entry states, with its volume `μ(g)`, and its
   capability is the mean of its capabilities `C_y(g)` from the entry states `y`

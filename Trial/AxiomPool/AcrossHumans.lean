@@ -1,7 +1,7 @@
 import Trial.AxiomPool.OwnTrade
 
 /-!
-# Own long-term power, humans who are not concerned, and numbers (trial, for review)
+# Own long-term power, humans who are not concerned, and numbers
 
 Three axioms on the step over the humans.
 
@@ -23,8 +23,7 @@ Three axioms on the step over the humans.
 | `AxiomUnconcerned` | iff `ξ = η` | iff `ξ = η = θ` | iff `ξ = θ` | holds |
 | `AxiomReplication` | holds, `c = 1/ξ` | holds, `c = 1/ξ` | holds, `c = 1/ξ` | holds, `c = 1/ξ` |
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `lives`, `scale` and the three axioms.
+Definitions: `lives`, `scale` and the three axioms.
 -/
 
 namespace SafeAgents

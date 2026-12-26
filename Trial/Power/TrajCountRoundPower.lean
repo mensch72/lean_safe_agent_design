@@ -3,7 +3,7 @@ import Trial.Power.TrajCountAxioms
 import Trial.Power.TrajCountRound
 
 /-!
-# Trial: the count of the Round domain realises the weighted trajectory count (task 3.2 (b))
+# The count of the Round domain realises the weighted trajectory count (task 3.2 (b))
 
 The bridge of `Trial/Power/TrajCountRound.lean`, in the form that the axioms of the EMPO paper read:
 the power of the count together with the capabilities of the trajectory goals.
@@ -19,9 +19,6 @@ the power of the count together with the capabilities of the trajectory goals.
 * `HumanModel.ReadsRound.trajCount_split`: the count stays the same if a state is split into two
   with the same future, with the importance and the aim probability shared in proportion; this is
   the axiom of step (g) in place of (I7) (`AxiomG2Split`).
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; the statements stay
-in `Trial/` because the definitions are for review.
 -/
 
 namespace SafeAgents

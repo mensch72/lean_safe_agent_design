@@ -674,9 +674,8 @@ def ScaledRealisedSM (C : GACObject K) (I : IPObject K) : Prop :=
     ∃ w, SMIPAt C I (m.map fun a => γ * a) w
 
 /-- the additive form (A-I) on the domain: `f` continuous on `[0, 1]`, `f 0 = 0`, and `F`
-continuous and strictly increasing on the positive reals (corrected 15 December 2026, ruling 100:
-the moved text asked `StrictMono F` on the whole line).
-That is `I = F (Σ f(C))` on realised profiles.
+continuous and strictly increasing on the positive reals (corrected, ruling 100: the first text
+asked `StrictMono F` on the whole line). That is `I = F (Σ f(C))` on realised profiles.
 
 * `C`: the capability object (level C) over ℝ
 * `I`: the individual power object (level I) over ℝ, whose form is claimed
@@ -737,10 +736,9 @@ def AxiomP5aSM (C : GACObject K) (P : PPObject K) : Prop :=
 /-- the additive form (A-P) on the domain: `P = F (∑_h f(I_h))` on realised profiles, with `f`
 continuous on the line (the individual powers range over it) and `F` strictly increasing on the
 set of the sums that the realised profiles give.  The EMPO paper's `P` has it with
-`f x = −2^(−ξ x)` and `F y = −ld(−y)` on the negative sums.  Corrected 15 December 2026 (standing
-rule, `HANDOVER.md`, Section 7; the same slip as ruling 100): the moved text asked `StrictMono F`
-on the whole line and nothing of `f`; the paper's `F`, unbounded as `y → 0⁻`, is not
-strictly increasing on the whole line.
+`f x = −2^(−ξ x)` and `F y = −ld(−y)` on the negative sums.  corrected (as in ruling 100): the first
+text asked `StrictMono F` on the whole line and nothing of `f`; the paper's `F`, unbounded as `y →
+0⁻`, is not strictly increasing on the whole line.
 
 * `I`: the individual power object (level I) over ℝ
 * `P`: the aggregate object (level P) over ℝ, whose form is claimed

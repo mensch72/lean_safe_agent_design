@@ -1,10 +1,10 @@
 import SafeAgents.Power.EmbeddingRank
-import Trial.Power.Axioms.PaperC
+import SafeAgents.Power.Axioms.PaperC
 
 /-!
-# Trial: The EMPO paper's acyclic models are the models in rounds, and its capability is ours there
+# The EMPO paper's acyclic models are the models in rounds, and its capability is ours there
 
-Plan task 3.1 (Phase B).  Statements for review, with their proofs.
+Plan task 3.1 (Phase B).  Statements with their proofs.
 
 **Point (a): acyclicity in place of the rank.**  The EMPO paper asks its stochastic game form to
 be finite and acyclic.  A form of the Round domain (`RoundForm`) has the paper's data and a rank
@@ -27,11 +27,9 @@ rank is added: `RoundForm` is the paper's form.
 
 **Level C against the paper's formula.**  `paperGAC_onRound_eq_paperC` (proved): on the Round
 domain, the paper's capability of the general layer (`paperGAC`), restricted by
-`GACObject.onRound`, is the paper's formula `paperC` (`Trial/Power/Axioms/Paper.lean`,
+`GACObject.onRound`, is the paper's formula `paperC` (`SafeAgents/Power/Axioms/Paper.lean`,
 `C = E[γ_h^τ]` over the law of the paths), with `γ_h = χ_h(1)`.  It stays here because it names
 `paperC`.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

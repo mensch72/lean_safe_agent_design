@@ -2,11 +2,11 @@ import SafeAgents.Power.Axioms.SMZ2
 import Trial.Power.SemiMarkovReadings
 
 /-!
-# Trial: Four claims on a component that is decided at once are empty: nothing meets their axioms
+# Four claims on a component that is decided at once are empty: nothing meets their axioms
 
 The four claims about a component decided at once, `TickZ2`, `TickP8Z`
 (`Trial/Power/TickReadings.lean`) and `SMZ2`, `SMP8Z` (`Trial/Power/SemiMarkovReadings.lean`), are
-theorems, but **only emptily** (wave 12, task S3TC): no capability object and individual power meet
+theorems, but **only emptily**: no capability object and individual power meet
 their hypotheses.  The axiom (I7-Z) as read there (`AxiomI7Z`, `AxiomI7ZSM`) speaks about every
 admissible race product with a component decided at once.  It does not ask that the plays of the
 second component end by a waypoint move (`EventGameForm.WaypointBeforeEnd`).  A product whose

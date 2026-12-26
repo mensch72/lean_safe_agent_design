@@ -12,24 +12,29 @@ theories about AI systems acting among people in one mathematical framework:
 Results that are proved once (backward induction, reduction of a model to a coarser one, updating
 of beliefs) should then serve every strand, and the strands should become combinable.
 
-**Status on 26 December 2026.** Two layers have to be told apart.
+**Status on 26 December 2026.** The repository has two layers.
 
-- *The library* `SafeAgents/` holds the finite core, frozen at version 0.1
-  (`checkpoints/CHECKPOINT-2.md`), and the power strand of Stage 3: the definitions reviewed in
-  Stage 2, with the theorems about them.
-- *The trial layer* `Trial/` holds everything newer: responsibility and steerability (Stage 4),
-  beliefs and assistance games (5), hierarchies of models (6), continuous time and space (7),
-  analysts and embedded AI players (8), active inference and aspirations (9), and the work on
-  weighted power metrics, on metrics without goals, and on rules for a robot. For Stages 3 to 9
-  there is a checkpoint note each. The criteria of Stages 4 to 9 are met **in the trial layer
-  only**, with the exceptions that the notes name, and the note of Stage 9 is still a draft.
+- *The library* `SafeAgents/` (683 files) holds the 58 main theorems, which `MAP.md` lists by topic,
+  and everything that they rest on: the finite core, frozen at version 0.1
+  (`checkpoints/CHECKPOINT-2.md`); models of a world, of people and of their goals; the power
+  metrics of the EMPO paper and their axioms; the weighted metric of a [public
+  note](https://mensch72.github.io/posts/2026-12-power-metric-candidate/), with and without goals;
+  responsibility and steerability; beliefs, assistance games and models that contain models;
+  hierarchies of models; aspirations; rules for a robot; continuous states and times.
+- *The trial layer* `Trial/` (602 files) holds what no main theorem needs: other versions of
+  definitions, links between them, verdicts on axioms, counterexamples, proofs that an axiom cannot
+  be left out, worked examples.
 
-What is proved: every theorem has a Lean proof without `sorry` and with the standard axioms only,
-except in one trial file (`Trial/GameTheoryBridge.lean`). What this does **not** show: that a
-definition means what its name says. The definitions of the trial layer were compared with their
-sources by the AI sessions that work here, not one by one by the author;
-`notes/definitions-settled.md` lists them with their meaning in plain words and with what else could
-be meant. So read the definitions of a theorem before you cite it.
+The Stages 3 to 9 of the plan have a checkpoint note each. Their criteria are met with the
+exceptions that the notes name; the note of Stage 9 is still a draft.
+
+What is proved: every theorem of both layers has a Lean proof without `sorry` and with the standard
+axioms only, except in one trial file (`Trial/GameTheoryBridge.lean`). What this does **not** show:
+that a definition means what its name says. The definitions of Stages 4 to 9 and of the weighted
+metric were compared with their sources by the AI sessions that work here, not one by one by the
+author; `notes/readings.md` says in plain words what the definitions behind the main theorems mean,
+what else could be meant, and whether that version is in Lean, too; `notes/definitions-settled.md`
+lists the others. So read the definitions of a theorem before you cite it.
 
 No metric, axiom or rule is recommended here. The library puts versions side by side and proves
 which axioms each of them satisfies, and which axioms single one of them out.
@@ -38,6 +43,7 @@ which axioms each of them satisfies, and which axioms single one of them out.
 
 | File | Content |
 |---|---|
+| `MAP.md` | which module holds what, by topic, with the main theorems and what to read first |
 | `plan.md` | the plan: purpose, glossary, mathematical design, decisions, workplan, working rules |
 | `DECISIONS.md` | the rulings of the user, and what was decided on the design and in Lean (with plan Section 6) |
 | `NAMES.md` | names and symbols: literature against framework and Lean (from Checkpoint 0 on) |
@@ -54,11 +60,12 @@ formalisation of the responsibility functions of Heitzig and Hiller, of their ax
 axioms and measures, with all verdicts (which measure satisfies which axiom) as theorems. It was
 copied unchanged from an earlier repository (source commit in `NOTICE`), so that file names, line
 numbers and declaration names cited elsewhere stay valid; this repository holds the maintained copy.
-It is outside the default build: `lake build Responsibility` builds it (342 modules; some need up to
-about 12 GB of memory, so build with little parallelism, for example `LEAN_NUM_THREADS=2`); built module by module, it took about 2¼ hours on four cores). Under Lean and
-Mathlib `v4.36.0` all 342 modules compile unchanged, with deprecation and linter warnings only.
-`lake build AuditResponsibility` checks that its 23,148 declarations use no axiom beyond `propext`,
-`Classical.choice` and `Quot.sound`.
+The default build compiles only the 20 modules of it that `SafeAgents/` imports; `lake build
+Responsibility` builds all of it (342 modules; some need up to about 12 GB of memory, so build with
+little parallelism, for example `LEAN_NUM_THREADS=2`); built module by module, it took about 2¼
+hours on four cores. Under Lean and Mathlib `v4.36.0` all 342 modules compile unchanged, with
+deprecation and linter warnings only. `lake build AuditResponsibility` checks that its 23,148
+declarations use no axiom beyond `propext`, `Classical.choice` and `Quot.sound`.
 
 ## The goal-revelation development
 
@@ -66,9 +73,10 @@ Mathlib `v4.36.0` all 342 modules compile unchanged, with deprecation and linter
 development by Jaime Ruiz-Serra, Tomáš Gavenčiak and Jobst Heitzig of their paper "Goal Revelation
 as a Bridge Between Information-Theoretic Empowerment and Capability-Based Human Power"
 (arXiv:2611.07247), copied from their repository (`RuizSerra/revealing-goals`, MIT licence; source
-commit, credit and every change in `RevealingGoals/README.md` and `NOTICE`). It is outside the
-default build: `lake build RevealingGoals`; `lake build AuditRevealingGoals` runs the axiom audit.
-It serves the comparison of plan task 3.10.
+commit, credit and every change in `RevealingGoals/README.md` and `NOTICE`). The default build
+compiles only the 14 modules of it that `SafeAgents/GoalFree/` imports; `lake build RevealingGoals`
+builds all of it, `lake build AuditRevealingGoals` runs the axiom audit. It serves the comparison of
+plan task 3.10.
 
 ## Building
 
@@ -88,19 +96,20 @@ lake build
 ```
 
 `lake exe cache get` downloads the prebuilt Mathlib (about 7 GB unpacked). `lake build` builds the
-main library `SafeAgents`. Lake also fetches the library GameTheory (`elazarg/GameTheory`, pinned
-at its release tag `v4.36.0`); only the trial bridge `Trial/GameTheoryBridge.lean` imports it, and
-the default build compiles nothing of it. GameTheory brings the package `fixed-point-theorems` (MIT
-licence), from which `Trial/Rules/ProposalBrouwer.lean` takes Brouwer's fixed-point theorem.
+main library `SafeAgents` with the modules of the two copied libraries that it imports. Lake also
+fetches the library GameTheory (`elazarg/GameTheory`, pinned at its release tag `v4.36.0`); only the
+trial bridge `Trial/GameTheoryBridge.lean` imports it, and the default build compiles nothing of it.
+GameTheory brings the package `fixed-point-theorems` (MIT licence), from which
+`SafeAgents/Rules/ProposalBrouwer.lean` takes Brouwer's fixed-point theorem.
 
 ## Layout
 
 | Path | Content |
 |---|---|
-| `SafeAgents.lean`, `SafeAgents/` | the main library; no `sorry`, no added axioms |
-| `Trial/` | trial definitions that test the design; not part of the default build (`lake build Trial`); unfinished proofs are allowed there and nowhere else |
-| `Responsibility.lean`, `Responsibility/` | the reused responsibility library (above); outside the default build |
-| `RevealingGoals.lean`, `RevealingGoals/` | the copied goal-revelation development (above; MIT licence); outside the default build |
+| `SafeAgents.lean`, `SafeAgents/` | the main library: the main theorems and all that they rest on; no `sorry`, no added axioms |
+| `Trial/` | other versions, links, verdicts, counterexamples, examples; not part of the default build (`lake build Trial`); unfinished proofs are allowed there and nowhere else |
+| `Responsibility.lean`, `Responsibility/` | the reused responsibility library (above); single modules are imported |
+| `RevealingGoals.lean`, `RevealingGoals/` | the copied goal-revelation development (above; MIT licence); single modules are imported |
 | `Audit/` | axiom audits (`lake build Audit`, `AuditResponsibility`, `AuditRevealingGoals`) |
 | `scripts/gate.sh` | the commit gate: full build, `Trial`, `Audit`, textual audit |
 | `scripts/check.sh` | checks single Lean files without building anything downstream |
@@ -108,6 +117,7 @@ licence), from which `Trial/Rules/ProposalBrouwer.lean` takes Brouwer's fixed-po
 | `scripts/leancheck.sh` | checks one Lean file in a slot and prints a summary of its errors |
 | `scripts/audit.sh` | textual audit of the main library (`sorry`, `admit`, `native_decide`, `axiom`) |
 | `scripts/check_cites.py` | checks citations of Lean declarations in documents |
+| `tools/map/` | the topics and the script that writes `MAP.md` |
 | `tools/browser/` | declaration dump and a static browser page generated from the compiled library |
 | `tools/closure/` | the reading list of a theorem: every definition on which its meaning depends, as one page |
 

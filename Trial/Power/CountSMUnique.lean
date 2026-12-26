@@ -1,8 +1,9 @@
 import SafeAgents.Power.Axioms.CountSMCherry
-import Trial.Power.CountSMCounts
+import SafeAgents.Power.CountSMCounts
+import Trial.Power.CountSMFirst
 
 /-!
-# Trial: The count on models with durations: the axioms leave one count
+# The count on models with durations: the axioms leave one count
 
 The characterisation of step G3 (`notes/phase-a-g-semimarkov.md`, Section 5.3) on models, in
 full: `Trial/Power/CountSMFirst.lean` gives the functions `c`, `δ` of the shape; here the
@@ -18,8 +19,6 @@ exponent of the shape and the equality of the count with D-t follow.
   terminal waits 1, give `a > 0` with: the exponent of the shape is positive, the count is N2
   with `a` and that exponent at unit waits, and on every model of the domain the count is
   `dtCount` (for `a ≠ 1`) or `dtCountOne` (for `a = 1` and `c` monotone).
-
-**Status**: every claim here is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

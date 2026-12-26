@@ -14,7 +14,7 @@ an instant state, which `ClockForm` leaves free, may make the total negative; th
 The proofs read the moves of the product through `parC_isMove_cases` (four kinds: a move of one
 component alone, as an instant or in the race of the clocks, and the two moves of a joint
 instant) and its draws through `parC_pre_charges`.  Specification: `notes/parallel-evolution.md`,
-Sections 1.2, 2.7 and 5; Stage 3, Phase A, wave 11 (helper prefix `parSGC`).
+Sections 1.2, 2.7 and 5.
 -/
 
 namespace SafeAgents

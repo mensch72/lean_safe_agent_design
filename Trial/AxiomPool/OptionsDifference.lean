@@ -1,7 +1,7 @@
 import Trial.AxiomPool.OptionsWidths
 
 /-!
-# When the note's metric counts only what the choice changes (trial, for review)
+# When the note's metric counts only what the choice changes
 
 `AxiomDifference` (`OptionsWidths.lean`) says that power reads only the widths, the greatest minus
 the least chance of each outcome. Here is the exact condition for the metric of the published note
@@ -14,13 +14,12 @@ its own outcome the chance 0 and each other one 1/2. All widths are 1/2 in both 
 greatest chances add up to 2 in the first and to 3/2 in the second, so the first gives more power
 (`tilt_width`, `tilt_reach`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definition for
-review: `tilt`.
+Definition: `tilt`.
 -/
 
 namespace SafeAgents
 
-open WholeAgg WholeLow Lives Births
+open WholeAgg WholeLow
 
 namespace Pool
 

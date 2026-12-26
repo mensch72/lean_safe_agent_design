@@ -1,15 +1,16 @@
-import Trial.AxiomPool.OthersGames
+import SafeAgents.AxiomPool.OthersGames
 import Trial.AxiomPool.ChannelsMixtures
 import Trial.AxiomPool.ChanceLemmas
 import Trial.AxiomPool.Options
 
 /-!
-# Players who join, with the humans they stand for (trial, for review)
+# Players who join, with the humans they stand for
 
-`Others.lean` compares the power of one player with the power of the same player in a coalition, or
-after an annexation. Here the players stand for numbers of humans, and the axioms speak about the
-power of **all** humans together (`GroupMetric`; for the published note `noteGroup ζ ξ`: the powers
-of the players are added up with the exponent `ξ`, each with its number of humans).
+`SafeAgents/AxiomPool/Others.lean` compares the power of one player with the power of the same
+player in a coalition, or after an annexation. Here the players stand for numbers of humans, and the
+axioms speak about the power of **all** humans together (`GroupMetric`; for the published note
+`noteGroup ζ ξ`: the powers of the players are added up with the exponent `ξ`, each with its number
+of humans).
 
 * `AxiomCoalitionWhole`: two players for `n₁` and `n₂` humans become one player for all of them,
   who decides on the acts of both; then the power of all does not fall. The note's metric meets it
@@ -20,9 +21,9 @@ of the players are added up with the exponent `ξ`, each with its number of huma
   `ζ ≥ 1`, `ξ > 0` and all numbers of humans (`not_note_annexWhole`). The power of the strongest
   player meets it (`strongest_annexWhole`).
 
-That the annexer's own power does not fall is `AxiomAnnex` (`Others.lean`), which the note's metric
-meets. The two axioms together show where the power of all is lost: by those who are left without a
-choice. The numbers of humans decide in the simplest case.
+That the annexer's own power does not fall is `AxiomAnnex` (`SafeAgents/AxiomPool/Others.lean`),
+which the note's metric meets. The two axioms together show where the power of all is lost: by those
+who are left without a choice. The numbers of humans decide in the simplest case.
 
 * **`takeover_iff`**: if the second player alone had decided, and the first now decides in its
   place, then the power of all does not fall exactly if the second stands for at most as many humans
@@ -30,10 +31,9 @@ choice. The numbers of humans decide in the simplest case.
 
 The file also has the axioms on a second player for **any goals** (`goals_annex_coalition`,
 `goals_average`, `goals_uncertain`): the menu may be that of the plans for several rounds, and the
-goals may be itineraries (`Trees.lean`).
+goals may be itineraries (`SafeAgents/AxiomPool/Trees.lean`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `GroupMetric`, `AxiomCoalitionWhole`, `AxiomAnnexWhole`.
+Definitions: `GroupMetric`, `AxiomCoalitionWhole`, `AxiomAnnexWhole`.
 -/
 
 namespace SafeAgents

@@ -1,10 +1,11 @@
-import Trial.Power.CountSMCounts
+import SafeAgents.Power.CountSMCounts
+import Trial.Power.CountSMFirst
 
 /-!
-# Trial: The count on models with durations: which of two counts meets the axioms
+# The count on models with durations: which of two counts meets the axioms
 
 The two readings of step G3 (`notes/phase-a-g-semimarkov.md`, Section 5.3) on models, with the
-counts of `Trial/Power/CountSMCounts.lean` and the axioms of `Trial/Power/CountSM.lean`.
+counts of `SafeAgents/Power/CountSMCounts.lean` and the axioms of `SafeAgents/Power/CountSM.lean`.
 
 * **Parts of a domain** (`g3ShapeWith_of_sub`, `axiomG3SplitSM_of_sub`, `axiomG3ZeroSM_of_sub`):
   the shape, the split of a wait and (R0) on a domain give them on each of its parts.
@@ -17,8 +18,6 @@ counts of `Trial/Power/CountSMCounts.lean` and the axioms of `Trial/Power/CountS
   terminal waits 1 and on 𝒟₃ (`not_perStateCount_split`, `not_perStateCount_zero`, and the two
   `_dag` forms), for all `a`, `ζ`: a state with the wait 0 before a terminal state counts 2.
 * **The two counts differ** (`dtCount_ne_perStateCount`), at that state: D-t counts 1 there.
-
-**Status**: every claim here is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

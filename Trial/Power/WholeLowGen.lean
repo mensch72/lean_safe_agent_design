@@ -1,12 +1,13 @@
-import Trial.Power.WholeLowUnit
+import SafeAgents.Power.WholeLowUnit
 
 /-!
-# Trial: the ten clauses of the axioms on long-term power, and rules that average a generator
+# The ten clauses of the axioms on long-term power, and rules that average a generator
 
-The axioms (L1) to (L6) of `WholeLowRule.lean` have ten clauses (`LowClause`): the four parts of the
-cut axiom (L2) and the two parts of (L4) are counted one by one (`lowAxioms_iff_clauses`).
-None of them follows from the other nine (`exists_onlyFails` in `WholeLowIndep.lean`): for each
-clause there is a rule for one move that meets exactly the others (`OnlyFails`).
+The axioms (L1) to (L6) of `SafeAgents/Power/WholeLowRule.lean` have ten clauses (`LowClause`): the
+four parts of the cut axiom (L2) and the two parts of (L4) are counted one by one
+(`lowAxioms_iff_clauses`). None of them follows from the other nine (`exists_onlyFails` in
+`Trial/Power/WholeLowIndep.lean`): for each clause there is a rule for one move that meets exactly
+the others (`OnlyFails`).
 
 | Clause | A rule that meets only the others | File |
 |---|---|---|
@@ -34,8 +35,6 @@ such a rule meets can be read off `g` and `a`:
 
 (L3) and (L6) depend on `g`; for the generator `−2^(−η x)` of the note they hold with any weights
 `0 < a(d) ≤ 1` (`lowRule_shift`, `lowRule_noComp`).
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents
@@ -76,7 +75,7 @@ variable {D : Type} [AddCommMonoid D] [PartialOrder D]
 * `R`: the rule
 * the last argument: the clause
 
-The result is the axiom of `WholeLowRule.lean` that the clause names. -/
+The result is the axiom of `SafeAgents/Power/WholeLowRule.lean` that the clause names. -/
 def LowClause.Holds (R : MoveRule D) : LowClause → Prop
   | .noTime => AxiomNoTime R
   | .twoChances => AxiomTwoChances R

@@ -1,7 +1,7 @@
 import Trial.Rules.EndlessRuleExample
 
 /-!
-# Which consistent policy the plays that are cut off lead to (trial)
+# Which consistent policy the plays that are cut off lead to
 
 In the example of `Trial/Rules/EndlessRuleExample.lean` three policies are consistent with the
 note's rule; in the room they have `V_L = 15/8`, `3` and `15/2`. Now the plays are cut off after `n`
@@ -16,8 +16,6 @@ moves, and some positive number is assumed for `V_L` in the room at the cut (`Op
 
 So the limit of plays that are cut off depends on what is assumed at the cut, and the policy in the
 middle is the limit for one assumption only.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents.OpenHier.EndlessExample

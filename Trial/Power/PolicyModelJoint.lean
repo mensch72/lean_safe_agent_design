@@ -1,7 +1,7 @@
-import Trial.Power.PolicyModel
+import SafeAgents.Power.PolicyModel
 
 /-!
-# The joint backward induction under two policy models (trial; plan task 3.6)
+# The joint backward induction under two policy models (plan task 3.6)
 
 Power evaluated under a policy model of the AI players that may read the metrics, computed by
 one backward induction (decision 13).  The two parameters are kept apart:

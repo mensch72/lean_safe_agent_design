@@ -1,7 +1,7 @@
 import Trial.Steer.StrategicJointPrev
 
 /-!
-# Trial: joint-cell prevention is never harder than a robot's own prevention (plan task 4.5)
+# Joint-cell prevention is never harder than a robot's own prevention (plan task 4.5)
 
 Proposition 9(b) of the steerability note bounds `S_R` from below by
 `−ζ′ log₂(1 + D_r ∏_{r' ≠ r} k_{r'})` and concludes `S_R ≥ max_r S_r` for `ζ′ → 0`

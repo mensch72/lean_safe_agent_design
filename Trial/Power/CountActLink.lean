@@ -1,7 +1,7 @@
 import Trial.Power.CountActTree
 
 /-!
-# Trial: Splitting an action anywhere in a tree keeps the count; the link to models in rounds
+# Splitting an action anywhere in a tree keeps the count; the link to models in rounds
 
 * `ActTreeSplit θ`: the relation "one action of one state, anywhere in the tree, is split into
   two copies", up to the order of the actions and of the successors (a relation, ruling 107).
@@ -12,9 +12,7 @@ import Trial.Power.CountActTree
   states, so no action of the human is distinguished: each state has one action of volume 1.
   `actTreeCount_roundActTree`: there the count is the library's candidate `n2Count`, for both
   readings of `θ`; so unit weights give back the count without weights on every Round model.
-
-**Status**: proved in Lean, with the standard axioms only.  `ActTreeSplit` and `roundActTree` are
-for review.
+  Definitions: `ActTreeSplit` and `roundActTree`.
 -/
 
 namespace SafeAgents
@@ -35,7 +33,7 @@ theorem actTreeCount_actions_perm (θ ζ p₀ : ℝ) {n : ℕ} {l l' : List (ℝ
   rw [actTreeCount_mk, actTreeCount_mk]
   exact congrArg (1 + ·) (h.map _).sum_eq
 
-/-- **One action is split into two copies, anywhere in the tree** (a meaning for review), read with
+/-- **One action is split into two copies, anywhere in the tree**, read with
 the share exponent `θ`, up to the order of the actions and of the successors.
 
 Why this form: a split is a change of the model, so it is a relation (ruling 107); at the root an
@@ -123,7 +121,7 @@ section Round
 
 variable {n : ℕ} {St Ar Ah Γ : Type}
 
-/-- **The tree of a Round model below a state** (a meaning for review), to the depth `k`: each
+/-- **The tree of a Round model below a state**, to the depth `k`: each
 state has one action of volume 1, whose successors are the successors of the state in the model,
 of mass `p₀`, with the discounted aim probabilities `a · q_h(s, c)`.
 

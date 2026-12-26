@@ -1,7 +1,7 @@
 import Trial.Power.WholeLowWorst
 
 /-!
-# Trial: Two more clauses on long-term power that do not follow: rules that weigh the worst branch
+# Two more clauses on long-term power that do not follow: rules that weigh the worst branch
 
 Two more of the ten clauses of `WholeLowGen.lean` do not follow from the others. The rules here
 take, in place of the expected powerlessness of the note, the share `θ` of the expectation and the
@@ -13,8 +13,6 @@ share `1 − θ` of the largest powerlessness over the branches (`worstRule`).
 | (L4) in each later value | `θ = 0`: only the worst branch counts (`onlyFails_monoLater`) |
 
 For every share `0 ≤ θ ≤ 1` the other eight clauses hold (`worstRule_common`).
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

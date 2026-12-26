@@ -1,7 +1,7 @@
 import Trial.Power.TrajCountPower
 
 /-!
-# Trial: the axioms of the EMPO paper for a goal set with volumes (task 3.2 (b))
+# The axioms of the EMPO paper for a goal set with volumes (task 3.2 (b))
 
 The individual power of a goal set with volumes is `I = lam · ld V`, `V = ∑_g μ(g) (C(g)/μ(g))^ζ`
 (`GoalSet.IsIndividualPowerReal`).  This file goes through the paper's axioms (I1) to (I6) for one
@@ -17,9 +17,6 @@ trajectory count.
   contributions only.
 * **In place of (I5)** (`….lt_of_transfer`): a transfer to a goal with at least the same density of
   capability `C(g)/μ(g)` raises power, for `ζ > 1`.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; the statements stay
-in `Trial/` because the definitions they use are for review.
 -/
 
 namespace SafeAgents

@@ -1,7 +1,7 @@
 import Trial.AxiomPool.ChanceLemmas
 
 /-!
-# Trial: The pool of axioms: lotteries, fair coins, and first verdicts for the three orders
+# The pool of axioms: lotteries, fair coins, and first verdicts for the three orders
 
 Axioms on lotteries, stated for every metric of long-term power, with numbers of humans, and first
 verdicts. No axiom is required. `p` are the numbers of a metric: `ξ` over the humans, `η` over time,
@@ -20,7 +20,7 @@ first two axioms alone makes the coin exactly as good as fixing who, whatever th
 (`statewise_toss`, `mixing_toss`). The order `timeChanceHumans` and the axioms on a common fate, on
 equal worlds and on groups side by side are in `ChanceHumans.lean`, with a table of all verdicts.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. For review: the
+Definitions: the
 axioms, that is every definition whose name begins with `Axiom`.
 -/
 

@@ -1,11 +1,12 @@
-import Trial.GoalFree.OrdersChoice
+import SafeAgents.GoalFree.OrdersChoice
 
 /-!
-# Sums over rows of chances that need not add up to 1 (trial, for review)
+# Sums over rows of chances that need not add up to 1
 
-A device for `Trial/GoalFree/ProspectsFamily.lean`. In `Orders.lean` each plan of a situation has a
-law on the outcomes. For random times and plans that may fail each plan has a row of numbers in its
-place, the discounted chances of the outcomes. This file has the rules for the sums
+A device for `Trial/GoalFree/ProspectsFamily.lean`. In `SafeAgents/GoalFree/Orders.lean` each plan
+of a situation has a law on the outcomes. For random times and plans that may fail each plan has a
+row of numbers in its place, the discounted chances of the outcomes. This file has the rules for the
+sums
 
 `∑_y v_y^(1−z) (∑_i w_i x_i(y)^α)^(z/α)` (`rowSum α z v x w`)
 
@@ -14,7 +15,7 @@ the outcomes that nobody steers does not raise them (`rowSum_noise_le`), and the
 matters one after the other (`rowSum_andThen`, `rowSum_prod`) and for a lot that is seen
 (`rowSum_lot`).
 
-**Status**: proved with the standard axioms only; no `sorry`. New definition: `rowSum`, a device of
+New definition: `rowSum`, a device of
 the proof.
 -/
 

@@ -23,7 +23,7 @@ variable {S : GameSig} {X K D Γ A C F M : Type}
 
 A state-set goal under the policy of its one aim, with `gac`; a sequence goal leg by leg, under
 Assumption T (Section 5.3).  The form of the replacement candidate, with numbers at blind spots,
-is `capabilityRepl` (`Trial/Models/Inputs.lean`). -/
+is `capabilityRepl` (`SafeAgents/Power/Inputs.lean`). -/
 
 /-- the capability of a goal with the given meaning and aims: a reach goal under the policy of
 its one aim; a sequence leg by leg (Assumption T).  In formulas: for a reach goal with target

@@ -1,7 +1,7 @@
 import Trial.AxiomPool.ChanceFates
 
 /-!
-# The three orders of adding up, compared (trial, for review)
+# The three orders of adding up, compared
 
 The three orders of `Orders.lean` add up over the humans, over time and over chance, each with an
 exponent of its own: `ξ`, `η`, `θ`. For equal exponents they agree. Here is which of them gives more
@@ -20,8 +20,7 @@ exactly if `θ ≤ ξ` and `η ≤ ξ`, and not better exactly if `ξ ≤ θ` an
 condition on `η` comes from two humans who are weak at different times: a coin decides who is weak
 first, so both have the same chances, but they are never weak together.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definition for
-review: `coinTurn`, `AtMost`.
+Definition: `coinTurn`, `AtMost`.
 -/
 
 namespace SafeAgents

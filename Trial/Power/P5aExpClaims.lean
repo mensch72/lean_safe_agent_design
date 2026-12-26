@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.P5aExpSatTick
 import Trial.Power.LevelCEnd
 
 /-!
-# Trial: If scaling all capabilities keeps the order of present power, its sum is of exponentials
+# If scaling all capabilities keeps the order of present power, its sum is of exponentials
 
 The claims `FindingP5aExpSM` (`Trial/Power/SemiMarkovReadings.lean`) and `FindingP5aExpWC`
 (`Trial/Power/TickReadings.lean`) say: under weak coverage, (P5a) with the additive form (A-P) and
@@ -24,10 +24,8 @@ With the claims hold their restatements by the axioms of the level C with the st
 of the event (`Trial/Power/LevelCEnd.lean`): `FindingP5aExpSMCDtEnd`, `FindingP5aExpSMCFtEnd`,
 `FindingP5aExpWCCDtEnd`, `FindingP5aExpWCCDtrEnd`.
 
-For the user's review: the definitions `AxiomP5aSMEq`, `AxiomP5aTickEq` and the four claims
+Definitions: the definitions `AxiomP5aSMEq`, `AxiomP5aTickEq` and the four claims
 `FindingP5aExpSMSharp`, `FindingP5aExpWCSharp`, `FindingP5aExpSMEq`, `FindingP5aExpWCEq`.
-
-**Status**: every claim of this file is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents
@@ -77,7 +75,7 @@ theorem findingP5aExpWCCDtEnd : FindingP5aExpWCCDtEnd :=
 
 /-! ### The sharp conclusion for (P5a) as stated -/
 
-/-- **`FindingP5aExpSM` with the sharp conclusion** (new, for the user's review): (P5a) with (A-P)
+/-- **`FindingP5aExpSM` with the sharp conclusion**: (P5a) with (A-P)
 and formula (2) leaves `f x = a e^(r x)`; the affine `f` with a slope and the additive constant do
 not occur, since (P5a) compares situations with different numbers of counted humans.  Status
 [proved] (`findingP5aExpSMSharp`).
@@ -97,7 +95,7 @@ It has no parameters; the result is the claim `FindingP5aExpSMSharp`. -/
 theorem findingP5aExpSMSharp : FindingP5aExpSMSharp := fun _ _ _ _ _ hC hI hP h5 =>
   P5aExp.sm_exp_of_pow hC hI hP h5
 
-/-- **`FindingP5aExpWC` with the sharp conclusion** (new, for the user's review): on the Tick domain
+/-- **`FindingP5aExpWC` with the sharp conclusion**: on the Tick domain
 (P5a) with (A-P) and formula (2) leaves `f x = a e^(r x)`, as in `FindingP5aExpSMSharp`.  Status
 [proved] (`findingP5aExpWCSharp`).
 
@@ -148,10 +146,10 @@ theorem findingP5aExpWC_iff (f : ℝ → ℝ) :
 
 /-! ### (P5a) between situations with equally many counted humans -/
 
-/-- **(P5a) on the SemiMarkov domain between situations with equally many counted humans** (new,
-for the user's review): `AxiomP5aSM` with the further hypothesis that `σ` and `σ'` count equally
-many humans.  Inside: `σ`, `σ'` are admissible situations with unit weights and counted humans, the
-capabilities at `x₁` are `γ` times those at `x₂` (and at `x₁'` those at `x₂'`), `γ ∈ (0, 1)`.
+/-- **(P5a) on the SemiMarkov domain between situations with equally many counted humans**:
+`AxiomP5aSM` with the further hypothesis that `σ` and `σ'` count equally many humans.  Inside: `σ`,
+`σ'` are admissible situations with unit weights and counted humans, the capabilities at `x₁` are
+`γ` times those at `x₂` (and at `x₁'` those at `x₂'`), `γ ∈ (0, 1)`.
 
 * `K`: the scalars (implicit)
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: ordered-field scalars
@@ -170,7 +168,7 @@ def AxiomP5aSMEq {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (C
       σ'.capv C h g x₁' = γ * σ'.capv C h g x₂') →
     σ.ppv P x₂ < σ'.ppv P x₂' → σ.ppv P x₁ < σ'.ppv P x₁'
 
-/-- **`FindingP5aExpSM` for equally many counted humans** (new, for the user's review): the weaker
+/-- **`FindingP5aExpSM` for equally many counted humans**: the weaker
 (P5a) `AxiomP5aSMEq` leaves `f` affine or exponential, with an additive constant, the conclusion of
 `FindingP5aExpSM`.  Status [proved] (`findingP5aExpSMEq`).
 
@@ -191,10 +189,10 @@ theorem findingP5aExpSMEq : FindingP5aExpSMEq := by
   obtain ⟨hF, hmem⟩ := P5aExp.smForm_of_pow hC
   exact P5aExp.sm_affine_or_exp hF hmem hlam (zero_lt_one.trans hζ) hI hP h5
 
-/-- **(P5a) on the Tick domain between situations with equally many counted humans** (new, for the
-user's review): `AxiomP5aTick` with the further hypothesis that `σ` and `σ'` count equally many
-humans.  Inside: `σ`, `σ'` are admissible situations with counted humans, the capabilities at `x₁`
-are `γ` times those at `x₂` (and at `x₁'` those at `x₂'`), `γ ∈ (0, 1)`.
+/-- **(P5a) on the Tick domain between situations with equally many counted humans**: `AxiomP5aTick`
+with the further hypothesis that `σ` and `σ'` count equally many humans.  Inside: `σ`, `σ'` are
+admissible situations with counted humans, the capabilities at `x₁` are `γ` times those at `x₂` (and
+at `x₁'` those at `x₂'`), `γ ∈ (0, 1)`.
 
 * `K`: the scalars (implicit)
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: ordered-field scalars
@@ -213,7 +211,7 @@ def AxiomP5aTickEq {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K] 
       σ'.capv C h g x₁' = γ * σ'.capv C h g x₂') →
     σ.ppv P x₂ < σ'.ppv P x₂' → σ.ppv P x₁ < σ'.ppv P x₁'
 
-/-- **`FindingP5aExpWC` for equally many counted humans** (new, for the user's review): the weaker
+/-- **`FindingP5aExpWC` for equally many counted humans**: the weaker
 (P5a) `AxiomP5aTickEq` leaves `f` affine or exponential, with an additive constant, the conclusion
 of `FindingP5aExpWC`.  Status [proved] (`findingP5aExpWCEq`).
 

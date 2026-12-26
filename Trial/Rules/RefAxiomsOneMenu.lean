@@ -1,7 +1,7 @@
 import Trial.Rules.RefAxiomsSoftMean
 
 /-!
-# Groups that keep their size: the reference on one menu (trial)
+# Groups that keep their size: the reference on one menu
 
 Second part of the characterisation of the soft mean as a reference
 (`Trial/Rules/RefAxiomsGroups.lean`), with the axioms of `Trial/Rules/RefAxioms.lean`.
@@ -16,8 +16,6 @@ Second part of the characterisation of the soft mean as a reference
 
 Quoted: the classical theorem, `quasiArithRepSeq_holds`, proved in the repository, through
 `exists_mean_form` (`Trial/Rules/RefAxiomsForm.lean`).
-
-**Status**: proved with the standard axioms only; no `sorry`; no new definition.
 -/
 
 namespace SafeAgents.Constrained

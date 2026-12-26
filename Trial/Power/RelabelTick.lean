@@ -2,7 +2,7 @@ import Trial.Power.RelabelSM
 import SafeAgents.Power.Axioms.LevelCDead
 
 /-!
-# Trial: invariance under relabelling on the Tick domain (plan task 3.3)
+# Invariance under relabelling on the Tick domain (plan task 3.3)
 
 The situations of the Tick domain (`TickSit`, integer times) relabelled as those of the
 SemiMarkov domain in `Trial/Power/RelabelSM.lean`: movers, event types, information states,

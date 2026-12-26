@@ -1,7 +1,7 @@
-import Trial.Power.RandMetricSure
+import SafeAgents.Power.RandMetricSure
 
 /-!
-# Trial: data with any laws occur on hierarchies with random durations
+# Data with any laws occur on hierarchies with random durations
 
 The axioms on the count for durations with any law speak of data `TimeDatum`, whose times of arrival
 have any law. This file shows that every finite list of such data occurs at a situation of a
@@ -11,13 +11,13 @@ hierarchy, and that every function of the data gives a count on hierarchies.
   laws of the data become the mixtures of the random durations (`WayDatum.withTimes`).
 * `exists_ways`: each list of good data comes in this way from a list of data with sure durations:
   the `j`-th waypoint gets the duration `j`, and `j` is replaced by the `j`-th law.
-* **`exists_timeData`**: so the fan of `WholeCountFan.lean` shows every list of good data whose
-  actions have given weights, or the weight 1.
+* **`exists_timeData`**: so the fan of `SafeAgents/Power/WholeCountFan.lean` shows every list of
+  good data whose actions have given weights, or the weight 1.
 * `exists_timeProfile`: every profile of numbers of humans and powers occurs too.
 * `timeSolve`, `countFollows_timeSolve`: the count that is a given function `Φ` of the data, by
   recursion on the rank.
 
-**Status**: every theorem is proved in Lean, with the standard axioms only. Definitions for the
+Definitions for the
 proofs: `WayDatum.withTimes`, `timeStep`, `timeSolve`.
 -/
 

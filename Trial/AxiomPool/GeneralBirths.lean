@@ -1,7 +1,7 @@
 import Trial.AxiomPool.Newborn
 
 /-!
-# The pool of axioms in general: births and deaths with time and chance (trial, for review)
+# The pool of axioms in general: births and deaths with time and chance
 
 Four axioms on births and deaths were stated for one moment (`AxiomAddition`, `AxiomNoSadistic`,
 `AxiomNeutralBirths` and `AxiomNoGainReplace` in `Trial/Power/BirthsMoment.lean`). Here they are
@@ -33,8 +33,7 @@ rule reads `c` for humans who are never born.
 * For one moment `countEver` and `countThere` are the same rule. With time a replacement leaves a
   term for the dead in the sum of `countEver`, and none in that of `countThere`.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `unborn`, `neverBorn`, `ToCome`, `endsIn` and the four axioms.
+Definitions: `unborn`, `neverBorn`, `ToCome`, `endsIn` and the four axioms.
 -/
 
 namespace SafeAgents

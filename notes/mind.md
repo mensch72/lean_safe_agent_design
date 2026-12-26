@@ -43,29 +43,30 @@ L1, L2, L3 and L14. 6. Scalars. 7. Open points. 8. What is not in this step. 9. 
 Three files in the Lake library `Trial`, namespace `SafeAgents.Mind`. None changes the core
 (`SafeAgents/`) or another trial file.
 
-- `Trial/Mind/Belief.lean` (task 2.5), importing `Trial/Aspiration/Rule.lean` (for `augment`)
-  and `Trial/Models/Inputs.lean` (for `WithinInfo`).
-- `Trial/Mind/Code.lean` (task 2.6), importing `Belief.lean`.
-- `Trial/Mind/Embedded.lean` (task 2.10), importing `Code.lean` and `Trial/Resp/Unfold.lean`
-  (for `treeView`, and with it the responsibility library, as the files of task 2.3 do).
+- `SafeAgents/Mind/Belief.lean` (task 2.5), importing `SafeAgents/Aspiration/Rule.lean` (for
+  `augment`) and `SafeAgents/Power/Inputs.lean` (for `WithinInfo`).
+- `SafeAgents/Mind/Code.lean` (task 2.6), importing `Belief.lean`.
+- `Trial/Mind/Embedded.lean` (task 2.10), importing `SafeAgents/Mind/Code.lean` and
+  `SafeAgents/Resp/Unfold.lean` (for `treeView`, and with it the responsibility library, as the
+  files of task 2.3 do).
 
 **Existing declarations considered** (principle 5; rule 35).
 
 | Existing declaration | Use in this step |
 |---|---|
-| `EventGameForm.augment` (`Trial/Aspiration/Rule.lean`) | reused unchanged: the form with a mind is `augment` with the identity at the draw and the sensor at the landing (`withMind`) |
+| `EventGameForm.augment` (`SafeAgents/Aspiration/Rule.lean`) | reused unchanged: the form with a mind is `augment` with the identity at the draw and the sensor at the landing (`withMind`) |
 | `GameSig.withMemoryFor`, `writeMem`, `MemRule` (same file) | not used: there the action writes the memory; a mind's memory is written by perception, in the landing kernel (plan Section 5.10) |
 | `StatePolicy`, `update`, `updateGroup`, `IsPolicyAtDraws` (core) | the decision procedure is a state policy; reopening is `update` |
 | `Profile`, `lift`, `ReadsInfo`, `PerfectRecall`, `NoAbsentMindedness` (core) | apply to a mind only when the memory is in the information states (Section 2.5, route I) |
 | `linValue`, `linValue_eq` (core) | the occupation measure is a linear metric with values in measures, as `nextWaypointAt` is (`Trial/Power/Waypoints.lean`) |
 | `pathLawFrom`, `prefixMass`, `PrefixWeightAgrees` (core) | the posterior is stated against `pathLawFrom`; `PrefixWeightAgrees` is still open (Stage 1); the filter theorems are proved without it |
-| `autoStaged`, `autoValue_eq_pathLaw` (`Trial/Steer/Sequential.lean`) | not reused; cited as the proved precedent of a likelihood by recursion on the rank (Section 5) |
+| `autoStaged`, `autoValue_eq_pathLaw` (`SafeAgents/Steer/Sequential.lean`) | not reused; cited as the proved precedent of a likelihood by recursion on the rank (Section 5) |
 | `reachableStates`, `mem_reachableStates` (core) | the reachable beliefs and codes are images of this list |
-| `atBelief`, `WithinInfo` (`Trial/Models/Inputs.lean`) | `atBelief` is the mean over a belief; `WithinMem` copies the pattern of `WithinInfo` |
-| `treeView`, `treeView_wf` (`Trial/Resp/Unfold.lean`) | reopening the AI player's choice as decision nodes (Section 4.3) |
-| `AspRule.ofHistory` (`Trial/Aspiration/Rule.lean`) | not reused: its label is the full history; the mind's label is the view (what the sensor shows) |
+| `atBelief`, `WithinInfo` (`SafeAgents/Power/Inputs.lean`) | `atBelief` is the mean over a belief; `WithinMem` copies the pattern of `WithinInfo` |
+| `treeView`, `treeView_wf` (`SafeAgents/Resp/Unfold.lean`) | reopening the AI player's choice as decision nodes (Section 4.3) |
+| `AspRule.ofHistory` (`SafeAgents/Aspiration/Rule.lean`) | not reused: its label is the full history; the mind's label is the view (what the sensor shows) |
 
-### 1.1 Declarations of `Trial/Mind/Belief.lean`
+### 1.1 Declarations of `SafeAgents/Mind/Belief.lean`
 
 | Proposed name | Type, in words | Note |
 |---|---|---|
@@ -121,7 +122,7 @@ Three files in the Lake library `Trial`, namespace `SafeAgents.Mind`. None chang
 | `fwd_withRoot` | the filter from the root agrees with the filter of G started at the prior | expected |
 | `Coin.*` | the example of Section 2.7, by the kernel | L14 |
 
-### 1.2 Declarations of `Trial/Mind/Code.lean`
+### 1.2 Declarations of `SafeAgents/Mind/Code.lean`
 
 | Proposed name | Type, in words | Note |
 |---|---|---|
@@ -367,7 +368,7 @@ of a count and the posterior of ϑ are to be evaluated by `fwdNormal` and by the
     (`CodeFixedPoint.lean`).
 
 *Status (25 December 2026, task 5.4).* `RefersBelow lt` with `lt` well-founded holds only if there
-is no code (`isEmpty_of_refersBelow`, `Trial/Mind/CodeOrder.lean`), so it cannot serve as the
+is no code (`isEmpty_of_refersBelow`, `SafeAgents/Mind/CodeOrder.lean`), so it cannot serve as the
 standing hypothesis. The proposed repair counts references after at least one move and lets a state
 hold no code (`RefersAfter`, `WellNested`, `wellNested_iff_existsUnique`); for the user's decision.
 The fixed-point construction for codes that contain themselves is built, kept apart
@@ -538,7 +539,7 @@ The proofs of the filter theorems, of `Filter.exact`, `fwd_factor` and `posterio
 5.2) and the Markov property of the augmented state as a theorem (task 5.1), all done since (25
 December 2026; Result section, "The statements that stood with `sorry`"); assistance games and
 the utility label (tasks 2.4 and 5.3; `notes/assistance-games.md`); the theorems that evaluate inner
-models (task 5.4; done since, `Trial/Mind/CodeInner.lean`);
+models (task 5.4; done since, `SafeAgents/Mind/CodeInner.lean`);
 several AI players, messages and information sharing (tasks 5.5 and 8.3; question C20; begun since,
 Result section); capabilities per hypothesis and the model with ϑ integrated out (task 5.6; question
 C18; done since for reach goals, Result section);
@@ -585,10 +586,10 @@ For the note of Checkpoint 2; each is a statement of this note, to be confirmed 
 
 ### What compiles
 
-At the end of phase 2 (13 December 2026) `Trial/Mind/Belief.lean` (2,011 lines),
-`Trial/Mind/Code.lean` (398) and `Trial/Mind/Embedded.lean` (416) passed `scripts/check.sh`, checked
-in about 20 s. They have grown since, mostly by docstrings, and other files of `Trial/Mind/` are
-built on them (rows in `Trial/README.md`). No axiom, no edit of the core. The kernel evaluations
+At the end of phase 2 (13 December 2026) `SafeAgents/Mind/Belief.lean` (2,011 lines),
+`SafeAgents/Mind/Code.lean` (398) and `Trial/Mind/Embedded.lean` (416) passed `scripts/check.sh`,
+checked in about 20 s. They have grown since, mostly by docstrings, and other files of `Trial/Mind/`
+are built on them (rows in `Trial/README.md`). No axiom, no edit of the core. The kernel evaluations
 named below are in the files, except where the text says that one is not kept.
 
 ### What is proved
@@ -608,13 +609,13 @@ named below are in the files, except where the text says that one is not kept.
 - **Kernel:** `Forgetful` (the posterior depends on the own policy); `Coin` and `Reality`
   (below); a check of `gridFilter_isBayes` on three hypotheses and three readings.
 
-*Tasks 5.5 and 5.6 (25 December 2026; trial, for review).* Two AI players use one likelihood and
+*Tasks 5.5 and 5.6 (25 December 2026).* Two AI players use one likelihood and
 share all their data. They hold the same belief about ϑ after every record exactly if their priors
 are proportional on each set of hypotheses that some record leaves possible. "Every record" and
 "proportional" have two exact readings, both proved (`agree_iff_propOn`, `agree_iff_scaledOn`,
-`Trial/Mind/ShareAgree.lean`); a mixed reading is false (`not_AgreeScaledClaim`). A common prior is
-enough and not necessary; with two priors the beliefs can differ although everything is shared
-(`ShareAgreeEx`).
+`SafeAgents/Mind/ShareAgree.lean`); a mixed reading is false (`not_AgreeScaledClaim`). A common
+prior is enough and not necessary; with two priors the beliefs can differ although everything is
+shared (`ShareAgreeEx`).
 The power under uncertainty is the mean, under the AI player's credence, of a metric that is
 computed for each hypothesis (`powerUnderCredence`, `Trial/Mind/HypothesesMean.lean`). If ϑ is
 hidden from the humans too, the same metric is read on a second model (`HiddenStart.form`). For
@@ -627,7 +628,7 @@ many such goals with one aim each it gives at most as much after the count with 
 a function of given contributions the order holds for every real ζ ≥ 1 (`countReal_mean_le`,
 `HypothesesReal.lean`). Goals that are sequences of waypoints are not done.
 
-*Sharing as an event (task 5.5, second round; trial, for review).* Both characterisations of
+*Sharing as an event (task 5.5, second round).* Both characterisations of
 agreement hold for the beliefs that the filter computes (`filter_agree_iff_propOn`,
 `filter_agree_iff_scaledOn`, `Trial/Mind/ShareEvent.lean`). A sharing move has two variants.
 (V), a record that is shown: the receiver's sensor returns the record that the sender holds at that

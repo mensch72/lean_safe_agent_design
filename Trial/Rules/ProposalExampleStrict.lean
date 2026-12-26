@@ -2,7 +2,7 @@ import Trial.Rules.ProposalExampleColumns
 import Trial.Rules.ProposalStrict
 
 /-!
-# Tea or salad: a risk is not strict causation (trial)
+# Tea or salad: a risk is not strict causation
 
 In the example of `Trial/Rules/ProposalExample.lean` the robot can bring the tea over slippery
 stairs; then somebody is hurt with probability 1/4.
@@ -12,8 +12,6 @@ harm is 1/4 in variant 1 of the responsibility library, as in the variants 2 to 
 (`Proposal.degrees_eq_sum`), and 0 in variant 0, strict causation. So a positive sum of
 contributions to harm does not mean that variant 0 is 1: the converse of
 `Proposal.sum_pos_of_strict` is false.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

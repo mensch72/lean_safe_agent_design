@@ -2,8 +2,8 @@
 
 Task 3.6 of the plan.  State of 25 December 2026 (wave 12, round 2).  Everything listed under
 "proved" compiles; what is by hand is marked `[by hand]`, what is not done `[open]`.  All
-definitions are in `Trial/Power/PolicyModel*.lean` and wait for review; no basis and no decision
-rule is chosen (rulings 46 and 109).
+definitions are in `Power/PolicyModel*.lean` in `SafeAgents/` and `Trial/` and wait for review; no
+basis and no decision rule is chosen (rulings 46 and 109).
 
 ## 1. The question
 

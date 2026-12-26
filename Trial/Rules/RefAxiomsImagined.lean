@@ -2,13 +2,13 @@ import SafeAgents.Power.Axioms.DecisionRuleChain
 import Trial.Rules.RefAxiomsMap
 
 /-!
-# Trial: The present level under a choice for long-term power alone, characterised as a reference
+# The present level under a choice for long-term power alone, characterised as a reference
 
 The version `powerOnly` takes the long-term power that people would have at `s` if the robot chose
 there softly for long-term power alone, `r = Λ(π)` with `π(a) ∝ e^(β ℓ a)`. Here it is
 characterised through the choice that it imagines, a rule `K` that reads the levels after the
 available actions and nothing else ((R20), `RefImagined`), with the axioms on such rules of
-`Trial/Power/DecisionAxioms.lean`.
+`SafeAgents/Power/DecisionAxioms.lean`.
 
 * **`powerAt_iff`**: for a type with three different actions, a reference is the present level under
   an imagined choice that meets (D2), names do not matter, (D3), no available action is excluded,
@@ -23,7 +23,7 @@ from choice points whose `Λ` is the probability of one action (`RefImagined.shi
 
 Quoted: `luceForm_iff` and `shiftRatio_exp`, theorems of the repository on decision rules.
 
-**Status**: proved with the standard axioms only; no `sorry`. New definition, for review: `powerAt`.
+Definition: `powerAt`.
 -/
 
 namespace SafeAgents.Constrained

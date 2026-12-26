@@ -1,13 +1,13 @@
-import Trial.Steer.StrategicForm
+import SafeAgents.Steer.StrategicForm
 
 /-!
-# Trial: Fleet aggregate for values at most 0: continuity follows from the other axioms
+# Fleet aggregate for values at most 0: continuity follows from the other axioms
 
-`fleetZeroOrAdd_iff` (`StrategicFleetZeroNec.lean`) and `prevForm_iff` (`StrategicForm.lean`)
-require continuity, as the steerability note does in (sP2) and (sI2).  This file derives it from
-strict monotonicity and the other axioms, as on all reals, but by another argument: with (sP4′) in
-place of (sP4) a delay does not shift the aggregate by a constant, it only keeps the order of fleets
-of one size.
+`fleetZeroOrAdd_iff` (`SafeAgents/Steer/StrategicFleetZeroNec.lean`) and `prevForm_iff`
+(`StrategicForm.lean`) require continuity, as the steerability note does in (sP2) and (sI2).  This
+file derives it from strict monotonicity and the other axioms, as on all reals, but by another
+argument: with (sP4′) in place of (sP4) a delay does not shift the aggregate by a constant, it only
+keeps the order of fleets of one size.
 
 * **The argument** (`SPIncreasing.continuous_nonpos`): the values of single robots, filled up with
   robots of steerability 0, fill `(−∞, 0]`.  So where the aggregate jumps at a fleet, a whole

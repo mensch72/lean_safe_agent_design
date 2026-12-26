@@ -1,7 +1,7 @@
 import Trial.Power.SMSplitGoalGac
 
 /-!
-# Trial: Splitting a wait with the goals kept: the repaired claims hold
+# Splitting a wait with the goals kept: the repaired claims hold
 
 The weak coverage of the split with the record is proved (`SMSplitGoal.goalSplitCoverage`,
 `Trial/Power/SMSplitGoalGac.lean`), so the claims that were derived from it hold without a
@@ -17,8 +17,6 @@ hypothesis. All eight are proved here:
 
 The two claims read verbatim, with unit weights asked of the split model only, stay false
 (`not_SMGoalSplitExposure`, `not_SMGoalInstPathStepEndClaim`, `Trial/Power/SMSplitGoal.lean`).
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

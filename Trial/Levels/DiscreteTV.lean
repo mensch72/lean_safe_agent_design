@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.LinearAlgebra.Matrix.Stochastic
 
 /-!
-# Trial: two Markov models with finitely many states, compared step by step (task 6.3)
+# Two Markov models with finitely many states, compared step by step (task 6.3)
 
 Throughout, `S` is the type of the states, with finitely many elements, and a matrix has a row and
 a column for each state.
@@ -21,8 +21,6 @@ a column for each state.
 * `rowTV_exp_le`: every step law `B` that also has this part, with a factor `C ≤ e^(-Λ δ)`, is at
   most `1 - C (1 + Λ δ)` away from the model in continuous time; `rowTV_exp_pow_le`: over `k` steps
   at most `k` times as much.
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents.Discretise

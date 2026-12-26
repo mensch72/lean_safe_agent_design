@@ -1,7 +1,7 @@
 import SafeAgents.Core.Fin
 
 /-!
-# Groups of agents: own information and pooled information (trial; plan task 4.7)
+# Groups of agents: own information and pooled information (plan task 4.7)
 
 A group's strategy is the tuple of its members' policies, and each policy reads only the information
 state of its owner (decision 9 of the plan, as amended).  Beside it stands the **pooled strategy**,
@@ -23,8 +23,8 @@ says what pooling adds.
   are the pooled strategies of `G` (`readsOwn_pooledForm_iff`), with the same moves
   (`pooledForm_step`).  So a claim about pooled strategies is a claim about tuples in another model.
 
-**Status**: definitions and theorems for review (plan rule 37).  Examples:
-`Trial/Groups/PoolingEx.lean`; note: `notes/groups.md`.  No `sorry`.
+Examples:
+`Trial/Groups/PoolingEx.lean`; note: `notes/groups.md`.
 -/
 
 namespace SafeAgents.Groups

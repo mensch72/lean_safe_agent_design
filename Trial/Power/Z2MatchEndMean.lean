@@ -1,13 +1,13 @@
 import Trial.Power.Z2MatchEnd
 
 /-!
-# Trial: With whole time steps, formula (2) for individual power forces the capability's power form
+# With whole time steps, formula (2) for individual power forces the capability's power form
 
 On the Tick domain the axioms (C1c), (C2a), (C3-t), (C4-t), (C5a) (the last two on the steps read at
 the end of the event) give the capability `C = G(E a^τ)` with `G` continuous and strictly increasing
 on `[0, 1]`, `G 0 = 0` and `G 1 = 1` (`Z2Gadget.exists_mean_of_axioms`).  With (CD-t) in place of
 (CD-tr) the function `G` need not be a power (`not_tickFirstTheoremGACPowEnd`).  Results of this
-file, on the Tick domain (wave 12, second round of task S3TI):
+file, on the Tick domain:
 
 * `tickGACPowForm_of_paperForm`: formula (2) for `I` and (I7-Zm) make `G` multiplicative, so that
   `C` has the power form.  No (CD-t), no (I5a) and no named hypothesis is used.

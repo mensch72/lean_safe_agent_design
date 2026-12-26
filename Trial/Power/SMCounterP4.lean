@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.SMSuffP4Plain
 import Trial.Power.SMCounter
 
 /-!
-# Trial: A claim on the form of weighted present power on models with durations is false
+# A claim on the form of weighted present power on models with durations is false
 
 `not_smFirstTheoremPWeighted_of_P4a` (`Trial/Power/SMCounter.lean`) refutes the claim
 `SMFirstTheoremPWeighted` of `Trial/Power/SMLevels.lean` once (P4a) as read (`AxiomP4aSM`) holds
@@ -12,8 +12,6 @@ for the power `smLdSumIP (levelCEndGAC 1) 1` and the aggregate
 (`smWLogSumPP_axiomP4aSM`, `SafeAgents/Power/Axioms/SMSuffP4Plain.lean`), so the claim fails
 under the named hypotheses Q1 for sequences and for lotteries and Q3 alone
 (`not_smFirstTheoremPWeighted`).
-
-The trial imports `SafeAgents.Power.Axioms.SMSuffP4Plain` and `Trial.Power.SMCounter`.
 -/
 
 namespace SafeAgents

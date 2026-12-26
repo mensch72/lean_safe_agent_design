@@ -2,7 +2,7 @@ import SafeAgents.Power.EmbeddingPath
 import SafeAgents.Power.Axioms.TForms
 
 /-!
-# Trial: Long-term power as a sum over time and as a sum over events differ only by a factor
+# Long-term power as a sum over time and as a sum over events differ only by a factor
 
 Plan task 3.1 (Phase B), point (d): "under the time integral of decision 2 the theorem reads
 'occupation form = κ · per-event form', with `κ = (1 − γ_r)/ω_r`".  Over ℝ this is proved in
@@ -10,14 +10,12 @@ Plan task 3.1 (Phase B), point (d): "under the time integral of decision 2 the t
 is a finite sum over the events of a history, over any ordered field, with the discounted length
 `(1 − E χ(w))/ω` of a wait `w` (`WaitLaw.length`) in place of the integral over the wait.
 
-* `EventGameForm.occSum`: **the occupation sum along a history** (a definition for review).
+* `EventGameForm.occSum`: **the occupation sum along a history**.
 * `RoundModel.occSum_onRound` (proved): along every history of an embedded model it is
   `κ ∑_u γ_r^u v(s_u)` over the start states of the events, with `γ_r = χ_r(1)` and
   `κ = (1 − χ_r(1))/ω_r`, if the terminal value is `κ v`.
 * `RoundModel.occSum_onRound_expect` (proved): so its expectation over the paths is `κ` times the
   expectation of the paper's discounted sum over the trajectories.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

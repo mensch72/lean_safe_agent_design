@@ -2,13 +2,12 @@ import Trial.Power.Z2Empty
 import Trial.Power.LevelCEnd
 
 /-!
-# Trial: Eight more claims on a component that is decided at once are empty
+# Eight more claims on a component that is decided at once are empty
 
 The eight claims of `Trial/Power/LevelCEnd.lean` about a component decided at once that ask the
 axioms of the level C, with the steps read at the end of the event, in place of its power form.
 Each of them holds, and only emptily, as the four claims on the form (`Trial/Power/Z2Empty.lean`):
-the readings `AxiomI7Z` and `AxiomI7ZSM` of (I7-Z) contradict (I5a) and formula (2) (wave 12, task
-S3TC).
+the readings `AxiomI7Z` and `AxiomI7ZSM` of (I7-Z) contradict (I5a) and formula (2).
 
 * From the claims on the form, by the relations of `Trial/Power/LevelCEnd.lean`: `smZ2CDtEnd`,
   `smP8ZCDtEnd`, `smZ2CFtEnd`, `smP8ZCFtEnd`, `tickZ2CDtrEnd`, `tickP8ZCDtrEnd`.

@@ -1,7 +1,7 @@
 # Groups of agents: what a group knows (plan task 4.7)
 
-*Status: 25 December 2026.  Definitions and theorems in `Trial/Groups/`, for the user's review (plan
-rule 37).  Everything below that names a theorem is proved in Lean; what is argued by hand says so.*
+*Status: 25 December 2026.  Definitions and theorems in `Trial/Groups/`.  Everything below that
+names a theorem is proved in Lean; what is argued by hand says so.*
 
 ## 1. Three notions that are easily confused
 

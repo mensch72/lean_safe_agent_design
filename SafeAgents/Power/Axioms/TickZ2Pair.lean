@@ -5,7 +5,7 @@ import SafeAgents.Power.Axioms.ParWeakSteps
 /-!
 # A component decided at once: the capabilities multiply at the pair
 
-What (I7-Z) needs of the capability (wave 12, task S3TC).  The race product of two situations of
+What (I7-Z) needs of the capability.  The race product of two situations of
 the Tick domain, at a pair of start states where the second component is decided at once
 (`DecidedPair`): if the product is taken along a matching, every play of both components ends with
 a waypoint move, and a goal of the second component that holds at `r` holds after its event, then

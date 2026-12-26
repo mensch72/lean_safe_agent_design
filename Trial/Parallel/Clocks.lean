@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.ParClockGac
 import Trial.Parallel.Product
 
 /-!
-# Trial: Two plays with clocks side by side: two claims that fail, with counterexamples
+# Two plays with clocks side by side: two claims that fail, with counterexamples
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Domains/Parallel/Clocks.lean`. What stays here: two
@@ -29,7 +29,7 @@ clock.
 ## Statements
 
 * Proved: `discount_clockLaw`, `discount_none`, `parC_wp_joint₁`.
-* Proved in Stage 3 (wave 11), in `SafeAgents/Models/Domains/Parallel/ClocksProof.lean`, with
+* Proved in Stage 3, in `SafeAgents/Models/Domains/Parallel/ClocksProof.lean`, with
   the statements unchanged: `parC_rankLaw`, `parC_rates` (imported here, so their copies are
   gone).  Proved in wave 11 and moved, with the statements unchanged, to
   `SafeAgents/Power/Axioms/ParClockGac.lean` (they read `gac`; `notes/phase-a-move.md`, Section

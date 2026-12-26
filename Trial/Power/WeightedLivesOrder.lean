@@ -1,7 +1,7 @@
 import Trial.Power.WeightedLives
 
 /-!
-# Trial: two orders of aggregation, with the numbers of humans
+# Two orders of aggregation, with the numbers of humans
 
 A life is here the power `x(s)` of a human at finitely many moments `s`, with weights `w(s) ≥ 0`:
 the discount and the probability of the moment. Long-term power can be put together in two orders:
@@ -27,8 +27,6 @@ exponents `ξ, η > 0`, and at least two moments with a positive weight:
 For `ξ = η` the two orders are the same (`livesFirst_eq_momentsFirst`).
 
 No axiom is required and no order is chosen.
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents
@@ -79,7 +77,7 @@ The result is the long-term power, in bits. -/
 noncomputable def momentsFirst [Fintype S] (ξ η : ℝ) (w : S → ℝ) (m : Population (S → ℝ)) : ℝ :=
   levelL η (lifeLow η w fun s => aggOf ξ (m.map fun q => (q.1, q.2 s)))
 
-/-- **At each moment it does not matter which human has which power** (for review): the value
+/-- **At each moment it does not matter which human has which power**: the value
 depends only on how many humans have which power at each moment, taken alone.
 
 * `S`: the moments (implicit)

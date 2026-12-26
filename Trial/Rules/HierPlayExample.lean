@@ -1,12 +1,12 @@
 import Trial.Rules.HierExample
-import Trial.Rules.HierPlay
+import SafeAgents.Rules.HierPlay
 
 /-!
-# The bound over a whole play: the hypotheses can be met (trial)
+# The bound over a whole play: the hypotheses can be met
 
-`HierProposal.play_all` (`Trial/Rules/HierPlay.lean`) bounds everything that the proposed rule can
-lose over a whole play on a hierarchy of models, if in every situation where the robot chooses some
-action keeps everything. This file evaluates the quantities of the rule in the example with two
+`HierProposal.play_all` (`SafeAgents/Rules/HierPlay.lean`) bounds everything that the proposed rule
+can lose over a whole play on a hierarchy of models, if in every situation where the robot chooses
+some action keeps everything. This file evaluates the quantities of the rule in the example with two
 models of `Trial/Rules/HierExample.lean`, with the robot's own present levels as references, and
 shows that there the long way keeps everything:
 
@@ -18,8 +18,6 @@ shows that there the long way keeps everything:
 
 So all weighted losses of a robot that obeys the rule are at most `log 2` together (**`kept`**),
 whatever the strengths of the four restraints are.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

@@ -1,7 +1,7 @@
 import Trial.Power.Z2MatchEndMean
 
 /-!
-# Trial: A capability changed by a function: what carries over
+# A capability changed by a function: what carries over
 
 `mapGAC ψ C` is the capability with the value `ψ(C)` at every state.  A list of capabilities
 realised for it with an individual power is the image under `ψ` of one realised for `C` with the
@@ -10,8 +10,7 @@ same power (`tickIPAt_mapGAC`), so that the sum form carries over (`tickIPSumFor
 `axiomI5aTick_of_strictConvexOn` gives it for a strictly convex inner function.
 
 Used by the disproof of `TickZ2CDtEndMatch` (`Trial/Power/Z2MatchEndNot.lean`, with `ψ`
-log-periodic) and by the theorem on what holds in its place (`Trial/Power/Z2MatchEndRescale.lean`);
-wave 12, second round of task S3TI.
+log-periodic) and by the theorem on what holds in its place (`Trial/Power/Z2MatchEndRescale.lean`).
 -/
 
 namespace SafeAgents

@@ -398,7 +398,7 @@ def AxiomL5bh (L : RoundLPObject K) (𝒟 : RoundDomain K) : Prop :=
 
 /-! ### Corrected forms of (L4) and (L5) on the Round domain as a type
 
-New axioms beside the readings (ruling 46), from the user's review of 13 December 2026.  The
+New axioms beside the readings (ruling 46).  The
 static component is as in `AxiomP5S`. -/
 
 /-- **(L4-S), ordinal form**: a static component in which every counted human lies in the same

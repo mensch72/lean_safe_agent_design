@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.CountGraphB4
 import Trial.Power.CountInfoObs
 
 /-!
-# Trial: Chain models with a map from states to observations
+# Chain models with a map from states to observations
 
 `FinChain.obsModel C b L`: the chain model of `SafeAgents/Power/Axioms/CountGraphB4.lean` (one
 human and the robot, one action each) with an observation map `b` and the observations `L` as
@@ -11,8 +11,6 @@ goals. It is an admissible situation with observed states as waypoints
 observations (`FinChain.obsModel_seqProb_cons`) and N2 as a sum over the listed successors
 (`FinChain.chainModel_n2Count`). `RoundModel.seqGoals_congr` and `seqGoals_of_sure` give the goals
 reached in the models of `Trial/Power/CountInfoFork.lean`.
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

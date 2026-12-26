@@ -2,7 +2,7 @@ import Trial.Power.CountAct
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!
-# Trial: The count with weights on actions at one state, and aims when several robots act
+# The count with weights on actions at one state, and aims when several robots act
 
 * **A model with volumes on actions** (`ActModel`): one state with the actions `a` of the
   human, of volumes `vol a`, the successors `s` of masses `mass s` and counts `next s`, and the
@@ -17,15 +17,13 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 * **Several robots** (`jointAim`): the aim probability under the profile of all AI players,
   the mean of the kernel over the product of the robots' mixed actions. It lies in `[0, 1]`
   (`jointAim_mem`) and is the kernel when the kernel ignores the robots (`jointAim_const`).
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents
 
 open Finset
 
-/-- **A state with volumes on the human's actions** (step G6, a meaning for review): the goals
+/-- **A state with volumes on the human's actions** (step G6): the goals
 are the pairs "the action `a`, then the state `s`".
 
 * `A`: the human's actions

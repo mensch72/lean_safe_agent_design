@@ -1,7 +1,7 @@
 import Trial.Power.RandNeededCountRead
 
 /-!
-# Trial: for each axiom on the count and on one player's power, an example that meets the others
+# For each axiom on the count and on one player's power, an example that meets the others
 
 The examples for eleven of the 25 conditions of `TimeMetricClause` (`RandNeededCount.lean`): the
 nine axioms on the count that are left, and the two on the power of one player. All of them read a
@@ -32,8 +32,6 @@ with the laws read in this way. Two do not carry over:
 * `likelier` there is `ζ = −1`: a smaller chance counts more. Here it breaks `sooner`, which
   compares laws of different masses too (`timeCount_neg_not_sooner`). No other example is needed:
   the axiom follows from the others (`likelier_of_rest`).
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

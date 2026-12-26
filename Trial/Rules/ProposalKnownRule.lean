@@ -1,23 +1,23 @@
-import Trial.Rules.ProposalKnown
-import Trial.Rules.ProposalBrouwer
+import SafeAgents.Rules.ProposalKnown
+import SafeAgents.Rules.ProposalBrouwer
 import Trial.Rules.ProposalPick
-import Trial.Rules.ProposalWorst
+import SafeAgents.Rules.ProposalWorst
 
 /-!
-# The proposed rule with any contribution to harm that does not read the policy (trial)
+# The proposed rule with any contribution to harm that does not read the policy
 
-The proposed rule (`Trial/Rules/Proposal.lean`) subtracts `b_R` times the robot's own contribution
-to a harm. Several readings of this contribution do not depend on the robot's policy: the first one
-(`Proposal.harmLeast`), the third one (`Proposal.harmWorst`), and the three of
-`Trial/Rules/ProposalKnown.lean` (`Proposal.harmHelped`, `.harmRisk`, `.harmNegligence`). For every
-reading of this kind:
+The proposed rule (`SafeAgents/Rules/Proposal.lean`) subtracts `b_R` times the robot's own
+contribution to a harm. Several readings of this contribution do not depend on the robot's policy:
+the first one (`Proposal.harmLeast`), the third one (`Proposal.harmWorst`), and the three of
+`SafeAgents/Rules/ProposalKnown.lean` (`Proposal.harmHelped`, `.harmRisk`, `.harmNegligence`). For
+every reading of this kind:
 
 * **`const_exactly_one`**: if the reference and the level read later choices only, exactly one
   behaviour follows the rule;
 * **`own_const_exists`**, **`own_const_exactly_one`**: if they are the robot's own values `L(s)` and
   `M(s)`, some behaviour follows it, and a pick leaves exactly one.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. No new definition.
+No new definition.
 -/
 
 namespace SafeAgents.Constrained

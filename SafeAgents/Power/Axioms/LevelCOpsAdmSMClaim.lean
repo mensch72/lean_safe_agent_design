@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.LevelCOpsAdmSM
 # Claim: the operations on models of the SemiMarkov domain keep admissibility
 
 The statements `SemiMarkovModel.delay_timedSit_adm` and `SemiMarkovModel.failRisk_timedSit_adm`
-of the selection of the level-C form (ruling 101), moved here verbatim when proved, with the
+of the selection of the level-C form (ruling 101), with the
 timed situation and the operation they speak of (`SemiMarkovModel.timedSit`,
 `SemiMarkovModel.failRisk`).  Neither asks the laws `M.WF` of the model: admissibility gives the
 three laws that the image reads (`SemiMarkovModel.levelCAdm_laws_of_adm`).

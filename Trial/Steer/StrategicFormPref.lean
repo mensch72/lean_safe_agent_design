@@ -1,7 +1,7 @@
 import Trial.Steer.StrategicFormAtt
 
 /-!
-# Trial: Which exponents the axioms on preference between goals leave
+# Which exponents the axioms on preference between goals leave
 
 Moving capability from a more to a less attainable goal raises `∑_g C_g^ζ′` iff `ζ′ < 1`, and
 lowers it iff `ζ′ > 1`.  So the axioms of `StrategicFormAtt.lean` with (sI5′), Weakest-Goal
@@ -9,8 +9,8 @@ Preference, give Proposition 1(a) of the steerability note (`prop1a`), and with 
 Preference, the form of S⁺ in its Observation 1 (`obs1_attForm`).  Both hold in both directions, in
 bits: two sure goals give one bit.
 
-A move of capability is `Transfer` of `Strategic.lean`, read for the capabilities: an amount `δ > 0`
-goes from one entry to another that stays at most as large.
+A move of capability is `Transfer` of `SafeAgents/Steer/Strategic.lean`, read for the capabilities:
+an amount `δ > 0` goes from one entry to another that stays at most as large.
 
 The proof of Proposition 1(b) excludes the exponents `0 < e ≤ 1` in
 `(1/e) log₂ (1 + ∑_g (C_g^e − 1))`, because the axioms are required for all profiles: the argument

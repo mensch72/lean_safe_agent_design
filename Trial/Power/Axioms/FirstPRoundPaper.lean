@@ -2,7 +2,7 @@ import Trial.Power.Axioms.FirstPRound
 import Trial.Power.Axioms.Findings
 
 /-!
-# Trial: The false claim on the mean form of present power, refuted with the EMPO paper's metrics
+# The false claim on the mean form of present power, refuted with the EMPO paper's metrics
 
 Step X6 of `notes/phase-a-ptl-findings.md` (Section 6.2, the mean form):
 `not_firstTheoremPRoundMean` refutes `FirstTheoremPRoundMean` (in

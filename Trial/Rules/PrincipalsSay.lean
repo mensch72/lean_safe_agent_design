@@ -24,8 +24,6 @@ something else.
   third action goes to 1 with one sum, and to 0 with the lottery.
 
 The rules stand side by side; nothing is adopted (rulings 91, 109 and 119).
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

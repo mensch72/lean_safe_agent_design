@@ -54,12 +54,12 @@ library is set up. Nothing changes the core or another trial file.
 | `laplaceWeight`, `laplaceWeight_unitWeight` (`SafeAgents/Bridges/Mathlib.lean`) | the standard weight of Mathlib's laws on `[0, ∞)` |
 | `Discount`, `DiscountRule` (`SafeAgents/Power/Axioms/Objects.lean`) | not used: they are the metric's discount (ruling 57); the human's own discount is not a parameter of a metric (ruling 21) |
 | `EventGameForm.gacBelow`, `hit` (`SafeAgents/Power/Metrics.lean`) | a reach goal is the special case of a utility goal (`utilValue_ofReach`) |
-| `EventGameForm.augment`, `Move.forget`, `augment_isMove` (`Trial/Aspiration/Rule.lean`) | the label as a state component (`withLabel`) and the belief form |
-| `GameSig.withMemoryFor`, `EventGameForm.writeMem`, `MemRule`, `Move.forgetMem` (`Trial/Aspiration/Rule.lean`; the core once the second core batch has moved them, ruling 76) | the rule that writes memory (L3, Section 5); imported from where they are at phase 2, never copied |
-| `IsPosteriorOf`, `normalise`, `IsBeliefAt`, `HypFixed`, `Filter`, `withMind`, `augment_wf`, `withRoot`, `bayesStep`, `normalise_congr`, `posterior_update` (`Trial/Mind/Belief.lean`) | the belief in product form, the label fixed, memories with a meaning, well-formedness of augmented forms |
-| `augmentInfo`, `GameSig.withInfo`, `augmentInfo_wf` (`Trial/Mind/Belief.lean`, `Embedded.lean`) | the memory in the AI player's information state, for the count of labels (Section 4) |
-| `atBelief` (`Trial/Models/Inputs.lean`) | the value at the prior is the mean over the prior |
-| `Resp.occLabels` (`Trial/Resp/Unfold.lean`) | the number of the AI player's labels |
+| `EventGameForm.augment`, `Move.forget`, `augment_isMove` (`SafeAgents/Aspiration/Rule.lean`) | the label as a state component (`withLabel`) and the belief form |
+| `GameSig.withMemoryFor`, `EventGameForm.writeMem`, `MemRule`, `Move.forgetMem` (`SafeAgents/Aspiration/Rule.lean`; the core once the second core batch has moved them, ruling 76) | the rule that writes memory (L3, Section 5); imported from where they are at phase 2, never copied |
+| `IsPosteriorOf`, `normalise`, `IsBeliefAt`, `HypFixed`, `Filter`, `withMind`, `augment_wf`, `withRoot`, `bayesStep`, `normalise_congr`, `posterior_update` (`SafeAgents/Mind/Belief.lean`) | the belief in product form, the label fixed, memories with a meaning, well-formedness of augmented forms |
+| `augmentInfo`, `GameSig.withInfo`, `augmentInfo_wf` (`SafeAgents/Mind/Belief.lean`, `Trial/Mind/Embedded.lean`) | the memory in the AI player's information state, for the count of labels (Section 4) |
+| `atBelief` (`SafeAgents/Power/Inputs.lean`) | the value at the prior is the mean over the prior |
+| `Resp.occLabels` (`SafeAgents/Resp/Unfold.lean`) | the number of the AI player's labels |
 | `Staged.table_eq`, `closedB` (core) | kernel evaluation of the example's values on explicit lists of states |
 
 **When a test passes** (as in `notes/mind.md`, Section 1). A statement passes if it is written,
@@ -132,7 +132,7 @@ definition (`utilValue_ofReach`, proved by `rfl`). (b) cannot express first-hit 
 leaves the linear core (L14). Labels come before states (decision 10): Γ does not depend on X,
 and a label gets a meaning in each model, so `UtilMeaning` mentions the model's S, X and D. The
 kind of meaning belongs to the goal data of the common module (`notes/what-belongs-where.md`, the
-row on utility); the trial writes it in `Trial/CIRL/Utility.lean`, since it changes no other
+row on utility); the trial writes it in `SafeAgents/CIRL/Utility.lean`, since it changes no other
 file, and the move is a choice to revisit (Section 7.3).
 
 ### 1.3 The prior
@@ -203,15 +203,16 @@ def cirlStep [Field K] (own : S.M → Bool) (σ : Γ → StatePolicy S X K) (b :
   Mind.normalise (b.reweight (lik own σ m))
 ```
 
-Its exactness is `cirlStep_exact`, proved since 25 December 2026 (`Trial/CIRL/BeliefPost.lean`): on
-`withLabel` with the world sensor (r perceives the world move, not the label), with the prior as the
-first memory, the memory updated by `cirlStep` is a posterior, in product form, of the label given
-that memory. The law it refers to is the mean over the prior of the occupation measures from the
-states (x₀, θ); `IsUtilBelief`, which starts at one state, is not the form of the theorem. The prior
-has to be a probability, and r's own moves read neither the memory nor the label; for the game,
-where r plays a rule on its memory, the theorem is `cirlStep_exact_rule` (same file). The
-independence of r's own policy is task 2.5's `posterior_update` (under `SeesOwnPlay` and further
-hypotheses; proved, `Trial/Mind/BeliefFactor.lean`), not restated.
+Its exactness is `cirlStep_exact`, proved since 25 December 2026
+(`SafeAgents/CIRL/BeliefPost.lean`): on `withLabel` with the world sensor (r perceives the world
+move, not the label), with the prior as the first memory, the memory updated by `cirlStep` is a
+posterior, in product form, of the label given that memory. The law it refers to is the mean over
+the prior of the occupation measures from the states (x₀, θ); `IsUtilBelief`, which starts at one
+state, is not the form of the theorem. The prior has to be a probability, and r's own moves read
+neither the memory nor the label; for the game, where r plays a rule on its memory, the theorem is
+`cirlStep_exact_rule` (same file). The independence of r's own policy is task 2.5's
+`posterior_update` (under `SeesOwnPlay` and further hypotheses; proved,
+`SafeAgents/Mind/BeliefFactor.lean`), not restated.
 
 **Reason.** (a) needs no division and no convention at mass 0: where the restricted occupation
 measure has mass 0 every belief satisfies the identity, so nothing is claimed there (ruling 79;
@@ -422,8 +423,8 @@ records what can be written, what needs a congruence lemma, and what the kernel 
   contribution c̄, factor κ̄ and final value of Section 3.3 (`tiltReward`, `tiltFactor`,
   `tiltFinal`). `memValue θ` is `utilValue` of θ's meaning, pulled back along `Move.forget`, on
   the same form under `memPolicy` (the rule at the own moves, σ θ elsewhere). **The reduction**,
-  `beliefValue_eq_mean` (proved since 25 December 2026, `Trial/CIRL/BeliefMean.lean`; its general
-  form, with a hidden world, is task 5.3's): if the
+  `beliefValue_eq_mean` (proved since 25 December 2026, `SafeAgents/CIRL/BeliefMean.lean`; its
+  general form, with a hidden world, is task 5.3's): if the
   filter follows the tilted update (`IsTilted F`), then at every state z whose memory has a
   non-negative meaning the value of the belief form is the mean of `memValue θ z` over the
   *normalised* meaning of the memory; at the start, with a prior of mass one as the first meaning,
@@ -467,7 +468,7 @@ the menu entries of r on route A; the number of r's labels on route I (`Resp.occ
 values of the two rules of Section 3.3 per carrier; the kernel time. The scaled example
 `Kitchen.many n` (Section 6.4) gives the growth for n = 4 and n = 8.
 
-**Results (phase 2).** The checks for one round are in `Trial/CIRL/Kitchen.lean`. For four and
+**Results (phase 2).** The checks for one round are in `SafeAgents/CIRL/Kitchen.lean`. For four and
 eight rounds the values and counts were computed with `#eval`; the kernel checks marked
 "n = 4" were run with `scripts/check.sh` on a separate file, outside the build, for the reasons
 of time and memory given below.
@@ -678,10 +679,10 @@ routes at the start (`routeA_start`).
 
 | File | Imports | Contents |
 |---|---|---|
-| `Trial/CIRL/Utility.lean` | `Trial.Mind.Belief` (which brings `Trial.Models.Inputs`, `Trial.Models.Humans` and `Trial.Aspiration.Rule`), `SafeAgents.Bridges.Mathlib`, `Trial.Models.Discount` | Sections 1 and 3: utility goals, the label, the prior, the values |
-| `Trial/CIRL/Belief.lean` | `Trial.CIRL.Utility` | Sections 2 and 4: the CIRL and tilted updates, the carriers, the belief form, route A |
-| `Trial/CIRL/Kitchen.lean` | `Trial.CIRL.Belief`, `Trial.Mind.Embedded` (for `augmentInfo_wf` and `Resp.occLabels`) | the example, its kernel checks and the counts of Sections 4 and 5 |
-| `BeliefAlg.lean`, `BeliefMean.lean` (same folder; task 5.3) | `Trial.CIRL.Belief` | the algebra of a tilted belief, and the reduction `beliefValue_eq_mean` |
+| `SafeAgents/CIRL/Utility.lean` | `SafeAgents.Mind.Belief` (which brings `SafeAgents.Power.Inputs`, `Trial.Models.Humans` and `SafeAgents.Aspiration.Rule`), `SafeAgents.Bridges.Mathlib`, `Trial.Models.Discount` | Sections 1 and 3: utility goals, the label, the prior, the values |
+| `SafeAgents/CIRL/Belief.lean` | `SafeAgents.CIRL.Utility` | Sections 2 and 4: the CIRL and tilted updates, the carriers, the belief form, route A |
+| `SafeAgents/CIRL/Kitchen.lean` | `SafeAgents.CIRL.Belief`, `Trial.Mind.Embedded` (for `augmentInfo_wf` and `Resp.occLabels`) | the example, its kernel checks and the counts of Sections 4 and 5 |
+| `BeliefAlg.lean`, `BeliefMean.lean` (same folder; task 5.3) | `SafeAgents.CIRL.Belief` | the algebra of a tilted belief, and the reduction `beliefValue_eq_mean` |
 | `BeliefDefect.lean`, `BeliefPost.lean` (same folder; task 5.3) | `BeliefAlg.lean` | the exactness of the posterior rule: `cirlStep_exact`, `cirlStep_exact_rule` |
 | `KitchenBelief.lean` (same folder; task 5.3) | the files above | both theorems on the example, for every number of rounds |
 
@@ -689,7 +690,7 @@ The Lake library `Trial` picks the files up by its glob; the row in `Trial/READM
 session's. Namespace `CIRL` inside `SafeAgents`, the example in its namespace `Kitchen`. No
 `axiom`.
 
-### 6.2 `Trial/CIRL/Utility.lean`
+### 6.2 `SafeAgents/CIRL/Utility.lean`
 
 Signatures as in Sections 1 to 3 (`UtilMeaning`, `UtilFamily`, `Assist`, `utilValue`,
 `Assist.value`), and:
@@ -730,7 +731,7 @@ def Assist.closed (A : Assist S K Γ) (H : HumanModel S (UtilFamily S X K D Γ) 
 The scalar classes are those of the core declarations each body uses (a semiring for values, a
 field and `DecidableEq K` where `normalise` or the table evaluator occurs).
 
-### 6.3 `Trial/CIRL/Belief.lean`
+### 6.3 `SafeAgents/CIRL/Belief.lean`
 
 `IsUtilBelief`, `lik`, `cirlStep` (Section 2), `beliefForm`, `beliefPolicy` (Section 4.2), and:
 
@@ -780,7 +781,7 @@ law already carries the likelihood), followed by `FinDist.normal`; its meaning i
 under `Prod.snd`, normalised. `histFilter`'s meaning is `tiltStep` folded over the history
 from the prior. `measFilter`'s meaning lists the support of the measure noncomputably.
 
-### 6.4 `Trial/CIRL/Kitchen.lean`: the example
+### 6.4 `SafeAgents/CIRL/Kitchen.lean`: the example
 
 **The model.** Labels `Item := tea | coffee`. Movers chance, the human h, the robot r (the AI
 player) and the bystander y. One action type `Act := go | hintT | hintC | ask | skip | pass |
@@ -1019,8 +1020,8 @@ Both rules are candidate updating rules of the AI player (ruling 54); neither is
   states it reaches (kernel, one round; phase 2: Section 9, finding 7). It goes with **the value
   from the start**: the value of the belief form under the tilted belief is the mean, over the
   meaning of the memory, of the per-label values (`beliefValue_eq_mean`, proved,
-  `Trial/CIRL/BeliefMean.lean`), so a rule that is best for this value at the start stays best at
-  the later states that it reaches (time-consistent; by hand, no theorem).
+  `SafeAgents/CIRL/BeliefMean.lean`), so a rule that is best for this value at the start stays best
+  at the later states that it reaches (time-consistent; by hand, no theorem).
 - **The posterior rule** `cirlStep` (Section 2): reweight by the likelihood only, then normalise;
   the conditional probability of the label given what r has perceived (`IsUtilBelief`,
   `cirlStep_exact`, `cirlStep_exact_rule`, proved). Its carrier is `postFilter` (a `FinDist` in the

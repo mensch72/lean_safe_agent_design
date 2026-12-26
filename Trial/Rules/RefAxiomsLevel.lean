@@ -1,8 +1,8 @@
 import Trial.Rules.RefAxiomsSoftMean
-import Trial.Rules.ReferenceWhole
+import SafeAgents.Rules.ReferenceWhole
 
 /-!
-# The level that was set earlier, characterised as a reference (trial)
+# The level that was set earlier, characterised as a reference
 
 Axioms of `Trial/Rules/RefAxioms.lean`, and one more: (R22), `RefLocal`: the reference reads what
 the choice point offers, the data of the available actions, `Λ` at the laws on the menu, and the
@@ -16,8 +16,7 @@ level that was set earlier; not what holds for actions that are not available.
   that was set earlier depends on which actions are available. So Luce's axiom across menus, (K13),
   which asks for (R10), leaves only that level among such references.
 
-**Status**: proved with the standard axioms only; no `sorry`. New definition, for review:
-`RefLocal`.
+Definition: `RefLocal`.
 -/
 
 namespace SafeAgents.Constrained

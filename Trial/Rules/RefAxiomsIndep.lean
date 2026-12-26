@@ -1,8 +1,8 @@
 import Trial.Rules.RefAxiomsVerdicts
-import Trial.Rules.ConstrainedFormIndep
+import SafeAgents.Rules.ConstrainedFormIndep
 
 /-!
-# The axioms for the own versions and for power only: which are needed (trial)
+# The axioms for the own versions and for power only: which are needed
 
 `Trial/Rules/RefAxiomsOwn.lean` and `Trial/Rules/RefAxiomsImagined.lean` characterise the greatest
 and the least solution and the power only version. This file has an example for each axiom that the
@@ -20,7 +20,7 @@ others do not give it.
 | (D4) | `∝ exp(n ℓ a)`, `n` the number of available actions |
 | (D6) | `∝ exp(−ℓ a)` |
 
-**Status**: proved with the standard axioms only; no `sorry`. New definitions, for the examples:
+New definitions, for the examples:
 `levelRule`, `imaginedRef`.
 -/
 

@@ -3,13 +3,13 @@ import SafeAgents.Models.RoundImage
 import Trial.Power.TrajCountPower
 
 /-!
-# Trial: the weighted trajectory count is the weighted count of the Round domain (task 3.2 (b))
+# The weighted trajectory count is the weighted count of the Round domain (task 3.2 (b))
 
 The bridge between the count of the plan's Section 5.5 on a finite model with a record
 (`HumanModel.trajCount`) and the counts of step (g) on the Round domain (`n2WeightCount`,
 `n2Count`), whose axioms are examined there.
 
-* **Definition, for review** (plan rule 37): `HumanModel.ReadsRound`: a record whose aims are the
+* **Definition**: `HumanModel.ReadsRound`: a record whose aims are the
   states of the image states the behaviour that the Round model states for its goals `{t}`.
 * **The bridge** (`HumanModel.ReadsRound.trajCount_eq_n2WeightCount`): on the acyclic graphs of
   the Round domain with positive masses, for a real exponent `ζ > 0`, the trajectory count at the
@@ -18,9 +18,6 @@ The bridge between the count of the plan's Section 5.5 on a finite model with a 
   (`HumanModel.ReadsRound.trajCount_eq_n2Count`).
 * `RoundModel.exists_readsRound`: every model with one goal `{t}` for each state has such a record,
   for any choice of its goal families.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; the statements stay
-in `Trial/` because the definition is for review.
 -/
 
 namespace SafeAgents

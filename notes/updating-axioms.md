@@ -13,7 +13,7 @@ and which axioms force which rules; Section 8 lists the statements that task 2.5
 the finite layer. Where a candidate rule is defined by an optimisation, Section 7 says so for
 ruling 88 and leaves the question to the user.
 
-**Marks.** *Proved*: a theorem of `Trial/Mind/Belief.lean` (named), from `notes/mind.md`.
+**Marks.** *Proved*: a theorem of `SafeAgents/Mind/Belief.lean` (named), from `notes/mind.md`.
 *By hand*: argued in this note, not checked by Lean or by a second reader. *Read*: taken from a
 source of the reference list, with the place; where only an abstract was read, the entry says
 so. *Open*: not settled. A result of a paper is stated only where the paper, its abstract or a
@@ -152,7 +152,7 @@ update), UZ (zeros), UA (ambiguity), UN (non-Bayesian), UP (dependency graphs).
   after a reading equals the soft policy computed after it.
 - *Candidates.* Under (a): `tiltStep` satisfies it for the value from the start
   (`beliefValue_eq_mean`, `notes/assistance-games.md`, Section 10.2; *proved* since 25 December
-  2026, `Trial/CIRL/BeliefMean.lean`);
+  2026, `SafeAgents/CIRL/BeliefMean.lean`);
   `cirlStep` does not where the labels discount differently (the example of Section 3.3 there;
   by hand). Under (b): not stated.
 - *Characterisation.* For an expected-utility optimiser on a finite tree with positive chance

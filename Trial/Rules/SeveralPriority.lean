@@ -1,8 +1,8 @@
-import Trial.Rules.SeveralVersions
+import SafeAgents.Rules.SeveralVersions
 import Trial.Rules.ConstrainedPriority
 
 /-!
-# Several constraints: one strictly before another (trial, for review)
+# Several constraints: one strictly before another
 
 Ruling 91 leaves open how a loss of long-term power is exchanged against a loss of steerability. One
 answer is that there is no exchange: the first comes strictly before the second. This file says what
@@ -22,8 +22,7 @@ that costs, for any two constraints `p` and `j` of a rule that reads several.
   shortfall of `p` counts and `j` does not count at all (`several_priority_iff`). So in this form
   either the two are exchanged, at the rate of their factors, or the second has no effect.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `pairData`, `pairOf`, `PriorityOver`, `ContMany`, `MattersBeside`.
+Definitions: `pairData`, `pairOf`, `PriorityOver`, `ContMany`, `MattersBeside`.
 -/
 
 namespace SafeAgents.Constrained

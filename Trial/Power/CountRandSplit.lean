@@ -1,15 +1,13 @@
 import Trial.Power.CountRand
 
 /-!
-# Trial: A move of random time: both rules let a wait be split into two waits
+# A move of random time: both rules let a wait be split into two waits
 
 The axiom (a) of G3 (`AxiomG3Split`) read on random waits: a state whose wait is the sum of two
 independent random waits `D₁` and `D₂` (`waitAdd`) has the count of a state with the wait `D₁`
 whose only successor, reached surely, is a copy with the wait `D₂` (`AxiomG5Split`). Both rules
 of `Trial/Power/CountRand.lean` meet it (`eventRule_split`, `capRule_split`): the split of a wait
 does not separate the event kernel from the capability kernel; (Chance) and (Cap) do.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

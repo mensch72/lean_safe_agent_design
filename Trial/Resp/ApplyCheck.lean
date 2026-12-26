@@ -1,8 +1,8 @@
-import Trial.Resp.ApplyVoid
+import SafeAgents.Resp.ApplyVoid
 import Trial.Resp.ApplyRecall
 
 /-!
-# Trial: One choice between a good and a bad end: the degrees of responsibility, computed
+# One choice between a good and a bad end: the degrees of responsibility, computed
 
 `OneChoice`: one player, who sees nothing, chooses between a good and a bad end.  The hypotheses
 of the theorems on models without uncertainty hold (`game_wf`, `prof_isPolicy`,

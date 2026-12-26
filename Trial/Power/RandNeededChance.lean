@@ -1,7 +1,7 @@
 import Trial.Power.RandNeededRules
 
 /-!
-# Trial: Axioms on a move with random time: the clauses on chance around a wait are needed
+# Axioms on a move with random time: the clauses on chance around a wait are needed
 
 The axiom (L2) on cuts is the conjunction of four clauses (`axiomCut_iff`). `RandNeeded.lean` leaves
 out the clause that a wait may be cut in two. Here are the two clauses on chance before and after a
@@ -21,8 +21,6 @@ may have any law (`twoChances_of_rest` in `RandNeededCuts.lean`).
 
 * `expect_eq_of_timeLaw`: the mean of a function of the time and of the later value depends on the
   joint law only.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; no new definition.
 -/
 
 namespace SafeAgents

@@ -2,7 +2,7 @@ import Trial.Power.RelabelModels
 import SafeAgents.Power.Axioms.SemiMarkovReadings
 
 /-!
-# Trial: relabelling of moves, histories and path laws (plan task 3.3)
+# Relabelling of moves, histories and path laws (plan task 3.3)
 
 What the metrics above GAC read of a model besides capabilities: the law of one move, the law
 of the histories, the histories themselves, the start states along a history and the hitting

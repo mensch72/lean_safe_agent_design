@@ -1,10 +1,10 @@
-import Trial.Steer.StrategicLists
+import SafeAgents.Steer.StrategicLists
 
 /-!
-# Trial: the product law of a product fleet (plan task 4.5, part (A))
+# The product law of a product fleet (plan task 4.5, part (A))
 
 Devices of the proof of Proposition 8(a) of the steerability note
-(`Trial/Steer/StrategicProp8.lean`); the definitions are those of `Trial/Steer/Strategic.lean`.
+(`Trial/Steer/StrategicProp8.lean`); the definitions are those of `SafeAgents/Steer/Strategic.lean`.
 Nothing here carries a modelling choice.
 
 * **Sections.**  For a choice of one member per position (`List.sections`): the sum of the

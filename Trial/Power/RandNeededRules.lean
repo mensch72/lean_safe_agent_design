@@ -2,7 +2,7 @@ import Trial.Power.RandNeeded
 import Trial.Power.WholeLowIndep
 
 /-!
-# Trial: Axioms on a move with random time: five more that do not follow from the others
+# Axioms on a move with random time: five more that do not follow from the others
 
 `RandNeeded.lean` has the tools and three examples. Here are five more, each a rule for one move
 that meets all clauses of the list on one move but the named one:
@@ -20,8 +20,7 @@ The clauses on chance before and after a wait are in `RandNeededChance.lean`. Fo
 see a rule on moves with one sure wait only. It is `LowClause.holds_of_oneWait` for every kind of
 duration.
 
-**Status**: every theorem is proved in Lean, with the standard axioms only. A definition for
-review: `twoLow`, a scale that serves as an example here and for groups of people.
+Definition: `twoLow`, a scale that serves as an example here and for groups of people.
 -/
 
 namespace SafeAgents
@@ -35,7 +34,7 @@ open RandTime
 
 /-! ### A scale that is no exponential -/
 
-/-- **The powerlessness with the exponents 1 and 2 together**, `2^(−x) + 4^(−x)` (for review). An
+/-- **The powerlessness with the exponents 1 and 2 together**, `2^(−x) + 4^(−x)`. An
 example only: it falls from ∞ to 0 like `2^(−η x)`, but a shift of `x` is not a factor.
 
 * `x`: a power, in bits

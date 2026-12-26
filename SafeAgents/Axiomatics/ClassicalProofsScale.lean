@@ -300,7 +300,7 @@ ordering of the sums `∑ f (xᵢ)` is a power function or a logarithm, up to an
 Source: the EMPO paper cites K. W. S. Roberts, "Possibility theorems with interpersonally
 comparable welfare levels", *Review of Economic Studies* 47 (1980); the functional equation is
 of the type `f (c x) = A c · f x + B c`, J. Aczél, *Lectures on Functional Equations and Their
-Applications*, Academic Press, 1966, Section 3.1 (not seen).  Checked (14 December 2026):
+Applications*, Academic Press, 1966, Section 3.1 (not seen).  Checked:
 stronger than the results seen (M. Nagumo, "Über eine Klasse der Mittelwerte", *Japanese Journal
 of Mathematics* 7 (1930), §6; G. H. Hardy, J. E. Littlewood, G. Pólya, *Inequalities*, 1934,
 Theorem 84), which assume invariance on (0, ∞) under all factors; true by a direct argument:

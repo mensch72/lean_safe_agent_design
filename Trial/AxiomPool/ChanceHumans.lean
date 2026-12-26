@@ -1,7 +1,7 @@
 import Trial.AxiomPool.Chance
 
 /-!
-# The pool of axioms: chance and several humans (trial, for review)
+# The pool of axioms: chance and several humans
 
 Axioms on the fates of several humans under chance, for every metric of long-term power, with
 numbers of humans; and the verdicts of the order `timeChanceHumans` for the axioms of `Chance.lean`.
@@ -25,7 +25,7 @@ for `AxiomEqualWorlds`; it meets `AxiomGroups` exactly if `ξ = η = θ` (`htc_g
 `AxiomCommonFateBetter` and `AxiomNoCatastropheBetter` hold for the note's metric exactly if `η < ξ`
 and exactly if `ξ < η`. The proofs of the last four rows are in `ChanceFates.lean`.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. For review: the
+Definitions: the
 axioms, that is every definition whose name begins with `Axiom`.
 -/
 

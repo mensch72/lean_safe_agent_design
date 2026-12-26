@@ -1,14 +1,14 @@
-import Trial.GoalFree.PeopleMetrics
+import SafeAgents.GoalFree.PeopleMetrics
 import Trial.GoalFree.ProspectsNeededPeople
 
 /-!
-# Trial: No axiom on several persons can be left out, for each of three lists for one human
+# No axiom on several persons can be left out, for each of three lists for one human
 
-The four axioms on groups (`People.lean`) stand beside a list of axioms for one human alone. There
-are three such lists (`PeopleMetrics.lean`): `GoalFreeAxioms`, the list of `power ζ r`, the
-individual power of the published note; `RegAxioms`, the list of `regKlyubin ζ r`; and the list of
-`family_iff`, whose metrics are `familyPower β ζ r` with `0 ≤ β ≤ 1`. With each of them none of the
-four axioms follows from the others.
+The four axioms on groups (`SafeAgents/GoalFree/People.lean`) stand beside a list of axioms for one
+human alone. There are three such lists (`PeopleMetrics.lean`): `GoalFreeAxioms`, the list of `power
+ζ r`, the individual power of the published note; `RegAxioms`, the list of `regKlyubin ζ r`; and the
+list of `family_iff`, whose metrics are `familyPower β ζ r` with `0 ≤ β ≤ 1`. With each of them none
+of the four axioms follows from the others.
 
 The examples are those of `ProspectsNeededPeople.lean`. They work for every metric for one human
 under which the powers of two unrelated outlooks add up and every number from 0 on is a power.
@@ -22,8 +22,6 @@ A metric with one of the two lists is one (`OptionAxioms.exists_value`, `RegAxio
   a value of groups that is `regKlyubin ζ r` for one human alone and so meets the list `RegAxioms`
   there, meets the other three axioms on groups, and does not meet this one.
 * **`people_family_needed`**: the same for `familyPower β ζ r` with `0 ≤ β ≤ 1`.
-
-**Status**: proved with the standard axioms only; no `sorry`; no new definition.
 -/
 
 namespace SafeAgents

@@ -5,7 +5,7 @@ import Responsibility.Results.OrbitA5
 import Responsibility.Results.Sweep12L
 
 /-!
-# Trial: no responsibility along a dominant plan, on unfolded models (task 4.2)
+# No responsibility along a dominant plan, on unfolded models (task 4.2)
 
 The library's property `DomZero` says: under complete information of a group, the group bears no
 backward responsibility at an outcome of its plan if at each of its decisions on the way the

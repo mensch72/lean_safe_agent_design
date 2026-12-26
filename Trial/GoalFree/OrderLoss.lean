@@ -1,12 +1,13 @@
 import Trial.GoalFree.LowPower
 
 /-!
-# Means of any order: which order, and what a lot costs (trial, for review)
+# Means of any order: which order, and what a lot costs
 
 `AxiomSeenLotMean β` says that after a lot that is seen the number of options `2^X` is the mean of
-order `β` of the numbers that the lot may bring. `MeanOrder.lean` shows that a metric takes the mean
-of at most one order `β > 0`. This file adds the orders below 0, and asks what it costs if a fair
-lot takes the place of a choice. For metrics with the shared axioms on which options add up:
+order `β` of the numbers that the lot may bring. `SafeAgents/GoalFree/MeanOrder.lean` shows that a
+metric takes the mean of at most one order `β > 0`. This file adds the orders below 0, and asks what
+it costs if a fair lot takes the place of a choice. For metrics with the shared axioms on which
+options add up:
 
 * `order_unique_ne`: a metric takes the mean of at most one order `β ≠ 0`; two metrics that take the
   means of different orders do not have the scale of `AxiomSeenLot` in common (`mean_scale_unique`).
@@ -15,8 +16,6 @@ lot takes the place of a choice. For metrics with the shared axioms on which opt
 
 Both come from one example, a fair lot between one sure outcome and a free choice between two: the
 mean of order `β` of the numbers 1 and 2.
-
-**Status**: proved with the standard axioms only; no `sorry`; no new definition.
 -/
 
 namespace SafeAgents

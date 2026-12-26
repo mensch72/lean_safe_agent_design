@@ -2,7 +2,7 @@ import Trial.Rules.RefAxiomsWild
 import Trial.Rules.RefAxiomsGroups
 
 /-!
-# The axioms of the soft mean are independent of each other (trial)
+# The axioms of the soft mean are independent of each other
 
 The characterisation `refGroups_iff` (`Trial/Rules/RefAxiomsGroups.lean`) uses six axioms. For each
 of them there is a reference that meets the other five and not this one, for every type with two
@@ -21,7 +21,7 @@ different actions (**`refGroups_independent`**):
 in `softMean_iff`; and `refMoreStrict_independent`: the level after the best action meets all six
 axioms of `refTwoSteps_iff` and not (R8′), so that (R8′) cannot be dropped in `softMax_iff`.
 
-**Status**: proved with the standard axioms only; no `sorry`. New definitions: `genMean`,
+New definitions: `genMean`,
 `switchRef`, examples.
 -/
 

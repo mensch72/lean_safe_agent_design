@@ -3,7 +3,7 @@ import SafeAgents.Power.Axioms.OnRound
 import Trial.Power.TrajCountRound
 
 /-!
-# Trial: the hypotheses of the tree theorems hold on the trees of the Round domain (task 3.2 (b))
+# The hypotheses of the tree theorems hold on the trees of the Round domain (task 3.2 (b))
 
 The tree theorems of `Trial/Power/TrajCountPower.lean` (`HumanModel.trajCount_tree_real` and its
 companions) ask for several things at once: the laws of the form, weights that are not negative,
@@ -18,9 +18,6 @@ together.
 * `RoundModel.exists_treeHypotheses`: every model of the domain 𝒟₀ (`SingletonTree`) with equal
   masses meets all the hypotheses, and there the count is `n2Count`.
 * `cherryHalf_treeHypotheses`: a concrete model, the tree `0 → 1, 2` with the aim probabilities ½.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; the statements stay
-in `Trial/` because the definitions they use are for review.
 -/
 
 namespace SafeAgents

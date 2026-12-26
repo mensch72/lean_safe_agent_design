@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.SMParJunk
 import Trial.Power.SMLevels
 
 /-!
-# Trial: A claim on which sequences of present power a model with durations can realise is false
+# A claim on which sequences of present power a model with durations can realise is false
 
 Step Y9 of `notes/phase-a-g-semimarkov.md`, Section 6. The claims `SMFirstTheoremTEvSC` and
 `SMFirstTheoremTEv` of `Trial/Power/SMLevels.lean` follow from one statement about the domain,

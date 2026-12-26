@@ -4,10 +4,10 @@ import SafeAgents.Power.Axioms.SMZ2Forms
 import Trial.Power.Z2Match
 
 /-!
-# Trial: The axioms of the claims in Z2Match can be met together
+# The axioms of the claims in Z2Match can be met together
 
 The claims `TickZ2MatchNonneg`, `TickP8ZMatch`, `SMZ2MatchNonneg` and `SMP8ZMatch`
-(`Trial/Power/Z2Match.lean`) are not empty (wave 12, task S3TI): for all `λ > 0` and `ζ > 1` the
+(`Trial/Power/Z2Match.lean`) are not empty: for all `λ > 0` and `ζ > 1` the
 capability in time `levelCEndGAC 1` and the power `I = λ ld ∑ C^ζ` (`Z2Gadget.powIP`) meet the
 hypotheses of those on formula (2) (`z2MatchNonneg_hypotheses`), and with the aggregate `∑ I`, which
 is not zero, those of the claims at the level P (`p8ZMatch_hypotheses`).  This is proved on the

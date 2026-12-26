@@ -1,7 +1,7 @@
-import Trial.Power.WholeCountIff
+import SafeAgents.Power.WholeCountIff
 
 /-!
-# Trial: Four axioms on waits in the count replaced by one that names a capability
+# Four axioms on waits in the count replaced by one that names a capability
 
 `countAxioms_iff_cap`: in the list (V0) to (V6) the four axioms `longer`, `someWait`, `exchange`
 and `likelier` may be replaced by the one axiom `AxiomV4Cap`: the law of the wait until a waypoint
@@ -10,8 +10,6 @@ larger capability counts more. The two lists hold for the same counts.
 
 The difference is what is assumed: the four axioms speak only about counts, and the capability is a
 result; `AxiomV4Cap` names it.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents
@@ -86,7 +84,7 @@ theorem AxiomV4Cap.parts (h𝒟 : 𝒟.Rich) (hp : 0 < p₀) (hF : AxiomV4Cap F 
     refine (hF ι St Hy h V hV k _ _ n s s' hs hs').2 ?_
     rwa [sure _ _ w, sure _ _ w', expFactor_zero, mul_one, mul_one]
 
-/-- **The list with the capability in place of four axioms** (for review): a count meets the axioms
+/-- **The list with the capability in place of four axioms**: a count meets the axioms
 (V0) to (V6) exactly if it meets the eight that do not speak about the wait or the probability of
 reaching a waypoint, and `AxiomV4Cap`.
 

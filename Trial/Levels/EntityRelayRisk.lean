@@ -1,7 +1,7 @@
 import Trial.Levels.EntityRisk
 
 /-!
-# A player that acts for a group as one: the risk taken (trial, for review)
+# A player that acts for a group as one: the risk taken
 
 Plan task 6.6, second round. Variant 3 of the measures of responsibility adds up, over the acts of
 the group on a play, the risk that each act takes: the greatest loss, over all scenarios and all
@@ -22,7 +22,7 @@ against 2). Here is what holds for all trees, for any number of moves and any nu
 
 The condition on the plans is needed: `EntityRelayEx.lean`.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Technical
+Technical
 definitions: `Relay.Way.Attains`, `OneScenario`.
 -/
 

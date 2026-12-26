@@ -1,6 +1,6 @@
 {
   "theorem": "SafeAgents.hier_iff_unique",
-  "module": "Trial.GoalFree.HierComplete",
+  "module": "SafeAgents.GoalFree.HierComplete",
   "title": "What the theorem hier_iff_unique says",
   "intro": "**The theorem in words.** A power metric gives, in every situation of every hierarchy of models, the power of each player, the power of all players, and long-term power. Suppose that it reads only what each player has before them, and that long-term power follows one rule from move to move. Then this way of reading and this rule meet the axioms, none of which names a goal, exactly if the metric is that of the published note (https://mensch72.github.io/posts/2026-12-power-metric-candidate/) for one and only one choice of its six numbers, with `ζ ≥ 1`.\n\n**What has to be read.** Lean has checked the proof. It has not checked that the definitions mean what their names say. The statement depends on the definitions below and on Lean and Mathlib, and on nothing else in the project. Whoever finds each of them right can trust the theorem without reading a proof. A definition comes after those that it uses.\n\n**What the theorem does not say.** Every play ends, there are finitely many players, and each move and each hand-over has finitely many results; the times may have any law. At the edge of the models a prospect is given for each player. The numbers of humans, the weights of actions and states, and the yardstick `p₀` belong to the models and are not determined.",
   "chapters": [
@@ -12,7 +12,7 @@
     {
       "title": "Random times",
       "intro": "A wait may have any law on the times from 0 on. Two waits one after the other add up as independent times. A shorter wait is one that by every time is over with at least the same probability.",
-      "definitions": ["discExp", "laplace", "RandTime", "RandTime.sure", "RandTime.instZero", "RandTime.instAdd", "RandTime.instAddCommMonoid", "RandTime.instPartialOrder", "RandTime.disc", "mixLaw"]
+      "definitions": ["expFactor", "laplace", "RandTime", "RandTime.sure", "RandTime.instZero", "RandTime.instAdd", "RandTime.instAddCommMonoid", "RandTime.instPartialOrder", "RandTime.disc", "mixLaw"]
     },
     {
       "title": "Recursion from the end of the play",

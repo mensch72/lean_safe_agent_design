@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.TwoState
 import Trial.Power.Axioms.SumForm
 
 /-!
-# Trial: Which axioms present power of the form −log₂ ∑ f(individual power) meets
+# Which axioms present power of the form −log₂ ∑ f(individual power) meets
 
 Step W10 of `notes/phase-a-ptl-findings.md`, Section 7, with Section 3.3 of the note: the
 readings of the level P that `ldSumPP I f`, `P(s) = −ld ∑_{h ∈ who} f(I_h(s))`, meets for an

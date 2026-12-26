@@ -1,9 +1,9 @@
 import Trial.AxiomPool.TwoWorlds
 import Trial.AxiomPool.ChanceLemmas
-import Trial.AxiomPool.OthersGoals
+import SafeAgents.AxiomPool.OthersGoals
 
 /-!
-# The pool of axioms: keeping options open (trial, for review)
+# The pool of axioms: keeping options open
 
 * `AxiomKeepOpen X L`: **of two actions of the robot, one that keeps at least the same options open
   for every human at every later time gives at least as much long-term power.** `X` says how much
@@ -21,8 +21,7 @@ menu has this property, for every `ζ > 0` (`note_keepOpen`). `not_trend_keepOpe
 reads how much the power rises from the beginning to the end fails it: with more options from the
 beginning on, there is less left to rise.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Course.Beside`, `powers`, `trend`, the axiom.
+Definitions: `Course.Beside`, `powers`, `trend`, the axiom.
 -/
 
 namespace SafeAgents

@@ -1,12 +1,13 @@
 import Trial.Steer.StrategicWeightSize
 
 /-!
-# Trial: the fleet axioms without anonymity give the weighted aggregate (plan task 4.5, part (A))
+# The fleet axioms without anonymity give the weighted aggregate (plan task 4.5, part (A))
 
 Proposition 14 of the steerability note: without (sP1), the axioms give
 `F = −(1/ξ′) log₂ ∑_r w_r 2^(−ξ′ S_r)` with one weight `w_r > 0` for each robot.  Here the robot is
 the place in the list, the values are arbitrary reals, and the functional is defined for fleets of
-every size.  `StrategicWeight.lean` has the form, the converse direction and the statement on (sP6).
+every size.  `SafeAgents/Steer/StrategicWeight.lean` has the form, the converse direction and the
+statement on (sP6).
 
 * **The axioms imply the form** (`fleetWeightForm_of_axioms`) and characterise it
   (`fleetWeightForm_iff`): monotonicity, (sP3a), (sP4b), (sP5n) and `AxiomSP8off`, the additivity

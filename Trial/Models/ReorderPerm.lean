@@ -1,7 +1,7 @@
 import Trial.Models.ReorderMetrics
 
 /-!
-# Trial: every order of a simultaneous event is a reordering (plan task 4.4)
+# Every order of a simultaneous event is a reordering (plan task 4.4)
 
 `PlayedForm.IsReordering` is a closure of swaps between models on the same states.  This file shows
 that it contains what the plan means by reordering the hidden sub-moves within an event, for any

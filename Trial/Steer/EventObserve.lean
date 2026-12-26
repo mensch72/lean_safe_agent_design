@@ -1,7 +1,7 @@
 import Trial.Steer.EventEx
 
 /-!
-# Trial: what the overseer has to observe for goals read event by event (ruling 52, D11; task 4.5)
+# What the overseer has to observe for goals read event by event (ruling 52, D11; task 4.5)
 
 The optimum `eventCapOpt` ranges over overseers who may use the state of the automaton: the robot's
 moves made so far in the event in progress and the number of events completed so far.  Decision D11

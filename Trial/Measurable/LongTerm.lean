@@ -1,5 +1,5 @@
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Trial.Power.WholeLowUnit
+import SafeAgents.Power.WholeLowUnit
 
 /-!
 # Long-term power over real time, for `ρ = 1` (plan task 7.5)
@@ -12,10 +12,8 @@ power, and the power `pEnd` after the last event. `powerAt` is the power at the 
   whole (`staySum`). So it obeys the recursion of the weighted metric with the unit `κ = 1/ω`.
 
 Not proved here: which axioms on a rule for such paths force this integral. By `lowRand_iff`
-(`Trial/Power/RandLow.lean`) the axioms on the rule for one move force the recursion with a free
-unit `κ > 0`; the integral is the case `κ = 1/ω`.
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
+(`SafeAgents/Power/RandLow.lean`) the axioms on the rule for one move force the recursion with a
+free unit `κ > 0`; the integral is the case `κ = 1/ω`.
 -/
 
 namespace SafeAgents.WholeLow

@@ -1,7 +1,7 @@
 import SafeAgents.Power.Axioms.GoalLanding
 
 /-!
-# Trial: a goal about goals, and the special goal types (plan task 3.5)
+# A goal about goals, and the special goal types (plan task 3.5)
 
 A human `h` may persuade another human `h′`.  The state holds the actual goal of `h′` (decision 6):
 `stay` before and after a failed attempt, `leave` once convinced.  The goal of `h` "reach a state

@@ -1,7 +1,7 @@
 import Trial.Levels.FamilyConsistent
 
 /-!
-# Trial: a family that is consistent in the mean (plan task 6.1)
+# A family that is consistent in the mean (plan task 6.1)
 
 `FamilyConsistent.lean` asks for the summary of reality at every real state. A coarse state may
 stand for real states with different futures, and a finer model may be entered with a spread law.

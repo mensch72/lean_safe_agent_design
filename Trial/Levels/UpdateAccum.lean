@@ -1,7 +1,7 @@
 import Trial.Levels.UpdateStep
 
 /-!
-# Trial: replacing and accumulating the inputs of refined steps (task 6.5, question C21)
+# Replacing and accumulating the inputs of refined steps (task 6.5, question C21)
 
 A bracket of a coarse model is a pair of readings, a lower and an upper one.  A refinement
 (`StepUpdate`) brings a new lower and a new upper input for one step.

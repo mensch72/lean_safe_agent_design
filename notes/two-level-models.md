@@ -45,12 +45,13 @@ Contents: 1. What the step delivers. 2. Task 2.9. 3. Task 2.13. 4. Building bloc
 Two trial files. Neither changes the core, `Models/Goals.lean`, `Power/Metrics.lean` or another
 trial file.
 
-- `Trial/Levels/Hierarchy.lean` (task 2.9): general statements on elimination and lumping on the
-  reference layer, their list copies, the eliminated model as an event game form, and the example
-  `BldgExample` (102 fine states over ℚ). Imports `SafeAgents.Core.Fin` and `Trial.Models.Inputs`.
+- `SafeAgents/Levels/Hierarchy.lean` (task 2.9): general statements on elimination and lumping on
+  the reference layer, their list copies, the eliminated model as an event game form, and the
+  example `BldgExample` (102 fine states over ℚ). Imports `SafeAgents.Core.Fin` and
+  `SafeAgents.Power.Inputs`.
 - `Trial/Levels/Entity.lean` (task 2.13): the actor map, realisability in its readings, the
   members' additive quantity as an input at the blind spot, and the example `CoinExample`.
-  Imports `Trial.Levels.Hierarchy`, `Trial.Steer.Strategic` (`maxD`, `fleetCount`,
+  Imports `SafeAgents.Levels.Hierarchy`, `SafeAgents.Steer.Strategic` (`maxD`, `fleetCount`,
   `prop7a_count`) and `Trial.Power.Data` (`InfoPolicy.ofProfile`).
 
 General declarations are in the namespace `SafeAgents`, so that they can move to `Models/Macro`
@@ -65,7 +66,7 @@ the examples by the kernel; statements marked S may stay `sorry` (rule 37) and a
 Two statements were compiled with proofs in a private scratch file during phase 1
 (`elimKernel_union`, `elimKernel_lump`; marked P*).
 
-### 1.1 Declarations of `Trial/Levels/Hierarchy.lean`
+### 1.1 Declarations of `SafeAgents/Levels/Hierarchy.lean`
 
 K is a semiring where nothing else is needed (as in `Core/Linear.lean`), a linearly ordered field
 for order statements and for the examples' laws.
@@ -120,7 +121,7 @@ for order statements and for the examples' laws.
 | `realises_value` | (o) at every retained state implies, for a linear metric that collects nothing and passes the factor 1 on moves that land inside a stretch, and whose contribution and factor on the other moves read the landing state through p: coarse value at p y = fine value at y for retained y (from `elimination` and `linSolve_lump`) | P |
 | `value_le_of_noUnderstate`, `value_ge_of_noOverstate` | for these values: the fine maximum over the list `fs` is at most the coarse maximum over `cs` (the coarse value is a ceiling); the converse bound under `NoOverstate`; equality under both | P |
 | `realisableJoint_of_pooled` | if the entity's information is a function of the tuple of its members' information states, each member's information records its own sub-move (ruling 43), and `act` is a bijection onto the coarse actions, every probability law of the entity is realised in reading (j) (conditional laws: a field) | S |
-| `addWith singles groups q I x` | **candidate reader (ruling 30)**: Σ over the single players `singles x` of `q h x`, plus Σ over the group players `groups x` of `I.group E x`, plus `I.absent x`, for `I : PeopleInputs` (`Trial/Models/Inputs.lean`): the general form of the sum in equation (3) at count level, and of the additive quantity of F | def |
+| `addWith singles groups q I x` | **candidate reader (ruling 30)**: Σ over the single players `singles x` of `q h x`, plus Σ over the group players `groups x` of `I.group E x`, plus `I.absent x`, for `I : PeopleInputs` (`SafeAgents/Power/Inputs.lean`): the general form of the sum in equation (3) at count level, and of the additive quantity of F | def |
 | `PeopleInputs.fromFine members qf b` | the inputs computed from a finer model: `group E x` is the mean under a law `b x` on fine states of Σ over the members of E of the fine quantity `qf`; `absent` 0 | def |
 | `addWith_exact` | for `b x` the point mass at a fine state y with p y = x, single players whose values agree with the fine ones, and the fine relevant list a permutation of the singles and the members: `addWith` at x is the fine sum at y | P |
 | `addWith_mean` | for `b x` a probability on the cell of x and single values constant on the cell: `addWith` at x is the mean of the fine sums (count level) | P |
@@ -422,7 +423,7 @@ no reader so far) is an argument of the reader `addWith`, and no model type gets
   realisability readings with legality, the bounds of Section 3.3, `realisableJoint_of_pooled`,
   `addWith_mean`, `addWith_bracket`, `humanTerm`, `fleetTerm`.
 - **Over ℝ**: P = −log₂ of the sum and `aggPower_bracket`; the log forms F and F⁰ are those of
-  `Trial/Steer/Strategic.lean`.
+  `SafeAgents/Steer/Strategic.lean`.
 - **Over ℚ**: the two examples, evaluated by the kernel. Transfer lemmas from ℚ to K are not in this
   step; the general statements are made over K, so none is needed for them.
 
@@ -487,7 +488,7 @@ and the statements under both options.
    reading is named.
 8. Optima over finite lists of behaviours; pure member profiles for the kernel-evaluated maximum.
 9. `addWith` with values in an additive monoid; `absent` set to 0 by `fromFine`.
-10. Entity.lean imports `Trial/Steer/Strategic.lean` for `maxD`, `fleetCount` and
+10. Entity.lean imports `SafeAgents/Steer/Strategic.lean` for `maxD`, `fleetCount` and
     `prop7a_count` rather than copying them.
 
 ---
@@ -541,12 +542,12 @@ recursion of the first-arrival kernel, `wfB` of the fine form).
 Both trial files compile with the options of the build (`scripts/check.sh`). They change nothing in
 the core or in the other trial files. `Hierarchy.lean` has `sorry` (allowed in `Trial/`), so the
 axiom audit does not cover it; `Entity.lean` has none. `Entity.lean` imports
-`Trial.Levels.Hierarchy`; the olean it was checked against was written from the full file with
+`SafeAgents.Levels.Hierarchy`; the olean it was checked against was written from the full file with
 `lean -o`, not by `lake build`.
 
 | File | Lines | Declarations | Check | `sorry` |
 |---|---|---|---|---|
-| `Trial/Levels/Hierarchy.lean` | 1,662 | 67 general; `BldgExample`, `LiveExample` | about 140 s, nearly all kernel evaluations | `macroForm_weight`, `macroForm_wf` (both proved since, Section 9.2) |
+| `SafeAgents/Levels/Hierarchy.lean` | 1,662 | 67 general; `BldgExample`, `LiveExample` | about 140 s, nearly all kernel evaluations | `macroForm_weight`, `macroForm_wf` (both proved since, Section 9.2) |
 | `Trial/Levels/Entity.lean` | 1,077 | 41 general; `CoinExample` | about 10 s | none |
 
 ### 9.1 What is proved
@@ -607,10 +608,10 @@ hypothesis `hnone`, the weight 1 at no wait, is not used), and `macroForm_wf` in
 `Trial/Levels/HierarchyWF.lean`. Beyond this step, exactness through the inputs is proved for every
 policy over the options, not only for one option, at every retained state at which the inputs,
 means over its cell, are the fine data (`InputsAgree`; `linValueRepl_macro_options`,
-`Trial/Levels/HierarchyOptionsExact.lean`; plan, task 6.2). Where the data differ within a cell, it
-is proved on average over the weights of the cell, if every option ends in the weights of the cells
-that it reaches (`CellsKept`; `linValueRepl_macro_mean`, `HierarchyOptionsMean.lean`). The two
-items below are the plan of 13 December.*
+`SafeAgents/Levels/HierarchyOptionsExact.lean`; plan, task 6.2). Where the data differ within a
+cell, it is proved on average over the weights of the cell, if every option ends in the weights of
+the cells that it reaches (`CellsKept`; `linValueRepl_macro_mean`, `HierarchyOptionsMean.lean`). The
+two items below are the plan of 13 December.*
 
 - `macroForm_weight`. Not proved. The proof along the definitions needs two inductions on the
   rank that are not written: the landing marginal of `exitDurL` is `exitKernelL` (denotations),

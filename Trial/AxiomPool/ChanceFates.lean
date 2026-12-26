@@ -1,7 +1,7 @@
 import Trial.AxiomPool.ChanceHumans
 
 /-!
-# The pool of axioms: common fates, equal worlds, groups side by side (trial, for review)
+# The pool of axioms: common fates, equal worlds, groups side by side
 
 This file proves the verdicts on `AxiomCommonFate` and `AxiomNoCatastrophe` of `ChanceHumans.lean`,
 and states two axioms on several humans, for every metric of long-term power, with numbers of
@@ -14,7 +14,7 @@ humans:
 
 The table of all verdicts is in `ChanceHumans.lean`.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. For review: the two
+Definitions: the two
 axioms.
 -/
 

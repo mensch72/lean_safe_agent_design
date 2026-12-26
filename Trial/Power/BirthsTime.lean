@@ -1,9 +1,9 @@
 import Trial.Power.WeightedLivesOrder
 
 /-!
-# Trial: births and deaths over time, who is counted
+# Births and deaths over time, who is counted
 
-Definitions for review (plan rule 37). The setting: a **course of events** (`Flow`: from every
+The setting: a **course of events** (`Flow`: from every
 situation the joint law of the wait and of the next situation, up to an edge), and a population of
 **lives** (`Life`): a player for `ω > 0` humans has a power in every situation and is alive in some
 of them. The power is given by the same formulas whether the player is alive or not (goals do not
@@ -32,8 +32,6 @@ The axioms, asked for models in which somebody lives in every situation (`People
 `AxiomCutOwn`, `AxiomSameOrder`. This file proves where they hold, `BirthsTimeVerdicts.lean` where
 they fail, with the table; `BirthsTimeHier.lean` shows that every course of events occurs in a
 hierarchy. None is required, and no version is chosen.
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

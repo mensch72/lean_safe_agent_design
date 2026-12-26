@@ -1,8 +1,8 @@
-import Trial.Analyst.Interp
-import Trial.Mind.BeliefMarkov
+import SafeAgents.Analyst.Interp
+import SafeAgents.Mind.BeliefMarkov
 
 /-!
-# Trial: several AI players inside one reality (plan task 8.1; `plan.md`, Section 5.10)
+# Several AI players inside one reality (plan task 8.1; `plan.md`, Section 5.10)
 
 `Mind.withMind` puts the memory of one AI player into the state.  Here a family of AI players
 (`Mind.Minds`) lives in one world: each has a sensor, a memory, an update of the memory by its

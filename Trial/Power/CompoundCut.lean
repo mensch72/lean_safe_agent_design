@@ -1,9 +1,9 @@
-import Trial.Power.CompoundAxioms
+import SafeAgents.Power.CompoundAxioms
 
 /-!
-# Trial: The count of a model depends on the rest of the hierarchy only through its exit values
+# The count of a model depends on the rest of the hierarchy only through its exit values
 
-For the axioms of `Trial/Power/CompoundAxioms.lean`.
+For the axioms of `SafeAgents/Power/CompoundAxioms.lean`.
 
 * **The cut theorem** (`Hierarchy.count_leaf`): inside a model `c` without refined stretches, below
   any chain, the count of the hierarchy is the count of the model `c` alone, with the values at its
@@ -13,8 +13,6 @@ For the axioms of `Trial/Power/CompoundAxioms.lean`.
   values of the parent under the exit law.
 * **Verdicts**: `axiomH2In_compoundCount`, `axiomH2Out_compoundCount`: the count meets (H2) inside
   and outside the stretch, for every term, yardstick and discount, over every field.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

@@ -1,7 +1,7 @@
 import Trial.Power.BirthsMoment
 
 /-!
-# Trial: births and deaths at one moment, the verdicts for total, critical level and "all"
+# Births and deaths at one moment, the verdicts for total, critical level and "all"
 
 The versions `vTotal`, `vLevel` and `vAll` of `BirthsMoment.lean` compare populations in one way:
 by the sum `∑_h ω_h (2^(−ξ I_h) − k)`, where less counts more (`RanksBy ξ k`). The number `k` is
@@ -34,8 +34,6 @@ levels at least 0:
 In consequence, for a critical level `c ≥ 0`: "no gain from a death" holds only for `c = 0`, and
 then the repugnant conclusion holds above every level; and "no repugnant conclusion" and "no
 sadistic conclusion" do not hold together for the same `b > 0`.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

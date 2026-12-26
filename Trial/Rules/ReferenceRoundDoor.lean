@@ -1,13 +1,14 @@
-import Trial.Rules.ReferenceRound
+import SafeAgents.Rules.ReferenceRound
+import SafeAgents.Models.RoundImage
 
 /-!
-# The door as a model of the Round domain (trial)
+# The door as a model of the Round domain
 
-The example of `Trial/Rules/ConstrainedDoor.lean` in a model, with the paper's metric. At the state
-`start` the robot locks a door or keeps it open. In the next round the one human walks to a place:
-behind the locked door to one of two places, with the door open to one of four. The goals are to be
-at a place, one goal for each, and "still under way", so that every state lies in a goal (G1). The
-robot's action has no effect after the first round.
+The example of `SafeAgents/Rules/ConstrainedDoor.lean` in a model, with the paper's metric. At the
+state `start` the robot locks a door or keeps it open. In the next round the one human walks to a
+place: behind the locked door to one of two places, with the door open to one of four. The goals are
+to be at a place, one goal for each, and "still under way", so that every state lies in a goal (G1).
+The robot's action has no effect after the first round.
 
 **The parameters** lie in the paper's range: `γ_h = 4/5`, `ζ = 2`, `ξ = η = ρ = 1`, `γ_r = 1/2`.
 
@@ -20,8 +21,7 @@ on `y`.
 
 The rule at this point is in `Trial/Rules/ReferenceRoundDoorThree.lean`.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. The definition
-`doorModel` is for review.
+Definition: `doorModel`.
 -/
 
 namespace SafeAgents.Constrained

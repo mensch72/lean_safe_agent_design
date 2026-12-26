@@ -2,13 +2,13 @@ import SafeAgents.Power.Axioms.SMFirstIP
 import Trial.Power.SemiMarkovReadings
 
 /-!
-# Trial: Composition axioms asked only where the capabilities multiply: statements
+# Composition axioms asked only where the capabilities multiply: statements
 
-For review (rule 37).  The axioms `AxiomI7Z`, `AxiomP8Z` (Tick) and `AxiomI7ZSM`, `AxiomP8ZSM`
+The axioms `AxiomI7Z`, `AxiomP8Z` (Tick) and `AxiomI7ZSM`, `AxiomP8ZSM`
 (SemiMarkov) speak about every admissible race product with a component decided at once.  If that
 component stops inside its event, the product stops with it, and the capabilities do not multiply;
 so the claims that assume these axioms hold only emptily (`Trial/Power/Z2Empty.lean`).  This file
-states variants beside them (wave 12, task S3TI); none replaces another.
+states variants beside them; none replaces another.
 
 * `ParMatchAt`: the conditions of (PE2), under which the capabilities multiply.
 * `AxiomI7ZMatch`, `AxiomP8ZMatch`, `AxiomI7ZSMMatch`, `AxiomP8ZSMMatch`: the same equations, asked

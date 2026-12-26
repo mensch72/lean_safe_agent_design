@@ -1,8 +1,8 @@
-import Trial.Rules.ConstrainedVerdictsYes
-import Trial.Rules.ConstrainedDoor
+import SafeAgents.Rules.ConstrainedVerdictsYes
+import SafeAgents.Rules.ConstrainedDoor
 
 /-!
-# Trial: Counterexamples for rules constrained by long-term power, on two and three actions
+# Counterexamples for rules constrained by long-term power, on two and three actions
 
 The small choice points that show which axioms the versions of the reference fail
 (`Trial/Rules/ConstrainedVerdictsNo.lean`), one lemma for each axiom, stated for every version that
@@ -16,8 +16,6 @@ penalty is `β_L m₀/(r − L_crit)`, which falls strictly. In words:
   probability of the first one; there are two solutions, 1 apart.
 * `not_K7_actual`, `not_K9_actual`, `not_K10_actual`, `not_K10_actual_far`: the reference is not the
   long-term power that people have, so that an axiom that speaks of the latter fails.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

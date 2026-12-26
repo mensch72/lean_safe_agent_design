@@ -3,7 +3,7 @@ import Mathlib.Topology.Order.Monotone
 import Trial.Power.RandNeeded
 
 /-!
-# Trial: lots over random times, and the values that random waits can give
+# Lots over random times, and the values that random waits can give
 
 For the rules for one move on random times (`RandTime`). The two facts serve the proof that with
 random times two chance moves are one (`RandNeededCuts.lean`):
@@ -15,8 +15,6 @@ random times two chance moves are one (`RandNeededCuts.lean`):
   Otherwise the value of a lot between two of them would jump, as a function of the probability; by
   the first fact it would then jump at every point of an interval. But a monotone function jumps at
   countably many points only.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; no new definition.
 -/
 
 namespace SafeAgents

@@ -2,11 +2,11 @@ import Trial.Power.CountSMReadings
 import Trial.Power.CountSMUnique
 
 /-!
-# Trial: The count under partial observation, with world states as the events of a goal
+# The count under partial observation, with world states as the events of a goal
 
 Step G4 of `notes/phase-a-g-semimarkov.md`, Section 5.4: information maps are added to the models
 with durations of step G3, and the policies read information states. The definitions carry meaning
-and are for review (plan rule 37); the claims are proved.
+and are; the claims are proved.
 
 * **Models with information states** (`InfoModel`): a model of the SemiMarkov domain with a map
   `b_h` from the states to the information states of each human and one for the robot; the law
@@ -27,9 +27,6 @@ and are for review (plan rule 37); the claims are proved.
 * **They can be met together** (`forgetInfo_axioms`): the count of G3 that ignores the maps.
 
 The reading with observed states as waypoints is in `Trial/Power/CountInfoObs.lean`.
-
-**Status**: every claim here is proved in Lean, with the standard axioms only; the definitions
-are for review.
 -/
 
 namespace SafeAgents

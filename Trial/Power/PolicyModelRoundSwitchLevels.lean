@@ -1,7 +1,7 @@
 import Trial.Power.PolicyModelRoundSwitchEvil
 
 /-!
-# Trial: The EMPO paper's metric if the policy may turn harmful: two ways to compute it agree
+# The EMPO paper's metric if the policy may turn harmful: two ways to compute it agree
 
 The EMPO paper's metric on a model `M` of the Round domain, with its capability on the switching
 basis (ruling 74 (c)): every level is read off one value of the joint backward induction,

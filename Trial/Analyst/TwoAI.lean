@@ -1,9 +1,9 @@
 import SafeAgents.Models.Discount
 import Trial.Mind.Embedded
-import Trial.Analyst.MisspecCount
+import SafeAgents.Analyst.MisspecCount
 
 /-!
-# Trial: two embedded AI players with different models and principals (plan task 8.3)
+# Two embedded AI players with different models and principals (plan task 8.3)
 
 The smallest exact example in which two AI players share the objective "do not lower this person's
 power", agree on it as a function, disagree on its value, and one message changes what one of

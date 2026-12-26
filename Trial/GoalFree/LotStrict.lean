@@ -1,12 +1,12 @@
-import Trial.GoalFree.Family
+import SafeAgents.GoalFree.Family
 
 /-!
-# Trial: when a lot is drawn, power falls on average
+# When a lot is drawn, power falls on average
 
-`Family.lean` shows that no metric of the family from `regKlyubin ζ r` to `ζ * power ζ r` rises on
-average, in bits, when a lot that is seen is drawn (`AxiomLotNoGain`). Here is the strict version.
-For `regKlyubin ζ r`, the end with `β = 0`, the average stays the same. For every other metric of
-the family it falls, unless all results of the lot are worth the same.
+`SafeAgents/GoalFree/Family.lean` shows that no metric of the family from `regKlyubin ζ r` to `ζ *
+power ζ r` rises on average, in bits, when a lot that is seen is drawn (`AxiomLotNoGain`). Here is
+the strict version. For `regKlyubin ζ r`, the end with `β = 0`, the average stays the same. For
+every other metric of the family it falls, unless all results of the lot are worth the same.
 
 * **`lot_drawn_lt_iff`**: for a metric that takes the mean of a positive order after a lot that is
   seen, the mean of the values after the draw is less than the value before it exactly if two
@@ -14,8 +14,6 @@ the family it falls, unless all results of the lot are worth the same.
 * **`familyPower_drawn_lt_iff`**: this is so for `familyPower β ζ r` with `0 < β ≤ 1`.
 * `power_drawn_lt_iff`: with `β = 1` it is so for the individual power `power ζ r` itself.
 * `familyPower_drawn_eq_iff`: the two sides are equal for every lot exactly for `β = 0`.
-
-**Status**: proved with the standard axioms only; no `sorry`; no new definition.
 -/
 
 namespace SafeAgents

@@ -2,13 +2,13 @@ import Trial.Levels.EntityRelay
 import Trial.Resp.EmbedRenaming
 
 /-!
-# From two-level models to the library's trees: rounds with finitely many options (trial)
+# From two-level models to the library's trees: rounds with finitely many options
 
 Plan task 6.6, second round. A two-level model consists of two event game forms (the finite models
 of the project): a coarse one with an entity as one player and a fine one with its members
 (`notes/two-level-models.md`, Section 3). The measures of responsibility are defined on the trees
-into which such forms unfold (`treeView`, `Trial/Resp/Unfold.lean`). This file shows for one class
-of pairs that the two trees stand in the relation `carried` of `EntityRelay.lean`, so that the
+into which such forms unfold (`treeView`, `SafeAgents/Resp/Unfold.lean`). This file shows for one
+class of pairs that the two trees stand in the relation `carried` of `EntityRelay.lean`, so that the
 theorems on a player and its members apply to them.
 
 **The class** (`Rounds`): any number of rounds, with finitely many options and landings. In each
@@ -21,8 +21,7 @@ What others do is part of this draw.
 * `Rounds.relay`: how a move of the entity is carried out by the two moves of its members.
 * The theorem on the two trees is in `EntityRoundsTree.lean`.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Rounds`, `Rounds.Proper`, `Rounds.coarse`, `Rounds.fine`; technical: `Rounds.joint`,
+Definitions: `Rounds`, `Rounds.Proper`, `Rounds.coarse`, `Rounds.fine`; technical: `Rounds.joint`,
 `Rounds.coarseSig`, `Rounds.fineSig`, `Rounds.index`, `Rounds.relay`, `Rounds.back`.
 -/
 

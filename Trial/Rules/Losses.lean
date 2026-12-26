@@ -38,8 +38,6 @@ excludes `OneWay` as soon as there are two people (`sees_oneWay`): with `netLoss
 person makes up for the loss of another.
 
 The three are versions; nothing is adopted (rulings 109 and 119).
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

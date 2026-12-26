@@ -2,7 +2,7 @@ import Trial.Steer.StrategicJointPrevProd
 import Trial.Steer.StrategicJointEx
 
 /-!
-# Trial: which capabilities and which values a robot can have (plan task 4.5, part (A))
+# Which capabilities and which values a robot can have (plan task 4.5, part (A))
 
 The steerability note states its axioms and forms on lists of capabilities.  This file says which
 lists occur for a robot whose goals are a partition of its behaviour, and which steerabilities.

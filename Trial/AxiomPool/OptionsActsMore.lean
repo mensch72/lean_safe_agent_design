@@ -1,7 +1,7 @@
 import Trial.AxiomPool.OptionsNamedMore
 
 /-!
-# Trial: Goals that read the own act: prevention, a common chance of failure, joint waypoints
+# Goals that read the own act: prevention, a common chance of failure, joint waypoints
 
 Goals on the pair of the own act and the landing (`noteActs`), one round. Before, three verdicts
 were given for goals on the landing only, or in one direction only.
@@ -16,7 +16,7 @@ were given for goals on the landing only, or in one direction only.
 * `acts_not_productJoint`: if only joint waypoints count, the powers over two unrelated situations
   do not add up, for any `ζ > 0`.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. No new definition.
+No new definition.
 -/
 
 namespace SafeAgents

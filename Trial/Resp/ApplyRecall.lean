@@ -1,8 +1,8 @@
-import Trial.Resp.ApplyPlay
+import SafeAgents.Resp.ApplyPlay
 import Trial.Resp.Recall
 
 /-!
-# Trial: complete information of a group, in the model and in the tree view (task 4.2)
+# Complete information of a group, in the model and in the tree view (task 4.2)
 
 Theorems of the library that need complete information of a group ask that every label of the group
 occurs at most once in the tree (`T.countLabel y ≤ 1`).  This file derives this from the model:

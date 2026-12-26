@@ -1,7 +1,7 @@
 import Trial.GoalFree.OrderLoss
 
 /-!
-# The capacities of the orders `α` of information theory (trial, for review)
+# The capacities of the orders `α` of information theory
 
 Klyubin's empowerment is the capacity of the menu of plans: the greatest mutual information between
 plan and outcome. Information theory has a capacity `C_α` for each order `α > 0`, with `C_1` this
@@ -23,7 +23,7 @@ which is then below 0 (`lowPower_eq_orderCapacity`).
 * `not_lotForChoice_orderCapacity`: a fair lot in the place of a choice does not always cost one
   bit, and not even always the same (`not_lotLoss_orderCapacity`).
 
-**Status**: proved with the standard axioms only; no `sorry`. Definitions for review: `orderInfo`,
+Definitions: `orderInfo`,
 `orderCapacity`.
 -/
 
@@ -86,7 +86,7 @@ theorem iSup_eq_at {P : Type} {f : P → ℝ} {x : P} (h : ∀ y, f y ≤ f x) :
   have : Nonempty P := ⟨x⟩
   le_antisymm (ciSup_le h) (le_ciSup (f := f) ⟨f x, by rintro _ ⟨y, rfl⟩; exact h y⟩ x)
 
-/-- the sum in the information of order `α` is one of the sums of `Orders.lean`.
+/-- the sum in the information of order `α` is one of the sums of `SafeAgents/GoalFree/Orders.lean`.
 
 * `α`: the order
 * `S`: the situation

@@ -1,10 +1,10 @@
-import Trial.Rules.ReferenceStart
+import SafeAgents.Rules.ReferenceStart
 
 /-!
-# Trial: The versions that read the start state have a solution: one equation for one number
+# The versions that read the start state have a solution: one equation for one number
 
-For the two versions of `Trial/Rules/ReferenceStart.lean` that read the long-term power `x = L(s₀)`
-at the start state:
+For the two versions of `SafeAgents/Rules/ReferenceStart.lean` that read the long-term power `x =
+L(s₀)` at the start state:
 
 * `behaviours_cont`: at a given number `x` the rule is followed in one way `p_x`, by backward
   induction, and `p_x` depends continuously on `x`;
@@ -18,8 +18,6 @@ at the start state:
 * `startRef_state`: at every state the behaviour follows the version `stateLevel` with the level
   `x`, so the axioms (K7), (K8), (K10) hold there in the reading `used`; `startRef_crisis`: where `x
   ≤ L_crit`, the assistance values play no role at any state, (K9).
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

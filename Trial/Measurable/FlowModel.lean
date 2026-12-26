@@ -1,7 +1,7 @@
 import Trial.Measurable.Occupation
 
 /-!
-# Trial: Motion along a flow with random events at a bounded rate has all four named properties
+# Motion along a flow with random events at a bounded rate has all four named properties
 
 `FlowModel`: between events the state follows a flow `φ`, `φ_(s+t) = φ_t ∘ φ_s`; at a state `x`
 events come with the intensity `rate x ≤ Λ`; an event has a type drawn at the pre-event state; no
@@ -20,8 +20,6 @@ are 0.
 The last section is the model with constant rates, `clocks`: the state does not change between
 events. For finitely many states with positive rates it has the four properties
 (`clocks_properties`), and its waits are the exponential laws of these rates (`clocks_wait`).
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

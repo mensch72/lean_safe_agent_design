@@ -393,8 +393,8 @@ intuition recorded with question B4.
 
 **Status of B4 for any goals (25 December 2026, wave 12, trial).** The claim that REC forces
 every event into the sequence is proved in Lean without a choice of the goals
-(`Trial/Power/CountInfoB4.lean`; the definitions of the second item are for review). A count that
-is N2 on the trees 𝒟₀ and meets (CN1) on 𝒟₁ is N2 on 𝒟₁ (`countGraphOfTree`). A count that may
+(`SafeAgents/Power/CountInfoB4.lean`; the definitions of the second item are for review). A count
+that is N2 on the trees 𝒟₀ and meets (CN1) on 𝒟₁ is N2 on 𝒟₁ (`countGraphOfTree`). A count that may
 read a choice of events, is N2 where every round is chosen and meets REC with one rule for all
 choices, is N2 for every choice (`eventCount_eq_of_rec`). Not excluded: a recursion from chosen
 event to chosen event in place of one from round to round.
@@ -436,8 +436,8 @@ derivation from the sum form is not formalised): a split or an insertion adds a 
 goal `{g}` weighted by `c(d_g)`, `d_g` the duration of `g` [by hand].
 
 **Status on models (wave 12, trial).** G3 is stated on SemiMarkov models with durations
-(`Trial/Power/CountSM.lean`; the definitions are for review): the model `SemiMarkovModel.ofDur M d`
-(a model `M` of 𝒟₁ in which the round from `s` takes the fixed time `d(s) ≥ 0`; `d = 1` is
+(`SafeAgents/Power/CountSM.lean`; the definitions are for review): the model `SemiMarkovModel.ofDur
+M d` (a model `M` of 𝒟₁ in which the round from `s` takes the fixed time `d(s) ≥ 0`; `d = 1` is
 `SemiMarkovModel.ofRound M`), the domain 𝒟₃ (`durDagDomain`) and its part in which every terminal
 state has the wait 1 (`durDagDomainT`: the game form never runs the wait of a terminal state), and
 (a), (b), (c), the compatibility with G1 and the shape, in the reading on realised data of G0 to
@@ -1380,7 +1380,7 @@ general layer from G0, 𝒟₀ being a class of SemiMarkov situations that are R
 (c) a separate type of labelled trees, mapped into models. Default: (a): it reuses the Round
 realisation lemmas and keeps decision 16 (a) visible, each step with its own uniqueness proof.
 The trial of G3 uses a further form, a count on SemiMarkov models (`SMCountObject`,
-`Trial/Power/CountSM.lean`), for review.
+`SafeAgents/Power/CountSM.lean`), for review.
 
 **2. B4: does every event enter a trajectory goal's sequence?** REC forces it for `ζ ≠ 1` (5.1),
 and (I5) with (I6) gives `ζ > 1`. The definition of a trajectory goal is used by every later step.

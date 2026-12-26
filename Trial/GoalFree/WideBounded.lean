@@ -1,7 +1,7 @@
 import Trial.GoalFree.WideFive
 
 /-!
-# Power without goals: wide prospects with a finite volume and bounded densities (trial, for review)
+# Power without goals: wide prospects with a finite volume and bounded densities
 
 `WideFive.lean` asks for the five axioms on a class of wide prospects. Here is the class on which
 they suffice (`WideIff.lean`): the volume of all outcomes together is finite, and no plan reaches a
@@ -16,8 +16,6 @@ set of outcomes with a chance above a fixed multiple of its volume.
 * `FiveOn.le_of_noise`, `FiveOn.le_of_map`: the two axioms on noise and on further plans in one
   step: a change of the outcome that nobody steers, after which some plans are left out or made
   worse, does not raise power.
-
-**Status**: definitions for review; no `sorry`.
 -/
 
 namespace SafeAgents

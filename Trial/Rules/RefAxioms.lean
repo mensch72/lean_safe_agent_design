@@ -1,12 +1,12 @@
-import Trial.Rules.ConstrainedAxioms
+import SafeAgents.Rules.ConstrainedAxioms
 
 /-!
-# Axioms on the reference of a rule constrained by long-term power (trial, for review)
+# Axioms on the reference of a rule constrained by long-term power
 
-A rule of the family of `Trial/Rules/ConstrainedFamily.lean` compares the long-term power after an
-action with a *reference* `r`. The axioms (K1) to (K19) speak of the rule. The axioms of this file
-speak of the reference alone: a map (`Ref`) that reads a choice point and says which numbers can be
-used as the reference there. None is required, and none is preferred to another (ruling 119).
+A rule of the family of `SafeAgents/Rules/ConstrainedFamily.lean` compares the long-term power after
+an action with a *reference* `r`. The axioms (K1) to (K19) speak of the rule. The axioms of this
+file speak of the reference alone: a map (`Ref`) that reads a choice point and says which numbers
+can be used as the reference there. None is required, and none is preferred to another (ruling 119).
 
 The *level* of an action is the long-term power after it, `ℓ a`.
 
@@ -38,8 +38,6 @@ The *level* of an action is the long-term power after it, `ℓ a`.
 (R6) and (R7) are two readings of one idea, a choice in two steps: first the group, then the action.
 (R4) says more than (R15) to (R17) together: what holds for actions that are not available does not
 matter either.
-
-**Status**: definitions, for review (plan rule 37). No `sorry`.
 -/
 
 namespace SafeAgents.Constrained
@@ -51,7 +49,8 @@ variable {A : Type}
 /-- **A reference**, at given numbers of the rule: `R c r` says that at the choice point `c` the
 number `r` can be used as the reference. It is a relation, since the own version may allow several
 numbers; where exactly one is allowed (`RefOne`) it is a map. A version `V` of
-`Trial/Rules/ReferenceVersions.lean` gives the reference `V P` for each choice of the numbers `P`.
+`SafeAgents/Rules/ReferenceVersions.lean` gives the reference `V P` for each choice of the numbers
+`P`.
 
 * `A`: the actions
 

@@ -2,7 +2,7 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Trial.Levels.DiscreteClocks
 
 /-!
-# Trial: examples for several clocks (task 6.3)
+# Examples for several clocks (task 6.3)
 
 * **The last seat** (`seat`): two people reach for one seat, each at the rate 1 as long as it is
   free. In the asynchronous model they never both have it (`seat_async`). In the synchronous model
@@ -13,8 +13,6 @@ import Trial.Levels.DiscreteClocks
 * **The switch** (`switch`): one part that flips at the rate 1. For the Euler step the bound
   `(Λ δ)² / 2` per step is false (`EulerHalfBound`, `not_eulerHalfBound`): with `δ = 1/2` the
   distance is `1/(2 e) > 1/8`. The bound `(Λ δ)²` holds (`PartRates.rowTV_euler_le`).
-
-**Status**: examples; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents.Discretise

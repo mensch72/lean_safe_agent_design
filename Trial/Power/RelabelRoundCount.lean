@@ -2,7 +2,7 @@ import Trial.Power.RelabelRoundClosure
 import SafeAgents.Power.Axioms.CountTree
 
 /-!
-# Trial: Relabelling on models in rounds: the count on trees
+# Relabelling on models in rounds: the count on trees
 
 The count `V_h(s)` of the Round domain (`RoundCountObject`) on trees with singleton goals
 (the domain 𝒟₀, `singletonTreeDomain`).  The candidate axiom `RoundAxiomRelabelCount` says
@@ -15,7 +15,7 @@ successors", by induction on the rank: `roundAxiomRelabelCount_of_axiomCN1`.
 * `RoundAxiomRelabelCount`: the candidate axiom (a definition, not an axiom of Lean).
 * `roundAxiomRelabelCount_of_axiomCN1`: the verdict, on every domain inside 𝒟₀.
 
-## Choices to revisit (for review)
+## Choices to revisit
 
 * **The domain is 𝒟₀.**  The aim probability `q_h(s, c)` is defined through the goal label of
   the singleton `{c}`, chosen among the listed goals of `h`; it is carried when that label is

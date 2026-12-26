@@ -1,6 +1,6 @@
 # A player that stands for several humans, or for a group
 
-26 December 2026. *Status: a trial for review (plan task 6.6).* What names a Lean theorem is proved
+26 December 2026. *Plan task 6.6.* What names a Lean theorem is proved
 with the standard axioms and no `sorry`, in `Trial/Levels/Entity*.lean` (namespace
 `SafeAgents.Entity`) if no other place is named; **[by hand]** marks what is not. Decimal numbers
 are rounded.
@@ -123,9 +123,9 @@ that are goals of the coarse model:
 
 If the coarse model merges outcomes that are goals of their own in the finer one, there is an effect
 in the other direction: for `ζ ≥ 1` the count does not rise when outcomes are merged and their
-volumes add up (`Pool.count_channel`, `Trial/AxiomPool/Volumes.lean`). The two effects together have
-no fixed sign **[by hand]**. All this is about the members *together*; the metric of the note adds
-up the powers of single humans, for which Sections 2 to 4 apply.
+volumes add up (`Pool.count_channel`, `SafeAgents/AxiomPool/Volumes.lean`). The two effects together
+have no fixed sign **[by hand]**. All this is about the members *together*; the metric of the note
+adds up the powers of single humans, for which Sections 2 to 4 apply.
 
 ## 6. Degrees of responsibility
 

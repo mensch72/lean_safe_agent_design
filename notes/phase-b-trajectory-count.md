@@ -26,7 +26,7 @@ at `xᵢ` (`H.aimed G π h xᵢ`). The boundary values are 0 throughout.
 
 ## 2. The definitions (for review)
 
-All in `Trial/Power/TrajCount.lean`.
+All in `SafeAgents/Power/TrajCount.lean`.
 
 * `WorldModel.posStates`: the list, without repetitions, of the states `a` with `Ψ({a}) > 0`
   (`Ψ({a})` is `W.importance.weight a`).
@@ -219,7 +219,7 @@ axioms (CN0), (CW1) to (CW4) and (CW6) are proved there for `n2WeightCount`
   `linSolve_one_eq_sum_pathWeight`, `length_le_of_pathWeight_ne_zero`.
 * `SafeAgents/Power/TrajCountRank.lean` (proved): `EventGameForm.nextWaypointAt_rank_lt`,
   `linSolve_one_ofFn_eq`, `GoalFamily.HasIntegral.congr`.
-* `Trial/Power/TrajCount.lean`: the definitions, for review (`WorldModel.posStates`,
+* `SafeAgents/Power/TrajCount.lean`: the definitions, for review (`WorldModel.posStates`,
   `HumanModel.aimStep`, `HumanModel.trajStep`, `HumanModel.trajKernel`,
   `HumanModel.trajCount`, `goalContribution`); proved: `HumanModel.trajCount_eq`,
   `HumanModel.aimStep_eq_seqCap`, `HumanModel.trajStep_rank_lt`, `goalContribution_eq_zpow`.

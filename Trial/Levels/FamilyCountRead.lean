@@ -1,7 +1,7 @@
 import Trial.Levels.FamilyCount
 
 /-!
-# Trial: what the human knows in the two ways of counting at a hand-over (plan task 6.1)
+# What the human knows in the two ways of counting at a hand-over (plan task 6.1)
 
 `FamilyCount.lean` has two counts at a hand-over with the entry law `ε`: `inside`, the count of the
 mean row, and `mean`, the mean of the counts of the entry states. They differ in whether the entry

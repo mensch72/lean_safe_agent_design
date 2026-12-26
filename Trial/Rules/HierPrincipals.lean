@@ -24,7 +24,7 @@ same for all persons. Two definitions cover all versions:
   average at most `k·(C + log n)`: `C` bounds by how much more another action is worth, in the sense
   of `W` (`serves_play`), or on average over the lot (`lot_play`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Nothing is adopted.
+Nothing is adopted.
 -/
 
 namespace SafeAgents

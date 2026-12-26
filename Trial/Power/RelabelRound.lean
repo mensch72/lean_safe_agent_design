@@ -6,7 +6,7 @@ import SafeAgents.Power.Axioms.T
 import SafeAgents.Power.Axioms.L
 
 /-!
-# Trial: Relabelling on models in rounds: capability, individual power, present power
+# Relabelling on models in rounds: capability, individual power, present power
 
 The Round domain as a type (`RoundModel`).  A relabelling renames the states, the robot's
 actions, the humans' actions and the goal labels by bijections; the humans themselves (`Fin n`)
@@ -26,7 +26,7 @@ changed (a relation, ruling 107).
   * level P: it follows from level I and anonymity (P1a), `roundAxiomRelabelP_of_axiomP1a`.
   The levels T and L are in `Trial/Power/RelabelRoundTL.lean`.
 
-## Choices to revisit (for review)
+## Choices to revisit
 
 * **The humans are not permuted.**  A permutation of `Fin n` would also permute the entries of
   the joint actions; anonymity (P1) speaks of it at level P.

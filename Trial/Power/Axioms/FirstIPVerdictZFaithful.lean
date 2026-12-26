@@ -3,9 +3,9 @@ import SafeAgents.Axiomatics.ClassicalProofs
 import Trial.Power.Axioms.FirstIPVerdictZRec
 
 /-!
-# Trial: Individual power on general models, composed only where the product is faithful: claims
+# Individual power on general models, composed only where the product is faithful: claims
 
-For review (rule 37).  `FirstTheoremIPZRel` and `FirstTheoremIPZRelRec` hold emptily
+`FirstTheoremIPZRel` and `FirstTheoremIPZRelRec` hold emptily
 (`Trial/Power/Axioms/FirstIPVerdictZEmpty.lean`): the parallel evolution forgets some data of its
 components, and the axioms (I7-Zr) and (I7-Sr) ask additivity there all the same.  The repair:
 

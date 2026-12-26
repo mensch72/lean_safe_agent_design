@@ -1,7 +1,7 @@
 import SafeAgents.Power.PaperResultsMenu
 
 /-!
-# Trial: the optimal size of a menu is not always the nearest integer to the peak
+# The optimal size of a menu is not always the nearest integer to the peak
 
 Plan task 3.7 (b), Proposition 7 of the EMPO paper (`notes/phase-b-paper-results.md`).  The
 proposition says that the robot will likely choose `k ≈ t*` options, `t* = (b − 1)/(ζ − 1)` with

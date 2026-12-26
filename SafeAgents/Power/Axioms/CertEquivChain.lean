@@ -13,18 +13,18 @@ shows which of them meet four conditions:
 * `hsubst`: replacing a part of a mixture by a lottery with the same equivalent changes nothing;
 * `hshift`: adding `t` to every value adds `t` to the equivalent.
 
-**Result** `certEquiv_forms`: exactly one family is left (its converse is in the trial layer), the
-mean of `L`, or `−(1/λ) log₂ E 2^(−λL)` for a number `λ ≠ 0`. The two classical steps are named
-arguments (plan rule 8a): Q1 for lotteries (`QuasiArithRepLottery`), which gives an expectation
-`E f(L)`, and Q2 (`InvariantGeneratorShift`), by which `f` is affine or exponential.
-`certEquiv_forms_uncond` cites their proofs.
+**Result** `certEquiv_forms`: exactly one family is left (its converse is in
+`SafeAgents/Power/CertEquiv.lean`), the mean of `L`, or `−(1/λ) log₂ E 2^(−λL)` for a number `λ ≠
+0`. The two classical steps are named arguments (plan rule 8a): Q1 for lotteries
+(`QuasiArithRepLottery`), which gives an expectation `E f(L)`, and Q2 (`InvariantGeneratorShift`),
+by which `f` is affine or exponential. `certEquiv_forms_uncond` cites their proofs.
 
 **No continuity is assumed.** Q1 asks for continuity along mixtures; `certEquiv_mix_continuousOn`
 derives it: `hshift` and `hmono` make the equivalent of a fair coin move by at most the change of
 an outcome, and a jump along a mixture would be halved by the coin (`continuousOn_of_midpoint`).
 
 The definitions with a meaning (the conditions as predicates, the family) are in
-`Trial/Power/CertEquiv.lean`.
+`SafeAgents/Power/CertEquiv.lean`.
 -/
 
 namespace SafeAgents

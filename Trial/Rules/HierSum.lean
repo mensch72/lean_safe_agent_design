@@ -1,7 +1,7 @@
-import Trial.Rules.HierDegree
+import SafeAgents.Rules.HierDegree
 
 /-!
-# The avoidable part of the chance of harm, on a hierarchy of models (trial)
+# The avoidable part of the chance of harm, on a hierarchy of models
 
 In the first reading the contributions to a harm say by how much each choice of the robot raises the
 least chance of harm that it can still reach (`HierProposal.harmLeast`). Over a whole play on a
@@ -9,7 +9,7 @@ hierarchy of models their expected sum is **exactly** the chance of harm less th
 the start (`HierProposal.harmChance_eq_sum`). So the expected degree of responsibility of
 `HierProposal.predicted_degree` is the part of the chance of harm that the robot could have avoided.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Nothing is adopted.
+Nothing is adopted.
 -/
 
 namespace SafeAgents

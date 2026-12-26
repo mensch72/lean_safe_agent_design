@@ -1,11 +1,10 @@
-import Trial.Mind.Code
-import Trial.Resp.Unfold
+import SafeAgents.Mind.Code
+import SafeAgents.Resp.Unfold
 
 /-!
-# Trial: an embedded AI player (plan task 2.10)
+# An embedded AI player (plan task 2.10)
 
-The specification is `notes/mind.md`, Sections 1.3 and 4.  Nothing here changes the core or
-another trial file.
+The specification is `notes/mind.md`, Sections 1.3 and 4.
 
 * **The mind as readers of the state** (L2).  `MindOf`, `Perceives`.
 * **The decision procedure as a policy.**  `procPolicy`, `procPolicy_readsMind`, `deviateAt`,

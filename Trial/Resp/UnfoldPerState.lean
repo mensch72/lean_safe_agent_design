@@ -2,7 +2,7 @@ import Trial.Resp.UnfoldCore
 import SafeAgents.Examples.Toy
 
 /-!
-# Trial: resolution of ambiguity per history and per draw differ (task 4.1, question B6)
+# Resolution of ambiguity per history and per draw differ (task 4.1, question B6)
 
 `PerDrawAttains` claims that every likelihood that the tree view attains under some resolution of
 its ambiguity is attained by a resolution per draw, as the core's path law reads it (a function

@@ -1,8 +1,8 @@
-import Trial.Analyst.MisspecCount
-import Trial.Levels.Hierarchy
+import SafeAgents.Analyst.MisspecCount
+import SafeAgents.Levels.Hierarchy
 
 /-!
-# Trial: interpretation maps compose, and their errors add (plan task 8.2)
+# Interpretation maps compose, and their errors add (plan task 8.2)
 
 Between reality and an AI player's model there may be further levels, for example a coarse level
 of the analyst.  Each step is an interpretation map; this file composes them.
@@ -13,13 +13,13 @@ of the analyst.  Each step is an interpretation map; this file composes them.
   the triangle inequality for the total variation distance and that no map of the points raises it
   (`FinDist.tv_triangle`, `FinDist.tv_map_le`).
 * **The bounds hold through several levels**: `Comparable.comp`, `Comparable.near_comp`, and with
-  them every bound of `Misspec.lean` and `MisspecCount.lean` for the composed map with the sum of
-  the tolerances; stated for a capability and for the power count (`Comparable.gac_error_le_comp`,
-  `Comparable.capCount_error_le_comp`).  At equal numbers of events this bound is at most the sum
-  of the bounds of the two maps (`errBound_add_le`).
+  them every bound of `SafeAgents/Analyst/Misspec.lean` and `MisspecCount.lean` for the composed map
+  with the sum of the tolerances; stated for a capability and for the power count
+  (`Comparable.gac_error_le_comp`, `Comparable.capCount_error_le_comp`).  At equal numbers of events
+  this bound is at most the sum of the bounds of the two maps (`errBound_add_le`).
 * **A lumped level is an interpretation map**: if fine states of one cell have the same draws,
   landings and flags, the map to the cells commutes with `EventGameForm.lumpForm` of
-  `Trial/Levels/Hierarchy.lean` (`lumpMap_commutesOpen`).
+  `SafeAgents/Levels/Hierarchy.lean` (`lumpMap_commutesOpen`).
 
 `K` always names the scalars.
 -/

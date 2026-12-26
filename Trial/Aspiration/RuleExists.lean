@@ -1,19 +1,19 @@
-import Trial.Aspiration.RuleGuarantee
+import SafeAgents.Aspiration.RuleGuarantee
 
 /-!
-# Trial: A rule whose labels code the history reaches every aspiration that can be reached
+# A rule whose labels code the history reaches every aspiration that can be reached
 
-The statement `exists_rule` of `Trial/Aspiration/Rule.lean`, proved here unchanged.  **It does not
-carry its intended meaning.**  It asks only that the value of a rule with labels `Set V` lies in the
-aspiration; nothing asks that a label is an aspiration of the state where it is held.  So the
+The statement `exists_rule` of `SafeAgents/Aspiration/Rule.lean`, proved here unchanged.  **It does
+not carry its intended meaning.**  It asks only that the value of a rule with labels `Set V` lies in
+the aspiration; nothing asks that a label is an aspiration of the state where it is held.  So the
 labels can code the finitely many histories from `x₀`, and the statement is the guarantee
-(`Trial/Aspiration/RuleGuarantee.lean`) in another form: neither the family nor its convexity is
-needed (`exists_rule_of_meets`).
+(`SafeAgents/Aspiration/RuleGuarantee.lean`) in another form: neither the family nor its convexity
+is needed (`exists_rule_of_meets`).
 
 The intended statement, a rule that propagates its aspirations inside the family, is
-`ExistsPropagatingRule` (`Trial/Aspiration/RulePropagates.lean`).  It is false
+`ExistsPropagatingRule` (`SafeAgents/Aspiration/RulePropagates.lean`).  It is false
 (`not_existsPropagatingRule`, `Trial/Aspiration/RuleCounter.lean`) and holds with
-`SourceDetermined G` (`exists_rule_of_sourceDetermined`, `Trial/Aspiration/RuleRepair.lean`).
+`SourceDetermined G` (`exists_rule_of_sourceDetermined`, `SafeAgents/Aspiration/RuleRepair.lean`).
 
 * **Codes of histories.**  `AspRule.ofCode`, `ofCode_value`: a rule whose labels are codes of the
   histories has the value of the history-dependent policy.  `exists_code`: in a non-trivial vector
@@ -190,8 +190,8 @@ aspiration inside the family's set at `x₀` there is a rule, with labels `Set V
 the aspiration (task 9.2).  The statement was meant to say that the rule propagates inside the
 family, but it does not ask this: its proof (`exists_rule_of_meets`) codes the histories in the
 labels, and the convexity of the family is not used.  The statement with the intended meaning is
-`ExistsPropagatingRule` (`Trial/Aspiration/RulePropagates.lean`); it is false, and
-`exists_rule_of_sourceDetermined` is its repair (`Trial/Aspiration/RuleRepair.lean`).
+`ExistsPropagatingRule` (`SafeAgents/Aspiration/RulePropagates.lean`); it is false, and
+`exists_rule_of_sourceDetermined` is its repair (`SafeAgents/Aspiration/RuleRepair.lean`).
 
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
 * `V`: the vectors of values

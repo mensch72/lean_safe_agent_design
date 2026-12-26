@@ -1,7 +1,7 @@
 import Trial.AxiomPool.Trades
 
 /-!
-# Trades, for the orders that go through the lives (trial, for review)
+# Trades, for the orders that go through the lives
 
 The verdicts of `timeHumansChance` and `timeChanceHumans` on the axioms of `Trades.lean`. Without
 chance both go through the lives: first the long-term power of each life, then the step over the
@@ -17,7 +17,7 @@ trade.
 The verdicts of `timeChanceHumans` in the case `ξ = η ≠ θ`, where only chance can make a difference,
 are in `TradesChance.lean`.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Technical definition:
+Technical definition:
 `lowTotal`.
 -/
 

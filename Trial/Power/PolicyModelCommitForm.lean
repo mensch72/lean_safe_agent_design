@@ -2,7 +2,7 @@ import Trial.Power.PolicyModelCommit
 import Trial.Power.PolicyModelSwitch
 
 /-!
-# Commitments as a component of the state (trial; plan task 3.6)
+# Commitments as a component of the state (plan task 3.6)
 
 Decision 13: "commitments are state components that restrict availability (L3), a device separate
 from hypothetical policies".  Since the menu is a function of the label, a commitment restricts it

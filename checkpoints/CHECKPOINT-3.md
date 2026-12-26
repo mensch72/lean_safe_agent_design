@@ -57,7 +57,8 @@ players that do not observe the state. The example has no logarithms.
 * *A domain is a type of models* (`RoundModel`, `TickModel`, `SemiMarkovModel`). Test: the theorems
   of Section 1 range over all models of such a type, or of a stated part of it.
 * *A metric is an object*, a function of models (`GACObject` to `LPObject`), and an axiom a property
-  of objects. Test: the paper's formulas, with verdicts (`Trial/Power/Axioms/Paper*.lean`).
+  of objects. Test: the paper's formulas, with verdicts (`Power/Axioms/Paper*.lean` in `SafeAgents/`
+  and `Trial/`).
 * *Realisation lemmas* build models with given values (`profileN_realised`, `chain_realised`,
   `lottery_realised`). Test: the necessity theorems for PP and the levels above rest on them.
 * *The count* solves a linear system of the core (`HumanModel.trajCount`). Test: it is the integral

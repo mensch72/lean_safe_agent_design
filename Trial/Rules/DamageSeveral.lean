@@ -1,7 +1,7 @@
 import Trial.Rules.Damage
 
 /-!
-# Several harms: charged one by one, or together (trial)
+# Several harms: charged one by one, or together
 
 The robot is to avoid contributions to several harms. Each harm is a set of end states and has a
 strength, a number `b_j ≥ 0`. This file compares two ways to charge the robot for an action. Let
@@ -40,7 +40,7 @@ each set of end states is reached with the same probability (`NoInfluence`).
 * **`same_exclusion`**, **`free_exclusion`**: `OneHarm` and `OneByOne` can hold together with
   `SameDamage`, or with `SomeFree`, if and only if the robot has no influence on the end.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Nothing is chosen.
+Nothing is chosen.
 -/
 
 namespace SafeAgents.Constrained

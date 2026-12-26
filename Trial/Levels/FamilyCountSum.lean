@@ -3,7 +3,7 @@ import Mathlib.Topology.Algebra.Monoid
 import Trial.Levels.FamilyCountValue
 
 /-!
-# Trial: when the count of a family is a sum over sequences (plan task 6.1)
+# When the count of a family is a sum over sequences (plan task 6.1)
 
 The count of trajectory goals is a sum over sequences of waypoints. Where the description can pass
 from one model to another and back, sequences of any length occur and the sum can be infinite. The

@@ -2,7 +2,7 @@ import Trial.Power.Axioms.FirstIPVerdictZFaithful
 import Trial.Power.Axioms.FirstIPVerdictZEmpty
 
 /-!
-# Trial: The delay axiom for individual power may be asked only for relevant humans
+# The delay axiom for individual power may be asked only for relevant humans
 
 The laws of the record (`HumanModel.WF`) make the conditioned policy `H.cond h a` a policy only for
 humans that are relevant somewhere.  For another mover it may charge an action outside the menu,

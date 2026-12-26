@@ -1,8 +1,8 @@
-import Trial.AxiomPool.Others
-import Trial.AxiomPool.Trees
+import SafeAgents.AxiomPool.Others
+import SafeAgents.AxiomPool.Trees
 
 /-!
-# The pool of axioms: freedom of choice, lemmas (trial, for review)
+# The pool of axioms: freedom of choice, lemmas
 
 What the files `Options*.lean` share: sure outcomes and the greatest probability of an outcome under
 each operation on menus, goals that contain to stay, and three other metrics that some axioms
@@ -13,8 +13,7 @@ exclude.
 * `optionCount`, `lawCount`, `blind`: the number of options, the number of different options, and a
   metric for a human who takes each option with the same probability whatever the goal.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `sureOf`, `optionCount`, `lawCount`, `blind`.
+Definitions: `sureOf`, `optionCount`, `lawCount`, `blind`.
 -/
 
 namespace SafeAgents

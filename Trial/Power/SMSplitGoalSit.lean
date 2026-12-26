@@ -1,7 +1,7 @@
 import Trial.Power.SMSplitGoalUnit
 
 /-!
-# Trial: Splitting a wait with the goals kept: the split model and its laws
+# Splitting a wait with the goals kept: the split model and its laws
 
 `SMSplitGoal.gsit σ T` has the world, profile and times of `SMSplitExposure.splitSit σ T`, the
 humans, weights and goals of `σ` (false at the new states), the conditioned policies lifted as
@@ -75,7 +75,7 @@ noncomputable def gStart (σ : TimedSit ℝ) (T : ℝ) : SplitState σ.S σ.X �
   | .cutPre _ _ _ => false
   | .cutMid m => decide (CutMove σ T m)
 
-/-- **The split of `σ` at `T` with the record of `σ`** (a meaning for review).
+/-- **The split of `σ` at `T` with the record of `σ`**.
 
 * `σ`: the original timed situation
 * `T`: the absolute time at which waits are split

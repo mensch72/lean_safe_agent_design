@@ -3,7 +3,7 @@ import SafeAgents.Power.Axioms.SMLevels
 import SafeAgents.Power.Axioms.SMLevelsT
 
 /-!
-# Trial: relabelling on the SemiMarkov domain (plan task 3.3)
+# Relabelling on the SemiMarkov domain (plan task 3.3)
 
 Invariance under relabelling of the metrics as abstract objects on the timed part of the
 SemiMarkov domain, from the axioms that say what each level depends on.  The models of the
@@ -21,7 +21,7 @@ information states, the actions, the states and the goal labels.
   and (T1-w), `smAxiomRelabelT_of_axiomT1wEv`; L from T and (L1a),
   `smAxiomRelabelL_of_axiomL1aEv`; all at once, `smAxiomRelabel_chain`.
 
-## Choices to revisit (for review)
+## Choices to revisit
 
 * The levels P, T and L are read with unit weights, as the axioms (P1a), (T1-w) and (L1a) of the
   domain are.

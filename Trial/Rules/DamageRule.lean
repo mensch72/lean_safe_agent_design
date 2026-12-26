@@ -1,12 +1,12 @@
 import Trial.Rules.DamageSeveral
-import Trial.Rules.ProposalBoundsParts
+import SafeAgents.Rules.ProposalBoundsParts
 import Trial.Rules.ProposalKnownRule
 
 /-!
-# The proposed rule with several harms (trial)
+# The proposed rule with several harms
 
-The proposed rule (`Trial/Rules/Proposal.lean`) lowers the score of an action by its contribution to
-harm. With several harms the contribution can be charged one by one or together
+The proposed rule (`SafeAgents/Rules/Proposal.lean`) lowers the score of an action by its
+contribution to harm. With several harms the contribution can be charged one by one or together
 (`Trial/Rules/DamageSeveral.lean`). This file says what each version gives.
 
 * **Exactly one behaviour** (`several_exactly_one`, `several_own_exactly_one`): as for one harm,
@@ -25,11 +25,11 @@ harm. With several harms the contribution can be charged one by one or together
     get smaller when `b_R` grows. An example in which this matters is in
     `Trial/Rules/DamageExample.lean`.
 * **If the later choices of the robot are taken as they will be** (the second reading of
-  `Trial/Rules/Proposal.lean`), it makes no difference whether the harms are charged one by one or
-  together: the same behaviours follow the rule (`given_same`). The two charges differ by a number
-  that is the same for all actions, and such a number never matters (`obeys_shift`).
+  `SafeAgents/Rules/Proposal.lean`), it makes no difference whether the harms are charged one by one
+  or together: the same behaviours follow the rule (`given_same`). The two charges differ by a
+  number that is the same for all actions, and such a number never matters (`obeys_shift`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Nothing is chosen.
+Nothing is chosen.
 -/
 
 namespace SafeAgents.Constrained
@@ -398,7 +398,7 @@ noncomputable def givenAll (l : Harms St) (π : St → FinDist ℝ Ar) (s : St) 
 
 end defs
 
-/-- For one harm this is the second reading of `Trial/Rules/Proposal.lean`.
+/-- For one harm this is the second reading of `SafeAgents/Rules/Proposal.lean`.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
   humans' actions, the goals of the humans, the types that the principal may have (implicit)

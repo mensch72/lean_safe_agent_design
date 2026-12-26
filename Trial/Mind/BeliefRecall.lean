@@ -1,7 +1,7 @@
-import Trial.Mind.Belief
+import SafeAgents.Mind.Belief
 
 /-!
-# Trial: An AI player whose memory is all that it has seen has perfect recall
+# An AI player whose memory is all that it has seen has perfect recall
 
 `perfectRecall_of_recordsView`: on the form of route I whose memory is the view, shown to the AI
 player `r` alone, a sensor that shows `r` its own play gives `r` perfect recall and no

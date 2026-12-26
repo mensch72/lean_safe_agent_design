@@ -1,658 +1,658 @@
-Ambiguity/ForwardEx	needed		the reduction of Hidden does not carry over to responsibility
-Ambiguity/Hidden	version		which of several models is right is not known; WorstCase treats each move separately
-Ambiguity/PowerEx	example
-Ambiguity/RobustEx	needed		no policy is best from both states; the minimum at each state gives other numbers
-Ambiguity/WorstCase	version		each move resolved separately; Hidden treats one choice for the whole play
-Analyst/Compose	version		the bound of Misspec for a model reached through a level in between
-Analyst/MisspecCount	version		other forms of the bound in Misspec; natural exponents
-Analyst/RealExp	version		MisspecCount has natural exponents
-Analyst/Several	version		for a family of AI players what Mind.withMind is for one
-Analyst/SeveralEx	example
-Analyst/TwoAI	example		one message changes what one of the two does
-Aspiration/RuleCounter	needed		refutes the claim `ExistsPropagatingRule` of RulePropagates; RuleRepair repairs it
-Aspiration/RuleExists	version		says less than was intended; RuleRepair has the intended claim, with one more hypothesis
-Aspiration/SetValuedCounter	needed
-Aspiration/SetValuedJoint	tools		second part of the proof in SetValuedLemma1
-Aspiration/SetValuedLemma1	version
-Aspiration/SetValuedMarkov	tools		first part of the proof in SetValuedLemma1
-AxiomPool/AcrossHumans	verdicts
-AxiomPool/AddBits	verdicts		another metric, which fails axioms that hold for all three orders
-AxiomPool/Agree	link		two orders agree if their two exponents are equal
-AxiomPool/Chance	verdicts
-AxiomPool/ChanceFates	verdicts
-AxiomPool/ChanceHumans	verdicts
-AxiomPool/ChanceLemmas	tools
-AxiomPool/ChannelsCoordinates	verdicts		for a continuum of outcomes; with an example where the volumes do not go along
-AxiomPool/ChannelsEnds	verdicts		the note's metric also counts what lies on the way
-AxiomPool/ChannelsMeaning	verdicts		one round, information, guesses, goals attained; several rounds: GeneralRoundsNumbers
-AxiomPool/ChannelsMixtures	verdicts		one round; one of its axioms for several rounds: GeneralRoundsChange
-AxiomPool/ChannelsSplit	verdicts		one round; several rounds: GeneralRoundsSplit
-AxiomPool/Compare	tools
-AxiomPool/FutureLives	verdicts
-AxiomPool/FutureRates	verdicts		sure courses of events; with chance: GeneralStretches
-AxiomPool/GeneralBirths	verdicts		axioms of BirthsMoment, stated over time and with chance
-AxiomPool/GeneralLives	verdicts		four earlier axioms with chance; the earlier ones follow
-AxiomPool/GeneralRounds	tools		carries verdicts between one round and several
-AxiomPool/GeneralRoundsChange	verdicts		states an axiom of ChannelsMixtures for several rounds
-AxiomPool/GeneralRoundsChannels	verdicts		states axioms of Channels and ChannelsLoss for several rounds
-AxiomPool/GeneralRoundsEnds	verdicts		compares this version with the note's metric on the axioms of GeneralRoundsNumbers
-AxiomPool/GeneralRoundsNumbers	verdicts		states axioms of ChannelsNumbers and ChannelsMeaning for several rounds
-AxiomPool/GeneralRoundsSplit	verdicts		states axioms of ChannelsSplit and ChannelsNumbers for several rounds
-AxiomPool/GeneralStretchLaws	verdicts		axioms of Stretches and GeneralStretches for random stretches
-AxiomPool/GeneralStretches	verdicts		axioms of Stretches and FutureRates with chance; the earlier ones follow
-AxiomPool/GeneralTimes	verdicts		axioms of OverTime and Recursion with chance; the earlier ones follow
-AxiomPool/KeepOpen	verdicts		compares two actions of the robot, for several humans
-AxiomPool/LaterLives	verdicts
-AxiomPool/Newborn	verdicts		who is counted: six axioms, four rules
-AxiomPool/Options	verdicts		one axiom gives seven others
-AxiomPool/OptionsActs	verdicts		two versions of the note's metric side by side
-AxiomPool/OptionsActsMore	verdicts
-AxiomPool/OptionsApart	verdicts
-AxiomPool/OptionsChance	verdicts
-AxiomPool/OptionsDifference	verdicts		sharpens a verdict of OptionsWidths to an exact condition
-AxiomPool/OptionsGoals	verdicts
-AxiomPool/OptionsLemmas	tools
-AxiomPool/OptionsNamed	verdicts		the default of the note; the other Options files treat goals on the landing only
-AxiomPool/OptionsNamedMore	verdicts
-AxiomPool/OptionsPrevent	verdicts		extends a verdict of OptionsWidths to outcomes with volumes and times
-AxiomPool/OptionsRedundant	verdicts
-AxiomPool/OptionsWidths	verdicts		OptionsPrevent and OptionsDifference extend two of the verdicts
-AxiomPool/Orders	version		definitions: three orders side by side, the note's metric is one of them
-AxiomPool/OrdersCompared	link		which order gives more power, by the exponents
-AxiomPool/Others	verdicts
-AxiomPool/OthersJoined	verdicts		coalitions and annexations, seen from the power of all humans together
-AxiomPool/OverTime	verdicts		sure courses of events; with chance: GeneralTimes, GeneralLives
-AxiomPool/OwnTrade	verdicts
-AxiomPool/Recursion	verdicts		states the axioms; the table is proved in RecursionVerdicts
-AxiomPool/RecursionLemmas	tools		for Recursion
-AxiomPool/RecursionVerdicts	verdicts		proves the table in Recursion
-AxiomPool/Rewriting	verdicts
-AxiomPool/Rounds	verdicts
-AxiomPool/RoundsAfter	verdicts
-AxiomPool/RoundsBehaviour	verdicts
-AxiomPool/RoundsCopies	verdicts
-AxiomPool/RoundsPlans	tools		defines metrics that read goals and options only
-AxiomPool/RoundsSeeing	verdicts
-AxiomPool/RoundsTime	verdicts
-AxiomPool/RoundsTogether	verdicts
-AxiomPool/ShortList	version		characterisation of the note's formula for one round, by four axioms
-AxiomPool/ShortListMenus	version		characterisation of the ranking of menus, by three axioms; also: each is needed
-AxiomPool/ShortListNeeded	needed		also: a fifth axiom gives the range of the exponent above 1
-AxiomPool/Stretches	verdicts		sure courses of events; with chance: GeneralStretches
-AxiomPool/Trades	verdicts
-AxiomPool/TradesChance	verdicts		the case that TradesLives leaves open
-AxiomPool/TradesLives	verdicts
-AxiomPool/Transfers	verdicts
-AxiomPool/TransfersLives	verdicts
-AxiomPool/TwoWorlds	tools		the counterexamples of Trades and KeepOpen
-Examples/Design	needed		e.g. the options of a model do not determine its count; also a rule that is not optimal
-Examples/EvalRemedy	example		the evaluators are in the core now; only their checks on the grid are left here
-Examples/Grid	example
-Examples/PowerCount	tools		countPower is powerCount of IPPointwise with the capability as an input; the rest only here
-Examples/PowerPolicy	example		exponent 2, and the robot's action matters, unlike in PowerRound
-Examples/PowerPolicyModel	example		for PowerPolicy
-Examples/PowerRound	example
-Examples/PowerRoundPaper	example		exponent 1, the paper asks for more than 1; its definitions serve PowerPolicy
-Examples/PowerRoundWF	example		for PowerRound
-GameTheoryBridge	link
-GoalFree/Bent	link		the case of order 1; BetweenBent has the whole family and uses this file
-GoalFree/BetweenBent	link		each metric of the family is the regularised empowerment with a price for luck
-GoalFree/BitsNeeded	needed		four of the six axioms
-GoalFree/BitsNeededNoise	needed
-GoalFree/BitsNeededPlans	needed		with the final theorem for all six
-GoalFree/CapacityOrders	link		for ζ = 1 the metrics between empowerment and individual power are capacities of orders above 1
-GoalFree/CommonLot	verdicts		what the draw of a public lot does to the power of all, for metrics of every order
-GoalFree/Guess	tools		for Floor, Revelation and others
-GoalFree/HierEndless	version		characterisation without goals for plays that may never end
-GoalFree/HierEndlessUnique	version		the same with exactly one choice of the numbers
-GoalFree/HierNeeded	needed		final theorem for the seventeen conditions
-GoalFree/LotStrict	verdicts		strict version of a verdict in GoalFree/Family: when exactly the average falls
-GoalFree/LowPower	version		further metrics that meet the common axioms, orders below 0
-GoalFree/Needed	needed		four of the five axioms
-GoalFree/NeededPlans	needed		the fifth axiom; the others are in GoalFree/Needed
-GoalFree/OnePlan	example		negative values of both metrics for a single uncertain plan
-GoalFree/OrderLoss	verdicts		a metric takes the mean of one order only; for orders but 0 and 1 the cost of a lot varies
-GoalFree/OrdersBelow	tools		for LowPower
-GoalFree/PeopleNeededLists	needed		people_needed: for every metric for one human under which unrelated outlooks add up
-GoalFree/ProspectsAgree	tools		main step of the characterisation in ProspectsFamilyIff
-GoalFree/ProspectsBits	needed		impossibility result; ProspectsFamily uses its lemmas
-GoalFree/ProspectsFamily	version		definitions; the characterisation is in ProspectsFamilyIff
-GoalFree/ProspectsFamilyAxioms	tools		for ProspectsFamilyList
-GoalFree/ProspectsFamilyIff	version		list of the whole family, on the larger domain with random times
-GoalFree/ProspectsFamilyLimits	tools		for ProspectsFamilyIff
-GoalFree/ProspectsFamilyList	version		the easier half of the characterisation in ProspectsFamilyIff
-GoalFree/ProspectsFamilyLoss	verdicts		consequences of the axioms: formulas for a chance to fail and a random wait
-GoalFree/ProspectsFamilyNeeded	needed		five of the six axioms
-GoalFree/ProspectsFamilyOrder	link		the metrics grow with their order and tend to the individual power
-GoalFree/ProspectsFamilyPeople	version
-GoalFree/ProspectsNeeded	needed		three of the five axioms; the one on further plans: ProspectsNeededPlans
-GoalFree/ProspectsNeededList	needed		also: three of the twenty conditions follow from the others
-GoalFree/ProspectsNeededPeople	needed		for every metric for one human under which unrelated outlooks add up
-GoalFree/ProspectsNeededPlans	needed
-GoalFree/ProspectsNet	tools		for ProspectsAgree
-GoalFree/ProspectsRows	tools		for ProspectsFamily
-GoalFree/ProspectsSlots	tools		for ProspectsAgree
-GoalFree/RegularisedMore	verdicts
-GoalFree/RevealingPower	link
-GoalFree/Revelation	link		bounds from the goal-revelation paper, for situations
-GoalFree/Veil	verdicts		the veil axiom holds exactly if the mean after a lot has the order −ξ
-GoalFree/Wide	version		outcomes in any measurable space: definitions and the list with six axioms
-GoalFree/WideBeyond	needed		both conditions of WideIff (finite volume, bounded densities) are needed
-GoalFree/WideBounded	tools		the class of prospects on which WideIff holds
-GoalFree/WideCells	tools		for Wide and WideForm
-GoalFree/WideExample	example		the power is log₂(1/error) + (1/ζ) log₂(length)
-GoalFree/WideFinite	tools		for WideIff: the theorem for finitely many outcomes applies there
-GoalFree/WideFive	version		the five axioms asked of any outcomes; the easier half of WideIff
-GoalFree/WideForm	version		characterisation with a sixth axiom, on all prospects with any outcomes
-GoalFree/WideIff	version		characterisation with five axioms, for finite volume and bounded densities
-GoalFree/WideNoise	tools		the first of the five axioms for the metric, used by WideFive
-GoalFree/WideNow	tools		for WideUpper
-GoalFree/WideOps	tools		definitions of the constructions that the axioms speak of
-GoalFree/WideUpper	tools		the harder half of the characterisation in WideIff
-GoalFree/WideWaits	tools		for WideUpper
-Groups/GroupInfoEx	example
-Groups/Pooling	version
-Groups/PoolingEx	example
-Levels/DiscreteClocks	link		error bounds between moves one at a time and moves in one step
-Levels/DiscreteClocksEx	example		the bound of DiscreteClocks has the right order; also refutes a claim on its constant
-Levels/DiscreteCount	needed		refutes that the error of the count goes to 0 with the length of the steps
-Levels/DiscreteTV	tools
-Levels/Entity	link		definitions of what it means that an entity acts for its members, and brackets
-Levels/EntityBirths	version		EntityValue treats one moment, this file lives over time
-Levels/EntityBounds	link
-Levels/EntityCount	link
-Levels/EntityLeast	link
-Levels/EntityRelay	tools		any number of moves of members in place of one move of the player
-Levels/EntityRelayEx	example		shows that the inequality of EntityRelayRisk can be strict
-Levels/EntityRelayOne	link
-Levels/EntityRelayRaise	link		the variant 1 of the responsibility library
-Levels/EntityRelayRisk	link		the variant 3 of the responsibility library
-Levels/EntityRelaySure	link		whatever the members know; the variant 0 of the responsibility library
-Levels/EntityResp	link		one move in place of two; EntityRelay treats any number of moves
-Levels/EntityRisk	tools		the variant 3 of the responsibility library; for EntityRelayRisk
-Levels/EntityRounds	tools		the conclusions are in EntityRoundsUse
-Levels/EntityRoundsTree	tools		the conclusions are in EntityRoundsUse
-Levels/EntityRoundsUse	link
-Levels/EntityStream	version		for the two orders that begin with the time of each life; other orders in EntityValue
-Levels/EntityTeam	link
-Levels/EntityTeamEx	needed		no bound on the difference in EntityTeam
-Levels/EntityValue	version
-Levels/Family	tools		all files of the topic use it; also: two ways to join the models give one value
-Levels/FamilyCompound	link
-Levels/FamilyCompoundCount	link		the metric of Power/CompoundMetric
-Levels/FamilyConsistent	version		every real state is described rightly; FamilyMean asks this only in the mean
-Levels/FamilyContained	version		bounds with finite play; for counts whose links lead back see FamilyCountBounds
-Levels/FamilyCount	link		they agree for all rows exactly if the entry state is certain
-Levels/FamilyCountBounds	version		no finite play is asked for, so links may lead back
-Levels/FamilyCountGoals	link
-Levels/FamilyCountLoops	needed
-Levels/FamilyCountRead	link		also refutes a reading of the first way of counting
-Levels/FamilyCountSum	version
-Levels/FamilyCountValue	link
-Levels/FamilyCycle	example
-Levels/FamilyData	tools		for FamilyDataRows
-Levels/FamilyDataRows	version		also: landing and waiting time apart are not enough
-Levels/FamilyExamples	example
-Levels/FamilyExamplesStep	example		also general: replacing the step and handing over give the same value
-Levels/FamilyMean	version		also: right landing laws alone are not enough
-Levels/FamilyPosed	version		exact conditions for exactly one value; used by most files of the topic
-Levels/FamilySide	version
-Levels/FamilyStep	link		how a game form gives a model of a family; hand-overs at a step instead of a state
-Levels/HierarchyOptionsExMean	example
-Levels/HierarchyOptionsMem	version		another reading of the behaviour that a policy over options induces, without an added move
-Levels/HierarchyOptionsWF	verdicts		checks of the definitions in HierarchyOptions; no file uses it
-Levels/HierarchyWF	verdicts		check of the definition in Hierarchy; no file uses it
-Levels/HierarchyWeight	tools
-Levels/UpdateAccum	version		to keep the old bound beside the new one always narrows; to replace it need not (UpdateDrop)
-Levels/UpdateDrop	needed
-Levels/UpdateStep	version		one refined step; UpdateAccum treats several
-Measurable/FlowModel	verdicts		the four properties are defined in Occupation; no file uses it
-Measurable/LongTerm	link		the integral over time equals the discounted sum over the stays between events
-Measurable/Occupation	tools		also: a bounded rate of events excludes infinitely many events in finite time
-Measurable/OccupationNot	needed		the properties are defined in Occupation
-Measurable/ProofsLaws	verdicts		proofs of three statements of Stated; no file uses it
-Measurable/ProofsValue	tools		for the example in WalkForm
-Measurable/TruncateHazard	version		TruncateHorizon has a fixed time horizon instead
-Measurable/WalkForm	example
-Measurable/WalkPower	example
-Mind/BeliefRecall	verdicts
-Mind/CodeDepth	version
-Mind/CodeFinite	tools
-Mind/CodeFixedPointEx	example
-Mind/CodeOrder	version		also: the hypothesis RefersBelow of Code holds only if there is no code at all
-Mind/Embedded	version		the memory as a part of the state of the world, with a small exact example
-Mind/HypothesesEx	example		shows that the inequality of HypothesesMean can be strict
-Mind/HypothesesMean	link
-Mind/HypothesesReal	link		the inequality of HypothesesMean (natural exponents) for real exponents at least 1
-Mind/InferenceBayes	link		shows that this player meets the hypotheses of InferenceFixed
-Mind/InferenceCounter	needed		the claims that hold are in InferenceFixed
-Mind/InferenceFixed	link		a general form and three sets of hypotheses side by side
-Mind/InferenceFuel	tools		for InferenceFixed
-Mind/InferenceRealHuman	version		with an example of looking against going
-Mind/InferenceRule	link		for a rule that reads its values, where InferenceFixed treats a fixed plan
-Mind/InferenceSelf	link		beside InferenceBayes; also: it fails if the self-model excludes the action played
-Mind/InferenceTower	tools
-Mind/Satisfice	version		main result of three files; applies the guarantee for aspirations in Aspiration/RuleGuarantee
-Mind/SatisficeEx	example
-Mind/SatisficeLength	tools		for Satisfice
-Mind/SatisficeMacro	link		about aspirations (namespace Aspiration), not about active inference
-Mind/ShareEvent	version		ShareAgree with the likelihood that the filter gives, and two ways of sharing
-Mind/ShareEventEx	example
-Models/Discount	example		the definitions are in `SafeAgents/Models/Discount.lean`
-Models/GoalExamples	example
-Models/Reorder	tools		one pair, movers independent; a case of IsHiddenSwapAt in ReorderSwap (isHiddenSwapAt)
-Models/ReorderChain	tools
-Models/ReorderClosure	tools		any number of swaps; what the metrics do is in ReorderMetrics
-Models/ReorderGoals	verdicts
-Models/ReorderMetrics	verdicts		false for all linear metrics (counterexample), true for goal-attainment capability
-Models/ReorderPerm	verdicts		any number of players in one event
-Models/ReorderSwap	tools		the general relation between two such models
-Parallel/Clocks	needed		what holds is in SafeAgents/Models/Domains/Parallel/Clocks
-Parallel/Examples	example
-Parallel/OffMenu	needed		refutes three claims each of TickProduct and SemiMarkovProduct
-Parallel/OriginalCap	needed		if no wait has a discount above 1 the claim holds: SafeAgents/Power/Axioms/ParUnitCap
-Parallel/Product	needed		what holds is in SafeAgents/Models/Domains/Parallel/Product
-Parallel/Relations	needed		refutes four claims; its positive theorems wrap those of ParSyncRoundMain and ParPathTimeSampling
-Parallel/SemiMarkovProduct	needed		the claims of TickProduct, for real times
-Parallel/StuckEvent	needed		used by Relations
-Parallel/SubMoveWait	needed		refutes the repaired claim ParAGacDecidedOfWaypointEnd of Relations
-Parallel/TickProduct	needed		what holds is in SafeAgents/Models/Domains/Parallel/TickProduct
-Parallel/UnitDiscount	covered	SafeAgents.parA_gac_pair_ge_of_waypointEnd_of_subUnit	the theorem named asks for less; here also the check that the counterexample to the original claim is outside
-Power/AdversaryPlayers	version		over all players, or over the AI players only; an example shows that they differ
-Power/Axioms/Counters	needed
-Power/Axioms/Findings	verdicts
-Power/Axioms/FirstIP34E	version		for the paper's capability; proves the last claim of FirstTheorems
-Power/Axioms/FirstIPVerdict	needed		under hypotheses that are theorems now; FirstIPVerdictUncond drops them and uses this file
-Power/Axioms/FirstIPVerdictUncond	needed		the final form of the verdicts of FirstIPVerdict
-Power/Axioms/FirstIPVerdictZCap	needed
-Power/Axioms/FirstIPVerdictZEmpty	needed		`FirstTheoremIPZFaithful` is the repair with content
-Power/Axioms/FirstIPVerdictZFaithful	version		states the axioms and the claim; the proof is in FirstIPVerdictZMain
-Power/Axioms/FirstIPVerdictZGadget	tools		used in FirstIPVerdictZProof
-Power/Axioms/FirstIPVerdictZMain	version
-Power/Axioms/FirstIPVerdictZProof	tools		used in FirstIPVerdictZMain
-Power/Axioms/FirstIPVerdictZRec	tools		its domain is used further; its claim is empty, the later form is `FirstTheoremIPZFaithful`
-Power/Axioms/FirstIPVerdictZSat	verdicts		so the theorem of FirstIPVerdictZMain is not empty
-Power/Axioms/FirstIPVerdictZSub	needed
-Power/Axioms/FirstIPVerdictZWait	needed
-Power/Axioms/FirstLNecPaper	verdicts		so `firstL_forms_not_selected` is not empty
-Power/Axioms/FirstPRound	needed		the repair is `FirstTheoremPRoundMeanNonneg` in SafeAgents/Power/Axioms/FirstPRoundMean.lean
-Power/Axioms/FirstPRoundPaper	needed		its two hypotheses are theorems now, so the claim is false outright; uses FirstPRound
-Power/Axioms/FirstTRound	needed		the repair is `FirstTheoremTRoundSC` in SafeAgents/Power/Axioms/FirstTSC.lean
-Power/Axioms/FirstTheorems	tools		states three claims: two refuted in FirstIPVerdictUncond, one proved in FirstIP34E
-Power/Axioms/PaperP	verdicts
-Power/Axioms/PaperT8b	verdicts		a corollary of `PaperTLTerminal` in Findings
-Power/Axioms/Parallel	tools		its two claims hold emptily; the later form is `FirstTheoremIPZFaithful`
-Power/Axioms/SumForm	verdicts
-Power/Bases	needed		the definitions are in `SafeAgents/Power/Axioms/Bases.lean`, the repair in BasesMin.lean
-Power/BirthsMoment	version		definitions of the versions and axioms; one impossibility theorem on the critical level
-Power/BirthsMomentMean	verdicts
-Power/BirthsMomentTable	verdicts		the lemmas behind the tables in BirthsMomentVerdicts
-Power/BirthsMomentVerdicts	verdicts
-Power/BirthsTime	version		definitions of the rules of counting and the axioms; first facts on all rules
-Power/BirthsTimeHier	link		every course of events occurs in a hierarchy, so the counterexamples hold there too
-Power/BirthsTimeVerdicts	verdicts
-Power/CertEquivConsistent	version
-Power/CertEquivRule	version
-Power/CompoundCut	verdicts
-Power/CompoundGeneric	version		another axiom: a random split of waypoints must not change the expected count
-Power/CompoundGoals	link		recursive count = sum over goals; three files use it
-Power/CompoundH1Not	needed		counterexample to a claim of the public note
-Power/CompoundRefine	tools		for CompoundVerdicts
-Power/CompoundSame	needed		without this condition two actions with the same consequence can get different values
-Power/CompoundSingle	link		also: the only function that solves the equations of the count of one model
-Power/CompoundSplitAct	link		derives the neutrality of hand-overs from the axiom on splitting an action
-Power/CompoundVerdicts	verdicts
-Power/CountAct	version
-Power/CountActLink	link		the split at any depth of a tree; unit weights give the count of the Round domain
-Power/CountActModel	version		trees are in CountActTree; the aim probability with several robots stands only here
-Power/CountActTree	version
-Power/CountInfo	version		beside the reading with observed states in CountInfoObs
-Power/CountInfoBelief	verdicts
-Power/CountInfoBlind	version		gives the recursion; the count that solves it is in CountInfoCell
-Power/CountInfoC1	version
-Power/CountInfoCell	version
-Power/CountInfoChain	tools
-Power/CountInfoFork	tools		the models of the proof in CountInfoRec
-Power/CountInfoLinear	verdicts		together with CountInfoRec: exactly for exponent 1
-Power/CountInfoObs	version		beside the reading with world states in CountInfo
-Power/CountInfoPaths	tools		for CountInfoC1
-Power/CountInfoRec	needed		no count meets both axioms for another exponent
-Power/CountInfoTree	tools		for CountInfoC1
-Power/CountKindRobots	version		count theorem = firstTheoremCountGraphN2 with joint actions; only lemma isPolicy_robots is new
-Power/CountKindSplit	tools		the counts of such a round are in CountKindSplitCount
-Power/CountKindSplitCount	verdicts
-Power/CountRand	version		two rules side by side: chance over the wait, or the capability of the wait
-Power/CountRandCap	version		gives the same rule as the axiom on chance in CountRand
-Power/CountRandSplit	verdicts		so this axiom does not decide between the two rules
-Power/CountSM	tools		definitions only; the theorem is in CountSMUnique
-Power/CountSMCounts	tools		definitions of the counts, with their recursions
-Power/CountSMFirst	version		gives the two functions of the wait; CountSMUnique adds that the count is the only one
-Power/CountSMReadings	verdicts
-Power/CountSMUnique	version
-Power/Data	tools		Levels/Entity uses its helpers on policies
-Power/DecisionFormsClosed	version		the characterisations of DecisionFormsCost without positive probabilities
-Power/DecisionFormsLaw	version
-Power/DecisionVerdicts	verdicts
-Power/DecisionVerdictsTwo	needed		DecisionForms and DecisionFormsCost need at least three actions
-Power/Embedding	link
-Power/EmbeddingOcc	link		over any ordered field; SafeAgents/Power/EmbeddingOcc.lean has the real numbers
-Power/EndlessExample	example		count and long-term power in closed form; when the count is finite
-Power/EndlessLow	link		where time runs on, the limit over cut plays is the only bounded solution
-Power/I6nI2aNot	needed
-Power/IPPointwise	tools
-Power/IPPointwiseGen	version
-Power/IPPointwiseLog	tools		used by TrajCountPower
-Power/IPPointwiseRound	version		pointwise, used by no file; `SafeAgents.firstP_ip_nonneg` has it from the capability axioms
-Power/LPBellman	covered	SafeAgents.RoundModel.lpBellman_paper_signed	its last theorem is the one named; its definitions `longCost` and `actionCost` are used further
-Power/LevelCEnd	version		states the empty claims of LevelCSelection, TickReadings, SemiMarkovReadings anew
-Power/LevelCSelection	verdicts		its 25 claims on the form hold emptily; LevelCEnd states them anew, steps read at the event's end
-Power/LimitI	verdicts
-Power/LimitPTL	verdicts
-Power/Operations	needed		the definitions are in `SafeAgents/Models/Domains/Operations.lean`
-Power/OperationsProdCounter	needed		the example behind `IsRound.not_prodNextWaypointAt` in Operations
-Power/P5aExpClaims	version
-Power/PaperResultsCor1	version
-Power/PaperResultsMenuNearest	needed
-Power/PolicyModelBinding	version		if power is evaluated under models that read capability only
-Power/PolicyModelChange	version		the change is an index of the capability; in PolicyModelSwitch the state shows it
-Power/PolicyModelChangeBinding	version		the theorem of PolicyModelBinding with a change at a rate per unit of time
-Power/PolicyModelChangeLaws	tools
-Power/PolicyModelCommit	covered	SafeAgents.bindingGainsNothing	PolicyModelCommit; PolicyModelBinding; two files use its definition `ofRuleOn`
-Power/PolicyModelCommitForm	version
-Power/PolicyModelFlagForm	link		the change as an index of the capability, or as a component of the state
-Power/PolicyModelJoint	tools
-Power/PolicyModelRoundSwitch	link		agrees if the change is drawn once per round, not if at every move
-Power/PolicyModelRoundSwitchData	tools
-Power/PolicyModelRoundSwitchEvil	version
-Power/PolicyModelRoundSwitchLevels	link
-Power/PolicyModelRoundSwitchPath	needed		refutes three claims
-Power/PolicyModelRoundSwitchRounds	tools
-Power/PolicyModelRoundSwitchValues	link		between the joint backward induction and the Round domain
-Power/PolicyModelSwitch	version		defines the switching policy and the adversary of an aim
-Power/PolicyModelTree1	needed		a condition of `bindingGainsNothing` (PolicyModelBinding) cannot be left out
-Power/PolicyModelTree1Change	needed		a condition of `bindingGainsNothing_change` cannot be left out
-Power/PolicyModelTree1Commit	needed
-Power/PolicyModelVolume	version
-Power/RandNeeded	needed		also tools for the two files that follow it (RandNeededRules, RandNeededChance)
-Power/RandNeededChance	needed
-Power/RandNeededCount	version		25 conditions in place of 28; three of them follow from the others
-Power/RandNeededCountFam	tools		for the examples in RandNeededCountRivals
-Power/RandNeededCountFan	tools		carries examples from data to hierarchies, for RandNeededCountHier
-Power/RandNeededCountHier	needed		final theorem on the independence of the 25 conditions, for metrics on hierarchies
-Power/RandNeededCountList	needed		the same on the level of functions of the data
-Power/RandNeededCountRead	tools		for the examples in RandNeededCountRivals
-Power/RandNeededCountRivals	needed		examples for 11 of the 25 conditions
-Power/RandNeededCountSure	needed		two examples for sure waits fail for random ones; one axiom is needed only in some wordings
-Power/RandNeededCuts	version		the shortest list for one move: the clause on two chance moves and the steady state left out
-Power/RandNeededMix	tools		for RandNeededCuts
-Power/RandNeededRules	needed
-Power/RandNeededSteady	version		a shorter list for one move, with a characterisation
-Power/Relabel	tools		defines the relation; every linear metric is invariant
-Power/RelabelCountW	version
-Power/RelabelLevels	verdicts		the forms of the paper meet the axioms of invariance
-Power/RelabelModels	tools		defines the relation for whole models; goal-attainment capability is invariant
-Power/RelabelModelsClosure	verdicts		a check of the definition: "relabelled" is an equivalence relation; no file uses it
-Power/RelabelPath	tools
-Power/RelabelReader	needed
-Power/RelabelRound	version		invariance at each level follows from what the level depends on
-Power/RelabelRoundClosure	tools
-Power/RelabelRoundCount	tools		its theorem is the case of trees of roundAxiomRelabelCount_of_axiomCN1_dag
-Power/RelabelRoundTL	version
-Power/RelabelSM	version
-Power/RelabelTick	version
-Power/RelabelTraj	verdicts
-Power/RelabelUnique	verdicts		a check of the definition: there is exactly one relabelled model; no file uses it
-Power/Round	example		the definitions are in `SafeAgents/Models/Round.lean`
-Power/RoundCopy	verdicts		the axiom is `AxiomRoundCopy` in `SafeAgents/Power/Axioms/RoundCopy.lean`
-Power/SMCounter	needed		SMCounterP4 completes the disproof
-Power/SMCounterP4	needed		the final form of the verdict of SMCounter; its hypotheses are theorems now
-Power/SMCounterWF	needed		also follows from SMCounterP4: this variant implies the claim that is false there
-Power/SMFirstIP	needed		the repairs `SMFirstTheoremIPSepC01`, `SMFirstTheoremIPC01` are proved in the core library
-Power/SMFirstTEv	needed		the first two of its three theorems are proved without the hypothesis in SMFirstTEvClaim
-Power/SMInstClaims	needed
-Power/SMInstTCoupled	tools		SMInstTCoupledEx has the results on them
-Power/SMInstTCoupledEx	needed
-Power/SMLevels	tools		states three claims, all false (SMFirstIP, SMCounterP4); their repairs are in the core library
-Power/SMSplitGoal	needed		defines the splits that the other SMSplitGoal files use; SMSplitGoalVerdict has the repairs
-Power/SMSplitGoalCover	tools		used in SMSplitGoalVerdict
-Power/SMSplitGoalGac	tools		used in SMSplitGoalVerdict
-Power/SMSplitGoalSit	tools
-Power/SMSplitGoalUnit	tools		states the repaired claims; the proofs are in SMSplitGoalVerdict
-Power/SMSplitGoalVerdict	version		proves the claims of SMSplitGoalUnit
-Power/SemiMarkovExamples	example
-Power/SemiMarkovMetric	link		the characterisation for any law of durations, read on models of the SemiMarkov domain
-Power/SemiMarkovReadings	tools		its five claims are decided in LevelCEnd, I6nI2aNot, P5aExpClaims and Z2Empty
-Power/SemiMarkovWay	link		the reading of such a model as a hierarchy, used by SemiMarkovMetric
-Power/Shape	example		tests, not metrics; Examples/Design uses its joint recursion
-Power/TickExamples	example
-Power/TickReadings	tools		its five claims are decided in LevelCEnd, I6nI2aNot, P5aExpClaims and Z2Empty
-Power/TrajCount	tools		definitions; its powContribution is goalContribution of IPPointwiseGen, another name
-Power/TrajCountAgree	link		recursion against integral over goals; natural exponent, any contribution function
-Power/TrajCountAxioms	verdicts		mostly TrajCountGoalAxioms applied to trajectory goals; the scaling of capabilities stands only here
-Power/TrajCountAxiomsNot	needed
-Power/TrajCountGoalAxioms	verdicts
-Power/TrajCountGraph	tools
-Power/TrajCountListed	link
-Power/TrajCountPower	link
-Power/TrajCountReal	link		from TrajCountAgree, for the contribution with a real exponent
-Power/TrajCountRound	link
-Power/TrajCountRoundPower	link
-Power/TrajCountSmallTrees	tools		for the counterexamples in TrajCountAxiomsNot
-Power/TrajCountTree	link
-Power/TrajCountTreeModel	example		a check that the hypotheses of the tree theorems can hold together
-Power/WeightedLives	verdicts		two readings of the axiom; the one for humans is equivalent to the split of a player
-Power/WeightedLivesOrder	link		people first or moments first: the same for equal exponents; verdicts on anonymity
-Power/WholeAggRivals	needed
-Power/WholeCountCap	version		the twelve axioms with one axiom in place of four; same counts
-Power/WholeCountCopies	version		one axiom replaced: how the split of an action in two copies counts
-Power/WholeCountExcept	needed		the examples for WholeCountIndep
-Power/WholeCountIndep	needed		for random waits with finitely many values; any law: RandNeededCountList
-Power/WholeCountMean	version		one axiom replaced: how a random wait is read
-Power/WholeCountShape	tools		first step of the characterisations in WholeCountMean and WholeCountCopies
-Power/WholeLowForms	verdicts		the library's three forms for durations, against the axiom on cuts
-Power/WholeLowGen	tools		for the independence proofs in WholeLowRivals, WholeLowIndep and WholeMetricClauses
-Power/WholeLowGlobal	link		two axioms on one move are equivalent to invariances on whole hierarchies
-Power/WholeLowIndep	needed		final theorem for moves with sure waits; random times: RandNeeded, …Rules, …Chance
-Power/WholeLowRivals	needed		examples for WholeLowIndep
-Power/WholeLowRivalsB	needed		examples for WholeLowIndep
-Power/WholeLowSum	needed		also for the list with a free unit in the steady state
-Power/WholeLowTop	version		later values may be infinite: definitions, for WholeLowTopForm and WholeLowTopSat
-Power/WholeLowTopForm	version		later values may be infinite; the harder half of the characterisation in WholeLowTopSat
-Power/WholeLowTopSat	version		later values may be infinite
-Power/WholeLowWorst	tools		for WholeLowWorstRule
-Power/WholeLowWorstRule	needed		examples for WholeLowIndep
-Power/WholeMetricClauses	tools		gives a name to each of the 31 axioms, for the independence proofs
-Power/WholeMetricIndep	needed		final theorem on the independence of the 31 axioms; waits with finitely many values
-Power/WholeMetricRival	needed		the examples on the count, for WholeMetricIndep
-Power/WholeMetricRound	link		also compares the recursion of long-term power with that of the EMPO paper
-Power/WholeMetricTop	version		long-term power may take the value infinity
-Power/Z2Empty	needed
-Power/Z2EmptyEnd	needed
-Power/Z2Match	version		states the claims; Z2MatchProof decides them
-Power/Z2MatchEnd	version		eight claims, six proved here; the others in Z2MatchEndMean and Z2MatchEndNot
-Power/Z2MatchEndMap	tools
-Power/Z2MatchEndMean	version
-Power/Z2MatchEndModel	example		so the claims of Z2MatchEnd are not empty
-Power/Z2MatchEndNot	needed
-Power/Z2MatchEndRescale	version
-Power/Z2MatchEndStrict	needed
-Power/Z2MatchGen	needed		also defines the weaker axiom that Z2MatchGenMore studies
-Power/Z2MatchGenMore	verdicts
-Power/Z2MatchModel	example		so the claims of Z2Match are not empty
-Power/Z2MatchProof	version		proves the claims of Z2Match; two of them fail without a sign condition
-Resp/ApplyCheck	example		also shows that the hypotheses of the theorems can hold together
-Resp/ApplyDominant	verdicts		holds for two of the five measures (variants 3 and 4)
-Resp/ApplyGroups	verdicts
-Resp/ApplyNode	tools		for ApplyReading
-Resp/ApplyReach	tools		for ApplyReading
-Resp/ApplyReading	link		variants 1 and 3
-Resp/ApplyRecall	tools		also a counterexample: to know the history alone is not enough
-Resp/ApplySafe	verdicts		holds for the variants 2 and 4
-Resp/ApplyVariants	verdicts
-Resp/Embed	link		the other direction, from models to trees, is in Unfold
-Resp/EmbedRenaming	tools		for EmbedRoundTrip
-Resp/EmbedRoundTrip	link
-Resp/Examples	example
-Resp/Recall	tools		definitions of recall for single players and groups, and which implies which
-Resp/RecallCheck	example
-Resp/UnfoldAt	tools
-Resp/UnfoldCore	link		they agree if ambiguity is resolved per draw, or on tree-shaped models
-Resp/UnfoldPerState	needed
-Resp/UnfoldProfile	link
-Resp/UnfoldReach	tools
-Rules/ConstrainedContinuity	needed		two axioms exclude each other
-Rules/ConstrainedCounter	tools		the choice points behind the verdicts in ConstrainedVerdictsNo
-Rules/ConstrainedDecline	verdicts
-Rules/ConstrainedDoor	example		worked numbers: three solutions, so this rule is not determined there
-Rules/ConstrainedExclusion	needed		axioms that exclude each other
-Rules/ConstrainedExist	version		also: with a hard constraint there may be no solution
-Rules/ConstrainedFormIndep	needed		also the characterisation as an equivalence; one constraint, several: SeveralFormIff
-Rules/ConstrainedNumbers	tools
-Rules/ConstrainedPriority	needed		priority in three strengths, and which of them exclude continuity
-Rules/ConstrainedShape	needed		a claim fails: a rule with d + d² in place of the shortfall d meets the axioms too
-Rules/ConstrainedVerdictsFamily	verdicts
-Rules/ConstrainedVerdictsNo	verdicts
-Rules/ConstrainedVerdictsNoFun	verdicts
-Rules/ConstrainedVerdictsYes	verdicts		its header has the table of all verdicts
-Rules/Damage	version		the charge is the rise of the least expected damage; other axioms give other charges
-Rules/DamageExample	example		shows that the two ways of charging in DamageSeveral can lead to different behaviour
-Rules/DamageRule	version		bounds and exactly one behaviour, for both ways of charging in DamageSeveral
-Rules/DamageSeveral	version
-Rules/EndlessRoom	tools		the smallest play in which a situation recurs; four examples use it
-Rules/EndlessRuleCut	version
-Rules/EndlessRuleEnds	link
-Rules/EndlessRuleExample	needed		exactly three; EndlessRuleThree has three for every `β > η`, not that there are no more
-Rules/EndlessRuleExampleCut	example
-Rules/EndlessRuleHelp	needed		a condition of EndlessRuleOne cannot be left out
-Rules/EndlessRuleOne	version
-Rules/EndlessRuleSwing	needed		although exactly one policy is consistent in the example
-Rules/EndlessRuleThree	needed		the condition `β ≤ η` of EndlessRuleOne cannot be weakened
-Rules/HierDamage	version		in rounds: DamageSeveral and DamageRule
-Rules/HierExample	needed		a variant of the note's rule has exactly three solutions here; also: the hypotheses can be met
-Rules/HierPlayExample	example		the hypotheses of `HierProposal.play_all` can be met
-Rules/HierPlus	version		in rounds: ProposalPlus and Overseers
-Rules/HierPrincipals	version		in rounds: PrincipalsRule
-Rules/HierSum	version		in rounds: `Proposal.harmChance_eq_sum`
-Rules/HierWorstRule	version		in rounds: ProposalWorst, ProposalKnown and ProposalKnownRule
-Rules/Losses	version		three charges side by side, each characterised by axioms
-Rules/Overseers	version
-Rules/OverseersExample	example
-Rules/OverseersGroup	version
-Rules/Principals	version		a characterisation of the lottery (`lottery_iff`)
-Rules/PrincipalsRule	version
-Rules/PrincipalsSay	verdicts		for the two rules of Principals
-Rules/PrincipalsWorst	version
-Rules/ProposalBoundsParts	version		reads the bound of ProposalBounds for each restraint alone
-Rules/ProposalCont	tools
-Rules/ProposalDegree	link		with the library `Responsibility/`, variants 1 to 4
-Rules/ProposalExample	example		the model that the files ProposalExample… use
-Rules/ProposalExampleChoice	example
-Rules/ProposalExampleColumns	example
-Rules/ProposalExampleKept	example		a changed example in which the assumption of ProposalBounds holds
-Rules/ProposalExampleOwn	example
-Rules/ProposalExamplePick	example
-Rules/ProposalExampleStrict	needed		the converse of `Proposal.sum_pos_of_strict` (ProposalStrict) fails
-Rules/ProposalExampleTable	example
-Rules/ProposalExampleTwo	needed		with the robot's own levels as references the behaviour is not determined
-Rules/ProposalHarmLate	needed		refutes two claims; both hold for the first reading (`Proposal.harmChance_eq_sum`)
-Rules/ProposalKnown	version
-Rules/ProposalKnownDegree	link		with the library `Responsibility/`, variants 1, 3 and 4
-Rules/ProposalKnownRule	version		holds for five readings of the contribution to harm
-Rules/ProposalOneChoice	link		with the library `Responsibility/`, variants 1 to 4
-Rules/ProposalPick	version
-Rules/ProposalPlus	tools		one further cost in the score; used for several overseers and several principals
-Rules/ProposalRange	tools
-Rules/ProposalRefs	tools		defines the versions; ProposalExists and others use them
-Rules/ProposalStrict	link		with variant 0 of the library `Responsibility/`
-Rules/ProposalTreeWF	link		so the theorems of `Responsibility/` on well-formed trees apply; no file uses it
-Rules/RefAxioms	tools		states the axioms (R1) to (R20) on references; the files RefAxioms… build on them
-Rules/RefAxiomsDecline	version		for every reference; ReferenceDecline has the own version and the soft maximum
-Rules/RefAxiomsExclusion	needed
-Rules/RefAxiomsFollow	verdicts		for a whole class: power only and every true reference belong to it
-Rules/RefAxiomsForm	tools		real numbers only; used for the soft mean as a reference
-Rules/RefAxiomsGate	example		the model that RefAxiomsGateStays uses
-Rules/RefAxiomsGateStays	needed		a term in the bound of RefAxiomsDecline cannot be left out
-Rules/RefAxiomsGroups	version
-Rules/RefAxiomsGroupsIndep	needed
-Rules/RefAxiomsImagined	version
-Rules/RefAxiomsIndep	needed
-Rules/RefAxiomsJoin	tools		the real-number core of the proof in RefAxiomsTwoSteps
-Rules/RefAxiomsLevel	version
-Rules/RefAxiomsMap	tools
-Rules/RefAxiomsOneMenu	tools		second part of the proof in RefAxiomsGroups
-Rules/RefAxiomsOwn	version		the greatest and the least solution of "reference = present level that results"
-Rules/RefAxiomsSeparate	verdicts		states a further axiom, (R26), and says which references meet it
-Rules/RefAxiomsSeparateMore	needed		(R26) with (R1) to (R5′) does not single out the soft means
-Rules/RefAxiomsSoftMax	tools		first part of the proof in RefAxiomsTwoSteps
-Rules/RefAxiomsSoftMean	tools		first part of the proof in RefAxiomsGroups; defines the soft mean for every sharpness
-Rules/RefAxiomsTime	version		also characterises the present level, the highest and the lowest level so far
-Rules/RefAxiomsTwoSteps	version
-Rules/RefAxiomsTwoStepsIndep	needed		RefAxiomsWild joins these four examples with two more
-Rules/RefAxiomsVerdicts	verdicts
-Rules/RefAxiomsVerdictsOwn	verdicts
-Rules/RefAxiomsWild	needed		for the soft maximum as a reference (RefAxiomsTwoSteps)
-Rules/ReferenceFacts	tools
-Rules/ReferenceIdle	tools
-Rules/ReferenceRoundDoor	example		the model that ReferenceRoundDoorThree uses
-Rules/ReferenceRoundDoorThree	needed		the version `own` does not determine the behaviour, in a model with the paper's metric
-Rules/ReferenceStart	version		two versions: the start value as the reference, or as the scale of the penalty
-Rules/ReferenceStartDoor	needed		the start version does not determine the behaviour: at least three solutions
-Rules/ReferenceStartExist	version		for both versions of ReferenceStart
-Rules/ReferenceStartVerdicts	verdicts		(K2) to (K5) fail on whole models
-Rules/ReferenceWholeCont	tools
-Rules/ReferenceWholeVersions	version		existence for all versions, uniqueness for six
-Rules/SeveralMargin	verdicts		for each axiom the exact condition on the weights
-Rules/SeveralOrder	verdicts		for each axiom the exact condition; the characterisation is in SeveralOrderForm
-Rules/SeveralOrderForm	version		also: none of the three axioms follows from the others
-Rules/SeveralPlay	version		what the rule with several constraints guarantees over a play
-Rules/SeveralPriority	needed		strict priority, continuity and an effect of the second constraint exclude each other
-Rules/SeveralRepeat	needed		the condition in SeveralPlay for protection for ever cannot simply be dropped
-Rules/SeveralVersions	version		also: three axioms exclude each other, any two are possible
-Rules/Solo	tools		used by DamageExample
-Steer/EventAgree	link		under the condition of one robot move per event
-Steer/EventChain	tools		for goals read event by event; any power with Jensen's inequality
-Steer/EventChainPow	tools		for goals read event by event
-Steer/EventEx	example		also shows where the two readings of a goal in EventAgree differ
-Steer/EventImage	link
-Steer/EventLaw	tools
-Steer/EventLiteral	needed		the statement that holds is eventProp3a in EventProp3
-Steer/EventObserve	version		counterpart of SequentialAttain, with a counterexample if only the state is observed
-Steer/EventSteer	version		beside the steerability with goals read move by move; equal under EventAgree
-Steer/SequentialAttain	tools		an overseer who reads only its information reaches the optimum, goals move by move
-Steer/SequentialBounds	tools
-Steer/SequentialCount	version		integer exponents; EventChainPow has this for any chain of steps, with lemmas from here
-Steer/SequentialExact	link		if the robot does not react within the step, or is deterministic
-Steer/SequentialProp3	version		parts (a) and (e) of Proposition 3 of the steerability note
-Steer/SequentialReal	version		EventChainPow has this for any chain of steps, with lemmas from here
-Steer/SequentialWorst	link
-Steer/StrategicDiscount	verdicts
-Steer/StrategicFleetIndep	needed
-Steer/StrategicFleetZeroCont	version		the lists of StrategicFleetZeroNec and StrategicForm without continuity, which follows
-Steer/StrategicFormAtt	version		goals that the robot reaches something, beside StrategicForm on goals of prevention
-Steer/StrategicFormAttCont	version		the list of StrategicFormAtt without continuity, which follows
-Steer/StrategicFormPref	version
-Steer/StrategicFreeRobot	example
-Steer/StrategicIndep	tools
-Steer/StrategicJoint	link		Proposition 8(b), (c) of the steerability note, any fleet
-Steer/StrategicJointEx	needed		the bounds of StrategicJoint are sharp, and fail if the robots are not independent
-Steer/StrategicJointNoise	needed		the robots' values do not determine the fleet's; exact range of the exponent
-Steer/StrategicJointPrev	link		its prop9b is weaker than prop9b_all in StrategicJointPrevMono
-Steer/StrategicJointPrevEx	example		also refutes a sentence of the note on the shared coin
-Steer/StrategicJointPrevMono	link		stronger than Proposition 9(b) of the note, for every exponent
-Steer/StrategicJointPrevProd	link		Proposition 9(b), (c) of the steerability note
-Steer/StrategicJointPrevSim	link		Proposition 9(c) of the steerability note
-Steer/StrategicNull	version		the axiom leaves only the exponent 1
-Steer/StrategicNullEx	link		also: at exponent 1 the value is at least the Shannon capacity
-Steer/StrategicNullPrev	version
-Steer/StrategicNullPrevAdd	version		the value is then a logarithm of the share that the overseer can move
-Steer/StrategicObs	needed		for prevention the values are the numbers at most 0, so a claim of the note fails
-Steer/StrategicObsModel	link		the overseer's power is the robot's attainment steerability
-Steer/StrategicProdCoord	tools
-Steer/StrategicProdLaw	tools		for StrategicProp8 and StrategicProdCoord
-Steer/StrategicProp7b	version		Proposition 7(b) of the steerability note
-Steer/StrategicProp8	link		Proposition 8(a) of the steerability note
-Steer/StrategicRange	tools		the domain of the axioms: which lists of capabilities occur
-Steer/StrategicSupp	tools
-Steer/StrategicUncomp	verdicts		Proposition 6 of the steerability note; about the aggregate over a fleet
-Steer/StrategicWeightNec	version		anonymity left out, so each robot has a weight; also: anonymity follows from (sP6)
-Steer/StrategicWeightSize	tools		main step for StrategicWeightNec
+SafeAgents/Analyst/MisspecCount	version		other forms of the bound in Misspec; natural exponents
+SafeAgents/AxiomPool/ChannelsMeaning	verdicts		one round, information, guesses, goals attained; several rounds: GeneralRoundsNumbers
+SafeAgents/AxiomPool/ChannelsSplit	verdicts		one round; several rounds: GeneralRoundsSplit
+SafeAgents/AxiomPool/GeneralRounds	tools		carries verdicts between one round and several
+SafeAgents/AxiomPool/GeneralRoundsNumbers	verdicts		states axioms of ChannelsNumbers and ChannelsMeaning for several rounds
+SafeAgents/AxiomPool/Others	verdicts
+SafeAgents/AxiomPool/Rewriting	verdicts
+SafeAgents/AxiomPool/Rounds	verdicts
+SafeAgents/AxiomPool/RoundsAfter	verdicts
+SafeAgents/AxiomPool/RoundsPlans	tools		defines metrics that read goals and options only
+SafeAgents/AxiomPool/RoundsTogether	verdicts
+SafeAgents/GoalFree/CommonLot	verdicts		what the draw of a public lot does to the power of all, for metrics of every order
+SafeAgents/GoalFree/Guess	tools		for Floor, Revelation and others
+SafeAgents/GoalFree/Veil	verdicts		the veil axiom holds exactly if the mean after a lot has the order −ξ
+SafeAgents/Mind/CodeDepth	version
+SafeAgents/Mind/CodeFinite	tools
+SafeAgents/Mind/CodeOrder	version		also: the hypothesis RefersBelow of Code holds only if there is no code at all
+SafeAgents/Power/CompoundGoals	link		recursive count = sum over goals; three files use it
+SafeAgents/Power/CompoundRefine	tools		for CompoundVerdicts
+SafeAgents/Power/CompoundSingle	link		also: the only function that solves the equations of the count of one model
+SafeAgents/Power/CountSM	tools		definitions only; the theorem is in CountSMUnique
+SafeAgents/Power/CountSMCounts	tools		definitions of the counts, with their recursions
+SafeAgents/Power/DecisionFormsLaw	version
+SafeAgents/Power/DecisionVerdicts	verdicts
+SafeAgents/Power/IPPointwise	tools
+SafeAgents/Power/IPPointwiseGen	version
+SafeAgents/Power/LPBellmanPaper	covered	SafeAgents.RoundModel.lpBellman_paper_signed	its last theorem is the one named; its definitions `longCost` and `actionCost` are used further
+SafeAgents/Power/TrajCount	tools		definitions; its powContribution is goalContribution of IPPointwiseGen, another name
+SafeAgents/Resp/UnfoldReach	tools
+SafeAgents/Rules/ConstrainedDoor	example		worked numbers: three solutions, so this rule is not determined there
+SafeAgents/Rules/ConstrainedExclusion	needed		axioms that exclude each other
+SafeAgents/Rules/ConstrainedExist	version		also: with a hard constraint there may be no solution
+SafeAgents/Rules/ConstrainedFormIndep	needed		also the characterisation as an equivalence; one constraint, several: SeveralFormIff
+SafeAgents/Rules/ConstrainedNumbers	tools
+SafeAgents/Rules/ConstrainedVerdictsFamily	verdicts
+SafeAgents/Rules/ConstrainedVerdictsYes	verdicts		its header has the table of all verdicts
+SafeAgents/Rules/HierWorstRule	version		in rounds: ProposalWorst, ProposalKnown and ProposalKnownRule
+SafeAgents/Rules/ProposalBoundsParts	version		reads the bound of ProposalBounds for each restraint alone
+SafeAgents/Rules/ProposalCont	tools
+SafeAgents/Rules/ProposalKnown	version
+SafeAgents/Rules/ProposalKnownDegree	link		with the library `Responsibility/`, variants 1, 3 and 4
+SafeAgents/Rules/ProposalRefs	tools		defines the versions; ProposalExists and others use them
+SafeAgents/Rules/ReferenceFacts	tools
+SafeAgents/Rules/ReferenceStart	version		two versions: the start value as the reference, or as the scale of the penalty
+SafeAgents/Rules/ReferenceWholeCont	tools
+SafeAgents/Rules/ReferenceWholeVersions	version		existence for all versions, uniqueness for six
+SafeAgents/Rules/SeveralMargin	verdicts		for each axiom the exact condition on the weights
+SafeAgents/Rules/SeveralVersions	version		also: three axioms exclude each other, any two are possible
+SafeAgents/Steer/EventChain	tools		for goals read event by event; any power with Jensen's inequality
+SafeAgents/Steer/EventChainPow	tools		for goals read event by event
+SafeAgents/Steer/EventLaw	tools
+SafeAgents/Steer/SequentialAttain	tools		an overseer who reads only its information reaches the optimum, goals move by move
+SafeAgents/Steer/SequentialBounds	tools
+SafeAgents/Steer/SequentialCount	version		integer exponents; EventChainPow has this for any chain of steps, with lemmas from here
+SafeAgents/Steer/SequentialExact	link		if the robot does not react within the step, or is deterministic
+SafeAgents/Steer/SequentialProp3	version		parts (a) and (e) of Proposition 3 of the steerability note
+SafeAgents/Steer/SequentialReal	version		EventChainPow has this for any chain of steps, with lemmas from here
+Trial/Ambiguity/ForwardEx	needed		the reduction of Hidden does not carry over to responsibility
+Trial/Ambiguity/Hidden	version		which of several models is right is not known; WorstCase treats each move separately
+Trial/Ambiguity/PowerEx	example
+Trial/Ambiguity/RobustEx	needed		no policy is best from both states; the minimum at each state gives other numbers
+Trial/Ambiguity/WorstCase	version		each move resolved separately; Hidden treats one choice for the whole play
+Trial/Analyst/Compose	version		the bound of Misspec for a model reached through a level in between
+Trial/Analyst/RealExp	version		MisspecCount has natural exponents
+Trial/Analyst/Several	version		for a family of AI players what Mind.withMind is for one
+Trial/Analyst/SeveralEx	example
+Trial/Analyst/TwoAI	example		one message changes what one of the two does
+Trial/Aspiration/RuleCounter	needed		refutes the claim `ExistsPropagatingRule` of RulePropagates; RuleRepair repairs it
+Trial/Aspiration/RuleExists	version		says less than was intended; RuleRepair has the intended claim, with one more hypothesis
+Trial/Aspiration/SetValuedCounter	needed
+Trial/Aspiration/SetValuedJoint	tools		second part of the proof in SetValuedLemma1
+Trial/Aspiration/SetValuedLemma1	version
+Trial/Aspiration/SetValuedMarkov	tools		first part of the proof in SetValuedLemma1
+Trial/AxiomPool/AcrossHumans	verdicts
+Trial/AxiomPool/AddBits	verdicts		another metric, which fails axioms that hold for all three orders
+Trial/AxiomPool/Agree	link		two orders agree if their two exponents are equal
+Trial/AxiomPool/Chance	verdicts
+Trial/AxiomPool/ChanceFates	verdicts
+Trial/AxiomPool/ChanceHumans	verdicts
+Trial/AxiomPool/ChanceLemmas	tools
+Trial/AxiomPool/ChannelsCoordinates	verdicts		for a continuum of outcomes; with an example where the volumes do not go along
+Trial/AxiomPool/ChannelsEnds	verdicts		the note's metric also counts what lies on the way
+Trial/AxiomPool/ChannelsMixtures	verdicts		one round; one of its axioms for several rounds: GeneralRoundsChange
+Trial/AxiomPool/Compare	tools
+Trial/AxiomPool/FutureLives	verdicts
+Trial/AxiomPool/FutureRates	verdicts		sure courses of events; with chance: GeneralStretches
+Trial/AxiomPool/GeneralBirths	verdicts		axioms of BirthsMoment, stated over time and with chance
+Trial/AxiomPool/GeneralLives	verdicts		four earlier axioms with chance; the earlier ones follow
+Trial/AxiomPool/GeneralRoundsChange	verdicts		states an axiom of ChannelsMixtures for several rounds
+Trial/AxiomPool/GeneralRoundsChannels	verdicts		states axioms of Channels and ChannelsLoss for several rounds
+Trial/AxiomPool/GeneralRoundsEnds	verdicts		compares this version with the note's metric on the axioms of GeneralRoundsNumbers
+Trial/AxiomPool/GeneralRoundsSplit	verdicts		states axioms of ChannelsSplit and ChannelsNumbers for several rounds
+Trial/AxiomPool/GeneralStretchLaws	verdicts		axioms of Stretches and GeneralStretches for random stretches
+Trial/AxiomPool/GeneralStretches	verdicts		axioms of Stretches and FutureRates with chance; the earlier ones follow
+Trial/AxiomPool/GeneralTimes	verdicts		axioms of OverTime and Recursion with chance; the earlier ones follow
+Trial/AxiomPool/KeepOpen	verdicts		compares two actions of the robot, for several humans
+Trial/AxiomPool/LaterLives	verdicts
+Trial/AxiomPool/Newborn	verdicts		who is counted: six axioms, four rules
+Trial/AxiomPool/Options	verdicts		one axiom gives seven others
+Trial/AxiomPool/OptionsActs	verdicts		two versions of the note's metric side by side
+Trial/AxiomPool/OptionsActsMore	verdicts
+Trial/AxiomPool/OptionsApart	verdicts
+Trial/AxiomPool/OptionsChance	verdicts
+Trial/AxiomPool/OptionsDifference	verdicts		sharpens a verdict of OptionsWidths to an exact condition
+Trial/AxiomPool/OptionsGoals	verdicts
+Trial/AxiomPool/OptionsLemmas	tools
+Trial/AxiomPool/OptionsNamed	verdicts		the default of the note; the other Options files treat goals on the landing only
+Trial/AxiomPool/OptionsNamedMore	verdicts
+Trial/AxiomPool/OptionsPrevent	verdicts		extends a verdict of OptionsWidths to outcomes with volumes and times
+Trial/AxiomPool/OptionsRedundant	verdicts
+Trial/AxiomPool/OptionsWidths	verdicts		OptionsPrevent and OptionsDifference extend two of the verdicts
+Trial/AxiomPool/Orders	version		definitions: three orders side by side, the note's metric is one of them
+Trial/AxiomPool/OrdersCompared	link		which order gives more power, by the exponents
+Trial/AxiomPool/OthersJoined	verdicts		coalitions and annexations, seen from the power of all humans together
+Trial/AxiomPool/OverTime	verdicts		sure courses of events; with chance: GeneralTimes, GeneralLives
+Trial/AxiomPool/OwnTrade	verdicts
+Trial/AxiomPool/Recursion	verdicts		states the axioms; the table is proved in RecursionVerdicts
+Trial/AxiomPool/RecursionLemmas	tools		for Recursion
+Trial/AxiomPool/RecursionVerdicts	verdicts		proves the table in Recursion
+Trial/AxiomPool/RoundsBehaviour	verdicts
+Trial/AxiomPool/RoundsCopies	verdicts
+Trial/AxiomPool/RoundsSeeing	verdicts
+Trial/AxiomPool/RoundsTime	verdicts
+Trial/AxiomPool/ShortList	version		characterisation of the note's formula for one round, by four axioms
+Trial/AxiomPool/ShortListMenus	version		characterisation of the ranking of menus, by three axioms; also: each is needed
+Trial/AxiomPool/ShortListNeeded	needed		also: a fifth axiom gives the range of the exponent above 1
+Trial/AxiomPool/Stretches	verdicts		sure courses of events; with chance: GeneralStretches
+Trial/AxiomPool/Trades	verdicts
+Trial/AxiomPool/TradesChance	verdicts		the case that TradesLives leaves open
+Trial/AxiomPool/TradesLives	verdicts
+Trial/AxiomPool/Transfers	verdicts
+Trial/AxiomPool/TransfersLives	verdicts
+Trial/AxiomPool/TwoWorlds	tools		the counterexamples of Trades and KeepOpen
+Trial/Examples/Design	needed		e.g. the options of a model do not determine its count; also a rule that is not optimal
+Trial/Examples/EvalRemedy	example		the evaluators are in the core now; only their checks on the grid are left here
+Trial/Examples/Grid	example
+Trial/Examples/PowerCount	tools		countPower is powerCount of IPPointwise with the capability as an input; the rest only here
+Trial/Examples/PowerPolicy	example		exponent 2, and the robot's action matters, unlike in PowerRound
+Trial/Examples/PowerPolicyModel	example		for PowerPolicy
+Trial/Examples/PowerRound	example
+Trial/Examples/PowerRoundPaper	example		exponent 1, the paper asks for more than 1; its definitions serve PowerPolicy
+Trial/Examples/PowerRoundWF	example		for PowerRound
+Trial/GameTheoryBridge	link
+Trial/GoalFree/Bent	link		the case of order 1; BetweenBent has the whole family and uses this file
+Trial/GoalFree/BetweenBent	link		each metric of the family is the regularised empowerment with a price for luck
+Trial/GoalFree/BitsNeeded	needed		four of the six axioms
+Trial/GoalFree/BitsNeededNoise	needed
+Trial/GoalFree/BitsNeededPlans	needed		with the final theorem for all six
+Trial/GoalFree/CapacityOrders	link		for ζ = 1 the metrics between empowerment and individual power are capacities of orders above 1
+Trial/GoalFree/HierEndless	version		characterisation without goals for plays that may never end
+Trial/GoalFree/HierEndlessUnique	version		the same with exactly one choice of the numbers
+Trial/GoalFree/HierNeeded	needed		final theorem for the seventeen conditions
+Trial/GoalFree/LotStrict	verdicts		strict version of a verdict in GoalFree/Family: when exactly the average falls
+Trial/GoalFree/LowPower	version		further metrics that meet the common axioms, orders below 0
+Trial/GoalFree/Needed	needed		four of the five axioms
+Trial/GoalFree/NeededPlans	needed		the fifth axiom; the others are in GoalFree/Needed
+Trial/GoalFree/OnePlan	example		negative values of both metrics for a single uncertain plan
+Trial/GoalFree/OrderLoss	verdicts		a metric takes the mean of one order only; for orders but 0 and 1 the cost of a lot varies
+Trial/GoalFree/OrdersBelow	tools		for LowPower
+Trial/GoalFree/PeopleNeededLists	needed		people_needed: for every metric for one human under which unrelated outlooks add up
+Trial/GoalFree/ProspectsAgree	tools		main step of the characterisation in ProspectsFamilyIff
+Trial/GoalFree/ProspectsBits	needed		impossibility result; ProspectsFamily uses its lemmas
+Trial/GoalFree/ProspectsFamily	version		definitions; the characterisation is in ProspectsFamilyIff
+Trial/GoalFree/ProspectsFamilyAxioms	tools		for ProspectsFamilyList
+Trial/GoalFree/ProspectsFamilyIff	version		list of the whole family, on the larger domain with random times
+Trial/GoalFree/ProspectsFamilyLimits	tools		for ProspectsFamilyIff
+Trial/GoalFree/ProspectsFamilyList	version		the easier half of the characterisation in ProspectsFamilyIff
+Trial/GoalFree/ProspectsFamilyLoss	verdicts		consequences of the axioms: formulas for a chance to fail and a random wait
+Trial/GoalFree/ProspectsFamilyNeeded	needed		five of the six axioms
+Trial/GoalFree/ProspectsFamilyOrder	link		the metrics grow with their order and tend to the individual power
+Trial/GoalFree/ProspectsFamilyPeople	version
+Trial/GoalFree/ProspectsNeeded	needed		three of the five axioms; the one on further plans: ProspectsNeededPlans
+Trial/GoalFree/ProspectsNeededList	needed		also: three of the twenty conditions follow from the others
+Trial/GoalFree/ProspectsNeededPeople	needed		for every metric for one human under which unrelated outlooks add up
+Trial/GoalFree/ProspectsNeededPlans	needed
+Trial/GoalFree/ProspectsNet	tools		for ProspectsAgree
+Trial/GoalFree/ProspectsRows	tools		for ProspectsFamily
+Trial/GoalFree/ProspectsSlots	tools		for ProspectsAgree
+Trial/GoalFree/RegularisedMore	verdicts
+Trial/GoalFree/RevealingPower	link
+Trial/GoalFree/Revelation	link		bounds from the goal-revelation paper, for situations
+Trial/GoalFree/Wide	version		outcomes in any measurable space: definitions and the list with six axioms
+Trial/GoalFree/WideBeyond	needed		both conditions of WideIff (finite volume, bounded densities) are needed
+Trial/GoalFree/WideBounded	tools		the class of prospects on which WideIff holds
+Trial/GoalFree/WideCells	tools		for Wide and WideForm
+Trial/GoalFree/WideExample	example		the power is log₂(1/error) + (1/ζ) log₂(length)
+Trial/GoalFree/WideFinite	tools		for WideIff: the theorem for finitely many outcomes applies there
+Trial/GoalFree/WideFive	version		the five axioms asked of any outcomes; the easier half of WideIff
+Trial/GoalFree/WideForm	version		characterisation with a sixth axiom, on all prospects with any outcomes
+Trial/GoalFree/WideIff	version		characterisation with five axioms, for finite volume and bounded densities
+Trial/GoalFree/WideNoise	tools		the first of the five axioms for the metric, used by WideFive
+Trial/GoalFree/WideNow	tools		for WideUpper
+Trial/GoalFree/WideOps	tools		definitions of the constructions that the axioms speak of
+Trial/GoalFree/WideUpper	tools		the harder half of the characterisation in WideIff
+Trial/GoalFree/WideWaits	tools		for WideUpper
+Trial/Groups/GroupInfoEx	example
+Trial/Groups/Pooling	version
+Trial/Groups/PoolingEx	example
+Trial/Levels/DiscreteClocks	link		error bounds between moves one at a time and moves in one step
+Trial/Levels/DiscreteClocksEx	example		the bound of DiscreteClocks has the right order; also refutes a claim on its constant
+Trial/Levels/DiscreteCount	needed		refutes that the error of the count goes to 0 with the length of the steps
+Trial/Levels/DiscreteTV	tools
+Trial/Levels/Entity	link		definitions of what it means that an entity acts for its members, and brackets
+Trial/Levels/EntityBirths	version		EntityValue treats one moment, this file lives over time
+Trial/Levels/EntityBounds	link
+Trial/Levels/EntityCount	link
+Trial/Levels/EntityLeast	link
+Trial/Levels/EntityRelay	tools		any number of moves of members in place of one move of the player
+Trial/Levels/EntityRelayEx	example		shows that the inequality of EntityRelayRisk can be strict
+Trial/Levels/EntityRelayOne	link
+Trial/Levels/EntityRelayRaise	link		the variant 1 of the responsibility library
+Trial/Levels/EntityRelayRisk	link		the variant 3 of the responsibility library
+Trial/Levels/EntityRelaySure	link		whatever the members know; the variant 0 of the responsibility library
+Trial/Levels/EntityResp	link		one move in place of two; EntityRelay treats any number of moves
+Trial/Levels/EntityRisk	tools		the variant 3 of the responsibility library; for EntityRelayRisk
+Trial/Levels/EntityRounds	tools		the conclusions are in EntityRoundsUse
+Trial/Levels/EntityRoundsTree	tools		the conclusions are in EntityRoundsUse
+Trial/Levels/EntityRoundsUse	link
+Trial/Levels/EntityStream	version		for the two orders that begin with the time of each life; other orders in EntityValue
+Trial/Levels/EntityTeam	link
+Trial/Levels/EntityTeamEx	needed		no bound on the difference in EntityTeam
+Trial/Levels/EntityValue	version
+Trial/Levels/Family	tools		all files of the topic use it; also: two ways to join the models give one value
+Trial/Levels/FamilyCompound	link
+Trial/Levels/FamilyCompoundCount	link		the metric of Power/CompoundMetric
+Trial/Levels/FamilyConsistent	version		every real state is described rightly; FamilyMean asks this only in the mean
+Trial/Levels/FamilyContained	version		bounds with finite play; for counts whose links lead back see FamilyCountBounds
+Trial/Levels/FamilyCount	link		they agree for all rows exactly if the entry state is certain
+Trial/Levels/FamilyCountBounds	version		no finite play is asked for, so links may lead back
+Trial/Levels/FamilyCountGoals	link
+Trial/Levels/FamilyCountLoops	needed
+Trial/Levels/FamilyCountRead	link		also refutes a reading of the first way of counting
+Trial/Levels/FamilyCountSum	version
+Trial/Levels/FamilyCountValue	link
+Trial/Levels/FamilyCycle	example
+Trial/Levels/FamilyData	tools		for FamilyDataRows
+Trial/Levels/FamilyDataRows	version		also: landing and waiting time apart are not enough
+Trial/Levels/FamilyExamples	example
+Trial/Levels/FamilyExamplesStep	example		also general: replacing the step and handing over give the same value
+Trial/Levels/FamilyMean	version		also: right landing laws alone are not enough
+Trial/Levels/FamilyPosed	version		exact conditions for exactly one value; used by most files of the topic
+Trial/Levels/FamilySide	version
+Trial/Levels/FamilyStep	link		how a game form gives a model of a family; hand-overs at a step instead of a state
+Trial/Levels/HierarchyOptionsExMean	example
+Trial/Levels/HierarchyOptionsMem	version		another reading of the behaviour that a policy over options induces, without an added move
+Trial/Levels/HierarchyOptionsWF	verdicts		checks of the definitions in HierarchyOptions; no file uses it
+Trial/Levels/HierarchyWF	verdicts		check of the definition in Hierarchy; no file uses it
+Trial/Levels/HierarchyWeight	tools
+Trial/Levels/UpdateAccum	version		to keep the old bound beside the new one always narrows; to replace it need not (UpdateDrop)
+Trial/Levels/UpdateDrop	needed
+Trial/Levels/UpdateStep	version		one refined step; UpdateAccum treats several
+Trial/Measurable/FlowModel	verdicts		the four properties are defined in Occupation; no file uses it
+Trial/Measurable/LongTerm	link		the integral over time equals the discounted sum over the stays between events
+Trial/Measurable/Occupation	tools		also: a bounded rate of events excludes infinitely many events in finite time
+Trial/Measurable/OccupationNot	needed		the properties are defined in Occupation
+Trial/Measurable/ProofsLaws	verdicts		proofs of three statements of Stated; no file uses it
+Trial/Measurable/ProofsValue	tools		for the example in WalkForm
+Trial/Measurable/TruncateHazard	version		TruncateHorizon has a fixed time horizon instead
+Trial/Measurable/WalkForm	example
+Trial/Measurable/WalkPower	example
+Trial/Mind/BeliefRecall	verdicts
+Trial/Mind/CodeFixedPointEx	example
+Trial/Mind/Embedded	version		the memory as a part of the state of the world, with a small exact example
+Trial/Mind/HypothesesEx	example		shows that the inequality of HypothesesMean can be strict
+Trial/Mind/HypothesesMean	link
+Trial/Mind/HypothesesReal	link		the inequality of HypothesesMean (natural exponents) for real exponents at least 1
+Trial/Mind/InferenceBayes	link		shows that this player meets the hypotheses of InferenceFixed
+Trial/Mind/InferenceCounter	needed		the claims that hold are in InferenceFixed
+Trial/Mind/InferenceFixed	link		a general form and three sets of hypotheses side by side
+Trial/Mind/InferenceFuel	tools		for InferenceFixed
+Trial/Mind/InferenceRealHuman	version		with an example of looking against going
+Trial/Mind/InferenceRule	link		for a rule that reads its values, where InferenceFixed treats a fixed plan
+Trial/Mind/InferenceSelf	link		beside InferenceBayes; also: it fails if the self-model excludes the action played
+Trial/Mind/InferenceTower	tools
+Trial/Mind/Satisfice	version		main result of three files; applies the guarantee for aspirations in Aspiration/RuleGuarantee
+Trial/Mind/SatisficeEx	example
+Trial/Mind/SatisficeLength	tools		for Satisfice
+Trial/Mind/SatisficeMacro	link		about aspirations (namespace Aspiration), not about active inference
+Trial/Mind/ShareEvent	version		ShareAgree with the likelihood that the filter gives, and two ways of sharing
+Trial/Mind/ShareEventEx	example
+Trial/Models/Discount	example		the definitions are in `SafeAgents/Models/Discount.lean`
+Trial/Models/GoalExamples	example
+Trial/Models/Reorder	tools		one pair, movers independent; a case of IsHiddenSwapAt in ReorderSwap (isHiddenSwapAt)
+Trial/Models/ReorderChain	tools
+Trial/Models/ReorderClosure	tools		any number of swaps; what the metrics do is in ReorderMetrics
+Trial/Models/ReorderGoals	verdicts
+Trial/Models/ReorderMetrics	verdicts		false for all linear metrics (counterexample), true for goal-attainment capability
+Trial/Models/ReorderPerm	verdicts		any number of players in one event
+Trial/Models/ReorderSwap	tools		the general relation between two such models
+Trial/Parallel/Clocks	needed		what holds is in SafeAgents/Models/Domains/Parallel/Clocks
+Trial/Parallel/Examples	example
+Trial/Parallel/OffMenu	needed		refutes three claims each of TickProduct and SemiMarkovProduct
+Trial/Parallel/OriginalCap	needed		if no wait has a discount above 1 the claim holds: SafeAgents/Power/Axioms/ParUnitCap
+Trial/Parallel/Product	needed		what holds is in SafeAgents/Models/Domains/Parallel/Product
+Trial/Parallel/Relations	needed		refutes four claims; its positive theorems wrap those of ParSyncRoundMain and ParPathTimeSampling
+Trial/Parallel/SemiMarkovProduct	needed		the claims of TickProduct, for real times
+Trial/Parallel/StuckEvent	needed		used by Relations
+Trial/Parallel/SubMoveWait	needed		refutes the repaired claim ParAGacDecidedOfWaypointEnd of Relations
+Trial/Parallel/TickProduct	needed		what holds is in SafeAgents/Models/Domains/Parallel/TickProduct
+Trial/Parallel/UnitDiscount	covered	SafeAgents.parA_gac_pair_ge_of_waypointEnd_of_subUnit	the theorem named asks for less; here also the check that the counterexample to the original claim is outside
+Trial/Power/AdversaryPlayers	version		over all players, or over the AI players only; an example shows that they differ
+Trial/Power/Axioms/Counters	needed
+Trial/Power/Axioms/Findings	verdicts
+Trial/Power/Axioms/FirstIP34E	version		for the paper's capability; proves the last claim of FirstTheorems
+Trial/Power/Axioms/FirstIPVerdict	needed		under hypotheses that are theorems now; FirstIPVerdictUncond drops them and uses this file
+Trial/Power/Axioms/FirstIPVerdictUncond	needed		the final form of the verdicts of FirstIPVerdict
+Trial/Power/Axioms/FirstIPVerdictZCap	needed
+Trial/Power/Axioms/FirstIPVerdictZEmpty	needed		`FirstTheoremIPZFaithful` is the repair with content
+Trial/Power/Axioms/FirstIPVerdictZFaithful	version		states the axioms and the claim; the proof is in FirstIPVerdictZMain
+Trial/Power/Axioms/FirstIPVerdictZGadget	tools		used in FirstIPVerdictZProof
+Trial/Power/Axioms/FirstIPVerdictZMain	version
+Trial/Power/Axioms/FirstIPVerdictZProof	tools		used in FirstIPVerdictZMain
+Trial/Power/Axioms/FirstIPVerdictZRec	tools		its domain is used further; its claim is empty, the later form is `FirstTheoremIPZFaithful`
+Trial/Power/Axioms/FirstIPVerdictZSat	verdicts		so the theorem of FirstIPVerdictZMain is not empty
+Trial/Power/Axioms/FirstIPVerdictZSub	needed
+Trial/Power/Axioms/FirstIPVerdictZWait	needed
+Trial/Power/Axioms/FirstLNecPaper	verdicts		so `firstL_forms_not_selected` is not empty
+Trial/Power/Axioms/FirstPRound	needed		the repair is `FirstTheoremPRoundMeanNonneg` in SafeAgents/Power/Axioms/FirstPRoundMean.lean
+Trial/Power/Axioms/FirstPRoundPaper	needed		its two hypotheses are theorems now, so the claim is false outright; uses FirstPRound
+Trial/Power/Axioms/FirstTRound	needed		the repair is `FirstTheoremTRoundSC` in SafeAgents/Power/Axioms/FirstTSC.lean
+Trial/Power/Axioms/FirstTheorems	tools		states three claims: two refuted in FirstIPVerdictUncond, one proved in FirstIP34E
+Trial/Power/Axioms/PaperP	verdicts
+Trial/Power/Axioms/PaperT8b	verdicts		a corollary of `PaperTLTerminal` in Findings
+Trial/Power/Axioms/Parallel	tools		its two claims hold emptily; the later form is `FirstTheoremIPZFaithful`
+Trial/Power/Axioms/SumForm	verdicts
+Trial/Power/Bases	needed		the definitions are in `SafeAgents/Power/Axioms/Bases.lean`, the repair in BasesMin.lean
+Trial/Power/BirthsMoment	version		definitions of the versions and axioms; one impossibility theorem on the critical level
+Trial/Power/BirthsMomentMean	verdicts
+Trial/Power/BirthsMomentTable	verdicts		the lemmas behind the tables in BirthsMomentVerdicts
+Trial/Power/BirthsMomentVerdicts	verdicts
+Trial/Power/BirthsTime	version		definitions of the rules of counting and the axioms; first facts on all rules
+Trial/Power/BirthsTimeHier	link		every course of events occurs in a hierarchy, so the counterexamples hold there too
+Trial/Power/BirthsTimeVerdicts	verdicts
+Trial/Power/CertEquivConsistent	version
+Trial/Power/CertEquivRule	version
+Trial/Power/CompoundCut	verdicts
+Trial/Power/CompoundGeneric	version		another axiom: a random split of waypoints must not change the expected count
+Trial/Power/CompoundH1Not	needed		counterexample to a claim of the public note
+Trial/Power/CompoundSame	needed		without this condition two actions with the same consequence can get different values
+Trial/Power/CompoundSplitAct	link		derives the neutrality of hand-overs from the axiom on splitting an action
+Trial/Power/CompoundVerdicts	verdicts
+Trial/Power/CountAct	version
+Trial/Power/CountActLink	link		the split at any depth of a tree; unit weights give the count of the Round domain
+Trial/Power/CountActModel	version		trees are in CountActTree; the aim probability with several robots stands only here
+Trial/Power/CountActTree	version
+Trial/Power/CountInfo	version		beside the reading with observed states in CountInfoObs
+Trial/Power/CountInfoBelief	verdicts
+Trial/Power/CountInfoBlind	version		gives the recursion; the count that solves it is in CountInfoCell
+Trial/Power/CountInfoC1	version
+Trial/Power/CountInfoCell	version
+Trial/Power/CountInfoChain	tools
+Trial/Power/CountInfoFork	tools		the models of the proof in CountInfoRec
+Trial/Power/CountInfoLinear	verdicts		together with CountInfoRec: exactly for exponent 1
+Trial/Power/CountInfoObs	version		beside the reading with world states in CountInfo
+Trial/Power/CountInfoPaths	tools		for CountInfoC1
+Trial/Power/CountInfoRec	needed		no count meets both axioms for another exponent
+Trial/Power/CountInfoTree	tools		for CountInfoC1
+Trial/Power/CountKindRobots	version		count theorem = firstTheoremCountGraphN2 with joint actions; only lemma isPolicy_robots is new
+Trial/Power/CountKindSplit	tools		the counts of such a round are in CountKindSplitCount
+Trial/Power/CountKindSplitCount	verdicts
+Trial/Power/CountRand	version		two rules side by side: chance over the wait, or the capability of the wait
+Trial/Power/CountRandCap	version		gives the same rule as the axiom on chance in CountRand
+Trial/Power/CountRandSplit	verdicts		so this axiom does not decide between the two rules
+Trial/Power/CountSMFirst	version		gives the two functions of the wait; CountSMUnique adds that the count is the only one
+Trial/Power/CountSMReadings	verdicts
+Trial/Power/CountSMUnique	version
+Trial/Power/Data	tools		Levels/Entity uses its helpers on policies
+Trial/Power/DecisionFormsClosed	version		the characterisations of DecisionFormsCost without positive probabilities
+Trial/Power/DecisionVerdictsTwo	needed		DecisionForms and DecisionFormsCost need at least three actions
+Trial/Power/Embedding	link
+Trial/Power/EmbeddingOcc	link		over any ordered field; SafeAgents/Power/EmbeddingOcc.lean has the real numbers
+Trial/Power/EndlessExample	example		count and long-term power in closed form; when the count is finite
+Trial/Power/EndlessLow	link		where time runs on, the limit over cut plays is the only bounded solution
+Trial/Power/I6nI2aNot	needed
+Trial/Power/IPPointwiseLog	tools		used by TrajCountPower
+Trial/Power/IPPointwiseRound	version		pointwise, used by no file; `SafeAgents.firstP_ip_nonneg` has it from the capability axioms
+Trial/Power/LevelCEnd	version		states the empty claims of LevelCSelection, TickReadings, SemiMarkovReadings anew
+Trial/Power/LevelCSelection	verdicts		its 25 claims on the form hold emptily; LevelCEnd states them anew, steps read at the event's end
+Trial/Power/LimitI	verdicts
+Trial/Power/LimitPTL	verdicts
+Trial/Power/Operations	needed		the definitions are in `SafeAgents/Models/Domains/Operations.lean`
+Trial/Power/OperationsProdCounter	needed		the example behind `IsRound.not_prodNextWaypointAt` in Operations
+Trial/Power/P5aExpClaims	version
+Trial/Power/PaperResultsCor1	version
+Trial/Power/PaperResultsMenuNearest	needed
+Trial/Power/PolicyModelBinding	version		if power is evaluated under models that read capability only
+Trial/Power/PolicyModelChange	version		the change is an index of the capability; in PolicyModelSwitch the state shows it
+Trial/Power/PolicyModelChangeBinding	version		the theorem of PolicyModelBinding with a change at a rate per unit of time
+Trial/Power/PolicyModelChangeLaws	tools
+Trial/Power/PolicyModelCommit	covered	SafeAgents.bindingGainsNothing	PolicyModelCommit; PolicyModelBinding; two files use its definition `ofRuleOn`
+Trial/Power/PolicyModelCommitForm	version
+Trial/Power/PolicyModelFlagForm	link		the change as an index of the capability, or as a component of the state
+Trial/Power/PolicyModelJoint	tools
+Trial/Power/PolicyModelRoundSwitch	link		agrees if the change is drawn once per round, not if at every move
+Trial/Power/PolicyModelRoundSwitchData	tools
+Trial/Power/PolicyModelRoundSwitchEvil	version
+Trial/Power/PolicyModelRoundSwitchLevels	link
+Trial/Power/PolicyModelRoundSwitchPath	needed		refutes three claims
+Trial/Power/PolicyModelRoundSwitchRounds	tools
+Trial/Power/PolicyModelRoundSwitchValues	link		between the joint backward induction and the Round domain
+Trial/Power/PolicyModelSwitch	version		defines the switching policy and the adversary of an aim
+Trial/Power/PolicyModelTree1	needed		a condition of `bindingGainsNothing` (PolicyModelBinding) cannot be left out
+Trial/Power/PolicyModelTree1Change	needed		a condition of `bindingGainsNothing_change` cannot be left out
+Trial/Power/PolicyModelTree1Commit	needed
+Trial/Power/PolicyModelVolume	version
+Trial/Power/RandNeeded	needed		also tools for the two files that follow it (RandNeededRules, RandNeededChance)
+Trial/Power/RandNeededChance	needed
+Trial/Power/RandNeededCount	version		25 conditions in place of 28; three of them follow from the others
+Trial/Power/RandNeededCountFam	tools		for the examples in RandNeededCountRivals
+Trial/Power/RandNeededCountFan	tools		carries examples from data to hierarchies, for RandNeededCountHier
+Trial/Power/RandNeededCountHier	needed		final theorem on the independence of the 25 conditions, for metrics on hierarchies
+Trial/Power/RandNeededCountList	needed		the same on the level of functions of the data
+Trial/Power/RandNeededCountRead	tools		for the examples in RandNeededCountRivals
+Trial/Power/RandNeededCountRivals	needed		examples for 11 of the 25 conditions
+Trial/Power/RandNeededCountSure	needed		two examples for sure waits fail for random ones; one axiom is needed only in some wordings
+Trial/Power/RandNeededCuts	version		the shortest list for one move: the clause on two chance moves and the steady state left out
+Trial/Power/RandNeededMix	tools		for RandNeededCuts
+Trial/Power/RandNeededRules	needed
+Trial/Power/RandNeededSteady	version		a shorter list for one move, with a characterisation
+Trial/Power/Relabel	tools		defines the relation; every linear metric is invariant
+Trial/Power/RelabelCountW	version
+Trial/Power/RelabelLevels	verdicts		the forms of the paper meet the axioms of invariance
+Trial/Power/RelabelModels	tools		defines the relation for whole models; goal-attainment capability is invariant
+Trial/Power/RelabelModelsClosure	verdicts		a check of the definition: "relabelled" is an equivalence relation; no file uses it
+Trial/Power/RelabelPath	tools
+Trial/Power/RelabelReader	needed
+Trial/Power/RelabelRound	version		invariance at each level follows from what the level depends on
+Trial/Power/RelabelRoundClosure	tools
+Trial/Power/RelabelRoundCount	tools		its theorem is the case of trees of roundAxiomRelabelCount_of_axiomCN1_dag
+Trial/Power/RelabelRoundTL	version
+Trial/Power/RelabelSM	version
+Trial/Power/RelabelTick	version
+Trial/Power/RelabelTraj	verdicts
+Trial/Power/RelabelUnique	verdicts		a check of the definition: there is exactly one relabelled model; no file uses it
+Trial/Power/Round	example		the definitions are in `SafeAgents/Models/Round.lean`
+Trial/Power/RoundCopy	verdicts		the axiom is `AxiomRoundCopy` in `SafeAgents/Power/Axioms/RoundCopy.lean`
+Trial/Power/SMCounter	needed		SMCounterP4 completes the disproof
+Trial/Power/SMCounterP4	needed		the final form of the verdict of SMCounter; its hypotheses are theorems now
+Trial/Power/SMCounterWF	needed		also follows from SMCounterP4: this variant implies the claim that is false there
+Trial/Power/SMFirstIP	needed		the repairs `SMFirstTheoremIPSepC01`, `SMFirstTheoremIPC01` are proved in the core library
+Trial/Power/SMFirstTEv	needed		the first two of its three theorems are proved without the hypothesis in SMFirstTEvClaim
+Trial/Power/SMInstClaims	needed
+Trial/Power/SMInstTCoupled	tools		SMInstTCoupledEx has the results on them
+Trial/Power/SMInstTCoupledEx	needed
+Trial/Power/SMLevels	tools		states three claims, all false (SMFirstIP, SMCounterP4); their repairs are in the core library
+Trial/Power/SMSplitGoal	needed		defines the splits that the other SMSplitGoal files use; SMSplitGoalVerdict has the repairs
+Trial/Power/SMSplitGoalCover	tools		used in SMSplitGoalVerdict
+Trial/Power/SMSplitGoalGac	tools		used in SMSplitGoalVerdict
+Trial/Power/SMSplitGoalSit	tools
+Trial/Power/SMSplitGoalUnit	tools		states the repaired claims; the proofs are in SMSplitGoalVerdict
+Trial/Power/SMSplitGoalVerdict	version		proves the claims of SMSplitGoalUnit
+Trial/Power/SemiMarkovExamples	example
+Trial/Power/SemiMarkovMetric	link		the characterisation for any law of durations, read on models of the SemiMarkov domain
+Trial/Power/SemiMarkovReadings	tools		its five claims are decided in LevelCEnd, I6nI2aNot, P5aExpClaims and Z2Empty
+Trial/Power/SemiMarkovWay	link		the reading of such a model as a hierarchy, used by SemiMarkovMetric
+Trial/Power/Shape	example		tests, not metrics; Examples/Design uses its joint recursion
+Trial/Power/TickExamples	example
+Trial/Power/TickReadings	tools		its five claims are decided in LevelCEnd, I6nI2aNot, P5aExpClaims and Z2Empty
+Trial/Power/TrajCountAgree	link		recursion against integral over goals; natural exponent, any contribution function
+Trial/Power/TrajCountAxioms	verdicts		mostly TrajCountGoalAxioms applied to trajectory goals; the scaling of capabilities stands only here
+Trial/Power/TrajCountAxiomsNot	needed
+Trial/Power/TrajCountGoalAxioms	verdicts
+Trial/Power/TrajCountGraph	tools
+Trial/Power/TrajCountListed	link
+Trial/Power/TrajCountPower	link
+Trial/Power/TrajCountReal	link		from TrajCountAgree, for the contribution with a real exponent
+Trial/Power/TrajCountRound	link
+Trial/Power/TrajCountRoundPower	link
+Trial/Power/TrajCountSmallTrees	tools		for the counterexamples in TrajCountAxiomsNot
+Trial/Power/TrajCountTree	link
+Trial/Power/TrajCountTreeModel	example		a check that the hypotheses of the tree theorems can hold together
+Trial/Power/WeightedLives	verdicts		two readings of the axiom; the one for humans is equivalent to the split of a player
+Trial/Power/WeightedLivesOrder	link		people first or moments first: the same for equal exponents; verdicts on anonymity
+Trial/Power/WholeAggRivals	needed
+Trial/Power/WholeCountCap	version		the twelve axioms with one axiom in place of four; same counts
+Trial/Power/WholeCountCopies	version		one axiom replaced: how the split of an action in two copies counts
+Trial/Power/WholeCountExcept	needed		the examples for WholeCountIndep
+Trial/Power/WholeCountIndep	needed		for random waits with finitely many values; any law: RandNeededCountList
+Trial/Power/WholeCountMean	version		one axiom replaced: how a random wait is read
+Trial/Power/WholeCountShape	tools		first step of the characterisations in WholeCountMean and WholeCountCopies
+Trial/Power/WholeLowForms	verdicts		the library's three forms for durations, against the axiom on cuts
+Trial/Power/WholeLowGen	tools		for the independence proofs in WholeLowRivals, WholeLowIndep and WholeMetricClauses
+Trial/Power/WholeLowGlobal	link		two axioms on one move are equivalent to invariances on whole hierarchies
+Trial/Power/WholeLowIndep	needed		final theorem for moves with sure waits; random times: RandNeeded, …Rules, …Chance
+Trial/Power/WholeLowRivals	needed		examples for WholeLowIndep
+Trial/Power/WholeLowRivalsB	needed		examples for WholeLowIndep
+Trial/Power/WholeLowSum	needed		also for the list with a free unit in the steady state
+Trial/Power/WholeLowTop	version		later values may be infinite: definitions, for WholeLowTopForm and WholeLowTopSat
+Trial/Power/WholeLowTopForm	version		later values may be infinite; the harder half of the characterisation in WholeLowTopSat
+Trial/Power/WholeLowTopSat	version		later values may be infinite
+Trial/Power/WholeLowWorst	tools		for WholeLowWorstRule
+Trial/Power/WholeLowWorstRule	needed		examples for WholeLowIndep
+Trial/Power/WholeMetricClauses	tools		gives a name to each of the 31 axioms, for the independence proofs
+Trial/Power/WholeMetricIndep	needed		final theorem on the independence of the 31 axioms; waits with finitely many values
+Trial/Power/WholeMetricRival	needed		the examples on the count, for WholeMetricIndep
+Trial/Power/WholeMetricRound	link		also compares the recursion of long-term power with that of the EMPO paper
+Trial/Power/WholeMetricTop	version		long-term power may take the value infinity
+Trial/Power/Z2Empty	needed
+Trial/Power/Z2EmptyEnd	needed
+Trial/Power/Z2Match	version		states the claims; Z2MatchProof decides them
+Trial/Power/Z2MatchEnd	version		eight claims, six proved here; the others in Z2MatchEndMean and Z2MatchEndNot
+Trial/Power/Z2MatchEndMap	tools
+Trial/Power/Z2MatchEndMean	version
+Trial/Power/Z2MatchEndModel	example		so the claims of Z2MatchEnd are not empty
+Trial/Power/Z2MatchEndNot	needed
+Trial/Power/Z2MatchEndRescale	version
+Trial/Power/Z2MatchEndStrict	needed
+Trial/Power/Z2MatchGen	needed		also defines the weaker axiom that Z2MatchGenMore studies
+Trial/Power/Z2MatchGenMore	verdicts
+Trial/Power/Z2MatchModel	example		so the claims of Z2Match are not empty
+Trial/Power/Z2MatchProof	version		proves the claims of Z2Match; two of them fail without a sign condition
+Trial/Resp/ApplyCheck	example		also shows that the hypotheses of the theorems can hold together
+Trial/Resp/ApplyDominant	verdicts		holds for two of the five measures (variants 3 and 4)
+Trial/Resp/ApplyGroups	verdicts
+Trial/Resp/ApplyNode	tools		for ApplyReading
+Trial/Resp/ApplyReach	tools		for ApplyReading
+Trial/Resp/ApplyReading	link		variants 1 and 3
+Trial/Resp/ApplyRecall	tools		also a counterexample: to know the history alone is not enough
+Trial/Resp/ApplySafe	verdicts		holds for the variants 2 and 4
+Trial/Resp/ApplyVariants	verdicts
+Trial/Resp/Embed	link		the other direction, from models to trees, is in Unfold
+Trial/Resp/EmbedRenaming	tools		for EmbedRoundTrip
+Trial/Resp/EmbedRoundTrip	link
+Trial/Resp/Examples	example
+Trial/Resp/Recall	tools		definitions of recall for single players and groups, and which implies which
+Trial/Resp/RecallCheck	example
+Trial/Resp/UnfoldAt	tools
+Trial/Resp/UnfoldCore	link		they agree if ambiguity is resolved per draw, or on tree-shaped models
+Trial/Resp/UnfoldPerState	needed
+Trial/Resp/UnfoldProfile	link
+Trial/Rules/ConstrainedContinuity	needed		two axioms exclude each other
+Trial/Rules/ConstrainedCounter	tools		the choice points behind the verdicts in ConstrainedVerdictsNo
+Trial/Rules/ConstrainedDecline	verdicts
+Trial/Rules/ConstrainedPriority	needed		priority in three strengths, and which of them exclude continuity
+Trial/Rules/ConstrainedShape	needed		a claim fails: a rule with d + d² in place of the shortfall d meets the axioms too
+Trial/Rules/ConstrainedVerdictsNo	verdicts
+Trial/Rules/ConstrainedVerdictsNoFun	verdicts
+Trial/Rules/Damage	version		the charge is the rise of the least expected damage; other axioms give other charges
+Trial/Rules/DamageExample	example		shows that the two ways of charging in DamageSeveral can lead to different behaviour
+Trial/Rules/DamageRule	version		bounds and exactly one behaviour, for both ways of charging in DamageSeveral
+Trial/Rules/DamageSeveral	version
+Trial/Rules/EndlessRoom	tools		the smallest play in which a situation recurs; four examples use it
+Trial/Rules/EndlessRuleCut	version
+Trial/Rules/EndlessRuleEnds	link
+Trial/Rules/EndlessRuleExample	needed		exactly three; EndlessRuleThree has three for every `β > η`, not that there are no more
+Trial/Rules/EndlessRuleExampleCut	example
+Trial/Rules/EndlessRuleHelp	needed		a condition of EndlessRuleOne cannot be left out
+Trial/Rules/EndlessRuleOne	version
+Trial/Rules/EndlessRuleSwing	needed		although exactly one policy is consistent in the example
+Trial/Rules/EndlessRuleThree	needed		the condition `β ≤ η` of EndlessRuleOne cannot be weakened
+Trial/Rules/HierDamage	version		in rounds: DamageSeveral and DamageRule
+Trial/Rules/HierExample	needed		a variant of the note's rule has exactly three solutions here; also: the hypotheses can be met
+Trial/Rules/HierPlayExample	example		the hypotheses of `HierProposal.play_all` can be met
+Trial/Rules/HierPlus	version		in rounds: ProposalPlus and Overseers
+Trial/Rules/HierPrincipals	version		in rounds: PrincipalsRule
+Trial/Rules/HierSum	version		in rounds: `Proposal.harmChance_eq_sum`
+Trial/Rules/Losses	version		three charges side by side, each characterised by axioms
+Trial/Rules/Overseers	version
+Trial/Rules/OverseersExample	example
+Trial/Rules/OverseersGroup	version
+Trial/Rules/Principals	version		a characterisation of the lottery (`lottery_iff`)
+Trial/Rules/PrincipalsRule	version
+Trial/Rules/PrincipalsSay	verdicts		for the two rules of Principals
+Trial/Rules/PrincipalsWorst	version
+Trial/Rules/ProposalDegree	link		with the library `Responsibility/`, variants 1 to 4
+Trial/Rules/ProposalExample	example		the model that the files ProposalExample… use
+Trial/Rules/ProposalExampleChoice	example
+Trial/Rules/ProposalExampleColumns	example
+Trial/Rules/ProposalExampleKept	example		a changed example in which the assumption of ProposalBounds holds
+Trial/Rules/ProposalExampleOwn	example
+Trial/Rules/ProposalExamplePick	example
+Trial/Rules/ProposalExampleStrict	needed		the converse of `Proposal.sum_pos_of_strict` (ProposalStrict) fails
+Trial/Rules/ProposalExampleTable	example
+Trial/Rules/ProposalExampleTwo	needed		with the robot's own levels as references the behaviour is not determined
+Trial/Rules/ProposalHarmLate	needed		refutes two claims; both hold for the first reading (`Proposal.harmChance_eq_sum`)
+Trial/Rules/ProposalKnownRule	version		holds for five readings of the contribution to harm
+Trial/Rules/ProposalOneChoice	link		with the library `Responsibility/`, variants 1 to 4
+Trial/Rules/ProposalPick	version
+Trial/Rules/ProposalPlus	tools		one further cost in the score; used for several overseers and several principals
+Trial/Rules/ProposalRange	tools
+Trial/Rules/ProposalStrict	link		with variant 0 of the library `Responsibility/`
+Trial/Rules/ProposalTreeWF	link		so the theorems of `Responsibility/` on well-formed trees apply; no file uses it
+Trial/Rules/RefAxioms	tools		states the axioms (R1) to (R20) on references; the files RefAxioms… build on them
+Trial/Rules/RefAxiomsDecline	version		for every reference; ReferenceDecline has the own version and the soft maximum
+Trial/Rules/RefAxiomsExclusion	needed
+Trial/Rules/RefAxiomsFollow	verdicts		for a whole class: power only and every true reference belong to it
+Trial/Rules/RefAxiomsForm	tools		real numbers only; used for the soft mean as a reference
+Trial/Rules/RefAxiomsGate	example		the model that RefAxiomsGateStays uses
+Trial/Rules/RefAxiomsGateStays	needed		a term in the bound of RefAxiomsDecline cannot be left out
+Trial/Rules/RefAxiomsGroups	version
+Trial/Rules/RefAxiomsGroupsIndep	needed
+Trial/Rules/RefAxiomsImagined	version
+Trial/Rules/RefAxiomsIndep	needed
+Trial/Rules/RefAxiomsJoin	tools		the real-number core of the proof in RefAxiomsTwoSteps
+Trial/Rules/RefAxiomsLevel	version
+Trial/Rules/RefAxiomsMap	tools
+Trial/Rules/RefAxiomsOneMenu	tools		second part of the proof in RefAxiomsGroups
+Trial/Rules/RefAxiomsOwn	version		the greatest and the least solution of "reference = present level that results"
+Trial/Rules/RefAxiomsSeparate	verdicts		states a further axiom, (R26), and says which references meet it
+Trial/Rules/RefAxiomsSeparateMore	needed		(R26) with (R1) to (R5′) does not single out the soft means
+Trial/Rules/RefAxiomsSoftMax	tools		first part of the proof in RefAxiomsTwoSteps
+Trial/Rules/RefAxiomsSoftMean	tools		first part of the proof in RefAxiomsGroups; defines the soft mean for every sharpness
+Trial/Rules/RefAxiomsTime	version		also characterises the present level, the highest and the lowest level so far
+Trial/Rules/RefAxiomsTwoSteps	version
+Trial/Rules/RefAxiomsTwoStepsIndep	needed		RefAxiomsWild joins these four examples with two more
+Trial/Rules/RefAxiomsVerdicts	verdicts
+Trial/Rules/RefAxiomsVerdictsOwn	verdicts
+Trial/Rules/RefAxiomsWild	needed		for the soft maximum as a reference (RefAxiomsTwoSteps)
+Trial/Rules/ReferenceIdle	tools
+Trial/Rules/ReferenceRoundDoor	example		the model that ReferenceRoundDoorThree uses
+Trial/Rules/ReferenceRoundDoorThree	needed		the version `own` does not determine the behaviour, in a model with the paper's metric
+Trial/Rules/ReferenceStartDoor	needed		the start version does not determine the behaviour: at least three solutions
+Trial/Rules/ReferenceStartExist	version		for both versions of ReferenceStart
+Trial/Rules/ReferenceStartVerdicts	verdicts		(K2) to (K5) fail on whole models
+Trial/Rules/SeveralOrder	verdicts		for each axiom the exact condition; the characterisation is in SeveralOrderForm
+Trial/Rules/SeveralOrderForm	version		also: none of the three axioms follows from the others
+Trial/Rules/SeveralPlay	version		what the rule with several constraints guarantees over a play
+Trial/Rules/SeveralPriority	needed		strict priority, continuity and an effect of the second constraint exclude each other
+Trial/Rules/SeveralRepeat	needed		the condition in SeveralPlay for protection for ever cannot simply be dropped
+Trial/Rules/Solo	tools		used by DamageExample
+Trial/Steer/EventAgree	link		under the condition of one robot move per event
+Trial/Steer/EventEx	example		also shows where the two readings of a goal in EventAgree differ
+Trial/Steer/EventImage	link
+Trial/Steer/EventLiteral	needed		the statement that holds is eventProp3a in EventProp3
+Trial/Steer/EventObserve	version		counterpart of SequentialAttain, with a counterexample if only the state is observed
+Trial/Steer/EventSteer	version		beside the steerability with goals read move by move; equal under EventAgree
+Trial/Steer/SequentialWorst	link
+Trial/Steer/StrategicDiscount	verdicts
+Trial/Steer/StrategicFleetIndep	needed
+Trial/Steer/StrategicFleetZeroCont	version		the lists of StrategicFleetZeroNec and StrategicForm without continuity, which follows
+Trial/Steer/StrategicFormAtt	version		goals that the robot reaches something, beside StrategicForm on goals of prevention
+Trial/Steer/StrategicFormAttCont	version		the list of StrategicFormAtt without continuity, which follows
+Trial/Steer/StrategicFormPref	version
+Trial/Steer/StrategicFreeRobot	example
+Trial/Steer/StrategicIndep	tools
+Trial/Steer/StrategicJoint	link		Proposition 8(b), (c) of the steerability note, any fleet
+Trial/Steer/StrategicJointEx	needed		the bounds of StrategicJoint are sharp, and fail if the robots are not independent
+Trial/Steer/StrategicJointNoise	needed		the robots' values do not determine the fleet's; exact range of the exponent
+Trial/Steer/StrategicJointPrev	link		its prop9b is weaker than prop9b_all in StrategicJointPrevMono
+Trial/Steer/StrategicJointPrevEx	example		also refutes a sentence of the note on the shared coin
+Trial/Steer/StrategicJointPrevMono	link		stronger than Proposition 9(b) of the note, for every exponent
+Trial/Steer/StrategicJointPrevProd	link		Proposition 9(b), (c) of the steerability note
+Trial/Steer/StrategicJointPrevSim	link		Proposition 9(c) of the steerability note
+Trial/Steer/StrategicNull	version		the axiom leaves only the exponent 1
+Trial/Steer/StrategicNullEx	link		also: at exponent 1 the value is at least the Shannon capacity
+Trial/Steer/StrategicNullPrev	version
+Trial/Steer/StrategicNullPrevAdd	version		the value is then a logarithm of the share that the overseer can move
+Trial/Steer/StrategicObs	needed		for prevention the values are the numbers at most 0, so a claim of the note fails
+Trial/Steer/StrategicObsModel	link		the overseer's power is the robot's attainment steerability
+Trial/Steer/StrategicProdCoord	tools
+Trial/Steer/StrategicProdLaw	tools		for StrategicProp8 and StrategicProdCoord
+Trial/Steer/StrategicProp7b	version		Proposition 7(b) of the steerability note
+Trial/Steer/StrategicProp8	link		Proposition 8(a) of the steerability note
+Trial/Steer/StrategicRange	tools		the domain of the axioms: which lists of capabilities occur
+Trial/Steer/StrategicSupp	tools
+Trial/Steer/StrategicUncomp	verdicts		Proposition 6 of the steerability note; about the aggregate over a fleet
+Trial/Steer/StrategicWeightNec	version		anonymity left out, so each robot has a weight; also: anonymity follows from (sP6)
+Trial/Steer/StrategicWeightSize	tools		main step for StrategicWeightNec

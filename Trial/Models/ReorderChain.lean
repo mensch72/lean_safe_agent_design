@@ -1,7 +1,7 @@
 import Trial.Models.Reorder
 
 /-!
-# Trial: The law of the n-th waypoint depends only on the law of the next waypoint
+# The law of the n-th waypoint depends only on the law of the next waypoint
 
 `Trial/Models/Reorder.lean` compares the next-waypoint kernels of two models at one state.  This
 file goes from the kernel to the chain: the law of the `n`-th waypoint (`waypointChain`) and the

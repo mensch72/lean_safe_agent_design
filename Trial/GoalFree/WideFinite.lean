@@ -1,11 +1,11 @@
 import Trial.GoalFree.WideBounded
 
 /-!
-# Power without goals: finite prospects among the wide ones (trial, for review)
+# Power without goals: finite prospects among the wide ones
 
 A metric that meets the five axioms on a class of wide prospects also meets the five axioms of
-`Prospects.lean` on the prospects with finitely many outcomes, if all bounded prospects belong to
-the class. So its two numbers are settled there.
+`SafeAgents/GoalFree/Prospects.lean` on the prospects with finitely many outcomes, if all bounded
+prospects belong to the class. So its two numbers are settled there.
 
 * `Prospect.Ok.wide_bounded`: a prospect with finitely many outcomes is bounded.
 * `FiveOn.same`: two bounded prospects with finitely many outcomes that differ in names only have
@@ -13,8 +13,6 @@ the class. So its two numbers are settled there.
 * `FiveOn.wide_andThen`, `.wide_choice`, `.wide_coin`, `.wide_lot`, `.wide_noise`: a construction on
   finite prospects, read as a wide one, has the power of the construction on wide prospects.
 * `FiveOn.prospectAxioms`: the five axioms on prospects with finitely many outcomes.
-
-**Status**: no definition for review, only means of proof; no `sorry`.
 -/
 
 namespace SafeAgents
@@ -696,7 +694,8 @@ outcomes.**
 * `D`, `Y`: the class of wide prospects and the metric (implicit), with `hY`: the five axioms
 * `hD`: every bounded prospect belongs to the class
 
-The result is the five axioms of `Prospects.lean` for the metric, read there as a real number. -/
+The result is the five axioms of `SafeAgents/GoalFree/Prospects.lean` for the metric, read there as
+a real number. -/
 theorem FiveOn.prospectAxioms (hY : FiveOn D Y) (hD : ∀ S, S.Bounded → D S) :
     ProspectAxioms fun S => (Y S.wide).toReal where
   unsteered := fun S Ω _ κ hS hκ h0 =>

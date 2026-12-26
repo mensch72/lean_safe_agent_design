@@ -1,5 +1,5 @@
 import Trial.Rules.PrincipalsSay
-import Trial.Power.WholeAggForm
+import SafeAgents.Power.WholeAggForm
 
 /-!
 # Several principals at one choice: the worst off first
@@ -35,8 +35,6 @@ for them (`worst_takeOver`); and a compromise that is nearly the best for two pe
 probability near 1, if the robot assists firmly enough (`worst_compromise`).
 
 The rules stand side by side; nothing is adopted (rulings 91, 109 and 119).
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

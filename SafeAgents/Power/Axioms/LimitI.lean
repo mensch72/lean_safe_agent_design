@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # Limit statements of the level I for the composition axiom (I7) (plan task 3.11, (a) to (c))
 
-The parts of plan task 3.11 (a) to (c) that name no formula of the EMPO paper; the trial
+The parts of plan task 3.11 (a) to (c) that name no formula of the EMPO paper;
 `Trial/Power/LimitI.lean` applies them to the paper's individual power `paperIP`.
 
 **The product.** `RoundModel.prodStay` is the synchronous product of the task, in which a component
@@ -1157,14 +1157,14 @@ theorem limitI_persists_of_isPlay {K : Type} [Zero K] {n : ℕ} {St Ar Ah Γ : T
   | s, x :: r, ⟨hs, ⟨ar, har, as, has, hx⟩, hr⟩ =>
     ⟨fun ht => hM h g hg s ht hs ar har as has x hx, limitI_persists_of_isPlay hM hg x r hr⟩
 
-/-! ### Trial part -/
+/-! ### The capability as the expectation of the hit value -/
 
 section Capability
 variable {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **The capability of a goal**: the expectation, under the robot's policy and the believed
 behaviour given the goal, of the hit value of the play from `s`: `E[γ_h^τ]`, with 0 where the goal
-is never met (it agrees with `paperC` of the trial, by definition).
+is never met (it agrees with `paperC`, by definition).
 
 * `K`: the scalars
 * `[Field K]`: the arithmetic of a field

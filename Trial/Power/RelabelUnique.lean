@@ -1,7 +1,7 @@
 import Trial.Power.RelabelModels
 
 /-!
-# Trial: a model has exactly one relabelled model along given bijections (plan task 3.3)
+# A model has exactly one relabelled model along given bijections (plan task 3.3)
 
 Relabelling is stated as a relation, not as an operation (`Trial/Power/RelabelModels.lean`).
 Nothing is lost by this: along given bijections every world model, every record of the humans

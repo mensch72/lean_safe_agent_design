@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.FirstPRoundSum
 import SafeAgents.Power.Axioms.FirstPRoundMean
 
 /-!
-# Trial: A claim that singles out the mean form of present power on models in rounds is false
+# A claim that singles out the mean form of present power on models in rounds is false
 
 The candidate claim of step X6 of `notes/phase-a-ptl-findings.md` (Section 6.2, many humans) on
 the mean form, `FirstTheoremPRoundMean`, is false under Q1 and Q3 [disproved in Lean]: (P7a)

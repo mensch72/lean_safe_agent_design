@@ -1,7 +1,7 @@
-import Trial.Resp.UnfoldAttain
+import SafeAgents.Resp.UnfoldAttain
 
 /-!
-# Trial: When the likelihoods in a model's tree are the probabilities of the model
+# When the likelihoods in a model's tree are the probabilities of the model
 
 The tree resolves ambiguity per history; the core's path law `pathLaw` reads a state policy, so
 it resolves ambiguity per draw, as a function `k e y` of the event type and the pre-event state.

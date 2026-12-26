@@ -1,7 +1,7 @@
-import Trial.Power.EndlessRec
+import SafeAgents.Power.EndlessRec
 
 /-!
-# Trial: Endless plays: when long-term power is the only bounded solution of the note's recursion
+# Endless plays: when long-term power is the only bounded solution of the note's recursion
 
 * `Hierarchy.runsOn_iff`: **time runs on exactly if what stands at the cut does not matter in the
   end**: the difference between the values with 1 and with 0 at the cut goes to 0.
@@ -11,9 +11,8 @@ import Trial.Power.EndlessRec
   `q` at every situation. So waits that take no time do no harm as long as they are few.
 * `Hierarchy.LowSolves`, `Hierarchy.Sound.endLow_only`, `long_only`: **where time runs on, long-term
   power is read from the only bounded solution of the note's recursion**. For the count there is no
-  such theorem: it is the least solution of its recursion (`EndlessRec.lean`), and it may be `∞`.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
+  such theorem: it is the least solution of its recursion (`SafeAgents/Power/EndlessRec.lean`), and
+  it may be `∞`.
 -/
 
 namespace SafeAgents

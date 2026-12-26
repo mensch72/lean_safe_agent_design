@@ -1,7 +1,7 @@
 import Trial.Rules.RefAxiomsVerdicts
 
 /-!
-# Trial: References for two separate choices made at once: which ones add up
+# References for two separate choices made at once: which ones add up
 
 A further axiom on references, beside those of `Trial/Rules/RefAxioms.lean`. The robot makes two
 choices at the same time that have nothing to do with each other: every pair of an action of the
@@ -16,8 +16,7 @@ and the level that was set earlier add up.
 * **`not_true_separate`**: no true reference, (R19), meets it; so the own versions do not
   (**`separate_no`**).
 
-**Status**: proved with the standard axioms only; no `sorry`. New definitions, for review:
-`RefSeparate`, `firstLaw`, `secondLaw`.
+Definitions: `RefSeparate`, `firstLaw`, `secondLaw`.
 -/
 
 namespace SafeAgents.Constrained

@@ -1,7 +1,7 @@
 import Trial.Mind.InferenceFixed
 
 /-!
-# Trial: A Bayesian player that reads its own action: recursive and linear value of a plan agree
+# A Bayesian player that reads its own action: recursive and linear value of a plan agree
 
 * `sophFixed_eq_linear_bayes`: with the rule `UpdateRule.ownInput r dec bayes`, from the point
   mass at the start, the sophisticated value of a fixed procedure is its linear value, if the
@@ -11,8 +11,8 @@ import Trial.Mind.InferenceFixed
 * `ownInput_bayes_isBeliefAt`: under this rule every memory is the belief given the memory, for
   every procedure, although the procedure reads the memory.
 
-Neither rests on `Filter.exact` or `fwd_factor` (`Trial/Mind/Belief.lean`, task 5.2): the route is
-by one step at a time.
+Neither rests on `Filter.exact` or `fwd_factor` (`SafeAgents/Mind/Belief.lean`, task 5.2): the route
+is by one step at a time.
 
 * `isBeliefAt_of_step`: **exactness from one step**: if at every memory that is a probability the
   meaning of the updated memory is a posterior of the forward step on the form with a mind, then

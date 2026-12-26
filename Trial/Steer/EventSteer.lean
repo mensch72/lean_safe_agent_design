@@ -1,8 +1,8 @@
 import Trial.Steer.EventAgree
-import Trial.Steer.EventProp3
+import SafeAgents.Steer.EventProp3
 
 /-!
-# Trial: steerability with goals read event by event (ruling 52; task 4.5)
+# Steerability with goals read event by event (ruling 52; task 4.5)
 
 * `eventSteerCountAt`, `eventSteerAt`, `eventSteerGivenAt`: the steerability functional over the
   goals read event by event, next to `steerCountAt`, `steerAt`, `steerGivenAt` for goals read move

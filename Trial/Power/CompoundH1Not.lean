@@ -1,7 +1,7 @@
 import Trial.Power.CompoundCut
 
 /-!
-# Trial: Counterexample: a refinement with proportional capabilities can change the count
+# Counterexample: a refinement with proportional capabilities can change the count
 
 The public note "A candidate power metric for a hierarchy of models" claims (H1), "no gain from
 consistent detail": a consistent refinement whose capabilities are proportional to the volumes
@@ -17,11 +17,9 @@ goal "be at `m`" is new. The tree, the laws, the weights and the ranks are in or
 * `not_axiomH1`: for every term with `term 1 1 = 1`, every positive yardstick, and every discount
   that is 1 at some duration, the count does not meet `AxiomH1`.
 * `not_axiomH1_real`: the case of the note, for every `ζ`, `p₀ > 0` and `ω`.
-* What is true: `AxiomH1Step`, for stretches of one fine move (`Trial/Power/CompoundRefine.lean`).
-  In the note's variant (C) of the count, in which only coarse waypoints and goals that end at a
-  coarse event count, intermediate goals are not counted.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
+* What is true: `AxiomH1Step`, for stretches of one fine move
+  (`SafeAgents/Power/CompoundRefine.lean`). In the note's variant (C) of the count, in which only
+  coarse waypoints and goals that end at a coarse event count, intermediate goals are not counted.
 -/
 
 namespace SafeAgents

@@ -1,7 +1,7 @@
 import Trial.Steer.StrategicJointPrevProd
 
 /-!
-# Trial: To prevent something in every robot at once: the value for a fleet of independent robots
+# To prevent something in every robot at once: the value for a fleet of independent robots
 
 `S^∧_R`, the steerability functional on the simultaneous prevention goals (`simSteer`,
 `Trial/Steer/StrategicJointPrev.lean`), on product fleets and under independent behaviours.

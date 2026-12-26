@@ -2,7 +2,7 @@ import Trial.Levels.EntityRelay
 import Responsibility.Results.AddLabel
 
 /-!
-# Trial: A degree of responsibility as the sum of the risks that the group's acts take
+# A degree of responsibility as the sum of the risks that the group's acts take
 
 Plan task 6.6, second round. Variant 3 of the measures of responsibility adds up, over the acts of
 the group on a play, the risk that each act takes: the greatest loss, over all scenarios and all
@@ -16,7 +16,7 @@ outcomes that the group could still reach before the act and after it.
 
 The file `EntityRelayRisk.lean` compares a player with its members in these terms.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Technical
+Technical
 definitions: `least`, `takes`, `riskOf`, `Under`.
 -/
 

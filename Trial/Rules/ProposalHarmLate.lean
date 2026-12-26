@@ -1,11 +1,11 @@
-import Trial.Rules.ProposalHarm
+import SafeAgents.Rules.ProposalHarm
 
 /-!
-# Trial: Contributions to harm, given the robot's later choices: two claims on their sum fail
+# Contributions to harm, given the robot's later choices: two claims on their sum fail
 
-The second reading of `Trial/Rules/Proposal.lean` (`harmGiven`) measures an action against the best
-action of the same moment, given what the robot will really do later. Two tempting claims on its sum
-over a play are false:
+The second reading of `SafeAgents/Rules/Proposal.lean` (`harmGiven`) measures an action against the
+best action of the same moment, given what the robot will really do later. Two tempting claims on
+its sum over a play are false:
 
 * `GivenSumBelowHarm`: "the mean sum is at most the probability of harm". Refuted by
   `not_givenSumBelowHarm`: the robot walks on although it could leave, and then does harm although
@@ -19,8 +19,6 @@ over a play are false:
 Both are true with equality for the first reading, which counts the avoidable part:
 `Proposal.harmChance_eq_sum`. For the second reading the bound `Proposal.harm_le_of_given` holds,
 which reads all states and not only the play.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

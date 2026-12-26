@@ -1,7 +1,7 @@
 import Trial.Levels.EntityRelayRisk
 
 /-!
-# Trial: A player for a group: responsibility by strict causation is that of its members
+# A player for a group: responsibility by strict causation is that of its members
 
 Plan task 6.6, second round. `carried c g T` is the tree of the members if `T` is that of the
 player (`EntityRelay.lean`): one move of the player stands for any number of moves of members, and
@@ -18,7 +18,7 @@ For the other variants the information matters (`startCoin_lbods`, `startCoin_od
 `startCoin_eodpsuw_t`): variant 1 is in `EntityRelayRaise.lean`, variant 3 in
 `EntityRelayRisk.lean`.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Technical
+Technical
 definition: `settles`.
 -/
 

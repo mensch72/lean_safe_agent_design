@@ -249,7 +249,8 @@ to which Version 3 adds questions 11 to 13.
   remember, we don't settle on any candidates, just characterize them and might recommend some in
   papers": rule 37 of Section 8.7 is amended. Definitions no longer wait for the user's review; the
   main session reviews them against their sources and moves what the main theorems need from
-  `Trial/` to the library.
+  `Trial/` to the library. Merge batch 75 of the same day did this for the 58 main theorems: 348
+  files moved, and Section 7.3 begins with the folders and layers as they are now.
 
 ---
 
@@ -1037,7 +1038,9 @@ holds the full map of terms, symbols and Lean names.
 - **Trial definition.** A definition written early only to test whether the core can express an
   intended use. Trial definitions live in a separate folder, a Lake library of its own (`Trial`),
   which the default build does not compile and the main library must not import; a source check
-  enforces the latter (task 0.6). In that folder, unfinished proofs (`sorry`) are allowed.
+  enforces the latter (task 0.6). In that folder, unfinished proofs (`sorry`) are allowed. A file
+  moves from there to the library when a main theorem needs it (ruling 123); what stays there is
+  other versions, links, verdicts, counterexamples and examples.
 - **Checkpoint** (or gate). The end of a stage, with written criteria that must hold before the next
   stage starts (Section 7), and a short checkpoint note (Section 9.2).
 - **Freeze.** After a checkpoint, the decisions it covers are not changed any more without the
@@ -2367,7 +2370,7 @@ Special cases are theorems about the core; views are constructions on it.
 
 ### 5.9 Families of models of partial scope (provisional, decision 14)
 
-First design, 25 December 2026, in the trial library and for review: `Trial/Levels/Family*.lean`,
+First design, 25 December 2026, in Lean: `Trial/Levels/Family*.lean`,
 `notes/model-families.md`, Section 9 (rulings 11, 13 to 16, 23 and 24). It replaces the earlier
 design of a partially ordered set of levels with total maps.
 
@@ -3025,8 +3028,9 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
 14. **Analyst, AI players and non-AI players; hierarchical models** (provisional, 1 December 2026).
     Sections 5.9 and 5.10. *Levels and maps freeze at Stage 6; the representation of codes freezes
     at Stage 5, where it is first used, and interpretation maps freeze at Stage 8 (register HX-4;
-    both done, Checkpoints 5 and 8). Levels and maps are replaced by families of models of partial scope with links (Section 5.9); their first
-    design is in the trial library since 25 December 2026 (task 6.1), for review and not frozen.*
+    both done, Checkpoints 5 and 8). Levels and maps are replaced by families of models of partial
+    scope with links (Section 5.9); their first design is in Lean since 25 December 2026 (task 6.1),
+    not frozen.*
 
     Open (question C22; register HX-1): the hierarchy of Section 5.9 (global levels, total state
     maps, one option per coarse action) does not express the nested-model drafts (local sub-models
@@ -3163,15 +3167,15 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
     `SafeAgents.Power`, `SafeAgents.Steerability` or `SafeAgents.CIRL`; existing declarations keep
     their names. A library is a folder of the one Lake library `SafeAgents` with a root file of its
     own, so that module names and namespaces agree and one build, one gate and one audit cover it
-    (the user; question 11 of Section 10). The files that import a library outside the default build
-    (`Responsibility`, GameTheory, `RevealingGoals`) stay in Lake libraries of their own (Section
-    7.3); among the modules of `Models/` this concerns the extensive-form view, which imports the
-    tree type of `Responsibility`. The event game form stays in the core, in `Core/Fin`, and every
-    other type of model goes into `Models/` (the user; question 12 of Section 10); what freezes at
-    Checkpoint 2 is the folder `Core/` as it then stands, and the word "core" keeps one meaning.
-    Which planned modules define types of models is this plan's reading (default; Section 7.3). The
-    existing files move in one batch (task 2.18), and no file moves before or outside it. *Freezes
-    at Checkpoint 2.*
+    (the user; question 11 of Section 10). The files that import GameTheory
+    stay in a Lake library of their own (Section 7.3). Files of `SafeAgents/` import single modules
+    of `Responsibility` and `RevealingGoals`, which the default build then compiles (amended with
+    merge batch 75, 26 December 2026). The event game form stays in the core, in `Core/Fin`, and
+    every other type of model goes into `Models/` (the user; question 12 of Section 10); what
+    freezes at Checkpoint 2 is the folder `Core/` as it then stands, and the word "core" keeps one
+    meaning. Which planned modules define types of models is this plan's reading (default; Section
+    7.3). The existing files move in one batch (task 2.18), and no file moves before or outside it.
+    *Freezes at Checkpoint 2.*
 
     Amendment (approved in ruling 8; recorded with the batch of 9 and 10 December 2026): the types
     of goals and of the believed joint behaviour are common to the strand libraries and are no part
@@ -3469,8 +3473,9 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
     (Section 7.3) (question A2, answered).
   - *The responsibility library* is the Lake library `Responsibility` of this repository, copied
     unchanged from `responsibility_theory` at commit `3b9918d` (question A1, answered 3 December
-    2026; register DR-2; Section 8.6). Single modules are imported, never its root file, and the
-    importing files form a Lake library of their own, outside the default build.
+    2026; register DR-2; Section 8.6). Single modules are imported, never its root file. The
+    importing files are in `Resp/` and `Rules/` of the main library (amended with merge batch 75, 26
+    December 2026; Section 7.3).
   - *`Core/`* imports only Mathlib and other files of `Core/`: neither GameTheory nor the
     responsibility library (default; question D5).
   - Measured in Stage 0: the default build compiles neither GameTheory nor the responsibility
@@ -3660,9 +3665,9 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   the library. The design would prove them in Stage 1; the plan keeps them in task 2.3, although
   the library is in this repository since the answer to question A1.
   Result (task 2.3, 13 December 2026; `notes/responsibility-bridge.md`, Section 10): both are proved in
-  `Trial/Resp/Unfold.lean` against the library's own `GTree`, for every model and every linearly
-  ordered field, together with the statements on terminal leaves, unary nodes and branches of
-  probability zero. The embedding of a tree (`Trial/Resp/Embed.lean`) is well formed; that the
+  `SafeAgents/Resp/Unfold.lean` against the library's own `GTree`, for every model and every
+  linearly ordered field, together with the statements on terminal leaves, unary nodes and branches
+  of probability zero. The embedding of a tree (`Trial/Resp/Embed.lean`) is well formed; that the
   round trip is a renaming of the tree under the hypotheses of D7 is proved since 24 December 2026
   (`roundTrip_renaming`, `Trial/Resp/EmbedRoundTrip.lean`), and so is their necessity.
   Degrees agree by the kernel on four
@@ -3763,10 +3768,43 @@ Checkpoint 2 (Section 1.6). The answers to questions A1 and A2 (3 December 2026)
 that import the responsibility library (first the trial file of task 2.3, then Stage 4) and
 GameTheory (first the trial bridge of task 2.14).
 
-### 7.3 Suggested module layout
+### 7.3 Module layout
 
-Names are suggestions; the root namespace is `SafeAgents`. The layout follows the design document's
-module table, extended by the layers of decision 17.
+**The folders of the library since merge batch 75** (26 December 2026). They keep the names that
+their files had in `Trial/`. Where the table further below, the layout suggested in Version 3 of
+this plan, differs, this one holds; the last column names the modules there that a folder stands
+for.
+
+| Folder of `SafeAgents/` | Files | Layer | Content | In the table below |
+|---|---|---|---|---|
+| `Core/` | 7 | core | finite distributions, laws of waiting times, systems solved by backward induction, the event game form with policies and path laws, exact evaluation | imports only Mathlib |
+| `Axiomatics/` | 13 | base | classical theorems as named hypotheses, with their proofs; lotteries |  |
+| `Models/` | 30 | base | what is recorded of the world, of people and of goals; the Round, Tick and SemiMarkov domains; two plays side by side | `Models/` |
+| `Bridges/` | 1 | base | finite distributions in Mathlib's simplex and as `PMF` | `Bridges/Mathlib` |
+| `Aspiration/` | 7 | base | sets of expected values to aim at, handed on from choice to choice | `Rules/`, `Core/Sets` |
+| `Resp/` | 11 | base | models unfolded into the trees of the responsibility library, and its degrees of responsibility there | `Models/EFG` |
+| `Mind/` | 20 | players | memories, beliefs, models that contain models, active inference | `Models/Agents`, `ActiveInference` |
+| `Power/` | 348 | players | the power metrics of the EMPO paper with their axioms (`Power/Axioms`), and the weighted metric of the public note on hierarchies of models | `Power` |
+| `Steer/` | 31 | further | steerability of one robot and of a fleet | `Steerability` |
+| `AxiomPool/` | 18 | further | further axioms on power metrics, with verdicts | `Power` |
+| `Measurable/` | 13 | further | models with continuous states and times, and their agreement with the finite ones | `Core/Measurable`, `Core/Agree`, `Models/Flows` |
+| `Analyst/` | 7 | further | how far values computed with a wrong model can be from the true ones | `Bridges/` |
+| `GoalFree/` | 78 | top | power without goals: what a person can bring about; Klyubin's empowerment; goal predictability | `Power`, `Bridges/RevealingGoals` |
+| `Levels/` | 13 | top | options as long actions, coarse states, families of models of partial scope, time in steps | `Models/Macro`, `Models/Hierarchy` |
+| `CIRL/` | 8 | top | assistance games | `CIRL` |
+| `Rules/` | 62 | top | rules for the robot: soft long-term power, limits on it, assistance, harm, steerability | `Rules/` |
+| `Examples/` | 2 | examples | two examples of the core | `Examples/` |
+
+Imports go downwards only: core, base, players, further, top, examples, in this order. A file
+imports its own folder and folders of lower layers, never another folder of its own layer
+(`scripts/check_sources.py` enforces it). `MAP.md` lists all modules of the library and of the trial
+layer by topic. The library imports single modules of the two copied libraries: 20 of
+`Responsibility` (in `Resp/` and `Rules/`) and 14 of `RevealingGoals` (in `GoalFree/`), and
+Brouwer's theorem from the package `fixed-point-theorems` (in `Rules/`). The default build compiles
+these modules and nothing else of those libraries, and nothing of GameTheory.
+
+**The layout suggested in Version 3.** Names are suggestions; the root namespace is `SafeAgents`.
+The layout follows the design document's module table, extended by the layers of decision 17.
 
 | Module | Content | Depends on |
 |---|---|---|
@@ -3795,23 +3833,23 @@ module table, extended by the layers of decision 17.
 | `Rules/` | Power-law policy; constrained assistance-game policy (the soft rule of ruling 90 with its candidate axioms; the secondary constraint on steerability of ruling 91); aspiration propagation; softmax of expected free energy | `Power/Metrics`, `CIRL/Metrics`, `ActiveInference/Metrics`, `Core/Sets` |
 | `Bridges/Mathlib` | Bridges of finite distributions into Mathlib's `Convexity.StdSimplex` and, for real scalars, into `PMF` (task 1.11); part of the main library, outside `Core/` | `Core/Dist`, Mathlib |
 | `RevealingGoals` (copied) | The goal-revelation paper's Lean development, copied from its repository at commit 56efe0f (MIT licence) as a Lake library outside the default build; it compiles unchanged under this project's versions; later it may be renamed or rebased on the core, each change recorded in its README (task 3.10) | Mathlib |
-| `Bridges/RevealingGoals` | Planned (task 3.10): bridge theorems into `RevealingGoals` (its `Game`, capability, individual power, `KlyubinEmpowerment`); a Lake library of its own, outside the default build; a first one, on `KlyubinEmpowerment`, is in the trial (`Trial/GoalFree/RevealingGame.lean`) | `Power/Metrics`, `RevealingGoals` |
+| `Bridges/RevealingGoals` | Planned (task 3.10): bridge theorems into `RevealingGoals` (its `Game`, capability, individual power, `KlyubinEmpowerment`); a Lake library of its own, outside the default build; a first one, on `KlyubinEmpowerment`, is in the trial (`SafeAgents/GoalFree/RevealingGame.lean`) | `Power/Metrics`, `RevealingGoals` |
 | `Bridges/GameTheory` | Bridge theorems into GameTheory's types, for real scalars, discount rate 0 (with the batch: the weight 1 on every move, and uncorrelated behaviour), a fixed start state and resolved ambiguity; the target for sequential models is `FOSG.Game`, never `Stochastic.Game`; a Lake library of its own, outside the default build (question A2, answered) | `Core/Fin`, `Models/Round`, `Bridges/Mathlib`, GameTheory at a pinned release tag |
 | `Examples/` | Exact examples: the EMPO paper's situations, small economies on finite grids, the Heitzig–Hiller figures (they exist in the responsibility library and are reused from there) | all |
-| `Trial/` | Trial definitions (Stage 2); a Lake library of its own, outside the default build; not imported by the root file or by any file of the main library (checked by script, task 0.6) | all |
+| `Trial/` | Trial definitions (Stage 2), and since merge batch 75 what no main theorem needs: other versions, links, verdicts, counterexamples, examples; a Lake library of its own, outside the default build; not imported by the root file or by any file of the main library (checked by script, task 0.6) | all |
 
 **Libraries, file format and imports.** All framework files are ordinary Lean files, without a
 `module` header (L17) (default; question D4). The reason is a measured fact: a file with a `module`
 header cannot import an ordinary file, while an ordinary file can import both kinds; the
 responsibility library consists of ordinary files, and all files of GameTheory are module files.
 `Core/` imports only Mathlib and other files of `Core/`, so that it can be converted to module files
-when a part of it is offered to Mathlib (default; question D5). The files that import the
-responsibility library (`Models/EFG`, the files of the strand libraries that use it, and the
-examples built on them) form a Lake library of their own, and so do `Bridges/GameTheory` and
-`Bridges/RevealingGoals`. None of these belongs to the default build, which then compiles none of
-the three dependencies (measured for the first two). Of the responsibility library, single modules
-are imported, never its root file. The copied libraries `Responsibility` and `RevealingGoals` are
-Lake libraries outside the default build, each with an axiom audit of its own
+when a part of it is offered to Mathlib (default; question D5). The bridge to GameTheory is a file
+of the trial layer, so that the default build compiles nothing of GameTheory. Files that import
+single modules of the responsibility library or of `RevealingGoals` belong to the main library since
+merge batch 75 (first planned: Lake libraries of their own; but the statements of main theorems on
+the proposed rule and on responsibility speak of the library's trees). Of the responsibility
+library, single modules are imported, never its root file. The copied libraries `Responsibility` and
+`RevealingGoals` are Lake libraries outside the default build, each with an axiom audit of its own
 (`AuditResponsibility`, `AuditRevealingGoals`).
 
 The compiled sketch of the finite core made in Stage 0 (Appendix A; since Stage 1 in `SafeAgents/`,
@@ -3821,7 +3859,7 @@ recursion to `Core/Fin`, its goal labels and first metrics to `Metrics/` (split 
 between `Models/Goals` and `Power/Metrics`), and its tree view and its bridges of distributions to
 `Models/EFG` and `Bridges/Mathlib`; the module names of the sketch are
 not kept. The tree view stayed in `Trial/CoreSketch/Views.lean` until task 2.3
-(`Trial/Resp/Unfold.lean`; the sketch was deleted on 26 December 2026), because it was
+(`SafeAgents/Resp/Unfold.lean`; the sketch was deleted on 26 December 2026), because it was
 compiled against a structural copy of the library's tree type, which the main library should not
 carry. Working default for Stage 1: the core files are built in the design's order, the reference
 layer, `Core/Dist`, `Core/Linear`, `Core/Eval`, `Core/Fin` and the first metrics, with views and
@@ -3852,16 +3890,12 @@ the humans, `Models/Agents` for the AI players), and the domains with the operat
 "instance" (Section 4.7). The event game form stays in the core: the finite one in `Core/Fin`, the
 measurable one, when Stage 7 writes it, in `Core/Measurable`.
 
-Imports go downwards only: the core, then `Models/`, then the strand libraries, with `Rules/` and
-the bridges above them; `scripts/check_sources.py` enforces this from task 2.18 on. Each library is
-a folder of the one Lake library `SafeAgents`, with a root file of its own, for example
+`scripts/check_sources.py` enforces from task 2.18 on that imports go downwards only. Each library
+is a folder of the one Lake library `SafeAgents`, with a root file of its own, for example
 `SafeAgents/Power.lean` (the user, 3 December 2026; question 11 of Section 10). The paths of the
 table are therefore relative to `SafeAgents/`, except those of `Trial/`, of the two copied libraries
 and of the libraries named in the paragraph on imports above. The default build and the gate cover
-the strand libraries and `Models/`, except those of their files that import the responsibility
-library; these, `Models/EFG` among them, are in the separate Lake library of that paragraph. The
-namespaces of the strand libraries are `SafeAgents.Power`, `SafeAgents.Steerability` and
-`SafeAgents.CIRL`.
+all folders of the library.
 
 **Existing files and the batch move** (task 2.18). Of the modules of the table, these exist since
 Stage 1: `Core/Dist` (three files), `Core/Linear`, `Core/Eval`, `Core/Fin`, `Bridges/Mathlib`,
@@ -4383,10 +4417,10 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   steerability to human power (its Theorem 1 and Propositions 10 to 13). Working default: the
   narrow scope; the links to human power are a later, optional task.
   Done (12 December 2026; specification and result in `notes/steerability.md`):
-  `Trial/Steer/Strategic.lean` and `Trial/Steer/Sequential.lean`; the tests of L6 (goals that
-  read actions, by an automaton) and L12 (the prevention capability and the worst-path product are
-  local) pass without a core change; the strand reads nothing of `Metrics/Goals.lean` (task 2.18;
-  since then `Models/Goals.lean` and `Power/Metrics.lean`);
+  `SafeAgents/Steer/Strategic.lean` and `SafeAgents/Steer/Sequential.lean`; the tests of L6 (goals
+  that read actions, by an automaton) and L12 (the prevention capability and the worst-path product
+  are local) pass without a core change; the strand reads nothing of `Metrics/Goals.lean` (task
+  2.18; since then `Models/Goals.lean` and `Power/Metrics.lean`);
   the statements of the note were left for task 4.5 (21 of 28 proved since 25 December 2026, see
   there); questions C30 and C31 have no working default.
 - 2.3 Responsibility: the unfolding into the tree type of `responsibility_theory`, from a start
@@ -4427,19 +4461,19 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   of `Trial/CoreSketch/Views.lean`, and `TreeViewWF` and `TreeViewLeaves` are stated against the
   library's own tree type.
   Result (13 December 2026): under L16 (Section 6.2, "Result (task 2.3 …)") and in
-  `notes/responsibility-bridge.md`, Section 10; `Trial/Resp/Unfold.lean`, `Embed.lean` (one
-  `sorry`, `roundTrip_renaming`, proved on 24 December 2026 in `EmbedRoundTrip.lean`) and
-  `Examples.lean`. The superseded copy `TreeTarget` in
+  `notes/responsibility-bridge.md`, Section 10; `SafeAgents/Resp/Unfold.lean`,
+  `Trial/Resp/Embed.lean` (one `sorry`, `roundTrip_renaming`, proved on 24 December 2026 in
+  `EmbedRoundTrip.lean`) and `Examples.lean`. The superseded copy `TreeTarget` in
   `Trial/CoreSketch/Views.lean` was deleted on 26 December 2026 (batch 73).
 - 2.4 Assistance games: the optional utility label; the AI player's belief as a conditional
   probability; the value as an expected discounted sum. Utility goals are a goal family without a
   volume, the prior over them is a probability that belongs to `CIRL`, and the human's own
   discounting is part of the utility goal (ruling 21).
   Done (14 December 2026; specification and result in `notes/assistance-games.md`; ruling 86):
-  `Trial/CIRL/Utility.lean`, `Belief.lean` and `Kitchen.lean`; the two statements then left open,
-  `cirlStep_exact` and the reduction of the belief value to the mean value, `beliefValue_eq_mean`,
-  are proved since 25 December 2026 (`BeliefPost.lean`, `BeliefMean.lean`; task 5.3).
-  `utilValue_eq_pathLaw` is proved for `CommSemiring`
+  `SafeAgents/CIRL/Utility.lean`, `Belief.lean` and `Kitchen.lean`; the two statements then left
+  open, `cirlStep_exact` and the reduction of the belief value to the mean value,
+  `beliefValue_eq_mean`, are proved since 25 December 2026 (`BeliefPost.lean`, `BeliefMean.lean`;
+  task 5.3). `utilValue_eq_pathLaw` is proved for `CommSemiring`
   (22 December 2026); its Fubini step requires commutative scalars. The task's halves of the
   tests of L1 and L3 are passed by the bars of ruling 86 (c).
 - 2.5 World-model updating in the sense of belief updating (Section 5.7): an AI player's memory
@@ -4456,7 +4490,7 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   model; the sophisticated-inference recursion on reachable beliefs.
   Done (19 December 2026, for any updating rule; put off at Checkpoint 2, ruling 77, then asked for
   by the user; specification and result in `notes/active-inference.md`, Section 10):
-  `Trial/Mind/Inference.lean`, and two statements left open there, settled since (below). The
+  `SafeAgents/Mind/Inference.lean`, and two statements left open there, settled since (below). The
   expected free energy for any updating rule: the observation of an action is the reading of
   r's own move, the cost is risk plus ambiguity with a logarithm as a parameter, and the
   sophisticated recursion runs on beliefs with the rule's update. Value consistency in r's own
@@ -4477,24 +4511,24 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   self-supporting families; how an aspiration crosses the events of other players (signatures
   only).
   Done (12 December 2026; specification and result in `notes/aspiration.md`):
-  `Trial/Aspiration/SetValued.lean`; the set-valued recursion is local, with its defining equation
-  and uniqueness, and `hullStaged` is its special case (the test of L12 passes); the feasibility
-  sets are convex when the continuation sets are, not empty when those and the free movers' menus
-  at charged draws are, and sound; self-supporting families lie inside them, and the
+  `SafeAgents/Aspiration/SetValued.lean`; the set-valued recursion is local, with its defining
+  equation and uniqueness, and `hullStaged` is its special case (the test of L12 passes); the
+  feasibility sets are convex when the continuation sets are, not empty when those and the free
+  movers' menus at charged draws are, and sound; self-supporting families lie inside them, and the
   reference hulls of any finite list of policies are self-supporting without an assumption of
   nondegeneracy; five statements (Lemma 1 of the aspiration paper, the converse of
   `mix_subset_convexHull`, the existence of the three propagation steps) are left for task 9.2;
-  all are proved since 25 December 2026 (`Trial/Aspiration/SetValuedSplit.lean`,
-  `SetValuedLemma1.lean`).
+  all are proved since 25 December 2026 (`SafeAgents/Aspiration/SetValuedSplit.lean`,
+  `Trial/Aspiration/SetValuedLemma1.lean`).
   Question C32 (how an aspiration crosses events the AI player does not observe) has no working
   default.
 - 2.9 Hierarchy: a two-level model with a state map, an action refinement into options, and the
   statement that the composed maps commute.
   Result (tasks 2.9 and 2.13, 13 December 2026; `notes/two-level-models.md`, Section 9):
-  `Trial/Levels/Hierarchy.lean` and `Entity.lean`, through the gate. Elimination in two orders,
-  the commuting square with lumping (for landing laws; a clause on laws of waits would fail in the
-  example, by hand), the eliminated model as an event game form, an example with two rounds
-  checked by the
+  `SafeAgents/Levels/Hierarchy.lean` and `Trial/Levels/Entity.lean`, through the gate. Elimination
+  in two orders, the commuting square with lumping (for landing laws; a clause on laws of waits
+  would fail in the example, by hand), the eliminated model as an event game form, an example with
+  two rounds checked by the
   kernel (one well-formedness evaluation exceeds 15 GB, so the check is split in two); the coarse
   player for two members, realisability readings (j) and (u) separated by the coin example. As
   specified, `macroForm_wf` is false (counterexample `LiveExample.not_wf`, a landing law of mass
@@ -4505,25 +4539,26 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   code are state components and its decision procedure is plugged in as its policy; reopening its
   choice for a counterfactual.
   Result (tasks 2.5, 2.6 and 2.10, 13 December 2026; `notes/mind.md`, Result section):
-  `Trial/Mind/Belief.lean`, `Code.lean` and `Embedded.lean`, through the gate. The memory augmented
-  by a belief and its forward update, the posterior as a normalised forward mass, the history filter
-  and a grid filter proved Bayes (`gridFilter_isBayes`); after ruling 54 an updating rule is a
-  parameter (`UpdateRule`), with the candidates `bayes`, `noUpdate`, `predictOnly`, `resetAt` and
-  `partialBayes`, five candidate axioms and a table of which candidate satisfies which (all
-  entries proved since 25 December 2026; for non-negative data AgreesAtPositive and ProductForm are
-  equivalent). Model
+  `SafeAgents/Mind/Belief.lean`, `Code.lean` and `Trial/Mind/Embedded.lean`, through the gate. The
+  memory augmented by a belief and its forward update, the posterior as a normalised forward mass,
+  the history filter and a grid filter proved Bayes (`gridFilter_isBayes`); after ruling 54 an
+  updating rule is a parameter (`UpdateRule`), with the candidates `bayes`, `noUpdate`,
+  `predictOnly`, `resetAt` and `partialBayes`, five candidate axioms and a table of which candidate
+  satisfies which (all entries proved since 25 December 2026; for non-negative data AgreesAtPositive
+  and ProductForm are equivalent). Model
   codes with meanings,
   `Refers` by reachability (a code read at its own start state refers to itself, so every count
   of the urn code does). The embedded player of `Reality`: 1 label at the AI player's move on the
   route through the mind, 4 on the route through the information. The seven statements that
-  remained open in `Belief.lean` are proved since 25 December 2026 (task 5.2).
+  remained open in `SafeAgents/Mind/Belief.lean` are proved since 25 December 2026 (task 5.2).
 - 2.11 The measurable layer: type signatures of the same core objects with Mathlib's Markov kernels,
   to check early that the two layers can share their vocabulary.
   Done (14 December 2026; specification and result in `notes/measurable-layer.md`; ruling 87):
-  `Trial/Measurable/Form.lean`, `Embed.lean` and `Clock.lean` without `sorry`, and
-  `Trial/Measurable/Stated.lean` with ten statements then left with `sorry`, all proved since 25
-  December 2026 (`Trial/Measurable/Proofs*.lean`); the law of the waiting time is one
-  per whole move. The second half of the test of L4 is passed, with the qualifications of ruling 87.
+  `SafeAgents/Measurable/Form.lean`, `Embed.lean` and `Clock.lean` without `sorry`, and
+  `SafeAgents/Measurable/Stated.lean` with ten statements then left with `sorry`, all proved since
+  25 December 2026 (`Measurable/Proofs*.lean` in `SafeAgents/` and `Trial/`); the law of the waiting
+  time is one per whole move. The second half of the test of L4 is passed, with the qualifications
+  of ruling 87.
 - 2.12 The design counterexamples over ℚ, *with proofs* (they are cheap; (a) to (c) justify
   decision 1, and (d) bears on decision 13): (a) options do not determine counts: two models
   whose macro processes on the retained states have the same attainable joint laws of return
@@ -4578,10 +4613,10 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   scope are designed anew at Stage 6 (Section 5.9).
   Done (18 December 2026 on the other branch of `notes/branch-merge-2026-12-19.md`, ported to
   `main` on 19 December 2026; specification and result in `notes/model-revision.md`):
-  `Trial/Levels/Revision.lean`, all proved, in the audit; no change of the core or of
-  `Trial/Models/Inputs.lean`. A sub-model beneath one coarse (state, draw, action) is given by an
-  entry law, an exit map and the unresolved movers (question D25). For one resolution its value at
-  the pair is one input of the replacement form (`subValue_eq_input`), so the refined value is
+  `SafeAgents/Levels/Revision.lean`, all proved, in the audit; no change of the core or of
+  `SafeAgents/Power/Inputs.lean`. A sub-model beneath one coarse (state, draw, action) is given by
+  an entry law, an exit map and the unresolved movers (question D25). For one resolution its value
+  at the pair is one input of the replacement form (`subValue_eq_input`), so the refined value is
   `linValueRepl` with that input (`refined_eq_repl`). The guarantee and the ceiling are the
   state-wise minimum and maximum over the unresolved choices (`subGuar`, `subCeil`, by the core's
   `withChoice`); the coarse value read with them bounds the refined value for every resolution
@@ -4599,7 +4634,7 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   meaning map into sets (L6). The file also checks that a rule which writes memory as part of
   its action can be written against the unchanged core, with the signature whose actions carry
   the memory state to be written (L3) (default; question C26).
-  Done (12 December 2026; `notes/aspiration.md`): `Trial/Aspiration/Rule.lean`; the form
+  Done (12 December 2026; `notes/aspiration.md`): `SafeAgents/Aspiration/Rule.lean`; the form
   augmented by a memory type, the rule with its value and the invariant theorem (the paper's
   Algorithm 1), the history as the label with a meaning map (the test of L6 passes), and the
   guarantee from a statement left for task 9.2 (`feas_eq_values_hist`; also `exists_rule`; both
@@ -4876,33 +4911,33 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   `CountWeightedAll.lean`). G3 is proved on the rule of a state (`firstTheoremCountDuration`,
   `CountDuration.lean`). Result (25 December 2026): G3 is proved on SemiMarkov models with
   durations, the shape taken as a premise: the count is D-t, and D-t meets the axioms
-  (`firstTheoremCountSMFull`, `dtCount_axioms`, `Trial/Power/CountSM*.lean`), while the per-state
-  count fails the split of a wait and (R0) (`not_perStateCount_split`). The random waits of G5 are
-  settled on the rule of a state (`Trial/Power/CountRand*.lean`), and G6 for the weights of actions
-  on the kernel of one contribution (`Trial/Power/CountAct.lean`) and on trees whose actions have
-  volumes (`CountActTree.lean`, `CountActLink.lean`); the definitions are for review.
-  Open: G4, and G5 and G6 on models and with several robots.
-  (h) Started on 25 December 2026 (ruling 121; first asked for by the user on 3 December): axioms
-  that state properties of IP directly, on models and without reference to goals, to find which of
-  them distinguish the power metrics from metrics based on channel capacity, in particular
-  `KlyubinEmpowerment` (`notes/power-axiomatics.md`). *State (25 December 2026, first round, trial,
-  for review; `notes/goal-free.md`, `Trial/GoalFree/`):* five axioms on situations (plans with laws
-  on outcomes, volumes, delays) hold exactly for the IP of the published note, `ζ ≥ 1`, `r ≥ 0`
-  (`goalFree_iff`), also over several rounds (`goalFree_rounds`); none can be left out;
-  `KlyubinEmpowerment` meets four and fails the fifth, "a fair lot in the place of the choice
-  between two separate situations costs exactly one bit", and so does every metric that orders the
-  situations as it does (`not_lotLoss_of_order`); on nine more axioms the two differ. *Second round
-  (25 December 2026, ruling 122):* six axioms hold exactly for `KlyubinEmpowerment` (`klyubin_iff`).
-  Its entropy-regularised version `E^ζ` (`regKlyubin`, with volumes and delays) is at most `ζ` times
-  IP for every `ζ > 0` (`regKlyubin_le`), also over several rounds and with a discount for each
-  round (`roundsCapacity_le`), and the two are equal without chance. Five common axioms and the
-  arithmetic mean of the numbers of options `2^X` after a lot that is seen hold exactly for `ζ` times
-  IP (`optionsMean_iff`), with the geometric mean exactly for `E^ζ` (`regAxioms_iff`). How well the
+  (`firstTheoremCountSMFull`, `dtCount_axioms`, `Power/CountSM*.lean` in `SafeAgents/` and
+  `Trial/`), while the per-state count fails the split of a wait and (R0)
+  (`not_perStateCount_split`). The random waits of G5 are settled on the rule of a state
+  (`Trial/Power/CountRand*.lean`), and G6 for the weights of actions on the kernel of one
+  contribution (`Trial/Power/CountAct.lean`) and on trees whose actions have volumes
+  (`CountActTree.lean`, `CountActLink.lean`). Open: G4, and G5 and G6 on models and with several
+  robots. (h) Started on 25 December 2026 (ruling 121; first asked for by the user on 3 December):
+  axioms that state properties of IP directly, on models and without reference to goals, to find
+  which of them distinguish the power metrics from metrics based on channel capacity, in particular
+  `KlyubinEmpowerment` (`notes/power-axiomatics.md`). *State (25 December 2026, first round;
+  `notes/goal-free.md`, `Trial/GoalFree/`):* five axioms on situations (plans with laws on outcomes,
+  volumes, delays) hold exactly for the IP of the published note, `ζ ≥ 1`, `r ≥ 0` (`goalFree_iff`),
+  also over several rounds (`goalFree_rounds`); none can be left out; `KlyubinEmpowerment` meets
+  four and fails the fifth, "a fair lot in the place of the choice between two separate situations
+  costs exactly one bit", and so does every metric that orders the situations as it does
+  (`not_lotLoss_of_order`); on nine more axioms the two differ. *Second round (25 December 2026,
+  ruling 122):* six axioms hold exactly for `KlyubinEmpowerment` (`klyubin_iff`). Its
+  entropy-regularised version `E^ζ` (`regKlyubin`, with volumes and delays) is at most `ζ` times IP
+  for every `ζ > 0` (`regKlyubin_le`), also over several rounds and with a discount for each round
+  (`roundsCapacity_le`), and the two are equal without chance. Five common axioms and the arithmetic
+  mean of the numbers of options `2^X` after a lot that is seen hold exactly for `ζ` times IP
+  (`optionsMean_iff`), with the geometric mean exactly for `E^ζ` (`regAxioms_iff`). How well the
   outcome predicts a person's goal lies between a floor in terms of the chances to attain the goals
-  and `KlyubinEmpowerment` (`floor_le_goalInfo`, `goalInfo_le`), and `E^ζ` has a lower bound in terms
-  of IP (`regKlyubinEmpowerment_between`). Between the two lies a family with one more number `β`
-  between 0 and 1, the order of the mean after a seen lot (`betweenPower_axioms`); it grows with `β`
-  and tends to `E^ζ` for `β → 0` and to `ζ` times IP for `β → 1` (`betweenPower_zero`,
+  and `KlyubinEmpowerment` (`floor_le_goalInfo`, `goalInfo_le`), and `E^ζ` has a lower bound in
+  terms of IP (`regKlyubinEmpowerment_between`). Between the two lies a family with one more number
+  `β` between 0 and 1, the order of the mean after a seen lot (`betweenPower_axioms`); it grows with
+  `β` and tends to `E^ζ` for `β → 0` and to `ζ` times IP for `β → 1` (`betweenPower_zero`,
   `tendsto_betweenPower_one`). If the number of options does not rise on average when a lot is drawn,
   only `ζ` times IP is left (`options_noGain_iff`). Each metric of the family is the greatest `E^ζ`
   over all worlds with other chances if each bit of change costs `ζ − 1 + 1/β` bits
@@ -5131,11 +5166,11 @@ user's choice among the candidates. Until then a formula appears here only as a 
   policy profiles of the two models correspond at the level of the waypoint chain (one composed
   kernel per event); the correspondence is stated explicitly, and this part of the task has a time
   box.
-  State (25 December 2026): proved at every level (`SafeAgents/Power/Embedding*.lean`,
+  State (25 December 2026): proved at every level (`Trial/Power/Embedding*.lean`,
   `notes/phase-b-embedding.md`), with the points (a) to (f): C, I and P; T and L per event, for
   ρ = 1 with the Bellman equation (7); the time integral as κ times the form per event. The paper's
   acyclic form (`Trial/Power/Embedding.lean`) and the occupation sum over a field
-  (`Trial/Power/EmbeddingOcc.lean`) are definitions for review. Equation (2) with ζ ≠ 1 is covered
+  (`Trial/Power/EmbeddingOcc.lean`) are definitions. Equation (2) with ζ ≠ 1 is covered
   as a form only. Open: the converse of point (b).
 - 3.2 GAC as a linear metric. Individual power in its two definitions (Section 5.6): (a) the paper's
   I_h for any goal set, computed pointwise from the GAC values, in the exact layer as the
@@ -5161,7 +5196,7 @@ user's choice among the candidates. Until then a formula appears here only as a 
   the rescaled quantities carrying a mark. The robot's policy on the rescaled scale is not fixed
   (ruling 71; question B2): the forms (a) to (c) of question B2 are candidates, with candidate
   axioms on decision rules and theorems on which axioms force which form.
-  State (25 December 2026; the definitions in the trial, for review): the Bellman equation for
+  State (25 December 2026): the Bellman equation for
   ρ = 1 proved on the Round domain, also for the paper's own objects (`paperLP_bellman`,
   `notes/phase-b-ip-lp.md`); (a) stated for any goal set (`GoalSet.IsPowerCount`,
   `GoalSet.IsIndividualPower`); (b) the count, its recursion, the agreement theorem for natural and
@@ -5171,7 +5206,7 @@ user's choice among the candidates. Until then a formula appears here only as a 
   (`notes/phase-b-decision-rules.md`); they leave the forms (b) and (c) of question B2 side by side,
   and none is chosen. Open also: LP on the general layer.
 - 3.3 Invariance of all metrics under relabelling of states, events and goal labels.
-  State (25 December 2026): proved, in the trial; the definitions are for review. Invariance is one
+  State (25 December 2026): proved. Invariance is one
   candidate axiom per level. It is proved for all five levels from the axioms that say what each
   level depends on, on the Round domain (`roundAxiomRelabel_chain`), the timed part of the
   SemiMarkov domain (`smAxiomRelabel_chain`) and the Tick domain (`tickAxiomRelabel_chain`), and for
@@ -5194,7 +5229,7 @@ user's choice among the candidates. Until then a formula appears here only as a 
   Settled (ruling 74 (c); question E4; register EM-1): the hypothetical policy model "one that might
   turn harmful" is the switching basis of rulings 63 and 69 and is part of the task; the sign-flip
   forms are not defined.
-  State (25 December 2026; trial, for review; `Trial/Power/PolicyModel*.lean`,
+  State (25 December 2026; `Power/PolicyModel*.lean` in `SafeAgents/` and `Trial/`,
   `notes/phase-b-policy-model.md`): defined and proved for ρ = 1: exactly one solution
   (`jointStaged_existsUnique`), the candidate theorem (`bindingGainsNothing_of_ignoresMetrics`),
   its counterexample for the actual policy (`not_bindingGainsNothingActual`), the switching basis
@@ -5223,7 +5258,7 @@ user's choice among the candidates. Until then a formula appears here only as a 
   individual power (by hand, the bound k ≤ 2^(ξx) − 1; a binary choice and one rescaled unit are the
   cases x = 1/ζ and x = 1); "bit" means a binary choice. The examples of the dynamic-consistency
   note are recomputed with η = 1 on the rescaled scale and stated over ℝ (ruling 73; question C3).
-  State (25 December 2026; the definitions for review): (a) proved for any initial level, on the
+  State (25 December 2026): (a) proved for any initial level, on the
   log-sum and the log-mean form, with the exact bound (`Trial/Power/PaperResultsCor1.lean`). (b) The
   function of the menu size is studied (`SafeAgents/Power/PaperResultsMenu.lean`); an optimal size
   is its peak rounded down or up, not always to the nearest integer (`not_menuNearestInteger`).
@@ -5247,49 +5282,51 @@ user's choice among the candidates. Until then a formula appears here only as a 
   directed information ≤ `KlyubinEmpowerment`) applies to the project's IP. Part (b) starts after
   task 3.8 (h) has begun, with its statements put to the user first (rule 37). *State (25 December
   2026, the user's question of that day):* the chain is proved for situations in
-  `Trial/GoalFree/Revelation.lean` and `Floor.lean`, for the metrics of task 3.8 (h)
-  (`notes/goal-free.md`, Section 11). The first bridge theorem to the copy is in the trial file
-  `Trial/GoalFree/RevealingGame.lean`, which imports it: its closed-loop capacity `empow` is
+  `Trial/GoalFree/Revelation.lean` and `SafeAgents/GoalFree/Floor.lean`, for the metrics of task 3.8
+  (h) (`notes/goal-free.md`, Section 11). The first bridge theorem to the copy is in the file
+  `SafeAgents/GoalFree/RevealingGame.lean`, which imports it: its closed-loop capacity `empow` is
   `klyubin` of the whole play (`empow_eq_klyubin`), so its chain ends in the metrics of task 3.8 (h)
   (`game_chain`). Its individual power, for the best way to pursue each goal, is `ζ` times the
   metric of task 3.8 (h) with random times, for the outcome "which goal is attained, and when this
-  is certain" (`exists_indPower_eq`, `RevealingPower.lean`), so the chain can start from that
-  metric (`power_chain`). Open: a theorem that links its capabilities with the project's GAC for
-  the goals of the EMPO paper.
+  is certain" (`exists_indPower_eq`, `Trial/GoalFree/RevealingPower.lean`), so the chain can start
+  from that metric (`power_chain`). Open: a theorem that links its capabilities with the project's
+  GAC for the goals of the EMPO paper.
 
 - 3.12 One list of axioms for the complete weighted metric (added 25 December 2026, on the user's
   question whether the weighted metric of the published note is characterised by formalised axioms;
   after Checkpoint 3, not a criterion). The parts are characterised on different kinds of models:
   the state weights of path goals on acyclic Round models, the weights of players and the time
   weights on the SemiMarkov domain for goals that are sets of states, the action weights for one
-  term of the sum. Wanted is one theorem on the hierarchies of `Trial/Power/Compound.lean`, where
-  the metric is defined: objects that meet one list of axioms are `metricV`, `metricP` and `metricL`
-  for some values of the parameters, and the metric meets the list. Parts: the count, with state and
-  action weights and random waits; the aggregate over players; long-term power by its recursion,
-  where the exponent ρ = 1 has to come out; the assembly. The version of the count that does not
-  change when a wait is cut in two is characterised beside it, with a verdict table.
-  State (25 December 2026): proved, as a trial for review (`notes/weighted-metric.md`). A power metric
+  term of the sum. Wanted is one theorem on the hierarchies of `SafeAgents/Power/Compound.lean`,
+  where the metric is defined: objects that meet one list of axioms are `metricV`, `metricP` and
+  `metricL` for some values of the parameters, and the metric meets the list. Parts: the count, with
+  state and action weights and random waits; the aggregate over players; long-term power by its
+  recursion, where the exponent ρ = 1 has to come out; the assembly. The version of the count that
+  does not change when a wait is cut in two is characterised beside it, with a verdict table.
+  State (25 December 2026): proved (`notes/weighted-metric.md`). A power metric
   on hierarchies meets the list exactly if it is that metric for exactly one choice of its six
-  numbers (`metricAxiomsUnit_iff_unique`, `Trial/Power/WholeMetric*.lean`); ρ = 1 comes out. Within
-  the count, the aggregate and long-term power each axiom is independent of the others, and none of the
-  31 axioms can be left out of the complete list (`WholeMetric.exists_onlyBreaks`). Which human
-  lives which life does not matter, the numbers of humans of the players included
-  (`MetricAxiomsUnit.lives`, `Trial/Power/WeightedLives*.lean`). An edge after which nothing comes,
-  long-term power `∞`, is included, with no further number (`metricAxiomsTop_iff_unique`,
-  `Trial/Power/WholeMetricTop.lean`). Births and deaths: four versions at one moment and three rules
-  over time stand side by side with verdict tables (`Trial/Power/Births*.lean`; the note, Section
-  6). Waits with any law, exponential clocks included (`RandTime`): the theorem holds there too,
-  again for exactly one choice of the six numbers (`timeMetricAxioms_iff_unique`,
-  `Trial/Power/Rand*.lean`); of its 28 conditions, (L2) counted by its clauses, three follow from the
-  others there, and each of the other 25 is needed (`time_needed`, `Trial/Power/RandNeeded*.lean`).
-  For SemiMarkov models it gives the four levels in recursive form (`timeMetricAxioms_semiMarkov`,
-  `SemiMarkovMetric.lean`). Plays that may never end, and situations that recur: with one axiom
-  more, that the values are the limits of those for plays that are cut after more and more steps,
-  the theorem holds there too (`endless_iff_unique`, `Trial/Power/Endless*.lean`); the count may be
-    infinite, and long-term power is asked where time runs on. The note's rule for the robot where
+  numbers (`metricAxiomsUnit_iff_unique`, `Power/WholeMetric*.lean` in `SafeAgents/` and `Trial/`);
+  ρ = 1 comes out. Within the count, the aggregate and long-term power each axiom is independent of
+  the others, and none of the 31 axioms can be left out of the complete list
+  (`WholeMetric.exists_onlyBreaks`). Which human lives which life does not matter, the numbers of
+  humans of the players included (`MetricAxiomsUnit.lives`, `Trial/Power/WeightedLives*.lean`). An
+  edge after which nothing comes, long-term power `∞`, is included, with no further number
+  (`metricAxiomsTop_iff_unique`, `Trial/Power/WholeMetricTop.lean`). Births and deaths: four
+  versions at one moment and three rules over time stand side by side with verdict tables
+  (`Trial/Power/Births*.lean`; the note, Section 6). Waits with any law, exponential clocks included
+  (`RandTime`): the theorem holds there too, again for exactly one choice of the six numbers
+  (`timeMetricAxioms_iff_unique`, `Power/Rand*.lean` in `SafeAgents/` and `Trial/`); of its 28
+  conditions, (L2) counted by its clauses, three follow from the others there, and each of the other
+  25 is needed (`time_needed`, `Trial/Power/RandNeeded*.lean`). For SemiMarkov models it gives the
+  four levels in recursive form (`timeMetricAxioms_semiMarkov`, `SemiMarkovMetric.lean`). Plays that
+  may never end, and situations that recur: with one axiom more, that the values are the limits of
+  those for plays that are cut after more and more steps, the theorem holds there too
+  (`endless_iff_unique`, `Power/Endless*.lean` in `SafeAgents/` and `Trial/`); the count may be
+  infinite, and long-term power is asked where time runs on. The note's rule for the robot where
   situations recur: some policy is consistent with it, and there may be several (`steady_exists`,
-  `EndlessExample.steady_iff`, `Trial/Rules/EndlessRule*.lean`; the note, Section 7.1). Left:
-  landings with infinitely many values, and models that are uncertain among several.
+  `EndlessExample.steady_iff`, `Rules/EndlessRule*.lean` in `SafeAgents/` and `Trial/`; the note,
+  Section 7.1). Left: landings with infinitely many values, and models that are uncertain among
+  several.
 - 3.13 The pool of candidate axioms (added 25 December 2026, on the user's question; ruling 120).
   Further axioms from the literature on social choice, on time and risk, on freedom of choice and on
   information, stated in Lean (those that add up over humans for players that stand for several
@@ -5297,27 +5334,29 @@ user's choice among the candidates. Until then a formula appears here only as a 
   for other metrics. State: the
   common setting for adding up over humans, time and chance in three orders, with the proof that the
   first order is the recursion of the note (`Trial/AxiomPool/Orders.lean`); the setting for what one
-  person can bring about, by one choice (`Menus.lean`) or by several in a row (`Trees.lean`), with
-  the proof that the note's count over several rounds is a count of goals on the menu of plans.
-  Done: births, deaths and trades with those who come later (`Trial/Power/Births*.lean`,
-  `Trial/AxiomPool/Newborn.lean`); volumes of goals behind a channel (`Volumes.lean`); rounds with a
-  second player and the power of groups (`Others.lean`, `OthersGames.lean`); humans and goals
-  without influence, links and delays (`OthersGoals.lean`); rewriting a game and symmetric positions
-  (`Rewriting.lean`); options kept open (`KeepOpen.lean`); trades and transfers between humans
-  (`Trades*.lean`, `OwnTrade.lean`, `Transfers*.lean`, `AcrossHumans.lean`, `LaterLives.lean`);
-  chance and time (`Chance*.lean`, `Recursion*.lean`, `OverTime.lean`, `Stretches.lean`,
-  `FutureRates.lean`). All verdicts: `notes/axiom-pool.md`. Freedom of choice (`Options*.lean`) and
-  the axioms without goals on one round (`Channels*.lean`) are done too, and
-  so are those on several rounds (`Rounds*.lean`) and the verdicts for goals that read the own act
-  (`OptionsNamed*.lean`, `OptionsApart.lean`). An independent claims audit is done (25 December
-  2026). Numbers of humans where players join or are
-  taken over (`OthersJoined.lean`), two short lists of axioms that single out the note's formula for
-  one round and its ranking of menus (`ShortList*.lean`), and twelve axioms of the pool for games of
-  any number of rounds (`GeneralRounds*.lean`) are done. So are the axioms on several humans and on
-  time for worlds with chance, and on births that are still to come (`GeneralLives.lean`,
-  `GeneralTimes.lean`, `GeneralStretches.lean`, `GeneralStretchLaws.lean`,
-  `GeneralBirths.lean`). Open points:
-  `notes/axiom-pool.md`, Section 9.
+  person can bring about, by one choice (`SafeAgents/AxiomPool/Menus.lean`) or by several in a row
+  (`Trees.lean`), with the proof that the note's count over several rounds is a count of goals on
+  the menu of plans. Done: births, deaths and trades with those who come later
+  (`Trial/Power/Births*.lean`, `Trial/AxiomPool/Newborn.lean`); volumes of goals behind a channel
+  (`SafeAgents/AxiomPool/Volumes.lean`); rounds with a second player and the power of groups
+  (`Others.lean`, `OthersGames.lean`); humans and goals without influence, links and delays
+  (`OthersGoals.lean`); rewriting a game and symmetric positions (`Rewriting.lean`); options kept
+  open (`Trial/AxiomPool/KeepOpen.lean`); trades and transfers between humans
+  (`Trial/AxiomPool/Trades*.lean`, `OwnTrade.lean`, `Trial/AxiomPool/Transfers*.lean`,
+  `AcrossHumans.lean`, `LaterLives.lean`); chance and time (`Trial/AxiomPool/Chance*.lean`,
+  `Trial/AxiomPool/Recursion*.lean`, `OverTime.lean`, `Stretches.lean`, `FutureRates.lean`). All
+  verdicts: `notes/axiom-pool.md`. Freedom of choice (`Trial/AxiomPool/Options*.lean`) and the
+  axioms without goals on one round (`AxiomPool/Channels*.lean` in `SafeAgents/` and `Trial/`) are
+  done too, and so are those on several rounds (`AxiomPool/Rounds*.lean` in `SafeAgents/` and
+  `Trial/`) and the verdicts for goals that read the own act (`Trial/AxiomPool/OptionsNamed*.lean`,
+  `OptionsApart.lean`). An independent claims audit is done (25 December 2026). Numbers of humans
+  where players join or are taken over (`OthersJoined.lean`), two short lists of axioms that single
+  out the note's formula for one round and its ranking of menus (`Trial/AxiomPool/ShortList*.lean`),
+  and twelve axioms of the pool for games of any number of rounds (`AxiomPool/GeneralRounds*.lean`
+  in `SafeAgents/` and `Trial/`) are done. So are the axioms on several humans and on time for
+  worlds with chance, and on births that are still to come (`GeneralLives.lean`,
+  `GeneralTimes.lean`, `GeneralStretches.lean`, `GeneralStretchLaws.lean`, `GeneralBirths.lean`).
+  Open points: `notes/axiom-pool.md`, Section 9.
 
 *Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
 axioms in the library, as reviewed at Checkpoint 2; the necessity results for the levels GAC, IP and
@@ -5334,12 +5373,12 @@ and 3.11 are not criteria (for task 3.9: question A2, answered).
 State of Phase B (25 December 2026): tasks 3.1 and 3.3 are proved. Task 3.6 is proved for ρ = 1,
 with the harmful policy model as the switching basis, which agrees with that of the Round domain in
 its form, in the law of a round and in the values (at the level L along the planned path). Task
-3.2 (b) is proved, with the verdicts on (I1) to (I7) for the power of the trajectory count
-(definitions for review); LP on the general layer is open. No file of `SafeAgents/Core` has changed
-since 15 December 2026. The definitions that stand in the trial no longer wait for the user's review (ruling 123). The
-claims audit is done and corrected in five passes; decision 1 is frozen on the domains that the
-theorems cover (ruling 116). *Checkpoint 3 is complete (25 December 2026;
-`checkpoints/CHECKPOINT-3.md`): all its criteria are met.*
+3.2 (b) is proved, with the verdicts on (I1) to (I7) for the power of the trajectory count; LP on
+the general layer is open. No file of `SafeAgents/Core` has changed since 15 December 2026. No
+definition waits for the user's review any more (ruling 123), and what the main theorems need is in
+the library since merge batch 75. The claims audit is done and corrected in five passes; decision 1
+is frozen on the domains that the theorems cover (ruling 116). *Checkpoint 3 is complete (25
+December 2026; `checkpoints/CHECKPOINT-3.md`): all its criteria are met.*
 State of the worked example (25 December 2026): `Trial/Examples/PowerRound.lean` and
 `PowerPolicyModel.lean` have two models of the Round domain over ℚ with two humans, one robot and
 three rounds; that they lie in the domain is proved (`model_wf`, `model_inRoundDomain`). On the
@@ -5350,12 +5389,11 @@ level (natural exponents, no logarithms, ρ = 1). Still missing: the review of t
 uses, and the move to `Examples/`. The paper's logarithmic quantities are not in it; whether the
 count level suffices is for the user.
 State of step (g) (25 December 2026): the count is characterised on trees and on acyclic graphs,
-and, with the shape as a premise, with weights and with durations (task 3.8 (g); the definitions
-with durations await review). On B4 the count of goals as states is excluded on acyclic graphs
-unless `ζ = 1` (`stateGoalCountFailsREC`). Events that a human does not observe (G4) and events of
-different kinds within one model are now covered in the trial (`firstTheoremCountInfo`,
-`firstTheoremCountKinds`; definitions for review). Not covered: robots that act one after the
-other; kinds together with weights, random waits or partial observation; observed states with
+and, with the shape as a premise, with weights and with durations (task 3.8 (g)). On B4 the count of
+goals as states is excluded on acyclic graphs unless `ζ = 1` (`stateGoalCountFailsREC`). Events that
+a human does not observe (G4) and events of different kinds within one model are now covered in the
+trial (`firstTheoremCountInfo`, `firstTheoremCountKinds`). Not covered: robots that act one after
+the other; kinds together with weights, random waits or partial observation; observed states with
 durations. B4 is answered by theorems on the covered domains (`checkpoints/CHECKPOINT-3.md`,
 Section 4), and decision 1 is frozen there (ruling 116).
 
@@ -5391,14 +5429,14 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   the well-formedness of the model, the condition that the profile is a policy and the label
   condition: the output satisfies `GTree.WF` (`TreeViewWF`), and every leaf is a history from x₀
   (`TreeViewLeaves`). Both are proved in the trial (`treeView_wf`, `treeView_leaves`,
-  `Trial/Resp/Unfold.lean`). This task adds the correctness of likelihoods and reach
+  `SafeAgents/Resp/Unfold.lean`). This task adds the correctness of likelihoods and reach
   probabilities; for the latter
   the core defines the probability of a history prefix under the path law (L14).
-  Done in the trial (25 December 2026; the definitions for review): the likelihoods agree with the
+  Done (25 December 2026): the likelihoods agree with the
   closed model (`like_treeView`, and `range_like_treeView` for the resolutions of ambiguity), and so
-  do the probabilities of reaching each node (`nodeProb_treeView`): `Trial/Resp/Unfold*.lean`.
-  Ambiguity is resolved per history there; with a resolution per state the likelihoods can differ
-  (`not_PerDrawAttains`, question B6), except on tree-shaped models.
+  do the probabilities of reaching each node (`nodeProb_treeView`): `Resp/Unfold*.lean` in
+  `SafeAgents/` and `Trial/`. Ambiguity is resolved per history there; with a resolution per state
+  the likelihoods can differ (`not_PerDrawAttains`, question B6), except on tree-shaped models.
 - 4.2 Apply existing theorems of `responsibility_theory` to unfolded models directly, without
   re-proving or copying them. Nearly all of them assume the library's well-formedness `GTree.WF`,
   whose structural part is the label condition of task 4.1, not perfect recall
@@ -5410,20 +5448,20 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   choice is postponed in the library. Working default: the variants 0 to 4 first and the working
   main measure second, with every claim stated per measure; this task is reworded after the user's
   choice.
-  In work (25 December 2026; trial, for review): `Trial/Resp/Apply*.lean` for the variants 0 to 4,
-  among them that a group without an own decision in a play bears no backward responsibility for it
-  (`viewRb_eq_zero_of_no_decision`), and that under the variants 2 and 4 a group can avoid backward
-  responsibility (`avoidable_quwods`, `avoidable_odquwns`).
+  State (25 December 2026): `Resp/Apply*.lean` in `SafeAgents/` and `Trial/` for the variants 0 to
+  4, among them that a group without an own decision in a play bears no backward responsibility for
+  it (`viewRb_eq_zero_of_no_decision`), and that under the variants 2 and 4 a group can avoid
+  backward responsibility (`avoidable_quwods`, `avoidable_odquwns`).
 - 4.3 The recall predicates, characterised by the information maps together with the histories from
   a start state x₀: no absent-mindedness (the label condition), complete information, and perfect
   group recall, which for a group of one member is the perfect recall of that agent. Recall is
   defined through the agent's own record of (label, action) pairs, in two named strengths with
   the implication between them (at the agent's decision points, which the compiled sketch states;
   at all histories), and each statement uses the weakest that suffices (default; question D8).
-  Done in the trial (24 December 2026): `Trial/Resp/Recall.lean`, `RecallCheck.lean`, the
-  definitions for review. The complete information that the library's theorems use also fixes the
-  chance draw of the move (`CompleteInformationAtDraws`, `Trial/Resp/ApplyRecall.lean`); the
-  history alone is not enough for them (`not_CompleteInformationCounts`).
+  Done (24 December 2026): `Trial/Resp/Recall.lean`, `RecallCheck.lean`. The complete information
+  that the library's theorems use also fixes the chance draw of the move
+  (`CompleteInformationAtDraws`, `Trial/Resp/ApplyRecall.lean`); the history alone is not enough for
+  them (`not_CompleteInformationCounts`).
 - 4.4 Invariance of the waypoint chain, and of the linear metrics, under reordering hidden sub-moves
   within an event. The statement gives the correspondence of policy profiles explicitly, at the
   level of the waypoint chain (one composed kernel per event), and has a time box; the bridge to
@@ -5435,16 +5473,15 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   the two moves exchanges the values (an inference, not yet a Lean theorem). For responsibility,
   reordering is a property per measure, group and group-information model, to be stated as an axiom
   in the library's own repository, and the order of sub-moves is data of a responsibility model.
-  State (25 December 2026): proved in the trial for profiles (`Trial/Models/Reorder*.lean`, the
-  definitions for review): the waypoint chain is the same under every reordering of the moves of a
-  simultaneous event, for every profile (`GroupEvents.isModelReordering`,
-  `PlayedForm.IsReordering.waypointChain_eq`). For the linear metrics the statement is false as
-  written, since one may pay for a hidden sub-move (`PlayedForm.not_LinValueReorderInvariant`); it
-  holds for those that read the model at its waypoints only, with GAC and the capability of every
-  goal. A swap of two sub-moves also covers hidden chance moves and correlated joint policies
-  (`EventGameForm.IsHiddenSwapAt`). Open: a permutation of three or more sub-moves in models of
-  another form, that the rounds of the library have the form `GroupEvents`, and the comparison with
-  GameTheory; the time box is used up.
+  State (25 December 2026): proved in the trial for profiles (`Trial/Models/Reorder*.lean`): the
+  waypoint chain is the same under every reordering of the moves of a simultaneous event, for every
+  profile (`GroupEvents.isModelReordering`, `PlayedForm.IsReordering.waypointChain_eq`). For the
+  linear metrics the statement is false as written, since one may pay for a hidden sub-move
+  (`PlayedForm.not_LinValueReorderInvariant`); it holds for those that read the model at its
+  waypoints only, with GAC and the capability of every goal. A swap of two sub-moves also covers
+  hidden chance moves and correlated joint policies (`EventGameForm.IsHiddenSwapAt`). Open: a
+  permutation of three or more sub-moves in models of another form, that the rounds of the library
+  have the form `GroupEvents`, and the comparison with GameTheory; the time box is used up.
   Decided by ruling 53 (questions C6 and C33; register ST-16): by default every decision node of an
   embedded tree is its own event (every move is a waypoint); the modeller may declare a group of
   decisions simultaneous, which makes the group one event. "Within an event" therefore covers a
@@ -5499,21 +5536,21 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   Proposition 8(a)).
   State (25 December 2026, trial): the 28 statements of task 2.2, the narrow scope, are all proved
   as stated: Propositions 2, 7, 8(a), 9(a) and equation (16) in setting (A)
-  (`Trial/Steer/Strategic*.lean`); in setting (B) Proposition 3(a) to (e), equation (11) as the
-  exact capability under the hypothesis above (`capExact_eq_capNote`), the agreement with the image
-  in the core and the attainment of the optimum (`Trial/Steer/Sequential*.lean`). F is
-  characterised by six axioms over all reals, up to a positive factor (`fleetSumForm_iff`; with the
-  unit fixed `fleet_iff`). Of the scope of rulings 51 and 52,
+  (`Steer/Strategic*.lean` in `SafeAgents/` and `Trial/`); in setting (B) Proposition 3(a) to (e),
+  equation (11) as the exact capability under the hypothesis above (`capExact_eq_capNote`), the
+  agreement with the image in the core and the attainment of the optimum (`Steer/Sequential*.lean`
+  in `SafeAgents/` and `Trial/`). F is characterised by six axioms over all reals, up to a positive
+  factor (`fleetSumForm_iff`; with the unit fixed `fleet_iff`). Of the scope of rulings 51 and 52,
   Propositions 4, 5, 6, 8(b), 8(c), 9(b), 9(c), Observation 1 and Remark 1 are proved too
-  (`Trial/Steer/Strategic*.lean`; `notes/steerability.md`, end, with the repairs), and so are
-  Propositions 1, 15 and, with (sP8) up to a constant only, 14 in both directions, the independence
-  of the six axioms of F, and the forms for values at most 0 (F⁰ and the plain sum), with (sP4′) in
-  place of (sP4), since the six axioms do not fix F there. The goals of ruling 52, read event by
-  event, with their automaton, optimum
-  and Proposition 3, are in `Trial/Steer/Event*.lean`. They agree with the goals by single actions on
-  forms with one robot move per event if every move into a terminal state is a waypoint move, and
-  not without this condition (`not_agreeAllForms`). With this the task is done in the scope of
-  rulings 51 and 52; the review of the definitions is left.
+  (`Steer/Strategic*.lean` in `SafeAgents/` and `Trial/`; `notes/steerability.md`, end, with the
+  repairs), and so are Propositions 1, 15 and, with (sP8) up to a constant only, 14 in both
+  directions, the independence of the six axioms of F, and the forms for values at most 0 (F⁰ and
+  the plain sum), with (sP4′) in place of (sP4), since the six axioms do not fix F there. The goals
+  of ruling 52, read event by event, with their automaton, optimum
+  and Proposition 3, are in `Steer/Event*.lean` in `SafeAgents/` and `Trial/`. They agree with the
+  goals by single actions on forms with one robot move per event if every move into a terminal state
+  is a waypoint move, and not without this condition (`not_agreeAllForms`). With this the task is
+  done in the scope of rulings 51 and 52; the review of the definitions is left.
 - 4.6 Ambiguity: rectangular ambiguity; the reduction of ambiguity over trajectories to a hidden
   initial ambiguity move, as a theorem about metrics under fixed policies. For responsibility the
   reduction does not preserve every value: not for the responsibility paper's variants 0 and 1,
@@ -5572,8 +5609,8 @@ refinement belongs to Stage 6 and to extension point A (Section 5.7).
   memory type is defined here; decision rules that update memory are stated on it (Section 5.11)
   (default; question C26). State (25 December 2026, trial): proved for the memory written by an
   update rule (`pathLawHist_withMind`, `pathLawHist_eq_of_memAfter_eq`,
-  `Trial/Mind/BeliefMarkov.lean`). Not covered: a memory that the AI player writes as a part of its
-  action (`writeMem`, `Trial/Aspiration/Rule.lean`).
+  `SafeAgents/Mind/BeliefMarkov.lean`). Not covered: a memory that the AI player writes as a part of
+  its action (`writeMem`, `SafeAgents/Aspiration/Rule.lean`).
 - 5.2 Exact beliefs: the Bayes filter equals the posterior, over the generic field, with the
   convention L9.
   Amendment (approved at Checkpoint 0, 3 December 2026; register ST-14): the exact belief is defined
@@ -5587,32 +5624,33 @@ refinement belongs to Stage 6 and to extension point A (Section 5.7).
   own policy if the sensor shows the AI player each of its own moves, its memory is written from its
   readings, its policy reads this memory and its information state only, and both policies compared
   give the readings a probability that is not 0 (`fwd_factor`, `posterior_update`;
-  `Trial/Mind/Belief*.lean`). No statement says what the belief is after readings of probability
-  zero (the product form, option (c) of L9), so they hold for every convention there. Left: the same
-  independence from the core's `PerfectRecall` alone, the review of the definitions and the move to
-  the library.
+  `Mind/Belief*.lean` in `SafeAgents/` and `Trial/`). No statement says what the belief is after
+  readings of probability zero (the product form, option (c) of L9), so they hold for every
+  convention there. Left: the same independence from the core's `PerfectRecall` alone, the review of
+  the definitions and the move to the library.
 - 5.3 Assistance games as partially observed Markov decision processes of the AI player inside the
   framework; one small exact example.
   State (25 December 2026, trial): the posterior rule is exact, also for every rule of the AI player
   on its memory (`cirlStep_exact`, `cirlStep_exact_rule`), and the value of the belief form under
   the tilted rule is the mean of the values of the labels (`beliefValue_eq_mean`); both are applied
-  to the kitchen for every number of rounds (`Trial/CIRL/BeliefPost.lean`, `BeliefMean.lean`,
+  to the kitchen for every number of rounds (`SafeAgents/CIRL/BeliefPost.lean`, `BeliefMean.lean`,
   `KitchenBelief.lean`). Open: a hidden world state, and optimal rules.
 - 5.4 Model codes (extension point A): a mental state with a code; a learning update; finiteness of
   the set of reachable beliefs. Theorems that evaluate inner models assume a well-founded order on
   codes; a model that contains itself is a separate, marked fixed-point construction. The
   representation of codes froze at Checkpoint 5, where it is first used; interpretation maps froze
   at Checkpoint 8 (register HX-4).
-  State (25 December 2026, trial, for review): in a model with the rank law finitely many beliefs
+  State (25 December 2026): in a model with the rank law finitely many beliefs
   and codes are reachable, for every sensor, updating rule and learning update
   (`reachable_beliefs`, `reachable_codes`). The hypothesis on codes as first formalised admits no
   code at all (`isEmpty_of_refersBelow`). With references counted after at least one move
   (`RefersAfter`, `WellNested`), a quantity that reads the values of inner models has exactly one
   solution, and every well-founded order that contains the references computes it
-  (`innerValue_existsUnique`, `innerValue_eq_innerBelow`; `Trial/Mind/Code*.lean`). The fixed-point
-  construction is kept apart (`CodeFixedPoint*.lean`). Defaults, for objection (HX-4, ruling 117):
-  this is the standing hypothesis, and a held model is read from its own start state; the other
-  reading stands beside it, and the two can differ (`self_readings_differ`).
+  (`innerValue_existsUnique`, `innerValue_eq_innerBelow`; `Mind/Code*.lean` in `SafeAgents/` and
+  `Trial/`). The fixed-point construction is kept apart (`Mind/CodeFixedPoint*.lean` in
+  `SafeAgents/` and `Trial/`). Defaults, for objection (HX-4, ruling 117): this is the standing
+  hypothesis, and a held model is read from its own start state; the other reading stands beside it,
+  and the two can differ (`self_readings_differ`).
 - 5.5 Several AI players with different information and different principals: definitions;
   information sharing by messages; an exact example in which sharing changes estimated power, and
   one with two priors, one information partition and different posteriors, in which two AI players
@@ -5620,17 +5658,17 @@ refinement belongs to Stage 6 and to extension point A (Section 5.7).
   assumes a common prior, is cited as the contrast for real scalars. The two statements of
   Section 5.10 on teams and on strategic communication stay motivation, because they presuppose
   optimising players; this task proves exact examples only (default; question C20).
-  State (25 December 2026, trial, for review): agreement after sharing everything is characterised,
-  with the example of two priors (`Trial/Mind/ShareAgree.lean`), also for the beliefs of the filter.
-  Sharing is an event in two variants, a record that is shown and a message that is read under a
-  model of the sender; in an exact example an exchange of all data changes two estimates of one
-  person's power and moves them apart (`ShareEvent.lean`, `ShareEventEx.lean`). Open: AI players
-  with different models or behaviours, and a theorem on an exchange in both directions.
+  State (25 December 2026): agreement after sharing everything is characterised,
+  with the example of two priors (`SafeAgents/Mind/ShareAgree.lean`), also for the beliefs of the
+  filter. Sharing is an event in two variants, a record that is shown and a message that is read
+  under a model of the sender; in an exact example an exchange of all data changes two estimates of
+  one person's power and moves them apart (`Trial/Mind/ShareEvent.lean`, `ShareEventEx.lean`). Open:
+  AI players with different models or behaviours, and a theorem on an exchange in both directions.
 - 5.6 Model uncertainty at the level of LP: the credence over (ϑ, x) enters only the outer
   expectation, and capabilities are computed separately for each model hypothesis ϑ. The "shared"
   case of the dynamic-consistency note, in which the human does not know ϑ either, is a second model
   in which ϑ is integrated out, and needs no second metric (default; question C18).
-  State (25 December 2026, trial, for review): both quantities, for reach goals. They are equal for
+  State (25 December 2026): both quantities, for reach goals. They are equal for
   one behaviour; the second is at most the first for the best behaviour and after the count; after
   the logarithm neither order holds (`Trial/Mind/HypothesesMean.lean`, `HypothesesEx.lean`). For
   real exponents ζ ≥ 1 the order after the count is proved for given capabilities, not for the count
@@ -5668,17 +5706,18 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
   with ambiguity moves and a refinement relation, which must still meet requirement R7; (c) add
   action aggregation as a fourth reduction, with the sets in `Core/Sets`. The working default (b)
   lapses.
-  *State (25 December 2026, first round, trial, for review):* the definitions, the joined system with
+  *State (25 December 2026, first round):* the definitions, the joined system with
   an exact criterion for when it has one solution, *consistent* (at every real state and in the
   mean), *contained*, and two models side by side are proved in `Trial/Levels/Family*.lean`; three
   statements of `notes/model-families.md` are corrected (its Section 9.7).
-  *State (25 December 2026, second round, trial, for review):* the count across a hand-over in two
+  *State (25 December 2026, second round):* the count across a hand-over in two
   ways, the count as a value of a family with a criterion and bounds, the hierarchy of
-  `Trial/Power/Compound*.lean` as a special case, consistency from the separate data (landing laws,
-  durations, behaviour) and the examples of the note's Sections 3 and 6 are proved
-  (`Trial/Levels/FamilyCount*.lean`, `FamilyCompound*.lean`, `FamilyData*.lean`,
-  `FamilyExamples*.lean`). To do: optima over the modeller's own policies, `ρ ≠ 1`, error bounds,
-  rules that depend on the past, and when a coarse count agrees with a finer one (task 6.2).
+  `Power/Compound*.lean` in `SafeAgents/` and `Trial/` as a special case, consistency from the
+  separate data (landing laws, durations, behaviour) and the examples of the note's Sections 3 and 6
+  are proved (`Trial/Levels/FamilyCount*.lean`, `Trial/Levels/FamilyCompound*.lean`,
+  `Trial/Levels/FamilyData*.lean`, `Trial/Levels/FamilyExamples*.lean`). To do: optima over the
+  modeller's own policies, `ρ ≠ 1`, error bounds, rules that depend on the past, and when a coarse
+  count agrees with a finer one (task 6.2).
 - 6.2 Exactness, which is a property per metric: a reduction is exact for a metric when the metric
   commutes with it, through the inputs at its blind spots and not through the dynamics alone. The
   macro model is exact, in this sense, for policies restricted to its options; its count inputs are
@@ -5692,23 +5731,23 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
   Proposition 20 (its Assumption A, and no part of a cell is harder to aim at than the cell as a
   whole); where they fail, aggregation can overstate the count, which an acyclic counterexample
   shows (the note's own example is cyclic).
-  State (25 December 2026, trial, for review): the macro model with its inputs, means over a cell,
+  State (25 December 2026): the macro model with its inputs, means over a cell,
   is exact for every linear metric and every policy over its options, at each retained state at
   which the inputs are the fine data (`InputsAgree`; `linValueRepl_macro_options`,
-  `Trial/Levels/HierarchyOptionsExact.lean`); an example meets the hypotheses
+  `SafeAgents/Levels/HierarchyOptionsExact.lean`); an example meets the hypotheses
   (`HierarchyOptionsEx.lean`). Where the data differ within a cell it is exact on average, if the
   options keep the weights of the cells (`CellsKept`, `linValueRepl_macro_mean`). Open: the exact
   aggregation of the trajectory count of a macro model and the one-sided bounds. The lemmas for
   linear systems are in the core (`aggregation`, `linSolve_lump`, `aggregation_le`).
 - 6.3 Error bounds for the synchronous discretisation of expected-value metrics, in terms of event
   rates and the step length.
-  State (25 December 2026): done in the trial for a fixed policy (`Trial/Levels/Discrete*.lean`;
-  `notes/error-bounds.md`, Sections 1 to 4 and 6). One event per step with its time rounded up: the
-  error is at most `n ω δ V` for at most `n` events, if the payments come on entering the states and
-  are not negative. Several clocks drawn at once in a step: at most `R T Λ² δ / 2` for a function of
-  the state at the horizon `T`, with finitely many states, and the order `δ` is attained. A power
-  count that counts empty steps as waypoints has no bound of the form `A δ`. Left: payments over
-  time with several clocks; a maximum over policies in Lean.
+  State (25 December 2026): done in the trial for a fixed policy (`Levels/Discrete*.lean` in
+  `SafeAgents/` and `Trial/`; `notes/error-bounds.md`, Sections 1 to 4 and 6). One event per step
+  with its time rounded up: the error is at most `n ω δ V` for at most `n` events, if the payments
+  come on entering the states and are not negative. Several clocks drawn at once in a step: at most
+  `R T Λ² δ / 2` for a function of the state at the horizon `T`, with finitely many states, and the
+  order `δ` is attained. A power count that counts empty steps as waypoints has no bound of the form
+  `A δ`. Left: payments over time with several clocks; a maximum over policies in Lean.
 - 6.4 Brackets for responsibility on macro models. What is bracketed is the likelihood of the
   undesired outcome set per option profile (the guaranteed likelihood γ and the minimax likelihood μ
   of the responsibility paper, under perfect information), not the degrees of responsibility, which
@@ -5720,8 +5759,8 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
   non-emptiness and, for inputs kept from before a refinement, accumulation. The optima are taken
   state by state. If the optimising mover's information determines the state from which it draws,
   they are optima over its policies; otherwise they are bounds (ruling 65; question D11).
-  State (25 December 2026, trial, for review): proved for coarse models in which every step is read
-  by a function of the later values (`Trial/Levels/BracketRead.lean`, `BracketSaddle.lean`,
+  State (25 December 2026): proved for coarse models in which every step is read
+  by a function of the later values (`SafeAgents/Levels/BracketRead.lean`, `BracketSaddle.lean`,
   `BracketLike.lean`). Lower and upper readings give lower and upper values of γ and μ at every
   state and after every option (`coarse_gamma_mu_bracket`). Where every draw is made from one state,
   the optima taken state by state are optima over state policies (`optValue_saddle`,
@@ -5738,7 +5777,7 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
   (default; question C21). Design counterexample over ℚ: the example `ex:drop` of the older
   nested-model draft, in which replacing a kept summary on refinement lowers the computed value, so
   that monotonicity needs accumulation.
-  State (25 December 2026, trial, for review): proved for the same models
+  State (25 December 2026): proved for the same models
   (`Trial/Levels/UpdateStep.lean`, `UpdateAccum.lean`, `UpdateDrop.lean`). If the policy inside the
   sub-model is fixed, the sub-model's own input gives every coarse state the refined value
   (`optValue_subInput`); a state from which the refined step cannot be reached keeps its value for
@@ -5756,7 +5795,7 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
   variants 0 and 1 of Heitzig and Hiller; for three others, among them the library's main measure,
   only a bound is to be expected: merging never raises the group's degree (the library's (IGC⁻) and
   (ASM), over every ordered field).
-  *State (25 December 2026, trial, for review; `notes/entities.md`):* proved: the right input of a
+  *State (25 December 2026; `notes/entities.md`):* proved: the right input of a
   player that stands for several humans (`Entity.onePlayer_iff`, `Entity.note_standsFor_iff`),
   attained error bounds for the mean and the smallest power, the group's power as an upper bound
   without a bound on its error (`Entity.Team.oneValue_le`, `Entity.gap_unbounded`), counts under
@@ -5779,8 +5818,8 @@ the trial: the macro model is exact for policies over its options where its inpu
 data (`linValueRepl_macro_options`), and the errors of discretised models are bounded for a fixed
 policy (`waitValue_roundUp_mem`, `value_sync_le`). The claims audit is done. The tasks 6.1
 (families of models of partial scope) and 6.6 (entities as players) are no criteria; both have a
-first round in the trial (their states above). The part of decision 14 on levels and maps does not
-freeze before the definitions of task 6.1 are reviewed (default).
+first round in the trial (their states above). The part of decision 14 on levels and maps is not
+frozen (default).
 
 *Pitfalls.* Where wrong beliefs break consistent goal pursuit, a coarse goal can overstate counts.
 Uniformisation, which inserts fictitious self-transitions, preserves expected discounted sums but
@@ -5800,9 +5839,9 @@ not counts, because it adds waypoints.
   admitted as assumed kernels from this task on: a model posits κ and O with the named properties
   without constructing them (ruling 34 (3)).
   State (25 December 2026): the form, its path law and its linear values are those of task 2.11
-  (`KernelForm`, `Trial/Measurable/Form.lean`), whose statements are all proved. The two kernels are
-  a structure (`Motion`, `Trial/Measurable/Occupation.lean`), without a rate, so a model may posit
-  them; the four named properties are propositions on it, with an example that lacks time
+  (`KernelForm`, `SafeAgents/Measurable/Form.lean`), whose statements are all proved. The two
+  kernels are a structure (`Motion`, `Trial/Measurable/Occupation.lean`), without a rate, so a model
+  may posit them; the four named properties are propositions on it, with an example that lacks time
   consistency and one in which events accumulate (`OccupationNot.lean`).
 - 7.2 Agreement: the finite layer is the discrete case of the measurable layer (for real scalars),
   by sums of point masses of the finite denotation with the same laws of the waiting times
@@ -5811,7 +5850,7 @@ not counts, because it adds waypoints.
   State (25 December 2026): proved in the trial for well-formed models with countably many states,
   for the end, the laws of a move and of a path, linear values, capability, count, individual,
   present and long-term power (`agreement`; `agreement_laws`, if every cut clock carries its exact
-  probability; `Trial/Measurable/Agree.lean`).
+  probability; `SafeAgents/Measurable/Agree.lean`).
 - 7.3 Flows (`Models/Flows`): flows with hazard and threshold events (piecewise-deterministic
   processes), the only class that is built for now (ruling 34 (2)); the proposition on flows from
   the trajectory-power note. The task builds the class with players (modes, locally Lipschitz vector
@@ -5831,10 +5870,10 @@ not counts, because it adds waypoints.
   hazard, and under a time horizon T the probability of more than n events is at most
   P(Poisson(ΛT) > n). Counts are not bounded metrics; they have the separate bound of Stage 1.
   State (25 December 2026): both bounds are proved in the trial (`cut_error_hazard`,
-  `cut_error_horizon`, `Trial/Measurable/Truncate*.lean`; `notes/error-bounds.md`, Section 5), with
-  a bound of the rates that may depend on the history; a mean wait of at least `1/Λ` is not enough.
-  Left: the probability of `n` more events as one under the path law of the library, and the part
-  that follows here.
+  `cut_error_horizon`, `Measurable/Truncate*.lean` in `SafeAgents/` and `Trial/`;
+  `notes/error-bounds.md`, Section 5), with a bound of the rates that may depend on the history; a
+  mean wait of at least `1/Λ` is not enough. Left: the probability of `n` more events as one under
+  the path law of the library, and the part that follows here.
   By the amendment of decision 11 (approved at Checkpoint 0: the termination event is not a
   waypoint, and the count at the terminal state is 1) this task also proves that under a
   terminal hazard at a constant rate λ_∂ the count is the count at the rate ω_h + λ_∂
@@ -5874,14 +5913,14 @@ hidden information resolves such ties. Uniformisation adds waypoints and so chan
 - 8.1 Reality as the finest level of the analyst's hierarchy, with the AI players' sensors,
   actuators, memories and model codes as state components and their procedures inside the dynamics
   (Section 5.10).
-  State (25 December 2026, trial, for review): a family of AI players in one world, closing and
+  State (25 December 2026): a family of AI players in one world, closing and
   opening them, the law of the world's histories, and one AI player that sees the others as a part
   of its world (`Trial/Analyst/Several.lean`; `notes/analyst.md`, Section 5).
 - 8.2 Interpretation maps; exactness when they commute with the dynamics; a misspecification bound
   for at least one metric. The representation of interpretation maps freezes at this stage; that of
   codes froze at Stage 5 (register HX-4). Settled at Checkpoint 8, for objection: three maps, of
   states, event types and actions (`InterpMap`).
-  State (25 December 2026, trial, for review): exactness is proved for path laws, linear metrics,
+  State (25 December 2026): exactness is proved for path laws, linear metrics,
   capabilities and the power count; the error of a misspecified model is given exactly for linear
   metrics with scalar values and bounded for capabilities and the power count. Examples attain the
   bound for a capability with any number of events to go, and that for the power count with one
@@ -5893,7 +5932,7 @@ hidden information resolves such ties. Uniformisation adds waypoints and so chan
   information sharing; examples. As in task 5.5, the statements of Section 5.10 on teams and on
   strategic communication stay motivation, and the task proves exact examples only
   (default; question C20).
-  State (25 December 2026, trial, for review): one example with two AI players, one message and
+  State (25 December 2026): one example with two AI players, one message and
   different principals (`Trial/Analyst/TwoAI.lean`); a second one with two AI players that differ in
   model and memory (`Trial/Analyst/SeveralEx.lean`).
 - 8.4 Decision 13 revisited in this setting.
@@ -5916,14 +5955,15 @@ The claims audit is done.
   convexity of classical expected free energy in expected totals; active inference as a model of
   human behaviour.
   State (25 December 2026, trial): the sophisticated value is a recursion on beliefs with a horizon,
-  not on a graph (`sophV_succ`, `sophV_fuel`, `Trial/Mind/Inference.lean`). Proved with the real
-  logarithm: the reading by information (`efeCostAt_eq_info`); convexity, where the state counts
-  the agent's moves (`classicalEFE_eq_efeOf`, `efeOf_convexOn`); for one fixed behaviour, the
+  not on a graph (`sophV_succ`, `sophV_fuel`, `SafeAgents/Mind/Inference.lean`). Proved with the
+  real logarithm: the reading by information (`efeCostAt_eq_info`); convexity, where the state
+  counts the agent's moves (`classicalEFE_eq_efeOf`, `efeOf_convexOn`); for one fixed behaviour, the
   classical value as a lower bound of the mean cost at exact beliefs, over moves that the agent
   surely makes (`classicalEFE_le_sum_cost`); for a human with a goal, a policy of full support
   (`efeGoalPolicy_pos`)
-  (`Trial/Mind/InferenceReal*.lean`; `notes/active-inference.md`, Section 7). Open: that the beliefs
-  of the Bayes filter are exact in this sense; the human model inside a power metric.
+  (`Mind/InferenceReal*.lean` in `SafeAgents/` and `Trial/`; `notes/active-inference.md`, Section
+  7). Open: that the beliefs of the Bayes filter are exact in this sense; the human model inside a
+  power metric.
 - 9.2 Aspiration-based rules (Dima et al. 2025), restated by this project over the generic field and
   without the paper's nondegeneracy assumption, which cannot hold: coefficient vectors replace the
   paper's tracing maps, reference families have any finite size, and the sets are called reference
@@ -5946,15 +5986,16 @@ The claims audit is done.
   Soundness of macro aspirations under refinement. No theorem on the cost of computation is planned.
   State (25 December 2026, trial): completeness and the guarantee are proved for policies that read
   the history and the state (`feas_eq_values_hist`, `guarantee`,
-  `Trial/Aspiration/RuleGuarantee.lean`), so are the propagation steps.
+  `SafeAgents/Aspiration/RuleGuarantee.lean`), so are the propagation steps.
   That a rule with aspiration sets as labels keeps its aspirations inside a
   self-supporting family is false in general (`not_existsPropagatingRule`) and proved where the
   pre-event state of a move determines its source or the label stores the source
-  (`Trial/Aspiration/RuleRepair.lean`). Lemma 1 of the paper is proved
-  (`SetSpec.feas_eq_convexHull_pure`, `SetValuedLemma1.lean`), and can fail if pre-event states do
-  not determine their sources or if a factor is negative (`SetValuedCounter.lean`). Macro
-  aspirations are sound under a condition on one step (`Trial/Mind/SatisficeMacro.lean`). Open:
-  this condition from a relation between two models; set-valued elimination, which no file states.
+  (`SafeAgents/Aspiration/RuleRepair.lean`). Lemma 1 of the paper is proved
+  (`SetSpec.feas_eq_convexHull_pure`, `Trial/Aspiration/SetValuedLemma1.lean`), and can fail if
+  pre-event states do not determine their sources or if a factor is negative
+  (`SetValuedCounter.lean`). Macro aspirations are sound under a condition on one step
+  (`Trial/Mind/SatisficeMacro.lean`). Open: this condition from a relation between two models;
+  set-valued elimination, which no file states.
 - 9.3 Satisficing active inference (Section 5.11), stated through the statements of task 9.2: for a
   convex set A ⊆ ℝ^d that meets the feasibility set at x₀ there is a policy whose value lies in A.
   Here d = T(|O| − 1) + 1 for T steps and |O| outcomes, or the theorem makes no assumption on the
@@ -5962,7 +6003,8 @@ The claims audit is done.
   State (25 December 2026, trial): proved for models whose state counts the agent's moves
   (`CountsMoves`), with no assumption on the dimension and none on the length of the play, which
   matters only for reading the totals as probabilities
-  (`exists_histEFE_le_iff`, `Trial/Mind/Satisfice*.lean`; `notes/aspiration.md`, Section 9).
+  (`exists_histEFE_le_iff`, `Mind/Satisfice*.lean` in `SafeAgents/` and `Trial/`;
+  `notes/aspiration.md`, Section 9).
 
 *Checkpoint 9.* These results are proved through the extension points, with no change to the core; a
 claims audit.
@@ -6148,7 +6190,7 @@ Added in Stage 0:
     outside the main history: generated data that is rewritten at every regeneration bloats the
     history (default, to be confirmed; register RU-8). Of the data only the packed dump
     `decls.json.gz` is committed, which the checks read. A checkpoint is closed only when the
-    page, the dump, `summary.md` and the map of the trial layer (`Trial/MAP.md`) were made from
+    page, the dump, `summary.md` and the map of the repository (`MAP.md`) were made from
     its commit.
 19. Cite Lean declarations as rule 7 says (the full name everywhere; file and line once per
     document), and check the citations with `scripts/check_cites.py` after every refactoring.
@@ -6336,7 +6378,8 @@ committed before they had compiled. They bind every session and every agent.
     which axioms, which axioms force which functional forms, and which axioms are incompatible;
     variants and readings of an axiom are axioms of their own. A question to the user is about
     models, data, scope, sources or the definition of a candidate, never about which axioms to
-    require; where a result is needed, it is stated, not asked. The user's views on which axioms
+    require, and since ruling 123 only about a decision that locks the project in; where a result is
+    needed, it is stated, not asked. The user's views on which axioms
     are more desirable guide the search for candidates and the order of the work, and are
     recorded as working views; the choice of axioms is ultimately society's, and the theory
     states which metrics result from each choice.
@@ -6735,17 +6778,17 @@ modules `SafeAgents.Core.Dist.Meas`, `SafeAgents.Core.Dist.FinDist`, `SafeAgents
 `SafeAgents.Models.Goals` and `SafeAgents.Power.Metrics`), `SafeAgents.Examples.Toy` and
 `SafeAgents.Bridges.Mathlib` (in the sketch: `Trial.CoreSketch.Meas`, `Dist`, `Linear`, `Eval`,
 `Game`, `Metric`, `Toy` and `Bridges`), to which the batch of 9 and 10 December 2026 added
-`SafeAgents.Core.Wait`; the tree view is in `Trial/Resp/Unfold.lean` since task 2.3, the set-valued
-operator in `Trial/Aspiration/Sets.lean`. The namespace is `SafeAgents`. The blocks below are
-quoted verbatim from these files as they are after that batch. `Charges` and `toFinsupp` are in
-namespace `FinDist`; `isTerminal`, `IsMove`, `WF` and `Staged` are in namespace `EventGameForm`,
-with the variables `{S : GameSig} {X K : Type} (G : EventGameForm S X K)`; `OnMenu` and `Legal` are
-in namespace `Profile`, and `LegalAtDraws` is in namespace `StatePolicy`; since task 2.18 they are
-`Profile.IsPolicy` and `StatePolicy.IsPolicyAtDraws` (ruling 61), and the blocks keep the names of
-that batch. Laws are predicates on the data (L7), as well-formedness is in `responsibility_theory`
-(`GTree.WF`, with the lemmas `GTree.wf_decision_iff`, `GTree.wf_chance_iff` and
-`GTree.wf_ambiguity_iff`). Ids such as (C9) or (F8) in the doc comments name the constraints that
-the core design had to meet; `DECISIONS.md` lists them.
+`SafeAgents.Core.Wait`; the tree view is in `SafeAgents/Resp/Unfold.lean` since task 2.3, the
+set-valued operator in `SafeAgents/Aspiration/Sets.lean`. The namespace is `SafeAgents`. The blocks
+below are quoted verbatim from these files as they are after that batch. `Charges` and `toFinsupp`
+are in namespace `FinDist`; `isTerminal`, `IsMove`, `WF` and `Staged` are in namespace
+`EventGameForm`, with the variables `{S : GameSig} {X K : Type} (G : EventGameForm S X K)`; `OnMenu`
+and `Legal` are in namespace `Profile`, and `LegalAtDraws` is in namespace `StatePolicy`; since task
+2.18 they are `Profile.IsPolicy` and `StatePolicy.IsPolicyAtDraws` (ruling 61), and the blocks keep
+the names of that batch. Laws are predicates on the data (L7), as well-formedness is in
+`responsibility_theory` (`GTree.WF`, with the lemmas `GTree.wf_decision_iff`, `GTree.wf_chance_iff`
+and `GTree.wf_ambiguity_iff`). Ids such as (C9) or (F8) in the doc comments name the constraints
+that the core design had to meet; `DECISIONS.md` lists them.
 
 With that batch the type parameter `Rate` and the fields `disc` and `occ` went. The form stores for
 every move the law of its waiting time (`hold : Move S X → WaitLaw K`), and the clauses of

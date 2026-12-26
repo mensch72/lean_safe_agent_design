@@ -1,7 +1,7 @@
-import Trial.Mind.SatisficeTotals
+import SafeAgents.Mind.SatisficeTotals
 
 /-!
-# Trial: Active inference that stops at enough: episodes with a fixed number of moves
+# Active inference that stops at enough: episodes with a fixed number of moves
 
 * `obsAt_isSubProb`: the law of the reading of `r`'s `(k + 1)`-th move is non-negative and has mass
   at most 1, with no hypothesis on the length of the play.

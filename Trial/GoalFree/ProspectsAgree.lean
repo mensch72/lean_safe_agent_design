@@ -1,7 +1,7 @@
 import Trial.GoalFree.ProspectsSlots
 
 /-!
-# Metrics that agree on situations agree for random times (trial, for review)
+# Metrics that agree on situations agree for random times
 
 Let two metrics on prospects meet the list `ProspectOptionAxioms`, and let them agree on all
 situations, where each outcome comes after one fixed delay and each plan brings an outcome. Then
@@ -15,7 +15,7 @@ The power itself is multiplied by `n + 1`. So the difference vanishes in the lim
 
 **Main result.** `ProspectOptionAxioms.eq_of_bounded`.
 
-**Status**: proved with the standard axioms only; no `sorry`. No new definition.
+No new definition.
 -/
 
 namespace SafeAgents

@@ -1,11 +1,11 @@
 import SafeAgents.Power.Axioms.CountSMChain
-import Trial.Power.CountSM
+import SafeAgents.Power.CountSM
 
 /-!
-# Trial: The count on models with durations: the split of a wait forces the discount
+# The count on models with durations: the split of a wait forces the discount
 
 The split of a wait gives D-t on models (`notes/phase-a-g-semimarkov.md`, Section 5.3), with the
-statements of `Trial/Power/CountSM.lean`.
+statements of `SafeAgents/Power/CountSM.lean`.
 
 * **The chain with durations**: the chain `0 → 1 → 2 → 3` (`chain4Model`) with the waits
   `x`, `y`, `z`, `1` (`dur4`) lies in the domain with terminal waits 1 and realises, for a count
@@ -17,8 +17,6 @@ statements of `Trial/Power/CountSM.lean`.
   `c(d) = (1 − a^(ζd))/(1 − a^ζ)`: D-t; for `a = 1` and `c` monotone, `c(d) = d`. The split is
   read before a successor of count 1 and before one of count `1 + a^ζ`.
 * `FirstTheoremCountSM` (`firstTheoremCountSM`): the same on 𝒟₃, where the axioms say more.
-
-**Status**: every claim here is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

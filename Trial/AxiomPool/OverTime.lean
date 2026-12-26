@@ -1,7 +1,7 @@
 import Trial.AxiomPool.RecursionVerdicts
 
 /-!
-# Trial: The pool of axioms: a common past, and times at which two worlds agree
+# The pool of axioms: a common past, and times at which two worlds agree
 
 Axioms on sure courses of events, for every metric of long-term power, with numbers of humans. No
 axiom is required. `p` are the numbers of a metric: `ξ` over the humans, `η` over time, `r` the rate
@@ -17,7 +17,7 @@ of discounting. The exponent `θ` over chance plays no part here.
 The axioms on two exchanged stays, on stretches of time, on the future and on rates of one's own are
 in `Stretches.lean` and `FutureRates.lean`.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. For review: the
+Definitions: the
 axioms.
 -/
 

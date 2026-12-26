@@ -3,7 +3,7 @@ import Trial.Levels.EntityBounds
 /-!
 # A player that stands for many humans: the smallest power, and errors over whole lives
 
-Plan task 6.6 (trial, for review). `oneValue ξ m` is the value of power that is right for the player
+Plan task 6.6. `oneValue ξ m` is the value of power that is right for the player
 that stands for all humans of `m` (`EntityValue.lean`).
 
 * **`oneValue_sub_least_le`**: the smallest power is never too high. It is too low by at most
@@ -16,8 +16,6 @@ that stands for all humans of `m` (`EntityValue.lean`).
 * `note_mean_error`, `note_least_error`: so with the mean of the members' powers in every situation
   the long-term power is too high, by at most `meanGap ξ Δ`; with the smallest power it is too low,
   by at most the bound above.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents

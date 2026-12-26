@@ -4,7 +4,7 @@ import Mathlib.MeasureTheory.Measure.WithDensityFinite
 import Mathlib.Topology.Order.IsLUB
 
 /-!
-# Power without goals: finite descriptions of a space of outcomes (trial, for review)
+# Power without goals: finite descriptions of a space of outcomes
 
 The tool for prospects with infinitely many outcomes (`Wide.lean`). Let `v` be a measure on the
 outcomes, the volume, and let each plan `a` have a measure `q a` on the outcomes. A *finite
@@ -21,8 +21,6 @@ count of a prospect.
 * `exists_iSup_withDensity`: with any number of plans, the least measure that lies above the
   measures of all plans has a density, and it is the supremum of the densities of countably many of
   the plans.
-
-**Status**: definitions for review; no `sorry`.
 -/
 
 namespace SafeAgents

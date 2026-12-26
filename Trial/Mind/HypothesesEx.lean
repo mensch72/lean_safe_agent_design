@@ -1,9 +1,9 @@
 import Trial.Mind.HypothesesMean
-import Trial.Mind.Belief
+import SafeAgents.Mind.Belief
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 /-!
-# Hidden hypotheses: exact examples over ℚ (trial, task 5.6)
+# Hidden hypotheses: exact examples over ℚ (task 5.6)
 
 * `Guess`: the person names the value of ϑ and is right or wrong.  Every behaviour that does not
   read ϑ has the capability 1/2 at the root (`gac_blind`), so the best one has 1/2, while with ϑ

@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.DecisionRuleChain
 import Trial.Steer.StrategicWeightSize
 
 /-!
-# Means of several levels that shift with them: the form (trial)
+# Means of several levels that shift with them: the form
 
 Tools for the characterisation of the soft mean as a reference
 (`Trial/Rules/RefAxiomsSoftMean.lean`). They speak of real numbers only.
@@ -19,7 +19,7 @@ Tools for the characterisation of the soft mean as a reference
 Quoted: `quasiArithRepSeq_holds`, the classical theorem on sums of functions (proved in the
 repository), and `exists_shift_factor` of `Trial/Steer/StrategicWeightSize.lean`.
 
-**Status**: proved with the standard axioms only; no `sorry`. New definition: `expGen`.
+New definition: `expGen`.
 -/
 
 namespace SafeAgents.Constrained

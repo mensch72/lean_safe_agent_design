@@ -1,7 +1,7 @@
 import Trial.Power.EndlessLow
 
 /-!
-# Trial: An endless play in closed form: one of `m` things, again and again
+# An endless play in closed form: one of `m` things, again and again
 
 One player, one model, one state: in each round the player does one of `m` things, which takes the
 random time `d`, with the same law in each round, and then everything is as before. Each thing has
@@ -23,8 +23,6 @@ to the count (`Rounds.ratio`).
 
 For any hierarchy, `Hierarchy.Sound.endCount_le_of_sum` gives a sufficient condition for a finite
 count: at each situation the terms of the waypoints add up to at most some `q < 1`.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

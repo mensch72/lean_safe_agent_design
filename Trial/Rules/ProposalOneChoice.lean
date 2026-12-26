@@ -2,12 +2,12 @@ import SafeAgents.Power.Axioms.LimitI
 import Trial.Rules.ProposalStrict
 
 /-!
-# Trial: A contribution to harm, given the later choices, is the degree of a single decision
+# A contribution to harm, given the later choices, is the degree of a single decision
 
-The second reading of the contribution to harm in `Trial/Rules/Proposal.lean` (`Proposal.harmGiven`)
-says how much more likely harm is after an action than after the best action now, given what the
-robot will really do later. This file relates it to the backward degrees of the responsibility
-library.
+The second reading of the contribution to harm in `SafeAgents/Rules/Proposal.lean`
+(`Proposal.harmGiven`) says how much more likely harm is after an action than after the best action
+now, given what the robot will really do later. This file relates it to the backward degrees of the
+responsibility library.
 
 * **`Proposal.oneChoice`**: the same data, but the robot decides at one state only. At every other
   state its policy is played by chance; there its menu has one action, so nothing is decided.
@@ -20,8 +20,7 @@ in which the later decisions of the robot count as chance. This tree differs fro
 So the sum over a play adds up degrees of different trees; it can exceed the probability of harm
 (`Trial/Rules/ProposalHarmLate.lean`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definition for
-review: `Proposal.oneChoice`.
+Definition: `Proposal.oneChoice`.
 -/
 
 namespace SafeAgents.Constrained

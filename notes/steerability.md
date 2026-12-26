@@ -42,9 +42,9 @@ Open points.
 Two trial files. Neither changes the core, `Models/Goals.lean`, `Power/Metrics.lean` or any other
 trial file.
 
-- `Trial/Steer/Strategic.lean`: part (A), the strategic setting on any finite model.
-- `Trial/Steer/Sequential.lean`: part (B), one robot in a layered sequential model on the core's
-  event game forms.
+- `SafeAgents/Steer/Strategic.lean`: part (A), the strategic setting on any finite model.
+- `SafeAgents/Steer/Sequential.lean`: part (B), one robot in a layered sequential model on the
+  core's event game forms.
 
 Both use the namespace `SafeAgents.Steerability`, the planned namespace of the strand (`NAMES.md`),
 so that the definitions can later move to `Steerability/Metrics` unchanged. The names below are
@@ -61,7 +61,7 @@ Structural lemmas (locality, defining equations, uniqueness) are proved in phase
 statements of the note are written with `sorry` in phase 2, and their proofs belong to task 4.5
 (plan rule 37). They are proved since; see Section 9.
 
-### 1.1 Declarations of `Trial/Steer/Strategic.lean`
+### 1.1 Declarations of `SafeAgents/Steer/Strategic.lean`
 
 K is a linearly ordered field (`[Field K] [LinearOrder K] [IsStrictOrderedRing K]`, as in the
 other trial files). ℝ is used where logarithms or real powers occur (Section 5).
@@ -93,7 +93,7 @@ other trial files). ℝ is used where logarithms or real powers occur (Section 5
 | `StratSetting.prod ss` | the product fleet of a list of one-robot settings with one type of strategies and of outcomes: strategies are the lists of one strategy per component (`List.sections`), outcomes are lists, the law is the product, and the cells of robot i read coordinate i | §6, before Prop. 7 |
 | statements | Section 2.3 | Props. 2, 7, 9(a), (16) |
 
-### 1.2 Declarations of `Trial/Steer/Sequential.lean`
+### 1.2 Declarations of `SafeAgents/Steer/Sequential.lean`
 
 | Proposed name | Type, in words | Note |
 |---|---|---|
@@ -340,7 +340,7 @@ for this count without a hypothesis on events. Under `OneRobotMovePerEvent`, whi
 satisfies (`toGame_oneRobotMove`), robot moves and events are counted alike. What a step
 is without this hypothesis no source decides (Section 6.2, question S2); ruling 52 does: step j is
 the j-th event, and its cells partition the robot's whole behaviour within one event
-(`Trial/Steer/Event*.lean`; status at the end of this note).
+(`Steer/Event*.lean` in `SafeAgents/` and `Trial/`; status at the end of this note).
 
 **Capabilities** (question C12, default; question D11, default; plan 4.5):
 
@@ -597,12 +597,12 @@ Both trial files compile with the options of the build; the gate passes. The fil
 in the core or in the other trial files. They have `sorry` (allowed in `Trial/`), so the axiom audit
 does not cover them.
 
-- `Trial/Steer/Strategic.lean` (part (A)): proved are the linking lemmas between the count-level
-  and the logarithmic forms, parts of Propositions 2 and 7 (`prop2a_count`, `prop2c`,
+- `SafeAgents/Steer/Strategic.lean` (part (A)): proved are the linking lemmas between the
+  count-level and the logarithmic forms, parts of Propositions 2 and 7 (`prop2a_count`, `prop2c`,
   `prop7a_count`, `prop7a_real`, the first claim of 7(b) directly, `prop7b_prod` from
   `prop8a_prod`), `deficit_flatten`, `fleet0Count_one` and `prop9a_setting` from `prop9a_real`;
   14 statements of the note are left for task 4.5; kernel-evaluated examples.
-- `Trial/Steer/Sequential.lean` (part (B)): proved are locality, the defining equations and
+- `SafeAgents/Steer/Sequential.lean` (part (B)): proved are locality, the defining equations and
   uniqueness of the move-reading automaton and of its optimum, the value as the mass of the
   accepted histories under the path law for a state policy that ignores the automaton state
   (`autoValue_eq_pathLaw`), the recursions R_e and the pair
@@ -613,9 +613,9 @@ does not cover them.
   image with the type).
 
 *Status (25 December 2026, task 4.5).* Of the 28 statements 21 are proved, unchanged, and none is
-disproved. Part (A), `Trial/Steer/StrategicProps.lean`: Propositions 2(a), 2(b) with the bounds (8),
-7(c), 9(a) and equation (16); open: `prop8a_prod`, `prop7b_transfer`, `prop7b_two`
-(`Strategic.lean`). Part (B), `Trial/Steer/SequentialProp3.lean`, `SequentialCount.lean`,
+disproved. Part (A), `SafeAgents/Steer/StrategicProps.lean`: Propositions 2(a), 2(b) with the bounds
+(8), 7(c), 9(a) and equation (16); open: `prop8a_prod`, `prop7b_transfer`, `prop7b_two`
+(`Strategic.lean`). Part (B), `SafeAgents/Steer/SequentialProp3.lean`, `SequentialCount.lean`,
 `SequentialReal.lean`, `SequentialExact.lean`: Proposition 3(a) to (e), with the lower bound (14) on
 the steerability, R_0 = |G|, and the agreement of the recursions (11) and (12) with the exact
 capability under the hypotheses `SuccIndepRobot` or `RobotDeterministic`; open: the agreement with
@@ -628,16 +628,17 @@ as stated, so no statement of part (A) above is open and `Strategic.lean` has no
 logarithmic form of Proposition 8(a) on product fleets needs a positive attainment sum
 (`prop8a_prod_of_pos`). The fleet aggregate F = −(1/ξ) log₂ Σ 2^(−ξ S_r), up to a positive
 factor, is characterised by six axioms over all reals (`fleetSumForm_iff`, `fleet_iff`,
-`Trial/Steer/StrategicFleet*.lean`), and so is the mean form (`fleetMeanForm_iff`). Not in Lean:
-that the six axioms are independent [by hand]; the case of values at most 0, which is that of the
-standard S_r, where the same axioms do not fix F [by hand]. Not yet stated: Propositions 8(b),
-8(c) and the prevention counterparts. (All of these are settled since, see below.)
+`Steer/StrategicFleet*.lean` in `SafeAgents/` and `Trial/`), and so is the mean form
+(`fleetMeanForm_iff`). Not in Lean: that the six axioms are independent [by hand]; the case of
+values at most 0, which is that of the standard S_r, where the same axioms do not fix F [by hand].
+Not yet stated: Propositions 8(b), 8(c) and the prevention counterparts. (All of these are settled
+since, see below.)
 
 *Status (25 December 2026, part (B) complete).* The agreement with the image in the core is proved
-(`Trial/Steer/SequentialImage.lean`, `SequentialWorst.lean`), and so is `prevCapOpt_attained`
-(`SequentialAttain.lean`): policies that read what the overseer observes attain the optimal
-prevention capability, one family for all goals at once (`autoOpt_attained`). So all 28 statements
-of the narrow scope of task 4.5 are proved.
+(`SafeAgents/Steer/SequentialImage.lean`, `Trial/Steer/SequentialWorst.lean`), and so is
+`prevCapOpt_attained` (`SafeAgents/Steer/SequentialAttain.lean`): policies that read what the
+overseer observes attain the optimal prevention capability, one family for all goals at once
+(`autoOpt_attained`). So all 28 statements of the narrow scope of task 4.5 are proved.
 
 Findings for the note of Checkpoint 2, beyond Section 8:
 
@@ -659,14 +660,14 @@ merges take their blocks through a permutation hypothesis; `Transfer` reads (sP6
 the note.
 
 *Status (25 December 2026, part (A), more statements on given models).* Proved in
-`Trial/Steer/Strategic*.lean`: Propositions 6 (`prop6a`, `prop6b`), 8(b) and (c) (`prop8b`,
-`prop8c`), 9(b) and (c) (`prop9b`, `prop9c`, `prop9c_prod`, `prop9c_indep`, with the limits ζ′ → 0),
-4 and 5 (`prop4`, `prop4_sI7`, `prop5_setting`, `prop5_sI7prime_setting`), and the examples. A
-setting needs its laws only at the outcomes that occur (`StratSetting.WFSupp`), and independence
-only for the cells (`CellsIndep`). Stronger than in the note: 8(c) holds for 0 < ζ′₊ ≤ 1, and S⁺_r ≤
-S⁺_R in all settings for no other ζ′₊ > 0 (`prop8c_iff`); S_R ≥ S_r (`prop9b_all`) and, under
-independence, S^∧_R ≤ ∑ S_r (`prop9c_indep`) for every ζ′ > 0, where the capabilities concerned
-are positive; 4 and 5 do not need the continuity of φ. Different
+`Steer/Strategic*.lean` in `SafeAgents/` and `Trial/`: Propositions 6 (`prop6a`, `prop6b`), 8(b) and
+(c) (`prop8b`, `prop8c`), 9(b) and (c) (`prop9b`, `prop9c`, `prop9c_prod`, `prop9c_indep`, with the
+limits ζ′ → 0), 4 and 5 (`prop4`, `prop4_sI7`, `prop5_setting`, `prop5_sI7prime_setting`), and the
+examples. A setting needs its laws only at the outcomes that occur (`StratSetting.WFSupp`), and
+independence only for the cells (`CellsIndep`). Stronger than in the note: 8(c) holds for 0 < ζ′₊ ≤
+1, and S⁺_r ≤ S⁺_R in all settings for no other ζ′₊ > 0 (`prop8c_iff`); S_R ≥ S_r (`prop9b_all`)
+and, under independence, S^∧_R ≤ ∑ S_r (`prop9c_indep`) for every ζ′ > 0, where the capabilities
+concerned are positive; 4 and 5 do not need the continuity of φ. Different
 from the note: in the shared-coin example the joint cells have prevention capability 1, not 1/2
 (`not_SharedCoinAllHalf`); the last claim of Proposition 5 needs the value −∞ (`prop5_no_real`) and
 goal sets that are partitions (`prop5_no_extension`).
@@ -701,14 +702,15 @@ numbers ≤ 0 (`fleet_steerR_iff`, `not_FleetSteerRAllReals`), so these theorems
 weights) and 15 (`powerWeight_iff`) are proved in both directions.
 
 *Status (25 December 2026, goals read event by event).* The goals of ruling 52 are in
-`Trial/Steer/Event*.lean`, without `sorry`: step j is the j-th event after the one in progress, and
-its cells partition the list of the robot's moves in that event. They agree with the goals of
-Section 3.2 on forms with one robot move per event, if every move into a terminal state is a
-waypoint move; without this hypothesis they do not (`not_agreeAllForms`). Proposition 3 holds for
-them in all parts, for a greedy overseer whose plan for a cell lasts until the tested event ends. If
-the recursion (12) is read literally, with the state at the next waypoint as next state, it counts
-the overseer's moves in the tested event twice, and part (a) fails (`not_literalBound`). On the
-image of the note's model these goals have the capabilities `capExact` and `capExactGreedy` of the
-model (`EventImage.lean`), so nothing changes there. The optimum is attained by an overseer whose
-information shows the state, the number of completed events and the robot's moves in the event in
-progress (`eventCapOpt_isGreatest`); the state alone is not enough (`not_attainedByState`).
+`Steer/Event*.lean` in `SafeAgents/` and `Trial/`, without `sorry`: step j is the j-th event after
+the one in progress, and its cells partition the list of the robot's moves in that event. They agree
+with the goals of Section 3.2 on forms with one robot move per event, if every move into a terminal
+state is a waypoint move; without this hypothesis they do not (`not_agreeAllForms`). Proposition 3
+holds for them in all parts, for a greedy overseer whose plan for a cell lasts until the tested
+event ends. If the recursion (12) is read literally, with the state at the next waypoint as next
+state, it counts the overseer's moves in the tested event twice, and part (a) fails
+(`not_literalBound`). On the image of the note's model these goals have the capabilities `capExact`
+and `capExactGreedy` of the model (`Trial/Steer/EventImage.lean`), so nothing changes there. The
+optimum is attained by an overseer whose information shows the state, the number of completed events
+and the robot's moves in the event in progress (`eventCapOpt_isGreatest`); the state alone is not
+enough (`not_attainedByState`).

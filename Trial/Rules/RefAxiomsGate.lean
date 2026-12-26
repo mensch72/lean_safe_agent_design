@@ -2,7 +2,7 @@ import Trial.Rules.RefAxiomsDecline
 import Trial.Rules.ReferenceIdle
 
 /-!
-# Trial: Example model: the robot leaves 1, 3 or 4 places open, with the paper's metric
+# Example model: the robot leaves 1, 3 or 4 places open, with the paper's metric
 
 A model of the Round domain in which the robot chooses once among three actions with three
 different levels of long-term power; it is used in `Trial/Rules/RefAxiomsGateStays.lean`. The robot
@@ -16,7 +16,7 @@ The metric is the paper's one with `γ_h = 4/5`, `ζ = ξ = 2`, `γ_r = 1/2`, `�
 * `gateV_room`, **`gateV_start`**: `2^(−L)` behind the gate, and at the start as a function of the
   probabilities of the three actions.
 
-**Status**: proved with the standard axioms only; no `sorry`. New definitions, an example:
+New definitions, an example:
 `GateSt`, `gateOpen`, `gateReach`, `gateNext`, `gateModel`, `gateLater`, `gateLP`, `gateV`,
 `gateSum`, `gateStart`.
 -/

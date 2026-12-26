@@ -1,11 +1,11 @@
 import Trial.Aspiration.SetValuedJoint
 
 /-!
-# Trial: Lemma 1 of the aspiration paper: feasible values are mixtures of those of pure policies
+# Lemma 1 of the aspiration paper: feasible values are mixtures of those of pure policies
 
-The statement `SetSpec.feas_eq_convexHull_pure` of `Trial/Aspiration/SetValued.lean`, proved here
-unchanged: the feasibility set is the convex hull of the values of the pure Markov policies.  It
-goes through the randomised state policies:
+The statement `SetSpec.feas_eq_convexHull_pure` of `SafeAgents/Aspiration/SetValued.lean`, proved
+here unchanged: the feasibility set is the convex hull of the values of the pure Markov policies.
+It goes through the randomised state policies:
 
 * `SetSpec.feas_eq_values_markov`: with non-negative factors and `SourceDetermined` the feasibility
   set is the set of the values of the state policies, so no history and no memory is needed to

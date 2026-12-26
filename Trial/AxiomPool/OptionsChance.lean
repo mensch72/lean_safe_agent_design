@@ -1,7 +1,7 @@
 import Trial.AxiomPool.OptionsRedundant
 
 /-!
-# The pool of axioms: no choice, luck, and chance before a choice (trial, for review)
+# The pool of axioms: no choice, luck, and chance before a choice
 
 **No choice.** Three axioms say that what a human gets without a choice is no power, and each has a
 weaker reading. For the note's metric the three strict readings hold under the same condition:
@@ -30,13 +30,12 @@ it (`Menu.mix`), they hold exactly for `ζ = 1`.
 If the failure counts as a waypoint, `AxiomFailure` holds exactly for `ζ = 1`
 (`failure_waypoint_iff`, for two outcomes of equal volume and time).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Tree.chance`, `Tree.longest`, the axioms.
+Definitions: `Tree.chance`, `Tree.longest`, the axioms.
 -/
 
 namespace SafeAgents
 
-open WholeAgg WholeLow Lives Births
+open WholeAgg WholeLow
 
 namespace Pool
 

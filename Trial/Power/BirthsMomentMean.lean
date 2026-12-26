@@ -1,7 +1,7 @@
 import Trial.Power.BirthsMomentVerdicts
 
 /-!
-# Trial: births and deaths at one moment, the verdicts for the mean
+# Births and deaths at one moment, the verdicts for the mean
 
 `vMean` is aggregate power per human, `−(1/ξ) log₂ (∑_h ω_h 2^(−ξ I_h) / ∑_h ω_h)`. It compares two
 populations by their powerlessness per human (`mean_le_iff`), so only the shares of the powers
@@ -13,8 +13,6 @@ count, not how many humans live.
   less power than the others lower the mean.
 * `mean_emptyNotBest_iff`: the formula gives no value where nobody lives.
 * `mean_aggAxioms`: of the axioms (P1) to (P5) it breaks (P2), separability, alone.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

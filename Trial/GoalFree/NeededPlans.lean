@@ -1,7 +1,7 @@
-import Trial.GoalFree.SituationsOk
+import SafeAgents.GoalFree.SituationsOk
 
 /-!
-# Trial: Power without goals: that further plans do not lower power cannot be left out
+# Power without goals: that further plans do not lower power cannot be left out
 
 The metric of this file meets every axiom of the list `GoalFreeAxioms` but `AxiomMorePlans`. (The
 other axioms are treated in `Needed.lean`.) The metric of the published note reads the greatest
@@ -30,8 +30,7 @@ the outcome about at all, as if one of these plans were drawn at random:
   two, lowers both mean chances from 1 to 3/4.
 * `morePlans_needed`: all this together, for `ζ ≥ 1` and `r ≥ 0`.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `meanNonzero`, `meanChance`, `meanValue`, `meanPower`.
+Definitions: `meanNonzero`, `meanChance`, `meanValue`, `meanPower`.
 -/
 
 namespace SafeAgents

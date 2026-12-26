@@ -3,7 +3,7 @@ import SafeAgents.Power.Axioms.TickZ2Repair
 /-!
 # (P8-Z) on the Tick domain at the pairs where the capabilities multiply
 
-The core of the repaired claim (wave 12, task S3TC).  The individual power is formula (2),
+The core of the repaired claim.  The individual power is formula (2),
 `I = λ ld ∑ C^ζ`, and the aggregate of a situation with one counted human is `P = Ψ(I)`.  (P8-Z) is
 used only at products of the gadgets of `TickZ2Gadget.lean` whose events end by a waypoint move
 (`PAddsAtPairs`).  There the powers of the first component fill `[0, ∞)`, those of the second the

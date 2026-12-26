@@ -1,7 +1,7 @@
 import Trial.AxiomPool.OptionsChance
 
 /-!
-# The pool of axioms: prevention, best options, and what a choice changes (trial, for review)
+# The pool of axioms: prevention, best options, and what a choice changes
 
 | Axiom | the note's metric | another version |
 |---|---|---|
@@ -21,8 +21,7 @@ import Trial.AxiomPool.OptionsChance
   take no time it does exactly for `ζ = 1` (`note_difference_two_iff`). The general condition is in
   `OptionsDifference.lean`. The version `widthPower` meets the axiom, for every `ζ`.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `avoidGoals`, `Menu.width`, `widthPower`, the axioms.
+Definitions: `avoidGoals`, `Menu.width`, `widthPower`, the axioms.
 -/
 
 namespace SafeAgents

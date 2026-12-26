@@ -1,7 +1,7 @@
 import Trial.Power.WholeLowTopForm
 
 /-!
-# Trial: long-term power that may be infinite, the characterisation for one move
+# Long-term power that may be infinite, the characterisation for one move
 
 For the definitions of `WholeLowTop.lean`.
 
@@ -12,9 +12,7 @@ For the definitions of `WholeLowTop.lean`.
   later value is `∞`, which (L4) does not ask.
 * `topRule_eq_top_iff`: its value is `∞` only if the move takes no time and every landing has the
   value `∞`.
-* `topRule_toTop`: on real later values it is the rule of `WholeLowUnit.lean`.
-
-**Status**: proved in Lean, with the standard axioms only.
+* `topRule_toTop`: on real later values it is the rule of `SafeAgents/Power/WholeLowUnit.lean`.
 -/
 
 namespace SafeAgents
@@ -174,8 +172,8 @@ theorem topRule_axioms [IsOrderedAddMonoid D] (hD : ∃ d : D, 0 < d) {R : TopRu
       mul_one] at e
     linarith [mul_pos (mul_pos hκ (by linarith [ha.lt_one d hd] : 0 < 1 - a d)) (lowOf_pos η p)]
 
-/-- **The characterisation, for one move, with later values that may be `∞`**: a rule meets the axioms
-if and only if, on every law of a move, it is
+/-- **The characterisation, for one move, with later values that may be `∞`**: a rule meets the
+axioms if and only if, on every law of a move, it is
 `L = −(1/η) log₂ E[κ (1 − a(D)) 2^(−η P) + a(D) 2^(−η L′)]` for some exponent `η > 0`, some factor
 `κ > 0` and some discount `a`, with `2^(−η ∞) = 0` and `−(1/η) log₂ 0 = ∞`.
 
@@ -217,8 +215,8 @@ theorem topRule_monoPower_top {η κ : ℝ} (hη : 0 < η) (hκ : 0 < κ) {a : D
     add_zero]
   exact mul_lt_mul_of_pos_left ((lowOf_lt_iff hη).2 hp) h1
 
-/-- **When the long-term power is `∞`**: exactly if the move takes no time and every landing that can
-occur has the long-term power `∞`. So a stay of positive duration, however short, makes it real.
+/-- **When the long-term power is `∞`**: exactly if the move takes no time and every landing that
+can occur has the long-term power `∞`. So a stay of positive duration, however short, makes it real.
 
 * `D`, `[AddCommMonoid D]`, `[PartialOrder D]`: the durations (`D` implicit)
 * `η`, `κ`: the exponent and the factor (implicit)
@@ -267,7 +265,7 @@ theorem topRule_eq_top_iff {η κ : ℝ} (hκ : 0 < κ) {a : D → ℝ} (ha : Is
     rw [e1, e2, ha.zero, lowTop_top]
     ring
 
-/-- **On real later values the rule is that of `WholeLowUnit.lean`.**
+/-- **On real later values the rule is that of `SafeAgents/Power/WholeLowUnit.lean`.**
 
 * `D`, `[AddCommMonoid D]`, `[PartialOrder D]`: the durations (`D` implicit)
 * `η`, `κ`: the exponent and the factor (implicit)

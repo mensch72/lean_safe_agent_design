@@ -1,7 +1,7 @@
 import Trial.Examples.Grid
 
 /-!
-# Trial: Test: Lean computes the reachable states and a capability on a grid with 2,440 states
+# Test: Lean computes the reachable states and a capability on a grid with 2,440 states
 
 On the grid of `Trial/Examples/Grid.lean` (2,440 states) the test of L15 applied on both counts:
 `reachableStates` did not evaluate in the kernel (its sort `List.mergeSort` was defined by
@@ -10,8 +10,7 @@ ruling 76 the remedy is now in the core (`notes/model-design.md`, Section 2.15):
 table `tableValueT` with `tableValueT_eq` and the listing `rankSearch` with its lemmas in
 `SafeAgents/Core/Eval.lean`, and `reachableStates G x₀ key d := rankSearch …` in
 `SafeAgents/Core/Fin.lean`.  What stays here are the checks on the grid, against the core's
-names, and the measurements of the trial.  No `sorry`; the axioms are `propext`,
-`Classical.choice`, `Quot.sound`.
+names, and the measurements of the trial.
 
 **The checks.**  `grid_reach_eq_states`: the listing with 12 bits of the key `code 40` is the
 generated list `Grid.states` itself, by the kernel; `grid_closed`: the check `closedB` on it, by

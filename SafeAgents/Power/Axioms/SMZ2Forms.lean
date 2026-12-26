@@ -5,9 +5,9 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 /-!
 # The powers `λ ld ∑ C^ζ`: the sum form, (I5a) and the sign of `λ`
 
-The object `Z2Gadget.powIP` over the capability in time `levelCEndGAC ω`, on the SemiMarkov domain
-(wave 12, task S3TC).  In `SafeAgents/Power/Axioms/SMZ2Model.lean` its powers add, for every `λ`
-and `ζ`, at the pairs where the capabilities multiply.  Here:
+The object `Z2Gadget.powIP` over the capability in time `levelCEndGAC ω`, on the SemiMarkov domain.
+In `SafeAgents/Power/Axioms/SMZ2Model.lean` its powers add, for every `λ` and `ζ`, at the pairs
+where the capabilities multiply.  Here:
 
 * for `λ > 0`, `ζ > 1` the object has the sum form with `f x = x ^ ζ` and `F S = λ ld S`
   (`smIPSumForm_powIP`) and meets (I5a) (`axiomI5aSM_powIP_pos`): the parts of a model with

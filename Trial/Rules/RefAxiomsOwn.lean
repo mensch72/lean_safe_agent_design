@@ -2,7 +2,7 @@ import Trial.Rules.RefAxiomsMap
 import Trial.Rules.ConstrainedCounter
 
 /-!
-# The own versions of the reference, characterised (trial)
+# The own versions of the reference, characterised
 
 The own version of the reference solves `Λ(π_r) = r`: the reference is the long-term power that
 people have at `s` under the law `π_r` that results from it, (R19). Three more axioms speak of the
@@ -25,8 +25,7 @@ Theorems, for numbers of the rule with `Par.Ok`:
 * `true_not_enough`: (R1), (R19), (R2) and (R25) do not single out one of the two: a reference that
   is the greatest solution where the level set earlier is at least 0, and else the least one.
 
-**Status**: proved with the standard axioms only; no `sorry`. New definitions, for review:
-`RefKept`, `RefHighest`, `RefLowest`, `RefPresentUp`.
+Definitions: `RefKept`, `RefHighest`, `RefLowest`, `RefPresentUp`.
 -/
 
 namespace SafeAgents.Constrained

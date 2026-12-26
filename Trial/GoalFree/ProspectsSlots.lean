@@ -1,8 +1,8 @@
 import Trial.GoalFree.ProspectsNet
-import Trial.GoalFree.ProspectsRepeat
+import SafeAgents.GoalFree.ProspectsRepeat
 
 /-!
-# Trial: Prospects whose outcomes are split by slots of time
+# Prospects whose outcomes are split by slots of time
 
 A step on the way to `ProspectsAgree.lean`. Let all outcomes of a prospect come up to the time `M`.
 Each outcome `y` is split into the outcomes `(y, k)`, one for each of the slots of time from `k` to
@@ -17,7 +17,7 @@ axioms suffice).
   delay by 1 costs and what a failure costs that lets the plan be carried out with the chance
   `1/(M + 1)`.
 
-**Status**: proved with the standard axioms only; no `sorry`. New definitions, devices of the
+New definitions, devices of the
 proof: `Prospect.slot`, `Prospect.slots`.
 -/
 

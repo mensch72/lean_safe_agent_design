@@ -6,12 +6,11 @@
    (a file that is not reachable is never built).
 3. No file under SafeAgents/Core/ imports GameTheory, the responsibility library or
    RevealingGoals (import rule of plan Section 7.3).
-4. Imports go downwards only (plan Section 7.3, decision 17; since task 2.18): the core
-   (`Core/`), then `Models/` and `Axiomatics/`, then the strand libraries (`Power/`,
-   `Steerability/`, `CIRL/`, `ActiveInference/`), then `Rules/` and `Bridges/`, then `Examples/`.
-   A file imports modules of its own library and of lower layers only, never of another library
-   of its own layer; the root file SafeAgents.lean imports any. A library folder of SafeAgents/
-   that is not in this list is reported, so that a new library gets its layer here.
+4. Imports go downwards only (plan Section 7.3, decision 17). The layers are in `LAYERS` below. A file
+   imports modules of its own folder and of lower layers only, never of another folder of its own
+   layer; the root file SafeAgents.lean imports any. A folder of SafeAgents/ that is not in this list
+   is reported, so that a new folder gets its layer here.
+5. No file under SafeAgents/ imports GameTheory, so that the default build compiles nothing of it.
 Exit code 1 if a check fails.
 """
 import sys
@@ -19,14 +18,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# The layer of each library folder of SafeAgents/ (check 4): a file may import its own library
-# and libraries of lower layers.
+# The layer of each folder of SafeAgents/ (check 4): a file may import its own folder and folders of
+# lower layers.
 LAYERS = {
     'Core': 0,
-    'Models': 1, 'Axiomatics': 1,
-    'Power': 2, 'Steerability': 2, 'CIRL': 2, 'ActiveInference': 2,
-    'Rules': 3, 'Bridges': 3,
-    'Examples': 4,
+    'Axiomatics': 1, 'Models': 1, 'Bridges': 1, 'Aspiration': 1, 'Resp': 1,
+    'Mind': 2, 'Power': 2,
+    'Steer': 3, 'AxiomPool': 3, 'Measurable': 3, 'Analyst': 3,
+    'GoalFree': 4, 'Levels': 4, 'CIRL': 4, 'Rules': 4,
+    'Examples': 5,
 }
 
 
@@ -99,6 +99,8 @@ def main():
             if module_of(f).startswith('SafeAgents.Core.') and \
                     imp.split('.')[0] in ('GameTheory', 'Responsibility', 'RevealingGoals'):
                 errors.append(f'{f.relative_to(ROOT)}: Core file imports {imp}')
+            if imp.split('.')[0] == 'GameTheory':
+                errors.append(f'{f.relative_to(ROOT)}: imports {imp}')
             if own not in LAYERS or imp.split('.')[0] != 'SafeAgents':
                 continue
             lib = library_of(imp)

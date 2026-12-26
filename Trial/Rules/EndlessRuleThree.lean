@@ -2,7 +2,7 @@ import Trial.Rules.EndlessRoom
 import Trial.Rules.EndlessRuleOne
 
 /-!
-# Where situations recur: for every `β > η` there may be three consistent policies (trial)
+# Where situations recur: for every `β > η` there may be three consistent policies
 
 `Trial/Rules/EndlessRuleOne.lean` proves that exactly one policy is consistent with the note's rule
 if `β ≤ η`, if all moves from a situation take the same time, and if the robot has no hand in what
@@ -21,8 +21,6 @@ where `δ` is the discount of a move, and `c > 0` may be chosen through the valu
 fraction, divided by `u`, is near 1 for small `u`; for `b > 1` and `u = 1/2` it is greater. So for
 suitable `δ` and `c` the right side minus `u` is positive, negative, positive and negative at four
 growing points (`three_points`).
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents.OpenHier.EndlessThree

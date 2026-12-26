@@ -2,7 +2,7 @@ import Trial.Levels.EntityValue
 import Trial.AxiomPool.GeneralBirths
 
 /-!
-# One player for a group whose members are born and die (trial, for review)
+# One player for a group whose members are born and die
 
 Plan task 6.6, second round. `EntityValue.lean` gives the value that one player needs if it stands
 for several humans at one time (`oneValue`): the one with their mean powerlessness. Over time
@@ -28,8 +28,7 @@ place of the group in the long-term powerlessness of every course of events, wit
   not matter from where a situation is seen (`now_none`): a birth in the group excludes it.
 * `birth_example`: the smallest case, two members of whom one is born.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definition for
-review: `LivesFor`; technical: `stepFlow`, `aliveAt`, `groupLife`; example `newborn`.
+Definition: `LivesFor`; technical: `stepFlow`, `aliveAt`, `groupLife`; example `newborn`.
 -/
 
 namespace SafeAgents

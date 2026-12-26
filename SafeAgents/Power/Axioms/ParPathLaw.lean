@@ -1646,7 +1646,8 @@ theorem parSG_pathLawFrom_expect_projPair (hmatch : EventGameForm.ParMatched G�
 * `x`: the product start state
 * `hI`: the path invariant at `x`
 
-The result is equality of finite measures for the paired path projections and independent frontier. -/
+The result is equality of finite measures for the paired path projections and independent frontier.
+-/
 theorem parSG_pathLawFrom_map_projPair (hmatch : EventGameForm.ParMatched G₂ μ κ)
     (hG₁ : G₁.WF) (hG₂ : G₂.WF) (hPrank : (𝒫).RankLaw)
     (hPmove : parSGMoveExistence G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂)

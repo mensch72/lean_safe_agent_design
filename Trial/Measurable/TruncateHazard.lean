@@ -1,8 +1,9 @@
 import SafeAgents.Core.Linear
-import Trial.Measurable.TruncateCut
+import SafeAgents.Measurable.TruncateCut
+import SafeAgents.Levels.DiscreteWait
 
 /-!
-# Trial: A model cut after `n` events, if the world ends at a random time
+# A model cut after `n` events, if the world ends at a random time
 
 The model ends at the ringing of a clock of the rate `h`, independent of everything else (the
 terminal hazard `λ_∂`). Another event comes before the end if the wait `T` is shorter than the time
@@ -20,8 +21,6 @@ terminal hazard `λ_∂`). Another event comes before the end if the wait `T` is
 * Forced events: `reach_hazard_instant`: if events follow at once, no cut gets better, whatever the
   hazard. `laplace_le_of_min`: with a least wait `d` between events there is the other bound
   `e^(-h d)` per event.
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents.Truncate

@@ -1,11 +1,11 @@
-import Trial.Power.WholeAggForm
+import SafeAgents.Power.WholeAggForm
 
 /-!
-# Trial: the axioms on aggregate power are independent
+# The axioms on aggregate power are independent
 
-For each of the axioms (P1) to (P5) of `WholeAggRule.lean`, a function on profiles that meets the
-other four and not this one. So none of the five follows from the others, and each says something
-of its own about the form of `WholeAggForm.lean`:
+For each of the axioms (P1) to (P5) of `SafeAgents/Power/WholeAggRule.lean`, a function on profiles
+that meets the other four and not this one. So none of the five follows from the others, and each
+says something of its own about the form of `WholeAggForm.lean`:
 
 | Axiom | A function that meets only the others |
 |---|---|
@@ -16,9 +16,7 @@ of its own about the form of `WholeAggForm.lean`:
 | (P5) unit | the form plus 1 (`exists_not_unit`) |
 
 Every function on profiles belongs to an aggregate power on hierarchies (`hasProfile_profileAgg`,
-`WholeAggHier.lean`), so the axioms are independent there too.
-
-**Status**: proved in Lean, with the standard axioms only.
+`SafeAgents/Power/WholeAggHier.lean`), so the axioms are independent there too.
 -/
 
 namespace SafeAgents

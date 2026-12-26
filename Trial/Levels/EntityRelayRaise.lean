@@ -1,7 +1,7 @@
 import Trial.Levels.EntityRelayRisk
 
 /-!
-# Trial: A player for a group: responsibility measured by the raise of the guaranteed likelihood
+# A player for a group: responsibility measured by the raise of the guaranteed likelihood
 
 Plan task 6.6, second round. Variant 1 of the measures of responsibility adds up, over the acts of
 the group on a play, how much each act raises the likelihood of the undesired outcomes that is
@@ -16,8 +16,6 @@ player (`EntityRelay.lean`).
   moves that carry out an act the rises add up to the rise of the act.
 
 Without the condition on the plans neither degree is always the greater one (`startCoin_lbods`).
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents

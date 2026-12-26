@@ -1,12 +1,12 @@
 import Trial.Levels.EntityBounds
 import Trial.AxiomPool.ChanceLemmas
-import Trial.AxiomPool.OthersGames
+import SafeAgents.AxiomPool.OthersGames
 import Trial.AxiomPool.OptionsLemmas
 
 /-!
 # A player that acts for a group as one: the group's power against the right value
 
-Plan task 6.6 (trial, for review). A coarse model may give a group one player that decides for all:
+Plan task 6.6. A coarse model may give a group one player that decides for all:
 it chooses one plan for the group and reads what any member sees. How does the power of this player
 compare with the value `oneValue` of the members' own powers, which is the right input for the
 player that stands for these humans (`EntityValue.lean`)?
@@ -26,8 +26,7 @@ player that stands for these humans (`EntityValue.lean`)?
 
 How far the group's power can be from the right value is in `EntityTeamEx.lean`.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `countFrom`, `powerFrom`, `Team` with `group`, `tuples`, `member`, `sure`.
+Definitions: `countFrom`, `powerFrom`, `Team` with `group`, `tuples`, `member`, `sure`.
 -/
 
 namespace SafeAgents

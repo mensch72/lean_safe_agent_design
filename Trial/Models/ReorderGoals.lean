@@ -1,7 +1,7 @@
 import Trial.Models.ReorderPerm
 
 /-!
-# Trial: the capability of a goal under reorderings of hidden sub-moves (plan task 4.4)
+# The capability of a goal under reorderings of hidden sub-moves (plan task 4.4)
 
 The library's linear metrics for goals are GAC (reach goals) and the sequence capability
 (waypoint-sequence goals); `EventGameForm.capability` is the capability of either goal type under

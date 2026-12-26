@@ -2,7 +2,7 @@ import Trial.Mind.HypothesesMean
 import Trial.Mind.ShareEvent
 
 /-!
-# Sharing between two AI players: one small model, exact over ℚ (trial, task 5.5)
+# Sharing between two AI players: one small model, exact over ℚ (task 5.5)
 
 A person can push a door; a hypothesis ϑ ∈ {0, 1, 2} says how often a push opens it.  Two AI players
 take one reading of ϑ each; the first tells the second something, then the second tells the first

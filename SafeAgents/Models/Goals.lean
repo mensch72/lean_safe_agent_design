@@ -13,8 +13,7 @@ Both goal types have semantics, given by the metrics of `SafeAgents/Power/Metric
 * a **waypoint-sequence goal** `cells : List (X → Bool)`: the successive waypoints must lie in
   the successive cells.
 
-Part of the library `Models/` (plan Section 7.3, decision 17); moved here from
-`SafeAgents/Power/Metrics.lean` by task 2.18, with the statements and names unchanged.
+Part of the library `Models/` (plan Section 7.3, decision 17).
 -/
 
 namespace SafeAgents

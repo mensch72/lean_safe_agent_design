@@ -2,7 +2,7 @@ import Trial.Power.WholeCountExcept
 import Trial.Power.WholeCountShape
 
 /-!
-# Trial: the rival count that averages over a random wait
+# The rival count that averages over a random wait
 
 The axioms (V4) of the note's count read a random wait through a capability: laws of the wait that
 count alike may be exchanged (`AxiomV4Subst`). The rival axiom `AxiomV4Mean` reads it as a chance
@@ -17,15 +17,13 @@ event: given that the waypoint is reached, the count is averaged over the length
   counts with `ζ = 1` or `ω_H = 0`.
 
 On sure waits the two versions are the same; they differ only where a wait is random.
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents
 
 open WholeCount
 
-/-- **The mean over the wait** (for review): what a waypoint counts, if the count is averaged over
+/-- **The mean over the wait**: what a waypoint counts, if the count is averaged over
 the length of the wait.
 
 * `ζ`: the exponent
@@ -146,7 +144,7 @@ variable {H A Ar : Type} {𝒟 : HierClass H A Ar} {p₀ : ℝ}
 
 /-! ### The rival count and its characterisation -/
 
-/-- **The count that averages over a random wait** (for review).
+/-- **The count that averages over a random wait**.
 
 * `H`, `A`, `Ar`: as in `Hierarchy` (implicit)
 * `ζ`, `ω`: the exponent and the discount rate

@@ -3,7 +3,7 @@ import Trial.GoalFree.ProspectsNeeded
 import Trial.GoalFree.ProspectsNeededPlans
 
 /-!
-# Which axioms of the family on prospects cannot be left out (trial, for review)
+# Which axioms of the family on prospects cannot be left out
 
 The list `ProspectOptionAxioms` has six axioms on metrics of prospects, with random times and plans
 that may come to nothing. For five of them this file has a metric that meets the other five and not
@@ -17,7 +17,7 @@ this one.
 | `AxiomOutOfReach` | `log₂` of the total volume | `Prospect.outOfReach_needed` |
 | `AxiomOptionsAdd` | twice one of the family | `Prospect.optionsAdd_needed` |
 
-**Status**: proved with the standard axioms only; no `sorry`. Whether `AxiomSeenLot` follows from
+Whether `AxiomSeenLot` follows from
 the other five is open. New definition: `Prospect.totalVol`, an example.
 -/
 

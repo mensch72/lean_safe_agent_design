@@ -1,7 +1,7 @@
 import Trial.GoalFree.RegularisedMore
 
 /-!
-# Trial: a single plan with an uncertain outcome, and two plans that end in even lots
+# A single plan with an uncertain outcome, and two plans that end in even lots
 
 Two short facts on menus, all volumes being 1 and all delays 0.
 
@@ -13,7 +13,7 @@ Two short facts on menus, all volumes being 1 and all delays 0.
 * **`klyubin_twoEvenLots`**: Klyubin's empowerment of two plans, each of which leads to an even lot
   over two outcomes of its own, is one bit. This is its value for two plans with sure outcomes too.
 
-**Status**: proved with the standard axioms only; no `sorry`. The definition `twoEvenLots` is the
+The definition `twoEvenLots` is the
 menu of the example.
 -/
 

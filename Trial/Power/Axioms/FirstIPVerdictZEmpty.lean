@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.FirstIPRelPar
 import Trial.Power.Axioms.FirstIPVerdictZRec
 
 /-!
-# Trial: Two claims on individual power on general models are empty: nothing meets their axioms
+# Two claims on individual power on general models are empty: nothing meets their axioms
 
 The axioms (I7-Zr) and (I7-Sr) take any matching of the movers; they do not ask that an own mover
 of the modeller is matched with an own mover.  The product record makes a mover own only where it

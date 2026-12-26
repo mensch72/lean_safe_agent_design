@@ -1,8 +1,8 @@
-import Trial.Steer.EventProp3
+import SafeAgents.Steer.EventProp3
 import Trial.Steer.EventEx
 
 /-!
-# Trial: A greedy recursion that promises more than the overseer can do, with a counterexample
+# A greedy recursion that promises more than the overseer can do, with a counterexample
 
 In Section 4 of the steerability note the overseer's action in a step has no effect on the robot's
 action in this step.  So the greedy overseer of the note prevents the next action until the next

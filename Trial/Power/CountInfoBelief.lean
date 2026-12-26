@@ -1,7 +1,7 @@
 import Trial.Power.CountInfoLinear
 
 /-!
-# Trial: Observed states as events: the recursion of the count on beliefs about the hidden state
+# Observed states as events: the recursion of the count on beliefs about the hidden state
 
 `Trial/Power/CountInfoRec.lean` shows that for `ζ ≠ 1` the count of the observed sequences breaks
 REC on the world states. Here is the recursion that it meets, for every `ζ`: on the laws `μ` of the
@@ -15,8 +15,6 @@ hidden state given the past observations.
   `V(μ) = 1 + Σ_g (a q(μ, g))^ζ V(μ | g)`, with `μ | g` the law of the next state given `g`. This is
   the recursion of N2, with the laws of the hidden state in place of the world states and the
   observations in place of the successors.
-
-**Status**: proved in Lean, with the standard axioms only; the definitions are for review.
 -/
 
 namespace SafeAgents

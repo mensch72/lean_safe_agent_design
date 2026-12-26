@@ -2,7 +2,7 @@ import Trial.Rules.SeveralPlay
 import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
-# No protection for ever without a memory (trial, for review)
+# No protection for ever without a memory
 
 `SeveralPlay.lean` keeps the margin of long-term power from being used up **for ever** if the shares
 that the single choices may take add up to less than 1. This file shows that some condition of this
@@ -26,8 +26,7 @@ A rule that protects for ever must therefore give some action probability 0, or 
 beyond these: the past, a clock, or how long the play can still last. In
 `ManyPlay.stay_forever` the number `K(s)` reads the state, which may hold all of these.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definition for
-review: `sameChoice`.
+Definition: `sameChoice`.
 -/
 
 namespace SafeAgents.Constrained

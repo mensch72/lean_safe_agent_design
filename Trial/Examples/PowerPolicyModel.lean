@@ -1,7 +1,7 @@
 import Trial.Examples.PowerRoundWF
 
 /-!
-# Trial: A worked example in which the robot follows the power-law policy: the model
+# A worked example in which the robot follows the power-law policy: the model
 
 The example of `Trial/Examples/PowerRound.lean` has two weaknesses: its robot's action never
 changes the law of the next state while the humans follow `π⁰_H`, so that the power-law policy
@@ -32,7 +32,7 @@ to `d1`, where human 1 decides alone, and not to `u1`, where the robot could blo
 terminal state has `Y = 2`.
 
 This file has the model, the policy and the laws (`model_wf`, `model_inRoundDomain`,
-`πr_isPolicy`); the values are in `Trial/Examples/PowerPolicy.lean`.  No `sorry`.
+`πr_isPolicy`); the values are in `Trial/Examples/PowerPolicy.lean`.
 -/
 
 namespace SafeAgents.PowerPolicy

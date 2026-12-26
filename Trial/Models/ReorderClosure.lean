@@ -1,7 +1,7 @@
 import Trial.Models.ReorderSwap
 
 /-!
-# Trial: the reordering of hidden sub-moves as a relation (plan task 4.4; ruling 107)
+# The reordering of hidden sub-moves as a relation (plan task 4.4; ruling 107)
 
 A reordering is a finite chain of swaps: `PlayedForm.IsReordering W` is the reflexive-transitive
 closure of `PlayedForm.SwapStep W`, a relation between models in play (`PlayedForm`: a game form

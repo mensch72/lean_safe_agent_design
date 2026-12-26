@@ -1,9 +1,9 @@
-import Trial.Power.IPPointwiseGen
+import SafeAgents.Power.IPPointwiseGen
 
 /-!
-# Individual power of a goal set over the reals, as a relation (trial)
+# Individual power of a goal set over the reals, as a relation
 
-Task 3.2 (a) of the plan (Phase B), continued from `Trial/Power/IPPointwiseGen.lean`: "over `ℝ`
+Task 3.2 (a) of the plan (Phase B), continued from `SafeAgents/Power/IPPointwiseGen.lean`: "over `ℝ`
 through logarithms".
 
 * `listPowSum_map_mono`: the count is monotone in the capabilities, goal by goal.
@@ -15,7 +15,7 @@ through logarithms".
   unweighted listed goal set with a certain goal the value exists and is not negative for
   `lam ≥ 0`.
 
-The definition is for review (plan rule 37).  The note is `notes/phase-b-ip-lp.md`.
+The definition is.  The note is `notes/phase-b-ip-lp.md`.
 -/
 
 namespace SafeAgents

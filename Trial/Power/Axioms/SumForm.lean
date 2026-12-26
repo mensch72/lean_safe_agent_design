@@ -1,14 +1,14 @@
 import SafeAgents.Power.Axioms.FirstIP
-import Trial.Power.Axioms.PaperC
+import SafeAgents.Power.Axioms.PaperC
 
 /-!
-# Trial: Which axioms individual power of the form log₂ ∑ φ(capability) meets
+# Which axioms individual power of the form log₂ ∑ φ(capability) meets
 
 Step U6 of `notes/phase-a-ip-findings.md`, Section 7: the lemma (sum form) of its Section 4.1,
 proved, in three parts, for every capability `C` with (C2a), (C3), (C4a) and (C5a) on the Round
 domain and every inner function `φ` strictly increasing on `[0, 1]` with `φ 0 = 0`. It names
-`ldSumIP`, so it stays in the trial (plan rule 37) with the paper's formulas
-(`Trial/Power/Axioms/Paper.lean`).
+`ldSumIP`, one of the paper's formulas
+(`SafeAgents/Power/Axioms/Paper.lean`).
 
 * `ldSumIP_axiomI1aI4a`, part (a): with `φ` also continuous on `[0, 1]`, `ldSumIP C φ` meets
   (I1a) to (I4a).

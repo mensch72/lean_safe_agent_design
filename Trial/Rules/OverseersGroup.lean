@@ -23,8 +23,6 @@ stand (`any_exactly_one`, `together_exactly_one`; `Proposal.Held.play_steer` bou
 a play).
 
 The versions stand side by side; nothing is adopted (rulings 91, 109 and 119).
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

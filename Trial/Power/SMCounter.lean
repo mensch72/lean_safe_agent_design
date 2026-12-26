@@ -3,7 +3,7 @@ import SafeAgents.Power.Axioms.SMSuffPW
 import Trial.Power.SMLevels
 
 /-!
-# Trial: On models with durations a claim on weighted present power fails: the counterexample
+# On models with durations a claim on weighted present power fails: the counterexample
 
 `SMFirstTheoremPWeighted` (`notes/phase-a-g-semimarkov.md`, Section 3.4) is refuted by every
 capability, individual power and aggregate that meet its hypotheses and realise one counted human
@@ -15,11 +15,8 @@ form (`not_both_weightedLogSumForm_sinWeight`). With the objects of
 (`levelCEndGAC 1`, `smLdSumIP (levelCEndGAC 1) 1`, `smWLogSumPP (smLdSumIP (levelCEndGAC 1) 1) 1 1`)
 and the weighted witnesses `smWPPAt_witness`, every hypothesis but (P4a) is proved: the claim
 fails unless (P4a) fails for that aggregate (`not_smFirstTheoremPWeighted_of_P4a`). (P4a) holds
-for it (`smWLogSumPP_axiomP4aSM`, `SafeAgents/Power/Axioms/SMSuffP4Plain.lean`, wave 11), so the
+for it (`smWLogSumPP_axiomP4aSM`, `SafeAgents/Power/Axioms/SMSuffP4Plain.lean`), so the
 claim is false (`not_smFirstTheoremPWeighted`, `Trial/Power/SMCounterP4.lean`).
-
-The trial imports `SafeAgents.Power.Axioms.SMSuffP`, `SafeAgents.Power.Axioms.SMSuffPW` and
-`Trial.Power.SMLevels` (for the claims); it has no `sorry`.
 -/
 
 namespace SafeAgents

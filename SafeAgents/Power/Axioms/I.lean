@@ -9,7 +9,7 @@ import SafeAgents.Power.Axioms.Objects
 The predicates take `C : RoundGACObject K`, `I : RoundIPObject K` and a domain. Every reading is a
 predicate of its own (ruling 46): (I1a) to (I1c), (I2a), (I2b), (I3a) to (I3c), (I4a) to (I4c),
 (I5a), (I5b), (I6a), (I6e), (I6n); (I7) has one reading on the synchronous product and the bare
-name. Of the readings of (I1), the user takes (I1a) for the meaning of the EMPO paper.
+name. Of the readings of (I1), (I1a) is what the EMPO paper means (its author).
 
 Specification: plan task 2.1 (e), level I.
 -/
@@ -440,7 +440,7 @@ def AxiomI6eOn (C : RoundGACObject K) (I : RoundIPObject K) (𝒟 : RoundDomain 
       m.map (fun x => γ * x) ∈ S → m'.map (fun x => γ * x) ∈ S →
       Φ m < Φ m' → Φ (m.map fun x => γ * x) < Φ (m'.map fun x => γ * x))
 
-/-- **Axiom (I6), reading (I6n)** (the user's reading, for bookkeeping): "every capability" are
+/-- **Axiom (I6), reading (I6n)** (for bookkeeping): "every capability" are
 those of the goals not yet attained.  A realised profile is written as `k` entries 1 (the goals
 attained at the state) and a rest `x` with entries below 1; if `1ᵏ + x`, `1ᵏ' + x'`, `1ᵏ + γx`
 and `1ᵏ' + γx'` are realised, `0 < γ < 1`, and the power of the first is below that of the
@@ -527,7 +527,7 @@ def AxiomI7o (I : RoundIPObject K) (𝒟 : RoundDomain K) : Prop :=
 
 /-! ### Corrected forms of (I6) and (I7) on the Round domain as a type
 
-New axioms beside the readings (ruling 46), from the user's review of 13 December 2026. -/
+New axioms beside the readings (ruling 46). -/
 
 /-- **(I7-S), composition with a static component**: if the second model is static, the
 individual power at a pair of states of the product (`RoundModel.prodStatic`) is the sum of the

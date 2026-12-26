@@ -1,7 +1,7 @@
 import Trial.Rules.RefAxiomsTwoStepsIndep
 
 /-!
-# Trial: The axioms that characterise the soft maximum as a reference are independent of each other
+# The axioms that characterise the soft maximum as a reference are independent of each other
 
 **`refTwoSteps_independent`**: for a type with three different actions and for each of the six
 axioms of the characterisation `refTwoSteps_iff` (`Trial/Rules/RefAxiomsTwoSteps.lean`) there is a
@@ -13,7 +13,7 @@ than `y` if `g y ≤ g x`, for an additive function `g` that is one-to-one and n
 antitone (`exists_wild`). Such a `g` uses the axiom of choice. Every monotone or antitone one gives
 the best or the worst action.
 
-**Status**: proved with the standard axioms only; no `sorry`. New definition: `bestBy`, an example.
+New definition: `bestBy`, an example.
 -/
 
 namespace SafeAgents.Constrained

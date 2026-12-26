@@ -3,7 +3,6 @@ import Trial.GoalFree.WideForm
 
 /-!
 # Power without goals: a change of the outcome that nobody steers, for any number of outcomes
-(trial, for review)
 
 `Wide.lean` asks for the five axioms where there are finitely many outcomes. The first of them
 speaks of a change of the outcome that nobody steers: noise, a coarser description, a loss. Here it
@@ -12,8 +11,6 @@ is shown for the metric on all wide prospects.
 * `WideProspect.noise`: after the outcome `y` the new outcome has the law `κ y`, and it comes at the
   same time.
 * `WideProspect.Ok.power_noise_le`: this does not raise power, for `ζ ≥ 1` and `r ≥ 0`.
-
-**Status**: definitions for review; no `sorry`.
 -/
 
 namespace SafeAgents

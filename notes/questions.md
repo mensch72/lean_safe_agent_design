@@ -964,8 +964,8 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
 - *First needed.* Stage 5 (task 5.5); Stage 8 (task 8.3).
 - *Sources.* gt-strands-Q1, -VQ2, -D4, -D5; gt-note 12.
 - *Status (25 December 2026; tasks 5.5 and 8.3).* The default is applied. The exact examples exist
-  (`Trial/Mind/ShareAgree.lean`, `ShareEventEx.lean`, `Trial/Analyst/TwoAI.lean`); neither of the
-  two results is stated in Lean.
+  (`SafeAgents/Mind/ShareAgree.lean`, `Trial/Mind/ShareEventEx.lean`, `Trial/Analyst/TwoAI.lean`);
+  neither of the two results is stated in Lean.
 
 ### Stage 6 (hierarchies)
 
@@ -1080,8 +1080,8 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
 - *First needed.* Stage 9 (task 9.2).
 - *Sources.* lit-dima-Q1, -VQ1, -D1, -D2, -M3; brief C33.
 - *Status (25 December 2026; tasks 2.6 and 5.1).* Option (a) can be written against the core
-  (`EventGameForm.writeMem`, `MemRule`; `Trial/Aspiration/Rule.lean`). The Markov property of the
-  state with the memory is proved for a memory that an update rule writes
+  (`EventGameForm.writeMem`, `MemRule`; `SafeAgents/Aspiration/Rule.lean`). The Markov property of
+  the state with the memory is proved for a memory that an update rule writes
   (`Mind.pathLawHist_eq_of_memAfter_eq`), not for one that the rule writes with its action.
 
 **C27. Where must the bound on long-term power hold?**
@@ -1203,7 +1203,7 @@ M3).
 - *Default.* None (rule 36). The trial states exactness for one form, and along an interpretation
   map that commutes: Bayes' rule in the AI player's own model gives exact beliefs in reality if
   its sensor reads only what the model contains, the start is known and the believed behaviour is
-  the image of the actual one (`CommutesOpen.filter_exact`, `Trial/Analyst/BeliefImage.lean`;
+  the image of the actual one (`CommutesOpen.filter_exact`, `SafeAgents/Analyst/BeliefImage.lean`;
   25 December 2026).
 - *First needed.* Stage 8.
 - *Sources.* `notes/mind.md`, Section 7.2.
@@ -1665,7 +1665,7 @@ on `main` on 19 December 2026; `notes/model-revision.md`, Section 5.2, R1).
 - *First needed.* Task 2.15 (phase 2); Stage 6.
 - *Sources.* `notes/model-revision.md`, Sections 2.1 and 5.2; rulings 18, 24 and 30.
 - *Status (19 December 2026; task 2.15, ported to `main`).* The default is applied: every
-  statement of `Trial/Levels/Revision.lean` takes the movers as an argument `who`.
+  statement of `SafeAgents/Levels/Revision.lean` takes the movers as an argument `who`.
 
 **D26. Which likelihood the responsibility bracket of a refined step bounds** (added 18 December
 2026; registered on `main` on 19 December 2026; `notes/model-revision.md`, Section 5.2, R2).
@@ -1910,7 +1910,7 @@ SN:249–251.
   (11) gives ¼. In the second reader's test the equation differed from the probability of the
   event for all 3,600 goals of length 2 or 3. It is exact if the successor does not depend on the
   robot's current action, and also if the robot's action is a function of the state (both proved:
-  `capExact_eq_capNote`; the example is computed in `Trial/Steer/Sequential.lean`).
+  `capExact_eq_capNote`; the example is computed in `SafeAgents/Steer/Sequential.lean`).
 - *Question.* Should the note add this hypothesis to equation (11)?
 - *Default.* C11.
 - *Matters for.* Stage 4. *Sources.* lit-steer-VQ1, -D5; lit-steer Findings, Section 2.6.
@@ -1927,8 +1927,9 @@ note.
 - *Matters for.* Stage 4. *Sources.* lit-steer-D14; lit-steer Findings, Section 1.6.
 - *Status (25 December 2026, task 4.5).* The default is overtaken: for S_r⁺ the fleet aggregate is
   characterised by six axioms over all reals (`fleetSumForm_iff`, `fleet_iff`,
-  `Trial/Steer/StrategicFleet*.lean`; definitions for review). For the standard S_r, whose values
-  are at most 0, it stays unproved, and the same axioms do not fix F [by hand].
+  `Steer/StrategicFleet*.lean` in `SafeAgents/` and `Trial/`; definitions for review). For the
+  standard S_r, whose values are at most 0, it stays unproved, and the same axioms do not fix F [by
+  hand].
 - *Status (25 December 2026, later).* In Lean: for values at most 0 the axioms do not give F
   (`not_fleetNonposClaim`); F over the standard S_r violates the additivity (sP8) at every finite ζ′
   (`fleet_steer_not_sP8`) and the delay axiom (`fleet_steer_delay_fails`: ζ′ = 1, ξ′ = 3, factor

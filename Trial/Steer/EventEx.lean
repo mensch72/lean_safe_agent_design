@@ -1,7 +1,7 @@
 import Trial.Steer.EventAgree
 
 /-!
-# Trial: exact examples of goals read event by event (ruling 52; task 4.5)
+# Exact examples of goals read event by event (ruling 52; task 4.5)
 
 All examples are scripts: the overseer and the robot move in a fixed order, each move is `true` or
 `false`, and the state is the number of moves made together with the overseer's last action.

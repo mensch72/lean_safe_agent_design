@@ -14,7 +14,7 @@ in time inside a joint event lands at a terminal state); the repair beside it,
 The proofs read the moves of the product through `parA_isMove_cases`: every move of `parA` is a
 move of one component, outside a joint event or in one of its two parts, with the rank and the
 time of its source those of the parts.  Specification: `notes/parallel-evolution.md`, Sections
-2.6 and 10.2; Stage 3, Phase A, wave 11 (helper prefix `parSG`).
+2.6 and 10.2.
 -/
 
 namespace SafeAgents

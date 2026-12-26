@@ -1,9 +1,9 @@
 import Trial.Levels.Entity
 import Trial.Levels.EntityTeam
-import Trial.AxiomPool.Rounds
+import SafeAgents.AxiomPool.Rounds
 
 /-!
-# A player that acts for a group as one: the count of goals and realisability (trial, for review)
+# A player that acts for a group as one: the count of goals and realisability
 
 Plan task 6.6. `Entity.lean` compares a coarse model, in which one player acts for a group, with the
 finer model of its members: `NoUnderstate` (every listed behaviour of the members is matched by one
@@ -25,8 +25,7 @@ If the coarse model merges outcomes that are goals of their own in the finer one
 effect in the other direction: for `ζ ≥ 1` the count does not rise where outcomes are merged and
 their volumes add up (`Pool.count_channel`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `bestOf`, `RoundsWithin`.
+Definitions: `bestOf`, `RoundsWithin`.
 -/
 
 namespace SafeAgents

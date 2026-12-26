@@ -1,13 +1,13 @@
-import Trial.Rules.ReferenceDecline
+import SafeAgents.Rules.ReferenceDecline
 import Trial.Rules.ReferenceStartExist
 
 /-!
-# The total decline with any reference (trial)
+# The total decline with any reference
 
-`Trial/Rules/ReferenceDecline.lean` bounds the total decline of long-term power in whole models for
-the own version and for the soft maximum. This file has a bound for every reference. It has one more
-term: how far the reference lies below the present level (or below what the action that is compared
-leaves, if this is less).
+`SafeAgents/Rules/ReferenceDecline.lean` bounds the total decline of long-term power in whole models
+for the own version and for the soft maximum. This file has a bound for every reference. It has one
+more term: how far the reference lies below the present level (or below what the action that is
+compared leaves, if this is less).
 
 * **`Whole.total_by`**: whatever the references `r s` are, the mean of the long-term power after `k`
   choices is at least the present one less the expected sum of three losses per choice:
@@ -26,8 +26,6 @@ The gap cannot be left out: at one choice by `K19_actual_verdicts` of
 `Trial/Rules/ConstrainedDecline.lean` (power only, the soft mean and the level fail (K19) for the
 actual level), and in a whole model with the paper's metric by
 `Trial/Rules/RefAxiomsGateStays.lean`.
-
-**Status**: proved with the standard axioms only; no `sorry`; no new definition.
 -/
 
 namespace SafeAgents.Constrained

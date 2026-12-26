@@ -1,10 +1,10 @@
 import Trial.Rules.ProposalExampleChoice
-import Trial.Rules.ReferenceDecline
+import SafeAgents.Rules.ReferenceDecline
 
 /-!
-# Tea or salad: the robot's own levels at the start (trial)
+# Tea or salad: the robot's own levels at the start
 
-In the user's formula the two levels are the robot's own present values: `r(s) = L(s)`, the
+In the proposed formula the two levels are the robot's own present values: `r(s) = L(s)`, the
 long-term power at the state, and `m(s) = M(s)`, what the person cannot prevent there. Both read
 what the robot is about to choose. This file computes them at the start of the example of
 `Trial/Rules/ProposalExample.lean`. Let `q` be the probability of blocking the garden door, and `u`
@@ -16,8 +16,6 @@ the probability of switching off the microphone.
 
 `Trial/Rules/ProposalExampleTwo.lean` shows what this does: the formula has two quite different
 solutions.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

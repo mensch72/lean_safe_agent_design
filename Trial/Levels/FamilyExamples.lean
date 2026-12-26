@@ -1,7 +1,7 @@
 import Trial.Levels.FamilyCountValue
 
 /-!
-# Trial: a fine short-term model inside one coarse state (plan task 6.1)
+# A fine short-term model inside one coarse state (plan task 6.1)
 
 The worked example of `notes/model-families.md`, Section 3: a coarse model `M₀` and a finer model
 `M₁` that describes what can happen until the state of `M₀` changes. An exit `e` of `M₁` hands over

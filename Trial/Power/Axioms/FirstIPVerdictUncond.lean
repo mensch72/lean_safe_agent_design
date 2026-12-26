@@ -3,7 +3,7 @@ import SafeAgents.Axiomatics.ClassicalProofsScale
 import SafeAgents.Axiomatics.ClassicalProofsSeq
 
 /-!
-# Trial: The EMPO paper's Proposition 2 on individual power fails as stated, and so does one repair
+# The EMPO paper's Proposition 2 on individual power fails as stated, and so does one repair
 
 `AdditiveOuter` (Q3) is proved in `SafeAgents/Axiomatics/ClassicalProofs.lean`
 (`additiveOuter_holds`), so the verdicts of `Trial/Power/Axioms/FirstIPVerdict.lean` lose that

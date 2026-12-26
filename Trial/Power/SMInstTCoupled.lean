@@ -1,13 +1,13 @@
 import Trial.Power.SMSplitGoalUnit
 
 /-!
-# Trial: Splitting a wait while the humans' goals stay coupled: the possible definitions compared
+# Splitting a wait while the humans' goals stay coupled: the possible definitions compared
 
 `notes/phase-a-g-semimarkov.md`, Section 3.6 (ruling 112). The path of P along a play asks that
 all admissible splits of the waits agree on P at every age before the end. With `SplitOf`, which
 leaves the humans of the split free, no play of a positive duration has a path
 (`TimedSit.not_instPath_of_pos`). This file states the variants of the coupling side by side, as
-split conditions of `Trial/Power/SMSplitGoalUnit.lean`, for review; the examples are in
+split conditions of `Trial/Power/SMSplitGoalUnit.lean`; the examples are in
 `Trial/Power/SMInstTCoupledEx.lean`:
 
 * `goalUnit` (there): the split carries the counted humans and their goals. The goals at the new
@@ -62,7 +62,7 @@ def InWaitOf (σ σ' : TimedSit ℝ) (ι : σ.X → σ'.X) (new : σ'.X → Bool
     σ.start x = true ∧ σ'.W.IsHistory (ι x) hist ∧ σ'.W.startSeq (ι x) hist = a ++ z :: b ∧
     a.filter (fun y => !new y) = a' ++ [ι w]
 
-/-- **a goal-coupled split that holds the goals during the waits** (a meaning for review):
+/-- **a goal-coupled split that holds the goals during the waits**:
 `GoalSplitOf`, no two goals of a counted human are merged by `γ`, and at a new state in the wait
 of `w` exactly the goals hold that hold at `w`.
 
@@ -97,7 +97,7 @@ def Pending (σ : TimedSit ℝ) (s : ℝ) (hist : List (Move σ.S σ.X)) : Prop 
   ∀ m ∈ hist.head?, s < σ.τ m.y
 
 open Classical in
-/-- **a split that brings no news** (a meaning for review): `HeldSplitOf`; under every goal that a
+/-- **a split that brings no news**: `HeldSplitOf`; under every goal that a
 counted human pursues, the law of the start states with their times from an old start state, the
 new states left out, is that of `σ`; and a new state `z` in the wait of `w` lies after `w` in
 time, and the later old start states with their times have, from `z`, the law that they have from

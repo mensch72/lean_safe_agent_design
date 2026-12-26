@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.TickZ2Algebra
 /-!
 # (I7-Z) at the gadgets gives formula (2)
 
-The positive half of the repair of (I7-Z) (wave 12, task S3TC).  The individual power is
+The positive half of the repair of (I7-Z).  The individual power is
 `F (∑ f(C))` with a capability `C = G (E a^τ)`.  If the powers add at the products of the gadgets
 of `TickZ2Gadget.lean` whose events both end by a waypoint move (`AddsAtPairs`), where the mean
 discounts multiply (`tickDisc_par`), and if (I5a) holds and `f ≥ 0` on `[0, 1]`, then

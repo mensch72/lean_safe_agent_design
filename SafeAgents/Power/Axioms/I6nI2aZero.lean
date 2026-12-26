@@ -195,7 +195,7 @@ repair of `FindingI6nI2aSM`): (I6n) conflicts with (I2a) where, beside the profi
 compares `I(1, y, y)` with `I(1, 1)`: it needs `I(1, 1, 1) > I(1, 1, 0) = I(1, 1)` and
 `I(1, t, t) → I(1, 0, 0) = I(1, 0) < I(1, 1)` as `t → 0`, so these three profiles; (I1a) and
 `ScaledRealisedSM`, which `FindingI6nI2aSM` assumes, are not used and not asked.
-**Status**: [proved] (`findingI6nI2aSMZero`, 24 December 2026).
+**Status**: [proved] (`findingI6nI2aSMZero`).
 
 The claim has no parameters; inside it, for every capability object `C` and individual power `I`
 on the general layer over ℝ, the hypotheses are: (I4b) on the domain (`AxiomI4bSM`), and the
@@ -223,7 +223,7 @@ repair of `FindingI6nI2aTick`): (I6n) conflicts with (I2a) where, beside the pro
 `FindingI6nI2aTick`, the profiles `{1, 1, 0}`, `{1, 0, 0}` and `{1, 0}` are realised; as
 `FindingI6nI2aSMZero`.  (I1a) and `ScaledRealised`, which `FindingI6nI2aTick` assumes, are not
 used and not asked.
-**Status**: [proved] (`findingI6nI2aTickZero`, 24 December 2026).
+**Status**: [proved] (`findingI6nI2aTickZero`).
 
 The claim has no parameters; inside it, for every capability object `C` and individual power `I`
 on the general layer over ℝ, the hypotheses are: (I4b) on the Tick domain (`AxiomI4bTick`), and

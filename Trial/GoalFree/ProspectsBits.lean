@@ -1,7 +1,7 @@
-import Trial.GoalFree.ProspectsUnique
+import SafeAgents.GoalFree.ProspectsUnique
 
 /-!
-# Trial: No metric meets the axioms of the regularised empowerment once plans may come to nothing
+# No metric meets the axioms of the regularised empowerment once plans may come to nothing
 
 On situations two kinds of metrics share the first four axioms: the individual power of the
 published note, and the regularised version of Klyubin's empowerment (`regKlyubin`), whose value
@@ -22,7 +22,7 @@ prospects, where the chances of all outcomes together may be less than 1.
 * **`not_regProspect`**: no metric on prospects meets the five axioms that hold on situations
   exactly for `regKlyubin ζ r` (`regAxioms_iff`).
 
-**Status**: trial, all proved, no `sorry`. New definitions: the axioms `Prospect.AxiomSeenLotBits`,
+New definitions: the axioms `Prospect.AxiomSeenLotBits`,
 `Prospect.AxiomSeenLotMean`, `Prospect.AxiomOptionsAdd`, the examples `Prospect.twoDoors`,
 `Prospect.halfOnly`, and `ProspectShared.values`, a device of the proof.
 -/

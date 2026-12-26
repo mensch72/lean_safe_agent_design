@@ -1,13 +1,13 @@
 import SafeAgents.Power.Axioms.LimitI
-import Trial.Power.Axioms.Paper
+import SafeAgents.Power.Axioms.Paper
 
 /-!
-# Trial: How far the EMPO paper's individual power misses the composition axiom
+# How far the EMPO paper's individual power misses the composition axiom
 
 Plan task 3.11, parts (a) to (c), for the EMPO paper's individual power `paperIP γ_h ζ`
-(`Trial/Power/Axioms/Paper.lean`), on the product of two models of the Round domain in which a
+(`SafeAgents/Power/Axioms/Paper.lean`), on the product of two models of the Round domain in which a
 component that has ended stays at its last state (`RoundModel.prodStay`); `limitIDefect` is the
-defect `Δ_I` of (I7). They name the paper's formula, so they stay in the trial (plan rule 37); the
+defect `Δ_I` of (I7). They name the paper's formula; the
 statements on models that they use are in `SafeAgents/Power/Axioms/LimitI.lean`. Where the paper
 has `ld 0 = −∞` (no goal reached), Lean has `Real.logb 2 0 = 0`: the statements that need it ask
 the sums to be positive. The height of a state is read as a bound on the lengths of its plays.
@@ -27,10 +27,6 @@ the sums to be positive. The height of a state is read as a bound on the lengths
   `γ_h = 1` on singleton goals are in the library file.
 
 `paperIP_val_eq`: the paper's `I` is `ld ∑_g C(g)^ζ` with the library's `limitICap`.
-
-It has no `sorry`.
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

@@ -1,7 +1,7 @@
 import Trial.Ambiguity.RobustEx
 
 /-!
-# Power under ambiguity: three versions that differ (trial; plan task 4.6)
+# Power under ambiguity: three versions that differ (plan task 4.6)
 
 A human's power counts many goals at once, for example `∑_g C_g ^ ζ`, where `C_g` is the capability
 for the goal `g`.  If the model is ambiguous, "the worst case" can mean three things:
@@ -22,7 +22,7 @@ out of the first box" and "the prize out of the second box", and `ζ = 2`.  The 
 
 (`three_versions`), so on the scale `log₂` the last two are −3 and −2 bits, and the first is −∞.
 
-**Status**: example for review (plan rule 37); note: `notes/ambiguity.md`.  No `sorry`.
+**Status**: example; note: `notes/ambiguity.md`.
 -/
 
 namespace SafeAgents.Ambiguity.TwoBoxes

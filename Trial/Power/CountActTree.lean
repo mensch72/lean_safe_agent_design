@@ -2,7 +2,7 @@ import Trial.Power.CountActModel
 import SafeAgents.Power.Axioms.CountTree
 
 /-!
-# Trial: The count with weights on actions, on trees
+# The count with weights on actions, on trees
 
 * **Trees with volumes on actions** (`ActTreeN n`, depth at most `n`): a state is the list of
   the human's actions, each with its volume and the list of its successors, each with its mass,
@@ -15,13 +15,11 @@ import SafeAgents.Power.Axioms.CountTree
 * **Link to the library** (`actTreeCount_unit`): a state with one action of volume 1 and
   successors of mass `p₀` has the count of the rule N2 (`n2Rule`) at discount 1 on the pairs
   (aim probability, count of the successor): unit weights give the count without weights.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents
 
-/-- **Trees with volumes on actions**, of depth at most `n` (a meaning for review): a leaf at
+/-- **Trees with volumes on actions**, of depth at most `n`: a leaf at
 depth 0; otherwise the list of the actions `(volume, successors)`, each successor a triple
 `(mass, discounted aim probability, subtree)`.
 

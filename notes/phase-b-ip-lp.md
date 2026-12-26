@@ -45,7 +45,7 @@ every list of counted humans that is not empty and has no repetition.
 On the rescaled scale `T° = −(1/η) ld Z` and `L° = −(1/(η r)) ld E Z^r` with the count exponent
 `r = 1`, so `2^(−ρ T°) = Z` for `ρ = η` (`notes/normalisation.md`, Section 2.2).
 
-**The paper's objects** (`Trial/Power/LPBellman.lean`, proved): `paperT_tpOfSeq`,
+**The paper's objects** (`SafeAgents/Power/LPBellmanPaper.lean`, proved): `paperT_tpOfSeq`,
 `paperL_lpOfLaw` (the trial objects have the third forms with the scale factors `1`);
 `paperL_bellman`: equation (7) for `paperL (paperT P γr η) 1`, any `P`; `paperLP_bellman`: for
 `paperLP γh ζ ξ γr η 1` and `paperPP γh ζ ξ`.
@@ -76,7 +76,7 @@ signed form needs a ring and is the negative of the positive one.
 The paper's individual power is `I_h(s) = ld ∑_{g ∈ 𝒢_h} C_h^g(s)^ζ` (equation (2)): a function
 of the values of capability at the state `s` alone.
 
-**The exact layer, lists** (`Trial/Power/IPPointwise.lean`, proved; a semiring, natural `z`):
+**The exact layer, lists** (`SafeAgents/Power/IPPointwise.lean`, proved; a semiring, natural `z`):
 
 * `listPowSum z xs = ∑_i x_i^z`; `RoundGACObject.powerCount C z M πr h s`, the count
   `∑_{g ∈ 𝒢_h} C_h^g(s)^z` on the Round domain (`powerCount_eq_listPowSum`);
@@ -87,7 +87,7 @@ of the values of capability at the state `s` alone.
   homomorphism of the scalars; `listPowSum_map_mono` (`Trial/Power/IPPointwiseLog.lean`): the
   count is monotone in the capabilities.
 
-**Any goal set** (`Trial/Power/IPPointwiseGen.lean`, proved; a division ring).  On the general
+**Any goal set** (`SafeAgents/Power/IPPointwiseGen.lean`, proved; a division ring).  On the general
 layer a goal set has a carrier, which need not be listed, and volumes;
 `notes/model-design.md` (Sections 5.4 and 6.6) reads the paper's sum as the integral of the
 contributions `μ(g) · (C(g)/μ(g))^ζ`.
@@ -108,7 +108,7 @@ contributions `μ(g) · (C(g)/μ(g))^ζ`.
 paper's scale, `lam = 1/ζ` on the rescaled scale of ruling 70).
 
 * `two_rpow_scaledLogb`, `scaledLogb_le_iff`, `scaledLogb_nonneg`, `scaledLogb_delay`
-  (`Trial/Power/IPPointwise.lean`): the count is `2^(κ · lam · ld X)` for `κ · lam = 1`; the
+  (`SafeAgents/Power/IPPointwise.lean`): the count is `2^(κ · lam · ld X)` for `κ · lam = 1`; the
   order is kept for `lam > 0`; `0 ≤ lam · ld X` for `X ≥ 1`; a common delay shifts individual
   power by `lam · z · ld γ` (`ζ ld γ` on the paper's scale, `ld γ` on the rescaled scale);
 * `RoundGACObject.rpow_sum_eq_powerCount`: for the real exponent `(z : ℝ)` the sum in
@@ -119,7 +119,7 @@ paper's scale, `lam = 1/ζ` on the rescaled scale of ruling 70).
   `ipPointwise_eq_scaledLogb` and, under the conditions of `one_le_powerCount`,
   `ipPointwise_nonneg` (`I ≥ 0`, for `lam ≥ 0`) and `ipPointwise_two_rpow` (`2^(κ I) = ∑_g C^z`, for
   `κ · lam = 1`);
-* the general layer: `ipPointwise_gen_form` (`Trial/Power/IPPointwiseGen.lean`): `I` of the
+* the general layer: `ipPointwise_gen_form` (`SafeAgents/Power/IPPointwiseGen.lean`): `I` of the
   form `IPSumFormGen` with `x ↦ x^z`, `y ↦ lam · ld y` is `lam · ld` of the count, at an unweighted
   listed goal set;
   `GoalSet.IsIndividualPower` (`Trial/Power/IPPointwiseLog.lean`): the relation

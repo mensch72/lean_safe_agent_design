@@ -7,7 +7,7 @@ The axioms on decision rules leave a parameter `λ`, how an uncertain successor 
 (`Trial/Power/CertEquivRule.lean`). The long-term power metric `L` sums up successors too: at
 `ρ = 1` its recursion is `2^(−κ L(s)) = u + γ E 2^(−κ L(s′))`, with `κ = η`, the present term
 `u = c(s)` and the robot's discount factor `γ` (`notes/normalisation.md`, Section 2.2). This file
-asks when the two agree. The conditions are **separate candidate axioms**, for review; they are
+asks when the two agree. The conditions are **separate candidate axioms**; they are
 not part of (M1) to (M4) or (D1) to (D7).
 
 * **The metric** `stateL κ γ u ℓ`: the long-term power of a state with the present term `u` and
@@ -29,8 +29,6 @@ not part of (M1) to (M4) or (D1) to (D7).
 * **Together** `policyFormB_iff`: for at least three actions, (D1) for some certainty equivalent,
   the axioms at sure values and (D8) hold exactly for form (b) with `β ≥ 0`, equivalently for
   form (c). Form (a) meets (D8) only for `κ = 1`.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents

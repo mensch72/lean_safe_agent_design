@@ -1,7 +1,7 @@
-import Trial.Resp.UnfoldReach
+import SafeAgents.Resp.UnfoldReach
 
 /-!
-# Trial: the likelihood from a node is a conditional probability in the closed model (task 4.1)
+# The likelihood from a node is a conditional probability in the closed model (task 4.1)
 
 The responsibility functions of the library read the likelihood `likeAt … r q` of an event from
 the node at a position `q`, under the restriction of a resolution of the whole tree.  For the

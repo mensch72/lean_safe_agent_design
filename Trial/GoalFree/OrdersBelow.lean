@@ -1,10 +1,10 @@
-import Trial.GoalFree.OrdersChoice
+import SafeAgents.GoalFree.OrdersChoice
 
 /-!
-# Sums with a mean of an order below 1 over the plans (trial, for review)
+# Sums with a mean of an order below 1 over the plans
 
-A device for `Trial/GoalFree/LowPower.lean`, the counterpart of `Orders.lean`. There the order `α`
-of the mean over the plans is at least 1, and the law on the plans makes the sum
+A device for `Trial/GoalFree/LowPower.lean`, the counterpart of `SafeAgents/GoalFree/Orders.lean`.
+There the order `α` of the mean over the plans is at least 1, and the law on the plans makes the sum
 
 `∑_y v_y^(1−ζ) (e^(−r d_y) (∑_i p_i W_i(y)^α)^(1/α))^ζ` (`orderSum α ζ r S p`)
 
@@ -15,7 +15,7 @@ and the law on the plans makes the sum as small as possible (`leastValue α ζ r
 axioms that individual power and Klyubin's empowerment share. The scale on which it takes the mean
 over a lot that is seen is the least sum itself, with the sign minus (`leastValue_lot`).
 
-**Status**: proved with the standard axioms only; no `sorry`. New definition: `leastValue`, a device
+New definition: `leastValue`, a device
 of the proof.
 -/
 

@@ -1,12 +1,13 @@
 import Trial.GoalFree.ProspectsNeededList
 
 /-!
-# Trial: nothing can be left out of the shorter list for the characterisation on hierarchies
+# Nothing can be left out of the shorter list for the characterisation on hierarchies
 
-`hier_iff` (`HierComplete.lean`) characterises the complete metric of the published note on
-hierarchies of models with random times by the axioms `HierAxioms`. By `hierAxioms_iff_short` the
-seventeen conditions of `HierClause` say the same (`ProspectsNeededList.lean`): the axioms without
-two of them and without one clause of the axiom (L2) on cuts, which follow from the rest.
+`hier_iff` (`SafeAgents/GoalFree/HierComplete.lean`) characterises the complete metric of the
+published note on hierarchies of models with random times by the axioms `HierAxioms`. By
+`hierAxioms_iff_short` the seventeen conditions of `HierClause` say the same
+(`Trial/GoalFree/ProspectsNeededList.lean`): the axioms without two of them and without one clause
+of the axiom (L2) on cuts, which follow from the rest.
 
 **`hier_needed`**: none of the seventeen can be left out. For each there are a value `Φ` of groups
 and a rule `R` for one move that meet the other sixteen and not this one. A metric on hierarchies
@@ -18,8 +19,7 @@ The step from `Φ` and `R` to hierarchies is `hierAxioms_of_same`: a metric that
 and has the values of the note's metric shows `Φ` on every group (`exists_group`) and `R` on every
 law of a move at every present power (`oneMove_power`). So `Φ` and `R` then meet all axioms.
 
-**Status**: every theorem is proved in Lean, with the standard axioms only. A definition for review:
-`ruleMetric`.
+Definition: `ruleMetric`.
 -/
 
 namespace SafeAgents
@@ -30,7 +30,7 @@ variable {A Ar : Type}
 
 /-! ### Metrics on hierarchies that follow a value of groups and a rule -/
 
-/-- **The metric that reads the outlooks with `Φ` and follows the rule `R`** (for review).
+/-- **The metric that reads the outlooks with `Φ` and follows the rule `R`**.
 
 * `A`, `Ar`: the actions of the players and of the robot (implicit)
 * `p₀`: the yardstick, the weight of volume 1

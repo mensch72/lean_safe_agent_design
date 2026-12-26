@@ -1,7 +1,7 @@
 import Trial.AxiomPool.TradesLives
 
 /-!
-# Moving power within one's own life (trial, for review)
+# Moving power within one's own life
 
 May humans move their own power between times without any effect on the metric, as long as their own
 long-term power stays the same? "Own long-term power" is read as the metric itself sees it: its
@@ -26,8 +26,7 @@ value for the world with one such human (`alone`).
 The failures of `humansTimeChance` come from two humans: whether they have the same life, or the one
 life is the mirror image of the other, matters for it (`eq_of_mirror`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: the four axioms.
+Definitions: the four axioms.
 -/
 
 namespace SafeAgents

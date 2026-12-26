@@ -1,12 +1,11 @@
 import SafeAgents.Power.Axioms.CountAct
 
 /-!
-# Trial: Which weight of an action does its split into copies force?
+# Which weight of an action does its split into copies force?
 
 Step G6 of `notes/phase-a-g-semimarkov.md`, Section 5.6, on the kernel of one contribution: a
 goal "the action of volume `v`, then the state of mass `p`", aimed at with the discounted
-probability `q`, contributes `W v p · q^ζ`. The definitions are meanings for review (plan rule
-37); every theorem is proved.
+probability `q`, contributes `W v p · q^ζ`. The definitions are meanings; every theorem is proved.
 
 * **The split of an action** (`AxiomG6ActSplit θ ζ W`): an action of volume `v₁ + v₂` is split
   into copies of volumes `v₁`, `v₂` with the same consequences, and the copy `i` is reached with
@@ -21,8 +20,6 @@ probability `q`, contributes `W v p · q^ζ`. The definitions are meanings for r
   the mass and the normalisation at the unit volume and `p₀` force the kernel
   `(v p / p₀)^(1 − ζ) q^ζ` of the note of the candidate metric; at the unit volume it is the
   kernel of G2 (`actKernel_unit`).
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

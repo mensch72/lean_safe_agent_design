@@ -2,7 +2,7 @@ import Trial.Groups.Pooling
 import Trial.Levels.Entity
 
 /-!
-# Trial: Two members and one coin: what pooled information adds, with exact numbers
+# Two members and one coin: what pooled information adds, with exact numbers
 
 Two members of a group choose a side each.  A fair coin is drawn first, and only the first member
 sees it.  The goal is that both choose the side of the coin.  The form is `CoinExample.fine` of
@@ -20,8 +20,6 @@ numbers are exact fractions.
   sees the side that the first one chose.  With the message it adds no probability of the goal.  So
   the characterisation `pooling_adds_nothing_iff` is about strategies; for one goal, its condition
   is sufficient and not necessary.
-
-**Status**: for review.  No `sorry`.
 -/
 
 namespace SafeAgents.Groups

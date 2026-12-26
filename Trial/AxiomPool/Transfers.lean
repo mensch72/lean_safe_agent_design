@@ -2,7 +2,7 @@ import Trial.AxiomPool.OwnTrade
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
-# Transfers of power between humans (trial, for review)
+# Transfers of power between humans
 
 Power is taken from some humans and given to others who have less. Is this better for the metric?
 Numbers of humans enter so that **as much is given as is taken**: from each of `a` humans `δa` bits
@@ -25,9 +25,8 @@ those who get.
 So `AxiomWeakerFirst 0` fails for all of them, and `1/ξ` bits are the smallest gain of the weaker
 that outweighs every loss of the stronger.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: the two axioms. `TransfersLives.lean` has the same questions for a human's own long-term
-power.
+Definitions: the two axioms. `TransfersLives.lean` has the same questions for a human's own
+long-term power.
 -/
 
 namespace SafeAgents

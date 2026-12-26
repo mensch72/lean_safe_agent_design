@@ -1,7 +1,7 @@
 import Trial.AxiomPool.ChanceFates
 
 /-!
-# The pool of axioms: tools for the axioms on courses of events with chance (trial)
+# The pool of axioms: tools for the axioms on courses of events with chance
 
 Lemmas for `Recursion.lean`; no axiom is stated here.
 
@@ -11,8 +11,6 @@ Lemmas for `Recursion.lean`; no axiom is stated here.
   to their mean of order `q`.
 * `coinFlow`: the model of the counterexamples: a first stay, then a situation that lasts for ever
   or a fair coin.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents

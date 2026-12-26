@@ -2,7 +2,7 @@ import Trial.Rules.RefAxiomsForm
 import Trial.Rules.RefAxiomsMap
 
 /-!
-# The soft mean and the plain mean as references (trial)
+# The soft mean and the plain mean as references
 
 First part of the characterisation of the soft mean as a reference
 (`Trial/Rules/RefAxiomsGroups.lean`), with the axioms of `Trial/Rules/RefAxioms.lean`.
@@ -15,8 +15,7 @@ First part of the characterisation of the soft mean as a reference
 * `mean_lt_expMean`: where two levels differ, it lies above the plain mean for `β > 0` and below it
   for `β < 0`.
 
-**Status**: proved with the standard axioms only; no `sorry`. New definitions, for review:
-`expMean`, `expMeanAt`.
+Definitions: `expMean`, `expMeanAt`.
 -/
 
 namespace SafeAgents.Constrained

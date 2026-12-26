@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.Common
 import SafeAgents.Power.Axioms.Objects
 
 /-!
-# Trial: Two plays side by side on the SemiMarkov domain: claims that fail, with counterexamples
+# Two plays side by side on the SemiMarkov domain: claims that fail, with counterexamples
 
 The specification is `notes/semi-markov-domain.md`, Sections 3.3, 8.3 and 11.5.  The race product
 `parA` (`Trial/Parallel/Product.lean`) reads the times of its components, so its components are
@@ -25,7 +25,7 @@ product has positive weights where the first component has.
   human, whose joint policy then charges actions off the menu; counter-model in
   `parSGSemiCounter`); the repair, with `μ (κ j) = j` for every mover `j`, is
   `parA_isSemiMarkov_of_inverse` (proved, in `SemiMarkovProductProof.lean`).
-* **False as stated** (ruling 112), wave 11: the statements formerly named
+* **False as stated** (ruling 112): the statements formerly named
   `parA_weak_of_persistent'` (weak coverage at `parFreshStart` under goal persistence),
   `parA_decided_cap'` ((PE2), with the next event of component 1 of a positive duration `d`) and
   `parA_pair_ge'` ((PE1), for the standard weight `WaitLaw.discount ω χ` with a multiplicative
@@ -36,7 +36,7 @@ product has positive weights where the first component has.
   Tick domain).  The repairs, with `WaypointBeforeEnd` for both components:
   `parA_weak_of_persistent_of_waypointEnd'` (proved, in
   `SafeAgents/Power/Axioms/ParWeakCover.lean`); the two others are false.
-* **False as stated** (ruling 112), wave 11, round 5: a goal label of component 1 outside the
+* **False as stated** (ruling 112): a goal label of component 1 outside the
   human's goal set (counter-model `parSGOffMenuCounter`, in `Trial/Parallel/OffMenu.lean`, whose
   components are members of the Tick domain).  The statement formerly named `parA_static_cap'` (a
   component without events, every weight) is the proposition `ParAStaticCap'`, disproved by

@@ -1,12 +1,13 @@
 import Trial.GoalFree.OrdersBelow
-import Trial.GoalFree.Family
+import SafeAgents.GoalFree.Family
 
 /-!
-# Metrics that take a mean of an order below 0 (trial, for review)
+# Metrics that take a mean of an order below 0
 
-`Between.lean` has for each order `β` between 0 and 1 a metric that takes the mean of order `β` of
-the numbers of options `2^X` after a lot that is seen. This file has metrics for orders below 0.
-With the laws `W_i` of the plans and the weights `u_y = v_y^(1−ζ) e^(−ζ r d_y)` of the outcomes,
+`SafeAgents/GoalFree/Between.lean` has for each order `β` between 0 and 1 a metric that takes the
+mean of order `β` of the numbers of options `2^X` after a lot that is seen. This file has metrics
+for orders below 0. With the laws `W_i` of the plans and the weights `u_y = v_y^(1−ζ) e^(−ζ r d_y)`
+of the outcomes,
 
 `2^(β X) = min_p ∑_y u_y^β (∑_i p_i W_i(y)^((1 + (ζ − 1) β) / (1 − β)))^(1 − β)`.
 
@@ -23,7 +24,7 @@ choice, is in `OrderLoss.lean`.
 
 Whether there are other metrics with a mean of an order below 0 is not known here. [open]
 
-**Status**: proved with the standard axioms only; no `sorry`. Definition for review: `lowPower`.
+Definition: `lowPower`.
 -/
 
 namespace SafeAgents

@@ -1,7 +1,7 @@
 import Trial.AxiomPool.OptionsChance
 
 /-!
-# The pool of axioms: options and the goals behind them (trial, for review)
+# The pool of axioms: options and the goals behind them
 
 | Axiom | the note's metric | a metric that fails |
 |---|---|---|
@@ -17,8 +17,7 @@ import Trial.AxiomPool.OptionsChance
 * `AxiomProduct`: the goals of the pair of situations are the pairs of goals, one of which can be to
   stay. If only joint waypoints count, it fails (`note_not_productJoint`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Menu.rename`, the axioms.
+Definitions: `Menu.rename`, the axioms.
 -/
 
 namespace SafeAgents

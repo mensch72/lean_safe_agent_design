@@ -1,9 +1,10 @@
-import Trial.Power.CompoundStretch
+import SafeAgents.Power.CompoundStretch
+import Trial.Power.CompoundCut
 
 /-!
-# Trial: A consistent refinement never lowers the count; when it leaves the count unchanged
+# A consistent refinement never lowers the count; when it leaves the count unchanged
 
-For the axioms of `Trial/Power/CompoundAxioms.lean`.
+For the axioms of `SafeAgents/Power/CompoundAxioms.lean`.
 
 * `AddsModel.hand_eq`, `AddsModel.of_enters`: when a model is added, a situation outside it either
   has the hand-over that it had, or was settled in the parent and now enters the new model.
@@ -13,8 +14,6 @@ For the axioms of `Trial/Power/CompoundAxioms.lean`.
   that end inside the leaf plus the passage sum.
 * **Verdicts**: `axiomH1Step_compoundCount`, `axiomH3_compoundCount`. (H1) as worded fails by the
   goals that end inside the new model and by nothing else (`Trial/Power/CompoundH1Not.lean`).
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

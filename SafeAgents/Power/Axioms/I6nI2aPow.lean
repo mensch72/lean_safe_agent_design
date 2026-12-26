@@ -216,7 +216,7 @@ of (S4) with `f` a power, the level below the claims of the level I, plan task 3
 individual power meets (I4b), (I2a) and (I6n).  The form realises the profiles that the argument
 reads (`I6nI2a.sm_real`), so no profile is assumed realised, unlike `FindingI6nI2aSM` and
 `FindingI6nI2aSMZero`; (I1a) is not asked.
-**Status**: [proved] (`findingI6nI2aSMPow`, 24 December 2026).
+**Status**: [proved] (`findingI6nI2aSMPow`).
 
 The claim has no parameters; inside it, for every capability object `C` and individual power `I`
 on the general layer over ℝ, the hypotheses are `SMGACPowForm C` and (I4b) on the domain
@@ -239,7 +239,7 @@ theorem findingI6nI2aSMPow : FindingI6nI2aSMPow :=
 `FindingI6nI2aTick`): for every capability object of the form `TickGACPowForm` (the form of (M4)
 with `f` a power), no individual power meets (I4b), (I2a) and (I6n); as `FindingI6nI2aSMPow`,
 with the profiles of `I6nI2a.tick_real`.  No profile is assumed realised and (I1a) is not asked.
-**Status**: [proved] (`findingI6nI2aTickPow`, 24 December 2026).
+**Status**: [proved] (`findingI6nI2aTickPow`).
 
 The claim has no parameters; inside it, for every capability object `C` and individual power `I`
 on the general layer over ℝ, the hypotheses are `TickGACPowForm C` and (I4b) on the Tick domain

@@ -1,7 +1,7 @@
 import Trial.GoalFree.WideIff
 
 /-!
-# Power without goals: where five axioms are not enough (trial, for review)
+# Power without goals: where five axioms are not enough
 
 `WideIff.lean` shows that five axioms suffice on wide prospects with a finite volume and bounded
 densities. Here neither of the two conditions can be dropped.
@@ -20,8 +20,6 @@ densities. Here neither of the two conditions can be dropped.
 
 On all wide prospects a sixth axiom does (`wideAxioms_iff` in `WideForm.lean`): power is what finite
 descriptions show.
-
-**Status**: definitions for review; no `sorry`.
 -/
 
 namespace SafeAgents

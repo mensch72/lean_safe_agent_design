@@ -1,7 +1,7 @@
 import Trial.AxiomPool.OptionsLemmas
 
 /-!
-# The pool of axioms: freedom of choice, more options (trial, for review)
+# The pool of axioms: freedom of choice, more options
 
 Axioms on one human's menu that ask what more options, other options or no choice do to power.
 
@@ -26,8 +26,7 @@ several (`tree_options`).
 The verdicts are for goals that read the landing only; `OptionsActs.lean` has the reading in which
 the own act is a part of the waypoint, where `AxiomCopy` fails.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: the axioms; the metrics that fail are in `OptionsLemmas.lean`.
+Definitions: the axioms; the metrics that fail are in `OptionsLemmas.lean`.
 -/
 
 namespace SafeAgents

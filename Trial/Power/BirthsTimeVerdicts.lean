@@ -1,7 +1,7 @@
 import Trial.Power.BirthsTime
 
 /-!
-# Trial: births and deaths over time, the verdict table
+# Births and deaths over time, the verdict table
 
 For the rules of counting of `BirthsTime.lean`, and **for all parameters** `ξ, η, κ, r > 0`:
 
@@ -42,8 +42,6 @@ is stated there for everybody who is not alive at the evaluation; here it is spl
 whom (B) does not count, and the unborn, whom (B) counts. Truncation is stated here for one step.
 
 **Given data**: the powers and the lives in the counterexamples are given, not computed from goals.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

@@ -1,7 +1,7 @@
 import Trial.AxiomPool.Agree
 
 /-!
-# Two small worlds in which the orders can be told apart (trial, for review)
+# Two small worlds in which the orders can be told apart
 
 Two worlds with the situations `false` and `true`:
 
@@ -33,7 +33,7 @@ For `ζ = ξ` the two kinds are the same. For `ζ ≠ ξ` they are told apart by
 
 Nearly all "only if" parts of the verdicts on the axioms across humans come from these facts.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. The definitions
+The definitions
 `two`, `clock`, `coin`, `ByMoments`, `ByLives` are technical.
 -/
 

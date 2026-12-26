@@ -1,14 +1,15 @@
-import Trial.Power.RandMetricIff
+import SafeAgents.Power.RandMetricIff
 import Trial.Power.RandNeededCuts
 import Trial.Power.WholeMetricClauses
 
 /-!
-# Trial: the complete list for durations with any law, without the axioms that follow
+# The complete list for durations with any law, without the axioms that follow
 
-`TimeMetricAxioms` (`RandMetric.lean`) characterises the complete metric of the published note on
-hierarchies whose durations may have any law. It asks ten axioms on the count, two on the power of
-one player, five on the power of all players and eight on the rule for one move; the axiom (L2) on
-cuts has four clauses. So there are 28 conditions. Three of them follow from the others:
+`TimeMetricAxioms` (`SafeAgents/Power/RandMetric.lean`) characterises the complete metric of the
+published note on hierarchies whose durations may have any law. It asks ten axioms on the count, two
+on the power of one player, five on the power of all players and eight on the rule for one move; the
+axiom (L2) on cuts has four clauses. So there are 28 conditions. Three of them follow from the
+others:
 
 * **(V5) a larger probability counts more**, from two parts of (V4) and the axiom on bits
   (`likelier_of_rest`). The axiom that an earlier arrival does not count less compares laws with
@@ -22,7 +23,7 @@ cuts has four clauses. So there are 28 conditions. Three of them follow from the
 if and only if it follows four functions that meet these 25 conditions. `RandNeededCountHier.lean`
 shows that none of the 25 can be left out.
 
-**Status**: every theorem is proved in Lean, with the standard axioms only. Definitions for review:
+Definitions:
 `TimeCountClause`, `TimeCountClause.Holds`, `TimeMetricClause`, `TimeMetricClause.Holds`,
 `TimeMetric.Follows`.
 -/
@@ -34,7 +35,7 @@ open scoped ENNReal
 
 /-! ### The conditions by name -/
 
-/-- **The axioms on the count that are left, by name** (for review): those of `TimeCountAxioms`
+/-- **The axioms on the count that are left, by name**: those of `TimeCountAxioms`
 without the one that a larger probability counts more. `TimeCountClause.Holds` says what each name
 means. -/
 inductive WholeCount.TimeCountClause
@@ -57,7 +58,7 @@ inductive WholeCount.TimeCountClause
   /-- (V6) a state split in two counts the same -/
   | split
 
-/-- **A function of the data meets the axiom with the given name** (for review); the statements are
+/-- **A function of the data meets the axiom with the given name**; the statements are
 the fields of `TimeCountAxioms`.
 
 * `Φ`: the function of the data
@@ -86,7 +87,7 @@ def WholeCount.TimeCountClause.Holds (Φ : Multiset TimeDatum → ℝ) : TimeCou
         Φ ({ k with vol := v, law := ENNReal.ofReal (v / (v + v')) • k.law } ::ₘ
           { k with vol := v', law := ENNReal.ofReal (v' / (v + v')) • k.law } ::ₘ n)
 
-/-- **The conditions that are left of the complete list, by name** (for review): 25 of the 28
+/-- **The conditions that are left of the complete list, by name**: 25 of the 28
 conditions of `TimeMetricAxioms`. The other three follow (`timeParts_iff_short`).
 `TimeMetricClause.Holds` says what each name means. -/
 inductive WholeMetric.TimeMetricClause
@@ -121,7 +122,7 @@ inductive WholeMetric.TimeMetricClause
   /-- moves, (L7): only the joint law of the time and of the later value counts -/
   | lawOnly
 
-/-- **A condition of the shorter list holds** (for review).
+/-- **A condition of the shorter list holds**.
 
 * `Φ`: the count as a function of the data of the waypoints
 * `f`: the power of one player as a function of the count
@@ -279,7 +280,7 @@ theorem timeParts_iff_short (Φ : Multiset TimeDatum → ℝ) (f : ℝ → ℝ) 
 
 variable {A Ar : Type}
 
-/-- **A power metric follows four functions** (for review), on every hierarchy of the class: the
+/-- **A power metric follows four functions**, on every hierarchy of the class: the
 count follows `Φ`, the power of each player is `f` of the count, the power of all players is `Ψ` of
 the numbers of humans and the powers, and long-term power follows the rule `R`. It is the second
 part of `TimeMetricAxioms`.

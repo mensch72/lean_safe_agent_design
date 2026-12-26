@@ -1,7 +1,7 @@
 import Trial.Power.Axioms.FirstIPVerdictZProof
 
 /-!
-# Trial: The EMPO paper's formula (2) for individual power on general models, from axioms
+# The EMPO paper's formula (2) for individual power on general models, from axioms
 
 * `IPZGadget.order_wait`: (I6-Dr) keeps the order of the sums `f x + f y` under every factor
   `e^(−ω d₀)`;

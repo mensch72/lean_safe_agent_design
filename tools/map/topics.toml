@@ -1,17 +1,17 @@
-# The topics of `Trial/`, for `tools/map/map.py`, which writes `Trial/MAP.md`.
+# The topics of the repository, for `tools/map/map.py`, which writes `MAP.md`.
 #
-# Every module of `Trial/` belongs to exactly one topic; the script reports modules without a topic
-# or with two. A new module gets a name that a pattern below already covers, or a new pattern.
+# Every module of `SafeAgents/` and of `Trial/` belongs to exactly one topic; the script reports
+# modules without a topic or with two. A new module gets a name that a pattern below already covers,
+# or a new pattern.
 #
 # part     the heading under which the topic stands
 # name     the topic
 # notes    the notes that explain it
 # ask      the question that the topic answers
-# main     theorems that answer it (full names); the definitions in their statements are the ones to
-#          review; what their proofs rest on is read from the compiled files
+# main     theorems that answer it (full names); they and all that they rest on are in the library
 # also     further results worth reading first (full names)
 # order    what to read first; which modules are special cases of others
-# modules  patterns of module names below `Trial/` (`*` stands for any letters, `|` separates names)
+# modules  patterns of module names below `SafeAgents/` and `Trial/` (`*` stands for any letters, `|` separates names)
 
 [[topic]]
 part = "The metric of the published note"
@@ -246,7 +246,7 @@ notes = ["model-design", "what-belongs-where"]
 ask = "Which data does a metric read, and on which domain?"
 main = []
 order = "Most of these definitions are in the library now; what is left here are tests of their shape and helpers."
-modules = ["Basics", "Models/(Discount|GoalExamples|Inputs)", "Power/(Operations*|Data|Shape|Bases|Round)", "GameTheoryBridge"]
+modules = ["Power/(Operations*|Data|Shape|Bases|Round|Inputs|Metrics)", "GameTheoryBridge"]
 
 [[topic]]
 part = "The axioms of the EMPO paper"
@@ -255,7 +255,7 @@ notes = ["power-axiomatics", "phase-a-gac-ip", "phase-a-ip-findings", "phase-a-p
 ask = "Do the paper's axioms leave its metrics, level by level?"
 main = ["SafeAgents.firstTheoremGAC_uncond", "SafeAgents.firstTheoremIPRound_uncond", "SafeAgents.firstTheoremPRoundSum_uncond", "SafeAgents.firstTheoremTRoundSC", "SafeAgents.firstTheoremLRoundSC"]
 order = "The first theorems are proved in the library. Here are the claims that turned out false, with their counter-models, and the paper's own formulas (`Axioms/Paper`)."
-modules = ["Power/Axioms/*", "Power/(PaperResults*|IPPointwise*|LPBellman|Limit*|Z2MatchGen*|Embedding*|RoundCopy)"]
+modules = ["Power/Axioms/*", "Power/(PaperResults*|IPPointwise*|LPBellman*|Limit*|Z2MatchGen*|Embedding*|RoundCopy)"]
 
 [[topic]]
 part = "The axioms of the EMPO paper"
@@ -282,7 +282,7 @@ notes = ["power-axiomatics"]
 ask = "Do the metrics ignore names, and the order in which simultaneous moves are written?"
 main = []
 order = "`Relabel`, `RelabelModels`; `Models/Reorder`."
-modules = ["Power/Relabel*", "Models/Reorder*"]
+modules = ["Power/Relabel*", "Models/Reorder*", "Models/Relabel*"]
 
 [[topic]]
 part = "The axioms of the EMPO paper"
@@ -503,3 +503,33 @@ why = "the same sum for different quantities; whole exponents in the last one"
 [[twice]]
 names = ["WholeCount.famCount", "WholeCount.timeFam"]
 why = "for sure and for random times"
+
+[[topic]]
+part = "Foundations"
+name = "The core"
+notes = ["model-design", "what-belongs-where"]
+ask = "What is a model of a world with several players, chance and moves that take time?"
+main = []
+also = []
+order = "`Core/Dist/FinDist` (finite laws of chance), `Core/Wait` (how long a move takes), `Core/Linear` (values computed backwards from the end), `Core/Fin` (the event game form, policies, the law of a play), `Core/Eval` (exact numbers by the kernel)."
+modules = ["Core/*", "Core/Dist/*"]
+
+[[topic]]
+part = "Foundations"
+name = "Types of models, goals and people"
+notes = ["model-design", "goals", "semi-markov-domain", "tick-domain"]
+ask = "Which special models do the axioms speak of, and what is recorded of people's goals?"
+main = []
+also = []
+order = "`Models/World` and `Models/Humans` (what is recorded of the world and of people), `Models/GoalSets` and `Models/GoalTypes` (goals), then `Models/Round` and the files in `Models/Domains/` (rounds of equal length, moves that take time, two plays side by side)."
+modules = ["Models/(Basics|Discount|Goal*|Humans|Round*|Waypoints|World)", "Models/Domains/*", "Models/Domains/Parallel/*"]
+
+[[topic]]
+part = "Foundations"
+name = "Classical theorems and bridges to Mathlib"
+notes = []
+ask = "Which known theorems on functional equations do the proofs use, and how do our finite laws relate to Mathlib's?"
+main = []
+also = []
+order = "`Axiomatics/Classical` states the theorems with their sources; the files `Axiomatics/ClassicalProofs…` prove them."
+modules = ["Axiomatics/*", "Bridges/*"]

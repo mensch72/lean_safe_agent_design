@@ -1,8 +1,8 @@
-import Trial.Resp.ApplyVoid
+import SafeAgents.Resp.ApplyVoid
 import Responsibility.Results.Open2Group
 
 /-!
-# Trial: the responsibility of two groups together on unfolded models (task 4.2)
+# The responsibility of two groups together on unfolded models (task 4.2)
 
 * `view_GSA`, `view_GA`: for a measure with the library's axiom (GSA) or (GA), group
   subadditivity or additivity for disjoint groups, the statement holds on every view;

@@ -1,20 +1,18 @@
 import Trial.Power.WholeLowRivalsB
 
 /-!
-# Trial: the axioms on long-term power are independent of each other
+# The axioms on long-term power are independent of each other
 
-The axioms (L1) to (L6) of `WholeLowRule.lean` have ten clauses (`LowClause`, `WholeLowGen.lean`).
-For each of them there is a rule for one move, with real waits, that meets exactly the other nine
-(`exists_onlyFails`), and a long-term power on hierarchies with that rule
-(`exists_long_onlyFails`). So no clause follows from the others, and in particular none of the six
-axioms.
+The axioms (L1) to (L6) of `SafeAgents/Power/WholeLowRule.lean` have ten clauses (`LowClause`,
+`Trial/Power/WholeLowGen.lean`). For each of them there is a rule for one move, with real waits,
+that meets exactly the other nine (`exists_onlyFails`), and a long-term power on hierarchies with
+that rule (`exists_long_onlyFails`). So no clause follows from the others, and in particular none of
+the six axioms.
 
 Nine of the ten rules are in `WholeLowRivals.lean`, `WholeLowWorstRule.lean` and
 `WholeLowRivalsB.lean`. The tenth is here (`twoExpRule`): the exponent 1 over time and the exponent
 2 over chance. It fails the clause that chance may be resolved after the wait
 (`onlyFails_chanceAfter`), the one that ties the two exponents together.
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

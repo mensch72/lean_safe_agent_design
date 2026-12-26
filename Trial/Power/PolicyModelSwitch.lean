@@ -1,7 +1,7 @@
 import Trial.Power.PolicyModelBinding
 
 /-!
-# The policy model that might turn harmful: the switching basis (trial; plan task 3.6)
+# The policy model that might turn harmful: the switching basis (plan task 3.6)
 
 Ruling 74 (c): the hypothetical policy model "one that might turn harmful" is the switching
 basis of rulings 63 and 69 (d): the AI players follow one policy model and, at most once and for

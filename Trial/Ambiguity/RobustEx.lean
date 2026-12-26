@@ -1,7 +1,7 @@
 import Trial.Ambiguity.Hidden
 
 /-!
-# A policy that is best against ambiguity now need not be best later (trial; plan task 4.6)
+# A policy that is best against ambiguity now need not be best later (plan task 4.6)
 
 **One of two boxes holds a prize; nobody knows which**, and there is no probability for it.  A fair
 coin leads the agent to the first or to the second box.  At the first box it may open it, or take a
@@ -25,7 +25,7 @@ Let `r` be the probability with which a policy opens the first box.
 With probabilities instead of ambiguity this cannot happen: there a policy that is best from the
 start is best at every state that it reaches with positive probability.
 
-**Status**: example for review (plan rule 37); note: `notes/ambiguity.md`.  No `sorry`.
+**Status**: example; note: `notes/ambiguity.md`.
 -/
 
 namespace SafeAgents.Ambiguity.TwoBoxes

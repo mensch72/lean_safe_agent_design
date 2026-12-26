@@ -3,7 +3,7 @@ import Trial.AxiomPool.AcrossHumans
 import Trial.AxiomPool.LaterLives
 
 /-!
-# A metric that adds up bits (trial, for review)
+# A metric that adds up bits
 
 Some axioms of this folder hold for all three orders and all numbers of the family. They still say
 something: here is a metric that fails them. `addBits` adds up the powers of all humans, discounts
@@ -12,8 +12,7 @@ them over time and takes the expectation. So a bit counts the same whoever has i
 Without discounting (`r = 0`) it counts only the last situation, which lasts for ever, and then it
 fails `AxiomSmoothing` too.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definition for
-review: `addBits`.
+Definition: `addBits`.
 -/
 
 namespace SafeAgents

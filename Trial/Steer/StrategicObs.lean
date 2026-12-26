@@ -2,17 +2,18 @@ import Trial.Steer.StrategicJointPrevSim
 import Trial.Steer.StrategicRange
 
 /-!
-# Trial: which lists of steerabilities a fleet can have (plan task 4.5, part (A))
+# Which lists of steerabilities a fleet can have (plan task 4.5, part (A))
 
 Observation 1 of the steerability note transfers the characterisation of present aggregate power to
 fleets by renaming, and says that its proof only uses that the aggregated quantities range over all
-reals.  In `StrategicFleetAxioms.lean` a fleet functional is therefore a function `Φ` on lists of
-reals, and `D` is the set of the values that a robot's steerability can take.  This file says which
-lists are the steerabilities of a fleet.
+reals.  In `SafeAgents/Steer/StrategicFleetAxioms.lean` a fleet functional is therefore a function
+`Φ` on lists of reals, and `D` is the set of the values that a robot's steerability can take.  This
+file says which lists are the steerabilities of a fleet.
 
 * **`S⁺_r` with `ζ′₊ > 1`**, the exponents that Observation 1 gives: every list of reals
   (`exists_fleet_attSteer`).  So for F⁺ the axioms on `D = ℝ` speak of fleets only, and
-  `fleetSumForm_iff` and `fleet_iff` (`StrategicFleetSuff.lean`) are the claim of the observation.
+  `fleetSumForm_iff` and `fleet_iff` (`SafeAgents/Steer/StrategicFleetSuff.lean`) are the claim of
+  the observation.
 * **`S_r`, the standard steerability**: exactly the lists of numbers `≤ 0` (`fleet_steerR_iff`), for
   capabilities `> 0`.  So the sentence of the note does not cover F (`FleetSteerRAllReals`,
   `not_FleetSteerRAllReals`): there `D = (−∞, 0]`.

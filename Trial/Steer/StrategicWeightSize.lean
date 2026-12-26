@@ -1,8 +1,8 @@
 import SafeAgents.Power.Axioms.FirstTSCCore
-import Trial.Steer.StrategicWeight
+import SafeAgents.Steer.StrategicWeight
 
 /-!
-# Trial: the weighted aggregate for fleets of one size (plan task 4.5, part (A))
+# The weighted aggregate for fleets of one size (plan task 4.5, part (A))
 
 The main step for Proposition 14 of the steerability note, for functionals on lists of reals in
 which the robot is the place in the list: `weight_of_size` gives, for each size `N ≥ 3`, a rate and

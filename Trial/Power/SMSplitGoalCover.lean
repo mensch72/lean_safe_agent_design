@@ -1,7 +1,7 @@
 import Trial.Power.SMSplitGoalSit
 
 /-!
-# Trial: Splitting a wait with the goals kept: the repaired claims follow from weak coverage
+# Splitting a wait with the goals kept: the repaired claims follow from weak coverage
 
 * `SMSplitGoal.aimSitWorld` proves `AimSitWorld` (the matchers of `splitWorld` carry the
   situation, so the equality is by cases on the refined states, not `rfl`).

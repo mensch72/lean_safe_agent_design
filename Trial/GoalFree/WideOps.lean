@@ -2,18 +2,17 @@ import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 import Trial.GoalFree.WideNoise
 
 /-!
-# Power without goals: the constructions for any number of outcomes (trial, for review)
+# Power without goals: the constructions for any number of outcomes
 
-`Prospects.lean` has four constructions on prospects with finitely many outcomes: two unrelated
-prospects one after the other, a lot that is seen, a choice between two prospects, and a fair lot in
-the place of this choice. Here they are for wide prospects (`Wide.lean`), so with any set of
-outcomes, together with their laws and with the best discounted chance after each of them.
+`SafeAgents/GoalFree/Prospects.lean` has four constructions on prospects with finitely many
+outcomes: two unrelated prospects one after the other, a lot that is seen, a choice between two
+prospects, and a fair lot in the place of this choice. Here they are for wide prospects
+(`Trial/GoalFree/Wide.lean`), so with any set of outcomes, together with their laws and with the
+best discounted chance after each of them.
 
 * `WideProspect.andThen`, `.lot`, `.choice`, `.coin`: the constructions.
 * `discLaw`: the discounted law of the outcome, for any joint law of the outcome and the time.
 * `WideProspect.Ok.top_andThen`, `.top_lot`, `.top_choice`, `.top_coin`: the best discounted chance.
-
-**Status**: definitions for review; no `sorry`.
 -/
 
 namespace SafeAgents

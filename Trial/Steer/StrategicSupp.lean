@@ -2,10 +2,10 @@ import Trial.Steer.StrategicProdCoord
 import Trial.Steer.StrategicProp7b
 
 /-!
-# Trial: the laws of a strategic setting at the outcomes that occur (plan task 4.5, part (A))
+# The laws of a strategic setting at the outcomes that occur (plan task 4.5, part (A))
 
 Lemmas for Propositions 8 and 9 of the steerability note on settings that need not be product
-fleets.  The definitions are those of `Trial/Steer/Strategic.lean`.
+fleets.  The definitions are those of `SafeAgents/Steer/Strategic.lean`.
 
 * **The laws at the outcomes that occur** (`StratSetting.WFSupp`).  `StratSetting.WF` asks that the
   cells of a robot are a partition of the whole type of outcomes.  No product fleet with a robot

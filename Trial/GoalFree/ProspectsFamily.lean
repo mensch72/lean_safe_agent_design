@@ -1,14 +1,15 @@
 import Trial.GoalFree.ProspectsRows
 import Trial.GoalFree.ProspectsBits
-import Trial.GoalFree.Family
+import SafeAgents.GoalFree.Family
 
 /-!
-# Metrics between Klyubin's empowerment and individual power, for random times (trial, for review)
+# Metrics between Klyubin's empowerment and individual power, for random times
 
-`Between.lean` has for each order `β` between 0 and 1 a metric on situations, where each outcome
-comes after one fixed delay and each plan brings exactly one outcome. This file has the metric for
-prospects (`Prospects.lean`): the time at which an outcome comes may be random, nothing may come of
-a plan, and there may be any number of plans. With `z = 1 + (ζ − 1) β` and `s = β ζ r / z`,
+`SafeAgents/GoalFree/Between.lean` has for each order `β` between 0 and 1 a metric on situations,
+where each outcome comes after one fixed delay and each plan brings exactly one outcome. This file
+has the metric for prospects (`Prospects.lean`): the time at which an outcome comes may be random,
+nothing may come of a plan, and there may be any number of plans. With `z = 1 + (ζ − 1) β` and `s =
+β ζ r / z`,
 
 `2^(β X) = sup_p ∑_y v_y^(1−z) (∑_a p_a q_a(y)^(z/(1−β)))^(1−β)`, `q_a(y) = E_a[e^(−s D); y]`,
 
@@ -23,7 +24,7 @@ mixtures of plans, and plans that are no sooner and no surer, add nothing
 (`Prospect.bestSum_within_le`). That the metric meets the list is in `ProspectsFamilyList.lean`, and
 that no metrics other than those of the family do is in `ProspectsFamilyIff.lean`.
 
-**Status**: proved with the standard axioms only; no `sorry`. Definitions for review:
+Definitions:
 `Prospect.idle`, `Prospect.AxiomOutOfReach`, `ProspectOptionAxioms`, `Prospect.disc`,
 `Prospect.bestSum`, `prospectBetween`.
 -/

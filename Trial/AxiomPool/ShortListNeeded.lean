@@ -1,7 +1,7 @@
 import Trial.AxiomPool.ShortList
 
 /-!
-# Trial: The short list of axioms for one round: each is needed, and a fifth one gives `ζ > 1`
+# The short list of axioms for one round: each is needed, and a fifth one gives `ζ > 1`
 
 `ShortList.lean` shows that four axioms single out the formula of the published note for one round,
 for exactly one `ζ > 0`. Here:
@@ -21,13 +21,12 @@ for exactly one `ζ > 0`. Here:
   if `ζ > 1`. So the five axioms together single out the formula with `ζ > 1`
   (`shortList_above_one`), the range that the published note assumes.
 * **`shortList_rounds`**: a metric with the four axioms, applied to the menu of the plans for
-  several rounds, with the itineraries as goals (`Trees.lean`), is the metric that the note defines
-  by its recursion `V = 1 + ∑_y w(y)^(1−ζ) (d(y) q(y))^ζ V(y)`, for exactly one `ζ > 0`. The axioms
-  speak about one choice only; that a game of several rounds is read as the choice of a plan is the
-  assumption that is added. The times between the waypoints are fixed here.
+  several rounds, with the itineraries as goals (`SafeAgents/AxiomPool/Trees.lean`), is the metric
+  that the note defines by its recursion `V = 1 + ∑_y w(y)^(1−ζ) (d(y) q(y))^ζ V(y)`, for exactly
+  one `ζ > 0`. The axioms speak about one choice only; that a game of several rounds is read as the
+  choice of a plan is the assumption that is added. The times between the waypoints are fixed here.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Goals.twoHalves`, `AxiomSureBetter`.
+Definitions: `Goals.twoHalves`, `AxiomSureBetter`.
 -/
 
 namespace SafeAgents.Pool

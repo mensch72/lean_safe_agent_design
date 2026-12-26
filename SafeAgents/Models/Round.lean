@@ -151,7 +151,7 @@ end FinDist
 /-- **The EMPO paper's stochastic game form**, with one robot and `n` humans, on the core's
 weighted lists.  All fields are data; the laws are `RoundForm.WF`.  As in the paper, the form has
 no time and no discount factor: a discount factor is a parameter that may occur in a metric,
-not a part of a model and not a parameter of the domain (the user's ruling, 3 December 2026).
+not a part of a model and not a parameter of the domain (a ruling of the author).
 Mathematically `(𝒮, 𝒮^⊤, 𝒜_r, (𝒜_h)_h, T)` with a rank that witnesses acyclicity.
 
 * `n`: the number of humans; they are `Fin n`

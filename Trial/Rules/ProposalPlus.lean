@@ -1,13 +1,13 @@
-import Trial.Rules.ProposalBoundsParts
-import Trial.Rules.ProposalExists
-import Trial.Rules.ProposalRefs
+import SafeAgents.Rules.ProposalBoundsParts
+import SafeAgents.Rules.ProposalExists
+import SafeAgents.Rules.ProposalRefs
 
 /-!
 # The proposed rule with further parts
 
-The rule of `Trial/Rules/Proposal.lean` knows one principal, one overseer and one harm. With several
-of them the score of an action gets further parts. This file adds one further cost `extra(s,a)`,
-which may itself be a sum:
+The rule of `SafeAgents/Rules/Proposal.lean` knows one principal, one overseer and one harm. With
+several of them the score of an action gets further parts. This file adds one further cost
+`extra(s,a)`, which may itself be a sum:
 
     score(s,a) = the score of the rule − extra(s,a).
 
@@ -23,8 +23,6 @@ old rule holds for the new one.
 
 Uses: several overseers (`Trial/Rules/Overseers.lean`), several principals
 (`Trial/Rules/PrincipalsRule.lean`).
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

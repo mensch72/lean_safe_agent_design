@@ -1,14 +1,12 @@
 import Trial.Power.CountRand
 
 /-!
-# Trial: A move of random time: the axiom read through the mean discount of the count
+# A move of random time: the axiom read through the mean discount of the count
 
 The variant of (Cap) (`AxiomG5Cap`, `Trial/Power/CountRand.lean`) in which the count depends on
 the wait only through the mean of the discount of the count, `E a^(ζD)` (`AxiomG5CapZ`). With the
 compatibility axiom it characterises the event rule, for `0 < a < 1` and `ζ > 0`
 (`eventRule_capZ`, `eventRule_of_capZ`): given Sure, (Chance) and this variant say the same.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

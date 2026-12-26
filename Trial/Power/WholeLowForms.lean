@@ -1,9 +1,9 @@
 import SafeAgents.Power.Axioms.SMLevelsT
 import Trial.Power.CertEquivConsistent
-import Trial.Power.WholeLowSat
+import SafeAgents.Power.WholeLowSat
 
 /-!
-# Trial: Long-term power with durations: which forms need only the value at a cut, not the play
+# Long-term power with durations: which forms need only the value at a cut, not the play
 
 The SemiMarkov domain has two levels where the note has one: trajectory-specific power T, a
 number for each play, and long-term power L, a function of the law of T. The library states the
@@ -13,9 +13,9 @@ forms (`SafeAgents/Power/Axioms/SMLevelsT.lean`): for T the third form
 `ρ > 0` (`SMLPFirstFormEv`, `SMLPSecondFormEv`, `SMLPThirdFormEv`).
 
 This file asks which of them meet the axiom that the characterisation of level L starts from, (L0)
-of `WholeLowHier.lean`: *the metric's own value at a cut is all that is needed*. On laws of plays
-(`CutPlays`): if two laws of what comes after a cut have the same value of L, then they still have
-the same value when one and the same first stretch is put before all their plays.
+of `SafeAgents/Power/WholeLowHier.lean`: *the metric's own value at a cut is all that is needed*. On
+laws of plays (`CutPlays`): if two laws of what comes after a cut have the same value of L, then
+they still have the same value when one and the same first stretch is put before all their plays.
 
 * `cutPlays_iff`: for the third form of T and any multiple of the certainty equivalent with the
   parameter `ρ`, this holds if and only if `ρ λ_T = 1`.
@@ -24,13 +24,12 @@ the same value when one and the same first stretch is put before all their plays
 * **`cutPlays_third_iff`**: for the third form it holds if and only if `ρ λ_T = 1`. Then L is
   `−λ log₂` of the expected discounted sum of powerlessness, the note's level L up to a factor.
 
-So the exponent of chance and that of time are one number, as in `WholeLowCore.lean`; there it
-follows from the axioms on rules for one move, here it is read on the existing forms.
+So the exponent of chance and that of time are one number, as in
+`SafeAgents/Power/WholeLowCore.lean`; there it follows from the axioms on rules for one move, here
+it is read on the existing forms.
 
 [open] The same statement for the objects of the SemiMarkov domain themselves (`SMLPAtEv`), which
 needs game forms that realise a common first stretch before any two laws.
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

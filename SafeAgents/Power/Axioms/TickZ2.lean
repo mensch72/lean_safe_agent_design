@@ -6,7 +6,7 @@ import SafeAgents.Power.Axioms.TickZ2Product
 The axiom (I7-Z) as read on the Tick domain (`AxiomI7Z`: the individual power adds up on a race
 product with a component decided at once) asks for no condition on the two components beyond the
 admissibility of the product.  It then contradicts every dependence of the individual power on the
-capabilities (wave 12, task S3TC; point 2 of its notes).
+capabilities (point 2 of its notes).
 
 **The products.**  The second component has one goal that contains every state, so its capability
 is 1, and an event of duration 0 that ends by a move inside the event at a terminal state.  In the

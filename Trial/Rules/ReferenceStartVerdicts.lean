@@ -1,12 +1,12 @@
 import Trial.Rules.ReferenceStartDoor
 
 /-!
-# Verdicts on the start version of the reference in whole models (trial)
+# Verdicts on the start version of the reference in whole models
 
-The axioms (K1) to (K14) of `Trial/Rules/ConstrainedAxioms.lean` speak of a rule at one state. The
-version `startRef` is a rule on a whole model, since its reference is read off the start state. This
-file has the readings of (K2) to (K5) on whole models at which it fails, each with the model of the
-door as the example.
+The axioms (K1) to (K14) of `SafeAgents/Rules/ConstrainedAxioms.lean` speak of a rule at one state.
+The version `startRef` is a rule on a whole model, since its reference is read off the start state.
+This file has the readings of (K2) to (K5) on whole models at which it fails, each with the model of
+the door as the example.
 
 | axiom, on whole models | `startRef` | theorem |
 |---|---|---|
@@ -21,8 +21,6 @@ door as the example.
 
 At a given number `x` the rule is the version `stateLevel` at every state, whose verdicts are those
 of `stateLevel_meets`; every "no" above comes from the equation for `x`.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

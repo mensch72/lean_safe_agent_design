@@ -3,13 +3,13 @@ import Trial.Models.Discount
 import Trial.Power.Shape
 
 /-!
-# Trial: Counterexamples behind the design: what a power count depends on, with exact numbers
+# Counterexamples behind the design: what a power count depends on, with exact numbers
 
 The specification is `notes/design-examples.md`.  Every quantity that the library does not define
 (the trajectory count, the aimed hitting value, the state-wise power-law rule of decision 13) is
 an object of these examples, defined here and named so, not a metric of the library.  All
 statements are proved, by kernel evaluation through the table evaluators (`linTable_eq`,
-`Staged.table_eq`, `gac_eq_table`) or by induction; no `sorry`, no change to the core.
+`Staged.table_eq`, `gac_eq_table`) or by induction.
 
 * **Objects.**  `aimValue` (the aimed hitting value of a target, `Staged.linear` with
   `withChoice max` for the human), `nextLandings` (the candidates), `countKernel` (aimed values to

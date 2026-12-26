@@ -1,7 +1,7 @@
 import Trial.Resp.Recall
 
 /-!
-# Trial: a check of perfect group recall and the toy as a separating example (plan task 4.3)
+# A check of perfect group recall and the toy as a separating example (plan task 4.3)
 
 `perfectGroupRecallB` walks the pairs of histories from `x₀` and is sound for
 `EventGameForm.PerfectGroupRecall` under the rank law (`perfectGroupRecall_of_B`).  In the toy

@@ -1,7 +1,7 @@
 import Trial.Power.WholeCountExcept
 
 /-!
-# Trial: The twelve axioms on the count of one person are independent
+# The twelve axioms on the count of one person are independent
 
 * `countAxioms_independent`: for each axiom `a` of `CountAxioms`, the count `exceptCount p₀ a`
   meets exactly the other eleven, on every rich class of hierarchies. So no axiom of the list
@@ -10,8 +10,6 @@ import Trial.Power.WholeCountExcept
   of the count `x` behind it, adds `c^ζ g(x)` to the count, with `ζ ≥ 0` and `g` strictly
   increasing.
 * `not_UnitFromNotConstant`: "the count is not constant" is not enough in place of the unit axiom.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

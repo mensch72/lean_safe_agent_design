@@ -2,7 +2,7 @@ import Trial.Resp.EmbedRoundTrip
 import Responsibility.Results.IAT
 
 /-!
-# Responsibility and the place of an ambiguity: two examples (trial; plan task 4.6)
+# Responsibility and the place of an ambiguity: two examples (plan task 4.6)
 
 For a quantity that is linear in the path law, ambiguity about a whole model can be put into one
 choice of the ambiguity agent at the start, hidden from the players (`Trial/Ambiguity/Hidden.lean`).
@@ -36,7 +36,7 @@ happens after which action", not if it chooses one thing for all actions.
 "Variant k" is variant k of Heitzig and Hiller (`Responsibility/RF.lean`); variant 0 is their
 benchmark.
 
-**Status**: examples for review; note: `notes/ambiguity.md`.  No `sorry`.
+Note: `notes/ambiguity.md`.
 -/
 
 namespace SafeAgents.Ambiguity.ForwardEx

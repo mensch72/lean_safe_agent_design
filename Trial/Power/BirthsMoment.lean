@@ -2,9 +2,9 @@ import Trial.Power.WeightedLives
 import Trial.Power.WholeAggRivals
 
 /-!
-# Trial: births and deaths at one moment, who is counted
+# Births and deaths at one moment, who is counted
 
-Definitions for review (plan rule 37). A population is a multiset of players `(ω, x)`: `ω > 0`
+A population is a multiset of players `(ω, x)`: `ω > 0`
 humans, a real number, who act as one, with the power `x ≥ 0` (`WeightedLives.lean`). Here
 populations of different sizes are compared, so the question is what a birth or a death does.
 
@@ -30,8 +30,6 @@ this human counts the same at `c` and at `c + t`.
 
 The verdicts are in `BirthsMomentTable.lean` (each axiom) and `BirthsMomentVerdicts.lean` (the
 tables of the four versions).
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

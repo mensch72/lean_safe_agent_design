@@ -13,10 +13,10 @@ names main ones that are missing there).
 
 | Criterion | State | Where |
 |---|---|---|
-| 4.1, models read as trees of the responsibility library | met (trial) | `Trial/Resp/Unfold*.lean` |
-| 4.2, theorems of that library applied to models | met (trial) for the variants 0 to 4, the first step of the plan's default; for the second, the library's working main measure, no theorem is in the trial (question C4, open) | `Trial/Resp/Apply*.lean` |
+| 4.1, models read as trees of the responsibility library | met (trial) | `Resp/Unfold*.lean` in `SafeAgents/` and `Trial/` |
+| 4.2, theorems of that library applied to models | met (trial) for the variants 0 to 4, the first step of the plan's default; for the second, the library's working main measure, no theorem is in the trial (question C4, open) | `Resp/Apply*.lean` in `SafeAgents/` and `Trial/` |
 | 4.4, hidden moves within an event in any order | met (trial), in models whose events are simultaneous moves of a group, for the chain of waypoints and the linear metrics that read the model at its waypoints only; for all linear metrics the claim is false (Section 3) | `Trial/Models/Reorder*.lean` |
-| 4.5, steerability, in the scope of rulings 51 and 52 | met (trial) | `Trial/Steer/*.lean`; `notes/steerability.md` |
+| 4.5, steerability, in the scope of rulings 51 and 52 | met (trial) | `Steer/*.lean` in `SafeAgents/` and `Trial/`; `notes/steerability.md` |
 | A claims audit; this note | met | Section 9 |
 
 Beside the criteria: 4.3, recall, is done in the trial (`Trial/Resp/Recall.lean`); so are 4.6,

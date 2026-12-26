@@ -1,7 +1,7 @@
 import Trial.Rules.ProposalDegree
 
 /-!
-# Strict causation and the contributions to harm (trial)
+# Strict causation and the contributions to harm
 
 Variant 0 of the responsibility library, `Rb_clbodm`, is 1 if the event became certain directly
 after a decision of the group, and else 0. This file relates it to the first reading of the
@@ -15,8 +15,6 @@ The variants 1 to 4 are in `Trial/Rules/ProposalDegree.lean`.
 * **`Proposal.sum_pos_of_strict`**: then the sum of the contributions along the way is positive. The
   converse is false (`Trial/Rules/ProposalExampleStrict.lean`): an action that raises the least
   probability of harm from 0 to 1/4 contributes 1/4, and variant 0 is 0.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

@@ -1,10 +1,11 @@
 # Settled definitions: what each means, and how to object
 
 25 December 2026, for the steps of waves 11 and 12. Rulings 37 and 117 of `DECISIONS.md` ask for
-this list: a new definition that carries meaning is first written in `Trial/`; where the rulings,
-the plan or the source leave one sensible reading, the main session settles the meaning itself and
-lists it here. Since ruling 123 (26 December 2026) no definition waits for the user's review; only
-decisions that lock the project in are asked.
+this list: a new definition that carries meaning is first written in `Trial/` and moves to
+`SafeAgents/` when a main theorem needs it; where the rulings, the plan or the source leave one
+sensible reading, the main session settles the meaning itself and lists it here. Since ruling 123
+(26 December 2026) no definition waits for the user's review; only decisions that lock the project
+in are asked.
 
 **How to read it.**
 
@@ -12,8 +13,10 @@ decisions that lock the project in are asked.
   a metric or a rule is adopted (rulings 46 and 109), and nothing here is a recommendation (ruling
   119). A default is a technical device.
 * The third column names what stands beside a definition or what it leaves out.
-* **An objection to a row reopens it.** Its definition is then changed in `Trial/` before anything
-  else is built on it, and the theorems that use it are proved again.
+* **An objection to a row reopens it.** Its definition is then changed before anything else is built
+  on it, and the theorems that use it are proved again.
+* What the definitions behind the main theorems say is told in full sentences, with the other
+  versions, in `readings.md`.
 * The full text of every definition is its docstring; `NAMES.md` lists the files.
 
 ## 1. The robot's decision
@@ -303,7 +306,8 @@ An open point does not hold up work: the default is used, or the variants stand 
 
 ## 20. Discretised and truncated models
 
-`Trial/Levels/Discrete*.lean`, `Trial/Measurable/Truncate*.lean`; `notes/error-bounds.md`.
+`Levels/Discrete*.lean` in `SafeAgents/` and `Trial/`, `Measurable/Truncate*.lean` in `SafeAgents/`
+and `Trial/`; `notes/error-bounds.md`.
 
 | Definition | Meaning taken | Other readings |
 |---|---|---|
@@ -378,8 +382,8 @@ An open point does not hold up work: the default is used, or the variants stand 
 
 ## 23. Active inference and satisficing
 
-`Trial/Mind/InferenceReal*.lean`, `Trial/Mind/Satisfice*.lean`; `notes/active-inference.md`, Section
-7; `notes/aspiration.md`, Section 9.
+`Mind/InferenceReal*.lean` in `SafeAgents/` and `Trial/`, `Mind/Satisfice*.lean` in `SafeAgents/`
+and `Trial/`; `notes/active-inference.md`, Section 7; `notes/aspiration.md`, Section 9.
 
 | Definition | Meaning taken | Other readings |
 |---|---|---|

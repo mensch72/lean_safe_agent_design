@@ -1,7 +1,7 @@
 import Trial.GoalFree.HierEndless
 
 /-!
-# Trial: the axioms without goals where plays may never end: one choice of the six numbers
+# The axioms without goals where plays may never end: one choice of the six numbers
 
 * `hierEndless_iff_unique`: a metric on hierarchies whose plays may never end, with prospects at the
   edge, meets the axioms without goals if and only if there is **exactly one** choice of the six
@@ -15,9 +15,6 @@ which one can stay (`SameNow`):
 * one player that stands for two humans and can only stay gives the power `-1/ξ` of all;
 * one move of the robot shows the rule for long-term power, and so `η`, `ω_r` and `κ`
   (`lowRuleUnit_numbers`).
-
-**Status**: the definition is for review; every theorem is proved in Lean, with the standard axioms
-only.
 -/
 
 namespace SafeAgents
@@ -34,7 +31,7 @@ section Numbers
 variable {n n' : Numbers} {p₀ : ℝ}
 
 /-- **Two choices of numbers that no hierarchy tells apart whose plays end and where one can stay at
-the edge** (for review): the note's metrics with these numbers give the same power of all and the
+the edge**: the note's metrics with these numbers give the same power of all and the
 same long-term power.
 
 * `A`, `Ar`: the actions of the players and of the robot

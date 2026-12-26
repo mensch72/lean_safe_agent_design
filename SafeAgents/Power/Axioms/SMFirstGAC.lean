@@ -629,10 +629,10 @@ end SMFirstGAC
 
 open SMFirstGAC
 
-/-- **`SMFirstTheoremGAC` with the steps read at the end of the event** (wave 9): the claim
+/-- **`SMFirstTheoremGAC` with the steps read at the end of the event**: the claim
 `SMFirstTheoremGAC` with (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`,
 `AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes.  Status
-[proved] (wave 10): `smFirstTheoremGACEnd`, without its two classical hypotheses.  The sketch of
+[proved]: `smFirstTheoremGACEnd`, without its two classical hypotheses.  The sketch of
 `notes/phase-a-g-semimarkov.md`, Section 3.2, is meant for this reading (step Y4); its
 hypotheses on `C` are met together (`exists_axiomsC1cC2aC3tC4tC5aEnd_SM`), by an object that
 has the form `SMGACForm` (`levelCEndGAC_smGACForm`).

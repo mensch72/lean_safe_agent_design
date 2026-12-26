@@ -1,13 +1,14 @@
-# Rules of the robot constrained by long-term power, in Lean (trial, for review)
+# Rules of the robot constrained by long-term power, in Lean
 
 Written 25 December 2026 (wave 12). Sources: rulings 88 to 92, 118 and 119
-of `DECISIONS.md`. Files: `Trial/Rules/Constrained*.lean`, `Reference*.lean`, `RefAxioms*.lean` and
-`Several*.lean`, namespace `SafeAgents.Constrained`. Nothing here is adopted. The versions of the
-rule stand side by side, and the note says which axioms each of them meets; it does not recommend
-one (ruling 119). A rule that also asks for the present goal of the principal, for the means to stop
-the robot and for its part in a harm is in `notes/proposed-rule.md`.
-Tags: **[Lean]** proved in Lean with the standard axioms and no `sorry`, **[by hand]**,
-**[numerically]** computed in floating point, **[open]**.
+of `DECISIONS.md`. Files: `Rules/Constrained*.lean` in `SafeAgents/` and `Trial/`,
+`Rules/Reference*.lean` in `SafeAgents/` and `Trial/`, `Trial/Rules/RefAxioms*.lean` and
+`Rules/Several*.lean` in `SafeAgents/` and `Trial/`, namespace `SafeAgents.Constrained`. Nothing
+here is adopted. The versions of the rule stand side by side, and the note says which axioms each of
+them meets; it does not recommend one (ruling 119). A rule that also asks for the present goal of
+the principal, for the means to stop the robot and for its part in a harm is in
+`notes/proposed-rule.md`. Tags: **[Lean]** proved in Lean with the standard axioms and no `sorry`,
+**[by hand]**, **[numerically]** computed in floating point, **[open]**.
 
 ## 1. The question
 
@@ -21,7 +22,7 @@ power there does not read the choice at `s`; for the paper's metric with `ρ = 1
 
 There are several ways to deal with this. Each is a *version of the reference*.
 
-## 2. The setting at one state (definitions, for review)
+## 2. The setting at one state
 
 * **`ChoicePoint`**: a finite menu; for each action `a` the long-term power after it,
   `ℓ a = E[L(s′) ∣ s, a]` (`after`), and its assistance value `q a` (`assist`); the *present
@@ -101,7 +102,7 @@ The robot locks a door or keeps it open; the principal wants it locked (assistan
 
 This section is about one state; Section 8 has the verdicts for the start version on whole models.
 
-Sixteen candidate axioms (`ConstrainedAxioms.lean`, `ConstrainedDecline.lean`, for review), none
+Sixteen candidate axioms (`ConstrainedAxioms.lean`, `ConstrainedDecline.lean`), none
 required; (K15) to (K17) are in Section 9. (K7), (K9), (K10) and (K19) compare with "the level at
 `s`". This can be the reference that the rule *uses* or the *actual* long-term power at `s` under
 the law that results; under (K4) they agree.
@@ -186,7 +187,7 @@ the last three rows `K18_verdicts`, `family_K19_used` and `K19_actual_verdicts`.
 
 ## 8. Whole models
 
-**The setting** (`ReferenceWhole.lean`, for review). A situation `Whole` is a model of the Round
+**The setting** (`ReferenceWhole.lean`). A situation `Whole` is a model of the Round
 domain (acyclic, by a rank), the counted humans, the assistance value of every action at every
 state, and a number at every state (the `level`). The assistance value at a state may read the
 robot's choices at later states (`Whole.Ok`), as an expected utility does. A *behaviour* gives at
@@ -312,16 +313,16 @@ in a whole model, its greatest and its least solution included:
   power is above `L_crit` after `k` choices is at least `((1 − δ)^k (m + e) − e)/M`
   (`Follows.own_prob`). The same number bounds the probability that it is above `L_crit` now and
   after **each** of the `k` choices, and then the hypotheses are needed only at the states where it
-  is (`Follows.own_never`, `Trial/Rules/PlayBounds.lean`).
+  is (`Follows.own_never`, `SafeAgents/Rules/PlayBounds.lean`).
 
 These are bounds of means. They do not exclude that some plays end far below, and the forced loss
 has no bound: it is what the model makes unavoidable.
 
 ## 11. Several constraints at once
 
-`Trial/Rules/Several*.lean` **[Lean]**; the open points of ruling 91. A constraint `i` has a level
-`x_i(a)` after each action, where more is better, a target `t_i`, the shortfall `d_i = max(0, t_i −
-x_i)` and the surplus `s_i = max(0, x_i − t_i)`.
+`Rules/Several*.lean` in `SafeAgents/` and `Trial/` **[Lean]**; the open points of ruling 91. A
+constraint `i` has a level `x_i(a)` after each action, where more is better, a target `t_i`, the
+shortfall `d_i = max(0, t_i − x_i)` and the surplus `s_i = max(0, x_i − t_i)`.
 
 **The form.** `π(a) ∝ exp(α q(a) + ∑_i (c_i s_i(a) − b_i d_i(a)))` with `α, b_i, c_i ≥ 0`. With at
 least three actions a rule on all data has it, for exactly one choice of the numbers, if and only if

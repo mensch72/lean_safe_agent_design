@@ -1,7 +1,7 @@
 import Trial.Resp.Embed
 
 /-!
-# Trial: Tools to compare a tree with the tree that its image gives back
+# Tools to compare a tree with the tree that its image gives back
 
 Lemmas for the proof of `roundTrip_renaming` in `Trial/Resp/EmbedRoundTrip.lean`:
 

@@ -2,9 +2,9 @@ import Trial.Power.IPPointwiseLog
 import Trial.Power.TrajCountTree
 
 /-!
-# Trial: the weighted trajectory count and individual power, `2^(I_h) = V_h` (task 3.2 (b))
+# The weighted trajectory count and individual power, `2^(I_h) = V_h` (task 3.2 (b))
 
-* **Definition, for review** (plan rule 37): `GoalSet.IsIndividualPowerReal`, the EMPO paper's
+* **Definition**: `GoalSet.IsIndividualPowerReal`, the EMPO paper's
   individual power of a goal set with a real exponent (the real form of
   `GoalSet.IsIndividualPower`, `GoalSet.isIndividualPowerReal_natCast`).
 * **The special case on a tree** (plan, task 3.2 (b) and Section 5.6): for the state goals `{s}` on
@@ -16,9 +16,6 @@ import Trial.Power.TrajCountTree
   (`HumanModel.two_rpow_individualPower_trajectory`): the tree is needed only to replace a
   trajectory by its last state.
 * `HumanModel.one_le_trajCount`: the count is at least 1.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; the statements stay
-in `Trial/` because the definitions are for review.
 -/
 
 namespace SafeAgents

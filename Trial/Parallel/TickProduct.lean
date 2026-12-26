@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.Domains
 import Trial.Parallel.Relations
 
 /-!
-# Trial: Two plays side by side on the Tick domain: claims that fail, with counterexamples
+# Two plays side by side on the Tick domain: claims that fail, with counterexamples
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Domains/Parallel/TickProduct.lean`; wave 11 moved the proved
@@ -49,7 +49,7 @@ the first component's clock.
   the proposition `ParAIsTick`, disproved by `not_parAIsTick` (counter-model in
   `parSGTickCounter`); the repair is `parA_isTick_reach` (proved, in
   `SafeAgents/Models/Domains/Parallel/SemiMarkovProductProof.lean`).
-* **False as stated** (ruling 112), wave 11: the statements formerly named
+* **False as stated** (ruling 112): the statements formerly named
   `parA_weak_of_persistent` (weak coverage at the start states with no pending draw),
   `parA_decided_cap` ((PE2) on the Tick domain) and `parA_pair_ge` ((PE1) on the Tick domain) are
   the propositions `ParAWeakOfPersistent`, `ParADecidedCap` and `ParAPairGe`, disproved by
@@ -59,7 +59,7 @@ the first component's clock.
   `Trial/Parallel/StuckEvent.lean`).  The repairs, with `WaypointBeforeEnd` for both components:
   `parA_weak_of_persistent_of_waypointEnd` (proved, in
   `SafeAgents/Power/Axioms/ParWeakCover.lean`); the two others are false.
-* **False as stated** (ruling 112), wave 11, round 5: a goal label of component 1 outside the
+* **False as stated** (ruling 112): a goal label of component 1 outside the
   human's goal set has a believed policy that may leave the menu; the component weighs that move
   by its own wait, the product by the difference of the times (counter-model
   `parSGOffMenuCounter`, in `Trial/Parallel/OffMenu.lean`).  The statement formerly named

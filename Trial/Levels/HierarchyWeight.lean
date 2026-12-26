@@ -1,11 +1,11 @@
-import Trial.Levels.Hierarchy
+import SafeAgents.Levels.Hierarchy
 
 /-!
-# Trial: The discounted steps of a coarse model are mixtures of those of the fine one
+# The discounted steps of a coarse model are mixtures of those of the fine one
 
 `macroForm_weight` with its proof: the weighted closed kernel of the macro form is the mixture
 of the lumped exit kernels of the weighted fine kernel.  The statement stood in
-`Trial/Levels/Hierarchy.lean` without a proof; it is here unchanged (large-file rule).
+`SafeAgents/Levels/Hierarchy.lean` without a proof; it is here unchanged (large-file rule).
 
 * `Meas.landWeight`: the weighted landing law of a joint law of landing and waits.
 * `elimDur_landWeight`, `exitDurL_landWeight`: the weighted landing law of the joint
@@ -511,7 +511,7 @@ theorem macroForm_weight_option [LinearOrder K] [IsStrictOrderedRing K]
   rw [Meas.bind_single_apply, h1, ← FinDist.mass_filter_fst, ← hδ, ← FinDist.expect_filter_fst]
   exact condHold_weight δ hmix J hJ d
 
-/-- **the weighted macro form** (the statement stood in `Trial/Levels/Hierarchy.lean` without a
+/-- **the weighted macro form** (the statement stood in `SafeAgents/Levels/Hierarchy.lean` without a
 proof and is unchanged): for a weight of laws that is multiplicative under concatenation and
 linear under mixtures, and non-negative fine weights, the weighted closed kernel of the macro
 form is the mixture of the lumped exit kernels of the weighted fine kernel.  The hypothesis

@@ -1,14 +1,15 @@
-import Trial.Power.CompoundSingle
-import Trial.Power.WholeLowCut
+import SafeAgents.Power.CompoundSingle
+import SafeAgents.Power.WholeLowCut
 import SafeAgents.Models.Domains.SemiMarkovModel
 
 /-!
-# Trial: models of the SemiMarkov domain as hierarchies of one model
+# Models of the SemiMarkov domain as hierarchies of one model
 
 A model of the SemiMarkov domain is a model in rounds in which every round takes a random time. The
-weighted metric of the published note is defined on hierarchies of models (`Compound*.lean`). This
-file reads such a model as a hierarchy of one model, as `CompoundSingle.lean` does for models of the
-Round domain, where every round takes the time 1.
+weighted metric of the published note is defined on hierarchies of models (`Power/Compound*.lean` in
+`SafeAgents/` and `Trial/`). This file reads such a model as a hierarchy of one model, as
+`SafeAgents/Power/CompoundSingle.lean` does for models of the Round domain, where every round takes
+the time 1.
 
 * `timedStep`, `timedStepOf`: the joint law of the wait and the landing of a round.
 * `landWait`: the law of the wait on the event that the round ends at a given state.
@@ -21,16 +22,14 @@ Round domain, where every round takes the time 1.
   numbers.
 
 A law of a wait of this domain is a finite mixture of finite sequences of pieces (fixed times,
-exponential clocks, cut clocks). The reading is generic in the type `D` of durations: a function `tm`
-says which duration a sequence of pieces is.
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
+exponential clocks, cut clocks). The reading is generic in the type `D` of durations: a function
+`tm` says which duration a sequence of pieces is.
 -/
 
 namespace SafeAgents
 
-/-- **The law of the wait on the event that a move ends at `c`.** Its mass is the probability of that
-event.
+/-- **The law of the wait on the event that a move ends at `c`.** Its mass is the probability of
+that event.
 
 * `D`: the durations (implicit)
 * `X`: the states (implicit)
@@ -41,8 +40,8 @@ The result is a law on the durations with the mass `μ(landing = c)`. -/
 noncomputable def landWait {D X : Type} (μ : Meas ℝ (D × X)) (c : X) : Meas ℝ D :=
   open Classical in Meas.bind μ fun m => if m.2 = c then Meas.pure m.1 else 0
 
-/-- the integral of a function of the wait over that law is the integral over the move of the function
-on the event.
+/-- the integral of a function of the wait over that law is the integral over the move of the
+function on the event.
 
 * `D`, `X`: the durations and the states (implicit)
 * `μ`: the joint law of the wait and the landing
@@ -60,7 +59,8 @@ theorem expect_landWait {D X : Type} (μ : Meas ℝ (D × X)) (c : X) (f : D →
   · exact Meas.expect_pure _ _
   · exact Finsupp.sum_zero_index
 
-/-- for a move whose law is a probability it has weights that are not negative and at most the mass 1.
+/-- for a move whose law is a probability it has weights that are not negative and at most the mass
+1.
 
 * `D`, `X`: the durations and the states (implicit)
 * `μ`: the joint law of the wait and the landing (implicit)
@@ -202,8 +202,8 @@ theorem timedStep_isProb {M : SemiMarkovModel n St Ar Ah Γ ℝ} (hM : M.WF)
   FinDist.IsProb.bind ((hπ s).2 (hM.form.robotMenu_ok s hs).1) fun p hp hp0 =>
     timedStepOf_isProb hM tm hν hs ((hπ s).1 p.1 ⟨p.2, hp, hp0⟩)
 
-/-- **What a round can be**: a wait and a landing of positive probability come from actions, a landing
-and a sequence of pieces of positive probability.
+/-- **What a round can be**: a wait and a landing of positive probability come from actions, a
+landing and a sequence of pieces of positive probability.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `SemiMarkovModel` (implicit)
 * `D`: the durations (implicit)
@@ -232,9 +232,9 @@ theorem of_mem_timedStep {M : SemiMarkovModel n St Ar Ah Γ ℝ} {tm : List (Wai
   exact ⟨ar, as, ps, FinDist.charges_of_mem_support har, FinDist.charges_of_mem_support has,
     FinDist.charges_of_mem_support hc, FinDist.charges_of_mem_support hps, rfl⟩
 
-/-- **The law of the wait until the next state `c` while the human `h` aims at it**, on the event that
-the round ends there: under the believed behaviour for the singleton goal `{c}` (a listed goal label
-of `{c}`, chosen), and 0 if `{c}` is no listed goal.
+/-- **The law of the wait until the next state `c` while the human `h` aims at it**, on the event
+that the round ends there: under the believed behaviour for the singleton goal `{c}` (a listed goal
+label of `{c}`, chosen), and 0 if `{c}` is no listed goal.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `SemiMarkovModel` (implicit)
 * `D`: the durations (implicit)
@@ -253,10 +253,10 @@ noncomputable def aimWait (M : SemiMarkovModel n St Ar Ah Γ ℝ) (tm : List (Wa
     landWait (M.timedStep tm πr (M.cond h hg.choose) s).toFinsupp c
   else 0
 
-/-- **The reading of a model of the SemiMarkov domain** (for review), as `RoundModel.wayModel` for
+/-- **The reading of a model of the SemiMarkov domain**, as `RoundModel.wayModel` for
 rounds of the length 1. The waypoints of every human from a state are its successors, with no action
-recorded, so the weight of a waypoint is the mass of the landing; while `h` aims at the successor `c`,
-the wait has the law `aimWait`; the behaviour that aims at nothing is the joint law `M.joint`.
+recorded, so the weight of a waypoint is the mass of the landing; while `h` aims at the successor
+`c`, the wait has the law `aimWait`; the behaviour that aims at nothing is the joint law `M.joint`.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `SemiMarkovModel` (implicit)
 * `D`: the durations (implicit)
@@ -410,8 +410,9 @@ theorem expect_aimLaw (M : SemiMarkovModel n St Ar Ah Γ ℝ) (tm : List (WaitPi
     · simp [FinDist.expect]
   · exact Finsupp.sum_zero_index
 
-/-- **The count of the note on a model of the SemiMarkov domain**: 1 at a terminal state, and elsewhere
-`V_h(s) = 1 + ∑_c (Ψ(c)/p₀)^(1−ζ) C_h(c)^ζ V_h(c)`, summed over the possible next states `c`.
+/-- **The count of the note on a model of the SemiMarkov domain**: 1 at a terminal state, and
+elsewhere `V_h(s) = 1 + ∑_c (Ψ(c)/p₀)^(1−ζ) C_h(c)^ζ V_h(c)`, summed over the possible next states
+`c`.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `SemiMarkovModel` (implicit)
 * `D`: the durations (implicit)

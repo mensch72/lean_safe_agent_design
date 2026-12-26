@@ -1,7 +1,7 @@
-import Trial.Power.CountSMCounts
+import SafeAgents.Power.CountSMCounts
 
 /-!
-# Trial: A round played in two sub-rounds, such as two agents who move one after the other
+# A round played in two sub-rounds, such as two agents who move one after the other
 
 Question B4 for events of different kinds within one model (step (g) of
 `notes/phase-a-g-semimarkov.md`, Section 5). First kind: the sub-rounds of one round, for example
@@ -21,9 +21,6 @@ state with the wait 0.
 
 The counts of the two models are in `Trial/Power/CountKindSplitCount.lean`; numbers that show each
 condition needed are in the note, Section 5.4a (by hand).
-
-**Status**: every claim is proved in Lean, with the standard axioms only; the definitions are for
-review.
 -/
 
 namespace SafeAgents

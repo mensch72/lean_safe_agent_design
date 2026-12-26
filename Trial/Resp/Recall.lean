@@ -1,7 +1,7 @@
 import SafeAgents.Examples.Toy
 
 /-!
-# Trial: the recall predicates of an event game form (plan task 4.3)
+# The recall predicates of an event game form (plan task 4.3)
 
 The predicates are properties of the information maps together with the histories from a start
 state `x₀`; none is part of `EventGameForm.WF`.  The core already has no absent-mindedness
@@ -25,7 +25,7 @@ A "move of the group" is any move whose event type is owned by a member, as in t
 `PerfectRecall` (forced moves included); `NoAbsentMindedness` speaks of decision moves only
 (players with at least two actions), so the implications to it hold a fortiori.
 
-Variants side by side (ruling 112), for review: the all-histories strength reads the information
+Variants side by side (ruling 112): the all-histories strength reads the information
 map at the pre-event state `m.y` of the next move, where labels read it; reading it at landing
 states is a different predicate and is not stated here.
 -/

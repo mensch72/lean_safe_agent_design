@@ -3,7 +3,7 @@ import Trial.Levels.EntityTeam
 /-!
 # A player that acts for a group as one: how far its power can be from the right value
 
-Plan task 6.6 (trial, for review). Examples for `EntityTeam.lean`, where the power of the group as
+Plan task 6.6. Examples for `EntityTeam.lean`, where the power of the group as
 one player is shown to be at least `oneValue` of the members' own powers.
 
 * `oneValue_le_member`: the right value exceeds the power of no member by more than `(1/ξ) log₂` of
@@ -13,8 +13,7 @@ one player is shown to be at least `oneValue` of the members' own powers.
 * **`secret_gap`**: this also happens where every member has little power. In the round `secret N`
   the acts of both members together fix the outcome, and neither act says anything about it alone.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definition for
-review: `onlooker`, `Team.fixed`.
+Definition: `onlooker`, `Team.fixed`.
 -/
 
 namespace SafeAgents

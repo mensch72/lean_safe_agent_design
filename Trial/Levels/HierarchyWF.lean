@@ -1,12 +1,12 @@
 import Trial.Levels.HierarchyWeight
 
 /-!
-# Trial: A coarse model that is built from a fine one meets the laws of a model
+# A coarse model that is built from a fine one meets the laws of a model
 
 `macroForm_wf` with its proof: the eliminated model is an event game form that meets every
 clause of `EventGameForm.WF`, under the hypotheses of the statement (with `hlive`, without which
-it fails: `LiveExample.not_wf`).  The statement stood in `Trial/Levels/Hierarchy.lean` without a
-proof; it is here unchanged (large-file rule).
+it fails: `LiveExample.not_wf`).  The statement stood in `SafeAgents/Levels/Hierarchy.lean` without
+a proof; it is here unchanged (large-file rule).
 
 * `elimKernelL_isProb`: the first-arrival law from a live state is a probability (the clause
   `land_prob`; induction on the fuel).
@@ -199,7 +199,7 @@ theorem macroForm_pre_charges (G : EventGameForm S X K D) (M : MacroSpec S X K X
 
 set_option linter.unusedSectionVars false in
 /-- **the macro form is well-formed** (the general statement of the test of L7; it stood in
-`Trial/Levels/Hierarchy.lean` without a proof and is unchanged): the fine form is well-formed,
+`SafeAgents/Levels/Hierarchy.lean` without a proof and is unchanged): the fine form is well-formed,
 every refinement is a policy at its draws, every terminal fine state is retained, the cell
 weights of the coarse states that are not terminal are probabilities that charge only fine
 states that are not terminal, the menu of options is non-empty without repetitions, the deciding

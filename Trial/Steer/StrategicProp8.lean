@@ -1,10 +1,10 @@
 import Trial.Steer.StrategicProdLaw
 
 /-!
-# Trial: In a fleet of independent robots the joint attainment steerability is the sum
+# In a fleet of independent robots the joint attainment steerability is the sum
 
 On a product fleet the joint attainment steerability S_R⁺ is the sum of the robots' S_r⁺.  The
-definitions are those of `Trial/Steer/Strategic.lean`; the product law is in
+definitions are those of `SafeAgents/Steer/Strategic.lean`; the product law is in
 `Trial/Steer/StrategicProdLaw.lean`.
 
 * **Without logarithms** (`sum_jointCells_prod`; `prop8a_prod_count` for `ζ′₊ = n` natural):

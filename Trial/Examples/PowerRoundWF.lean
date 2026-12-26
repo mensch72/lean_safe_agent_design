@@ -1,14 +1,14 @@
 import Trial.Examples.PowerRound
 
 /-!
-# Trial: The worked example in rounds meets the laws of a model
+# The worked example in rounds meets the laws of a model
 
 `model_wf`: the model of `Trial/Examples/PowerRound.lean` satisfies `RoundModel.WF` (the laws
 of the form, the goal lists without repetition, the believed behaviour as joint laws, and
 coverage (G1)); with it `game_wf`, the laws of the image as an event game form, and
 `model_inRoundDomain`, the membership of the image in the Round domain (it needs `model_wf`
 only).  The finite checks are by case analysis and kernel evaluation (`decide +kernel`); the
-joint laws are products, by the library's `prodJoint_isJoint`.  No `sorry`.
+joint laws are products, by the library's `prodJoint_isJoint`.
 -/
 
 namespace SafeAgents.PowerRound

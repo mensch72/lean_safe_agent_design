@@ -1,8 +1,8 @@
-import Trial.Rules.EndlessRuleExists
+import SafeAgents.Rules.EndlessRuleExists
 
 /-!
 # Where situations recur: exactly one consistent policy if `β ≤ η` and the robot has no hand in
-power (trial)
+power
 
 The note's rule is `π(a) ∝ x_a^(−β/η)`, where `x_a` is the mean of `V_L` after the action `a`. If
 all moves from a situation take the same time `d`, the recursion for `V_L` reads
@@ -24,8 +24,6 @@ solutions cannot differ by a factor: the time of the move adds the same number t
 
 `Trial/Rules/EndlessRuleThree.lean` shows that `β ≤ η` cannot be left out: for all greater `β` there
 are data of this kind with three consistent policies.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents.OpenHier

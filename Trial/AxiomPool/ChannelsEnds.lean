@@ -1,12 +1,12 @@
-import Trial.AxiomPool.ChannelsLoss
-import Trial.AxiomPool.Rewriting
+import SafeAgents.AxiomPool.ChannelsLoss
+import SafeAgents.AxiomPool.Rewriting
 
 /-!
-# The pool of axioms without goals: does only the end count? (trial, for review)
+# The pool of axioms without goals: does only the end count?
 
 | Axiom | the note's metric, for `ζ > 0` | another reading |
 |---|---|---|
-| `AxiomEndsOnly` | fails | `AxiomRewrite` (`Rewriting.lean`) holds |
+| `AxiomEndsOnly` | fails | `AxiomRewrite` (`SafeAgents/AxiomPool/Rewriting.lean`) holds |
 
 * `AxiomEndsOnly`: **power depends only on what the person can bring about at the end.** The case of
   two rounds without waiting: the person goes to a stop-over, and from there to an end. If the plans
@@ -16,8 +16,7 @@ import Trial.AxiomPool.Rewriting
 * The reading in which "what the person can bring about" is the whole course of events, with its
   stop-overs, is `AxiomRewrite`; the note's metric meets it (`power_rewrite`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `viaTree`, `endsMenu`, `AxiomEndsOnly`.
+Definitions: `viaTree`, `endsMenu`, `AxiomEndsOnly`.
 -/
 
 namespace SafeAgents

@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.OnRound
 import Trial.Examples.PowerCount
 
 /-!
-# Trial: A worked example in rounds: two humans, one robot, all levels of power as fractions
+# A worked example in rounds: two humans, one robot, all levels of power as fractions
 
 A model of the Round domain as a type (`RoundModel`), with two humans, one robot and three
 rounds, on which the levels of the EMPO chain are computed exactly at the count level.
@@ -32,7 +32,7 @@ The capability is the library's reference definition (`HumanModel.cap` at the im
 `gac_eq_table` after one Boolean check (`game_closed`); the count-level quantities are those of
 `Trial/Examples/PowerCount.lean`.  Every value was also computed outside Lean in exact
 fractions, by a direct recursion on the rounds, with the same results.  All statements are
-proved by kernel evaluation (`decide +kernel`); no `sorry`, no change to the library.
+proved by kernel evaluation (`decide +kernel`).
 
 Main results: `cap_val` (the table of `C_h^g(s)` at all states), `cap_s0_gA` to `cap_s0_gMid`;
 `countPower_one_h0`, `…_h1`, `countPower_two_h0`, `…_h1` (`X_h` for `ζ = 1, 2`);

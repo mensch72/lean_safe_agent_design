@@ -7,12 +7,12 @@ import Trial.Parallel.Clocks
 import Trial.Parallel.StuckEvent
 
 /-!
-# Trial: Two plays side by side: what holds between the product and its parts, and what fails
+# Two plays side by side: what holds between the product and its parts, and what fails
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
-file, unchanged, to `SafeAgents/Models/Domains/Parallel/Relations.lean`. What stays here (no
-`sorry` is left): the statements that were open then, among them (wave 11) five false ones, with the
-disproofs of the first four and the repairs.
+file, unchanged, to `SafeAgents/Models/Domains/Parallel/Relations.lean`. What stays here: the
+statements that were open then, among them five false ones, with the disproofs of the first four and
+the repairs.
 
 Specification: `notes/parallel-evolution.md`, Sections 1.3, 4 and 5, with ties by ruling 55: the
 events of two members of the Round domain with equal horizons tie at every round, so every event
@@ -31,7 +31,7 @@ of the product is one joint event of a round of each component, and only its end
   has the time in the state and event times).
 * Proved: `parA_sync_round` ((c1): one event of the product is one round of the synchronous
   product), `parA_sync_gac` ((c1′): the capabilities of pairs of reach goals agree).
-* **False as stated** (ruling 112, wave 11): the statements formerly named `parA_stateAt_prod`,
+* **False as stated** (ruling 112): the statements formerly named `parA_stateAt_prod`,
   `parA_statesAt_prod` ((c2), (c2′): the law at common times under product policies is the product
   of the components' laws), `parA_gac_pair_ge` ((PE1) on `parA`, over ℝ) and `parA_gac_decided`
   ((PE2) on `parA`) are the propositions `ParAStateAtProd`, `ParAStatesAtProd`, `ParAGacPairGe`,
@@ -40,8 +40,9 @@ of the product is one joint event of a round of each component, and only its end
   `Trial/Parallel/StuckEvent.lean`) has a component whose play ends with a sub-move: the product
   is terminal in the middle of that component's event, and the other component never moves again.
   The repairs add `WaypointBeforeEnd` of both forms: `parA_stateAt_prod_of_waypointEnd`,
-  `parA_statesAt_prod_of_waypointEnd`, `ParAGacPairGeOfWaypointEnd` (disproved), and the repair formerly named `parA_gac_decided_of_waypointEnd`.
-* **False as stated** (ruling 112, wave 11, round 5): that repair of (PE2) is the proposition
+  `parA_statesAt_prod_of_waypointEnd`, `ParAGacPairGeOfWaypointEnd` (disproved), and the repair
+  formerly named `parA_gac_decided_of_waypointEnd`.
+* **False as stated** (ruling 112): that repair of (PE2) is the proposition
   `ParAGacDecidedOfWaypointEnd`, disproved by `not_parAGacDecidedOfWaypointEnd`: a move of
   component 1 inside an event may have a wait (the time in the state does not ask it to have none),
   which the component weighs and the product does not (counter-model `parSGSubWaitCounter`, in

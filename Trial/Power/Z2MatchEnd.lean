@@ -2,13 +2,13 @@ import Trial.Power.LevelCEnd
 import Trial.Power.Z2MatchProof
 
 /-!
-# Trial: Individual and present power from axioms, composed only where capabilities multiply
+# Individual and present power from axioms, composed only where capabilities multiply
 
 The eight claims of `Trial/Power/LevelCEnd.lean` that use (I7-Z) or (P8-Z) hold only emptily: no
 individual power meets their hypotheses (`Trial/Power/Z2EmptyEnd.lean`).  This file states them with
 the variants (I7-Zm) (`AxiomI7ZMatch`, `AxiomI7ZSMMatch`) and (P8-Zm) (`AxiomP8ZMatch`,
 `AxiomP8ZSMMatch`) of `Trial/Power/Z2Match.lean`, which ask the equations only at the pairs of
-components that meet the conditions `ParMatchAt` (wave 12, second round of task S3TI).
+components that meet the conditions `ParMatchAt`.
 
 What changes against the claims with the suffix `End`:
 

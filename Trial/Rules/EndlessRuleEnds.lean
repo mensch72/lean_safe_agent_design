@@ -1,9 +1,9 @@
-import Trial.Rules.EndlessRule
+import SafeAgents.Rules.EndlessRule
 
 /-!
-# Where plays end, the rule for recurring situations is the rule that is known already (trial)
+# Where plays end, the rule for recurring situations is the rule that is known already
 
-`Trial/Rules/EndlessRule.lean` reads the note's rule for plays in which situations recur: the
+`SafeAgents/Rules/EndlessRule.lean` reads the note's rule for plays in which situations recur: the
 numbers of the metric are solutions of the recursions, and the rule computed from them gives the
 policy back (`OpenHier.Steady`). Where every play ends the numbers can be computed from the end, and
 a policy is consistent if the rule computed from them is the policy (`OpenHier.Consistent`).
@@ -12,8 +12,6 @@ a policy is consistent if the rule computed from them is the policy (`OpenHier.C
   the numbers of the metric, on every finite set that a play does not leave.
 * **`Steady.eq_metric`**: conversely the numbers of the new reading are those of the metric, and the
   policy is the rule computed from them.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

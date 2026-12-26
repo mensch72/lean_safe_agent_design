@@ -3,7 +3,7 @@ import Trial.Power.SMCounter
 import SafeAgents.Power.Axioms.SMFirstPWScaleClaim
 
 /-!
-# Trial: A stronger variant of the false claim on weighted present power is false too
+# A stronger variant of the false claim on weighted present power is false too
 
 The variants of `SMFirstTheoremPWeighted` and `SMFirstTheoremPWeightedScale`
 (`Trial/Power/SMLevels.lean`) with the reading (P4a) with the laws of the models
@@ -11,16 +11,13 @@ The variants of `SMFirstTheoremPWeighted` and `SMFirstTheoremPWeightedScale`
 asks less of the aggregate, so each variant of a claim gives the claim
 (`smFirstTheoremPWeighted_of_WF`, `smFirstTheoremPWeightedScale_of_WF`).
 `SMFirstTheoremPWeightedScale` and `SMFirstTheoremPWeightedScaleWF` were proved and moved verbatim
-to `SafeAgents/Power/Axioms/SMFirstPWScaleClaim.lean` (wave 11, S3SH).
+to `SafeAgents/Power/Axioms/SMFirstPWScaleClaim.lean` (S3SH).
 
 `SMFirstTheoremPWeightedWF` is refuted outright, given the named hypotheses Q1 and Q3
 (`not_smFirstTheoremPWeightedWF`): the objects `levelCEndGAC 1`, `smLdSumIP (levelCEndGAC 1) 1`
 and `smWLogSumPP (smLdSumIP (levelCEndGAC 1) 1) 1 1` meet every hypothesis, (P4a) with the laws
 of the models included (`smWLogSumPP_axiomP4aSMWF`), and so does the aggregate perturbed by
 `sin (π W)` (`axiomP4aSMWF_sinWeight`).
-
-The trial imports `SafeAgents.Power.Axioms.SMSuffP4` and `Trial.Power.SMCounter` (with it
-`Trial.Power.SMLevels`, for the claims); it has no `sorry`.
 -/
 
 namespace SafeAgents

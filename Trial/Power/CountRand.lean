@@ -2,12 +2,12 @@ import SafeAgents.Power.Axioms.CountDuration
 import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 
 /-!
-# Trial: The count where a move takes a random time: two rules, each from its own axiom
+# The count where a move takes a random time: two rules, each from its own axiom
 
 Step G5 of `notes/phase-a-g-semimarkov.md`, Section 5.5, on the rule of a state, as G3 is read in
 `SafeAgents/Power/Axioms/CountDuration.lean`: a state has a random wait, a finite family of pairs
 `(p, d)` (probability, duration), and the pairs `(q, x)` of its successors (aim probability,
-count). The definitions are meanings for review (plan rule 37); every theorem is proved.
+count). The definitions are meanings; every theorem is proved.
 
 * **The two kernels.** `eventRule`: the random wait is a chance event followed by sure waits, and
   the count is the mean of D-t over the wait; its kernel is `E a^(ζD) q^ζ` and its immediate term
@@ -24,8 +24,6 @@ count). The definitions are meanings for review (plan rule 37); every theorem is
   probability ½ each (`eventRule_ne_capRule`, strict Jensen), so Sure, Chance and Cap together
   force `ζ = 1` (`g5_exponent_one`). The variant `capMeanRule` (kernel of the capability rule,
   immediate term of the event rule; ruling 112) meets Sure but not Cap (`not_capMeanRule_cap`).
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

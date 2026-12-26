@@ -1,7 +1,7 @@
 import Trial.Levels.FamilyCountSum
 
 /-!
-# Trial: bounds of the count of a family (plan task 6.1)
+# Bounds of the count of a family (plan task 6.1)
 
 `FamilyContained.lean` bounds a value from both sides with a function that lies below, or above, one
 step of the joined system at every place. There a rank is asked, that is finite play across the

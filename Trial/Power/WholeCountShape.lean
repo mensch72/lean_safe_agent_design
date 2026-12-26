@@ -1,7 +1,7 @@
-import Trial.Power.WholeCountIff
+import SafeAgents.Power.WholeCountIff
 
 /-!
-# Trial: The form of a count while nothing is said on random waits and on the weight of an action
+# The form of a count while nothing is said on random waits and on the weight of an action
 
 The rivals of the note's count differ from it in two axioms: the reading of a random wait (V4), and
 whether the weight of an action is read as a volume (V1). This file says what the other axioms
@@ -12,8 +12,6 @@ leave open.
   weight `α` of the action, the volume `v` of the state and the law `μ` of the wait.
   `Trial/Power/WholeCountMean.lean` and `Trial/Power/WholeCountCopies.lean` determine `G` and `B`
   from the axioms of the rivals.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

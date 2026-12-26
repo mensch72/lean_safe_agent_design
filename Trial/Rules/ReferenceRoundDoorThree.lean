@@ -1,8 +1,8 @@
-import Trial.Rules.ConstrainedNumbers
+import SafeAgents.Rules.ConstrainedNumbers
 import Trial.Rules.ReferenceRoundDoor
 
 /-!
-# Trial: A reference that is the level that results can have three values, in a model in rounds
+# A reference that is the level that results can have three values, in a model in rounds
 
 The rule that uses its own long-term power as the reference (`own`), at the door of
 `Trial/Rules/ReferenceRoundDoor.lean`: a finite model of the Round domain, with the paper's metric
@@ -18,8 +18,7 @@ robot keeps the door open and with the least one it locks, up to 2 % (`round_gre
 floating point the solutions are `r ≈ −0.025, 0.195, 0.378` with the probabilities 0.982, 0.330 and
 0.0008 of locking.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. The definitions
-`doorRoundPar` and `doorRound` are for review.
+Definitions: `doorRoundPar` and `doorRound`.
 -/
 
 namespace SafeAgents.Constrained

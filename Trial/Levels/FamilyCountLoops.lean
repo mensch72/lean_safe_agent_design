@@ -1,7 +1,7 @@
 import Trial.Levels.FamilyCountSum
 
 /-!
-# Trial: a well posed family whose value is no count (plan task 6.1)
+# A well posed family whose value is no count (plan task 6.1)
 
 Where the description can lead back to where it was, the joined system of the count can have exactly
 one solution although the sum over the sequences of waypoints is infinite. The solution is then a

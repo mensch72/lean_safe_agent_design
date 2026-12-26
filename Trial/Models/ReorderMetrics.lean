@@ -2,7 +2,7 @@ import Trial.Models.ReorderClosure
 import SafeAgents.Power.Metrics
 
 /-!
-# Trial: linear metrics under reorderings of hidden sub-moves (plan task 4.4)
+# Linear metrics under reorderings of hidden sub-moves (plan task 4.4)
 
 The plan asks for the invariance "of the linear metrics".  The library's linear metric is
 `EventGameForm.linValue w σ cm κ cont`, whose contributions `cm` and factors `κ` may read every

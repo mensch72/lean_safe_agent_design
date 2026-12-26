@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.Objects
 import Trial.Parallel.Relations
 
 /-!
-# Trial: examples of the SemiMarkov domain (plan tasks 2.20 and 2.1 (b))
+# Examples of the SemiMarkov domain (plan tasks 2.20 and 2.1 (b))
 
 The specification is `notes/semi-markov-domain.md`, Sections 2.2, 6.4, 8.5 and 11.
 

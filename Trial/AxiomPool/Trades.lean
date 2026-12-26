@@ -1,7 +1,7 @@
 import Trial.AxiomPool.TwoWorlds
 
 /-!
-# Trades: who pays with later power for present power (trial, for review)
+# Trades: who pays with later power for present power
 
 Some humans gain power now, and power is lost later. Is it the same for the metric whether they lose
 **their own** later power or that of **others**? The axioms of this file ask this in several ways.
@@ -34,8 +34,7 @@ The verdicts of the other two orders are in `TradesLives.lean` and `TradesChance
 | `AxiomCrossNotBetter` | holds, with equality | exactly for `ξ ≥ η` | exactly for `ξ ≥ η` |
 | `AxiomCrossNeverBetter` | holds, with equality | exactly for `ξ = η` | exactly for `ξ = η = θ` |
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Trade`, `Trade.Level` and the axioms above.
+Definitions: `Trade`, `Trade.Level` and the axioms above.
 -/
 
 namespace SafeAgents

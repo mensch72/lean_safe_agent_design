@@ -1,7 +1,7 @@
 import Trial.AxiomPool.Stretches
 
 /-!
-# The pool of axioms: the future and own rates of discounting (trial, for review)
+# The pool of axioms: the future and own rates of discounting
 
 Axioms on sure courses of events, for every metric of long-term power, with numbers of humans. No
 axiom is required. `p` are the numbers of a metric: `ξ` over the humans, `η` over time, `r` the rate
@@ -27,7 +27,7 @@ meets the axiom whatever the own rates are, if it ignores a common first stay (`
 so does the metric of the published note. A metric that uses the own rates over the time of each
 life meets it exactly if `ξ = η` and all own rates are the same (`ownRates_iff`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. For review: the
+Definitions: the
 axioms, `oneRate` and `ownRates`.
 -/
 

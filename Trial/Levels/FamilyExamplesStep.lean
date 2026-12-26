@@ -2,7 +2,7 @@ import Trial.Levels.FamilyExamples
 import Trial.Levels.FamilyStep
 
 /-!
-# Trial: a fine model beneath one coarse step (plan task 6.1)
+# A fine model beneath one coarse step (plan task 6.1)
 
 `notes/model-families.md`, Section 6: at some steps of a coarse model (this state, this action) a
 finer model `M₁` says what happens. It starts from an entry law `ε` and stops at its exits; `φ`

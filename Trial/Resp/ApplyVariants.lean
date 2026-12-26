@@ -1,9 +1,9 @@
-import Trial.Resp.Apply
+import SafeAgents.Resp.Apply
 
 /-!
-# Trial: Which axioms the five measures of responsibility meet on our models
+# Which axioms the five measures of responsibility meet on our models
 
-`Trial/Resp/Apply.lean` transfers an axiom of the responsibility library from a measure to its
+`SafeAgents/Resp/Apply.lean` transfers an axiom of the responsibility library from a measure to its
 values on models.  This file applies the transfer to the variants for which the library proves the
 axiom over every linearly ordered field:
 

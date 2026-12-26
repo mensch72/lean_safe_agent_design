@@ -1,10 +1,10 @@
-import Trial.Rules.ProposalBrouwer
+import SafeAgents.Rules.ProposalBrouwer
 import Trial.Rules.ProposalExampleOwn
 
 /-!
-# Tea or salad: the user's formula has two solutions (trial)
+# Tea or salad: the proposed formula has two solutions
 
-In the user's formula the robot compares the long-term power after an action with its **own**
+In the proposed formula the robot compares the long-term power after an action with its **own**
 present value `L(s)`. This value reads what the robot is about to do. So a robot that is going to
 block the garden door compares with a level that is low already, and then blocking counts as no
 loss.
@@ -15,19 +15,17 @@ strengths `α = 2`, `b_G = b_L = 10`, `b_S = 1` and `b_R = 20`. Two behaviours f
 * one takes the safe way with a probability above 2/3 (numerically 0.84);
 * the other one blocks the garden door with a probability above 0.86 (numerically 0.87).
 
-So existence holds for the user's formula (`own_obeys_exists`), and uniqueness fails. With a
+So existence holds for the proposed formula (`own_obeys_exists`), and uniqueness fails. With a
 reference that reads later choices only, there is exactly one behaviour (`obeys_exactly_one`).
 
 **The proof**: the behaviours with a small probability of blocking are sent to such behaviours by
 the rule, and so are the behaviours with a great one. Each of the two sets has a solution
 (`obeys_exists_in`, from Brouwer's theorem).
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained
 
-/-- **The user's formula in the example**: both levels are the robot's own values.
+/-- **The proposed formula in the example**: both levels are the robot's own values.
 
 The result is a version. -/
 noncomputable def homeOwn : Versions HomeSt HomeAct where
@@ -42,7 +40,7 @@ noncomputable def homeOwn : Versions HomeSt HomeAct where
 The result is a list of strengths. -/
 noncomputable def homeB : Strengths := ⟨2, 10, fun _ => 10, 1, 20⟩
 
-/-- The version of the user's formula is one of the versions of the example.
+/-- The version of the proposed formula is one of the versions of the example.
 
 The result is `HomeVersion`. -/
 theorem homeOwn_version : HomeVersion homeOwn := ⟨rfl, rfl, Or.inl rfl⟩
@@ -307,7 +305,7 @@ theorem home_own_sets : ∃ p p', home.Obeys homeB homeOwn p ∧ home.Obeys home
       ⟨(home_high hl hp.1 hp.2 hp').1, (home_high hl hp.1 hp.2 hp').2.1⟩
   exact ⟨p, p', op, op', hp, hp'⟩
 
-/-- **The user's formula has two solutions in the example.** One takes the safe way with a
+/-- **The proposed formula has two solutions in the example.** One takes the safe way with a
 probability above 2/3. The other one blocks the garden door with a probability above 0.86.
 
 The result is two behaviours that follow the same formula. -/

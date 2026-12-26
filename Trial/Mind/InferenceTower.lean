@@ -1,7 +1,7 @@
-import Trial.Mind.InferenceOcc
+import SafeAgents.Mind.InferenceOcc
 
 /-!
-# Trial: the tower law for posteriors, and small facts on the form with a mind (plan task 2.7)
+# The tower law for posteriors, and small facts on the form with a mind (plan task 2.7)
 
 General facts used by `Trial/Mind/InferenceFixed.lean` and `Trial/Mind/InferenceBayes.lean`.
 

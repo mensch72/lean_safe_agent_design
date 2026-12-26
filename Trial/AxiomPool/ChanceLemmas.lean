@@ -1,7 +1,7 @@
 import Trial.AxiomPool.Orders
 
 /-!
-# The pool of axioms: tools for the axioms on chance and time (trial)
+# The pool of axioms: tools for the axioms on chance and time
 
 Lemmas that `Chance.lean`, `Recursion.lean` and `OverTime.lean` share. This file states no axiom of
 the pool.
@@ -13,9 +13,8 @@ the pool.
   `thc_streams`).
 * **Exchange of two steps**: two neighbouring steps with the same exponent may change places
   (`htc_eq_thc` for `ξ = η`, `tch_eq_thc` for `ξ = θ`).
-* **Labelled players** (`players`, `Trial/Basics.lean`), for axioms that follow each human through
-  two models.
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
+* **Labelled players** (`players`, `SafeAgents/Models/Basics.lean`), for axioms that follow each
+  human through two models.
 -/
 
 namespace SafeAgents

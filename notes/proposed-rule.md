@@ -1,12 +1,12 @@
-# One formula for a robot that assists and holds back (trial, for review)
+# One formula for a robot that assists and holds back
 
 Written 26 December 2026 (wave 12). Sources: rulings 86, 88 to 92, 118 and 119 of `DECISIONS.md`.
-Files: `Trial/Rules/Proposal*.lean`, namespace `SafeAgents.Constrained`; the header of
-`Proposal.lean` says what is where. For Section 8: `Trial/Rules/StepRule.lean`,
-`Trial/Rules/Hier*.lean` and `Trial/Power/HierUnder.lean`. Nothing here is adopted. Versions stand
-side by side; the note does not recommend one (ruling 119).
-Tags: **[Lean]** proved in Lean with the standard axioms and no `sorry`; **[by hand]**;
-**[numerically]** computed in floating point; **[open]**.
+Files: `Rules/Proposal*.lean` in `SafeAgents/` and `Trial/`, namespace `SafeAgents.Constrained`; the
+header of `SafeAgents/Rules/Proposal.lean` says what is where. For Section 8:
+`SafeAgents/Rules/StepRule.lean`, `Rules/Hier*.lean` in `SafeAgents/` and `Trial/` and
+`SafeAgents/Power/HierUnder.lean`. Nothing here is adopted. Versions stand side by side; the note
+does not recommend one (ruling 119). Tags: **[Lean]** proved in Lean with the standard axioms and no
+`sorry`; **[by hand]**; **[numerically]** computed in floating point; **[open]**.
 
 ## 1. The wish
 
@@ -329,12 +329,12 @@ one state only the law on the menu is unknown. So Brouwer's theorem is needed in
 only, also if there are infinitely many states. In Lean the second theorem asks for finitely many
 actions in all, and not only on each menu; the argument needs the latter only **[by hand]**.
 
-**What a whole play can cost.** The bounds of Section 6 hold here too (`Trial/Rules/HierPlay.lean`).
-An action keeps everything if it meets the conditions of Section 6, with the value `Q_r(s,a)` in the
-place of the expected level `L` (`HierProposal.KeepsAll`). Suppose that in every situation where the
-robot chooses some action does so, that there are at most `n` actions, and that at most `k(s)`
-choices are still to come in `s`; the rank of the hierarchy is such a number
-(`OpenHier.choices_rank`). Let `C = α·U + ln n`. Then **[Lean]**:
+**What a whole play can cost.** The bounds of Section 6 hold here too
+(`SafeAgents/Rules/HierPlay.lean`). An action keeps everything if it meets the conditions of Section
+6, with the value `Q_r(s,a)` in the place of the expected level `L` (`HierProposal.KeepsAll`).
+Suppose that in every situation where the robot chooses some action does so, that there are at most
+`n` actions, and that at most `k(s)` choices are still to come in `s`; the rank of the hierarchy is
+such a number (`OpenHier.choices_rank`). Let `C = α·U + ln n`. Then **[Lean]**:
 
 * if `r(s) ≥ L(s)` and `m(s) ≤ M(s)`, the expected shortfalls of the present goal, the fall of `L`
   until the edge, the expected changes of `M` at the moves, and `P(harm) − V(s)`, each times its
@@ -358,12 +358,12 @@ robot's own levels as references, and all weighted losses are together at most `
 (`HierExample.long_keeps`, `.kept` in `Trial/Rules/HierPlayExample.lean` **[Lean]**).
 
 **What the humans may do.** The readings of `ρ` that do not use the robot's prediction (Section 5)
-exist on a hierarchy, too (`Trial/Rules/HierPeople.lean`, `HierWorst.lean`, `HierWorstRule.lean`).
-For each situation a list says what the humans may do during the next move, and for each entry there
-is a law of the duration and the landing (`Reactions`). What they really do may be random. It may
-depend on everything that has happened, the durations included, and on the robot's present action
-(`HierPeople`). A hand-over is not their choice; its law is the one of the hierarchy. For every
-policy of the robot **[Lean]**:
+exist on a hierarchy, too (`SafeAgents/Rules/HierPeople.lean`, `HierWorst.lean`,
+`HierWorstRule.lean`). For each situation a list says what the humans may do during the next move,
+and for each entry there is a law of the duration and the landing (`Reactions`). What they really do
+may be random. It may depend on everything that has happened, the durations included, and on the
+robot's present action (`HierPeople`). A hand-over is not their choice; its law is the one of the
+hierarchy. For every policy of the robot **[Lean]**:
 
 * `Γ(s) + E Σ ρ₁ ≤ P(harm) ≤ W(s) + E Σ ρ₂`, whatever the humans do, where `ρ₁` is the reading with
   help and `ρ₂` reading 3 (`OpenHier.helped_le_play`, `.play_le_worst`);
@@ -385,9 +385,9 @@ play can reach finitely many situations only (`OpenHier.exists_closed`). So it i
 rounds: one round is one move, or one hand-over, in which nobody has a choice (`OpenHier.rounds`).
 The durations are left out, since none of the readings depends on them. What the robot can guarantee
 is the same in both, and so are the contributions of all actions; a hand-over contributes nothing
-(`Trial/Rules/HierRounds.lean`, `HierDegree.lean`). In the tree of the play (`OpenHier.playTree`)
-the sum of the contributions along the way to a node, for example to an end, is the backward degree
-of responsibility of the robot for the harm in the library `Responsibility`:
+(`SafeAgents/Rules/HierRounds.lean`, `HierDegree.lean`). In the tree of the play
+(`OpenHier.playTree`) the sum of the contributions along the way to a node, for example to an end,
+is the backward degree of responsibility of the robot for the harm in the library `Responsibility`:
 
 * the contributions with help give variant 1 (`helped_degree`),
 * reading 3 gives variant 2 (`worst_degree`),
@@ -482,7 +482,7 @@ will do later, the two charges differ by a number that is the same for all actio
 
 ### 9.2 Several overseers
 
-Files: `Trial/Rules/Losses.lean`, `ProposalPlus.lean`, `Overseers*.lean`.
+Files: `Trial/Rules/Losses.lean`, `ProposalPlus.lean`, `Trial/Rules/Overseers*.lean`.
 
 Several humans `o` may be able to stop the robot. Let `M_o(s)` measure what overseer `o` cannot
 prevent alone, if everybody else acts as the model predicts (`Proposal.unpreventedBy`). An action
@@ -669,11 +669,12 @@ in a play, `n` at least the number of actions in a situation, and `C` as in the 
 The axioms of Section 9.1 are about plays in rounds. Those of Sections 9.2 and 9.3 speak of a list
 of numbers or of one choice, so they need no model.
 
-## 10. Open, and for review
+## 10. Open points, and the definitions that carry meaning
 
-* **[open]** Which version of `r`, `m` and `ρ`, and which strengths: nothing is chosen.
-* **[open]** With the own values: which sentence is to pick one of several solutions. Several
-  sentences do (Section 6); none is chosen.
+* The versions of `r`, `m` and `ρ` stand side by side and the strengths are parameters: nothing is
+  chosen (rulings 118 and 123).
+* With the own values there may be several solutions. Several sentences pick one of them (Section
+  6); they stand side by side, too.
 * **[open]** Several harms with the readings that ask what the humans may do; on a hierarchy of
   models the axioms for several harms, and overseers of whom one is enough or who act together.
   Several principals: what a person can gain by exaggerating over a whole play. Situations that
@@ -686,13 +687,14 @@ of numbers or of one choice, so they need no model.
   waypoints, and its chance also counts the discount of the present move. The other quantities have
   the same form; assistance differs by the factor of one round's discount **[by hand]**.
 * The belief is a function of the state. That it follows Bayes' rule is not demanded in Lean.
-* For review: the data (`Proposal`, `Proposal.Ok`), each quantity of Section 4, the floor `ε`, what
-  the humans may do (`Proposal.May`), the readings that use it, and how the humans behave (`People`,
-  `Proposal.Within`, `Proposal.harmIf`), the two trees of a play, "keeps everything"
-  (`Proposal.KeepsAll`), the example, the way to pick a solution (`Pick`, `Proposal.Picked`,
-  `StepRule.Picked`), the unrolled hierarchy (`Hierarchy.under`, `OpenHier`), the data on a
-  hierarchy (`HierProposal`), the bounds there (`OpenHier.playSum`, `.endMean`, `.Choices`,
-  `HierProposal.KeepsAll`), and what the humans may do there (`Reactions`, `HierPeople`,
+* Definitions that carry meaning (`notes/readings.md`, Section 5, says of the main ones what each
+  says and which other versions there are): the data (`Proposal`, `Proposal.Ok`), each quantity of
+  Section 4, the floor `ε`, what the humans may do (`Proposal.May`), the readings that use it, and
+  how the humans behave (`People`, `Proposal.Within`, `Proposal.harmIf`), the two trees of a play,
+  "keeps everything" (`Proposal.KeepsAll`), the example, the way to pick a solution (`Pick`,
+  `Proposal.Picked`, `StepRule.Picked`), the unrolled hierarchy (`Hierarchy.under`, `OpenHier`), the
+  data on a hierarchy (`HierProposal`), the bounds there (`OpenHier.playSum`, `.endMean`,
+  `.Choices`, `HierProposal.KeepsAll`), and what the humans may do there (`Reactions`, `HierPeople`,
   `OpenHier.play`, `.worst`, `.helped`, `.riskRise`, `Reactions.Predicts`), the play on a hierarchy
   as one in rounds (`OpenHier.rounds`, `.playTree`, `.choicesTo`), what the robot is charged with
   for several harms (`Proposal.AddsUp`, `.LeastFree`, `.FreeFor`, `Harms`, `totalDamage`,

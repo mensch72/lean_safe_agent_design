@@ -1,11 +1,11 @@
 import Trial.Power.RelabelModels
-import Trial.Power.TrajCount
+import SafeAgents.Power.TrajCount
 import SafeAgents.Power.RelabelWaypoint
 
 /-!
-# Trial: the weighted trajectory count is invariant under relabelling (plan task 3.3)
+# The weighted trajectory count is invariant under relabelling (plan task 3.3)
 
-The count of the general layer, `HumanModel.trajCount` of `Trial/Power/TrajCount.lean` (the
+The count of the general layer, `HumanModel.trajCount` of `SafeAgents/Power/TrajCount.lean` (the
 solution of `V = 1 + K_h V` for the count kernel at the finest resolution, plan task 3.2 (b)),
 has the states as aims.  A relabelling of the model therefore renames the aims along the
 bijection of the states itself.  Renamed here: movers, event types, information states, actions,

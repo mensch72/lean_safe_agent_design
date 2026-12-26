@@ -1,14 +1,14 @@
-import Trial.AxiomPool.ChannelsNumbers
+import SafeAgents.AxiomPool.ChannelsNumbers
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 /-!
-# The pool of axioms without goals: chance, seen and unseen (trial, for review)
+# The pool of axioms without goals: chance, seen and unseen
 
 | Axiom | the note's metric, for `ζ > 0` | another version |
 |---|---|---|
 | `AxiomAverage` | holds exactly for `ζ ≥ 1` | |
 | `AxiomAverageBits` | fails | |
-| `AxiomUncertainPower` (`Others.lean`) | holds exactly for `ζ ≥ 1` (`uncertain_iff`) | |
+| `AxiomUncertainPower` (`SafeAgents/AxiomPool/Others.lean`) | holds exactly for `ζ ≥ 1` (`uncertain_iff`) | |
 | `AxiomChanceSeen` | holds | fails for the number of reachable outcomes |
 | `AxiomChanceSeenBits` | fails | |
 | `AxiomProportion` | holds exactly for `ζ ≥ 1` | |
@@ -25,8 +25,7 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Basic
   times `ε`.** The constant may depend on the outcomes, the volumes and the times, but not on the
   chances.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `chanceSeen`, the axioms.
+Definitions: `chanceSeen`, the axioms.
 -/
 
 namespace SafeAgents

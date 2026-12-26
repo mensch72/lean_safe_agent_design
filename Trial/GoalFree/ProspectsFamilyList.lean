@@ -1,7 +1,7 @@
 import Trial.GoalFree.ProspectsFamilyAxioms
 
 /-!
-# The family of metrics for random times meets its list of axioms (trial, for review)
+# The family of metrics for random times meets its list of axioms
 
 `ProspectsFamily.lean` has for each order `β` between 0 and 1 a metric on prospects, where delays
 are random and plans may fail. This file adds `ζ` times the individual power for the order 1, and
@@ -14,7 +14,7 @@ prospects.
   that is seen it takes the mean of order `β` of the numbers of options.
 * **`prospectFamily_toProspect`**: on situations it is `familyPower β ζ r`.
 
-**Status**: proved with the standard axioms only; no `sorry`. Definition for review:
+Definition:
 `prospectFamily`.
 -/
 
@@ -251,7 +251,7 @@ theorem disc_toProspect {S : Situation} (hS : S.Ok) (s : ℝ) (a : S.menu.Opt) (
   rw [meanDisc_smul, meanDisc_dirac, ENNReal.toReal_mul, ENNReal.toReal_ofReal (law_nonneg hS y a),
     ENNReal.toReal_ofReal (Real.exp_pos _).le, mul_comm]
 
-/-- on situations the greatest sum is that of `Orders.lean`.
+/-- on situations the greatest sum is that of `SafeAgents/GoalFree/Orders.lean`.
 
 * `α`, `z`, `s`: a number (implicit)
 * `hS`, `hs`, `hα`, `hz`: `S.Ok`; `0 ≤ s`; `0 < α`; `0 ≤ z`
@@ -281,7 +281,7 @@ theorem bestSum_toProspect {S : Situation} (hS : S.Ok) {α z s : ℝ} (hs : 0 �
     exact (e (fun i => i) hp.1).ge.trans
       (hS.toProspect.rowSum_le hs hα hz (J := S.menu.Opt) (fun i => i) hp)
 
-/-- **On situations the family on prospects is the family of `Family.lean`.**
+/-- **On situations the family on prospects is the family of `SafeAgents/GoalFree/Family.lean`.**
 
 * `β`: the order of the mean after a seen lot, meant to be positive and at most 1 (implicit)
 * `ζ`: how strongly unreliable outcomes are discounted (implicit)

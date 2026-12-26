@@ -1,11 +1,11 @@
-import Trial.Rules.ProposalBounds
+import SafeAgents.Rules.ProposalBounds
 
 /-!
-# Trial: What the robot is charged with for a harm: axioms that single out one measure
+# What the robot is charged with for a harm: axioms that single out one measure
 
-`Trial/Rules/Proposal.lean` has several readings of the robot's contribution to a harm. The first
-one (`harmLeast`) is the rise of the least probability of harm that the robot can still reach. This
-file says which axioms single it out, and what other measures one gets if an axiom is changed.
+`SafeAgents/Rules/Proposal.lean` has several readings of the robot's contribution to a harm. The
+first one (`harmLeast`) is the rise of the least probability of harm that the robot can still reach.
+This file says which axioms single it out, and what other measures one gets if an axiom is changed.
 
 **Damage.** Instead of one set of harmful end states take a number `h(s)` for each end state `s`,
 the *damage*. A set of harmful end states is the damage that is 1 in the set and 0 outside. Several
@@ -31,8 +31,6 @@ if it takes `a` at `s`. Three axioms on it:
 
 So the readings differ in one axiom: with which behaviour is the robot compared, the best that it
 could still do, or a given one? Nothing is chosen here.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

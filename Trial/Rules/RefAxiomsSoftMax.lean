@@ -2,7 +2,7 @@ import Trial.Rules.RefAxiomsJoin
 import Trial.Rules.RefAxiomsMap
 
 /-!
-# The soft maximum, the best and the worst action meet the two-step axioms (trial)
+# The soft maximum, the best and the worst action meet the two-step axioms
 
 First part of the characterisation of the soft maximum as a reference
 (`Trial/Rules/RefAxiomsTwoSteps.lean`), with the axioms of `Trial/Rules/RefAxioms.lean`.
@@ -15,7 +15,7 @@ First part of the characterisation of the soft maximum as a reference
   on two levels (`JoinOn` of `Trial/Rules/RefAxiomsJoin.lean`) that builds up the reference of a
   menu action by action. That a single action has its own level as the reference follows.
 
-**Status**: proved with the standard axioms only; no `sorry`. New definition: `JoinData`, a device
+New definition: `JoinData`, a device
 of the proof.
 -/
 

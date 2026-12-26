@@ -1,7 +1,7 @@
 import Trial.AxiomPool.OverTime
 
 /-!
-# The pool of axioms: stretches of time (trial, for review)
+# The pool of axioms: stretches of time
 
 Axioms on sure courses of events, for every metric of long-term power, with numbers of humans. No
 axiom is required. `p` are the numbers of a metric: `ξ` over the humans, `η` over time, `r` the rate
@@ -14,7 +14,7 @@ first look at the time of each life, `timeChanceHumans` and `timeHumansChance`.
 | `AxiomExchangeTimes`, stays of the same duration | fails | fails |
 | `AxiomStretch`: a stretch that no human alone can tell apart | exactly if `ξ = η` | holds |
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. For review: the
+Definitions: the
 axioms, `after`, `duration` and `discLength`.
 -/
 

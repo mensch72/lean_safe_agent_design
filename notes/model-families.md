@@ -592,7 +592,7 @@ Files in `Trial/Levels/`: `Family.lean`, `FamilyStep.lean`, `FamilyPosed.lean`,
 `FamilyCycle.lean`, `FamilyConsistent.lean`, `FamilyMean.lean`, `FamilyContained.lean`,
 `FamilySide.lean` (first round); `FamilyData*.lean` (Section 9.3), `FamilyCount*.lean` (Sections
 7.6 and 9.9), `FamilyCompound*.lean` (Section 9.10), `FamilyExamples*.lean` (Section 9.11) (second
-round). It is trial code, and its definitions are for review. What this section states is proved
+round). What this section states is proved
 there, unless it is marked `[by hand]` or `[open]`.
 
 ### 9.1 The objects, and what is a choice
@@ -743,7 +743,7 @@ link in use; and a bracket, which is a set of possibilities in the sense of Sect
   refinement with their verdicts. One of them, (H1), fails because the goals that end inside a
   step are new.
 - `[open]` Error bounds for a family that is consistent up to ε. For one map on a part of the states
-  there are bounds in `Trial/Analyst/Partial.lean`.
+  there are bounds in `SafeAgents/Analyst/Partial.lean`.
 - `[open]` The rule of a metric is here a function of the place. A rule that depends on the past,
   for example "stay in the model that was entered last", needs that model in the place, as the
   family already has it, or a longer record.

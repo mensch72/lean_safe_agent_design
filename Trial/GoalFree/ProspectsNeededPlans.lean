@@ -1,7 +1,7 @@
-import Trial.GoalFree.ProspectsCount
+import SafeAgents.GoalFree.ProspectsCount
 
 /-!
-# Trial: Power without goals, random times: that further plans do not lower power is needed
+# Power without goals, random times: that further plans do not lower power is needed
 
 The axiom `Prospect.AxiomMorePlans` says that a plan adds nothing if some mixture of the other plans
 reaches every outcome no later and no less surely. Of the axioms on prospects it is the only one
@@ -27,8 +27,7 @@ On situations, where the time to an outcome is fixed, this metric is the note's 
 and `AxiomMorePlans` holds there [by hand]. So the part of the axiom that the example violates is
 the one that compares times.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `IsTimeWeight`, `Prospect.atOnce`, `squareDisc`.
+Definitions: `IsTimeWeight`, `Prospect.atOnce`, `squareDisc`.
 -/
 
 namespace SafeAgents
@@ -41,7 +40,7 @@ namespace GoalFree
 
 /-! ### Weights of a law of the time -/
 
-/-- **A weight of the law of a time** (for review): it says how much an outcome counts that comes
+/-- **A weight of the law of a time**: it says how much an outcome counts that comes
 after a random time, or not at all. The mass of the law is the chance that the outcome comes.
 
 * `F`: the weight, a number for each law
@@ -182,8 +181,8 @@ theorem ProspectAxioms.atOnce {X : Prospect → ℝ} (hX : ProspectAxioms X) (hF
 
 /-! ### The square of the mean discount -/
 
-/-- **The chance that the outcome comes, times the square of the mean discount given that it comes**
-(for review): `q · E[e^(−r D) | it comes]²`, with `q` the chance that it comes. An example only.
+/-- **The chance that the outcome comes, times the square of the mean discount given that it
+comes**: `q · E[e^(−r D) | it comes]²`, with `q` the chance that it comes. An example only.
 
 * `r`: the rate
 * `μ`: the law of the time; `q` is its mass

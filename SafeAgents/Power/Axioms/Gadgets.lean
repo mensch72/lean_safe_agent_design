@@ -3,7 +3,7 @@ import SafeAgents.Models.Domains.Operations
 /-!
 # Two operations of the corrected forms of the axioms
 
-The corrected forms of the composition and delay axioms (the user's review of 13 December 2026) need
+The corrected forms of the composition and delay axioms need
 two operations on `RoundModel` that `SafeAgents/Models/Domains/Operations.lean` does not have. They
 are defined here, beside the axioms that use them, with their closure lemmas `prodStatic_wf` and
 `gadget_wf` (Phase A, step R0 of `notes/phase-a-gac-ip.md`, Section 9).

@@ -1,7 +1,7 @@
 import Trial.Steer.EventSteer
 
 /-!
-# Trial: the note's sequential model with goals read event by event (ruling 52; task 4.5)
+# The note's sequential model with goals read event by event (ruling 52; task 4.5)
 
 In the image `LayeredModel.toGame` of the sequential model of the steerability note each event has
 one robot move, the last one, and no event is cut in the middle.  So goals read event by event have
@@ -11,7 +11,7 @@ there the capabilities of the note's goals:
 * `eventCap_toGame_greedy`: under the note's greedy overseer it is `capExactGreedy`.
 * `eventSteerCountAt_toGame`: the same for the steerability in count form.
 
-By `capExact_eq_capNote` and `capExactGreedy_eq_capGreedy` (`Trial/Steer/SequentialExact.lean`)
+By `capExact_eq_capNote` and `capExactGreedy_eq_capGreedy` (`SafeAgents/Steer/SequentialExact.lean`)
 these are the note's capabilities (11) and (12), under the hypotheses stated there, so that
 Proposition 3 of the note applies to the new goals as it stands, with the note's greedy overseer.
 This overseer prepares the next cell already in the event in which the current cell is tested; that

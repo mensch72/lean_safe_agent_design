@@ -1,9 +1,9 @@
 import Trial.GoalFree.Bent
-import Trial.GoalFree.BetweenFirst
-import Trial.GoalFree.Family
+import SafeAgents.GoalFree.BetweenFirst
+import SafeAgents.GoalFree.Family
 
 /-!
-# The whole family as Klyubin's empowerment with chances changed at a price (trial, for review)
+# The whole family as Klyubin's empowerment with chances changed at a price
 
 `power_bent` (`Trial/GoalFree/Bent.lean`) shows that `ζ` times the individual power is the greatest
 `regKlyubin ζ r` over all changes of the chances, if each bit of change costs `ζ`. This file
@@ -23,10 +23,9 @@ runs from 0 to 1. So the number `β` can be read as a price for luck.
 The best change is explicit. With a best law `p` on the plans, `t = (1 + (ζ − 1) β) / (1 − β)`, the
 weights `u_y` and `B_y = ∑_j p_j M_j(y)^t`, a plan that is drawn gets the chances
 `M_i(y)^t u_y^β B_y^(−β)`, divided by their sum. The first-order condition of
-`Trial/GoalFree/BetweenFirst.lean` says that this sum is the same for all plans that are drawn.
+`SafeAgents/GoalFree/BetweenFirst.lean` says that this sum is the same for all plans that are drawn.
 
-**Status**: proved with the standard axioms only; no `sorry`. The definition `bentValues` is for
-review.
+Definition: `bentValues`.
 -/
 
 namespace SafeAgents

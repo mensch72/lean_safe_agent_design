@@ -2,7 +2,7 @@ import Trial.Power.RandNeededCountRivals
 import Trial.Power.RandNeededSteady
 
 /-!
-# Trial: which examples for sure waits do not carry over to waits with any law
+# Which examples for sure waits do not carry over to waits with any law
 
 For sure waits each axiom on the count has an example that meets all the others
 (`WholeCountExcept.lean`, `WholeMetricRival.lean`). Most of them carry over to random times
@@ -21,8 +21,6 @@ For sure waits each axiom on the count has an example that meets all the others
   probability of arrival is the same, the old example is one again (`likelier_needed_sameMass`).
   Without the axiom that halving a chance costs one bit, a count in which chance plays no role is
   one (`likelier_needed_alone`).
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

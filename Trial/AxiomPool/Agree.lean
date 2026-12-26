@@ -2,7 +2,7 @@ import Trial.AxiomPool.Compare
 import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 
 /-!
-# When the three orders agree, and two inequalities (trial, for review)
+# When the three orders agree, and two inequalities
 
 * `Same L L'`: two metrics give the same number for every probability law on courses and every
   population with somebody in it.
@@ -17,8 +17,7 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Pow
   lowers `∑ ω 2^(−ξ x)`. `spread_lt`: of two pairs with the same sum the one further apart has the
   larger sum of a strictly convex function.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Same`, `LivesSure`.
+Definitions: `Same`, `LivesSure`.
 -/
 
 namespace SafeAgents

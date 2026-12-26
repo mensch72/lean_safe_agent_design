@@ -1,10 +1,11 @@
-import Trial.GoalFree.OptionsMean
+import SafeAgents.GoalFree.OptionsMean
 
 /-!
-# The entropy-regularised version of Klyubin's empowerment: further axioms (trial, for review)
+# The entropy-regularised version of Klyubin's empowerment: further axioms
 
-`OptionsMean.lean` and `RegUnique.lean` say which axiom separates `ζ · power ζ r` from `regKlyubin ζ
-r`. Here are the verdicts on the other axioms of `Situations.lean` and `Differences.lean`.
+`SafeAgents/GoalFree/OptionsMean.lean` and `RegUnique.lean` say which axiom separates `ζ · power ζ
+r` from `regKlyubin ζ r`. Here are the verdicts on the other axioms of `Situations.lean` and
+`Differences.lean`.
 
 **A fair lot in the place of a choice.** `regKlyubin_coin_le`, `regKlyubin_coin_eq_iff`: it costs
 the regularised version at least `ζ`, and exactly `ζ` only if both situations have the same value.
@@ -30,7 +31,7 @@ numbers; they differ where chance is averaged, and on a further plan that is now
 `not_unsteered_menuVersion`: the version for menus, which treats all outcomes alike, fails the first
 axiom for `ζ > 1`. This is why `regKlyubin` takes the entropy relative to the volumes.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. No new definitions.
+No new definitions.
 -/
 
 namespace SafeAgents

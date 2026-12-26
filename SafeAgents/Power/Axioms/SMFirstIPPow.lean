@@ -9,8 +9,8 @@ The claims `FindingI6aPowerSM` and `FindingI6dPowerSM` of `Trial/Power/SemiMarko
 continuous with `f 0 = 0`, and `F` continuous and strictly increasing on the positive reals
 only: it does not ask `f` increasing.  So `f x = −(x − x²)²`, which is not positive, with
 `F z = max z 0`, gives the zero individual power, for which (I6a) and (I6d) hold emptily (their
-premise compares two powers strictly).  This file has the objects and the facts that the trial
-file needs.
+premise compares two powers strictly).  This file has the objects and the facts for this
+counterexample.
 
 ## What is here
 

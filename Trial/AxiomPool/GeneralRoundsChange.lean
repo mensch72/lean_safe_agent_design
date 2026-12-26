@@ -1,8 +1,8 @@
 import Trial.AxiomPool.ChannelsMixtures
-import Trial.AxiomPool.GeneralRounds
+import SafeAgents.AxiomPool.GeneralRounds
 
 /-!
-# The pool of axioms without goals: a small change of the chances of a game (trial, for review)
+# The pool of axioms without goals: a small change of the chances of a game
 
 `ChannelsMixtures.lean` states for a choice in one round that a small change of the chances changes
 power by little. Here the chances of all rounds of a game change.
@@ -19,8 +19,7 @@ power by little. Here the chances of all rounds of a game change.
 Every game has a form (`GameForm.exists_form`), and the axiom implies the one for one round
 (`AxiomProportionRounds.oneRound`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `GameForm`, `GameForm.Chances`, `GameForm.tree`, `GameForm.Near`, the axiom.
+Definitions: `GameForm`, `GameForm.Chances`, `GameForm.tree`, `GameForm.Near`, the axiom.
 -/
 
 namespace SafeAgents

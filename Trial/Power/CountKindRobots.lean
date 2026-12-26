@@ -1,7 +1,7 @@
 import SafeAgents.Power.Axioms.CountGraph
 
 /-!
-# Trial: Several robots that act at once count as one robot with joint actions
+# Several robots that act at once count as one robot with joint actions
 
 Question B4 for events of different kinds within one model (step (g) of
 `notes/phase-a-g-semimarkov.md`, Section 5): a round in which `m` robots act at once. The robots
@@ -15,9 +15,6 @@ actions, as for the humans, so no new kind of model is needed.
   that under the product of the robots' policies (`robots_stepLaw`). So robots that act at once are
   one robot with joint actions, and one event. Robots that act one after the other are two
   sub-rounds (`Trial/Power/CountKindSplit.lean`).
-
-**Status**: every claim is proved in Lean, with the standard axioms only; the definition is for
-review.
 -/
 
 namespace SafeAgents

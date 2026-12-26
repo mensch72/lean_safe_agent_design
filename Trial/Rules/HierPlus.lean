@@ -1,12 +1,12 @@
-import Trial.Rules.HierPlay
+import SafeAgents.Rules.HierPlay
 import Trial.Rules.Losses
 import Trial.Rules.ProposalPlus
 
 /-!
 # The proposed rule with further parts, on a hierarchy of models
 
-The rule of `Trial/Rules/HierProposal.lean` with one further cost `extra(s,a)`, which may itself be
-a sum (as `Trial/Rules/ProposalPlus.lean` in rounds):
+The rule of `SafeAgents/Rules/HierProposal.lean` with one further cost `extra(s,a)`, which may
+itself be a sum (as `Trial/Rules/ProposalPlus.lean` in rounds):
 
     score(s,a) = the score of the rule − extra(s,a).
 
@@ -26,7 +26,7 @@ the greatest one, what an overseer who counts cannot prevent stays bounded over 
 everything in every situation, that the levels are at most the present values, and that no
 hand-over raises `M_o` on average.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Nothing is adopted.
+Nothing is adopted.
 -/
 
 namespace SafeAgents

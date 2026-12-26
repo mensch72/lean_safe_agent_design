@@ -158,8 +158,8 @@ example a coarse level of the analyst.
   (`gac_error_le_comp`, `capCount_error_le_comp`). An exact level contributes 0
   (`Commutes.near_zero`). At one number of events, the bound for the sum of two tolerances is at
   most the sum of the two bounds (`errBound_add_le`).
-* A lumped level of `Trial/Levels/Hierarchy.lean` is an interpretation map that commutes, if a cell
-  determines draws and landings up to cells, the flags and the waiting times
+* A lumped level of `SafeAgents/Levels/Hierarchy.lean` is an interpretation map that commutes, if a
+  cell determines draws and landings up to cells, the flags and the waiting times
   (`lumpMap_commutesOpen`). The macro models of the same file are not covered: one move of theirs
   stands for several.
 

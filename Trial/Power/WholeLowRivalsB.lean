@@ -1,7 +1,7 @@
 import Trial.Power.WholeLowWorstRule
 
 /-!
-# Trial: two more clauses on long-term power that do not follow from the others
+# Two more clauses on long-term power that do not follow from the others
 
 | Clause of `WholeLowGen.lean` | A rule that meets only the others |
 |---|---|
@@ -15,8 +15,6 @@ import Trial.Power.WholeLowWorstRule
 Two lemmas say which clauses see little of a rule: four of them see its values of sure moves only
 (`LowClause.holds_of_sure`), and seven see moves with one sure wait only
 (`LowClause.holds_of_oneWait`).
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

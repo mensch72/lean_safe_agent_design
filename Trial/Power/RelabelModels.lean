@@ -5,7 +5,7 @@ import SafeAgents.Models.Domains.RoundCopy
 import SafeAgents.Power.Axioms.PaperGAC
 
 /-!
-# Trial: relabelling of profiles, joint policies, goal sets, records and world models (task 3.3)
+# Relabelling of profiles, joint policies, goal sets, records and world models (task 3.3)
 
 The second trial file of plan task 3.3, after `Trial/Power/Relabel.lean` (signatures, game
 forms, state policies).  A relabelling of a whole model renames, besides the signature and the
@@ -24,7 +24,7 @@ The candidate axiom on abstract objects of level C is `AxiomRelabelC`; the paper
 it for every rule family that is invariant under relabelling (`paperGAC_axiomRelabelC`), in
 particular for the paper's family (`RuleFamily.paper_relabelInvariant`).
 
-## Choices to revisit (for review)
+## Choices to revisit
 
 * Profiles, joint policies and the importance are carried **entry by entry**, as the laws of the
   form are (`Trial/Power/Relabel.lean`).

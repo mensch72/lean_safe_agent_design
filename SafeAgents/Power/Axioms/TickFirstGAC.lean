@@ -592,10 +592,10 @@ end TickFirstGAC
 
 open TickFirstGAC
 
-/-- **`TickFirstTheoremGAC` with the steps read at the end of the event** (wave 9): the claim
+/-- **`TickFirstTheoremGAC` with the steps read at the end of the event**: the claim
 `TickFirstTheoremGAC` with (C4-t) and (C5a) read on the steps `TickGACStepEnd` (`AxiomC4tEnd`,
 `AxiomC5aTickEnd`) in place of `AxiomC4t` and `AxiomC5aTick`; nothing else changes.  Status
-[proved] (wave 10): `tickFirstTheoremGACEnd`, without its classical hypothesis.  The sketch of
+[proved]: `tickFirstTheoremGACEnd`, without its classical hypothesis.  The sketch of
 `notes/phase-a-g-semimarkov.md`, Section 3.2, with the durations 0 and 1, is meant for this
 reading; its hypotheses on `C` are met together (`exists_axiomsC1cC2aC3tC4tC5aEnd_Tick`), by an
 object that has the form `TickGACForm` (`levelCEndGAC_tickGACForm`).

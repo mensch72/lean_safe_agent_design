@@ -1,11 +1,11 @@
 import Trial.Mind.InferenceTower
 
 /-!
-# Trial: A horizon beyond the longest play does not change the recursive value
+# A horizon beyond the longest play does not change the recursive value
 
 The recursion reads the value of an updated memory at the readings of moves only, as long as the
 decision rule reads the action values on the menu only (`ReadsMenu`).  So `sophV_fuel` of
-`Trial/Mind/Inference.lean` holds for a rule that believes only successors at the readings of
+`SafeAgents/Mind/Inference.lean` holds for a rule that believes only successors at the readings of
 moves, for any notion of "the memory holds the state possible" that contains the support of the
 measure, and at a horizon equal to the largest rank (a state of rank 0 of a well-formed model is
 terminal).

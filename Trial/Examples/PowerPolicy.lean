@@ -2,7 +2,7 @@ import Trial.Examples.PowerPolicyModel
 import Trial.Examples.PowerRoundPaper
 
 /-!
-# Trial: A worked example in which the robot follows the paper's power-law policy
+# A worked example in which the robot follows the paper's power-law policy
 
 The exact values of the levels C, I, P and L, of the robot's action values and of its policy, on
 the model of `Trial/Examples/PowerPolicyModel.lean`, whose docstring describes it and says how
@@ -14,7 +14,7 @@ Main results: `cap_val` (the capabilities), `countPower_h0`, `countPower_h1` (`2
 `policy_solves` (equation (5)), `bellman_eq7` (equation (7)).  Every value was computed outside
 Lean first, in exact fractions, by a program written from the equations; the same program gives
 the values of `Trial/Examples/PowerRound.lean`.  The values are proved by kernel evaluation
-(`decide +kernel`); no `sorry`.
+(`decide +kernel`).
 -/
 
 namespace SafeAgents.PowerPolicy

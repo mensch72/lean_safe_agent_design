@@ -1,15 +1,13 @@
 import Trial.AxiomPool.Recursion
 
 /-!
-# The pool of axioms: courses of events with chance, verdicts (trial, for review)
+# The pool of axioms: courses of events with chance, verdicts
 
 This file proves the table of `Recursion.lean`. The examples are three models of the same form
 (`coinFlow`): for `θ ≠ η` one human and a coin (`chance_example`); for `ξ ≠ η` two humans without
 chance, whose powers are exchanged (`not_sameLater_lives`); and for `ξ ≠ η` in the metric of the
 published note and in `timeHumansChance` two humans with a common or with different fates
 (`note_cut_only`, `thc_cut_only`).
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents

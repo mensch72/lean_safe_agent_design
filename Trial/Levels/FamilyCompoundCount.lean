@@ -1,11 +1,11 @@
 import Trial.Levels.FamilyCompound
 import Trial.Levels.FamilyCountValue
-import Trial.Power.CompoundMetric
+import SafeAgents.Power.CompoundMetric
 
 /-!
-# Trial: the metric on a hierarchy of refinements as values of families (plan task 6.1)
+# The metric on a hierarchy of refinements as values of families (plan task 6.1)
 
-The candidate metric on a hierarchy (`Trial/Power/CompoundMetric.lean`) is made of two linear
+The candidate metric on a hierarchy (`SafeAgents/Power/CompoundMetric.lean`) is made of two linear
 systems on the situations. Both are read model by model, so both are values of a family with the
 links and the rule of `FamilyCompound.lean`:
 

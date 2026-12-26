@@ -2,7 +2,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 /-!
-# The pool of axioms without goals: a continuum of outcomes in other coordinates (trial, for review)
+# The pool of axioms without goals: a continuum of outcomes in other coordinates
 
 If the outcomes form a continuum (a position, a temperature), no single outcome has a positive
 chance. The count of the note then becomes an integral: with a measure `μ` of the volumes and the
@@ -13,13 +13,12 @@ densities `p_a` of the options relative to it,
 since `w (m/w)^ζ = w^(1−ζ) m^ζ` for finitely many outcomes.
 
 * `continuum_coordinates`: **other coordinates for the same outcomes change nothing**, if the
-  volumes go along with the outcomes (the axiom `AxiomCoordinates` of `ChannelsSplit.lean`, for a
-  continuum).
+  volumes go along with the outcomes (the axiom `AxiomCoordinates` of
+  `SafeAgents/AxiomPool/ChannelsSplit.lean`, for a continuum).
 * `not_continuum_length`: the reading in which the volume is the length in the coordinates that are
   used: for `ζ ≠ 1` it fails, already if a length is measured in another unit.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `continuumCount`.
+Definitions: `continuumCount`.
 -/
 
 namespace SafeAgents

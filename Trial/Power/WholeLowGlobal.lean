@@ -1,10 +1,10 @@
-import Trial.Power.WholeLowMetric
+import SafeAgents.Power.WholeLowMetric
 
 /-!
-# Trial: axioms on long-term power, read on whole hierarchies
+# Axioms on long-term power, read on whole hierarchies
 
-The axioms (L1) to (L6) of `WholeLowRule.lean` speak about the rule for one move. All data of one
-move occur in hierarchies, so they are statements about the long-term power itself
+The axioms (L1) to (L6) of `SafeAgents/Power/WholeLowRule.lean` speak about the rule for one move.
+All data of one move occur in hierarchies, so they are statements about the long-term power itself
 (`longAxioms_iff_all`). Two of them have a reading on whole hierarchies, as an invariance of the
 value:
 
@@ -17,8 +17,6 @@ value:
 
 A consequence of all axioms together is that long-term power increases with the present powers and
 with the continuation values on every hierarchy (`LongAxioms.mono`).
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

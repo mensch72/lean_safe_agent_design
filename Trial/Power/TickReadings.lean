@@ -10,7 +10,7 @@ import Trial.Parallel.Relations
 import Trial.Parallel.TickProduct
 
 /-!
-# Trial: Five claims on axioms of capability, individual and present power, with whole time steps
+# Five claims on axioms of capability, individual and present power, with whole time steps
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Power/Axioms/TickReadings.lean`. What stays here: claims
@@ -40,7 +40,7 @@ those of `SafeAgents/Power/Axioms/Weighted.lean`.
 its Section 11.5 says).  `TickSit.par` has the start states `parStart`, so the admissibility of a
 product (`(σ₁.par σ₂ μ κ).Adm`) asked weak coverage at every start state of the product, with a
 pending draw or with a component inside an event, reachable or not, where the closure gives none
-(`parA_weak_of_persistent` was to give it at `parFreshStart`, which is false as stated, wave 11:
+(`parA_weak_of_persistent` was to give it at `parFreshStart`, which is false as stated:
 `not_parAWeakOfPersistent`, repaired with `WaypointBeforeEnd`; `TickExample.PendingExample`
 fails at a pending start state).  Now `TickSit.AdmAt σ wc` asks weak coverage at the states `wc`;
 `TickSit.Adm σ` is `σ.AdmAt σ.start`, as before; and `TickSit.ParAdm` is the admissibility of a
@@ -120,8 +120,7 @@ variable {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 /-- **(M4), the first theorem at level C on the Tick domain**, as a claim: (C1c), (C2a), (C3-t),
 (C4-t) and (C5a) give the form `TickGACForm`.  The argument of the specification is a sketch and
 cites the theorem on quasi-arithmetic means (step 2 of (M4), the steps of duration 0, whose
-values fill `[0, 1]`), which enters as the named hypothesis `QuasiArithRepLottery` (plan rule 8a;
-added 15 December 2026).
+values fill `[0, 1]`), which enters as the named hypothesis `QuasiArithRepLottery` (plan rule 8a).
 
 The claim has no parameters; inside it, the named hypothesis Q1 for lotteries
 (`QuasiArithRepLottery`) comes first, then for every capability object `C` on the general layer
@@ -129,7 +128,7 @@ over ℝ the readings (C1c), (C2a), (C3-t), (C4-t) and (C5a) on the Tick domain 
 `AxiomC2aTick`, `AxiomC3t`, `AxiomC4t`, `AxiomC5aTick`).  Its conclusion is the form of (M4),
 `TickGACForm C`.
 
-Status (wave 9): holds emptily, since no object meets (C1c), (C2a) and (C5a) on the Tick domain
+Status: holds emptily, since no object meets (C1c), (C2a) and (C5a) on the Tick domain
 (`not_axiomsC1cC2aC5aTick`); proved so as `tickFirstTheoremGAC` (`Trial/Power/LevelCEnd.lean`), and
 restated with the steps read at the end of the event as `TickFirstTheoremGACEnd`. -/
 def TickFirstTheoremGAC : Prop :=
@@ -160,7 +159,7 @@ def FindingI6nI2aTick : Prop :=
 
 /-! ### Level P -/
 
-/-- **formula (2) on the Tick domain** (added 15 December 2026, for review, rule 37):
+/-- **formula (2) on the Tick domain**:
 `I = λ ld ∑ C^ζ` with `λ > 0` and `ζ > 1` on every realised profile, the conclusion of `TickZ2`
 (with (I5a)); the form of the level I below the claims of the level P (plan task 3.8 (d)), as
 `IPPaperForm` is on the Round domain.
@@ -177,16 +176,16 @@ def TickIPPaperForm (C : GACObject ℝ) (I : IPObject ℝ) : Prop :=
 
 /-- **(M8) at level P: under weak coverage (P5a) with (A-P) leaves `f^P` affine or
 exponential**, as a claim.  The range of the individual powers is the whole line under weak
-coverage, and the shifts are realised.  Stated on the forms below (plan task 3.8 (d); added
-15 December 2026): `TickGACPowForm`, with one `a` for every human, so that the gadget of (M8)
-(`notes/tick-domain.md`, Section 3.3) scales every capability of every counted human alike, and
-`TickIPPaperForm`, under which it moves every `I_h` by the same `δ < 0`.  The argument of the
-specification cites the translation theorem; no named hypothesis is taken for it: the
-translation step is to be proved directly, by the shift equation on a half-line (F3,
-`halfLine_affine` in `SafeAgents/Axiomatics/Steps.lean`), as step 4 of
-`notes/phase-a-gac-ip.md`, Section 6, does; the continuity of `f` that it needs is part of
-`TickPPSumForm` since its correction of 15 December 2026.  `InvariantGeneratorShift` is not
-taken: it asks `f` strictly increasing on the line, which `TickPPSumForm` does not give
+coverage, and the shifts are realised.  Stated on the forms below (plan task 3.8 (d)):
+`TickGACPowForm`, with one `a` for every human, so that the gadget of (M8) (`notes/tick-domain.md`,
+Section 3.3) scales every capability of every counted human alike, and `TickIPPaperForm`, under
+which it moves every `I_h` by the same `δ < 0`.  The argument of the specification cites the
+translation theorem; no named hypothesis is taken for it: the translation step is to be proved
+directly, by the shift equation on a half-line (F3, `halfLine_affine` in
+`SafeAgents/Axiomatics/Steps.lean`), as step 4 of `notes/phase-a-gac-ip.md`, Section 6, does; the
+continuity of `f` that it needs is part of `TickPPSumForm` since its correction of 15 December 2026.
+ `InvariantGeneratorShift` is not taken: it asks `f` strictly increasing on the line, which
+ `TickPPSumForm` does not give
 (`notes/phase-a-gac-ip.md`, Section 12).
 
 The claim has no parameters; inside it, for every `C`, `I`, aggregate `P` and functions `f`, `F`
@@ -204,7 +203,7 @@ def FindingP5aExpWC : Prop :=
 
 /-! ### (I7-Z), (PE3) and (P8-Z) on the Tick domain -/
 
-/-- **the sum form at the pairs of (I7-Z)** (added 15 December 2026, for review, rule 37): at the
+/-- **the sum form at the pairs of (I7-Z)**: at the
 states of the proviso of every `ParAdm` race product of admissible situations, the power of a
 counted human of the first component is `F (∑ f(C))` over its goals in the product.
 `TickIPSumForm` gives this only where the product is admissible (`Adm`: weak coverage at every
@@ -234,7 +233,7 @@ def TickIPSumFormPar (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ) 
 `I = λ ld Σ C^ζ` with `ζ > 1` on every realised profile.  The argument (the change of step 2:
 the inner function is first multiplicative on `(0, γ_h]`) is by hand; its step 3, the outer
 function, is the logarithmic equation, which enters as the named hypothesis `AdditiveOuter`
-(plan rule 8a; added 15 December 2026).  Added the same day (`notes/phase-a-gac-ip.md`,
+(plan rule 8a).  Added the same day (`notes/phase-a-gac-ip.md`,
 Section 12), as for `SMZ2`: the level C as the form `TickGACPowForm` (plan task 3.8 (d)), under
 which the capabilities at the pair multiply [by hand]; and the sum form at the `ParAdm` products
 of `AxiomI7Z`, `TickIPSumFormPar`.  `TickIPSumForm` asked `F` strictly increasing on the whole
@@ -253,15 +252,14 @@ def TickZ2 : Prop :=
     ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧ ∀ (m : Multiset ℝ) (v : ℝ), TickIPAt C I m v →
       v = lam * Real.logb 2 (m.map fun a => a ^ ζ).sum
 
-/-- **the relation `P = Ψ(I)` at the pairs of (P8-Z)** (added 15 December 2026, for review, rule
-37): at the states of the proviso of every `ParAdm` race product of admissible situations with
-one counted human, the aggregate is `Ψ` of the individual power.  A relation asked at admissible
-situations (`Adm`) gives this only where the product is admissible, which a `ParAdm` product
-need not be (`TickExample.PendingExample`); as `TickIPSumFormPar` at the level I.
-In a formula: for admissible situations `σ₁`, `σ₂` of the Tick domain, a matching `μ`, `κ` whose
-race product is admissible (`ParAdm`), the single counted human `h` of `σ₁` and a pair `(x₁, r)` of
-the proviso (`DecidedPair`): `P(x₁, r, fresh) = Ψ(I_h(x₁, r, fresh))` in the product
-`σ₁.par σ₂ μ κ`.
+/-- **the relation `P = Ψ(I)` at the pairs of (P8-Z)**: at the states of the proviso of every
+`ParAdm` race product of admissible situations with one counted human, the aggregate is `Ψ` of the
+individual power.  A relation asked at admissible situations (`Adm`) gives this only where the
+product is admissible, which a `ParAdm` product need not be (`TickExample.PendingExample`); as
+`TickIPSumFormPar` at the level I. In a formula: for admissible situations `σ₁`, `σ₂` of the Tick
+domain, a matching `μ`, `κ` whose race product is admissible (`ParAdm`), the single counted human
+`h` of `σ₁` and a pair `(x₁, r)` of the proviso (`DecidedPair`): `P(x₁, r, fresh) = Ψ(I_h(x₁, r,
+fresh))` in the product `σ₁.par σ₂ μ κ`.
 
 * `I`: the individual power object over ℝ (level I)
 * `P`: the aggregate object over ℝ (level P)
@@ -276,12 +274,12 @@ def TickPPOfIPPar (I : IPObject ℝ) (P : PPObject ℝ) (Ψ : ℝ → ℝ) : Pro
 
 /-- **(M13), (P8-Z) on the Tick domain**, as a claim: with one counted human, if the aggregate is
 a function of the individual power and (P8-Z) holds, the aggregate is `μ I`; under weak coverage
-the individual powers fill the whole line.  Stated on the forms below (plan task 3.8 (d); added
-15 December 2026): `TickGACPowForm` and `TickIPPaperForm`, under which the individual powers at
-the states of the proviso fill the line and those of the second component an interval `(0, λ)`
+the individual powers fill the whole line.  Stated on the forms below (plan task 3.8 (d)):
+`TickGACPowForm` and `TickIPPaperForm`, under which the individual powers at the states of the
+proviso fill the line and those of the second component an interval `(0, λ)`
 (`notes/tick-domain.md`, Section 3.6) [a sketch]; and the relation at the `ParAdm` products of
-`AxiomP8Z`, `TickPPOfIPPar`, since the relation asked here at admissible situations does not
-reach them.
+`AxiomP8Z`, `TickPPOfIPPar`, since the relation asked here at admissible situations does not reach
+them.
 
 The claim has no parameters; inside it, for every `C`, `I`, `P` and `Ψ : ℝ → ℝ`, the hypotheses
 are: `TickGACPowForm C`, `TickIPPaperForm C I`, `P(x) = Ψ(I_h(x))` at every start state `x` of

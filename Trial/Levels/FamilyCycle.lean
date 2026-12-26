@@ -1,7 +1,7 @@
 import Trial.Levels.FamilyPosed
 
 /-!
-# Trial: Families of models whose links lead back: examples
+# Families of models whose links lead back: examples
 
 The examples of `notes/model-families.md`, Section 7.3, exactly.
 

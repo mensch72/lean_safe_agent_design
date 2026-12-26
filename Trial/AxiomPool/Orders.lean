@@ -1,7 +1,7 @@
 import Trial.Power.BirthsTimeHier
 
 /-!
-# The pool of axioms: humans, time and chance, in three orders (trial, for review)
+# The pool of axioms: humans, time and chance, in three orders
 
 This folder states a larger pool of axioms on measures of human power, taken from the literature on
 social choice, on time and risk, on freedom of choice and on information, and proves which of them
@@ -37,8 +37,7 @@ for a group of `ω` humans with one common life they give it minus `(1/ξ) log�
 only how many humans live which life (`htc_humans`, `tch_humans`, `thc_humans`), so a player may be
 split into players with the same life.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Course`, `Course.total`, `Prospect`, `LongMetric`, `Exps`, `overHumans`, `overTime`,
+Definitions: `Course`, `Course.total`, `Prospect`, `LongMetric`, `Exps`, `overHumans`, `overTime`,
 `overChance`, the three orders, `ownPower`, `noteLong`, `Flow.courses`.
 -/
 

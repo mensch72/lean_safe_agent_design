@@ -1,8 +1,8 @@
-import Trial.Measurable.Agree
+import SafeAgents.Measurable.Agree
 import Trial.Measurable.ProofsValue
 
 /-!
-# Trial: A continuous example: a person rides on a line; the model
+# A continuous example: a person rides on a line; the model
 
 States `((k, s), p)`: the stage `k`, the vehicle `s` (slow or fast) and the position `p ∈ ℝ`.
 
@@ -14,7 +14,7 @@ States `((k, s), p)`: the stage `k`, the vehicle `s` (slow or fast) and the posi
 
 The ride has a point law given the move, `(y − p)/v s`, so the wait is read off the state. This file
 has the form and the recursion of its linear values (`value_step`, `value_end`); `WalkPower.lean`
-computes the power quantities. **Status**: proved in Lean, with the standard axioms only.
+computes the power quantities.
 -/
 
 namespace SafeAgents.WalkExample

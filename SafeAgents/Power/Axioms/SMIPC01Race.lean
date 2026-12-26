@@ -3,7 +3,7 @@ import SafeAgents.Power.Axioms.SMSuffStatic
 import SafeAgents.Models.Domains.Parallel.ProductProof
 
 /-!
-# Admissible race products with a static component on the SemiMarkov domain (wave 11)
+# Admissible race products with a static component on the SemiMarkov domain
 
 The race product `parA` of two forms (`SafeAgents/Models/Domains/Parallel/Product.lean`) whose
 second form has no draws (a static component) runs the moves of the first form, with the second

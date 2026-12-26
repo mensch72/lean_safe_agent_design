@@ -1,4 +1,4 @@
-import Trial.Resp.Apply
+import SafeAgents.Resp.Apply
 import Responsibility.Results.ASM
 import Responsibility.Results.Cumulation
 import Responsibility.Results.IND
@@ -6,7 +6,7 @@ import Responsibility.Results.SweepHH
 import Responsibility.Results.WeightedIND
 
 /-!
-# A player that acts for a group as one: degrees of responsibility (trial, for review)
+# A player that acts for a group as one: degrees of responsibility
 
 Plan task 6.6. The finer model has the members, the coarser one has one player in their place. How
 does the player's degree of responsibility relate to the group degree of its members? There are
@@ -29,8 +29,7 @@ three steps between the two models, and they are treated one by one.
      player **less** than the members in one place and **more** in another, so that no inequality
      holds in general.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `behindGroup`, and the trees of the example.
+Definitions: `behindGroup`, and the trees of the example.
 -/
 
 namespace SafeAgents

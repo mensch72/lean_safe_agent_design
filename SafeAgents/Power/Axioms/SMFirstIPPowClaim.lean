@@ -57,7 +57,7 @@ theorem not_findingI6aPowerSM : ¬ FindingI6aPowerSM :=
   not_findingI6aPowerSM_of (SMScaled.scaledRealisedSM_levelCEndGAC _)
 
 /-- **`FindingI6aPowerSM` with an increasing inner function** (ruling 112, the repair of
-`FindingI6aPowerSM`). **Status**: [proved] (`findingI6aPowerSMMono`, 18 December 2026), by
+`FindingI6aPowerSM`). **Status**: [proved] (`findingI6aPowerSMMono`), by
 the steps 2 to 4 of `notes/phase-a-gac-ip.md`, Section 6, with F2 and F3 on the profiles with two
 entries of the timed part (`SMPowMono.power_of_i6a`); the scaled profiles and the singletons that
 it assumes are not used.  With `f` strictly increasing on `[0, 1]` and
@@ -74,7 +74,7 @@ def FindingI6aPowerSMMono : Prop :=
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
 /-- **`FindingI6dPowerSM` with an increasing inner function** (ruling 112, the repair of
-`FindingI6dPowerSM`). **Status**: [proved] (`findingI6dPowerSMMono`, 18 December 2026), as
+`FindingI6dPowerSM`). **Status**: [proved] (`findingI6dPowerSMMono`), as
 `FindingI6aPowerSMMono`, with a sure wait of the duration `d` in place of the scaling by `a^(s d)`
 and a third goal, the start state itself (`SMPowMono.power_of_i6d`).
 The counter-model of `not_findingI6dPowerSM` is excluded.

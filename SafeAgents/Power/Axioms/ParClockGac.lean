@@ -21,7 +21,7 @@ capability of a pair goal at an idle pair in the four cases (a joint instant, an
 component, the race of the two clocks); the coefficients of the step satisfy the relations of
 the race (`r₁/(r₁+r₂+ω)` and `r₂/(r₁+r₂+ω)` against `rᵢ/(rᵢ+ω)`), and one induction on the sum of
 the ranks gives the three statements together.  Specification: `notes/parallel-evolution.md`,
-Sections 1.2, 2.7 and 5; Stage 3, Phase A, wave 11 (helper prefix `parSGC`).
+Sections 1.2, 2.7 and 5.
 -/
 
 namespace SafeAgents

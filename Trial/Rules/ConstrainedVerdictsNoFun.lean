@@ -1,11 +1,11 @@
 import Trial.Rules.ConstrainedVerdictsNo
 
 /-!
-# Which axioms the references that are given by a function fail (trial)
+# Which axioms the references that are given by a function fail
 
 Statement 4 of the work on constrained rules, last part: `powerOnly`, `softMaxRef`, `softMeanRef`
 and `stateLevel` on three actions, for **all** numbers with the signs of `Par.Ok`. The table is in
-`Trial/Rules/ConstrainedVerdictsYes.lean`.
+`SafeAgents/Rules/ConstrainedVerdictsYes.lean`.
 
 All four fail (K4), the true level, by the exclusion theorem `not_K1_K3_K4`: they are defined
 everywhere and their reference does not move with the assistance values. So (K7), (K9) and (K10)
@@ -17,8 +17,6 @@ fail in the reading `actual`, although they hold for the reference that the rule
   (`not_K9_actual`);
 * (K10): an action brings a decline from people's long-term power that the rule does not see, or
   does not weigh enough (`not_K10_actual`, `not_K10_actual_far`).
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

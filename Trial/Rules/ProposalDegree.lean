@@ -1,13 +1,14 @@
-import Trial.Rules.ProposalDegreeNodes
+import SafeAgents.Rules.ProposalDegreeNodes
 
 /-!
-# The sum of the contributions to harm is a degree of responsibility (trial)
+# The sum of the contributions to harm is a degree of responsibility
 
-The first reading of the contribution to harm in `Trial/Rules/Proposal.lean` (`Proposal.harmLeast`)
-says by how much an action raises the least probability of harm that the robot can still reach. This
-file relates its sum over a play to the backward degrees of responsibility of the library
-`Responsibility/`, in the decision tree of the play (`Proposal.robotTree` of
-`Trial/Rules/ProposalTree.lean`; in it the humans are predicted, so they count as chance).
+The first reading of the contribution to harm in `SafeAgents/Rules/Proposal.lean`
+(`Proposal.harmLeast`) says by how much an action raises the least probability of harm that the
+robot can still reach. This file relates its sum over a play to the backward degrees of
+responsibility of the library `Responsibility/`, in the decision tree of the play
+(`Proposal.robotTree` of `SafeAgents/Rules/ProposalTree.lean`; in it the humans are predicted, so
+they count as chance).
 
 **Main result** (`Proposal.degrees_eq_sum`): at every node of that tree, the sum of the
 contributions along the way to the node **equals** the backward degree of responsibility of the
@@ -29,8 +30,7 @@ sense of the library (`Trial/Rules/ProposalTreeWF.lean`).
 Together with `Proposal.harmChance_eq_sum`: the mean of this degree over the plays is the
 probability of harm less the least probability of harm that the robot could have reached.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Proposal.chosen`, `Proposal.choices`.
+Definitions: `Proposal.chosen`, `Proposal.choices`.
 -/
 
 namespace SafeAgents.Constrained

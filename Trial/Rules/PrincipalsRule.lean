@@ -4,9 +4,9 @@ import Trial.Rules.PrincipalsWorst
 /-!
 # The proposed rule with several principals
 
-The rule of `Trial/Rules/Proposal.lean` assists one principal. Here the robot is to assist several
-people at once, under the same restraints for long-term power, for the overseer and for harm. For
-person `i` alone an action is worth
+The rule of `SafeAgents/Rules/Proposal.lean` assists one principal. Here the robot is to assist
+several people at once, under the same restraints for long-term power, for the overseer and for
+harm. For person `i` alone an action is worth
 
     x_i(s,a) = α_i Q_i(s,a) − β_i (y_i(s) − G_i(s,a))⁺,
 
@@ -35,8 +35,6 @@ What a single person gets out of each version at one choice, and what they gain 
 in `Trial/Rules/PrincipalsSay.lean`.
 
 The versions stand side by side; nothing is adopted (rulings 91, 109 and 119).
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

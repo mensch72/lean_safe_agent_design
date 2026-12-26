@@ -1,5 +1,5 @@
-import Trial.Measurable.ProofsClock
-import Trial.Measurable.TruncateHorizon
+import SafeAgents.Measurable.ProofsClock
+import SafeAgents.Measurable.TruncateHorizon
 
 /-!
 # The two kernels of a model of motion and their four named properties (plan task 7.1)
@@ -31,9 +31,7 @@ such a family exists, with its laws at all times `s` and `t`. The occupation ker
 almost every time only.
 
 `Motion.noAccumulation_of_rateLE`: events of a rate of at most `Λ` do not accumulate, by the bound
-`P(at least n events by T) ≤ P(Poisson(Λ T) ≥ n)` of `TruncateHorizon.lean`.
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
+`P(at least n events by T) ≤ P(Poisson(Λ T) ≥ n)` of `SafeAgents/Measurable/TruncateHorizon.lean`.
 -/
 
 namespace SafeAgents

@@ -3,7 +3,7 @@ import Trial.Power.OperationsProdCounter
 import Trial.Power.Round
 
 /-!
-# Trial: Operations on models: two claims on the product of two models that fail
+# Operations on models: two claims on the product of two models that fail
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Domains/Operations.lean`. What stays here: the examples,

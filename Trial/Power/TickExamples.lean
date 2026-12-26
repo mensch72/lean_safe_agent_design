@@ -5,7 +5,7 @@ import SafeAgents.Power.Axioms.TickOps
 import Trial.Parallel.Relations
 
 /-!
-# Trial: examples of the Tick domain (plan task 2.20)
+# Examples of the Tick domain (plan task 2.20)
 
 The specification is `notes/tick-domain.md`, Sections 1.5, 2.6, 3.2, 3.4 and 3.5, with ruling 62.
 Every number is evaluated by the kernel, over ℚ, with one human, γ_h = γ_r = 1/2, ζ = 2 and

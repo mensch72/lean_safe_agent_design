@@ -1,7 +1,7 @@
 import Trial.Power.CompoundH1Not
 
 /-!
-# Trial: If a random split of waypoints must not change the count, the unit of volume is fixed
+# If a random split of waypoints must not change the count, the unit of volume is fixed
 
 The public note "A candidate power metric for a hierarchy of models" proposes (GR): split every
 waypoint into many micro-waypoints between which the human cannot steer; nature divides the
@@ -23,8 +23,6 @@ metric should be the expected count on the refined model.
   carrying the yardstick over from a fine model to a coarse one.
 * Not here: the limit of many micro-waypoints under a Dirichlet law,
   `C = Γ(α+ζ)/(α^ζ Γ(α))` [by hand], and the refined model as a model with a random law.
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 open MeasureTheory

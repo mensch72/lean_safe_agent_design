@@ -27,10 +27,11 @@ lower long-term power. No axiom and no form is chosen here (ruling 46).
 ## 2. The frame and the axioms
 
 A decision rule maps the list of the available actions and one datum per action to a weighted list
-of actions (`DecisionRule` in `Trial/Power/PolicyModel.lean`; `DataRule V A`, with data of any type
-`V`, in `Trial/Power/DecisionAxioms.lean`). On costs the datum is a positive real. `actProb` is the
-probability of an action; the axioms are asked at menus (`IsMenu`): not empty, no action twice,
-admissible data. "The rule has the form F" is `SameOn`: equal probabilities at every menu.
+of actions (`DecisionRule` in `SafeAgents/Power/PolicyModel.lean`; `DataRule V A`, with data of any
+type `V`, in `SafeAgents/Power/DecisionAxioms.lean`). On costs the datum is a positive real.
+`actProb` is the probability of an action; the axioms are asked at menus (`IsMenu`): not empty, no
+action twice, admissible data. "The rule has the form F" is `SameOn`: equal probabilities at every
+menu.
 
 | axiom | Lean | meaning |
 |---|---|---|
@@ -49,8 +50,9 @@ out, `p(a) p′(b) = p(b) p′(a)`, so it also speaks of rules that give some ac
 
 ## 3. Which axioms force which form, on costs
 
-For at least three actions (`Trial/Power/DecisionForms.lean`, `Trial/Power/DecisionFormsCost.lean`;
-steps in `SafeAgents/Power/Axioms/DecisionRuleChain.lean`):
+For at least three actions (`SafeAgents/Power/DecisionForms.lean`,
+`SafeAgents/Power/DecisionFormsCost.lean`; steps in
+`SafeAgents/Power/Axioms/DecisionRuleChain.lean`):
 
 | axioms | form | theorem |
 |---|---|---|
@@ -77,7 +79,7 @@ the actions, not on the single menu.
 
 Form (a) reads another expectation than `q`, so the three forms are rules that read, for each
 action, the law of `L` at its successors (`policyFormA`, `policyFormB`, `policyFormC` in
-`Trial/Power/DecisionFormsLaw.lean`; `countCost κ` is the cost `E 2^(−κL)` of a law).
+`SafeAgents/Power/DecisionFormsLaw.lean`; `countCost κ` is the cost `E 2^(−κL)` of a law).
 
 - `lawForm_iff`: for `κ > 0` and at least three actions, (D2), (D3), (D4), a shift of `L`
   (`AxiomD5Law`) and (D6) for the cost `E 2^(−κL)` hold exactly for `π(a) ∝ (E 2^(−κL))^(−n)`,
@@ -90,7 +92,7 @@ action, the law of `L` at its successors (`policyFormA`, `policyFormB`, `policyF
   every rule of the family has the form (b) if `β` is measured in that unit (`AxiomD7Unit`), and the
   form (c) if `β` is a number (`AxiomD7Unitless`), up to one constant factor `≥ 0` of `β`.
 
-Verdicts for `κ > 0`, `β > 0` (`Trial/Power/DecisionVerdictsLaw.lean`):
+Verdicts for `κ > 0`, `β > 0` (`SafeAgents/Power/DecisionVerdictsLaw.lean`):
 
 | axiom | (a) | (b) | (c) |
 |---|---|---|---|
@@ -109,7 +111,7 @@ Verdicts for `κ > 0`, `β > 0` (`Trial/Power/DecisionVerdictsLaw.lean`):
 
 ## 5. Verdicts on four rules on costs
 
-`Trial/Power/DecisionVerdicts.lean`; `β > 0`; the least cost with uniform ties is `β_r = ∞`.
+`SafeAgents/Power/DecisionVerdicts.lean`; `β > 0`; the least cost with uniform ties is `β_r = ∞`.
 
 | rule | D1 | D2 | D3 | D4 | D5 | D5′ | D6 | strict | D7 |
 |---|---|---|---|---|---|---|---|---|---|

@@ -1,12 +1,12 @@
-import Trial.Power.DecisionVerdicts
+import SafeAgents.Power.DecisionVerdicts
 import Trial.Power.PolicyModelVolume
 
 /-!
-# Decision rules that may give an action the probability 0 (trial; plan task 3.2, question B2)
+# Decision rules that may give an action the probability 0 (plan task 3.2, question B2)
 
 The axiom (D3) asks a positive probability for every available action. Without it exactly one
-rule is added to each family of `Trial/Power/DecisionFormsCost.lean`: the least cost with uniform
-ties, the case `β_r = ∞` of the paper. For at least three actions:
+rule is added to each family of `SafeAgents/Power/DecisionFormsCost.lean`: the least cost with
+uniform ties, the case `β_r = ∞` of the paper. For at least three actions:
 
 * `powerForm_closed_iff`: (D2), (D4), (D5) and (D6) hold exactly for the power laws with `β ≥ 0`
   and for the least cost with uniform ties;
@@ -21,8 +21,6 @@ one of cost `x`. By (D4) and (D6) a zero stays when `y` grows (`PairZero.mono`),
 `x` and `y` splits at every cost `w`: there is one between `x` and `w` or between `w` and `y`
 (`PairZero.split`). With an invariance it can be halved again and again, so that one zero gives
 zeros at all costs `x < y` (`PairZero.all_of_scale`, `PairZero.all_of_shift`).
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents

@@ -1,17 +1,19 @@
-# Definitions and theorems on trial
+# The trial layer
 
-This folder holds results that are not in the library yet. Their proofs are complete: Lean has
-checked that the theorems follow from the definitions. Whether a definition says what it should,
-Lean cannot check. The main session compares each with its source and lists it with its meaning and
-with what else could be meant (`notes/definitions-settled.md`); the user is not asked, but can
-object at any time (ruling 123). What the main theorems need then moves to `SafeAgents/`, with its
-proofs. What stays here: other versions, examples, proofs that an axiom is needed, tests.
+This folder holds what no main theorem needs: other versions of definitions, links between them,
+verdicts on which version meets which axiom, counterexamples, proofs that an axiom cannot be left
+out, worked examples, tests. Its proofs are checked by Lean like those of the library.
+
+A new definition is first written here. When a main theorem needs it, its file moves to
+`SafeAgents/`, under the same path; so did 348 files on 26 December 2026. The main session compares
+each definition with its source and lists it with its meaning and with what else could be meant
+(`notes/definitions-settled.md`); the user is not asked, but can object at any time (ruling 123).
 
 **Where to look**
 
-* `MAP.md`: all modules by topic. For each topic it has the question, the main theorems, what to
-  read first and the notes that explain it. The mark **R** shows which modules hold a definition
-  that a main theorem uses: whoever wants to check a theorem reads these.
+* `MAP.md` at the top of the repository: all modules of both layers by topic. For each topic it has
+  the question, the main theorems, what to read first and the notes that explain it. A mark says of
+  what kind a module of this folder is (another version, a link, verdicts, an example, …).
 * `REGISTER.md`: what each step of the work added until 26 December 2026, with plan tasks.
 
 **Rules**
@@ -34,7 +36,8 @@ proofs. What stays here: other versions, examples, proofs that an axiom is neede
 * `python3 tools/map/map.py --topics` must find exactly one topic for it; the commit gate runs this.
 * If no main theorem needs it, it gets a line in `tools/map/kinds.tsv` with its kind (another
   version, a link, verdicts, a proof that an axiom is needed, an example, tools).
-  `python3 tools/map/map.py` writes the map anew after `tools/browser/build.py`.
+  `python3 tools/map/map.py` writes the map anew after `tools/browser/build.py`, and fails if a main
+  theorem rests on a module of this folder.
 
 **Versions and repeated definitions**
 

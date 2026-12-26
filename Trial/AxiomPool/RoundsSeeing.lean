@@ -1,12 +1,12 @@
-import Trial.AxiomPool.RoundsAfter
+import SafeAgents.AxiomPool.RoundsAfter
 import Trial.AxiomPool.RoundsCopies
 
 /-!
-# The pool of axioms: seeing what chance did (trial, for review)
+# The pool of axioms: seeing what chance did
 
 Chance draws, and the person acts. It chooses its act before it sees the draw (`chooseBefore`) or
-after (`chooseAfter`). `AxiomDefer` in `OthersGoals.lean` says that to choose after gives at least
-the power of choosing before. Here is the strict form.
+after (`chooseAfter`). `AxiomDefer` in `SafeAgents/AxiomPool/OthersGoals.lean` says that to choose
+after gives at least the power of choosing before. Here is the strict form.
 
 * `AxiomSeeing o`: **if seeing what chance did lets the person bring about some end state with a
   greater probability, then seeing it gives strictly more power.** The function `o` gives the end
@@ -28,8 +28,7 @@ one who does not see where it is attains every itinerary with the same probabili
 it, and has the same power (`SameActs.power_unseen`). For goals of any kind, to see gives strictly
 more power exactly if some goal is attained with a greater mean (`goalPower_lt_iff`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `endReach`, `SameActs`, `SameActs.tree`, `SameActs.unseen`, the axioms.
+Definitions: `endReach`, `SameActs`, `SameActs.tree`, `SameActs.unseen`, the axioms.
 -/
 
 namespace SafeAgents

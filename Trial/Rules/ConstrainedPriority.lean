@@ -1,7 +1,7 @@
-import Trial.Rules.ConstrainedFormIndep
+import SafeAgents.Rules.ConstrainedFormIndep
 
 /-!
-# Strict priority of long-term power, continuity, and assistance (trial)
+# Strict priority of long-term power, continuity, and assistance
 
 Ruling 90 (c) names the claim that strict priority of long-term power and continuity exclude each
 other when assistance matters among the actions that meet the target. This file states it at a given
@@ -36,9 +36,6 @@ it, and its assistance value. An action *meets* the target if `t ≤ ℓ a`, and
 * **The exponential form** `kinkRule t α b c`, which is continuous, has strict priority exactly if
   `α = 0` and `0 < b` (`kinkRule_strict_iff`). So the family `Par.rule` has strict priority at the
   reference `r` exactly if `r ≤ L_crit` (`rule_strict_iff`).
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. The definitions are
-for review (plan rule 37).
 -/
 
 namespace SafeAgents.Constrained

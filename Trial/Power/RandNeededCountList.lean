@@ -3,7 +3,7 @@ import Trial.Power.RandNeededChance
 import Trial.Power.WholeMetricIndep
 
 /-!
-# Trial: none of the 25 conditions for durations with any law follows from the others
+# None of the 25 conditions for durations with any law follows from the others
 
 `TimeMetricClause` (`RandNeededCount.lean`) lists the 25 conditions that are left of the complete
 list `TimeMetricAxioms` for durations with any law. **`timeMetricClause_needed`**: for each of them
@@ -19,8 +19,6 @@ all players and the rule `R` for one move, that meet the other 24 and not this o
 | nine conditions on a move | `RandNeeded.lean`, `RandNeededRules.lean`, `RandNeededChance.lean` |
 
 `RandNeededCountHier.lean` carries this over to metrics on hierarchies.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

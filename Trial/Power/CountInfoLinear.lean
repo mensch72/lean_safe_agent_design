@@ -1,7 +1,7 @@
 import Trial.Power.CountInfoRec
 
 /-!
-# Trial: Observed states as events: for exponent 1 the count meets the recursion axiom
+# Observed states as events: for exponent 1 the count meets the recursion axiom
 
 The converse of `Trial/Power/CountInfoRec.lean`. For `ζ = 1` the count of the observed sequences is
 linear in the probabilities, so the hidden states add up:
@@ -10,8 +10,6 @@ the world successors `c` that show `g`. This is a function of the grouped pairs,
 (`seqCount_rec_one`), and with it all three axioms of `obsReadingExponentOne`. Together: for
 `a > 0`, `ζ > 0` the count of the observed sequences meets REC on the world successors if and only
 if `ζ = 1` (`seqCount_rec_iff`).
-
-**Status**: proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents

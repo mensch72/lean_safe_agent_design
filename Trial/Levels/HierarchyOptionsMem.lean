@@ -1,8 +1,8 @@
-import Trial.Aspiration.Rule
-import Trial.Levels.HierarchyOptionsExact
+import SafeAgents.Aspiration.Rule
+import SafeAgents.Levels.HierarchyOptionsExact
 
 /-!
-# Trial: the running option as a memory of the fine form (plan task 6.2, Stage 6; variant)
+# The running option as a memory of the fine form (plan task 6.2, Stage 6; variant)
 
 A second reading of "the behaviour that a policy over options induces" (ruling 112), beside
 `EventGameForm.optionForm`: no move is added.  The state carries the running option and the cell

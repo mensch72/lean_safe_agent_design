@@ -6,8 +6,8 @@ import SafeAgents.Axiomatics.ClassicalProofs
 
 Lemmas behind the characterisations of the robot's decision rule from axioms. They speak of
 finite weighted lists, of finite lists of numbers and of functions of one real variable only; the
-axioms and the theorems on rules are in `Trial/Power/DecisionAxioms.lean` and
-`Trial/Power/DecisionForms.lean`.
+axioms and the theorems on rules are in `SafeAgents/Power/DecisionAxioms.lean` and
+`SafeAgents/Power/DecisionForms.lean`.
 
 * **Finite lists**: the weights that a finite weighted list gives to the points of a list without
   repetitions add up to its mass (`FinDist.sum_map_toFinsupp`); the denotation of the list of a

@@ -1,8 +1,8 @@
-import Trial.Mind.Belief
-import Trial.Power.IPPointwiseGen
+import SafeAgents.Mind.Belief
+import SafeAgents.Power.IPPointwiseGen
 
 /-!
-# Trial: Power if the model is uncertain: hypothesis known to the humans, or hidden from them
+# Power if the model is uncertain: hypothesis known to the humans, or hidden from them
 
 An AI player is uncertain about a hypothesis ϑ, a component of the state of its model `G`.  Two
 quantities, one metric:

@@ -1,7 +1,7 @@
 # Power without goals: axioms for individual power and for two versions of Klyubin's empowerment
 
 Status (26 December 2026): everything is proved in Lean unless marked "[by hand]"
-(`Trial/GoalFree/`, plan task 3.8 (h), rulings 121 and 122). The definitions are for review.
+(`Trial/GoalFree/`, plan task 3.8 (h), rulings 121 and 122).
 
 ## 1. The question and the answer in brief
 

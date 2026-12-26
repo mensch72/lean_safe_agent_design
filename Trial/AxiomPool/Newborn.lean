@@ -2,7 +2,7 @@ import Trial.Power.BirthsMomentTable
 import Trial.Power.BirthsTimeVerdicts
 
 /-!
-# The pool of axioms: births, deaths and trades with those who come later (trial, for review)
+# The pool of axioms: births, deaths and trades with those who come later
 
 Six more axioms on **who is counted** when the members of a population are born and die, with a
 verdict for each of the four rules of `Trial/Power/BirthsTime.lean`: everybody at all times
@@ -43,8 +43,7 @@ for a number of humans.
 The proofs rest on `longLow_strict`: long-term powerlessness rises strictly if the present
 powerlessness rises in one situation that can be reached and lasts for some time.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Flow.Lasts`, `Alike`, the six axioms.
+Definitions: `Flow.Lasts`, `Alike`, the six axioms.
 -/
 
 namespace SafeAgents

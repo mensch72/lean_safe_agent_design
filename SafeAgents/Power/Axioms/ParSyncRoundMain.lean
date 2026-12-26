@@ -308,7 +308,8 @@ theorem parA_nextWaypointAt_joint₁_draw_of_round (h₁ : IsRound W₁ H₁ r�
     simpa [hwp, hw, parSGPrJ₁, Meas.domRFPair_pure_left, Meas.map_map, Function.comp_def] using
       congrArg (fun d : Meas K (ParState S₁ S₂ X₁ X₂) => d z) hrec
 
-/-- **Every move of a Round-domain model has sub-move weight one and waypoint weight `δ (fixed 1)`.**
+/-- **Every move of a Round-domain model has sub-move weight one and waypoint weight `δ (fixed
+1)`.**
 
 * `S`: the game signature
 * `Γ`: the goal-label type

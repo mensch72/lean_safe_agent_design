@@ -1,8 +1,8 @@
 import Trial.Levels.DiscreteTV
-import Trial.Measurable.TruncatePoisson
+import SafeAgents.Measurable.TruncatePoisson
 
 /-!
-# Trial: several clocks, and events that coincide in one step (task 6.3)
+# Several clocks, and events that coincide in one step (task 6.3)
 
 A world has finitely many parts, each with its own clock; the rates may depend on the state of the
 whole world (`PartRates`). In the *asynchronous* model, in continuous time, two parts never change
@@ -23,8 +23,6 @@ finitely many elements; a state of the world is a function `s` with `s i : Y i`.
 * `rowTV_euler_le`, `value_euler_le`: for the Euler step the bounds are `k (Λ δ)²` and the range
   times `T Λ² δ`. The constant 1/2 is false for it
   (`Trial/Levels/DiscreteClocksEx.lean`, with an example that attains the order `δ`).
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents.Discretise

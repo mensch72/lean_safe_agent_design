@@ -1,7 +1,7 @@
 import Trial.Power.WholeCountMean
 
 /-!
-# Trial: the rival count with another exponent for the weight of an action
+# The rival count with another exponent for the weight of an action
 
 In the note's count the weight `α` of an action and the volume `v` of a state enter only as the
 product `α v` (V1). The rivals of this file read them apart. `AxiomV6Act θ` says what the split of
@@ -18,8 +18,6 @@ share `(α/(α+α′))^θ` of the probability.
 So `θ = 1` (the shares are in proportion to the weights) gives the exponent `1 − ζ` of the volume of
 a state, and `θ = 0` (the human can aim with each copy as well as with the one before) gives the
 exponent 1: the weight of an action counts linearly.
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents
@@ -28,7 +26,7 @@ open WholeCount
 
 variable {H A Ar : Type} {𝒟 : HierClass H A Ar} {p₀ : ℝ}
 
-/-- **The count that reads the weight of an action with another exponent** (for review).
+/-- **The count that reads the weight of an action with another exponent**.
 
 * `H`, `A`, `Ar`: as in `Hierarchy` (implicit)
 * `θ`: the exponent of the shares, as in `AxiomV6Act`

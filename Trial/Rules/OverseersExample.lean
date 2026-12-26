@@ -33,8 +33,6 @@ Two consequences, for every `B`:
 * a stop that needs both overseers is seen by "together" only.
 
 The versions stand side by side; nothing is adopted (rulings 91, 109 and 119).
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained

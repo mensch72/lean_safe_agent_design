@@ -1,7 +1,7 @@
 import Trial.Measurable.WalkForm
 
 /-!
-# Trial: A continuous example: a person rides on a line; power in closed form
+# A continuous example: a person rides on a line; power in closed form
 
 For the model of `WalkForm.lean`, with the speeds `v s > 0`, the rate `Λ > 0` of the bell, goals
 "end in the interval `[a, b)`" to the right of the start `p`, and the discount rate `ω ≥ 0`:
@@ -14,8 +14,6 @@ For the model of `WalkForm.lean`, with the speeds `v s > 0`, the rate `Λ > 0` o
 * the powerlessness of long-term power during the ride is
   `κ ω_r/(Λ + ω_r) 2^(−η P) + Λ/(Λ + ω_r) c`, with `c` at the end; before the choice, which takes
   no time, it is that of the chosen vehicle [by hand, from `KernelForm.powerLow_eq`].
-
-**Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents.WalkExample

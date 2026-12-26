@@ -2,9 +2,9 @@
 
 Written before the trial file of the task (plan rule 35). Task 2.7 was first done on the other
 branch of `notes/branch-merge-2026-12-19.md` (public commit `5f51507`: its
-`Trial/Mind/Inference.lean`, `Trial/Mind/InferenceOpen.lean` and its version of this note), where
-the agent's belief is the Bayes posterior of that branch's own `Trial/Mind/Belief.lean`. On
-`main` the updating rule is a parameter of the agent (ruling 54) and the Bayes filter is one
+`SafeAgents/Mind/Inference.lean`, `Trial/Mind/InferenceOpen.lean` and its version of this note),
+where the agent's belief is the Bayes posterior of that branch's own `SafeAgents/Mind/Belief.lean`.
+On `main` the updating rule is a parameter of the agent (ruling 54) and the Bayes filter is one
 candidate (`bayes`). On 19 December 2026 the user asked for task 2.7 to be ported to the general
 case. This note keeps that version's structure and mathematics: the expected free energy (EFE) of
 a policy in the agent's own model as risk plus ambiguity, the sophisticated recursion, the
@@ -16,8 +16,8 @@ takes the updating rule as a parameter, on `main`'s `UpdateRule` and `Filter`. N
 decisions 4, 7 (with the amendment on irrational constants) and 12; L1, L9, L11, L12, L14;
 rulings 23, 27, 46, 54, 61, 65, 79, 88, 92 to 95, 102, 112; questions C19 and D10;
 `notes/mind.md` (Sections 2.1 to 2.6 and its Result); `notes/updating-axioms.md` (Sections 0,
-1 and 8 to 11). Code read: `Trial/Mind/Belief.lean` on `main`, the files of `5f51507` named
-above, `SafeAgents/Core/Fin.lean` (`linValue`, `moveLaw`, `Succ`), `Trial/CIRL/Belief.lean`
+1 and 8 to 11). Code read: `SafeAgents/Mind/Belief.lean` on `main`, the files of `5f51507` named
+above, `SafeAgents/Core/Fin.lean` (`linValue`, `moveLaw`, `Succ`), `SafeAgents/CIRL/Belief.lean`
 (values with a rule's belief carried forward). Literature as the plan cites it: Da Costa et al.
 2020; Friston et al. 2021. The types of `ownObs`, `decBelief`, `predObs`, `riskWith`, `entWith`,
 `efeCost`, `UpdateRule.ownInput` (it needs `[One K]`), `sophV`, `sophQ`, `sophPol`, `sophPolicy`,
@@ -50,19 +50,20 @@ exponential, both parameters.
 
 ## 1. The step and its files
 
-- `Trial/Mind/Inference.lean`: everything marked def or P. It imports `Trial.Mind.Belief` and
-  `Mathlib.Analysis.SpecialFunctions.Log.Base` (`Real.logb`, `Real.log`, `Real.exp`). Namespace
+- `SafeAgents/Mind/Inference.lean`: everything marked def or P. It imports `SafeAgents.Mind.Belief`
+  and `Mathlib.Analysis.SpecialFunctions.Log.Base` (`Real.logb`, `Real.log`, `Real.exp`). Namespace
   `Mind` (under `SafeAgents`), as `Belief.lean`; the example in `Mind.TwoDoors`. No `sorry`.
-- `Trial/Mind/InferenceOpen.lean`: the statements marked S; imports `Inference.lean`; nothing
-  imports it. Deleted on 25 December 2026 (Section 1.2).
-- Added since, all in `Trial/Mind/`: `InferenceCounter.lean`, `InferenceFixed.lean`,
-  `InferenceOcc.lean`, `InferenceTower.lean`, `InferenceBayes.lean`, `InferenceRule.lean` and
-  `InferenceSelf.lean` (Section 10); `InferenceFuel.lean`, a horizon at least the largest rank for
-  rules that read the menu only (`sophV_fuel_of_moves`); `InferenceReal*.lean` (Section 7).
+- `Trial/Mind/InferenceOpen.lean`: the statements marked S; imports
+  `SafeAgents/Mind/Inference.lean`; nothing imports it. Deleted on 25 December 2026 (Section 1.2).
+- Added since, all in `Trial/Mind/`: `Trial/Mind/InferenceCounter.lean`, `InferenceFixed.lean`,
+  `SafeAgents/Mind/InferenceOcc.lean`, `Trial/Mind/InferenceTower.lean`, `InferenceBayes.lean`,
+  `InferenceRule.lean` and `InferenceSelf.lean` (Section 10); `InferenceFuel.lean`, a horizon at
+  least the largest rank for rules that read the menu only (`sophV_fuel_of_moves`);
+  `Mind/InferenceReal*.lean` in `SafeAgents/` and `Trial/` (Section 7).
 
 Marks: def; P (proved in phase 2); S (a statement that may stay `sorry`, in the open file).
 
-### 1.1 Declarations of `Trial/Mind/Inference.lean`
+### 1.1 Declarations of `SafeAgents/Mind/Inference.lean`
 
 *The observation model.* The observation of an action is the reading of r's own move, and the
 hidden state of the ambiguity term is the pre-event state of that move (Section 6.1). No policy
@@ -164,7 +165,7 @@ second is proved (`sophFixed_eq_linear_bayes`). Section 10, "Open (S)".*
 | Name | Type, in words | Mark | Rests on |
 |---|---|---|---|
 | `sophFixed_eq_linear` | for **every** rule U: if each memory is the belief given the memory on `withMind G see (U G σ see)` under `mindPolicy G r pol σ` from (x₀, b₀) (`IsBeliefAt … Prod.snd Prod.fst id`), with `G.WF`, σ a policy at the draws, `pol` a policy on the menus and n at least the rank of x₀, then `fixedValue … pol (x₀, b₀) = sophFixed … pol n b₀`. *Corrected in phase 2 (Section 10, correction 1): false as stated; the open file adds the pointwise form of `BelievesSuccessors`* | S | a new statement (value consistency in the path law, ruling 94 (a)); phase 2 tries it by induction on the rank with `linValue_eq` |
-| `sophFixed_eq_linear_bayes` | the hypothesis for `ownInput r dec bayes` under `SeesOwnPlay`, b₀ the point mass at x₀ | S | `Filter.exact`, `fwd_factor` (task 5.2; both proved, `Trial/Mind/BeliefExact.lean`, `BeliefFactor.lean`) |
+| `sophFixed_eq_linear_bayes` | the hypothesis for `ownInput r dec bayes` under `SeesOwnPlay`, b₀ the point mass at x₀ | S | `Filter.exact`, `fwd_factor` (task 5.2; both proved, `SafeAgents/Mind/BeliefExact.lean`, `BeliefFactor.lean`) |
 
 Its instances on the example, by the kernel, go into `Inference.lean` (Section 1.3).
 
@@ -217,7 +218,7 @@ Its instances on the example, by the kernel, go into `Inference.lean` (Section 1
 `update_update`, `UpdateRule`, `UpdateRule.toFilter`, the candidates `bayes`, `noUpdate`,
 `predictOnly`, `resetAt`, `partialBayes`, `AgreesAtPositive`, `withMind`, `withMind_wf`,
 `mindPolicy`, `mindPolicy_readsMind`, `mindPolicy_isPolicyAtDraws`, `IsBeliefAt`, `Forgetful`
-(`Trial/Mind/Belief.lean`); `linValue`, `linValue_eq`, `moveLaw`, `Succ`, `StatePolicy.update`,
+(`SafeAgents/Mind/Belief.lean`); `linValue`, `linValue_eq`, `moveLaw`, `Succ`, `StatePolicy.update`,
 `Profile.IsPolicy`, `FinDist.normal`, `toFinsupp_normal` (core); `Filter.exact` and
 `fwd_factor` in the open file only.
 
@@ -247,7 +248,7 @@ memories are beliefs).
 horizon, a tree, so it needs no list of beliefs and no equality of beliefs as a key; for rules
 with `BelievesSuccessors` the beliefs it reads charge only states reachable from the memory. A
 `Staged` recursion: action values at a belief mix states (finding 2 of the earlier version,
-unchanged). `Trial/CIRL/Belief.lean` (`beliefValue`): a linear metric on a belief form for
+unchanged). `SafeAgents/CIRL/Belief.lean` (`beliefValue`): a linear metric on a belief form for
 utility goals; the EFE's cost is not linear in the belief, so it is not an instance.
 
 **Would need a change of `main`: none found** (the scratch check above compiled against it).
@@ -375,17 +376,17 @@ observation and as the hidden state (descriptive, the analyst's).
   the classical EFE in expected totals, "classical ≤ sophisticated" in general, active inference
   as a human model in an analyst's model (`sophPolicy` with `efeSoftmax` as believed behaviour,
   p̃_g for each goal; the definitions already take any mover r).
-  *Status (25 December 2026, `Trial/Mind/InferenceReal*.lean`, with the real logarithm).* The cost
-  of one step is minus the expected log-preference of the reading minus the expected information
-  about the state (`efeCostAt_eq_info`), which is never negative, and 0 exactly if reading and state
-  are independent. Where the state counts the agent's moves (`CountsMoves`), the classical value is
-  a convex function of expected totals of linear metrics (`classicalEFE_eq_efeOf`,
-  `efeOf_convexOn`); positive preference weights with a sum of at most 1 are needed only for the
-  sign of the risk, not for convexity. For a fixed behaviour and beliefs that are exact at the
-  agent's own moves (`ExactAtDraws`), the mean of the costs at these beliefs is the classical value
-  plus another expected information: that of the reading about what the agent knows and does, its
-  label, the event type and the action (`sum_cost_eq_classicalEFE_add_info`). So the classical
-  value is not larger, over a number of moves that the agent surely makes
+  *Status (25 December 2026, `Mind/InferenceReal*.lean` in `SafeAgents/` and `Trial/`, with the real
+  logarithm).* The cost of one step is minus the expected log-preference of the reading minus the
+  expected information about the state (`efeCostAt_eq_info`), which is never negative, and 0 exactly
+  if reading and state are independent. Where the state counts the agent's moves (`CountsMoves`),
+  the classical value is a convex function of expected totals of linear metrics
+  (`classicalEFE_eq_efeOf`, `efeOf_convexOn`); positive preference weights with a sum of at most 1
+  are needed only for the sign of the risk, not for convexity. For a fixed behaviour and beliefs
+  that are exact at the agent's own moves (`ExactAtDraws`), the mean of the costs at these beliefs
+  is the classical value plus another expected information: that of the reading about what the agent
+  knows and does, its label, the event type and the action (`sum_cost_eq_classicalEFE_add_info`). So
+  the classical value is not larger, over a number of moves that the agent surely makes
   (`classicalEFE_le_sum_cost`). That the beliefs of `bayes` are exact in this sense is not proved
   in Lean. As a model of a human with a goal, `efeGoalPolicy` is a policy of full support. Which
   of two actions has the lower cost of one step is decided by the chance of the goal and the
@@ -465,7 +466,7 @@ differs is reported, not adjusted.
 
 ## 10. Result (phase 2, 19 December 2026)
 
-**Files.** `Trial/Mind/Inference.lean`: 2303 lines, 130 declarations (71 theorems), no `sorry`,
+**Files.** `SafeAgents/Mind/Inference.lean`: 2303 lines, 130 declarations (71 theorems), no `sorry`,
 no warning in `scripts/check.sh` (about 65 s, the example about 40 s of it); `check_argdocs`:
 0 of 960 arguments without an entry. `Trial/Mind/InferenceOpen.lean`: 108 lines, the two
 statements with `sorry`; 0 of 56 arguments without an entry. No change of `main` was needed;
@@ -495,12 +496,12 @@ attempted beyond the statements.
 `not_sophFixedEqLinear`, `Trial/Mind/InferenceCounter.lean`]: it fails at the horizon
 `n = G.rank x₀` if the list `b₀` has entries that cancel, since `hU` reads the list (`Charges`) and
 `hbel` the measure. Three repairs are proved in `Trial/Mind/InferenceFixed.lean`, through the
-occupation measure (`InferenceOcc.lean`) and the tower law for posteriors (`InferenceTower.lean`):
-every state that `b₀` lists has a rank at most `n` (`sophFixed_eq_linear_of_rank_le`), or `hU` reads
-the measures (`sophFixed_eq_linear_of_support`), or `b₀` is non-negative
-(`sophFixed_eq_linear_of_nonNeg`). `sophFixed_eq_linear_bayes` is proved, unchanged, in
-`Trial/Mind/InferenceBayes.lean`, without `Filter.exact` and `fwd_factor`. The same holds for a
-decision rule that reads the action values on the menu only, as a soft rule does
+occupation measure (`SafeAgents/Mind/InferenceOcc.lean`) and the tower law for posteriors
+(`Trial/Mind/InferenceTower.lean`): every state that `b₀` lists has a rank at most `n`
+(`sophFixed_eq_linear_of_rank_le`), or `hU` reads the measures (`sophFixed_eq_linear_of_support`),
+or `b₀` is non-negative (`sophFixed_eq_linear_of_nonNeg`). `sophFixed_eq_linear_bayes` is proved,
+unchanged, in `Trial/Mind/InferenceBayes.lean`, without `Filter.exact` and `fwd_factor`. The same
+holds for a decision rule that reads the action values on the menu only, as a soft rule does
 (`sophV_eq_linear_bayes`, `InferenceRule.lean`), and for plain `bayes` if r's self-model gives a
 weight other than 0 to every action played (`sophFixed_eq_linear_bayes_self`, `InferenceSelf.lean`),
 which is needed (`TwoDoors.fixed_bayes_uncovered`).

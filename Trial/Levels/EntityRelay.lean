@@ -2,7 +2,7 @@ import Responsibility.RF
 import Responsibility.Results.Prop2
 
 /-!
-# A player that acts for a group as one: its tree and the tree of its members (trial, for review)
+# A player that acts for a group as one: its tree and the tree of its members
 
 Plan task 6.6, second round. The tree of the coarser model has one player where the finer one has
 its members. How do the two trees belong together? Every act of the player is carried out by moves
@@ -28,8 +28,7 @@ of its members:
 The degrees of responsibility of the two trees are compared in `EntityRelaySure.lean` (variant 0),
 `EntityRelayRaise.lean` (variant 1) and `EntityRelayRisk.lean` (variant 3).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Relay`, `carried`, `planOf`, `Covers`.
+Definitions: `Relay`, `carried`, `planOf`, `Covers`.
 -/
 
 namespace SafeAgents

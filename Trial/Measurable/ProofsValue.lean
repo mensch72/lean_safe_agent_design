@@ -1,9 +1,9 @@
-import Trial.Measurable.Form
+import SafeAgents.Measurable.Form
 
 /-!
-# Trial: In a continuous model a linear metric is a measurable function of the state
+# In a continuous model a linear metric is a measurable function of the state
 
-Proof of `KernelForm.measurable_linValue` of `Trial/Measurable/Stated.lean` (specification
+Proof of `KernelForm.measurable_linValue` of `SafeAgents/Measurable/Stated.lean` (specification
 `notes/measurable-layer.md`, Section 6.5), under its name. The proof is
 `KernelForm.measurable_linValue_of_rank`: the iterates of the one-step operator are measurable
 (the integral against a kernel of a measurable function is measurable in the source), and the

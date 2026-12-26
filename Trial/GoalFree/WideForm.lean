@@ -1,15 +1,13 @@
 import Trial.GoalFree.Wide
 
 /-!
-# Trial: Power without goals for any set of outcomes: six axioms single out the note's metric
+# Power without goals for any set of outcomes: six axioms single out the note's metric
 
 * `WideProspect.Ok.value_eq`: for `ζ ≥ 1` the count `∫ m^ζ dv` of a wide prospect (`wideValue`) is
   the supremum of the counts of all its finite descriptions.
 * `widePower_wide`: for finitely many outcomes the metric is the one of prospects.
 * `wideAxioms_iff`: a metric for wide prospects meets the axioms exactly if it is `widePower ζ r`
   with some `1 ≤ ζ` and `0 ≤ r`; `wideAxioms_existsUnique`: for one pair of numbers only.
-
-**Status**: no `sorry`.
 -/
 
 namespace SafeAgents

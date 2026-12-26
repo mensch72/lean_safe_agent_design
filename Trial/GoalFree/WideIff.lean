@@ -1,7 +1,7 @@
 import Trial.GoalFree.WideUpper
 
 /-!
-# Trial: Any set of outcomes: five axioms suffice for finite volume and bounded densities
+# Any set of outcomes: five axioms suffice for finite volume and bounded densities
 
 On wide prospects with a finite volume and bounded densities (`WideBounded.lean`) the five axioms
 hold exactly for the metric of the published note.
@@ -18,8 +18,6 @@ hold exactly for the metric of the published note.
 `Wide.lean` has another list for all wide prospects: the five axioms where there are finitely many
 outcomes, and a sixth one, that power is what finite descriptions show. Without the sixth axiom both
 conditions on bounded prospects are needed (`WideBeyond.lean`).
-
-**Status**: definitions for review; no `sorry`.
 -/
 
 namespace SafeAgents

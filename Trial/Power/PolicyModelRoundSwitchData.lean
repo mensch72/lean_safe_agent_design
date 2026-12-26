@@ -1,7 +1,7 @@
 import Trial.Power.PolicyModelRoundSwitch
 
 /-!
-# The data of the switching basis on the Round domain (trial; plan task 3.6, ruling 74 (c))
+# The data of the switching basis on the Round domain (plan task 3.6, ruling 74 (c))
 
 The switching basis of a model `M` of the Round domain, on its form `M.toGame`.
 `Trial/Power/PolicyModelRoundSwitchRounds.lean` reads its recursion round by round;

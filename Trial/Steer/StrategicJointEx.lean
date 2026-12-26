@@ -1,7 +1,7 @@
 import Trial.Steer.StrategicJoint
 
 /-!
-# Trial: Two robots under one command, and two robots with a shared coin
+# Two robots under one command, and two robots with a shared coin
 
 The first two examples after Proposition 8 of the steerability note: settings of two robots, with
 singleton cells, that show how sharp Proposition 8(b) is (`Trial/Steer/StrategicJoint.lean`).  Both

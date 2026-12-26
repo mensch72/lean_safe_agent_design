@@ -727,8 +727,7 @@ end EventGameForm
 
 /-! ### The mean of a law on `[0, 1]` against the Lévy distance
 
-As in the trial file of the paper's capability on the Round domain, restated here for the
-library. -/
+The same facts as for the paper's capability on the Round domain, restated here. -/
 
 section Levy
 

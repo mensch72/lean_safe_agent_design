@@ -4,7 +4,8 @@ import SafeAgents.Power.Axioms.CountDuration
 # Step G3 on models: the fold of a rule that reads the state
 
 Technical devices of the step G3 of `notes/phase-a-g-semimarkov.md`, Section 5.3, read on models
-(the counts are in `Trial/Power/CountSMCounts.lean`). Nothing here carries a meaning of its own.
+(the counts are in `SafeAgents/Power/CountSMCounts.lean`). Nothing here carries a meaning of its
+own.
 
 * **The fold** `RoundModel.stateFold` and its value `RoundModel.stateVal`: as
   `RoundModel.treeFold` and `RoundModel.treeVal`, with a rule that also reads the state (its

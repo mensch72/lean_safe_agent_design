@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import SafeAgents.Core.Linear
 
 /-!
-# Trial: If time is cut into steps, the empty steps change the power count
+# If time is cut into steps, the empty steps change the power count
 
 One event is to come, after the wait of a clock. A discretisation adds a state at the end of every
 step in which nothing has happened. For the expected discounted payments this changes nothing, but
@@ -22,8 +22,6 @@ if such an *empty step* counts as a waypoint, it changes the power count.
 * `emptyCount_ge`: over a fixed horizon the count grows at least like `1/δ`. So there is no bound
   for its error of the order `δ`, and no bound at all (`CountStepError`, `not_countStepError`).
 * `count_without_empty`: if only the event is a waypoint, the count does not depend on the steps.
-
-**Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 
 namespace SafeAgents.Discretise

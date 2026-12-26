@@ -1,11 +1,11 @@
-import Trial.Rules.ProposalBoundsParts
+import SafeAgents.Rules.ProposalBoundsParts
 import Trial.Rules.ProposalExampleTwo
 import Trial.Rules.ProposalRange
 
 /-!
-# Tea or salad: the bounds of a whole play in numbers (trial)
+# Tea or salad: the bounds of a whole play in numbers
 
-The bounds of `Trial/Rules/ProposalBounds.lean` assume that at every state some action keeps
+The bounds of `SafeAgents/Rules/ProposalBounds.lean` assume that at every state some action keeps
 everything. In the example of `Trial/Rules/ProposalExample.lean` this fails when the robot has
 served, for two reasons (`home_not_kept`):
 
@@ -19,12 +19,9 @@ holds, for every policy of the robot and with the robot's own levels `r = L(s)`,
 (`homeKept_keeps`): at the start the safe way keeps everything. So the bounds are not empty for the
 measures of the project.
 
-**`homeKept_bounds`** reads them: some behaviour follows the user's formula, and for each one the
+**`homeKept_bounds`** reads them: some behaviour follows the proposed formula, and for each one the
 weighted losses of the play sum up to at most `2 (α + log 5)`. **`homeKept_harm`**: the probability
 of the harm is at most `2 (α + log 5)/b_R`. So it is as small as one likes if `b_R` is large enough.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. The changed example
-is for review.
 -/
 
 namespace SafeAgents.Constrained
@@ -94,7 +91,7 @@ noncomputable def homeKept : Proposal 1 HomeSt HomeAct HomeDo HomeGoal HomeType 
       | _ => 0
     cells := [homeOff] }
 
-/-- **The user's formula in the changed example**: both levels are the robot's own values.
+/-- **The proposed formula in the changed example**: both levels are the robot's own values.
 
 The result is a version. -/
 noncomputable def homeKeptOwn : Versions HomeSt HomeAct where
@@ -270,7 +267,7 @@ theorem homeKept_keeps (hπ : IsPolicy homeModel.robotMenu π) (s : HomeSt)
 
 /-! ### The bounds in numbers -/
 
-/-- The setting of the bounds holds for every behaviour that follows the user's formula.
+/-- The setting of the bounds holds for every behaviour that follows the proposed formula.
 
 * `hα`, `hG`, `hL`, `hS`: `0 ≤ b.alpha`; `0 ≤ b.aspire`; `∀ (r : ℝ), 0 ≤ b.power r`; `0 ≤ b.steer`
 * `hR`: `0 ≤ b.harm`
@@ -299,7 +296,7 @@ theorem homeKept_leastHarm (hπ : IsPolicy homeModel.robotMenu π) :
   show home.leastHarm .start = 0
   linarith
 
-/-- **What the user's formula guarantees in the changed example**, with the robot's own levels.
+/-- **What the proposed formula guarantees in the changed example**, with the robot's own levels.
 
 * `hα`, `hG`, `hL`, `hS`: `0 ≤ α`; `0 ≤ bG`; `0 ≤ bL`; `0 ≤ bS`
 * `hR`: `0 ≤ bR`
@@ -333,7 +330,7 @@ theorem homeKept_bounds {α bG bL bS bR : ℝ} (hα : 0 ≤ α) (hG : 0 ≤ bG) 
   exact_mod_cast h
 
 /-- **The probability of harm in the changed example** is at most `2 (α + log 5)/b_R`, for every
-behaviour that follows the user's formula.
+behaviour that follows the proposed formula.
 
 * `hα`, `hG`, `hL`, `hS`: `0 ≤ α`; `0 ≤ bG`; `0 ≤ bL`; `0 ≤ bS`
 * `hR`: `0 < bR`

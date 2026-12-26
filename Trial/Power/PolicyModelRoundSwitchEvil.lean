@@ -1,7 +1,7 @@
 import Trial.Power.PolicyModelRoundSwitchValues
 
 /-!
-# The change to an adversary on the Round domain (trial; plan task 3.6, ruling 74 (c), "evil")
+# The change to an adversary on the Round domain (plan task 3.6, ruling 74 (c), "evil")
 
 The switching basis whose alternative is the adversary of the aim (`PolicyModel.adversary`, ruling
 69 (b)): after the change the robot takes an action with the least capability of this human for

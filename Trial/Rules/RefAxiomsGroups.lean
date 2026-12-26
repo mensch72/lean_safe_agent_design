@@ -1,7 +1,7 @@
 import Trial.Rules.RefAxiomsOneMenu
 
 /-!
-# The soft mean as a reference, characterised by groups that keep their size (trial)
+# The soft mean as a reference, characterised by groups that keep their size
 
 Axioms of `Trial/Rules/RefAxioms.lean`, for a type with at least three actions.
 
@@ -15,8 +15,7 @@ Axioms of `Trial/Rules/RefAxioms.lean`, for a type with at least three actions.
 So the two readings of a choice in two steps separate the soft maximum (R6) from the soft mean (R7)
 (`Trial/Rules/RefAxiomsTwoSteps.lean`). Continuity is not asked; it follows from (R3) and (R5′).
 
-**Status**: proved with the standard axioms only; no `sorry`. New definition, for review:
-`RefAboveMean`.
+Definition: `RefAboveMean`.
 -/
 
 namespace SafeAgents.Constrained

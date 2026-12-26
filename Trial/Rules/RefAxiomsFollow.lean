@@ -2,7 +2,7 @@ import Trial.Rules.RefAxiomsExclusion
 import Trial.Rules.RefAxiomsImagined
 
 /-!
-# Trial: Axioms that fail for every reference that is the present level under some choice
+# Axioms that fail for every reference that is the present level under some choice
 
 The own versions and the power only version are the present level under a law on the menu that
 follows the levels: actions with the same level have the same probability, and an action with a
@@ -21,7 +21,7 @@ the plain mean.
 
 The verdicts on these versions are collected in `Trial/Rules/RefAxiomsVerdictsOwn.lean`.
 
-**Status**: proved with the standard axioms only; no `sorry`. New definition: `RefFollows`, a common
+New definition: `RefFollows`, a common
 property, a device of the proof.
 -/
 

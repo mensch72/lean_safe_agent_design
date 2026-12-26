@@ -1,13 +1,14 @@
-import Trial.AxiomPool.GeneralRoundsNumbers
+import SafeAgents.AxiomPool.GeneralRoundsNumbers
 
 /-!
-# The pool of axioms without goals: a metric that counts complete plays (trial, for review)
+# The pool of axioms without goals: a metric that counts complete plays
 
-`GeneralRoundsNumbers.lean` compares power with numbers of things in a game. If only the complete
-plays and the plans are counted, the note's metric fails three axioms (`not_power_ends`). This file
-shows that these three can be met: by the version of the note's formula that counts complete plays
-only, together with to stay. It is the note's formula for one round, used on the choice of a plan
-(`Tree.atOnce`); its count is `1 + B`, where `B` is the count of complete plays (`Tree.endCount`).
+`SafeAgents/AxiomPool/GeneralRoundsNumbers.lean` compares power with numbers of things in a game. If
+only the complete plays and the plans are counted, the note's metric fails three axioms
+(`not_power_ends`). This file shows that these three can be met: by the version of the note's
+formula that counts complete plays only, together with to stay. It is the note's formula for one
+round, used on the choice of a plan (`Tree.atOnce`); its count is `1 + B`, where `B` is the count of
+complete plays (`Tree.endCount`).
 
 | Axiom | what is counted | the version with complete plays, for `ζ > 0` |
 |---|---|---|
@@ -22,7 +23,7 @@ only, together with to stay. It is the note's formula for one round, used on the
   (`Tree.ways`), which the note's metric meets (`note_ways`).
 * `no_common_number`: whatever is counted in a game, not both versions meet the first axiom.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. No new definition.
+No new definition.
 -/
 
 namespace SafeAgents

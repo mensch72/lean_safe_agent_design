@@ -2,7 +2,7 @@ import Trial.Rules.DamageRule
 import Trial.Rules.Solo
 
 /-!
-# A dilemma: two harms, and at one state one of them must happen (trial)
+# A dilemma: two harms, and at one state one of them must happen
 
 An example for `Trial/Rules/DamageRule.lean`. At the start the robot can go to a safe end or into a
 dilemma. In the dilemma it has two actions, and each of them leads to one of two harms. The robot
@@ -17,7 +17,7 @@ cares about the two harms only: both have the strength 1, and the restraint has 
 So the part `n·δ` of the bound `Proposal.Held.play_conflict`, which does not get smaller when the
 restraint gets stronger, cannot be dropped.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Nothing is chosen.
+Nothing is chosen.
 -/
 
 namespace SafeAgents.Constrained

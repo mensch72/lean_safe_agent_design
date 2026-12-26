@@ -1,13 +1,13 @@
-import Trial.Steer.StrategicFleetAxioms
+import SafeAgents.Steer.StrategicFleetAxioms
 
 /-!
-# Trial: Can other robots make up for one robot's loss of steerability?
+# Can other robots make up for one robot's loss of steerability?
 
 Robot 0 and `k` further robots have the same steerability `x`.  Robot 0 loses `δ > 0` bits (the
 note: one bit).  The loss is **uncompensable** (`Uncompensable`) if the fleet aggregate falls
 whatever values the `k` others take afterwards.  All statements are about the aggregate as a
 function of the list of the robots' values, so they hold for `fleetSteer` and `fleetAttSteer` of
-every setting (`Trial/Steer/Strategic.lean`).
+every setting (`SafeAgents/Steer/Strategic.lean`).
 
 * **Part (a)**, attainment: the values of the others are not bounded above.  The loss of one bit is
   uncompensable iff `k ≤ 2^ξ′ − 1` (`prop6a`; `uncompensable_iff_of_not_bddAbove` for any loss and

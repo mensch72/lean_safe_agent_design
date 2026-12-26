@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.SMPowMonoScale
 import Trial.Power.Axioms.FirstIPVerdictZGadget
 
 /-!
-# Trial: First part of the proof of formula (2) for individual power on general models
+# First part of the proof of formula (2) for individual power on general models
 
 Part (a): the gadget with a choice of a positive duration (profile `y`, 1, …, 1 with `k` ones) in
 parallel with the gadget decided at once (profile `q`, 1, …, 1 with `m` ones) gives, by (I7-Zf)

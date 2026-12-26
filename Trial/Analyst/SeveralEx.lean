@@ -1,8 +1,9 @@
 import Trial.Analyst.Several
-import Trial.Analyst.Partial
+import SafeAgents.Analyst.Partial
+import Trial.Analyst.Compose
 
 /-!
-# Trial: two AI players in one reality, with different models and memories (plan tasks 8.1, 8.2)
+# Two AI players in one reality, with different models and memories (plan tasks 8.1, 8.2)
 
 A path must be cleared before a person can walk to town.  The AI player `a` clears it; with
 probability 1/10 ice is left.  The AI player `b` may then salt the path, which removes ice with

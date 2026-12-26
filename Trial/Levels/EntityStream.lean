@@ -2,7 +2,7 @@ import Trial.Levels.EntityValue
 import Trial.AxiomPool.ChanceLemmas
 
 /-!
-# A player that stands for many humans: when one stream of values suffices (trial, for review)
+# A player that stands for many humans: when one stream of values suffices
 
 Plan task 6.6. In the two orders that begin with the time of each life, the right input for the
 player that stands for several humans depends on the course of events or on the whole prospect
@@ -21,8 +21,7 @@ The proof of "only if" lets the members meet two situations, one after the other
 the sum over the members of two powers mixed with another exponent has no equality in Minkowski's
 inequality, except for parallel lives (`parallel_of_two`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definition for
-review: `ParallelLives`.
+Definition: `ParallelLives`.
 -/
 
 namespace SafeAgents

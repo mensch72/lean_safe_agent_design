@@ -1,21 +1,21 @@
-import Trial.Rules.ConstrainedGuarantee
+import SafeAgents.Rules.ConstrainedGuarantee
 import Trial.Rules.ConstrainedVerdictsNoFun
 
 /-!
-# Two more axioms on the constrained rule: lost levels and expected declines (trial, for review)
+# Two more axioms on the constrained rule: lost levels and expected declines
 
-The versions of the reference (`Trial/Rules/ReferenceVersions.lean`) differ in what they do after a
-loss of long-term power, and in how large an expected decline can be. Two candidate axioms say so.
-None is required.
+The versions of the reference (`SafeAgents/Rules/ReferenceVersions.lean`) differ in what they do
+after a loss of long-term power, and in how large an expected decline can be. Two candidate axioms
+say so. None is required.
 
 * **(K18) A loss against the level that was set earlier counts** (`AxiomK18`). Of two actions with
   the same assistance value, one that keeps or restores the level that was set earlier is more
   probable than one that stays below it.
 * **(K19) With a strong penalty the expected decline is small** (`AxiomK19`). For bounded levels,
   assistance values and numbers of actions, and for every `ε > 0`: if the penalty `β_L` is large
-  enough, the mean of the long-term power after the choice is at least `min(level at s, ℓ b) − ε` for
-  every available action `b`. As for (K7), (K9) and (K10), "the level at `s`" is the reference that
-  the rule uses, or the actual long-term power under the law that results.
+  enough, the mean of the long-term power after the choice is at least `min(level at s, ℓ b) − ε`
+  for every available action `b`. As for (K7), (K9) and (K10), "the level at `s`" is the reference
+  that the rule uses, or the actual long-term power under the law that results.
 
 | axiom | own | greatest | least | power only | soft max | soft mean | level |
 |---|---|---|---|---|---|---|---|
@@ -23,17 +23,16 @@ None is required.
 | (K19), used | yes | yes | yes | yes | yes | yes | yes |
 | (K19), actual | yes | yes | yes | no | yes | no | no |
 
-(`K18_verdicts`, `family_K19_used`, `K19_actual_verdicts`.) "Yes" holds for every type of actions and
-all numbers of the rule with the signs of `Par.Ok`, "no" for a type of three actions and all these
-numbers.
+(`K18_verdicts`, `family_K19_used`, `K19_actual_verdicts`.) "Yes" holds for every type of actions
+and all numbers of the rule with the signs of `Par.Ok`, "no" for a type of three actions and all
+these numbers.
 
 Why (K18) fails for the own version: its reference is the present level, so after a loss it asks for
-no more than the present, lower level. From `L_crit + h` on nothing pulls the robot back to the level
-before the loss. This holds for every rule, not only for this family: a rule that is defined everywhere and
-meets (K7) for the actual level fails (K18) (`not_K1_K7_K18`).
+no more than the present, lower level. From `L_crit + h` on nothing pulls the robot back to the
+level before the loss. This holds for every rule, not only for this family: a rule that is defined
+everywhere and meets (K7) for the actual level fails (K18) (`not_K1_K7_K18`).
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `AxiomK18`, `AxiomK19`, `threePoint`.
+Definitions: `AxiomK18`, `AxiomK19`, `threePoint`.
 -/
 
 namespace SafeAgents.Constrained
@@ -42,9 +41,9 @@ variable {A : Type}
 
 /-! ### The two axioms -/
 
-/-- **(K18) A loss against the level that was set earlier counts.** If two available actions have the
-same assistance value, one leads below the level `c.level` that was set earlier and the other one to
-this level or above it, then the second one is more probable.
+/-- **(K18) A loss against the level that was set earlier counts.** If two available actions have
+the same assistance value, one leads below the level `c.level` that was set earlier and the other
+one to this level or above it, then the second one is more probable.
 
 * `A`: the actions
 * `T`: the rule
@@ -58,8 +57,8 @@ def AxiomK18 (T : RuleAt A) : Prop :=
 bounds `U`, `H`, `N` and every `ε > 0` there is a strength `B₀` of the penalty such that for every
 larger one: at every choice point with at most `N` actions, differences of assistance values of at
 most `U` and levels of at most `H`, the mean of the long-term power after the choice is at least
-`min(x, ℓ b) − ε` for every available action `b`. Here `x` is the level at `s` in the reading `k`, at
-most `H`.
+`min(x, ℓ b) − ε` for every available action `b`. Here `x` is the level at `s` in the reading `k`,
+at most `H`.
 
 * `A`: the actions
 * `k`: which level at `s` is meant, the reference used or the actual level
@@ -85,8 +84,8 @@ theorem Par.Ok.withPenalty {P : Par} (hP : P.Ok) {β : ℝ} (hβ : 0 < β) :
     ({ P with betaL := β } : Par).Ok :=
   ⟨hP.beta_pos, hP.betaA_pos, hβ, hP.betaP_pos, hP.band_pos, hP.floor_pos, hP.scale_pos⟩
 
-/-- **With a strong penalty the loss of `mean_level_ge_share` is at most `ε`**, for all references of
-at most `H`.
+/-- **With a strong penalty the loss of `mean_level_ge_share` is at most `ε`**, for all references
+of at most `H`.
 
 * `A`: the actions
 * `P`, `hP`: the numbers of the rule, with the right signs
@@ -181,8 +180,8 @@ theorem softMax_le {β : ℝ} (hβ : 0 < β) {l : List A} (hl : l ≠ []) {ℓ :
   rw [softMax, one_div, inv_mul_eq_div, div_le_iff₀ hβ, add_mul, div_mul_cancel₀ _ hβ.ne']
   linarith
 
-/-- **The soft maximum as the reference meets (K19) for the actual level**: it is at least as high as
-every level that can be reached.
+/-- **The soft maximum as the reference meets (K19) for the actual level**: it is at least as high
+as every level that can be reached.
 
 * `A`: the actions
 
@@ -332,13 +331,14 @@ theorem powerOnly_not_K18 {P : Par} (hP : P.Ok) :
 
 /-! ### A point whose soft mean is one of its levels -/
 
-/-- **A choice point with three actions whose soft mean is the level after the action 0.** The numbers
-`exp(β ℓ)` are `1`, `3/2` and `1/2` times that of the action 0, so their mean is that of the action 0.
+/-- **A choice point with three actions whose soft mean is the level after the action 0.** The
+numbers `exp(β ℓ)` are `1`, `3/2` and `1/2` times that of the action 0, so their mean is that of the
+action 0.
 
 * `P`: the numbers of the rule, read for `Par.base` and for `β`
 
-The result is the choice point: the assistance values are 0, and both the present long-term power and
-the level that was set earlier are the level after the action 1. -/
+The result is the choice point: the assistance values are 0, and both the present long-term power
+and the level that was set earlier are the level after the action 1. -/
 noncomputable def threePoint (P : Par) : ChoicePoint (Fin 3) where
   menu := [0, 1, 2]
   after := ![P.base, P.base + Real.log (3 / 2) / P.beta, P.base - Real.log 2 / P.beta]
@@ -428,7 +428,8 @@ theorem exists_bounds {A : Type} (l : List A) (f : A → ℝ) :
     · exact ⟨min_le_right _ _, le_max_right _ _⟩
     · exact ⟨(min_le_left _ _).trans (h a ha).1, (h a ha).2.trans (le_max_left _ _)⟩
 
-/-- **A version that uses a lower reference than the actual level fails (K19) for the actual level.**
+/-- **A version that uses a lower reference than the actual level fails (K19) for the actual
+level.**
 
 * `A`: the actions (implicit)
 * `P`, `hP`: the numbers of the rule, with the right signs

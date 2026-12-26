@@ -1,7 +1,7 @@
 import Trial.Power.Z2MatchEndModel
 
 /-!
-# Trial: The composition axiom asked only where capabilities multiply is strictly weaker
+# The composition axiom asked only where capabilities multiply is strictly weaker
 
 `not_axiomP8Z_of_logPowTick`: an aggregate that is the individual power of the one counted human,
 for a power with formula (2) and a capability `C = G(E a^τ)`, does not meet (P8-Z).  The pair of the
@@ -10,7 +10,7 @@ its event of duration 0, so that the product stops before the first component mo
 at the product does not depend on the probability of a success in the first component.
 
 `axiomP8ZMatch_and_not_axiomP8Z_sumOfIP`: so the sum `∑ I` of the powers `I = λ ld ∑ C^ζ` meets
-(P8-Zm) and not (P8-Z) (wave 12, second round of task S3TI).  The corresponding statement for the
+(P8-Zm) and not (P8-Z).  The corresponding statement for the
 individual power is `exists_axiomI7ZMatch_not_axiomI7Z`, that for the general layer
 `exists_axiomP8ZGenFaithful_not_axiomP8ZGen`.
 -/

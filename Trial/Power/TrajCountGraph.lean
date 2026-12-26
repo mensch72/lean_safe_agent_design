@@ -1,12 +1,12 @@
 import SafeAgents.Power.TrajCountReach
 
 /-!
-# Trial: the graph of the waypoints of a game form
+# The graph of the waypoints of a game form
 
 The possible next waypoints of a state, read from the form alone and not from a policy; the reading
 of "on a tree" in the special case of the weighted trajectory count (plan, task 3.2 (b)).
 
-* **Definitions, for review** (plan rule 37): `EventGameForm.IsNextWaypoint` (`a` can be the landing
+* **Definitions**: `EventGameForm.IsNextWaypoint` (`a` can be the landing
   state of the first waypoint move from `x`), `EventGameForm.WaypointReach` (reached by steps of
   this graph), `EventGameForm.WaypointTree` (the part of the graph reached from a state `x₀` is a
   tree: no state has two predecessors).
@@ -15,9 +15,6 @@ of "on a tree" in the special case of the weighted trajectory count (plan, task 
   capability other than 0 for the goal `{s}` needs that `s` is reached.
 * `EventGameForm.WaypointTree.next_unique`: in a tree at most one next waypoint of a state leads to
   a given state.
-
-**Status**: every theorem is proved in Lean, with the standard axioms only; the statements stay
-in `Trial/` because the definitions are for review.
 -/
 
 namespace SafeAgents

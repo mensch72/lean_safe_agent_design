@@ -1,10 +1,10 @@
 import Trial.Steer.StrategicProp8
 
 /-!
-# Trial: The one fleet value that extends one robot's and does not change when robots merge
+# The one fleet value that extends one robot's and does not change when robots merge
 
 A function of settings that equals S_r⁺ on settings with one robot and does not change under
-coalition merges is S_R⁺ (`prop7b_joint` in `Trial/Steer/Strategic.lean`).
+coalition merges is S_R⁺ (`prop7b_joint` in `SafeAgents/Steer/Strategic.lean`).
 
 * **Existence.**  S_R⁺ itself has the two properties (`jointAttSteer_one`,
   `jointAttSteer_coalition`), so the hypotheses of Prop. 7(b) can be met, and there is exactly one

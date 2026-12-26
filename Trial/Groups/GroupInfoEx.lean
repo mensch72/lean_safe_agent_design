@@ -2,7 +2,7 @@ import Trial.Resp.EmbedRoundTrip
 import Responsibility.Examples.Climate
 
 /-!
-# Groups of agents: what a group cannot tell apart, an example (trial; plan task 4.7)
+# Groups of agents: what a group cannot tell apart, an example (plan task 4.7)
 
 The backward responsibility of a group compares what the group did with what it could have done as
 far as it could tell.  Which positions of the tree a group cannot tell apart is a parameter of the
@@ -22,8 +22,6 @@ example shows that the parameter matters.  The model is the event game form of t
   backward responsibility 0 at every position, for the variants 2 and 4;
 * `Rb_quwods_groupRecall`, `Rb_odquwns_groupRecall`: with `groupRecall` it has the backward
   responsibility 1 at the two undesired outcomes and 0 elsewhere.
-
-**Status**: for review.  No `sorry`.
 -/
 
 namespace SafeAgents.Groups.GroupInfoEx

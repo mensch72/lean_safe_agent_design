@@ -1,14 +1,14 @@
-import Trial.AxiomPool.ChannelsNumbers
+import SafeAgents.AxiomPool.ChannelsNumbers
 import Trial.AxiomPool.OptionsGoals
-import Trial.AxiomPool.RoundsPlans
-import Trial.Power.WholeCountCore
+import SafeAgents.AxiomPool.RoundsPlans
+import SafeAgents.Power.WholeCountCore
 import SafeAgents.Axiomatics.ClassicalProofsScale
 
 /-!
-# A short list of axioms that singles out the formula for one round (trial, for review)
+# A short list of axioms that singles out the formula for one round
 
 The metric gives a number to each family of goals (with volumes) and each menu of options
-(`GoalMetric`, `RoundsPlans.lean`). Four axioms:
+(`GoalMetric`, `SafeAgents/AxiomPool/RoundsPlans.lean`). Four axioms:
 
 * `AxiomContributions`: power is a strictly increasing function of a sum over the goals. What a goal
   adds reads its volume and the greatest expected degree to which it can be attained, and grows
@@ -24,8 +24,7 @@ The metric gives a number to each family of goals (with volumes) and each menu o
 be attained at all; and then there is only one such `ζ` (`goalPower_inj`). This is the formula of
 the published note for one round (`goalPower ζ`). No continuity is assumed.
 
-**Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Goals.Capable`, `Goals.split`, `Goals.half`, `AxiomContributions`, `AxiomSplitGoals`,
+Definitions: `Goals.Capable`, `Goals.split`, `Goals.half`, `AxiomContributions`, `AxiomSplitGoals`,
 `AxiomHalf`.
 -/
 

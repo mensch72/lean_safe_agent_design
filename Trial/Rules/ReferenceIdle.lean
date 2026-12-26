@@ -1,7 +1,7 @@
-import Trial.Rules.ReferenceWholeVersions
+import SafeAgents.Rules.ReferenceWholeVersions
 
 /-!
-# States at which the robot's action has no effect (trial)
+# States at which the robot's action has no effect
 
 `Idle M s`: at the state `s` the transition kernel does not read the robot's action. Then the
 quantities at `s` do not depend on the robot's choice there.
@@ -12,8 +12,6 @@ quantities at `s` do not depend on the robot's choice there.
   can be changed to any other law that the rule allows there.
 
 These are the tools for the examples in whole models, `Trial/Rules/ReferenceStartDoor.lean`.
-
-**Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
 namespace SafeAgents.Constrained
