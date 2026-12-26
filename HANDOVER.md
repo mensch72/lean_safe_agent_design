@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 04:41 UTC)
+## Resume here (26 December 2026, 04:54 UTC)
 
 - **State.** `main` is at merge batch 58 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,18 +17,22 @@ Keep this file current: update it whenever the state changes, and push.
   humans, in the reading that the note's metrics are more likely to meet), 121 (the comparison with
   metrics of channel capacity), 122 (its entropy-regularised version). No question to the user is
   open that holds work up.
-- **Running**, at most three agents at a time: none at present. The main session: an example with
-  two models for the rule on hierarchies, its agreement with the rule in rounds, and the paper draft
-  (`drafts/paper-power/`). The user is asleep and said at 23:23 UTC on 25 December: "go on
-  autonomously until morning"; a short message with the results of the night, the newest PDF of the
-  paper draft and the reading list is to be ready then. The helper sessions A and B are idle. After
-  a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" starts the main
-  session again; it is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) The paper draft: the results of batch 58
-  (`drafts/task-byhand/fix-paper-2.py` for those of BYH), then the points of the referee that are
-  still open. (2) The message to the user. (3) The open points of `notes/proposed-rule.md`, Section
-  9, and of `notes/goal-free.md`, `notes/weighted-metric.md` and `notes/constrained-rules.md`. (4)
-  Task 6.6: the other readings of entities as players.
+- **Running**, at most three agents at a time: none at present. The main session:
+  `Trial/Rules/HierExample.lean` (done, for batch 59: an example with two models; the variant of the
+  note's rule that counts how long an action lasts has exactly three solutions there),
+  `Trial/Rules/HierPlay.lean` (begun: what the proposed rule guarantees over a whole play on a
+  hierarchy of models), and the paper draft (`drafts/paper-power/`, 81 pages, with the results of
+  batch 58). The user is asleep and said at 23:23 UTC on 25 December: "go on autonomously until
+  morning"; a short message with the results of the night, the newest PDF of the paper draft and the
+  reading list is to be ready then. The helper sessions A and B are idle. After a usage limit the
+  container is new: the hourly scheduled task "Wave 12 watchdog" starts the main session again; it
+  is to follow the minute of the resets if that moves.
+- **Next, in this order.** (1) Finish `Trial/Rules/HierPlay.lean`, then merge batch 59 (also the
+  corrected header of `HierBack.lean`) with its rows in the registers, and put both results into
+  `notes/proposed-rule.md`, Section 8, and into the paper draft. (2) The message to the user. (3)
+  The open points of `notes/proposed-rule.md`, Section 9, and of `notes/goal-free.md`,
+  `notes/weighted-metric.md` and `notes/constrained-rules.md`. (4) Task 6.6: the other readings of
+  entities as players.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
