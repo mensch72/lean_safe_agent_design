@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 08:47 UTC)
+## Resume here (26 December 2026, 08:57 UTC)
 
 - **State.** `main` is at merge batch 71 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,18 +17,24 @@ Keep this file current: update it whenever the state changes, and push.
   humans, in the reading that the note's metrics are more likely to meet), 121 (the comparison with
   metrics of channel capacity), 122 (its entropy-regularised version). No question to the user is
   open that holds work up.
-- **Running**: one agent (audit of the texts of batches 60 to 71). The user is back and has sent a
-  review of the state (26 December, 08:42 UTC). Its four concerns: the definitions that await review
-  are the bottleneck; the trial layer is hard to navigate; the README and the generated files lag
-  behind; the pace may cost depth. So the main session has stopped adding new theorems and
-  consolidates: README corrected; new dump of the declarations; a review queue with the definitions
-  on which the main theorems depend; a map of the trial layer with a status for each module.
-- **Next, in this order.** (1) Consolidation: `summary.md` of the browser and the counts of
-  `check_argdocs.py` from a new dump; `notes/review-queue.md`, the definitions to be read, in the
-  order of how many main theorems depend on them; a map of `Trial/`, with superseded and unused
-  modules marked. (2) The corrections of the audit. (3) The user's review of the definitions, one by
-  one. (4) Only then new theorems: a level for the present goal that is handed on from choice to
-  choice (`notes/proposed-rule.md`, Section 4, "Well enough"), and the open points of that note.
+- **Running**: no agent. The user is back and has sent a review of the state (26 December, 08:42
+  UTC). Its four concerns: the definitions that await review are the bottleneck; the trial layer is
+  hard to navigate; the README and the generated files lag behind; the pace may cost depth. So the
+  main session has stopped adding new theorems and consolidates: README corrected; a fresh dump made
+  (1,287 modules, 25,657 declarations); 53 main theorems chosen and the 673 trial definitions
+  counted on which their statements depend (3,442 lines without comments); 663 of 953 trial modules
+  are used by no main theorem. The audit of the texts of batches 60 to 71 is finished: five wrong
+  passages, corrected in the notes with this push, in headers and docstrings with batch 72; no Lean
+  statement is affected.
+- **Next, in this order.** (1) A review page for the user, private, with one card per definition in
+  reading order, starting with the published metric (package 1: 127 definitions); its answers are
+  kept in the page's database. (2) Batch 72: explanations of all arguments of the definitions to be
+  reviewed (871 were missing, 72 are written), and the audit's docstrings (12 files of
+  `Trial/Rules/`); both lie uncommitted in the main checkout. (3) `summary.md` of the browser and
+  the counts of `check_argdocs.py` from the new dump; `notes/review-queue.md`; a map of `Trial/`,
+  with superseded and unused modules marked. (4) The user's review of the definitions. (5) Only then
+  new theorems: a level for the present goal that is handed on from choice to choice
+  (`notes/proposed-rule.md`, Section 4, "Well enough"), and the open points of that note.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -1031,13 +1037,14 @@ Keep this file current: update it whenever the state changes, and push.
   (`PrincipalsSay.lean`, `PrincipalsWorst.lean`). In the model of the note: exactly one behaviour
   for each version, and bounds (`PrincipalsRule.lean`). `notes/proposed-rule.md`, Section 9.3.
 - **Merge batch 71 (26 December, GATE-OK at 08:26 UTC): several harms, overseers and principals on a
-  hierarchy of models.** What batches 68 to 70 proved about the rule in rounds holds on hierarchies,
-  too: exactly one behaviour and bounds over a play with any further cost
+  hierarchy of models.** Of what batches 68 to 70 proved about the rule in rounds, this holds on
+  hierarchies, too: exactly one behaviour and bounds over a play with any further cost
   (`Trial/Rules/HierPlus.lean`), so with several overseers; with several harms, charged one by one
   or together, the expected total damage of a play is exactly a number of the start plus the
   expected sum of the charges (`HierDamage.lean`); with several principals, one number for all or a
-  lottery (`HierPrincipals.lean`). The axioms for several harms are proved in rounds only.
-  `notes/proposed-rule.md`, Section 9.4.
+  lottery (`HierPrincipals.lean`). In rounds only: the axioms for several harms, the two overseer
+  versions "one is enough" and "together", and `Held.play_conflict`. `notes/proposed-rule.md`,
+  Section 9.4.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
