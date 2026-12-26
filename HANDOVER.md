@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 04:54 UTC)
+## Resume here (26 December 2026, 05:07 UTC)
 
-- **State.** `main` is at merge batch 58 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 59 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -17,22 +17,18 @@ Keep this file current: update it whenever the state changes, and push.
   humans, in the reading that the note's metrics are more likely to meet), 121 (the comparison with
   metrics of channel capacity), 122 (its entropy-regularised version). No question to the user is
   open that holds work up.
-- **Running**, at most three agents at a time: none at present. The main session:
-  `Trial/Rules/HierExample.lean` (done, for batch 59: an example with two models; the variant of the
-  note's rule that counts how long an action lasts has exactly three solutions there),
-  `Trial/Rules/HierPlay.lean` (begun: what the proposed rule guarantees over a whole play on a
-  hierarchy of models), and the paper draft (`drafts/paper-power/`, 81 pages, with the results of
-  batch 58). The user is asleep and said at 23:23 UTC on 25 December: "go on autonomously until
-  morning"; a short message with the results of the night, the newest PDF of the paper draft and the
-  reading list is to be ready then. The helper sessions A and B are idle. After a usage limit the
-  container is new: the hourly scheduled task "Wave 12 watchdog" starts the main session again; it
-  is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) Finish `Trial/Rules/HierPlay.lean`, then merge batch 59 (also the
-  corrected header of `HierBack.lean`) with its rows in the registers, and put both results into
-  `notes/proposed-rule.md`, Section 8, and into the paper draft. (2) The message to the user. (3)
-  The open points of `notes/proposed-rule.md`, Section 9, and of `notes/goal-free.md`,
-  `notes/weighted-metric.md` and `notes/constrained-rules.md`. (4) Task 6.6: the other readings of
-  entities as players.
+- **Running**, at most three agents at a time: none at present. The main session: the paper draft
+  (`drafts/paper-power/`) with the results of batch 59, and the message to the user, who is asleep
+  and said at 23:23 UTC on 25 December: "go on autonomously until morning"; a short message with the
+  results of the night, the newest PDF of the paper draft and the reading list is to be ready then.
+  The helper sessions A and B are idle. After a usage limit the container is new: the hourly
+  scheduled task "Wave 12 watchdog" starts the main session again; it is to follow the minute of the
+  resets if that moves.
+- **Next, in this order.** (1) The paper draft: the example with three solutions and the bounds on
+  hierarchies, then the points of the referee that are still open. (2) The message to the user. (3)
+  The proposed rule in rounds as the case of one model, and the other open points of
+  `notes/proposed-rule.md`, Section 9; those of `notes/goal-free.md`, `notes/weighted-metric.md` and
+  `notes/constrained-rules.md`. (4) Task 6.6: the other readings of entities as players.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -69,7 +65,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 58 below.
+  of the merge batches 1 to 59 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -923,6 +919,15 @@ Keep this file current: update it whenever the state changes, and push.
   the individual power, asked of prospects, hold for exactly one metric for each choice of its three
   numbers (`prospectOptionAxioms_existsUnique`; 13 files `Trial/GoalFree/Prospects*.lean`;
   `notes/goal-free.md`, Section 15).
+- **Merge batch 59 (26 December, GATE-OK at 05:07 UTC): what the proposed rule can lose over a whole
+  play on a hierarchy of models, and an example with two models.** If in every situation where the
+  robot chooses some action keeps everything, all weighted losses of a play are together at most `k
+  (α U + ln n)` on average: the shortfalls of the present goal, the fall of long-term power, the
+  rises of what the overseer cannot prevent, and the avoidable part of the chance of harm
+  (`HierProposal.play_all`, `.play_power`, `.play_harm`; `Trial/Rules/HierPlay.lean`). In the
+  example the variant of the note's rule that counts how long an action lasts has exactly three
+  solutions in each situation where the robot chooses (`HierExample.follows_iff`), and the
+  hypotheses of the bound are met (`HierExample.kept`). `notes/proposed-rule.md`, Section 8.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

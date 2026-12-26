@@ -759,7 +759,10 @@ import Trial.Rules.ConstrainedVerdictsNo
 import Trial.Rules.ConstrainedVerdictsNoFun
 import Trial.Rules.ConstrainedVerdictsYes
 import Trial.Rules.HierBack
+import Trial.Rules.HierExample
 import Trial.Rules.HierOwn
+import Trial.Rules.HierPlay
+import Trial.Rules.HierPlayExample
 import Trial.Rules.HierProposal
 import Trial.Rules.HierRule
 import Trial.Rules.PlayBounds

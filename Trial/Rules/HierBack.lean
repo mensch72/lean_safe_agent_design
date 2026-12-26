@@ -12,8 +12,8 @@ still prevent something, the chance of harm. This file has one operator for all 
   is the mean over the situation that is handed over to; where the robot chooses, a step gives it
   from the law of the robot's action and the values at later situations.
 * **`back_hand`**, **`back_edge`**, **`back_move`**: these three equations.
-* **`back_congr`**: the value reads the policy from now on only. **`back_now`**, **`back_cont`**: it
-  is a level (`OpenHier.IsLevel`), if the step is continuous in the law of the action.
+* **`back_congr`**: the value reads the policy from now on only. **`isLevel_back`**: it is a level
+  (`OpenHier.IsLevel`), if the step is continuous in the law of the action.
 * **`OpenHier.mean`**: the mean of a function of the duration and the landing over a move of the
   finest model.
 

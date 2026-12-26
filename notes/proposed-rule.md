@@ -228,8 +228,14 @@ laws, the quantities are the old ones (`OpenHier.V_given`, `.VL_given`, `.consis
   (`Hierarchy.metricPiMove`). While an action lasts the power of all now counts, `P(s)`, and this
   depends on the present choice. Some policy follows this rule, and exactly one has in every
   situation the greatest `P(s)` among the choices that solve the rule there with the same later
-  choices (`OpenHier.moveRule_picked` **[Lean]**). Whether there can be several solutions is
-  **[open]**.
+  choices (`OpenHier.moveRule_picked` **[Lean]**). There can be several solutions. In an example
+  with two models the robot takes a short way without time, or a long way that lasts `ln 2` and at
+  whose end the human has many goals. A policy follows the variant there exactly if in each
+  situation where the robot chooses the long way has probability 1/10, 1/5 or 3/5
+  (`HierExample.follows_iff`, `.three_solutions` **[Lean]**). The reason: the likelier the long way,
+  the more goals the human can reach now; so the better is the time that the long way takes, and the
+  likelier is the long way. The greatest `P(s)` belongs to 3/5 (`HierExample.picked_long`
+  **[Lean]**).
 
 **The formula of Section 2 on a hierarchy** (`HierProposal`). Its parts are read as follows.
 
@@ -251,6 +257,32 @@ rank that falls at every step (`StepRule.exactly_one`, `StepRule.picked_exactly_
 one state only the law on the menu is unknown. So Brouwer's theorem is needed in finite dimension
 only, also if there are infinitely many states.
 
+**What a whole play can cost.** The bounds of Section 6 hold here too (`Trial/Rules/HierPlay.lean`).
+An action keeps everything if it meets the conditions of Section 6, with the value `Q_r(s,a)` in the
+place of the expected level `L` (`HierProposal.KeepsAll`). Suppose that in every situation where the
+robot chooses some action does so, that there are at most `n` actions, and that at most `k(s)`
+choices are still to come in `s`; the rank of the hierarchy is such a number
+(`OpenHier.choices_rank`). Let `C = α·U + ln n`. Then **[Lean]**:
+
+* if `r(s) ≥ L(s)` and `m(s) ≤ M(s)`, the expected shortfalls of the present goal, the fall of `L`
+  until the edge, the expected rises of `M` at the moves, and `P(harm) − V(s)`, each times its
+  strength, are together at most `k(s)·C` (for reading 1; `HierProposal.play_all`);
+* if `r(s) ≥ L(s)`, long-term power falls by at most `k(s)·C/b_L` on average
+  (`HierProposal.play_power`); and with reading 1 the chance of harm is at most `V(s) + k(s)·C/b_R`
+  (`HierProposal.play_harm`);
+* if no action keeps everything, the losses are at most those of any plan that picks one action in
+  each situation, plus `k(s)·C` (`HierProposal.play_cost_of`).
+
+Two things are new. The rule reads the level that belongs to the mean of `V_L`. It is at most the
+mean of the level `L`, and a hand-over never lowers the mean of `L`; both by Jensen's inequality
+(`OpenHier.Q_le_after`, `.L_hand_le` **[Lean]**). So a bound on what the rule reads is one on `L`
+itself. With `M` it is different: at a hand-over with a random result the mean of `M` can rise, and
+the robot has no part in this **[by hand]**. So only the rises at the robot's moves are added up; if
+no hand-over raises the mean, the whole rise is bounded (`HierProposal.play_steer` **[Lean]**). The
+hypotheses can be met. In the example with two models the long way keeps everything, with the
+robot's own levels as references, and all weighted losses are together at most `ln 2`
+(`HierExample.long_keeps`, `.kept` in `Trial/Rules/HierPlayExample.lean` **[Lean]**).
+
 ## 9. Open, and for review
 
 * **[open]** Which version of `r`, `m` and `ρ`, and which strengths: nothing is chosen.
@@ -259,10 +291,11 @@ only, also if there are infinitely many states.
 * **[open]** With the own values: which sentence is to pick one of several solutions. Several
   sentences do (Section 6); none is chosen.
 * **[open]** Several principals or overseers, and plays without an end.
-* **[open]** On a hierarchy (Section 8): the bounds and the link to the degrees of responsibility of
-  Section 6; and that the rule in rounds is the case of one model whose moves take one round.
+* **[open]** On a hierarchy (Section 8): the link to the degrees of responsibility of Section 6; and
+  that the rule in rounds is the case of one model whose moves take one round.
 * The belief is a function of the state. That it follows Bayes' rule is not demanded in Lean.
 * For review: the data (`Proposal`, `Proposal.Ok`), each quantity of Section 4, the floor `ε`, the
   tree of a play, "keeps everything" (`Proposal.KeepsAll`), the example, the way to pick a solution
   (`Pick`, `Proposal.Picked`, `StepRule.Picked`), the unrolled hierarchy (`Hierarchy.under`,
-  `OpenHier`), and the data on a hierarchy (`HierProposal`).
+  `OpenHier`), the data on a hierarchy (`HierProposal`), and the bounds there (`OpenHier.playSum`,
+  `.endMean`, `.Choices`, `HierProposal.KeepsAll`).
