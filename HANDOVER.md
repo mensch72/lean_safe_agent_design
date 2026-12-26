@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 21:26 UTC)
+## Resume here (26 December 2026, 21:39 UTC)
 
 - **State.** `main` is at merge batch 80 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -28,12 +28,12 @@ step, is in `HISTORY.md`.
   merged, batch 81: some policy fits if the numbers of goals grow at most linearly with the number
   of moves, `Trial/Rules/VersionsManySlow.lean`; and, if `ζ < 1`, whenever there is a bound on them
   that no policy raises, `VersionsManyCeiling.lean`; for every `ζ ≥ 1` such a bound is not enough,
-  `VersionsManyGarden*.lean`; the example is being rebuilt as a world with one human and a robot
-  from which all data are read off, `VersionsManyWorld.lean`; still to do: that world, registers,
-  notes, gate); goals that are only partly alike; the capacities of all orders as the metrics that
-  are left with any scale after a seen lot (on paper, not in Lean). (2) The private paper draft (93
-  pages): which passages move to an appendix. (3) The open points of `notes/proposed-rule.md`,
-  Section 10, and of `notes/weighted-metric.md`, Section 8.
+  `VersionsManyGarden*.lean`; the example is a world with one human and a robot from which all data
+  are read off, `VersionsManyWorld.lean`; still to do: registers, notes, gate); goals that are only
+  partly alike; the capacities of all orders as the metrics that are left with any scale after a
+  seen lot (on paper, not in Lean). (2) The private paper draft (93 pages): which passages move to
+  an appendix. (3) The open points of `notes/proposed-rule.md`, Section 10, and of
+  `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
