@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 07:07 UTC)
+## Resume here (26 December 2026, 07:19 UTC)
 
 - **State.** `main` is at merge batch 67 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -21,11 +21,14 @@ Keep this file current: update it whenever the state changes, and push.
   night was sent to the user at 05:48 UTC, with the PDF of the paper draft and the reading list;
   when the user writes, two decisions follow, one at a time in question boxes (publish the section
   without goals in the note; one paper or several). The results of batches 65 to 67 are in the
-  private paper draft. In work: the rule of `notes/proposed-rule.md` with several harms: charged one
-  by one or together, by axioms, with an example of a dilemma; then several overseers and several
-  principals. Nothing of this is written to the repository yet. The helper sessions A and B are
-  idle. After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog"
-  starts the main session again; it is to follow the minute of the resets if that moves.
+  private paper draft. In work: the rule of `notes/proposed-rule.md` with several harms. Written and
+  proved, not merged yet, all in `Trial/Rules/`: `Damage.lean` (which axioms single out the first
+  reading of the contribution to harm), `DamageSeveral.lean` (several harms charged one by one or
+  together, by axioms, and what excludes what), `DamageRule.lean` (the rule with several harms,
+  bounds over a play), `Solo.lean` (a tool for examples). Being written: `DamageExample.lean` (a
+  dilemma). Then several overseers and several principals. The helper sessions A and B are idle.
+  After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" starts the
+  main session again; it is to follow the minute of the resets if that moves.
 - **Next, in this order.** (1) The rule of `notes/proposed-rule.md` with several harms, several
   overseers and several principals (Section 9 there), in Lean, in the note and in the paper draft.
   (2) The open questions of `notes/weighted-metric.md`, Section 7.1, and the same for the rule of
