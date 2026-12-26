@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 07:25 UTC)
+## Resume here (26 December 2026, 07:35 UTC)
 
 - **State.** `main` is at merge batch 68 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -20,12 +20,15 @@ Keep this file current: update it whenever the state changes, and push.
 - **Running**, at most three agents at a time: none at present. The main session: the summary of the
   night was sent to the user at 05:48 UTC, with the PDF of the paper draft and the reading list;
   when the user writes, two decisions follow, one at a time in question boxes (publish the section
-  without goals in the note; one paper or several). The results of batches 65 to 67 are in the
-  private paper draft. In work: the rule of `notes/proposed-rule.md` with several overseers and
-  several principals, versions side by side; then several harms on hierarchies of models. The helper
-  sessions A and B are idle. After a usage limit the container is new: the hourly scheduled task
-  "Wave 12 watchdog" starts the main session again; it is to follow the minute of the resets if that
-  moves.
+  without goals in the note; one paper or several). In work, not merged yet: the rule of
+  `notes/proposed-rule.md` with several overseers. `Trial/Rules/Losses.lean` is written and proved
+  in the main checkout: three ways to charge for the losses of several people together (each loss
+  for itself, the sum of the changes, only the greatest loss), each singled out by one more axiom
+  beside four common ones, and any two of these three axioms exclude each other unless at most one
+  person counts. Next come the overseers in the model of the note (each for themselves, one is
+  enough, together as a group) and several principals. The helper sessions A and B are idle. After a
+  usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" starts the main
+  session again; it is to follow the minute of the resets if that moves.
 - **Next, in this order.** (1) The rule of `notes/proposed-rule.md` with several overseers and
   several principals, and several harms on hierarchies (Section 10 there), in Lean, in the note and
   in the paper draft. (2) The open questions of `notes/weighted-metric.md`, Section 7.1, and the
