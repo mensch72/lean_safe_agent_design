@@ -766,7 +766,10 @@ import Trial.Rules.EndlessRuleEnds
 import Trial.Rules.EndlessRuleExample
 import Trial.Rules.EndlessRuleExampleCut
 import Trial.Rules.EndlessRuleExists
+import Trial.Rules.EndlessRuleHelp
+import Trial.Rules.EndlessRuleOne
 import Trial.Rules.EndlessRuleSwing
+import Trial.Rules.EndlessRuleThree
 import Trial.Rules.HierBack
 import Trial.Rules.HierDegree
 import Trial.Rules.HierExample

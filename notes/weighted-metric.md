@@ -411,12 +411,21 @@ with positive probability, or else it leads to situations of lower rank only (`.
   the more likely the robot is to leave, and the greater this power, the more reason the robot has
   to stay. With `β = 2η` and the right value at the cut the robot leaves with chance `1/5`, `4/5`,
   `1/5`, `4/5`, … as `n` grows (`EndlessSwing.swing`, `.no_limit`), and exactly one policy is
-  consistent (`EndlessSwing.exactly_one`).
+  consistent (`EndlessSwing.exactly_one`);
+* exactly one policy is consistent if `β ≤ η`, if all moves from a situation take the same time, and
+  if the robot has no hand in what the humans can reach with the move, so that their power does not
+  depend on the robot's policy (`steady_exactly_one`, `Trial/Rules/EndlessRuleOne.lean`). The first
+  condition cannot be weakened: for all numbers of the metric with `β > η` there are data that meet
+  the other two conditions, and three consistent policies (`EndlessThree.three_of_lt`). The third
+  cannot be left out: suppose that the human in the room can reach something only with the robot's
+  help. The more likely the robot is to help, the greater is their power in the room, and the more
+  reason the robot has to stay and help; so a habit of helping keeps itself up, and so does a habit
+  of leaving. With `β = η` three policies are consistent there (`EndlessHelp.three`).
 
 So where situations recur the note's rule needs one more sentence that tells which consistent policy
-is meant, and cutting the plays off later and later does not always single one out. Open: a
-condition on the data for exactly one consistent policy; and the same questions for the rule of
-`notes/proposed-rule.md`.
+is meant, and cutting the plays off later and later does not always single one out. Open: whether
+`steady_exactly_one` holds when moves from a situation take different times; and the same questions
+for the rule of `notes/proposed-rule.md`.
 
 ## 8. What is open
 
