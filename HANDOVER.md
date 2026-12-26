@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 15:35 UTC)
+## Resume here (26 December 2026, 15:52 UTC)
 
 - **State.** `main` is at merge batch 78 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,17 +16,19 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: no helper. The user's ruling 123 (26 December): "only ask me decisions that cause
-  lock ins. remember, we don't settle on any candidates, just characterize them and might recommend
-  some in papers".
-- **Next, in this order.** (1) The generated files, `MAP.md` and the private site with the texts of
-  `notes/readings.md` after batch 78. (2) While no helper is running: the last explanations of
-  arguments (`args.py` in the private folder `drafts/merge-tools/scratch/`), as a batch of its own,
-  since two of the files lie deep in the import tree. (3) What is left of the open statements in
-  `notes/readings.md` (39): item 7 of `versions-A.md` (sketches on paper in
-  `drafts/task-versions-a2/PROGRESS.md`) and the items not yet given out. (4) The open points of
-  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8. (5) The
-  private paper draft: the remaining points of its internal review.
+- **Running**: no helper; in the main checkout the big build of batch 79 (explanations for the last
+  arguments that had none; docstrings only, 53 files). The user's ruling 123 (26 December): "only
+  ask me decisions that cause lock ins. remember, we don't settle on any candidates, just
+  characterize them and might recommend some in papers".
+- **Next, in this order.** (1) Batch 79: gate and merge, then the generated files;
+  `scripts/check_argdocs.py --counts` should then find no argument without an entry. (2) The 39 open
+  statements of `notes/readings.md` go to three helpers (`versions-d`, `versions-e`, `versions-f`);
+  their briefs with sketches of the proofs are `versions-D.md`, `versions-E.md` and `versions-F.md`
+  in the private folder `drafts/briefs-2026-12-26/`. They start when batch 79 is merged. (3) The
+  private site with the texts of `notes/readings.md` after batch 79. (4) A Lean table of known
+  measures (entropy of the outcome, number of outcomes in reach, and others) against the five axioms
+  without goals. (5) The private paper draft: the remaining points of its internal review. (6) The
+  open points of `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
