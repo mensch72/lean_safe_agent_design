@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 23:37 UTC)
+## Resume here (26 December 2026, 00:01 UTC)
 
 - **State.** `main` is at merge batch 50 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,24 +17,28 @@ Keep this file current: update it whenever the state changes, and push.
   numbers of humans, in the reading that the note's metrics are more likely to meet), 121 (the
   comparison with metrics of channel capacity), 122 (its entropy-regularised version). No question
   to the user is open that holds work up.
-- **Running**, at most three agents at a time. None at the moment. The main session works on the
+- **Running**, at most three agents at a time. AUG (claims audit of the axioms without goals, brief
+  `drafts/briefs-2026-12-24/audit-goalfree.md`, results in `drafts/audit-9/`) and S6F (second round
+  of task 6.6, players that stand for several humans, brief `entities-2.md`, results in
+  `drafts/task-s6f/`), both started at 23:43 UTC on 25 December. The main session works on the
   axioms without goals for random delays, plans that may come to nothing and any number of plans
-  (`Trial/GoalFree/Prospects*.lean`; plan task 3.8 (h)): the definitions and the proof that the
-  note's metric meets the axioms are written and not yet merged; the proof that no other metric does
-  is next. The private paper draft (`drafts/paper-power/`) holds the results up to batch 48. The
-  helper sessions A and B are idle. After a usage limit the container is new: the hourly scheduled
-  task "Wave 12 watchdog" (minute 3) starts the main session again; it is to follow the minute of
-  the resets if that moves.
-- **Next, in this order.** (1) The uniqueness proof on prospects, then its note section, registers
-  and paper part (batch 51). (2) Several persons and the long run on prospects; infinitely many
-  outcomes (`notes/goal-free.md`, Section 17). (3) The second round of task 6.6 (entities as
-  players: variant 3 in the second step, variant 0 for any refinement of information). (4) The open
-  points of `notes/constrained-rules.md` and of `notes/weighted-metric.md`, Section 8. (5) The rest
-  of task 3.10 (b): the capabilities of `RevealingGoals/` against the project's. Without an owner:
-  task 3.9; the open points of the pool (`notes/axiom-pool.md`, Section 9), of
-  `drafts/task-births/REPORT.md` and of S9A; the points under "What is left" in the notes of the
-  Checkpoints 6 to 9. An objection of the user to a row of `notes/definitions-settled.md` reopens
-  its definition (ruling 117).
+  (`Trial/GoalFree/Prospects*.lean`, nine files, not yet merged; copies in
+  `drafts/task-klyubin/wip/`; plan task 3.8 (h)): the theorem is proved, the five axioms hold on
+  this class exactly for the note's metric with the mean discount (`prospectAxioms_iff`). Next are
+  the comparison with regularised empowerment on this class, several persons, the note and the
+  registers, then batch 51. The private paper draft (`drafts/paper-power/`) holds the results up to
+  batch 48. The helper sessions A and B are idle. After a usage limit the container is new: the
+  hourly scheduled task "Wave 12 watchdog" (minute 3) starts the main session again; it is to follow
+  the minute of the resets if that moves.
+- **Next, in this order.** (1) Regularised empowerment on prospects (no metric meets its list
+  there), the note section, the registers and the paper part (batch 51). (2) Several persons and the
+  long run on prospects; infinitely many outcomes (`notes/goal-free.md`, Section 17). (3) Review and
+  merge what AUG and S6F deliver. (4) The open points of `notes/constrained-rules.md` and of
+  `notes/weighted-metric.md`, Section 8. (5) The rest of task 3.10 (b): the capabilities of
+  `RevealingGoals/` against the project's. Without an owner: task 3.9; the open points of the pool
+  (`notes/axiom-pool.md`, Section 9), of `drafts/task-births/REPORT.md` and of S9A; the points under
+  "What is left" in the notes of the Checkpoints 6 to 9. An objection of the user to a row of
+  `notes/definitions-settled.md` reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
