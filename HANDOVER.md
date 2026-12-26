@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 07:49 UTC)
+## Resume here (26 December 2026, 08:00 UTC)
 
 - **State.** `main` is at merge batch 69 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -20,9 +20,13 @@ Keep this file current: update it whenever the state changes, and push.
 - **Running**, at most three agents at a time: none at present. The main session: the summary of the
   night was sent to the user at 05:48 UTC, with the PDF of the paper draft and the reading list;
   when the user writes, two decisions follow, one at a time in question boxes (publish the section
-  without goals in the note; one paper or several). The results of batches 65 to 67 are in the
-  private paper draft. In work: the rule of `notes/proposed-rule.md` with several principals,
-  versions side by side; then several harms on hierarchies of models. The helper sessions A and B
+  without goals in the note; one paper or several). In work, not merged yet: the rule of
+  `notes/proposed-rule.md` with several principals. Two files are written and proved in the main
+  checkout. `Trial/Rules/Principals.lean`: at one choice, one sum of all values, or a lottery
+  between the rules of the single persons; each is singled out by axioms, and both ideas together
+  leave only the rule of one person. `Trial/Rules/PrincipalsSay.lean`: what a person can gain by
+  exaggerating, what everybody is assured of, and a compromise. Next come the worst off first
+  (`PrincipalsWorst.lean`) and all versions in the model of the note. The helper sessions A and B
   are idle. After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog"
   starts the main session again; it is to follow the minute of the resets if that moves.
 - **Next, in this order.** (1) The rule of `notes/proposed-rule.md` with several principals, and
