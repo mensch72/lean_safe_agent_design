@@ -291,8 +291,13 @@ robot's own levels as references, and all weighted losses are together at most `
 * **[open]** With the own values: which sentence is to pick one of several solutions. Several
   sentences do (Section 6); none is chosen.
 * **[open]** Several principals or overseers, and plays without an end.
-* **[open]** On a hierarchy (Section 8): the link to the degrees of responsibility of Section 6; and
-  that the rule in rounds is the case of one model whose moves take one round.
+* **[open]** On a hierarchy (Section 8): the link to the degrees of responsibility of Section 6.
+* The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
+  takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
+  it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set
+  of states in rounds, with a law of the humans under that goal; on a hierarchy it is a chain of
+  waypoints. The other quantities have the same form; assistance differs by the factor of one
+  round's discount **[by hand]**.
 * The belief is a function of the state. That it follows Bayes' rule is not demanded in Lean.
 * For review: the data (`Proposal`, `Proposal.Ok`), each quantity of Section 4, the floor `ε`, the
   tree of a play, "keeps everything" (`Proposal.KeepsAll`), the example, the way to pick a solution
