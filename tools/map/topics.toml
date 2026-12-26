@@ -204,6 +204,16 @@ modules = ["Rules/Damage*", "Rules/Solo", "Rules/Overseers*", "Rules/Principals*
 
 [[topic]]
 part = "Rules of the robot"
+name = "Helping well enough: a level that is promised"
+notes = ["proposed-rule"]
+ask = "Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck?"
+main = []
+also = ["SafeAgents.Constrained.Proposal.best_kept", "SafeAgents.Constrained.fraction_iff_own", "SafeAgents.Constrained.level_iff", "SafeAgents.Constrained.loss_iff"]
+order = "`Promise`, `PromiseBest`, `PromiseLuck`, `PromiseLuckLevel`; on a hierarchy `HierPromise`, in the next topic."
+modules = ["Rules/Promise*"]
+
+[[topic]]
+part = "Rules of the robot"
 name = "The rules on hierarchies of models"
 notes = ["proposed-rule", "weighted-metric"]
 ask = "The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee?"

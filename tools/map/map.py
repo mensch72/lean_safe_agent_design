@@ -203,6 +203,15 @@ def body(d, texts):
     return out
 
 
+def shape(d):
+    """The type of a definition with its bound variables renamed in the order they occur."""
+    s = d.get("type") or ""
+    local = {x for g in re.findall(r"[({\[⦃]([^:(){}\[\]⦃⦄]+) :", s) for x in g.split()}
+    names = {}
+    return " ".join(names.setdefault(x, f"v{len(names)}") if x in local else x
+                    for x in TOKEN.findall(s))
+
+
 def repeats(recs):
     """Groups of definitions in different files with the same body, without those that have no
     argument (the data of an example) or a very short body."""
@@ -347,6 +356,8 @@ def main():
         why = [w["why"] for w in twice if any(re.fullmatch(re.escape(p).replace(r"\*", ".*"), n)
                                               for p in w["names"] for n in short)]
         show = [f"`{s}` (`{file_of(recs[n])}`)" for s, n in zip(short, g)]
+        if not why and len({shape(recs[n]) for n in g}) == len(g):
+            why = ["the same words for different types"]
         out.append(f"| {show[0]} | {', '.join(show[1:])} | {why[0] if why else ''} |")
     OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"map: {len(library)} + {len(trial)} modules, {len(topics)} topics; R {c['R']} "

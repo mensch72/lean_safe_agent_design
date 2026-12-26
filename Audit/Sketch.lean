@@ -497,6 +497,7 @@ import Trial.Rules.HierExample
 import Trial.Rules.HierPlayExample
 import Trial.Rules.HierPlus
 import Trial.Rules.HierPrincipals
+import Trial.Rules.HierPromise
 import Trial.Rules.HierSum
 import Trial.Rules.Losses
 import Trial.Rules.Overseers
@@ -506,6 +507,10 @@ import Trial.Rules.Principals
 import Trial.Rules.PrincipalsRule
 import Trial.Rules.PrincipalsSay
 import Trial.Rules.PrincipalsWorst
+import Trial.Rules.Promise
+import Trial.Rules.PromiseBest
+import Trial.Rules.PromiseLuck
+import Trial.Rules.PromiseLuckLevel
 import Trial.Rules.ProposalDegree
 import Trial.Rules.ProposalExample
 import Trial.Rules.ProposalExampleChoice

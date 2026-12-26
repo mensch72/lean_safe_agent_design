@@ -44,6 +44,7 @@ SafeAgents/Rules/ReferenceFacts	tools
 SafeAgents/Rules/ReferenceStart	version		two versions: the start value as the reference, or as the scale of the penalty
 SafeAgents/Rules/ReferenceWholeCont	tools
 SafeAgents/Rules/ReferenceWholeVersions	version		existence for all versions, uniqueness for six
+SafeAgents/Rules/SeveralExact	version		some levels are to be met and not exceeded
 SafeAgents/Rules/SeveralMargin	verdicts		for each axiom the exact condition on the weights
 SafeAgents/Rules/SeveralVersions	version		also: three axioms exclude each other, any two are possible
 SafeAgents/Steer/EventChain	tools		for goals read event by event; any power with Jensen's inequality
@@ -554,6 +555,7 @@ Trial/Rules/HierExample	needed		a variant of the note's rule has exactly three s
 Trial/Rules/HierPlayExample	example		the hypotheses of `HierProposal.play_all` can be met
 Trial/Rules/HierPlus	version		in rounds: ProposalPlus and Overseers
 Trial/Rules/HierPrincipals	version		in rounds: PrincipalsRule
+Trial/Rules/HierPromise	version		in rounds: Promise and PromiseBest
 Trial/Rules/HierSum	version		in rounds: `Proposal.harmChance_eq_sum`
 Trial/Rules/Losses	version		three charges side by side, each characterised by axioms
 Trial/Rules/Overseers	version
@@ -563,6 +565,10 @@ Trial/Rules/Principals	version		a characterisation of the lottery (`lottery_iff`
 Trial/Rules/PrincipalsRule	version
 Trial/Rules/PrincipalsSay	verdicts		for the two rules of Principals
 Trial/Rules/PrincipalsWorst	version
+Trial/Rules/Promise	version		a level for the present goal is kept up to a known loss
+Trial/Rules/PromiseBest	version		promises made from the best chance that listed actions give
+Trial/Rules/PromiseLuck	version		handing a level on after luck: the same fraction
+Trial/Rules/PromiseLuckLevel	version		handing a level on after luck: the same level, the same shortfall; verdicts
 Trial/Rules/ProposalDegree	link		with the library `Responsibility/`, variants 1 to 4
 Trial/Rules/ProposalExample	example		the model that the files ProposalExample… use
 Trial/Rules/ProposalExampleChoice	example

@@ -58,6 +58,7 @@ import SafeAgents.Rules.ReferenceWholeCont
 import SafeAgents.Rules.ReferenceWholeInduction
 import SafeAgents.Rules.ReferenceWholeLP
 import SafeAgents.Rules.ReferenceWholeVersions
+import SafeAgents.Rules.SeveralExact
 import SafeAgents.Rules.SeveralForm
 import SafeAgents.Rules.SeveralFormIff
 import SafeAgents.Rules.SeveralGuarantee

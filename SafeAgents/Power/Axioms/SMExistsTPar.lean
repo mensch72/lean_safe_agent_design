@@ -369,13 +369,13 @@ theorem eventPairs_shift {X : Type} (f g t t' : X → ℝ) (c : ℝ) :
 * `lam`, `γ`, `η`: the parameters of the form
 * `δ`: the shift
 * `ps`: the pairs (implicit)
-* `hp`: `0 < smEvE γ η ps`
+* `hp`: `0 < evW γ η ps`
 
 The result is `smThirdΦ λ γ η (ps shifted by δ) = smThirdΦ λ γ η ps + λ η δ`. -/
-theorem smThirdΦ_shift (lam γ η δ : ℝ) {ps : List (ℝ × ℝ)} (hp : 0 < smEvE γ η ps) :
+theorem smThirdΦ_shift (lam γ η δ : ℝ) {ps : List (ℝ × ℝ)} (hp : 0 < evW γ η ps) :
     smThirdΦ lam γ η (ps.map fun p => (p.1 + δ, p.2)) = smThirdΦ lam γ η ps + lam * η * δ := by
   unfold smThirdΦ
-  rw [smEvE_shift, Real.logb_mul (Real.rpow_pos_of_pos two_pos _).ne' hp.ne',
+  rw [evW_shift, Real.logb_mul (Real.rpow_pos_of_pos two_pos _).ne' hp.ne',
     Real.logb_rpow two_pos (by norm_num)]
   ring
 
@@ -389,8 +389,8 @@ The result is `smThirdΦ λ γ η [(y, 1)] = λ η y`. -/
 theorem smThirdΦ_single (lam γ η : ℝ) (hγ1 : γ ≠ 1) (y : ℝ) :
     smThirdΦ lam γ η [(y, 1)] = lam * η * y := by
   unfold smThirdΦ
-  rw [smEvE_cons, Real.rpow_one, div_self (sub_ne_zero.2 (Ne.symm hγ1)),
-    show smEvE γ η [] = 0 from rfl, mul_zero, add_zero, one_mul,
+  rw [evW_cons, evBr_one hγ1, Real.rpow_one,
+    show evW γ η [] = 0 from rfl, mul_zero, add_zero, one_mul,
     Real.logb_rpow two_pos (by norm_num)]
   ring
 
@@ -450,7 +450,7 @@ theorem tpv_par_lift (σ₁ σ₂ : TimedSit ℝ) (μ : σ₁.S.M → σ₂.S.M)
           show max (σ₁.t v) (σ₂.t x₂) = σ₁.t v
           exact max_eq_left (hmem v hv).2.2.2.2.2.2.1)))
   rw [hE]
-  exact smThirdΦ_shift lam γ η _ (smEvE_pos hγ hγ1 (evValid_eventPairs _ _ _
+  exact smThirdΦ_shift lam γ η _ (evW_pos hγ hγ1 (evValid_eventPairs _ _ _
     (by simp [EventGameForm.startSeq]) (startSeq_timeMono hA₁.2 x₁ l hl)))
 
 end TimedSit

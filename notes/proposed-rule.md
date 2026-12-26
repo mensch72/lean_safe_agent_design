@@ -71,7 +71,8 @@ than reading 2: they are computed for the best that the robot could do later aga
 them (`Trial/Aspiration/`). Here this set is `[y(s), ∞)`, for one number, the capability `G`. The
 second part of the score is `b_G` times the distance from `G(s,a)` to this set
 (`shortfall_eq_infDist` **[Lean]**). There, a rule hands on a set from state to state so that the
-expected value ends up in it. Here the state holds the level, and that guarantee is not claimed.
+expected value ends up in it. Here the state holds the level; Section 9.5 says which levels can be
+promised and how well the rule keeps them.
 
 ## 5. The versions, side by side
 
@@ -669,6 +670,78 @@ in a play, `n` at least the number of actions in a situation, and `C` as in the 
 The axioms of Section 9.1 are about plays in rounds. Those of Sections 9.2 and 9.3 speak of a list
 of numbers or of one choice, so they need no model.
 
+### 9.5 Helping well enough: a level that is promised
+
+The part `b_G · (y(s) − G(s,a))⁺` of the score reads a level `y(s)`. This section says which levels
+can be kept, what the principal then gets, and in which ways a level can be handed on after luck.
+Files: `Rules/Promise*.lean` and `Rules/HierPromise.lean` in `Trial/`, `Rules/SeveralExact.lean` in
+`SafeAgents/`.
+
+**A promise** for a goal is a number `v(s)` for every state: at most 1 where the goal is attained,
+and at most 0 where the play has ended without it. Elsewhere, if `v(s) > 0`, the goal is the present
+one of the principal, `v(s) ≤ γ·y(s)`, and some action `a` hands the level on:
+`y(s) ≤ E[v(s') | s,a]`. Here `γ` is the factor by which a chance counts less per step; without it
+`v` and `y` can be the same number. The action costs at most `e` on the other parts of the rule, and
+no other action gives more than `U` units of assistance more (`Proposal.Promise`).
+
+**It is kept, up to a known loss.** Let `C(s)` be the chance that the principal attains the goal, if
+they pursue it and the robot follows the rule. Then **[Lean]**
+
+    C(s) ≥ v(s) − c · (γ + γ² + … + γ^r),     c = (α·U + log N + e) / b_G,
+
+where `N` is the greatest number of actions and `r` the rank of the state (`Promise.kept`). For
+`γ < 1` the loss is at most `c·γ/(1 − γ)`, however long the play (`Promise.kept_patient`). On a
+hierarchy of models `C(s) ≥ v(s) − k(s)·c`, where `k(s)` bounds the number of choices on the way to
+the goal; there a promise is at most its mean after a hand-over from one model to another
+(`HierProposal.Promise.kept`).
+
+**Where promises come from.** Let `B(s)` be the best chance if the robot takes only the actions of a
+given list, for example those that cost little on the other parts of the rule
+(`Proposal.bestChance`). Every fraction `θ·B` is a promise, so the rule gives at least `θ·B(s)` less
+the loss (`Proposal.best_kept`; on a hierarchy `HierProposal.best_kept`). No promise is above the
+best chance over the whole menus (`Promise.le_best`). `B` reads the model and the list, not the
+robot's rule, so what Section 6 says on the number of behaviours that obey the rule stays as it is.
+
+**A level that is met, and not exceeded.** Suppose that the rule also takes `b₊ · (G(s,a) − y(s))⁺`
+from the score. Then the chance stays near the promise from both sides: `b_G (v − C)⁺ + b₊ (C − v)⁺`
+is at most `(α·U + log N + e) · (γ + … + γ^r)` (`ExactPromise.kept` **[Lean]**). Among the axioms on
+the form of the rule (`notes/constrained-rules.md`, Section 11) one changes: for this quantity "more
+is at least as good" becomes "nearer to the level, on the same side of it, is at least as good".
+With at least three actions, the axioms then hold exactly for the rules with a loss for too little
+and a loss for too much, both proportional to the distance, and the two strengths are unique
+(`exactForm_iff_unique` **[Lean]**).
+
+**After luck.** The robot has promised `y`. Then chance decides between several branches, and
+everybody sees the result. Branch `i` comes with probability `p_i`; the best chance that can still
+be given there is `B_i`; `B̄` is the mean of the `B_i`. Three ways to set the level `y_i` in the
+branch, each singled out by axioms **[Lean]**. In all three the mean of the `y_i` is `y`, and
+`0 ≤ y_i ≤ B_i`.
+
+| way | formula | the further axioms that single it out |
+|---|---|---|
+| the same fraction | `y_i = (y/B̄)·B_i` | the level of a branch reads only `B̄`, `y` and its own `B_i` (`fraction_iff_own`); or: branches with the same `B_i` get the same level, and it makes no difference whether luck comes at once or in stages (`fraction_iff_stages`) |
+| the same level where it is possible | `y_i = min(B_i, λ)` | branches with the same `B_i` get the same level, and it does not matter how much more than the level is possible in a branch (`level_iff`) |
+| the same shortfall where something is promised | `y_i = max(0, B_i − μ)` | the same two axioms for the shortfalls `B_i − y_i` in place of the levels (`loss_iff`) |
+
+Each of these further axioms, except that branches with the same `B_i` are treated alike, fails for
+the other two ways (`fraction_not`, `level_not`, `loss_not`). Example: two equally likely branches
+with `B = 1` and `B = 1/2`, and `y = 1/2`. The levels are 2/3 and 1/3 in the first way, 1/2 and 1/2
+in the second, 3/4 and 1/4 in the third (`example_values`). If a level may lie above what is
+possible, one number stays free where a branch reads only its own `B_i`:
+`y_i = y + c(B̄,y)·(B_i − B̄)` (`ownBranch_iff`). With `c = 0` every branch keeps the level, with
+`c = 1` it keeps the shortfall `B̄ − y`.
+
+The same three ways are known from claims problems, where too small an amount is divided among
+people who claim parts of it: the proportional rule, constrained equal awards and constrained equal
+losses ([Thomson 2003](https://ideas.repec.org/a/eee/matsoc/v45y2003i3p249-297.html) is a survey).
+Here the branches take the place of the claimants, `B_i` that of the claims, and each counts with
+its probability.
+
+**Where this is weak.** A promise is for one goal; where the present goal changes, nothing is
+promised. All chances are those of the robot's model. The axioms after luck speak of one lot. Along
+a whole play the same fraction is the level `θ·B(s)`, which a state gives by itself; in the other
+two ways the level depends on the path, so the state has to hold it **[by hand]**.
+
 ## 10. Open points, and the definitions that carry meaning
 
 * The versions of `r`, `m` and `ρ` stand side by side and the strengths are parameters: nothing is
@@ -706,4 +779,7 @@ of numbers or of one choice, so they need no model.
   `ReadsOwn`, `SplitFree`, `OthersFree`, `AllRaised`, `RaiseCounts`, `SmallSay`, `CanTakeOver`,
   `Assured`), and the same on a hierarchy (`HierProposal.ObeysWith`, `OpenHier.leastEnd`,
   `.riseEnd`, `.conflictEnd`, `HierOverseer`, `HierServed`, `HierProposal.ServesAll`,
-  `.ServesByLot`).
+  `.ServesByLot`); a promise and the best chance that listed actions give (`Proposal.Promise`,
+  `.ExactPromise`, `.bestChance`, `.UsesOnly`, `HierProposal.Promise`, `.bestAttain`, `.Steps`,
+  `.Discounts`), a lot whose result is seen (`Luck`, `HandOn`) with the axioms on it, and "at least
+  as good" for a level that is to be met (`AsGood`, `SeveralAxiom.HoldsExact`).

@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 13:31 UTC)
+## Resume here (26 December 2026, 13:43 UTC)
 
-- **State.** `main` is at merge batch 75 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 76 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,20 +16,15 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the generated files (dump, `MAP.md`) for the new places; the private site with the
-  texts of `notes/readings.md` becomes a reference that asks for nothing. The user's ruling 123 (26
-  December): "only ask me decisions that cause lock ins. remember, we don't settle on any
-  candidates, just characterize them and might recommend some in papers". No new theorems until the
-  consolidation after the user's review of the state (08:42 UTC) is through.
-- **Next, in this order.** (1) New dump, map and checks after batch 75; this file ("State", Sections
-  1 and 5) names `MAP.md`. (2) The private site with the new names and paths, as a reference that
-  asks for nothing. (3) Merge batch 76, "helping well enough": a level for the present goal that is
-  promised, kept up to a known loss and handed on after luck, in rounds and on hierarchies, with
-  axioms (six Lean files that compile, note, registers; all applied by `b76/apply.py` in the scratch
-  folder, copies in the private folder `drafts/task-satisficing/`). (4) Three rounds with a brief
-  each on open entries of `notes/readings.md` that make sense (ruling 112; private folder
+- **Running**: the generated files (dump, `MAP.md`) for batches 75 and 76; then the private site
+  with the texts of `notes/readings.md`, as a reference that asks for nothing. The user's ruling 123
+  (26 December): "only ask me decisions that cause lock ins. remember, we don't settle on any
+  candidates, just characterize them and might recommend some in papers".
+- **Next, in this order.** (1) New dump, map and checks; this file ("State", Sections 1 and 5) names
+  `MAP.md`. (2) The private site with the new names and paths. (3) Three rounds with a brief each on
+  open entries of `notes/readings.md` that make sense (ruling 112; private folder
   `drafts/briefs-2026-12-26/`: the power metrics; the rules of the robot; minds, aspirations, coarse
-  and wrong models); the open points of `notes/proposed-rule.md`.
+  and wrong models). (4) The open points of `notes/proposed-rule.md`.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -59,7 +54,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 75 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 76 below. (The entries before
   batch 70 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 70 (26 December, GATE-OK at 08:17 UTC): the rule with several principals, in three
   versions.** At one choice: one sum of all values, the worst off first (the mean over persons of
@@ -124,6 +119,20 @@ step, is in `HISTORY.md`.
   `notes/readings.md`: 170 entries on the definitions behind the main theorems, each with what it
   says, what else could be meant and whether that version is in Lean (80 are, 64 in part, 15 are
   not, 11 name no other version); 67 of them end with a statement or an example that is still open.
+- **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
+  present goal of the principal can be promised: numbers for the states that some action hands on
+  from choice to choice. The proposed rule keeps a promise up to `(α·U + log N + e)/b_G` for each
+  choice that is left, in rounds (`Trial/Rules/Promise.lean`) and on hierarchies of models
+  (`HierPromise.lean`); every fraction of the best chance that listed actions give is a promise, and
+  no promise is above the best chance (`PromiseBest.lean`). Three ways to hand a level on after
+  luck, each singled out by axioms: the same fraction of what is possible, the same level where it
+  is possible, the same shortfall where something is promised (`PromiseLuck.lean`,
+  `PromiseLuckLevel.lean`). The form of the rule with a cost for too little and one for too much,
+  each with a strength of its own, follows from axioms, too (`SafeAgents/Rules/SeveralExact.lean`);
+  the theorem on several constraints is now the special case without such levels.
+  `notes/proposed-rule.md`, Section 9.5. Two definitions of the library that stood there twice are
+  one each now, with their lemmas (`evW`, `ticks`), and `MAP.md` says of the other pairs with the
+  same words why there are two.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

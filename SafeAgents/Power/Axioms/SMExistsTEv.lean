@@ -1,4 +1,5 @@
 import SafeAgents.Power.Axioms.SMFirstTEv
+import SafeAgents.Power.Axioms.SMFirstTEvForm
 
 /-!
 # An object of the level T per event that meets the hypotheses of the level T
@@ -96,18 +97,7 @@ theorem smEvPairsW_eq {S : GameSig} {X : Type} {W : WorldModel S X ℝ} {t τ : 
 
 /-! ### The function of the pairs -/
 
-/-- **the sum per event of the third form**: `Σ_k γ^(t_k − t_0) [d_k] 2^(−η y_k)` for the pairs
-`(y_k, d_k)`.
-
-* `γ`: the discount factor
-* `η`: the rate
-* `ps`: the pairs (value, duration)
-
-The result is that sum, a real number. -/
-noncomputable def smEvE (γ η : ℝ) (ps : List (ℝ × ℝ)) : ℝ :=
-  evDiscSum γ (ps.map fun p => ((2 : ℝ) ^ (-(η * p.1)), p.2))
-
-/-- **the third form of Proposition 5 per event**: `−λ ld` of `smEvE`.
+/-- **the third form of Proposition 5 per event**: `−λ ld` of `evW`.
 
 * `lam`: the factor `λ`
 * `γ`: the discount factor
@@ -116,7 +106,7 @@ noncomputable def smEvE (γ η : ℝ) (ps : List (ℝ × ℝ)) : ℝ :=
 
 The result is `−λ ld Σ_k γ^(t_k − t_0) [d_k] 2^(−η y_k)`. -/
 noncomputable def smThirdΦ (lam γ η : ℝ) (ps : List (ℝ × ℝ)) : ℝ :=
-  -(lam * Real.logb 2 (smEvE γ η ps))
+  -(lam * Real.logb 2 (evW γ η ps))
 
 /-- **the trajectory-specific object of the third form per event**: `smThirdΦ` of the pairs read
 from the world model with the values of `P`. The rule is that of `P`.
@@ -168,117 +158,6 @@ theorem smEvTP_tpAt {P : PPObject ℝ} {lam γ η : ℝ} {ps : List (ℝ × ℝ)
 
 /-! ### The sum per event -/
 
-/-- **the sum per event of a concatenation**: the sum of the first part, then that of the second
-discounted by the total duration of the first, for `γ > 0`.
-
-* `γ`: the discount factor
-* `hγ`: `0 < γ`
-* `ps`, `qs`: the two parts
-
-The result is `evDiscSum γ (ps ++ qs) = evDiscSum γ ps + γ^(Σ d(ps)) evDiscSum γ qs`. -/
-theorem evDiscSum_append {γ : ℝ} (hγ : 0 < γ) (ps qs : List (ℝ × ℝ)) :
-    evDiscSum γ (ps ++ qs) = evDiscSum γ ps + γ ^ (ps.map Prod.snd).sum * evDiscSum γ qs := by
-  induction ps with
-  | nil => simp [evDiscSum]
-  | cons p ps ih =>
-    rw [List.cons_append, evDiscSum, ih, evDiscSum, List.map_cons, List.sum_cons,
-      Real.rpow_add hγ]
-    ring
-
-/-- **`smEvE` of a concatenation**, as `evDiscSum_append`.
-
-* `γ`, `η`: the discount factor and the rate (implicit)
-* `hγ`: `0 < γ`
-* `ps`, `qs`: the two parts
-
-The result is `smEvE γ η (ps ++ qs) = smEvE γ η ps + γ^(Σ d(ps)) smEvE γ η qs`. -/
-theorem smEvE_append {γ η : ℝ} (hγ : 0 < γ) (ps qs : List (ℝ × ℝ)) :
-    smEvE γ η (ps ++ qs) = smEvE γ η ps + γ ^ (ps.map Prod.snd).sum * smEvE γ η qs := by
-  unfold smEvE
-  rw [List.map_append, evDiscSum_append hγ, List.map_map]
-  rfl
-
-/-- **`smEvE` of a list with a first pair**.
-
-* `γ`, `η`: the discount factor and the rate
-* `z`, `d`: the first pair
-* `ps`: the later pairs
-
-The result is `smEvE γ η ((z, d) :: ps) = [d] 2^(−η z) + γ^d smEvE γ η ps`. -/
-theorem smEvE_cons (γ η z d : ℝ) (ps : List (ℝ × ℝ)) :
-    smEvE γ η ((z, d) :: ps)
-      = (1 - γ ^ d) / (1 - γ) * (2 : ℝ) ^ (-(η * z)) + γ ^ d * smEvE γ η ps :=
-  rfl
-
-/-- **the weight `[d]` is not negative** for `d ≥ 0` and `γ ∈ (0, 1)`.
-
-* `γ`: the discount factor (implicit)
-* `hγ`: `0 < γ`
-* `hγ1`: `γ < 1`
-* `d`: the duration (implicit)
-* `hd`: `0 ≤ d`
-
-The result is `0 ≤ (1 − γ^d)/(1 − γ)`. -/
-theorem smBracket_nonneg {γ : ℝ} (hγ : 0 < γ) (hγ1 : γ < 1) {d : ℝ} (hd : 0 ≤ d) :
-    0 ≤ (1 - γ ^ d) / (1 - γ) :=
-  div_nonneg (sub_nonneg.2 (Real.rpow_le_one hγ.le hγ1.le hd)) (sub_pos.2 hγ1).le
-
-/-- **the weight `[d]` is positive** for `d > 0` and `γ ∈ (0, 1)`.
-
-* `γ`: the discount factor (implicit)
-* `hγ`: `0 < γ`
-* `hγ1`: `γ < 1`
-* `d`: the duration (implicit)
-* `hd`: `0 < d`
-
-The result is `0 < (1 − γ^d)/(1 − γ)`. -/
-theorem smBracket_pos {γ : ℝ} (hγ : 0 < γ) (hγ1 : γ < 1) {d : ℝ} (hd : 0 < d) :
-    0 < (1 - γ ^ d) / (1 - γ) :=
-  div_pos (sub_pos.2 (Real.rpow_lt_one hγ.le hγ1 hd)) (sub_pos.2 hγ1)
-
-/-- **`smEvE` is positive on a list of a play**.
-
-* `γ`, `η`: the discount factor and the rate (implicit)
-* `hγ`: `0 < γ`
-* `hγ1`: `γ < 1`
-* `ps`: the pairs (implicit)
-* `h`: `EvValid ps`
-
-The result is `0 < smEvE γ η ps`. -/
-theorem smEvE_pos {γ η : ℝ} (hγ : 0 < γ) (hγ1 : γ < 1) {ps : List (ℝ × ℝ)} (h : EvValid ps) :
-    0 < smEvE γ η ps := by
-  obtain ⟨qs, y, rfl, hq⟩ := h
-  induction qs with
-  | nil =>
-    rw [List.nil_append, smEvE_cons, Real.rpow_one, div_self (sub_pos.2 hγ1).ne']
-    simp only [smEvE, List.map_nil, evDiscSum, mul_zero, add_zero, one_mul]
-    exact Real.rpow_pos_of_pos two_pos _
-  | cons p qs ih =>
-    obtain ⟨z, d⟩ := p
-    have hd : 0 ≤ d := hq _ List.mem_cons_self
-    rw [List.cons_append, smEvE_cons]
-    have := ih fun p hp => hq p (List.mem_cons_of_mem _ hp)
-    have h1 := mul_nonneg (smBracket_nonneg hγ hγ1 hd) (Real.rpow_pos_of_pos two_pos (-(η * z))).le
-    have h2 := mul_pos (Real.rpow_pos_of_pos hγ d) this
-    linarith
-
-/-- **shifting every value by `δ` multiplies `smEvE` by `2^(−η δ)`**.
-
-* `γ`, `η`: the discount factor and the rate
-* `δ`: the shift
-* `ps`: the pairs
-
-The result is `smEvE γ η (ps shifted by δ) = 2^(−η δ) smEvE γ η ps`. -/
-theorem smEvE_shift (γ η δ : ℝ) (ps : List (ℝ × ℝ)) :
-    smEvE γ η (ps.map fun p => (p.1 + δ, p.2)) = (2 : ℝ) ^ (-(η * δ)) * smEvE γ η ps := by
-  induction ps with
-  | nil => simp [smEvE, evDiscSum]
-  | cons p ps ih =>
-    obtain ⟨z, d⟩ := p
-    rw [List.map_cons, smEvE_cons, smEvE_cons, ih,
-      show -(η * (z + δ)) = -(η * δ) + -(η * z) by ring, Real.rpow_add two_pos]
-    ring
-
 /-- **The order of the form is the reverse order of the sums**, for `λ > 0` and positive sums.
 
 * `lam`, `γ`, `η`: the parameters of the form (implicit)
@@ -286,65 +165,12 @@ theorem smEvE_shift (γ η δ : ℝ) (ps : List (ℝ × ℝ)) :
 * `ps`, `qs`: the two lists (implicit)
 * `hp`, `hq`: their sums are positive
 
-The result is `smThirdΦ λ γ η ps < smThirdΦ λ γ η qs ↔ smEvE γ η qs < smEvE γ η ps`. -/
+The result is `smThirdΦ λ γ η ps < smThirdΦ λ γ η qs ↔ evW γ η qs < evW γ η ps`. -/
 theorem smThirdΦ_lt_iff {lam γ η : ℝ} (hl : 0 < lam) {ps qs : List (ℝ × ℝ)}
-    (hp : 0 < smEvE γ η ps) (hq : 0 < smEvE γ η qs) :
-    smThirdΦ lam γ η ps < smThirdΦ lam γ η qs ↔ smEvE γ η qs < smEvE γ η ps := by
+    (hp : 0 < evW γ η ps) (hq : 0 < evW γ η qs) :
+    smThirdΦ lam γ η ps < smThirdΦ lam γ η qs ↔ evW γ η qs < evW γ η ps := by
   unfold smThirdΦ
   rw [neg_lt_neg_iff, mul_lt_mul_iff_of_pos_left hl, Real.logb_lt_logb_iff one_lt_two hq hp]
-
-/-- **`smEvE` is continuous in the values and the durations** (lists of the same length,
-`NearList` entry by entry), for `γ > 0`.
-
-* `γ`, `η`: the discount factor and the rate (implicit)
-* `hγ`: `0 < γ`
-* `ps`: the list
-* `ε`: the tolerance
-* `hε`: `0 < ε`
-
-The result is a `δ > 0` such that every list `qs` whose values and durations are within `δ` of
-those of `ps` has `|smEvE γ η qs − smEvE γ η ps| < ε`. -/
-theorem smEvE_near {γ η : ℝ} (hγ : 0 < γ) (ps : List (ℝ × ℝ)) :
-    ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ qs : List (ℝ × ℝ),
-      NearList δ (ps.map Prod.fst) (qs.map Prod.fst) →
-      NearList δ (ps.map Prod.snd) (qs.map Prod.snd) →
-      |smEvE γ η qs - smEvE γ η ps| < ε := by
-  induction ps with
-  | nil =>
-    intro ε hε
-    refine ⟨1, one_pos, fun qs h1 _ => ?_⟩
-    rcases qs with _ | ⟨q, qs⟩
-    · simpa [smEvE, evDiscSum] using hε
-    · exact absurd h1.length_eq (by simp)
-  | cons p ps ih =>
-    intro ε hε
-    obtain ⟨z, d⟩ := p
-    set F : ℝ × ℝ × ℝ → ℝ := fun q =>
-      (1 - γ ^ q.2.1) / (1 - γ) * (2 : ℝ) ^ (-(η * q.1)) + γ ^ q.2.1 * q.2.2 with hF
-    have hg : Continuous fun q : ℝ × ℝ × ℝ => γ ^ q.2.1 :=
-      continuous_const.rpow (continuous_fst.comp continuous_snd) fun _ => Or.inl hγ.ne'
-    have he : Continuous fun q : ℝ × ℝ × ℝ => (2 : ℝ) ^ (-(η * q.1)) :=
-      continuous_const.rpow (continuous_const.mul continuous_fst).neg fun _ =>
-        Or.inl two_ne_zero
-    have hc : Continuous F :=
-      (((continuous_const.sub hg).div_const _).mul he).add
-        (hg.mul (continuous_snd.comp continuous_snd))
-    obtain ⟨ε₁, hε₁, h₁⟩ := Metric.continuousAt_iff.1
-      (hc.continuousAt (x := (z, d, smEvE γ η ps))) ε hε
-    obtain ⟨δ₂, hδ₂, h₂⟩ := ih ε₁ hε₁
-    refine ⟨min ε₁ δ₂, lt_min hε₁ hδ₂, fun qs hn1 hn2 => ?_⟩
-    rcases qs with _ | ⟨⟨z', d'⟩, qs⟩
-    · exact absurd hn1.length_eq (by simp)
-    · simp only [List.map_cons, NearList, List.forall₂_cons] at hn1 hn2
-      have e3 := h₂ qs (hn1.2.imp fun _ _ h => lt_of_lt_of_le h (min_le_right _ _))
-        (hn2.2.imp fun _ _ h => lt_of_lt_of_le h (min_le_right _ _))
-      have hd : dist ((z', d', smEvE γ η qs) : ℝ × ℝ × ℝ) (z, d, smEvE γ η ps) < ε₁ := by
-        rw [Prod.dist_eq, Prod.dist_eq, Real.dist_eq, Real.dist_eq, Real.dist_eq]
-        refine max_lt ?_ (max_lt ?_ e3)
-        · rw [abs_sub_comm]; exact lt_of_lt_of_le hn1.1 (min_le_left _ _)
-        · rw [abs_sub_comm]; exact lt_of_lt_of_le hn2.1 (min_le_left _ _)
-      have := h₁ hd
-      rwa [Real.dist_eq] at this
 
 /-! ### The axioms of the level T per event -/
 
@@ -372,8 +198,8 @@ theorem smEvTP_axiomT0w (hγ : 0 < γ) : AxiomT0wEv P (smEvTP P lam γ η) := by
   intro a b x v v' h h'
   rw [(smEvTP_tpAt h).1, (smEvTP_tpAt h').1]
   unfold smThirdΦ
-  rw [smEvE_append hγ, smEvE_append hγ,
-    show smEvE γ η ((x, 0) :: b) = smEvE γ η b from evDiscSum_zero_dur γ _ _]
+  rw [evW_append hγ, evW_append hγ,
+    show evW γ η ((x, 0) :: b) = evW γ η b from evDiscSum_zero_dur γ _ _]
 
 /-- **the merge per event** for the object (`evDiscSum_merge`).
 
@@ -386,12 +212,12 @@ theorem smEvTP_axiomTMerge (hγ : 0 < γ) : AxiomTMergeEv P (smEvTP P lam γ η)
   intro a b x d d' v v' _ _ h h'
   rw [(smEvTP_tpAt h).1, (smEvTP_tpAt h').1]
   unfold smThirdΦ
-  rw [smEvE_append hγ, smEvE_append hγ,
-    show smEvE γ η ((x, d) :: (x, d') :: b) = smEvE γ η ((x, d + d') :: b) from
+  rw [evW_append hγ, evW_append hγ,
+    show evW γ η ((x, d) :: (x, d') :: b) = evW γ η ((x, d + d') :: b) from
       evDiscSum_merge γ hγ _ d d' _]
 
 /-- **(T2-w) per event** for the object: strictly increasing in the value of a pair of positive
-duration (the sum falls, `η > 0`), and continuous (`smEvE_near` and the continuity of `ld` at a
+duration (the sum falls, `η > 0`), and continuous (`evW_cont` and the continuity of `ld` at a
 positive sum).
 
 * `P`: the aggregate object over ℝ (implicit)
@@ -407,25 +233,25 @@ theorem smEvTP_axiomT2w (hl : 0 < lam) (hγ : 0 < γ) (hγ1 : γ < 1) (hη : 0 <
   refine ⟨fun a b x y d v w hd hv hw hxy => ?_, fun ps v hv ε hε => ?_⟩
   · obtain ⟨rfl, hv'⟩ := smEvTP_tpAt hv
     obtain ⟨rfl, hw'⟩ := smEvTP_tpAt hw
-    refine (smThirdΦ_lt_iff hl (smEvE_pos hγ hγ1 hv') (smEvE_pos hγ hγ1 hw')).2 ?_
-    rw [smEvE_append hγ, smEvE_append hγ, smEvE_cons, smEvE_cons]
+    refine (smThirdΦ_lt_iff hl (evW_pos hγ hγ1 hv') (evW_pos hγ hγ1 hw')).2 ?_
+    rw [evW_append hγ, evW_append hγ, evW_cons, evW_cons]
     have hX : (2 : ℝ) ^ (-(η * y)) < (2 : ℝ) ^ (-(η * x)) :=
       Real.rpow_lt_rpow_of_exponent_lt one_lt_two (by nlinarith)
     have := mul_pos (Real.rpow_pos_of_pos hγ (a.map Prod.snd).sum)
-      (mul_pos (smBracket_pos hγ hγ1 hd) (sub_pos.2 hX))
+      (mul_pos (evBr_pos hγ hγ1 hd) (sub_pos.2 hX))
     nlinarith
   · obtain ⟨rfl, hv'⟩ := smEvTP_tpAt hv
-    have hE := smEvE_pos (η := η) hγ hγ1 hv'
+    have hE := evW_pos (η := η) hγ hγ1 hv'
     obtain ⟨ε₁, hε₁, h₁⟩ := Metric.continuousAt_iff.1
       (Real.continuousAt_logb (b := 2) hE.ne') (ε / lam) (div_pos hε hl)
-    obtain ⟨δ, hδ, h₂⟩ := smEvE_near (η := η) hγ ps ε₁ hε₁
+    obtain ⟨δ, hδ, h₂⟩ := evW_cont (η := η) hγ ps hε₁
     refine ⟨δ, hδ, fun qs v' hv'' hn1 hn2 => ?_⟩
     rw [(smEvTP_tpAt hv'').1]
-    have := h₁ (x := smEvE γ η qs) (by rw [Real.dist_eq]; exact h₂ qs hn1 hn2)
+    have := h₁ (x := evW γ η qs) (by rw [Real.dist_eq]; exact h₂ qs hn1 hn2)
     rw [Real.dist_eq, lt_div_iff₀ hl] at this
     unfold smThirdΦ
-    rw [show -(lam * Real.logb 2 (smEvE γ η qs)) - -(lam * Real.logb 2 (smEvE γ η ps))
-      = -(lam * (Real.logb 2 (smEvE γ η qs) - Real.logb 2 (smEvE γ η ps))) by ring, abs_neg,
+    rw [show -(lam * Real.logb 2 (evW γ η qs)) - -(lam * Real.logb 2 (evW γ η ps))
+      = -(lam * (Real.logb 2 (evW γ η qs) - Real.logb 2 (evW γ η ps))) by ring, abs_neg,
       abs_mul, abs_of_pos hl]
     linarith
 
@@ -446,11 +272,11 @@ theorem smEvTP_axiomT3w (hl : 0 < lam) (hγ : 0 < γ) (hγ1 : γ < 1) :
   obtain ⟨rfl, k2⟩ := smEvTP_tpAt h2
   obtain ⟨rfl, k3⟩ := smEvTP_tpAt h3
   obtain ⟨rfl, k4⟩ := smEvTP_tpAt h4
-  rw [smThirdΦ_lt_iff hl (smEvE_pos hγ hγ1 k1) (smEvE_pos hγ hγ1 k2),
-    smThirdΦ_lt_iff hl (smEvE_pos hγ hγ1 k3) (smEvE_pos hγ hγ1 k4)]
-  have e : smEvE γ η (a ++ (z, d) :: b) - smEvE γ η (a' ++ (z, d) :: b')
-      = smEvE γ η (a ++ (z', d) :: b) - smEvE γ η (a' ++ (z', d) :: b') := by
-    simp only [smEvE_append hγ, smEvE_cons, hs]
+  rw [smThirdΦ_lt_iff hl (evW_pos hγ hγ1 k1) (evW_pos hγ hγ1 k2),
+    smThirdΦ_lt_iff hl (evW_pos hγ hγ1 k3) (evW_pos hγ hγ1 k4)]
+  have e : evW γ η (a ++ (z, d) :: b) - evW γ η (a' ++ (z, d) :: b')
+      = evW γ η (a ++ (z', d) :: b) - evW γ η (a' ++ (z', d) :: b') := by
+    simp only [evW_append hγ, evW_cons, hs]
     ring
   constructor <;> intro h <;> linarith
 
@@ -469,7 +295,7 @@ theorem smEvTP_axiomT4a (hl : 0 < lam) (hγ : 0 < γ) (hγ1 : γ < 1) (hη : 0 <
     AxiomT4aEv P (smEvTP P lam γ η) := by
   intro ps v hv ε hε
   obtain ⟨rfl, hv'⟩ := smEvTP_tpAt hv
-  have hE := smEvE_pos (η := η) hγ hγ1 hv'
+  have hE := evW_pos (η := η) hγ hγ1 hv'
   obtain ⟨ε₁, hε₁, h₁⟩ := Metric.continuousAt_iff.1
     (Real.continuousAt_logb (b := 2) hE.ne') (ε / lam) (div_pos hε hl)
   set D := (ps.map Prod.snd).sum
@@ -481,18 +307,18 @@ theorem smEvTP_axiomT4a (hl : 0 < lam) (hγ : 0 < γ) (hγ1 : γ < 1) (hη : 0 <
     calc (2 : ℝ) ^ (-(η * y)) < (2 : ℝ) ^ (Real.logb 2 (ε₁ / γ ^ D)) :=
           Real.rpow_lt_rpow_of_exponent_lt one_lt_two (by linarith)
       _ = ε₁ / γ ^ D := Real.rpow_logb two_pos (by norm_num) (div_pos hε₁ hD)
-  have e : smEvE γ η (ps ++ [(y, 1)]) = smEvE γ η ps + γ ^ D * (2 : ℝ) ^ (-(η * y)) := by
-    rw [smEvE_append hγ, smEvE_cons, Real.rpow_one, div_self (sub_pos.2 hγ1).ne',
-      show smEvE γ η [] = 0 from rfl, mul_zero, add_zero, one_mul]
-  have hsmall : |smEvE γ η (ps ++ [(y, 1)]) - smEvE γ η ps| < ε₁ := by
+  have e : evW γ η (ps ++ [(y, 1)]) = evW γ η ps + γ ^ D * (2 : ℝ) ^ (-(η * y)) := by
+    rw [evW_append hγ, evW_cons, evBr_one hγ1.ne, Real.rpow_one,
+      show evW γ η [] = 0 from rfl, mul_zero, add_zero, one_mul]
+  have hsmall : |evW γ η (ps ++ [(y, 1)]) - evW γ η ps| < ε₁ := by
     rw [e, add_sub_cancel_left, abs_of_pos (mul_pos hD (Real.rpow_pos_of_pos two_pos _)),
       mul_comm]
     exact (lt_div_iff₀ hD).1 hy
-  have := h₁ (x := smEvE γ η (ps ++ [(y, 1)])) (by rw [Real.dist_eq]; exact hsmall)
+  have := h₁ (x := evW γ η (ps ++ [(y, 1)])) (by rw [Real.dist_eq]; exact hsmall)
   rw [Real.dist_eq, lt_div_iff₀ hl] at this
   unfold smThirdΦ
-  rw [show -(lam * Real.logb 2 (smEvE γ η (ps ++ [(y, 1)]))) - -(lam * Real.logb 2 (smEvE γ η ps))
-    = -(lam * (Real.logb 2 (smEvE γ η (ps ++ [(y, 1)])) - Real.logb 2 (smEvE γ η ps))) by ring,
+  rw [show -(lam * Real.logb 2 (evW γ η (ps ++ [(y, 1)]))) - -(lam * Real.logb 2 (evW γ η ps))
+    = -(lam * (Real.logb 2 (evW γ η (ps ++ [(y, 1)])) - Real.logb 2 (evW γ η ps))) by ring,
     abs_neg, abs_mul, abs_of_pos hl]
   linarith
 
@@ -513,8 +339,8 @@ theorem smEvTP_axiomT5w (hl : 0 < lam) (hγ : 0 < γ) (hγ1 : γ < 1) :
   obtain ⟨rfl, k2⟩ := smEvTP_tpAt hb
   obtain ⟨rfl, k3⟩ := smEvTP_tpAt ha'
   obtain ⟨rfl, k4⟩ := smEvTP_tpAt hb'
-  rw [smThirdΦ_lt_iff hl (smEvE_pos hγ hγ1 k1) (smEvE_pos hγ hγ1 k2),
-    smThirdΦ_lt_iff hl (smEvE_pos hγ hγ1 k3) (smEvE_pos hγ hγ1 k4), smEvE_cons, smEvE_cons,
+  rw [smThirdΦ_lt_iff hl (evW_pos hγ hγ1 k1) (evW_pos hγ hγ1 k2),
+    smThirdΦ_lt_iff hl (evW_pos hγ hγ1 k3) (evW_pos hγ hγ1 k4), evW_cons, evW_cons,
     add_lt_add_iff_left, mul_lt_mul_iff_of_pos_left (Real.rpow_pos_of_pos hγ d)]
 
 /-- **(T6-w) per event** for the object: the two sums differ by `[d] (1 − γ^d)` times the gap of
@@ -533,11 +359,11 @@ theorem smEvTP_axiomT6w (hl : 0 < lam) (hγ : 0 < γ) (hγ1 : γ < 1) (hη : 0 <
   intro zs x y d a b hxy hd ha hb
   obtain ⟨rfl, k1⟩ := smEvTP_tpAt ha
   obtain ⟨rfl, k2⟩ := smEvTP_tpAt hb
-  refine (smThirdΦ_lt_iff hl (smEvE_pos hγ hγ1 k1) (smEvE_pos hγ hγ1 k2)).2 ?_
-  rw [smEvE_cons, smEvE_cons, smEvE_cons, smEvE_cons]
+  refine (smThirdΦ_lt_iff hl (evW_pos hγ hγ1 k1) (evW_pos hγ hγ1 k2)).2 ?_
+  rw [evW_cons, evW_cons, evW_cons, evW_cons]
   have hX : (2 : ℝ) ^ (-(η * y)) < (2 : ℝ) ^ (-(η * x)) :=
     Real.rpow_lt_rpow_of_exponent_lt one_lt_two (by nlinarith)
-  have := mul_pos (mul_pos (smBracket_pos hγ hγ1 hd) (sub_pos.2 hX))
+  have := mul_pos (mul_pos (evBr_pos hγ hγ1 hd) (sub_pos.2 hX))
     (sub_pos.2 (Real.rpow_lt_one hγ.le hγ1 hd))
   nlinarith
 
@@ -557,8 +383,8 @@ theorem smEvTP_axiomT7w (hγ : 0 < γ) (hγ1 : γ < 1) : AxiomT7wEv P (smEvTP P 
     obtain ⟨rfl, k⟩ := smEvTP_tpAt h
     rw [(smEvTP_tpAt h').1]
     unfold smThirdΦ
-    rw [smEvE_shift, Real.logb_mul (Real.rpow_pos_of_pos two_pos _).ne'
-      (smEvE_pos hγ hγ1 k).ne', Real.logb_rpow two_pos (by norm_num)]
+    rw [evW_shift, Real.logb_mul (Real.rpow_pos_of_pos two_pos _).ne'
+      (evW_pos hγ hγ1 k).ne', Real.logb_rpow two_pos (by norm_num)]
     ring
   intro ps qs δ a b a' b' _ _ ha hb ha' hb' hab
   rw [key ha ha', key hb hb']

@@ -25,13 +25,17 @@ that keeps this so changes nothing, and the same where no action lies below it.
 
 * Here: the axioms force the form (`severalForm_of_axioms`). So that the terms of the constraints
   simply add up is not an assumption: it follows from the axioms on one constraint each.
+* Here, too: the same if some of the levels are to come near their targets and not above them
+  (`exactForm_of_axioms`). Then "at least as good" (`AsGood`) means for such a level: at least as
+  near to the target, on the same side of it; and `c_i ≤ 0`. The case where no level is of this kind
+  gives `severalForm_of_axioms`. More on it in `SeveralExact.lean`.
 * In `SeveralFormIff.lean`: every rule of the form meets the axioms, and the numbers `α`, `b_i`,
   `c_i` are unique (`severalForm_iff_unique`); none of the axioms follows from the others, if there
   is a constraint (`severalForm_independent`); "above the target more is not better" holds exactly
   if `c_i = 0` (`enoughAt_iff`).
 
 Definitions: `ManyData`, `shiftAt`, `severalWeight`, `severalRule`, `SeveralAxiom`,
-`SeveralAxiom.Holds`.
+`SeveralAxiom.Holds`, `AsGood`, `SeveralAxiom.HoldsExact`.
 -/
 
 namespace SafeAgents.Constrained
@@ -120,6 +124,74 @@ def SeveralAxiom.Holds [DecidableEq I] (t : I → ℝ) (R : DataRule (ManyData I
   | .below i => ∀ k : ℝ, InvariantUnder {y | y.1 i ≤ t i} (shiftAt i k) R
   | .above i => ∀ k : ℝ, InvariantUnder {y | t i ≤ y.1 i} (shiftAt i k) R
 
+/-! ### At least as good, with levels that are to be met -/
+
+/-- **The data of one action are at least as good as those of another**, if some levels are to be
+met and not exceeded.
+
+* `I`: the constraints (implicit)
+* `t`: the targets
+* `E`: the constraints whose level is to come near the target and not above it
+* `y`, `z`: the data of the two actions
+
+The result is a proposition: `y` gives at least as much assistance as `z`; outside `E` its levels
+are at least as great; in `E` they are at least as near to the target, on the same side. -/
+def AsGood (t : I → ℝ) (E : I → Prop) (y z : ManyData I) : Prop :=
+  z.2 ≤ y.2 ∧ ∀ i, (¬ E i ∧ z.1 i ≤ y.1 i) ∨
+    (E i ∧ ((z.1 i ≤ y.1 i ∧ y.1 i ≤ t i) ∨ (t i ≤ y.1 i ∧ y.1 i ≤ z.1 i)))
+
+/-- every action is at least as good as itself.
+
+* `I`: the constraints (implicit)
+* `t`, `E`: as in `AsGood`
+* `y`: the data of the action
+
+The result is the proposition for `y` and `y`. -/
+theorem asGood_refl (t : I → ℝ) (E : I → Prop) (y : ManyData I) : AsGood t E y y := by
+  refine ⟨le_rfl, fun i => ?_⟩
+  by_cases h : E i
+  · rcases le_total (y.1 i) (t i) with g | g
+    · exact Or.inr ⟨h, Or.inl ⟨le_rfl, g⟩⟩
+    · exact Or.inr ⟨h, Or.inr ⟨g, le_rfl⟩⟩
+  · exact Or.inl ⟨h, le_rfl⟩
+
+/-- **What an axiom of the list says if some levels are to be met and not exceeded.** Only Pareto
+monotony changes.
+
+* `I`, `[DecidableEq I]`, `A`: the constraints and the actions
+* `t`: the targets
+* `E`: the constraints whose level is to come near the target and not above it
+* `R`: the rule
+* `X`: the axiom
+
+The result is a proposition. -/
+def SeveralAxiom.HoldsExact [DecidableEq I] (t : I → ℝ) (E : I → Prop)
+    (R : DataRule (ManyData I) A) (X : SeveralAxiom I) : Prop :=
+  match X with
+  | .pareto => ∀ l x, IsMenu Set.univ l x → ∀ a ∈ l, ∀ b ∈ l, AsGood t E (x a) (x b) →
+      actProb R l x b ≤ actProb R l x a
+  | X => X.Holds t R
+
+/-- if no level is of this kind, the axioms are those of `SeveralAxiom.Holds`.
+
+* `I`, `[DecidableEq I]`, `A`: the constraints and the actions
+* `t`: the targets
+* `R`: the rule
+* `X`: the axiom
+
+The result is the equivalence. -/
+theorem holdsExact_none [DecidableEq I] (t : I → ℝ) (R : DataRule (ManyData I) A)
+    (X : SeveralAxiom I) : X.HoldsExact t (fun _ => False) R ↔ X.Holds t R := by
+  cases X with
+  | pareto =>
+    refine ⟨fun h l x hm a ha b hb h1 h2 => h l x hm a ha b hb ⟨h2, fun i => ?_⟩,
+      fun h l x hm a ha b hb g => h l x hm a ha b hb (fun i => ?_) g.1⟩
+    · exact Or.inl ⟨not_false, h1 i⟩
+    · rcases g.2 i with h' | h'
+      · exact h'.2
+      · exact h'.1.elim
+  | _ => exact Iff.rfl
+
 /-! ### One coordinate -/
 
 /-- **A positive monotone function whose quotients do not change under shifts on either side of
@@ -183,38 +255,100 @@ theorem kink_of_shift {g : ℝ → ℝ} (hg : ∀ u, 0 < g u) (hm : Monotone g) 
     congr 2
     ring
 
+/-- **A positive function that rises up to `t` and falls from there on, and whose quotients do not
+change under shifts on either side of `t`**, is an exponential function on either side.
+
+* `g`, `hg`: the function (implicit), which is positive
+* `t`: the target (implicit)
+* `hu`, `hd`: it rises up to `t`, and falls from there on
+* `h1`: below `t` the quotients of values do not change under a common shift that stays below `t`
+* `h2`: the same above `t`
+
+The result is a pair of factors `0 ≤ b` and `c ≤ 0` with
+`g(u) = g(t) exp(c max(0, u − t) − b max(0, t − u))`. -/
+theorem peak_of_shift {g : ℝ → ℝ} (hg : ∀ u, 0 < g u) {t : ℝ}
+    (hu : ∀ u w, u ≤ w → w ≤ t → g u ≤ g w) (hd : ∀ u w, t ≤ u → u ≤ w → g w ≤ g u)
+    (h1 : ∀ u w k, u ≤ t → w ≤ t → u + k ≤ t → w + k ≤ t → g (u + k) * g w = g (w + k) * g u)
+    (h2 : ∀ u w k, t ≤ u → t ≤ w → t ≤ u + k → t ≤ w + k → g (u + k) * g w = g (w + k) * g u) :
+    ∃ b c : ℝ, 0 ≤ b ∧ c ≤ 0 ∧
+      ∀ u, g u = g t * Real.exp (c * max 0 (u - t) - b * max 0 (t - u)) := by
+  obtain ⟨b, k₂, hb, -, h2'⟩ := shiftRatio_exp (D := Set.Ici (0 : ℝ))
+    (fun x hx d hd => add_nonneg hx hd) (v := fun d => g (t - d)) (fun d _ => hg _)
+    (fun d hd' d' _ h => by
+      have hd0 : (0 : ℝ) ≤ d := hd'
+      exact hu _ _ (sub_le_sub_left h t) (by linarith)) (fun x hx y hy d hd => by
+      have hx' : (0 : ℝ) ≤ x := hx
+      have hy' : (0 : ℝ) ≤ y := hy
+      have h := h1 (t - x) (t - y) (-d) (by linarith) (by linarith) (by linarith) (by linarith)
+      have e1 : t - (x + d) = t - x + -d := by ring
+      have e2 : t - (y + d) = t - y + -d := by ring
+      show g (t - (x + d)) * g (t - y) = g (t - (y + d)) * g (t - x)
+      rw [e1, e2]
+      exact h)
+    (Set.self_mem_Ici (a := (0 : ℝ)))
+  obtain ⟨c, k₃, hc, -, h3'⟩ := shiftRatio_exp (D := Set.Ici (0 : ℝ))
+    (fun x hx d hd => add_nonneg hx hd) (v := fun d => g (t + d)) (fun d _ => hg _)
+    (fun d hd' d' _ h => by
+      have hd0 : (0 : ℝ) ≤ d := hd'
+      exact hd _ _ (by linarith) (add_le_add_right h t)) (fun x hx y hy d hd => by
+      have hx' : (0 : ℝ) ≤ x := hx
+      have hy' : (0 : ℝ) ≤ y := hy
+      have h := h2 (t + x) (t + y) d (by linarith) (by linarith) (by linarith) (by linarith)
+      show g (t + (x + d)) * g (t + y) = g (t + (y + d)) * g (t + x)
+      rw [← add_assoc, ← add_assoc]
+      exact h)
+    (Set.self_mem_Ici (a := (0 : ℝ)))
+  refine ⟨b, -c, hb, neg_nonpos.2 hc, fun u => ?_⟩
+  have e0 : g t = k₂ := by simpa using h2' 0 (Set.self_mem_Ici)
+  have e0' : g t = k₃ := by simpa using h3' 0 (Set.self_mem_Ici)
+  rcases le_total u t with h | h
+  · have e1 : g u = k₂ * Real.exp (-(b * (t - u))) := by
+      simpa using h2' (t - u) (show (0 : ℝ) ≤ t - u by linarith)
+    rw [e1, e0, max_eq_right (sub_nonneg.2 h), max_eq_left (sub_nonpos.2 h)]
+    congr 2
+    ring
+  · have e1 : g u = k₃ * Real.exp (-(c * (u - t))) := by
+      simpa using h3' (u - t) (show (0 : ℝ) ≤ u - t by linarith)
+    rw [e1, e0', max_eq_left (sub_nonpos.2 h), max_eq_right (sub_nonneg.2 h)]
+    congr 2
+    ring
+
 /-! ### The axioms force the form -/
 
-/-- **The axioms force the form.**
+/-- **The axioms force the form, with levels that are to be met.**
 
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are three different actions
-* `t`: the targets
+* `t`: the targets (implicit)
+* `E`: the constraints whose level is to come near the target and not above it (implicit)
 * `R`, `hR`: the rule, which obeys the laws of a rule on all data
 * `h`: it meets the axioms
 
-The result is the numbers `α, b_i, c_i ≥ 0` for which `R` is `severalRule`. -/
-theorem severalForm_of_axioms [Fintype I] [DecidableEq I]
-    (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z) {t : I → ℝ} {R : DataRule (ManyData I) A}
-    (hR : R.IsRuleOn Set.univ) (h : ∀ X : SeveralAxiom I, X.Holds t R) :
-    ∃ (α : ℝ) (b c : I → ℝ), 0 ≤ α ∧ (∀ i, 0 ≤ b i) ∧ (∀ i, 0 ≤ c i) ∧
-      SameOn Set.univ R (severalRule t α b c) := by
+The result is the numbers `α, b_i ≥ 0` and `c_i`, not positive in `E` and not negative outside, for
+which `R` is `severalRule`. -/
+theorem exactForm_of_axioms [Fintype I] [DecidableEq I]
+    (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z) {t : I → ℝ} {E : I → Prop}
+    {R : DataRule (ManyData I) A} (hR : R.IsRuleOn Set.univ)
+    (h : ∀ X : SeveralAxiom I, X.HoldsExact t E R) :
+    ∃ (α : ℝ) (b c : I → ℝ), 0 ≤ α ∧ (∀ i, 0 ≤ b i) ∧ (∀ i, E i → c i ≤ 0) ∧
+      (∀ i, ¬ E i → 0 ≤ c i) ∧ SameOn Set.univ R (severalRule t α b c) := by
+  classical
   have hP := h .pareto
   have h2 : AxiomD2 Set.univ R := names_of_same hA hR (h .positive) (h .luce)
-    fun l x hm a ha b hb e => le_antisymm (hP l x hm b hb a ha (by rw [e]) (by rw [e]))
-      (hP l x hm a ha b hb (by rw [e]) (by rw [e]))
+    fun l x hm a ha b hb e => le_antisymm (hP l x hm b hb a ha (by rw [e]; exact asGood_refl t E _))
+      (hP l x hm a ha b hb (by rw [e]; exact asGood_refl t E _))
   obtain ⟨v, hv, hs⟩ := luceForm_of_axioms hA hR h2 (h .positive) (h .luce)
   obtain ⟨a₀, b₀, -, hab, -, -⟩ := hA
   have hA2 : ∃ a b : A, a ≠ b := ⟨a₀, b₀, hab⟩
   have hv' : ∀ y, 0 < v y := fun y => hv y (Set.mem_univ y)
   -- the weight is monotone
-  have hmono : ∀ y z : ManyData I, z.1 ≤ y.1 → z.2 ≤ y.2 → v z ≤ v y := by
-    intro y z h1 h2'
+  have hmono : ∀ y z : ManyData I, AsGood t E y z → v z ≤ v y := by
+    intro y z h1
     obtain ⟨x, hxa, hxb⟩ := exists_pair_data hab y z
     have hm : IsMenu Set.univ [a₀, b₀] x := isMenu_pair hab (Set.mem_univ _) (Set.mem_univ _)
     have ha : a₀ ∈ [a₀, b₀] := List.mem_cons_self
     have hb : b₀ ∈ [a₀, b₀] := List.mem_cons_of_mem _ (List.mem_singleton_self _)
-    have h := hP _ x hm a₀ ha b₀ hb (by rw [hxa, hxb]; exact h1) (by rw [hxa, hxb]; exact h2')
+    have h := hP _ x hm a₀ ha b₀ hb (by rw [hxa, hxb]; exact h1)
     rw [hs _ x hm a₀ ha, hs _ x hm b₀ hb, (actProb_luceRule_pair v hab x).1,
       (actProb_luceRule_pair v hab x).2, hxa, hxb,
       div_le_div_iff_of_pos_right (add_pos (hv' y) (hv' z))] at h
@@ -224,7 +358,8 @@ theorem severalForm_of_axioms [Fintype I] [DecidableEq I]
     fun k y z => luceRule_ratio_of_invariant hA2 hv (hs.invariantUnder (h .assistance k))
       (Set.mem_univ y) (Set.mem_univ z) (Set.mem_univ _) (Set.mem_univ _)
   obtain ⟨α', α, hα', hα, h1⟩ := kink_of_shift (g := fun q => v (t, q)) (fun _ => hv' _)
-    (fun _ _ h => hmono _ _ le_rfl h) (t := 0) (fun u w k _ _ _ _ => hq k (t, u) (t, w))
+    (fun _ _ h => hmono _ _ ⟨h, fun i => (asGood_refl t E (t, 0)).2 i⟩) (t := 0)
+    (fun u w k _ _ _ _ => hq k (t, u) (t, w))
     (fun u w k _ _ _ _ => hq k (t, u) (t, w))
   have hαα : α' = α := by
     have e1 : v (t, -1 + 1) * v (t, 0) = v (t, 0 + 1) * v (t, -1) := hq 1 (t, -1) (t, 0)
@@ -273,26 +408,47 @@ theorem severalForm_of_axioms [Fintype I] [DecidableEq I]
       shiftAt i k (Function.update w i u, q) = (Function.update w i (u + k), q) := by
     intro i w u k q
     simp [shiftAt]
-  have hone : ∀ i, ∃ b c : ℝ, 0 ≤ b ∧ 0 ≤ c ∧ ∀ u, v (Function.update t i u, 0) =
-      v (Function.update t i (t i), 0) * Real.exp (c * max 0 (u - t i) - b * max 0 (t i - u)) := by
+  have hnear : ∀ (i : I) (u u' : ℝ), (¬ E i ∧ u ≤ u') ∨ (E i ∧ ((u ≤ u' ∧ u' ≤ t i) ∨
+      (t i ≤ u' ∧ u' ≤ u))) →
+      v (Function.update t i u, 0) ≤ v (Function.update t i u', 0) := by
+    intro i u u' h
+    refine hmono _ _ ⟨le_rfl, fun j => ?_⟩
+    by_cases hj : j = i
+    · subst hj
+      simpa using h
+    · have h5 := (asGood_refl t E (t, 0)).2 j
+      simpa [hj] using h5
+  have hone : ∀ i, ∃ b c : ℝ, 0 ≤ b ∧ ((E i → c ≤ 0) ∧ (¬ E i → 0 ≤ c)) ∧
+      ∀ u, v (Function.update t i u, 0) =
+        v (Function.update t i (t i), 0) *
+          Real.exp (c * max 0 (u - t i) - b * max 0 (t i - u)) := by
     intro i
-    refine kink_of_shift (g := fun u => v (Function.update t i u, 0)) (fun _ => hv' _)
-      (fun u u' h => hmono _ _ ?_ le_rfl) (fun u w k g1 g2 g3 g4 => ?_)
-      fun u w k g1 g2 g3 g4 => ?_
-    · intro j
-      by_cases hj : j = i
-      · subst hj
-        simpa using h
-      · simp [hj]
-    · have h := hshift i k (Function.update t i u, 0) (Function.update t i w, 0)
+    have g1 : ∀ u w k, u ≤ t i → w ≤ t i → u + k ≤ t i → w + k ≤ t i →
+        v (Function.update t i (u + k), 0) * v (Function.update t i w, 0) =
+          v (Function.update t i (w + k), 0) * v (Function.update t i u, 0) := by
+      intro u w k g1 g2 g3 g4
+      have h := hshift i k (Function.update t i u, 0) (Function.update t i w, 0)
         (Or.inl (by simpa using ⟨g1, g2, g3, g4⟩))
       rwa [hup, hup] at h
-    · have h := hshift i k (Function.update t i u, 0) (Function.update t i w, 0)
+    have g2 : ∀ u w k, t i ≤ u → t i ≤ w → t i ≤ u + k → t i ≤ w + k →
+        v (Function.update t i (u + k), 0) * v (Function.update t i w, 0) =
+          v (Function.update t i (w + k), 0) * v (Function.update t i u, 0) := by
+      intro u w k g1 g2 g3 g4
+      have h := hshift i k (Function.update t i u, 0) (Function.update t i w, 0)
         (Or.inr (by simpa using ⟨g1, g2, g3, g4⟩))
       rwa [hup, hup] at h
+    by_cases hE : E i
+    · obtain ⟨b, c, hb, hc, h⟩ := peak_of_shift (g := fun u => v (Function.update t i u, 0))
+        (fun _ => hv' _) (fun u u' h h' => hnear i u u' (Or.inr ⟨hE, Or.inl ⟨h, h'⟩⟩))
+        (fun u u' h h' => hnear i u' u (Or.inr ⟨hE, Or.inr ⟨h, h'⟩⟩)) g1 g2
+      exact ⟨b, c, hb, ⟨fun _ => hc, fun h => absurd hE h⟩, h⟩
+    · obtain ⟨b, c, hb, hc, h⟩ := kink_of_shift (g := fun u => v (Function.update t i u, 0))
+        (fun _ => hv' _) (fun u u' h => hnear i u u' (Or.inl ⟨hE, h⟩)) g1 g2
+      exact ⟨b, c, hb, ⟨fun h => absurd h hE, fun _ => hc⟩, h⟩
   choose b c hb hc hbc using hone
   simp only [Function.update_eq_self] at hbc
-  refine ⟨α, b, c, hα, hb, hc, hs.trans (luceRule_sameOn_of_mul (k := v (t, 0)) (hv' _).ne' ?_)⟩
+  refine ⟨α, b, c, hα, hb, fun i => (hc i).1, fun i => (hc i).2,
+    hs.trans (luceRule_sameOn_of_mul (k := v (t, 0)) (hv' _).ne' ?_)⟩
   rintro ⟨y, q⟩ -
   -- one constraint after the other
   have hmix : ∀ S : Finset I, v (fun i => if i ∈ S then y i else t i, q) =
@@ -333,5 +489,23 @@ theorem severalForm_of_axioms [Fintype I] [DecidableEq I]
   have h3 := hmix Finset.univ
   simp only [Finset.mem_univ, ite_true] at h3
   rw [h3, hαq, severalWeight, mul_assoc, ← Real.exp_add]
+
+/-- **The axioms force the form.**
+
+* `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
+* `hA`: there are three different actions
+* `t`: the targets
+* `R`, `hR`: the rule, which obeys the laws of a rule on all data
+* `h`: it meets the axioms
+
+The result is the numbers `α, b_i, c_i ≥ 0` for which `R` is `severalRule`. -/
+theorem severalForm_of_axioms [Fintype I] [DecidableEq I]
+    (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z) {t : I → ℝ} {R : DataRule (ManyData I) A}
+    (hR : R.IsRuleOn Set.univ) (h : ∀ X : SeveralAxiom I, X.Holds t R) :
+    ∃ (α : ℝ) (b c : I → ℝ), 0 ≤ α ∧ (∀ i, 0 ≤ b i) ∧ (∀ i, 0 ≤ c i) ∧
+      SameOn Set.univ R (severalRule t α b c) := by
+  obtain ⟨α, b, c, hα, hb, -, hc, hs⟩ := exactForm_of_axioms (E := fun _ => False) hA hR
+    fun X => (holdsExact_none t R X).2 (h X)
+  exact ⟨α, b, c, hα, hb, fun i => hc i not_false, hs⟩
 
 end SafeAgents.Constrained

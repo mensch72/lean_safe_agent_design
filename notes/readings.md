@@ -13,10 +13,10 @@ How to read an entry:
 * The first paragraph says what the definition says. “Lean has proved” means a theorem, not an
   assumption.
 * *Could also be meant* names another version.
-* *In Lean* says where that version is or what is known about it (80 entries); *in Lean, in part*,
-  that only a part or a special case is there (64); *not in Lean*, that it is missing (15). The
+* *In Lean* says where that version is or what is known about it (81 entries); *in Lean, in part*,
+  that only a part or a special case is there (63); *not in Lean*, that it is missing (15). The
   other 11 entries have a remark or nothing.
-* *Open* (67 entries) names a statement or an example that is **not in Lean**: what one would
+* *Open* (66 entries) names a statement or an example that is **not in Lean**: what one would
   expect, or what would be worth knowing. Such statements are checked by hand at best.
 * *Definitions* are the Lean names, without the prefix `SafeAgents.`, with their files. Fields and
   instances without a name of their own are left out.
@@ -1280,11 +1280,11 @@ What is missing to a level `y(s)` costs; more than enough brings nothing. The go
 given for each situation.
 
 * *Could also be meant:* The level is a target from both sides: doing more than enough costs, too.
-* *In Lean, in part:* A target set of values is met by a policy with memory if it can be met.
-  `Aspiration.guarantee` (`SafeAgents/Aspiration/RuleGuarantee.lean`); `Constrained.enoughAt_iff`
-  (`SafeAgents/Rules/SeveralFormIff.lean`).
-* *Open:* If ‘continuous’ replaces ‘better in everything’, the axioms also allow a cost for more
-  than enough.
+* *In Lean:* If "nearer to the level, on the same side" replaces "more" for this quantity, the
+  axioms give a cost for too little and one for too much, each with a strength of its own. With both
+  costs the chance stays near a promised level from both sides. `Constrained.exactForm_iff_unique`
+  (`SafeAgents/Rules/SeveralExact.lean`); `Constrained.Proposal.ExactPromise.kept`
+  (`Trial/Rules/Promise.lean`).
 * *Definitions:* `Constrained.Proposal.reach` (`SafeAgents/Rules/Proposal.lean`);
   `HierProposal.reach`, `HierProposal.attain`, `HierProposal.step`
   (`SafeAgents/Rules/HierProposal.lean`); `paperC` (`SafeAgents/Power/Axioms/Paper.lean`).

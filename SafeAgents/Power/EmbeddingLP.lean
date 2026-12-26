@@ -82,16 +82,16 @@ theorem smEvPairsW_onRound {n : ℕ} {St Ar Ah Γ : Type} [DecidableEq St] [Deci
 * `hist`: the history
 * `x`: its start state
 
-The result is `smEvE γ η (smEvPairsW v x hist) = discSum γ (2^(−η v(startSeq x hist)))`. -/
-theorem smEvE_onRound {n : ℕ} {St Ar Ah Γ : Type} [DecidableEq St] [DecidableEq Ar]
+The result is `evW γ η (smEvPairsW v x hist) = discSum γ (2^(−η v(startSeq x hist)))`. -/
+theorem evW_onRound {n : ℕ} {St Ar Ah Γ : Type} [DecidableEq St] [DecidableEq Ar]
     [DecidableEq Ah] (M : RoundModel n St Ar Ah Γ ℝ) (v : RoundState St Ar Ah → ℝ) {γ : ℝ}
     (hγ : γ ≠ 1) (η : ℝ) (hist : List (Move M.toRoundForm.sig (RoundState St Ar Ah)))
     (x : RoundState St Ar Ah) :
-    smEvE γ η (smEvPairsW M.toWorld v x hist)
+    evW γ η (smEvPairsW M.toWorld v x hist)
       = discSum γ ((M.toWorld.startSeq x hist).map fun y => (2 : ℝ) ^ (-(η * v y))) := by
   have h := evDiscSum_unit γ hγ
     ((M.toWorld.startSeq x hist).map fun y => (2 : ℝ) ^ (-(η * v y)))
-  rw [smEvE, smEvPairsW_onRound, List.map_map]
+  rw [evW, smEvPairsW_onRound, List.map_map]
   rw [List.map_map] at h
   exact h
 
@@ -119,11 +119,11 @@ theorem smEvTP_onRound_val (P : PPObject ℝ) (lam : ℝ) {γ : ℝ} (hγ : γ �
       = -(lam * Real.logb 2 (discSum γ
           ((ppSeq P.onRound M πr who s rest).map fun x => (2 : ℝ) ^ (-(η * x))))) := by
   let := Classical.decEq St; let := Classical.decEq Ar; let := Classical.decEq Ah
-  have h1 := smEvE_onRound M (P.val M.toWorld M.toHumanModel (M.roundProfile πr)
+  have h1 := evW_onRound M (P.val M.toWorld M.toHumanModel (M.roundProfile πr)
     fun _ => who.map RoundMover.human) hγ η (M.imageHist s rest) (RoundState.round s)
   rw [M.imageHist_startSeq h] at h1
   have h2 : (smEvTP P lam γ η).onRound.val M πr who s rest
-      = -(lam * Real.logb 2 (smEvE γ η (smEvPairsW M.toWorld
+      = -(lam * Real.logb 2 (evW γ η (smEvPairsW M.toWorld
           (P.val M.toWorld M.toHumanModel (M.roundProfile πr) fun _ => who.map RoundMover.human)
           (RoundState.round s) (M.imageHist s rest)))) := rfl
   rw [h2, h1, ppSeq, List.map_map, List.map_map]
@@ -271,10 +271,10 @@ theorem smEvLP_onRound_lpOfLaw (P : PPObject ℝ) (lamT : ℝ) {γ : ℝ} (hγ :
   refine smEvLP_onRound_lpOfLaw_of (smEvTP P lamT γ η) lamL ρ ?_
   intro n St Ar Ah Γ _ _ _ M πr who s hist hist' h
   have e : ∀ hi, (smEvTP P lamT γ η).val M.toWorld M.toHumanModel (M.roundProfile πr) who
-      (RoundState.round s) hi = -(lamT * Real.logb 2 (smEvE γ η (smEvPairsW M.toWorld
+      (RoundState.round s) hi = -(lamT * Real.logb 2 (evW γ η (smEvPairsW M.toWorld
         (P.val M.toWorld M.toHumanModel (M.roundProfile πr) who) (RoundState.round s) hi))) :=
     fun _ => rfl
-  rw [e, e, smEvE_onRound M _ hγ, smEvE_onRound M _ hγ, h]
+  rw [e, e, evW_onRound M _ hγ, evW_onRound M _ hγ, h]
 
 /-- A power of 2 whose exponent is a scaled binary logarithm: `2^(−(ρ · −(λ ld D))) = D^(ρ λ)`.
 

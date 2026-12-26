@@ -1,4 +1,5 @@
 import SafeAgents.Power.Axioms.T
+import SafeAgents.Power.Axioms.TickReadings
 
 /-!
 # The levels T and L weighted by duration
@@ -250,15 +251,6 @@ theorem axiomT1_unit_iff (P : RoundPPObject K) (T : RoundTPObject K) (𝒟 : Rou
   · rintro h ps v v' ⟨hv, -⟩ ⟨hv', -⟩
     exact h _ v v' hv hv'
 
-/-- the tick sequence of pairs with durations in ℕ: each value once for each unit of time; for
-`[(x₁, d₁), …]` the list of `d₁` copies of `x₁`, then `d₂` copies of `x₂`, and so on
-
-* `K`: the scalars
-* `ps`: the sequence of pairs (value, duration in ℕ)
-
-The result is the list of values, one per tick. -/
-def ticksOf (ps : List (K × ℕ)) : List K := ps.flatMap fun p => List.replicate p.2 p.1
-
 /-- pairs with durations in ℕ, read in the field
 
 * `K`: the scalars
@@ -303,12 +295,12 @@ and `(x, k)` by the second part and `AxiomTSplit`, and `(x, 1)` is moved into `a
 * `v`: the value realised with `a ++ castDur ps`; the unnamed hypothesis after it is that `R`
   relates `a ++ castDur ps` to `v`
 
-The result is a value `w` with `R (a ++ (ticksOf ps).map fun x => (x, 1)) w` and `v = w`. -/
+The result is a value `w` with `R (a ++ (ticks ps).map fun x => (x, 1)) w` and `v = w`. -/
 private theorem findingTicks_normalForm (R : List (K × K) → K → Prop) (hc : ClosedUnderSteps R)
     (h0 : AxiomT0 R) (hs : AxiomTSplit R) :
     ∀ (ps : List (K × ℕ)) (a : List (K × K)) (v : K), R (a ++ castDur ps) v →
-      ∃ w, R (a ++ (ticksOf ps).map fun x => (x, (1 : K))) w ∧ v = w
-  | [], a, v, hv => ⟨v, by simpa [castDur, ticksOf] using hv, rfl⟩
+      ∃ w, R (a ++ (ticks ps).map fun x => (x, (1 : K))) w ∧ v = w
+  | [], a, v, hv => ⟨v, by simpa [castDur, ticks] using hv, rfl⟩
   | (x, k) :: ps, a, v, hv => by
     induction k generalizing a v with
     | zero =>
@@ -316,7 +308,7 @@ private theorem findingTicks_normalForm (R : List (K × K) → K → Prop) (hc :
       have hv0 : R (a ++ (x, 0) :: castDur ps) v := by simpa [castDur] using hv
       obtain ⟨v', hv'⟩ := hc.1 a _ x v hv0
       obtain ⟨w, hw, rfl⟩ := findingTicks_normalForm R hc h0 hs ps a v' hv'
-      exact ⟨v', by simpa [ticksOf] using hw, h0 a _ x v v' hv0 hv'⟩
+      exact ⟨v', by simpa [ticks] using hw, h0 a _ x v v' hv0 hv'⟩
     | succ k ih =>
       -- the entry `(x, k + 1)` is split into `(x, 1)`, `(x, k)`, and `(x, 1)` moves into `a`
       have hv1 : R (a ++ (x, 1 + (k : K)) :: castDur ps) v := by
@@ -327,7 +319,7 @@ private theorem findingTicks_normalForm (R : List (K × K) → K → Prop) (hc :
         simpa [castDur] using hv'
       obtain ⟨w, hw, rfl⟩ := ih (a ++ [(x, 1)]) v' hv''
       refine ⟨v', ?_, e⟩
-      simpa [ticksOf, List.replicate_succ] using hw
+      simpa [ticks, List.replicate_succ] using hw
 
 /-- **with durations in ℕ, T is a function of the tick sequence**: under (T0), the split and
 (T1), on a domain that realises the steps, two realised sequences of pairs with the same tick
@@ -347,14 +339,14 @@ with duration 1.
 * `h1`: the reading (T1) on pairs, T is one function of the sequence of pairs
 * `ps`, `qs`: two sequences of pairs (value, duration in ℕ)
 * `v`, `v'`: the values of T realised with `ps` and with `qs`
-* `ht`: `ps` and `qs` have the same tick sequence (`ticksOf`: each value once per unit of time)
+* `ht`: `ps` and `qs` have the same tick sequence (`ticks`: each value once per unit of time)
 * `hv`: `R` relates `ps`, its durations cast to `K` (`castDur`), to `v`
 * `hv'`: `R` relates `qs`, cast likewise, to `v'`
 
 The result is `v = v'`. -/
 theorem FindingTicks (R : List (K × K) → K → Prop) (hc : ClosedUnderSteps R) (h0 : AxiomT0 R)
     (hs : AxiomTSplit R) (h1 : AxiomT1 R) (ps qs : List (K × ℕ)) (v v' : K)
-    (ht : ticksOf ps = ticksOf qs) (hv : R (castDur ps) v) (hv' : R (castDur qs) v') :
+    (ht : ticks ps = ticks qs) (hv : R (castDur ps) v) (hv' : R (castDur qs) v') :
     v = v' := by
   obtain ⟨w, hw, rfl⟩ := findingTicks_normalForm R hc h0 hs ps [] v hv
   obtain ⟨w', hw', rfl⟩ := findingTicks_normalForm R hc h0 hs qs [] v' hv'

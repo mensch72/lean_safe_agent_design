@@ -330,7 +330,10 @@ it meets the axioms of Section 9 except (D2), which follows from the others, wit
 levels and with (K16) and (K17) for each constraint (`severalForm_iff_unique`). So that the
 constraints enter as separate terms is not an assumption. If there is a constraint, none of these
 axioms follows from the others (`severalForm_independent`). "Above its
-target a level changes nothing" holds exactly if `c_i = 0` (`enoughAt_iff`).
+target a level changes nothing" holds exactly if `c_i = 0` (`enoughAt_iff`). If some levels are to
+come near their targets and not above them, (K8) says for them "at least as near, on the same side"
+in place of "at least as much"; then the same holds with `c_i ≤ 0` for these levels
+(`exactForm_iff_unique`).
 
 **Near the critical level.** Let `p` be long-term power and `m = r − L_crit` the margin, with `r`
 the reference (for the version `own` the long-term power at the state); the factors may depend on

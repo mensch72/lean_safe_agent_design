@@ -107,23 +107,21 @@ theorem severalWeight_change [Fintype I] [DecidableEq I] (t : I → ℝ) (α : �
   rw [h]
   ring
 
-/-- **Every rule of the form meets the axioms.**
+/-- **All axioms but Pareto monotony hold for every rule of the form**, whatever the signs of its
+numbers.
 
-* `hα`, `hb`, `hc`: `0 ≤ α`; `∀ (i : I), 0 ≤ b i`; `∀ (i : I), 0 ≤ c i`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
-* `t`, `α`, `b`, `c`: the targets and the factors, with `hα`, `hb`, `hc`: not negative
-* `X`: the axiom
+* `t`, `α`, `b`, `c`: the targets and the factors
+* `X`, `hX`: an axiom other than Pareto monotony
 
 The result is that the rule meets the axiom. -/
-theorem severalRule_holds [Fintype I] [DecidableEq I] (t : I → ℝ) {α : ℝ} {b c : I → ℝ}
-    (hα : 0 ≤ α) (hb : ∀ i, 0 ≤ b i) (hc : ∀ i, 0 ≤ c i) (X : SeveralAxiom I) :
+theorem severalRule_holds_any [Fintype I] [DecidableEq I] (t : I → ℝ) (α : ℝ) (b c : I → ℝ)
+    (X : SeveralAxiom I) (hX : X ≠ .pareto) :
     X.Holds t (severalRule t α b c : DataRule (ManyData I) A) := by
   cases X with
   | positive => exact luceRule_axiomD3 fun y _ => severalWeight_pos t α b c y
   | luce => exact luceRule_axiomD4 _ _
-  | pareto =>
-    exact fun l x hm a ha b' hb' h1 h2 => luce_mono (severalWeight_pos t α b c) hm ha hb'
-      (severalWeight_mono t hα hb hc h1 h2)
+  | pareto => exact absurd rfl hX
   | assistance =>
     refine fun k => luceRule_invariant_of_mul (Real.exp_ne_zero (α * k)) fun y _ _ => ?_
     rw [severalWeight, severalWeight, ← Real.exp_add]
@@ -149,6 +147,23 @@ theorem severalRule_holds [Fintype I] [DecidableEq I] (t : I → ℝ) {α : ℝ}
       max_eq_left (sub_nonpos.2 h2), max_eq_right (sub_nonneg.2 h1), max_eq_right (sub_nonneg.2 h2)]
     congr 2
     ring
+
+/-- **Every rule of the form meets the axioms.**
+
+* `hα`, `hb`, `hc`: `0 ≤ α`; `∀ (i : I), 0 ≤ b i`; `∀ (i : I), 0 ≤ c i`
+* `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
+* `t`, `α`, `b`, `c`: the targets and the factors, with `hα`, `hb`, `hc`: not negative
+* `X`: the axiom
+
+The result is that the rule meets the axiom. -/
+theorem severalRule_holds [Fintype I] [DecidableEq I] (t : I → ℝ) {α : ℝ} {b c : I → ℝ}
+    (hα : 0 ≤ α) (hb : ∀ i, 0 ≤ b i) (hc : ∀ i, 0 ≤ c i) (X : SeveralAxiom I) :
+    X.Holds t (severalRule t α b c : DataRule (ManyData I) A) := by
+  by_cases hX : X = .pareto
+  · subst hX
+    exact fun l x hm a ha b' hb' h1 h2 => luce_mono (severalWeight_pos t α b c) hm ha hb'
+      (severalWeight_mono t hα hb hc h1 h2)
+  · exact severalRule_holds_any t α b c X hX
 
 /-- a rule with the same probabilities as one that meets an axiom meets it.
 

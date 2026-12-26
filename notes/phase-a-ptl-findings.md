@@ -266,12 +266,12 @@ beside `ReadingRelationsT`).
 ### 4.7 `Duration.FindingTicks`: holds as stated [by hand]
 
 It belongs to level T (durations). Claim: for every list `a` of pairs of duration 1 and every
-`ps : List (K × ℕ)`, if `R (a ++ castDur ps) v` then `R (a ++ (ticksOf ps).map (·, 1)) w` for some
+`ps : List (K × ℕ)`, if `R (a ++ castDur ps) v` then `R (a ++ (ticks ps).map (·, 1)) w` for some
 `w` with `w = v`. Induction on `ps`, then on the head's duration `k`: for `(x, 0) :: ps` the first
 part of `ClosedUnderSteps` and (T0) remove the entry; for `(x, k + 1) :: ps` with `k ≥ 1`, write
 `↑(k + 1) = 1 + ↑k`, split (the second part and `AxiomTSplit`) and move `(x, 1)` into `a`; for
 `k + 1 = 1` move the entry into `a`. Apply the claim with `a = []` to `ps` and `qs`; the two
-normal forms are equal (`ticksOf ps = ticksOf qs`), and (T1) gives `v = v′`. Lean: W8, library.
+normal forms are equal (`ticks ps = ticks qs`), and (T1) gives `v = v′`. Lean: W8, library.
 
 ## 5. The paper's trajectory-specific and long-term power
 
