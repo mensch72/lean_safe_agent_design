@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 22:45 UTC)
+## Resume here (26 December 2026, 22:57 UTC)
 
 - **State.** `main` is at merge batch 82 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -22,14 +22,17 @@ step, is in `HISTORY.md`.
   definitions say" is that of batch 80. The user got a complete message at 19:35 UTC. The user's
   ruling 123 (26 December): "only ask me decisions that cause lock ins. remember, we don't settle on
   any candidates, just characterize them and might recommend some in papers".
-- **Next, in this order.** (1) The last open statement of `notes/readings.md`: the capacities of all
-  orders as the metrics that are left with any scale after a seen lot. Being written in Lean in the
-  main checkout (batch 83, files `Trial/GoalFree/AllOrders*.lean`); the plan on paper is in the
-  private folder `drafts/task-versions-d/` (`PROGRESS.md`, item 12). For it two devices of proofs in
-  the library, `HasCount` and `SureForm`, will ask for free choices among sure outcomes only, in the
-  place of all choices. (2) The private site. (3) The private paper draft (93 pages): a short
-  passage on plays without end, and which passages move to an appendix. (4) The open points of
-  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
+- **Next, in this order.** (1) Merge batch 83. The last open statement of `notes/readings.md` is
+  proved in the main checkout (`menuAxioms_iff`, `Trial/GoalFree/AllOrders.lean`; seven files
+  `Trial/GoalFree/AllOrders*.lean`): the metrics on menus alone with any scale after a seen lot are
+  the capacities of all orders `0 < α < ∞` and, for `α = ∞`, individual power with `ζ = 1` and
+  without a discount. For it two devices of proofs in the library, `HasCount` and `SureForm`, now
+  ask for free choices among sure outcomes only, in the place of all choices; so all that uses them
+  has to be built again. Copies are in the private folder `drafts/task-orders/`. Still to do: that
+  different orders give different metrics, explanations of the arguments, notes, registers, gate.
+  (2) The private site. (3) The private paper draft (93 pages): a short passage on plays without
+  end, and which passages move to an appendix. (4) The open points of `notes/proposed-rule.md`,
+  Section 10, and of `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
