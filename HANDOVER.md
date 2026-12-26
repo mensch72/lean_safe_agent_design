@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 22:04 UTC)
+## Resume here (26 December 2026, 22:19 UTC)
 
 - **State.** `main` is at merge batch 82 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,17 +17,19 @@ step, is in `HISTORY.md`.
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
 - **Running**: no helper. The reports of the third round are in the private folders
-  `drafts/task-versions-d/` to `task-versions-g/`. The generated files are those of batch 81 (1,498
-  modules, 29,020 declarations; no argument without an explanation), the private site "What the
+  `drafts/task-versions-d/` to `task-versions-g/`. The generated files are those of batch 82 (1,499
+  modules, 29,060 declarations; no argument without an explanation), the private site "What the
   definitions say" is that of batch 80. The user got a complete message at 19:35 UTC. The user's
   ruling 123 (26 December): "only ask me decisions that cause lock ins. remember, we don't settle on
   any candidates, just characterize them and might recommend some in papers".
 - **Next, in this order.** (1) The last open statement of `notes/readings.md`: the capacities of all
-  orders as the metrics that are left with any scale after a seen lot (on paper in the private
-  folder `drafts/task-versions-d/`, not in Lean). (2) The generated files after batch 82 and the
-  private site. (3) The private paper draft (93 pages): a short passage on plays without end, and
-  which passages move to an appendix. (4) The open points of `notes/proposed-rule.md`, Section 10,
-  and of `notes/weighted-metric.md`, Section 8.
+  orders as the metrics that are left with any scale after a seen lot. Being written in Lean in the
+  main checkout (batch 83, files `Trial/GoalFree/AllOrders*.lean`); the plan on paper is in the
+  private folder `drafts/task-versions-d/` (`PROGRESS.md`, item 12). For it two devices of proofs in
+  the library, `HasCount` and `SureForm`, will ask for free choices among sure outcomes only, in the
+  place of all choices. (2) The private site. (3) The private paper draft (93 pages): a short
+  passage on plays without end, and which passages move to an appendix. (4) The open points of
+  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
