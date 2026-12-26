@@ -775,12 +775,15 @@ import Trial.Rules.EndlessRuleOne
 import Trial.Rules.EndlessRuleSwing
 import Trial.Rules.EndlessRuleThree
 import Trial.Rules.HierBack
+import Trial.Rules.HierDamage
 import Trial.Rules.HierDegree
 import Trial.Rules.HierExample
 import Trial.Rules.HierOwn
 import Trial.Rules.HierPeople
 import Trial.Rules.HierPlay
 import Trial.Rules.HierPlayExample
+import Trial.Rules.HierPlus
+import Trial.Rules.HierPrincipals
 import Trial.Rules.HierProposal
 import Trial.Rules.HierRounds
 import Trial.Rules.HierRule

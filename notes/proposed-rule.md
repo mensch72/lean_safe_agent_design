@@ -398,7 +398,7 @@ the robot (`HierProposal.harmChance_eq_sum`, `Trial/Rules/HierSum.lean`).
 
 ## 9. Several harms, several overseers, several principals
 
-The model is the one in rounds of Section 3.
+The model is the one in rounds of Section 3; Section 9.4 is about hierarchies of models.
 
 ### 9.1 Several harms
 
@@ -621,16 +621,49 @@ over a whole play is open: what they say also changes how the robot goes on late
 goals of several persons are losses of several people, so the three ways to charge them in Section
 9.2 and their axioms fit them, too.
 
+### 9.4 On a hierarchy of models
+
+Files: `Trial/Rules/HierPlus.lean`, `HierDamage.lean`, `HierPrincipals.lean`.
+
+The main statements of Sections 9.1 to 9.3 about the rule hold on a hierarchy of models (Section 8),
+too **[Lean]**; the list says which. In the bounds `k` is at least the number of the robot's choices
+in a play, `n` at least the number of actions in a situation, and `C` as in the section named.
+
+* **A further cost.** With any further cost that reads later choices only, exactly one behaviour
+  follows the rule (`HierProposal.with_exactly_one`). If some action keeps everything in every
+  situation, the further cost adds up over a play to at most `k·C` on average, with the budget `C`
+  of Section 8 (`HierProposal.play_extra`).
+* **Several harms.** They are charged one by one (`OpenHier.chargeEachEnd`) or together
+  (`OpenHier.chargeAllEnd`). In both ways the expected total damage of a play is exactly a number of
+  the start plus the expected sum of the charges (`OpenHier.endMean_each`, `.endMean_all`), exactly
+  one behaviour follows the rule (`HierProposal.several_exactly_one`), and the damage is bounded
+  (`HierProposal.play_each`, `.play_together`). The two ways differ by the change of the conflict,
+  and no conflict is negative (`OpenHier.each_eq_all_add`, `.conflictEnd_nonneg`).
+* **Several overseers.** Each of them has orders of their own (`HierOverseer`). For every function
+  of the list of their losses, so for the first three charges of Section 9.2, exactly one behaviour
+  follows the rule (`HierProposal.overseers_exactly_one`). With each loss charged for itself, or
+  only the greatest one, `M_o` is at the end on average at most `M_o(s) + k·C/b_o`, if no hand-over
+  raises it on average (`HierProposal.play_overseer`, `.le_charges`). The versions "one is enough"
+  and "together" are defined in rounds only.
+* **Several principals** (`HierServed`). With one number for all, and with a lottery, exactly one
+  behaviour follows the rule (`HierProposal.serves_exactly_one`, `.lot_exactly_one`), and over a
+  play the restraints cost on average at most `k·(C + log n)` (`HierProposal.serves_play`,
+  `.lot_play`). With the sum, one rate of discounting and no goals to be met, several principals are
+  one (`HierProposal.servesAll_sum_iff`).
+
+The axioms of Section 9.1 are about plays in rounds. Those of Sections 9.2 and 9.3 speak of a list
+of numbers or of one choice, so they need no model.
+
 ## 10. Open, and for review
 
 * **[open]** Which version of `r`, `m` and `ρ`, and which strengths: nothing is chosen.
 * **[open]** With the own values: which sentence is to pick one of several solutions. Several
   sentences do (Section 6); none is chosen.
-* **[open]** Several harms with the readings that ask what the humans may do; several harms,
-  overseers or principals on a hierarchy of models. Several principals: what a person can gain by
-  exaggerating over a whole play. Situations that recur: for the rule of the published note some
-  policy is consistent there, and there may be several (`notes/weighted-metric.md`, Section 7.1);
-  for the rule of this note the question is open.
+* **[open]** Several harms with the readings that ask what the humans may do; on a hierarchy of
+  models the axioms for several harms, and overseers of whom one is enough or who act together.
+  Several principals: what a person can gain by exaggerating over a whole play. Situations that
+  recur: for the rule of the published note some policy is consistent there, and there may be
+  several (`notes/weighted-metric.md`, Section 7.1); for the rule of this note the question is open.
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set
@@ -651,7 +684,9 @@ goals of several persons are losses of several people, so the three ways to char
   `Proposal.chargeEach`, `.chargeAll`, `.conflictOf`, `.NoInfluence`), the measures for several
   overseers (`Proposal.unpreventedBy`, `.unpreventedAny`, `.unpreventedTogether`, `.groupLaws`) and
   the axioms on the losses of several people (`SumsUp`, `Splits`, `OnlyGreatest`, `OneWay`,
-  `SeesEach`), and several principals (`sumRule`, `worstRule`, `lotteryRule`, `Served`,
+  `SeesEach`), several principals (`sumRule`, `worstRule`, `lotteryRule`, `Served`,
   `Proposal.worth`, `.ServesAll`, `.ServesByLot`) with the axioms on them (`AllAgree`, `NoZero`,
   `ReadsOwn`, `SplitFree`, `OthersFree`, `AllRaised`, `RaiseCounts`, `SmallSay`, `CanTakeOver`,
-  `Assured`).
+  `Assured`), and the same on a hierarchy (`HierProposal.ObeysWith`, `OpenHier.leastEnd`,
+  `.riseEnd`, `.conflictEnd`, `HierOverseer`, `HierServed`, `HierProposal.ServesAll`,
+  `.ServesByLot`).
