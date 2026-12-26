@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 04:16 UTC)
+## Resume here (26 December 2026, 04:27 UTC)
 
 - **State.** `main` is at merge batch 57 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,27 +17,22 @@ Keep this file current: update it whenever the state changes, and push.
   humans, in the reading that the note's metrics are more likely to meet), 121 (the comparison with
   metrics of channel capacity), 122 (its entropy-regularised version). No question to the user is
   open that holds work up.
-- **Running**, at most three agents at a time. BYH (Opus): the metrics between the two of
-  `notes/goal-free.md` (order `β` of the mean after a seen lot) on prospects, in Lean (new files
-  `Trial/GoalFree/Prospects{Rows,Family,FamilyAxioms,FamilyList,Net,Slots,Agree}.lean`,
-  `drafts/task-byhand/`). The main session: proved for batch 58 that the proposed rule with the
-  robot's own levels has exactly one solution if one more sentence says which one is meant
-  (`Trial/Rules/ProposalPick.lean`, `ProposalExamplePick.lean`, in the main checkout, not yet
-  merged; note and registers still to be changed); now the robot's rule on hierarchies of models,
-  where the capabilities are computed for the policy that the rule itself yields. The user is asleep
-  and said at 23:23 UTC on 25 December: "go on autonomously until morning"; a short message with the
-  results of the night, the newest PDF of the paper draft and the reading list is to be ready then.
-  The helper sessions A and B are idle. After a usage limit the container is new: the hourly
-  scheduled task "Wave 12 watchdog" starts the main session again; it is to follow the minute of the
-  resets if that moves.
-- **Next, in this order.** (1) Review and merge BYH's last item (batch 58). (2) The paper draft: the
-  referee's open points (examples for the axioms on waits are in; a table of symbols; repetitions).
-  (3) The open points of `notes/proposed-rule.md`, of `notes/constrained-rules.md` and of
-  `notes/weighted-metric.md`, Section 8. (4) Task 6.6: the main measure and the forward degrees for
-  all steps at once. Without an owner: task 3.9; the open points of the pool (`notes/axiom-pool.md`,
-  Section 9), of `drafts/task-births/REPORT.md` and of S9A; the points under "What is left" in the
-  notes of the Checkpoints 6 to 9. An objection of the user to a row of
-  `notes/definitions-settled.md` reopens its definition (ruling 117).
+- **Running**, at most three agents at a time: BYH, the metrics of order β on prospects (files
+  `Trial/GoalFree/Prospects*.lean` in the main checkout, not yet merged). In the main session, ready
+  in the main checkout and not yet merged: `Trial/Rules/StepRule.lean` (soft rules computed state by
+  state on any set of states: exactly one behaviour if the scores read later choices only; otherwise
+  some behaviour, and exactly one that is picked by a list of numbers), `ProposalPick.lean`,
+  `ProposalExamplePick.lean` (the proposed rule with the robot's own levels),
+  `Trial/Power/HierUnder.lean` (a hierarchy of models for a given policy of the robot) and
+  `Trial/Rules/HierRule.lean` (exactly one policy is consistent with the published note's rule on a
+  hierarchy of models). In work: the same with the robot's own present level of long-term power,
+  then the whole proposed rule on hierarchies.
+- **Next, in this order.** (1) The proposed rule on hierarchies of models
+  (`Trial/Rules/Hier*.lean`), with the note `notes/proposed-rule.md` and the registers. (2) Merge
+  batch 58 (the files named above and the last item of BYH). (3) The referee's points on the private
+  paper that are still open. (4) The open points of the notes `goal-free.md`, `weighted-metric.md`,
+  `proposed-rule.md` and `constrained-rules.md`. (5) Task 6.6: the other readings of entities as
+  players.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
