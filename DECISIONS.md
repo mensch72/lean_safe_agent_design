@@ -5098,6 +5098,17 @@ the long run are stated for every kind of outlook (`GoalFree.Outlook`), and `Com
 the list for one human as an argument; so a further kind of outlook needs no new definitions for
 groups.
 
+**The proposed rule of the robot in one model (wave 12, 26 December 2026; rulings 86, 88 to 92, 118
+and 119; `notes/proposed-rule.md`).** The user's rule is one definition,
+`Constrained.Proposal.Obeys`, on the Round domain; nothing is adopted. Defaults for objection: the
+present goal is met well enough if the capability for it reaches a level that the state holds; what
+the overseer cannot prevent is the deficit, with a floor for capabilities near 0; the belief about
+the principal is a function of the state, and Bayes' rule is not demanded; the humans count as
+chance in the tree in which the degrees of responsibility are read; two readings of the contribution
+to harm stand side by side. With the own levels `L(s)` and `M(s)` the rule is an equation for the
+present choice and can have several solutions. Brouwer's theorem comes from the package
+`fixed-point-theorems`, which GameTheory brings; it is proved there, so it is no named hypothesis.
+
 **Axioms on the reference of a constrained rule (wave 12, 26 December 2026; rulings 90, 118 and
 119; `notes/constrained-rules.md`, Section 12).** The versions of the reference are characterised
 by axioms on the reference alone, side by side; none is adopted. Defaults for objection: a
@@ -5122,6 +5133,12 @@ for the count and the only bounded solution for long-term power are theorems. De
 objection: at the cut the count is 1; moves and hand-overs both count as steps; values may be
 infinite; long-term power is asked only where time runs on, a condition on the model alone; the
 behaviour of all agents is part of the model.
+
+**The same without goals (wave 12, 26 December 2026; plan task 3.8 (h); `notes/goal-free.md`,
+Section 15).** Defaults for objection: at the cut a player has one outcome of volume 1 that surely
+comes at once; at the edge one can stay (`GoalFree.Prospect.CanStay`), so that the count there is at
+least 1 for all numbers. This condition speaks of the prospect alone, and `endless_iff_unique` asks
+for the count of at least 1 directly.
 
 **Any number of outcomes, without goals (wave 12, 26 December 2026; plan task 3.8 (h);
 `notes/goal-free.md`, Section 15).** `WideProspect` has a measurable space of outcomes with a

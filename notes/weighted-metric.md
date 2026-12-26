@@ -133,7 +133,8 @@ limit (`endlessMetric`).*
   reads the long-term power of later situations is not covered: the laws of the moves and long-term
   power would have to be found together **[open]**.
 
-Files: `Trial/Power/Endless*.lean`.
+Files: `Trial/Power/Endless*.lean`. The same holds for the list of axioms that names no goal
+(`hierEndless_iff_unique`; `notes/goal-free.md`, Section 15).
 
 **Exponential clocks.** A model of the SemiMarkov domain is such a hierarchy with one model: the
 wait of a round is a mixture of sums of fixed durations, exponential clocks and cut clocks, and its

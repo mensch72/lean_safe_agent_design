@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 03:52 UTC)
+## Resume here (26 December 2026, 03:57 UTC)
 
-- **State.** `main` is at merge batch 56 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 57 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -19,24 +19,20 @@ Keep this file current: update it whenever the state changes, and push.
   open that holds work up.
 - **Running**, at most three agents at a time. BYH (Opus): the metrics between the two of
   `notes/goal-free.md` (order `β` of the mean after a seen lot) on prospects, in Lean (new files
-  `Trial/GoalFree/Prospects{Rows,Family,Agree}.lean`, `drafts/task-byhand/`); its nine finished
-  files are in batch 57. PRO has finished: the user's proposed rule of the robot as one closed
-  definition with the actual metrics (26 files `Trial/Rules/Proposal*.lean`,
-  `notes/proposed-rule.md`, `drafts/task-proposal/`), in batch 57. The main session: assembles batch
-  57, then the paper draft (`drafts/paper-power/`). The user is asleep and said at 23:23 UTC on 25
-  December: "go on autonomously until morning"; a short message with the results of the night, the
-  newest PDF of the paper draft and the reading list is to be ready then. The helper sessions A and
-  B are idle. After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog"
-  starts the main session again; it is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) Batch 57: PRO's files, nine files of BYH, and the axioms without
-  goals where plays may never end (`Trial/GoalFree/HierEndless*.lean`, proved). (2) The paper draft:
-  a part on the proposed rule. (3) Review and merge BYH's last item. (4) The open points of
-  `notes/constrained-rules.md`, `notes/proposed-rule.md` and of `notes/weighted-metric.md`, Section
-  8. (5) Task 6.6: the main measure and the forward degrees for all steps at once. Without an owner:
-  task 3.9; the open points of the pool (`notes/axiom-pool.md`, Section 9), of
-  `drafts/task-births/REPORT.md` and of S9A; the points under "What is left" in the notes of the
-  Checkpoints 6 to 9. An objection of the user to a row of `notes/definitions-settled.md` reopens
-  its definition (ruling 117).
+  `Trial/GoalFree/Prospects{Rows,Family,Agree}.lean`, `drafts/task-byhand/`). The main session: the
+  paper draft (`drafts/paper-power/`), a part on the proposed rule. The user is asleep and said at
+  23:23 UTC on 25 December: "go on autonomously until morning"; a short message with the results of
+  the night, the newest PDF of the paper draft and the reading list is to be ready then. The helper
+  sessions A and B are idle. After a usage limit the container is new: the hourly scheduled task
+  "Wave 12 watchdog" starts the main session again; it is to follow the minute of the resets if that
+  moves.
+- **Next, in this order.** (1) The paper draft: a part on the proposed rule. (2) Review and merge
+  BYH's last item (batch 58). (3) The open points of `notes/proposed-rule.md`, of
+  `notes/constrained-rules.md` and of `notes/weighted-metric.md`, Section 8. (4) Task 6.6: the main
+  measure and the forward degrees for all steps at once. Without an owner: task 3.9; the open points
+  of the pool (`notes/axiom-pool.md`, Section 9), of `drafts/task-births/REPORT.md` and of S9A; the
+  points under "What is left" in the notes of the Checkpoints 6 to 9. An objection of the user to a
+  row of `notes/definitions-settled.md` reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -73,7 +69,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 56 below.
+  of the merge batches 1 to 57 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -905,6 +901,17 @@ Keep this file current: update it whenever the state changes, and push.
   things of the volume `p₀`, again and again, has a finite count exactly if `ζ ω D > ln m`. Comments
   in ten files of `Trial/GoalFree/` follow the audit of the night's texts (private
   `drafts/audit-11/`); no statement changed.
+- **Merge batch 57 (26 December, GATE-OK at 03:57 UTC): the user's proposed rule of the robot as one
+  definition, and axioms without goals where plays may never end.** PRO:
+  `Constrained.Proposal.Obeys` (`Trial/Rules/Proposal*.lean`, `notes/proposed-rule.md`), the rule
+  with soft assistance and with penalties on a loss of long-term human power, of the means to stop
+  the robot and on its part in a harm; when exactly one behaviour follows it, how the parts in a
+  harm relate to the degrees of responsibility, and bounds over a whole play. BYH: calculations that
+  the paper draft had by hand: no axiom of the lists for the two versions of Klyubin's empowerment
+  can be left out; metrics that take a mean of an order below 0 after a seen lot; the capacities of
+  the orders `α` (nine files in `Trial/GoalFree/`). Main session: the axioms that name no goal hold
+  exactly for the metric of the published note also where a situation can recur
+  (`hierEndless_iff_unique`; `notes/goal-free.md`, Section 15).
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

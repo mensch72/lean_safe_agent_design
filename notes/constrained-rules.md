@@ -4,7 +4,8 @@ Written 25 December 2026 (wave 12). Sources: rulings 88 to 92, 118 and 119
 of `DECISIONS.md`. Files: `Trial/Rules/Constrained*.lean`, `Reference*.lean`, `RefAxioms*.lean` and
 `Several*.lean`, namespace `SafeAgents.Constrained`. Nothing here is adopted. The versions of the
 rule stand side by side, and the note says which axioms each of them meets; it does not recommend
-one (ruling 119).
+one (ruling 119). A rule that also asks for the present goal of the principal, for the means to stop
+the robot and for its part in a harm is in `notes/proposed-rule.md`.
 Tags: **[Lean]** proved in Lean with the standard axioms and no `sorry`, **[by hand]**,
 **[numerically]** computed in floating point, **[open]**.
 

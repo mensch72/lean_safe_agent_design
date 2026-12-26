@@ -284,9 +284,11 @@ the greatest value over the laws `p` on the plans. These metrics lie between the
   lot that is seen (`AxiomSeenLot`) takes it in bits or with an order `β ≤ 1` (`seenLot_form`,
   `order_le_one`). It has at most one positive order, and none if it takes the mean in bits
   (`order_unique`, `not_mean_of_bits`).
-  Orders below 0 are excluded by `AxiomLotNoGain`: to draw a lot that is seen
-  does not raise the metric on average, `∑_c γ_c X(S_c) ≤ X(lot γ S)` (`bits_or_mean`). The whole
-  family meets it (`familyPower_axioms`).
+  Orders below 0 are excluded by `AxiomLotNoGain`: to draw a lot that is seen does not raise the
+  metric on average, `∑_c γ_c X(S_c) ≤ X(lot γ S)` (`bits_or_mean`). The whole family meets it
+  (`familyPower_axioms`). For `β > 0` the mean after the draw is even less than the value before,
+  unless all results of the lot are worth the same (`familyPower_drawn_lt_iff`, `LotStrict.lean`);
+  for `β = 0` the two are always equal.
 * **One list for all three numbers** (**`family_iff`**). So the five axioms, `AxiomSeenLot` and
   `AxiomLotNoGain` hold exactly for `familyPower β ζ r` with `0 ≤ β ≤ 1`, `ζ ≥ 1` and `r ≥ 0`.
 * **An inequality is enough for `β = 1`** (`options_noGain_iff`). If in addition the *number of
@@ -448,8 +450,10 @@ For the list of Section 7:
 | `AxiomSeenLotBits` | `power 1 0` | `bits_seenLot_needed` |
 | `AxiomMenuOnly` | `klyubin` minus the least mean delay of a plan | `bits_menuOnly_needed` |
 | `AxiomOneBit` | `2 · klyubin` | `bits_oneBit_needed` |
-| `AxiomUnsteered` | the greatest entropy of a mixture of plans minus the least entropy of a plan | [by hand] |
-| `AxiomMorePlans` | the information between plan and outcome if all plans are equally likely | [by hand] |
+| `AxiomUnsteered` | `entropyMean`, the mean of `E^0` and `E^2`, both with volumes 1 | `bits_unsteered_needed` |
+| `AxiomMorePlans` | `evenInfo`, the information between plan and outcome if all plans are equally likely | `bits_morePlans_needed` |
+
+So none of the six can be left out (`bits_all_needed`, `BitsNeededPlans.lean`).
 
 For the two lists of Section 9:
 
@@ -567,8 +571,10 @@ given beforehand.
   published note with `ζ ≥ 1`, one fixed delay for each outcome and a free unit `κ` of long-term
   power (the published note has `κ = 1/ω`). The metric determines the six numbers `ξ`, `ζ`, `r`,
   `η`, `ω`, `κ` (`complete_numbers`). `Future.long_eq` has the note's recursion for a whole play.
-* None of the four axioms on groups can be left out (`PeopleNeeded.lean`). The third axiom of
-  Section 4 for one human alone follows from `AxiomPeopleAlike` (`oneAfterOther_of_alike`).
+* None of the four axioms on groups can be left out (`PeopleNeeded.lean`), also with the lists of
+  `E^ζ` and of the family for one human alone (`people_reg_needed`, `people_family_needed`,
+  `PeopleNeededLists.lean`). The third axiom of Section 4 for one human alone follows from
+  `AxiomPeopleAlike` (`oneAfterOther_of_alike`).
 
 **Chance for one human, and inequality between humans** (`Veil.lean`). Chances and shares are both
 numbers that sum to 1. The axiom `AxiomVeil` treats them alike: a group in which the share `γ_c` of
@@ -779,11 +785,20 @@ a prospect again (`Hierarchy.outlook`), built from the end of the play backwards
   `ξ, η, ω_r, κ > 0`.
 * **`hier_iff_unique`.** Then there is exactly one choice of these six numbers, if the robot has an
   action at all. Which of the axioms can be left out: end of Section 12.
+* **Plays that may never end** (`hierEndless_iff_unique`; `HierEndless.lean`,
+  `HierEndlessUnique.lean`). If a situation can recur, one axiom more is asked: the values are the
+  limits of those for plays that are cut after more and more steps, as in Section 2 of
+  `notes/weighted-metric.md`. At the cut stands the prospect of a player who can only stay, one
+  outcome of volume 1 that surely comes at once. At the edge, too, one can stay: some plan surely
+  brings at once one of a few outcomes whose volumes add up to 1, each with a chance equal to its
+  volume. Then the axioms hold exactly for the metric of the published note, read as this limit,
+  with `ζ ≥ 1` and with exactly one choice of the six numbers. Values may be infinite, and long-term
+  power is asked only where time runs on.
 
 So the whole metric of the published note with `ζ ≥ 1` has a list of axioms none of which names a
-goal, on the domain on which the note defines it, as long as every play ends and each move and each
-hand-over has finitely many results. The list of `notes/weighted-metric.md` holds for the same
-metrics and for `0 < ζ < 1` too; there the axioms on the count speak of the waypoints of a goal.
+goal, on the domain on which the note defines it, as long as each move and each hand-over has
+finitely many results. The list of `notes/weighted-metric.md` holds for the same metrics and for `0
+< ζ < 1` too; there the axioms on the count speak of the waypoints of a goal.
 
 ## 16. The proofs in brief
 
@@ -901,12 +916,14 @@ then to lose the outcomes that come after `N` does not raise power, and to let t
   theorem, Bennett, Shor, Smolin and Thapliyal 2002; https://arxiv.org/abs/quant-ph/0106052),
   `log₂ ∑_y max_a P(y | a)` if it must be exact (Cubitt, Leung, Matthews and Winter 2011, Theorem 16
   and Section V; https://arxiv.org/abs/1003.3195).
-* For `ζ = 1`, `r = 0` the metrics `betweenPower β 1 0` of Section 9 are the capacities of order
-  `α = 1/(1 − β)` of Rényi and Sibson. So `E` is the case `α = 1`, and the maximal leakage the case
-  `α = ∞`. In this case the formula with the price `κ = 1/β = α/(α − 1)` is known; it goes back to
-  Csiszár (see Nakiboğlu 2019, equation 64; https://arxiv.org/abs/1803.07937). The capacities of
-  order `α < 1` meet the first four axioms of Section 4 too, with a scale that depends on `α` [by
-  hand]. The fifth holds in none of the cases `α < ∞` [by hand].
+* For `ζ = 1`, `r = 0` the metrics `betweenPower β 1 0` of Section 9 are the capacities of order `α
+  = 1/(1 − β)` of Rényi and Sibson (`betweenPower_eq_orderCapacity`, `CapacityOrders.lean`). So `E`
+  is the case `α = 1`, and the maximal leakage the case `α = ∞`. In this case the formula with the
+  price `κ = 1/β = α/(α − 1)` is known; it goes back to Csiszár (see Nakiboğlu 2019, equation 64;
+  https://arxiv.org/abs/1803.07937). For every order `0 < α < ∞`, those below 1 included, the
+  capacity meets the first four axioms of Section 4, with a scale of its own
+  (`orderCapacity_shared`, `orderCapacity_scale_unique`), and not the fifth
+  (`not_lotForChoice_orderCapacity`).
 * Related lists of axioms: Fullwood (2021; https://arxiv.org/abs/2108.12647) characterises mutual
   information, for a given law of the input; Gour (2021; https://arxiv.org/abs/2006.13340) shows
   that the relative entropy of two laws has only one extension to classical channels with monotony,
@@ -915,8 +932,10 @@ then to lose the outcomes that come after `N` does not raise power, and to let t
 
 ## 18. Open
 
-* For `β < 0` some metrics meet the five axioms of Section 9 and `AxiomSeenLotMean β`, among them
-  the capacities of order `α = 1/(1 − β)` [by hand]; it is open whether there are others.
+* For `β < 0` some metrics meet the five axioms of Section 9 and `AxiomSeenLotMean β`: `lowPower β ζ
+  r` with `ζ ≥ 1`, `r ≥ 0` and `1 + (ζ − 1) β > 0` (`lowPower_axioms`, `LowPower.lean`). Among them
+  are the capacities of the orders `α = 1/(1 − β)` below 1 (`lowPower_eq_orderCapacity`). It is open
+  whether there are others.
 * A goal in `RevealingGoals/` is a set of courses, and its capability is discounted up to the
   moment at which the goal is certain. The published note counts paths of waypoints in several
   rounds, and discounts up to the last waypoint. Section 11 has the goals of the paper as the

@@ -4920,13 +4920,15 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   models, with hand-overs and an edge, the same axioms hold exactly for the complete metric of the
   published note with a free unit of long-term power, with exactly one choice of the six numbers
   (`hier_iff_unique`, `HierComplete.lean`); of its twenty conditions three follow from the others,
-  and none of the
-  other seventeen can be left out (`hier_needed`, `HierNeeded.lean`). With any number of outcomes
-  the metric is an integral, `(1/ζ) log₂ ∫ m^ζ dv`, and the five axioms with one more, that power
-  is what finite descriptions show, hold exactly for it (`wideAxioms_iff`, `WideForm.lean`). Where
-  the volume is finite and the densities are bounded, the five axioms suffice if finitely many
-  outcomes give a real number (`bounded_iff`, `WideIff.lean`), and neither condition on volume and
-  densities can be dropped (`WideBeyond.lean`). Open: the family between the two on prospects.
+  and none of the other seventeen can be left out (`hier_needed`, `HierNeeded.lean`). Where plays
+  may never end, one axiom more, that the values are the limits of those for cut plays, gives the
+  same result (`hierEndless_iff_unique`). With any number of outcomes the metric is an integral,
+  `(1/ζ) log₂ ∫ m^ζ dv`, and the five axioms with one more, that power is what finite descriptions
+  show, hold exactly for it (`wideAxioms_iff`, `WideForm.lean`). Where the volume is finite and the
+  densities are bounded, the five axioms suffice if finitely many outcomes give a real number
+  (`bounded_iff`, `WideIff.lean`), and neither condition on volume and densities can be dropped
+  (`WideBeyond.lean`). On situations there are also metrics that take a mean of an order below 0
+  after a seen lot (`lowPower_axioms`). Open: the family between the two on prospects.
   The goal-revelation paper (Ruiz-Serra, Gavenčiak and
   Heitzig 2026) proves a chain from a floor of IP through goal revelation to `KlyubinEmpowerment`,
   and its Propositions 2 and 3 are test cases for such axioms (`notes/revealing-goals.md`).

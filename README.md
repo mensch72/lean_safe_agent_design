@@ -78,7 +78,8 @@ lake build
 `lake exe cache get` downloads the prebuilt Mathlib (about 7 GB unpacked). `lake build` builds the
 main library `SafeAgents`. Lake also fetches the library GameTheory (`elazarg/GameTheory`, pinned
 at its release tag `v4.36.0`); only the trial bridge `Trial/GameTheoryBridge.lean` imports it, and
-the default build compiles nothing of it.
+the default build compiles nothing of it. GameTheory brings the package `fixed-point-theorems` (MIT
+licence), from which `Trial/Rules/ProposalBrouwer.lean` takes Brouwer's fixed-point theorem.
 
 ## Layout
 
