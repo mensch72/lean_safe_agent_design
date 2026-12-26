@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 02:53 UTC)
+## Resume here (26 December 2026, 03:03 UTC)
 
 - **State.** `main` is at merge batch 55 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -19,24 +19,26 @@ Keep this file current: update it whenever the state changes, and push.
   open that holds work up.
 - **Running**, at most three agents at a time. PRO (first round): the user's proposed rule of the
   robot as one closed definition with the actual metrics as constraints (brief `proposal.md`, folder
-  `drafts/task-proposal/`). Next: an audit of the texts of tonight's Lean files
-  (`drafts/briefs-2026-12-24/agents.txt` says what runs). The main session goes on with the paper
-  draft (`drafts/paper-power/`, 74 pages, complete proofs): the results of the batches 54 and 55.
-  The user is asleep and said at 23:23 UTC on 25 December: "go on autonomously until morning"; a
-  short message with the results of the night, the newest PDF of the paper draft and the reading
-  list is to be ready then. The helper sessions A and B are idle. After a usage limit the container
-  is new: the hourly scheduled task "Wave 12 watchdog" starts the main session again; it is to
-  follow the minute of the resets if that moves.
-- **Next, in this order.** (1) The paper's sentences on the results of the batches 54 and 55. (2)
-  The user's proposed rule of the robot as one closed definition (PRO): review, merge, a part of the
-  paper. (3) An audit of the texts of `Prospects*`, `Hier*`, `Wide*`, `RevealingPower`, `RefAxioms*`
-  and `*Needed*`. (4) The family between the two metrics on prospects (`notes/goal-free.md`, Section
-  18). (5) The open points of `notes/constrained-rules.md` and of `notes/weighted-metric.md`,
-  Section 8. (6) Task 6.6: the main measure and the forward degrees for all steps at once. Without
-  an owner: task 3.9; the open points of the pool (`notes/axiom-pool.md`, Section 9), of
-  `drafts/task-births/REPORT.md` and of S9A; the points under "What is left" in the notes of the
-  Checkpoints 6 to 9. An objection of the user to a row of `notes/definitions-settled.md` reopens
-  its definition (ruling 117).
+  `drafts/task-proposal/`). AUN: an audit of the texts of the batches 51 to 55 against the Lean
+  statements (brief `audit-night.md`, folder `drafts/audit-11/`). The main session: the complete
+  metric for plays without end and for situations that recur, as the limit over cut-off plays (new
+  files `Trial/Power/Endless*.lean`, backup in `drafts/task-endless/`); the paper draft (75 pages,
+  `drafts/paper-power/`) has the results of the batches 54 and 55. The user is asleep and said at
+  23:23 UTC on 25 December: "go on autonomously until morning"; a short message with the results of
+  the night, the newest PDF of the paper draft and the reading list is to be ready then. The helper
+  sessions A and B are idle. After a usage limit the container is new: the hourly scheduled task
+  "Wave 12 watchdog" starts the main session again; it is to follow the minute of the resets if that
+  moves.
+- **Next, in this order.** (1) Plays without end: the count as the least solution of its recursion,
+  long-term power as the only bounded one, axioms, notes, paper (batch 56). (2) The user's proposed
+  rule of the robot as one closed definition (PRO): review, merge, a part of the paper. (3) The
+  findings of the audit AUN. (4) The family between the two metrics on prospects
+  (`notes/goal-free.md`, Section 18). (5) The open points of `notes/constrained-rules.md` and of
+  `notes/weighted-metric.md`, Section 8. (6) Task 6.6: the main measure and the forward degrees for
+  all steps at once. Without an owner: task 3.9; the open points of the pool (`notes/axiom-pool.md`,
+  Section 9), of `drafts/task-births/REPORT.md` and of S9A; the points under "What is left" in the
+  notes of the Checkpoints 6 to 9. An objection of the user to a row of
+  `notes/definitions-settled.md` reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
