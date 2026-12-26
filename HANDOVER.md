@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 02:11 UTC)
+## Resume here (26 December 2026, 02:15 UTC)
 
 - **State.** `main` is at merge batch 54 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,9 +17,12 @@ Keep this file current: update it whenever the state changes, and push.
   humans, in the reading that the note's metrics are more likely to meet), 121 (the comparison with
   metrics of channel capacity), 122 (its entropy-regularised version). No question to the user is
   open that holds work up.
-- **Running**, at most three agents at a time. No agent runs at the time of this merge; the next
-  ones are being started (see `drafts/briefs-2026-12-24/agents.txt`). The main session works on wide
-  prospects with finite volume and bounded densities (`WideOps.lean`, `WideFive.lean`, backup in
+- **Running**, at most three agents at a time. PRO (first round): the user's proposed rule of the
+  robot as one closed definition with the actual metrics as constraints (brief `proposal.md`, folder
+  `drafts/task-proposal/`). IND (second round): which axioms on the count are needed for random
+  times (brief `needed-2.md`, folder `drafts/task-needed/`). See
+  `drafts/briefs-2026-12-24/agents.txt`. The main session works on wide prospects with finite volume
+  and bounded densities (`WideOps.lean`, `WideFive.lean`, `WideBounded.lean`, backup in
   `drafts/task-klyubin/wip/`): there the five axioms suffice without the axiom on finite
   descriptions. The paper draft has complete proofs now (74 pages, `drafts/paper-power/`). The user
   is asleep and said at 23:23 UTC on 25 December: "go on autonomously until morning"; a short
