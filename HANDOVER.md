@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 02:36 UTC)
+## Resume here (26 December 2026, 02:45 UTC)
 
 - **State.** `main` is at merge batch 54 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -21,15 +21,17 @@ Keep this file current: update it whenever the state changes, and push.
   robot as one closed definition with the actual metrics as constraints (brief `proposal.md`, folder
   `drafts/task-proposal/`). IND (second round): which axioms on the count are needed for random
   times (brief `needed-2.md`, folder `drafts/task-needed/`). See
-  `drafts/briefs-2026-12-24/agents.txt`. The main session works on wide prospects with finite volume
-  and bounded densities (`WideOps.lean`, `WideFive.lean`, `WideBounded.lean`, backup in
-  `drafts/task-klyubin/wip/`): there the five axioms suffice without the axiom on finite
-  descriptions. The paper draft has complete proofs now (74 pages, `drafts/paper-power/`). The user
-  is asleep and said at 23:23 UTC on 25 December: "go on autonomously until morning"; a short
-  message with the results of the night, the newest PDF of the paper draft and the reading list is
-  to be ready then. The helper sessions A and B are idle. After a usage limit the container is new:
-  the hourly scheduled task "Wave 12 watchdog" (minute 3) starts the main session again; it is to
-  follow the minute of the resets if that moves.
+  `drafts/briefs-2026-12-24/agents.txt`. The main session: on wide prospects with finite volume and
+  bounded densities the five axioms hold exactly for the metric, without the axiom on finite
+  descriptions, and neither of the two conditions can be dropped; proved in `WideOps`, `WideFive`,
+  `WideBounded`, `WideFinite`, `WideNow`, `WideWaits`, `WideUpper`, `WideIff`, `WideBeyond`
+  (`Trial/GoalFree/`, not merged yet, backup in `drafts/task-klyubin/wip/`); docstrings, notes,
+  registers and the paper follow, then batch 55. The paper draft has complete proofs now (74 pages,
+  `drafts/paper-power/`). The user is asleep and said at 23:23 UTC on 25 December: "go on
+  autonomously until morning"; a short message with the results of the night, the newest PDF of the
+  paper draft and the reading list is to be ready then. The helper sessions A and B are idle. After
+  a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3) starts
+  the main session again; it is to follow the minute of the resets if that moves.
 - **Next, in this order.** (1) The paper's sentences on the results of batch 54. (2) The bounded
   wide prospects: characterisation by the five axioms, the example beyond them, notes, paper (batch
   55). (3) Whether each axiom of the complete list with goals is needed for random times; two of
