@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 09:47 UTC)
+## Resume here (26 December 2026, 09:55 UTC)
 
 - **State.** `main` is at merge batch 72 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -19,15 +19,12 @@ Keep this file current: update it whenever the state changes, and push.
   open that holds work up.
 - **Running**: no agent. The user will go through the review pages tonight (26 December) and asked
   at 09:30 UTC: "i can only do that tonight. keep working until then autonomously." So until then no
-  questions; the further review pages are made ready, the most important first: the texts of pages 2
-  to 6 are written (the same metric with goals; one situation and Klyubin's empowerment; the note's
-  rule; the user's proposal in rounds and on hierarchies; responsibility and steerability), and so
-  are those of the pages 7 to 9 (beliefs and assistance games; aspirations and active inference;
-  hierarchies of models); two short pages are left (continuous layer and the analyst's view; the
-  axioms of the EMPO paper). The pages are built and shown after the new dump, since they give line
-  numbers. The user's review of the state came at 08:42 UTC. Its four concerns: the definitions that
-  await review are the bottleneck; the trial layer is hard to navigate; the README and the generated
-  files lag behind; the pace may cost depth. So the main session has stopped adding new theorems and
+  questions. The ten review pages are now one private site with an overview (177 decisions behind
+  the 58 main theorems, 22 of them put first), built from the dump of batch 72 and tested in a
+  browser; it takes the place of the first page, under the same link, and keeps its answers. The
+  user's review of the state came at 08:42 UTC. Its four concerns: the definitions that await review
+  are the bottleneck; the trial layer is hard to navigate; the README and the generated files lag
+  behind; the pace may cost depth. So the main session has stopped adding new theorems and
   consolidates. Done: README corrected; a fresh dump (1,287 modules, 25,657 declarations); the audit
   of the texts of batches 60 to 71 applied to the notes; a private review page for the user on the
   first package (the published metric, by axioms that name no goal: 123 definitions put into 30
@@ -44,14 +41,13 @@ Keep this file current: update it whenever the state changes, and push.
   The paper part of audit 13 is applied to the private draft (91 pages). Batch 72 gives every
   argument in `Trial/` and in `SafeAgents/` (without the frozen core) its explanation. In work: the
   new dump, then the review pages.
-- **Next, in this order.** (1) Read the user's answers on the review page; an objection reopens the
-  definition. (2) A new dump with `tools/browser/build.py`, then `tools/map/map.py`; commit
-  `index.html`, `summary.md`, `decls.json.gz`, the map; (3) The review pages with the new line
-  numbers, one private page for each package. (4) Definitions that stand twice in `Trial/` become
-  one (the section "Same definition, two names" of the map). (5) Definitions that the user has
-  approved move from `Trial/` to the library, with their proofs. (6) Only then new theorems: a level
-  for the present goal that is handed on from choice to choice (`notes/proposed-rule.md`, Section 4,
-  "Well enough"), and the open points of that note.
+- **Next, in this order.** (1) Read the user's answers on the review site (private
+  `drafts/review/README.md`); an objection reopens the definition. (2) Definitions that stand twice
+  in `Trial/` become one (batch 73; the section "Same definition, two names" of the map), and
+  docstring entries that name no argument are removed. (3) Definitions that the user has approved
+  move from `Trial/` to the library, with their proofs. (4) Only then new theorems: a level for the
+  present goal that is handed on from choice to choice (`notes/proposed-rule.md`, Section 4, "Well
+  enough"), and the open points of that note.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
