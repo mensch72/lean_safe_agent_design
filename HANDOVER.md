@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 09:05 UTC)
+## Resume here (26 December 2026, 09:15 UTC)
 
 - **State.** `main` is at merge batch 71 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -24,15 +24,14 @@ Keep this file current: update it whenever the state changes, and push.
   dump (1,287 modules, 25,657 declarations); the audit of the texts of batches 60 to 71 applied to
   the notes; a private review page for the user on the first package (the published metric, by
   axioms that name no goal: 123 definitions put into 30 decisions, each with the other possible
-  reading; https://claude.ai/artifact/Hxeh4Cosk2M4dEy4gEyZsS, slug
-  `89575a83-b169-4524-b3ab-f6eb5c5ced9d`). The answers are documents `reviews/p1-<card>` in the
-  page's database (`verdict` is `ok` or `no`, with a `comment`); read them with the tool `db_list`.
-  The generator is in the private `drafts/review/`.
+  reading). Where the page is, how it is made and where the answers are: the private
+  `drafts/review/README.md`. In work: batch 72, which gives every argument of `Trial/` and of
+  `SafeAgents/` (without the frozen core) its explanation: 20,606 were missing, all are written into
+  545 files, only comments have changed; the long build runs in the main checkout.
 - **Next, in this order.** (1) Read the user's answers on the review page; an objection reopens the
-  definition. (2) Batch 72: explanations of all arguments of the definitions to be reviewed (871
-  were missing, 72 are written), and the audit's docstrings (12 files of `Trial/Rules/`); both lie
-  uncommitted in the main checkout. (3) `summary.md` of the browser and the counts of
-  `check_argdocs.py` from the new dump; a map of `Trial/`, with superseded and unused modules marked
+  definition. (2) Batch 72: when the build of the main checkout is through, link its files into the
+  gate worktree, assemble, gate, merge. (3) `summary.md` of the browser and the counts of
+  `check_argdocs.py` from a new dump; a map of `Trial/`, with superseded and unused modules marked
   (663 of 953 modules are used by none of the 53 main theorems). (4) Review pages for the next
   packages: the same metric with goals; situations and Klyubin's empowerment; the note's rule; the
   proposed rule in rounds and on hierarchies. (5) Definitions that the user has approved move from
