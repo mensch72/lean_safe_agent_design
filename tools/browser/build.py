@@ -458,6 +458,17 @@ def roles(decls, by_name):
     """Add the docstring entries to the arguments and record, per declaration, the arguments
     that the convention asks an entry for and that have none (`argMissing`), the sentence on the
     result (`resDoc`) and the cases that do not fit (`argIssues`)."""
+    types = {}                           # file -> structures and inductive types
+    for d in decls:
+        if d["kind"] in ("structure", "class", "inductive"):
+            types.setdefault((d["lib"], d["file"]), []).append(d)
+
+    def made_by_lean(d):
+        """No text of its own in the source: it lies within a structure or an inductive type and has
+        no docstring (`X.ext`, the projections, what `deriving` makes)."""
+        return not d.get("doc") and d["kind"] not in ("constructor", "field") and any(
+            p is not d and p["firstLine"] <= d["firstLine"] and d["lastLine"] <= p["lastLine"]
+            for p in types.get((d["lib"], d["file"]), []))
     for d in decls:
         if "args" not in d:
             continue
@@ -468,12 +479,13 @@ def roles(decls, by_name):
             a.append(e)
         prefix, _, last = d["name"].rpartition(".")
         parent = by_name.get(prefix)
-        # the projection of a field of a structure in `Prop` is dumped as a theorem
-        proj = (parent is not None and k == "theorem"
+        # the projection of a field of a structure in `Prop` is dumped as a theorem, that of a field
+        # in square brackets as an instance
+        proj = (parent is not None and k in ("theorem", "instance")
                 and last in [f[0] for f in parent.get("fieldArgs", [])])
-        if k == "field" or proj or (k == "constructor" and parent is not None
-                                    and "fieldArgs" in parent):
-            need = []                    # a projection, or the constructor of a structure
+        if k == "field" or proj or made_by_lean(d) or (
+                k == "constructor" and parent is not None and "fieldArgs" in parent):
+            need = []       # a projection, the constructor of a structure, or made by Lean itself
         else:
             need = range(start, len(args))
         missing = [arg_label(args[i]) for i in need if not args[i][5]]

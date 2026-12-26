@@ -5,7 +5,9 @@ Reads the declaration dump in `tools/browser/out/` (`decls.json` or `decls.json.
 one), written by `tools/browser/build.py` from the compiled libraries, and prints per file the
 declarations with arguments that the convention asks an entry for and that have none (every
 argument of a declaration, implicit, instance and section variables included; the arguments of a
-constructor after the parameters; every field of a structure, which needs a docstring of its own),
+constructor after the parameters; every field of a structure, which needs a docstring of its own;
+not what Lean writes itself inside a structure or an inductive type: `X.ext`, projections, derived
+instances),
 and the entries that do not fit the convention. The docstrings are parsed by `build.py` (`roles`);
 this script only reports.
 

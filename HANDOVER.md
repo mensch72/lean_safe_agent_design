@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 13:43 UTC)
+## Resume here (26 December 2026, 13:52 UTC)
 
 - **State.** `main` is at merge batch 76 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,15 +16,23 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the generated files (dump, `MAP.md`) for batches 75 and 76; then the private site
-  with the texts of `notes/readings.md`, as a reference that asks for nothing. The user's ruling 123
-  (26 December): "only ask me decisions that cause lock ins. remember, we don't settle on any
-  candidates, just characterize them and might recommend some in papers".
-- **Next, in this order.** (1) New dump, map and checks; this file ("State", Sections 1 and 5) names
-  `MAP.md`. (2) The private site with the new names and paths. (3) Three rounds with a brief each on
-  open entries of `notes/readings.md` that make sense (ruling 112; private folder
-  `drafts/briefs-2026-12-26/`: the power metrics; the rules of the robot; minds, aspirations, coarse
-  and wrong models). (4) The open points of `notes/proposed-rule.md`.
+- **Running** (since 13:44 UTC): three helpers in the main session on other versions of the
+  definitions behind the main theorems, with a brief each (private folder
+  `drafts/briefs-2026-12-26/`: `common.md`, `versions-A.md` for the power metrics, `versions-B.md`
+  for the rules of the robot, `versions-C.md` for aspirations, beliefs, coarse and wrong models).
+  They write new files `Versions*.lean` in `Trial/` and keep copies, progress and reports in the
+  private folders `drafts/task-versions-a/`, `-b/`, `-c/`. The main session makes the generated
+  files (dump, `MAP.md`) for batch 76. The user's ruling 123 (26 December): "only ask me decisions
+  that cause lock ins. remember, we don't settle on any candidates, just characterize them and might
+  recommend some in papers".
+- **Next, in this order.** (1) Generated files for batch 76, then the private site with the texts of
+  `notes/readings.md` as a reference that asks for nothing (generator in the private folder
+  `drafts/review/`). (2) When a helper has ended: read its statements against `notes/readings.md`,
+  merge its files as batch 77 (the steps are in the private guide `drafts/merge-tools/README.md`),
+  and bring up to date `notes/readings.md`, `tools/map/kinds.tsv`, `tools/map/topics.toml` and the
+  site. (3) The open points of `notes/proposed-rule.md`, Section 10, and of
+  `notes/weighted-metric.md`, Section 8. (4) The private paper draft: the remaining points of its
+  internal review.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by

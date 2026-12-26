@@ -2,15 +2,15 @@
 
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
-* **The library**, `SafeAgents/`, 669 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 602 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
+* **The trial**, `Trial/`, 607 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
-The modules stand under 50 topics. The mark in front of a module:
+The modules stand under 51 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 134: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 139: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 79: compares two metrics, two layers, or a notion of this project with one from the literature
   * **verdicts**, 107: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 118: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
@@ -42,11 +42,12 @@ The modules stand under 50 topics. The mark in front of a module:
 | [Several decisions in a row](#several-decisions-in-a-row) | The same for games of several rounds. |  | 8 | 8 |
 | [Several people, time and chance](#several-people-time-and-chance) | Which axioms on equity, on time and on risk hold for which order of aggregation? |  |  | 30 |
 | **Rules of the robot** | | | | |
-| [Families of rules, from axioms](#families-of-rules-from-axioms) | Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability? | 1 | 15 | 7 |
+| [Families of rules, from axioms](#families-of-rules-from-axioms) | Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability? | 1 | 16 | 7 |
 | [What long-term power is compared with](#what-long-term-power-is-compared-with) | A decline from which level: the present one, the one at the start, the greatest that some action leaves? |  | 16 | 37 |
 | [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 17 |
 | [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 14 |
-| [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 6 |
+| [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
+| [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 7 |
 | [The note's rule where situations recur](#the-notes-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 9 |
 | [Aspirations instead of maximisation](#aspirations-instead-of-maximisation) | Can a robot meet an aspiration, a set of acceptable values, without maximising anything? | 2 | 7 | 7 |
 | [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 9 | 25 |
@@ -641,7 +642,7 @@ Which axioms on equity, on time and on risk hold for which order of aggregation?
 
 Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability?
 
-* **Main theorem** [`Constrained.severalForm_iff_unique`](SafeAgents/Rules/SeveralFormIff.lean#L252): The axioms hold exactly for the rules of the form, each with exactly one choice of its numbers.
+* **Main theorem** [`Constrained.severalForm_iff_unique`](SafeAgents/Rules/SeveralFormIff.lean#L267): The axioms hold exactly for the rules of the form, each with exactly one choice of its numbers.
 * **Read first**: `ConstrainedFamily` (what is read at one state), `SeveralForm` (several constraints at once), `SeveralFormIff` (the theorem); `PlayBounds` goes from one choice to a whole play.
 * Notes: [`constrained-rules`](notes/constrained-rules.md).
 
@@ -658,6 +659,7 @@ Which axioms leave a soft rule with penalties for a decline of long-term power o
 | P | [`Rules/LinearOn`](SafeAgents/Rules/LinearOn.lean) | Linear systems on a finite set of situations |
 | P | [`Rules/SeveralFormIff`](SafeAgents/Rules/SeveralFormIff.lean) | Several constraints at once: converse, unique numbers, independence |
 | P | [`Rules/SeveralGuarantee`](SafeAgents/Rules/SeveralGuarantee.lean) | Several constraints: how much the rule can lose at one choice |
+| version | [`Rules/SeveralExact`](SafeAgents/Rules/SeveralExact.lean) | Several constraints, some of which ask for a level and not for more: converse, unique numbers (some levels are to be met and not exceeded) |
 | version | [`Rules/SeveralVersions`](SafeAgents/Rules/SeveralVersions.lean) | Several constraints near the critical level: what excludes what, and two versions (also: three axioms exclude each other, any two are possible) |
 | verdicts | [`Rules/SeveralMargin`](SafeAgents/Rules/SeveralMargin.lean) | Several constraints: how their weights may depend on the margin above the critical level (for each axiom the exact condition on the weights) |
 | needed | [`Rules/ConstrainedFormIndep`](SafeAgents/Rules/ConstrainedFormIndep.lean) | The characterisation of the form as an equivalence, and which axioms it needs (also the characterisation as an equivalence; one constraint, several: SeveralFormIff) |
@@ -818,6 +820,24 @@ What does the rule become with several harms, principals or overseers, and what 
 | tools | [`Rules/ProposalPlus`](Trial/Rules/ProposalPlus.lean) | The proposed rule with further parts (one further cost in the score; used for several overseers and several principals) |
 | tools | [`Rules/Solo`](Trial/Rules/Solo.lean) | Small plays in which the robot alone decides (used by DamageExample) |
 
+### Helping well enough: a level that is promised
+
+Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck?
+
+* [`Constrained.Proposal.best_kept`](Trial/Rules/PromiseBest.lean#L393): The rule gives a fraction of the best chance, up to a known loss.
+* [`Constrained.fraction_iff_own`](Trial/Rules/PromiseLuck.lean#L651): The same fraction, first characterisation.
+* [`Constrained.level_iff`](Trial/Rules/PromiseLuckLevel.lean#L190): The same level wherever it is possible, characterised.
+* [`Constrained.loss_iff`](Trial/Rules/PromiseLuckLevel.lean#L406): The same shortfall wherever something is promised, characterised.
+* **Read first**: `Promise`, `PromiseBest`, `PromiseLuck`, `PromiseLuckLevel`; on a hierarchy `HierPromise`, in the next topic.
+* Notes: [`proposed-rule`](notes/proposed-rule.md).
+
+| | in the trial, `Trial/` | what it holds |
+|---|---|---|
+| version | [`Rules/Promise`](Trial/Rules/Promise.lean) | Helping well enough: a level that is promised is kept, up to a known loss (a level for the present goal is kept up to a known loss) |
+| version | [`Rules/PromiseBest`](Trial/Rules/PromiseBest.lean) | Promises that are read off the model: a fraction of the best chance (promises made from the best chance that listed actions give) |
+| version | [`Rules/PromiseLuck`](Trial/Rules/PromiseLuck.lean) | Handing a promised level on after luck: the same fraction (handing a level on after luck: the same fraction) |
+| version | [`Rules/PromiseLuckLevel`](Trial/Rules/PromiseLuckLevel.lean) | Handing a promised level on after luck: the same level, or the same shortfall (handing a level on after luck: the same level, the same shortfall; verdicts) |
+
 ### The rules on hierarchies of models
 
 The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee?
@@ -848,6 +868,7 @@ The note's rule and the proposed rule on a hierarchy of models: does exactly one
 | version | [`Rules/HierDamage`](Trial/Rules/HierDamage.lean) | Several harms, on a hierarchy of models (in rounds: DamageSeveral and DamageRule) |
 | version | [`Rules/HierPlus`](Trial/Rules/HierPlus.lean) | The proposed rule with further parts, on a hierarchy of models (in rounds: ProposalPlus and Overseers) |
 | version | [`Rules/HierPrincipals`](Trial/Rules/HierPrincipals.lean) | The proposed rule with several principals, on a hierarchy of models (in rounds: PrincipalsRule) |
+| version | [`Rules/HierPromise`](Trial/Rules/HierPromise.lean) | A promised level is kept on a hierarchy of models (in rounds: Promise and PromiseBest) |
 | version | [`Rules/HierSum`](Trial/Rules/HierSum.lean) | The avoidable part of the chance of harm, on a hierarchy of models (in rounds: `Proposal.harmChance_eq_sum`) |
 | needed | [`Rules/HierExample`](Trial/Rules/HierExample.lean) | The robot's rules on a hierarchy of models: an example with two models (a variant of the note's rule has exactly three solutions here; also: the hypotheses can be met) |
 | example | [`Rules/HierPlayExample`](Trial/Rules/HierPlayExample.lean) | The bound over a whole play: the hypotheses can be met (the hypotheses of `HierProposal.play_all` can be met) |
@@ -2075,26 +2096,26 @@ Which known theorems on functional equations do the proofs use, and how do our f
 
 ## Same definition, two names
 
-81 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
+80 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
 
 | definition | the same as | why there are two |
 |---|---|---|
-| `AxiomL4S` (`SafeAgents/Power/Axioms/L`) | `AxiomP5S` (`SafeAgents/Power/Axioms/P`) |  |
-| `AxiomL4SC` (`SafeAgents/Power/Axioms/L`) | `AxiomP5SC` (`SafeAgents/Power/Axioms/P`) |  |
-| `AxiomL5S` (`SafeAgents/Power/Axioms/L`) | `AxiomP8S` (`SafeAgents/Power/Axioms/P`) |  |
-| `AxiomL5a` (`SafeAgents/Power/Axioms/L`) | `AxiomP8o` (`SafeAgents/Power/Axioms/P`) |  |
+| `AxiomL4S` (`SafeAgents/Power/Axioms/L`) | `AxiomP5S` (`SafeAgents/Power/Axioms/P`) | the same words for different types |
+| `AxiomL4SC` (`SafeAgents/Power/Axioms/L`) | `AxiomP5SC` (`SafeAgents/Power/Axioms/P`) | the same words for different types |
+| `AxiomL5S` (`SafeAgents/Power/Axioms/L`) | `AxiomP8S` (`SafeAgents/Power/Axioms/P`) | the same words for different types |
+| `AxiomL5a` (`SafeAgents/Power/Axioms/L`) | `AxiomP8o` (`SafeAgents/Power/Axioms/P`) | the same words for different types |
 | `BldgExample.always` (`SafeAgents/Levels/Hierarchy`) | `MisspecExample.aim` (`SafeAgents/Analyst/MisspecEx`), `AdversaryEx.sure` (`Trial/Power/AdversaryPlayers`), `SeveralEx.person` (`Trial/Analyst/SeveralEx`) | data of examples |
 | `BldgExample.chi` (`SafeAgents/Levels/Hierarchy`) | `RevisionExample.chi` (`SafeAgents/Levels/Revision`) | data of examples |
 | `CountObject.onSemiMarkov` (`SafeAgents/Power/CountSM`) | `IPObject.onRound` (`SafeAgents/Power/Axioms/OnRound`) | the same words for different types |
 | `Entity.Team.fixed` (`Trial/Levels/EntityTeamEx`) | `EntryCount.Halves.rows` (`Trial/Levels/FamilyCount`) | data of examples |
-| `EventGameForm.Succ` (`SafeAgents/Core/Fin`) | `SMInstT.Link` (`SafeAgents/Power/Axioms/SMInstTLinked`) |  |
+| `EventGameForm.Succ` (`SafeAgents/Core/Fin`) | `SMInstT.Link` (`SafeAgents/Power/Axioms/SMInstTLinked`) | the same words for different types |
 | `EventGameForm.Timed` (`SafeAgents/Models/Domains/SemiMarkov`) | `KernelForm.Timed` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `EventGameForm.capCount` (`SafeAgents/Analyst/Interp`) | `EventGameForm.capCountR` (`Trial/Analyst/RealExp`) | whole and real exponents |
 | `EventGameForm.closeWith` (`SafeAgents/Core/Fin`) | `KernelForm.closeWith` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `EventGameForm.gac` (`SafeAgents/Power/Metrics`) | `KernelForm.gac` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `EventGameForm.gacBelow` (`SafeAgents/Power/Metrics`) | `KernelForm.gacBelow` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `EventGameForm.hit` (`SafeAgents/Power/Metrics`) | `KernelForm.hit` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
-| `EventGameForm.hitTime` (`SafeAgents/Power/Axioms/TickReadings`) | `EventGameForm.hitTimeIn` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) |  |
+| `EventGameForm.hitTime` (`SafeAgents/Power/Axioms/TickReadings`) | `EventGameForm.hitTimeIn` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | the same words for different types |
 | `EventGameForm.infoTuple` (`SafeAgents/Core/Fin`) | `KernelForm.infoTuple` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `EventGameForm.label` (`SafeAgents/Core/Fin`) | `KernelForm.label` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `EventGameForm.lift` (`SafeAgents/Core/Fin`) | `KernelForm.lift` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
@@ -2103,12 +2124,13 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `EventGameForm.pathLawFrom` (`SafeAgents/Core/Fin`) | `KernelForm.pathLawFrom` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `EventGameForm.weight` (`SafeAgents/Core/Fin`) | `KernelForm.weight` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `GoalFree.AxiomsShared` (`SafeAgents/GoalFree/Situations`) | `GoalFree.ProspectShared` (`SafeAgents/GoalFree/Prospects`) | one list for two classes of situations |
-| `GoalSet.par` (`SafeAgents/Models/Domains/Parallel/Product`) | `GoalSet.prod` (`SafeAgents/Models/Domains/Operations`) |  |
+| `GoalSet.par` (`SafeAgents/Models/Domains/Parallel/Product`) | `GoalSet.prod` (`SafeAgents/Models/Domains/Operations`) | the same words for different types |
 | `HierMetric.Same` (`SafeAgents/Power/WholeMetricNumbers`) | `HierMetricTop.Same` (`Trial/Power/WholeMetricTop`) | without and with the value `∞` |
+| `HierProposal.otherCost` (`Trial/Rules/HierPromise`) | `HierProposal.price` (`Trial/Rules/HierPrincipals`) | in rounds and on hierarchies |
 | `HierProposal.unprevented` (`SafeAgents/Rules/HierProposal`) | `Constrained.Proposal.unprevented` (`SafeAgents/Rules/Proposal`) | in rounds and on hierarchies |
 | `HierProposal.worth` (`Trial/Rules/HierPrincipals`) | `Constrained.Proposal.worth` (`Trial/Rules/PrincipalsRule`) | in rounds and on hierarchies |
 | `Hierarchy.nextData` (`SafeAgents/Power/WholeLowHier`) | `Hierarchy.nextDataTop` (`Trial/Power/WholeMetricTop`) | without and with the value `∞` |
-| `I6aMono.tgs` (`SafeAgents/Power/Axioms/I6aMonoGadget`) | `TickPowMono.tg` (`SafeAgents/Power/Axioms/TickPowMono`) |  |
+| `I6aMono.tgs` (`SafeAgents/Power/Axioms/I6aMonoGadget`) | `TickPowMono.tg` (`SafeAgents/Power/Axioms/TickPowMono`) | the same words for different types |
 | `KernelForm.OnMenu` (`SafeAgents/Measurable/Form`) | `StatePolicy.OnMenu` (`SafeAgents/Core/Fin`) | the finite and the measurable layer have a game form each |
 | `LevelCEndPow.randSpec` (`SafeAgents/Power/Axioms/LevelCEndPow`) | `selCVRand` (`Trial/Power/LevelCSelection`) | data of examples |
 | `Mind.iidChance` (`SafeAgents/Mind/Code`) | `NoisySensor.act` (`SafeAgents/Analyst/BeliefImage`), `SMGadget.pol` (`SafeAgents/Power/Axioms/SMGadgets`), `SMMulti.pol` (`SafeAgents/Power/Axioms/SMMultiGadget`), `TickGadget.pol` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`), `TickMulti.pol` (`SafeAgents/Power/Axioms/P5aExpTickGadget`), `TickWaitGadget.pol` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`), `Mind.Coin.chance` (`SafeAgents/Mind/Belief`) | data of examples |
@@ -2123,40 +2145,38 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `RoundModel.IsChild` (`SafeAgents/Power/Axioms/CountTree`) | `RoundForm.Next` (`Trial/Power/Embedding`) | the same words for different types |
 | `SMGadget.record` (`SafeAgents/Power/Axioms/SMGadgets`) | `TickGadget.record` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`), `TickWaitGadget.record` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`) | data of examples |
 | `SMGadget.target` (`SafeAgents/Power/Axioms/SMGadgets`) | `TickGadget.target` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`) | data of examples |
-| `SMIPC01.coins` (`SafeAgents/Power/Axioms/SMIPC01Gadget`) | `SMMulti.coins` (`SafeAgents/Power/Axioms/SMMultiGadget`) |  |
-| `SMIPC01.record` (`SafeAgents/Power/Axioms/SMIPC01Gadget`) | `TickScaled.record` (`SafeAgents/Power/Axioms/TickScaledReal`) |  |
-| `SMLGadget.tgt` (`SafeAgents/Power/Axioms/SMFirstLGadget`) | `TickPowMono.tE` (`SafeAgents/Power/Axioms/TickPowMono`) |  |
+| `SMIPC01.coins` (`SafeAgents/Power/Axioms/SMIPC01Gadget`) | `SMMulti.coins` (`SafeAgents/Power/Axioms/SMMultiGadget`) | the same words for different types |
+| `SMIPC01.record` (`SafeAgents/Power/Axioms/SMIPC01Gadget`) | `TickScaled.record` (`SafeAgents/Power/Axioms/TickScaledReal`) | the same words for different types |
+| `SMLGadget.tgt` (`SafeAgents/Power/Axioms/SMFirstLGadget`) | `TickPowMono.tE` (`SafeAgents/Power/Axioms/TickPowMono`) | the same words for different types |
 | `SMLeak.goals` (`SafeAgents/Power/Axioms/SMFirstIP`) | `IPZGadget.goals` (`Trial/Power/Axioms/FirstIPVerdictZProof`) | data of examples |
-| `SMMulti.Tm` (`SafeAgents/Power/Axioms/SMMultiGadget`) | `TickMulti.Tm` (`SafeAgents/Power/Axioms/P5aExpTickGadget`) |  |
-| `SMMulti.record` (`SafeAgents/Power/Axioms/SMMultiGadget`) | `TickMulti.record` (`SafeAgents/Power/Axioms/P5aExpTickGadget`) |  |
-| `SMMulti.spec` (`SafeAgents/Power/Axioms/SMMultiGadget`) | `TickMulti.spec` (`SafeAgents/Power/Axioms/P5aExpTickReal`) |  |
+| `SMMulti.Tm` (`SafeAgents/Power/Axioms/SMMultiGadget`) | `TickMulti.Tm` (`SafeAgents/Power/Axioms/P5aExpTickGadget`) | the same words for different types |
+| `SMMulti.record` (`SafeAgents/Power/Axioms/SMMultiGadget`) | `TickMulti.record` (`SafeAgents/Power/Axioms/P5aExpTickGadget`) | the same words for different types |
+| `SMMulti.spec` (`SafeAgents/Power/Axioms/SMMultiGadget`) | `TickMulti.spec` (`SafeAgents/Power/Axioms/P5aExpTickReal`) | the same words for different types |
 | `SMWLat.PosW` (`SafeAgents/Power/Axioms/SMFirstPWScale`) | `Lives.PosNumbers` (`Trial/Power/WeightedLives`) | the library has it for pairs of numbers; to be joined when the trial definition moves to the library |
-| `SMWLat.wsit` (`SafeAgents/Power/Axioms/SMFirstPWScale`) | `SemiMarkovSit.withWeight` (`SafeAgents/Power/Axioms/SMSuffP`) |  |
+| `SMWLat.wsit` (`SafeAgents/Power/Axioms/SMFirstPWScale`) | `SemiMarkovSit.withWeight` (`SafeAgents/Power/Axioms/SMSuffP`) | the same words for different types |
 | `SemiMarkovExample.SplitRound.expNegP` (`Trial/Power/SemiMarkovExamples`) | `TickExample.Levels.expNegP` (`Trial/Power/TickExamples`) | data of examples |
-| `SemiMarkovModel.toWorld` (`SafeAgents/Models/Domains/SemiMarkovModel`) | `TickModel.toWorld` (`SafeAgents/Models/Domains/TickModel`) |  |
-| `SemiMarkovSit.IsGoal` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.IsGoal` (`SafeAgents/Power/Axioms/TickReadings`) |  |
-| `SemiMarkovSit.IsPlay` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.IsPlay` (`SafeAgents/Power/Axioms/TickReadings`) |  |
-| `SemiMarkovSit.capv` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.capv` (`SafeAgents/Power/Axioms/TickReadings`) |  |
-| `SemiMarkovSit.law` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.law` (`SafeAgents/Power/Axioms/TickReadings`) |  |
-| `SemiMarkovSit.lpv` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.lpv` (`SafeAgents/Power/Axioms/TickReadings`) |  |
-| `SemiMarkovSit.playStarts` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.playStarts` (`SafeAgents/Power/Axioms/TickReadings`) |  |
-| `SemiMarkovSit.target` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.target` (`SafeAgents/Power/Axioms/TickReadings`) |  |
-| `SemiMarkovSit.tpv` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.tpv` (`SafeAgents/Power/Axioms/TickReadings`) |  |
+| `SemiMarkovModel.toWorld` (`SafeAgents/Models/Domains/SemiMarkovModel`) | `TickModel.toWorld` (`SafeAgents/Models/Domains/TickModel`) | the same words for different types |
+| `SemiMarkovSit.IsGoal` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.IsGoal` (`SafeAgents/Power/Axioms/TickReadings`) | the same words for different types |
+| `SemiMarkovSit.IsPlay` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.IsPlay` (`SafeAgents/Power/Axioms/TickReadings`) | the same words for different types |
+| `SemiMarkovSit.capv` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.capv` (`SafeAgents/Power/Axioms/TickReadings`) | the same words for different types |
+| `SemiMarkovSit.law` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.law` (`SafeAgents/Power/Axioms/TickReadings`) | the same words for different types |
+| `SemiMarkovSit.lpv` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.lpv` (`SafeAgents/Power/Axioms/TickReadings`) | the same words for different types |
+| `SemiMarkovSit.playStarts` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.playStarts` (`SafeAgents/Power/Axioms/TickReadings`) | the same words for different types |
+| `SemiMarkovSit.target` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.target` (`SafeAgents/Power/Axioms/TickReadings`) | the same words for different types |
+| `SemiMarkovSit.tpv` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.tpv` (`SafeAgents/Power/Axioms/TickReadings`) | the same words for different types |
 | `Steerability.kindShift` (`SafeAgents/Steer/StrategicKinds`) | `WholeAgg.raise` (`SafeAgents/Power/WholeAggRule`) | for lists with kinds and for multisets |
-| `TickGadget.chain` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`) | `TickWaitGadget.chain` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`) |  |
-| `TickGadget.mDead` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`) | `TickWaitGadget.mDead` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`) |  |
-| `TickGadget.mGoal` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`) | `TickWaitGadget.mGoal` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`) |  |
-| `TickGadget.mRoot` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`) | `TickWaitGadget.mRoot` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`) |  |
-| `TickGadget.mStep` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`) | `TickWaitGadget.mStep` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`) |  |
-| `TickSit.AttainedNow` (`SafeAgents/Power/Axioms/TickReadings`) | `TimedSit.AttainedNow` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) |  |
-| `TickSit.EventDuration` (`SafeAgents/Power/Axioms/TickReadings`) | `TimedSit.EventDuration` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) |  |
-| `TickSit.ParAdm` (`SafeAgents/Power/Axioms/TickReadings`) | `TimedSit.ParAdm` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) |  |
-| `TickSit.nextLaw` (`SafeAgents/Power/Axioms/TickReadings`) | `TimedSit.nextLaw` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) |  |
+| `TickGadget.chain` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`) | `TickWaitGadget.chain` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`) | the same words for different types |
+| `TickGadget.mDead` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`) | `TickWaitGadget.mDead` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`) | the same words for different types |
+| `TickGadget.mGoal` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`) | `TickWaitGadget.mGoal` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`) | the same words for different types |
+| `TickGadget.mRoot` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`) | `TickWaitGadget.mRoot` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`) | the same words for different types |
+| `TickGadget.mStep` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`) | `TickWaitGadget.mStep` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`) | the same words for different types |
+| `TickSit.AttainedNow` (`SafeAgents/Power/Axioms/TickReadings`) | `TimedSit.AttainedNow` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | the same words for different types |
+| `TickSit.EventDuration` (`SafeAgents/Power/Axioms/TickReadings`) | `TimedSit.EventDuration` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | the same words for different types |
+| `TickSit.ParAdm` (`SafeAgents/Power/Axioms/TickReadings`) | `TimedSit.ParAdm` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | the same words for different types |
+| `TickSit.nextLaw` (`SafeAgents/Power/Axioms/TickReadings`) | `TimedSit.nextLaw` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | the same words for different types |
 | `TimeDatum.joint` (`SafeAgents/Power/RandCount`) | `WayDatum.joint` (`SafeAgents/Power/WholeCountData`) | the same words for different types |
 | `WholeCount.famCount` (`SafeAgents/Power/WholeCountFamily`) | `WholeCount.timeFam` (`Trial/Power/RandNeededCountFam`) | for sure and for random times |
 | `WholeLow.IsMoveLaw` (`SafeAgents/Power/WholeLowRule`) | `WholeLow.IsTopLaw` (`Trial/Power/WholeLowTop`) | without and with the value `∞` |
 | `WholeLow.twoMoves` (`SafeAgents/Power/WholeLowRule`) | `WholeLow.twoMovesTop` (`Trial/Power/WholeLowTop`) | without and with the value `∞` |
-| `evW` (`SafeAgents/Power/Axioms/SMFirstTEvCore`) | `smEvE` (`SafeAgents/Power/Axioms/SMExistsTEv`) |  |
 | `goalContribution` (`SafeAgents/Power/IPPointwiseGen`) | `goalContributionReal` (`Trial/Power/TrajCountReal`) | whole and real exponents |
 | `listPowSum` (`SafeAgents/Power/IPPointwise`) | `Steerability.attCount` (`SafeAgents/Steer/Strategic`), `Steerability.fleetCount` (`SafeAgents/Steer/Strategic`) | the same sum for different quantities; whole exponents in the last one |
-| `ticks` (`SafeAgents/Power/Axioms/TickReadings`) | `Duration.ticksOf` (`SafeAgents/Power/Axioms/Duration`) |  |
