@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 14:27 UTC)
+## Resume here (26 December 2026, 14:33 UTC)
 
 - **State.** `main` is at merge batch 76 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -27,23 +27,23 @@ step, is in `HISTORY.md`.
   strategies of the overseer, in rounds and on hierarchies, with the law that hierarchies need for
   it. The user's ruling 123 (26 December): "only ask me decisions that cause lock ins. remember, we
   don't settle on any candidates, just characterize them and might recommend some in papers". By
-  14:27 UTC the first and the third of them have reported (items 1 to 4 of each brief proved; 11
-  files each); the remaining items 5 to 7 of each brief go to fresh helpers (private folders
-  `drafts/task-versions-a2/`, `drafts/task-versions-c2/`). The main session itself has written,
-  checked and not yet merged seven files on births and deaths,
+  14:33 UTC all three have reported (items 1 to 4, 1 to 3 and 1 to 4 of the briefs proved; 11, 18
+  and 11 files); the items that are left go to fresh helpers, which are running (private folders
+  `drafts/task-versions-a2/`, `-b2/`, `-c2/`). **Batch 77 is in preparation** in the checkout of the
+  main session: these 40 files and ten of its own (`Trial/Rules/OverseerPlans*.lean` and the seven
+  on births), with their registers and notes. The main session itself has written, checked and not
+  yet merged seven files on births and deaths,
   `Trial/Power/Births{Means,MeansScale,MeansForm,Numbers,NumbersTable,NumbersLists,Critical}.lean`:
   the axioms that say nothing on groups of different sizes leave exactly one function of the number
   of humans, a divisor `u(N)` (`numbers_iff`); what each axiom on births asks of it, with lists for
   the total and the mean; and the versions with a critical level by axioms on a ranking
   (`critical_iff`). Next there: the rules over time.
-- **Next, in this order.** (1) When a helper has ended: read its statements against
-  `notes/readings.md`, merge its files as batch 77 (the steps are in the private guide
-  `drafts/merge-tools/README.md`), together with the main session's files
-  `Trial/Rules/OverseerPlans*.lean` and the last explanations of arguments (`args.py` in the private
-  folder `drafts/merge-tools/scratch/`), and bring up to date `notes/readings.md`,
-  `tools/map/kinds.tsv`, `tools/map/topics.toml` and the private site. (2) The open points of
-  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8. (3) The
-  private paper draft: the remaining points of its internal review.
+- **Next, in this order.** (1) Merge batch 77 (above; the steps are in the private guide
+  `drafts/merge-tools/README.md`); then, when the fresh helpers have ended, their files as batch 78,
+  and once no helper is running the last explanations of arguments (`args.py` in the private folder
+  `drafts/merge-tools/scratch/`). (2) The open points of `notes/proposed-rule.md`, Section 10, and
+  of `notes/weighted-metric.md`, Section 8. (3) The private paper draft: the remaining points of its
+  internal review.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
