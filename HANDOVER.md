@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 17:09 UTC)
+## Resume here (26 December 2026, 17:19 UTC)
 
 - **State.** `main` is at merge batch 79 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,11 +16,14 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: three helpers on the 39 open statements of `notes/readings.md`: `versions-d` (the
-  metrics), `versions-e` (rules, responsibility, steerability), `versions-f` (beliefs, assistance
-  games, hierarchies, continuous models). They write in the main checkout, in new files only. The
-  user's ruling 123 (26 December): "only ask me decisions that cause lock ins. remember, we don't
-  settle on any candidates, just characterize them and might recommend some in papers".
+- **Running**: three helpers on the 39 open statements of `notes/readings.md` and on two further
+  theorems: `versions-d` (the metrics), `versions-e` (rules, responsibility, steerability),
+  `versions-g` (counts that read kinds and durations; births with several kinds of persons and a
+  divisor). `versions-f` (beliefs, assistance games, hierarchies, continuous models) is done with 14
+  of its 15 statements; its report is in the private folder `drafts/task-versions-f/`. They write in
+  the main checkout, in new files only. The user's ruling 123 (26 December): "only ask me decisions
+  that cause lock ins. remember, we don't settle on any candidates, just characterize them and might
+  recommend some in papers".
 - **Next, in this order.** (1) Batch 80: the table of known measures
   (`Trial/GoalFree/KnownMeasures.lean`, `KnownPlans.lean`, `KnownGoals.lean`; Lean,
   `notes/goal-free.md`, Section 17, and the registers are written, not yet merged), births and
@@ -33,10 +36,12 @@ step, is in `HISTORY.md`.
   `drafts/briefs-2026-12-26/`; about two thirds of the 39 items have a finished file. (2) The
   private site with the texts of `notes/readings.md` after that. (3) The private paper draft has the
   table of known measures, the theorems on births and deaths and the weaker axioms of batches 77 and
-  78 now; left: which passages move to an appendix. (4) In work on paper: does the axiom on seen
-  lots follow from the other five axioms of the list for the metrics of order β on prospects
-  (`notes/goal-free.md`, Section 18)? (5) The open points of `notes/proposed-rule.md`, Section 10,
-  and of `notes/weighted-metric.md`, Section 8.
+  78 now; left: which passages move to an appendix. (4) In work by the main session: the axiom on
+  seen lots does not follow from the other five axioms of the list for the metrics of order β on
+  prospects (`notes/goal-free.md`, Section 18). The metric that shows it is `sup_P inf_U [I(U;AY) +
+  χ I(A;Y|U) − χ D(P(Y|A) ‖ W | P(A))]` with `χ > 1`, where `P` is a law of plan and outcome and `U`
+  any further variable; found on paper, Lean to be written. (5) The open points of
+  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
