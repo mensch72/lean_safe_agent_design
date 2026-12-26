@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 05:46 UTC)
+## Resume here (26 December 2026, 05:54 UTC)
 
 - **State.** `main` is at merge batch 61 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,18 +17,20 @@ Keep this file current: update it whenever the state changes, and push.
   humans, in the reading that the note's metrics are more likely to meet), 121 (the comparison with
   metrics of channel capacity), 122 (its entropy-regularised version). No question to the user is
   open that holds work up.
-- **Running**, at most three agents at a time: none at present. The main session: the message to the
-  user, who is asleep and said at 23:23 UTC on 25 December: "go on autonomously until morning"; a
-  short message with the results of the night, the newest PDF of the paper draft and the reading
-  list is to be ready then; after it, one at a time, two decisions (publish the section without
-  goals in the note; one paper or several). The helper sessions A and B are idle. After a usage
-  limit the container is new: the hourly scheduled task "Wave 12 watchdog" starts the main session
-  again; it is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) The message to the user. (2) The results of batch 61 in the paper
-  draft. (3) The open points of `notes/proposed-rule.md`, Section 9 (the readings of the
-  contribution to harm on hierarchies of models), and of `notes/goal-free.md`,
-  `notes/weighted-metric.md` (a robot whose rule reads long-term power where plays never end) and
-  `notes/constrained-rules.md`. (4) Task 6.6: the other readings of entities as players.
+- **Running**, at most three agents at a time: none at present. The main session: the summary of the
+  night was sent to the user at 05:48 UTC, with the PDF of the paper draft (83 pages) and the
+  reading list; when the user writes, two decisions follow, one at a time in question boxes (publish
+  the section without goals in the note; one paper or several). In work for batch 62: the readings
+  of the contribution to harm that ask what people may do, on hierarchies of models
+  (`Trial/Rules/HierPeople.lean`, `HierWorst.lean`, `HierWorstRule.lean` in the main checkout, not
+  yet committed). The helper sessions A and B are idle. After a usage limit the container is new:
+  the hourly scheduled task "Wave 12 watchdog" starts the main session again; it is to follow the
+  minute of the resets if that moves.
+- **Next, in this order.** (1) Batch 62. (2) Its results in the paper draft (Proposition 11.6 and
+  the open problem "A robot with limits"). (3) The open points of `notes/proposed-rule.md`, Section
+  9, of `notes/goal-free.md`, `notes/weighted-metric.md` (a robot whose rule reads long-term power
+  where plays never end) and `notes/constrained-rules.md`. (4) Task 6.6: the other readings of
+  entities as players.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
