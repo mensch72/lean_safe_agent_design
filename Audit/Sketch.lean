@@ -145,6 +145,8 @@ import Trial.GoalFree.Differences
 import Trial.GoalFree.Family
 import Trial.GoalFree.Floor
 import Trial.GoalFree.Guess
+import Trial.GoalFree.HierComplete
+import Trial.GoalFree.HierOutlook
 import Trial.GoalFree.Information
 import Trial.GoalFree.MeanAbove
 import Trial.GoalFree.MeanBelow

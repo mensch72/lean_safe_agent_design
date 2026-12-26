@@ -413,4 +413,6 @@ Namespace `SafeAgents.GoalFree`, `Trial/GoalFree/`; plan task 3.8 (h), rulings 1
 | `GoalFree.Prospect.andThen` | The second prospect begins when the first outcome has come; nothing comes of the pair if one of the two fails. | The outcomes of the first part count even if the second one fails. |
 | `GoalFree.Prospect.AxiomMorePlans` | A plan adds nothing if some lot over the other plans brings each outcome by each time with at least the same chance. | Only mixtures and further plans (`GoalFree.AxiomMorePlans`), as on situations. |
 | `GoalFree.Prospect.goOn` | A plan names for each waypoint one plan of what comes after it, whenever the waypoint is reached. | One plan for each waypoint and each moment. |
+| `Hierarchy.outlook` | What a player has before them in a situation of a hierarchy: given at the edge, a lot that the player sees at a hand-over, and at a move the choice of one aim with a plan for each situation that can follow. | The player does not see the result of a hand-over: a mixture of the menus. |
+| `OutlookMetric.Follows` | The power of each player reads only the prospect of this player, the power of all only the numbers of humans with the prospects, long-term power only the next move and the power now. | |
 | `GoalFree.CompleteAxioms` | The list of axioms for one human alone is an argument. | One structure for each list. |

@@ -5098,6 +5098,15 @@ the long run are stated for every kind of outlook (`GoalFree.Outlook`), and `Com
 the list for one human as an argument; so a further kind of outlook needs no new definitions for
 groups.
 
+**The complete metric on hierarchies of models, without goals (wave 12, 26 December 2026; plan task
+3.8 (h); `notes/goal-free.md`, Section 15).** `Hierarchy.outlook` builds the prospect of a player
+from the end of the play backwards. Defaults for objection: the player sees the result of a
+hand-over before planning on, as the count of `Trial/Power/Compound.lean` has it; the edge of the
+models has a prospect for each player, from which its count follows, while `timeMetric` takes any
+count there; a plan names one plan for each situation that can follow, whenever it is reached.
+`OutlookMetric.Follows` asks that the metric reads the prospects alone: the power of a player does
+not depend on anything else in the hierarchy.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

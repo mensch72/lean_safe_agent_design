@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 00:43 UTC)
+## Resume here (26 December 2026, 00:48 UTC)
 
-- **State.** `main` is at merge batch 51 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 52 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -20,27 +20,24 @@ Keep this file current: update it whenever the state changes, and push.
 - **Running**, at most three agents at a time. REF (a referee's reading of the whole private paper
   draft: is it true against the Lean statements, is it readable; brief
   `drafts/briefs-2026-12-24/referee.md`, results in `drafts/audit-10/`) and RUL (axioms on the
-  reference level of a constrained rule, plan task on rules constrained by long-term power; brief
-  `references.md`, results in `drafts/task-refs/`, new files `Trial/Rules/RefAxioms*.lean`), both
-  started at 00:33 UTC on 26 December. The main session has proved the characterisation without
-  goals of the complete metric on hierarchies of models, with hand-overs and an edge
-  (`Trial/GoalFree/HierOutlook.lean`, `HierComplete.lean`, not yet merged; copies in
-  `drafts/task-klyubin/wip/`), and writes the note, the registers and the paper part for it: batch
-  52. The user is asleep and said at 23:23 UTC on 25 December: "go on autonomously until morning"; a
-  short message with the results of the night and the newest PDF of the paper draft is to be ready
-  then. The helper sessions A and B are idle. After a usage limit the container is new: the hourly
-  scheduled task "Wave 12 watchdog" (minute 3) starts the main session again; it is to follow the
-  minute of the resets if that moves.
-- **Next, in this order.** (1) Batch 52: the axioms without goals on hierarchies of models, and what
-  RUL delivers. (2) The referee's corrections in the paper draft, a new PDF. (3) Infinitely many
-  outcomes, and the family between the two metrics on prospects (`notes/goal-free.md`, Section 18).
-  (4) The open points of `notes/constrained-rules.md` and of `notes/weighted-metric.md`, Section 8.
-  (5) The rest of task 3.10 (b): the capabilities of `RevealingGoals/` against the project's. (6)
-  Task 6.6: the main measure and the forward degrees for all steps at once. Without an owner: task
-  3.9; the open points of the pool (`notes/axiom-pool.md`, Section 9), of
-  `drafts/task-births/REPORT.md` and of S9A; the points under "What is left" in the notes of the
-  Checkpoints 6 to 9. An objection of the user to a row of `notes/definitions-settled.md` reopens
-  its definition (ruling 117).
+  reference level of a constrained rule; brief `references.md`, results in `drafts/task-refs/`, new
+  files `Trial/Rules/RefAxioms*.lean`), both started at 00:33 UTC on 26 December. The main session
+  works on the private paper draft (`drafts/paper-power/`): the part on hierarchies, a computed
+  example that compares the metrics, then the referee's corrections. The user is asleep and said at
+  23:23 UTC on 25 December: "go on autonomously until morning"; a short message with the results of
+  the night and the newest PDF of the paper draft is to be ready then. The helper sessions A and B
+  are idle. After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog"
+  (minute 3) starts the main session again; it is to follow the minute of the resets if that moves.
+- **Next, in this order.** (1) The paper draft: the part on hierarchies, the example, the referee's
+  corrections, a new PDF. (2) What RUL delivers: review, merge (batch 53), a paper part on rules
+  with a reference. (3) Infinitely many outcomes, and the family between the two metrics on
+  prospects (`notes/goal-free.md`, Section 18). (4) The open points of `notes/constrained-rules.md`
+  and of `notes/weighted-metric.md`, Section 8. (5) The rest of task 3.10 (b): the capabilities of
+  `RevealingGoals/` against the project's. (6) Task 6.6: the main measure and the forward degrees
+  for all steps at once. Without an owner: task 3.9; the open points of the pool
+  (`notes/axiom-pool.md`, Section 9), of `drafts/task-births/REPORT.md` and of S9A; the points under
+  "What is left" in the notes of the Checkpoints 6 to 9. An objection of the user to a row of
+  `notes/definitions-settled.md` reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -77,7 +74,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 51 below.
+  of the merge batches 1 to 52 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -862,6 +859,14 @@ Keep this file current: update it whenever the state changes, and push.
   information, the bridge from two-level models to the trees of the responsibility library, and
   births and deaths inside a group (`Trial/Levels/Entity*.lean`, eleven new files). Private:
   `drafts/task-s6f/REPORT-round1.md`, `drafts/audit-9/`.
+- **Merge batch 52 (26 December, GATE-OK at 00:48 UTC): the complete metric on hierarchies of models
+  from axioms that name no goal (task 3.8 (h)).** Main session: what a player has before them in a
+  situation of a hierarchy of models, with hand-overs and an edge, is a prospect
+  (`Hierarchy.outlook`), and its value is the count of the published note
+  (`Hierarchy.prospectValue_outlook`). The axioms that name no goal, five for one human, four for
+  groups and those on a move with a random time, hold exactly for the complete metric of the note
+  with `ζ ≥ 1`, with exactly one choice of its six numbers (`hier_iff_unique`,
+  `Trial/GoalFree/HierComplete.lean`). At the edge the prospects of the players are given.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

@@ -50,8 +50,10 @@ with `E^ζ` or with a metric of the family for one person (Section 14).
 
 **Random times, and plans that may fail.** The same five axioms, asked of prospects in which the
 time to an outcome is random and a plan may come to nothing, hold exactly for the published note's
-metric with its mean discount. There a mean in bits after a seen lot is no longer possible, so `E^ζ`
-has no counterpart (Section 15).
+metric with its mean discount. There a mean in bits after a seen lot is no longer possible, so
+`E^ζ` has no counterpart. With the axioms on groups and on long-term power they single out the
+complete metric of the published note on hierarchies of models, with exactly one choice of its six
+numbers (Section 15).
 
 ## 2. Situations
 
@@ -608,6 +610,34 @@ the power of all and of the complete metric have a counterpart for prospects.
   metric with `ζ ≥ 1` and a free unit `κ`, now with random waits both for the outcome of a plan and
   for the next state. The six numbers are determined (`prospect_complete_numbers`). `prospect_long`
   has the recursion for a whole play.
+
+**Hierarchies of models** (`HierOutlook.lean`, `HierComplete.lean`). The published note reads its
+metric off a hierarchy of models (`notes/hierarchy-metric.md`). A situation is a stack of states,
+one for each model in use, the finest first. A play can hand over from one model to another, and it
+can reach an edge, where the coarsest model stops. What a player has before them in a situation is
+a prospect again (`Hierarchy.outlook`), built from the end of the play backwards:
+
+* at an edge it is given;
+* at a hand-over it is a lot over the situations that can follow, and the player sees its result;
+* at a move the outcomes are "stop", at once and with the volume 1, and the waypoints `y`, with the
+  volume `Ψ_h(y)/p₀` and the law of the time that the model gives if the player aims at `y`. After
+  `y` comes the lot over the situations that can follow.
+
+* **`Hierarchy.prospectValue_outlook`.** The value of this prospect is the count `V_h` of the
+  published note, for every `ζ` and every rate `r ≥ 0`. At the edge the count is that of the given
+  prospect.
+* **`hier_iff`.** A power metric on hierarchies gives, in every situation, the power of each
+  player, the power of all and long-term power. The following two are equivalent. (a) It reads the
+  players' prospects with some value `Φ` of groups and follows some rule `R` for one move, and `Φ`
+  and `R` meet the axioms (`HierAxioms`): the five axioms on prospects for one human alone, the
+  four on groups, and those on a move with a random time. (b) It has the values of the published
+  note for some numbers `ζ ≥ 1`, `ω_H ≥ 0` and `ξ, η, ω_r, κ > 0`.
+* **`hier_iff_unique`.** Then there is exactly one choice of these six numbers.
+
+So the whole metric of the published note with `ζ ≥ 1` has a list of axioms none of which names a
+goal, on the domain on which the note defines it, as long as every play ends and each move and each
+hand-over has finitely many results. The list of `notes/weighted-metric.md` holds for the same
+metrics and for `0 < ζ < 1` too; there the axioms on the count speak of the waypoints of a goal.
 
 ## 16. The proofs in brief
 
