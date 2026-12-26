@@ -26,9 +26,10 @@ of beliefs) should then serve every strand, and the strands should become combin
 
 What is proved: every theorem has a Lean proof without `sorry` and with the standard axioms only,
 except in one trial file (`Trial/GameTheoryBridge.lean`). What this does **not** show: that a
-definition means what its name says. Most definitions of the trial layer still await the author's
-review; `notes/definitions-settled.md` lists them with their meaning in plain words. So nothing in
-the trial layer should be cited as a result yet.
+definition means what its name says. The definitions of the trial layer were compared with their
+sources by the AI sessions that work here, not one by one by the author;
+`notes/definitions-settled.md` lists them with their meaning in plain words and with what else could
+be meant. So read the definitions of a theorem before you cite it.
 
 No metric, axiom or rule is recommended here. The library puts versions side by side and proves
 which axioms each of them satisfies, and which axioms single one of them out.

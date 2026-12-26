@@ -1,15 +1,17 @@
 # Definitions and theorems on trial
 
-This folder holds the results whose definitions the user has not reviewed yet. Their proofs are
-complete: Lean has checked that the theorems follow from the definitions. Whether a definition says
-what it should, Lean cannot check. A definition that the user has approved moves to `SafeAgents/`,
-with its proofs. The folder also holds examples and the first tests of the core (plan Section 7.4).
+This folder holds results that are not in the library yet. Their proofs are complete: Lean has
+checked that the theorems follow from the definitions. Whether a definition says what it should,
+Lean cannot check. The main session compares each with its source and lists it with its meaning and
+with what else could be meant (`notes/definitions-settled.md`); the user is not asked, but can
+object at any time (ruling 123). What the main theorems need then moves to `SafeAgents/`, with its
+proofs. What stays here: other versions, examples, proofs that an axiom is needed, tests.
 
 **Where to look**
 
 * `MAP.md`: all modules by topic. For each topic it has the question, the main theorems, what to
   read first and the notes that explain it. The mark **R** shows which modules hold a definition
-  that a main theorem uses; these are the ones to review.
+  that a main theorem uses: whoever wants to check a theorem reads these.
 * `REGISTER.md`: what each step of the work added until 26 December 2026, with plan tasks.
 
 **Rules**

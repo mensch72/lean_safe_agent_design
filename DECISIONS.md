@@ -5194,6 +5194,31 @@ view is superseded by `Trial/Resp/Unfold.lean` since task 2.3, its set-valued op
 `tools/map/topics.toml` gives the reason, and so does the map (`Trial/MAP.md`, "Same definition,
 two names").
 
+### Ruling 123. Only decisions that lock the project in go to the user
+
+Ruled on 26 December 2026, while a review site with 177 points on the definitions behind the main
+theorems was waiting for the user, in the user's words: "only ask me decisions that cause lock ins.
+remember, we don't settle on any candidates, just characterize them and might recommend some in
+papers".
+
+Read as follows.
+* A decision locks the project in if it cannot be undone, or if another version could not be put
+  beside it later without giving up what has been built. Of this kind are: what is published or
+  submitted under the user's name, what is deleted for good, a change of the frozen core.
+* An axiom, a metric, a rule, a reading of a definition, the range of a number, the scope of a
+  theorem is a version. It is described and compared with its source, and the other versions are
+  named or added beside it (rulings 46, 109, 112 and 118). It is not put to the user.
+* The 177 points were gone through with this question: none of them locks the project in. The
+  choices on which most proofs rest are fixed by the plan, by the published note or by earlier
+  rulings: finitely many results, plays that end, the formulas of the note, the way the models of a
+  hierarchy hand over to each other, the behaviour of the others as given. Beside some of them other
+  versions stand already, beside the others they can be added.
+* So definitions no longer wait for the user's review. The main session reviews them itself against
+  their sources, lists them with their meaning and with what else could be meant, and moves what the
+  main theorems need to the library. An objection of the user reopens a definition, as before. This
+  amends plan rule 37 and ruling 117.
+* Recommendations stay reserved for papers (ruling 119).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

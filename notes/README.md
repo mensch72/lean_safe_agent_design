@@ -6,6 +6,10 @@ reader checked against the sources.
 *14 December 2026: renamed by ruling 83: "first domain" is now the Round domain, "main domain" the
 Tick domain; `IsSync`, `IsMain` are now `IsRound`, `IsTick`.*
 
+A note keeps the file names of its time. If a file of `Trial/` that a note names no longer exists,
+its content is in `SafeAgents/`, mostly under the same name, or it was deleted (the register
+`Trial/REGISTER.md` says so); a definition or theorem is found by its name.
+
 | File | Content |
 |---|---|
 | `materials.md` | how the background materials fit together: the overview; start here |

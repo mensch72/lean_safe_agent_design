@@ -3,7 +3,8 @@
 25 December 2026, for the steps of waves 11 and 12. Rulings 37 and 117 of `DECISIONS.md` ask for
 this list: a new definition that carries meaning is first written in `Trial/`; where the rulings,
 the plan or the source leave one sensible reading, the main session settles the meaning itself and
-lists it here.
+lists it here. Since ruling 123 (26 December 2026) no definition waits for the user's review; only
+decisions that lock the project in are asked.
 
 **How to read it.**
 

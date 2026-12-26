@@ -245,6 +245,12 @@ to which Version 3 adds questions 11 to 13.
   library are models of the framework without being rewritten. Until then the embedding was
   described in Section 5.7 but held by no task.
 
+  Ruling 123 (26 December 2026), in the user's words, "only ask me decisions that cause lock ins.
+  remember, we don't settle on any candidates, just characterize them and might recommend some in
+  papers": rule 37 of Section 8.7 is amended. Definitions no longer wait for the user's review; the
+  main session reviews them against their sources and moves what the main theorems need from
+  `Trial/` to the library.
+
 ---
 
 ## 2. Purpose and scope
@@ -5329,7 +5335,7 @@ with the harmful policy model as the switching basis, which agrees with that of 
 its form, in the law of a round and in the values (at the level L along the planned path). Task
 3.2 (b) is proved, with the verdicts on (I1) to (I7) for the power of the trajectory count
 (definitions for review); LP on the general layer is open. No file of `SafeAgents/Core` has changed
-since 15 December 2026. The definitions that stand in the trial wait for the user's review. The
+since 15 December 2026. The definitions that stand in the trial no longer wait for the user's review (ruling 123). The
 claims audit is done and corrected in five passes; decision 1 is frozen on the domains that the
 theorems cover (ruling 116). *Checkpoint 3 is complete (25 December 2026;
 `checkpoints/CHECKPOINT-3.md`): all its criteria are met.*
@@ -6303,6 +6309,11 @@ committed before they had compiled. They bind every session and every agent.
     reviews meanings: definitions, readings of axioms, modelling choices. *Amended by ruling 117:*
     where one reading is clearly meant, the main session settles it and lists it, and the user can
     object; the user is asked, one question at a time, only where the main session cannot decide.
+    *Amended by ruling 123 (26 December 2026):* the user is asked only about decisions that lock the
+    project in, that is, which cannot be undone or beside which no other version could be put later.
+    All other definitions, readings and modelling choices the main session reviews itself against
+    their sources; it lists them with their meaning and names or adds the other versions. They do
+    not wait for the user, who can object at any time.
 38. **Nothing that does not compile enters the repository.** A Lean file is added to a folder that a
     Lake target compiles (the libraries and `Trial/`) only after `scripts/check.sh` has passed on
     it, and a commit that changes Lean files is made through `scripts/gate.sh`. A draft that does

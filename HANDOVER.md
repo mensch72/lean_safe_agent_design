@@ -4,54 +4,49 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 11:10 UTC)
+## Resume here (26 December 2026, 11:17 UTC)
 
 - **State.** `main` is at merge batch 73 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
   4.2 is done for the variants 0 to 4 and 4.4 for metrics that read a model at its waypoints. Most
-  definitions behind these results are in `Trial/` and wait for the user's review (review site, see
-  "Next"). `Trial/MAP.md` says which module holds what and which definitions the 58 main theorems
-  rest on.
-- **Running**: the last of the three agents that compare the texts of the review site with the Lean
-  code (parts 7 to 10); the reports on the parts 1 to 6 had 43 findings, all confirmed in the code
-  and corrected in the generator (scratch folder `rev2/`), not yet on the site. Next is the new
-  dump, then the site with the new names and line numbers. The user will go through the review pages
-  tonight (26 December) and asked at 09:30 UTC: "i can only do that tonight. keep working until then
-  autonomously." So until then no questions. The ten review pages are now one private site with an
-  overview (177 decisions behind the 58 main theorems, 18 of them put first: those that neither the
-  note, nor the EMPO paper, nor a ruling settles), built from the dump of batch 72 and tested in a
-  browser; it takes the place of the first page, under the same link, and keeps its answers. The
-  user's review of the state came at 08:42 UTC. Its four concerns: the definitions that await review
-  are the bottleneck; the trial layer is hard to navigate; the README and the generated files lag
-  behind; the pace may cost depth. So the main session has stopped adding new theorems and
-  consolidates. Done: README corrected; a fresh dump (1,287 modules, 25,657 declarations); the audit
-  of the texts of batches 60 to 71 applied to the notes; a private review page for the user on the
-  first package (the published metric, by axioms that name no goal: 123 definitions put into 30
-  decisions, each with the other possible reading). Where the page is, how it is made and where the
-  answers are: the private `drafts/review/README.md`. A map of `Trial/` (`Trial/MAP.md`, written by
-  `tools/map/map.py`): 962 modules under 47 topics, each topic with its question, its main theorems
-  and what to read first; 132 modules hold the 673 definitions that the 58 main theorems use
-  (earlier entries say 53 theorems; that was a miscount); the map also lists 61 groups of
-  definitions with the same body. The commit gate now asks for exactly one topic for every module.
-  `Trial/README.md` is short now; its old table is the history `Trial/REGISTER.md` and is not
-  continued. The checks of citations and of argument explanations now say when the dump they read is
-  older than the Lean files; the dump is to be committed packed (`decls.json.gz`), and `summary.md`
-  counts by folder instead of listing 17,000 lines; all three come with the new dump after batch 72.
-  The paper part of audit 13 is applied to the private draft (91 pages). Batch 72 gives every
-  argument in `Trial/` and in `SafeAgents/` (without the frozen core) its explanation. In work: the
-  new dump, then the review pages.
-- **Next, in this order.** (1) Read the user's answers on the review site (private
-  `drafts/review/README.md`); an objection reopens the definition. (2) Definitions that the user has
-  approved move from `Trial/` to the library, with their proofs. (3) Only then new theorems: a level
-  for the present goal that is handed on from choice to choice (`notes/proposed-rule.md`, Section 4,
-  "Well enough"), and the open points of that note.
-- **Questions to the user** (rulings 115 and 117): only what the main session cannot decide; one at
-  a time, in a question box, clear and self-contained, with pros, cons and a recommendation. Two
-  decisions wait for an evening when the user has time: whether the section on axioms without goals
-  joins the published note (private `drafts/note-goalfree/`), and whether the paper draft becomes
-  one paper or several (private `drafts/paper-power/SPLIT.md`).
+  definitions behind these results are in `Trial/`. They do not wait for the user any more (ruling
+  123, 26 December): the main session reviews them against their sources and moves what the main
+  theorems need to the library. `Trial/MAP.md` says which module holds what and which definitions
+  the 58 main theorems rest on.
+- **Running**: the user's ruling 123 (26 December, 11:13 UTC) is being carried out: "only ask me
+  decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
+  and might recommend some in papers". So nobody waits for the user's review of definitions any
+  more. The 177 points of the private review site were gone through: none locks the project in; the
+  site becomes a reference that asks for nothing. Batch 74 is applied in the main checkout,
+  uncommitted; its full build is under way (`build-74a.log` in the scratch folder): a title that
+  says what the file shows for about 300 trial files; 14 trial files deleted that hold nothing or
+  only what another theorem covers; remarks that call proved things unproved; remarks in the library
+  on where a file was moved from; `tools/map/kinds.tsv` with the kind of each of the trial modules
+  that no main theorem needs. The review of the state that the user sent at 08:42 UTC had four
+  concerns: the definitions that await review are the bottleneck; the trial layer is hard to
+  navigate; the README and the generated files lag behind; the pace may cost depth. So no new
+  theorems until the consolidation is through. Done for it: README corrected, every argument
+  explained (batch 72), fresh dump and map (`Trial/MAP.md`), this file shortened (its log is
+  `HISTORY.md`), definitions that stood twice joined (batch 73).
+- **Next, in this order.** (1) Merge batch 74; new dump, map and checks. (2) The meanings, with what
+  else could be meant and which of these versions exist, as a public note made from the texts of the
+  review site (177 entries; three agents compared them with the Lean code). (3) What the 58 main
+  theorems need moves from `Trial/` to the library, with its proofs: about 63,700 lines out of 296
+  files, cut by the tool in the private `drafts/merge-tools/split/` (compile test first). (4) The
+  review site with the new names, as a reference. (5) Then new theorems again: versions named in (2)
+  that do not exist yet and make sense (ruling 112); a level for the present goal that is handed on
+  from choice to choice (`notes/proposed-rule.md`, Section 4, "Well enough"); the open points of
+  that note.
+- **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
+  decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
+  and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
+  side and are not asked. If there is a question: one at a time, in a question box, clear and
+  self-contained, with pros, cons and a recommendation (ruling 115). None is open. Not asked, but
+  only to be mentioned: a section on axioms without goals for the published note is drafted (private
+  `drafts/note-goalfree/`) and goes online only at the user's word; the paper stays one draft until
+  a submission is near (private `drafts/paper-power/SPLIT.md`).
 - **How the work is organised.** All work goes to `main` (ruling 114); the public branch
   `ccr-bf0cd22b-nf1891` is kept at the same commit by the scripts. There are two working copies: the
   main checkout `/home/user/lean_safe_agent_design`, where Lean files are changed and tried, and the
