@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 14:04 UTC)
+## Resume here (26 December 2026, 14:16 UTC)
 
 - **State.** `main` is at merge batch 76 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -26,7 +26,13 @@ step, is in `HISTORY.md`.
   merged yet): the overseer's capability to prevent a cell is the greatest chance over all
   strategies of the overseer, in rounds and on hierarchies, with the law that hierarchies need for
   it. The user's ruling 123 (26 December): "only ask me decisions that cause lock ins. remember, we
-  don't settle on any candidates, just characterize them and might recommend some in papers".
+  don't settle on any candidates, just characterize them and might recommend some in papers". The
+  main session itself writes `Trial/Power/BirthsMeans*.lean`: births and deaths by lists of axioms.
+  Proved so far, without continuity: a value of groups of people for which equal powers count as
+  themselves, a common gain counts in full, players can be split, and a further player does not
+  change the comparison of two groups of the same number of humans, is a mean `−(1/λ) log₂ (∑ ω
+  2^(−λx) / ∑ ω)` or the plain average; next is the theorem that births and deaths then leave
+  exactly one function of the number of humans, and the critical level as a ranking.
 - **Next, in this order.** (1) When a helper has ended: read its statements against
   `notes/readings.md`, merge its files as batch 77 (the steps are in the private guide
   `drafts/merge-tools/README.md`), together with the main session's files
