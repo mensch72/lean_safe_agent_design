@@ -528,6 +528,7 @@ Trial/Resp/UnfoldAt	tools
 Trial/Resp/UnfoldCore	link		they agree if ambiguity is resolved per draw, or on tree-shaped models
 Trial/Resp/UnfoldPerState	needed
 Trial/Resp/UnfoldProfile	link
+Trial/Resp/UnfoldToy	example
 Trial/Rules/ConstrainedContinuity	needed		two axioms exclude each other
 Trial/Rules/ConstrainedCounter	tools		the choice points behind the verdicts in ConstrainedVerdictsNo
 Trial/Rules/ConstrainedDecline	verdicts

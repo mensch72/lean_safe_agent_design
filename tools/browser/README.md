@@ -91,7 +91,7 @@ and:
   request), and whether its records go into `decls.json`. `RevealingGoals` is configured but
   not dumped by default.
 - `folders`: the folders of the architecture view (the first two components of a module name),
-  the layers of plan Section 7.3 (the same as `scripts/check_sources.py`), the root files that
+  the layers of plan Section 7.3 (read from `scripts/check_sources.py`), the root files that
   may import anything, and forbidden imports by module prefix.
 - `hierarchies.modelTypes`: the types between which the hierarchies view draws maps.
 - `verdicts`: the verdict matrices, rows and columns selected by library, kind, namespace, name
@@ -327,5 +327,5 @@ responsibility shard is loaded on request.
 |---|---|
 | `Dump.lean` | Lean program: imports compiled modules and writes the raw dump |
 | `build.py` | finds modules, runs the dumps, derives the edges, writes the output |
-| `config.json` | libraries, folders and layers, verdict matrices, documents |
+| `config.json` | libraries, folders, verdict matrices, documents |
 | `template.html` | the page without data; edit this, not `out/index.html` |

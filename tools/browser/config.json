@@ -31,25 +31,17 @@
     "_comment": [
       "Folders of the architecture view: a module belongs to the folder given by its first",
       "`depth` components (a library's root file to the library itself). The layers are those",
-      "of plan Section 7.3 and scripts/check_sources.py: a module may import modules of its own",
-      "folder and of lower layers, never of another folder of its own layer; `rootImportsAny`",
-      "lists the root files exempt from this. `forbidden` lists module prefixes that a module",
-      "under the first prefix must not import."
+      "of scripts/check_sources.py (plan Section 7.3), read from there: a module may import",
+      "modules of its own folder and of lower layers, never of another folder of its own layer;",
+      "`rootImportsAny` lists the root files exempt from this. `forbidden` lists module",
+      "prefixes that a module under the first prefix must not import."
     ],
     "depth": 2,
-    "layers": {
-      "SafeAgents.Core": 0,
-      "SafeAgents.Models": 1, "SafeAgents.Axiomatics": 1,
-      "SafeAgents.Power": 2, "SafeAgents.Steerability": 2, "SafeAgents.CIRL": 2,
-      "SafeAgents.ActiveInference": 2,
-      "SafeAgents.Rules": 3, "SafeAgents.Bridges": 3,
-      "SafeAgents.Examples": 4
-    },
     "rootImportsAny": ["SafeAgents"],
     "forbidden": [
       ["SafeAgents", "Trial"],
       ["SafeAgents", "wip"],
-      ["SafeAgents.Core", "GameTheory"],
+      ["SafeAgents", "GameTheory"],
       ["SafeAgents.Core", "Responsibility"],
       ["SafeAgents.Core", "RevealingGoals"],
       ["Responsibility", "SafeAgents"],

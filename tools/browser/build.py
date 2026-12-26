@@ -47,6 +47,18 @@ OLEAN_DIR = REPO / ".lake" / "build" / "lib" / "lean"
 CACHE = HERE / ".cache"
 CONFIG = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
 
+
+def folder_layers():
+    """The layers of the folders of SafeAgents/, from the table in `scripts/check_sources.py`."""
+    spec = importlib.util.spec_from_file_location("check_sources",
+                                                  REPO / "scripts" / "check_sources.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return {f"SafeAgents.{name}": layer for name, layer in mod.LAYERS.items()}
+
+
+CONFIG["folders"]["layers"] = folder_layers()
+
 REPO_URL = CONFIG["repo"]
 FALLBACK_BRANCH = CONFIG["fallbackBranch"]
 STANDARD_AXIOMS = CONFIG["standardAxioms"]
@@ -1114,8 +1126,9 @@ def write_summary(path, meta, decls, generated, warnings, arch, ledger, matrices
             for d in added] or ["None."]
 
     out += ["", f"## Layer check of the imports ({len(arch['problems'])} problems)", ""]
-    out.append("The folder layers and forbidden imports of `tools/browser/config.json` (plan "
-               "Section 7.3), checked on the module headers of the compiled modules.")
+    out.append("The folder layers of `scripts/check_sources.py` (plan Section 7.3) and the forbidden "
+               "imports of `tools/browser/config.json`, checked on the module headers of the "
+               "compiled modules.")
     out.append("")
     out += [f"- `{p['from']}` imports `{p['to']}`: {p['problem']}" for p in arch["problems"]] or ["None."]
     if arch["unlayered"]:

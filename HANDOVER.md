@@ -4,17 +4,18 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 13:23 UTC)
+## Resume here (26 December 2026, 13:31 UTC)
 
 - **State.** `main` is at merge batch 75 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
-  4.2 is done for the variants 0 to 4 and 4.4 for metrics that read a model at its waypoints. Most
-  definitions behind these results are in `Trial/`. They do not wait for the user any more (ruling
-  123, 26 December): the main session reviews them against their sources and moves what the main
-  theorems need to the library. `Trial/MAP.md` says which module holds what and which definitions
-  the 58 main theorems rest on.
+  4.2 is done for the variants 0 to 4 and 4.4 for metrics that read a model at its waypoints. The 58
+  main theorems and all that they rest on are in the library `SafeAgents/`; `Trial/` holds other
+  versions, links, verdicts and examples (batch 75). Definitions do not wait for the user (ruling
+  123, 26 December): the main session checks them against their sources. `MAP.md` says which module
+  holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
+  definitions mean and what else could be meant.
 - **Running**: the generated files (dump, `MAP.md`) for the new places; the private site with the
   texts of `notes/readings.md` becomes a reference that asks for nothing. The user's ruling 123 (26
   December): "only ask me decisions that cause lock ins. remember, we don't settle on any
@@ -41,7 +42,7 @@ step, is in `HISTORY.md`.
   `ccr-bf0cd22b-nf1891` is kept at the same commit by the scripts. There are two working copies: the
   main checkout `/home/user/lean_safe_agent_design`, where Lean files are changed and tried, and the
   worktree `/home/user/lsad-gate`, where a batch is assembled, passes the gate and is committed. The
-  scripts for this are in the private folder `drafts/merge-tools/` (read `MERGE.md` there first;
+  scripts for this are in the private folder `drafts/merge-tools/` (read `README.md` there first;
   `w12assemble`, then `w12chain`; `w12finish docs` for Markdown only, `w12finish tools` for
   scripts). Agents work with uncommitted files in the main checkout and never commit; briefs are in
   the private `drafts/briefs-2026-12-24/` (standing rules: `wave12-common.md`), reports in
@@ -144,9 +145,9 @@ step, is in `HISTORY.md`.
   available memory) or `/home/user/bin/leancheck <file>` (one file, summary only). Copies of both
   scripts are in the private `drafts/merge-tools/`. A fresh container needs them again.
 - **The generated files.** `tools/browser/build.py` (about 5 minutes, 9 GB of memory, never during a
-  Lean build) writes the dump of all declarations, `tools/map/map.py` the map of `Trial/` from it.
-  Both, and `scripts/check_argdocs.py`, are run again after every batch that changes many Lean
-  files; the checks say when the dump is older than the files.
+  Lean build) writes the dump of all declarations, `tools/map/map.py` the map `MAP.md` of both
+  layers from it. Both, and `scripts/check_argdocs.py`, are run again after every batch that changes
+  many Lean files; the checks say when the dump is older than the files.
 
 ## 1. What this project is
 
@@ -154,7 +155,8 @@ A Lean 4 / Mathlib library (root namespace `SafeAgents`) giving one formal frame
 metrics, steerability, responsibility, assistance games and world-model updating. Where to read:
 `README.md` (what there is and how far it has come), `plan.md` (the governing document; Sections 1
 to 4 first), `DECISIONS.md` (the rulings of the user and what was decided), `notes/README.md` (the
-notes, by topic), `Trial/README.md` and `Trial/MAP.md` (the trial layer), `NAMES.md` (names).
+notes, by topic), `MAP.md` (all modules, by topic), `Trial/README.md` (the trial layer), `NAMES.md`
+(names).
 
 ## 2. Repositories
 
@@ -180,8 +182,8 @@ lake build              # the main library
 ```
 
 Lake also fetches GameTheory (`elazarg/GameTheory`, pinned at the tag `v4.36.0`) and its dependency
-on first use; the default build compiles nothing of them. `lake build Trial` compiles the 23 modules
-of GameTheory that the trial bridge imports (about 30 s).
+on first use; the default build compiles nothing of GameTheory. `lake build Trial` compiles the 23
+modules of it that the trial bridge imports (about 30 s).
 
 Unpublished background material is not in this public repository. Restore it from the private
 repository (see `literature/README.md` for what belongs where):
@@ -200,7 +202,7 @@ here, with the decisions of the first weeks, is in `HISTORY.md`, Section 4.
 ## 5. State of the work
 
 `README.md` has the overview by stage, the checkpoint notes in `checkpoints/` say what was reached
-at each, and `Trial/MAP.md` lists the main theorems by topic. The state in the first half of
+at each, and `MAP.md` lists the main theorems by topic. The state in the first half of
 December is in `HISTORY.md`, Section 5.
 
 ## 6. Where intermediate results are
