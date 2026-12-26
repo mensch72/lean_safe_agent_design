@@ -188,13 +188,13 @@ step, is in `HISTORY.md`.
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 
 <!-- wave12-status:start -->
-  Status at 26 December, 16:25 UTC (written by a script from the private progress commits):
+  Status at 26 December, 16:39 UTC (written by a script from the private progress commits):
   versions-a: backup 14:25, "versions-a: report, items 1 to 4 proved, 5 to 7 open"
   versions-b: backup 14:28, "versions-b: report, items 1 to 3"
   versions-c: backup 14:18, "versions-c: items 1 to 4 done, report"
-  versions-d: backup 16:22, "versions-d: items 2 and 3 checked"
-  versions-e: backup 16:22, "versions-e: items 2 to 4"
-  versions-f: backup 16:22, "versions-f: items 3 to 5"
+  versions-d: backup 16:37, "versions-d: item 6 checked"
+  versions-e: backup 16:36, "versions-e: item 8"
+  versions-f: backup 16:28, "versions-f: items 6 and 7"
 <!-- wave12-status:end -->
 
 - **Helper sessions.** Two sessions on machines of their own worked on the branches `wave12-a` and
