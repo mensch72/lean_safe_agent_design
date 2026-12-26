@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 11:17 UTC)
+## Resume here (26 December 2026, 11:29 UTC)
 
 - **State.** `main` is at merge batch 73 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -15,30 +15,30 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session reviews them against their sources and moves what the main
   theorems need to the library. `Trial/MAP.md` says which module holds what and which definitions
   the 58 main theorems rest on.
-- **Running**: the user's ruling 123 (26 December, 11:13 UTC) is being carried out: "only ask me
-  decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
-  and might recommend some in papers". So nobody waits for the user's review of definitions any
-  more. The 177 points of the private review site were gone through: none locks the project in; the
-  site becomes a reference that asks for nothing. Batch 74 is applied in the main checkout,
-  uncommitted; its full build is under way (`build-74a.log` in the scratch folder): a title that
-  says what the file shows for about 300 trial files; 14 trial files deleted that hold nothing or
-  only what another theorem covers; remarks that call proved things unproved; remarks in the library
-  on where a file was moved from; `tools/map/kinds.tsv` with the kind of each of the trial modules
-  that no main theorem needs. The review of the state that the user sent at 08:42 UTC had four
-  concerns: the definitions that await review are the bottleneck; the trial layer is hard to
-  navigate; the README and the generated files lag behind; the pace may cost depth. So no new
-  theorems until the consolidation is through. Done for it: README corrected, every argument
-  explained (batch 72), fresh dump and map (`Trial/MAP.md`), this file shortened (its log is
-  `HISTORY.md`), definitions that stood twice joined (batch 73).
-- **Next, in this order.** (1) Merge batch 74; new dump, map and checks. (2) The meanings, with what
-  else could be meant and which of these versions exist, as a public note made from the texts of the
-  review site (177 entries; three agents compared them with the Lean code). (3) What the 58 main
-  theorems need moves from `Trial/` to the library, with its proofs: about 63,700 lines out of 296
-  files, cut by the tool in the private `drafts/merge-tools/split/` (compile test first). (4) The
-  review site with the new names, as a reference. (5) Then new theorems again: versions named in (2)
-  that do not exist yet and make sense (ruling 112); a level for the present goal that is handed on
-  from choice to choice (`notes/proposed-rule.md`, Section 4, "Well enough"); the open points of
-  that note.
+- **Running**: (a) Batch 74 is applied in the main checkout, uncommitted; its full build is almost
+  through without a failure (`build-74a.log` in the scratch folder); then list, assembling, gate
+  (`list-b74.txt`, `msg-b74.txt`, `handover-b74.json` are ready). Contents: a title that says what
+  the file shows for about 270 trial files; 14 trial files without content of their own deleted;
+  `tools/map/kinds.tsv` with the kind of each trial module that no main theorem needs. (b) Three
+  agents find out, for each of the 170 entries on the definitions behind the main theorems, whether
+  the version that could also be meant exists in Lean (brief and results in the scratch folder
+  `readings/`; letters A to C); the result becomes a public note. (c) Batch 75 is prepared by
+  scripts in the scratch folder `split/`: `clean.py` (remarks "for review", "trial" and "no sorry"
+  leave the headers; ruling 123) and `move.py` (what the main theorems rest on moves to the library
+  as whole files: 353 of 949 trial files, 159,000 of 367,000 lines; no file is cut, no name changes;
+  a trial run on a copy fits the layers of plan Section 7.3 but for three imports that are to be
+  repaired first). The user's ruling 123 (26 December): "only ask me decisions that cause lock ins.
+  remember, we don't settle on any candidates, just characterize them and might recommend some in
+  papers". No new theorems until the consolidation after the user's review of the state (08:42 UTC)
+  is through.
+- **Next, in this order.** (1) Merge batch 74; new dump, map and checks. (2) Batch 75: `clean.py`,
+  the three repairs, `move.py` with the new dump, full build, layers in `scripts/check_sources.py`
+  and in plan Section 7.3, a map of the whole repository instead of `Trial/MAP.md`, README. (3) The
+  public note with the meanings, the other versions and whether they exist. (4) The private review
+  site with the new names, as a reference that asks for nothing. (5) The paths in the index of the
+  paper draft (private). (6) Then new theorems again: versions named in (3) that do not exist yet
+  and make sense (ruling 112); a level for the present goal that is handed on from choice to choice
+  (`notes/proposed-rule.md`, Section 4, "Well enough"); the open points of that note.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
