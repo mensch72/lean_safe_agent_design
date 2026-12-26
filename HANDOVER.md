@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 23:19 UTC)
+## Resume here (26 December 2026, 23:25 UTC)
 
 - **State.** `main` is at merge batch 83 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -20,18 +20,17 @@ step, is in `HISTORY.md`.
   into the weekly limit, bring everything in order and update the latex write-up to reflect the
   state of the work. regularly update HANDOVER.md and push so that another session could take over
   any time. i'm going to bed now." So: no new proofs; order, then the private paper draft (folder
-  `drafts/paper-power/` of the private storage, built with `build.sh` and `latexmk`). Batch 83 is
-  merged; the dump for its generated files is running in the gate worktree. Ruling 123 (26 December)
-  holds: "only ask me decisions that cause lock ins. remember, we don't settle on any candidates,
-  just characterize them and might recommend some in papers".
-- **Next, in this order.** (1) The generated files after batch 83 (`tools/browser/build.py` in the
-  gate worktree, then `tools/map/map.py`; sequence in the private guide
-  `drafts/merge-tools/README.md`). (2) The private paper draft: what batches 76 to 83 have added and
-  the draft does not have yet; build, check, push to the private storage, send the PDF to the user.
-  (3) The private site "What the definitions say" (state of batch 80; the cards that changed with
-  batches 81 to 83). (4) Only if the limit allows: metrics with a mean of a negative order after a
+  `drafts/paper-power/` of the private storage, built with `build.sh` and `latexmk`). Batch 83 and
+  its generated files are merged and pushed (`4ada2f1`). Now the paper draft: the main session
+  writes into its working copy (`parts/*.tex`, `claims.md`) and pushes to the private storage after
+  each part. Ruling 123 (26 December) holds: "only ask me decisions that cause lock ins. remember,
+  we don't settle on any candidates, just characterize them and might recommend some in papers".
+- **Next, in this order.** (1) The private paper draft: what batches 76 to 83 have added and the
+  draft does not have yet; build, check, push to the private storage, send the PDF to the user. (2)
+  The private site "What the definitions say" (state of batch 80; the cards that changed with
+  batches 81 to 83). (3) Only if the limit allows: metrics with a mean of a negative order after a
   seen lot where volumes and delays matter (`notes/goal-free.md`, Section 18); the plan of the proof
-  is in the private folder `drafts/task-orders/`, `PROGRESS.md`. (5) The open points of
+  is in the private folder `drafts/task-orders/`, `PROGRESS.md`. (4) The open points of
   `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
