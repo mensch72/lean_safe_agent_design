@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 18:30 UTC)
+## Resume here (26 December 2026, 18:37 UTC)
 
 - **State.** `main` is at merge batch 79 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -22,23 +22,24 @@ step, is in `HISTORY.md`.
   responsibility, steerability; all 12), `task-versions-f/` (beliefs, assistance games, hierarchies,
   continuous models; 14) and `task-versions-g/` (kinds and durations in one count, kinds of persons
   with a divisor, a critical power over time; all 3). Their 95 new files lie in the main checkout
-  and are not merged yet. The main session prepares batch 80. The user's ruling 123 (26 December):
-  "only ask me decisions that cause lock ins. remember, we don't settle on any candidates, just
-  characterize them and might recommend some in papers".
+  and are not merged yet. The main session prepares batch 80; the statements of `versions-g` and
+  `versions-d` are read and agree with the reports. The user's ruling 123 (26 December): "only ask
+  me decisions that cause lock ins. remember, we don't settle on any candidates, just characterize
+  them and might recommend some in papers".
 - **Next, in this order.** (1) Batch 80, in the main checkout: (a) the axiom on seen lots follows
   from the other five axioms of the list for the metrics of order β on prospects
   (`Trial/GoalFree/NoLots*.lean`, ten files, 0 errors, 0 warnings, every argument explained:
-  `noLotAxioms_iff`, `noLotAxioms_existsUnique`, `noLotAxioms_needed`); to do: `notes/goal-free.md`,
-  Sections 15 and 18, the header of `Trial/GoalFree/ProspectsFamilyNeeded.lean`, registers; (b) the
-  table of known measures (`Trial/GoalFree/KnownMeasures.lean`, `KnownPlans.lean`,
-  `KnownGoals.lean`; note and registers written); (c) births and deaths over time for **any** metric
-  of one moment in which a common gain counts in full (`Trial/Power/BirthsAny*.lean`, five files;
-  `notes/weighted-metric.md`, Sections 6.1 and 8, registers and the private paper written); (d) the
-  95 files of the helpers: read the statements against the reports, then topics, kinds, names and
-  the rows of `notes/readings.md`. (2) Generated files after the merge, then the private site with
-  the texts of `notes/readings.md`. (3) The private paper draft: the result (a), the critical power
-  over time; left: which passages move to an appendix. (4) The open points of
-  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
+  `noLotAxioms_iff`, `noLotAxioms_existsUnique`, `noLotAxioms_needed`); note, registers and the
+  private paper written; (b) the table of known measures (`Trial/GoalFree/KnownMeasures.lean`,
+  `KnownPlans.lean`, `KnownGoals.lean`; note and registers written); (c) births and deaths over time
+  for **any** metric of one moment in which a common gain counts in full
+  (`Trial/Power/BirthsAny*.lean`, five files; `notes/weighted-metric.md`, Sections 6.1 and 8,
+  registers and the private paper written); (d) the 95 files of the helpers: read the statements
+  against the reports, then topics, kinds, names and the rows of `notes/readings.md`. (2) Generated
+  files after the merge, then the private site with the texts of `notes/readings.md`. (3) The
+  private paper draft (93 pages) has (a) to (c) and the critical power over time; left: which
+  passages move to an appendix. (4) The open points of `notes/proposed-rule.md`, Section 10, and of
+  `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
