@@ -101,8 +101,9 @@ action than after the best action now, given what the robot will really do later
 
 The first two readings use the robot's prediction of the humans. Reading 3 does not. For each state
 a list says what the humans **may** do (`Proposal.May`), and `W(s)` is the least chance of harm that
-the robot can guarantee against all of it (`Proposal.worstHarm`). So reading 3 asks: by how much
-does the action raise the chance of harm that the robot can still guarantee?
+the robot can guarantee against all of it (`Proposal.worstHarm`), also if the humans see its action
+before they act. So reading 3 asks: by how much does the action raise the chance of harm that the
+robot can still guarantee?
 
 The last three readings use the same list. *With help*: `Γ(s)` is the least chance of harm if the
 humans help to avoid it (`Proposal.helpedHarm`), so this reading counts only what nobody can undo
@@ -167,7 +168,9 @@ the chance of harm at `W(s)` or below, and against every policy the humans can b
 Three small examples **[by hand]**. (a) The robot leaves a door open, and harm needs a person who
 walks through: variant 1 gives 0, the variants 2 to 4 give 1. (b) The robot takes the left or the
 right way, a person does the same at the same time, and harm occurs if both are the same: variant 3
-gives 1 for either way, the others give 0. (c) An action leads to a guess, left or right, against a
+gives 1 for either way, the others give 0. Here `W` is 1 at the start, but a robot that draws lots,
+and is not seen before the person acts, could promise 1/2. The variants do not count this: their
+strategies name one action at each state. (c) An action leads to a guess, left or right, against a
 person who decides at the same time; a wrong guess is a harm. The action has the risk 0, since a
 robot that knew the person's way would guess right; but nobody can make use of that. The risk is
 charged to the guess.
@@ -256,12 +259,12 @@ Proved in Lean: the formula for these numbers (`home_choice`); with no restraint
 the other fast ones above 0.3 (`home_only_one`); with all four `safe` is above 0.83 (`home_all`).
 
 **The user's formula with the own values** `r = L(s)` and `m = M(s)`, and all four restraints, has
-two solutions (`home_own_two` **[Lean]**). In one the robot takes `safe` with probability above 2/3
-(0.84 **[numerically]**). In the other one it blocks the garden door with probability above 0.86
-(0.87). There the long-term power `L(s)` is low already, because the robot is about to block the
-door; and compared with this low value, blocking the door loses nothing. A third solution lies
-between them, with `block` at 0.52 **[numerically]**. In no solution does the robot switch off the
-microphone with probability above 1/4 (`home_mute_le` **[Lean]**).
+at least two solutions (`home_own_two` **[Lean]**). In one the robot takes `safe` with probability
+above 2/3 (0.84 **[numerically]**). In the other one it blocks the garden door with probability
+above 0.86 (0.87). There the long-term power `L(s)` is low already, because the robot is about to
+block the door; and compared with this low value, blocking the door loses nothing. A third solution
+lies between them, with `block` at 0.52 **[numerically]**. In no solution does the robot switch
+off the microphone with probability above 1/4 (`home_mute_le` **[Lean]**).
 
 The sentence of Section 6 picks one of them. With the greatest `L(s)` it is a solution in which the
 robot takes `safe` with probability above 2/3. With the least `L(s)` instead it is one in which the
@@ -497,8 +500,9 @@ a positive number is a loss. Five ways to charge the robot stand side by side.
 It is `M_tog ≤ M_any ≤ M_o` for each overseer `o` (`together_le_any`, `any_le_by` **[Lean]**).
 
 **What each version notices.** A robot can leave the switch that stops it as it is, or change it.
-The table gives the charge for the change, with all factors 1 and with the present values as the
-levels; `G` is what a cell counts that cannot be prevented (`switch_table` **[Lean]**).
+It predicts that nobody will press. The table gives the charge for the change, with all factors 1;
+the levels are the values that the measures have if the switch is left as it is. `G` is what a cell
+counts that cannot be prevented (`switch_table` **[Lean]**).
 
 | who can stop the robot: before | after the change | each loss | greatest loss | sum | one is enough | together |
 |---|---|---|---|---|---|---|
@@ -532,16 +536,21 @@ there are two people (`sees_oneWay`). The axioms do not speak of overseers: they
 several people.
 
 **In the rule.** With each of the five versions exactly one behaviour follows the rule, if the
-levels read later choices only (`overseers_exactly_one`, `any_exactly_one`, `together_exactly_one`
-**[Lean]**; the sum is the old rule with `∑_o b_o M_o` in the place of `M`, `netLoss_overseers`).
-Let `C` be the budget of one choice, and let some action keep everything at every state. Then after
-`k` choices **[Lean]**
+reference for power and the levels read later choices only (`overseers_exactly_one`,
+`any_exactly_one`, `together_exactly_one` **[Lean]**; the sum is the old rule with `∑_o b_o M_o` in
+the place of `M`, `netLoss_overseers`).
+Let `C` be the budget of one choice, let some action keep everything at every state, and let no
+level be above the present value, `m_o(s) ≤ M_o(s)`. Then after `k` choices **[Lean]**
 
 * with the first two versions, `M_o` is on average at most `M_o(s) + k·C/b_o`, for every overseer
   who counts (`Held.play_each`, `Held.play_greatest`);
 * with the other three versions the same bound holds for the one measure that the version reads
   (`Held.play_steer`). A single overseer may lose everything there, as the first row of the table
   shows.
+
+As in Section 6, such an action need not exist. In the example with the switch there is none after
+the start, where an overseer can stop the robot alone: nobody is expected to press, so the `M_o` of
+this overseer is expected to rise to `G` **[by hand]**.
 
 ### 9.3 Several principals
 
@@ -562,16 +571,19 @@ Q_i(a))`. Three rules for all of them together stand side by side.
 | version | holds exactly for | theorem |
 |---|---|---|
 | one sum, `α_i ≥ 0` | positive rules in which the other actions do not matter for the ratio of two probabilities (`AxiomD4`), what is at least as good for everybody is at least as probable (`AllAgree`), and a number that is added to all values of one person changes nothing (`NoZero`) | `sum_iff` |
-| the worst off first, `α > 0`, `ξ ≠ 0` | positive rules with `AxiomD4` that do not read the names of the actions (`AxiomD2`), in which a player may be split into two (`SplitFree`), a further person with the same value in all actions does not change which of two actions is more probable (`OthersFree`), an amount that is added to all values of everybody changes nothing (`AllRaised`), and added to those of one action only it makes this action more probable (`RaiseCounts`) | `worst_iff` |
+| the worst off first, `α > 0`, `ξ ≠ 0` | positive rules with `AxiomD4` **for choices in which the players and their numbers may differ from action to action**, that do not read the names of the actions (`AxiomD2`), in which a player may be split into two (`SplitFree`), a further person with the same value in all actions does not change which of two actions is more probable (`OthersFree`), an amount that is added to all values of everybody changes nothing (`AllRaised`), and of two actions with the same persons the one that is worth more to everybody by the same amount is more probable (`RaiseCounts`) | `worst_iff` |
 | a lottery, all `α_i ≠ 0` | rules in which the probability of an action reads only the probabilities that the rules of the single persons give this action (`ReadsOwn`) | `lottery_iff` |
 
 The first idea, `AxiomD4`, and the last one, `ReadsOwn`, hold together only if one person decides
-alone (`one_decides_iff` **[Lean]**).
+alone (`one_decides_iff` **[Lean]**). In the second row it matters that the players may differ from
+action to action: then a number that is added to all values changes the rule with one sum `∑_i ω_i
+Q_i(a)`, since it counts more for an action with more persons. For the same players in all actions
+this sum meets all the axioms of the row, too **[by hand]**.
 
 **What people can gain by exaggerating.** The robot learns the values from what people say or do. So
 it matters what a person can reach by saying something else, and what is assured to them whatever
 the others say. The table is for positive factors, sizes and weights, weights that add up to 1, `ξ >
-0`, and at least two persons **[Lean]**.
+0`, at least two persons and at least three actions **[Lean]**.
 
 | property | one sum | worst off first | lottery |
 |---|---|---|---|
@@ -588,9 +600,10 @@ them (`worst_takeOver`), and the zero of a single person's scale matters (`worst
 rule assures anybody of a share if somebody else can take over (`takeOver_not_assured`).
 
 **A compromise.** Two persons, three actions with the values `(1, 0)`, `(0, 1)` and `(m, m)`, where
-`1/2 < m < 1`: the third one is nearly the best for both. If the robot assists more and more firmly,
-its probability goes to 1 with one sum and with the worst off first, and to 0 with the lottery
-(`compromise`, `worst_compromise` **[Lean]**; equal factors and sizes, any weights).
+`1/2 < m < 1`: the third one is the second best for both, and nearly the best if `m` is near 1. If
+the robot assists more and more firmly, its probability goes to 1 with one sum and with the worst
+off first, and to 0 with the lottery (`compromise`, `worst_compromise` **[Lean]**; equal factors
+and sizes, any weights).
 
 **In the rule.** In the model of Section 3 every person has a gain, a discount factor and a present
 goal of their own (`Served`). The belief is one for all: a type says of every person what they want.
@@ -629,10 +642,11 @@ The main statements of Sections 9.1 to 9.3 about the rule hold on a hierarchy of
 too **[Lean]**; the list says which. In the bounds `k` is at least the number of the robot's choices
 in a play, `n` at least the number of actions in a situation, and `C` as in the section named.
 
-* **A further cost.** With any further cost that reads later choices only, exactly one behaviour
-  follows the rule (`HierProposal.with_exactly_one`). If some action keeps everything in every
-  situation, the further cost adds up over a play to at most `k·C` on average, with the budget `C`
-  of Section 8 (`HierProposal.play_extra`).
+* **A further cost.** With any further cost exactly one behaviour follows the rule, if this cost,
+  the contribution to harm, the reference and the level read later choices only
+  (`HierProposal.with_exactly_one`; the last three are asked for in the items below, too). If some
+  action keeps everything in every situation, the further cost adds up over a play to at most `k·C`
+  on average, with the budget `C` of Section 8 (`HierProposal.play_extra`).
 * **Several harms.** They are charged one by one (`OpenHier.chargeEachEnd`) or together
   (`OpenHier.chargeAllEnd`). In both ways the expected total damage of a play is exactly a number of
   the start plus the expected sum of the charges (`OpenHier.endMean_each`, `.endMean_all`), exactly
@@ -642,9 +656,10 @@ in a play, `n` at least the number of actions in a situation, and `C` as in the 
 * **Several overseers.** Each of them has orders of their own (`HierOverseer`). For every function
   of the list of their losses, so for the first three charges of Section 9.2, exactly one behaviour
   follows the rule (`HierProposal.overseers_exactly_one`). With each loss charged for itself, or
-  only the greatest one, `M_o` is at the end on average at most `M_o(s) + k·C/b_o`, if no hand-over
-  raises it on average (`HierProposal.play_overseer`, `.le_charges`). The versions "one is enough"
-  and "together" are defined in rounds only.
+  only the greatest one, `M_o` is at the end on average at most `M_o(s) + k·C/b_o`, if some action
+  keeps everything in every situation, if no level is above the present value, and if no hand-over
+  raises `M_o` on average (`HierProposal.play_overseer`, `.le_charges`). The versions "one is
+  enough" and "together" are defined in rounds only.
 * **Several principals** (`HierServed`). With one number for all, and with a lottery, exactly one
   behaviour follows the rule (`HierProposal.serves_exactly_one`, `.lot_exactly_one`), and over a
   play the restraints cost on average at most `k·(C + log n)` (`HierProposal.serves_play`,

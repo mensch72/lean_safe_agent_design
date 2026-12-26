@@ -398,7 +398,7 @@ with positive probability, or else it leads to situations of lower rank only (`.
   for good; outside `V_L = 15`, and staying for ever would give `V_L = 1` **[by hand]**. With `β =
   2η` and a discount of `13/16` per move, exactly three policies are consistent: it stays with
   chance `4/5`, `25/26` or `64/65`. In the room `V_L` is then `15/2`, `3` or `15/8`
-  (`EndlessExample.steady_iff`, `.steady_home`). A robot that will leave soon has less reason to
+  (`EndlessExample.steady_iff`, `.steady_value`). A robot that will leave soon has less reason to
   stay now;
 * plays that are cut off after `n` moves have an end, so there the rule can be computed from the
   numbers that are assumed at the cut (`OpenHier.CutRun`). If the numbers have limits as `n` grows,
@@ -407,14 +407,15 @@ with positive probability, or else it leads to situations of lower rank only (`.
   cut leads to `15/8`, any value above 3 to `15/2`, and 3 to 3 (`cut_low`, `cut_high`,
   `cut_middle`);
 * a limit need not exist, not even where exactly one policy is consistent. Here the human in the
-  room wants that the robot does them a favour and leaves; so their power in the room is the greater
-  the more likely the robot is to leave, and the greater this power, the more reason the robot has
-  to stay. With `β = 2η` and the right value at the cut the robot leaves with chance `1/5`, `4/5`,
-  `1/5`, `4/5`, … as `n` grows (`EndlessSwing.swing`, `.no_limit`), and exactly one policy is
-  consistent (`EndlessSwing.exactly_one`);
-* exactly one policy is consistent if `β ≤ η`, if all moves from a situation take the same time, and
-  if the robot has no hand in what the humans can reach with the move, so that their power does not
-  depend on the robot's policy (`steady_exactly_one`, `Trial/Rules/EndlessRuleOne.lean`). The first
+  room can reach something only by a favour that the robot does them when it leaves; so their power
+  in the room is the greater the more likely the robot is to leave, and the greater this power, the
+  more reason the robot has to stay. With `β = 2η` and the right value at the cut the robot leaves
+  with chance `1/5`, `4/5`, `1/5`, `4/5`, … as `n` grows (`EndlessSwing.swing`, `.no_limit`), and
+  exactly one policy is consistent (`EndlessSwing.exactly_one`);
+* let the numbers `V_h` be finite whatever the robot does. Then exactly one policy is consistent if
+  `β ≤ η`, if all moves from a situation take the same time, not 0, and if the robot has no hand in
+  what the humans can reach with the move, so that their power does not depend on the robot's policy
+  (`steady_exactly_one`, `Trial/Rules/EndlessRuleOne.lean`). The first
   condition cannot be weakened: for all numbers of the metric with `β > η` there are data that meet
   the other two conditions, and three consistent policies (`EndlessThree.three_of_lt`). The third
   cannot be left out: suppose that the human in the room can reach something only with the robot's
@@ -422,10 +423,10 @@ with positive probability, or else it leads to situations of lower rank only (`.
   reason the robot has to stay and help; so a habit of helping keeps itself up, and so does a habit
   of leaving. With `β = η` three policies are consistent there (`EndlessHelp.three`).
 
-So where situations recur the note's rule needs one more sentence that tells which consistent policy
-is meant, and cutting the plays off later and later does not always single one out. Open: whether
-`steady_exactly_one` holds when moves from a situation take different times; and the same questions
-for the rule of `notes/proposed-rule.md`.
+So where situations recur the note's rule may need one more sentence that tells which consistent
+policy is meant, and cutting the plays off later and later does not always single one out. Open:
+whether `steady_exactly_one` holds when moves from a situation take different times; and the same
+questions for the rule of `notes/proposed-rule.md`.
 
 ## 8. What is open
 
