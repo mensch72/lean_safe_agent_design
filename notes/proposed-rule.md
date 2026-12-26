@@ -92,6 +92,7 @@ expected value ends up in it. Here the state holds the level, and that guarantee
 | | negligence (`Proposal.harmNegligence`): the risk less the least risk of an action at `s` | no |
 | | for several harms: reading 1 one by one or together (Section 9.1) | no |
 | several overseers | five ways to charge for what they lose (Section 9.2) | no, if the levels do not |
+| several principals | one sum, the worst off first, or a lottery (Section 9.3) | no |
 
 `V(s)` is the least probability of harm that the robot can still reach from `s`. `H(s)` is the
 probability of harm if the robot goes on with its rule. So reading 1 asks: how much of the chance to
@@ -395,7 +396,7 @@ contributions in reading 1 (`HierProposal.predicted_degree`). The mean of this s
 avoidable part of the chance of harm: `P_s(harm) = V(s) + E Σ_t ρ(s_t, a_t)` for every behaviour of
 the robot (`HierProposal.harmChance_eq_sum`, `Trial/Rules/HierSum.lean`).
 
-## 9. Several harms, several overseers
+## 9. Several harms, several overseers, several principals
 
 The model is the one in rounds of Section 3.
 
@@ -542,15 +543,94 @@ Let `C` be the budget of one choice, and let some action keep everything at ever
   (`Held.play_steer`). A single overseer may lose everything there, as the first row of the table
   shows.
 
+### 9.3 Several principals
+
+Files: `Trial/Rules/Principals*.lean`.
+
+The robot is to assist several people `i` at once. First one choice. Let `Q_i(a)` be what action `a`
+is worth for person `i`. If the robot served person `i` alone, it would act by `π_i(a) ∝ exp(α_i
+Q_i(a))`. Three rules for all of them together stand side by side.
+
+| version | rule |
+|---|---|
+| one sum (`sumRule`) | `π(a) ∝ exp(∑_i α_i Q_i(a))` |
+| the worst off first (`worstRule`) | `π(a) ∝ exp(α W(a))` with `W(a) = −(1/ξ) log₂ ∑_i ω_i 2^(−ξ Q_i(a))`, the mean over persons in the published note's metric of power; player `i` stands for `ω_i` humans, and for `ξ > 0` the worse off count more |
+| a lottery (`lotteryRule`) | `π(a) = ∑_i w_i π_i(a)`, as if a lot with chances `w_i` decided whom the robot serves |
+
+**By axioms**, if there are at least three actions **[Lean]**:
+
+| version | holds exactly for | theorem |
+|---|---|---|
+| one sum, `α_i ≥ 0` | positive rules in which the other actions do not matter for the ratio of two probabilities (`AxiomD4`), what is at least as good for everybody is at least as probable (`AllAgree`), and a number that is added to all values of one person changes nothing (`NoZero`) | `sum_iff` |
+| the worst off first, `α > 0`, `ξ ≠ 0` | positive rules with `AxiomD4` that do not read the names of the actions (`AxiomD2`), in which a player may be split into two (`SplitFree`), a further person with the same value in all actions does not change which of two actions is more probable (`OthersFree`), an amount that is added to all values of everybody changes nothing (`AllRaised`), and added to those of one action only it makes this action more probable (`RaiseCounts`) | `worst_iff` |
+| a lottery, all `α_i ≠ 0` | rules in which the probability of an action reads only the probabilities that the rules of the single persons give this action (`ReadsOwn`) | `lottery_iff` |
+
+The first idea, `AxiomD4`, and the last one, `ReadsOwn`, hold together only if one person decides
+alone (`one_decides_iff` **[Lean]**).
+
+**What people can gain by exaggerating.** The robot learns the values from what people say or do. So
+it matters what a person can reach by saying something else, and what is assured to them whatever
+the others say. The table is for positive factors, sizes and weights, weights that add up to 1, `ξ >
+0`, and at least two persons **[Lean]**.
+
+| property | one sum | worst off first | lottery |
+|---|---|---|---|
+| what is at least as good for everybody is at least as probable (`AllAgree`) | yes | yes | yes |
+| a number added to all values of one person changes nothing (`NoZero`) | yes | no | yes |
+| the other actions do not matter for the ratio of two probabilities (`AxiomD4`) | yes | yes | no |
+| an action's probability reads only the single persons' probabilities for it (`ReadsOwn`) | no | no | yes |
+| whatever person `i` says, no probability rises by more than `w_i` (`SmallSay`) | no | no | yes |
+| person `i` can bring the probability of any action as near to 1 as they like (`CanTakeOver`) | yes | yes | no |
+| of what person `i` would get above their worst action if served alone, they get at least the share `w_i` (`Assured`) | no | no | yes |
+
+With the worst off first a person takes over by saying that every other action is a disaster for
+them (`worst_takeOver`), and the zero of a single person's scale matters (`worst_not_noZero`). No
+rule assures anybody of a share if somebody else can take over (`takeOver_not_assured`).
+
+**A compromise.** Two persons, three actions with the values `(1, 0)`, `(0, 1)` and `(m, m)`, where
+`1/2 < m < 1`: the third one is nearly the best for both. If the robot assists more and more firmly,
+its probability goes to 1 with one sum and with the worst off first, and to 0 with the lottery
+(`compromise`, `worst_compromise` **[Lean]**; equal factors and sizes, any weights).
+
+**In the rule.** In the model of Section 3 every person has a gain, a discount factor and a present
+goal of their own (`Served`). The belief is one for all: a type says of every person what they want.
+For person `i` alone an action is worth `x_i(s,a) = α_i Q_i(s,a) − β_i (y_i(s) − G_i(s,a))⁺`
+(`Proposal.worth`). The restraints for long-term power, for the overseer and for harm are the same
+for all; call their price `cost(s,a)`. Two definitions cover all versions:
+
+* `Proposal.ServesAll`: `π(a ∣ s) ∝ exp(W(x_1, …, x_k) − cost(s,a))` with any function `W`, so also
+  with the sum and with the mean that puts the worst off first;
+* `Proposal.ServesByLot`: `π(a ∣ s) = ∑_i w_i π_i(a ∣ s)`, where `π_i` is what the rule for person
+  `i` alone gives at this state, if the robot later goes on as it really does.
+
+What holds **[Lean]**:
+
+* With each of them exactly one behaviour follows the rule, if the references read later choices
+  only (`serves_exactly_one`, `lot_exactly_one`).
+* With the sum, one discount factor and no goals to be met, several principals are one principal
+  whose gain is the sum of theirs with the factors `α_i` (`servesAll_sum_iff`).
+* Let some action of every state cost nothing, and let no other action be worth more than `C_i` more
+  to person `i`. Then the restraints cost on average at most `C + log N` in one choice, with `C =
+  ∑_i C_i` for the sum, `C = max_i C_i` for the worst off first (sizes `ω_i` as above) and `C = ∑_i
+  w_i C_i` for the lottery (`serves_cost_le` with `sum_le_add`, `worst_le_add`; `lot_cost_le`). A
+  number whose expected rise above its present value costs at least `K` a unit rises on average by
+  at most `k·(C + log N)/K` in `k` choices (`play_charged`).
+
+The facts on exaggerating speak of one choice whose later behaviour is given. What a person can gain
+over a whole play is open: what they say also changes how the robot goes on later. Shortfalls of the
+goals of several persons are losses of several people, so the three ways to charge them in Section
+9.2 and their axioms fit them, too.
+
 ## 10. Open, and for review
 
 * **[open]** Which version of `r`, `m` and `ρ`, and which strengths: nothing is chosen.
 * **[open]** With the own values: which sentence is to pick one of several solutions. Several
   sentences do (Section 6); none is chosen.
-* **[open]** Several principals. Several harms with the readings that ask what the humans may do;
-  several harms or overseers on a hierarchy of models. Situations that recur: for the rule of the
-  published note some policy is consistent there, and there may be several
-  (`notes/weighted-metric.md`, Section 7.1); for the rule of this note the question is open.
+* **[open]** Several harms with the readings that ask what the humans may do; several harms,
+  overseers or principals on a hierarchy of models. Several principals: what a person can gain by
+  exaggerating over a whole play. Situations that recur: for the rule of the published note some
+  policy is consistent there, and there may be several (`notes/weighted-metric.md`, Section 7.1);
+  for the rule of this note the question is open.
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set
@@ -568,7 +648,10 @@ Let `C` be the budget of one choice, and let some action keep everything at ever
   `OpenHier.play`, `.worst`, `.helped`, `.riskRise`, `Reactions.Predicts`), the play on a hierarchy
   as one in rounds (`OpenHier.rounds`, `.playTree`, `.choicesTo`), what the robot is charged with
   for several harms (`Proposal.AddsUp`, `.LeastFree`, `.FreeFor`, `Harms`, `totalDamage`,
-  `Proposal.chargeEach`, `.chargeAll`, `.conflictOf`, `.NoInfluence`), and the measures for several
+  `Proposal.chargeEach`, `.chargeAll`, `.conflictOf`, `.NoInfluence`), the measures for several
   overseers (`Proposal.unpreventedBy`, `.unpreventedAny`, `.unpreventedTogether`, `.groupLaws`) and
   the axioms on the losses of several people (`SumsUp`, `Splits`, `OnlyGreatest`, `OneWay`,
-  `SeesEach`).
+  `SeesEach`), and several principals (`sumRule`, `worstRule`, `lotteryRule`, `Served`,
+  `Proposal.worth`, `.ServesAll`, `.ServesByLot`) with the axioms on them (`AllAgree`, `NoZero`,
+  `ReadsOwn`, `SplitFree`, `OthersFree`, `AllRaised`, `RaiseCounts`, `SmallSay`, `CanTakeOver`,
+  `Assured`).

@@ -22,7 +22,7 @@ old rule holds for the new one.
   `Held.play_sum` for a number per choice).
 
 Uses: several overseers (`Trial/Rules/Overseers.lean`), several principals
-(`Trial/Rules/Principals.lean`).
+(`Trial/Rules/PrincipalsRule.lean`).
 
 **Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/

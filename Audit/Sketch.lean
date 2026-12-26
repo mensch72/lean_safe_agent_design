@@ -793,6 +793,10 @@ import Trial.Rules.Overseers
 import Trial.Rules.OverseersExample
 import Trial.Rules.OverseersGroup
 import Trial.Rules.PlayBounds
+import Trial.Rules.Principals
+import Trial.Rules.PrincipalsRule
+import Trial.Rules.PrincipalsSay
+import Trial.Rules.PrincipalsWorst
 import Trial.Rules.Proposal
 import Trial.Rules.ProposalBounds
 import Trial.Rules.ProposalBoundsParts

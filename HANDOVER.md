@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 08:09 UTC)
+## Resume here (26 December 2026, 08:17 UTC)
 
-- **State.** `main` is at merge batch 69 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 70 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -20,20 +20,15 @@ Keep this file current: update it whenever the state changes, and push.
 - **Running**, at most three agents at a time: none at present. The main session: the summary of the
   night was sent to the user at 05:48 UTC, with the PDF of the paper draft and the reading list;
   when the user writes, two decisions follow, one at a time in question boxes (publish the section
-  without goals in the note; one paper or several). In work, not merged yet: the rule of
-  `notes/proposed-rule.md` with several principals. Four files are written and proved in the main
-  checkout (`Trial/Rules/Principals.lean`, `PrincipalsSay.lean`, `PrincipalsWorst.lean`,
-  `PrincipalsRule.lean`): at one choice one sum of all values, the worst off first, or a lottery
-  between the rules of the single persons, each singled out by axioms; what a person can gain by
-  exaggerating and what everybody is assured of; and all of them in the model of the note, with
-  exactly one behaviour and bounds. Next come two more facts for the table of properties, the
-  section of the note (9.3), the registers and the merge as batch 70. The helper sessions A and B
-  are idle. After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog"
-  starts the main session again; it is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) The rule of `notes/proposed-rule.md` with several principals, and
-  several harms on hierarchies (Section 10 there), in Lean, in the note and in the paper draft. (2)
-  The open questions of `notes/weighted-metric.md`, Section 7.1, and the same for the rule of
-  `notes/proposed-rule.md`; the open points of `notes/goal-free.md` and
+  without goals in the note; one paper or several). The results of batches 65 to 67 are in the
+  private paper draft. In work: several harms on hierarchies of models; then the results of batches
+  68 to 70 go into the paper draft. The helper sessions A and B are idle. After a usage limit the
+  container is new: the hourly scheduled task "Wave 12 watchdog" starts the main session again; it
+  is to follow the minute of the resets if that moves.
+- **Next, in this order.** (1) The rule of `notes/proposed-rule.md` with several harms on
+  hierarchies (Section 10 there), in Lean and in the note; then several harms, overseers and
+  principals in the paper draft. (2) The open questions of `notes/weighted-metric.md`, Section 7.1,
+  and the same for the rule of `notes/proposed-rule.md`; the open points of `notes/goal-free.md` and
   `notes/constrained-rules.md`. (3) Task 6.6: the other readings of entities as players.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
@@ -71,7 +66,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 69 below.
+  of the merge batches 1 to 70 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -1026,6 +1021,16 @@ Keep this file current: update it whenever the state changes, and push.
   (`OverseersGroup.lean`). Exactly one behaviour and bounds over a play for each (`Overseers.lean`);
   two overseers and a switch, with a table of what each version notices (`switch_table`). The rule
   with a further cost in general: `ProposalPlus.lean`. `notes/proposed-rule.md`, Section 9.2.
+- **Merge batch 70 (26 December, GATE-OK at 08:17 UTC): the rule with several principals, in three
+  versions.** At one choice: one sum of all values, the worst off first (the mean over persons of
+  the note's metric), or a lottery between the rules of the single persons. Each is singled out by
+  axioms (`sum_iff`, `worst_iff`, `lottery_iff`); the idea behind the first two and the idea behind
+  the lottery hold together only if one person decides alone (`one_decides_iff`). With the sum and
+  with the worst off first everybody can take over by exaggerating; with the lottery nobody's say
+  exceeds their weight, and everybody is assured of their share, but a compromise that is nearly the
+  best for both of two persons loses all its probability if the robot assists firmly
+  (`PrincipalsSay.lean`, `PrincipalsWorst.lean`). In the model of the note: exactly one behaviour
+  for each version, and bounds (`PrincipalsRule.lean`). `notes/proposed-rule.md`, Section 9.3.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
