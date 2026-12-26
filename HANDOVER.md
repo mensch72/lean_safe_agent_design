@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 09:15 UTC)
+## Resume here (26 December 2026, 09:24 UTC)
 
 - **State.** `main` is at merge batch 71 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -25,19 +25,25 @@ Keep this file current: update it whenever the state changes, and push.
   the notes; a private review page for the user on the first package (the published metric, by
   axioms that name no goal: 123 definitions put into 30 decisions, each with the other possible
   reading). Where the page is, how it is made and where the answers are: the private
-  `drafts/review/README.md`. In work: batch 72, which gives every argument of `Trial/` and of
-  `SafeAgents/` (without the frozen core) its explanation: 20,606 were missing, all are written into
-  545 files, only comments have changed; the long build runs in the main checkout.
+  `drafts/review/README.md`. A map of `Trial/` (`Trial/MAP.md`, written by `tools/map/map.py`): 962
+  modules under 47 topics, each topic with its question, its main theorems and what to read first;
+  132 modules hold the 673 definitions that the 58 main theorems use (earlier entries say 53
+  theorems; that was a miscount); the map also lists 61 groups of definitions with the same body.
+  The commit gate now asks for exactly one topic for every module. `Trial/README.md` is short now;
+  its old table is the history `Trial/REGISTER.md` and is not continued. In work: batch 72, which
+  gives every argument of `Trial/` and of `SafeAgents/` (without the frozen core) its explanation:
+  20,606 were missing, all are written into 545 files, only comments have changed; the long build
+  runs in the main checkout.
 - **Next, in this order.** (1) Read the user's answers on the review page; an objection reopens the
   definition. (2) Batch 72: when the build of the main checkout is through, link its files into the
   gate worktree, assemble, gate, merge. (3) `summary.md` of the browser and the counts of
-  `check_argdocs.py` from a new dump; a map of `Trial/`, with superseded and unused modules marked
-  (663 of 953 modules are used by none of the 53 main theorems). (4) Review pages for the next
-  packages: the same metric with goals; situations and Klyubin's empowerment; the note's rule; the
-  proposed rule in rounds and on hierarchies. (5) Definitions that the user has approved move from
-  `Trial/` to the library, with their proofs. (6) Only then new theorems: a level for the present
-  goal that is handed on from choice to choice (`notes/proposed-rule.md`, Section 4, "Well enough"),
-  and the open points of that note.
+  `check_argdocs.py` from a new dump; definitions that stand twice in `Trial/` become one (the
+  section "Same definition, two names" of the map). (4) Review pages for the next packages: the same
+  metric with goals; situations and Klyubin's empowerment; the note's rule; the proposed rule in
+  rounds and on hierarchies. (5) Definitions that the user has approved move from `Trial/` to the
+  library, with their proofs. (6) Only then new theorems: a level for the present goal that is
+  handed on from choice to choice (`notes/proposed-rule.md`, Section 4, "Well enough"), and the open
+  points of that note.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,

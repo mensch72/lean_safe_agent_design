@@ -4,6 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.elan/bin:$PATH"
+python3 tools/map/map.py --topics   # every module of Trial/ has exactly one topic
 log=$(mktemp -d)
 LEAN_NUM_THREADS=2 lake build > "$log/build.log" 2>&1 || { grep -A8 "error" "$log/build.log" | head -30; exit 1; }
 LEAN_NUM_THREADS=2 lake build Trial Audit > "$log/audit.log" 2>&1 || { grep -A8 "error" "$log/audit.log" | head -30; exit 1; }
