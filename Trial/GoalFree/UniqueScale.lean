@@ -47,6 +47,7 @@ variable {R : AddSubsemigroup ℝ} {ψ : ℝ → ℝ}
 
 /-- adding a value acts on the scale as an affine map.
 
+* `h`, `hx`, `hk`: `GoalFree.ScaleData R ψ`; `x ∈ R`; `k ∈ R`
 * `R`, `ψ`: the values and the scale (implicit), with `h`: their laws
 * `x`, `k`: two values (implicit), with `hx`, `hk`: they are in `R`
 
@@ -93,6 +94,7 @@ theorem ScaleData.shift (h : ScaleData R ψ) {x k : ℝ} (hx : x ∈ R) (hk : k 
 
 /-- the equation of the scale: `ψ(x + k) = ψ x + ψ k + θ ψ x ψ k` with `θ = ψ 2 − 2`.
 
+* `h`, `hx`, `hk`: `GoalFree.ScaleData R ψ`; `x ∈ R`; `k ∈ R`
 * `R`, `ψ`: the values and the scale (implicit), with `h`: their laws
 * `x`, `k`: two values (implicit), with `hx`, `hk`: they are in `R`
 
@@ -111,6 +113,9 @@ theorem ScaleData.law (h : ScaleData R ψ) {x k : ℝ} (hx : x ∈ R) (hk : k �
 
 /-- an additive, nondecreasing function on the values that is 1 at 1 is the identity.
 
+* `hR`, `hm`, `ha`, `h1`: `1 ∈ R`; `MonotoneOn χ ↑R`; `∀ x ∈ R, ∀ y ∈ R, χ (x + y) = χ x + χ y`; `χ
+  1 = 1`
+* `hx`: `x ∈ R`
 * `R`: the values (implicit), with `hR`: 1 is one of them
 * `χ`: the function (implicit), with `hm`: nondecreasing on `R`, `ha`: additive on `R`, `h1`: 1 at 1
 * `x`: a value (implicit), with `hx`: it is in `R`
@@ -129,6 +134,7 @@ theorem eq_id_of_add {χ : ℝ → ℝ} (hR : (1 : ℝ) ∈ R) (hm : MonotoneOn 
 
 /-- **the scale is linear or exponential.**
 
+* `h`: `GoalFree.ScaleData R ψ`
 * `R`, `ψ`: the values and the scale (implicit), with `h`: their laws
 
 The result: `ψ x = x` for all values `x`, or there are `l ≠ 0` and `a ≠ 0` with

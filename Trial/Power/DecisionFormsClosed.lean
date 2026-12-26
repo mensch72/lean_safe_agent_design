@@ -46,6 +46,8 @@ def PairZero (r : DecisionRule ℝ A) (x y : ℝ) : Prop :=
 
 /-- With (D4) a zero between two costs is a zero at every menu with both.
 
+* `hr`, `h4`, `hm`, `ha`: `r.IsRule`; `AxiomD4 costs r`; `IsMenu costs l c`; `a ∈ l`
+* `hb`, `hab`: `b ∈ l`; `a ≠ b`
 * `A`: the actions
 * `r`: the rule, with the laws of a rule (`hr`) and (D4) (`h4`)
 * `l`, `c`: a menu (`hm`)
@@ -67,6 +69,8 @@ theorem PairZero.actProb_eq_zero {r : DecisionRule ℝ A} (hr : r.IsRule) (h4 : 
 /-- With (D2) and (D4) a zero at a menu, next to an action that is not a zero, is a zero between
 the two costs.
 
+* `h2`, `h4`, `hm`, `ha`: `AxiomD2 costs r`; `AxiomD4 costs r`; `IsMenu costs l c`; `a ∈ l`
+* `hb`, `hab`: `b ∈ l`; `a ≠ b`
 * `A`: the actions
 * `r`: the rule, with the laws of a rule (`hr`), (D2) (`h2`) and (D4) (`h4`)
 * `l`, `c`: a menu (`hm`)
@@ -88,6 +92,7 @@ theorem pairZero_of_actProb {r : DecisionRule ℝ A} (h2 : AxiomD2 costs r) (h4 
 
 /-- Three different actions with three given costs form a menu, whose probabilities add up to 1.
 
+* `hr`, `hx`, `hw`, `hy`: `r.IsRule`; `0 < x`; `0 < w`; `0 < y`
 * `A`: the actions
 * `hA`: there are three different actions
 * `r`: the rule, with the laws of a rule (`hr`)
@@ -120,6 +125,8 @@ theorem exists_triple (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z) {r :
 
 /-- **A zero stays when the higher cost grows**, with at least three actions.
 
+* `hr`, `h2`, `h4`, `h6`: `r.IsRule`; `AxiomD2 costs r`; `AxiomD4 costs r`; `AxiomD6 costs id r`
+* `hx`, `hy`, `hyy`: `0 < x`; `0 < y`; `y ≤ y'`
 * `A`: the actions
 * `hA`: there are three different actions
 * `r`: the rule, with the laws of a rule (`hr`), (D2), (D4) and (D6) (`h2`, `h4`, `h6`)
@@ -141,6 +148,8 @@ theorem PairZero.mono (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z) {r :
 
 /-- **A zero splits at every cost**, with at least three actions.
 
+* `hr`, `h2`, `h4`, `hx`: `r.IsRule`; `AxiomD2 costs r`; `AxiomD4 costs r`; `0 < x`
+* `hw`, `hy`: `0 < w`; `0 < y`
 * `A`: the actions
 * `hA`: there are three different actions
 * `r`: the rule, with the laws of a rule (`hr`), (D2) and (D4) (`h2`, `h4`)
@@ -161,6 +170,7 @@ theorem PairZero.split (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z) {r 
 
 /-- A rule without (D3) has a zero between two costs.
 
+* `hr`, `h2`, `h4`, `h6`: `r.IsRule`; `AxiomD2 costs r`; `AxiomD4 costs r`; `AxiomD6 costs id r`
 * `A`: the actions
 * `r`: the rule, with the laws of a rule (`hr`), (D2), (D4) and (D6) (`h2`, `h4`, `h6`)
 * `h3`: (D3) fails
@@ -192,6 +202,8 @@ theorem exists_pairZero {r : DecisionRule ℝ A} (hr : r.IsRule) (h2 : AxiomD2 c
 /-- A property of positive numbers that passes to larger ones and to halves, and holds once, holds
 always.
 
+* `d`: a number
+* `h0`, `h`: `0 < d₀`; `N d₀`
 * `N`: the property
 * `hup`: it passes to larger numbers
 * `hhalf`: it passes from `d + d` to `d`
@@ -215,6 +227,7 @@ theorem all_of_halves {N : ℝ → Prop} (hup : ∀ d d' : ℝ, 0 < d → d ≤ 
 
 /-- With (D5) a zero between two costs is one between the costs times a common factor.
 
+* `h5`, `hx`, `hy`, `hk`: `AxiomD5 r`; `0 < x`; `0 < y`; `0 < k`
 * `A`: the actions
 * `r`: the rule, with (D5) (`h5`)
 * `x`, `y`: two positive costs (`hx`, `hy`)
@@ -239,6 +252,8 @@ theorem PairZero.scale {r : DecisionRule ℝ A} (h5 : AxiomD5 r) {x y k : ℝ} (
 
 /-- With (D5′) a zero between two costs is one between the costs plus a common summand.
 
+* `h5`, `hx`, `hy`, `hxt`: `AxiomD5Shift r`; `0 < x`; `0 < y`; `0 < x + t`
+* `hyt`: `0 < y + t`
 * `A`: the actions
 * `r`: the rule, with (D5′) (`h5`)
 * `x`, `y`: two positive costs (`hx`, `hy`)
@@ -264,6 +279,9 @@ theorem PairZero.shift {r : DecisionRule ℝ A} (h5 : AxiomD5Shift r) {x y t : �
 
 /-- **With (D5) one zero gives zeros between any two costs.**
 
+* `x`, `y`: a number
+* `hr`, `h2`, `h4`, `h5`: `r.IsRule`; `AxiomD2 costs r`; `AxiomD4 costs r`; `AxiomD5 r`
+* `h6`, `hx₀`, `hy₀`, `h`: `AxiomD6 costs id r`; `0 < x₀`; `x₀ < y₀`; `PairZero r x₀ y₀`
 * `A`: the actions
 * `hA`: there are three different actions
 * `r`: the rule, with the laws of a rule (`hr`), (D2), (D4), (D5), (D6) (`h2`, `h4`, `h5`, `h6`)
@@ -301,6 +319,9 @@ theorem PairZero.all_of_scale (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠
 
 /-- **With (D5′) one zero gives zeros between any two costs.**
 
+* `x`, `y`: a number
+* `hr`, `h2`, `h4`, `h5`: `r.IsRule`; `AxiomD2 costs r`; `AxiomD4 costs r`; `AxiomD5Shift r`
+* `h6`, `hx₀`, `hy₀`, `h`: `AxiomD6 costs id r`; `0 < x₀`; `x₀ < y₀`; `PairZero r x₀ y₀`
 * `A`: the actions
 * `hA`: there are three different actions
 * `r`: the rule, with the laws of a rule (`hr`), (D2), (D4), (D5′), (D6) (`h2`, `h4`, `h5`, `h6`)
@@ -327,6 +348,7 @@ theorem PairZero.all_of_shift (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠
 
 /-- **Zeros between any two costs leave the least cost with uniform ties.**
 
+* `hr`, `h4`, `h6`: `r.IsRule`; `AxiomD4 costs r`; `AxiomD6 costs id r`
 * `A`: the actions
 * `r`: the rule, with the laws of a rule (`hr`), (D4) and (D6) (`h4`, `h6`)
 * `h`: there is a zero between any two costs
@@ -458,6 +480,7 @@ theorem uniformForm_closed_iff (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b �
 /-- **The least cost with uniform ties is the limit of the power laws** for `β → ∞`, at every menu
 of positive costs.
 
+* `hm`, `ha`: `IsMenu costs l c`; `a ∈ l`
 * `A`: the actions
 * `l`, `c`: a menu (`hm`)
 * `a`: an available action (`ha`)

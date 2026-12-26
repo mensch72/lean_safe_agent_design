@@ -57,7 +57,10 @@ structure TickSit.RelabelledAlong (σ σ' : TickSit K) (ρ : σ.S.Relabelling σ
   /-- the event times are kept -/
   event : ∀ x, σ'.τ (f x) = σ.τ x
 
-/-- the situation without its times -/
+/-- the situation without its times
+
+* `K`: the type of the values (implicit)
+* `σ`: a situation of the Tick domain -/
 private def TickSit.smOf (σ : TickSit K) : SemiMarkovSit K where
   S := σ.S
   X := σ.X
@@ -70,7 +73,14 @@ private def TickSit.smOf (σ : TickSit K) : SemiMarkovSit K where
   start := σ.start
   π := σ.π
 
-/-- the situations without their times correspond -/
+/-- the situations without their times correspond
+
+* `K`: the type of the values (implicit)
+* `σ`, `σ'`: a situation of the Tick domain (implicit)
+* `ρ`: the relabelling of the signatures (implicit)
+* `γ`: the bijection of the goal labels (implicit)
+* `f`: the bijection of the states (implicit)
+* `hr`: an element of `σ.RelabelledAlong σ' ρ γ f` -/
 private theorem TickSit.RelabelledAlong.smOf {σ σ' : TickSit K} {ρ : σ.S.Relabelling σ'.S}
     {γ : σ.Γ ≃ σ'.Γ} {f : σ.X ≃ σ'.X} (hr : σ.RelabelledAlong σ' ρ γ f) :
     SemiMarkovSit.RelabelledAlong σ.smOf σ'.smOf ρ γ f :=
@@ -92,6 +102,9 @@ theorem TickSit.RelabelledAlong.timed {σ σ' : TickSit ℝ} {ρ : σ.S.Relabell
 
 /-- the pairs (value, number of time units) of the image of a list of states
 
+* `f`: a map of the states
+* `l`: a list of states
+* `ht`: `∀ (x : X), t' (f x) = t x`
 * `K`: the type of the values
 * `X`, `X'`: the states, with `f`: a map between them
 * `v`, `v'`: the values, with the last hypothesis: `v' (f x) = v x` at the listed states
@@ -201,6 +214,7 @@ def TickAxiomRelabelL (L : LPObject K) : Prop :=
 /-- **(C1c) forces invariance under relabelling of the capability on the Tick domain**: the law
 of the hitting time is the same in the two situations.
 
+* `hC`: `AxiomC1cTick C`
 * `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order
 * `C`: the capability object, with `hC`: (C1c) for `C` on the Tick domain
 
@@ -213,6 +227,7 @@ theorem tickAxiomRelabelC_of_axiomC1cTick {C : GACObject K} (hC : AxiomC1cTick C
 
 /-- **(I1a) carries invariance under relabelling from level C to level I on the Tick domain**.
 
+* `hC`, `hI`: `TickAxiomRelabelC C`; `AxiomI1aTick C I`
 * `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order
 * `C`: the capability object, with `hC`: it is invariant under relabelling
 * `I`: the individual power object, with `hI`: (I1a) for `C`, `I` on the Tick domain
@@ -258,6 +273,8 @@ theorem tickAxiomRelabelI_of_axiomI1aTick {C : GACObject K} {I : IPObject K}
 /-- **an aggregate that depends on the profile of individual powers only carries invariance
 under relabelling from level I to level P on the Tick domain**.
 
+* `hI`: `TickAxiomRelabelI I`
+* `hP`: `∀ (m : Multiset K) (v v' : K), TickPPAt I P m v → TickPPAt I P m v' → v = v'`
 * `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order
 * `I`: the individual power object, with `hI`: it is invariant under relabelling
 * `P`: the aggregate object, with `hP`: equal realised profiles (`TickPPAt`) give equal values
@@ -277,6 +294,7 @@ theorem tickAxiomRelabelP_of_profile {I : IPObject K} {P : PPObject K}
 /-- **a sum form at level P is invariant under relabelling on the Tick domain** when the
 individual power is.
 
+* `hI`, `hP`: `TickAxiomRelabelI I`; `TickPPSumForm I P f F`
 * `I`: the individual power object over ℝ, with `hI`: it is invariant under relabelling
 * `P`: the aggregate object over ℝ
 * `f`, `F`: the inner and the outer function, with `hP`: the sum form `P = F(Σ f(I))`
@@ -290,6 +308,7 @@ theorem tickAxiomRelabelP_of_ppSumForm {I : IPObject ℝ} {P : PPObject ℝ} {f 
 /-- **(T1-w) carries invariance under relabelling from level P to level T on the Tick domain**:
 the pairs (aggregate, number of time units) along a play and its image are equal.
 
+* `hP`, `hT`: `TickAxiomRelabelP P`; `AxiomT1w P T`
 * `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order
 * `[IsStrictOrderedRing K]`: the order and the operations are compatible
 * `P`: the aggregate object, with `hP`: it is invariant under relabelling
@@ -312,6 +331,7 @@ theorem tickAxiomRelabelT_of_axiomT1w [IsStrictOrderedRing K] {P : PPObject K} {
 
 /-- a capability invariant under relabelling on the SemiMarkov domain is so on the Tick domain
 
+* `h`: `SMAxiomRelabelC C`
 * `C`: the capability object over ℝ, with `h`: it is invariant on the SemiMarkov domain
 
 The result is `TickAxiomRelabelC C`. -/
@@ -322,6 +342,7 @@ theorem SMAxiomRelabelC.tick {C : GACObject ℝ} (h : SMAxiomRelabelC C) : TickA
 /-- an individual power invariant under relabelling on the SemiMarkov domain is so on the Tick
 domain
 
+* `h`: `SMAxiomRelabelI I`
 * `I`: the individual power object over ℝ, with `h`: it is invariant on the SemiMarkov domain
 
 The result is `TickAxiomRelabelI I`. -/
@@ -332,6 +353,7 @@ theorem SMAxiomRelabelI.tick {I : IPObject ℝ} (h : SMAxiomRelabelI I) : TickAx
 /-- an aggregate invariant under relabelling on the SemiMarkov domain is so on the Tick domain,
 whose situations have unit weights
 
+* `h`: `SMAxiomRelabelP P`
 * `P`: the aggregate object over ℝ, with `h`: it is invariant on the SemiMarkov domain
 
 The result is `TickAxiomRelabelP P`. -/
@@ -342,6 +364,7 @@ theorem SMAxiomRelabelP.tick {P : PPObject ℝ} (h : SMAxiomRelabelP P) : TickAx
 /-- a trajectory-specific power invariant under relabelling on the SemiMarkov domain is so on
 the Tick domain
 
+* `h`: `SMAxiomRelabelT T`
 * `T`: the trajectory-specific object over ℝ, with `h`: it is invariant on the SemiMarkov domain
 
 The result is `TickAxiomRelabelT T`. -/
@@ -352,6 +375,7 @@ theorem SMAxiomRelabelT.tick {T : TPObject ℝ} (h : SMAxiomRelabelT T) : TickAx
 /-- a long-term power invariant under relabelling on the SemiMarkov domain is so on the Tick
 domain
 
+* `h`: `SMAxiomRelabelL L`
 * `L`: the long-term object over ℝ, with `h`: it is invariant on the SemiMarkov domain
 
 The result is `TickAxiomRelabelL L`. -/

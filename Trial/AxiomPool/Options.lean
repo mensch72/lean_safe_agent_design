@@ -41,6 +41,7 @@ variable {Ω : Type} [Fintype Ω]
 /-- **a menu that is no worse for any goal gives no less power.** The set of the goals that count is
 a part of the axiom: the smaller it is, the more the axiom asks.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `U`: the goals that count
 * `X`: the metric of menus
@@ -53,6 +54,7 @@ def AxiomEveryGoal (U : Set (Ω → ℝ)) (X : Menu Ω → ℝ) : Prop :=
 the outcomes, mixtures of options included, give equal power. Names and numbers of the options do
 not count.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -62,6 +64,7 @@ def AxiomMenuOnly (X : Menu Ω → ℝ) : Prop :=
 
 /-- **more options do not lower power**: every option of the first menu is one of the second.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -71,6 +74,7 @@ def AxiomMoreOptions (X : Menu Ω → ℝ) : Prop :=
 
 /-- **to toss a coin between options is no further option**: a mixture of options adds nothing.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -82,6 +86,7 @@ def AxiomCoins (X : Menu Ω → ℝ) : Prop := ∀ (M : Menu Ω) (r : M.Opt → 
 /-- **an option that is never the best one adds nothing**: for every goal that counts, some old
 option serves it at least as well.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `U`: the goals that count
 * `X`: the metric of menus
@@ -93,6 +98,7 @@ def AxiomNeverBetter (U : Set (Ω → ℝ)) (X : Menu Ω → ℝ) : Prop := ∀ 
 
 /-- **a second copy of an option adds nothing**: the copy has the same consequences.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -104,6 +110,7 @@ def AxiomCopy (X : Menu Ω → ℝ) : Prop :=
 of its own options: to lose the choice and to get one of the options does not raise power. The
 stricter reading, for any fate and any menu, is `AxiomLeastPower` in `OptionsChance.lean`.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -115,6 +122,7 @@ def AxiomChoiceHelps (X : Menu Ω → ℝ) : Prop :=
 `p` more than every law between `p` and `q` does. The stricter reading, in which one number of
 difference decides for all pairs, is `AxiomDissimilar` in `OptionsChance.lean`.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -126,6 +134,7 @@ def AxiomFurther (X : Menu Ω → ℝ) : Prop := ∀ (p q : Ω → ℝ) (c : ℝ
 
 /-- **two different options give more power than one of them alone.**
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -138,6 +147,9 @@ def AxiomTwoOptions (X : Menu Ω → ℝ) : Prop := ∀ p q : Ω → ℝ, (Menu.
 
 /-- if more goals count, the axiom asks less.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `h`, `H`: `U ⊆ U'`; `Pool.AxiomEveryGoal U X`
 * `U`, `U'`: two sets of goals, with `h`: the first is a part of the second
 * `X`: the metric, with `H`: it meets the axiom for the first set
 
@@ -148,6 +160,9 @@ theorem AxiomEveryGoal.more {U U' : Set (Ω → ℝ)} (h : U ⊆ U') {X : Menu �
 
 /-- if more options do not lower power, a choice does not either.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `H`: `Pool.AxiomMoreOptions X`
 * `X`: the metric, with `H`: more options do not lower it
 
 The result is the axiom. -/
@@ -156,6 +171,9 @@ theorem AxiomMoreOptions.choiceHelps {X : Menu Ω → ℝ} (H : AxiomMoreOptions
 
 /-- if only the lotteries count, a copy adds nothing.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `H`: `Pool.AxiomMenuOnly X`
 * `X`: the metric, with `H`: it depends only on the lotteries
 
 The result is the axiom. -/
@@ -168,6 +186,9 @@ theorem AxiomMenuOnly.copy {X : Menu Ω → ℝ} (H : AxiomMenuOnly X) : AxiomCo
 
 /-- if options that are never the best add nothing, mixtures add nothing.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `H`: `Pool.AxiomNeverBetter U X`
 * `U`: the goals that count
 * `X`: the metric, with `H`: options that are never the best add nothing
 
@@ -186,6 +207,9 @@ theorem AxiomNeverBetter.coins {U : Set (Ω → ℝ)} {X : Menu Ω → ℝ} (H :
 /-- **a metric that reads what a menu does for each goal meets the other axioms**, whatever the set
 of the goals that count.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `H`: `Pool.AxiomEveryGoal U X`
 * `U`: the goals that count
 * `X`: the metric, with `H`: a menu that is no worse for any of these goals gives no less power
 
@@ -219,6 +243,9 @@ theorem AxiomEveryGoal.rest {U : Set (Ω → ℝ)} {X : Menu Ω → ℝ} (H : Ax
 
 /-- **power as a count of goals reads what a menu does for each goal.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hG`, `hS`: `0 < ζ`; `G.Ok`; `G.Stays`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the goals, with `hG`, `hS`: a proper family that contains to stay
 
@@ -230,6 +257,9 @@ theorem goals_everyGoal {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS
 /-- **the note's metric after one round meets the axioms on more options**: the first axiom for its
 own goals, and with it the seven others.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y ∧ t y ≤ 1`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: between 0 and 1
@@ -249,6 +279,7 @@ theorem note_options {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ y, 0
 /-- **the note's metric in several rounds meets the first axiom, and with it the others**: here a
 menu is a set of plans, and an outcome is a whole play of the tree.
 
+* `hζ`, `hr`, `hT`: `0 < ζ`; `0 ≤ r`; `T.Ok`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the discount rate, with `hr`: not negative
 * `T`: the tree, with `hT`: its data are in order
@@ -262,6 +293,9 @@ theorem tree_options {ζ : ℝ} (hζ : 0 < ζ) {r : ℝ} (hr : 0 ≤ r) {T : Tre
 /-- **two options give more power than each alone, exactly if the goals tell all laws apart**: for
 two different laws some goal is attained better under the second.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hG`, `hS`: `0 < ζ`; `G.Ok`; `G.Stays`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the goals, with `hG`, `hS`: a proper family that contains to stay
 
@@ -280,6 +314,9 @@ theorem goals_twoOptions_iff {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok
 
 /-- **the note's metric gives two different options more power than one of them alone.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y ∧ t y ≤ 1`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: positive and at most 1
@@ -344,6 +381,7 @@ theorem lawCount_fails (U : Set (Bool → ℝ)) :
 
 /-- the chance 1/2 counts for less than one half of a sure goal if `ζ > 1`.
 
+* `hζ`: `1 < ζ`
 * `ζ`: the exponent, with `hζ`: greater than 1
 
 The result is the inequality. -/
@@ -353,6 +391,7 @@ theorem half_rpow_lt {ζ : ℝ} (hζ : 1 < ζ) : (1 / 2 : ℝ) ^ ζ < 1 / 2 := b
 /-- **the note's metric for a human who chooses blindly fails the axioms on more options** if
 `ζ > 1`: with one more option the human reaches each outcome less reliably.
 
+* `hζ`: `1 < ζ`
 * `ζ`: the exponent, with `hζ`: greater than 1
 
 The result is the conjunction of the three negations. -/

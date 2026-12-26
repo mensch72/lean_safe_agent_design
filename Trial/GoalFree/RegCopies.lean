@@ -31,6 +31,7 @@ variable {X : Situation → ℝ} {b ρ : ℝ} {S : Situation}
 
 /-- **the product of a number of the outcome over the rounds.**
 
+* `n`: how many rounds
 * `S`: the situation
 * `g`: the number of each outcome of one round
 * the third argument: the number `n` of rounds
@@ -42,6 +43,7 @@ noncomputable def copiesProd (S : Situation) (g : S.Out → ℝ) : ∀ n, (copie
 
 /-- it is positive.
 
+* `h`: `∀ (y : S.Out), 0 < g y`
 * `S`: the situation (implicit)
 * `g`: the number of each outcome (implicit), with `h`: positive
 * `n`: how many rounds
@@ -93,6 +95,7 @@ theorem copiesProd_mul (g g' : S.Out → ℝ) (n : ℕ) : ∀ z,
 
 /-- powers of the product.
 
+* `h`: `∀ (y : S.Out), 0 < g y`
 * `S`: the situation (implicit)
 * `g`: the number of each outcome (implicit), with `h`: positive
 * `e`: the exponent
@@ -123,6 +126,7 @@ theorem vol_copies (n : ℕ) : ∀ z, (copies S n).vol z = copiesProd S S.vol n 
 
 /-- **the number of options of each course as a sure outcome is such a product.**
 
+* `hS`: `S.Ok`
 * `b`, `ρ`: the two numbers of the metric (implicit)
 * `S`: the situation (implicit), with `hS`: its laws
 * `n`: how many rounds
@@ -144,6 +148,7 @@ theorem sureCount_copies (hS : S.Ok) (n : ℕ) : ∀ z,
 
 /-- delays add up.
 
+* `h`: `∀ (y : S.Out), S.delay y ≤ D`
 * `S`: the situation (implicit)
 * `D`: a time (implicit), with `h`: no outcome of one round comes later
 * `n`: how many rounds
@@ -167,6 +172,7 @@ theorem delay_copies_le {D : ℝ} (h : ∀ y, S.delay y ≤ D) (n : ℕ) :
 
 /-- **whatever the menu on the courses is, power is at most `n · c` in absolute value.**
 
+* `h`, `hS`: `GoalFree.RegForm X b ρ`; `S.Ok`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
 * `S`: the situation (implicit), with `hS`: its laws
 
@@ -199,6 +205,8 @@ theorem RegForm.abs_copies_le (h : RegForm X b ρ) (hS : S.Ok) :
 
 /-- **a bound on the mean of a power of the ratio, for the copies.**
 
+* `hS`, `g0`, `B0`: `S.Ok`; `∀ (y : S.Out), 0 < g y`; `0 ≤ B`
+* `h`: `∀ (i : S.menu.Opt), GoalFree.ratioMean θ (S.menu.law i) g ≤ B`
 * `S`: the situation (implicit), with `hS`: its laws
 * `g`: the reference, a positive number of each outcome (implicit), with `g0`: positive
 * `θ`: the exponent (implicit)
@@ -234,6 +242,7 @@ variable {Ω Ω' : Type} [Fintype Ω] [Fintype Ω']
 
 /-- **The mean of a number that depends on the plan and on the outcome**, for a plan that is drawn.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu
 * `p`: the chance with which each plan is drawn
@@ -245,6 +254,8 @@ noncomputable def meanOf (M : Menu Ω) (p : M.Opt → ℝ) (x : M.Opt → Ω →
 
 /-- it is not negative.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hp`, `hx`: `M.Ok`; `GoalFree.IsLaw p`; `∀ (i : M.Opt) (y : Ω), 0 ≤ x i y`
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: probability laws
 * `p`: the chances of the plans (implicit), with `hp`: a probability law
@@ -258,6 +269,7 @@ theorem meanOf_nonneg {M : Menu Ω} (hM : M.Ok) {p : M.Opt → ℝ} (hp : IsLaw 
 
 /-- the mean of a product, for two rounds without a look at the first outcome.
 
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
 * `Ω`, `Ω'`: the outcomes of the two rounds, finitely many (implicit)
 * `M`, `L`: the menus
 * `p`, `r`: the chances of their plans
@@ -280,6 +292,11 @@ theorem meanOf_prod (M : Menu Ω) (L : Menu Ω') (p : M.Opt → ℝ) (r : L.Opt 
 /-- **three bounds at once for the copies**, with plans that ignore the earlier outcomes: how much
 the drawn plan stands out, how likely the outcome is compared with its volume, and the delay.
 
+* `hS`, `hp`: `S.Ok`; `GoalFree.IsLaw p`
+* `h1`: `(GoalFree.meanOf S.menu p fun i y ↦ (S.menu.law i y / GoalFree.play S.menu p y) ^ (-θ)) ≤
+  B₁`
+* `h2`: `(GoalFree.meanOf S.menu p fun i y ↦ (S.menu.law i y / S.vol y) ^ (-θ)) ≤ B₂`
+* `h3`: `(GoalFree.meanOf S.menu p fun x y ↦ 2 ^ (θ * S.delay y)) ≤ B₃`
 * `S`: the situation (implicit), with `hS`: its laws
 * `p`: the chances with which the plans are drawn (implicit), with `hp`: a probability law
 * `θ`: the exponent (implicit)

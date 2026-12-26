@@ -133,6 +133,7 @@ theorem rpow_list_sum_le (p : ℝ) (h0 : 0 < p) (h1 : p ≤ 1) (l : List ℝ) (h
 
 /-- if a list has the same sum under two functions, one below the other, they agree on the list.
 
+* `a`: an action
 * `A`: the members
 * `K`: the scalars
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the ordered field of the scalars

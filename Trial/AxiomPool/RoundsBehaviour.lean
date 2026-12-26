@@ -70,6 +70,7 @@ def IsBehaviour (G : Goals Ω) (M : Menu Ω) (α : G.Goal → M.Opt → ℝ) : P
 
 /-- **the mean degree to which the person attains a goal** when it aims at it.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `G`: the goals
 * `M`: the menu
@@ -82,6 +83,7 @@ noncomputable def attained (G : Goals Ω) (M : Menu Ω) (α : G.Goal → M.Opt �
 
 /-- **the person aims well**: for each goal it takes only options that are best for it.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `G`: the goals
 * `M`: the menu
@@ -94,6 +96,7 @@ def AimsWell (G : Goals Ω) (M : Menu Ω) (α : G.Goal → M.Opt → ℝ) : Prop
 /-- **the note's metric as a metric of this kind**: it takes the greatest means and does not read
 the behaviour.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `ζ`: the exponent -/
 noncomputable def noteBehaviour (ζ : ℝ) : BehaviourMetric Ω := fun G M _ => goalPower ζ G M
@@ -101,6 +104,7 @@ noncomputable def noteBehaviour (ζ : ℝ) : BehaviourMetric Ω := fun G M _ => 
 /-- **the form of the note's metric that reads behaviour**: the attained degrees stand in place of
 the greatest ones.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `ζ`: the exponent -/
 noncomputable def aimedPower (ζ : ℝ) : BehaviourMetric Ω := fun G M α =>
@@ -115,6 +119,7 @@ noncomputable def sameActTwice : BehaviourMetric Ω := fun _ _ α => ∑ g, ∑ 
 
 /-- **Power depends only on what the person could do, not on how it would act.**
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `X`: the metric
 
@@ -126,6 +131,7 @@ def AxiomOnlyOptions (X : BehaviourMetric Ω) : Prop := ∀ (G : Goals Ω) (M : 
 
 /-- **Any two behaviours that aim well at every goal give the same power.**
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `X`: the metric
 
@@ -138,6 +144,7 @@ def AxiomGoodAim (X : BehaviourMetric Ω) : Prop := ∀ (G : Goals Ω) (M : Menu
 /-- **If the person, when it aims at one goal, acts as it would for another, power does not
 change.**
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `X`: the metric
 
@@ -150,6 +157,7 @@ def AxiomPairing (X : BehaviourMetric Ω) : Prop := ∀ (G : Goals Ω) (M : Menu
 /-- **If the person aims more rationally, power does not fall.** To aim more rationally is to attain
 no goal worse.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `X`: the metric
 
@@ -162,6 +170,7 @@ def AxiomMoreRational (X : BehaviourMetric Ω) : Prop := ∀ (G : Goals Ω) (M :
 /-- **The names of the goals do not matter**: the goals may change them together with their volumes,
 their degrees and the behaviour.
 
+* `[Fintype Ω]`, `[Fintype Γ]`: `Ω` is finite; `Γ` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `Γ`: the names, finitely many
 * `X`: the metric, a function of the volumes, the degrees, the menu and the behaviour
@@ -174,6 +183,7 @@ def AxiomRenameGoals (Γ : Type) [Fintype Γ]
 
 /-- **the note's metric meets the four axioms**, as it does not read behaviour.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `ζ`: the exponent
 
@@ -187,6 +197,7 @@ theorem note_behaviour (ζ : ℝ) : AxiomOnlyOptions (noteBehaviour (Ω := Ω) �
 /-- **the names of the goals do not matter for the note's metric, nor for its form that reads
 behaviour.**
 
+* `[Fintype Ω]`, `[Fintype Γ]`: `Ω` is finite; `Γ` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `Γ`: the names, finitely many
 * `ζ`: the exponent
@@ -202,6 +213,8 @@ theorem note_renameGoals (Γ : Type) [Fintype Γ] (ζ : ℝ) :
 
 /-- **for one who aims well the form that reads behaviour is the note's metric.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `h`: `Pool.AimsWell G M α`
 * `Ω`: the outcomes, finitely many (implicit)
 * `ζ`: the exponent
 * `G`: the goals
@@ -223,6 +236,7 @@ theorem aimedPower_eq (ζ : ℝ) {G : Goals Ω} {M : Menu Ω} {α : G.Goal → M
 /-- **the form that reads behaviour meets the axiom for persons who aim well, and with a positive
 exponent the axiom of rationality.**
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `ζ`: the exponent
 
@@ -252,6 +266,7 @@ end
 exponent but 0: two rooms, each with its door. Who goes to the room it aims at has the count 3; who
 goes to the other one attains only to stay, and has the count 1.
 
+* `hζ`: `ζ ≠ 0`
 * `ζ`: the exponent, with `hζ`: not 0
 
 The result is the conjunction of the two negations. -/
@@ -361,6 +376,7 @@ variable {ι : Type} [Fintype ι]
 
 /-- **a soft choice**: the probability of each option is proportional to `e^(β Q)`.
 
+* `[Fintype ι]`: `ι` is finite
 * `ι`: the options (implicit)
 * `β`: how rational the choice is; for 0 all options are equally likely
 * `Q`: the value of each option
@@ -372,6 +388,7 @@ noncomputable def soft (β : ℝ) (Q : ι → ℝ) (i : ι) : ℝ :=
 
 /-- **the mean value of a soft choice.**
 
+* `[Fintype ι]`: `ι` is finite
 * `ι`: the options, finitely many (implicit)
 * `β`: how rational the choice is
 * `Q`: the value of each option
@@ -381,6 +398,7 @@ noncomputable def softMean (β : ℝ) (Q : ι → ℝ) : ℝ := ∑ i, soft β Q
 
 /-- the mean value of a soft choice as a quotient.
 
+* `[Fintype ι]`: `ι` is finite
 * `ι`: the options, finitely many (implicit)
 * `β`: how rational the choice is
 * `Q`: the value of each option
@@ -395,6 +413,8 @@ variable [Nonempty ι]
 
 /-- **a more rational soft choice has at least the mean value.**
 
+* `[Fintype ι]`, `[Nonempty ι]`: `ι` is finite; `ι` is not empty
+* `h`: `β ≤ β'`
 * `ι`: the options, finitely many (implicit)
 * `β`, `β'`: how rational the choices are, with `h`: the second is at least as rational
 * `Q`: the value of each option
@@ -435,6 +455,9 @@ end
 /-- **a person who chooses softly and becomes more rational does not lose power** in one round, for
 every metric that meets the axiom of rationality.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `H`, `hG`, `hs`, `hM`: `Pool.AxiomMoreRational X`; `G.Ok`; `G.HasSure`; `M.Ok`
+* `h`: `β ≤ β'`
 * `Ω`: the outcomes, finitely many (implicit)
 * `X`: the metric, with `H`: it meets the axiom
 * `G`: the goals, with `hG`: positive volumes, degrees in [0, 1], and `hs`: a sure goal
@@ -462,6 +485,7 @@ theorem AxiomMoreRational.soft {Ω : Type} [Fintype Ω] {X : BehaviourMetric Ω}
 /-- **what a soft person attains over several rounds**, if it knows that its later choices will be
 as soft as the present one.
 
+* `T`: an element of `Pool.Tree`
 * `β`: how rational the choices are
 * `T` and the last argument: the tree and the goal, a degree for each play
 
@@ -473,6 +497,7 @@ noncomputable def Tree.softValue (β : ℝ) : (T : Tree) → (T.Play → ℝ) �
 
 /-- what a soft person attains if in the first round each option leads to one waypoint for sure.
 
+* `[Fintype Y]`, `[Nonempty Y]`: `Y` is finite; `Y` is not empty
 * `β`: how rational the choices are
 * `Y`: the waypoints, finitely many
 * `w`, `d`: volumes and times

@@ -73,6 +73,7 @@ structure MetricClass {H : Type} (ι : Type) (St : ι → Type) (Hy : Hierarchy 
 
 /-- such a hierarchy is one on which the axioms of the count are read.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `H`, `ι`, `St`, `Hy`, `Vbar`: as in `MetricClass` (implicit)
 * `h`: the hierarchy is in the class
 
@@ -105,6 +106,7 @@ variable (M : HierMetric A Ar) (p₀ : ℝ)
 same in two hierarchies with different players if the waypoints are the same. (Within one type of
 players this is part of (V1).)
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `M`: the metric
 * `p₀`: the yardstick, the weight of volume 1
 
@@ -121,6 +123,7 @@ def AxiomSameAcross : Prop :=
 /-- **Equal counts, equal power** (for review): the power of a player at a situation depends only on
 what the player can bring about there, whoever it is.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `M`: the metric
 
 The result is a proposition. -/
@@ -137,6 +140,7 @@ opens at once with the probability `c` and leads to `s`; at `s₂` the same step
 `s′`; the other waypoints `n` are the same. If both count the same, being at `s′` is worth a
 `c`-chance of being at `s`; then the power at `s′` is that at `s` minus `log₂ (1/c)`.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `M`: the metric
 * `p₀`: the yardstick, the weight of volume 1
 
@@ -154,6 +158,7 @@ def AxiomBits : Prop :=
 
 /-- **No waypoint, no power** (for review): where the play ends, the power of a player is 0.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `M`: the metric
 * `p₀`: the yardstick, the weight of volume 1
 
@@ -169,6 +174,7 @@ def AxiomNoPower : Prop :=
 the pairs (number of humans `ω_h`, power `I_h`) of the players; and `Φ` meets (P1) to (P5),
 `WholeAgg.AggAxioms`.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `M`: the metric
 
 The result is a proposition. -/
@@ -184,6 +190,7 @@ def AxiomsTogether : Prop :=
 a function `R` of the present power `P` and of the joint law of the wait and of the later `L`; and
 `R` meets the axioms on a rule for one move.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `M`: the metric
 * `Low`: the axioms on a rule for one move, (L1) to (L6): `WholeLow.LowAxioms`, or
   `WholeLow.LowAxiomsUnit`, which leaves the unit of `L` free
@@ -259,6 +266,7 @@ end Axioms
 `V(s) = E[κ (1 − e^(−ω_r D)) 2^(−η P(s)) + e^(−ω_r D) V(s′)]`, with `2^(−η L̄)` at the edge. For
 `κ = 1/ω_r` it is the note's `metricL`, for `κ = 1` a constant power is its own long-term power.
 
+* `[Fintype H]`: `H` is finite
 * `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `Hy`: the hierarchy
 * `m`: the parameters

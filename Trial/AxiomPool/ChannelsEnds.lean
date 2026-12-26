@@ -28,6 +28,8 @@ variable {Y E : Type} [Fintype Y] [Fintype E]
 
 /-- **two rounds without waiting**: to a stop-over, and from there to an end.
 
+* `E`: the outcomes (implicit)
+* `[Fintype Y]`, `[Fintype E]`: `Y` is finite; `E` is finite
 * `Y`: the stop-overs, `E`: the ends, finitely many (implicit)
 * `M`: the menu of the first round, on the stop-overs
 * `w`: the volumes of the stop-overs
@@ -42,6 +44,8 @@ open Classical in
 /-- **what the plans of two rounds bring about at the end.** A plan is an option of the first round,
 and an option of the second round for each stop-over.
 
+* `E`: the outcomes (implicit)
+* `[Fintype Y]`: `Y` is finite
 * `Y`: the stop-overs, `E`: the ends, finitely many (implicit)
 * `M`: the menu of the first round, on the stop-overs
 * `N`: the menu of the second round, for each stop-over
@@ -68,6 +72,7 @@ def AxiomEndsOnly (X : Tree → ℝ) : Prop := ∀ (Y Y' E : Type) [Fintype Y] [
 /-- **the count of a choice among sure stop-overs on the way to the only end**: 1 for staying, and 2
 for each stop-over, to go there and stay, and to go on to the end. All volumes are 1.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
 * `ζ`: the exponent
 * `r`: the discount rate
 * `B`: the stop-overs, finite and not empty
@@ -91,6 +96,7 @@ theorem count_viaTree (ζ r : ℝ) (B : Type) [Fintype B] [Nonempty B] :
 /-- **the note's metric does not depend on the end alone**, for every positive `ζ` and every
 discount rate: with two stop-overs on the way to the only end the count is 5, with one it is 3.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the discount rate
 

@@ -47,6 +47,7 @@ variable {Ω Ω' : Type} [Fintype Ω] [Fintype Ω']
 correspond to those of the other, with the same volumes, and for every option in the one there is a
 mixture of options in the other that attains every goal to the same mean degree.
 
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
 * `Ω`, `Ω'`: the outcomes of the two situations (implicit)
 * `G`, `M`: the goals and the options of the first situation
 * `G'`, `M'`: those of the second
@@ -61,6 +62,9 @@ def SameGoals (G : Goals Ω) (M : Menu Ω) (G' : Goals Ω') (M' : Menu Ω') : Pr
 
 /-- a mean of degrees under some options is at most the capability.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `h0`, `h1`: `∀ (i : M.Opt), 0 ≤ ρ i`; `∑ i, ρ i = 1`
 * `M`: the menu
 * `u`: the goal
 * `ρ`: the weights of the options, with `h0`, `h1`: a probability law
@@ -74,6 +78,9 @@ theorem mean_le_best (M : Menu Ω) (u : Ω → ℝ) {ρ : M.Opt → ℝ} (h0 : �
 
 /-- **with the same goals attained to the same degrees the counts are equal.**
 
+* `Ω`, `Ω'`: the outcomes, the outcomes (implicit)
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `h`: `Pool.SameGoals G M G' M'`
 * `ζ`: the exponent
 * `G`, `M`, `G'`, `M'`: the goals and options of the two situations (implicit), with `h`: they are
   the same in this sense
@@ -104,6 +111,7 @@ def AxiomRewrite (r : ℝ) (X : Tree → ℝ) : Prop := ∀ T T' : Tree, T.Ok �
 
 /-- **the note's metric over several rounds meets it.**
 
+* `hr`: `0 ≤ r`
 * `ζ`: the exponent
 * `r`: the rate of discounting (implicit), with `hr`: not negative
 
@@ -116,6 +124,8 @@ theorem power_rewrite (ζ : ℝ) {r : ℝ} (hr : 0 ≤ r) : AxiomRewrite r (Tree
 /-- **options that one could have by tossing a coin between others, or copies of options, do not
 change the count**, in any round.
 
+* `[Fintype Y]`: `Y` is finite
+* `h`, `h'`: `M.Within M'`; `M'.Within M`
 * `ζ`, `r`: the exponent and the rate of discounting
 * `Y`: the landings of the round (implicit)
 * `M`, `M'`: two menus of the round, with `h`, `h'`: each option of the one is a mixture of options
@@ -140,6 +150,7 @@ omit [Fintype Ω] in
 /-- simultaneous moves can be listed in any order: to decide before the other's act is known is the
 same as to decide at the same time.
 
+* `Ω`: the outcomes, finitely many (implicit)
 * `D`: the round with a second player
 * `q`: the believed law of the other's act
 
@@ -203,7 +214,9 @@ theorem not_firstOptions_rewrite (r : ℝ) : ¬ AxiomRewrite r firstOptions := f
 
 /-- nothing is discounted without waiting.
 
-The argument is the rate `r`; the result is `e^(−r 0) = 1`. -/
+The argument is the rate `r`; the result is `e^(−r 0) = 1`.
+
+* `r`: a number -/
 theorem discount_none (r : ℝ) : discExp r 0 = 1 := by simp [discExp]
 
 /-- the discount factor of two waits after each other.
@@ -221,14 +234,18 @@ namespace Tree
 
 /-- **the volume of a complete play**: the product of the volumes of its landings.
 
-The arguments are the tree and the play; the result is a real. -/
+The arguments are the tree and the play; the result is a real.
+
+* `T`: an element of `Pool.Tree` -/
 noncomputable def playVol : (T : Tree) → T.Play → ℝ
   | .stop, _ => 1
   | @round _ _ _ w _ next, x => w x.1 * (next x.1).playVol x.2
 
 /-- **the length of a complete play**: the sum of the times until its landings.
 
-The arguments are the tree and the play; the result is a real. -/
+The arguments are the tree and the play; the result is a real.
+
+* `T`: an element of `Pool.Tree` -/
 noncomputable def playTime : (T : Tree) → T.Play → ℝ
   | .stop, _ => 0
   | @round _ _ _ _ d next, x => d x.1 + (next x.1).playTime x.2
@@ -266,6 +283,7 @@ noncomputable def endPower (ζ r : ℝ) (T : Tree) : ℝ := 1 / ζ * Real.logb 2
 
 /-- the volumes of complete plays are positive.
 
+* `hT`: `T.Ok`
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
 * `x`: the play
 
@@ -277,6 +295,7 @@ theorem playVol_pos {T : Tree} (hT : T.Ok) (x : T.Play) : 0 < T.playVol x := by
 
 /-- no complete play has a negative length.
 
+* `hT`: `T.Ok`
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
 * `x`: the play
 
@@ -288,6 +307,7 @@ theorem playTime_nonneg {T : Tree} (hT : T.Ok) (x : T.Play) : 0 ≤ T.playTime x
 
 /-- all choices at once is a tree with the same properties.
 
+* `hT`: `T.Ok`
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
 
 The result is the property. -/
@@ -296,6 +316,8 @@ theorem atOnce_ok {T : Tree} (hT : T.Ok) : T.atOnce.Ok :=
 
 /-- **the greatest chance of a play is the product of the greatest chances of its landings.**
 
+* `[Fintype Y]`: `Y` is finite
+* `hT`: `(Pool.Tree.round Y M w d next).Ok`
 * `Y`, `M`, `w`, `d`, `next`: the tree (implicit), with `hT`: probability laws, positive volumes, no
   negative time
 * `y`, `x`: the first landing and the rest of the play
@@ -320,6 +342,7 @@ theorem reach_play {Y : Type} [Fintype Y] {M : Menu Y} {w d : Y → ℝ} {next :
 
 /-- **the count of complete plays as one sum over all of them.**
 
+* `hT`: `T.Ok`
 * `ζ`, `r`: the exponent and the rate of discounting
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
 
@@ -361,6 +384,7 @@ theorem endCount_eq_sum (ζ r : ℝ) {T : Tree} (hT : T.Ok) : T.endCount ζ r =
 
 /-- **after the rewriting the note's count is one more than the count of complete plays.**
 
+* `hT`: `T.Ok`
 * `ζ`, `r`: the exponent and the rate of discounting
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
 
@@ -397,6 +421,7 @@ theorem endPower_atOnce (ζ r : ℝ) : AxiomAtOnce (Tree.endPower ζ r) := fun Y
 sure landings one after the other: the count is 3 for the choices in a row and 2 for the choice of a
 plan.
 
+* `hζ`: `ζ ≠ 0`
 * `ζ`, `r`: the exponent and the rate of discounting, with `hζ`: `ζ` is not zero
 
 The result is the negation of the axiom. -/
@@ -442,6 +467,8 @@ theorem not_power_atOnce {ζ : ℝ} (hζ : ζ ≠ 0) (r : ℝ) : ¬ AxiomAtOnce 
 renaming of the outcomes that keeps volumes and times turns the options of the one human into those
 of the other.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `w`: the volumes of the outcomes
 * `t`: the discount factors of the times until they come
 * `X`: the power of a menu
@@ -455,6 +482,9 @@ def AxiomSymmetric (w t : Ω → ℝ) (X : Menu Ω → ℝ) : Prop := ∀ (e : �
 
 /-- **the note's metric meets it.**
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `ht`: `∀ (y : Ω), 0 ≤ t y`
 * `ζ`: the exponent
 * `w`: the volumes
 * `t`: the discount factors, with `ht`: not negative
@@ -476,6 +506,12 @@ theorem note_symmetric (ζ : ℝ) (w : Ω → ℝ) {t : Ω → ℝ} (ht : ∀ y,
 /-- **players in symmetric positions can be counted as one player**, who stands for the sum of their
 numbers of humans.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hX`, `hM`, `hM'`, `hw`: `Pool.AxiomSymmetric w t X`; `M.Ok`; `M'.Ok`; `∀ (y : Ω), w (e y) = w y ∧
+  t (e y) = t y`
+* `h`, `h'`: `∀ (i : M.Opt), ∃ j, ∀ (y : Ω), M'.law j (e y) = M.law i y`; `∀ (j : M'.Opt), ∃ i, ∀ (y
+  : Ω), M'.law j (e y) = M.law i y`
 * `w`, `t`: the volumes and the discount factors (implicit)
 * `X`: the power of a menu (implicit), with `hX`: the axiom of symmetric positions
 * `ξ`: the exponent over the humans

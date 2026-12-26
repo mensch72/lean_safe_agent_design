@@ -60,6 +60,8 @@ theorem Same.trans {L L' L'' : LongMetric} (h : Same L L') (h' : Same L' L'') : 
 
 /-- the total of the powerlessness of all situations is the powerlessness of the summed-up lives.
 
+* `S`: the situations (implicit)
+* `hc`: `c.Ok`
 * `p`: the numbers
 * `c`: the course (implicit), `hc`: no time is negative
 * `m`: the population of lives
@@ -80,6 +82,7 @@ theorem total_aggLow (p : Exps) {c : Course S} (hc : c.Ok) (m : Population (S �
 
 /-- the expected powerlessness is the powerlessness of the summed-up prospects.
 
+* `hξ`, `hμ`: `ξ ≠ 0`; `μ.IsProb`
 * `Ω`, `X`: the outcomes, and what a human can have (implicit)
 * `ξ`: the exponent (implicit), `hξ`: not 0
 * `μ`: the law (implicit), `hμ`: a probability law
@@ -181,6 +184,8 @@ theorem htc_livesSure {p : Exps} (h : p.ξ = p.η) : LivesSure p (humansTimeChan
 
 /-- a human's own long-term power, for a metric that goes through the lives.
 
+* `S`: the situations (implicit)
+* `hc`: `c.Ok`
 * `p`, `L`: the numbers and the metric (implicit)
 * `h`: without chance it goes through the lives
 * `c`: the course (implicit), `hc`: no time is negative
@@ -193,6 +198,7 @@ theorem LivesSure.alone {p : Exps} {L : LongMetric} (h : LivesSure p L) {c : Cou
 
 /-- a human's own long-term power without chance, for first over the humans.
 
+* `S`: the situations (implicit)
 * `p`: the numbers
 * `c`, `x`: the course and the life
 
@@ -203,6 +209,8 @@ theorem alone_htc_sure (p : Exps) (c : Course S) (x : S → ℝ) :
 
 /-- without chance the value of a metric that goes through the lives, compared for two populations.
 
+* `S`: the situations (implicit)
+* `hc`, `hm`, `hm'`: `c.Ok`; `Pool.Peopled m`; `Pool.Peopled m'`
 * `p`, `L`: the numbers and the metric (implicit)
 * `h`: without chance it goes through the lives
 * `c`: the course (implicit), `hc`: no time is negative
@@ -236,6 +244,8 @@ theorem one_sub_lt_lowOf (ξ : ℝ) {t : ℝ} (h : ξ * t ≠ 0) :
 /-- **A transfer from more to less power lowers powerlessness.** From each of `a` humans with the
 power `x` the amount `δa` is taken, and each of `b` humans with the power `y` gets `δb`.
 
+* `hξ`, `ha`, `hb`, `hδa`: `0 < ξ`; `0 < a`; `0 < b`; `0 < δa`
+* `hδb`: `0 < δb`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `a`, `b`: the numbers of humans (implicit), `ha`, `hb`: positive
 * `δa`, `δb`: the amounts (implicit), `hδa`, `hδb`: positive
@@ -266,6 +276,8 @@ theorem transfer_lt {ξ a b δa δb x y : ℝ} (hξ : 0 < ξ) (ha : 0 < a) (hb :
 
 /-- **Further apart is more, for a strictly convex function.**
 
+* `b`, `c`: a number (implicit)
+* `hφ`: `StrictConvexOn ℝ (Set.Ici 0) φ`
 * `φ`: the function (implicit), `hφ`: strictly convex on the numbers that are not negative
 * `a`, `d`: the outer pair, `b`, `c`: the inner pair (implicit)
 * `ha`: `a` is not negative

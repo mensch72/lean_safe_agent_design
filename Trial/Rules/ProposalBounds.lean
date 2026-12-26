@@ -46,6 +46,7 @@ variable {S : Type} {ended : S → Bool} {step : S → FinDist ℝ S}
 
 /-- **The mean after `k` steps is the present value plus the expected sum of the mean changes.**
 
+* `S`: the states (implicit)
 * `ended`, `step`: the chain (implicit)
 * `f`: the function of the state
 * `k`, `s`: the number of steps and the present state
@@ -69,6 +70,7 @@ theorem laterOf_eq_sum (f : S → ℝ) : ∀ k s, laterOf ended step f k s =
 
 /-- the expected sum of a sum.
 
+* `S`: the states (implicit)
 * `ended`, `step`: the chain (implicit)
 * `f`, `g`: two numbers per step
 * `k`, `s`: the number of steps and the present state
@@ -99,6 +101,8 @@ namespace Proposal
 
 /-- **What an action costs**: the four restraints of the rule, each loss times its strength.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `b`: how strongly each part counts
 * `v`: the versions of the quantities
@@ -116,6 +120,8 @@ noncomputable def cost (D : Proposal n St Ar Ah Γ Θ) (b : Strengths) (v : Vers
 
 /-- **An action that keeps everything** at a state.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `v`: the versions of the quantities
 * `π`: the robot's policy
@@ -147,6 +153,8 @@ structure KeepsAll (D : Proposal n St Ar Ah Γ Θ) (v : Versions St Ar) (π : St
 /-- **The setting of the bounds**: the behaviour follows the rule, and no strength and no
 contribution to harm is negative.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `b`: how strongly each part counts
 * `v`: the versions of the quantities
@@ -181,6 +189,8 @@ variable {D : Proposal n St Ar Ah Γ Θ} {b : Strengths} {v : Versions St Ar} {p
 
 /-- the score is the weighted assistance value less the cost.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `b`, `v`: the data, the strengths and the versions (implicit)
 * `π`, `s`, `a`: the policy, the state and the action
 
@@ -192,6 +202,12 @@ theorem score_eq (π : St → FinDist ℝ Ar) (s : St) (a : Ar) :
 
 /-- a behaviour that follows the rule gives a policy of the robot.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: how strongly each part counts (implicit)
+* `v`: the versions of the quantities (implicit)
+* `p`: the behaviour (implicit)
 * `hH`: the setting
 
 The result is `IsPolicy`. -/
@@ -200,6 +216,12 @@ theorem Held.isPolicy (hH : D.Held b v p) : IsPolicy D.model.robotMenu (D.policy
 
 /-- the law of the next state is a probability.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: how strongly each part counts (implicit)
+* `v`: the versions of the quantities (implicit)
+* `p`: the behaviour (implicit)
 * `hH`: the setting
 * `s`, `hs`: a state that is not terminal
 
@@ -210,6 +232,8 @@ theorem Held.step_isProb (hH : D.Held b v p) {s : St} (hs : D.model.terminal s =
 
 /-- the mean of a function of the next state is the mean over the actions.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data (implicit)
 * `π`: the robot's policy
 * `f`: the function of the state
@@ -227,6 +251,12 @@ theorem step_expect (π : St → FinDist ℝ Ar) (f : St → ℝ) (s : St) :
 /-- **The regret of the rule**: on average the score of the action that is taken is at most `log N`
 below the score of any fixed action.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: how strongly each part counts (implicit)
+* `v`: the versions of the quantities (implicit)
+* `p`: the behaviour (implicit)
 * `hH`: the setting
 * `s`, `hs`: a state that is not terminal
 * `a`, `ha`: an action of the menu
@@ -250,6 +280,12 @@ theorem Held.regret (hH : D.Held b v p) {s : St} (hs : D.model.terminal s = fals
 `α·U + log N`. No action needs to keep everything: the bound also holds if every action costs
 something.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: how strongly each part counts (implicit)
+* `v`: the versions of the quantities (implicit)
+* `p`: the behaviour (implicit)
 * `hH`: the setting
 * `s`, `hs`: a state that is not terminal
 * `a`, `ha`: an action of the menu
@@ -278,6 +314,12 @@ theorem Held.cost_le_of (hH : D.Held b v p) {s : St} (hs : D.model.terminal s = 
 
 /-- an action that keeps everything costs nothing.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: how strongly each part counts (implicit)
+* `v`: the versions of the quantities (implicit)
+* `p`: the behaviour (implicit)
 * `hH`: the setting
 * `U`, `N`, `s`, `a`, `h`: a state and an action that keeps everything there
 
@@ -290,6 +332,12 @@ theorem Held.cost_kept (hH : D.Held b v p) {U : ℝ} {N : ℕ} {s : St} {a : Ar}
 
 /-- **One choice**: if some action keeps everything, the expected cost is at most `α·U + log N`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: how strongly each part counts (implicit)
+* `v`: the versions of the quantities (implicit)
+* `p`: the behaviour (implicit)
 * `hH`: the setting
 * `U`, `N`, `s`, `hs`, `a`, `h`: a state that is not terminal and an action that keeps everything
 
@@ -304,6 +352,12 @@ theorem Held.cost_le (hH : D.Held b v p) {U : ℝ} {N : ℕ} {s : St}
 /-- **One budget for the whole play**: if at every state some action keeps everything, the expected
 sum of the costs of `k` choices is at most `k (α·U + log N)`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: how strongly each part counts (implicit)
+* `v`: the versions of the quantities (implicit)
+* `p`: the behaviour (implicit)
 * `hH`: the setting
 * `U`, `hU`, `N`, `hN`: the bounds, with `0 ≤ U` and `1 ≤ N`
 * `h`: at every state that is not terminal some action keeps everything
@@ -327,6 +381,12 @@ power is the same at every reference, and that contributions to harm are read in
 at every state some action keeps everything, then all weighted losses of a whole play come out of
 one budget.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: how strongly each part counts (implicit)
+* `v`: the versions of the quantities (implicit)
+* `p`: the behaviour (implicit)
 * `hH`, `U`, `hU`, `N`, `hN`, `h`: as in `Held.play_cost`
 * `β`, `hβ`: the strength for long-term power
 * `hr`: the reference is at least the present long-term power

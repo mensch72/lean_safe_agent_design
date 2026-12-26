@@ -31,6 +31,8 @@ variable {X : Situation → ℝ} {β b ρ : ℝ}
 
 /-- **the mean of order `β` after a seen lot between two situations.**
 
+* `hX`, `hm`, `hS`, `hT`: `GoalFree.AxiomsShared X`; `GoalFree.AxiomSeenLotMean β X`; `S.Ok`; `T.Ok`
+* `c0`, `c1`: `0 < c`; `c < 1`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms, `hm`: after a seen lot it takes
   the mean of order `β`
 * `β`: the order (implicit)
@@ -47,6 +49,7 @@ theorem either_mean (hX : AxiomsShared X) (hm : AxiomSeenLotMean β X) {S T : Si
 
 /-- a situation has at most the options that its outcomes have together.
 
+* `h`, `hS`: `GoalFree.SureForm X b ρ`; `S.Ok`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form
 * `S`: the situation (implicit), with `hS`: its laws
 
@@ -62,6 +65,10 @@ theorem SureForm.two_rpow_le (h : SureForm X b ρ) {S : Situation} (hS : S.Ok) :
 /-- **a situation whose plans all stay below a measure `g`**: a bound of its power, up to a constant
 factor.
 
+* `h`, `hm`, `h0`, `h1`: `GoalFree.SureForm X b ρ`; `GoalFree.AxiomSeenLotMean β X`; `0 < β`; `β ≤
+  1`
+* `hS`, `g0`, `hg`: `S.Ok`; `∀ (y : S.Out), 0 < g y`; `∀ (i : S.menu.Opt) (y : S.Out), S.menu.law i
+  y ≤ g y`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form, `hm`: after a seen
   lot the metric takes the mean of order `β`
 * `β`: the order (implicit), with `h0`, `h1`: positive and at most 1
@@ -111,6 +118,7 @@ variable {K : Type} [Fintype K] [DecidableEq K]
 the part imitates one plan of the situation on the outcomes of the level, and else yields a further
 outcome of volume 1.
 
+* `[Fintype K]`, `[DecidableEq K]`: `K` is finite; equality in `K` can be decided
 * `K`: the levels, finitely many (implicit)
 * `S`: the situation
 * `l`: the level of each outcome under each plan
@@ -129,6 +137,9 @@ noncomputable def levelPart (S : Situation) (l : S.menu.Opt → S.Out → K) (c 
 
 /-- it is a situation with its laws.
 
+* `[Fintype K]`, `[DecidableEq K]`: `K` is finite; equality in `K` can be decided
+* `hS`, `c0`: `S.Ok`; `∀ (k : K), 0 < c k`
+* `hc`: `∀ (i : S.menu.Opt) (k : K), (∑ y, if l i y = k then S.menu.law i y else 0) ≤ c k`
 * `K`: the levels, finitely many (implicit)
 * `S`: the situation (implicit), with `hS`: its laws
 * `l`: the level of each outcome under each plan (implicit)
@@ -166,6 +177,11 @@ theorem ok_levelPart {S : Situation} (hS : S.Ok) {l : S.menu.Opt → S.Out → K
 /-- **a situation has at most the sum of its parts at the levels**, in the numbers `2^(β X)` and
 with the bounds of the chances as factors.
 
+* `[Fintype K]`, `[DecidableEq K]`: `K` is finite; equality in `K` can be decided
+* `hX`, `hm`, `h0`, `hS`: `GoalFree.AxiomsShared X`; `GoalFree.AxiomSeenLotMean β X`; `0 < β`;
+  `S.Ok`
+* `c0`, `c1`: `∀ (k : K), 0 < c k`; `1 < ∑ k, c k`
+* `hc`: `∀ (i : S.menu.Opt) (k : K), (∑ y, if l i y = k then S.menu.law i y else 0) ≤ c k`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms, `hm`: after a seen lot it takes
   the mean of order `β`
 * `β`: the order (implicit), with `h0`: positive
@@ -238,6 +254,7 @@ end Levels
 
 /-- `n` copies in a row, in the numbers `2^(β X)`.
 
+* `hX`, `hS`: `GoalFree.AxiomsShared X`; `S.Ok`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `β`: the order (implicit)
 * `S`: the situation (implicit), with `hS`: its laws
@@ -253,6 +270,7 @@ theorem two_rpow_copies (hX : AxiomsShared X) {S : Situation} (hS : S.Ok) (n : �
 /-- **a factor that grows only like a power of `n` does not matter** in a comparison of `n`-th
 powers for all `n`. (`le_of_pow_le` is the case of a factor that grows in proportion to `n`.)
 
+* `a0`, `b0`, `h`: `0 < a`; `0 < b`; `∀ (n : ℕ), a ^ n ≤ c * (↑(n * J) + 1) ^ L * b ^ n`
 * `a`, `b`: the two numbers (implicit), with `a0`, `b0`: positive
 * `c`: a constant factor (implicit)
 * `J`, `L`: the growth and its power (implicit), with `h`: the comparison for each `n`

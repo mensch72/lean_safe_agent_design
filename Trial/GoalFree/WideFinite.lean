@@ -29,6 +29,10 @@ variable {D : WideProspect → Prop} {Y : WideProspect → EReal}
 
 /-- Where there are finitely many outcomes, a measure is the sum over them.
 
+* `Ω`: the new outcomes (implicit)
+* `[MeasurableSpace Ω]`, `[Fintype Ω]`, `[MeasurableSingletonClass Ω]`: the measurable sets of `Ω`;
+  `Ω` is finite; single points of `Ω` are measurable
+* `hD`: `MeasurableSet D`
 * `μ`: the measure of the outcome and the time
 * `E`: the set of outcomes
 * `D`: the set of times (implicit), with `hD`: it is measurable
@@ -51,6 +55,10 @@ theorem law_sum {Ω : Type} [MeasurableSpace Ω] [Fintype Ω] [MeasurableSinglet
 /-- **Names do not matter**: two bounded prospects with finitely many outcomes, whose plans do
 equally well up to names, have the same power.
 
+* `[Fintype S.Out]`, `[Fintype T.Out]`, `[MeasurableSingletonClass S.Out]`,
+  `[MeasurableSingletonClass T.Out]`: `S.Out` is finite; `T.Out` is finite; single points of `S.Out`
+  are measurable; single points of `T.Out` are measurable
+* `hY`, `hS`, `hT`: `GoalFree.FiveOn D Y`; `S.Bounded`; `T.Bounded`
 * `D`, `Y`: the class of wide prospects and the metric (implicit), with `hY`: the five axioms
 * `S`, `T`: the wide prospects (implicit), with `hS`, `hT`: they are bounded
 * `hD`: every bounded prospect belongs to the class
@@ -107,6 +115,7 @@ theorem Prospect.wide_vol_single (S : Prospect) (y : S.wide.Out) :
 
 /-- The law at one outcome.
 
+* `hD`: `MeasurableSet D`
 * `S`: the prospect with finitely many outcomes
 * `a`: the plan
 * `y`: the outcome
@@ -120,6 +129,7 @@ theorem Prospect.wide_law_single (S : Prospect) (a : S.Opt) (y : S.wide.Out) {D 
 
 /-- **A prospect with finitely many outcomes is bounded.**
 
+* `hS`: `S.Ok`
 * `S`: the prospect with finitely many outcomes (implicit), with `hS`: its laws
 
 The result is the conditions of a bounded prospect. -/
@@ -152,6 +162,7 @@ theorem Prospect.Ok.wide_bounded {S : Prospect} (hS : S.Ok) : S.wide.Bounded whe
 
 /-- A table of chances, read as a kernel.
 
+* `[Fintype Ω]`, `[MeasurableSpace Ω]`: `Ω` is finite; the measurable sets of `Ω`
 * `S`: the prospect with finitely many outcomes (implicit)
 * `Ω`: the new outcomes (implicit), finitely many
 * `κ`: the table: for each old and each new outcome a chance
@@ -163,6 +174,10 @@ noncomputable def channelKernel {S : Prospect} {Ω : Type} [Fintype Ω] [Measura
 
 /-- The chance of one new outcome.
 
+* `Ω`: the new outcomes (implicit)
+* `[Fintype Ω]`, `[MeasurableSpace Ω]`, `[MeasurableSingletonClass Ω]`: `Ω` is finite; the
+  measurable sets of `Ω`; single points of `Ω` are measurable
+* `S`: a prospect (implicit)
 * `κ`: the table
 * `y`: the outcome
 * `z`: the new outcome
@@ -184,6 +199,11 @@ theorem channelKernel_single {S : Prospect} {Ω : Type} [Fintype Ω] [Measurable
 
 /-- The rows of the table add up to 1, so the kernel has the mass 1.
 
+* `Ω`: the new outcomes (implicit)
+* `[Fintype Ω]`, `[MeasurableSpace Ω]`, `[MeasurableSingletonClass Ω]`: `Ω` is finite; the
+  measurable sets of `Ω`; single points of `Ω` are measurable
+* `S`: a prospect (implicit)
+* `hκ`: `Pool.IsChannel κ`
 * `κ`: the table (implicit), with `hκ`: it is one of chances whose rows add up to 1
 
 The result is this fact. -/
@@ -201,6 +221,10 @@ theorem channelKernel_markov {S : Prospect} {Ω : Type} [Fintype Ω] [Measurable
 
 /-- The law after a change of the outcome that nobody steers.
 
+* `Ω`: the new outcomes (implicit)
+* `[MeasurableSpace Ω]`, `[ProbabilityTheory.IsMarkovKernel K]`: the measurable sets of `Ω`; the
+  laws are probabilities
+* `hB`, `hE`: `MeasurableSet B`; `MeasurableSet E`
 * `S`: the prospect with finitely many outcomes (implicit)
 * `K`: for each old outcome the law of the new one
 * `a`: the plan
@@ -227,6 +251,10 @@ theorem law_noise_wide {S : Prospect} {Ω : Type} [MeasurableSpace Ω] (K : Kern
 /-- **The first axiom, on finite prospects**: a change of the outcome that nobody steers does not
 raise power.
 
+* `Ω`: the new outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hY`, `hS`, `hκ`, `h0`: `GoalFree.FiveOn D Y`; `S.Ok`; `Pool.IsChannel κ`; `∀ (z : Ω), ∃ y, κ y z
+  ≠ 0`
 * `D`, `Y`: the class of wide prospects and the metric (implicit), with `hY`: the five axioms
 * `hD`: every bounded prospect belongs to the class
 * `S`: the prospect with finitely many outcomes (implicit), with `hS`: its laws
@@ -267,6 +295,8 @@ theorem FiveOn.wide_noise (hY : FiveOn D Y) (hD : ∀ S, S.Bounded → D S) {S :
 
 /-- An inequality at one outcome, cut down to a set.
 
+* `Ω`, `B`: the new outcomes, the plans of the second prospect (implicit)
+* `h`: `f y ≤ ∑' (b : B), q b * g b y`
 * `E`: the set
 * `f`: the smaller side
 * `q`, `g`: the weights and the summands of the larger side
@@ -283,6 +313,10 @@ theorem indicator_le_tsum {Ω B : Type} (E : Set Ω) (f : Ω → ℝ≥0∞) (q 
 
 /-- **The second axiom, on finite prospects**: further plans do not lower power.
 
+* `[Fintype Ω]`, `[Nonempty A]`, `[Nonempty B]`: `Ω` is finite; `A` is not empty; `B` is not empty
+* `hY`: `GoalFree.FiveOn D Y`
+* `hP`: `{ Out := Ω, fin := inst✝², Opt := A, ne := inst✝¹, law := P, vol := v }.Ok`
+* `hQ`: `{ Out := Ω, fin := inst✝², Opt := B, ne := inst✝, law := Q, vol := v }.Ok`
 * `D`, `Y`: the class of wide prospects and the metric (implicit), with `hY`: the five axioms
 * `hD`: every bounded prospect belongs to the class
 * `Ω`: the outcomes, finitely many
@@ -315,6 +349,7 @@ theorem FiveOn.wide_morePlans (hY : FiveOn D Y) (hD : ∀ S, S.Bounded → D S) 
 
 /-- The law of two prospects one after the other, at a pair of outcomes: the times add up.
 
+* `hS`, `hT`, `hE`: `S.Ok`; `T.Ok`; `MeasurableSet E`
 * `S`, `T`: the prospects with finitely many outcomes (implicit), with `hS`, `hT`: their laws
 * `a`: the plan
 * `y`, `z`: the two outcomes
@@ -360,6 +395,7 @@ theorem wide_andThen_single {S T : Prospect} (hS : S.Ok) (hT : T.Ok)
 
 /-- Two finite prospects one after the other, read as a wide prospect.
 
+* `hY`, `hS`, `hT`: `GoalFree.FiveOn D Y`; `S.Ok`; `T.Ok`
 * `D`, `Y`: the class of wide prospects and the metric (implicit), with `hY`: the five axioms
 * `hD`: every bounded prospect belongs to the class
 * `S`, `T`: the prospects with finitely many outcomes (implicit), with `hS`, `hT`: their laws
@@ -391,6 +427,9 @@ theorem FiveOn.wide_andThen (hY : FiveOn D Y) (hD : ∀ S, S.Bounded → D S) {S
 
 /-- Single outcomes are measurable in a sum if they are in both parts.
 
+* `[MeasurableSpace Ω]`, `[MeasurableSpace Ω']`, `[MeasurableSingletonClass Ω]`,
+  `[MeasurableSingletonClass Ω']`: the measurable sets of `Ω`; the measurable sets of `Ω'`; single
+  points of `Ω` are measurable; single points of `Ω'` are measurable
 * `Ω`, `Ω'`: the two parts (implicit)
 
 The result is this fact. -/
@@ -436,6 +475,7 @@ theorem vol_choice_single_inr (S T : Prospect) (y : T.wide.Out) :
 
 /-- A choice between two finite prospects, read as a wide prospect.
 
+* `hY`, `hS`, `hT`: `GoalFree.FiveOn D Y`; `S.Ok`; `T.Ok`
 * `D`, `Y`: the class of wide prospects and the metric (implicit), with `hY`: the five axioms
 * `hD`: every bounded prospect belongs to the class
 * `S`, `T`: the prospects with finitely many outcomes (implicit), with `hS`, `hT`: their laws
@@ -479,6 +519,7 @@ theorem FiveOn.wide_choice (hY : FiveOn D Y) (hD : ∀ S, S.Bounded → D S) {S 
 
 /-- A fair lot in the place of this choice, read as a wide prospect.
 
+* `hY`, `hS`, `hT`: `GoalFree.FiveOn D Y`; `S.Ok`; `T.Ok`
 * `D`, `Y`: the class of wide prospects and the metric (implicit), with `hY`: the five axioms
 * `hD`: every bounded prospect belongs to the class
 * `S`, `T`: the prospects with finitely many outcomes (implicit), with `hS`, `hT`: their laws
@@ -527,6 +568,7 @@ variable {C : Type} [Fintype C] (γ : C → ℝ) (S : C → Prospect)
 omit [Fintype C] in
 /-- Single outcomes after a lot are measurable.
 
+* `C`: what the lot can show (implicit)
 * `S`: for each result of the lot a prospect with finitely many outcomes
 
 The result is this fact. -/
@@ -537,6 +579,7 @@ theorem single_lot : MeasurableSingletonClass (Σ c, (wides S c).Out) :=
 omit [Fintype C] in
 /-- An outcome after a lot, seen from its own part.
 
+* `C`: what the lot can show (implicit)
 * `S`: for each result of the lot a prospect with finitely many outcomes
 * `c`: the result of the lot
 * `y`: the outcome
@@ -550,6 +593,8 @@ theorem wides_part_same (c : C) (y : (wides S c).Out) :
 omit [Fintype C] in
 /-- An outcome after a lot, seen from another part.
 
+* `C`: what the lot can show (implicit)
+* `hne`: `c' ≠ c`
 * `S`: for each result of the lot a prospect with finitely many outcomes
 * `c`, `c'`: the result of the lot and another one (implicit), with `hne`: they differ
 * `y`: the outcome
@@ -562,6 +607,9 @@ theorem wides_part_other {c c' : C} (y : (wides S c).Out) (hne : c' ≠ c) :
 
 /-- The law after a lot, at one outcome.
 
+* `C`: what the lot can show (implicit)
+* `[Fintype C]`: `C` is finite
+* `hE`: `MeasurableSet E`
 * `γ`: the chances of the lot
 * `S`: for each result of the lot a prospect with finitely many outcomes
 * `f`: for each result of the lot a plan
@@ -585,6 +633,8 @@ theorem law_lot_single (f : ∀ c, (S c).Opt) (c : C) (y : (wides S c).Out) {E :
 
 /-- The volume of one outcome after a lot.
 
+* `C`: what the lot can show (implicit)
+* `[Fintype C]`: `C` is finite
 * `γ`: the chances of the lot
 * `S`: for each result of the lot a prospect with finitely many outcomes
 * `c`: the result of the lot
@@ -607,6 +657,10 @@ end Lot
 
 /-- A lot that is seen, followed by finite prospects, read as a wide prospect.
 
+* `C`: what the lot can show (implicit)
+* `[Fintype C]`: `C` is finite
+* `hY`, `hγ`, `h1`, `hS`: `GoalFree.FiveOn D Y`; `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c : C),
+  (S c).Ok`
 * `D`, `Y`: the class of wide prospects and the metric (implicit), with `hY`: the five axioms
 * `hD`: every bounded prospect belongs to the class
 * `γ`: the chances of the lot (implicit), with `hγ`: they are positive, and `h1`: they add up to 1
@@ -638,6 +692,7 @@ theorem FiveOn.wide_lot (hY : FiveOn D Y) (hD : ∀ S, S.Bounded → D S) {C : T
 /-- **The five axioms on wide prospects give the five axioms on prospects with finitely many
 outcomes.**
 
+* `hY`: `GoalFree.FiveOn D Y`
 * `D`, `Y`: the class of wide prospects and the metric (implicit), with `hY`: the five axioms
 * `hD`: every bounded prospect belongs to the class
 

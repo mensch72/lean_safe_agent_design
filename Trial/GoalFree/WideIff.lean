@@ -41,6 +41,7 @@ variable {S : WideProspect} {T : Finset (Set S.Out)}
 open Classical in
 /-- The set of a finite description to which an outcome belongs.
 
+* `S`: an element of `GoalFree.WideProspect`
 * `T`: the sets
 * `B₀`: the set for the outcomes that belong to none
 * `y`: the outcome
@@ -51,6 +52,7 @@ noncomputable def cellOf (T : Finset (Set S.Out)) (B₀ : T) (y : S.Out) : T :=
 
 /-- An outcome of a set belongs to this set and to no other.
 
+* `hT`, `hy`: `GoalFree.IsCells S.vol T`; `y ∈ ↑B`
 * `S`, `T`: the wide prospect and the sets of a finite description (implicit), with `hT`: they are
   disjoint and measurable, each with a volume that is neither 0 nor infinite
 * `B₀`: the set for the outcomes that belong to none
@@ -69,6 +71,7 @@ theorem cellOf_eq (hT : IsCells S.vol T) (B₀ B : T) {y : S.Out} (hy : y ∈ (B
 
 /-- What a finite description leaves out: the outcomes that belong to none of its sets.
 
+* `S`: an element of `GoalFree.WideProspect`
 * `T`: the sets
 
 The result is a set of outcomes. -/
@@ -76,6 +79,7 @@ def restOf (T : Finset (Set S.Out)) : Set S.Out := (⋃ B ∈ T, B)ᶜ
 
 /-- What is left out is measurable.
 
+* `hT`: `GoalFree.IsCells S.vol T`
 * `S`, `T`: the wide prospect and the sets of a finite description (implicit), with `hT`: they are
   disjoint and measurable, each with a volume that is neither 0 nor infinite
 
@@ -85,6 +89,7 @@ theorem measurableSet_restOf (hT : IsCells S.vol T) : MeasurableSet (restOf T) :
 
 /-- The outcomes that are sent to a set are those of this set, and perhaps what is left out.
 
+* `hT`: `GoalFree.IsCells S.vol T`
 * `S`, `T`: the wide prospect and the sets of a finite description (implicit), with `hT`: they are
   disjoint and measurable, each with a volume that is neither 0 nor infinite
 * `B₀`: the set for the outcomes that belong to none
@@ -108,6 +113,7 @@ theorem cellOf_preimage (hT : IsCells S.vol T) (B₀ B : T) :
 
 /-- Telling only the set is measurable.
 
+* `hT`: `GoalFree.IsCells S.vol T`
 * `S`, `T`: the wide prospect and the sets of a finite description (implicit), with `hT`: they are
   disjoint and measurable, each with a volume that is neither 0 nor infinite
 * `B₀`: the set for the outcomes that belong to none
@@ -153,6 +159,7 @@ theorem measurable_cellOf (hT : IsCells S.vol T) (B₀ : T) :
 
 /-- The same map, into the outcomes of the finite description as a wide prospect.
 
+* `S`: an element of `GoalFree.WideProspect`
 * `T`: the sets
 * `B₀`: the set for the outcomes that belong to none
 
@@ -162,6 +169,7 @@ noncomputable def cellMap (T : Finset (Set S.Out)) (B₀ : T) : S.Out → (S.see
 
 /-- This map is measurable.
 
+* `hT`: `GoalFree.IsCells S.vol T`
 * `S`, `T`: the wide prospect and the sets of a finite description (implicit), with `hT`: they are
   disjoint and measurable, each with a volume that is neither 0 nor infinite
 * `B₀`: the set for the outcomes that belong to none
@@ -172,6 +180,7 @@ theorem measurable_cellMap (hT : IsCells S.vol T) (B₀ : T) :
 
 /-- The outcomes that this map sends to a set.
 
+* `hT`: `GoalFree.IsCells S.vol T`
 * `S`, `T`: the wide prospect and the sets of a finite description (implicit), with `hT`: they are
   disjoint and measurable, each with a volume that is neither 0 nor infinite
 * `B₀`: the set for the outcomes that belong to none
@@ -184,6 +193,8 @@ theorem cellMap_preimage (hT : IsCells S.vol T) (B₀ : T) (B : (S.seen T).wide.
 
 /-- **A finite description that leaves no volume out shows no more power than there is.**
 
+* `hY`, `hS`, `hT`, `h0`: `GoalFree.FiveOn D Y`; `S.Bounded`; `S.Cells T`; `S.vol (GoalFree.restOf
+  T) = 0`
 * `D`, `Y`: the class of wide prospects and the metric (implicit), with `hY`: the five axioms
 * `hD`: every bounded prospect belongs to the class
 * `S`: the wide prospect (implicit), with `hS`: it is bounded
@@ -222,6 +233,7 @@ theorem FiveOn.seen_le (hY : FiveOn D Y) (hD : ∀ S, S.Bounded → D S) (hS : S
 
 /-- What a finite description leaves out can be added as one more set, if it has a volume.
 
+* `hS`, `hT`, `h0`: `S.Bounded`; `S.Cells T`; `S.vol (GoalFree.restOf T) ≠ 0`
 * `S`: the wide prospect (implicit), with `hS`: it is bounded
 * `T`: the sets (implicit), with `hT`: they are a finite description of which something can be
   reached, and `h0`: what they leave out has a volume
@@ -268,6 +280,7 @@ theorem WideProspect.Bounded.cells_insert (hS : S.Bounded) (hT : S.Cells T)
 least the value of the metric with the two numbers that it shows on prospects with finitely many
 outcomes.
 
+* `hY`, `hζ`, `hr`, `hS`: `GoalFree.FiveOn D Y`; `1 ≤ ζ`; `0 ≤ r`; `S.Bounded`
 * `D`, `Y`: the class of wide prospects and the metric (implicit), with `hY`: the five axioms
 * `hD`: every bounded prospect belongs to the class
 * `ζ`: the exponent (implicit), with `hζ`: it is at least 1
@@ -300,6 +313,7 @@ end Seen
 
 /-- **On bounded prospects the five axioms leave two numbers free and nothing else.**
 
+* `hY`: `GoalFree.FiveOn D Y`
 * `D`, `Y`: the class of wide prospects and the metric (implicit), with `hY`: the five axioms
 * `hD`: every bounded prospect belongs to the class
 
@@ -316,6 +330,8 @@ theorem FiveOn.eq_widePower (hY : FiveOn D Y) (hD : ∀ S, S.Bounded → D S) :
 /-- Only the values on the bounded prospects matter, since the constructions do not lead out of
 them.
 
+* `hY`, `h`: `GoalFree.FiveOn GoalFree.WideProspect.Bounded Y'`; `∀ (S : GoalFree.WideProspect),
+  S.Bounded → Y S = Y' S`
 * `Y`, `Y'`: the two metrics (implicit), with `hY`: the second meets the five axioms, and `h`: they
   agree on bounded prospects
 

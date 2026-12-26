@@ -286,6 +286,7 @@ theorem exists_pair {G e : ℝ → ℝ} {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
 is a function `G` of the mean discount: the gadget realises `{x, y}` at the start of its branch
 `false` and `{c x, c y}` at `root`, and (I6a) compares these two states.
 
+* `x`, `y`, `x'`, `y'`: a number
 * `C`: the capability object (implicit)
 * `I`: the individual power object (implicit)
 * `f`: the inner function (implicit)

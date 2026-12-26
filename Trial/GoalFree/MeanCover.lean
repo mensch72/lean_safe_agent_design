@@ -28,6 +28,8 @@ variable {ι Ω : Type} [Fintype Ω] [DecidableEq Ω]
 
 /-- **as many disjoint sets of `s` elements as possible, each inside one set of the family.**
 
+* `[Fintype Ω]`, `[DecidableEq Ω]`: `Ω` is finite; equality in `Ω` can be decided
+* `hs`: `0 < s`
 * `ι`, `Ω`: the index and the elements (implicit), with finitely many elements
 * `E`: the sets
 * `s`: the size (implicit), with `hs`: not 0
@@ -63,6 +65,13 @@ theorem exists_maxFamily (E : ι → Finset Ω) {s : ℕ} (hs : 0 < s) :
 /-- **a bound for the sum of the powers of the covered chance**, from a bound for families of
 disjoint sets of one size.
 
+* `[Fintype Ω]`, `[DecidableEq Ω]`, `[Fintype ι]`: `Ω` is finite; equality in `Ω` can be decided;
+  `ι` is finite
+* `β`: a number (implicit)
+* `U`: a finite set of outcomes
+* `h0`, `h1`, `hp`, `A0`: `0 < β`; `β < 1`; `GoalFree.IsLaw p`; `0 ≤ A`
+* `h`: `∀ (s : ℕ) (F : Finset (Finset Ω)), 0 < s → F.Nonempty → (↑F).PairwiseDisjoint id → (∀ B ∈ F,
+  B.card = s ∧ ∃ i, B ⊆ E i) → ↑s * ↑F.card ^ β ≤ A`
 * `ι`, `Ω`: the index and the elements, finitely many (implicit)
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `p`: the weights of the sets (implicit), with `hp`: a probability law

@@ -61,6 +61,8 @@ variable (N : OpenHier H A Ar ι St)
 
 /-- **The mean of a function over the move after an action.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `f`: the function of the situation
 * `s`: the present situation
@@ -72,6 +74,8 @@ noncomputable def after (f : Sit ι St → ℝ) (s : Sit ι St) (a : Ar) : ℝ :
 
 /-- **The mean of a function where the play ends**, if the robot follows a policy.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `f`: the function; it is read at the edge of the hierarchy
 * `p`: the policy
@@ -82,6 +86,8 @@ noncomputable def endMean (f : Sit ι St → ℝ) (p : Sit ι St → Ar → ℝ)
 
 /-- **The expected sum over a play of a number that each choice costs.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `ℓ`: the number, for a situation and the action taken there
 * `p`: the policy
@@ -94,6 +100,8 @@ noncomputable def playSum (ℓ : Sit ι St → Ar → ℝ) (p : Sit ι St → Ar
 /-- **A bound of the number of choices that are still to come.** It does not rise at a hand-over,
 and it falls with every move.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `k`: the bound, for each situation
 
@@ -117,6 +125,9 @@ variable {N}
 
 /-- The rank bounds the number of choices that are still to come.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `hN`: the laws of the data
 
 The result is a proposition. -/
@@ -126,6 +137,9 @@ theorem choices_rank (hN : N.Ok) : N.Choices N.base.rank where
 
 /-- The mean over a move compares functions at the landings that may happen.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `hS`: the signs of the data
 * `s`, `hs`: a situation where the robot chooses
 * `a`, `ha`: an action of its menu
@@ -145,6 +159,9 @@ theorem after_mono (hS : N.Sound) {s : Sit ι St} (hs : N.Moves s) {a : Ar}
 
 /-- The mean over a move of a constant is this constant.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `hS`: the signs of the data
 * `s`, `hs`: a situation where the robot chooses
 * `a`, `ha`: an action of its menu
@@ -160,6 +177,9 @@ theorem after_const (hS : N.Sound) {s : Sit ι St} (hs : N.Moves s) {a : Ar}
 
 /-- The mean over a move is linear.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `f`, `g`: two functions
 * `c`, `d`: two numbers
 * `s`, `a`: a situation and an action
@@ -176,6 +196,9 @@ theorem after_lin (f g : Sit ι St → ℝ) (c d : ℝ) (s : Sit ι St) (a : Ar)
 
 /-- The mean over a move of the negative of a function.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `f`: the function
 * `s`, `a`: a situation and an action
 
@@ -188,6 +211,7 @@ theorem after_neg (f : Sit ι St → ℝ) (s : Sit ι St) (a : Ar) :
 
 /-- The mean over the robot's action compares functions on the menu.
 
+* `Ar`: the robot's actions (implicit)
 * `t`, `q`, `hq`: the menu and a law on it
 * `f`, `g`, `h`: two functions, `f` at most `g` on the menu
 
@@ -198,6 +222,7 @@ theorem meanAct_mono {t : Finset Ar} {q : Ar → ℝ} (hq : q ∈ lawsOn t.toLis
 
 /-- The mean over the robot's action of a constant is this constant.
 
+* `Ar`: the robot's actions (implicit)
 * `t`, `q`, `hq`: the menu and a law on it
 * `c`: the constant
 
@@ -208,6 +233,7 @@ theorem meanAct_const {t : Finset Ar} {q : Ar → ℝ} (hq : q ∈ lawsOn t.toLi
 
 /-- The mean over the robot's action is linear.
 
+* `Ar`: the robot's actions (implicit)
 * `t`, `q`: the menu and the law
 * `f`, `g`: two functions
 * `c`, `d`: two numbers
@@ -222,6 +248,9 @@ theorem meanAct_lin (t : Finset Ar) (q f g : Ar → ℝ) (c d : ℝ) :
 
 /-- **The mean at the end, where the robot chooses**: the mean over its action and the move.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `hN`: the laws of the data
 * `f`, `p`: the function and the policy
 * `s`, `hs`: a situation where the robot chooses
@@ -236,6 +265,9 @@ theorem endMean_move (hN : N.Ok) (f : Sit ι St → ℝ) (p : Sit ι St → Ar �
 /-- **The expected sum, where the robot chooses**: the mean of what the choice costs and of the
 expected sum after the move.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `hN`: the laws of the data
 * `ℓ`, `p`: the number and the policy
 * `s`, `hs`: a situation where the robot chooses
@@ -250,6 +282,9 @@ theorem playSum_move (hN : N.Ok) (ℓ : Sit ι St → Ar → ℝ) (p : Sit ι St
 /-- **A statement on situations, by induction along the hierarchy**: it holds everywhere if it
 passes through hand-overs, holds at the edge, and passes through moves.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `hN`: the laws of the data
 * `T`: the statement
 * `h1`: at a hand-over it holds if it holds after it
@@ -274,6 +309,9 @@ theorem hier_induction (hN : N.Ok) {T : Sit ι St → Prop}
 
 /-- The mean at the end of the negative of a function.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `hN`: the laws of the data
 * `f`, `p`: the function and the policy
 * `s`: the situation
@@ -299,6 +337,9 @@ theorem endMean_neg (hN : N.Ok) (f : Sit ι St → ℝ) (p : Sit ι St → Ar �
 not fall at a hand-over, and falls by at most `ℓ(s,a)` with a move. Then over the whole play it
 falls on average by at most the expected sum of `ℓ`.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `p`, `hp`: a policy that gives laws on the menus
 * `f`, `e`: the function, and one that is at least as great at the edge
@@ -338,6 +379,9 @@ theorem le_endMean_add (hN : N.Ok) (hS : N.Sound) {p : Sit ι St → Ar → ℝ}
 /-- **A function that rises by at most the cost of each choice**: over the whole play it rises on
 average by at most the expected sum of the costs.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `p`, `hp`: a policy that gives laws on the menus
 * `f`, `e`: the function, and one that is at most as great at the edge
@@ -366,6 +410,9 @@ theorem endMean_le_add (hN : N.Ok) (hS : N.Sound) {p : Sit ι St → Ar → ℝ}
 
 /-- **At most `k` choices that cost at most `C` each** cost at most `k·C` together, on average.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `p`, `hp`: a policy that gives laws on the menus
 * `k`, `hk`: a bound of the number of choices that are still to come
@@ -407,6 +454,9 @@ theorem playSum_le (hN : N.Ok) (hS : N.Sound) {p : Sit ι St → Ar → ℝ} (hp
 
 /-- The expected sum over a play is linear in what a choice costs.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `hN`: the laws of the data
 * `ℓ`, `ℓ'`: two costs of a choice
 * `c`, `d`: two numbers
@@ -440,6 +490,9 @@ theorem playSum_lin (hN : N.Ok) (ℓ ℓ' : Sit ι St → Ar → ℝ) (c d : ℝ
 
 /-- A choice that costs more in every situation costs more over the play.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `p`, `hp`: a policy that gives laws on the menus
 * `ℓ`, `ℓ'`, `h`: two costs, `ℓ` at most `ℓ'` on the menus
@@ -508,6 +561,10 @@ theorem levelL_expect_le {α : Type} {μ : Meas ℝ α} (hμ : Meas.IsProb μ) {
 /-- **A hand-over does not lower long-term power on average.** The level is that of the mean of
 `V_L`, so the present value is at most the mean of the level after the hand-over.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Nonempty H]`: `H` is not empty
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`, `hS`: the laws and the signs of the data
 * `hη`: the exponent of level L is positive
@@ -525,6 +582,10 @@ theorem L_hand_le [Fintype H] [Nonempty H] (hN : N.Ok) (hS : N.Sound) (hη : 0 <
 
 /-- **The value of an action is at most the mean of the level after it.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Nonempty H]`: `H` is not empty
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`, `hS`: the laws and the signs of the data
 * `hη`: the exponent of level L is positive
@@ -553,6 +614,8 @@ variable {X A : Type} {R : StepRule X A}
 /-- **The regret of a soft rule at one state**: on average the score of the action that is taken is
 at most `log n` below the score of any fixed action, with `n` the number of actions at hand.
 
+* `X`, `A`: the states, the actions (implicit)
+* `R`: an element of `Constrained.StepRule X A`
 * `p`, `s`, `h`: a behaviour that solves the rule at the state
 * `hn`: no action is named twice
 * `a`, `ha`: an action of the menu
@@ -578,6 +641,9 @@ variable {B Γ Θ : Type} (D : HierProposal H A Ar B Γ Θ ι St)
 /-- **What an action costs** on a hierarchy of models: the four restraints of the rule, each loss
 times its strength.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, the players' actions, the robot's actions,
+  the names of the models, the states of each model, what the overseer can do, the goals that the
+  principal may have at present, the types that the principal may have (implicit)
 * `[Fintype H]`: finitely many humans
 * `D`: the data
 * `b`: how strongly each part counts
@@ -597,6 +663,9 @@ noncomputable def cost [Fintype H] (b : Strengths) (κ : ℕ) (ε : ℝ)
 
 /-- **An action that keeps everything** in a situation of a hierarchy of models.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, the players' actions, the robot's actions,
+  the names of the models, the states of each model, what the overseer can do, the goals that the
+  principal may have at present, the types that the principal may have (implicit)
 * `[Fintype H]`: finitely many humans
 * `D`: the data
 * `κ`, `ε`, `harm`, `r`, `m`: as in `cost`
@@ -631,6 +700,10 @@ variable {D}
 /-- **One choice, compared with any action**: the expected weighted losses are at most those of the
 action plus `α·U + log n`, if no other action gives more than `U` units of assistance more.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, the players' actions, the robot's actions,
+  the names of the models, the states of each model, what the overseer can do, the goals that the
+  principal may have at present, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `b`, `hα`: the strengths; that of assistance is not negative
 * `κ`, `ε`, `harm`, `r`, `m`: as in `cost`
@@ -675,6 +748,10 @@ theorem cost_le_of [Fintype H] {b : Strengths} (hα : 0 ≤ b.alpha) {κ : ℕ} 
 /-- **One choice**: if some action keeps everything, the expected weighted losses are at most
 `α·U + log n`.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, the players' actions, the robot's actions,
+  the names of the models, the states of each model, what the overseer can do, the goals that the
+  principal may have at present, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `b`, `hα`, `hR`: the strengths; those of assistance and harm are not negative
 * `κ`, `ε`, `harm`, `r`, `m`: as in `cost`
@@ -700,6 +777,10 @@ theorem cost_le [Fintype H] {b : Strengths} (hα : 0 ≤ b.alpha) (hR : 0 ≤ b.
 sum of the weighted losses is at most that of the picked actions plus `k(s)·(α·U + log n)`. Both
 sums are means over the plays under the robot's policy.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, the players' actions, the robot's actions,
+  the names of the models, the states of each model, what the overseer can do, the goals that the
+  principal may have at present, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hD`, `hS`: the laws of the data and the signs of the metric
 * `b`, `hα`: the strengths; that of assistance is not negative
@@ -737,6 +818,10 @@ theorem play_cost_of [Fintype H] (hD : D.Ok) (hS : D.hier.Sound) {b : Strengths}
 action keeps everything, and at most `k(s)` choices are still to come, the expected sum of the
 weighted losses is at most `k(s)·(α·U + log n)`.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, the players' actions, the robot's actions,
+  the names of the models, the states of each model, what the overseer can do, the goals that the
+  principal may have at present, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hD`, `hS`: the laws of the data and the signs of the metric
 * `b`, `hα`, `hR`: the strengths; those of assistance and harm are not negative
@@ -765,6 +850,10 @@ theorem play_cost [Fintype H] (hD : D.Ok) (hS : D.hier.Sound) {b : Strengths} (h
 the first reading: over the whole play, the chance of harm under the policy exceeds the least chance
 that the robot could reach by at most this sum.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, the players' actions, the robot's actions,
+  the names of the models, the states of each model, what the overseer can do, the goals that the
+  principal may have at present, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `hD`, `hS`: the laws of the data and the signs of the metric
 * `p`, `hp`: a policy that gives laws on the menus
 * `s`: the situation
@@ -786,6 +875,10 @@ overseer cannot prevent, and the contribution to harm is the first reading. If i
 where the robot chooses some action keeps everything, then all weighted losses of the play come out
 of one budget.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, the players' actions, the robot's actions,
+  the names of the models, the states of each model, what the overseer can do, the goals that the
+  principal may have at present, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `[Fintype H]`, `[Nonempty H]`: finitely many humans, at least one
 * `hD`, `hS`: the laws of the data and the signs of the metric
 * `hη`: the exponent of level L is positive
@@ -846,6 +939,10 @@ theorem play_all [Fintype H] [Nonempty H] (hD : D.Ok) (hS : D.hier.Sound) (hη :
 
 /-- **Contributions to harm are not negative**, in the first reading.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, the players' actions, the robot's actions,
+  the names of the models, the states of each model, what the overseer can do, the goals that the
+  principal may have at present, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `hD`: the laws of the data
 * `p`: the policy, not read
 * `s`, `hs`: a situation where the robot chooses
@@ -860,6 +957,10 @@ theorem harmLeast_nonneg (hD : D.Ok) (p : Sit ι St → Ar → ℝ) {s : Sit ι 
 
 /-- **Contributions to harm are not negative**, in the second reading.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, the players' actions, the robot's actions,
+  the names of the models, the states of each model, what the overseer can do, the goals that the
+  principal may have at present, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `p`: the policy
 * `s`: the situation
 * `a`, `ha`: an action of its menu
@@ -873,6 +974,10 @@ theorem harmGiven_nonneg (p : Sit ι St → Ar → ℝ) {s : Sit ι St} {a : Ar}
 `k(s)·(α·U + log n)/β`, if in every situation where the robot chooses some action keeps everything.
 The cap and the reading of the contributions to harm are free.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, the players' actions, the robot's actions,
+  the names of the models, the states of each model, what the overseer can do, the goals that the
+  principal may have at present, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `[Fintype H]`, `[Nonempty H]`: finitely many humans, at least one
 * `hD`, `hS`: the laws of the data and the signs of the metric
 * `hη`: the exponent of level L is positive
@@ -923,6 +1028,10 @@ theorem play_power [Fintype H] [Nonempty H] (hD : D.Ok) (hS : D.hier.Sound)
 /-- **How likely harm is under the rule**: at most the least chance that the robot could reach plus
 `k(s)·(α·U + log n)/b_R`, in the first reading of the contributions to harm.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, the players' actions, the robot's actions,
+  the names of the models, the states of each model, what the overseer can do, the goals that the
+  principal may have at present, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hD`, `hS`: the laws of the data and the signs of the metric
 * `b`, `hα`, `hG`, `hb`, `hs'`, `hR`: the strengths, not negative; that of harm is positive
@@ -959,6 +1068,10 @@ its mean at the end exceeds the present value by at most the expected sum of its
 moves, where a fall counts with a minus sign. A hand-over whose result is sure never raises it
 (`unprevented_hand_sure`).
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, the players' actions, the robot's actions,
+  the names of the models, the states of each model, what the overseer can do, the goals that the
+  principal may have at present, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `hD`, `hS`: the laws of the data and the signs of the metric
 * `κ`, `ε`: the exponent and the floor in what the overseer cannot prevent
 * `p`, `hp`: a policy that gives laws on the menus
@@ -978,6 +1091,10 @@ theorem play_steer (hD : D.Ok) (hS : D.hier.Sound) {κ : ℕ} {ε : ℝ} {p : Si
 
 /-- **A hand-over whose result is sure** does not change what the overseer cannot prevent.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, the players' actions, the robot's actions,
+  the names of the models, the states of each model, what the overseer can do, the goals that the
+  principal may have at present, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `hD`: the laws of the data
 * `κ`, `ε`: the exponent and the floor in what the overseer cannot prevent
 * `p`: the policy

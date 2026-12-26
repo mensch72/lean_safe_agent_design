@@ -80,6 +80,7 @@ noncomputable def coin : Prospect Bool :=
 
 /-- the first situation of `clock` lasts for a positive time.
 
+* `hr`: `0 < r`
 * `r`: the rate (implicit), `hr`: positive
 
 The result is `0 < ln 2 / r`. -/
@@ -87,6 +88,7 @@ theorem clock_time {r : ℝ} (hr : 0 < r) : 0 < Real.log 2 / r := div_pos (Real.
 
 /-- no time of `clock` is negative.
 
+* `hr`: `0 < r`
 * `r`: the rate (implicit), `hr`: positive
 
 The result is `Course.Ok`. -/
@@ -94,6 +96,7 @@ theorem clock_ok {r : ℝ} (hr : 0 < r) : (clock r).Ok := ⟨(clock_time hr).le,
 
 /-- in `clock` both situations have half of the weight.
 
+* `hr`: `0 < r`
 * `r`: the rate (implicit), `hr`: positive
 * `κ`, `y`: the unit and the numbers
 
@@ -145,6 +148,7 @@ theorem overTime_stay {S : Type} (p : Exps) (x : S → ℝ) (s : S) :
 
 /-- a common shift of all powers passes through the step over the humans.
 
+* `hξ`, `hn`: `ξ ≠ 0`; `Pool.Peopled n`
 * `X`: what a human can have (implicit)
 * `ξ`: the exponent (implicit), `hξ`: not 0
 * `n`: the population (implicit), `hn`: somebody is there, with positive numbers
@@ -164,6 +168,7 @@ theorem overHumans_shift {X : Type} {ξ : ℝ} (hξ : ξ ≠ 0) {n : Population 
 
 /-- the powerlessness of all humans, seen with another exponent.
 
+* `hm`: `Pool.Peopled m`
 * `ζ`: the other exponent
 * `ξ`: the exponent over the humans (implicit)
 * `m`: the powers (implicit), `hm`: somebody is there
@@ -287,6 +292,7 @@ theorem tch_coin (p : Exps) : ByLives (timeChanceHumans p) p.ξ p.θ coin :=
 
 /-- the power of a mean is below the mean of the powers, for an exponent above 1.
 
+* `he`, `ha`, `hb`, `hab`: `1 < e`; `0 < a`; `0 < b`; `a ≠ b`
 * `e`: the exponent (implicit), `he`: above 1
 * `a`, `b`: two positive numbers (implicit), `ha`, `hb`; `hab`: they differ
 
@@ -302,6 +308,7 @@ theorem mean_lt {e a b : ℝ} (he : 1 < e) (ha : 0 < a) (hb : 0 < b) (hab : a �
 
 /-- the power of a mean is above the mean of the powers, for an exponent below 1.
 
+* `h0`, `h1`: `0 < e`; `e < 1`
 * `e`: the exponent (implicit), `h0`, `h1`: between 0 and 1
 * `a`, `b`, `ha`, `hb`, `hab`: as in `mean_lt`
 
@@ -317,6 +324,7 @@ theorem lt_mean {e a b : ℝ} (h0 : 0 < e) (h1 : e < 1) (ha : 0 < a) (hb : 0 < b
 
 /-- the two sides of `mean_lt` agree for no exponent but 1.
 
+* `h0`: `0 < e`
 * `e`: the exponent (implicit), `h0`: positive
 * `a`, `b`, `ha`, `hb`, `hab`: as in `mean_lt`
 * `h`: the two sides agree
@@ -331,6 +339,7 @@ theorem eq_one_of_mean {e a b : ℝ} (h0 : 0 < e) (ha : 0 < a) (hb : 0 < b) (hab
 
 /-- the powerlessness of two humans in one situation.
 
+* `S`: the situations (implicit)
 * `ξ`: the exponent
 * `x`, `y`: the two lives
 * `s`: the situation
@@ -344,6 +353,7 @@ theorem aggLow_two {S : Type} (ξ : ℝ) (x y : S → ℝ) (s : S) :
 /-- **By moments, mirrored lives do not count as equal lives.** If two humans with the same life
 `(u, v)` count as much as two humans with the lives `(v, u)` and `(u, v)`, the two exponents agree.
 
+* `huv`: `u ≠ v`
 * `L`, `ξ`, `ζ`, `μ`: the metric, the exponents and the world (implicit)
 * `h`: the metric is by moments there
 * `hξ`, `hζ`: the exponents are positive
@@ -385,6 +395,7 @@ theorem byLives_pair {L : LongMetric} {ξ ζ k : ℝ} {μ : Prospect Bool}
 /-- **By lives, for `ζ < ξ`, steady lives are worse than mixed ones**: one human with always the
 power `u` and one with always `v` count less than two humans who have each power once.
 
+* `hlt`, `huv`: `ζ < ξ`; `u ≠ v`
 * `L`, `ξ`, `ζ`, `μ`: the metric, the exponents and the world (implicit)
 * `h`: the metric is by lives there
 * `hζ`: `ζ` is positive, `hlt`: and below `ξ`
@@ -405,6 +416,7 @@ theorem steady_lt {L : LongMetric} {ξ ζ : ℝ} {μ : Prospect Bool} (h : ByLiv
 
 /-- **By lives, for `ξ < ζ`, steady lives are better than mixed ones.**
 
+* `hlt`, `huv`: `ξ < ζ`; `u ≠ v`
 * `L`, `ξ`, `ζ`, `μ`, `h`: as in `steady_lt`
 * `hξ`: `ξ` is positive, `hlt`: and below `ζ`
 * `u`, `v`: two powers (implicit), `huv`: they differ
@@ -426,6 +438,7 @@ theorem lt_steady {L : LongMetric} {ξ ζ : ℝ} {μ : Prospect Bool} (h : ByLiv
 
 /-- **By lives, only for `ξ = ζ` do steady lives count as mixed ones.**
 
+* `huv`: `u ≠ v`
 * `L`, `ξ`, `ζ`, `μ`, `h`: as in `steady_lt`
 * `hξ`, `hζ`: the exponents are positive
 * `u`, `v`: two powers (implicit), `huv`: they differ

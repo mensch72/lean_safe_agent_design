@@ -43,6 +43,7 @@ variable {S V : Type}
 
 /-- **The powerlessness of a life**: `∑_s w(s) 2^(−η x(s))`.
 
+* `[Fintype S]`: `S` is finite
 * `S`: the moments (implicit), finitely many
 * `η`: the exponent
 * `w`: the weight of each moment
@@ -53,6 +54,7 @@ noncomputable def lifeLow [Fintype S] (η : ℝ) (w x : S → ℝ) : ℝ := ∑ 
 
 /-- **Lives first**: aggregate each life over its moments, then over the humans.
 
+* `[Fintype S]`: `S` is finite
 * `S`: the moments (implicit), finitely many
 * `ξ`: the exponent of the aggregate over humans
 * `η`: the exponent of the aggregate over moments
@@ -66,6 +68,7 @@ noncomputable def livesFirst [Fintype S] (ξ η : ℝ) (w : S → ℝ) (m : Popu
 /-- **Moments first**: aggregate over the humans at each moment, then over the moments. This is the
 order of the weighted metric.
 
+* `[Fintype S]`: `S` is finite
 * `S`: the moments (implicit), finitely many
 * `ξ`: the exponent of the aggregate over humans
 * `η`: the exponent of the aggregate over moments
@@ -119,6 +122,7 @@ theorem lowOf_levelL_rpow (ξ η : ℝ) {v : ℝ} (hv : 0 < v) :
 
 /-- **Moments first is anonymous at each moment.**
 
+* `[Fintype S]`: `S` is finite
 * `S`: the moments (implicit), finitely many
 * `ξ`, `η`: the exponents
 * `w`: the weight of each moment
@@ -133,6 +137,7 @@ theorem momentsFirst_at [Fintype S] (ξ η : ℝ) (w : S → ℝ) : AxiomHumansA
 
 /-- moments first is anonymous for whole lives.
 
+* `[Fintype S]`: `S` is finite
 * `S`: the moments (implicit), finitely many
 * `ξ`, `η`: the exponents
 * `w`: the weight of each moment
@@ -143,6 +148,7 @@ theorem momentsFirst_humans [Fintype S] (ξ η : ℝ) (w : S → ℝ) :
 
 /-- **Lives first is anonymous for whole lives.**
 
+* `[Fintype S]`: `S` is finite
 * `S`: the moments (implicit), finitely many
 * `ξ`, `η`: the exponents
 * `w`: the weight of each moment
@@ -162,6 +168,7 @@ variable [Fintype S] {w : S → ℝ}
 
 /-- the powerlessness of a life is positive if some moment has a weight.
 
+* `[Fintype S]`: `S` is finite
 * `S`, `w`: the moments and their weights (implicit)
 * `hw`: no weight is negative
 * `h1`: some weight is positive
@@ -177,6 +184,7 @@ theorem lifeLow_pos (hw : ∀ s, 0 ≤ w s) (h1 : ∃ s, 0 < w s) (η : ℝ) (x 
 
 /-- lives first, without logarithms inside.
 
+* `[Fintype S]`: `S` is finite
 * `S`, `w`: the moments and their weights (implicit)
 * `hw`: no weight is negative
 * `h1`: some weight is positive
@@ -194,6 +202,7 @@ theorem livesFirst_eq (hw : ∀ s, 0 ≤ w s) (h1 : ∃ s, 0 < w s) (ξ η : ℝ
 
 /-- **With equal exponents the two orders are the same.**
 
+* `[Fintype S]`: `S` is finite
 * `S`, `w`: the moments and their weights (implicit)
 * `hw`: no weight is negative
 * `h1`: some weight is positive
@@ -249,6 +258,7 @@ noncomputable def twoMoments (η : ℝ) (w : S → ℝ) (s t : S) (a b : ℝ) : 
 open Classical in
 /-- its powerlessness is `a + b` plus the weight of the other moments.
 
+* `[Fintype S]`: `S` is finite
 * `S`, `w`: the moments and their weights (implicit)
 * `η`: the exponent (implicit)
 * `hη`: it is not 0
@@ -285,6 +295,7 @@ theorem lifeLow_twoMoments {η : ℝ} (hη : η ≠ 0) {s t : S} (hst : s ≠ t)
 /-- **Lives first is anonymous at each moment exactly if the two exponents are equal**, for lives
 with at least two moments that count.
 
+* `[Fintype S]`: `S` is finite
 * `S`, `w`: the moments and their weights (implicit)
 * `hw`: no weight is negative
 * `s`, `t`: two moments (implicit)
@@ -390,6 +401,7 @@ theorem livesFirst_at_iff (hw : ∀ s, 0 ≤ w s) {s t : S} (hst : s ≠ t) (hs 
 /-- lives first, two humans with the constant power 0 and one with 1 do not count as one with 0 and
 two with 1.
 
+* `[Fintype S]`: `S` is finite
 * `S`, `w`: the moments and their weights (implicit)
 * `hw`: no weight is negative
 * `h1`: some weight is positive
@@ -426,6 +438,7 @@ theorem livesFirst_three (hw : ∀ s, 0 ≤ w s) (h1 : ∃ s, 0 < w s) {ξ η : 
 /-- **Lives first: two players with different numbers of humans may not exchange their lives in
 general.**
 
+* `[Fintype S]`: `S` is finite
 * `S`, `w`: the moments and their weights (implicit)
 * `hw`: no weight is negative
 * `h1`: some weight is positive
@@ -441,6 +454,7 @@ theorem livesFirst_not_swapPlayers (hw : ∀ s, 0 ≤ w s) (h1 : ∃ s, 0 < w s)
 /-- **Moments first: two players with different numbers of humans may not exchange their lives in
 general.**
 
+* `[Fintype S]`: `S` is finite
 * `S`, `w`: the moments and their weights (implicit)
 * `hw`: no weight is negative
 * `h1`: some weight is positive

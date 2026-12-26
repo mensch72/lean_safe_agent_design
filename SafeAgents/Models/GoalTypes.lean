@@ -120,6 +120,7 @@ theorem GoalFamily.HeldOnSome.contentOnSome {𝒢 : GoalFamily Γ A (Meaning X)}
 actual goal at no state.  So no meaning map gives `ℓ` that meaning once some state holds `ℓ`; in
 Lean the meaning map is data, and the liar is a property of a given map.
 
+* `x`: the state
 * `X`, `Γ`, `A`: the states, the goal labels and the aims
 * `𝒢`: the goal family of the human, read for its meaning map
 * `actual`: the actual goal of the human at each state

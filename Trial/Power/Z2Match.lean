@@ -130,6 +130,7 @@ def AxiomP8ZSMMatch (P : PPObject K) : Prop :=
 
 /-- **(I7-Z) implies (I7-Zm)** on the Tick domain.
 
+* `[Field K]`, `[LinearOrder K]`: `K` is a field; `K` is linearly ordered
 * `K`, `I`: the scalars and the individual power (implicit)
 * `h7`: (I7-Z)
 
@@ -139,6 +140,7 @@ theorem axiomI7ZMatch_of_axiomI7Z{I : IPObject K} (h7 : AxiomI7Z I) : AxiomI7ZMa
 
 /-- **(P8-Z) implies (P8-Zm)** on the Tick domain.
 
+* `[Field K]`, `[LinearOrder K]`: `K` is a field; `K` is linearly ordered
 * `K`, `P`: the scalars and the aggregate (implicit)
 * `h8`: (P8-Z)
 
@@ -148,6 +150,7 @@ theorem axiomP8ZMatch_of_axiomP8Z{P : PPObject K} (h8 : AxiomP8Z P) : AxiomP8ZMa
 
 /-- **(I7-Z) implies (I7-Zm)** on the timed part of the SemiMarkov domain.
 
+* `[Field K]`, `[LinearOrder K]`: `K` is a field; `K` is linearly ordered
 * `K`, `I`: the scalars and the individual power (implicit)
 * `h7`: (I7-Z)
 
@@ -157,6 +160,7 @@ theorem axiomI7ZSMMatch_of_axiomI7ZSM{I : IPObject K} (h7 : AxiomI7ZSM I) : Axio
 
 /-- **(P8-Z) implies (P8-Zm)** on the timed part of the SemiMarkov domain.
 
+* `[Field K]`, `[LinearOrder K]`: `K` is a field; `K` is linearly ordered
 * `K`, `P`: the scalars and the aggregate (implicit)
 * `h8`: (P8-Z)
 

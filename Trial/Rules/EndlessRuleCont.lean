@@ -31,6 +31,10 @@ variable {N : OpenHier H A Ar ι St} {F : Finset (Sit ι St)}
 
 /-- the linear part of the recursion for `V_L` reads a function on the set only.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: a finite set of situations (implicit)
 * `hF`: the set is not left
 * `p`: the policy
 * `f`, `g`, `h`: two functions that agree on the set
@@ -55,6 +59,10 @@ theorem lowPart_loc (hF : N.StaysIn F) (p : Sit ι St → Ar → ℝ) {f g : Sit
 
 /-- **The recursion for `V_L` is a linear system that has exactly one solution**, if time goes on.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: a finite set of situations (implicit)
 * `hH`, `hS`, `hF`, `hT`: hand-overs lower the rank; the signs of the data; the set is not left;
   time goes on
 * `p`, `hp`: a policy that gives laws on the menus
@@ -78,6 +86,10 @@ theorem lowPart_linear (hH : N.base.HandLaw) (hS : N.Sound) (hF : N.StaysIn F) (
 
 /-- **The values of `V_L` exist for every policy**, if time goes on.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: a finite set of situations (implicit)
 * `[Fintype H]`: finitely many humans
 * `hH`, `hS`, `hF`, `hT`: hand-overs lower the rank; the signs of the data; the set is not left;
   time goes on
@@ -95,6 +107,8 @@ theorem lowsOn_exists [Fintype H] (hH : N.base.HandLaw) (hS : N.Sound) (hF : N.S
 
 /-- **The linear part of one round of the recursion for the weighted numbers of goals.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `p`: the policy
 * `h`: the human
@@ -115,6 +129,8 @@ noncomputable def countPart (N : OpenHier H A Ar ι St) (p : Sit ι St → Ar �
 /-- **The part of that recursion that is given**: 0 at a hand-over, the given number at the edge,
 and 1 where the robot chooses.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `h`: the human
 * `s`: the situation
@@ -127,6 +143,10 @@ noncomputable def countGiven (N : OpenHier H A Ar ι St) (h : H) (s : Sit ι St)
 
 /-- **The recursion for the weighted numbers of goals of a human is one linear system.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: a finite set of situations (implicit)
 * `p`, `h`: the policy and the human
 * `f`: a function on the situations
 
@@ -175,6 +195,9 @@ theorem count_iff {p : Sit ι St → Ar → ℝ} {h : H} {f : Sit ι St → ℝ}
 
 /-- the linear part of the recursion for the weighted numbers of goals is linear.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `p`, `h`: the policy and the human
 * `c`, `f`, `g`: a number and two functions
 * `s`: the situation
@@ -201,6 +224,10 @@ theorem countPart_lin (p : Sit ι St → Ar → ℝ) (h : H) (c : ℝ) (f g : Si
 
 /-- it reads a function on the set only.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: a finite set of situations (implicit)
 * `hF`: the set is not left
 * `p`, `h`: the policy and the human
 * `f`, `g`, `hfg`: two functions that agree on the set
@@ -226,6 +253,10 @@ theorem countPart_loc (hF : N.StaysIn F) (p : Sit ι St → Ar → ℝ) (h : H) 
 /-- **Where the weighted numbers of goals are finite, their recursion is a linear system that has
 exactly one solution.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: a finite set of situations (implicit)
 * `hH`, `hS`, `hF`: hand-overs lower the rank; the signs of the data; the set is not left
 * `p`, `hp`: a policy that gives laws on the menus
 * `V`, `hV`: a solution whose values are at least 1
@@ -258,6 +289,7 @@ variable {X : Type} [TopologicalSpace X]
 
 /-- a mean of functions that depend continuously on a parameter does so, too.
 
+* `[TopologicalSpace X]`: the topology of `X`
 * `X`: the parameters
 * `Y`: the points
 * `μ`: a finite measure
@@ -270,6 +302,10 @@ theorem expect_continuous {Y : Type} {μ : Meas ℝ Y} {f : X → Y → ℝ}
 
 /-- the weight of a waypoint in the recursion depends continuously on the policy.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[TopologicalSpace X]`: the topology of `X`
+* `N`: the data (implicit)
 * `X`: the parameters
 * `hS`: the signs of the data
 * `h`, `ix`, `up`, `y`: the human, the situation and the waypoint
@@ -286,6 +322,13 @@ theorem wayTerm_continuous (hS : N.Sound) (h : H) {ix : Σ i, St i} {up : Sit ι
 /-- **The weighted numbers of goals depend continuously on the robot's policy** where they are
 finite.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[TopologicalSpace X]`: the topology of `X`
+* `N`: the data (implicit)
+* `F`: a finite set of situations (implicit)
+* `h`: the human
+* `s`: the situation
 * `X`: the parameters of a family of policies
 * `hH`, `hS`, `hF`: hand-overs lower the rank; the signs of the data; the set is not left
 * `q`, `hq`, `hc`: a family of policies that give laws on the menus, continuous in the parameter
@@ -317,6 +360,10 @@ theorem counts_continuous (hH : N.base.HandLaw) (hS : N.Sound) (hF : N.StaysIn F
 
 /-- the power of all is continuous where the weighted numbers of goals are, and at least 1.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `X`: the players, the players' actions, the robot's actions, the names
+  of the models, the states of each model, the parameters of a family of policies (implicit)
+* `[TopologicalSpace X]`: the topology of `X`
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hS`: the signs of the data
 * `V`, `h1`, `h2`: the weighted numbers of goals for each parameter, at least 1 and continuous
@@ -344,6 +391,12 @@ theorem powerOf_continuous [Fintype H] (hS : N.Sound) {V : X → H → Sit ι St
 
 /-- **The values of `V_L` depend continuously on the robot's policy**, if time goes on.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[TopologicalSpace X]`: the topology of `X`
+* `N`: the data (implicit)
+* `F`: a finite set of situations (implicit)
+* `s`: the situation
 * `X`: the parameters of a family of policies
 * `[Fintype H]`: finitely many humans
 * `hH`, `hS`, `hF`, `hT`: hand-overs lower the rank; the signs of the data; the set is not left;

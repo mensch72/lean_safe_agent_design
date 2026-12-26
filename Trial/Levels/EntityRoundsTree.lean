@@ -30,6 +30,12 @@ variable {X B B' A K : Type} [DecidableEq X] [DecidableEq B] [DecidableEq B'] [D
 omit [DecidableEq X] [DecidableEq B'] [DecidableEq K] in
 /-- what a move of the coarse form is.
 
+* `X`, `B`, `B'`, `A`, `K`: the states, what the entity can see, what a member can know, the
+  actions, the scalars (implicit)
+* `[DecidableEq B]`, `[DecidableEq A]`, `[Field K]`: equality in `B` can be decided; equality in `A`
+  can be decided; `K` is a field
+* `m`: an element of `Move R.coarseSig X`
+* `h`: `R.coarse.IsMove m`
 * `R`: the rounds, `m`: the move (implicit), `h`: it is one
 
 The result: a round starts at its source, the event state is the source, the pair is an option, and
@@ -48,6 +54,12 @@ theorem coarse_isMove {m : Move R.coarseSig X} (h : R.coarse.IsMove m) :
 omit [DecidableEq X] [DecidableEq K] in
 /-- a history of the coarse form gives one of the fine form.
 
+* `X`, `B`, `B'`, `A`, `K`: the states, what the entity can see, what a member can know, the
+  actions, the scalars (implicit)
+* `[DecidableEq B]`, `[DecidableEq B']`, `[DecidableEq A]`, `[Field K]`: equality in `B` can be
+  decided; equality in `B'` can be decided; equality in `A` can be decided; `K` is a field
+* `h`: the history so far
+* `x`: a state
 * `R`: the rounds
 * the unnamed arguments: the history, its first state, and that it is one
 
@@ -73,6 +85,10 @@ variable {R}
 omit [DecidableEq B] [DecidableEq B'] [DecidableEq A] [DecidableEq X] [DecidableEq K] in
 /-- the entity has a real choice.
 
+* `X`, `B`, `B'`, `A`, `K`: the states, what the entity can see, what a member can know, the
+  actions, the scalars (implicit)
+* `[Field K]`: `K` is a field
+* `hp`: `R.Proper`
 * `R`: the rounds (implicit), `hp`: proper
 * `b`: what the entity sees
 
@@ -86,6 +102,12 @@ theorem Proper.two_joint (hp : R.Proper) (b : B) : 2 ≤ (R.joint b).length := b
 omit [DecidableEq X] in
 /-- the labels of the members occur in the fine tree if that of the entity does in the coarse one.
 
+* `X`, `B`, `B'`, `A`, `K`: the states, what the entity can see, what a member can know, the
+  actions, the scalars (implicit)
+* `[DecidableEq B]`, `[DecidableEq B']`, `[DecidableEq A]`, `[Field K]`, `[DecidableEq K]`: equality
+  in `B` can be decided; equality in `B'` can be decided; equality in `A` can be decided; `K` is a
+  field; equality in `K` can be decided
+* `hp`, `h`: `R.Proper`; `((), b) ∈ Resp.occLabels R.coarse (fun x ↦ true) x₀`
 * `R`: the rounds (implicit), `hp`: proper
 * `x₀`: the first state
 * `b`: what the entity sees, with `h`: it occurs
@@ -122,6 +144,8 @@ theorem labels_fine (hp : R.Proper) (x₀ : X) (b : B)
 omit [DecidableEq X] [DecidableEq B] [DecidableEq B'] [DecidableEq A] [DecidableEq K] in
 /-- a draw of one thing is left out.
 
+* `[Field K]`: `K` is a field
+* `p`: an element of `K × Responsibility.GTree Sg O K`
 * `Sg`, `O`, `K`: the labels, the outcomes and the scalars (implicit)
 * `d`: the tree for the empty list, `p`: the weight and the tree
 
@@ -136,6 +160,13 @@ variable (π : Profile R.coarseSig K) (π' : Profile R.fineSig K) (occ : List R.
 
 /-- where no round follows both trees end.
 
+* `X`, `B`, `B'`, `A`, `K`: the states, what the entity can see, what a member can know, the
+  actions, the scalars (implicit)
+* `[DecidableEq X]`, `[DecidableEq B]`, `[DecidableEq B']`, `[DecidableEq A]`, `[Field K]`,
+  `[DecidableEq K]`: equality in `X` can be decided; equality in `B` can be decided; equality in
+  `B'` can be decided; equality in `A` can be decided; `K` is a field; equality in `K` can be
+  decided
+* `he`: `R.ended x = true`
 * `R`: the rounds (implicit)
 * `π`, `π'`: the profiles for closed players; there are none
 * `occ`, `occ'`: the labels
@@ -157,6 +188,12 @@ theorem unfold_ended (he : R.ended x = true) (h : List (Move R.coarseSig X))
 omit [DecidableEq B'] in
 /-- a round in the tree of the coarse form.
 
+* `X`, `B`, `B'`, `A`, `K`: the states, what the entity can see, what a member can know, the
+  actions, the scalars (implicit)
+* `[DecidableEq X]`, `[DecidableEq B]`, `[DecidableEq A]`, `[Field K]`, `[DecidableEq K]`: equality
+  in `X` can be decided; equality in `B` can be decided; equality in `A` can be decided; `K` is a
+  field; equality in `K` can be decided
+* `he`, `hc`: `R.ended x = false`; `((), R.sees x) ∈ occ`
 * `R`, `π`, `occ`, `n`, `x`: as in `unfold_ended`
 * `hp`: the rounds are proper, `he`: a round starts at `x`, `hc`: the label is there
 * `h`: the history so far
@@ -188,6 +225,12 @@ theorem unfold_coarse (hp : R.Proper) (he : R.ended x = false) (hc : ((), R.sees
 omit [DecidableEq B] in
 /-- the first of the two moves in the tree of the fine form.
 
+* `X`, `B`, `B'`, `A`, `K`: the states, what the entity can see, what a member can know, the
+  actions, the scalars (implicit)
+* `[DecidableEq X]`, `[DecidableEq B']`, `[DecidableEq A]`, `[Field K]`, `[DecidableEq K]`: equality
+  in `X` can be decided; equality in `B'` can be decided; equality in `A` can be decided; `K` is a
+  field; equality in `K` can be decided
+* `he`, `hc`: `R.ended x = false`; `(false, R.knows false (R.sees x)) ∈ occ'`
 * `R`, `π'`, `occ'`, `n`, `x`: as in `unfold_ended`
 * `hp`: the rounds are proper, `he`: a round starts at `x`, `hc`: the label is there
 * `h'`: the history so far
@@ -222,6 +265,13 @@ theorem unfold_first (hp : R.Proper) (he : R.ended x = false)
 omit [DecidableEq B] in
 /-- the second of the two moves in the tree of the fine form.
 
+* `X`, `B`, `B'`, `A`, `K`: the states, what the entity can see, what a member can know, the
+  actions, the scalars (implicit)
+* `[DecidableEq X]`, `[DecidableEq B']`, `[DecidableEq A]`, `[Field K]`, `[DecidableEq K]`: equality
+  in `X` can be decided; equality in `B'` can be decided; equality in `A` can be decided; `K` is a
+  field; equality in `K` can be decided
+* `h'`: the history so far
+* `hc`: `(true, R.knows true (R.sees x)) ∈ occ'`
 * `R`, `π'`, `occ'`, `n`, `x`: as in `unfold_ended`
 * `hp`: the rounds are proper, `hc`: the label is there
 * `a`: what the first member has done, `h'`: the history so far
@@ -261,6 +311,15 @@ end Steps
 /-- **From any state on the two trees belong together**, as long as a bound on the number of moves
 is kept.
 
+* `X`, `B`, `B'`, `A`, `K`, `n`: the states, what the entity can see, what a member can know, the
+  actions, the scalars, the number of further moves
+* `[DecidableEq X]`, `[DecidableEq B]`, `[DecidableEq B']`, `[DecidableEq A]`, `[Field K]`,
+  `[DecidableEq K]`: equality in `X` can be decided; equality in `B` can be decided; equality in
+  `B'` can be decided; equality in `A` can be decided; `K` is a field; equality in `K` can be
+  decided
+* `h`: the history so far
+* `x`: a state
+* `hp`: `R.Proper`
 * `R`: the rounds (implicit), `hp`: proper
 * `π`, `π'`: the profiles for closed players; there are none
 * `x₀`: the first state
@@ -344,6 +403,11 @@ theorem unfold_fine (hp : R.Proper) (π : Profile R.coarseSig K) (π' : Profile 
 move of the entity there are the two moves of its members, whose labels are functions of its
 label.
 
+* `[DecidableEq X]`, `[DecidableEq B]`, `[DecidableEq B']`, `[DecidableEq A]`, `[Field K]`,
+  `[DecidableEq K]`: equality in `X` can be decided; equality in `B` can be decided; equality in
+  `B'` can be decided; equality in `A` can be decided; `K` is a field; equality in `K` can be
+  decided
+* `hp`: `R.Proper`
 * `X`, `B`, `B'`, `A`, `K`: the states, what the entity sees and what a member knows, the options
   and the scalars (implicit)
 * `R`: the rounds (implicit), `hp`: proper

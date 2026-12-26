@@ -58,7 +58,9 @@ inductive St where
   deriving DecidableEq
 
 /-- the twelve states with the hypothesis `i`, every state before those that follow it. The result
-is a list. -/
+is a list.
+
+* `i`: the hypothesis -/
 def states (i : Fin 3) : List St :=
   .start i :: ((Enum.elems : List (Bool × Bool)).map fun r => .first i r.1 r.2) ++
     ((Enum.elems : List (Bool × Bool)).map fun r => .second i r.1 r.2) ++
@@ -73,10 +75,14 @@ instance : Enum St := ⟨(List.finRange 3).flatMap states, fun x => by
   | turn i => revert i; decide
   | ended i o => revert i o; decide, by decide⟩
 
-/-- the probability that a push opens the door under the hypothesis `i`: 0, 1/2 or 1. -/
+/-- the probability that a push opens the door under the hypothesis `i`: 0, 1/2 or 1.
+
+* `i`: the hypothesis -/
 def opens (i : Fin 3) : ℚ := i.val / 2
 
-/-- the law of one reading under the hypothesis `i`: `true` with probability 1/4, 1/2 or 3/4. -/
+/-- the law of one reading under the hypothesis `i`: `true` with probability 1/4, 1/2 or 3/4.
+
+* `i`: the hypothesis -/
 def coin (i : Fin 3) : FinDist ℚ Bool := ⟨[(true, (i.val + 1) / 4), (false, (3 - i.val) / 4)]⟩
 
 /-- the model: the two readings are independent given the hypothesis; what is told changes nothing;
@@ -125,7 +131,9 @@ def person : HumanModel sig (GoalSet Bool Bool St ℚ) Bool St ℚ where
   weight := fun _ => 1
 
 /-- the person's count at the state `x`, for ζ = 2: before the end the capability is 1 for "shut"
-and `opens i` for "open"; at the end one goal is reached. The result is a rational number. -/
+and `opens i` for "open"; at the end one goal is reached. The result is a rational number.
+
+* `x`: an element of `Mind.SharedDoor.St` -/
 def cnt (x : St) : ℚ := match x with
   | .start i | .first i _ _ | .second i _ _ | .turn i => 1 + opens i ^ 2
   | .ended _ _ => 1
@@ -168,7 +176,9 @@ theorem count (i : Fin 3) (x : St) (hx : x ∈ states i) :
 /-! ### The two AI players -/
 
 /-- the own sensor of the AI player `j` (1 or 2): the event type of every move and its own reading,
-as long as the landing state holds it. The result is a sensor. -/
+as long as the landing state holds it. The result is a sensor.
+
+* `j`: the AI player, 1 or 2 -/
 def own (j : Fin 4) : Sensor sig St (Fin 4 × Option Bool) := fun e _ _ x' => (e, world.info j x')
 
 /-- the readings with which AI player `j` notices that the other one, number `3 - j`, shares.
@@ -180,7 +190,9 @@ The result is a Boolean. -/
 def share (j : Fin 4) (ω : Fin 4 × Option Bool) : Bool := decide (ω.1 = 3 - j)
 
 /-- the behaviour of the AI players: each tells its reading, except that the first tells the
-opposite if `truth` is `false`. The result is a state policy. -/
+opposite if `truth` is `false`. The result is a state policy.
+
+* `truth`: one of two cases -/
 def tells (truth : Bool) : StatePolicy sig St ℚ := fun e y =>
   match world.info e y with
   | some r => FinDist.pure (if e = 1 then r == truth else r)

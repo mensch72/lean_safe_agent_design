@@ -37,6 +37,7 @@ namespace GoalFree
 /-- the least value of `l^t A + m^t B` over shares `l + m = 1`, for `t > 1`: it is
 `(A^s + B^s)^(1/s)` with `s = 1 / (1 − t)`.
 
+* `h1`, `hs`, `hA`, `hB`: `1 < t`; `s = 1 / (1 - t)`; `0 < A`; `0 < B`
 * `t`: the exponent of the shares (implicit), with `h1`: greater than 1
 * `s`: the number `1 / (1 − t)` (implicit), with `hs`: this equation
 * `A`, `B`: the two factors (implicit), with `hA`, `hB`: positive
@@ -83,6 +84,7 @@ theorem share_min {t s A B : ℝ} (h1 : 1 < t) (hs : s = 1 / (1 - t)) (hA : 0 < 
 
 /-- a bound of the sum from below for weights that need not be a law.
 
+* `hα`, `hζ`, `hS`, `hw`: `0 < α`; `0 < ζ`; `S.Ok`; `∀ (i : S.menu.Opt), 0 ≤ w i`
 * `α`, `ζ`: the order and the exponent (implicit), with `hα`, `hζ`: positive
 * `r`: the discount rate
 * `S`: the situation (implicit), with `hS`: its laws hold
@@ -105,6 +107,7 @@ theorem leastValue_weights_le {α ζ : ℝ} (hα : 0 < α) (hζ : 0 < ζ) (r : �
 
 /-- over a choice between two situations a power of the least sums adds up.
 
+* `hα`, `hζ`, `hS`, `hT`: `0 < α`; `α < ζ`; `S.Ok`; `T.Ok`
 * `α`, `ζ`: the order and the exponent (implicit), with `hα`: a positive order, `hζ`: smaller than
   the exponent
 * `r`: the discount rate
@@ -177,6 +180,11 @@ variable {β ζ r : ℝ}
 /-- **the sum is one of the sums of `OrdersBelow.lean`**, with the exponent `z = 1 + (ζ − 1) β`, the
 order `z / (1 − β)` and the rate `ζ r β / z`.
 
+* `β`: a number (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `S`: a situation (implicit)
+* `p`: the chance with which each plan is drawn (implicit)
+* `h1`, `hz`, `hS`, `hp`: `β < 1`; `0 < 1 + (ζ - 1) * β`; `S.Ok`; `∀ (i : S.menu.Opt), 0 ≤ p i`
 * `β` (implicit), with `h1`: below 1
 * `ζ` (implicit), with `hz`: `1 + (ζ − 1) β` is positive
 * `r`: the rate of time
@@ -211,6 +219,10 @@ theorem betweenSum_eq_orderSum_low (h1 : β < 1) (hz : 0 < 1 + (ζ - 1) * β) (r
 /-- the metric is `1/β` times `log₂` of the least sum of `OrdersBelow.lean`. The arguments are those
 of `betweenSum_eq_orderSum_low`.
 
+* `β`: a number (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `S`: a situation (implicit)
+* `h1`, `hz`, `hS`: `β < 1`; `0 < 1 + (ζ - 1) * β`; `S.Ok`
 * `β` (implicit), with `h1`: below 1
 * `ζ` (implicit), with `hz`: `1 + (ζ − 1) β` is positive
 * `r`: the rate of time
@@ -227,6 +239,10 @@ theorem lowPower_eq (h1 : β < 1) (hz : 0 < 1 + (ζ - 1) * β) (r : ℝ) {S : Si
 /-- **For each order `β < 0` the metric meets the common axioms, and after a lot that is seen it
 takes the mean of order `β` of the numbers of options.**
 
+* `β`: a number (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the discount rate (implicit)
+* `h0`, `hζ`, `hz`, `hr`: `β < 0`; `1 ≤ ζ`; `0 < 1 + (ζ - 1) * β`; `0 ≤ r`
 * `β` (implicit), with `h0`: below 0
 * `ζ` (implicit), with `hζ`: at least 1, `hz`: `1 + (ζ − 1) β` is positive
 * `r` (implicit), with `hr`: at least 0

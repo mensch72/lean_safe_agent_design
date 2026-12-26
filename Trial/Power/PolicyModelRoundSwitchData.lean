@@ -109,6 +109,8 @@ variable [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
 /-- Whether the component of an aim **goes on after a move**: not after the first move of a round
 that starts in the goal, which counts 1.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
   actions, the goal labels, the scalars
 * `[Zero K]`, `[One K]`: the two values
@@ -126,6 +128,8 @@ def RoundModel.missed [Zero K] [One K] (M : RoundModel n St Ar Ah Γ K) (i : Fin
 /-- The **believed behaviour of the humans** under a joint law, as a policy of the states of the
 form: each human moves by the law of its action given the actions before it in the round.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: as in `RoundModel.missed`
 * `[Field K]`, `[DecidableEq K]`: for the conditional laws
 * `M`: the model of the Round domain
@@ -145,6 +149,8 @@ capability `C_h^g`: 1 if the state is in the goal, else the discounted value of 
 aggregate has the term `F s c` at the start of a round at `s`, with `c` the components there, and
 no term within a round.  Both are discounted once per round, at the landing by chance.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: as in `RoundModel.missed`
 * `[Field K]`, `[DecidableEq K]`: for the conditional laws
 * `M`: the model of the Round domain
@@ -170,6 +176,8 @@ def RoundModel.powerData [Field K] [DecidableEq K] (M : RoundModel n St Ar Ah Γ
 /-- The policy model of a **robot that follows a policy of the states** of the model.  It reads no
 value.  At the moves of the others, where no policy model acts, it is uniform on the menu.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: as in `RoundModel.missed`
 * `[Field K]`: weights can be divided
 * `M`: the model of the Round domain
@@ -186,6 +194,8 @@ def RoundModel.robotPlays [Field K] (M : RoundModel n St Ar Ah Γ K) (π : St �
 /-- The **value of the switching basis on a model of the Round domain**, with the change drawn
 once per round, at the landing by chance, with probability `p`.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: as in `RoundModel.missed`
 * `[Field K]`, `[DecidableEq K]`: for the conditional laws
 * `M`: the model of the Round domain
@@ -208,6 +218,8 @@ def RoundModel.switchingValue [Field K] [DecidableEq K] (M : RoundModel n St Ar 
 75): a round takes one unit of time and its sub-moves none, so the probability per round is
 `p = 1 - sw.factor 1`.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`, `M`, `γr`, `F`: as in `RoundModel.switchingValue`
 * `[Field K]`, `[DecidableEq K]`: for the conditional laws
 * `dh`: the humans' discount rate with its factor function
@@ -254,6 +266,8 @@ theorem RoundModel.switchValue_perTime [Field K] [DecidableEq K] (M : RoundModel
 
 /-- The believed behaviour is on the menu.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: as in `RoundModel.missed`
 * `[Field K]`, `[DecidableEq K]`: for the conditional laws
 * `M`: the model of the Round domain
@@ -278,6 +292,8 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- A robot that follows a policy on its menu obeys the laws of a policy model.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: as in `RoundModel.missed`
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
 * `M`: the model of the Round domain

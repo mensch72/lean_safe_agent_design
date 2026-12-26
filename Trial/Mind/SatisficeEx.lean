@@ -81,6 +81,7 @@ noncomputable def fair : StatePolicy sig (Option Bool) ℝ :=
 
 /-- the only draw is that of the start.
 
+* `h`: `(Mind.TwoActs.game.pre (WaitLaw ℝ) x).Charges p`
 * `x`: the state
 * `p`: the draw, with `h`: it is charged at `x`
 
@@ -121,6 +122,7 @@ theorem counts : CountsMoves game () step := by
 
 /-- a state policy whose laws are probabilities is a policy at the draws.
 
+* `h`: `∀ (e : Mind.TwoActs.sig.E) (y : Option Bool), (σ e y).IsProb`
 * `σ`: the state policy, with `h`: its laws are probabilities
 
 The result is `σ.IsPolicyAtDraws game`. -/
@@ -141,6 +143,8 @@ theorem fair_isProb (e : Unit) (y : Option Bool) : (fair e y).IsProb := by
 
 /-- **the expected free energy of a behaviour is the risk of its first law of actions.**
 
+* `hpol`: `∀ (h : List (Move Mind.TwoActs.sig (Option Bool))), (pol h).IsPolicyAtDraws
+  Mind.TwoActs.game`
 * `pol`: the behaviour with memory, with `hpol`: a policy at the draws after every history
 
 The result is `histEFE … pol = riskWith Real.log pref (pol [] () none).toFinsupp`. -/
@@ -201,6 +205,7 @@ The result is `riskWith Real.log pref q = q false (ln q false + ln 2) + q true (
 the expected free energy `G₀`, and every behaviour of value at most `G₀` plays both actions with
 positive probability at the start.
 
+* `h0`, `h1`: `0 ≤ G₀`; `G₀ < Real.log 2`
 * `G₀`: the threshold, with `h0`, `h1`: it is at least 0 and below `ln 2`
 
 The result is the conjunction of the two. -/

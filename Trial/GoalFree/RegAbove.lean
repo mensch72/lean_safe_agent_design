@@ -37,6 +37,9 @@ variable {X : Situation → ℝ} {b ρ : ℝ} {S : Situation}
 /-- **a law that is nowhere 0 and hardly worse.** It is the given one, mixed with a small part of
 the uniform law.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hq`, `hc`, `hτ`: `M.Ok`; `GoalFree.IsLaw q`; `∀ (i : M.Opt), GoalFree.Covers q (M.law i)`;
+  `0 < τ`
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: probability laws
 * `q`: the given law (implicit), with `hq`: a probability law, `hc`: it covers every plan
@@ -68,6 +71,11 @@ theorem exists_mixed {Ω : Type} [Fintype Ω] {M : Menu Ω} (hM : M.Ok) {q : Ω 
 
 /-- **a reference that takes volumes and delays into account.**
 
+* `hb`, `hS`, `hq`, `hc`: `0 ≤ b`; `S.Ok`; `GoalFree.IsLaw q`; `∀ (i : S.menu.Opt), GoalFree.Covers
+  q (S.menu.law i)`
+* `hτ`: `0 < τ`
+* `hm`: `∀ (i : S.menu.Opt), GoalFree.relEnt (S.menu.law i) q + (b * GoalFree.relEnt (S.menu.law i)
+  S.vol - ρ * ∑ y, S.menu.law i y * S.delay y) ≤ m`
 * `b`, `ρ`: the two numbers of the metric (implicit), with `hb`: `b` is not negative
 * `S`: the situation (implicit), with `hS`: its laws
 * `q`: a law on the outcomes (implicit), with `hq`: a probability law, `hc`: it covers every plan
@@ -125,6 +133,9 @@ theorem exists_regReference (hb : 0 ≤ b) (hS : S.Ok) {q : S.Out → ℝ} (hq :
 /-- **a situation whose plans exceed a bound with a small chance only is a lot whose result is
 forgotten**: over a menu that stays below twice the bound, and some other menu.
 
+* `hX`, `hS`, `g0`, `e0`: `GoalFree.RegAxioms X`; `S.Ok`; `∀ (y : S.Out), 0 ≤ g y`; `0 < ε`
+* `e1`, `hc`: `ε ≤ 1 / 2`; `∀ (M : Pool.Menu S.Out), M.Ok → |X (S.withMenu M)| ≤ c`
+* `h`: `∀ (i : S.menu.Opt), (∑ y, if g y < S.menu.law i y then S.menu.law i y else 0) ≤ ε`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `S`: the situation (implicit), with `hS`: its laws
 * `g`: the bound (implicit), with `g0`: not negative
@@ -208,6 +219,7 @@ theorem trimmed_le (hX : RegAxioms X) {S : Situation} (hS : S.Ok) {g : S.Out →
 
 /-- the logarithm of a number of options, as it comes out of the bound from a measure.
 
+* `hb`, `hu`: `0 ≤ b`; `1 ≤ u`
 * `b`: the number of the metric (implicit), with `hb`: not negative
 * `u`: a number (implicit), with `hu`: at least 1
 
@@ -229,6 +241,12 @@ theorem logb_one_add_le (hb : 0 ≤ b) {u : ℝ} (hu : 1 ≤ u) :
 
 /-- **the cut and the bound from a measure together**, for one situation.
 
+* `h`, `hS`, `g0`, `hθ`: `GoalFree.RegForm X b ρ`; `S.Ok`; `∀ (y : S.Out), 0 < g y`; `0 < θ`
+* `t1`, `e0`, `e1`, `hc`: `1 ≤ t`; `0 < ε`; `ε ≤ 1 / 2`; `∀ (M : Pool.Menu S.Out), M.Ok → |X
+  (S.withMenu M)| ≤ c`
+* `hs`: `1 ≤ s`
+* `g1`: `∑ y, g y ^ (1 + b) * GoalFree.sureCount b ρ (S.vol y) (S.delay y) = 1`
+* `hr`: `∀ (i : S.menu.Opt), GoalFree.ratioMean θ (S.menu.law i) g ≤ t ^ θ * ε`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
 * `S`: the situation (implicit), with `hS`: its laws
 * `g`: the reference (implicit), with `g0`: nowhere 0, `g1`: the sum of `g^(1+b)` times the options
@@ -284,6 +302,11 @@ open Filter Topology in
 /-- **an upper bound of power**: if no plan exceeds `m`, compared with one law and with volumes and
 delays, power is at most `m`.
 
+* `h`, `hS`, `hq`, `hc`: `GoalFree.RegForm X b ρ`; `S.Ok`; `GoalFree.IsLaw q`; `∀ (i : S.menu.Opt),
+  GoalFree.Covers q (S.menu.law i)`
+* `m0`: `0 ≤ m`
+* `hm`: `∀ (i : S.menu.Opt), GoalFree.relEnt (S.menu.law i) q + (b * GoalFree.relEnt (S.menu.law i)
+  S.vol - ρ * ∑ y, S.menu.law i y * S.delay y) ≤ m`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
 * `S`: the situation (implicit), with `hS`: its laws
 * `q`: a law on the outcomes (implicit), with `hq`: a probability law, `hc`: it covers every plan

@@ -59,6 +59,8 @@ variable [Field K] [LinearOrder K] [AddCommGroup V] [Module K V]
 
 /-- **a rule whose labels are codes of histories has the value of the history-dependent policy**.
 
+* `x`: a state
+* `h`: an element of `List (Move S X)`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
 * `V`, `Λ`: the vectors of values and the labels
 * `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`: the ordered field of the

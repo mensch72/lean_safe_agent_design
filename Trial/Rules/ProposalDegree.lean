@@ -50,6 +50,9 @@ variable [DecidableEq St] [Fintype St]
 /-- **The choice that a step of the tree stands for**: the state and the robot's action, if the step
 is a decision.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`: the data
 * `t`: the tree in which the step is taken (implicit)
 * `st`: the step
@@ -62,6 +65,9 @@ noncomputable def chosen (D : Proposal n St Ar Ah Γ Θ) {t : GTree D.playSig St
 
 /-- **The choices on the way to a node**, in their order.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`: the data
 * `T`: the tree (implicit)
 * `p`: the way from the root to the node
@@ -78,6 +84,11 @@ variable {D : Proposal n St Ar Ah Γ Θ} {I : Type} [DecidableEq I] {ag : OwnerM
 
 /-- **Variant 1**: the caused increase in the guaranteed likelihood is the contribution to harm.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the players of
+  the tree (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
 * `D`, `hD`: the data and their laws
 * `ag`, `G`, `hG`: the owners of the information sets, and a group that owns all of them
 * `T`, `hT`: a tree at a node of the tree of a play
@@ -97,6 +108,11 @@ theorem dgamma_eq (hD : D.Ok) (hG : ∀ y, ag y ∈ G) (hT : OfPlay D T) (π : S
 
 /-- the worst-case likelihood of a strategy at a decision node is its probability of harm there.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the players of
+  the tree (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
 * `D`, `hD`, `ag`, `G`, `hG`, `T`, `hT`: as in `dgamma_eq`
 * `IM`, `hIM`: an information model that keeps the states apart
 * `p`, `s`, `hl`: a node of `T` with the decision at `s`
@@ -112,6 +128,11 @@ theorem lam_eq (hD : D.Ok) (hG : ∀ y, ag y ∈ G) (hT : OfPlay D T) (hIM : Kee
 
 /-- **Variant 2**: the caused increase in the minimax likelihood is the contribution to harm.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the players of
+  the tree (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
 * `D`, `hD`, `ag`, `G`, `hG`, `T`, `hT`, `π`, `p`, `st`, `s`, `i`, `a`, `hc`: as in `dgamma_eq`
 * `IM`, `hIM`: an information model that keeps the states apart
 
@@ -133,6 +154,11 @@ theorem dmu_eq (hD : D.Ok) (hG : ∀ y, ag y ∈ G) (hT : OfPlay D T) (hIM : Kee
 
 /-- **Variant 3**: the risk taken is the contribution to harm.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the players of
+  the tree (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
 * `D`, `hD`, `ag`, `G`, `hG`, `T`, `hT`, `π`, `p`, `st`, `s`, `i`, `a`, `hc`: as in `dgamma_eq`
 * `IM`, `hIM`: an information model that keeps the states apart
 
@@ -154,6 +180,11 @@ theorem rho_eq (hD : D.Ok) (hG : ∀ y, ag y ∈ G) (hT : OfPlay D T) (hIM : Kee
 
 /-- the least risk at a decision is 0: some action contributes nothing to harm.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the players of
+  the tree (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
 * `D`, `hD`, `ag`, `G`, `hG`, `T`, `hT`, `p`, `st`, `s`, `i`, `a`, `hc`: as in `dgamma_eq`
 * `IM`, `hIM`: an information model that keeps the states apart
 
@@ -171,6 +202,11 @@ theorem rhoMin_eq (hD : D.Ok) (hG : ∀ y, ag y ∈ G) (hT : OfPlay D T) (hIM : 
 
 /-- **Variant 4**: negligence is the contribution to harm.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the players of
+  the tree (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
 * `D`, `hD`, `ag`, `G`, `hG`, `T`, `hT`, `π`, `p`, `st`, `s`, `i`, `a`, `hc`: as in `dgamma_eq`
 * `IM`, `hIM`: an information model that keeps the states apart
 
@@ -185,6 +221,11 @@ theorem drho_eq (hD : D.Ok) (hG : ∀ y, ag y ∈ G) (hT : OfPlay D T) (hIM : Ke
 
 /-- a degree that sums up the contributions along the way.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the players of
+  the tree (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
 * `D`, `hD`, `ag`, `G`, `hG`, `T`, `hT`, `π`: as in `dgamma_eq`
 * `Δ`, `h`: a number for each step at a node, which is the contribution to harm at every decision
 * `p`: a node
@@ -215,6 +256,11 @@ node of the tree of the play, in particular at every end, the sum of the contrib
 first reading along the way is the backward degree of responsibility of the robot for the harm, in
 the variants 1, 2, 3 and 4 of the library.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the players of
+  the tree (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
 * `D`, `hD`: the data and their laws
 * `ag`, `G`, `hG`: the owners of the information sets, and a group that owns all of them; for
   example the robot alone

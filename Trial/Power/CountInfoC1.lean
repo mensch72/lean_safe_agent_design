@@ -55,6 +55,9 @@ def optProb {Γ : Type} : (List Γ → ℝ) → List (Option Γ) → ℝ
 
 /-- the added label does not change a sum of terms that are 0 at the probability 0.
 
+* `k`: a natural number
+* `p`: an element of `List Γ → ℝ`
+* `F`: an element of `ℕ × ℝ → A`
 * `Γ`: the labels (implicit)
 * `A`: the values (implicit)
 * `[AddCommMonoid A]`: they are added
@@ -88,6 +91,7 @@ theorem sum_optProb {Γ A : Type} [AddCommMonoid A] (L : List Γ) :
 
 /-- the extended function is non-negative if the function is.
 
+* `l`: a list of goals; `none` is no goal
 * `Γ`: the labels (implicit)
 * `L`: the listed labels (implicit)
 * the list, the hypothesis on its labels, the function `p` and the hypothesis that it is
@@ -108,6 +112,7 @@ theorem optProb_nonneg {Γ : Type} {L : List Γ} :
 
 /-- the extended function does not increase when a label is appended, if the function does not.
 
+* `l`: a list of goals; `none` is no goal
 * `Γ`: the labels (implicit)
 * `L`: the listed labels (implicit)
 * `o`: the last label

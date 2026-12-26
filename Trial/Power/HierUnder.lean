@@ -86,6 +86,9 @@ def lift : Sit ι St → Sit (ι × Sit ι St) fun n => St n.1
 
 * the argument: a situation
 
+* `ι`, `St`: the names of the models, the states of each model (implicit)
+* `s`: a situation
+
 The result is an equation. -/
 theorem flat_lift : ∀ s : Sit ι St, flat (lift s) = s
   | [] => rfl
@@ -98,6 +101,10 @@ variable [Semiring K] (Hy : Hierarchy K D H A Ar ι St)
 
 /-- **An unrolled tree is a tree.**
 
+* `K`, `D`, `H`, `A`, `Ar`, `ι`, `St`: the scalars, the durations of moves, the players, the
+  players' actions, the robot's actions, the names of the models, the states of each model
+  (implicit)
+* `[Semiring K]`: `K` is a semiring
 * `Hy`, `aimOf`, `p`: as in `under`
 * `h`: the hierarchy is a tree
 
@@ -124,6 +131,10 @@ theorem isTree_under (h : Hy.IsTree) : (Hy.under aimOf p).IsTree where
 
 /-- **The hand-overs of the unrolled hierarchy**, without the chains, are those of the given one.
 
+* `K`, `D`, `H`, `A`, `Ar`, `ι`, `St`: the scalars, the durations of moves, the players, the
+  players' actions, the robot's actions, the names of the models, the states of each model
+  (implicit)
+* `[Semiring K]`: `K` is a semiring
 * `Hy`, `aimOf`, `p`: as in `under`
 * `s`: a situation of the unrolled hierarchy
 
@@ -152,6 +163,10 @@ theorem hand_flat (s : Sit (ι × Sit ι St) fun n => St n.1) :
 
 /-- **The hand-overs at a lifted situation** are the lifted hand-overs.
 
+* `K`, `D`, `H`, `A`, `Ar`, `ι`, `St`: the scalars, the durations of moves, the players, the
+  players' actions, the robot's actions, the names of the models, the states of each model
+  (implicit)
+* `[Semiring K]`: `K` is a semiring
 * `Hy`, `aimOf`, `p`: as in `under`
 * `s`: a situation of the given hierarchy
 
@@ -180,6 +195,10 @@ theorem hand_under_lift (s : Sit ι St) :
 
 /-- The edge is the same.
 
+* `K`, `D`, `H`, `A`, `Ar`, `ι`, `St`: the scalars, the durations of moves, the players, the
+  players' actions, the robot's actions, the names of the models, the states of each model
+  (implicit)
+* `[Semiring K]`: `K` is a semiring
 * `Hy`, `aimOf`, `p`: as in `under`
 * `s`: a situation
 
@@ -190,6 +209,10 @@ theorem atEdge_lift (s : Sit ι St) : (Hy.under aimOf p).atEdge (lift s) = Hy.at
 /-- **Every move of the robot's actions lowers the rank**: the counterpart of `FlowLaw` for the laws
 `moveLawOf`.
 
+* `K`, `D`, `H`, `A`, `Ar`, `ι`, `St`: the scalars, the durations of moves, the players, the
+  players' actions, the robot's actions, the names of the models, the states of each model
+  (implicit)
+* `[Semiring K]`: `K` is a semiring
 * `Hy`: the hierarchy
 
 The result is a proposition on the settled situations off the edge and the actions of the menu. -/
@@ -203,6 +226,8 @@ variable {Hy}
 
 /-- The image of a point of the support is in the support of the image law, for an injective map.
 
+* `K`, `α`, `β`: the scalars, the points, the points of the image (implicit)
+* `[Semiring K]`: `K` is a semiring
 * `f`, `hf`: the injective map
 * `d`: the law
 * `a`, `ha`: a point of its support
@@ -217,6 +242,8 @@ theorem mem_support_map {α β : Type} {f : α → β} (hf : Function.Injective 
 
 /-- A point of the support of an image law is the image of a point of the support.
 
+* `K`, `α`, `β`: the scalars, the points, the points of the image (implicit)
+* `[Semiring K]`: `K` is a semiring
 * `f`: the map
 * `d`: the law
 * `b`, `hb`: a point of the support of the image
@@ -229,6 +256,11 @@ theorem exists_of_mem_support_map' {α β : Type} {f : α → β} {d : Meas K α
 
 /-- **Hand-overs of the unrolled hierarchy lower the rank.**
 
+* `K`, `D`, `H`, `A`, `Ar`, `ι`, `St`: the scalars, the durations of moves, the players, the
+  players' actions, the robot's actions, the names of the models, the states of each model
+  (implicit)
+* `[Semiring K]`: `K` is a semiring
+* `Hy`: an element of `Hierarchy K D H A Ar ι St`
 * `aimOf`, `p`: as in `under`
 * `h`: hand-overs of the given hierarchy lower the rank
 
@@ -265,6 +297,11 @@ theorem handLaw_under (h : Hy.HandLaw) : (Hy.under aimOf p).HandLaw := by
 
 /-- A settled situation of the unrolled hierarchy is settled without the chains.
 
+* `K`, `D`, `H`, `A`, `Ar`, `ι`, `St`: the scalars, the durations of moves, the players, the
+  players' actions, the robot's actions, the names of the models, the states of each model
+  (implicit)
+* `[Semiring K]`: `K` is a semiring
+* `Hy`: an element of `Hierarchy K D H A Ar ι St`
 * `aimOf`, `p`: as in `under`
 * `s`, `hs`: a settled situation of the unrolled hierarchy
 
@@ -276,6 +313,11 @@ theorem hand_flat_none {s : Sit (ι × Sit ι St) fun n => St n.1}
 
 /-- **The waypoints of the unrolled hierarchy have a lower rank.**
 
+* `K`, `D`, `H`, `A`, `Ar`, `ι`, `St`: the scalars, the durations of moves, the players, the
+  players' actions, the robot's actions, the names of the models, the states of each model
+  (implicit)
+* `[Semiring K]`: `K` is a semiring
+* `Hy`: an element of `Hierarchy K D H A Ar ι St`
 * `aimOf`, `p`: as in `under`
 * `h`: this holds in the given hierarchy
 
@@ -285,6 +327,10 @@ theorem wayLaw_under (h : Hy.WayLaw) : (Hy.under aimOf p).WayLaw := fun n x up h
 
 /-- **The moves of the unrolled hierarchy lower the rank.**
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`, `K`: the durations of moves, the players, the players' actions,
+  the robot's actions, the names of the models, the states of each model, the scalars (implicit)
+* `[Field K]`: `K` is a field
+* `Hy`: an element of `Hierarchy K D H A Ar ι St`
 * `aimOf`, `p`: as in `under`
 * `h`: every move for every action of the robot lowers the rank in the given hierarchy
 
@@ -301,6 +347,11 @@ theorem flowLaw_under {K : Type} [Field K] {Hy : Hierarchy K D H A Ar ι St}
 
 /-- **The settled situation of a lifted situation** is the lifted one.
 
+* `K`, `D`, `H`, `A`, `Ar`, `ι`, `St`: the scalars, the durations of moves, the players, the
+  players' actions, the robot's actions, the names of the models, the states of each model
+  (implicit)
+* `[Semiring K]`: `K` is a semiring
+* `Hy`: an element of `Hierarchy K D H A Ar ι St`
 * `aimOf`, `p`: as in `under`
 * `h`: hand-overs of the given hierarchy lower the rank
 * `s`: a situation

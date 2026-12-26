@@ -51,6 +51,7 @@ namespace LevelCEndPow
 `0 < a < 1` and `G 0 = 0`: each `v ∈ (0, 1]` lies in some `[a^n, 1]`, and `v = a (v / a)` with
 `v / a` in `[a^(n − 1), 1]`, by induction on `n`.
 
+* `v`: a number
 * `G`: the map (implicit)
 * `a`: the lower end of the first interval (implicit)
 * `ha0`: `0 < a`
@@ -114,6 +115,7 @@ theorem pow_of_mul {G : ℝ → ℝ} (hc : ContinuousOn G (Icc 0 1)) (hm : Stric
 /-- **A law under which the indicator of the points other than `x` has the mean 0 charges `x`
 only**, for a law whose weights are not negative.
 
+* `y`: a point
 * `α`: the points (implicit)
 * `[DecidableEq α]`: a decidable equality on them
 * `d`: the law (implicit)
@@ -363,6 +365,7 @@ theorem sm_capv_eq {C : GACObject ℝ} (h1 : AxiomC1cSM C) (h2 : AxiomC2aSM C) (
 /-- **In the gadget `one d t q` the next start state from `root` is `mid ()`, surely**, in the
 reading `TimedSit.nextLaw`.
 
+* `y`: an element of `(SMGadget.sit (SMFirstGAC.one d t q)).X`
 * `d`: the duration of the first event (implicit)
 * `t`: the duration of the second event (implicit)
 * `q`: the probability of the goal (implicit)
@@ -609,6 +612,7 @@ noncomputable def tickDisc (a : ℝ) (σ : TickSit ℝ) (h : σ.S.M) (g : σ.Γ)
 /-- **The hitting times are not negative**, in an admissible situation of the Tick domain, for a
 goal of a counted human (as in `tickFirstTheoremGACEnd`).
 
+* `z`: a whole number
 * `σ`: the situation of the Tick domain (implicit)
 * `hA`: `σ` is admissible
 * `h`: the human (implicit)
@@ -976,6 +980,7 @@ theorem tick_nextLaw_node_zero {ι : Type} [Fintype ι] [DecidableEq ι] (s : Sp
 /-- **The next start state from `node j (n + 1)` is `node j n`, surely**, in a gadget with chains,
 in the reading `TickSit.nextLaw`.
 
+* `y`: an element of `(TickGadget.sit s).X`
 * `ι`: the branches (implicit)
 * `[Fintype ι]`, `[DecidableEq ι]`: finitely many, with a decidable equality
 * `s`: the specification of the gadget (implicit)

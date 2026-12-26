@@ -120,10 +120,14 @@ def gameOf (c : Bool) (hear : Q → Bool → Q) : EventGameForm sig (Phys × Q) 
 message overwrites the code of `a` -/
 def reality : EventGameForm sig (Phys × (Bool × Bool)) ℚ := gameOf true fun q c => (c, q.2)
 
-/-- **the meaning map of the codes of `a`**: a model without minds; `c`: the code -/
+/-- **the meaning map of the codes of `a`**: a model without minds; `c`: the code
+
+* `c`: the parameter "the short cut breaks the bridge" -/
 def modelA (c : Bool) : EventGameForm sig (Phys × Unit) ℚ := gameOf c fun q _ => q
 
-/-- **the meaning map of the codes of `b`**: a model that keeps the code of `a`; `c`: the code -/
+/-- **the meaning map of the codes of `b`**: a model that keeps the code of `a`; `c`: the code
+
+* `c`: the parameter "the short cut breaks the bridge" -/
 def modelB (c : Bool) : EventGameForm sig (Phys × Bool) ℚ := gameOf c fun _ c' => c'
 
 /-- the interpretation map of the model of `a`: forget both minds -/
@@ -190,6 +194,9 @@ theorem plan_onMenu (c : Bool) (hear : Q → Bool → Q) (β : Q → Act) {α : 
 
 /-- one event under the plans: a goal is reached from a state iff from the state after it
 
+* `e`: an element of `TwoAI.Ev`
+* `hα`, `hx`, `hm`: `∀ (q : Q), α q ≠ some false`; `x.1.stage = some e`; `TwoAI.plan β α g e x =
+  FinDist.pure m`
 * `Q`, `c`, `hear`, `β`, `α`, `g`: as in `gameOf` and `plan`; `hα`: as in `plan_onMenu`
 * `x`: the state; `e`: the event to come, with `hx`: `x.1.stage = some e`
 * `m`: the planned action, with `hm`: the plan at `e` and `x` is `m` -/
@@ -216,6 +223,7 @@ theorem gac_step (c : Bool) (hear : Q → Bool → Q) (β : Q → Act) {α : Q �
 
 /-- at the end a goal has the capability 1 or 0
 
+* `hα`, `hx`: `∀ (q : Q), α q ≠ some false`; `x.1.stage = none`
 * `Q`, `c`, `hear`, `β`, `α`, `g`: as in `gameOf` and `plan`; `hα`: as in `plan_onMenu`
 * `x`: the state, with `hx`: it is an end state -/
 theorem gac_end (c : Bool) (hear : Q → Bool → Q) (β : Q → Act) {α : Q → Act}
@@ -240,6 +248,7 @@ def powerAct (c br : Bool) (m : Act) : ℚ := if (br || (m.isSome && c)) = true 
 
 /-- **the objective where `a` is to act**, in every instance: it is `powerAct`
 
+* `hα`, `hζ`, `hx`: `∀ (q : Q), α q ≠ some false`; `ζ ≠ 0`; `x.1.stage = some TwoAI.Ev.act`
 * `Q`, `c`, `hear`, `β`, `α`: as in `gameOf` and `plan`; `hα`: as in `plan_onMenu`
 * `ζ`: the exponent of the count, with `hζ`: it is not 0
 * `x`: the state, with `hx`: `a` is to act -/
@@ -262,6 +271,7 @@ theorem power_act (c : Bool) (hear : Q → Bool → Q) (β : Q → Act) {α : Q 
 /-- **the objective where `b` may speak**: it is `powerAct` for the action that `a` plans with the
 minds after the message
 
+* `hα`, `hζ`, `hx`: `∀ (q : Q), α q ≠ some false`; `ζ ≠ 0`; `x.1.stage = some TwoAI.Ev.tell`
 * `Q`, `c`, `hear`, `β`, `α`: as in `gameOf` and `plan`; `hα`: as in `plan_onMenu`
 * `ζ`: the exponent of the count, with `hζ`: it is not 0
 * `x`: the state, with `hx`: `b` may speak -/
@@ -341,7 +351,9 @@ def quiet : Phys × (Bool × Bool) := (⟨some .act, false, false, false⟩, (fa
 
 /-! ### What the example shows -/
 
-/-- the program of `a` never plans `some false`, in either reading; `c`: the code of `a` -/
+/-- the program of `a` never plans `some false`, in either reading; `c`: the code of `a`
+
+* `c`: the parameter "the short cut breaks the bridge" -/
 theorem progA_ne (c : Bool) : progA keep c ≠ some false ∧ progA most c ≠ some false := by
   cases c <;> decide +kernel
 
@@ -372,6 +384,7 @@ theorem mapB_commutes : mapB.CommutesOpen reality (modelB true) where
 /-- **exactness at work**: whatever the plans of the two AI players, if they read the code of `a`
 only, the power of `h` in the model of `b` is the power of `h` in reality, at every state
 
+* `hα`: `∀ (q : Bool), α q ≠ some false`
 * `β`, `α`: the plans of `b` and of `a`, as functions of the code of `a`; `hα`: as in `plan_onMenu`
 * `ζ`: the exponent of the count
 * `x`: the state of reality -/
@@ -408,6 +421,7 @@ theorem mapA_misLand : mapA.misLand reality (modelA false) .act quiet (some true
 same plan of `a` (the short cut), the same function `power` is 2 in the model of `a`, 1 in the
 model of `b` and 1 in reality
 
+* `hζ`: `ζ ≠ 0`
 * `ζ`: the exponent of the count, with `hζ`: it is not 0 -/
 theorem disagree {ζ : ℕ} (hζ : ζ ≠ 0) :
     power (modelA false) (fun _ => none) (fun _ => some true) ζ (mapA.st quiet) = 2 ∧
@@ -434,6 +448,7 @@ theorem b_speaks : progB keep true false = none ∧ progB most true false = some
 /-- **the outcome in reality**: with the programs of both AI players, the power of `h` at the start
 is 1 in the reading `keep` (silence, the short cut, a broken bridge) and 2 in the reading `most`
 
+* `hζ`: `ζ ≠ 0`
 * `ζ`: the exponent of the count, with `hζ`: it is not 0 -/
 theorem outcome {ζ : ℕ} (hζ : ζ ≠ 0) :
     power reality (fun q => progB keep q.2 q.1) (fun q => progA keep q.1) ζ start = 1 ∧

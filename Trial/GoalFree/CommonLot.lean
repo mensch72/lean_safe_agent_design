@@ -56,6 +56,11 @@ variable {ξ : ℝ} {H C : Type} [Fintype H] [Fintype C] {w : H → ℝ}
 after the results `c`; if each player has, before the draw, at least `Q` plus a mean of what they
 will have above `p c`, then the lack of power of all is at most that of the power `Q`.
 
+* `H`, `C`: the players; the results of the lot, finitely many (implicit)
+* `[Fintype H]`, `[Fintype C]`: `H` is finite; `C` is finite
+* `hξ`, `hw`, `hl`, `hl1`: `0 < ξ`; `∀ (h : H), 0 ≤ w h`; `∀ (c : C), 0 ≤ l c`; `∑ c, l c = 1`
+* `hy`: `∀ (h : H), Q + ∑ c, l c * (x c h - p c) ≤ y h`
+* `hp`: `∀ (c : C), ∑ h, w h * WholeLow.lowOf ξ (x c h) = WholeLow.lowOf ξ (p c)`
 * `ξ`: the exponent (implicit), with `hξ`: positive
 * `w`: the numbers of humans (implicit), with `hw`: not negative
 * `l`: the weights of the mean (implicit), with `hl`: not negative, `hl1`: they sum to 1
@@ -102,6 +107,11 @@ theorem lack_le_of_mean (hξ : 0 < ξ) (hw : ∀ h, 0 ≤ w h) {l : C → ℝ} (
 /-- the same for the power of all: under the bound on the powers of the players, the power of all
 before the draw is at least `Q`.
 
+* `H`, `C`: the players; the results of the lot, finitely many (implicit)
+* `[Fintype H]`, `[Fintype C]`, `[Nonempty H]`: `H` is finite; `C` is finite; `H` is not empty
+* `hξ`, `hw`, `hl`, `hl1`: `0 < ξ`; `∀ (h : H), 0 < w h`; `∀ (c : C), 0 ≤ l c`; `∑ c, l c = 1`
+* `hy`: `∀ (h : H), Q + ∑ c, l c * (X (S c h) - GoalFree.peoplePower ξ X (GoalFree.people w (S c)))
+  ≤ X (T h)`
 * `ξ`: the exponent (implicit), with `hξ`: positive
 * `X`: the metric for one human
 * `w`: the numbers of humans (implicit), with `hw`: positive
@@ -128,6 +138,10 @@ theorem le_peoplePower_of_mean [Nonempty H] (hξ : 0 < ξ) (X : Situation → �
 /-- **a mean of order `β` as a mean in bits**, about any numbers `p c`: weight each result with
 `γ_c 2^(β p_c)`.
 
+* `C`: the results of the lot, finitely many (implicit)
+* `[Fintype C]`: `C` is finite
+* `hβ`, `h0`, `hG`, `G0`: `0 < β`; `∀ (c : C), 0 < γ c`; `G = ∑ c, γ c * 2 ^ (β * p c)`; `0 < G`
+* `hQ`, `hy`: `2 ^ (β * Q) = G`; `2 ^ (β * y) = ∑ c, γ c * 2 ^ (β * x c)`
 * `β`: the order (implicit), with `hβ`: positive
 * `γ`: the chances (implicit), with `h0`: positive
 * `p`: the numbers (implicit)
@@ -179,6 +193,11 @@ variable {ξ : ℝ} {H C : Type} [Fintype H] [Nonempty H] [Fintype C] {w : H →
 /-- **A common lot, with the mean in bits for one human**: the power of all before the draw is at
 least the mean of its values after the draw.
 
+* `H`, `C`: the players; the results of the lot, finitely many (implicit)
+* `[Fintype H]`, `[Nonempty H]`, `[Fintype C]`: `H` is finite; `H` is not empty; `C` is finite
+* `hξ`, `hX`, `hw`, `h0`: `0 < ξ`; `GoalFree.AxiomSeenLotBits X`; `∀ (h : H), 0 < w h`; `∀ (c : C),
+  0 < γ c`
+* `h1`, `hS`: `∑ c, γ c = 1`; `∀ (c : C) (h : H), (S c h).Ok`
 * `ξ`: the exponent (implicit), with `hξ`: positive
 * `X`: the metric for one human (implicit), with `hX`: after a lot that is seen it takes the mean in
   bits
@@ -198,6 +217,10 @@ theorem commonLot_bits (hξ : 0 < ξ) (hX : AxiomSeenLotBits X) (hw : ∀ h, 0 <
 /-- **A common lot, with the mean of order `β` for one human**: the number `2^P` of all before the
 draw is at least the mean of the same order of its values after the draw.
 
+* `H`, `C`: the players; the results of the lot, finitely many (implicit)
+* `[Fintype H]`, `[Nonempty H]`, `[Fintype C]`: `H` is finite; `H` is not empty; `C` is finite
+* `hξ`, `hβ`, `hX`, `hw`: `0 < ξ`; `0 < β`; `GoalFree.AxiomSeenLotMean β X`; `∀ (h : H), 0 < w h`
+* `h0`, `h1`, `hS`: `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c : C) (h : H), (S c h).Ok`
 * `ξ`: the exponent (implicit), with `hξ`: positive
 * `β`: the order (implicit), with `hβ`: positive
 * `X`: the metric for one human (implicit), with `hX`: after a lot that is seen it takes this mean
@@ -233,6 +256,8 @@ theorem commonLot_mean {β : ℝ} (hξ : 0 < ξ) (hβ : 0 < β) (hX : AxiomSeenL
 /-- **What holds for one human holds for all: to draw a lot does not raise power on average.** This
 is so for each metric that meets the list of `family_iff`.
 
+* `hξ`, `hX`, `hs`, `hg`: `0 < ξ`; `GoalFree.OptionAxioms X`; `GoalFree.AxiomSeenLot X`;
+  `GoalFree.AxiomLotNoGain X`
 * `ξ`: the exponent (implicit), with `hξ`: positive
 * `X`: the metric for one human (implicit), with `hX`: the option axioms, `hs`: a scale after a lot
   that is seen, `hg`: no gain on average by drawing a lot
@@ -263,6 +288,8 @@ end Lots
 /-- **A fair lot that decides who of two gets the better situation is worth more than to decide at
 once**, as long as it is not drawn.
 
+* `hξ`, `hg`, `hS`, `hT`: `0 < ξ`; `GoalFree.AxiomLotNoGain X`; `S.Ok`; `T.Ok`
+* `hne`, `hw`: `X S ≠ X T`; `0 < w`
 * `ξ`: the exponent (implicit), with `hξ`: positive
 * `X`: the metric for one human (implicit), with `hg`: no gain on average by drawing a lot
 * `S`, `T`: the two situations (implicit), with `hS`, `hT`: sound, `hne`: their powers differ

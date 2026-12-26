@@ -27,6 +27,7 @@ namespace Endless
 
 /-- **The power of all players**, `-(1/ξ) log₂ ∑_h ω_h 2^(-ξ I_h)`, for powers that may be `∞`.
 
+* `[Fintype H]`: `H` is finite
 * `H`: the players (implicit)
 * `ξ`: the exponent
 * `ω`: the numbers of humans
@@ -38,6 +39,8 @@ noncomputable def powerAll {H : Type} [Fintype H] (ξ : ℝ) (ω : H → ℝ) (x
 
 /-- The power of all is continuous in the powers of the players.
 
+* `[Fintype H]`: `H` is finite
+* `h`: `∀ (i : H), Filter.Tendsto (fun n ↦ x n i) Filter.atTop (nhds (y i))`
 * `H`: the players (implicit)
 * `ξ`, `ω`: the exponent and the numbers of humans
 * `x`, `y`: a sequence of powers and its limit (implicit), with `h`: each player's power converges
@@ -52,6 +55,8 @@ theorem tendsto_powerAll {H : Type} [Fintype H] (ξ : ℝ) (ω : H → ℝ) {x :
 
 /-- For real powers this is the power of all of the note.
 
+* `[Fintype H]`, `[Nonempty H]`: `H` is finite; `H` is not empty
+* `hω`: `∀ (h : H), 0 < ω h`
 * `H`: the players (implicit)
 * `ξ`: the exponent
 * `ω`: the numbers of humans (implicit), with `hω`: they are positive
@@ -70,6 +75,7 @@ theorem powerAll_coe {H : Type} [Fintype H] [Nonempty H] (ξ : ℝ) {ω : H → 
 
 /-- For a positive real count, the power of a player is that of the note.
 
+* `hv`: `0 < v`
 * `ζ`: the exponent
 * `v`: the count (implicit), with `hv`: it is positive
 
@@ -79,6 +85,7 @@ theorem bits_levelI (ζ : ℝ) {v : ℝ} (hv : 0 < v) :
 
 /-- For a positive real count of powerlessness, long-term power is that of the note.
 
+* `hv`: `0 < v`
 * `η`: the exponent
 * `v`: the count of powerlessness (implicit), with `hv`: it is positive
 
@@ -88,6 +95,8 @@ theorem bits_levelL (η : ℝ) {v : ℝ} (hv : 0 < v) :
 
 /-- **The lack of power of all is bounded**: it is largest if nobody has any power.
 
+* `[Fintype H]`, `[Nonempty H]`: `H` is finite; `H` is not empty
+* `hξ`, `hη`, `hω`, `hI`: `0 < ξ`; `0 < η`; `∀ (h : H), 0 < ω h`; `∀ (h : H), 0 ≤ I h`
 * `H`: the players (implicit)
 * `ξ`, `η`: the exponents (implicit), with `hξ`, `hη`: they are positive
 * `ω`: the numbers of humans (implicit), with `hω`: they are positive
@@ -113,6 +122,9 @@ variable {Hy : Hierarchy ℝ D H A Ar ι St}
 
 /-- A step of the recursion for the count of powerlessness stays between 0 and a common bound `C`.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `hs`, `hd`, `hd1`, `hκ`: `Hy.Sound`; `∀ (d : D), 0 ≤ disc d`; `∀ (d : D), disc d ≤ 1`; `0 ≤ κ`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `disc`: the discount factor of a time (implicit), with `hd`, `hd1`: it lies between 0 and 1
 * `κ`, `C`: the unit of long-term power and the bound (implicit), with `hκ`: the unit is not
@@ -162,6 +174,11 @@ theorem Sound.lowStep_mem (hs : Hy.Sound) {disc : D → ℝ} (hd : ∀ d, 0 ≤ 
 
 /-- The count of powerlessness of cut plays stays between 0 and a common bound `C`.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`, `n`: the durations of moves, the players, the players' actions,
+  the robot's actions, the names of the models, the states of each model, the number of steps after
+  which the play is cut
+* `s`: the situation
+* `hs`, `hd`, `hd1`, `hκ`: `Hy.Sound`; `∀ (d : D), 0 ≤ disc d`; `∀ (d : D), disc d ≤ 1`; `0 ≤ κ`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `disc`: the discount factor of a time (implicit), with `hd`, `hd1`: it lies between 0 and 1
 * `κ`, `C`, `b`: the unit of long-term power, the bound and the value at the cut (implicit), with
@@ -186,6 +203,10 @@ theorem Sound.cutLow_mem (hs : Hy.Sound) {disc : D → ℝ} (hd : ∀ d, 0 ≤ d
 /-- **The count of powerlessness of the cut plays has a limit that does not depend on the value at
 the cut**, if the discounted weight of what is left after `n` steps goes to 0.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `hs`, `hd`, `hd1`, `hκ`: `Hy.Sound`; `∀ (d : D), 0 ≤ disc d`; `∀ (d : D), disc d ≤ 1`; `0 ≤ κ`
+* `hl`: `∀ (s : Sit ι St), Filter.Tendsto (fun n ↦ low n s) Filter.atTop (nhds (low₀ s))`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `disc`: the discount factor of a time (implicit), with `hd`, `hd1`: it lies between 0 and 1
 * `hr`: the total weight of `n` steps goes to 0 at every situation

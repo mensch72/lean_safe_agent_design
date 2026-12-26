@@ -48,6 +48,7 @@ variable {Φ : List (ℝ × ℝ) → ℝ} {c₀ s γ η : ℝ}
 /-- **The weight map at the durations `2^(−i)`**: `K_h(a, m) = [h] a + γ^h m`, by induction on
 `i` with the half step (`evAffine_of_comp`).
 
+* `a`, `m`: a number
 * `Φ`, `c₀`, `s`, `γ`, `η`: the function and the constants (implicit)
 * `U`: the hypotheses with the unit forms
 * `i`: the exponent
@@ -96,6 +97,7 @@ theorem FirstTEvUnit.K_dyadic (U : FirstTEvUnit Φ c₀ s γ η) (i : ℕ) : ∀
 /-- **The weight map at the multiples of `2^(−i)`**: `K_(j h)(a, m) = [j h] a + γ^(j h) m`, by
 the merge.
 
+* `a`, `m`: a number
 * `Φ`, `c₀`, `s`, `γ`, `η`: the function and the constants (implicit)
 * `U`: the hypotheses with the unit forms
 * `i`, `j`: the exponent and the multiple
@@ -268,6 +270,7 @@ theorem evW_pos {γ η : ℝ} (hγ0 : 0 < γ) (hγ1 : γ < 1) {ps : List (ℝ ×
 /-- **The form on the lists of a play**: `Φ ps = s · evCE γ η ps`, by the cons law and the pair
 map at every duration.
 
+* `ps`: a list of pairs of numbers
 * `Φ`, `c₀`, `s`, `γ`, `η`: the function and the constants (implicit)
 * `U`: the hypotheses with the unit forms
 

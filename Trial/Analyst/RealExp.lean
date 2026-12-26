@@ -45,6 +45,8 @@ theorem EventGameForm.capCountR_natCast {S : GameSig} {X D Γ : Type} (G : Event
 /-- **one power, `ζ ≥ 1`**: among all pairs in `[0, 1]` at distance at most `c` the powers differ
 most at the top, by convexity.
 
+* `hb`, `hab`, `ha`, `h`: `0 ≤ b`; `b ≤ a`; `a ≤ 1`; `a - b ≤ c`
+* `hc`, `hζ`: `c ≤ 1`; `1 ≤ ζ`
 * `a`, `b`, `c`, `ζ`: real numbers, with `hb`, `hab`, `ha`: `0 ≤ b ≤ a ≤ 1`, `h`: the distance is at
   most `c`, `hc`: `c ≤ 1`, and `hζ`: `1 ≤ ζ`
 
@@ -73,6 +75,7 @@ theorem rpow_sub_rpow_le {a b c ζ : ℝ} (hb : 0 ≤ b) (hab : b ≤ a) (ha : a
 
 /-- **one power, `0 ≤ ζ ≤ 1`**: the powers differ by at most the power of the distance
 
+* `hb`, `hab`, `h0`, `h1`: `0 ≤ b`; `b ≤ a`; `0 ≤ ζ`; `ζ ≤ 1`
 * `a`, `b`, `ζ`: real numbers, with `hb`, `hab`: `0 ≤ b ≤ a`, and `h0`, `h1`: `0 ≤ ζ ≤ 1`
 
 The result is `a ^ ζ - b ^ ζ ≤ (a - b) ^ ζ`. -/
@@ -87,6 +90,8 @@ variable {Γ : Type} {u v : Γ → ℝ}
 
 /-- a bound for one power, for both orders of the two numbers, passes to the sum over the goals
 
+* `gs`: a list of goals
+* `h`: `∀ (g : Γ), (v g ≤ u g → u g ^ ζ - v g ^ ζ ≤ B) ∧ (u g ≤ v g → v g ^ ζ - u g ^ ζ ≤ B)`
 * `Γ`, `u`, `v`: the goal labels and the two families of capabilities; `gs`: the list of goals
 * `ζ`, `B`: the exponent and the bound, with `h`: it holds for the larger minus the smaller power
 * `hζ`, `hu`, `hv`: the exponent and the capabilities are not negative
@@ -106,6 +111,9 @@ theorem abs_sum_rpow_sub_le {ζ B : ℝ} (hζ : 0 ≤ ζ) (hu : ∀ g, 0 ≤ u g
 /-- **the count for `ζ ≥ 1`**: if every capability is wrong by at most `b`, the count of `N` goals
 is wrong by at most `N (1 - (1 - b)^ζ)`.
 
+* `hu`, `hv`, `h`, `hb`: `∀ (g : Γ), 0 ≤ u g ∧ u g ≤ 1`; `∀ (g : Γ), 0 ≤ v g ∧ v g ≤ 1`; `∀ (g : Γ),
+  |u g - v g| ≤ b`; `b ≤ 1`
+* `hζ`: `1 ≤ ζ`
 * `Γ`, `u`, `v`: the goal labels, the capabilities in the model and in reality, with `hu`, `hv`: in
   `[0, 1]`
 * `b`: the bound, with `h`: it holds for every goal, and `hb`: at most 1
@@ -137,6 +145,7 @@ theorem capCountR_sub_le_mul (hu : ∀ g, 0 ≤ u g ∧ u g ≤ 1) (hv : ∀ g, 
 
 /-- **the count for `0 ≤ ζ ≤ 1`**: at most `N b^ζ`.
 
+* `hu`, `hv`, `h0`, `h1`: `∀ (g : Γ), 0 ≤ u g`; `∀ (g : Γ), 0 ≤ v g`; `0 ≤ ζ`; `ζ ≤ 1`
 * `Γ`, `u`, `v`, `b`, `h`, `gs`: as in `capCountR_sub_le`, with `hu`, `hv`: not negative
 * `ζ`: the exponent, with `h0`, `h1`: in `[0, 1]`
 
@@ -152,6 +161,11 @@ theorem capCountR_sub_le_of_le_one (hu : ∀ g, 0 ≤ u g) (hv : ∀ g, 0 ≤ v 
 
 /-- a capability with weights and boundary values in `[0, 1]` lies in `[0, 1]`
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`: `K` is a field; `K` is
+  linearly ordered; sums and products in `K` respect the order strictly; the laws of waits of `D`
+* `g`: a test of the states
+* `cont`: a number for each state (implicit)
+* `hcont`: `∀ (x : X), 0 ≤ cont x ∧ cont x ≤ 1`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
 * `G`, `hG`, `σ`, `hσ`: a well-formed form and a policy at its draws
 * `w`, `hw`: the weights, in `[0, 1]`; `g`: the goal; `cont`, `hcont`: boundary values in `[0, 1]`
@@ -170,6 +184,9 @@ theorem EventGameForm.gac_mem_unit {S : GameSig} {X K D : Type} [Field K] [Linea
 
 /-- **the bound for the power count with a real exponent `ζ ≥ 1`**: `ζ n q ε` per goal.
 
+* `h`, `hε0`, `hε1`: `∀ (i : Γ), φ.Comparable G (τ i) w G' (τ' i) w' q`; `0 ≤ ε`; `ε ≤ 1`
+* `hnear`: `∀ (i : Γ) (x : X), G.isTerminal x = false → FinDist.Near ε (FinDist.map φ.move
+  (G.moveLaw (τ i) x)) (G'.moveLaw (τ' i) (φ.st x))`
 * `S`, `S'`, `X`, `X'`, `D`, `[WaitWF D]`, `Γ`: the signatures and the states of reality and of the
   model, the laws of waiting times and the goal labels
 * `φ`, `G`, `w`, `G'`, `w'`, `q`: the interpretation map, reality and the model with their weights,

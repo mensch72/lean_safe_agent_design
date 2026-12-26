@@ -29,6 +29,8 @@ variable {Ω : Type} [Fintype Ω]
 
 /-- for `ζ = 1`, equal volumes and no time, each act adds 1 to the count.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hp`: `∑ y, p y = 1`
 * `Ω`: the landings, finitely many (implicit)
 * `p`: the law of the landing under the act (implicit), with `hp`: a probability law
 
@@ -41,6 +43,8 @@ open Classical in
 /-- **who has two acts can prevent every pair of an act and a landing**: the count for the goals to
 prevent is 1 plus the number of pairs.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `h2`: `M.Ok`; `∀ (i : M.Opt), ∃ j, j ≠ i`
 * `Ω`: the landings, finitely many (implicit)
 * `ζ`: the exponent
 * `M`: the menu (implicit), with `hM`: its options are probability laws, `h2`: for each act there is
@@ -67,6 +71,8 @@ open Classical in
 /-- **who has one act only prevents a landing by chance**: for `ζ = 1` the count for the goals to
 prevent is the number of landings.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `h1`: `M.Ok`; `∀ (i j : M.Opt), i = j`
 * `Ω`: the landings, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: its options are probability laws, `h1`: it has one act only
 
@@ -100,6 +106,8 @@ theorem count_prevent_one {M : Menu Ω} (hM : M.Ok) (h1 : ∀ i j : M.Opt, i = j
 attain, or to prevent, one pair of an act and a landing. For `ζ = 1` both powers rank menus by their
 numbers of acts.
 
+* `[Fintype Ω]`, `[Nontrivial Ω]`: `Ω` is finite; `Ω` has at least two elements
+* `hζ`: `0 < ζ`
 * `Ω`: the landings, at least two (implicit)
 * `ζ`: the exponent (implicit), with `hζ`: positive
 
@@ -150,6 +158,8 @@ theorem acts_prevention_iff [Nontrivial Ω] {ζ : ℝ} (hζ : 0 < ζ) :
 
 /-- the shares of a sure landing and of a coin between two landings, for equal volumes and no time.
 
+* `[Fintype Ω]`, `[DecidableEq Ω]`: `Ω` is finite; equality in `Ω` can be decided
+* `hζ`, `h`: `0 < ζ`; `y ≠ f`
 * `Ω`: the landings, finitely many (implicit)
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `y`, `f`: two landings (implicit), with `h`: they differ
@@ -174,6 +184,8 @@ theorem actShare_coin [DecidableEq Ω] {ζ : ℝ} (hζ : 0 < ζ) {y f : Ω} (h :
 /-- **a failure that counts as a waypoint changes no comparison exactly for `ζ = 1`**, whether goals
 read the landing or the act and the landing.
 
+* `[Fintype Ω]`, `[Nontrivial Ω]`: `Ω` is finite; `Ω` has at least two elements
+* `hζ`: `0 < ζ`
 * `Ω`: the landings, at least two (implicit)
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `f`: the failure
@@ -262,6 +274,7 @@ theorem failure_iff [Nontrivial Ω] {ζ : ℝ} (hζ : 0 < ζ) (f : Ω) :
 with one act and one sure landing in each situation there are two ways to go on in each, but only
 two in the pair.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 
 The result is the negation. -/

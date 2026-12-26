@@ -48,6 +48,7 @@ noncomputable def mend (menu : St → List A) (π : St → FinDist ℝ A) (s : S
 
 /-- A mended function is a policy.
 
+* `St`, `A`: the states, the actions (implicit)
 * `menu`, `π`: as in `mend`
 
 The result is that it is a probability on the menus. -/
@@ -60,6 +61,7 @@ theorem mend_isPolicy (menu : St → List A) (π : St → FinDist ℝ A) : IsPol
 
 /-- Mending changes no policy.
 
+* `St`, `A`: the states, the actions (implicit)
 * `menu`, `π`, `h`: a policy on the menus
 
 The result is that the mended function is the policy. -/
@@ -85,6 +87,8 @@ noncomputable def Proposal.whole (D : Proposal n St Ar Ah Γ Θ)
 
 /-- The situation obeys its laws, if the function reads later choices only.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `u`, `hu`: the function, and that it reads later choices only
 
@@ -105,6 +109,8 @@ theorem Proposal.whole_ok {D : Proposal n St Ar Ah Γ Θ} (hD : D.Ok)
 
 /-- The assistance values of the situation are the function `u` under the policy of a behaviour.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `u`: the function
 * `p`, `hp`: a behaviour
@@ -207,6 +213,7 @@ theorem selfRule_exists {B : ℝ → ℝ} (hB : Continuous B) {c : ChoicePoint A
 /-- **Exactly one behaviour follows the proposed rule**, if the reference and the level read later
 choices only.
 
+* `[DecidableEq St]`: equality in `St` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: as in `Proposal`
 * `D`, `hD`: the data and their laws
 * `b`: how strongly each part counts; any real numbers
@@ -248,6 +255,7 @@ theorem obeys_exactly_one [DecidableEq St] {D : Proposal n St Ar Ah Γ Θ} (hD :
 
 /-- **With the own long-term power as the reference, some behaviour follows the proposed rule.**
 
+* `[DecidableEq St]`: equality in `St` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: as in `Proposal`
 * `D`, `hD`: the data and their laws
 * `b`, `hb`: how strongly each part counts; the strength of the restraint of power depends

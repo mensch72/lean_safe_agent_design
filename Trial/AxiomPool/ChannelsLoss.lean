@@ -41,6 +41,7 @@ variable {Ω Ω' : Type} [Fintype Ω] [Fintype Ω']
 
 /-- the scale of the count is strictly increasing.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result: `x ↦ 2^(ζ x)` is strictly increasing. -/
@@ -49,6 +50,8 @@ theorem scale_strict {ζ : ℝ} (hζ : 0 < ζ) : StrictMono fun x : ℝ => (2 : 
 
 /-- on this scale the note's metric is its count.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`, `hM`: `0 < ζ`; `∀ (y : Ω), 0 ≤ w y`; `∀ (y : Ω), 0 ≤ t y`; `M.Ok`
 * `Ω`: the outcomes, finitely many (implicit)
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: not negative
@@ -63,6 +66,8 @@ theorem scale_note {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ y, 0 �
 
 /-- two numbers whose mean has the mean of their logarithms are equal.
 
+* `ha`, `hb`: `0 < a`; `0 < b`
+* `h`: `Real.logb 2 ((a + b) / 2) = (Real.logb 2 a + Real.logb 2 b) / 2`
 * `a`, `b`: the numbers, with `ha`, `hb`: positive, and `h`: the equation for the logarithms
 
 The result is their equality. -/
@@ -82,6 +87,7 @@ theorem eq_of_log_mid {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
 open Classical in
 /-- **the choice among sure outcomes**: each option leads to an outcome of its own.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
 * `B`: the options, which are the outcomes too: finite and not empty
 
 The result is a menu on `B`. -/
@@ -90,6 +96,7 @@ noncomputable def pickOne (B : Type) [Fintype B] [Nonempty B] : Menu B :=
 
 /-- the choice among sure outcomes is a menu, and reaches each outcome for sure.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
 * `B`: the options
 
 The result is the pair of the two properties. -/
@@ -109,6 +116,7 @@ theorem pickOne_ok (B : Type) [Fintype B] [Nonempty B] :
 
 /-- the count of the choice among sure outcomes of volume 1 without waiting is 1 plus their number.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
 * `ζ`: the exponent
 * `B`: the options
 
@@ -131,6 +139,8 @@ noncomputable def lossChannel (ε : ℝ) : Ω → Option Ω → ℝ := fun y z =
 
 /-- a loss is a channel.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `h0`, `h1`: `0 ≤ ε`; `ε ≤ 1`
 * `Ω`: the outcomes, finitely many (implicit)
 * `ε`: the probability of the loss, with `h0`, `h1`: between 0 and 1
 
@@ -151,6 +161,8 @@ theorem loss_channel {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) : IsChannel (los
 
 /-- **the count after a chance of a loss**, for any volumes and discount factors.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `h0`, `h1`, `hs`, `hM`: `0 ≤ ε`; `ε ≤ 1`; `∀ (z : Option Ω), 0 ≤ s z`; `M.Ok`
 * `Ω`: the outcomes, finitely many (implicit)
 * `ζ`: the exponent
 * `ε`: the probability of the loss, with `h0`, `h1`: between 0 and 1
@@ -243,6 +255,9 @@ omit [Fintype Ω'] in
 /-- **the count after a chance of a loss is the mean of the two counts**, if the volumes go through
 the channel.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `h0`, `h1`, `hw`: `0 < ζ`; `0 ≤ ε`; `ε ≤ 1`; `∀ (y : Ω), 0 ≤ w y`
+* `ht`, `ht₀`, `hM`: `∀ (y : Ω), 0 ≤ t y`; `0 ≤ t₀`; `M.Ok`
 * `Ω`: the outcomes (implicit)
 * `ζ`: the exponent, with `hζ`: positive
 * `ε`: the probability of the loss, with `h0`, `h1`: between 0 and 1
@@ -278,6 +293,9 @@ theorem count_loss_mean {ζ : ℝ} (hζ : 0 < ζ) {ε : ℝ} (h0 : 0 ≤ ε) (h1
 
 /-- **if to be lost belongs to no goal, the count above 1 is multiplied by `(1 − ε)^ζ`.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `h0`, `h1`, `ht`: `0 < ζ`; `0 ≤ ε`; `ε ≤ 1`; `∀ (y : Ω), 0 ≤ t y`
+* `hM`: `M.Ok`
 * `Ω`: the outcomes, finitely many (implicit)
 * `ζ`: the exponent, with `hζ`: positive
 * `ε`: the probability of the loss, with `h0`, `h1`: between 0 and 1
@@ -302,6 +320,7 @@ theorem count_loss_noGoal {ζ : ℝ} (hζ : 0 < ζ) {ε : ℝ} (h0 : 0 ≤ ε) (
 /-- **a chance of a loss does not raise the note's metric exactly if `ζ ≥ 1`; if to be lost belongs
 to no goal, it never does.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the pair of the two verdicts. -/
@@ -358,6 +377,7 @@ theorem loss_iff {ζ : ℝ} (hζ : 0 < ζ) :
 /-- **a chance of a loss scales the note's metric in a fixed way**, for every positive `ζ`: on the
 scale of the count it is the mean. On the scale of bits it is not, for any `ζ`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the pair of the two verdicts. -/
@@ -469,6 +489,8 @@ noncomputable def noiseChannel (ε : ℝ) (ν : Ω → ℝ) : Ω → Ω → ℝ 
 
 /-- noise is a channel.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `h0`, `h1`, `hν`, `hν'`: `0 ≤ ε`; `ε ≤ 1`; `∀ (y : Ω), 0 ≤ ν y`; `∑ y, ν y = 1`
 * `Ω`: the outcomes, finitely many (implicit)
 * `ε`: the probability of the noise, with `h0`, `h1`: between 0 and 1
 * `ν`: the law of the noise, with `hν`, `hν'`: it is a probability law
@@ -522,6 +544,7 @@ def AxiomNoiseAny (X : MenuMetric) : Prop := ∀ (Ω : Type) [Fintype Ω] (w : �
 /-- **noise in proportion to the volumes does not raise the note's metric exactly if `ζ ≥ 1`; noise
 of any law does not raise it exactly if `ζ = 1`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the pair of equivalences. -/

@@ -23,6 +23,7 @@ open Responsibility (Path OwnerMap Rb_clbodm Rb_lbods)
 /-- **A risk counts in variant 1 and not in variant 0.** In the tree of the example there is a node,
 right after the choice of the slippery stairs, at which variant 1 is 1/4 and variant 0 is 0.
 
+* `[DecidableEq I]`: equality in `I` can be decided
 * `I`, `ag`, `G`, `hG`: the agents, the owners of the information sets, and a group that owns all of
   them; for example the robot alone
 

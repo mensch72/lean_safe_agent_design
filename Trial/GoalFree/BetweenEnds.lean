@@ -33,6 +33,10 @@ variable {β ζ r : ℝ}
 
 /-- the metric meets the four axioms that individual power and Klyubin's empowerment share.
 
+* `β`: a number (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the discount rate (implicit)
+* `h0`, `h1`, `hζ`, `hr`: `0 < β`; `β < 1`; `1 ≤ ζ`; `0 ≤ r`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0
@@ -47,6 +51,12 @@ theorem betweenPower_shared (h0 : 0 < β) (h1 : β < 1) (hζ : 1 ≤ ζ) (hr : 0
 /-- a lower bound of the metric that does not depend on its order: the value of one sure outcome
 with the volume of all outcomes together and a delay `D` that no outcome exceeds.
 
+* `β`, `D`: a number (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the discount rate (implicit)
+* `S`: a situation (implicit)
+* `h0`, `h1`, `hζ`, `hr`: `0 < β`; `β < 1`; `1 ≤ ζ`; `0 ≤ r`
+* `hS`, `D0`, `hD`: `S.Ok`; `0 ≤ D`; `∀ (y : S.Out), S.delay y ≤ D`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0
@@ -75,6 +85,7 @@ theorem le_betweenPower (h0 : 0 < β) (h1 : β < 1) (hζ : 1 ≤ ζ) (hr : 0 ≤
 
 /-- `(2^(β x) − 1) / β` tends to `l ln 2` if `x` tends to `l` for `β → 0`.
 
+* `h`: `Filter.Tendsto x (nhdsWithin 0 (Set.Ioi 0)) (nhds l)`
 * `x`: a number for each order (implicit)
 * `l`: its limit (implicit), with `h`: it tends to `l`
 
@@ -101,6 +112,7 @@ theorem tendsto_two_rpow_sub_one_div {x : ℝ → ℝ} {l : ℝ} (h : Tendsto x 
 
 /-- `2^(β x)` tends to `2^(b l)` if `β` tends to `b` and `x` to `l`.
 
+* `hb`, `h`: `Filter.Tendsto (fun β ↦ β) F (nhds b)`; `Filter.Tendsto x F (nhds l)`
 * `F`: the way in which the order moves (implicit)
 * `b`: the limit of the order (implicit), with `hb`: the order tends to it
 * `x`: a number for each order (implicit)
@@ -117,6 +129,10 @@ theorem tendsto_two_rpow_mul {F : Filter ℝ} {b : ℝ} (hb : Tendsto (fun β : 
 /-- **the regularised version of Klyubin's empowerment is the infimum of the family, and its limit
 for the order 0.**
 
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the discount rate (implicit)
+* `S`: a situation (implicit)
+* `hζ`, `hr`, `hS`: `1 ≤ ζ`; `0 ≤ r`; `S.Ok`
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0
 * `S` (implicit), with `hS`: a proper situation
@@ -176,6 +192,12 @@ theorem betweenPower_zero (hζ : 1 ≤ ζ) (hr : 0 ≤ r) {S : Situation} (hS : 
 
 /-- **each metric of the family is at least the regularised version of Klyubin's empowerment.**
 
+* `β`: a number (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the discount rate (implicit)
+* `S`: a situation (implicit)
+* `h0`, `h1`, `hζ`, `hr`: `0 < β`; `β < 1`; `1 ≤ ζ`; `0 ≤ r`
+* `hS`: `S.Ok`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0
@@ -195,6 +217,10 @@ theorem regKlyubin_le_betweenPower (h0 : 0 < β) (h1 : β < 1) (hζ : 1 ≤ ζ) 
 
 /-- **`ζ` times the individual power is the limit of the family for the order 1**, from below.
 
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the discount rate (implicit)
+* `S`: a situation (implicit)
+* `hζ`, `hr`, `hS`: `1 ≤ ζ`; `0 ≤ r`; `S.Ok`
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0
 * `S` (implicit), with `hS`: a proper situation

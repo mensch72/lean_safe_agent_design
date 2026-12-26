@@ -123,6 +123,8 @@ def twoMass (pr : ℝ) (p : ι → ℝ) : Option (ι × Option κ) → ℝ
 
 /-- **a two-level tree model with masses lies in 𝒟₂**, under `unitPolicy`.
 
+* `[Fintype ι]`, `[DecidableEq ι]`, `[Fintype κ]`, `[DecidableEq κ]`: `ι` is finite; equality in `ι`
+  can be decided; `κ` is finite; equality in `κ` can be decided
 * `ι`, `κ`: as in `twoMass` (implicit)
 * `q`, `r`: the aim probabilities of the children and of the leaves (implicit)
 * `pr`, `p`: the masses (implicit)
@@ -143,6 +145,8 @@ theorem twoW_adm {q : ι → ℝ} {r : ι → κ → ℝ} {pr : ℝ} {p : ι →
 
 /-- a leaf of a two-level tree model with masses has the count 1, under (CN0) on 𝒟₂.
 
+* `[Fintype ι]`, `[DecidableEq ι]`, `[Fintype κ]`, `[DecidableEq κ]`: `ι` is finite; equality in `ι`
+  can be decided; `κ` is finite; equality in `κ` can be decided
 * `ι`, `κ`: as in `twoMass` (implicit)
 * `V`: the count (implicit)
 * `h0`: (CN0) on 𝒟₂
@@ -165,6 +169,8 @@ theorem twoW_leaf {V : RoundCountObject ℝ} (h0 : AxiomCN0 V weightedDagDomain)
 /-- the triples at a child of a two-level tree model with masses, whose leaves have siblings:
 `(p i, r i j, 1)`.
 
+* `[Fintype ι]`, `[DecidableEq ι]`, `[Fintype κ]`, `[DecidableEq κ]`: `ι` is finite; equality in `ι`
+  can be decided; `κ` is finite; equality in `κ` can be decided
 * `ι`, `κ`: as in `twoMass` (implicit)
 * `[Nontrivial κ]`: every child has at least two leaves
 * `V`: the count (implicit)
@@ -190,6 +196,8 @@ theorem twoW_childTriples_child [Nontrivial κ] {V : RoundCountObject ℝ}
 /-- the triples at the root of a two-level tree model with masses with at least two children:
 `(p i, q i, V(child i))`.
 
+* `[Fintype ι]`, `[DecidableEq ι]`, `[Fintype κ]`, `[DecidableEq κ]`: `ι` is finite; equality in `ι`
+  can be decided; `κ` is finite; equality in `κ` can be decided
 * `ι`, `κ`: as in `twoMass` (implicit)
 * `[Nontrivial ι]`: the root has at least two children
 * `V`: the count
@@ -228,6 +236,8 @@ def TripleIn (t : ℝ × ℝ × ℝ) : Prop := 0 < t.1 ∧ t.1 ≤ 1 ∧ 0 ≤ t
 under (CN0) on 𝒟₂ and (CW1); the triples at the child are those of the model with all masses
 `p` (`twoW_childTriples_child`), where the count is N2.
 
+* `[Fintype ι]`, `[DecidableEq ι]`, `[Fintype κ]`, `[DecidableEq κ]`: `ι` is finite; equality in `ι`
+  can be decided; `κ` is finite; equality in `κ` can be decided
 * `ι`, `κ`: as in `twoMass` (implicit)
 * `[Nontrivial κ]`: every child has at least two leaves
 * `V`: the count (implicit)

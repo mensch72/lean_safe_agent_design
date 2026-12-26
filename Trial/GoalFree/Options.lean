@@ -82,6 +82,7 @@ structure RegAxioms (X : Situation → ℝ) : Prop where
 
 /-- the list contains the four shared axioms, with the identity as the scale of the lot.
 
+* `hX`: `GoalFree.RegAxioms X`
 * `X`: the metric (implicit), with `hX`: the list
 
 The result is the shorter list. -/

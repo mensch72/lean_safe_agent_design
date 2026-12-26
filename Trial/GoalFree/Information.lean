@@ -49,6 +49,8 @@ variable {Ω Ω' ι : Type} [Fintype Ω] [Fintype Ω'] [Fintype ι]
 
 /-- **A probability law on finitely many things**: the numbers are not negative, their sum is 1.
 
+* `ι`: the points of the law, finitely many (implicit)
+* `[Fintype ι]`: `ι` is finite
 * `p`: the numbers
 
 The result is a proposition. -/
@@ -56,6 +58,7 @@ def IsLaw (p : ι → ℝ) : Prop := (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1
 
 /-- **`q` covers `p`**: where `q` is 0, `p` is 0 too.
 
+* `Ω`: the outcomes, finitely many (implicit)
 * `q`: the law that covers
 * `p`: the law that is covered
 
@@ -66,6 +69,8 @@ def Covers (q p : Ω → ℝ) : Prop := ∀ y, q y = 0 → p y = 0
 out against `q`. An outcome with `p_y = 0` adds 0. An outcome with `q_y = 0 < p_y` adds 0 too, by
 the conventions of Lean; the theorems exclude this case by `Covers q p`.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `p`: the law, or any finite measure
 * `q`: the law that it is compared with, or any finite measure
 
@@ -80,6 +85,7 @@ theorem log_two_pos : 0 < Real.log 2 := Real.log_pos one_lt_two
 /-- **the function `p ↦ p log₂ (p/q)` lies above its tangent at `p = q r`.** Every inequality on
 relative entropy in this file comes from this one.
 
+* `hp`, `hq`, `hpq`, `hr`: `0 ≤ p`; `0 ≤ q`; `q = 0 → p = 0`; `0 < r`
 * `p`, `q`: the two numbers (implicit), with `hp`, `hq`: not negative, `hpq`: if `q` is 0, so is `p`
 * `r`: the ratio at which the tangent touches (implicit), with `hr`: positive
 
@@ -106,6 +112,9 @@ theorem tangent {p q r : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (hpq : q = 0 → p =
 
 /-- **relative entropy is not negative** (Gibbs' inequality).
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hp`, `hq`, `hc`: `GoalFree.IsLaw p`; `GoalFree.IsLaw q`; `GoalFree.Covers q p`
 * `p`, `q`: the laws (implicit), with `hp`, `hq`: probability laws, `hc`: `q` covers `p`
 
 The result is the inequality. -/
@@ -121,6 +130,11 @@ theorem relEnt_nonneg {p q : Ω → ℝ} (hp : IsLaw p) (hq : IsLaw q) (hc : Cov
 /-- **relative entropy does not rise if both laws pass through the same channel** (the data
 processing inequality).
 
+* `Ω`, `Ω'`: the outcomes, finitely many; the new outcomes (implicit)
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hp`, `hq`, `hc`, `h0`: `∀ (y : Ω), 0 ≤ p y`; `∀ (y : Ω), 0 ≤ q y`; `GoalFree.Covers q p`; `∀ (y :
+  Ω) (z : Ω'), 0 ≤ κ y z`
+* `h1`: `∀ (y : Ω), ∑ z, κ y z = 1`
 * `p`, `q`: the laws (implicit), with `hp`, `hq`: not negative (their sums need not be 1), `hc`: `q`
   covers `p`
 * `κ`: the chance of each new outcome after each old one (implicit), with `h0`: not negative, `h1`:
@@ -172,6 +186,7 @@ theorem relEnt_garble {p q : Ω → ℝ} (hp : ∀ y, 0 ≤ p y) (hq : ∀ y, 0 
 
 /-- **The law of the outcome, if the plan is drawn at random**: `∑_i p_i M_i(y)`.
 
+* `Ω`: the outcomes (implicit)
 * `M`: the menu
 * `p`: the chance with which each plan is drawn
 * `y`: the outcome
@@ -182,6 +197,8 @@ noncomputable def play (M : Menu Ω) (p : M.Opt → ℝ) (y : Ω) : ℝ := ∑ i
 /-- **The mutual information between the plan and the outcome**, if the plan is drawn at random: the
 mean, over the plans, of the relative entropy of the law of the plan to the law of the outcome.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `M`: the menu
 * `p`: the chance with which each plan is drawn
 
@@ -192,6 +209,8 @@ noncomputable def info (M : Menu Ω) (p : M.Opt → ℝ) : ℝ := ∑ i, p i * r
 that is the greatest mutual information over all ways to draw the plan at random. The supremum is
 attained (`exists_klyubin`).
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `M`: the menu
 
 The result is a real, in bits. -/
@@ -200,6 +219,9 @@ noncomputable def klyubinEmpowerment (M : Menu Ω) : ℝ :=
 
 /-- if the plan is drawn at random, the law of the outcome is a probability law.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hp`: `M.Ok`; `GoalFree.IsLaw p`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `p`: the chance with which each plan is drawn (implicit), with `hp`: a probability law
 
@@ -212,6 +234,9 @@ theorem play_law {M : Menu Ω} (hM : M.Ok) {p : M.Opt → ℝ} (hp : IsLaw p) : 
 
 /-- the law of the outcome covers each plan that is drawn with a positive chance.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hp`, `hi`: `M.Ok`; `∀ (i : M.Opt), 0 ≤ p i`; `p i ≠ 0`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `p`: the chance with which each plan is drawn (implicit), with `hp`: not negative
 * `i`: the plan (implicit), with `hi`: its chance is not 0
@@ -226,6 +251,10 @@ theorem play_covers {M : Menu Ω} (hM : M.Ok) {p : M.Opt → ℝ} (hp : ∀ i, 0
 /-- **the mean relative entropy of the plans to any measure `q` is the mutual information plus the
 relative entropy of the law of the outcome to `q`** (the compensation identity).
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hp`, `hc`: `M.Ok`; `∀ (i : M.Opt), 0 ≤ p i`; `∀ (i : M.Opt), p i ≠ 0 → GoalFree.Covers q
+  (M.law i)`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `p`: the chance with which each plan is drawn (implicit), with `hp`: not negative
 * `q`: the measure (implicit), with `hc`: it covers each plan that is drawn
@@ -260,6 +289,11 @@ theorem compensation {M : Menu Ω} (hM : M.Ok) {p : M.Opt → ℝ} (hp : ∀ i, 
 /-- **if every plan has a relative entropy of at most `c` to one law, no way to draw the plan gives
 more than `c` bits of mutual information.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hp`, `hq`, `hc`: `M.Ok`; `GoalFree.IsLaw p`; `GoalFree.IsLaw q`; `∀ (i : M.Opt),
+  GoalFree.Covers q (M.law i)`
+* `h`: `∀ (i : M.Opt), GoalFree.relEnt (M.law i) q ≤ c`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `p`: the chance with which each plan is drawn (implicit), with `hp`: a probability law
 * `q`: the law to compare with (implicit), with `hq`: a probability law, `hc`: it covers every plan
@@ -279,6 +313,7 @@ theorem info_le {M : Menu Ω} (hM : M.Ok) {p : M.Opt → ℝ} (hp : IsLaw p) {q 
 omit [Fintype Ω] in
 /-- there is a way to draw the plan at random, since a menu has at least one plan.
 
+* `Ω`: the outcomes (implicit)
 * `M`: the menu
 
 The result is that the probability laws on its plans are not an empty set. -/
@@ -293,6 +328,9 @@ theorem exists_law (M : Menu Ω) : Nonempty {p : M.Opt → ℝ // IsLaw p} := by
 /-- **some way to draw the plan gives the greatest mutual information**: the probability laws on the
 plans form a compact set, on which the mutual information is continuous.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 
 The result is such a way `p`, with the inequality for every other one. -/
@@ -320,6 +358,9 @@ theorem exists_max {M : Menu Ω} (hM : M.Ok) :
 
 /-- the mutual information is at most Klyubin's empowerment, however the plan is drawn.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hp`: `M.Ok`; `GoalFree.IsLaw p`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `p`: the chance with which each plan is drawn (implicit), with `hp`: a probability law
 
@@ -332,6 +373,9 @@ theorem info_le_klyubin {M : Menu Ω} (hM : M.Ok) {p : M.Opt → ℝ} (hp : IsLa
 
 /-- **some way to draw the plan attains Klyubin's empowerment.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 
 The result is such a way `p`, with the equation. -/
@@ -344,6 +388,10 @@ theorem exists_klyubin {M : Menu Ω} (hM : M.Ok) :
 /-- **if every plan has a relative entropy of at most `c` to one law, Klyubin's empowerment is at
 most `c`.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hq`, `hc`, `h`: `M.Ok`; `GoalFree.IsLaw q`; `∀ (i : M.Opt), GoalFree.Covers q (M.law i)`;
+  `∀ (i : M.Opt), GoalFree.relEnt (M.law i) q ≤ c`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `q`: the law to compare with (implicit), with `hq`: a probability law, `hc`: it covers every plan
 * `c`: the bound (implicit), with `h`: it holds for every plan
@@ -357,6 +405,9 @@ theorem klyubin_le {M : Menu Ω} (hM : M.Ok) {q : Ω → ℝ} (hq : IsLaw q)
 
 /-- the mutual information is not negative.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hp`: `M.Ok`; `GoalFree.IsLaw p`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `p`: the chance with which each plan is drawn (implicit), with `hp`: a probability law
 
@@ -369,6 +420,9 @@ theorem info_nonneg {M : Menu Ω} (hM : M.Ok) {p : M.Opt → ℝ} (hp : IsLaw p)
 
 /-- Klyubin's empowerment is not negative.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 
 The result is the inequality. -/
@@ -380,6 +434,8 @@ omit [Fintype Ω] in
 /-- if one plan gets a little more weight, the law of the outcome moves towards the law of this
 plan.
 
+* `Ω`: the outcomes (implicit)
+* `[DecidableEq M.Opt]`: equality in `M.Opt` can be decided
 * `M`: the menu
 * `p`: the chance with which each plan is drawn
 * `x`: the plan that gets more weight
@@ -395,6 +451,9 @@ theorem play_shift (M : Menu Ω) [DecidableEq M.Opt] (p : M.Opt → ℝ) (x : M.
 
 /-- the chances stay a probability law if one plan gets a little more weight.
 
+* `ι`: the points of the law, finitely many (implicit)
+* `[Fintype ι]`, `[DecidableEq ι]`: `ι` is finite; equality in `ι` can be decided
+* `hp`, `h0`, `h1`: `GoalFree.IsLaw p`; `0 ≤ t`; `t ≤ 1`
 * `p`: the old chances (implicit), with `hp`: a probability law
 * `x`: the plan that gets more weight
 * `t`: the weight that it gets (implicit), with `h0`, `h1`: it lies between 0 and 1
@@ -412,6 +471,11 @@ theorem shift_law {p : ι → ℝ} [DecidableEq ι] (hp : IsLaw p) (x : ι) {t :
 /-- **near a best way to draw the plan no plan stands out by more than Klyubin's empowerment.** For
 if one did, a little more weight for it would give more mutual information.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hp`, `hE`, `h0`: `M.Ok`; `GoalFree.IsLaw p`; `GoalFree.klyubinEmpowerment M = GoalFree.info
+  M p`; `0 < t`
+* `h1`: `t < 1`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `p`: the chance with which each plan is drawn (implicit), with `hp`: a probability law, `hE`: it
   attains Klyubin's empowerment
@@ -455,6 +519,9 @@ theorem relEnt_shift_le {M : Menu Ω} (hM : M.Ok) {p : M.Opt → ℝ} (hp : IsLa
 empowerment. It is the law of the outcome under a best way to draw the plan; the bound comes from
 `relEnt_shift_le`, with the weight going to 0.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 
 The result is such a law `q`: it is a probability law, it covers every plan, and the inequality

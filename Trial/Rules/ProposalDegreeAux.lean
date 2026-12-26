@@ -123,6 +123,7 @@ theorem keepsLabels_ownerInfo {I : Type} {S : Sig} {O : Type} :
 /-- the information model in which the group also recalls its own past actions keeps the labels
 apart.
 
+* `[DecidableEq I]`: equality in `I` can be decided
 * `I`, `S`, `O`: the agents, a signature and the outcomes (implicit)
 
 The result is `KeepsLabels`. -/
@@ -147,6 +148,9 @@ variable [DecidableEq St] [Fintype St] {D : Proposal n St Ar Ah Γ Θ}
 
 /-- **Some strategy reaches the least probability of harm at every state.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `hD`: the data and their laws
 
 The result is a strategy with `H = V`. -/
@@ -179,6 +183,9 @@ theorem exists_strategy (hD : D.Ok) :
 
 /-- **The least probability of harm over the strategies** of the tree is `leastHarm`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `hD`: the data and their laws
 * `s`: the state
 
@@ -192,6 +199,9 @@ theorem pmin_strategy (hD : D.Ok) (s : St) :
 
 /-- **The least probability of harm after an action** over the strategies of the tree.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `hD`: the data and their laws
 * `s`, `hs`, `a`, `ha`: a state that is not terminal and an action of its menu
 
@@ -208,6 +218,10 @@ theorem pmin_after (hD : D.Ok) {s : St} (hs : D.model.terminal s = false) {a : A
 
 /-- the policy of a strategy at a state reads the strategy at this state only.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
+* `D`: the data of the rule (implicit)
 * `σ`, `σ'`, `s`, `h`: two strategies that agree at the state
 
 The result is the equation. -/
@@ -219,6 +233,9 @@ theorem strategyPolicy_congr {σ σ' : Responsibility.Profile D.playSig} {s : St
 /-- **A strategy that is changed at the present state**: the probability of harm is the expected one
 after the new action, under the old strategy.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `hD`: the data and their laws
 * `σ`: the strategy
 * `s`, `hs`: a state that is not terminal

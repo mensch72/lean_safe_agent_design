@@ -94,6 +94,8 @@ theorem nextLaw_lt {M : RoundModel n St Ar Ah Γ ℝ} (hM : M.WF) {ν : St → F
 
 /-- The expected value at the next state reads the function only at states of lower rank.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`: the number of humans, the states, the robot's actions, the humans'
+  actions, the goals of the humans (implicit)
 * `M`, `hM`, `ν`, `s`, `hs`, `hν`, `a`, `ha`: as in `nextLaw_lt`
 * `f`, `g`, `h`: two functions that agree at every state of lower rank
 
@@ -111,6 +113,9 @@ variable {D : Proposal n St Ar Ah Γ Θ}
 
 /-- The joint law in which the overseer plays an action of their menu charges joint actions only.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `as`: a joint action of the humans: an action for each of them
 * `D`, `hD`: the data and their laws
 * `s`, `hs`: a state that is not terminal
 * `x`, `hx`: an action of the overseer's menu
@@ -137,6 +142,8 @@ theorem overruled_joint (hD : D.Ok) {s : St} (hs : D.model.terminal s = false) {
 
 /-- **The policy of a behaviour is a policy** on the robot's menus.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `p`, `hp`: a behaviour: a law on the menu at every state that is not terminal
 
@@ -150,6 +157,8 @@ theorem policy_isPolicy (hD : D.Ok) {p : St → Ar → ℝ}
 
 /-- The utility still to come reads the choices from the state on.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `θ`: the type
 * `π`, `π'`: two policies
@@ -163,6 +172,8 @@ theorem utility_reads (θ : Θ) {π π' : St → FinDist ℝ Ar} {s : St}
 
 /-- The overseer's capability to prevent a cell reads the choices from the state on.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `c`: the cell
 * `π`, `π'`, `s`, `h`: as in `utility_reads`
@@ -175,6 +186,8 @@ theorem canPrevent_reads (c : St → Bool) {π π' : St → FinDist ℝ Ar} {s :
 
 /-- What the overseer cannot prevent reads the choices from the state on.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `κ`, `ε`: the exponent and the floor
 * `π`, `π'`, `s`, `h`: as in `utility_reads`
@@ -188,6 +201,8 @@ theorem unprevented_reads (κ : ℕ) (ε : ℝ) {π π' : St → FinDist ℝ Ar}
 
 /-- The probability of harm under a policy reads the choices from the state on.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `π`, `π'`, `s`, `h`: as in `utility_reads`
 
@@ -199,6 +214,8 @@ theorem harmChance_reads {π π' : St → FinDist ℝ Ar} {s : St}
 
 /-- **The expected value at the next state** reads a function only at states of lower rank.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `s`, `hs`: a state that is not terminal
 * `a`, `ha`: an action of the robot's menu
@@ -213,6 +230,8 @@ theorem after_reads (hD : D.Ok) {s : St} (hs : D.model.terminal s = false) {a : 
 
 /-- **The assistance value** reads later choices only.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`, `s`, `hs`, `a`, `ha`: as in `after_reads`
 * `π`, `π'`, `h`: two policies that agree at every state of lower rank
 
@@ -227,6 +246,8 @@ theorem assist_reads (hD : D.Ok) {s : St} (hs : D.model.terminal s = false) {a :
 
 /-- **How well the present goal is met after an action** reads later choices only.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`, `s`, `hs`, `a`, `ha`, `π`, `π'`, `h`: as in `assist_reads`
 * `hπ`, `hπ'`: both policies are probabilities on the robot's menus
 
@@ -243,6 +264,8 @@ theorem reach_reads (hD : D.Ok) {s : St} (hs : D.model.terminal s = false) {a : 
 /-- **The second reading of the contribution to harm** reads later choices only. The first reading
 reads no choice at all.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`, `s`, `hs`, `a`, `ha`, `π`, `π'`, `h`: as in `assist_reads`
 
 The result is that both values agree. -/
@@ -300,6 +323,8 @@ def Proposal.Later (D : Proposal n St Ar Ah Γ Θ) (f : (St → FinDist ℝ Ar) 
 
 /-- **The score does not read the present choice**, if both references read later choices only.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `b`: how strongly each part counts
 * `v`, `hv`: the versions, and what their measures read

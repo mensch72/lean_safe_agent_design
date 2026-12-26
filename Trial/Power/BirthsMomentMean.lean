@@ -53,6 +53,7 @@ theorem mean_eq (ξ N : ℝ) {m : Population ℝ} (h : IsProfile m) :
 
 /-- **How the mean compares**: by powerlessness per human, less being more.
 
+* `ξ`: how strongly the least powerful count (implicit)
 * `hξ`: the exponent is positive
 * `N`: the number of all humans
 * `m`, `m'`: two populations (implicit)
@@ -69,6 +70,7 @@ theorem mean_le_iff (hξ : 0 < ξ) (N : ℝ) {m m' : Population ℝ} (h : IsProf
 
 /-- the mean of equals is their power, however many they are.
 
+* `ξ`: how strongly the least powerful count (implicit)
 * `hξ`: the exponent is positive
 * `N`, `x`: the number of all humans, and the power
 * `ω`: the number of the living (implicit)
@@ -85,6 +87,7 @@ theorem mean_one (hξ : 0 < ξ) (N : ℝ) {ω x : ℝ} (hω : 0 < ω) (hx : 0 �
 /-- **The mean breaks separability**: one human and two humans with 1 bit count the same, but with a
 human at 0 bits in both groups the larger group counts more.
 
+* `ξ`: how strongly the least powerful count (implicit)
 * `hξ`: the exponent is positive
 * `N`: the number of all humans
 
@@ -104,6 +107,7 @@ theorem mean_not_sep (hξ : 0 < ξ) (N : ℝ) : vMean ξ N {(2, 1)} ≤ vMean ξ
 
 /-- (P3) for the mean.
 
+* `ξ`: how strongly the least powerful count (implicit)
 * `hξ`: the exponent is positive
 * `N`: the number of all humans
 
@@ -116,6 +120,7 @@ theorem mean_ratio (hξ : 0 < ξ) (N : ℝ) : AxiomRatio (vMean ξ N) := fun t m
 
 /-- **The table of the mean.** For the empty population see `mean_emptyNotBest_iff`.
 
+* `ξ`: how strongly the least powerful count (implicit)
 * `hξ`: the exponent is positive
 
 The result is the conjunction of the verdicts, in the order of the table. -/
@@ -192,6 +197,7 @@ theorem mean_verdicts (hξ : 0 < ξ) :
 population. The formula of the mean gives no value there: equals with the power `x` have the mean
 `x`, however few they are (`mean_one`).
 
+* `ξ`: how strongly the least powerful count (implicit)
 * `hξ`: the exponent is positive
 * `e`: the value given to the empty population, for each number of all humans
 
@@ -210,6 +216,7 @@ theorem mean_emptyNotBest_iff (hξ : 0 < ξ) (e : ℝ → WithTop ℝ) :
 
 /-- **The mean and the list (P1) to (P5)**: it breaks (P2), separability, and meets the others.
 
+* `ξ`: how strongly the least powerful count (implicit)
 * `hξ`: the exponent is positive
 * `N`: the number of all humans
 

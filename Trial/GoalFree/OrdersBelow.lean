@@ -32,6 +32,9 @@ variable {ι K : Type} [Fintype ι] [Fintype K]
 /-- the sum of the means is at most the mean of the sums if the order is at most 1 (Minkowski's
 inequality for the order `1/α`, with the two sums exchanged).
 
+* `ι`, `K`: the points, finitely many; the parts of the mean, finitely many (implicit)
+* `[Fintype ι]`, `[Fintype K]`: `ι` is finite; `K` is finite
+* `h0`, `h1`, `hp`, `hx`: `0 < α`; `α ≤ 1`; `∀ (i : ι), 0 ≤ p i`; `∀ (k : K) (i : ι), 0 ≤ x k i`
 * `α`: the order (implicit), with `h0`, `h1`: positive and at most 1
 * `p`: the weights (implicit), with `hp`: none is negative
 * `x`: finitely many families of numbers (implicit), with `hx`: no number is negative
@@ -63,6 +66,10 @@ theorem sum_meanOrder_le {α : ℝ} (h0 : 0 < α) (h1 : α ≤ 1) {p : ι → �
 /-- **merging goals does not lower the count** for an exponent `ζ ≤ 1`: the counterpart of
 `volume_jensen`.
 
+* `ι`: the points, finitely many (implicit)
+* `[Fintype ι]`: `ι` is finite
+* `h0`, `h1`, `ha`, `hv`: `0 < ζ`; `ζ ≤ 1`; `∀ (i : ι), 0 ≤ a i`; `∀ (i : ι), 0 ≤ v i`
+* `hc`: `∀ (i : ι), 0 ≤ c i`
 * `ζ`: the exponent (implicit), with `h0`, `h1`: positive and at most 1
 * `a`: the shares (implicit), with `ha`: not negative
 * `v`: the volumes (implicit), with `hv`: not negative
@@ -111,6 +118,7 @@ noncomputable def leastValue (α ζ r : ℝ) (S : Situation) : ℝ :=
 
 /-- a bound of all sums from below is a bound of the least one.
 
+* `h`: `∀ (p : S.menu.Opt → ℝ), GoalFree.IsLaw p → b ≤ GoalFree.orderSum α ζ r S p`
 * `α`, `ζ`, `r`: the order, the exponent and the discount rate
 * `S`: the situation (implicit)
 * `b`: the bound (implicit), with `h`: it holds for each law on the plans
@@ -123,6 +131,7 @@ theorem le_leastValue (α ζ r : ℝ) {S : Situation} {b : ℝ}
 
 /-- the least sum is not greater than any other one.
 
+* `hS`, `hp`: `S.Ok`; `GoalFree.IsLaw p`
 * `α`, `ζ`, `r`: the order, the exponent and the discount rate
 * `S`: the situation (implicit), with `hS`: its laws hold
 * `p`: the chances of the plans (implicit), with `hp`: a law
@@ -135,6 +144,7 @@ theorem leastValue_le (α ζ r : ℝ) {S : Situation} (hS : S.Ok) {p : S.menu.Op
 
 /-- the laws on finitely many plans are a compact set.
 
+* `[Fintype I]`: `I` is finite
 * `I`: the plans, finitely many
 
 The result is the property. -/
@@ -146,6 +156,7 @@ theorem isCompact_planLaws (I : Type) [Fintype I] : IsCompact {p : I → ℝ | I
 
 /-- the least sum is attained.
 
+* `hα`, `hζ`, `hS`: `0 < α`; `0 ≤ ζ`; `S.Ok`
 * `α`, `ζ`: the order and the exponent (implicit), with `hα`, `hζ`: positive, and not negative
 * `r`: the discount rate
 * `S`: the situation (implicit), with `hS`: its laws hold
@@ -165,6 +176,7 @@ theorem exists_leastValue {α ζ : ℝ} (hα : 0 < α) (hζ : 0 ≤ ζ) (r : ℝ
 
 /-- the least sum is positive.
 
+* `hα`, `hζ`, `hS`: `0 < α`; `0 ≤ ζ`; `S.Ok`
 * `α`, `ζ`: the order and the exponent (implicit), with `hα`, `hζ`: positive, and not negative
 * `r`: the discount rate
 * `S`: the situation (implicit), with `hS`: its laws hold
@@ -180,6 +192,11 @@ theorem leastValue_pos {α ζ : ℝ} (hα : 0 < α) (hζ : 0 ≤ ζ) (r : ℝ) {
 
 /-- what happens to the outcome later without influence does not lower the sum.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `a0`, `a1`, `z0`, `z1`: `0 < α`; `α ≤ 1`; `0 < ζ`; `ζ ≤ 1`
+* `hr`, `hS`, `hκ`, `hd`: `r ≤ 0`; `S.Ok`; `Pool.IsChannel κ`; `∀ (y : S.Out) (z : Ω), κ y z ≠ 0 →
+  S.delay y ≤ d z`
+* `hp`: `∀ (i : S.menu.Opt), 0 ≤ p i`
 * `α`, `ζ`, `r`: the order, the exponent and the discount rate (implicit), with `a0`, `a1`, `z0`,
   `z1`, `hr`: the first two are positive and at most 1, the last one is at most 0
 * `S`: the situation (implicit), with `hS`: its laws hold
@@ -239,6 +256,10 @@ theorem orderSum_le_noise {α ζ r : ℝ} (a0 : 0 < α) (a1 : α ≤ 1) (z0 : 0 
 
 /-- plans that are mixtures of the plans of another menu do not give a smaller least value.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `a0`, `a1`, `hζ`, `h`: `0 < α`; `α ≤ 1`; `0 ≤ ζ`; `M.Within L`
+* `hM`: `{ Out := Ω, fin := inst✝, menu := M, vol := v, delay := d }.Ok`
+* `hL`: `{ Out := Ω, fin := inst✝, menu := L, vol := v, delay := d }.Ok`
 * `α`, `ζ`: the order and the exponent (implicit), with `a0`, `a1`, `hζ`: the first is positive and
   at most 1, the second at least 0
 * `r`: the discount rate
@@ -274,6 +295,9 @@ theorem leastValue_within_le {α ζ : ℝ} (a0 : 0 < α) (a1 : α ≤ 1) (hζ : 
 /-- the later plans after an outcome `y`, if the plans for both situations are drawn with chances
 `P`: their chances, weighted with how much each first plan counts for `y`.
 
+* `[Fintype J]`, `[Nonempty J]`, `[Fintype (I × (Y → J))]`: `J` is finite; `J` is not empty; `(I ×
+  (Y → J))` is finite
+* `hP`, `hw`: `GoalFree.IsLaw P`; `∀ (i : I), 0 ≤ w i`
 * `I`, `Y`, `J`: the first plans, the first outcomes and the later plans, finitely many plans
   (implicit)
 * `P`: the chances of the pairs of a first plan and later plans (implicit), with `hP`: a law
@@ -304,6 +328,7 @@ theorem exists_later {I Y J : Type} [Fintype J] [Nonempty J] [Fintype (I × (Y �
 open Classical in
 /-- over two separate situations, one after the other, the least sums multiply.
 
+* `hα`, `hζ`, `hS`, `hT`: `0 < α`; `0 ≤ ζ`; `S.Ok`; `T.Ok`
 * `α`, `ζ`: the order and the exponent (implicit), with `hα`, `hζ`: positive, and not negative
 * `r`: the discount rate
 * `S`, `T`: the two situations (implicit), with `hS`, `hT`: their laws hold
@@ -346,6 +371,9 @@ theorem leastValue_andThen {α ζ : ℝ} (hα : 0 < α) (hζ : 0 ≤ ζ) (r : �
 open Classical in
 /-- after a lot that is seen the least sum is the mean of the least sums.
 
+* `[Fintype C]`: `C` is finite
+* `hα`, `hζ`, `h0`, `h1`: `0 < α`; `0 ≤ ζ`; `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`
+* `hS`: `∀ (c : C), (S c).Ok`
 * `α`, `ζ`: the order and the exponent (implicit), with `hα`, `hζ`: positive, and not negative
 * `r`: the discount rate
 * `C`: the results of the lot, finitely many (implicit)
@@ -372,6 +400,8 @@ theorem leastValue_lot {α ζ : ℝ} (hα : 0 < α) (hζ : 0 ≤ ζ) (r : ℝ) {
 /-- **every negative multiple of `log₂` of the least sum meets the four axioms that individual
 power and Klyubin's empowerment share.**
 
+* `a0`, `a1`, `z0`, `z1`: `0 < α`; `α ≤ 1`; `0 < ζ`; `ζ ≤ 1`
+* `hr`, `hk`: `r ≤ 0`; `k < 0`
 * `α`, `ζ`: the order and the exponent of the chances (implicit), with `a0`, `a1`, `z0`, `z1`:
   positive and at most 1
 * `r`: the discount rate (implicit), with `hr`: at most 0

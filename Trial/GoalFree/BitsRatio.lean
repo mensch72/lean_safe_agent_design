@@ -33,6 +33,8 @@ variable {Ω Ω' ι : Type} [Fintype Ω] [Fintype Ω'] [Fintype ι]
 
 /-- **a bound on the mean of `x` bounds the mean of `2^(θ x)` for small `θ`.**
 
+* `[Fintype ι]`: `ι` is finite
+* `hw`, `h`: `GoalFree.IsLaw w`; `∑ i, w i * x i < m`
 * `ι`: the cases, finitely many (implicit)
 * `w`: their chances (implicit), with `hw`: a probability law
 * `x`: the numbers (implicit)
@@ -83,6 +85,7 @@ theorem exists_moment {w x : ι → ℝ} (hw : IsLaw w) {m : ℝ} (h : ∑ i, w 
 
 /-- **The mean of a power of the ratio of two laws**, under the first law: `∑_y p_y (p_y / q_y)^θ`.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `θ`: the exponent, of either sign
 * `p`: the law under which the mean is taken
@@ -93,6 +96,8 @@ noncomputable def ratioMean (θ : ℝ) (p q : Ω → ℝ) : ℝ := ∑ y, p y * 
 
 /-- it is not negative.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hp`, `hq`: `∀ (y : Ω), 0 ≤ p y`; `∀ (y : Ω), 0 ≤ q y`
 * `Ω`: the outcomes, finitely many (implicit)
 * `θ`: the exponent
 * `p`, `q`: the laws (implicit), with `hp`, `hq`: not negative
@@ -104,6 +109,9 @@ theorem ratioMean_nonneg (θ : ℝ) {p q : Ω → ℝ} (hp : ∀ y, 0 ≤ p y) (
 
 /-- the mean for an outcome followed by another one, whose law may depend on the first.
 
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hp`, `hq`, `hp'`, `hq'`: `∀ (y : Ω), 0 ≤ p y`; `∀ (y : Ω), 0 ≤ q y`; `∀ (y : Ω) (z : Ω'), 0 ≤ p'
+  y z`; `∀ (z : Ω'), 0 ≤ q' z`
 * `Ω`, `Ω'`: the outcomes, finitely many (implicit)
 * `θ`: the exponent
 * `p`, `q`: the laws of the first outcome (implicit), with `hp`, `hq`: not negative
@@ -125,6 +133,7 @@ theorem ratioMean_prod (θ : ℝ) {p q : Ω → ℝ} {p' : Ω → Ω' → ℝ} {
 
 /-- the power of a ratio as a power of 2.
 
+* `hr`: `0 < r`
 * `r`: the ratio (implicit), with `hr`: positive
 * `θ`: the exponent
 
@@ -147,6 +156,8 @@ theorem two_rpow_pow (a : ℝ) (n : ℕ) : ((2 : ℝ) ^ a) ^ n = 2 ^ (a * n) := 
 /-- if the relative entropy is below `m`, the mean of the `θ`-th power of the ratio is at most
 `2^(θ m)` for small `θ`.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hp`, `hq`, `h`: `GoalFree.IsLaw p`; `∀ (y : Ω), 0 < q y`; `GoalFree.relEnt p q < m`
 * `Ω`: the outcomes, finitely many (implicit)
 * `p`, `q`: the laws (implicit), with `hp`: `p` is a probability law, `hq`: `q` is positive
 * `m`: the bound (implicit), with `h`: the relative entropy is below it
@@ -164,6 +175,9 @@ theorem exists_ratioMean {p q : Ω → ℝ} (hp : IsLaw p) (hq : ∀ y, 0 < q y)
 
 /-- relative entropy to a larger measure is smaller.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hp`, `hq`, `hc`, `h`: `∀ (y : Ω), 0 ≤ p y`; `∀ (y : Ω), 0 ≤ q y`; `GoalFree.Covers q p`; `∀ (y :
+  Ω), q y ≤ q' y`
 * `Ω`: the outcomes, finitely many (implicit)
 * `p`: the law (implicit), with `hp`: not negative
 * `q`, `q'`: the measures (implicit), with `hq`: not negative, `hc`: `q` covers `p`, `h`: `q'` is
@@ -183,6 +197,8 @@ theorem relEnt_anti {p q q' : Ω → ℝ} (hp : ∀ y, 0 ≤ p y) (hq : ∀ y, 0
 /-- **a reference that no plan exceeds by much more than Klyubin's empowerment.** It is the centre
 of the menu (`exists_center`), mixed with a small part of the uniform law.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hτ`: `M.Ok`; `0 < τ`
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: probability laws
 * `τ`: how much more (implicit), with `hτ`: positive
@@ -223,6 +239,8 @@ theorem exists_reference {M : Menu Ω} (hM : M.Ok) {τ : ℝ} (hτ : 0 < τ) :
 /-- **the same for the situation `n` times**, one after the other; the plans may look at the earlier
 outcomes.
 
+* `hS`, `q0`, `q1`, `b0`: `S.Ok`; `∀ (y : S.Out), 0 < q y`; `∑ y, q y = 1`; `0 ≤ b`
+* `h`: `∀ (i : S.menu.Opt), GoalFree.ratioMean θ (S.menu.law i) q ≤ b`
 * `S`: the situation (implicit), with `hS`: its laws
 * `q`: the reference (implicit), with `q0`: nowhere 0, `q1`: of sum 1
 * `θ`: the exponent (implicit)
@@ -259,6 +277,9 @@ theorem copies_reference {S : Situation} (hS : S.Ok) {q : S.Out → ℝ} (q0 : �
 
 /-- **the chance that a law exceeds a multiple of the reference** (Markov's inequality).
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hp`, `hq`, `hθ`, `ht`: `∀ (y : Ω), 0 ≤ p y`; `∀ (y : Ω), 0 < q y`; `0 < θ`; `0 < t`
+* `h`: `GoalFree.ratioMean θ p q ≤ t ^ θ * ε`
 * `Ω`: the outcomes, finitely many (implicit)
 * `p`: the law (implicit), with `hp`: not negative
 * `q`: the reference (implicit), with `hq`: positive

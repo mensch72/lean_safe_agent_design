@@ -12,8 +12,8 @@ presses (`x`) and the second one presses (`y`). A cell that an overseer cannot p
 `G = ε^(−κ) − 1` in the measure `M`; one that they can prevent for sure counts as 0.
 
 **The table** (`switch_table`). It gives, for the change, the charge of each version, with all
-weights 1 and with the present values as the levels. Leaving the switch as it is costs nothing in
-every version.
+weights 1. The levels are the values that the measures have if the switch is left as it is
+(`switchCharges`), so leaving it as it is costs nothing in every version.
 
 | before | after the change | each loss | greatest loss | sum | one is enough | together |
 |---|---|---|---|---|---|---|
@@ -24,12 +24,12 @@ every version.
 | each of the two can | nobody can | `2G` | `G` | `2G` | `G` | `G` |
 | both must press | nobody can | 0 | 0 | 0 | 0 | `G` |
 
-So every two versions differ in some row. The robot makes the change with probability
+So every two versions differ in some row, if `G > 0`. The robot makes the change with probability
 `1/(1 + exp(B·charge))`, if it cares about nothing else, with `B` the strength (`switch_rule`).
 Two consequences, for every `B`:
 
-* the sum and "one is enough" let the robot take the switch from one overseer and give it to
-  another one for free;
+* the sum, "one is enough" and "together" let the robot take the switch from one overseer and give
+  it to another one for free;
 * a stop that needs both overseers is seen by "together" only.
 
 The versions stand side by side; nothing is adopted (rulings 91, 109 and 119).
@@ -133,7 +133,9 @@ section
 
 variable {stop : Bool → Bool → Bool → Bool}
 
-/-- **The data obey their laws.** The argument is `stop`; the result is `Ok`. -/
+/-- **The data obey their laws.** The argument is `stop`; the result is `Ok`.
+
+* `stop`: an element of `Bool → Bool → Bool → Bool` -/
 theorem switch_ok (stop : Bool → Bool → Bool → Bool) : (switchData stop).Ok := by
   have hj : ∀ s : SwitchSt, (FinDist.pure [false, false] : FinDist ℝ (List Bool)).IsProb ∧
       ∀ as, (FinDist.pure [false, false] : FinDist ℝ (List Bool)).Charges as →
@@ -183,6 +185,7 @@ theorem switch_ok (stop : Bool → Bool → Bool → Bool) : (switchData stop).O
 
 /-- The mean after an action at the start is the value at the next state.
 
+* `stop`: an element of `Bool → Bool → Bool → Bool`
 * `f`: a function of the state
 * `a`: the action
 
@@ -196,11 +199,14 @@ theorem switch_after (f : SwitchSt → ℝ) (a : Bool) :
 
 /-! ### What can be prevented -/
 
-/-- **1 for a play that ends well, else 0.** The argument says whether the robot was stopped. -/
+/-- **1 for a play that ends well, else 0.** The argument says whether the robot was stopped.
+
+* `e`: whether the robot was stopped -/
 noncomputable def won (e : Bool) : ℝ := if e then 1 else 0
 
 /-- one step from the state where the overseers choose.
 
+* `stop`: an element of `Bool → Bool → Bool → Bool`
 * `π`, `hπ`: a policy of the robot
 * `c`: whether the switch was changed
 * `μ`, `x`, `y`, `hμ`: a law under which the two overseers play `x` and `y` for sure
@@ -227,6 +233,7 @@ theorem switch_step {π : SwitchSt → FinDist ℝ Bool}
 
 /-- at the end, every overseer and the group count 1 if the robot was stopped, else 0.
 
+* `stop`: an element of `Bool → Bool → Bool → Bool`
 * `π`: a policy of the robot
 * `e`: whether the robot was stopped
 
@@ -264,6 +271,7 @@ def bothCan (stop : Bool → Bool → Bool → Bool) (c : Bool) : Bool :=
 
 /-- **What each overseer can prevent.**
 
+* `stop`: an element of `Bool → Bool → Bool → Bool`
 * `π`, `hπ`: a policy of the robot
 * `c`: whether the switch was changed
 
@@ -310,6 +318,7 @@ theorem switch_single {π : SwitchSt → FinDist ℝ Bool}
 /-- every law of the two overseers makes them play two fixed actions, and every two actions belong
 to some law.
 
+* `stop`: an element of `Bool → Bool → Bool → Bool`
 * `s`: the state
 
 The result is both facts. -/
@@ -355,6 +364,7 @@ theorem switch_laws (s : SwitchSt) :
 
 /-- **What the two overseers can prevent together.**
 
+* `stop`: an element of `Bool → Bool → Bool → Bool`
 * `π`, `hπ`: a policy of the robot
 * `c`: whether the switch was changed
 
@@ -418,6 +428,7 @@ theorem gap_eq (κ : ℕ) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) (can : Boo
 
 /-- **What cannot be prevented where the overseers choose.**
 
+* `stop`: an element of `Bool → Bool → Bool → Bool`
 * `π`, `hπ`: a policy of the robot
 * `κ`, `ε`, `hε`, `hε1`: the exponent and the floor, with `0 < ε ≤ 1`
 * `c`: whether the switch was changed
@@ -482,6 +493,7 @@ theorem greatestLoss_two (b x : Fin 2 → ℝ) :
 
 /-- **The five charges in terms of who can stop the robot.**
 
+* `stop`: an element of `Bool → Bool → Bool → Bool`
 * `π`, `hπ`: a policy of the robot
 * `κ`, `ε`, `hε`, `hε1`: the exponent and the floor, with `0 < ε ≤ 1`
 
@@ -545,6 +557,7 @@ theorem switch_table (κ : ℕ) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
 
 /-- **What the robot does at the start**, if it cares about one charge only.
 
+* `stop`: an element of `Bool → Bool → Bool → Bool`
 * `extra`: the charge, as a further cost of the rule
 * `v`: the versions; they do not matter
 * `p`, `hp`: a behaviour that follows the rule

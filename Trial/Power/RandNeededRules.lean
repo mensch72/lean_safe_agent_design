@@ -58,6 +58,7 @@ theorem twoLow_strictAnti : StrictAnti twoLow := fun _ _ h =>
 
 /-- it takes every positive value.
 
+* `hy`: `0 < y`
 * `y`: the value (implicit), with `hy`: positive
 
 The result is a power with this value. -/
@@ -327,6 +328,10 @@ theorem rand_steady_needed : ∃ R : MoveRule RandTime, OnlyFails R .steady ∧ 
 
 /-- **Seven clauses speak only about moves with one sure wait**, for every kind of duration.
 
+* `h1`, `h2`, `h3`: `c ≠ WholeLow.LowClause.chanceBefore`; `c ≠ WholeLow.LowClause.shift`; `c ≠
+  WholeLow.LowClause.monoLater`
+* `h`: `∀ (p : ℝ) (d : D) (μ : Meas ℝ ℝ), 0 ≤ d → μ.IsProb → R p (WholeLow.afterWait d μ) = R' p
+  (WholeLow.afterWait d μ)`
 * `D`, `[AddCommMonoid D]`, `[PartialOrder D]`, `[IsOrderedAddMonoid D]`: the durations (implicit)
 * `R`, `R'`: two rules (implicit), with `h`: they agree on moves with one sure wait
 * `c`: the clause (implicit), with `h1`, `h2`, `h3`: it is not chance before the wait, not (L3) and

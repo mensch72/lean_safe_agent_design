@@ -38,6 +38,8 @@ as `domQB_addHuman_old`, with the weight `δ` of the law of the wait of every mo
 where `δ` gives no wait the weight 1: the wait of a landing in the model with the new human is
 that of the old model at the old humans' actions, so the chain rule over a round carries.
 
+* `k`: a natural number
+* `s`: the state of the model
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
   actions, the goal labels and the scalars (implicit)
 * `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and

@@ -36,6 +36,9 @@ variable {S : Responsibility.Sig} {I O K : Type} [DecidableEq I] [Field K] [Line
 
 /-- **The least likelihood of the undesired outcomes that the group can reach** in one scenario.
 
+* `[DecidableEq I]`, `[Field K]`, `[LinearOrder K]`, `[DecidablePred ε]`: equality in `I` can be
+  decided; `K` is a field; `K` is linearly ordered; it can be decided whether `ε` holds
+* `r`: a resolution of the tree
 * `S`, `I`, `O`, `K`: the labels, the players, the outcomes and the scalars (implicit)
 * `ag`, `G`: the owners of the labels and the group
 * `ε`: the undesired outcomes, a decidable set
@@ -48,6 +51,8 @@ def least (τ : Responsibility.Profile S) (t : GTree S O K) (r : Res t) : K :=
 
 /-- the risk that an act takes in one scenario, seen from the root of a tree.
 
+* `[DecidableEq I]`, `[Field K]`, `[LinearOrder K]`, `[DecidablePred ε]`: equality in `I` can be
+  decided; `K` is a field; `K` is linearly ordered; it can be decided whether `ε` holds
 * `S`, `I`, `O`, `K`, `ag`, `G`, `ε`, `τ`, `t`, `r`: as in `least`
 * `x`: the act, with the label of the move
 
@@ -59,6 +64,8 @@ def takes (τ : Responsibility.Profile S) (t : GTree S O K) (r : Res t) (x : Σ 
 /-- **The risk of an act in variant 3**: the greatest one, over all scenarios and over all nodes
 that carry its label. It is a function of the act alone.
 
+* `[DecidableEq I]`, `[Field K]`, `[LinearOrder K]`, `[DecidablePred ε]`: equality in `I` can be
+  decided; `K` is a field; `K` is linearly ordered; it can be decided whether `ε` holds
 * `S`, `I`, `O`, `K`, `ag`, `G`, `ε`: as in `least`
 * `T`: the whole tree
 * `x`: the act, with the label of the move
@@ -70,6 +77,11 @@ def riskOf (T : GTree S O K) (x : Σ y : S.Y, S.Act y) : K :=
 
 /-- it is the library's risk at every node with this label.
 
+* `[DecidableEq I]`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidablePred ε]`:
+  equality in `I` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly; it can be decided whether `ε` holds
+* `y`: a decision node (implicit)
+* `hp`: `p.subtree.label? = some y`
 * `S`, `I`, `O`, `K`, `ag`, `G`, `ε`: as in `least`
 * `T`: the whole tree (implicit)
 * `p`: a node, `y`: a label (implicit), `hp`: it is that of the node
@@ -95,6 +107,9 @@ theorem rhoDec_eq {T : GTree S O K} (p : Path T) {y : S.Y} (hp : p.subtree.label
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- a sum over the group's moves on a play whose terms read the act only.
 
+* `[DecidableEq I]`, `[Field K]`: equality in `I` can be decided; `K` is a field
+* `t`: the tree (implicit)
+* `p`: a path in the tree
 * `S`, `I`, `O`, `K`, `ag`, `G`: as in `least`
 * `f`: the term of an act
 * the unnamed arguments: a tree (implicit) and a position
@@ -129,6 +144,10 @@ theorem sum_prefixes (f : (Σ y : S.Y, S.Act y) → K) : ∀ {t : GTree S O K} (
 
 /-- **The degree of variant 3 is the sum of the risks of the group's acts.**
 
+* `[DecidableEq I]`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidablePred ε]`:
+  equality in `I` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly; it can be decided whether `ε` holds
+* `p`: a path in the tree
 * `S`, `I`, `O`, `K`, `ag`, `G`, `ε`: as in `least`
 * `T`: the tree (implicit), `p`: a position of it
 
@@ -163,6 +182,8 @@ def Under {S : Responsibility.Sig} {O K : Type} (s T : GTree S O K) : Prop :=
 omit [DecidableEq I] [Field K] [LinearOrder K] [IsStrictOrderedRing K] in
 /-- a part of a part is a part.
 
+* `T`: the tree (implicit)
+* `q`: a path in the tree
 * `S`, `O`, `K`: the labels, the outcomes and the scalars (implicit)
 * `s`: a tree (implicit)
 * the unnamed arguments: a tree (implicit), a position of it, and that `s` is a part of what
@@ -191,6 +212,9 @@ theorem Under.trans {s t T : GTree S O K} (h : Under s t) (h' : Under t T) : Und
 omit [DecidableEq I] [Field K] [LinearOrder K] [IsStrictOrderedRing K] in
 /-- a label that occurs in a part occurs in the whole.
 
+* `T`: the tree (implicit)
+* `p`: a path in the tree
+* `q`: a path in the rest of the tree
 * `S`, `O`, `K`: the labels, the outcomes and the scalars (implicit)
 * `y`: the label (implicit)
 * the unnamed arguments: a tree (implicit), a position of it, a position in what follows, and that
@@ -207,6 +231,7 @@ theorem under_occ {y : S.Y} : ∀ {T : GTree S O K} (p : Path T) (q : Path p.sub
 omit [DecidableEq I] [Field K] [LinearOrder K] [IsStrictOrderedRing K] in
 /-- a label that occurs in a part occurs in the whole.
 
+* `h`, `hy`: `Entity.Under s T`; `Responsibility.Occ y s`
 * `S`, `O`, `K`: the labels, the outcomes and the scalars (implicit)
 * `s`, `T`: the part and the whole tree (implicit), with `h`: it is a part
 * `y`: the label (implicit), `hy`: it occurs in the part
@@ -220,6 +245,11 @@ theorem Under.occ {s T : GTree S O K} (h : Under s T) {y : S.Y} (hy : Responsibi
 
 /-- the risk in a scenario reads the plans of the others where they matter.
 
+* `[DecidableEq I]`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidablePred ε]`:
+  equality in `I` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly; it can be decided whether `ε` holds
+* `x`: an element of `(y : S.Y) × S.Act y`
+* `h`: `∀ (y : S.Y), Responsibility.Occ y s → τ y = τ' y`
 * `S`, `I`, `O`, `K`, `ag`, `G`, `ε`: as in `least`
 * `τ`, `τ'`: the plans of the others (implicit)
 * `s`: the tree (implicit), `h`: the plans agree at every label that occurs there
@@ -237,6 +267,10 @@ theorem takes_congr {τ τ' : Responsibility.Profile S} {s : GTree S O K}
 
 /-- no scenario and no node shows more than the risk of the act.
 
+* `[DecidableEq I]`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidablePred ε]`:
+  equality in `I` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly; it can be decided whether `ε` holds
+* `h`, `hl`: `Entity.Under s T`; `s.label? = some x.fst`
 * `S`, `I`, `O`, `K`, `ag`, `G`, `ε`: as in `least`
 * `s`, `T`: a tree and the whole tree (implicit), `h`: the first is a part of the second
 * `x`: the act (implicit), `hl`: the part begins with a move of its label
@@ -266,6 +300,10 @@ theorem takes_le_riskOf {s T : GTree S O K} (h : Under s T) {x : Σ y : S.Y, S.A
 
 /-- some scenario at some node shows the risk of the act.
 
+* `[DecidableEq I]`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidablePred ε]`:
+  equality in `I` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly; it can be decided whether `ε` holds
+* `hx`: `Responsibility.Occ x.fst T`
 * `S`, `I`, `O`, `K`, `ag`, `G`, `ε`: as in `least`
 * `T`: the whole tree (implicit)
 * `x`: the act (implicit), `hx`: its label occurs
@@ -288,6 +326,10 @@ theorem exists_takes {T : GTree S O K} {x : Σ y : S.Y, S.Act y} (hx : Responsib
 /-- a member's act raises the least likelihood by at most its risk in the scenario, and by exactly
 this if its label does not come again.
 
+* `[DecidableEq I]`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidablePred ε]`:
+  equality in `I` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly; it can be decided whether `ε` holds
+* `hz`: `ag z ∈ G`
 * `S`, `I`, `O`, `K`, `ag`, `G`, `ε`, `τ`: as in `least`
 * `z`: the label (implicit), `hz`: it is the group's
 * `v`, `r`: what follows each act, and a resolution

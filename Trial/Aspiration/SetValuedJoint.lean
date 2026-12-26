@@ -136,6 +136,9 @@ theorem exists_step_of_mem_feas [IsStrictOrderedRing K] [WaitWF D] (hG : G.WF)
 feasible points at finitely many states is the weighted sum of the values of one state policy of
 the free movers, if the factors are non-negative and the pre-event states determine the source.
 
+* `n`: the bound on the rank
+* `d`: an element of `FinDist K X`
+* `f`: a value for each state
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of `G`
 * `V`: the vectors of values
 * `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`, `[IsStrictOrderedRing K]`: the

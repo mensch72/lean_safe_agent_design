@@ -34,6 +34,7 @@ variable {Ω : Type} [Fintype Ω]
 /-- **the note's metric for goals that read the own act and the landing.** Each act has the volume
 1, so that the pair has the volume of its landing.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the landings (implicit), finitely many
 * `ζ`: the exponent
 * `w`: the volume of each landing
@@ -46,6 +47,7 @@ noncomputable def noteActs (ζ : ℝ) (w t : Ω → ℝ) (M : Menu Ω) : ℝ :=
 
 /-- **what one act adds to the count** if goals read acts: the sum over its landings.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the landings (implicit), finitely many
 * `ζ`: the exponent
 * `w`, `t`: the volumes and the discount factors of the landings
@@ -56,6 +58,10 @@ noncomputable def actShare (ζ : ℝ) (w t p : Ω → ℝ) : ℝ := ∑ y, w y ^
 
 /-- **the count adds up over the acts.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `t`: a number for each outcome (implicit)
+* `ht`, `hM`: `∀ (y : Ω), 0 ≤ t y`; `M.Ok`
 * `ζ`: the exponent
 * `w`: the volumes, `t`: the discount factors, with `ht`: not negative
 * `M`: the menu, with `hM`: its options are probability laws
@@ -69,6 +75,10 @@ theorem count_acts (ζ : ℝ) (w : Ω → ℝ) {t : Ω → ℝ} (ht : ∀ y, 0 �
 
 /-- power ranks menus by what their acts add.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`, `hM`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y`; `M.Ok`
+* `hL`: `L.Ok`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: not negative
@@ -91,6 +101,9 @@ theorem acts_le_iff {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ y, 0 
 
 /-- an act adds something.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hw`, `ht`, `hp`: `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y`; `(Pool.Menu.single p).Ok`
 * `ζ`: the exponent
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: positive
@@ -109,6 +122,7 @@ theorem actShare_pos (ζ : ℝ) {w t p : Ω → ℝ} (hw : ∀ y, 0 < w y) (ht :
 omit [Fintype Ω] in
 /-- a sum over the options after one more option.
 
+* `Ω`: the outcomes (implicit)
 * `M`: the menu
 * `p`: the new option
 * `f`: what is added up, a function of the law
@@ -124,6 +138,7 @@ theorem sum_add_law (M : Menu Ω) (p : Ω → ℝ) (f : (Ω → ℝ) → ℝ) :
 /-- **the same new option does not change which of two menus gives more power**: neither menu has
 the option yet.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -137,6 +152,7 @@ def AxiomCommonOption (X : Menu Ω → ℝ) : Prop := ∀ (M L : Menu Ω) (p : �
 which the option opens something new: it leads for sure to an outcome that neither menu can reach.
 For any new option it is `AxiomCommonOption`.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -150,6 +166,7 @@ omit [Fintype Ω] in
 open Classical in
 /-- **a menu without one of its options.**
 
+* `h`: `∃ j, j ≠ i`
 * `Ω`: the outcomes (implicit)
 * `M`: the menu
 * `i`: the option that is taken away, with `h`: there is another one
@@ -161,6 +178,9 @@ noncomputable def Menu.drop (M : Menu Ω) (i : M.Opt) (h : ∃ j, j ≠ i) : Men
 
 /-- without one option the others are still probability laws.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `h`: `M.Ok`; `∃ j, j ≠ i`
 * `M`: the menu, with `hM`: its options are probability laws
 * `i`: the option that is taken away, with `h`: there is another one
 
@@ -171,6 +191,7 @@ theorem ok_drop {M : Menu Ω} (hM : M.Ok) (i : M.Opt) (h : ∃ j, j ≠ i) : (M.
 /-- **in every menu with two options or more, some option is not redundant**: without it power is
 lower. The options have different laws.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -180,6 +201,9 @@ def AxiomFlexibility (X : Menu Ω → ℝ) : Prop := ∀ M : Menu Ω, M.Ok → F
 
 /-- the axiom for all new options gives the one for options that open a new outcome.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `H`: `Pool.AxiomCommonOption X`
 * `X`: the metric, with `H`: it meets the axiom for all new options
 
 The result is the axiom. -/
@@ -193,6 +217,9 @@ theorem AxiomCommonOption.newOutcome {X : Menu Ω → ℝ} (H : AxiomCommonOptio
 /-- **with the own act in the waypoint, a common new option changes no comparison**: it adds the
 same amount to both counts.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: not negative
@@ -206,6 +233,8 @@ theorem acts_commonOption {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀
 /-- **with the own act in the waypoint, a second copy of an option adds power**: the copy is a new
 act with goals of its own.
 
+* `[Fintype Ω]`, `[Nonempty Ω]`: `Ω` is finite; `Ω` is not empty
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y`
 * `Ω`: the landings, at least one
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
@@ -222,6 +251,9 @@ theorem acts_not_copy [Nonempty Ω] {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ}
 
 /-- **with the own act in the waypoint, no option is redundant**: each act has goals of its own.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: positive
@@ -245,6 +277,9 @@ theorem acts_flexibility {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ 
 /-- **a common option that opens a new outcome changes no comparison of the note's metric**: it adds
 the weight of this outcome to both counts.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y ∧ t y ≤ 1`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: between 0 and 1
@@ -277,6 +312,7 @@ theorem note_newOutcome {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ y
 exponent and two outcomes of equal volume and time: a new lottery that leads mostly to one outcome
 helps a human who has only the other one.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the negation. -/
@@ -317,6 +353,9 @@ theorem note_not_commonOption {ζ : ℝ} (hζ : 0 < ζ) :
 in the menu of the three even lotteries over two of them, each outcome is reached equally well by
 two options. This is so for every exponent and all volumes and times.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `t`: a number for each outcome (implicit)
+* `h`, `ht`: `2 < Fintype.card Ω`; `∀ (y : Ω), 0 ≤ t y`
 * `Ω`: the outcomes, with `h`: more than two
 * `ζ`: the exponent
 * `w`: the volumes, `t`: the discount factors, with `ht`: not negative
@@ -369,6 +408,9 @@ theorem note_not_flexibility (h : 2 < Fintype.card Ω) (ζ : ℝ) (w : Ω → �
 /-- **up to two outcomes, some option of every menu is not redundant** if goals read the landing
 only: the option that reaches one of the outcomes best is the only one that does.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `h`, `hζ`, `hw`, `ht`: `Fintype.card Ω ≤ 2`; `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y ∧
+  t y ≤ 1`
 * `Ω`: the outcomes, with `h`: at most two
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive

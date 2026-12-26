@@ -28,6 +28,9 @@ number that is read there, that a hand-over does not change it on average, and t
 rises on average by `ℓ(s,a)`. Then the mean of the number at the end is its value at the start plus
 the expected sum of `ℓ`.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
 * `hN`: the laws of the data
 * `p`, `hp`: a policy that gives laws on the menus
 * `f`, `e`: the function, and the number that is read at the end
@@ -69,6 +72,10 @@ variable {B Γ Θ : Type} {D : HierProposal H A Ar B Γ Θ ι St}
 first reading: over the whole play the chance of harm under a policy exceeds the least chance that
 the robot could reach by exactly this sum. It holds for every policy.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, the players' actions, the robot's actions,
+  the names of the models, the states of each model, what the overseer can do, the goals that the
+  principal may have at present, the types that the principal may have (implicit)
+* `D`: the data of the rule on the hierarchy (implicit)
 * `hD`: the laws of the data
 * `p`, `hp`: a policy that gives laws on the menus
 * `s`: the situation

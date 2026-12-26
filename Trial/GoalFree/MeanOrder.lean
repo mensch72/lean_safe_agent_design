@@ -29,6 +29,7 @@ variable {X : Situation → ℝ} {β β' : ℝ}
 
 /-- **the free choice between two sure outcomes of volume 1 is worth one bit**, if options add up.
 
+* `hX`, `ho`: `GoalFree.AxiomsShared X`; `GoalFree.AxiomOptionsAdd X`
 * `X`: the metric (implicit), with `hX`: the shared axioms, `ho`: options add up
 
 The result is the equation. -/
@@ -94,6 +95,8 @@ outcome is accepted with the chance `1/K`, whatever the plan is, so this is at l
 have the whole choice with the chance `1/K` only. Accepting or rejecting is worth at most one bit.
 For an order above 1 the mean gives the small chance of a very large choice more than that.
 
+* `hX`, `ho`, `hm`: `GoalFree.AxiomsShared X`; `GoalFree.AxiomOptionsAdd X`;
+  `GoalFree.AxiomSeenLotMean β X`
 * `X`: the metric (implicit), with `hX`: the shared axioms, `ho`: options add up
 * `β`: the order (implicit), with `hm`: the metric takes this mean after a lot that is seen
 
@@ -177,6 +180,8 @@ theorem order_le_one (hX : AxiomsShared X) (ho : AxiomOptionsAdd X) (hm : AxiomS
 /-- the value of a fair lot between one sure outcome (0 bits) and a free choice between two (1 bit),
 if the metric takes the mean of order `β`.
 
+* `hX`, `ho`, `hm`: `GoalFree.AxiomsShared X`; `GoalFree.AxiomOptionsAdd X`;
+  `GoalFree.AxiomSeenLotMean β X`
 * `X`: the metric (implicit), with `hX`: the shared axioms, `ho`: options add up
 * `β`: the order (implicit), with `hm`: the metric takes this mean after a lot that is seen
 
@@ -193,6 +198,8 @@ theorem fairLot_mean (hX : AxiomsShared X) (ho : AxiomOptionsAdd X) (hm : AxiomS
 
 /-- the same value, if the metric takes the mean in bits: half a bit.
 
+* `hX`, `ho`, `hm`: `GoalFree.AxiomsShared X`; `GoalFree.AxiomOptionsAdd X`;
+  `GoalFree.AxiomSeenLotBits X`
 * `X`: the metric (implicit), with `hX`: the shared axioms, `ho`: options add up, `hm`: after a lot
   that is seen it takes the mean in bits
 
@@ -208,6 +215,7 @@ theorem fairLot_bits (hX : AxiomsShared X) (ho : AxiomOptionsAdd X) (hm : AxiomS
 
 /-- the mean of order `β` of the numbers 1 and 2 grows strictly with the order.
 
+* `h0`, `h`, `hx`: `0 < β`; `β < β'`; `2 ^ (β * x) = (2 ^ β + 1) / 2`
 * `β`, `β'`: the orders (implicit), with `h0`: positive, `h`: the second is larger
 * `x`: the mean of order `β`, in bits (implicit), with `hx`: the equation for it
 
@@ -233,6 +241,7 @@ theorem fairMean_lt (h0 : 0 < β) (h : β < β') {x : ℝ} (hx : (2 : ℝ) ^ (β
 
 /-- the mean of order `β ≠ 0` of the numbers 1 and 2 is not their geometric mean.
 
+* `h0`: `β ≠ 0`
 * `β`: the order (implicit), with `h0`: not 0
 
 The result is the inequality. -/
@@ -252,6 +261,9 @@ theorem fairMean_bits_lt (h0 : β ≠ 0) : (2 : ℝ) ^ (β * (1 / 2)) < (2 ^ β 
 /-- **a metric takes the mean of at most one positive order** after a lot that is seen, if options
 add up.
 
+* `hX`, `ho`, `h0`, `h0'`: `GoalFree.AxiomsShared X`; `GoalFree.AxiomOptionsAdd X`; `0 < β`; `0 <
+  β'`
+* `h`, `h'`: `GoalFree.AxiomSeenLotMean β X`; `GoalFree.AxiomSeenLotMean β' X`
 * `X`: the metric (implicit), with `hX`: the shared axioms, `ho`: options add up
 * `β`, `β'`: the orders (implicit), with `h0`, `h0'`: positive, `h`, `h'`: the metric takes both
   means
@@ -266,6 +278,9 @@ theorem order_unique (hX : AxiomsShared X) (ho : AxiomOptionsAdd X) (h0 : 0 < β
 
 /-- **and not the mean in bits as well.**
 
+* `hX`, `ho`, `h0`, `h`: `GoalFree.AxiomsShared X`; `GoalFree.AxiomOptionsAdd X`; `β ≠ 0`;
+  `GoalFree.AxiomSeenLotMean β X`
+* `hb`: `GoalFree.AxiomSeenLotBits X`
 * `X`: the metric (implicit), with `hX`: the shared axioms, `ho`: options add up
 * `β`: the order (implicit), with `h0`: not 0, `h`: the metric takes this mean, `hb`: and the mean
   in bits

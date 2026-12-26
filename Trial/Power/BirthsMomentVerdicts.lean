@@ -88,6 +88,7 @@ theorem not_emptyNotBest_top (Φ : Version) : ¬ AxiomEmptyNotBest (fun _ => ⊤
 /-- **The total grows without bound as the last humans disappear**, whatever power they have. So the
 value of the empty population that continues the formula is `−(1/ξ) log₂ 0 = ⊤`.
 
+* `ξ`: the exponent (implicit)
 * `hξ`: the exponent is positive
 * `N`, `x`: the number of all humans, and the power of those who live
 
@@ -122,6 +123,7 @@ theorem total_cons_lt (hξ : 0 < ξ) {N ω x : ℝ} {m : Population ℝ} (h : Fi
 
 /-- **The table of the total.**
 
+* `ξ`: the exponent (implicit)
 * `hξ`: the exponent is positive
 
 The result is the conjunction of the verdicts, in the order of the table above. -/
@@ -176,6 +178,8 @@ structure LevelTable (c : ℝ) (Φ : Version) : Prop where
 
 /-- the table for every version that ranks by the critical level `c`.
 
+* `ξ`: the exponent (implicit)
+* `Φ`: an element of `Births.Version`
 * `hξ`: the exponent is positive
 * `c`: the level (implicit)
 * `hc`: it is at least 0
@@ -200,6 +204,7 @@ theorem RanksBy.table (hξ : 0 < ξ) {c : ℝ} (hc : 0 ≤ c) (h : RanksBy ξ (l
 
 /-- **The table of the critical level `c`.**
 
+* `ξ`: the exponent (implicit)
 * `hξ`: the exponent is positive
 * `c`: the level (implicit)
 * `hc`: it is at least 0
@@ -216,6 +221,7 @@ theorem level_verdicts (hξ : 0 < ξ) {c : ℝ} (hc : 0 ≤ c) : LevelTable c (v
 /-- **The table of "all"**, with the dead and the unborn at the power `z`: it is the table of the
 critical level `z`.
 
+* `ξ`: the exponent (implicit)
 * `hξ`: the exponent is positive
 * `z`: the power of a human who does not live (implicit)
 * `hz`: it is at least 0
@@ -234,6 +240,7 @@ theorem all_verdicts (hξ : 0 < ξ) {z : ℝ} (hz : 0 ≤ z) : LevelTable z (vAl
 
 /-- **The critical level and the list (P1) to (P5)**: it breaks (P3) and (P5) and meets the others.
 
+* `ξ`: the exponent (implicit)
 * `hξ`: the exponent is positive
 * `c`: the level (implicit)
 * `hc`: it is at least 0
@@ -261,6 +268,7 @@ theorem level_aggAxioms (hξ : 0 < ξ) {c : ℝ} (hc : 0 ≤ c) (N : ℝ) : Axio
 
 /-- "All" breaks (P3), also on the populations that fit.
 
+* `ξ`: the exponent (implicit)
 * `hξ`: the exponent is positive
 * `z`: the power of a human who does not live (implicit)
 * `hz`: it is at least 0
@@ -273,6 +281,7 @@ theorem all_not_ratio (hξ : 0 < ξ) {z : ℝ} (hz : 0 ≤ z) : ¬ ∀ (N t : �
 /-- "All" breaks (P5) if more than one human is counted: one living human with the power `z` does
 not have this power as the value.
 
+* `ξ`: the exponent (implicit)
 * `hξ`: the exponent is positive
 * `z`, `N`: the power of a human who does not live, and the number of all humans (implicit)
 * `hN`: more than one human is counted

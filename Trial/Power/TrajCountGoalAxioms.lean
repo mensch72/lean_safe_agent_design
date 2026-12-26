@@ -67,6 +67,7 @@ theorem GoalFamily.HasIntegral.exists_support {M V : Type} [AddCommMonoid V]
 /-- the difference of two integrals is the sum of the differences over the goals where the
 integrands differ.
 
+* `hD`: `∀ g ∈ D, 𝒢.carrier g`
 * `Γ`, `A`, `M`: the labels, the aims and the meanings
 * `𝒢`, `f`, `f'`, `v`, `v'`: the goal family, two integrands and their integrals (implicit)
 * `h`, `h'`: `v` and `v'` are the integrals
@@ -94,6 +95,7 @@ theorem GoalFamily.HasIntegral.sub_eq_sum {M : Type} {𝒢 : GoalFamily Γ A M} 
 
 /-- the contribution of a goal is strictly increasing in its capability.
 
+* `hζ`, `hμ`, `hc`, `h`: `0 < ζ`; `0 < μ`; `0 ≤ c`; `c < c'`
 * `ζ`: the exponent (implicit), `hζ`: `0 < ζ`
 * `μ`: the volume (implicit), `hμ`: `0 < μ`
 * `c`, `c'`: the capabilities (implicit), `hc`: `0 ≤ c`, `h`: `c < c'`
@@ -106,6 +108,7 @@ theorem goalContributionReal_lt {ζ μ c c' : ℝ} (hζ : 0 < ζ) (hμ : 0 < μ)
 
 /-- a common factor of the capability leaves the contribution as its power.
 
+* `hμ`, `hγ`, `hc`: `0 < μ`; `0 ≤ γ`; `0 ≤ c`
 * `ζ`, `μ`: the exponent and the volume (implicit), `hμ`: `0 < μ`
 * `γ`, `c`: the factor and the capability (implicit), `hγ`: `0 ≤ γ`, `hc`: `0 ≤ c`
 
@@ -118,6 +121,7 @@ theorem goalContributionReal_scale {ζ μ γ c : ℝ} (hμ : 0 < μ) (hγ : 0 �
 
 /-- a power with exponent above 1 lies above its tangents.
 
+* `hζ`, `hx`, `hy`, `hxy`: `1 < ζ`; `0 ≤ x`; `0 ≤ y`; `x ≠ y`
 * `ζ`: the exponent (implicit), `hζ`: `1 < ζ`
 * `x`, `y`: two points (implicit), `hx`, `hy`: they are not negative, `hxy`: they differ
 
@@ -138,6 +142,8 @@ theorem rpow_tangent_lt {ζ x y : ℝ} (hζ : 1 < ζ) (hx : 0 ≤ x) (hy : 0 ≤
 
 /-- a transfer of capability towards the goal with the higher density raises the contributions.
 
+* `hζ`, `hμ`, `hμ'`, `hδ`: `1 < ζ`; `0 < μ`; `0 < μ'`; `0 < δ`
+* `hx`, `hy`: `0 ≤ x - δ`; `0 ≤ y`
 * `ζ`: the exponent (implicit), `hζ`: `1 < ζ`
 * `μ`, `μ'`: the volumes (implicit), `hμ`, `hμ'`: they are positive
 * `x`, `y`, `δ`: the capabilities and the transfer (implicit), `hδ`: `0 < δ`, `hx`: `0 ≤ x - δ`,
@@ -178,6 +184,7 @@ theorem goalContributionReal_transfer_lt {ζ μ μ' x y δ : ℝ} (hζ : 1 < ζ)
 
 /-- the order of two powers on the scale `lam > 0` is the order of the counts.
 
+* `hv`, `hv'`: `0 < v`; `0 < v'`
 * `lam`, `v`, `v'`: the scale factor and the counts (implicit)
 * `hlam`: `0 < lam`, `hv`, `hv'`: the counts are positive
 
@@ -195,6 +202,9 @@ power**, nor do further goals of capability 0 in the second set, for any two goa
 the weighted form of (I1), and (I4).  Every goal of the first set needs a partner in the second,
 also a goal of capability 0.
 
+* `hζ`: `0 < ζ`
+* `hf`: `∀ (g : Γ), 𝒢.carrier g → 𝒢'.carrier (f g) ∧ 𝒢'.volume (f g) = 𝒢.volume g ∧ C' (f g) = C g`
+* `hinj`: `∀ (g₁ g₂ : Γ), 𝒢.carrier g₁ → 𝒢.carrier g₂ → f g₁ = f g₂ → g₁ = g₂`
 * `X`, `Γ`, `A`, `X'`, `Γ'`, `A'`: the states, the goal labels and the aims of the two goal sets
 * `𝒢`, `𝒢'`: the goal sets (implicit)
 * `lam`, `ζ`: the scale factor and the exponent (implicit), `hζ`: `0 < ζ`
@@ -277,6 +287,7 @@ omit hζ hμ in
 /-- the order of two powers follows from the terms: if term by term the difference of the second
 pair is `r > 0` times that of the first pair, the two pairs have the same order.
 
+* `hr`: `0 < r`
 * `X`, `Γ`, `A`, `𝒢`, `lam`, `ζ`, `hlam`: as in `GoalSet.IsIndividualPowerReal.lt_of_le`
 * `C₁`, `C₂`, `D₁`, `D₂`, `i₁`, `i₂`, `j₁`, `j₂`: the capabilities and the powers (implicit)
 * `h₁`, `h₂`, `k₁`, `k₂`: these are the values of power
@@ -323,6 +334,7 @@ omit hlam hμ in
 /-- **(I2), continuity**, for a goal set with volumes: power is continuous in the capability of one
 goal while the others stay.
 
+* `h`, `hg`, `hε`: `𝒢.IsIndividualPowerReal lam ζ C i`; `𝒢.carrier g₀`; `0 < ε`
 * `X`, `Γ`, `A`, `𝒢`, `lam`, `ζ`: as in `GoalSet.IsIndividualPowerReal.lt_of_le` (implicit)
 * `hζ`: `0 < ζ`
 * `C`, `i`: the capabilities and the value of power (implicit), `h`: `i` is the value of power
@@ -357,6 +369,7 @@ omit hζ in
 /-- **In place of (I5)**, for a goal set with positive volumes: a transfer of capability from a goal
 to one with at least the same density of capability `C(g)/μ(g)` raises power, for `ζ > 1`.
 
+* `hg`, `hg'`, `hne`, `hδ`: `𝒢.carrier g`; `𝒢.carrier g'`; `g ≠ g'`; `0 < δ`
 * `X`, `Γ`, `A`, `𝒢`, `lam`, `ζ`, `hlam`, `hμ`: as in `GoalSet.IsIndividualPowerReal.lt_of_le`
 * `hζ`: `1 < ζ`
 * `C`, `C'`, `i`, `i'`: the capabilities and the values of power (implicit)

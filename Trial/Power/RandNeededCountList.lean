@@ -69,6 +69,7 @@ theorem timeCount_needed (a : TimeCountClause) :
 of the note, one bit more for everybody breaks only the axiom that there is no power without a
 waypoint; twice the power breaks only the axiom that halving a chance costs one bit.
 
+* `hζ`: `0 < ζ`
 * `ζ`, `ω`: the exponent and the discount rate of the count (implicit), with `hζ`: `0 < ζ`
 * `R`, `Ψ`: the other two functions, which play no role
 

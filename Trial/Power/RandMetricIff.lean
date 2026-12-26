@@ -29,6 +29,7 @@ variable {H A Ar ι : Type} {St : ι → Type} {Hy : Hierarchy ℝ RandTime H A 
 
 /-- the term of a waypoint is not negative.
 
+* `hw`, `hq`: `0 ≤ w`; `0 ≤ q`
 * `ζ`: the exponent
 * `w`, `q`: the volume and the capability, not negative
 
@@ -38,6 +39,8 @@ theorem termReal_nonneg' (ζ w q : ℝ) (hw : 0 ≤ w) (hq : 0 ≤ q) : 0 ≤ te
 
 /-- the note's count is at least 1.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `Hy`, `Vbar`: the hierarchy and the counts at its edge (implicit)
 * `hC`: it is in the class
 * `ζ`: the exponent
@@ -54,6 +57,9 @@ theorem TimeClass.one_le_count (hC : TimeClass ι St Hy Vbar) (ζ : ℝ) {ω p�
 
 /-- **The data at a situation are good.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `e`: data about the time
 * `Hy`, `Vbar`: the hierarchy and the counts at its edge (implicit)
 * `hC`: it is in the class
 * `p₀`: the yardstick (implicit)
@@ -88,6 +94,8 @@ theorem TimeClass.good_timeData (hC : TimeClass ι St Hy Vbar) {p₀ : ℝ} (hp 
 
 /-- **The data at a situation read the count only at later situations.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `Hy`: the hierarchy (implicit)
 * `hl`: its ranks are lawful
 * `p₀`, `h`: the yardstick and the player
@@ -110,6 +118,8 @@ theorem Hierarchy.timeData_congr (hl : Hy.Lawful) (p₀ : ℝ) (h : H) {V V' : S
 
 /-- **The note's count is a function of the data.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `Hy`, `Vbar`: the hierarchy and the counts at its edge (implicit)
 * `hC`: it is in the class
 * `ζ`: the exponent
@@ -152,6 +162,8 @@ theorem Hierarchy.count_eq_timeCount (hC : TimeClass ι St Hy Vbar) (ζ : ℝ) {
 
 /-- **The note's count follows `timeCount`.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `Hy`, `Vbar`: the hierarchy and the counts at its edge (implicit)
 * `hC`: it is in the class
 * `ζ`: the exponent
@@ -168,6 +180,8 @@ theorem TimeClass.countFollows (hC : TimeClass ι St Hy Vbar) (ζ : ℝ) {ω p�
 
 /-- **A count that follows a function of the data is determined.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `Hy`, `Vbar`: the hierarchy and the counts at its edge (implicit)
 * `hC`: it is in the class
 * `p₀`: the yardstick (implicit)
@@ -289,6 +303,7 @@ theorem powerAxioms_levelI {ζ ω : ℝ} (hζ : 0 < ζ) :
 at the edge it is the given value, elsewhere it is `lowRuleUnit` of the present power and of the
 joint law of the time and of the later value.
 
+* `[AddCommMonoid D]`, `[PartialOrder D]`: the elements of `D` can be added; `D` is ordered
 * `D`, `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `Hy`: the hierarchy (implicit)
 * `hT`: its ranks are lawful, its data are sound, and no duration is negative

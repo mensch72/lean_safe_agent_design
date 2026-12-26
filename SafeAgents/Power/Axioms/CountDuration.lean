@@ -205,6 +205,7 @@ theorem firstTheoremCountDuration : FirstTheoremCountDuration := by
 /-- **The case `a = 1`**: with (a) and (b) for `a = 1`, `δ > 0` monotone or antitone and `c`
 monotone on `[0, ∞)`, `δ(d) = 1` and `c(d) = d` for `d ≥ 0` (the limit of D-t at `a = 1`).
 
+* `d`: the wait
 * `c`, `δ`: as in `durRule` (implicit)
 * `ζ`: the exponent (implicit)
 * `hpos`: `δ > 0` on `[0, ∞)`

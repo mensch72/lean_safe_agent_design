@@ -87,6 +87,7 @@ variable {M : RoundModel n St Ar Ah Γ ℝ}
 
 /-- every aimed policy of such a record charges menu actions only.
 
+* `hr`: `IsPolicy M.robotMenu πr`
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `F`, `M`, `H`, `h`: as in `HumanModel.ReadsRound` (implicit)
 * `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality
 * `hH`: the record reads `M` for `h`
@@ -106,6 +107,7 @@ theorem HumanModel.ReadsRound.onMenu (hH : HumanModel.ReadsRound M H h)
 
 /-- the closed policies of the image are policies at the draws, for every state aimed at.
 
+* `hr`, `hh`: `IsPolicy M.robotMenu πr`; `∀ (i : Fin n), IsPolicy (M.humanMenu i) (πh i)`
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `F`, `M`, `H`, `h`: as in `HumanModel.ReadsRound` (implicit)
 * `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality
 * `hH`: the record reads `M` for `h`
@@ -135,6 +137,7 @@ theorem HumanModel.ReadsRound.isPolicyAtDraws (hH : HumanModel.ReadsRound M H h)
 the state `a` is the discount of one round times the probability of `a` under the law of the next
 state of `M` for the goal that `a` stands for; it is 0 at a terminal state.
 
+* `hδ`: `δ WaitLaw.none = 1`
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `F`, `M`, `H`, `h`: as in `HumanModel.ReadsRound` (implicit)
 * `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality
 * `hH`: the record reads `M` for `h`
@@ -192,6 +195,7 @@ theorem HumanModel.ReadsRound.isChild_of_ne_zero (hH : HumanModel.ReadsRound M H
 /-- **The step capability towards a successor** is the discount of one round times the aim
 probability of the Round model.
 
+* `hc`: `M.IsChild s c`
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `F`, `M`, `H`, `h`: as in `HumanModel.ReadsRound` (implicit)
 * `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality
 * `hH`, `hM`, `δ`, `hδ`, `πr`, `hr`, `πh`: as in `HumanModel.ReadsRound.aimStep_eq`
@@ -231,6 +235,10 @@ state and positive masses, the weighted trajectory count of the plan's Section 5
 under a record that reads the model, is at the start of every round the weighted count of step (g),
 `V(s) = 1 + ∑_c (Ψ(c)/p₀)^(1−ζ) · (a · q_h(c | s))^ζ · V(c)`, with `a` the discount of one round.
 
+* `πh`: an element of `Fin n → St → FinDist ℝ Ah`
+* `hS`, `hΨ`, `hδ`, `hδ0`: `M.SingletonGoals`; `∀ (s : St), 0 < M.mass s`; `δ WaitLaw.none = 1`; `0
+  ≤ δ (WaitLaw.fixed 1)`
+* `hr`, `hp₀`, `hζ`: `IsPolicy M.robotMenu πr`; `0 < p₀`; `0 < ζ`
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `F`, `M`, `H`, `h`: as in `HumanModel.ReadsRound` (implicit)
 * `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality
 * `hH`: the record reads `M` for `h`

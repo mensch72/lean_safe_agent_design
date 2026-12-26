@@ -37,6 +37,8 @@ variable {σ : Type*} [Outlook σ] {X : σ → ℝ}
 
 /-- **For a positive exponent there is no compensation**, whatever the metric for one human is.
 
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `hξ`, `h₀`: `0 < ξ`; `GoalFree.Outlook.Ok S₀`
 * `σ`: the kind of outlook (implicit)
 * `ξ`: the exponent (implicit), with `hξ`: positive
 * `X`: the metric for one human
@@ -50,6 +52,8 @@ theorem peoplePower_noComp {ξ : ℝ} (hξ : 0 < ξ) (X : σ → ℝ) {S₀ : σ
 
 /-- the sum of a positive number for each player of a group is positive.
 
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `hm`, `hf`: `GoalFree.IsPeople m`; `∀ q ∈ m, 0 < f q`
 * `σ`: the kind of outlook (implicit)
 * `m`: the group (implicit), with `hm`
 * `f`: the number of a player (implicit), with `hf`: positive
@@ -66,6 +70,8 @@ theorem IsPeople.sum_pos {m : Multiset (ℝ × σ)} (hm : IsPeople m) {f : ℝ �
 
 /-- **The axiom on splitting a player cannot be left out**: count players instead of humans.
 
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `ho`: `GoalFree.Outlook.AxiomOneAfterOther X`
 * `σ`: the kind of outlook (implicit)
 * `X`: the metric for one human (implicit), with `ho`: the powers of two unrelated outlooks add up
 * `hv`: every number from 0 on is the power of a sound outlook
@@ -119,6 +125,8 @@ theorem people_split_needed (ho : Outlook.AxiomOneAfterOther X)
 
 /-- **The axiom on a further player cannot be left out**: let the exponent be the number of humans.
 
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `ho`: `GoalFree.Outlook.AxiomOneAfterOther X`
 * `σ`: the kind of outlook (implicit)
 * `X`: the metric for one human (implicit), with `ho`: the powers of two unrelated outlooks add up
 * `hv`: every number from 0 on is the power of a sound outlook
@@ -189,6 +197,8 @@ theorem people_separable_needed (ho : Outlook.AxiomOneAfterOther X)
 /-- **The axiom on a common further outlook cannot be left out**: add up another lack of power over
 the humans, `2^(−X) + 4^(−X)`.
 
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `ho`: `GoalFree.Outlook.AxiomOneAfterOther X`
 * `σ`: the kind of outlook (implicit)
 * `X`: the metric for one human (implicit), with `ho`: the powers of two unrelated outlooks add up
 * `hv`: every number from 0 on is the power of a sound outlook
@@ -254,6 +264,8 @@ theorem people_alike_needed (ho : Outlook.AxiomOneAfterOther X)
 
 /-- **"No compensation" cannot be left out**: take the exponent −1.
 
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `ho`: `GoalFree.Outlook.AxiomOneAfterOther X`
 * `σ`: the kind of outlook (implicit)
 * `X`: the metric for one human (implicit), with `ho`: the powers of two unrelated outlooks add up
 * `hv`: every number from 0 on is the power of a sound outlook

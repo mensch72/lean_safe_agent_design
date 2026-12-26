@@ -83,6 +83,10 @@ theorem robots_stepLaw (M : RoundModel n St (List B) Ah Γ ℝ) (π : Fin m → 
 on 𝒟₁ is N2, with one `a` and one `ζ`, on every model of 𝒟₁ whose robot's menu is the joint menu of
 `m` robots, for every `m` and under every product of policies of the robots.
 
+* `h0`, `h1`, `h2`, `h3`: `AxiomCN0 V singletonDagDomain`; `AxiomCN1 V singletonDagDomain`;
+  `AxiomCN2 V singletonDagDomain`; `AxiomCN3 V singletonDagDomain`
+* `h4`, `h5`, `h6`: `AxiomCN4 V singletonDagDomain`; `AxiomCN5 V singletonDagDomain`; `AxiomCN6 V
+  singletonDagDomain`
 * `V`: the count (implicit)
 * `h0` to `h6`: (CN0) to (CN6) on 𝒟₁
 

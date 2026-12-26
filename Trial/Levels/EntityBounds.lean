@@ -43,6 +43,7 @@ noncomputable def meanPower (m : Population ℝ) : ℝ := (m.map fun q => q.1 * 
 
 /-- the sum of the differences from a number.
 
+* `hm`: `Pool.Peopled m`
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
 * `c`: the number
 
@@ -57,6 +58,7 @@ theorem sum_sub (hm : Peopled m) (c : ℝ) :
 
 /-- the sum of the powerlessnesses of the differences from a number.
 
+* `hξ`, `hm`: `ξ ≠ 0`; `Pool.Peopled m`
 * `ξ`: the exponent (implicit), `hξ`: not 0
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
 * `c`: the number
@@ -73,6 +75,7 @@ theorem sum_lowOf_sub (hξ : ξ ≠ 0) (hm : Peopled m) (c : ℝ) :
 
 /-- powerlessness as an exponential.
 
+* `x`: a number
 * `ξ`: the exponent, `x`: the power
 
 The result is `2^(−ξ x) = e^(−ξ (ln 2) x)`. -/
@@ -83,6 +86,7 @@ theorem lowOf_eq_exp (ξ x : ℝ) : lowOf ξ x = Real.exp (-(ξ * Real.log 2 * x
 
 /-- the power of a powerlessness, with the natural logarithm.
 
+* `v`: a number
 * `ξ`: the exponent, `v`: the powerlessness
 
 The result is `−(1/ξ) log₂ v = −ln v/(ξ ln 2)`. -/
@@ -91,6 +95,7 @@ theorem levelL_eq_log (ξ v : ℝ) : levelL ξ v = -(Real.log v / (ξ * Real.log
 
 /-- a bound from above for the one value.
 
+* `hξ`, `hm`: `0 < ξ`; `Pool.Peopled m`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
 * `c`, `v`: a number that is subtracted from all powers, and the bound (implicit)
@@ -106,6 +111,7 @@ theorem oneValue_le_of (hξ : 0 < ξ) (hm : Peopled m) {c v : ℝ}
 
 /-- a bound from below for the one value.
 
+* `hξ`, `hm`: `0 < ξ`; `Pool.Peopled m`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
 * `c`, `v`: a number that is subtracted from all powers, and the bound (implicit)
@@ -121,6 +127,7 @@ theorem le_oneValue_of (hξ : 0 < ξ) (hm : Peopled m) {c v : ℝ}
 
 /-- the right value and the mean lie between the smallest and the largest power.
 
+* `hξ`, `hm`, `h`: `0 < ξ`; `Pool.Peopled m`; `∀ q ∈ m, a ≤ q.2 ∧ q.2 ≤ b`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
 * `a`, `b`: two numbers (implicit), `h`: all powers lie between them
@@ -154,6 +161,7 @@ theorem oneValue_mem (hξ : 0 < ξ) (hm : Peopled m) {a b : ℝ} (h : ∀ q ∈ 
 
 /-- **The mean is never too low.**
 
+* `hξ`, `hm`: `0 < ξ`; `Pool.Peopled m`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
 
@@ -176,6 +184,7 @@ theorem oneValue_le_meanPower (hξ : 0 < ξ) (hm : Peopled m) : oneValue ξ m �
 
 /-- **The mean is too high unless all powers are the same.**
 
+* `hξ`, `hm`: `0 < ξ`; `Pool.Peopled m`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
 * `h`: somebody's power is not the mean
@@ -221,6 +230,7 @@ noncomputable def meanGap (ξ Δ : ℝ) : ℝ :=
 
 /-- the error of the mean is largest if every human has one of the two extreme powers.
 
+* `hξ`, `hm`, `hΔ`: `0 < ξ`; `Pool.Peopled m`; `0 < Δ`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
 * `a`, `Δ`: the smallest power and the spread (implicit), `hΔ`: the spread is positive
@@ -279,6 +289,7 @@ theorem meanPower_sub_le_two (hξ : 0 < ξ) (hm : Peopled m) {a Δ : ℝ} (hΔ :
 
 /-- **The mean is too high by at most `meanGap ξ Δ`.**
 
+* `hξ`, `hm`, `hΔ`: `0 < ξ`; `Pool.Peopled m`; `0 < Δ`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
 * `a`, `Δ`: the smallest power and the spread (implicit), `hΔ`: the spread is positive
@@ -307,6 +318,7 @@ theorem meanPower_sub_le (hξ : 0 < ξ) (hm : Peopled m) {a Δ : ℝ} (hΔ : 0 <
 
 /-- the number, the mean and the one value of two players who stand for one human together.
 
+* `hξ`, `h0`, `h1`: `0 < ξ`; `0 < p`; `p < 1`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `p`: the share of the second player (implicit), `h0`, `h1`: `0 < p < 1`
 * `x`, `y`: the two powers
@@ -334,6 +346,7 @@ theorem two_players (hξ : 0 < ξ) {p : ℝ} (h0 : 0 < p) (h1 : p < 1) (x y : �
 
 /-- **The bound `meanGap ξ Δ` is attained**: by two players with the powers `a` and `a + Δ`.
 
+* `hξ`, `hΔ`: `0 < ξ`; `0 < Δ`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `a`: the smaller power
 * `Δ`: the spread (implicit), `hΔ`: positive
@@ -380,6 +393,7 @@ theorem meanGap_attained (hξ : 0 < ξ) (a : ℝ) {Δ : ℝ} (hΔ : 0 < Δ) : �
 
 /-- Hoeffding's lemma for a coin.
 
+* `h0`, `h1`: `0 ≤ p`; `p ≤ 1`
 * `p`: the chance of the outcome 1 (implicit), `h0`, `h1`: between 0 and 1
 * `u`: a number
 
@@ -427,6 +441,7 @@ theorem coin_exp_le {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) (u : ℝ) :
 
 /-- **For small spreads the error of the mean is of second order**: at most `ξ (ln 2) Δ²/8`.
 
+* `hξ`, `hm`, `hΔ`: `0 < ξ`; `Pool.Peopled m`; `0 < Δ`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
 * `a`, `Δ`: the smallest power and the spread (implicit), `hΔ`: the spread is positive
@@ -446,6 +461,7 @@ theorem meanPower_sub_le_sq (hξ : 0 < ξ) (hm : Peopled m) {a Δ : ℝ} (hΔ : 
 
 /-- **Two humans, one with the power `x`, one with the power `x + Δ`.**
 
+* `hξ`: `0 < ξ`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `x`, `Δ`: the smaller power and the difference
 
@@ -481,6 +497,7 @@ theorem two_humans (hξ : 0 < ξ) (x Δ : ℝ) :
 
 /-- **The error of the mean has no bound that does not depend on the spread.**
 
+* `hξ`: `0 < ξ`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `B`: a number
 

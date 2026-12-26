@@ -29,6 +29,8 @@ variable {Ω : Type} [Fintype Ω]
 
 /-- the individual power of a menu with one plan, all volumes being 1 and all delays 0.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `ζ`: the exponent
 * `p`: the law of the plan
 
@@ -42,6 +44,9 @@ theorem power_onePlan (ζ : ℝ) (p : Ω → ℝ) :
 /-- the sum of the chances to the power `ζ > 1` is positive, and less than 1 if the outcome is
 uncertain.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hp`, `hu`: `1 < ζ`; `GoalFree.IsLaw p`; `∀ (y : Ω), p y ≠ 1`
 * `ζ`: the exponent (implicit), with `hζ`: more than 1
 * `p`: the law of the plan (implicit), with `hp`: a probability law, `hu`: no outcome is sure
 
@@ -71,6 +76,8 @@ theorem sum_rpow_lt_one {ζ : ℝ} (hζ : 1 < ζ) {p : Ω → ℝ} (hp : IsLaw p
 /-- **With `ζ > 1` and volumes 1 a single plan with an uncertain outcome has a negative value under
 both metrics**, the individual power and the entropy-regularised version of Klyubin's empowerment.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hp`, `hu`: `1 < ζ`; `GoalFree.IsLaw p`; `∀ (y : Ω), p y ≠ 1`
 * `ζ`: the exponent (implicit), with `hζ`: more than 1
 * `Ω`: the outcomes, finitely many (implicit)
 * `p`: the law of the plan (implicit), with `hp`: a probability law, `hu`: no outcome is sure
@@ -93,6 +100,9 @@ theorem onePlan_neg {ζ : ℝ} (hζ : 1 < ζ) {p : Ω → ℝ} (hp : IsLaw p) (h
 
 /-- a single plan with a sure outcome of volume 1 has the value 0 under both metrics.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hp`, `hy`: `1 ≤ ζ`; `GoalFree.IsLaw p`; `p y = 1`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `p`: the law of the plan (implicit), with `hp`: a probability law
 * `y`: the outcome (implicit), with `hy`: it is sure
@@ -122,6 +132,9 @@ theorem onePlan_sure {ζ : ℝ} (hζ : 1 ≤ ζ) {p : Ω → ℝ} (hp : IsLaw p)
 
 /-- **With `ζ > 1` and volumes 1 a single plan has the power 0 exactly if its outcome is sure.**
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hp`: `1 < ζ`; `GoalFree.IsLaw p`
 * `ζ`: the exponent (implicit), with `hζ`: more than 1
 * `p`: the law of the plan (implicit), with `hp`: a probability law
 

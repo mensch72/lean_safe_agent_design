@@ -126,6 +126,7 @@ open Prospect
 
 /-- the value of one sure outcome of volume 1 that comes at once is 0.
 
+* `hX`: `GoalFree.ProspectShared X`
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 
 The result is the equation. -/
@@ -134,6 +135,7 @@ theorem ProspectShared.point_one (hX : ProspectShared X) : X (point 1 1 0) = 0 :
 
 /-- to fail several times costs that many times as much.
 
+* `hX`, `hp`, `hp'`: `GoalFree.ProspectShared X`; `0 < p`; `p ≤ 1`
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 * `p`: the chance that the plan is carried out (implicit), with `hp`, `hp'`: `0 < p ≤ 1`
 * `n`: how often
@@ -153,6 +155,10 @@ theorem ProspectShared.loss_pow (hX : ProspectShared X) {p : ℝ} (hp : 0 < p) (
 seen lot is the mean on the scale `φ`, then `φ` of a prospect that fails with any chance `1 − q` is
 at least a fixed number.
 
+* `hX`, `hφ`, `hq`, `hq'`: `GoalFree.ProspectShared X`; `StrictMono φ`; `0 < q`; `q ≤ 1`
+* `h`: `∀ (C : Type) [inst : Fintype C] (γ : C → ℝ) (S : C → GoalFree.Prospect), (∀ (c : C), 0 < γ
+  c) → ∑ c, γ c = 1 → (∀ (c : C), (S c).Ok) → φ (X (GoalFree.Prospect.lot γ S)) = ∑ c, γ c * φ (X (S
+  c))`
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 * `φ`: the scale (implicit), with `hφ`: strictly increasing, `h`: the equation for seen lots
 * `q`: the chance that the plan is carried out (implicit), with `hq`, `hq'`: `0 < q ≤ 1`
@@ -191,6 +197,10 @@ theorem ProspectShared.scale_ge (hX : ProspectShared X) {φ : ℝ → ℝ} (hφ 
 
 /-- **If failing costs anything, every scale of the seen lot is bounded below.**
 
+* `hX`, `hφ`: `GoalFree.ProspectShared X`; `StrictMono φ`
+* `h`: `∀ (C : Type) [inst : Fintype C] (γ : C → ℝ) (S : C → GoalFree.Prospect), (∀ (c : C), 0 < γ
+  c) → ∑ c, γ c = 1 → (∀ (c : C), (S c).Ok) → φ (X (GoalFree.Prospect.lot γ S)) = ∑ c, γ c * φ (X (S
+  c))`
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 * `hn`: a plan that comes to nothing with the chance 1/2 is worth less than one that does not
 * `φ`: the scale (implicit), with `hφ`: strictly increasing, `h`: the equation for seen lots
@@ -213,6 +223,7 @@ theorem ProspectShared.scale_bounded (hX : ProspectShared X) (hn : X (point (1 /
 /-- **To fail with the chance 1/2 costs at least what the choice between two doors is worth**,
 compared with one door of the same total volume.
 
+* `hX`: `GoalFree.ProspectShared X`
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 
 The result is the inequality. -/
@@ -254,6 +265,7 @@ theorem ProspectShared.half_loss (hX : ProspectShared X) :
 shared axioms and the choice between two doors is worth more than one door of the same total
 volume.
 
+* `hX`: `GoalFree.ProspectShared X`
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 * `hd`: the choice between two doors is worth something
 
@@ -270,6 +282,7 @@ theorem ProspectShared.not_bits (hX : ProspectShared X) (hd : X (point 1 2 0) < 
 empowerment**: those that hold on situations exactly for `regKlyubin ζ r` with `ζ ≥ 1` and
 `r ≥ 0` (`regAxioms_iff`).
 
+* `hX`: `GoalFree.ProspectShared X`
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 * `hb`: the mean in bits after a seen lot
 * `ho`: over a choice the numbers of options add up
@@ -304,6 +317,7 @@ theorem not_regProspect (hX : ProspectShared X) (hb : Prospect.AxiomSeenLotBits 
 
 /-- a positive multiple of a metric meets the shared axioms, too.
 
+* `hX`, `hc`: `GoalFree.ProspectShared X`; `0 < c`
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 * `c`: the factor (implicit), with `hc`: `0 < c`
 
@@ -322,6 +336,7 @@ theorem ProspectShared.smul (hX : ProspectShared X) {c : ℝ} (hc : 0 < c) :
 
 /-- **The values of the metric on prospects**; sums of values are values.
 
+* `hX`: `GoalFree.ProspectShared X`
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 
 The result is the set of the values, with addition. -/
@@ -334,6 +349,7 @@ def ProspectShared.values (hX : ProspectShared X) : AddSubsemigroup ℝ where
 /-- **On prospects the scale of a seen lot is linear or exponential** (`seenLot_form` for
 prospects).
 
+* `hX`, `hb`: `GoalFree.ProspectShared X`; `∃ S, S.Ok ∧ X S = 1`
 * `X`: the metric (implicit), with `hX`: the four shared axioms, `hb`: it has the value 1
 
 The result: the mean in bits, or that of an order `l ≠ 0`. -/
@@ -395,6 +411,7 @@ the four shared axioms, and for which the choice between two doors is worth more
 the same total volume, there is `β > 0` such that after each seen lot `2^(β X)` is the mean of its
 values.
 
+* `hX`: `GoalFree.ProspectShared X`
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 * `hd`: the choice between two doors is worth something
 

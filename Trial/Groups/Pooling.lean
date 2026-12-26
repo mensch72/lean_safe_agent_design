@@ -121,6 +121,8 @@ def Stays [Zero K] (G : EventGameForm S X K D) (Ïƒ : StatePolicy S X K) (P : X â
 agree at the draws from the states in a set that the first does not leave give the same mean to
 every function of the history.
 
+* `n`: the fuel
+* `x`: a state
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of `G`
 * `V`: the values of the function of the history
 * `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`

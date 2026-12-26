@@ -130,6 +130,7 @@ def AxiomRecursion (K : FlowMetric) : Prop := ∃ (W : ℝ → ℝ → ℝ → �
 /-- **A metric that reads the situations only through the lives does not care when chance is
 resolved.**
 
+* `L`: a long-term power metric (implicit)
 * `hL`: `ReadsStreams L`
 
 The result is the axiom. -/
@@ -143,6 +144,7 @@ theorem timing_of (hL : ReadsStreams L) : AxiomTiming (onFlow L) :=
 
 /-- **Who does not care when chance is resolved does not count the past.**
 
+* `K`: the metric (implicit)
 * `hK`: `AxiomTiming K`
 
 The result is `AxiomPast K`. -/
@@ -177,6 +179,8 @@ theorem timing_past (p : Exps) :
 
 /-- **A recursion with a certainty equivalent keeps the ranking over time**, whatever the metric is.
 
+* `K`: the metric (implicit)
+* `hP`: `Pool.AxiomPast K`
 * `hK`: `AxiomRecursion K`; `hP`: `AxiomPast K`
 
 The result is `AxiomSameLater K`. -/
@@ -201,6 +205,9 @@ theorem AxiomRecursion.sameLater (hK : AxiomRecursion K) (hP : AxiomPast K) :
 
 /-- the metric of the published note at a situation with a sure wait.
 
+* `S`: the situations (implicit)
+* `F`: the flow of births and deaths
+* `hm`, `hν`: `Pool.Peopled m`; `ν.IsProb`
 * `p`: the numbers; `F`: the model
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
 * `s`, `d`, `ν`: the situation, the wait and the law of the next one (implicit)
@@ -260,6 +267,8 @@ theorem note_sameLater (p : LongPar) : AxiomSameLater (onFlow (noteLong p)) :=
 /-- if all three exponents agree, both orders over the time of lives give the metric of the
 published note.
 
+* `S`: the situations (implicit)
+* `h`, `h'`: `p.ξ = p.η`; `p.θ = p.η`
 * `p`: the numbers (implicit), `h`, `h'`: `ξ = η` and `θ = η`
 * `μ`, `m`, `hμ`, `hm`: a prospect and a population with somebody in it (implicit)
 
@@ -273,6 +282,7 @@ theorem linear_agree {p : Exps} (h : p.ξ = p.η) (h' : p.θ = p.η) {μ : Prosp
 
 /-- a metric that agrees with the metric of the published note is a recursion, too.
 
+* `L`: a long-term power metric (implicit)
 * `p`: the numbers
 * `h`: the two agree on prospects and on populations with somebody in them
 

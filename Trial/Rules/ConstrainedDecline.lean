@@ -430,6 +430,7 @@ theorem exists_bounds {A : Type} (l : List A) (f : A → ℝ) :
 
 /-- **A version that uses a lower reference than the actual level fails (K19) for the actual level.**
 
+* `A`: the actions (implicit)
 * `P`, `hP`: the numbers of the rule, with the right signs
 * `V`: the version
 * `c`, `hc`: a choice point

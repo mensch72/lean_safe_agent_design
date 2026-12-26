@@ -333,6 +333,7 @@ theorem parSG_closeWith_inr (hμ : GameSig.IsMatching S₁ S₂ μ κ) (own₁ :
 distribution on the menu of component 1 at `(e, y.1)` is on the menu of the product at
 `(inl e, y)`.
 
+* `a`: an action of one of the two
 * `S₁`, `S₂`, `X₁`, `X₂`, `K`, `D`: as in `parA`
 * `[Ring K]`, `[LinearOrder K]`, `[DecidableEq X₁]`, `[DecidableEq X₂]`, `[NoWait D]`: as in
   `parA`
@@ -356,6 +357,7 @@ theorem parSG_menu_inl (e : S₁.E) (y : ParState S₁ S₂ X₁ X₂) (d : FinD
 `inr` of a distribution on the menu of component 2 at `(e, y.2.1)` is on the menu of the product
 at `(inr e, y)`.
 
+* `a`: an action of one of the two
 * `S₁`, `S₂`, `X₁`, `X₂`, `K`, `D`: as in `parA`
 * `[Ring K]`, `[LinearOrder K]`, `[DecidableEq X₁]`, `[DecidableEq X₂]`, `[NoWait D]`: as in
   `parA`

@@ -34,6 +34,7 @@ variable {X Y : Prospect → ℝ}
 
 /-- a plan that is carried out more surely has no less power.
 
+* `hX`, `hp`, `h`, `hp'`: `GoalFree.ProspectShared X`; `0 < p`; `p ≤ p'`; `p' ≤ 1`
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 * `p`, `p'`: the two chances (implicit), with `hp`: positive, `h`: the comparison, `hp'`: at most 1
 
@@ -50,6 +51,7 @@ theorem ProspectShared.point_mono (hX : ProspectShared X) {p p' : ℝ} (hp : 0 <
 
 /-- a failure costs nothing or something, but it does not help.
 
+* `hX`: `GoalFree.ProspectShared X`
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 
 The result is the inequality for the chance 1/2. -/
@@ -60,6 +62,7 @@ theorem ProspectShared.half_nonpos (hX : ProspectShared X) : X (point (1 / 2) 1 
 /-- **What a failure costs grows at most like a logarithm**: if the plan is carried out with the
 chance `1/(M + 1)`, the loss is at most `log₂ (2 (M + 1))` times the loss for the chance 1/2.
 
+* `hX`: `GoalFree.ProspectShared X`
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 * `M`: the number
 
@@ -86,6 +89,7 @@ theorem ProspectShared.loss_le (hX : ProspectShared X) (M : ℕ) :
 
 /-- **The choice between two doors is worth one bit**, for each metric that meets the list.
 
+* `hX`: `GoalFree.ProspectOptionAxioms X`
 * `X`: the metric (implicit), with `hX`: the list of axioms
 
 The result is the equation. -/
@@ -103,6 +107,8 @@ theorem ProspectOptionAxioms.twoDoors_eq (hX : ProspectOptionAxioms X) : X twoDo
 /-- **A metric that is at most another one on situations is so on bounded times**, first for a
 prospect whose power is not negative.
 
+* `hX`, `hY`, `hS`, `hN`: `GoalFree.ProspectOptionAxioms X`; `GoalFree.ProspectOptionAxioms Y`;
+  `S.Ok`; `∀ (a : S.Opt) (y : S.Out), (S.law a y) (Set.Ioi ↑N) = 0`
 * `X`, `Y`: the metrics (implicit), with `hX`, `hY`: the list of axioms
 * `h`: on situations the first one is at most the second one
 * `S`: the prospect (implicit), with `hS`: its laws
@@ -179,6 +185,8 @@ theorem ProspectOptionAxioms.le_of_bounded_pos (hX : ProspectOptionAxioms X)
 /-- **A metric that is at most another one on situations is so on all prospects whose outcomes come
 within some time.**
 
+* `hX`, `hY`, `hS`, `hN`: `GoalFree.ProspectOptionAxioms X`; `GoalFree.ProspectOptionAxioms Y`;
+  `S.Ok`; `∀ (a : S.Opt) (y : S.Out), (S.law a y) (Set.Ioi ↑N) = 0`
 * `X`, `Y`: the metrics (implicit), with `hX`, `hY`: the list of axioms
 * `h`: on situations the first one is at most the second one
 * `S`: the prospect (implicit), with `hS`: its laws
@@ -214,6 +222,8 @@ theorem ProspectOptionAxioms.le_of_bounded (hX : ProspectOptionAxioms X)
 /-- **Metrics that agree on situations agree on all prospects whose outcomes come within some
 time.**
 
+* `hX`, `hY`, `hS`, `hN`: `GoalFree.ProspectOptionAxioms X`; `GoalFree.ProspectOptionAxioms Y`;
+  `S.Ok`; `∀ (a : S.Opt) (y : S.Out), (S.law a y) (Set.Ioi ↑N) = 0`
 * `X`, `Y`: the metrics (implicit), with `hX`, `hY`: the list of axioms
 * `h`: they agree on situations
 * `S`: the prospect (implicit), with `hS`: its laws

@@ -28,6 +28,7 @@ variable {Ω Ω' : Type}
 
 /-- **the volumes behind a channel.**
 
+* `[Fintype Ω]`: the outcomes before the channel are finitely many
 * `Ω`, `Ω'`: the outcomes before and behind the channel (implicit)
 * `κ`: the channel, `κ y z` being the probability of `z` after `y`
 * `w`: the volumes before the channel
@@ -41,6 +42,8 @@ noncomputable def through [Fintype Ω] (κ : Ω → Ω' → ℝ) (w : Ω → ℝ
 volumes `v_i` and the capabilities `c_i`, the merged goal of the volume `∑ a_i v_i` and the
 capability `∑ a_i c_i` counts for at most `∑ a_i v_i^(1−ζ) c_i^ζ`.
 
+* `s`: a finite set of indices
+* `hζ`, `ha`, `hv`, `hc`: `1 ≤ ζ`; `∀ i ∈ s, 0 ≤ a i`; `∀ i ∈ s, 0 < v i`; `∀ i ∈ s, 0 ≤ c i`
 * `ι`: the names of the goals (implicit), `s`: the finite set of them
 * `ζ`: the exponent, with `hζ`: at least 1
 * `a`: the shares, with `ha`: not negative
@@ -92,6 +95,9 @@ variable [Fintype Ω]
 
 /-- volumes that go through a channel stay not negative.
 
+* `Ω`, `Ω'`: the outcomes, finitely many; the new outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `h0`, `hw`: `∀ (y : Ω) (z : Ω'), 0 ≤ κ y z`; `∀ (y : Ω), 0 < w y`
 * `κ`: the channel, with `h0`: not negative
 * `w`: the volumes, with `hw`: positive
 * `z`: an outcome behind the channel
@@ -106,6 +112,12 @@ variable [Fintype Ω']
 /-- **the note's count never rises behind a channel** if `ζ ≥ 1`, the volumes go through the channel
 and no outcome comes earlier behind it.
 
+* `Ω`, `Ω'`: the outcomes, the new outcomes (implicit)
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hζ`, `h0`, `h1`, `hw`: `1 ≤ ζ`; `∀ (y : Ω) (z : Ω'), 0 ≤ κ y z`; `∀ (y : Ω), ∑ z, κ y z = 1`; `∀
+  (y : Ω), 0 < w y`
+* `ht`, `ht'`, `hl`, `hM`: `∀ (y : Ω), 0 ≤ t y`; `∀ (z : Ω'), 0 ≤ t' z`; `∀ (y : Ω) (z : Ω'), κ y z
+  ≠ 0 → t' z ≤ t y`; `M.Ok`
 * `ζ`: the exponent, with `hζ`: at least 1
 * `κ`: the channel, with `h0`, `h1`: its rows are probability laws
 * `w`: the volumes before the channel, with `hw`: positive
@@ -150,6 +162,9 @@ theorem count_channel {ζ : ℝ} (hζ : 1 ≤ ζ) {κ : Ω → Ω' → ℝ} (h0 
 omit [Fintype Ω'] in
 /-- the note's count is at least 1 also where some volumes are zero.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hw`, `ht`, `hM`: `∀ (y : Ω), 0 ≤ w y`; `∀ (y : Ω), 0 ≤ t y`; `M.Ok`
 * `ζ`: the exponent
 * `w`: the volumes, with `hw`: not negative
 * `t`: the discount factors, with `ht`: not negative
@@ -165,6 +180,12 @@ theorem one_le_count_of_nonneg (ζ : ℝ) {w t : Ω → ℝ} (hw : ∀ y, 0 ≤ 
 /-- **the note's metric never rises behind a channel** if `ζ ≥ 1`, the volumes go through the
 channel and no outcome comes earlier behind it.
 
+* `Ω`, `Ω'`: the outcomes, the new outcomes (implicit)
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hζ`, `h0`, `h1`, `hw`: `1 ≤ ζ`; `∀ (y : Ω) (z : Ω'), 0 ≤ κ y z`; `∀ (y : Ω), ∑ z, κ y z = 1`; `∀
+  (y : Ω), 0 < w y`
+* `ht`, `ht'`, `hl`, `hM`: `∀ (y : Ω), 0 ≤ t y`; `∀ (z : Ω'), 0 ≤ t' z`; `∀ (y : Ω) (z : Ω'), κ y z
+  ≠ 0 → t' z ≤ t y`; `M.Ok`
 * `ζ`: the exponent, with `hζ`: at least 1
 * `κ`: the channel, with `h0`, `h1`: its rows are probability laws
 * `w`: the volumes before the channel, with `hw`: positive
@@ -199,6 +220,7 @@ def merge : Bool → Unit → ℝ := fun _ _ => 1
 /-- **the counts of the example**: 2 before the two outcomes of volume 1 are merged, and
 `1 + 2^(1−ζ)` after.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the pair of equations. -/
@@ -229,6 +251,7 @@ theorem count_merge {ζ : ℝ} (hζ : 0 < ζ) :
 
 /-- **for exponents below 1 the metric can rise behind a channel.**
 
+* `h0`, `h1`: `0 < ζ`; `ζ < 1`
 * `ζ`: the exponent, with `h0`, `h1`: between 0 and 1
 
 The result is the strict inequality of the example. -/

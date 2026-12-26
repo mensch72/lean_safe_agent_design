@@ -15,8 +15,8 @@ which may itself be a sum:
 into the slot of the contribution to harm (`Versions.plus`, `score_plus`). So what is proved for the
 old rule holds for the new one.
 
-* If the further cost reads later choices only, exactly one behaviour follows the rule
-  (`with_exactly_one`).
+* If the further cost, the reference and the level read later choices only, exactly one behaviour
+  follows the rule (`with_exactly_one`).
 * The budget of a choice stays the same. So over a play every loss that is part of the further cost
   is bounded as the losses of the old rule are (`Held.play_change` for a function of the state,
   `Held.play_sum` for a number per choice).
@@ -59,6 +59,7 @@ def Strengths.plus (b : Strengths) : Strengths := { b with harm := 1 }
 
 /-- **The versions for a further cost**: the slot of harm holds `B·ρ(s,a) + extra(s,a)`.
 
+* `St`, `Ar`: the states, the robot's actions (implicit)
 * `v`: the versions of the quantities
 * `B`: the strength with which contributions to harm are avoided
 * `extra`: the further cost, for a policy, a state and an action
@@ -75,6 +76,8 @@ variable (D : Proposal n St Ar Ah Γ Θ)
 /-- **The proposed rule with a further cost.** The robot takes each action with a probability
 proportional to `exp(score − extra)` (`score_plus`).
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `b`: how strongly each part counts
 * `v`: the versions of the quantities
@@ -87,6 +90,8 @@ def ObeysWith (b : Strengths) (v : Versions St Ar) (extra : (St → FinDist ℝ 
 
 /-- **The score with a further cost** is the score of the rule less this cost.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `b`, `v`, `extra`: the data, the strengths, the versions and the further cost
 * `π`, `s`, `a`: the policy, the state and the action
 
@@ -99,6 +104,8 @@ theorem score_plus (b : Strengths) (v : Versions St Ar)
 
 /-- **The cost with a further cost** is the sum of both.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `b`, `v`, `extra`, `π`, `s`, `a`: as in `score_plus`
 
 The result is the equation. -/
@@ -110,6 +117,8 @@ theorem cost_plus (b : Strengths) (v : Versions St Ar)
 
 /-- **What the rule with a further cost gives.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `b`, `v`, `extra`: the data, the strengths, the versions and the further cost
 * `p`, `hp`: a behaviour that follows the rule
 * `s`, `hs`: a state that is not terminal
@@ -127,6 +136,8 @@ theorem with_prob {b : Strengths} {v : Versions St Ar}
 
 /-- **A cost that reads later choices only.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `extra`: the cost, for a policy, a state and an action
 
@@ -141,6 +152,9 @@ variable {D}
 
 /-- a function of several costs that read later choices only is such a cost, too.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `O`: the index of the costs
 * `x`, `h`: the costs, each of which reads later choices only
 * `C`: the function
@@ -154,6 +168,8 @@ theorem CostLater.comp {O : Type} {x : (St → FinDist ℝ Ar) → St → Ar →
 /-- **The expected excess of a measure over a level** reads later choices only, if the measure reads
 the choices from the state on and the level later choices only.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `M`, `hM`: the measure, and what it reads
 * `m`, `hm`: the level, and what it reads
@@ -170,6 +186,9 @@ theorem excess_later (hD : D.Ok) {M m : (St → FinDist ℝ Ar) → St → ℝ}
 
 /-- the versions with a further cost fit the induction.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `v`, `hv`: the versions, and what their measures read
 * `B`: the strength for harm
 * `extra`, `hx`: the further cost reads later choices only
@@ -187,6 +206,9 @@ theorem plus_fits {v : Versions St Ar} (hv : v.Fits D) (B : ℝ)
 /-- **Exactly one behaviour follows the proposed rule with a further cost**, if the reference, the
 level of the overseer and the further cost read later choices only.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`: equality in `St` can be decided
 * `D`, `hD`: the data and their laws
 * `b`: how strongly each part counts; any real numbers
 * `v`, `hv`, `hr`, `hm`: the versions, and what their measures and levels read
@@ -209,6 +231,12 @@ variable {b : Strengths} {v : Versions St Ar} {p : St → Ar → ℝ}
 expected to rise above a level costs at least `K`, its mean after `k` choices is at most its present
 value plus `k·C/K`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: how strongly each part counts (implicit)
+* `v`: the versions of the quantities (implicit)
+* `p`: the behaviour: a probability for every state and action (implicit)
 * `hH`: the setting
 * `U`, `hU`, `N`, `hN`: the bounds, with `0 ≤ U` and `1 ≤ N`
 * `h`: at every state that is not terminal some action keeps everything
@@ -246,6 +274,13 @@ theorem Held.play_level (hH : D.Held b v p) {U : ℝ} (hU : 0 ≤ U) {N : ℕ} (
 
 /-- a further cost is at most the whole cost, if no contribution to harm is negative.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: how strongly each part counts (implicit)
+* `v`: the versions of the quantities (implicit)
+* `p`: the behaviour: a probability for every state and action (implicit)
+* `extra`: the further cost, for a policy, a state and an action (implicit)
 * `hH`: the setting, for the rule with the further cost
 * `hρ`: no contribution to harm is negative
 * `s`, `hs`, `a`, `ha`: a state that is not terminal and an action of its menu
@@ -264,6 +299,13 @@ theorem Held.extra_le {extra : (St → FinDist ℝ Ar) → St → Ar → ℝ}
 /-- **A function of the state whose rise is part of the further cost** is, after `k` choices, on
 average at most its present value plus `k·C/K`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: how strongly each part counts (implicit)
+* `v`: the versions of the quantities (implicit)
+* `p`: the behaviour: a probability for every state and action (implicit)
+* `extra`: the further cost, for a policy, a state and an action (implicit)
 * `hH`, `hρ`: as in `Held.extra_le`
 * `U`, `hU`, `N`, `hN`, `h`: as in `Held.play_level`; an action that keeps everything has, in
   particular, no further cost
@@ -288,6 +330,13 @@ theorem Held.play_change {extra : (St → FinDist ℝ Ar) → St → Ar → ℝ}
 /-- **A number per choice that is part of the further cost** sums up, over `k` choices, to at most
 `k·C/K` on average.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: how strongly each part counts (implicit)
+* `v`: the versions of the quantities (implicit)
+* `p`: the behaviour: a probability for every state and action (implicit)
+* `extra`: the further cost, for a policy, a state and an action (implicit)
 * `hH`, `hρ`: as in `Held.extra_le`
 * `U`, `hU`, `N`, `hN`, `h`: as in `Held.play_change`
 * `K`, `hK`: the strength

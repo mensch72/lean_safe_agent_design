@@ -35,6 +35,8 @@ open Classical in
 /-- **the information adds up over two situations, one after the other**, if the plan for the second
 one is drawn independently, with the same chances after each outcome of the first.
 
+* `hS`, `hT`, `hp`, `hq`: `S.Ok`; `T.Ok`; `GoalFree.IsLaw p`; `GoalFree.IsLaw q`
+* `p0`, `q0`: `∀ (i : S.menu.Opt), 0 < p i`; `∀ (j : T.menu.Opt), 0 < q j`
 * `S`, `T`: the situations (implicit), with `hS`, `hT`: their laws
 * `P`: the chances of the plans for both (implicit)
 * `p`, `q`: the chances of the plans for the first and for the second one (implicit), with `hp`,
@@ -79,6 +81,9 @@ theorem info_andThen {S T : Situation} (hS : S.Ok) (hT : T.Ok) {P : (S.andThen T
 /-- **after a lot that is seen the information is the mean of its values**, if the plans for the
 results of the lot are drawn with given chances for each result.
 
+* `[Fintype C]`: `C` is finite
+* `h0`, `hS`, `hp`, `p0`: `∀ (c : C), 0 < γ c`; `∀ (c : C), (S c).Ok`; `∀ (c : C), GoalFree.IsLaw (p
+  c)`; `∀ (c : C) (i : (S c).menu.Opt), 0 < p c i`
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: their chances (implicit), with `h0`: positive
 * `S`: the situation after each result (implicit), with `hS`: their laws
@@ -119,6 +124,7 @@ theorem info_lot {C : Type} [Fintype C] {γ : C → ℝ} {S : C → Situation} (
 
 /-- under even chances of all pairs the first entry has even chances.
 
+* `[Fintype I]`, `[Fintype K]`, `[Nonempty K]`: `I` is finite; `K` is finite; `K` is not empty
 * `I`, `K`: the possible entries, finitely many and at least one for the second place (implicit)
 * `F`: what is averaged
 
@@ -136,6 +142,8 @@ theorem even_fst {I K : Type} [Fintype I] [Fintype K] [Nonempty K] (F : I → �
 
 /-- under even chances of all tables the entry at each place has even chances.
 
+* `[Finite C]`, `[(c : C) → Fintype (O c)]`, `[∀ (c : C), Nonempty (O c)]`, `[Fintype ((c : C) → O
+  c)]`: `C` is finite; each `O c` is finite; each `O c` is not empty; `((c : C) → O c)` is finite
 * `C`: the places of a table, finitely many (implicit)
 * `O`: the possible entries at each place, finitely many and at least one (implicit)
 * `c`: the place that is read
@@ -155,6 +163,8 @@ theorem even_table {C : Type} [Finite C] {O : C → Type} [∀ c, Fintype (O c)]
 /-- even chances of the pairs of a plan and a table are even chances of the plan, and independent
 even chances of the plan and of each entry of the table.
 
+* `[Fintype I]`, `[Finite Y]`, `[Fintype J]`, `[Nonempty J]`, `[Fintype (Y → J)]`: `I` is finite;
+  `Y` is finite; `J` is finite; `J` is not empty; `Y → J` is finite
 * `I`, `Y`, `J`: the plans, the places of a table and its possible entries, finitely many and at
   least one entry (implicit)
 * `y`: the place that is read
@@ -185,6 +195,7 @@ noncomputable def evenInfo (S : Situation) : ℝ :=
 
 /-- it is at most Klyubin's empowerment.
 
+* `hS`: `S.Ok`
 * `S`: the situation (implicit), with `hS`: its laws
 
 The result is the inequality. -/

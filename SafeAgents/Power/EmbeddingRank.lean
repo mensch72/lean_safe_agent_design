@@ -29,6 +29,7 @@ namespace SafeAgents
 
 /-- **A relation that a rank lowers has no cycle**: no point reaches itself by one or more steps.
 
+* `a`: a point
 * `α`: the points (implicit)
 * `r`: the relation, read as "one step from the first point to the second" (implicit)
 * `rank`: the rank, a natural number for each point

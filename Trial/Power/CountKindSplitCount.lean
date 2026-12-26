@@ -176,6 +176,23 @@ theorem dtCount_subRounds (a ζ : ℝ) {M : RoundModel n St Ar Ah Γ ℝ}
 
 /-- **D-t without discounting does not see it either** (`dtCount_subRounds` for `a = 1`).
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `St'`, `Ar'`, `Ah'`, `Γ'`: the number of humans, the states, the
+  robot's actions, the humans' actions, the goals of the humans, the states, the robot's actions,
+  the humans' actions, the goals of the humans (implicit)
+* `M`: the model of the Round domain (implicit)
+* `M'`: the second model (implicit)
+* `e`: the map of the states (implicit)
+* `S`: a set of states (implicit)
+* `πr`: the robot's policy (implicit)
+* `πr'`: the robot's policy in the second model (implicit)
+* `h`: the human (implicit)
+* `hA`: the aims agree
+* `hrec`: the successors record the outcome of the first sub-round
+* `d`: the durations (implicit)
+* `d'`: a number for each state of the second model (implicit)
+* `hw`: the whole wait is at the first sub-round
+* `s`: the state
+* `hR`, `hM`, `hM'`, `hπ'`: `M.SubRounds M' e S`; `M.WF`; `M'.WF`; `IsPolicy M'.robotMenu πr'`
 * `ζ`: the exponent
 * the other arguments are those of `dtCount_subRounds`
 
@@ -195,6 +212,21 @@ the wait `d` at the second sub-round, D-t at the split round is the rule of the 
 values of the successors in `M'`) less `a^(ζ(d − u)) c(u) (1 − Σ_y q₁(y)^ζ)`, with
 `c(u) = (1 − a^(ζu))/(1 − a^ζ)`: the time `u` is spent in one of the outcomes `y`, not in the state.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `St'`, `Ar'`, `Ah'`, `Γ'`: the number of humans, the states, the
+  robot's actions, the humans' actions, the goals of the humans, the states, the robot's actions,
+  the humans' actions, the goals of the humans (implicit)
+* `M`: the model of the Round domain (implicit)
+* `M'`: the second model (implicit)
+* `e`: the map of the states (implicit)
+* `S`: a set of states (implicit)
+* `πr`: the robot's policy (implicit)
+* `πr'`: the robot's policy in the second model (implicit)
+* `h`: the human (implicit)
+* `hA`: the aims agree
+* `hrec`: the successors record the outcome of the first sub-round
+* `d`: the durations (implicit)
+* `d'`: a number for each state of the second model (implicit)
+* `hR`, `hM'`, `hπ'`: `M.SubRounds M' e S`; `M'.WF`; `IsPolicy M'.robotMenu πr'`
 * `a`, `ζ`: the discount per unit of time and the exponent (implicit)
 * `ha`: `0 < a`
 * `u`: the part of the wait at the second sub-round (implicit)
@@ -228,6 +260,21 @@ theorem dtCount_subRound_defect {a ζ : ℝ} (ha : 0 < a) {M : RoundModel n St A
 `Σ_y q₁(y)^ζ`**: D-t at the split round is `c(d) Σ_y q₁(y)^ζ + a^(ζd) Σ_x q(x)^ζ V(x)`. The time of
 the round is spent in one of the outcomes `y` of the first sub-round, each a goal of its own.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `St'`, `Ar'`, `Ah'`, `Γ'`: the number of humans, the states, the
+  robot's actions, the humans' actions, the goals of the humans, the states, the robot's actions,
+  the humans' actions, the goals of the humans (implicit)
+* `M`: the model of the Round domain (implicit)
+* `M'`: the second model (implicit)
+* `e`: the map of the states (implicit)
+* `S`: a set of states (implicit)
+* `πr`: the robot's policy (implicit)
+* `πr'`: the robot's policy in the second model (implicit)
+* `h`: the human (implicit)
+* `hA`: the aims agree
+* `hrec`: the successors record the outcome of the first sub-round
+* `d`: the durations (implicit)
+* `d'`: a number for each state of the second model (implicit)
+* `hR`, `hM'`, `hπ'`: `M.SubRounds M' e S`; `M'.WF`; `IsPolicy M'.robotMenu πr'`
 * `a`, `ζ`: the discount per unit of time and the exponent
 * `hw`: `M'.SubRoundWaits d d' e S d`
 * `s`: the state (implicit)
@@ -255,6 +302,21 @@ value of the rule of the whole round (at the values of the successors in `M'`) e
 the wait is at the second sub-round or the first sub-round has `Σ_y q₁(y)^ζ = 1`. The sum is 1 for a
 sure outcome; for `ζ = 1` it is 1 for an event that no mover influences.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `St'`, `Ar'`, `Ah'`, `Γ'`: the number of humans, the states, the
+  robot's actions, the humans' actions, the goals of the humans, the states, the robot's actions,
+  the humans' actions, the goals of the humans (implicit)
+* `M`: the model of the Round domain (implicit)
+* `M'`: the second model (implicit)
+* `e`: the map of the states (implicit)
+* `S`: a set of states (implicit)
+* `πr`: the robot's policy (implicit)
+* `πr'`: the robot's policy in the second model (implicit)
+* `h`: the human (implicit)
+* `hA`: the aims agree
+* `hrec`: the successors record the outcome of the first sub-round
+* `d`: the durations (implicit)
+* `d'`: a number for each state of the second model (implicit)
+* `hR`, `hM'`, `hπ'`: `M.SubRounds M' e S`; `M'.WF`; `IsPolicy M'.robotMenu πr'`
 * `a`, `ζ`: the discount per unit of time and the exponent (implicit)
 * `ha`, `ha1`: `0 < a` and `a ≠ 1`
 * `hζ`: `ζ ≠ 0`
@@ -292,6 +354,19 @@ too, counts 1, so a split round has the count
 `1 + a^ζ Σ_y q₁(y)^ζ + a^ζ (a^ζ Σ_x q(x)^ζ V(x))`, against `1 + a^ζ Σ_x q(x)^ζ V(x)` for the whole
 round: the outcomes `y` are additional goals, and the successors are discounted once more.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `St'`, `Ar'`, `Ah'`, `Γ'`: the number of humans, the states, the
+  robot's actions, the humans' actions, the goals of the humans, the states, the robot's actions,
+  the humans' actions, the goals of the humans (implicit)
+* `M`: the model of the Round domain (implicit)
+* `M'`: the second model (implicit)
+* `e`: the map of the states (implicit)
+* `S`: a set of states (implicit)
+* `πr`: the robot's policy (implicit)
+* `πr'`: the robot's policy in the second model (implicit)
+* `h`: the human (implicit)
+* `hA`: the aims agree
+* `hrec`: the successors record the outcome of the first sub-round
+* `hR`, `hM'`, `hπ'`: `M.SubRounds M' e S`; `M'.WF`; `IsPolicy M'.robotMenu πr'`
 * `a`, `ζ`: the discount per round and the exponent (implicit, explicit)
 * `ha`: `0 ≤ a`
 * `s`: the state (implicit)

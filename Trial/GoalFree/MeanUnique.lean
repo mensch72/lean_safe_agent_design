@@ -31,6 +31,8 @@ variable {X : Situation → ℝ} {β : ℝ}
 /-- **For each order `β` between 0 and 1 no metric but `betweenPower β ζ r` meets the common axioms
 and takes the mean of order `β` of the numbers of options after a lot that is seen.**
 
+* `h0`, `h1`, `hX`, `hm`: `0 < β`; `β < 1`; `GoalFree.OptionAxioms X`; `GoalFree.AxiomSeenLotMean β
+  X`
 * `X`: the metric (implicit), with `hX`: it meets the common axioms, `hm`: after a seen lot it takes
   the mean of order `β`
 * `β`: the order (implicit), with `h0`, `h1`: between 0 and 1

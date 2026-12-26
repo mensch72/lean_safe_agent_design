@@ -17,6 +17,7 @@ namespace GoalFree
 
 /-- one sure outcome is a situation.
 
+* `ha`, `hδ`: `0 < a`; `0 ≤ δ`
 * `a`: its volume, with `ha`: positive
 * `δ`: its delay, with `hδ`: not negative
 
@@ -30,6 +31,9 @@ theorem ok_sure {a δ : ℝ} (ha : 0 < a) (hδ : 0 ≤ δ) : (sure a δ).Ok wher
 
 /-- a change of the outcome that nobody steers gives a situation.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hS`, `hκ`, `h`, `hd`: `S.Ok`; `Pool.IsChannel κ`; `∀ (z : Ω), ∃ y, κ y z ≠ 0`; `∀ (y : S.Out) (z
+  : Ω), κ y z ≠ 0 → S.delay y ≤ d z`
 * `S`: the situation (implicit), with `hS`: its laws
 * `Ω`: the new outcomes, finitely many (implicit)
 * `κ`: the channel (implicit), with `hκ`: it is one, and `h`: every new outcome can occur after some
@@ -51,6 +55,8 @@ theorem Situation.Ok.noise {S : Situation} (hS : S.Ok) {Ω : Type} [Fintype Ω]
 
 /-- further outcomes out of reach leave a situation.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hS`, `hv`, `hd`: `S.Ok`; `∀ (y : Ω), 0 < v y`; `∀ (y : Ω), 0 ≤ d y`
 * `S`: the situation (implicit), with `hS`: its laws
 * `Ω`: the further outcomes, finitely many (implicit)
 * `v`, `d`: their volumes and delays (implicit), with `hv`: positive, `hd`: not negative
@@ -67,6 +73,7 @@ theorem Situation.Ok.idle {S : Situation} (hS : S.Ok) {Ω : Type} [Fintype Ω] {
 
 /-- one situation after the other is a situation.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the two situations (implicit), with `hS`, `hT`: their laws
 
 The result is the property. -/
@@ -81,6 +88,8 @@ theorem Situation.Ok.andThen {S T : Situation} (hS : S.Ok) (hT : T.Ok) : (S.andT
 
 /-- a lot over situations is a situation.
 
+* `[Fintype C]`: `C` is finite
+* `h0`, `h1`, `hS`: `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c : C), (S c).Ok`
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: the chances (implicit), with `h0`: positive, `h1`: of sum 1
 * `S`: the situation after each result (implicit), with `hS`: their laws
@@ -98,6 +107,7 @@ theorem ok_lot {C : Type} [Fintype C] {γ : C → ℝ} {S : C → Situation} (h0
 
 /-- the choice between two situations is a situation.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the two situations (implicit), with `hS`, `hT`: their laws
 
 The result is the property. -/
@@ -108,6 +118,7 @@ theorem Situation.Ok.choice {S T : Situation} (hS : S.Ok) (hT : T.Ok) : (S.choic
 
 /-- a fair lot in the place of this choice is a situation.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the two situations (implicit), with `hS`, `hT`: their laws
 
 The result is the property. -/
@@ -125,6 +136,8 @@ theorem Situation.Ok.coin {S T : Situation} (hS : S.Ok) (hT : T.Ok) : (S.coin T)
 
 /-- to forget which case occurred leaves a menu.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu on the outcomes together with the case (implicit), with `hM`: its laws are
   probability laws

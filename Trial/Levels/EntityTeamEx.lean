@@ -25,6 +25,8 @@ namespace Entity
 
 /-- the number of humans of labelled players.
 
+* `[Fintype I]`: `I` is finite
+* `x`: a point for each index
 * `I`, `X`: the players and what they have (implicit)
 * `ω`: the numbers of humans, `x`: what they have
 
@@ -36,6 +38,8 @@ theorem number_players {I X : Type} [Fintype I] (ω : I → ℝ) (x : I → X) :
 
 /-- **One weak member keeps the right value low.**
 
+* `[Fintype I]`: `I` is finite
+* `hξ`, `hω`: `0 < ξ`; `∀ (i : I), 0 < ω i`
 * `I`: the members (implicit), finitely many
 * `ξ`: the exponent over the humans (implicit), `hξ`: positive
 * `ω`: the numbers of humans of the members (implicit), `hω`: positive
@@ -88,6 +92,7 @@ theorem onlooker_ok (N : ℕ) : (onlooker N).Ok := fun (j : Fin (N + 1)) =>
 
 /-- the note's power of this team as one player: it attains every outcome.
 
+* `N`: one less than the number of outcomes
 * `ζ`: the exponent of capabilities, `N`: one less than the number of outcomes
 
 The result is the equation. -/
@@ -116,6 +121,8 @@ noncomputable def Team.fixed {I Ω : Type} (T : Team I Ω) (g₀ g : ∀ j, T.Pl
 /-- it is a probability law, and a member against it chooses among the outcomes of its own plans
 with those of the others.
 
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `g₀`: the tuple that all follow
 * `I`, `Ω`: the members and the outcomes (implicit), finitely many members
 * `T`: the team, `g₀`: the tuple
 
@@ -135,6 +142,7 @@ theorem Team.fixed_law {I Ω : Type} [Fintype I] [DecidableEq I] (T : Team I Ω)
 /-- the note's power of the member that looks on: `1/ζ`, for to stay is attained, and the one
 outcome that comes anyway.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent of capabilities (implicit), `hζ`: positive
 * `N`: one less than the number of outcomes
 * `g₀`: the plans that are followed
@@ -168,6 +176,7 @@ theorem onlooker_member {ζ : ℝ} (hζ : 0 < ζ) (N : ℕ) (g₀ : ∀ j, (onlo
 /-- **The power of the group as one can exceed the right value by any amount**, for the metric of
 the note with all exponents, and whatever the numbers of humans are.
 
+* `hξ`, `hζ`, `hω`: `0 < ξ`; `0 < ζ`; `∀ (i : Bool), 0 < ω i`
 * `ξ`: the exponent over the humans (implicit), `hξ`: positive
 * `ζ`: the exponent of capabilities (implicit), `hζ`: positive
 * `ω`: the numbers of humans of the two members (implicit), `hω`: positive
@@ -200,6 +209,7 @@ theorem gap_unbounded {ξ ζ : ℝ} (hξ : 0 < ξ) (hζ : 0 < ζ) {ω : Bool →
 /-- **The group as one can have much more power than any of its members**: in the round `secret N`
 each act alone says nothing about the outcome, and both together fix it.
 
+* `hξ`, `hζ`, `ha`, `hb`: `0 < ξ`; `1 ≤ ζ`; `0 < a`; `0 < b`
 * `ξ`: the exponent over the humans (implicit), `hξ`: positive
 * `ζ`: the exponent of capabilities (implicit), `hζ`: at least 1
 * `a`, `b`: the numbers of humans of the two members (implicit), `ha`, `hb`: positive

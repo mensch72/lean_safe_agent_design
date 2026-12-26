@@ -38,6 +38,10 @@ noncomputable def onFlow (L : LongMetric) : FlowMetric := fun S F m s => L S (F.
 
 /-- the situations of the courses from `s` can be reached from `s`.
 
+* `S`: the situations (implicit)
+* `s`: a situation
+* `u`: a situation (implicit)
+* `hc`, `hu`: `c ∈ (F.courses s).support`; `u ∈ c.sits`
 * `F`: the model; `s`: the situation
 * `c`: a charged course (implicit), `hc`; `u`: one of its situations (implicit), `hu`
 
@@ -60,6 +64,8 @@ theorem sits_reach (F : Flow S) (s : S) {c : Course S} (hc : c ∈ (F.courses s)
 
 /-- two models that agree from `s` on have the same prospect of `s`.
 
+* `S`: the situations (implicit)
+* `s`: a situation
 * `F`, `F'`: the models (implicit); `s`: the situation
 * `h`: they agree wherever `s` can lead
 
@@ -80,6 +86,10 @@ theorem courses_congr {F F' : Flow S} (s : S)
 /-- **The recursion can be cut.** Two models that agree in a set `A` of situations, and have the
 same values in the situations into which `A` is left, have the same values in `A`.
 
+* `S`: the situations (implicit)
+* `A`: a property of situations (implicit)
+* `hC`: `∀ (s : S), A s → ¬F.edge s → ∀ a ∈ (F.next s).support, ¬A a.2 → Births.longLow F p y a.2 =
+  Births.longLow F' p y' a.2`
 * `F`, `F'`, `y`, `y'`: the models and the present powerlessness in them (implicit)
 * `p`: the numbers over time; `A`: the set (implicit)
 * `hA`: they agree in `A`; `hC`: the values agree where `A` is left
@@ -115,6 +125,7 @@ def Exps.long (p : Exps) : LongPar := ⟨p.ξ, p.η, p.κ, p.r, p.ξ_pos, p.η_p
 
 /-- for `θ = η` the order humans, time, chance is the metric of the published note.
 
+* `h`: `p.θ = p.η`
 * `p`: the numbers (implicit), `h`: `θ = η`
 
 The result is the equality of the metrics. -/
@@ -128,6 +139,8 @@ theorem htc_eq_note {p : Exps} (h : p.θ = p.η) : humansTimeChance p = noteLong
 
 /-- one human's own long-term power by the recursion, for `θ = η`.
 
+* `S`: the situations (implicit)
+* `h`: `p.θ = p.η`
 * `p`: the numbers (implicit), `h`: `θ = η`
 * `F`, `x`, `s`: the model, the life and the situation
 
@@ -140,6 +153,8 @@ theorem low_own_flow {p : Exps} (h : p.θ = p.η) (F : Flow S) (x : S → ℝ) (
 
 /-- one human's own long-term power without the logarithm.
 
+* `S`: the situations (implicit)
+* `hμ`: `μ.Ok`
 * `p`: the numbers
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 * `x`: the life
@@ -154,6 +169,8 @@ theorem low_own (p : Exps) {μ : Prospect S} (hμ : μ.Ok) (x : S → ℝ) : low
 
 /-- **A common amount does not pass through a mean of order `q ≠ 1`.**
 
+* `h0`, `hq`, `hA`, `hB`: `0 < q`; `q ≠ 1`; `0 < A`; `0 < B`
+* `hne`: `A ≠ B`
 * `q`: the order (implicit), `h0`, `hq`: `0 < q`, `q ≠ 1`
 * `A`, `B`: two outcomes (implicit), `hA`, `hB`, `hne`: positive and different
 
@@ -200,12 +217,15 @@ inductive Spot : Type
   | start
   /-- the second one -/
   | mid
-  /-- the one after the coin has fallen -/
+  /-- the one after the coin has fallen
+
+  * `b`: one of two cases -/
   | fin (b : Bool)
 
 /-- **The model of the counterexamples**: the first situation lasts for the time `d`; the second one
 lasts for ever, or a fair coin is thrown at once and what follows lasts for ever.
 
+* `hd`: `0 ≤ d`
 * `d`: the time, `hd`: not negative
 * `split`: is there a coin?
 
@@ -247,6 +267,7 @@ variable {d : ℝ} (hd : 0 ≤ d)
 
 /-- the prospect of the first situation of `coinFlow`.
 
+* `σ`: one of two cases
 * `d`, `hd`: the time (implicit), not negative; `σ`: is there a coin?
 
 The result: the first stay, and then the prospect of the second situation. -/
@@ -265,6 +286,7 @@ theorem coin_mid_sure : (coinFlow d hd false).courses .mid = Meas.pure (.stay .m
 
 /-- the image of a sure outcome.
 
+* `Ω`, `Y`: the outcomes, finitely many; the waypoints, finitely many (implicit)
 * `f`, `a`: the function and the outcome
 
 The result is the sure image. -/
@@ -289,6 +311,9 @@ theorem coin_mid : (coinFlow d hd true).courses .mid = mixLaw (1 / 2)
 
 /-- totals in `coinFlow`, for a first stay with the weight one half.
 
+* `d`: a number (implicit)
+* `b`: one of two cases
+* `e`: `discExp r d = 1 / 2`
 * `r`, `κ`: the rate and the unit (implicit); `d`: the time (implicit), `e`: its discount factor
 * `y`: a number for each situation; `b`: how the coin fell
 

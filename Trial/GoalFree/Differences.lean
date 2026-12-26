@@ -95,6 +95,10 @@ theorem power_nowhereBest (ζ r : ℝ) : AxiomNowhereBest (power ζ r) := by
 
 /-- **a way to play against which all plans stand out equally gives Klyubin's empowerment.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hp`, `hq`, `hc`: `M.Ok`; `GoalFree.IsLaw p`; `GoalFree.play M p = q`; `∀ (i : M.Opt),
+  GoalFree.Covers q (M.law i)`
+* `h`: `∀ (i : M.Opt), GoalFree.relEnt (M.law i) q = c`
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu, with `hM`: its laws are probability laws
 * `p`: the chance with which each plan is taken, with `hp`: a probability law
@@ -242,6 +246,7 @@ theorem klyubin_noChoice : AxiomNoChoice klyubin := fun _ hS h =>
 /-- **with one plan only the note's metric is always 0 exactly for `ζ = 1` and `r = 0`.** Otherwise
 the volume or the delay of one sure outcome changes it.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate, any real
 
@@ -303,6 +308,7 @@ theorem value_two_sure (ζ r : ℝ) : ((sure 1 0).choice (sure 1 0)).Ok ∧
 a fair lot between one sure outcome and the choice between two gives `(1/ζ) log₂ (3/2)`, and the
 mean is `1/(2ζ)`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate, any real
 
@@ -363,6 +369,7 @@ theorem klyubin_planBound : AxiomPlanBound klyubin := by
 /-- the count of the note's metric is at most the number of plans, for `ζ ≥ 1` and `r ≥ 0`, if no
 volume makes an outcome count for more than its chance.
 
+* `hζ`, `hr`, `hS`, `hv`: `1 ≤ ζ`; `0 ≤ r`; `S.Ok`; `∀ (y : S.Out), S.vol y ^ (1 - ζ) ≤ 1`
 * `ζ`: the exponent, with `hζ`: at least 1
 * `r`: the rate, with `hr`: not negative
 * `S`: the situation, with `hS`: its laws, `hv`: the factors of the volumes are at most 1
@@ -392,6 +399,7 @@ theorem value_le_card {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) {S : Situatio
 
 /-- a count that is at most the number of plans keeps power within `log₂` of this number.
 
+* `hζ`, `hS`, `h`: `1 ≤ ζ`; `S.Ok`; `GoalFree.value ζ r S ≤ ↑(Fintype.card S.menu.Opt)`
 * `ζ`: the exponent, with `hζ`: at least 1
 * `r`: the rate
 * `S`: the situation, with `hS`: its laws, `h`: the bound of the count
@@ -411,6 +419,7 @@ theorem power_le_card {ζ r : ℝ} (hζ : 1 ≤ ζ) {S : Situation} (hS : S.Ok)
 With one plan the bound is 0. For `ζ ≠ 1` one sure outcome of small or of large volume exceeds it,
 for `r < 0` one of volume 1 that comes later.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate, any real
 
@@ -442,6 +451,7 @@ theorem planBound_iff {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
 
 /-- **with volumes of at least 1 this bound holds exactly for `ζ ≥ 1` and `r ≥ 0`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate, any real
 
@@ -498,6 +508,7 @@ theorem klyubin_losesHalf : AxiomLosesHalf klyubin := fun S a δ hS ha hδ => by
 outcomes falls by the factor `2^(−ζ)`, and "nothing" adds a part that does not depend on the
 situation.
 
+* `hS`, `ha`, `hδ`: `S.Ok`; `0 < a`; `0 ≤ δ`
 * `ζ`, `r`: the exponent and the rate, any reals
 * `S`: the situation, with `hS`: its laws
 * `a`, `δ`: the volume and the delay of "nothing", with `ha`: positive, `hδ`: not negative
@@ -511,6 +522,7 @@ theorem value_losesHalf (ζ r : ℝ) {S : Situation} (hS : S.Ok) {a δ : ℝ} (h
 /-- **the note's metric is not always halved by this loss**, for any `ζ > 0`. For one sure outcome
 the axiom asks for `ζ = 1`; for the choice between two it then asks for `log₂ (3/2) = 1/2`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate, any real
 

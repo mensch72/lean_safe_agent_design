@@ -265,6 +265,7 @@ theorem SepForm.sP4b (h : SepForm D Φ G φ)
 /-- the hypothesis `hlim` of `SepForm.sP4b` for one outer function `g` for all sizes, sums in
 `(0, ∞)` and inner functions that tend to 0.
 
+* `n`: the number of AI players
 * `D`: the set of values (implicit)
 * `φ`: the inner functions (implicit)
 * `g`: the outer function (implicit)

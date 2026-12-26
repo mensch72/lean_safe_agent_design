@@ -27,6 +27,7 @@ open Classical in
 /-- **the goals to prevent each outcome**, and to stay. To prevent `y` has the volume of `y`; any
 other outcome attains it, discounted for the time of this other outcome.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `w`: their volumes
 * `t`: their discount factors
@@ -62,6 +63,7 @@ theorem power_prevent (ζ : ℝ) (w t : Bool → ℝ) (M : Menu Bool) :
 /-- **with two outcomes, to attain and to prevent rank menus alike exactly if `ζ = 1` or the volumes
 agree.**
 
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Bool), 0 < w y`; `∀ (y : Bool), 0 < t y ∧ t y ≤ 1`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `w`: the volumes (implicit), with `hw`: positive
 * `t`: the discount factors (implicit), with `ht`: positive and at most 1
@@ -101,6 +103,9 @@ exponent, the volumes and the times. Who can choose between the two outcomes tha
 prevent every outcome as well as somebody who can choose among all; but there are more outcomes to
 attain for the latter.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `h`, `hζ`, `hw`, `ht`: `2 < Fintype.card Ω`; `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y ∧
+  t y ≤ 1`
 * `Ω`: the outcomes (implicit), with `h`: at least three
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `w`: the volumes (implicit), with `hw`: positive

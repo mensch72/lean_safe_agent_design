@@ -53,6 +53,7 @@ theorem riskTerm_continuous (p : ℝ) :
 
 /-- the term `t ln (t / p)` is at least `t - p`.
 
+* `ht`, `hp`: `0 < t`; `0 < p`
 * `t`: the weight of the outcome, with `ht`: it is positive
 * `p`: its preference weight, with `hp`: it is positive
 
@@ -65,6 +66,7 @@ theorem riskTerm_ge {t p : ℝ} (ht : 0 < t) (hp : 0 < p) :
 
 /-- the term `t ln (t / p)` is more than `t - p` if `t ≠ p`.
 
+* `ht`, `hp`: `0 < t`; `0 < p`
 * `t`: the weight of the outcome, with `ht`: it is positive
 * `p`: its preference weight, with `hp`: it is positive
 * `h`: the two differ
@@ -81,6 +83,9 @@ theorem riskTerm_gt {t p : ℝ} (ht : 0 < t) (hp : 0 < p) (h : t ≠ p) :
 
 /-- the risk as a sum over any finite set that contains the support.
 
+* `K`: the scalars (implicit)
+* `[Ring K]`: `K` is a ring
+* `h`: `q.support ⊆ s`
 * `O`: the outcomes
 * `K`, with `[Ring K]`: the scalars
 * `lg`: the logarithm
@@ -95,6 +100,7 @@ theorem riskWith_eq_sum [Ring K] (lg : K → K) (pref : O → K) (q : Meas K O) 
 
 /-- **Gibbs' inequality** for a measure of any mass.
 
+* `hq`: `q.NonNeg`
 * `O`: the outcomes
 * `pref`: the preference weights
 * `q`: the measure, with `hq`: it is non-negative
@@ -112,6 +118,7 @@ theorem riskWith_ge (pref : O → ℝ) (q : Meas ℝ O) (hq : Meas.NonNeg q)
 /-- **the risk of a probability is not negative**, against preference weights whose sum over the
 outcomes that it charges is at most 1.
 
+* `hq`: `q.IsProb`
 * `O`: the outcomes
 * `pref`: the preference weights
 * `q`: the law of the outcome, with `hq`: it is a probability
@@ -129,6 +136,7 @@ theorem riskWith_nonneg (pref : O → ℝ) (q : Meas ℝ O) (hq : Meas.IsProb q)
 /-- **the risk is 0 exactly if the probability is the preferred one** on the outcomes that it
 charges.
 
+* `hq`: `q.IsProb`
 * `O`: the outcomes
 * `pref`: the preference weights
 * `q`: the law of the outcome, with `hq`: it is a probability
@@ -179,6 +187,8 @@ theorem riskWith_convexOn (pref : O → ℝ) :
 
 /-- **the risk is continuous**, for finitely many outcomes.
 
+* `O`: the outcomes (implicit)
+* `[Finite O]`: `O` is finite
 * `O`, with `[Finite O]`: the outcomes
 * `pref`: the preference weights
 
@@ -215,6 +225,8 @@ the sum of the risks over the steps plus `v.2`.  It is this function of the tota
 bridge (Section 5.11) calls G; the vector is made of the totals of linear metrics
 (`Trial/Mind/SatisficeTotals.lean`).
 
+* `K`: the scalars (implicit)
+* `[Ring K]`: `K` is a ring
 * `Ω`: the readings
 * `K`, with `[Ring K]`: the scalars
 * `lg`: the logarithm

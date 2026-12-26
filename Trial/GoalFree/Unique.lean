@@ -36,6 +36,7 @@ variable {X Y : Situation → ℝ}
 
 /-- **the list forces the metric of the note.**
 
+* `hX`: `GoalFree.GoalFreeAxioms X`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 
 The result is the existence of the two numbers `ζ ≥ 1` and `r ≥ 0`. -/
@@ -53,6 +54,7 @@ theorem goalFree_unique (hX : GoalFreeAxioms X) : ∃ ζ r : ℝ, 1 ≤ ζ ∧ 0
 
 /-- the shared axioms speak of situations with their laws only.
 
+* `hY`: `GoalFree.AxiomsShared Y`
 * `X`, `Y`: two metrics (implicit), with `hY`: the second meets the shared axioms
 * `h`: they agree on all situations with their laws
 
@@ -76,6 +78,7 @@ theorem AxiomsShared.congr (hY : AxiomsShared Y) (h : ∀ S : Situation, S.Ok �
 
 /-- the list speaks of situations with their laws only.
 
+* `hY`: `GoalFree.GoalFreeAxioms Y`
 * `X`, `Y`: two metrics (implicit), with `hY`: the second meets the axioms of the list
 * `h`: they agree on all situations with their laws
 
@@ -89,6 +92,7 @@ theorem GoalFreeAxioms.congr (hY : GoalFreeAxioms Y) (h : ∀ S : Situation, S.O
 
 /-- the shared axioms do not depend on the unit.
 
+* `hX`, `hc`: `GoalFree.AxiomsShared X`; `0 < c`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `c`: a factor (implicit), with `hc`: positive
 
@@ -121,6 +125,7 @@ theorem goalFree_iff (X : Situation → ℝ) : GoalFreeAxioms X ↔ ∃ ζ r : �
 
 /-- the two numbers are determined by the metric.
 
+* `hζ`, `hζ'`: `0 < ζ`; `0 < ζ'`
 * `ζ`, `r`, `ζ'`, `r'`: two pairs of numbers (implicit), with `hζ`, `hζ'`: positive exponents
 * `h`: both give the same metric on situations with their laws
 
@@ -187,6 +192,7 @@ theorem goalFree_strict_iff (X : Situation → ℝ) :
 
 /-- **the metric reads nothing but the menu exactly for `ζ = 1` and `r = 0`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`, `r`: the exponent and the rate (implicit), with `hζ`: `0 < ζ`
 
 The result is the equivalence. -/
@@ -266,6 +272,7 @@ theorem lotLoss_iff (X : Situation → ℝ) : (AxiomsShared X ∧ AxiomLotLoss X
 /-- **to average bits after a seen lot, and to lose the same through every lot in the place of a
 choice, exclude each other.**
 
+* `hX`: `GoalFree.AxiomsShared X`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `lin`: the power after a seen lot is the mean of the powers
 
@@ -283,6 +290,7 @@ theorem not_lotLoss_of_bits (hX : AxiomsShared X)
 
 /-- **what no plan can bring about does not matter**: this follows from the list.
 
+* `hX`: `GoalFree.GoalFreeAxioms X`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 
 The result is the axiom `AxiomOutOfReach`. -/
@@ -295,6 +303,7 @@ theorem outOfReach_of (hX : GoalFreeAxioms X) : AxiomOutOfReach X := by
 /-- **to be told in addition which of two cases occurred adds at most one bit**: this follows from
 the list.
 
+* `hX`: `GoalFree.GoalFreeAxioms X`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 
 The result is the axiom `AxiomOneBitTold`. -/
@@ -309,6 +318,10 @@ theorem oneBitTold_of (hX : GoalFreeAxioms X) : AxiomOneBitTold X := by
 
 /-- **only the best chance of each outcome matters.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hX`, `hv`, `hd`, `hM`: `GoalFree.GoalFreeAxioms X`; `∀ (y : Ω), 0 < v y`; `∀ (y : Ω), 0 ≤ d y`;
+  `M.Ok`
+* `hL`: `L.Ok`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `Ω`: the outcomes, finitely many (implicit)
 * `v`, `d`: their volumes and delays (implicit), with `hv`: positive, `hd`: not negative

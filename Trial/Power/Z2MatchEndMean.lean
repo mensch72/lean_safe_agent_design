@@ -58,6 +58,7 @@ with the mean discounts `1`, `a u` and `1`, `v` the equation reads
 `1 + G(v)^ζ + G(a u)^ζ + G(a u v)^ζ = (1 + G(a u)^ζ) (1 + G(v)^ζ)`, so `G(a u v) = G(a u) G(v)`; the
 factor `a` cancels.
 
+* `x`: a number
 * `C`, `I`: the capability and the individual power (implicit)
 * `G`, `a`: the capability is `G` of the mean of `a^τ` (implicit)
 * `lam`, `ζ`: the parameters of formula (2) (implicit)

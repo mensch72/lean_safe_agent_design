@@ -26,6 +26,7 @@ namespace Pool
 /-- **The mean of order `e` of `t + h` and `t`** can exceed `t` by an amount that does not depend on
 `t` only for `e = 1`.
 
+* `he`, `hf`: `0 < e`; `∀ (h : ℝ), 0 < h → 0 < f h ∧ f h < h`
 * `e`: the exponent (implicit), `he`: positive
 * `f`: the excess, for each `h`
 * `h`: `((t + h)^e + t^e)/2 = (t + f h)^e` for all positive `t` and `h`
@@ -78,7 +79,9 @@ noncomputable def future (r : ℝ) (b : Bool) : Course (Option Bool) :=
   .move (Real.log 2 / r) none (.stay (some b))
 
 /-- **A fair coin decides which of the two futures comes after the present.** The argument is the
-discount rate; the result is a prospect. -/
+discount rate; the result is a prospect.
+
+* `r`: a number -/
 noncomputable def lottery (r : ℝ) : Prospect (Option Bool) :=
   (1 / 2 : ℝ) • Meas.pure (future r false) + (1 / 2 : ℝ) • Meas.pure (future r true)
 
@@ -116,6 +119,7 @@ theorem mem_lottery {r : ℝ} {c : Course (Option Bool)} :
 
 /-- the lottery is a probability law without negative times.
 
+* `hr`: `0 < r`
 * `r`: the discount rate (implicit), `hr`: positive
 
 The result is `Prospect.Ok`. -/
@@ -131,6 +135,7 @@ theorem lottery_ok {r : ℝ} (hr : 0 < r) : (lottery r).Ok := by
 
 /-- **A trade whose cost comes only in one of the two futures.**
 
+* `hr`, `hδ`: `0 < r`; `0 < δ`
 * `r`: the discount rate (implicit), `hr`: positive
 * `X`, `Y`: the present powers of the traders and of the others
 * `W`: the later power of both groups, in both futures
@@ -159,6 +164,8 @@ noncomputable def lotteryTrade {r : ℝ} (hr : 0 < r) (X Y W : ℝ) {δ : ℝ} (
 
 /-- the powerlessness that belongs to a human's own long-term power in the lottery.
 
+* `hU`: `p.κ * ((WholeLow.lowOf p.η (z none) + WholeLow.lowOf p.η (z (some false))) / 2) = U`
+* `hT`: `p.κ * ((WholeLow.lowOf p.η (z none) + WholeLow.lowOf p.η (z (some true))) / 2) = T`
 * `p`: the numbers
 * `z`: the life
 * `U`, `T`: the discounted powerlessness in the two futures (implicit), `hU`, `hT`: their values

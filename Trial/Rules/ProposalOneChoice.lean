@@ -57,6 +57,9 @@ variable {D : Proposal n St Ar Ah Γ Θ} {π : St → FinDist ℝ Ar} {s₀ : St
 
 /-- an action of the cut menu is an action of the menu.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`: equality in `St` can be decided
 * `D`, `π`, `s₀`: the data, the policy and the state of the one decision (implicit)
 * `s`, `a`, `h`: a state and an action of its cut menu
 
@@ -70,6 +73,9 @@ theorem oneChoice_mem {s : St} {a : Ar} (h : a ∈ (D.oneChoice π s₀).model.r
 
 /-- **These data obey the laws.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`: equality in `St` can be decided
 * `D`, `hD`: the data and their laws
 * `π`, `hπ`: a policy of the robot
 * `s₀`: the state of the one decision
@@ -117,6 +123,9 @@ theorem oneChoice_ok (hD : D.Ok) (hπ : IsPolicy D.model.robotMenu π) (s₀ : S
 /-- the expected value at the next state: at the state of the decision it is that of `D`, elsewhere
 the mean over the policy.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`: equality in `St` can be decided
 * `D`, `π`, `s₀`: the data, the policy and the state of the one decision (implicit)
 * `f`: a function of the state
 * `a`: an action
@@ -142,6 +151,9 @@ theorem oneChoice_after (f : St → ℝ) (a : Ar) :
 
 /-- away from the one decision, the least probability of harm is the value after any action.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`: equality in `St` can be decided
 * `D`, `hD`, `π`, `hπ`, `s₀`: as in `oneChoice_ok`
 * `s`, `hs`, `hs₀`: another state, which is not terminal
 * `a`: an action
@@ -159,6 +171,9 @@ theorem oneChoice_least (hD : D.Ok) (hπ : IsPolicy D.model.robotMenu π) {s : S
 /-- **After the one decision, the least probability of harm is the probability of harm** in the
 original data, if the robot follows its policy.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`: equality in `St` can be decided
 * `D`, `hD`, `π`, `hπ`, `s₀`: as in `oneChoice_ok`
 * `s`, `h`: a state of lower rank than the state of the decision
 
@@ -185,6 +200,9 @@ theorem oneChoice_later (hD : D.Ok) (hπ : IsPolicy D.model.robotMenu π) {s : S
 /-- **The contributions of the first reading in these data**: at the one decision it is the second
 reading of the original data; elsewhere it is 0.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`: equality in `St` can be decided
 * `D`, `hD`, `π`, `hπ`, `s₀`: as in `oneChoice_ok`
 * `π'`: a policy; it is not read
 * `s`, `hs`, `a`, `ha`: a state that is not terminal and an action of its cut menu
@@ -213,6 +231,11 @@ decides at `s₀` only and its later choices are drawn by chance, the backward d
 responsibility of the robot for the harm is the contribution of this decision in the second reading,
 in the variants 1, 2, 3 and 4 of the library.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the constraints
+  (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
 * `D`, `hD`: the data and their laws
 * `π`, `hπ`: the robot's policy
 * `s₀`: the state of the one decision, at which the play starts

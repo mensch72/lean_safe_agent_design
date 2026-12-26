@@ -36,6 +36,7 @@ variable {I A : Type}
 /-- **The mean difference between the score of any one action and the score that is drawn is at most
 `log N`.**
 
+* `hn`, `hb`: `l.Nodup`; `b ∈ l`
 * `V`, `A`: the data and the actions (implicit)
 * `f`: the score of a datum; the weights are `e^f`
 * `l`: the menu (implicit), with `hn`: no action is listed twice
@@ -116,6 +117,7 @@ noncomputable def meanShort (T : I → ℝ) (R : DataRule (ManyData I) A) (l : L
 /-- **One budget for all constraints.** The expected shortfalls, each times its factor, are together
 at most the shortfalls of any one action, each times its factor, plus `α U + log N`.
 
+* `hα`, `hn`, `ha`, `hU`: `0 ≤ α`; `l.Nodup`; `a₀ ∈ l`; `∀ a ∈ l, (x a).2 - (x a₀).2 ≤ U`
 * `I`, `[Fintype I]`, `A`: the constraints and the actions
 * `T`: the targets
 * `α`: the factor of assistance (implicit), with `hα`: not negative
@@ -165,6 +167,8 @@ theorem several_budget [Fintype I] (T : I → ℝ) {α : ℝ} (hα : 0 ≤ α) (
 /-- **If some action meets all targets, the budget is `α U + log N`**, however many constraints
 there are.
 
+* `hα`, `hn`, `ha`, `h`: `0 ≤ α`; `l.Nodup`; `a₀ ∈ l`; `∀ (i : I), T i ≤ (x a₀).1 i`
+* `hU`: `∀ a ∈ l, (x a).2 - (x a₀).2 ≤ U`
 * `I`, `[Fintype I]`, `A`: the constraints and the actions
 * `T`: the targets
 * `α`: the factor of assistance (implicit), with `hα`: not negative
@@ -187,6 +191,9 @@ theorem several_kept [Fintype I] (T : I → ℝ) {α : ℝ} (hα : 0 ≤ α) (b 
 
 /-- an expected shortfall is not negative.
 
+* `I`, `A`: the constraints, the actions (implicit)
+* `[Fintype I]`: `I` is finite
+* `hn`: `l.Nodup`
 * `T`, `α`, `b`: the targets and the factors
 * `l`, `x`: the menu with the data of its actions
 * `i`: the constraint
@@ -201,6 +208,8 @@ theorem meanShort_nonneg [Fintype I] (T : I → ℝ) (α : ℝ) (b : I → ℝ) 
 
 /-- **The expected shortfall of each single constraint.**
 
+* `hα`, `hb`, `hn`, `ha`: `0 ≤ α`; `∀ (i : I), 0 ≤ b i`; `l.Nodup`; `a₀ ∈ l`
+* `hU`, `hi`: `∀ a ∈ l, (x a).2 - (x a₀).2 ≤ U`; `0 < b i`
 * `I`, `[Fintype I]`, `A`: the constraints and the actions
 * `T`: the targets
 * `α`: the factor of assistance (implicit), with `hα`: not negative
@@ -228,6 +237,8 @@ theorem several_each [Fintype I] (T : I → ℝ) {α : ℝ} (hα : 0 ≤ α) {b 
 /-- **Where nothing gives way, long-term power loses on average a fixed share of the margin at
 most.**
 
+* `hα`, `hK`, `hβ`, `hm`: `0 ≤ α`; `0 < K`; `∀ (j : I), 0 ≤ β j`; `0 < m`
+* `hn`, `ha`, `h`, `hU`: `l.Nodup`; `a₀ ∈ l`; `m ≤ (x a₀).1 p`; `∀ a ∈ l, (x a).2 - (x a₀).2 ≤ U`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others
 * `α`, `K`, `β`: the numbers of the version (implicit), with `hα`, `hβ`: not negative, `hK`:
@@ -267,6 +278,9 @@ theorem stay_share [Fintype I] [DecidableEq I] (p : I) (t : I → ℝ) {α K : �
 /-- **Where everything else gives way, near the critical level the others take nothing from
 long-term power.**
 
+* `hα`, `hK`, `hh`, `hβ`: `0 ≤ α`; `0 < K`; `0 < h`; `∀ (j : I), 0 ≤ β j`
+* `hm`, `hn`, `ha`, `h₀`: `0 < m`; `l.Nodup`; `a₀ ∈ l`; `m ≤ (x a₀).1 p`
+* `hU`: `∀ a ∈ l, (x a).2 - (x a₀).2 ≤ U`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others
 * `α`, `K`, `h`, `e`, `β`: the numbers of the version (implicit), with `hα`, `hβ`: not negative,

@@ -48,6 +48,7 @@ structure Situation.WithinBits (S : Situation) (J : ℕ) : Prop where
 
 /-- each situation has such a number.
 
+* `hS`: `S.Ok`
 * `S`: the situation (implicit), with `hS`: its laws
 
 The result is the existence. -/
@@ -73,6 +74,7 @@ theorem exists_withinBits {S : Situation} (hS : S.Ok) : ∃ J, S.WithinBits J :=
 
 /-- one situation after another: the numbers of doublings add up.
 
+* `hT`, `h`, `h'`: `T.Ok`; `S.WithinBits J`; `T.WithinBits K`
 * `S`, `T`: the situations (implicit), with `hT`: the laws of the second
 * `J`, `K`: the numbers of doublings (implicit), with `h`, `h'`: they are enough
 
@@ -106,6 +108,7 @@ theorem Situation.WithinBits.andThen {S T : Situation} (hT : T.Ok) {J K : ℕ}
 
 /-- **for `n` copies in a row the number of doublings grows in proportion to `n`.**
 
+* `hS`, `h`: `S.Ok`; `S.WithinBits J`
 * `S`: the situation (implicit), with `hS`: its laws
 * `J`: the number of doublings (implicit), with `h`: it is enough for one copy
 * `n`: how many copies
@@ -125,6 +128,7 @@ theorem within_copies {S : Situation} (hS : S.Ok) {J : ℕ} (h : S.WithinBits J)
 
 /-- a number between `2^(−J)` and `2^J` lies between a power of 2 and its double.
 
+* `lo`, `hi`: `1 ≤ 2 ^ J * x`; `x ≤ 2 ^ J`
 * `J`: the number of doublings (implicit)
 * `x`: the number (implicit), with `lo`, `hi`: the bounds
 
@@ -146,6 +150,8 @@ theorem exists_dyadic {J : ℕ} {x : ℝ} (lo : 1 ≤ 2 ^ J * x) (hi : x ≤ 2 ^
 /-- **finitely many types bound the sum that defines the metric between the two**, up to a constant
 and a power of the number of doublings.
 
+* `h`, `hm`, `h0`, `h1`: `GoalFree.SureForm X b ρ`; `GoalFree.AxiomSeenLotMean β X`; `0 < β`; `β <
+  1`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form, `hm`: after a seen
   lot the metric takes the mean of order `β`
 * `β`: the order (implicit), with `h0`, `h1`: between 0 and 1
@@ -202,6 +208,9 @@ theorem SureForm.exists_types (h : SureForm X b ρ) (hm : AxiomSeenLotMean β X)
 /-- **each metric with the mean of order `β` has at least the options of the metric between the
 two.**
 
+* `h`, `hm`, `h0`, `h1`: `GoalFree.SureForm X b ρ`; `GoalFree.AxiomSeenLotMean β X`; `0 < β`; `β <
+  1`
+* `hS`: `S.Ok`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form, `hm`: after a seen
   lot the metric takes the mean of order `β`
 * `β`: the order (implicit), with `h0`, `h1`: between 0 and 1

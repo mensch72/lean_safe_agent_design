@@ -124,6 +124,7 @@ Assumption T holds for these goals below `x₀`, and every state reached from `x
 then the weighted trajectory count at `x₀` is the count of the EMPO paper's individual power,
 `V_h(x₀) = ∑_s C_h({s})(x₀)^ζ`, with the boundary values 0.
 
+* `hp₀`, `hζ`, `hT`: `0 < p₀`; `1 ≤ ζ`; `(W.toEventGameForm (WaitLaw K)).WaypointTree x₀`
 * `S`, `X`, `K`: the signature, the states and the scalars
 * `[Field K]`, `[LinearOrder K]`, `[DecidableEq X]`: the scalars with an order, and decidable
   equality of states
@@ -174,6 +175,7 @@ theorem HumanModel.trajCount_tree [Field K] [LinearOrder K] [DecidableEq X]
 contributions of the state goals: the weighted trajectory count at `x₀` is the count of the goal set
 `{s}`, `s` a state of positive importance (`GoalSet.IsPowerCountReal`).
 
+* `hp₀`, `hζ`, `hT`: `0 < p₀`; `0 < ζ`; `(W.toEventGameForm (WaitLaw ℝ)).WaypointTree x₀`
 * `S`, `X`, `[DecidableEq X]`: the signature and the states, with decidable equality
 * `H`: the record, whose goal sets are listed state goals with the states as aims
 * `W`, `w`, `π`, `h`: the world model, the weight of every move, the profile of the own movers and
@@ -251,6 +253,7 @@ theorem HumanModel.trajCount_tree_real [DecidableEq X]
 
 /-- the count with a real exponent is at least 1, under the laws of the model.
 
+* `hp₀`, `hζ`: `0 < p₀`; `0 < ζ`
 * `S`, `X`, `F`, `[DecidableEq X]`: the signature, the states and the goal families of the record
 * `H`, `W`, `w`, `π`, `h`: the record, the world model, the weight of every move, the profile of the
   own movers and the human
@@ -278,6 +281,7 @@ EMPO paper's individual power `I_h` at `x₀` on the scale `lam` (`lam = 1` in t
 satisfies `2^(I_h/lam) = V_h(x₀)`, with `V_h` the weighted trajectory count for the same real
 exponent `ζ > 0` and with the boundary values 0.
 
+* `hlam`: `lam ≠ 0`
 * `S`, `X`, `[DecidableEq X]`, `H`, `W`, `w`, `π`, `h`, `p₀`, `ζ`, `hp₀`, `hζ`, `hW`, `hw`, `hσ`,
   `x₀`, `hT`, `hA`, `hvol`, `hH`: as in `HumanModel.trajCount_tree_isPowerCountReal`
 * `lam`: the scale factor (implicit), `hlam`: `lam ≠ 0`
@@ -308,6 +312,7 @@ trajectory goal set at the finest resolution (the logarithm of the integral of t
 needed; for volumes 1 the integral is `∑_g C(g)^ζ`
 (`HumanModel.trajCount_hasIntegral_real_unweighted`).
 
+* `hlam`: `lam ≠ 0`
 * `S`, `X`, `[DecidableEq X]`, `H`, `W`, `w`, `π`, `h`, `p₀`, `ζ`, `hp₀`, `hζ`, `hW`, `hw`, `hσ`,
   `hH`, `x`: as in `HumanModel.trajCount_isPowerCountReal`
 * `lam`: the scale factor (implicit), `hlam`: `lam ≠ 0`

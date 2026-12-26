@@ -29,6 +29,10 @@ variable {Hy : Hierarchy ℝ D H A Ar ι St}
 
 /-- What a waypoint contributes to the count is not negative.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `hs`, `ht`, `hp`, `hd`: `Hy.Sound`; `∀ (w q : ℝ), 0 ≤ w → 0 ≤ q → 0 ≤ term w q`; `0 ≤ p₀`; `∀ (d :
+  D), 0 ≤ disc d`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `term`: the term of a waypoint (implicit), with `ht`: it is not negative
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is not negative
@@ -51,6 +55,10 @@ theorem Sound.wayTerm_nonneg (hs : Hy.Sound) {term : ℝ → ℝ → ℝ}
 
 /-- The weights of the recursion for the count are not negative.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `hs`, `ht`, `hp`, `hd`: `Hy.Sound`; `∀ (w q : ℝ), 0 ≤ w → 0 ≤ q → 0 ≤ term w q`; `0 ≤ p₀`; `∀ (d :
+  D), 0 ≤ disc d`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `term`: the term of a waypoint (implicit), with `ht`: it is not negative
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is not negative
@@ -81,6 +89,9 @@ theorem Sound.countKern_nonNeg (hs : Hy.Sound) {term : ℝ → ℝ → ℝ}
 
 /-- The weights of the recursion for long-term power are not negative and add up to at most 1.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `hs`, `hd`, `hd1`: `Hy.Sound`; `∀ (d : D), 0 ≤ disc d`; `∀ (d : D), disc d ≤ 1`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `disc`: the discount factor of a time (implicit), with `hd`, `hd1`: it lies between 0 and 1
 * `s`: the situation
@@ -110,6 +121,9 @@ theorem Sound.lowKern_subProb (hs : Hy.Sound) {disc : D → ℝ} (hd : ∀ d, 0 
 
 /-- What a step adds to the count is not negative.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `hV`: `∀ (s : Sit ι St), 1 ≤ Vbar s`
 * `Hy`: the hierarchy (implicit)
 * `Vbar`: the counts of the player at the edge (implicit), with `hV`: they are at least 1
 * `s`: the situation
@@ -123,6 +137,11 @@ theorem countConst_nonneg {Vbar : Sit ι St → ℝ} (hV : ∀ s, 1 ≤ Vbar s) 
 
 /-- From the count 1 on, a step does not go below 1.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `hs`, `ht`, `hp`, `hd`: `Hy.Sound`; `∀ (w q : ℝ), 0 ≤ w → 0 ≤ q → 0 ≤ term w q`; `0 ≤ p₀`; `∀ (d :
+  D), 0 ≤ disc d`
+* `hV`: `∀ (s : Sit ι St), 1 ≤ Vbar s`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `term`: the term of a waypoint (implicit), with `ht`: it is not negative
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is not negative
@@ -150,6 +169,11 @@ theorem Sound.one_le_countStep (hs : Hy.Sound) {term : ℝ → ℝ → ℝ}
 
 /-- **A play that is cut later has no smaller count.**
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `hs`, `ht`, `hp`, `hd`: `Hy.Sound`; `∀ (w q : ℝ), 0 ≤ w → 0 ≤ q → 0 ≤ term w q`; `0 ≤ p₀`; `∀ (d :
+  D), 0 ≤ disc d`
+* `hV`: `∀ (s : Sit ι St), 1 ≤ Vbar s`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `term`: the term of a waypoint (implicit), with `ht`: it is not negative
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is not negative
@@ -167,6 +191,11 @@ theorem Sound.cutCount_mono (hs : Hy.Sound) {term : ℝ → ℝ → ℝ}
 
 /-- The count of a cut play is at least 1.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `hs`, `ht`, `hp`, `hd`: `Hy.Sound`; `∀ (w q : ℝ), 0 ≤ w → 0 ≤ q → 0 ≤ term w q`; `0 ≤ p₀`; `∀ (d :
+  D), 0 ≤ disc d`
+* `hV`: `∀ (s : Sit ι St), 1 ≤ Vbar s`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `term`: the term of a waypoint (implicit), with `ht`: it is not negative
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is not negative
@@ -187,6 +216,10 @@ theorem Sound.one_le_cutCount (hs : Hy.Sound) {term : ℝ → ℝ → ℝ}
 /-- **Where every play ends, the cut does not matter in the end**: after more steps than the rank of
 the situation the count is that of the hierarchy.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`, `n`: the durations of moves, the players, the players' actions,
+  the robot's actions, the names of the models, the states of each model, the number of steps after
+  which the play is cut
+* `s`: the situation
 * `Hy`: the hierarchy (implicit)
 * `hh`, `hw`: hand-overs and moves aimed at a waypoint lower the rank
 * `term`: the term of a waypoint, a function of its volume and its capability
@@ -211,6 +244,10 @@ theorem cutCount_eq_count (hh : Hy.HandLaw) (hw : Hy.WayLaw) (term : ℝ → ℝ
 
 /-- **The same for the count of powerlessness.**
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`, `n`: the durations of moves, the players, the players' actions,
+  the robot's actions, the names of the models, the states of each model, the number of steps after
+  which the play is cut
+* `s`: the situation
 * `Hy`: the hierarchy (implicit)
 * `hh`, `hf`: hand-overs and moves at which nobody aims lower the rank
 * `low`: the lack of power now

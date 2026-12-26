@@ -33,6 +33,8 @@ is the one-step failure at `x`: what one step of the model gives for the model's
 what one step of reality gives for them.  If the failure vanishes at every state, this is the
 lumping lemma `linSolve_lump`.
 
+* `[Field K]`: `K` is a field
+* `hk`, `hk'`: `RankDecreasing rank k`; `RankDecreasing rank' k'`
 * `K`: the scalars, a field
 * `X`, `Y`: the states of reality and of the model
 * `p`: the map from the states of reality to those of the model; nothing is asked of it
@@ -63,6 +65,10 @@ variable {S S' : GameSig} {X X' K D : Type} [Field K] [LinearOrder K] [IsStrictO
 
 /-- an expectation under a probability law stays in the range of the integrand
 
+* `α`: the points (implicit)
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
+* `hd`, `h`: `d.IsProb`; `∀ (a : α), d.Charges a → 0 ≤ f a ∧ f a ≤ R`
 * `K`: the scalars; `α`: the points
 * `d`: the law, with `hd`: it is a probability law
 * `f`: the integrand
@@ -82,6 +88,10 @@ theorem FinDist.expect_mem_range {α : Type} {d : FinDist K α} (hd : d.IsProb) 
 /-- two integrands that differ by at most `c` at the charged points have expectations that differ
 by at most `c`
 
+* `α`: the points (implicit)
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
+* `hd`, `h`: `d.IsProb`; `∀ (a : α), d.Charges a → |f a - g a| ≤ c`
 * `K`: the scalars; `α`: the points
 * `d`: the law, with `hd`: it is a probability law
 * `f`, `g`: the integrands
@@ -103,6 +113,7 @@ namespace InterpMap
 /-- **the misspecification of the draws, per state**: the total variation distance between the
 image of the law of the next event and its pre-event state in reality and the law of the model.
 
+* `[Field K]`, `[LinearOrder K]`: `K` is a field; `K` is linearly ordered
 * `S`, `S'`, `X`, `X'`: the signatures and the states of reality and of the model
 * `K`, `D`: the scalars and the laws of waiting times
 * `[DecidableEq X']`: the states of the model are compared
@@ -117,6 +128,7 @@ def misPre [DecidableEq X'] (φ : InterpMap S S' X X') (G : EventGameForm S X K 
 /-- **the misspecification of a move, per event type, state and action**: the total variation
 distance between the image of the law of the landing state in reality and the law of the model.
 
+* `[Field K]`, `[LinearOrder K]`: `K` is a field; `K` is linearly ordered
 * `S`, `S'`, `X`, `X'`: the signatures and the states of reality and of the model
 * `K`, `D`: the scalars and the laws of waiting times
 * `[DecidableEq X']`: the states of the model are compared
@@ -133,6 +145,8 @@ formed, the policies are policies, the terminal flags, the waypoint flags and th
 moves agree along the map, and the weights lie in `[0, q]` with `q ≤ 1`.  Nothing is asked of the
 draws and landings: how far these fail to commute is what the bounds below measure.
 
+* `[Field K]`, `[LinearOrder K]`, `[WaitWF D]`: `K` is a field; `K` is linearly ordered; the laws of
+  waits of `D`
 * `S`, `S'`, `X`, `X'`: the signatures and the states of reality and of the model
 * `K`, `D`: the scalars and the laws of waiting times; `[WaitWF D]`: the well-formed ones
 * `φ`: the interpretation map
@@ -179,6 +193,17 @@ the draws at `x` is `ε₁`-near the model's, the image of every landing law tha
 `ε₂`-near the model's, and the believed policy is the image of the policy in force, then the image
 of the law of one move is `(ε₁ + ε₂)`-near the model's.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`: `K` is a field; `K` is
+  linearly ordered; sums and products in `K` respect the order strictly; the laws of waits of `D`
+* `φ`: the interpretation map (implicit)
+* `G`: the game form (implicit)
+* `σ`: the policy (implicit)
+* `w`: a number for each move (implicit)
+* `G'`: the second game form (implicit)
+* `σ'`: the policy in the second game form (implicit)
+* `w'`: a number for each move of the second game form (implicit)
+* `q`: the bound on the weights (the discount factor of one event; 1 without discounting) (implicit)
+* `ht`: `G.isTerminal x = false`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, states, scalars and laws of waiting times
 * `h`: reality and the model can be compared (`Comparable`, with its parameters)
 * `hσ`: at the images, the believed policy denotes the image of the policy in force
@@ -258,6 +283,8 @@ theorem near_moveLaw (h : φ.Comparable G σ w G' σ' w' q)
 omit [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D] in
 /-- the capability below the goal is the boundary value at a terminal state
 
+* `[Field K]`: `K` is a field
+* `hG`, `hσ`, `ht`: `G.RankLaw`; `σ.OnMenu G`; `G.isTerminal x = true`
 * `S`, `X`, `K`, `D`: the signature, states, scalars and laws of waiting times
 * `G`: the game form, with `hG`: its rank law
 * `σ`: the policy, with `hσ`: it chooses from the menus
@@ -276,6 +303,8 @@ theorem _root_.SafeAgents.EventGameForm.gacBelow_of_terminal (G : EventGameForm 
 omit [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D] in
 /-- the capability below the goal at a state that is not terminal, as one expectation
 
+* `[Field K]`: `K` is a field
+* `hG`, `hσ`, `ht`: `G.RankLaw`; `σ.OnMenu G`; `G.isTerminal x = false`
 * `S`, `X`, `K`, `D`: the signature, states, scalars and laws of waiting times
 * `G`: the game form, with `hG`: its rank law
 * `σ`: the policy, with `hσ`: it chooses from the menus
@@ -294,6 +323,10 @@ theorem _root_.SafeAgents.EventGameForm.gacBelow_of_not_terminal (G : EventGameF
 
 /-- the capability below the goal lies in `[0, 1]`, for boundary values in `[0, 1]`
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`: `K` is a field; `K` is
+  linearly ordered; sums and products in `K` respect the order strictly; the laws of waits of `D`
+* `hG`, `hσ`, `hw`, `hcont`: `G.WF`; `σ.IsPolicyAtDraws G`; `G.UnitWeight w`; `∀ (x : X), 0 ≤ cont x
+  ∧ cont x ≤ 1`
 * `S`, `X`, `K`, `D`: the signature, states, scalars and laws of waiting times
 * `G`: the game form, with `hG`: it is well formed
 * `σ`: the policy, with `hσ`: it is a policy at the draws
@@ -329,6 +362,17 @@ theorem _root_.SafeAgents.EventGameForm.gacBelow_mem_unit (G : EventGameForm S X
 
 /-- **the error below the goal, after at most `n` events**
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`: `K` is a field; `K` is
+  linearly ordered; sums and products in `K` respect the order strictly; the laws of waits of `D`
+* `φ`: the interpretation map (implicit)
+* `G`: the game form (implicit)
+* `σ`: the policy (implicit)
+* `w`: a number for each move (implicit)
+* `G'`: the second game form (implicit)
+* `σ'`: the policy in the second game form (implicit)
+* `w'`: a number for each move of the second game form (implicit)
+* `q`: the bound on the weights (the discount factor of one event; 1 without discounting) (implicit)
+* `hε0`, `hε1`, `hcont`: `0 ≤ ε`; `ε ≤ 1`; `∀ (x : X'), 0 ≤ cont x ∧ cont x ≤ 1`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, states, scalars and laws of waiting times
 * `h`: reality and the model can be compared (`Comparable`, with its parameters)
 * `ε`: the tolerance per event, with `hε0`, `hε1`: it lies in `[0, 1]`
@@ -410,6 +454,17 @@ goal and boundary values pulled back along the map, by at most
 `errBound q ε n = q ε ∑_{i<n} (q (1 - ε))^i`, where `n` is the rank of the state, a bound on the
 number of further events.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`: `K` is a field; `K` is
+  linearly ordered; sums and products in `K` respect the order strictly; the laws of waits of `D`
+* `φ`: the interpretation map (implicit)
+* `G`: the game form (implicit)
+* `σ`: the policy (implicit)
+* `w`: a number for each move (implicit)
+* `G'`: the second game form (implicit)
+* `σ'`: the policy in the second game form (implicit)
+* `w'`: a number for each move of the second game form (implicit)
+* `q`: the bound on the weights (the discount factor of one event; 1 without discounting) (implicit)
+* `hε0`, `hε1`, `hcont`: `0 ≤ ε`; `ε ≤ 1`; `∀ (x : X'), 0 ≤ cont x ∧ cont x ≤ 1`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, states, scalars and laws of waiting times
 * `h`: reality and the model can be compared (`Comparable`, with its parameters)
 * `ε`: the tolerance per event, with `hε0`, `hε1`: it lies in `[0, 1]`

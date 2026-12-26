@@ -204,6 +204,8 @@ theorem home_sets (c d : ℝ) :
 
 /-- The behaviour that takes one action at the start for sure gives laws on the menus.
 
+* `s`: a state of the example
+* `hs`: `Constrained.homeModel.terminal s = false`
 * `c`, `hc`: an action of the menu at the start
 
 The result is this at every state that is not terminal. -/

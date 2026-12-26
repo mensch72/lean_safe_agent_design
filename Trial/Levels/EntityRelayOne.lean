@@ -35,6 +35,7 @@ variable {S S' : Responsibility.Sig} {O K : Type}
 
 /-- **Nobody is asked twice**: no label comes twice on a way.
 
+* `A`: the acts of the player (implicit)
 * `S`: the labels of the members' moves (implicit), `A`: the acts of the player (implicit)
 * the unnamed argument: how the acts are carried out
 
@@ -58,6 +59,7 @@ def Relay.Way.fill {A : Type} (σ : Responsibility.Profile S) :
 
 /-- the act that plans amount to reads the plans at the moves of the relay only.
 
+* `h`: `∀ (z : S.Y), Entity.Relay.Has z m → σ z = σ' z`
 * `S`, `A`: as in `Relay.Once` (implicit)
 * `σ`, `σ'`: the plans (implicit)
 * `m`: how the acts are carried out, `h`: the plans agree at its moves
@@ -74,6 +76,7 @@ theorem Relay.act_congr {A : Type} {σ σ' : Responsibility.Profile S} (m : Rela
 
 /-- the plans that follow a way amount to its act.
 
+* `w`: a way through the move
 * `S`, `A`: as in `Relay.Once` (implicit)
 * `σ`: the plans that are kept at all other moves
 * `m`, `b`: how the acts are carried out, and the act of the player (implicit), `w`: the way
@@ -92,6 +95,7 @@ theorem Relay.Way.act_fill {A : Type} (σ : Responsibility.Profile S) {m : Relay
 /-- **The members cover the plans of their player** if at each move they know all that the player
 knows: no information set of a member serves two information sets of the player.
 
+* `ways`: an element of `(y : S'.Y) → (b : S'.Act y) → (c y).Way b`
 * `S`, `S'`: the labels of the finer and of the coarser model (implicit)
 * `O`, `K`: the outcomes and the scalars (implicit)
 * `c`: how the acts are carried out (implicit), `ways`: a way to carry out every act
@@ -125,6 +129,7 @@ variable {S : Responsibility.Sig} {O K : Type} (y' : S.Y) (ι : Responsibility.I
 
 /-- what follows the first of the two moves: the second one, or the end of the matter.
 
+* `y'`: a decision node
 * `S`: the labels of the other moves (implicit), with `y'`: that of the second of the two moves
 * `ι`: the acts of the first move besides the one that leads to the second
 * the unnamed argument: the act of the first move
@@ -138,6 +143,7 @@ def afterFirst : Option ι.T →
 /-- how the merged move of the library's axiom (IND) is carried out: the first of the two moves
 either leads to the second one or ends the matter. All other moves stay as they are.
 
+* `y`: an element of `((S.addLabel ι.opt).addLabel ((S.act y').sum ι)).Y`
 * `S`, `y'`, `ι`: as in `afterFirst`
 * the unnamed argument: the label of a move of the player
 
@@ -149,6 +155,8 @@ def oneMove : ∀ y : ((S.addLabel (.opt ι)).addLabel (.sum (S.act y') ι)).Y,
 
 /-- the way to carry out each act of the player.
 
+* `y`: an element of `((S.addLabel ι.opt).addLabel ((S.act y').sum ι)).Y`
+* `b`: an element of `((S.addLabel ι.opt).addLabel ((S.act y').sum ι)).Act y`
 * `S`, `y'`, `ι`: as in `afterFirst`
 * the unnamed arguments: the label of a move of the player and the act
 
@@ -164,6 +172,7 @@ def oneMoveWays : ∀ (y : ((S.addLabel (.opt ι)).addLabel (.sum (S.act y') ι)
 
 /-- a part of the tree in which nothing is merged is as before.
 
+* `t`: the tree with the labels
 * `S`, `O`, `K`, `y'`, `ι`: as in `carried_ind`
 * the unnamed argument: a tree of the finer model
 
@@ -178,6 +187,8 @@ theorem carried_relabel : ∀ t : GTree (S.addLabel (.opt ι)) O K,
 /-- **The library's relation (IND) is a case of `carried`**: the tree with two moves is what the
 members do in place of the merged moves.
 
+* `T`: the tree with the labels (implicit)
+* `T'`: the tree with merged moves (implicit)
 * `S`, `O`, `K`: the labels of the other moves, the outcomes and the scalars (implicit)
 * `y'`, `ι`: as in `oneMove`
 * the unnamed arguments: the trees with two moves and with one (implicit), and that the second
@@ -205,6 +216,7 @@ variable {y' ι} {E M : Type} [DecidableEq E] [DecidableEq M] [Fintype M]
 omit [DecidableEq M] in
 /-- the owners fit: the merged move is the player's, and the two moves are of those it acts for.
 
+* `[DecidableEq E]`, `[Fintype M]`: equality in `E` can be decided; `M` is finite
 * `S`, `y'`, `ι`: as in `oneMove` (implicit)
 * `E`, `M`: the players of the coarser and of the finer model (implicit)
 * `ag`, `a`, `e`: the owners in the finer model, the actor map and the player (implicit)
@@ -232,6 +244,8 @@ theorem ownersFit_oneMove (h1 : a (ag none) = e) (h2 : a (ag (some y')) = e)
 omit [DecidableEq E] [DecidableEq M] [Fintype M] in
 /-- the members cover the plans of their player if the two moves do not occur unmerged.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
 * `S`, `O`, `K`, `y'`, `ι`: as in `carried_ind` (implicit)
 * `T'`: the tree with merged moves (implicit)
 * `c4`, `c5`: the first and the second of the two moves do not occur in it
@@ -282,6 +296,9 @@ theorem covers_oneMove [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 omit [DecidableEq E] [DecidableEq M] [Fintype M] in
 /-- the acts that carry out one act of the player, on a condition.
 
+* `[Decidable p]`, `[Decidable q]`: it can be decided whether `p` holds; it can be decided whether
+  `q` holds
+* `h`: `p ↔ q`
 * `S`, `y'`, `ι`: as in `oneMove` (implicit)
 * `x`: the act of the player with its label
 * `p`, `q`: the condition in two forms (implicit), `h`: they agree
@@ -295,6 +312,9 @@ theorem acts_ite (x : Σ y : ((S.addLabel (.opt ι)).addLabel (.sum (S.act y') �
 
 /-- the acts of the group on a play in a part of the tree in which nothing is merged.
 
+* `[DecidableEq E]`, `[DecidableEq M]`, `[Fintype M]`: equality in `E` can be decided; equality in
+  `M` can be decided; `M` is finite
+* `t`: the tree with the labels (implicit)
 * `S`, `O`, `K`, `y'`, `ι`, `E`, `M`, `ag`, `a`, `e`, `h1`, `h2`, `C`: as in `ownersFit_oneMove`
 * the unnamed arguments: a tree of the finer model (implicit) and a play of it with the new labels
 
@@ -318,6 +338,11 @@ theorem gHist_relabelled (h1 : a (ag none) = e) (h2 : a (ag (some y')) = e)
 
 /-- the acts of the group on a play with two moves are those that carry out the acts of the player.
 
+* `[DecidableEq E]`, `[DecidableEq M]`, `[Fintype M]`: equality in `E` can be decided; equality in
+  `M` can be decided; `M` is finite
+* `T`: the tree with the labels (implicit)
+* `T'`: the tree with merged moves (implicit)
+* `q`: a play or another position of the coarser tree
 * `S`, `O`, `K`, `y'`, `ι`, `E`, `M`, `ag`, `a`, `e`, `h1`, `h2`, `C`: as in `ownersFit_oneMove`
 * the unnamed arguments: the two trees (implicit), how the second comes from the first, and a play
   of the second
@@ -367,6 +392,11 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K] {T : GTree (S.addLabe
 /-- **Variant 3, one move in place of two: the degree of the player is at most the group degree of
 its members**, in every tree.
 
+* `[DecidableEq E]`, `[DecidableEq M]`, `[Fintype M]`, `[Field K]`, `[LinearOrder K]`,
+  `[IsStrictOrderedRing K]`, `[DecidablePred ε]`: equality in `E` can be decided; equality in `M`
+  can be decided; `M` is finite; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly; it can be decided whether `ε` holds
+* `h1`, `h2`, `hT'`: `a (ag none) = e`; `a (ag (some y')) = e`; `T'.WF`
 * `K`, `E`, `M`, `O`: the scalars, the players of the coarser and of the finer model and the
   outcomes (implicit)
 * `S`, `y'`, `ι`: the labels of the other moves, the second of the two moves and the other acts of
@@ -399,6 +429,27 @@ and one scenario show the greatest risk of each of the moves that carry it out. 
 these are two moves; for any other act it is one.
 
 * all arguments: as in `degree_oneMove_odquws_le`
+
+* `O`, `K`, `E`, `M`: the outcomes, the scalars, the players of the coarser model, the players of
+  the finer model (implicit)
+* `[DecidableEq E]`, `[DecidableEq M]`, `[Fintype M]`, `[Field K]`, `[LinearOrder K]`,
+  `[IsStrictOrderedRing K]`, `[DecidablePred ε]`: equality in `E` can be decided; equality in `M`
+  can be decided; `M` is finite; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly; it can be decided whether `ε` holds
+* `S`: an element of `Responsibility.Sig`
+* `y'`: a decision node (implicit)
+* `ι`: the index of the variant (implicit)
+* `ag`: who decides at each node (implicit)
+* `a`: what each member decides at (implicit)
+* `e`: an event (implicit)
+* `T`: the tree with the labels (implicit)
+* `T'`: the tree with merged moves (implicit)
+* `ε`: the event
+* `C`: a group of players of the coarser model
+* `q`: a play or another position of the coarser tree
+* `h1`, `h2`, `hT'`, `c4`: `a (ag none) = e`; `a (ag (some y')) = e`; `T'.WF`;
+  `Responsibility.GTree.countLabel (some none) T' = 0`
+* `c5`: `Responsibility.GTree.countLabel (some (some y')) T' = 0`
 
 The result is the equivalence, for the backward degrees. -/
 theorem degree_oneMove_odquws_eq_iff (h1 : a (ag none) = e) (h2 : a (ag (some y')) = e)

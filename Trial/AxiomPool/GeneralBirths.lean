@@ -67,6 +67,7 @@ def neverBorn (c : ℝ) (n : Population (Life S)) : Population (Life S) :=
 
 /-- **a life still to come**, seen from `s`.
 
+* `S`: the situations (implicit)
 * `F`: the course of events
 * `c`: the power that is entered where the life is not lived
 * `s`: the situation of the evaluation
@@ -83,6 +84,7 @@ structure ToCome (F : Flow S) (c : ℝ) (s : S) (l : Life S) : Prop where
 
 /-- a life that begins with the entry into some situations, with one power from then on.
 
+* `S`: the situations (implicit)
 * `D`: the situations in which it is lived
 * `c`: the power that is entered elsewhere
 * `x`: the power in `D`
@@ -93,6 +95,7 @@ noncomputable def bornIn (D : S → Prop) (c x : ℝ) : Life S :=
 
 /-- **a life that ends** with the entry into some situations.
 
+* `S`: the situations (implicit)
 * `D`: the situations after the death
 * `c`: the power that is entered for the dead
 * `l`: the life without this death
@@ -105,6 +108,8 @@ noncomputable def endsIn (D : S → Prop) (c : ℝ) (l : Life S) : Life S :=
 
 /-- the powers of a life that begins, and of one that ends, with the entry into `D`.
 
+* `S`: the situations (implicit)
+* `l`: an element of `Births.Life S`
 * `D`: the situations
 * `c`: the power that is entered where nobody lives
 * `x`: the power of the newborn; `l`: the life that ends
@@ -118,6 +123,9 @@ theorem bornIn_endsIn (D : S → Prop) (c x : ℝ) (l : Life S) (u : S) :
 
 /-- a sum over those who are counted that is nowhere greater gives no more long-term powerlessness.
 
+* `S`: the situations (implicit)
+* `F`: the course of events (implicit)
+* `hm`: `Lives.PosNumbers m`
 * `p`, `w`: the parameters and who is counted
 * `m`, `m'`: the two populations (implicit), with `hm`: positive numbers in the first
 * `s`: the situation of the evaluation (implicit)
@@ -131,6 +139,9 @@ theorem lowAt_le (p : LongPar) (w : CountRule) {m m' : Population (Life S)} (hm 
 
 /-- the same, strictly, if the first sum is less in one situation that can be reached and lasts.
 
+* `S`: the situations (implicit)
+* `F`: the course of events (implicit)
+* `hm`, `ht`, `hl`: `Lives.PosNumbers m`; `F.Reach s t`; `F.Lasts t`
 * `p`, `w`: the parameters and who is counted
 * `m`, `m'`: the two populations (implicit), with `hm`: positive numbers in the first
 * `s`, `t`: the evaluation and that situation (implicit), with `ht` and `hl`
@@ -145,6 +156,7 @@ theorem lowAt_lt (p : LongPar) (w : CountRule) {m m' : Population (Life S)} (hm 
 
 /-- the sum over two populations together.
 
+* `S`: the situations (implicit)
 * `p`, `w`: the parameters and who is counted
 * `m`, `n`: the populations
 * `s`, `u`: the evaluation and the situation that is added up
@@ -157,6 +169,7 @@ theorem counted_add (p : LongPar) (w : CountRule) (m n : Population (Life S)) (s
 
 /-- nobody who is counted, no sum.
 
+* `S`: the situations (implicit)
 * `p`, `w`: the parameters and who is counted
 * `n`: the population (implicit)
 * `s`, `u`: the evaluation and the situation that is added up (implicit)
@@ -182,6 +195,7 @@ theorem fork_toCome (c x : ℝ) : ToCome fork c .now (bornIn fork.edge c x) :=
 /-- two worlds of the example compared at `now`: if the sum over those who are counted is less after
 the branching, and nowhere greater before it, long-term powerlessness is less.
 
+* `hm`: `Lives.PosNumbers m`
 * `p`, `w`: the parameters and who is counted
 * `m`, `m'`: the two populations (implicit), with `hm`: positive numbers in the first
 * `h`, `h'`: the two inequalities
@@ -430,6 +444,13 @@ def AxiomNoGainReplaceTime (c : ℝ) : BirthAxiom := fun p w => ∀ (S : Type) (
 entry into `D` for those who would live on, and one power `y` for the newborn, the replacement does
 not raise the value exactly for `y ≤ x`.
 
+* `S`: the situations (implicit)
+* `F`: the course of events (implicit)
+* `D`: a property of situations (implicit)
+* `x`: a number (implicit)
+* `hm`, `hω`, `hx`, `ht`: `Lives.PosNumbers m`; `0 < ω`; `∀ (u : S), D u → l.power u = x`; `F.Reach
+  s t`
+* `hl`, `hD`: `F.Lasts t`; `D t`
 * `p`: the parameters
 * `c`: the power that is entered for those who do not live
 * `m`: the others (implicit), with `hm`: positive numbers

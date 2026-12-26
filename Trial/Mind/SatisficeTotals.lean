@@ -45,6 +45,8 @@ def CountsMoves [Zero K] (G : EventGameForm S X K D) (r : S.M) (step : X → ℕ
 /-- **the expected total** of a contribution of the moves: the linear metric with weight 1, factor 1
 and continuation 0.
 
+* `V`: the values (implicit)
+* `[AddCommMonoid V]`, `[Module K V]`: the elements of `V` can be added; vectors with scalars
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
   the form
 * `[Semiring K]`: sums and products of weights
@@ -61,6 +63,8 @@ noncomputable def moveTotal [Semiring K] [AddCommMonoid V] [Module K V] (G : Eve
 /-- **a contribution of `r`'s moves** that reads the number of `r`'s moves before; 0 at the moves of
 the others.
 
+* `V`: the values (implicit)
+* `[Zero V]`: the 0 of `V`
 * `S`, `X`: the signature and the states
 * `V`, with `[Zero V]`: the values
 * `r`: the agent
@@ -75,6 +79,9 @@ def ownCm [Zero V] (r : S.M) (step : X → ℕ) (F : ℕ → S.E → X → S.A �
 
 /-- two functions that agree on the charged points have the same mean.
 
+* `K`, `V`: the scalars, the values (implicit)
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `K` is a semiring; the elements of `V` can be
+  added; vectors with scalars
 * `α`: the points
 * `K`, with `[Semiring K]`: the scalars
 * `V`, with `[AddCommMonoid V]`, `[Module K V]`: the values
@@ -90,6 +97,9 @@ theorem expect_congr_charged [Semiring K] [AddCommMonoid V] [Module K V] {α : T
 
 /-- the mean of a constant is the mass times the constant.
 
+* `K`, `V`: the scalars, the values (implicit)
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `K` is a semiring; the elements of `V` can be
+  added; vectors with scalars
 * `α`: the points
 * `K`, with `[Semiring K]`: the scalars
 * `V`, with `[AddCommMonoid V]`, `[Module K V]`: the values
@@ -105,6 +115,9 @@ theorem expect_const_smul [Semiring K] [AddCommMonoid V] [Module K V] {α : Type
 
 /-- the mean of a finite sum is the sum of the means.
 
+* `K`, `V`: the scalars, the values (implicit)
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `K` is a semiring; the elements of `V` can be
+  added; vectors with scalars
 * `α`, `ι`: the points and the indices
 * `K`, with `[Semiring K]`: the scalars
 * `V`, with `[AddCommMonoid V]`, `[Module K V]`: the values
@@ -131,6 +144,9 @@ variable [Semiring K] [PartialOrder K] [WaitWF D] [AddCommMonoid V] [Module K V]
 omit [PartialOrder K] [WaitWF D] in
 /-- the defining equation of the expected total, over the draw, the action and the landing.
 
+* `V`: the values (implicit)
+* `[AddCommMonoid V]`, `[Module K V]`: the elements of `V` can be added; vectors with scalars
+* `hG`, `hσ`: `G.RankLaw`; `σ.OnMenu G`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
   the form
 * `[Semiring K]`: sums and products of weights
@@ -153,6 +169,9 @@ theorem moveTotal_eq (hG : G.RankLaw) (hσ : σ.OnMenu G) (cm : Move S X → V) 
 omit [PartialOrder K] [WaitWF D] in
 /-- the total is 0 where the contribution of `r`'s moves is 0 from the present count on.
 
+* `V`: the values (implicit)
+* `[AddCommMonoid V]`, `[Module K V]`: the elements of `V` can be added; vectors with scalars
+* `hG`, `hσ`, `hstep`, `hx`: `G.RankLaw`; `σ.OnMenu G`; `Mind.CountsMoves G r step`; `G.rank x < n`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
   the form
 * `[Semiring K]`: sums and products of weights
@@ -190,6 +209,10 @@ theorem moveTotal_ownCm_eq_zero (hG : G.RankLaw) (hσ : σ.OnMenu G) (hstep : Co
 /-- **the first move of `r`**: the total of a contribution of `r`'s moves is the mean, under the law
 of `r`'s next draw, of the contribution of that move plus the total from its landing state.
 
+* `V`: the values (implicit)
+* `[AddCommMonoid V]`, `[Module K V]`: the elements of `V` can be added; vectors with scalars
+* `hG`, `hσ`, `hstep`, `hx`: `G.WF`; `σ.IsPolicyAtDraws G`; `Mind.CountsMoves G r step`; `G.rank x <
+  n`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
   the form
 * `[Semiring K]`, `[PartialOrder K]`, `[WaitWF D]`: ordered weights and well-formed waiting times
@@ -237,6 +260,8 @@ theorem moveTotal_first (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) (hstep : Counts
 omit [PartialOrder K] [WaitWF D] in
 /-- where `r`'s next draw comes from: a state of the same count, of rank at most that of the start.
 
+* `hG`, `hσ`, `hstep`, `hp`: `G.RankLaw`; `σ.OnMenu G`; `Mind.CountsMoves G r step`;
+  `(Mind.ownDrawList G σ r n x).Charges p`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
   the form
 * `[Semiring K]`: sums and products of weights
@@ -271,6 +296,8 @@ theorem ownDrawList_charges (hG : G.RankLaw) (hσ : σ.OnMenu G) (hstep : Counts
 omit [PartialOrder K] [WaitWF D] in
 /-- the law of `r`'s `(k + 2)`-th draw, read from the first draw on.
 
+* `V`: the values (implicit)
+* `[AddCommMonoid V]`, `[Module K V]`: the elements of `V` can be added; vectors with scalars
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
   the form
 * `[Semiring K]`: sums and products of weights
@@ -300,6 +327,10 @@ theorem ownDrawLaw_succ_expect (G : EventGameForm S X K D) (σ : StatePolicy S X
 over the counts `k < T`, of its mean at `r`'s `(k + 1)`-th draw, if it is 0 from the count
 `step x + T` on.
 
+* `V`: the values (implicit)
+* `[AddCommMonoid V]`, `[Module K V]`: the elements of `V` can be added; vectors with scalars
+* `hG`, `hσ`, `hstep`, `hx`: `G.WF`; `σ.IsPolicyAtDraws G`; `Mind.CountsMoves G r step`; `G.rank x <
+  n`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
   the form
 * `[Semiring K]`, `[PartialOrder K]`, `[WaitWF D]`: ordered weights and well-formed waiting times
@@ -397,6 +428,9 @@ variable [CommRing K] [PartialOrder K] [WaitWF D] {G : EventGameForm S X K D}
 /-- **the vector of the totals of the metrics**: its part at the step `τ` is the law of the reading
 of `r`'s `(τ + 1)`-th move, its last part the sum over the steps of the mean entropies.
 
+* `hG`, `hσ`, `hstep`, `h0`: `G.WF`; `σ.IsPolicyAtDraws G`; `Mind.CountsMoves G r step`; `step x₀ =
+  0`
+* `hn`: `G.rank x₀ < n`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
   the form
 * `Ω`: the readings
@@ -453,6 +487,9 @@ between the two"): `classicalEFE` of a closed policy is `efeOf` of the vector of
 metrics `f_{τ,o}` and `h`.  For every function in the place of the logarithm; no hypothesis on the
 length of the play.
 
+* `hG`, `hσ`, `hstep`, `h0`: `G.WF`; `σ.IsPolicyAtDraws G`; `Mind.CountsMoves G r step`; `step x₀ =
+  0`
+* `hn`: `G.rank x₀ < n`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
   the form
 * `Ω`: the readings

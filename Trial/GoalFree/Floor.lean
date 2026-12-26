@@ -63,6 +63,7 @@ noncomputable def missed (ζ r : ℝ) (S : Situation) : ℝ :=
 
 /-- the weights are positive.
 
+* `hS`: `S.Ok`
 * `ζ`, `r`: the exponent and the rate of time
 * `S`: the situation (implicit), with `hS`: it has its laws
 * `y`: the outcome
@@ -73,6 +74,7 @@ theorem outWeight_pos (ζ r : ℝ) {S : Situation} (hS : S.Ok) (y : S.Out) : 0 <
 
 /-- the logarithm of a weight.
 
+* `hS`: `S.Ok`
 * `ζ`, `r`: the exponent and the rate of time
 * `S`: the situation (implicit), with `hS`: it has its laws
 * `y`: the outcome
@@ -90,6 +92,7 @@ theorem logb_outWeight (ζ r : ℝ) {S : Situation} (hS : S.Ok) (y : S.Out) :
 
 /-- the mean chance to miss is not negative and less than 1.
 
+* `hS`: `S.Ok`
 * `ζ`, `r`: the exponent and the rate of time (implicit)
 * `S`: the situation (implicit), with `hS`: it has its laws
 
@@ -113,6 +116,10 @@ miss it.** With `U` for the sum of the weights of the `N` outcomes and `e` for t
 miss, it is at least `log₂ U − ζ f(e) − e Δ`, with Fano's function `f` for `N` things and with `Δ`
 for the greatest difference between the logarithms of two weights.
 
+* `hζ`, `hS`, `hN`, `h0`: `1 ≤ ζ`; `S.Ok`; `2 ≤ Fintype.card S.Out`; `0 ≤ x`
+* `h1`, `hx`: `x < 1`; `x = 0 → GoalFree.missed ζ r S = 0`
+* `hΔ`: `∀ (y z : S.Out), Real.logb 2 (GoalFree.outWeight ζ r S y) - Real.logb 2 (GoalFree.outWeight
+  ζ r S z) ≤ Δ`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `r`: the rate of time
 * `S`: the situation (implicit), with `hS`: it has its laws, `hN`: there are at least two outcomes
@@ -248,6 +255,9 @@ theorem floor_le_regKlyubin {ζ : ℝ} (hζ : 1 ≤ ζ) (r : ℝ) {S : Situation
 `ζ f(e) + e Δ`, with the mean chance `e` to miss. Without chance `e` is 0 if every outcome can be
 brought about, and then the two are equal.
 
+* `hζ`, `hS`, `hN`: `1 ≤ ζ`; `S.Ok`; `2 ≤ Fintype.card S.Out`
+* `hΔ`: `∀ (y z : S.Out), Real.logb 2 (GoalFree.outWeight ζ r S y) - Real.logb 2 (GoalFree.outWeight
+  ζ r S z) ≤ Δ`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `r`: the rate of time
 * `S`: the situation (implicit), with `hS`: it has its laws, `hN`: there are at least two outcomes
@@ -279,6 +289,8 @@ theorem sub_regKlyubin_le {ζ : ℝ} (hζ : 1 ≤ ζ) (r : ℝ) {S : Situation} 
 
 /-- for volumes 1 and delays 0 the mean chance to miss is 1 minus the mean of the greatest chances.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `ζ`, `r`: the exponent and the rate of time
 * `M`: the menu
 
@@ -289,6 +301,11 @@ theorem missed_unit (ζ r : ℝ) (M : Menu Ω) : missed ζ r ⟨Ω, M, fun _ => 
 
 /-- **a lower bound of the regularised version for menus by the chance to miss**: `log₂ N − ζ f(x)`.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hM`, `hN`, `h`: `1 ≤ ζ`; `M.Ok`; `2 ≤ Fintype.card Ω`; `1 - (∑ y, M.reach y) /
+  ↑(Fintype.card Ω) ≤ x`
+* `hx`: `x ≤ 1 - 1 / ↑(Fintype.card Ω)`
 * `ζ`: the number of the metric (implicit), with `hζ`: at least 1
 * `M`: the menu (implicit), with `hM`: its laws are probability laws, `hN`: there are at least two
   outcomes
@@ -317,6 +334,9 @@ theorem le_regKlyubinEmpowerment {ζ : ℝ} (hζ : 1 ≤ ζ) {M : Menu Ω} (hM :
 
 /-- the greatest chances of all outcomes add up to at least 1.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 
 The result is the inequality. -/
@@ -330,6 +350,9 @@ outcomes let `V = ∑_y (max_a P(y | a))^ζ`, so that `log₂ V` is `ζ` times t
 volumes 1 and no discount. Then `log₂ N − ζ f(min(1 − V / N, 1 − 1 / N)) ≤ E^ζ ≤ log₂ V`, with
 Fano's function `f` for `N` things. Both sides tend to `log₂ N` if `V` tends to `N`.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hM`, `hN`: `1 ≤ ζ`; `M.Ok`; `2 ≤ Fintype.card Ω`
 * `ζ`: the number of the metric (implicit), with `hζ`: at least 1
 * `M`: the menu (implicit), with `hM`: its laws are probability laws, `hN`: there are at least two
   outcomes
@@ -359,6 +382,9 @@ theorem regKlyubinEmpowerment_between {ζ : ℝ} (hζ : 1 ≤ ζ) {M : Menu Ω} 
 `N` outcomes, which hits it with the chance `1 − x` and misses it evenly, the regularised version is
 `log₂ N − ζ f(x)`.
 
+* `[Fintype G]`, `[DecidableEq G]`, `[Nonempty G]`: `G` is finite; equality in `G` can be decided;
+  `G` is not empty
+* `hζ`, `h0`, `hx`: `1 ≤ ζ`; `0 ≤ x`; `x ≤ 1 - 1 / ↑(Fintype.card G)`
 * `G`: the outcomes, which are also the plans (implicit)
 * `ζ`: the number of the metric (implicit), with `hζ`: at least 1
 * `hN`: there are at least two outcomes

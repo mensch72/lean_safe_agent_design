@@ -264,6 +264,7 @@ on `m` (it is at least `α min(a, b) > 0`, so a value `α c` would separate two 
 `φ = K_h(1, ·)` the identity `φ(w φ(u) / φ(1)) = φ(w) + (w / φ(1)) β (u − 1)` read at
 `w = φ(u₁) / φ(1)` two ways makes `φ` affine.
 
+* `a`, `m`: a number
 * `Kh`: the map of the half step (implicit)
 * `α`, `β`: the coefficients of the square (implicit)
 * `hα`: `0 < α`

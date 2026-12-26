@@ -22,6 +22,9 @@ variable {n : ℕ} {St Ar Ah Γ K : Type} [DecidableEq St] [DecidableEq Ar] [Dec
 omit [IsStrictOrderedRing K] in
 /-- auxiliary: the weighted component after a move, with the change drawn once per round
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`, `[Field K]`, `[LinearOrder K]`:
+  equality in `St` can be decided; equality in `Ar` can be decided; equality in `Ah` can be decided;
+  `K` is a field; `K` is linearly ordered
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`, `M`, `p`, `γh`, `γr`, `F`: as in `RoundModel.switchingValue`
 * `m`: the move
 * `v`: the value at the landing state
@@ -47,6 +50,12 @@ variable {M : RoundModel n St Ar Ah Γ K} {p γh γr : K} {F : St → (Fin n × 
 
 /-- auxiliary: the value of the switching basis solves the equations of its recursion
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`, `[Field K]`, `[LinearOrder K]`,
+  `[IsStrictOrderedRing K]`: equality in `St` can be decided; equality in `Ar` can be decided;
+  equality in `Ah` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly
+* `planned`, `alt`: a policy model for each human with a goal (implicit)
+* `path`: an element of `PolicyModel M.sig (RoundState St Ar Ah) K ((Fin n × Γ → K) × K)`
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`, `M`, `p`, `γh`, `γr`, `F`: as in `RoundModel.switchingValue`
 * `hM`: the laws of the model
 * `hpl`, `ha`, `hp`: the policy models before and after the change and for the path obey their laws
@@ -66,6 +75,12 @@ theorem RoundModel.switchingValue_eq (hM : M.WF) (hpl : ∀ i, (planned i).IsMod
 /-- **The values at a terminal state**: a component is 1 in the goal and 0 outside it, and the
 aggregate is the per-state term.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`, `[Field K]`, `[LinearOrder K]`,
+  `[IsStrictOrderedRing K]`: equality in `St` can be decided; equality in `Ar` can be decided;
+  equality in `Ah` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly
+* `planned`, `alt`: a policy model for each human with a goal (implicit)
+* `path`: an element of `PolicyModel M.sig (RoundState St Ar Ah) K ((Fin n × Γ → K) × K)`
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`, `M`, `p`, `γh`, `γr`, `F`: as in `RoundModel.switchingValue`
 * `hM`, `hpl`, `ha`, `hp`, `V`, `hV`: as in `RoundModel.switchingValue_eq`
 * `s`, `hs`: the terminal state
@@ -105,6 +120,12 @@ theorem RoundModel.switchingValue_terminal (hM : M.WF) (hpl : ∀ i, (planned i)
 robot's actions under the model with its flag, the aggregate is the per-state term plus the mean
 under `path`; the value of an action is that of the state after it, and 1 in the goal.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`, `[Field K]`, `[LinearOrder K]`,
+  `[IsStrictOrderedRing K]`: equality in `St` can be decided; equality in `Ar` can be decided;
+  equality in `Ah` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly
+* `planned`, `alt`: a policy model for each human with a goal (implicit)
+* `path`: an element of `PolicyModel M.sig (RoundState St Ar Ah) K ((Fin n × Γ → K) × K)`
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`, `M`, `p`, `γh`, `γr`, `F`: as in `RoundModel.switchingValue`
 * `hM`, `hpl`, `ha`, `hp`, `V`, `hV`: as in `RoundModel.switchingValue_eq`
 * `s`, `hs`: the state, which is not terminal
@@ -162,6 +183,12 @@ mean over the humans' joint action under the goal and the landing state, where b
 the change happens with probability `p`; the aggregate is the discounted mean under the
 unconditioned joint law.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`, `[Field K]`, `[LinearOrder K]`,
+  `[IsStrictOrderedRing K]`: equality in `St` can be decided; equality in `Ar` can be decided;
+  equality in `Ah` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly
+* `planned`, `alt`: a policy model for each human with a goal (implicit)
+* `path`: an element of `PolicyModel M.sig (RoundState St Ar Ah) K ((Fin n × Γ → K) × K)`
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`, `M`, `p`, `γh`, `γr`, `F`: as in `RoundModel.switchingValue`
 * `hM`, `hpl`, `ha`, `hp`, `V`, `hV`: as in `RoundModel.switchingValue_eq`
 * `s`, `hs`: the state, which is not terminal

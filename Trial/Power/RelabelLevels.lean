@@ -182,6 +182,9 @@ theorem smLogMeanPP_axiomRelabelP {I : IPObject ℝ} (κ ξ : ℝ) (hI : AxiomRe
 /-- **the event pairs read from the world model are carried**: values that agree at a state and
 its image give equal pairs (value, duration) along a list of moves and its image.
 
+* `hist`: an element of `List (Move S X)`
+* `s`: a state
+* `hW`, `hv`: `WorldModel.RelabelledAlong ρ f W W'`; `∀ (x : X), v' (f x) = v x`
 * `S`, `S'`, `X`, `X'`: the signatures and the states
 * `ρ`, `f`: the relabelling of the signatures and the bijection of the states
 * `W`, `W'`: the two world models over ℝ, with `hW`: `W'` is `W` relabelled
@@ -246,6 +249,7 @@ aims, for every rule family that is invariant under relabelling: the paper's cap
 logarithm of the summed capabilities, the weighted log-sum aggregate, and the third forms at
 the levels T and L.
 
+* `hr`: `r.RelabelInvariant`
 * `r`: the rule family over ℝ, with `hr`: it is invariant under relabelling
 * `lam`, `κ`, `ξ`: the factors of the levels I and P
 * `lamT`, `γr`, `η`: the factor, the discount factor and the rate of the level T

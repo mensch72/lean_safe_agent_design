@@ -86,6 +86,7 @@ noncomputable def world : WorldModel sig St ℝ where
 
 /-- **The integer time of the counter-model**: 0 at every state.
 
+* `_s`: an element of `parSGStuckCounter.St`
 * `s`: the state
 
 The result is the time 0. -/
@@ -364,6 +365,7 @@ def t1 : St → ℤ
 
 /-- **The integer event time of `world₁`**: 1 at every state.
 
+* `_s`: an element of `parSGStuckCounter.St`
 * `s`: the state
 
 The result is the event time 1. -/

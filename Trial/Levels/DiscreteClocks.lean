@@ -51,6 +51,12 @@ structure PartRates (Y : ι → Type) where
 /-- **The product of laws of the parts is a law of the world**: every part draws its next state
 independently of the others, given the present state of the world.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[Fintype ι]`, `[DecidableEq ι]`, `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`:
+  `ι` is finite; equality in `ι` can be decided; each `Y i` is finite; equality in each `Y i` can be
+  decided
+* `h0`, `h1`: `∀ (i : ι) (s : (j : ι) → Y j) (y : Y i), 0 ≤ P i s y`; `∀ (i : ι) (s : (j : ι) → Y
+  j), ∑ y, P i s y = 1`
 * `P`: for each part and each state of the world the law of the part's next state (implicit), with
   `h0`: it is not negative, and `h1`: it adds up to 1
 
@@ -71,6 +77,10 @@ variable (R : PartRates Y)
 
 /-- the rate at which part `i` changes at all.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[(i : ι) → Fintype (Y i)]`: each `Y i` is finite
+* `i`: an index
+* `s`: the state at the beginning
 * `R`: the world; `i`: the part; `s`: the state of the world
 
 The result is the sum of the rates of its changes. -/
@@ -78,6 +88,9 @@ def out (i : ι) (s : ∀ j, Y j) : ℝ := ∑ y, R.rate i s y
 
 /-- the total rate of all parts.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[Fintype ι]`, `[(i : ι) → Fintype (Y i)]`: `ι` is finite; each `Y i` is finite
+* `s`: the state at the beginning
 * `R`: the world; `s`: the state of the world
 
 The result is the rate at which some part changes. -/
@@ -85,6 +98,10 @@ def total (s : ∀ j, Y j) : ℝ := ∑ i, R.out i s
 
 /-- **The rates of the asynchronous model**: one part changes at a time.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[Fintype ι]`, `[DecidableEq ι]`, `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`:
+  `ι` is finite; equality in `ι` can be decided; each `Y i` is finite; equality in each `Y i` can be
+  decided
 * `R`: the world
 
 The result is the matrix whose entry for `s ≠ t` is the sum, over the parts `i` such that `t`
@@ -98,6 +115,13 @@ def gen : Matrix (∀ i, Y i) (∀ i, Y i) ℝ := fun s t =>
 at the beginning of the step. Several parts can change in the same step; one part changes at most
 once.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`: each `Y i` is finite; equality in
+  each `Y i` can be decided
+* `δ`: a number
+* `i`: an index
+* `s`: the state at the beginning
+* `y`: an element of `Y i`
 * `R`: the world; `δ`: the step; `i`: the part; `s`: the state of the world at the beginning; `y`:
   the state of the part at the end
 
@@ -108,6 +132,10 @@ noncomputable def partStep (δ : ℝ) (i : ι) (s : ∀ j, Y j) (y : Y i) : ℝ 
 
 /-- **The synchronous model**: one step of all parts, independently given the present state.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[Fintype ι]`, `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`: `ι` is finite; each
+  `Y i` is finite; equality in each `Y i` can be decided
+* `δ`: a number
 * `R`: the world; `δ`: the step
 
 The result is the matrix of the probabilities of the next state of the world. -/
@@ -116,6 +144,13 @@ noncomputable def syncStep (δ : ℝ) : Matrix (∀ i, Y i) (∀ i, Y i) ℝ :=
 
 /-- the step of one part in the Euler variant: it changes to `y` with the probability `rate δ`.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`: each `Y i` is finite; equality in
+  each `Y i` can be decided
+* `δ`: a number
+* `i`: an index
+* `s`: the state at the beginning
+* `y`: an element of `Y i`
 * `R`: the world; `δ`: the step; `i`: the part; `s`: the state of the world at the beginning; `y`:
   the state of the part at the end
 
@@ -125,6 +160,10 @@ def eulerPart (δ : ℝ) (i : ι) (s : ∀ j, Y j) (y : Y i) : ℝ :=
 
 /-- **The synchronous model, Euler variant.**
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[Fintype ι]`, `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`: `ι` is finite; each
+  `Y i` is finite; equality in each `Y i` can be decided
+* `δ`: a number
 * `R`: the world; `δ`: the step
 
 The result is the matrix of the probabilities of the next state of the world. -/
@@ -136,6 +175,10 @@ variable {R} {Λ δ : ℝ}
 omit [Fintype ι] [DecidableEq ι] [∀ i, DecidableEq (Y i)] in
 /-- the rates of a part are not negative, so neither is their sum.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[(i : ι) → Fintype (Y i)]`: each `Y i` is finite
+* `i`: an index
+* `s`: the state at the beginning
 * `R`: the world (implicit); `i`: the part; `s`: the state of the world
 
 The result is `0 ≤ R.out i s`. -/
@@ -144,6 +187,9 @@ theorem out_nonneg (i : ι) (s : ∀ j, Y j) : 0 ≤ R.out i s := sum_nonneg fun
 omit [DecidableEq ι] [∀ i, DecidableEq (Y i)] in
 /-- the total rate is not negative.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[Fintype ι]`, `[(i : ι) → Fintype (Y i)]`: `ι` is finite; each `Y i` is finite
+* `s`: the state at the beginning
 * `R`: the world (implicit); `s`: the state of the world
 
 The result is `0 ≤ R.total s`. -/
@@ -152,6 +198,11 @@ theorem total_nonneg (s : ∀ j, Y j) : 0 ≤ R.total s := sum_nonneg fun i _ =>
 omit [Fintype ι] [DecidableEq ι] [∀ i, DecidableEq (Y i)] in
 /-- one rate is at most the rate of the part.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[(i : ι) → Fintype (Y i)]`: each `Y i` is finite
+* `i`: an index
+* `s`: the state at the beginning
+* `y`: an element of `Y i`
 * `R`: the world (implicit); `i`: the part; `s`: the state of the world; `y`: the next state
 
 The result is `R.rate i s y ≤ R.out i s`. -/
@@ -160,6 +211,12 @@ theorem rate_le_out (i : ι) (s : ∀ j, Y j) (y : Y i) : R.rate i s y ≤ R.out
 
 /-- the states that differ from `s` in the part `i` only are the states of this part.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[Fintype ι]`, `[DecidableEq ι]`, `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`:
+  `ι` is finite; equality in `ι` can be decided; each `Y i` is finite; equality in each `Y i` can be
+  decided
+* `s`: the state at the beginning
+* `f`: an element of `Y i → ℝ`
 * `i`: the part; `s`: the state of the world; `f`: a function of the state of the part
 
 The result is that the sum over these states of the world is the sum over the states of `i`. -/
@@ -178,6 +235,11 @@ theorem sum_one_part (i : ι) (s : ∀ j, Y j) (f : Y i → ℝ) :
 
 /-- the diagonal of the rates.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[Fintype ι]`, `[DecidableEq ι]`, `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`:
+  `ι` is finite; equality in `ι` can be decided; each `Y i` is finite; equality in each `Y i` can be
+  decided
+* `s`: the state at the beginning
 * `R`: the world (implicit); `s`: the state of the world
 
 The result is `R.gen s s = -R.total s`. -/
@@ -186,6 +248,11 @@ theorem gen_self (s : ∀ j, Y j) : R.gen s s = -R.total s := by
 
 /-- **The rates of the asynchronous model are rates** of at most `Λ`, if the total rate is.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[Fintype ι]`, `[DecidableEq ι]`, `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`:
+  `ι` is finite; equality in `ι` can be decided; each `Y i` is finite; equality in each `Y i` can be
+  decided
+* `hΛ`: `∀ (s : (j : ι) → Y j), R.total s ≤ Λ`
 * `R`: the world (implicit)
 * `Λ`: the bound (implicit), with `hΛ`: `R.total s ≤ Λ` at every state
 
@@ -205,6 +272,12 @@ theorem isGenerator_gen (hΛ : ∀ s, R.total s ≤ Λ) : IsGenerator Λ R.gen w
 /-- **The criterion for a synchronous step**: it is enough to compare the chance that no part
 changes, and for each part the chance that this part alone changes.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[Fintype ι]`, `[DecidableEq ι]`, `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`:
+  `ι` is finite; equality in `ι` can be decided; each `Y i` is finite; equality in each `Y i` can be
+  decided
+* `Λ`, `δ`, `C`: a number (implicit)
+* `h0`: `∀ (i : ι) (y : Y i), 0 ≤ P i y`
 * `R`: the world (implicit); `Λ`, `δ`: the bound of the rates and the step (implicit)
 * `P`: for each part the law of its next state (implicit), with `h0`: it is not negative
 * `s`: the state of the world (implicit); `C`: a factor (implicit)
@@ -244,6 +317,12 @@ theorem common_le_prod {P : ∀ i, Y i → ℝ} (h0 : ∀ i y, 0 ≤ P i y) {s :
 omit [Fintype ι] [DecidableEq ι] in
 /-- the step of a part is a law.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`: each `Y i` is finite; equality in
+  each `Y i` can be decided
+* `δ`: a number (implicit)
+* `s`: the state at the beginning
+* `hδ`: `0 ≤ δ`
 * `R`: the world (implicit); `δ`: the step (implicit), with `hδ`: `0 ≤ δ`
 * `i`: the part; `s`: the state of the world
 
@@ -274,6 +353,11 @@ theorem partStep_law (hδ : 0 ≤ δ) (i : ι) (s : ∀ j, Y j) :
 
 /-- **The synchronous step has the common part** with the factor `e^(-Λ δ)`.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[Fintype ι]`, `[DecidableEq ι]`, `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`:
+  `ι` is finite; equality in `ι` can be decided; each `Y i` is finite; equality in each `Y i` can be
+  decided
+* `hΛ`, `hδ`: `∀ (s : (j : ι) → Y j), R.total s ≤ Λ`; `0 ≤ δ`
 * `R`: the world (implicit)
 * `Λ`: a bound of the total rate (implicit), with `hΛ`
 * `δ`: the step (implicit), with `hδ`: `0 ≤ δ`
@@ -326,6 +410,12 @@ theorem common_le_sync (hΛ : ∀ s, R.total s ≤ Λ) (hδ : 0 ≤ δ) (s t : �
 
 /-- the synchronous model has laws of the next state.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[Fintype ι]`, `[DecidableEq ι]`, `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`:
+  `ι` is finite; equality in `ι` can be decided; each `Y i` is finite; equality in each `Y i` can be
+  decided
+* `δ`: a number (implicit)
+* `hδ`: `0 ≤ δ`
 * `R`: the world (implicit); `δ`: the step (implicit), with `hδ`: `0 ≤ δ`
 
 The result is `R.syncStep δ ∈ rowStochastic ℝ _`. -/
@@ -336,6 +426,12 @@ theorem syncStep_mem (hδ : 0 ≤ δ) : R.syncStep δ ∈ rowStochastic ℝ (∀
 /-- **Events that coincide in one step**: the laws of the state of the synchronous and of the
 asynchronous model after `k` steps.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[Fintype ι]`, `[DecidableEq ι]`, `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`:
+  `ι` is finite; equality in `ι` can be decided; each `Y i` is finite; equality in each `Y i` can be
+  decided
+* `s`: the state at the beginning
+* `hΛ`, `hδ`: `∀ (s : (j : ι) → Y j), R.total s ≤ Λ`; `0 ≤ δ`
 * `R`: the world, its rates depending on the state of the whole world (implicit)
 * `Λ`: a bound of the total rate of all parts (implicit), with `hΛ`
 * `δ`: the step (implicit), with `hδ`: `0 ≤ δ`
@@ -356,6 +452,14 @@ theorem rowTV_sync_le (hΛ : ∀ s, R.total s ≤ Λ) (hδ : 0 ≤ δ) (k : ℕ)
 
 /-- **The error of an expected value over a horizon** `T = k δ`.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[Fintype ι]`, `[DecidableEq ι]`, `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`:
+  `ι` is finite; equality in `ι` can be decided; each `Y i` is finite; equality in each `Y i` can be
+  decided
+* `lo`, `hi`: a number (implicit)
+* `k`: a natural number (implicit)
+* `hΛ`, `hδ`, `hf`, `hT`: `∀ (s : (j : ι) → Y j), R.total s ≤ Λ`; `0 ≤ δ`; `∀ (t : (i : ι) → Y i),
+  lo ≤ f t ∧ f t ≤ hi`; `T = ↑k * δ`
 * `R`: the world (implicit)
 * `Λ`: a bound of the total rate of all parts (implicit), with `hΛ`
 * `δ`: the step (implicit), with `hδ`: `0 ≤ δ`
@@ -382,6 +486,12 @@ theorem value_sync_le (hΛ : ∀ s, R.total s ≤ Λ) (hδ : 0 ≤ δ) {f : (∀
 omit [Fintype ι] [DecidableEq ι] in
 /-- the step of a part in the Euler variant is a law, if the probabilities are.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`: each `Y i` is finite; equality in
+  each `Y i` can be decided
+* `δ`: a number (implicit)
+* `s`: the state at the beginning
+* `hδ`, `h1`: `0 ≤ δ`; `R.out i s * δ ≤ 1`
 * `R`: the world (implicit); `δ`: the step (implicit), with `hδ`: `0 ≤ δ`
 * `i`: the part; `s`: the state of the world, with `h1`: `λ_i δ ≤ 1`
 
@@ -408,6 +518,9 @@ theorem eulerPart_law (hδ : 0 ≤ δ) (i : ι) (s : ∀ j, Y j) (h1 : R.out i s
 omit [Fintype ι] in
 /-- a product of numbers `1 - x_i` with `0 ≤ x_i ≤ 1` is at least `1 - ∑ x_i`.
 
+* `ι`: the parts (implicit)
+* `[DecidableEq ι]`: equality in `ι` can be decided
+* `h0`, `h1`: `∀ (i : ι), 0 ≤ x i`; `∀ (i : ι), x i ≤ 1`
 * `x`: the numbers (implicit), with `h0`: `0 ≤ x i` and `h1`: `x i ≤ 1`
 * `A`: the finite set of indices
 
@@ -424,6 +537,11 @@ theorem one_sub_sum_le_prod {x : ι → ℝ} (h0 : ∀ i, 0 ≤ x i) (h1 : ∀ i
 
 /-- **The Euler step has the common part** with the factor `1 - Λ δ`.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[Fintype ι]`, `[DecidableEq ι]`, `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`:
+  `ι` is finite; equality in `ι` can be decided; each `Y i` is finite; equality in each `Y i` can be
+  decided
+* `hΛ`, `hδ`, `h1`: `∀ (s : (j : ι) → Y j), R.total s ≤ Λ`; `0 ≤ δ`; `Λ * δ ≤ 1`
 * `R`: the world (implicit)
 * `Λ`: a bound of the total rate (implicit), with `hΛ`
 * `δ`: the step (implicit), with `hδ`: `0 ≤ δ` and `h1`: `Λ δ ≤ 1`
@@ -459,6 +577,11 @@ theorem common_le_euler (hΛ : ∀ s, R.total s ≤ Λ) (hδ : 0 ≤ δ) (h1 : �
 
 /-- the Euler model has laws of the next state, if the step is short enough.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[Fintype ι]`, `[DecidableEq ι]`, `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`:
+  `ι` is finite; equality in `ι` can be decided; each `Y i` is finite; equality in each `Y i` can be
+  decided
+* `hΛ`, `hδ`, `h1`: `∀ (s : (j : ι) → Y j), R.total s ≤ Λ`; `0 ≤ δ`; `Λ * δ ≤ 1`
 * `R`: the world (implicit)
 * `Λ`: a bound of the total rate of all parts (implicit), with `hΛ`
 * `δ`: the step (implicit), with `hδ`: `0 ≤ δ` and `h1`: `Λ δ ≤ 1`
@@ -475,6 +598,12 @@ theorem eulerStep_mem (hΛ : ∀ s, R.total s ≤ Λ) (hδ : 0 ≤ δ) (h1 : Λ 
 
 /-- **The Euler variant**: twice the bound, to first order.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[Fintype ι]`, `[DecidableEq ι]`, `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`:
+  `ι` is finite; equality in `ι` can be decided; each `Y i` is finite; equality in each `Y i` can be
+  decided
+* `s`: the state at the beginning
+* `hΛ`, `hδ`, `h1`: `∀ (s : (j : ι) → Y j), R.total s ≤ Λ`; `0 ≤ δ`; `Λ * δ ≤ 1`
 * `R`: the world (implicit)
 * `Λ`: a bound of the total rate of all parts (implicit), with `hΛ`
 * `δ`: the step (implicit), with `hδ`: `0 ≤ δ` and `h1`: `Λ δ ≤ 1`
@@ -490,6 +619,15 @@ theorem rowTV_euler_le (hΛ : ∀ s, R.total s ≤ Λ) (hδ : 0 ≤ δ) (h1 : Λ
 
 /-- **The error of an expected value over a horizon**, Euler variant.
 
+* `ι`, `Y`: the parts, the states of each part (implicit)
+* `[Fintype ι]`, `[DecidableEq ι]`, `[(i : ι) → Fintype (Y i)]`, `[(i : ι) → DecidableEq (Y i)]`:
+  `ι` is finite; equality in `ι` can be decided; each `Y i` is finite; equality in each `Y i` can be
+  decided
+* `lo`, `hi`: a number (implicit)
+* `k`: a natural number (implicit)
+* `hΛ`, `hδ`, `h1`, `hf`: `∀ (s : (j : ι) → Y j), R.total s ≤ Λ`; `0 ≤ δ`; `Λ * δ ≤ 1`; `∀ (t : (i :
+  ι) → Y i), lo ≤ f t ∧ f t ≤ hi`
+* `hT`: `T = ↑k * δ`
 * `R`: the world (implicit)
 * `Λ`: a bound of the total rate of all parts (implicit), with `hΛ`
 * `δ`: the step (implicit), with `hδ`: `0 ≤ δ` and `h1`: `Λ δ ≤ 1`

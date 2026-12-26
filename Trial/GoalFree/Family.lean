@@ -83,6 +83,8 @@ theorem familyPower_one (ζ r : ℝ) : familyPower 1 ζ r = fun S => ζ * power 
 
 /-- the family between its ends.
 
+* `β`: a number (implicit)
+* `h0`, `h1`: `0 < β`; `β < 1`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ`, `r`: the two other numbers
 
@@ -96,6 +98,8 @@ theorem familyPower_between (h0 : 0 < β) (h1 : β < 1) (ζ r : ℝ) :
 /-- a metric that takes a mean of positive order does not rise on average, in bits, when a lot is
 drawn.
 
+* `β`: a number (implicit)
+* `h0`, `hm`: `0 < β`; `GoalFree.AxiomSeenLotMean β X`
 * `X`: the metric (implicit), `β`: the order (implicit), with `h0`: positive, `hm`: the metric takes
   this mean
 
@@ -112,6 +116,8 @@ theorem lotNoGain_of_mean (h0 : 0 < β) (hm : AxiomSeenLotMean β X) : AxiomLotN
 
 /-- a metric that takes a mean of positive order meets `AxiomSeenLot`.
 
+* `β`: a number (implicit)
+* `h0`, `hm`: `0 < β`; `GoalFree.AxiomSeenLotMean β X`
 * `X`: the metric (implicit), `β`: the order (implicit), with `h0`: positive, `hm`: the metric takes
   this mean
 
@@ -122,6 +128,10 @@ theorem seenLot_of_mean (h0 : 0 < β) (hm : AxiomSeenLotMean β X) : AxiomSeenLo
 
 /-- the metrics of the family with `β > 0` take the mean of order `β` after a lot that is seen.
 
+* `β`: a number (implicit)
+* `ζ`: the exponent of the matching individual power (implicit)
+* `r`: the discount rate (implicit)
+* `h0`, `h1`, `hζ`, `hr`: `0 < β`; `β ≤ 1`; `1 ≤ ζ`; `0 ≤ r`
 * `β` (implicit), with `h0`, `h1`: positive and at most 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0
@@ -138,6 +148,10 @@ theorem familyPower_mean (h0 : 0 < β) (h1 : β ≤ 1) (hζ : 1 ≤ ζ) (hr : 0 
 
 /-- **the metrics of the family meet all axioms of the list.**
 
+* `β`: a number (implicit)
+* `ζ`: the exponent of the matching individual power (implicit)
+* `r`: the discount rate (implicit)
+* `h0`, `h1`, `hζ`, `hr`: `0 ≤ β`; `β ≤ 1`; `1 ≤ ζ`; `0 ≤ r`
 * `β` (implicit), with `h0`, `h1`: at least 0 and at most 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0
@@ -156,6 +170,10 @@ theorem familyPower_axioms (h0 : 0 ≤ β) (h1 : β ≤ 1) (hζ : 1 ≤ ζ) (hr 
 
 /-- **a sure outcome has the same value for all orders.**
 
+* `ζ`: the exponent of the matching individual power (implicit)
+* `β`: a number
+* `a`: a number (implicit)
+* `hζ`, `ha`: `1 ≤ ζ`; `0 < a`
 * `β` (implicit), with `h0`, `h1`: at least 0 and at most 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r`: any real
@@ -178,6 +196,7 @@ theorem familyPower_sure (hζ : 1 ≤ ζ) (β r : ℝ) {a : ℝ} (ha : 0 < a) (�
 
 /-- the option axioms and a mean after a lot that is seen contain the four shared axioms.
 
+* `hX`, `hs`: `GoalFree.OptionAxioms X`; `GoalFree.AxiomSeenLot X`
 * `X`: the metric (implicit), with `hX`: the option axioms, `hs`: some mean
 
 The result is the list of the four. -/
@@ -186,6 +205,8 @@ theorem OptionAxioms.shared (hX : OptionAxioms X) (hs : AxiomSeenLot X) : Axioms
 
 /-- **the mean after a lot that is seen is the one in bits, or that of an order between 0 and 1.**
 
+* `hX`, `hs`, `hg`: `GoalFree.OptionAxioms X`; `GoalFree.AxiomSeenLot X`; `GoalFree.AxiomLotNoGain
+  X`
 * `X`: the metric (implicit), with `hX`: the option axioms, `hs`: some mean, `hg`: a lot that is
   drawn does not raise the metric on average
 
@@ -215,6 +236,8 @@ theorem bits_or_mean (hX : OptionAxioms X) (hs : AxiomSeenLot X) (hg : AxiomLotN
 /-- the number of options of a fair lot between 1 and 2 options is less than 3/2, unless the metric
 takes the arithmetic mean.
 
+* `hX`, `hs`, `ho`: `GoalFree.OptionAxioms X`; `GoalFree.AxiomSeenLot X`;
+  `GoalFree.AxiomLotNoGainOptions X`
 * `X`: the metric (implicit), with `hX`: the option axioms, `hs`: some mean, `ho`: a lot that is
   drawn does not raise the number of options on average
 
@@ -255,6 +278,7 @@ theorem optionsMean_of_noGain (hX : OptionAxioms X) (hs : AxiomSeenLot X)
 
 /-- the option axioms depend only on the values for situations with their laws.
 
+* `hY`, `h`: `GoalFree.OptionAxioms Y`; `∀ (S : GoalFree.Situation), S.Ok → X S = Y S`
 * `X`, `Y`: the two metrics (implicit), with `hY`: the axioms for the second, `h`: they agree on all
   situations with their laws
 
@@ -308,6 +332,8 @@ theorem family_iff (X : Situation → ℝ) :
 
 /-- **the metric fixes all three numbers.**
 
+* `h0`, `h1`, `hζ`, `hr`: `0 ≤ β`; `β ≤ 1`; `1 ≤ ζ`; `0 ≤ r`
+* `h0'`, `h1'`, `hζ'`, `hr'`: `0 ≤ β'`; `β' ≤ 1`; `1 ≤ ζ'`; `0 ≤ r'`
 * `β`, `ζ`, `r` and `β'`, `ζ'`, `r'`: two triples (implicit), with `h0` to `hr'`: in their ranges
 * `h`: the two metrics agree on all situations with their laws
 

@@ -77,6 +77,7 @@ structure SumsUp (C : (O → ℝ) → ℝ) : Prop where
 
 /-- **Changes for different people are charged separately.**
 
+* `O`: the people (implicit)
 * `C`: the charge
 
 The result is a proposition: if nobody is concerned by both `x` and `y`, the charge for the two
@@ -86,6 +87,7 @@ def Splits (C : (O → ℝ) → ℝ) : Prop :=
 
 /-- **A change and its reversal are never both charged.**
 
+* `O`: the people (implicit)
 * `C`: the charge
 
 The result is a proposition. -/
@@ -94,6 +96,7 @@ def OneWay (C : (O → ℝ) → ℝ) : Prop := ∀ x : O → ℝ, C x = 0 ∨ C 
 /-- **Only the greatest loss counts**: the profile that is made of the worse change for each person
 costs as much as the dearer of two profiles.
 
+* `O`: the people (implicit)
 * `C`: the charge
 
 The result is a proposition. -/
@@ -101,6 +104,7 @@ def OnlyGreatest (C : (O → ℝ) → ℝ) : Prop := ∀ x y : O → ℝ, C (x �
 
 /-- **Every loss of anybody is charged**, whatever happens to the others.
 
+* `O`: the people (implicit)
 * `C`: the charge
 
 The result is a proposition. -/
@@ -110,6 +114,8 @@ def SeesEach (C : (O → ℝ) → ℝ) : Prop := ∀ (x : O → ℝ) (o : O), 0 
 
 /-- **Each loss for itself**: `Σ_o b_o·max(0, x_o)`.
 
+* `O`: the people (implicit)
+* `[Fintype O]`: `O` is finite
 * `b`: how much one unit of the loss of each person costs
 * `x`: the changes
 
@@ -118,6 +124,8 @@ noncomputable def eachLoss [Fintype O] (b x : O → ℝ) : ℝ := ∑ o, b o * m
 
 /-- **The sum of the changes, if it is a loss**: `max(0, Σ_o b_o·x_o)`.
 
+* `O`: the people (implicit)
+* `[Fintype O]`: `O` is finite
 * `b`: the exchange rates between the people
 * `x`: the changes
 
@@ -126,6 +134,7 @@ noncomputable def netLoss [Fintype O] (b x : O → ℝ) : ℝ := max 0 (∑ o, b
 
 /-- **The greatest loss**: `max_o b_o·max(0, x_o)`.
 
+* `O`: the people (implicit)
 * `b`: how much one unit of the loss of each person costs
 * `x`: the changes
 
@@ -149,6 +158,8 @@ variable [Fintype O]
 
 /-- one term is at most the greatest loss.
 
+* `O`: the people (implicit)
+* `[Fintype O]`: `O` is finite
 * `b`, `x`: the strengths and the changes
 * `o`: the person
 
@@ -159,6 +170,7 @@ theorem le_greatestLoss (b x : O → ℝ) (o : O) : b o * max 0 (x o) ≤ greate
 omit [Fintype O] in
 /-- a bound of all terms that is not negative bounds the greatest loss.
 
+* `O`: the people (implicit)
 * `b`, `x`: the strengths and the changes
 * `c`, `hc`: the bound, not negative
 * `h`: it bounds every term
@@ -170,6 +182,7 @@ theorem greatestLoss_le {b x : O → ℝ} {c : ℝ} (hc : 0 ≤ c) (h : ∀ o, b
 omit [Fintype O] in
 /-- the greatest loss is not negative.
 
+* `O`: the people (implicit)
 * `b`, `hb`: the strengths, not negative
 * `x`: the changes
 
@@ -190,6 +203,8 @@ theorem max_zero_add (u v : ℝ) : max 0 (u + v) ≤ max 0 u + max 0 v :=
 
 /-- **Each loss for itself meets the common axioms.**
 
+* `O`: the people (implicit)
+* `[Fintype O]`: `O` is finite
 * `b`, `hb`: the strengths, not negative
 
 The result is `SumsUp`. -/
@@ -209,6 +224,8 @@ theorem eachLoss_sumsUp {b : O → ℝ} (hb : ∀ o, 0 ≤ b o) : SumsUp (eachLo
 
 /-- **The sum of the changes meets the common axioms.**
 
+* `O`: the people (implicit)
+* `[Fintype O]`: `O` is finite
 * `b`, `hb`: the exchange rates, not negative
 
 The result is `SumsUp`. -/
@@ -228,6 +245,8 @@ theorem netLoss_sumsUp {b : O → ℝ} (hb : ∀ o, 0 ≤ b o) : SumsUp (netLoss
 
 /-- **The greatest loss meets the common axioms.**
 
+* `O`: the people (implicit)
+* `[Fintype O]`: `O` is finite
 * `b`, `hb`: the strengths, not negative
 
 The result is `SumsUp`. -/
@@ -252,6 +271,8 @@ theorem greatestLoss_sumsUp {b : O → ℝ} (hb : ∀ o, 0 ≤ b o) : SumsUp (gr
 
 /-- each loss for itself is charged separately.
 
+* `O`: the people (implicit)
+* `[Fintype O]`: `O` is finite
 * `b`: the strengths
 
 The result is `Splits`. -/
@@ -263,6 +284,8 @@ theorem eachLoss_splits (b : O → ℝ) : Splits (eachLoss b) := fun x y h => by
 
 /-- the sum of the changes charges a change or its reversal, not both.
 
+* `O`: the people (implicit)
+* `[Fintype O]`: `O` is finite
 * `b`: the exchange rates
 
 The result is `OneWay`. -/
@@ -278,6 +301,8 @@ theorem netLoss_oneWay (b : O → ℝ) : OneWay (netLoss b) := fun x => by
 
 /-- the greatest loss reads the worse change for each person.
 
+* `O`: the people (implicit)
+* `[Fintype O]`: `O` is finite
 * `b`, `hb`: the strengths, not negative
 
 The result is `OnlyGreatest`. -/
@@ -301,6 +326,8 @@ variable [DecidableEq O]
 /-- **A charge that is split between the people** is the sum of the charges for the change of each
 person alone.
 
+* `O`: the people (implicit)
+* `[Fintype O]`, `[DecidableEq O]`: `O` is finite; equality in `O` can be decided
 * `C`, `hC`, `hs`: a charge with the common axioms that is split
 * `x`: the changes
 
@@ -326,6 +353,8 @@ theorem split_sum {C : (O → ℝ) → ℝ} (hC : SumsUp C) (hs : Splits C) (x :
 omit [Fintype O] in
 /-- the charge for the change of one person alone.
 
+* `O`: the people (implicit)
+* `[DecidableEq O]`: equality in `O` can be decided
 * `C`, `hC`: a charge with the common axioms
 * `o`: the person
 * `u`: the change
@@ -348,6 +377,8 @@ theorem single_charge {C : (O → ℝ) → ℝ} (hC : SumsUp C) (o : O) (u : ℝ
 /-- **Each loss for itself, by axioms.** A charge meets the common axioms and is split between the
 people if and only if it is `Σ_o b_o·max(0, x_o)` with `b_o ≥ 0`.
 
+* `O`: the people (implicit)
+* `[Fintype O]`, `[DecidableEq O]`: `O` is finite; equality in `O` can be decided
 * `C`: the charge
 
 The strengths are the charges for one unit of the loss of each person. -/
@@ -364,6 +395,10 @@ theorem each_iff (C : (O → ℝ) → ℝ) :
 omit [DecidableEq O] in
 /-- a finite maximum of changes, one for each person.
 
+* `O`: the people (implicit)
+* `[Fintype O]`, `[DecidableEq O]`: `O` is finite; equality in `O` can be decided
+* `c`: a number (implicit)
+* `hc`, `h`: `0 ≤ c`; `∀ (o : O), C (Pi.single o (max 0 (x o))) ≤ c`
 * `C`, `hC`, `ho`: a charge with the common axioms that reads the greatest loss only
 * `x`: the changes
 
@@ -404,6 +439,8 @@ theorem only_le [DecidableEq O] {C : (O → ℝ) → ℝ} (hC : SumsUp C) (ho : 
 /-- **The greatest loss, by axioms.** A charge meets the common axioms and reads only the greatest
 loss if and only if it is `max_o b_o·max(0, x_o)` with `b_o ≥ 0`.
 
+* `O`: the people (implicit)
+* `[Fintype O]`, `[DecidableEq O]`: `O` is finite; equality in `O` can be decided
 * `C`: the charge
 
 The strengths are the charges for one unit of the loss of each person. -/
@@ -445,6 +482,9 @@ variable {E : Type} [AddCommGroup E] [Module ℝ E] {C : E → ℝ}
 /-- if two changes are charged, the first one, taken as often as the second one costs, and the
 second one, taken as often as the first one costs, may be exchanged for each other for free.
 
+* `[AddCommGroup E]`, `[Module ℝ E]`: `E` is a commutative group; vectors with scalars
+* `h0`, `h1`, `h2`, `h3`: `∀ (x : E), 0 ≤ C x`; `∀ (t : ℝ), 0 ≤ t → ∀ (x : E), C (t • x) = t * C x`;
+  `∀ (x y : E), C (x + y) ≤ C x + C y`; `∀ (x : E), C x = 0 ∨ C (-x) = 0`
 * `E`: a real vector space (implicit)
 * `C`: the charge (implicit), with `h0`: not negative, `h1`: `t` times the change costs `t` times as
   much, `h2`: two steps in one cost at most as much as both, `h3`: a change and its reversal are
@@ -481,6 +521,9 @@ theorem exchange_free (h0 : ∀ x, 0 ≤ C x) (h1 : ∀ t : ℝ, 0 ≤ t → ∀
 
 /-- the charges of two changes that are charged add up.
 
+* `E`: a real vector space (implicit)
+* `[AddCommGroup E]`, `[Module ℝ E]`: `E` is a commutative group; vectors with scalars
+* `C`: an element of `E → ℝ`
 * `h0`, `h1`, `h2`, `h3`: as in `exchange_free`
 * `x`, `y`, `hx`, `hy`: two changes that are charged
 
@@ -500,6 +543,9 @@ theorem charged_add (h0 : ∀ x, 0 ≤ C x) (h1 : ∀ t : ℝ, 0 ≤ t → ∀ x
 /-- **A charge that never charges a change and its reversal is the positive part of a linear
 function.**
 
+* `E`: a real vector space (implicit)
+* `[AddCommGroup E]`, `[Module ℝ E]`: `E` is a commutative group; vectors with scalars
+* `C`: an element of `E → ℝ`
 * `h0`, `h1`, `h2`, `h3`: as in `exchange_free`
 
 The result is a linear function `f` with `C x = max(0, f x)`. -/
@@ -580,6 +626,8 @@ end
 /-- **The sum of the changes, by axioms.** A charge meets the common axioms and never charges both a
 change and its reversal if and only if it is `max(0, Σ_o b_o·x_o)` with `b_o ≥ 0`.
 
+* `O`: the people (implicit)
+* `[Fintype O]`, `[DecidableEq O]`: `O` is finite; equality in `O` can be decided
 * `C`: the charge
 
 The exchange rates are the charges for one unit of the loss of each person. -/
@@ -610,6 +658,8 @@ theorem net_iff (C : (O → ℝ) → ℝ) :
 
 /-- **At most one person counts**: of two different people, the loss of one costs nothing.
 
+* `O`: the people (implicit)
+* `[DecidableEq O]`: equality in `O` can be decided
 * `C`: the charge
 
 The result is a proposition. -/
@@ -619,6 +669,8 @@ def OneCounts (C : (O → ℝ) → ℝ) : Prop :=
 omit [Fintype O] in
 /-- the change in which `o` loses one unit and `o'` gains one unit.
 
+* `O`: the people (implicit)
+* `[DecidableEq O]`: equality in `O` can be decided
 * `o`, `o'`, `h`: two different people
 
 The result: the worse of this change and of no change, for each person, is the loss of `o` alone.
@@ -643,6 +695,8 @@ omit [Fintype O] in
 /-- **Split between the people, and a change and its reversal never both charged**: then at most
 one person counts.
 
+* `O`: the people (implicit)
+* `[DecidableEq O]`: equality in `O` can be decided
 * `C`, `hC`: a charge with the common axioms
 * `h1`, `h2`: it is split, and one way
 
@@ -670,6 +724,8 @@ omit [Fintype O] in
 /-- **Only the greatest loss, and a change and its reversal never both charged**: then at most one
 person counts.
 
+* `O`: the people (implicit)
+* `[DecidableEq O]`: equality in `O` can be decided
 * `C`, `hC`: a charge with the common axioms
 * `h1`, `h2`: it reads the greatest loss only, and is one way
 
@@ -688,6 +744,8 @@ theorem oneWay_greatest {C : (O → ℝ) → ℝ} (hC : SumsUp C) (h1 : OnlyGrea
 omit [Fintype O] in
 /-- **Split between the people, and only the greatest loss**: then at most one person counts.
 
+* `O`: the people (implicit)
+* `[DecidableEq O]`: equality in `O` can be decided
 * `C`: the charge
 * `h1`, `h2`: it is split, and reads the greatest loss only
 
@@ -721,6 +779,8 @@ theorem splits_greatest {C : (O → ℝ) → ℝ} (h1 : Splits C) (h2 : OnlyGrea
 
 /-- **If at most one person counts, there is only one charge**, and it meets all axioms.
 
+* `O`: the people (implicit)
+* `[Fintype O]`, `[DecidableEq O]`: `O` is finite; equality in `O` can be decided
 * `C`, `hC`: a charge with the common axioms
 * `h`: at most one person counts
 
@@ -798,6 +858,8 @@ theorem oneCounts_all {C : (O → ℝ) → ℝ} (hC : SumsUp C) (h : OneCounts C
 
 /-- **The three axioms exclude each other in pairs**, unless at most one person counts.
 
+* `O`: the people (implicit)
+* `[Fintype O]`, `[DecidableEq O]`: `O` is finite; equality in `O` can be decided
 * `C`, `hC`: a charge with the common axioms
 
 The result: each two of the three axioms hold together if and only if at most one person counts. -/
@@ -814,6 +876,8 @@ theorem losses_exclude {C : (O → ℝ) → ℝ} (hC : SumsUp C) :
 omit [DecidableEq O] in
 /-- each loss for itself sees every loss, if everybody counts.
 
+* `O`: the people (implicit)
+* `[Fintype O]`: `O` is finite
 * `b`, `hb`: the strengths, all of them positive
 
 The result is `SeesEach`. -/
@@ -824,6 +888,8 @@ theorem eachLoss_sees {b : O → ℝ} (hb : ∀ o, 0 < b o) : SeesEach (eachLoss
 omit [DecidableEq O] in
 /-- the greatest loss sees every loss, if everybody counts.
 
+* `O`: the people (implicit)
+* `[Fintype O]`: `O` is finite
 * `b`, `hb`: the strengths, all of them positive
 
 The result is `SeesEach`. -/
@@ -834,6 +900,8 @@ omit [Fintype O] in
 /-- **Whoever charges every loss of anybody charges some changes in both directions**, as soon as
 there are two people.
 
+* `O`: the people (implicit)
+* `[DecidableEq O]`: equality in `O` can be decided
 * `C`: the charge
 * `h1`, `h2`: every loss is seen, and a change and its reversal are never both charged
 * `o`, `o'`: two people

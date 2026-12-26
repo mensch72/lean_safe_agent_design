@@ -74,6 +74,7 @@ structure SureForm (X : Situation → ℝ) (b ρ : ℝ) : Prop where
 
 /-- a metric on the list has this form.
 
+* `h`: `GoalFree.RegForm X b ρ`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
 
 The result is the property. -/
@@ -83,6 +84,7 @@ theorem RegForm.sureForm (h : RegForm X b ρ) : SureForm X b ρ :=
 /-- a sure outcome of volume 2 has a power of at most 0: a seen lot between the volumes 2 (chance
 1/3) and 1/2 (chance 2/3) can be merged into one sure outcome of volume 1.
 
+* `hX`: `GoalFree.RegAxioms X`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 
 The result is the inequality. -/
@@ -108,6 +110,8 @@ theorem sure_two_nonpos (hX : RegAxioms X) : X (sure 2 0) ≤ 0 := by
 /-- **the power of sure outcomes** under a metric with the shared axioms, over whose choices the
 options add up.
 
+* `h`, `ho`, `h2`: `GoalFree.AxiomsShared X`; `GoalFree.AxiomOptionsAdd X`; `X (GoalFree.sure 2 0) ≤
+  0`
 * `X`: the metric (implicit), with `h`: it meets the shared axioms, `ho`: over a choice the options
   add up, `h2`: a sure outcome of volume 2 has a power of at most 0
 
@@ -123,6 +127,7 @@ theorem exists_sureForm (h : AxiomsShared X) (ho : AxiomOptionsAdd X) (h2 : X (s
 
 /-- **the power of sure outcomes, under every metric on the list.**
 
+* `hX`: `GoalFree.RegAxioms X`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 
 The result is the existence of the two numbers. -/
@@ -143,6 +148,7 @@ noncomputable def sureCount (b ρ a δ : ℝ) : ℝ := a ^ (-b) * 2 ^ (-(ρ * δ
 
 /-- it is positive.
 
+* `ha`: `0 < a`
 * `b`, `ρ`: the two numbers of the metric (implicit)
 * `a`: the volume (implicit), with `ha`: positive
 * `δ`: the delay
@@ -153,6 +159,7 @@ theorem sureCount_pos {a : ℝ} (ha : 0 < a) (δ : ℝ) : 0 < sureCount b ρ a �
 
 /-- its logarithm.
 
+* `ha`: `0 < a`
 * `b`, `ρ`: the two numbers of the metric (implicit)
 * `a`: the volume (implicit), with `ha`: positive
 * `δ`: the delay
@@ -167,6 +174,7 @@ theorem logb_sureCount {a : ℝ} (ha : 0 < a) (δ : ℝ) :
 
 /-- **`2^X` of a sure outcome.**
 
+* `h`, `ha`, `hδ`: `GoalFree.SureForm X b ρ`; `0 < a`; `0 ≤ δ`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form
 * `a`: the volume (implicit), with `ha`: positive
 * `δ`: the delay (implicit), with `hδ`: not negative
@@ -178,6 +186,7 @@ theorem SureForm.two_rpow_sure (h : SureForm X b ρ) {a δ : ℝ} (ha : 0 < a) (
 
 /-- the numbers of options of two sure outcomes, one after the other, multiply.
 
+* `ha`, `ha'`: `0 < a`; `0 < a'`
 * `b`, `ρ`: the two numbers of the metric (implicit)
 * `a`, `a'`: the volumes (implicit), with `ha`, `ha'`: positive
 * `δ`, `δ'`: the delays
@@ -191,6 +200,7 @@ theorem sureCount_mul {a a' : ℝ} (ha : 0 < a) (ha' : 0 < a') (δ δ' : ℝ) :
 
 /-- `m` sure outcomes that share a volume.
 
+* `ha`, `hm`: `0 < a`; `0 < m`
 * `b`, `ρ`: the two numbers of the metric (implicit)
 * `a`: the volume that is shared (implicit), with `ha`: positive
 * `m`: their number, or any number (implicit), with `hm`: positive
@@ -206,6 +216,7 @@ theorem sureCount_div {a m : ℝ} (ha : 0 < a) (hm : 0 < m) (δ : ℝ) :
 
 /-- a multiple of the volume.
 
+* `ha`, `hc`: `0 < a`; `0 < c`
 * `b`, `ρ`: the two numbers of the metric (implicit)
 * `a`: the volume (implicit), with `ha`: positive
 * `c`: the factor (implicit), with `hc`: positive
@@ -220,6 +231,8 @@ theorem sureCount_smul {a c : ℝ} (ha : 0 < a) (hc : 0 < c) (δ : ℝ) :
 
 /-- **a free choice among sure outcomes has as many options as they have together.**
 
+* `[Finite ι]`, `[Fintype ι]`, `[Nonempty ι]`: `ι` is finite; `ι` is finite; `ι` is not empty
+* `h`: `GoalFree.SureForm X b ρ`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form
 * `ι`: the outcomes, finitely many and at least one
 * `a`: the volumes, positive
@@ -290,6 +303,8 @@ theorem SureForm.two_rpow_pick (h : SureForm X b ρ) (ι : Type) [Finite ι] :
 
 /-- **the free choice among `n` sure outcomes of volume 1 at once gives `log₂ n` bits.**
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
+* `h`: `GoalFree.SureForm X b ρ`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form
 * `B`: the outcomes, finitely many and at least one
 
@@ -304,6 +319,8 @@ theorem SureForm.freeChoice_eq (h : SureForm X b ρ) (B : Type) [Fintype B] [Non
 
 /-- the same under every metric on the list.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
+* `hX`: `GoalFree.RegAxioms X`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `B`: the outcomes, finitely many and at least one
 
@@ -315,6 +332,7 @@ theorem RegAxioms.freeChoice_eq (hX : RegAxioms X) (B : Type) [Fintype B] [Nonem
 
 /-- the free choice between two sure outcomes of volume 1/2 has `1 + b` bits.
 
+* `h`: `GoalFree.SureForm X b ρ`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form
 
 The result is the equation. -/
@@ -342,6 +360,7 @@ abbrev Situation.withMenu (S : Situation) (M : Menu S.Out) : Situation :=
 
 /-- it is a situation with its laws.
 
+* `hS`, `hM`: `S.Ok`; `M.Ok`
 * `S`: the situation (implicit), with `hS`: its laws
 * `M`: the new menu (implicit), with `hM`: probability laws
 
@@ -352,6 +371,7 @@ theorem Situation.Ok.withMenu {S : Situation} (hS : S.Ok) {M : Menu S.Out} (hM :
 /-- **no menu on given outcomes has more options than the free choice among these outcomes**: each
 law is a mixture of sure outcomes.
 
+* `h`, `hS`: `GoalFree.SureForm X b ρ`; `S.Ok`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form
 * `S`: the situation (implicit), with `hS`: its laws
 
@@ -366,6 +386,7 @@ theorem SureForm.le_logb (h : SureForm X b ρ) {S : Situation} (hS : S.Ok) :
 
 /-- **a lower bound of power for all menus on given outcomes**: merge all outcomes into one.
 
+* `h`, `hS`, `hD`: `GoalFree.SureForm X b ρ`; `S.Ok`; `∀ (y : S.Out), S.delay y ≤ D`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form
 * `S`: the situation (implicit), with `hS`: its laws
 * `D`: a time (implicit), with `hD`: no outcome comes later
@@ -387,6 +408,7 @@ theorem SureForm.le_of_delay (h : SureForm X b ρ) {S : Situation} (hS : S.Ok) {
 
 /-- `2^X` of a sure outcome (`SureForm.two_rpow_sure`).
 
+* `h`, `ha`, `hδ`: `GoalFree.RegForm X b ρ`; `0 < a`; `0 ≤ δ`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
 * `a`: the volume (implicit), with `ha`: positive
 * `δ`: the delay (implicit), with `hδ`: not negative
@@ -397,6 +419,8 @@ theorem RegForm.two_rpow_sure (h : RegForm X b ρ) {a δ : ℝ} (ha : 0 < a) (h�
 
 /-- the options of a free choice among sure outcomes (`SureForm.two_rpow_pick`).
 
+* `[Finite ι]`, `[Fintype ι]`, `[Nonempty ι]`: `ι` is finite; `ι` is finite; `ι` is not empty
+* `h`, `ha`, `hδ`: `GoalFree.RegForm X b ρ`; `∀ (i : ι), 0 < a i`; `∀ (i : ι), 0 ≤ δ i`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
 * `ι`: the outcomes, finitely many and at least one
 * `a`: the volumes, with `ha`: positive
@@ -410,6 +434,7 @@ theorem RegForm.two_rpow_pick (h : RegForm X b ρ) (ι : Type) [Finite ι] [Fint
 
 /-- the free choice between two sure outcomes of volume 1/2 (`SureForm.twoHalves_eq`).
 
+* `h`: `GoalFree.RegForm X b ρ`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
 
 The result is the equation. -/
@@ -417,6 +442,7 @@ theorem RegForm.twoHalves_eq (h : RegForm X b ρ) : X twoHalves = 1 + b := h.sur
 
 /-- the upper bound for all menus on given outcomes (`SureForm.le_logb`).
 
+* `h`, `hS`: `GoalFree.RegForm X b ρ`; `S.Ok`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
 * `S`: the situation (implicit), with `hS`: its laws
 
@@ -426,6 +452,7 @@ theorem RegForm.le_logb (h : RegForm X b ρ) {S : Situation} (hS : S.Ok) :
 
 /-- the lower bound for all menus on given outcomes (`SureForm.le_of_delay`).
 
+* `h`, `hS`, `hD`: `GoalFree.RegForm X b ρ`; `S.Ok`; `∀ (y : S.Out), S.delay y ≤ D`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
 * `S`: the situation (implicit), with `hS`: its laws
 * `D`: a time (implicit), with `hD`: no outcome comes later

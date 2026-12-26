@@ -53,6 +53,7 @@ theorem foldl_max_mem (a : K) (l : List K) : l.foldl max a ∈ a :: l := by
 
 /-- every member of `a :: l` is at most the fold of `max` from `a` over `l`.
 
+* `x`: a number
 * `K`: the values
 * `[LinearOrder K]`: the order that `max` reads
 * `a`: the start value
@@ -90,6 +91,7 @@ theorem maxD_attained (d : K) (l : List K) (hne : l ≠ []) : maxD d l ∈ l := 
 
 /-- the maximum of a list is at least every member.
 
+* `x`: a number
 * `K`: the values
 * `[LinearOrder K]`: the order that `max` reads
 * `d`: the value for the empty list
@@ -117,6 +119,7 @@ theorem minD_attained (d : K) (l : List K) (hne : l ≠ []) : minD d l ∈ l := 
 
 /-- the minimum of a list is at most every member.
 
+* `x`: a number
 * `K`: the values
 * `[LinearOrder K]`: the order that `min` reads
 * `d`: the value for the empty list
@@ -188,6 +191,7 @@ theorem sum_sub_one_eq_zero_iff (l : List K) (h : ∀ a ∈ l, 1 ≤ a) :
 
 /-- each of the values `≥ 1` is at most 1 plus the sum of the excesses.
 
+* `a`: the start value
 * `K`: the scalars
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form an ordered field
 * `l`: the values

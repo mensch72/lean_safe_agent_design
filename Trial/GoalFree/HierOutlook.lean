@@ -48,6 +48,7 @@ theorem laplace_eq_meanDisc (r : ℝ) (μ : Measure ℝ) : laplace r μ = (meanD
 open Classical in
 /-- **What a player can aim at in one move** (for review): to stop at once, or one of the waypoints.
 
+* `H`, `A`, `Ar`: the players, the players' actions and the robot's actions (implicit)
 * `X`: the states of the model (implicit)
 * `M`: the model
 * `p₀`: the yardstick, the weight of volume 1
@@ -70,6 +71,8 @@ variable {X : Type} {M : WayModel ℝ RandTime H A Ar X} {p₀ : ℝ}
 
 /-- the law of the outcome that is aimed at.
 
+* `H`, `A`, `Ar`, `X`: the players, the players' actions, the robot's actions, the states of the
+  model (implicit)
 * `M`, `p₀`: the model and the yardstick
 * `h`, `x`: the player and the state
 * `o`: the outcome
@@ -83,6 +86,9 @@ theorem WayModel.aims_law_self (M : WayModel ℝ RandTime H A Ar X) (p₀ : ℝ)
 
 /-- an outcome that is not aimed at does not come.
 
+* `H`, `A`, `Ar`, `X`: the players, the players' actions, the robot's actions, the states of the
+  model (implicit)
+* `hne`: `a ≠ o`
 * `M`, `p₀`: the model and the yardstick
 * `h`, `x`: the player and the state
 * `a`, `o`: the aim and the outcome (implicit), with `hne`: they differ
@@ -95,6 +101,9 @@ theorem WayModel.aims_law_ne (M : WayModel ℝ RandTime H A Ar X) (p₀ : ℝ) (
 
 /-- the prospect of one move meets the laws.
 
+* `H`, `A`, `Ar`, `X`: the players, the players' actions, the robot's actions, the states of the
+  model (implicit)
+* `hM`, `hp`: `M.Sound`; `0 < p₀`
 * `M`, `p₀`: the model and the yardstick (implicit), with `hM`: its data are sound, and `hp`: the
   yardstick is positive
 * `h`, `x`: the player and the state
@@ -138,6 +147,8 @@ theorem WayModel.Sound.ok_aims (hM : M.Sound) (hp : 0 < p₀) (h : H) (x : X) :
 
 /-- **The best discounted chance of an outcome is the one under the aim at it.**
 
+* `H`, `A`, `Ar`, `X`: the players, the players' actions, the robot's actions, the states of the
+  model (implicit)
 * `M`, `p₀`: the model and the yardstick
 * `h`, `x`: the player and the state
 * `r`: the rate
@@ -158,6 +169,8 @@ theorem WayModel.best_aims (M : WayModel ℝ RandTime H A Ar X) (p₀ : ℝ) (h 
 
 /-- **What follows an aim**: after "stop" nothing more comes; after a waypoint a given prospect.
 
+* `H`, `A`, `Ar`, `X`: the players, their actions, the robot's actions and the states of the model
+  (implicit)
 * `M`: the model
 * `h`, `x`: the player and the state
 * `next`: the prospect after each waypoint
@@ -171,6 +184,8 @@ noncomputable def WayModel.afterAim (M : WayModel ℝ RandTime H A Ar X) (h : H)
 
 /-- **The outlook before one move**: an aim, and after it what follows.
 
+* `H`, `A`, `Ar`, `X`: the players, their actions, the robot's actions and the states of the model
+  (implicit)
 * `M`: the model
 * `p₀`: the yardstick
 * `h`, `x`: the player and the state
@@ -183,6 +198,9 @@ noncomputable def WayModel.outlook (M : WayModel ℝ RandTime H A Ar X) (p₀ : 
 
 /-- the outlook before one move meets the laws.
 
+* `H`, `A`, `Ar`, `X`: the players, the players' actions, the robot's actions, the states of the
+  model (implicit)
+* `hM`, `hp`, `hn`: `M.Sound`; `0 < p₀`; `∀ y ∈ M.ways h x, (next y).Ok`
 * `M`, `p₀`: the model and the yardstick (implicit), with `hM`: its data are sound, and `hp`: the
   yardstick is positive
 * `h`, `x`: the player and the state
@@ -200,6 +218,9 @@ theorem WayModel.Sound.ok_outlook (hM : M.Sound) (hp : 0 < p₀) (h : H) (x : X)
 /-- **The count of the outlook before one move is the recursion of the published note**:
 `1 + ∑_y (Ψ_h(y)/p₀)^(1−ζ) q_h(y)^ζ V(y)`.
 
+* `H`, `A`, `Ar`, `X`: the players, the players' actions, the robot's actions, the states of the
+  model (implicit)
+* `hr`, `hM`, `hp`, `hn`: `0 ≤ r`; `M.Sound`; `0 < p₀`; `∀ y ∈ M.ways h x, (next y).Ok`
 * `ζ`, `r`: the exponent and the rate, with `hr`: `0 ≤ r`
 * `M`, `p₀`: the model and the yardstick (implicit), with `hM`: its data are sound, and `hp`: the
   yardstick is positive
@@ -256,6 +277,7 @@ def stepRec {X : Type} {β : Type 1} (F : X → (X → β) → β) (bot : X → 
 
 /-- more steps than the rank give the same value.
 
+* `hF`: `∀ (x : X) (v v' : X → β), (∀ (y : X), rank y < rank x → v y = v' y) → F x v = F x v'`
 * `X`, `β`: the states and the values (implicit)
 * `rank`: the rank (implicit)
 * `F`: one step (implicit), with `hF`: it reads values of lower rank only
@@ -280,6 +302,8 @@ variable {ι : Type} {St : ι → Type}
 
 /-- **One step of the outlook of a player in a hierarchy** (for review).
 
+* `H`, `A`, `Ar`: the players, the players' actions and the robot's actions (implicit)
+* `ι`, `St`: the nodes of the hierarchy and the states of each node (implicit)
 * `Hy`: the hierarchy
 * `p₀`: the yardstick, the weight of volume 1
 * `h`: the player
@@ -302,6 +326,8 @@ noncomputable def outlookStep (Hy : Hierarchy ℝ RandTime H A Ar ι St) (p₀ :
 /-- **The outlook of a player at a situation of a hierarchy** (for review), by recursion on the
 rank.
 
+* `H`, `A`, `Ar`: the players, the players' actions and the robot's actions (implicit)
+* `ι`, `St`: the nodes of the hierarchy and the states of each node (implicit)
 * `Hy`: the hierarchy
 * `p₀`: the yardstick, the weight of volume 1
 * `h`: the player
@@ -317,6 +343,9 @@ variable {Hy : Hierarchy ℝ RandTime H A Ar ι St}
 
 /-- one step of the outlook reads later situations only.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hl`, `e`: `Hy.Lawful`; `∀ (s' : Sit ι St), Hy.rank s' < Hy.rank s → v s' = v' s'`
 * `Hy`: the hierarchy (implicit), with `hl`: hand-overs and moves lower its rank
 * `p₀`, `h`, `B`: the yardstick, the player and the prospects at the edge
 * `s`: the situation
@@ -346,6 +375,9 @@ theorem outlookStep_congr (hl : Hy.Lawful) (p₀ : ℝ) (h : H) (B : Sit ι St �
 
 /-- the outlook is a fixed point of its step.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hl`: `Hy.Lawful`
 * `Hy`: the hierarchy (implicit), with `hl`: hand-overs and moves lower its rank
 * `p₀`, `h`, `B`: the yardstick, the player and the prospects at the edge
 * `s`: the situation
@@ -358,6 +390,9 @@ theorem outlook_eq (hl : Hy.Lawful) (p₀ : ℝ) (h : H) (B : Sit ι St → Pros
 
 /-- **The outlook at a hand-over** is a lot over the next situations, whose result the player sees.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hl`, `hμ`: `Hy.Lawful`; `Hy.hand s = some μ`
 * `Hy`: the hierarchy (implicit), with `hl`: hand-overs and moves lower its rank
 * `p₀`, `h`, `B`: the yardstick, the player and the prospects at the edge
 * `s`, `μ`: the situation and the law of the next one (implicit), with `hμ`: a hand-over is due
@@ -372,6 +407,9 @@ theorem outlook_hand (hl : Hy.Lawful) (p₀ : ℝ) (h : H) (B : Sit ι St → Pr
 
 /-- **The outlook at the edge** is the given one.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hl`, `hs`, `he`: `Hy.Lawful`; `Hy.hand s = none`; `Hy.atEdge s = true`
 * `Hy`: the hierarchy (implicit), with `hl`: hand-overs and moves lower its rank
 * `p₀`, `h`, `B`: the yardstick, the player and the prospects at the edge
 * `s`: the situation (implicit), with `hs`: no hand-over is due, and `he`: it is at the edge
@@ -390,6 +428,9 @@ theorem outlook_edge (hl : Hy.Lawful) (p₀ : ℝ) (h : H) (B : Sit ι St → Pr
 
 /-- **The outlook where a move is due**: an aim, and after it the outlook of what follows.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hl`: `Hy.Lawful`
 * `Hy`: the hierarchy (implicit), with `hl`: hand-overs and moves lower its rank
 * `p₀`, `h`, `B`: the yardstick, the player and the prospects at the edge
 * `ix`, `up`: the finest model with its state, and the coarser ones (implicit)
@@ -408,6 +449,9 @@ theorem outlook_move (hl : Hy.Lawful) (p₀ : ℝ) (h : H) (B : Sit ι St → Pr
 
 /-- **The outlook of a player meets the laws of a prospect.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hl`, `hS`, `hp`, `hB`: `Hy.Lawful`; `Hy.Sound`; `0 < p₀`; `∀ (s : Sit ι St), (B s).Ok`
 * `Hy`: the hierarchy (implicit), with `hl`: hand-overs and moves lower its rank, and `hS`: its data
   are sound
 * `p₀`: the yardstick (implicit), with `hp`: it is positive
@@ -440,6 +484,10 @@ theorem ok_outlook (hl : Hy.Lawful) (hS : Hy.Sound) {p₀ : ℝ} (hp : 0 < p₀)
 
 /-- **The count of the outlook of a player is the count of the published note.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hl`, `hS`, `hp`, `hr`: `Hy.Lawful`; `Hy.Sound`; `0 < p₀`; `0 ≤ r`
+* `hB`: `∀ (h : H) (s : Sit ι St), (B h s).Ok`
 * `Hy`: the hierarchy (implicit), with `hl`: hand-overs and moves lower its rank, and `hS`: its data
   are sound
 * `p₀`: the yardstick (implicit), with `hp`: it is positive

@@ -29,6 +29,7 @@ variable {X : Situation → ℝ}
 
 /-- two equal powers of 2 have equal exponents.
 
+* `h`: `2 ^ a = 2 ^ b`
 * `a`, `b`: the exponents (implicit), with `h`: the powers are equal
 
 The result is the equation. -/
@@ -39,6 +40,7 @@ theorem eq_of_two_rpow {a b : ℝ} (h : (2 : ℝ) ^ a = 2 ^ b) : a = b := by
 /-- the axioms with the arithmetic mean contain the four shared axioms; the scale of the lot is
 `2^x`.
 
+* `hX`, `hl`: `GoalFree.OptionAxioms X`; `GoalFree.AxiomSeenLotOptions X`
 * `X`: the metric (implicit), with `hX`: the shared list, `hl`: the arithmetic mean
 
 The result is the list of the four. -/
@@ -53,6 +55,7 @@ theorem OptionAxioms.shared_of_mean (hX : OptionAxioms X) (hl : AxiomSeenLotOpti
 it arises from an outcome of volume 1 and one that is out of reach, if they are no longer told
 apart.
 
+* `hX`, `hS`: `GoalFree.OptionAxioms X`; `GoalFree.AxiomsShared X`
 * `X`: the metric (implicit), with `hX`: the shared list, `hS`: the four shared axioms
 
 The result is the inequality. -/
@@ -79,6 +82,7 @@ theorem OptionAxioms.sure_two_le (hX : OptionAxioms X) (hS : AxiomsShared X) :
 /-- **with the arithmetic mean a fair lot in the place of a choice costs a fixed amount**: it is
 `1 − x`, with `x ≤ 0` the power of a sure outcome of volume 2.
 
+* `hX`, `hl`: `GoalFree.OptionAxioms X`; `GoalFree.AxiomSeenLotOptions X`
 * `X`: the metric (implicit), with `hX`: the shared list, `hl`: the arithmetic mean
 
 The result is the axiom `AxiomLotLoss`. -/
@@ -103,6 +107,8 @@ theorem OptionAxioms.lotLoss_of_mean (hX : OptionAxioms X) (hl : AxiomSeenLotOpt
 
 /-- `ζ` times the individual power counts options: `2^X` is the count `value ζ r`.
 
+* `hζ`, `hS`: `0 < ζ`; `S.Ok`
+* `h`: `∀ (S : GoalFree.Situation), S.Ok → X S = ζ * GoalFree.power ζ r S`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the rate of time (implicit)
 * `X`: the metric (implicit), with `h`: it is `ζ · power ζ r` on all situations with their laws
@@ -155,6 +161,8 @@ theorem optionsMean_iff (X : Situation → ℝ) : (OptionAxioms X ∧ AxiomSeenL
 seen: a fair lot between one sure outcome and the free choice of two has `3/2` options in the
 arithmetic mean and `√2` in the geometric one.
 
+* `hX`, `h0`, `hb`: `GoalFree.AxiomOptionsAdd X`; `GoalFree.AxiomSureWorld X`;
+  `GoalFree.AxiomSeenLotBits X`
 * `X`: the metric (implicit), with `hX`: options add up over a choice, `h0`: a sure outcome has the
   power 0
 * `hl`: the arithmetic mean, `hb`: the mean in bits
@@ -195,6 +203,7 @@ theorem not_seenLotOptions_regKlyubin (ζ r : ℝ) : ¬ AxiomSeenLotOptions (reg
 
 /-- **the individual power, times `ζ`, fails the axiom on the mean in bits.**
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `r`: the rate of time (implicit), with `hr`: not negative
 
@@ -232,6 +241,7 @@ theorem optionsAdd_needed : (AxiomUnsteered fun S => 2 * klyubin S) ∧
 version**: `regKlyubin ζ r` with `0 ≤ ζ < 1` meets the other four. With `ζ = 0` and `r = 0` it is
 the greatest entropy of the outcome, relative to the volumes.
 
+* `h0`, `h1`: `0 ≤ ζ`; `ζ < 1`
 * `ζ`: the exponent (implicit), with `h0`: not negative, `h1`: less than 1
 * `r`: the rate of time, any real
 

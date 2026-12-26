@@ -28,6 +28,8 @@ namespace GoalFree
 
 /-- **The joint law of two outcomes, one after the other, and of the sum of their times.**
 
+* `[MeasurableSpace Ω]`, `[MeasurableSpace Ω']`: the measurable sets of `Ω`; the measurable sets of
+  `Ω'`
 * `Ω`, `Ω'`: the first and the second outcomes (implicit)
 * `μ`: the law of the first outcome and its time
 * `κ`: for each first outcome and time the law of the second outcome and of the time that it takes
@@ -60,6 +62,7 @@ noncomputable def andThen (S T : WideProspect) : WideProspect where
 the plan is made. The result of the lot is a part of the outcome; the results share the volumes in
 proportion to their chances.
 
+* `[Fintype C]`: `C` is finite
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: the chance of each result
 * `S`: the wide prospect after each result
@@ -110,6 +113,8 @@ variable {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω']
 /-- **The discounted law of the outcome**: a set of outcomes has the mean of `e^(−r D)` on the event
 that the outcome is in the set, where `D` is the time.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
 * `r`: the rate at which later outcomes count less
 * `μ`: the joint law of the outcome and the time
 
@@ -119,6 +124,9 @@ noncomputable def discLaw (r : ℝ) (μ : Measure (Ω × ℝ)) : Measure Ω :=
 
 /-- The integral over the discounted law: each time `t` counts `exp (-(r * t))`.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
+* `hg`: `Measurable g`
 * `r`: the rate
 * `μ`: the measure of the outcome and the time
 * `g`: the integrand (implicit), with `hg`: it is measurable
@@ -134,6 +142,9 @@ theorem lintegral_discLaw (r : ℝ) (μ : Measure (Ω × ℝ)) {g : Ω → ℝ�
 
 /-- The discounted chance of a set of outcomes, as one integral.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
+* `hB`: `MeasurableSet B`
 * `r`: the rate
 * `μ`: the measure of the outcome and the time
 * `B`: the set of outcomes (implicit), with `hB`: it is measurable
@@ -145,6 +156,9 @@ theorem discLaw_apply (r : ℝ) (μ : Measure (Ω × ℝ)) {B : Set Ω} (hB : Me
 
 /-- Without a discount this is the chance of the set at any time.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
+* `hB`: `MeasurableSet B`
 * `μ`: the measure of the outcome and the time
 * `B`: the set of outcomes (implicit), with `hB`: it is measurable
 
@@ -158,6 +172,10 @@ theorem discLaw_zero (μ : Measure (Ω × ℝ)) {B : Set Ω} (hB : MeasurableSet
 
 /-- Other names for the outcomes change nothing else.
 
+* `Ω`, `Ω'`: the outcomes, finitely many; the new outcomes (implicit)
+* `[MeasurableSpace Ω]`, `[MeasurableSpace Ω']`: the measurable sets of `Ω`; the measurable sets of
+  `Ω'`
+* `hi`: `Measurable i`
 * `r`: the rate
 * `μ`: the measure of the outcome and the time
 * `i`: the new name of each outcome (implicit), with `hi`: this map is measurable
@@ -176,6 +194,8 @@ theorem discLaw_map (r : ℝ) (μ : Measure (Ω × ℝ)) {i : Ω → Ω'} (hi : 
 
 /-- The discounted laws of a sum add up.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
 * `r`: the rate
 * `μ`, `ν`: the measures of the outcome and the time
 
@@ -187,6 +207,8 @@ theorem discLaw_add (r : ℝ) (μ ν : Measure (Ω × ℝ)) :
 
 /-- A factor stays a factor.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
 * `r`: the rate
 * `c`: the factor
 * `μ`: the measure of the outcome and the time
@@ -199,6 +221,8 @@ theorem discLaw_smul (r : ℝ) (c : ℝ≥0∞) (μ : Measure (Ω × ℝ)) :
 
 /-- The discounted laws of a finite sum add up.
 
+* `Ω`, `ι`: the outcomes, finitely many; the indices (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
 * `r`: the rate
 * `s`: the finite set of indices
 * `μ`: for each index the measure of the outcome and the time
@@ -213,6 +237,10 @@ theorem discLaw_sum (r : ℝ) {ι : Type} (s : Finset ι) (μ : ι → Measure (
 
 /-- **Sooner and surer is no less, also after the discount.**
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
+* `hr`: `0 ≤ r`
+* `h`: `∀ (B : Set Ω), MeasurableSet B → ∀ (t : ℝ), μ (B ×ˢ Set.Iic t) ≤ ν (B ×ˢ Set.Iic t)`
 * `r`: the rate (implicit), with `hr`: it is not negative
 * `μ`, `ν`: the two measures (implicit), with `h`: the second gives every set of outcomes at least
   the chance of the first by each time
@@ -240,6 +268,8 @@ theorem discLaw_mono {r : ℝ} (hr : 0 ≤ r) {μ ν : Measure (Ω × ℝ)}
 
 /-- What is not reached at any time is not reached under a discount.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
 * `r`: the rate
 * `μ`: the measure of the outcome and the time
 
@@ -254,6 +284,11 @@ theorem discLaw_ac (r : ℝ) (μ : Measure (Ω × ℝ)) : discLaw r μ ≪ discL
 /-- **The integral over two outcomes, one after the other**: the times add up, so the discounts
 multiply.
 
+* `Ω`, `Ω'`: the outcomes, finitely many; the new outcomes (implicit)
+* `[MeasurableSpace Ω]`, `[MeasurableSpace Ω']`, `[MeasureTheory.SFinite μ]`,
+  `[ProbabilityTheory.IsSFiniteKernel κ]`: the measurable sets of `Ω`; the measurable sets of `Ω'`;
+  the measure is a sum of finite ones; the kernel is a sum of finite ones
+* `hg`: `Measurable g`
 * `μ`: the measure of the outcome and the time
 * `κ`: for each outcome and time the measure of the next outcome and its time
 * `r`: the rate
@@ -284,6 +319,12 @@ theorem lintegral_discLaw_then (μ : Measure (Ω × ℝ)) [SFinite μ] (κ : Ker
 
 /-- Bounds of the two parts give a bound of the whole.
 
+* `Ω`, `Ω'`: the outcomes, finitely many; the new outcomes (implicit)
+* `[MeasurableSpace Ω]`, `[MeasurableSpace Ω']`, `[MeasureTheory.SFinite μ]`,
+  `[ProbabilityTheory.IsSFiniteKernel κ]`, `[MeasureTheory.SFinite n]`: the measurable sets of `Ω`;
+  the measurable sets of `Ω'`; the measure is a sum of finite ones; the kernel is a sum of finite
+  ones; the measure is a sum of finite ones
+* `hm`, `hn`: `GoalFree.discLaw r μ ≤ m`; `∀ (p : Ω × ℝ), GoalFree.discLaw r (κ p) ≤ n`
 * `μ`: the measure of the outcome and the time
 * `κ`: for each outcome and time the measure of the next outcome and its time
 * `r`: the rate
@@ -311,6 +352,13 @@ theorem discLaw_then_le (μ : Measure (Ω × ℝ)) [SFinite μ] (κ : Kernel (Ω
 
 /-- If the second part does not read the first one, the discounted law is the product.
 
+* `Ω`, `Ω'`: the outcomes, finitely many; the new outcomes (implicit)
+* `[MeasurableSpace Ω]`, `[MeasurableSpace Ω']`, `[MeasureTheory.SFinite μ]`,
+  `[ProbabilityTheory.IsSFiniteKernel κ]`, `[MeasureTheory.SFinite (GoalFree.discLaw r ν)]`,
+  `[MeasureTheory.SFinite (GoalFree.discLaw r μ)]`: the measurable sets of `Ω`; the measurable sets
+  of `Ω'`; the measure is a sum of finite ones; the kernel is a sum of finite ones; the measure is a
+  sum of finite ones; the measure is a sum of finite ones
+* `h`: `∀ (p : Ω × ℝ), κ p = ν`
 * `μ`: the measure of the outcome and the time
 * `κ`: for each outcome and time the measure of the next outcome and its time
 * `r`: the rate
@@ -336,6 +384,11 @@ variable {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω']
 
 /-- A bound of all plans on one part is a bound of the best plans on this part.
 
+* `Ω`, `Ω'`, `ι`: the outcomes, finitely many; the new outcomes; the indices (implicit)
+* `[MeasurableSpace Ω]`, `[MeasurableSpace Ω']`: the measurable sets of `Ω`; the measurable sets of
+  `Ω'`
+* `hi`, `h0`, `h1`, `h`: `MeasurableEmbedding i`; `c ≠ 0`; `c ≠ ⊤`; `∀ (a : ι), c •
+  MeasureTheory.Measure.map i (μ a) ≤ m`
 * `i`: the part (implicit), with `hi`: it is embedded
 * `μ`: for each plan a measure
 * `c`: a factor (implicit), with `h0`, `h1`: it is neither 0 nor infinite
@@ -364,6 +417,9 @@ theorem piece_le {ι : Type} {i : Ω → Ω'} (hi : MeasurableEmbedding i) (μ :
 
 /-- Sums of measures keep the order.
 
+* `Ω`, `ι`: the outcomes, finitely many; the indices (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
+* `h`: `∀ (i : ι), μ i ≤ ν i`
 * `s`: the finite set of indices
 * `μ`, `ν`: the measures (implicit), with `h`: the first is never larger
 
@@ -376,6 +432,8 @@ theorem sum_le_sum' {ι : Type} (s : Finset ι) {μ ν : ι → Measure Ω} (h :
 
 /-- The outcomes of the first part lie in the sum.
 
+* `[MeasurableSpace Ω]`, `[MeasurableSpace Ω']`: the measurable sets of `Ω`; the measurable sets of
+  `Ω'`
 * `Ω`, `Ω'`: the outcomes (implicit)
 
 The result is that this map is an embedding. -/
@@ -384,6 +442,8 @@ theorem embedding_inl : MeasurableEmbedding (Sum.inl : Ω → Ω ⊕ Ω') :=
 
 /-- The outcomes of the second part lie in the sum.
 
+* `[MeasurableSpace Ω]`, `[MeasurableSpace Ω']`: the measurable sets of `Ω`; the measurable sets of
+  `Ω'`
 * `Ω`, `Ω'`: the outcomes (implicit)
 
 The result is that this map is an embedding. -/
@@ -392,6 +452,9 @@ theorem embedding_inr : MeasurableEmbedding (Sum.inr : Ω' → Ω ⊕ Ω') :=
 
 /-- A measure on a sum is the sum of its two parts.
 
+* `Ω`, `Ω'`: the outcomes, finitely many; the new outcomes (implicit)
+* `[MeasurableSpace Ω]`, `[MeasurableSpace Ω']`: the measurable sets of `Ω`; the measurable sets of
+  `Ω'`
 * `m`: the measure
 
 The result is the equation. -/
@@ -402,6 +465,10 @@ theorem restrict_inl_add_inr (m : Measure (Ω ⊕ Ω')) :
 
 /-- A density on a sum is one density on each part.
 
+* `Ω`, `Ω'`: the outcomes, finitely many; the new outcomes (implicit)
+* `[MeasurableSpace Ω]`, `[MeasurableSpace Ω']`: the measurable sets of `Ω`; the measurable sets of
+  `Ω'`
+* `hm`, `hn`: `Measurable m`; `Measurable n`
 * `v`, `w`: the volumes
 * `m`, `n`: the densities (implicit), with `hm`, `hn`: they are measurable
 
@@ -422,6 +489,10 @@ theorem withDensity_sumElim (v : Measure Ω) (w : Measure Ω') {m : Ω → ℝ�
 
 /-- The best plans of a choice are the best plans of each part, side by side.
 
+* `Ω`, `Ω'`, `ι`, `κ`: the outcomes, finitely many; the new outcomes; the indices; the indices of
+  the second family (implicit)
+* `[MeasurableSpace Ω]`, `[MeasurableSpace Ω']`: the measurable sets of `Ω`; the measurable sets of
+  `Ω'`
 * `μ`, `ν`: for each plan of the first and of the second part a measure
 
 The result is the equation. -/
@@ -443,6 +514,9 @@ theorem iSup_sumElim {ι κ : Type} (μ : ι → Measure Ω) (ν : κ → Measur
 
 /-- The discounted law of two parts with the same factor.
 
+* `Ω`, `Ω'`: the outcomes, finitely many; the new outcomes (implicit)
+* `[MeasurableSpace Ω]`, `[MeasurableSpace Ω']`: the measurable sets of `Ω`; the measurable sets of
+  `Ω'`
 * `r`: the rate
 * `c`: the factor
 * `μ`, `ν`: the measures of the outcome and the time in the two parts
@@ -457,6 +531,11 @@ theorem discLaw_pair (r : ℝ) (c : ℝ≥0∞) (μ : Measure (Ω × ℝ)) (ν :
 
 /-- If a plan names a plan for each part, the best plans of both parts are reached side by side.
 
+* `Ω`, `Ω'`, `ι`, `κ`: the outcomes, finitely many; the new outcomes; the indices; the indices of
+  the second family (implicit)
+* `[MeasurableSpace Ω]`, `[MeasurableSpace Ω']`, `[Nonempty ι]`, `[Nonempty κ]`: the measurable sets
+  of `Ω`; the measurable sets of `Ω'`; `ι` is not empty; `κ` is not empty
+* `h0`, `h1`: `c ≠ 0`; `c ≠ ⊤`
 * `μ`, `ν`: for each plan of the first and of the second part a measure
 * `c`: the factor (implicit), with `h0`, `h1`: it is neither 0 nor infinite
 
@@ -486,6 +565,9 @@ variable {C : Type} {Ψ : C → Type} [∀ c, MeasurableSpace (Ψ c)]
 
 /-- A set in a disjoint union is measurable exactly if each of its parts is.
 
+* `C`, `Ψ`: the results of the lot, finitely many; the outcomes for each result of the lot
+  (implicit)
+* `[(c : C) → MeasurableSpace (Ψ c)]`: the measurable sets of each `Ψ c`
 * `B`: the set (implicit)
 
 The result is the equivalence. -/
@@ -494,6 +576,11 @@ theorem measurableSet_sigma {B : Set (Σ c, Ψ c)} :
 
 /-- A map on a disjoint union is measurable if it is so on each part.
 
+* `Ω`, `C`, `Ψ`: the outcomes, finitely many; the results of the lot, finitely many; the outcomes
+  for each result of the lot (implicit)
+* `[MeasurableSpace Ω]`, `[(c : C) → MeasurableSpace (Ψ c)]`: the measurable sets of `Ω`; the
+  measurable sets of each `Ψ c`
+* `h`: `∀ (c : C), Measurable fun y ↦ g ⟨c, y⟩`
 * `g`: the map (implicit), with `h`: it is measurable on each part
 
 The result is that the map is measurable. -/
@@ -502,6 +589,9 @@ theorem measurable_sigma {g : (Σ c, Ψ c) → Ω} (h : ∀ c, Measurable fun y 
 
 /-- Each part lies in the disjoint union.
 
+* `C`, `Ψ`: the results of the lot, finitely many; the outcomes for each result of the lot
+  (implicit)
+* `[(c : C) → MeasurableSpace (Ψ c)]`: the measurable sets of each `Ψ c`
 * `c`: the part
 
 The result is that this map is an embedding. -/
@@ -520,6 +610,10 @@ theorem embedding_sigma (c : C) : MeasurableEmbedding (Sigma.mk c : Ψ c → Σ 
 
 /-- A measure on a disjoint union is the sum of its parts.
 
+* `C`, `Ψ`: the results of the lot, finitely many; the outcomes for each result of the lot
+  (implicit)
+* `[(c : C) → MeasurableSpace (Ψ c)]`, `[Fintype C]`: the measurable sets of each `Ψ c`; `C` is
+  finite
 * `m`: the measure
 
 The result is the equation. -/
@@ -539,6 +633,11 @@ theorem sum_restrict_sigma [Fintype C] (m : Measure (Σ c, Ψ c)) :
 
 /-- A density on a disjoint union is one density on each part.
 
+* `C`, `Ψ`: the results of the lot, finitely many; the outcomes for each result of the lot
+  (implicit)
+* `[(c : C) → MeasurableSpace (Ψ c)]`, `[Fintype C]`: the measurable sets of each `Ψ c`; `C` is
+  finite
+* `hm`: `∀ (c : C), Measurable (m c)`
 * `v`: the volume of each part
 * `m`: the density on each part (implicit), with `hm`: it is measurable
 * `γ`: the factor of each part
@@ -562,6 +661,11 @@ theorem withDensity_sigma [Fintype C] (v : ∀ c, Measure (Ψ c)) {m : ∀ c, Ψ
 
 /-- If a plan names a plan for each part, the best plans of all parts are reached side by side.
 
+* `C`, `Ψ`, `ι`: the results of the lot, finitely many; the outcomes for each result of the lot; the
+  indices (implicit)
+* `[(c : C) → MeasurableSpace (Ψ c)]`, `[Fintype C]`, `[∀ (c : C), Nonempty (ι c)]`: the measurable
+  sets of each `Ψ c`; `C` is finite; each `ι c` is not empty
+* `h0`, `h1`: `∀ (c : C), γ c ≠ 0`; `∀ (c : C), γ c ≠ ⊤`
 * `μ`: for each part and each of its plans a measure
 * `γ`: the factor of each part (implicit), with `h0`, `h1`: it is neither 0 nor infinite
 
@@ -598,6 +702,7 @@ variable {S T : WideProspect} {r : ℝ}
 
 /-- The law of a plan is a finite measure.
 
+* `hS`: `S.Ok`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 * `a`: the plan
 
@@ -619,6 +724,7 @@ noncomputable def follow (S T : WideProspect) (a : (S.andThen T).Opt) :
 
 /-- What follows has a mass of at most 1.
 
+* `hT`: `T.Ok`
 * `S`, `T`: the wide prospects (implicit), with `hT`: the laws of the second one
 * `a`: the plan
 
@@ -628,6 +734,7 @@ theorem Ok.finite_follow (hT : T.Ok) (a : (S.andThen T).Opt) : IsFiniteKernel (f
 
 /-- **The best discounted chance after two prospects** has the product of the densities.
 
+* `hS`, `hT`, `hr`: `S.Ok`; `T.Ok`; `0 ≤ r`
 * `S`, `T`: the wide prospects (implicit), with `hS`, `hT`: their laws
 * `r`: the rate (implicit), with `hr`: it is not negative
 
@@ -672,6 +779,8 @@ theorem Ok.top_andThen (hS : S.Ok) (hT : T.Ok) (hr : 0 ≤ r) :
 
 /-- The discounted law of a plan after a lot that is seen.
 
+* `C`: the results of the lot, finitely many (implicit)
+* `[Fintype C]`: `C` is finite
 * `γ`: the chances of the lot
 * `U`: for each result of the lot what follows
 * `r`: the rate
@@ -689,6 +798,9 @@ theorem disc_lot {C : Type} [Fintype C] (γ : C → ℝ) (U : C → WideProspect
 
 /-- The best discounted chance after a lot that is seen.
 
+* `C`: the results of the lot, finitely many (implicit)
+* `[Fintype C]`: `C` is finite
+* `hγ`: `∀ (c : C), 0 < γ c`
 * `γ`: the chances of the lot (implicit), with `hγ`: they are positive
 * `U`: for each result of the lot what follows
 * `r`: the rate

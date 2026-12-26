@@ -29,6 +29,9 @@ variable {X : Situation → ℝ}
 
 /-- merging outcomes does not raise power.
 
+* `hX`, `hS`, `hT`, `hv`: `GoalFree.AxiomsShared X`; `S.Ok`; `T.Ok`; `∀ (z : T.Out), T.vol z = ∑ y,
+  S.vol y * Pool.mergeBy f y z`
+* `hd`: `∀ (y : S.Out), S.delay y ≤ T.delay (f y)`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `S`, `T`: the two situations (implicit), with `hS`, `hT`: their laws
 * `f`: the new outcome for each old one, with `hv`: volumes of merged outcomes add up, `hd`: nothing
@@ -48,6 +51,7 @@ theorem le_of_merge (hX : AxiomsShared X) {S T : Situation} (hS : S.Ok) (hT : T.
 
 /-- merging everything adds up all terms.
 
+* `[Fintype α]`: `α` is finite
 * `α`: the outcomes, finitely many (implicit)
 * `g`: the terms
 * `z`: the one outcome that is left
@@ -62,6 +66,7 @@ theorem sum_mergeBy_unit {α : Type} [Fintype α] (g : α → ℝ) (z : Unit) :
 /-- the outcomes of a seen lot over two situations, each followed by a sure outcome, under the names
 of the outcomes of a choice.
 
+* `e`: an element of `U.Out ≃ Unit`
 * `S`, `T`: the two situations
 * `U`: the situation that follows, with `e`: it has one outcome
 
@@ -88,6 +93,7 @@ theorem half_sum_lot : ∑ _ : Bool, (1 / 2 : ℝ) = 1 := by simp
 
 /-- two situations, one for each result of a lot with two results, have their laws.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the situations (implicit), with `hS`, `hT`: their laws
 * `b`: the result of the lot
 
@@ -99,6 +105,7 @@ theorem ok_cond {S T : Situation} (hS : S.Ok) (hT : T.Ok) (b : Bool) : (cond b S
 /-- **the fair lot in the place of a choice is a seen lot** over the two situations with twice the
 volumes.
 
+* `hX`, `hS`, `hT`: `GoalFree.AxiomsShared X`; `S.Ok`; `T.Ok`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `S`, `T`: the two situations (implicit), with `hS`, `hT`: their laws
 
@@ -137,6 +144,7 @@ theorem coin_eq_lot (hX : AxiomsShared X) {S T : Situation} (hS : S.Ok) (hT : T.
 
 /-- a choice among three situations does not depend on the brackets.
 
+* `hX`, `hS`, `hT`, `hU`: `GoalFree.AxiomsShared X`; `S.Ok`; `T.Ok`; `U.Ok`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `S`, `T`, `U`: the situations (implicit), with `hS`, `hT`, `hU`: their laws
 
@@ -156,6 +164,10 @@ theorem choice_assoc (hX : AxiomsShared X) {S T U : Situation} (hS : S.Ok) (hT :
 
 /-- a lot over situations of the same power has this power.
 
+* `[Fintype C]`: `C` is finite
+* `hX`, `h0`, `h1`, `hS`: `GoalFree.AxiomsShared X`; `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c :
+  C), (S c).Ok`
+* `h`: `∀ (c : C), X (S c) = x`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: their chances (implicit), with `h0`: positive, `h1`: of sum 1
@@ -173,6 +185,7 @@ theorem lot_same (hX : AxiomsShared X) {C : Type} [Fintype C] {γ : C → ℝ} {
 
 /-- **some situation has the power of one bit**: the choice between two sure outcomes of volume 1/2.
 
+* `hX`: `GoalFree.GoalFreeAxioms X`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 
 The result is the existence. -/
@@ -195,6 +208,8 @@ theorem exists_one (hX : GoalFreeAxioms X) : ∃ S : Situation, S.Ok ∧ X S = 1
 
 /-- a lot over sure outcomes is a situation.
 
+* `[Fintype C]`: `C` is finite
+* `h0`, `h1`, `ha`: `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c : C), 0 < a c`
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: their chances (implicit), with `h0`: positive, `h1`: of sum 1
 * `a`: the volumes (implicit), with `ha`: positive
@@ -206,6 +221,10 @@ theorem ok_sure_lot {C : Type} [Fintype C] {γ a : C → ℝ} (h0 : ∀ c, 0 < �
 
 /-- a seen lot over sure outcomes gives at least the power of one sure outcome of the mean volume.
 
+* `[Fintype C]`: `C` is finite
+* `hX`, `h0`, `h1`, `ha`: `GoalFree.AxiomsShared X`; `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c :
+  C), 0 < a c`
+* `hb`: `∑ c, γ c * a c = b`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: their chances (implicit), with `h0`: positive, `h1`: of sum 1
@@ -238,6 +257,7 @@ theorem sure_mean_le (hX : AxiomsShared X) {C : Type} [Fintype C] {γ a : C → 
 
 /-- doubling the volume `n` times.
 
+* `hX`, `ha`: `GoalFree.AxiomsShared X`; `0 < a`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `a`: the volume (implicit), with `ha`: positive
 * `n`: how often it is doubled
@@ -256,6 +276,7 @@ theorem sure_pow (hX : AxiomsShared X) {a : ℝ} (ha : 0 < a) (n : ℕ) :
 
 /-- a sure outcome of larger volume does not give more power, if twice the volume does not.
 
+* `hX`, `h2`, `ha`, `hab`: `GoalFree.AxiomsShared X`; `X (GoalFree.sure 2 0) ≤ 0`; `0 < a`; `a ≤ b`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms, `h2`: a sure outcome of volume
   2 has a power of at most 0
 * `a`, `b`: the volumes (implicit), with `ha`: positive, `hab`: `b` is not smaller
@@ -302,6 +323,7 @@ theorem sure_anti (hX : AxiomsShared X) (h2 : X (sure 2 0) ≤ 0) {a b : ℝ} (h
 
 /-- **the power of a sure outcome falls with the logarithm of its volume.**
 
+* `hX`, `h2`, `ha`: `GoalFree.AxiomsShared X`; `X (GoalFree.sure 2 0) ≤ 0`; `0 < a`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms, `h2`: a sure outcome of volume
   2 has a power of at most 0
 * `a`: the volume (implicit), with `ha`: positive
@@ -335,6 +357,7 @@ def delays : AddSubsemigroup ℝ where
 
 /-- a sure outcome that comes later does not give more power.
 
+* `hX`, `hδ`, `h`: `GoalFree.AxiomsShared X`; `0 ≤ δ`; `δ ≤ ε`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `δ`, `ε`: the delays (implicit), with `hδ`: not negative, `h`: `ε` is not shorter
 
@@ -348,6 +371,7 @@ theorem sure_later (hX : AxiomsShared X) {δ ε : ℝ} (hδ : 0 ≤ δ) (h : δ 
 
 /-- **the power of a sure outcome falls in proportion to its delay.**
 
+* `hX`: `GoalFree.AxiomsShared X`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 
 The result is the existence of the rate `ρ ≥ 0`. -/

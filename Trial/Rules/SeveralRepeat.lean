@@ -61,6 +61,7 @@ def sameMargin : Bool → ℝ := fun s => if s then 1 else 0
 
 /-- the play is one.
 
+* `h0`, `h1`: `0 ≤ q`; `q ≤ 1`
 * `q`: the probability (implicit), with `h0`, `h1`: between 0 and 1
 
 The result is the laws of a play. -/
@@ -95,6 +96,7 @@ theorem sameChoice_keeps {q : ℝ} (t : Bool → Unit → ℝ) :
 /-- **The margin survives `k` choices with probability `(1 − q π)^k`**, where `π` is the probability
 of the risk in the choice.
 
+* `h0`, `h1`, `hR`: `0 ≤ q`; `q ≤ 1`; `∀ (s : Bool), DataRule.IsRuleOn Set.univ (R s)`
 * `q`: the probability that a risk uses up the margin (implicit), with `h0`, `h1`: between 0 and 1
 * `R`: the rule at each state (implicit), with `hR`: its laws
 * `k`: the number of choices
@@ -144,6 +146,8 @@ theorem sameChoice_stays {q : ℝ} (h0 : 0 ≤ q) (h1 : q ≤ 1)
 /-- **No protection for ever**: the probability that the margin survives `k` choices tends to 0, for
 every rule that gives the risk a positive probability.
 
+* `h0`, `h1`, `hR`, `hp`: `0 < q`; `q ≤ 1`; `∀ (s : Bool), DataRule.IsRuleOn Set.univ (R s)`;
+  `AxiomD3 Set.univ (R true)`
 * `q`: the probability that a risk uses up the margin (implicit), with `h0`, `h1`: `0 < q ≤ 1`
 * `R`: the rule at each state (implicit), with `hR`: its laws, and `hp`: axiom (D3) while the margin
   lasts, every available action has a positive probability

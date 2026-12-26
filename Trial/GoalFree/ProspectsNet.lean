@@ -32,6 +32,9 @@ variable {X Y : Prospect → ℝ} {A Ω : Type} [Fintype Ω]
 
 /-- a way to draw one of finitely many things, as a law on all things.
 
+* `B`: the plans of the second prospect (implicit)
+* `[Fintype I]`: `I` is finite
+* `hw`: `GoalFree.IsLaw w`
 * `I`: the names of the things that are drawn, finitely many (implicit)
 * `w`: their chances (implicit), with `hw`: a law
 * `g`: the things
@@ -51,6 +54,11 @@ theorem exists_pmf {I B : Type} [Fintype I] {w : I → ℝ} (hw : IsLaw w) (g : 
 
 /-- **mixtures of finitely many plans add nothing.**
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`, `[Nonempty A]`, `[Nonempty B]`: `Ω` is finite; `A` is not empty; `B` is not empty
+* `hX`: `GoalFree.Prospect.AxiomMorePlans X`
+* `hP`: `{ Out := Ω, fin := inst✝², Opt := A, ne := inst✝¹, law := P, vol := v }.Ok`
+* `hQ`: `{ Out := Ω, fin := inst✝², Opt := B, ne := inst✝, law := Q, vol := v }.Ok`
 * `X`: the metric (implicit), with `hX`: the axiom on further plans
 * `v`, `A`, `B`, `P`, `Q`: as in the axiom (implicit), with `hP`, `hQ`: the laws of the prospects
 * `h`: to each plan of the first prospect a way to draw one of finitely many plans of the second
@@ -72,6 +80,8 @@ theorem Prospect.AxiomMorePlans.mix (hX : Prospect.AxiomMorePlans X) {v : Ω →
 /-- **Finitely many plans suffice up to a factor 2 in the chances**: half of the chances of each
 plan are at most those of a way to draw one of them.
 
+* `[Fintype Ω]`, `[Nonempty A]`, `[Nonempty Ω]`: `Ω` is finite; `A` is not empty; `Ω` is not empty
+* `h0`, `h1`: `∀ (a : A) (y : Ω), 0 ≤ q a y`; `∀ (a : A) (y : Ω), q a y ≤ 1`
 * `A`, `Ω`: the plans, and the outcomes, finitely many (implicit), at least one of each
 * `q`: the chances (implicit), with `h0`, `h1`: between 0 and 1
 
@@ -147,6 +157,8 @@ namespace Prospect
 
 /-- **A prospect with a fixed time for each outcome.** (A device of the proof.)
 
+* `A`, `Ω`: the plans; the outcomes, finitely many (implicit)
+* `[Fintype Ω]`, `[Nonempty A]`: `Ω` is finite; `A` is not empty
 * `q`: the chance of each outcome under each plan
 * `v`, `d`: the volumes and the times of the outcomes
 
@@ -160,6 +172,9 @@ noncomputable def timed [Nonempty A] (q : A → Ω → ℝ) (v d : Ω → ℝ) :
 /-- **Finitely many of these plans, such that a failure is seen**: if nothing comes of a plan, a
 further outcome of volume 1 comes at once. (A device of the proof.)
 
+* `A`, `Ω`, `I`: the plans; the outcomes, finitely many; the names of the things that are drawn,
+  finitely many (implicit)
+* `[Fintype Ω]`, `[Fintype I]`, `[Nonempty I]`: `Ω` is finite; `I` is finite; `I` is not empty
 * `q`, `v`, `d`: as in `Prospect.timed`
 * `g`: the finitely many plans
 
@@ -175,6 +190,11 @@ variable {q : A → Ω → ℝ} {v d : Ω → ℝ}
 
 /-- the laws of a prospect with fixed times.
 
+* `A`, `Ω`: the plans; the outcomes, finitely many (implicit)
+* `[Fintype Ω]`, `[Nonempty A]`: `Ω` is finite; `A` is not empty
+* `h0`, `h1`, `hv`, `hd`: `∀ (a : A) (y : Ω), 0 ≤ q a y`; `∀ (a : A), ∑ y, q a y ≤ 1`; `∀ (y : Ω), 0
+  < v y`; `∀ (y : Ω), 0 ≤ d y`
+* `hs`: `∃ a y, 0 < q a y`
 * `q`, `v`, `d`: as in `Prospect.timed` (implicit), with `h0`: no negative chances, `h1`: of sum at
   most 1, `hv`: positive volumes, `hd`: nothing comes before now, `hs`: something can come
 
@@ -206,6 +226,13 @@ theorem ok_timed [Nonempty A] (h0 : ∀ a y, 0 ≤ q a y) (h1 : ∀ a, ∑ y, q 
 
 /-- the laws of the situation in which a failure is seen.
 
+* `A`, `Ω`, `I`: the plans; the outcomes, finitely many; the names of the things that are drawn,
+  finitely many (implicit)
+* `[Fintype Ω]`, `[Fintype I]`, `[Nonempty I]`: `Ω` is finite; `I` is finite; `I` is not empty
+* `q`: an element of `A → Ω → ℝ`
+* `v`, `d`: a number for each outcome (implicit)
+* `h0`, `h1`, `hv`, `hd`: `∀ (a : A) (y : Ω), 0 ≤ q a y`; `∀ (a : A), ∑ y, q a y ≤ 1`; `∀ (y : Ω), 0
+  < v y`; `∀ (y : Ω), 0 ≤ d y`
 * `q`, `v`, `d` (implicit), with `h0`, `h1`, `hv`, `hd` as in `ok_timed`
 * `g`: the finitely many plans
 
@@ -239,6 +266,16 @@ variable {q : A → Ω → ℝ} {v d : Ω → ℝ}
 /-- **Finitely many plans, and a failure that is seen, cost at most what a failure with the chance
 1/2 costs.**
 
+* `A`, `Ω`, `I`: the plans; the outcomes, finitely many; the names of the things that are drawn,
+  finitely many (implicit)
+* `[Fintype Ω]`, `[Nonempty A]`, `[Fintype I]`, `[Nonempty I]`: `Ω` is finite; `A` is not empty; `I`
+  is finite; `I` is not empty
+* `q`: an element of `A → Ω → ℝ`
+* `v`, `d`: a number for each outcome (implicit)
+* `hX`, `h0`, `h1`, `hv`: `GoalFree.ProspectOptionAxioms X`; `∀ (a : A) (y : Ω), 0 ≤ q a y`; `∀ (a :
+  A), ∑ y, q a y ≤ 1`; `∀ (y : Ω), 0 < v y`
+* `hd`, `hs`: `∀ (y : Ω), 0 ≤ d y`; `∃ a y, 0 < q a y`
+* `hg`: `∀ (a : A), ∃ w, GoalFree.IsLaw w ∧ ∀ (y : Ω), q a y / 2 ≤ ∑ i, w i * q (g i) y`
 * `X`: the metric (implicit), with `hX`: the list of axioms
 * `q`, `v`, `d` (implicit), with `h0`, `h1`, `hv`, `hd`, `hs` as in `ok_timed`
 * `g`: the finitely many plans (implicit), with `hg`: the property from `exists_net`
@@ -276,6 +313,15 @@ theorem ProspectOptionAxioms.timed_le_shown (hX : ProspectOptionAxioms X) [Nonem
 /-- **To see that nothing has come of a plan costs at most what a failure with the chance 1/2 costs,
 if one sure outcome may be chosen instead.**
 
+* `A`, `Ω`, `I`: the plans; the outcomes, finitely many; the names of the things that are drawn,
+  finitely many (implicit)
+* `[Fintype Ω]`, `[Nonempty A]`, `[Fintype I]`, `[Nonempty I]`: `Ω` is finite; `A` is not empty; `I`
+  is finite; `I` is not empty
+* `q`: an element of `A → Ω → ℝ`
+* `v`, `d`: a number for each outcome (implicit)
+* `hY`, `h0`, `h1`, `hv`: `GoalFree.ProspectOptionAxioms Y`; `∀ (a : A) (y : Ω), 0 ≤ q a y`; `∀ (a :
+  A), ∑ y, q a y ≤ 1`; `∀ (y : Ω), 0 < v y`
+* `hd`, `hs`: `∀ (y : Ω), 0 ≤ d y`; `∃ a y, 0 < q a y`
 * `Y`: the metric (implicit), with `hY`: the list of axioms
 * `q`, `v`, `d` (implicit), with `h0`, `h1`, `hv`, `hd`, `hs` as in `ok_timed`
 * `g`: finitely many plans
@@ -312,6 +358,13 @@ theorem ProspectOptionAxioms.shown_le (hY : ProspectOptionAxioms Y) [Nonempty A]
 /-- **On prospects with fixed times two metrics that meet the list differ by at most a constant, up
 to one further sure outcome, if they agree on situations.**
 
+* `A`, `Ω`: the plans; the outcomes, finitely many (implicit)
+* `[Fintype Ω]`, `[Nonempty A]`: `Ω` is finite; `A` is not empty
+* `q`: an element of `A → Ω → ℝ`
+* `v`, `d`: a number for each outcome (implicit)
+* `hX`, `hY`, `h0`, `h1`: `GoalFree.ProspectOptionAxioms X`; `GoalFree.ProspectOptionAxioms Y`; `∀
+  (a : A) (y : Ω), 0 ≤ q a y`; `∀ (a : A), ∑ y, q a y ≤ 1`
+* `hv`, `hd`, `hs`: `∀ (y : Ω), 0 < v y`; `∀ (y : Ω), 0 ≤ d y`; `∃ a y, 0 < q a y`
 * `X`, `Y`: the metrics (implicit), with `hX`, `hY`: the list of axioms
 * `h`: on situations the first one is at most the second one
 * `q`, `v`, `d` (implicit), with `h0`, `h1`, `hv`, `hd`, `hs` as in `ok_timed`

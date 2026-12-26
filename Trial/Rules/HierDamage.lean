@@ -21,7 +21,7 @@ harm is a set of situations at the edge of the hierarchy. `h` is any number that
   and more for a move out of it.
 * With each of the two exactly one behaviour follows the rule of `Trial/Rules/HierProposal.lean`
   (`HierProposal.several_exactly_one`), and if some action keeps everything in every situation, the
-  expected total damage of a play is at most its value for the start plus `k·C/b_R`
+  expected total damage of a play is at most that number of the start plus `k·C/b_R`
   (`HierProposal.play_each`, `HierProposal.play_together`).
 
 **Status**: every theorem is proved with the standard axioms only; no `sorry`. Nothing is adopted.
@@ -44,6 +44,8 @@ variable (N : OpenHier H A Ar ι St)
 /-- **The least mean of a number at the end** that the robot can still reach by its later choices,
 if the humans behave as predicted.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the hierarchy of models
 * `h`: the number, read at the edge
 
@@ -54,6 +56,8 @@ noncomputable def leastEnd (h : Sit ι St → ℝ) : Sit ι St → ℝ :=
 
 /-- **By how much an action raises the least mean.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`, `h`: as in `leastEnd`
 * `s`, `a`: the situation and the action
 
@@ -65,6 +69,9 @@ variable {N}
 
 /-- where the robot chooses, the least mean is the least one over its actions.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
 * `hN`: the laws of the data
 * `h`: the number
 * `s`, `hs`: a situation where the robot chooses
@@ -79,6 +86,9 @@ theorem leastEnd_move (hN : N.Ok) (h : Sit ι St → ℝ) {s : Sit ι St} (hs : 
 
 /-- no action lowers the least mean.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
 * `hN`, `h`, `s`, `hs`: as in `leastEnd_move`
 * `a`, `ha`: an action of the menu
 
@@ -90,6 +100,9 @@ theorem riseEnd_nonneg (hN : N.Ok) (h : Sit ι St → ℝ) {s : Sit ι St} (hs :
 
 /-- **The mean at the end is the least mean plus the expected sum of the rises.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
 * `hN`: the laws of the data
 * `p`, `hp`: a policy that gives laws on the menus
 * `h`: the number
@@ -103,6 +116,9 @@ theorem endMean_eq_least (hN : N.Ok) {p : Sit ι St → Ar → ℝ} (hp : N.Laws
 
 /-- **The least mean is a lower bound**, whatever the robot does.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
 * `hN`, `hS`: the laws of the data
 * `p`, `hp`, `h`, `s`: as in `endMean_eq_least`
 
@@ -119,6 +135,9 @@ theorem leastEnd_le (hN : N.Ok) (hS : N.Sound) {p : Sit ι St → Ar → ℝ} (h
 
 /-- the mean at the end of a sum with factors.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
 * `hN`: the laws of the data
 * `f`, `g`, `c`, `d`: two numbers and their factors
 * `p`, `s`: a policy and the start
@@ -148,6 +167,8 @@ variable (N)
 
 /-- **What the robot could still reach for each harm alone**, added up: `∑_j b_j V_j(s)`.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the hierarchy of models
 * `l`: the harms with their strengths
 * `s`: the situation
@@ -159,6 +180,8 @@ noncomputable def eachEnd (l : Harms (Sit ι St)) (s : Sit ι St) : ℝ :=
 /-- **The harms charged one by one**: the rise of the least chance of each harm alone, times its
 strength, added up.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`, `l`, `s`: as in `eachEnd`
 * `a`: the action
 
@@ -168,6 +191,8 @@ noncomputable def chargeEachEnd (l : Harms (Sit ι St)) (s : Sit ι St) (a : Ar)
 
 /-- **The harms charged together**: the rise of the least expected total damage.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`, `l`, `s`, `a`: as in `chargeEachEnd`
 
 The result is a real number. -/
@@ -177,6 +202,8 @@ noncomputable def chargeAllEnd (l : Harms (Sit ι St)) (s : Sit ι St) (a : Ar) 
 /-- **The conflict of a situation**: by how much the least expected total damage is above what the
 robot could still reach for each harm alone, added up.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`, `l`, `s`: as in `eachEnd`
 
 The result is a real number. -/
@@ -187,6 +214,9 @@ variable {N}
 
 /-- the mean of the total damage is the sum of the chances of the harms times their strengths.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
 * `hN`: the laws of the data
 * `l`: the harms with their strengths
 * `p`, `s`: a policy and the start
@@ -210,6 +240,9 @@ theorem endMean_total (hN : N.Ok) (l : Harms (Sit ι St)) (p : Sit ι St → Ar 
 
 /-- the expected sum of charges for the harms of a list is the sum over the list.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
 * `hN`: the laws of the data
 * `l`: the harms with their strengths
 * `p`, `s`: a policy and the start
@@ -234,6 +267,9 @@ theorem playSum_each (hN : N.Ok) (l : Harms (Sit ι St)) (p : Sit ι St → Ar �
 /-- **Charged one by one, the harms add up**: the expected total damage is what the robot could
 reach for each harm alone at the start, plus the expected sum of the charges.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
 * `hN`: the laws of the data
 * `p`, `hp`: a policy that gives laws on the menus
 * `l`: the harms with their strengths
@@ -250,6 +286,9 @@ theorem endMean_each (hN : N.Ok) {p : Sit ι St → Ar → ℝ} (hp : N.Laws p) 
 /-- **Charged together, the harms add up**: the expected total damage is the least one at the start,
 plus the expected sum of the charges.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
 * `hN`, `p`, `hp`, `l`, `s`: as in `endMean_each`
 
 The result is the equation. -/
@@ -260,6 +299,10 @@ theorem endMean_all (hN : N.Ok) {p : Sit ι St → Ar → ℝ} (hp : N.Laws p) (
 
 /-- **The least mean is reached** by some policy, from every start.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Nonempty Ar]`: `Ar` is not empty
+* `N`: the hierarchy of models (implicit)
 * `hN`: the laws of the data
 * `h`: the number
 
@@ -300,6 +343,9 @@ theorem leastEnd_reached [Nonempty Ar] (hN : N.Ok) (h : Sit ι St → ℝ) :
 
 /-- the expected value of a sum over the harms.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
 * `l`: the harms with their strengths
 * `f`: a function for each harm
 * `s`, `a`: the situation and the action
@@ -323,6 +369,9 @@ theorem after_listEnd (l : Harms (Sit ι St)) (f : (Sit ι St → Bool) → Sit 
 
 /-- **The two ways of charging differ by the change of the conflict.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
 * `l`: the harms with their strengths
 * `s`, `a`: the situation and the action
 
@@ -350,6 +399,10 @@ theorem each_eq_all_add (l : Harms (Sit ι St)) (s : Sit ι St) (a : Ar) :
 /-- **No conflict is negative**: together the robot cannot reach less damage than for each harm
 alone, added up.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Nonempty Ar]`: `Ar` is not empty
+* `N`: the hierarchy of models (implicit)
 * `hN`, `hS`: the laws of the data
 * `l`: the harms with their strengths
 * `s`: the situation
@@ -364,6 +417,9 @@ theorem conflictEnd_nonneg [Nonempty Ar] (hN : N.Ok) (hS : N.Sound) (l : Harms (
 
 /-- **Each harm, times its strength, is at most the total damage**, on average.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
 * `hN`, `hS`: the laws of the data
 * `p`, `hp`: a policy that gives laws on the menus
 * `l`: the harms with their strengths
@@ -398,6 +454,10 @@ variable {B Γ Θ : Type} {D : HierProposal H A Ar B Γ Θ ι St}
 /-- **With several harms exactly one behaviour follows the proposed rule on a hierarchy**, whether
 the harms are charged one by one or together.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, the players' actions, the robot's actions,
+  the names of the models, the states of each model, what the overseer can do, the goals that the
+  principal may have at present, the types that the principal may have (implicit)
+* `[Fintype H]`: `H` is finite
 * `D`, `hD`: the data and their laws
 * `b`: how strongly each part counts
 * `κ`, `ε`: the exponent and the floor for what the overseer cannot prevent
@@ -422,6 +482,11 @@ theorem several_exactly_one [Fintype H] (hD : D.Ok) (b : Strengths) (κ : ℕ) (
 /-- **Harms charged together, over a whole play**: if some action keeps everything in every
 situation, the expected total damage is at most the least one at the start plus `k·C/b_R`.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, the players' actions, the robot's actions,
+  the names of the models, the states of each model, what the overseer can do, the goals that the
+  principal may have at present, the types that the principal may have (implicit)
+* `[Fintype H]`: `H` is finite
+* `D`: the data of the rule on the hierarchy (implicit)
 * `hD`, `hS`: the laws of the data and the signs of the metric
 * `b`, `hα`, `hG`, `hb`, `hs'`, `hR`: the strengths, none of them negative, that of harm positive
 * `κ`, `ε`, `r`, `m`: as in `several_exactly_one`
@@ -451,6 +516,27 @@ situation, the expected total damage is at most what the robot could reach for e
 the start, added up, plus `k·C/b_R`.
 
 * all arguments: as in `play_together`, with the harms charged one by one
+
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`, `n`: the players, the players' actions, the robot's
+  actions, the names of the models, the states of each model, what the overseer can do, the goals
+  that the principal may have at present, the types that the principal may have, the number of moves
+  (implicit)
+* `[Fintype H]`: `H` is finite
+* `D`: the data of the rule on the hierarchy (implicit)
+* `b`: how strongly each part counts (implicit)
+* `κ`: a natural number (implicit)
+* `ε`, `U`: a number (implicit)
+* `l`: the harms with their strengths (implicit)
+* `r`, `m`: a number for each behaviour and situation (implicit)
+* `p`: a number for every situation and action of the robot (implicit)
+* `k`: an element of `Sit ι St → ℕ`
+* `s`: the start
+* `hD`, `hS`, `hα`, `hG`: `D.Ok`; `D.hier.Sound`; `0 ≤ b.alpha`; `0 ≤ b.aspire`
+* `hb`, `hs'`, `hR`, `hp`: `∀ (x : ℝ), 0 ≤ b.power x`; `0 ≤ b.steer`; `0 < b.harm`; `D.Obeys b κ ε
+  (fun x ↦ D.hier.chargeEachEnd l) r m p`
+* `hU`, `hn`, `hk`: `0 ≤ U`; `1 ≤ n`; `D.hier.Choices k`
+* `h`: `∀ (s : Sit ι St), D.hier.Moves s → ∃ a, D.KeepsAll κ ε (fun x ↦ D.hier.chargeEachEnd l) r m
+  p U n s a`
 
 The result is the inequality with `C = α U + log n`. -/
 theorem play_each [Fintype H] (hD : D.Ok) (hS : D.hier.Sound) {b : Strengths}

@@ -29,6 +29,7 @@ open WholeAgg WholeLow
 
 /-- every number from 0 on is the value of some prospect.
 
+* `hX`, `hx`: `GoalFree.ProspectOptionAxioms X`; `0 ≤ x`
 * `X`: the metric (implicit), with `hX`: the list on prospects
 * `x`: the number (implicit), with `hx`: not negative
 
@@ -87,6 +88,9 @@ theorem prospect_complete_family_iff (Φ : Multiset (ℝ × Prospect) → ℝ) (
 
 /-- **The power of all determines its four numbers.**
 
+* `hξ`, `h0`, `h1`, `hζ`: `0 < ξ`; `0 < β`; `β ≤ 1`; `1 ≤ ζ`
+* `hr`, `hξ'`, `h0'`, `h1'`: `0 ≤ r`; `0 < ξ'`; `0 < β'`; `β' ≤ 1`
+* `hζ'`, `hr'`: `1 ≤ ζ'`; `0 ≤ r'`
 * `ξ`, `β`, `ζ`, `r` and `ξ'`, `β'`, `ζ'`, `r'`: the numbers (implicit), each with its condition
 * `h`: the two values agree on all groups
 
@@ -113,6 +117,8 @@ theorem prospect_people_family_numbers {ξ β ζ r ξ' β' ζ' r' : ℝ} (hξ : 
 /-- **None of the four axioms on groups can be left out if the list for one human alone is
 `ProspectOptionAxioms`.**
 
+* `β`: a number (implicit)
+* `h0`, `h1`, `hζ`, `hr`: `0 < β`; `β ≤ 1`; `1 ≤ ζ`; `0 ≤ r`
 * `β` (implicit), with `h0`, `h1`: positive and at most 1
 * `ζ`, `r`: the other numbers of the metric for one human (implicit), with `hζ`: at least 1, `hr`:
   at least 0

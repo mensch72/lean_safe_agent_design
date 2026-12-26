@@ -43,6 +43,9 @@ variable {β ζ r : ℝ}
 
 /-- outcomes that no plan can bring about keep the laws of a prospect.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `v`: a number for each outcome (implicit)
+* `hS`, `hv`: `S.Ok`; `∀ (y : Ω), 0 < v y`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `Ω`: the further outcomes (implicit), `v`: their volumes (implicit), with `hv`: positive
 
@@ -66,6 +69,10 @@ theorem Prospect.Ok.idle {S : Prospect} (hS : S.Ok) {Ω : Type} [Fintype Ω] {v 
 
 /-- outcomes that no plan can bring about do not change the greatest sum.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `v`: a number for each outcome
+* `α`, `z`, `s`: a number (implicit)
+* `hα`, `hz`: `0 < α`; `0 < z`
 * `S`: the prospect, `Ω`: the further outcomes (implicit), `v`: their volumes
 * `α`, `z`, `s` (implicit): the order, the exponent and the rate, with `hα`, `hz`: positive
 
@@ -91,6 +98,10 @@ theorem Prospect.bestSum_idle (S : Prospect) {Ω : Type} [Fintype Ω] (v : Ω �
 /-- **For each order `β` between 0 and 1 the metric on prospects meets the axioms of the family, and
 after a lot that is seen it takes the mean of order `β` of the numbers of options.**
 
+* `β`: the order of the mean after a seen lot, meant to be positive and at most 1 (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the discount rate (implicit)
+* `h0`, `h1`, `hζ`, `hr`: `0 < β`; `β < 1`; `1 ≤ ζ`; `0 ≤ r`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0
@@ -154,6 +165,9 @@ theorem prospectBetween_axioms (h0 : 0 < β) (h1 : β < 1) (hζ : 1 ≤ ζ) (hr 
 
 /-- the two axioms on options for `ζ` times the individual power, for each `ζ > 0`.
 
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the discount rate (implicit)
+* `h0`, `hr`: `0 < ζ`; `0 ≤ r`
 * `ζ` (implicit), with `h0`: positive
 * `r` (implicit), with `hr`: at least 0
 
@@ -179,6 +193,9 @@ theorem prospectPower_optionsAdd (h0 : 0 < ζ) (hr : 0 ≤ r) :
 /-- **`ζ` times the individual power meets the axioms of the family on prospects, and after a lot
 that is seen its number of options is the mean of the numbers.**
 
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the discount rate (implicit)
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0
 
@@ -196,6 +213,10 @@ theorem prospectPower_options (hζ : 1 ≤ ζ) (hr : 0 ≤ r) :
 /-- **Each member of the family on prospects meets the axioms of the family on situations, asked of
 prospects, and after a lot that is seen it takes the mean of order `β` of the numbers of options.**
 
+* `β`: the order of the mean after a seen lot, meant to be positive and at most 1 (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the discount rate (implicit)
+* `h0`, `h1`, `hζ`, `hr`: `0 < β`; `β ≤ 1`; `1 ≤ ζ`; `0 ≤ r`
 * `β` (implicit), with `h0`, `h1`: positive and at most 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0
@@ -217,6 +238,9 @@ theorem prospectFamily_axioms (h0 : 0 < β) (h1 : β ≤ 1) (hζ : 1 ≤ ζ) (hr
 
 /-- the discounted chance where the delay is fixed.
 
+* `a`: a plan
+* `y`: an outcome
+* `hS`: `S.Ok`
 * `S`: the situation (implicit), with `hS`: its laws
 * `s`: the rate, `a`: the plan, `y`: the outcome
 
@@ -229,6 +253,8 @@ theorem disc_toProspect {S : Situation} (hS : S.Ok) (s : ℝ) (a : S.menu.Opt) (
 
 /-- on situations the greatest sum is that of `Orders.lean`.
 
+* `α`, `z`, `s`: a number (implicit)
+* `hS`, `hs`, `hα`, `hz`: `S.Ok`; `0 ≤ s`; `0 < α`; `0 ≤ z`
 * `S`: the situation (implicit), with `hS`: its laws
 * `α`, `z`, `s` (implicit), with `hs`: a rate that is not negative, `hα`: a positive order, `hz`: an
   exponent that is not negative
@@ -257,6 +283,11 @@ theorem bestSum_toProspect {S : Situation} (hS : S.Ok) {α z s : ℝ} (hs : 0 �
 
 /-- **On situations the family on prospects is the family of `Family.lean`.**
 
+* `β`: the order of the mean after a seen lot, meant to be positive and at most 1 (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the discount rate (implicit)
+* `h0`, `h1`, `hζ`, `hr`: `0 < β`; `β ≤ 1`; `1 ≤ ζ`; `0 ≤ r`
+* `hS`: `S.Ok`
 * `β` (implicit), with `h0`, `h1`: positive and at most 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0

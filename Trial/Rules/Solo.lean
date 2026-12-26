@@ -42,6 +42,7 @@ variable {S Θ : Type} (P : Solo S)
 
 /-- **The model of the play**: the robot has both actions at every state; one human waits.
 
+* `S`: the states (implicit)
 * `P`: the play
 
 The result is a model of the Round domain. -/
@@ -61,6 +62,7 @@ noncomputable def model : RoundModel 1 S Bool Unit Unit ℝ where
 principal; its belief is the same at every state. There is nothing that the overseer wants to
 prevent, and the present goal is always met.
 
+* `S`, `Θ`: the states, the types that the principal may have (implicit)
 * `P`: the play
 * `w`: the belief on the types
 * `gain`: the utility that each type gains on landing in a state
@@ -85,6 +87,7 @@ noncomputable def data (w : FinDist ℝ Θ) (gain : Θ → S → ℝ) (harmful :
 
 /-- The one joint action of the human is a joint law.
 
+* `S`: the states (implicit)
 * `P`: the play
 * `s`: the state
 
@@ -98,6 +101,7 @@ theorem joint_ok (s : S) : (FinDist.pure [()] : FinDist ℝ (List Unit)).IsProb 
 
 /-- **The data obey their laws.**
 
+* `S`, `Θ`: the states, the types that the principal may have (implicit)
 * `P`: the play
 * `w`, `hw`: the belief, a probability
 * `gain`, `harmful`: the gains and the harmful end states
@@ -138,6 +142,7 @@ theorem ok {w : FinDist ℝ Θ} (hw : w.IsProb) (gain : Θ → S → ℝ) (harmf
 
 /-- **The mean after an action is the value at the next state.**
 
+* `S`, `Θ`: the states, the types that the principal may have (implicit)
 * `P`: the play
 * `w`, `gain`, `harmful`: the data
 * `f`: a function of the state

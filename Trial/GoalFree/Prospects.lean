@@ -49,9 +49,11 @@ The result is the type of prospects. Its laws are in `Prospect.Ok`. -/
 structure Prospect where
   /-- the outcomes, finitely many -/
   Out : Type
+  /-- the outcomes are finitely many -/
   [fin : Fintype Out]
   /-- the plans, any number of them, at least one -/
   Opt : Type
+  /-- there is a plan -/
   [ne : Nonempty Opt]
   /-- for each plan and each outcome the law of the time at which the outcome comes; its mass is the
   chance that the outcome comes at all -/
@@ -93,6 +95,7 @@ namespace Prospect
 with the chance `κ y z`, and it comes at the same time. The volumes go through this channel with the
 chances.
 
+* `[Fintype Ω]`: the new outcomes are finitely many
 * `S`: the prospect
 * `Ω`: the new outcomes, finitely many (implicit)
 * `κ`: the chance of each new outcome after each old one
@@ -124,6 +127,7 @@ noncomputable def andThen (S T : Prospect) : Prospect where
 plan is made. The result of the lot is a part of the outcome; the results share the volumes in
 proportion to their chances.
 
+* `[Fintype C]`: the results of the lot are finitely many
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: the chance of each result
 * `S`: the prospect after each result
@@ -283,6 +287,7 @@ structure ProspectShared (X : Prospect → ℝ) : Prop where
 
 /-- **The five axioms, asked of prospects.**
 
+* `self`: `GoalFree.ProspectAxioms X`
 * `X`: the metric
 
 The result is a proposition, the conjunction of the fields. -/

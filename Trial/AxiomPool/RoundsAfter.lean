@@ -46,6 +46,8 @@ namespace Pool
 
 /-- some outcome of a menu has a positive reach.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu, with `hM`: probability laws
 
@@ -70,6 +72,7 @@ def andThen (T T' : Tree) : Tree := T.attach fun _ => T'
 
 /-- **the play of the first game** in a play of the sequence.
 
+* `T`, `T'`: an element of `Pool.Tree`
 * `T`, `T'` and the last argument: the two trees and the play of the sequence
 
 The result is a play of the first tree. -/
@@ -79,6 +82,7 @@ def firstPlay : (T T' : Tree) → (T.andThen T').Play → T.Play
 
 /-- **the play of the second game** in a play of the sequence.
 
+* `T`, `T'`: an element of `Pool.Tree`
 * `T`, `T'` and the last argument: the two trees and the play of the sequence
 
 The result is a play of the second tree. -/
@@ -88,6 +92,7 @@ def thenPlay : (T T' : Tree) → (T.andThen T').Play → T'.Play
 
 /-- **over pairs of goals, one for each game, the greatest means multiply.**
 
+* `hT`, `hT'`, `hu`, `hv`: `T.Ok`; `T'.Ok`; `∀ (x : T.Play), 0 ≤ u x`; `∀ (x : T'.Play), 0 ≤ v x`
 * `T`, `T'`: the trees, with `hT`: probability laws, positive volumes, no negative time, and `hT'`
 * `u`, `v`: the goals for the two games, with `hu`, `hv`: not negative
 
@@ -114,6 +119,7 @@ theorem best_andThen {T : Tree} (hT : T.Ok) {T' : Tree} (hT' : T'.Ok) {u : T.Pla
 /-- **the factor of a complete play** in the note's count: the product of the factors of its
 landings.
 
+* `T`: an element of `Pool.Tree`
 * `ζ`, `r`: the exponent and the rate of discounting
 * `T` and the last argument: the tree and the play
 
@@ -124,6 +130,7 @@ noncomputable def playFactor (ζ r : ℝ) : (T : Tree) → T.Play → ℝ
 
 /-- the factor of a play is not negative, and it is 0 for a play that cannot be reached.
 
+* `hζ`, `hT`: `ζ ≠ 0`; `T.Ok`
 * `ζ`: the exponent, with `hζ`: not 0
 * `r`: the rate of discounting
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
@@ -215,6 +222,7 @@ theorem count_andThen (ζ r : ℝ) (T T' : Tree) :
 /-- the count of complete plays is at most the note's count, and less by at least 1 if there is a
 round.
 
+* `hT`: `T.Ok`
 * `ζ`, `r`: the exponent and the rate of discounting
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
 
@@ -234,6 +242,7 @@ theorem endCount_le_count (ζ r : ℝ) {T : Tree} (hT : T.Ok) : T.endCount ζ r 
 
 /-- one game after another is a tree with the same properties.
 
+* `hT`, `hT'`: `T.Ok`; `T'.Ok`
 * `T`, `T'`: the trees, with `hT`, `hT'`: probability laws, positive volumes, no negative time
 
 The result is the property. -/
@@ -269,6 +278,7 @@ def AxiomAnyOrder (X : GoalMetric) : Prop := ∀ (T T' : Tree) (G : Goals T.Play
 
 /-- where the powers add up, the order does not matter.
 
+* `H`: `Pool.AxiomAfter X`
 * `X`: the metric (implicit), with `H`: the axiom of the sum
 
 The result is the axiom of the order. -/
@@ -343,6 +353,7 @@ def AxiomAnyOrderTree (X : Tree → ℝ) : Prop := ∀ T T' : Tree, T.Ok → T'.
 to it exactly if one of the games is empty**: a goal for the second game can be pursued only after a
 complete play of the first.
 
+* `hζ`, `hT`, `hT'`: `0 < ζ`; `T.Ok`; `T'.Ok`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 * `T`, `T'`: the trees, with `hT`, `hT'`: probability laws, positive volumes, no negative time
@@ -383,6 +394,7 @@ theorem power_andThen {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {T T' : Tree} (hT : T.
 
 /-- **when the order of two games does not matter for the note's metric.**
 
+* `hζ`, `hT`, `hT'`: `0 < ζ`; `T.Ok`; `T'.Ok`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 * `T`, `T'`: the trees, with `hT`, `hT'`: probability laws, positive volumes, no negative time
@@ -418,6 +430,7 @@ theorem counts_halls (ζ r : ℝ) : (Tree.hall Unit 0).count ζ r = 2 ∧
 comes a hall with two: the count is 4; in the other order it is 5, and the product of the counts is
 6.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 
@@ -483,6 +496,7 @@ def AxiomSumAtLeast (X : Tree → ℝ) : Prop := ∀ (T : Tree) (f : T.Play → 
 
 /-- **the note's metric lies between the worst and the best second game.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 
@@ -506,6 +520,7 @@ theorem note_between {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) : AxiomBetween (Tree.po
 doors or two sure landings one after the other. Both second games have the same power within the
 look-ahead, but the two sequences do not.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 
@@ -530,6 +545,7 @@ theorem not_lookahead_between {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
 /-- **the note's metric meets the upper bound by the sum, and fails the lower one.** The example of
 the failure is a hall with two doors after a hall with one.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 
@@ -573,6 +589,7 @@ theorem note_sumBounds {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
 
 /-- **the power that counts complete plays only meets both bounds by the sum.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 

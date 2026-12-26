@@ -191,6 +191,16 @@ noncomputable def rivalMetric (V : (H : Type) → [Fintype H] → HierCount ℝ 
 /-- the waypoints of a situation of the class are good data for a rival count.
 
 * the implicit arguments: as in `CountRival`
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
+* `[Fintype H]`: `H` is finite
+* `p₀`: the yardstick (implicit)
+* `a`: an element of `CountAxiom`
+* `V`: the counts (implicit)
+* `f`, `g`: a function of a number (implicit)
+* `β`, `α`: a number (implicit)
+* `B`: a function of a law on the numbers (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `e`: data about a waypoint
 * `r`: the rival
 * `hp`: `0 < p₀`
 * `H`, `ι`, `St`, `Hy`, `Vbar`: a hierarchy (implicit, up to `hC`)
@@ -211,6 +221,14 @@ theorem CountRival.good (r : CountRival p₀ a V f g β α B ζ) (hp : 0 < p₀)
 /-- **The metric with a rival count breaks exactly the axiom that the count breaks.**
 
 * the implicit arguments: as in `CountRival`
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
+* `p₀`: the yardstick (implicit)
+* `a`: an element of `CountAxiom`
+* `V`: the counts (implicit)
+* `f`, `g`: a function of a number (implicit)
+* `β`, `α`: a number (implicit)
+* `B`: a function of a law on the numbers (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
 * `r`: the rival
 * `hp`: `0 < p₀`
 

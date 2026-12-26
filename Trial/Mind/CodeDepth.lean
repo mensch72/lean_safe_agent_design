@@ -47,6 +47,8 @@ def NestLE (R : C → C → Prop) : ℕ → C → Prop
 
 /-- a bound on the nesting depth can be raised by one.
 
+* `n`: the number of levels of inner models (implicit)
+* `c`: the code (implicit)
 * `C`: the codes
 * `R`: the references
 
@@ -75,6 +77,8 @@ theorem NestLE.mono {R : C → C → Prop} {n m : ℕ} (hnm : n ≤ m) {c : C} (
 depth: `n + 1` levels are evaluated, the model of `c` and `n` levels of inner models, and what is
 nested deeper is replaced by a default.
 
+* `n`: the number of levels of inner models
+* `c`: the code
 * `C`: the codes
 * `β`: the values
 * `R`: the references

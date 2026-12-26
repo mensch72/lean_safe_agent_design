@@ -36,6 +36,7 @@ namespace Pool
 open Classical in
 /-- **doors**: one option for each waypoint, and it leads there for sure.
 
+* `[Fintype Y]`, `[Nonempty Y]`: `Y` is finite; `Y` is not empty
 * `Y`: the waypoints, finitely many and at least one
 
 The result is a menu. -/
@@ -45,6 +46,7 @@ noncomputable def doors (Y : Type) [Fintype Y] [Nonempty Y] : Menu Y where
 
 /-- the options of `doors` are probability laws, and every waypoint can be reached for sure.
 
+* `[Fintype Y]`, `[Nonempty Y]`: `Y` is finite; `Y` is not empty
 * `Y`: the waypoints, finitely many and at least one
 
 The result is the pair of the two properties. -/
@@ -85,6 +87,7 @@ noncomputable def factor (ζ r : ℝ) (M : Menu Y) (w d : Y → ℝ) (y : Y) : �
 
 /-- the count of a round with the factors of its waypoints.
 
+* `[Fintype Y]`: `Y` is finite
 * `Y`: the waypoints, finitely many (implicit)
 * `ζ`, `r`: the exponent and the rate of discounting
 * `M`, `w`, `d`, `next`: the round
@@ -95,6 +98,8 @@ theorem count_round (ζ r : ℝ) (M : Menu Y) (w d : Y → ℝ) (next : Y → Tr
 
 /-- the factor of a waypoint is not negative.
 
+* `[Fintype Y]`: `Y` is finite
+* `hM`, `hw`: `M.Ok`; `∀ (y : Y), 0 < w y`
 * `Y`: the waypoints, finitely many (implicit)
 * `ζ`, `r`: the exponent and the rate of discounting
 * `M`: the menu, with `hM`: probability laws
@@ -110,6 +115,8 @@ theorem factor_nonneg (ζ r : ℝ) {M : Menu Y} (hM : M.Ok) {w : Y → ℝ} (hw 
 
 /-- some waypoint of a round has a positive factor: something must happen.
 
+* `[Fintype Y]`: `Y` is finite
+* `hM`, `hw`: `M.Ok`; `∀ (y : Y), 0 < w y`
 * `Y`: the waypoints, finitely many (implicit)
 * `ζ`, `r`: the exponent and the rate of discounting
 * `M`: the menu, with `hM`: probability laws
@@ -129,6 +136,9 @@ theorem exists_factor_pos (ζ r : ℝ) {M : Menu Y} (hM : M.Ok) {w : Y → ℝ} 
 
 /-- the count of a round does not fall if none of the counts after it falls.
 
+* `[Fintype Y]`: `Y` is finite
+* `hM`, `hw`: `M.Ok`; `∀ (y : Y), 0 < w y`
+* `h`: `∀ (y : Y), Pool.Tree.count ζ r (next y) ≤ Pool.Tree.count ζ r (next' y)`
 * `Y`: the waypoints, finitely many (implicit)
 * `ζ`, `r`: the exponent and the rate of discounting
 * `M`, `w`, `d`: the round (implicit), with `hM`, `hw`: probability laws, positive volumes
@@ -145,6 +155,7 @@ end
 
 /-- the count is more than 1 as soon as something comes.
 
+* `hT`, `h`: `T.Ok`; `T ≠ Pool.Tree.stop`
 * `ζ`, `r`: the exponent and the rate of discounting
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time, and `h`: it is not
   at its end
@@ -161,6 +172,7 @@ theorem one_lt_count (ζ r : ℝ) {T : Tree} (hT : T.Ok) (h : T ≠ stop) : 1 < 
 
 /-- less power is a lower count.
 
+* `hζ`, `hT`, `hT'`: `0 < ζ`; `T.Ok`; `T'.Ok`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 * `T`, `T'`: the trees, with `hT`, `hT'`: probability laws, positive volumes, no negative time
@@ -217,6 +229,7 @@ def cut : ℕ → Tree → Tree
 
 /-- **a hall with doors**: a choice among waypoints of volume 1, after which nothing comes.
 
+* `[Fintype Y]`, `[Nonempty Y]`: `Y` is finite; `Y` is not empty
 * `Y`: the waypoints, finitely many and at least one
 * `δ`: the time until each of them
 
@@ -226,6 +239,7 @@ noncomputable def hall (Y : Type) [Fintype Y] [Nonempty Y] (δ : ℝ) : Tree :=
 
 /-- the operations keep probability laws, positive volumes and times that are not negative.
 
+* `hT`, `hf`: `T.Ok`; `∀ (x : T.Play), (f x).Ok`
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
 * `f`: what follows after each complete play, with `hf`: the same property
 
@@ -239,6 +253,7 @@ theorem Ok.attach {T : Tree} (hT : T.Ok) {f : T.Play → Tree} (hf : ∀ x, (f x
 
 /-- a delayed tree keeps the property.
 
+* `hT`, `hδ`: `T.Ok`; `0 ≤ δ`
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
 * `δ`: the delay, with `hδ`: not negative
 
@@ -250,6 +265,7 @@ theorem Ok.delay {T : Tree} (hT : T.Ok) {δ : ℝ} (hδ : 0 ≤ δ) : (T.delay �
 
 /-- a tree after a passage keeps the property.
 
+* `hT`, `hv`, `hδ`: `T.Ok`; `0 < v`; `0 ≤ δ`
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
 * `v`: the volume of the passage, with `hv`: positive
 * `δ`: its time, with `hδ`: not negative
@@ -260,6 +276,8 @@ theorem Ok.pass {T : Tree} (hT : T.Ok) {v δ : ℝ} (hv : 0 < v) (hδ : 0 ≤ δ
 
 /-- a hall has the property.
 
+* `[Fintype Y]`, `[Nonempty Y]`: `Y` is finite; `Y` is not empty
+* `hδ`: `0 ≤ δ`
 * `Y`: the waypoints, finitely many and at least one
 * `δ`: the time until each, with `hδ`: not negative
 
@@ -270,6 +288,7 @@ theorem ok_hall (Y : Type) [Fintype Y] [Nonempty Y] {δ : ℝ} (hδ : 0 ≤ δ) 
 /-- **the count of a delayed tree**: to stay counts 1 as before, and all the rest is multiplied by
 `e^(−r δ ζ)`.
 
+* `hT`: `T.Ok`
 * `ζ`, `r`: the exponent and the rate of discounting
 * `δ`: the delay
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
@@ -300,6 +319,7 @@ theorem count_pass (ζ r v δ : ℝ) (T : Tree) :
 
 /-- the count of a hall: 1 for staying, and the same for each door.
 
+* `[Fintype Y]`, `[Nonempty Y]`: `Y` is finite; `Y` is not empty
 * `ζ`, `r`: the exponent and the rate of discounting
 * `Y`: the waypoints, finitely many and at least one
 * `δ`: the time until each
@@ -319,6 +339,7 @@ theorem cut_stop (n : ℕ) : cut n stop = stop := by cases n <;> rfl
 
 /-- **the count does not fall if the world goes on.**
 
+* `hT`, `hf`: `T.Ok`; `∀ (x : T.Play), (f x).Ok`
 * `ζ`, `r`: the exponent and the rate of discounting
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
 * `f`: what follows after each complete play, with `hf`: the same property
@@ -349,6 +370,7 @@ def AxiomNextPowers (X : Tree → ℝ) : Prop := ∀ (Y : Type) [Fintype Y] (M :
 
 /-- **the note's metric meets it**: its count is computed backwards, round by round.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 
@@ -364,6 +386,7 @@ theorem note_nextPowers {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) : AxiomNextPowers (T
 doors or two sure landings one after the other. Both have the count 3, but of the second only the
 first landing lies within the look-ahead.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 
@@ -400,6 +423,7 @@ def AxiomHorizon (X : Tree → ℝ) : Prop := ∀ (T : Tree) (f : T.Play → Tre
 
 /-- **the note's metric meets it.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 
@@ -410,6 +434,7 @@ theorem note_horizon {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) : AxiomHorizon (Tree.po
 /-- **the power that counts complete plays only fails it**: a sure landing of volume 1 counts 1; if
 it is followed by a sure landing of volume 2, the only complete play counts `2^(1−ζ) < 1`.
 
+* `hζ`: `1 < ζ`
 * `ζ`: the exponent, with `hζ`: more than 1
 * `r`: the rate of discounting
 

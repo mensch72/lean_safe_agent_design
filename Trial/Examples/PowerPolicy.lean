@@ -122,7 +122,10 @@ theorem cap_val (h : Fin 2) (g : Gl) (hg : g ∈ model.goals h) (s : St) :
   fin_cases h <;> simp [model, PowerRound.model] at hg <;> rcases hg with rfl | rfl | rfl <;>
     cases s <;> decide +kernel
 
-/-- `cap_val` in the form the congruence lemmas of the count-level quantities read. -/
+/-- `cap_val` in the form the congruence lemmas of the count-level quantities read.
+
+* `h`: the human
+* `g`: the goal label -/
 theorem cap_val' :
     ∀ h : Fin 2, ∀ g ∈ model.goals h, ∀ s, cap h g s = (fun _ => capVal) h g s :=
   cap_val

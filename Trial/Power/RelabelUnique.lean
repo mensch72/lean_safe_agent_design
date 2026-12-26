@@ -54,13 +54,21 @@ theorem InfoPolicy.existsUnique_relabelled (ρ : S.Relabelling S') (τ : InfoPol
       cases t' (ρ.M i) <;> simp
     rwa [ρ.E.apply_symm_apply] at h1
 
-/-- reading a meaning through a bijection and back -/
+/-- reading a meaning through a bijection and back
+
+* `X`, `X'`: the states, the states of the second model (implicit)
+* `f`: the bijection of the states
+* `m`: a meaning of the goals -/
 private theorem comap_symm_comap (f : X ≃ X') (m : Meaning X) : (m.comap f.symm).comap f = m := by
   cases m with
   | reach t => simp [Meaning.comap]
   | waypoints cells => simp [Meaning.comap, Function.comp_def]
 
-/-- reading a meaning through a bijection and back, the other way -/
+/-- reading a meaning through a bijection and back, the other way
+
+* `X`, `X'`: the states, the states of the second model (implicit)
+* `f`: the bijection of the states
+* `m`: a meaning of the goals -/
 private theorem comap_comap_symm (f : X ≃ X') (m : Meaning X') :
     (m.comap f).comap f.symm = m := by
   cases m with

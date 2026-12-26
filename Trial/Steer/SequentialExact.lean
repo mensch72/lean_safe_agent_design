@@ -137,6 +137,9 @@ theorem expect_filter_joint (M : LayeredModel K St Ah Ar C) (hM : M.WF)
 
 /-- the goal event counted from the robot's action at `s`: `E^{c::g}(s) = avoid s c · C^g(s)`.
 
+* `g`: the goal
+* `c`: the cell
+* `s`: the state
 * `K`: the scalars, the type of the weights and probabilities
 * `C`: the cells of the robot's actions
 * `St`: the states of the model
@@ -203,6 +206,9 @@ omit [IsStrictOrderedRing K] in
 /-- the goal event counted from the robot's action at `s`, for the greedy overseer:
 `E^{c::g}(s) = avoid s c · Ĉ^g(s)`.
 
+* `g`: the goal
+* `c`: the cell
+* `s`: the state
 * `K`: the scalars, the type of the weights and probabilities
 * `C`: the cells of the robot's actions
 * `St`: the states of the model

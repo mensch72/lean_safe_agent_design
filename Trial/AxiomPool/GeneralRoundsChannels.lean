@@ -43,6 +43,12 @@ namespace Pool
 /-- **a channel does not raise the count of a round with games after it**, for `ζ ≥ 1`, if no new
 landing comes earlier, or is followed by more, than a landing that can lead to it.
 
+* `[Fintype Y]`, `[Fintype Y']`: `Y` is finite; `Y'` is finite
+* `hζ`, `hr`, `hκ`, `hM`: `1 ≤ ζ`; `0 ≤ r`; `Pool.IsChannel κ`; `M.Ok`
+* `hw`, `hd`, `hn`, `hn'`: `∀ (y : Y), 0 < w y`; `∀ (y : Y) (z : Y'), κ y z ≠ 0 → d y ≤ d' z`; `∀ (y
+  : Y), 1 ≤ Pool.Tree.count ζ r (next y)`; `∀ (z : Y'), 1 ≤ Pool.Tree.count ζ r (next' z)`
+* `h`: `∀ (y : Y) (z : Y'), κ y z ≠ 0 → Pool.Tree.count ζ r (next' z) ≤ Pool.Tree.count ζ r (next
+  y)`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `r`: the discount rate (implicit), with `hr`: not negative
 * `Y`, `Y'`: the old and the new landings, finitely many (implicit)
@@ -92,6 +98,9 @@ The result is a relation between two games. -/
 inductive Garbled : Tree → Tree → Prop
   /-- the change of the next round.
 
+  * `[Fintype Y]`, `[Fintype Y']`: `Y` is finite; `Y'` is finite
+  * `channel`, `times`, `after`, `ok`: `Pool.IsChannel κ`; `∀ (y : Y) (z : Y'), κ y z ≠ 0 → d y ≤ d'
+    z`; `∀ (y : Y) (z : Y'), κ y z ≠ 0 → next' z = next y`; `∀ (z : Y'), (next' z).Ok`
   * `Y`, `Y'`: the old and the new landings, finitely many (implicit)
   * `κ`: the channel, with `channel`: its rows are probability laws
   * `M`: the menu of the round
@@ -114,6 +123,8 @@ The result is a relation between two games. -/
 inductive Merged : Tree → Tree → Prop
   /-- the change of the next round.
 
+  * `[Fintype Y]`, `[Fintype Y']`: `Y` is finite; `Y'` is finite
+  * `times`, `ok`: `∀ (y : Y), d y ≤ d' (f y)`; `∀ (z : Y'), (next z).Ok`
   * `Y`, `Y'`: the old and the new landings, finitely many (implicit)
   * `f`: the new landing for each old one
   * `M`: the menu of the round
@@ -134,6 +145,8 @@ The result is a relation between two games. -/
 inductive Lossy : Tree → Tree → Prop
   /-- the change of the next round.
 
+  * `[Fintype Y]`: `Y` is finite
+  * `times`, `h0`, `h1`: `∀ (y : Y), d y ≤ d₀`; `0 < ε`; `ε < 1`
   * `Y`: the landings, finitely many (implicit)
   * `M`: the menu of the round
   * `w`: the volumes
@@ -155,6 +168,8 @@ The result is a relation between two games. -/
 inductive Noisy : Tree → Tree → Prop
   /-- the change of the next round.
 
+  * `[Fintype Y]`: `Y` is finite
+  * `h0`, `h1`: `0 ≤ ε`; `ε ≤ 1`
   * `Y`: the landings, finitely many (implicit)
   * `M`: the menu of the round
   * `w`: the volumes
@@ -168,6 +183,7 @@ inductive Noisy : Tree → Tree → Prop
 
 /-- to merge landings is a case of a channel.
 
+* `h`: `T.Merged T'`
 * `T`, `T'`: the games (implicit), with `h`: the second comes from the first by merging landings
 
 The result: it comes from the first by a channel. -/
@@ -181,6 +197,7 @@ theorem Merged.garbled {T T' : Tree} (h : Merged T T') : Garbled T T' := by
 
 /-- noise in proportion to the volumes is a case of a channel.
 
+* `hT`, `h`: `T.Ok`; `T.Noisy T'`
 * `T`, `T'`: the games (implicit), with `hT`: the first is in order, and `h`: the second comes from
   the first by noise
 
@@ -254,6 +271,7 @@ def AxiomNoiseRounds (X : Tree → ℝ) : Prop :=
 
 /-- **the axiom on channels implies the axioms on merged landings and on noise**, for every metric.
 
+* `H`: `Pool.AxiomChannelRounds X`
 * `X`: the metric (implicit), with `H`: it meets the axiom on channels
 
 The result is the pair of the two other axioms. -/
@@ -266,6 +284,7 @@ theorem AxiomChannelRounds.others {X : Tree → ℝ} (H : AxiomChannelRounds X) 
 
 /-- **the four axioms for games imply those for one round.**
 
+* `hr`: `0 ≤ r`
 * `X`: the metric on games
 * `r`: the discount rate (implicit), with `hr`: not negative
 
@@ -298,6 +317,7 @@ theorem channelRounds_oneRound (X : Tree → ℝ) {r : ℝ} (hr : 0 ≤ r) :
 /-- **a channel does not raise the note's metric in a game of several rounds exactly for `ζ ≥ 1`**;
 the same holds for merged landings and for noise.
 
+* `hζ`, `hr`: `0 < ζ`; `0 ≤ r`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate (implicit), with `hr`: not negative
 
@@ -338,6 +358,7 @@ theorem channelRounds_iff {ζ : ℝ} (hζ : 0 < ζ) {r : ℝ} (hr : 0 ≤ r) :
 /-- **a chance of a loss does not raise the note's metric in a game of several rounds exactly for
 `ζ ≥ 1`.**
 
+* `hζ`, `hr`: `0 < ζ`; `0 ≤ r`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate (implicit), with `hr`: not negative
 

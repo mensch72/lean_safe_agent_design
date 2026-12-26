@@ -36,6 +36,7 @@ variable {I A : Type}
 
 /-- the weight `min(1, m/k)` is positive.
 
+* `hk`, `hm`: `0 < k`; `0 < m`
 * `k`, `m`: the threshold and the margin (implicit), with `hk`, `hm`: positive
 
 The result is the inequality. -/
@@ -44,6 +45,7 @@ theorem minWeight_pos {k m : ℝ} (hk : 0 < k) (hm : 0 < m) : 0 < min 1 (m / k) 
 
 /-- the weight `min(1, m/k)` times `1/m` is `1/max(m, k)`.
 
+* `hk`, `hm`: `0 < k`; `0 < m`
 * `k`, `m`: the threshold and the margin (implicit), with `hk`, `hm`: positive
 * `K`: a number
 
@@ -57,6 +59,9 @@ theorem minWeight_div {k m : ℝ} (hk : 0 < k) (hm : 0 < m) (K : ℝ) :
 
 /-- **With equal thresholds the second version is the first one times `min(1, m/h)`.**
 
+* `I`: the constraints (implicit)
+* `[DecidableEq I]`: equality in `I` can be decided
+* `hh`, `hm`: `0 < h`; `0 < m`
 * `p`: the constraint that stands for long-term power
 * `α`, `K`, `β`: the numbers of the version
 * `h`: the threshold (implicit), with `hh`: positive
@@ -85,6 +90,7 @@ theorem yield_eq_share [DecidableEq I] (p : I) (α K : ℝ) (β : I → ℝ) {h 
 
 /-- **The second version has an order that reads shares only exactly if its thresholds agree.**
 
+* `hα`, `hK`, `hh`, `he`: `0 < α`; `0 < K`; `0 < h`; `0 < e`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are two different actions
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others
@@ -153,6 +159,9 @@ theorem yield_sharesOrder_iff [Fintype I] [DecidableEq I] (hA : ∃ a b : A, a �
 
 /-- the axioms read only the probabilities at positive margins and at menus.
 
+* `I`, `A`: the constraints, the actions (implicit)
+* `[DecidableEq I]`: equality in `I` can be decided
+* `h`: `∀ (m : ℝ), 0 < m → SameOn Set.univ (R m) (R' m)`
 * `p`, `k`: the constraint that stands for long-term power, and the threshold
 * `R`, `R'`: two families of rules (implicit), with `h`: at positive margins they give the same
   probabilities
@@ -184,6 +193,7 @@ theorem five_of_same [DecidableEq I] (p : I) (k : ℝ) {R R' : ℝ → DataRule 
 
 /-- the first version times `min(1, m/k)` meets the five axioms.
 
+* `hk`, `hα`, `hb`: `0 < k`; `0 < α`; `0 < b p`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are two different actions
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others
@@ -231,6 +241,9 @@ of the form meets the five axioms exactly if it is a first version times `min(1,
 `min(1, m/k)` stands before assistance and the other constraints, and the factors of long-term power
 are `b_p/max(m, k)` and `c_p/max(m, k)`.
 
+* `hR`, `hk`: `∀ (m : ℝ), 0 < m → DataRule.IsRuleOn Set.univ (R m)`; `0 < k`
+* `h`: `∀ (m : ℝ), 0 < m → ∀ (X : Constrained.SeveralAxiom I), Constrained.SeveralAxiom.Holds
+  (Constrained.aimAt p t m) (R m) X`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are three different actions
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others
@@ -313,6 +326,10 @@ theorem yield_iff [Fintype I] [DecidableEq I] (hA : ∃ a b z : A, a ≠ b ∧ a
 
 /-- the factors of a first version times a function of the margin are not negative.
 
+* `I`: the constraints (implicit)
+* `[DecidableEq I]`: equality in `I` can be decided
+* `hτ`, `hα`, `hb`, `hc`: `∀ (m : ℝ), 0 < m → 0 ≤ τ m`; `0 ≤ α`; `∀ (i : I), 0 ≤ b i`; `∀ (i : I), 0
+  ≤ c i`
 * `p`: the constraint that stands for long-term power
 * `τ`: the function (implicit), with `hτ`: not negative at positive margins
 * `α`, `b`, `c`: the factors (implicit), with `hα`, `hb`, `hc`: not negative
@@ -336,6 +353,7 @@ families of factors that are not negative, and in which assistance and long-term
 that each breaks exactly one of the three: the first version (`τ = 1`), the second version with
 `e = 2 k`, and the first version times the margin itself (`τ(m) = m`).
 
+* `hk`: `0 < k`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are two different actions
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others

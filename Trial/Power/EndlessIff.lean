@@ -32,6 +32,10 @@ variable {Hy : Hierarchy ℝ RandTime H A Ar ι St} {Vbar : H → Sit ι St → 
 
 /-- A hierarchy with sound data whose plays end is in the class of the metric for such plays.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `he`: every play ends
+* `hs`, `hV`: `Hy.Sound`; `∀ (h : H) (s : Sit ι St), 1 ≤ Vbar h s`
 * `Hy`: the hierarchy (implicit), with `he`: every play ends, and `hs`: its data are sound
 * `Vbar`: the counts at the edge (implicit), with `hV`: they are at least 1
 
@@ -41,6 +45,9 @@ theorem Ends.timeClass (he : Hy.Ends) (hs : Hy.Sound) (hV : ∀ h s, 1 ≤ Vbar 
 
 /-- What a step adds to the count of powerlessness is not negative.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hs`: `Hy.Sound`
 * `low`, `VLbar`, `tw`: the lack of power now, the values at the edge and the weight of the present
   (implicit)
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
@@ -63,6 +70,9 @@ theorem lowConst_nonneg {low VLbar : Sit ι St → ℝ} {tw : RandTime → ℝ} 
 
 /-- Where every play ends the count of powerlessness is positive, if the values at the edge are.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hs`, `hκ`, `hω`: `Hy.Sound`; `0 ≤ κ`; `0 ≤ ω`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `he`: every play ends
 * `low`, `VLbar`: the lack of power now and the values at the edge (implicit)
@@ -108,6 +118,9 @@ include hC hn hp
 
 /-- Where every play ends the count is that of the note.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hC`, `hn`, `hp`: `TimeClass ι St Hy Vbar`; `n.Ok`; `0 < p₀`
 * `Hy`, `Vbar`: the hierarchy and the counts at its edge (implicit), with `hC`: they are in the
   class, so every play ends
 * `n`: the six numbers (implicit), with `hn`: their signs
@@ -123,6 +136,9 @@ theorem endCount_eq (h : H) (s : Sit ι St) : Hy.endCount n.ζ p₀ n.ωH (Vbar 
 
 /-- Where every play ends the power of a player is that of the note.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hC`, `hn`, `hp`: `TimeClass ι St Hy Vbar`; `n.Ok`; `0 < p₀`
 * `Hy`, `Vbar`: the hierarchy and the counts at its edge (implicit), with `hC`: they are in the
   class, so every play ends
 * `n`: the six numbers (implicit), with `hn`: their signs
@@ -138,6 +154,10 @@ theorem bits_endCount (h : H) (s : Sit ι St) :
 
 /-- Where every play ends the power of all is that of the note.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Fintype H]`, `[Nonempty H]`: `H` is finite; `H` is not empty
+* `hC`, `hn`, `hp`: `TimeClass ι St Hy Vbar`; `n.Ok`; `0 < p₀`
 * `Hy`, `Vbar`: the hierarchy and the counts at its edge (implicit), with `hC`: they are in the
   class, so every play ends
 * `n`: the six numbers (implicit), with `hn`: their signs
@@ -154,6 +174,10 @@ theorem powerAll_eq [Fintype H] [Nonempty H] (s : Sit ι St) :
 
 /-- Where every play ends the count of powerlessness is that of the note.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Fintype H]`, `[Nonempty H]`: `H` is finite; `H` is not empty
+* `hC`, `hn`, `hp`: `TimeClass ι St Hy Vbar`; `n.Ok`; `0 < p₀`
 * `Hy`, `Vbar`: the hierarchy and the counts at its edge (implicit), with `hC`: they are in the
   class, so every play ends
 * `n`: the six numbers (implicit), with `hn`: their signs
@@ -189,6 +213,7 @@ end TimeClass
 
 /-- **Where every play ends the metric has the values of the note's metric** `timeMetric`.
 
+* `hn`, `hp`: `n.Ok`; `0 < p₀`
 * `A`, `Ar`: the actions of the players and of the robot (implicit)
 * `n`: the six numbers (implicit), with `hn`: their signs
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is positive
@@ -210,6 +235,9 @@ namespace Hierarchy
 /-- The count of the situation with `k` steps to go is the count after `k` steps. (The empty
 situation has the counter 1 for every `k`, but no step changes its value.)
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hk`: `1 ≤ k`
 * `Hy`: the hierarchy (implicit)
 * `term`: the term of a waypoint, a function of its volume and its capability
 * `p₀`: the yardstick of volumes
@@ -232,6 +260,9 @@ theorem cutCount_start (term : ℝ → ℝ → ℝ) (p₀ : ℝ) (disc : RandTim
 
 /-- The same for the count of powerlessness.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hk`: `1 ≤ k`
 * `Hy`: the hierarchy (implicit)
 * `low`: the lack of power now, for each number of steps left
 * `tw`, `disc`: the weight of the present and the discount factor
@@ -252,6 +283,9 @@ theorem cutLow_start (low : ℕ → Sit ι St → ℝ) (tw disc : RandTime → �
 variable (Hy) in
 /-- **The lack of power of all now in a play that is cut after `k` steps**, `2^(-η P)`.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
 * `Hy`: the hierarchy
 * `n`: the six numbers
 * `p₀`: the yardstick of volumes
@@ -274,6 +308,9 @@ include hs hV hn hp
 
 /-- The count of a cut play is at least 1.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hs`, `hV`, `hn`, `hp`: `Hy.Sound`; `∀ (h : H) (s : Sit ι St), 1 ≤ Vbar h s`; `n.Ok`; `0 < p₀`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `Vbar`: the counts at the edge (implicit), with `hV`: they are at least 1
 * `n`: the six numbers (implicit), with `hn`: their signs
@@ -290,6 +327,9 @@ theorem one_le_cutCount' (h : H) (k : ℕ) (s : Sit ι St) :
 
 /-- **The counts of the cut plays converge to the count.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hs`, `hV`, `hn`, `hp`: `Hy.Sound`; `∀ (h : H) (s : Sit ι St), 1 ≤ Vbar h s`; `n.Ok`; `0 < p₀`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `Vbar`: the counts at the edge (implicit), with `hV`: they are at least 1
 * `n`: the six numbers (implicit), with `hn`: their signs
@@ -306,6 +346,10 @@ theorem tendsto_cutCount (h : H) (s : Sit ι St) : Tendsto (fun k => ENNReal.ofR
 
 /-- The lack of power of all in a cut play is at most what it is if nobody has any power.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Fintype H]`, `[Nonempty H]`: `H` is finite; `H` is not empty
+* `hs`, `hV`, `hn`, `hp`: `Hy.Sound`; `∀ (h : H) (s : Sit ι St), 1 ≤ Vbar h s`; `n.Ok`; `0 < p₀`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `Vbar`: the counts at the edge (implicit), with `hV`: they are at least 1
 * `n`: the six numbers (implicit), with `hn`: their signs
@@ -322,6 +366,10 @@ theorem lackCut_le [Fintype H] [Nonempty H] (k : ℕ) (s : Sit ι St) :
 
 /-- The lacks of power of all in the cut plays converge to the lack of power of all.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Fintype H]`, `[Nonempty H]`: `H` is finite; `H` is not empty
+* `hs`, `hV`, `hn`, `hp`: `Hy.Sound`; `∀ (h : H) (s : Sit ι St), 1 ≤ Vbar h s`; `n.Ok`; `0 < p₀`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `Vbar`: the counts at the edge (implicit), with `hV`: they are at least 1
 * `n`: the six numbers (implicit), with `hn`: their signs
@@ -353,6 +401,10 @@ theorem tendsto_ofReal_lackCut [Fintype H] [Nonempty H] (s : Sit ι St) :
 
 /-- The lack of power of all is at most what it is if nobody has any power, so it is finite.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Fintype H]`, `[Nonempty H]`: `H` is finite; `H` is not empty
+* `hs`, `hV`, `hn`, `hp`: `Hy.Sound`; `∀ (h : H) (s : Sit ι St), 1 ≤ Vbar h s`; `n.Ok`; `0 < p₀`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `Vbar`: the counts at the edge (implicit), with `hV`: they are at least 1
 * `n`: the six numbers (implicit), with `hn`: their signs
@@ -369,6 +421,10 @@ theorem lack_power_le [Fintype H] [Nonempty H] (s : Sit ι St) :
 
 /-- The same limit in the real numbers.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Fintype H]`, `[Nonempty H]`: `H` is finite; `H` is not empty
+* `hs`, `hV`, `hn`, `hp`: `Hy.Sound`; `∀ (h : H) (s : Sit ι St), 1 ≤ Vbar h s`; `n.Ok`; `0 < p₀`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `Vbar`: the counts at the edge (implicit), with `hV`: they are at least 1
 * `n`: the six numbers (implicit), with `hn`: their signs
@@ -388,6 +444,12 @@ theorem tendsto_lackCut [Fintype H] [Nonempty H] (s : Sit ι St) :
 /-- **The count of powerlessness on the cut hierarchy** is its value after as many steps of the
 recursion as there are to go.
 
+* `H`, `A`, `Ar`, `ι`: the players, the players' actions, the robot's actions, the names of the
+  models (implicit)
+* `[Fintype H]`, `[Nonempty H]`, `[∀ (i : ι), Nonempty (St i)]`: `H` is finite; `H` is not empty;
+  each `St i` is not empty
+* `hs`, `hV`, `hn`, `hp`: `Hy.Sound`; `∀ (h : H) (s : Sit ι St), 1 ≤ Vbar h s`; `n.Ok`; `0 < p₀`
+* `hk`: `1 ≤ k`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `Vbar`: the counts at the edge (implicit), with `hV`: they are at least 1
 * `n`: the six numbers (implicit), with `hn`: their signs
@@ -422,6 +484,7 @@ end Limits
 
 /-- **The values of the note's metric are the limits of those for cut plays.**
 
+* `hn`, `hp`: `n.Ok`; `0 < p₀`
 * `A`, `Ar`: the actions of the players and of the robot (implicit)
 * `n`: the six numbers (implicit), with `hn`: their signs
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is positive
@@ -463,6 +526,8 @@ theorem endlessMetric_limitOfCuts {n : Numbers} (hn : n.Ok) {p₀ : ℝ} (hp : 0
 /-- **The values where every play ends determine all others**: two metrics that are limits of cut
 plays, and agree where every play ends, have the same values.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
+* `h₀`: `M₀.Same M₀'`
 * `M`, `M'`: the two metrics (implicit)
 * `M₀`, `M₀'`: their values where every play ends (implicit), with `h₀`: they are the same
 * `h`, `h'`: the two metrics extend them
@@ -503,6 +568,7 @@ theorem EndlessMetric.same_of_limits {M M' : EndlessMetric A Ar} {M₀ M₀' : T
 
 /-- **The characterisation of the complete metric where plays may never end.**
 
+* `hp`: `0 < p₀`
 * `A`, `Ar`: the actions of the players and of the robot (implicit)
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is positive
 * `M`: the metric

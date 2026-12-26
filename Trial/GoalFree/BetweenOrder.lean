@@ -30,6 +30,8 @@ variable {β ζ r : ℝ}
 
 /-- `∑ f^t g^(1−t) ≤ (∑ f)^t (∑ g)^(1−t)`.
 
+* `s`: a finite set of indices
+* `hf`, `hg`, `t0`, `t1`: `∀ (i : ι), 0 ≤ f i`; `∀ (i : ι), 0 ≤ g i`; `0 < t`; `t < 1`
 * `ι`: the index (implicit), with `s`: the finitely many places that are added up
 * `f`, `g`: two families of numbers (implicit), with `hf`, `hg`: none is negative
 * `t`: the exponent (implicit), with `t0`, `t1`: between 0 and 1
@@ -58,6 +60,9 @@ theorem sum_rpow_mul_rpow_le {ι : Type} (s : Finset ι) {f g : ι → ℝ} (hf 
 /-- one term of the sum for a smaller order, bounded by the term for a greater order and the chance
 of the outcome.
 
+* `[Fintype ι]`: `ι` is finite
+* `h0`, `h`, `h1`, `hζ`: `0 < β`; `β < β'`; `β' < 1`; `1 ≤ ζ`
+* `hu`, `hp`, `hW`: `0 < u`; `∀ (i : ι), 0 ≤ p i`; `∀ (i : ι), 0 ≤ W i`
 * `β`, `β'`: the two orders (implicit), with `h0`, `h`, `h1`: `0 < β < β' < 1`
 * `ζ`: the exponent of the chances (implicit), with `hζ`: at least 1
 * `u`: the weight of the outcome (implicit), with `hu`: positive
@@ -122,6 +127,8 @@ theorem betweenTerm_le {β' : ℝ} (h0 : 0 < β) (h : β < β') (h1 : β' < 1) (
 
 /-- **the metric grows with its order.**
 
+* `h0`, `h`, `h1`, `hζ`: `0 < β`; `β ≤ β'`; `β' < 1`; `1 ≤ ζ`
+* `hS`: `S.Ok`
 * `β`, `β'`: the two orders (implicit), with `h0`, `h`, `h1`: `0 < β ≤ β' < 1`
 * `ζ`: the exponent of the chances (implicit), with `hζ`: at least 1
 * `r`: the rate of time
@@ -166,6 +173,8 @@ theorem betweenPower_mono {β' : ℝ} (h0 : 0 < β) (h : β ≤ β') (h1 : β' <
 
 /-- **each metric of the family is at most `ζ` times the individual power.**
 
+* `β`: a number (implicit)
+* `h0`, `h1`, `hζ`, `hS`: `0 < β`; `β < 1`; `1 ≤ ζ`; `S.Ok`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ`: the exponent of the chances (implicit), with `hζ`: at least 1
 * `r`: the rate of time
@@ -232,6 +241,8 @@ theorem betweenPower_le_power (h0 : 0 < β) (h1 : β < 1) (hζ : 1 ≤ ζ) (r : 
 
 /-- **a sure outcome has the same value under all metrics of the family.**
 
+* `β`: a number (implicit)
+* `h0`, `ha`: `β ≠ 0`; `0 < a`
 * `β` (implicit), with `h0`: not 0
 * `ζ`, `r`: the exponent of the chances and the rate of time
 * `a`: the volume of the outcome (implicit), with `ha`: positive

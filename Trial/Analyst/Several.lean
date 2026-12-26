@@ -122,6 +122,8 @@ def form (G : EventGameForm S X K D) : EventGameForm S (X × A.Mems) K D :=
 
 /-- the form with all minds is well formed if the world is
 
+* `[Semiring K]`, `[PartialOrder K]`, `[WaitWF D]`: `K` is a semiring; `K` is ordered; the laws of
+  waits of `D`
 * `S`, `X`, `K`, `D`, `ι`, `A`, `G`: as in `form`; `[Semiring K]`, `[PartialOrder K]`,
   `[WaitWF D]`: the structures that `WF` needs
 * `hG`: the world is well formed
@@ -132,6 +134,7 @@ theorem form_wf [Semiring K] [PartialOrder K] [WaitWF D] (G : EventGameForm S X 
 
 /-- the form with all minds keeps the rank law
 
+* `[Zero K]`: the 0 of `K`
 * `S`, `X`, `K`, `D`, `ι`, `A`, `G`: as in `form`; `[Zero K]`: the scalars have a zero
 * `hG`: the rank law of the world
 
@@ -180,6 +183,7 @@ def reopen (p : ι → Bool) (τ σ' : StatePolicy S (X × A.Mems) K) : StatePol
 
 /-- the closed model has a policy on the menus, if the procedures and the other policy are such
 
+* `[Semiring K]`, `[PartialOrder K]`: `K` is a semiring; `K` is ordered
 * `S`, `X`, `K`, `D`, `ι`, `A`, `G`, `p`, `σ`: as in `close`; `[Semiring K]`, `[PartialOrder K]`:
   the structures that policies need
 * `hproc`: every procedure is a policy at every memory state
@@ -205,6 +209,8 @@ theorem close_isPolicyAtDraws [Semiring K] [PartialOrder K] (G : EventGameForm S
 
 /-- the opened model has a policy on the menus, if both policies are such
 
+* `[Semiring K]`, `[PartialOrder K]`: `K` is a semiring; `K` is ordered
+* `hτ`, `hσ'`: `τ.IsPolicyAtDraws (A.form G)`; `σ'.IsPolicyAtDraws (A.form G)`
 * `S`, `X`, `K`, `D`, `ι`, `A`, `G`: as in `form`; `[Semiring K]`, `[PartialOrder K]`: the
   structures that policies need
 * `p`, `τ`, `σ'`: as in `reopen`, with `hτ`, `hσ'`: they are policies of the form
@@ -295,6 +301,7 @@ def behaviour (G : EventGameForm S X K D) (p : ι → Bool) (σ : StatePolicy S 
 /-- **the law of the closed model**: the histories of the world, read off the model with all minds,
 have the law of the world alone under the behaviour that depends on the history.
 
+* `[Semiring K]`: `K` is a semiring
 * `S`, `X`, `K`, `D`, `ι`, `A`, `G`, `p`, `σ`, `μ₀`: as in `behaviour`; `[Semiring K]`: the
   arithmetic of the scalars
 * `x₀`: the state of the world at the start
@@ -318,6 +325,7 @@ variable [DecidableEq ι] (r : ι)
 
 /-- the family without the AI player `r`
 
+* `[DecidableEq ι]`: equality in `ι` can be decided
 * `S`, `X`, `K`, `ι`, `A`: as in `Mems`; `[DecidableEq ι]`: labels can be compared
 * `r`: the AI player that is left out
 
@@ -333,6 +341,7 @@ def others : Minds S X K {i // i ≠ r} where
 /-- **reality seen from the AI player `r`**: its own mind over a world that contains the minds of
 the others.  By definition this is `withMind` for one memory.
 
+* `[DecidableEq ι]`: equality in `ι` can be decided
 * `S`, `X`, `K`, `D`, `ι`, `A`, `r`: as in `others`
 * `G`: the world
 
@@ -343,6 +352,7 @@ def seenBy (G : EventGameForm S X K D) :
 
 /-- the renaming of the states that takes the memory of `r` out of the family
 
+* `[DecidableEq ι]`: equality in `ι` can be decided
 * `S`, `X`, `K`, `ι`, `A`, `r`: as in `others`
 
 The result is an interpretation map that keeps event types and actions. -/
@@ -351,6 +361,7 @@ def split : InterpMap S S (X × A.Mems) ((X × (A.others r).Mems) × A.Mem r) :=
 
 /-- the renaming loses nothing and misses nothing
 
+* `[DecidableEq ι]`: equality in `ι` can be decided
 * `S`, `X`, `K`, `ι`, `A`, `r`: as in `others`
 
 The result is that the map of states is a bijection. -/
@@ -370,6 +381,7 @@ theorem split_bijective : Function.Bijective (A.split r).st := by
 /-- **seen from one AI player the others are a part of the world**: the renaming commutes with the
 open dynamics.
 
+* `[DecidableEq ι]`, `[Semiring K]`: equality in `ι` can be decided; `K` is a semiring
 * `S`, `X`, `K`, `D`, `ι`, `A`, `r`, `G`: as in `seenBy`; `[Semiring K]`: the arithmetic
 
 The result is `CommutesOpen` for the renaming, the form with all minds and `seenBy`. -/
@@ -394,6 +406,8 @@ theorem split_commutesOpen [Semiring K] (G : EventGameForm S X K D) :
 for no other, the renaming carries the model in which all AI players are closed to `mindPolicy`:
 the procedure of `r` over the world in which the others are closed.
 
+* `[DecidableEq ι]`, `[Semiring K]`: equality in `ι` can be decided; `K` is a semiring
+* `hr`: `∀ (m : S.M), A.runs m = some r ↔ m = m₀`
 * `S`, `X`, `K`, `D`, `ι`, `A`, `r`, `G`: as in `seenBy`; `[Semiring K]`: the arithmetic
 * `m₀`: the mover of `r`, with `hr`
 * `σ`: the policy of the movers that are no AI players

@@ -167,6 +167,7 @@ variable [Zero D] [LE D] {Hy : Hierarchy ℝ D H A Ar ι St}
 
 /-- the next step off the edge is a probability without negative waits, and it lowers the rank.
 
+* `[Zero D]`, `[LE D]`: the 0 of `D`; the order of `D`
 * `D`, `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `Hy`: the hierarchy (implicit)
 * `hT`: it is timed
@@ -190,6 +191,7 @@ theorem Timed.nextLaw_spec (hT : Hy.Timed) (h0 : (0 : D) ≤ 0) {s : Sit ι St} 
 
 /-- the data of one step off the edge are the law of a move.
 
+* `[Zero D]`, `[LE D]`: the 0 of `D`; the order of `D`
 * `D`, `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `Hy`: the hierarchy (implicit)
 * `hT`: it is timed
@@ -208,6 +210,7 @@ theorem Timed.isMoveLaw_nextData (hT : Hy.Timed) (h0 : (0 : D) ≤ 0) (v : Sit �
 
 /-- the data of one step off the edge read the values at situations of lower rank only.
 
+* `[Zero D]`, `[LE D]`: the 0 of `D`; the order of `D`
 * `D`, `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `Hy`: the hierarchy (implicit)
 * `hT`: it is timed
@@ -270,6 +273,7 @@ variable [Zero D] [LE D]
 /-- **A rule determines the values on a hierarchy**: a function on the situations that is the
 continuation value at the edge and follows the rule elsewhere is unique.
 
+* `[Zero D]`, `[LE D]`: the 0 of `D`; the order of `D`
 * `D`, `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `h0`: the wait 0 is not negative
 * `R`: the rule
@@ -297,6 +301,7 @@ theorem eq_of_rule (h0 : (0 : D) ≤ 0) (R : MoveRule D) {Hy : Hierarchy ℝ D H
 
 /-- two long-term powers with the same rule agree on every timed hierarchy.
 
+* `[Zero D]`, `[LE D]`: the 0 of `D`; the order of `D`
 * `D`, `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `h0`: the wait 0 is not negative
 * `L`, `L'`: the two long-term powers (implicit)
@@ -329,6 +334,7 @@ noncomputable def ruleLong {D : Type} [Zero D] (R : MoveRule D) : HierLong D H A
 /-- **Every rule belongs to a long-term power.** So whatever is shown about rules for one move,
 the independence of the axioms for example, holds for long-term powers on hierarchies.
 
+* `[Zero D]`, `[LE D]`: the 0 of `D`; the order of `D`
 * `D`, `H`, `A`, `Ar`: as in `HierLong` (implicit)
 * `h0`: the wait 0 is not negative
 * `R`: the rule

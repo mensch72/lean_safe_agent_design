@@ -51,6 +51,8 @@ def AxiomPrefixChance (L : LongMetric) : Prop := ∀ (S : Type) (m : Population 
 
 /-- a prospect with a first stay before it is a prospect.
 
+* `S`: the situations (implicit)
+* `s`: a situation
 * `d`, `hd`: the time (implicit), not negative; `s`: the first situation
 * `μ`, `hμ`: the prospect (implicit), a probability law without negative times
 
@@ -63,6 +65,7 @@ theorem ok_first {d : ℝ} (hd : 0 ≤ d) (s : S) {μ : Prospect S} (hμ : μ.Ok
 
 /-- the axiom with chance implies the one without.
 
+* `h`: `Pool.AxiomPrefixChance L`
 * `L`: the metric (implicit), `h`: the axiom with chance
 
 The result is `AxiomPrefix L`. -/
@@ -73,6 +76,7 @@ theorem AxiomPrefixChance.sure (h : AxiomPrefixChance L) : AxiomPrefix L :=
 
 /-- a metric that agrees with one that has the axiom has it.
 
+* `hs`: `Pool.Same L' L`
 * `L`, `L'`: the metrics (implicit)
 * `h`: the axiom for `L`; `hs`: `L'` agrees with `L`
 
@@ -148,6 +152,7 @@ def AxiomTimesChance (L : LongMetric) : Prop := ∀ (S H : Type) [Fintype H] [No
 
 /-- the axiom with chance implies the one without.
 
+* `h`: `Pool.AxiomTimesChance L`
 * `L`: the metric (implicit), `h`: the axiom with chance
 
 The result is `AxiomTimes L`. -/
@@ -199,6 +204,8 @@ theorem coin_own (p : Exps) {d : ℝ} (hd : 0 ≤ d) (e : discExp p.r d = 1 / 2)
 /-- **One human, for `θ ≠ η`**: what two worlds share before a coin falls matters for their
 comparison. In the first world the coin decides on the power afterwards, in the second it does not.
 
+* `L`: a long-term power metric (implicit)
+* `h`: `p.θ ≠ p.η`
 * `p`: the numbers; `h`: `θ ≠ η`
 * `h1`: the metric for one human is its own long-term power
 
@@ -306,6 +313,7 @@ def AxiomSameLaterChance (K : FlowMetric) : Prop := ∀ (S H : Type) [Fintype H]
 
 /-- the general axiom implies the one with a sure next situation.
 
+* `h`: `Pool.AxiomSameLaterChance K`
 * `K`: the metric (implicit), `h`: the general axiom
 
 The result is `AxiomSameLater K`. -/
@@ -405,6 +413,7 @@ def AxiomRecursionWaits (K : FlowMetric) : Prop :=
 
 /-- **The recursion with waits by chance implies the one with sure waits.**
 
+* `h`: `Pool.AxiomRecursionWaits K`
 * `K`: the metric (implicit), `h`: the general axiom
 
 The result is `AxiomRecursion K`. -/

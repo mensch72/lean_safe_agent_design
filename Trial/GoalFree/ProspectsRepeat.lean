@@ -38,6 +38,7 @@ noncomputable def again (S : Prospect) : ℕ → Prospect
 
 /-- the laws of the repeated prospect.
 
+* `hS`: `S.Ok`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `n`: how often it comes again
 
@@ -48,6 +49,9 @@ theorem Ok.again {S : Prospect} (hS : S.Ok) : ∀ n, (S.again n).Ok
 
 /-- a sum of two times that are bounded is bounded.
 
+* `[MeasureTheory.SFinite μ]`, `[MeasureTheory.SFinite ν]`: the measure is a sum of finite ones; the
+  measure is a sum of finite ones
+* `hA`, `hB`: `μ (Set.Ioi A) = 0`; `ν (Set.Ioi B) = 0`
 * `μ`, `ν`: the laws of the two times (implicit)
 * `A`, `B`: the bounds (implicit), with `hA`, `hB`: nothing comes after them
 
@@ -66,6 +70,9 @@ theorem conv_Ioi {μ ν : Measure ℝ} [SFinite μ] [SFinite ν] {A B : ℝ} (hA
 
 /-- the bound of the times of the repeated prospect.
 
+* `a`: an element of `(S.again n).Opt`
+* `y`: an element of `(S.again n).Out`
+* `hS`, `hN`: `S.Ok`; `∀ (a : S.Opt) (y : S.Out), (S.law a y) (Set.Ioi ↑N) = 0`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `N`: the last time (implicit), with `hN`: no outcome of `S` comes after it
 * `n`: how often it comes again
@@ -90,6 +97,7 @@ end Prospect
 
 /-- the powers of a repeated prospect add up.
 
+* `hX`, `hS`: `GoalFree.ProspectShared X`; `S.Ok`
 * `X`: the metric (implicit), with `hX`: the axioms
 * `S`: the prospect (implicit), with `hS`: its laws
 * `n`: how often it comes again
@@ -106,6 +114,7 @@ theorem ProspectShared.again (hX : ProspectShared X) {S : Prospect} (hS : S.Ok) 
 
 /-- the note's counts of a repeated prospect multiply.
 
+* `hS`: `S.Ok`
 * `ζ`, `r`: the exponent and the rate
 * `S`: the prospect (implicit), with `hS`: its laws
 * `n`: how often it comes again
@@ -122,6 +131,7 @@ theorem prospectValue_again (ζ r : ℝ) {S : Prospect} (hS : S.Ok) :
 
 /-- **A factor that grows as a power of `n` does not matter for `n`-th powers.**
 
+* `hy`, `hK`, `hm`, `hζ`: `0 < y`; `0 ≤ K`; `0 ≤ m`; `0 ≤ ζ`
 * `x`, `y`: the two numbers (implicit), with `hy`: `0 < y`
 * `K`, `m`, `ζ`: the constants of the factor (implicit), with `hK`, `hm`, `hζ`: not negative
 * `h`: the bound for every `n`
@@ -157,6 +167,8 @@ theorem le_of_pow_growth {x y K m ζ : ℝ} (hy : 0 < y) (hK : 0 ≤ K) (hm : 0 
 
 /-- **For prospects all of whose outcomes come within some time the metric is the note's.**
 
+* `h`, `hS`, `hN`: `GoalFree.HasNumbers X ζ r`; `S.Ok`; `∀ (a : S.Opt) (y : S.Out), (S.law a y)
+  (Set.Ioi ↑N) = 0`
 * `X`, `ζ`, `r`: the metric and its numbers (implicit), with `h`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `N`: the last time (implicit), with `hN`: no outcome comes after it

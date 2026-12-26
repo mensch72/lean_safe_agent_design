@@ -32,6 +32,9 @@ variable (Hy : Hierarchy ℝ RandTime H A Ar ι St)
 /-- Two values at the cut change the count of powerlessness by their difference times the discounted
 weight of what is left.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `n`: the players, the players' actions, the robot's actions, the names
+  of the models, the states of each model, the number of steps after which the play is cut
+* `s`: the situation
 * `Hy`: the hierarchy
 * `low`: the lack of power now, for each number of steps left
 * `tw`, `disc`: the weight of the present and the discount factor
@@ -58,6 +61,8 @@ theorem cutLow_sub (low : ℕ → Sit ι St → ℝ) (tw disc : RandTime → ℝ
 
 /-- **Time runs on exactly if the value at the cut does not matter in the end.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `Hy`: the hierarchy
 * `low`: the lack of power now, for each number of steps left
 * `tw`: the weight of the present
@@ -76,6 +81,9 @@ variable {Hy}
 
 /-- Time runs on where every play ends.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `he`: `Hy.Ends`
 * `Hy`: the hierarchy (implicit), with `he`: every play ends
 
 The result is `Hierarchy.RunsOn`. -/
@@ -114,6 +122,9 @@ theorem kPow_add {X : Type} (k : Kern ℝ X X) (m n : ℕ) (v : X → ℝ) :
 
 /-- **Time runs on if the next `N` steps take some time on average, by a common bound.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hs`: `Hy.Sound`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `h`: for every positive rate `ω` there are `N` and `q < 1` such that the mean of `e^(-ω D)` over
   the time of the next `N` steps, counted where the play has not ended, is at most `q` at every
@@ -182,6 +193,8 @@ end Hierarchy
 /-- **The note's recursion for long-term power**, written for the count of powerlessness `w = 2^(-η
 L)`.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `Hy`: the hierarchy
 * `η`, `κ`, `ω`: the exponent, the unit and the discount rate
 * `P`: the power of all now, possibly `∞`
@@ -206,6 +219,8 @@ variable {Hy : Hierarchy ℝ RandTime H A Ar ι St}
 
 /-- The recursion says that one step does not change the function.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `Hy`: the hierarchy (implicit)
 * `η`, `κ`, `ω`: the exponent, the unit and the discount rate (implicit)
 * `P`, `Lbar`, `w`: the power of all now, long-term power at the edge and the function (implicit)
@@ -242,6 +257,10 @@ theorem Hierarchy.lowSolves_iff {η κ ω : ℝ} {P : Sit ι St → EReal} {Lbar
 /-- **Where time runs on, the count of powerlessness is the only bounded solution of its
 recursion.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hs`, `hη`, `hκ`, `hω`: `Hy.Sound`; `0 ≤ η`; `0 ≤ κ`; `0 < ω`
+* `hP`, `hB`: `∀ (s : Sit ι St), (Endless.lack η (P s)).toReal ≤ C`; `∀ (s : Sit ι St), B ≤ Lbar s`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `hr`: time runs on
 * `η`, `κ`, `ω`: the exponent, the unit and the rate (implicit), with `hη`, `hκ`: they are not
@@ -302,6 +321,12 @@ theorem Hierarchy.Sound.endLow_only (hs : Hy.Sound) (hr : Hy.RunsOn) {η κ ω :
 /-- **Long-term power where time runs on**: `-(1/η) log₂` of the only bounded solution of the note's
 recursion.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Fintype H]`, `[Nonempty H]`: `H` is finite; `H` is not empty
+* `hs`, `hV`, `hn`, `hp`: `Hy.Sound`; `∀ (h : H) (s : Sit ι St), 1 ≤ Vbar h s`; `n.Ok`; `0 < p₀`
+* `hB`, `hb`: `∀ (s : Sit ι St), B ≤ Lbar s`; `∃ R, ∀ (s : Sit ι St), |w s| ≤ R`
+* `hw`: `Hy.LowSolves n.η n.κ n.ωr ((endlessMetric n p₀).P H ι St Hy Vbar) Lbar w`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `hr`: time runs on
 * `Vbar`: the counts at the edge (implicit), with `hV`: they are at least 1

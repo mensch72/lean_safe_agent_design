@@ -75,7 +75,11 @@ noncomputable def atOnceMotion : Motion Unit Unit where
   occ _ := 0
 
 /-- at least `n` events come within every time `T ≥ 0`, almost surely. `n`: the number; `T`, `hT`:
-the time, not negative. -/
+the time, not negative.
+
+* `n`: the number of events
+* `T`: a number (implicit)
+* `hT`: `0 ≤ T` -/
 theorem atOnce_reach (n : ℕ) {T : ℝ} (hT : 0 ≤ T) :
     Truncate.reach (Truncate.horizonStep (atOnceMotion.next (Kernel.const _ (Measure.dirac ()))))
       n (T, ()) = 1 := by

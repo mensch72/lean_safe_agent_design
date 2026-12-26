@@ -44,6 +44,7 @@ inductive Tree : Type 1
   | stop : Tree
   /-- one round.
 
+  * `[Fintype Y]`: `Y` is finite
   * `Y`: the waypoints that can come next, with `[Fintype Y]`: finitely many
   * `M`: the menu: the options with their laws on the waypoints
   * `w`: the volume of each waypoint
@@ -87,6 +88,7 @@ noncomputable def power (ζ r : ℝ) (T : Tree) : ℝ := 1 / ζ * Real.logb 2 (T
 
 /-- the count is at least 1: to stay counts 1.
 
+* `hT`: `T.Ok`
 * `ζ`: the exponent of capabilities
 * `r`: the discount rate
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
@@ -102,6 +104,7 @@ theorem one_le_count (ζ r : ℝ) {T : Tree} (hT : T.Ok) : 1 ≤ T.count ζ r :=
 
 /-- the count is positive.
 
+* `hT`: `T.Ok`
 * `ζ`: the exponent of capabilities
 * `r`: the discount rate
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
@@ -112,6 +115,7 @@ theorem count_pos (ζ r : ℝ) {T : Tree} (hT : T.Ok) : 0 < T.count ζ r :=
 
 /-- **power ranks trees as the count does.**
 
+* `hζ`, `hT`, `hT'`: `0 < ζ`; `T.Ok`; `T'.Ok`
 * `ζ`: the exponent of capabilities, with `hζ`: positive
 * `r`: the discount rate
 * `T`, `T'`: the trees, with `hT`, `hT'`: probability laws, positive volumes, no negative time
@@ -124,6 +128,7 @@ theorem power_le_iff {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {T T' : Tree} (hT : T.O
 
 /-- equal power is equal count.
 
+* `hζ`, `hT`, `hT'`: `0 < ζ`; `T.Ok`; `T'.Ok`
 * `ζ`: the exponent of capabilities, with `hζ`: positive
 * `r`: the discount rate
 * `T`, `T'`: the trees, with `hT`, `hT'`: probability laws, positive volumes, no negative time
@@ -167,6 +172,8 @@ def Plan : Tree → Type
 
 * the argument: the tree
 
+* `T`: an element of `Pool.Tree`
+
 The result is the finiteness. -/
 noncomputable instance fintypePlay : (T : Tree) → Fintype T.Play
   | .stop => inferInstanceAs (Fintype Unit)
@@ -177,6 +184,8 @@ noncomputable instance fintypePlay : (T : Tree) → Fintype T.Play
 /-- there are finitely many itineraries.
 
 * the argument: the tree
+
+* `T`: an element of `Pool.Tree`
 
 The result is the finiteness. -/
 noncomputable instance fintypeItin : (T : Tree) → Fintype T.Itin
@@ -190,6 +199,8 @@ open Classical in
 
 * the argument: the tree
 
+* `T`: an element of `Pool.Tree`
+
 The result is the finiteness. -/
 noncomputable instance fintypePlan : (T : Tree) → Fintype T.Plan
   | .stop => inferInstanceAs (Fintype Unit)
@@ -201,6 +212,8 @@ noncomputable instance fintypePlan : (T : Tree) → Fintype T.Plan
 
 * the argument: the tree
 
+* `T`: an element of `Pool.Tree`
+
 The result is the property. -/
 instance nonemptyPlan : (T : Tree) → Nonempty T.Plan
   | .stop => inferInstanceAs (Nonempty Unit)
@@ -211,6 +224,8 @@ instance nonemptyPlan : (T : Tree) → Nonempty T.Plan
 /-- **the probability of a play under a plan.**
 
 * the arguments: the tree, the plan and the play
+
+* `T`: an element of `Pool.Tree`
 
 The result is a real number. -/
 noncomputable def playLaw : (T : Tree) → T.Plan → T.Play → ℝ
@@ -230,6 +245,8 @@ noncomputable def menu (T : Tree) : Menu T.Play where
 
 * the arguments: the tree and the itinerary
 
+* `T`: an element of `Pool.Tree`
+
 The result is a real number. -/
 noncomputable def itinVol : (T : Tree) → T.Itin → ℝ
   | .stop, _ => 1
@@ -239,6 +256,7 @@ open Classical in
 /-- **how far a play attains an itinerary**: 0 if it does not go through its waypoints, and
 otherwise the discount factor of the time until the last of them.
 
+* `T`: an element of `Pool.Tree`
 * `r`: the discount rate
 * the further arguments: the tree, the itinerary and the play
 
@@ -263,6 +281,7 @@ noncomputable def itins (r : ℝ) (T : Tree) : Goals T.Play where
 
 /-- every plan gives a probability law on the plays.
 
+* `hT`: `T.Ok`
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
 
 The result is the property. -/
@@ -285,6 +304,7 @@ theorem ok_menu {T : Tree} (hT : T.Ok) : T.menu.Ok := by
 
 /-- the volumes of itineraries are positive.
 
+* `hT`: `T.Ok`
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
 * `c`: the itinerary
 
@@ -299,6 +319,7 @@ theorem itinVol_pos {T : Tree} (hT : T.Ok) (c : T.Itin) : 0 < T.itinVol c := by
 
 /-- the degree to which a play attains an itinerary lies in [0, 1].
 
+* `hr`, `hT`: `0 ≤ r`; `T.Ok`
 * `r`: the discount rate, with `hr`: not negative
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
 * `c`: the itinerary
@@ -328,6 +349,7 @@ theorem itinUtil_mem {r : ℝ} (hr : 0 ≤ r) {T : Tree} (hT : T.Ok) (c : T.Itin
 
 /-- the itineraries are a proper family of goals.
 
+* `hr`, `hT`: `0 ≤ r`; `T.Ok`
 * `r`: the discount rate, with `hr`: not negative
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
 
@@ -338,6 +360,8 @@ theorem ok_itins {r : ℝ} (hr : 0 ≤ r) {T : Tree} (hT : T.Ok) : (T.itins r).O
 /-- **the capability for an itinerary is the product of the capabilities for its steps**: to reach
 the first waypoint, and from there the rest.
 
+* `[Fintype Y]`: `Y` is finite
+* `hr`, `hT`: `0 ≤ r`; `(Pool.Tree.round Y M w d next).Ok`
 * `r`: the discount rate, with `hr`: not negative
 * `Y`: the waypoints, finitely many
 * `M`: the menu
@@ -396,6 +420,7 @@ theorem best_itin {r : ℝ} (hr : 0 ≤ r) {Y : Type} [Fintype Y] {M : Menu Y} {
 menu. The options are the plans for the whole tree, the outcomes the plays, the goals the
 itineraries.
 
+* `hr`, `hT`: `0 ≤ r`; `T.Ok`
 * `ζ`: the exponent of capabilities
 * `r`: the discount rate, with `hr`: not negative
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
@@ -437,6 +462,7 @@ theorem count_eq_goalCount (ζ : ℝ) {r : ℝ} (hr : 0 ≤ r) {T : Tree} (hT : 
 /-- **the metric of the published note over several rounds is a power on one menu**, that of the
 plans for the whole tree, with the itineraries as goals.
 
+* `hr`, `hT`: `0 ≤ r`; `T.Ok`
 * `ζ`: the exponent of capabilities
 * `r`: the discount rate, with `hr`: not negative
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
@@ -450,6 +476,7 @@ theorem power_eq_goalPower (ζ : ℝ) {r : ℝ} (hr : 0 ≤ r) {T : Tree} (hT : 
 
 /-- **a tree of one round**, after which nothing comes.
 
+* `[Fintype Y]`: `Y` is finite
 * `Y`: the waypoints, with `[Fintype Y]`: finitely many
 * `M`: the menu
 * `w`: the volume of each waypoint
@@ -461,6 +488,8 @@ def oneRound {Y : Type} [Fintype Y] (M : Menu Y) (w d : Y → ℝ) : Tree :=
 
 /-- on a tree of one round the metric is `noteMenu`.
 
+* `[Fintype Y]`: `Y` is finite
+* `hM`: `M.Ok`
 * `ζ`: the exponent of capabilities
 * `r`: the discount rate
 * `Y`: the waypoints, finitely many

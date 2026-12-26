@@ -28,6 +28,7 @@ variable {S : GameSig} {X Y K D V : Type} [Field K] [LinearOrder K] [AddCommGrou
 
 /-- **sets that support themselves in one step are feasible.**
 
+* `hG`, `hσ`, `hv`: `G.RankLaw`; `P.σ.OnMenu G`; `∀ (x : X), v x ⊆ P.stages.step x v`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
 * `V`: the vectors of values
 * `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`: the arithmetic
@@ -62,6 +63,7 @@ def SetSpec.MacroSound (P : SetSpec G V) (p : X → Y) (W : Y → Set V) : Prop 
 
 /-- **sound macro sets lie inside the micro feasibility sets** (`𝒱^in_macro ⊆ 𝒱_micro`).
 
+* `hW`, `hG`, `hσ`: `P.MacroSound p W`; `G.RankLaw`; `P.σ.OnMenu G`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
 * `Y`: the macro states
 * `V`: the vectors of values
@@ -80,6 +82,9 @@ theorem SetSpec.MacroSound.subset_feas {P : SetSpec G V} {p : X → Y} {W : Y �
 /-- **an aspiration that meets the macro set of the start is met in the micro model** by a behaviour
 with memory.
 
+* `hW`, `hG`, `hσ`, `hcont`: `P.MacroSound p W`; `G.WF`; `P.σ.IsPolicyAtDraws G`; `∀ (x : X), P.cont
+  x = {contV x}`
+* `hmeet`: `(A ∩ W (p x₀)).Nonempty`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
 * `Y`: the macro states
 * `V`: the vectors of values

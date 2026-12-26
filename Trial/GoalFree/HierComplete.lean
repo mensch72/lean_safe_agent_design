@@ -81,6 +81,7 @@ theorem GoalFree.hierAxioms_iff (Φ : Multiset (ℝ × Prospect) → ℝ) (R : M
 /-- **The hierarchies on which the axioms are read** (for review): the ranks are lawful, the data
 are sound, and the edge has sound prospects.
 
+* `H`, `A`, `Ar`: the players, the players' actions and the robot's actions (implicit)
 * `ι`, `St`: the nodes and their states
 * `Hy`: the hierarchy
 * `B`: the prospect of each player at each situation at the edge
@@ -99,6 +100,8 @@ structure EdgeClass (ι : Type) (St : ι → Type) (Hy : Hierarchy ℝ RandTime 
 
 /-- such a hierarchy is one on which long-term power follows a rule.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `Hy`, `B`: the hierarchy and the prospects at its edge (implicit)
 * `h`: it is in the class
 
@@ -110,6 +113,9 @@ theorem EdgeClass.timed {ι : Type} {St : ι → Type} {Hy : Hierarchy ℝ RandT
 /-- **The group of all players at a situation**: the number of humans that each of them stands for,
 and the outlook.
 
+* `H`, `A`, `Ar`: the players, the players' actions and the robot's actions (implicit)
+* `[Fintype H]`: the players are finitely many
+* `ι`, `St`: the nodes of the hierarchy and the states of each node (implicit)
 * `Hy`: the hierarchy
 * `p₀`: the yardstick, the weight of volume 1
 * `B`: the prospect of each player at each situation at the edge
@@ -142,6 +148,7 @@ structure OutlookMetric (A Ar : Type) where
 
 /-- **A metric reads the outlooks with `Φ` and follows the rule `R`** (for review).
 
+* `A`, `Ar`: the players' actions and the robot's actions
 * `M`: the metric
 * `p₀`: the yardstick, the weight of volume 1
 * `Φ`: the value of a group
@@ -163,6 +170,7 @@ def OutlookMetric.Follows (M : OutlookMetric A Ar) (p₀ : ℝ) (Φ : Multiset (
 /-- **The metric of the note on such hierarchies**: `timeMetric` with the counts of the given
 prospects at the edge.
 
+* `A`, `Ar`: the players' actions and the robot's actions
 * `n`: the six numbers `ζ`, `ω_H`, `ξ`, `η`, `ω_r`, `κ`
 * `p₀`: the yardstick, the weight of volume 1
 
@@ -176,6 +184,7 @@ noncomputable def noteOutlook (n : Numbers) (p₀ : ℝ) : OutlookMetric A Ar wh
 /-- **Two power metrics have the same values** on every hierarchy of the class with at least one
 player.
 
+* `A`, `Ar`: the players' actions and the robot's actions
 * `M`, `M'`: the two metrics
 
 The result is a proposition. -/
@@ -194,6 +203,10 @@ variable {ι : Type} {St : ι → Type} {Hy : Hierarchy ℝ RandTime H A Ar ι S
 
 /-- **The power of a player in the note is the power of the outlook.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
+* `hC`, `hn`, `hp`: `EdgeClass ι St Hy B`; `n.Ok`; `0 < p₀`
 * `Hy`, `B`: the hierarchy and the prospects at its edge (implicit), with `hC`: they are in the
   class
 * `n`: the numbers (implicit), with `hn`: their signs
@@ -209,6 +222,10 @@ theorem EdgeClass.power_outlook [Fintype H] (hC : EdgeClass ι St Hy B) (hn : n.
 
 /-- **The power of all players in the note is the power of the group of their outlooks.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
+* `hC`, `hn`, `hp`: `EdgeClass ι St Hy B`; `n.Ok`; `0 < p₀`
 * `Hy`, `B`: the hierarchy and the prospects at its edge (implicit), with `hC`: they are in the
   class
 * `n`: the numbers (implicit), with `hn`: their signs
@@ -226,6 +243,10 @@ theorem EdgeClass.people_outlooks [Fintype H] (hC : EdgeClass ι St Hy B) (hn : 
 
 /-- the group of all players is a group.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Fintype H]`, `[Nonempty H]`: `H` is finite; `H` is not empty
+* `hC`, `hp`: `EdgeClass ι St Hy B`; `0 < p₀`
 * `Hy`, `B`: the hierarchy and the prospects at its edge (implicit), with `hC`: they are in the
   class
 * `p₀`: the yardstick (implicit), with `hp`: it is positive
@@ -245,6 +266,8 @@ end Values
 /-- **The complete metric of the published note on hierarchies of models, characterised without
 goals.**
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
+* `hp`: `0 < p₀`
 * `p₀`: the yardstick (implicit), with `hp`: it is positive
 * `M`: a power metric on hierarchies whose edge is given by prospects
 
@@ -294,6 +317,9 @@ variable {n n' : Numbers} {p₀ : ℝ}
 
 /-- a hierarchy of one move is in the class, with any sound prospects at its edge.
 
+* `Ar`: the robot's actions (implicit)
+* `hw`, `h`: `∀ (h : H), 0 < w h`; `WholeLow.IsMoveLaw lam`
+* `hB`: `∀ (h : H) (s : Sit Unit fun x ↦ Option ↥lam.support), (B h s).Ok`
 * `H`, `A`: the players and their actions (implicit)
 * `w`: the numbers of humans (implicit), with `hw`: positive
 * `ar`: the action of the robot
@@ -310,6 +336,8 @@ theorem oneMove_edgeClass {w : H → ℝ} (hw : ∀ h, 0 < w h) (ar : Ar) {lam :
 
 /-- **At the edge the values show the power of every group.**
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
+* `hn`, `hn'`, `hp`, `hm`: `n.Ok`; `n'.Ok`; `0 < p₀`; `GoalFree.IsPeople m`
 * `n`, `n'`: two choices of numbers (implicit), with `hn`, `hn'`: their signs
 * `p₀`: the yardstick (implicit), with `hp`: it is positive
 * `ar`: an action of the robot
@@ -355,6 +383,7 @@ theorem people_of_same (hn : n.Ok) (hn' : n'.Ok) (hp : 0 < p₀) (ar : Ar)
 
 /-- the rule of the note on a move with sure times.
 
+* `h`: `WholeLow.IsMoveLaw lam`
 * `η`, `κ`, `ω`, `p`: the numbers of the rule and the present power
 * `lam`: the law of a move with numbers as times (implicit), with `h`: it is one
 
@@ -368,6 +397,7 @@ theorem lowRuleUnit_sure (η κ ω p : ℝ) {lam : Meas ℝ (ℝ × ℝ)} (h : I
 
 /-- **At the start of one move the values show the rule.**
 
+* `hn`, `hp`, `h`: `n.Ok`; `0 < p₀`; `WholeLow.IsMoveLaw lam`
 * `A`, `Ar`: the actions (implicit)
 * `n`: the numbers (implicit), with `hn`: their signs
 * `p₀`: the yardstick (implicit), with `hp`: it is positive
@@ -406,6 +436,8 @@ theorem oneMove_long (hn : n.Ok) (hp : 0 < p₀) (ar : Ar) {lam : Meas ℝ (Rand
 
 /-- **The values determine the six numbers.**
 
+* `[Nonempty Ar]`: `Ar` is not empty
+* `hn`, `hn'`, `hp`: `n.Ok ∧ 1 ≤ n.ζ`; `n'.Ok ∧ 1 ≤ n'.ζ`; `0 < p₀`
 * `A`, `Ar`: the actions (implicit); `[Nonempty Ar]`: the robot has an action
 * `n`, `n'`: two choices of numbers (implicit), with `hn`, `hn'`: their signs and `ζ ≥ 1`
 * `p₀`: the yardstick (implicit), with `hp`: it is positive
@@ -433,6 +465,8 @@ end Numbers
 
 /-- **The characterisation with exactly one choice of the numbers.**
 
+* `[Nonempty Ar]`: `Ar` is not empty
+* `hp`: `0 < p₀`
 * `A`, `Ar`: the actions (implicit); `[Nonempty Ar]`: the robot has an action
 * `p₀`: the yardstick (implicit), with `hp`: it is positive
 * `M`: a power metric on hierarchies whose edge is given by prospects

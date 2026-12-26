@@ -32,6 +32,7 @@ variable {X Y : Situation → ℝ} {β β' : ℝ}
 /-- the mean of order `−β` of the numbers 1 and 2 is 2 divided by their mean of order `β`: in bits
 it is `1 − x` in place of `x`.
 
+* `hx`: `2 ^ (β * x) = (2 ^ β + 1) / 2`
 * `β`: the order (implicit)
 * `x`: the mean of order `β`, in bits (implicit), with `hx`: the equation for it
 
@@ -45,6 +46,7 @@ theorem fairMean_neg {x : ℝ} (hx : (2 : ℝ) ^ (β * x) = (2 ^ β + 1) / 2) :
 
 /-- the mean of an order above 0 of the numbers 1 and 2 is more than half a bit.
 
+* `h0`, `hx`: `0 < β`; `2 ^ (β * x) = (2 ^ β + 1) / 2`
 * `β`: the order (implicit), with `h0`: positive
 * `x`: the mean, in bits (implicit), with `hx`: the equation for it
 
@@ -57,6 +59,7 @@ theorem half_lt_fairMean (h0 : 0 < β) {x : ℝ} (hx : (2 : ℝ) ^ (β * x) = (2
 
 /-- the mean of an order below 0 of the numbers 1 and 2 is less than half a bit.
 
+* `h0`, `hx`: `β < 0`; `2 ^ (β * x) = (2 ^ β + 1) / 2`
 * `β`: the order (implicit), with `h0`: negative
 * `x`: the mean, in bits (implicit), with `hx`: the equation for it
 
@@ -67,6 +70,8 @@ theorem fairMean_lt_half (h0 : β < 0) {x : ℝ} (hx : (2 : ℝ) ^ (β * x) = (2
 
 /-- the means of two different orders of the numbers 1 and 2 are different.
 
+* `h0`, `h0'`, `hx`, `hx'`: `β ≠ 0`; `β' ≠ 0`; `2 ^ (β * x) = (2 ^ β + 1) / 2`; `2 ^ (β' * x) = (2 ^
+  β' + 1) / 2`
 * `β`, `β'`: the orders (implicit), with `h0`, `h0'`: not 0
 * `x`: a number that is both means, in bits (implicit), with `hx`, `hx'`: the two equations
 
@@ -89,6 +94,7 @@ theorem fairMean_order (h0 : β ≠ 0) (h0' : β' ≠ 0) {x : ℝ}
 
 /-- the mean of order `β` of the numbers 1 and 2 is `3/2` only for `β = 1`.
 
+* `h0`, `h1`, `hx`: `β ≠ 0`; `β ≠ 1`; `2 ^ (β * x) = (2 ^ β + 1) / 2`
 * `β`: the order (implicit), with `h0`, `h1`: neither 0 nor 1
 * `x`: the mean, in bits (implicit), with `hx`: the equation for it
 
@@ -101,6 +107,7 @@ theorem fairMean_ne (h0 : β ≠ 0) (h1 : β ≠ 1) {x : ℝ}
 
 /-- a metric that takes the mean of an order below 0 has a scale for lots that are seen: `−2^(β x)`.
 
+* `h0`, `hm`: `β < 0`; `GoalFree.AxiomSeenLotMean β X`
 * `X`: the metric (implicit)
 * `β`: the order (implicit), with `h0`: negative, `hm`: the metric takes this mean
 
@@ -113,6 +120,9 @@ theorem seenLot_of_mean_neg (h0 : β < 0) (hm : AxiomSeenLotMean β X) : AxiomSe
 /-- **a metric takes the mean of at most one order other than 0** after a lot that is seen, if
 options add up.
 
+* `hX`, `ho`, `h0`, `h0'`: `GoalFree.AxiomsShared X`; `GoalFree.AxiomOptionsAdd X`; `β ≠ 0`; `β' ≠
+  0`
+* `h`, `h'`: `GoalFree.AxiomSeenLotMean β X`; `GoalFree.AxiomSeenLotMean β' X`
 * `X`: the metric (implicit), with `hX`: the shared axioms, `ho`: options add up
 * `β`, `β'`: the orders (implicit), with `h0`, `h0'`: not 0, `h`, `h'`: the metric takes both means
 
@@ -124,6 +134,13 @@ theorem order_unique_ne (hX : AxiomsShared X) (ho : AxiomOptionsAdd X) (h0 : β 
 /-- two metrics with one scale for lots that are seen give the fair lot between a sure outcome and a
 free choice between two the same value.
 
+* `hX`, `hY`, `ox`, `oy`: `GoalFree.AxiomsShared X`; `GoalFree.AxiomsShared Y`;
+  `GoalFree.AxiomOptionsAdd X`; `GoalFree.AxiomOptionsAdd Y`
+* `hφ`: `StrictMono φ`
+* `hx`: `∀ (C : Type) [inst : Fintype C] (γ : C → ℝ) (S : C → GoalFree.Situation), (∀ (c : C), 0 < γ
+  c) → ∑ c, γ c = 1 → (∀ (c : C), (S c).Ok) → φ (X (GoalFree.lot γ S)) = ∑ c, γ c * φ (X (S c))`
+* `hy`: `∀ (C : Type) [inst : Fintype C] (γ : C → ℝ) (S : C → GoalFree.Situation), (∀ (c : C), 0 < γ
+  c) → ∑ c, γ c = 1 → (∀ (c : C), (S c).Ok) → φ (Y (GoalFree.lot γ S)) = ∑ c, γ c * φ (Y (S c))`
 * `X`, `Y`: the metrics (implicit), with `hX`, `hY`: the shared axioms, `ox`, `oy`: options add up
 * `φ`: the scale (implicit), with `hφ`: strictly increasing, `hx`, `hy`: on it both metrics take
   the mean over a lot that is seen
@@ -149,6 +166,15 @@ theorem fairLot_scale (hX : AxiomsShared X) (hY : AxiomsShared Y) (ox : AxiomOpt
 
 /-- **two metrics that take the means of different orders do not have a scale in common.**
 
+* `hX`, `hY`, `ox`, `oy`: `GoalFree.AxiomsShared X`; `GoalFree.AxiomsShared Y`;
+  `GoalFree.AxiomOptionsAdd X`; `GoalFree.AxiomOptionsAdd Y`
+* `h0`, `h0'`, `h`, `h'`: `β ≠ 0`; `β' ≠ 0`; `GoalFree.AxiomSeenLotMean β X`;
+  `GoalFree.AxiomSeenLotMean β' Y`
+* `hφ`: `StrictMono φ`
+* `hx`: `∀ (C : Type) [inst : Fintype C] (γ : C → ℝ) (S : C → GoalFree.Situation), (∀ (c : C), 0 < γ
+  c) → ∑ c, γ c = 1 → (∀ (c : C), (S c).Ok) → φ (X (GoalFree.lot γ S)) = ∑ c, γ c * φ (X (S c))`
+* `hy`: `∀ (C : Type) [inst : Fintype C] (γ : C → ℝ) (S : C → GoalFree.Situation), (∀ (c : C), 0 < γ
+  c) → ∑ c, γ c = 1 → (∀ (c : C), (S c).Ok) → φ (Y (GoalFree.lot γ S)) = ∑ c, γ c * φ (Y (S c))`
 * `X`, `Y`: the metrics (implicit), with `hX`, `hY`: the shared axioms, `ox`, `oy`: options add up
 * `β`, `β'`: the orders (implicit), with `h0`, `h0'`: not 0, `h`, `h'`: the metrics take these means
 * `φ`: the scale (implicit), with `hφ`: strictly increasing, `hx`, `hy`: on it both metrics take
@@ -170,6 +196,7 @@ theorem mean_scale_unique (hX : AxiomsShared X) (hY : AxiomsShared Y) (ox : Axio
 
 /-- the value of a fair lot in the place of a choice.
 
+* `hX`, `hm`, `hS`, `hT`: `GoalFree.AxiomsShared X`; `GoalFree.AxiomSeenLotMean β X`; `S.Ok`; `T.Ok`
 * `X`: the metric (implicit), with `hX`: the shared axioms
 * `β`: the order (implicit), with `hm`: the metric takes this mean after a lot that is seen
 * `S`, `T`: the two situations (implicit), with `hS`, `hT`: their laws
@@ -192,6 +219,9 @@ theorem coin_mean (hX : AxiomsShared X) (hm : AxiomSeenLotMean β X) {S T : Situ
 /-- **if a metric takes the mean of an order other than 0 and 1, a fair lot in the place of a choice
 does not always cost the same.**
 
+* `hX`, `ho`, `hm`, `h0`: `GoalFree.AxiomsShared X`; `GoalFree.AxiomOptionsAdd X`;
+  `GoalFree.AxiomSeenLotMean β X`; `β ≠ 0`
+* `h1`: `β ≠ 1`
 * `X`: the metric (implicit), with `hX`: the shared axioms, `ho`: options add up
 * `β`: the order (implicit), with `h0`, `h1`: neither 0 nor 1, `hm`: the metric takes this mean
 
@@ -232,6 +262,9 @@ theorem not_lotLoss_of_mean (hX : AxiomsShared X) (ho : AxiomOptionsAdd X)
 
 /-- **so a fair lot in the place of a choice does not always cost one bit.**
 
+* `hX`, `ho`, `hm`, `h0`: `GoalFree.AxiomsShared X`; `GoalFree.AxiomOptionsAdd X`;
+  `GoalFree.AxiomSeenLotMean β X`; `β ≠ 0`
+* `h1`: `β ≠ 1`
 * `X`: the metric (implicit), with `hX`: the shared axioms, `ho`: options add up
 * `β`: the order (implicit), with `h0`, `h1`: neither 0 nor 1, `hm`: the metric takes this mean
 

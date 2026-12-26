@@ -72,6 +72,7 @@ def AxiomSplitParts (X : MenuMetric) : Prop := ∀ (Ω Ω' : Type) [Fintype Ω] 
 
 /-- `AxiomSplit` contains `AxiomSplitParts`.
 
+* `h`: `Pool.AxiomSplit X`
 * `X`: the metric (implicit), with `h`: it meets `AxiomSplit`
 
 The result is `AxiomSplitParts`. -/
@@ -83,6 +84,7 @@ theorem AxiomSplit.parts {X : MenuMetric} (h : AxiomSplit X) : AxiomSplitParts X
 open Classical in
 /-- **the choice among the outcomes that a map lists**, each of them for sure.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
 * `Ω`: the outcomes (implicit)
 * `B`: the options, finitely many and at least one (implicit)
 * `e`: the outcome of each option
@@ -93,6 +95,7 @@ noncomputable def pickFrom {B : Type} [Fintype B] [Nonempty B] (e : B → Ω) : 
 
 /-- the choice among listed outcomes is a menu, reaches each of them for sure, and no other.
 
+* `[Fintype Ω]`, `[Fintype B]`, `[Nonempty B]`: `Ω` is finite; `B` is finite; `B` is not empty
 * `Ω`: the outcomes, finitely many (implicit)
 * `B`: the options, finitely many and at least one (implicit)
 * `e`: the outcome of each option
@@ -114,6 +117,8 @@ theorem pickFrom_facts [Fintype Ω] {B : Type} [Fintype B] [Nonempty B] (e : B �
 
 /-- some outcome is within reach.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: its options are probability laws
 
@@ -128,6 +133,9 @@ theorem exists_reachable [Fintype Ω] {M : Menu Ω} (hM : M.Ok) : ∃ y, 0 < M.r
 
 /-- what a sum of contributions is positive for: some outcome is within reach.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hw`, `ht`, `hM`: `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y ∧ t y ≤ 1`; `M.Ok`
+* `h0`: `∀ (v : ℝ), 0 < v → StrictMonoOn (ψ v) (Set.Icc 0 1) ∧ ψ v 0 = 0`
 * `Ω`: the outcomes, finitely many (implicit)
 * `ψ`: the contributions (implicit), with `h0`: they grow strictly from 0
 * `w`, `t`: the volumes and the discount factors (implicit), with `hw`: positive, `ht`: positive and
@@ -154,6 +162,11 @@ theorem outcomeSum_pos [Fintype Ω] {ψ : ℝ → ℝ → ℝ}
 /-- **a common delay makes the contributions multiply**: with the axioms on contributions and on
 common delays, `ψ v (d c) · ψ 1 1 = ψ v c · ψ 1 d`.
 
+* `hD`, `hΦ`, `hv`, `h1`: `Pool.AxiomCommonDelay X`; `StrictMonoOn Φ (Set.Ioi 0)`; `0 < v`; `0 ≤ c`
+* `h2`, `h3`, `h4`: `c ≤ 1`; `0 ≤ d`; `d ≤ 1`
+* `h0`: `∀ (v : ℝ), 0 < v → StrictMonoOn (ψ v) (Set.Icc 0 1) ∧ ψ v 0 = 0`
+* `hX`: `∀ (Ω : Type) [inst : Fintype Ω] (w t : Ω → ℝ) (M : Pool.Menu Ω), (∀ (y : Ω), 0 < w y) → (∀
+  (y : Ω), 0 < t y ∧ t y ≤ 1) → M.Ok → X Ω w t M = Φ (∑ y, ψ (w y) (t y * M.reach y))`
 * `X`: the metric (implicit), with `hD`: it meets `AxiomCommonDelay`
 * `Φ`, `ψ`: the function and the contributions (implicit), with `hΦ`: strictly increasing, `h0`:
   they grow strictly from 0, `hX`: they give the metric
@@ -222,6 +235,10 @@ theorem delay_mul {X : MenuMetric} (hD : AxiomCommonDelay X) {Φ : ℝ → ℝ} 
 
 /-- **a division by a lot makes the contributions add up** in proportion to the volumes.
 
+* `hS`, `hΦ`, `hv`, `hv'`: `Pool.AxiomSplitParts X`; `StrictMonoOn Φ (Set.Ioi 0)`; `0 < v`; `0 < v'`
+* `h0`: `∀ (v : ℝ), 0 < v → StrictMonoOn (ψ v) (Set.Icc 0 1) ∧ ψ v 0 = 0`
+* `hX`: `∀ (Ω : Type) [inst : Fintype Ω] (w t : Ω → ℝ) (M : Pool.Menu Ω), (∀ (y : Ω), 0 < w y) → (∀
+  (y : Ω), 0 < t y ∧ t y ≤ 1) → M.Ok → X Ω w t M = Φ (∑ y, ψ (w y) (t y * M.reach y))`
 * `X`: the metric (implicit), with `hS`: it meets `AxiomSplitParts`
 * `Φ`, `ψ`: the function and the contributions (implicit), with `hΦ`: strictly increasing, `h0`:
   they grow strictly from 0, `hX`: they give the metric
@@ -271,6 +288,7 @@ theorem parts_add {X : MenuMetric} (hS : AxiomSplitParts X) {Φ : ℝ → ℝ} {
 
 /-- the contributions of the note's metric grow strictly from 0.
 
+* `hζ`, `hv`: `0 < ζ`; `0 < v`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `v`: the volume (implicit), with `hv`: positive
 
@@ -283,6 +301,8 @@ theorem noteTerm_ok {ζ : ℝ} (hζ : 0 < ζ) {v : ℝ} (hv : 0 < v) :
 
 /-- the note's metric is positive, and gives back what the outcomes add to the count.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`, `hM`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y ∧ t y ≤ 1`; `M.Ok`
 * `Ω`: the outcomes, finitely many (implicit)
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `w`, `t`: the volumes and the discount factors (implicit), with `hw`: positive, `ht`: positive and
@@ -308,6 +328,9 @@ theorem note_facts [Fintype Ω] {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw
 
 /-- the note's metric ranks menus by what the outcomes add to the count.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`, `hM`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y ∧ t y ≤ 1`; `M.Ok`
+* `hL`: `L.Ok`
 * `Ω`: the outcomes, finitely many (implicit)
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `w`, `t`: the volumes and the discount factors (implicit), with `hw`: positive, `ht`: positive and
@@ -327,6 +350,9 @@ theorem note_rank [Fintype Ω] {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw 
 /-- **every strictly increasing function of the note's metric meets the three axioms**, for every
 `ζ > 0`.
 
+* `hζ`, `hf`: `0 < ζ`; `StrictMonoOn f (Set.Ioi 0)`
+* `h`: `∀ (Ω : Type) [inst : Fintype Ω] (w t : Ω → ℝ) (M : Pool.Menu Ω), (∀ (y : Ω), 0 < w y) → (∀
+  (y : Ω), 0 < t y ∧ t y ≤ 1) → M.Ok → X Ω w t M = f (Pool.noteMetric ζ Ω w t M)`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `X`: the metric (implicit)
 * `f`: the function (implicit), with `hf`: strictly increasing on the positive numbers, `h`: it
@@ -375,6 +401,12 @@ theorem menuList_holds {ζ : ℝ} (hζ : 0 < ζ) {X : MenuMetric} {f : ℝ → �
 /-- **the ranking tells the exponent**: no metric is a strictly increasing function of the note's
 metrics for two different exponents.
 
+* `hζ`, `hlt`, `hf`, `hf'`: `0 < ζ`; `ζ < ζ'`; `StrictMonoOn f (Set.Ioi 0)`; `StrictMonoOn f'
+  (Set.Ioi 0)`
+* `h`: `∀ (Ω : Type) [inst : Fintype Ω] (w t : Ω → ℝ) (M : Pool.Menu Ω), (∀ (y : Ω), 0 < w y) → (∀
+  (y : Ω), 0 < t y ∧ t y ≤ 1) → M.Ok → X Ω w t M = f (Pool.noteMetric ζ Ω w t M)`
+* `h'`: `∀ (Ω : Type) [inst : Fintype Ω] (w t : Ω → ℝ) (M : Pool.Menu Ω), (∀ (y : Ω), 0 < w y) → (∀
+  (y : Ω), 0 < t y ∧ t y ≤ 1) → M.Ok → X Ω w t M = f' (Pool.noteMetric ζ' Ω w t M)`
 * `ζ`, `ζ'`: the exponents (implicit), with `hζ`: positive, `hlt`: `ζ < ζ'`
 * `X`: the metric (implicit)
 * `f`, `f'`: the functions (implicit), with `hf`, `hf'`: strictly increasing on the positive

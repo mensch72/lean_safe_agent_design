@@ -38,6 +38,7 @@ noncomputable def Situation.either (c : ℝ) (S T : Situation) : Situation where
 
 /-- it is a situation with its laws.
 
+* `hS`, `hT`, `c0`, `c1`: `S.Ok`; `T.Ok`; `0 < c`; `c < 1`
 * `S`, `T`: the situations (implicit), with `hS`, `hT`: their laws
 * `c`: the chance of the first (implicit), with `c0`, `c1`: strictly between 0 and 1
 
@@ -63,6 +64,8 @@ def sidesEquiv (S T : Situation) : (Σ b : Bool, (cond b S T).Out) ≃ S.Out ⊕
 
 /-- **a seen lot between two situations is a lot as in `Situations.lean`**, over two cases.
 
+* `hX`, `hS`, `hT`, `c0`: `GoalFree.AxiomsShared X`; `S.Ok`; `T.Ok`; `0 < c`
+* `c1`: `c < 1`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `S`, `T`: the situations (implicit), with `hS`, `hT`: their laws
 * `c`: the chance of the first (implicit), with `c0`, `c1`: strictly between 0 and 1
@@ -92,6 +95,8 @@ theorem either_lot (hX : AxiomsShared X) {S T : Situation} (hS : S.Ok) (hT : T.O
 
 /-- **after a seen lot between two situations power is the mean of the two powers.**
 
+* `hX`, `hS`, `hT`, `c0`: `GoalFree.RegAxioms X`; `S.Ok`; `T.Ok`; `0 < c`
+* `c1`: `c < 1`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `S`, `T`: the situations (implicit), with `hS`, `hT`: their laws
 * `c`: the chance of the first (implicit), with `c0`, `c1`: strictly between 0 and 1
@@ -106,6 +111,8 @@ theorem either_eq (hX : RegAxioms X) {S T : Situation} (hS : S.Ok) (hT : T.Ok) {
 /-- **what yields a situation with the chance `c`, and else one sure outcome, has at least the power
 of the seen lot between the two.**
 
+* `hX`, `hS`, `hT`, `c0`: `GoalFree.AxiomsShared X`; `S.Ok`; `T.Ok`; `0 < c`
+* `c1`, `a0`, `D0`: `c < 1`; `0 < a`; `0 ≤ D`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `S`: the situation that is used (implicit), with `hS`: its laws
 * `T`: the situation that is yielded (implicit), with `hT`: its laws
@@ -148,6 +155,8 @@ theorem either_le (hX : AxiomsShared X) {S T : Situation} (hS : S.Ok) (hT : T.Ok
 /-- **what yields a situation with the chance `c`, and else one sure outcome, has at least the mean
 of the two powers** (`either_le` with `either_eq`).
 
+* `hX`, `hS`, `hT`, `c0`: `GoalFree.RegAxioms X`; `S.Ok`; `T.Ok`; `0 < c`
+* `c1`, `a0`, `D0`: `c < 1`; `0 < a`; `0 ≤ D`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `S`: the situation that is used (implicit), with `hS`: its laws
 * `T`: the situation that is yielded (implicit), with `hT`: its laws

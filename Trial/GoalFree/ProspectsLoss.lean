@@ -33,6 +33,7 @@ variable {X : Prospect → ℝ} {ζ r : ℝ}
 
 /-- **In a choice the counts add up**, for all prospects.
 
+* `h`, `hS`, `hT`: `GoalFree.HasNumbers X ζ r`; `S.Ok`; `T.Ok`
 * `X`, `ζ`, `r`: the metric and its numbers (implicit), with `h`
 * `S`, `T`: the two prospects (implicit), with `hS`, `hT`: their laws
 
@@ -92,6 +93,7 @@ theorem HasNumbers.choice (h : HasNumbers X ζ r) {S T : Prospect} (hS : S.Ok) (
 /-- the power of a prospect all of whose plans may fail, in terms of the power of one outcome that
 may fail.
 
+* `hX`, `hS`, `hp`, `hp'`: `GoalFree.ProspectShared X`; `S.Ok`; `0 < p`; `p ≤ 1`
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 * `S`: the prospect (implicit), with `hS`: its laws
 * `p`: the chance that the plan is carried out (implicit), with `hp`, `hp'`: `0 < p ≤ 1`
@@ -111,6 +113,7 @@ theorem ProspectShared.thin_eq (hX : ProspectShared X) {S : Prospect} (hS : S.Ok
 
 /-- one outcome that may fail, as a sure one that is thinned.
 
+* `hq`: `0 ≤ q`
 * `p`, `q`: the two chances, with `hq`: `0 ≤ q`
 * `a`, `δ`: volume and time
 
@@ -125,6 +128,7 @@ theorem thin_point {q : ℝ} (hq : 0 ≤ q) (p a δ : ℝ) :
 /-- **What a chance of failure costs**: an outcome that comes with the chance `p` only has the power
 `log₂ p`, if a sure one has the power 0.
 
+* `h`, `hp`, `hp'`: `GoalFree.HasNumbers X ζ r`; `0 < p`; `p ≤ 1`
 * `X`, `ζ`, `r`: the metric and its numbers (implicit), with `h`
 * `p`: the chance (implicit), with `hp`, `hp'`: `0 < p ≤ 1`
 
@@ -285,6 +289,7 @@ theorem HasNumbers.loss (h : HasNumbers X ζ r) {p : ℝ} (hp : 0 < p) (hp' : p 
 
 /-- **If every plan comes to nothing with the chance `1 − p`, then `log₂ (1/p)` bits are lost.**
 
+* `h`, `hS`, `hp`, `hp'`: `GoalFree.HasNumbers X ζ r`; `S.Ok`; `0 < p`; `p ≤ 1`
 * `X`, `ζ`, `r`: the metric and its numbers (implicit), with `h`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `p`: the chance that the plan is carried out (implicit), with `hp`, `hp'`: `0 < p ≤ 1`
@@ -296,6 +301,7 @@ theorem HasNumbers.thin (h : HasNumbers X ζ r) {S : Prospect} (hS : S.Ok) {p : 
 
 /-- the same for the count.
 
+* `h`, `hS`, `hp`, `hp'`: `GoalFree.HasNumbers X ζ r`; `S.Ok`; `0 < p`; `p ≤ 1`
 * `X`, `ζ`, `r`: the metric and its numbers (implicit), with `h`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `p`: the chance that the plan is carried out (implicit), with `hp`, `hp'`: `0 < p ≤ 1`
@@ -310,6 +316,8 @@ theorem HasNumbers.count_thin (h : HasNumbers X ζ r) {S : Prospect} (hS : S.Ok)
 
 /-- the count of one outcome with its chance, its volume and its time.
 
+* `h`, `hp`, `hp'`, `ha`: `GoalFree.HasNumbers X ζ r`; `0 < p`; `p ≤ 1`; `0 < a`
+* `hδ`: `0 ≤ δ`
 * `X`, `ζ`, `r`: the metric and its numbers (implicit), with `h`
 * `p`, `a`, `δ`: chance, volume and time (implicit), with `hp`, `hp'`: `0 < p ≤ 1`, `ha`: `0 < a`,
   `hδ`: `0 ≤ δ`

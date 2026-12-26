@@ -128,6 +128,7 @@ variable {m : (ℝ →₀ ℝ) → ℝ}
 /-- **Independence**: under the first three conditions the order of two lotteries is that of
 their mixtures with a common third one.
 
+* `ℓ₁`: finitely many numbers with weights
 * `m`: the certainty equivalent
 * `hsure`: a sure value is its own equivalent
 * `hmono`: raising the value on a part raises the equivalent
@@ -153,6 +154,7 @@ theorem certEquiv_indep (hsure : ∀ x : ℝ, m (Finsupp.single x 1) = x)
 
 /-- **Continuity along mixtures is a consequence** of the four conditions.
 
+* `ℓ₁`: finitely many numbers with weights
 * `m`: the certainty equivalent
 * `hsure`, `hmono`, `hsubst`, `hshift`: the four conditions
 

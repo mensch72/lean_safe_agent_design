@@ -31,6 +31,8 @@ variable {n : ℕ} {St St' Ar Ar' Ah Ah' Γ Γ' : Type}
 /-- **a play is carried to a play**: the images of the states of a possible trajectory of `M`
 form a possible trajectory of the relabelled model.
 
+* `s`: the start state
+* `rest`: a list of states
 * `K`: the scalars
 * `[Zero K]`: the scalars have a 0 (a charged state has weight other than 0)
 * `n`: the number of humans
@@ -60,6 +62,8 @@ theorem RoundModel.RelabelledAlong.isPlay {K : Type} [Zero K] {f : St ≃ St'} {
 policies renamed, the law of the lists of later states of the relabelled model at the image of
 a state is the image of the law of `M` under the renaming of the states of each list.
 
+* `k`: a natural number
+* `s`: the start state
 * `K`: the scalars
 * `[One K]`, `[Mul K]`: a 1 and a product on the scalars
 * `n`: the number of humans

@@ -120,6 +120,8 @@ structure TimeClass (ι : Type) (St : ι → Type) (Hy : Hierarchy ℝ RandTime 
 
 /-- such a hierarchy is one on which long-term power follows a rule.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `Hy`, `Vbar`: the hierarchy and the counts at its edge (implicit)
 * `h`: it is in the class
 
@@ -155,6 +157,8 @@ structure TimeMetric (A Ar : Type) where
 /-- **A count follows a function of the data** (for review): at the edge it is the given value, a
 hand-over is a chance event, and elsewhere it is `Φ` of the data of the waypoints.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `Hy`: the hierarchy
 * `p₀`: the yardstick
 * `Φ`: the function of the data
@@ -192,6 +196,7 @@ structure PowerAxioms (Φ : Multiset TimeDatum → ℝ) (f : ℝ → ℝ) : Prop
 form. There are four functions, each with its axioms, that the metric follows on every hierarchy of
 the class:
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `Φ`, the count from the data of the waypoints: `TimeCountAxioms`;
 * `f`, the power of a player from the count: `PowerAxioms`;
 * `Ψ`, the power of all from the numbers of humans and the powers of the players: `AggAxioms`;
@@ -221,6 +226,7 @@ def TimeMetricAxioms (M : TimeMetric A Ar) (p₀ : ℝ) : Prop :=
 /-- **The metric of the note, with random durations.** Every duration `d` is discounted by
 `E[e^(−ω d)]`.
 
+* `A`, `Ar`: the players' actions and the robot's actions
 * `n`: the six numbers `ζ`, `ω_H`, `ξ`, `η`, `ω_r`, `κ`
 * `p₀`: the yardstick
 
@@ -238,6 +244,7 @@ noncomputable def timeMetric (n : Numbers) (p₀ : ℝ) : TimeMetric A Ar where
 
 /-- **Two power metrics have the same values** on every hierarchy of the class.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `M`, `M'`: the two metrics
 
 The result is a proposition. -/
@@ -254,6 +261,9 @@ variable {Hy : Hierarchy ℝ RandTime H A Ar ι St} {Vbar : H → Sit ι St → 
 
 /-- a sum over the data at a situation.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `Hy`: the hierarchy (implicit)
 * `p₀`, `V`, `h`: as in `timeData`
 * `ix`, `up`: the finest state of the situation and the chain above it
 * `f`: the function that is summed

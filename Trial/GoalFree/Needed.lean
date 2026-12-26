@@ -38,6 +38,7 @@ namespace GoalFree
 /-- **`AxiomUnsteered` cannot be left out**: the note's metric with `ζ < 1`, without a discount,
 meets the other four axioms and not this one.
 
+* `h0`, `h1`: `0 < ζ`; `ζ < 1`
 * `ζ`: the exponent, with `h0`, `h1`: it lies strictly between 0 and 1
 
 The result is the negation of the axiom and the conjunction of the other four. -/
@@ -58,6 +59,7 @@ theorem lotForChoice_needed : ¬ AxiomLotForChoice klyubin ∧ AxiomsShared klyu
 /-- **`AxiomOneAfterOther` cannot be left out**: the note's metric plus 1 meets the other four
 axioms and not this one.
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
 * `ζ`: the exponent, with `hζ`: at least 1
 * `r`: the rate, with `hr`: not negative
 
@@ -118,6 +120,7 @@ theorem chanceRate_le (r : ℝ) (S : Situation) (y : S.Out) :
 
 /-- a rate is not negative.
 
+* `hS`: `S.Ok`
 * `r`: the rate of the discount
 * `S`: the situation, with `hS`: its laws
 * `y`: the outcome
@@ -128,6 +131,7 @@ theorem chanceRate_nonneg (r : ℝ) {S : Situation} (hS : S.Ok) (y : S.Out) :
 
 /-- **the greatest rate is attained, and it is positive.**
 
+* `hS`: `S.Ok`
 * `r`: the rate of the discount
 * `S`: the situation, with `hS`: its laws
 
@@ -147,6 +151,7 @@ theorem exists_chanceRate (r : ℝ) {S : Situation} (hS : S.Ok) :
 
 /-- a bound of all rates bounds the greatest one.
 
+* `hS`, `h`: `S.Ok`; `∀ (y : S.Out), GoalFree.chanceRate r S y ≤ c`
 * `r`: the rate of the discount
 * `S`: the situation, with `hS`: its laws
 * `c`: the bound, with `h`: it holds for every outcome
@@ -159,6 +164,7 @@ theorem iSup_chanceRate_le (r : ℝ) {S : Situation} (hS : S.Ok) {c : ℝ}
 
 /-- if the greatest rate is at most `2^b` times another, the metric is at most `b` bits higher.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `r`: the rate of the discount
 * `S`, `T`: the situations, with `hS`, `hT`: their laws
 * `b`: the number of bits
@@ -178,6 +184,7 @@ theorem greatestRate_le {r : ℝ} {S T : Situation} (hS : S.Ok) (hT : T.Ok) {b :
 
 /-- the case of `greatestRate_le` without a factor.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `r`: the rate of the discount
 * `S`, `T`: the situations, with `hS`, `hT`: their laws
 * `h`: the inequality between the greatest rates
@@ -190,6 +197,7 @@ theorem greatestRate_mono {r : ℝ} {S T : Situation} (hS : S.Ok) (hT : T.Ok)
 
 /-- **the greatest chance per volume is the limit of the note's metric for `ζ → ∞`.**
 
+* `hS`: `S.Ok`
 * `r`: the rate of the discount, any real
 * `S`: the situation, with `hS`: its laws
 
@@ -238,6 +246,7 @@ theorem tendsto_power_greatestRate (r : ℝ) {S : Situation} (hS : S.Ok) :
 
 /-- **a change of the outcome that nobody steers does not raise the greatest chance per volume.**
 
+* `hr`: `0 ≤ r`
 * `r`: the rate of the discount, with `hr`: not negative
 
 The result is the first axiom for this metric. -/
@@ -319,6 +328,8 @@ theorem greatestRate_lotForChoice (r : ℝ) : AxiomLotForChoice (greatestRate r)
 /-- after a lot that is seen each outcome keeps its rate: the lot takes its chance and its volume by
 the same factor.
 
+* `[Fintype C]`: `C` is finite
+* `h0`: `∀ (c : C), 0 < γ c`
 * `r`: the rate of the discount, any real
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: the chance of each result (implicit), with `h0`: positive
@@ -336,6 +347,8 @@ theorem chanceRate_lot (r : ℝ) {C : Type} [Fintype C] {γ : C → ℝ} (h0 : �
 /-- **after a lot that is seen the greatest chance per volume is the greatest of the values that the
 lot may bring.**
 
+* `[Fintype C]`: `C` is finite
+* `h0`, `h1`, `hS`: `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c : C), (S c).Ok`
 * `r`: the rate of the discount, any real
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: the chance of each result (implicit), with `h0`: positive, `h1`: their sum is 1
@@ -406,6 +419,7 @@ theorem not_seenLot_greatestRate (r : ℝ) : ¬ AxiomSeenLot (greatestRate r) :=
 /-- **`AxiomSeenLot` cannot be left out**: the greatest chance per volume meets the other four
 axioms and not this one.
 
+* `hr`: `0 ≤ r`
 * `r`: the rate of the discount, with `hr`: not negative
 
 The result is the negation of the axiom and the conjunction of the other four. -/

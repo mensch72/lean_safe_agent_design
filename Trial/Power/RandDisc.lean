@@ -182,6 +182,7 @@ noncomputable def expo : RandTime where
 
 /-- an integral against the shifted exponential law.
 
+* `hf`: `Measurable f`
 * `s`: the shift
 * `f`: the function, measurable
 

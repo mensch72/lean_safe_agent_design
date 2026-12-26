@@ -42,6 +42,8 @@ open scoped Classical in
 /-- **The time at which a course makes a goal certain**: the least time `t` such that every course
 that is the same up to `t` is in the goal; 0 if there is none.
 
+* `S`: the states (implicit)
+* `T`: a natural number (implicit)
 * `Ξ`: the goal, a set of courses
 * `ξ`: the course
 
@@ -51,6 +53,9 @@ noncomputable def certAt (Ξ : Finset (Fin (T + 1) → S)) (ξ : Fin (T + 1) →
 
 /-- **The law of the course under a policy.**
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`: `S` is finite; `Ah` is finite
+* `T`: a natural number (implicit)
 * `κ`: the channel from state and act to the next state
 * `s₀`: the state at the start
 * `q`: the policy
@@ -65,6 +70,10 @@ goals, each with the volume 1; the plans are all policies, and each act may depe
 seen and done before. A goal comes at the time at which the course makes it certain; a course that
 is in no goal is a plan that has come to nothing.
 
+* `S`, `Ah`, `𝒢`: the states, the human's actions, the goals (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Fintype 𝒢]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `𝒢`
+  is finite; `Ah` is not empty
+* `T`: a natural number (implicit)
 * `κ`: the channel from state and act to the next state
 * `s₀`: the state at the start
 * `sat`: the set of courses that attain each goal
@@ -82,6 +91,8 @@ noncomputable def goalOutlook [Nonempty Ah] (κ : S → Ah → FinProb S) (s₀ 
 omit [Fintype S] in
 /-- the time at which a goal is certain is not negative.
 
+* `S`: the states (implicit)
+* `T`: a natural number (implicit)
 * `Ξ`: the goal, a set of courses
 * `ξ`: the course
 
@@ -95,6 +106,10 @@ theorem certAt_nonneg (Ξ : Finset (Fin (T + 1) → S)) (ξ : Fin (T + 1) → S)
 /-- for a course in the goal, the discounted certificate of the paper is `e^(−r t)`, with `t` the
 time at which the goal is certain.
 
+* `S`: the states (implicit)
+* `[Fintype S]`: `S` is finite
+* `T`: a natural number (implicit)
+* `h`: `ξ ∈ Ξ`
 * `r`: the rate
 * `Ξ`: the goal (implicit)
 * `ξ`: the course (implicit), with `h`: it is in the goal
@@ -111,6 +126,9 @@ theorem discCert_exp (r : ℝ) {Ξ : Finset (Fin (T + 1) → S)} {ξ : Fin (T + 
 omit [Fintype S] in
 /-- a course outside the goal has the discounted certificate 0.
 
+* `S`: the states (implicit)
+* `T`: a natural number (implicit)
+* `h`: `ξ ∉ Ξ`
 * `γ`: the discount
 * `Ξ`: the goal (implicit)
 * `ξ`: the course (implicit), with `h`: it is not in the goal
@@ -125,6 +143,10 @@ variable [Nonempty Ah] (κ : S → Ah → FinProb S) (s₀ : S) (sat : 𝒢 → 
 
 /-- the discounted chance of a goal under a policy, as a sum over the courses.
 
+* `S`, `Ah`, `𝒢`: the states, the human's actions, the goals (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Fintype 𝒢]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `𝒢`
+  is finite; `Ah` is not empty
+* `T`: a natural number (implicit)
 * `κ`: the channel from state and act to the next state
 * `s₀`: the state at the start
 * `sat`: the set of courses that attain each goal
@@ -154,6 +176,10 @@ theorem meanDisc_goalOutlook (r : ℝ) (q : Policy S Ah T) (g : 𝒢) :
 
 /-- **A capability of the paper is a discounted chance of the prospect.**
 
+* `S`, `Ah`, `𝒢`: the states, the human's actions, the goals (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Fintype 𝒢]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `𝒢`
+  is finite; `Ah` is not empty
+* `T`: a natural number (implicit)
 * `G`: the game of the paper
 * `sat`: the set of courses that attain each goal
 * `r`: the rate; the discount of the paper is `γ = e^(−r)`
@@ -172,6 +198,10 @@ theorem capability_eq_meanDisc (G : RevealingGoals.Game S Ah 𝒢 T) (r : ℝ) (
 
 /-- the chance that a goal is attained under a policy.
 
+* `S`, `Ah`, `𝒢`: the states, the human's actions, the goals (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Fintype 𝒢]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `𝒢`
+  is finite; `Ah` is not empty
+* `T`: a natural number (implicit)
 * `κ`: the channel from state and act to the next state
 * `s₀`: the state at the start
 * `sat`: the set of courses that attain each goal
@@ -191,6 +221,10 @@ theorem law_goalOutlook_univ (q : Policy S Ah T) (g : 𝒢) :
 /-- goals that are disjoint, and of which some can be attained, give a prospect with the laws of
 prospects.
 
+* `S`, `Ah`, `𝒢`: the states, the human's actions, the goals (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Fintype 𝒢]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `𝒢`
+  is finite; `Ah` is not empty
+* `T`: a natural number (implicit)
 * `κ`: the channel from state and act to the next state
 * `s₀`: the state at the start
 * `sat`: the set of courses that attain each goal
@@ -232,6 +266,7 @@ theorem ok_goalOutlook (hdisj : ∀ g g', g ≠ g' → Disjoint (sat g) (sat g')
 
 /-- the laws on finitely many things form a compact set.
 
+* `[Fintype α]`: `α` is finite
 * `α`: the type of the things
 
 The result is a proposition. -/
@@ -253,6 +288,9 @@ theorem isCompact_laws (α : Type) [Fintype α] :
 
 /-- **For each number that a course is worth, some policy has the greatest mean.**
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `Ah` is not empty
+* `T`: a natural number (implicit)
 * `κ`: the channel from state and act to the next state
 * `s₀`: the state at the start
 * `f`: the worth of each course
@@ -287,6 +325,10 @@ theorem exists_bestPolicy (f : (Fin (T + 1) → S) → ℝ) : ∃ q : Policy S A
 
 /-- the count of the prospect, without volumes, since all of them are 1.
 
+* `S`, `Ah`, `𝒢`: the states, the human's actions, the goals (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Fintype 𝒢]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `𝒢`
+  is finite; `Ah` is not empty
+* `T`: a natural number (implicit)
 * `κ`: the channel from state and act to the next state
 * `s₀`: the state at the start
 * `sat`: the set of courses that attain each goal
@@ -301,6 +343,11 @@ theorem prospectValue_goalOutlook (ζ r : ℝ) : prospectValue ζ r (goalOutlook
 
 /-- a capability of the paper is at most the best discounted chance of the prospect.
 
+* `S`, `Ah`, `𝒢`: the states, the human's actions, the goals (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Fintype 𝒢]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `𝒢`
+  is finite; `Ah` is not empty
+* `T`: a natural number (implicit)
+* `hr`: `0 ≤ r`
 * `sat`: the set of courses that attain each goal
 * `G`: the game of the paper (channel, first state, prior law of the goal, policy for each goal)
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
@@ -318,6 +365,9 @@ theorem capability_le_best (G : RevealingGoals.Game S Ah 𝒢 T) {r : ℝ} (hr :
 omit [Nonempty Ah] in
 /-- if some capability is positive, some goal can be attained.
 
+* `S`, `Ah`, `𝒢`: the states, the human's actions, the goals (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Fintype 𝒢]`: `S` is finite; `Ah` is finite; `𝒢` is finite
+* `T`: a natural number (implicit)
 * `sat`: the set of courses that attain each goal
 * `G`: the game of the paper (channel, first state, prior law of the goal, policy for each goal)
 * `r`: the rate; the discount of the paper is `γ = e^(−r)`
@@ -339,6 +389,12 @@ theorem some_of_capability (G : RevealingGoals.Game S Ah 𝒢 T) (r : ℝ)
 /-- **The individual power of the paper is at most the metric of the prospect.** This holds for
 every way to pursue the goals.
 
+* `S`, `Ah`, `𝒢`: the states, the human's actions, the goals (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Fintype 𝒢]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `𝒢`
+  is finite; `Ah` is not empty
+* `T`: a natural number (implicit)
+* `hdisj`: that the goals are disjoint
+* `hζ`, `hr`: `0 < ζ`; `0 ≤ r`
 * `sat`: the set of courses that attain each goal, with `hdisj`: they are disjoint
 * `G`: the game of the paper (channel, first state, prior law of the goal, policy for each goal)
 * `ζ`: the exponent (implicit), with `hζ`: `0 < ζ`
@@ -365,6 +421,13 @@ theorem indPower_le (hdisj : ∀ g g', g ≠ g' → Disjoint (sat g) (sat g'))
 /-- **There are best ways to pursue the goals, and for them the two are equal.** One policy for each
 goal gives every capability its greatest value at once.
 
+* `S`, `Ah`, `𝒢`: the states, the human's actions, the goals (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Fintype 𝒢]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `𝒢`
+  is finite; `Ah` is not empty
+* `T`: a natural number (implicit)
+* `hdisj`: that the goals are disjoint
+* `hsome`: that some policy attains some goal with a positive chance
+* `hr`: `0 ≤ r`
 * `κ`: the channel from state and act to the next state
 * `s₀`: the state at the start
 * `sat`: the set of courses that attain each goal, with `hdisj`: they are disjoint, and `hsome`:
@@ -402,6 +465,7 @@ theorem exists_indPower_eq (hdisj : ∀ g g', g ≠ g' → Disjoint (sat g) (sat
 /-- **A metric that meets the five axioms without goals is the greatest individual power of the
 paper, on every play and every family of disjoint goals.**
 
+* `hX`: `GoalFree.ProspectAxioms X`
 * `X`: the metric on prospects (implicit), with `hX`: it meets the five axioms
 
 The result consists of an exponent `ζ ≥ 1` and a rate `r ≥ 0`, and says: for every play and every
@@ -434,6 +498,8 @@ theorem indPower_of_axioms {X : Prospect → ℝ} (hX : ProspectAxioms X) :
 
 /-- the bound of the paper as a function of its individual power.
 
+* `𝒢`: the goals (implicit)
+* `[Fintype 𝒢]`, `[Nonempty 𝒢]`: `𝒢` is finite; `𝒢` is not empty
 * `ζ`: the exponent (implicit)
 * `c`: the capabilities (implicit)
 * `h`: that the sum of their powers is positive
@@ -453,6 +519,13 @@ sets of courses with equal prior chances, and each is pursued in a best way. The
 only the metric of the prospect is at most the revelation of the goal by the course; this is at most
 the directed information; and this is at most Klyubin's empowerment of the play.
 
+* `S`, `Ah`, `𝒢`: the states, the human's actions, the goals (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Fintype 𝒢]`, `[Nonempty Ah]`, `[Nonempty 𝒢]`: `S` is finite; `Ah`
+  is finite; `𝒢` is finite; `Ah` is not empty; `𝒢` is not empty
+* `T`: a natural number (implicit)
+* `hdisj`: that the goals are disjoint
+* `hsome`: that some policy attains some goal with a positive chance
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
 * `κ`: the channel from state and act to the next state
 * `s₀`: the state at the start
 * `sat`: the set of courses that attain each goal, with `hdisj`: they are disjoint, and `hsome`:

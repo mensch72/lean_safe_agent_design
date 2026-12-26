@@ -38,6 +38,9 @@ variable {S : Responsibility.Sig} {I O K : Type} [DecidableEq I]
 
 /-- **On the way one of the group's acts makes the undesired outcomes certain.**
 
+* `[DecidableEq I]`, `[DecidablePred ε]`: equality in `I` can be decided; it can be decided whether
+  `ε` holds
+* `p`: a path in the tree
 * `S`, `I`, `O`, `K`: the labels, the players, the outcomes and the scalars (implicit)
 * `ag`, `G`: the owners of the labels and the group
 * `ε`: the undesired outcomes, a decidable set
@@ -50,6 +53,10 @@ def settles {t : GTree S O K} (p : Path t) : Bool :=
 
 /-- the first step of the way.
 
+* `[DecidableEq I]`, `[DecidablePred ε]`: equality in `I` can be decided; it can be decided whether
+  `ε` holds
+* `s`: a step in the tree
+* `p`: a path from the target of the step
 * `S`, `I`, `O`, `K`, `ag`, `G`, `ε`: as in `settles`
 * `t`: the tree (implicit), `s`, `p`: a step and the way on
 
@@ -64,6 +71,7 @@ omit [DecidableEq I] in
 /-- what is certain in the tree in which the members move: what is certain after every act that
 they can carry out.
 
+* `[DecidablePred ε]`: it can be decided whether `ε` holds
 * `S`, `O`, `K`, `ε`: as in `settles`
 * `A`: the acts of the player (implicit)
 * `u`: what follows each act of the player
@@ -86,6 +94,9 @@ theorem certain_tree {A : Type} (u : A → GTree S O K) (m : Relay S A) :
 /-- along the moves of members: they settle the matter exactly if it is settled after them and not
 before.
 
+* `[DecidableEq I]`, `[DecidablePred ε]`: equality in `I` can be decided; it can be decided whether
+  `ε` holds
+* `w`: a way through the move
 * `S`, `I`, `O`, `K`, `ag`, `G`, `ε`: as in `settles`
 * `A`: the acts of the player (implicit)
 * `u`: what follows each act of the player
@@ -138,6 +149,9 @@ variable {S S' : Responsibility.Sig} {O O' K I I' : Type} [DecidableEq I] [Decid
 omit [DecidableEq I] [DecidableEq I'] in
 /-- what is certain for the members is what is certain for the player.
 
+* `[DecidablePred ε]`: it can be decided whether `ε` holds
+* `t`: the second tree
+* `ways`: `∀ (y : S'.Y) (b : S'.Act y), Nonempty ((c y).Way b)`
 * `S`, `S'`, `O`, `O'`, `K`: the labels, the outcomes and the scalars of the two models (implicit)
 * `c`: how the acts are carried out (implicit), `ways`: every act can be carried out
 * `g`, `ε`: the outcomes of the finer model and the undesired ones, a decidable set
@@ -163,6 +177,14 @@ theorem certain_carried (ways : ∀ y b, Nonempty ((c y).Way b)) (g : O' → O)
 
 /-- the player settles the matter on a play exactly if its members do on theirs.
 
+* `[DecidableEq I]`, `[DecidableEq I']`, `[DecidablePred ε]`: equality in `I` can be decided;
+  equality in `I'` can be decided; it can be decided whether `ε` holds
+* `ag`: who decides at each node (implicit)
+* `G`, `C`: a group of players (implicit)
+* `ag'`: who decides at each node of the second tree (implicit)
+* `t`: the second tree (implicit)
+* `q`: a path in the tree
+* `h`: `Entity.OwnersFit c ag G ag' C`
 * `S`, `S'`, `O`, `O'`, `K`, `I`, `I'`: the two models (implicit)
 * `c`: how the acts are carried out, `ag`, `G`, `ag'`, `C`: the owners and the groups (implicit),
   `h`: they fit
@@ -208,6 +230,11 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 for any number of moves in place of one. The members may know as much as the player or less, in any
 way.
 
+* `[DecidableEq I]`, `[DecidableEq I']`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`,
+  `[DecidablePred ε]`: equality in `I` can be decided; equality in `I'` can be decided; `K` is a
+  field; `K` is linearly ordered; sums and products in `K` respect the order strictly; it can be
+  decided whether `ε` holds
+* `q`: a path in the tree
 * `S`, `S'`, `O`, `O'`, `K`, `I`, `I'`, `c`, `ag`, `G`, `ag'`, `C`, `h`, `g`, `ε`: as in
   `settles_play`
 * `ways`: a way to carry out every act
@@ -226,6 +253,8 @@ theorem degree_carried_clbodm (h : OwnersFit c ag G ag' C) (g : O' → O)
 omit [LinearOrder K] [IsStrictOrderedRing K] [Field K] [DecidableEq I] [DecidableEq I'] in
 /-- what is certain does not depend on the labels.
 
+* `[DecidablePred ε]`: it can be decided whether `ε` holds
+* `t`: the second tree
 * `S`, `S'`, `O`, `K`: the labels, the outcomes and the scalars (implicit)
 * `φ`: the map of the labels
 * `ε`: the undesired outcomes, a decidable set
@@ -252,6 +281,11 @@ theorem certain_relabel (φ : Responsibility.SigHom S' S) (ε : Responsibility.E
 omit [LinearOrder K] [IsStrictOrderedRing K] [Field K] in
 /-- the labels do not matter for who settles the matter.
 
+* `[DecidableEq I]`, `[DecidableEq I']`, `[DecidablePred ε]`: equality in `I` can be decided;
+  equality in `I'` can be decided; it can be decided whether `ε` holds
+* `t`: the second tree (implicit)
+* `q`: an element of `Responsibility.Path (Responsibility.GTree.relabel φ t)`
+* `h`: `∀ (y : S'.Y), ag (φ.f y) ∈ G ↔ ag' y ∈ C`
 * `S`, `S'`, `O`, `K`, `I`, `I'`, `ag`, `G`, `ag'`, `C`: the labels, the outcomes, the scalars, the
   players, the owners and the groups (implicit)
 * `φ`: the map of the labels, `h`: a move is the one group's exactly if it is the other's
@@ -292,6 +326,10 @@ nodes with the same acts, and the information of the player refines that of its 
 the map of the labels sends every information set of the player to the one of the members that
 contains it, and need not be one to one.
 
+* `[DecidableEq I]`, `[DecidableEq I']`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`,
+  `[DecidablePred ε]`: equality in `I` can be decided; equality in `I'` can be decided; `K` is a
+  field; `K` is linearly ordered; sums and products in `K` respect the order strictly; it can be
+  decided whether `ε` holds
 * `S`, `S'`, `O`, `K`, `I`, `I'`, `ag`, `G`, `ag'`, `C`, `φ`, `h`, `ε`: as in `settles_relabel`
 * `T`: the tree of the player (implicit)
 * `q`: a position of the tree of the members

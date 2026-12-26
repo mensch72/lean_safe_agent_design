@@ -32,6 +32,8 @@ variable (N : OpenHier H A Ar ι St) (F : Finset (Sit ι St))
 at each move for what comes later. Where the robot chooses, the numbers for `n = 0` are the ones
 that are assumed at the cut; they are free, but for their signs.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `[Fintype H]`: finitely many humans
 * `N`: the data
 * `F`: a finite set of situations that a play does not leave
@@ -72,6 +74,7 @@ variable {N F}
 
 /-- A sequence with its limit, as a function on the natural numbers with one more point.
 
+* `x`: an element of `OnePoint ℕ`
 * `f`: the sequence
 * `l`: the limit
 
@@ -89,6 +92,10 @@ theorem withLimit_continuous {f : ℕ → ℝ} {l : ℝ} (h : Tendsto f atTop (�
 
 /-- **If the plays that are cut off later and later have limits, the limit is consistent.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: a finite set of situations that a play does not leave (implicit)
 * `[Fintype H]`: finitely many humans
 * `hS`, `hF`: the signs of the data; the set is not left
 * `V`, `W`, `h`: the numbers of the plays that are cut off

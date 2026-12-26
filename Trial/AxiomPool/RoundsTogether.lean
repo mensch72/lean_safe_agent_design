@@ -45,6 +45,7 @@ variable {Ω Ω₁ Ω₂ : Type} [Fintype Ω] [Fintype Ω₁] [Fintype Ω₂]
 omit [Fintype Ω] [Fintype Ω₁] [Fintype Ω₂] in
 /-- **the pairs of goals**, one of the first family and one of the second.
 
+* `Ω₁`, `Ω₂`: the outcomes, the outcomes (implicit)
 * `Ω`: the joint outcomes, and `Ω₁`, `Ω₂`: their two parts (implicit)
 * `G`, `G'`: the families on the two parts
 * `a`, `b`: the two parts of a joint outcome
@@ -58,6 +59,8 @@ def Goals.pair (G : Goals Ω₁) (G' : Goals Ω₂) (a : Ω → Ω₁) (b : Ω �
 omit [Fintype Ω] [Fintype Ω₁] [Fintype Ω₂] in
 /-- pairs of goals are a proper family, and contain a sure goal if both families do.
 
+* `Ω₁`, `Ω₂`: the outcomes, the outcomes (implicit)
+* `hG`, `hG'`, `hs`, `hs'`: `G.Ok`; `G'.Ok`; `G.HasSure`; `G'.HasSure`
 * `Ω`: the joint outcomes, and `Ω₁`, `Ω₂`: their two parts, finitely many (all implicit)
 * `G`, `G'`: the families, with `hG`, `hG'`: positive volumes, degrees in [0, 1], and `hs`, `hs'`:
   a sure goal
@@ -78,6 +81,10 @@ theorem Goals.Ok.pair {G : Goals Ω₁} {G' : Goals Ω₂} (hG : G.Ok) (hG' : G'
 
 /-- **where the greatest means multiply, the powers add up.**
 
+* `Ω₁`, `Ω₂`: the outcomes, the outcomes (implicit)
+* `[Fintype Ω]`, `[Fintype Ω₁]`, `[Fintype Ω₂]`: `Ω` is finite; `Ω₁` is finite; `Ω₂` is finite
+* `hG`, `hG'`, `hs`, `hs'`: `G.Ok`; `G'.Ok`; `G.HasSure`; `G'.HasSure`
+* `hM`, `hM'`: `M.Ok`; `M'.Ok`
 * `Ω`: the joint outcomes, and `Ω₁`, `Ω₂`: their two parts, finitely many (all implicit)
 * `ζ`: the exponent
 * `G`, `G'`: the families, with `hG`, `hG'`, `hs`, `hs'`: as in `Goals.Ok.pair`
@@ -128,6 +135,7 @@ noncomputable def both : Tree → Tree → Tree
 
 /-- **the play of the first game** in a play of both.
 
+* `T`, `T'`: an element of `Pool.Tree`
 * `T`, `T'` and the last argument: the two trees and the play of both
 
 The result is a play of the first tree. -/
@@ -139,6 +147,7 @@ noncomputable def leftPlay : (T T' : Tree) → (T.both T').Play → T.Play
 
 /-- **the play of the second game** in a play of both.
 
+* `T`, `T'`: an element of `Pool.Tree`
 * `T`, `T'` and the last argument: the two trees and the play of both
 
 The result is a play of the second tree. -/
@@ -150,6 +159,7 @@ noncomputable def rightPlay : (T T' : Tree) → (T.both T').Play → T'.Play
 
 /-- two games at the same time are a tree with the same properties.
 
+* `hT`, `hT'`: `T.Ok`; `T'.Ok`
 * `T`, `T'`: the trees, with `hT`, `hT'`: probability laws, positive volumes, no negative time
 
 The result is the property. -/
@@ -166,6 +176,7 @@ theorem Ok.both {T : Tree} (hT : T.Ok) {T' : Tree} (hT' : T'.Ok) : (T.both T').O
 /-- **to see both games gives no further power over a pair of goals**: the greatest mean of the
 product of two goals, one for each game, is the product of the greatest means.
 
+* `hT`, `hT'`, `hu`, `hv`: `T.Ok`; `T'.Ok`; `∀ (x : T.Play), 0 ≤ u x`; `∀ (x : T'.Play), 0 ≤ v x`
 * `T`, `T'`: the trees, with `hT`, `hT'`: probability laws, positive volumes, no negative time
 * `u`, `v`: the goals for the two games, with `hu`, `hv`: not negative
 
@@ -248,6 +259,8 @@ def AxiomSameGameTogether (X : GoalMetric) : Prop := ∀ (n : ℕ) (T : Tree) (G
 /-- the axiom for two games gives the one for `n` equal games, if one who can only stay has no
 power.
 
+* `H`: `Pool.AxiomTogether X`
+* `h0`: `X Pool.Tree.stop.Play (Pool.staying Pool.Tree.stop.Play) Pool.Tree.stop.menu = 0`
 * `X`: the metric (implicit), with `H`: the axiom for two games, and `h0`: at the end, with the one
   goal to stay, there is no power
 
@@ -288,6 +301,7 @@ theorem note_together (ζ : ℝ) :
 /-- **over the itineraries of two games the note's metric adds up**: a pair of itineraries is
 attained if both are, each discounted for its own time.
 
+* `hr`, `hT`, `hT'`: `0 ≤ r`; `T.Ok`; `T'.Ok`
 * `ζ`: the exponent
 * `r`: the rate of discounting, with `hr`: not negative
 * `T`, `T'`: the trees, with `hT`, `hT'`: probability laws, positive volumes, no negative time
@@ -382,6 +396,7 @@ def AxiomTwiceTree (X : Tree → ℝ) : Prop := ∀ T : Tree, T.Ok → X (T.both
 
 /-- the axiom for two games gives the one for twice the same game.
 
+* `H`: `Pool.AxiomTogetherTree X`
 * `X`: the power of a tree (implicit), with `H`: the axiom for two games
 
 The result is the axiom. -/
@@ -390,6 +405,8 @@ theorem AxiomTogetherTree.twice {X : Tree → ℝ} (H : AxiomTogetherTree X) : A
 
 /-- the greatest probability of a pair of outcomes.
 
+* `[Fintype Y]`, `[Fintype Y']`: `Y` is finite; `Y'` is finite
+* `hM`, `hM'`: `M.Ok`; `M'.Ok`
 * `Y`, `Y'`: the outcomes (implicit)
 * `M`, `M'`: the menus, with `hM`, `hM'`: probability laws
 * `y`: the pair
@@ -407,6 +424,7 @@ theorem reach_pair {Y Y' : Type} [Fintype Y] [Fintype Y'] {M : Menu Y} {M' : Men
 /-- **the note's metric fails both axioms in the stricter reading**: with one sure landing in each
 game the pair has one waypoint, so its count is 2, not 4.
 
+* `hζ`: `ζ ≠ 0`
 * `ζ`: the exponent, with `hζ`: not 0
 * `r`: the rate of discounting
 
@@ -431,6 +449,7 @@ namespace Tree
 
 /-- the count of complete plays is positive.
 
+* `hT`: `T.Ok`
 * `ζ`, `r`: the exponent and the rate of discounting
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
 
@@ -445,6 +464,7 @@ theorem endCount_pos (ζ r : ℝ) {T : Tree} (hT : T.Ok) : 0 < T.endCount ζ r :
 
 /-- **without discounting the counts of complete plays multiply.**
 
+* `hT`, `hT'`: `T.Ok`; `T'.Ok`
 * `ζ`: the exponent
 * `T`, `T'`: the trees, with `hT`, `hT'`: probability laws, positive volumes, no negative time
 
@@ -472,6 +492,7 @@ end Tree
 /-- **the power that counts complete plays only meets the stricter reading exactly without
 discounting**: the time of a common round is counted once for the pair and twice in the sum.
 
+* `hζ`: `ζ ≠ 0`
 * `ζ`: the exponent, with `hζ`: not 0
 * `r`: the rate of discounting
 

@@ -32,6 +32,9 @@ variable {K α β : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- tolerances add along a chain of laws
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
+* `h`, `h'`: `FinDist.Near ε d d'`; `FinDist.Near ε' d' d''`
 * `K`, `α`: the scalars, a linearly ordered field, and the points
 * `ε`, `ε'`: the two tolerances
 * `d`, `d'`, `d''`: the laws, with `h`: `d` is `ε`-near `d'`, and `h'`: `d'` is `ε'`-near `d''`
@@ -46,6 +49,8 @@ theorem FinDist.Near.trans {ε ε' : K} {d d' d'' : FinDist K α} (h : FinDist.N
 omit [IsStrictOrderedRing K] in
 /-- a map of the points keeps a tolerance
 
+* `[Field K]`, `[LinearOrder K]`: `K` is a field; `K` is linearly ordered
+* `h`: `FinDist.Near ε d d'`
 * `K`, `α`, `β`: the scalars, a linearly ordered field, and the points of the two sides
 * `p`: the map
 * `ε`: the tolerance
@@ -60,6 +65,10 @@ theorem FinDist.Near.map (p : α → β) {ε : K} {d d' : FinDist K α} (h : Fin
 
 /-- the total variation distance as a sum over any finite set that contains the points
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq α]`: `K` is a field; `K`
+  is linearly ordered; sums and products in `K` respect the order strictly; equality in `α` can be
+  decided
+* `hs`: `∀ a ∈ d.points ++ d'.points, a ∈ s`
 * `K`, `α`: the scalars, a linearly ordered field, and the points; `[DecidableEq α]`
 * `d`, `d'`: the laws
 * `s`: the finite set, with `hs`: it contains all listed points
@@ -78,6 +87,9 @@ theorem FinDist.tv_eq_sum [DecidableEq α] (d d' : FinDist K α) (s : Finset α)
 
 /-- **the triangle inequality** of the total variation distance
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq α]`: `K` is a field; `K`
+  is linearly ordered; sums and products in `K` respect the order strictly; equality in `α` can be
+  decided
 * `K`, `α`: the scalars, a linearly ordered field, and the points; `[DecidableEq α]`
 * `d`, `d'`, `d''`: the laws
 
@@ -95,6 +107,9 @@ theorem FinDist.tv_triangle [DecidableEq α] (d d' d'' : FinDist K α) :
 
 /-- **no map of the points raises the total variation distance**
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq α]`, `[DecidableEq β]`:
+  `K` is a field; `K` is linearly ordered; sums and products in `K` respect the order strictly;
+  equality in `α` can be decided; equality in `β` can be decided
 * `K`, `α`, `β`: the scalars, a linearly ordered field, and the points of the two sides, with
   `[DecidableEq α]`, `[DecidableEq β]`
 * `f`: the map
@@ -125,6 +140,10 @@ theorem FinDist.tv_map_le [DecidableEq α] [DecidableEq β] (f : α → β) (d d
 
 /-- the bound for a sum of two tolerances is at most the sum of the two bounds
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
+* `hq0`, `hq1`, `ha`, `hb`: `0 ≤ q`; `q ≤ 1`; `0 ≤ a`; `0 ≤ b`
+* `hab`: `a + b ≤ 1`
 * `K`: the scalars, a linearly ordered field
 * `q`, `a`, `b`: the largest weight and the tolerances, with `hq0`, `hq1`: `q` in `[0, 1]`,
   `ha`, `hb`: the tolerances are not negative, `hab`: their sum is at most 1
@@ -167,6 +186,8 @@ variable {φ : InterpMap S S' X X'} {ψ : InterpMap S' S'' X' X''} {G : EventGam
 
 /-- **maps that commute with the open dynamics compose**
 
+* `K`, `D`: the scalars, a linearly ordered field; the laws of waiting times (implicit)
+* `[Semiring K]`: `K` is a semiring
 * `S`, `S'`, `S''`, `X`, `X'`, `X''`, `φ`, `ψ`: as in `comp`; `K`, `D`, `[Semiring K]`: the scalars
   and the laws of waiting times
 * `G`, `G'`, `G''`: reality, the level and the model
@@ -208,6 +229,9 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **the numbers per state add**
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq X']`, `[DecidableEq
+  X'']`: `K` is a field; `K` is linearly ordered; sums and products in `K` respect the order
+  strictly; equality in `X'` can be decided; equality in `X''` can be decided
 * `S`, `S'`, `S''`, `X`, `X'`, `X''`, `K`, `D`: as in `comp`, with a linearly ordered field `K`
   and `[DecidableEq X']`, `[DecidableEq X'']`
 * `ψ`, `φ`, `G`, `G'`, `G''`: the maps, reality, the level and the model
@@ -226,6 +250,9 @@ theorem misPre_comp_le [DecidableEq X'] [DecidableEq X''] (ψ : InterpMap S' S''
 
 /-- **the numbers per move add**
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq X']`, `[DecidableEq
+  X'']`: `K` is a field; `K` is linearly ordered; sums and products in `K` respect the order
+  strictly; equality in `X'` can be decided; equality in `X''` can be decided
 * `S`, `S'`, `S''`, `X`, `X'`, `X''`, `K`, `D`, `ψ`, `φ`, `G`, `G'`, `G''`: as in `misPre_comp_le`
 * `e`, `y`, `a`: the event type, the state and the action, in reality
 
@@ -243,6 +270,8 @@ theorem misLand_comp_le [DecidableEq X'] [DecidableEq X''] (ψ : InterpMap S' S'
 
 /-- a map that commutes has the tolerance 0 at every state
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
 * `S`, `S'`, `X`, `X'`, `K`, `D`, `φ`, `G`, `G'`, `σ`, `σ'`: as in `Commutes`, with a linearly
   ordered field `K`
 * `h`: the map commutes with the closed dynamics
@@ -263,6 +292,9 @@ omit [IsStrictOrderedRing K] in
 /-- **pairs of models that can be compared compose** (all hypotheses of the bounds but the
 tolerance)
 
+* `[Field K]`, `[LinearOrder K]`, `[WaitWF D]`: `K` is a field; `K` is linearly ordered; the laws of
+  waits of `D`
+* `q`: a number (implicit)
 * `S`, `S'`, `S''`, `X`, `X'`, `X''`, `K`, `D`, `φ`, `ψ`, `G`, `G'`, `G''`, `σ`, `σ'`, `σ''`: as
   in `Commutes.comp`, with a linearly ordered field `K` and `[WaitWF D]`
 * `w`, `w'`, `w''`: the weights, and `q`: their bound
@@ -285,6 +317,13 @@ theorem comp (h' : ψ.Comparable G' σ' w' G'' σ'' w'' q) (h : φ.Comparable G 
 
 /-- **the tolerances per event add**, wherever play goes on
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`: `K` is a field; `K` is
+  linearly ordered; sums and products in `K` respect the order strictly; the laws of waits of `D`
+* `ht`: `G.isTerminal x = false`
+* `hn`: `∀ (x : X), G.isTerminal x = false → FinDist.Near ε₁ (FinDist.map φ.move (G.moveLaw σ x))
+  (G'.moveLaw σ' (φ.st x))`
+* `hn'`: `∀ (x : X'), G'.isTerminal x = false → FinDist.Near ε₂ (FinDist.map ψ.move (G'.moveLaw σ'
+  x)) (G''.moveLaw σ'' (ψ.st x))`
 * `S`, `S'`, `S''`, `X`, `X'`, `X''`, `K`, `D`, `φ`, `ψ`, `G`, `G'`, `G''`, `σ`, `σ'`, `σ''`, `w`,
   `w'`, `q`: as in `comp`
 * `h`: reality and the level can be compared
@@ -311,6 +350,10 @@ theorem near_comp (h : φ.Comparable G σ w G' σ' w' q) {ε₁ ε₂ : K}
 tolerances `ε₁` from reality to the level and `ε₂` from the level to the model, the bound of
 `gac_error_le` holds for `ε₁ + ε₂`.  With an exact level `ε₁` is 0 (`Commutes.near_zero`).
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`: `K` is a field; `K` is
+  linearly ordered; sums and products in `K` respect the order strictly; the laws of waits of `D`
+* `h1`, `h2`, `h12`, `hcont`: `0 ≤ ε₁`; `0 ≤ ε₂`; `ε₁ + ε₂ ≤ 1`; `∀ (x : X''), 0 ≤ cont x ∧ cont x ≤
+  1`
 * `S`, `S'`, `S''`, `X`, `X'`, `X''`, `K`, `D`, `φ`, `ψ`, `G`, `G'`, `G''`, `σ`, `σ'`, `σ''`, `w`,
   `w'`, `w''`, `q`, `h`, `h'`: as in `comp`
 * `ε₁`, `ε₂`, `hn`, `hn'`: as in `near_comp`, with `h1`, `h2`, `h12`: not negative, sum at most 1
@@ -333,6 +376,19 @@ theorem gac_error_le_comp (h' : ψ.Comparable G' σ' w' G'' σ'' w'' q)
 
 /-- **the bound for the power count through a level between reality and the model**
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`: `K` is a field; `K` is
+  linearly ordered; sums and products in `K` respect the order strictly; the laws of waits of `D`
+* `τ`: a policy for each goal (implicit)
+* `τ'`: a policy for each goal in the second game form (implicit)
+* `τ''`: an element of `Γ → StatePolicy S'' X'' K`
+* `ζ`: a natural number
+* `gs`: a list of goals
+* `h'`, `h`: `∀ (i : Γ), ψ.Comparable G' (τ' i) w' G'' (τ'' i) w'' q`; `∀ (i : Γ), φ.Comparable G (τ
+  i) w G' (τ' i) w' q`
+* `hn`: `∀ (i : Γ) (x : X), G.isTerminal x = false → FinDist.Near ε₁ (FinDist.map φ.move (G.moveLaw
+  (τ i) x)) (G'.moveLaw (τ' i) (φ.st x))`
+* `hn'`: `∀ (i : Γ) (x : X'), G'.isTerminal x = false → FinDist.Near ε₂ (FinDist.map ψ.move
+  (G'.moveLaw (τ' i) x)) (G''.moveLaw (τ'' i) (ψ.st x))`
 * `S`, `S'`, `S''`, `X`, `X'`, `X''`, `K`, `D`, `φ`, `ψ`, `G`, `G'`, `G''`, `w`, `w'`, `w''`, `q`,
   `ε₁`, `ε₂`, `h1`, `h2`, `h12`, `cont`, `hcont`, `x`: as in `gac_error_le_comp`
 * `Γ`: the goal labels; `τ`, `τ'`, `τ''`: the policies of every goal in reality, at the level and

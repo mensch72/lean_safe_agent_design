@@ -104,6 +104,7 @@ theorem SemiMarkovSit.RelabelledAlong.target_map {σ σ' : SemiMarkovSit K}
 
 /-- a goal of a counted human is carried to a goal of its image
 
+* `hg`: `σ.IsGoal h g`
 * `K`: the scalars
 * `σ`, `σ'`, `ρ`, `γ`, `f`: the two situations and the bijections
 * `hr`: `σ'` is `σ` relabelled
@@ -120,6 +121,7 @@ variable [Field K]
 
 /-- **a play is carried to a play**
 
+* `hp`: `σ.IsPlay x hist`
 * `K`, `[Field K]`: the scalars, a field
 * `σ`, `σ'`, `ρ`, `γ`, `f`: the two situations and the bijections
 * `hr`: `σ'` is `σ` relabelled
@@ -172,6 +174,9 @@ theorem TimedSit.RelabelledAlong.hitTimeLaw_map {σ σ' : TimedSit K}
 /-- the pairs (value, duration) of the image of a list of states, for values and times that
 agree at a state and its image
 
+* `f`: a map of the states
+* `l`: a list of states
+* `ht`: `∀ (x : X), t' (f x) = t x`
 * `K`, `[Field K]`: the scalars, a field
 * `X`, `X'`: the states, with `f`: a map between them
 * `v`, `v'`: the values, with `hv`: `v' (f x) = v x` at the listed states
@@ -274,6 +279,7 @@ theorem smAxiomRelabelC_of_axiomC1cSM {C : GACObject K} (hC : AxiomC1cSM C) :
 /-- **the axiom (I1a) carries invariance under relabelling from level C to level I**: the goals
 of a counted human and of its image correspond, so the two profiles of capabilities are equal.
 
+* `hC`, `hI`: `SMAxiomRelabelC C`; `AxiomI1aSM C I`
 * `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order
 * `C`: the capability object, with `hC`: it is invariant under relabelling
 * `I`: the individual power object, with `hI`: (I1a) for `C`, `I` on the SemiMarkov domain
@@ -353,6 +359,7 @@ theorem SemiMarkovSit.RelabelledAlong.humans_ne_nil {K : Type} {σ σ' : SemiMar
 /-- **the axiom (P1a) carries invariance under relabelling from level I to level P**: the
 individual powers of the counted humans are the same list.
 
+* `hI`, `hP`: `SMAxiomRelabelI I`; `AxiomP1aSM I P`
 * `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order
 * `I`: the individual power object, with `hI`: it is invariant under relabelling
 * `P`: the aggregate object, with `hP`: (P1a) for `I`, `P` on the SemiMarkov domain
@@ -368,7 +375,14 @@ theorem smAxiomRelabelP_of_axiomP1aSM {I : IPObject K} {P : PPObject K}
   rw [hr.sit.humans, List.map_map]
   exact congrArg _ (List.map_congr_left fun h hh => hI σ σ' ρ γ f hr hA hA' h x hh hx)
 
-/-- a move of a history is a move of the game form -/
+/-- a move of a history is a move of the game form
+
+* `X`, `K`, `D`: the states, the scalars, the durations (implicit)
+* `[Zero K]`: the 0 of `K`
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `G`: the game form (implicit)
+* `x`: a state (implicit)
+* `hist`: an element of `List (Move S X)` -/
 private theorem isMove_of_mem_isHistory {S : GameSig} {X K D : Type} [Zero K]
     {G : EventGameForm S X K D} :
     ∀ {x : X} {hist : List (Move S X)}, G.IsHistory x hist → ∀ m ∈ hist, G.IsMove m
@@ -380,6 +394,8 @@ private theorem isMove_of_mem_isHistory {S : GameSig} {X K D : Type} [Zero K]
 
 /-- the start states along a play are start states
 
+* `hA`, `hp`, `hy`: `σ.Adm`; `σ.IsPlay x hist`; `y ∈ (σ.W.toEventGameForm (WaitLaw K)).startSeq x
+  hist`
 * `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order
 * `σ`: the situation, with `hA`: it is admissible
 * `x`, `hist`: the start state and the moves, with `hp`: they form a play
@@ -398,6 +414,7 @@ theorem SemiMarkovSit.start_of_mem_startSeq {σ : SemiMarkovSit K} (hA : σ.Adm)
 /-- **the axiom (T1-w) carries invariance under relabelling from level P to level T**: the
 pairs (value of P, duration) along a play and its image are equal.
 
+* `hP`, `hT`: `SMAxiomRelabelP P`; `AxiomT1wEv P T`
 * `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order
 * `P`: the aggregate object, with `hP`: it is invariant under relabelling
 * `T`: the trajectory-specific object, with `hT`: (T1-w) per event for `P`, `T`
@@ -418,6 +435,7 @@ theorem smAxiomRelabelT_of_axiomT1wEv {P : PPObject K} {T : TPObject K}
 law of the histories is carried entry by entry and charges plays only, so the law of T is the
 same.
 
+* `hT`, `hL`: `SMAxiomRelabelT T`; `AxiomL1aEv T L`
 * `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
 * `T`: the trajectory-specific object, with `hT`: it is invariant under relabelling
 * `L`: the long-term object, with `hL`: (L1a) per event for `T`, `L`

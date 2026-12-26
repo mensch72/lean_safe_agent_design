@@ -97,6 +97,7 @@ def tree (u : A → GTree S O K) : Relay S A → GTree S O K
 
 /-- a way to resolve what is ambiguous in the tree of the members.
 
+* `m`: how the acts are carried out
 * `S`, `A`, `O`, `K`: as in `tree` (implicit)
 * `u`: what follows each act of the player
 * `r`: a resolution of what is ambiguous there
@@ -155,6 +156,8 @@ variable {I : Type} [DecidableEq I] (ag : Responsibility.OwnerMap S I) (G : Resp
 
 /-- the label of a move on a way occurs among the moves.
 
+* `x`: an element of `(y : S.Y) × S.Act y`
+* `hx`: `x ∈ w.acts`
 * `S`, `A`: the labels of the members and the acts of the player (implicit)
 * `m`, `b`: how the acts are carried out, and the act of the player (implicit)
 * `w`: the way, `x`: an act on it (implicit), `hx`: the membership
@@ -171,6 +174,8 @@ theorem Way.has {m : Relay S A} {b : A} (w : Way m b) {x : Σ y : S.Y, S.Act y}
 
 /-- the group's acts on a play that begins with the moves of members.
 
+* `[DecidableEq I]`: equality in `I` can be decided
+* `w`: a way through the move
 * `S`, `A`, `O`, `K`: as in `tree` (implicit)
 * `I`, `ag`, `G`: the members, the owners of the labels and the group
 * `u`: what follows each act of the player
@@ -200,6 +205,8 @@ variable [Field K] (ε : Responsibility.Event O) [DecidablePred ε]
 /-- **the likelihood in the tree in which the members move** is that after the act of the player
 that their plans amount to.
 
+* `[DecidableEq I]`, `[Field K]`, `[DecidablePred ε]`: equality in `I` can be decided; `K` is a
+  field; it can be decided whether `ε` holds
 * `S`, `A`, `O`, `K`: as in `tree` (implicit)
 * `I`, `ag`, `G`: the members, the owners of the labels and the group
 * `ε`: the undesired outcomes, a decidable set
@@ -249,6 +256,7 @@ def carried (c : ∀ y, Relay S (S'.Act y)) (g : O' → O) : GTree S' O' K → G
 
 /-- a way to resolve what is ambiguous, seen in the tree of the members.
 
+* `t`: the second tree
 * `S`, `S'`, `O`, `O'`, `K`, `c`, `g`: as in `carried`
 * the unnamed arguments: the tree of the coarser model and a resolution of it
 
@@ -309,6 +317,11 @@ variable [Field K] {c : ∀ y, Relay S (S'.Act y)}
 /-- **The likelihood of the undesired outcomes under plans of the members is that under the plan of
 the player that they amount to**, in the tree of the player.
 
+* `[DecidableEq I]`, `[DecidableEq I']`, `[Field K]`, `[DecidablePred ε]`: equality in `I` can be
+  decided; equality in `I'` can be decided; `K` is a field; it can be decided whether `ε` holds
+* `t`: the second tree
+* `r`: a resolution of the tree
+* `h`: `Entity.OwnersFit c ag G ag' C`
 * `S`, `S'`, `O`, `O'`, `K`: as in `carried` (implicit)
 * `c`: how the acts are carried out (implicit), `h`: the owners fit
 * `I`, `ag`, `G`, `I'`, `ag'`, `C`: the players, the owners and the group in the two models
@@ -347,6 +360,7 @@ end Like
 
 /-- **The play of the members** for a play of the player, or for another position of its tree.
 
+* `t`: the second tree (implicit)
 * `S`, `S'`, `O`, `O'`, `K`: as in `carried` (implicit)
 * `c`, `g`: how the acts are carried out, and the outcomes of the finer model
 * `ways`: a way to carry out every act
@@ -364,6 +378,12 @@ def play (c : ∀ y, Relay S (S'.Act y)) (g : O' → O) (ways : ∀ y b, (c y).W
 /-- **The acts of the members on their play**: every act of the player is replaced by the acts that
 carry it out.
 
+* `[DecidableEq I]`, `[DecidableEq I']`: equality in `I` can be decided; equality in `I'` can be
+  decided
+* `ways`: a way to carry out every act
+* `t`: the second tree (implicit)
+* `q`: a path in the tree
+* `h`: `Entity.OwnersFit c ag G ag' C`
 * `S`, `S'`, `O`, `O'`, `K`: as in `carried` (implicit)
 * `c`: how the acts are carried out (implicit), `h`: the owners fit
 * `I`, `ag`, `G`, `I'`, `ag'`, `C`: the players, the owners and the group in the two models

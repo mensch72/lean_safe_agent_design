@@ -59,6 +59,9 @@ def AxiomTransferMoment (L : LongMetric) : Prop :=
 /-- a change of two lives in one situation: first over the humans, the value rises if the sum of the
 two terms falls there.
 
+* `S`: the situations (implicit)
+* `hμ`, `hs`, `ha`, `hb`: `μ.Ok`; `μ.Meets s₀`; `0 < a`; `0 < b`
+* `hm`: `Lives.PosNumbers m`
 * `p`: the numbers
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 * `s₀`: the situation (implicit), `hs`: it is met
@@ -157,6 +160,7 @@ theorem eq_one_of_steps {e h h' c : ℝ} (he : 0 < e) (hh : 0 < h) (hh' : 0 < h'
 outweighs a fixed loss, whatever the two humans have in the other situation, the exponents agree.
 For, the same gain counts more or less, depending on how the life is otherwise.
 
+* `hu`, `hv`: `u' < u`; `v < v'`
 * `L`, `ξ`, `ζ`, `μ`: the metric, the exponents and the world (implicit)
 * `hL`: the metric is by lives there
 * `hξ`, `hζ`: the exponents are positive
@@ -268,6 +272,7 @@ theorem AxiomWeakerFirst.same {g : ℝ} {L L' : LongMetric} (h : AxiomWeakerFirs
 
 /-- a gain of `1/ξ` bits halves powerlessness, and so outweighs every loss.
 
+* `hξ`, `hg`, `hω`: `0 < ξ`; `1 ≤ ξ * g`; `0 < ω`
 * `ξ`, `g`: the exponent and the gain (implicit), `hξ`: positive, `hg`: at least `1/ξ`
 * `ω`: the number of humans in each group (implicit), `hω`: positive
 * `x`, `x'`, `y`, `y'`: the powers before and after (implicit)
@@ -293,6 +298,8 @@ theorem weaker_first_lt {ξ g ω x x' y y' : ℝ} (hξ : 0 < ξ) (hg : 1 ≤ ξ 
 /-- if one situation lasts for ever, all three orders are the step over the humans, up to a
 constant.
 
+* `S`: the situations (implicit)
+* `hm`: `Pool.Peopled m`
 * `p`: the numbers
 * `s`, `m`: the situation and the population (implicit), `hm`: somebody is there
 
@@ -314,6 +321,7 @@ theorem orders_stay (p : Exps) (s : S) {m : Population (S → ℝ)} (hm : People
 
 /-- **A smaller gain than `1/ξ` bits does not outweigh every loss.**
 
+* `hξ`: `0 < ξ`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `g`: the size of the gain (implicit)
 * `h`: whenever `y` rises by at least `g` to `y'`, and `x` falls to `x'`, not below `y'`, the sum of
@@ -342,6 +350,7 @@ theorem one_le_of_gain {ξ g : ℝ} (hξ : 0 < ξ) (h : ∀ x x' y y' : ℝ, y <
 
 /-- in any of the three orders `AxiomWeakerFirst g` needs a gain of at least `1/ξ` bits.
 
+* `hξ`: `0 < ξ`
 * `ξ`, `C`: the exponent over the humans and a constant (implicit), `hξ`: positive
 * `L`: the metric (implicit)
 * `hL`: in the world with one situation it is the step over the humans plus `C`

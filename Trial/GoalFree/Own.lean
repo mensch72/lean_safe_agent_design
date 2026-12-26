@@ -42,6 +42,7 @@ namespace GoalFree
 
 /-- the discounted greatest chance of an outcome is not negative.
 
+* `hS`: `S.Ok`
 * `r`: the rate at which later outcomes count less
 * `S`: the situation, with `hS`: its laws
 * `y`: the outcome
@@ -53,6 +54,7 @@ theorem chance_nonneg (r : ℝ) {S : Situation} (hS : S.Ok) (y : S.Out) :
 
 /-- **the count is positive**, since each plan brings about some outcome.
 
+* `hS`: `S.Ok`
 * `ζ`, `r`: the exponent and the rate, any reals
 * `S`: the situation, with `hS`: its laws
 
@@ -88,6 +90,8 @@ theorem value_sure (ζ r a δ : ℝ) :
 
 /-- **outcomes that no plan can bring about do not change the count.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate
 * `S`: the situation
@@ -109,6 +113,7 @@ theorem value_idle {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) (S : Situation) {Ω : Typ
 
 /-- the greatest chance of a pair of outcomes is the product of the two greatest chances.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the situations, with `hS`, `hT`: their laws
 * `y`, `z`: an outcome of the first and one of the second
 
@@ -125,6 +130,7 @@ theorem reach_andThen {S T : Situation} (hS : S.Ok) (hT : T.Ok) (y : S.Out) (z :
 
 /-- **the count of two situations, one after the other, is the product of the counts.**
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `ζ`, `r`: the exponent and the rate
 * `S`, `T`: the situations, with `hS`, `hT`: their laws
 
@@ -150,6 +156,8 @@ theorem value_andThen (ζ r : ℝ) {S T : Situation} (hS : S.Ok) (hT : T.Ok) :
 /-- the greatest chance of an outcome after a lot is the chance of the result of the lot times the
 greatest chance in the situation that it brings.
 
+* `[Fintype C]`: `C` is finite
+* `h0`: `∀ (c : C), 0 ≤ γ c`
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: the chance of each result, with `h0`: not negative
 * `S`: the situation after each result
@@ -171,6 +179,8 @@ theorem reach_lot {C : Type} [Fintype C] {γ : C → ℝ} (h0 : ∀ c, 0 ≤ γ 
 
 /-- **the count after a lot that is seen is the mean of the counts.**
 
+* `[Fintype C]`: `C` is finite
+* `h0`, `hS`: `∀ (c : C), 0 < γ c`; `∀ (c : C), (S c).Ok`
 * `ζ`, `r`: the exponent and the rate
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: the chance of each result, with `h0`: positive
@@ -197,6 +207,7 @@ theorem value_lot (ζ r : ℝ) {C : Type} [Fintype C] {γ : C → ℝ} {S : C �
 
 /-- **the count of the choice between two separate situations is the sum of the counts.**
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `ζ`, `r`: the exponent and the rate
 * `S`, `T`: the situations, with `hS`, `hT`: their laws
 
@@ -236,6 +247,7 @@ theorem reach_coin {S T : Situation} :
 /-- **the count with a fair lot in the place of the choice is `2^(−ζ)` times the sum**: each
 greatest chance is halved, and no volume changes.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `ζ`, `r`: the exponent and the rate
 * `S`, `T`: the situations, with `hS`, `hT`: their laws
 
@@ -264,6 +276,7 @@ theorem value_coin (ζ r : ℝ) {S T : Situation} (hS : S.Ok) (hT : T.Ok) :
 
 /-- if each plan of a menu is a mixture of plans of another, no greatest chance is above the other.
 
+* `h`: `M.Within L`
 * `Ω`: the outcomes (implicit)
 * `M`, `L`: the menus, with `h`: each plan of `M` is a mixture of plans of `L`
 * `y`: the outcome
@@ -279,6 +292,8 @@ theorem reach_within_le {Ω : Type} {M L : Menu Ω} (h : M.Within L) (y : Ω) :
 
 /-- **if each plan of a menu is a mixture of plans of another, its count is at most the other.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hv`, `hM`, `h`: `0 ≤ ζ`; `∀ (y : Ω), 0 < v y`; `M.Ok`; `M.Within L`
 * `ζ`: the exponent, with `hζ`: not negative
 * `r`: the rate
 * `Ω`: the outcomes, finitely many (implicit)
@@ -297,6 +312,8 @@ theorem value_within_le {ζ : ℝ} (hζ : 0 ≤ ζ) (r : ℝ) {Ω : Type} [Finty
 
 /-- the greatest chance of an outcome together with a case is at most that of the outcome.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu on the outcomes together with the case, with `hM`: its laws are probability laws
 * `y`, `b`: the outcome and the case
@@ -310,6 +327,8 @@ theorem reach_told_le {Ω : Type} [Fintype Ω] {M : Menu (Ω × Bool)} (hM : M.O
 /-- **to be told in addition which of two cases occurred raises the count at most by the factor
 `2^ζ`**, if the cases halve the volumes.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hv`, `hM`: `0 ≤ ζ`; `∀ (y : Ω), 0 < v y`; `M.Ok`
 * `ζ`: the exponent, with `hζ`: not negative
 * `r`: the rate
 * `Ω`: the outcomes, finitely many (implicit)
@@ -341,6 +360,8 @@ theorem value_told_le {ζ : ℝ} (hζ : 0 ≤ ζ) (r : ℝ) {Ω : Type} [Fintype
 /-- after a change that nobody steers, the discounted greatest chance of a new outcome is at most
 the sum of those of the old outcomes, each times the chance that it leads there.
 
+* `hr`, `hS`, `h0`, `hd`: `0 ≤ r`; `S.Ok`; `∀ (y : S.Out) (z : Ω), 0 ≤ κ y z`; `∀ (y : S.Out) (z :
+  Ω), κ y z ≠ 0 → S.delay y ≤ d z`
 * `r`: the rate, with `hr`: not negative
 * `S`: the situation, with `hS`: its laws
 * `Ω`: the new outcomes, finitely many (implicit)
@@ -370,6 +391,9 @@ theorem chance_noise_le {r : ℝ} (hr : 0 ≤ r) {S : Situation} (hS : S.Ok) {Ω
 /-- **a change of the outcome that nobody steers does not raise the count**, if `ζ ≥ 1`, `r ≥ 0`,
 and nothing comes earlier after it.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hr`, `hS`, `hκ`: `1 ≤ ζ`; `0 ≤ r`; `S.Ok`; `Pool.IsChannel κ`
+* `hd`: `∀ (y : S.Out) (z : Ω), κ y z ≠ 0 → S.delay y ≤ d z`
 * `ζ`: the exponent, with `hζ`: at least 1
 * `r`: the rate, with `hr`: not negative
 * `S`: the situation, with `hS`: its laws
@@ -404,6 +428,7 @@ theorem value_noise_le {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) {S : Situati
 
 /-- **the count after all outcomes are merged into one.**
 
+* `hS`: `S.Ok`
 * `ζ`, `r`: the exponent and the rate
 * `S`: the situation, with `hS`: its laws
 * `δ`: the delay of the merged outcome
@@ -428,6 +453,7 @@ theorem value_merge (ζ r : ℝ) {S : Situation} (hS : S.Ok) (δ : ℝ) :
 
 /-- **on the scale `x ↦ 2^(ζ x)` power is the count.**
 
+* `hζ`, `hS`: `0 < ζ`; `S.Ok`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate
 * `S`: the situation, with `hS`: its laws
@@ -440,6 +466,7 @@ theorem two_rpow_power {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {S : Situation} (hS :
 
 /-- power compares two situations as the counts do.
 
+* `hζ`, `hS`, `hT`: `0 < ζ`; `S.Ok`; `T.Ok`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate
 * `S`, `T`: the situations, with `hS`, `hT`: their laws
@@ -452,6 +479,7 @@ theorem power_le_iff {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {S T : Situation} (hS :
 
 /-- **the power of one sure outcome.**
 
+* `hζ`, `ha`: `0 < ζ`; `0 < a`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate
 * `a`: the volume, with `ha`: positive
@@ -471,6 +499,7 @@ theorem power_sure {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {a : ℝ} (ha : 0 < a) (�
 
 /-- **the first axiom holds for `ζ ≥ 1` and `r ≥ 0`.**
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
 * `ζ`: the exponent, with `hζ`: at least 1
 * `r`: the rate, with `hr`: not negative
 
@@ -481,6 +510,7 @@ theorem power_unsteered {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) : AxiomUnst
 
 /-- **what no plan can bring about does not matter**, for every `ζ > 0` and every `r`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate, any real
 
@@ -491,6 +521,7 @@ theorem power_outOfReach {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) : AxiomOutOfReach (
 /-- **one sure outcome of volume 1 that comes at once gives the power 0**, for every `ζ > 0` and
 every `r`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate, any real
 
@@ -502,6 +533,7 @@ theorem power_sureWorld {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) : AxiomSureWorld (po
 /-- **to be told which of two cases occurred adds at most one bit**, for every `ζ > 0` and every
 `r`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate, any real
 
@@ -522,6 +554,7 @@ theorem power_oneBitTold {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) : AxiomOneBitTold (
 
 /-- **the other four axioms of the list hold for every `ζ > 0` and every `r`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate, any real
 
@@ -551,6 +584,7 @@ theorem power_rest {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) : AxiomMorePlans (power �
 /-- **the first axiom holds exactly for `ζ ≥ 1` and `r ≥ 0`.** For `ζ < 1` power rises if a sure
 outcome is merged with one out of reach; for `r < 0` it rises if a sure outcome is delayed.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate, any real
 
@@ -590,6 +624,7 @@ theorem unsteered_iff {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
 
 /-- **the individual power of the published note meets all five axioms** for `ζ ≥ 1`, `r ≥ 0`.
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
 * `ζ`: the exponent, with `hζ`: at least 1
 * `r`: the rate, with `hr`: not negative
 
@@ -601,6 +636,7 @@ theorem power_axioms {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) : GoalFreeAxio
 /-- **among the exponents `ζ > 0` and all rates, the five axioms hold exactly for `ζ ≥ 1`,
 `r ≥ 0`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate, any real
 
@@ -631,6 +667,7 @@ def AxiomSooner (X : Situation → ℝ) : Prop :=
 
 /-- **a smaller target gives more power exactly for `ζ > 1`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate, any real
 
@@ -653,6 +690,7 @@ theorem smallTarget_iff {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
 
 /-- **a later outcome gives less power exactly for `r > 0`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate, any real
 

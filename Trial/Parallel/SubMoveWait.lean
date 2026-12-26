@@ -72,6 +72,7 @@ noncomputable def tq : Q → ℝ
 
 /-- **The event time of component 1**: 1 at every state.
 
+* `_s`: an element of `parSGSubWaitCounter.Q`
 * `s`: the state
 
 The result is the event time 1. -/

@@ -73,6 +73,7 @@ theorem steerAtt_discounted (ζ : ℝ) (hζ : ζ ≠ 0) (γ : ℝ) (hγ : 0 < γ
 
 /-- the capabilities of a list of events are `≥ 0`.
 
+* `x`: a number
 * `Str`, `Ω`: the strategies and the outcomes of `s`
 * `s`: the setting
 * `hs`: the hypothesis that `s` satisfies its laws at the outcomes that occur

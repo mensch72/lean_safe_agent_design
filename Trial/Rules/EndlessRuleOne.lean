@@ -10,15 +10,17 @@ all moves from a situation take the same time `d`, the recursion for `V_L` reads
   `V_L(s) = 2^(−η P(s)) κ(d) + e^(−ω d) ∑_a π(a) x_a`,
 
 and `∑_a π(a) x_a = (∑_a x_a^(1−b)) / (∑_a x_a^(−b))` with `b = β/η`. For `0 ≤ b ≤ 1` this mean
-grows with each `x_a`, because the numerator does and the denominator falls (`tilted_le`). So two
+grows with each `x_a`: the numerator does not fall, the denominator does not grow, and one of the
+two changes (`tilted_le` has the bound that the proof uses). So two
 solutions cannot differ by a factor: the time of the move adds the same number to both
 (`Steady.eq_of_same`).
 
 * **`Steady.eq_of_same`**: if `β ≤ η`, if all moves from a situation take the same time, and if two
   consistent policies give the humans the same power, then they are the same policy.
 * **`steady_exactly_one`**: exactly one policy is consistent if `β ≤ η`, if all moves from a
-  situation take the same time, and if the robot's action makes no difference to what a human can
-  reach with the move (`NoHand`).
+  situation take the same time, not 0 (`SameTime`), if the robot's action makes no difference to
+  what a human can reach with the move (`NoHand`), and if the weighted numbers of goals are finite
+  under every policy.
 
 `Trial/Rules/EndlessRuleThree.lean` shows that `β ≤ η` cannot be left out: for all greater `β` there
 are data of this kind with three consistent policies.
@@ -37,6 +39,7 @@ variable {N : OpenHier H A Ar ι St} {F : Finset (Sit ι St)}
 
 /-- **The mean under the rule as a quotient of two sums.**
 
+* `X`: the actions (implicit)
 * `l`: the menu
 * `b`: the exponent
 * `x`, `hx`: positive numbers
@@ -53,6 +56,7 @@ theorem tilted_eq {X : Type} {l : Finset X} (b : ℝ) {x : X → ℝ} (hx : ∀ 
 /-- **The mean under the rule grows with each value** if `0 ≤ b ≤ 1`; and a common factor may be
 taken out.
 
+* `X`: the actions (implicit)
 * `l`, `hl`: the menu, which is not empty
 * `b`, `h0`, `h1`: the exponent
 * `c`, `hc`: the factor
@@ -96,6 +100,8 @@ theorem tilted_le {X : Type} {l : Finset X} (hl : l.Nonempty) {b c : ℝ} (h0 : 
 
 /-- **All moves from a situation take the same time**, and this time is positive.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`, `F`: the data, and the set of situations
 
 The result is a proposition. -/
@@ -106,6 +112,10 @@ def SameTime (N : OpenHier H A Ar ι St) (F : Finset (Sit ι St)) : Prop :=
 
 /-- Then time runs on.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
+* `F`: a finite set of situations (implicit)
 * `hS`: the signs of the data
 * `h`: all moves from a situation take the same time
 
@@ -119,6 +129,12 @@ theorem SameTime.timeRuns (hS : N.Sound) (h : N.SameTime F) : N.TimeRuns F :=
 /-- **The value before a move** if all moves take the same time: what the time adds, and the
 discounted mean under the rule.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
+* `N`: the open hierarchy of models (implicit)
+* `hS`: the signs of the data
+* `hm`: `N.Moves (ix :: up)`
 * `V`, `W`: the numbers of the metric
 * `p`: the policy
 * `ix`, `up`: the situation
@@ -156,6 +172,11 @@ theorem low_same [Fintype H] {V : H → Sit ι St → ℝ} {W : Sit ι St → �
 above 1 is not reached: if the later values are at most `c` times as great, the value before the
 move is less than `c` times as great.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
+* `N`: the open hierarchy of models (implicit)
+* `F`: a finite set of situations (implicit)
 * `hS`, `hF`: the signs of the data; no play leaves the set
 * `h0`, `h1`, `h2`: `0 ≤ β ≤ η` and `0 < η`
 * `hT`: all moves from a situation take the same time
@@ -213,6 +234,11 @@ theorem rule_step_lt [Fintype H] (hS : N.Sound) (hF : N.StaysIn F) (h0 : 0 ≤ N
 /-- **Two consistent policies that give the humans the same power are the same**, if `β ≤ η` and all
 moves from a situation take the same time.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
+* `N`: the open hierarchy of models (implicit)
+* `F`: a finite set of situations (implicit)
 * `hH`, `hS`, `hF`: hand-overs lower the rank; the signs of the data; no play leaves the set
 * `h0`, `h1`, `h2`: `0 ≤ β ≤ η` and `0 < η`
 * `hT`: all moves from a situation take the same time
@@ -265,6 +291,8 @@ theorem Steady.eq_of_same [Fintype H] (hH : N.base.HandLaw) (hS : N.Sound) (hF :
 /-- **The robot has no hand in what a human can reach**: the discounted chance of a waypoint, for a
 human who aims at it, is the same for all actions of the robot.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`, `F`: the data, and the set of situations
 
 The result is a proposition. -/
@@ -277,6 +305,10 @@ def NoHand (N : OpenHier H A Ar ι St) (F : Finset (Sit ι St)) : Prop :=
 
 /-- Then the weighted numbers of goals do not depend on the policy.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
+* `F`: a finite set of situations (implicit)
 * `h`: the robot has no hand in what a human can reach
 * `hm`: the robot has some action wherever it chooses
 * `p`, `p'`, `hp`, `hp'`: two policies that give laws on the menus
@@ -306,6 +338,11 @@ theorem CountsOn.of_noHand (h : N.NoHand F) (hm : ∀ s ∈ F, N.Moves s → (N.
 
 /-- **Exactly one policy is consistent with the note's rule** where situations recur, if
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Fintype H]`, `[Finite Ar]`: `H` is finite; `Ar` is finite
+* `N`: the open hierarchy of models (implicit)
+* `F`: a finite set of situations (implicit)
 * `h0`, `h1`, `h2`: `0 ≤ β ≤ η` and `0 < η`;
 * `hT`: all moves from a situation take the same time;
 * `hN`: the robot has no hand in what a human can reach with the move;

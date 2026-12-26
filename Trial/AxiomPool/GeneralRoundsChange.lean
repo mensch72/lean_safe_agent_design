@@ -34,6 +34,7 @@ inductive GameForm : Type 1
   | stop : GameForm
   /-- one round.
 
+  * `[Fintype B]`, `[Nonempty B]`, `[Fintype Y]`: `B` is finite; `B` is not empty; `Y` is finite
   * `B`: the options, finite and not empty
   * `Y`: the landings, finitely many
   * `w`: the volumes
@@ -54,7 +55,9 @@ def Chances : GameForm → Type
 
 /-- **the game with a given form and given chances.**
 
-The arguments are the form and the chances; the result is a game. -/
+The arguments are the form and the chances; the result is a game.
+
+* `F`: the form -/
 def tree : (F : GameForm) → F.Chances → Tree
   | .stop, _ => .stop
   | @round _ Y _ _ _ w d next, κ => .round Y (acts κ.1) w d fun y => (next y).tree (κ.2 y)
@@ -62,6 +65,7 @@ def tree : (F : GameForm) → F.Chances → Tree
 /-- **two games of the same form have chances that differ by little**: in every round and for every
 option the probabilities differ by at most `ε` in total.
 
+* `F`: the form
 * `ε`: the bound
 * the other arguments are the form and the chances of the two games
 
@@ -73,6 +77,7 @@ def Near (ε : ℝ) : (F : GameForm) → F.Chances → F.Chances → Prop
 
 /-- the relation is symmetric.
 
+* `h`: `Pool.GameForm.Near ε F κ κ'`
 * `ε`: the bound (implicit)
 * `F`: the form
 * `κ`, `κ'`: the chances (implicit), with `h`: they differ by little
@@ -99,6 +104,7 @@ theorem exists_form (T : Tree) : ∃ (F : GameForm) (κ : F.Chances), F.tree κ 
 
 /-- **the count of a game changes at most in proportion to its chances**, for `ζ ≥ 1`.
 
+* `hζ`: `1 ≤ ζ`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `r`: the discount rate
 * `F`: the form
@@ -176,6 +182,7 @@ def AxiomProportionRounds (X : Tree → ℝ) : Prop := ∀ F : GameForm, ∃ L :
 
 /-- **the axiom for games implies the one for one round.**
 
+* `H`, `hr`: `Pool.AxiomProportionRounds X`; `0 ≤ r`
 * `X`: the metric on games (implicit), with `H`: it meets the axiom
 * `r`: the discount rate (implicit), with `hr`: not negative
 
@@ -189,6 +196,7 @@ theorem AxiomProportionRounds.oneRound {X : Tree → ℝ} (H : AxiomProportionRo
 
 /-- **the note's metric changes in proportion to the chances of a game exactly for `ζ ≥ 1`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate
 

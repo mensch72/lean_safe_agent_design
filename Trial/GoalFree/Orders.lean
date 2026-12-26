@@ -55,6 +55,7 @@ noncomputable def orderValue (α ζ r : ℝ) (S : Situation) : ℝ :=
 
 /-- no chance of an outcome is negative.
 
+* `hS`: `S.Ok`
 * `S`: the situation (implicit), with `hS`: its laws hold
 * `y`: the outcome
 * `i`: the plan
@@ -65,6 +66,7 @@ theorem law_nonneg {S : Situation} (hS : S.Ok) (y : S.Out) (i : S.menu.Opt) :
 
 /-- the discounted mean of the chances of an outcome is not negative.
 
+* `hS`, `hp`: `S.Ok`; `∀ (i : S.menu.Opt), 0 ≤ p i`
 * `α`, `r`: the order and the discount rate (implicit)
 * `S`: the situation (implicit), with `hS`: its laws hold
 * `p`: the weights of the plans (implicit), with `hp`: none is negative
@@ -78,6 +80,7 @@ theorem orderTerm_nonneg {α r : ℝ} {S : Situation} (hS : S.Ok) {p : S.menu.Op
 
 /-- the sum is not negative.
 
+* `hS`, `hp`: `S.Ok`; `∀ (i : S.menu.Opt), 0 ≤ p i`
 * `α`, `ζ`, `r`: the order, the exponent and the discount rate (implicit)
 * `S`: the situation (implicit), with `hS`: its laws hold
 * `p`: the weights of the plans (implicit), with `hp`: none is negative
@@ -90,6 +93,7 @@ theorem orderSum_nonneg {α ζ r : ℝ} {S : Situation} (hS : S.Ok) {p : S.menu.
 
 /-- the sum is positive if the weights are a law.
 
+* `hS`, `hp`: `S.Ok`; `GoalFree.IsLaw p`
 * `α`, `ζ`, `r`: the order, the exponent and the discount rate (implicit)
 * `S`: the situation (implicit), with `hS`: its laws hold
 * `p`: the chances of the plans (implicit), with `hp`: a law
@@ -109,6 +113,7 @@ theorem orderSum_pos {α ζ r : ℝ} {S : Situation} (hS : S.Ok) {p : S.menu.Opt
 
 /-- some law on the plans gives the greatest sum.
 
+* `hα`, `hζ`: `0 < α`; `0 ≤ ζ`
 * `α`, `ζ`: the order and the exponent (implicit), with `hα`, `hζ`: positive, and not negative
 * `r`: the discount rate
 * `S`: the situation
@@ -128,6 +133,7 @@ theorem exists_orderMax {α ζ : ℝ} (hα : 0 < α) (hζ : 0 ≤ ζ) (r : ℝ) 
 
 /-- no law on the plans gives more than the greatest sum.
 
+* `hα`, `hζ`, `hp`: `0 < α`; `0 ≤ ζ`; `GoalFree.IsLaw p`
 * `α`, `ζ`: the order and the exponent (implicit), with `hα`, `hζ`: positive, and not negative
 * `r`: the discount rate
 * `S`: the situation (implicit)
@@ -142,6 +148,7 @@ theorem orderSum_le {α ζ : ℝ} (hα : 0 < α) (hζ : 0 ≤ ζ) (r : ℝ) {S :
 
 /-- a bound of all sums is a bound of the greatest one.
 
+* `h`: `∀ (p : S.menu.Opt → ℝ), GoalFree.IsLaw p → GoalFree.orderSum α ζ r S p ≤ b`
 * `α`, `ζ`, `r`: the order, the exponent and the discount rate
 * `S`: the situation (implicit)
 * `b`: the bound (implicit), with `h`: it holds for each law on the plans
@@ -154,6 +161,7 @@ theorem orderValue_le (α ζ r : ℝ) {S : Situation} {b : ℝ}
 
 /-- the greatest sum is attained.
 
+* `hα`, `hζ`: `0 < α`; `0 ≤ ζ`
 * `α`, `ζ`: the order and the exponent (implicit), with `hα`, `hζ`: positive, and not negative
 * `r`: the discount rate
 * `S`: the situation
@@ -166,6 +174,7 @@ theorem exists_orderValue {α ζ : ℝ} (hα : 0 < α) (hζ : 0 ≤ ζ) (r : ℝ
 
 /-- the greatest sum is positive.
 
+* `hα`, `hζ`, `hS`: `0 < α`; `0 ≤ ζ`; `S.Ok`
 * `α`, `ζ`: the order and the exponent (implicit), with `hα`, `hζ`: positive, and not negative
 * `r`: the discount rate
 * `S`: the situation (implicit), with `hS`: its laws hold
@@ -181,6 +190,10 @@ theorem orderValue_pos {α ζ : ℝ} (hα : 0 < α) (hζ : 0 ≤ ζ) (r : ℝ) {
 
 /-- what happens to the outcome later without influence does not raise the sum.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hα`, `hζ`, `hr`, `hS`: `1 ≤ α`; `1 ≤ ζ`; `0 ≤ r`; `S.Ok`
+* `hκ`, `hd`, `hp`: `Pool.IsChannel κ`; `∀ (y : S.Out) (z : Ω), κ y z ≠ 0 → S.delay y ≤ d z`; `∀ (i
+  : S.menu.Opt), 0 ≤ p i`
 * `α`, `ζ`, `r`: the order, the exponent and the discount rate (implicit), with `hα`, `hζ`, `hr`: at
   least 1, 1 and 0
 * `S`: the situation (implicit), with `hS`: its laws hold
@@ -241,6 +254,9 @@ theorem orderSum_noise_le {α ζ r : ℝ} (hα : 1 ≤ α) (hζ : 1 ≤ ζ) (hr 
 
 /-- plans that are mixtures of the plans of another menu do not give a greater value.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hα`, `hζ`, `hv`, `hM`: `1 ≤ α`; `0 ≤ ζ`; `∀ (y : Ω), 0 < v y`; `M.Ok`
+* `hL`, `h`: `L.Ok`; `M.Within L`
 * `α`, `ζ`: the order and the exponent (implicit), with `hα`, `hζ`: at least 1 and 0
 * `r`: the discount rate
 * `Ω`: the outcomes, finitely many (implicit)
@@ -273,6 +289,8 @@ open Classical in
 /-- the sum over two situations, one after the other, if the later plan is drawn with chances `q_y`
 that may depend on the first outcome `y`.
 
+* `hS`, `hT`, `hp`, `hq`: `S.Ok`; `T.Ok`; `∀ (i : S.menu.Opt), 0 ≤ p i`; `∀ (y : S.Out) (j :
+  T.menu.Opt), 0 ≤ q y j`
 * `α`, `ζ`, `r`: the order, the exponent and the discount rate
 * `S`, `T`: the two situations (implicit), with `hS`, `hT`: their laws hold
 * `P`: the weights of the plans for both (implicit)
@@ -323,6 +341,7 @@ theorem orderSum_andThen (α ζ r : ℝ) {S T : Situation} (hS : S.Ok) (hT : T.O
 open Classical in
 /-- over two separate situations, one after the other, the greatest sums multiply.
 
+* `hα`, `hζ`, `hS`, `hT`: `0 < α`; `0 ≤ ζ`; `S.Ok`; `T.Ok`
 * `α`, `ζ`: the order and the exponent (implicit), with `hα`, `hζ`: positive, and not negative
 * `r`: the discount rate
 * `S`, `T`: the two situations (implicit), with `hS`, `hT`: their laws hold
@@ -385,6 +404,9 @@ theorem orderValue_andThen {α ζ : ℝ} (hα : 0 < α) (hζ : 0 ≤ ζ) (r : �
 open Classical in
 /-- the sum over a lot that is seen is the mean of the sums.
 
+* `[Fintype C]`: `C` is finite
+* `hα`, `h0`, `hS`, `hp`: `0 < α`; `∀ (c : C), 0 < γ c`; `∀ (c : C), (S c).Ok`; `∀ (c : C) (i : (S
+  c).menu.Opt), 0 ≤ p c i`
 * `α`: the order (implicit), with `hα`: positive
 * `ζ`, `r`: the exponent and the discount rate
 * `C`: the results of the lot, finitely many (implicit)
@@ -423,6 +445,8 @@ theorem orderSum_lot {α : ℝ} (hα : 0 < α) (ζ r : ℝ) {C : Type} [Fintype 
 open Classical in
 /-- after a lot that is seen the greatest sum is the mean of the greatest sums.
 
+* `[Fintype C]`: `C` is finite
+* `hα`, `hζ`, `h0`, `hS`: `0 < α`; `0 ≤ ζ`; `∀ (c : C), 0 < γ c`; `∀ (c : C), (S c).Ok`
 * `α`, `ζ`: the order and the exponent (implicit), with `hα`, `hζ`: positive, and not negative
 * `r`: the discount rate
 * `C`: the results of the lot, finitely many (implicit)
@@ -450,6 +474,7 @@ theorem orderValue_lot {α ζ : ℝ} (hα : 0 < α) (hζ : 0 ≤ ζ) (r : ℝ) {
 /-- **every positive multiple of `log₂` of the greatest sum meets the four axioms that individual
 power and Klyubin's empowerment share.**
 
+* `hα`, `hζ`, `hr`, `hk`: `1 ≤ α`; `1 ≤ ζ`; `0 ≤ r`; `0 < k`
 * `α`: the order (implicit), with `hα`: at least 1
 * `ζ`: the exponent of the chances (implicit), with `hζ`: at least 1
 * `r`: the discount rate (implicit), with `hr`: at least 0

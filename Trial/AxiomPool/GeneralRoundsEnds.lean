@@ -31,6 +31,7 @@ namespace Pool
 
 /-- **the version that counts complete plays, as one choice of a plan.**
 
+* `hT`: `T.Ok`
 * `ζ`, `r`: the exponent and the discount rate
 * `T`: the game (implicit), with `hT`: in order
 
@@ -43,6 +44,7 @@ theorem playsPower_eq (ζ r : ℝ) {T : Tree} (hT : T.Ok) : T.atOnce.power ζ r 
 /-- **if nothing is random in a game, nothing is random in the choice of a plan**: each plan leads
 to one complete play for sure.
 
+* `hs`: `T.Sure`
 * `T`: the game (implicit), with `hs`: nothing is random
 
 The result is the property of the menu of plans. -/
@@ -61,6 +63,7 @@ theorem menu_certain {T : Tree} (hs : T.Sure) : T.menu.Certain := by
 /-- if every landing has a volume with a property that 1 has and products keep, so has every
 complete play.
 
+* `h1`, `hm`, `hv`: `P 1`; `∀ (a b : ℝ), P a → P b → P (a * b)`; `Pool.Tree.Every (fun v x ↦ P v) T`
 * `P`: the property (implicit), with `h1`: 1 has it, `hm`: products keep it
 * `T`: the game (implicit), with `hv`: every landing has it
 * `x`: the complete play
@@ -74,6 +77,7 @@ theorem playVol_every {P : ℝ → Prop} (h1 : P 1) (hm : ∀ a b, P a → P b �
 
 /-- a free choice among sure landings has the same power as the choice among as many sure outcomes.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
 * `ζ`: the exponent
 * `r`: the discount rate
 * `B`: the landings, finite and not empty
@@ -94,6 +98,7 @@ theorem playsPower_hall (ζ r : ℝ) (B : Type) [Fintype B] [Nonempty B] :
 
 /-- **the version that counts complete plays meets the axioms on numbers of ends and of plans.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate
 
@@ -149,6 +154,7 @@ other version complete plays only. Whatever is counted in a game, they cannot bo
 two landings that come one after the other for sure are worth more than one for the first version,
 and the same for the second.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate
 * `N`: what is counted in a game, any function of the game
@@ -188,6 +194,7 @@ theorem no_common_number {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) (N : Tree → ℕ) 
 /-- **the version that counts complete plays does not tell the number of landings within reach**,
 each counted with the way to it.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate
 

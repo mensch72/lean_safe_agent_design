@@ -51,6 +51,8 @@ variable (D : Proposal n St Ar Ah Γ Θ)
 
 /-- **The least expected damage that the robot can still reach** by its later choices.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `h`: the damage; only its values at the end states are read
 
@@ -62,6 +64,8 @@ noncomputable def leastDamage (h : St → ℝ) : St → ℝ :=
 
 /-- **The expected damage if the robot follows `π`.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `h`: the damage; only its values at the end states are read
 * `π`: the robot's policy
@@ -72,6 +76,8 @@ noncomputable def meanDamage (h : St → ℝ) (π : St → FinDist ℝ Ar) : St 
 
 /-- **The expected rise of a function of the state** when the robot acts.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `Φ`: the function of the state
 * `s`: the state
@@ -86,6 +92,8 @@ noncomputable def riseOf (Φ : St → ℝ) (s : St) (a : Ar) : ℝ := D.after Φ
 for every policy, every start state, and every number of steps in which each play from there has
 ended.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `h`: the damage at the end states
 * `c`: the charge of each action at each state
@@ -98,6 +106,8 @@ def AddsUp (h : St → ℝ) (c : St → Ar → ℝ) : Prop :=
 
 /-- **At every state no charge is negative and some action is free.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `c`: the charge of each action at each state
 
@@ -108,6 +118,8 @@ def LeastFree (c : St → Ar → ℝ) : Prop :=
 
 /-- **What a given policy does is free on average**, at every state.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `π₀`: the policy with which the robot is compared
 * `c`: the charge of each action at each state
@@ -125,6 +137,8 @@ variable {D : Proposal n St Ar Ah Γ Θ}
 /-- For one harm the least expected damage is the least probability of harm, and the expected
 damage of a policy is its probability of harm.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `π`: the robot's policy
 
@@ -137,6 +151,8 @@ theorem leastHarm_eq (π : St → FinDist ℝ Ar) :
 /-- **The first reading is the rise of the least expected damage**, for the damage that is 1 at the
 harmful end states and 0 at the others.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `π`, `s`, `a`: the policy (not read), the state and the action
 
@@ -148,6 +164,8 @@ theorem harmLeast_eq (π : St → FinDist ℝ Ar) (s : St) (a : Ar) :
 
 /-- At the end the least expected damage is the damage.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `h`: the damage
 * `s`, `hs`: a terminal state
@@ -160,6 +178,8 @@ theorem leastDamage_end (h : St → ℝ) {s : St} (hs : D.model.terminal s = tru
 
 /-- At the end the expected damage of a policy is the damage.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `h`: the damage
 * `π`: the robot's policy
@@ -173,6 +193,8 @@ theorem meanDamage_end (h : St → ℝ) (π : St → FinDist ℝ Ar) {s : St}
 
 /-- Before the end the least expected damage is the least expected value at the next state.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `h`: the damage
 * `s`, `hs`: a state that is not terminal
@@ -186,6 +208,8 @@ theorem leastDamage_step (hD : D.Ok) (h : St → ℝ) {s : St} (hs : D.model.ter
 
 /-- Before the end the expected damage of a policy is its mean at the next state.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `h`: the damage
 * `π`, `hπ`: a policy of the robot
@@ -202,6 +226,8 @@ theorem meanDamage_step (hD : D.Ok) (h : St → ℝ) {π : St → FinDist ℝ Ar
 
 /-- The mean after an action is additive.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `f`, `g`: two functions of the state
 * `s`, `a`: the state and the action
@@ -213,6 +239,8 @@ theorem after_add (f g : St → ℝ) (s : St) (a : Ar) :
 
 /-- The mean after an action respects a factor.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `f`: a function of the state
 * `c`: the factor
@@ -225,6 +253,8 @@ theorem after_mul (f : St → ℝ) (c : ℝ) (s : St) (a : Ar) :
 
 /-- A state whose rank is 0 is terminal.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `s`, `h`: a state of rank 0
 
@@ -244,6 +274,8 @@ theorem ended_of_rank (hD : D.Ok) {s : St} (h : D.model.rank s = 0) :
 at the start plus the expected sum of the charges, if the function is the damage at the end and the
 charges are its rises.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `h`: the damage
 * `Φ`, `hΦ`: a function of the state that is the damage at the end states
@@ -289,6 +321,8 @@ theorem meanDamage_eq_sum (hD : D.Ok) {h Φ : St → ℝ}
 /-- **A charge adds up if and only if it is the rise of a function of the state** that is equal to
 the damage at the end states.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `h`: the damage
 * `c`: the charge
@@ -337,6 +371,9 @@ theorem addsUp_iff (hD : D.Ok) (h : St → ℝ) (c : St → Ar → ℝ) :
 /-- A function of the state with the equations of the least expected damage is the least expected
 damage.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `s`: the state
 * `D`, `hD`: the data and their laws
 * `h`: the damage
 * `Φ`, `h1`, `h2`: a function that is the damage at the end, and before it the least expected value
@@ -359,6 +396,9 @@ theorem eq_leastDamage (hD : D.Ok) {h Φ : St → ℝ}
 /-- A function of the state with the equations of the expected damage of a policy is that expected
 damage.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `s`: the state
 * `D`, `hD`: the data and their laws
 * `h`: the damage
 * `π`, `hπ`: a policy of the robot
@@ -385,6 +425,8 @@ theorem eq_meanDamage (hD : D.Ok) {h Φ : St → ℝ} {π : St → FinDist ℝ A
 damage and leaves, at every state, no action with a negative charge and some action free: the rise
 of the least expected damage. For one harm it is the first reading (`harmLeast_eq`).
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `h`: the damage
 * `c`: the charge
@@ -418,6 +460,8 @@ theorem least_iff (hD : D.Ok) (h : St → ℝ) (c : St → Ar → ℝ) :
 /-- **Compared with a given policy.** Exactly one charge adds up to the damage and is free for `π₀`:
 the rise of the expected damage if the robot goes on with `π₀`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `h`: the damage
 * `π₀`, `hπ`: the policy with which the robot is compared
@@ -451,6 +495,8 @@ theorem default_iff (hD : D.Ok) (h : St → ℝ) {π₀ : St → FinDist ℝ Ar}
 
 /-- **No policy has a smaller expected damage.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `h`: the damage
 * `π`, `hπ`: a policy of the robot
@@ -473,6 +519,8 @@ theorem leastDamage_le (hD : D.Ok) (h : St → ℝ) {π : St → FinDist ℝ Ar}
 
 /-- **Some policy reaches the least expected damage**, at every state.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `h`: the damage
 
@@ -498,6 +546,8 @@ theorem leastDamage_reached (hD : D.Ok) (h : St → ℝ) :
 
 /-- A lower bound of the damage at the end is a lower bound of its expected value.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `h`: the damage
 * `m`, `hm`: a number that is at most the damage at every end state
@@ -522,6 +572,8 @@ theorem le_meanDamage (hD : D.Ok) {h : St → ℝ} {m : ℝ}
 
 /-- The least expected damage has the same lower bounds as the damage at the end.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `h`: the damage
 * `m`, `hm`: a number that is at most the damage at every end state
@@ -536,6 +588,8 @@ theorem le_leastDamage (hD : D.Ok) {h : St → ℝ} {m : ℝ}
 
 /-- The rise of the least expected damage is not negative.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `h`: the damage
 * `s`, `hs`: a state that is not terminal

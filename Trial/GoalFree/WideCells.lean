@@ -38,6 +38,7 @@ variable {Ω : Type*} [MeasurableSpace Ω]
 /-- **A finite description of a space of outcomes**: finitely many separate sets of outcomes, each
 measurable, with a positive and finite volume. They need not cover all outcomes.
 
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
 * `Ω`: the outcomes (implicit)
 * `v`: the volume, a measure on the outcomes
 * `T`: the sets, finitely many
@@ -55,6 +56,7 @@ structure IsCells (v : Measure Ω) (T : Finset (Set Ω)) : Prop where
 
 /-- **What one set of outcomes adds to the count**: `v(B)^(1−ζ) (sup_a q_a(B))^ζ`.
 
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
 * `Ω`: the outcomes (implicit)
 * `ζ`: the exponent
 * `v`: the volume
@@ -72,6 +74,9 @@ variable {ζ : ℝ} {v : Measure Ω} {ι : Type*} {q : ι → Measure Ω}
 /-- **The mean of a power is at least the power of the mean**, for a measure `w` with any finite
 mass: `w(Ω)^(1−ζ) (∫ F dw)^ζ ≤ ∫ F^ζ dw`.
 
+* `Ω`: the outcomes (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
+* `hζ`, `hF`, `h0`, `h1`: `1 ≤ ζ`; `AEMeasurable F w`; `w Set.univ ≠ 0`; `w Set.univ ≠ ⊤`
 * `ζ`: the exponent (implicit), with `hζ`: it is at least 1
 * `F`: a function on the outcomes (implicit), with `hF`: it is measurable
 * `w`: the measure (implicit), with `h0` and `h1`: its mass is not 0, and it is finite
@@ -99,6 +104,11 @@ theorem rpow_lintegral_le (hζ : 1 ≤ ζ) {w : Measure Ω} {F : Ω → ℝ≥0�
 
 /-- **One set adds at most the integral of `F^ζ` over it**, if `F` bounds the densities.
 
+* `Ω`, `ι`: the outcomes, the plans (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
+* `hζ`, `hF`, `hq`, `h0`: `1 ≤ ζ`; `AEMeasurable F v`; `∀ (a : ι), (q a) B ≤ ∫⁻ (y : Ω) in B, F y
+  ∂v`; `v B ≠ 0`
+* `h1`: `v B ≠ ⊤`
 * `ζ`: the exponent (implicit), with `hζ`: it is at least 1
 * `v`: the volume (implicit)
 * `q`: for each plan the measure of the outcome (implicit)
@@ -118,6 +128,10 @@ theorem cellTerm_le (hζ : 1 ≤ ζ) {F : Ω → ℝ≥0∞} (hF : AEMeasurable 
 
 /-- **No finite description gives more than the integral.**
 
+* `Ω`, `ι`: the outcomes, the plans (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
+* `hζ`, `hF`, `hT`: `1 ≤ ζ`; `AEMeasurable F v`; `GoalFree.IsCells v T`
+* `hq`: `∀ (a : ι) (B : Set Ω), MeasurableSet B → (q a) B ≤ ∫⁻ (y : Ω) in B, F y ∂v`
 * `ζ`: the exponent (implicit), with `hζ`: it is at least 1
 * `v`: the volume (implicit)
 * `q`: for each plan the measure of the outcome (implicit)
@@ -138,6 +152,11 @@ theorem sum_cellTerm_le (hζ : 1 ≤ ζ) {F : Ω → ℝ≥0∞} (hF : AEMeasura
 
 /-- **A set on which one plan has at least the density `c^(1/ζ)` adds at least `c v(B)`.**
 
+* `Ω`, `ι`: the outcomes, the plans (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
+* `f`: an element of `Ω → ENNReal`
+* `hζ`, `hB`, `hq`, `hc`: `0 < ζ`; `MeasurableSet B`; `(q a) B = ∫⁻ (y : Ω) in B, f y ∂v`; `∀ y ∈ B,
+  c ≤ f y ^ ζ`
 * `ζ`: the exponent (implicit), with `hζ`: it is positive
 * `v`: the volume (implicit)
 * `q`: for each plan the measure of the outcome (implicit)
@@ -168,6 +187,11 @@ theorem le_cellTerm (hζ : 0 < ζ) {f : Ω → ℝ≥0∞} {a : ι} {B : Set Ω}
 /-- **Finite descriptions come as close as one likes to the integral**, for countably many plans
 with densities.
 
+* `Ω`, `ι`: the outcomes, the plans (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.SigmaFinite v]`, `[Countable ι]`, `[Nonempty ι]`: the
+  measurable sets of `Ω`; the measure is σ-finite; `ι` is countable; `ι` is not empty
+* `hζ`, `hf`, `hL`: `0 < ζ`; `∀ (a : ι), Measurable (f a)`; `L < ∫⁻ (y : Ω), (⨆ a, f a y) ^ ζ ∂v`
+* `hq`: `∀ (a : ι) (B : Set Ω), MeasurableSet B → (q a) B = ∫⁻ (y : Ω) in B, f a y ∂v`
 * `ζ`: the exponent (implicit), with `hζ`: it is positive
 * `v`: the volume (implicit)
 * `q`: for each plan the measure of the outcome (implicit)
@@ -307,6 +331,11 @@ theorem exists_cells [SigmaFinite v] [Countable ι] [Nonempty ι] (hζ : 0 < ζ)
 /-- **The supremum over all finite descriptions is the integral** of `(sup_a f_a)^ζ`, for countably
 many plans with the densities `f_a`.
 
+* `Ω`, `ι`: the outcomes, the plans (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.SigmaFinite v]`, `[Countable ι]`, `[Nonempty ι]`: the
+  measurable sets of `Ω`; the measure is σ-finite; `ι` is countable; `ι` is not empty
+* `hζ`, `hf`: `1 ≤ ζ`; `∀ (a : ι), Measurable (f a)`
+* `hq`: `∀ (a : ι) (B : Set Ω), MeasurableSet B → (q a) B = ∫⁻ (y : Ω) in B, f a y ∂v`
 * `ζ`: the exponent (implicit), with `hζ`: it is at least 1
 * `v`: the volume (implicit)
 * `q`: for each plan the measure of the outcome (implicit)
@@ -330,6 +359,10 @@ theorem lintegral_iSup_rpow_eq [SigmaFinite v] [Countable ι] [Nonempty ι] (hζ
 
 /-- **Countably many functions suffice for the greatest of them**, up to sets of volume 0.
 
+* `Ω`: the outcomes (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.SigmaFinite v]`, `[Nonempty ι]`: the measurable sets of
+  `Ω`; the measure is σ-finite; `ι` is not empty
+* `hf`: `∀ (a : ι), Measurable (f a)`
 * `v`: the volume (implicit)
 * `ι`: the index of the functions, any number of them (implicit)
 * `f`: the functions (implicit), with `hf`: they are measurable
@@ -375,6 +408,10 @@ theorem exists_seq_ae_le [SigmaFinite v] [Nonempty ι] {f : ι → Ω → ℝ≥
 /-- **A measure that lies above two measures with densities lies above the one with the greater
 density.**
 
+* `Ω`: the outcomes (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
+* `hf`, `hg`, `h1`, `h2`: `Measurable f`; `Measurable g`; `v.withDensity f ≤ m`; `v.withDensity g ≤
+  m`
 * `v`: the volume (implicit)
 * `f`, `g`: the two densities (implicit), with `hf` and `hg`: they are measurable
 * `m`: the measure (implicit), with `h1` and `h2`: it lies above both
@@ -397,6 +434,9 @@ theorem withDensity_sup_le {f g : Ω → ℝ≥0∞} (hf : Measurable f) (hg : M
 /-- **The same for a sequence of densities**: a measure that lies above all of them lies above the
 measure with their supremum as the density.
 
+* `Ω`: the outcomes (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
+* `hf`, `h`: `∀ (n : ℕ), Measurable (f n)`; `∀ (n : ℕ), v.withDensity (f n) ≤ m`
 * `v`: the volume (implicit)
 * `f`: the densities (implicit), with `hf`: they are measurable
 * `m`: the measure (implicit), with `h`: it lies above each of them
@@ -425,6 +465,10 @@ theorem withDensity_iSup_le {f : ℕ → Ω → ℝ≥0∞} (hf : ∀ n, Measura
 
 /-- **The least measure above many measures with densities has the greatest density.**
 
+* `Ω`: the outcomes (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.SigmaFinite v]`, `[Nonempty ι]`: the measurable sets of
+  `Ω`; the measure is σ-finite; `ι` is not empty
+* `hf`: `∀ (a : ι), Measurable (f a)`
 * `v`: the volume (implicit)
 * `ι`: the index of the densities, any number of them (implicit)
 * `f`: the densities (implicit), with `hf`: they are measurable

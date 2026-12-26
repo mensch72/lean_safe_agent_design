@@ -40,6 +40,8 @@ namespace Pool
 
 /-- a sum of powers rises strictly exactly if one of the numbers does.
 
+* `[Fintype ι]`: `ι` is finite
+* `hζ`, `hv`, `ha`, `h`: `0 < ζ`; `∀ (i : ι), 0 < v i`; `∀ (i : ι), 0 ≤ a i`; `∀ (i : ι), a i ≤ b i`
 * `ι`: the index set, finite (implicit)
 * `ζ`: the exponent, with `hζ`: positive
 * `v`: the weights, with `hv`: positive
@@ -65,6 +67,9 @@ variable {Ω E : Type} [Fintype Ω]
 
 /-- **where no goal loses, power rises strictly exactly if the greatest mean of some goal rises.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hG`, `hs`, `hM`: `0 < ζ`; `G.Ok`; `G.HasSure`; `M.Ok`
+* `hL`, `h`: `L.Ok`; `∀ (g : G.Goal), M.best (G.util g) ≤ L.best (G.util g)`
 * `Ω`: the outcomes, finitely many (implicit)
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the goals, with `hG`: positive volumes, degrees in [0, 1], and `hs`: a sure goal
@@ -81,6 +86,9 @@ theorem goalPower_lt_iff {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (h
 /-- **for the note's metric in one round**: where no outcome becomes less reachable, power rises
 strictly exactly if some outcome becomes more reachable.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`, `hM`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y`; `M.Ok`
+* `hL`, `h`: `L.Ok`; `∀ (y : Ω), M.reach y ≤ L.reach y`
 * `Ω`: the outcomes, finitely many (implicit)
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
@@ -107,6 +115,8 @@ theorem noteMenu_lt_iff {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ y
 open Classical in
 /-- **the greatest probability of an end state.**
 
+* `E`: the end states (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many, and `E`: the end states (both implicit)
 * `o`: the end state of each outcome
 * `M`: the menu
@@ -119,6 +129,9 @@ noncomputable def endReach (o : Ω → E) (M : Menu Ω) (e : E) : ℝ :=
 /-- if no two outcomes have the same end state, the greatest probability of an end state is that of
 its outcome.
 
+* `E`: the end states (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `ho`: `Function.Injective o`
 * `Ω`: the outcomes, finitely many, and `E`: the end states (both implicit)
 * `o`: the end state of each outcome, with `ho`: no two share one
 * `M`: the menu
@@ -137,6 +150,8 @@ theorem endReach_injective {o : Ω → E} (ho : Function.Injective o) (M : Menu 
 /-- **If seeing what chance did lets the person bring about some end state with a greater
 probability, then seeing it gives strictly more power.**
 
+* `E`: the end states (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many, and `E`: the end states (both implicit)
 * `o`: the end state of each outcome
 * `X`: the power of a menu
@@ -155,6 +170,9 @@ the failure: with the right act the draw decides which of two outcomes with the 
 comes, and every other act leads to a third outcome. To see the draw makes the end state sure, but
 each of the two outcomes keeps its probability 1/2.
 
+* `E`: the end states (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y`
 * `Ω`: the outcomes, finitely many, and `E`: the end states (both implicit)
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
@@ -323,6 +341,7 @@ inductive SameActs (A : Type) : Type 1
   | stop : SameActs A
   /-- **a round**, after which the game goes on.
 
+  * `[Fintype Y]`: `Y` is finite
   * `Y`: the waypoints, finitely many
   * `law`: the probability of each landing after each act
   * `w`, `d`: the volume of each waypoint and the time until it
@@ -335,6 +354,7 @@ variable {A : Type} [Fintype A] [Nonempty A]
 
 /-- **the tree of one who sees every landing.**
 
+* `[Fintype A]`, `[Nonempty A]`: `A` is finite; `A` is not empty
 * `A`: the acts, finitely many (implicit)
 * the argument: the game
 
@@ -346,6 +366,8 @@ noncomputable def tree : SameActs A → Tree
 /-- **the plan of one who does not see where it is**: the act in a round depends on the number of
 the round only.
 
+* `[Fintype A]`, `[Nonempty A]`: `A` is finite; `A` is not empty
+* `S`: an element of `Pool.SameActs A`
 * `A`: the acts, finitely many (implicit)
 * `S` and the last argument: the game, and the act for each number, from 0
 
@@ -356,6 +378,7 @@ noncomputable def unseeing : (S : SameActs A) → (ℕ → A) → S.tree.Plan
 
 /-- **the menu of one who does not see where it is.**
 
+* `[Fintype A]`, `[Nonempty A]`: `A` is finite; `A` is not empty
 * `A`: the acts, finitely many (implicit)
 * `S`: the game
 
@@ -369,6 +392,8 @@ noncomputable def unseen (S : SameActs A) : Menu S.tree.Play where
 /-- **one who does not see where it is attains every itinerary as well as one who sees it**: the
 itinerary tells which acts it takes.
 
+* `[Fintype A]`, `[Nonempty A]`: `A` is finite; `A` is not empty
+* `hr`, `hS`: `0 ≤ r`; `S.tree.Ok`
 * `A`: the acts, finitely many (implicit)
 * `r`: the rate of discounting, with `hr`: not negative
 * `S`: the game, with `hS`: probability laws, positive volumes, no negative time
@@ -420,6 +445,8 @@ theorem best_unseen {r : ℝ} (hr : 0 ≤ r) {S : SameActs A} (hS : S.tree.Ok) (
 
 /-- **over itineraries one who does not see where it is has the power of one who sees it.**
 
+* `[Fintype A]`, `[Nonempty A]`: `A` is finite; `A` is not empty
+* `hr`, `hS`: `0 ≤ r`; `S.tree.Ok`
 * `A`: the acts, finitely many (implicit)
 * `ζ`: the exponent
 * `r`: the rate of discounting, with `hr`: not negative

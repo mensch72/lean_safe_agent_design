@@ -46,6 +46,7 @@ variable {Ω G : Type} [Fintype Ω] [Fintype G]
 /-- **Goals and how they are pursued, as a menu**: one plan for each goal, namely the way in which
 the person draws their plan if they have this goal.
 
+* `[Fintype G]`, `[Nonempty G]`: `G` is finite; `G` is not empty
 * `Ω`: the outcomes (implicit)
 * `G`: the goals (implicit), finitely many and at least one
 * `M`: the menu of the plans
@@ -60,6 +61,7 @@ noncomputable abbrev pursuit [Nonempty G] (M : Menu Ω) (σ : G → M.Opt → �
 outcome. It is 0 if the outcome says nothing about the goal, and the entropy of the goal if it tells
 which goal it was.
 
+* `[Fintype Ω]`, `[Fintype G]`, `[Nonempty G]`: `Ω` is finite; `G` is finite; `G` is not empty
 * `Ω`: the outcomes (implicit)
 * `G`: the goals (implicit), finitely many and at least one
 * `M`: the menu of the plans
@@ -72,6 +74,9 @@ noncomputable def goalInfo [Nonempty G] (M : Menu Ω) (σ : G → M.Opt → ℝ)
 
 /-- if each goal is pursued by a probability law on the plans, the menu of the goals has its laws.
 
+* `Ω`, `G`: the outcomes, the goals (implicit)
+* `[Fintype Ω]`, `[Fintype G]`, `[Nonempty G]`: `Ω` is finite; `G` is finite; `G` is not empty
+* `hM`, `hσ`: `M.Ok`; `∀ (g : G), GoalFree.IsLaw (σ g)`
 * `M`: the menu of the plans (implicit), with `hM`: its laws are probability laws
 * `σ`: the chance of each plan, for each goal (implicit), with `hσ`: probability laws
 
@@ -82,6 +87,9 @@ theorem ok_pursuit [Nonempty G] {M : Menu Ω} (hM : M.Ok) {σ : G → M.Opt → 
 omit [Fintype Ω] in
 /-- pursuing a goal is a mixture of plans.
 
+* `Ω`, `G`: the outcomes, the goals (implicit)
+* `[Fintype G]`, `[Nonempty G]`: `G` is finite; `G` is not empty
+* `hσ`: `∀ (g : G), GoalFree.IsLaw (σ g)`
 * `M`: the menu of the plans (implicit)
 * `σ`: the chance of each plan, for each goal (implicit), with `hσ`: probability laws
 
@@ -94,6 +102,8 @@ theorem pursuit_within [Nonempty G] {M : Menu Ω} {σ : G → M.Opt → ℝ} (h�
 omit [Fintype Ω] in
 /-- to draw a goal and then a plan is to draw a plan.
 
+* `Ω`, `G`: the outcomes, the goals (implicit)
+* `[Fintype G]`, `[Nonempty G]`: `G` is finite; `G` is not empty
 * `M`: the menu of the plans
 * `σ`: the chance of each plan, for each goal
 * `p`: the chance of each goal
@@ -110,6 +120,9 @@ theorem play_pursuit [Nonempty G] (M : Menu Ω) (σ : G → M.Opt → ℝ) (p : 
 /-- **what the outcome tells about the plan is what it tells about the goal, plus the mean of what
 it tells about the plan once the goal is known.**
 
+* `Ω`, `G`: the outcomes, the goals (implicit)
+* `[Fintype Ω]`, `[Fintype G]`, `[Nonempty G]`: `Ω` is finite; `G` is finite; `G` is not empty
+* `hM`, `hσ`, `hp`: `M.Ok`; `∀ (g : G), GoalFree.IsLaw (σ g)`; `GoalFree.IsLaw p`
 * `M`: the menu of the plans (implicit), with `hM`: its laws are probability laws
 * `σ`: the chance of each plan, for each goal (implicit), with `hσ`: probability laws
 * `p`: the chance of each goal (implicit), with `hp`: a probability law
@@ -140,6 +153,9 @@ theorem goalInfo_split [Nonempty G] {M : Menu Ω} (hM : M.Ok) {σ : G → M.Opt 
 
 /-- the outcome tells at most as much about the goal as about the plan.
 
+* `Ω`, `G`: the outcomes, the goals (implicit)
+* `[Fintype Ω]`, `[Fintype G]`, `[Nonempty G]`: `Ω` is finite; `G` is finite; `G` is not empty
+* `hM`, `hσ`, `hp`: `M.Ok`; `∀ (g : G), GoalFree.IsLaw (σ g)`; `GoalFree.IsLaw p`
 * `M`: the menu of the plans (implicit), with `hM`: its laws are probability laws
 * `σ`: the chance of each plan, for each goal (implicit), with `hσ`: probability laws
 * `p`: the chance of each goal (implicit), with `hp`: a probability law
@@ -155,6 +171,9 @@ theorem goalInfo_le_info [Nonempty G] {M : Menu Ω} (hM : M.Ok) {σ : G → M.Op
 /-- **The outcome never predicts the goal better than Klyubin's empowerment allows**, whatever the
 goals are and however they are pursued.
 
+* `Ω`, `G`: the outcomes, the goals (implicit)
+* `[Fintype Ω]`, `[Fintype G]`, `[Nonempty G]`: `Ω` is finite; `G` is finite; `G` is not empty
+* `hM`, `hσ`, `hp`: `M.Ok`; `∀ (g : G), GoalFree.IsLaw (σ g)`; `GoalFree.IsLaw p`
 * `M`: the menu of the plans (implicit), with `hM`: its laws are probability laws
 * `σ`: the chance of each plan, for each goal (implicit), with `hσ`: probability laws
 * `p`: the chance of each goal (implicit), with `hp`: a probability law
@@ -170,6 +189,9 @@ theorem goalInfo_le [Nonempty G] {M : Menu Ω} (hM : M.Ok) {σ : G → M.Opt →
 times how badly the goal predicts the outcome. No goals and no way to pursue them give more than
 `regKlyubinEmpowerment ζ M`; the bound is attained (`exists_goalInfo_sub_eq`).
 
+* `Ω`, `G`: the outcomes, the goals (implicit)
+* `[Fintype Ω]`, `[Fintype G]`, `[Nonempty G]`: `Ω` is finite; `G` is finite; `G` is not empty
+* `hζ`, `hM`, `hσ`, `hp`: `0 ≤ ζ`; `M.Ok`; `∀ (g : G), GoalFree.IsLaw (σ g)`; `GoalFree.IsLaw p`
 * `ζ`: the number of the metric (implicit), with `hζ`: not negative
 * `M`: the menu of the plans (implicit), with `hM`: its laws are probability laws
 * `σ`: the chance of each plan, for each goal (implicit), with `hσ`: probability laws
@@ -199,6 +221,9 @@ theorem goalInfo_sub_le [Nonempty G] {ζ : ℝ} (hζ : 0 ≤ ζ) {M : Menu Ω} (
 /-- **The bound is attained**, with the plans themselves as the goals: so the regularised version is
 the greatest value of `goalInfo` minus `ζ − 1` times the entropy of the outcome given the goal.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `ζ`: the number of the metric
 * `M`: the menu of the plans (implicit), with `hM`: its laws are probability laws
 
@@ -235,6 +260,10 @@ outcomes, and no outcome belongs to two of them. With `c_g` for the chance to at
 it is pursued, the outcome tells at least `log₂ N − f(min(1 − (∑_g c_g^ζ) / N, 1 − 1 / N))` bits
 about the goal.
 
+* `Ω`, `G`: the outcomes, the goals (implicit)
+* `[Fintype Ω]`, `[Fintype G]`, `[Nonempty G]`: `Ω` is finite; `G` is finite; `G` is not empty
+* `hM`, `hσ`, `hB`, `hζ`: `M.Ok`; `∀ (g : G), GoalFree.IsLaw (σ g)`; `∀ (g g' : G), g ≠ g' →
+  Disjoint (B g) (B g')`; `1 ≤ ζ`
 * `M`: the menu of the plans (implicit), with `hM`: its laws are probability laws
 * `σ`: the chance of each plan, for each goal (implicit), with `hσ`: probability laws
 * `hN`: there are at least two goals

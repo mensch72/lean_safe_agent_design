@@ -248,6 +248,19 @@ theorem axiomRecObs_of_blind {V : InfoCountObject ℝ} (h : AxiomRecObsBlind V) 
 
 /-- (C1) with observed states as waypoints, for two situations: the same goals, the same count.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `O`, `St'`, `Ar'`, `Ah'`, `Γ'`, `O'`: the number of humans, the
+  states, the robot's actions, the humans' actions, the goals of the humans, the information states,
+  the states, the robot's actions, the humans' actions, the goals of the humans, what is observed in
+  the second model (implicit)
+* `n'`: a natural number (implicit)
+* `M`: an element of `RoundModel n St Ar Ah Γ ℝ`
+* `b`: the information map of each human (implicit)
+* `bR`: what the robot observes (implicit)
+* `πr`: the robot's policy (implicit)
+* `M'`: the second model (implicit)
+* `b'`: what each human observes in the second model (implicit)
+* `bR'`: what the robot observes in the second model (implicit)
+* `πr'`: the robot's policy in the second model (implicit)
 * `V`: the count (implicit)
 * `hC`: `AxiomC1Obs V`
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `O`, and the same with `'`: the types of the situations (implicit)
@@ -272,6 +285,19 @@ theorem obsC1_eq {V : InfoCountObject ℝ} (hC : AxiomC1Obs V) {n n' : ℕ}
 /-- REC with observed states as waypoints, for two situations: the same grouped pairs of the world
 successors, the same count.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `O`, `St'`, `Ar'`, `Ah'`, `Γ'`, `O'`: the number of humans, the
+  states, the robot's actions, the humans' actions, the goals of the humans, the information states,
+  the states, the robot's actions, the humans' actions, the goals of the humans, what is observed in
+  the second model (implicit)
+* `n'`: a natural number (implicit)
+* `M`: an element of `RoundModel n St Ar Ah Γ ℝ`
+* `b`: the information map of each human (implicit)
+* `bR`: what the robot observes (implicit)
+* `πr`: the robot's policy (implicit)
+* `M'`: the second model (implicit)
+* `b'`: what each human observes in the second model (implicit)
+* `bR'`: what the robot observes in the second model (implicit)
+* `πr'`: the robot's policy in the second model (implicit)
 * `V`: the count (implicit)
 * `hR`: `AxiomRecObs V`
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `O`, and the same with `'`: the types of the situations (implicit)
@@ -325,6 +351,7 @@ variable {n : ℕ} {St Ar Ah Γ : Type}
 
 /-- the probability of a sequence of listed goals is at least 0.
 
+* `gs`: the rest of the sequence
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `CellGoals` (implicit)
 * `M`: the model (implicit)
 * `hM`: `M.WF`
@@ -389,6 +416,8 @@ theorem seqProb_cons_singleton {M : RoundModel n St Ar Ah Γ ℝ} (hS : M.Single
 the rank of the state, `Σ (a^|gs| P(gs))^ζ` over the sequences of at most `k` goals is
 `n2Count a ζ`.
 
+* `k`: a natural number
+* `s`: the state
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `CellGoals` (implicit)
 * `M`: the model (implicit)
 * `hM`: `M.WF`

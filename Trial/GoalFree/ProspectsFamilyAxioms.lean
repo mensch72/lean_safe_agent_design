@@ -27,6 +27,7 @@ variable {S T : Prospect} {α z s : ℝ}
 
 /-- for two prospects one after the other the discounted chances multiply.
 
+* `hT`: `T.Ok`
 * `S`, `T`: the two prospects (the second one implicit), with `hT`: the laws of the second one
 * `s`: the rate
 * `a`: a plan for both
@@ -42,6 +43,11 @@ theorem disc_andThen (S : Prospect) (hT : T.Ok) (s : ℝ) (a : (S.andThen T).Opt
 
 /-- **for two prospects one after the other the greatest sums multiply.**
 
+* `S`, `T`: a prospect (implicit)
+* `α`, `z`: a number (implicit)
+* `s`: the rate (implicit)
+* `hS`, `hT`, `hs`, `hα`: `S.Ok`; `T.Ok`; `0 ≤ s`; `0 < α`
+* `hz`: `0 ≤ z`
 * `S`, `T` (implicit), with `hS`, `hT`: their laws
 * `α`, `z`, `s` (implicit), with `hs`: a rate that is not negative, `hα`: a positive order, `hz`: an
   exponent that is not negative
@@ -80,6 +86,8 @@ theorem bestSum_andThen (hS : S.Ok) (hT : T.Ok) (hs : 0 ≤ s) (hα : 0 < α) (h
 
 /-- after a lot the discounted chance is that after the result, times the chance of the result.
 
+* `[Fintype C]`: `C` is finite
+* `h0`: `∀ (c : C), 0 ≤ γ c`
 * `C`: the results, finitely many (implicit)
 * `γ`: their chances (implicit), with `h0`: not negative
 * `S`: the prospect after each result
@@ -97,6 +105,11 @@ theorem disc_lot {C : Type} [Fintype C] {γ : C → ℝ} (h0 : ∀ c, 0 ≤ γ c
 
 /-- **after a lot that is seen the greatest sum is the mean of the greatest sums.**
 
+* `[Fintype C]`: `C` is finite
+* `α`, `z`: a number (implicit)
+* `s`: the rate (implicit)
+* `h0`, `h1`, `hS`, `hs`: `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c : C), (S c).Ok`; `0 ≤ s`
+* `hα`, `hz`: `0 < α`; `0 ≤ z`
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: their chances (implicit), with `h0`: positive, `h1`: of sum 1
 * `S`: the prospect after each result (implicit), with `hS`: their laws
@@ -138,6 +151,13 @@ theorem bestSum_lot {C : Type} [Fintype C] {γ : C → ℝ} {S : C → Prospect}
 
 /-- weights that need not add up to 1.
 
+* `[Fintype J]`, `[Nonempty J]`: `J` is finite; `J` is not empty
+* `S`: a prospect (implicit)
+* `α`, `z`: a number (implicit)
+* `s`: the rate (implicit)
+* `k`: an element of `J → S.Opt`
+* `hS`, `hs`, `hα`, `hz`: `S.Ok`; `0 ≤ s`; `0 < α`; `0 ≤ z`
+* `hu`: `∀ (j : J), 0 ≤ u j`
 * `S` (implicit), with `hS`: its laws
 * `α`, `z`, `s` (implicit), with `hs`, `hα`, `hz` as in `bestSum_andThen`
 * `J`: names of the plans, finitely many and at least one (implicit), `k`: the plans
@@ -157,6 +177,9 @@ theorem Ok.rowSum_weights_le (hS : S.Ok) (hs : 0 ≤ s) (hα : 0 < α) (hz : 0 �
 
 /-- over a choice the sums for the two prospects add up.
 
+* `[Fintype J]`: `J` is finite
+* `h`: an element of `J → S.Opt ⊕ T.Opt`
+* `w`: an element of `J → ℝ`
 * `S`, `T`: the two prospects
 * `α`, `z`, `s`: the order, the exponent and the rate
 * `J`: names of the plans, finitely many (implicit), `h`: the plans, `w`: their chances
@@ -184,6 +207,11 @@ theorem rowSum_choice (S T : Prospect) (α z s : ℝ) {J : Type} [Fintype J] (h 
 
 /-- **over a choice between two prospects a power of the greatest sums adds up.**
 
+* `S`, `T`: a prospect (implicit)
+* `α`, `z`: a number (implicit)
+* `s`: the rate (implicit)
+* `hS`, `hT`, `hs`, `hz`: `S.Ok`; `T.Ok`; `0 ≤ s`; `0 < z`
+* `hα`: `z < α`
 * `S`, `T` (implicit), with `hS`, `hT`: their laws
 * `α`, `z`, `s` (implicit), with `hs`: a rate that is not negative, `hz`: a positive exponent, `hα`:
   smaller than the order

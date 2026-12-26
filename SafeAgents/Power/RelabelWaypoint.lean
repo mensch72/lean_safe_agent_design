@@ -46,6 +46,10 @@ theorem Meas.expect_linearMap {α : Type} (ψ : V →ₗ[K] V') (d : Meas K α) 
 
 /-- the iterates of a linear system along a map of states and a linear map of the values
 
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`, `[AddCommMonoid V']`, `[Module K V']`: `K` is
+  a semiring; the elements of `V` can be added; vectors with scalars; the elements of `V'` can be
+  added; vectors with scalars
+* `hc`, `hk`: `∀ (x : X), c' (f x) = ψ (c x)`; `∀ (x : X), k' (f x) = Meas.map f (k x)`
 * `X`, `X'`: the states of the two systems
 * `K`, `V`, `V'`: the scalars and the values of the two systems (modules over `K`)
 * `f`: the map of states
@@ -75,6 +79,11 @@ the ranks agree along `f`, the constants of the second system are the images und
 kernels the images under `f`, its solution at `f x` is the image under `ψ` of the first
 solution at `x`.  No rank law is asked.
 
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`, `[AddCommMonoid V']`, `[Module K V']`: `K` is
+  a semiring; the elements of `V` can be added; vectors with scalars; the elements of `V'` can be
+  added; vectors with scalars
+* `hrank`, `hc`, `hk`: `∀ (x : X), rank' (f x) = rank x`; `∀ (x : X), c' (f x) = ψ (c x)`; `∀ (x :
+  X), k' (f x) = Meas.map f (k x)`
 * `X`, `X'`: the states of the two systems
 * `K`, `V`, `V'`: the scalars and the values of the two systems (modules over `K`)
 * `f`: the map of states
@@ -97,7 +106,13 @@ theorem linSolve_map_linear (f : X → X') (ψ : V →ₗ[K] V') {rank : X → �
 
 end Linear
 
-/-- a density on the new points, after an image -/
+/-- a density on the new points, after an image
+
+* `K`, `α`, `β`: the scalars, the outcomes, the points of the second kind (implicit)
+* `[Semiring K]`: `K` is a semiring
+* `p`: a map
+* `g`: a number for each point
+* `d`: the measure -/
 private theorem meas_reweight_map'' {K α β : Type} [Semiring K] (p : α → β) (g : β → K)
     (d : Meas K α) :
     Meas.reweight g (Meas.map p d) = Meas.map p (Meas.reweight (fun a => g (p a)) d) := by
@@ -115,6 +130,7 @@ the waypoint flags and the weights of a second model correspond to those of the 
 of event types, actions and states, the kernel to the next waypoint at the image of a state is
 the image of the kernel at the state.
 
+* `hw`: `∀ (m : Move S X), w' (Move.map E A f m) = w m`
 * `S`, `S'`, `X`, `X'`: the signatures and the states of the two models
 * `K`, `D`: the scalars and the laws of waiting times
 * `[Semiring K]`: the scalars form a semiring

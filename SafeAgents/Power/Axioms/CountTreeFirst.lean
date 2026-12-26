@@ -650,6 +650,8 @@ include h0 h1 h2 h3 h4m h4c
 /-- **the count at the root of a two-level tree model** with at least two children and at
 least two leaves below each, under (CN0) to (CN4): `1 + ∑_i G(q i, 1 + ∑_j μ(r i j))`.
 
+* `h0`, `h1`, `h2`, `h3`: `AxiomCN0 V singletonTreeDomain`; `AxiomCN1 V singletonTreeDomain`;
+  `AxiomCN2 V singletonTreeDomain`; `AxiomCN3 V singletonTreeDomain`
 * `V`: the count (implicit)
 * `h0` to `h3`: `AxiomCN0` to `AxiomCN3` for `V` on 𝒟₀
 * `h4m`, `h4c`: the two parts of `AxiomCN4 V 𝒟₀`
@@ -740,6 +742,8 @@ to (CN5): the two models with two children of aim probability `q`, whose sets of
 the values `t`, `u` or `t + u`, `0`, have the same goals, so
 `G(q, 1 + t) + G(q, 1 + u) = G(q, 1 + (t + u)) + G(q, 1)`.
 
+* `h0`, `h1`, `h2`, `h3`: `AxiomCN0 V singletonTreeDomain`; `AxiomCN1 V singletonTreeDomain`;
+  `AxiomCN2 V singletonTreeDomain`; `AxiomCN3 V singletonTreeDomain`
 * `V`: the count (implicit)
 * `h0` to `h3`: `AxiomCN0` to `AxiomCN3` for `V` on 𝒟₀
 * `h4m`, `h4c`: the two parts of `AxiomCN4 V 𝒟₀`
@@ -830,6 +834,8 @@ theorem countG_strictMono {q : ℝ} (hq : q ∈ Set.Ioc (0 : ℝ) 1) {x x' : ℝ
 /-- **the term is affine in the count** (the note's Section 4.3, from the merge and the linear
 solutions of the additive equation): `G(q, x) = G(q, 1) + (G(q, 2) − G(q, 1)) (x − 1)`.
 
+* `h0`, `h1`, `h2`, `h3`: `AxiomCN0 V singletonTreeDomain`; `AxiomCN1 V singletonTreeDomain`;
+  `AxiomCN2 V singletonTreeDomain`; `AxiomCN3 V singletonTreeDomain`
 * `V`: the count (implicit)
 * `h0` to `h3`: `AxiomCN0` to `AxiomCN3` for `V` on 𝒟₀
 * `h4m`, `h4c`: the two parts of `AxiomCN4 V 𝒟₀`
@@ -871,6 +877,8 @@ step), under (CN0) to (CN5): the leaf of aim probability `p` below the child of 
 1, or the leaf of aim probability `p / q` below the child of aim probability `q`, give the same
 goals, so `κ(1) μ(p) = κ(q) μ(p / q)` with `κ(q) = G(q, 2) − G(q, 1)` and `μ = G(·, 1)`.
 
+* `h0`, `h1`, `h2`, `h3`: `AxiomCN0 V singletonTreeDomain`; `AxiomCN1 V singletonTreeDomain`;
+  `AxiomCN2 V singletonTreeDomain`; `AxiomCN3 V singletonTreeDomain`
 * `V`: the count (implicit)
 * `h0` to `h3`: `AxiomCN0` to `AxiomCN3` for `V` on 𝒟₀
 * `h4m`, `h4c`: the two parts of `AxiomCN4 V 𝒟₀`
@@ -921,6 +929,8 @@ theorem countG_exchange (h5 : AxiomCN5 V 𝒟₀) {p q : ℝ} (hp : 0 ≤ p) (hp
 `ζ > 0`, `θ > 0` with `G(q, x) = (a q)^ζ (θ + x − 1)` for `q ∈ [0, 1]`, `x ≥ 1`; Lemma M
 (`lemmaM`) gives `μ(t) = μ(1) t^ζ` from the exchange, and `κ(q) = κ(1) q^ζ`.
 
+* `h0`, `h1`, `h2`, `h3`: `AxiomCN0 V singletonTreeDomain`; `AxiomCN1 V singletonTreeDomain`;
+  `AxiomCN2 V singletonTreeDomain`; `AxiomCN3 V singletonTreeDomain`
 * `V`: the count (implicit)
 * `h0` to `h3`: `AxiomCN0` to `AxiomCN3` for `V` on 𝒟₀
 * `h4m`, `h4c`: the two parts of `AxiomCN4 V 𝒟₀`
@@ -990,6 +1000,8 @@ theorem countG_form (h5 : AxiomCN5 V 𝒟₀) :
 /-- **the rule of a realised multiset** of pairs in `[0, 1] × [1, ∞)`, under (CN0) to (CN4):
 its count is `1 + ∑ G(q, x)` (empty: (CN0); a lone pair: `q = 1`; else the decomposition).
 
+* `h0`, `h1`, `h2`, `h3`: `AxiomCN0 V singletonTreeDomain`; `AxiomCN1 V singletonTreeDomain`;
+  `AxiomCN2 V singletonTreeDomain`; `AxiomCN3 V singletonTreeDomain`
 * `V`: the count (implicit)
 * `h0` to `h3`: `AxiomCN0` to `AxiomCN3` for `V` on 𝒟₀
 * `h4m`, `h4c`: the two parts of `AxiomCN4 V 𝒟₀`

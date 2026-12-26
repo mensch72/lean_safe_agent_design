@@ -561,6 +561,7 @@ theorem pRound_formN (hQ1 : QuasiArithRepSeq)
 (`k = 2^j` goals) changes the aggregate by less than any `ε` for large `j`, and under the form at
 `n + 1` the aggregate with the added entry tends to the form at `n`, as `2^(−ξ λ j) → 0`.
 
+* `m`: an element of `Multiset ℝ`
 * `Φ`: the aggregate as a function of the profile, read on the non-empty profiles in
   `[0, ∞)` (implicit)
 * `lam`: the factor `λ` of the shifts `λ ld k` (implicit)

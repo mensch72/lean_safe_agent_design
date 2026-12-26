@@ -53,6 +53,8 @@ variable (D : Proposal n St Ar Ah Γ Θ)
 /-- **The fixed ways in which the humans may answer**: one joint action for each state, from the
 list of what they may do.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `could`: what the humans may do at each state
 
@@ -62,6 +64,8 @@ def Answers (could : St → List (List Ah)) : Set (St → List Ah) :=
 
 /-- **The least mean after an action**, over what the humans may do.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `could`: what the humans may do at each state
 * `f`: a function of the state
@@ -73,6 +77,8 @@ noncomputable def afterHelp (could : St → List (List Ah)) (f : St → ℝ) (s 
 
 /-- **`Γ(s)`, the least chance of harm if the humans help** to avoid it.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `could`: what the humans may do at each state
 
@@ -85,6 +91,8 @@ noncomputable def helpedHarm (could : St → List (List Ah)) : St → ℝ :=
 /-- **Contribution to harm with help**: by how much the action raises the least chance of harm that
 the robot and the humans can still reach together.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `could`: what the humans may do at each state
 * the unnamed policy is not read
@@ -98,6 +106,8 @@ noncomputable def harmHelped (could : St → List (List Ah)) (_ : St → FinDist
 ways in which the humans may answer. For one way `x` the list of what they may do has the one entry
 `x(s)`, so `D.worstHarm fun s => [x s]` is the least chance of harm if the robot knows `x`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `could`: what the humans may do at each state
 * `π`: a policy; it is not read
@@ -111,6 +121,8 @@ noncomputable def harmRisk (could : St → List (List Ah)) (π : St → FinDist 
 /-- **Contribution to harm by negligence**: the risk of the action, less the least risk of an action
 at this state.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `could`: what the humans may do at each state
 * `π`: a policy; it is not read
@@ -127,6 +139,9 @@ variable {D} {could : St → List (List Ah)}
 
 /-- The value at an end state.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `could`, `s`, `hs`: what the humans may do, and an end state
 
 The result is an equation. -/
@@ -137,6 +152,10 @@ theorem helpedHarm_end (could : St → List (List Ah)) {s : St} (hs : D.model.te
 
 /-- The value before the end: the least one over the robot's actions.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do at each state (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 * `s`, `hs`: a state before the end
 
@@ -151,6 +170,10 @@ theorem helpedHarm_step (hD : D.Ok) (hC : D.May could) {s : St}
 
 /-- **No contribution with help is negative**, and some action has the contribution 0.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do at each state (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 * `π`: a policy; it is not read
 * `s`, `hs`: a state before the end
@@ -173,6 +196,10 @@ theorem harmHelped_nonneg (hD : D.Ok) (hC : D.May could) (π : St → FinDist �
 /-- **Whatever the humans do, the chance of harm is at least `Γ(s)` plus the mean of the
 contributions with help.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do at each state (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 * `ν`, `hν`: a way in which the humans behave; it stays within the list
 * `π`, `hπ`: the robot's policy
@@ -223,6 +250,10 @@ theorem helped_le_harmIf (hD : D.Ok) (hC : D.May could) {ν : People St Ar Ah}
 
 /-- One fixed way is a list with one entry for each state.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do at each state (implicit)
 * `hC`: the laws of the list of what the humans may do
 * `x`, `hx`: a fixed way in which the humans may answer
 
@@ -236,6 +267,9 @@ theorem May.single (hC : D.May could) {x : St → List Ah} (hx : x ∈ D.Answers
 
 /-- The greatest mean over a list with one entry.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `f`, `s`, `a`, `x`: a function of the state, the state, the robot's action, and the entries
 
 The result is an equation. -/
@@ -247,6 +281,10 @@ theorem afterWorst_single (f : St → ℝ) (s : St) (a : Ar) (x : St → List Ah
 
 /-- There is a fixed way.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do at each state (implicit)
 * `hC`: the laws of the list of what the humans may do
 
 The result: the set is not empty. -/
@@ -262,6 +300,10 @@ theorem answers_nonempty (hC : D.May could) : (D.Answers could).Nonempty := by
 
 /-- `W` lies between 0 and 1.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do at each state (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 * `s`: the state
 
@@ -296,6 +338,10 @@ theorem worstHarm_unit (hD : D.Ok) (hC : D.May could) (s : St) :
 
 /-- The rises for the fixed ways are bounded.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do at each state (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 * `π`: a policy; it is not read
 * `s`, `hs`, `a`, `ha`: a state before the end and an action of its menu
@@ -317,6 +363,10 @@ theorem bddAbove_risk (hD : D.Ok) (hC : D.May could) (π : St → FinDist ℝ Ar
 
 /-- **The rise for one fixed way is at most the risk.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do at each state (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 * `π`: a policy; it is not read
 * `x`, `hx`: a fixed way in which the humans may answer
@@ -331,6 +381,10 @@ theorem le_harmRisk (hD : D.Ok) (hC : D.May could) (π : St → FinDist ℝ Ar) 
 
 /-- **No risk and no negligence is negative**, and some action has the negligence 0.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do at each state (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 * `π`: a policy; it is not read
 * `s`, `hs`: a state before the end
@@ -350,6 +404,7 @@ theorem harmRisk_nonneg (hD : D.Ok) (hC : D.May could) (π : St → FinDist ℝ 
 
 /-- **Humans who answer each state in one fixed way.**
 
+* `St`, `Ar`, `Ah`: the states, the robot's actions, the humans' actions (implicit)
 * `x`: the joint action for each state
 * the unnamed arguments, the past and the robot's action, are not read
 
@@ -358,6 +413,9 @@ noncomputable def answerBy (x : St → List Ah) : People St Ar Ah := fun _ s _ =
 
 /-- They stay within the list with this one entry.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `x`: the joint action for each state
 
 The result is `D.Within`. -/
@@ -367,6 +425,10 @@ theorem answerBy_within (x : St → List Ah) :
 
 /-- A greater number per round has a greater mean of the sum.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do at each state (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 * `ν`, `hν`: a way in which the humans behave; it stays within the list
 * `π`, `hπ`: the robot's policy
@@ -397,6 +459,10 @@ theorem sumIf_mono (hD : D.Ok) (hC : D.May could) {ν : People St Ar Ah} (hν : 
 harm is at most the least one that a robot could reach that knows this way, plus the mean of the sum
 of the risks.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do at each state (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 * `x`, `hx`: a fixed way in which the humans may answer
 * `π`, `hπ`: the robot's policy
@@ -414,6 +480,10 @@ theorem harmIf_le_risk (hD : D.Ok) (hC : D.May could) {x : St → List Ah} (hx :
 /-- A robot that knows the humans' way does at least as well as one that has to be ready for all of
 the list, and not better than with their help.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do at each state (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 * `x`, `hx`: a fixed way in which the humans may answer
 * `s`: the state
@@ -457,6 +527,13 @@ contribution to harm, and at every state some action keeps everything, then for 
 which the humans may answer the chance of harm is at most `rank(s)·(α·U + log N)/b_R` above the
 least one that a robot could reach that knows this way.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do at each state (implicit)
+* `b`: the factors of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `p`: a number for every state and action of the robot (implicit)
 * `hH`: the setting: the data obey their laws, the behaviour follows the rule, no strength and no
   contribution is negative
 * `U`, `hU`, `N`, `hN`: the bounds, with `0 ≤ U` and `1 ≤ N`

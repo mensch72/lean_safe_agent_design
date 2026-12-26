@@ -40,6 +40,7 @@ noncomputable instance : Outlook Situation where
 /-- **Of two unrelated outlooks, one after the other, the powers add up** (`AxiomOneAfterOther`, for
 every kind of outlook).
 
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
 * `σ`: the kind of outlook (implicit)
 * `X`: the metric for one human
 

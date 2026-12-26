@@ -71,11 +71,18 @@ The result is the type of the states; its constructors are below. -/
 inductive St (ι : Type) : Type
   /-- the state where the first event starts -/
   | root
-  /-- the state of the branch `j` with `n` events left before its last one -/
+  /-- the state of the branch `j` with `n` events left before its last one
+
+  * `n`: the index of the landing state
+  * `j`: the branch -/
   | node (j : ι) (n : ℕ)
-  /-- the terminal state in the goal at the end of the branch `j` -/
+  /-- the terminal state in the goal at the end of the branch `j`
+
+  * `j`: the branch -/
   | goal (j : ι)
-  /-- the terminal state outside the goal at the end of the branch `j` -/
+  /-- the terminal state outside the goal at the end of the branch `j`
+
+  * `j`: the branch -/
   | dead (j : ι)
   deriving DecidableEq
 

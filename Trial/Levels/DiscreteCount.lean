@@ -109,6 +109,8 @@ theorem powKern_rank (ζ W r : ℝ) : RankDecreasing emptyRank (powKern ζ (empt
 
 /-- the expected value under a mass at one point.
 
+* `y`: a state (implicit)
+* `a`: a number
 * `X`: the type of the points (implicit); `y`: the point (implicit); `a`: its weight
 * `f`: the function
 
@@ -146,6 +148,7 @@ theorem emptyValue_eq (W r c : ℝ) (k : ℕ) : emptyValue W r c (some k) = W * 
 
 /-- a function of the entries of a measure at two points.
 
+* `h`, `hf`: `x ≠ y`; `f 0 = 0`
 * `X`: the type of the points (implicit)
 * `x`, `y`: the points (implicit), with `h`: they differ
 * `f`: the function, with `hf`: `f 0 = 0`
@@ -168,6 +171,7 @@ theorem mapRange_two {X : Type} {x y : X} (h : x ≠ y) (f : ℝ → ℝ) (hf : 
 
 /-- the count after the event, and while the clock runs without a grid.
 
+* `hW`: `0 < W`
 * `ζ`: the exponent
 * `W`: the discounted probability of the event (implicit), with `hW`: it is positive
 * `r`: the discounted probability of an empty step
@@ -186,6 +190,7 @@ theorem emptyCount_zero (ζ : ℝ) {W : ℝ} (hW : 0 < W) (r : ℝ) :
 
 /-- the count with one more step looked at.
 
+* `hW`, `h0`, `h1`: `0 < W`; `0 < r`; `r < 1`
 * `ζ`: the exponent
 * `W`: the discounted probability of the event (implicit), with `hW`: it is positive
 * `r`: the discounted probability of an empty step (implicit), with `h0`: `0 < r` and `h1`: `r < 1`
@@ -230,6 +235,7 @@ theorem emptyCount_ex_two :
 
 /-- **The count grows with the number of the empty steps**: every step adds its own waypoint.
 
+* `hζ`, `hW`, `h0`, `h1`: `0 ≤ ζ`; `0 < W`; `0 < r`; `r < 1`
 * `ζ`: the exponent (implicit), with `hζ`: `0 ≤ ζ`
 * `W`: the discounted probability of the event (implicit), with `hW`: it is positive
 * `r`: the discounted probability of an empty step (implicit), with `h0`: `0 < r` and `h1`: `r < 1`
@@ -260,6 +266,7 @@ theorem emptyCount_ge {ζ W r : ℝ} (hζ : 0 ≤ ζ) (hW : 0 < W) (h0 : 0 < r) 
 /-- **A clock looked at for one step**: the discounted probability that it rings within the time
 `δ`.
 
+* `hΛ`, `hω`: `0 < Λ`; `0 ≤ ω`
 * `Λ`: the rate (implicit), with `hΛ`: it is positive
 * `ω`: the discount rate (implicit), with `hω`: `0 ≤ ω`
 * `δ`: the time
@@ -286,6 +293,7 @@ theorem integral_clock_step {Λ ω : ℝ} (hΛ : 0 < Λ) (hω : 0 ≤ ω) (δ : 
 /-- **The Euler step** with the probability `Λ δ` and the discount `1/(1 + ω δ)` belongs to the same
 family.
 
+* `hΛ`, `hω`, `hδ`: `0 < Λ`; `0 ≤ ω`; `0 < δ`
 * `Λ`: the rate (implicit), with `hΛ`: it is positive
 * `ω`: the discount rate (implicit), with `hω`: `0 ≤ ω`
 * `δ`: the step (implicit), with `hδ`: it is positive
@@ -308,6 +316,9 @@ def CountStepError : Prop :=
 
 /-- **The count of a fixed horizon grows without bound as the steps get short.**
 
+* `k`: the number of steps looked at one by one (implicit)
+* `hs`, `hζ`, `hW`, `hδ`: `0 < s`; `0 ≤ ζ`; `0 < W`; `0 < δ`
+* `hk`: `↑k * δ ≤ T`
 * `s`: the sum of the rate and the discount rate (implicit), with `hs`: it is positive
 * `ζ`: the exponent (implicit), with `hζ`: `0 ≤ ζ`
 * `W`: the discounted probability of the event (implicit), with `hW`: it is positive

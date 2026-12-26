@@ -331,6 +331,9 @@ omit [DecidableEq St] [DecidableEq Ar] [IsStrictOrderedRing K] [Inhabited C] in
 /-- where the overseer chooses, the value at a round state with a counted move next is
 `capExactE`.
 
+* `g`: the goal
+* `c`: the cell
+* `s`: the state of the model
 * `K`: the scalars, the type of the weights and probabilities
 * `C`: the cells of the robot's actions
 * `St`: the states of the model
@@ -375,6 +378,9 @@ omit [DecidableEq St] [DecidableEq Ar] [IsStrictOrderedRing K] [Inhabited C] in
 /-- where the overseer plays the greedy action, the value at a round state with a counted move next
 is `capExactGreedyE`.
 
+* `g`: the goal
+* `c`: the cell
+* `s`: the state of the model
 * `K`: the scalars, the type of the weights and probabilities
 * `C`: the cells of the robot's actions
 * `St`: the states of the model

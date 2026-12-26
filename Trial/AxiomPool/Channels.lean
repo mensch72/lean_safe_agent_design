@@ -42,6 +42,7 @@ variable {Ω Ω' : Type}
 
 /-- **a channel**: after each outcome a probability law on the new outcomes.
 
+* `[Fintype Ω']`: the new outcomes are finitely many
 * `Ω`, `Ω'`: the outcomes before and behind the channel (implicit), `Ω'` finite
 * `κ`: the probability of each new outcome after each old one
 
@@ -53,6 +54,10 @@ variable [Fintype Ω] [Fintype Ω']
 /-- the note's metric compares two situations as their counts do, also for different outcomes and
 for volumes that may be zero.
 
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hζ`, `hw`, `ht`, `hw'`: `0 < ζ`; `∀ (y : Ω), 0 ≤ w y`; `∀ (y : Ω), 0 ≤ t y`; `∀ (z : Ω'), 0 ≤ w'
+  z`
+* `ht'`, `hM`, `hL`: `∀ (z : Ω'), 0 ≤ t' z`; `M.Ok`; `L.Ok`
 * `Ω`, `Ω'`: the outcomes in the two situations, finitely many (implicit)
 * `ζ`: the exponent, with `hζ`: positive
 * `w`, `w'`: the volumes in the two situations, with `hw`, `hw'`: not negative
@@ -69,6 +74,7 @@ theorem channels_le_iff {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} {w' t' : Ω
 
 /-- for the exponent 1 the volumes do not matter.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `w`, `w'`: two volumes
 * `t`: the discount factors
@@ -83,6 +89,7 @@ theorem channels_one (w w' t : Ω → ℝ) (M : Menu Ω) : noteMenu 1 w t M = no
 /-- **a coin and a sure outcome**: the coin counts for at most as much exactly if `ζ ≥ 1`, and for
 at least as much exactly if `ζ ≤ 1` (volumes 1, no waiting).
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the pair of equivalences. -/
@@ -105,6 +112,8 @@ theorem coin_sure_iff {ζ : ℝ} (hζ : 0 < ζ) :
 omit [Fintype Ω'] in
 /-- a channel that forgets the outcome and draws a new one.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hq`: `∑ ω, q ω = 1`
 * `Ω`, `Ω'`: the old and the new outcomes (implicit)
 * `q`: the law of the only option, with `hq`: its total is 1
 * `p`: the law of the new outcome
@@ -122,6 +131,11 @@ theorem single_forget {q : Ω → ℝ} (hq : ∑ ω, q ω = 1) (p : Ω' → ℝ)
 /-- **the count behind a channel, for every menu that the channel dominates**: the chance of each
 new outcome is at most what the channel makes of the greatest chances of the old ones.
 
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hζ`, `hκ`, `hw`, `ht`: `1 ≤ ζ`; `Pool.IsChannel κ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y`
+* `ht'`, `hl`, `hM`, `hN`: `∀ (z : Ω'), 0 ≤ t' z`; `∀ (y : Ω) (z : Ω'), κ y z ≠ 0 → t' z ≤ t y`;
+  `M.Ok`; `N.Ok`
+* `h`: `∀ (i : N.Opt) (z : Ω'), N.law i z ≤ ∑ y, M.reach y * κ y z`
 * `Ω`, `Ω'`: the outcomes before and behind the channel, finitely many (implicit)
 * `ζ`: the exponent, with `hζ`: at least 1
 * `κ`: the channel, with `hκ`: its rows are probability laws
@@ -170,6 +184,7 @@ theorem channels_count_le {ζ : ℝ} (hζ : 1 ≤ ζ) {κ : Ω → Ω' → ℝ} 
 open Classical in
 /-- **the outcomes that a person can reach**, each by some option with a positive chance.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu
 
@@ -243,6 +258,7 @@ noncomputable def mergeBy (f : Ω → Ω') : Ω → Ω' → ℝ := fun y z => if
 omit [Fintype Ω] in
 /-- merging is a channel.
 
+* `[Fintype Ω']`: `Ω'` is finite
 * `Ω`, `Ω'`: the old and the new outcomes (implicit)
 * `f`: the new outcome for each old one
 
@@ -278,6 +294,9 @@ def AxiomCoarserOnes (X : MenuMetric) : Prop := ∀ (Ω Ω' : Type) [Fintype Ω]
 /-- **what can be simulated from a menu.** A random number `k`, seen on both sides, selects how each
 new option `b` uses the old ones, and through which channel the outcome is seen.
 
+* `B`: the options, finitely many and at least one (implicit)
+* `[Fintype Ω]`, `[Fintype K]`, `[Fintype B]`, `[Nonempty B]`: `Ω` is finite; `K` is finite; `B` is
+  finite; `B` is not empty
 * `Ω`, `Ω'`: the old and the new outcomes, finitely many (implicit)
 * `M`: the menu that is used
 * `K`: the values of the random number, `B`: the new options (implicit)
@@ -318,6 +337,7 @@ theorem sum_unit : ∑ _ : sureTrue.Opt, (1 : ℝ) = 1 := by
 
 /-- **no power is gained behind a channel exactly if `ζ ≥ 1`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the equivalence. -/
@@ -335,6 +355,7 @@ theorem channel_iff {ζ : ℝ} (hζ : 0 < ζ) : AxiomChannel (noteMetric ζ) ↔
 /-- **with volumes 1 on both sides only `ζ = 1` is left**: for `ζ > 1` to forget a distinction can
 raise the note's metric, for `ζ < 1` to draw a distinction by lot can raise it.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the equivalence. -/
@@ -356,6 +377,7 @@ theorem channelOnes_iff {ζ : ℝ} (hζ : 0 < ζ) : AxiomChannelOnes (noteMetric
 
 /-- **no power is gained by a coarser description exactly if `ζ ≥ 1`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the equivalence. -/
@@ -381,6 +403,7 @@ theorem coarser_iff {ζ : ℝ} (hζ : 0 < ζ) : AxiomCoarser (noteMetric ζ) ↔
 omit [Fintype Ω] in
 /-- for a positive exponent of at most 1, the power of a sum is at most the sum of the powers.
 
+* `ha`, `hζ`, `h1`: `∀ (y : Ω), 0 ≤ a y`; `0 < ζ`; `ζ ≤ 1`
 * `Ω`: the names of the terms (implicit)
 * `s`: the terms of the sum
 * `a`: the numbers, with `ha`: not negative
@@ -400,6 +423,7 @@ theorem rpow_sum_le (s : Finset Ω) {a : Ω → ℝ} (ha : ∀ y, 0 ≤ a y) {ζ
 /-- **if a merged outcome has volume 1 like each of its parts, a coarser description never raises
 the note's metric exactly for `ζ ≤ 1`**; the number of reachable outcomes never rises.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the pair of the two verdicts. -/
@@ -461,6 +485,12 @@ theorem coarserOnes_verdicts {ζ : ℝ} (hζ : 0 < ζ) :
 
 /-- the simulated menu is a menu.
 
+* `B`: the options, finitely many and at least one (implicit)
+* `[Fintype Ω]`, `[Fintype Ω']`, `[Fintype K]`, `[Fintype B]`, `[Nonempty B]`: `Ω` is finite; `Ω'`
+  is finite; `K` is finite; `B` is finite; `B` is not empty
+* `hM`, `h0`, `h1`, `hκ`: `M.Ok`; `∀ (k : K), 0 ≤ g k`; `∑ k, g k = 1`; `∀ (k : K), Pool.IsChannel
+  (κ k)`
+* `hR`: `∀ (k : K) (b : B), (∀ (i : M.Opt), 0 ≤ R k b i) ∧ ∑ i, R k b i = 1`
 * `Ω`, `Ω'`: the old and the new outcomes, finitely many (implicit)
 * `K`: the values of the random number, `B`: the new options (implicit)
 * `M`: the menu that is used, with `hM`: its laws are probability laws
@@ -487,6 +517,7 @@ theorem Menu.Ok.simulated {K B : Type} [Fintype K] [Fintype B] [Nonempty B] {M :
 
 /-- **what can be simulated from a menu gives no more power than the menu, exactly if `ζ ≥ 1`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the equivalence. -/

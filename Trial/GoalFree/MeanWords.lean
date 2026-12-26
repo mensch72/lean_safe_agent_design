@@ -28,6 +28,8 @@ variable {X : Situation → ℝ} {β b ρ : ℝ}
 
 /-- a sure outcome of less volume that comes earlier has more options.
 
+* `hb`, `hρ`, `ha`, `h`: `0 ≤ b`; `0 ≤ ρ`; `0 < a`; `a ≤ a'`
+* `hδ`: `δ ≤ δ'`
 * `b`, `ρ`: the two numbers of the metric (implicit), with `hb`, `hρ`: not negative
 * `a`, `a'`: the volumes (implicit), with `ha`: positive, `h`: ordered
 * `δ`, `δ'`: the delays (implicit), with `hδ`: ordered
@@ -42,6 +44,12 @@ theorem sureCount_anti (hb : 0 ≤ b) (hρ : 0 ≤ ρ) {a a' δ δ' : ℝ} (ha :
 open Classical in
 /-- **the options of a situation with a code.**
 
+* `[Fintype W]`, `[Nonempty W]`: `W` is finite; `W` is not empty
+* `h`, `hm`, `h0`, `hS`: `GoalFree.SureForm X b ρ`; `GoalFree.AxiomSeenLotMean β X`; `0 < β`; `S.Ok`
+* `k0`, `k1`, `δ0`, `hδ`: `0 < κ`; `κ < 1`; `0 ≤ δ`; `∀ (w : W) (y : S.Out), d y = some w → S.delay
+  y ≤ δ`
+* `hw`: `∀ (w : W), κ ≤ ∑ y, if d y = some w then S.menu.law (c w) y else 0`
+* `hv`: `∀ (w : W), (∑ y, if d y = some w then S.vol y else 0) ≤ κ * v`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form, `hm`: after a seen
   lot the metric takes the mean of order `β`
 * `β`: the order (implicit), with `h0`: positive
@@ -91,6 +99,12 @@ theorem SureForm.mean_words (h : SureForm X b ρ) (hm : AxiomSeenLotMean β X) (
 open Classical in
 /-- **a bound for the number of disjoint sets of outcomes of one kind.**
 
+* `h`, `hm`, `h0`, `hS`: `GoalFree.SureForm X b ρ`; `GoalFree.AxiomSeenLotMean β X`; `0 < β`; `S.Ok`
+* `w0`, `δ0`, `hw`, `hv`: `0 < w`; `0 ≤ δ`; `∀ (i : S.menu.Opt), ∀ y ∈ E i, w ≤ S.menu.law i y`; `∀
+  (i : S.menu.Opt), ∀ y ∈ E i, S.vol y ≤ v`
+* `hδ`, `hs`, `hF`, `dis`: `∀ (i : S.menu.Opt), ∀ y ∈ E i, S.delay y ≤ δ`; `0 < s`; `F.Nonempty`;
+  `(↑F).PairwiseDisjoint id`
+* `mem`: `∀ A ∈ F, A.card = s ∧ ∃ i, A ⊆ E i`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form, `hm`: after a seen
   lot the metric takes the mean of order `β`
 * `β`: the order (implicit), with `h0`: positive

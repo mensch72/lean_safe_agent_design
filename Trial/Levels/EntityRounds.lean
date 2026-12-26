@@ -63,6 +63,7 @@ variable {X B B' A K : Type}
 
 /-- **The conditions on the data**: real choices, and a next state after each.
 
+* `[Zero K]`: the 0 of `K`
 * `X`, `B`, `B'`, `A`, `K`: as in `Rounds` (implicit)
 * `R`: the rounds
 
@@ -77,6 +78,9 @@ structure Proper [Zero K] (R : Rounds X B B' A K) : Prop where
 
 /-- the options of the entity: the pairs of options of its members.
 
+* `X`, `B`, `B'`, `A`, `K`: the states at which a round starts, what the entity can see, what a
+  member can know, the options of the members, the scalars of the probabilities (implicit)
+* `b`: an element of `B`
 * `R`: the rounds, `b`: what the entity sees
 
 The result is a list of pairs. -/
@@ -87,6 +91,10 @@ variable [DecidableEq B] [DecidableEq B'] [DecidableEq A]
 
 /-- the signature of the coarse form: one player with one type of event, who chooses a pair.
 
+* `X`, `B`, `B'`, `A`, `K`: the states at which a round starts, what the entity can see, what a
+  member can know, the options of the members, the scalars of the probabilities (implicit)
+* `[DecidableEq B]`, `[DecidableEq A]`: equality in `B` can be decided; equality in `A` can be
+  decided
 * `R`: the rounds
 
 The result is a signature of the project. -/
@@ -101,6 +109,10 @@ abbrev coarseSig (R : Rounds X B B' A K) : GameSig where
 
 /-- the signature of the fine form: two players with one type of event each.
 
+* `X`, `B`, `B'`, `A`, `K`: the states at which a round starts, what the entity can see, what a
+  member can know, the options of the members, the scalars of the probabilities (implicit)
+* `[DecidableEq B']`, `[DecidableEq A]`: equality in `B'` can be decided; equality in `A` can be
+  decided
 * `R`: the rounds
 
 The result is a signature of the project. -/
@@ -115,6 +127,10 @@ abbrev fineSig (R : Rounds X B B' A K) : GameSig where
 
 /-- **The coarse form**: the entity chooses a pair of options in one move, which takes the time 1.
 
+* `X`, `B`, `B'`, `A`, `K`: the states at which a round starts, what the entity can see, what a
+  member can know, the options of the members, the scalars of the probabilities (implicit)
+* `[DecidableEq B]`, `[DecidableEq A]`, `[One K]`: equality in `B` can be decided; equality in `A`
+  can be decided; the 1 of `K`
 * `R`: the rounds
 
 The result is an event game form on the states at which a round starts. -/
@@ -129,6 +145,10 @@ def coarse [One K] (R : Rounds X B B' A K) : EventGameForm R.coarseSig X K where
 /-- **The fine form**: the first member chooses, then the second one, who is not told what the first
 has done; the first of the two moves takes no time and the second takes the time 1.
 
+* `X`, `B`, `B'`, `A`, `K`: the states at which a round starts, what the entity can see, what a
+  member can know, the options of the members, the scalars of the probabilities (implicit)
+* `[DecidableEq B']`, `[DecidableEq A]`, `[Zero K]`, `[One K]`: equality in `B'` can be decided;
+  equality in `A` can be decided; the 0 of `K`; the 1 of `K`
 * `R`: the rounds
 
 The result is an event game form. Its states are those of the coarse form with what the first
@@ -148,6 +168,10 @@ def fine [Zero K] [One K] (R : Rounds X B B' A K) :
 
 /-- the place of a pair of options in the list of the entity.
 
+* `X`, `B`, `B'`, `A`, `K`: the states at which a round starts, what the entity can see, what a
+  member can know, the options of the members, the scalars of the probabilities (implicit)
+* `[DecidableEq A]`: equality in `A` can be decided
+* `b`: an element of `B`
 * `R`: the rounds, `b`: what the entity sees
 * `i`, `j`: the places of the two options in the lists of the members
 
@@ -163,6 +187,12 @@ def index (R : Rounds X B B' A K) (b : B)
 omit [DecidableEq B] [DecidableEq B'] in
 /-- at this place there is the pair.
 
+* `X`, `B`, `B'`, `A`, `K`: the states at which a round starts, what the entity can see, what a
+  member can know, the options of the members, the scalars of the probabilities (implicit)
+* `[DecidableEq A]`: equality in `A` can be decided
+* `b`: an element of `B`
+* `hi`, `hj`: `(R.menu false (R.knows false b))[↑i]? = some a`; `(R.menu true (R.knows true b))[↑j]?
+  = some a'`
 * `R`: the rounds, `b`: what the entity sees
 * `i`, `j`, `a`, `a'`: the places and the two options (implicit), `hi`, `hj`: they belong together
 
@@ -183,6 +213,10 @@ theorem index_spec (R : Rounds X B B' A K) (b : B)
 
 /-- **How the moves of the entity are carried out**: the first member moves, then the second.
 
+* `X`, `B`, `B'`, `A`, `K`: the states at which a round starts, what the entity can see, what a
+  member can know, the options of the members, the scalars of the probabilities (implicit)
+* `[DecidableEq B]`, `[DecidableEq B']`, `[DecidableEq A]`: equality in `B` can be decided; equality
+  in `B'` can be decided; equality in `A` can be decided
 * `R`: the rounds
 * `occ`, `occ'`: the labels of the tree of the coarse form and of that of the fine one
 * `hl`: for each label of the entity those of its members are there
@@ -199,6 +233,11 @@ def relay (R : Rounds X B B' A K) (occ : List R.coarseSig.Label) (occ' : List R.
 
 /-- the two moves of the members in place of one move of the entity.
 
+* `X`, `B`, `B'`, `A`, `K`: the states at which a round starts, what the entity can see, what a
+  member can know, the options of the members, the scalars of the probabilities (implicit)
+* `[DecidableEq B]`, `[DecidableEq B']`, `[DecidableEq A]`: equality in `B` can be decided; equality
+  in `B'` can be decided; equality in `A` can be decided
+* `m`: an element of `Move R.coarseSig X`
 * `R`: the rounds, `m`: the move of the entity
 
 The result is a history of the fine form. -/
@@ -216,6 +255,8 @@ variable {Sg Sg' : Responsibility.Sig} {O O' : Type}
 omit [DecidableEq B] [DecidableEq B'] [DecidableEq A] in
 /-- the members' tree of a chance node that may be left out.
 
+* `[Zero K]`: the 0 of `K`
+* `l`: an element of `List (K × Responsibility.GTree Sg' O' K)`
 * `Sg`, `Sg'`, `O`, `O'`, `K`: the labels, the outcomes and the scalars (implicit)
 * `c`, `g`: as in `carried`
 * `d`: the tree for the empty list, `l`: the weights and the trees
@@ -247,6 +288,8 @@ theorem carried_mkChance [Zero K] (c : ∀ y, Relay Sg (Sg'.Act y)) (g : O' → 
 omit [DecidableEq B] [DecidableEq B'] [DecidableEq A] in
 /-- the tree for the empty list does not matter for others.
 
+* `[Zero K]`: the 0 of `K`
+* `h`: `l ≠ []`
 * `Sg`, `O`, `K`: the labels, the outcomes and the scalars (implicit)
 * `d`, `d'`: two trees for the empty list
 * `l`: the weights and the trees (implicit), `h`: there are some
@@ -267,6 +310,11 @@ theorem mkChance_default [Zero K] (d d' : GTree Sg O K) {l : List (K × GTree Sg
 omit [DecidableEq B] [DecidableEq B'] [DecidableEq A] in
 /-- the canonical form of a law whose points are renamed one to one.
 
+* `α`, `β`: the points, the points of the lists (implicit)
+* `[DecidableEq α]`, `[DecidableEq β]`, `[AddMonoid K]`, `[DecidableEq K]`: equality in `α` can be
+  decided; equality in `β` can be decided; the elements of `K` can be added; equality in `K` can be
+  decided
+* `hf`: `Function.Injective f`
 * `K`: the scalars (implicit), `α`, `β`: the points (implicit)
 * `f`: the new names, `hf`: one to one
 * `d`: the law

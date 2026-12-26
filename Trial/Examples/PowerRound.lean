@@ -240,6 +240,7 @@ theorem round_mem_states (s : St) : RoundState.round s ∈ states := by
 
 /-- the robot's policy charges actions of the robot's menu only
 
+* `_h`: `(PowerRound.πr s).Charges a`
 * `s`: the state
 * `a`: the action
 * `h`: the hypothesis that `πr s` charges `a`
@@ -312,7 +313,10 @@ open PowerCount
 def allStates : List St := [.s0, .u1, .d1, .u2, .d2, .tA, .tB, .tC]
 
 /-- `cap_val` in the form the congruence lemmas of the count-level quantities read: the
-capability agrees with the table `capVal` at every listed goal of every human. -/
+capability agrees with the table `capVal` at every listed goal of every human.
+
+* `h`: the human
+* `g`: the goal label -/
 theorem cap_val' :
     ∀ h : Fin 2, ∀ g ∈ model.goals h, ∀ s, cap h g s = (fun _ => capVal) h g s :=
   cap_val

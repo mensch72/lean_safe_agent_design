@@ -27,6 +27,8 @@ namespace GoalFree
 /-- **The law of a new outcome and the time**: after the old outcome `y` the new one has the law
 `κ y`, and the time stays the same.
 
+* `[MeasurableSpace Ω₀]`, `[MeasurableSpace Ω]`: the measurable sets of `Ω₀`; the measurable sets of
+  `Ω`
 * `Ω₀`, `Ω`: the old and the new outcomes (implicit)
 * `κ`: for each old outcome the law of the new one
 * `m`: the law of the old outcome and the time
@@ -39,6 +41,7 @@ noncomputable def noiseLaw {Ω₀ Ω : Type} [MeasurableSpace Ω₀] [Measurable
 /-- **A change of the outcome that nobody steers**: after the outcome `y` the new outcome has the
 law `κ y`, and it comes at the same time. The volume goes through this change as the chances do.
 
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
 * `S`: the wide prospect
 * `Ω`: the new outcomes (implicit)
 * `κ`: for each old outcome the law of the new one
@@ -58,6 +61,10 @@ variable {Ω₀ Ω : Type} [MeasurableSpace Ω₀] [MeasurableSpace Ω] {κ : Ke
 
 /-- the integral over the law of the new outcome and the time.
 
+* `Ω₀`, `Ω`: the outcomes before the change, the new outcomes (implicit)
+* `[MeasurableSpace Ω₀]`, `[MeasurableSpace Ω]`, `[ProbabilityTheory.IsMarkovKernel κ]`: the
+  measurable sets of `Ω₀`; the measurable sets of `Ω`; the laws are probabilities
+* `hg`: `Measurable g`
 * `κ`: for each old outcome the law of the new one, of mass 1 (implicit)
 * `m`: the law of the old outcome and the time (implicit)
 * `g`: the integrand (implicit), with `hg`: it is measurable
@@ -75,6 +82,10 @@ theorem lintegral_noiseLaw {g : Ω × ℝ → ℝ≥0∞} (hg : Measurable g) :
 
 /-- the chance that the new outcome is in a set and the time in another one.
 
+* `Ω₀`, `Ω`: the outcomes before the change, the new outcomes (implicit)
+* `[MeasurableSpace Ω₀]`, `[MeasurableSpace Ω]`, `[ProbabilityTheory.IsMarkovKernel κ]`: the
+  measurable sets of `Ω₀`; the measurable sets of `Ω`; the laws are probabilities
+* `hB`, `hD`: `MeasurableSet B`; `MeasurableSet D`
 * `κ`: for each old outcome the law of the new one, of mass 1 (implicit)
 * `m`: the law of the old outcome and the time (implicit)
 * `B`: a set of new outcomes (implicit), with `hB`: it is measurable
@@ -96,6 +107,10 @@ theorem noiseLaw_prod {B : Set Ω} (hB : MeasurableSet B) {D : Set ℝ} (hD : Me
 
 /-- the discounted chance of a set of new outcomes.
 
+* `Ω₀`, `Ω`: the outcomes before the change, the new outcomes (implicit)
+* `[MeasurableSpace Ω₀]`, `[MeasurableSpace Ω]`, `[ProbabilityTheory.IsMarkovKernel κ]`: the
+  measurable sets of `Ω₀`; the measurable sets of `Ω`; the laws are probabilities
+* `hB`: `MeasurableSet B`
 * `κ`: for each old outcome the law of the new one, of mass 1 (implicit)
 * `m`: the law of the old outcome and the time (implicit)
 * `r`: the rate
@@ -123,6 +138,11 @@ theorem noiseLaw_disc (r : ℝ) {B : Set Ω} (hB : MeasurableSet B) :
 
 /-- a set of new outcomes with the volume 0 has the chance 0.
 
+* `Ω₀`, `Ω`: the outcomes before the change, the new outcomes (implicit)
+* `[MeasurableSpace Ω₀]`, `[MeasurableSpace Ω]`, `[ProbabilityTheory.IsMarkovKernel κ]`: the
+  measurable sets of `Ω₀`; the measurable sets of `Ω`; the laws are probabilities
+* `hB`, `h0`: `MeasurableSet B`; `(v.bind ⇑κ) B = 0`
+* `hm`: `∀ (B : Set Ω₀), MeasurableSet B → v B = 0 → m (B ×ˢ Set.univ) = 0`
 * `κ`: for each old outcome the law of the new one, of mass 1 (implicit)
 * `m`: the law of the old outcome and the time (implicit)
 * `v`: the volume of the old outcomes (implicit), with `hm`: sets of volume 0 have the chance 0
@@ -144,6 +164,12 @@ theorem noiseLaw_null {v : Measure Ω₀}
 
 /-- no finite description of the new outcomes gives more than the integral over the old ones.
 
+* `Ω₀`, `Ω`, `ι`: the outcomes before the change, the new outcomes, the cells (implicit)
+* `[MeasurableSpace Ω₀]`, `[MeasurableSpace Ω]`, `[ProbabilityTheory.IsMarkovKernel κ]`: the
+  measurable sets of `Ω₀`; the measurable sets of `Ω`; the laws are probabilities
+* `hζ`, `hF`, `hq`, `hT`: `1 ≤ ζ`; `Measurable F`; `∀ (a : ι), q a ≤ v.withDensity F`;
+  `GoalFree.IsCells (v.bind ⇑κ) T`
+* `hq'`: `∀ (a : ι) (B : Set Ω), MeasurableSet B → (q' a) B = ∫⁻ (y : Ω₀), (κ y) B ∂q a`
 * `ζ`: the exponent (implicit), with `hζ`: it is at least 1
 * `κ`: for each old outcome the law of the new one, of mass 1 (implicit)
 * `v`: the volume of the old outcomes (implicit)
@@ -197,6 +223,10 @@ variable {S : WideProspect} {ζ r : ℝ} {Ω : Type} [MeasurableSpace Ω] {κ : 
 /-- after such a change a wide prospect still has the laws, if the new volume can be covered by
 countably many sets of finite volume.
 
+* `Ω`: the new outcomes (implicit)
+* `[MeasurableSpace Ω]`, `[ProbabilityTheory.IsMarkovKernel κ]`: the measurable sets of `Ω`; the
+  laws are probabilities
+* `hS`: `S.Ok`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 * `κ`: for each old outcome the law of the new one, of mass 1 (implicit)
 * `h`: countably many sets of finite volume cover the new outcomes
@@ -224,6 +254,10 @@ theorem Ok.noise (hS : S.Ok) (h : SigmaFinite (S.vol.bind κ)) : (S.noise κ).Ok
 
 /-- such a change does not raise the count.
 
+* `Ω`: the new outcomes (implicit)
+* `[MeasurableSpace Ω]`, `[ProbabilityTheory.IsMarkovKernel κ]`: the measurable sets of `Ω`; the
+  laws are probabilities
+* `hS`, `hζ`, `hr`: `S.Ok`; `1 ≤ ζ`; `0 ≤ r`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 * `κ`: for each old outcome the law of the new one, of mass 1 (implicit)
 * `h`: countably many sets of finite volume cover the new outcomes
@@ -254,6 +288,10 @@ theorem Ok.value_noise_le (hS : S.Ok) (h : SigmaFinite (S.vol.bind κ)) (hζ : 1
 
 /-- **A change of the outcome that nobody steers does not raise power**, for any number of outcomes.
 
+* `Ω`: the new outcomes (implicit)
+* `[MeasurableSpace Ω]`, `[ProbabilityTheory.IsMarkovKernel κ]`: the measurable sets of `Ω`; the
+  laws are probabilities
+* `hS`, `hζ`, `hr`: `S.Ok`; `1 ≤ ζ`; `0 ≤ r`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 * `κ`: for each old outcome the law of the new one, of mass 1 (implicit)
 * `h`: countably many sets of finite volume cover the new outcomes

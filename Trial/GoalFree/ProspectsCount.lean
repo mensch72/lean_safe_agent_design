@@ -40,6 +40,8 @@ open Classical in
 that volumes add up, and let each plan of the first be no sooner and no surer than what the map
 makes of a plan of the second. Then the first has at most the power of the second.
 
+* `hX`, `hS`, `hT`, `hf`: `GoalFree.ProspectShared X`; `S.Ok`; `T.Ok`; `Function.Surjective f`
+* `hv`: `∀ (y : S.Out), (∑ z, if f z = y then T.vol z else 0) = S.vol y`
 * `X`: the metric (implicit), with `hX`: the axioms
 * `S`, `T`: the two prospects (implicit), with `hS`, `hT`: their laws
 * `f`: the map of the outcomes, with `hf`: each outcome is hit, `hv`: volumes add up
@@ -77,6 +79,8 @@ theorem ProspectShared.le_of_map (hX : ProspectShared X) {S T : Prospect} (hS : 
 
 /-- **Names do not count, and what is no sooner and no surer adds nothing.**
 
+* `hX`, `hS`, `hT`, `hv`: `GoalFree.ProspectShared X`; `S.Ok`; `T.Ok`; `∀ (y : S.Out), T.vol (e y) =
+  S.vol y`
 * `X`: the metric (implicit), with `hX`: the axioms
 * `S`, `T`: the two prospects (implicit), with `hS`, `hT`: their laws
 * `e`: a correspondence of the outcomes, with `hv`: the volumes agree
@@ -99,6 +103,8 @@ theorem ProspectShared.le_of_equiv (hX : ProspectShared X) {S T : Prospect} (hS 
 
 /-- **Two prospects that differ in names only have the same power.**
 
+* `hX`, `hS`, `hT`, `hv`: `GoalFree.ProspectShared X`; `S.Ok`; `T.Ok`; `∀ (y : S.Out), T.vol (e y) =
+  S.vol y`
 * `X`: the metric (implicit), with `hX`: the axioms
 * `S`, `T`: the two prospects (implicit), with `hS`, `hT`: their laws
 * `e`: a correspondence of the outcomes, with `hv`: the volumes agree
@@ -118,6 +124,10 @@ theorem ProspectShared.eq_of_equiv (hX : ProspectShared X) {S T : Prospect} (hS 
 
 /-- a prospect that follows after every result of a seen lot may as well follow after the lot.
 
+* `[Fintype C]`: `C` is finite
+* `hX`, `h0`, `h1`, `hS`: `GoalFree.ProspectShared X`; `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c :
+  C), (S c).Ok`
+* `hK`: `K.Ok`
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 * `C`: the results of the lot (implicit)
 * `γ`: their chances (implicit), with `h0`: positive, `h1`: they add up to 1
@@ -173,6 +183,7 @@ open Classical in
 /-- **A choice among outcomes that may fail to come**: under the plan `i` the outcome `i` comes with
 the chance `p i` after the time `t i`, and nothing comes otherwise.
 
+* `[Fintype ι]`, `[Nonempty ι]`: `ι` is finite; `ι` is not empty
 * `ι`: the outcomes, which are also the plans, finitely many and at least one (implicit)
 * `v`: the volume of each outcome
 * `t`: the time after which it comes
@@ -187,6 +198,7 @@ noncomputable def targets {ι : Type} [Fintype ι] [Nonempty ι] (v t p : ι →
 
 /-- the laws of `Prospect.point`.
 
+* `hp`, `hp'`, `ha`, `hδ`: `0 < p`; `p ≤ 1`; `0 < a`; `0 ≤ δ`
 * `p`, `a`, `δ`: chance, volume and time (implicit), with `hp`, `hp'`: `0 < p ≤ 1`, `ha`: `0 < a`,
   `hδ`: `0 ≤ δ`
 
@@ -211,6 +223,7 @@ theorem ok_point {p a δ : ℝ} (hp : 0 < p) (hp' : p ≤ 1) (ha : 0 < a) (hδ :
 
 /-- the laws of `Prospect.thin`.
 
+* `hS`, `hp`, `hp'`: `S.Ok`; `0 < p`; `p ≤ 1`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `p`: the chance (implicit), with `hp`, `hp'`: `0 < p ≤ 1`
 
@@ -235,6 +248,9 @@ theorem Ok.thin {S : Prospect} (hS : S.Ok) {p : ℝ} (hp : 0 < p) (hp' : p ≤ 1
 
 /-- the laws of `Prospect.targets`.
 
+* `[Fintype ι]`, `[Nonempty ι]`: `ι` is finite; `ι` is not empty
+* `hv`, `ht`, `hp`, `hp'`: `∀ (i : ι), 0 < v i`; `∀ (i : ι), 0 ≤ t i`; `∀ (i : ι), 0 < p i`; `∀ (i :
+  ι), p i ≤ 1`
 * `ι`: the outcomes (implicit)
 * `v`, `t`, `p`: volumes, times and chances (implicit), with `hv`: `0 < v`, `ht`: `0 ≤ t`, `hp`,
   `hp'`: `0 < p ≤ 1`
@@ -299,6 +315,7 @@ variable {ζ r : ℝ}
 
 /-- the exponent is positive.
 
+* `h`: `GoalFree.HasNumbers X ζ r`
 * `X`, `ζ`, `r`: the metric and its numbers (implicit), with `h`
 
 The result is the inequality. -/
@@ -306,6 +323,7 @@ theorem HasNumbers.pos (h : HasNumbers X ζ r) : 0 < ζ := one_pos.trans_le h.ex
 
 /-- the count of a sure outcome.
 
+* `h`, `ha`, `hδ`: `GoalFree.HasNumbers X ζ r`; `0 < a`; `0 ≤ δ`
 * `X`, `ζ`, `r`: the metric and its numbers (implicit), with `h`
 * `a`, `δ`: volume and delay (implicit), with `ha`: `0 < a`, `hδ`: `0 ≤ δ`
 
@@ -318,6 +336,10 @@ theorem HasNumbers.sure (h : HasNumbers X ζ r) {a δ : ℝ} (ha : 0 < a) (hδ :
 /-- the scale of a seen lot is an affine function of the count, on every bounded set of powers that
 are not negative.
 
+* `h`, `hU`, `h0`, `hx`: `GoalFree.HasNumbers X ζ r`; `0 < U`; `0 ≤ x`; `x ≤ U`
+* `hφ`: `∀ (C : Type) [inst : Fintype C] (γ : C → ℝ) (S : C → GoalFree.Prospect), (∀ (c : C), 0 < γ
+  c) → ∑ c, γ c = 1 → (∀ (c : C), (S c).Ok) → φ (X (GoalFree.Prospect.lot γ S)) = ∑ c, γ c * φ (X (S
+  c))`
 * `X`, `ζ`, `r`: the metric and its numbers (implicit), with `h`
 * `φ`: the scale (implicit), with `hφ`: the equation for seen lots
 * `U`: the greatest power looked at (implicit), with `hU`: `0 < U`
@@ -370,6 +392,10 @@ theorem HasNumbers.scale (h : HasNumbers X ζ r) {φ : ℝ → ℝ}
 
 /-- the count after a seen lot over prospects of a power that is not negative.
 
+* `[Fintype C]`: `C` is finite
+* `h`, `h0`, `h1`, `hS`: `GoalFree.HasNumbers X ζ r`; `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c :
+  C), (S c).Ok`
+* `hx`: `∀ (c : C), 0 ≤ X (S c)`
 * `X`, `ζ`, `r`: the metric and its numbers (implicit), with `h`
 * `C`: the results of the lot (implicit)
 * `γ`: their chances (implicit), with `h0`: positive, `h1`: they add up to 1
@@ -422,6 +448,9 @@ theorem HasNumbers.lot_of_nonneg (h : HasNumbers X ζ r) {C : Type} [Fintype C] 
 
 /-- **After a seen lot the count is the mean of the counts**, for all prospects.
 
+* `[Fintype C]`: `C` is finite
+* `h`, `h0`, `h1`, `hS`: `GoalFree.HasNumbers X ζ r`; `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c :
+  C), (S c).Ok`
 * `X`, `ζ`, `r`: the metric and its numbers (implicit), with `h`
 * `C`: the results of the lot (implicit)
 * `γ`: their chances (implicit), with `h0`: positive, `h1`: they add up to 1

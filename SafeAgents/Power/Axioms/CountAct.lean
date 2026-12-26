@@ -18,6 +18,7 @@ namespace SafeAgents
 of the mass of a state that meets (W2) in each argument on `(0, 1]`, is not negative there and
 is 1 at the volume 1 and the mass `p₀`, is `W v p = (v p / p₀)^(1 − ζ)`.
 
+* `hv`, `hv1`, `hp`, `hp1`: `0 < v`; `v ≤ 1`; `0 < p`; `p ≤ 1`
 * `ζ`: the exponent of the contributions
 * `p₀`: the precision
 * `W`: the weight, a function of the volume and of the mass

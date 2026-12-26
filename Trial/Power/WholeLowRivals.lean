@@ -91,6 +91,8 @@ theorem onlyFails_monoPower : OnlyFails (lowRule 1 fun _ : ℝ => 1) .monoPower 
 
 /-- the discount `e^(−d)`, with the facts that the rules below use.
 
+* `d`: a number
+
 The result is a function of the wait. -/
 noncomputable def expDisc (d : ℝ) : ℝ := Real.exp (-(1 * d))
 

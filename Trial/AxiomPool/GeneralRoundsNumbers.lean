@@ -99,6 +99,8 @@ noncomputable def sequences : Tree → ℕ
 
 /-- if each option fixes the landing, a landing is reached with probability 0 or 1.
 
+* `[Fintype Y]`: `Y` is finite
+* `hM`, `hc`: `M.Ok`; `M.Certain`
 * `Y`: the landings, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: its options are probability laws, and `hc`: each option leads
   to one landing for sure
@@ -119,6 +121,7 @@ theorem reach_certain {Y : Type} [Fintype Y] {M : Menu Y} (hM : M.Ok) (hc : M.Ce
 
 /-- **the count of a game and the number of landings within reach**, for volumes 1.
 
+* `hζ`, `hT`: `0 < ζ`; `T.Ok`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate
 * `T`: the game (implicit), with `hT`: in order
@@ -159,6 +162,7 @@ theorem count_ways {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {T : Tree} (hT : T.Ok) :
 /-- **the count of a game is at most 1 plus the number of option sequences**, for `ζ ≥ 1` and
 volumes of at least 1.
 
+* `hζ`, `hr`, `hT`, `hv`: `1 ≤ ζ`; `0 ≤ r`; `T.Ok`; `Pool.Tree.Every (fun v x ↦ 1 ≤ v) T`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `r`: the discount rate (implicit), with `hr`: not negative
 * `T`: the game (implicit), with `hT`: in order, and `hv`: all volumes are at least 1
@@ -194,6 +198,8 @@ theorem count_sequences {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) {T : Tree} 
 
 /-- the power of a game compared with that of a free choice among sure landings.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
+* `hζ`, `hT`: `0 < ζ`; `T.Ok`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate
 * `T`: the game (implicit), with `hT`: in order
@@ -258,6 +264,7 @@ def AxiomInfoFloorRounds (X : Tree → ℝ) : Prop := ∀ (T : Tree) (p : T.menu
 /-- **if only the ends count, the note's metric fails the three axioms on numbers**, for every
 positive `ζ`: a landing on the way counts too.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate
 
@@ -303,6 +310,7 @@ theorem not_power_ends {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
 /-- **if every landing counts, with the way to it, the note's metric tells the number of sure ways,
 and has the ceiling of the ways within reach**, for every positive `ζ`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate
 
@@ -319,6 +327,7 @@ theorem note_ways {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
 
 /-- **the note's metric has the ceiling of the option sequences exactly for `ζ ≥ 1`.**
 
+* `hζ`, `hr`: `0 < ζ`; `0 ≤ r`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate (implicit), with `hr`: not negative
 
@@ -339,6 +348,7 @@ theorem optionSequences_iff {ζ : ℝ} (hζ : 0 < ζ) {r : ℝ} (hr : 0 ≤ r) :
 /-- **the axioms on numbers for games imply those for one round**, if every landing counts and if
 the option sequences count.
 
+* `hr`: `0 ≤ r`
 * `X`: the metric on games
 * `r`: the discount rate (implicit), with `hr`: not negative
 
@@ -386,6 +396,7 @@ theorem not_nextRound_numbers : ¬ AxiomSureNumberRounds Tree.ways (nextRound op
 
 /-- if all volumes are 1 and nobody has to wait, a complete play has volume 1 and comes at once.
 
+* `hv`: `Pool.Tree.Every (fun v a ↦ v = 1 ∧ a = 0) T`
 * `T`: the game (implicit), with `hv`: all volumes are 1 and all waiting times 0
 * `x`: the complete play
 
@@ -401,6 +412,7 @@ theorem play_every {T : Tree} (hv : T.Every fun v a => v = 1 ∧ a = 0) (x : T.P
 
 /-- **the axiom on information for games implies the one for one round.**
 
+* `H`: `Pool.AxiomInfoFloorRounds X`
 * `X`: the metric on games (implicit), with `H`: it meets the axiom
 * `r`: the discount rate
 
@@ -425,6 +437,7 @@ theorem AxiomInfoFloorRounds.oneRound {X : Tree → ℝ} (H : AxiomInfoFloorRoun
 /-- **the note's metric is at least the information that the end of the game carries about the plan
 exactly for `ζ ≤ 1`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate
 

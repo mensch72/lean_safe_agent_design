@@ -275,6 +275,9 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D]
 
 /-- **No resolution goes below the recursion**, whether it depends on the history or not.
 
+* `n`: the fuel
+* `x`: the state
+* `h`: an element of `List (Move S X)`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of `G`
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
 * `[WaitWF D]`: what a well-formed law of waiting times is
@@ -349,6 +352,9 @@ theorem linValue_step (hG : G.RankLaw) {σ' : StatePolicy S X K} (hσ' : σ'.OnM
 omit [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D] in
 /-- the value under a state policy is the value under the policy that ignores the history.
 
+* `n`: the fuel
+* `x`: the state
+* `h`: an element of `List (Move S X)`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of `G`
 * `[Field K]`: sums and products of the scalars
 * `G`: the game form
@@ -394,6 +400,8 @@ def pathTotal {S : GameSig} {X K D : Type} [Field K] (G : EventGameForm S X K D)
 
 /-- **The value is the mean total of the histories**, so it is linear in the path law.
 
+* `n`: the fuel
+* `x`: the state
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of `G`
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
 * `[WaitWF D]`: what a well-formed law of waiting times is

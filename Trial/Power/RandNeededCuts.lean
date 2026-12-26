@@ -41,6 +41,9 @@ variable {R : MoveRule RandTime}
 
 /-- **The values of the sure moves to one later value can lie as far apart as one likes.**
 
+* `h4`: the common shift
+* `h2`, `h5`, `h6`: `WholeLow.AxiomCutWait R`; `WholeLow.AxiomMonoLater R`; `WholeLow.AxiomMonoPower
+  R`
 * `R`: the rule (implicit), with `h2`: a wait may be cut in two, `h4`: the common shift, `h5`, `h6`:
   (L4) in the later values and in the present power
 * `L`: the distance

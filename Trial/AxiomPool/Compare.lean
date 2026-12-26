@@ -52,6 +52,7 @@ theorem posNumbers_zero {X : Type} : PosNumbers (0 : Population X) :=
 
 /-- a population with a further player has somebody in it.
 
+* `hω`, `hm`: `0 < ω`; `Lives.PosNumbers m`
 * `X`: what a human can have (implicit)
 * `ω`: the number of humans of the player (implicit), `hω`: positive
 * `x`: what these humans have
@@ -76,6 +77,8 @@ theorem Peopled.add {X : Type} {m m' : Population X} (h : Peopled m) (h' : PosNu
 
 /-- the powers in one situation form a population with somebody in it.
 
+* `S`: the situations (implicit)
+* `hm`: `Pool.Peopled m`
 * `m`: the lives (implicit), `hm`: somebody is there, with positive numbers
 * `s`: the situation
 
@@ -96,6 +99,7 @@ theorem aggLow_add (ξ : ℝ) (m m' : Population ℝ) :
 
 /-- the powerlessness in one situation, with two players written out.
 
+* `S`: the situations (implicit)
 * `ξ`: the exponent
 * `a`, `b`: the numbers of humans of the two players
 * `x`, `y`: their lives
@@ -113,6 +117,8 @@ theorem aggLow_pair (ξ a b : ℝ) (x y : S → ℝ) (m : Population (S → ℝ)
 
 /-- a course for sure is a prospect.
 
+* `S`: the situations (implicit)
+* `hc`: `c.Ok`
 * `c`: the course (implicit), `hc`: no time is negative
 
 The result is `Prospect.Ok`. -/
@@ -121,6 +127,7 @@ theorem pure_ok {c : Course S} (hc : c.Ok) : Prospect.Ok (Meas.pure c) :=
 
 /-- without chance the step over chance changes nothing.
 
+* `hθ`: `θ ≠ 0`
 * `Ω`: the outcomes (implicit)
 * `θ`: the exponent (implicit), `hθ`: not 0
 * `c`, `y`: the outcome and the powers
@@ -151,6 +158,8 @@ def Prospect.Meets (μ : Prospect S) (s : S) : Prop := ∃ c ∈ μ.support, c.S
 
 /-- without chance, the situations that are met are those in which the course spends time.
 
+* `S`: the situations (implicit)
+* `hs`: `Pool.Course.Spends s c`
 * `c`: the course (implicit)
 * `s`: the situation (implicit), `hs`: time is spent there
 
@@ -160,6 +169,7 @@ theorem meets_pure {c : Course S} {s : S} (hs : c.Spends s) : Prospect.Meets (Me
 
 /-- every course spends time somewhere: in its last situation.
 
+* `S`: the situations (implicit)
 * `c`: the course
 
 The result is the existence. -/
@@ -172,6 +182,7 @@ theorem exists_spends (c : Course S) : ∃ s, c.Spends s := by
 
 /-- for a positive exponent, more power is less powerlessness.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), `hζ`: positive
 * `x`, `y`: two powers (implicit)
 
@@ -181,6 +192,7 @@ theorem lowOf_le {ζ : ℝ} (hζ : 0 < ζ) {x y : ℝ} : lowOf ζ y ≤ lowOf ζ
 
 /-- for a positive exponent, more powerlessness is strictly less power.
 
+* `hζ`, `hx`, `hy`: `0 < ζ`; `0 < x`; `0 < y`
 * `ζ`: the exponent (implicit), `hζ`: positive
 * `x`, `y`: two numbers (implicit), `hx`, `hy`: positive
 
@@ -190,6 +202,8 @@ theorem levelL_lt_iff {ζ : ℝ} (hζ : 0 < ζ) {x y : ℝ} (hx : 0 < x) (hy : 0
 
 /-- a total rises strictly with a number that is met.
 
+* `S`: the situations (implicit)
+* `hr`, `hκ`, `hc`, `hs`: `0 < r`; `0 < κ`; `c.Ok`; `Pool.Course.Spends s c`
 * `r`, `κ`: the rate and the unit (implicit), `hr`, `hκ`: positive
 * `y`, `z`: the numbers (implicit)
 * `c`: the course (implicit), `hc`: no time is negative
@@ -218,6 +232,8 @@ theorem total_lt {r κ : ℝ} (hr : 0 < r) (hκ : 0 < κ) {y z : S → ℝ} {c :
 
 /-- the step over time rises with the powers.
 
+* `S`: the situations (implicit)
+* `hc`: `c.Ok`
 * `p`: the numbers
 * `x`, `y`: the powers (implicit)
 * `c`: the course (implicit), `hc`: no time is negative
@@ -231,6 +247,8 @@ theorem overTime_le (p : Exps) {x y : S → ℝ} {c : Course S} (hc : c.Ok) (h :
 
 /-- the step over time rises strictly with a power that is met.
 
+* `S`: the situations (implicit)
+* `hs`: `Pool.Course.Spends s c`
 * `p`: the numbers
 * `x`, `y`, `c`, `hc`, `h`: as in `overTime_le`
 * `s`: a situation (implicit), `hs`: time is spent there
@@ -246,6 +264,7 @@ theorem overTime_lt (p : Exps) {x y : S → ℝ} {c : Course S} (hc : c.Ok) (h :
 
 /-- the step over chance rises with the powers.
 
+* `hθ`, `hμ`: `0 < θ`; `μ.IsProb`
 * `Ω`: the outcomes (implicit)
 * `θ`: the exponent (implicit), `hθ`: positive
 * `μ`: the law (implicit), `hμ`: a probability law
@@ -261,6 +280,7 @@ theorem overChance_le {Ω : Type} {θ : ℝ} (hθ : 0 < θ) {μ : Meas ℝ Ω} (
 
 /-- the step over chance rises strictly with a power at a charged outcome.
 
+* `hc`: `c ∈ μ.support`
 * `Ω`, `θ`, `hθ`, `μ`, `hμ`, `x`, `y`, `h`: as in `overChance_le`
 * `c`: an outcome (implicit), `hc`: charged
 * `h1`: `x` is below `y` there
@@ -278,6 +298,7 @@ theorem overChance_lt {Ω : Type} {θ : ℝ} (hθ : 0 < θ) {μ : Meas ℝ Ω} (
 
 /-- the step over the humans falls when powerlessness rises.
 
+* `hξ`, `hm`, `hm'`: `0 < ξ`; `Pool.Peopled m`; `Pool.Peopled m'`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `m`, `m'`: two populations of powers (implicit), `hm`, `hm'`: somebody is in each
 
@@ -299,6 +320,8 @@ theorem overHumans_lt {ξ : ℝ} (hξ : 0 < ξ) {m m' : Population ℝ} (hm : Pe
 
 /-- first over the humans, less powerlessness in every situation is not worse.
 
+* `S`: the situations (implicit)
+* `hμ`, `hm`, `hm'`: `μ.Ok`; `Pool.Peopled m`; `Pool.Peopled m'`
 * `p`: the numbers
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 * `m`, `m'`: two populations of lives (implicit), `hm`, `hm'`: somebody is in each
@@ -314,6 +337,8 @@ theorem htc_le (p : Exps) {μ : Prospect S} (hμ : μ.Ok) {m m' : Population (S 
 
 /-- first over the humans, less powerlessness in a situation that is met is better.
 
+* `S`: the situations (implicit)
+* `hs`: `μ.Meets s`
 * `p`, `μ`, `hμ`, `m`, `m'`, `hm`, `hm'`, `h`: as in `htc_le`
 * `s`: a situation (implicit), `hs`: it is met
 * `h1`: there the second population has less powerlessness
@@ -331,6 +356,7 @@ theorem htc_lt (p : Exps) {μ : Prospect S} (hμ : μ.Ok) {m m' : Population (S 
 
 /-- first over the humans, equal powerlessness in every situation gives equal value.
 
+* `S`: the situations (implicit)
 * `p`: the numbers
 * `μ`: the prospect (implicit)
 * `m`, `m'`: two populations of lives (implicit)

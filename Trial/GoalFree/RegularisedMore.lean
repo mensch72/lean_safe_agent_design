@@ -44,6 +44,7 @@ namespace GoalFree
 /-- **a fair lot between two situations in the place of the choice**: the mean of the two values,
 minus `ζ − 1`.
 
+* `hζ`, `hr`, `hS`, `hT`: `1 ≤ ζ`; `0 ≤ r`; `S.Ok`; `T.Ok`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `r`: the rate of time (implicit), with `hr`: not negative
 * `S`, `T`: the situations (implicit), with `hS`, `hT`: their laws
@@ -66,6 +67,7 @@ theorem regKlyubin_coin {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) {S T : Situ
 
 /-- the value of the choice between two situations.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `ζ`, `r`: the two numbers of the metric, any reals
 * `S`, `T`: the situations (implicit), with `hS`, `hT`: their laws
 
@@ -77,6 +79,7 @@ theorem regKlyubin_choice_eq (ζ r : ℝ) {S T : Situation} (hS : S.Ok) (hT : T.
 
 /-- **a fair lot in the place of a choice costs the regularised version at least `ζ`.**
 
+* `hζ`, `hr`, `hS`, `hT`: `1 ≤ ζ`; `0 ≤ r`; `S.Ok`; `T.Ok`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `r`: the rate of time (implicit), with `hr`: not negative
 * `S`, `T`: the situations (implicit), with `hS`, `hT`: their laws
@@ -89,6 +92,7 @@ theorem regKlyubin_coin_le {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) {S T : S
 
 /-- **the loss is exactly `ζ` only for two situations of the same value.**
 
+* `hζ`, `hr`, `hS`, `hT`: `1 ≤ ζ`; `0 ≤ r`; `S.Ok`; `T.Ok`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `r`: the rate of time (implicit), with `hr`: not negative
 * `S`, `T`: the situations (implicit), with `hS`, `hT`: their laws
@@ -103,6 +107,7 @@ theorem regKlyubin_coin_eq_iff {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) {S T
 
 /-- **the individual power, times `ζ`, always loses exactly `ζ`.**
 
+* `hζ`, `hr`, `hS`, `hT`: `1 ≤ ζ`; `0 ≤ r`; `S.Ok`; `T.Ok`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `r`: the rate of time (implicit), with `hr`: not negative
 * `S`, `T`: the situations (implicit), with `hS`, `hT`: their laws
@@ -115,6 +120,8 @@ theorem options_coin {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) {S T : Situati
 
 /-- the free choice among sure outcomes of volume 1 that come at once has `log₂` of their number.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
+* `hζ`: `0 ≤ ζ`
 * `ζ`: the exponent (implicit), with `hζ`: not negative
 * `r`: the rate of time, any real
 * `B`: the outcomes, finitely many and at least one
@@ -129,6 +136,9 @@ theorem regKlyubin_freeChoice {ζ : ℝ} (hζ : 0 ≤ ζ) (r : ℝ) (B : Type) [
 place of the choice always cost the same**: a lot between two rooms with two doors each and one
 between a room with one door and one with four have the same value, and the two choices have not.
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
+* `h`: `∀ (S T : GoalFree.Situation), S.Ok → T.Ok → (X S ≤ X T ↔ GoalFree.regKlyubin ζ r S ≤
+  GoalFree.regKlyubin ζ r T)`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `r`: the rate of time (implicit), with `hr`: not negative
 * `X`: the metric (implicit), with `h`: it ranks two situations as `regKlyubin ζ r` does
@@ -172,6 +182,7 @@ theorem not_lotLoss_of_regOrder {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) {X 
 
 /-- **the regularised version fails the fifth axiom, also with an open loss.**
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `r`: the rate of time (implicit), with `hr`: not negative
 
@@ -199,6 +210,7 @@ theorem regKlyubin_smallTarget_iff (ζ r : ℝ) : AxiomSmallTarget (regKlyubin �
 
 /-- **a sure outcome that comes later has less of it exactly for `r > 0`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the rate of time, any real
 
@@ -221,6 +233,7 @@ theorem regKlyubin_sooner_iff {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
 
 /-- two sure outcomes decide the numbers `ζ = 1` and `r = 0`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the rate of time (implicit)
 * `h1`: a sure outcome of volume 2 that comes at once has the value 0
@@ -236,6 +249,7 @@ theorem numbers_of_sure {ζ r : ℝ} (hζ : 0 < ζ) (h1 : regKlyubin ζ r (sure 
 
 /-- **with one plan only the regularised version is always 0 exactly for `ζ = 1` and `r = 0`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the rate of time, any real
 
@@ -251,6 +265,7 @@ theorem regKlyubin_noChoice_iff {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
 
 /-- **the regularised version reads the menu only exactly for `ζ = 1` and `r = 0`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the rate of time, any real
 
@@ -276,6 +291,7 @@ theorem regKlyubin_menuOnly_iff {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
 
 /-- if no plan has a positive worth, the regularised version is at most Klyubin's empowerment.
 
+* `hS`, `h`: `S.Ok`; `∀ (i : S.menu.Opt), GoalFree.planWorth ζ r S i ≤ 0`
 * `ζ`, `r`: the two numbers of the metric (implicit)
 * `S`: the situation (implicit), with `hS`: its laws, `h`: no plan has a positive worth
 
@@ -292,6 +308,7 @@ theorem regKlyubin_le_klyubin {ζ r : ℝ} {S : Situation} (hS : S.Ok)
 
 /-- the mean delay of a plan counts against it, if the rate of time is not negative.
 
+* `hζ`, `hr`, `hS`: `0 ≤ ζ`; `0 ≤ r`; `S.Ok`
 * `ζ`: the exponent (implicit), with `hζ`: not negative
 * `r`: the rate of time (implicit), with `hr`: not negative
 * `S`: the situation (implicit), with `hS`: its laws
@@ -308,6 +325,7 @@ theorem delay_worth_nonpos {ζ r : ℝ} (hζ : 0 ≤ ζ) (hr : 0 ≤ r) {S : Sit
 /-- **the regularised version is always at most `log₂` of the number of plans exactly for `ζ = 1`
 and `r ≥ 0`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the rate of time, any real
 
@@ -341,6 +359,7 @@ theorem regKlyubin_planBound_iff {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
 /-- **if every volume is at least 1, the bound by the number of plans holds exactly for `ζ ≥ 1` and
 `r ≥ 0`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the rate of time, any real
 
@@ -379,6 +398,7 @@ theorem regKlyubin_planBoundLarge_iff {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
 /-- **if with chance one half nothing comes of the plan, the regularised version is always halved
 exactly for `ζ = 1` and `r = 0`**, among `ζ ≥ 1` and `r ≥ 0`.
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `r`: the rate of time (implicit), with `hr`: not negative
 
@@ -404,6 +424,8 @@ theorem regKlyubin_losesHalf_iff {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) :
 /-- if all plans have the same entropy `h`, the menu version is Klyubin's empowerment minus
 `(ζ − 1) h`.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hh`: `M.Ok`; `∀ (i : M.Opt), GoalFree.bitsEntropy (M.law i) = h`
 * `ζ`: the number of the metric
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
@@ -488,6 +510,7 @@ theorem not_nowhereBest_regKlyubin (ζ r : ℝ) : ¬ AxiomNowhereBest (regKlyubi
 /-- **the version for menus, which treats all outcomes alike, fails the first axiom for `ζ > 1`**:
 to merge two equally likely outcomes of a single plan raises it from `−(ζ − 1)` to 0.
 
+* `hζ`: `1 < ζ`
 * `ζ`: the number of the metric (implicit), with `hζ`: greater than 1
 
 The result is the negation of the axiom for this metric. -/

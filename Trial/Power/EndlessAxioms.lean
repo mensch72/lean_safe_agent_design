@@ -71,6 +71,8 @@ variable {H ι : Type} {St : ι → Type} (Hy : Hierarchy ℝ RandTime H A Ar ι
 /-- **The count of a play that may never end** (for review): the supremum, over the number of steps,
 of the counts of the cut plays.
 
+* `A`, `Ar`, `H`, `ι`, `St`: the players' actions, the robot's actions, the players, the names of
+  the models, the states of each model (implicit)
 * `Hy`: the hierarchy
 * `ζ`: the exponent
 * `p₀`: the yardstick of volumes
@@ -89,6 +91,8 @@ noncomputable def endCount (ζ p₀ ω : ℝ) (Vbar : Sit ι St → ℝ) (h : H)
 number of steps, of its values for the cut plays with 0 at the cut; long-term power is `-(1/η) log₂`
 of it.
 
+* `A`, `Ar`, `H`, `ι`, `St`: the players' actions, the robot's actions, the players, the names of
+  the models, the states of each model (implicit)
 * `Hy`: the hierarchy
 * `η`, `κ`, `ω`: the exponent, the unit and the discount rate of long-term power
 * `P`: the power of all now, possibly `∞`
@@ -104,6 +108,8 @@ noncomputable def endLow (η κ ω : ℝ) (P : Sit ι St → EReal) (Lbar : Sit 
 /-- **Every play ends** (for review): hand-overs, moves aimed at a waypoint and moves at which
 nobody aims all lower the rank.
 
+* `A`, `Ar`, `H`, `ι`, `St`: the players' actions, the robot's actions, the players, the names of
+  the models, the states of each model (implicit)
 * `Hy`: the hierarchy
 
 The result is a proposition. -/
@@ -113,6 +119,8 @@ def Ends : Prop := Hy.Lawful ∧ Hy.FlowLaw
 mean of `e^(-ω D)` over the total time `D` of the next `n` steps, counted where the play has not
 ended, goes to 0 as `n` grows.
 
+* `A`, `Ar`, `H`, `ι`, `St`: the players' actions, the robot's actions, the players, the names of
+  the models, the states of each model (implicit)
 * `Hy`: the hierarchy
 
 The result is a proposition about the hierarchy, in which no number of a metric occurs. It holds
@@ -126,6 +134,7 @@ end Hierarchy
 /-- **The complete metric of the published note, for plays that may never end** (for review): the
 same formulas as `timeMetric`, with the count and the count of powerlessness read as limits.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `n`: the six numbers `ζ`, `ω_H`, `ξ`, `η`, `ω_r`, `κ`
 * `p₀`: the yardstick of volumes
 
@@ -142,6 +151,7 @@ noncomputable def endlessMetric (n : Numbers) (p₀ : ℝ) : EndlessMetric A Ar 
 
 /-- **Where every play ends the metric has the values of `M₀`** (for review).
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `M`: the metric with values that may be infinite
 * `M₀`: a metric for plays that end
 
@@ -160,6 +170,7 @@ at the situation with `k` steps to go, on the cut hierarchy, converge to its val
 situation. At the cut stands the count 1. For long-term power this is asked where time runs on and
 the values at the edge are bounded below, with every number `b` at the cut.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `M`: the metric
 
 The result is a proposition. The limits are taken in `[0, ∞]` for the count and in `[-∞, ∞]` for the
@@ -183,6 +194,7 @@ def EndlessMetric.LimitOfCuts (M : EndlessMetric A Ar) : Prop :=
 the values of a metric `M₀` that meets the axioms for plays that end, and its values are the limits
 of those for the cut plays.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `M`: the metric
 * `p₀`: the yardstick of volumes
 
@@ -194,6 +206,7 @@ def EndlessAxioms (M : EndlessMetric A Ar) (p₀ : ℝ) : Prop :=
 of at least 1 at the edge, in which each model has a state or every play ends; long-term power is
 compared where every play ends, and where time runs on and the values at the edge are bounded below.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `M`, `M'`: the two metrics
 
 The result is a proposition. -/
@@ -213,6 +226,7 @@ namespace Endless
 
 /-- The supremum of a growing sequence that stays at `l` from some step on is `l`.
 
+* `hu`, `h`: `Monotone u`; `∀ (n : ℕ), N ≤ n → u n = l`
 * `u`: the sequence (implicit), with `hu`: it grows
 * `N`, `l`: the step and the value (implicit), with `h`: from this step on the sequence has this
   value

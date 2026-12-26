@@ -51,6 +51,7 @@ open Classical in
 /-- **the number of outcomes that the human can make sure**: a goal below the chance 1 does not
 count at all.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `M`: the menu
 
@@ -60,6 +61,7 @@ noncomputable def surely [Fintype Ω] (M : Menu Ω) : ℝ := ∑ y, if M.reach y
 /-- **each option of the first menu has an option of the second near it**: the probabilities of the
 outcomes differ by at most `d` in all.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `d`: the distance
 * `M`, `L`: the menus
@@ -71,6 +73,7 @@ def Menu.Near [Fintype Ω] (d : ℝ) (M L : Menu Ω) : Prop :=
 
 /-- **a menu of sure options**: the human picks one of the outcomes of a set, and it comes.
 
+* `hS`: `S.Nonempty`
 * `Ω`: the outcomes (implicit)
 * `S`: the outcomes to pick from, with `hS`: there is at least one
 
@@ -82,6 +85,8 @@ noncomputable def sureMenu (S : Finset Ω) (hS : S.Nonempty) : Menu Ω :=
 open Classical in
 /-- a menu of sure options reaches its outcomes for sure and no others.
 
+* `Ω`: the outcomes (implicit)
+* `hS`: `S.Nonempty`
 * `S`: the outcomes to pick from, with `hS`: there is at least one
 * `y`: the outcome
 
@@ -103,6 +108,9 @@ variable [Fintype Ω]
 
 /-- the options of a menu of sure options are probability laws.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hS`: `S.Nonempty`
 * `S`: the outcomes to pick from, with `hS`: there is at least one
 
 The result is the property. -/
@@ -113,6 +121,7 @@ theorem ok_sureMenu (S : Finset Ω) (hS : S.Nonempty) : (sureMenu S hS).Ok :=
 
 /-- **options that do not help a menu do not help a larger one either.**
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -123,6 +132,7 @@ def AxiomNoHelp (X : Menu Ω → ℝ) : Prop := ∀ M L K : Menu Ω, M.Ok → L.
 
 /-- **menus that are close have close power.**
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -135,6 +145,7 @@ def AxiomCloseMenus (X : Menu Ω → ℝ) : Prop := ∀ M : Menu Ω, M.Ok → �
 than a part of it.** Chance decides whether the menu in question or a third one comes, and the
 human sees it.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -149,6 +160,7 @@ def AxiomChanceInclusion (X : Menu Ω → ℝ) : Prop := ∀ (M L K : Menu Ω) (
 /-- **options can overlap**: the power of two menus together, and that of options that both have, is
 at most the sum of the two powers.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -177,6 +189,9 @@ def AxiomAttributes (X : Menu Ω → ℝ) : Prop := ∃ (κ : ℝ) (Q : Type) (_
 /-- **options that do not help a menu do not help a larger one**, for power as a count of goals:
 where an option raises no capability of the small menu, it raises none of the large one.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hG`, `hS`: `0 < ζ`; `G.Ok`; `G.Stays`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the goals, with `hG`, `hS`: a proper family that contains to stay
 
@@ -191,6 +206,9 @@ theorem goals_noHelp {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : 
 
 /-- a menu near another has nearly its capability for each goal.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `h`, `hu`: `Pool.Menu.Near d M L`; `∀ (ω : Ω), 0 ≤ u ω ∧ u ω ≤ 1`
 * `M`, `L`: the menus
 * `d`: the distance, with `h`: each option of `M` has one of `L` within it
 * `u`: the goal, with `hu`: its degrees lie in [0, 1]
@@ -210,6 +228,9 @@ theorem near_best {M L : Menu Ω} {d : ℝ} (h : M.Near d L) {u : Ω → ℝ}
 
 /-- **menus that are close have close power**, for power as a count of goals.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hG`, `hS`: `0 < ζ`; `G.Ok`; `G.Stays`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the goals, with `hG`, `hS`: a proper family that contains to stay
 
@@ -236,6 +257,9 @@ theorem goals_closeMenus {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (h
 /-- **a move of chance before the choice keeps the comparison of nested menus**, for power as a
 count of goals.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hG`, `hS`: `0 < ζ`; `G.Ok`; `G.Stays`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the goals, with `hG`, `hS`: a proper family that contains to stay
 
@@ -259,6 +283,10 @@ theorem goals_chanceInclusion {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.O
 
 /-- **options can overlap, on the scale of the count**: the count is submodular.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hG`, `hC`, `h1`: `0 < ζ`; `G.Ok`; `C.Ok`; `C.Within A`
+* `h2`: `C.Within B`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the goals, with `hG`: positive volumes, degrees in [0, 1]
 * `A`, `B`, `C`: the menus, with `hC`: the options of `C` are probability laws, and `h1`, `h2`: each
@@ -283,6 +311,9 @@ theorem goals_overlap_count {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok)
 
 /-- **options can overlap**, for power as a count of goals, in bits.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hG`, `hS`: `0 < ζ`; `G.Ok`; `G.Stays`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the goals, with `hG`, `hS`: a proper family that contains to stay
 
@@ -306,6 +337,8 @@ theorem goals_overlap {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS :
 /-- a power with an exponent of at most 1 is concave: if one sum is at most another one whose two
 terms lie closer together, then the same holds for the sums of the powers.
 
+* `hu`, `hc`, `hca`, `hcb`: `0 ≤ u`; `0 ≤ c`; `c ≤ a`; `c ≤ b`
+* `hs`, `h0`, `h1`: `u + c ≤ a + b`; `0 < p`; `p ≤ 1`
 * `u`, `c`: the terms of the first sum, with `hu`, `hc`: not negative
 * `a`, `b`: the terms of the second sum, with `hca`, `hcb`: at least `c`, and `hs`: the sum is at
   least that of `u` and `c`
@@ -348,6 +381,9 @@ theorem rpow_add_rpow_le {a b c u p : ℝ} (hu : 0 ≤ u) (hc : 0 ≤ c) (hca : 
 /-- **options can overlap, on the scale `2^X`**, for power as a count of goals with an exponent of
 at least 1: there `2^X` is the count to the power `1/ζ`.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hG`, `hS`: `1 ≤ ζ`; `G.Ok`; `G.Stays`
 * `ζ`: the exponent, with `hζ`: at least 1
 * `G`: the goals, with `hG`, `hS`: a proper family that contains to stay
 
@@ -370,6 +406,9 @@ theorem goals_overlap_scale {ζ : ℝ} (hζ : 1 ≤ ζ) {G : Goals Ω} (hG : G.O
 
 /-- **the note's metric meets the four axioms.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y ∧ t y ≤ 1`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: between 0 and 1
@@ -388,6 +427,9 @@ theorem note_redundant {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ y,
 stay has the weight 1 and is shared by all outcomes; to reach the waypoint `y` has the weight
 `w_y^(1−ζ) t_y^ζ` and is an attribute of `y` alone. The unit is `1/ζ`.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y ∧ t y ≤ 1`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: between 0 and 1

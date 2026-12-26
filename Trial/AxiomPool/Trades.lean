@@ -83,6 +83,7 @@ theorem AxiomMoments.same {L L' : LongMetric} (h : AxiomMoments L) (hs : Same L'
 /-- with `AxiomMoments`, steady lives count as mixed ones: in the situation `true` two humans
 exchange their powers.
 
+* `h`, `hμ`: `Pool.AxiomMoments L`; `μ.Ok`
 * `L`: the metric (implicit), `h`: the axiom
 * `μ`: a world with two situations (implicit), `hμ`: a probability law without negative times
 * `u`, `v`: two powers
@@ -200,22 +201,34 @@ power from the same level in both versions.
 The result is a proposition. -/
 def Level : Prop := ∀ s, s ≠ T.now → T.x s = T.y s
 
-/-- there is somebody without the trade. The argument is the trade `T`; the result is `Peopled`. -/
+/-- there is somebody without the trade. The argument is the trade `T`; the result is `Peopled`.
+
+* `S`: the situations (implicit)
+* `μ`: an element of `Pool.Prospect S`
+* `T`: the trade -/
 theorem base_peopled : Peopled T.base :=
   peopled_cons T.ω_pos _ (peopled_cons T.ω_pos _ T.rest_pos).pos
 
 /-- there is somebody in the first version. The argument is the trade `T`; the result is `Peopled`.
--/
+* `S`: the situations (implicit)
+* `μ`: an element of `Pool.Prospect S`
+* `T`: the trade -/
 theorem own_peopled : Peopled T.own :=
   peopled_cons T.ω_pos _ (peopled_cons T.ω_pos _ T.rest_pos).pos
 
 /-- there is somebody in the second version. The argument is the trade `T`; the result is
-`Peopled`. -/
+`Peopled`.
+
+* `S`: the situations (implicit)
+* `μ`: an element of `Pool.Prospect S`
+* `T`: the trade -/
 theorem cross_peopled : Peopled T.cross :=
   peopled_cons T.ω_pos _ (peopled_cons T.ω_pos _ T.rest_pos).pos
 
 /-- **In each situation the two versions have the same powers**, only for other humans.
 
+* `S`: the situations (implicit)
+* `μ`: an element of `Pool.Prospect S`
 * `T`: the trade
 * `h`: without the trade the two groups have the same later power
 * `s`: the situation
@@ -235,6 +248,8 @@ end Trade
 
 /-- **With `AxiomMoments` it is the same who loses.**
 
+* `S`: the situations (implicit)
+* `h`, `hμ`, `hT`: `Pool.AxiomMoments L`; `μ.Ok`; `T.Level`
 * `L`: the metric (implicit), `h`: the axiom
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 * `T`: the trade, `hT`: without it the two groups have the same later power
@@ -246,6 +261,7 @@ theorem AxiomMoments.trade {L : LongMetric} (h : AxiomMoments L) {μ : Prospect 
 
 /-- a trade in the world with a clock: the first group gains one bit now, and one bit is lost later.
 
+* `hr`: `0 < r`
 * `r`: the rate (implicit), `hr`: positive
 * `a`, `a'`: the power of the traders now and later, without the trade
 * `b`, `b'`: the same for the others
@@ -319,6 +335,7 @@ def AxiomTellsLosers (L : LongMetric) : Prop :=
 
 /-- with `AxiomMoments` the metric cannot tell the two versions apart.
 
+* `h`: `Pool.AxiomMoments L`
 * `L`: the metric (implicit), `h`: the axiom
 
 The result is `¬ AxiomTellsTrades L`. -/
@@ -384,6 +401,7 @@ def AxiomCrossNeverBetter (L : LongMetric) : Prop :=
 
 /-- with `AxiomMoments` the version against others is not worse, since both have the same value.
 
+* `h`: `Pool.AxiomMoments L`
 * `L`: the metric (implicit), `h`: the axiom
 
 The result is `¬ AxiomCrossWorse L`. -/
@@ -393,6 +411,7 @@ theorem AxiomMoments.not_crossWorse {L : LongMetric} (h : AxiomMoments L) : ¬ A
 
 /-- with `AxiomMoments` the version against others is never better.
 
+* `h`: `Pool.AxiomMoments L`
 * `L`: the metric (implicit), `h`: the axiom
 
 The result is `AxiomCrossNeverBetter L`. -/
@@ -401,6 +420,7 @@ theorem AxiomMoments.crossNeverBetter {L : LongMetric} (h : AxiomMoments L) :
 
 /-- with `AxiomMoments` the version against others is not better from equal lives.
 
+* `h`: `Pool.AxiomMoments L`
 * `L`: the metric (implicit), `h`: the axiom
 
 The result is `AxiomCrossNotBetter L`. -/

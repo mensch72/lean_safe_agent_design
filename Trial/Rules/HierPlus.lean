@@ -10,8 +10,8 @@ a sum (as `Trial/Rules/ProposalPlus.lean` in rounds):
 
     score(s,a) = the score of the rule − extra(s,a).
 
-* If the further cost reads later choices only, exactly one behaviour follows the rule
-  (`HierProposal.with_exactly_one`).
+* If the further cost, the contribution to harm, the reference and the level read later choices
+  only, exactly one behaviour follows the rule (`HierProposal.with_exactly_one`).
 * If some action of every situation keeps everything, the expected sum of the further cost over a
   play is at most `k·C`, where `C` is the budget of a choice and `k` bounds the number of choices
   (`HierProposal.play_extra`).
@@ -21,8 +21,10 @@ a sum (as `Trial/Rules/ProposalPlus.lean` in rounds):
 `x_o = E[M_o(s') | s,a] − m_o(s)`. The three charges of `Trial/Rules/Losses.lean` are functions of
 the list of these changes; so for each of them, and for every other function, exactly one behaviour
 follows the rule (`HierProposal.overseers_exactly_one`). If each loss is charged for itself or only
-the greatest one, every overseer who counts is protected over a whole play
-(`HierProposal.play_overseer`, `HierProposal.le_charges`).
+the greatest one, what an overseer who counts cannot prevent stays bounded over a whole play
+(`HierProposal.play_overseer`, `HierProposal.le_charges`). This asks that some action keeps
+everything in every situation, that the levels are at most the present values, and that no
+hand-over raises `M_o` on average.
 
 **Status**: every theorem is proved with the standard axioms only; no `sorry`. Nothing is adopted.
 -/
@@ -41,6 +43,10 @@ variable {D : HierProposal H A Ar B Γ Θ ι St}
 
 /-- **The contribution to harm with its strength, and a further cost.**
 
+* `Ar`, `ι`, `St`: the robot's actions, the names of the models, the states of each model (implicit)
+* `p`: the policy
+* `s`: the start
+* `a`: an action of the robot
 * `b`: the strengths
 * `harm`, `extra`: the contribution to harm and the further cost, for a policy, a situation and an
   action
@@ -53,6 +59,10 @@ variable (D)
 
 /-- **A policy obeys the proposed rule with a further cost.**
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
 * `D`: the data
 * `b`: how strongly each part counts
 * `κ`, `ε`: the exponent and the floor for what the overseer cannot prevent
@@ -71,6 +81,10 @@ variable {D}
 
 /-- the score with a further cost is the score of the rule less the cost.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
 * `D`, `b`, `κ`, `ε`, `harm`, `extra`, `r`, `m`, `p`: as in `ObeysWith`
 * `s`, `a`: the situation and the action
 
@@ -91,6 +105,10 @@ theorem score_plusCost [Fintype H] (b : Strengths) (κ : ℕ) (ε : ℝ)
 /-- **Exactly one behaviour follows the rule with a further cost**, if the references and all costs
 read later choices only.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
 * `D`, `hD`: the data and their laws
 * `b`, `κ`, `ε`: as in `ObeysWith`
 * `harm`, `hh`, `extra`, `hx`: the contribution to harm, the further cost, and what they read
@@ -111,6 +129,11 @@ theorem with_exactly_one [Fintype H] (hD : D.Ok) (b : Strengths) (κ : ℕ) (ε 
 /-- **A part of the contribution to harm, over a whole play**: if some action keeps everything in
 every situation, a number per choice that costs at least `K` a unit adds up to at most `k·C/K`.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
+* `D`: the data of the rule on the hierarchy (implicit)
 * `hD`, `hS`: the laws of the data and the signs of the metric
 * `b`, `hα`, `hG`, `hb`, `hs'`, `hR`: the strengths, none of them negative
 * `κ`, `ε`, `harm`, `r`, `m`, `p`, `hp`: a policy that obeys the rule
@@ -146,6 +169,11 @@ theorem play_part [Fintype H] (hD : D.Ok) (hS : D.hier.Sound) {b : Strengths} (h
 
 /-- **A part of the further cost, over a whole play.**
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
+* `D`: the data of the rule on the hierarchy (implicit)
 * `hD`, `hS`, `b`, `hα`, `hG`, `hb`, `hs'`, `hR`, `κ`, `ε`, `r`, `m`, `U`, `hU`, `n`, `hn`, `k`,
   `hk`, `s`: as in `play_part`
 * `harm`, `hh`, `extra`: the contribution to harm, never negative, and the further cost
@@ -188,6 +216,9 @@ variable (D : HierProposal H A Ar B Γ Θ ι St)
 
 /-- **The data for one of several overseers.**
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`: the common data; what they say on the overseer is not used
 * `W`: the overseer
 
@@ -199,6 +230,9 @@ def watchedBy (W : HierOverseer Ar B ι St) : HierProposal H A Ar B Γ Θ ι St 
 
 /-- **What an action takes from one overseer**: `x_o(s,a) = E[M_o(s') | s,a] − m_o(s)`.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`, `W`: the common data and the overseer
 * `κ`, `ε`: the exponent and the floor
 * `m`: the level of this overseer, for a policy and a situation
@@ -213,6 +247,9 @@ variable {D}
 
 /-- the data with another overseer obey the same laws.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`, `hD`, `W`: the common data, their laws, and the overseer
 
 The result is `Ok`. -/
@@ -224,6 +261,10 @@ theorem watchedBy_ok (hD : D.Ok) (W : HierOverseer Ar B ι St) : (D.watchedBy W)
 /-- **With several overseers exactly one behaviour follows the rule**, whatever function of their
 losses the robot is charged with.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
 * `O`: the overseers
 * `D`, `hD`: the common data and their laws
 * `W`: what each of them can do
@@ -253,6 +294,7 @@ theorem overseers_exactly_one {O : Type} [Fintype H] (hD : D.Ok) (W : O → Hier
 /-- **Two charges that are at least the loss of each person times their factor**: each loss for
 itself, and only the greatest one.
 
+* `[Fintype O]`: `O` is finite
 * `O`: the persons
 * `w`, `hw`: the factors, not negative
 * `x`, `o`: the list of changes and a person
@@ -265,9 +307,15 @@ theorem le_charges {O : Type} [Fintype O] {w : O → ℝ} (hw : ∀ o, 0 ≤ w o
     (fun o _ => mul_nonneg (hw o) (le_max_left _ _)) (Finset.mem_univ o)),
     h.trans (le_greatestLoss w x o)⟩
 
-/-- **Every overseer who counts is protected over a whole play**, if the charge is at least their
-loss times a factor `K > 0`: so with each loss charged for itself, and with only the greatest one.
+/-- **What an overseer cannot prevent stays bounded over a whole play**, if the charge is at least
+their loss times a factor `K > 0`: so with each loss charged for itself, and with only the greatest
+one.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
+* `D`: the data of the rule on the hierarchy (implicit)
 * `hD`, `hS`, `b`, `hα`, `hG`, `hb`, `hs'`, `hR`, `κ`, `ε`, `harm`, `hh`, `r`, `m₀`, `U`, `hU`, `n`,
   `hn`, `k`, `hk`: as in `play_extra`
 * `extra`, `p`, `hp`, `h`: the charge, and a policy that obeys the rule; some action of every

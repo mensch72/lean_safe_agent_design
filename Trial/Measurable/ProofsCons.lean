@@ -19,6 +19,7 @@ open MeasureTheory
 
 /-- the injection of a component into a `Sigma` type is measurable
 
+* `[(i : ι) → MeasurableSpace (β i)]`: the measurable sets of each `β i`
 * `ι`: the indices
 * `β`: the components, measurable spaces
 * `[∀ i, MeasurableSpace (β i)]`: the σ-algebras on the components
@@ -31,6 +32,7 @@ theorem measurable_sigmaMk {ι : Type} {β : ι → Type} [∀ i, MeasurableSpac
 
 /-- the injection of a component into a `Sigma` type is a measurable embedding
 
+* `[(i : ι) → MeasurableSpace (β i)]`: the measurable sets of each `β i`
 * `ι`: the indices
 * `β`: the components, measurable spaces
 * `[∀ i, MeasurableSpace (β i)]`: the σ-algebras on the components
@@ -58,6 +60,7 @@ theorem measurableEmbedding_sigmaMk {ι : Type} {β : ι → Type} [∀ i, Measu
 /-- a function on the product of a space with a `Sigma` type of countably many components is
 measurable if it is measurable on every component
 
+* `[(i : ι) → MeasurableSpace (β i)]`: the measurable sets of each `β i`
 * `α`: the first factor
 * `ι`: the indices
 * `γ`: the values

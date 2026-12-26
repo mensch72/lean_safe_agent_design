@@ -52,6 +52,7 @@ variable {Ω : Type} [Fintype Ω]
 /-- the worth of a plan for a situation after each of whose outcomes another one follows: the worth
 of its first part, and the mean worth of what it does after each outcome.
 
+* `hS`, `hT`: `S.Ok`; `∀ (y : S.Out), (T y).Ok`
 * `ζ`, `r`: the two numbers of the metric
 * `S`: the first situation (implicit), with `hS`: its laws
 * `T`: the situation after each outcome (implicit), with `hT`: their laws
@@ -107,6 +108,7 @@ theorem planWorth_goOn (ζ r : ℝ) {S : Situation} {T : S.Out → Situation} (h
 the greatest sum of the information on the first outcome, the worth of the first plan, and the mean
 of the value after it.
 
+* `hS`, `hT`: `S.Ok`; `∀ (y : S.Out), (T y).Ok`
 * `ζ`, `r`: the two numbers of the metric, any reals
 * `S`: the first situation (implicit), with `hS`: its laws
 * `T`: the situation after each outcome (implicit), with `hT`: their laws
@@ -184,6 +186,7 @@ theorem regKlyubin_goOn (ζ r : ℝ) {S : Situation} {T : S.Out → Situation} (
 
 /-- **Klyubin's empowerment for a situation after each of whose outcomes another one follows.**
 
+* `hS`, `hT`: `S.Ok`; `∀ (y : S.Out), (T y).Ok`
 * `S`: the first situation (implicit), with `hS`: its laws
 * `T`: the situation after each outcome (implicit), with `hT`: their laws
 
@@ -209,6 +212,8 @@ def TellsPlan {Ω : Type} (M : Menu Ω) : Prop := ∀ i j y, M.law i y ≠ 0 →
 omit [Fintype Ω] in
 /-- if the outcome tells the plan, only one plan adds to its chance.
 
+* `Ω`: the outcomes (implicit)
+* `h`, `hy`: `GoalFree.TellsPlan M`; `M.law i y ≠ 0`
 * `M`: the menu (implicit), with `h`: the outcome tells the plan
 * `p`: the chances of the plans
 * `i`, `y`: a plan and an outcome (implicit), with `hy`: the outcome is possible under the plan
@@ -224,6 +229,9 @@ theorem play_tells {M : Menu Ω} (h : TellsPlan M) (p : M.Opt → ℝ) {i : M.Op
 omit [Fintype Ω] in
 /-- if the outcome tells the plan, the best chances are the sums of the chances.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `h`: `M.Ok`; `GoalFree.TellsPlan M`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws, `h`: the outcome tells the
   plan
 * `y`: the outcome
@@ -242,6 +250,9 @@ theorem reach_tells {M : Menu Ω} [Fintype Ω] (hM : M.Ok) (h : TellsPlan M) (y 
 
 /-- if the outcome tells the plan, the information is the entropy of the law of the plan.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `h`: `M.Ok`; `GoalFree.TellsPlan M`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws, `h`: the outcome tells the
   plan
 * `p`: the chances of the plans
@@ -263,6 +274,9 @@ theorem info_tells {M : Menu Ω} (hM : M.Ok) (h : TellsPlan M) (p : M.Opt → �
 /-- **if the outcome tells the plan, the capacity with a worth of plans is a sum over the plans**:
 `2^C = ∑_a 2^(c_a)`.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `h`: `M.Ok`; `GoalFree.TellsPlan M`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws, `h`: the outcome tells the
   plan
 * `c`: the worth of each plan
@@ -309,6 +323,7 @@ theorem planCapacity_tells {M : Menu Ω} (hM : M.Ok) (h : TellsPlan M) (c : M.Op
 /-- **if every plan leads to one outcome for sure, the regularised version is `ζ` times the
 individual power.**
 
+* `hζ`, `hS`, `h`: `0 < ζ`; `S.Ok`; `S.menu.Certain`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the rate of time, any real
 * `S`: the situation (implicit), with `hS`: its laws, `h`: nothing is random
@@ -366,6 +381,8 @@ theorem regKlyubin_eq_of_certain {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {S : Situat
 /-- **the regularised version of a play, from that of what follows the first round**: `2^E = 1 +
 2^(…)`; the 1 is for "stop here".
 
+* `[Fintype Y]`: `Y` is finite
+* `hT`: `(Pool.Tree.round Y M w d next).Ok`
 * `ζ`, `r`: the two numbers of the metric, any reals
 * `Y`: the waypoints of the first round, finitely many (implicit)
 * `M`, `w`, `d`: the menu of the round, the volumes and the times of the waypoints (implicit)
@@ -387,6 +404,7 @@ theorem regKlyubin_round (ζ r : ℝ) {Y : Type} [Fintype Y] {M : Menu Y} {w d :
 
 /-- **for every play the regularised version is at most `log₂` of the note's count.**
 
+* `hζ`, `hT`: `0 < ζ`; `T.Ok`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the rate of time, any real
 * `T`: the tree (implicit), with `hT`: it has its laws
@@ -415,6 +433,7 @@ theorem courses_certain : ∀ {T : Tree}, T.Sure → (courses T).menu.Certain
 
 /-- **without chance the regularised version of a play is `log₂` of the note's count.**
 
+* `hζ`, `hT`, `h`: `0 < ζ`; `T.Ok`; `T.Sure`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the rate of time, any real
 * `T`: the tree (implicit), with `hT`: it has its laws, `h`: nothing is random in it
@@ -445,6 +464,7 @@ noncomputable def wayGain (ζ r p v δ : ℝ) : ℝ := (p / v) ^ (ζ - 1) * disc
 
 /-- the factor of a possible waypoint is positive.
 
+* `hp`, `hv`: `0 < p`; `0 < v`
 * `ζ`, `r`: the two numbers
 * `p`: the chance (implicit), with `hp`: positive
 * `v`: the volume (implicit), with `hv`: positive
@@ -470,6 +490,7 @@ noncomputable def bitsCount (ζ r : ℝ) : Tree → ℝ
 
 /-- it is positive.
 
+* `T`: an element of `Pool.Tree`
 * `ζ`, `r`: the two numbers
 * the last argument is the tree
 
@@ -482,6 +503,7 @@ theorem bitsCount_pos (ζ r : ℝ) : ∀ T : Tree, 0 < bitsCount ζ r T
 
 /-- the worth of an act and the mean logarithm of what follows it, as one mean logarithm.
 
+* `hS`, `hN`: `S.Ok`; `∀ (y : S.Out), 0 < N y`
 * `ζ`, `r`: the two numbers of the metric
 * `S`: the situation of the round (implicit), with `hS`: its laws
 * `N`: the count after each waypoint (implicit), with `hN`: positive
@@ -537,6 +559,8 @@ theorem regKlyubin_courses (ζ r : ℝ) : ∀ {T : Tree}, T.Ok → TellsActs T �
 /-- **the note's count, if the waypoint tells the act**: `V = 1 + ∑_a ∑_y P(y|a) (g_ay V_y)`, the
 arithmetic mean, over the waypoints, of the same factor times the count after the waypoint.
 
+* `[Fintype Y]`: `Y` is finite
+* `hζ`, `hT`, `h`: `0 < ζ`; `(Pool.Tree.round Y M w d next).Ok`; `GoalFree.TellsPlan M`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the rate of time, any real
 * `Y`: the waypoints of the first round, finitely many (implicit)
@@ -569,6 +593,7 @@ theorem count_tells {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {Y : Type} [Fintype Y] {
 
 /-- **the count for the regularised version is at most the note's count.**
 
+* `hζ`, `hT`, `h`: `0 < ζ`; `T.Ok`; `GoalFree.TellsActs T`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the rate of time, any real
 * `T`: the tree (implicit), with `hT`: it has its laws, `h`: every waypoint tells the act
@@ -585,6 +610,7 @@ theorem bitsCount_le {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {T : Tree} (hT : T.Ok) 
 /-- **Klyubin's empowerment is at most `log₂` of the sum of the best chances**, the metric `power 1
 0`.
 
+* `hS`: `S.Ok`
 * `S`: the situation (implicit), with `hS`: its laws
 
 The result is the inequality. -/
@@ -595,6 +621,7 @@ theorem klyubin_le_power {S : Situation} (hS : S.Ok) : klyubin S ≤ power 1 0 S
 /-- **if every waypoint tells the act, Klyubin's empowerment of a play is the logarithm of a count**
 with the recursion `N = 1 + ∑_a 2^(∑_y P(y|a) log₂ N_y)`.
 
+* `hT`, `h`: `T.Ok`; `GoalFree.TellsActs T`
 * `T`: the tree (implicit), with `hT`: it has its laws, `h`: every waypoint tells the act
 
 The result is the equation. -/
@@ -622,6 +649,8 @@ noncomputable def roundsCapacity (ζ r γ : ℝ) : Tree → ℝ
 
 /-- with volumes 1 and times 0 the worth of a plan is minus `ζ − 1` times its entropy.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `ζ`, `r`: the two numbers of the metric
 * `M`: the menu
 * `i`: the plan
@@ -635,6 +664,8 @@ theorem planWorth_unit (ζ r : ℝ) (M : Menu Ω) (i : M.Opt) :
 /-- **for every discount between 0 and 1 the recursion is at most `log₂` of the note's count**, for
 every number of rounds and every `ζ ≥ 0`.
 
+* `T`: an element of `Pool.Tree`
+* `hζ`, `h0`, `h1`: `0 ≤ ζ`; `0 ≤ γ`; `γ ≤ 1`
 * `ζ`: the exponent (implicit), with `hζ`: not negative
 * `r`: the rate of time, any real
 * `γ`: the discount (implicit), with `h0`: not negative, `h1`: at most 1
@@ -709,6 +740,7 @@ theorem ok_untilEnd : ∀ {T : Tree}, T.Ok → (untilEnd T).Ok
 /-- **without discount the recursion is the regularised version of whole courses**: it is the same
 whether the act is drawn at random round by round or a plan for the whole play at the beginning.
 
+* `T`: an element of `Pool.Tree`
 * `ζ`, `r`: the two numbers of the metric, any reals
 * the last argument says that the tree (implicit) has its laws
 

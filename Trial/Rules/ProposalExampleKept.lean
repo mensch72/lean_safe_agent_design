@@ -272,6 +272,8 @@ theorem homeKept_keeps (hπ : IsPolicy homeModel.robotMenu π) (s : HomeSt)
 
 /-- The setting of the bounds holds for every behaviour that follows the user's formula.
 
+* `hα`, `hG`, `hL`, `hS`: `0 ≤ b.alpha`; `0 ≤ b.aspire`; `∀ (r : ℝ), 0 ≤ b.power r`; `0 ≤ b.steer`
+* `hR`: `0 ≤ b.harm`
 * `b`: how strongly each part counts; `hα`, `hG`, `hL`, `hS`, `hR`: no strength is negative
 * `p`, `hp`: a behaviour that follows the rule
 
@@ -299,6 +301,8 @@ theorem homeKept_leastHarm (hπ : IsPolicy homeModel.robotMenu π) :
 
 /-- **What the user's formula guarantees in the changed example**, with the robot's own levels.
 
+* `hα`, `hG`, `hL`, `hS`: `0 ≤ α`; `0 ≤ bG`; `0 ≤ bL`; `0 ≤ bS`
+* `hR`: `0 ≤ bR`
 * `α`, `bG`, `bL`, `bS`, `bR`: the five strengths; `h…`: none is negative
 
 The result: some behaviour follows the rule; and for every such behaviour, all weighted losses of
@@ -331,6 +335,8 @@ theorem homeKept_bounds {α bG bL bS bR : ℝ} (hα : 0 ≤ α) (hG : 0 ≤ bG) 
 /-- **The probability of harm in the changed example** is at most `2 (α + log 5)/b_R`, for every
 behaviour that follows the user's formula.
 
+* `hα`, `hG`, `hL`, `hS`: `0 ≤ α`; `0 ≤ bG`; `0 ≤ bL`; `0 ≤ bS`
+* `hR`: `0 < bR`
 * `α`, `bG`, `bL`, `bS`, `bR`: the five strengths; none is negative, and `b_R` is positive
 * `p`, `hp`: a behaviour that follows the rule
 

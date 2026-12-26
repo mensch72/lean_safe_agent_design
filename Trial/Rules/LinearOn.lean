@@ -41,6 +41,7 @@ structure LinearOn (F : Finset S) (T : (S → ℝ) → S → ℝ) : Prop where
 
 /-- A function on the finite set, with the value 0 elsewhere.
 
+* `S`: the situations (implicit)
 * `F`: the set
 * `f`: the function on it
 * `s`: any situation
@@ -51,6 +52,8 @@ noncomputable def zeroOff (F : Finset S) (f : {s // s ∈ F} → ℝ) (s : S) : 
 
 /-- on the set the extended function has the given values.
 
+* `S`: the situations (implicit)
+* `F`: an element of `Finset S`
 * `f`, `s`, `h`: the function, and a situation of the set
 
 The result is an equation. -/
@@ -59,6 +62,8 @@ theorem zeroOff_of (f : {s // s ∈ F} → ℝ) {s : S} (h : s ∈ F) : zeroOff 
 
 /-- **The system as a linear map on the functions on the finite set**: `v ↦ v − T v`.
 
+* `S`: the situations (implicit)
+* `F`: an element of `Finset S`
 * `T`, `h`: the map and its laws
 
 The result is a linear map. -/
@@ -92,6 +97,8 @@ noncomputable def LinearOn.map {T : (S → ℝ) → S → ℝ} (h : LinearOn F T
 
 /-- **The system has at most one solution on the finite set.**
 
+* `S`: the situations (implicit)
+* `F`: an element of `Finset S`
 * `T`, `h`: the map and its laws
 
 The result is that `v ↦ v − T v` is injective. -/
@@ -106,6 +113,8 @@ theorem LinearOn.injective {T : (S → ℝ) → S → ℝ} (h : LinearOn F T) :
 
 /-- **The system has a solution for every given part.**
 
+* `S`: the situations (implicit)
+* `F`: an element of `Finset S`
 * `T`, `h`: the map and its laws
 * `b`: the given part
 
@@ -121,6 +130,10 @@ theorem LinearOn.exists_solution {T : (S → ℝ) → S → ℝ} (h : LinearOn F
 
 /-- **The solution depends continuously on a parameter** if the system does.
 
+* `S`: the situations (implicit)
+* `[TopologicalSpace X]`: the topology of `X`
+* `F`: an element of `Finset S`
+* `s`: any situation
 * `X`: the parameters
 * `T`, `h`: a system for each parameter, and the laws
 * `hc`: for each function the system is continuous in the parameter

@@ -69,6 +69,7 @@ after each action, and of the long-term power as a function of the present law. 
 `fun c => c.present (powerChoice P c)` (power only), `fun c => softMax β c.menu c.after` (soft
 maximum), `fun c => softMean β c.menu c.after` (soft mean).
 
+* `[DecidableEq St]`: equality in `St` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: as in `Proposal`
 * `D`: the data
 * `L`: the measure of long-term power
@@ -97,6 +98,8 @@ noncomputable def Proposal.capLeast (D : Proposal n St Ar Ah Γ Θ)
 
 /-- A level held by the state reads no choice.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `x`: the level at each state
 
@@ -107,6 +110,9 @@ theorem refLevel_later (D : Proposal n St Ar Ah Γ Θ) (x : St → ℝ) : D.Late
 /-- **A reference read off the choice point reads later choices only**, if it gives one value on two
 choice points with the same data.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`: equality in `St` can be decided
 * `D`, `hD`: the data and their laws
 * `L`, `hL`: a measure of long-term power that fits the induction
 * `f`, `hf`: the function of the choice point, and this property
@@ -153,6 +159,8 @@ theorem refs_same {P : Par} (hP : P.Ok) (β : ℝ) {c c' : ChoicePoint A} (hc : 
 
 /-- **The least level reads later choices only.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `v`, `hv`: the versions, and what their measures read
 
@@ -164,6 +172,8 @@ theorem capLeast_later {D : Proposal n St Ar Ah Γ Θ} (hD : D.Ok) {v : Versions
 
 /-- **The measures of the project fit the induction.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `v`: the versions
 * `hL`: the measure of long-term power fits the induction, for example `paperLP_fits`

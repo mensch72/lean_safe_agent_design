@@ -51,6 +51,7 @@ noncomputable def goOn (S : Prospect) (T : S.Out → Prospect) : Prospect where
 
 /-- **The best discounted chances multiply along a course.**
 
+* `hT`: `∀ (y : S.Out), (T y).Ok`
 * `S`: the first prospect
 * `T`: the prospects after it (implicit), with `hT`: their laws
 * `r`: the rate
@@ -76,6 +77,7 @@ theorem best_goOn (S : Prospect) {T : S.Out → Prospect} (hT : ∀ y, (T y).Ok)
 
 /-- a prospect that goes on meets the laws.
 
+* `hS`, `hT`: `S.Ok`; `∀ (y : S.Out), (T y).Ok`
 * `S`: the first prospect (implicit), with `hS`: its laws
 * `T`: the prospects after it (implicit), with `hT`: their laws
 
@@ -133,6 +135,7 @@ end Prospect
 /-- **The count of a prospect that goes on**: each term of the first prospect times the count of
 what comes after it.
 
+* `hS`, `hT`: `S.Ok`; `∀ (y : S.Out), (T y).Ok`
 * `ζ`, `r`: the exponent and the rate
 * `S`: the first prospect (implicit), with `hS`: its laws
 * `T`: the prospects after it (implicit), with `hT`: their laws
@@ -245,6 +248,7 @@ theorem prospectValue_journey (ζ r : ℝ) :
 random waits, the individual power metric of the published note**: `(1/ζ) log₂ V` with the recursion
 `V = 1 + ∑_y v_y^(1−ζ) q_y^ζ V_y`.
 
+* `hX`: `GoalFree.ProspectAxioms X`
 * `X`: the metric (implicit), with `hX`: the five axioms
 
 The result is the existence of the exponent `ζ ≥ 1` and the rate `r ≥ 0`. -/

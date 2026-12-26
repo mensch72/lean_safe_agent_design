@@ -50,12 +50,18 @@ noncomputable def mean2 (ρ w a b : ℝ) : ℝ := ((1 - w) * a ^ ρ + w * b ^ ρ
 variable {ρ w a b : ℝ}
 
 /-- the root of a power. The arguments: the exponent `ρ`, which is not 0, and a number that is not
-negative; the result is the number. -/
+negative; the result is the number.
+
+* `ρ`: the exponent (implicit)
+* `a`: a number (implicit)
+* `hρ`, `ha`: `ρ ≠ 0`; `0 ≤ a` -/
 theorem root_pow (hρ : ρ ≠ 0) (ha : 0 ≤ a) : (a ^ ρ) ^ (1 / ρ) = a := by
   rw [← Real.rpow_mul ha, mul_one_div_cancel hρ, Real.rpow_one]
 
 /-- each number counts at least with the root of its weight.
 
+* `hρ`, `h0`, `h1`, `ha`: `0 < ρ`; `0 ≤ w`; `w ≤ 1`; `0 ≤ a`
+* `hb`: `0 ≤ b`
 * `ρ`, `w`, `a`, `b`: as in `mean2` (implicit); `hρ`: the exponent is positive; `h0`, `h1`: `0 ≤ w ≤
   1`; `ha`, `hb`: the numbers are not negative
 
@@ -78,6 +84,11 @@ theorem le_mean2 (hρ : 0 < ρ) (h0 : 0 ≤ w) (h1 : w ≤ 1) (ha : 0 ≤ a) (hb
 
 * the arguments are those of `le_mean2`, with `hρ`: the exponent is at least 1
 
+* `ρ`: the exponent (implicit)
+* `w`, `a`, `b`: a number (implicit)
+* `hρ`, `h0`, `h1`, `ha`: `1 ≤ ρ`; `0 ≤ w`; `w ≤ 1`; `0 ≤ a`
+* `hb`: `0 ≤ b`
+
 The result is the bound from above. -/
 theorem mean2_le (hρ : 1 ≤ ρ) (h0 : 0 ≤ w) (h1 : w ≤ 1) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     mean2 ρ w a b ≤ (1 - w) ^ (1 / ρ) * a + w ^ (1 / ρ) * b := by
@@ -93,6 +104,11 @@ theorem mean2_le (hρ : 1 ≤ ρ) (h0 : 0 ≤ w) (h1 : w ≤ 1) (ha : 0 ≤ a) (
 
 * the arguments are those of `le_mean2`, with `hρ'`: the exponent is at most 1
 
+* `ρ`: the exponent (implicit)
+* `w`, `a`, `b`: a number (implicit)
+* `hρ`, `hρ'`, `h0`, `h1`: `0 < ρ`; `ρ ≤ 1`; `0 ≤ w`; `w ≤ 1`
+* `ha`, `hb`: `0 ≤ a`; `0 ≤ b`
+
 The result is the bound from above. -/
 theorem mean2_le_mean (hρ : 0 < ρ) (hρ' : ρ ≤ 1) (h0 : 0 ≤ w) (h1 : w ≤ 1) (ha : 0 ≤ a)
     (hb : 0 ≤ b) : mean2 ρ w a b ≤ (1 - w) * a + w * b := by
@@ -107,6 +123,8 @@ theorem mean2_le_mean (hρ : 0 < ρ) (hρ' : ρ ≤ 1) (h0 : 0 ≤ w) (h1 : w �
 
 /-- the mean differs from the ordinary one: it is less for `ρ < 1` and more for `1 < ρ`.
 
+* `hρ`, `h0`, `h1`, `ha`: `0 < ρ`; `0 < w`; `w < 1`; `0 ≤ a`
+* `hb`, `hab`: `0 ≤ b`; `a ≠ b`
 * `ρ`, `w`, `a`, `b`: as in `mean2` (implicit); `hρ`: the exponent is positive; `h0`, `h1`: `0 < w <
   1`; `ha`, `hb`: the numbers are not negative; `hab`: they differ
 
@@ -130,7 +148,11 @@ theorem mean2_ne (hρ : 0 < ρ) (h0 : 0 < w) (h1 : w < 1) (ha : 0 ≤ a) (hb : 0
       _ < _ := Real.rpow_lt_rpow (Real.rpow_nonneg hm _) k hi
 
 /-- the mean of a number with itself. The arguments are those of `mean2`, with `hρ`: the exponent is
-not 0, and `ha`: the number is not negative; the result is the number. -/
+not 0, and `ha`: the number is not negative; the result is the number.
+
+* `ρ`: the exponent (implicit)
+* `w`, `a`: a number (implicit)
+* `hρ`, `ha`: `ρ ≠ 0`; `0 ≤ a` -/
 theorem mean2_self (hρ : ρ ≠ 0) (ha : 0 ≤ a) : mean2 ρ w a a = a := by
   rw [mean2, ← add_mul, sub_add_cancel, one_mul, root_pow hρ ha]
 
@@ -138,6 +160,8 @@ theorem mean2_self (hρ : ρ ≠ 0) (ha : 0 ≤ a) : mean2 ρ w a a = a := by
 
 /-- **A stay and what follows, through the lives.**
 
+* `S`: the situations (implicit)
+* `hL`, `hm`, `hd`: `Pool.LivesSure p L`; `Pool.Peopled m`; `0 ≤ d`
 * `p`, `L`: the numbers and the metric (implicit), with `hL`: without chance it goes through the
   lives
 * `m`: the population (implicit), with `hm`: somebody is there, with positive numbers
@@ -169,6 +193,7 @@ theorem LivesSure.two {p : Exps} (hL : LivesSure p L) {m : Population (S → ℝ
 
 /-- **Two humans with any powerlessness in four situations.**
 
+* `hL`, `hf`, `hg`: `Pool.LivesSure p L`; `∀ (s : Pool.Spot), 0 < f s`; `∀ (s : Pool.Spot), 0 < g s`
 * `p`, `L`: the numbers and the metric (implicit), with `hL`: without chance it goes through the
   lives
 * `f`, `g`: the powerlessness of the one and of the other human in each situation, with `hf`, `hg`:
@@ -203,7 +228,12 @@ theorem LivesSure.exists_two {p : Exps} (hL : LivesSure p L) (f g : Spot → ℝ
 
 /-- the root of the weight and the exponents over the humans and over time. The arguments: the
 numbers `p`, the weight `w` and the gain `δ`, with `hw`: the weight is positive; the result says
-that the root of the weight times `2^(ξ δ)` is the root of `w 2^(η δ)`. -/
+that the root of the weight times `2^(ξ δ)` is the root of `w 2^(η δ)`.
+
+* `p`: the exponents
+* `w`: a number (implicit)
+* `δ`: a number
+* `hw`: `0 < w` -/
 theorem root_gain (p : Exps) {w : ℝ} (hw : 0 < w) (δ : ℝ) :
     w ^ (1 / (p.η / p.ξ)) * (2 : ℝ) ^ (p.ξ * δ) = (w * 2 ^ (p.η * δ)) ^ (1 / (p.η / p.ξ)) := by
   rw [Real.mul_rpow hw.le (Real.rpow_nonneg zero_le_two _), ← Real.rpow_mul zero_le_two,
@@ -211,6 +241,8 @@ theorem root_gain (p : Exps) {w : ℝ} (hw : 0 < w) (δ : ℝ) :
 
 /-- **Bounds for a stay and what follows, by the powers of the two situations.**
 
+* `S`: the situations (implicit)
+* `hL`, `hm`, `hd`: `Pool.LivesSure p L`; `Pool.Peopled m`; `0 ≤ d`
 * `p`, `L`: the numbers and the metric (implicit), with `hL`: without chance it goes through the
   lives
 * `m`: the population (implicit), with `hm`: somebody is there, with positive numbers
@@ -256,6 +288,8 @@ theorem LivesSure.bounds {p : Exps} (hL : LivesSure p L) {m : Population (S → 
 
 /-- **What the axiom needs, if every later time gains `δ` bits or more.**
 
+* `hL`, `h`, `hx`, `hy`: `Pool.LivesSure p L`; `Pool.AxiomFutureEquity D (fun x g ↦ δ ≤ g) L`; `0 ≤
+  x`; `0 ≤ y`
 * `p`, `L`: the numbers and the metric (implicit), with `hL`: without chance it goes through the
   lives
 * `D`, `hD`: the longest present stay (implicit), not negative
@@ -341,6 +375,7 @@ theorem LivesSure.future_needs {p : Exps} (hL : LivesSure p L) {D : ℝ} (hD : 0
 
 /-- **Every later time gains `δ` bits or more, for the orders that begin with lives.**
 
+* `hL`: `Pool.LivesSure p L`
 * `p`, `L`: the numbers and the metric (implicit), with `hL`: without chance it goes through the
   lives
 * `D`, `hD`: the longest present stay (implicit), not negative
@@ -427,6 +462,7 @@ theorem LivesSure.future_gain_iff {p : Exps} (hL : LivesSure p L) {D : ℝ} (hD 
 /-- **At most the gain is given up: with other exponents over the humans than over time the axiom
 holds only for a present stay of no length.**
 
+* `hL`: `Pool.LivesSure p L`
 * `p`, `L`: the numbers and the metric (implicit), with `hL`: without chance it goes through the
   lives
 * `hne`: the exponents over the humans and over time differ
@@ -499,6 +535,7 @@ theorem LivesSure.future_fair_iff {p : Exps} (hL : LivesSure p L) (hne : p.ξ �
 /-- **With the same exponent over the humans and over time** the orders that begin with lives meet
 the axiom under the same conditions as `humansTimeChance`.
 
+* `hL`: `Pool.LivesSure p L`
 * `p`, `L`: the numbers and the metric (implicit), with `hL`: without chance it goes through the
   lives
 * `h`: the two exponents agree

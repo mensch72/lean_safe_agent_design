@@ -49,6 +49,8 @@ def onePar (p₀ : ℝ) : MetricPar := ⟨1, 1, 1, 1, p₀, 1, 1⟩
 
 /-- the note's counts at these numbers.
 
+* `A`, `Ar`, `H`: the players' actions, the robot's actions, the players
+* `[Fintype H]`: `H` is finite
 * `p₀`: the yardstick
 * the further arguments: the type of the players, and the hierarchy with its data
 
@@ -58,6 +60,8 @@ noncomputable def noteV (p₀ : ℝ) (H : Type) [Fintype H] : HierCount ℝ ℝ 
 
 /-- the note's power of one player at these numbers.
 
+* `A`, `Ar`, `H`: the players' actions, the robot's actions, the players
+* `[Fintype H]`: `H` is finite
 * `p₀`: the yardstick
 * the further arguments: the type of the players, and the hierarchy with its data
 
@@ -67,6 +71,8 @@ noncomputable def noteI (p₀ : ℝ) (H : Type) [Fintype H] : HierCount ℝ ℝ 
 
 /-- **The note's `V` and `I` meet the axioms on them**, whatever `P` and `L` are.
 
+* `hP`: `∀ (b : WholeMetric.AggClause), c ≠ WholeMetric.MetricClause.together b`
+* `hL`: `∀ (b : WholeLow.LowClause), c ≠ WholeMetric.MetricClause.long b`
 * `A`, `Ar`: the actions (implicit)
 * `[Nonempty Ar]`: the robot has an action
 * `p₀`: the yardstick (implicit)
@@ -355,6 +361,7 @@ theorem onlyBreaks_noPower [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀) :
 
 /-- the numbers of the note with the number of players as the discount rate of the count.
 
+* `[Fintype H]`: `H` is finite
 * `p₀`: the yardstick
 * `H`: the players
 
@@ -474,6 +481,8 @@ open Classical in
 /-- the power that is higher by one bit in the hierarchies in which every situation has a waypoint
 for the player.
 
+* `A`, `Ar`, `H`: the players' actions, the robot's actions, the players
+* `[Fintype H]`: `H` is finite
 * `p₀`: the yardstick
 * the further arguments: the type of the players, and the hierarchy with its data
 

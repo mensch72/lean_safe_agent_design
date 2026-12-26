@@ -484,6 +484,7 @@ theorem count_mean_le {b : FinDist K X} (hb : b.IsProb) (gl : List Γ) (vol : Γ
 second model is at most the power under uncertainty of the count, for listed reach goals with one
 aim each.  For ζ = 1 both are the mean of one sum of capabilities.
 
+* `D`: the laws of waiting times of the form (implicit)
 * `S`, `X`, `K`, `Γ`, `A`: the signature, the states, the scalars, the goal labels and the aims
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
 * `ρ`, `G`, `w`: the root, the model and the weight of every move (implicit)

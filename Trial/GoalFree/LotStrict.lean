@@ -27,6 +27,10 @@ variable {X : Situation → ℝ} {β ζ r : ℝ}
 /-- **To draw a lot that is seen lowers the metric on average, unless all results are worth the
 same**, if the metric takes the mean of a positive order of the numbers of options.
 
+* `[Fintype C]`: `C` is finite
+* `h0`, `hm`, `hγ`, `hγ1`: `0 < β`; `GoalFree.AxiomSeenLotMean β X`; `∀ (c : C), 0 < γ c`; `∑ c, γ c
+  = 1`
+* `hS`: `∀ (c : C), (S c).Ok`
 * `X`: the metric (implicit), in bits
 * `β`: the order of the mean (implicit), with `h0`: positive, `hm`: the metric takes this mean
 * `C`: the results of the lot, finitely many (implicit)
@@ -57,6 +61,9 @@ theorem lot_drawn_lt_iff (h0 : 0 < β) (hm : AxiomSeenLotMean β X) {C : Type} [
 /-- **For every metric of the family but `regKlyubin ζ r` to draw a lot that is seen lowers the
 metric on average, unless all results are worth the same.**
 
+* `[Fintype C]`: `C` is finite
+* `h0`, `h1`, `hζ`, `hr`: `0 < β`; `β ≤ 1`; `1 ≤ ζ`; `0 ≤ r`
+* `hγ`, `hγ1`, `hS`: `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c : C), (S c).Ok`
 * `β`: the order of the mean (implicit), with `h0`: positive, `h1`: at most 1
 * `ζ`, `r`: the two other numbers (implicit), with `hζ`: at least 1, `hr`: at least 0
 * `C`: the results of the lot, finitely many (implicit)
@@ -75,6 +82,9 @@ theorem familyPower_drawn_lt_iff (h0 : 0 < β) (h1 : β ≤ 1) (hζ : 1 ≤ ζ) 
 /-- **The same for the individual power**, which is the end of the family with `β = 1`, divided by
 `ζ`.
 
+* `[Fintype C]`: `C` is finite
+* `hζ`, `hr`, `hγ`, `hγ1`: `1 ≤ ζ`; `0 ≤ r`; `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`
+* `hS`: `∀ (c : C), (S c).Ok`
 * `ζ`, `r`: the numbers of the metric (implicit), with `hζ`: at least 1, `hr`: at least 0
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: their chances (implicit), with `hγ`: positive, `hγ1`: of sum 1
@@ -94,6 +104,7 @@ theorem power_drawn_lt_iff (hζ : 1 ≤ ζ) (hr : 0 ≤ r) {C : Type} [Fintype C
 
 /-- **Only for `β = 0` nothing changes on average, whatever the lot is.**
 
+* `h0`, `h1`, `hζ`, `hr`: `0 ≤ β`; `β ≤ 1`; `1 ≤ ζ`; `0 ≤ r`
 * `β`: the order of the mean (implicit), with `h0`: at least 0, `h1`: at most 1
 * `ζ`, `r`: the two other numbers (implicit), with `hζ`: at least 1, `hr`: at least 0
 

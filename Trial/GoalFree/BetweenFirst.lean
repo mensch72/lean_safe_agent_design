@@ -23,6 +23,8 @@ variable {β ζ : ℝ}
 
 /-- a power with an exponent between 0 and 1 lies below its tangents.
 
+* `β`, `x`, `z`: a number (implicit)
+* `h0`, `h1`, `hx`, `hz`: `0 < β`; `β < 1`; `0 ≤ x`; `0 < z`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1; the exponent is `1 − β`
 * `x` (implicit), with `hx`: not negative
 * `z` (implicit), with `hz`: positive; the tangent touches there
@@ -41,6 +43,12 @@ theorem rpow_le_tangent (h0 : 0 < β) (h1 : β < 1) {x z : ℝ} (hx : 0 ≤ x) (
 
 /-- **the first-order condition at a best law**, for a sum of concave powers of means.
 
+* `[Fintype ι]`, `[Fintype Ω]`: `ι` is finite; `Ω` is finite
+* `β`: a number (implicit)
+* `h0`, `h1`, `hw`, `hA`: `0 < β`; `β < 1`; `∀ (y : Ω), 0 < w y`; `∀ (i : ι) (y : Ω), 0 ≤ A i y`
+* `hp`: `GoalFree.IsLaw p`
+* `hmax`: `∀ (q : ι → ℝ), GoalFree.IsLaw q → ∑ y, w y * (∑ j, q j * A j y) ^ (1 - β) ≤ ∑ y, w y * (∑
+  j, p j * A j y) ^ (1 - β)`
 * `ι`, `Ω`: the plans and the outcomes, finitely many (implicit)
 * `β` (implicit), with `h0`, `h1`: between 0 and 1; the exponent is `1 − β`
 * `w`: the weights (implicit), with `hw`: positive
@@ -165,6 +173,10 @@ theorem power_sum_first {ι Ω : Type} [Fintype ι] [Fintype Ω] (h0 : 0 < β) (
 /-- **a best law for the metrics between `regKlyubin ζ r` and `ζ` times the individual
 power, with its first-order condition.**
 
+* `β`: a number (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `S`: a situation (implicit)
+* `h0`, `h1`, `hζ`, `hS`: `0 < β`; `β < 1`; `1 ≤ ζ`; `S.Ok`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r`: the rate of time

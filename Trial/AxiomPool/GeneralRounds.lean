@@ -38,6 +38,7 @@ noncomputable def timeFor (r t : ℝ) : ℝ := -Real.log t / r
 
 /-- the waiting time has this discount factor.
 
+* `hr`, `ht`: `0 < r`; `0 < t`
 * `r`: the discount rate (implicit), with `hr`: positive
 * `t`: the discount factor (implicit), with `ht`: positive
 
@@ -47,6 +48,7 @@ theorem timeFor_spec {r : ℝ} (hr : 0 < r) {t : ℝ} (ht : 0 < t) : discExp r (
 
 /-- the waiting time is not negative.
 
+* `hr`, `ht`: `0 ≤ r`; `0 < t ∧ t ≤ 1`
 * `r`: the discount rate (implicit), with `hr`: not negative
 * `t`: the discount factor (implicit), with `ht`: positive and at most 1
 
@@ -56,6 +58,7 @@ theorem timeFor_nonneg {r : ℝ} (hr : 0 ≤ r) {t : ℝ} (ht : 0 < t ∧ t ≤ 
 
 /-- a smaller discount factor belongs to a longer time.
 
+* `hr`, `h0`, `h`: `0 ≤ r`; `0 < t'`; `t' ≤ t`
 * `r`: the discount rate (implicit), with `hr`: not negative
 * `t`, `t'`: the discount factors (implicit), with `h0`: the second is positive, and `h`: it is at
   most the first
@@ -77,6 +80,8 @@ noncomputable def onOneRound (r : ℝ) (X : Tree → ℝ) : MenuMetric :=
 
 /-- **on one round the metric of the note for games is the metric of the note for menus.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hr`, `ht`, `hM`: `0 < r`; `∀ (y : Ω), 0 < t y`; `M.Ok`
 * `ζ`: the exponent
 * `r`: the discount rate (implicit), with `hr`: positive
 * `Ω`: the outcomes, finitely many (implicit)
@@ -106,6 +111,8 @@ def nextRound (X : MenuMetric) : Tree → ℝ
 
 /-- a game of one round is in order.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hr`, `hw`, `ht`, `hM`: `0 ≤ r`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y ∧ t y ≤ 1`; `M.Ok`
 * `r`: the discount rate (implicit), with `hr`: not negative
 * `Ω`: the outcomes, finitely many (implicit)
 * `w`: the volumes, with `hw`: positive
@@ -120,6 +127,8 @@ theorem ok_oneRound {r : ℝ} (hr : 0 ≤ r) {Ω : Type} [Fintype Ω] {w t : Ω 
 
 /-- the power of a game of one round without waiting.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `ζ`: the exponent
 * `r`: the discount rate
 * `Ω`: the outcomes, finitely many (implicit)
@@ -133,6 +142,8 @@ theorem power_now (ζ r : ℝ) {Ω : Type} [Fintype Ω] {M : Menu Ω} (hM : M.Ok
 
 /-- a smaller count is a smaller power, also if some volumes are 0.
 
+* `hζ`: `0 < ζ`
+* `h`: `1 ≤ Pool.Tree.count ζ r T' ∧ Pool.Tree.count ζ r T' ≤ Pool.Tree.count ζ r T`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate (implicit)
 * `T`, `T'`: the games (implicit), with `h`: the count of the second is at least 1 and at most the
@@ -162,6 +173,7 @@ noncomputable def worth (ζ r c : ℝ) {Y : Type} (d : Y → ℝ) (next : Y → 
 
 /-- these discount factors are not negative.
 
+* `hc`, `hn`: `0 ≤ c`; `∀ (y : Y), 0 ≤ Pool.Tree.count ζ r (next y)`
 * `ζ`: the exponent
 * `r`: the discount rate
 * `c`: the factor for all landings (implicit), with `hc`: not negative
@@ -178,6 +190,8 @@ theorem worth_nonneg (ζ r : ℝ) {c : ℝ} (hc : 0 ≤ c) {Y : Type} (d : Y →
 /-- **a round with games after it counts as one round** in which the discount factor of each landing
 is multiplied by `V^(1/ζ)`, where `V` is the count of the game after the landing.
 
+* `[Fintype Y]`: `Y` is finite
+* `hζ`, `hc`, `hM`, `hn`: `0 < ζ`; `0 ≤ c`; `M.Ok`; `∀ (y : Y), 0 ≤ Pool.Tree.count ζ r (next y)`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate
 * `c`: a factor for all landings (implicit), with `hc`: not negative
@@ -210,6 +224,8 @@ theorem count_worth {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {c : ℝ} (hc : 0 ≤ c)
 
 /-- there is a factor for which these discount factors are at most 1.
 
+* `[Fintype Y]`: `Y` is finite
+* `hn`: `∀ (y : Y), (next y).Ok`
 * `ζ`: the exponent
 * `r`: the discount rate
 * `Y`: the landings, finitely many (implicit)
@@ -231,6 +247,8 @@ theorem exists_worth (ζ r : ℝ) {Y : Type} [Fintype Y] (d : Y → ℝ) {next :
 
 /-- **with these discount factors the note's metric on menus compares the games.**
 
+* `[Fintype Y]`, `[Fintype Y']`: `Y` is finite; `Y'` is finite
+* `hζ`, `hc`: `0 < ζ`; `0 < c`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate
 * `c`: the factor for all landings (implicit), with `hc`: positive
@@ -278,10 +296,13 @@ inductive Somewhere (R : Tree → Tree → Prop) : Tree → Tree → Prop
   | same (T : Tree) : Somewhere R T T
   /-- the change is made here, at the start of the game.
 
+  * `h`: `R T T'`
   * `T`, `T'`: the old and the new game (implicit), with `h`: the change is of the given kind -/
   | here {T T' : Tree} (h : R T T') : Somewhere R T T'
   /-- the next round stays as it is, and changes are made after its landings.
 
+  * `[Fintype Y]`: `Y` is finite
+  * `h`: `∀ (y : Y), Pool.Tree.Somewhere R (next y) (next' y)`
   * `Y`: the landings of the next round, finitely many (implicit)
   * `M`: the menu of the next round
   * `w`: its volumes
@@ -294,6 +315,8 @@ inductive Somewhere (R : Tree → Tree → Prop) : Tree → Tree → Prop
 
 /-- a kind of change is a case of another kind.
 
+* `hR`, `h`, `hT`: `∀ (T T' : Pool.Tree), T.Ok → R T T' → R' T T'`; `Pool.Tree.Somewhere R T T'`;
+  `T.Ok`
 * `R`, `R'`: the kinds (implicit), with `hR`: what the first allows for a game in order, the second
   allows too
 * `T`, `T'`: the games (implicit), with `h`: the second comes from the first by changes of the first
@@ -309,6 +332,9 @@ theorem Somewhere.mono {R R' : Tree → Tree → Prop} (hR : ∀ T T' : Tree, T.
 
 /-- **a change that does not raise the count at its place does not raise the count of the game.**
 
+* `h`, `hT`: `Pool.Tree.Somewhere R T T'`; `T.Ok`
+* `hR`: `∀ (T T' : Pool.Tree), T.Ok → R T T' → 1 ≤ Pool.Tree.count ζ r T' ∧ Pool.Tree.count ζ r T' ≤
+  Pool.Tree.count ζ r T`
 * `ζ`: the exponent (implicit)
 * `r`: the discount rate (implicit)
 * `R`: the kind of change (implicit), with `hR`: for a game in order the new count is at least 1 and
@@ -332,6 +358,8 @@ theorem Somewhere.count_le {ζ r : ℝ} {R : Tree → Tree → Prop}
 
 /-- **a change that keeps the count at its place keeps the count of the game.**
 
+* `h`, `hT`: `Pool.Tree.Somewhere R T T'`; `T.Ok`
+* `hR`: `∀ (T T' : Pool.Tree), T.Ok → R T T' → Pool.Tree.count ζ r T' = Pool.Tree.count ζ r T`
 * `ζ`: the exponent (implicit)
 * `r`: the discount rate (implicit)
 * `R`: the kind of change (implicit), with `hR`: for a game in order the new count is the old one
@@ -358,10 +386,14 @@ The result is a relation between two games. -/
 inductive WithinReach (R : Tree → Tree → Prop) : Tree → Tree → Prop
   /-- the change is made here, at the start of the game.
 
+  * `h`: `R T T'`
   * `T`, `T'`: the old and the new game (implicit), with `h`: the change is of the given kind -/
   | here {T T' : Tree} (h : R T T') : WithinReach R T T'
   /-- the next round stays as it is, and the change is made after one of its landings.
 
+  * `[Fintype Y]`: `Y` is finite
+  * `pos`, `same`, `h`: `0 < M.reach y₀`; `∀ (y : Y), y ≠ y₀ → next' y = next y`;
+    `Pool.Tree.WithinReach R (next y₀) (next' y₀)`
   * `Y`: the landings of the next round, finitely many (implicit)
   * `M`: the menu of the next round
   * `w`: its volumes
@@ -377,6 +409,9 @@ inductive WithinReach (R : Tree → Tree → Prop) : Tree → Tree → Prop
 /-- **a change that lowers the count at its place, which can be reached, lowers the count of the
 game.**
 
+* `h`, `hT`: `Pool.Tree.WithinReach R T T'`; `T.Ok`
+* `hR`: `∀ (T T' : Pool.Tree), T.Ok → R T T' → T'.Ok ∧ Pool.Tree.count ζ r T' < Pool.Tree.count ζ r
+  T`
 * `ζ`: the exponent (implicit)
 * `r`: the discount rate (implicit)
 * `R`: the kind of change (implicit), with `hR`: for a game in order the new game is in order, and

@@ -46,6 +46,7 @@ variable {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {R : Respo
 
 /-- **The players of the finer model behind a group of players of the coarser one.**
 
+* `[Fintype M]`, `[DecidableEq E]`: `M` is finite; equality in `E` can be decided
 * `M`, `E`: the players of the finer and of the coarser model
 * `a`: the actor map: for which player of the coarser model a player of the finer one stands
 * `C`: the group of players of the coarser model; for one player `e` it is `{e}`
@@ -60,6 +61,9 @@ omit [Field K] [LinearOrder K] [IsStrictOrderedRing K] in
 /-- **The degree of a player that makes the moves of its members is the group degree of the
 members**, on the same tree and for every measure that looks only at which moves are the group's.
 
+* `[Fintype M]`, `[DecidableEq M]`, `[DecidableEq E]`, `[DecidablePred ε]`: `M` is finite; equality
+  in `M` can be decided; equality in `E` can be decided; it can be decided whether `ε` holds
+* `hO`: `R.OwnOnly`
 * `K`, `M`, `E`, `O`: the scalars, the players of the two models and the outcomes (implicit)
 * `R`: the measure (implicit), `hO`: it depends on the owners only through what the group owns
 * `S`, `ag`, `T`: the signature, the owners in the finer model and the tree
@@ -78,6 +82,10 @@ theorem degree_asOne (hO : R.OwnOnly) (S : Responsibility.Sig) (ag : Responsibil
 
 /-- the three measures of `Trial/Resp/ApplyGroups.lean` look only at which moves are the group's.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
+* `hR`: `R = Responsibility.clbodm K ∨ R = Responsibility.lbods K ∨ R = Responsibility.odquws fun
+  {I} [DecidableEq I] ↦ Responsibility.ownerInfos K`
 * `K`: the scalars (implicit)
 * `R`: the measure (implicit), `hR`: it is variant 0, 1 or 3
 
@@ -92,6 +100,12 @@ theorem ownOnly_of_apply (hR : R = Responsibility.clbodm K ∨ R = Responsibilit
 /-- **On an unfolded model**: for the variants 0, 1 and 3 the degree of a player that makes the
 moves of its members is their group degree.
 
+* `K`, `E`: the scalars, the players of the coarser model (implicit)
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq E]`, `[DecidableEq K]`,
+  `[DecidableEq X]`, `[Fintype S.M]`, `[DecidablePred ε]`: `K` is a field; `K` is linearly ordered;
+  sums and products in `K` respect the order strictly; equality in `E` can be decided; equality in
+  `K` can be decided; equality in `X` can be decided; `S.M` is finite; it can be decided whether `ε`
+  holds
 * `R`, `hR`: as in `ownOnly_of_apply`
 * `S`, `X`: the signature and the states (implicit)
 * `G`, `opened`, `π`, `x₀`: the model, the movers whose choices are kept open, the behaviour of the
@@ -116,6 +130,12 @@ theorem view_asOne (hR : R = Responsibility.clbodm K ∨ R = Responsibility.lbod
 atom closure is the greatest degree of a part of the group that does not separate moves of one
 player that follow each other; a player has fewer such parts than its members.
 
+* `K`, `M`, `E`, `O`: the scalars, the players of the finer model, the players of the coarser model,
+  the outcomes (implicit)
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[Fintype M]`, `[DecidableEq M]`,
+  `[DecidableEq E]`, `[DecidablePred ε]`: `K` is a field; `K` is linearly ordered; sums and products
+  in `K` respect the order strictly; `M` is finite; equality in `M` can be decided; equality in `E`
+  can be decided; it can be decided whether `ε` holds
 * `R`, `hO`, `S`, `ag`, `T`, `a`, `ε`, `C`, `p`: as in `degree_asOne`; the measure is the closure
   of `R`
 
@@ -143,6 +163,12 @@ theorem degree_asOne_le (hO : R.OwnOnly) (S : Responsibility.Sig)
 /-- **For an atom closure the two degrees are the same if no member moves after another member of
 the same player.**
 
+* `K`, `M`, `E`, `O`: the scalars, the players of the finer model, the players of the coarser model,
+  the outcomes (implicit)
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[Fintype M]`, `[DecidableEq M]`,
+  `[DecidableEq E]`, `[DecidablePred ε]`: `K` is a field; `K` is linearly ordered; sums and products
+  in `K` respect the order strictly; `M` is finite; equality in `M` can be decided; equality in `E`
+  can be decided; it can be decided whether `ε` holds
 * `R`, `hO`, `S`, `ag`, `T`, `a`, `ε`, `C`, `p`: as in `degree_asOne_le`
 * `hn`: of two moves of one player of the coarser model that follow each other in the tree, both
   are made by the same member
@@ -180,6 +206,13 @@ omit [IsStrictOrderedRing K] in
 knowledge of what has happened, are replaced by one move of the player that acts for them. For a
 measure with (IND) the degree of the player at an outcome is the group degree of the members.
 
+* `[Field K]`, `[LinearOrder K]`, `[Fintype M]`, `[DecidableEq M]`, `[DecidableEq E]`,
+  `[DecidablePred ε]`: `K` is a field; `K` is linearly ordered; `M` is finite; equality in `M` can
+  be decided; equality in `E` can be decided; it can be decided whether `ε` holds
+* `y'`: a decision node
+* `ι`: the index of the variant
+* `h1`, `h2`, `hT`, `hT'`: `a (ag none) = e`; `a (ag (some y')) = e`; `T.WF`; `T'.WF`
+* `hO`, `hI`: `R.OwnOnly`; `R.IND`
 * `K`, `M`, `E`, `O`: the scalars, the players of the two models and the outcomes (implicit)
 * `R`: the measure (implicit), `hO`: it looks only at which moves are the group's, `hI`: it has the
   library's axiom (IND)
@@ -206,6 +239,30 @@ theorem degree_oneMove (hO : R.OwnOnly) (hI : R.IND) :
 /-- **One move in place of two, for an atom closure**: the degree of the player at an outcome is at
 most the group degree of the members.
 
+* `K`, `M`, `E`, `O`: the scalars, the players of the finer model, the players of the coarser model,
+  the outcomes (implicit)
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[Fintype M]`, `[DecidableEq M]`,
+  `[DecidableEq E]`, `[DecidablePred ε]`: `K` is a field; `K` is linearly ordered; sums and products
+  in `K` respect the order strictly; `M` is finite; equality in `M` can be decided; equality in `E`
+  can be decided; it can be decided whether `ε` holds
+* `R`: an element of `Responsibility.RF K`
+* `S`: an element of `Responsibility.Sig`
+* `y'`: a decision node
+* `ι`: the index of the variant
+* `ag`: an element of `Option S.Y → M`
+* `a`: what each member decides at
+* `e`: an event
+* `T`: the tree with the labels (implicit)
+* `T'`: an element of `Responsibility.GTree ((S.addLabel ι.opt).addLabel ((S.act y').sum ι)) O K`
+* `ε`: the undesired outcomes, a decidable set
+* `C`: an element of `Responsibility.Group E`
+* `q`: a path in the second tree
+* `h1`, `h2`, `hT`, `hT'`: `a (ag none) = e`; `a (ag (some y')) = e`; `T.WF`; `T'.WF`
+* `c1`, `c2`, `c3`, `c4`: `Responsibility.GTree.countLabel none T = 1`;
+  `Responsibility.GTree.countLabel (some y') T = 1`; `Responsibility.GTree.countLabel none T' = 1`;
+  `Responsibility.GTree.countLabel (some none) T' = 0`
+* `c5`, `hq`, `hI`: `Responsibility.GTree.countLabel (some (some y')) T' = 0`; `q.subtree.isOutcome
+  = true`; `R.atomClosure.IND`
 * `hO`: the measure `R` looks only at which moves are the group's, `hI`: its closure has (IND)
 * all other arguments: as in `degree_oneMove`
 
@@ -222,6 +279,8 @@ end OneMove
 
 /-- the measures to which the two theorems on one move apply.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
 * `K`: the scalars
 
 The result: the variants 0 and 1 have both properties of `degree_oneMove`, and the main measure is

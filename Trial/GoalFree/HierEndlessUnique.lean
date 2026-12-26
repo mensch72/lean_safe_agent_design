@@ -52,6 +52,8 @@ def SameNow (A Ar : Type) (n n' : Numbers) (p₀ : ℝ) : Prop :=
 
 /-- Two choices of numbers that fit the same metric are not told apart where every play ends.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
+* `hn`, `hn'`, `hp`: `n.Ok`; `n'.Ok`; `0 < p₀`
 * `M`: the metric (implicit)
 * `n`, `n'`: the two choices of numbers (implicit), with `hn`, `hn'`: their signs
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is positive
@@ -74,6 +76,9 @@ theorem sameNow_of_same {M : EndlessOutlookMetric A Ar} (hn : n.Ok) (hn' : n'.Ok
 
 /-- **One player at the edge shows the power of one player.**
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
+* `h`, `hn`, `hn'`, `hp`: `SameNow A Ar n n' p₀`; `n.Ok`; `n'.Ok`; `0 < p₀`
+* `hw`, `hS`, `hS'`: `0 < w`; `S.Ok`; `S.CanStay`
 * `n`, `n'`: the two choices of numbers (implicit), with `h`: they are not told apart, and `hn`,
   `hn'`: their signs
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is positive
@@ -136,6 +141,8 @@ theorem value_stay_twice (ζ r : ℝ) :
 
 /-- **Two choices of numbers that are not told apart are the same.**
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
+* `h`, `hn`, `hn'`, `hp`: `SameNow A Ar n n' p₀`; `n.Ok`; `n'.Ok`; `0 < p₀`
 * `n`, `n'`: the two choices of numbers (implicit), with `h`: they are not told apart, and `hn`,
   `hn'`: their signs
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is positive
@@ -196,6 +203,8 @@ theorem SameNow.numbers [Nonempty Ar] (h : SameNow A Ar n n' p₀) (hn : n.Ok) (
 /-- **The characterisation without goals where plays may never end, with exactly one choice of the
 numbers.**
 
+* `[Nonempty Ar]`: `Ar` is not empty
+* `hp`: `0 < p₀`
 * `A`, `Ar`: the actions of the players and of the robot (implicit); `[Nonempty Ar]`: the robot has
   an action
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is positive

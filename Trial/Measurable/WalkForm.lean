@@ -44,15 +44,23 @@ abbrev St : Type := (Fin 3 × Bool) × ℝ
 variable (Λ : ℝ) (v : Bool → ℝ)
 
 /-- the draw after the time `q.2` from the state `q.1`: the robot's choice at stage 2, else the bell
-at the position then reached. `v`: the speeds. -/
+at the position then reached. `v`: the speeds.
+
+* `v`: a number for each of the two cases
+* `q`: an element of `WalkExample.St × NNReal` -/
 def draw (q : St × ℝ≥0) : sig.E × St :=
   if q.1.1.1 = 2 then (false, q.1) else (true, (q.1.1, q.1.2 + v q.1.1.2 * q.2))
 
-/-- the state after the event `e` at the pre-event state `q.1` with the action `q.2` -/
+/-- the state after the event `e` at the pre-event state `q.1` with the action `q.2`
+
+* `e`: an element of `WalkExample.sig.E`
+* `q`: an element of `WalkExample.St × WalkExample.sig.A` -/
 def landing (e : sig.E) (q : St × sig.A) : St :=
   cond (e : Bool) ((0, q.1.1.2), cond (q.2 : Bool) q.1.2 0) ((1, q.2), q.1.2)
 
-/-- the pre-event draw is measurable in the state and the time. `v`: the speeds. -/
+/-- the pre-event draw is measurable in the state and the time. `v`: the speeds.
+
+* `v`: a number for each of the two cases -/
 theorem measurable_draw : Measurable (draw v) := by
   have hv : Measurable v := .of_discrete
   have hs : MeasurableSet {q : St × ℝ≥0 | q.1.1.1 = 2} :=
@@ -61,7 +69,9 @@ theorem measurable_draw : Measurable (draw v) := by
     (measurable_fst.fst.prodMk (measurable_fst.snd.add
       ((hv.comp measurable_fst.fst.snd).mul measurable_snd.coe_nnreal_real))))
 
-/-- for one type of event the landing is measurable in the state and the action. `e`: the type. -/
+/-- for one type of event the landing is measurable in the state and the action. `e`: the type.
+
+* `e`: an element of `WalkExample.sig.E` -/
 theorem measurable_landing (e : sig.E) : Measurable (landing e) := by
   cases e
   · exact (measurable_const.prodMk measurable_snd).prodMk measurable_fst.snd
@@ -72,7 +82,9 @@ theorem measurable_landing (e : sig.E) : Measurable (landing e) := by
         · exact measurable_snd
     exact (measurable_const.prodMk measurable_fst.fst.snd).prodMk hc
 
-/-- the landing under a rule is measurable in the event. `act`: the action at each type of event. -/
+/-- the landing under a rule is measurable in the event. `act`: the action at each type of event.
+
+* `act`: a map of the two cases -/
 theorem measurable_landing_act (act : Bool → Bool) :
     Measurable fun q : sig.E × St => landing q.1 (q.2, act q.1) :=
   measurable_from_prod_countable_right fun e => by
@@ -84,7 +96,10 @@ theorem measurableSet_end : MeasurableSet {x : St | x.1.1 = 0} :=
   measurable_fst.fst (measurableSet_singleton 0)
 
 /-- **the form of the ride**. `Λ`: the rate of the bell; `v`: the speeds of the two vehicles. The
-bell is a waypoint, the robot's choice is not. -/
+bell is a waypoint, the robot's choice is not.
+
+* `Λ`: a bound for the intensity of events
+* `v`: a number for each of the two cases -/
 noncomputable def form : KernelForm sig St (ProbabilityMeasure ℝ≥0) where
   info _ _ := ()
   pre := Kernel.piecewise measurableSet_end 0
@@ -95,10 +110,17 @@ noncomputable def form : KernelForm sig St (ProbabilityMeasure ℝ≥0) where
   wp e _ := e
   rank x := x.1.1
 
-/-- the behaviour that plays the action `act e` at the event `e` -/
+/-- the behaviour that plays the action `act e` at the event `e`
+
+* `act`: a map of the two cases -/
 noncomputable def play (act : Bool → Bool) : StatePolicy sig St ℝ := fun e _ => FinDist.pure (act e)
 
-/-- the move from `x` after the time `τ` under the actions `act` -/
+/-- the move from `x` after the time `τ` under the actions `act`
+
+* `v`: a number for each of the two cases
+* `act`: a map of the two cases
+* `x`: a state of the example
+* `τ`: a number, not negative -/
 def mv (act : Bool → Bool) (x : St) (τ : ℝ≥0) : Move sig St :=
   ⟨x, (draw v (x, τ)).1, (draw v (x, τ)).2, act (draw v (x, τ)).1,
     landing (draw v (x, τ)).1 ((draw v (x, τ)).2, act (draw v (x, τ)).1)⟩
@@ -106,7 +128,12 @@ def mv (act : Bool → Bool) (x : St) (τ : ℝ≥0) : Move sig St :=
 variable {Λ v}
 
 /-- before the end the next event comes after an exponential time. `Λ`: the rate of the bell, `hΛ`:
-positive; `v`: the speeds; `x`: the state, `hx`: it is not at the stage 0. -/
+positive; `v`: the speeds; `x`: the state, `hx`: it is not at the stage 0.
+
+* `Λ`: a bound for the intensity of events (implicit)
+* `v`: a number for each of the two cases (implicit)
+* `x`: a state of the example (implicit)
+* `hΛ`, `hx`: `0 < Λ`; `x.1.1 ≠ 0` -/
 theorem pre_live (hΛ : 0 < Λ) {x : St} (hx : x.1.1 ≠ 0) :
     (form Λ v).pre x = (expWait Λ).map fun τ => draw v (x, τ) := by
   have := isProbabilityMeasure_expWait hΛ
@@ -117,18 +144,31 @@ theorem pre_live (hΛ : 0 < Λ) {x : St} (hx : x.1.1 ≠ 0) :
   rfl
 
 /-- at the end no event comes. `Λ`, `v`: the rate and the speeds; `x`: the state, `hx`: it is at the
-stage 0. -/
+stage 0.
+
+* `Λ`: a bound for the intensity of events (implicit)
+* `v`: a number for each of the two cases (implicit)
+* `x`: a state of the example (implicit)
+* `hx`: `x.1.1 = 0` -/
 theorem pre_end {x : St} (hx : x.1.1 = 0) : (form Λ v).pre x = 0 := by
   show Kernel.piecewise measurableSet_end 0 _ x = _
   rw [Kernel.piecewise_apply, ite_eq_left (by simpa using hx)]
   rfl
 
-/-- the landings are countable sums of finite kernels. `e`: the type of the event. -/
+/-- the landings are countable sums of finite kernels. `e`: the type of the event.
+
+* `Λ`: a bound for the intensity of events (implicit)
+* `v`: a number for each of the two cases (implicit)
+* `e`: an element of `WalkExample.sig.E` -/
 instance (e : sig.E) : IsSFiniteKernel ((form Λ v).land e) :=
   inferInstanceAs (IsSFiniteKernel (Kernel.deterministic (landing e) (measurable_landing e)))
 
 /-- the move is measurable in the time of the bell. `act`: the action at each type of event; `x`:
-the state. -/
+the state.
+
+* `v`: a number for each of the two cases (implicit)
+* `act`: a map of the two cases
+* `x`: a state of the example -/
 theorem measurable_mv (act : Bool → Bool) (x : St) : Measurable (mv v act x) := by
   have hd : Measurable fun τ : ℝ≥0 => draw v (x, τ) :=
     (measurable_draw v).comp measurable_prodMk_left
@@ -138,7 +178,13 @@ theorem measurable_mv (act : Bool → Bool) (x : St) : Measurable (mv v act x) :
   exact Move.measurable_ofTuple.comp (measurable_const.prodMk (hd.fst.prodMk (hd.snd.prodMk
     ((ha.comp hd).prodMk (hl.comp hd)))))
 
-/-- the law of one move before the end: the image of the exponential time -/
+/-- the law of one move before the end: the image of the exponential time
+
+* `Λ`: a bound for the intensity of events (implicit)
+* `v`: a number for each of the two cases (implicit)
+* `act`: a map of the two cases
+* `x`: a state of the example (implicit)
+* `hΛ`, `hx`: `0 < Λ`; `x.1.1 ≠ 0` -/
 theorem moveLaw_live (hΛ : 0 < Λ) (act : Bool → Bool) {x : St} (hx : x.1.1 ≠ 0) :
     (form Λ v).moveLaw (play act) x = (expWait Λ).map (mv v act x) := by
   have hp : IsSFiniteKernel (form Λ v).pre := by
@@ -169,11 +215,19 @@ theorem moveLaw_live (hΛ : 0 < Λ) (act : Bool → Bool) {x : St} (hx : x.1.1 �
   simp only [h2]
   exact lintegral_map (hf.comp hl) hd
 
-/-- every rule takes available actions. `act`: the action at each type of event. -/
+/-- every rule takes available actions. `act`: the action at each type of event.
+
+* `Λ`: a bound for the intensity of events (implicit)
+* `v`: a number for each of the two cases (implicit)
+* `act`: a map of the two cases -/
 theorem onMenu (act : Bool → Bool) : (form Λ v).OnMenu (play act) := fun _ _ a _ =>
   (by decide : ∀ b : Bool, b ∈ [false, true]) a
 
-/-- every move lowers the stage. `hΛ`: the rate of the bell is positive. -/
+/-- every move lowers the stage. `hΛ`: the rate of the bell is positive.
+
+* `Λ`: a bound for the intensity of events (implicit)
+* `v`: a number for each of the two cases (implicit)
+* `hΛ`: `0 < Λ` -/
 theorem rankLaw (hΛ : 0 < Λ) : (form Λ v).RankLaw := fun x => by
   by_cases hx : x.1.1 = 0
   · rw [pre_end hx]
@@ -197,7 +251,15 @@ theorem rankLaw (hΛ : 0 < Λ) : (form Λ v).RankLaw := fun x => by
       norm_num
     · exact Fin.pos_iff_ne_zero.2 hx
 
-/-- **the values at the end** are the given ones -/
+/-- **the values at the end** are the given ones
+
+* `Λ`: a bound for the intensity of events (implicit)
+* `v`: a number for each of the two cases (implicit)
+* `act`: a map of the two cases
+* `w`, `cm`, `κ`: a number for each move
+* `cont`: a number for each state
+* `x`: a state of the example (implicit)
+* `hΛ`, `hx`: `0 < Λ`; `x.1.1 = 0` -/
 theorem value_end (hΛ : 0 < Λ) (act : Bool → Bool) (w cm κ : Move sig St → ℝ) (cont : St → ℝ)
     {x : St} (hx : x.1.1 = 0) : (form Λ v).linValue w (play act) cm κ cont x = cont x := by
   have hp : IsSFiniteKernel (form Λ v).pre := by
@@ -212,7 +274,16 @@ theorem value_end (hΛ : 0 < Λ) (act : Bool → Bool) (w cm κ : Move sig St �
     ((Measurable.of_discrete (f := fun k : Fin 3 => (k : ℕ))).comp measurable_fst.fst), h0,
     integral_zero_measure, add_zero, ite_eq_left (show (form Λ v).IsTerminal x from pre_end hx)]
 
-/-- **the recursion before the end**: one integral over the exponential time -/
+/-- **the recursion before the end**: one integral over the exponential time
+
+* `Λ`: a bound for the intensity of events (implicit)
+* `v`: a number for each of the two cases (implicit)
+* `act`: a map of the two cases
+* `w`, `cm`, `κ`: a number for each move (implicit)
+* `cont`: a number for each state (implicit)
+* `x`: a state of the example (implicit)
+* `hΛ`, `hw`, `hc`, `hk`: `0 < Λ`; `Measurable w`; `Measurable cm`; `Measurable κ`
+* `hn`, `hx`: `Measurable cont`; `x.1.1 ≠ 0` -/
 theorem value_step (hΛ : 0 < Λ) (act : Bool → Bool) {w cm κ : Move sig St → ℝ} {cont : St → ℝ}
     (hw : Measurable w) (hc : Measurable cm) (hk : Measurable κ) (hn : Measurable cont) {x : St}
     (hx : x.1.1 ≠ 0) : (form Λ v).linValue w (play act) cm κ cont x

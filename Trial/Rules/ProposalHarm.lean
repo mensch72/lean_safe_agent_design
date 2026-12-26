@@ -63,6 +63,8 @@ variable {D : Proposal n St Ar Ah Γ Θ}
 
 /-- The law of the next state after an action of the menu is a probability.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `s`, `hs`: a state that is not terminal
 * `a`, `ha`: an action of the menu
@@ -75,6 +77,8 @@ theorem nextLaw_isProb (hD : D.Ok) {s : St} (hs : D.model.terminal s = false) {a
 
 /-- At the end, the least probability of harm and the probability of harm are 1 or 0.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `π`: the robot's policy
 * `s`, `hs`: a terminal state
@@ -92,6 +96,8 @@ theorem harm_end (π : St → FinDist ℝ Ar) {s : St} (hs : D.model.terminal s 
 /-- **The least probability of harm, step by step**: before the end it is the least expected value
 at the next state.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `s`, `hs`: a state that is not terminal
 
@@ -104,6 +110,8 @@ theorem leastHarm_step (hD : D.Ok) {s : St} (hs : D.model.terminal s = false) :
 
 /-- **The probability of harm, step by step.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `π`, `hπ`: a policy of the robot
 * `s`, `hs`: a state that is not terminal
@@ -121,6 +129,8 @@ theorem harmChance_step (hD : D.Ok) {π : St → FinDist ℝ Ar} (hπ : IsPolicy
 
 /-- **No policy has a smaller probability of harm.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `π`, `hπ`: a policy of the robot
 * `s`: the state
@@ -142,6 +152,8 @@ theorem leastHarm_le (hD : D.Ok) {π : St → FinDist ℝ Ar} (hπ : IsPolicy D.
 
 /-- **Some policy reaches the least probability of harm**, at every state.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 
 The result is a policy with `H = V`. -/
@@ -173,6 +185,8 @@ theorem leastHarm_reached (hD : D.Ok) :
 
 /-- **Both contributions are at least 0** for every action of the menu.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `π`: the robot's policy
 * `s`, `hs`: a state that is not terminal
@@ -191,6 +205,8 @@ theorem harm_nonneg (hD : D.Ok) (π : St → FinDist ℝ Ar) {s : St}
 /-- **One step of the first reading**: the mean contribution is the mean rise of the least
 probability of harm.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `π`, `hπ`: a policy of the robot
 * `s`, `hs`: a state that is not terminal
@@ -212,6 +228,8 @@ theorem leastHarm_mean (hD : D.Ok) {π : St → FinDist ℝ Ar} (hπ : IsPolicy 
 /-- **The sum of the contributions over `k` steps** is, on average, the rise of the least
 probability of harm.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `π`, `hπ`: a policy of the robot
 * `k`: the number of steps
@@ -239,6 +257,8 @@ theorem harm_sum (hD : D.Ok) {π : St → FinDist ℝ Ar} (hπ : IsPolicy D.mode
 /-- **The probability of harm is the unavoidable part plus the sum of the robot's contributions**,
 in the first reading.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `π`, `hπ`: a policy of the robot
 * `k`, `s`, `hk`: a number of steps that is at least the rank of the start state, so that every
@@ -278,6 +298,8 @@ theorem harmChance_eq_sum (hD : D.Ok) {π : St → FinDist ℝ Ar}
 /-- **The second reading bounds the probability of harm**, if its mean is small at every state: also
 at states that this policy does not visit.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `π`, `hπ`: a policy of the robot
 * `c`, `hc`, `h`: a bound of the mean contribution at every state that is not terminal

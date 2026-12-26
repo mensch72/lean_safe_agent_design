@@ -31,6 +31,7 @@ open Set
 `Ψ(v + s ld k) = Ψ v + Ψ(s ld k)` for every real `v` and every whole `k ≥ 1`, with `s ≠ 0`, then
 `Ψ v = Ψ 1 · v`.
 
+* `v`: a number
 * `Ψ`: the function (implicit)
 * `hc`: `Ψ` is continuous
 * `s`: the factor of the shifts (implicit)

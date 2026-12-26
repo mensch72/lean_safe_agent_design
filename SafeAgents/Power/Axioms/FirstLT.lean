@@ -95,6 +95,10 @@ variable {C : RoundGACObject ℝ} {I : RoundIPObject ℝ} {P : RoundPPObject ℝ
 /-- at a terminal state, the form of individual power counts the goals: (C2a) and (C3) make the
 capability `1` for the goals met and `0` for the others.
 
+* `lamI`: a number (implicit)
+* `φ`: a function of a number (implicit)
+* `hφ0`, `hφ1`, `hform`: `φ 0 = 0`; `φ 1 = 1`; `IPSumForm C I (roundDomain ℝ) φ fun y ↦ lamI *
+  Real.logb 2 y`
 * `C`: the capability object (level C) on the Round domain over ℝ (implicit)
 * `I`: the individual power object (level I) (implicit)
 * `h2`, `h3`: (C2a), (C3) for `C` on the Round domain
@@ -153,6 +157,11 @@ the chain model of X7 (`chain_realised`) with the individual powers of the count
 the play, and at its end the goal counts of the play's last state; (P1a) gives the same values of
 `P`.
 
+* `lamI`: a number (implicit)
+* `φ`: a function of a number (implicit)
+* `hlamI`, `hφc`, `hφm`, `hφ0`: `0 < lamI`; `ContinuousOn φ (Set.Icc 0 1)`; `StrictMonoOn φ (Set.Icc
+  0 1)`; `φ 0 = 0`
+* `hφ1`, `hform`: `φ 1 = 1`; `IPSumForm C I (roundDomain ℝ) φ fun y ↦ lamI * Real.logb 2 y`
 * `C`: the capability object (level C) on the Round domain over ℝ (implicit)
 * `I`: the individual power object (level I) (implicit)
 * `P`: the object of present aggregate power (implicit)
@@ -1112,6 +1121,8 @@ private theorem firstLT_logSum_const (κ ξ : ℝ) (n : ℕ) (y : ℝ) :
 /-- present aggregate power at a node of the chain model where all humans have the same
 individual power.
 
+* `κ`: the factor of the aggregate (implicit)
+* `ξ`: the rate of the aggregate (implicit)
 * `C`: the capability object (level C) on the Round domain over ℝ (implicit)
 * `I`: the individual power object (level I) (implicit)
 * `P`: the object of present aggregate power (implicit)
@@ -1143,6 +1154,21 @@ the law of `T'` is shifted by `λ_T η κ ξ λ_I ld k` (`firstL_prod_law`) and 
 `T(staticModel ℝ 1 k)` (`firstLT_prod_T8S`), and the law of `T` is the image under `G` of that
 of `T'` (`firstLT_law`).
 
+* `lamI`, `lamT`: a number (implicit)
+* `φ`: a function of a number (implicit)
+* `κ`: the factor of the aggregate (implicit)
+* `ξ`: the rate of the aggregate (implicit)
+* `γ`: the discount factor (implicit)
+* `η`: how strongly the times with the least power count (implicit)
+* `hlamI`, `hφc`, `hφm`, `hφ0`: `0 < lamI`; `ContinuousOn φ (Set.Icc 0 1)`; `StrictMonoOn φ (Set.Icc
+  0 1)`; `φ 0 = 0`
+* `hφ1`, `hform`, `hκ`, `hξ`: `φ 1 = 1`; `IPSumForm C I (roundDomain ℝ) φ fun y ↦ lamI * Real.logb 2
+  y`; `0 < κ`; `0 < ξ`
+* `hlamT`, `hγ`, `hη`: `0 < lamT`; `0 < γ`; `0 < η`
+* `hP`: `∀ (ms : Multiset ℝ) (v : ℝ), PPAt I P (roundDomain ℝ) ms v → v = -κ * Real.logb 2
+  (Multiset.map (fun x ↦ 2 ^ (-(ξ * x))) ms).sum`
+* `hT`: `TPOfSeq P (firstLTTP T L) (roundDomain ℝ) fun xs ↦ -(lamT * Real.logb 2 (discSum γ
+  (List.map (fun x ↦ 2 ^ (-(η * x))) xs)))`
 * `C`: the capability object (level C) on the Round domain over ℝ (implicit)
 * `I`: the individual power object (level I) (implicit)
 * `P`: the object of present aggregate power (implicit)
@@ -1224,6 +1250,21 @@ private theorem firstLT_discSum_two (γ a b : ℝ) : discSum γ [a, b] = a + γ 
 two steps whose first entry of `P` depends continuously on `z` and whose second is fixed, so the
 continuity part of (T2a) applies.
 
+* `lamI`, `lamT`: a number (implicit)
+* `φ`: a function of a number (implicit)
+* `κ`: the factor of the aggregate (implicit)
+* `ξ`: the rate of the aggregate (implicit)
+* `γ`: the discount factor (implicit)
+* `η`: how strongly the times with the least power count (implicit)
+* `hlamI`, `hφc`, `hφm`, `hφ0`: `0 < lamI`; `ContinuousOn φ (Set.Icc 0 1)`; `StrictMonoOn φ (Set.Icc
+  0 1)`; `φ 0 = 0`
+* `hφ1`, `hform`, `hκ`, `hξ`: `φ 1 = 1`; `IPSumForm C I (roundDomain ℝ) φ fun y ↦ lamI * Real.logb 2
+  y`; `0 < κ`; `0 < ξ`
+* `hlamT`, `hγ`, `hγ1`, `hη`: `0 < lamT`; `0 < γ`; `γ < 1`; `0 < η`
+* `hP`: `∀ (ms : Multiset ℝ) (v : ℝ), PPAt I P (roundDomain ℝ) ms v → v = -κ * Real.logb 2
+  (Multiset.map (fun x ↦ 2 ^ (-(ξ * x))) ms).sum`
+* `hT`: `TPOfSeq P (firstLTTP T L) (roundDomain ℝ) fun xs ↦ -(lamT * Real.logb 2 (discSum γ
+  (List.map (fun x ↦ 2 ^ (-(η * x))) xs)))`
 * `C`: the capability object (level C) on the Round domain over ℝ (implicit)
 * `I`: the individual power object (level I) (implicit)
 * `P`: the object of present aggregate power (implicit)
@@ -1495,6 +1536,21 @@ static model with two goals, gives the value `w + c` at the mixture of `δ_(G (z
 `δ_(G (u + c))`, a law of `T` since `G` reaches `G z + κ' c` (intermediate value theorem); and
 the raising part of (L2a) leaves no room for `G (z + c) ≠ G z + κ' c`.
 
+* `lamI`, `lamT`: a number (implicit)
+* `φ`: a function of a number (implicit)
+* `κ`: the factor of the aggregate (implicit)
+* `ξ`: the rate of the aggregate (implicit)
+* `γ`: the discount factor (implicit)
+* `η`: how strongly the times with the least power count (implicit)
+* `hlamI`, `hφc`, `hφm`, `hφ0`: `0 < lamI`; `ContinuousOn φ (Set.Icc 0 1)`; `StrictMonoOn φ (Set.Icc
+  0 1)`; `φ 0 = 0`
+* `hφ1`, `hform`, `hκ`, `hξ`: `φ 1 = 1`; `IPSumForm C I (roundDomain ℝ) φ fun y ↦ lamI * Real.logb 2
+  y`; `0 < κ`; `0 < ξ`
+* `hlamT`, `hγ`, `hγ1`, `hη`: `0 < lamT`; `0 < γ`; `γ < 1`; `0 < η`
+* `hP`: `∀ (ms : Multiset ℝ) (v : ℝ), PPAt I P (roundDomain ℝ) ms v → v = -κ * Real.logb 2
+  (Multiset.map (fun x ↦ 2 ^ (-(ξ * x))) ms).sum`
+* `hT`: `TPOfSeq P (firstLTTP T L) (roundDomain ℝ) fun xs ↦ -(lamT * Real.logb 2 (discSum γ
+  (List.map (fun x ↦ 2 ^ (-(η * x))) xs)))`
 * `C`: the capability object (level C) on the Round domain over ℝ (implicit)
 * `I`: the individual power object (level I) (implicit)
 * `P`: the object of present aggregate power (implicit)

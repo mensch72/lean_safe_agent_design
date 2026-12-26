@@ -91,6 +91,8 @@ def AxiomWeakerFirstLives (g : ℝ) (L : LongMetric) : Prop :=
 /-- two groups change their lives: a metric that goes through the lives reads only their own
 long-term powers.
 
+* `S`: the situations (implicit)
+* `hc`, `ha`, `hb`, `hm`: `c.Ok`; `0 < a`; `0 < b`; `Lives.PosNumbers m`
 * `p`, `L`: the numbers and the metric (implicit)
 * `h`: without chance it goes through the lives
 * `c`: the course (implicit), `hc`: no time is negative
@@ -152,6 +154,8 @@ theorem LivesSure.weakerFirstLives_iff {p : Exps} {L : LongMetric} (h : LivesSur
 
 /-- a common shift of all lives passes through `humansTimeChance`.
 
+* `S`: the situations (implicit)
+* `hμ`, `hm`: `μ.Ok`; `Pool.Peopled m`
 * `p`: the numbers
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 * `m`: the population (implicit), `hm`: somebody is there
@@ -174,6 +178,8 @@ power**, here for two humans: if `z`, `w` and `x` give the same own long-term po
 `x` is not better than `w` beside `x`. For, otherwise a small transfer from a slightly raised `z` to
 `x` could be made in such a way that `z` becomes `w`, and it would lower the value.
 
+* `S`: the situations (implicit)
+* `hc`: `c.Ok`
 * `p`: the numbers
 * `hA`: the axiom
 * `c`: the course (implicit), `hc`: no time is negative
@@ -321,6 +327,8 @@ theorem htc_weakerFirstLives_iff (p : Exps) (g : ℝ) :
 
 /-- a prospect gives positive chance to some course.
 
+* `S`: the situations (implicit)
+* `hμ`: `μ.Ok`
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 
 The result: there is a course in the support. -/
@@ -335,6 +343,10 @@ theorem support_nonempty {μ : Prospect S} (hμ : μ.Ok) : ∃ c, c ∈ μ.suppo
 /-- a common shift of a human's life, and a comparison of two lives, pass to the own power
 `ownPower`, the step over time and then over chance.
 
+* `S`: the situations (implicit)
+* `t`: the shift (implicit)
+* `u`: a number (implicit)
+* `hμ`: `μ.Ok`
 * `p`: the numbers
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 * `x`, `y`: two lives (implicit), `t`, `u`: two shifts (implicit)

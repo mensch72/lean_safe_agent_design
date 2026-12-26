@@ -18,6 +18,7 @@ variable {S S' : GameSig}
 
 /-- the image of a mover is believed iff the mover is, when kinds and own movers are carried
 
+* `hown`: `∀ (i : S.M), own' (μ i) = own i`
 * `S`, `S'`: the two signatures
 * `μ`: the map of movers
 * `hkind`: the kind of the image of a mover is its kind
@@ -59,6 +60,7 @@ theorem infoAt_map (G : EventGameForm S X K D) (G' : EventGameForm S' X' K D) (�
 /-- the tuple of information states of a group at the image of a state, read at the image of a
 mover, is the image of the entry of the tuple at the state
 
+* `hgrp`: `∀ (i : S.M), grp' (μ i) = grp i`
 * `S`, `S'`, `X`, `X'`: the signatures and the states of the two models
 * `K`, `D`: the scalars and the laws of waiting times
 * `G`, `G'`: the two game forms
@@ -86,6 +88,10 @@ own movers are carried along the maps, and the profiles and the joint policies o
 models are related (by any relation `R` between laws of actions) at corresponding arguments, the
 state policies of the two closed models are related at corresponding arguments.
 
+* `hown`, `hπ`: `∀ (i : S.M), own' (μ i) = own i`; `∀ (e : S.E) (b : S.B), R (π e b) (π' (E e) (B
+  b))`
+* `hτ`: `∀ (e : S.E) (t : S.M → Option S.B) (t' : S'.M → Option S'.B), (∀ (i : S.M), t' (μ i) =
+  Option.map B (t i)) → R (τ e t) (τ' (E e) t')`
 * `S`, `S'`, `X`, `X'`: the signatures and the states of the two models
 * `K`, `D`: the scalars and the laws of waiting times
 * `G`, `G'`: the two game forms

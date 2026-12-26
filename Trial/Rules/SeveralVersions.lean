@@ -46,6 +46,9 @@ variable {I A : Type}
 
 /-- each of the other factors is at most their total.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `hm`: `0 < m`
 * `F`, `hF`: the factors, not negative (`F` implicit)
 * `p`, `m`: the constraint that stands for long-term power, and the margin (`m` implicit), with
   `hm`: positive
@@ -68,6 +71,8 @@ theorem le_others [Fintype I] [DecidableEq I] {F : Factors I} (hF : F.Ok) (p : I
 outweighs `Δ > 0` units of everything else and the penalty is at most `B`, then all other factors
 together are at most `m B/Δ`, so they go to 0 with the margin.
 
+* `hF`, `hΔ`, `h`, `hB`: `F.Ok`; `0 < Δ`; `Constrained.Protects p Δ (Constrained.marginRule p t F)`;
+  `∀ (m : ℝ), 0 < m → F.short m p ≤ B`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are two different actions
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others
@@ -100,6 +105,9 @@ theorem giveWay [Fintype I] [DecidableEq I] (hA : ∃ a b : A, a ≠ b) (p : I) 
 
 /-- **Protection where something else keeps its weight: the penalty grows at least like `1/m`.**
 
+* `hF`, `hΔ`, `h`, `hβ`: `F.Ok`; `0 ≤ Δ`; `Constrained.Protects p Δ (Constrained.marginRule p t F)`;
+  `∀ (m : ℝ), 0 < m → β ≤ F.others p m`
+* `hm`: `0 < m`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are two different actions
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others
@@ -120,6 +128,9 @@ theorem penalty_grows [Fintype I] [DecidableEq I] (hA : ∃ a b : A, a ≠ b) (p
 /-- protection, a finite penalty and a positive lower bound of all other factors together exclude
 each other.
 
+* `I`, `A`: the constraints, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `h0`, `hβ`: `0 < β`; `∀ (m : ℝ), 0 < m → β ≤ F.others p m`
 * `hA`, `p`, `t`, `F`, `hF`, `Δ`, `hΔ`, `h`: as in `giveWay`
 * `hf`: the penalty stays finite
 * `β`: the lower bound (implicit), with `h0`: positive, `hβ`: it is one
@@ -139,6 +150,7 @@ theorem not_all_low [Fintype I] [DecidableEq I] (hA : ∃ a b : A, a ≠ b) (p :
 /-- **Protection of the last of the margin, a finite penalty, and another constraint that keeps its
 weight exclude each other.**
 
+* `hF`, `hΔ`, `hj`: `F.Ok`; `0 < Δ`; `j ≠ p`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are two different actions
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others
@@ -159,6 +171,7 @@ theorem not_all_three [Fintype I] [DecidableEq I] (hA : ∃ a b : A, a ≠ b) (p
 
 /-- **The same with assistance in the place of another constraint.**
 
+* `hF`, `hΔ`: `F.Ok`; `0 < Δ`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are two different actions
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others
@@ -211,6 +224,9 @@ noncomputable def yieldFactors [DecidableEq I] (p : I) (α K h e : ℝ) (β : I 
 
 /-- the factors of the first version are not negative.
 
+* `I`: the constraints (implicit)
+* `[DecidableEq I]`: equality in `I` can be decided
+* `hα`, `hK`, `hβ`: `0 ≤ α`; `0 ≤ K`; `∀ (j : I), 0 ≤ β j`
 * `p`: the constraint that stands for long-term power
 * `α`, `K`, `β`: the numbers (implicit), with `hα`, `hK`, `hβ`: not negative
 
@@ -229,6 +245,9 @@ theorem stayFactors_ok [DecidableEq I] (p : I) {α K : ℝ} {β : I → ℝ} (h�
 
 /-- the factors of the second version are not negative.
 
+* `I`: the constraints (implicit)
+* `[DecidableEq I]`: equality in `I` can be decided
+* `hα`, `hK`, `hh`, `hβ`: `0 ≤ α`; `0 ≤ K`; `0 < h`; `∀ (j : I), 0 ≤ β j`
 * `p`: the constraint that stands for long-term power
 * `α`, `K`, `h`, `e`, `β`: the numbers (implicit), with `hα`, `hK`, `hh`, `hβ`: not negative
 
@@ -247,6 +266,9 @@ theorem yieldFactors_ok [DecidableEq I] (p : I) {α K h e : ℝ} {β : I → ℝ
 
 /-- all other factors of the first version together.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `hβ`: `∀ (j : I), 0 ≤ β j`
 * `p`, `α`, `K`: the constraint that stands for long-term power, and the numbers
 * `β`: the factors of the other constraints (implicit), with `hβ`: not negative
 * `m`: the margin
@@ -260,6 +282,9 @@ theorem stay_others [Fintype I] [DecidableEq I] (p : I) (α K : ℝ) {β : I →
 
 /-- all other factors of the second version together.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `hh`, `hβ`, `hm`: `0 < h`; `∀ (j : I), 0 ≤ β j`; `0 < m`
 * `p`, `α`, `K`, `e`: the constraint that stands for long-term power, and the numbers
 * `h`: the margin below which the others give way (implicit), with `hh`: positive
 * `β`: the factors of the other constraints (implicit), with `hβ`: not negative
@@ -277,6 +302,7 @@ theorem yield_others [Fintype I] [DecidableEq I] (p : I) (α K : ℝ) {h : ℝ} 
 
 /-- **The verdicts on the version in which nothing gives way.**
 
+* `hα`, `hK`, `hβ`: `0 ≤ α`; `0 ≤ K`; `∀ (j : I), 0 ≤ β j`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are two different actions
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others
@@ -327,6 +353,7 @@ theorem stay_verdicts [Fintype I] [DecidableEq I] (hA : ∃ a b : A, a ≠ b) (p
 
 /-- the least share that the second version keeps: a bound for its protection.
 
+* `he`, `hm`: `0 < e`; `0 < m`
 * `h`, `e`: the two margins of the version (implicit), with `he`: the second is positive
 * `m`: the margin (implicit), with `hm`: positive
 
@@ -343,6 +370,8 @@ theorem yield_bound {h e m : ℝ} (he : 0 < e) (hm : 0 < m) :
 
 /-- **The verdicts on the version in which everything but long-term power gives way.**
 
+* `hα`, `hK`, `hβ`, `hh`: `0 ≤ α`; `0 ≤ K`; `∀ (j : I), 0 ≤ β j`; `0 < h`
+* `he`: `0 < e`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are two different actions
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others
@@ -424,6 +453,7 @@ theorem yield_verdicts [Fintype I] [DecidableEq I] (hA : ∃ a b : A, a ≠ b) (
 
 /-- **Each two of the three axioms can hold together**, for every number `Δ` of units.
 
+* `hΔ`: `0 ≤ Δ`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are two different actions
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others
@@ -466,6 +496,9 @@ theorem each_two [Fintype I] [DecidableEq I] (hA : ∃ a b : A, a ≠ b) (p : I)
 
 /-- **A family whose members meet the axioms of the form is given by factors.**
 
+* `hR`: `∀ (m : ℝ), 0 < m → DataRule.IsRuleOn Set.univ (R m)`
+* `h`: `∀ (m : ℝ), 0 < m → ∀ (X : Constrained.SeveralAxiom I), Constrained.SeveralAxiom.Holds
+  (Constrained.aimAt p t m) (R m) X`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are three different actions
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others
@@ -492,6 +525,9 @@ theorem exists_factors [Fintype I] [DecidableEq I] (hA : ∃ a b z : A, a ≠ b 
 the form has the property that only shares of the margin count exactly if its factors of long-term
 power are inverse to the margin and all other factors are constant.
 
+* `hR`: `∀ (m : ℝ), 0 < m → DataRule.IsRuleOn Set.univ (R m)`
+* `h`: `∀ (m : ℝ), 0 < m → ∀ (X : Constrained.SeveralAxiom I), Constrained.SeveralAxiom.Holds
+  (Constrained.aimAt p t m) (R m) X`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are three different actions
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others

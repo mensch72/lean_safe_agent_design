@@ -85,6 +85,7 @@ theorem lowRule_numbers {η η' ω ω' c c' : ℝ} (hη : 0 < η) (hη' : 0 < η
 
 /-- the hierarchy of one move belongs to the class: nobody aims at anything there.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `H`: the players (implicit)
 * `ω`: the numbers of humans (implicit)
 * `hω`: they are positive
@@ -109,6 +110,7 @@ theorem oneMove_class {H : Type} {ω : H → ℝ} (hω : ∀ h, 0 < ω h) (ar : 
 /-- **The note's power now at the start of the hierarchy of one move**, for one player: there is no
 waypoint, so the count is 1 and only the number of humans counts.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `m`: the parameters
 * `hp`: the yardstick is positive
 * `w`: the number of humans for whom the player stands (implicit)
@@ -137,6 +139,7 @@ theorem oneMove_metricP (m : MetricPar) (hp : 0 < m.p₀) {w : ℝ} (hw : 0 < w)
 /-- the note's long-term power at the start of the hierarchy of one move is the rule at the present
 power of the unit.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `m`: the parameters
 * `hp`: the yardstick is positive
 * `hη`, `hω`: the exponent and the rate of level L are positive

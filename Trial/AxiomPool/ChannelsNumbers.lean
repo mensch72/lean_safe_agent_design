@@ -135,6 +135,7 @@ def AxiomOptionCeiling (X : MenuMetric) : Prop := ∀ (Ω B : Type) [Fintype Ω]
 open Classical in
 /-- the number of outcomes within reach, as a sum.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu
 
@@ -147,6 +148,8 @@ theorem sum_reachable {Ω : Type} [Fintype Ω] (M : Menu Ω) :
 /-- **without chance the note's metric is `(1/ζ) log₂ (1 + n)`**, where `n` is the number of
 outcomes within reach, for outcomes of volume 1 that come at once.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hM`, `hc`: `0 < ζ`; `M.Ok`; `M.Certain`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: its options are probability laws, `hc`: each fixes the
@@ -183,6 +186,7 @@ theorem note_sureNumber_eq {ζ : ℝ} (hζ : 0 < ζ) {Ω : Type} [Fintype Ω] {M
 /-- **the note's metric tells the number of sure outcomes** (`note_sureNumber_eq`), **and has the
 ceiling of the outcomes within reach**, for every positive `ζ`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the pair of the two axioms. -/
@@ -210,6 +214,7 @@ theorem note_sureNumber {ζ : ℝ} (hζ : 0 < ζ) :
 
 /-- **power is at most that of as many sure outcomes as there are options, exactly if `ζ ≥ 1`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the equivalence. -/
@@ -295,6 +300,8 @@ noncomputable def Menu.apart (M : Menu Ω) (L : Menu Ω') : Menu (Ω ⊕ Ω') wh
 
 /-- the two menus together are a menu, and reach what each of them reaches.
 
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hM`, `hL`: `M.Ok`; `L.Ok`
 * `Ω`, `Ω'`: the outcomes of the first and of the second menu, finitely many (implicit)
 * `M`, `L`: the menus, with `hM`, `hL`: their laws are probability laws
 
@@ -339,6 +346,7 @@ def AxiomApart (X : MenuMetric) : Prop := ∃ φ : ℝ → ℝ, StrictMono φ �
 /-- **in the note's metric the counts above 1 of separate sets of options add up**, for every
 positive `ζ`; the chance of the surest outcome adds up on no scale.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the pair of the two verdicts. -/
@@ -395,6 +403,8 @@ def Goals.times (G : Goals Ω) (H : Goals Ω') : Goals (Ω × Ω') where
 
 /-- **the count of the pairs of goals is the product of the counts.**
 
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hG`, `hH`, `hM`, `hL`: `G.Ok`; `H.Ok`; `M.Ok`; `L.Ok`
 * `Ω`, `Ω'`: the outcomes of the first and of the second menu, finitely many (implicit)
 * `ζ`: the exponent
 * `G`, `H`: the families of goals, with `hG`, `hH`: volumes positive, degrees between 0 and 1
@@ -459,6 +469,8 @@ theorem onOff_facts : onOff.Ok ∧ ∀ g : Bool, (pickOne Bool).best (onOff.util
 /-- **a free binary choice adds the amount `1/ζ` to the note's metric**, for all goals, if the goals
 of the pair are the pairs of goals.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hG`, `hs`, `hM`: `G.Ok`; `G.HasSure`; `M.Ok`
 * `ζ`: the exponent
 * `Ω`: the outcomes, finitely many (implicit)
 * `G`: the goals (implicit), with `hG`: proper, `hs`: one of them is attained in any case
@@ -483,6 +495,7 @@ theorem note_toggle_eq (ζ : ℝ) {Ω : Type} [Fintype Ω] {G : Goals Ω} {M : M
 every positive `ζ` and all goals, if the goals of the pair are the pairs of goals; the chance of the
 surest goal stays the same.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the pair of the two verdicts. -/
@@ -510,6 +523,7 @@ theorem toggle_verdicts {ζ : ℝ} (hζ : 0 < ζ) : AxiomToggle (fun _ _ G M => 
 /-- **with the outcomes of the pair as waypoints no fixed amount is added**, for no positive `ζ`:
 the count of one sure outcome goes from 2 to 3, that of a binary choice from 3 to 5.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the negation of the axiom. -/
@@ -576,6 +590,7 @@ def AxiomProfile (X : MenuMetric) : Prop := ∀ (Ω Ω' : Type) [Fintype Ω] [Fi
 
 /-- a metric that is separable over the outcomes reads only how surely each of them can be reached.
 
+* `h`: `Pool.AxiomSeparable X`
 * `X`: the metric, with `h`: it is separable
 
 The result is the second axiom. -/
@@ -592,6 +607,7 @@ theorem AxiomSeparable.profile {X : MenuMetric} (h : AxiomSeparable X) : AxiomPr
 only how surely each outcome can be reached; the number of options does neither, since it reads
 copies of an option.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the four verdicts. -/

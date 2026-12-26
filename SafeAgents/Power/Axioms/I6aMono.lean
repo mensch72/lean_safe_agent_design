@@ -260,6 +260,7 @@ theorem step_lt {C : GACObject ℝ} {I : IPObject ℝ} {f F G : ℝ → ℝ} {a 
 rational comparisons of `TickPowMono.ratio_eq`, with the profiles `k · {x} + {1}` and
 `(j + 1) · {1}`; no object enters.
 
+* `x`: a number
 * `f`: the function (implicit)
 * `b`: the factor (implicit)
 * `hfm`: `f` is strictly increasing on `[0, 1]`
@@ -301,6 +302,7 @@ inverse of `G`, `w = e c`, `n` with `a^n < w` and `p = (1 − w)/(1 − a^n)`, t
 side branch `u = e x` and the probability `r = e (c x) / w` of the goal give `step_lt` for every
 `x`, and `mul_of_step` concludes.
 
+* `x`: a number
 * `C`: the capability object (implicit)
 * `I`: the individual power object (implicit)
 * `f`: the inner function (implicit)

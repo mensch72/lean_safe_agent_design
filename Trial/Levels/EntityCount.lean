@@ -43,6 +43,7 @@ variable {Sf Sc : GameSig} {X Xc K D Γ : Type} [LinearOrder K] [Semiring K] [Fi
 
 /-- **The best value of a list of behaviours for one goal**, as compared in `Entity.lean`.
 
+* `[LinearOrder K]`, `[Semiring K]`: `K` is linearly ordered; `K` is a semiring
 * `Sf`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
 * `G`: the model
 * `l`: the listed behaviours of all movers
@@ -61,6 +62,14 @@ variable {Gf : EventGameForm Sf X K D} {Gc : EventGameForm Sc Xc K D} {p : X →
 them**, if every listed behaviour of the members is matched by one of the player, for goals that
 are goals of the coarse model.
 
+* `[LinearOrder K]`, `[Semiring K]`, `[Fintype Γ]`: `K` is linearly ordered; `K` is a semiring; `Γ`
+  is finite
+* `c`: a number for each goal and state
+* `c'`: a number for each goal and coarse state
+* `hys`, `hr`, `hζ`, `hv`: `∀ (y : X), keep y = true → y ∈ ys`; `Monotone r`; `0 < ζ`; `∀ (g : Γ), 0
+  < v g`
+* `hy`: `keep y = true`
+* `hpos`: `0 < Entity.countFrom ζ v fun g ↦ r (Entity.bestOf Gf fs (c g) y)`
 * `Sf`, `Sc`, `X`, `Xc`, `K`, `D`: the signatures, states, scalars and laws of waiting times
 * `Gf`, `Gc`: the fine and the coarse model (implicit)
 * `p`, `keep`: the state map and the retained fine states (implicit)
@@ -96,6 +105,19 @@ theorem powerFrom_le_of_noUnderstate
 /-- **The two powers are the same** if also every listed behaviour of the player is realised by one
 of the members.
 
+* `X`, `Xc`, `K`, `D`: the fine states, the coarse states, the scalars, the laws of waiting times
+  (implicit)
+* `[LinearOrder K]`, `[Semiring K]`, `[Fintype Γ]`: `K` is linearly ordered; `K` is a semiring; `Γ`
+  is finite
+* `Sf`, `Sc`: the signature: who moves at an event, and with which actions (implicit)
+* `Gf`: the fine game form (implicit)
+* `Gc`: the coarse game form (implicit)
+* `p`: the map from the fine to the coarse states (implicit)
+* `keep`: a test of the states (implicit)
+* `cs`: policies on the coarse level (implicit)
+* `fs`: policies on the fine level (implicit)
+* `ys`: a list of states (implicit)
+* `hne'`: `cs ≠ []`
 * `hf`, `hc`, `h`, `hys`, `hne`, `c`, `c'`, `hcZ`, `hcY`, `y`, `hy`: as in
   `powerFrom_le_of_noUnderstate`
 * `h'`: `NoOverstate` at `ys`, `hne'`: some behaviour of the player is listed
@@ -174,6 +196,7 @@ open CoinExample in
 /-- **Information that nobody can pass on makes the inequality strict.** Without a message the power
 that the two members reach together is below that of the player that acts for both.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent of capabilities (implicit), `hζ`: positive
 
 The result: the first is below the second, and the second is `1/ζ`. -/
@@ -205,6 +228,8 @@ inductive RoundsWithin : Tree → Tree → Prop
   | stop : RoundsWithin .stop .stop
   /-- one round, and what comes after it.
 
+  * `[Fintype Y]`: `Y` is finite
+  * `h`, `hn`: `M.Within M'`; `∀ (y : Y), Entity.RoundsWithin (next y) (next' y)`
   * `Y`: the waypoints, finitely many (implicit)
   * `M`, `M'`: the menus of the two players (implicit), with `h`: the options of the first lie
     within those of the second
@@ -217,6 +242,8 @@ inductive RoundsWithin : Tree → Tree → Prop
 
 /-- an option within another menu does not reach an outcome with a greater chance.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `h`: `M.Within L`
 * `Ω`: the outcomes (implicit), finitely many
 * `M`, `L`: the menus (implicit), `h`: the options of the first lie within those of the second
 * `y`: the outcome
@@ -231,6 +258,7 @@ theorem reach_le_of_within {Ω : Type} [Fintype Ω] {M L : Menu Ω} (h : M.Withi
 /-- **Over several rounds**: if in every round the options of the first player lie within those of
 the second, the first has at most the count and at most the power.
 
+* `hζ`, `h`, `hT`, `hT'`: `0 < ζ`; `Entity.RoundsWithin T T'`; `T.Ok`; `T'.Ok`
 * `ζ`: the exponent of capabilities (implicit), `hζ`: positive
 * `r`: the rate of discounting
 * `T`, `T'`: the trees (implicit), `h`: the relation, `hT`, `hT'`: they are in order

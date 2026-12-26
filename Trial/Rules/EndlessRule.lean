@@ -42,6 +42,8 @@ variable (N : OpenHier H A Ar ι St) (F : Finset (Sit ι St))
 /-- **A finite set of situations that a play does not leave**: not by a hand-over, not by a move,
 and not on the way to a waypoint of a human.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `F`: the set
 
@@ -69,6 +71,8 @@ structure StaysIn : Prop where
 /-- **The weight of a waypoint in the recursion**: `(Ψ(y)/p₀)^(1−ζ) q(y)^ζ`, where `q(y)` is the
 discounted chance of the waypoint for a human who aims at it, under the policy of the robot.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `p`: the policy
 * `h`: the human
@@ -85,6 +89,8 @@ noncomputable def wayTerm (p : Sit ι St → Ar → ℝ) (h : H) (ix : Σ i, St 
 /-- **Numbers that solve the recursion for the weighted numbers of goals**, on a set of situations
 and under a policy of the robot.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `F`: the set
 * `p`: the policy
@@ -114,6 +120,8 @@ structure CountsOn (p : Sit ι St → Ar → ℝ) (V : H → Sit ι St → ℝ) 
 
 /-- **The power of all, from the weighted numbers of goals.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `[Fintype H]`: finitely many humans
 * `N`: the data
 * `V`: a number for each human and situation
@@ -126,6 +134,8 @@ noncomputable def powerOf [Fintype H] (V : H → Sit ι St → ℝ) (s : Sit ι 
 /-- **What one move adds to `V_L`, with what comes later**: while the move lasts the power of all
 counts, and afterwards the discounted value of the landing.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `[Fintype H]`: finitely many humans
 * `N`: the data
 * `V`, `W`: the weighted numbers of goals, and the values of `V_L`
@@ -142,6 +152,8 @@ noncomputable def lowAfter [Fintype H] (V : H → Sit ι St → ℝ) (W : Sit ι
 /-- **Numbers that solve the recursion for `V_L`**, on a set of situations and under a policy of the
 robot.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `[Fintype H]`: finitely many humans
 * `N`: the data
 * `F`: the set
@@ -174,6 +186,8 @@ structure LowsOn [Fintype H] (p : Sit ι St → Ar → ℝ) (V : H → Sit ι St
 /-- **The note's rule for given values of `V_L`**: an action gets a probability in proportion to
 `2^(β Q)`, where `Q` is the level of the mean of `V_L` after the move.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `W`: the values of `V_L`
 * `s`, `a`: the situation and the action
@@ -185,6 +199,8 @@ noncomputable def ruleOf (W : Sit ι St → ℝ) (s : Sit ι St) (a : Ar) : ℝ 
 /-- **A policy that the note's rule gives back, with the numbers that belong to it.** The numbers
 solve the recursions of the metric under the policy, and the rule computed from them is the policy.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `[Fintype H]`: finitely many humans
 * `N`: the data
 * `F`: a finite set of situations that a play does not leave
@@ -210,6 +226,9 @@ variable {N F}
 
 /-- the weight of a waypoint is not negative.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `hS`: the signs of the data
 * `p`: a policy
 * `h`, `ix`, `up`, `y`: the human, the situation and the waypoint
@@ -237,6 +256,11 @@ edge and at most its own mean at a hand-over. Suppose further: if `D ≤ c V` ev
 inequality at the situations of lower rank, then `D < c V` where the robot chooses. Then `D` is not
 positive.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: the set (implicit)
+* `s`: the situation
 * `hH`, `hS`, `hF`: hand-overs lower the rank; the signs of the data; the set is not left
 * `V`, `hV`, `hV'`: a positive function that is its own mean at a hand-over
 * `D`, `h1`, `h2`, `h3`: the other function, and the three assumptions on it
@@ -283,6 +307,8 @@ theorem max_principle (hH : N.base.HandLaw) (hS : N.Sound) (hF : N.StaysIn F) {V
 
 /-- **A policy that gives laws on the menus of a set.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `F`: the set
 * `p`: the policy
@@ -294,6 +320,11 @@ def LawsIn (N : OpenHier H A Ar ι St) (F : Finset (Sit ι St)) (p : Sit ι St �
 /-- **Numbers that one round of the recursion does not lower lie below the solution.** Suppose that
 `U` is at most what one round makes of it. Then `U ≤ V`, if `V` solves the recursion.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: the set (implicit)
+* `s`: the situation
 * `hH`, `hS`, `hF`: hand-overs lower the rank; the signs of the data; the set is not left
 * `p`, `hp`: a policy that gives laws on the menus
 * `V`, `hV`: a solution
@@ -345,6 +376,11 @@ theorem CountsOn.le_of_round (hH : N.base.HandLaw) (hS : N.Sound) (hF : N.StaysI
 /-- **There is at most one solution of the recursion for the weighted numbers of goals.** So such a
 solution is the number that belongs to the policy.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: the set (implicit)
+* `s`: the situation
 * `hH`, `hS`, `hF`: hand-overs lower the rank; the signs of the data; the set is not left
 * `p`, `hp`: a policy that gives laws on the menus
 * `V`, `V'`, `hV`, `hV'`: two solutions
@@ -367,6 +403,8 @@ theorem CountsOn.unique (hH : N.base.HandLaw) (hS : N.Sound) (hF : N.StaysIn F)
 /-- **Time goes on**: every action of the robot takes time with positive probability, or else it
 leads to situations of lower rank only. So no loop is free of time.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `F`: the set
 
@@ -401,6 +439,8 @@ theorem expect_lt_of {X : Type} {μ : Meas ℝ X} (hμ : Meas.IsProb μ) {f : X 
 /-- **The linear part of one round of the recursion for `V_L`**: the mean at a hand-over, 0 at the
 edge, and the discounted mean after the move where the robot chooses.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `p`: the policy
 * `f`: a function on the situations
@@ -418,6 +458,8 @@ noncomputable def lowPart (N : OpenHier H A Ar ι St) (p : Sit ι St → Ar → 
 /-- **The part of the recursion for `V_L` that is given**: 0 at a hand-over, the given value at the
 edge, and the value of the power of all during the move where the robot chooses.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `[Fintype H]`: finitely many humans
 * `N`: the data
 * `p`: the policy
@@ -462,6 +504,10 @@ theorem expect_mul' {X : Type} (μ : Meas ℝ X) (c : ℝ) (f : X → ℝ) :
 /-- **The recursion for `V_L` is one linear system**: a function solves it if and only if it is the
 given part plus the linear part of itself.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: the set (implicit)
 * `[Fintype H]`: finitely many humans
 * `p`, `V`: the policy and the weighted numbers of goals
 * `W`: a function on the situations
@@ -532,6 +578,10 @@ theorem disc_le {ω : ℝ} (hω : 0 < ω) {d : ℝ} (hd : 0 ≤ d) :
 the set, with `f < c` at the situations of lower rank, and let `c` be positive. Then the discounted
 mean of `f` after every action is less than `c`, if time goes on.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: the set (implicit)
 * `hS`, `hF`, `hT`: the signs of the data; the set is not left; time goes on
 * `ix`, `up`, `hs`, `hm`: a situation of the set where the robot chooses
 * `a`, `ha`: an action of its menu
@@ -580,6 +630,7 @@ theorem disc_mean_lt (hS : N.Sound) (hF : N.StaysIn F) (hT : N.TimeRuns F) {ix :
 
 /-- a mean over the actions of numbers that are less than `c` is less than `c`.
 
+* `Ar`: the robot's actions (implicit)
 * `t`: the menu
 * `q`, `hq`: a law on it
 * `g`, `c`, `h`: the numbers and the bound
@@ -602,6 +653,11 @@ theorem sum_lt_of_laws {t : Finset Ar} {q : Ar → ℝ} (hq : q ∈ lawsOn t.toL
 
 /-- **The linear part of the recursion for `V_L` gives back only the function 0**, if time goes on.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: the set (implicit)
+* `s`: the situation
 * `hH`, `hS`, `hF`, `hT`: hand-overs lower the rank; the signs of the data; the set is not left;
   time goes on
 * `p`, `hp`: a policy that gives laws on the menus
@@ -637,6 +693,7 @@ theorem lowPart_zero (hH : N.base.HandLaw) (hS : N.Sound) (hF : N.StaysIn F) (hT
 
 /-- the mean over a move is linear.
 
+* `ι`, `St`: the names of the models, the states of each model (implicit)
 * `law`: a law of moves, for each model and state
 * `c`, `f`, `g`: a number and two functions of the duration and the next situation
 * `s`: the situation
@@ -656,6 +713,9 @@ theorem mean_lin (law : (i : ι) → St i → Meas ℝ (ℝ × St i)) (c : ℝ) 
 
 /-- the linear part is linear.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `p`: the policy
 * `c`, `f`, `g`: a number and two functions
 * `s`: the situation
@@ -682,6 +742,11 @@ theorem lowPart_lin (p : Sit ι St → Ar → ℝ) (c : ℝ) (f g : Sit ι St �
 
 /-- **There is at most one solution of the recursion for `V_L`**, if time goes on.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: the set (implicit)
+* `s`: the situation
 * `[Fintype H]`: finitely many humans
 * `hH`, `hS`, `hF`, `hT`: hand-overs lower the rank; the signs of the data; the set is not left;
   time goes on
@@ -772,6 +837,10 @@ theorem lt_expect_of {X : Type} {μ : Meas ℝ X} (hμ : Meas.IsProb μ) {f : X 
 /-- **After every action the value is more than a bound that is not positive** and holds everywhere,
 strictly at situations of lower rank, if time goes on.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: the set (implicit)
 * `[Fintype H]`: finitely many humans
 * `hS`, `hF`, `hT`: the signs of the data; the set is not left; time goes on
 * `V`, `W`: the weighted numbers of goals, and a function on the situations
@@ -799,6 +868,10 @@ theorem lt_lowAfter [Fintype H] (hS : N.Sound) (hF : N.StaysIn F) (hT : N.TimeRu
 /-- **A solution of the recursion for `V_L` is positive**, if time goes on. So the three equations
 suffice.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: the set (implicit)
 * `[Fintype H]`: finitely many humans
 * `hH`, `hS`, `hF`, `hT`: hand-overs lower the rank; the signs of the data; the set is not left;
   time goes on
@@ -851,6 +924,10 @@ theorem lowsOn_of_eq [Fintype H] (hH : N.base.HandLaw) (hS : N.Sound) (hF : N.St
 
 /-- Only the weighted numbers of goals on the set matter for the recursion of `V_L`.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: the set (implicit)
 * `[Fintype H]`: finitely many humans
 * `p`: the policy
 * `V`, `V'`, `h`: two families of numbers that agree on the set
@@ -871,6 +948,8 @@ theorem LowsOn.of_counts [Fintype H] {p : Sit ι St → Ar → ℝ} {V V' : H �
 
 /-- **The rule gives a law on the menu.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `W`: the values of `V_L`
 * `s`, `h`: a situation where the robot has some action
@@ -885,6 +964,10 @@ theorem ruleOf_mem (N : OpenHier H A Ar ι St) (W : Sit ι St → ℝ) {s : Sit 
 
 /-- **A consistent policy gives laws on the menus.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: the set (implicit)
 * `[Fintype H]`: finitely many humans
 * `p`, `V`, `W`, `h`: the policy with its numbers
 * `hm`: the robot has some action wherever it chooses
@@ -898,6 +981,10 @@ theorem Steady.laws [Fintype H] {p : Sit ι St → Ar → ℝ} {V : H → Sit ι
 
 /-- **The rule reads the values of `V_L` on the set only.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `F`: the set (implicit)
 * `hF`: the set is not left
 * `W`, `W'`, `h`: two functions that agree on the set
 * `s`, `hs`, `hm`, `a`: a situation of the set where the robot chooses, and an action

@@ -73,6 +73,7 @@ variable {L ε ζ r : ℝ}
 
 /-- the marker lands on the line.
 
+* `hL`: `ε ≤ L`
 * `L`: the length of the line (implicit), with `hL`: it is at least the error
 * `ε`: the error (implicit)
 * `a`: the place that the plan names
@@ -96,6 +97,7 @@ theorem volume_markerRange (L ε a : ℝ) : volume (markerRange L ε a) = ENNRea
 
 /-- the chance that the marker lands in a set.
 
+* `hB`: `MeasurableSet B`
 * `L`: the length of the line
 * `ε`: the error
 * `a`: the place that the plan names
@@ -111,6 +113,7 @@ theorem markerLaw_prod (L ε a : ℝ) {B : Set ℝ} (hB : MeasurableSet B) :
 
 /-- the marker always lands somewhere.
 
+* `hε`: `0 < ε`
 * `ε`: the error (implicit), with `hε`: it is positive
 * `L`: the length of the line
 * `a`: the place that the plan names
@@ -135,6 +138,8 @@ theorem markerLaw_later (L ε a : ℝ) : markerLaw L ε a (univ ×ˢ Iio 0) = 0 
 
 /-- the marker has no chance to land in a set of length 0.
 
+* `hL`, `hB`, `h0`: `ε ≤ L`; `MeasurableSet B`; `(MeasureTheory.volume.restrict (Set.Icc 0 L)) B =
+  0`
 * `L`: the length of the line (implicit), with `hL`: it is at least the error
 * `ε`: the error (implicit)
 * `a`: the place that the plan names
@@ -169,6 +174,7 @@ theorem markerLaw_disc (L ε r a : ℝ) :
 
 /-- the example has the laws of a wide prospect.
 
+* `hε`, `hL`: `0 < ε`; `ε ≤ L`
 * `ε`: the error (implicit), with `hε`: it is positive
 * `L`: the length of the line (implicit), with `hL`: it is at least the error
 
@@ -183,6 +189,7 @@ theorem ok_marker (hε : 0 < ε) (hL : ε ≤ L) : (marker L ε).Ok where
 
 /-- the example with any precision has the laws of a wide prospect.
 
+* `hL`: `0 < L`
 * `L`: the length of the line (implicit), with `hL`: it is positive
 
 The result is the conjunction of the laws. -/
@@ -198,6 +205,9 @@ theorem ok_markerAny (hL : 0 < L) : (markerAny L).Ok where
 /-- a measure that lies above the laws of the place under all plans lies above the measure with the
 density `1/ε` on the whole line.
 
+* `hε`: `0 < ε`
+* `h`: `∀ (a : ℝ), ENNReal.ofReal ε⁻¹ • MeasureTheory.volume.restrict (GoalFree.markerRange L ε a) ≤
+  m`
 * `ε`: the error (implicit), with `hε`: it is positive
 * `L`: the length of the line (implicit)
 * `m`: the measure (implicit), with `h`: it lies above the law under each plan
@@ -234,6 +244,7 @@ theorem le_iSup_marker (hε : 0 < ε) {m : Measure ℝ}
 
 /-- the least measure above the discounted laws of all plans has the density `1/ε` on the line.
 
+* `hε`, `hL`: `0 < ε`; `ε ≤ L`
 * `ε`: the error (implicit), with `hε`: it is positive
 * `L`: the length of the line (implicit), with `hL`: it is at least the error
 * `r`: the rate
@@ -254,6 +265,7 @@ theorem top_marker (hε : 0 < ε) (hL : ε ≤ L) (r : ℝ) : (marker L ε).top 
 
 /-- the count of the example is `(1/ε)^ζ L`.
 
+* `hε`, `hL`, `hζ`: `0 < ε`; `ε ≤ L`; `0 ≤ ζ`
 * `ε`: the error (implicit), with `hε`: it is positive
 * `L`: the length of the line (implicit), with `hL`: it is at least the error
 * `ζ`: the exponent (implicit), with `hζ`: it is not negative
@@ -278,6 +290,7 @@ theorem value_marker (hε : 0 < ε) (hL : ε ≤ L) (hζ : 0 ≤ ζ) (r : ℝ) :
 /-- **The power to place a marker with the error `ε` on a line of length `L` is `log₂ (1/ε) + (1/ζ)
 log₂ L`.**
 
+* `hε`, `hL`, `hζ`: `0 < ε`; `ε ≤ L`; `0 < ζ`
 * `ε`: the error (implicit), with `hε`: it is positive
 * `L`: the length of the line (implicit), with `hL`: it is at least the error
 * `ζ`: the exponent (implicit), with `hζ`: it is positive
@@ -301,6 +314,7 @@ theorem power_marker (hε : 0 < ε) (hL : ε ≤ L) (hζ : 0 < ζ) (r : ℝ) :
 
 /-- **Without a bound on the precision the power is infinite.**
 
+* `hL`, `hζ`, `hr`: `0 < L`; `1 ≤ ζ`; `0 ≤ r`
 * `L`: the length of the line (implicit), with `hL`: it is positive
 * `ζ`: the exponent (implicit), with `hζ`: it is at least 1
 * `r`: the rate (implicit), with `hr`: it is not negative

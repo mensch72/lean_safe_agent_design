@@ -58,6 +58,9 @@ theorem lpBellman_restLaw_meas (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
 `W(s) = E ∑_u γ^u c(s_u)` is `linSolve` for the rank of the model, the costs `c` and the kernel
 `k(s) = 1[s not terminal] γ • stepLaw(s)`: the unique `V` with `V = c + k V`.
 
+* `[CommSemiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`, `[Nontrivial K]`: `K` is a
+  commutative semiring; `K` is ordered; sums and products in `K` respect the order; `K` has at least
+  two elements
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: as in `lpBellman_restLaw_meas` (implicit)
 * `M`: the model (implicit)
 * `π`: the robot's policy (implicit)

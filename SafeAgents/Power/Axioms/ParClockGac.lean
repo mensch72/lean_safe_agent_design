@@ -623,6 +623,7 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The expectation over the move law as the iterated expectation over the pre-event draw, the
 action and the landing state (a helper of this file).
 
+* `[Field K]`: `K` is a field
 * `S`, `X`: the signature and the states
 * `K`: the scalars, with `[Field K]`
 * `G`: the form
@@ -647,6 +648,7 @@ private theorem parSGC_moveLaw_expect {S : GameSig} {X : Type} (G : EventGameFor
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- A state whose pre-event law charges a draw is not terminal (a helper of this file).
 
+* `[Field K]`: `K` is a field
 * `S`, `X`: the signature and the states
 * `K`: the scalars, with `[Field K]`
 * `G`: the form
@@ -667,6 +669,7 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The standard weight of no wait, written with the class `NoWait`, is 1 (a helper of this
 file).
 
+* `[Field K]`: `K` is a field
 * `K`: the scalars, with `[Field K]`
 * `ω`: the discount rate
 * `χ`: the factor of a fixed duration
@@ -678,6 +681,7 @@ private theorem parSGC_discount_noWait (ω : K) (χ : K → K) :
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The expectation of a constant is the constant times the mass (a helper of this file).
 
+* `[Field K]`: `K` is a field
 * `K`: the scalars, with `[Field K]`
 * `α`: the points
 * `d`: the law
@@ -692,6 +696,7 @@ private theorem parSGC_expect_const {α : Type} (d : FinDist K α) (t : K) :
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- A constant factor on the right leaves an expectation (a helper of this file).
 
+* `[Field K]`: `K` is a field
 * `K`: the scalars, with `[Field K]`
 * `α`: the points
 * `d`: the law
@@ -707,6 +712,8 @@ private theorem parSGC_expect_mul_right {α : Type} (d : FinDist K α) (f : α �
 /-- The expectation over a law whose weights are not negative is monotone in the function at the
 points listed with a weight that is not 0 (a helper of this file).
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
 * `K`: the scalars, with `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`
 * `α`: the points
 * `d`: the law
@@ -729,6 +736,7 @@ omit [IsStrictOrderedRing K] in
 times the expectation, under the move law, of the capability at the landing state (a helper of
 this file).
 
+* `[Field K]`, `[LinearOrder K]`: `K` is a field; `K` is linearly ordered
 * `S`, `X`: the signature and the states of the component
 * `K`: the scalars, with `[Field K]`, `[LinearOrder K]`
 * `G`: the form
@@ -775,6 +783,7 @@ omit [IsStrictOrderedRing K] in
 /-- The rate of a component of the clock product at a state that is not an instant state that is
 not terminal: 0 at a terminal state, else positive (a helper of this file).
 
+* `[Field K]`, `[LinearOrder K]`: `K` is a field; `K` is linearly ordered
 * `S`, `X`: the signature and the states of the component
 * `K`: the scalars, with `[Field K]`, `[LinearOrder K]`
 * `G`: the form
@@ -802,6 +811,7 @@ below `(x₁, x₂, idle)` that follows the draw `(inl e, (y, x₂, idle))` is t
 the wait times component 1's part, with the capability of the pair goal at the landing pair (a
 helper of this file).
 
+* `[Field K]`, `[LinearOrder K]`: `K` is a field; `K` is linearly ordered
 * `S₁`, `S₂`, `X₁`, `X₂`: the signatures and the states of the two components
 * `K`: the scalars, with `[Field K]`, `[LinearOrder K]`
 * `G₁`, `G₂`: the two forms
@@ -861,6 +871,7 @@ below `(x₁, x₂, idle)` that follows the draw `(inr e, (x₁, y, idle))` is t
 the wait times component 2's part, with the capability of the pair goal at the landing pair (a
 helper of this file).
 
+* `[Field K]`, `[LinearOrder K]`: `K` is a field; `K` is linearly ordered
 * `S₁`, `S₂`, `X₁`, `X₂`: the signatures and the states of the two components
 * `K`: the scalars, with `[Field K]`, `[LinearOrder K]`
 * `G₁`, `G₂`: the two forms
@@ -921,6 +932,7 @@ omit [IsStrictOrderedRing K] in
 pair goal is the expectation, under component 2's move law, of the capability at the idle pair of
 `new` and component 2's landing state (a helper of this file).
 
+* `[Field K]`, `[LinearOrder K]`: `K` is a field; `K` is linearly ordered
 * `S₁`, `S₂`, `X₁`, `X₂`: the signatures and the states of the two components
 * `K`: the scalars, with `[Field K]`, `[LinearOrder K]`
 * `G₁`, `G₂`: the two forms
@@ -984,6 +996,8 @@ instant the iterated expectation under the two move laws; at an instant of one c
 expectation under its move law; in the race of the two clocks the sum of the expectations under
 the two move laws with the factors `rateᵢ / (rate₁ + rate₂ + ω)`.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
 * `S₁`, `S₂`, `X₁`, `X₂`: the signatures and the states of the two components
 * `K`: the scalars, with `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`
 * `G₁`, `G₂`: the two forms
@@ -1121,6 +1135,8 @@ theorem parC_gacBelow_idle (hm : ParMatched G₂ μ κ) (hc₁ : G₁.ClockForm 
 /-- The expectation over a law whose weights are not negative of a function that is not negative
 at the points listed with a weight that is not 0 is not negative (a helper of this file).
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
 * `K`: the scalars, with `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`
 * `α`: the points
 * `d`: the law
@@ -1137,6 +1153,8 @@ private theorem parSGC_expect_nonneg {α : Type} {d : FinDist K α} (hd : d.NonN
 /-- The standard weight with a discount rate that is not negative lies in `[0, 1]` at every move of
 a component of the clock product (a helper of this file).
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
 * `S`, `X`: the signature and the states of the component
 * `K`: the scalars, with `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`
 * `G`: the form
@@ -1164,6 +1182,8 @@ private theorem parSGC_unitWeight {S : GameSig} {X : Type} {G : EventGameForm S 
 /-- The move law of a policy at a state of a component of the clock product that is not terminal
 has the mass 1 (a helper of this file).
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
 * `S`, `X`: the signature and the states of the component
 * `K`: the scalars, with `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`
 * `G`: the form
@@ -1186,6 +1206,8 @@ private theorem parSGC_mass_one {S : GameSig} {X : Type} {G : EventGameForm S X 
 /-- The rate times the mass of the move law is the rate: at a terminal state both are 0, else the
 mass is 1 (a helper of this file).
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
 * `S`, `X`: the signature and the states of the component
 * `K`: the scalars, with `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`
 * `G`: the form
@@ -1207,6 +1229,8 @@ private theorem parSGC_rate_mass {S : GameSig} {X : Type} {G : EventGameForm S X
 
 /-- The first relation of the race between the factors (a helper of this file).
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
 * `K`: the scalars, with `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`
 * `r`, `s`: the rates of the two components
 * `ω`: the discount rate
@@ -1234,6 +1258,8 @@ private theorem parSGC_alg_one (r s ω m : K) (hr : 0 ≤ r) (hs : 0 ≤ s) (hω
 
 /-- The inequality of the race between the factors (a helper of this file).
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
 * `K`: the scalars, with `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`
 * `r`, `s`: the rates of the two components
 * `ω`: the discount rate
@@ -1262,6 +1288,8 @@ private theorem parSGC_alg_le (r s ω : K) (hr : 0 ≤ r) (hs : 0 ≤ s) (hω : 
 
 /-- The equality of the race between the factors at the rate 0 (a helper of this file).
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
 * `K`: the scalars, with `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`
 * `r`, `s`: the rates of the two components
 * `hr`, `hs`: `r`, `s` are not negative
@@ -1285,6 +1313,8 @@ the capability of every pair goal is `a E₁ + b E₂ + c E₁₂` (component 1 
 both move in a joint instant), below `x₁` and `x₂` those of the components are `k₁ E₁` and
 `k₂ E₂`, and the coefficients, which are not negative, satisfy the relations of the race.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
 * `S₁`, `S₂`, `X₁`, `X₂`: the signatures and the states of the two components
 * `K`: the scalars, with `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`
 * `G₁`, `G₂`: the two forms
@@ -1393,6 +1423,10 @@ that of `g₂` at `x₂`, (ii) if `x₂` is in `g₂` it is that of `g₁` at `x
 of `g₁ ∧ g₂` and `g₁ ∨ g₂` add up to the sum of those of the components, (iv) the capability of
 `g₁ ∧ g₂` is at least the product of those of the components, (v) with equality if `ω = 0`.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
+* `x₁`: the state of component 1
+* `x₂`: the state of component 2
 * `S₁`, `S₂`, `X₁`, `X₂`: the signatures and the states of the two components
 * `K`: the scalars, with `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`
 * `G₁`, `G₂`: the two forms

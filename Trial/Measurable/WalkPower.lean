@@ -23,19 +23,30 @@ namespace SafeAgents.WalkExample
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal ENNReal
 
-/-- the goal to end in `[g.1, g.2)`: `g`: the interval; `x`: the state -/
+/-- the goal to end in `[g.1, g.2)`: `g`: the interval; `x`: the state
+
+* `g`: a pair of numbers
+* `x`: a state of the example -/
 noncomputable def inside (g : ℝ × ℝ) (x : St) : Bool :=
   decide (x.1.1 = 0 ∧ g.1 ≤ x.2 ∧ x.2 < g.2)
 
 /-- the closed form of the capability. `Λ`: the rate of the bell; `ω`: the discount rate; `u`: the
-speed; `p`: the position; `g`: the interval -/
+speed; `p`: the position; `g`: the interval
+
+* `Λ`: a bound for the intensity of events
+* `ω`, `u`, `p`: a number
+* `g`: a pair of numbers -/
 noncomputable def rideCap (Λ ω u p : ℝ) (g : ℝ × ℝ) : ℝ := Λ / (Λ + ω) *
   (Real.exp (-((Λ + ω) * ((g.1 - p) / u))) - Real.exp (-((Λ + ω) * ((g.2 - p) / u))))
 
 /-- **what the power quantities of the example read**: one person, the listed intervals with weight
 1. `goals`: the intervals; `ζ`, `ξ`, `η`, `κ`: the numbers of the metric; `ω`, `ωr`: the two rates;
 `r`: the vehicle that the robot chooses; `c`: the powerlessness at the end. The person gets off at
-the bell. -/
+the bell.
+
+* `goals`: a list of pairs of numbers
+* `ζ`, `ξ`, `η`, `κ`, `ω`, `ωr`, `c`: a number
+* `r`: one of two cases -/
 noncomputable def spec (goals : List (ℝ × ℝ)) (ζ ξ η κ ω ωr : ℝ) (r : Bool) (c : ℝ) :
     PowerSpec sig St (ProbabilityMeasure ℝ≥0) Unit (ℝ × ℝ) where
   goals _ := goals
@@ -54,7 +65,9 @@ noncomputable def spec (goals : List (ℝ × ℝ)) (ζ ξ η κ ω ωr : ℝ) (r
   lowEnd _ := c
 
 /-- the states at which the ride has ended inside the interval form a measurable set. `g`: the
-interval. -/
+interval.
+
+* `g`: a pair of numbers -/
 theorem measurableSet_inside (g : ℝ × ℝ) : MeasurableSet {x : St | inside g x = true} := by
   have h : {x : St | inside g x = true} = {x | x.1.1 = 0} ∩ (Prod.snd ⁻¹' Ico g.1 g.2) := by
     ext x
@@ -65,7 +78,11 @@ theorem measurableSet_inside (g : ℝ × ℝ) : MeasurableSet {x : St | inside g
 variable {Λ ω ωr : ℝ} {v : Bool → ℝ}
 
 /-- the discount weight of a move is measurable. `Λ`, `v`: the rate and the speeds; `ω`: the
-discount rate. -/
+discount rate.
+
+* `Λ`: a bound for the intensity of events
+* `v`: a number for each of the two cases
+* `ω`: a number -/
 theorem measurable_weight (Λ : ℝ) (v : Bool → ℝ) (ω : ℝ) :
     Measurable ((form Λ v).weight (laplaceWeight ω)) := by
   have hv : Measurable v := .of_discrete
@@ -86,7 +103,15 @@ theorem measurable_weight (Λ : ℝ) (v : Bool → ℝ) (ω : ℝ) :
     exact h3.mul h1
   exact (measurable_laplaceWeight ω).comp (measurable_fixedWait.comp h2.real_toNNReal)
 
-/-- the discount of the ride of duration `τ` -/
+/-- the discount of the ride of duration `τ`
+
+* `Λ`: a bound for the intensity of events (implicit)
+* `v`: a number for each of the two cases (implicit)
+* `ω`, `p`: a number
+* `act`: a map of the two cases
+* `s`: one of two cases
+* `τ`: a number, not negative
+* `hv`: `∀ (s : Bool), 0 < v s` -/
 theorem weight_ride (hv : ∀ s, 0 < v s) (ω : ℝ) (act : Bool → Bool) (s : Bool) (p : ℝ) (τ : ℝ≥0) :
     (form Λ v).weight (laplaceWeight ω) (mv v act ((1, s), p) τ) = Real.exp (-(ω * τ)) := by
   have h1 : (p + v s * τ - p) / v s = τ := by
@@ -95,7 +120,17 @@ theorem weight_ride (hv : ∀ s, 0 < v s) (ω : ℝ) (act : Bool → Bool) (s : 
   rw [h1, Real.toNNReal_coe, laplaceWeight_fixedWait]
 
 /-- **the capability during the ride**. `hΛ`, `hω`, `hv`: the signs of the rates and speeds; `hg`:
-the interval begins at or after the position `p`. -/
+the interval begins at or after the position `p`.
+
+* `Λ`: a bound for the intensity of events (implicit)
+* `ω`, `p`: a number (implicit)
+* `v`: a number for each of the two cases (implicit)
+* `goals`: a list of pairs of numbers
+* `ζ`, `ξ`, `η`, `κ`, `ωr`, `c`: a number
+* `r`, `s`: one of two cases
+* `g`: a pair of numbers (implicit)
+* `hΛ`, `hω`, `hv`, `hg`: `0 < Λ`; `0 ≤ ω`; `∀ (s : Bool), 0 < v s`; `p ≤ g.1`
+* `hg'`: `g.1 ≤ g.2` -/
 theorem cap_ride (hΛ : 0 < Λ) (hω : 0 ≤ ω) (hv : ∀ s, 0 < v s) (goals : List (ℝ × ℝ))
     (ζ ξ η κ ωr : ℝ) (r : Bool) (c : ℝ) (s : Bool) {p : ℝ} {g : ℝ × ℝ} (hg : p ≤ g.1)
     (hg' : g.1 ≤ g.2) : (form Λ v).powerCap (spec goals ζ ξ η κ ω ωr r c) () g ((1, s), p)
@@ -157,7 +192,17 @@ theorem cap_ride (hΛ : 0 < Λ) (hω : 0 ≤ ω) (hv : ∀ s, 0 < v s) (goals : 
   ring_nf
 
 /-- **the capability before the robot's choice** is that of the ride with the chosen vehicle `r`.
-The other arguments: as in `cap_ride`. -/
+The other arguments: as in `cap_ride`.
+
+* `Λ`: a bound for the intensity of events (implicit)
+* `ω`, `p`: a number (implicit)
+* `v`: a number for each of the two cases (implicit)
+* `goals`: a list of pairs of numbers
+* `ζ`, `ξ`, `η`, `κ`, `ωr`, `c`: a number
+* `r`, `s`: one of two cases
+* `g`: a pair of numbers (implicit)
+* `hΛ`, `hω`, `hv`, `hg`: `0 < Λ`; `0 ≤ ω`; `∀ (s : Bool), 0 < v s`; `p ≤ g.1`
+* `hg'`: `g.1 ≤ g.2` -/
 theorem cap_choice (hΛ : 0 < Λ) (hω : 0 ≤ ω) (hv : ∀ s, 0 < v s) (goals : List (ℝ × ℝ))
     (ζ ξ η κ ωr : ℝ) (r : Bool) (c : ℝ) (s : Bool) {p : ℝ} {g : ℝ × ℝ} (hg : p ≤ g.1)
     (hg' : g.1 ≤ g.2) : (form Λ v).powerCap (spec goals ζ ξ η κ ω ωr r c) () g ((2, s), p)
@@ -193,7 +238,17 @@ theorem cap_choice (hΛ : 0 < Λ) (hω : 0 ≤ ω) (hv : ∀ s, 0 < v s) (goals 
 
 /-- **count, individual and present power before the robot's choice**, as closed expressions, for
 intervals that begin at or after the position `p`. `hξ`: the exponent is not 0; the other arguments:
-as in `cap_ride`. Present power is individual power, since there is one person of weight 1. -/
+as in `cap_ride`. Present power is individual power, since there is one person of weight 1.
+
+* `Λ`: a bound for the intensity of events (implicit)
+* `ω`, `p`, `ξ`: a number (implicit)
+* `v`: a number for each of the two cases (implicit)
+* `goals`: a list of pairs of numbers (implicit)
+* `ζ`, `η`, `κ`, `ωr`, `c`: a number
+* `r`, `s`: one of two cases
+* `hΛ`, `hω`, `hv`, `hg`: `0 < Λ`; `0 ≤ ω`; `∀ (s : Bool), 0 < v s`; `∀ g ∈ goals, p ≤ g.1 ∧ g.1 ≤
+  g.2`
+* `hξ`: `ξ ≠ 0` -/
 theorem powers_choice (hΛ : 0 < Λ) (hω : 0 ≤ ω) (hv : ∀ s, 0 < v s) {goals : List (ℝ × ℝ)}
     {p : ℝ} (hg : ∀ g ∈ goals, p ≤ g.1 ∧ g.1 ≤ g.2) (ζ η κ ωr : ℝ) {ξ : ℝ} (hξ : ξ ≠ 0) (r : Bool)
     (c : ℝ) (s : Bool) : let P := spec goals ζ ξ η κ ω ωr r c

@@ -52,6 +52,10 @@ def bentValues (κ ζ r : ℝ) (S : Situation) : Set ℝ :=
 
 /-- relative entropy is not negative if the second argument sums to at most 1.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `p`, `q`: a number for each outcome (implicit)
+* `hp`, `hq`, `h1`, `hc`: `GoalFree.IsLaw p`; `∀ (y : Ω), 0 ≤ q y`; `∑ y, q y ≤ 1`; `GoalFree.Covers
+  q p`
 * `Ω`: the outcomes, finitely many (implicit)
 * `p`, `q` (implicit), with `hp`: a law, `hq`: not negative, `h1`: the sum is at most 1, `hc`: `q`
   covers `p`
@@ -70,6 +74,11 @@ theorem relEnt_nonneg_of_sum_le {Ω : Type} [Fintype Ω] {p q : Ω → ℝ} (hp 
 law to compare with is `u_y^β B_y^(1−β) / F`. All terms cancel but `log₂ F` and the relative entropy
 to the best change of the plan.
 
+* `β`: a number (implicit)
+* `S`: the situation, with the true chances (implicit)
+* `h0`, `h1`, `hS`, `hQ`: `0 < β`; `β < 1`; `S.Ok`; `GoalFree.IsLaw (Q i)`
+* `hc`, `hB`, `hF`: `GoalFree.Covers (S.menu.law i) (Q i)`; `∀ (y : S.Out), Q i y ≠ 0 → 0 < B y`; `0
+  < F`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ`, `r`: the exponent and the rate of time
 * `S` (implicit), with `hS`: a proper situation
@@ -125,6 +134,10 @@ theorem relEnt_add_bentWorth_between (h0 : 0 < β) (h1 : β < 1) (ζ r : ℝ) {S
 /-- **The metric of order `β` is the greatest `regKlyubin ζ r` over all changes of the
 chances, if each bit of change costs `1/β + ζ − 1`.**
 
+* `β`: a number (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `S`: the situation, with the true chances (implicit)
+* `h0`, `h1`, `hζ`, `hS`: `0 < β`; `β < 1`; `1 ≤ ζ`; `S.Ok`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r`: the rate of time, any real
@@ -253,6 +266,10 @@ theorem betweenPower_bent (h0 : 0 < β) (h1 : β < 1) (hζ : 1 ≤ ζ) (r : ℝ)
 `ζ`, `r` is the greatest `regKlyubin ζ r` over all changes of the chances, if each bit of
 change costs `1/β + ζ − 1`.
 
+* `β`: a number (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `S`: the situation, with the true chances (implicit)
+* `h0`, `h1`, `hζ`, `hS`: `0 < β`; `β ≤ 1`; `1 ≤ ζ`; `S.Ok`
 * `β` (implicit), with `h0`: positive, `h1`: at most 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r`: the rate of time, any real
@@ -288,6 +305,12 @@ sure outcome, and then a fair coin splits it into two. At the price `κ` each pl
 of the coin for sure; this gives `1` bit of information, `ζ − 1` for the smaller volumes and costs
 `κ`.
 
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `κ`: the price of a bit of change (implicit)
+* `r`: the rate of time, any real (implicit)
+* `X`: a metric (implicit)
+* `h`: `GoalFree.AxiomUnsteered X`
+* `hX`: `∀ (S : GoalFree.Situation), S.Ok → IsLUB (GoalFree.bentValues κ ζ r S) (X S)`
 * `κ`, `ζ`, `r` (implicit): the price, the exponent and the rate of time
 * `X` (implicit), with `hX`: the metric is the least upper bound of the values at the price `κ`,
   `h`: a change that nobody steers does not raise it
@@ -356,6 +379,9 @@ theorem price_ge {κ r : ℝ} {X : Situation → ℝ}
 /-- **the prices for luck that the axioms allow are exactly those of at least `ζ`.** With such a
 price the greatest value is the metric of the family with `β = 1 / (κ + 1 − ζ)`.
 
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the rate of time, any real (implicit)
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: not negative
 * `κ`: the price of a bit of change

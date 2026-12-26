@@ -23,20 +23,29 @@ namespace SafeAgents.WholeLow
 open MeasureTheory Set
 
 /-- the power at the time `t` on a path. `pEnd`: the power after the last event; the list: the stays
-`(d, p)`; `t`: the time -/
+`(d, p)`; `t`: the time
+
+* `pEnd`: a number -/
 noncomputable def powerAt (pEnd : ℝ) : List (ℝ × ℝ) → ℝ → ℝ
   | [], _ => pEnd
   | (d, p) :: l, t => if t ≤ d then p else powerAt pEnd l (t - d)
 
 /-- the discounted sum over the stays. `η`: the exponent; `ω`: the rate; `pEnd`: the power after the
-last event; the list: the stays `(d, p)` -/
+last event; the list: the stays `(d, p)`
+
+* `η`, `ω`, `pEnd`: a number -/
 noncomputable def staySum (η ω pEnd : ℝ) : List (ℝ × ℝ) → ℝ
   | [] => lowOf η pEnd / ω
   | (d, p) :: l =>
     (1 - Real.exp (-(ω * d))) / ω * lowOf η p + Real.exp (-(ω * d)) * staySum η ω pEnd l
 
 /-- **the integral over real time is the sum over the stays**. `hω`: the rate is positive; `hl`: the
-durations are not negative. The integrand is integrable, and its integral is `staySum`. -/
+durations are not negative. The integrand is integrable, and its integral is `staySum`.
+
+* `η`, `pEnd`: a number
+* `ω`: a number (implicit)
+* `l`: a list of pairs of numbers
+* `hω`, `hl`: `0 < ω`; `∀ q ∈ l, 0 ≤ q.1` -/
 theorem integral_path (η : ℝ) {ω : ℝ} (hω : 0 < ω) (pEnd : ℝ) (l : List (ℝ × ℝ))
     (hl : ∀ q ∈ l, 0 ≤ q.1) :
     IntegrableOn (fun t => Real.exp (-(ω * t)) * lowOf η (powerAt pEnd l t)) (Ioi 0) ∧

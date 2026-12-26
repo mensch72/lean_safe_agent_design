@@ -36,6 +36,7 @@ variable {Λ h : ℝ} {m : Measure ℝ}
 /-- **An event before the end**: the wait `T` has the law `m`, the end `E` is the ringing of an
 independent clock of the rate `h`.
 
+* `hh`, `hm`: `0 < h`; `IsTimeLaw m`
 * `h`: the terminal hazard (implicit), with `hh`: it is positive
 * `m`: the law of the wait (implicit), with `hm`: it is the law of a wait
 
@@ -59,6 +60,7 @@ theorem prob_before_end (hh : 0 < h) (hm : IsTimeLaw m) :
 /-- **At a rate of at most `Λ` another event comes before the end with probability at most
 `Λ/(Λ + h)`.**
 
+* `hΛ`, `hh`, `hm`: `0 < Λ`; `0 ≤ h`; `Truncate.RateLE Λ m`
 * `Λ`: the bound of the rate (implicit), with `hΛ`: it is positive
 * `h`: the terminal hazard, plus the discount rate if there is one (implicit), with `hh`: `0 ≤ h`
 * `m`: the law of the wait (implicit), with `hm`: `RateLE Λ m`
@@ -72,6 +74,7 @@ theorem laplace_le_of_rateLE (hΛ : 0 < Λ) (hh : 0 ≤ h) (hm : RateLE Λ m) :
 /-- **With a least wait `d` between events**, for example at fixed ticks, another event comes before
 the end with probability at most `e^(-h d)`.
 
+* `hh`, `hm`, `hd`: `0 ≤ h`; `IsTimeLaw m`; `m (Set.Iio d) = 0`
 * `h`: the terminal hazard, plus the discount rate if there is one (implicit), with `hh`: `0 ≤ h`
 * `m`: the law of the wait (implicit), with `hm`: it is the law of a wait
 * `d`: the least wait (implicit), with `hd`: no wait is shorter
@@ -94,6 +97,11 @@ theorem laplace_le_of_min (hh : 0 ≤ h) (hm : IsTimeLaw m) {d : ℝ} (hd : m (I
 event comes after a wait with the law `m x`, if the end does not come before, and leads to `y` with
 the probability `p x y`; so the kernel is `laplace h (m x) • p x`.
 
+* `x`: the state
+* `hp`, `hp1`, `hm`, `hΛ`: `∀ (x : X), (p x).NonNeg`; `∀ (x : X), (p x).mass ≤ 1`; `∀ (x : X),
+  Truncate.RateLE Λ (m x)`; `0 < Λ`
+* `hh`, `hV`, `hVr`, `hur`: `0 ≤ h`; `∀ (x : X), V x = c x + (laplace h (m x) • p x).expect V`; `∀
+  (x : X), lo ≤ V x ∧ V x ≤ hi`; `∀ (x : X), lo ≤ u x ∧ u x ≤ hi`
 * `X`: the states
 * `p`: the probabilities of the moves (implicit), with `hp`: they are not negative and `hp1`: they
   add up to at most 1
@@ -126,6 +134,7 @@ variable {X : Type} [MeasurableSpace X]
 
 /-- **One event before the end.**
 
+* `[MeasurableSpace X]`: the measurable sets of `X`
 * `X`: the states
 * `h`: the terminal hazard, plus the discount rate if there is one
 * `κ`: for each state the joint law of the wait and of the next state
@@ -138,6 +147,10 @@ noncomputable def hazardStep (h : ℝ) (κ : X → Measure (ℝ × X)) (x : X) :
 
 /-- the probability that another event comes before the end.
 
+* `X`: the states (implicit)
+* `[MeasurableSpace X]`: the measurable sets of `X`
+* `x`: the state (implicit)
+* `hh`, `hx`: `0 ≤ h`; `IsTimeLaw (MeasureTheory.Measure.map Prod.fst (κ x))`
 * `h`: the terminal hazard (implicit), with `hh`: `0 ≤ h`
 * `κ`: the joint law of the wait and of the next state (implicit); `x`: the state (implicit), with
   `hx`: its wait has the law of a wait
@@ -156,6 +169,10 @@ theorem hazardStep_univ (hh : 0 ≤ h) {κ : X → Measure (ℝ × X)} {x : X}
 
 /-- **At least `n` more events before the end**, at a rate of at most `Λ`.
 
+* `[MeasurableSpace X]`: the measurable sets of `X`
+* `x`: the state
+* `hΛ`, `hh`: `0 < Λ`; `0 ≤ h`
+* `hκ`: `∀ (x : X), Truncate.RateLE Λ (MeasureTheory.Measure.map Prod.fst (κ x))`
 * `X`: the states
 * `Λ`: the bound of the rate (implicit), with `hΛ`: it is positive
 * `h`: the terminal hazard, plus the discount rate if there is one (implicit), with `hh`: `0 ≤ h`
@@ -174,6 +191,10 @@ theorem reach_hazard_le (hΛ : 0 < Λ) (hh : 0 ≤ h) {κ : X → Measure (ℝ �
 /-- **The bound is attained** if from every state the next event comes after the wait of a clock of
 the rate `Λ`.
 
+* `[MeasurableSpace X]`: the measurable sets of `X`
+* `x`: the state
+* `hΛ`, `hh`: `0 < Λ`; `0 ≤ h`
+* `hκ`: `∀ (x : X), MeasureTheory.Measure.map Prod.fst (κ x) = ProbabilityTheory.expMeasure Λ`
 * `X`: the states
 * `Λ`: the rate (implicit), with `hΛ`: it is positive
 * `h`: the terminal hazard, plus the discount rate if there is one (implicit), with `hh`: `0 ≤ h`
@@ -191,6 +212,10 @@ theorem reach_hazard_clock (hΛ : 0 < Λ) (hh : 0 ≤ h) {κ : X → Measure (�
 
 /-- **Events that follow at once**: no cut gets better, whatever the hazard.
 
+* `[MeasurableSpace X]`: the measurable sets of `X`
+* `x`: the state
+* `hh`: `0 ≤ h`
+* `hκ`: `∀ (x : X), MeasureTheory.Measure.map Prod.fst (κ x) = MeasureTheory.Measure.dirac 0`
 * `X`: the states
 * `h`: the terminal hazard (implicit), with `hh`: `0 ≤ h`
 * `κ`: the joint law of the wait and of the next state (implicit), with `hκ`: every wait is 0
@@ -206,6 +231,12 @@ theorem reach_hazard_instant (hh : 0 ≤ h) {κ : X → Measure (ℝ × X)}
 
 /-- **The error of a cut under a terminal hazard**, for states of any kind.
 
+* `[MeasurableSpace X]`: the measurable sets of `X`
+* `x`: the state
+* `hΛ`, `hh`, `hR`, `h0`: `0 < Λ`; `0 ≤ h`; `0 ≤ R`; `∀ (x : X), |V x - W 0 x| ≤ R`
+* `hκ`: `∀ (x : X), Truncate.RateLE Λ (MeasureTheory.Measure.map Prod.fst (κ x))`
+* `hV`: `∀ (x : X), V x = c x + ∫ (y : X), V y ∂Truncate.hazardStep h κ x`
+* `hW`: `∀ (n : ℕ) (x : X), W (n + 1) x = c x + ∫ (y : X), W n y ∂Truncate.hazardStep h κ x`
 * `X`: the states
 * `Λ`: the bound of the rate (implicit), with `hΛ`: it is positive
 * `h`: the terminal hazard, plus the discount rate if there is one (implicit), with `hh`: `0 ≤ h`

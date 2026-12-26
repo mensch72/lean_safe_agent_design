@@ -48,6 +48,7 @@ variable {Ω : Type} [Fintype Ω]
 reading on sure outcomes: the two outcomes have equal volumes and come equally late. The strict
 reading, with luck, is `AxiomNoChoice`.
 
+* `t`: a number for each outcome
 * `Ω`: the outcomes (implicit), finitely many
 * `w`: the volumes, `t`: the discount factors of the times of the outcomes
 * `X`: the metric of menus
@@ -58,6 +59,7 @@ def AxiomSameFate (w t : Ω → ℝ) (X : Menu Ω → ℝ) : Prop := ∀ y z, w 
 
 /-- **without a choice, power is the same whatever lottery decides what will happen.**
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -68,6 +70,7 @@ def AxiomNoChoice (X : Menu Ω → ℝ) : Prop := ∀ p q : Ω → ℝ, (Menu.si
 /-- **no choice is least power**: whatever happens to a human without a choice, it has at most the
 power of a human with any menu on the same outcomes.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -79,6 +82,7 @@ def AxiomLeastPower (X : Menu Ω → ℝ) : Prop := ∀ (p : Ω → ℝ) (M : Me
 /-- **one number of difference decides about pairs of options**: the more two options differ, the
 more power the pair gives. An option differs from itself equally little, whatever option it is.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -93,6 +97,8 @@ def AxiomDissimilar (X : Menu Ω → ℝ) : Prop := ∃ d : (Ω → ℝ) → (Ω
 /-- **no choice is least power exactly if all situations without a choice are equal and a choice
 does not lower power**, for every metric.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `X`: the metric
 
 The result is the equivalence. -/
@@ -107,6 +113,9 @@ theorem leastPower_iff (X : Menu Ω → ℝ) :
 /-- if one number of difference decides about pairs, and copies add nothing, then all situations
 without a choice are equal.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `H`, `hC`: `Pool.AxiomDissimilar X`; `Pool.AxiomCopy X`
 * `X`: the metric, with `H`: a number of difference decides, and `hC`: copies add nothing
 
 The result is the axiom. -/
@@ -136,6 +145,10 @@ theorem two_half_iff {ζ : ℝ} : 2 * (1 / 2 : ℝ) ^ ζ = 1 ↔ ζ = 1 := by
 
 /-- the count of a sure waypoint: 1 for to stay, and the weight of the waypoint.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `t`: a number for each outcome (implicit)
+* `hζ`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 ≤ t y`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, `t`: the discount factors, with `ht`: not negative
 * `y`: the waypoint
@@ -151,6 +164,10 @@ theorem count_sureOf {ζ : ℝ} (hζ : 0 < ζ) (w : Ω → ℝ) {t : Ω → ℝ}
 
 /-- the count for `ζ = 1`: the volumes drop out.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `t`: a number for each outcome (implicit)
+* `ht`, `hM`: `∀ (y : Ω), 0 ≤ t y`; `M.Ok`
 * `w`: the volumes, `t`: the discount factors, with `ht`: not negative
 * `M`: the menu, with `hM`: its options are probability laws
 
@@ -162,6 +179,9 @@ theorem count_exponent_one (w : Ω → ℝ) {t : Ω → ℝ} (ht : ∀ y, 0 ≤ 
 
 /-- **two sure waypoints of equal volume and time give equal power.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y ∧ t y ≤ 1`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: between 0 and 1
@@ -176,6 +196,8 @@ theorem note_sameFate {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ y, 
 /-- **the note's metric does not count luck exactly if `ζ = 1` and all waypoints are equally far in
 time.** For every other `ζ` a sure waypoint and a lottery give unequal power.
 
+* `[Fintype Ω]`, `[Nontrivial Ω]`: `Ω` is finite; `Ω` has at least two elements
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y ∧ t y ≤ 1`
 * `Ω`: the waypoints, at least two
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
@@ -231,6 +253,8 @@ theorem note_noChoice_iff [Nontrivial Ω] {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω �
 /-- **for the note's metric no choice is least power exactly if `ζ = 1` and all waypoints are
 equally far in time.**
 
+* `[Fintype Ω]`, `[Nontrivial Ω]`: `Ω` is finite; `Ω` has at least two elements
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y ∧ t y ≤ 1`
 * `Ω`, `ζ`, `w`, `t`: as in `note_noChoice_iff`
 
 The result is the equivalence. -/
@@ -244,6 +268,8 @@ theorem note_leastPower_iff [Nontrivial Ω] {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω 
 `ζ = 1` and all waypoints are equally far in time.** The number is then half of the sum of the
 differences of the probabilities (the distance of total variation).
 
+* `[Fintype Ω]`, `[Nontrivial Ω]`: `Ω` is finite; `Ω` has at least two elements
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y ∧ t y ≤ 1`
 * `Ω`, `ζ`, `w`, `t`: as in `note_noChoice_iff`
 
 The result is the equivalence. -/
@@ -280,6 +306,7 @@ theorem note_dissimilar_iff [Nontrivial Ω] {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω 
 /-- **a sure outcome can give more power than a choice between two different lotteries** if `ζ > 1`:
 two outcomes of equal volume and time.
 
+* `hζ`: `1 < ζ`
 * `ζ`: the exponent, with `hζ`: greater than 1
 
 The result is the existence of the two lotteries `p` and `q`. -/
@@ -329,6 +356,8 @@ omit [Fintype Ω] in
 /-- **a move of chance whose result is a waypoint**: one round without a choice, after which the
 human sees what came.
 
+* `[Fintype Y]`: `Y` is finite
+* `d`: a number for each waypoint
 * `Y`: the possible results (implicit), finitely many
 * `p`: the probability of each
 * `w`: the volume of each, `d`: the time until each
@@ -377,6 +406,7 @@ def AxiomChanceAverage (X : Tree → ℝ) : Prop := ∃ (f : ℝ → ℝ) (a b :
 
 /-- **the note's metric keeps every comparison behind a move of chance**, for every exponent.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the discount rate
 
@@ -396,6 +426,7 @@ theorem note_chanceFirst {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) : AxiomChanceFirst 
 
 /-- the count of a tree is `2` to the power `ζ` times the power of the tree.
 
+* `hζ`, `hT`: `0 < ζ`; `T.Ok`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the discount rate
 * `T`: the tree, with `hT`: its data are in order
@@ -409,6 +440,7 @@ theorem Tree.two_rpow_power {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {T : Tree} (hT :
 /-- **on the scale of the count the note's value of a move of chance is the mean of the values that
 follow, plus 1 for to stay before the move**, for every exponent.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the discount rate
 
@@ -494,6 +526,7 @@ def AxiomChanceLinear (X : MenuMetric) : Prop := ∃ f : ℝ → ℝ, StrictMono
 
 /-- **the same probability of a failure does not change which menu gives more power.**
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `f`: the failure
 * `X`: the metric of menus
@@ -506,6 +539,7 @@ def AxiomFailure (f : Ω) (X : Menu Ω → ℝ) : Prop := ∀ (M L : Menu Ω) (c
 
 /-- if the value is a mean on some scale, the same move of chance changes no comparison.
 
+* `H`: `Pool.AxiomChanceLinear X`
 * `X`: the metric, with `H`: its value is a mean on some scale
 
 The result is the axiom. -/
@@ -520,6 +554,7 @@ theorem AxiomChanceLinear.hidden {X : MenuMetric} (H : AxiomChanceLinear X) :
 /-- the example behind the conditions: two sure outcomes give equal power; if after the same move of
 chance they still do, where the chance 1/2 leads to the second one, then `ζ = 1`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `H`: the move of chance changes no comparison, for two outcomes of equal volume and time
 
@@ -559,6 +594,7 @@ theorem chance_forces_one {ζ : ℝ} (hζ : 0 < ζ) (H : ∀ M L : Menu Bool, M.
 /-- **where the result of the move of chance is no waypoint, the note's value is a mean exactly for
 `ζ = 1`**, and then on the scale of the count.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the equivalence of the two axioms with `ζ = 1`. -/
@@ -593,6 +629,9 @@ theorem note_chanceHidden_iff {ζ : ℝ} (hζ : 0 < ζ) :
 exponent: its discount factor is 0, so that the count has no term for it, and it attains no goal but
 to stay.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`, `hf`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y ∧ t y ≤ 1`; `t f = 0`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: between 0 and 1
@@ -626,6 +665,7 @@ theorem note_failure {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ y, 0
 /-- **a failure that counts as a waypoint changes no comparison exactly for `ζ = 1`**, for two
 outcomes of equal volume and time.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the equivalence. -/

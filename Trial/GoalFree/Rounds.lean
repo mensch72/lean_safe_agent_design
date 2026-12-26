@@ -44,6 +44,7 @@ noncomputable def Situation.goOn (S : Situation) (T : S.Out → Situation) : Sit
 
 /-- it is a situation with its laws.
 
+* `hS`, `hT`: `S.Ok`; `∀ (y : S.Out), (T y).Ok`
 * `S`: the first situation (implicit), with `hS`: its laws
 * `T`: the situations after it (implicit), with `hT`: their laws
 
@@ -60,6 +61,7 @@ theorem Situation.Ok.goOn {S : Situation} {T : S.Out → Situation} (hS : S.Ok)
 
 /-- the best chance of a pair of outcomes is the product of the best chances.
 
+* `hS`, `hT`: `S.Ok`; `∀ (y : S.Out), (T y).Ok`
 * `S`: the first situation (implicit), with `hS`: its laws
 * `T`: the situations after it (implicit), with `hT`: their laws
 * `y`: the first outcome
@@ -90,6 +92,7 @@ theorem reach_goOn {S : Situation} {T : S.Out → Situation} (hS : S.Ok) (hT : �
 /-- **the count of a situation that goes on**: each term of the first situation times the count of
 what comes after it.
 
+* `hS`, `hT`: `S.Ok`; `∀ (y : S.Out), (T y).Ok`
 * `ζ`, `r`: the exponent and the rate
 * `S`: the first situation (implicit), with `hS`: its laws
 * `T`: the situations after it (implicit), with `hT`: their laws
@@ -158,6 +161,7 @@ theorem value_courses (ζ r : ℝ) : ∀ {T : Tree}, T.Ok → value ζ r (course
 
 /-- **the metric over several rounds is the individual power metric of the published note.**
 
+* `hT`: `T.Ok`
 * `ζ`, `r`: the exponent and the rate
 * `T`: the tree (implicit), with `hT`: it has its laws
 
@@ -168,6 +172,7 @@ theorem power_courses (ζ r : ℝ) {T : Tree} (hT : T.Ok) : power ζ r (courses 
 /-- **a metric that meets the five axioms is, on all plays over several rounds, the individual power
 metric of the published note**, with one pair of numbers.
 
+* `hX`: `GoalFree.GoalFreeAxioms X`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 
 The result is the existence of the exponent `ζ ≥ 1` and the rate `r ≥ 0`. -/

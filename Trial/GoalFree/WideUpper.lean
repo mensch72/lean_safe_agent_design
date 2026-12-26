@@ -39,6 +39,9 @@ variable {D : WideProspect → Prop} {Y : WideProspect → EReal}
 
 /-- The law of a prospect with one outcome.
 
+* `A`: the plans (implicit)
+* `[Nonempty A]`: `A` is not empty
+* `hQ`: `MeasurableSet Q`
 * `law`, `vol`: the laws and the volume of the prospect
 * `a`: the plan
 * `Q`: the set of outcomes and times (implicit), with `hQ`: it is measurable
@@ -85,6 +88,7 @@ noncomputable def waits (r β : ℝ) : Prospect where
 
 /-- The laws of a prospect hold.
 
+* `h0`, `h1`: `0 < β`; `β ≤ 1`
 * `r`: the rate
 * `β`: the mean discount (implicit), with `h0`, `h1`: it is positive and at most 1
 
@@ -107,6 +111,7 @@ theorem waits_ok (r : ℝ) {β : ℝ} (h0 : 0 < β) (h1 : β ≤ 1) : (waits r �
 
 /-- **The value of a choice among waits** is `β ^ ζ`: some wait reaches the bound.
 
+* `hζ`, `h0`, `h1`, `hr`: `0 < ζ`; `0 < β`; `β ≤ 1`; `0 ≤ r`
 * `ζ`, `r`: the exponent and the rate, with `hζ`: the exponent is positive, and `hr`: the rate is
   not negative
 * `β`: the mean discount (implicit), with `h0`, `h1`: it is positive and at most 1
@@ -132,6 +137,7 @@ theorem waits_value (ζ r : ℝ) {β : ℝ} (hζ : 0 < ζ) (h0 : 0 < β) (h1 : �
 
 /-- The value of one outcome of the volume 1 that comes at once with the chance `p`.
 
+* `hζ`, `h0`, `h1`, `hr`: `0 < ζ`; `0 < p`; `p ≤ 1`; `0 ≤ r`
 * `ζ`, `r`: the exponent and the rate, with `hζ`: the exponent is positive, and `hr`: the rate is
   not negative
 * `p`: the chance (implicit), with `h0`, `h1`: it is positive and at most 1
@@ -158,6 +164,9 @@ variable {S : WideProspect} {r K ε c : ℝ} {C : ℝ≥0} {d : S.Out → ℝ≥
 
 /-- The wait of `WideWaits.lean`, as a plan of the choice among waits.
 
+* `[MeasureTheory.IsFiniteMeasure μ]`: the measure is finite
+* `S`: an element of `GoalFree.WideProspect`
+* `hr`, `hK0`: `0 ≤ r`; `0 ≤ K`
 * `r`, `K`: the rate and the latest time (implicit), with `hr`, `hK0`: they are not negative
 * `μ`: the measure of the outcome and the time
 * `v`: the volume
@@ -173,6 +182,9 @@ noncomputable def waitAfter (hr : 0 ≤ r) (hK0 : 0 ≤ K) (μ : Measure (S.Out 
 
 /-- This plan is measurable in the outcome.
 
+* `[MeasureTheory.IsFiniteMeasure μ]`: the measure is finite
+* `S`: an element of `GoalFree.WideProspect`
+* `hr`, `hK0`, `hd`: `0 ≤ r`; `0 ≤ K`; `Measurable d`
 * `r`, `K`: the rate and the latest time (implicit), with `hr`, `hK0`: they are not negative
 * `μ`: the measure of the outcome and the time
 * `v`: the volume
@@ -191,6 +203,9 @@ theorem measurable_waitAfter (hr : 0 ≤ r) (hK0 : 0 ≤ K) (μ : Measure (S.Out
 
 /-- The set of what may follow is measurable.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
+* `hE`: `MeasurableSet E`
 * `p`: the first outcome and its time
 * `E`: the set of pairs of outcomes (implicit), with `hE`: it is measurable
 * `t`: the time at which both are to be over
@@ -204,6 +219,7 @@ theorem measurable_shift {Ω : Type} [MeasurableSpace Ω] (p : Ω × ℝ) {E : S
 
 /-- **Thinning**: after `S` one outcome that comes at once with the chance `p`.
 
+* `hS`, `hP`, `hE`: `S.Ok`; `(GoalFree.Prospect.point p 1 0).Ok`; `MeasurableSet E`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 * `p`: the chance (implicit), with `hP`: the laws hold for it
 * `a`: the plan
@@ -237,6 +253,11 @@ theorem law_andThen_point (hS : S.Ok) {p : ℝ} (hP : (Prospect.point p 1 0).Ok)
 
 /-- **First an outcome by itself, then a wait that may depend on it.**
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
+* `hd`, `hN`, `hW`, `hf`: `Measurable d`; `(GoalFree.nowAlone v d).Ok`; `(GoalFree.waits r β).Ok`;
+  `Measurable fun y ↦ (GoalFree.waits r β).wide.law (f y)`
+* `hE`: `MeasurableSet E`
 * `v`: the volume (implicit)
 * `d`: the density (implicit), with `hd`: it is measurable, and `hN`: the laws hold for it
 * `r`, `β`: the rate and the bound of the mean discount (implicit), with `hW`: the laws hold for the
@@ -285,6 +306,13 @@ theorem law_nowAlone_waits {Ω : Type} [MeasurableSpace Ω] {v : Measure Ω} {d 
 
 /-- **For each plan of `S`, thinned, there is a choice of waits that does at least as well.**
 
+* `hS`, `hr`, `hK0`, `hε`: `S.Bounded`; `0 ≤ r`; `0 ≤ K`; `0 ≤ ε`
+* `hd`, `hd0`, `hd1`, `hc`: `Measurable d`; `∀ (y : S.Out), d y ≠ 0`; `∀ (y : S.Out), d y ≠ ⊤`; `0 <
+  c`
+* `hK`: `∀ (s : ℝ), Real.exp (-(r * GoalFree.clamp K s)) ≤ Real.exp (-(r * s)) + ε`
+* `hC`: `∀ (a : S.Opt) (B : Set S.Out), MeasurableSet B → (S.law a) (B ×ˢ Set.univ) ≤ ↑C * S.vol B`
+* `hdC`: `∀ (a : S.Opt) (B : Set S.Out), MeasurableSet B → (S.disc r a) B + ENNReal.ofReal ε * (↑C *
+  S.vol B) ≤ ∫⁻ (y : S.Out) in B, d y ∂S.vol`
 * `S`: the wide prospect (implicit), with `hS`: it is bounded
 * `r`, `K`, `ε`: the rate, the latest time and the change of the discount (implicit), with `hr`,
   `hK0`, `hε`: none is negative, and `hK`: cutting off changes the discount by no more than `ε`
@@ -340,6 +368,14 @@ theorem plan_exists (hS : S.Bounded) (hr : 0 ≤ r) (hK0 : 0 ≤ K) (hε : 0 ≤
 /-- **The comparison**: a choice among waits, after an outcome that comes by itself now, gives at
 least the power of `S`, thinned.
 
+* `hY`, `hS`, `hr`, `hK0`: `GoalFree.FiveOn D Y`; `S.Bounded`; `0 ≤ r`; `0 ≤ K`
+* `hε`, `hd`, `hd0`, `hd1`: `0 ≤ ε`; `Measurable d`; `∀ (y : S.Out), d y ≠ 0`; `∀ (y : S.Out), d y ≠
+  ⊤`
+* `hc`, `hc1`: `0 < c`; `c ≤ 1`
+* `hK`: `∀ (s : ℝ), Real.exp (-(r * GoalFree.clamp K s)) ≤ Real.exp (-(r * s)) + ε`
+* `hC`: `∀ (a : S.Opt) (B : Set S.Out), MeasurableSet B → (S.law a) (B ×ˢ Set.univ) ≤ ↑C * S.vol B`
+* `hdC`: `∀ (a : S.Opt) (B : Set S.Out), MeasurableSet B → (S.disc r a) B + ENNReal.ofReal ε * (↑C *
+  S.vol B) ≤ ∫⁻ (y : S.Out) in B, d y ∂S.vol`
 * `D`, `Y`: the class of wide prospects and the metric (implicit), with `hY`: the five axioms
 * `hD`: every bounded prospect belongs to the class
 * `S`: the wide prospect (implicit), with `hS`: it is bounded
@@ -381,6 +417,14 @@ end Compare
 /-- **The bound by a density with finitely many values** that leaves a little room above the best
 plans of `S`.
 
+* `ι`: the indices (implicit)
+* `[Fintype ι]`, `[MeasurableSpace ι]`, `[DiscreteMeasurableSpace ι]`: `ι` is finite; the measurable
+  sets of `ι`; every set in `ι` is measurable
+* `hY`, `hζ`, `hr`, `hS`: `GoalFree.FiveOn D Y`; `0 < ζ`; `0 ≤ r`; `S.Bounded`
+* `hε`, `hg`, `hx0`, `hx1`: `0 < ε`; `Measurable g`; `∀ (j : ι), x j ≠ 0`; `∀ (j : ι), x j ≠ ⊤`
+* `hC`: `∀ (a : S.Opt) (B : Set S.Out), MeasurableSet B → (S.law a) (B ×ˢ Set.univ) ≤ ↑C * S.vol B`
+* `hx`: `∀ (a : S.Opt) (B : Set S.Out), MeasurableSet B → (S.disc r a) B + ENNReal.ofReal ε * (↑C *
+  S.vol B) ≤ ∫⁻ (y : S.Out) in B, x (g y) ∂S.vol`
 * `D`, `Y`: the class of wide prospects and the metric (implicit), with `hY`: the five axioms
 * `hD`: every bounded prospect belongs to the class
 * `ζ`: the exponent (implicit), with `hζ`: it is positive
@@ -514,6 +558,7 @@ noncomputable def stepTop (ε : ℝ) (C : ℝ≥0) (N : ℕ) (j : Fin (N + 1)) :
 
 /-- The value given to the step of `z` leaves the room `ε C` above `z`.
 
+* `hε`, `hz`: `0 < ε`; `z ≤ ↑C`
 * `ε`: the height of a step (implicit), with `hε`: it is positive
 * `z`, `C`: the value and the bound (implicit), with `hz`: the value stays below the bound
 
@@ -540,6 +585,7 @@ theorem stepTop_ge {ε : ℝ} (hε : 0 < ε) {C : ℝ≥0} {z : ℝ≥0∞} (hz 
 
 /-- It is above `z` by at most `ε (C + 1)`.
 
+* `hε`, `hz`: `0 < ε`; `z ≤ ↑C`
 * `ε`: the height of a step (implicit), with `hε`: it is positive
 * `z`, `C`: the value and the bound (implicit), with `hz`: the value stays below the bound
 * `N`: the last step
@@ -561,6 +607,7 @@ theorem stepTop_le {ε : ℝ} (hε : 0 < ε) {C : ℝ≥0} {z : ℝ≥0∞} (hz 
 
 /-- It is neither 0 nor infinite.
 
+* `hε`: `0 < ε`
 * `ε`: the height of a step (implicit), with `hε`: it is positive
 * `C`: the bound of the density
 * `N`: the last step
@@ -577,6 +624,7 @@ variable {S : WideProspect}
 
 /-- Under a discount a set is reached with no more than its chance.
 
+* `hS`, `hr`, `hB`: `S.Ok`; `0 ≤ r`; `MeasurableSet B`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 * `r`: the rate (implicit), with `hr`: it is not negative
 * `a`: the plan
@@ -600,6 +648,7 @@ theorem Ok.disc_le (hS : S.Ok) {r : ℝ} (hr : 0 ≤ r) (a : S.Opt) {B : Set S.O
 
 /-- **The density of the best plans stays below the bound of the prospect.**
 
+* `hS`, `hr`: `S.Bounded`; `0 ≤ r`
 * `S`: the wide prospect (implicit), with `hS`: it is bounded
 * `r`: the rate (implicit), with `hr`: it is not negative
 
@@ -627,6 +676,7 @@ end WideProspect
 most the value of the metric with the two numbers that it shows on prospects with finitely many
 outcomes.
 
+* `hY`, `hζ`, `hr`, `hS`: `GoalFree.FiveOn D Y`; `1 ≤ ζ`; `0 ≤ r`; `S.Bounded`
 * `D`, `Y`: the class of wide prospects and the metric (implicit), with `hY`: the five axioms
 * `hD`: every bounded prospect belongs to the class
 * `ζ`: the exponent (implicit), with `hζ`: it is at least 1

@@ -31,7 +31,11 @@ open scoped NNReal ENNReal
 open KernelForm (lebNN)
 
 /-- **A flow with an intensity of events, without guards.** Parameters: `E`: the types of events;
-`X`: the states. -/
+`X`: the states.
+
+* `E`, `X`: the types of events, the states
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X` -/
 structure FlowModel (E X : Type) [MeasurableSpace E] [MeasurableSpace X] where
   /-- the flow: the state at the time `t` after `x`, if no event comes before -/
   flow : ℝ≥0 → X → X
@@ -46,11 +50,24 @@ namespace FlowModel
 
 variable {E X : Type} [MeasurableSpace E] [MeasurableSpace X] (F : FlowModel E X)
 
-/-- the intensity met until the time `t` after `x`. The result is `H(x, t)`, a number in `ℝ≥0`. -/
+/-- the intensity met until the time `t` after `x`. The result is `H(x, t)`, a number in `ℝ≥0`.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events
+* `x`: a state
+* `t`: a number, not negative -/
 noncomputable def hazard (x : X) (t : ℝ≥0) : ℝ≥0 :=
   (∫ u in (0 : ℝ)..t, (F.rate (F.flow u.toNNReal x) : ℝ)).toNNReal
 
-/-- **Well-formedness** with the bound `Λ` on the intensity. -/
+/-- **Well-formedness** with the bound `Λ` on the intensity.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events
+* `Λ`: a bound for the intensity of events -/
 structure WF (Λ : ℝ≥0) : Prop where
   /-- at the time 0 nothing has moved -/
   flow_zero : ∀ x, F.flow 0 x = x
@@ -71,25 +88,56 @@ structure WF (Λ : ℝ≥0) : Prop where
   /-- an event comes almost surely -/
   exhaust : ∀ x, Tendsto (F.hazard x) atTop atTop
 
-/-- the time at which the intensity met since `x` reaches `r`. -/
+/-- the time at which the intensity met since `x` reaches `r`.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events
+* `x`: a state
+* `r`: a number, not negative -/
 noncomputable def ring (x : X) (r : ℝ≥0) : ℝ≥0 := sInf {t | r ≤ F.hazard x t}
 
-/-- the law of the wait after `x`: the image of the exponential law of rate 1 under `ring`. -/
+/-- the law of the wait after `x`: the image of the exponential law of rate 1 under `ring`.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events
+* `x`: a state -/
 noncomputable def waitLaw (x : X) : Measure ℝ≥0 := (expWait 1).map (F.ring x)
 
 open Classical in
 /-- `M_s(x; ·) = e^(−H(x, s)) δ_(φ_s x)`, and 0 where the play has ended. `s`: the time; `x`: the
-state. The result is a measure on the states. -/
+state. The result is a measure on the states.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events
+* `s`: a number, not negative
+* `x`: a state -/
 noncomputable def alive (s : ℝ≥0) (x : X) : Measure X :=
   if x ∈ F.live then ENNReal.ofReal (Real.exp (-(F.hazard x s : ℝ))) • Measure.dirac (F.flow s x)
   else 0
 
-/-- the draw at the time `t` after `x`: type, pre-event state, time. -/
+/-- the draw at the time `t` after `x`: type, pre-event state, time.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events
+* `q`: an element of `X × NNReal` -/
 noncomputable def draw (q : X × ℝ≥0) : Measure ((E × X) × ℝ≥0) :=
   (F.mark (F.flow q.2 q.1)).map fun e => ((e, F.flow q.2 q.1), q.2)
 
 open Classical in
-/-- **the two kernels of a flow model**. The result is a `Motion`. -/
+/-- **the two kernels of a flow model**. The result is a `Motion`.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events -/
 noncomputable def motion : Motion E X where
   event x := if x ∈ F.live then (F.waitLaw x).bind fun t => F.draw (x, t) else 0
   occ x := lebNN.bind fun s => (F.alive s x).map (Prod.mk s)
@@ -102,7 +150,16 @@ variable (h : F.WF Λ)
 include h
 
 /-- the intensity along the flow is integrable on every interval. `h`: the model is well formed;
-`x`: the start; `a`, `b`: the ends of the interval. -/
+`x`: the start; `a`, `b`: the ends of the interval.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `x`: a state
+* `a`, `b`: a number
+* `h`: `F.WF Λ` -/
 theorem WF.intervalIntegrable (x : X) (a b : ℝ) :
     IntervalIntegrable (fun u : ℝ => (F.rate (F.flow u.toNNReal x) : ℝ)) volume a b := by
   have hm : Measurable fun u : ℝ => (F.rate (F.flow u.toNNReal x) : ℝ) :=
@@ -115,23 +172,51 @@ theorem WF.intervalIntegrable (x : X) (a b : ℝ) :
   exact_mod_cast h.rate_le _
 
 omit h in
-/-- the integrated intensity as a real integral. `F`: the model; `x`: the start; `t`: the time. -/
+/-- the integrated intensity as a real integral. `F`: the model; `x`: the start; `t`: the time.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `x`: a state
+* `t`: a number, not negative -/
 theorem hazard_coe (x : X) (t : ℝ≥0) :
     (F.hazard x t : ℝ) = ∫ u in (0 : ℝ)..t, (F.rate (F.flow u.toNNReal x) : ℝ) :=
   Real.coe_toNNReal _ (intervalIntegral.integral_nonneg t.2 fun _ _ => NNReal.coe_nonneg _)
 
 omit h in
-/-- at the time 0 no intensity has been met. `F`: the model; `x`: the start. -/
+/-- at the time 0 no intensity has been met. `F`: the model; `x`: the start.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `x`: a state -/
 theorem hazard_zero (x : X) : F.hazard x 0 = 0 := by simp [hazard]
 
 /-- the integrated intensity is continuous in time. `h`: the model is well formed; `x`: the start.
--/
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `x`: a state
+* `h`: `F.WF Λ` -/
 theorem WF.hazard_continuous (x : X) : Continuous (F.hazard x) :=
   continuous_real_toNNReal.comp
     ((intervalIntegral.continuous_primitive (h.intervalIntegrable x) 0).comp NNReal.continuous_coe)
 
 /-- the intensity met until `s + t` is that until `s` and that until `t` from the state then
-reached -/
+reached
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `x`: a state
+* `s`, `t`: a number, not negative
+* `h`: `F.WF Λ` -/
 theorem WF.hazard_add (x : X) (s t : ℝ≥0) :
     F.hazard x (s + t) = F.hazard x s + F.hazard (F.flow s x) t := by
   apply NNReal.coe_injective
@@ -148,13 +233,30 @@ theorem WF.hazard_add (x : X) (s t : ℝ≥0) :
   show (F.rate (F.flow (u + s).toNNReal x) : ℝ) = (F.rate (F.flow u.toNNReal (F.flow s x)) : ℝ)
   rw [← h.flow_add, Real.toNNReal_add hu.1 (NNReal.coe_nonneg s), Real.toNNReal_coe, add_comm s]
 
-/-- the integrated intensity grows with time. `h`: the model is well formed; `x`: the start. -/
+/-- the integrated intensity grows with time. `h`: the model is well formed; `x`: the start.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `x`: a state
+* `h`: `F.WF Λ` -/
 theorem WF.hazard_mono (x : X) : Monotone (F.hazard x) := fun s t hst => by
   rw [← add_tsub_cancel_of_le hst, h.hazard_add]
   exact le_self_add
 
 /-- the integrated intensity until `t` is at most `Λ t`. `h`: the model is well formed with the
-bound `Λ`; `x`: the start; `t`: the time. -/
+bound `Λ`; `x`: the start; `t`: the time.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `x`: a state
+* `t`: a number, not negative
+* `h`: `F.WF Λ` -/
 theorem WF.hazard_le (x : X) (t : ℝ≥0) : F.hazard x t ≤ Λ * t := by
   have h1 := intervalIntegral.norm_integral_le_of_norm_le_const (a := (0 : ℝ)) (b := (t : ℝ))
     (C := (Λ : ℝ)) (f := fun u : ℝ => (F.rate (F.flow u.toNNReal x) : ℝ)) fun u _ => by
@@ -165,7 +267,14 @@ theorem WF.hazard_le (x : X) (t : ℝ≥0) : F.hazard x t ≤ Λ * t := by
   exact (le_abs_self _).trans h1
 
 /-- the integrated intensity is jointly measurable in the start and the time. `h`: the model is well
-formed. -/
+formed.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `h`: `F.WF Λ` -/
 theorem WF.measurable_hazard : Measurable fun q : X × ℝ≥0 => F.hazard q.1 q.2 := by
   suffices hu : Measurable (Function.uncurry fun (t : ℝ≥0) (x : X) => F.hazard x t) by
     have he : (fun q : X × ℝ≥0 => F.hazard q.1 q.2)
@@ -191,7 +300,16 @@ theorem WF.measurable_hazard : Measurable fun q : X × ℝ≥0 => F.hazard q.1 q
 attribute [local irreducible] hazard
 
 /-- the wait for the threshold `r` has ended by `s` exactly if the integrated intensity has reached
-`r` by `s`. `h`: the model is well formed; `x`: the start; `r`: the threshold; `s`: the time. -/
+`r` by `s`. `h`: the model is well formed; `x`: the start; `r`: the threshold; `s`: the time.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `x`: a state
+* `r`, `s`: a number, not negative
+* `h`: `F.WF Λ` -/
 theorem WF.ring_le_iff (x : X) (r s : ℝ≥0) : F.ring x r ≤ s ↔ r ≤ F.hazard x s := by
   refine ⟨fun hs => ?_, fun hr => csInf_le' hr⟩
   have hc : IsClosed {t | r ≤ F.hazard x t} := isClosed_le continuous_const (h.hazard_continuous x)
@@ -202,7 +320,14 @@ theorem WF.ring_le_iff (x : X) (r s : ℝ≥0) : F.ring x r ≤ s ↔ r ≤ F.ha
 
 attribute [local irreducible] ring
 
-/-- the wait is jointly measurable in the start and the threshold. `h`: the model is well formed. -/
+/-- the wait is jointly measurable in the start and the threshold. `h`: the model is well formed.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `h`: `F.WF Λ` -/
 theorem WF.measurable_ring : Measurable fun q : X × ℝ≥0 => F.ring q.1 q.2 := by
   refine measurable_of_Iic fun s => ?_
   have : (fun q : X × ℝ≥0 => F.ring q.1 q.2) ⁻¹' Iic s = {q | q.2 ≤ F.hazard q.1 s} := by
@@ -213,19 +338,42 @@ theorem WF.measurable_ring : Measurable fun q : X × ℝ≥0 => F.ring q.1 q.2 :
     (h.measurable_hazard.comp (measurable_fst.prodMk measurable_const))
 
 /-- the wait from one start is measurable in the threshold. `h`: the model is well formed; `x`: the
-start. -/
+start.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `x`: a state
+* `h`: `F.WF Λ` -/
 theorem WF.ring_meas (x : X) : Measurable (F.ring x) := by
   have h1 := h.measurable_ring.comp (measurable_prodMk_left (x := x))
   exact h1
 
 omit h in
 /-- the law of the wait is a probability law. `F`: the model; `h`: it is well formed; `x`: the
-start. -/
+start.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `x`: a state -/
 theorem wait_prob (x : X) : IsProbabilityMeasure (F.waitLaw x) := by
   have := isProbabilityMeasure_expWait one_pos
   exact inferInstanceAs (IsProbabilityMeasure ((expWait 1).map (F.ring x)))
 
-/-- the survival function, `P(τ > s) = e^(−H(x, s))` -/
+/-- the survival function, `P(τ > s) = e^(−H(x, s))`
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `x`: a state
+* `s`: a number, not negative
+* `h`: `F.WF Λ` -/
 theorem WF.wait_Ioi (x : X) (s : ℝ≥0) :
     F.waitLaw x (Ioi s) = ENNReal.ofReal (Real.exp (-(F.hazard x s : ℝ))) := by
   have h1 : F.ring x ⁻¹' Ioi s = Ioi (F.hazard x s) := by
@@ -240,7 +388,16 @@ theorem WF.wait_Ioi (x : X) (s : ℝ≥0) :
     prob_compl_eq_one_sub measurableSet_Iic, Truncate.expMeasure_Iic one_pos (NNReal.coe_nonneg _),
     ← ENNReal.ofReal_one, ← ENNReal.ofReal_sub _ (by simp), one_mul, sub_sub_cancel]
 
-/-- no event at a fixed time: `P(τ ≥ s) = e^(−H(x, s))` as well -/
+/-- no event at a fixed time: `P(τ ≥ s) = e^(−H(x, s))` as well
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `x`: a state
+* `s`: a number, not negative
+* `h`: `F.WF Λ` -/
 theorem WF.wait_Ici (x : X) (s : ℝ≥0) :
     F.waitLaw x (Ici s) = ENNReal.ofReal (Real.exp (-(F.hazard x s : ℝ))) := by
   refine le_antisymm ?_ ((h.wait_Ioi x s).symm.trans_le (measure_mono Ioi_subset_Ici_self))
@@ -256,7 +413,16 @@ theorem WF.wait_Ici (x : X) (s : ℝ≥0) :
   exact absurd (hr.trans ((h.ring_le_iff x r t).2 htr.ge)) (not_le.2 (lt_of_le_of_ne ht.2 hts))
 
 /-- **the rest of a wait** at the age `s`, on the event that it lasts so long, is the wait of the
-state then reached, with the weight `e^(−H(x, s))` -/
+state then reached, with the weight `e^(−H(x, s))`
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `x`: a state
+* `s`: a number, not negative
+* `h`: `F.WF Λ` -/
 theorem WF.wait_shift (x : X) (s : ℝ≥0) : ((F.waitLaw x).restrict (Ici s)).map (fun t => t - s)
     = ENNReal.ofReal (Real.exp (-(F.hazard x s : ℝ))) • F.waitLaw (F.flow s x) := by
   have := wait_prob (F := F) x
@@ -278,12 +444,28 @@ theorem WF.wait_shift (x : X) (s : ℝ≥0) : ((F.waitLaw x).restrict (Ici s)).m
 omit h in
 /-- the law of the event for a given wait: its type is drawn at the pre-event state. `F`: the model;
 `x`: the start; `t`: the wait; `A`: a set of triples (type, pre-event state, wait), `hA`:
-measurable. -/
+measurable.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `x`: a state
+* `t`: a number, not negative
+* `A`: a set of triples of event, landing and time (implicit)
+* `hA`: `MeasurableSet A` -/
 theorem draw_apply (x : X) (t : ℝ≥0) {A : Set ((E × X) × ℝ≥0)} (hA : MeasurableSet A) :
     F.draw (x, t) A = F.mark (F.flow t x) {e | ((e, F.flow t x), t) ∈ A} :=
   Measure.map_apply (by fun_prop) hA
 
-/-- this law depends measurably on the start and the wait. `h`: the model is well formed. -/
+/-- this law depends measurably on the start and the wait. `h`: the model is well formed.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `h`: `F.WF Λ` -/
 theorem WF.measurable_draw : Measurable F.draw := by
   have := h.mark_prob
   refine Measure.measurable_of_measurable_coe _ fun A hA => ?_
@@ -301,12 +483,27 @@ theorem WF.measurable_draw : Measurable F.draw := by
   exact h1
 
 /-- for one start it depends measurably on the wait. `h`: the model is well formed; `x`: the start.
--/
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `x`: a state
+* `h`: `F.WF Λ` -/
 theorem WF.measurable_draw_at (x : X) : Measurable fun t => F.draw (x, t) :=
   h.measurable_draw.comp measurable_prodMk_left
 
 /-- the pre-event kernel while play goes on: the wait is drawn, then the event. `h`: the model is
-well formed; `x`: the start, `hx`: play goes on there; `A`: a set of events, `hA`: measurable. -/
+well formed; `x`: the start, `hx`: play goes on there; `A`: a set of events, `hA`: measurable.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `x`: a state (implicit)
+* `A`: a set of triples of event, landing and time (implicit)
+* `h`, `hx`, `hA`: `F.WF Λ`; `x ∈ F.live`; `MeasurableSet A` -/
 theorem WF.event_apply {x : X} (hx : x ∈ F.live) {A : Set ((E × X) × ℝ≥0)} (hA : MeasurableSet A) :
     F.motion.event x A = ∫⁻ t, F.draw (x, t) A ∂(F.waitLaw x) := by
   have h1 : F.motion.event x = (F.waitLaw x).bind fun t => F.draw (x, t) := ite_eq_left hx
@@ -314,10 +511,26 @@ theorem WF.event_apply {x : X} (hx : x ∈ F.live) {A : Set ((E × X) × ℝ≥0
 
 omit h in
 /-- the pre-event kernel is zero where play has ended. `F`: the model; `x`: the state, `hx`: it is
-not live. -/
+not live.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `x`: a state (implicit)
+* `hx`: `x ∉ F.live` -/
 theorem event_dead {x : X} (hx : x ∉ F.live) : F.motion.event x = 0 := ite_eq_right hx
 
-/-- the wait of the next event has the law `waitLaw` -/
+/-- the wait of the next event has the law `waitLaw`
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `x`: a state (implicit)
+* `B`: an element of `Set NNReal`
+* `h`, `hx`, `hB`: `F.WF Λ`; `x ∈ F.live`; `MeasurableSet B` -/
 theorem WF.event_snd {x : X} (hx : x ∈ F.live) {B : Set ℝ≥0} (hB : MeasurableSet B) :
     F.motion.event x {p | p.2 ∈ B} = F.waitLaw x B := by
   have := h.mark_prob
@@ -326,7 +539,15 @@ theorem WF.event_snd {x : X} (hx : x ∈ F.live) {B : Set ℝ≥0} (hB : Measura
   rw [draw_apply x t (A := {p | p.2 ∈ B}) (measurable_snd hB)]
   by_cases ht : t ∈ B <;> simp [ht]
 
-/-- the pre-event kernel gives finite measures. `h`: the model is well formed; `x`: the start. -/
+/-- the pre-event kernel gives finite measures. `h`: the model is well formed; `x`: the start.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `x`: a state
+* `h`: `F.WF Λ` -/
 theorem WF.event_finite (x : X) : IsFiniteMeasure (F.motion.event x) := by
   by_cases hx : x ∈ F.live
   · have := wait_prob (F := F) x
@@ -334,7 +555,14 @@ theorem WF.event_finite (x : X) : IsFiniteMeasure (F.motion.event x) := by
   · rw [event_dead hx]
     infer_instance
 
-/-- the pre-event kernel depends measurably on the start. `h`: the model is well formed. -/
+/-- the pre-event kernel depends measurably on the start. `h`: the model is well formed.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `h`: `F.WF Λ` -/
 theorem WF.measurable_event : Measurable F.motion.event := by
   have := isProbabilityMeasure_expWait one_pos
   refine Measurable.ite h.live_meas ?_ measurable_const
@@ -352,17 +580,40 @@ theorem WF.measurable_event : Measurable F.motion.event := by
 
 omit h in
 /-- the state at the time `s` while no event has come: a point mass at the flow with the survival
-probability. `F`: the model; `x`: the start, `hx`: play goes on there; `s`: the time. -/
+probability. `F`: the model; `x`: the start, `hx`: play goes on there; `s`: the time.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `x`: a state (implicit)
+* `s`: a number, not negative
+* `hx`: `x ∈ F.live` -/
 theorem alive_live {x : X} (hx : x ∈ F.live) (s : ℝ≥0) :
     F.alive s x = ENNReal.ofReal (Real.exp (-(F.hazard x s : ℝ))) • Measure.dirac (F.flow s x) :=
   ite_eq_left hx
 
 omit h in
 /-- where play has ended this measure is zero. `F`: the model; `x`: the state, `hx`: it is not live;
-`s`: the time. -/
+`s`: the time.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `x`: a state (implicit)
+* `s`: a number, not negative
+* `hx`: `x ∉ F.live` -/
 theorem alive_dead {x : X} (hx : x ∉ F.live) (s : ℝ≥0) : F.alive s x = 0 := ite_eq_right hx
 
-/-- this measure depends measurably on the time and the start. `h`: the model is well formed. -/
+/-- this measure depends measurably on the time and the start. `h`: the model is well formed.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `h`: `F.WF Λ` -/
 theorem WF.measurable_alive : Measurable fun q : ℝ≥0 × X => F.alive q.1 q.2 := by
   refine Measurable.ite (measurable_snd h.live_meas) ?_ measurable_const
   refine Measure.measurable_of_measurable_coe _ fun A hA => ?_
@@ -373,14 +624,28 @@ theorem WF.measurable_alive : Measurable fun q : ℝ≥0 × X => F.alive q.1 q.2
     (Measure.measurable_dirac.comp (h.flow_meas.comp measurable_swap)))
 
 omit h in
-/-- its mass is at most 1. `F`: the model; `s`: the time; `x`: the start. -/
+/-- its mass is at most 1. `F`: the model; `s`: the time; `x`: the start.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `s`: a number, not negative
+* `x`: a state -/
 theorem alive_le_one (s : ℝ≥0) (x : X) : F.alive s x univ ≤ 1 := by
   by_cases hx : x ∈ F.live
   · rw [alive_live hx, smul_apply, measure_univ, smul_eq_mul, mul_one]
     exact ENNReal.ofReal_le_one.2 (Real.exp_le_one_iff.2 (by simp))
   · simp [alive_dead hx]
 
-/-- the same with the time kept as the first coordinate. `h`: the model is well formed. -/
+/-- the same with the time kept as the first coordinate. `h`: the model is well formed.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `h`: `F.WF Λ` -/
 theorem WF.measurable_alive_pair :
     Measurable fun q : ℝ≥0 × X => (F.alive q.1 q.2).map (Prod.mk q.1) := by
   let κ : Kernel (ℝ≥0 × X) X := ⟨_, h.measurable_alive⟩
@@ -413,7 +678,14 @@ instance : SFinite lebNN := by
 
 /-! ### The four properties -/
 
-/-- property 1 -/
+/-- property 1
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `h`: `F.WF Λ` -/
 theorem WF.meas : F.motion.Meas := by
   refine ⟨h.measurable_event, Measure.measurable_of_measurable_coe _ fun A hA => ?_⟩
   have h1 : ∀ x, F.motion.occ x A = ∫⁻ s, (F.alive s x).map (Prod.mk s) A ∂lebNN := fun x =>
@@ -423,7 +695,14 @@ theorem WF.meas : F.motion.Meas := by
     (f := fun q : X × ℝ≥0 => (F.alive q.2 q.1).map (Prod.mk q.2) A)
     ((Measure.measurable_coe hA).comp (h.measurable_alive_pair.comp measurable_swap))
 
-/-- property 2 -/
+/-- property 2
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `h`: `F.WF Λ` -/
 theorem WF.agrees : F.motion.Agrees := by
   intro x
   ext A hA
@@ -443,7 +722,17 @@ theorem WF.agrees : F.motion.Agrees := by
       simp [preimage, hs]
   · simp [alive_dead hx, event_dead hx]
 
-/-- the cut of a wait -/
+/-- the cut of a wait
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `s`: a number, not negative
+* `x`: a state
+* `A`: a set of triples of event, landing and time
+* `h`, `hA`: `F.WF Λ`; `MeasurableSet A` -/
 theorem WF.cut (s : ℝ≥0) (x : X) (A : Set ((E × X) × ℝ≥0)) (hA : MeasurableSet A) :
     F.motion.event x {p | s ≤ p.2 ∧ (p.1, p.2 - s) ∈ A}
       = ∫⁻ z, F.motion.event z A ∂(F.alive s x) := by
@@ -470,7 +759,14 @@ theorem WF.cut (s : ℝ≥0) (x : X) (A : Set ((E × X) × ℝ≥0)) (hA : Measu
       simp [ht]
   · simp [event_dead hx, alive_dead hx]
 
-/-- property 3, with the family `alive` -/
+/-- property 3, with the family `alive`
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `h`: `F.WF Λ` -/
 theorem WF.isFamily : F.motion.IsFamily F.alive where
   meas := h.measurable_alive
   start x hx := by
@@ -491,7 +787,15 @@ theorem WF.isFamily : F.motion.IsFamily F.alive where
     · simp [alive_dead hx]
   cut s x A hA := h.cut s x A hA
 
-/-- the wait has at most the rate `Λ` -/
+/-- the wait has at most the rate `Λ`
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `x`: a state
+* `h`, `hΛ`: `F.WF Λ`; `0 < Λ` -/
 theorem WF.rateLE (hΛ : 0 < Λ) (x : X) :
     Truncate.RateLE Λ ((F.motion.event x).map fun p => (p.2 : ℝ)) := by
   by_cases hx : x ∈ F.live
@@ -511,7 +815,14 @@ theorem WF.rateLE (hΛ : 0 < Λ) (x : X) :
 
 /-- **A flow with a bounded intensity and without guards has the four named properties.** `h`: the
 model is well formed with the bound `Λ`; `hΛ`: the bound is positive. The result: measurability,
-agreement of the two kernels, time consistency, and no accumulation for every landing kernel. -/
+agreement of the two kernels, time consistency, and no accumulation for every landing kernel.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `F`: the flow with events (implicit)
+* `Λ`: a bound for the intensity of events (implicit)
+* `h`, `hΛ`: `F.WF Λ`; `0 < Λ` -/
 theorem WF.properties (hΛ : 0 < Λ) : F.motion.Meas ∧ F.motion.Agrees ∧ F.motion.TimeConsistent ∧
     ∀ (land : Kernel (E × X) X) [IsMarkovKernel land], F.motion.NoAccumulation land :=
   have := h.event_finite
@@ -523,7 +834,14 @@ end hazard
 /-! ### Constant rates: exponential clocks -/
 
 /-- **the model with constant rates**: the state does not change between events. `q`: the rate of
-the next event at a state; `mark`: the law of its type; `live`: where the play goes on. -/
+the next event at a state; `mark`: the law of its type; `live`: where the play goes on.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `q`: a number for each state
+* `mark`: the law of the event at each state
+* `live`: a set of states -/
 def clocks (q : X → ℝ≥0) (mark : Kernel X E) (live : Set X) : FlowModel E X where
   flow _ x := x
   rate := q
@@ -531,14 +849,33 @@ def clocks (q : X → ℝ≥0) (mark : Kernel X E) (live : Set X) : FlowModel E 
   live := live
 
 /-- with constant rates the integrated intensity is `q x · t`. `q`: the rates; `mark`: the law of
-the types; `live`: the states at which play goes on; `x`: the state; `t`: the time. -/
+the types; `live`: the states at which play goes on; `x`: the state; `t`: the time.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`: the measurable sets of `E`; the measurable sets of
+  `X`
+* `q`: a number for each state
+* `mark`: the law of the event at each state
+* `live`: a set of states
+* `x`: a state
+* `t`: a number, not negative -/
 theorem clocks_hazard (q : X → ℝ≥0) (mark : Kernel X E) (live : Set X) (x : X) (t : ℝ≥0) :
     (clocks q mark live).hazard x t = q x * t := by
   apply NNReal.coe_injective
   rw [hazard_coe]
   simp [clocks, mul_comm]
 
-/-- constant positive rates of at most `Λ` are a well-formed model -/
+/-- constant positive rates of at most `Λ` are a well-formed model
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`, `[ProbabilityTheory.IsMarkovKernel mark]`: the
+  measurable sets of `E`; the measurable sets of `X`; the laws are probabilities
+* `Λ`: a bound for the intensity of events (implicit)
+* `q`: a number for each state (implicit)
+* `mark`: the law of the event at each state
+* `live`: a set of states (implicit)
+* `hq`, `hm`, `hΛ`, `hl`: `∀ (x : X), 0 < q x`; `Measurable q`; `∀ (x : X), q x ≤ Λ`; `MeasurableSet
+  live` -/
 theorem clocks_wf {q : X → ℝ≥0} (hq : ∀ x, 0 < q x) (hm : Measurable q) (hΛ : ∀ x, q x ≤ Λ)
     (mark : Kernel X E) [IsMarkovKernel mark] {live : Set X} (hl : MeasurableSet live) :
     (clocks q mark live).WF Λ where
@@ -554,7 +891,18 @@ theorem clocks_wf {q : X → ℝ≥0} (hq : ∀ x, 0 < q x) (hm : Measurable q) 
     rw [funext (clocks_hazard q mark live x)]
     exact Tendsto.const_mul_atTop (hq x) tendsto_id
 
-/-- **the wait at a state is the exponential law of its rate** -/
+/-- **the wait at a state is the exponential law of its rate**
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`, `[ProbabilityTheory.IsMarkovKernel mark]`: the
+  measurable sets of `E`; the measurable sets of `X`; the laws are probabilities
+* `Λ`: a bound for the intensity of events (implicit)
+* `q`: a number for each state (implicit)
+* `mark`: the law of the event at each state
+* `live`: a set of states (implicit)
+* `x`: a state
+* `hq`, `hm`, `hΛ`, `hl`: `∀ (x : X), 0 < q x`; `Measurable q`; `∀ (x : X), q x ≤ Λ`; `MeasurableSet
+  live` -/
 theorem clocks_wait {q : X → ℝ≥0} (hq : ∀ x, 0 < q x) (hm : Measurable q) (hΛ : ∀ x, q x ≤ Λ)
     (mark : Kernel X E) [IsMarkovKernel mark] {live : Set X} (hl : MeasurableSet live) (x : X) :
     (clocks q mark live).waitLaw x = expWait (q x) := by
@@ -565,7 +913,16 @@ theorem clocks_wait {q : X → ℝ≥0} (hq : ∀ x, 0 < q x) (hm : Measurable q
 
 /-- **Finitely many states with constant positive rates have the four named properties.** `q`, `hq`:
 the rates, positive (outside `live` they are not read); `mark`: the laws of the types of events;
-`live`: the states at which the play goes on. -/
+`live`: the states at which the play goes on.
+
+* `E`, `X`: the types of events, the states (implicit)
+* `[MeasurableSpace E]`, `[MeasurableSpace X]`, `[Finite X]`, `[MeasurableSingletonClass X]`,
+  `[ProbabilityTheory.IsMarkovKernel mark]`: the measurable sets of `E`; the measurable sets of `X`;
+  `X` is finite; single points of `X` are measurable; the laws are probabilities
+* `q`: a number for each state (implicit)
+* `mark`: the law of the event at each state
+* `live`: a set of states
+* `hq`: `∀ (x : X), 0 < q x` -/
 theorem clocks_properties [Finite X] [MeasurableSingletonClass X] {q : X → ℝ≥0}
     (hq : ∀ x, 0 < q x) (mark : Kernel X E) [IsMarkovKernel mark] (live : Set X) :
     (clocks q mark live).motion.Meas ∧ (clocks q mark live).motion.Agrees ∧

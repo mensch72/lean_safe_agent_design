@@ -85,6 +85,10 @@ variable {ended : S → Bool} {step : S → FinDist ℝ S}
 
 /-- **The mean after `k` steps, if one step takes at most `g` on average.**
 
+* `S`: the states (implicit)
+* `k`: a natural number
+* `s`: a situation
+* `hs`: `∀ (s : S), ended s = false → (step s).IsProb`
 * `ended`, `step`: the chain (implicit), with `hs`: the laws of the next state are probabilities
 * `f`, `g`: the function of the state and the loss per step (implicit)
 * `h`: the bound for one step
@@ -110,6 +114,11 @@ theorem laterOf_ge (hs : ∀ s, ended s = false → (step s).IsProb) {f g : S �
 
 /-- the expected sum grows with the number per step.
 
+* `S`: the states (implicit)
+* `k`: a natural number
+* `s`: a situation
+* `hs`, `h`: `∀ (s : S), ended s = false → (step s).IsProb`; `∀ (s : S), ended s = false → g s ≤ g'
+  s`
 * `ended`, `step`: the chain (implicit), with `hs`: the laws of the next state are probabilities
 * `g`, `g'`: two numbers per step (implicit), with `h`: the first is at most the second at every
   state where the play goes on
@@ -132,6 +141,11 @@ theorem sumOf_mono (hs : ∀ s, ended s = false → (step s).IsProb) {g g' : S �
 
 /-- a constant bound per step gives a bound that is proportional to the number of steps.
 
+* `S`: the states (implicit)
+* `k`: a natural number
+* `s`: a situation
+* `hs`, `hc`, `h`: `∀ (s : S), ended s = false → (step s).IsProb`; `0 ≤ c`; `∀ (s : S), ended s =
+  false → g s ≤ c`
 * `ended`, `step`: the chain (implicit), with `hs`: the laws of the next state are probabilities
 * `g`: the number per step (implicit)
 * `c`: the bound (implicit), with `hc`: not negative, and `h`: `g ≤ c` where the play goes on
@@ -162,6 +176,9 @@ theorem sumOf_le (hs : ∀ s, ended s = false → (step s).IsProb) {g : S → �
 
 /-- the expected sum of a constant multiple.
 
+* `S`: the states (implicit)
+* `k`: a natural number
+* `s`: a situation
 * `ended`, `step`: the chain
 * `g`: the number per step
 * `c`: the constant
@@ -184,6 +201,11 @@ theorem sumOf_const_mul (ended : S → Bool) (step : S → FinDist ℝ S) (g : S
 
 /-- **The margin stays positive with a probability that falls at most geometrically.**
 
+* `S`: the states (implicit)
+* `k`: a natural number
+* `s`: a situation
+* `hs`, `he`, `h0`, `h1`: `∀ (s : S), ended s = false → (step s).IsProb`; `0 ≤ e`; `0 ≤ δ`; `δ ≤ 1`
+* `hM`: `∀ (s : S), m s ≤ M`
 * `ended`, `step`: the chain (implicit), with `hs`: the laws of the next state are probabilities
 * `m`: the margin (implicit)
 * `e`, `δ`: a number and a share (implicit), with `he`: `0 ≤ e`, and `h0`, `h1`: `0 ≤ δ ≤ 1`
@@ -242,6 +264,7 @@ theorem staysOf_ge (hs : ∀ s, ended s = false → (step s).IsProb) {m : S → 
 
 /-- a probability charges at least one point.
 
+* `hd`: `d.IsProb`
 * `α`: the points (implicit)
 * `d`: the weighted list (implicit), with `hd`: a probability
 
@@ -259,6 +282,13 @@ theorem exists_charged {α : Type} {d : FinDist ℝ α} (hd : d.IsProb) : ∃ a,
 the share `δ(s)` of the margin on average, and `D(s)` bounds the sum of these shares along every
 path that starts at `s`.
 
+* `S`: the states (implicit)
+* `k`: a natural number
+* `s`: a situation
+* `hs`, `h0`, `hD0`, `hD1`: `∀ (s : S), ended s = false → (step s).IsProb`; `∀ (s : S), 0 ≤ δ s`; `∀
+  (s : S), 0 ≤ D s`; `∀ (s : S), D s ≤ 1`
+* `hM`: `∀ (s : S), m s ≤ M`
+* `hD`: `∀ (s : S), ended s = false → ∀ (s' : S), (step s).Charges s' → δ s + D s' ≤ D s`
 * `ended`, `step`: the chain (implicit), with `hs`: the laws of the next state are probabilities
 * `m`: the margin (implicit)
 * `δ`, `D`: the shares and the budgets (implicit), with `h0`: `0 ≤ δ`, `hD0`: `0 ≤ D`, `hD1`:
@@ -312,6 +342,9 @@ theorem staysOf_budget (hs : ∀ s, ended s = false → (step s).IsProb) {m δ D
 /-- **A budget for the whole play, for the mean margin.** As `staysOf_budget`, for a margin that is
 never negative.
 
+* `S`: the states (implicit)
+* `k`: a natural number
+* `s`: a situation
 * `ended`, `step`, `hs`, `m`, `δ`, `D`, `h0`, `hD0`, `hD1`, `hD`: as in `staysOf_budget`
 * `hm`: the margin is never negative
 * `h`: at every state where the play goes on, the mean of the next margin is at least
@@ -353,6 +386,8 @@ end
 /-- **The probability that the long-term power never falls to `L_crit`**, for the rule with one
 constraint whose reference is its own long-term power.
 
+* `k`: a natural number
+* `s`: a state
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `[DecidableEq St]`: the number of humans, the states, the actions of
   the robot and of the humans, and the goal labels
 * `P`, `hP`: the numbers of the rule, with the right signs

@@ -201,6 +201,7 @@ theorem ipAt_quad (I : IPObject ℝ) (ha : 0 < a)
 further goal of positive value both sums are positive, where `F` is strictly increasing, and the
 transfer of the whole smaller capability raises the sum.
 
+* `x`, `y`: a number
 * `C`, `I`: the capability and the individual power (implicit)
 * `f`, `F`: the inner and the outer function of the sum form (implicit)
 * `G`, `a`: the capability is `G` of the mean of `a^τ` (implicit)

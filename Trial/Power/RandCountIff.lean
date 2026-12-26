@@ -51,6 +51,7 @@ theorem timeCount_zero (ζ ω : ℝ) : timeCount ζ ω 0 = 1 := by simp [timeCou
 
 /-- the term is a product over the parts of a path.
 
+* `hw`, `hw'`, `hq`, `hq'`: `0 ≤ w`; `0 ≤ w'`; `0 ≤ q`; `0 ≤ q'`
 * `ζ`: the exponent
 * `w`, `w'`, `q`, `q'`: the volumes and the capabilities, not negative
 
@@ -84,6 +85,8 @@ theorem laplace_dirac (ω d : ℝ) : laplace ω (Measure.dirac d) = discExp ω d
 
 /-- **The count of the note meets all axioms.**
 
+* `ζ`: the exponent (implicit)
+* `ω`: the discount rate (implicit)
 * `hζ`: the exponent is positive
 * `hω`: the discount rate is not negative
 
@@ -232,6 +235,7 @@ def anyWeight (a : {x : ℝ // 0 < x}) : ℝ := a.1
 
 /-- data that fit are good, all of them.
 
+* `a`: data about the time
 * `m`: the waypoints (implicit)
 * `hm`: they fit
 

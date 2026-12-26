@@ -37,6 +37,7 @@ variable {Ω Ω' : Type} [Fintype Ω] [Fintype Ω']
 /-- **a share of a goal**: if the volume and the capability of a goal shrink by the same factor, its
 term in the count shrinks by this factor.
 
+* `hζ`, `ha`, `hv`, `hc`: `0 < ζ`; `0 ≤ a`; `0 ≤ v`; `0 ≤ c`
 * `ζ`: the exponent, with `hζ`: positive
 * `a`: the factor, with `ha`: not negative
 * `v`: the volume, with `hv`: not negative
@@ -57,6 +58,8 @@ theorem share_term {ζ : ℝ} (hζ : 0 < ζ) {a v c : ℝ} (ha : 0 ≤ a) (hv : 
 omit [Fintype Ω'] in
 /-- a total over the outcomes that can precede `z` has one term if the outcome can be recovered.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hf`: `∀ (y : Ω) (z : Ω'), κ y z ≠ 0 → f z = y`
 * `Ω`, `Ω'`: the old and the new outcomes (implicit)
 * `κ`: the channel
 * `f`: the old outcome that belongs to each new one, with `hf`: nothing else leads to it
@@ -75,6 +78,8 @@ theorem split_sum {κ : Ω → Ω' → ℝ} {f : Ω' → Ω} (hf : ∀ y z, κ y
 omit [Fintype Ω'] in
 /-- the greatest chance of a part is that of the outcome times the chance of the part.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `h0`, `hf`: `∀ (y : Ω) (z : Ω'), 0 ≤ κ y z`; `∀ (y : Ω) (z : Ω'), κ y z ≠ 0 → f z = y`
 * `Ω`, `Ω'`: the old and the new outcomes (implicit)
 * `κ`: the channel, with `h0`: not negative
 * `f`: the old outcome that belongs to each new one, with `hf`: nothing else leads to it
@@ -124,6 +129,7 @@ def AxiomReliable (X : MenuMetric) : Prop := ∀ (Ω Ω' : Type) [Fintype Ω] [F
 
 /-- **the note's metric does not change if outcomes are split by lot**, for every positive `ζ`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the axiom. -/
@@ -160,6 +166,7 @@ theorem half_channel : IsChannel fun (_ : Unit) (_ : Bool) => (1 : ℝ) / 2 :=
 
 /-- **two sure outcomes give more power than two lotteries exactly if `ζ > 1`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the equivalence. -/
@@ -221,6 +228,7 @@ theorem reliable_iff {ζ : ℝ} (hζ : 0 < ζ) : AxiomReliable (noteMetric ζ) �
 
 /-- **both axioms on lotteries hold only for metrics that read the volumes.**
 
+* `hS`, `hR`: `Pool.AxiomSplit X`; `Pool.AxiomReliable X`
 * `X`: the metric, with `hS`: a distinction that nobody controls changes nothing, and `hR`: two sure
   outcomes give more power than two lotteries
 
@@ -287,6 +295,7 @@ def AxiomCoordinates (X : MenuMetric) : Prop := ∀ (Ω Ω' : Type) [Fintype Ω]
 
 /-- a metric that ignores what is out of reach also ignores the names.
 
+* `h`: `Pool.AxiomUnreachable X`
 * `X`: the metric, with `h`: the first axiom
 
 The result is the second axiom. -/
@@ -295,6 +304,7 @@ theorem AxiomUnreachable.coordinates {X : MenuMetric} (h : AxiomUnreachable X) :
 
 /-- **the note's metric ignores outcomes out of reach and the names**, for every positive `ζ`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the pair of the two axioms. -/
@@ -340,6 +350,7 @@ noncomputable def setMetric (ζ : ℝ) : MenuMetric := fun _ _ _ _ M =>
 /-- **if every set of outcomes is a goal, an outcome out of reach raises power**: with it there are
 more sets that contain an outcome within reach.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the negation of the axiom. -/

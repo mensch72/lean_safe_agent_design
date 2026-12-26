@@ -96,10 +96,10 @@ inductive SeveralAxiom (I : Type) : Type
   /-- a common summand of the assistance values changes nothing -/
   | assistance
   /-- where no action lies above the target of the constraint, only differences of its levels count
-  -/
+  * `i`: the constraint whose level is shifted -/
   | below (i : I)
   /-- where no action lies below the target of the constraint, only differences of its levels count
-  -/
+  * `i`: the constraint whose level is shifted -/
   | above (i : I)
 
 /-- **What an axiom of the list says** of a rule at given targets.
@@ -125,6 +125,7 @@ def SeveralAxiom.Holds [DecidableEq I] (t : I → ℝ) (R : DataRule (ManyData I
 /-- **A positive monotone function whose quotients do not change under shifts on either side of
 `t`** is an exponential function on either side.
 
+* `hg`, `hm`: `∀ (u : ℝ), 0 < g u`; `Monotone g`
 * `g`: the function, `hg`: positive, `hm`: monotone
 * `t`: the target
 * `h1`: below `t` the quotients of values do not change under a common shift that stays below `t`

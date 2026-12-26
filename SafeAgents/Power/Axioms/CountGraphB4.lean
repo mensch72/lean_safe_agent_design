@@ -164,6 +164,7 @@ theorem chainModel_singletonDag : C.chainModel.SingletonDag := by
 
 /-- the expectation under the step law of a chain model is that under `C.next`.
 
+* `[AddCommMonoid V]`, `[Module ℝ V]`: the elements of `V` can be added; vectors with scalars
 * `St`: the states (implicit)
 * `[DecidableEq St]`: states are compared
 * `C`: the chain (implicit)

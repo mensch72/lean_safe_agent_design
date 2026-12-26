@@ -39,11 +39,15 @@ noncomputable abbrev tilt (e : Fin 3 → Ω) (a b : ℝ) : Menu Ω where
   law i y := a * sureOf (e i) y + b * ∑ k, sureOf (e k) y
 
 /-- each of the three numbers differs from the next. The argument is the number `k`; the result is
-the inequality. -/
+the inequality.
+
+* `k`: the outcome by its number -/
 theorem next_ne (k : Fin 3) : k ≠ k + 1 := by revert k; decide
 
 /-- the law of an option on the three outcomes.
 
+* `Ω`: the outcomes, at least two (implicit)
+* `he`: `Function.Injective e`
 * `e`: the outcomes (implicit), with `he`: they differ
 * `a`, `b`: as in `tilt`
 * `i`, `k`: the option, and the outcome by its number
@@ -60,6 +64,8 @@ theorem tilt_law {e : Fin 3 → Ω} (he : Function.Injective e) (a b : ℝ) (i k
 
 /-- every other outcome has the chance 0.
 
+* `Ω`: the outcomes, at least two (implicit)
+* `hy`: `y ∉ Set.range e`
 * `e`: the outcomes (implicit)
 * `a`, `b`: as in `tilt`
 * `i`: the option
@@ -74,6 +80,8 @@ theorem tilt_other {e : Fin 3 → Ω} (a b : ℝ) (i : Fin 3) {y : Ω} (hy : y �
 
 /-- the greatest chance of each of the three outcomes.
 
+* `Ω`: the outcomes, at least two (implicit)
+* `he`: `Function.Injective e`
 * `e`: the outcomes (implicit), with `he`: they differ
 * `a`, `b`: as in `tilt`
 * `k`: the outcome by its number
@@ -96,6 +104,8 @@ theorem tilt_reach {e : Fin 3 → Ω} (he : Function.Injective e) (a b : ℝ) (k
 
 /-- the greatest chance of every other outcome is 0.
 
+* `Ω`: the outcomes, at least two (implicit)
+* `hy`: `y ∉ Set.range e`
 * `e`: the outcomes (implicit)
 * `a`, `b`: as in `tilt`
 * `y`: an outcome (implicit), with `hy`: none of the three
@@ -110,6 +120,8 @@ theorem tilt_reach_other {e : Fin 3 → Ω} (a b : ℝ) {y : Ω} (hy : y ∉ Set
 /-- **the width of each of the three outcomes is the size of the tilt**, whatever its direction, and
 every other width is 0.
 
+* `Ω`: the outcomes, at least two (implicit)
+* `he`: `Function.Injective e`
 * `e`: the outcomes (implicit), with `he`: they differ
 * `a`, `b`: as in `tilt`
 
@@ -143,6 +155,9 @@ variable [Fintype Ω]
 
 /-- the options of such a menu are probability laws.
 
+* `Ω`: the outcomes, at least two (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `h0`, `h1`, `h2`, `he`: `0 ≤ b`; `0 ≤ a + b`; `a + 3 * b = 1`; `Function.Injective e`
 * `e`: the outcomes, with `he`: they differ
 * `a`, `b`: as in `tilt` (implicit), with `h0`, `h1`: no chance is negative, and `h2`: the chances
   add up to 1
@@ -169,6 +184,9 @@ theorem tilt_ok {e : Fin 3 → Ω} {a b : ℝ} (h0 : 0 ≤ b) (h1 : 0 ≤ a + b)
 
 /-- **with three or more outcomes the note's metric does not count only what the choice changes.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `h`, `hζ`, `hw`, `ht`: `2 < Fintype.card Ω`; `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y ∧
+  t y ≤ 1`
 * `Ω`: the outcomes, with `h`: at least three
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
@@ -215,6 +233,8 @@ theorem note_not_difference (h : 2 < Fintype.card Ω) {ζ : ℝ} (hζ : 0 < ζ) 
 /-- **The note's metric counts only what the choice changes exactly for two outcomes, `ζ = 1` and
 equal times.**
 
+* `[Fintype Ω]`, `[Nontrivial Ω]`: `Ω` is finite; `Ω` has at least two elements
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y ∧ t y ≤ 1`
 * `Ω`: the outcomes, at least two
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive

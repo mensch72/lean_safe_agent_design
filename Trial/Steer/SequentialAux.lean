@@ -25,6 +25,7 @@ variable {K α : Type} [LinearOrder K]
 
 /-- the maximum of a non-empty list is a member of the list.
 
+* `l`: the list
 * `K`: the values
 * `[LinearOrder K]`: the order that `max` reads
 * `d`: the value for the empty list (not used)
@@ -46,6 +47,7 @@ theorem maxD_mem (d : K) : ∀ l : List K, l ≠ [] → maxD d l ∈ l
 
 /-- the minimum of a non-empty list is a member of the list.
 
+* `l`: the list
 * `K`: the values
 * `[LinearOrder K]`: the order that `min` reads
 * `d`: the value for the empty list (not used)
@@ -67,6 +69,7 @@ theorem minD_mem (d : K) : ∀ l : List K, l ≠ [] → minD d l ∈ l
 
 /-- a member of a list is at most the maximum of the list.
 
+* `l`: the list
 * `K`: the values
 * `[LinearOrder K]`: the order that `max` reads
 * `d`: the value for the empty list (not used)
@@ -84,6 +87,8 @@ theorem le_maxD_of_mem (d : K) {x : K} : ∀ l : List K, x ∈ l → x ≤ maxD 
 
 /-- the fold of `min` is at most its start and every member.
 
+* `l`: the list
+* `i`: a number
 * `K`: the values
 * `[LinearOrder K]`: the order that `min` reads
 
@@ -101,6 +106,7 @@ theorem foldl_min_le_all :
 
 /-- the minimum of a list is at most every member.
 
+* `l`: the list
 * `K`: the values
 * `[LinearOrder K]`: the order that `min` reads
 * `d`: the value for the empty list (not used)
@@ -281,6 +287,7 @@ theorem expect_pos_of_isProb [Field K] [LinearOrder K] [IsStrictOrderedRing K] (
 
 /-- the expectation of a finite sum of integrands is the sum of the expectations.
 
+* `l`: a list
 * `K`: the scalars
 * `α`: the points
 * `β`: the indices of the sum
@@ -319,6 +326,7 @@ variable {C V : Type}
 
 /-- the sum over a `flatMap` is the iterated sum.
 
+* `l`: the list
 * `V`: the values
 * `α`, `β`: the points of the two lists
 * `[AddCommMonoid V]`: the sums of the values
@@ -336,6 +344,8 @@ theorem sum_map_flatMap {α β : Type} [AddCommMonoid V] (f : α → List β) (F
 
 /-- the members of `goalsOfLength cells k` are the lists of `k` listed cells.
 
+* `k`: the length
+* `g`: the list
 * `C`: the cells
 * `cells`: the list of the cells
 
@@ -406,6 +416,7 @@ theorem goalsUpTo_succ (cells : List C) (n : ℕ) :
 
 /-- **the sum over the goals of length at most `n + 1`**, by the first cell.
 
+* `n`: the horizon
 * `C`: the cells
 * `V`: the values
 * `[AddCommMonoid V]`: the sums of the values

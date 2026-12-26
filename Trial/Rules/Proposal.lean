@@ -151,6 +151,8 @@ variable (D : Proposal n St Ar Ah Γ Θ)
 /-- **The expected value of `f` at the next state**, `E[f(s')|s,a]`: the humans are predicted by the
 joint law of the model.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `f`: the function of the state
 * `s`: the present state
@@ -163,6 +165,8 @@ noncomputable def after (f : St → ℝ) (s : St) (a : Ar) : ℝ :=
 /-- **The utility that is still to come** for a principal of one type, if the robot follows `π`: 0
 at the end; before, the expected gain on landing plus `discount` times the utility from there.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `π`: the robot's policy
 * `θ`: the type; the humans play `D.given θ`
@@ -176,6 +180,8 @@ noncomputable def utility (π : St → FinDist ℝ Ar) (θ : Θ) : St → ℝ :=
 /-- **`Q(s,a)`, the assistance value**: the expected long-term utility of the principal after the
 action, under the robot's belief about the type, given the later choices of the robot.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `π`: the robot's policy; only the later choices are read
 * `s`: the state
@@ -190,6 +196,8 @@ noncomputable def assist (π : St → FinDist ℝ Ar) (s : St) (a : Ar) : ℝ :=
 for the present goal at the next state. It is the discounted probability with which the principal
 reaches the goal, if they pursue it and the robot goes on with its later choices.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `π`: the robot's policy; only the later choices are read
 * `s`: the state
@@ -202,6 +210,9 @@ noncomputable def reach (π : St → FinDist ℝ Ar) (s : St) (a : Ar) : ℝ :=
 
 /-- **The joint law in which the overseer plays `x`**; the others play as the model says.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `s`: the state
 * `D`: the data
 * `x`: the overseer's action
 
@@ -213,6 +224,8 @@ noncomputable def overruled (x : Ah) (s : St) : FinDist ℝ (List Ah) :=
 strategies, that the play does not end in the cell. At each state the overseer picks the best action
 for this, while the robot follows `π`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `c`: the cell, a set of end states
 * `π`: the robot's policy
@@ -228,6 +241,8 @@ capabilities `q_c` to prevent the cells (`Steerability.deficit`, ruling 91). It 
 can be prevented for sure. A capability below `ε` counts as `ε`, so that a cell that cannot be
 prevented at all costs much and not nothing.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `κ`: the exponent, `1/ζ'` of the steerability note
 * `ε`: the floor of the capabilities, a small positive number
@@ -240,6 +255,8 @@ noncomputable def unprevented (κ : ℕ) (ε : ℝ) (π : St → FinDist ℝ Ar)
 
 /-- **The least probability of harm that the robot can still reach** by its later choices.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 
 The result is a function of the state: 1 or 0 at the end, before the least value over the robot's
@@ -250,6 +267,8 @@ noncomputable def leastHarm : St → ℝ :=
 
 /-- **The probability of harm if the robot follows `π`.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `π`: the robot's policy
 
@@ -261,6 +280,8 @@ noncomputable def harmChance (π : St → FinDist ℝ Ar) : St → ℝ :=
 /-- **Contribution to harm, first reading**: by how much the action raises the least probability of
 harm that the robot can still reach.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * the unnamed policy is not read
 * `s`: the state
@@ -273,6 +294,8 @@ noncomputable def harmLeast (_ : St → FinDist ℝ Ar) (s : St) (a : Ar) : ℝ 
 /-- **Contribution to harm, second reading**: how much more likely harm is after the action than
 after the best action at this state, given what the robot will really do later.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `π`: the robot's policy; only the later choices are read
 * `s`: the state
@@ -328,6 +351,9 @@ variable (D : Proposal n St Ar Ah Γ Θ)
 /-- **The policy of a behaviour**: at a state that is not terminal, the law that the behaviour
 gives; at a terminal state, where nothing is chosen, the uniform law.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `s`: the state
 * `D`: the data
 * `p`: the behaviour: a probability for every state and action
 
@@ -338,6 +364,8 @@ noncomputable def policy (p : St → Ar → ℝ) (s : St) : FinDist ℝ Ar :=
 
 /-- **The score of an action**, the exponent of the proposed rule.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `b`: how strongly each part counts
 * `v`: the versions of the quantities
@@ -358,6 +386,8 @@ noncomputable def score (b : Strengths) (v : Versions St Ar) (π : St → FinDis
 menu with a probability proportional to `exp` of the score. The score reads the behaviour itself:
 the later choices, and in some versions the present one. So this is an equation for the behaviour.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `b`: how strongly each part counts
 * `v`: the versions of the quantities

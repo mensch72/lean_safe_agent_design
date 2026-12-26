@@ -32,6 +32,7 @@ variable {H A Ar ι : Type} {St : ι → Type}
 
 /-- a chance as a factor of a mixture of random durations.
 
+* `hc`: `0 ≤ c`
 * `c`: the chance (implicit), with `hc`: it is not negative
 * `μ`: the mixture
 
@@ -56,6 +57,7 @@ theorem mixLaw_single (c : ℝ) (d : RandTime) :
 
 /-- **Every law of a wait is a chance of a random duration.**
 
+* `h`: `IsTimeLaw μ`
 * `μ`: the law (implicit), with `h`: it is one
 
 The result is a chance `p` and a random duration `d` with `μ = p · law of d`. -/
@@ -86,6 +88,7 @@ noncomputable def WayDatum.withTimes (g : ℝ → RandTime) (e : WayDatum) : Tim
 
 /-- **Every list of good data comes from a list with sure durations.**
 
+* `hm`: `∀ e ∈ m, e.Good ∧ (e.act = 1 ∨ ∃ a, ψ a = e.act)`
 * `A`: the actions of the players (implicit)
 * `ψ`: their weights (implicit)
 * `m`: the data, with `hm`: they are good, and each action has the weight 1 or one given by `ψ`
@@ -139,6 +142,7 @@ theorem Hierarchy.settle_mapDur {D D' : Type} (Hy : Hierarchy ℝ D H A Ar ι St
 
 /-- **The data of a hierarchy with random durations in place of the sure ones.**
 
+* `hC`: `CountClass ι St Hy Vbar`
 * `H`, `A`, `Ar`, `ι`, `St`: the players, the actions, the models and their states (implicit)
 * `Hy`: the hierarchy with sure durations (implicit), with `hC`: it is in the class
 * `Vbar`: the counts at the edge (implicit)
@@ -166,6 +170,9 @@ theorem Hierarchy.timeData_mapDur {Hy : Hierarchy ℝ ℝ H A Ar ι St} {Vbar : 
 
 /-- **Every finite list of good data occurs** at a situation of a hierarchy with random durations.
 
+* `[Nonempty Ar]`, `[Nonempty H]`: `Ar` is not empty; `H` is not empty
+* `hp`, `hψ`, `hm`: `0 < p₀`; `∀ (a : A), 0 < ψ a`; `∀ e ∈ m, e.Good ∧ (e.act = 1 ∨ ∃ a, ψ a =
+  e.act)`
 * `H`: the players; `[Nonempty H]`: there is one
 * `A`, `Ar`: the actions (implicit); `[Nonempty Ar]`: the robot has an action
 * `p₀`: the yardstick (implicit), with `hp`: it is positive
@@ -198,6 +205,8 @@ theorem exists_timeData [Nonempty Ar] (H : Type) [Nonempty H] {p₀ : ℝ} (hp :
 
 /-- the hierarchy of one move is in the class.
 
+* `hw`, `h`: `∀ (h : H), 0 < w h`; `WholeLow.IsMoveLaw lam`
+* `hV`: `∀ (h : H) (s : Sit Unit fun x ↦ Option ↥lam.support), 1 ≤ Vbar h s`
 * `H`, `A`, `Ar`: the players and the actions (implicit)
 * `w`: the numbers of humans (implicit), with `hw`: they are positive
 * `ar`: the action of the robot
@@ -215,6 +224,7 @@ theorem oneMove_timeClass {w : H → ℝ} (hw : ∀ h, 0 < w h) (ar : Ar)
 /-- **Every profile occurs** at the edge of a hierarchy with random durations, if the power of one
 player is `(1/ζ) log₂` of the count.
 
+* `hζ`, `hm`: `0 < ζ`; `WholeAgg.IsProfile m`
 * `A`, `Ar`: the actions of the players and of the robot (the second implicit)
 * `ar`: an action of the robot
 * `ζ`: the exponent (implicit), with `hζ`: it is positive
@@ -289,6 +299,7 @@ noncomputable def timeSolve (Hy : Hierarchy ℝ RandTime H A Ar ι St) (p₀ : �
 
 /-- **Every function of the data gives a count** on hierarchies with lawful ranks.
 
+* `hl`: `Hy.Lawful`
 * `H`, `A`, `Ar`, `ι`, `St`: the players, the actions, the models and their states (implicit)
 * `Hy`: the hierarchy (implicit), with `hl`: its ranks are lawful
 * `p₀`: the yardstick

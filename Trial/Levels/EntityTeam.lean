@@ -44,6 +44,7 @@ variable {Γ : Type} [Fintype Γ]
 
 /-- **The count of goals for given capabilities**: `∑_g μ_g^(1−ζ) C_g^ζ`.
 
+* `[Fintype Γ]`: `Γ` is finite
 * `Γ`: the goals (implicit), finitely many
 * `ζ`: the exponent of capabilities
 * `v`: the volumes of the goals
@@ -54,6 +55,7 @@ noncomputable def countFrom (ζ : ℝ) (v C : Γ → ℝ) : ℝ := ∑ g, v g ^ 
 
 /-- **Individual power for given capabilities**: `(1/ζ) log₂` of the count.
 
+* `[Fintype Γ]`: `Γ` is finite
 * `Γ`: the goals (implicit), finitely many
 * `ζ`: the exponent of capabilities
 * `v`: the volumes of the goals
@@ -64,6 +66,8 @@ noncomputable def powerFrom (ζ : ℝ) (v C : Γ → ℝ) : ℝ := 1 / ζ * Real
 
 /-- the power of a menu is that of its capabilities.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `M`: the menu
 * `Ω`: the outcomes (implicit), finitely many
 * `ζ`: the exponent of capabilities
 * `G`: the goals, `M`: the menu
@@ -76,6 +80,10 @@ variable {ζ : ℝ} {v C C' : Γ → ℝ}
 
 /-- more capability for every goal is at least as much power.
 
+* `Γ`: the goals (implicit)
+* `[Fintype Γ]`: `Γ` is finite
+* `hζ`, `hv`, `h0`, `h`: `0 < ζ`; `∀ (g : Γ), 0 < v g`; `∀ (g : Γ), 0 ≤ C g`; `∀ (g : Γ), C g ≤ C'
+  g`
 * `ζ`: the exponent (implicit), `hζ`: positive
 * `v`: the volumes (implicit), `hv`: positive
 * `C`, `C'`: the capabilities (implicit), `h0`: those of the first are not negative, `h`: they are
@@ -91,6 +99,8 @@ theorem powerFrom_le (hζ : 0 < ζ) (hv : ∀ g, 0 < v g) (h0 : ∀ g, 0 ≤ C g
 
 /-- with at most the capabilities of another, equal power means equal capabilities.
 
+* `Γ`: the goals (implicit)
+* `[Fintype Γ]`: `Γ` is finite
 * `ζ`, `hζ`, `v`, `hv`, `C`, `C'`, `h0`, `h`, `hpos`: as in `powerFrom_le`
 
 The result is the equivalence. -/
@@ -112,6 +122,9 @@ variable {I : Type} [Fintype I] [Nonempty I]
 /-- **The one value is at most a power that no member exceeds**, and it is equal to it exactly if
 all members have this power.
 
+* `I`: the members (implicit)
+* `[Fintype I]`, `[Nonempty I]`: `I` is finite; `I` is not empty
+* `hξ`, `hω`, `h`: `0 < ξ`; `∀ (i : I), 0 < ω i`; `∀ (i : I), x i ≤ b`
 * `ξ`: the exponent over the humans (implicit), `hξ`: positive
 * `ω`: the numbers of humans of the members (implicit), `hω`: positive
 * `x`: the powers of the members (implicit)
@@ -153,6 +166,10 @@ theorem oneValue_players_le {ξ : ℝ} (hξ : 0 < ξ) {ω : I → ℝ} (hω : �
 most the power of that player, and it is equal to it exactly if every member has all capabilities of
 that player.
 
+* `Γ`, `I`: the goals, the members (implicit)
+* `[Fintype Γ]`, `[Fintype I]`, `[Nonempty I]`: `Γ` is finite; `I` is finite; `I` is not empty
+* `hξ`, `hζ`, `hv`, `hω`: `0 < ξ`; `0 < ζ`; `∀ (g : Γ), 0 < v g`; `∀ (i : I), 0 < ω i`
+* `h0`, `h`: `∀ (i : I) (g : Γ), 0 ≤ c i g`; `∀ (i : I) (g : Γ), c i g ≤ C g`
 * `ξ`: the exponent over the humans (implicit), `hξ`: positive
 * `ζ`: the exponent of capabilities (implicit), `hζ`: positive
 * `v`: the volumes (implicit), `hv`: positive
@@ -214,6 +231,8 @@ instance (T : Team I Ω) : Nonempty T.Joint := ⟨T.asOne fun _ => Classical.arb
 
 /-- every plan of the group as one has a probability law on the outcomes.
 
+* `I`, `Ω`: the members, the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `T`: the team
 
 The result is a proposition. -/
@@ -221,6 +240,7 @@ def Ok [Fintype Ω] (T : Team I Ω) : Prop := ∀ j, (∀ ω, 0 ≤ T.law j ω) 
 
 /-- **The menu of the group as one.**
 
+* `I`, `Ω`: the members, the outcomes (implicit)
 * `T`: the team
 
 The result is the menu on the outcomes whose options are the plans of the group as one. -/
@@ -232,6 +252,8 @@ variable [Fintype I] [DecidableEq I]
 
 /-- **What the members can bring about together**, each with its own plan.
 
+* `I`, `Ω`: the members, the outcomes (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `T`: the team
 
 The result is the menu on the outcomes whose options are the tuples of the members' plans. -/
@@ -241,6 +263,8 @@ def tuples (T : Team I Ω) : Menu Ω where
 
 /-- **What one member can bring about** against the believed behaviour of the others.
 
+* `I`, `Ω`: the members, the outcomes (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `T`: the team
 * `i`: the member
 * `b`: the believed probability of each tuple of plans; the entry of `i` itself is not used
@@ -253,6 +277,9 @@ noncomputable def member (T : Team I Ω) (i : I) (b : (∀ j, T.Plan j) → ℝ)
 /-- **The chance that one member can be sure of**, whatever the others do: the best over its plans
 of the least chance over the plans of the others.
 
+* `I`: the members (implicit)
+* `[Fintype I]`, `[DecidableEq I]`, `[Fintype Ω]`: `I` is finite; equality in `I` can be decided;
+  `Ω` is finite
 * `Ω`: the outcomes, finitely many
 * `T`: the team
 * `i`: the member
@@ -266,6 +293,8 @@ noncomputable def sure [Fintype Ω] (T : Team I Ω) (i : I) (u : Ω → ℝ) : �
 
 /-- a believed behaviour is a probability law on the tuples of plans.
 
+* `I`, `Ω`: the members, the outcomes (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `T`: the team
 * `b`: the believed probabilities
 
@@ -276,6 +305,10 @@ variable [Fintype Ω] {T : Team I Ω}
 
 /-- the menus of a team are proper.
 
+* `I`, `Ω`: the members, the outcomes (implicit)
+* `[Fintype I]`, `[DecidableEq I]`, `[Fintype Ω]`: `I` is finite; equality in `I` can be decided;
+  `Ω` is finite
+* `hT`: `T.Ok`
 * `T`: the team (implicit), `hT`: its plans have probability laws
 
 The result: so have the options of the menus of the group as one, of all tuples, and of each member
@@ -291,6 +324,9 @@ theorem Ok.menus (hT : T.Ok) : T.group.Ok ∧ T.tuples.Ok ∧
 omit [Fintype Ω] in
 /-- a member against a believed behaviour draws one of the tuples.
 
+* `I`, `Ω`: the members, the outcomes (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `hb`: `T.IsBelief b`
 * `T`: the team (implicit)
 * `i`: the member
 * `b`: the believed behaviour (implicit), `hb`: a probability law
@@ -330,6 +366,10 @@ theorem member_within (i : I) {b : (∀ j, T.Plan j) → ℝ} (hb : T.IsBelief b
 
 /-- **The chain of capabilities.**
 
+* `I`, `Ω`: the members, the outcomes (implicit)
+* `[Fintype I]`, `[DecidableEq I]`, `[Fintype Ω]`: `I` is finite; equality in `I` can be decided;
+  `Ω` is finite
+* `hb`: `T.IsBelief b`
 * `T`: the team (implicit)
 * `i`: the member
 * `b`: a believed behaviour of the others (implicit), `hb`: a probability law
@@ -357,6 +397,10 @@ theorem chain (i : I) {b : (∀ j, T.Plan j) → ℝ} (hb : T.IsBelief b) (u : �
 
 /-- what a member can be sure of is not negative.
 
+* `I`, `Ω`: the members, the outcomes (implicit)
+* `[Fintype I]`, `[DecidableEq I]`, `[Fintype Ω]`: `I` is finite; equality in `I` can be decided;
+  `Ω` is finite
+* `hT`, `hu`: `T.Ok`; `∀ (ω : Ω), 0 ≤ u ω`
 * `T`: the team (implicit), `hT`: its plans have probability laws
 * `i`: the member
 * `u`: the degree to which each outcome attains the goal (implicit), `hu`: not negative
@@ -375,6 +419,11 @@ variable [Nonempty I] {ξ ζ : ℝ} {G : Goals Ω}
 /-- **The power of the group as one is an upper bound of the right value**, and it is the right
 value exactly if every member alone attains every goal as well as the group as one.
 
+* `I`, `Ω`: the members, the outcomes (implicit)
+* `[Fintype I]`, `[DecidableEq I]`, `[Fintype Ω]`, `[Nonempty I]`: `I` is finite; equality in `I`
+  can be decided; `Ω` is finite; `I` is not empty
+* `hT`, `hξ`, `hζ`, `hG`: `T.Ok`; `0 < ξ`; `0 < ζ`; `G.Ok`
+* `hS`, `hω`, `hb`: `G.Stays`; `∀ (i : I), 0 < ω i`; `∀ (i : I), T.IsBelief (b i)`
 * `T`: the team (implicit), `hT`: its plans have probability laws
 * `ξ`: the exponent over the humans (implicit), `hξ`: positive
 * `ζ`: the exponent of capabilities (implicit), `hζ`: positive
@@ -396,6 +445,10 @@ theorem oneValue_le (hT : T.Ok) (hξ : 0 < ξ) (hζ : 0 < ζ) (hG : G.Ok) (hS : 
 
 /-- **What the members can be sure of alone is a lower bound of the right value.**
 
+* `I`, `Ω`: the members, the outcomes (implicit)
+* `[Fintype I]`, `[DecidableEq I]`, `[Fintype Ω]`, `[Nonempty I]`: `I` is finite; equality in `I`
+  can be decided; `Ω` is finite; `I` is not empty
+* `h`: `∀ (i : I), c ≤ Entity.powerFrom ζ G.vol fun g ↦ T.sure i (G.util g)`
 * `T`, `hT`, `ξ`, `hξ`, `ζ`, `hζ`, `G`, `hG`, `ω`, `hω`, `b`, `hb`: as in `Team.oneValue_le`
 * `c`: a number (implicit), `h`: every member has at least this power from the chances that it can
   be sure of

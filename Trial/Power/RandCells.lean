@@ -28,6 +28,7 @@ variable {n : ℕ} {g : ℝ → Fin n} {c : Fin n → ℝ} {m : Measure ℝ}
 
 /-- **The law of a time after sorting it into finitely many cells.**
 
+* `n`: the grid (implicit)
 * `g`: the cell of a time
 * `c`: the value that stands for a cell
 * `m`: the law of the time
@@ -38,6 +39,10 @@ noncomputable def cellLaw (g : ℝ → Fin n) (c : Fin n → ℝ) (m : Measure �
 
 /-- a weight of the law of the cells is not negative.
 
+* `n`: the grid (implicit)
+* `g`: the cell of a time (implicit)
+* `c`: the value that stands for a cell (implicit)
+* `m`: the law of the time (implicit)
 * `d`: a time
 
 The result is `0 ≤ cellLaw g c m d`. -/
@@ -51,6 +56,10 @@ theorem cellLaw_nonneg (d : ℝ) : 0 ≤ cellLaw g c m d := by
 
 /-- the expectation under the law of the cells.
 
+* `n`: the grid (implicit)
+* `g`: the cell of a time (implicit)
+* `c`: the value that stands for a cell (implicit)
+* `m`: the law of the time (implicit)
 * `f`: the function of the time
 
 The result is the sum over the cells. -/
@@ -70,6 +79,11 @@ theorem expect_cellLaw (f : ℝ → ℝ) :
 
 /-- **The law of the cells is the law of `c (g t)`.**
 
+* `n`: the grid (implicit)
+* `[MeasureTheory.IsFiniteMeasure m]`: the measure is finite
+* `g`: the cell of a time (implicit)
+* `c`: the value that stands for a cell (implicit)
+* `m`: the law of the time (implicit)
 * `hg`: `g` is measurable
 
 The result is `lawMeasure (cellLaw g c m) = m.map (c ∘ g)`. -/
@@ -88,6 +102,10 @@ theorem lawMeasure_cellLaw [IsFiniteMeasure m] (hg : Measurable g) :
 
 /-- the law of the cells is the law of a wait.
 
+* `n`: the grid (implicit)
+* `g`: the cell of a time (implicit)
+* `c`: the value that stands for a cell (implicit)
+* `m`: the law of the time (implicit)
 * `h`: the law of the time is one
 * `hg`: `g` is measurable
 * `hc`: no cell stands for a negative time
@@ -116,6 +134,10 @@ theorem isWaitLaw_cellLaw (h : IsTimeLaw m) (hg : Measurable g) (hc : ∀ i, 0 �
 
 /-- the expectation under the law of the cells as an integral.
 
+* `n`: the grid (implicit)
+* `g`: the cell of a time (implicit)
+* `c`: the value that stands for a cell (implicit)
+* `m`: the law of the time (implicit)
 * `h`: the law of the time is a law of a wait
 * `hg`: `g` is measurable
 * `f`: the function of the time
@@ -245,6 +267,7 @@ noncomputable def lateLaw (n : ℕ) (m : Measure ℝ) : Meas ℝ ℝ :=
 
 /-- the sooner law is a law of a wait.
 
+* `m`: the law of the time (implicit)
 * `h`: `m` is one
 * `n`: the grid
 
@@ -254,6 +277,7 @@ theorem isWaitLaw_soonLaw (h : IsTimeLaw m) (n : ℕ) : IsWaitLaw (soonLaw n m) 
 
 /-- the later law is a law of a wait.
 
+* `m`: the law of the time (implicit)
 * `h`: `m` is one
 * `n`: the grid
 
@@ -264,6 +288,7 @@ theorem isWaitLaw_lateLaw (h : IsTimeLaw m) (n : ℕ) : IsWaitLaw (lateLaw n m) 
 
 /-- the sooner law is sooner.
 
+* `m`: the law of the time (implicit)
 * `h`: `m` is a law of a wait
 * `n`: the grid
 * `t`: a time
@@ -280,6 +305,7 @@ theorem le_soonLaw (h : IsTimeLaw m) (n : ℕ) (t : ℝ) :
 
 /-- the later law is later.
 
+* `m`: the law of the time (implicit)
 * `h`: `m` is a law of a wait
 * `n`: the grid
 * `t`: a time
@@ -304,6 +330,8 @@ theorem continuous_discExp (ω : ℝ) : Continuous (discExp ω) :=
 
 /-- the discounted probabilities of the sooner laws converge.
 
+* `m`: the law of the time (implicit)
+* `ω`: the discount rate (implicit)
 * `h`: `m` is a law of a wait
 * `hω`: the discount rate `ω` is not negative
 
@@ -323,6 +351,8 @@ theorem tendsto_soonLaw (h : IsTimeLaw m) (hω : 0 ≤ ω) :
 
 /-- the discounted probabilities of the later laws converge.
 
+* `m`: the law of the time (implicit)
+* `ω`: the discount rate (implicit)
 * `h`: `m` is a law of a wait
 * `hω`: the discount rate `ω` is not negative
 

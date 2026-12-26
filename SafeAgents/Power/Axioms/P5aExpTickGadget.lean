@@ -37,9 +37,15 @@ events of the duration 1 are left on the branch `b`.
 
 The result is the type of the states; its constructors are below. -/
 inductive St (ι : Type) : Type
-  /-- the root `l` -/
+  /-- the root `l`
+
+  * `l`: the root -/
   | root (l : Bool)
-  /-- the state of the branch `b` below the root `l` with `m` events left; terminal for `m = 0` -/
+  /-- the state of the branch `b` below the root `l` with `m` events left; terminal for `m = 0`
+
+  * `l`: the root
+  * `b`: the branch
+  * `m`: a natural number -/
   | node (l : Bool) (b : ι) (m : ℕ)
   deriving DecidableEq
 

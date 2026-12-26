@@ -92,6 +92,7 @@ variable [Field K] [LinearOrder K] [DecidableEq X] {H : HumanModel S F X X K}
 omit [LinearOrder K] in
 /-- the capability for the goal `{x}` at `x` is 1.
 
+* `[Field K]`, `[DecidableEq X]`: `K` is a field; equality in `X` can be decided
 * `S`, `X`, `K`, `F`: the signature, the states, the scalars and the goal families of the record
 * `H`, `W`, `w`, `π`, `h`: the record, the world model, the weight of every move, the profile of the
   own movers and the human (implicit)
@@ -103,6 +104,8 @@ theorem HumanModel.stateCap_self (x : X) : H.stateCap W.toEventGameForm w π h x
 
 /-- a state reached from `x₀` has positive importance, if these states have the importance `p₀ > 0`.
 
+* `[Field K]`, `[LinearOrder K]`, `[DecidableEq X]`: `K` is a field; `K` is linearly ordered;
+  equality in `X` can be decided
 * `S`, `X`, `K`: the signature, the states and the scalars
 * `W`, `p₀`, `x₀`: the world model, the reference mass and the start (implicit)
 * `hp₀`: `0 < p₀`
@@ -120,6 +123,8 @@ theorem WorldModel.mem_posStates_of_reach (hp₀ : 0 < p₀)
 importance: for `x` reached from `x₀` and `s ≠ x`, `C({s})(x) = ∑_a q_s(a | x) C({s})(a)`, with
 `q_s` the kernel to the next waypoint while `h` aims at `s`.
 
+* `[Field K]`, `[LinearOrder K]`, `[DecidableEq X]`: `K` is a field; `K` is linearly ordered;
+  equality in `X` can be decided
 * `S`, `X`, `K`, `F`: the signature, the states, the scalars and the goal families of the record
 * `H`, `W`, `w`, `π`, `h`, `p₀`, `x₀`: the record, the world model, the weight of every move, the
   profile of the own movers, the human, the reference mass and the start (implicit)
@@ -151,6 +156,7 @@ theorem HumanModel.stateCap_step (hp₀ : 0 < p₀) (hG : W.toEventGameForm.Rank
 omit [LinearOrder K] in
 /-- **At most one term of the step is not 0**, on a tree.
 
+* `[Field K]`, `[DecidableEq X]`: `K` is a field; equality in `X` can be decided
 * `S`, `X`, `K`, `F`: the signature, the states, the scalars and the goal families of the record
 * `H`, `W`, `w`, `π`, `h`, `x₀`: as in `HumanModel.stateCap_step` (implicit)
 * `hG`: the rank law
@@ -179,6 +185,8 @@ theorem HumanModel.stateCap_step_unique (hG : W.toEventGameForm.RankLaw)
 /-- the capabilities for the state goals satisfy a predicate that holds at 0, at 1, at products and
 at the step capabilities, on a tree under Assumption T.
 
+* `[Field K]`, `[LinearOrder K]`, `[DecidableEq X]`: `K` is a field; `K` is linearly ordered;
+  equality in `X` can be decided
 * `S`, `X`, `K`, `F`: the signature, the states, the scalars and the goal families of the record
 * `H`, `W`, `w`, `π`, `h`, `p₀`, `x₀`: as in `HumanModel.stateCap_step` (implicit)
 * `hp₀`, `hG`, `hσ`, `hT`: as in `HumanModel.stateCap_step_unique`, with `0 < p₀`
@@ -233,6 +241,8 @@ weighted trajectory count is `∑_s κ(Ψ({s})/p₀, C_h({s})(x))` over the stat
 importance, with the boundary values 0.  `κ` must be 0 at the capability 0, 1 at `(1, 1)`, and
 multiplicative in the capability at the volume 1 where `Q` holds.
 
+* `hp₀`, `hQ0`, `hQ1`, `hQm`: `0 < p₀`; `Q 0`; `Q 1`; `∀ (a b : K), Q a → Q b → Q (a * b)`
+* `hQq`: `∀ (x a : X), Q (H.aimStep (W.toEventGameForm (WaitLaw K)) w π h x a)`
 * `S`, `X`, `K`, `F`: the signature, the states, the scalars and the goal families of the record
 * `[Field K]`, `[LinearOrder K]`, `[DecidableEq X]`: the scalars with an order, and decidable
   equality of states

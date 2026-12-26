@@ -389,6 +389,10 @@ theorem moveLaw_eq [Semiring K] (h : G.RelabelledAlong ρ f G') {σ : StatePolic
 and state policies and data of the metric that agree at a move and its image, the values agree
 at a state and its image.
 
+* `hσ`, `hw`, `hcm`, `hκ`: `StatePolicy.RelabelledAlong ρ f σ σ'`; `∀ (m : Move S X), w' (Move.map
+  (⇑ρ.E) (⇑ρ.A) (⇑f) m) = w m`; `∀ (m : Move S X), cm' (Move.map (⇑ρ.E) (⇑ρ.A) (⇑f) m) = cm m`; `∀
+  (m : Move S X), κ' (Move.map (⇑ρ.E) (⇑ρ.A) (⇑f) m) = κ m`
+* `hcont`: `∀ (x : X), cont' (f x) = cont x`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states, the scalars and the laws of waiting
   times
 * `V`: the values
@@ -419,6 +423,8 @@ theorem linValue_eq {V : Type} [Semiring K] [AddCommMonoid V] [Module K V]
 that agree at a move and its image, and goals and boundary values that agree at a state and its
 image, the goal-attainment capabilities agree at a state and its image.
 
+* `hσ`, `hw`, `hg`, `hcont`: `StatePolicy.RelabelledAlong ρ f σ σ'`; `∀ (m : Move S X), w' (Move.map
+  (⇑ρ.E) (⇑ρ.A) (⇑f) m) = w m`; `∀ (x : X), g' (f x) = g x`; `∀ (x : X), cont' (f x) = cont x`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states, the scalars and the laws of waiting
   times
 * `[Semiring K]`: the scalars form a semiring
@@ -444,6 +450,7 @@ theorem gac_eq [Semiring K] (h : G.RelabelledAlong ρ f G') {σ : StatePolicy S 
 /-- **GAC with the weights of the waits is invariant under relabelling**: the case of `gac_eq`
 in which both weights are read from the laws of the waits by one function `δ`.
 
+* `hσ`, `hg`: `StatePolicy.RelabelledAlong ρ f σ σ'`; `∀ (x : X), g' (f x) = g x`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states, the scalars and the laws of waiting
   times
 * `[Semiring K]`: the scalars form a semiring

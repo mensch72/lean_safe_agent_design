@@ -140,6 +140,8 @@ theorem hist_value_eq {G : EventGameForm S X K D} (P : SetSpec G V) (contV : X â
 /-- **soundness of history-dependent policies**: the value at `(x, h)` lies in the feasibility set
 of `x`, for every state and every history.
 
+* `x`: the state
+* `h`: an element of `List (Move S X)`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
 * `V`: the vectors of values
 * `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`, `[IsStrictOrderedRing K]`: the
@@ -196,6 +198,8 @@ theorem hist_value_mem_feas [IsStrictOrderedRing K] [WaitWF D] {G : EventGameFor
 /-- **locality in the history**: two history-dependent policies that agree at every extension of
 `h` have the same value at `(x, h)`.
 
+* `x`: the state
+* `h`: an element of `List (Move S X)`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
 * `V`: the vectors of values
 * `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`: the ordered field of the
@@ -240,6 +244,9 @@ rank: the point is split over the draws, the actions and the landing states (the
 entries that list the same draw, action or landing state are merged by convexity), and the
 policies of the landing states are glued along the appended move.
 
+* `x`: the state
+* `hâ‚€`: an element of `List (Move S X)`
+* `u`: a value
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
 * `V`: the vectors of values
 * `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`, `[IsStrictOrderedRing K]`: the

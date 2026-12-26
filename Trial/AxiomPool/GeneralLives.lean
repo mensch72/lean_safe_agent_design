@@ -70,6 +70,7 @@ def AxiomTransferLivesChance (L : LongMetric) : Prop :=
 
 /-- the axiom with chance implies the one without.
 
+* `h`: `Pool.AxiomTransferLivesChance L`
 * `L`: the metric (implicit), `h`: the axiom with chance
 
 The result is `AxiomTransferLives L`. -/
@@ -109,6 +110,7 @@ theorem tch_transferLivesChance (p : Exps) : AxiomTransferLivesChance (timeChanc
 
 /-- a common shift of all lives passes through a metric that is by moments.
 
+* `hm`: `Pool.Peopled m`
 * `L`, `ξ`, `ζ`, `μ`: the metric, the exponents and the world (implicit)
 * `h`: the metric is by moments there
 * `hξ`, `hζ`: the exponents are positive
@@ -217,6 +219,7 @@ def AxiomWeakPastChance (L : LongMetric) : Prop := ∀ (S : Type) (μ : Prospect
 
 /-- the axiom with chance implies the one without.
 
+* `h`: `Pool.AxiomWeakPastChance L`
 * `L`: the metric (implicit), `h`: the axiom with chance
 * `hL`: the metric reads the situations only through the lives
 
@@ -254,6 +257,7 @@ def AxiomCrossNotBetterChance (L : LongMetric) : Prop :=
 
 /-- the axiom with chance implies the one without.
 
+* `h`: `Pool.AxiomCrossNotBetterChance L`
 * `L`: the metric (implicit), `h`: the axiom with chance
 
 The result is `AxiomCrossNotBetter L`. -/
@@ -262,6 +266,7 @@ theorem AxiomCrossNotBetterChance.sure (h : AxiomCrossNotBetterChance L) : Axiom
 
 /-- the order of two groups of the same size does not matter.
 
+* `S`: the situations (implicit)
 * `ω`, `x`, `y`, `m`: the size, the lives of the two groups, and the others
 
 The result is the equation. -/
@@ -272,6 +277,7 @@ theorem duo_swap (ω : ℝ) (x y : S → ℝ) (m : Population (S → ℝ)) : duo
 traders have the stronger past, and the others the weaker one; the trade against others gives the
 stronger later life to the traders, the trade against their own future gives it to the others.
 
+* `h`: `Pool.AxiomWeakPastChance L`
 * `L`: the metric (implicit), `h`: the axiom on a weak past
 
 The result is `AxiomCrossNotBetterChance L`. -/
@@ -293,6 +299,8 @@ theorem AxiomWeakPastChance.crossNotBetter (h : AxiomWeakPastChance L) :
 /-- **Further apart is not less, for a power with an exponent of at least 1**; the outer pair may
 also have the larger sum.
 
+* `b`, `c`: a number (implicit)
+* `hq`: `1 ≤ q`
 * `q`: the exponent (implicit), `hq`: at least 1
 * `a`, `d`: the outer pair, `b`, `c`: the inner pair (implicit)
 * `ha`: `a` is not negative
@@ -319,6 +327,7 @@ together the same discounted powerlessness as those of the first, `x` and `y`, o
 `x'` has the least of all four. Then both orders over the time of lives do not rank the second pair
 higher if their exponents rise.
 
+* `S`: the situations (implicit)
 * `p`: the numbers
 * `μ`, `hμ`: the prospect (implicit), a probability law without negative times
 * `ω`, `hω`: how many live in each group (implicit), a positive number
@@ -465,6 +474,7 @@ theorem AxiomExistenceLives.same {L' : LongMetric} (h : AxiomExistenceLives L) (
 /-- **Whether the others exist does not matter; so it does not matter which lives they have**: the
 comparison beside `f` and the one beside `f'` are both the comparison without the others.
 
+* `h`: `Pool.AxiomExistenceLives L`
 * `L`: the metric (implicit), `h`: existence independence for whole lives
 
 The result is `AxiomUnconcerned L`. -/
@@ -484,6 +494,7 @@ noncomputable def momentOf (L : LongMetric) : Version :=
 
 /-- **Existence independence for whole lives implies the axiom for one moment.**
 
+* `h`: `Pool.AxiomExistenceLives L`
 * `L`: the metric (implicit), `h`: existence independence for whole lives
 
 The result is `AxiomExistence` for the metric read at one moment. -/

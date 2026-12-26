@@ -139,6 +139,18 @@ state.
 
 * all arguments: as in `EventGameForm.optStaged`
 
+* `X`, `K`, `D`: the coarse states; the scalars, which are also the values; the laws of waiting
+  times (implicit)
+* `[Semiring K]`, `[LinearOrder K]`: `K` is a semiring; `K` is linearly ordered
+* `S`: the signature of the coarse model (implicit)
+* `G`: the game form
+* `σ`: the state policy of the movers that do not optimise (chance, believed behaviour, the option
+  profile under study)
+* `bd`: the values at the terminal states
+* `lows`: the movers that take the minimum over their menu
+* `highs`: an element of `S.M → Bool`
+* `R`: a reading of the steps
+
 The result is the value, a function on the coarse states. -/
 def EventGameForm.optValue [Semiring K] [LinearOrder K] (G : EventGameForm S X K D)
     (σ : StatePolicy S X K) (bd : X → K) (lows highs : S.M → Bool) (R : StepReading S X K) :
@@ -168,6 +180,24 @@ theorem EventGameForm.optStaged_act_high (x : X) {e : S.E} {y : X} {a : S.A} {l 
 /-- the action stage of a minimiser is the minimum over the menu.
 
 * all arguments but the next two: as in `EventGameForm.optStaged_act_high`
+* `X`, `K`, `D`: the coarse states; the scalars, which are also the values; the laws of waiting
+  times (implicit)
+* `[Semiring K]`, `[LinearOrder K]`: `K` is a semiring; `K` is linearly ordered
+* `S`: the signature of the coarse model (implicit)
+* `G`: the game form
+* `σ`: the state policy of the movers that do not optimise (chance, believed behaviour, the option
+  profile under study)
+* `bd`: the values at the terminal states
+* `lows`: the movers that take the minimum over their menu
+* `highs`: an element of `S.M → Bool`
+* `R`: a reading of the steps
+* `x`: the state
+* `e`: an event (implicit)
+* `y`: a state (implicit)
+* `a`: an action (implicit)
+* `l`: an element of `List S.A`
+* `q`: the values of the actions
+* `hm`: `G.menuAt e y = a :: l`
 * `hh`, `hl`: the owner of `e` does not maximise, and minimises
 
 The result is the equation. -/
@@ -180,6 +210,21 @@ theorem EventGameForm.optStaged_act_low (x : X) {e : S.E} {y : X} {a : S.A} {l :
 /-- the action stage of every other mover is the mean under the state policy.
 
 * all arguments but the next: as in `EventGameForm.optStaged_act_high`
+* `X`, `K`, `D`: the coarse states; the scalars, which are also the values; the laws of waiting
+  times (implicit)
+* `[Semiring K]`, `[LinearOrder K]`: `K` is a semiring; `K` is linearly ordered
+* `S`: the signature of the coarse model (implicit)
+* `G`: the game form
+* `σ`: the state policy of the movers that do not optimise (chance, believed behaviour, the option
+  profile under study)
+* `bd`: the values at the terminal states
+* `lows`: the movers that take the minimum over their menu
+* `highs`: an element of `S.M → Bool`
+* `R`: a reading of the steps
+* `x`: the state
+* `e`: an event (implicit)
+* `y`: a state
+* `q`: the values of the actions
 * `hh`, `hl`: the owner of `e` neither maximises nor minimises
 
 The result is the equation. -/
@@ -192,6 +237,7 @@ end Act
 
 /-- needed to compile: a weighted mean is monotone at the charged points.
 
+* `K`: the scalars, which are also the values (implicit)
 * `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the scalars, an ordered semiring
 * `α`, `d`, `hd`: the points and a weighted list whose weights are not negative
 * `f`, `g`, `h`: two functions with `f ≤ g` at the charged points
@@ -216,6 +262,7 @@ theorem expect_le_of_charged [Semiring K] [PartialOrder K] [IsOrderedRing K] {α
 
 /-- needed to compile: a fold of a monotone operation is monotone.
 
+* `K`: the scalars, which are also the values (implicit)
 * `[LE K]`, `α`: the order of the values and the listed points
 * `op`, `hop`: the operation and its monotonicity
 * `q`, `q'`, `l`, `i`, `i'`: two functions, the list and two starts
@@ -280,6 +327,21 @@ theorem EventGameForm.optStep_mono [IsOrderedRing K] [WaitWF D] (hG : G.WF)
 maximisers.
 
 * all arguments but the next two: as in `EventGameForm.optStep_mono`
+* `X`, `K`, `D`: the coarse states; the scalars, which are also the values; the laws of waiting
+  times (implicit)
+* `[Semiring K]`, `[LinearOrder K]`, `[IsOrderedRing K]`, `[WaitWF D]`: `K` is a semiring; `K` is
+  linearly ordered; sums and products in `K` respect the order; the laws of waits of `D`
+* `S`: the signature of the coarse model (implicit)
+* `G`: the game form (implicit)
+* `σ`: the state policy of the movers that do not optimise (chance, believed behaviour, the option
+  profile under study) (implicit)
+* `bd`: the values at the terminal states (implicit)
+* `bd'`: a number for each state (implicit)
+* `lows`: the movers that take the minimum over their menu
+* `highs`: an element of `S.M → Bool`
+* `R`, `R'`: a reading of the steps (implicit)
+* `hG`, `hσ`, `hbd`: `G.WF`; `σ.IsPolicyAtDraws G`; `∀ (x : X), G.isTerminal x = true → bd x ≤ bd'
+  x`
 * `h`: `R` lies below `R'` at every step of the model (`EventGameForm.ReadsLE`)
 * `x`: the state
 
@@ -293,6 +355,7 @@ theorem EventGameForm.optValue_mono [IsOrderedRing K] [WaitWF D] (hG : G.WF)
 
 /-- one step of the recursion reads the readings only at the steps of the model.
 
+* `[Semiring K]`, `[LinearOrder K]`: `K` is a semiring; `K` is linearly ordered
 * `S`, `X`, `K`, `D`, `G`, `σ`, `bd`, `lows`, `highs`, `R`, `R'`, `x`, `v`, `v'`: as in
   `EventGameForm.optStep_mono`
 * `hσ`: `σ` charges menu actions only
@@ -311,6 +374,7 @@ theorem EventGameForm.optStep_congr (hσ : σ.OnMenu G) (x : X) (v v' : X → K)
 
 /-- needed to compile: the recursion is well founded on the rank if the steps are read below.
 
+* `[Semiring K]`, `[LinearOrder K]`: `K` is a semiring; `K` is linearly ordered
 * `S`, `X`, `K`, `D`, `G`, `σ`, `bd`, `lows`, `highs`, `R`, `hσ`: as in
   `EventGameForm.optStep_congr`
 * `hR`: every step is read at states of lower rank only
@@ -323,6 +387,19 @@ theorem EventGameForm.optStep_local (hσ : σ.OnMenu G) (hR : G.StepsReadBelow R
 /-- **the defining equation** of the value.
 
 * all arguments but the next: as in `EventGameForm.optStep_local`
+* `X`, `K`, `D`: the coarse states; the scalars, which are also the values; the laws of waiting
+  times (implicit)
+* `[Semiring K]`, `[LinearOrder K]`: `K` is a semiring; `K` is linearly ordered
+* `S`: the signature of the coarse model (implicit)
+* `G`: the game form (implicit)
+* `σ`: the state policy of the movers that do not optimise (chance, believed behaviour, the option
+  profile under study) (implicit)
+* `bd`: the values at the terminal states (implicit)
+* `lows`: the movers that take the minimum over their menu
+* `highs`: an element of `S.M → Bool`
+* `R`: a reading of the steps (implicit)
+* `hR`: every step is read at states of lower rank only
+* `hσ`: `σ.OnMenu G`
 * `x`: the state
 
 The result is that the value at `x` is one step applied to the values. -/
@@ -334,6 +411,8 @@ theorem EventGameForm.optValue_eq (hσ : σ.OnMenu G) (hR : G.StepsReadBelow R) 
 /-- **a lower bound needs to be valid at one vector only**: if the monotone reading `R` lies below
 `R'` at the values that `R'` gives, then its values lie below those.
 
+* `[Semiring K]`, `[LinearOrder K]`, `[IsOrderedRing K]`, `[WaitWF D]`: `K` is a semiring; `K` is
+  linearly ordered; sums and products in `K` respect the order; the laws of waits of `D`
 * `S`, `X`, `K`, `D`, `G`, `σ`, `bd`, `bd'`, `lows`, `highs`, `R`, `R'`, `hG`, `hσ`, `hbd`: as in
   `EventGameForm.optStep_mono`
 * `hm`: `R` is monotone at the steps
@@ -359,6 +438,24 @@ theorem EventGameForm.optValue_le_of_at [IsOrderedRing K] [WaitWF D] (hG : G.WF)
 `EventGameForm.optValue_le_of_at`.
 
 * all arguments but the next: as in `EventGameForm.optValue_le_of_at`
+* `X`, `K`, `D`: the coarse states; the scalars, which are also the values; the laws of waiting
+  times (implicit)
+* `[Semiring K]`, `[LinearOrder K]`, `[IsOrderedRing K]`, `[WaitWF D]`: `K` is a semiring; `K` is
+  linearly ordered; sums and products in `K` respect the order; the laws of waits of `D`
+* `S`: the signature of the coarse model (implicit)
+* `G`: the game form (implicit)
+* `σ`: the state policy of the movers that do not optimise (chance, believed behaviour, the option
+  profile under study) (implicit)
+* `bd`: the values at the terminal states (implicit)
+* `bd'`: a number for each state (implicit)
+* `lows`: the movers that take the minimum over their menu
+* `highs`: an element of `S.M → Bool`
+* `R`, `R'`: a reading of the steps (implicit)
+* `hR`: every step is read at states of lower rank only
+* `x`: the state
+* `hG`, `hσ`, `hbd`, `hm`: `G.WF`; `σ.IsPolicyAtDraws G`; `∀ (x : X), G.isTerminal x = true → bd' x
+  ≤ bd x`; `G.ReadsLE R R`
+* `hR'`: `G.StepsReadBelow R'`
 * `h`: at every step, `R'` at its own values is at most the monotone reading `R` there
 
 The result is `optValue … R' x ≤ optValue … R x`. -/
@@ -377,6 +474,7 @@ theorem EventGameForm.le_optValue_of_at [IsOrderedRing K] [WaitWF D] (hG : G.WF)
 
 /-- **states whose steps do not leave a set keep their values** if the readings agree there.
 
+* `[Semiring K]`, `[LinearOrder K]`: `K` is a semiring; `K` is linearly ordered
 * `S`, `X`, `K`, `D`, `G`, `σ`, `bd`, `lows`, `highs`, `R`, `R'`, `hσ`: as in
   `EventGameForm.optStep_congr`
 * `A`: a set of states
@@ -487,6 +585,21 @@ theorem EventGameForm.StepsReadBelow.set [Zero K] [DecidableEq X] {G : EventGame
 /-- **the reader of `Revision.lean` is the case of one changed step and no optimiser.**
 
 * all arguments: as in `EventGameForm.readValue`
+
+* `X`, `K`, `D`: the coarse states; the scalars, which are also the values; the laws of waiting
+  times (implicit)
+* `[Semiring K]`, `[LinearOrder K]`, `[DecidableEq X]`: `K` is a semiring; `K` is linearly ordered;
+  equality in `X` can be decided
+* `S`: the signature of the coarse model (implicit)
+* `G`: the game form
+* `w`, `cm`, `κ`: a number for each move
+* `σ`: the state policy of the movers that do not optimise (chance, believed behaviour, the option
+  profile under study)
+* `bd`: the values at the terminal states
+* `x₀`, `y₀`: a state
+* `e₀`: an event
+* `a₀`: an action
+* `F`: an element of `(X → K) → K`
 
 The result is the equation of the two values. -/
 theorem EventGameForm.readValue_eq_optValue [Semiring K] [LinearOrder K] [DecidableEq X]

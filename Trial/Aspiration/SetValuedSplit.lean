@@ -122,6 +122,7 @@ theorem listWeightAt_nonneg [IsStrictOrderedRing K] [DecidableEq α] (l : List (
 
 /-- auxiliary: a point of total weight `≠ 0` is listed with a weight `≠ 0`.
 
+* `[LinearOrder K]`: `K` is linearly ordered
 * `K`, `α`: the weights and the points
 * `[Field K]`: the arithmetic of the weights
 * `[DecidableEq α]`: equality of points is decided
@@ -144,6 +145,7 @@ theorem exists_of_listWeightAt_ne_zero [DecidableEq α] (l : List (α × K)) (a 
 /-- auxiliary, the merging step on lists: a point of a weighted Minkowski sum of convex sets with
 non-negative weights is a weighted sum of one point per listed point.
 
+* `l`: the list of weighted points
 * `K`, `V`, `α`: the weights, the vector space and the points
 * `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`, `[IsStrictOrderedRing K]`: the
   ordered field of the weights and the vector space of the values

@@ -32,6 +32,7 @@ open Mind
 
 /-- **images of posteriors**: normalising and forgetting commute.
 
+* `h`: `Mind.IsPosteriorOf b j`
 * `X`, `Y`, `K`, `[CommSemiring K]`: the points of the two sides and the scalars
 * `f`: the map of the points
 * `b`, `j`: a posterior and the joint measure, with `h`: `b` is `j` normalised
@@ -66,6 +67,7 @@ def ReadsImage (φ : InterpMap S S' X X') (see : Sensor S X Ω) (see' : Sensor S
 
 /-- one step of the forward algorithm, as an expectation
 
+* `[AddCommMonoid V]`, `[Module K V]`: the elements of `V` can be added; vectors with scalars
 * `S`, `X`, `K`, `D`, `Ω`, `[Semiring K]`, `[DecidableEq Ω]`: as in the header, readings can be
   compared
 * `G`, `σ`, `see`: the model, the policy and the sensor
@@ -84,6 +86,7 @@ theorem expect_bayesStep [Semiring K] [DecidableEq Ω] {V : Type} [AddCommMonoid
 /-- **the forward algorithm along a map that commutes**: from corresponding priors, after every
 sequence of readings, the measure in the model is the image of that in reality.
 
+* `h`, `hs`: `φ.Commutes G σ G' σ'`; `φ.ReadsImage see see'`
 * `S`, `S'`, `X`, `X'`, `K`, `D`, `Ω`, `[Semiring K]`, `[DecidableEq Ω]`: as in `expect_bayesStep`
 * `φ`, `G`, `σ`, `G'`, `σ'`: the interpretation map, reality and the model, with `h`: it commutes
 * `see`, `see'`: the sensors, with `hs`: that of reality reads the image only
@@ -112,6 +115,9 @@ theorem Commutes.fwd_eq [Semiring K] [DecidableEq Ω] (h : φ.Commutes G σ G' �
 
 /-- **the image of the exact posterior is the exact posterior of the model**
 
+* `[CommSemiring K]`: `K` is a commutative semiring
+* `h₀`, `hb`: `b₀'.toFinsupp = Meas.map φ.st b₀.toFinsupp`; `Mind.IsPosteriorOf b (Mind.fwd G σ see
+  b₀ o).toFinsupp`
 * `S`, `S'`, `X`, `X'`, `K`, `D`, `Ω`, `[DecidableEq Ω]`, `φ`, `G`, `σ`, `G'`, `σ'`, `h`, `see`,
   `see'`, `hs`, `o`: as in `Commutes.fwd_eq`, with `[CommSemiring K]`
 * `b₀`, `b₀'`: the priors, with `h₀`: that of the model denotes the image of that of reality
@@ -189,6 +195,7 @@ theorem Commutes.isBeliefAt_iff [Semiring K] {Mem Y : Type} [DecidableEq Mem]
 
 /-- the interpretation map with a memory on both sides, which it keeps
 
+* `Mem`: the states of the memory
 * `S`, `S'`, `X`, `X'`, `φ`: as in `ReadsImage`; `Mem`: the memory states
 
 The result is an interpretation map between the states with the memory. -/
@@ -198,6 +205,7 @@ def onMind (φ : InterpMap S S' X X') (Mem : Type) : InterpMap S S' (X × Mem) (
 /-- **a map that commutes still commutes when the AI player's memory is added**, if its sensor
 reads the image only: the memory is updated alike in reality and in the model.
 
+* `h`: `φ.CommutesOpen G G'`
 * `S`, `S'`, `X`, `X'`, `K`, `D`, `Ω`, `[Semiring K]`, `φ`, `G`, `G'`: as in the header, with `h`:
   the map commutes with the open dynamics
 * `see`, `see'`, `hs`: the sensors; that of reality reads the image only
@@ -227,6 +235,12 @@ theorem CommutesOpen.onMind [Semiring K] {Mem : Type} (h : φ.CommutesOpen G G')
 sensor reads the image only and the AI player's filter is Bayes' rule in its model, the belief at
 every memory state is the exact posterior, in reality, of the state of the model that is the case.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`, `[DecidableEq Ω]`,
+  `[DecidableEq Mem]`: `K` is a field; `K` is linearly ordered; sums and products in `K` respect the
+  order strictly; the laws of waits of `D`; equality in `Ω` can be decided; equality in `Mem` can be
+  decided
+* `hG`, `hG'`, `hσ`, `hσ'`: `G.WF`; `G'.WF`; `σ.IsPolicyAtDraws G`; `σ'.IsPolicyAtDraws G'`
+* `hσσ`: `∀ (e : S.E) (y : X), (σ' (φ.E e) (φ.st y)).toFinsupp = Meas.map φ.A (σ e y).toFinsupp`
 * `S`, `S'`, `X`, `X'`, `K`, `D`, `Ω`, `φ`, `G`, `G'`, `h`, `see`, `see'`, `hs`: as in
   `CommutesOpen.onMind`, with a linearly ordered field `K`, `[WaitWF D]`, `[DecidableEq Ω]`
 * `σ`, `σ'`: the policies in reality and in the model, with `hσσ`: `σ'` is the image of `σ`, and
@@ -289,7 +303,9 @@ def model : EventGameForm sig (Option Bool) ℚ where
 /-- the interpretation map forgets the thermometer -/
 def drop : InterpMap sig sig (Option (Bool × Bool)) (Option Bool) := ⟨Option.map Prod.fst, id, id⟩
 
-/-- the one policy, on any states (`X`: the states) -/
+/-- the one policy, on any states (`X`: the states)
+
+* `X`: the states -/
 def act (X : Type) : StatePolicy sig X ℚ := fun _ _ => FinDist.pure ()
 
 /-- the sensor reads the thermometer -/

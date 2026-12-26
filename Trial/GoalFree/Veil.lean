@@ -44,6 +44,7 @@ variable {X : Situation → ℝ} {Φ : Multiset (ℝ × Situation) → ℝ}
 /-- **A group, given as a family**: the player `h` stands for `w h` humans and has the situation
 `S h`.
 
+* `[Fintype H]`: `H` is finite
 * `H`: the players, a finite type (implicit)
 * `w`: the numbers of humans
 * `S`: the situations
@@ -54,6 +55,9 @@ def people {H : Type} [Fintype H] (w : H → ℝ) (S : H → Situation) : Multis
 
 /-- a family of players is a group.
 
+* `H`: the players (implicit)
+* `[Fintype H]`, `[Nonempty H]`: `H` is finite; `H` is not empty
+* `hw`, `hS`: `∀ (h : H), 0 < w h`; `∀ (h : H), (S h).Ok`
 * `w`: the numbers of humans (implicit), with `hw`: positive
 * `S`: the situations (implicit), with `hS`: sound
 
@@ -79,6 +83,7 @@ def AxiomVeil (Φ : Multiset (ℝ × Situation) → ℝ) : Prop :=
 
 /-- the power of all, for a group that is given as a family.
 
+* `[Fintype H]`: `H` is finite
 * `ξ`: the exponent
 * `X`: the metric for one human
 * `H`: the players (implicit)
@@ -96,6 +101,7 @@ theorem peoplePower_people (ξ : ℝ) (X : Situation → ℝ) {H : Type} [Fintyp
 /-- **The power of all meets the veil axiom exactly if the metric for one human takes the mean of
 the order `−ξ`** after a lot that is seen.
 
+* `hξ`: `ξ ≠ 0`
 * `ξ`: the exponent (implicit), with `hξ`: not 0
 * `X`: the metric for one human (implicit)
 
@@ -124,6 +130,8 @@ theorem peoplePower_veil_iff {ξ : ℝ} (hξ : ξ ≠ 0) :
 /-- **More humans in the same situations**: if each player stands for `k` times as many humans, the
 power of all rises by `−(1/ξ) log₂ k`.
 
+* `[Fintype H]`, `[Nonempty H]`: `H` is finite; `H` is not empty
+* `hw`, `hk`: `∀ (h : H), 0 < w h`; `0 < k`
 * `ξ`: the exponent
 * `X`: the metric for one human
 * `H`: the players (implicit)
@@ -141,6 +149,8 @@ theorem peoplePower_times (ξ : ℝ) (X : Situation → ℝ) {H : Type} [Fintype
 
 /-- the veil axiom reads a value only on groups.
 
+* `hΦ`: `GoalFree.AxiomVeil Φ`
+* `h`: `∀ (m : Multiset (ℝ × GoalFree.Situation)), GoalFree.IsPeople m → Φ m = Ψ m`
 * `Φ`, `Ψ`: two values of groups (implicit), with `hΦ`: the first meets the axiom, `h`: they agree
   on all groups
 
@@ -159,6 +169,9 @@ theorem AxiomVeil.congr {Ψ : Multiset (ℝ × Situation) → ℝ} (hΦ : AxiomV
 that is seen: a fair lot between nothing and one bit is worth at least half a bit to it, and less by
 such a mean.
 
+* `hX`, `hs`, `hg`, `hβ`: `GoalFree.OptionAxioms X`; `GoalFree.AxiomSeenLot X`;
+  `GoalFree.AxiomLotNoGain X`; `β < 0`
+* `hm`: `GoalFree.AxiomSeenLotMean β X`
 * `X`: the metric (implicit), with `hX`: the option axioms, `hs`: a scale after a lot that is seen,
   `hg`: no gain on average by drawing a lot
 * `β`: the order (implicit), with `hβ`: negative, `hm`: the metric takes this mean
@@ -183,6 +196,7 @@ theorem not_mean_of_neg (hX : OptionAxioms X) (hs : AxiomSeenLot X) (hg : AxiomL
 
 /-- a mean of an order is read only on sound situations.
 
+* `hY`, `h`: `GoalFree.AxiomSeenLotMean β Y`; `∀ (S : GoalFree.Situation), S.Ok → X S = Y S`
 * `β`: the order (implicit)
 * `X`, `Y`: two metrics (implicit), with `hY`: the second takes the mean, `h`: they agree on all
   sound situations
@@ -195,6 +209,9 @@ theorem AxiomSeenLotMean.congr {β : ℝ} {Y : Situation → ℝ} (hY : AxiomSee
 
 /-- the veil axiom fixes the exponent of the power of all and the order of the mean together.
 
+* `hX`, `hs`, `hg`, `hξ`: `GoalFree.OptionAxioms X`; `GoalFree.AxiomSeenLot X`;
+  `GoalFree.AxiomLotNoGain X`; `ξ ≠ 0`
+* `hm`: `GoalFree.AxiomSeenLotMean (-ξ) X`
 * `X`: the metric for one human (implicit), with `hX`, `hs`, `hg`: the list of `family_iff`
 * `ξ`: the exponent (implicit), with `hξ`: not 0, `hm`: the metric takes the mean of the order `−ξ`
 
@@ -252,6 +269,9 @@ theorem people_veil_iff (Φ : Multiset (ℝ × Situation) → ℝ) :
 /-- **With "no compensation" the veil axiom fails**, whichever metric of the family is taken for one
 human.
 
+* `hp`, `hn`, `hX`, `hs`: `GoalFree.PeopleAxioms Φ`; `GoalFree.AxiomPeopleNoComp Φ`;
+  `GoalFree.OptionAxioms (GoalFree.alone Φ)`; `GoalFree.AxiomSeenLot (GoalFree.alone Φ)`
+* `hg`: `GoalFree.AxiomLotNoGain (GoalFree.alone Φ)`
 * `Φ`: the value of a group (implicit), with `hp`: the axioms on several persons, `hn`: no
   compensation, `hX`, `hs`, `hg`: the list of `family_iff` for one human alone
 
@@ -269,6 +289,7 @@ theorem not_veil_of_noComp (hp : PeopleAxioms Φ) (hn : AxiomPeopleNoComp Φ)
 compensation"**: for shares that sum to 1 it asks for the mean of the powers in bits, and no value
 of groups that the axioms on several persons allow is such a mean.
 
+* `hp`, `hX`: `GoalFree.PeopleAxioms Φ`; `GoalFree.RegAxioms (GoalFree.alone Φ)`
 * `Φ`: the value of a group (implicit), with `hp`: the axioms on several persons, `hX`: the list
   `RegAxioms` for one human alone
 
@@ -284,6 +305,11 @@ theorem not_veil_of_bits (hp : PeopleAxioms Φ) (hX : RegAxioms (alone Φ)) : ¬
 /-- **Behind the veil inequality does not lower the value**: a group in which the shares `γ c` have
 the powers `X (S c)` is worth at least the mean of these powers, in bits.
 
+* `C`: the results of the lot, finitely many (implicit)
+* `[Fintype C]`: `C` is finite
+* `hv`, `hg`, `h0`, `h1`: `GoalFree.AxiomVeil Φ`; `GoalFree.AxiomLotNoGain (GoalFree.alone Φ)`; `∀
+  (c : C), 0 < γ c`; `∑ c, γ c = 1`
+* `hS`: `∀ (c : C), (S c).Ok`
 * `Φ`: the value of a group (implicit), with `hv`: the veil axiom, `hg`: for one human alone there
   is no gain on average by drawing a lot
 * `γ`: the shares (implicit), with `h0`: positive, `h1`: they sum to 1

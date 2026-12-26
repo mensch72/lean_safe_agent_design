@@ -27,6 +27,8 @@ variable {X : Situation → ℝ} {β b ρ : ℝ}
 
 /-- a power with an exponent of at most 1 of a sum is at most the sum of the powers.
 
+* `s`: a finite set of indices
+* `hf`, `t0`, `t1`: `∀ (i : ι), 0 ≤ f i`; `0 < t`; `t ≤ 1`
 * `ι`: the index (implicit), with `s`: the finitely many places that are added up
 * `f`: the numbers (implicit), with `hf`: not negative
 * `t`: the exponent (implicit), with `t0`, `t1`: positive and at most 1
@@ -44,6 +46,7 @@ theorem rpow_sum_le_sum {ι : Type} (s : Finset ι) {f : ι → ℝ} (hf : ∀ i
 
 /-- **the bound for one type does not depend on the type**, up to a constant.
 
+* `w0`, `v0`: `0 < w`; `0 < v`
 * `β`, `b`, `ρ`: the order and the two numbers of the metric
 * `w`, `v`: the chance and the volume of the type (implicit), with `w0`, `v0`: positive
 * `δ`: its delay
@@ -71,6 +74,17 @@ theorem type_term (β b ρ : ℝ) {w v : ℝ} (w0 : 0 < w) (v0 : 0 < v) (δ x : 
 
 /-- **a bound for the sum that defines the metric between the two**, from finitely many types.
 
+* `[Fintype T]`: `T` is finite
+* `h`, `hm`, `h0`, `h1`: `GoalFree.SureForm X b ρ`; `GoalFree.AxiomSeenLotMean β X`; `0 < β`; `β <
+  1`
+* `hS`, `hp`, `w0`, `v0`: `S.Ok`; `GoalFree.IsLaw p`; `∀ (k : T), 0 < w k`; `∀ (k : T), 0 < v k`
+* `δ0`, `hJ`: `∀ (k : T), 0 ≤ δ k`; `Fintype.card S.Out < 2 ^ J`
+* `hw`: `∀ (i : S.menu.Opt) (y : S.Out), S.menu.law i y ≠ 0 → w (τ i y) ≤ S.menu.law i y ∧
+  S.menu.law i y ≤ 2 * w (τ i y)`
+* `hv`: `∀ (i : S.menu.Opt) (y : S.Out), S.menu.law i y ≠ 0 → S.vol y ≤ v (τ i y) ∧ v (τ i y) ≤ 2 *
+  S.vol y`
+* `hδ`: `∀ (i : S.menu.Opt) (y : S.Out), S.menu.law i y ≠ 0 → S.delay y ≤ δ (τ i y) ∧ δ (τ i y) ≤
+  S.delay y + 1`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form, `hm`: after a seen
   lot the metric takes the mean of order `β`
 * `β`: the order (implicit), with `h0`, `h1`: between 0 and 1

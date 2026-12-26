@@ -167,6 +167,8 @@ variable [Semiring K] {φ : InterpMap S S' X X'} {G : EventGameForm S X K D}
 policy believed in the model is the image of the policy in force in reality, the map commutes
 with the closed dynamics (the library's `EventGameForm.moveLaw_toFinsupp_map`).
 
+* `[Semiring K]`: `K` is a semiring
+* `hσ`: `∀ (e : S.E) (y : X), (σ' (φ.E e) (φ.st y)).toFinsupp = Meas.map φ.A (σ e y).toFinsupp`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states, the scalars, the laws of waiting
   times; `[Semiring K]`: the scalars form a semiring
 * `φ`, `G`, `G'`: the interpretation map, reality and the model
@@ -221,6 +223,9 @@ the map commutes with the closed dynamics and the data of the metric agree along
 read in the model at the state that stands for `x` is the metric of reality at `x`.  In contrast
 to `EventGameForm.linValue_map` the ranks need not agree; both models obey their rank law.
 
+* `[AddCommMonoid V]`, `[Module K V]`: the elements of `V` can be added; vectors with scalars
+* `hw`, `hcm`, `hκ`, `hcont`: `∀ (m : Move S X), w' (φ.move m) = w m`; `∀ (m : Move S X), cm'
+  (φ.move m) = cm m`; `∀ (m : Move S X), κ' (φ.move m) = κ m`; `∀ (x : X), cont' (φ.st x) = cont x`
 * `S`, `S'`, `X`, `X'`, `K`, `D`, `[Semiring K]`: as in `Commutes`
 * `V`: the values; `[AddCommMonoid V]`, `[Module K V]`: a module over `K`
 * `φ`, `G`, `σ`, `G'`, `σ'`: the interpretation map, reality and the model with their policies
@@ -268,6 +273,7 @@ theorem Commutes.linValue_eq {V : Type} [AddCommMonoid V] [Module K V]
 capability of a goal read in the model at the state that stands for `x` is the capability of
 reality at `x`, for the goal and the boundary values pulled back along the map.
 
+* `hw`: `∀ (m : Move S X), w' (φ.move m) = w m`
 * `S`, `S'`, `X`, `X'`, `K`, `D`, `[Semiring K]`: as in `Commutes`
 * `φ`, `G`, `σ`, `G'`, `σ'`: the interpretation map, reality and the model with their policies
 * `h`: the map commutes with the closed dynamics
@@ -299,6 +305,7 @@ variable {Γ : Type} {τ : Γ → StatePolicy S X K} {τ' : Γ → StatePolicy S
 policies of every goal, the list of the capabilities of the goals, read in the model, is the list
 in reality.  So every metric that is a function of this list agrees.
 
+* `hw`: `∀ (m : Move S X), w' (φ.move m) = w m`
 * `S`, `S'`, `X`, `X'`, `K`, `D`, `[Semiring K]`: as in `Commutes`
 * `Γ`: the goal labels (the common vocabulary of the modellers)
 * `φ`, `G`, `G'`: the interpretation map, reality and the model
@@ -325,6 +332,7 @@ theorem Commutes.capList_eq (h : ∀ g, φ.Commutes G (τ g) G' (τ' g)) (hG : G
 profile, so equal in the model and in reality if the map commutes with the closed dynamics for
 the policies of every goal.
 
+* `hw`: `∀ (m : Move S X), w' (φ.move m) = w m`
 * `S`, `S'`, `X`, `X'`, `K`, `D`, `[Semiring K]`: as in `Commutes`
 * `Γ`: the goal labels
 * `φ`, `G`, `G'`: the interpretation map, reality and the model

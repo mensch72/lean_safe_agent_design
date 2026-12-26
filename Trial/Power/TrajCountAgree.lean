@@ -67,6 +67,7 @@ theorem HumanModel.cap_trajectory [Field K] [LinearOrder K] [DecidableEq X]
 `κ(vol(l), C(l)(x)) = K_h(x, x₁) · K_h(x₁, x₂) ⋯ K_h(xₙ₋₁, xₙ)`, with the boundary values 0;
 moreover the volume satisfies `P` and the capability satisfies `Q`.
 
+* `l`: the goal
 * `S`, `F`, `X`, `K`: the signature, the goal families of the record, the states and the scalars
 * `[Field K]`, `[LinearOrder K]`: the scalars, with the order in which positivity is stated
 * `[DecidableEq X]`: equality of states is decidable

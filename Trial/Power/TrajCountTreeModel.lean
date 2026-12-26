@@ -32,6 +32,7 @@ variable {n : ℕ} {St Ar Ah Γ F : Type} [DecidableEq St] [DecidableEq Ar] [Dec
 /-- **The next waypoints in the image** are the starts of rounds in the successors of the state of
 the round.
 
+* `h`: `M.toGame.IsNextWaypoint x a`
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `HumanModel.ReadsRound` (implicit)
 * `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality
 * `M`: the Round model
@@ -59,6 +60,7 @@ theorem RoundModel.isNextWaypoint_base (M : RoundModel n St Ar Ah Γ ℝ)
 /-- the waypoints reached from the start of a round are the starts of rounds in the states reached
 in the Round model.
 
+* `h`: `M.toGame.WaypointReach (RoundState.round s) x`
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `M`: as in `RoundModel.isNextWaypoint_base`
 * `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality
 * `s`, `x`: the state at the start and a state of the image (implicit), `h`: `x` is reached
@@ -98,6 +100,8 @@ theorem RoundModel.waypointTree_round (M : RoundModel n St Ar Ah Γ ℝ) (hU : M
 aims at a later state, the step towards the next one has the weight of the step while the human aims
 at this next state.
 
+* `πh`: an element of `Fin n → St → FinDist ℝ Ah`
+* `hδ`, `hr`: `δ WaitLaw.none = 1`; `IsPolicy M.robotMenu πr`
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `F`, `M`, `H`, `h`: as in `HumanModel.ReadsRound` (implicit)
 * `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality
 * `hH`: the record reads `M` for `h`
@@ -135,6 +139,9 @@ theorem HumanModel.ReadsRound.oneTargetAt {M : RoundModel n St Ar Ah Γ ℝ}
 with one goal `{t}` for each state and Assumption T) whose states have the same mass `p₀`, and there
 the weighted trajectory count is the count `n2Count` of step (g).
 
+* `h`: an element of `Fin n`
+* `hM`, `hp₀`, `hΨ`, `ha`: `M.SingletonTree`; `0 < p₀`; `∀ (s : St), M.mass s = p₀`; `0 ≤ a`
+* `hr`, `hζ`: `IsPolicy M.robotMenu πr`; `0 < ζ`
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `HumanModel.ReadsRound` (implicit)
 * `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality
 * `M`: the model, `hM`: it is in 𝒟₀

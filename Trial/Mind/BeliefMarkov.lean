@@ -142,6 +142,9 @@ def pathLawHist [Semiring K] (G : EventGameForm S X K D)
 /-- for behaviour that does not depend on the past, the law of the later moves is the core's law of
 the paths.
 
+* `n`: a bound on the number of later moves
+* `h`: the past
+* `x`: the present state
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
   the form
 * `[Semiring K]`: weights are added and multiplied

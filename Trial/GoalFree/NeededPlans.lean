@@ -45,6 +45,7 @@ namespace GoalFree
 open Classical in
 /-- **The mean of those values of a function that are not 0** (0, if there are none).
 
+* `[Fintype I]`: `I` is finite
 * `I`: the finite type on which it is defined (implicit)
 * `f`: the function
 
@@ -56,6 +57,7 @@ open Classical in
 /-- the same mean, with the number of the values written as a sum: `x * x⁻¹` is 1 for `x ≠ 0`, and
 0 for `x = 0`.
 
+* `[Fintype I]`: `I` is finite
 * `I`: the finite type (implicit)
 * `f`: the function
 
@@ -68,6 +70,7 @@ theorem meanNonzero_eq {I : Type} [Fintype I] (f : I → ℝ) :
 
 /-- this mean of a constant is the constant.
 
+* `[Fintype I]`, `[Nonempty I]`: `I` is finite; `I` is not empty
 * `I`: the finite type, not empty (implicit)
 * `k`: the constant
 
@@ -79,6 +82,7 @@ theorem meanNonzero_const {I : Type} [Fintype I] [Nonempty I] (k : ℝ) :
 
 /-- this mean of a product, one factor for each part of a pair, is the product of the means.
 
+* `[Fintype I]`, `[Fintype J]`: `I` is finite; `J` is finite
 * `I`, `J`: the finite types (implicit)
 * `f`, `g`: the two factors
 
@@ -92,6 +96,9 @@ theorem meanNonzero_prod {I J : Type} [Fintype I] [Fintype J] (f : I → ℝ) (g
 /-- over all tables this mean of a function that reads the entry at one place only is the mean over
 the entries at this place; a constant factor goes through.
 
+* `B`: what may stand at each place (implicit)
+* `[Fintype C]`, `[(c : C) → Fintype (B c)]`, `[∀ (c : C), Nonempty (B c)]`, `[Fintype ((c : C) → B
+  c)]`: `C` is finite; each `B c` is finite; each `B c` is not empty; `((c : C) → B c)` is finite
 * `C`: the places, finitely many (implicit), `B`: what may stand at each place (implicit)
 * `c`: the place
 * `f`: the function of the entry at `c`
@@ -140,6 +147,8 @@ noncomputable def meanPower (ζ r : ℝ) (S : Situation) : ℝ := 1 / ζ * Real.
 
 /-- a mean chance is not negative.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `y`: the outcome
@@ -151,6 +160,7 @@ theorem meanChance_nonneg {Ω : Type} [Fintype Ω] {M : Menu Ω} (hM : M.Ok) (y 
 
 /-- the count is positive.
 
+* `hS`: `S.Ok`
 * `ζ`, `r`: the exponent and the rate, any reals
 * `S`: the situation (implicit), with `hS`: its laws
 
@@ -173,6 +183,7 @@ theorem meanValue_pos (ζ r : ℝ) {S : Situation} (hS : S.Ok) : 0 < meanValue �
 
 /-- the metric compares two situations as the counts do.
 
+* `hζ`, `hS`, `hT`: `0 < ζ`; `S.Ok`; `T.Ok`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the rate
 * `S`, `T`: the situations (implicit), with `hS`, `hT`: their laws
@@ -201,6 +212,7 @@ theorem meanChance_andThen (S T : Situation) (y : S.Out) (z : T.Out) :
 
 /-- **after a lot that is seen a mean chance takes the chance of the result as a factor.**
 
+* `[Fintype C]`: `C` is finite
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: the chance of each result
 * `S`: the situation after each result
@@ -255,6 +267,8 @@ theorem meanChance_coin (S T : Situation) :
 the chance that it leads there.** For a plan that can bring about the old outcome can bring about
 the new one too; so the number of the plans that count does not fall.
 
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hM`, `h0`: `M.Ok`; `∀ (y : Ω) (z : Ω'), 0 ≤ κ y z`
 * `Ω`, `Ω'`: the old and the new outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `κ`: the chance of each new outcome after each old one (implicit), with `h0`: not negative
@@ -290,6 +304,7 @@ theorem meanChance_garble_le {Ω Ω' : Type} [Fintype Ω] [Fintype Ω'] {M : Men
 
 /-- **a change of the outcome that nobody steers does not raise this metric**, for `ζ ≥ 1`, `r ≥ 0`.
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `r`: the rate (implicit), with `hr`: not negative
 
@@ -333,6 +348,7 @@ theorem meanPower_unsteered {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) :
 situations one after the other the powers add up; after a lot that is seen power is the mean, on the
 scale `x ↦ 2^(ζ x)`; and a fair lot in the place of a choice costs one bit.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the rate, any real
 
@@ -394,6 +410,7 @@ theorem meanPower_rest {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) : AxiomOneAfterOther 
 /-- **a further plan can lower this metric.** The human can bring about each of two outcomes for
 sure; a further plan, a fair toss between the two, lowers both mean chances from 1 to 3/4.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the rate, any real
 
@@ -433,6 +450,7 @@ theorem not_morePlans_meanPower {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
 /-- **`AxiomMorePlans` cannot be left out**: the metric with the mean chance in the place of the
 greatest meets the other four axioms of the list and not this one.
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `r`: the rate (implicit), with `hr`: not negative
 

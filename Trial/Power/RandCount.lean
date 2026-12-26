@@ -191,13 +191,17 @@ theorem lawMeasure_apply (μ : Meas ℝ ℝ) {B : Set ℝ} (hB : MeasurableSet B
   refine Finset.sum_congr rfl fun d _ => ?_
   rw [smul_apply, Measure.dirac_apply' _ hB, smul_eq_mul]
 
-/-- the measure of a law is finite. -/
+/-- the measure of a law is finite.
+
+* `μ`: the law -/
 instance (μ : Meas ℝ ℝ) : IsFiniteMeasure (lawMeasure μ) := ⟨by
   rw [lawMeasure_apply _ MeasurableSet.univ, Finsupp.sum]
   exact ENNReal.sum_lt_top.2 fun d _ => by simp⟩
 
 /-- two finite measures on ℝ that give the same integral to every indicator function are equal.
 
+* `[MeasureTheory.IsFiniteMeasure m]`, `[MeasureTheory.IsFiniteMeasure m']`: the measure is finite;
+  the measure is finite
 * `m`, `m'`: the measures (implicit)
 * `h`: that hypothesis
 
@@ -212,6 +216,7 @@ theorem measure_ext_indicator {m m' : Measure ℝ} [IsFiniteMeasure m] [IsFinite
 
 /-- an indicator function is integrable against a finite measure.
 
+* `[MeasureTheory.IsFiniteMeasure m]`: the measure is finite
 * `m`: the measure (implicit)
 * `B`: the set (implicit)
 * `hB`: it is measurable

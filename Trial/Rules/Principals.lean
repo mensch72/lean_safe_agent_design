@@ -14,7 +14,7 @@ would act by `π_i(a) ∝ exp(α_i Q_i(a))` (`ownRule`). Two rules for all of th
 
 A third one, the worst off first, is in `Trial/Rules/PrincipalsWorst.lean`.
 
-**Characterisations.**
+**Characterisations**, if there are at least three actions.
 
 * `sum_iff`: a rule is a sum rule with factors `α_i ≥ 0` if and only if it is positive, what other
   actions are worth does not matter for the ratio of two probabilities (`AxiomD4`), what is at least
@@ -53,6 +53,7 @@ noncomputable def ownRule (α : I → ℝ) (i : I) : DataRule (I → ℝ) A :=
 
 /-- **One sum**: `π(a) ∝ exp(∑_i α_i Q_i(a))`.
 
+* `[Fintype I]`: `I` is finite
 * `I`, `A`: the persons and the actions
 * `α`: the factor of each person
 
@@ -62,6 +63,7 @@ noncomputable def sumRule [Fintype I] (α : I → ℝ) : DataRule (I → ℝ) A 
 
 /-- **A lottery between the persons**: `π(a) = ∑_i w_i π_i(a)`.
 
+* `[Fintype I]`: `I` is finite
 * `I`, `A`: the persons and the actions
 * `α`: how firmly the robot assists each person
 * `w`: the chance of each person
@@ -74,6 +76,7 @@ noncomputable def lotteryRule [Fintype I] (α w : I → ℝ) : DataRule (I → �
 
 /-- **What is at least as good for everybody is at least as probable.**
 
+* `I`, `A`: the principals, the actions (implicit)
 * `R`: the rule
 
 The result is a proposition. -/
@@ -82,6 +85,8 @@ def AllAgree (R : DataRule (I → ℝ) A) : Prop :=
 
 /-- **A number that is added to all values of one person changes nothing.**
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[DecidableEq I]`: equality in `I` can be decided
 * `R`: the rule
 
 The result is a proposition. -/
@@ -91,6 +96,7 @@ def NoZero [DecidableEq I] (R : DataRule (I → ℝ) A) : Prop :=
 /-- **The probability of an action reads only the probabilities that the rules of the single persons
 give this action.**
 
+* `I`, `A`: the principals, the actions (implicit)
 * `α`: how firmly the robot assists each person
 * `R`: the rule
 
@@ -103,6 +109,8 @@ def ReadsOwn (α : I → ℝ) (R : DataRule (I → ℝ) A) : Prop :=
 
 /-- **An additive function on the open unit cube that is never negative is linear.**
 
+* `I`: the principals (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `F`: the function
 * `h0`: it is not negative on the cube
 * `hadd`: it is additive as long as the sum stays in the cube
@@ -287,6 +295,7 @@ theorem linear_of_cube [Fintype I] [DecidableEq I] {F : (I → ℝ) → ℝ}
 
 /-- the probability of an action under the rule that serves one person alone.
 
+* `I`, `A`: the principals, the actions (implicit)
 * `α`, `i`: how firmly the robot assists each person, and the person
 * `l`, `hl`, `x`: the menu, in which no action is listed twice, and the values
 * `a`, `ha`: an action of the menu
@@ -299,6 +308,7 @@ theorem own_prob (α : I → ℝ) (i : I) {l : List A} (hl : l.Nodup) (x : A →
 
 /-- the rule that serves one person alone is a rule.
 
+* `I`, `A`: the principals, the actions (implicit)
 * `α`, `i`: as in `ownRule`
 
 The result is the laws of a rule. -/
@@ -308,6 +318,7 @@ theorem own_isRuleOn (α : I → ℝ) (i : I) :
 
 /-- **The rules of the single persons can give any positive probabilities.**
 
+* `I`, `A`: the principals, the actions (implicit)
 * `α`, `hα`: how firmly the robot assists each person; no number is 0
 * `l`, `hl`: a menu in which no action is listed twice
 * `u`, `hu`, `h1`: the wanted probabilities, one for each action and each person; they are positive,
@@ -324,6 +335,7 @@ theorem own_reached {α : I → ℝ} (hα : ∀ i, α i ≠ 0) {l : List A} (hl 
 
 /-- a sure action has no alternative.
 
+* `I`, `A`: the principals, the actions (implicit)
 * `α`, `i`, `l`, `hl`, `x`: as in `own_prob`
 * `a`, `ha`, `b`, `hb`, `hab`: two different actions of the menu
 
@@ -344,6 +356,8 @@ theorem own_lt_one (α : I → ℝ) (i : I) {l : List A} (hl : l.Nodup) (x : A �
 
 /-- a sum over a menu of sums over persons can be taken in the other order.
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[Fintype I]`: `I` is finite
 * `l`: the menu
 * `f`: a number for each person and action
 
@@ -356,6 +370,8 @@ theorem listSum_persons [Fintype I] (l : List A) (f : I → A → ℝ) :
 
 /-- the probability of an action under the lottery.
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[Fintype I]`: `I` is finite
 * `α`, `w`: as in `lotteryRule`
 * `l`, `hl`, `x`, `a`, `ha`: as in `own_prob`
 
@@ -367,6 +383,8 @@ theorem lottery_prob [Fintype I] (α w : I → ℝ) {l : List A} (hl : l.Nodup) 
 
 /-- **The lottery is a rule.**
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[Fintype I]`: `I` is finite
 * `α`: how firmly the robot assists each person
 * `w`, `hw`, `h1`: the chances, not negative and with sum 1
 
@@ -397,6 +415,8 @@ theorem lottery_isRuleOn [Fintype I] (α : I → ℝ) {w : I → ℝ} (hw : ∀ 
 
 /-- **A rule that reads the probabilities of the single persons' rules only, is a lottery.**
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `hA`: there are at least three actions
 * `α`, `hα`: how firmly the robot assists each person; no number is 0
 * `R`, `hR`: the rule and its laws
@@ -503,6 +523,8 @@ theorem lottery_iff [Fintype I] [DecidableEq I] (hA : ∃ a b z : A, a ≠ b ∧
 
 /-- a weighted sum in which one person has another number than all others.
 
+* `I`: the principals (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `w`, `h1`: weights with sum 1
 * `i`, `p`, `q`: the person, their number, and the number of all others
 
@@ -519,6 +541,8 @@ theorem sum_one_other [Fintype I] [DecidableEq I] {w : I → ℝ} (h1 : ∑ i, w
 /-- **If other actions do not matter for the ratio of two probabilities, a lottery is decided by one
 person.**
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `hA`: there are at least three actions
 * `α`, `hα`: how firmly the robot assists each person; no number is 0
 * `w`, `hw`, `h1`: the chances, not negative and with sum 1
@@ -595,6 +619,8 @@ theorem lottery_one [Fintype I] [DecidableEq I] (hA : ∃ a b z : A, a ≠ b ∧
 
 /-- **A rule meets both ideas only if one person decides alone.**
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `hA`: there are at least three actions
 * `α`, `hα`: how firmly the robot assists each person; no number is 0
 * `R`, `hR`: the rule and its laws
@@ -624,6 +650,7 @@ theorem one_decides_iff [Fintype I] [DecidableEq I] (hA : ∃ a b z : A, a ≠ b
 
 /-- a constant factor of the weights does not matter.
 
+* `A`, `V`: the actions, the data (implicit)
 * `D`: the admissible data
 * `v`, `v'`, `c`, `hc`, `h`: two weights, the first one `c > 0` times the second one
 
@@ -637,6 +664,8 @@ theorem luce_factor {V : Type} {D : Set V} {v v' : V → ℝ} {c : ℝ} (hc : 0 
 
 /-- **The sum rules, by axioms.**
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `hA`: there are at least three actions
 * `R`, `hR`: the rule and its laws
 
@@ -735,6 +764,8 @@ theorem sum_iff [Fintype I] [DecidableEq I] (hA : ∃ a b z : A, a ≠ b ∧ a �
 
 /-- **With a lottery, what is at least as good for everybody is at least as probable.**
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[Fintype I]`: `I` is finite
 * `α`, `hα`: how firmly the robot assists each person, not negative
 * `w`, `hw`: the chances, not negative
 
@@ -750,6 +781,8 @@ theorem lottery_agree [Fintype I] {α w : I → ℝ} (hα : ∀ i, 0 ≤ α i) (
 
 /-- **With a lottery, a number that is added to all values of one person changes nothing.**
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `α`, `w`: how firmly the robot assists each person, and the chances
 
 The result is `NoZero`. -/

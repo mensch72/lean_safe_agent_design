@@ -36,6 +36,7 @@ variable {S T Ω X H : Type} {L : LongMetric}
 
 /-- what the humans live through on a course: each player with the course of its powers.
 
+* `S`: the situations (implicit)
 * `m`: the population of lives
 * `c`: the course
 
@@ -84,6 +85,8 @@ def SureStreams (L : LongMetric) : Prop := ∀ (S : Type) (c : Course S) (m n : 
 
 * the last argument: the course
 
+* `S`: the situations (implicit)
+
 The result is a real. -/
 def Course.head : Course S → S
   | .stay s => s
@@ -93,6 +96,8 @@ def Course.head : Course S → S
 
 * the last argument: the course
 
+* `S`: the situations (implicit)
+
 The result is a course. -/
 def Course.tail : Course S → Course S
   | .stay s => .stay s
@@ -100,6 +105,7 @@ def Course.tail : Course S → Course S
 
 /-- first over the humans, on a sure course.
 
+* `S`: the situations (implicit)
 * `p`, `c`, `m`: the numbers, the course and the population
 
 The result is the step over time of the step over the humans. -/
@@ -110,6 +116,7 @@ theorem htc_pure (p : Exps) (c : Course S) (m : Population (S → ℝ)) :
 
 /-- first over time, then over the humans, on a sure course.
 
+* `S`: the situations (implicit)
 * `p`, `c`, `m`: the numbers, the course and the population
 
 The result is the step over the humans of the step over time. -/
@@ -157,6 +164,8 @@ theorem thc_sureStreams (p : Exps) : SureStreams (timeHumansChance p) := fun S c
 
 /-- a metric that takes the step over chance last meets dominance outcome by outcome.
 
+* `L`: the metric (implicit)
+* `hθ`, `hs`: `0 < θ`; `Pool.SureStreams L`
 * `θ`: the exponent over chance (implicit), `hθ`: positive
 * `hL`: chance comes last; `hs`: on a sure course only what the humans live through counts
 
@@ -170,6 +179,8 @@ theorem ChanceLast.statewise {θ : ℝ} (hθ : 0 < θ) (hL : ChanceLast θ L) (h
 
 /-- a metric that takes the step over chance last ignores a common part of two lotteries.
 
+* `L`: the metric (implicit)
+* `hθ`: `0 < θ`
 * `θ`: the exponent over chance (implicit), `hθ`: positive
 * `hL`: chance comes last
 
@@ -185,6 +196,7 @@ theorem ChanceLast.mixing {θ : ℝ} (hθ : 0 < θ) (hL : ChanceLast θ L) : Axi
 
 /-- one situation that lasts for ever is a prospect.
 
+* `S`: the situations (implicit)
 * `s`: the situation
 
 The result is `Prospect.Ok`. -/
@@ -195,6 +207,7 @@ theorem ok_stay (s : S) : Prospect.Ok (Meas.pure (.stay s) : Prospect S) :=
 
 /-- the life `x` if the coin shows heads, else the life `y`.
 
+* `S`: the situations (implicit)
 * `x`, `y`: the two lives
 * `a`: the coin and the situation
 
@@ -203,6 +216,7 @@ def turn (x y : S → ℝ) (a : Bool × S) : ℝ := bif a.1 then x a.2 else y a.
 
 /-- a prospect with a fair coin that is thrown beside it.
 
+* `S`: the situations (implicit)
 * `μ`: the prospect
 
 The result is a prospect on pairs of the coin and the situation. -/
@@ -211,6 +225,7 @@ noncomputable def coinBeside (μ : Prospect S) : Prospect (Bool × S) :=
 
 /-- two groups of `ω` humans each with the lives `x` and `y`, and others.
 
+* `S`: the situations (implicit)
 * `ω`: the number of humans of each group
 * `x`, `y`: the lives of the two groups
 * `m`: the others
@@ -243,6 +258,10 @@ def AxiomFairCoinBetter (L : LongMetric) : Prop := ∀ (S : Type) (μ : Prospect
 
 /-- the two groups after the coin has fallen.
 
+* `S`: the situations (implicit)
+* `ω`: a number
+* `x`, `y`: a number for each situation
+* `m`: a population: numbers of humans with their lives
 * `b`: how it fell; `ω`, `x`, `y`, `m`: as in `duo`
 
 The result: the first group has `x` after heads and `y` after tails, the second the other life. -/
@@ -259,6 +278,8 @@ theorem pull_duo (b : Bool) (ω : ℝ) (x y : S → ℝ) (m : Population (S → 
 
 /-- a prospect with a coin is a prospect.
 
+* `S`: the situations (implicit)
+* `hμ`: `μ.Ok`
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 
 The result is `Prospect.Ok`. -/
@@ -267,6 +288,8 @@ theorem ok_toss {μ : Prospect S} (hμ : μ.Ok) : (coinBeside μ).Ok :=
 
 /-- a population of two groups and others.
 
+* `S`: the situations (implicit)
+* `hω`, `hm`: `0 < ω`; `Lives.PosNumbers m`
 * `ω`: the number of humans (implicit), `hω`: positive
 * `x`, `y`: the lives
 * `m`: the others (implicit), `hm`: positive numbers
@@ -278,6 +301,8 @@ theorem duo_peopled {ω : ℝ} (hω : 0 < ω) (x y : S → ℝ) {m : Population 
 
 /-- the positive numbers stay when lives are read on other situations.
 
+* `S`, `T`: the situations, the situations that are read (implicit)
+* `hm`: `Lives.PosNumbers m`
 * `f`: the function
 * `m`: the population (implicit), `hm`: positive numbers
 
@@ -290,6 +315,10 @@ theorem pull_pos (f : S → T) {m : Population (T → ℝ)} (hm : PosNumbers m) 
 /-- **Whoever ignores a common part of two lotteries finds the coin exactly as good as fixing who**,
 whatever the metric is.
 
+* `S`: the situations (implicit)
+* `L`: the metric (implicit)
+* `m`: a population: numbers of humans with their lives (implicit)
+* `hs`, `hμ`, `hm`: `Pool.ReadsStreams L`; `μ.Ok`; `Lives.PosNumbers m`
 * `hL`: `AxiomMixing`; `hs`: the situations count only through the lives
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 * `ω`, `hω`: the number of humans of each group, positive
@@ -313,6 +342,13 @@ theorem mixing_toss (hL : AxiomMixing L) (hs : ReadsStreams L) {μ : Prospect S}
 
 /-- **Dominance outcome by outcome has the same consequence**, whatever the metric is.
 
+* `S`: the situations (implicit)
+* `L`: the metric (implicit)
+* `μ`: an element of `Pool.Prospect S`
+* `ω`: a number (implicit)
+* `x`, `y`: a number for each situation
+* `m`: a population: numbers of humans with their lives (implicit)
+* `hs`, `hμ`, `hω`, `hm`: `Pool.ReadsStreams L`; `μ.Ok`; `0 < ω`; `Lives.PosNumbers m`
 * `hL`: `AxiomStatewise`; `hs`: the situations count only through the lives
 * the others: as in `mixing_toss`
 
@@ -397,6 +433,8 @@ theorem note_mixing (p : LongPar) : AxiomMixing (noteLong p) := htc_mixing _
 
 /-- whoever ignores a common part of two lotteries does not find the coin worse.
 
+* `L`: the metric (implicit)
+* `hs`: `Pool.ReadsStreams L`
 * `hL`: `AxiomMixing`; `hs`: the situations count only through the lives
 
 The result is `AxiomFairCoin L`. -/
@@ -405,6 +443,9 @@ theorem fairCoin_of_mixing (hL : AxiomMixing L) (hs : ReadsStreams L) : AxiomFai
 
 /-- one situation that lasts for ever, for one human.
 
+* `S`: the situations (implicit)
+* `s`: the situation
+* `x`: a number for each situation
 * `p`: the numbers; `s`: the situation; `x`: the life
 
 The result is the power there, plus the constant `levelL η κ = −(1/η) log₂ κ`. -/
@@ -415,6 +456,8 @@ theorem own_stay (p : Exps) (s : S) (x : S → ℝ) :
 
 /-- whoever ignores a common part of two lotteries does not find the coin better.
 
+* `L`: the metric (implicit)
+* `hs`: `Pool.ReadsStreams L`
 * `p`: the numbers
 * `hL`: `AxiomMixing`; `hs`: the situations count only through the lives
 * `h1`: for one human the metric is the own long-term power

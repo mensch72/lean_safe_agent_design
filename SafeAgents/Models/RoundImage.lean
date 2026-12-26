@@ -1036,6 +1036,9 @@ over the joint actions with that prefix.  In a formula:
 `ν(as ⊑ ·) • f(s, ar, as) = E_ν[Φ(ar, l); as ⊑ l]`.  Stated by induction on the number `k` of
 humans still to move.
 
+* `k`: a natural number
+* `ar`: the robot's action
+* `as`: the humans' actions so far
 * `n`, `St`, `Ar`, `Ah`, `K`: as in `domQB_validMid_iff`
 * `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field

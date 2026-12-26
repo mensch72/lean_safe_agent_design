@@ -32,6 +32,7 @@ variable {Ω : Type} [Fintype Ω]
 /-- **The capacity of a menu whose plans have a worth**: the greatest sum of the mutual information
 between plan and outcome and the mean worth of the plan, over all ways to draw the plan at random.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu
 * `c`: the worth of each plan, in bits; it may be negative
@@ -42,6 +43,8 @@ noncomputable def planCapacity (M : Menu Ω) (c : M.Opt → ℝ) : ℝ :=
 
 /-- without a worth of the plans the capacity is Klyubin's empowerment.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `M`: the menu
 
 The result is the equation. -/
@@ -51,6 +54,8 @@ theorem planCapacity_zero (M : Menu Ω) : planCapacity M (fun _ => 0) = klyubinE
 omit [Fintype Ω] in
 /-- the mean worth of the plan is at most the sum of all amounts.
 
+* `Ω`: the outcomes (implicit)
+* `hp`: `GoalFree.IsLaw p`
 * `M`: the menu (implicit)
 * `c`: the worth of each plan
 * `p`: the chances of the plans (implicit), with `hp`: a probability law
@@ -67,6 +72,9 @@ theorem meanWorth_le {M : Menu Ω} (c : M.Opt → ℝ) {p : M.Opt → ℝ} (hp :
 
 /-- each way to draw the plan gives a lower bound of the capacity.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hp`: `M.Ok`; `GoalFree.IsLaw p`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `c`: the worth of each plan
 * `p`: the chances of the plans (implicit), with `hp`: a probability law
@@ -81,6 +89,10 @@ theorem le_planCapacity {M : Menu Ω} (hM : M.Ok) (c : M.Opt → ℝ) {p : M.Opt
 
 /-- **a law on the outcomes gives an upper bound of the capacity.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hq`, `hc`, `h`: `M.Ok`; `GoalFree.IsLaw q`; `∀ (i : M.Opt), GoalFree.Covers q (M.law i)`;
+  `∀ (i : M.Opt), GoalFree.relEnt (M.law i) q + c i ≤ x`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `c`: the worth of each plan (implicit)
 * `q`: the law to compare with (implicit), with `hq`: a probability law, `hc`: it covers every plan
@@ -105,6 +117,9 @@ theorem planCapacity_le {M : Menu Ω} (hM : M.Ok) {c : M.Opt → ℝ} {q : Ω �
 /-- **some way to draw the plan attains the capacity**: the probability laws on the plans form a
 compact set, on which the sum is continuous.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `c`: the worth of each plan
 
@@ -137,6 +152,10 @@ theorem exists_planCapacity {M : Menu Ω} (hM : M.Ok) (c : M.Opt → ℝ) :
 /-- **near a best way to draw the plan no plan stands out by more than the capacity.** For if one
 did, a little more weight for it would give more.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hp`, `h0`, `h1`: `M.Ok`; `GoalFree.IsLaw p`; `0 < t`; `t < 1`
+* `hE`: `GoalFree.planCapacity M c = GoalFree.info M p + ∑ i, p i * c i`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `c`: the worth of each plan (implicit)
 * `p`: the chance with which each plan is drawn (implicit), with `hp`: a probability law, `hE`: it
@@ -187,6 +206,9 @@ theorem relEnt_shift_worth_le {M : Menu Ω} (hM : M.Ok) {c : M.Opt → ℝ} {p :
 most the capacity, for every plan. It is the law of the outcome under a best way to draw the plan;
 the bound comes from `relEnt_shift_worth_le`, with the weight going to 0.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `c`: the worth of each plan
 
@@ -271,6 +293,9 @@ theorem exists_planCenter {M : Menu Ω} (hM : M.Ok) (c : M.Opt → ℝ) :
 
 /-- some plan reaches some outcome.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 
 The result is such a plan and such an outcome. -/
@@ -286,6 +311,9 @@ theorem exists_reached {M : Menu Ω} (hM : M.Ok) : ∃ i y, 0 < M.law i y := by
 `v_y^(1−ζ) (max_i W_i(y))^ζ 2^(e_y)`: in the sum of relative entropy and worth all terms cancel but
 `ζ log₂ (W_i(y) / max_i W_i(y))`, which is at most 0, and the logarithm of the total.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hv`, `hζ`: `M.Ok`; `∀ (y : Ω), 0 < v y`; `0 ≤ ζ`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `v`: the volume of each outcome (implicit), with `hv`: positive
 * `ζ`: the exponent (implicit), with `hζ`: not negative

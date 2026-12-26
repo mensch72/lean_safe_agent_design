@@ -66,6 +66,7 @@ abbrev MoveRule (D : Type) : Type := ℝ → Meas ℝ (D × ℝ) → ℝ
 /-- **The law of one move**: a probability on the pairs (wait, later value) that gives no weight to
 negative waits.
 
+* `D`: the durations of waits (implicit)
 * `[Zero D]`, `[LE D]`: the durations, with 0 and an order
 * `lam`: the law
 
@@ -78,6 +79,7 @@ structure IsMoveLaw [Zero D] [LE D] (lam : Meas ℝ (D × ℝ)) : Prop where
 
 /-- the law of a move with the sure wait `d`, after which the landing is drawn.
 
+* `D`: the durations of waits (implicit)
 * `d`: the wait
 * `μ`: the law of the later value
 
@@ -87,6 +89,7 @@ noncomputable def afterWait (d : D) (μ : Meas ℝ ℝ) : Meas ℝ (D × ℝ) :=
 
 /-- **The value of a sure move**: a sure wait and a sure landing.
 
+* `D`: the durations of waits (implicit)
 * `R`: the rule
 * `p`: the present power
 * `d`: the wait
@@ -97,6 +100,7 @@ noncomputable def valueSure (R : MoveRule D) (p : ℝ) (d : D) (x : ℝ) : ℝ :
 
 /-- **The value of a chance move that takes no time.**
 
+* `D`: the durations of waits (implicit)
 * `[Zero D]`: the wait 0
 * `R`: the rule
 * `p`: the present power
@@ -109,6 +113,7 @@ noncomputable def valueChance [Zero D] (R : MoveRule D) (p : ℝ) (μ : Meas ℝ
 /-- **Two moves as one**: the joint law of the total wait and of the value after the second move,
 if the first move draws a wait and the law of the second move.
 
+* `D`: the durations of waits (implicit)
 * `[Add D]`: the sum of two waits
 * `M`: the law of the first wait and of the law of the second move
 
@@ -121,6 +126,7 @@ noncomputable def twoMoves [Add D] (M : Meas ℝ (D × Meas ℝ (D × ℝ))) : M
 /-- **(L1), no time, no power**: in a move that takes no time the present power plays no role.
 Why it is asked: a situation in which nobody stays has no weight of its own.
 
+* `D`: the durations of waits (implicit)
 * `[Zero D]`: the wait 0
 * `R`: the rule
 
@@ -133,6 +139,7 @@ long-term power of the one move that they make up. The left side reads the joint
 wait and of the value at the end; the right side reads the first move and, at the cut, only the
 long-term power there.
 
+* `D`: the durations of waits (implicit)
 * `[Add D]`, `[Zero D]`, `[LE D]`: the durations
 * `R`: the rule
 
@@ -145,6 +152,7 @@ def AxiomCut [Add D] [Zero D] [LE D] (R : MoveRule D) : Prop :=
 
 /-- **(L2), first clause: two chance moves without a wait are one**, at one present power.
 
+* `D`: the durations of moves (implicit)
 * `[Zero D]`: the wait 0
 * `R`: the rule
 
@@ -155,6 +163,7 @@ def AxiomTwoChances [Zero D] (R : MoveRule D) : Prop :=
 
 /-- **(L2), second clause: a wait at constant power may be cut in two.**
 
+* `D`: the durations of moves (implicit)
 * `[Add D]`, `[Zero D]`, `[LE D]`: the durations
 * `R`: the rule
 
@@ -166,6 +175,7 @@ def AxiomCutWait [Add D] [Zero D] [LE D] (R : MoveRule D) : Prop :=
 /-- **(L2), third clause: chance before a wait**. A move with a random wait and a random landing
 has the value of the chance move without a wait that draws which sure move follows.
 
+* `D`: the durations of moves (implicit)
 * `[Zero D]`, `[LE D]`: the durations
 * `R`: the rule
 
@@ -177,6 +187,7 @@ def AxiomChanceBefore [Zero D] [LE D] (R : MoveRule D) : Prop :=
 /-- **(L2), fourth clause: chance after a wait**. A move with a sure wait and a random landing has
 the value of the sure wait after which a chance move without a wait draws the landing.
 
+* `D`: the durations of moves (implicit)
 * `[Zero D]`, `[LE D]`: the durations
 * `R`: the rule
 
@@ -187,6 +198,7 @@ def AxiomChanceAfter [Zero D] [LE D] (R : MoveRule D) : Prop :=
 
 /-- **(L3), common shift**: adding `c` to the present power and to every later value adds `c`.
 
+* `D`: the durations of waits (implicit)
 * `[Zero D]`, `[LE D]`: the durations
 * `R`: the rule
 
@@ -198,6 +210,7 @@ def AxiomShift [Zero D] [LE D] (R : MoveRule D) : Prop :=
 /-- **(L4), increasing in the later value**: raising the later value on a branch that has a
 positive probability raises the value.
 
+* `D`: the durations of waits (implicit)
 * `[Zero D]`, `[LE D]`: the durations
 * `R`: the rule
 
@@ -211,6 +224,7 @@ def AxiomMonoLater [Zero D] [LE D] (R : MoveRule D) : Prop :=
 /-- **(L4), increasing in the present power**: raising the present power raises the value of a
 sure move that takes time.
 
+* `D`: the durations of waits (implicit)
 * `[Zero D]`, `[LT D]`: the durations
 * `R`: the rule
 
@@ -222,6 +236,7 @@ def AxiomMonoPower [Zero D] [LT D] (R : MoveRule D) : Prop :=
 /-- **(L5), steady state**: power `p` for a while and then the long-term power `p` have the
 long-term power `p`. This fixes the unit and the zero of long-term power by those of power.
 
+* `D`: the durations of moves (implicit)
 * `[Zero D]`, `[LE D]`: the durations
 * `R`: the rule
 
@@ -233,6 +248,7 @@ def AxiomSteady [Zero D] [LE D] (R : MoveRule D) : Prop :=
 sure move stays below a bound, however large the present power is. In words: no amount of power
 for the time `d` makes up for a later value.
 
+* `D`: the durations of waits (implicit)
 * `[Zero D]`, `[LT D]`: the durations
 * `R`: the rule
 
@@ -242,6 +258,7 @@ def AxiomNoComp [Zero D] [LT D] (R : MoveRule D) : Prop :=
 
 /-- **The axioms (L1) to (L6) on a rule for one move.**
 
+* `D`: the durations of moves (implicit)
 * `[AddCommMonoid D]`, `[PartialOrder D]`: the durations
 * `R`: the rule
 
@@ -268,6 +285,7 @@ structure LowAxioms [AddCommMonoid D] [PartialOrder D] (R : MoveRule D) : Prop w
 lies strictly between 0 and 1 at every positive wait. For real waits it is `γ^d` with `0 < γ < 1`
 (`isDisc_real`).
 
+* `D`: the durations (implicit)
 * `[AddCommMonoid D]`, `[PartialOrder D]`: the durations
 * `a`: the function
 
@@ -294,6 +312,7 @@ noncomputable def lowOf (η x : ℝ) : ℝ := (2 : ℝ) ^ (-(η * x))
 /-- **The powerlessness after one move**: the expectation of
 `(1 − a(d)) 2^(−η p) + a(d) 2^(−η x)` over the wait `d` and the later value `x`.
 
+* `D`: the durations (implicit)
 * `η`: the exponent
 * `a`: the discount of a wait
 * `p`: the present power
@@ -305,6 +324,7 @@ noncomputable def lowMean (η : ℝ) (a : D → ℝ) (p : ℝ) (lam : Meas ℝ (
 
 /-- **The rule of the note**: `L = −(1/η) log₂ E[(1 − a(D)) 2^(−η P) + a(D) 2^(−η L′)]`.
 
+* `D`: the durations of moves (implicit)
 * `η`: the exponent
 * `a`: the discount of a wait
 

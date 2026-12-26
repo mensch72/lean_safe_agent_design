@@ -28,6 +28,8 @@ variable {I A : Type}
 
 /-- a Luce rule gives the greater probability to the greater weight.
 
+* `hv`, `hm`, `ha`, `hb`: `∀ (y : V), 0 < v y`; `IsMenu Set.univ l x`; `a ∈ l`; `b ∈ l`
+* `h`: `v (x b) ≤ v (x a)`
 * `V`, `A`: the data and the actions (implicit)
 * `v`: the weights (implicit), with `hv`: positive
 * `l`, `x`: the menu (implicit), with `hm`: it is one
@@ -43,6 +45,8 @@ theorem luce_mono {V : Type} {v : V → ℝ} (hv : ∀ y, 0 < v y) {l : List A} 
 
 /-- the weights of the form are positive.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`: `I` is finite
 * `t`, `α`, `b`, `c`: the targets and the factors
 * `y`: the data of an action
 
@@ -52,6 +56,10 @@ theorem severalWeight_pos [Fintype I] (t : I → ℝ) (α : ℝ) (b c : I → �
 
 /-- the weights of the form grow with every level and with assistance.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`: `I` is finite
+* `hα`, `hb`, `hc`, `h1`: `0 ≤ α`; `∀ (i : I), 0 ≤ b i`; `∀ (i : I), 0 ≤ c i`; `z.1 ≤ y.1`
+* `h2`: `z.2 ≤ y.2`
 * `t`, `α`, `b`, `c`: the targets and the factors, with `hα`, `hb`, `hc`: not negative
 * `y`, `z`: the data of two actions (implicit), with `h1`, `h2`: `z` has nowhere more than `y`
 
@@ -65,6 +73,8 @@ theorem severalWeight_mono [Fintype I] (t : I → ℝ) {α : ℝ} {b c : I → �
 
 /-- a sum of functions of the levels, after a change of one level.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `f`: for each constraint the function of its level
 * `x`: the levels
 * `i`, `u`: the constraint whose level changes, and its new level
@@ -80,6 +90,8 @@ theorem sum_change [Fintype I] [DecidableEq I] (f : I → ℝ → ℝ) (x : I �
 
 /-- the weight after a change of one level.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `t`, `α`, `b`, `c`: the targets and the factors
 * `y`: the data of an action
 * `i`, `u`: the constraint whose level changes, and its new level
@@ -98,6 +110,7 @@ theorem severalWeight_change [Fintype I] [DecidableEq I] (t : I → ℝ) (α : �
 
 /-- **Every rule of the form meets the axioms.**
 
+* `hα`, `hb`, `hc`: `0 ≤ α`; `∀ (i : I), 0 ≤ b i`; `∀ (i : I), 0 ≤ c i`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `t`, `α`, `b`, `c`: the targets and the factors, with `hα`, `hb`, `hc`: not negative
 * `X`: the axiom
@@ -140,6 +153,7 @@ theorem severalRule_holds [Fintype I] [DecidableEq I] (t : I → ℝ) {α : ℝ}
 
 /-- a rule with the same probabilities as one that meets an axiom meets it.
 
+* `h`, `H`: `SameOn Set.univ R R'`; `Constrained.SeveralAxiom.Holds t R' X`
 * `I`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `t`: the targets
 * `R`, `R'`: the rules (implicit), with `h`: the same probabilities
@@ -171,6 +185,7 @@ theorem holds_of_same [DecidableEq I] {t : I → ℝ} {R R' : DataRule (ManyData
 
 /-- two Luce rules with the same probabilities have weights in the same proportions.
 
+* `hv`, `hv'`: `∀ (y : V), 0 < v y`; `∀ (y : V), 0 < v' y`
 * `V`, `A`: the data and the actions (implicit)
 * `v`, `v'`: the weights (implicit), with `hv`, `hv'`: positive
 * `hA`: there are two different actions
@@ -193,6 +208,8 @@ theorem luce_proportions {V : Type} {v v' : V → ℝ} (hv : ∀ y, 0 < v y) (hv
 
 /-- the weight of an action that is just on every target and gives no assistance is 1.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`: `I` is finite
 * `t`, `α`, `b`, `c`: the targets and the factors
 
 The result is the equation. -/
@@ -201,6 +218,7 @@ theorem severalWeight_base [Fintype I] (t : I → ℝ) (α : ℝ) (b c : I → �
 
 /-- **The numbers of the form are unique.**
 
+* `h`: `SameOn Set.univ (Constrained.severalRule t α b c) (Constrained.severalRule t α' b' c')`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are two different actions
 * `t`: the targets
@@ -288,6 +306,7 @@ def SeveralAxiom.one [DecidableEq I] (i : I) : SeveralAxiom I → Option FormAxi
 
 /-- the axiom of the list that an axiom on one constraint comes from.
 
+* `I`: the constraints (implicit)
 * `i`: the constraint that is read
 * the axiom on one constraint
 
@@ -303,6 +322,10 @@ def FormAxiom.back (i : I) : FormAxiom → SeveralAxiom I
 
 /-- an axiom of the list is found again from the axiom on one constraint that it becomes.
 
+* `I`: the constraints (implicit)
+* `[DecidableEq I]`: equality in `I` can be decided
+* `Z`: an axiom of the list (implicit)
+* `h`: `Constrained.SeveralAxiom.one i X = some Z`
 * `i`: the constraint that is read (implicit)
 * `X`: an axiom of the list (implicit), `Z`: an axiom on one constraint (implicit), with `h`: `X`
   becomes `Z`
@@ -332,6 +355,8 @@ theorem back_one [DecidableEq I] {i : I} {X : SeveralAxiom I} {Z : FormAxiom}
 
 /-- a rule that reads one constraint obeys the laws of a rule if the rule for one constraint does.
 
+* `I`, `A`: the constraints, the actions (implicit)
+* `hR`: `DataRule.IsRuleOn Set.univ R`
 * `i`: the constraint that is read
 * `R`: the rule for one constraint (implicit), with `hR`: it obeys the laws
 

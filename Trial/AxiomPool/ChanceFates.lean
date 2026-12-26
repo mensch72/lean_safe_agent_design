@@ -30,6 +30,8 @@ variable {S T Ω X H : Type} {L : LongMetric}
 
 /-- the power of a weighted sum against the weighted sum of the powers.
 
+* `[Fintype H]`, `[Nonempty H]`: `H` is finite; `H` is not empty
+* `hω`, `hl`, `h0`: `∀ (h : H), 0 < ω h`; `∀ (h : H), 0 < l h`; `0 < q`
 * `H`: the players (implicit)
 * `ω`: the numbers of humans (implicit), `hω`: positive
 * `l`: a number for each player (implicit), `hl`: positive
@@ -62,6 +64,11 @@ theorem weighted_pow [Fintype H] [Nonempty H] {ω : H → ℝ} (hω : ∀ h, 0 <
 
 /-- **Different fates against a common one**, for any way `Λ` of adding up over time and chance.
 
+* `H`: the players (implicit)
+* `[Fintype H]`, `[Nonempty H]`: `H` is finite; `H` is not empty
+* `Λ`: a function of a table of numbers (implicit)
+* `W`: a number (implicit)
+* `hθ`, `hξ`, `hω`: `0 < θ`; `0 < ξ`; `∀ (h : H), 0 < ω h`
 * `Y`: what is added up over (implicit); `Λ`: the sum (implicit)
 * `hmono`, `hsum`: `Λ` is monotone, and linear for finite sums over the players
 * `θ`, `ξ`: the exponents (implicit), `hθ`, `hξ`: positive
@@ -93,6 +100,9 @@ theorem fates_of {Y : Type} [Fintype H] [Nonempty H] {Λ : (Y → ℝ) → ℝ}
 
 /-- the sum over the players of a common value.
 
+* `H`: the players (implicit)
+* `[Fintype H]`: `H` is finite
+* `hω`, `hξ`: `∀ (h : H), 0 < ω h`; `ξ ≠ 0`
 * `ω`: the numbers of humans, `hω`: positive
 * `θ`, `ξ`: the exponents (implicit), `hξ`: not 0
 * `y`: the common power
@@ -105,6 +115,8 @@ theorem common_pow [Fintype H] {ω : H → ℝ} (hω : ∀ h, 0 < ω h) {θ ξ :
 
 /-- the metric of the published note without the logarithm.
 
+* `S`: the situations (implicit)
+* `hμ`, `hm`: `μ.Ok`; `Pool.Peopled m`
 * `p`: the numbers
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
@@ -120,6 +132,10 @@ theorem low_note (p : LongPar) {μ : Prospect S} (hμ : μ.Ok) {m : Population (
 
 /-- expectations and finite sums over the players change places.
 
+* `Ω`, `H`: the outcomes, finitely many; the players (implicit)
+* `[Fintype H]`: `H` is finite
+* `a`: a number for each player
+* `f`: a number for each player and outcome
 * `μ`: the law; `a`: a factor for each player; `f`: a number for each player and outcome
 
 The result is the equality. -/
@@ -131,6 +147,10 @@ theorem expect_players [Fintype H] (μ : Meas ℝ Ω) (a : H → ℝ) (f : H →
 
 /-- totals and finite sums over the players change places.
 
+* `S`, `H`: the situations, the players (implicit)
+* `[Fintype H]`: `H` is finite
+* `a`: a number for each player
+* `f`: a number for each player and situation
 * `r`, `κ`: the rate and the unit (implicit)
 * `c`: the course; `a`: a factor for each player; `f`: a number for each player and situation
 
@@ -143,6 +163,10 @@ theorem total_players [Fintype H] {r κ : ℝ} (c : Course S) (a : H → ℝ) (f
 
 /-- expected totals read a prospect only through the courses of the powers.
 
+* `S`, `T`: the situations, the situations that are read (implicit)
+* `x`: a number for each situation (implicit)
+* `y`: a number for each point (implicit)
+* `f`: a function of a number
 * `r`, `κ`: the rate and the unit (implicit)
 * `μ`, `ν`: two prospects (implicit); `x`, `y`: a life in each (implicit)
 * `h`: the courses of the powers have the same law; `f`: a function of a power
@@ -249,6 +273,9 @@ theorem htc_fate_only (p : Exps) : (AxiomCommonFate (humansTimeChance p) → p.�
 
 /-- the own long-term power reads only the law of the course of the powers.
 
+* `S`, `T`: the situations, the situations that are read (implicit)
+* `x`: a number for each situation (implicit)
+* `y`: a number for each point (implicit)
 * `p`: the numbers
 * `μ`, `ν`: two prospects (implicit); `x`, `y`: a life in each (implicit)
 * `h`: the courses of the powers have the same law
@@ -342,6 +369,7 @@ def AxiomEqualWorlds (L : LongMetric) : Prop := ∀ (S T H : Type) [Fintype H] [
 /-- a metric that gives `ω` humans with one life the own power of each, plus a number that depends
 on `ω` only, meets `AxiomEqualWorlds`.
 
+* `L`: the metric (implicit)
 * `p`: the numbers
 * `hl`: only how many humans live which life counts
 * `hg`: the value of a group of `ω` humans with one life
@@ -394,6 +422,8 @@ def AxiomGroups (L : LongMetric) : Prop := ∃ G : ℝ → ℝ → ℝ, ∀ (S :
 
 /-- a metric that agrees with one that meets `AxiomGroups` meets it.
 
+* `L`: the metric (implicit)
+* `h'`: `Pool.AxiomGroups L'`
 * `L'`: the other metric (implicit), `h'`: it meets the axiom
 * `h`: the two agree on prospects and on populations with somebody in them
 
@@ -422,6 +452,8 @@ theorem tch_groups (p : Exps) : AxiomGroups (timeChanceHumans p) := by
 
 /-- two groups can fix the whole only if the exponents over the sum and over the humans agree.
 
+* `L`: the metric (implicit)
+* `hμ`, `hθ`, `hξ`, `hk`: `μ.Ok`; `0 < θ`; `0 < ξ`; `0 < k`
 * `μ`, `θ`, `ξ`, `k`: the prospect, the exponents and the factor (implicit)
 * `h`: `TwoPoint`; `hμ`: `μ` is a prospect; `hθ`, `hξ`, `hk`: the numbers are positive
 * `hL`: the axiom
@@ -458,6 +490,7 @@ theorem TwoPoint.groups {μ : Prospect Bool} {θ ξ k : ℝ} (h : TwoPoint L μ 
 
 /-- a sure course with two halves of the same weight, first over the humans.
 
+* `hd`, `e`: `0 ≤ d`; `discExp p.r d = 1 / 2`
 * `p`: the numbers
 * `d`: the time in the first situation (implicit), `hd`: not negative, `e`: its discount factor is
   one half
@@ -476,6 +509,7 @@ theorem htc_half (p : Exps) {d : ℝ} (hd : 0 ≤ d) (e : discExp p.r d = 1 / 2)
 
 /-- `AxiomGroups` for `humansTimeChance` needs `η = ξ`.
 
+* `h`: `Pool.AxiomGroups (Pool.humansTimeChance p)`
 * `p`: the numbers; `h`: the axiom
 
 The result is the equality. The two groups live on a sure course. -/

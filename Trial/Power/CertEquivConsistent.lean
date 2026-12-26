@@ -67,6 +67,7 @@ noncomputable def stepL (κ γ u x : ℝ) : ℝ :=
 /-- **The metric reads the successors through `certEquiv κ`**: the long-term power of a state is
 one step from the certainty equivalent, with `λ = κ`, of the law of `L` at its successors.
 
+* `hκ`, `hℓ`: `κ ≠ 0`; `ℓ.IsProb`
 * `κ`: the exponent, not 0 (`hκ`)
 * `γ`, `u`: the discount factor and the present term
 * `ℓ`: the law of `L` at the successors, a probability (`hℓ`)
@@ -78,6 +79,7 @@ theorem stateL_eq_stepL {κ : ℝ} (hκ : κ ≠ 0) (γ u : ℝ) {ℓ : Meas ℝ
 
 /-- One step of the metric, at the count level.
 
+* `hκ`, `hγ`, `hu`: `κ ≠ 0`; `0 < γ`; `0 ≤ u`
 * `κ`: the exponent, not 0 (`hκ`)
 * `γ`, `u`: positive and not negative (`hγ`, `hu`)
 * `x`: the value of `L` at the successor
@@ -93,6 +95,7 @@ theorem two_rpow_stepL {κ γ u : ℝ} (hκ : κ ≠ 0) (hγ : 0 < γ) (hu : 0 �
 
 /-- The function `x ↦ 2 ^ (−(κ x))` takes every value once.
 
+* `hκ`, `h`: `κ ≠ 0`; `2 ^ (-(κ * x)) = 2 ^ (-(κ * y))`
 * `κ`: not 0 (`hκ`)
 * `x`, `y`: two arguments with the same value (`h`)
 
@@ -103,6 +106,7 @@ theorem two_rpow_neg_mul_inj {κ : ℝ} (hκ : κ ≠ 0) {x y : ℝ}
 
 /-- One step of the metric is strictly increasing in the value at the successor.
 
+* `hκ`, `hγ`, `hu`: `κ ≠ 0`; `0 < γ`; `0 ≤ u`
 * `κ`: the exponent, not 0 (`hκ`)
 * `γ`, `u`: positive and not negative (`hγ`, `hu`)
 
@@ -150,6 +154,7 @@ def AxiomM6 (κ γ u : ℝ) (m : Meas ℝ ℝ → ℝ) : Prop :=
 /-- **Consistency with the metric forces `λ = κ`**: a function of laws that keeps sure values
 meets (M5) exactly if it is `certEquiv κ`. The axioms (M2) to (M4) are not needed.
 
+* `hκ`, `hγ`, `hu`, `h1`: `κ ≠ 0`; `0 < γ`; `0 ≤ u`; `AxiomM1 m`
 * `κ`: the exponent, not 0 (`hκ`)
 * `γ`, `u`: positive and not negative (`hγ`, `hu`)
 * `m`: a function of laws with (M1) (`h1`)
@@ -172,6 +177,7 @@ theorem axiomM5_iff {κ γ u : ℝ} (hκ : κ ≠ 0) (hγ : 0 < γ) (hu : 0 ≤ 
 successors' long-term power is the long-term power of the present state" holds at every law only
 if there is no present term and no discounting, and then for `certEquiv κ` only.
 
+* `hκ`, `hγ`, `hu`, `h1`: `κ ≠ 0`; `0 < γ`; `0 ≤ u`; `AxiomM1 m`
 * `κ`: the exponent, not 0 (`hκ`)
 * `γ`, `u`: positive and not negative (`hγ`, `hu`)
 * `m`: a function of laws with (M1) (`h1`)
@@ -206,6 +212,7 @@ theorem stateL_eq_cert_iff {κ γ u : ℝ} (hκ : κ ≠ 0) (hγ : 0 < γ) (hu :
 /-- Without a present term the time of the resolution never matters: one step of the metric is
 then a shift of `L`.
 
+* `hκ`, `hγ`, `hm`: `κ ≠ 0`; `0 < γ`; `IsCertEquiv m`
 * `κ`: the exponent, not 0 (`hκ`)
 * `γ`: the discount factor, positive (`hγ`)
 * `m`: a certainty equivalent (`hm`)
@@ -225,6 +232,7 @@ theorem axiomM6_of_zero {κ γ : ℝ} (hκ : κ ≠ 0) (hγ : 0 < γ) {m : Meas 
 /-- **The present term decides**: with a present term `u > 0` the time of the resolution does not
 matter exactly for `λ = κ`. One law with two values of `L` tells every other `λ` apart.
 
+* `hκ`, `hγ`, `hu`: `κ ≠ 0`; `0 < γ`; `0 < u`
 * `κ`: the exponent, not 0 (`hκ`)
 * `γ`, `u`: positive (`hγ`, `hu`)
 * `lam`: the parameter `λ`
@@ -368,6 +376,7 @@ def AxiomD8 (κ γ u : ℝ) (R : DataRule (FinDist ℝ ℝ) A) : Prop :=
 
 /-- The members of the family with `λ = κ` and `β ≥ 0` meet (D8).
 
+* `hκ`, `hγ`, `hu`, `hβ`: `κ ≠ 0`; `0 < γ`; `0 ≤ u`; `0 ≤ β`
 * `A`: the actions
 * `κ`: the exponent, not 0 (`hκ`)
 * `γ`, `u`: positive and not negative (`hγ`, `hu`)
@@ -385,6 +394,7 @@ theorem certRule_axiomD8 {κ γ u β : ℝ} (hκ : κ ≠ 0) (hγ : 0 < γ) (hu 
 /-- **Consistency with the metric singles out `λ = κ` among the decision rules**: for `β > 0` and
 at least two actions the rule with the parameters `λ` and `β` meets (D8) only for `λ = κ`.
 
+* `hκ`, `hγ`, `hu`, `hβ`: `κ ≠ 0`; `0 < γ`; `0 ≤ u`; `0 < β`
 * `A`: the actions
 * `hA`: there are two different actions
 * `κ`: the exponent, not 0 (`hκ`)
@@ -417,6 +427,7 @@ theorem certRule_axiomD8_iff (hA : ∃ a b : A, a ≠ b) {κ γ u β : ℝ} (hκ
 
 /-- **Form (a) agrees with the metric only for `κ = 1`**, for `β > 0` and at least two actions.
 
+* `hκ`, `hγ`, `hu`, `hβ`: `κ ≠ 0`; `0 < γ`; `0 ≤ u`; `0 < β`
 * `A`: the actions
 * `hA`: there are two different actions
 * `κ`: the exponent, not 0 (`hκ`)
@@ -436,6 +447,7 @@ laws of `L` meets (D1) for some certainty equivalent, the axioms (D2) to (D6) at
 (D8), exactly if it is form (b), `π(a) ∝ (E 2^(−κL))^(−β/κ)`, with `β ≥ 0`. With `β/κ` as the
 parameter this is form (c).
 
+* `hκ`, `hγ`, `hu`: `κ ≠ 0`; `0 < γ`; `0 ≤ u`
 * `A`: the actions
 * `hA`: there are three different actions
 * `κ`: the exponent, not 0 (`hκ`)

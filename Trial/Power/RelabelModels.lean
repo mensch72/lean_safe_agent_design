@@ -184,6 +184,8 @@ variable {ρ : S.Relabelling S'} {f : X ≃ X'} {G : EventGameForm S X K D}
 correspond, and relabelled profiles and joint policies, the state policies of the two closed
 models are relabelled.
 
+* `hown`, `hπ`, `hτ`: `∀ (i : S.M), own' (ρ.M i) = own i`; `Profile.RelabelledAlong ρ π π'`;
+  `InfoPolicy.RelabelledAlong ρ τ τ'`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states, the scalars and the laws of waiting
   times
 * `ρ`, `f`, `G`, `G'`: the relabelling of the signatures, the bijection of the states and the two
@@ -207,6 +209,10 @@ forms, weights that agree at a move and its image, legs that correspond one by o
 state policies, cells that agree at a state and its image) and boundary values that agree, the
 capabilities agree at a state and its image.
 
+* `hw`, `hcont`: `∀ (m : Move S X), w' (Move.map (⇑ρ.E) (⇑ρ.A) (⇑f) m) = w m`; `∀ (x : X) (j : ℕ),
+  cont' (f x) j = cont x j`
+* `hlegs`: `List.Forall₂ (fun l l' ↦ StatePolicy.RelabelledAlong ρ f l.1 l'.1 ∧ ∀ (x : X), l'.2 (f
+  x) = l.2 x) legs legs'`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states, the scalars and the laws of waiting
   times
 * `[Semiring K]`: the scalars form a semiring
@@ -244,6 +250,8 @@ variable {ρ : S.Relabelling S'} {γ : Γ ≃ Γ'} {α : A ≃ A'} {f : X ≃ X'
 the image of the human `h` aims at the image of the aim `a` is the one for `h` and `a`,
 relabelled.
 
+* `hH`, `hG`, `hπ`: `HumanModel.RelabelledAlong ρ γ α f H H'`; `EventGameForm.RelabelledAlong ρ f G
+  G'`; `Profile.RelabelledAlong ρ π π'`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states, the scalars and the laws of waiting
   times
 * `Γ`, `Γ'`, `A`, `A'`: the goal labels and the aims
@@ -266,6 +274,10 @@ capability of the image of the human for a meaning of the second model and the i
 aims, at the image of a state, is the capability of the human for that meaning read through the
 map of states and the aims, at the state.
 
+* `hH`, `hG`, `hπ`, `hw`: `HumanModel.RelabelledAlong ρ γ α f H H'`; `EventGameForm.RelabelledAlong
+  ρ f G G'`; `Profile.RelabelledAlong ρ π π'`; `∀ (m : Move S X), w' (Move.map (⇑ρ.E) (⇑ρ.A) (⇑f) m)
+  = w m`
+* `hcont`: `∀ (x : X) (j : ℕ), cont' (f x) j = cont x j`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states, the scalars and the laws of waiting
   times
 * `[Semiring K]`: the scalars form a semiring
@@ -315,6 +327,10 @@ theorem capability_eq [Semiring K] (hH : H.RelabelledAlong ρ γ α f H')
 capability of the image of the human `h` for the image of the goal label `g`, at the image of a
 state, is the capability of `h` for `g` at the state.
 
+* `hH`, `hG`, `hπ`, `hw`: `HumanModel.RelabelledAlong ρ γ α f H H'`; `EventGameForm.RelabelledAlong
+  ρ f G G'`; `Profile.RelabelledAlong ρ π π'`; `∀ (m : Move S X), w' (Move.map (⇑ρ.E) (⇑ρ.A) (⇑f) m)
+  = w m`
+* `hcont`: `∀ (x : X) (j : ℕ), cont' (f x) j = cont x j`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states, the scalars and the laws of waiting
   times
 * `[Semiring K]`: the scalars form a semiring
@@ -371,6 +387,8 @@ theorem RuleFamily.paper_relabelInvariant (dr dh : Discount K) :
 and profiles, and a rule family with the same rates in the two models along the bijections, the
 value at the images of a human, a goal label and a state is the value at them.
 
+* `hW`, `hH`, `hπ`: `WorldModel.RelabelledAlong ρ f W W'`; `HumanModel.RelabelledAlong ρ γ α f H
+  H'`; `Profile.RelabelledAlong ρ π π'`
 * `S`, `S'`, `X`, `X'`: the signatures and the states
 * `Γ`, `Γ'`, `A`, `A'`: the goal labels and the aims
 * `ρ`, `γ`, `α`, `f`: the relabelling of the signatures and the bijections of the goal labels,

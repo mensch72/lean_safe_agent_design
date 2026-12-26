@@ -393,6 +393,8 @@ theorem mass_joinKern_lt_iff {F : ModelFamily K V ι St} {r : PassRule ι St}
 /-- the rows of the joined kernel have weights that are not negative and add up to at most 1, if
 those of the models do and the entry laws are probabilities.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
 * `K`, `V`, `ι`, `St`, `F`, `r`, `hε`: as in `mass_joinKern_lt_iff`
 * `hk`: every row of every model is a sub-probability
 * `p`: the place
@@ -426,6 +428,8 @@ move at which weight is lost. If all moves take time under discounting, this hol
 circle of hand-overs is without a move; if no time passes, a circle that play cannot leave excludes
 it.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
 * `K`, `V`, `ι`, `St`, `F`, `r`, `hε`, `hk`: as in `joinKern_isSubProb`
 * `[Finite ι]`, `[∀ i, Finite (St i)]`: finitely many models with finitely many states
 

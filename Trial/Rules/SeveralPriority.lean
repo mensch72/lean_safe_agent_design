@@ -94,6 +94,9 @@ def MattersBeside [DecidableEq I] (t : I → ℝ) (p j : I) (R : DataRule (ManyD
 
 /-- the level of `p` in data in which only `p` and `j` vary.
 
+* `I`: the constraints (implicit)
+* `[DecidableEq I]`: equality in `I` can be decided
+* `h`: `p ≠ j`
 * `z`, `p`, `j`, `y`: as in `pairData`, with `h`: `p` is not `j`
 
 The result is the equation. -/
@@ -104,6 +107,9 @@ theorem pairData_fst [DecidableEq I] (z : ManyData I) {p j : I} (h : p ≠ j) (y
 
 /-- the level of a third constraint in such data.
 
+* `I`: the constraints (implicit)
+* `[DecidableEq I]`: equality in `I` can be decided
+* `h1`, `h2`: `i ≠ p`; `i ≠ j`
 * `z`, `p`, `j`, `y`: as in `pairData`
 * `i`: a constraint (implicit), with `h1`, `h2`: it is neither `p` nor `j`
 
@@ -115,6 +121,7 @@ theorem pairData_other [DecidableEq I] (z : ManyData I) {p j i : I} (h1 : i ≠ 
 
 /-- **Strict priority, continuity and an effect of the second constraint exclude each other.**
 
+* `h`, `hR`: `p ≠ j`; `DataRule.IsRuleOn Set.univ R`
 * `I`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `t`: the targets
 * `p`, `j`: the two constraints (implicit), with `h`: they differ
@@ -158,6 +165,7 @@ theorem priority_excl [DecidableEq I] (t : I → ℝ) {p j : I} (h : p ≠ j)
 
 /-- the odds of two actions of a Luce rule: one is more probable exactly if its weight is greater.
 
+* `hv`, `hm`, `ha`, `hb`: `∀ (y : V), 0 < v y`; `IsMenu Set.univ l x`; `a ∈ l`; `b ∈ l`
 * `V`, `A`: the data and the actions (implicit)
 * `v`: the weights (implicit), with `hv`: positive
 * `l`, `x`: the menu (implicit), with `hm`: it is one
@@ -172,6 +180,9 @@ theorem luce_prob_lt_iff {V : Type} {v : V → ℝ} (hv : ∀ y, 0 < v y) {l : L
 
 /-- the sum over all constraints, split into two of them and the others.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `h`: `p ≠ j`
 * `p`, `j`: the two constraints (implicit), with `h`: they differ
 * `f`: the terms
 
@@ -183,6 +194,7 @@ theorem sum_two [Fintype I] [DecidableEq I] {p j : I} (h : p ≠ j) (f : I → �
 
 /-- **In the exponential form `p` comes strictly before `j` exactly if `j` does not count at all.**
 
+* `h`, `hb`, `hc`: `p ≠ j`; `∀ (i : I), 0 ≤ b i`; `∀ (i : I), 0 ≤ c i`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are two different actions
 * `t`: the targets

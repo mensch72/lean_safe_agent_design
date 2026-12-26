@@ -4,9 +4,8 @@ import Trial.Rules.EndlessRoom
 # Plays that are cut off later and later need not have a limit (trial)
 
 A robot is in a room with a human. It may stay, and then the same situation comes back; or it may do
-the human a favour and leave for good. The human's only goal is that the favour is done next. So the
-human's power in the room is the greater the more likely the robot is to do the favour, and it is
-the greater the more often the robot leaves.
+the human a favour and leave for good. The human can reach something from the room only by this
+favour. So the human's power in the room is the greater the more likely the robot is to leave.
 
 * If the robot is likely to leave, the human has much power in the room. Then staying is good for
   long-term power, and the rule makes the robot stay more often.
@@ -128,7 +127,9 @@ theorem rule_eq {W : Sit Unit Room → ℝ} (h1 : 0 < W home) (h2 : W away = 13 
 
 /-! ### The plays that are cut off -/
 
-/-- **One move more.** The value of `V_L` in the room with one move more, if it is `w` before. -/
+/-- **One move more.** The value of `V_L` in the room with one move more, if it is `w` before.
+
+* `w`: the value after the move -/
 noncomputable def oneMore (w : ℝ) : ℝ :=
   (13 / 99) ^ 2 / ((13 / 99) ^ 2 + w ^ 2) *
       (13 / 18 / (1 + 50 * (w ^ 2 / ((13 / 99) ^ 2 + w ^ 2)) ^ 2) + 5 / 18 * w) +

@@ -47,6 +47,7 @@ def subOpt [Semiring K] [LinearOrder K] (Gs : EventGameForm Ss Xs K Ds) (entry :
 
 /-- the value, the guarantee and the ceiling of `Revision.lean` are cases of `subOpt`.
 
+* `[Semiring K]`, `[LinearOrder K]`: `K` is a semiring; `K` is linearly ordered
 * `Ss`, `Xs`, `Ds`, `X`, `K`, `Gs`, `entry`, `exit`, `σs`, `f`: as in `subOpt`
 * `ws`, `cms`, `κs`: the metric's weight, contribution and factor of each move of the sub-model
 * `who`: the movers that optimise in `subGuar` and `subCeil`
@@ -69,6 +70,7 @@ theorem subOpt_cases [Semiring K] [LinearOrder K] (Gs : EventGameForm Ss Xs K Ds
 /-- **`subOpt` is monotone** in the arrival terms and in the reading of the sub-model's steps; so a
 bracket at a step of the sub-model gives a bracket at the coarse step, at any depth.
 
+* `[Semiring K]`, `[LinearOrder K]`: `K` is a semiring; `K` is linearly ordered
 * `Ss`, `Xs`, `Ds`, `X`, `K`, `Gs`, `entry`, `exit`, `σs`, `lows`, `highs`: as in `subOpt`
 * `[IsOrderedRing K]`, `[WaitWF Ds]`: an ordered semiring; the well-formedness of the laws
 * `hGs`, `hen`, `hσ`: `Gs` is well formed, the entry law is not negative and `σs` is a policy at
@@ -88,6 +90,8 @@ theorem subOpt_mono [Semiring K] [LinearOrder K] [IsOrderedRing K] [WaitWF Ds]
 
 /-- the arrival terms are monotone in the continuation values.
 
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is a semiring; `K` is ordered; sums
+  and products in `K` respect the order
 * `S`, `X`, `K`: the coarse signature, the states and the scalars, an ordered semiring
 * `cm`, `κ`, `x₀`, `e₀`, `y₀`, `a₀`: as in `arrivalAt`
 * `hκ`: the factors are not negative
@@ -102,6 +106,7 @@ theorem arrivalAt_mono [Semiring K] [PartialOrder K] [IsOrderedRing K] (cm : Mov
 
 /-- the reader of a sub-model reads the coarse values below the step only.
 
+* `[Semiring K]`, `[LinearOrder K]`: `K` is a semiring; `K` is linearly ordered
 * `S`, `X`, `K`, `D`, `G`: the signature, the states, the scalars, the laws and the coarse form
 * `Ss`, `Xs`, `Ds`, `Gs`, `entry`, `exit`, `σs`, `lows`, `highs`, `Rs`: as in `subOpt`
 * `cm`, `κ`, `x₀`, `e₀`, `y₀`, `a₀`: as in `arrivalAt`
@@ -128,6 +133,8 @@ theorem stepReadsBelow_subOpt [Semiring K] [LinearOrder K] {G : EventGameForm S 
 /-- **the reader of a sub-model is monotone**, and a bracket inside the sub-model gives a bracket at
 the coarse step: this supplies the hypotheses of `optValue_refine_bracket`.
 
+* `[Semiring K]`, `[LinearOrder K]`, `[IsOrderedRing K]`: `K` is a semiring; `K` is linearly
+  ordered; sums and products in `K` respect the order
 * `S`, `X`, `K`, `cm`, `κ`, `hκ`, `x₀`, `e₀`, `y₀`, `a₀`, `v`, `v'`, `hv`: as in `arrivalAt_mono`
 * `[WaitWF Ds]`, `Ss`, `Xs`, `Ds`, `Gs`, `hGs`, `entry`, `hen`, `exit`, `σs`, `hσ`, `lows`, `highs`,
   `Rs`, `Rs'`, `hR`: as in `subOpt_mono`; with `Rs' = Rs` the result is the monotonicity
@@ -147,6 +154,8 @@ theorem subOpt_reader_mono [Semiring K] [LinearOrder K] [IsOrderedRing K] [WaitW
 
 /-- **exactness**: the sub-model's own input gives every coarse state the refined value.
 
+* `Xs`, `Ds`: the states of the sub-model, the durations of the sub-model (implicit)
+* `Ss`: the signature: who moves at an event, and with which actions (implicit)
 * `S`, `X`, `K`, `D`, `G`, `σ`, `bd`, `lows`, `highs`, `R`: the coarse model and its reading, as in
   `EventGameForm.optValue`; for a linear metric under the fixed policy `σ` take `lows` and `highs`
   constantly `false`
@@ -184,6 +193,7 @@ def EventGameForm.CanReach [Zero K] (G : EventGameForm S X K D) : X → X → Pr
 
 /-- **states from which the step is not reached keep their value for every input.**
 
+* `[Semiring K]`, `[LinearOrder K]`: `K` is a semiring; `K` is linearly ordered
 * `S`, `X`, `K`, `D`, `G`, `σ`, `bd`, `lows`, `highs`: as in `EventGameForm.optValue`
 * `[DecidableEq X]`: equality of states
 * `hσ`: `σ` charges menu actions only
@@ -213,6 +223,7 @@ theorem optValue_unreached [Semiring K] [LinearOrder K] [DecidableEq X]
 /-- **the bracket before and after a refinement**: the optimum with the refined step lies between
 the values with the new lower and upper input, and these lie inside the old bracket.
 
+* `[Semiring K]`, `[LinearOrder K]`: `K` is a semiring; `K` is linearly ordered
 * `S`, `X`, `K`, `D`, `G`, `σ`, `bd`, `lows`, `highs`, `R`: as in `EventGameForm.optValue`; for one
   optimising mover one of the two sets has one member and the other none
 * `[IsOrderedRing K]`, `[WaitWF D]`, `[DecidableEq X]`: an ordered semiring, the well-formedness of

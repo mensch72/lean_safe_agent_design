@@ -378,6 +378,9 @@ theorem prodStay_expect_stepLaw [CommSemiring K] [PartialOrder K]
 /-- **The plays of the product are the padded zips of independent plays**, for every bound `k` on
 the steps.
 
+* `k`: the number of branches
+* `s`: the pair of states
+* `F`: the function of the product's play
 * `n`: the number of humans
 * `K`: the scalars
 * `St₁`, `Ar₁`, `Ah₁`, `Γ₁`: those of the first model (implicit)
@@ -448,6 +451,12 @@ variable [Semiring K] [PartialOrder K] {M : RoundModel n St Ar Ah Γ K}
 
 /-- Every charged next state has a lower rank; only the form's laws are used.
 
+* `π`: an element of `St → FinDist K Ar`
+* `ν`: the joint law of the humans at each state (implicit)
+* `s`: the start state (implicit)
+* `y`: a state (implicit)
+* `hF`, `hπ`, `hν`, `hs`: `M.WF`; `IsPolicy M.robotMenu π`; `M.IsJoint ν`; `M.terminal s = false`
+* `hy`: `(M.stepLaw π ν s).Charges y`
 * `n`: the number of humans
 * `K`: the scalars
 * `St`, `Ar`, `Ah`, `Γ`: the states, the robot's actions, the humans' actions and the goal labels
@@ -466,6 +475,11 @@ variable [IsOrderedRing K]
 
 /-- The step law at a state that is not terminal is a probability.
 
+* `[IsOrderedRing K]`: sums and products in `K` respect the order
+* `π`: an element of `St → FinDist K Ar`
+* `ν`: the joint law of the humans at each state (implicit)
+* `s`: the start state (implicit)
+* `hF`, `hπ`, `hν`, `hs`: `M.WF`; `IsPolicy M.robotMenu π`; `M.IsJoint ν`; `M.terminal s = false`
 * `n`: the number of humans
 * `K`: the scalars
 * `St`, `Ar`, `Ah`, `Γ`: the states, the robot's actions, the humans' actions and the goal labels
@@ -483,6 +497,12 @@ theorem limitI_stepLaw_isProb (hF : M.toRoundForm.WF) (hπ : IsPolicy M.robotMen
 
 /-- The law of the plays is a probability, for every bound.
 
+* `[IsOrderedRing K]`: sums and products in `K` respect the order
+* `π`: an element of `St → FinDist K Ar`
+* `ν`: the joint law of the humans at each state (implicit)
+* `k`: the number of branches
+* `s`: the start state
+* `hF`, `hπ`, `hν`: `M.WF`; `IsPolicy M.robotMenu π`; `M.IsJoint ν`
 * `n`: the number of humans
 * `K`: the scalars
 * `St`, `Ar`, `Ah`, `Γ`: the states, the robot's actions, the humans' actions and the goal labels
@@ -505,6 +525,12 @@ variable [Nontrivial K]
 
 /-- A state that is not terminal has a positive rank.
 
+* `[IsOrderedRing K]`, `[Nontrivial K]`: sums and products in `K` respect the order; `K` has at
+  least two elements
+* `π`: an element of `St → FinDist K Ar`
+* `ν`: the joint law of the humans at each state (implicit)
+* `s`: the start state (implicit)
+* `hF`, `hπ`, `hν`, `hs`: `M.WF`; `IsPolicy M.robotMenu π`; `M.IsJoint ν`; `M.terminal s = false`
 * `n`: the number of humans
 * `K`: the scalars
 * `St`, `Ar`, `Ah`, `Γ`: the states, the robot's actions, the humans' actions and the goal labels
@@ -520,6 +546,13 @@ theorem limitI_rank_pos (hF : M.toRoundForm.WF) (hπ : IsPolicy M.robotMenu π)
 
 /-- A bound above the rank does not change the law of the plays.
 
+* `[IsOrderedRing K]`, `[Nontrivial K]`: sums and products in `K` respect the order; `K` has at
+  least two elements
+* `π`: an element of `St → FinDist K Ar`
+* `ν`: the joint law of the humans at each state (implicit)
+* `k`: the number of branches
+* `s`: the start state
+* `hF`, `hπ`, `hν`: `M.WF`; `IsPolicy M.robotMenu π`; `M.IsJoint ν`
 * `n`: the number of humans
 * `K`: the scalars
 * `St`, `Ar`, `Ah`, `Γ`: the states, the robot's actions, the humans' actions and the goal labels
@@ -552,6 +585,13 @@ theorem limitI_restLawAux_succ (hF : M.toRoundForm.WF) (hπ : IsPolicy M.robotMe
 
 /-- Every bound at least the rank gives the law of the plays.
 
+* `[IsOrderedRing K]`, `[Nontrivial K]`: sums and products in `K` respect the order; `K` has at
+  least two elements
+* `π`: an element of `St → FinDist K Ar`
+* `ν`: the joint law of the humans at each state (implicit)
+* `k`: the number of branches
+* `s`: the start state
+* `hF`, `hπ`, `hν`: `M.WF`; `IsPolicy M.robotMenu π`; `M.IsJoint ν`
 * `n`: the number of humans
 * `K`: the scalars
 * `St`, `Ar`, `Ah`, `Γ`: the states, the robot's actions, the humans' actions and the goal labels
@@ -578,6 +618,16 @@ theorem limitI_restLawAux_eq_restLaw (hF : M.toRoundForm.WF) (hπ : IsPolicy M.r
 
 /-- Expectations under the law of the plays do not depend on a bound at least the rank.
 
+* `V`: the values (implicit)
+* `[IsOrderedRing K]`, `[Nontrivial K]`, `[AddCommMonoid V]`, `[Module K V]`: sums and products in
+  `K` respect the order; `K` has at least two elements; the elements of `V` can be added; vectors
+  with scalars
+* `π`: an element of `St → FinDist K Ar`
+* `ν`: the joint law of the humans at each state (implicit)
+* `k`: the number of branches (implicit)
+* `s`: the start state (implicit)
+* `F`: an element of `List St → V`
+* `hF`, `hπ`, `hν`, `hk`: `M.WF`; `IsPolicy M.robotMenu π`; `M.IsJoint ν`; `M.rank s ≤ k`
 * `n`: the number of humans
 * `K`: the scalars
 * `St`, `Ar`, `Ah`, `Γ`: the states, the robot's actions, the humans' actions and the goal labels
@@ -595,6 +645,14 @@ theorem limitI_expect_restLawAux {V : Type} [AddCommMonoid V] [Module K V]
 
 /-- Every list charged by the law of the plays is a play.
 
+* `[IsOrderedRing K]`, `[Nontrivial K]`: sums and products in `K` respect the order; `K` has at
+  least two elements
+* `π`: an element of `St → FinDist K Ar`
+* `ν`: the joint law of the humans at each state (implicit)
+* `k`: the number of branches
+* `s`: the start state
+* `rest`: a list of states
+* `hF`, `hπ`, `hν`: `M.WF`; `IsPolicy M.robotMenu π`; `M.IsJoint ν`
 * `n`: the number of humans
 * `K`: the scalars
 * `St`, `Ar`, `Ah`, `Γ`: the states, the robot's actions, the humans' actions and the goal labels
@@ -779,6 +837,7 @@ variable {K α β : Type} [MonoidWithZero K]
 
 /-- The pair hit along a list with a fixed first component.
 
+* `l`: a list
 * `K`: the scalars
 * `α`, `β`: the types of the entries of the two lists (implicit)
 * `[MonoidWithZero K]`: powers and a 0
@@ -810,6 +869,7 @@ theorem limitIHit_map_left (γ : K) (t₁ : α → Bool) (t₂ : β → Bool) (a
 
 /-- The pair hit along a list with a fixed second component.
 
+* `l`: the list
 * `K`: the scalars
 * `α`, `β`: the types of the entries of the two lists (implicit)
 * `[MonoidWithZero K]`: powers and a 0
@@ -841,6 +901,8 @@ theorem limitIHit_map_right (γ : K) (t₁ : α → Bool) (t₂ : β → Bool) (
 
 /-- **A target met at the last state only**: the hit value is `γ^|r|` or 0.
 
+* `s`: the head of the list
+* `r`: a list
 * `K`: the scalars
 * `α`: the type of the entries
 * `[MonoidWithZero K]`: powers and a 0
@@ -864,6 +926,9 @@ theorem limitIHit_onlyLast (γ : K) (t : α → Bool) :
 /-- **Two targets met at the last states only**: the pair hit along the padded zip is
 `γ^max(|r₁|, |r₂|)` where both last states meet their targets, and 0 otherwise.
 
+* `s₁`: a point
+* `s₂`: an element of `β`
+* `r₁`, `r₂`: a list
 * `K`: the scalars
 * `α`, `β`: the types of the entries of the two lists (implicit)
 * `[MonoidWithZero K]`: powers and a 0
@@ -914,6 +979,9 @@ theorem limitI_elim_zero (o : Option ℕ) : (o.elim (0 : K) fun _ => 0) = 0 := b
 /-- **Two persistent targets**: the pair hit along the padded zip is `γ^max(u, v)`, with `u` and `v`
 the first indices at which the two targets hold, and 0 if one never holds.
 
+* `s₁`: a point
+* `s₂`: an element of `β`
+* `r₁`, `r₂`: a list
 * `K`: the scalars
 * `α`, `β`: the types of the entries of the two lists (implicit)
 * `[MonoidWithZero K]`: powers and a 0
@@ -1042,6 +1110,8 @@ def RoundModel.GoalsTerminal {K : Type} {n : ℕ} {St Ar Ah Γ : Type}
 
 /-- Along a play, a goal of terminal states holds at the last state only.
 
+* `s`: the start state
+* `r`: a list of states
 * `K`: the scalars
 * `[Zero K]`: the weight 0
 * `n`: the number of humans
@@ -1066,6 +1136,8 @@ theorem limitI_onlyLast_of_isPlay {K : Type} [Zero K] {n : ℕ} {St Ar Ah Γ : T
 
 /-- Along a play, an absorbing goal persists.
 
+* `s`: the start state
+* `r`: a list of states
 * `K`: the scalars
 * `[Zero K]`: the weight 0
 * `n`: the number of humans
@@ -2155,6 +2227,7 @@ theorem limitI_pure_bind {α β : Type} (a : α) (f : α → FinDist K β) :
 /-- From `node j r`, every bound at least `r` gives the point mass at the branch's play, under a
 believed behaviour that always chooses `x`.
 
+* `r`, `c`: a natural number
 * `K`: the scalars
 * `[Semiring K]`: the arithmetic of the weights
 * `k`: the number of branches
@@ -2207,6 +2280,7 @@ end FanLaw
 /-- The first index at which the leaf of branch `i` holds along the play of branch `x` with `r`
 steps.
 
+* `r`: a natural number
 * `i`: the leaf's branch
 * `x`: the branch of the play
 
@@ -2241,6 +2315,8 @@ theorem limitIFan_findIdx (g : Option ℕ) (x m : ℕ) :
 
 /-- The fan's targets persist along a branch's play from a state where they fail.
 
+* `r`: a natural number
+* `s`: a state of the example
 * `g`: the goal label
 * `x`: the branch of the play
 
@@ -2348,6 +2424,10 @@ variable {α β : Type}
 
 /-- The first component of a pair of the padded zip lies in `a :: r₁`.
 
+* `a`: a point
+* `b`: an element of `β`
+* `r₁`, `r₂`: a list
+* `p`: the entry
 * `α`, `β`: the types of the entries of the two lists (implicit)
 
 The result is for every `a`, `b`, `r₁`, `r₂`, `p` with `p` in the padded zip, `p.1 ∈ a :: r₁`. -/
@@ -2369,6 +2449,10 @@ theorem limitI_padZip_mem_left : ∀ (a : α) (b : β) (r₁ : List α) (r₂ : 
 
 /-- The second component of a pair of the padded zip lies in `r₂`, or is `b` if `r₂` is empty.
 
+* `a`: a point
+* `b`: an element of `β`
+* `r₁`, `r₂`: a list
+* `p`: the entry
 * `α`, `β`: the types of the entries of the two lists (implicit)
 
 The result is for every `a`, `b`, `r₁`, `r₂`, `p` with `p` in the padded zip,
@@ -2394,6 +2478,7 @@ variable {K : Type} [MonoidWithZero K]
 
 /-- A list on which the target never holds has the hit value 0.
 
+* `l`: the list (implicit)
 * `α`: the type of the entries
 * `K`: the scalars
 * `[MonoidWithZero K]`: powers and a 0
@@ -2410,6 +2495,7 @@ theorem limitIHit_eq_zero (γ : K) {t : α → Bool} :
 
 /-- At `γ = 1` the hit value is the indicator that the target holds somewhere.
 
+* `l`: the list
 * `α`: the type of the entries
 * `K`: the scalars
 * `[MonoidWithZero K]`: powers and a 0
@@ -2871,6 +2957,9 @@ variable {α β : Type}
 
 /-- For lists of one length the padded zip is the zip.
 
+* `a`: a point
+* `b`: an element of `β`
+* `r₁`, `r₂`: a list
 * `α`, `β`: the types of the entries of the two lists (implicit)
 
 The result is for every `a`, `b`, `r₁`, `r₂` with `r₁.length = r₂.length`,
@@ -2960,6 +3049,7 @@ theorem limitIHit_zip_one {K : Type} [MonoidWithZero K] (t₁ : α → Bool) (t�
 
 /-- The sum over `k < N` of an indicator of `k = m`.
 
+* `N`: a bound on the depths
 * `K`: the scalars
 * `[AddCommMonoid K]`: sums of the values
 * `m`: the index of the indicator

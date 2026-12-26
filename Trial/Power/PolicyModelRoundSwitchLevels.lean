@@ -98,6 +98,8 @@ variable [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah] {M : RoundModel n St
 flag under the switching behaviour, are the functions (2) and (3) of the components of the
 switching basis, from both flags.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `M`, `p`, `γh`, `γr`: as in `RoundModel.switchingValue`, over ℝ
 * `F`: the per-state term, which is arbitrary here
 * `hM`, `hp0`, `hp1`: the laws of the model; the probability of the change is between 0 and 1
@@ -152,6 +154,8 @@ theorem RoundModel.switchingValue_eq_paperT {B : RoundGACObject ℝ}
 long-term power `L` built on an object of capability whose values are the components before the
 change.  Its path law is that of the planned policy on `M`.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `M`, `p`, `γh`, `γr`: as in `RoundModel.switchingValue`, over ℝ
 * `hM`: the laws of the model
 * `planned`, `alt`, `hpl`, `ha`: the policy models before and after the change, with their laws
@@ -242,6 +246,8 @@ structure RoundModel.CarriesLevels {n : ℕ} {St Ar Ah Γ : Type} (M : RoundMode
 /-- The switching basis carries the five levels of the paper's metric on every object of capability
 whose values are the components before the change.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `M`, `p`, `γh`, `γr`, `ζ`, `ξ`, `η`, `hM`, `planned`, `alt`, `hpl`,
   `ha`, `πr`, `hr`, `hγr`, `who`, `hwho`, `hne`, `V`, `hV`, `B`, `hB`: as in
   `RoundModel.switchingValue_eq_paperL`
@@ -266,6 +272,8 @@ theorem RoundModel.switchingValue_carriesLevels (hM : M.WF)
 values of the switching basis carry the levels C, I, P, T and L with `ρ = 1`, built on the library's
 object `RoundGACObject.switching (paperC γh) p ρ`, the paper's capability on `M.withSwitch p`.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `M`, `p`, `γh`, `γr`: as in `RoundModel.switchingValue`, over ℝ
 * `hM`, `hp0`, `hp1`: the laws of the model; the probability of the change is between 0 and 1
 * `πr`, `hr`: the planned policy, a policy on the robot's menu
@@ -291,6 +299,8 @@ theorem RoundModel.switchingValue_paper (hM : M.WF) (hp0 : 0 ≤ p) (hp1 : p ≤
 the switching basis carry the levels C, I, P, T and L with `ρ = 1`, built on every object that is
 the library's switching form to an adversary of the paper's capability.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `M`, `p`, `γh`, `γr`, `hM`, `hp0`, `hp1`, `πr`, `hr`, `hγr`, `ζ`, `ξ`,
   `η`, `who`, `hwho`, `hne`: as in `RoundModel.switchingValue_paper`
 * `hγ`: the humans' discount factor is not negative
@@ -318,6 +328,8 @@ policy (rulings 69 (d), 74 (c) and 75): its values carry the five levels of the 
 `ρ = 1`, where the flag of `RoundModel.withSwitch` is drawn once per round with probability
 `1 - sw.factor 1`.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `M`, `hM`, `πr`, `hr`, `ρ`, `hρ`, `γr`, `hγr`, `ζ`, `ξ`, `η`, `who`,
   `hwho`, `hne`: as in `RoundModel.switchingValue_paper`
 * `dh`: the humans' discount rate with its factor function
@@ -340,6 +352,8 @@ theorem RoundModel.switchValue_perTime_paper (hM : M.WF) (dh sw : Discount ℝ)
 
 /-- **The corollary for the switching basis with a rate per unit of time**, change to an adversary.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `M`, `hM`, `πr`, `hr`, `t`, `ht`, `γr`, `hγr`, `ζ`, `ξ`, `η`, `who`,
   `hwho`, `hne`, `B`: as in `RoundModel.switchingValue_paper_evil`
 * `dh`, `sw`, `h0`, `h1`: as in `RoundModel.switchValue_perTime_paper`

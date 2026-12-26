@@ -141,6 +141,7 @@ theorem axiomI6aTick_powSumIP (C : GACObject ℝ) (α : ℝ) (n : ℕ) :
 `levelCEndGAC 1`, with any individual power object: `{1}` is realised
 (`SMLeak.tick_realise_one`) and scaled profiles are (`TickScaled.scaledRealised_levelCEndGAC`).
 
+* `y`: a number
 * `I`: the individual power object
 
 The result is `∀ y, 0 < y → y ≤ 1 → ∃ v, TickIPAt (levelCEndGAC 1) I {y} v`. -/

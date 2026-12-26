@@ -72,6 +72,7 @@ theorem partsMetric_follows (p₀ : ℝ) (Φ : Multiset TimeDatum → ℝ) (f : 
 
 /-- **The four functions fix the metric**: two metrics that follow them have the same values.
 
+* `hM`, `hM'`: `M.Follows p₀ Φ f Ψ R`; `M'.Follows p₀ Φ f Ψ R`
 * `A`, `Ar`: the actions (implicit)
 * `p₀`: the yardstick (implicit)
 * `Φ`, `f`, `Ψ`, `R`: the four functions (implicit)
@@ -113,6 +114,8 @@ theorem TimeMetric.Follows.same {p₀ : ℝ} {Φ : Multiset TimeDatum → ℝ} {
 /-- **A metric that follows four functions and has the values of the note's metric shows that the
 four functions are those of the note**, on all arguments that occur.
 
+* `[Nonempty Ar]`: `Ar` is not empty
+* `hp`, `hM`, `hn`: `0 < p₀`; `M.Follows p₀ Φ f Ψ R`; `n.Ok`
 * `A`, `Ar`: the actions (implicit); `[Nonempty Ar]`: the robot has an action
 * `p₀`: the yardstick (implicit), with `hp`: it is positive
 * `M`: the metric (implicit)
@@ -196,6 +199,8 @@ theorem timeParts_of_same [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀) {M : TimeMe
 /-- **The shorter list holds exactly for the note's metric**, for exactly one choice of the six
 numbers.
 
+* `[Nonempty Ar]`: `Ar` is not empty
+* `hp`: `0 < p₀`
 * `A`, `Ar`: the actions (implicit); `[Nonempty Ar]`: the robot has an action
 * `p₀`: the yardstick (implicit), with `hp`: it is positive
 * `M`: the metric
@@ -210,6 +215,8 @@ theorem timeMetricShort_iff_unique [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀) (M
 /-- **No condition of the shorter list can be left out of the characterisation of the note's metric
 for durations with any law.**
 
+* `[Nonempty Ar]`: `Ar` is not empty
+* `hp`: `0 < p₀`
 * `A`, `Ar`: the actions of the players and of the robot; `[Nonempty Ar]`: the robot has an action
 * `p₀`: the yardstick (implicit), with `hp`: it is positive
 * `c`: the condition
@@ -271,6 +278,8 @@ theorem time_needed (A Ar : Type) [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀) (c 
 /-- **For each condition there is a metric on hierarchies with random durations that meets all the
 others and not the list.**
 
+* `[Nonempty A]`, `[Nonempty Ar]`: `A` is not empty; `Ar` is not empty
+* `hp`: `0 < p₀`
 * `A`, `Ar`: the actions; `[Nonempty A]`, `[Nonempty Ar]`: there are actions
 * `p₀`: the yardstick (implicit), with `hp`: it is positive
 * `c`: the condition

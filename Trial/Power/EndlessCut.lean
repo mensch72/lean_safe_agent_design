@@ -37,6 +37,7 @@ variable [Semiring K]
 
 /-- A waypoint of a model, with the counter `k` in its state.
 
+* `A`: the players' actions (implicit)
 * `X`: the states of the model (implicit)
 * `k`: the counter
 
@@ -49,6 +50,9 @@ def cutWay {X : Type} (k : ℕ) : Option A × X ↪ Option A × (X × ℕ) :=
 /-- **A model with a counter**: the state carries the number of steps that are left; every move
 lowers it by 1, and where it is 0 the model stops.
 
+* `K`, `D`, `H`, `A`, `Ar`: the scalars, the durations of moves, the players, the players' actions,
+  the robot's actions (implicit)
+* `[Semiring K]`: `K` is a semiring
 * `X`: the states of the model (implicit)
 * `M`: the model
 
@@ -70,6 +74,8 @@ variable {ι : Type} {St : ι → Type}
 /-- **The steps that are left**: the counter of the finest model. In the empty situation, where no
 model is in use, it is set to 1, since nothing is cut there.
 
+* `ι`, `St`: the names of the models; the states of each model, with at least one state in each
+  (implicit)
 * `s`: the situation of the cut hierarchy (it has no name in the definition)
 
 The result is a number of steps. -/
@@ -79,6 +85,7 @@ def cutLeft : Sit ι (fun i => St i × ℕ) → ℕ
 
 /-- The situation without the counters.
 
+* `ι`, `St`: the names of the models, the states of each model (implicit)
 * `s`: the situation of the cut hierarchy
 
 The result is a situation of the hierarchy itself. -/
@@ -87,6 +94,7 @@ def cutErase (s : Sit ι fun i => St i × ℕ) : Sit ι St :=
 
 /-- **The situation with `n` steps to go**: the counter `n` in every model that is in use.
 
+* `ι`, `St`: the names of the models, the states of each model (implicit)
 * `n`: the number of steps
 * `s`: the situation
 
@@ -97,6 +105,7 @@ def cutStart (n : ℕ) (s : Sit ι St) : Sit ι fun i => St i × ℕ :=
 /-- **What stands at the edge of the cut hierarchy**: `b` where the play is cut, and `v` where it
 ends by itself.
 
+* `ι`, `St`: the names of the models, the states of each model (implicit)
 * `V`: the type of the values (implicit)
 * `b`: the value at the cut
 * `v`: the values at the edge of the hierarchy itself
@@ -110,6 +119,9 @@ def cutEdge {V : Type} (b : V) (v : Sit ι St → V) (s : Sit ι fun i => St i �
 finest model stops and hands back to its parent, in any state, until no parent is left. Every other
 datum is that of the hierarchy.
 
+* `K`, `D`, `H`, `A`, `Ar`, `ι`: the scalars, the durations of moves, the players, the players'
+  actions, the robot's actions, the names of the models (implicit)
+* `[Semiring K]`, `[∀ (i : ι), Nonempty (St i)]`: `K` is a semiring; each `St i` is not empty
 * `St`: the states of each model, with at least one state in each
 * `Hy`: the hierarchy
 
@@ -135,11 +147,16 @@ variable {ι : Type} {St : ι → Type}
 
 /-- Without counters the empty situation stays empty.
 
+* `ι`, `St`: the names of the models; the states of each model, with at least one state in each
+  (implicit)
+
 The result is the equation. -/
 @[simp] theorem cutErase_nil : cutErase ([] : Sit ι fun i => St i × ℕ) = [] := rfl
 
 /-- Forgetting the counters goes model by model.
 
+* `ι`, `St`: the names of the models; the states of each model, with at least one state in each
+  (implicit)
 * `ix`: the finest model with its state and its counter
 * `up`: the rest of the situation
 
@@ -149,6 +166,7 @@ The result is the equation. -/
 
 /-- The situation with `n` steps to go is the situation, if the counters are forgotten.
 
+* `ι`, `St`: the names of the models, the states of each model (implicit)
 * `n`: the number of steps
 * `s`: the situation
 
@@ -159,6 +177,8 @@ theorem cutErase_start (n : ℕ) (s : Sit ι St) : cutErase (cutStart n s) = s :
 
 /-- In the situation with `n` steps to go there are `n` steps left.
 
+* `ι`, `St`: the names of the models, the states of each model (implicit)
+* `hs`: `s ≠ []`
 * `n`: the number of steps
 * `s`: the situation (implicit), with `hs`: it is not empty
 
@@ -172,6 +192,9 @@ variable [∀ i, Nonempty (St i)] (Hy : Hierarchy ℝ D H A Ar ι St)
 
 /-- At the counter 0 a model hands back to any state of its parent.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `[∀ (i : ι), Nonempty (St i)]`: each `St i` is not empty
 * `Hy`: the hierarchy
 * `c`, `x`: the model and its state
 
@@ -182,6 +205,9 @@ theorem cut_exit_zero (c : ι) (x : St c) :
 
 /-- With steps left a model hands back as in the hierarchy, one step later.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `[∀ (i : ι), Nonempty (St i)]`: each `St i` is not empty
 * `Hy`: the hierarchy
 * `c`, `x`: the model and its state
 * `k`: the steps that are left after the hand-over
@@ -193,6 +219,9 @@ theorem cut_exit_succ (c : ι) (x : St c) (k : ℕ) :
 
 /-- At the counter 0 one model without a parent in use has nobody to hand to.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `[∀ (i : ι), Nonempty (St i)]`: each `St i` is not empty
 * `Hy`: the hierarchy
 * `i`, `x`: the model and its state (implicit)
 
@@ -209,6 +238,9 @@ theorem cut_hand_zero_one {i : ι} {x : St i} :
 
 /-- At the counter 0 a finer model hands back to its parent, where the counter is 0 as well.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `[∀ (i : ι), Nonempty (St i)]`: each `St i` is not empty
 * `Hy`: the hierarchy
 * `i`, `x`: the model and its state (implicit)
 * `jy`, `up`: the parent that is in use, and the rest of the situation
@@ -231,6 +263,9 @@ theorem cut_hand_zero {i : ι} {x : St i} (jy : Σ i, St i × ℕ) (up : Sit ι 
 
 /-- With steps left a model stops where it stops in the hierarchy.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `[∀ (i : ι), Nonempty (St i)]`: each `St i` is not empty
 * `Hy`: the hierarchy
 * `i`, `x`: the model and its state
 * `k`: the steps that are left after the next one
@@ -243,6 +278,9 @@ theorem cut_terminal_succ (i : ι) (x : St i) (k : ℕ) :
 
 /-- With steps left there is no hand-over where the hierarchy has none.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `[∀ (i : ι), Nonempty (St i)]`: each `St i` is not empty
 * `Hy`: the hierarchy
 * `s`: the situation of the cut hierarchy (implicit)
 * `hk`: steps are left
@@ -274,6 +312,11 @@ theorem cut_hand_none {s : Sit ι fun i => St i × ℕ} (hk : cutLeft s ≠ 0)
 
 /-- **With steps left a hand-over is that of the hierarchy, one step later.**
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `[∀ (i : ι), Nonempty (St i)]`, `[AddCommMonoid V]`, `[Module ℝ V]`: each `St i` is not empty; the
+  elements of `V` can be added; vectors with scalars
+* `hk`, `h`: `cutLeft s = k + 1`; `Hy.hand (cutErase s) = some μ`
 * `Hy`: the hierarchy
 * `V`: the type of the values (implicit)
 * `s`, `k`: the situation of the cut hierarchy and the steps left after the hand-over (implicit),
@@ -345,6 +388,9 @@ variable {ι : Type} {St : ι → Type} [∀ i, Nonempty (St i)] {Hy : Hierarchy
 /-- Where a model of the cut hierarchy goes on, steps are left and the model of the hierarchy goes
 on.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `[∀ (i : ι), Nonempty (St i)]`: each `St i` is not empty
 * `Hy`: the hierarchy (implicit)
 * `i`, `p`: the model and its state with the counter (implicit)
 * `h`: it goes on
@@ -359,6 +405,9 @@ theorem cut_left_ne {i : ι} {p : St i × ℕ} (h : (Hy.cut.model i).terminal p 
 /-- Hand-overs of the cut hierarchy lower its rank, which is twice the counter plus the number of
 models in use.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `[∀ (i : ι), Nonempty (St i)]`: each `St i` is not empty
 * `Hy`: the hierarchy
 
 The result is `Hierarchy.HandLaw`. -/
@@ -389,6 +438,9 @@ theorem cut_handLaw (Hy : Hierarchy ℝ D H A Ar ι St) : Hy.cut.HandLaw := by
 
 /-- Moves that are aimed at a waypoint lower the rank of the cut hierarchy.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `[∀ (i : ι), Nonempty (St i)]`: each `St i` is not empty
 * `Hy`: the hierarchy
 
 The result is `Hierarchy.WayLaw`. -/
@@ -401,6 +453,9 @@ theorem cut_wayLaw (Hy : Hierarchy ℝ D H A Ar ι St) : Hy.cut.WayLaw := by
 
 /-- Moves at which nobody aims lower the rank of the cut hierarchy.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `[∀ (i : ι), Nonempty (St i)]`: each `St i` is not empty
 * `Hy`: the hierarchy
 
 The result is `Hierarchy.FlowLaw`. -/
@@ -413,6 +468,9 @@ theorem cut_flowLaw (Hy : Hierarchy ℝ D H A Ar ι St) : Hy.cut.FlowLaw := by
 
 /-- **Every play of the cut hierarchy ends**, whatever the hierarchy is.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `[∀ (i : ι), Nonempty (St i)]`: each `St i` is not empty
 * `Hy`: the hierarchy
 
 The result is `Hierarchy.Lawful`. -/
@@ -427,6 +485,10 @@ theorem cut_lawful (Hy : Hierarchy ℝ D H A Ar ι St) : Hy.cut.Lawful where
 
 /-- The data of the cut hierarchy are sound if those of the hierarchy are.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `[∀ (i : ι), Nonempty (St i)]`: each `St i` is not empty
+* `hs`: `Hy.Sound`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 
 The result is `Hierarchy.Sound`. -/
@@ -456,6 +518,8 @@ end Laws
 /-- **The metric for plays that end applies to every cut play**: the cut hierarchy, with the count 1
 at the cut, is in its class.
 
+* `[∀ (i : ι), Nonempty (St i)]`: each `St i` is not empty
+* `hs`, `hV`: `Hy.Sound`; `∀ (h : H) (s : Sit ι St), 1 ≤ Vbar h s`
 * `H`, `A`, `Ar`, `ι`, `St`: the players, the acts of a player and of the robot, the models and
   their states (implicit)
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound

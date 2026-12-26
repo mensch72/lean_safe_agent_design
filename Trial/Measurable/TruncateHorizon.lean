@@ -31,6 +31,8 @@ variable {Λ : ℝ}
 
 /-- the convolution as an integral: the first wait is `s`, the second at most `t - s`.
 
+* `[MeasureTheory.SFinite μ]`, `[MeasureTheory.SFinite ν]`: the measure is a sum of finite ones; the
+  measure is a sum of finite ones
 * `μ`, `ν`: the laws of two independent waits
 * `t`: the time
 
@@ -47,6 +49,9 @@ theorem conv_Iic (μ ν : Measure ℝ) [SFinite μ] [SFinite ν] (t : ℝ) :
 
 /-- **The stochastic order of waits is kept when an independent wait is added.**
 
+* `[MeasureTheory.SFinite m]`, `[MeasureTheory.SFinite m']`, `[MeasureTheory.SFinite ν]`: the
+  measure is a sum of finite ones; the measure is a sum of finite ones; the measure is a sum of
+  finite ones
 * `m`, `m'`, `ν`: the laws of the waits (implicit)
 * `h`: by every time the event is at most as likely under `m` as under `m'`
 * `t`: the time
@@ -106,6 +111,7 @@ theorem ringing_Iic_of_neg : ∀ (n : ℕ) {t : ℝ}, t < 0 → ringing Λ n (Ii
 
 /-- **At least `n` ringings by the time `t`**: the Poisson tail.
 
+* `hΛ`: `0 < Λ`
 * `Λ`: the rate (implicit), with `hΛ`: it is positive
 * `n`: the number of the ringings
 * `t`: the time (implicit), with `ht`: `0 ≤ t`
@@ -151,6 +157,7 @@ variable {X : Type} [MeasurableSpace X]
 
 /-- **One event within the time left.**
 
+* `[MeasurableSpace X]`: the measurable sets of `X`
 * `X`: the states
 * `κ`: for each state the joint law of the wait and of the next state; its mass is the probability
   that another event comes at all
@@ -163,6 +170,9 @@ noncomputable def horizonStep (κ : X → Measure (ℝ × X)) (z : ℝ × X) : M
 
 /-- after an event within the time left, the time left is not negative.
 
+* `X`: the states (implicit)
+* `[MeasurableSpace X]`: the measurable sets of `X`
+* `z`: the time left and the state
 * `κ`: the joint law of the wait and of the next state; `z`: the time left and the state
 
 The result is `0 ≤ z'.1` for almost every next `z'`. -/
@@ -174,6 +184,10 @@ theorem ae_horizonStep_nonneg (κ : X → Measure (ℝ × X)) (z : ℝ × X) :
 
 /-- the next event and then `n` ringings of a clock, within the time left.
 
+* `X`: the states (implicit)
+* `[MeasurableSpace X]`, `[∀ (x : X), MeasureTheory.SFinite (κ x)]`: the measurable sets of `X`; the
+  measure is a sum of finite ones
+* `x`: a state
 * `Λ`: the rate of the clock; `n`: the number of its ringings
 * `κ`: the joint law of the wait and of the next state, with s-finite laws
 * `t`: the time left; `x`: the state
@@ -203,6 +217,11 @@ rate of at most `Λ`, the probability of at least `n` events within the time `t`
 `P(Poisson(Λ t) ≥ n)`. The states may contain the history, and the rate may depend on the age of the
 wait.
 
+* `[MeasurableSpace X]`, `[∀ (x : X), MeasureTheory.SFinite (κ x)]`: the measurable sets of `X`; the
+  measure is a sum of finite ones
+* `t`: a number
+* `x`: a state
+* `hΛ`, `ht`: `0 < Λ`; `0 ≤ t`
 * `X`: the states
 * `Λ`: the bound of the rate (implicit), with `hΛ`: it is positive
 * `κ`: the joint law of the wait and of the next state (implicit), s-finite
@@ -227,6 +246,11 @@ theorem reach_horizon_le (hΛ : 0 < Λ) {κ : X → Measure (ℝ × X)} [∀ x, 
 /-- **The bound is attained** if from every state the next event comes after the wait of a clock of
 the rate `Λ`.
 
+* `[MeasurableSpace X]`, `[∀ (x : X), MeasureTheory.SFinite (κ x)]`: the measurable sets of `X`; the
+  measure is a sum of finite ones
+* `t`: a number
+* `x`: a state
+* `hΛ`, `ht`: `0 < Λ`; `0 ≤ t`
 * `X`: the states
 * `Λ`: the rate (implicit), with `hΛ`: it is positive
 * `κ`: the joint law of the wait and of the next state (implicit), s-finite
@@ -252,6 +276,14 @@ theorem reach_horizon_clock (hΛ : 0 < Λ) {κ : X → Measure (ℝ × X)} [∀ 
 left and of the state; `V` solves its equation, `W 0` are the continuation values, and the model cut
 after `n` events has the value `W (n + 1)`.
 
+* `[MeasurableSpace X]`, `[∀ (x : X), MeasureTheory.SFinite (κ x)]`: the measurable sets of `X`; the
+  measure is a sum of finite ones
+* `t`: a number
+* `x`: a state
+* `hΛ`, `hR`, `h0`, `ht`: `0 < Λ`; `0 ≤ R`; `∀ (z : ℝ × X), |V z - W 0 z| ≤ R`; `0 ≤ t`
+* `hV`: `∀ (z : ℝ × X), V z = c z + ∫ (z' : ℝ × X), V z' ∂Truncate.horizonStep κ z`
+* `hW`: `∀ (n : ℕ) (z : ℝ × X), W (n + 1) z = c z + ∫ (z' : ℝ × X), W n z' ∂Truncate.horizonStep κ
+  z`
 * `X`: the states
 * `Λ`: the bound of the rate (implicit), with `hΛ`: it is positive
 * `κ`: the joint law of the wait and of the next state (implicit), s-finite

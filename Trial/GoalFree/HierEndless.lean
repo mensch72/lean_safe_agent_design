@@ -78,6 +78,7 @@ structure EndlessOutlookMetric (A Ar : Type) where
 outcome of volume 1 that surely comes at once, as for a player that can only stay; elsewhere the
 prospect of the hierarchy that was cut.
 
+* `ι`, `St`: the names of the models, the states of each model (implicit)
 * `B`: the prospects of one player at the edge of the hierarchy
 * `s`: a situation of the cut hierarchy, in which each state carries the number of steps that are
   left
@@ -90,6 +91,7 @@ noncomputable def cutProspect (B : Sit ι St → Prospect) (s : Sit ι fun i => 
 (for review): the metric `endlessMetric`, where the count at the edge is the count `prospectValue`
 of the prospect that stands there.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `n`: the six numbers `ζ`, `ω_H`, `ξ`, `η`, `ω_r`, `κ`
 * `p₀`: the yardstick of volumes
 
@@ -102,6 +104,7 @@ noncomputable def endlessOutlook (n : Numbers) (p₀ : ℝ) : EndlessOutlookMetr
 /-- **Where every play ends the metric has the values of `M₀`** (for review), if one can stay at the
 edge.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `M`: the metric with values that may be infinite
 * `M₀`: a metric for plays that end
 
@@ -121,6 +124,7 @@ values of `M` at the situation with `k` steps to go, on the cut hierarchy, conve
 the situation. For long-term power this is asked where time runs on and the values at the edge are
 bounded below, with every number `b` at the cut.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `M`: the metric
 
 The result is a proposition. The limits are taken in `[-∞, ∞]`. -/
@@ -144,6 +148,7 @@ the metric reads the outlooks of the players by a function `Φ` and one move by 
 the axioms without goals (`GoalFree.HierAxioms`), and its values are the limits of those for the cut
 plays.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `M`: the metric
 * `p₀`: the yardstick of volumes
 
@@ -157,6 +162,7 @@ prospects at the edge at which one can stay, in which each model has a state or 
 long-term power is compared where every play ends, and where time runs on and the values at the edge
 are bounded below.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `M`, `M'`: the two metrics
 
 The result is a proposition. -/
@@ -179,6 +185,7 @@ theorem canStay_point : (Prospect.point 1 1 0).CanStay :=
 
 /-- **Where one can stay the count is at least 1**, for all numbers.
 
+* `h`, `hS`, `hζ`, `hr`: `S.CanStay`; `S.Ok`; `0 < ζ`; `0 ≤ r`
 * `S`: the prospect (implicit), with `h`: one can stay, and `hS`: its laws
 * `ζ`, `r`: the exponent and the rate (implicit), with `hζ`: `0 < ζ`, and `hr`: `0 ≤ r`
 
@@ -205,6 +212,7 @@ theorem Prospect.CanStay.one_le {S : Prospect} (h : S.CanStay) (hS : S.Ok) {ζ r
 
 /-- Where one can stay one can still stay if there is something else to choose.
 
+* `h`: `S.CanStay`
 * `S`: the prospect (implicit), with `h`: one can stay
 * `T`: the other prospect
 
@@ -229,6 +237,7 @@ variable {n : Numbers} {p₀ : ℝ}
 
 /-- The counts at the edge of the cut hierarchy: 1 at the cut, and those of the prospects elsewhere.
 
+* `ι`, `St`: the names of the models, the states of each model (implicit)
 * `ζ`, `r`: the exponent and the rate
 * `B`: the prospects of one player
 * `s`: a situation of the cut hierarchy
@@ -243,6 +252,9 @@ theorem value_cutProspect (ζ r : ℝ) (B : Sit ι St → Prospect) (s : Sit ι 
 
 /-- A hierarchy with prospects at which one can stay is one of those of the metric with goals.
 
+* `A`, `Ar`, `H`, `ι`, `St`: the players' actions, the robot's actions, the players, the names of
+  the models, the states of each model (implicit)
+* `hC`, `hB`, `hn`: `EdgeClass ι St Hy B`; `∀ (h : H) (s : Sit ι St), (B h s).CanStay`; `n.Ok`
 * `Hy`, `B`: the hierarchy and the prospects at its edge (implicit), with `hC`: they are in the
   class, and `hB`: one can stay at the edge
 * `n`: the six numbers (implicit), with `hn`: their signs
@@ -255,6 +267,7 @@ theorem EdgeClass.timeClass {Hy : Hierarchy ℝ RandTime H A Ar ι St} {B : H �
 
 /-- Where every play ends the note's metric for endless plays is the note's metric.
 
+* `hn`, `hp`: `n.Ok`; `0 < p₀`
 * `A`, `Ar`: the actions of the players and of the robot (implicit)
 * `n`: the six numbers (implicit), with `hn`: their signs
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is positive
@@ -267,6 +280,7 @@ theorem endlessOutlook_extends (hn : n.Ok) (hp : 0 < p₀) :
 
 /-- The note's metric is the limit of its values for the cut plays.
 
+* `hn`, `hp`: `n.Ok`; `0 < p₀`
 * `A`, `Ar`: the actions of the players and of the robot (implicit)
 * `n`: the six numbers (implicit), with `hn`: their signs
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is positive
@@ -291,6 +305,10 @@ end Note
 /-- The cut hierarchy, with the prospects of `cutProspect` at its edge, is one whose plays end and
 where one can stay at the edge.
 
+* `A`, `Ar`, `H`, `ι`: the players' actions, the robot's actions, the players, the names of the
+  models (implicit)
+* `[∀ (i : ι), Nonempty (St i)]`: each `St i` is not empty
+* `hs`, `hB`: `Hy.Sound`; `∀ (h : H) (s : Sit ι St), (B h s).Ok ∧ (B h s).CanStay`
 * `St`: the states of each model, with at least one state in each
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `B`: the prospects at the edge (implicit), with `hB`: they meet their laws, and one can stay there
@@ -311,6 +329,8 @@ theorem cut_edgeClass [∀ i, Nonempty (St i)] {Hy : Hierarchy ℝ RandTime H A 
 /-- **Two metrics that agree where every play ends, and whose values are the limits of those for the
 cut plays, agree everywhere.**
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
+* `h₀`: `M₀.Same M₀'`
 * `M`, `M'`: the two metrics (implicit)
 * `M₀`, `M₀'`: their values where every play ends (implicit), with `h₀`: these agree
 * `h`, `h'`: `M` extends `M₀`, and `M'` extends `M₀'`
@@ -349,6 +369,7 @@ theorem EndlessOutlookMetric.same_of_limits {M M' : EndlessOutlookMetric A Ar}
 
 /-- **The characterisation without goals where plays may never end.**
 
+* `hp`: `0 < p₀`
 * `A`, `Ar`: the actions of the players and of the robot (implicit)
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is positive
 * `M`: a metric on hierarchies whose edge is given by prospects, with values that may be infinite

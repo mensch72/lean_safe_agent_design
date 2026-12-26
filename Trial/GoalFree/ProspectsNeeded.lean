@@ -41,6 +41,7 @@ namespace Prospect
 /-- **For every exponent `ζ > 0` the note's metric meets all axioms but the one on changes that
 nobody steers.**
 
+* `h0`, `hr`: `0 < ζ`; `0 ≤ r`
 * `ζ`, `r`: the exponent and the rate (implicit), with `h0`: `0 < ζ`, `hr`: `0 ≤ r`
 
 The result is the conjunction of the four axioms. -/
@@ -71,6 +72,7 @@ theorem prospectPower_rest {ζ r : ℝ} (h0 : 0 < ζ) (hr : 0 ≤ r) :
 axioms and not this one. With such an exponent a sure outcome is worth more after it has been merged
 with one that is out of reach.
 
+* `h0`, `h1`, `hr`: `0 < ζ`; `ζ < 1`; `0 ≤ r`
 * `ζ`: the exponent (implicit), with `h0`, `h1`: it lies strictly between 0 and 1
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 
@@ -93,6 +95,7 @@ theorem unsteered_needed {ζ r : ℝ} (h0 : 0 < ζ) (h1 : ζ < 1) (hr : 0 ≤ r)
 /-- **`AxiomLotForChoice` cannot be left out**: twice the note's metric meets the other four axioms,
 and a fair lot in the place of a choice costs two bits. So this axiom fixes the unit of power.
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
 * `ζ`, `r`: the exponent and the rate (implicit), with `hζ`: `1 ≤ ζ`, `hr`: `0 ≤ r`
 
 The result is the negation of the axiom and the list of the other four. -/
@@ -190,6 +193,7 @@ theorem not_seenLot_twoExponents (r : ℝ) : ¬ AxiomSeenLot (twoExponents r) :=
 /-- **`AxiomSeenLot` cannot be left out**: the mean of the note's metrics with the exponents 1 and 2
 meets the other four axioms and not this one.
 
+* `hr`: `0 ≤ r`
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 
 The result is the negation of the axiom and the conjunction of the other four. -/

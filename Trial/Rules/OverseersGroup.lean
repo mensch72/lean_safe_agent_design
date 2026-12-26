@@ -41,6 +41,8 @@ variable (D : Proposal n St Ar Ah Γ Θ)
 
 /-- **What cannot be prevented, for given capabilities**: the deficit `Σ_c (max(ε, q_c)^(−κ) − 1)`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data; only the cells are read
 * `κ`, `ε`: the exponent and the floor of the capabilities
 * `q`: a capability to prevent each cell
@@ -51,6 +53,8 @@ noncomputable def deficitFor (κ : ℕ) (ε : ℝ) (q : (St → Bool) → ℝ) :
 
 /-- **More capabilities, a smaller deficit.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `κ`: the exponent
 * `ε`, `hε`: the floor, positive
@@ -72,6 +76,8 @@ theorem deficitFor_anti (κ : ℕ) {ε : ℝ} (hε : 0 < ε) {q q' : (St → Boo
 
 /-- **The best single capability** to prevent a cell.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `os`: the overseers
 * `π`: the robot's policy
@@ -84,6 +90,8 @@ noncomputable def anyPrevents (os : List (Fin n)) (π : St → FinDist ℝ Ar) (
 
 /-- **What no single overseer can prevent**: for each cell the best single capability counts.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `κ`, `ε`: the exponent and the floor of the capabilities
 * `os`: the overseers
@@ -99,6 +107,8 @@ noncomputable def unpreventedAny (κ : ℕ) (ε : ℝ) (os : List (Fin n)) (π :
 /-- **What a group of overseers can do at a state.** Each member acts as the model predicts, or
 plays an action that the group has chosen for them.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `s`: the state
 * the list: the members of the group
@@ -112,6 +122,8 @@ noncomputable def groupLaws (s : St) : List (Fin n) → List (FinDist ℝ (List 
 /-- **The capability of a group to prevent a cell**: the greatest probability that the play does not
 end in the cell, if at each state the group picks what is best for this and the robot follows `π`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `os`: the members of the group
 * `c`: the cell, a set of end states
@@ -126,6 +138,8 @@ noncomputable def groupPrevents (os : List (Fin n)) (c : St → Bool) (π : St �
 
 /-- **What the overseers cannot prevent together.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `κ`, `ε`: the exponent and the floor of the capabilities
 * `os`: the members of the group
@@ -140,6 +154,9 @@ variable {D}
 
 /-- the group may do as the model predicts.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `s`: the state
 * `os`: the members
 
@@ -151,6 +168,9 @@ theorem joint_mem_group (s : St) (os : List (Fin n)) : D.model.joint s ∈ D.gro
 
 /-- the group may let one member play an action, while the others do as the model predicts.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `s`: the state
 * `os`, `o`, `ho`: the members, and one of them
 * `x`, `hx`: an action of this member
@@ -168,6 +188,9 @@ theorem overruled_mem_group {s : St} {os : List (Fin n)} {o : Fin n} (ho : o ∈
 
 /-- every law of the group is a probability on joint actions.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `hD`: the laws of the data
 * `s`, `hs`: a state that is not terminal
 * `os`: the members
@@ -204,6 +227,9 @@ theorem groupLaws_ok (hD : D.Ok) {s : St} (hs : D.model.terminal s = false) {os 
 
 /-- the law of the next state is a probability, for every law of the group.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `hD`, `s`, `hs`, `os`, `μ`, `h`: as in `groupLaws_ok`
 * `a`, `ha`: an action of the robot's menu
 
@@ -216,6 +242,9 @@ theorem group_next (hD : D.Ok) {s : St} (hs : D.model.terminal s = false) {os : 
 
 /-- the capability of a group at the end, and before the end.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `os`, `c`, `π`, `s`: the members, the cell, the policy and the state
 
 The result is the equation of the induction. -/
@@ -227,6 +256,9 @@ theorem groupPrevents_eq (os : List (Fin n)) (c : St → Bool) (π : St → FinD
 
 /-- the capability of one overseer at the end, and before the end.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `o`, `c`, `π`, `s`: the overseer, the cell, the policy and the state
 
 The result is the equation of the induction. -/
@@ -241,6 +273,9 @@ theorem canPrevent_eq (o : Fin n) (c : St → Bool) (π : St → FinDist ℝ Ar)
 
 /-- **A group can prevent what one of its members can prevent.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `hD`: the laws of the data
 * `π`, `hπ`: a policy of the robot
 * `os`, `o`, `ho`: the members, and one of them
@@ -272,6 +307,9 @@ theorem canPrevent_le_group (hD : D.Ok) {π : St → FinDist ℝ Ar} (hπ : IsPo
 
 /-- **More members never make a group less able.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `hD`: the laws of the data
 * `π`, `hπ`: a policy of the robot
 * `os`: the members
@@ -303,6 +341,9 @@ theorem groupPrevents_mono (hD : D.Ok) {π : St → FinDist ℝ Ar} (hπ : IsPol
 
 /-- **`M_any ≤ M_o`**: what no single overseer can prevent, `o` cannot prevent either.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `κ`, `ε`, `hε`: the exponent, and the floor, positive
 * `os`, `o`, `ho`: the overseers, and one of them
 * `π`, `s`: the robot's policy and the state
@@ -316,6 +357,9 @@ theorem any_le_by (κ : ℕ) {ε : ℝ} (hε : 0 < ε) {os : List (Fin n)} {o : 
 
 /-- **`M_together ≤ M_any`**: what the overseers cannot prevent together, no single one can prevent.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `hD`: the laws of the data
 * `π`, `hπ`: a policy of the robot
 * `κ`, `ε`, `hε`: the exponent, and the floor, positive
@@ -333,6 +377,9 @@ theorem together_le_any (hD : D.Ok) {π : St → FinDist ℝ Ar} (hπ : IsPolicy
 
 /-- another measure of what cannot be prevented, in the same versions, fits the induction.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `v`, `hv`: the versions, and what their measures read
 * `M'`, `hM`: the measure; it reads the choices from the state on
 
@@ -347,6 +394,9 @@ theorem fits_steer {v : Versions St Ar} (hv : v.Fits D) {M' : (St → FinDist �
 
 /-- what no single overseer can prevent reads the choices from the state on.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `κ`, `ε`, `os`: the exponent, the floor and the overseers
 * `π`, `π'`, `s`, `h`: two policies that agree at the state and at every state of lower rank
 
@@ -360,6 +410,9 @@ theorem unpreventedAny_reads (κ : ℕ) (ε : ℝ) (os : List (Fin n)) (π π' :
 
 /-- what the overseers cannot prevent together reads the choices from the state on.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `κ`, `ε`, `os`, `π`, `π'`, `s`, `h`: as in `unpreventedAny_reads`
 
 The result is that both values agree. -/
@@ -370,6 +423,9 @@ theorem unpreventedTogether_reads (κ : ℕ) (ε : ℝ) (os : List (Fin n)) (π 
 
 /-- **One is enough: exactly one behaviour follows the rule.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`: equality in `St` can be decided
 * `D`, `hD`: the data and their laws
 * `b`: how strongly each part counts
 * `v`, `hv`, `hr`: the versions, and what their measures and the reference read
@@ -388,6 +444,19 @@ theorem any_exactly_one [DecidableEq St] (hD : D.Ok) (b : Strengths) {v : Versio
 /-- **Together: exactly one behaviour follows the rule.**
 
 * the arguments: as in `any_exactly_one`
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`: equality in `St` can be decided
+* `D`: the data (implicit)
+* `hD`: the laws of the data
+* `b`: how strongly each part counts
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `hc`: the level reads later choices only
+* `κ`: the exponent
+* `ε`: a number
+* `os`: an element of `List (Fin n)`
+* `hv`, `hr`: `v.Fits D`; `D.Later v.ref`
 
 The result is a behaviour that follows the rule with `M = M_together`, and every other one agrees
 with it at every state that is not terminal. -/

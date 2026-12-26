@@ -20,6 +20,7 @@ open MeasureTheory WholeCount WholeLow WholeAgg WholeMetric
 
 /-- **The model with every duration `d` replaced by `g d`.**
 
+* `[Semiring K]`: `K` is a semiring
 * `K`, `D`, `H`, `A`, `Ar`, `X`: as in `WayModel` (implicit)
 * `D'`: the new durations (implicit)
 * `M`: the model
@@ -42,6 +43,7 @@ namespace Hierarchy
 
 /-- **The hierarchy with every duration `d` replaced by `g d`.**
 
+* `[Semiring K]`: `K` is a semiring
 * `K`, `D`, `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `D'`: the new durations (implicit)
 * `Hy`: the hierarchy
@@ -63,6 +65,9 @@ variable {D D' H A Ar ι : Type} {St : ι → Type} (Hy : Hierarchy ℝ D H A Ar
 
 /-- the hand-overs do not depend on the durations.
 
+* `D`, `D'`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the new durations, the players, the
+  players' actions, the robot's actions, the names of the models, the states of each model
+  (implicit)
 * `Hy`, `g`: the hierarchy and the new durations
 * `s`: the situation
 
@@ -77,6 +82,9 @@ theorem hand_mapDur (s : Sit ι St) : (Hy.mapDur g).hand s = Hy.hand s := by
 
 /-- the edge does not depend on the durations.
 
+* `D`, `D'`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the new durations, the players, the
+  players' actions, the robot's actions, the names of the models, the states of each model
+  (implicit)
 * `Hy`, `g`: the hierarchy and the new durations
 * `s`: the situation
 
@@ -86,6 +94,9 @@ theorem atEdge_mapDur (s : Sit ι St) : (Hy.mapDur g).atEdge s = Hy.atEdge s := 
 
 /-- **The count with new durations** is the count with the old ones, if the discounts agree.
 
+* `D`, `D'`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the new durations, the players, the
+  players' actions, the robot's actions, the names of the models, the states of each model
+  (implicit)
 * `Hy`, `g`: the hierarchy and the new durations
 * `term`, `p₀`: as in `Hierarchy.count`
 * `disc`, `disc'`: the discounts of the new and of the old durations (implicit)
@@ -126,6 +137,9 @@ theorem count_mapDur (term : ℝ → ℝ → ℝ) (p₀ : ℝ) {disc : D' → �
 /-- **The powerlessness count with new durations** is that with the old ones, if the discounts and
 the weights of a stay agree.
 
+* `D`, `D'`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the new durations, the players, the
+  players' actions, the robot's actions, the names of the models, the states of each model
+  (implicit)
 * `Hy`, `g`: the hierarchy and the new durations
 * `low`, `VLbar`: as in `Hierarchy.lowCount`
 * `tw`, `tw'`: the weights of a stay of a new and of an old duration (implicit)
@@ -179,6 +193,9 @@ variable {Hy}
 
 /-- new durations keep the ranks lawful.
 
+* `D`, `D'`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the new durations, the players, the
+  players' actions, the robot's actions, the names of the models, the states of each model
+  (implicit)
 * `Hy`, `g`: the hierarchy (implicit) and the new durations
 * `h`: its ranks are lawful
 
@@ -190,6 +207,9 @@ theorem Lawful.mapDur (h : Hy.Lawful) : (Hy.mapDur g).Lawful where
 
 /-- new durations keep the data sound.
 
+* `D`, `D'`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the new durations, the players, the
+  players' actions, the robot's actions, the names of the models, the states of each model
+  (implicit)
 * `Hy`, `g`: the hierarchy (implicit) and the new durations
 * `h`: its data are sound
 
@@ -217,6 +237,9 @@ theorem Sound.mapDur (h : Hy.Sound) : (Hy.mapDur g).Sound where
 
 /-- new durations keep the ranks of the moves at which nobody aims.
 
+* `D`, `D'`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the new durations, the players, the
+  players' actions, the robot's actions, the names of the models, the states of each model
+  (implicit)
 * `Hy`, `g`: the hierarchy (implicit) and the new durations
 * `h`: these moves lower the rank
 
@@ -233,6 +256,8 @@ variable {H A Ar ι : Type} {St : ι → Type}
 
 /-- **A hierarchy with sure durations is in the class for random durations.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `Hy`, `Vbar`: the hierarchy with numbers as durations, and the counts at its edge (implicit)
 * `h`: it is in the class on which the axioms of `WholeMetric.lean` are read
 
@@ -243,6 +268,9 @@ theorem MetricClass.sure {Hy : Hierarchy ℝ ℝ H A Ar ι St} {Vbar : H → Sit
 
 /-- **On sure durations the metric for random durations is the metric for numbers.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
 * `n`: the six numbers
 * `p₀`: the yardstick
 * `Hy`, `Vbar`: the hierarchy with numbers as durations, and the counts at its edge (implicit)

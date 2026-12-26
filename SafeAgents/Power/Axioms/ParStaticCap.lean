@@ -40,6 +40,8 @@ its image `p z` in `G`, and the law of the moves from `z` is that from `p z` car
 moves, then the iterates of the recursions of the two linear systems agree at `z` and `p z`, at
 every fuel.
 
+* `n`: the number of humans
+* `z`: a state of the second model
 * `S`, `S'`: the signatures of the simulated and the simulating form
 * `X`, `X'`: their states
 * `K`: the scalars
@@ -536,6 +538,8 @@ state in its part, for every weight of the laws of waiting times.  The statement
 and is false: off the goal set the believed policy may leave the menu, where the waits of the
 product and of component 1 differ.
 
+* `μ`: the map of the players (implicit)
+* `κ`: an element of `S₂.M → S₁.M`
 * `S₁`, `S₂`: the signatures of the two components
 * `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
 * `X₁`, `X₂`: the states of the two components
@@ -647,6 +651,8 @@ theorem parA_static_cap_of_carrier' {t₁ τ₁ : X₁ → K} {t₂ τ₂ : X₂
 named `parA_static_cap` (`ParAStaticCap` in `Trial/Parallel/TickProduct.lean`) lacks `hg₁` and is
 false.
 
+* `μ`: the map of the players (implicit)
+* `κ`: an element of `S₂.M → S₁.M`
 * `S₁`, `S₂`: the signatures of the two components
 * `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
 * `X₁`, `X₂`: the states of the two components

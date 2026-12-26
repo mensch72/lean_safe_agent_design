@@ -85,6 +85,8 @@ theorem domQB_weight_ne [Semiring K] (M : SemiMarkovModel n St Ar Ah Γ K) (δ :
 
 /-- **After a delay the capabilities at the old states are the old ones**, by induction on the rank.
 
+* `k`: a natural number
+* `s`: a state
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
   actions, the goal labels and the scalars
 * `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
@@ -354,6 +356,8 @@ theorem domQB_insertCopy_r [Field K] [LinearOrder K] [IsStrictOrderedRing K] [De
 /-- **Adding a human keeps the capability of an old human's goal** (weight 1), if the old marginals
 are kept, by induction on the rank and the chain rule.
 
+* `k`: a natural number
+* `s`: a state
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
   actions, the goal labels and the scalars
 * `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and

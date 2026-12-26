@@ -38,6 +38,7 @@ variable {H A Ar ι : Type} {St : ι → Type}
 
 /-- The mean of a constant is the constant.
 
+* `hμ`: `μ.IsProb`
 * `X`, `μ`: the states and the law (implicit), with `hμ`: its weights are not negative and add up to
   1
 * `c`: the constant
@@ -52,6 +53,10 @@ theorem expectTop_const {X : Type} {μ : Meas ℝ X} (hμ : Meas.IsProb μ) (c :
 
 /-- **The count is finite where the terms of the waypoints add up to at most some `q < 1`.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hs`, `hp`, `hω`, `hV`: `Hy.Sound`; `0 ≤ p₀`; `0 ≤ ω`; `∀ (s : Sit ι St), 1 ≤ Vbar s`
+* `hq0`, `hq`: `0 ≤ q`; `q < 1`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `ζ`: the exponent (implicit)
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is not negative
@@ -143,6 +148,7 @@ variable (m : ℕ) {v : ℝ} (hv : 0 < v) (ar : Ar) (d : RandTime)
 include hv in
 /-- The data of this hierarchy are sound.
 
+* `hv`: `0 < v`
 * `Ar`: the robot's actions (implicit)
 * `m`: the number of things
 * `v`: the volume (implicit), with `hv`: it is positive
@@ -172,6 +178,7 @@ noncomputable def ratio (ζ p₀ ω v : ℝ) : ℝ := m * termReal ζ (v / p₀)
 
 /-- The count of the play that is cut after `n` rounds is a sum of powers.
 
+* `Ar`: the robot's actions (implicit)
 * `m`, `v`, `ar`, `d`: the data of the model (`v` is implicit)
 * `ζ`, `p₀`, `ω`: the exponent, the yardstick and the discount rate
 * `Vbar`: the counts at the edge, which is never reached
@@ -208,6 +215,7 @@ theorem cutCount_eq (ζ p₀ ω : ℝ) (Vbar : (Sit Unit fun _ => Unit) → ℝ)
 include hv in
 /-- What a round contributes is not negative.
 
+* `hv`, `hp`, `hω`: `0 < v`; `0 ≤ p₀`; `0 ≤ ω`
 * `m`, `d`: the number of things and the time of a round
 * `v`: the volume (implicit), with `hv`: it is positive
 * `ζ`: the exponent
@@ -223,6 +231,8 @@ include hv in
 /-- **The count of one of `m` things, again and again**: `1/(1 - θ)` with `θ` what a round
 contributes, and `∞` from `θ = 1` on.
 
+* `Ar`: the robot's actions (implicit)
+* `hv`, `hp`, `hω`: `0 < v`; `0 ≤ p₀`; `0 ≤ ω`
 * `m`, `ar`, `d`: the number of things, the action of the robot and the time of a round
 * `v`: the volume (implicit), with `hv`: it is positive
 * `ζ`: the exponent
@@ -249,6 +259,8 @@ theorem endCount_eq (ζ : ℝ) {p₀ ω : ℝ} (hp : 0 ≤ p₀) (hω : 0 ≤ ω
 include hv in
 /-- **The count is finite exactly if one round contributes less than 1.**
 
+* `Ar`: the robot's actions (implicit)
+* `hv`, `hp`, `hω`: `0 < v`; `0 ≤ p₀`; `0 ≤ ω`
 * `m`, `ar`, `d`: the number of things, the action of the robot and the time of a round
 * `v`: the volume (implicit), with `hv`: it is positive
 * `ζ`: the exponent
@@ -267,6 +279,8 @@ theorem endCount_ne_top_iff (ζ : ℝ) {p₀ ω : ℝ} (hp : 0 ≤ p₀) (hω : 
 time `t`, the count is finite exactly if `ζ ω t` is larger than the logarithm of the number of
 things.
 
+* `Ar`: the robot's actions (implicit)
+* `hm`, `hp`, `hω`, `ht`: `0 < m`; `0 < p₀`; `0 ≤ ω`; `0 ≤ t`
 * `m`, `ar`: the number of things and the action of the robot, with `hm`: there is a thing to do
 * `ζ`: the exponent
 * `p₀`: the yardstick, which is the volume of each thing (implicit), with `hp`: it is positive
@@ -289,6 +303,8 @@ theorem endCount_ne_top_iff_time (hm : 0 < m) (ζ : ℝ) {p₀ ω t : ℝ} (hp :
 
 /-- Time runs on if a round takes time.
 
+* `Ar`: the robot's actions (implicit)
+* `hv`: `0 < v`
 * `m`, `ar`, `d`: the number of things, the action of the robot and the time of a round
 * `v`: the volume (implicit), with `hv`: it is positive
 * `hd`: a round takes time, with a positive chance at least
@@ -308,6 +324,7 @@ theorem runsOn (hv : 0 < v) (hd : 0 < d) : (hier m v ar d).RunsOn := by
 
 /-- The power is `-(1/η) log₂` of its lack of power, also for `-∞` and `∞`.
 
+* `hη`: `0 < η`
 * `η`: the exponent (implicit), with `hη`: it is positive
 * `x`: the power
 
@@ -321,6 +338,10 @@ theorem bits_lack {η : ℝ} (hη : 0 < η) (x : EReal) : bits (-(1 / η)) (lack
 /-- **Where nothing changes, long-term power is the power now**, in the unit `κ = 1`; also where it
 is `∞`.
 
+* `Ar`: the robot's actions (implicit)
+* `hv`, `hn`, `hκ`, `hp`: `0 < v`; `n.Ok`; `n.κ = 1`; `0 < p₀`
+* `hV`, `hB`: `∀ (h : Unit) (s : Sit Unit fun x ↦ Unit), 1 ≤ Vbar h s`; `∀ (s : Sit Unit fun x ↦
+  Unit), B ≤ Lbar s`
 * `m`, `ar`, `d`: the number of things, the action of the robot and the time of a round
 * `v`: the volume (implicit), with `hv`: it is positive
 * `hd`: a round takes time
@@ -371,6 +392,10 @@ theorem long_eq (hv : 0 < v) (hd : 0 < d) {n : Numbers} (hn : n.Ok) (hκ : n.κ 
 time, the play that is cut after `k` steps has the long-term power that is written at the cut, for
 every `k`.
 
+* `Ar`: the robot's actions (implicit)
+* `hv`, `hn`, `hp`, `hV`: `0 < v`; `n.Ok`; `0 < p₀`; `∀ (h : Unit) (s : Sit Unit fun x ↦ Unit), 1 ≤
+  Vbar h s`
+* `hk`: `1 ≤ k`
 * `m`, `ar`: the number of things and the action of the robot
 * `v`: the volume (implicit), with `hv`: it is positive
 * `n`: the six numbers (implicit), with `hn`: their signs

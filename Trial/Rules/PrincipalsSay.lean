@@ -13,8 +13,8 @@ something else.
 * **Taking over** (`CanTakeOver`): by what they say, person `i` can bring the probability of every
   action as close to 1 as they like. With one sum everybody can who counts at all
   (`sum_takeOver`). The two exclude each other for a person with a weight below 1
-  (`smallSay_takeOver`). So a rule that meets `ReadsOwn` lets at most one person take over
-  (`readsOwn_takeOver`).
+  (`smallSay_takeOver`). So with at least three actions a rule that meets `ReadsOwn` lets at most
+  one person take over (`readsOwn_takeOver`).
 * **An assured share** (`Assured`): of what person `i` would get above their worst action if the
   robot served them alone, they get at least the share `w_i`. The lottery meets it
   (`lottery_assured`). No rule does under which somebody else can take over
@@ -37,6 +37,7 @@ variable {I A : Type}
 /-- **A bounded say**: whatever person `i` says, the probability of no action changes by more than
 `w_i`.
 
+* `I`, `A`: the principals, the actions (implicit)
 * `w`: a weight for each person
 * `R`: the rule
 
@@ -48,6 +49,7 @@ def SmallSay (w : I → ℝ) (R : DataRule (I → ℝ) A) : Prop :=
 /-- **Person `i` can take over**: by what they say, they can bring the probability of every action
 as close to 1 as they like, whatever the others say.
 
+* `I`, `A`: the principals, the actions (implicit)
 * `i`: the person
 * `R`: the rule
 
@@ -59,6 +61,7 @@ def CanTakeOver (i : I) (R : DataRule (I → ℝ) A) : Prop :=
 /-- **An assured share**: of what person `i` would get above any lower bound of their values if the
 robot served them alone, they get at least the share `w_i`.
 
+* `I`, `A`: the principals, the actions (implicit)
 * `α`: how firmly the robot assists each person
 * `w`: a weight for each person
 * `R`: the rule
@@ -73,6 +76,8 @@ def Assured (α w : I → ℝ) (R : DataRule (I → ℝ) A) : Prop :=
 
 /-- the rule of one person reads their values only.
 
+* `I`, `A`: the principals, the actions (implicit)
+* `hl`, `ha`: `l.Nodup`; `a ∈ l`
 * `α`, `j`: as in `ownRule`
 * `l`, `x`, `x'`, `h`: a menu and two lists of values that agree for this person
 * `a`: an action
@@ -86,6 +91,7 @@ theorem own_reads (α : I → ℝ) (j : I) {l : List A} {x x' : A → I → ℝ}
 
 /-- the probability of an action under the rule of one person is between 0 and 1.
 
+* `I`, `A`: the principals, the actions (implicit)
 * `α`, `j`: as in `ownRule`
 * `l`, `x`, `hm`, `a`, `ha`: a menu and one of its actions
 
@@ -102,6 +108,8 @@ theorem own_range (α : I → ℝ) (j : I) {l : List A} {x : A → I → ℝ} (h
 
 /-- **In a lottery nobody's say is greater than their chance.**
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `α`: how firmly the robot assists each person
 * `w`, `hw`: the chances, not negative
 
@@ -125,6 +133,8 @@ theorem lottery_smallSay [Fintype I] [DecidableEq I] (α : I → ℝ) {w : I →
 
 /-- the mean of a number under the lottery is the mean of the means under the single rules.
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[Fintype I]`: `I` is finite
 * `α`, `w`: as in `lotteryRule`
 * `l`, `x`, `hl`: a menu in which no action is listed twice
 * `f`: a number for each action
@@ -142,6 +152,7 @@ theorem lottery_mean [Fintype I] (α w : I → ℝ) {l : List A} (hl : l.Nodup) 
 
 /-- a mean is at least every lower bound.
 
+* `A`, `V`: the actions, the data (implicit)
 * `R`, `hR`, `l`, `x`, `hm`: a rule, its laws, and a menu
 * `f`, `m`, `h`: a number for each action, and a lower bound
 
@@ -155,6 +166,8 @@ theorem le_meanOn {V : Type} {R : DataRule V A} (hR : R.IsRuleOn Set.univ) {l : 
 
 /-- **In a lottery everybody is assured of their share.**
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `α`: how firmly the robot assists each person
 * `w`, `hw`, `h1`: the chances, not negative and with sum 1
 
@@ -178,6 +191,8 @@ theorem lottery_assured [Fintype I] [DecidableEq I] (α : I → ℝ) {w : I → 
 
 /-- **With one sum, everybody can take over who counts at all.**
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `α`: the factors
 * `i`, `hi`: a person with a positive factor
 
@@ -221,6 +236,7 @@ theorem sum_takeOver [Fintype I] [DecidableEq I] {α : I → ℝ} {i : I} (hi : 
 
 /-- **Whoever can take over has a say of 1.**
 
+* `I`, `A`: the principals, the actions (implicit)
 * `a`, `b`, `hab`: two different actions
 * `R`, `hR`: a rule and its laws
 * `w`, `h`: weights that bound everybody's say
@@ -246,6 +262,7 @@ theorem smallSay_takeOver {a b : A} (hab : a ≠ b) {R : DataRule (I → ℝ) A}
 
 /-- **Where one person can take over, no other one is assured of anything.**
 
+* `I`, `A`: the principals, the actions (implicit)
 * `a`, `b`, `hab`: two different actions
 * `R`, `hR`: a rule and its laws
 * `i`, `j`, `hij`, `hj`: two persons, of whom the second one can take over
@@ -289,6 +306,9 @@ theorem takeOver_not_assured {a b : A} (hab : a ≠ b) {R : DataRule (I → ℝ)
 /-- **A compromise that is nearly the best for both.** Two persons; the actions `a`, `b` and `z`
 have the values `(1, 0)`, `(0, 1)` and `(m, m)`.
 
+* `A`: the actions (implicit)
+* `x`: an element of `A → Fin 2 → ℝ`
+* `hxa`, `hxb`, `hxz`: `x a = ![1, 0]`; `x b = ![0, 1]`; `x z = ![m, m]`
 * `a`, `b`, `z`, `hab`, `haz`, `hbz`: three different actions
 * `m`: what the compromise is worth to each of the two
 * `w`, `hw`, `h1`: chances, not negative and with sum 1
@@ -345,6 +365,8 @@ theorem compromise {a b z : A} (hab : a ≠ b) (haz : a ≠ z) (hbz : b ≠ z) (
 /-- **If the probability of an action reads only what the rules of the single persons give this
 action, at most one person can take over.**
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `hA`: there are at least three actions
 * `α`, `hα`: how firmly the robot assists each person, never 0
 * `R`, `hR`, `h`: a rule, its laws, and the axiom `ReadsOwn`

@@ -113,6 +113,8 @@ structure RoundModel.RelabelledAlong {K : Type} (f : St ≃ St') (ar : Ar ≃ Ar
 joint law of the humans that is carried, the step law at the image of a state is the image of
 the step law, entry by entry.
 
+* `hM`, `hπ`, `hν`: `RoundModel.RelabelledAlong f ar ah γ M M'`; `∀ (s : St), πr' (f s) =
+  FinDist.map (⇑ar) (πr s)`; `∀ (s : St), ν' (f s) = FinDist.map (List.map ⇑ah) (ν s)`
 * `n`, `St`, `St'`, `Ar`, `Ar'`, `Ah`, `Ah'`, `Γ`, `Γ'`: the number of humans, the states, the
   actions and the goal labels
 * `K`, `[Mul K]`: the scalars, with a multiplication

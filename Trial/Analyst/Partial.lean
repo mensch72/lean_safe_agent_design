@@ -26,6 +26,9 @@ namespace SafeAgents
 
 /-- a pointwise bound for the absolute value passes to the expectation
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
+* `hd`, `h`: `d.NonNeg`; `∀ (a : α), d.Charges a → |g a| ≤ c a`
 * `K`, `α`: the scalars, a linearly ordered field, and the points
 * `d`: the law, with `hd`: its weights are not negative
 * `g`, `c`: the function and the bound, with `h`: `|g a| ≤ c a` at every charged point
@@ -59,6 +62,7 @@ noncomputable def leave [Semiring K] (G : EventGameForm S X K D) (σ : StatePoli
 
 /-- one step of `leave`
 
+* `hG`, `hσ`: `G.RankLaw`; `σ.OnMenu G`
 * `S`, `X`, `K`, `D`, `[Semiring K]`, `G`, `σ`, `U`: as in `leave`, with `hG`, `hσ`: the rank law
   and a policy on the menus
 * `x`: the state
@@ -74,6 +78,8 @@ theorem leave_eq [Semiring K] {G : EventGameForm S X K D} {σ : StatePolicy S X 
 
 /-- **the meaning of `leave`**: the mass of the histories that land outside `U` at least once.
 
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`, `[WaitWF D]`: `K` is a semiring; `K` is
+  ordered; sums and products in `K` respect the order; the laws of waits of `D`
 * `S`, `X`, `K`, `D`, `G`, `σ`, `U`: as in `leave`, with ordered scalars and `[WaitWF D]`
 * `hG`, `hσ`: a well-formed model and a policy at its draws
 * `x`: the state at the start
@@ -115,6 +121,7 @@ theorem leave_eq_pathLaw [Semiring K] [PartialOrder K] [IsOrderedRing K] [WaitWF
 /-- if every event is a waypoint, `leave` is the capability of the goal "outside `U`", so that the
 tables of the library compute it
 
+* `hwp`, `hx`: `∀ (e : S.E) (y : X), G.wp e y = true`; `U x = true`
 * `S`, `X`, `K`, `D`, `[Semiring K]`, `G`, `σ`, `U`: as in `leave`, with `hwp`: every event is a
   waypoint
 * `x`: the state, with `hx`: it lies in `U`
@@ -138,6 +145,10 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 /-- **the bound for a linear metric whose model fits on a part of the states**.  The model enters
 through its values `f` only; nothing else is asked of it.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`: `K` is a field; `K` is
+  linearly ordered; sums and products in `K` respect the order strictly; the laws of waits of `D`
+* `hu`, `hη`, `hx`: `∀ (m : Move S X), G.IsMove m → 0 ≤ w m * κ m ∧ w m * κ m ≤ 1`; `0 ≤ η`; `U x =
+  true`
 * `S`, `X`, `K`, `D`, `X'`: as in the header; `X'`: the states of the model
 * `G`, `σ`, `hG`, `hσ`: reality, well formed, and a policy at its draws
 * `w`, `κ`, `cm`, `cont`: the weights, the factors of continuation, the values collected at the
@@ -224,6 +235,10 @@ theorem linValue_error_le_leave [WaitWF D] {X' : Type} {G : EventGameForm S X K 
 /-- **from capabilities to the power count**: if every capability is wrong by at most `b`, the
 power count of `N` goals with the exponent `ζ` is wrong by at most `N (1 - (1 - b)^ζ)`.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
+* `hu`, `hv`, `h`, `hb`: `∀ (g : Γ), 0 ≤ u g ∧ u g ≤ 1`; `∀ (g : Γ), 0 ≤ v g ∧ v g ≤ 1`; `∀ (g : Γ),
+  |u g - v g| ≤ b`; `b ≤ 1`
 * `K`, `Γ`: the scalars, a linearly ordered field, and the goal labels
 * `u`, `v`: the capabilities in the model and in reality, with `hu`, `hv`: in `[0, 1]`
 * `b`: the bound, with `h`: it holds for every goal, and `hb`: it is at most 1
@@ -254,6 +269,9 @@ variable {S S' : GameSig} {X X' K D : Type} [Field K] [LinearOrder K] [IsStrictO
 and one move of reality from there has the weights and waypoint flags of the model and a law that
 is `ε`-near.  Of the other states nothing is said.  With `ε = 0` the map commutes within `U`.
 
+* `[Field K]`, `[LinearOrder K]`, `[WaitWF D]`: `K` is a field; `K` is linearly ordered; the laws of
+  waits of `D`
+* `ε`: a number
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states of reality and of the model, the
   scalars, a linearly ordered field, and the laws of waiting times
 * `φ`: the interpretation map
@@ -295,6 +313,11 @@ variable {φ : InterpMap S S' X X'} {G : EventGameForm S X K D} {σ : StatePolic
 
 /-- **the bound for a capability whose model fits on a part of the states**
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`: `K` is a field; `K` is
+  linearly ordered; sums and products in `K` respect the order strictly; the laws of waits of `D`
+* `h`, `hε`, `hc`, `hc'`: `φ.ComparableOn G σ w G' σ' w' U ε`; `0 ≤ ε`; `∀ (x : X), 0 ≤ cont x ∧
+  cont x ≤ 1`; `∀ (x : X'), 0 ≤ cont' x ∧ cont' x ≤ 1`
+* `hcc`, `hx`: `∀ (x : X), U x = true → cont' (φ.st x) = cont x`; `U x = true`
 * `S`, `S'`, `X`, `X'`, `K`, `D`, `φ`, `G`, `σ`, `w`, `G'`, `σ'`, `w'`, `U`, `ε`: as in
   `ComparableOn`, with `h`: the model fits on `U` up to `ε`, and `hε`: `ε` is not negative
 * `g`: the goal, a set of states of the model
@@ -367,6 +390,9 @@ theorem gac_error_le (h : φ.ComparableOn G σ w G' σ' w' U ε) (hε : 0 ≤ ε
 /-- **the bound if the map commutes at the states of `U`**: the capability is wrong by at most the
 probability that play leaves `U`.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`: `K` is a field; `K` is
+  linearly ordered; sums and products in `K` respect the order strictly; the laws of waits of `D`
+* `h`: `φ.ComparableOn G σ w G' σ' w' U 0`
 * `S`, `S'`, `X`, `X'`, `K`, `D`, `φ`, `G`, `σ`, `w`, `G'`, `σ'`, `w'`, `U`: as in `ComparableOn`,
   with `h`: the model fits on `U` with the tolerance 0
 * `g`, `cont`, `cont'`, `hc`, `hc'`, `hcc`, `x`, `hx`: as in `gac_error_le`

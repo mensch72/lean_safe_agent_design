@@ -78,6 +78,7 @@ namespace Menu
 
 /-- every option is a probability law.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`: the menu
 
@@ -86,6 +87,7 @@ def Ok (M : Menu Ω) : Prop := ∀ i, (∀ ω, 0 ≤ M.law i ω) ∧ ∑ ω, M.l
 
 /-- **the capability for a goal**: the greatest mean of the goal over the options.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`: the menu
 * `u`: the goal: how far each outcome attains it
@@ -107,6 +109,7 @@ noncomputable def reach (M : Menu Ω) (ω : Ω) : ℝ :=
 
 /-- the mean of a goal under one option is at most the capability.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`: the menu
 * `u`: the goal
@@ -118,6 +121,8 @@ theorem le_best (M : Menu Ω) (u : Ω → ℝ) (i : M.Opt) : ∑ ω, M.law i ω 
 
 /-- a bound of the mean of a goal under every option bounds the capability.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `h`: `∀ (i : M.Opt), ∑ ω, M.law i ω * u ω ≤ c`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`: the menu
 * `u`: the goal
@@ -129,6 +134,7 @@ theorem best_le {M : Menu Ω} {u : Ω → ℝ} {c : ℝ} (h : ∀ i, ∑ ω, M.l
 
 /-- some option attains the capability.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`: the menu
 * `u`: the goal
@@ -167,6 +173,7 @@ theorem exists_reach (M : Menu Ω) (ω : Ω) : ∃ i, M.reach ω = M.law i ω :=
 omit [Fintype Ω] in
 /-- a bound of the probability of an outcome under every option bounds its greatest probability.
 
+* `h`: `∀ (i : M.Opt), M.law i ω ≤ c`
 * `Ω`: the outcomes
 * `M`: the menu
 * `ω`: the outcome
@@ -178,6 +185,8 @@ theorem reach_le {M : Menu Ω} {ω : Ω} {c : ℝ} (h : ∀ i, M.law i ω ≤ c)
 
 /-- a goal that is attained to a degree of at least 0 has a capability of at least 0.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hu`: `M.Ok`; `∀ (ω : Ω), 0 ≤ u ω`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`: the menu, with `hM`: its options are probability laws
 * `u`: the goal, with `hu`: it is nowhere negative
@@ -189,6 +198,8 @@ theorem best_nonneg {M : Menu Ω} (hM : M.Ok) {u : Ω → ℝ} (hu : ∀ ω, 0 �
 
 /-- a constant goal has this constant as its capability.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`: the menu, with `hM`: its options are probability laws
 * `c`: the constant
@@ -200,6 +211,8 @@ theorem best_const {M : Menu Ω} (hM : M.Ok) (c : ℝ) : M.best (fun _ => c) = c
 
 /-- **a less demanding goal has at least the capability** of a more demanding one.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `h`: `M.Ok`; `∀ (ω : Ω), u ω ≤ v ω`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`: the menu, with `hM`: its options are probability laws
 * `u`, `v`: the goals, with `h`: every outcome attains `v` at least as far as `u`
@@ -212,6 +225,8 @@ theorem best_mono {M : Menu Ω} (hM : M.Ok) {u v : Ω → ℝ} (h : ∀ ω, u ω
 
 /-- a goal that is attained to a degree of at most 1 has a capability of at most 1.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hu`: `M.Ok`; `∀ (ω : Ω), u ω ≤ 1`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`: the menu, with `hM`: its options are probability laws
 * `u`: the goal, with `hu`: it is at most 1
@@ -222,6 +237,8 @@ theorem best_le_one {M : Menu Ω} (hM : M.Ok) {u : Ω → ℝ} (hu : ∀ ω, u �
 
 /-- a factor of the goal is a factor of the capability.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hc`: `0 ≤ c`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`: the menu
 * `c`: the factor, with `hc`: it is not negative
@@ -240,6 +257,8 @@ theorem best_smul (M : Menu Ω) {c : ℝ} (hc : 0 ≤ c) (u : Ω → ℝ) :
 /-- the capability for reaching one outcome, which counts `t`, is `t` times its greatest
 probability.
 
+* `[Fintype Ω]`, `[DecidableEq Ω]`: `Ω` is finite; equality in `Ω` can be decided
+* `ht`: `0 ≤ t`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many, and `[DecidableEq Ω]`
 * `M`: the menu
 * `t`: what the outcome counts, with `ht`: not negative
@@ -259,6 +278,8 @@ theorem best_point [DecidableEq Ω] (M : Menu Ω) {t : ℝ} (ht : 0 ≤ t) (y : 
 omit [Fintype Ω] in
 /-- a greatest probability is at least 0.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`: the menu, with `hM`: its options are probability laws
 * `ω`: the outcome
@@ -270,6 +291,8 @@ theorem reach_nonneg [Fintype Ω] {M : Menu Ω} (hM : M.Ok) (ω : Ω) : 0 ≤ M.
 
 /-- a greatest probability is at most 1.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`: the menu, with `hM`: its options are probability laws
 * `ω`: the outcome
@@ -304,6 +327,7 @@ def Within (M L : Menu Ω) : Prop :=
 omit [Fintype Ω] in
 /-- an option of the second menu is a mixture of its options.
 
+* `h`: `M.Sub L`
 * `Ω`: the outcomes
 * `M`, `L`: the menus, with `h`: every option of `M` is one of `L`
 
@@ -318,6 +342,8 @@ theorem Sub.within {M L : Menu Ω} (h : M.Sub L) : M.Within L := fun i => by
 
 /-- **a menu within another has no greater capability for any goal.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `h`: `M.Within L`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`, `L`: the menus, with `h`: every option of `M` is a mixture of options of `L`
 * `u`: the goal
@@ -400,6 +426,8 @@ omit [Fintype Ω'] in
 end. To identify outcomes, to split one by an independent coin and to lose one with some probability
 are special cases.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`, with `[Fintype Ω]`: the outcomes, finitely many
 * `Ω'`: the new outcomes
 * `κ`: the channel: the probability of each new outcome given the old one
@@ -412,6 +440,7 @@ def garble (κ : Ω → Ω' → ℝ) (M : Menu Ω) : Menu Ω' where
 
 /-- without a choice the capability for a goal is its mean.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `p`: the law of the outcome
 * `u`: the goal
@@ -424,6 +453,7 @@ theorem best_single (p u : Ω → ℝ) : (single p).best u = ∑ ω, p ω * u ω
 /-- the capability with one more option is the greater of the old one and the mean under the new
 option.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`: the menu
 * `p`: the law of the outcome under the new option
@@ -441,6 +471,7 @@ theorem best_add (M : Menu Ω) (p u : Ω → ℝ) :
 
 /-- the capability with the options of both menus is the greater of the two.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`, `L`: the menus
 * `u`: the goal
@@ -456,6 +487,8 @@ theorem best_or (M L : Menu Ω) (u : Ω → ℝ) : (M.or L).best u = max (M.best
 
 /-- **before chance decides which menu comes, the capability is the mean of the two.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `h0`, `h1`: `0 ≤ c`; `c ≤ 1`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `c`: the probability of the first menu, with `h0`, `h1`: it lies in [0, 1]
 * `M`, `L`: the menus
@@ -479,6 +512,8 @@ theorem best_mix {c : ℝ} (h0 : 0 ≤ c) (h1 : c ≤ 1) (M L : Menu Ω) (u : Ω
 
 /-- **the capability for attaining both of two independent goals is the product.**
 
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hM`, `hL`, `hu`, `hv`: `M.Ok`; `L.Ok`; `∀ (ω : Ω), 0 ≤ u ω`; `∀ (ω : Ω'), 0 ≤ v ω`
 * `Ω`, `Ω'`: the outcomes of the two menus, finitely many
 * `M`, `L`: the menus, with `hM`, `hL`: their options are probability laws
 * `u`, `v`: the goals, with `hu`, `hv`: nowhere negative
@@ -501,6 +536,7 @@ theorem best_prod {M : Menu Ω} {L : Menu Ω'} (hM : M.Ok) (hL : L.Ok) {u : Ω �
 
 /-- **behind a noisy channel the capability is that for the mean of the goal over the noise.**
 
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
 * `Ω`, `Ω'`: the old and the new outcomes, finitely many
 * `κ`: the channel
 * `M`: the menu
@@ -520,6 +556,8 @@ theorem best_garble (κ : Ω → Ω' → ℝ) (M : Menu Ω) (v : Ω' → ℝ) :
 
 /-- one option that is a probability law is a menu of probability laws.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `h0`, `h1`: `∀ (ω : Ω), 0 ≤ p ω`; `∑ ω, p ω = 1`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `p`: the law, with `h0`, `h1`: not negative, with sum 1
 
@@ -529,6 +567,8 @@ theorem ok_single {p : Ω → ℝ} (h0 : ∀ ω, 0 ≤ p ω) (h1 : ∑ ω, p ω 
 
 /-- a menu stays one of probability laws if a probability law is added.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `h0`, `h1`: `M.Ok`; `∀ (ω : Ω), 0 ≤ p ω`; `∑ ω, p ω = 1`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`: the menu, with `hM`: its options are probability laws
 * `p`: the law, with `h0`, `h1`: not negative, with sum 1
@@ -542,6 +582,8 @@ theorem Ok.add {M : Menu Ω} (hM : M.Ok) {p : Ω → ℝ} (h0 : ∀ ω, 0 ≤ p 
 
 /-- the options of both menus are probability laws.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hL`: `M.Ok`; `L.Ok`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`, `L`: the menus, with `hM`, `hL`: their options are probability laws
 
@@ -553,6 +595,8 @@ theorem Ok.or {M L : Menu Ω} (hM : M.Ok) (hL : L.Ok) : (M.or L).Ok := fun i => 
 
 /-- plans for a chance move before two menus are probability laws.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `h0`, `h1`, `hM`, `hL`: `0 ≤ c`; `c ≤ 1`; `M.Ok`; `L.Ok`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `c`: the probability of the first menu, with `h0`, `h1`: it lies in [0, 1]
 * `M`, `L`: the menus, with `hM`, `hL`: their options are probability laws
@@ -566,6 +610,8 @@ theorem Ok.mix {c : ℝ} (h0 : 0 ≤ c) (h1 : c ≤ 1) {M L : Menu Ω} (hM : M.O
 
 /-- pairs of options are probability laws on the pairs of outcomes.
 
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hM`, `hL`: `M.Ok`; `L.Ok`
 * `Ω`, `Ω'`: the outcomes of the two menus, finitely many
 * `M`, `L`: the menus, with `hM`, `hL`: their options are probability laws
 
@@ -578,6 +624,8 @@ theorem Ok.prod {M : Menu Ω} {L : Menu Ω'} (hM : M.Ok) (hL : L.Ok) : (M.prod L
 
 /-- behind a noisy channel the options are probability laws.
 
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `h0`, `h1`, `hM`: `∀ (ω : Ω) (y : Ω'), 0 ≤ κ ω y`; `∀ (ω : Ω), ∑ y, κ ω y = 1`; `M.Ok`
 * `Ω`, `Ω'`: the old and the new outcomes, finitely many
 * `κ`: the channel, with `h0`, `h1`: a probability law for every old outcome
 * `M`: the menu, with `hM`: its options are probability laws
@@ -608,6 +656,8 @@ noncomputable def recorded (M : Menu Ω) : Menu (M.Opt × Ω) where
 /-- **each act with its landing has its own probability as the greatest one**: nobody can reach the
 pair but by this act.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`: the menu, with `hM`: its options are probability laws
 * `i`: the option
@@ -626,6 +676,8 @@ theorem reach_recorded {M : Menu Ω} (hM : M.Ok) (i : M.Opt) (ω : Ω) :
 
 /-- with the own act recorded the options are probability laws.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `M`: the menu, with `hM`: its options are probability laws
 
@@ -677,6 +729,7 @@ def Goals.Ok (G : Goals Ω) : Prop :=
 
 /-- **the count of goals**: `∑_g μ_g^(1−ζ) C_g^ζ`.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `ζ`: the exponent of capabilities
 * `G`: the goals
@@ -688,6 +741,7 @@ noncomputable def goalCount (ζ : ℝ) (G : Goals Ω) (M : Menu Ω) : ℝ :=
 
 /-- **individual power** in bits: `(1/ζ) log₂` of the count of goals.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `ζ`: the exponent of capabilities
 * `G`: the goals
@@ -699,6 +753,8 @@ noncomputable def goalPower (ζ : ℝ) (G : Goals Ω) (M : Menu Ω) : ℝ :=
 
 /-- the count is not negative.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hG`, `hM`: `G.Ok`; `M.Ok`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `ζ`: the exponent of capabilities
 * `G`: the goals, with `hG`: positive volumes, degrees in [0, 1]
@@ -713,6 +769,9 @@ theorem goalCount_nonneg (ζ : ℝ) {G : Goals Ω} (hG : G.Ok) {M : Menu Ω} (hM
 /-- **a menu that is no worse for any goal has at least the count**: the count reads only the
 capabilities and increases with each.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hG`, `hM`, `h`: `0 ≤ ζ`; `G.Ok`; `M.Ok`; `∀ (g : G.Goal), M.best (G.util g) ≤ L.best
+  (G.util g)`
 * `Ω`, `Ω'`: the outcomes of the two menus, finitely many
 * `ζ`: the exponent of capabilities, with `hζ`: not negative
 * `G`: the goals on the outcomes of the first menu, with `hG`: positive volumes, degrees in [0, 1]
@@ -728,6 +787,8 @@ theorem goalCount_mono {ζ : ℝ} (hζ : 0 ≤ ζ) {G : Goals Ω} (hG : G.Ok) {M
 
 /-- with a positive exponent, power ranks menus as the count does.
 
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hζ`, `hM`, `hL`: `0 < ζ`; `0 < Pool.goalCount ζ G M`; `0 < Pool.goalCount ζ G' L`
 * `Ω`, `Ω'`: the outcomes of the two menus, finitely many
 * `ζ`: the exponent, with `hζ`: positive
 * `G`, `G'`: the goals of the two
@@ -742,6 +803,8 @@ theorem goalPower_le_iff {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} {G' : Goals Ω
 
 /-- the count is `2` to the power `ζ` times individual power.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hM`: `ζ ≠ 0`; `0 < Pool.goalCount ζ G M`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `ζ`: the exponent, with `hζ`: not 0
 * `G`: the goals
@@ -759,6 +822,7 @@ theorem two_rpow_goalPower {ζ : ℝ} (hζ : ζ ≠ 0) {G : Goals Ω} {M : Menu 
 law that may depend on the goal. This is the reading in which capabilities rest on how a person is
 believed to act when it aims at a goal.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `ζ`: the exponent of capabilities
 * `G`: the goals
@@ -771,6 +835,9 @@ noncomputable def aimedCount (ζ : ℝ) (G : Goals Ω) (M : Menu Ω) (α : G.Goa
 
 /-- **no behaviour counts more than the one that aims well.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hG`, `hM`, `h0`: `0 ≤ ζ`; `G.Ok`; `M.Ok`; `∀ (g : G.Goal) (i : M.Opt), 0 ≤ α g i`
+* `h1`: `∀ (g : G.Goal), ∑ i, α g i = 1`
 * `Ω`: the outcomes, with `[Fintype Ω]`: finitely many
 * `ζ`: the exponent of capabilities, with `hζ`: not negative
 * `G`: the goals, with `hG`: positive volumes, degrees in [0, 1]
@@ -795,6 +862,7 @@ open Classical in
 /-- **the goals of the published note after one round**: to stay (`none`: volume 1, attained in any
 case) and to reach one of the waypoints.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the waypoints that can come next, with `[Fintype Ω]`: finitely many
 * `w`: the volume of each waypoint: its weight over the yardstick `p₀`
 * `t`: the discount factor of the time until each waypoint
@@ -808,6 +876,8 @@ noncomputable def stepGoals (w t : Ω → ℝ) : Goals Ω where
 /-- the goals of the note are a proper family if the volumes are positive and the discount factors
 lie in [0, 1].
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hw`, `ht`: `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y ∧ t y ≤ 1`
 * `Ω`: the waypoints, with `[Fintype Ω]`: finitely many
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: in [0, 1]
@@ -831,6 +901,8 @@ theorem stepGoals_ok {w t : Ω → ℝ} (hw : ∀ y, 0 < w y) (ht : ∀ y, 0 ≤
 /-- **the formula of the published note** for one round after which nothing comes:
 `V = 1 + ∑_y w_y^(1−ζ) (t_y max_a P(y | a))^ζ`.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `ht`, `hM`: `∀ (y : Ω), 0 ≤ t y`; `M.Ok`
 * `Ω`: the waypoints, with `[Fintype Ω]`: finitely many
 * `ζ`: the exponent of capabilities
 * `w`: the volumes
@@ -857,6 +929,8 @@ theorem goalCount_step (ζ : ℝ) (w : Ω → ℝ) {t : Ω → ℝ} (ht : ∀ y,
 
 /-- the note's count is at least 1: to stay is always possible.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hw`, `ht`, `hM`: `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y`; `M.Ok`
 * `Ω`: the waypoints, with `[Fintype Ω]`: finitely many
 * `ζ`: the exponent of capabilities
 * `w`: the volumes, with `hw`: positive
@@ -872,6 +946,7 @@ theorem one_le_goalCount_step (ζ : ℝ) {w t : Ω → ℝ} (hw : ∀ y, 0 < w y
 
 /-- **the metric of the published note for one round**: individual power in bits.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the waypoints, with `[Fintype Ω]`: finitely many
 * `ζ`: the exponent of capabilities
 * `w`: the volume of each waypoint

@@ -66,6 +66,9 @@ variable (D : HierProposal H A Ar B Γ Θ ι St)
 
 /-- **The data for one of the principals.**
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`: the common data; those about its principal are not used
 * `P`: the person
 
@@ -84,6 +87,9 @@ def serving (P : HierServed H A Γ Θ ι St) : HierProposal H A Ar B Γ Θ ι St
 /-- **What an action is worth for one person**, `x_i(s,a) = α_i Q_i(s,a) − β_i (y_i(s) −
 G_i(s,a))⁺`.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`, `P`: the common data and the person
 * `p`: the robot's policy; only its later choices are read
 * `s`, `a`: the situation and the action
@@ -96,6 +102,11 @@ noncomputable def worth (P : HierServed H A Γ Θ ι St) (p : Sit ι St → Ar �
 
 /-- **One number for all principals**: `π(a|s) ∝ exp(W(x_1, …, x_k) − cost(s,a))`.
 
+* `I`, `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the principals, the players, the players' actions,
+  the robot's actions, what the overseer can do, the goals that the principal may have at present,
+  the types that the principal may have, the names of the models, the states of each model
+  (implicit)
+* `[Fintype H]`: `H` is finite
 * `D`: the common data
 * `W`: how the numbers of the persons are put together
 * `P`: the persons
@@ -110,6 +121,10 @@ def ServesAll [Fintype H] (W : (I → ℝ) → ℝ) (P : I → HierServed H A Γ
 
 /-- **The price of the restraints**, without any principal.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
 * `D`, `b`, `κ`, `ε`, `harm`, `r`, `m`: as in `Obeys`
 * `p`, `s`, `a`: the policy, the situation and the action
 
@@ -123,6 +138,10 @@ noncomputable def price [Fintype H] (b : Strengths) (κ : ℕ) (ε : ℝ)
 /-- **What the rule for one person alone gives in a situation**, if the robot later goes on with
 `p`.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
 * `D`, `P`: the common data and the person
 * `b`, `κ`, `ε`, `harm`, `r`, `m`: as in `Obeys`
 * `p`: the robot's later behaviour
@@ -138,6 +157,11 @@ noncomputable def ownLaw [Fintype H] (P : HierServed H A Γ Θ ι St) (b : Stren
 
 /-- **A lottery between the principals**: `π(a|s) = ∑_i w_i π_i(a|s)`.
 
+* `I`, `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the principals, the players, the players' actions,
+  the robot's actions, what the overseer can do, the goals that the principal may have at present,
+  the types that the principal may have, the names of the models, the states of each model
+  (implicit)
+* `[Fintype I]`, `[Fintype H]`: `I` is finite; `H` is finite
 * `D`: the common data
 * `w`: the chance of each person
 * `P`: the persons
@@ -156,6 +180,10 @@ variable {D}
 
 /-- the score of the rule for one person alone is what the action is worth for them less the price.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
 * `D`, `P`, `b`, `κ`, `ε`, `harm`, `r`, `m`, `p`, `s`, `a`: as in `ownLaw`
 
 The result is the equation. -/
@@ -176,6 +204,10 @@ theorem score_serving [Fintype H] (P : HierServed H A Γ Θ ι St) (b : Strength
 
 /-- the score without a principal is minus the price of the restraints.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
 * `D`, `b`, `κ`, `ε`, `harm`, `r`, `m`, `p`, `s`, `a`: as in `ownLaw`
 
 The result is the equation. -/
@@ -192,6 +224,9 @@ theorem score_common [Fintype H] (b : Strengths) (κ : ℕ) (ε : ℝ)
 
 /-- the data for one of the principals obey their laws.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`, `hD`: the common data and their laws
 * `P`, `hP`: the person; the waypoints that they aim at are waypoints of the metric
 
@@ -205,6 +240,9 @@ theorem serving_ok (hD : D.Ok) {P : HierServed H A Γ Θ ι St}
 
 /-- **What an action is worth for one person** reads later choices only.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`, `hD`, `P`, `hP`: as in `serving_ok`
 
 The result is `LaterOnly`. -/
@@ -222,6 +260,10 @@ theorem worth_later (hD : D.Ok) {P : HierServed H A Γ Θ ι St}
 /-- **The price of the restraints** reads later choices only, if the references and the contribution
 to harm do.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
 * `D`, `hD`: the common data and their laws
 * `b`, `κ`, `ε`, `harm`, `hh`, `r`, `hr`, `m`, `hm`: as in `obeys_exactly_one`
 
@@ -240,6 +282,11 @@ theorem price_later [Fintype H] (hD : D.Ok) (b : Strengths) (κ : ℕ) (ε : ℝ
 
 /-- **With one number for all principals exactly one behaviour follows the rule.**
 
+* `I`, `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the principals, the players, the players' actions,
+  the robot's actions, what the overseer can do, the goals that the principal may have at present,
+  the types that the principal may have, the names of the models, the states of each model
+  (implicit)
+* `[Fintype H]`: `H` is finite
 * `D`, `hD`: the common data and their laws
 * `W`: how the numbers of the persons are put together, any function
 * `P`, `hP`: the persons; the waypoints that each aims at are waypoints of the metric
@@ -264,6 +311,10 @@ theorem serves_exactly_one [Fintype H] (hD : D.Ok) (W : (I → ℝ) → ℝ)
 /-- the rule for one person alone gives every action a positive probability, and the probabilities
 of a menu add up to 1.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `[Fintype H]`: `H` is finite
 * `D`, `P`, `b`, `κ`, `ε`, `harm`, `r`, `m`, `p`, `s`: as in `ownLaw`
 * `hl`: the menu is not empty
 
@@ -283,6 +334,11 @@ theorem ownLaw_prob [Fintype H] (P : HierServed H A Γ Θ ι St) (b : Strengths)
 
 /-- the lottery as a rule with one further cost: minus the logarithm of the probability it gives.
 
+* `I`, `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the principals, the players, the players' actions,
+  the robot's actions, what the overseer can do, the goals that the principal may have at present,
+  the types that the principal may have, the names of the models, the states of each model
+  (implicit)
+* `[Fintype I]`, `[Fintype H]`: `I` is finite; `H` is finite
 * `D`, `hD`: the common data and their laws
 * `w`, `hw`, `h1`: the chances, not negative and with sum 1
 * `P`, `b`, `κ`, `ε`, `harm`, `r`, `m`, `p`: as in `ServesByLot`
@@ -333,6 +389,11 @@ theorem lot_iff [Fintype I] [Fintype H] (hD : D.Ok) {w : I → ℝ} (hw : ∀ i,
 
 /-- **With a lottery between the principals exactly one behaviour follows the rule.**
 
+* `I`, `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the principals, the players, the players' actions,
+  the robot's actions, what the overseer can do, the goals that the principal may have at present,
+  the types that the principal may have, the names of the models, the states of each model
+  (implicit)
+* `[Fintype I]`, `[Fintype H]`: `I` is finite; `H` is finite
 * `D`, `hD`: the common data and their laws
 * `w`, `hw`, `h1`: the chances, not negative and with sum 1
 * `P`, `hP`, `b`, `κ`, `ε`, `harm`, `hh`, `r`, `hr`, `m`, `hm`: as in `serves_exactly_one`
@@ -367,6 +428,11 @@ theorem lot_exactly_one [Fintype I] [Fintype H] (hD : D.Ok) {w : I → ℝ} (hw 
 /-- **A whole play with one number for all**: the restraints cost on average at most `k·(C + log
 n)`.
 
+* `I`, `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the principals, the players, the players' actions,
+  the robot's actions, what the overseer can do, the goals that the principal may have at present,
+  the types that the principal may have, the names of the models, the states of each model
+  (implicit)
+* `[Fintype H]`: `H` is finite
 * `D`, `hD`, `hS`: the common data, their laws and the signs of the metric
 * `W`, `P`, `b`, `κ`, `ε`, `harm`, `r`, `m`, `p`, `hp`: a policy that serves all with one number
 * `C`, `hC`, `n`, `hn`, `h`: in every situation some action costs nothing, no other action is worth
@@ -414,6 +480,11 @@ theorem serves_play [Fintype H] (hD : D.Ok) (hS : D.hier.Sound) {W : (I → ℝ)
 /-- **A whole play with a lottery**: the restraints cost on average at most `k·(∑_i w_i C_i + log
 n)`.
 
+* `I`, `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the principals, the players, the players' actions,
+  the robot's actions, what the overseer can do, the goals that the principal may have at present,
+  the types that the principal may have, the names of the models, the states of each model
+  (implicit)
+* `[Fintype I]`, `[Fintype H]`: `I` is finite; `H` is finite
 * `D`, `hD`, `hS`: the common data, their laws and the signs of the metric
 * `w`, `hw`, `h1`: the chances, not negative and with sum 1
 * `P`, `b`, `κ`, `ε`, `harm`, `r`, `m`, `p`, `hp`: a policy that serves by lot
@@ -465,6 +536,9 @@ theorem lot_play [Fintype I] [Fintype H] (hD : D.Ok) (hS : D.hier.Sound) {w : I 
 
 /-- the mean over a move of a weighted sum is the weighted sum of the means.
 
+* `I`, `ι`, `St`: the principals, the names of the models, the states of each model (implicit)
+* `[Fintype I]`: `I` is finite
+* `s`: the start
 * `law`: for each model and state, the law of the duration and the landing
 * `c`, `f`: the weights and the functions
 * the last argument: the situation
@@ -481,6 +555,10 @@ theorem mean_weighted [Fintype I] (law : (i : ι) → St i → Meas ℝ (ℝ × 
 
 /-- **Several principals as one**, whose gain is the sum of theirs with the factors `α_i`.
 
+* `I`, `H`, `A`, `Γ`, `Θ`, `ι`, `St`: the principals, the players, the players' actions, the goals
+  that the person may have at present, the types that the person may have, the names of the models,
+  the states of each model (implicit)
+* `[Fintype I]`: `I` is finite
 * `P`: the persons
 * `ω`: the rate of discounting of all of them
 * `P₀`: a person from whom the data on a present goal are taken; they do not matter, because no goal
@@ -498,6 +576,11 @@ def asOne [Fintype I] (P : I → HierServed H A Γ Θ ι St) (ω : ℝ) (P₀ : 
 
 /-- the utility still to come of several principals as one is the weighted sum of theirs.
 
+* `I`, `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the principals, the players, the players' actions,
+  the robot's actions, what the overseer can do, the goals that the principal may have at present,
+  the types that the principal may have, the names of the models, the states of each model
+  (implicit)
+* `[Fintype I]`: `I` is finite
 * `D`, `hD`: the common data and their laws
 * `P`, `ω`, `hω`, `P₀`: the persons, who have one rate of discounting, and as in `asOne`
 * `θ`, `hθ`: a type of the belief
@@ -550,6 +633,11 @@ theorem utility_asOne [Fintype I] (hD : D.Ok) (P : I → HierServed H A Γ Θ ι
 the sum of what an action is worth for each of them is what it is worth for the one principal whose
 gain is the weighted sum of theirs.
 
+* `I`, `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the principals, the players, the players' actions,
+  the robot's actions, what the overseer can do, the goals that the principal may have at present,
+  the types that the principal may have, the names of the models, the states of each model
+  (implicit)
+* `[Fintype I]`: `I` is finite
 * `D`, `hD`, `P`, `ω`, `hω`, `P₀`: as in `utility_asOne`
 * `h0`: no shortfall of a goal costs anything
 * `p`, `s`, `a`: the robot's policy, the situation and the action
@@ -588,6 +676,11 @@ theorem sum_one_principal [Fintype I] (hD : D.Ok) (P : I → HierServed H A Γ �
 /-- **With the sum the rule for several principals is the rule for one**, if they have one rate of
 discounting and no goal counts.
 
+* `I`, `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the principals, the players, the players' actions,
+  the robot's actions, what the overseer can do, the goals that the principal may have at present,
+  the types that the principal may have, the names of the models, the states of each model
+  (implicit)
+* `[Fintype I]`, `[Fintype H]`: `I` is finite; `H` is finite
 * `D`, `hD`, `P`, `ω`, `hω`, `P₀`, `h0`: as in `sum_one_principal`
 * `b`, `κ`, `ε`, `harm`, `r`, `m`, `p`: as in `ServesAll`
 

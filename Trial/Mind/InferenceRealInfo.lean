@@ -32,6 +32,8 @@ variable {S : GameSig} {X K D Ω : Type}
 minus the expected entropy of the reading given the state (the mutual information of the state and
 the reading for `lg = Real.log`; the term that `efeCost_split` subtracts).
 
+* `K`: the scalars (implicit)
+* `[Ring K]`: `K` is a ring
 * `X`: the states
 * `Ω`: the readings
 * `K`, with `[Ring K]`: the scalars
@@ -72,6 +74,8 @@ variable [CommRing K]
 
 /-- risk, entropy and the expected logarithm of the preference weight add up to 0.
 
+* `K`: the scalars (implicit)
+* `[CommRing K]`: `K` is a commutative ring
 * `Ω`: the readings
 * `K`, with `[CommRing K]`: the scalars
 * `lg`: the logarithm
@@ -93,6 +97,8 @@ theorem riskWith_add_entWith (lg : K → K) (pref : Ω → K) (q : Meas K Ω) :
 /-- **the mean of the risks is the risk of the mean plus the expected information**, for every
 function in the place of the logarithm (the exact form of Jensen's inequality for the risk).
 
+* `K`: the scalars (implicit)
+* `[CommRing K]`: `K` is a commutative ring
 * `X`: the states (or any index of the laws)
 * `Ω`: the readings
 * `K`, with `[CommRing K]`: the scalars
@@ -123,6 +129,8 @@ theorem expect_riskWith (lg : K → K) (pref : Ω → K) (d : FinDist K X) (κ :
 /-- **the expected information is the mean risk of the law given the state against the predicted
 law**, for every function in the place of the logarithm.
 
+* `K`: the scalars (implicit)
+* `[CommRing K]`: `K` is a commutative ring
 * `X`: the states
 * `Ω`: the readings
 * `K`, with `[CommRing K]`: the scalars
@@ -143,6 +151,7 @@ theorem infoWith_eq_expect_risk (lg : K → K) (d : FinDist K X) (κ : X → Fin
 
 /-- the predicted law dominates the law given a state that the belief charges.
 
+* `hd`, `hκ`, `hy`: `d.IsProb`; `∀ (y : X), d.Charges y → (κ y).IsProb`; `y ∈ d.toFinsupp.support`
 * `X`: the states
 * `Ω`: the readings
 * `d`: the belief, with `hd`: it is a probability
@@ -175,6 +184,7 @@ theorem mix_facts (d : FinDist ℝ X) (hd : d.IsProb) (κ : X → FinDist ℝ Ω
 
 /-- **the expected information is not negative.**
 
+* `hd`, `hκ`: `d.IsProb`; `∀ (y : X), d.Charges y → (κ y).IsProb`
 * `X`: the states
 * `Ω`: the readings
 * `d`: the belief, with `hd`: it is a probability
@@ -191,6 +201,7 @@ theorem infoWith_nonneg (d : FinDist ℝ X) (hd : d.IsProb) (κ : X → FinDist 
 /-- **the expected information is 0 exactly if the law of the reading does not depend on the
 state**, at the states of weight other than 0.
 
+* `hd`, `hκ`: `d.IsProb`; `∀ (y : X), d.Charges y → (κ y).IsProb`
 * `X`: the states
 * `Ω`: the readings
 * `d`: the belief, with `hd`: it is a probability
@@ -236,6 +247,7 @@ theorem infoWith_eq_zero_iff (d : FinDist ℝ X) (hd : d.IsProb) (κ : X → Fin
 /-- **the expected information is 0 exactly if the reading is independent of the state** under the
 predicted joint law `(y, o) ↦ d(y) κ(o∣y)`: the joint law is the product of its marginals.
 
+* `hd`, `hκ`: `d.IsProb`; `∀ (y : X), d.Charges y → (κ y).IsProb`
 * `X`: the states
 * `Ω`: the readings
 * `d`: the belief, with `hd`: it is a probability
@@ -255,6 +267,7 @@ theorem infoWith_eq_zero_iff_indep (d : FinDist ℝ X) (hd : d.IsProb) (κ : X �
 
 /-- the entropy of a probability is not negative.
 
+* `hq`: `q.IsProb`
 * `Ω`: the readings
 * `q`: the law, with `hq`: it is a probability
 
@@ -267,6 +280,7 @@ theorem entWith_nonneg (q : Meas ℝ Ω) (hq : Meas.IsProb q) : 0 ≤ entWith Re
 
 /-- **the expected information is at most the entropy of the predicted reading.**
 
+* `hd`, `hκ`: `d.IsProb`; `∀ (y : X), d.Charges y → (κ y).IsProb`
 * `X`: the states
 * `Ω`: the readings
 * `d`: the belief, with `hd`: it is a probability
@@ -325,6 +339,7 @@ theorem postBelief_apply (d : FinDist ℝ X) (κ : X → FinDist ℝ Ω) (o : Ω
 /-- **the expected information is the expected change of the belief by the reading**: the mean, over
 the predicted readings, of the divergence of the belief after the reading from the belief before.
 
+* `hd`, `hκ`: `d.IsProb`; `∀ (y : X), d.Charges y → (κ y).IsProb`
 * `X`: the states
 * `Ω`: the readings
 * `d`: the belief, with `hd`: it is a probability

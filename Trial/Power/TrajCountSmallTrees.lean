@@ -25,6 +25,7 @@ variable {St : Type}
 
 /-- the step capabilities of a tree model do not depend on the masses.
 
+* `[DecidableEq St]`: equality in `St` can be decided
 * `St`: the states (implicit), `[DecidableEq St]`: their equality is decidable
 * `T`, `q`, `Ψ`: the tree, the aim probabilities and the masses
 * `πr`, `h`, `a`: the robot's policy, the human and the discount of one round
@@ -37,6 +38,8 @@ theorem FinTree.weightedModel_roundStep [DecidableEq St] (T : FinTree St) (q Ψ 
 
 /-- the masses of a tree model are positive if the given ones are.
 
+* `[DecidableEq St]`: equality in `St` can be decided
+* `hΨ`: `∀ (s : St), 0 < Ψ s`
 * `St`: the states (implicit), `[DecidableEq St]`: their equality is decidable
 * `T`, `q`, `Ψ`: the tree, the aim probabilities and the masses, `hΨ`: the masses are positive
 * `s`: the state
@@ -89,6 +92,7 @@ theorem cherryTree_roundStep (q : Fin 3 → ℝ) :
 
 /-- the power at the root of the tree `0 → 1, 2` with masses, for `lam = 1`, `ζ = 2` and `p₀ = 1`.
 
+* `hΨ`, `hq`: `∀ (s : Fin 3), 0 < Ψ s`; `∀ (v : Fin 3), 0 ≤ q v ∧ q v ≤ 1`
 * `Ψ`: the masses, `hΨ`: they are positive
 * `q`: the aim probabilities, `hq`: they are in `[0, 1]`
 
@@ -147,6 +151,7 @@ theorem cherryTree_capability (q : Fin 3 → ℝ) :
 
 /-- the goals `[1]`, `[2]` (and `[0]`) of the tree `0 → 1, 2` are trajectory goals.
 
+* `hΨ`: `∀ (s : Fin 3), 0 < Ψ s`
 * `Ψ`: the masses (implicit), `hΨ`: they are positive
 * `c`: a state
 
@@ -172,6 +177,9 @@ def twinTree : FinTree (Fin 4) where
 
 /-- the capabilities of the trajectory goals at the start of a sure last step from `x` to `c`.
 
+* `[DecidableEq St]`: equality in `St` can be decided
+* `hc`, `ho`, `hl`: `T.par c = some x`; `∀ (v : St), T.par v = some x → v = c`; `∀ (v : St), T.par v
+  ≠ some c`
 * `St`: the states (implicit), `[DecidableEq St]`: their equality is decidable
 * `T`: the tree
 * `x`, `c`: two states (implicit), `hc`: `c` is a child of `x`, `ho`: the only one, `hl`: `c` has

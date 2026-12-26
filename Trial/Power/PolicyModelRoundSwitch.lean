@@ -80,6 +80,8 @@ variable [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
 /-- **The two forms agree up to the relabelling of the states** (ruling 74 (c)): the form of
 `RoundModel.withSwitch M p`, and the form of `M` with the flag drawn once per round.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
   actions, the goal labels, the scalars
 * `[Ring K]`: the scalars form a ring
@@ -138,6 +140,8 @@ theorem RoundModel.withSwitch_toGame [Ring K] (M : RoundModel n St Ar Ah Γ K) (
 the robot's move, the humans' moves and the landing by chance, the state and the flag have the
 same law on the two forms.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
   actions, the goal labels, the scalars
 * `[Ring K]`: the scalars form a ring

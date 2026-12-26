@@ -123,6 +123,8 @@ theorem valuesKeeping_eq (hS : ∀ e, S.kind (S.owner e) ≠ Kind.ambiguity) (π
 
 /-- **The worst case that includes the ambiguity is at most the worst case over the players.**
 
+* `hv`, `hv'`: `IsLeast ((fun σ ↦ C.val W H σ h g x) '' {σ | σ.IsPolicy}) v`; `IsLeast
+  (C.valuesKeeping W H π h g x) v'`
 * `S`, `X`, `K`: the signature, the states and the scalars
 * `Γ`, `A`: the goal labels and the aims
 * `[Semiring K]`, `[PartialOrder K]`: an ordered semiring
@@ -147,6 +149,7 @@ theorem adversarial_le_players {π : Profile S K} {v v' : K}
 /-- **The worst case that includes the ambiguity is the worst case over the players at the ambiguity
 agent's worst policy.**
 
+* `hv`: `IsLeast ((fun σ ↦ C.val W H σ h g x) '' {σ | σ.IsPolicy}) v`
 * `S`, `X`, `K`: the signature, the states and the scalars
 * `Γ`, `A`: the goal labels and the aims
 * `[Semiring K]`, `[PartialOrder K]`: an ordered semiring
@@ -320,6 +323,7 @@ theorem val_nonneg {σ : Profile sig ℝ} (hσ : σ.IsPolicy) :
 the goal for sure, every adversarial basis in the sense of the library has the value 0, and every
 adversarial basis over the players only has the value 1.
 
+* `hB`, `hB'`: `(paperGAC ρ).IsAdversarialOf B`; `(paperGAC ρ).IsAdversarialOfPlayers B'`
 * `ρ`: the discount rule family of the capability
 * `B`: a basis in the sense of the library, by the hypothesis `hB`
 * `B'`: a basis over the players only, by the hypothesis `hB'`

@@ -49,6 +49,8 @@ noncomputable def scoreOf [Fintype I] (t : I → ℝ) (α : ℝ) (b c : I → �
 
 /-- the score of an action that meets all targets but one exactly.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `t`, `α`, `b`, `c`: the targets and the factors
 * `i`, `u`: the constraint and the level of the action there
 * `q`: the assistance value
@@ -66,6 +68,8 @@ theorem scoreOf_one [Fintype I] [DecidableEq I] (t : I → ℝ) (α : ℝ) (b c 
 
 /-- the score of an action that meets all targets exactly.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`: `I` is finite
 * `t`, `α`, `b`, `c`: the targets and the factors
 * `q`: the assistance value
 
@@ -76,6 +80,8 @@ theorem scoreOf_self [Fintype I] (t : I → ℝ) (α : ℝ) (b c : I → ℝ) (q
 
 /-- a common multiple of all factors is a multiple of the score.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`: `I` is finite
 * `t`, `α`, `b`, `c`: the targets and the factors
 * `τ`: the multiple
 * `y`: the data of an action
@@ -90,6 +96,9 @@ theorem scoreOf_mul [Fintype I] (t : I → ℝ) (α : ℝ) (b c : I → ℝ) (τ
 
 /-- **The order of the scores fixes the factors up to a common multiple**, if assistance counts.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `hα`: `0 < α`
 * `t`: the targets
 * `α`, `b`, `c` and `α'`, `b'`, `c'`: two triples of factors (implicit), with `hα`: `α > 0`
 * `h`: they order all pairs of data in the same way
@@ -222,6 +231,8 @@ noncomputable def shareFactors [DecidableEq I] (p : I) (τ : ℝ → ℝ) (α : 
 
 /-- weights with a common multiple give the same probabilities.
 
+* `A`: the actions (implicit)
+* `hn`, `hk`, `h`, `ha`: `l.Nodup`; `0 < k`; `∀ a ∈ l, v' (x' a) = k * v (x a)`; `a ∈ l`
 * `V`, `W`: two kinds of data (implicit)
 * `v`, `v'`: two weights (implicit)
 * `l`: the menu (implicit), with `hn`: no action is listed twice
@@ -242,6 +253,9 @@ theorem actProb_of_mul {V W : Type} {v : V → ℝ} {v' : W → ℝ} {l : List A
 /-- if two actions have the same probabilities under two Luce rules, the quotients of their weights
 agree.
 
+* `A`: the actions (implicit)
+* `hv`, `hv'`, `hn`, `ha`: `∀ (y : V), 0 < v y`; `∀ (y : W), 0 < v' y`; `l.Nodup`; `a ∈ l`
+* `hb`: `b ∈ l`
 * `V`, `W`: two kinds of data (implicit)
 * `v`, `v'`: two weights (implicit), with `hv`, `hv'`: positive
 * `l`: the menu (implicit), with `hn`: no action is listed twice
@@ -270,6 +284,9 @@ theorem cross_of_same {V W : Type} {v : V → ℝ} (hv : ∀ y, 0 < v y) {v' : W
 
 /-- of two actions under the exponential rule, the order of the probabilities is that of the scores.
 
+* `I`, `A`: the constraints, the actions (implicit)
+* `[Fintype I]`: `I` is finite
+* `hm`, `h1`, `h2`: `IsMenu Set.univ l x`; `a₁ ∈ l`; `a₂ ∈ l`
 * `t`, `α`, `b`, `c`: the targets and the factors
 * `l`, `x`: the menu (implicit), with `hm`: it is one
 * `a₁`, `a₂`: two available actions (implicit), with `h1`, `h2`
@@ -287,6 +304,9 @@ theorem prob_le_iff_score [Fintype I] (t : I → ℝ) (α : ℝ) (b c : I → �
 
 /-- to scale the margins has the same effect as to scale the factors of long-term power.
 
+* `I`, `A`: the constraints, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `hs`: `0 < s`
 * `p`, `t`, `F`: the constraint that stands for long-term power, the targets of the others and the
   factors
 * `m`, `s`: the margin and the scale, with `hs`: positive
@@ -305,6 +325,9 @@ theorem scaled_rule [Fintype I] [DecidableEq I] (p : I) (t : I → ℝ) (F : Fac
 /-- **The first version times a positive function of the margin has an order that reads shares
 only.**
 
+* `I`, `A`: the constraints, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `hτ`: `∀ (m : ℝ), 0 < m → 0 < τ m`
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others
 * `τ`: the function (implicit), with `hτ`: positive at positive margins
 * `α`, `b`, `c`: the factors
@@ -345,6 +368,7 @@ theorem sharesOrder_of_share [Fintype I] [DecidableEq I] (p : I) (t : I → ℝ)
 /-- **The order reads shares only exactly if the factors are those of the first version times a
 positive function of the margin.**
 
+* `h1`: `0 < F.assist 1`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are two different actions
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others
@@ -404,6 +428,8 @@ theorem sharesOrder_iff [Fintype I] [DecidableEq I] (hA : ∃ a b : A, a ≠ b) 
 
 /-- the score at a margin, split into the term of long-term power and the rest.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `p`, `t`, `F`: the constraint that stands for long-term power, the targets of the others and the
   factors
 * `m`: the margin
@@ -427,6 +453,8 @@ theorem score_split [Fintype I] [DecidableEq I] (p : I) (t : I → ℝ) (F : Fac
 
 /-- the score of an action that leaves the margin `m + u` and meets the other targets exactly.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `p`, `t`, `α`, `b`, `c`: the constraint that stands for long-term power, the targets and the
   factors
 * `m`, `u`, `q`: the margin, the change of the margin and the assistance value
@@ -443,6 +471,8 @@ theorem score_near [Fintype I] [DecidableEq I] (p : I) (t : I → ℝ) (α : ℝ
 
 /-- of two actions under the exponential rule, one is less probable exactly if its score is less.
 
+* `I`, `A`: the constraints, the actions (implicit)
+* `[Fintype I]`: `I` is finite
 * `t`, `α`, `b`, `c`, `l`, `x`, `hm`, `a₁`, `a₂`, `h1`, `h2`: as in `prob_le_iff_score`
 
 The result is the equivalence. -/
@@ -454,6 +484,8 @@ theorem prob_lt_iff_score [Fintype I] (t : I → ℝ) (α : ℝ) (b c : I → �
 
 /-- **Assistance counts exactly if its factor is positive at every margin.**
 
+* `I`, `A`: the constraints, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `hA`: there are two different actions
 * `p`, `t`, `F`: the constraint that stands for long-term power, the targets of the others and the
   factors
@@ -477,6 +509,8 @@ theorem assistCounts_iff [Fintype I] [DecidableEq I] (hA : ∃ a b : A, a ≠ b)
 
 /-- **Long-term power counts exactly if the factor of its shortfall is positive at every margin.**
 
+* `I`, `A`: the constraints, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `hA`, `p`, `t`, `F`: as in `assistCounts_iff`
 
 The result is the equivalence. -/
@@ -507,6 +541,8 @@ theorem powerCounts_iff [Fintype I] [DecidableEq I] (hA : ∃ a b : A, a ≠ b) 
 
 /-- a shift of the margin that an action leaves.
 
+* `I`: the constraints (implicit)
+* `[DecidableEq I]`: equality in `I` can be decided
 * `p`, `t`: the constraint that stands for long-term power, and the levels of the others
 * `m`, `m'`, `u`, `q`: two margins, the change of the margin and the assistance value
 
@@ -521,6 +557,8 @@ theorem shift_near [DecidableEq I] (p : I) (t : I → ℝ) (m m' u q : ℝ) :
 /-- **Each unit of long-term power counts alike below `k` exactly if both factors of long-term power
 are constant there.**
 
+* `I`, `A`: the constraints, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `hA`, `p`, `t`, `F`: as in `assistCounts_iff`
 * `k`: the margin
 
@@ -599,6 +637,8 @@ theorem samePenalty_iff [Fintype I] [DecidableEq I] (hA : ∃ a b : A, a ≠ b) 
 /-- **From the margin `k` on the margin does not matter where all actions keep it, exactly if the
 factors of assistance and of the other constraints are constant there.**
 
+* `I`, `A`: the constraints, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `hA`, `p`, `t`, `F`: as in `assistCounts_iff`
 * `k`: the margin
 

@@ -29,6 +29,7 @@ variable {S S' : GameSig} {X X' Γ Γ' K : Type}
 
 /-- the importance of the image of a state is that of the state
 
+* `hW`: `WorldModel.RelabelledAlong ρ f W W'`
 * `S`, `S'`, `X`, `X'`, `K`: the signatures, the states and the scalars
 * `[Semiring K]`: the scalars form a semiring
 * `[DecidableEq X]`, `[DecidableEq X']`: equality of states is decidable
@@ -47,6 +48,7 @@ theorem WorldModel.RelabelledAlong.importance_weight [Semiring K] [DecidableEq X
 
 /-- **the states of positive importance are carried**, in order.
 
+* `hW`: `WorldModel.RelabelledAlong ρ f W W'`
 * `S`, `S'`, `X`, `X'`, `K`: the signatures, the states and the scalars
 * `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order
 * `[DecidableEq X]`, `[DecidableEq X']`: equality of states is decidable
@@ -77,6 +79,9 @@ variable {ρ : S.Relabelling S'} {γ : Γ ≃ Γ'} {f : X ≃ X'}
 
 /-- **the step capability towards one state is invariant under relabelling**.
 
+* `hH`, `hG`, `hπ`, `hw`: `HumanModel.RelabelledAlong ρ γ f f H H'`; `EventGameForm.RelabelledAlong
+  ρ f G G'`; `Profile.RelabelledAlong ρ π π'`; `∀ (m : Move S X), w' (Move.map (⇑ρ.E) (⇑ρ.A) (⇑f) m)
+  = w m`
 * `S`, `S'`, `X`, `X'`, `Γ`, `Γ'`, `K`: the signatures, the states, the goal labels and the
   scalars
 * `[Semiring K]`: the scalars form a semiring
@@ -101,6 +106,9 @@ theorem aimStep_eq [Semiring K] (hH : H.RelabelledAlong ρ γ f f H') {G : Event
 
 /-- **the weight of one step of the count kernel is invariant under relabelling**.
 
+* `hH`, `hW`, `hπ`, `hw`: `HumanModel.RelabelledAlong ρ γ f f H H'`; `WorldModel.RelabelledAlong ρ f
+  W W'`; `Profile.RelabelledAlong ρ π π'`; `∀ (m : Move S X), w' (Move.map (⇑ρ.E) (⇑ρ.A) (⇑f) m) = w
+  m`
 * `S`, `S'`, `X`, `X'`, `Γ`, `Γ'`, `K`: the signatures, the states, the goal labels and the
   scalars
 * `[Field K]`: the scalars form a field
@@ -130,6 +138,9 @@ theorem trajStep_eq [Field K] [DecidableEq X] [DecidableEq X']
 models, records and profiles, and weights that agree at a move and its image, the count of the
 image of a human at the image of a state is the count of the human at the state.
 
+* `hH`, `hW`, `hπ`, `hw`: `HumanModel.RelabelledAlong ρ γ f f H H'`; `WorldModel.RelabelledAlong ρ f
+  W W'`; `Profile.RelabelledAlong ρ π π'`; `∀ (m : Move S X), w' (Move.map (⇑ρ.E) (⇑ρ.A) (⇑f) m) = w
+  m`
 * `S`, `S'`, `X`, `X'`, `Γ`, `Γ'`, `K`: the signatures, the states, the goal labels and the
   scalars
 * `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order
@@ -169,6 +180,7 @@ end HumanModel.RelabelledAlong
 
 /-- the weight of a move under a rule family invariant under relabelling is that of its image
 
+* `hr`, `hW`: `r.RelabelInvariant`; `WorldModel.RelabelledAlong ρ f W W'`
 * `S`, `S'`, `X`, `X'`, `K`: the signatures, the states and the scalars
 * `[Field K]`: the scalars form a field
 * `r`: the rule family, with `hr`: it is invariant under relabelling
@@ -195,6 +207,8 @@ relabelling**, for every rule family that is invariant under relabelling, in par
 paper's (`RuleFamily.paper_relabelInvariant`): each move weighs the human's discount of its
 waiting time.
 
+* `hr`, `hH`, `hW`, `hπ`: `r.RelabelInvariant`; `HumanModel.RelabelledAlong ρ γ f f H H'`;
+  `WorldModel.RelabelledAlong ρ f W W'`; `Profile.RelabelledAlong ρ π π'`
 * `S`, `S'`, `X`, `X'`, `Γ`, `Γ'`, `K`: the signatures, the states, the goal labels and the
   scalars
 * `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order

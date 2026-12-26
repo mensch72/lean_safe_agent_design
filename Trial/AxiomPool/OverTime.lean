@@ -85,6 +85,9 @@ def AxiomWeakPastMore (L : LongMetric) : Prop := ∀ (S : Type) (m : Population 
 
 /-- first over the humans, on a sure course, without the logarithm.
 
+* `S`: the situations (implicit)
+* `c`: the course of the situations (implicit)
+* `hc`: `c.Ok`
 * `p`, `m`: the numbers and the population; `c`, `hc`: the course (implicit), no negative time
 
 The result is a discounted total of a number for each situation. -/
@@ -163,6 +166,7 @@ theorem htc_weakPast (p : Exps) :
 /-- **The metric of a sure course is the step over the humans of the step over time**, as for both
 orders over the time of lives.
 
+* `L`: the metric
 * `p`: the numbers; `L`: the metric
 
 The result is a proposition (`tch_pure`, `thc_pure`). -/
@@ -172,6 +176,10 @@ def LivesFirst (p : Exps) (L : LongMetric) : Prop := ∀ (S : Type) (c : Course 
 
 /-- a sure course, first over the time of each life, without the logarithm.
 
+* `S`: the situations (implicit)
+* `L`: the metric (implicit)
+* `c`: the course of the situations (implicit)
+* `hL`, `hc`: `Pool.LivesFirst p L`; `c.Ok`
 * `p`: the numbers (implicit); `hL`: `LivesFirst`
 * `m`, `hm`: the population (implicit), with somebody in it; `c`, `hc`: the course (implicit)
 
@@ -185,6 +193,7 @@ theorem LivesFirst.low {p : Exps} (hL : LivesFirst p L) {m : Population (S → �
 
 /-- the powers of the two humans of the examples.
 
+* `a`, `b`: a number
 * `p`: the numbers; `a`, `b`: `2^(−η x)` in the first situation and in `mid`
 * the last argument: the situation
 
@@ -197,6 +206,8 @@ noncomputable def twoStage (p : Exps) (a b : ℝ) : Spot → ℝ
 /-- **For `ξ ≠ η` both orders over the time of lives remember a common first stay, and times at
 which two worlds agree.**
 
+* `L`: the metric (implicit)
+* `hL`, `h`: `Pool.LivesFirst p L`; `p.ξ ≠ p.η`
 * `p`: the numbers (implicit); `hL`: `LivesFirst`; `h`: `ξ ≠ η`
 
 The result: both axioms are false. -/
@@ -262,6 +273,10 @@ theorem LivesFirst.not_prefix_times {p : Exps} (hL : LivesFirst p L) (h : p.ξ �
 
 /-- on sure courses the orders over the time of lives agree with `humansTimeChance` for `ξ = η`.
 
+* `S`: the situations (implicit)
+* `L`: the metric (implicit)
+* `c`: the course of the situations (implicit)
+* `hL`, `h`, `hc`: `Pool.LivesFirst p L`; `p.ξ = p.η`; `c.Ok`
 * `p`: the numbers (implicit); `hL`: `LivesFirst`; `h`: `ξ = η`
 * `m`, `hm`: the population (implicit), with somebody in it; `c`, `hc`: the course (implicit)
 
@@ -274,6 +289,8 @@ theorem LivesFirst.eq_htc {p : Exps} (hL : LivesFirst p L) (h : p.ξ = p.η)
 /-- **Both orders over the time of lives ignore a common first stay, and times at which two worlds
 agree, exactly if `ξ = η`.**
 
+* `L`: the metric (implicit)
+* `hL`: `Pool.LivesFirst p L`
 * `p`: the numbers (implicit); `hL`: `LivesFirst`, which holds for both orders
 
 The result is the two equivalences. -/
@@ -292,6 +309,13 @@ theorem LivesFirst.prefix_times_iff {p : Exps} (hL : LivesFirst p L) :
 
 /-- **What a common past does to two groups, first over the time of each life.**
 
+* `S`: the situations (implicit)
+* `L`: the metric (implicit)
+* `ω`: a number (implicit)
+* `x`, `y`: a number for each situation (implicit)
+* `s`, `u`, `v`: a situation (implicit)
+* `hL`, `hω`, `h1`, `h2`: `Pool.LivesFirst p L`; `0 < ω`; `x s < y s`; `y u < x u`
+* `h3`, `h4`, `h5`: `x v = y u`; `y v = x u`; `∀ q ∈ m, q.2 u = q.2 v`
 * `p`: the numbers (implicit); `hL`: `LivesFirst`
 * `m`, `hm`: the other humans (implicit); `ω`, `hω`: how many live in each group
 * `d`, `hd`: the duration of the past; `x`, `y`: the two lives; `s`, `u`, `v`: the situations
@@ -361,6 +385,8 @@ theorem LivesFirst.past {p : Exps} (hL : LivesFirst p L) {m : Population (S → 
 /-- **Both orders over the time of lives do not count less for a weak past exactly if `η ≤ ξ`, and
 count more for it exactly if `η < ξ`.**
 
+* `L`: the metric (implicit)
+* `hL`: `Pool.LivesFirst p L`
 * `p`: the numbers (implicit); `hL`: `LivesFirst`, which holds for both orders
 
 The result is the two equivalences. -/

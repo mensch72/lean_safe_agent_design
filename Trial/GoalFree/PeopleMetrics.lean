@@ -27,6 +27,8 @@ variable {X : Situation → ℝ}
 
 /-- with the list for the family every number from 0 on is the power of some situation.
 
+* `hX`, `hs`, `hg`, `hx`: `GoalFree.OptionAxioms X`; `GoalFree.AxiomSeenLot X`;
+  `GoalFree.AxiomLotNoGain X`; `0 ≤ x`
 * `X`: the metric (implicit), with `hX`: the option axioms, `hs`: a scale after a lot that is seen,
   `hg`: no gain on average by drawing a lot
 * `x`: the number (implicit), with `hx`: not negative
@@ -40,6 +42,7 @@ theorem OptionAxioms.exists_value (hX : OptionAxioms X) (hs : AxiomSeenLot X)
 
 /-- with the list for the published note every number from 0 on is the power of some situation.
 
+* `hX`, `hx`: `GoalFree.GoalFreeAxioms X`; `0 ≤ x`
 * `X`: the metric (implicit), with `hX`: the list
 * `x`: the number (implicit), with `hx`: not negative
 
@@ -127,6 +130,8 @@ theorem people_family_iff (Φ : Multiset (ℝ × Situation) → ℝ) :
 
 /-- the exponent can be read off two humans who have one sure outcome each.
 
+* `hξ`, `hξ'`, `hX`, `hY`: `ξ ≠ 0`; `ξ' ≠ 0`; `X (GoalFree.sure 1 0) = 0`; `Y (GoalFree.sure 1 0) =
+  0`
 * `ξ`, `ξ'`: the exponents (implicit), with `hξ`, `hξ'`: not 0
 * `X`, `Y`: the metrics for one human (implicit), with `hX`, `hY`: that situation has the power 0
 * `h`: the two forms agree on all groups
@@ -146,6 +151,8 @@ theorem peoplePower_exponent {ξ ξ' : ℝ} (hξ : ξ ≠ 0) (hξ' : ξ' ≠ 0) 
 
 /-- **The values of all groups determine the three numbers** of the note's power of all.
 
+* `hξ`, `hζ`, `hr`, `hξ'`: `0 < ξ`; `1 ≤ ζ`; `0 ≤ r`; `0 < ξ'`
+* `hζ'`, `hr'`: `1 ≤ ζ'`; `0 ≤ r'`
 * `ξ`, `ζ`, `r` and `ξ'`, `ζ'`, `r'`: the numbers (implicit), each with its condition
 * `h`: the two forms agree on all groups
 
@@ -168,6 +175,9 @@ theorem people_numbers {ξ ζ r ξ' ζ' r' : ℝ} (hξ : 0 < ξ) (hζ : 1 ≤ ζ
 
 /-- **The same for the family**: the values of all groups determine the four numbers.
 
+* `hξ`, `h0`, `h1`, `hζ`: `0 < ξ`; `0 ≤ β`; `β ≤ 1`; `1 ≤ ζ`
+* `hr`, `hξ'`, `h0'`, `h1'`: `0 ≤ r`; `0 < ξ'`; `0 ≤ β'`; `β' ≤ 1`
+* `hζ'`, `hr'`: `1 ≤ ζ'`; `0 ≤ r'`
 * `ξ`, `β`, `ζ`, `r` and `ξ'`, `β'`, `ζ'`, `r'`: the numbers (implicit), each with its condition
 * `h`: the two forms agree on all groups
 

@@ -36,6 +36,7 @@ variable {S H Y : Type} {L : LongMetric}
 
 /-- **every population with somebody in it is a family of players**.
 
+* `hm`: `Pool.Peopled m`
 * `X`: what a human can have (implicit)
 * `m`: the population (implicit), with `hm`: somebody is there, with positive numbers
 
@@ -53,6 +54,10 @@ theorem exists_players {X : Type} {m : Population X} (hm : Peopled m) :
 
 /-- **The inequality of Minkowski**, for any way `Λ` of adding up over time or chance.
 
+* `H`: the players (implicit)
+* `[Fintype H]`, `[Nonempty H]`: `H` is finite; `H` is not empty
+* `Λ`: a function of a table of numbers (implicit)
+* `hq`, `hω`, `hf`: `0 < q`; `∀ (h : H), 0 < ω h`; `∀ (h : H) (u : Y), 0 < f h u`
 * `Y`: what is added up over (implicit); `Λ`: the sum (implicit)
 * `hmono`, `hsum`, `hpos`: `Λ` is monotone, linear for finite sums over the players, and positive
   for positive numbers
@@ -106,6 +111,8 @@ theorem roots_sum [Fintype H] [Nonempty H] {Λ : (Y → ℝ) → ℝ}
 
 /-- **One course, first over the humans or first over time.**
 
+* `S`: the situations (implicit)
+* `hc`, `hm`: `c.Ok`; `Pool.Peopled m`
 * `p`: the numbers
 * `c`: the course (implicit), with `hc`: no time is negative
 * `m`: the population (implicit), with `hm`: somebody is there, with positive numbers
@@ -144,6 +151,8 @@ theorem time_humans (p : Exps) {c : Course S} (hc : c.Ok) {m : Population (S →
 
 /-- **The note's order against the one that adds up over time first.**
 
+* `S`: the situations (implicit)
+* `hμ`, `hm`: `μ.Ok`; `Pool.Peopled m`
 * `p`: the numbers
 * `μ`: the prospect (implicit), with `hμ`: a probability law without negative times
 * `m`: the population (implicit), with `hm`: somebody is there, with positive numbers
@@ -158,6 +167,8 @@ theorem htc_thc (p : Exps) {μ : Prospect S} (hμ : μ.Ok) {m : Population (S �
 
 /-- **Humans before chance, or chance before the humans**, where time comes first.
 
+* `S`: the situations (implicit)
+* `hμ`, `hm`: `μ.Ok`; `Pool.Peopled m`
 * `p`: the numbers
 * `μ`: the prospect (implicit), with `hμ`: a probability law without negative times
 * `m`: the population (implicit), with `hm`: somebody is there, with positive numbers
@@ -195,6 +206,9 @@ theorem thc_tch (p : Exps) {μ : Prospect S} (hμ : μ.Ok) {m : Population (S �
 
 /-- **Where all lead one life, the two orders agree.**
 
+* `S`, `H`: the situations, the players (implicit)
+* `[Fintype H]`, `[Nonempty H]`: `H` is finite; `H` is not empty
+* `hμ`, `hω`: `μ.Ok`; `∀ (h : H), 0 < ω h`
 * `p`: the numbers
 * `μ`: the prospect (implicit), with `hμ`: a probability law without negative times
 * `ω`: the numbers of humans (implicit), with `hω`: positive
@@ -222,6 +236,7 @@ noncomputable def coinTurn (d : ℝ) : Prospect Bool := mixLaw (1 / 2)
 
 /-- it is a prospect.
 
+* `hd`: `0 ≤ d`
 * `d`: the time (implicit), with `hd`: not negative
 
 The result is `Prospect.Ok`. -/
@@ -247,6 +262,7 @@ theorem relabel_coinTurn (d u v : ℝ) :
 /-- **In the note's order the coin does not matter if both situations have the same discounted
 time.**
 
+* `hd`, `e`: `0 ≤ d`; `discExp p.r d = 1 / 2`
 * `p`: the numbers
 * `d`: the time in the first situation (implicit), with `hd`: not negative, and `e`: its discount
   factor is one half
@@ -275,6 +291,8 @@ theorem htc_coinTurn (p : Exps) {d : ℝ} (hd : 0 ≤ d) (e : discExp p.r d = 1 
 /-- **two humans who are weak in different situations against two who are weak in the same one**,
 for a metric as in `TwoPoint`.
 
+* `L`: a long-term power metric (implicit)
+* `hθ`, `hξ`, `hk`, `huv`: `0 < θ`; `0 < ξ`; `0 < k`; `u ≠ v`
 * `μ`, `θ`, `ξ`, `k`: the prospect, the exponents and the factor (implicit), with `hθ`, `hξ`, `hk`:
   positive
 * `h`: `TwoPoint`
@@ -309,6 +327,7 @@ theorem TwoPoint.strict {μ : Prospect Bool} {θ ξ k : ℝ} (hθ : 0 < θ) (hξ
 /-- the axioms on a common fate, for two humans and any prospect in which the two lives have the
 same chances.
 
+* `hμ`: `μ.Ok`
 * `L`, `μ`: the metric and the prospect (implicit), with `hμ`: a probability law without negative
   times
 * `h`: the lives `0, 1` and `1, 0` have the same law
@@ -369,6 +388,7 @@ def AtMost (L L' : LongMetric) : Prop := ∀ (S : Type) (μ : Prospect S) (m : P
 
 /-- a world with one course and two humans in which the two orders differ.
 
+* `hd`, `e`: `0 ≤ d`; `discExp p.r d = 1 / 2`
 * `p`: the numbers
 * `d`: the time in the first situation (implicit), with `hd`: not negative, and `e`: its discount
   factor is one half

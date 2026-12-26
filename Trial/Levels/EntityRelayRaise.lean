@@ -38,6 +38,8 @@ omit [DecidableEq I'] in
 /-- a resolution of the tree in which the members move, read after the act that their plans amount
 to.
 
+* `[DecidableEq I]`, `[Field K]`, `[DecidablePred ε]`: equality in `I` can be decided; `K` is a
+  field; it can be decided whether `ε` holds
 * `S`, `O`, `K`, `I`, `ag`, `G`: the labels, the outcomes, the scalars, the players, the owners and
   the group (implicit)
 * `ε`: the undesired outcomes, a decidable set
@@ -70,6 +72,16 @@ variable [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- every scenario of the members is one of the player, for given plans.
 
+* `[DecidableEq I]`, `[DecidableEq I']`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`,
+  `[DecidablePred ε]`: equality in `I` can be decided; equality in `I'` can be decided; `K` is a
+  field; `K` is linearly ordered; sums and products in `K` respect the order strictly; it can be
+  decided whether `ε` holds
+* `ag`: who decides at each node (implicit)
+* `G`, `C`: a group of players (implicit)
+* `ag'`: who decides at each node of the second tree (implicit)
+* `t`: the second tree
+* `r`: an element of `Responsibility.Res (Entity.carried c g t)`
+* `h`: `Entity.OwnersFit c ag G ag' C`
 * `S`, `S'`, `O`, `O'`, `K`, `I`, `I'`: the two models (implicit)
 * `c`: how the acts are carried out, `ag`, `G`, `ag'`, `C`: the owners and the groups (implicit),
   `h`: they fit
@@ -112,6 +124,11 @@ theorem exists_res_carried (h : OwnersFit c ag G ag' C) (g : O' → O)
 /-- **The guaranteed likelihood is the same for the player and for its members**, if every plan of
 the player is what some plans of its members amount to.
 
+* `[DecidableEq I]`, `[DecidableEq I']`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`,
+  `[DecidablePred ε]`: equality in `I` can be decided; equality in `I'` can be decided; `K` is a
+  field; `K` is linearly ordered; sums and products in `K` respect the order strictly; it can be
+  decided whether `ε` holds
+* `hc`: `Entity.Covers c t`
 * `S`, `S'`, `O`, `O'`, `K`, `I`, `I'`, `c`, `ag`, `G`, `ag'`, `C`, `h`, `g`, `ε`: as in
   `exists_res_carried`
 * `t`: a tree of the coarser model (implicit), `hc`: the members cover its plans
@@ -141,6 +158,10 @@ theorem gammaT_carried (h : OwnersFit c ag G ag' C) (g : O' → O) (ε : Respons
 omit [IsStrictOrderedRing K] in
 /-- the first step of a play in variant 1.
 
+* `[DecidableEq I]`, `[Field K]`, `[LinearOrder K]`, `[DecidablePred ε]`: equality in `I` can be
+  decided; `K` is a field; `K` is linearly ordered; it can be decided whether `ε` holds
+* `s`: a step in the tree
+* `p`: a path from the target of the step
 * `S`, `O`, `K`, `I`, `ag`, `G`: the labels, the outcomes, the scalars, the players, the owners and
   the group (implicit)
 * `ε`: the undesired outcomes, a decidable set
@@ -158,6 +179,9 @@ theorem lbods_cons (ε : Responsibility.Event O) [DecidablePred ε] {t : GTree S
 omit [IsStrictOrderedRing K] in
 /-- along the moves that carry out an act the rises add up.
 
+* `[DecidableEq I]`, `[Field K]`, `[LinearOrder K]`, `[DecidablePred ε]`: equality in `I` can be
+  decided; `K` is a field; `K` is linearly ordered; it can be decided whether `ε` holds
+* `w`: a way through the move
 * `S`, `O`, `K`, `I`, `ag`, `G`, `ε`: as in `lbods_cons`
 * `A`: the acts of the player (implicit)
 * `u`: what follows each act of the player
@@ -197,6 +221,11 @@ theorem lbods_path (ε : Responsibility.Event O) [DecidablePred ε] {A : Type}
 any number of moves in place of one, if every plan of the player is what some plans of its members
 amount to.
 
+* `[DecidableEq I]`, `[DecidableEq I']`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`,
+  `[DecidablePred ε]`: equality in `I` can be decided; equality in `I'` can be decided; `K` is a
+  field; `K` is linearly ordered; sums and products in `K` respect the order strictly; it can be
+  decided whether `ε` holds
+* `T`: the second tree (implicit)
 * `S`, `S'`, `O`, `O'`, `K`, `I`, `I'`, `c`, `ag`, `G`, `ag'`, `C`, `h`, `g`, `ε`: as in
   `gammaT_carried`
 * `ways`: a way to carry out every act

@@ -27,6 +27,7 @@ variable {S : GameSig} {X K D : Type}
 /-- needed to compile: the fold of `min` lies below its start and below every listed value, the fold
 of `max` above them.
 
+* `K`: the scalars (implicit)
 * `[LinearOrder K]`, `α`: the order of the values and the listed points
 * `q`, `l`, `i`: the function, the list and the start
 
@@ -50,6 +51,7 @@ theorem foldl_min_max_bounds [LinearOrder K] {α : Type} (q : α → K) : ∀ (l
 /-- needed to compile: a fold of an operation that returns one of its arguments is attained in the
 list.
 
+* `K`: the scalars (implicit)
 * `op`, `hop`: the operation and the hypothesis
 * `α`, `q`, `l`, `a`: the points, the function, the list and its first member
 
@@ -69,6 +71,7 @@ theorem foldl_op_attained {α : Type} (op : K → K → K) (hop : ∀ a b, op a 
 /-- needed to compile: the mean under a probability on a list lies between the folds of `min` and of
 `max` over the list.
 
+* `K`: the scalars (implicit)
 * `[Semiring K]`, `[LinearOrder K]`, `[IsOrderedRing K]`: the scalars, an ordered semiring
 * `α`, `d`, `hd`: the points and a probability
 * `a`, `l`, `hon`: the list `a :: l`, which holds every charged point
@@ -124,6 +127,8 @@ private theorem step_of_act (hG : G.WF) (τ : StatePolicy S X K) (x : X) (v : X 
 /-- **a policy against the optimum**: if at every draw the mean of the policy is on one side of the
 action stage of the optimum, at the optimal values, then so is its value.
 
+* `[Semiring K]`, `[LinearOrder K]`, `[IsOrderedRing K]`, `[WaitWF D]`: `K` is a semiring; `K` is
+  linearly ordered; sums and products in `K` respect the order; the laws of waits of `D`
 * `S`, `X`, `K`, `D`, `G`, `σ`, `bd`, `lows`, `highs`, `R`: as in `EventGameForm.optValue`
 * `hG`, `hσ`: `G` is well formed and `σ` charges menu actions only
 * `hm`, `hR`: `R` is monotone and reads states of lower rank only
@@ -161,6 +166,8 @@ theorem optValue_policy_rel (hG : G.WF) (hσ : σ.OnMenu G) (hm : G.ReadsLE R R)
 /-- **the state-wise optimum is the value of the game** between minimisers and maximisers, in state
 policies, where every draw is made from one state.
 
+* `[Semiring K]`, `[LinearOrder K]`, `[IsOrderedRing K]`, `[WaitWF D]`: `K` is a semiring; `K` is
+  linearly ordered; sums and products in `K` respect the order; the laws of waits of `D`
 * `S`, `X`, `K`, `D`, `G`, `bd`, `lows`, `highs`, `R`, `hG`, `hm`, `hR`: as in
   `optValue_policy_rel`
 * `hone`: every draw is made from one state (`EventGameForm.OneSource`)
@@ -285,6 +292,8 @@ theorem optValue_saddle (hG : G.WF) (hone : G.OneSource) (hσ : σ.IsPolicyAtDra
 /-- **without the hypothesis on the draws the state-wise minimum is still a lower bound**: no policy
 of the minimisers gives less.
 
+* `[Semiring K]`, `[LinearOrder K]`, `[IsOrderedRing K]`, `[WaitWF D]`: `K` is a semiring; `K` is
+  linearly ordered; sums and products in `K` respect the order; the laws of waits of `D`
 * `S`, `X`, `K`, `D`, `G`, `bd`, `lows`, `R`, `hG`, `hm`, `hR`: as in `optValue_policy_rel`
 * `σ`, `hσ`: the policy of all other movers, which charges menu actions only
 * `τ`, `hτ`: a policy of the minimisers, with which `σ` is a policy at the draws of `G`
@@ -310,6 +319,8 @@ theorem optValue_le_policy (hG : G.WF) (hσ : σ.OnMenu G) (hm : G.ReadsLE R R)
 /-- **the state-wise minimum is the least value over the policies of the minimisers**, where every
 draw is made from one state.
 
+* `[Semiring K]`, `[LinearOrder K]`, `[IsOrderedRing K]`, `[WaitWF D]`: `K` is a semiring; `K` is
+  linearly ordered; sums and products in `K` respect the order; the laws of waits of `D`
 * `S`, `X`, `K`, `D`, `G`, `bd`, `lows`, `R`, `hG`, `hone`, `σ`, `hσ`, `hm`, `hR`: as in
   `optValue_saddle`, without maximisers
 * `x`: the state

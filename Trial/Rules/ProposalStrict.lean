@@ -80,6 +80,8 @@ variable {D : Proposal n St Ar Ah Γ Θ}
 
 /-- The least probability of harm is at most 1.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `s`: the state
 
@@ -101,6 +103,8 @@ theorem leastHarm_le_one (hD : D.Ok) (s : St) : D.leastHarm s ≤ 1 := by
 /-- After an action, the expected least probability of harm is 1 exactly if it is 1 at every
 possible next state.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `s`, `hs`, `a`, `ha`: a state that is not terminal and an action of its menu
 
@@ -116,6 +120,8 @@ theorem after_eq_one (hD : D.Ok) {s : St} (hs : D.model.terminal s = false) {a :
 
 /-- The least probability of harm at a state is 1 exactly if it is 1 after every action.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `s`, `hs`: a state that is not terminal
 
@@ -134,6 +140,9 @@ variable [DecidableEq St] [Fintype St]
 
 /-- **Harm is certain after an action** exactly if the expected least probability of harm is 1.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `hD`: the data and their laws
 * `s`, `hs`, `a`, `ha`: a state that is not terminal and an action of its menu
 * `T`, `h`: the tree from each state on, with this property at the possible next states
@@ -156,6 +165,9 @@ theorem certain_drawTree (hD : D.Ok) {s : St} (hs : D.model.terminal s = false) 
 /-- **Harm is certain in the tree of a play** exactly if the least probability of harm that the
 robot can still reach is 1.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `hD`: the data and their laws
 * `N`, `s`, `h`: a bound of the number of choices that is at least the rank of the start state
 
@@ -194,6 +206,9 @@ variable {I : Type} [DecidableEq I] {ag : OwnerMap D.playSig I} {G : Responsibil
 
 /-- harm is certain at a decision node exactly if the least probability of harm is 1 at its state.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `hD`: the data and their laws
 * `t`, `ht`, `s`, `hl`: a tree at a node of the tree of a play that starts with the decision at `s`
 
@@ -213,6 +228,11 @@ theorem certain_label (hD : D.Ok) {t : GTree D.playSig St ℝ} (ht : OfPlay D t)
 /-- **Variant 0, strict causation**: it is 1 exactly if some choice on the way raised the least
 probability of harm from a value below 1 to 1. Else it is 0.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the constraints
+  (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
 * `D`, `hD`: the data and their laws
 * `ag`, `G`, `hG`: the owners of the information sets, and a group that owns all of them; for
   example the robot alone
@@ -276,6 +296,9 @@ theorem strict_iff (hD : D.Ok) (hG : ∀ y, ag y ∈ G) {N : ℕ} {s : St} (hN :
 
 /-- a choice on the way is an action of the menu at a state that is not terminal.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `hD`, `N`, `s`, `hN`, `p`: as in `strict_iff`
 * `c`, `hc`: a choice on the way
 
@@ -298,6 +321,11 @@ theorem choices_ok (hD : D.Ok) {N : ℕ} {s : St} (hN : D.model.rank s ≤ N)
 /-- **If variant 0 is 1, the sum of the contributions along the way is positive.** The converse is
 false (`home_risk_degrees`).
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the constraints
+  (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
 * `D`, `hD`, `ag`, `G`, `hG`, `N`, `s`, `hN`, `p`: as in `strict_iff`
 * `π`: a policy; it is not read
 * `h`: variant 0 is 1 at the node

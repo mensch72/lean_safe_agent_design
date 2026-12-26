@@ -203,6 +203,7 @@ theorem exceptCount_shows (h𝒟 : 𝒟.Rich) {a : CountAxiom} {ι : Type} {St :
 
 /-- **A gate in front of a situation**, in each example.
 
+* `hw`: `0 < w`
 * `w`: the weight of the human
 * `a`: the axiom left out
 
@@ -296,6 +297,7 @@ theorem exceptCount_gate (h𝒟 : 𝒟.Rich) (a : CountAxiom) {ι : Type} {St : 
 
 /-- the example for `edge` meets exactly the other axioms.
 
+* `[Nonempty H]`, `[Nonempty Ar]`: `H` is not empty; `Ar` is not empty
 * `H`, `A`, `Ar`, `𝒟`, `p₀`: the class and the yardstick (implicit)
 * `h𝒟`, `hp`: the class is rich and `0 < p₀`
 * `b`: an axiom
@@ -330,6 +332,7 @@ theorem exceptCount_edge [Nonempty H] [Nonempty Ar] (h𝒟 : 𝒟.Rich) (hp : 0 
 
 /-- the example for `handOver` meets exactly the other axioms.
 
+* `[Nonempty H]`, `[Nonempty Ar]`: `H` is not empty; `Ar` is not empty
 * `H`, `A`, `Ar`, `𝒟`, `p₀`: the class and the yardstick (implicit)
 * `h𝒟`, `hp`: the class is rich and `0 < p₀`
 * `b`: an axiom
@@ -377,6 +380,7 @@ theorem exceptCount_handOver [Nonempty H] [Nonempty Ar] (h𝒟 : 𝒟.Rich) (hp 
 
 /-- the example for `sameData` meets exactly the other axioms.
 
+* `[Nonempty H]`, `[Nonempty Ar]`: `H` is not empty; `Ar` is not empty
 * `H`, `A`, `Ar`, `𝒟`, `p₀`: the class and the yardstick (implicit)
 * `h𝒟`, `hp`: the class is rich and `0 < p₀`
 * `b`: an axiom
@@ -439,6 +443,7 @@ theorem exceptCount_sameData [Nonempty H] [Nonempty Ar] (h𝒟 : 𝒟.Rich) (hp 
 
 /-- **A member of the family that meets every axiom but one**, on hierarchies.
 
+* `[Nonempty H]`, `[Nonempty Ar]`: `H` is not empty; `Ar` is not empty
 * `H`, `A`, `Ar`, `𝒟`, `p₀`: the class and the yardstick (implicit)
 * `h𝒟`, `hp`: the class is rich and `0 < p₀`
 * `a`: the axiom left out (implicit)
@@ -461,6 +466,7 @@ theorem FamExcept.holds_iff [Nonempty H] [Nonempty Ar] (h𝒟 : 𝒟.Rich) (hp :
 /-- **The twelve axioms (V0) to (V6) are independent**: for each of them there is a count that
 meets the other eleven and not this one.
 
+* `[Nonempty H]`, `[Nonempty Ar]`: `H` is not empty; `Ar` is not empty
 * `H`, `A`, `Ar`: the humans, their actions and the robot's actions; there is a human and an action
   of the robot (implicit)
 * `𝒟`: the class of hierarchies (implicit)

@@ -138,6 +138,7 @@ theorem noise_components (ζp : ℝ) (m : ℕ) :
 
 /-- the two components of the noise example satisfy the laws of a setting and have one robot.
 
+* `s`: an element of `Steerability.StratSetting ℝ (Fin (m + 1)) (Fin (m + 1))`
 * `m`: the number of behaviours of each robot is `m + 1`
 
 The result is that proposition for each of them. -/

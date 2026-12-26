@@ -37,6 +37,7 @@ variable {X X' : Type}
 `l = [x₁, …, xₙ]` of states of positive importance, `C(l)(x) = q_h(x₁ | x) ⋯ q_h(xₙ | xₙ₋₁)`, with
 the boundary values 0.
 
+* `hl`: `∀ a ∈ l, 0 < (W.importance (WaitLaw K)).weight a`
 * `S`, `X`, `K`: the signature, the states and the scalars
 * `[Field K]`, `[LinearOrder K]`, `[DecidableEq X]`: the scalars with an order, and decidable
   equality of states
@@ -62,6 +63,8 @@ theorem HumanModel.cap_eq_pathWeight {S : GameSig} {K : Type} [Field K] [LinearO
 
 /-- a path of nonzero weight visits every state once, for a kernel that lowers the rank.
 
+* `[Semiring K]`: `K` is a semiring
+* `hk`: `∀ (x a : α), k x a ≠ 0 → rank a < rank x`
 * `α`, `K`: the states and the scalars, `[Semiring K]`: the scalars form a semiring
 * `rank`, `k`: the rank and the weights of the steps (implicit), `hk`: a step of nonzero weight
   lowers the rank
@@ -89,6 +92,7 @@ finest resolution is `𝒢`, its goals have the capabilities `C`, and `i` is the
 the weighted trajectory count.  It is the relation `IPAt` of the Round domain, read for the goal set
 of the count: the capabilities are given goal by goal, since the goals have volumes.
 
+* `[DecidableEq X]`: equality in `X` can be decided
 * `X`: the states, `[DecidableEq X]`: their equality is decidable
 * `𝒢`: the goal set (the lists of states of positive importance, with their volumes)
 * `lam`, `ζ`: the scale factor and the exponent
@@ -114,6 +118,7 @@ variable [DecidableEq X] [DecidableEq X'] {𝒢 : GoalSet (List X) X X ℝ} {lam
 the goal set with its volumes; the volumes are positive, the capabilities are not negative, and a
 goal of capability other than 0 has no repeated state.
 
+* `h`: `TrajPowerAt 𝒢 lam ζ C i`
 * `X`, `[DecidableEq X]`, `𝒢`, `lam`, `ζ`: as in `TrajPowerAt` (implicit)
 * `hζ`: `0 < ζ`
 * `C`, `i`: the capabilities and the value of power (implicit), `h`: they are realised
@@ -145,6 +150,7 @@ capability 0 in the second situation.  Every goal of the first situation needs a
 second, also a goal of capability 0.  Axiom (I1) as
 printed reads the capabilities alone, and fails (`not_TrajPowerNeutral`).
 
+* `hζ`, `h`, `h'`: `0 < ζ`; `TrajPowerAt 𝒢 lam ζ C i`; `TrajPowerAt 𝒢' lam ζ C' i'`
 * `X`, `X'`, `[DecidableEq X]`, `[DecidableEq X']`: the states of the two situations (implicit),
   whose equality is decidable
 * `𝒢`, `𝒢'`, `lam`, `ζ`: the two goal sets, the scale factor and the exponent (implicit), `hζ`:
@@ -165,6 +171,7 @@ theorem TrajPowerAt.eq_of_volume {𝒢' : GoalSet (List X') X' X' ℝ} (hζ : 0 
 /-- **(I2), monotonicity**, for the weighted trajectory count: if the capability of no trajectory
 goal falls and that of one rises, power rises.
 
+* `h`, `h'`: `TrajPowerAt 𝒢 lam ζ C i`; `TrajPowerAt 𝒢 lam ζ C' i'`
 * `X`, `[DecidableEq X]`, `𝒢`, `lam`, `ζ`: as in `TrajPowerAt` (implicit)
 * `hlam`, `hζ`: `0 < lam`, `0 < ζ`
 * `C`, `C'`, `i`, `i'`: the capabilities and the powers (implicit), `h`, `h'`: they are realised
@@ -179,6 +186,7 @@ theorem TrajPowerAt.lt_of_le (hlam : 0 < lam) (hζ : 0 < ζ) {C C' : List X → 
 /-- **(I2), continuity**, for the weighted trajectory count: power is continuous in the capability
 of one trajectory goal while the others stay.
 
+* `hζ`, `h`, `hg`, `hε`: `0 < ζ`; `TrajPowerAt 𝒢 lam ζ C i`; `𝒢.carrier g₀`; `0 < ε`
 * `X`, `[DecidableEq X]`, `𝒢`, `lam`, `ζ`: as in `TrajPowerAt` (implicit), `hζ`: `0 < ζ`
 * `C`, `i`: the capabilities and the power (implicit), `h`: they are realised
 * `g₀`: the goal (implicit), `hg`: it is a trajectory goal
@@ -196,6 +204,9 @@ theorem TrajPowerAt.continuous_entry (hζ : 0 < ζ) {C : List X → ℝ} {i : �
 /-- **(I3)** for the weighted trajectory count: a goal on which two profiles agree does not matter
 for their order.
 
+* `h₁`, `h₂`, `k₁`, `k₂`: `TrajPowerAt 𝒢 lam ζ C₁ i₁`; `TrajPowerAt 𝒢 lam ζ C₂ i₂`; `TrajPowerAt 𝒢
+  lam ζ D₁ j₁`; `TrajPowerAt 𝒢 lam ζ D₂ j₂`
+* `hC`, `hD`: `C₁ g₀ = C₂ g₀`; `D₁ g₀ = D₂ g₀`
 * `X`, `[DecidableEq X]`, `𝒢`, `lam`, `ζ`, `hlam`, `hζ`: as in `TrajPowerAt.lt_of_le`
 * `C₁`, `C₂`, `D₁`, `D₂`, `i₁`, `i₂`, `j₁`, `j₂`: four profiles and their powers (implicit), `h₁`,
   `h₂`, `k₁`, `k₂`: they are realised
@@ -218,6 +229,9 @@ theorem TrajPowerAt.lt_iff_of_eq (hlam : 0 < lam) (hζ : 0 < ζ) {C₁ C₂ D₁
 one with at least the same density of capability `C(g)/μ(g)` raises power, for `ζ > 1`.  For goals
 of equal volume this is (I5) as printed.
 
+* `hζ`, `h`, `h'`, `hg`: `1 < ζ`; `TrajPowerAt 𝒢 lam ζ C i`; `TrajPowerAt 𝒢 lam ζ C' i'`; `𝒢.carrier
+  g`
+* `hg'`, `hne`, `hδ`: `𝒢.carrier g'`; `g ≠ g'`; `0 < δ`
 * `X`, `[DecidableEq X]`, `𝒢`, `lam`, `ζ`: as in `TrajPowerAt` (implicit)
 * `hlam`: `0 < lam`, `hζ`: `1 < ζ`
 * `C`, `C'`, `i`, `i'`: the capabilities and the powers (implicit), `h`, `h'`: they are realised
@@ -239,6 +253,7 @@ theorem TrajPowerAt.lt_of_transfer (hlam : 0 < lam) (hζ : 1 < ζ) {C C' : List 
 
 /-- the empty trajectory is a goal, and it is always attained.
 
+* `h`: `TrajPowerAt 𝒢 lam ζ C i`
 * `X`, `[DecidableEq X]`, `𝒢`, `lam`, `ζ`: as in `TrajPowerAt` (implicit)
 * `C`, `i`: the capabilities and the power (implicit), `h`: they are realised
 
@@ -254,6 +269,8 @@ theorem TrajPowerAt.capability_nil {C : List X → ℝ} {i : ℝ} (h : TrajPower
 /-- **(I6), with every capability scaled, has no instance** for the weighted trajectory count: the
 empty trajectory has the capability 1 in every situation.
 
+* `h`, `k`, `hs`: `TrajPowerAt 𝒢 lam ζ C i`; `TrajPowerAt 𝒢 lam ζ D j`; `∀ (l : List X), 𝒢.carrier l
+  → D l = γ * C l`
 * `X`, `[DecidableEq X]`, `𝒢`, `lam`, `ζ`: as in `TrajPowerAt` (implicit)
 * `C`, `D`, `i`, `j`: two profiles and their powers (implicit), `h`, `k`: they are realised
 * `γ`: the factor (implicit), `hs`: every capability of `D` is `γ` times that of `C`
@@ -270,6 +287,9 @@ profiles, are left out, a common factor on all other capabilities keeps the orde
 profiles.  This covers the case that all trajectory goals but the empty one are scaled, the empty
 one being the goal that is attained already.
 
+* `hγ`, `h₁`, `h₂`, `k₁`: `0 < γ`; `TrajPowerAt 𝒢 lam ζ C₁ i₁`; `TrajPowerAt 𝒢 lam ζ C₂ i₂`;
+  `TrajPowerAt 𝒢 lam ζ D₁ j₁`
+* `k₂`: `TrajPowerAt 𝒢 lam ζ D₂ j₂`
 * `X`, `[DecidableEq X]`, `𝒢`, `lam`, `ζ`, `hlam`, `hζ`: as in `TrajPowerAt.lt_of_le`
 * `γ`: the factor (implicit), `hγ`: `0 < γ`
 * `C₁`, `C₂`, `D₁`, `D₂`, `i₁`, `i₂`, `j₁`, `j₂`: the profiles before and after the scaling and

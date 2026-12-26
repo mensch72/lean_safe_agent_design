@@ -69,6 +69,7 @@ theorem eq_two (s : Bool → Bool) : s = two (s false) (s true) := by
 
 /-- the rate of a person: 1 if the seat is free, else 0.
 
+* `a`, `b`: one of two cases
 * `i`: the person; `a`, `b`: who has the seat
 
 The result is the rate. -/
@@ -110,6 +111,7 @@ theorem seat_async (T : ℝ) : (exp (T • seat.gen) *ᵥ both) (two false false
 
 /-- the synchronous step from the free seat and from the other states, on the functions that matter.
 
+* `v`: an element of `(Bool → Bool) → ℝ`
 * `δ`: the step; `v`: a function of the state (implicit)
 * `h1`, `h2`: it is 0 if exactly one person has the seat
 
@@ -172,6 +174,8 @@ theorem seat_sync (δ : ℝ) (k : ℕ) :
 probability that both have the seat errs by at least `δ/4 (1 - e^(-2 T))` and by at most
 `T Λ² δ / 2 = 2 T δ`, with the total rate `Λ = 2`.
 
+* `k`: the number of steps (implicit)
+* `hδ`, `h1`, `hT`: `0 < δ`; `δ ≤ 1`; `T = ↑k * δ`
 * `δ`: the step (implicit), with `hδ`: `0 < δ` and `h1`: `δ ≤ 1`
 * `T`: the horizon (implicit); `k`: the number of steps (implicit), with `hT`: `T = k δ`
 
@@ -240,6 +244,7 @@ theorem switch_total (s : Unit → Bool) : switch.total s = 1 := by
 /-- **The switch in continuous time**: after the time `δ` it is in the other state with the
 probability `(1 - e^(-2 δ))/2`.
 
+* `hδ`: `0 ≤ δ`
 * `δ`: the time (implicit), with `hδ`: `0 ≤ δ`
 
 The result is the entry of `exp (δ • switch.gen)`. -/

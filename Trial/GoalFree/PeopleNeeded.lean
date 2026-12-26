@@ -48,6 +48,8 @@ def onPowers (Ψ : Multiset (ℝ × ℝ) → ℝ) (X : Situation → ℝ) (m : M
 
 /-- the pairs of a group form a profile, if no power is negative.
 
+* `h0`: no power is negative
+* `hm`: `GoalFree.IsPeople m`
 * `X`: the metric (implicit), with `h0`: not negative on sound situations
 * `m`: the group (implicit), with `hm`
 
@@ -62,6 +64,8 @@ theorem IsPeople.isProfile (h0 : ∀ S : Situation, S.Ok → 0 ≤ X S) {m : Mul
 
 /-- every profile is the one of a group, if every number from 0 on is a power.
 
+* `X`: a metric (implicit)
+* `hT`, `hp`: `∀ (x : ℝ), 0 ≤ x → (T x).Ok ∧ X (T x) = x`; `WholeAgg.IsProfile p`
 * `T`: a situation for each number (implicit), with `hT`: sound and of this power
 * `p`: the profile (implicit), with `hp`
 
@@ -87,6 +91,9 @@ include h0 hT
 
 /-- the axiom on splitting a player, on situations and on numbers.
 
+* `X`: a metric (implicit)
+* `Ψ`: an element of `Multiset (ℝ × ℝ) → ℝ`
+* `hT`: `∀ (x : ℝ), 0 ≤ x → (T x).Ok ∧ X (T x) = x`
 * `h0`: no power is negative
 * `T`: a situation for each number from 0 on (implicit), with `hT`
 
@@ -114,6 +121,9 @@ theorem onPowers_split_iff : AxiomPeopleSplit (onPowers Ψ X) ↔ AxiomSplit Ψ 
 
 /-- the axiom on a further player, on situations and on numbers.
 
+* `X`: a metric (implicit)
+* `Ψ`: an element of `Multiset (ℝ × ℝ) → ℝ`
+* `hT`: `∀ (x : ℝ), 0 ≤ x → (T x).Ok ∧ X (T x) = x`
 * `h0`: no power is negative
 * `T`: a situation for each number from 0 on (implicit), with `hT`
 
@@ -133,6 +143,9 @@ theorem onPowers_separable_iff : AxiomPeopleSeparable (onPowers Ψ X) ↔ AxiomS
 /-- the axiom on a common further situation, on situations and on numbers, if one human alone has
 their own power.
 
+* `X`: a metric (implicit)
+* `Ψ`: an element of `Multiset (ℝ × ℝ) → ℝ`
+* `hT`: `∀ (x : ℝ), 0 ≤ x → (T x).Ok ∧ X (T x) = x`
 * `h0`: no power is negative
 * `T`: a situation for each number from 0 on (implicit), with `hT`
 * `hX`: the powers of two unrelated situations add up
@@ -162,6 +175,9 @@ theorem onPowers_alike_iff (hX : AxiomOneAfterOther X) (hu : AxiomUnit Ψ) :
 
 /-- the axiom "no compensation", on situations and on numbers.
 
+* `X`: a metric (implicit)
+* `Ψ`: an element of `Multiset (ℝ × ℝ) → ℝ`
+* `hT`: `∀ (x : ℝ), 0 ≤ x → (T x).Ok ∧ X (T x) = x`
 * `h0`: no power is negative
 * `T`: a situation for each number from 0 on (implicit), with `hT`
 
@@ -185,6 +201,7 @@ end Transfer
 /-- the number of options `∑ m_y` is at least 1, so the power with the exponent 1 and without a
 discount is not negative.
 
+* `hS`: `S.Ok`
 * `S`: the situation (implicit), with `hS`: sound
 
 The result is `0 ≤ power 1 0 S`. -/
@@ -201,6 +218,7 @@ theorem power_one_nonneg {S : Situation} (hS : S.Ok) : 0 ≤ power 1 0 S := by
 /-- a function on numbers gives a value of groups with the list `GoalFreeAxioms` for one human
 alone.
 
+* `hu`: one human alone has their own power
 * `Ψ`: the function (implicit), with `hu`: one human alone has their own power
 
 The result is the list for `alone (onPowers Ψ (power 1 0))`. -/

@@ -34,6 +34,7 @@ variable {Z : Type} [MeasurableSpace Z]
 
 /-- **The probability that at least `n` further events come.**
 
+* `[MeasurableSpace Z]`: the measurable sets of `Z`
 * `Z`: the states, with what a rate may depend on (the time left, the history)
 * `K`: for each state the law of the next state, on the event that there is a next event
 * the number `n` of events and the state
@@ -47,6 +48,10 @@ noncomputable def reach (K : Z → Measure Z) : ℕ → Z → ℝ≥0∞
 /-- **The geometric bound**: if at every state another event comes with probability at most `q`, at
 least `n` events come with probability at most `q ^ n`.
 
+* `Z`: the states, with what a rate may depend on (the time left, the history) (implicit)
+* `[MeasurableSpace Z]`: the measurable sets of `Z`
+* `z`: a thing to be compared
+* `hq`: `∀ (z : Z), (K z) Set.univ ≤ q`
 * `K`: the law of the next state (implicit)
 * `q`: the bound (implicit), with `hq`: `K z univ ≤ q` for every `z`
 * `n`: the number of events; `z`: the state
@@ -63,6 +68,10 @@ theorem reach_le_pow {K : Z → Measure Z} {q : ℝ≥0∞} (hq : ∀ z, K z uni
 
 /-- the geometric bound is attained if another event has the same probability at every state.
 
+* `Z`: the states, with what a rate may depend on (the time left, the history) (implicit)
+* `[MeasurableSpace Z]`: the measurable sets of `Z`
+* `z`: a thing to be compared
+* `hq`: `∀ (z : Z), (K z) Set.univ = q`
 * `K`: the law of the next state (implicit)
 * `q`: the probability (implicit), with `hq`: `K z univ = q` for every `z`
 * `n`: the number of events; `z`: the state
@@ -76,6 +85,11 @@ theorem reach_eq_pow {K : Z → Measure Z} {q : ℝ≥0∞} (hq : ∀ z, K z uni
 
 /-- **The error of a cut**: the range times the probability that the cut is reached.
 
+* `Z`: the states, with what a rate may depend on (the time left, the history) (implicit)
+* `[MeasurableSpace Z]`: the measurable sets of `Z`
+* `z`: a thing to be compared
+* `hV`, `h0`: `∀ (z : Z), V z = c z + ∫ (z' : Z), V z' ∂K z`; `∀ (z : Z), |V z - W 0 z| ≤ R`
+* `hW`: `∀ (n : ℕ) (z : Z), W (n + 1) z = c z + ∫ (z' : Z), W n z' ∂K z`
 * `K`: the law of the next state
 * `c`: the payment at each state (implicit)
 * `V`: the metric (implicit), with `hV`: `V z = c z + ∫ V dK(z)`
@@ -121,6 +135,7 @@ variable {Λ : ℝ} {m : Measure ℝ}
 
 /-- a clock has not rung before the time 0.
 
+* `ht`: `t ≤ 0`
 * `Λ`: the rate
 * `t`: the time (implicit), with `ht`: `t ≤ 0`
 
@@ -132,6 +147,7 @@ theorem expMeasure_Iic_of_nonpos (Λ : ℝ) {t : ℝ} (ht : t ≤ 0) : expMeasur
 
 /-- the probability that a clock rings by the time `t`, as an extended real.
 
+* `hΛ`, `ht`: `0 < Λ`; `0 ≤ t`
 * `Λ`: the rate (implicit), with `hΛ`: it is positive
 * `t`: the time (implicit), with `ht`: `0 ≤ t`
 
@@ -143,6 +159,7 @@ theorem expMeasure_Iic (hΛ : 0 < Λ) {t : ℝ} (ht : 0 ≤ t) :
 
 /-- a wait at a bounded rate is a wait: it is not negative, and its mass is at most 1.
 
+* `hΛ`, `h`: `0 < Λ`; `Truncate.RateLE Λ m`
 * `Λ`: the rate (implicit), with `hΛ`: it is positive
 * `m`: the law (implicit), with `h`: `RateLE Λ m`
 
@@ -156,6 +173,7 @@ theorem RateLE.isTimeLaw (hΛ : 0 < Λ) (h : RateLE Λ m) : IsTimeLaw m where
 
 /-- **The test at the times `t ≥ 0`**.
 
+* `hΛ`, `hm`: `0 < Λ`; `m (Set.Iic 0) = 0`
 * `Λ`: the rate (implicit), with `hΛ`: it is positive
 * `m`: the law (implicit), with `hm`: no wait is `≤ 0`
 * `h`: `P(T ≤ t) ≤ 1 - e^(-Λ t)` for `t ≥ 0`
@@ -173,6 +191,8 @@ theorem rateLE_of_nonneg (hΛ : 0 < Λ) (hm : m (Iic 0) = 0)
 /-- **A rate that depends on the age of the wait** and is at most `Λ`: with the integrated rate
 `H t = ∫_0^t λ(s) ds ≤ Λ t` the event comes by the time `t` with probability `1 - e^(-H t)`.
 
+* `hΛ`, `h0`, `hle`: `0 < Λ`; `H 0 = 0`; `∀ (t : ℝ), 0 ≤ t → H t ≤ Λ * t`
+* `hH`: `∀ (t : ℝ), 0 ≤ t → m (Set.Iic t) = ENNReal.ofReal (1 - Real.exp (-H t))`
 * `Λ`: the bound of the rate (implicit), with `hΛ`: it is positive
 * `m`: the law (implicit)
 * `H`: the integrated rate (implicit), with `hH`: `P(T ≤ t) = 1 - e^(-H t)` for `t ≥ 0`, `h0`:
@@ -189,6 +209,7 @@ theorem rateLE_of_hazard (hΛ : 0 < Λ) {H : ℝ → ℝ}
 
 /-- a clock of a rate of at most `Λ`.
 
+* `hμ`, `h`: `0 < μ`; `μ ≤ Λ`
 * `μ`: the rate of the clock (implicit), with `hμ`: it is positive
 * `Λ`: the bound (implicit), with `h`: `μ ≤ Λ`
 
@@ -199,6 +220,7 @@ theorem rateLE_exp {μ : ℝ} (hμ : 0 < μ) (h : μ ≤ Λ) : RateLE Λ (expMea
 
 /-- a part of a wait at a bounded rate, for example the part on which a certain state follows.
 
+* `h`, `hle`: `Truncate.RateLE Λ m`; `m' ≤ m`
 * `Λ`: the rate (implicit)
 * `m`, `m'`: the laws (implicit), with `h`: `RateLE Λ m` and `hle`: `m' ≤ m`
 
@@ -209,6 +231,7 @@ theorem RateLE.mono {m' : Measure ℝ} (h : RateLE Λ m) (hle : m' ≤ m) : Rate
 /-- **Forced events are excluded**: if an event comes for sure by some time `d`, its rate is not
 bounded, whatever the bound.
 
+* `hΛ`, `hd`: `0 < Λ`; `m (Set.Iic d) = 1`
 * `Λ`: the bound (implicit), with `hΛ`: it is positive
 * `m`: the law (implicit)
 * `d`: the time (implicit), with `hd`: `P(T ≤ d) = 1`

@@ -35,6 +35,7 @@ variable {Ω : Type} [Fintype Ω]
 
 /-- **the power to attain outcomes and the power to prevent them rank menus alike.**
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric with the goals to attain each outcome
 * `Y`: the metric with the goals to prevent each outcome
@@ -45,6 +46,7 @@ def AxiomPrevention (X Y : Menu Ω → ℝ) : Prop :=
 
 /-- **a menu is no better than one of its options alone.**
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -55,6 +57,7 @@ def AxiomBestOption (X : Menu Ω → ℝ) : Prop :=
 /-- **for one goal a menu is as good as its best option**: the reading of `AxiomBestOption` for each
 goal by itself.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `C`: the version of capability: a number for each menu and goal
 
@@ -78,6 +81,7 @@ noncomputable def Menu.width (M : Menu Ω) (y : Ω) : ℝ :=
 /-- **a goal counts only as far as the choice changes its chance**: a menu with no smaller width for
 any outcome gives no less power.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -90,6 +94,7 @@ def AxiomDifference (X : Menu Ω → ℝ) : Prop :=
 open Classical in
 /-- **the goals to prevent each outcome**, and to stay: all of volume 1, and no time counts.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many
 
 The result is a family of goals. -/
@@ -100,6 +105,7 @@ noncomputable def avoidGoals (Ω : Type) [Fintype Ω] : Goals Ω where
 
 /-- the goals to prevent are a proper family that contains to stay.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many
 
 The result is the conjunction of the two properties. -/
@@ -114,6 +120,9 @@ theorem avoidGoals_ok (Ω : Type) [Fintype Ω] : (avoidGoals Ω).Ok ∧ (avoidGo
 open Classical in
 /-- the count for the goals to prevent.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `ζ`: the exponent
 * `M`: the menu, with `hM`: its options are probability laws
 
@@ -159,6 +168,8 @@ theorem note_prevention_two (ζ : ℝ) :
 between two sure outcomes can prevent every outcome, so that a third sure option gives nothing
 more to prevent; but it gives more to attain.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `h`, `hζ`: `2 < Fintype.card Ω`; `0 < ζ`
 * `Ω`: the outcomes, with `h`: more than two
 * `ζ`: the exponent, with `hζ`: positive
 
@@ -214,6 +225,9 @@ theorem note_prevention_fails (h : 2 < Fintype.card Ω) {ζ : ℝ} (hζ : 0 < ζ
 
 /-- **for one goal the note's capability is that of the best option.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+
 The result is the axiom. -/
 theorem best_bestOptionGoal : AxiomBestOptionGoal (Menu.best (Ω := Ω)) := fun M u _ _ => by
   refine ⟨fun i => ?_, ?_⟩
@@ -248,6 +262,8 @@ theorem blind_not_bestOptionGoal :
 /-- **if two different options give more power than each alone, a menu can be better than each of
 its options**, for every metric that does not read the order of the options.
 
+* `[Fintype Ω]`, `[Nontrivial Ω]`: `Ω` is finite; `Ω` has at least two elements
+* `H`, `h`: `Pool.AxiomTwoOptions X`; `Pool.AxiomMenuOnly X`
 * `Ω`: the outcomes, at least two
 * `X`: the metric, with `H`: two different options give more than each alone, and `h`: only the
   lotteries count
@@ -282,6 +298,8 @@ theorem AxiomTwoOptions.notBestOption [Nontrivial Ω] {X : Menu Ω → ℝ} (H :
 /-- **in the note's metric every menu is as good as one of its options exactly if there is at most
 one outcome.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y ∧ t y ≤ 1`
 * `Ω`: the outcomes, finitely many
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
@@ -312,6 +330,7 @@ theorem note_bestOption_iff {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : �
 omit [Fintype Ω] in
 /-- without a choice nothing is changed.
 
+* `Ω`: the outcomes (implicit)
 * `p`: the law of the outcome
 * `y`: the outcome
 
@@ -324,6 +343,9 @@ theorem width_single (p : Ω → ℝ) (y : Ω) : (Menu.single p).width y = 0 := 
 /-- **a metric that counts only what the choice changes gives equal power to all who have no
 choice.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `H`: `Pool.AxiomDifference X`
 * `X`: the metric, with `H`: only the widths count
 
 The result is the axiom. -/
@@ -334,6 +356,9 @@ theorem AxiomDifference.noChoice {X : Menu Ω → ℝ} (H : AxiomDifference X) :
 /-- **the note's metric counts more than what the choice changes**, but possibly for `ζ = 1` with
 all waypoints equally far in time.
 
+* `[Fintype Ω]`, `[Nontrivial Ω]`: `Ω` is finite; `Ω` has at least two elements
+* `hζ`, `hw`, `ht`, `H`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y ∧ t y ≤ 1`;
+  `Pool.AxiomDifference (Pool.noteMenu ζ w t)`
 * `Ω`: the outcomes, at least two
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
@@ -347,6 +372,7 @@ theorem note_difference [Nontrivial Ω] {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → 
 /-- **for two outcomes of equal volume that take no time, the note's metric counts exactly what the
 choice changes if and only if `ζ = 1`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the equivalence. -/
@@ -379,6 +405,8 @@ theorem note_difference_two_iff {ζ : ℝ} (hζ : 0 < ζ) :
 /-- **the version of the note's metric that counts only what the choice changes**: the widths take
 the place of the greatest chances.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `t`: a number for each outcome
 * `Ω`: the outcomes (implicit), finitely many
 * `ζ`: the exponent
 * `w`: the volumes, `t`: the discount factors
@@ -391,6 +419,9 @@ noncomputable def widthPower (ζ : ℝ) (w t : Ω → ℝ) (M : Menu Ω) : ℝ :
 /-- **this version meets the axiom**, for every exponent; so it gives equal power, 0, to all who
 have no choice.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: not negative

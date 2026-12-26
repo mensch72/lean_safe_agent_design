@@ -118,6 +118,8 @@ theorem seqTree_aim_mem {Λ : Type} {Lb : List Λ} {k : ℕ} {P : List Λ → �
 /-- **the paths of the tree of lists have the probabilities `P`**: from a node `u`, with `j` labels
 left, the sum of `F` over the paths is that over the lists that extend `u`.
 
+* `j`: a natural number
+* `u`: an element of `SeqNode Lb k`
 * `Λ`: the labels (implicit)
 * `A`: the values of `F` (implicit)
 * `[AddCommMonoid A]`: they are added

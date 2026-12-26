@@ -35,6 +35,11 @@ variable {Ω G : Type} [Fintype Ω] [Fintype G]
 /-- **every way to guess the plan from the outcome gives a lower bound of the mutual information**
 (Barber and Agakov 2003).
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hp`, `h0`, `h1`: `M.Ok`; `GoalFree.IsLaw p`; `∀ (y : Ω) (i : M.Opt), 0 ≤ q y i`; `∀ (y :
+  Ω), ∑ i, q y i ≤ 1`
+* `hc`: `∀ (i : M.Opt) (y : Ω), p i ≠ 0 → M.law i y ≠ 0 → q y i ≠ 0`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `p`: the chance of each plan (implicit), with `hp`: a probability law
 * `q`: the chance with which each plan is guessed after each outcome (implicit), with `h0`: not
@@ -89,6 +94,11 @@ theorem le_info {M : Menu Ω} (hM : M.Ok) {p : M.Opt → ℝ} (hp : IsLaw p) {q 
 
 /-- **every guess of the outcome gives a lower bound of the relative entropy** (Gibbs' inequality).
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hw`, `hv`, `h0`, `h1`: `GoalFree.IsLaw w`; `∀ (y : Ω), 0 < v y`; `∀ (y : Ω), 0 ≤ q y`; `∑ y, q y
+  ≤ 1`
+* `hc`: `∀ (y : Ω), w y ≠ 0 → q y ≠ 0`
 * `w`: the law of the outcome (implicit), with `hw`: a probability law
 * `v`: the volumes (implicit), with `hv`: positive
 * `q`: the chance with which each outcome is guessed (implicit), with `h0`: not negative, `h1`: the
@@ -114,6 +124,9 @@ theorem le_relEnt_of_guess {w v q : Ω → ℝ} (hw : IsLaw w) (hv : ∀ y, 0 < 
 
 /-- a change of the outcome that nobody steers does not make it tell more about the plan.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hM`, `hp`, `hκ`: `M.Ok`; `GoalFree.IsLaw p`; `Pool.IsChannel κ`
 * `Ω'`: the new outcomes (implicit)
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `p`: the chance of each plan (implicit), with `hp`: a probability law
@@ -140,6 +153,7 @@ theorem info_garble_le {Ω' : Type} [Fintype Ω'] {M : Menu Ω} (hM : M.Ok) {p :
 
 /-- **The law that hits one thing with the chance `1 − x` and misses it evenly.**
 
+* `[Fintype G]`, `[DecidableEq G]`: `G` is finite; equality in `G` can be decided
 * `G`: the things, finitely many
 * `x`: the chance to miss
 * `g`: the thing aimed at
@@ -172,6 +186,9 @@ noncomputable def crossBits (N e x : ℝ) : ℝ :=
 
 /-- the mean of a number that depends only on whether the thing aimed at comes out.
 
+* `G`: the things (implicit)
+* `[Fintype G]`, `[DecidableEq G]`: `G` is finite; equality in `G` can be decided
+* `hw`: `∑ y, w y = 1`
 * `w`: the law (implicit), with `hw`: its sum is 1
 * `g`: the thing aimed at
 * `a`, `b`: the number if it comes out, and if not
@@ -187,6 +204,9 @@ theorem sum_hit [DecidableEq G] {w : G → ℝ} (hw : ∑ y, w y = 1) (g : G) (a
 
 /-- with at least two things the law that hits one of them is a probability law.
 
+* `G`: the things (implicit)
+* `[Fintype G]`, `[DecidableEq G]`: `G` is finite; equality in `G` can be decided
+* `h0`, `h1`: `0 ≤ x`; `x ≤ 1`
 * `hN`: there are at least two things
 * `x`: the chance to miss (implicit), with `h0`, `h1`: between 0 and 1
 * `g`: the thing aimed at
@@ -212,6 +232,8 @@ theorem aim_law [DecidableEq G] (hN : 2 ≤ Fintype.card G) {x : ℝ} (h0 : 0 �
 /-- the chance that `y` comes out if `g` is aimed at is the chance that `g` comes out if `y` is
 aimed at.
 
+* `G`: the things (implicit)
+* `[Fintype G]`, `[DecidableEq G]`: `G` is finite; equality in `G` can be decided
 * `x`: the chance to miss
 * `g`, `y`: the two things
 
@@ -222,6 +244,7 @@ theorem aim_comm [DecidableEq G] (x : ℝ) (g y : G) : aim G x g y = aim G x y g
 
 /-- Fano's function grows with the chance to miss, up to an even draw among all things.
 
+* `hN`, `h0`, `h`, `hx`: `2 ≤ N`; `0 ≤ e`; `e ≤ x`; `x ≤ 1 - 1 / N`
 * `N`: the number of things (implicit), with `hN`: at least 2
 * `e`: the chance to miss (implicit), with `h0`: not negative
 * `x`: a bound for it (implicit), with `h`: it is one, `hx`: at most the chance to miss of an even
@@ -249,6 +272,7 @@ theorem crossBits_le {N e x : ℝ} (hN : 2 ≤ N) (h0 : 0 ≤ e) (h : e ≤ x) (
 
 /-- at an even draw among all things Fano's function is `log₂ N`.
 
+* `hN`: `2 ≤ N`
 * `N`: the number of things (implicit), with `hN`: at least 2
 
 The result is the equation. -/
@@ -263,6 +287,9 @@ theorem fanoBits_even {N : ℝ} (hN : 2 ≤ N) : fanoBits N (1 - 1 / N) = Real.l
 
 /-- the entropy of the law that hits one thing and misses it evenly is Fano's function.
 
+* `G`: the things (implicit)
+* `[Fintype G]`, `[DecidableEq G]`: `G` is finite; equality in `G` can be decided
+* `h0`, `h1`: `0 ≤ x`; `x ≤ 1`
 * `hN`: there are at least two things
 * `x`: the chance to miss (implicit), with `h0`, `h1`: between 0 and 1
 * `g`: the thing aimed at
@@ -282,6 +309,9 @@ theorem sum_aim_logb [DecidableEq G] (hN : 2 ≤ Fintype.card G) {x : ℝ} (h0 :
 
 /-- where one thing is certain, no other has a chance.
 
+* `G`: the things (implicit)
+* `[Fintype G]`: `G` is finite
+* `hw`, `h`, `hy`: `GoalFree.IsLaw w`; `w g = 1`; `y ≠ g`
 * `w`: the law (implicit), with `hw`: a probability law
 * `g`, `y`: the two things (implicit), with `h`: `g` is certain, `hy`: `y` is another one
 
@@ -296,6 +326,7 @@ theorem eq_zero_of_certain {w : G → ℝ} (hw : IsLaw w) {g y : G} (h : w g = 1
 
 /-- if all things are equally likely, their chances are a probability law.
 
+* `[Fintype G]`, `[Nonempty G]`: `G` is finite; `G` is not empty
 * `G`: the things, finitely many and at least one
 
 The result is the property. -/
@@ -306,6 +337,10 @@ theorem evenLaw (G : Type) [Fintype G] [Nonempty G] : IsLaw fun _ : G => 1 / (Fi
 If the report is wrong with a mean chance of at most `x`, it tells at least `log₂ N − f(x)` bits
 about the thing drawn, with Fano's function `f`.
 
+* `G`: the things (implicit)
+* `[Fintype G]`, `[Nonempty G]`: `G` is finite; `G` is not empty
+* `hW`, `h`, `hx`: `∀ (g : G), GoalFree.IsLaw (W g)`; `1 - (∑ g, W g g) / ↑(Fintype.card G) ≤ x`; `x
+  ≤ 1 - 1 / ↑(Fintype.card G)`
 * `W`: the law of the report for each thing (implicit), with `hW`: probability laws
 * `hN`: there are at least two things
 * `x`: the bound (implicit), with `h`: the mean chance of a wrong report is at most `x`, `hx`: it is

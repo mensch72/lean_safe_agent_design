@@ -105,6 +105,7 @@ theorem early_univ (S : Prospect) (N : ℕ) (a : S.Opt) (y : S.Out) :
 
 /-- the laws of `Prospect.early`.
 
+* `hS`: `S.Ok`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `N`: the time
 
@@ -129,6 +130,7 @@ theorem Ok.early {S : Prospect} (hS : S.Ok) (N : ℕ) : (S.early N).Ok where
 
 /-- the laws of `Prospect.cut`, if something still comes.
 
+* `hS`: `S.Ok`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `N`: the time (implicit)
 * `h`: some outcome comes up to `N` under some plan
@@ -150,6 +152,7 @@ end Prospect
 
 /-- the mean discount up to `N` tends to the whole one, uniformly in the plan.
 
+* `hS`, `hr`: `S.Ok`; `0 ≤ r`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 * `y`: the outcome
@@ -186,6 +189,7 @@ noncomputable def earlyGain (r : ℝ) (N : ℕ) : ℝ := if r = 0 then 0 else Re
 
 /-- the best discounted chance if everything after `N` comes at `N`.
 
+* `hS`, `hr`: `S.Ok`; `0 ≤ r`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 * `N`: the time
@@ -220,6 +224,7 @@ theorem best_early_le {S : Prospect} (hS : S.Ok) (hr : 0 ≤ r) (N : ℕ) (y : S
 
 /-- the gain vanishes in the limit.
 
+* `hr`: `0 ≤ r`
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 
 The result is the limit. -/
@@ -233,6 +238,7 @@ theorem tendsto_earlyGain (hr : 0 ≤ r) : Tendsto (earlyGain r) atTop (𝓝 0) 
 
 /-- a greater power means a greater count.
 
+* `hζ`, `h`: `0 < ζ`; `X S ≤ X T`
 * `X`, `ζ`: the metric and the exponent (implicit), with `hζ`: `0 < ζ`
 * `S`, `T`: two prospects (implicit), with `h`: `T` has at least the power of `S`
 
@@ -243,6 +249,7 @@ theorem count_mono (hζ : 0 < ζ) {S T : Prospect} (h : X S ≤ X T) :
 
 /-- the upper bound for times without a bound: everything after `N` comes at `N`, and `N → ∞`.
 
+* `h`, `hS`: `GoalFree.HasNumbers X ζ r`; `S.Ok`
 * `X`, `ζ`, `r`: the metric and its numbers (implicit), with `h`
 * `S`: the prospect (implicit), with `hS`: its laws
 
@@ -276,6 +283,7 @@ theorem HasNumbers.count_le_value (h : HasNumbers X ζ r) {S : Prospect} (hS : S
 
 /-- if an outcome has a positive discounted chance up to `N`, it comes up to `N` under some plan.
 
+* `h`: `0 < (S.cut N).best r y`
 * `S`: the prospect (implicit)
 * `r`: the rate (implicit)
 * `N`: the time (implicit)
@@ -296,6 +304,7 @@ theorem exists_of_best_cut {S : Prospect} {N : ℕ} {y : S.Out} (h : 0 < (S.cut 
 
 /-- what comes up to `N` gives no more power.
 
+* `hX`, `hS`, `hC`: `GoalFree.ProspectShared X`; `S.Ok`; `(S.cut N).Ok`
 * `X`: the metric (implicit), with `hX`: the axioms
 * `S`: the prospect (implicit), with `hS`: its laws
 * `N`: the time (implicit), with `hC`: the laws of the part up to `N`
@@ -308,6 +317,7 @@ theorem ProspectShared.cut_le (hX : ProspectShared X) {S : Prospect} (hS : S.Ok)
 
 /-- the lower bound for times without a bound: everything after `N` is lost, and `N → ∞`.
 
+* `h`, `hS`: `GoalFree.HasNumbers X ζ r`; `S.Ok`
 * `X`, `ζ`, `r`: the metric and its numbers (implicit), with `h`
 * `S`: the prospect (implicit), with `hS`: its laws
 
@@ -332,6 +342,7 @@ theorem HasNumbers.value_le_count (h : HasNumbers X ζ r) {S : Prospect} (hS : S
 
 /-- **The count of a metric that meets the axioms is that of the note, for every prospect.**
 
+* `h`, `hS`: `GoalFree.HasNumbers X ζ r`; `S.Ok`
 * `X`, `ζ`, `r`: the metric and its numbers (implicit), with `h`
 * `S`: the prospect (implicit), with `hS`: its laws
 
@@ -344,6 +355,7 @@ theorem HasNumbers.count_eq (h : HasNumbers X ζ r) {S : Prospect} (hS : S.Ok) :
 
 /-- **A metric on prospects that meets the five axioms is the note's metric**, with two numbers.
 
+* `hX`: `GoalFree.ProspectAxioms X`
 * `X`: the metric (implicit), with `hX`: the axioms
 
 The result is the existence of the exponent and the rate. -/
@@ -357,6 +369,7 @@ theorem ProspectAxioms.unique (hX : ProspectAxioms X) : ∃ ζ r : ℝ, 1 ≤ ζ
 
 /-- the axioms speak of prospects with their laws only.
 
+* `hY`: `GoalFree.ProspectAxioms Y`
 * `X`, `Y`: the two metrics (implicit), with `hY`: the axioms for the second one
 * `h`: they agree on all prospects with their laws
 

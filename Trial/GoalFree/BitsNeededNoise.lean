@@ -35,6 +35,8 @@ namespace GoalFree
 
 /-- a number that is added to the worth of every plan is added to the capacity.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: probability laws
 * `c`: the worth of each plan
@@ -59,6 +61,8 @@ theorem planCapacity_add {Ω : Type} [Fintype Ω] {M : Menu Ω} (hM : M.Ok) (c :
 /-- **with volumes whose mean logarithm is the same under every plan, the version for situations is
 the one for menus up to a constant.**
 
+* `hS`, `hd`: `S.Ok`; `∀ (y : S.Out), S.delay y = 0`
+* `hk`: `∀ (i : S.menu.Opt), ∑ y, S.menu.law i y * Real.logb 2 (S.vol y) = k`
 * `ζ`: the number of the metric
 * `S`: the situation (implicit), with `hS`: its laws, `hd`: all delays are 0
 * `k`: the common mean of `log₂` of the volume (implicit), with `hk`: the equations
@@ -84,6 +88,7 @@ theorem regKlyubin_volumes (ζ : ℝ) {S : Situation} (hS : S.Ok) (hd : ∀ y, S
 
 /-- the version for menus adds up over two situations, one after the other.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `ζ`: the number of the metric
 * `S`, `T`: the situations (implicit), with `hS`, `hT`: their laws
 
@@ -100,6 +105,8 @@ theorem menuVersion_andThen (ζ : ℝ) {S T : Situation} (hS : S.Ok) (hT : T.Ok)
 /-- **after a lot that is seen the version for menus is the mean of its values, minus `ζ − 1` times
 the entropy of the lot.**
 
+* `[Fintype C]`: `C` is finite
+* `h0`, `h1`, `hS`: `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c : C), (S c).Ok`
 * `ζ`: the number of the metric
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: their chances (implicit), with `h0`: positive, `h1`: of sum 1

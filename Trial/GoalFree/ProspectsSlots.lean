@@ -36,6 +36,7 @@ variable {X : Prospect → ℝ}
 /-- **The slots cover the time up to `M`**: the chance that an outcome has come by the time `t` is
 at most the sum over the slots that have begun by then.
 
+* `h0`, `hM`: `μ (Set.Iio 0) = 0`; `μ (Set.Ioi ↑M) = 0`
 * `μ`: the law of the time (implicit), with `h0`: nothing comes before now
 * `M`: the last time (implicit), with `hM`: nothing comes after it
 * `t`: the time looked at
@@ -112,6 +113,8 @@ variable {P : Prospect}
 
 /-- the chance as an extended real.
 
+* `P`: a prospect (implicit)
+* `hP`: `P.Ok`
 * `P` (implicit), with `hP`: its laws
 * `M`, `a`, `p`: as in `Prospect.slot`
 
@@ -123,6 +126,8 @@ theorem Ok.ofReal_slot (hP : P.Ok) (M : ℕ) (a : P.Opt) (p : P.Out × Fin (M + 
 
 /-- the chances of all slots add up to at most 1.
 
+* `P`: a prospect (implicit)
+* `hP`: `P.Ok`
 * `P` (implicit), with `hP`: its laws
 * `M`, `a`: the last time and the plan
 
@@ -139,6 +144,8 @@ theorem Ok.sum_slot_le (hP : P.Ok) (M : ℕ) (a : P.Opt) : ∑ p, P.slot M a p �
 
 /-- some outcome comes within some slot.
 
+* `P`: a prospect (implicit)
+* `hP`, `hM`: `P.Ok`; `∀ (a : P.Opt) (y : P.Out), (P.law a y) (Set.Ioi ↑M) = 0`
 * `P` (implicit), with `hP`: its laws
 * `M`: the last time (implicit), with `hM`: nothing comes after it
 
@@ -161,6 +168,8 @@ theorem Ok.exists_slot (hP : P.Ok) {M : ℕ} (hM : ∀ a y, P.law a y (Ioi (M : 
 
 /-- the laws of the prospect with slots.
 
+* `P`: a prospect (implicit)
+* `hP`, `hM`, `hδ`: `P.Ok`; `∀ (a : P.Opt) (y : P.Out), (P.law a y) (Set.Ioi ↑M) = 0`; `0 ≤ δ`
 * `P` (implicit), with `hP`: its laws
 * `M`: the last time (implicit), with `hM`: nothing comes after it
 * `δ`: the further delay (implicit), with `hδ`: not negative
@@ -180,6 +189,8 @@ variable {P : Prospect} {M : ℕ}
 
 /-- **A prospect has at most the power of the one with slots.**
 
+* `hX`, `hP`, `hM`: `GoalFree.ProspectShared X`; `P.Ok`; `∀ (a : P.Opt) (y : P.Out), (P.law a y)
+  (Set.Ioi ↑M) = 0`
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 * `P`: the prospect (implicit), with `hP`: its laws
 * `M`: the last time (implicit), with `hM`: nothing comes after it
@@ -209,6 +220,8 @@ theorem ProspectShared.le_slots (hX : ProspectShared X) (hP : P.Ok)
 
 /-- **A delay by 1 adds up with the power of a prospect with slots.**
 
+* `hX`, `hP`, `hM`: `GoalFree.ProspectShared X`; `P.Ok`; `∀ (a : P.Opt) (y : P.Out), (P.law a y)
+  (Set.Ioi ↑M) = 0`
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 * `P`: the prospect (implicit), with `hP`: its laws
 * `M`: the last time (implicit), with `hM`: nothing comes after it
@@ -233,6 +246,8 @@ theorem ProspectShared.slots_shift (hX : ProspectShared X) (hP : P.Ok)
 /-- **The prospect with slots has at most the power of the prospect, up to two losses**: a delay by
 1, and a failure that lets the plan be carried out with the chance `1/(M + 1)`.
 
+* `hX`, `hP`, `hM`: `GoalFree.ProspectShared X`; `P.Ok`; `∀ (a : P.Opt) (y : P.Out), (P.law a y)
+  (Set.Ioi ↑M) = 0`
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 * `P`: the prospect (implicit), with `hP`: its laws
 * `M`: the last time (implicit), with `hM`: nothing comes after it

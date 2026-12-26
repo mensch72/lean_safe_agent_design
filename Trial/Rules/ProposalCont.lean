@@ -115,6 +115,9 @@ variable {D : Proposal n St Ar Ah Γ Θ} [TopologicalSpace X] {p : X → St → 
 
 /-- The expected value over the robot's present choice is continuous.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[TopologicalSpace X]`: the topology of `X`
 * `D`: the data
 * `X`, `p`, `hp`: a family of behaviours, continuous in the parameter
 * `s`: the state
@@ -135,6 +138,9 @@ theorem expect_policy_cont (hp : ∀ s a, Continuous fun x => p x s a) (s : St) 
 
 /-- **The expected value at the next state** is continuous, if the values are.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[TopologicalSpace X]`: the topology of `X`
 * `D`, `X`: as in `expect_policy_cont`
 * `f`, `hf`: a function of the state for each parameter, continuous in the parameter
 * `s`, `a`: the state and the action
@@ -145,6 +151,9 @@ theorem after_cont {f : X → St → ℝ} (hf : ∀ s, Continuous fun x => f x s
 
 /-- **The assistance value** is continuous in the behaviour.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[TopologicalSpace X]`: the topology of `X`
 * `D`, `X`, `p`, `hp`: as in `expect_policy_cont`
 * `s`, `a`: the state and the action
 
@@ -165,6 +174,8 @@ theorem assist_cont (hp : ∀ s a, Continuous fun x => p x s a) (s : St) (a : Ar
 
 /-- **The measure of what the overseer cannot prevent** is continuous in the behaviour.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `κ`, `ε`, `hε`: the exponent and the floor, a positive number
 
@@ -188,6 +199,8 @@ theorem unprevented_cont (D : Proposal n St Ar Ah Γ Θ) (κ : ℕ) {ε : ℝ} (
 
 /-- **Both readings of the contribution to harm** are continuous in the behaviour.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `a`: the action
 
@@ -209,6 +222,8 @@ end Proposal
 /-- **The long-term power is a level that is continuous in the behaviour**, at the present state
 (the own reference) and at a fixed start state.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `L`, `hL`: a measure of long-term power that is continuous
 * `s₀`: the start state
@@ -223,6 +238,8 @@ theorem refOwn_cont {D : Proposal n St Ar Ah Γ Θ} (hD : D.Ok) {L : RoundLPObje
 
 /-- **The measures of the project are continuous**, with the own references.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `v`: the versions
 * `hL`: the measure of long-term power is continuous, for example `paperLP_cont`
@@ -252,6 +269,11 @@ theorem measures_cont {D : Proposal n St Ar Ah Γ Θ} (hD : D.Ok) {v : Versions 
 
 /-- **The score is continuous in the behaviour.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `X`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the points of the
+  parameter space (implicit)
+* `[TopologicalSpace X]`: the topology of `X`
+* `p`: an element of `X → St → Ar → ℝ`
 * `D`, `hD`: the data and their laws
 * `b`, `hb`: how strongly each part counts; the strength of the restraint of power depends
   continuously on the reference

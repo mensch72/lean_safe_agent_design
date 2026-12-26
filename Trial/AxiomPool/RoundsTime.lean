@@ -54,6 +54,7 @@ def AxiomImpatient (op : ℝ → Tree → Tree) (X : Tree → ℝ) : Prop := ∀
 /-- **the note's metric meets it exactly if later goals count less**, if the wait is a part of the
 next move.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 
@@ -82,6 +83,7 @@ theorem note_impatient_iff {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
 /-- **a wait that ends at a waypoint of its own fails it**, whatever the volume of this waypoint and
 the rate: after a short wait the further waypoint counts for at least as much as the wait costs.
 
+* `hζ`, `hv`: `0 < ζ`; `0 < v`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 * `v`: the volume of the waypoint at the end of the wait, with `hv`: positive
@@ -132,6 +134,7 @@ def AxiomDelayShift (op : ℝ → Tree → Tree) (X : Tree → ℝ) : Prop := �
 /-- **the note's metric keeps the order**, however the wait is written: the count after the wait is
 an increasing function of the count before it.
 
+* `hζ`, `hv`: `0 < ζ`; `0 < v`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 * `v`: the volume of the waypoint at the end of the wait, with `hv`: positive
@@ -154,6 +157,9 @@ theorem note_delayOrder {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {v : ℝ} (hv : 0 < 
 /-- if a change of two trees shifts their powers by the same amount, it multiplies their counts by
 the same number.
 
+* `hζ`, `hT`, `hT'`, `hS`: `0 < ζ`; `T.Ok`; `T'.Ok`; `S.Ok`
+* `hS'`, `h`, `h'`: `S'.Ok`; `Pool.Tree.power ζ r S = Pool.Tree.power ζ r T - c`; `Pool.Tree.power ζ
+  r S' = Pool.Tree.power ζ r T' - c`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 * `T`, `T'`: the two trees, with `hT`, `hT'`: probability laws, positive volumes, no negative time
@@ -179,6 +185,7 @@ theorem counts_of_shift {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {T T' S S' : Tree} (
 wait that ends at a waypoint of its own never does. The two situations are a hall with one door and
 a hall with two.
 
+* `hζ`, `hv`: `0 < ζ`; `0 < v`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 * `v`: the volume of the waypoint at the end of the wait, with `hv`: positive
@@ -256,6 +263,7 @@ variable {D : ℝ → ℝ} (hD : ∀ a, 0 ≤ a → 0 < D a) (ζ : ℝ)
 include hD in
 /-- the count is at least 1.
 
+* `hD`, `hT`: `∀ (a : ℝ), 0 ≤ a → 0 < D a`; `T.Ok`
 * `D`: the discount factor (implicit), with `hD`: positive
 * `ζ`: the exponent
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
@@ -272,6 +280,7 @@ theorem one_le_countBy {T : Tree} (hT : T.Ok) : 1 ≤ T.countBy D ζ := by
 include hD in
 /-- the power ranks trees as the count does.
 
+* `hD`, `hζ`, `hT`, `hT'`: `∀ (a : ℝ), 0 ≤ a → 0 < D a`; `0 < ζ`; `T.Ok`; `T'.Ok`
 * `D`: the discount factor (implicit), with `hD`: positive
 * `ζ`: the exponent, with `hζ`: positive
 * `T`, `T'`: the trees, with `hT`, `hT'`: probability laws, positive volumes, no negative time
@@ -288,6 +297,7 @@ end Tree
 `d`, a common wait keeps the order of all situations exactly if it makes a goal at each time less
 valuable by the same factor.
 
+* `hD`, `hζ`, `h1`: `∀ (a : ℝ), 0 ≤ a → 0 < D a`; `0 < ζ`; `ζ ≠ 1`
 * `D`: the discount factor, with `hD`: positive
 * `ζ`: the exponent, with `hζ`: positive, and `h1`: not 1
 
@@ -349,6 +359,7 @@ theorem powerBy_delayOrder_iff {D : ℝ → ℝ} (hD : ∀ a, 0 ≤ a → 0 < D 
 /-- **the discount factor `1/(1 + d)` fails it**: a goal that comes at once loses half of its value
 by a wait of 1, a goal at the time 1 only a third.
 
+* `hζ`, `h1`: `0 < ζ`; `ζ ≠ 1`
 * `ζ`: the exponent, with `hζ`: positive, and `h1`: not 1
 
 The result is the negation of the axiom. -/
@@ -371,6 +382,7 @@ inductive Timeline : Type 1
   | wait (δ : ℝ) (L : Timeline) : Timeline
   /-- one round, as in `Tree`.
 
+  * `[Fintype Y]`: `Y` is finite
   * `Y`: the waypoints that can come next, finitely many
   * `M`: the menu
   * `w`: the volume of each waypoint
@@ -438,6 +450,7 @@ theorem note_cutRound (ζ r : ℝ) : AxiomCutRound fun L => L.moves.power ζ r :
 /-- **if the stretch ends at a waypoint of its own, the note's metric fails it**, whatever the
 volume of this waypoint. The round is a hall with one door or with two.
 
+* `hζ`, `hv`: `0 < ζ`; `0 < v`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 * `v`: the volume of the waypoint at the end of the stretch, with `hv`: positive
@@ -462,6 +475,7 @@ theorem not_marked_cutRound {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {v : ℝ} (hv : 
 
 /-- **a discount for each event fails it**: the described stretch costs one more factor.
 
+* `hζ`, `h0`, `h1`: `0 < ζ`; `0 < γ`; `γ < 1`
 * `ζ`: the exponent, with `hζ`: positive
 * `γ`: the factor, with `h0`, `h1`: between 0 and 1
 

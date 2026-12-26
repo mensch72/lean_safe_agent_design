@@ -41,6 +41,8 @@ variable {X B B' A K : Type}
 /-- **Each member knows at its move what the entity sees**, as far as it matters: two different
 things that the entity can see before a move never look the same to a member.
 
+* `[DecidableEq B]`, `[DecidableEq A]`: equality in `B` can be decided; equality in `A` can be
+  decided
 * `X`, `B`, `B'`, `A`, `K`: as in `Rounds` (implicit)
 * `R`: the rounds
 * `occ`: the labels of the entity in the tree
@@ -55,6 +57,11 @@ variable [DecidableEq B] [DecidableEq B'] [DecidableEq A]
 omit [DecidableEq B] [DecidableEq B'] in
 /-- every pair of options is that of two places.
 
+* `X`, `B`, `B'`, `A`, `K`: the states, what the entity can see, what a member can know, the
+  actions, the scalars (implicit)
+* `[DecidableEq A]`, `[Zero K]`: equality in `A` can be decided; the 0 of `K`
+* `k`: an element of `Fin ((R.joint b).length - 1 + 1)`
+* `hp`: `R.Proper`
 * `R`: the rounds (implicit), `hp`: proper
 * `b`: what the entity sees, `k`: the place of the pair
 
@@ -79,6 +86,11 @@ theorem exists_index [Zero K] {R : Rounds X B B' A K} (hp : R.Proper) (b : B)
 
 /-- a way to carry out every pair of options.
 
+* `X`, `B`, `B'`, `A`, `K`: the states, what the entity can see, what a member can know, the
+  actions, the scalars (implicit)
+* `[DecidableEq B]`, `[DecidableEq B']`, `[DecidableEq A]`, `[Zero K]`: equality in `B` can be
+  decided; equality in `B'` can be decided; equality in `A` can be decided; the 0 of `K`
+* `hp`: `R.Proper`
 * `R`: the rounds (implicit), `hp`: proper
 * `occ`, `occ'`, `hl`: as in `relay`
 * `y`, `k`: the move of the entity and the act
@@ -94,6 +106,10 @@ noncomputable def ways [Zero K] {R : Rounds X B B' A K} (hp : R.Proper)
 
 /-- all moves are the entity's and its members'.
 
+* `X`, `B`, `B'`, `A`, `K`: the states, what the entity can see, what a member can know, the
+  actions, the scalars (implicit)
+* `[DecidableEq B]`, `[DecidableEq B']`, `[DecidableEq A]`: equality in `B` can be decided; equality
+  in `B'` can be decided; equality in `A` can be decided
 * `R`: the rounds (implicit)
 * `occ`, `occ'`, `hl`: as in `relay`
 
@@ -106,6 +122,11 @@ theorem ownersFit {R : Rounds X B B' A K} (occ : List R.coarseSig.Label)
 
 /-- the members cover the plans of the entity if they know what it sees.
 
+* `X`, `B`, `B'`, `A`, `K`, `O`: the states, what the entity can see, what a member can know, the
+  actions, the scalars, the outcomes (implicit)
+* `[DecidableEq B]`, `[DecidableEq B']`, `[DecidableEq A]`, `[Zero K]`: equality in `B` can be
+  decided; equality in `B'` can be decided; equality in `A` can be decided; the 0 of `K`
+* `hp`, `ht`: `R.Proper`; `R.Told occ`
 * `R`: the rounds (implicit), `hp`: proper
 * `occ`, `occ'`, `hl`: as in `relay`, `ht`: each member knows what the entity sees
 * `T`: the tree of the entity
@@ -132,6 +153,12 @@ theorem covers [Zero K] {R : Rounds X B B' A K} (hp : R.Proper) (occ : List R.co
 trees of the project, for every play of the entity there is the play in which its members do the
 same.
 
+* `[DecidableEq B]`, `[DecidableEq B']`, `[DecidableEq A]`, `[DecidableEq X]`, `[Field K]`,
+  `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidablePred ε]`: equality in `B` can be decided;
+  equality in `B'` can be decided; equality in `A` can be decided; equality in `X` can be decided;
+  `K` is a field; `K` is linearly ordered; sums and products in `K` respect the order strictly; it
+  can be decided whether `ε` holds
+* `hp`: `R.Proper`
 * `X`, `B`, `B'`, `A`, `K`: the states, what the entity sees and what a member knows, the options
   and the scalars (implicit)
 * `R`: the rounds (implicit), `hp`: proper

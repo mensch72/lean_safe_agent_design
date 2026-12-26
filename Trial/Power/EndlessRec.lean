@@ -30,6 +30,7 @@ variable {H A Ar ι : Type} {St : ι → Type}
 
 /-- If two choices of the numbers fit the same metric, the metrics for plays that end agree.
 
+* `hp`, `hn`, `hn'`: `0 < p₀`; `n.Ok`; `n'.Ok`
 * `A`, `Ar`: the actions of the players and of the robot (implicit)
 * `M`: the metric (implicit)
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is positive
@@ -63,6 +64,8 @@ theorem timeMetric_same_of_endless {M : EndlessMetric A Ar} {p₀ : ℝ} (hp : 0
 
 /-- **The characterisation with exactly one choice of the six numbers.**
 
+* `[Nonempty Ar]`: `Ar` is not empty
+* `hp`: `0 < p₀`
 * `A`, `Ar`: the actions of the players and of the robot (implicit); the robot has at least one
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is positive
 * `M`: the metric
@@ -86,6 +89,8 @@ theorem endless_iff_unique [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀) (M : Endle
 
 /-- **The note's recursion for the count**, for functions that may be `∞`.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `Hy`: the hierarchy
 * `ζ`, `p₀`, `ω`: the exponent, the yardstick and the discount rate
 * `Vbar`: the counts at the edge
@@ -110,6 +115,10 @@ variable {Hy : Hierarchy ℝ RandTime H A Ar ι St}
 
 /-- A step of the recursion at a move, read in `[0, ∞]`.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hs`, `hp`, `hω`, `hV`: `Hy.Sound`; `0 ≤ p₀`; `0 ≤ ω`; `∀ (s : Sit ι St), 0 ≤ V s`
+* `hh`, `ht`: `Hy.hand (ix :: up) = none`; `(Hy.model ix.fst).terminal ix.snd = false`
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `ζ`: the exponent
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is not negative
@@ -144,6 +153,9 @@ include hs hp hω hV
 
 /-- **The count solves the note's recursion.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hs`, `hp`, `hω`, `hV`: `Hy.Sound`; `0 ≤ p₀`; `0 ≤ ω`; `∀ (s : Sit ι St), 1 ≤ Vbar s`
 * `ζ`: the exponent (implicit)
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is not negative
@@ -185,6 +197,10 @@ theorem Hierarchy.Sound.endCount_solves :
 /-- **The count is the least solution**: it is below every function that is at least 1 and that one
 step of the recursion does not raise.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `hs`, `hp`, `hω`, `hV`: `Hy.Sound`; `0 ≤ p₀`; `0 ≤ ω`; `∀ (s : Sit ι St), 1 ≤ Vbar s`
+* `h1`: `∀ (s : Sit ι St), 1 ≤ V s`
 * `ζ`: the exponent (implicit)
 * `Hy`: the hierarchy (implicit), with `hs`: its data are sound
 * `p₀`: the yardstick of volumes (implicit), with `hp`: it is not negative

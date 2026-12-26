@@ -114,6 +114,7 @@ variable {C : GACObject ℝ} {G : ℝ → ℝ} {a : ℝ}
 /-- **The factor of a sure wait of one unit as an equation for `G`**: at the states `node () 1` and
 `node () 0` of the gadget `TickFirstGAC.one q` the mean discounts are `a q` and `q`.
 
+* `q`: a number
 * `C`: the capability object (implicit)
 * `G`, `a`: the capability is `G` of the mean of `a^τ` (implicit)
 * `φ`: the factors of the sure waits (implicit)

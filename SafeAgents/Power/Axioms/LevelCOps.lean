@@ -441,6 +441,8 @@ every state the terminal flag, the menus and the transitions of `s` carried alon
 policies agree there, the path law of `G'` from the copy of `x` is that of `G` from `x` with every
 move carried along `ψ`.
 
+* `k`: a natural number
+* `x`: the state
 * `n`, `St`, `St'`, `Ar`, `Ah`, `K`: as in `levelCOps_pre_map` (implicit)
 * `[DecidableEq St]`, `[DecidableEq St']`, `[DecidableEq Ar]`, `[DecidableEq Ah]`, `[Field K]`,
   `[DecidableEq K]`: as in `levelCOps_policy_map`

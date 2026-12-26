@@ -30,6 +30,7 @@ namespace GoalFree
 
 /-- a situation keeps its laws as a prospect.
 
+* `hS`: `S.Ok`
 * `S`: the situation (implicit), with `hS`: its laws
 
 The result is `Prospect.Ok`. -/
@@ -62,6 +63,7 @@ theorem Situation.Ok.toProspect {S : Situation} (hS : S.Ok) : S.toProspect.Ok wh
 
 /-- two situations one after the other, read as a prospect.
 
+* `hS`: `S.Ok`
 * `S`, `T`: the two situations (implicit), with `hS`: the laws of the first
 
 The result is the equation of the two prospects. -/
@@ -81,6 +83,8 @@ theorem toProspect_andThen {S T : Situation} (hS : S.Ok) :
 
 /-- a seen lot over situations, read as a prospect.
 
+* `[Fintype C]`: `C` is finite
+* `h0`: `∀ (c : C), 0 ≤ γ c`
 * `C`: the results of the lot (implicit)
 * `γ`: their chances (implicit), with `h0`: not negative
 * `S`: the situation after each result
@@ -131,6 +135,7 @@ theorem toProspect_coin (S T : Situation) :
 
 /-- the best discounted chance of an outcome of a situation.
 
+* `hS`: `S.Ok`
 * `S`: the situation (implicit), with `hS`: its laws
 * `r`: the rate
 * `y`: the outcome
@@ -158,6 +163,7 @@ theorem best_toProspect {S : Situation} (hS : S.Ok) (r : ℝ) (y : S.Out) :
 
 /-- the note's metric is the same for a situation and for the prospect that it is.
 
+* `hS`: `S.Ok`
 * `ζ`, `r`: the exponent and the rate
 * `S`: the situation (implicit), with `hS`: its laws
 
@@ -176,6 +182,10 @@ variable {X : Prospect → ℝ}
 /-- **One plan at a time**: if each plan of the first prospect is no sooner and no surer than one
 plan of the second, then the first has at most the power of the second.
 
+* `[Fintype Ω]`, `[Nonempty A]`, `[Nonempty B]`: `Ω` is finite; `A` is not empty; `B` is not empty
+* `hX`: `GoalFree.Prospect.AxiomMorePlans X`
+* `hP`: `{ Out := Ω, fin := inst✝², Opt := A, ne := inst✝¹, law := P, vol := v }.Ok`
+* `hQ`: `{ Out := Ω, fin := inst✝², Opt := B, ne := inst✝, law := Q, vol := v }.Ok`
 * `X`: the metric (implicit), with `hX`: the axiom on further plans
 * `Ω`, `v`, `A`, `B`, `P`, `Q`: as in the axiom (implicit), with `hP`, `hQ`: the laws of the two
   prospects
@@ -196,6 +206,7 @@ theorem Prospect.AxiomMorePlans.pure (hX : Prospect.AxiomMorePlans X) {Ω : Type
 
 /-- **A metric that meets the four shared axioms on prospects meets them on situations.**
 
+* `hX`: `GoalFree.ProspectShared X`
 * `X`: the metric (implicit), with `hX`: the axioms on prospects
 
 The result is the list of axioms on situations, for the metric read on them. -/
@@ -256,6 +267,7 @@ theorem ProspectShared.fixed (hX : ProspectShared X) :
 
 /-- **A metric that meets the five axioms on prospects meets them on situations.**
 
+* `hX`: `GoalFree.ProspectAxioms X`
 * `X`: the metric (implicit), with `hX`: the axioms on prospects
 
 The result is the list of axioms on situations, for the metric read on them. -/
@@ -267,6 +279,7 @@ theorem ProspectAxioms.fixed (hX : ProspectAxioms X) :
 
 /-- **On situations a metric that meets the axioms is the note's metric**, with two numbers.
 
+* `hX`: `GoalFree.ProspectAxioms X`
 * `X`: the metric (implicit), with `hX`: the axioms on prospects
 
 The result is the existence of the exponent and the rate. -/

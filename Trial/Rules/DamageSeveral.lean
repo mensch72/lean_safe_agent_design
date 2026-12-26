@@ -55,6 +55,7 @@ variable {n : ℕ} {St Ar Ah Γ Θ : Type}
 
 /-- The number of an event at a state: 1 in the set, 0 outside.
 
+* `St`: the states (implicit)
 * `E`: the set of states
 * `s`: the state
 
@@ -70,6 +71,7 @@ abbrev Harms (St : Type) : Type := List (ℝ≥0 × (St → Bool))
 /-- **The total damage** of a list of harms: the sum of the strengths of the harms that have
 occurred.
 
+* `St`: the states (implicit)
 * `l`: the harms with their strengths
 * `s`: the end state
 
@@ -119,6 +121,8 @@ variable (D : Proposal n St Ar Ah Γ Θ)
 
 /-- **What the robot could still reach for each harm alone**, added up: `∑_j b_j V_j(s)`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `l`: the harms with their strengths
 * `s`: the state
@@ -130,6 +134,8 @@ noncomputable def eachValue (l : Harms St) (s : St) : ℝ :=
 /-- **The harms charged one by one**: the first reading for each harm alone, times its strength,
 added up.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `l`: the harms with their strengths
 * `s`: the state
@@ -141,6 +147,8 @@ noncomputable def chargeEach (l : Harms St) (s : St) (a : Ar) : ℝ :=
 
 /-- **The harms charged together**: the rise of the least expected total damage.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `l`: the harms with their strengths
 * `s`: the state
@@ -153,6 +161,8 @@ noncomputable def chargeAll (l : Harms St) (s : St) (a : Ar) : ℝ :=
 /-- **The conflict of a state**: by how much the least expected total damage is above what the robot
 could still reach for each harm alone, added up.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `l`: the harms with their strengths
 * `s`: the state
@@ -164,6 +174,8 @@ noncomputable def conflictOf (l : Harms St) (s : St) : ℝ :=
 /-- **The robot has no influence on the end**: each set of end states is reached with the same
 probability under all policies, from every state.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 
 The result is a proposition. -/
@@ -175,6 +187,8 @@ def NoInfluence : Prop :=
 
 /-- **One harm alone is charged by the first reading**, times its strength.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `C`: the way of charging: a charge for each list of harms
 
@@ -185,6 +199,8 @@ def OneHarm (C : Harms St → St → Ar → ℝ) : Prop :=
 
 /-- **The charge for two lists of harms together is the sum of the two charges.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `C`: the way of charging: a charge for each list of harms
 
@@ -196,6 +212,8 @@ def OneByOne (C : Harms St → St → Ar → ℝ) : Prop :=
 /-- **How the damage is divided into harms does not matter**: two lists with the same total damage
 at every end state are charged alike.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `C`: the way of charging: a charge for each list of harms
 
@@ -206,6 +224,8 @@ def SameDamage (C : Harms St → St → Ar → ℝ) : Prop :=
 
 /-- **For every list of harms some action is free at every state**, and no charge is negative.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `C`: the way of charging: a charge for each list of harms
 
@@ -220,6 +240,8 @@ variable {D : Proposal n St Ar Ah Γ Θ}
 
 /-- The mean after an action of a weighted sum over the harms.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `l`: the harms with their strengths
 * `f`: a number for each set of end states and each state
@@ -234,6 +256,8 @@ theorem after_list (l : Harms St) (f : (St → Bool) → St → ℝ) (s : St) (a
 
 /-- The charge one by one is the rise of what could be reached for each harm alone.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `l`: the harms with their strengths
 * `s`, `a`: the state and the action
@@ -249,6 +273,8 @@ theorem chargeEach_eq (l : Harms St) (s : St) (a : Ar) :
 
 /-- At the end states what could be reached for each harm alone is the total damage.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `l`: the harms with their strengths
 * `s`, `hs`: a terminal state
@@ -260,6 +286,8 @@ theorem eachValue_end (l : Harms St) {s : St} (hs : D.model.terminal s = true) :
 
 /-- The expected total damage of a policy is the sum over the harms.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `l`: the harms with their strengths
 * `π`, `hπ`: a policy of the robot
@@ -286,6 +314,8 @@ theorem mean_total (hD : D.Ok) (l : Harms St) {π : St → FinDist ℝ Ar}
 
 /-- Two functions of the state that agree at the end states and have the same rises are equal.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `Φ`, `Φ'`: the two functions
 * `h1`: they agree at the end states
@@ -313,6 +343,8 @@ theorem eq_of_rise (hD : D.Ok) {Φ Φ' : St → ℝ} (h1 : ∀ s, D.model.termin
 
 /-- There is no conflict at the end.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `l`: the harms with their strengths
 * `s`, `hs`: a terminal state
@@ -324,6 +356,8 @@ theorem conflict_end (l : Harms St) {s : St} (hs : D.model.terminal s = true) :
 
 /-- What could be reached for each harm alone is at most what a policy leads to, harm by harm.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `l`: the harms with their strengths
 * `π`, `hπ`: a policy of the robot
@@ -338,6 +372,8 @@ theorem eachValue_le (hD : D.Ok) (l : Harms St) {π : St → FinDist ℝ Ar}
 
 /-- **The conflict is not negative.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `l`: the harms with their strengths
 * `s`: the state
@@ -351,6 +387,8 @@ theorem conflict_nonneg (hD : D.Ok) (l : Harms St) (s : St) : 0 ≤ D.conflictOf
 /-- **There is no conflict if and only if one policy avoids as much of every harm as possible**: at
 every state it reaches the least probability of each harm that has a positive strength.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `l`: the harms with their strengths
 
@@ -386,6 +424,8 @@ theorem conflict_iff (hD : D.Ok) (l : Harms St) : (∀ s, D.conflictOf l s = 0) 
 /-- **How the two charges differ**: one by one, the charge is the one for all harms together less
 the expected rise of the conflict.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `l`: the harms with their strengths
 * `s`, `a`: the state and the action
@@ -402,6 +442,8 @@ theorem each_sub_all (l : Harms St) (s : St) (a : Ar) :
 
 /-- **The two charges are equal if and only if there is no conflict.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `l`: the harms with their strengths
 
@@ -422,6 +464,8 @@ theorem each_eq_all_iff (hD : D.Ok) (l : Harms St) :
 
 /-- **Both charges add up to the total damage**, less a number that the start state fixes.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `l`: the harms with their strengths
 
@@ -434,6 +478,8 @@ theorem both_addsUp (hD : D.Ok) (l : Harms St) :
 
 /-- **One by one, some action is free at every state if and only if there is no conflict.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `l`: the harms with their strengths
 
@@ -449,6 +495,8 @@ theorem each_free_iff (hD : D.Ok) (l : Harms St) :
 /-- **One by one**: a way of charging has `OneHarm` and `OneByOne` if and only if it is the first
 reading for each harm alone, times its strength, added up.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `C`: the way of charging
 
@@ -479,6 +527,8 @@ theorem oneByOne_iff (C : Harms St → St → Ar → ℝ) : (D.OneHarm C ∧ D.O
 /-- **Together**: the charges for each list add up to its total damage and leave some action free at
 every state if and only if they are the rises of the least expected total damage.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `C`: the way of charging
 
@@ -492,6 +542,8 @@ theorem together_iff (hD : D.Ok) (C : Harms St → St → Ar → ℝ) :
 
 /-- The least expected damage reads the damage at the end states only.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `h`, `h'`, `e`: two damages that agree at the end states
 * `s`: the state
@@ -505,6 +557,8 @@ theorem leastDamage_congr (hD : D.Ok) {h h' : St → ℝ}
 
 /-- The least expected damage for a factor times the damage.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `h`: the damage
 * `b`: the factor, at least 0
@@ -530,6 +584,8 @@ theorem leastDamage_mul (hD : D.Ok) (h : St → ℝ) (b : ℝ≥0) (s : St) :
 /-- **Together: one harm alone is charged by the first reading, and the division into harms does not
 matter.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 
 The result is both axioms for `chargeAll`. -/
@@ -551,6 +607,8 @@ theorem all_facts (hD : D.Ok) : D.OneHarm D.chargeAll ∧ D.SameDamage D.chargeA
 
 /-- Without influence the least probability of a set is the probability under every policy.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `h`: the robot has no influence on the end
 * `π`, `hπ`: a policy of the robot
@@ -567,6 +625,8 @@ theorem least_of_noInfluence (hD : D.Ok) (h : D.NoInfluence) {π : St → FinDis
 
 /-- Without influence there is no conflict, for any list of harms.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `h`: the robot has no influence on the end
 * `l`: the harms with their strengths
@@ -583,6 +643,8 @@ theorem conflict_of_noInfluence (hD : D.Ok) (h : D.NoInfluence) (l : Harms St) (
 charging has `OneHarm`, `OneByOne` and `SameDamage` if and only if the robot has no influence on the
 end.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 
 The result is the equivalence. -/
@@ -649,6 +711,8 @@ theorem same_exclusion (hD : D.Ok) :
 charging has `OneHarm`, `OneByOne` and `SomeFree` if and only if the robot has no influence on the
 end.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 
 The result is the equivalence. -/

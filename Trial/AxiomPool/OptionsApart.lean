@@ -44,6 +44,7 @@ noncomputable def Menu.drawn (p q : Ω → ℝ) (c : ℝ) : Menu Ω :=
 
 /-- **Two options that are drawn apart around the same middle give more power.**
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -53,7 +54,13 @@ def AxiomDrawnApart (X : Menu Ω → ℝ) : Prop := ∀ (p q : Ω → ℝ) (c : 
   (Menu.single q).Ok → p ≠ q → 0 ≤ c → c < 1 → X (Menu.drawn p q c) < X ((Menu.single p).add q)
 
 /-- the two options are probability laws. The arguments: the two laws (implicit) with `hp`, `hq`,
-and the share `c` (implicit) with `h0`, `h1`: between 0 and 1. -/
+and the share `c` (implicit) with `h0`, `h1`: between 0 and 1.
+
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `p`, `q`: a number for each outcome (implicit)
+* `c`: a number (implicit)
+* `hp`, `hq`, `h0`, `h1`: `(Pool.Menu.single p).Ok`; `(Pool.Menu.single q).Ok`; `0 ≤ c`; `c ≤ 1` -/
 theorem ok_drawn {p q : Ω → ℝ} (hp : (Menu.single p).Ok) (hq : (Menu.single q).Ok) {c : ℝ}
     (h0 : 0 ≤ c) (h1 : c ≤ 1) : (Menu.drawn p q c).Ok := by
   have mix : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a + b = 1 →
@@ -67,6 +74,9 @@ theorem ok_drawn {p q : Ω → ℝ} (hp : (Menu.single p).Ok) (hq : (Menu.single
 
 /-- **Goals on the landing: the axiom holds.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hw`, `ht`: `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y`
 * `ζ`, `hζ`: the exponent (implicit), positive
 * `w`, `t`: the volumes and the discount factors (implicit), with `hw`, `ht`: positive
 
@@ -111,6 +121,8 @@ theorem note_drawnApart {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ y
 
 /-- **Goals on act and landing: the axiom holds exactly for `ζ > 1`.**
 
+* `[Fintype Ω]`, `[Nontrivial Ω]`: `Ω` is finite; `Ω` has at least two elements
+* `hw`, `ht`: `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y`
 * `Ω`: the landings (implicit), two or more
 * `ζ`, `hζ`: the exponent (implicit), positive
 * `w`, `t`: the volumes and the discount factors (implicit), with `hw`, `ht`: positive

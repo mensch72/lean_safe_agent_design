@@ -29,6 +29,7 @@ open Set
 `x ≥ 0`.  No continuity is asked: `G (m / n) = (m / n) G 1` for natural `m`, `n ≥ 1` by additivity,
 and monotonicity squeezes `G x` between `(⌊n x⌋ / n) G 1` and `((⌊n x⌋ + 1) / n) G 1`.
 
+* `x`: a number
 * `G`: the real function (implicit)
 * `hmono`: `G` is monotone on `[0, ∞)`
 * `hadd`: `G (x + y) = G x + G y` for `x, y ≥ 0`
@@ -108,6 +109,7 @@ theorem additive_monotoneOn_linear {G : ℝ → ℝ} (hmono : MonotoneOn G (Ici 
 weight `[d] = (1 − γ^d) / (1 − γ)`.  No regularity is needed: exchanging `d` and `1` gives
 `w d (1 − γ) = w 1 (1 − γ^d)`.
 
+* `d`: a number
 * `w`: the weight of a wait of each duration (implicit)
 * `γ`: the discount factor (implicit)
 * `hγ`: `γ ≠ 1`
@@ -130,6 +132,7 @@ theorem lemmaD {w : ℝ → ℝ} {γ : ℝ} (hγ : γ ≠ 1)
 on `[0, ∞)`, then `δ d = (δ 1)^d`.  Its logarithm is additive and monotone there
 (`additive_monotoneOn_linear`).
 
+* `d`: a number
 * `δ`: the factor of a wait of each duration (implicit)
 * `hpos`: `δ d > 0` for `d ≥ 0`
 * `hmono`: `δ` is monotone or antitone on `[0, ∞)`

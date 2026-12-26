@@ -58,6 +58,7 @@ theorem coinMenu_ok : coinMenu.Ok := Menu.ok_single (fun _ => by norm_num) (by s
 
 /-- the note's counts of a sure outcome and of a coin: `2` and `1 + 2 (1/2)^ζ`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the pair of equations. -/
@@ -70,6 +71,7 @@ theorem count_luck {ζ : ℝ} (hζ : 0 < ζ) :
 
 /-- **for `ζ > 1` a sure outcome counts more than a random one, also for one who cannot choose.**
 
+* `hζ`: `1 < ζ`
 * `ζ`: the exponent, with `hζ`: above 1
 
 The result is the strict inequality between the note's powers of a coin and of a sure outcome. -/
@@ -91,6 +93,8 @@ theorem luck {ζ : ℝ} (hζ : 1 < ζ) :
 /-- **humans without any choice do not change which of two situations has more power**, if the same
 happens to them in both.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `Z`: the power of a group whose members are numbers of humans with menus
 
 The axiom quantifies over the two groups `m` and `m'` (somebody is there, positive numbers of
@@ -103,6 +107,8 @@ def AxiomNullHuman (Z : Multiset (ℝ × Menu Ω) → ℝ) : Prop :=
 
 /-- the reading without the condition that the same happens to them in both situations.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `Z`: the power of a group whose members are numbers of humans with menus
 
 The axiom quantifies over the same data, and over the laws `p` and `p'` of what happens in the two
@@ -115,6 +121,8 @@ def AxiomNullHumanAny (Z : Multiset (ℝ × Menu Ω) → ℝ) : Prop := ∀ (m m
 omit [Fintype Ω] in
 /-- how the power of a group compares with a player more in both groups.
 
+* `Ω`: the outcomes (implicit)
+* `hξ`, `h`, `h'`, `hn`: `0 < ξ`; `∀ q ∈ m, 0 < q.1`; `∀ q ∈ m', 0 < q.1`; `0 < n`
 * `ξ`: the exponent over the humans, with `hξ`: positive
 * `X`: the power of a menu
 * `m`, `m'`: the two groups, with `hm`, `hm'`: somebody is there, and `h`, `h'`: positive numbers of
@@ -139,6 +147,9 @@ theorem groupPower_cons_le {ξ : ℝ} (hξ : 0 < ξ) (X : Menu Ω → ℝ) {m m'
 omit [Fintype Ω] in
 /-- how the powers of two groups compare.
 
+* `Ω`: the outcomes (implicit)
+* `hξ`, `hm`, `hm'`, `h`: `0 < ξ`; `m ≠ 0`; `m' ≠ 0`; `∀ q ∈ m, 0 < q.1`
+* `h'`: `∀ q ∈ m', 0 < q.1`
 * `ξ`: the exponent over the humans, with `hξ`: positive
 * `X`: the power of a menu
 * `m`, `m'`: the two groups, with `hm`, `hm'`: somebody is there, and `h`, `h'`: positive numbers of
@@ -159,6 +170,9 @@ theorem groupPower_le_iff {ξ : ℝ} (hξ : 0 < ξ) (X : Menu Ω → ℝ) {m m' 
 /-- **humans without a choice do not change comparisons of the note's power of a group**, for every
 power of a menu, if the same happens to them in both situations.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hξ`: `0 < ξ`
 * `ξ`: the exponent over the humans, with `hξ`: positive
 * `X`: the power of a menu
 
@@ -172,6 +186,9 @@ theorem group_nullHuman {ξ : ℝ} (hξ : 0 < ξ) (X : Menu Ω → ℝ) : AxiomN
 /-- **when humans without a choice never matter**: exactly if all menus of one option have the same
 power.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hξ`: `0 < ξ`
 * `ξ`: the exponent over the humans, with `hξ`: positive
 * `X`: the power of a menu
 
@@ -208,6 +225,7 @@ theorem group_nullHumanAny_iff {ξ : ℝ} (hξ : 0 < ξ) (X : Menu Ω → ℝ) :
 
 /-- **the note's metric fails the reading without the condition**, for `ζ > 1`.
 
+* `hζ`, `hξ`: `1 < ζ`; `0 < ξ`
 * `ζ`: the exponent over the goals, with `hζ`: above 1
 * `ξ`: the exponent over the humans, with `hξ`: positive
 
@@ -220,6 +238,7 @@ theorem not_note_nullHumanAny {ζ ξ : ℝ} (hζ : 1 < ζ) (hξ : 0 < ξ) :
 
 /-- **a family of goals with one goal more.**
 
+* `Ω`: the outcomes (implicit)
 * `G`: the family
 * `v`: the volume of the further goal
 * `u`: how far each outcome attains it
@@ -232,6 +251,8 @@ def Goals.cons (G : Goals Ω) (v : ℝ) (u : Ω → ℝ) : Goals Ω where
 
 /-- the count with one goal more.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `ζ`: the exponent
 * `G`: the family
 * `v`, `u`: the volume and the degrees of the further goal
@@ -246,6 +267,7 @@ theorem goalCount_cons (ζ : ℝ) (G : Goals Ω) (v : ℝ) (u : Ω → ℝ) (M :
 
 /-- a family has a goal that every outcome attains, as to stay where one is.
 
+* `Ω`: the outcomes (implicit)
 * `G`: the family
 
 The result is a proposition. -/
@@ -253,6 +275,9 @@ def Goals.HasSure (G : Goals Ω) : Prop := ∃ g, ∀ ω, G.util g ω = 1
 
 /-- a chance that no option changes is the capability.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `h`: `∀ (i : M.Opt), ∑ ω, M.law i ω * u ω = c`
 * `M`: the menu
 * `u`: the goal
 * `c`: the chance, with `h`: that under every option
@@ -265,6 +290,9 @@ theorem best_eq_of_const {M : Menu Ω} {u : Ω → ℝ} {c : ℝ}
 
 /-- with a sure goal the count is positive.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hG`, `hs`, `hM`: `G.Ok`; `G.HasSure`; `M.Ok`
 * `ζ`: the exponent
 * `G`: the family, with `hG`: positive volumes and degrees between 0 and 1, and `hs`: a sure goal
 * `M`: the menu, with `hM`: its laws are probability laws
@@ -283,6 +311,8 @@ theorem goalCount_pos (ζ : ℝ) {G : Goals Ω} (hG : G.Ok) (hs : G.HasSure) {M 
 /-- **a goal that the human cannot influence does not change which of two situations gives more
 power**, if its chance is the same in both.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `X`: the power of a menu for a family of goals
 
 The axiom quantifies over the family `G` (with a sure goal), the volume `v` and the degrees `u` of
@@ -295,6 +325,8 @@ def AxiomUncontrollable (X : Goals Ω → Menu Ω → ℝ) : Prop := ∀ (G : Go
 
 /-- the reading without the condition that its chance is the same in both situations.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `X`: the power of a menu for a family of goals
 
 The axiom quantifies over the same data, with a chance for each of the two menus. The result is a
@@ -306,6 +338,10 @@ def AxiomUncontrollableAny (X : Goals Ω → Menu Ω → ℝ) : Prop := ∀ (G :
 
 /-- comparisons of power with one goal more, as comparisons of counts.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hG`, `hs`, `hv`: `0 < ζ`; `G.Ok`; `G.HasSure`; `0 < v`
+* `hu`, `hM`, `hL`: `∀ (ω : Ω), 0 ≤ u ω ∧ u ω ≤ 1`; `M.Ok`; `L.Ok`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the family, with `hG`: positive volumes and degrees between 0 and 1, and `hs`: a sure goal
 * `v`: the volume of the further goal, with `hv`: positive
@@ -327,6 +363,9 @@ theorem goalPower_cons_le {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (
 /-- **the count of goals does not react to a goal without influence whose chance is the same in both
 situations.**
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the axiom. -/
@@ -341,6 +380,12 @@ theorem goalPower_uncontrollable {ζ : ℝ} (hζ : 0 < ζ) :
 /-- **the luck of a goal without influence counts**: of two situations with equal power, the one
 with the greater chance of the further goal has more power afterwards.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hG`, `hs`, `hv`: `0 < ζ`; `G.Ok`; `G.HasSure`; `0 < v`
+* `hu`, `hM`, `hL`, `he`: `∀ (ω : Ω), 0 ≤ u ω ∧ u ω ≤ 1`; `M.Ok`; `L.Ok`; `Pool.goalPower ζ G M =
+  Pool.goalPower ζ G L`
+* `h`, `h'`: `∀ (i : M.Opt), ∑ ω, M.law i ω * u ω = c`; `∀ (i : L.Opt), ∑ ω, L.law i ω * u ω = c'`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the family, with `hG`: positive volumes and degrees between 0 and 1, and `hs`: a sure goal
 * `v`: the volume of the further goal, with `hv`: positive
@@ -366,7 +411,9 @@ theorem luck_counts {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hs : G
   rw [goalPower_cons_le hζ hG hs hv hu hM hL, h1, h2, h3, add_le_add_iff_right,
     mul_le_mul_iff_right₀ (Real.rpow_pos_of_pos hv _), Real.rpow_le_rpow_iff hc hc' hζ]
 
-/-- the family with the one goal of staying where one is. -/
+/-- the family with the one goal of staying where one is.
+
+* `Ω`: the outcomes (implicit) -/
 def stayOnly : Goals Ω where
   Goal := Unit
   vol := fun _ => 1
@@ -374,6 +421,7 @@ def stayOnly : Goals Ω where
 
 /-- **without the condition the count fails**: a sure goal against an impossible one.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the negation of the axiom. -/
@@ -407,6 +455,8 @@ theorem not_goalPower_uncontrollableAny {ζ : ℝ} (hζ : 0 < ζ) :
 
 /-- **a less demanding goal is at least as attainable.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `C`: the chance of a goal on a menu
 
 The axiom quantifies over the menu `M` and two goals `u` and `v`, the second attained by every
@@ -416,12 +466,17 @@ def AxiomLessDemanding (C : Menu Ω → (Ω → ℝ) → ℝ) : Prop := ∀ (M :
 
 /-- **the note's capability meets it.**
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+
 The result is the axiom. -/
 theorem best_lessDemanding : AxiomLessDemanding (fun (M : Menu Ω) u => M.best u) :=
   fun _ _ _ hM h => Menu.best_mono hM fun ω => (h ω).2.1
 
 /-- **the chance of a goal for one who chooses each option in proportion to its chance of success.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `M`: the menu
 * `u`: the goal
 
@@ -466,6 +521,8 @@ theorem not_proportional_lessDemanding :
 
 /-- **the menu of an agent whose acts lead to outcomes by a channel.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
 * `B`: the acts, finite and not empty (implicit)
 * `κ`: the probability of each outcome after each act
 
@@ -492,6 +549,7 @@ def AxiomMediated (X : MenuMetric) : Prop := ∀ (B Ω : Type) [Fintype B] [None
 
 /-- **the note's metric bounds power through another agent by each link exactly for `ζ ≥ 1`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the equivalence. -/
@@ -513,6 +571,8 @@ theorem mediated_iff {ζ : ℝ} (hζ : 0 < ζ) : AxiomMediated (noteMetric ζ) �
 /-- **a dead human has no more power than the same human alive**, who can also do nothing. Doing
 nothing is the option `i`; its outcome is what comes about if the human is dead.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `X`: the power of a menu
 
 The axiom quantifies over the menu `M` of the human alive, and the option `i`. The result is a
@@ -522,6 +582,8 @@ def AxiomDeathLeast (X : Menu Ω → ℝ) : Prop := ∀ (M : Menu Ω) (i : M.Opt
 
 /-- the reading that compares a dead human with any living human in any situation.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `X`: the power of a menu
 
 The axiom quantifies over the law `p` of what comes about without the dead human, and the menu `M`
@@ -531,6 +593,9 @@ def AxiomDeathLeastAny (X : Menu Ω → ℝ) : Prop := ∀ (p : Ω → ℝ) (M :
 
 /-- **the note's metric gives a dead human at most the power of the same human alive.**
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: not negative
@@ -543,6 +608,7 @@ theorem note_deathLeast {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ y
 /-- **for `ζ > 1` a dead human whose outcome is sure has more power than a living one whose outcome
 is a coin**, both without influence.
 
+* `hζ`: `1 < ζ`
 * `ζ`: the exponent, with `hζ`: above 1
 
 The result is the negation of the reading for any living human. -/
@@ -552,6 +618,9 @@ theorem not_note_deathLeastAny {ζ : ℝ} (hζ : 1 < ζ) :
 
 /-- **for `ζ = 1`, equal volumes and no waiting a dead human has at most the power of any living
 one**: the count is 2 for the dead.
+
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 
 The result is the axiom. -/
 theorem one_deathLeastAny : AxiomDeathLeastAny (noteMenu 1 (fun _ : Ω => 1) fun _ => 1) := by
@@ -575,6 +644,8 @@ variable {C A : Type} [Fintype C] [Fintype A] [Nonempty A]
 
 /-- **the menu of one who chooses before an observation.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype C]`, `[Fintype A]`, `[Nonempty A]`: `C` is finite; `A` is finite; `A` is not empty
 * `C`, `A`: what can be observed, and the acts (implicit)
 * `γ`: the probability of each observation
 * `K`: the law of the outcome after each observation and act
@@ -587,6 +658,8 @@ noncomputable def chooseBefore (γ : C → ℝ) (K : C → A → Ω → ℝ) : M
 open Classical in
 /-- **the menu of one who chooses after the observation.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype C]`, `[Fintype A]`, `[Nonempty A]`: `C` is finite; `A` is finite; `A` is not empty
 * `C`, `A`: what can be observed, and the acts (implicit)
 * `γ`: the probability of each observation
 * `K`: the law of the outcome after each observation and act
@@ -598,6 +671,12 @@ noncomputable def chooseAfter (γ : C → ℝ) (K : C → A → Ω → ℝ) : Me
 
 /-- both are menus.
 
+* `Ω`, `C`, `A`: the outcomes, finitely many; the results of the draw; the acts, finitely many
+  (implicit)
+* `[Fintype Ω]`, `[Fintype C]`, `[Fintype A]`, `[Nonempty A]`: `Ω` is finite; `C` is finite; `A` is
+  finite; `A` is not empty
+* `h0`, `h1`: `∀ (c : C), 0 ≤ γ c`; `∑ c, γ c = 1`
+* `hK`: `∀ (c : C) (a : A), (∀ (ω : Ω), 0 ≤ K c a ω) ∧ ∑ ω, K c a ω = 1`
 * `γ`: the probabilities of the observations, with `h0`, `h1`: a probability law
 * `K`: the laws of the outcome, with `hK`: probability laws
 
@@ -614,6 +693,8 @@ theorem choose_ok {γ : C → ℝ} (h0 : ∀ c, 0 ≤ γ c) (h1 : ∑ c, γ c = 
 
 /-- **to choose after an observation gives at least the power of choosing before it.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `X`: the power of a menu
 
 The axiom quantifies over the observations `C` with their probabilities `γ`, the acts `A`, and the
@@ -624,6 +705,9 @@ def AxiomDefer (X : Menu Ω → ℝ) : Prop := ∀ (C A : Type) [Fintype C] [Fin
 
 /-- **the note's metric meets it**: a rule may ignore the observation.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: not negative
@@ -636,6 +720,8 @@ theorem note_defer {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ y, 0 <
 
 /-- the chance under the worst option is at most that under any option.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `M`: the menu
 * `u`: the goal
 * `i`: the option

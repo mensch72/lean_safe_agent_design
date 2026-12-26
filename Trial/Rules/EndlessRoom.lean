@@ -7,8 +7,10 @@ A robot is in a room. It may stay, and then the same situation comes back; or it
 the play is at its edge. Each move takes the same time `d > 0`. The human may have waypoints. The
 examples on the note's rule where situations recur are of this kind:
 
-* `Trial/Rules/EndlessRuleExample.lean`: exactly three policies are consistent;
-* `Trial/Rules/EndlessRuleSwing.lean`: plays that are cut off later and later have no limit.
+* `Trial/Rules/EndlessRuleExample.lean`: an example with exactly three consistent policies;
+* `Trial/Rules/EndlessRuleSwing.lean`: plays that are cut off later and later have no limit;
+* `Trial/Rules/EndlessRuleThree.lean`: for every `β > η`, data with three consistent policies;
+* `Trial/Rules/EndlessRuleHelp.lean`: the same for `β = η`, if the human needs the robot's help.
 
 This file proves the laws of the data for all of them (`EndlessRoom.sound`, `.staysIn`, `.timeRuns`)
 and computes the rule and the recursions in the room (`.rule_home`, `.goalsAdd`, `.lowStepRoom`,
@@ -93,6 +95,8 @@ variable {m : MetricPar} {d : ℝ} {y : Finset (Option Unit × Bool)} {aim : Boo
 
 /-- No hand-over is due in the two situations.
 
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
 * `x`: the state
 
 The result is an equation. -/
@@ -101,6 +105,8 @@ theorem hand_none (x : Bool) : (oneModel d y).hand [(⟨(), x⟩ : Σ i, Room i)
 
 /-- In a longer chain the place outside is handed over to the model above.
 
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
 * `j`, `up`: the chain above
 
 The result is an equation. -/
@@ -111,6 +117,8 @@ theorem hand_end (j : Σ i, Room i) (up : Sit Unit Room) :
 
 /-- A hand-over is due only at the place outside, in a longer chain.
 
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
 * `s`, `μ`, `h`: a situation where a hand-over is due, and its law
 
 The result is the form of the situation and of the law. -/
@@ -125,18 +133,35 @@ theorem of_hand {s : Sit Unit Room} {μ : Meas ℝ (Sit Unit Room)}
   | ⟨_, false⟩ :: j :: up =>
     exact ⟨j, up, rfl, (Option.some.inj ((hand_end j up).symm.trans h)).symm⟩
 
-/-- Hand-overs lower the rank: they shorten the chain. -/
+/-- Hand-overs lower the rank: they shorten the chain.
+
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit) -/
 theorem handLaw : (oneModel d y).HandLaw := by
   intro s μ hμ s' hs'
   obtain ⟨j, up, rfl, rfl⟩ := of_hand hμ
   obtain rfl := Finset.mem_singleton.1 (Finsupp.support_single_subset hs')
   exact Nat.lt_succ_self _
 
-/-- The robot chooses in the room. -/
+/-- The robot chooses in the room.
+
+* `m`: the numbers of the metric (implicit)
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
+* `aim`: for each action of the robot, the law of the duration towards a waypoint (implicit)
+* `e`: the weighted number of goals outside (implicit)
+* `v`: a number (implicit) -/
 theorem moves_home : (roomData m d y aim e v).Moves home :=
   ⟨hand_none true, by simp [roomData, home, atEdge, oneModel, room]⟩
 
-/-- Outside is the edge. -/
+/-- Outside is the edge.
+
+* `m`: the numbers of the metric (implicit)
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
+* `aim`: for each action of the robot, the law of the duration towards a waypoint (implicit)
+* `e`: the weighted number of goals outside (implicit)
+* `v`: a number (implicit) -/
 theorem edge_away : (roomData m d y aim e v).base.atEdge away = true := by
   simp [roomData, away, atEdge, oneModel, room]
 
@@ -150,6 +175,12 @@ theorem eq_or {s : Sit Unit Room} (hs : s ∈ places) : s = home ∨ s = away :=
 
 /-- No hand-over is due in the set.
 
+* `m`: the numbers of the metric (implicit)
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
+* `aim`: for each action of the robot, the law of the duration towards a waypoint (implicit)
+* `e`: the weighted number of goals outside (implicit)
+* `v`: a number (implicit)
 * `s`, `hs`: a situation of the set
 
 The result is an equation. -/
@@ -161,6 +192,12 @@ theorem no_hand {s : Sit Unit Room} (hs : s ∈ places) :
 
 /-- A situation of the set where the robot chooses is the one in the room.
 
+* `m`: the numbers of the metric (implicit)
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
+* `aim`: for each action of the robot, the law of the duration towards a waypoint (implicit)
+* `e`: the weighted number of goals outside (implicit)
+* `v`: a number (implicit)
 * `s`, `hs`, `hm`: the situation
 
 The result is an equation. -/
@@ -172,6 +209,12 @@ theorem eq_home {s : Sit Unit Room} (hs : s ∈ places) (hm : (roomData m d y ai
 
 /-- A situation of the set at the edge is the one outside.
 
+* `m`: the numbers of the metric (implicit)
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
+* `aim`: for each action of the robot, the law of the duration towards a waypoint (implicit)
+* `e`: the weighted number of goals outside (implicit)
+* `v`: a number (implicit)
 * `s`, `hs`, `he`: the situation
 
 The result is an equation. -/
@@ -183,6 +226,12 @@ theorem eq_away {s : Sit Unit Room} (hs : s ∈ places)
 
 /-- **The signs of the data**, if the numbers are in their ranges.
 
+* `m`: the numbers of the metric (implicit)
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
+* `aim`: for each action of the robot, the law of the duration towards a waypoint (implicit)
+* `e`: the weighted number of goals outside (implicit)
+* `v`: a number (implicit)
 * `hp`, `hz`, `hr`: the unit is not negative; the exponent `ζ` and the robot's rate are positive
 * `hd`: the time of a move is not negative
 * `ha`: the laws of the durations are not negative
@@ -208,7 +257,14 @@ theorem sound (hp : 0 ≤ m.p₀) (hz : 0 < m.ζ) (hr : 0 < m.ωr) (hd : 0 ≤ d
   one_le_edge _ _ := he
   edge_pos _ := hv
 
-/-- The play does not leave the two situations. -/
+/-- The play does not leave the two situations.
+
+* `m`: the numbers of the metric (implicit)
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
+* `aim`: for each action of the robot, the law of the duration towards a waypoint (implicit)
+* `e`: the weighted number of goals outside (implicit)
+* `v`: a number (implicit) -/
 theorem staysIn : (roomData m d y aim e v).StaysIn places where
   hand s hs μ hμ := absurd ((no_hand hs).symm.trans hμ) (by simp)
   move ix up hs hm a _ m' hm' := by
@@ -226,6 +282,12 @@ theorem staysIn : (roomData m d y aim e v).StaysIn places where
 
 /-- Every move takes time.
 
+* `m`: the numbers of the metric (implicit)
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
+* `aim`: for each action of the robot, the law of the duration towards a waypoint (implicit)
+* `e`: the weighted number of goals outside (implicit)
+* `v`: a number (implicit)
 * `hd`: the time of a move is positive
 
 The result is a proposition. -/
@@ -236,6 +298,12 @@ theorem timeRuns (hd : 0 < d) : (roomData m d y aim e v).TimeRuns places :=
 
 /-- The robot has some action wherever it chooses.
 
+* `m`: the numbers of the metric (implicit)
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
+* `aim`: for each action of the robot, the law of the duration towards a waypoint (implicit)
+* `e`: the weighted number of goals outside (implicit)
+* `v`: a number (implicit)
 * `s`, `hs`, `hm`: a situation of the set where the robot chooses
 
 The result is that the menu is not empty. -/
@@ -248,6 +316,12 @@ theorem menu {s : Sit Unit Room} (hs : s ∈ places) (hm : (roomData m d y aim e
 
 /-- After a move the value is that of the landing.
 
+* `m`: the numbers of the metric (implicit)
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
+* `aim`: for each action of the robot, the law of the duration towards a waypoint (implicit)
+* `e`: the weighted number of goals outside (implicit)
+* `v`: a number (implicit)
 * `W`: the values of `V_L`
 * `a`: the action
 
@@ -258,6 +332,12 @@ theorem after_home (W : Sit Unit Room → ℝ) (a : Bool) :
 
 /-- What a move adds in the room, with the discounted value of the landing.
 
+* `m`: the numbers of the metric (implicit)
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
+* `aim`: for each action of the robot, the law of the duration towards a waypoint (implicit)
+* `e`: the weighted number of goals outside (implicit)
+* `v`: a number (implicit)
 * `V`: the weighted numbers of goals
 * `W`: the values of `V_L`
 * `a`: the action
@@ -271,6 +351,12 @@ theorem lowAfter_home (V : Unit → Sit Unit Room → ℝ) (W : Sit Unit Room �
 
 /-- **The power of the one human** is the level of the weighted number of goals.
 
+* `m`: the numbers of the metric (implicit)
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
+* `aim`: for each action of the robot, the law of the duration towards a waypoint (implicit)
+* `e`: the weighted number of goals outside (implicit)
+* `v`: a number (implicit)
 * `V`: the weighted numbers of goals
 * `s`: the situation
 * `hx`: the exponent `ξ` is not 0
@@ -287,6 +373,12 @@ theorem powerOf_eq (hx : m.ξ ≠ 0) (V : Unit → Sit Unit Room → ℝ) (s : S
 /-- **The rule in the room**: the chances of staying and leaving are in proportion to the powers of
 the values of `V_L` with exponent `−β/η`.
 
+* `m`: the numbers of the metric (implicit)
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
+* `aim`: for each action of the robot, the law of the duration towards a waypoint (implicit)
+* `e`: the weighted number of goals outside (implicit)
+* `v`: a number (implicit)
 * `W`, `h1`, `h2`: values of `V_L` that are positive in the room and outside
 * `a`: the action
 
@@ -367,6 +459,12 @@ noncomputable def lowStepRoom (m : MetricPar) (d : ℝ) (y : Finset (Option Unit
 
 /-- **A family of numbers for plays that are cut off**, from two sequences of values in the room.
 
+* `m`: the numbers of the metric (implicit)
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
+* `aim`: for each action of the robot, the law of the duration towards a waypoint (implicit)
+* `e`: the weighted number of goals outside (implicit)
+* `v`: a number (implicit)
 * `he`, `hv`: the values outside are in their ranges
 * `c`, `w`, `hc`, `hw`: the numbers of goals and the values of `V_L` in the room, for each number of
   moves
@@ -395,6 +493,12 @@ theorem cutRun_mk (he : 1 ≤ e) (hv : 0 < v) {c w : ℕ → ℝ} (hc : ∀ n, 1
 
 /-- **Conversely the values in the room follow the recursion.**
 
+* `m`: the numbers of the metric (implicit)
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
+* `aim`: for each action of the robot, the law of the duration towards a waypoint (implicit)
+* `e`: the weighted number of goals outside (implicit)
+* `v`: a number (implicit)
 * `V`, `W`, `h`: the numbers of plays that are cut off
 * `n`: the number of moves
 
@@ -415,6 +519,12 @@ theorem cut_home {V : ℕ → Unit → Sit Unit Room → ℝ} {W : ℕ → Sit U
 
 /-- **A consistent policy from its numbers in the room.**
 
+* `m`: the numbers of the metric (implicit)
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
+* `aim`: for each action of the robot, the law of the duration towards a waypoint (implicit)
+* `e`: the weighted number of goals outside (implicit)
+* `v`: a number (implicit)
 * `he`, `hv`: the values outside are in their ranges
 * `p`: the policy
 * `c`, `w`, `hc`, `hw`: the number of goals and the value of `V_L` in the room
@@ -447,6 +557,12 @@ theorem steady_mk (he : 1 ≤ e) (hv : 0 < v) {p : Sit Unit Room → Bool → �
 
 /-- **The number of goals is finite whatever the robot does**, if no waypoint is in the room.
 
+* `m`: the numbers of the metric (implicit)
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
+* `aim`: for each action of the robot, the law of the duration towards a waypoint (implicit)
+* `e`: the weighted number of goals outside (implicit)
+* `v`: a number (implicit)
 * `hS`: the signs of the data
 * `he`: the number outside is at least 1
 * `hy`: the waypoints are outside
@@ -474,6 +590,12 @@ theorem countsOn_exists (hS : (roomData m d y aim e v).Sound) (he : 1 ≤ e)
 /-- **The numbers of goals and the values of `V_L` of a consistent policy follow the recursion in
 the room.**
 
+* `m`: the numbers of the metric (implicit)
+* `d`: the time that each move takes (implicit)
+* `y`: the waypoints of the human in the room (implicit)
+* `aim`: for each action of the robot, the law of the duration towards a waypoint (implicit)
+* `e`: the weighted number of goals outside (implicit)
+* `v`: a number (implicit)
 * `p`, `V`, `W`, `h`: a policy with its numbers
 
 The result is the two equations. -/

@@ -37,11 +37,17 @@ open SMGadget
 
 The result is the type of the states; its constructors are below. -/
 inductive St : Type
-  /-- the state `x k` of the chain -/
+  /-- the state `x k` of the chain
+
+  * `k`: the index -/
   | x (k : ℕ)
-  /-- the state after the robot stops at `x k` -/
+  /-- the state after the robot stops at `x k`
+
+  * `k`: the index -/
   | u (k : ℕ)
-  /-- the goal state of the link `k` -/
+  /-- the goal state of the link `k`
+
+  * `k`: the index -/
   | g (k : ℕ)
   /-- the state inside the last event, on the way to `g n` -/
   | w

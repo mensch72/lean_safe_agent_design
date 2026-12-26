@@ -29,6 +29,8 @@ variable {X : Situation → ℝ}
 
 /-- **None of the four axioms on groups can be left out**, for one metric for one human.
 
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `ho`: `GoalFree.Outlook.AxiomOneAfterOther X`
 * `σ`: the kind of outlook (implicit)
 * `X`: the metric for one human (implicit), with `ho`: the powers of two unrelated outlooks add up
 * `hv`: every number from 0 on is the power of a sound outlook
@@ -51,6 +53,7 @@ theorem people_needed {σ : Type*} [Outlook σ] {X : σ → ℝ} (ho : Outlook.A
 
 /-- with the list of `regKlyubin` every number from 0 on is the power of some situation.
 
+* `hX`, `hx`: `GoalFree.RegAxioms X`; `0 ≤ x`
 * `X`: the metric (implicit), with `hX`: the list
 * `x`: the number (implicit), with `hx`: not negative
 
@@ -64,6 +67,7 @@ theorem RegAxioms.exists_value (hX : RegAxioms X) {x : ℝ} (hx : 0 ≤ x) :
 /-- **None of the four axioms on groups can be left out if the list for one human is that of
 `regKlyubin`.**
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
 * `ζ`, `r`: the numbers of the metric for one human (implicit), with `hζ`: at least 1, `hr`: at
   least 0
 
@@ -86,6 +90,7 @@ theorem people_reg_needed {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) :
 /-- **None of the four axioms on groups can be left out if the list for one human is that of the
 family between the two metrics.**
 
+* `h0`, `h1`, `hζ`, `hr`: `0 ≤ β`; `β ≤ 1`; `1 ≤ ζ`; `0 ≤ r`
 * `β`: the order of the mean after a lot that is seen (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ`, `r`: the other numbers of the metric for one human (implicit), with `hζ`: at least 1, `hr`:
   at least 0

@@ -41,6 +41,9 @@ variable (D : HierProposal H A Ar B Γ Θ ι St) (R : Reactions ι St Ar C)
 
 /-- **Harm at the end**: 1 if the situation is harmful, else 0.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`: the data
 * `s`: a situation at the edge
 
@@ -49,6 +52,10 @@ noncomputable def harmEnd (s : Sit ι St) : ℝ := if D.harmful s then 1 else 0
 
 /-- **The chance of harm if the humans behave in a given way.**
 
+* `H`, `A`, `Ar`, `B`, `C`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's
+  actions, what the overseer can do, what the humans can do in one move, the goals that the
+  principal may have at present, the types that the principal may have, the names of the models, the
+  states of each model (implicit)
 * `D`: the data
 * `R`: the laws of the moves, for each thing that the humans may do
 * `ν`: how the humans behave
@@ -63,6 +70,10 @@ noncomputable def harmIf (ν : HierPeople ι St Ar C) (p : Sit ι St → Ar → 
 /-- **Contribution to harm by what the robot can still promise**: by how much the action raises the
 least chance of harm that the robot can guarantee, whatever the humans do.
 
+* `H`, `A`, `Ar`, `B`, `C`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's
+  actions, what the overseer can do, what the humans can do in one move, the goals that the
+  principal may have at present, the types that the principal may have, the names of the models, the
+  states of each model (implicit)
 * `D`: the data
 * `R`: what the humans may do
 * the unnamed policy is not read
@@ -75,6 +86,10 @@ noncomputable def harmWorst (_ : Sit ι St → Ar → ℝ) : Sit ι St → Ar �
 /-- **Contribution to harm by what nobody can undo**: by how much the action raises the least chance
 of harm that the robot and the humans can reach together.
 
+* `H`, `A`, `Ar`, `B`, `C`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's
+  actions, what the overseer can do, what the humans can do in one move, the goals that the
+  principal may have at present, the types that the principal may have, the names of the models, the
+  states of each model (implicit)
 * `D`: the data
 * `R`: what the humans may do
 * the unnamed policy is not read
@@ -87,6 +102,10 @@ noncomputable def harmHelped (_ : Sit ι St → Ar → ℝ) : Sit ι St → Ar �
 /-- **Contribution to harm by risk**: the greatest rise of the least chance of harm for a robot that
 knows what the humans will do, over the ways to do one thing in each situation.
 
+* `H`, `A`, `Ar`, `B`, `C`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's
+  actions, what the overseer can do, what the humans can do in one move, the goals that the
+  principal may have at present, the types that the principal may have, the names of the models, the
+  states of each model (implicit)
 * `D`: the data
 * `R`: what the humans may do
 * the unnamed policy is not read
@@ -98,6 +117,10 @@ noncomputable def harmRisk (_ : Sit ι St → Ar → ℝ) : Sit ι St → Ar →
 
 /-- **Contribution to harm by negligence**: the risk less the least risk of an action there.
 
+* `H`, `A`, `Ar`, `B`, `C`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's
+  actions, what the overseer can do, what the humans can do in one move, the goals that the
+  principal may have at present, the types that the principal may have, the names of the models, the
+  states of each model (implicit)
 * `D`: the data
 * `R`: what the humans may do
 * the unnamed policy is not read
@@ -114,6 +137,10 @@ variable {D R}
 /-- **Exactly one policy obeys the proposed rule** with every contribution to harm that does not
 depend on the policy, if the reference and the cap read later choices only.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `D`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hD`: the laws of the data
 * `b`: how strongly each part counts
@@ -135,6 +162,10 @@ harm that does not depend on the policy: in every situation, among the choices t
 there with the same later choices, the one with the greatest `L(s)`, and among those with the least
 `M(s)`.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `D`: the data (implicit)
 * `[DecidableEq (Sit ι St)]`: situations can be compared
 * `[Finite Ar]`: finitely many actions of the robot
 * `[Fintype H]`, `[Nonempty H]`: finitely many humans, at least one
@@ -162,6 +193,10 @@ theorem own_const_picked [DecidableEq (Sit ι St)] [Finite Ar] [Fintype H] [None
 /-- **One choice**: under the rule the contribution to harm is on average at most
 `(α·U + log n)/b_R`, if some action keeps everything.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `D`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `b`, `hα`, `hG`, `hb`, `hs'`, `hR`: the strengths, not negative; that of harm is positive
 * `κ`, `ε`, `harm`, `r`, `m`: as in `cost`
@@ -193,6 +228,12 @@ theorem mean_harm_le [Fintype H] {b : Strengths} (hα : 0 ≤ b.alpha) (hG : 0 �
 /-- **How likely harm is under the rule, whatever the humans do**: at most the least chance that the
 robot can guarantee, plus `k(s)·(α·U + log n)/b_R`. The robot may predict the humans wrongly.
 
+* `H`, `A`, `Ar`, `B`, `C`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's
+  actions, what the overseer can do, what the humans can do in one move, the goals that the
+  principal may have at present, the types that the principal may have, the names of the models, the
+  states of each model (implicit)
+* `D`: the data (implicit)
+* `R`: what the humans may do (implicit)
 * `[Fintype H]`: finitely many humans
 * `hD`, `hS`: the laws of the data and the signs of the metric
 * `hR`: the laws of what the humans may do
@@ -228,6 +269,12 @@ situation, the chance of harm is at most the least one for a robot that knows wh
 `k(s)·(α·U + log n)/b_R`. An action that keeps everything has the risk 0 here, and such an action
 need not exist.
 
+* `H`, `A`, `Ar`, `B`, `C`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's
+  actions, what the overseer can do, what the humans can do in one move, the goals that the
+  principal may have at present, the types that the principal may have, the names of the models, the
+  states of each model (implicit)
+* `D`: the data (implicit)
+* `R`: what the humans may do (implicit)
 * `[Fintype H]`: finitely many humans
 * `hD`, `hS`: the laws of the data and the signs of the metric
 * `hR`: the laws of what the humans may do
@@ -266,6 +313,8 @@ theorem play_risk [Fintype H] (hD : D.Ok) (hS : D.hier.Sound) (hR : R.Ok D.hier)
 
 /-- **What the robot predicts is something that the humans may do**, with some probabilities.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
 * `R`: what the humans may do
 * `N`: the hierarchy of models
 * `q`: what the humans do according to the robot, for each situation and action of the robot
@@ -291,6 +340,9 @@ structure _root_.SafeAgents.Reactions.Predicts (R : Reactions ι St Ar C) (N : O
 
 /-- the mean after a move in the model, by what the humans do.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `R`: what the humans may do (implicit)
 * `N`, `q`, `hq`: the hierarchy, and the robot's prediction
 * `f`: a function of the situation
 * `s`, `hs`, `a`, `ha`: a situation where the robot chooses, and an action
@@ -309,6 +361,10 @@ theorem after_predicted {N : OpenHier H A Ar ι St} {q : Sit ι St → Ar → Me
 /-- **Humans who behave as the robot predicts** are a special case: the mean at the end is then the
 one that the model gives.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `R`: what the humans may do (implicit)
+* `past`: an element of `List (Sit ι St × Option (Ar × C × ℝ))`
 * `N`, `hN`, `hR`: the hierarchy, its laws, and those of what the humans may do
 * `q`, `hq`: the robot's prediction
 * `e`, `p`: the number at the end, and the robot's policy
@@ -336,6 +392,12 @@ theorem play_predicted {N : OpenHier H A Ar ι St} (hN : N.Ok) (hR : R.Ok N)
 /-- **`V(s) ≤ W(s)`**: if the humans may do what the robot predicts, then the least chance of harm
 for the predicted humans is at most the one that the robot can guarantee whatever they do.
 
+* `H`, `A`, `Ar`, `B`, `C`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's
+  actions, what the overseer can do, what the humans can do in one move, the goals that the
+  principal may have at present, the types that the principal may have, the names of the models, the
+  states of each model (implicit)
+* `D`: the data (implicit)
+* `R`: what the humans may do (implicit)
 * `hD`, `hS`: the laws of the data and the signs of the metric
 * `hR`: the laws of what the humans may do
 * `q`, `hq`: the robot's prediction

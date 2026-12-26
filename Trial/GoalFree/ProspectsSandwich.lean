@@ -36,6 +36,7 @@ variable {X : Prospect → ℝ} {ζ r : ℝ}
 
 /-- the count of one part of an outcome that is spread evenly over `m` times.
 
+* `m`, `v`, `ε`, `e`, `b`: a number (implicit)
 * `n`: the number of parts of all outcomes, `m`: the number of times, `v`: the volume, `ε`: the
   chance that the plan is carried out, `e`: a factor, `b`: the discounted chance (implicit)
 * `hn`, `hm`, `hv`, `hε`, `he`, `hb`: all of them are positive
@@ -66,6 +67,8 @@ theorem spread_term {n m v ε e b : ℝ} (hn : 0 < n) (hm : 0 < m) (hv : 0 < v) 
 
 /-- the upper bound, with a little more than the best discounted chances.
 
+* `h`, `hS`, `hN`, `hη`: `GoalFree.HasNumbers X ζ r`; `S.Ok`; `∀ (a : S.Opt) (y : S.Out), (S.law a
+  y) (Set.Ioi ↑N) = 0`; `0 < η`
 * `X`, `ζ`, `r`: the metric and its numbers (implicit), with `h`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `N`: the last time (implicit), with `hN`: no outcome comes after it
@@ -209,6 +212,8 @@ theorem HasNumbers.count_le_add (h : HasNumbers X ζ r) {S : Prospect} (hS : S.O
 /-- **The upper bound**: `2^(ζ X(S)) ≤ ((N + 1) e^r)^ζ V(S)` if all outcomes come up to the time
 `N`.
 
+* `h`, `hS`, `hN`: `GoalFree.HasNumbers X ζ r`; `S.Ok`; `∀ (a : S.Opt) (y : S.Out), (S.law a y)
+  (Set.Ioi ↑N) = 0`
 * `X`, `ζ`, `r`: the metric and its numbers (implicit), with `h`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `N`: the last time (implicit), with `hN`: no outcome comes after it
@@ -230,6 +235,8 @@ theorem HasNumbers.count_le (h : HasNumbers X ζ r) {S : Prospect} (hS : S.Ok) {
 /-- **The lower bound**: `V(S) ≤ 2 (2 (N + 1) e^r)^ζ 2^(ζ X(S))` if all outcomes come up to the time
 `N`.
 
+* `h`, `hS`, `hN`: `GoalFree.HasNumbers X ζ r`; `S.Ok`; `∀ (a : S.Opt) (y : S.Out), (S.law a y)
+  (Set.Ioi ↑N) = 0`
 * `X`, `ζ`, `r`: the metric and its numbers (implicit), with `h`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `N`: the last time (implicit), with `hN`: no outcome comes after it

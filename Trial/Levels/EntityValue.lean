@@ -67,6 +67,7 @@ theorem number_add (m m' : Population X) : number (m + m') = number m + number m
 
 /-- one further player.
 
+* `m`: an element of `Lives.Population X`
 * `X`: what a human can have (implicit)
 * `q`: the player, `m`: the others
 
@@ -77,6 +78,7 @@ theorem number_cons (q : ℝ × X) (m : Population X) : number (q ::ₘ m) = q.1
 
 /-- where somebody lives, the number of humans is positive.
 
+* `hm`: `Pool.Peopled m`
 * `X`: what a human can have (implicit)
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
 
@@ -101,6 +103,7 @@ noncomputable def oneValue (ξ : ℝ) (m : Population ℝ) : ℝ := levelL ξ (a
 
 /-- the one value has the mean powerlessness.
 
+* `hξ`, `hm`: `ξ ≠ 0`; `Pool.Peopled m`
 * `ξ`: the exponent (implicit), `hξ`: not 0
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
 
@@ -112,6 +115,7 @@ theorem number_mul_lowOf {ξ : ℝ} (hξ : ξ ≠ 0) {m : Population ℝ} (hm : 
 
 /-- no other power has it.
 
+* `hξ`, `hm`: `ξ ≠ 0`; `Pool.Peopled m`
 * `ξ`: the exponent (implicit), `hξ`: not 0
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
 * `v`: a power
@@ -125,6 +129,7 @@ theorem eq_oneValue_iff {ξ : ℝ} (hξ : ξ ≠ 0) {m : Population ℝ} (hm : P
 
 /-- the one value and the aggregate power of these humans differ by a term in their number.
 
+* `hm`: `Pool.Peopled m`
 * `ξ`: the exponent
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
 
@@ -137,6 +142,7 @@ theorem oneValue_eq (ξ : ℝ) {m : Population ℝ} (hm : Peopled m) :
 
 /-- two populations have the same aggregate exactly if they have the same powerlessness.
 
+* `hξ`, `hm`, `hm'`: `0 < ξ`; `Pool.Peopled m`; `Pool.Peopled m'`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `m`, `m'`: the populations (implicit), `hm`, `hm'`: somebody is in each
 
@@ -148,6 +154,7 @@ theorem overHumans_inj {ξ : ℝ} (hξ : 0 < ξ) {m m' : Population ℝ} (hm : P
 /-- **One player for many humans, at one time.** The player that stands for all humans of `m` leaves
 the aggregate as it is exactly if it gets `oneValue ξ m`; it does not matter who else lives.
 
+* `hξ`, `hm`, `hn`: `0 < ξ`; `Pool.Peopled m`; `Lives.PosNumbers n`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `m`: the humans (implicit), `hm`: somebody is there, with positive numbers
 * `n`: the others (implicit), `hn`: positive numbers; there may be none
@@ -174,6 +181,7 @@ noncomputable def coarsen (ξ : ℝ) (k : Multiset (Population ℝ)) : Populatio
 
 /-- the coarse population has the same number of humans and the same powerlessness.
 
+* `hξ`, `hk`: `ξ ≠ 0`; `∀ m ∈ k, Pool.Peopled m`
 * `ξ`: the exponent (implicit), `hξ`: not 0
 * `k`: the groups, `hk`: somebody is in each
 
@@ -191,6 +199,7 @@ theorem coarsen_eq {ξ : ℝ} (hξ : ξ ≠ 0) (k : Multiset (Population ℝ)) (
 
 /-- **Any number of players may stand for many humans each.**
 
+* `hξ`, `hk`: `ξ ≠ 0`; `∀ m ∈ k, Pool.Peopled m`
 * `ξ`: the exponent (implicit), `hξ`: not 0
 * `k`: the groups, `hk`: somebody is in each
 
@@ -201,6 +210,7 @@ theorem overHumans_coarsen {ξ : ℝ} (hξ : ξ ≠ 0) (k : Multiset (Population
 
 /-- **It does not matter in how many levels one groups the humans.**
 
+* `hξ`, `hk`: `ξ ≠ 0`; `∀ m ∈ k, Pool.Peopled m`
 * `ξ`: the exponent (implicit), `hξ`: not 0
 * `k`: the groups, `hk`: somebody is in each
 
@@ -238,6 +248,7 @@ def StandsFor (L : LongMetric) (m : Population (S → ℝ)) (z : S → ℝ) : Pr
 
 /-- the powers in one situation, of two populations together.
 
+* `s`: a situation
 * `S`: the situations (implicit)
 * `m`, `n`: the populations, `s`: the situation
 
@@ -248,6 +259,8 @@ theorem profile_add (m n : Population (S → ℝ)) (s : S) :
 /-- a stream that stands for `m` has the one value in every situation, for each of the three orders:
 let the situation last for ever.
 
+* `S`: the situations (implicit)
+* `hm`: `Pool.Peopled m`
 * `p`: the numbers
 * `m`: the humans (implicit), `hm`: somebody is there, with positive numbers
 * `z`: the stream (implicit)
@@ -268,6 +281,8 @@ theorem StandsFor.eq (p : Exps) {m : Population (S → ℝ)} (hm : Peopled m) {z
 
 /-- **First over the humans: one stream of values is right for every prospect and all others.**
 
+* `S`: the situations (implicit)
+* `hm`: `Pool.Peopled m`
 * `p`: the numbers
 * `m`: the humans (implicit), `hm`: somebody is there, with positive numbers
 * `z`: a stream of values
@@ -285,6 +300,8 @@ theorem htc_standsFor_iff (p : Exps) {m : Population (S → ℝ)} (hm : Peopled 
 /-- **The metric of the published note.** One stream of values is right for every prospect and all
 others: in every situation the one value of the powers there.
 
+* `S`: the situations (implicit)
+* `hm`: `Pool.Peopled m`
 * `p`: the numbers of the note
 * `m`: the humans (implicit), `hm`: somebody is there, with positive numbers
 * `z`: a stream of values
@@ -298,6 +315,8 @@ theorem note_standsFor_iff (p : LongPar) {m : Population (S → ℝ)} (hm : Peop
 /-- **First over time, then over the humans, then over chance: one number for each course of
 events**, the one value of the members' powers over that course.
 
+* `S`: the situations (implicit)
+* `hm`, `hn`: `Pool.Peopled m`; `Lives.PosNumbers n`
 * `p`: the numbers
 * `μ`: the prospect
 * `m`: the humans (implicit), `hm`: somebody is there, with positive numbers
@@ -319,6 +338,8 @@ theorem thc_onePlayer (p : Exps) (μ : Prospect S) {m n : Population (S → ℝ)
 /-- **First over the whole life, then over the humans: one number for the whole prospect**, the one
 value of the members' own long-term powers.
 
+* `S`: the situations (implicit)
+* `hm`, `hn`: `Pool.Peopled m`; `Lives.PosNumbers n`
 * `p`: the numbers
 * `μ`: the prospect
 * `m`: the humans (implicit), `hm`: somebody is there, with positive numbers

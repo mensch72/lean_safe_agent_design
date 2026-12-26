@@ -41,6 +41,8 @@ variable {S T Ω X H : Type} {L : LongMetric}
 
 /-- one life with a coin beside the prospect.
 
+* `S`: the situations (implicit)
+* `hμ`: `μ.Ok`
 * `p`: the numbers
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 * `z`: the life on pairs of the coin and the situation
@@ -57,6 +59,8 @@ theorem own_toss (p : Exps) {μ : Prospect S} (hμ : μ.Ok) (z : Bool × S → �
 
 /-- the order time, chance, humans without the logarithm.
 
+* `S`: the situations (implicit)
+* `hm`: `Pool.Peopled m`
 * `p`, `μ`: the numbers and the prospect
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
 
@@ -69,6 +73,8 @@ theorem low_tch (p : Exps) (μ : Prospect S) {m : Population (S → ℝ)} (hm : 
 /-- **The coin in the order time, chance, humans.** With `X`, `Y` for `2^(−θ own)` of the two lives
 and `q = ξ/θ`, fixing who gives `X^q + Y^q` where the coin gives `2 ((X+Y)/2)^q`.
 
+* `S`: the situations (implicit)
+* `hμ`, `hω`, `hm`: `μ.Ok`; `0 < ω`; `Lives.PosNumbers m`
 * `p`: the numbers
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 * `ω`: the number of humans of each group (implicit), `hω`: positive
@@ -297,6 +303,8 @@ def TwoPoint (L : LongMetric) (μ : Prospect Bool) (θ ξ k : ℝ) : Prop :=
 
 /-- the coin, for a metric that takes the step over chance last.
 
+* `L`: the metric (implicit)
+* `hθ`: `0 < θ`
 * `θ`, `ξ`, `c`: the exponents and a constant (implicit), `hθ`: `θ` is positive
 * `hL`: chance comes last
 * `h`: in a situation that lasts for ever the metric is the power of the humans, plus `c`
@@ -315,6 +323,7 @@ theorem ChanceLast.twoPoint {θ ξ c : ℝ} (hθ : 0 < θ) (hL : ChanceLast θ L
 
 /-- the step over time in a situation that lasts for ever.
 
+* `S`: the situations (implicit)
 * `p`, `x`, `s`: the numbers, the powers and the situation
 
 The result is the power there, plus the constant `levelL η κ`. -/
@@ -352,6 +361,10 @@ theorem thc_twoPoint (p : Exps) :
 
 /-- the two worlds of the coin, for a metric as in `TwoPoint`.
 
+* `L`: the metric (implicit)
+* `a`, `b`: a number (implicit)
+* `u`, `v`: a number
+* `ha`, `hb`: `0 < a`; `0 < b`
 * `μ`, `θ`, `ξ`, `k`: the prospect, the exponents and the factor (implicit)
 * `h`: `TwoPoint`; `a`, `b`, `ha`, `hb`: the numbers of humans, positive; `u`, `v`: the powers
 
@@ -371,6 +384,8 @@ theorem TwoPoint.fates {μ : Prospect Bool} {θ ξ k : ℝ} (h : TwoPoint L μ �
 
 /-- which of the two worlds of the coin is better depends on the sign of `θ − ξ`.
 
+* `L`: the metric (implicit)
+* `hθ`, `hξ`, `hk`: `0 < θ`; `0 < ξ`; `0 < k`
 * `θ`, `ξ`, `k`: the exponents and the factor (implicit); `hθ`, `hξ`, `hk`: positive
 * `h`: `TwoPoint` for the coin
 

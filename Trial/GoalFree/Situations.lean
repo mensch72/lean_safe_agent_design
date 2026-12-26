@@ -101,6 +101,7 @@ noncomputable def sure (a δ : ℝ) : Situation where
 /-- **A change of the outcome that nobody steers**: after the outcome `y` the new outcome is `z`
 with the chance `κ y z`. The volumes go through this channel with the chances.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `S`: the situation
 * `Ω`: the new outcomes, finitely many (implicit)
 * `κ`: the chance of each new outcome after each old one
@@ -116,6 +117,7 @@ noncomputable def Situation.noise (S : Situation) {Ω : Type} [Fintype Ω] (κ :
 
 /-- **The same situation, with further outcomes on the list that no plan can bring about.**
 
+* `[Fintype Ω]`: `Ω` is finite
 * `S`: the situation
 * `Ω`: the further outcomes, finitely many (implicit)
 * `v`, `d`: their volumes and delays
@@ -148,6 +150,7 @@ open Classical in
 plan is made. The result of the lot is a part of the outcome; the results share the volumes in
 proportion to their chances.
 
+* `[Fintype C]`: `C` is finite
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: the chance of each result
 * `S`: the situation after each result
@@ -355,7 +358,10 @@ structure AxiomsShared (X : Situation → ℝ) : Prop where
 
 The result is a proposition, the conjunction of the four shared axioms and the fifth. -/
 structure GoalFreeAxioms (X : Situation → ℝ) : Prop extends AxiomsShared X where
-  /-- a fair lot in the place of a choice between two situations costs exactly one bit -/
+  /-- a fair lot in the place of a choice between two situations costs exactly one bit
+
+  * `X`: the metric (implicit)
+  * `self`: `GoalFree.GoalFreeAxioms X` -/
   lotForChoice : AxiomLotForChoice X
 
 end GoalFree

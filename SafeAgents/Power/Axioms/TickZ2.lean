@@ -137,6 +137,7 @@ def allT : Fin 1 → St → Bool := fun _ _ => true
 
 /-- The probabilities of a success in the first component lie in `[0, 1]`.
 
+* `g`: one of three
 * `p`, `q`: the probabilities for the two goals `{hit}` (implicit)
 * `hp`, `hq`: they lie in `[0, 1]`
 

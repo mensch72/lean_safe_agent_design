@@ -67,6 +67,12 @@ variable {D : Proposal n St Ar Ah Γ Θ} {b : Strengths} {v : Versions St Ar} {p
 /-- **One part of the cost**: if a loss `f`, times a strength `K > 0`, is at most the cost of every
 action, its mean is at most `C/K`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
+* `b`: the factors of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `p`: a number for every state and action of the robot (implicit)
 * `hH`: the setting
 * `U`, `N`, `s`, `hs`, `a`, `h`: a state that is not terminal and an action that keeps everything
 * `K`, `hK`: the strength
@@ -88,6 +94,12 @@ theorem Held.part_le (hH : D.Held b v p) {U : ℝ} {N : ℕ} {s : St}
 
 /-- the four parts of the cost of an action are not negative, and each is at most the cost.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
+* `b`: the factors of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `p`: a number for every state and action of the robot (implicit)
 * `hH`: the setting
 * `s`, `hs`, `a`, `ha`: a state that is not terminal and an action of its menu
 
@@ -111,6 +123,12 @@ theorem Held.parts (hH : D.Held b v p) {s : St} (hs : D.model.terminal s = false
 
 /-- the budget of one choice, divided by a strength, is not negative.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
+* `b`: the factors of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `p`: a number for every state and action of the robot (implicit)
 * `hH`: the setting
 * `U`, `hU`, `N`, `hN`: the bounds, with `0 ≤ U` and `1 ≤ N`
 * `K`, `hK`: the strength
@@ -124,6 +142,12 @@ theorem Held.budget_nonneg (hH : D.Held b v p) {U : ℝ} (hU : 0 ≤ U) {N : ℕ
 
 /-- **The present goal**: the expected shortfalls of `k` choices sum up to at most `k·C/b_G`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
+* `b`: the factors of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `p`: a number for every state and action of the robot (implicit)
 * `hH`: the setting
 * `U`, `hU`, `N`, `hN`: the bounds, with `0 ≤ U` and `1 ≤ N`
 * `h`: at every state that is not terminal some action keeps everything
@@ -143,6 +167,12 @@ theorem Held.play_goal (hH : D.Held b v p) {U : ℝ} (hU : 0 ≤ U) {N : ℕ} (h
 
 /-- **Long-term power**: after `k` choices it is on average at least `L(s) − k·C/b_L`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
+* `b`: the factors of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `p`: a number for every state and action of the robot (implicit)
 * `hH`, `U`, `hU`, `N`, `hN`, `h`: as in `Held.play_goal`
 * `K`, `hK`, `hb`: a positive number that is at most the strength for power at every reference
 * `hr`: the reference is at least the present long-term power
@@ -175,6 +205,12 @@ theorem Held.play_power (hH : D.Held b v p) {U : ℝ} (hU : 0 ≤ U) {N : ℕ} (
 /-- **What the overseer cannot prevent**: after `k` choices its measure is on average at most
 `M(s) + k·C/b_S`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
+* `b`: the factors of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `p`: a number for every state and action of the robot (implicit)
 * `hH`, `U`, `hU`, `N`, `hN`, `h`: as in `Held.play_goal`
 * `hK`: the strength for the overseer's means is positive
 * `hc`: the level is at most the present value of the measure
@@ -211,6 +247,12 @@ theorem Held.play_steer (hH : D.Held b v p) {U : ℝ} (hU : 0 ≤ U) {N : ℕ} (
 /-- **The probability of a specified harm** is at most `V(s) + rank(s)·C/b_R`, for both readings of
 the contributions to harm.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
+* `b`: the factors of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `p`: a number for every state and action of the robot (implicit)
 * `hH`, `U`, `hU`, `N`, `hN`, `h`: as in `Held.play_goal`
 * `hK`: the strength for harm is positive
 * `hv`: the reading of the contributions to harm
@@ -240,6 +282,12 @@ critical level `c`, and let the strength for power be at least `K/m` where the m
 If at every such state some action keeps everything, the margin is positive now and after each of
 the next `k` choices with probability at least `(1 − C/K)^k · m(s)/M`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
+* `b`: the factors of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `p`: a number for every state and action of the robot (implicit)
 * `hH`, `U`, `hU`, `N`, `hN`: as in `Held.play_goal`
 * `c`: the critical level
 * `h`: at every state with a positive margin that is not terminal, some action keeps everything
@@ -289,6 +337,12 @@ with any plan `a` that picks an action at each state. Then the robot's expected 
 most the expected sum of the costs of the picked actions at the states that the robot visits, plus
 `k (α·U + log N)`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
+* `b`: the factors of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `p`: a number for every state and action of the robot (implicit)
 * `hH`: the setting
 * `a`, `ha`: the picked action of each state, on its menu
 * `U`, `hU0`, `hU`: a number `U ≥ 0`; no other action gives more than `U` units of assistance more
@@ -323,6 +377,9 @@ theorem Held.play_cost_of (hH : D.Held b v p) (a : St → Ar)
 
 The arguments:
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
 * `hD`: the data obey their laws
 * `M`: the overseer's measure
 * `π`: the robot's policy

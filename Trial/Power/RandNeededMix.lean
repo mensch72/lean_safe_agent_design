@@ -45,6 +45,7 @@ theorem randTime_ext {d d' : RandTime}
 
 /-- **A finite lot over random times is a random time.**
 
+* `hν`: `ν.IsProb`
 * `ν`: the lot (implicit), with `hν`: it is a probability
 
 The result is a random time whose chances are the means of the chances. -/
@@ -71,6 +72,8 @@ theorem exists_mixture {ν : Meas ℝ RandTime} (hν : ν.IsProb) : ∃ d : Rand
 /-- **The value of a lot over waits is the value of the chance move that draws the values**: a sure
 move whose random time is a lot over random times.
 
+* `h3`, `h7`, `hν`: `WholeLow.AxiomChanceBefore R`; `WholeLow.AxiomLawOnly R`; `ν.IsProb`
+* `hd`: `∀ (A : Set ℝ), MeasurableSet A → (d.law A).toReal = ν.expect fun e ↦ (e.law A).toReal`
 * `R`: the rule (implicit), with `h3`: chance may be resolved before a wait, `h7`: only the joint
   law counts
 * `p`, `x`: the present power and the later value
@@ -117,6 +120,7 @@ theorem valueSure_mixture (h3 : AxiomChanceBefore R) (h7 : AxiomLawOnly R) (p x 
 
 /-- raising one value of a chance move without a wait raises its value.
 
+* `h5`, `hr`, `hu`: `WholeLow.AxiomMonoLater R`; `0 < r`; `u < u'`
 * `R`: the rule (implicit), with `h5`: (L4) in the later values
 * `ρ`: the rest of the law (implicit)
 * `r`: the probability of the value (implicit), with `hr`: positive
@@ -141,6 +145,9 @@ theorem valueChance_lt (h5 : AxiomMonoLater R) {ρ : Meas ℝ ℝ} {r : ℝ} (hr
 /-- **The values of the sure moves to one later value fill an interval**, if the wait may be any
 random time.
 
+* `h3`, `h5`, `h7`, `hc1`: `WholeLow.AxiomChanceBefore R`; `WholeLow.AxiomMonoLater R`;
+  `WholeLow.AxiomLawOnly R`; `WholeLow.valueSure R 0 D₁ y < c`
+* `hc2`: `c < WholeLow.valueSure R 0 D₂ y`
 * `R`: the rule (implicit), with `h3`: chance may be resolved before a wait, `h5`: (L4) in the later
   values, `h7`: only the joint law counts
 * `h0`: a sure landing without a wait has its own value

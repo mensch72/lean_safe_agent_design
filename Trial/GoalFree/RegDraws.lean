@@ -30,6 +30,8 @@ variable {X : Situation → ℝ} {b ρ : ℝ}
 
 /-- **Jensen's inequality for the logarithm.**
 
+* `[Fintype C]`: `C` is finite
+* `h0`, `h1`, `hx`: `∀ (c : C), 0 ≤ γ c`; `∑ c, γ c = 1`; `∀ (c : C), 0 < x c`
 * `C`: the cases, finitely many (implicit)
 * `γ`: their chances (implicit), with `h0`: not negative, `h1`: of sum 1
 * `x`: the numbers (implicit), with `hx`: positive
@@ -50,6 +52,9 @@ theorem sum_logb_le {C : Type} [Fintype C] {γ x : C → ℝ} (h0 : ∀ c, 0 ≤
 /-- **a menu imitated by draws, with the number of the offers**: after `N` draws from the law `q`
 each plan names the first one that it accepts, or tells that there is none.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hA`, `q0`, `q1`, `r0`: `A.Ok`; `∀ (y : Ω), 0 < q y`; `∑ y, q y = 1`; `0 ≤ α`
+* `h`: `∀ (i : A.Opt) (y : Ω), α * A.law i y ≤ q y`
 * `Ω`: the outcomes, finitely many (implicit)
 * `A`: the menu (implicit), with `hA`: probability laws
 * `q`: the law of the draws (implicit), with `q0`: nowhere 0, `q1`: of sum 1
@@ -139,6 +144,10 @@ theorem exists_countedDraws {Ω : Type} [Fintype Ω] {A : Menu Ω} (hA : A.Ok) {
 /-- **the offers that imitate a situation**, as a lot over the draws, which is seen. This uses no
 mean after a seen lot.
 
+* `h`, `hS`, `q0`, `q1`: `GoalFree.SureForm X b ρ`; `S.Ok`; `∀ (y : S.Out), 0 < q y`; `∑ y, q y = 1`
+* `r0`, `r1`, `hα`, `hN`: `0 < α`; `α < 1`; `∀ (i : S.menu.Opt) (y : S.Out), α * S.menu.law i y ≤ q
+  y`; `N ≠ 0`
+* `hf`: `(1 - α) ^ N = f`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form
 * `S`: the situation (implicit), with `hS`: its laws
 * `q`: the law of the draws (implicit), with `q0`: nowhere 0, `q1`: of sum 1
@@ -231,6 +240,9 @@ theorem SureForm.exists_offers (h : SureForm X b ρ) {S : Situation} (hS : S.Ok)
 /-- **a seen lot has at most the options of the outcomes in the mean over its cases**, for a metric
 on the list.
 
+* `[Fintype C]`: `C` is finite
+* `h`, `g0`, `g1`, `hT`: `GoalFree.RegForm X b ρ`; `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c : C),
+  (T c).Ok`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
 * `C`: the cases, finitely many (implicit)
 * `γ`: their chances (implicit), with `g0`: positive, `g1`: of sum 1
@@ -249,6 +261,10 @@ theorem RegForm.lot_le (h : RegForm X b ρ) {C : Type} [Fintype C] {γ : C → �
 
 /-- **a situation that can be imitated by draws has at most the options of the offers.**
 
+* `h`, `hS`, `q0`, `q1`: `GoalFree.RegForm X b ρ`; `S.Ok`; `∀ (y : S.Out), 0 < q y`; `∑ y, q y = 1`
+* `r0`, `r1`, `hα`, `hN`: `0 < α`; `α < 1`; `∀ (i : S.menu.Opt) (y : S.Out), α * S.menu.law i y ≤ q
+  y`; `N ≠ 0`
+* `hf`: `(1 - α) ^ N = f`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
 * `S`: the situation (implicit), with `hS`: its laws
 * `q`: the law of the draws (implicit), with `q0`: nowhere 0, `q1`: of sum 1
@@ -275,6 +291,9 @@ theorem RegForm.drawn_le (h : RegForm X b ρ) {S : Situation} (hS : S.Ok) {q : S
 /-- **a situation whose plans all stay below a measure `g`**: the offers that imitate it. This uses
 no mean after a seen lot.
 
+* `h`, `hS`, `g0`, `hg`: `GoalFree.SureForm X b ρ`; `S.Ok`; `∀ (y : S.Out), 0 < g y`; `∀ (i :
+  S.menu.Opt) (y : S.Out), S.menu.law i y ≤ g y`
+* `hs`: `1 ≤ s`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form
 * `S`: the situation (implicit), with `hS`: its laws
 * `g`: the measure (implicit), with `g0`: nowhere 0, `hg`: no plan makes an outcome more likely
@@ -345,6 +364,9 @@ theorem SureForm.exists_offers_below (h : SureForm X b ρ) {S : Situation} (hS :
 
 /-- **a situation whose plans all stay below a measure `g`**: a bound of its power.
 
+* `h`, `hS`, `g0`, `hg`: `GoalFree.RegForm X b ρ`; `S.Ok`; `∀ (y : S.Out), 0 < g y`; `∀ (i :
+  S.menu.Opt) (y : S.Out), S.menu.law i y ≤ g y`
+* `hs`: `1 ≤ s`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
 * `S`: the situation (implicit), with `hS`: its laws
 * `g`: the measure (implicit), with `g0`: nowhere 0, `hg`: no plan makes an outcome more likely

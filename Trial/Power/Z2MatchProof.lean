@@ -31,6 +31,8 @@ variable {n m : ℕ}
 /-- **An admissible product of two gadgets is an admissible race product**: weak coverage at every
 start state gives it at the pairs of start states with no pending draw.
 
+* `n`: the number of humans (implicit)
+* `m`: a natural number (implicit)
 * `w`: whether the event of the second component ends by a waypoint move (implicit)
 * `T₁`, `p₁`, `T₂`, `p₂`: the data of `par` (implicit)
 * `hA`: the product is admissible
@@ -47,6 +49,8 @@ theorem par_parAdm {w : Bool} {T₁ : Fin n → St → Bool} {p₁ : Fin n → �
 (PE2)** at the pair of the start states, if a goal of the second component that holds at `start`
 holds at every state.
 
+* `n`: the number of humans (implicit)
+* `m`: a natural number (implicit)
 * `T₁`, `p₁`, `T₂`, `p₂`: the targets and the probabilities of the two components
 * `hk`: the condition on the goals of the second component
 

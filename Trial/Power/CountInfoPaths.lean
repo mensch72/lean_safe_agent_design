@@ -41,6 +41,8 @@ variable {n : ℕ} {St Ar Ah Γ : Type}
 probability that is 0 at the probability 0, the sum over the sequences of at most `k` goals is the
 sum over the paths of the graph, for each `k` that is at least the rank of the state.
 
+* `k`: a natural number
+* `s`: the state
 * `n`, `St`, `Ar`, `Ah`, `Γ`: the humans, states, actions and goal labels (implicit)
 * `A`: the values of `F` (implicit)
 * `[AddCommMonoid A]`: they are added
@@ -152,6 +154,7 @@ theorem seqGoals_eq_depthProbs {M : RoundModel n St Ar Ah Γ ℝ} (hM : M.WF)
 
 /-- **a longer sequence is not more probable**.
 
+* `gs`: a list of goals
 * `n`, `St`, `Ar`, `Ah`, `Γ`: the humans, states, actions and goal labels (implicit)
 * `M`: the model (implicit)
 * `hM`: `M.WF`

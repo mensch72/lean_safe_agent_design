@@ -44,6 +44,7 @@ variable {Y Y' : Type} [Fintype Y] [Fintype Y']
 omit [Fintype Y] in
 /-- the reach of an outcome that has the same probability under every option.
 
+* `h`: `∀ (i : M.Opt), M.law i y = c`
 * `Y`: the waypoints, finitely many (implicit)
 * `M`: the menu
 * `y`: the outcome (implicit)
@@ -70,6 +71,8 @@ def Menu.split (M : Menu Y) (f : Y' → Y) (s : Y' → ℝ) : Menu Y' where
 open Classical in
 /-- a sum over the copies, weighted with their shares, is the sum over the outcomes.
 
+* `[Fintype Y]`, `[Fintype Y']`: `Y` is finite; `Y'` is finite
+* `h1`: `∀ (y : Y), ∑ z with f z = y, s z = 1`
 * `Y`, `Y'`: the two sets of waypoints, finitely many (both implicit)
 * `f`: the outcome of each copy
 * `s`: the shares, with `h1`: those of the copies of one outcome add up to 1
@@ -86,6 +89,7 @@ theorem sum_split {f : Y' → Y} {s : Y' → ℝ} (h1 : ∀ y, ∑ z with f z = 
 omit [Fintype Y] [Fintype Y'] in
 /-- the reach of a copy is its share of the reach of its outcome.
 
+* `hs`: `∀ (z : Y'), 0 < s z`
 * `Y`, `Y'`: the two sets of waypoints, finitely many (both implicit)
 * `M`: the menu
 * `f`: the outcome of each copy
@@ -111,6 +115,9 @@ inductive Tree.Copies : Tree → Tree → Prop
   | stop : Tree.Copies .stop .stop
   /-- one round.
 
+  * `[Fintype Y]`, `[Fintype Y']`: `Y` is finite; `Y'` is finite
+  * `pos`, `one`, `rest`: `∀ (z : Y'), 0 < s z`; `∀ (y : Y), ∑ z with f z = y, s z = 1`; `∀ (z :
+    Y'), (next (f z)).Copies (next' z)`
   * `Y`, `M`, `w`, `d`, `next`: the round of the first tree
   * `Y'`: the copies
   * `f`: the waypoint of which each copy is a copy
@@ -127,6 +134,7 @@ inductive Tree.Copies : Tree → Tree → Prop
 
 /-- **copies do not change the note's count.**
 
+* `h`, `hT`: `T.Copies T'`; `T.Ok`
 * `ζ`, `r`: the exponent and the rate of discounting
 * `T`, `T'`: the trees, with `h`: the second is the first with copies, and `hT`: probability laws,
   positive volumes, no negative time
@@ -180,6 +188,7 @@ def Tree.plain : Tree → Tree
 /-- **without volumes the axiom fails.** One sure landing is written as two copies, each with half
 of the probability; they count `2 (1/2)^ζ` instead of 1.
 
+* `hζ`, `h1`: `0 < ζ`; `ζ ≠ 1`
 * `ζ`: the exponent, with `hζ`: positive, and `h1`: not 1
 * `r`: the rate of discounting
 
@@ -239,6 +248,7 @@ def AxiomMergeStates (X : Tree → ℝ) : Prop := ∀ (Y Y' : Type) [Fintype Y] 
 /-- **the note's metric fails it for every `ζ > 0`**: a choice between two doors counts 3, one sure
 door of the volume 2 counts `1 + 2^(1−ζ)`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 
@@ -290,6 +300,7 @@ noncomputable def written : Tree → Tree
 
 /-- **a play without the record.**
 
+* `T`: an element of `Pool.Tree`
 * `T` and the second argument: the tree, and a play of the tree with the record
 
 The result is a play of the tree. -/
@@ -299,6 +310,7 @@ def unwritten : (T : Tree) → T.written.Play → T.Play
 
 /-- a tree with the record is a tree with the same properties.
 
+* `hT`: `T.Ok`
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
 
 The result is the property. -/
@@ -311,6 +323,7 @@ theorem Ok.written {T : Tree} (hT : T.Ok) : T.written.Ok := by
 
 /-- **goals that do not read the record are attained as well with it as without it.**
 
+* `hT`: `T.Ok`
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
 * `u`: the goal
 
@@ -376,6 +389,7 @@ noncomputable def twoTosses (T : Tree) : Tree :=
 
 /-- the example is a tree.
 
+* `hT`: `T.Ok`
 * `T`: what follows, with `hT`: probability laws, positive volumes, no negative time
 
 The result is the property. -/
@@ -422,6 +436,7 @@ theorem not_planMetric_written : ¬ AxiomWritten planMetric := fun H => by
 /-- **if the record is a waypoint, the note's metric fails the axiom**: two options that toss the
 same coin count `1 + 2 (1/2)^ζ`, and with the record `1 + 2 (1 + 2 (1/2)^ζ)`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `r`: the rate of discounting
 

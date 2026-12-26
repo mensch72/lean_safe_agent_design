@@ -31,6 +31,7 @@ variable {S : WideProspect}
 /-- the discounted law of a set of outcomes is the mean of `e^(−r D)` on the event that the outcome
 is in it.
 
+* `hB`: `MeasurableSet B`
 * `S`: the wide prospect
 * `r`: the rate
 * `a`: the plan
@@ -44,6 +45,7 @@ theorem disc_apply (S : WideProspect) (r : ℝ) (a : S.Opt) {B : Set S.Out} (hB 
 
 /-- the discounted chance of a set in a finite description.
 
+* `hB`: `MeasurableSet ↑B`
 * `S`: the wide prospect
 * `r`: the rate
 * `T`: the sets of the description (implicit)
@@ -60,6 +62,7 @@ theorem meanDisc_seen (S : WideProspect) (r : ℝ) {T : Finset (Set S.Out)} (a :
 
 /-- the discounted law gives no chance to a set of volume 0.
 
+* `hS`: `S.Ok`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 * `r`: the rate
 * `a`: the plan
@@ -72,6 +75,7 @@ theorem Ok.disc_ac (hS : S.Ok) (r : ℝ) (a : S.Opt) : S.disc r a ≪ S.vol :=
 
 /-- a discounted chance is at most 1.
 
+* `hS`, `hr`: `S.Ok`; `0 ≤ r`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 * `r`: the rate (implicit), with `hr`: it is not negative
 * `a`: the plan
@@ -95,6 +99,7 @@ theorem Ok.disc_le_one (hS : S.Ok) (hr : 0 ≤ r) (a : S.Opt) (B : Set S.Out) :
 /-- the discounted laws have densities, and the least measure above all of them has the supremum of
 countably many of these densities as its density.
 
+* `hS`, `hr`: `S.Ok`; `0 ≤ r`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 * `r`: the rate (implicit), with `hr`: it is not negative
 
@@ -118,6 +123,7 @@ theorem Ok.exists_density (hS : S.Ok) (hr : 0 ≤ r) :
 /-- **The count is the supremum over all finite descriptions**, in terms of what each set adds
 (`cellTerm`).
 
+* `hS`, `hζ`, `hr`: `S.Ok`; `1 ≤ ζ`; `0 ≤ r`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 * `ζ`: the exponent (implicit), with `hζ`: it is at least 1
 * `r`: the rate (implicit), with `hr`: it is not negative
@@ -150,6 +156,7 @@ theorem Ok.value_eq_cells (hS : S.Ok) (hζ : 1 ≤ ζ) (hr : 0 ≤ r) :
 
 /-- a finite description of which something can be reached is a prospect with its laws.
 
+* `hS`, `hT`: `S.Ok`; `S.Cells T`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 * `T`: the sets (implicit), with `hT`: they are a finite description of which something can be
   reached
@@ -188,6 +195,7 @@ theorem Ok.seen (hS : S.Ok) {T : Finset (Set S.Out)} (hT : S.Cells T) : (S.seen 
 
 /-- the count of a finite description is the sum of what its sets add.
 
+* `hS`, `hT`, `hζ`, `hr`: `S.Ok`; `S.Cells T`; `0 < ζ`; `0 ≤ r`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 * `T`: the sets (implicit), with `hT`: they are a finite description of which something can be
   reached
@@ -214,6 +222,7 @@ theorem Ok.ofReal_value_seen (hS : S.Ok) {T : Finset (Set S.Out)} (hT : S.Cells 
 
 /-- every wide prospect has a finite description of which something can be reached.
 
+* `hS`: `S.Ok`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 
 The result is the existence of the sets. -/
@@ -242,6 +251,7 @@ theorem Ok.exists_cells (hS : S.Ok) : ∃ T, S.Cells T := by
 
 /-- **The count of a wide prospect is the supremum of the counts of its finite descriptions.**
 
+* `hS`, `hζ`, `hr`: `S.Ok`; `1 ≤ ζ`; `0 ≤ r`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 * `ζ`: the exponent (implicit), with `hζ`: it is at least 1
 * `r`: the rate (implicit), with `hr`: it is not negative
@@ -271,6 +281,7 @@ theorem Ok.value_eq (hS : S.Ok) (hζ : 1 ≤ ζ) (hr : 0 ≤ r) :
 
 /-- the power in a prospect, written with the logarithm for extended reals.
 
+* `hζ`, `hr`, `hP`: `0 < ζ`; `0 ≤ r`; `P.Ok`
 * `ζ`: the exponent (implicit), with `hζ`: it is positive
 * `r`: the rate (implicit), with `hr`: it is not negative
 * `P`: the prospect (implicit), with `hP`: its laws
@@ -288,6 +299,7 @@ theorem coe_prospectPower (hζ : 0 < ζ) (hr : 0 ≤ r) {P : Prospect} (hP : P.O
 
 /-- **The power in a wide prospect is the supremum of the powers in its finite descriptions.**
 
+* `hS`, `hζ`, `hr`: `S.Ok`; `1 ≤ ζ`; `0 ≤ r`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 * `ζ`: the exponent (implicit), with `hζ`: it is at least 1
 * `r`: the rate (implicit), with `hr`: it is not negative
@@ -316,10 +328,14 @@ namespace Prospect
 
 variable {S : Prospect}
 
-/-- the outcomes of a prospect, read as a wide prospect, are finitely many -/
+/-- the outcomes of a prospect, read as a wide prospect, are finitely many
+
+* `S`: a prospect -/
 instance (S : Prospect) : Fintype S.wide.Out := S.fin
 
-/-- all sets of them can be told apart -/
+/-- all sets of them can be told apart
+
+* `S`: a prospect -/
 instance (S : Prospect) : DiscreteMeasurableSpace S.wide.Out := ⟨fun _ => trivial⟩
 
 /-- the integral over the volume of finitely many outcomes is a sum.
@@ -338,6 +354,7 @@ theorem lintegral_wide_vol (S : Prospect) (g : S.wide.Out → ℝ≥0∞) :
 /-- the integral over the law of a plan with finitely many outcomes is a sum of integrals over the
 time.
 
+* `hg`: `Measurable g`
 * `S`: the prospect
 * `a`: the plan
 * `g`: the integrand, with `hg`: it is measurable
@@ -365,6 +382,7 @@ theorem wide_vol_apply (S : Prospect) (B : Set S.wide.Out) :
 
 /-- the chance that the outcome is in a set and the time in another one.
 
+* `hD`: `MeasurableSet D`
 * `S`: the prospect
 * `a`: the plan
 * `B`: the set of outcomes
@@ -411,6 +429,7 @@ theorem disc_wide (S : Prospect) (r : ℝ) (a : S.Opt) (B : Set S.wide.Out) :
 
 /-- **A prospect with its laws is a wide prospect with its laws.**
 
+* `hS`: `S.Ok`
 * `S`: the prospect (implicit), with `hS`: its laws
 
 The result is the conjunction of the laws. -/
@@ -451,6 +470,7 @@ theorem Ok.wide (hS : S.Ok) : S.wide.Ok where
 /-- for finitely many outcomes the least measure above the discounted laws of all plans has the best
 discounted chance of each outcome, divided by its volume, as the density.
 
+* `hS`: `S.Ok`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `r`: the rate
 
@@ -499,6 +519,7 @@ theorem Ok.top_wide (hS : S.Ok) (r : ℝ) : S.wide.top r =
 
 /-- **For finitely many outcomes the count is the one of prospects.**
 
+* `hS`, `hζ`, `hr`: `S.Ok`; `0 < ζ`; `0 ≤ r`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `ζ`: the exponent (implicit), with `hζ`: it is positive
 * `r`: the rate (implicit), with `hr`: it is not negative
@@ -529,6 +550,7 @@ end Prospect
 
 /-- **For finitely many outcomes the metric is the one of prospects.**
 
+* `hζ`, `hr`, `hS`: `0 < ζ`; `0 ≤ r`; `S.Ok`
 * `ζ`: the exponent (implicit), with `hζ`: it is positive
 * `r`: the rate (implicit), with `hr`: it is not negative
 * `S`: the prospect (implicit), with `hS`: its laws
@@ -544,6 +566,7 @@ theorem widePower_wide (hζ : 0 < ζ) (hr : 0 ≤ r) {S : Prospect} (hS : S.Ok) 
 
 /-- **The metric meets the axioms.**
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
 * `ζ`: the exponent (implicit), with `hζ`: it is at least 1
 * `r`: the rate (implicit), with `hr`: it is not negative
 
@@ -559,6 +582,8 @@ theorem wide_axioms (hζ : 1 ≤ ζ) (hr : 0 ≤ r) : WideAxioms (widePower ζ r
 
 /-- a metric that meets the axioms, on a prospect with finitely many outcomes, from its real value.
 
+* `hY`, `h`, `hS`: `GoalFree.WideAxioms Y`; `∀ (S : GoalFree.Prospect), S.Ok → (Y S.wide).toReal = X
+  S`; `S.Ok`
 * `Y`: the metric (implicit), with `hY`: the axioms
 * `X`: the real values on prospects (implicit), with `h`: they are those of `Y`
 * `S`: the prospect (implicit), with `hS`: its laws

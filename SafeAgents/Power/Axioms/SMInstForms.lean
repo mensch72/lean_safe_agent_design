@@ -167,6 +167,7 @@ theorem SMTPAtStep.ev {P : PPObject ℝ} {T : TPObject ℝ} {qs : List (ℝ × �
 
 /-- **The durations of a step play are `≥ 0`.**
 
+* `p`: a pair of numbers
 * `P`, `T`: the objects over ℝ (implicit)
 * `qs`, `y`, `v`: the pairs, the last value and the value of T (implicit)
 * `h`: `SMTPAtStep P T qs y v`

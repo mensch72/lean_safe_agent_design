@@ -54,6 +54,7 @@ theorem sections_mapIdx_map (g : ℕ → A → B) (ls : List (List A)) :
 
 /-- a member of the sections takes its member at each position from the list there.
 
+* `as`: a list of actions
 * `S`: the positions' data
 * `A`: the members
 * `opts`: the list of each datum
@@ -274,6 +275,8 @@ theorem mass_seqLaw_prodEvent [CommSemiring K] (ds : List (FinDist K Ω)) (cs : 
 
 /-- three lists combined position by position, in two groupings.
 
+* `as`, `bs`: a list
+* `cs`: an element of `List γ`
 * `α`, `β`, `γ`: the members of the three lists
 * `δ`, `ε`: the intermediate and the final values
 * `f`: the outer function

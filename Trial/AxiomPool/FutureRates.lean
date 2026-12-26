@@ -63,6 +63,9 @@ def AxiomFutureEquity (D : ℝ) (fair : ℝ → ℝ → Prop) (L : LongMetric) :
 
 /-- a present stay and one later situation, first over the humans.
 
+* `S`: the situations (implicit)
+* `d`: a number (implicit)
+* `hd`: `0 ≤ d`
 * `p`, `m`: the numbers and the population; `d`, `hd`: the duration (implicit), not negative
 * `s`, `u`: the present and the later situation
 
@@ -79,6 +82,10 @@ theorem htc_stays (p : Exps) (m : Population (S → ℝ)) {d : ℝ} (hd : 0 ≤ 
 
 /-- the axiom on the future for one human, in numbers.
 
+* `L`: a long-term power metric (implicit)
+* `D`: the longest present stay (implicit)
+* `hL`, `hD`, `ha`, `ha'`: `Pool.OneLife p L`; `0 ≤ D`; `0 < a`; `0 < a'`
+* `h1`, `h2`: `a' ≤ b'`; `b' ≤ b`
 * `p`: the numbers (implicit); `hL`: `OneLife`; `D`, `hD`: the duration (implicit), not negative
 * `fair`, `h`: the trades that count (implicit), and the axiom
 * `a`, `a'`, `b`, `b'`: `2^(−η x)` for the present and the later power `x`, before and after the
@@ -126,6 +133,8 @@ theorem OneLife.future {p : Exps} (hL : OneLife p L) {D : ℝ} (hD : 0 ≤ D) {f
 /-- **When no order can meet the axioms on the future.** For one human all three orders agree, and
 the axiom needs a present stay that is short enough.
 
+* `L`: a long-term power metric (implicit)
+* `hL`: `Pool.OneLife p L`
 * `p`: the numbers (implicit); `hL`: `OneLife`, which holds for all three orders
 * `D`, `hD`: the longest present stay (implicit), not negative
 
@@ -181,6 +190,8 @@ theorem OneLife.future_only {p : Exps} (hL : OneLife p L) {D : ℝ} (hD : 0 ≤ 
 /-- **The metric of the published note, and `humansTimeChance` with any `θ`, and equity for the
 future**: the bounds are exact.
 
+* `D`: the longest present stay (implicit)
+* `hD`: `0 ≤ D`
 * `p`: the numbers; `D`, `hD`: the longest present stay (implicit), not negative
 
 The result: with "at most the gain is given up" the axiom holds exactly if `1/2 ≤ e^(−r D)`; with a
@@ -274,6 +285,8 @@ noncomputable def ownRates (p : Exps) : RatedMetric := fun _ μ m =>
 not matter without them. So the metric of the published note meets the axiom for every set of rates
 (`htc_prefix_times`).
 
+* `L`: a long-term power metric (implicit)
+* `R`: the rates that occur
 * `hL`: `AxiomPrefix L`; `R`: the rates that occur
 
 The result is the axiom. -/
@@ -282,6 +295,8 @@ theorem oneRate_prefix (hL : AxiomPrefix L) (R : Set ℝ) : AxiomPrefixRates R (
 
 /-- the numbers with another rate.
 
+* `r`: a number
+* `hr`: `0 < r`
 * `p`: the numbers; `r`, `hr`: the new rate, positive
 
 The result is the numbers with this rate. -/

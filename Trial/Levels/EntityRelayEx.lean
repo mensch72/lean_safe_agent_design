@@ -44,7 +44,9 @@ abbrev One : Responsibility.Sig :=
   { Y := Unit, ys := [()], mem_ys := by decide, act := fun _ => .sum (.fin 1) (.fin 1) }
 
 /-- how a pair of choices is carried out: the first member chooses, then the second, who does not
-know the choice of the first. Its argument is the label. The result is the relay. -/
+know the choice of the first. Its argument is the label. The result is the relay.
+
+* `y`: an element of `Entity.Match.One.Y` -/
 def both : ∀ y : One.Y, Relay Two (One.Act y) := fun _ =>
   .move (0 : Fin 2) fun a : Fin 2 => .move (1 : Fin 2) fun b : Fin 2 =>
     .done (if a = 0 then Sum.inl b else Sum.inr b)
@@ -106,7 +108,9 @@ open StartCoin
 
 /-- how the moves of the player that sees the coin are carried out: both information sets at which
 it names a side lie in the one of the member that does not see it. Its argument is the label of the
-player. The result is the relay: one move each. -/
+player. The result is the relay: one move each.
+
+* `y`: an element of `Entity.StartCoin.Sg.Y` -/
 def hidden : ∀ y : Sg.Y, Relay Sg (Sg.Act y) := fun y =>
   .move ((![0, 1, 1] : Fin 3 → Fin 3) y) fun a : Fin 2 => .done a
 

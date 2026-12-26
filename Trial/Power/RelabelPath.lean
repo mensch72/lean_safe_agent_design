@@ -32,6 +32,7 @@ variable {ρ : S.Relabelling S'} {f : X ≃ X'} {G : EventGameForm S X K D}
 
 /-- **the law of one move is carried entry by entry**.
 
+* `hσ`: `StatePolicy.RelabelledAlong ρ f σ σ'`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states, the scalars and the laws of waiting
   times
 * `[Semiring K]`: the scalars form a semiring
@@ -60,6 +61,9 @@ theorem moveLaw_map [Semiring K] (h : G.RelabelledAlong ρ f G') {σ : StatePoli
 
 /-- **the law of the histories, cut after `n` moves, is carried entry by entry**.
 
+* `n`: the number of steps after which the play is cut
+* `x`: the start state
+* `hσ`: `StatePolicy.RelabelledAlong ρ f σ σ'`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states, the scalars and the laws of waiting
   times
 * `[Semiring K]`: the scalars form a semiring
@@ -89,6 +93,7 @@ theorem pathLaw_map [Semiring K] (h : G.RelabelledAlong ρ f G') {σ : StatePoli
 /-- **the law of the histories is carried entry by entry**: `pathLaw_map` at the rank of the
 start state, which the relabelling keeps.
 
+* `hσ`: `StatePolicy.RelabelledAlong ρ f σ σ'`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states, the scalars and the laws of waiting
   times
 * `[Semiring K]`: the scalars form a semiring
@@ -111,6 +116,7 @@ theorem pathLawFrom_map [Semiring K] (h : G.RelabelledAlong ρ f G') {σ : State
 
 /-- **a move is carried to a move**.
 
+* `hm`: `G.IsMove m`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states, the scalars and the laws of waiting
   times
 * `[Zero K]`: the weight 0
@@ -136,6 +142,8 @@ theorem isMove_map [Zero K] (h : G.RelabelledAlong ρ f G') {m : Move S X} (hm :
 
 /-- **a history is carried to a history**.
 
+* `x`: the start state
+* `hist`: the history
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states, the scalars and the laws of waiting
   times
 * `[Zero K]`: the weight 0
@@ -197,6 +205,7 @@ theorem startSeq_map (h : G.RelabelledAlong ρ f G') (x : X) (hist : List (Move 
 targets that agree at a state and its image, the first time of the target along the image of a
 history is that along the history.
 
+* `ht`, `hg`: `∀ (x : X), t' (f x) = t x`; `∀ (x : X), g' (f x) = g x`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states, the scalars and the laws of waiting
   times
 * `[Sub K]`: the subtraction of times
@@ -220,6 +229,7 @@ theorem hitTimeIn_map [Sub K] (h : G.RelabelledAlong ρ f G') {t : X → K} {t' 
 
 /-- **the hitting time of a target is carried**, for integer times (the Tick domain).
 
+* `ht`, `hg`: `∀ (x : X), t' (f x) = t x`; `∀ (x : X), g' (f x) = g x`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states, the scalars and the laws of waiting
   times
 * `ρ`, `f`, `G`, `G'`: the relabelling of the signatures, the bijection of the states and the two
@@ -248,6 +258,8 @@ end EventGameForm.RelabelledAlong
 nobody's goal is conditioned on, in the relabelled model, is the one of the first model,
 relabelled.
 
+* `hH`, `hG`, `hπ`: `HumanModel.RelabelledAlong ρ γ α f H H'`; `EventGameForm.RelabelledAlong ρ f G
+  G'`; `Profile.RelabelledAlong ρ π π'`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states, the scalars and the laws of waiting
   times
 * `Γ`, `Γ'`, `A`, `A'`: the goal labels and the aims

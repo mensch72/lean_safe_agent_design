@@ -124,6 +124,14 @@ theorem famCond_scale {f g : ℝ → ℝ} {b : CountAxiom} (h1 : b = .theEnd →
 
 /-- **Another reading of the laws**: the conditions of the axioms with `f = g = id`.
 
+* `h6`: `b = CountAxiom.unit → B (Meas.pure 0) = 1`
+* `h1`: `b = CountAxiom.flat → ∀ (μ ν : Meas ℝ ℝ), IsWaitLaw μ → IsWaitLaw ν → B (waitConv μ ν) = B
+  μ * B ν`
+* `h2`: `b = CountAxiom.longer → WholeCount.FamCond id id α α B CountAxiom.longer`
+* `h3`: `b = CountAxiom.someWait → WholeCount.FamCond id id α α B CountAxiom.someWait`
+* `h4`: `b = CountAxiom.exchange → WholeCount.FamCond id id α α B CountAxiom.exchange`
+* `h5`: `b = CountAxiom.likelier → WholeCount.FamCond id id α α B CountAxiom.likelier`
+* `h7`: `b = CountAxiom.split → WholeCount.FamCond id id α α B CountAxiom.split`
 * `α`, `B`: as in `famCount` (implicit)
 * `b`: the axiom (implicit)
 * `h1` to `h7`: the conditions on `B`, each for the axiom that needs it
@@ -161,6 +169,7 @@ theorem capRead_one_now (c : ℝ) : capRead 1 0 (c • Meas.pure 0) = c := by
 
 /-- the empty list has no waypoint.
 
+* `e`: data about a waypoint
 * `P`: a property (implicit)
 
 The result is that every waypoint of the empty list has it. -/

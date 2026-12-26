@@ -32,6 +32,7 @@ variable {Ω Ω' : Type} [Fintype Ω] [Fintype Ω']
 /-- **the ranking of menus tells the volumes of the goals**: two systems of volumes that rank all
 menus alike are proportional.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric, for each system of volumes
 
@@ -54,6 +55,8 @@ def Menu.rename (π : Equiv.Perm Ω) (M : Menu Ω) : Menu Ω where
 
 /-- **names of outcomes do not count**: outcomes of equal volume and time can swap their names.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `t`: a number for each outcome
 * `Ω`: the outcomes (implicit), finitely many
 * `w`: the volumes, `t`: the discount factors
 * `X`: the metric of menus
@@ -104,6 +107,11 @@ def AxiomProductJoint (X : MenuMetric) : Prop := ∀ (Ω Ω' : Type) [Fintype Ω
 
 /-- the count of a menu with a sure outcome and a lottery between it and another one.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `t`: a number for each outcome (implicit)
+* `hζ`, `ht`, `hxy`, `h0`: `0 < ζ`; `∀ (y : Ω), 0 ≤ t y`; `x ≠ y`; `0 ≤ s`
+* `h1`: `s ≤ 1`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, `t`: the discount factors, with `ht`: not negative
 * `x`, `y`: the sure outcome and the other one, with `hxy`: they differ
@@ -128,6 +136,8 @@ theorem count_between {ζ : ℝ} (hζ : 0 < ζ) (w : Ω → ℝ) {t : Ω → ℝ
 /-- **the ranking of the note's metric tells the volumes exactly if `ζ ≠ 1`**, up to a common
 factor. For `ζ = 1` the volumes drop out of the count.
 
+* `[Fintype Ω]`, `[Nontrivial Ω]`: `Ω` is finite; `Ω` has at least two elements
+* `hζ`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < t y ∧ t y ≤ 1`
 * `Ω`: the outcomes, at least two
 * `ζ`: the exponent, with `hζ`: positive
 * `t`: the discount factors, with `ht`: positive and at most 1
@@ -204,6 +214,9 @@ theorem note_reveals_iff [Nontrivial Ω] {ζ : ℝ} (hζ : 0 < ζ) {t : Ω → �
 
 /-- after a renaming the options are still probability laws.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `π`: the renaming
 * `M`: the menu, with `hM`: its options are probability laws
 
@@ -213,6 +226,10 @@ theorem ok_rename (π : Equiv.Perm Ω) {M : Menu Ω} (hM : M.Ok) : (M.rename π)
 
 /-- to rename the outcomes is, for the count, to move the volumes and times the other way.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `t`: a number for each outcome (implicit)
+* `ht`, `hM`: `∀ (y : Ω), 0 ≤ t y`; `M.Ok`
 * `ζ`: the exponent
 * `w`: the volumes, `t`: the discount factors, with `ht`: not negative
 * `π`: the renaming
@@ -232,6 +249,9 @@ theorem count_rename (ζ : ℝ) (w : Ω → ℝ) {t : Ω → ℝ} (ht : ∀ y, 0
 /-- **a renaming changes no power of the note exactly if it keeps the weights of the outcomes**,
 while the volumes and times stay where they are.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y ∧ t y ≤ 1`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: between 0 and 1
@@ -259,6 +279,9 @@ theorem note_rename_iff {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ y
 
 /-- **outcomes of equal volume and time can swap names** for the note's metric.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y ∧ t y ≤ 1`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: between 0 and 1
@@ -284,6 +307,9 @@ theorem oneOutcome_notNeutral :
 
 /-- **the count for two unrelated situations is the product of the counts.**
 
+* `Ω`, `Ω'`: the outcomes, the outcomes (implicit)
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hG`, `hG'`, `hM`, `hL`: `G.Ok`; `G'.Ok`; `M.Ok`; `L.Ok`
 * `ζ`: the exponent
 * `G`, `G'`: the goals of the two, with `hG`, `hG'`: proper families
 * `M`, `L`: the menus of the two, with `hM`, `hL`: their options are probability laws
@@ -319,6 +345,7 @@ theorem goals_product (ζ : ℝ) : AxiomProduct fun _ _ G M => goalPower ζ G M 
 /-- **if only joint waypoints count, the note's power does not add up**: with one sure waypoint in
 each situation there are two ways to go on in each, but only two in the pair.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the negation. -/

@@ -42,6 +42,8 @@ variable {S : Responsibility.Sig} {I O K : Type} [DecidableEq I] [Field K] [Line
 
 /-- **Each of the acts on a way takes its greatest risk in the given scenario.**
 
+* `[DecidableEq I]`, `[Field K]`, `[LinearOrder K]`, `[DecidablePred ε]`: equality in `I` can be
+  decided; `K` is a field; `K` is linearly ordered; it can be decided whether `ε` holds
 * `S`, `I`, `O`, `K`, `ag`, `G`, `ε`, `τ`: as in `least`
 * `T`: the whole tree of the members
 * `A`: the acts of the player (implicit)
@@ -62,6 +64,10 @@ def Relay.Way.Attains (T : GTree S O K) (τ : Responsibility.Profile S) {A : Typ
 /-- **Along the moves that carry out an act the least likelihood rises by at most the sum of their
 risks**, and by the sum exactly if each act takes its greatest risk in this scenario.
 
+* `[DecidableEq I]`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidablePred ε]`:
+  equality in `I` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly; it can be decided whether `ε` holds
+* `w`: a way through the move
 * `S`, `I`, `O`, `K`, `ag`, `G`, `ε`, `τ`: as in `least`
 * `T`: the whole tree of the members (implicit)
 * `A`: the acts of the player (implicit)
@@ -110,6 +116,7 @@ variable {S S' : Responsibility.Sig} {O O' K I I' : Type} [DecidableEq I] [Decid
 omit [DecidableEq I] [DecidableEq I'] [Field K] [LinearOrder K] [IsStrictOrderedRing K] in
 /-- the condition on the plans holds in every part of the tree.
 
+* `h`: `Entity.Under t T`
 * `S`, `S'`, `O'`, `K`, `c`: the labels of the two models, the outcomes, the scalars and how the
   acts are carried out (implicit)
 * `t`, `T`: a tree and the whole tree (implicit), `h`: the first is a part of the second
@@ -124,6 +131,11 @@ theorem Covers.under {t T : GTree S' O' K} (hc : Covers c T) (h : Under t T) : C
 /-- **In a scenario the members can reach the least likelihood that the player can reach**, if every
 plan of the player is what some plans of its members amount to.
 
+* `[DecidableEq I]`, `[DecidableEq I']`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`,
+  `[DecidablePred ε]`: equality in `I` can be decided; equality in `I'` can be decided; `K` is a
+  field; `K` is linearly ordered; sums and products in `K` respect the order strictly; it can be
+  decided whether `ε` holds
+* `h`, `hc`: `Entity.OwnersFit c ag G ag' C`; `Entity.Covers c t`
 * `S`, `S'`, `O`, `O'`, `K`, `I`, `I'`, `ag`, `G`, `ag'`, `C`: the labels, the outcomes, the
   scalars, the players, the owners and the groups of the two models (implicit)
 * `c`: how the acts are carried out (implicit), `h`: the owners fit
@@ -146,6 +158,7 @@ theorem least_carried (h : OwnersFit c ag G ag' C) (g : O' → O) (ε : Responsi
 omit [DecidableEq I] [DecidableEq I'] [Field K] [LinearOrder K] [IsStrictOrderedRing K] in
 /-- what follows the members' moves on a way.
 
+* `w`: a way through the move
 * `S`, `O`, `K`, `S'`: the labels, the outcomes and the scalars (implicit)
 * `A`: the acts of the player (implicit)
 * `u`: what follows each act of the player
@@ -162,6 +175,9 @@ theorem Relay.Way.subtree_path {A : Type} (u : A → GTree S O K) {m : Relay S A
 omit [DecidableEq I] [DecidableEq I'] [Field K] [LinearOrder K] [IsStrictOrderedRing K] in
 /-- what follows a position in the tree of the members.
 
+* `ways`: a way to carry out every act
+* `t`: the second tree (implicit)
+* `q`: a path in the tree
 * `S`, `S'`, `O`, `O'`, `K`, `c`: as in `least_carried` (implicit)
 * `g`: the outcomes of the finer model, `ways`: a way to carry out every act
 * the unnamed arguments: a tree of the coarser model (implicit) and a position
@@ -183,6 +199,10 @@ theorem subtree_play (g : O' → O) (ways : ∀ y b, (c y).Way b) :
 omit [Field K] [LinearOrder K] [IsStrictOrderedRing K] in
 /-- the labels of the group's acts on a play are the group's and occur in the tree.
 
+* `[DecidableEq I]`: equality in `I` can be decided
+* `t`: the tree (implicit)
+* `p`: a path in the tree (implicit)
+* `x`: an element of `(y : S.Y) × S.Act y`
 * `S`, `O`, `K`, `I`, `ag`, `G`: the labels, the outcomes, the scalars, the players, the owners and
   the group (implicit)
 * the unnamed arguments: a tree (implicit), a position (implicit) and an act on the way to it
@@ -215,6 +235,8 @@ theorem of_mem_gHist : ∀ {t : GTree S O K} {p : Path t} {x : Σ y : S.Y, S.Act
 /-- **One scenario for all**: there are a node with the label of the player's act and a scenario in
 which each of the members' acts that carry it out takes its greatest risk.
 
+* `[DecidableEq I]`, `[Field K]`, `[LinearOrder K]`, `[DecidablePred ε]`: equality in `I` can be
+  decided; `K` is a field; `K` is linearly ordered; it can be decided whether `ε` holds
 * `S`, `S'`, `O`, `O'`, `K`, `I`: as in `least_carried` (implicit)
 * `c`, `g`: how the acts are carried out, and the outcomes of the finer model
 * `ag`, `G`, `ε`: the owners, the group and the undesired outcomes in the finer model
@@ -234,6 +256,12 @@ def OneScenario (c : ∀ y, Relay S (S'.Act y)) (g : O' → O) (ag : Responsibil
 /-- **The risk of an act of the player is at most the sum of the risks of the acts that carry it
 out**, and the two are equal exactly if one scenario shows the greatest risk of each of them.
 
+* `[DecidableEq I]`, `[DecidableEq I']`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`,
+  `[DecidablePred ε]`: equality in `I` can be decided; equality in `I'` can be decided; `K` is a
+  field; `K` is linearly ordered; sums and products in `K` respect the order strictly; it can be
+  decided whether `ε` holds
+* `hc`: the members cover the plans in the whole tree
+* `hT`, `hx`, `ho`: `T.WF`; `ag' x.fst ∈ C`; `Responsibility.Occ x.fst T`
 * `S`, `S'`, `O`, `O'`, `K`, `I`, `I'`, `c`, `ag`, `G`, `ag'`, `C`, `h`, `g`, `ε`: as in
   `least_carried`
 * `ways`: a way to carry out every act
@@ -295,6 +323,10 @@ theorem riskOf_le (h : OwnersFit c ag G ag' C) (g : O' → O) (ε : Responsibili
 omit [IsStrictOrderedRing K] in
 /-- a sum of smaller terms, each in place of several.
 
+* `α`, `β`: the points, the points of the lists (implicit)
+* `[Field K]`, `[LinearOrder K]`, `[IsOrderedAddMonoid K]`: `K` is a field; `K` is linearly ordered;
+  sums in `K` respect the order
+* `h`: `∀ x ∈ l, F x ≤ (List.map k (f x)).sum`
 * `K`: the scalars (implicit), `α`, `β`: the indices (implicit)
 * `F`, `f`, `k`: the smaller terms, what stands for each of them, and the terms there
 * `l`: a list of indices, `h`: each smaller term is at most the sum of what stands for it
@@ -318,6 +350,12 @@ theorem sum_le_flatMap [IsOrderedAddMonoid K] {α β : Type} (F : α → K) (f :
 tree, any number of moves in place of one and any number of members, if every plan of the player is
 what some plans of its members amount to.
 
+* `[DecidableEq I]`, `[DecidableEq I']`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`,
+  `[DecidablePred ε]`: equality in `I` can be decided; equality in `I'` can be decided; `K` is a
+  field; `K` is linearly ordered; sums and products in `K` respect the order strictly; it can be
+  decided whether `ε` holds
+* `hc`: the members cover the plans in the whole tree
+* `hT`: `T.WF`
 * `S`, `S'`, `O`, `O'`, `K`, `I`, `I'`, `c`, `ag`, `G`, `ag'`, `C`, `h`, `g`, `ε`: as in
   `least_carried`
 * `ways`: a way to carry out every act: on the play of the members the acts are carried out so
@@ -339,6 +377,10 @@ theorem degree_carried_le (h : OwnersFit c ag G ag' C) (g : O' → O) (ε : Resp
 play one node and one scenario show the greatest risk of each of the members' acts that carry it
 out.
 
+* `[DecidableEq I]`, `[DecidableEq I']`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`,
+  `[DecidablePred ε]`: equality in `I` can be decided; equality in `I'` can be decided; `K` is a
+  field; `K` is linearly ordered; sums and products in `K` respect the order strictly; it can be
+  decided whether `ε` holds
 * `S`, `S'`, `O`, `O'`, `K`, `I`, `I'`, `c`, `ag`, `G`, `ag'`, `C`, `h`, `g`, `ε`, `ways`, `T`,
   `hc`, `hT`, `q`: as in `degree_carried_le`
 

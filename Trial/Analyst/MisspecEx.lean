@@ -42,11 +42,15 @@ def sig (N : ℕ) : GameSig where
 
 * `N`: there are `N + 1` rooms -/
 inductive St (N : ℕ)
-  /-- at most `i` events are to come -/
+  /-- at most `i` events are to come
+
+  * `i`: the events to go after the move -/
   | go (i : ℕ)
   /-- the dead end -/
   | fail
-  /-- the room `g` -/
+  /-- the room `g`
+
+  * `g`: the goal label -/
   | cell (g : Fin (N + 1))
   deriving DecidableEq
 
@@ -102,6 +106,7 @@ variable {N : ℕ} {s f : ℚ}
 
 /-- every member of the family with probabilities `s`, `f` is well formed
 
+* `hs`, `hf`, `h`: `0 ≤ s`; `0 ≤ f`; `s + f ≤ 1`
 * `N`: there are `N + 1` rooms
 * `s`, `f`: the parameters, with `hs`, `hf`, `h`: non-negative, of sum at most one -/
 theorem game_wf (hs : 0 ≤ s) (hf : 0 ≤ f) (h : s + f ≤ 1) : (game N s f).WF where
@@ -156,6 +161,7 @@ theorem moveLaw_expect (g : Fin (N + 1)) (i : ℕ) (F : Move (sig N) (St N) → 
 
 /-- **the capability in the family**: with `n` events to go it is `val q s f n`
 
+* `hs`, `hf`, `h`: `0 ≤ s`; `0 ≤ f`; `s + f ≤ 1`
 * `N`: there are `N + 1` rooms
 * `s`, `f`: the parameters, with `hs`, `hf`, `h`: non-negative, of sum at most one
 * `q`: the discount factor of one event
@@ -188,6 +194,8 @@ theorem gac_go (hs : 0 ≤ s) (hf : 0 ≤ f) (h : s + f ≤ 1) (q : ℚ) (g : Fi
 
 /-- any two members of the family can be compared along the identity
 
+* `hs`, `hf`, `h`, `hs'`: `0 ≤ s`; `0 ≤ f`; `s + f ≤ 1`; `0 ≤ s'`
+* `hf'`, `h'`, `hq0`, `hq1`: `0 ≤ f'`; `s' + f' ≤ 1`; `0 ≤ q`; `q ≤ 1`
 * `N`: there are `N + 1` rooms
 * `s`, `f`, `s'`, `f'`: the parameters of reality and of the model, with `hs`, `hf`, `h` and `hs'`,
   `hf'`, `h'`: non-negative, of sum at most one
@@ -232,6 +240,7 @@ theorem misLand_eq (s f s' f' : ℚ) (i : ℕ) (a : Fin (N + 1)) :
 
 /-- the number per move of the chain is `ε`
 
+* `hε`: `0 ≤ ε`
 * `N`: there are `N + 1` rooms
 * `ε`: the probability of success in the model, with `hε`: `0 ≤ ε`; in reality it is 0
 * `i`, `a`: the events to go after the move, and the action -/
@@ -265,6 +274,7 @@ theorem val_zero (q f : ℚ) (n : ℕ) : val q 0 f n = 0 := by
 `errBound q ε n`, for every discount factor, every misspecification `ε` per move and every number
 of events.
 
+* `hε0`, `hε1`: `0 ≤ ε`; `ε ≤ 1`
 * `N`: there are `N + 1` rooms
 * `ε`: the misspecification per move (`misLand_chain`), with `hε0`, `hε1`: it lies in `[0, 1]`
 * `q`: the discount factor of one event
@@ -280,6 +290,7 @@ theorem chain_error {ε : ℚ} (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1) (q : ℚ) (g 
 /-- **the order `n ε` is right**: without discounting the error lies between `n ε (1 - n ε)` and
 `n ε`, so it is `n ε` up to terms of second order.
 
+* `hε0`, `hε1`: `0 ≤ ε`; `ε ≤ 1`
 * `ε`: the misspecification per event, with `hε0`, `hε1`: it lies in `[0, 1]`
 * `n`: the number of events -/
 theorem chain_error_ge {ε : ℚ} (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1) (n : ℕ) :
@@ -301,6 +312,7 @@ theorem chain_error_ge {ε : ℚ} (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1) (n : ℕ) 
 `q ε (1 - r^n) / (1 - r)` for `r = q (1 - ε)`; for large `n` this tends to
 `q ε / (1 - q + q ε)`, which is `q ε / (1 - q)` up to terms of second order in `ε`.
 
+* `h`: `q * (1 - ε) ≠ 1`
 * `q`, `ε`: the discount factor and the misspecification, with `h`: `q (1 - ε) ≠ 1`
 * `n`: the number of events -/
 theorem chain_error_disc {q ε : ℚ} (h : q * (1 - ε) ≠ 1) (n : ℕ) :
@@ -312,6 +324,7 @@ theorem chain_error_disc {q ε : ℚ} (h : q * (1 - ε) ≠ 1) (n : ℕ) :
 reality it leads to the dead end with probability `ε`; the count of the `N + 1` goals is wrong by
 exactly `(N + 1) (1 - (1 - ε)^ζ)`, with one event to go and no discounting.
 
+* `hε0`, `hε1`: `0 ≤ ε`; `ε ≤ 1`
 * `N`: there are `N + 1` rooms and goal labels
 * `ε`: the misspecification, with `hε0`, `hε1`: it lies in `[0, 1]`
 * `ζ`: the exponent of the count -/

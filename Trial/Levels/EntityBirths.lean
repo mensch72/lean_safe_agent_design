@@ -73,6 +73,7 @@ def edgeFlow (S : Type) : Flow S where
 open Classical in
 /-- the course of events with one step, after the time 1.
 
+* `h`: `s ≠ u`
 * `S`: the situations (implicit)
 * `s`, `u`: from where to where, `h`: they differ
 
@@ -90,6 +91,8 @@ noncomputable def stepFlow (s u : S) (h : s ≠ u) : Flow S where
 /-- **When one life lives for a group**: exactly if at every situation, as seen from every
 evaluation, it adds as much powerlessness as the members who are counted.
 
+* `l`: an element of `Births.Life S`
+* `hm`, `hN`: `Lives.PosNumbers m`; `0 < N`
 * `S`: the situations (implicit)
 * `p`, `w`: the parameters and who is counted
 * `m`: the group (implicit), `hm`: all numbers are positive
@@ -149,6 +152,7 @@ noncomputable def aliveAt (m : Population (Life S)) (u : S) : Population ℝ :=
 
 /-- under rule (B) the sum is that over those alive.
 
+* `m`: an element of `Lives.Population (Births.Life S)`
 * `S`: the situations (implicit)
 * `p`: the parameters, `m`: the group
 * `s`, `u`: the situation of the evaluation and that of the sum
@@ -170,6 +174,7 @@ theorem counted_there (p : LongPar) (m : Population (Life S)) (s u : S) :
 
 /-- under rule (A) the sum is that over all members.
 
+* `m`: an element of `Lives.Population (Births.Life S)`
 * `S`: the situations (implicit)
 * `p`: the parameters, `m`: the group
 * `s`, `u`: the situation of the evaluation and that of the sum
@@ -181,6 +186,7 @@ theorem counted_all (p : LongPar) (m : Population (Life S)) (s u : S) :
 
 /-- the numbers of those alive are positive.
 
+* `hm`: `Lives.PosNumbers m`
 * `S`: the situations (implicit)
 * `m`: the group (implicit), `hm`: all numbers are positive
 * `u`: the situation
@@ -206,6 +212,8 @@ noncomputable def groupLife (ξ N : ℝ) (m : Population (Life S)) : Life S :=
 
 /-- what one player adds under rule (B).
 
+* `N`: a number
+* `l`: an element of `Births.Life S`
 * `S`: the situations (implicit)
 * `p`: the parameters, `N`: the number of humans, `l`: the life
 * `s`, `u`: the situation of the evaluation and that of the sum
@@ -219,6 +227,7 @@ theorem counted_one (p : LongPar) (N : ℝ) (l : Life S) (s u : S) :
 
 /-- **The right input under rule (B)**, for a group whose members are born and die at any time.
 
+* `hm`, `hN`: `Lives.PosNumbers m`; `0 < N`
 * `S`: the situations (implicit)
 * `p`: the parameters
 * `m`: the group (implicit), `hm`: all numbers are positive
@@ -239,6 +248,7 @@ theorem livesFor_there (p : LongPar) {m : Population (Life S)} (hm : PosNumbers 
 
 /-- **Its power**: the value of those alive, plus a term for how many of them there are.
 
+* `hm`, `hN`, `h`: `Lives.PosNumbers m`; `0 < N`; `Entity.aliveAt m u ≠ 0`
 * `S`: the situations (implicit)
 * `ξ`: the exponent over humans
 * `m`: the group (implicit), `hm`: all numbers are positive
@@ -258,6 +268,7 @@ theorem groupLife_power (ξ : ℝ) {m : Population (Life S)} (hm : PosNumbers m)
 
 /-- **No other life with this number will do**, except for its power while no member is alive.
 
+* `hm`, `hN`, `h`: `Lives.PosNumbers m`; `0 < N`; `Entity.LivesFor p Births.countThere m N l`
 * `S`: the situations (implicit)
 * `p`: the parameters
 * `m`: the group (implicit), `hm`: all numbers are positive
@@ -287,6 +298,7 @@ theorem there_unique (p : LongPar) {m : Population (Life S)} (hm : PosNumbers m)
 
 /-- **Rule (A): the formula for one time holds at all times**, whenever the members live.
 
+* `h0`, `hm`: `m ≠ 0`; `Lives.PosNumbers m`
 * `S`: the situations (implicit)
 * `p`: the parameters
 * `m`: the group (implicit), `hm`: somebody is there, all numbers are positive
@@ -310,6 +322,7 @@ open Classical in
 /-- **All who are ever alive are counted**: the same formula, over the members who live in some
 situation of the model, with their number.
 
+* `hm`: `Lives.PosNumbers m`
 * `S`: the situations (implicit)
 * `p`: the parameters
 * `m`: the group (implicit), `hm`: all numbers are positive
@@ -344,6 +357,7 @@ theorem livesFor_ever (p : LongPar) {m : Population (Life S)} (hm : PosNumbers m
 /-- **Rule (B): when the value of those alive is right** with a given number of humans: exactly if
 that many humans of the group are alive whenever one is.
 
+* `hm`, `hN`: `Lives.PosNumbers m`; `0 < N`
 * `S`: the situations (implicit)
 * `p`: the parameters
 * `m`: the group (implicit), `hm`: all numbers are positive
@@ -370,6 +384,7 @@ theorem value_alive_iff (p : LongPar) {m : Population (Life S)} (hm : PosNumbers
 /-- **Rule (B): when the formula for one time is right**, the number of all members with the value
 over all members: exactly if in every situation all members live or none does.
 
+* `h0`, `hm`: `m ≠ 0`; `Lives.PosNumbers m`
 * `S`: the situations (implicit)
 * `p`: the parameters
 * `m`: the group (implicit), `h0`: somebody is there, `hm`: all numbers are positive
@@ -424,6 +439,9 @@ theorem value_all_iff (p : LongPar) {m : Population (Life S)} (h0 : m ≠ 0) (hm
 /-- **Rule (C): no single life lives for the group** if the same situation, seen from two
 evaluations, has two different sums, and in both somebody of the group is counted.
 
+* `u`: a situation (implicit)
+* `hm`: `Lives.PosNumbers m`
+* `hne`: `Births.counted p Births.countNow m s u ≠ Births.counted p Births.countNow m s' u`
 * `S`: the situations (implicit)
 * `p`: the parameters
 * `m`: the group (implicit), `hm`: all numbers are positive

@@ -32,6 +32,7 @@ variable {S : Type} {ξ : ℝ}
 
 /-- **The smallest power is too low by most if all others are at the top.**
 
+* `hξ`, `hω`, `hn`: `0 < ξ`; `0 < ω`; `Lives.PosNumbers n`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `ω`: the number of humans with the smallest power (implicit), `hω`: positive
 * `n`: the others (implicit), `hn`: positive numbers
@@ -98,6 +99,7 @@ theorem oneValue_sub_least_le (hξ : 0 < ξ) {ω : ℝ} (hω : 0 < ω) {n : Popu
 
 /-- **The smallest power is too low by less than `(1/ξ) log₂ (1/p)`**, whatever the others have.
 
+* `hξ`, `hω`, `hn`, `h0`: `0 < ξ`; `0 < ω`; `Lives.PosNumbers n`; `n ≠ 0`
 * `ξ`: the exponent (implicit), `hξ`: positive
 * `ω`: the number of humans with the smallest power (implicit), `hω`: positive
 * `n`: the others (implicit), `hn`: positive numbers, `h0`: there are some
@@ -130,6 +132,7 @@ theorem oneValue_sub_least_lt_log (hξ : 0 < ξ) {ω : ℝ} (hω : 0 < ω) {n : 
 /-- **An error of the input is at most passed on.** One player's stream of values is too high by at
 most `e` in every situation.
 
+* `hμ`, `hω`, `hn`, `he`: `μ.Ok`; `0 < ω`; `Lives.PosNumbers n`; `0 ≤ e`
 * `S`: the situations (implicit)
 * `p`: the numbers
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
@@ -163,6 +166,7 @@ theorem htc_input_error (p : Exps) {μ : Prospect S} (hμ : μ.Ok) {ω : ℝ} (h
 
 /-- **A stand-in for the right stream that is never too low.**
 
+* `hμ`, `hm`, `hn`, `he`: `μ.Ok`; `Pool.Peopled m`; `Lives.PosNumbers n`; `0 ≤ e`
 * `S`: the situations (implicit)
 * `p`: the numbers
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
@@ -198,6 +202,7 @@ theorem htc_stand_in_low (p : Exps) {μ : Prospect S} (hμ : μ.Ok) {m n : Popul
 /-- **The metric of the note with the mean of the members' powers**: too high, by at most
 `meanGap ξ Δ`.
 
+* `hμ`, `hm`, `hn`, `hΔ`: `μ.Ok`; `Pool.Peopled m`; `Lives.PosNumbers n`; `0 < Δ`
 * `S`: the situations (implicit)
 * `p`: the numbers of the note
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
@@ -231,6 +236,7 @@ theorem note_mean_error (p : LongPar) {μ : Prospect S} (hμ : μ.Ok) {m n : Pop
 /-- **The metric of the note with the smallest of the members' powers**: too low, by at most the
 spread.
 
+* `hΔ`: `0 ≤ Δ`
 * `S`, `p`, `μ`, `hμ`, `m`, `hm`, `n`, `hn`, `a`, `Δ`: as in `note_mean_error`; `hΔ`: the spread is
   not negative
 * `h`: in every situation `s` the powers lie between `a s` and `a s + Δ`

@@ -31,6 +31,9 @@ variable {S Ah : Type} [Fintype S] [Fintype Ah] {T : ℕ}
 /-- **How a person goes on after the first round**: the policy with the first act and the first
 state filled in.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype Ah]`: `Ah` is finite
+* `T`: a natural number (implicit)
 * `q`: the policy for `T + 1` rounds
 * `a`: the first act
 * `x`: the state after it
@@ -41,6 +44,8 @@ def restPolicy (q : Policy S Ah (T + 1)) (a : Ah) (x : S) : Policy S Ah T := fun
 
 /-- the prefix of a tuple with one more entry in front.
 
+* `α`: the things (implicit)
+* `T`: a natural number (implicit)
 * `t`: the length of the prefix
 * `a`: the entry in front
 * `v`: the tuple
@@ -56,6 +61,8 @@ theorem mask_cons {α : Type} (t : ℕ) (a : α) (v : Fin T → α) :
 omit [Fintype S] in
 /-- the state before a later round, if the first state is split off.
 
+* `S`: the states (implicit)
+* `T`: a natural number (implicit)
 * `s₀`: the state before the first round
 * `x`: the state after it
 * `v`: the later states
@@ -77,6 +84,9 @@ theorem prevState_cons_succ (s₀ x : S) (v : Fin T → S) (t : Fin T) :
 
 /-- **the chance of a play is the chance of its first round times that of the rest.**
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`: `S` is finite; `Ah` is finite
+* `T`: a natural number (implicit)
 * `κ`: the channel from state and act to the next state
 * `s₀`: the first state
 * `q`: the policy
@@ -101,6 +111,9 @@ theorem rollW_cons (κ : S → Ah → FinProb S) (s₀ : S) (q : Policy S Ah (T 
 
 /-- **a mean over a play is a mean over the first round of means over the rest.**
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`: `S` is finite; `Ah` is finite
+* `T`: a natural number (implicit)
 * `κ`: the channel from state and act to the next state
 * `s₀`: the first state
 * `q`: the policy
@@ -134,6 +147,9 @@ theorem sum_rollW_succ (κ : S → Ah → FinProb S) (s₀ : S) (q : Policy S Ah
 open scoped Classical in
 /-- the chance to see given acts up to a round and given states before it, and then a given state.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`: `S` is finite; `Ah` is finite
+* `T`: a natural number (implicit)
 * `κ`, `s₀`, `q`: the channel, the first state and the policy
 * `t`: the round
 * `ω`: a play that has these acts and states
@@ -173,6 +189,9 @@ theorem law_roll_step (κ : S → Ah → FinProb S) (s₀ : S) (q : Policy S Ah 
 /-- **directed information along a play**: the mean of the logarithms of all chances of the channel,
 plus the entropy of the course of the states.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`: `S` is finite; `Ah` is finite
+* `T`: a natural number (implicit)
 * `κ`, `s₀`, `q`: the channel, the first state and the policy
 
 The result is the equation. -/

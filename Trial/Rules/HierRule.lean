@@ -70,6 +70,8 @@ variable (N : OpenHier H A Ar ι St)
 /-- **The laws of the data**: hand-overs, waypoints and moves lower the rank, and the robot has some
 action wherever it chooses.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 
 The result is a proposition. -/
@@ -87,6 +89,8 @@ structure Ok : Prop where
 
 /-- **The robot chooses here**: no hand-over is due, and the situation is not at the edge.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `s`: the situation
 
@@ -95,6 +99,8 @@ def Moves (s : Sit ι St) : Prop := N.base.hand s = none ∧ N.base.atEdge s = f
 
 /-- **The hierarchy for a policy of the robot.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `p`: the policy: a weight for each situation and action
 
@@ -104,6 +110,8 @@ noncomputable def under (p : Sit ι St → Ar → ℝ) :
 
 /-- **The weighted number of goals of a human, `V_h(s)`, for a policy of the robot.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `p`: the policy
 * `h`: the human
@@ -115,6 +123,8 @@ noncomputable def V (p : Sit ι St → Ar → ℝ) (h : H) (s : Sit ι St) : ℝ
 
 /-- **The power of all, `P(s)`, for a policy of the robot.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `[Fintype H]`: finitely many humans
 * `N`: the data
 * `p`: the policy
@@ -126,6 +136,8 @@ noncomputable def P [Fintype H] (p : Sit ι St → Ar → ℝ) (s : Sit ι St) :
 
 /-- **The value `V_L(s)`, for a policy of the robot.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `[Fintype H]`: finitely many humans
 * `N`: the data
 * `p`: the policy
@@ -137,6 +149,8 @@ noncomputable def VL [Fintype H] (p : Sit ι St → Ar → ℝ) (s : Sit ι St) 
 
 /-- **Long-term power, `L(s)`, for a policy of the robot.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `[Fintype H]`: finitely many humans
 * `N`: the data
 * `p`: the policy
@@ -148,6 +162,8 @@ noncomputable def L [Fintype H] (p : Sit ι St → Ar → ℝ) (s : Sit ι St) :
 
 /-- **The value of an action of the robot, `Q_r(s, a)`, for a policy.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `[Fintype H]`: finitely many humans
 * `N`: the data
 * `p`: the policy
@@ -161,6 +177,8 @@ noncomputable def Q [Fintype H] (p : Sit ι St → Ar → ℝ) (s : Sit ι St) (
 /-- **The policy is the one that the note's rule gives for its own consequences.** The capabilities
 are computed in the hierarchy under the policy, and the rule gives the policy back.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `[Fintype H]`: finitely many humans
 * `N`: the data
 * `p`: the policy
@@ -171,6 +189,8 @@ def Consistent [Fintype H] (p : Sit ι St → Ar → ℝ) : Prop := ∀ s, N.Mov
 
 /-- **The note's rule as a rule that is computed state by state.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `[Fintype H]`: finitely many humans
 * `N`: the data
 
@@ -187,6 +207,9 @@ variable {N}
 
 /-- **`V_h` at a hand-over** is its mean over the situation that is handed over to.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `hN`: the laws of the data
 * `p`: the policy
 * `h`: the human
@@ -206,6 +229,9 @@ theorem V_hand (hN : N.Ok) (p : Sit ι St → Ar → ℝ) (h : H) {s : Sit ι St
 
 /-- **`V_h` at the edge** is the given value.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `p`: the policy
 * `h`: the human
 * `s`, `hs`, `he`: a settled situation at the edge
@@ -225,6 +251,9 @@ theorem V_edge (p : Sit ι St → Ar → ℝ) (h : H) {s : Sit ι St} (hs : N.ba
 discounted chance of a waypoint is the mean over the robot's action, with the weights that the
 policy gives in this situation.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `hN`: the laws of the data
 * `p`: the policy
 * `h`: the human
@@ -254,6 +283,9 @@ theorem V_move (hN : N.Ok) (p : Sit ι St → Ar → ℝ) (h : H) {ix : Σ i, St
 
 /-- **The power of all from the `V_h`.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `p`: the policy
 * `s`: the situation
@@ -264,6 +296,9 @@ theorem P_eq [Fintype H] (p : Sit ι St → Ar → ℝ) (s : Sit ι St) :
 
 /-- **`V_L` at a hand-over** is its mean over the situation that is handed over to.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`: the laws of the data
 * `p`: the policy
@@ -283,6 +318,9 @@ theorem VL_hand [Fintype H] (hN : N.Ok) (p : Sit ι St → Ar → ℝ) {s : Sit 
 
 /-- **`V_L` at the edge** is the given value.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `p`: the policy
 * `s`, `hs`, `he`: a settled situation at the edge
@@ -300,6 +338,9 @@ theorem VL_edge [Fintype H] (p : Sit ι St → Ar → ℝ) {s : Sit ι St} (hs :
 /-- **`V_L` in a situation where the robot chooses**: the mean, over the robot's action and the
 move, of the weight of the power now while the move lasts and the discounted value afterwards.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`: the laws of the data
 * `p`: the policy
@@ -328,6 +369,9 @@ theorem VL_move [Fintype H] (hN : N.Ok) (p : Sit ι St → Ar → ℝ) {ix : Σ 
 /-- **The value of an action** is the level of the mean of `V_L` over the situations in which it
 ends; a hand-over that is due then is already in `V_L`.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`: the laws of the data
 * `p`: the policy
@@ -347,6 +391,9 @@ theorem Q_eq [Fintype H] (hN : N.Ok) (p : Sit ι St → Ar → ℝ) (ix : Σ i, 
 
 /-- **`V_h` reads the policy from now on only.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `hN`: the laws of the data
 * `p`, `p'`: two policies
 * `h`: the human
@@ -379,6 +426,9 @@ theorem V_congr (hN : N.Ok) {p p' : Sit ι St → Ar → ℝ} (h : H) {n : ℕ}
 
 /-- **The power of all reads the policy from now on only.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`: the laws of the data
 * `p`, `p'`: two policies
@@ -394,6 +444,9 @@ theorem P_congr [Fintype H] (hN : N.Ok) {p p' : Sit ι St → Ar → ℝ} {n : �
 
 /-- **`V_L` reads the policy from now on only.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`: the laws of the data
 * `p`, `p'`: two policies
@@ -426,6 +479,9 @@ theorem VL_congr [Fintype H] (hN : N.Ok) {p p' : Sit ι St → Ar → ℝ} {n : 
 
 /-- **The value of an action reads later choices only.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`: the laws of the data
 * `p`, `p'`: two policies
@@ -448,6 +504,9 @@ theorem Q_congr [Fintype H] (hN : N.Ok) {p p' : Sit ι St → Ar → ℝ} {s : S
 
 /-- **The note's rule is the soft rule of `noteRule`.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`: the laws of the data
 * `p`: the policy
@@ -499,6 +558,9 @@ theorem consistent_iff [Fintype H] (hN : N.Ok) (p : Sit ι St → Ar → ℝ) :
 capabilities are computed under the robot's policy, and the policy is computed from them; still
 there is exactly one solution, since the value of an action reads later choices only.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans; the states, the models and the chains of models may be
   infinitely many
 * `hN`: the laws of the data
@@ -520,6 +582,8 @@ theorem consistent_exactly_one [Fintype H] (hN : N.Ok) :
 chooses, the law of the move and the laws of the durations towards the waypoints are the means over
 the robot's action, with the weights of the policy.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `p`: the policy
 
@@ -534,6 +598,9 @@ def Inside (N : OpenHier H A Ar ι St) (p : Sit ι St → Ar → ℝ) : Prop :=
 
 /-- **`V_h` is that of the given hierarchy, if the policy is inside it.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `hN`: the laws of the data
 * `p`, `hp`: a policy that is inside the hierarchy
 * `h`: the human
@@ -568,6 +635,9 @@ theorem V_given (hN : N.Ok) {p : Sit ι St → Ar → ℝ} (hp : N.Inside p) (h 
 
 /-- **`V_L` is that of the given hierarchy, if the policy is inside it.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`: the laws of the data
 * `hf`: the moves of the given hierarchy lower the rank
@@ -610,6 +680,9 @@ theorem VL_given [Fintype H] (hN : N.Ok) (hf : N.base.FlowLaw) {p : Sit ι St �
 the given hierarchy, gives it back.** So the unrolled hierarchy is no new object where the note's
 formulas can be read as they stand.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`: the laws of the data
 * `hf`: the moves of the given hierarchy lower the rank

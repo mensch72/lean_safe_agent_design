@@ -37,6 +37,7 @@ open WholeCount
 
 /-- a product of two numbers that are at most 1 is at most 1, if the second is not negative.
 
+* `ha`, `hb`, `hb'`: `a ≤ 1`; `0 ≤ b`; `b ≤ 1`
 * `a`, `b`: the numbers (implicit), with `ha`, `hb'`: at most 1, `hb`: not negative
 
 The result is the inequality. -/
@@ -45,6 +46,7 @@ theorem mul_at_most_one {a b : ℝ} (ha : a ≤ 1) (hb : 0 ≤ b) (hb' : b ≤ 1
 
 /-- **two quotients that compare alike with all fractions are equal.**
 
+* `hx`, `hy`, `hp`, `hq`: `0 ≤ x`; `0 < y`; `0 ≤ p`; `0 < q`
 * `x`, `y`, `p`, `q`: the numbers (implicit), with `hx`, `hp`: not negative, `hy`, `hq`: positive
 * `h`: `k x ≤ l y` if and only if `k p ≤ l q`, for all natural numbers `k, l > 0`
 
@@ -131,6 +133,7 @@ variable {Ω : Type}
 
 /-- **some goal can be attained** to a positive degree in expectation.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `G`: the goals
 * `M`: the menu
@@ -202,6 +205,7 @@ def AxiomHalf (X : GoalMetric) : Prop := ∀ (Ω : Type) [Fintype Ω] (G : Goals
 
 /-- **goals with given volumes and capabilities**, whatever happens.
 
+* `[Fintype ι]`: `ι` is finite
 * `ι`: the names of the goals, finitely many (implicit)
 * `v`: the volumes
 * `c`: the capabilities
@@ -215,6 +219,13 @@ def tableGoals {ι : Type} [Fintype ι] (v c : ι → ℝ) : Goals Unit where
 /-- what the axiom on contributions says about a table of goals, and about the pairs of the goals of
 two tables.
 
+* `[Fintype ι]`, `[Fintype ι']`: `ι` is finite; `ι'` is finite
+* `i`, `j`: an index (implicit)
+* `hv`, `hc`, `hv'`, `hc'`: `∀ (i : ι), 0 < v i`; `∀ (i : ι), 0 ≤ c i ∧ c i ≤ 1`; `∀ (i : ι'), 0 <
+  v' i`; `∀ (i : ι'), 0 ≤ c' i ∧ c' i ≤ 1`
+* `hi`, `hj`: `0 < c i`; `0 < c' j`
+* `hX`: `∀ (Ω : Type) [inst : Fintype Ω] (G : Pool.Goals Ω) (M : Pool.Menu Ω), G.Ok → M.Ok →
+  G.Capable M → X Ω G M = Φ (∑ g, ψ (G.vol g) (M.best (G.util g)))`
 * `X`: the metric (implicit)
 * `Φ`, `ψ`: the function and the contributions (implicit), with `hX`: they give the metric
 * `ι`, `ι'`: the names of the goals, finitely many (implicit)
@@ -249,6 +260,11 @@ theorem table_values {X : GoalMetric} {Φ : ℝ → ℝ} {ψ : ℝ → ℝ → �
 /-- **unrelated situations make the contributions multiply**: with the axioms on contributions and
 on products, `ψ v (d c) · ψ 1 1 = ψ v c · ψ 1 d`.
 
+* `hP`, `hΦ`, `hv`, `h1`: `Pool.AxiomProduct X`; `StrictMonoOn Φ (Set.Ioi 0)`; `0 < v`; `0 ≤ c`
+* `h2`, `h3`, `h4`: `c ≤ 1`; `0 ≤ d`; `d ≤ 1`
+* `h0`: `∀ (v : ℝ), 0 < v → StrictMonoOn (ψ v) (Set.Icc 0 1) ∧ ψ v 0 = 0`
+* `hX`: `∀ (Ω : Type) [inst : Fintype Ω] (G : Pool.Goals Ω) (M : Pool.Menu Ω), G.Ok → M.Ok →
+  G.Capable M → X Ω G M = Φ (∑ g, ψ (G.vol g) (M.best (G.util g)))`
 * `X`: the metric (implicit), with `hP`: it meets `AxiomProduct`
 * `Φ`, `ψ`: the function and the contributions (implicit), with `hΦ`: strictly increasing, `h0`:
   they grow strictly from 0, `hX`: they give the metric
@@ -314,6 +330,10 @@ theorem contributions_mul {X : GoalMetric} (hP : AxiomProduct X) {Φ : ℝ → �
 
 /-- **a division by a lot makes the contributions add up** in proportion to the volumes.
 
+* `hS`, `hΦ`, `hv`, `hv'`: `Pool.AxiomSplitGoals X`; `StrictMonoOn Φ (Set.Ioi 0)`; `0 < v`; `0 < v'`
+* `h0`: `∀ (v : ℝ), 0 < v → StrictMonoOn (ψ v) (Set.Icc 0 1) ∧ ψ v 0 = 0`
+* `hX`: `∀ (Ω : Type) [inst : Fintype Ω] (G : Pool.Goals Ω) (M : Pool.Menu Ω), G.Ok → M.Ok →
+  G.Capable M → X Ω G M = Φ (∑ g, ψ (G.vol g) (M.best (G.util g)))`
 * `X`: the metric (implicit), with `hS`: it meets `AxiomSplitGoals`
 * `Φ`, `ψ`: the function and the contributions (implicit), with `hΦ`: strictly increasing, `h0`:
   they grow strictly from 0, `hX`: they give the metric
@@ -372,6 +392,9 @@ theorem contributions_split {X : GoalMetric} (hS : AxiomSplitGoals X) {Φ : ℝ 
 /-- **the scale**: a strictly increasing function on the positive numbers that takes products of
 numbers from 1 on to sums, and falls by 1 at the factor `(1/2)^ζ`, is `(1/ζ) log₂`.
 
+* `hφ`, `hmul`, `hζ`, `hhalf`: `StrictMonoOn φ (Set.Ioi 0)`; `∀ (x y : ℝ), 1 ≤ x → 1 ≤ y → φ (x * y)
+  = φ x + φ y`; `0 < ζ`; `∀ (x : ℝ), 0 < x → φ ((1 / 2) ^ ζ * x) = φ x - 1`
+* `hx`: `0 < x`
 * `φ`: the function (implicit), with `hφ`: strictly increasing, `hmul`: the property on products,
   `hhalf`: the property at the factor
 * `ζ`: the exponent (implicit), with `hζ`: positive
@@ -426,6 +449,7 @@ theorem scale_form {φ : ℝ → ℝ} (hφ : StrictMonoOn φ (Set.Ioi 0))
 
 /-- the pairs of the goals of two proper families are proper.
 
+* `hG`, `hG'`: `G.Ok`; `G'.Ok`
 * `Ω`, `Ω'`: the outcomes (implicit)
 * `G`, `G'`: the goals (implicit), with `hG`, `hG'`: proper
 
@@ -437,6 +461,8 @@ theorem pairs_ok {Ω Ω' : Type} {G : Goals Ω} {G' : Goals Ω'} (hG : G.Ok) (hG
 
 /-- a family that contains to stay has a goal that can be attained.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hs`: `M.Ok`; `G.Stays`
 * `Ω`: the outcomes, finitely many (implicit)
 * `G`: the goals (implicit), with `hs`: to stay is one of them
 * `M`: the menu (implicit), with `hM`: its options are probability laws
@@ -451,6 +477,8 @@ theorem capable_of_stays [Fintype Ω] {G : Goals Ω} {M : Menu Ω} (hM : M.Ok) (
 
 /-- the goals attained half as well are proper, and one of them can be attained if one could before.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hG`, `hc`: `G.Ok`; `G.Capable M`
 * `Ω`: the outcomes, finitely many (implicit)
 * `G`: the goals (implicit), with `hG`: proper
 * `M`: the menu (implicit), with `hc`: some goal can be attained
@@ -468,6 +496,8 @@ theorem half_ok [Fintype Ω] {G : Goals Ω} (hG : G.Ok) {M : Menu Ω} (hc : G.Ca
 
 /-- the count is positive if some goal can be attained.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hG`, `hM`, `h`: `G.Ok`; `M.Ok`; `G.Capable M`
 * `Ω`: the outcomes, finitely many (implicit)
 * `ζ`: the exponent
 * `G`: the goals (implicit), with `hG`: proper
@@ -484,6 +514,8 @@ theorem goalCount_pos_of_capable [Fintype Ω] (ζ : ℝ) {G : Goals Ω} {M : Men
 
 /-- the count of the goals divided by a lot is the count of the goals.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hG`, `hρ`, `hM`: `G.Ok`; `∀ (g : G.Goal), 0 < ρ g ∧ ρ g < 1`; `M.Ok`
 * `Ω`: the outcomes, finitely many (implicit)
 * `ζ`: the exponent
 * `G`: the goals (implicit), with `hG`: proper
@@ -514,6 +546,8 @@ theorem count_split [Fintype Ω] (ζ : ℝ) {G : Goals Ω} (hG : G.Ok) {ρ : G.G
 
 /-- the count if every goal is attained half as well.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hG`, `hM`: `G.Ok`; `M.Ok`
 * `Ω`: the outcomes, finitely many (implicit)
 * `ζ`: the exponent
 * `G`: the goals (implicit), with `hG`: proper
@@ -532,6 +566,9 @@ theorem count_half [Fintype Ω] (ζ : ℝ) {G : Goals Ω} (hG : G.Ok) {M : Menu 
 /-- **the formula of the note meets the four axioms**, for every `ζ > 0`; so does every metric that
 agrees with it on the families of goals of which one can be attained.
 
+* `hζ`: `0 < ζ`
+* `h`: `∀ (Ω : Type) [inst : Fintype Ω] (G : Pool.Goals Ω) (M : Pool.Menu Ω), G.Ok → M.Ok →
+  G.Capable M → X Ω G M = Pool.goalPower ζ G M`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `X`: the metric (implicit), with `h`: it agrees with `goalPower ζ`
 
@@ -592,6 +629,7 @@ theorem shortList_holds {ζ : ℝ} (hζ : 0 < ζ) {X : GoalMetric}
 
 /-- the count for a table of goals.
 
+* `[Fintype ι]`: `ι` is finite
 * `ζ`: the exponent
 * `ι`: the names of the goals, finitely many (implicit)
 * `v`, `c`: the volumes and the capabilities
@@ -604,6 +642,7 @@ theorem count_table (ζ : ℝ) {ι : Type} [Fintype ι] (v c : ι → ℝ) :
 
 /-- every number from 0 on is a count of goals of volume 1 and equal capability.
 
+* `hζ`, `hy`: `0 < ζ`; `0 ≤ y`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `y`: the number (implicit), with `hy`: not negative
 

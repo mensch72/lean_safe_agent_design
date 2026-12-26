@@ -96,6 +96,7 @@ def AxiomCoalitionWhole (Φ : GroupMetric) : Prop := ∀ (Ω : Type) [Fintype Ω
 
 /-- what the players add to the low sum.
 
+* `Ω`: the outcomes (implicit)
 * `ξ`: the exponent
 * `X`: the metric of one player
 * `n`, `M`: the number of humans and the menu of the first player
@@ -109,6 +110,8 @@ theorem groupLow_cons (ξ : ℝ) (X : Menu Ω → ℝ) (n : ℝ) (M : Menu Ω) (
 
 /-- the low sum of players is not negative.
 
+* `Ω`: the outcomes (implicit)
+* `hm`: `∀ q ∈ m, 0 < q.1`
 * `ξ`: the exponent
 * `X`: the metric of one player
 * `m`: the players (implicit), with `hm`: their numbers of humans are positive
@@ -123,6 +126,10 @@ theorem groupLow_nonneg (ξ : ℝ) (X : Menu Ω → ℝ) {m : Multiset (ℝ × M
 /-- **`AxiomCoalition` for one player gives the axiom for all humans**, for every metric of one
 player and every exponent `ξ > 0`.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hξ`, `h`, `hD`, `hb`: `0 < ξ`; `Pool.AxiomCoalition X`; `D.Ok`; `D.Belief b`
+* `hc`, `h1`, `h2`, `hm`: `D.swap.Belief c`; `0 < n₁`; `0 < n₂`; `∀ q ∈ m, 0 < q.1`
 * `ξ`: the exponent (implicit), with `hξ`: positive
 * `X`: the metric of one player (implicit), with `h`: it meets `AxiomCoalition`
 * `D`: the round (implicit), with `hD`: its laws are probability laws
@@ -147,6 +154,7 @@ theorem AxiomCoalition.whole [Fintype Ω] {ξ : ℝ} (hξ : 0 < ξ) {X : Menu Ω
 
 /-- **the note's metric meets the axiom**, for all numbers of humans.
 
+* `hζ`, `hξ`: `0 < ζ`; `0 < ξ`
 * `ζ`, `ξ`: the exponents (implicit), with `hζ`, `hξ`: positive
 
 The result is the axiom. -/
@@ -159,6 +167,7 @@ theorem note_coalitionWhole {ζ ξ : ℝ} (hζ : 0 < ζ) (hξ : 0 < ξ) :
 outcome tells whether the two acts are alike, and each player is sure about the other's act, each
 can bring about both outcomes alone, and so can both together. The coalition has one player less.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 
 The result is the negation of the axiom. -/
@@ -197,6 +206,7 @@ theorem not_players_coalitionWhole {ζ : ℝ} (hζ : 0 < ζ) :
 /-- **the menu of a player whose acts another decides**: no choice is left, only the law of the
 outcome.
 
+* `Ω`: the outcomes (implicit)
 * `D`: the round
 * `q`: the law of the pair of acts, as the other will choose them
 
@@ -225,6 +235,7 @@ def AxiomAnnexWhole (Φ : GroupMetric) (n₁ n₂ : ℝ) : Prop := ∀ (Ω : Typ
 /-- **the power of the strongest player meets the axiom**: who annexes can do at least what each
 could do alone.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `n₁`, `n₂`: the numbers of humans
 
@@ -243,6 +254,9 @@ theorem strongest_annexWhole {ζ : ℝ} (hζ : 0 < ζ) (n₁ n₂ : ℝ) :
 
 /-- the menu of one whose acts another decides has probability laws.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hD`, `h0`, `h1`: `D.Ok`; `∀ (i : D.Own × D.Other), 0 ≤ q i`; `∑ i, q i = 1`
 * `D`: the round (implicit), with `hD`: its laws are probability laws
 * `q`: the law of the pair of acts (implicit), with `h0`, `h1`: a probability law
 
@@ -256,6 +270,9 @@ theorem Duel.under_law [Fintype Ω] {D : Duel Ω} (hD : D.Ok) {q : D.Own × D.Ot
 
 /-- without a choice the count is at most 2, if every outcome has the volume 1.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `h0`, `h1`: `1 ≤ ζ`; `∀ (y : Ω), 0 ≤ p y`; `∑ y, p y = 1`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `p`: the law of the outcome (implicit), with `h0`, `h1`: a probability law
 
@@ -343,6 +360,7 @@ theorem ownParts_counts (ζ : ℝ) (N : ℕ) :
 0`): if the annexer can do much already, what it gains counts little, and what the others lose does
 not. No way to act on behalf of the others changes that.
 
+* `hζ`, `hξ`, `h1`, `h2`: `1 ≤ ζ`; `0 < ξ`; `0 < n₁`; `0 < n₂`
 * `ζ`, `ξ`: the exponents (implicit), with `hζ`: `ζ ≥ 1`, `hξ`: `ξ > 0`
 * `n₁`, `n₂`: the numbers of humans of the annexer and of the annexed (implicit), with `h1`, `h2`:
   positive
@@ -414,6 +432,9 @@ power; then they change places. The power of all does not fall exactly if the se
 most as many humans as the first. The case in which one player takes over the decision that another
 had alone: `L` is the menu without a choice, `M` that of the decision.
 
+* `Ω`: the outcomes (implicit)
+* `hξ`, `h`, `h1`, `h2`: `0 < ξ`; `X L < X M`; `0 < n₁`; `0 < n₂`
+* `hm`: `∀ q ∈ m, 0 < q.1`
 * `ξ`: the exponent (implicit), with `hξ`: positive
 * `X`: the metric of one player (implicit)
 * `L`, `M`: the two menus (implicit), with `h`: `M` gives more power
@@ -444,6 +465,10 @@ theorem takeover_iff {ξ : ℝ} (hξ : 0 < ξ) {X : Menu Ω → ℝ} {L M : Menu
 who annexes, and a coalition does not lower the power of a member, for every family of goals of
 which one is to stay. The outcomes may be itineraries, and the acts plans for several rounds.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hS`: to stay is one of the goals
+* `hζ`, `hG`: `0 < ζ`; `G.Ok`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `G`: the goals (implicit), with `hG`: positive volumes and degrees between 0 and 1, `hS`: to stay
   is one of them
@@ -460,6 +485,10 @@ theorem goals_annex_coalition [Fintype Ω] {ζ : ℝ} (hζ : 0 < ζ) {G : Goals 
 /-- **a draw between two behaviours of the others that the human does not see, for any goals**: the
 count is at most the average of the two counts, for `ζ ≥ 1`.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`, `[Fintype B]`, `[Nonempty B]`: `Ω` is finite; `B` is finite; `B` is not empty
+* `hζ`, `hG`, `h`, `h'`: `1 ≤ ζ`; `G.Ok`; `(Pool.acts κ).Ok`; `(Pool.acts κ').Ok`
+* `h0`, `h1`: `0 ≤ c`; `c ≤ 1`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `G`: the goals (implicit), with `hG`: positive volumes and degrees between 0 and 1
 * `B`: the options, finitely many and at least one (implicit)
@@ -501,6 +530,8 @@ theorem goals_average [Fintype Ω] {ζ : ℝ} (hζ : 1 ≤ ζ) {G : Goals Ω} (h
 
 /-- **such a draw never gives more than the greater of the two powers, for any goals**, for `ζ ≥ 1`.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`, `[Fintype B]`, `[Nonempty B]`: `Ω` is finite; `B` is finite; `B` is not empty
 * `ζ`, `hζ`, `G`, `hG`, `B`, `κ`, `κ'`, `h`, `h'`, `c`, `h0`, `h1`: as in `goals_average`
 * `hS`: to stay is one of the goals
 

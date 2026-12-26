@@ -28,6 +28,7 @@ variable {X X' K V : Type} [Semiring K] [AddCommMonoid V] [Module K V]
 
 /-- the iterates of two linear systems agree along a map that carries one system to the other
 
+* `hc`, `hk`: `∀ (x : X), c' (f x) = c x`; `∀ (x : X), k' (f x) = Meas.map f (k x)`
 * `X`, `X'`: the states of the two systems
 * `K`, `V`: the scalars and the values (a module over `K`)
 * `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
@@ -56,6 +57,8 @@ theorem rankRec_linStep_map (f : X → X') {c : X → V} {c' : X' → V} (hc : �
 ranks, the constants and the kernels of one system to those of another, the solutions agree
 along it.  No rank law is asked.
 
+* `hrank`, `hc`, `hk`: `∀ (x : X), rank' (f x) = rank x`; `∀ (x : X), c' (f x) = c x`; `∀ (x : X),
+  k' (f x) = Meas.map f (k x)`
 * `X`, `X'`: the states of the two systems
 * `K`, `V`: the scalars and the values (a module over `K`)
 * `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
@@ -186,6 +189,9 @@ theorem moveLaw_toFinsupp_map [Semiring K] (G : EventGameForm S X K D)
 a second model are carried from the first along the maps, and the data of the metric agree along
 them, the two metrics agree along the map of states.
 
+* `hw`, `hcm`, `hκ`, `hcont`: `∀ (m : Move S X), w' (Move.map E A f m) = w m`; `∀ (m : Move S X),
+  cm' (Move.map E A f m) = cm m`; `∀ (m : Move S X), κ' (Move.map E A f m) = κ m`; `∀ (x : X), cont'
+  (f x) = cont x`
 * `S`, `S'`, `X`, `X'`: the signatures and the states of the two models
 * `K`, `D`, `V`: the scalars, the laws of waiting times and the values (a module over `K`)
 * `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
@@ -231,6 +237,7 @@ theorem linValue_map {V : Type} [Semiring K] [AddCommMonoid V] [Module K V]
 
 /-- a move of the second model hits the goal iff the move it is the image of does
 
+* `hg`: `∀ (x : X), g' (f x) = g x`
 * `S`, `S'`, `X`, `X'`: the signatures and the states of the two models
 * `K`, `D`: the scalars and the laws of waiting times
 * `G`, `G'`: the two game forms
@@ -250,6 +257,8 @@ theorem hit_map (G : EventGameForm S X K D) (G' : EventGameForm S' X' K D) (E : 
 /-- **GAC below the goal along maps**: under the hypotheses of `linValue_map`, with waypoint
 flags and goals that agree along the maps.
 
+* `hw`, `hg`, `hcont`: `∀ (m : Move S X), w' (Move.map E A f m) = w m`; `∀ (x : X), g' (f x) = g x`;
+  `∀ (x : X), cont' (f x) = cont x`
 * `S`, `S'`, `X`, `X'`: the signatures and the states of the two models
 * `K`, `D`: the scalars and the laws of waiting times
 * `[Semiring K]`: the scalars form a semiring
@@ -287,6 +296,8 @@ flags of a second model are carried from the first along maps of event types, ac
 states, and the weights, the goals and the boundary values agree along them, the two
 goal-attainment capabilities agree along the map of states.
 
+* `hw`, `hg`, `hcont`: `∀ (m : Move S X), w' (Move.map E A f m) = w m`; `∀ (x : X), g' (f x) = g x`;
+  `∀ (x : X), cont' (f x) = cont x`
 * `S`, `S'`, `X`, `X'`: the signatures and the states of the two models
 * `K`, `D`: the scalars and the laws of waiting times
 * `[Semiring K]`: the scalars form a semiring

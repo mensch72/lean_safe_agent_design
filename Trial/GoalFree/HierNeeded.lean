@@ -59,6 +59,7 @@ theorem ruleMetric_follows (p₀ : ℝ) (Φ : Multiset (ℝ × Prospect) → ℝ
 
 /-- **`Φ` and `R` fix the metric**: two metrics that follow them have the same values.
 
+* `hM`, `hM'`: `M.Follows p₀ Φ R`; `M'.Follows p₀ Φ R`
 * `A`, `Ar`: the actions (implicit)
 * `p₀`: the yardstick (implicit)
 * `Φ`, `R`: the value of a group and the rule (implicit)
@@ -80,6 +81,8 @@ theorem OutlookMetric.Follows.same {p₀ : ℝ} {Φ : Multiset (ℝ × Prospect)
 
 /-- **Every group occurs in a hierarchy**, at the edge of a hierarchy of one move.
 
+* `ar`: an action of the robot
+* `hm`: `GoalFree.IsPeople m`
 * `A`, `Ar`: the actions; `ar`: an action of the robot
 * `p₀`: the yardstick
 * `m`: the group (implicit), with `hm`
@@ -111,6 +114,8 @@ theorem exists_group (A : Type) (ar : Ar) (p₀ : ℝ) {m : Multiset (ℝ × Pro
 /-- **Every present power occurs at the start of a move**: one player without a waypoint who stands
 for `2^(−ξ p)` humans.
 
+* `ar`: an action of the robot
+* `hn`, `hp`, `h`: `n.Ok`; `0 < p₀`; `WholeLow.IsMoveLaw lam`
 * `A`, `Ar`: the actions (implicit); `ar`: an action of the robot
 * `n`: the numbers (implicit), with `hn`: their signs
 * `p₀`: the yardstick (implicit), with `hp`: it is positive
@@ -140,6 +145,8 @@ theorem oneMove_power {n : Numbers} {p₀ : ℝ} (hn : n.Ok) (hp : 0 < p₀) (ar
 /-- **A metric that follows `Φ` and `R` and has the values of the note's metric shows that `Φ` and
 `R` meet all axioms.**
 
+* `[Nonempty Ar]`: `Ar` is not empty
+* `hp`, `hM`, `hn`: `0 < p₀`; `M.Follows p₀ Φ R`; `n.Ok ∧ 1 ≤ n.ζ`
 * `A`, `Ar`: the actions (implicit); `[Nonempty Ar]`: the robot has an action
 * `p₀`: the yardstick (implicit), with `hp`: it is positive
 * `M`: the metric (implicit)
@@ -180,6 +187,8 @@ theorem hierAxioms_of_same [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀) {M : Outlo
 /-- **No condition of the shorter list can be left out of the characterisation of the note's metric
 on hierarchies with random times.**
 
+* `[Nonempty Ar]`: `Ar` is not empty
+* `hp`: `0 < p₀`
 * `A`, `Ar`: the actions (implicit); `[Nonempty Ar]`: the robot has an action
 * `p₀`: the yardstick (implicit), with `hp`: it is positive
 * `c`: the condition

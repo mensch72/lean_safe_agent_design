@@ -40,7 +40,10 @@ variable {X : Situation → ℝ} {ζ r : ℝ}
 The result is a type. -/
 abbrev Likely (S : Situation) (m : ℝ) : Type := {y : S.Out // m ≤ S.menu.reach y}
 
-/-- these outcomes are finitely many -/
+/-- these outcomes are finitely many
+
+* `S`: a situation
+* `m`: a number -/
 noncomputable instance (S : Situation) (m : ℝ) : Fintype (Likely S m) := Fintype.ofFinite _
 
 /-- **a plan that makes the outcome as likely as any plan does.**
@@ -83,6 +86,7 @@ theorem part_self {Ω : Type} (m : ℝ) (t : Ω) : part m t t = m := ite_eq_left
 
 /-- the chance of another outcome.
 
+* `h`: `z ≠ t`
 * `Ω`: the outcomes (implicit)
 * `m`: the chance
 * `t`, `z`: the outcome that has it and the other one (implicit), with `h`: they differ
@@ -92,6 +96,7 @@ theorem part_ne {Ω : Type} (m : ℝ) {t z : Ω} (h : z ≠ t) : part m t z = 0 
 
 /-- **aim at a likely outcome, and be told whether the outcome is the part of chance `m` of it.**
 
+* `[Nonempty (GoalFree.Likely S m)]`: `GoalFree.Likely S m` is not empty
 * `S`: the situation
 * `m`: the level; some outcome is as likely
 
@@ -104,6 +109,7 @@ noncomputable def flagged (S : Situation) (m : ℝ) [Nonempty (Likely S m)] :
 
 /-- without the case the option has the law of the best plan.
 
+* `[Nonempty (GoalFree.Likely S m)]`: `GoalFree.Likely S m` is not empty
 * `S`: the situation
 * `m`: the level; some outcome is as likely
 * `t`: the outcome aimed at
@@ -118,6 +124,8 @@ theorem forget_flagged (S : Situation) (m : ℝ) [Nonempty (Likely S m)] (t : Li
 
 /-- the options are probability laws.
 
+* `[Nonempty (GoalFree.Likely S m)]`: `GoalFree.Likely S m` is not empty
+* `hS`, `m0`: `S.Ok`; `0 < m`
 * `S`: the situation (implicit), with `hS`: its laws
 * `m`: the level (implicit), with `m0`: positive; some outcome is as likely
 
@@ -145,6 +153,7 @@ theorem ok_flagged {S : Situation} (hS : S.Ok) {m : ℝ} (m0 : 0 < m) [Nonempty 
 open Classical in
 /-- **the told part stays, everything else becomes one outcome.**
 
+* `[Nonempty (GoalFree.Likely S m)]`: `GoalFree.Likely S m` is not empty
 * `S`: the situation
 * `m`: the level; some outcome is as likely
 * `a`, `δ`: the volumes and the delays of the parts that stay
@@ -164,6 +173,10 @@ variable {S : Situation} {m : ℝ} [Nonempty (Likely S m)] {a δ : Likely S m �
 
 /-- the told part of a likely outcome stays.
 
+* `[Nonempty (GoalFree.Likely S m)]`: `GoalFree.Likely S m` is not empty
+* `S`: a situation (implicit)
+* `m`, `B`, `D`: a number (implicit)
+* `a`, `δ`: a number for each likely sequence (implicit)
 * `t`: the outcome
 
 The result is the equation. -/
@@ -172,6 +185,10 @@ theorem mergeRest_true (t : Likely S m) : mergeRest S m a δ B D (t.1, true) = �
 
 /-- what is not the told part goes to the rest.
 
+* `[Nonempty (GoalFree.Likely S m)]`: `GoalFree.Likely S m` is not empty
+* `S`: a situation (implicit)
+* `m`, `B`, `D`: a number (implicit)
+* `a`, `δ`: a number for each likely sequence (implicit)
 * `z`: the outcome
 
 The result is the equation. -/
@@ -180,6 +197,11 @@ theorem mergeRest_false (z : S.Out) : mergeRest S m a δ B D (z, false) = ⟨fal
 
 /-- only the told part of an outcome becomes this outcome.
 
+* `[Nonempty (GoalFree.Likely S m)]`: `GoalFree.Likely S m` is not empty
+* `S`: a situation (implicit)
+* `m`, `B`, `D`: a number (implicit)
+* `a`, `δ`: a number for each likely sequence (implicit)
+* `h`: `GoalFree.mergeRest S m a δ B D w = ⟨true, t⟩`
 * `w`: an outcome with the case (implicit)
 * `t`: a likely outcome (implicit), with `h`: `w` becomes it
 
@@ -194,6 +216,10 @@ theorem of_mergeRest_true {w : S.Out × Bool} {t : Likely S m}
 
 /-- a sum over what becomes the likely outcome `t`.
 
+* `[Nonempty (GoalFree.Likely S m)]`: `GoalFree.Likely S m` is not empty
+* `S`: a situation (implicit)
+* `m`, `B`, `D`: a number (implicit)
+* `a`, `δ`: a number for each likely sequence (implicit)
 * `G`: the terms
 * `t`: the outcome
 
@@ -209,6 +235,10 @@ theorem sum_rest_true (G : S.Out × Bool → ℝ) (t : Likely S m) :
 
 /-- a sum over what becomes the rest.
 
+* `[Nonempty (GoalFree.Likely S m)]`: `GoalFree.Likely S m` is not empty
+* `S`: a situation (implicit)
+* `m`, `B`, `D`: a number (implicit)
+* `a`, `δ`: a number for each likely sequence (implicit)
 * `G`: the terms
 * `u`: the one outcome for the rest
 
@@ -235,6 +265,9 @@ end Rest
 /-- **what is left after merging the rest**: with the chance `m` a free choice among the likely
 outcomes, with their volumes divided by `2m`, and else one sure outcome.
 
+* `[Nonempty (GoalFree.Likely S m)]`: `GoalFree.Likely S m` is not empty
+* `hX`, `hb`, `hS`, `m0`: `GoalFree.AxiomsShared X`; `GoalFree.AxiomToldAtMost b X`; `S.Ok`; `0 < m`
+* `m1`: `m < 1`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `b`: the bound for being told one of two cases (implicit), with `hb`: it is one
 * `S`: the situation (implicit), with `hS`: its laws
@@ -317,6 +350,7 @@ theorem below_lot (hX : AxiomsShared X) {b : ℝ} (hb : AxiomToldAtMost b X) {S 
 
 /-- one term of the sum over the likely outcomes, rewritten.
 
+* `hm`, `hv`, `hE`: `0 < m`; `0 < v`; `0 < E`
 * `m`: the level (implicit), with `hm`: positive
 * `v`: the volume (implicit), with `hv`: positive
 * `E`: the factor of the delay (implicit), with `hE`: positive
@@ -340,6 +374,9 @@ theorem term_half {m v E : ℝ} (hm : 0 < m) (hv : 0 < v) (hE : 0 < E) (ζ : ℝ
 
 /-- the likely outcomes, each with the chance `m`, count at most a fixed multiple of the count.
 
+* `h`, `hX`, `hb`, `hS`: `GoalFree.HasCount X ζ r`; `GoalFree.AxiomsShared X`;
+  `GoalFree.AxiomToldAtMost b X`; `S.Ok`
+* `m0`, `m1`: `0 < m`; `m < 1`
 * `X`, `ζ`, `r`: the metric, the exponent, the rate (implicit), with `h`: `2^(ζ X)` is the count,
   `hX`: the shared axioms
 * `b`: the bound for being told one of two cases (implicit), with `hb`: it is one
@@ -394,6 +431,9 @@ theorem below_part (h : HasCount X ζ r) (hX : AxiomsShared X) {b : ℝ} (hb : A
 
 /-- the same inequality, with a sum over all outcomes in which the others count 0.
 
+* `h`, `hX`, `hb`, `hS`: `GoalFree.HasCount X ζ r`; `GoalFree.AxiomsShared X`;
+  `GoalFree.AxiomToldAtMost b X`; `S.Ok`
+* `m0`, `m1`: `0 < m`; `m < 1`
 * `X`, `ζ`, `r`: the metric, the exponent, the rate (implicit), with `h`: `2^(ζ X)` is the count,
   `hX`: the shared axioms
 * `b`: the bound for being told one of two cases (implicit), with `hb`: it is one
@@ -412,6 +452,9 @@ theorem below_sum (h : HasCount X ζ r) (hX : AxiomsShared X) {b : ℝ} (hb : Ax
 
 /-- **the count of the note, up to a factor that grows with the number of levels.**
 
+* `h`, `hX`, `hb`, `hS`: `GoalFree.HasCount X ζ r`; `GoalFree.AxiomsShared X`;
+  `GoalFree.AxiomToldAtMost b X`; `S.Ok`
+* `hJ`: `∀ (y : S.Out), S.menu.reach y ≠ 0 → (1 / 2) ^ J ≤ S.menu.reach y`
 * `X`, `ζ`, `r`: the metric, the exponent, the rate (implicit), with `h`: `2^(ζ X)` is the count,
   `hX`: the shared axioms
 * `b`: the bound for being told one of two cases (implicit), with `hb`: it is one
@@ -493,6 +536,8 @@ noncomputable def copies (S : Situation) : ℕ → Situation
 
 /-- it is a situation with its laws.
 
+* `n`: the number of times
+* `hS`: `S.Ok`
 * `S`: the situation (implicit), with `hS`: its laws
 * the last argument: the number of times
 
@@ -503,6 +548,7 @@ theorem ok_copies {S : Situation} (hS : S.Ok) : ∀ n, (copies S n).Ok
 
 /-- `n` times the situation gives `n` times the power.
 
+* `hX`, `hS`: `GoalFree.AxiomsShared X`; `S.Ok`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `S`: the situation (implicit), with `hS`: its laws
 * `n`: the number of times
@@ -522,6 +568,7 @@ theorem copies_power (hX : AxiomsShared X) {S : Situation} (hS : S.Ok) (n : ℕ)
 
 /-- `n` times the situation: the note's count to the power `n`.
 
+* `hS`: `S.Ok`
 * `ζ`, `r`: the exponent and the rate
 * `S`: the situation (implicit), with `hS`: its laws
 * `n`: the number of times
@@ -540,6 +587,9 @@ theorem value_copies (ζ r : ℝ) {S : Situation} (hS : S.Ok) (n : ℕ) :
 
 /-- `n` times the situation needs `n` times the levels.
 
+* `z`: an element of `(GoalFree.copies S n).Out`
+* `hS`: `S.Ok`
+* `hL`: `∀ (y : S.Out), S.menu.reach y ≠ 0 → (1 / 2) ^ L ≤ S.menu.reach y`
 * `S`: the situation (implicit), with `hS`: its laws
 * `L`: the number of levels of the situation (implicit), with `hL`: a best chance that is not 0 is
   at least `2^(−L)`
@@ -565,6 +615,7 @@ theorem reach_copies {S : Situation} (hS : S.Ok) {L : ℕ}
 
 /-- finitely many levels suffice for a situation.
 
+* `hS`: `S.Ok`
 * `S`: the situation (implicit), with `hS`: its laws
 
 The result is the existence of their number. -/
@@ -584,6 +635,7 @@ theorem exists_level {S : Situation} (hS : S.Ok) :
 open Filter Topology in
 /-- a factor that grows in proportion to `n` does not matter for the `n`-th powers.
 
+* `a0`, `b0`: `0 < a`; `0 < b`
 * `a`, `b`: two numbers (implicit), with `a0`, `b0`: positive
 * `c`, `L`: the numbers of the factor `c (n L + 1)` (implicit)
 * `h`: for all `n` the power `a^n` is at most this factor times `b^n`
@@ -612,6 +664,7 @@ theorem le_of_pow_le {a b c : ℝ} {L : ℕ} (a0 : 0 < a) (b0 : 0 < b)
 
 /-- **the count of a metric on the list is at least the count of the note's metric.**
 
+* `h`, `hX`, `hS`: `GoalFree.HasCount X ζ r`; `GoalFree.AxiomsShared X`; `S.Ok`
 * `X`, `ζ`, `r`: the metric, the exponent, the rate (implicit), with `h`: `2^(ζ X)` is the count,
   `hX`: the shared axioms
 * `S`: the situation (implicit), with `hS`: its laws

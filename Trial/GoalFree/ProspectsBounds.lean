@@ -39,6 +39,7 @@ variable {X : Prospect → ℝ} {ζ r : ℝ}
 open Classical in
 /-- the law of an outcome of `Prospect.targets`.
 
+* `[Fintype ι]`, `[Nonempty ι]`: `ι` is finite; `ι` is not empty
 * `ι`: the outcomes (implicit)
 * `v`, `t`, `p`: volumes, times and chances
 * `i`, `j`: the plan and the outcome
@@ -50,6 +51,7 @@ theorem targets_law {ι : Type} [Fintype ι] [Nonempty ι] (v t p : ι → ℝ) 
 
 /-- a target that is aimed at comes with its chance after its time.
 
+* `[Fintype ι]`, `[Nonempty ι]`: `ι` is finite; `ι` is not empty
 * `ι`: the outcomes (implicit)
 * `v`, `t`, `p`: volumes, times and chances
 * `i`: the target
@@ -61,6 +63,8 @@ theorem targets_law_self {ι : Type} [Fintype ι] [Nonempty ι] (v t p : ι → 
 
 /-- a target that is not aimed at does not come.
 
+* `[Fintype ι]`, `[Nonempty ι]`: `ι` is finite; `ι` is not empty
+* `h`: `i ≠ j`
 * `ι`: the outcomes (implicit)
 * `v`, `t`, `p`: volumes, times and chances
 * `i`, `j`: the plan and the outcome (implicit), with `h`: they differ
@@ -72,6 +76,10 @@ theorem targets_law_ne {ι : Type} [Fintype ι] [Nonempty ι] (v t p : ι → �
 
 /-- the laws of targets under other names.
 
+* `[Fintype ι]`, `[Nonempty ι]`, `[Fintype κ]`, `[Nonempty κ]`: `ι` is finite; `ι` is not empty; `κ`
+  is finite; `κ` is not empty
+* `f`: a map of the indices (implicit)
+* `hf`: `Function.Injective f`
 * `ι`, `κ`: the two sets of names (implicit), with the one-to-one map `f`, `hf`
 * `v`, `t`, `p`: volumes, times and chances
 * `i`, `j`: the plan and the outcome
@@ -88,6 +96,12 @@ theorem targets_law_map {ι κ : Type} [Fintype ι] [Nonempty ι] [Fintype κ] [
 
 /-- the names of the targets do not count.
 
+* `[Fintype ι]`, `[Nonempty ι]`, `[Fintype κ]`, `[Nonempty κ]`: `ι` is finite; `ι` is not empty; `κ`
+  is finite; `κ` is not empty
+* `e`: an element of `ι ≃ κ`
+* `hX`, `hv`, `ht`, `hp`: `GoalFree.ProspectShared X`; `∀ (i : κ), 0 < v i`; `∀ (i : κ), 0 ≤ t i`;
+  `∀ (i : κ), 0 < p i`
+* `hp'`: `∀ (i : κ), p i ≤ 1`
 * `X`: the metric (implicit), with `hX`: the axioms
 * `ι`, `κ`: the two sets of names (implicit), with the correspondence `e`
 * `v`, `t`, `p`: volumes, times and chances (implicit), with `hv`, `ht`, `hp`, `hp'` as in
@@ -106,6 +120,8 @@ theorem ProspectShared.targets_equiv (hX : ProspectShared X) {ι κ : Type} [Fin
 
 /-- **The count of a choice among targets**, each with its volume, its time and its chance to come.
 
+* `[Finite ι]`, `[Fintype ι]`, `[Nonempty ι]`: `ι` is finite; `ι` is finite; `ι` is not empty
+* `h`: `GoalFree.HasNumbers X ζ r`
 * `X`, `ζ`, `r`: the metric and its numbers (implicit), with `h`
 * `ι`: the targets, finitely many and at least one
 * `v`, `t`, `p`: volumes, times and chances, with the conditions of `Prospect.ok_targets`
@@ -186,6 +202,7 @@ theorem HasNumbers.targets (h : HasNumbers X ζ r) (ι : Type) [Finite ι] :
 /-- **No plan brings an outcome up to the time `t` with more than `e^(r t)` times its discounted
 chance.**
 
+* `hr`: `0 ≤ r`
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 * `μ`: the law of the time
 * `t`: the time
@@ -208,6 +225,7 @@ theorem measure_Iic_le (hr : 0 ≤ r) (μ : Measure ℝ) (t : ℝ) :
 
 /-- the discounted chance is at most a sum over full time steps.
 
+* `hr`, `h0`, `hN`: `0 ≤ r`; `μ (Set.Iio 0) = 0`; `μ (Set.Ioi ↑N) = 0`
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 * `μ`: the law of the time (implicit), with `h0`: nothing comes before now
 * `N`: the last time (implicit), with `hN`: nothing comes after it
@@ -237,6 +255,8 @@ theorem meanDisc_le_sum (hr : 0 ≤ r) {μ : Measure ℝ} (h0 : μ (Iio 0) = 0) 
 /-- **Some plan brings a target up to some full time with a chance that is worth a share of the best
 discounted one.**
 
+* `hS`, `hr`, `hN`, `hy`: `S.Ok`; `0 ≤ r`; `∀ (a : S.Opt) (y : S.Out), (S.law a y) (Set.Ioi ↑N) =
+  0`; `0 < S.best r y`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 * `N`: the last time (implicit), with `hN`: no outcome comes after it

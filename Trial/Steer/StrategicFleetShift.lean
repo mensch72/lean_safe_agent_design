@@ -52,6 +52,7 @@ theorem sP8_linear (h2 : SPIncreasing univ Φ) (h8 : AxiomSP8 univ Φ) :
 can put `n` robots such that the aggregate, and that of the fleets with `d` added to every value,
 change by less than `ε`.
 
+* `ε`: a number
 * `Φ`: the fleet functional (implicit)
 * `h4`: (sP4b) on all reals
 * `l₀`: the first fleet (implicit)

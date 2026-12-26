@@ -25,6 +25,7 @@ variable {S T H : Type} {L : LongMetric} {K : FlowMetric}
 /-- **One human, for `θ ≠ η`**: two futures that are equal at the second situation, one with a coin
 and one without, are not equal at the first.
 
+* `h`: `p.θ ≠ p.η`
 * `p`: the numbers; `h`: `θ ≠ η`
 
 The result: the time and the life of such an example in `coinFlow`. -/
@@ -73,6 +74,8 @@ theorem chance_example (p : Exps) (h : p.θ ≠ p.η) : ∃ (d : ℝ) (hd : 0 �
 
 /-- a metric that is the own long-term power for one human fails two axioms for `θ ≠ η`.
 
+* `L`: a long-term power metric (implicit)
+* `h`: `p.θ ≠ p.η`
 * `p`: the numbers; `h`: `θ ≠ η`
 * `h1`: the metric for one human
 
@@ -100,6 +103,8 @@ theorem not_of_chance (p : Exps) (h : p.θ ≠ p.η) (h1 : ∀ (S : Type) (μ : 
 
 /-- **Without chance both orders over the time of lives fail to keep the ranking for `ξ ≠ η`.**
 
+* `L`: a long-term power metric (implicit)
+* `h`: `p.ξ ≠ p.η`
 * `p`: the numbers; `h`: `ξ ≠ η`
 * `hs`: on a sure course the metric is the step over the humans of the step over time
 
@@ -156,6 +161,7 @@ theorem not_sameLater_lives (p : Exps) (h : p.ξ ≠ p.η) (hs : ∀ (S : Type) 
 
 /-- first over time, then over chance, then over the humans, on a sure course.
 
+* `S`: the situations (implicit)
 * `p`, `c`, `m`: the numbers, the course and the population
 
 The result is the step over the humans of the step over time. -/
@@ -240,6 +246,8 @@ theorem tch_cut_iff (p : Exps) : AxiomCutHumans (onFlow (timeChanceHumans p)) �
 
 /-- a metric that agrees with one that needs one value per human at a cut needs no more.
 
+* `L`: a long-term power metric (implicit)
+* `h'`: `Pool.AxiomCutHumans (Pool.onFlow L')`
 * `L'`: the other metric (implicit), `h'`: it meets the axiom
 * `h`: the two agree on prospects and on populations with somebody in them
 
@@ -258,6 +266,7 @@ theorem cut_congr {L' : LongMetric} (h' : AxiomCutHumans (onFlow L')) (h : ∀ (
 /-- **For the metric of the published note one value per human suffices at a cut only if `ξ = η`.**
 The example: two humans with a common fate, or with different fates, after the cut.
 
+* `hL`: `Pool.AxiomCutHumans (Pool.onFlow (Pool.noteLong p))`
 * `p`: the numbers; `hL`: the axiom
 
 The result is `ξ = η`. -/
@@ -341,6 +350,7 @@ theorem htc_cut_iff (p : Exps) :
 only if all three exponents agree.** The examples: one human and a coin, for `θ ≠ η`; two humans
 with a common fate or with different fates after the cut, for `ξ ≠ η`.
 
+* `hL`: `Pool.AxiomCutHumans (Pool.onFlow (Pool.timeHumansChance p))`
 * `p`: the numbers; `hL`: the axiom
 
 The result is `ξ = η` and `θ = η`. -/

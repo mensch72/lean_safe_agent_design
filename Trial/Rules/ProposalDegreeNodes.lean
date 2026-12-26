@@ -24,6 +24,7 @@ variable {n : ℕ} {St Ar Ah Γ Θ : Type}
 
 /-- a node with a label that the group owns is a decision of the group.
 
+* `[DecidableEq I]`: equality in `I` can be decided
 * `S`, `O`, `I`: a signature, the outcomes and the agents (implicit)
 * `ag`, `G`: the owners of the information sets, and a group
 * `t`: a tree
@@ -43,6 +44,7 @@ theorem isGdec_of_label {S : Responsibility.Sig} {O I : Type} [DecidableEq I] {a
 
 /-- a node without a label is no decision of the group.
 
+* `[DecidableEq I]`: equality in `I` can be decided
 * `S`, `O`, `I`: a signature, the outcomes and the agents (implicit)
 * `ag`, `G`: the owners of the information sets, and a group
 * `t`, `h`: a tree whose root has no label
@@ -65,6 +67,9 @@ variable [DecidableEq St] [Fintype St]
 
 /-- **The trees that hang at the nodes of the tree of a play.** A device of the proof.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`: the data
 * the tree
 
@@ -89,6 +94,9 @@ inductive OfPlay (D : Proposal n St Ar Ah Γ Θ) : GTree D.playSig St ℝ → Pr
 
 /-- **A step is the decision for an action at a state.** A device of the proof.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`: the data
 * `t`, `st`: the tree (implicit) and the step
 * `s`, `i`, `a`: the state, the place in the menu, and the action there
@@ -111,6 +119,9 @@ variable {D : Proposal n St Ar Ah Γ Θ}
 
 /-- the tree of a play is one of these trees.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `hD`: the data and their laws
 * `N`, `s`, `h`: a bound of the number of choices that is at least the rank of the state
 
@@ -128,6 +139,10 @@ theorem ofPlay_tree (hD : D.Ok) {N : ℕ} {s : St} (h : D.model.rank s ≤ N) :
 
 /-- the step to a place in the menu is a decision.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
+* `D`: the data (implicit)
 * `N`, `s`, `hs`, `h`: a state that is not terminal, and a bound of its rank
 * `i`, `a`, `ha`: a place of the menu and the action there
 
@@ -144,6 +159,9 @@ theorem exists_dec {N : ℕ} {s : D.playSig.Y} (hs : D.model.terminal s = false)
 
 /-- **Every step is a decision or a draw**, and it leads to one of these trees again.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `hD`: the data and their laws
 * `t`, `ht`, `st`: a tree at a node of the tree of a play, and a step in it
 
@@ -185,6 +203,9 @@ theorem step_cases (hD : D.Ok) {t : GTree D.playSig St ℝ} (ht : OfPlay D t) (s
 
 /-- the trees at the nodes below are of the same kind.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `hD`: the data and their laws
 * `t`, `h`, `p`: a tree at a node of the tree of a play, and a way in it
 
@@ -197,6 +218,9 @@ theorem OfPlay.subtree (hD : D.Ok) {t : GTree D.playSig St ℝ} (h : OfPlay D t)
 
 /-- every action of the menu has its step at a decision node.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `t`, `ht`, `s`, `hl`: a tree at a node of the tree of a play that starts with the decision at
   `s`
 * `a`, `ha`: an action of the menu
@@ -226,6 +250,11 @@ variable {I : Type} [DecidableEq I] {ag : OwnerMap D.playSig I} {G : Responsibil
 
 /-- the likelihood of harm at a decision node reads its state only.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the constraints
+  (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
 * `D`, `hD`: the data and their laws
 * `ag`, `G`, `hG`: the owners of the information sets, and a group that owns all of them
 * `t`, `ht`, `s`, `hl`: a tree at a node of the tree of a play that starts with the decision at `s`
@@ -247,6 +276,11 @@ theorem like_label (hD : D.Ok) (hG : ∀ y, ag y ∈ G) {t : GTree D.playSig St 
 
 /-- the guaranteed likelihood of harm at a decision node, and at the chance node after an action.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the constraints
+  (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
 * `D`, `hD`, `ag`, `G`, `hG`, `t`, `ht`, `s`, `hl`: as in `like_label`
 * `N`, `a`, `hs`, `h`, `ha`: a bound of the rank of the state, which is not terminal, and an action
 

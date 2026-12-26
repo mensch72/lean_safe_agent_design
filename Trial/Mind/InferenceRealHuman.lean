@@ -30,6 +30,7 @@ variable {S : GameSig} {X D Ω Γ : Type}
 /-- **the soft rule gives every action of the menu a positive weight**, where the exponential is
 positive.
 
+* `hex`, `ha`: `∀ (t : ℝ), 0 < ex t`; `a ∈ S.menu e β`
 * `S`, `X`: the signature and the states
 * `ex`: the exponential, with `hex`: it is positive
 * `b`: the memory
@@ -88,6 +89,7 @@ theorem efeGoalPolicy_isPolicy (G : EventGameForm S X ℝ D) (σ : StatePolicy S
 
 /-- the believed behaviour gives every action of a menu a positive probability.
 
+* `ha`: `a ∈ S.menu e β'`
 * `S`, `X`, `D`, `Ω`, `Γ`, `G`, `σ`, `see`, `U`, `r`, `pref`, `β`, `n`, `b`: as in `efeGoalPolicy`
 * `g`: the goal label
 * `e`: the event type
@@ -141,6 +143,7 @@ noncomputable def predAt (G : EventGameForm S X ℝ D) (see : Sensor S X Ω) (e 
 /-- **the cost of one step for the preference of a goal**: `− ln w − ln c · P(g) − I`, with `P(g)`
 the probability of a reading in the goal and `I` the expected information.
 
+* `hc`, `hw`, `hq`: `0 < c`; `0 < w`; `(Mind.predAt G see e d a).mass = 1`
 * `S`, `X`, `D`: the signature, the states and the laws of waiting times of the form
 * `Ω`: the readings
 * `G`: the form
@@ -179,6 +182,8 @@ theorem efeCostAt_goalPref (G : EventGameForm S X ℝ D) (see : Sensor S X Ω) (
 difference of the probabilities of reaching the goal exceeds the difference of the expected
 information of the other action and this one.
 
+* `hc`, `hw`, `hq`, `hq'`: `0 < c`; `0 < w`; `(Mind.predAt G see e d a).mass = 1`; `(Mind.predAt G
+  see e d a').mass = 1`
 * `S`, `X`, `D`: the signature, the states and the laws of waiting times of the form
 * `Ω`: the readings
 * `G`: the form
@@ -204,6 +209,9 @@ theorem efeCostAt_lt_iff (G : EventGameForm S X ℝ D) (see : Sensor S X Ω) (g 
 
 /-- the expected information is at most the logarithm of the number of readings.
 
+* `Ω`: the readings (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hd`, `hκ`: `d.IsProb`; `∀ (y : X), d.Charges y → (κ y).IsProb`
 * `X`: the states
 * `Ω`, with `[Fintype Ω]`: the readings, finitely many
 * `d`: the belief, with `hd`: it is a probability
@@ -241,6 +249,11 @@ expected
 information, the action with the larger probability has the lower cost.  With finitely many readings
 `B = ln (number of readings)` is a bound (`infoWith_le_log_card`).
 
+* `hc`, `hw`, `hd`, `ha`: `1 ≤ c`; `0 < w`; `d.IsProb`; `∀ (y : X), d.Charges y → (Mind.ownObs G see
+  e y a).IsProb`
+* `ha'`: `∀ (y : X), d.Charges y → (Mind.ownObs G see e y a').IsProb`
+* `hB`: `(Mind.infoWith Real.log d fun y ↦ Mind.ownObs G see e y a') ≤ B`
+* `hδ`: `δ ≤ Mind.goalProb g (Mind.predAt G see e d a) - Mind.goalProb g (Mind.predAt G see e d a')`
 * `S`, `X`, `D`: the signature, the states and the laws of waiting times of the form
 * `Ω`: the readings
 * `G`: the form
@@ -336,6 +349,7 @@ it and shows the hidden state (`ln 2` of information).  Going has the lower cost
 for `c < 2` the ranking of the two actions is the reverse of that of the probabilities of reaching
 the goal.
 
+* `hc`, `hw`: `0 < c`; `0 < w`
 * `c`, `w`: the factor and the weight outside the goal, with `hc`, `hw`: both are positive
 
 The result is the pair of the two equivalences. -/

@@ -47,6 +47,8 @@ noncomputable def accept (S : Situation) (g : S.Out → ℝ) (y : S.Out) : Situa
 
 /-- it is a situation with its laws.
 
+* `hS`, `hg`, `hm`: `S.Ok`; `∀ (y : S.Out), 0 < g y`; `∀ (i : S.menu.Opt) (y : S.Out), S.menu.law i
+  y ≤ g y`
 * `S`: the situation (implicit), with `hS`: its laws
 * `g`: the numbers (implicit), with `hg`: positive, `hm`: not smaller than the chances
 * `y`: the outcome that was drawn
@@ -71,6 +73,9 @@ theorem ok_accept {S : Situation} (hS : S.Ok) {g : S.Out → ℝ} (hg : ∀ y, 0
 /-- the count of the choice whether to accept is at most that of a free choice between the two
 outcomes.
 
+* `h`, `hX`, `hS`, `hg`: `GoalFree.HasCount X ζ r`; `GoalFree.AxiomsShared X`; `S.Ok`; `∀ (y :
+  S.Out), 0 < g y`
+* `hm`: `∀ (i : S.menu.Opt) (y : S.Out), S.menu.law i y ≤ g y`
 * `X`, `ζ`, `r`: the metric, the exponent, the rate (implicit), with `h`: `2^(ζ X)` is the count,
   `hX`: the shared axioms
 * `S`: the situation (implicit), with `hS`: its laws
@@ -137,6 +142,7 @@ theorem sum_forget_true {S T : Situation} (u : T.Out) (G : (Σ _ : S.Out, Bool) 
 
 /-- a sum over what becomes a rejection: all outcomes, each drawn and rejected.
 
+* `hu`: `v = u`
 * `S`, `T`: the situations (implicit)
 * `u`, `v`: the outcome that stands for a rejection, with `hu`: both names are the same
 * `G`: the terms
@@ -157,6 +163,9 @@ theorem sum_forget_false {S T : Situation} (u v : T.Out) (hu : v = u)
 /-- **simulation by draws**: the lot over the situation and one further sure outcome has at most the
 power of the draws with the choice whether to accept.
 
+* `hX`, `hS`, `hg`, `hm`: `GoalFree.AxiomsShared X`; `S.Ok`; `∀ (y : S.Out), 0 < g y`; `∀ (i :
+  S.menu.Opt) (y : S.Out), S.menu.law i y ≤ g y`
+* `h1`: `1 < K`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `S`: the situation (implicit), with `hS`: its laws
 * `g`: the numbers (implicit), with `hg`: positive, `hm`: not smaller than the chances
@@ -212,6 +221,7 @@ theorem above_lot (hX : AxiomsShared X) {S : Situation} (hS : S.Ok) {g : S.Out �
 
 /-- Bernoulli's inequality in the form that is needed.
 
+* `h1`, `hζ`: `1 < K`; `1 ≤ ζ`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `K`: a number (implicit), with `h1`: more than 1
 
@@ -239,6 +249,7 @@ theorem bernoulli_form {K : ℝ} (h1 : 1 < K) (hζ : 1 ≤ ζ) :
 
 /-- one term of the sum over the draws, rewritten.
 
+* `hg`, `hv`, `hE`: `0 < g`; `0 < v`; `0 < E`
 * `g`: the number of the outcome (implicit), with `hg`: positive
 * `K`: the sum of these numbers (implicit)
 * `v`: the volume (implicit), with `hv`: positive
@@ -258,6 +269,9 @@ theorem term_form {g K v E : ℝ} (hg : 0 < g) (hv : 0 < v) (hE : 0 < E) (ζ : �
 
 /-- the count of a situation is at most `ζ` plus the count of the note with larger chances.
 
+* `h`, `hX`, `hS`, `hg`: `GoalFree.HasCount X ζ r`; `GoalFree.AxiomsShared X`; `S.Ok`; `∀ (y :
+  S.Out), 0 < g y`
+* `hm`, `h1`: `∀ (i : S.menu.Opt) (y : S.Out), S.menu.law i y ≤ g y`; `1 < ∑ y, g y`
 * `X`, `ζ`, `r`: the metric, the exponent, the rate (implicit), with `h`: `2^(ζ X)` is the count,
   `hX`: the shared axioms
 * `S`: the situation (implicit), with `hS`: its laws
@@ -313,6 +327,7 @@ theorem above_aux (h : HasCount X ζ r) (hX : AxiomsShared X) {S : Situation} (h
 open Filter Topology in
 /-- the count of a situation is at most `ζ` plus the count of the note.
 
+* `h`, `hX`, `hS`: `GoalFree.HasCount X ζ r`; `GoalFree.AxiomsShared X`; `S.Ok`
 * `X`, `ζ`, `r`: the metric, the exponent, the rate (implicit), with `h`: `2^(ζ X)` is the count,
   `hX`: the shared axioms
 * `S`: the situation (implicit), with `hS`: its laws
@@ -346,6 +361,7 @@ theorem above_lim (h : HasCount X ζ r) (hX : AxiomsShared X) {S : Situation} (h
 
 /-- the note's count of a free choice among sure outcomes.
 
+* `[Fintype ι]`, `[Nonempty ι]`: `ι` is finite; `ι` is not empty
 * `ζ`, `r`: the exponent and the rate
 * `ι`: the outcomes, finitely many and at least one (implicit)
 * `a`: the volume of each
@@ -360,6 +376,7 @@ theorem value_pick (ζ r : ℝ) {ι : Type} [Fintype ι] [Nonempty ι] (a δ : �
 
 /-- **the count of a metric on the list is at most the count of the note's metric.**
 
+* `h`, `hX`, `hS`: `GoalFree.HasCount X ζ r`; `GoalFree.AxiomsShared X`; `S.Ok`
 * `X`, `ζ`, `r`: the metric, the exponent, the rate (implicit), with `h`: `2^(ζ X)` is the count,
   `hX`: the shared axioms
 * `S`: the situation (implicit), with `hS`: its laws

@@ -41,6 +41,7 @@ variable {X : Prospect → ℝ} {β ζ r : ℝ}
 
 /-- **A metric that meets the list on prospects meets the option axioms on situations.**
 
+* `hX`: `GoalFree.ProspectOptionAxioms X`
 * `X`: the metric (implicit), with `hX`: the list on prospects
 
 The result is the list on situations, for the metric read on them. -/
@@ -64,6 +65,7 @@ theorem ProspectOptionAxioms.fixed (hX : ProspectOptionAxioms X) :
 /-- **The choice between two doors is worth more than one door of the same total volume.** A door of
 volume 1 can be merged with an outcome of volume 1 that is out of reach.
 
+* `hX`: `GoalFree.ProspectOptionAxioms X`
 * `X`: the metric (implicit), with `hX`: the list on prospects
 
 The result is the inequality. -/
@@ -94,6 +96,9 @@ theorem ProspectOptionAxioms.door_lt (hX : ProspectOptionAxioms X) :
 /-- **A lot that is drawn does not raise a metric with the list on average.** On situations this is
 a further axiom (`AxiomLotNoGain`).
 
+* `[Fintype C]`: `C` is finite
+* `hX`, `hγ`, `hγ1`, `hS`: `GoalFree.ProspectOptionAxioms X`; `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`;
+  `∀ (c : C), (S c).Ok`
 * `X`: the metric (implicit), with `hX`: the list on prospects
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: their chances (implicit), with `hγ`: positive, `hγ1`: of sum 1
@@ -115,6 +120,7 @@ theorem ProspectOptionAxioms.lotNoGain (hX : ProspectOptionAxioms X) {C : Type} 
 /-- **On situations a metric that meets the list on prospects is a member of the family**, and its
 order is positive.
 
+* `hX`: `GoalFree.ProspectOptionAxioms X`
 * `X`: the metric (implicit), with `hX`: the list on prospects
 
 The result is the existence of the three numbers. -/
@@ -140,6 +146,7 @@ theorem ProspectOptionAxioms.exists_numbers (hX : ProspectOptionAxioms X) :
 
 /-- the axioms speak of prospects with their laws only.
 
+* `hY`: `GoalFree.ProspectOptionAxioms Y`
 * `X`, `Y`: the two metrics (implicit), with `hY`: the list for the second one
 * `h`: they agree on all prospects with their laws
 
@@ -186,6 +193,8 @@ theorem prospectOptionAxioms_iff (X : Prospect → ℝ) : ProspectOptionAxioms X
 
 /-- **The metric fixes the three numbers.**
 
+* `h0`, `h1`, `hζ`, `hr`: `0 < β`; `β ≤ 1`; `1 ≤ ζ`; `0 ≤ r`
+* `h0'`, `h1'`, `hζ'`, `hr'`: `0 < β'`; `β' ≤ 1`; `1 ≤ ζ'`; `0 ≤ r'`
 * `β`, `ζ`, `r` and `β'`, `ζ'`, `r'`: two triples (implicit), with `h0` to `hr'`: in their ranges
 * `h`: the two metrics agree on all prospects with their laws
 

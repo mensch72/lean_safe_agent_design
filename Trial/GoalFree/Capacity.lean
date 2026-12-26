@@ -54,6 +54,8 @@ variable {Ω Ω' : Type} [Fintype Ω] [Fintype Ω']
 
 /-- a law has the relative entropy 0 with respect to itself.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `p`: the law
 
 The result is the equation. -/
@@ -64,6 +66,9 @@ theorem relEnt_self (p : Ω → ℝ) : relEnt p p = 0 := Finset.sum_eq_zero fun 
 
 /-- **relative entropy of a share of a law with respect to a share of another.**
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hp`, `hc`, `h0`: `∑ y, p y = 1`; `a ≠ 0 → GoalFree.Covers q p`; `c = 0 → a = 0`
 * `p`: the law, with `hp`: its sum is 1
 * `q`: the reference, with `hc`: it covers `p`, unless the share of `p` is 0
 * `a`, `c`: the shares of the two, with `h0`: if that of the reference is 0, so is the other
@@ -87,6 +92,9 @@ theorem relEnt_scale {p q : Ω → ℝ} (hp : ∑ y, p y = 1) {a c : ℝ} (hc : 
 
 /-- the case of `relEnt_scale` in which the law itself is compared with a share of another.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hp`, `hc`, `h0`: `∑ y, p y = 1`; `GoalFree.Covers q p`; `c ≠ 0`
 * `p`: the law, with `hp`: its sum is 1
 * `q`: the reference, with `hc`: it covers `p`
 * `c`: its share, with `h0`: not 0
@@ -101,6 +109,9 @@ theorem relEnt_share {p q : Ω → ℝ} (hp : ∑ y, p y = 1) (hc : Covers q p) 
 
 /-- a finite measure that covers all plans is not zero.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `h0`, `hc`: `M.Ok`; `∀ (y : Ω), 0 ≤ q y`; `∀ (i : M.Opt), GoalFree.Covers q (M.law i)`
 * `M`: the menu, with `hM`: its laws are probability laws
 * `q`: the measure, with `h0`: not negative, `hc`: it covers every plan
 
@@ -117,6 +128,9 @@ theorem mass_pos {M : Menu Ω} (hM : M.Ok) {q : Ω → ℝ} (h0 : ∀ y, 0 ≤ q
 
 /-- **whatever law one compares with, some plan stands out by Klyubin's empowerment.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hq`, `hc`: `M.Ok`; `GoalFree.IsLaw q`; `∀ (i : M.Opt), GoalFree.Covers q (M.law i)`
 * `M`: the menu, with `hM`: its laws are probability laws
 * `q`: the law to compare with, with `hq`: a probability law, `hc`: it covers every plan
 
@@ -128,6 +142,9 @@ theorem exists_le_relEnt {M : Menu Ω} (hM : M.Ok) {q : Ω → ℝ} (hq : IsLaw 
 
 /-- **the same for any finite measure and for a share of the plan**: one plan does for all shares.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `h0`: `M.Ok`; `∀ (y : Ω), 0 ≤ q y`
 * `M`: the menu, with `hM`: its laws are probability laws
 * `q`: the measure, with `h0`: not negative
 
@@ -158,6 +175,10 @@ theorem exists_part {M : Menu Ω} (hM : M.Ok) {q : Ω → ℝ} (h0 : ∀ y, 0 �
 
 /-- **a bound of the relative entropies to a finite measure bounds Klyubin's empowerment.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `h0`, `hc`, `h`: `M.Ok`; `∀ (y : Ω), 0 ≤ q y`; `∀ (i : M.Opt), GoalFree.Covers q (M.law i)`;
+  `∀ (i : M.Opt), GoalFree.relEnt (M.law i) q ≤ c`
 * `M`: the menu, with `hM`: its laws are probability laws
 * `q`: the measure, with `h0`: not negative, `hc`: it covers every plan
 * `c`: the bound, with `h`: it holds for every plan
@@ -181,6 +202,9 @@ theorem two_rpow_klyubin_le {M : Menu Ω} (hM : M.Ok) {q : Ω → ℝ} (h0 : ∀
 
 /-- **without a choice Klyubin's empowerment is 0.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `h`: `M.Ok`; `∀ (i j : M.Opt), M.law i = M.law j`
 * `M`: the menu, with `hM`: its laws are probability laws, `h`: all its plans have the same law
 
 The result is the equation. -/
@@ -203,6 +227,9 @@ theorem klyubin_sure (a δ : ℝ) : klyubin (sure a δ) = 0 :=
 
 /-- **a change of the outcome that nobody steers does not raise Klyubin's empowerment.**
 
+* `Ω`, `Ω'`: the outcomes, the new outcomes (implicit)
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hM`, `hκ`: `M.Ok`; `Pool.IsChannel κ`
 * `M`: the menu, with `hM`: its laws are probability laws
 * `κ`: the chance of each new outcome after each old one, with `hκ`: probability laws
 
@@ -223,6 +250,9 @@ theorem klyubin_garble_le {M : Menu Ω} (hM : M.Ok) {κ : Ω → Ω' → ℝ} (h
 /-- **if each plan of a menu is a mixture of plans of another, Klyubin's empowerment of the first is
 at most that of the other.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hL`, `h`: `M.Ok`; `L.Ok`; `M.Within L`
 * `M`, `L`: the menus, with `hM`, `hL`: their laws are probability laws, `h`: each plan of `M` is a
   mixture of plans of `L`
 
@@ -244,6 +274,8 @@ theorem klyubin_within_le {M L : Menu Ω} (hM : M.Ok) (hL : L.Ok) (h : M.Within 
 
 /-- **outcomes that no plan can bring about do not change Klyubin's empowerment.**
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `S`: the situation
 * `v`, `d`: the volumes and delays of the further outcomes
 
@@ -264,6 +296,7 @@ theorem klyubin_idle (S : Situation) (v d : Ω → ℝ) : klyubin (S.idle v d) =
 /-- **Klyubin's empowerment of two situations, one after the other, is the sum**, also where the
 plan for the second depends on the outcome of the first.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the situations, with `hS`, `hT`: their laws
 
 The result is the equation. -/
@@ -318,6 +351,8 @@ theorem klyubin_andThen {S T : Situation} (hS : S.Ok) (hT : T.Ok) :
 
 /-- **after a lot that is seen Klyubin's empowerment is the mean of its values, in bits.**
 
+* `[Fintype C]`: `C` is finite
+* `h0`, `h1`, `hS`: `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c : C), (S c).Ok`
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: the chance of each result, with `h0`: positive, `h1`: their sum is 1
 * `S`: the situation after each result, with `hS`: their laws
@@ -374,6 +409,9 @@ theorem klyubin_lot {C : Type} [Fintype C] {γ : C → ℝ} {S : C → Situation
 /-- **to be told in addition which of two cases occurred raises Klyubin's empowerment by at most one
 bit.**
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `M`: the menu on the outcomes together with the case, with `hM`: its laws are probability laws
 
 The result is the inequality. -/
@@ -449,6 +487,7 @@ theorem klyubin_sureWorld : AxiomSureWorld klyubin := klyubin_sure 1 0
 /-- **Klyubin's empowerment of the choice between two separate situations is
 `log₂ (2^E(S) + 2^E(T))`**, with `E(S)` and `E(T)` its values for the two.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the situations, with `hS`, `hT`: their laws
 
 The result is the equation. -/
@@ -519,6 +558,7 @@ theorem klyubin_choice {S T : Situation} (hS : S.Ok) (hT : T.Ok) :
 
 /-- Gibbs' inequality for a fair lot between two cases.
 
+* `h`, `h'`, `h1`: `0 < m`; `0 < m'`; `m + m' = 1`
 * `m`, `m'`: the chances of the two cases in the law to compare with, with `h`, `h'`: positive,
   `h1`: their sum is 1
 
@@ -534,6 +574,7 @@ theorem fair_gibbs {m m' : ℝ} (h : 0 < m) (h' : 0 < m') (h1 : m + m' = 1) :
 
 /-- **with a fair lot in the place of the choice Klyubin's empowerment is the mean of the two.**
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the situations, with `hS`, `hT`: their laws
 
 The result is the equation. -/
@@ -620,6 +661,7 @@ theorem mid_le_logb (a b : ℝ) : (a + b) / 2 ≤ Real.logb 2 (2 ^ a + 2 ^ b) - 
 
 /-- **a fair lot in the place of a choice costs at least one bit of Klyubin's empowerment.**
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the situations, with `hS`, `hT`: their laws
 
 The result is the inequality. -/
@@ -631,6 +673,7 @@ theorem klyubin_coin_le {S T : Situation} (hS : S.Ok) (hT : T.Ok) :
 /-- **it costs exactly one bit if and only if Klyubin's empowerment is the same for both
 situations.**
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the situations, with `hS`, `hT`: their laws
 
 The result is the equivalence. -/
@@ -643,6 +686,7 @@ theorem klyubin_coin_eq_iff {S T : Situation} (hS : S.Ok) (hT : T.Ok) :
 
 /-- **Klyubin's empowerment of the free choice among sure outcomes is `log₂` of their number.**
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
 * `B`: the outcomes, finitely many and at least one
 
 The result is the equation. -/
@@ -677,6 +721,7 @@ theorem klyubin_pickOne (B : Type) [Fintype B] [Nonempty B] :
 
 /-- **The free choice among sure outcomes**, each of volume 1 and at once.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
 * `B`: the outcomes, finitely many and at least one; there is one plan for each
 
 The result is a situation. -/
@@ -685,6 +730,7 @@ noncomputable def freeChoice (B : Type) [Fintype B] [Nonempty B] : Situation :=
 
 /-- the free choice among sure outcomes is a situation.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
 * `B`: the outcomes
 
 The result is the conjunction of its laws. -/
@@ -694,6 +740,7 @@ theorem ok_freeChoice (B : Type) [Fintype B] [Nonempty B] : (freeChoice B).Ok :=
 /-- Klyubin's empowerment of the free choice among sure outcomes is `log₂` of their number, for
 the situation `freeChoice`.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
 * `B`: the outcomes, finitely many and at least one
 
 The result is the equation. -/
@@ -738,6 +785,7 @@ theorem two_ne_logb_five : (2 : ℝ) ≠ Real.logb 2 5 := fun h => by
 /-- **the fifth axiom gives the weaker one that leaves the unit open**: a loss of one bit is a loss
 of the same amount for all pairs of situations.
 
+* `h`: `GoalFree.AxiomLotForChoice X`
 * `X`: the metric (implicit), with `h`: it meets the fifth axiom
 
 The result is the weaker axiom. -/
@@ -773,6 +821,7 @@ theorem lotForChoice_forces {Φ : ℝ → ℝ} (H : AxiomLotForChoice fun S => �
 /-- **for no function of Klyubin's empowerment that is injective on `[0, ∞)` does the lot in the
 place of the choice always cost the same.**
 
+* `h`: `Set.InjOn Φ (Set.Ici 0)`
 * `Φ`: the function (implicit), with `h`: injective there
 
 The result is the negation of the axiom. -/
@@ -783,6 +832,7 @@ theorem not_lotLoss_of_injOn {Φ : ℝ → ℝ} (h : Set.InjOn Φ (Set.Ici 0)) :
 
 /-- **no function of Klyubin's empowerment that is injective on `[0, ∞)` meets the fifth axiom.**
 
+* `h`: `Set.InjOn Φ (Set.Ici 0)`
 * `Φ`: the function (implicit), with `h`: injective there
 
 The result is the negation of the axiom. -/
@@ -792,6 +842,7 @@ theorem not_lotForChoice_of_injOn {Φ : ℝ → ℝ} (h : Set.InjOn Φ (Set.Ici 
 /-- **for no strictly increasing function of Klyubin's empowerment does the lot in the place of the
 choice always cost the same.**
 
+* `h`: `StrictMonoOn Φ (Set.Ici 0)`
 * `Φ`: the function (implicit), with `h`: strictly increasing on `[0, ∞)`
 
 The result is the negation of the axiom. -/
@@ -800,6 +851,7 @@ theorem not_lotLoss_of_strictMonoOn {Φ : ℝ → ℝ} (h : StrictMonoOn Φ (Set
 
 /-- **no strictly increasing function of Klyubin's empowerment meets the fifth axiom.**
 
+* `h`: `StrictMonoOn Φ (Set.Ici 0)`
 * `Φ`: the function (implicit), with `h`: strictly increasing on `[0, ∞)`
 
 The result is the negation of the axiom. -/
@@ -809,6 +861,8 @@ theorem not_lotForChoice_of_strictMonoOn {Φ : ℝ → ℝ} (h : StrictMonoOn Φ
 /-- **for no metric that orders the situations as Klyubin's empowerment does does the lot in the
 place of the choice always cost the same.**
 
+* `h`: `∀ (S T : GoalFree.Situation), S.Ok → T.Ok → (X S ≤ X T ↔ GoalFree.klyubin S ≤
+  GoalFree.klyubin T)`
 * `X`: the metric (implicit), with `h`: it ranks two situations as Klyubin's empowerment does
 
 The result is the negation of the axiom. -/
@@ -832,6 +886,8 @@ theorem not_lotLoss_of_order {X : Situation → ℝ}
 
 /-- **no metric that orders the situations as Klyubin's empowerment does meets the fifth axiom.**
 
+* `h`: `∀ (S T : GoalFree.Situation), S.Ok → T.Ok → (X S ≤ X T ↔ GoalFree.klyubin S ≤
+  GoalFree.klyubin T)`
 * `X`: the metric (implicit), with `h`: it ranks two situations as Klyubin's empowerment does
 
 The result is the negation of the axiom. -/

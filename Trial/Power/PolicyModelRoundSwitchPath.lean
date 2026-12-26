@@ -204,6 +204,9 @@ variable {n : ℕ} {St Ar Ah Γ : Type} [DecidableEq St] [DecidableEq Ar] [Decid
 /-- **The paper's L with `ρ = 1` on the model with the flag** is the long-term cost there, with the
 per-state term at the components with the flag of the state.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
+* `γ`: a number (implicit)
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `M`, `p`, `γh`, `F`: as in `RoundModel.switchingValue`, over ℝ
 * `hM`, `hp0`, `hp1`: the laws of the model; the probability of the change is between 0 and 1
 * `πr`, `α`, `hr`, `hα`: the planned policy and the alternative, policies on the robot's menu

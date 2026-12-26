@@ -51,6 +51,9 @@ for each state and positive masses, one record on the image has the laws, the tr
 the capabilities given by the products of the step capabilities, and the count `n2WeightCount`, at
 the start of a round in every state.
 
+* `h`: an element of `Fin n`
+* `hM`, `hS`, `hΨ`, `ha`: `M.WF`; `M.SingletonGoals`; `∀ (s : St), 0 < M.mass s`; `0 ≤ a`
+* `hr`, `hp₀`, `hζ`: `IsPolicy M.robotMenu πr`; `0 < p₀`; `0 < ζ`
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `HumanModel.ReadsRound` (implicit)
 * `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality
 * `M`: the model, `hM`: its laws, `hS`: one goal for each state, `hΨ`: every mass is positive
@@ -144,6 +147,7 @@ theorem RoundModel.trajPowerAt [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah
 
 /-- the trajectory goal set reads the importance of the world only.
 
+* `h`: `W.importance (WaitLaw ℝ) = W'.importance (WaitLaw ℝ)`
 * `S`, `S'`, `X`: the signatures and the states
 * `W`, `W'`: two world models on the same states, `h`: they have the same importance
 * `cell`, `p₀`: the cells and the reference mass
@@ -157,6 +161,7 @@ theorem GoalSet.trajectory_eq_of_importance {S S' : GameSig} {X : Type} {W : Wor
 
 /-- the trajectory goals at the finest resolution are the lists of states of positive importance.
 
+* `[DecidableEq X]`: equality in `X` can be decided
 * `S`, `X`: the signature and the states, `[DecidableEq X]`: their equality is decidable
 * `W`, `p₀`: the world model and the reference mass
 * `l`: a list of states
@@ -170,6 +175,7 @@ theorem GoalSet.trajectory_carrier_iff {S : GameSig} {X : Type} [DecidableEq X]
 /-- the states of positive importance of the image are the starts of rounds, if every mass is
 positive.
 
+* `hΨ`: `∀ (s : St), 0 < M.mass s`
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `HumanModel.ReadsRound` (implicit)
 * `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality
 * `M`: the model, `hΨ`: every mass is positive
@@ -194,6 +200,7 @@ theorem RoundModel.toWorld_weight_pos_iff [DecidableEq St] [DecidableEq Ar] [Dec
 
 /-- the trajectory goals of the image are the lists of starts of rounds, if every mass is positive.
 
+* `hΨ`: `∀ (s : St), 0 < M.mass s`
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `HumanModel.ReadsRound` (implicit)
 * `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality
 * `M`: the model, `hΨ`: every mass is positive
@@ -216,6 +223,10 @@ successors of importance `p₁` and `p₂` with the same count `x`, and the aim 
 proportion to the importance, the count stays the same.  It is the axiom `AxiomG2Split` of step (g),
 read for the weighted trajectory count of the image.
 
+* `hA`, `hA'`, `hδ`, `hδ0`: `Adm weightedDagDomain M πr`; `Adm weightedDagDomain M' πr'`; `δ
+  WaitLaw.none = 1`; `0 ≤ δ (WaitLaw.fixed 1)`
+* `hp₀`, `hζ`, `h₁`, `h₂`: `0 < p₀`; `0 < ζ`; `0 < p₁`; `0 < p₂`
+* `hp`, `hq`, `hq1`: `p₁ + p₂ ≤ 1`; `0 < q`; `q ≤ 1`
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `F`, `M`, `H`, `h`: the first model with its record and human
   (implicit), as in `HumanModel.ReadsRound`
 * `n'`, `St'`, `Ar'`, `Ah'`, `Γ'`, `F'`, `M'`, `H'`, `h'`: the same for the second model (implicit)

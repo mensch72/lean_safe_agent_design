@@ -136,6 +136,8 @@ theorem world_waypointBeforeEnd (d : ℤ) :
 /-- **The pair of the start states meets the proviso of (I7-Z)**: the first component takes one
 unit of time, the second is decided at once.
 
+* `n`: the number of humans (implicit)
+* `m`: a natural number (implicit)
 * `T₁`, `p₁`: the targets and the probabilities of the first component
 * `T₂`, `p₂`: those of the second
 
@@ -162,6 +164,8 @@ theorem start_charges (d : ℤ) (w : Bool) (y : St) :
 no event is in progress, the product draws the event of the second component, whether a draw is
 pending or not, since its duration is 0.
 
+* `n`: the number of humans (implicit)
+* `m`: a natural number (implicit)
 * `T₁`, `p₁`: the targets and the probabilities of the first component
 * `T₂`, `p₂`: those of the second
 * `x₁`: the state of the first component
@@ -222,6 +226,8 @@ theorem par_second_charges (T₁ : Fin n → St → Bool) (p₁ : Fin n → ℝ)
 the first component contains every state and the second component is admissible: the second
 component is at a terminal state, or its event, of duration 0, comes next.
 
+* `n`: the number of humans (implicit)
+* `m`: a natural number (implicit)
 * `T₁`: the targets of the goals of the first component (implicit)
 * `p₁`: the probabilities of a success there (implicit)
 * `hp₁`: they lie in `[0, 1]`
@@ -316,6 +322,8 @@ theorem par_adm_of_adm {T₁ : Fin n → St → Bool} {p₁ : Fin n → ℝ}
 gadgets whose events end by a waypoint move, for a goal of the second that contains every state if
 it holds at `start`.
 
+* `n`: the number of humans (implicit)
+* `m`: a natural number (implicit)
 * `a`: the discount per unit of time (implicit)
 * `ha`: it is positive
 * `T₁`, `p₁`: the targets and the probabilities of the first component (implicit)

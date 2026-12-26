@@ -40,6 +40,8 @@ variable {Ω : Type} [Fintype Ω]
 /-- **The information of order `α`** between plan and outcome in bits, in the form of Sibson:
 `α/(α − 1) log₂ ∑_y (∑_i p_i W_i(y)^α)^(1/α)`.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `α`: the order, meant to be positive and not 1
 * `M`: the menu; `W_i(y)` is the chance of the outcome `y` under the plan `i`
 * `p`: the chance with which each plan is drawn
@@ -52,6 +54,8 @@ open Classical in
 /-- **The capacity of order `α`** of a menu in bits: the greatest information of this order over all
 ways to draw the plan. The order 1 is Klyubin's empowerment, with the mutual information.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `α`: the order, meant to be positive
 * `M`: the menu
 
@@ -61,6 +65,8 @@ noncomputable def orderCapacity (α : ℝ) (M : Menu Ω) : ℝ :=
 
 /-- the capacity of order 1 is Klyubin's empowerment.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `M`: the menu
 
 The result is the equation. -/
@@ -70,6 +76,7 @@ theorem orderCapacity_one (M : Menu Ω) : orderCapacity 1 M = klyubinEmpowerment
 
 /-- a function takes its greatest value where the values are greatest.
 
+* `h`: `∀ (y : P), f y ≤ f x`
 * `P`: the arguments (implicit)
 * `f`: the function (implicit)
 * `x`: the argument (implicit), with `h`: no value is greater than the one at `x`
@@ -93,6 +100,7 @@ theorem orderInfo_eq (α : ℝ) (S : Situation) (p : S.menu.Opt → ℝ) :
 
 /-- **an order above 1**: the capacity is `α/(α − 1) log₂` of the greatest sum.
 
+* `h`, `hS`: `1 < α`; `S.Ok`
 * `α`: the order (implicit), with `h`: above 1
 * `S`: the situation (implicit), with `hS`: its laws hold
 
@@ -109,6 +117,7 @@ theorem orderCapacity_above {α : ℝ} (h : 1 < α) {S : Situation} (hS : S.Ok) 
 
 /-- **an order below 1**: the capacity is `α/(α − 1) log₂` of the least sum; the factor is negative.
 
+* `h0`, `h`, `hS`: `0 < α`; `α < 1`; `S.Ok`
 * `α`: the order (implicit), with `h0`, `h`: between 0 and 1
 * `S`: the situation (implicit), with `hS`: its laws hold
 
@@ -126,6 +135,7 @@ theorem orderCapacity_below {α : ℝ} (h0 : 0 < α) (h : α < 1) {S : Situation
 /-- **for `ζ = 1` and `r = 0` the metric of order `β` between Klyubin's empowerment and individual
 power is the capacity of order `1/(1 − β)`.**
 
+* `h0`, `h1`, `hS`: `0 < β`; `β < 1`; `S.Ok`
 * `β`: the order of the mean (implicit), with `h0`, `h1`: between 0 and 1
 * `S`: the situation (implicit), with `hS`: its laws hold
 
@@ -145,6 +155,7 @@ theorem betweenPower_eq_orderCapacity {β : ℝ} (h0 : 0 < β) (h1 : β < 1) {S 
 
 /-- **for orders below 0** it is the metric of `LowPower.lean`.
 
+* `h0`, `hS`: `β < 0`; `S.Ok`
 * `β`: the order of the mean (implicit), with `h0`: below 0
 * `S`: the situation (implicit), with `hS`: its laws hold
 
@@ -171,6 +182,7 @@ variable {α α' : ℝ}
 /-- **the capacity of an order other than 1 meets the common axioms, and after a lot that is seen it
 takes the mean of order `1 − 1/α` of the numbers of options.**
 
+* `h0`, `h1`: `0 < α`; `α ≠ 1`
 * `α`: the order (implicit), with `h0`, `h1`: positive and not 1
 
 The result is the conjunction of the lists. -/
@@ -198,6 +210,7 @@ theorem orderCapacity_axioms (h0 : 0 < α) (h1 : α ≠ 1) :
 
 /-- the capacity of each order `0 < α < ∞` meets the common axioms; options add up.
 
+* `h0`: `0 < α`
 * `α`: the order (implicit), with `h0`: positive
 
 The result is the list `OptionAxioms`. -/
@@ -211,6 +224,7 @@ theorem orderCapacity_options (h0 : 0 < α) : OptionAxioms fun S => orderCapacit
 /-- **the capacity of each order `0 < α < ∞` meets the four axioms that individual power and
 Klyubin's empowerment share.**
 
+* `h0`: `0 < α`
 * `α`: the order (implicit), with `h0`: positive
 
 The result is the list of the four axioms. -/
@@ -228,6 +242,7 @@ theorem orderCapacity_shared (h0 : 0 < α) : AxiomsShared fun S => orderCapacity
 /-- the capacity of a fair lot between one sure outcome and a free choice between two: half a bit
 for the order 1, and for any other order the mean of order `1 − 1/α` of the numbers 1 and 2.
 
+* `h0`: `0 < α`
 * `α`: the order (implicit), with `h0`: positive
 
 The result is one of the two equations. -/
@@ -250,6 +265,8 @@ theorem orderCapacity_fairLot (h0 : 0 < α) : ∃ x, orderCapacity α (lot (fun 
 
 /-- the number of `orderCapacity_fairLot` tells the order.
 
+* `h`: `α = 1 ∧ x = 1 / 2 ∨ 1 - 1 / α ≠ 0 ∧ 2 ^ ((1 - 1 / α) * x) = (2 ^ (1 - 1 / α) + 1) / 2`
+* `h'`: `α' = 1 ∧ x = 1 / 2 ∨ 1 - 1 / α' ≠ 0 ∧ 2 ^ ((1 - 1 / α') * x) = (2 ^ (1 - 1 / α') + 1) / 2`
 * `α`, `α'`: the orders (implicit), with `h`, `h'`: the number `x` belongs to both
 * `x`: the number (implicit)
 
@@ -270,6 +287,13 @@ theorem fairNumber_order {x : ℝ} (h : α = 1 ∧ x = 1 / 2 ∨
 
 /-- **the capacities of two different orders do not have a scale for lots in common.**
 
+* `h0`, `h0'`, `hφ`: `0 < α`; `0 < α'`; `StrictMono φ`
+* `h`: `∀ (C : Type) [inst : Fintype C] (γ : C → ℝ) (S : C → GoalFree.Situation), (∀ (c : C), 0 < γ
+  c) → ∑ c, γ c = 1 → (∀ (c : C), (S c).Ok) → φ (GoalFree.orderCapacity α (GoalFree.lot γ S).menu) =
+  ∑ c, γ c * φ (GoalFree.orderCapacity α (S c).menu)`
+* `h'`: `∀ (C : Type) [inst : Fintype C] (γ : C → ℝ) (S : C → GoalFree.Situation), (∀ (c : C), 0 < γ
+  c) → ∑ c, γ c = 1 → (∀ (c : C), (S c).Ok) → φ (GoalFree.orderCapacity α' (GoalFree.lot γ S).menu)
+  = ∑ c, γ c * φ (GoalFree.orderCapacity α' (S c).menu)`
 * `α`, `α'`: the orders (implicit), with `h0`, `h0'`: positive
 * `φ`: the scale (implicit), with `hφ`: strictly increasing, `h`, `h'`: on it both capacities take
   the mean over a lot that is seen
@@ -296,6 +320,7 @@ theorem orderCapacity_scale_unique (h0 : 0 < α) (h0' : 0 < α') {φ : ℝ → �
 /-- **the capacity of no order `0 < α < ∞` gives a fair lot in the place of a choice always the same
 cost.**
 
+* `h0`: `0 < α`
 * `α`: the order (implicit), with `h0`: positive
 
 The result is the negation of the axiom that leaves the cost open. -/
@@ -315,6 +340,7 @@ theorem not_lotLoss_orderCapacity (h0 : 0 < α) :
 /-- **so the capacity of no order `0 < α < ∞` meets the fifth axiom**, on the lot in the place of a
 choice, for one bit.
 
+* `h0`: `0 < α`
 * `α`: the order (implicit), with `h0`: positive
 
 The result is the negation of the axiom. -/

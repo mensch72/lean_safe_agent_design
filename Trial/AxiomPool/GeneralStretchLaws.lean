@@ -39,6 +39,7 @@ variable {S : Type} {L : LongMetric}
 
 /-- **a stretch of time by chance**: a law of lists of stays, none of them with a negative time.
 
+* `S`: the situations (implicit)
 * `σ`: the law
 
 The result is a proposition. -/
@@ -50,6 +51,9 @@ structure IsStretch (σ : Meas ℝ (List (ℝ × S))) : Prop where
 
 /-- a stretch before a course is a prospect.
 
+* `S`: the situations (implicit)
+* `e`: the course of the situations (implicit)
+* `he`: `e.Ok`
 * `σ`, `h`: the stretch (implicit); `e`, `he`: the course (implicit), without negative times
 
 The result is `Prospect.Ok`. -/
@@ -62,6 +66,7 @@ theorem IsStretch.ok {σ : Meas ℝ (List (ℝ × S))} (h : IsStretch σ) {e : C
 /-- **the prospect with a stretch in the middle**: chance decides what comes before the stretch and
 after it, and then it decides the stretch, in a way that may depend on both.
 
+* `S`: the situations (implicit)
 * `ν`: the law of the stays before the stretch and of the course after it
 * `σ`: the law of the stretch, for each of these
 
@@ -90,6 +95,7 @@ def AxiomStretchLaws (L : LongMetric) : Prop := ∀ (S : Type) (m : Population (
 
 /-- the axiom with chance implies the one without.
 
+* `h`: `Pool.AxiomStretchLaws L`
 * `L`: the metric (implicit), `h`: the axiom with chance
 
 The result is `AxiomStretch L`. -/
@@ -108,6 +114,7 @@ theorem AxiomStretchLaws.sure (h : AxiomStretchLaws L) : AxiomStretch L :=
 
 /-- a stretch in the middle of a prospect gives a prospect.
 
+* `S`: the situations (implicit)
 * `ν`, `hν`: the law of what comes before and after (implicit), a probability law
 * `σ`: the law of the stretch, for each of these (implicit)
 * `h`: no time is negative, and the stretches are stretches
@@ -124,6 +131,7 @@ theorem ok_withStretch {ν : Meas ℝ (List (ℝ × S) × Course S)} (hν : ν.I
 
 /-- a metric that agrees with one that has the axiom has it.
 
+* `hs`: `Pool.Same L' L`
 * `L`, `L'`: the metrics (implicit)
 * `h`: the axiom for `L`; `hs`: `L'` agrees with `L`
 
@@ -143,6 +151,7 @@ theorem AxiomStretchLaws.same {L' : LongMetric} (h : AxiomStretchLaws L) (hs : S
 stretch may be replaced if no human alone sees a difference.** The own long-term power is then an
 expectation of discounted totals, and what comes before the stretch enters it as a sum and a factor.
 
+* `h`: `p.θ = p.η`
 * `p`: the numbers; `h`: `θ = η`
 
 The result is the axiom. -/
@@ -174,6 +183,7 @@ theorem tch_stretchLaws (p : Exps) (h : p.θ = p.η) : AxiomStretchLaws (timeCha
 /-- **One human, for `θ ≠ η`**: two laws of a stretch that lasts for a random time can have the same
 value whatever comes after them, and different values after a common first stay.
 
+* `L`: a long-term power metric (implicit)
 * `p`: the numbers
 * `h1`: the metric for one human is its own long-term power
 * `h`: the axiom
@@ -263,6 +273,9 @@ theorem AxiomStretchLaws.linear (p : Exps) (h1 : ∀ (S : Type) (μ : Prospect S
 
 /-- the power over the time of one life, if one stay comes first.
 
+* `S`: the situations (implicit)
+* `x`: a number for each situation
+* `c`: the course of the situations
 * `p`: the numbers; `x`: the life
 * `d`, `s`: the stay, its time and its situation; `c`: the course after it
 
@@ -273,6 +286,9 @@ theorem overTime_first (p : Exps) (x : S → ℝ) (d : ℝ) (s : S) (c : Course 
 
 /-- a coin decides between two courses: the value for the order lives, humans, chance.
 
+* `S`: the situations (implicit)
+* `m`: a population: numbers of humans with their lives (implicit)
+* `hm`: `Pool.Peopled m`
 * `p`: the numbers; `m`, `hm`: the population (implicit), with somebody in it
 * `a`, `b`: the two courses
 
@@ -293,6 +309,7 @@ theorem low_thc_coin (p : Exps) {m : Population (S → ℝ)} (hm : Peopled m) (a
 
 /-- the sum over two humans.
 
+* `a`, `b`: a number
 * `ξ`: the exponent over humans; `a`, `b`: the powers of the two
 
 The result is the equation. -/
@@ -304,6 +321,7 @@ theorem aggLow_both (ξ a b : ℝ) :
 /-- **Two humans and a coin within the stretch**: either both have power or nobody has, or exactly
 one of them has. Every human alone sees a coin.
 
+* `h`: `Pool.AxiomStretchLaws (Pool.timeHumansChance p)`
 * `p`: the numbers; `h`: the axiom for `timeHumansChance`
 
 The result is `ξ = θ`. -/

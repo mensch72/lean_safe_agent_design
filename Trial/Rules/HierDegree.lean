@@ -43,6 +43,10 @@ variable {n : ℕ} {St Ar Ah Γ Θ : Type} {D : Proposal n St Ar Ah Γ Θ}
 /-- **What the humans may do at an end does not matter**: the value that the robot can guarantee
 reads the lists before the end only.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 * `could'`, `h`: another list that agrees with it before the end
 * `s`: the state
@@ -68,6 +72,11 @@ theorem worstHarm_congr (hD : D.Ok) (hC : D.May could)
 
 /-- **The robot's choices on the way to a node** are choices before the end, from the robot's menu.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
+* `D`: the data of the rule (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 * `T`, `hT`: a tree at a node of the tree of a play
 * `p`: the way
@@ -100,6 +109,8 @@ variable {N : OpenHier H A Ar ι St} {R : Reactions ι St Ar C} {F : Finset (Sit
 
 /-- a sum over the entries that are actions; the other entries are the hand-overs.
 
+* `Ar`, `ι`, `St`: the robot's actions, the names of the models, the states of each model (implicit)
+* `F`: a finite set of situations that a play does not leave (implicit)
 * `g`: a number for each situation and action
 * `l`: a list of states with their entries
 
@@ -111,6 +122,14 @@ theorem sum_actions (g : Sit ι St → Ar → ℝ) (l : List ({s // s ∈ F} × 
 
 /-- the ways in which the humans may answer in rounds are the ways on the hierarchy.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: a finite set of situations that a play does not leave (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
+* `hg`: `∀ {c c' : ↥F → List (List (Option C))}, (N.rounds R F harmful).May c → (∀ (x : ↥F),
+  (N.rounds R F harmful).model.terminal x = false → c x = c' x) → g c = g c'`
 * `hR`: the laws of what the humans may do
 * `s₀`, `h₀`: some situation where the robot chooses
 * `g`: a number for each list of what the humans may do in rounds, which reads it before the end
@@ -190,6 +209,12 @@ include hN hS hR hF
 /-- the value that the robot can guarantee, for any list that names what the humans may do before
 the end.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: a finite set of situations that a play does not leave (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
 * `hN`, `hS`, `hR`, `hF`: the laws of the data and of what the humans may do; the set is not left
 * `may`, `hm`: what the humans may do; a part of the list of `R`
 * `could`, `hc`: the same in rounds, before the end
@@ -207,6 +232,12 @@ theorem worst_rounds_of {may : Sit ι St → List C}
 
 /-- **The rise of the guaranteed value is the same in rounds**, and a hand-over has the rise 0.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: a finite set of situations that a play does not leave (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
 * `hN`, `hS`, `hR`, `hF`: the laws of the data and of what the humans may do; the set is not left
 * `π`: a policy; it is not read
 * `may`, `hm`: what the humans may do; a part of the list of `R`
@@ -238,6 +269,12 @@ theorem worstRise_rounds {may : Sit ι St → List C}
 
 /-- **The rise of the value with help is the same in rounds**, and a hand-over has the rise 0.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: a finite set of situations that a play does not leave (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
 * `hN`, `hS`, `hR`, `hF`: the laws of the data and of what the humans may do; the set is not left
 * `π`: a policy; it is not read
 * `x`, `hx`: a state that is not terminal
@@ -265,6 +302,12 @@ theorem helpRise_rounds {x : {s // s ∈ F}}
 
 /-- **The risk of an action is the same in rounds**, and a hand-over has the risk 0.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: a finite set of situations that a play does not leave (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
 * `hN`, `hS`, `hR`, `hF`: the laws of the data and of what the humans may do; the set is not left
 * `π`: a policy; it is not read
 * `x`, `hx`: a state that is not terminal
@@ -313,6 +356,12 @@ theorem riskRise_rounds {x : {s // s ∈ F}}
 
 /-- **The negligence of an action is the same in rounds**, and a hand-over has the negligence 0.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: a finite set of situations that a play does not leave (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
 * `hN`, `hS`, `hR`, `hF`: the laws of the data and of what the humans may do; the set is not left
 * `π`: a policy; it is not read
 * `x`, `hx`: a state that is not terminal
@@ -347,6 +396,9 @@ the robot, then one of the humans, then a draw of the landing. A hand-over is a 
 front of it stand two decisions with one action each. A play ends at the edge. Two nodes of the
 robot belong to one information set if the situation is the same, and so do two of the humans.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
 * `N`: the hierarchy of models
 * `R`: what the humans may do
 * `F`: a finite set of situations that a play does not leave
@@ -361,6 +413,9 @@ noncomputable def playTree [DecidableEq (Sit ι St)] (n : ℕ) (x : {s // s ∈ 
 variable (N R F harmful) in
 /-- **The robot's choices on the way to a node of the tree.**
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
 * `N`: the hierarchy of models
 * `R`: what the humans may do
 * `F`: a finite set of situations that a play does not leave
@@ -385,6 +440,13 @@ variable [DecidableEq (Sit ι St)] {I : Type} [DecidableEq I]
 /-- **The choices on the way to a node** are actions of the robot's menu in situations where it
 chooses.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: a finite set of situations that a play does not leave (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
 * `hN`, `hS`, `hR`, `hF`: the laws of the data and of what the humans may do; the set is not left
 * `n`, `x`, `hn`: the start, and a bound of its rank
 * `p`: a node of the tree
@@ -412,6 +474,13 @@ theorem choices_ok (hN : N.Ok) (hS : N.Sound) (hR : R.Ok N) (hF : N.Closed R F) 
 
 /-- the sum over the choices in rounds, by the contributions on the hierarchy.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: a finite set of situations that a play does not leave (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
 * `hN`, `hS`, `hR`, `hF`: the laws of the data and of what the humans may do; the set is not left
 * `n`, `x`, `hn`: the start, and a bound of its rank
 * `f`, `g`, `h`: a number for each choice in rounds and on the hierarchy; they agree
@@ -436,6 +505,15 @@ theorem sum_choices (hN : N.Ok) (hS : N.Sound) (hR : R.Ok N) (hF : N.Closed R F)
 what nobody can undo, over the robot's choices on the way, is the backward degree of responsibility
 of the robot for the harm in variant 1 of the library.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`, `I`: the players, the players' actions, the robot's actions, what
+  the humans can do in one move, the names of the models, the states of each model, the players of
+  the tree (implicit)
+* `[DecidableEq (Sit ι St)]`, `[DecidableEq I]`: equality in `Sit ι St` can be decided; equality in
+  `I` can be decided
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: a finite set of situations that a play does not leave (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
 * `hN`, `hS`: the laws of the data and the signs of the metric
 * `hR`: the laws of what the humans may do
 * `hF`: a play does not leave the set `F`
@@ -459,6 +537,15 @@ theorem helped_degree (hN : N.Ok) (hS : N.Sound) (hR : R.Ok N) (hF : N.Closed R 
 what the robot can still promise, over its choices on the way, is the backward degree of
 responsibility of the robot for the harm in variant 2 of the library.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`, `I`: the players, the players' actions, the robot's actions, what
+  the humans can do in one move, the names of the models, the states of each model, the players of
+  the tree (implicit)
+* `[DecidableEq (Sit ι St)]`, `[DecidableEq I]`: equality in `Sit ι St` can be decided; equality in
+  `I` can be decided
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: a finite set of situations that a play does not leave (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
 * `hN`, `hS`: the laws of the data and the signs of the metric
 * `hR`: the laws of what the humans may do
 * `hF`: a play does not leave the set `F`
@@ -484,6 +571,15 @@ theorem worst_degree (hN : N.Ok) (hS : N.Sound) (hR : R.Ok N) (hF : N.Closed R F
 on the way is the backward degree of responsibility of the robot for the harm in variant 3 of the
 library.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`, `I`: the players, the players' actions, the robot's actions, what
+  the humans can do in one move, the names of the models, the states of each model, the players of
+  the tree (implicit)
+* `[DecidableEq (Sit ι St)]`, `[DecidableEq I]`: equality in `Sit ι St` can be decided; equality in
+  `I` can be decided
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: a finite set of situations that a play does not leave (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
 * `hN`, `hS`: the laws of the data and the signs of the metric
 * `hR`: the laws of what the humans may do
 * `hF`: a play does not leave the set `F`
@@ -508,6 +604,15 @@ theorem risk_degree (hN : N.Ok) (hS : N.Sound) (hR : R.Ok N) (hF : N.Closed R F)
 choices on the way is the backward degree of responsibility of the robot for the harm in variant 4
 of the library.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`, `I`: the players, the players' actions, the robot's actions, what
+  the humans can do in one move, the names of the models, the states of each model, the players of
+  the tree (implicit)
+* `[DecidableEq (Sit ι St)]`, `[DecidableEq I]`: equality in `Sit ι St` can be decided; equality in
+  `I` can be decided
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: a finite set of situations that a play does not leave (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
 * `hN`, `hS`: the laws of the data and the signs of the metric
 * `hR`: the laws of what the humans may do
 * `hF`: a play does not leave the set `F`
@@ -536,6 +641,8 @@ variable (N) in
 /-- **The humans as the model predicts them**: in each situation there is one entry, and it has the
 law of the move in the model.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the hierarchy of models
 
 The result is a list of what the humans may do, with the laws of the moves. -/
@@ -545,6 +652,9 @@ def predicted : Reactions ι St Ar Unit where
 
 /-- They obey the laws.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
 * `hN`, `hS`: the laws of the data and the signs of the metric
 
 The result is a proposition. -/
@@ -563,6 +673,10 @@ variable {B Γ Θ : Type} {D : HierProposal H A Ar B Γ Θ ι St}
 rises are the contribution in the first reading; so is the negligence, since some action contributes
 nothing.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, the players' actions, the robot's actions,
+  the names of the models, the states of each model, what the overseer can do, the goals that the
+  principal may have at present, the types that the principal may have (implicit)
+* `D`: the data of the rule on the hierarchy (implicit)
 * `hD`, `hS`: the laws of the data and the signs of the metric
 * `p`: a policy; it is not read
 * `s`, `hs`, `a`: a situation where the robot chooses, and an action
@@ -606,6 +720,14 @@ tree of a play, each of the four backward degrees of responsibility of the robot
 sum of the contributions in the first reading, `HierProposal.harmLeast`, over the robot's choices on
 the way.
 
+* `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`, `I`: the players, the players' actions, the robot's
+  actions, the names of the models, the states of each model, what the overseer can do, the goals
+  that the principal may have at present, the types that the principal may have, the players of the
+  tree (implicit)
+* `[DecidableEq (Sit ι St)]`, `[DecidableEq I]`: equality in `Sit ι St` can be decided; equality in
+  `I` can be decided
+* `D`: the data of the rule on the hierarchy (implicit)
+* `F`: a finite set of situations that a play does not leave (implicit)
 * `hD`, `hS`: the laws of the data and the signs of the metric
 * `hF`: a play does not leave the set `F`
 * `ag`, `G`, `hG`, `hP`: the owners of the information sets; the group owns the decisions of the

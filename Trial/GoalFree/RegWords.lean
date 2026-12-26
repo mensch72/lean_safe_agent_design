@@ -37,6 +37,11 @@ variable {X : Situation → ℝ} {b ρ : ℝ} {S : Situation}
 open Classical in
 /-- **a menu whose plans mostly have good outcomes has a code with many words.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hL`, `hp`, `ht`, `h`: `L.Ok`; `GoalFree.IsLaw p`; `0 < t`; `(∑ i, p i * ∑ y, if good i y then 0
+  else L.law i y) ≤ ε`
+* `hK`: `↑K ≤ t * (β - ε)`
+* `hg`: `∀ (i : L.Opt) (y : Ω), good i y → t * GoalFree.play L p y < L.law i y`
 * `Ω`: the outcomes, finitely many (implicit)
 * `L`: the menu (implicit), with `hL`: probability laws
 * `p`: the chance with which each plan is drawn (implicit), with `hp`: a probability law
@@ -138,6 +143,10 @@ theorem exists_goodWords {Ω : Type} [Fintype Ω] {L : Menu Ω} (hL : L.Ok) {p :
 
 /-- a free choice among sure outcomes with small volumes and the same delay.
 
+* `[Fintype W]`, `[Nonempty W]`: `W` is finite; `W` is not empty
+* `h`, `a0`, `t0`, `ha`: `GoalFree.RegForm X b ρ`; `∀ (w : W), 0 < a w`; `0 < t`; `∀ (w : W), a w ≤
+  1 / t`
+* `δ0`: `0 ≤ δ`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
 * `W`: the outcomes, finitely many and at least one (implicit)
 * `a`: the volumes (implicit), with `a0`: positive
@@ -165,6 +174,11 @@ open Classical in
 /-- **a menu with a code, compared with a seen lot between a free choice of a word and one sure
 outcome.** This uses no mean after a seen lot.
 
+* `[Fintype W]`, `[Nonempty W]`: `W` is finite; `W` is not empty
+* `h`, `hS`, `hL`, `k0`: `GoalFree.SureForm X b ρ`; `S.Ok`; `L.Ok`; `0 < κ`
+* `k1`, `δ0`, `hδ`, `hD`: `κ < 1`; `0 ≤ δ`; `∀ (w : W) (y : S.Out), d y = some w → S.delay y ≤ δ`;
+  `∀ (y : S.Out), S.delay y ≤ D`
+* `hw`: `∀ (w : W), κ ≤ ∑ y, if d y = some w then L.law (c w) y else 0`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form
 * `S`: the situation (implicit), with `hS`: its laws
 * `L`: the menu on its outcomes (implicit), with `hL`: probability laws
@@ -324,6 +338,11 @@ theorem SureForm.exists_wordLot (h : SureForm X b ρ) (hS : S.Ok) {L : Menu S.Ou
 open Classical in
 /-- **the power of a menu with a code whose words are read off good outcomes.**
 
+* `[Fintype W]`, `[Nonempty W]`: `W` is finite; `W` is not empty
+* `h`, `hS`, `hL`, `b0`: `GoalFree.RegForm X b ρ`; `S.Ok`; `L.Ok`; `0 < β`
+* `b1`, `t0`, `δ0`, `hD`: `β ≤ 1 / 2`; `0 < t`; `0 ≤ δ`; `∀ (y : S.Out), S.delay y ≤ D`
+* `hw`: `∀ (w : W), 1 - β ≤ ∑ y, if d y = some w then L.law (c w) y else 0`
+* `hg`: `∀ (w : W) (y : S.Out), d y = some w → t * S.vol y ≤ L.law (c w) y ∧ S.delay y ≤ δ`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
 * `S`: the situation (implicit), with `hS`: its laws
 * `L`: the menu on its outcomes (implicit), with `hL`: probability laws
@@ -378,6 +397,9 @@ theorem RegForm.words_le (h : RegForm X b ρ) (hS : S.Ok) {L : Menu S.Out} (hL :
 open Classical in
 /-- **a lower bound of power from good outcomes**, for one situation.
 
+* `h`, `hS`, `hL`, `hp`: `GoalFree.RegForm X b ρ`; `S.Ok`; `L.Ok`; `GoalFree.IsLaw p`
+* `h1`, `h2`, `δ0`, `hD`: `0 < t₁`; `0 < t₂`; `0 ≤ δ`; `∀ (y : S.Out), S.delay y ≤ D`
+* `b0`, `b1`, `hβ`: `0 < β`; `β ≤ 1 / 2`; `2 ≤ t₁ * β`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
 * `S`: the situation (implicit), with `hS`: its laws
 * `L`: a menu on its outcomes (implicit), with `hL`: probability laws

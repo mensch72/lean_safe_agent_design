@@ -24,7 +24,8 @@ The first two are further costs of the rule. The third one is the old rule with 
 * `overseers_exactly_one`: for every charge, exactly one behaviour follows the rule, if the levels
   read later choices only, as the least level does (`Proposal.leastLevel`).
 * `Held.play_overseer`: a bound over a play for each single overseer. If the charge is at least `K`
-  for each unit that `o` loses, then after `k` choices `M_o` is on average at most
+  for each unit that `o` loses, if some action keeps everything at every state, and if the level of
+  `o` is at most the present value of `M_o`, then after `k` choices `M_o` is on average at most
   `M_o(s) + k·C/K`. This covers the first two versions (`Held.play_each`, `Held.play_greatest`).
 * For the sum of the changes only the weighted sum is bounded (`Proposal.Held.play_steer`). A single
   overseer may lose everything: see the example in `Trial/Rules/OverseersExample.lean`.
@@ -44,6 +45,8 @@ variable (D : Proposal n St Ar Ah Γ Θ)
 
 /-- **The data with another overseer.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `o`: the human who can stop the robot now
 
@@ -52,6 +55,8 @@ def watchedBy (o : Fin n) : Proposal n St Ar Ah Γ Θ := { D with overseer := o 
 
 /-- **`M_o(s)`, what one overseer cannot prevent**, if all others act as the model predicts.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `κ`, `ε`: the exponent and the floor of the capabilities, as in `Proposal.unprevented`
 * `o`: the overseer
@@ -64,6 +69,9 @@ noncomputable def unpreventedBy (κ : ℕ) (ε : ℝ) (o : Fin n) (π : St → F
 
 /-- the measure for the overseer of the data is the old one.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data
 * `κ`, `ε`: the exponent and the floor
 
 The result is the equation. -/
@@ -73,6 +81,8 @@ theorem unpreventedBy_overseer (κ : ℕ) (ε : ℝ) :
 /-- **What each overseer loses by an action**: the expected value of `M_o` at the next state less
 the level `m_o(s)`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `κ`, `ε`: the exponent and the floor
 * `m`: the level for each overseer, for a policy and a state
@@ -87,6 +97,8 @@ noncomputable def overseerLoss (κ : ℕ) (ε : ℝ) (m : (St → FinDist ℝ Ar
 
 /-- **The least level for each overseer**: the least expected value of `M_o` after an action.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `κ`, `ε`: the exponent and the floor
 * `π`: the robot's policy; only the later choices are read
@@ -101,6 +113,9 @@ variable {D}
 
 /-- what one overseer cannot prevent reads the choices from the state on.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `κ`, `ε`, `o`: the exponent, the floor and the overseer
 * `π`, `π'`, `s`, `h`: two policies that agree at the state and at every state of lower rank
 
@@ -112,6 +127,9 @@ theorem unpreventedBy_reads (κ : ℕ) (ε : ℝ) (o : Fin n) {π π' : St → F
 
 /-- **The least levels read later choices only.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `hD`: the laws of the data
 * `κ`, `ε`, `o`: the exponent, the floor and the overseer
 
@@ -123,6 +141,9 @@ theorem leastLevel_later (hD : D.Ok) (κ : ℕ) (ε : ℝ) (o : Fin n) :
 
 /-- **The charge for what the overseers lose reads later choices only.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `hD`: the laws of the data
 * `κ`, `ε`: the exponent and the floor
 * `m`, `hm`: the levels, and what they read
@@ -139,6 +160,9 @@ theorem overseers_later (hD : D.Ok) (κ : ℕ) (ε : ℝ) {m : (St → FinDist �
 
 /-- **Exactly one behaviour follows the rule with several overseers**, for every charge.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`: equality in `St` can be decided
 * `D`, `hD`: the data and their laws
 * `b`: how strongly the other parts count
 * `v`, `hv`, `hr`, `hc`: the versions, and what their measures and levels read
@@ -164,6 +188,12 @@ variable {b : Strengths} {v : Versions St Ar} {p : St → Ar → ℝ}
 /-- **What one overseer cannot prevent stays bounded**, if the charge is at least `K` for each unit
 that this overseer loses.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: the factors of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `p`: a number for every state and action of the robot (implicit)
 * `C`, `K`, `hK`, `o`, `hC`: the charge, and the strength with which it counts the loss of `o`
 * `κ`, `ε`, `m`: the exponent, the floor and the levels
 * `hH`, `hρ`: the setting, for the rule with the charge as a further cost; no contribution to harm
@@ -193,6 +223,25 @@ theorem Held.play_overseer {C : (Fin n → ℝ) → ℝ} {K : ℝ} (hK : 0 < K) 
 
 /-- **Each loss for itself: every overseer keeps their means**, up to the budget.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: the factors of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `p`: a number for every state and action of the robot (implicit)
+* `κ`, `N`: a natural number (implicit)
+* `ε`, `U`: a number (implicit)
+* `m`: the level for each overseer, for a policy and a state (implicit)
+* `k`: a natural number
+* `s`: the state
+* `hU`, `hN`: `0 ≤ U`; `1 ≤ N`
+* `hH`: `D.Held b.plus (v.plus b.harm fun π s a ↦ Constrained.eachLoss w (D.overseerLoss κ ε m π s
+  a)) p`
+* `hρ`: `∀ (s : St), D.model.terminal s = false → ∀ a ∈ D.model.robotMenu s, 0 ≤ b.harm * v.harm
+  (D.policy p) s a`
+* `h`: `∀ (s : St), D.model.terminal s = false → ∃ a, D.KeepsAll (v.plus b.harm fun π s a ↦
+  Constrained.eachLoss w (D.overseerLoss κ ε m π s a)) (D.policy p) U N s a`
+* `hm`: `∀ (s : St), m (D.policy p) s o ≤ D.unpreventedBy κ ε o (D.policy p) s`
 * `w`, `hw`, `o`, `ho`: the strengths, none negative, and an overseer who counts
 * the other arguments: as in `Held.play_overseer`, with the charge `eachLoss w`
 
@@ -214,6 +263,25 @@ theorem Held.play_each {w : Fin n → ℝ} (hw : ∀ o, 0 ≤ w o) {o : Fin n} (
 
 /-- **The greatest loss only: every overseer keeps their means**, up to the budget.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: the factors of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `p`: a number for every state and action of the robot (implicit)
+* `κ`, `N`: a natural number (implicit)
+* `ε`, `U`: a number (implicit)
+* `m`: the level for each overseer, for a policy and a state (implicit)
+* `k`: a natural number
+* `s`: the state
+* `hU`, `hN`: `0 ≤ U`; `1 ≤ N`
+* `hH`: `D.Held b.plus (v.plus b.harm fun π s a ↦ Constrained.greatestLoss w (D.overseerLoss κ ε m π
+  s a)) p`
+* `hρ`: `∀ (s : St), D.model.terminal s = false → ∀ a ∈ D.model.robotMenu s, 0 ≤ b.harm * v.harm
+  (D.policy p) s a`
+* `h`: `∀ (s : St), D.model.terminal s = false → ∃ a, D.KeepsAll (v.plus b.harm fun π s a ↦
+  Constrained.greatestLoss w (D.overseerLoss κ ε m π s a)) (D.policy p) U N s a`
+* `hm`: `∀ (s : St), m (D.policy p) s o ≤ D.unpreventedBy κ ε o (D.policy p) s`
 * `w`, `o`, `ho`: the strengths, and an overseer who counts
 * the other arguments: as in `Held.play_overseer`, with the charge `greatestLoss w`
 
@@ -236,6 +304,8 @@ variable (D)
 
 /-- **The sum of the changes is the old rule for a weighted sum of the measures.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `w`: the exchange rates between the overseers
 * `κ`, `ε`, `m`: the exponent, the floor and the levels

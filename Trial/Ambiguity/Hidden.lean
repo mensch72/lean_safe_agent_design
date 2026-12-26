@@ -265,6 +265,9 @@ variable [Semiring K] {V : Type} [AddCommMonoid V] [Module K V]
 
 /-- after the choice of `ϑ` the modified model runs as the model `F ϑ` does.
 
+* `n`: the fuel after the first move
+* `x`: the state
+* `Φ`: the function of the history
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of the
   models
 * `Θ`: the names of the models

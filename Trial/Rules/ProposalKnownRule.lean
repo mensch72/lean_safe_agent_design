@@ -25,6 +25,10 @@ variable {n : ℕ} {St Ar Ah Γ Θ : Type} {D : Proposal n St Ar Ah Γ Θ} {v : 
 
 /-- **The readings with help, by risk and by negligence do not depend on the policy.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
 * `π`, `π'`: two policies
 
 The result is a conjunction of three equations. -/
@@ -34,6 +38,10 @@ theorem Proposal.known_const (π π' : St → FinDist ℝ Ar) :
 
 /-- **The measures of the project fit the induction** with every such reading.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
 * `hD`: the laws of the data
 * `hL`: the measure of long-term power fits the induction, for example `paperLP_fits`
 * `κ`, `ε`, `hM`: what the overseer cannot prevent is measured by the deficit
@@ -48,6 +56,10 @@ theorem const_fits (hD : D.Ok) (hL : LPFits v.lp) {κ : ℕ} {ε : ℝ}
 
 /-- **The measures of the project are continuous** with every such reading and the own references.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
 * `hD`: the laws of the data
 * `hL`: the measure of long-term power is continuous, for example `paperLP_cont`
 * `hr`, `hm`: the reference is `L(s)`, and the level is `M(s)`
@@ -70,6 +82,11 @@ variable {b : Strengths}
 /-- **Exactly one behaviour follows the rule** with every such reading, if the reference and the
 level read later choices only.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`: equality in `St` can be decided
+* `D`: the data of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
 * `hD`: the laws of the data
 * `b`: the strengths
 * `hL`: the measure of long-term power fits the induction, for example `paperLP_fits`
@@ -87,6 +104,12 @@ theorem const_exactly_one [DecidableEq St] (hD : D.Ok) (b : Strengths) (hL : LPF
 /-- **Some behaviour follows the rule** with every such reading and the robot's own values as
 references.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[Finite St]`, `[Finite Ar]`: `St` is finite; `Ar` is finite
+* `D`: the data of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `b`: the strengths (implicit)
 * `hD`: the laws of the data
 * `hb`: the strength for long-term power is a continuous function of the reference
 * `hL`: the measure of long-term power is continuous, for example `paperLP_cont`
@@ -105,6 +128,12 @@ theorem own_const_exists [Finite St] [Finite Ar] (hD : D.Ok) (hb : Continuous b.
 /-- **With a pick exactly one behaviour is left**, with every such reading and the robot's own
 values.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[Finite St]`, `[Finite Ar]`: `St` is finite; `Ar` is finite
+* `D`: the data of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `b`: the strengths (implicit)
 * `hD`: the laws of the data
 * `hb`: the strength for long-term power is a continuous function of the reference
 * `hL`, `hL'`: the measure of long-term power is continuous and fits the induction

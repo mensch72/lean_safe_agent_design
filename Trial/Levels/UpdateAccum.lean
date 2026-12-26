@@ -62,6 +62,12 @@ def StepUpdate.accLow (R : StepReading S X K) (u : StepUpdate S X K) : StepReadi
 
 * all arguments: as in `StepUpdate.accLow`, with `R` the upper reading so far
 
+* `X`, `K`: the fine states, the scalars (implicit)
+* `[DecidableEq X]`, `[LinearOrder K]`: equality in `X` can be decided; `K` is linearly ordered
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `R`: a reading of the steps
+* `u`: the refinement
+
 The result is a reading. -/
 def StepUpdate.accHigh (R : StepReading S X K) (u : StepUpdate S X K) : StepReading S X K :=
   R.set u.src u.ev u.pre u.act fun v => min (R u.src u.ev u.pre u.act v) (u.hi v)
@@ -81,6 +87,7 @@ def StepUpdate.Sound (u : StepUpdate S X K) (R : StepReading S X K) : Prop :=
 omit [DecidableEq X] in
 /-- the order of readings is transitive.
 
+* `[LinearOrder K]`, `[Zero K]`: `K` is linearly ordered; the 0 of `K`
 * `S`, `X`, `K`, `D`, `G`: as in `EventGameForm.ReadsLE`; `[Zero K]`: the weight 0
 * `R`, `R'`, `R''`, `h`, `h'`: three readings, each below the next
 
@@ -92,6 +99,7 @@ theorem EventGameForm.ReadsLE.trans [Zero K] {G : EventGameForm S X K D}
 
 /-- **accumulated readings stay between the start and the refined reading.**
 
+* `[DecidableEq X]`, `[LinearOrder K]`: equality in `X` can be decided; `K` is linearly ordered
 * `S`, `X`, `K`, `D`, `G`, `[Zero K]`: as in `EventGameForm.ReadsLE`
 * `R`: the reading of the finer model
 * `l`, `hs`: a list of refinements, each sound for `R`
@@ -203,6 +211,9 @@ theorem accumulate_bracket (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) {R Lo Hi : S
 values.**  If the new input belongs to a choice that is optimal at the current values and is exact
 there, this holds.
 
+* `[DecidableEq X]`, `[LinearOrder K]`, `[Semiring K]`, `[IsOrderedRing K]`, `[WaitWF D]`: equality
+  in `X` can be decided; `K` is linearly ordered; `K` is a semiring; sums and products in `K`
+  respect the order; the laws of waits of `D`
 * `S`, `X`, `K`, `D`, `G`, `σ`, `bd`, `lows`, `highs`, `hG`, `hσ`: as in `accumulate_bracket`
 * `Lo`, `hL`, `hb`: the lower reading, monotone and reading states of lower rank only
 * `x₀`, `e₀`, `y₀`, `a₀`: the step
@@ -228,6 +239,10 @@ theorem optValue_replace_le (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) {Lo : StepR
 /-- **a kept number stays sound**: a number that was a lower input at some step for values computed
 earlier may be accumulated later, for the same goal and metric.
 
+* `[DecidableEq X]`, `[LinearOrder K]`, `[Semiring K]`, `[IsOrderedRing K]`, `[WaitWF D]`: equality
+  in `X` can be decided; `K` is linearly ordered; `K` is a semiring; sums and products in `K`
+  respect the order; the laws of waits of `D`
+* `hstep`: `G.IsStep x₀ e₀ y₀ a₀`
 * `S`, `X`, `K`, `D`, `G`, `σ`, `bd`, `lows`, `highs`, `hG`, `hσ`, `x₀`, `e₀`, `y₀`, `a₀`: as in
   `optValue_replace_le`; `hstep`: the step is one of the model
 * `R`, `hR`, `hRb`: the refined reading, monotone and reading states of lower rank only

@@ -56,9 +56,15 @@ variable {S : Type}
 
 * `S`: the situations -/
 inductive Course (S : Type) : Type
-  /-- to be in the situation `s` for ever -/
+  /-- to be in the situation `s` for ever
+
+  * `s`: the situation -/
   | stay (s : S)
-  /-- to be in the situation `s` for the time `d`, and then to go on with the course `c` -/
+  /-- to be in the situation `s` for the time `d`, and then to go on with the course `c`
+
+  * `d`: a number
+  * `s`: the situation
+  * `c`: the course -/
   | move (d : ℝ) (s : S) (c : Course S)
 
 /-- no time is negative.
@@ -268,6 +274,7 @@ theorem disc_le_one {r d : ℝ} (hr : 0 ≤ r) (hd : 0 ≤ d) : discExp r d ≤ 
 
 /-- every number between 0 and 1 is the discount factor of some time.
 
+* `hr`, `h0`, `h1`: `0 < r`; `0 < w`; `w < 1`
 * `r`: the rate (implicit), `hr`: positive
 * `w`: the number (implicit), `h0`, `h1`: positive and below 1
 
@@ -295,6 +302,8 @@ theorem total_mul (a : ℝ) (y : S → ℝ) (c : Course S) :
 
 /-- totals add up.
 
+* `S`: the situations (implicit)
+* `r`, `κ`: a number (implicit)
 * `y`, `z`: two families of numbers
 * `c`: the course
 
@@ -307,6 +316,8 @@ theorem total_add (y z : S → ℝ) (c : Course S) :
 
 /-- the total of a constant.
 
+* `S`: the situations (implicit)
+* `r`, `κ`: a number (implicit)
 * `a`: the constant
 * `c`: the course
 
@@ -318,6 +329,8 @@ theorem total_const (a : ℝ) (c : Course S) : c.total r κ (fun _ => a) = κ * 
 
 /-- the total reads only the situations of the course.
 
+* `S`: the situations (implicit)
+* `r`, `κ`: a number (implicit)
 * `y`, `z`: two families of numbers (implicit)
 * `c`: the course (implicit)
 * `h`: they agree on the situations of the course
@@ -333,6 +346,8 @@ theorem total_congr {y z : S → ℝ} {c : Course S} (h : ∀ s ∈ c.sits, y s 
 
 /-- larger numbers have a larger total.
 
+* `S`: the situations (implicit)
+* `r`, `κ`: a number (implicit)
 * `hr`, `hκ`: the rate and the unit are not negative
 * `y`, `z`, `c`: the numbers and the course (implicit)
 * `hc`: no time is negative
@@ -352,6 +367,8 @@ theorem total_mono (hr : 0 ≤ r) (hκ : 0 ≤ κ) {y z : S → ℝ} {c : Course
 
 /-- the total of positive numbers is positive.
 
+* `S`: the situations (implicit)
+* `r`, `κ`: a number (implicit)
 * `hr`, `hκ`: the rate is not negative and the unit is positive
 * `y`, `c`: the numbers and the course (implicit)
 * `hc`: no time is negative
@@ -372,6 +389,7 @@ theorem total_pos (hr : 0 ≤ r) (hκ : 0 < κ) {y : S → ℝ} {c : Course S} (
 
 /-- the total behind `overTime` is positive.
 
+* `S`: the situations (implicit)
 * `p`: the numbers
 * `x`, `c`: the powers and the course
 * `hc`: no time is negative
@@ -383,6 +401,7 @@ theorem time_pos (p : Exps) (x : S → ℝ) {c : Course S} (hc : c.Ok) :
 
 /-- the step over time without the logarithm.
 
+* `S`: the situations (implicit)
 * `p`: the numbers
 * `x`, `c`: the powers and the course
 * `hc`: no time is negative
@@ -394,6 +413,7 @@ theorem lowOf_overTime (p : Exps) (x : S → ℝ) {c : Course S} (hc : c.Ok) :
 
 /-- the expectation of positive numbers is positive.
 
+* `hμ`, `hy`: `μ.IsProb`; `∀ c ∈ μ.support, 0 < y c`
 * `Ω`: the outcomes (implicit)
 * `μ`: the law (implicit), `hμ`: a probability law
 * `y`: the numbers (implicit), `hy`: positive at the charged outcomes
@@ -412,6 +432,7 @@ theorem expect_pos {Ω : Type} {μ : Meas ℝ Ω} (hμ : μ.IsProb) {y : Ω → 
 
 /-- the step over chance without the logarithm.
 
+* `hθ`, `hμ`: `θ ≠ 0`; `μ.IsProb`
 * `Ω`: the outcomes (implicit)
 * `θ`: the exponent (implicit), `hθ`: not 0
 * `μ`: the law (implicit), `hμ`: a probability law
@@ -424,6 +445,7 @@ theorem lowOf_overChance {Ω : Type} {θ : ℝ} (hθ : θ ≠ 0) {μ : Meas ℝ 
 
 /-- the step over the humans without the logarithm.
 
+* `hξ`, `hm`: `ξ ≠ 0`; `Pool.Peopled m`
 * `ξ`: the exponent (implicit), `hξ`: not 0
 * `m`: the powers (implicit), `hm`: somebody is there, with positive numbers of humans
 
@@ -433,6 +455,7 @@ theorem lowOf_overHumans {ξ : ℝ} (hξ : ξ ≠ 0) {m : Population ℝ} (hm : 
 
 /-- a population stays one when everybody's life is read by a function.
 
+* `hm`: `Pool.Peopled m`
 * `X`, `Y`: what a human can have (implicit)
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
 * `f`: the function
@@ -446,6 +469,8 @@ theorem Peopled.map {X Y : Type} {m : Population X} (hm : Peopled m) (f : X → 
 
 /-- one step over chance after one over time, with one exponent for both.
 
+* `S`: the situations (implicit)
+* `hμ`: `μ.Ok`
 * `p`: the numbers
 * `hp`: the exponents over chance and time agree
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
@@ -464,6 +489,8 @@ theorem lowOf_chance_time {p : Exps} (hp : p.θ = p.η) {μ : Prospect S} (hμ :
 
 /-- a common shift of all powers passes through the step over time.
 
+* `S`: the situations (implicit)
+* `hc`: no time is negative
 * `p`: the numbers
 * `x`, `a`: the powers and the shift
 * `c`: the course (implicit), `hc`: no time is negative
@@ -481,6 +508,7 @@ theorem overTime_shift (p : Exps) (x : S → ℝ) (a : ℝ) {c : Course S} (hc :
 
 /-- a common shift of all powers passes through the step over chance.
 
+* `hθ`, `hμ`: `θ ≠ 0`; `μ.IsProb`
 * `Ω`: the outcomes (implicit)
 * `θ`: the exponent (implicit), `hθ`: not 0
 * `μ`: the law (implicit), `hμ`: a probability law
@@ -511,6 +539,7 @@ theorem overChance_congr {Ω : Type} {θ : ℝ} {μ : Meas ℝ Ω} {y z : Ω →
 
 /-- **The power of `ω` humans with the same power `x`** is `x − (1/ξ) log₂ ω`.
 
+* `hξ`, `hω`: `ξ ≠ 0`; `0 < ω`
 * `ξ`: the exponent (implicit), `hξ`: not 0
 * `ω`: the number of humans (implicit), `hω`: positive
 * `x`: their power
@@ -524,6 +553,8 @@ theorem overHumans_single {ξ : ℝ} (hξ : ξ ≠ 0) {ω : ℝ} (hω : 0 < ω) 
 /-- **One group with a common life, first over the humans**: the own long-term power of each of
 them, minus `(1/ξ) log₂ ω`.
 
+* `S`: the situations (implicit)
+* `hμ`, `hω`: `μ.Ok`; `0 < ω`
 * `p`: the numbers
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 * `ω`: the number of humans (implicit), `hω`: positive
@@ -541,6 +572,8 @@ theorem group_htc (p : Exps) {μ : Prospect S} (hμ : μ.Ok) {ω : ℝ} (hω : 0
 
 /-- **One group with a common life, first over time, then over chance**: as `group_htc`.
 
+* `S`: the situations (implicit)
+* `hω`: `0 < ω`
 * `p`: the numbers
 * `μ`: the prospect
 * `ω`: the number of humans (implicit), `hω`: positive
@@ -554,6 +587,8 @@ theorem group_tch (p : Exps) (μ : Prospect S) {ω : ℝ} (hω : 0 < ω) (x : S 
 
 /-- **One group with a common life, first over time, then over the humans**: as `group_htc`.
 
+* `S`: the situations (implicit)
+* `hμ`, `hω`: `μ.Ok`; `0 < ω`
 * `p`: the numbers
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 * `ω`: the number of humans (implicit), `hω`: positive
@@ -572,6 +607,7 @@ theorem group_thc (p : Exps) {μ : Prospect S} (hμ : μ.Ok) {ω : ℝ} (hω : 0
 
 /-- for one human, first over the humans changes nothing.
 
+* `S`: the situations (implicit)
 * `p`: the numbers
 * `μ`, `x`: the prospect and the life
 
@@ -584,6 +620,7 @@ theorem single_htc (p : Exps) (μ : Prospect S) (x : S → ℝ) :
 
 /-- for one human the order time, chance, humans gives the own long-term power.
 
+* `S`: the situations (implicit)
 * `p`: the numbers
 * `μ`, `x`: the prospect and the life
 
@@ -593,6 +630,7 @@ theorem single_tch (p : Exps) (μ : Prospect S) (x : S → ℝ) :
 
 /-- for one human the order time, humans, chance gives the own long-term power.
 
+* `S`: the situations (implicit)
 * `p`: the numbers
 * `μ`, `x`: the prospect and the life
 
@@ -671,6 +709,8 @@ noncomputable def _root_.SafeAgents.Births.Flow.courses (F : Flow S) : S → Pro
 
 /-- the prospect at the edge.
 
+* `S`: the situations (implicit)
+* `F`: the course of events with chance (implicit)
 * `u`: the situation (implicit)
 * `h`: it is at the edge
 
@@ -686,6 +726,8 @@ theorem courses_edge {u : S} (h : F.edge u) : F.courses u = Meas.pure (.stay u) 
 
 /-- the prospect away from the edge.
 
+* `S`: the situations (implicit)
+* `F`: the course of events with chance (implicit)
 * `u`: the situation (implicit)
 * `h`: it is not at the edge
 
@@ -702,6 +744,7 @@ theorem courses_step {u : S} (h : ¬ F.edge u) : F.courses u =
 
 /-- the prospect of every situation is a probability law without negative times.
 
+* `S`: the situations (implicit)
 * `F`: the course of events with chance
 * `s`: the situation
 
@@ -724,6 +767,7 @@ theorem courses_ok (F : Flow S) (s : S) : (F.courses s).Ok := by
 
 /-- **The recursion of long-term powerlessness is the expected discounted total.**
 
+* `S`: the situations (implicit)
 * `F`: the course of events with chance
 * `p`: the numbers over time
 * `y`: the present powerlessness of each situation
@@ -751,6 +795,8 @@ situation `s` of a course of events with chance, `2^(−η L)` for `L = noteLong
 `s` of `V(u) = E[κ(1 − e^(−rD)) 2^(−η P(u)) + e^(−rD) V(u′)]` with
 `2^(−η P(u)) = (∑ ω 2^(−ξ x(u)))^(η/ξ)`.
 
+* `S`: the situations (implicit)
+* `hm`: `Pool.Peopled m`
 * `F`: the course of events with chance
 * `p`: the numbers `ξ`, `η`, `κ`, `r`
 * `m`: the population of lives (implicit), `hm`: somebody is there, with positive numbers of humans

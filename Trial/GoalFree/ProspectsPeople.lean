@@ -37,6 +37,7 @@ noncomputable instance : Outlook Prospect where
 /-- every number from 0 on is the power of some prospect, even of one with fixed times and finitely
 many plans that never fail.
 
+* `hX`, `hx`: `GoalFree.ProspectAxioms X`; `0 ≤ x`
 * `X`: the metric (implicit), with `hX`: the five axioms
 * `x`: the number (implicit), with `hx`: not negative
 
@@ -92,6 +93,7 @@ theorem prospect_complete_iff (Φ : Multiset (ℝ × Prospect) → ℝ) (R : Mov
 /-- **On a whole future with random times** a metric that meets the axioms is the complete metric of
 the published note: long-term power is `−(1/η) log₂` of the solution of its recursion.
 
+* `h`: `GoalFree.CompleteAxioms GoalFree.ProspectAxioms Φ R`
 * `Φ`, `R`: the value of a group and the rule for one move (implicit), with `h`: the axioms
 
 The result is the existence of the six numbers. -/
@@ -106,6 +108,8 @@ theorem prospect_long {Φ : Multiset (ℝ × Prospect) → ℝ} {R : MoveRule �
 
 /-- **The power of all determines its three numbers.**
 
+* `hξ`, `hζ`, `hr`, `hξ'`: `0 < ξ`; `1 ≤ ζ`; `0 ≤ r`; `0 < ξ'`
+* `hζ'`, `hr'`: `1 ≤ ζ'`; `0 ≤ r'`
 * `ξ`, `ζ`, `r` and `ξ'`, `ζ'`, `r'`: the numbers (implicit), each with its condition
 * `h`: the two values agree on all groups
 
@@ -131,6 +135,9 @@ theorem prospect_people_numbers {ξ ζ r ξ' ζ' r' : ℝ} (hξ : 0 < ξ) (hζ :
 
 /-- **The values determine the six numbers of the complete metric.**
 
+* `hξ`, `hζ`, `hr`, `hη`: `0 < ξ`; `1 ≤ ζ`; `0 ≤ r`; `0 < η`
+* `hω`, `hκ`, `hξ'`, `hζ'`: `0 < ω`; `0 < κ`; `0 < ξ'`; `1 ≤ ζ'`
+* `hr'`, `hη'`, `hω'`, `hκ'`: `0 ≤ r'`; `0 < η'`; `0 < ω'`; `0 < κ'`
 * `ξ`, `ζ`, `r`, `η`, `ω`, `κ` and `ξ'`, `ζ'`, `r'`, `η'`, `ω'`, `κ'`: the numbers (implicit), each
   with its condition
 * `h`: the two powers of all agree on all groups

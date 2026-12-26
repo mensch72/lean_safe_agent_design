@@ -22,18 +22,29 @@ namespace SafeAgents
 
 variable {n : ℕ} {St St' St'' Ar Ar' Ar'' Ah Ah' Ah'' Γ Γ' Γ'' : Type}
 
-/-- the image of a finite law under the identity is the law -/
+/-- the image of a finite law under the identity is the law
+
+* `K`, `α`: the scalars, the points (implicit)
+* `d`: a law -/
 private theorem fdMap_id {K α : Type} (d : FinDist K α) : d.map id = d := by
   cases d
   simp [FinDist.map]
 
-/-- renaming the points of a finite law along a bijection and back gives the law -/
+/-- renaming the points of a finite law along a bijection and back gives the law
+
+* `K`, `α`, `β`: the scalars, the points, the points of the second kind (implicit)
+* `e`: a bijection
+* `d`: a law -/
 private theorem fdMap_symm_map {K α β : Type} (e : α ≃ β) (d : FinDist K α) :
     (d.map e).map e.symm = d := by
   rw [FinDist.map_map', Equiv.symm_comp_self, fdMap_id]
 
 /-- renaming the entries of the lists of a finite law along a bijection and back gives the
-law -/
+law
+
+* `K`, `α`, `β`: the scalars, the points, the points of the second kind (implicit)
+* `e`: a bijection
+* `d`: a law on lists -/
 private theorem fdMap_listSymm_map {K α β : Type} (e : α ≃ β) (d : FinDist K (List α)) :
     (d.map (List.map e)).map (List.map e.symm) = d := by
   rw [FinDist.map_map', List.map_comp_map, Equiv.symm_comp_self, List.map_id_fun, fdMap_id]

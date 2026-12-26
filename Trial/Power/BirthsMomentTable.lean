@@ -94,6 +94,8 @@ theorem loss_eq (ξ k : ℝ) (m : Population ℝ) : loss ξ k m = aggLow ξ m - 
 
 /-- the sum is not negative if every power has powerlessness at least `k`.
 
+* `ξ`: how strongly the least powerful count (implicit)
+* `k`: a number (implicit)
 * `m`: the population (implicit)
 * `hm`: positive numbers
 * `h`: every powerlessness is at least `k`
@@ -106,6 +108,8 @@ theorem loss_nonneg {m : Population ℝ} (hm : ∀ q ∈ m, 0 < q.1) (h : ∀ q 
 
 /-- the sum is not positive if every power has powerlessness at most `k`.
 
+* `ξ`: how strongly the least powerful count (implicit)
+* `k`: a number (implicit)
 * `m`: the population (implicit)
 * `hm`: positive numbers
 * `h`: every powerlessness is at most `k`
@@ -124,6 +128,7 @@ theorem loss_nonpos {m : Population ℝ} (hm : ∀ q ∈ m, 0 < q.1) (h : ∀ q 
 
 /-- for a positive exponent, more power is less powerlessness.
 
+* `ξ`: how strongly the least powerful count (implicit)
 * `hξ`: the exponent is positive
 * `x`, `y`: two powers (implicit)
 
@@ -142,6 +147,7 @@ def RanksBy (ξ k : ℝ) (Φ : Version) : Prop := ∀ (N : ℝ) (m m' : Populati
 
 /-- the total ranks by powerlessness itself, `k = 0`.
 
+* `ξ`: how strongly the least powerful count (implicit)
 * `hξ`: the exponent is positive
 
 The result is `RanksBy ξ 0 (vTotal ξ)`. -/
@@ -174,6 +180,7 @@ theorem aggLow_all (ξ z N : ℝ) (n : Population ℝ) : aggLow ξ ((N - size n,
 populations of at most `N` living humans compare as with the critical level `z`, for every `N`
 (`aggLow_all`).
 
+* `ξ`: how strongly the least powerful count (implicit)
 * `hξ`: the exponent is positive
 * `z`: the power of a human who does not live
 
@@ -189,6 +196,9 @@ theorem all_ranksBy (hξ : 0 < ξ) (z : ℝ) : RanksBy ξ (lowOf ξ z) (vAll ξ 
 
 /-- strict comparison by the sum.
 
+* `ξ`: how strongly the least powerful count (implicit)
+* `k`: a number (implicit)
+* `Φ`: the version (implicit)
 * `h`: the version ranks by the sum
 * `N`, `m`, `m'`: the number of all humans and two populations (implicit)
 * `hm`, `hm'`: they fit
@@ -202,6 +212,9 @@ theorem RanksBy.lt_iff (h : RanksBy ξ k Φ) {N : ℝ} {m m' : Population ℝ} (
 
 /-- **More power of one player is more**, for every version that ranks by the sum.
 
+* `ξ`: how strongly the least powerful count (implicit)
+* `k`: a number (implicit)
+* `Φ`: the version (implicit)
 * `hξ`: the exponent is positive
 * `h`: the version ranks by the sum
 
@@ -217,6 +230,9 @@ theorem RanksBy.morePower (hξ : 0 < ξ) (h : RanksBy ξ k Φ) : AxiomMorePower 
 /-- **Existence independence**, for every version that ranks by the sum: a further population adds
 the same on both sides.
 
+* `ξ`: how strongly the least powerful count (implicit)
+* `k`: a number (implicit)
+* `Φ`: the version (implicit)
 * `h`: the version ranks by the sum
 
 The result is `AxiomExistence Φ`. -/
@@ -227,6 +243,8 @@ theorem RanksBy.existence (h : RanksBy ξ k Φ) : AxiomExistence Φ :=
 
 /-- **The level `c` is critical** for a version with the amount `k = 2^(−ξ c)`.
 
+* `ξ`: how strongly the least powerful count (implicit)
+* `Φ`: the version (implicit)
 * `c`: the level (implicit)
 * `h`: the version ranks by the sum with that amount
 
@@ -239,6 +257,8 @@ theorem RanksBy.isLevel {c : ℝ} (h : RanksBy ξ (lowOf ξ c) Φ) : IsLevel c �
 
 /-- **Mere addition** from the critical level on.
 
+* `ξ`: how strongly the least powerful count (implicit)
+* `Φ`: the version (implicit)
 * `hξ`: the exponent is positive
 * `c`: the level (implicit)
 * `h`: the version ranks by the sum with the amount `2^(−ξ c)`
@@ -253,6 +273,8 @@ theorem RanksBy.addition (hξ : 0 < ξ) {c : ℝ} (h : RanksBy ξ (lowOf ξ c) �
 /-- **No mere addition for the total** (`k = 0`): however powerful the newborn are, they add to the
 sum of powerlessness.
 
+* `ξ`: how strongly the least powerful count (implicit)
+* `Φ`: the version (implicit)
 * `h`: the version ranks by powerlessness
 
 The result is `¬ AxiomAddition Φ`. -/
@@ -269,6 +291,9 @@ power above `b` at which every human still adds to the sum, so that no number of
 than one human with more power. For `k ≥ 2^(−ξ b)` every human above `b` lowers the sum, and enough
 of them lower it below any given value.
 
+* `ξ`: how strongly the least powerful count (implicit)
+* `k`: a number (implicit)
+* `Φ`: the version (implicit)
 * `hξ`: the exponent is positive
 * `hk`: `0 ≤ k`
 * `h`: the version ranks by the sum
@@ -309,6 +334,9 @@ theorem RanksBy.noRepugnant_iff (hξ : 0 < ξ) (hk : 0 ≤ k) (h : RanksBy ξ k 
 little above `b` adds more to the sum than few enough humans with the power 0; for larger `k` a
 human a little below `b` lowers the sum more than few enough humans above `b`.
 
+* `ξ`: how strongly the least powerful count (implicit)
+* `k`: a number (implicit)
+* `Φ`: the version (implicit)
 * `hξ`: the exponent is positive
 * `hk`, `hk1`: `0 ≤ k ≤ 1`
 * `h`: the version ranks by the sum
@@ -372,6 +400,9 @@ theorem RanksBy.noSadistic_iff (hξ : 0 < ξ) (hk : 0 ≤ k) (hk1 : k ≤ 1) (h 
 /-- **No gain from a death**: exactly for `k ≥ 1`, the powerlessness of a human with the power 0.
 For smaller `k` the death of such a human lowers the sum.
 
+* `ξ`: how strongly the least powerful count (implicit)
+* `k`: a number (implicit)
+* `Φ`: the version (implicit)
 * `hξ`: the exponent is positive
 * `h`: the version ranks by the sum
 

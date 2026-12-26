@@ -51,6 +51,7 @@ structure HasCount (X : Situation → ℝ) (ζ r : ℝ) : Prop where
 
 /-- the power of a choice in terms of a seen lot over the two situations.
 
+* `hX`, `hS`, `hT`: `GoalFree.GoalFreeAxioms X`; `S.Ok`; `T.Ok`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `S`, `T`: the two situations (implicit), with `hS`, `hT`: their laws
 
@@ -63,6 +64,7 @@ theorem choice_eq (hX : GoalFreeAxioms X) {S T : Situation} (hS : S.Ok) (hT : T.
 
 /-- **the power after a seen lot is not the mean of the powers.**
 
+* `hX`: `GoalFree.GoalFreeAxioms X`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `lin`: the assumption that it is the mean, for all lots
 
@@ -89,6 +91,7 @@ theorem not_linear (hX : GoalFreeAxioms X)
 
 /-- **behind every metric on the list there is a count.**
 
+* `hX`: `GoalFree.GoalFreeAxioms X`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 
 The result is the existence of the exponent `ζ` and of the rate `r`. -/
@@ -207,6 +210,7 @@ theorem exists_hasCount (hX : GoalFreeAxioms X) : ∃ ζ r : ℝ, HasCount X ζ 
 
 /-- **a free choice among several sure outcomes.**
 
+* `[Fintype ι]`, `[Nonempty ι]`: `ι` is finite; `ι` is not empty
 * `ι`: the outcomes, finitely many and at least one
 * `a`: the volume of each
 * `δ`: the delay of each
@@ -220,6 +224,8 @@ noncomputable def pick (ι : Type) [Fintype ι] [Nonempty ι] (a δ : ι → ℝ
 
 /-- it is a situation with its laws.
 
+* `[Fintype ι]`, `[Nonempty ι]`: `ι` is finite; `ι` is not empty
+* `ha`, `hδ`: `∀ (i : ι), 0 < a i`; `∀ (i : ι), 0 ≤ δ i`
 * `ι`: the outcomes, finitely many and at least one (implicit)
 * `a`: the volumes (implicit), with `ha`: positive
 * `δ`: the delays (implicit), with `hδ`: not negative
@@ -230,6 +236,7 @@ theorem ok_pick {ι : Type} [Fintype ι] [Nonempty ι] {a δ : ι → ℝ} (ha :
 
 /-- who chooses `b` gets `b` for sure.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
 * `B`: the outcomes, finitely many and at least one (implicit)
 * `b`: the chosen one
 
@@ -239,6 +246,8 @@ theorem pickOne_law_self {B : Type} [Fintype B] [Nonempty B] (b : B) : (pickOne 
 
 /-- who chooses `b` never gets another outcome.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
+* `h`: `y ≠ b`
 * `B`: the outcomes, finitely many and at least one (implicit)
 * `b`, `y`: the chosen and the other one (implicit), with `h`: they differ
 
@@ -248,6 +257,9 @@ theorem pickOne_law_ne {B : Type} [Fintype B] [Nonempty B] {b y : B} (h : y ≠ 
 
 /-- a renaming that keeps outcomes apart keeps the laws of a free choice.
 
+* `[Fintype B]`, `[Nonempty B]`, `[Fintype C]`, `[Nonempty C]`: `B` is finite; `B` is not empty; `C`
+  is finite; `C` is not empty
+* `hf`: `Function.Injective f`
 * `B`, `C`: the old and the new names, finitely many and at least one (implicit)
 * `f`: the renaming, with `hf`: it keeps outcomes apart
 * `b`: the chosen outcome
@@ -262,6 +274,9 @@ theorem pickOne_law_map {B C : Type} [Fintype B] [Nonempty B] [Fintype C] [Nonem
 
 /-- other names of the outcomes do not change the power of a free choice.
 
+* `[Fintype ι]`, `[Nonempty ι]`, `[Fintype κ]`, `[Nonempty κ]`: `ι` is finite; `ι` is not empty; `κ`
+  is finite; `κ` is not empty
+* `hX`, `ha`, `hδ`: `GoalFree.AxiomsShared X`; `∀ (i : κ), 0 < a i`; `∀ (i : κ), 0 ≤ δ i`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `ι`, `κ`: the new and the old names, finitely many and at least one (implicit)
 * `e`: the renaming
@@ -281,6 +296,8 @@ theorem pick_equiv (hX : AxiomsShared X) {ι κ : Type} [Fintype ι] [Nonempty �
 
 /-- **the count of a free choice among sure outcomes is the sum over the outcomes.**
 
+* `[Finite ι]`, `[Fintype ι]`, `[Nonempty ι]`: `ι` is finite; `ι` is finite; `ι` is not empty
+* `h`, `hX`: `GoalFree.HasCount X ζ r`; `GoalFree.AxiomsShared X`
 * `ζ`, `r`: the exponent and the rate (implicit)
 * `X`: the metric (implicit), with `h`: `2^(ζ X)` is its count, `hX`: it meets the shared axioms
 * `ι`: the outcomes, finitely many and at least one

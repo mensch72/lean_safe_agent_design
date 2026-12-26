@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 09:40 UTC)
+## Resume here (26 December 2026, 09:47 UTC)
 
-- **State.** `main` is at merge batch 71 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 72 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -21,38 +21,37 @@ Keep this file current: update it whenever the state changes, and push.
   at 09:30 UTC: "i can only do that tonight. keep working until then autonomously." So until then no
   questions; the further review pages are made ready, the most important first: the texts of pages 2
   to 6 are written (the same metric with goals; one situation and Klyubin's empowerment; the note's
-  rule; the user's proposal in rounds and on hierarchies; responsibility and steerability), page 7
-  (beliefs, assistance games) is being written. The pages are built and shown after the new dump,
-  since they give line numbers. The user's review of the state came at 08:42 UTC. Its four concerns:
-  the definitions that await review are the bottleneck; the trial layer is hard to navigate; the
-  README and the generated files lag behind; the pace may cost depth. So the main session has
-  stopped adding new theorems and consolidates. Done: README corrected; a fresh dump (1,287 modules,
-  25,657 declarations); the audit of the texts of batches 60 to 71 applied to the notes; a private
-  review page for the user on the first package (the published metric, by axioms that name no goal:
-  123 definitions put into 30 decisions, each with the other possible reading). Where the page is,
-  how it is made and where the answers are: the private `drafts/review/README.md`. A map of `Trial/`
-  (`Trial/MAP.md`, written by `tools/map/map.py`): 962 modules under 47 topics, each topic with its
-  question, its main theorems and what to read first; 132 modules hold the 673 definitions that the
-  58 main theorems use (earlier entries say 53 theorems; that was a miscount); the map also lists 61
-  groups of definitions with the same body. The commit gate now asks for exactly one topic for every
-  module. `Trial/README.md` is short now; its old table is the history `Trial/REGISTER.md` and is
-  not continued. The checks of citations and of argument explanations now say when the dump they
-  read is older than the Lean files; the dump is to be committed packed (`decls.json.gz`), and
-  `summary.md` counts by folder instead of listing 17,000 lines; all three come with the new dump
-  after batch 72. The paper part of audit 13 is applied to the private draft (91 pages). In work:
-  batch 72, which gives every argument of `Trial/` and of `SafeAgents/` (without the frozen core)
-  its explanation: 20,606 were missing, all are written into 545 files, only comments have changed;
-  the long build runs in the main checkout.
+  rule; the user's proposal in rounds and on hierarchies; responsibility and steerability), and so
+  are those of the pages 7 to 9 (beliefs and assistance games; aspirations and active inference;
+  hierarchies of models); two short pages are left (continuous layer and the analyst's view; the
+  axioms of the EMPO paper). The pages are built and shown after the new dump, since they give line
+  numbers. The user's review of the state came at 08:42 UTC. Its four concerns: the definitions that
+  await review are the bottleneck; the trial layer is hard to navigate; the README and the generated
+  files lag behind; the pace may cost depth. So the main session has stopped adding new theorems and
+  consolidates. Done: README corrected; a fresh dump (1,287 modules, 25,657 declarations); the audit
+  of the texts of batches 60 to 71 applied to the notes; a private review page for the user on the
+  first package (the published metric, by axioms that name no goal: 123 definitions put into 30
+  decisions, each with the other possible reading). Where the page is, how it is made and where the
+  answers are: the private `drafts/review/README.md`. A map of `Trial/` (`Trial/MAP.md`, written by
+  `tools/map/map.py`): 962 modules under 47 topics, each topic with its question, its main theorems
+  and what to read first; 132 modules hold the 673 definitions that the 58 main theorems use
+  (earlier entries say 53 theorems; that was a miscount); the map also lists 61 groups of
+  definitions with the same body. The commit gate now asks for exactly one topic for every module.
+  `Trial/README.md` is short now; its old table is the history `Trial/REGISTER.md` and is not
+  continued. The checks of citations and of argument explanations now say when the dump they read is
+  older than the Lean files; the dump is to be committed packed (`decls.json.gz`), and `summary.md`
+  counts by folder instead of listing 17,000 lines; all three come with the new dump after batch 72.
+  The paper part of audit 13 is applied to the private draft (91 pages). Batch 72 gives every
+  argument in `Trial/` and in `SafeAgents/` (without the frozen core) its explanation. In work: the
+  new dump, then the review pages.
 - **Next, in this order.** (1) Read the user's answers on the review page; an objection reopens the
-  definition. (2) Batch 72: when the build of the main checkout is through, link its files into the
-  gate worktree, assemble, gate, merge. (3) A new dump with `tools/browser/build.py`, then
-  `tools/map/map.py`; commit `index.html`, `summary.md`, `decls.json.gz`, the map; definitions that
-  stand twice in `Trial/` become one (the section "Same definition, two names" of the map). (4)
-  Review pages for the next packages: the same metric with goals; situations and Klyubin's
-  empowerment; the note's rule; the proposed rule in rounds and on hierarchies. (5) Definitions that
-  the user has approved move from `Trial/` to the library, with their proofs. (6) Only then new
-  theorems: a level for the present goal that is handed on from choice to choice
-  (`notes/proposed-rule.md`, Section 4, "Well enough"), and the open points of that note.
+  definition. (2) A new dump with `tools/browser/build.py`, then `tools/map/map.py`; commit
+  `index.html`, `summary.md`, `decls.json.gz`, the map; (3) The review pages with the new line
+  numbers, one private page for each package. (4) Definitions that stand twice in `Trial/` become
+  one (the section "Same definition, two names" of the map). (5) Definitions that the user has
+  approved move from `Trial/` to the library, with their proofs. (6) Only then new theorems: a level
+  for the present goal that is handed on from choice to choice (`notes/proposed-rule.md`, Section 4,
+  "Well enough"), and the open points of that note.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -89,7 +88,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 71 below.
+  of the merge batches 1 to 72 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -1063,6 +1062,13 @@ Keep this file current: update it whenever the state changes, and push.
   lottery (`HierPrincipals.lean`). In rounds only: the axioms for several harms, the two overseer
   versions "one is enough" and "together", and `Held.play_conflict`. `notes/proposed-rule.md`,
   Section 9.4.
+- **Merge batch 72 (26 December, GATE-OK at 09:47 UTC): every argument is explained.** The
+  docstrings of 4,863 declarations in 545 files of `Trial/` and `SafeAgents/` (without the frozen
+  core) name the role of every argument, as ruling 102 asks: 20,606 entries were missing. Where one
+  name has one meaning in a whole file the text is that of the declarations beside it; the rest
+  comes from lists by name and type that were written for this purpose, so some texts are general.
+  Only comments have changed; the code without comments was compared file by file. 182 arguments are
+  left, mostly of derived instances without a docstring.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

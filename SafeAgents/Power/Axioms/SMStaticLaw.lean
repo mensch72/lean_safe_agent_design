@@ -68,6 +68,9 @@ theorem par_expect_moveLaw_static_mod {V : Type} [AddCommMonoid V] [Module ℝ V
 /-- **the histories of the product from `fresh` or `in₁ none` with a static component are the
 lifted histories of component 1**, for every fuel and an expectation with values in a module.
 
+* `n`: the number of humans
+* `u`: the state of component 1
+* `φ`: the phase
 * `σ₁`, `σ₂`: the two timed situations over ℝ
 * `μ`, `κ`: the matching of movers and its way back
 * `V`: the values of the integrand (implicit)

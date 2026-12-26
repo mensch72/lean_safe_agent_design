@@ -48,9 +48,19 @@ variable {S : Type}
 The result is a proposition: either the course begins with this stay and does not come back to `s`,
 or it begins with another situation for a time `e`, and the rest meets `s` once, from `t − e` on. -/
 inductive Course.Once (s : S) : ℝ → ℝ → Course S → Prop
-  /-- the stay is at the beginning, and `s` does not occur in the rest `c` -/
+  /-- the stay is at the beginning, and `s` does not occur in the rest `c`
+
+  * `d`: a number
+  * `c`: the course of the situations
+  * `h`: `s ∉ c.sits` -/
   | here (d : ℝ) (c : Course S) (h : s ∉ c.sits) : Course.Once s 0 d (.move d s c)
-  /-- first there is another situation `u` for the time `e` -/
+  /-- first there is another situation `u` for the time `e`
+
+  * `e`, `d`: a number
+  * `t`: the delay
+  * `u`: a situation
+  * `c`: the course of the situations
+  * `hu`, `h`: `u ≠ s`; `Pool.Course.Once s t d c` -/
   | there (e t d : ℝ) (u : S) (c : Course S) (hu : u ≠ s) (h : Course.Once s t d c) :
       Course.Once s (e + t) d (.move e u c)
 
@@ -69,7 +79,9 @@ def AxiomSmoothing (L : LongMetric) : Prop :=
     x s₁ + δ ≤ x s₂ - δ → L S (Meas.pure c) {(ω, x)} < L S (Meas.pure c) {(ω, x')}
 
 /-- nothing is discounted at the time 0. The argument is the discount rate `r`; the result is
-`e^(−r 0) = 1`. -/
+`e^(−r 0) = 1`.
+
+* `r`: a number -/
 theorem disc_begin (r : ℝ) : discExp r 0 = 1 := by
   rw [discExp, mul_zero, neg_zero, Real.exp_zero]
 
@@ -84,6 +96,8 @@ theorem disc_two (r t d : ℝ) : discExp r (t + d) = discExp r t * discExp r d :
 
 /-- the total along a course if only the value in a situation changes that is met once.
 
+* `S`: the situations (implicit)
+* `hz`: `∀ (u : S), u ≠ s → z u = y u`
 * `s`, `t`, `d`, `c`: the situation, begin and length of the stay, the course (implicit)
 * `h`: the course is once in `s`
 * `r`, `κ`: the discount rate and the factor
@@ -103,6 +117,14 @@ theorem Course.Once.total_sub {s : S} {t d : ℝ} {c : Course S} (h : c.Once s t
 
 /-- **Moving power from a later to an earlier period raises a human's own long-term power.**
 
+* `S`: the situations (implicit)
+* `s₁`, `s₂`: a situation (implicit)
+* `t₁`, `t₂`, `d`, `δ`: a number (implicit)
+* `x`, `x'`: a number for each situation (implicit)
+* `hc`, `h1`, `h2`, `ht`: `c.Ok`; `Pool.Course.Once s₁ t₁ d c`; `Pool.Course.Once s₂ t₂ d c`; `t₁ +
+  d ≤ t₂`
+* `hd`, `hδ`, `e1`, `e2`: `0 < d`; `0 < δ`; `x' s₁ = x s₁ + δ`; `x' s₂ = x s₂ - δ`
+* `e`, `hx`: `∀ (s : S), s ≠ s₁ → s ≠ s₂ → x' s = x s`; `x s₁ + δ ≤ x s₂ - δ`
 * `p`: the numbers
 * `c`: the course (implicit), `hc`: no time is negative
 * the other arguments are those of `AxiomSmoothing`
@@ -180,6 +202,7 @@ noncomputable def Course.at : Course S → ℝ → S
 
 /-- the discounted value of `y` at each time of a course, and 0 before the beginning.
 
+* `S`: the situations (implicit)
 * `r`: the discount rate
 * `y`: a value for each situation
 * `c`: the course
@@ -191,6 +214,8 @@ noncomputable def path (r : ℝ) (y : S → ℝ) (c : Course S) (τ : ℝ) : ℝ
 
 /-- **The discounted total along a course is an integral over time.**
 
+* `S`: the situations (implicit)
+* `hr`, `hc`: `0 < r`; `c.Ok`
 * `r`: the discount rate (implicit), `hr`: positive
 * `y`: a value for each situation
 * `c`: the course (implicit), `hc`: no time is negative
@@ -249,6 +274,8 @@ theorem total_eq_integral {r : ℝ} (hr : 0 < r) (y : S → ℝ) {c : Course S} 
 
 /-- **A change that comes later by `t` changes the total by `e^(−r t)` times as much.**
 
+* `S`: the situations (implicit)
+* `hr`, `hc`, `ht`: `0 < r`; `c.Ok`; `0 ≤ t`
 * `r`: the discount rate (implicit), `hr`: positive
 * `c`: the course (implicit), `hc`: no time is negative
 * `t`: the delay (implicit)
@@ -332,6 +359,7 @@ theorem LivesSure.laterLife {p : Exps} {L : LongMetric} (h : LivesSure p L) (e :
 /-- `AxiomLaterLife` in the world with a clock: one human now, and two in the later situation, count
 the same.
 
+* `hr`: `0 < r`
 * `r`: the discount rate (implicit), `hr`: positive
 * `L`: the metric (implicit)
 * `h`: the axiom

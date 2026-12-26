@@ -46,6 +46,7 @@ variable {S : Type} {L : LongMetric}
 /-- **Both orders over the time of lives read a prospect through the single lives**: if every course
 is replaced by one that gives every human the same value, the value stays.
 
+* `S`: the situations (implicit)
 * `p`: the numbers
 * `μ`, `φ`, `m`: the prospect, the new course for each course, and the population (implicit)
 * `h`: the step over time gives the same for every life, on every course
@@ -63,6 +64,7 @@ theorem same_lives (p : Exps) {μ : Prospect S} {φ : Course S → Course S} {m 
 
 /-- **two stays of the same length change places** on a course.
 
+* `S`: the situations (implicit)
 * `len`: how long a stay is that starts at `t` and lasts for `d`, as in `AxiomExchangeTimes`
 * `c`, `c'`: the course before and after
 
@@ -88,6 +90,7 @@ def AxiomExchangeTimesChance (len : ℝ → ℝ → ℝ) (L : LongMetric) : Prop
 
 /-- the axiom with chance implies the one without.
 
+* `h`: `Pool.AxiomExchangeTimesChance len L`
 * `len`, `L`: the length and the metric (implicit), `h`: the axiom with chance
 
 The result is `AxiomExchangeTimes len L`. So with the plain duration as the length the axiom is
@@ -102,6 +105,7 @@ theorem AxiomExchangeTimesChance.sure {len : ℝ → ℝ → ℝ} (h : AxiomExch
 
 /-- **Two stays may be exchanged only if their lengths are discounted at the rate of the metric.**
 
+* `hL`: `Pool.OneLife p L`
 * `p`, `L`: the numbers and the metric (implicit), `hL`: `OneLife`, which holds for all three orders
 * `r`, `hr`: a rate (implicit), positive
 * `h`: the axiom without chance, for lengths discounted at this rate
@@ -147,6 +151,8 @@ theorem OneLife.rate_of_exchange {p : Exps} (hL : OneLife p L) {r : ℝ} (hr : 0
 discounted at the rate of the metric**, for all their other numbers. The metric of the published
 note is the case `θ = η` of the first.
 
+* `r`: a number (implicit)
+* `hr`: `0 < r`
 * `p`: the numbers; `r`, `hr`: the rate for the lengths (implicit), positive
 
 The result is the three equivalences. -/
@@ -172,6 +178,7 @@ theorem exchangeChance_iff (p : Exps) {r : ℝ} (hr : 0 < r) :
 /-- **a stretch of a course is replaced** by one of the same duration that no human alone can tell
 apart from it.
 
+* `S`: the situations (implicit)
 * `L`: the metric, for one human alone
 * `m`: the population
 * `c`, `c'`: the course before and after
@@ -198,6 +205,7 @@ def AxiomStretchChance (L : LongMetric) : Prop := ∀ (S : Type) (m : Population
 
 /-- the axiom with chance implies the one without.
 
+* `h`: `Pool.AxiomStretchChance L`
 * `L`: the metric (implicit), `h`: the axiom with chance
 
 The result is `AxiomStretch L`. -/
@@ -273,6 +281,7 @@ def AxiomFutureEquityChance (D : ℝ) (fair : ℝ → ℝ → Prop) (L : LongMet
 
 /-- the axiom with chance implies the one without.
 
+* `h`: `Pool.AxiomFutureEquityChance D fair L`
 * `D`, `fair`, `L`: as in the axiom (implicit), `h`: the axiom with chance
 
 The result is `AxiomFutureEquity D fair L`. So the bounds of `OneLife.future_only` are needed for
@@ -290,6 +299,9 @@ theorem AxiomFutureEquityChance.sure {D : ℝ} {fair : ℝ → ℝ → Prop}
 
 /-- first over the humans, equity for the future follows from its form on every single course.
 
+* `D`: the longest present stay (implicit)
+* `fair`: which trades count, by the bits given up now and the bits gained in a later situation
+  (implicit)
 * `p`: the numbers; `D`, `fair`: as in the axiom (implicit)
 * `h`: the inequality of the totals on every course, for every power `P` in the situations
 
@@ -320,6 +332,8 @@ theorem htc_future_of (p : Exps) {D : ℝ} {fair : ℝ → ℝ → Prop} (h : �
 /-- **The metric of the published note, and `humansTimeChance` with any `θ`, and equity for the
 future, with chance**: the bounds are those without chance, and they are exact.
 
+* `D`: the longest present stay (implicit)
+* `hD`: `0 ≤ D`
 * `p`: the numbers; `D`, `hD`: the longest present stay (implicit), not negative
 
 The result: with "at most the gain is given up" the axiom holds exactly if `1/2 ≤ e^(−r D)`; with a
@@ -382,6 +396,8 @@ rate may be exchanged, for all its numbers; stretches that no human alone can te
 replaced exactly for `ξ = η`; and equity for the future, where at most the gain is given up, holds
 exactly for a present stay with `1/2 ≤ e^(−r D)`.
 
+* `D`: the longest present stay (implicit)
+* `hD`: `0 ≤ D`
 * `p`: the numbers `ξ`, `η`, `κ`, `r`; `D`, `hD`: the longest present stay (implicit), not negative
 
 The result is the conjunction of the verdicts. -/

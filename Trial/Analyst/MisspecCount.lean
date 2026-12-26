@@ -19,6 +19,10 @@ namespace SafeAgents
 
 /-- two sums over a list whose terms differ by at most `c`
 
+* `Γ`: the goal labels (implicit)
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
+* `h`: `∀ (i : Γ), |f i - g i| ≤ c`
 * `K`: the scalars, a linearly ordered field; `Γ`: the labels
 * `f`, `g`: the two families of terms
 * `c`: the bound, with `h`: `|f i - g i| ≤ c` for every label
@@ -48,6 +52,17 @@ variable {S S' : GameSig} {X X' K D : Type} [Field K] [LinearOrder K] [IsStrictO
 /-- **the bound with a horizon**: the error of a capability is at most `n q ε`, where `n` is the
 rank of the state, a bound on the number of further events.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`: `K` is a field; `K` is
+  linearly ordered; sums and products in `K` respect the order strictly; the laws of waits of `D`
+* `φ`: the interpretation map (implicit)
+* `G`: the game form (implicit)
+* `σ`: the policy (implicit)
+* `w`: a number for each move (implicit)
+* `G'`: the second game form (implicit)
+* `σ'`: the policy in the second game form (implicit)
+* `w'`: a number for each move of the second game form (implicit)
+* `q`: a number (implicit)
+* `hε0`, `hε1`, `hcont`: `0 ≤ ε`; `ε ≤ 1`; `∀ (x : X'), 0 ≤ cont x ∧ cont x ≤ 1`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, states, scalars and laws of waiting times
 * `h`: reality and the model can be compared (`Comparable`, with its parameters)
 * `ε`: the tolerance per event, with `hε0`, `hε1`: it lies in `[0, 1]`
@@ -70,6 +85,17 @@ theorem gac_error_le_horizon (h : φ.Comparable G σ w G' σ' w' q) {ε : K} (h�
 /-- **the bound with discounting**: if every event is discounted by at least the factor `q < 1`,
 the error of a capability is at most `q ε / (1 - q)`, whatever the number of further events.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`: `K` is a field; `K` is
+  linearly ordered; sums and products in `K` respect the order strictly; the laws of waits of `D`
+* `φ`: the interpretation map (implicit)
+* `G`: the game form (implicit)
+* `σ`: the policy (implicit)
+* `w`: a number for each move (implicit)
+* `G'`: the second game form (implicit)
+* `σ'`: the policy in the second game form (implicit)
+* `w'`: a number for each move of the second game form (implicit)
+* `q`: a number (implicit)
+* `hε0`, `hε1`, `hcont`: `0 ≤ ε`; `ε ≤ 1`; `∀ (x : X'), 0 ≤ cont x ∧ cont x ≤ 1`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, states, scalars and laws of waiting times
 * `h`: reality and the model can be compared (`Comparable`, with its parameters)
 * `hq`: `q < 1`
@@ -93,6 +119,18 @@ theorem gac_error_le_disc (h : φ.Comparable G σ w G' σ' w' q) (hq : q < 1) {�
 `ε₁` at every state and the landings by at most `ε₂` at every move that can occur, the error of a
 capability is at most `errBound q (ε₁ + ε₂) n`, where `n` is the rank of the state.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`: `K` is a field; `K` is
+  linearly ordered; sums and products in `K` respect the order strictly; the laws of waits of `D`
+* `φ`: the interpretation map (implicit)
+* `G`: the game form (implicit)
+* `σ`: the policy (implicit)
+* `w`: a number for each move (implicit)
+* `G'`: the second game form (implicit)
+* `σ'`: the policy in the second game form (implicit)
+* `w'`: a number for each move of the second game form (implicit)
+* `q`: a number (implicit)
+* `h01`, `h02`, `hε1`, `hcont`: `0 ≤ ε₁`; `0 ≤ ε₂`; `ε₁ + ε₂ ≤ 1`; `∀ (x : X'), 0 ≤ cont x ∧ cont x
+  ≤ 1`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, states, scalars and laws of waiting times
 * `[DecidableEq X']`: the states of the model are compared
 * `h`: reality and the model can be compared (`Comparable`, with its parameters)
@@ -128,6 +166,17 @@ theorem gac_error_le_move [DecidableEq X'] (h : φ.Comparable G σ w G' σ' w' q
 the failure of the law of one move for one integrand only, the model's own value after the move.
 Then the error of the capability is at most `η ∑_{i<n} q^i`, where `n` is the rank of the state.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`: `K` is a field; `K` is
+  linearly ordered; sums and products in `K` respect the order strictly; the laws of waits of `D`
+* `φ`: the interpretation map (implicit)
+* `G`: the game form (implicit)
+* `σ`: the policy (implicit)
+* `w`: a number for each move (implicit)
+* `G'`: the second game form (implicit)
+* `σ'`: the policy in the second game form (implicit)
+* `w'`: a number for each move of the second game form (implicit)
+* `q`: a number (implicit)
+* `hη`: `0 ≤ η`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, states, scalars and laws of waiting times
 * `h`: reality and the model can be compared (`Comparable`, with its parameters)
 * `g`: the goal, a set of states of the model
@@ -203,6 +252,15 @@ variable {Γ : Type} {τ : Γ → StatePolicy S X K} {τ' : Γ → StatePolicy S
 at most `b` (here `b = errBound q ε n`), the count of `N` goals with exponent `ζ` is wrong by at
 most `N (1 - (1 - b)^ζ)`.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`: `K` is a field; `K` is
+  linearly ordered; sums and products in `K` respect the order strictly; the laws of waits of `D`
+* `φ`: the interpretation map (implicit)
+* `G`: the game form (implicit)
+* `w`: a number for each move (implicit)
+* `G'`: the second game form (implicit)
+* `w'`: a number for each move of the second game form (implicit)
+* `q`: a number (implicit)
+* `hε0`, `hε1`, `hcont`: `0 ≤ ε`; `ε ≤ 1`; `∀ (x : X'), 0 ≤ cont x ∧ cont x ≤ 1`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, states, scalars and laws of waiting times
 * `Γ`: the goal labels
 * `τ`, `τ'`: the policy for each goal label, in reality and in the model
@@ -254,6 +312,14 @@ theorem capCount_error_le (h : ∀ i, φ.Comparable G (τ i) w G' (τ' i) w' q) 
 
 /-- **the same, linear in the exponent**: at most `N ζ b` with `b = errBound q ε n`.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`: `K` is a field; `K` is
+  linearly ordered; sums and products in `K` respect the order strictly; the laws of waits of `D`
+* `φ`: the interpretation map (implicit)
+* `G`: the game form (implicit)
+* `w`: a number for each move (implicit)
+* `G'`: the second game form (implicit)
+* `w'`: a number for each move of the second game form (implicit)
+* `q`: a number (implicit)
 * `S`, `S'`, `X`, `X'`, `K`, `D`, `Γ`, `τ`, `τ'`, `h`, `ε`, `hε0`, `hε1`, `hnear`, `tgt`, `cont`,
   `hcont`, `ζ`, `gs`, `x`: as in `capCount_error_le`
 

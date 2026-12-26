@@ -152,6 +152,9 @@ namespace RoundModel
 /-- the goals reached agree in two situations with the same labels, the same rank and the same
 probability of every sequence.
 
+* `n`, `St`, `St'`, `Ar`, `Ar'`, `Ah`, `Ah'`: the number of humans, the states, the states, the
+  robot's actions, the robot's actions, the humans' actions, the humans' actions (implicit)
+* `n'`: a natural number (implicit)
 * `n`, `St`, `Ar`, `Ah`, and the same with `'`: the two types of models (implicit)
 * `Γ`: the goal labels, the same in both (implicit)
 * `M`, `M'`: the models (implicit)

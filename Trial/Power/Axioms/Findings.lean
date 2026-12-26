@@ -370,6 +370,7 @@ private theorem paperI_sum_scale {ζ c : ℝ} (hc : 0 ≤ c) {m : Multiset ℝ}
 
 /-- the entries of a profile of the EMPO paper's capability are non-negative (`paperC_nonneg`).
 
+* `x`: the value
 * `γh`: the human's discount factor (implicit)
 * `hγ0`: the hypothesis `0 ≤ γh`
 * `n`: the number of humans (implicit)

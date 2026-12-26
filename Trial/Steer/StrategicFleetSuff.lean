@@ -114,6 +114,7 @@ theorem expForm_axioms {κ ξ c : ℝ} {N : ℕ → ℝ} (hκ : 0 < κ) (hξ : 0
 
 /-- the sum form in the shape of `expForm_axioms`.
 
+* `l`: a list of numbers
 * `D`: the set of values (implicit)
 * `Φ`: the fleet functional (implicit)
 * `κ`, `ξ`: the two parameters (implicit)

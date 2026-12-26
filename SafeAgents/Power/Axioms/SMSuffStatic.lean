@@ -239,6 +239,8 @@ theorem par_weight_lift (hA₁ : σ₁.Adm) (ω : ℝ) (x₂ : σ₂.X)
 component 1**, with the discount weights of `levelCEndGAC ω`, from the phases `fresh` and
 `in₁ none`, for a target of the product that reads component 1's state there.
 
+* `n`: the number of humans
+* `u`: the state of component 1
 * `σ₁`, `σ₂`: the two timed situations over ℝ
 * `μ`, `κ`: the matching of movers and its way back
 * `hA₁`: `σ₁` is admissible
@@ -353,6 +355,8 @@ variable {S : GameSig} {X D : Type} (G : EventGameForm S X ℝ D)
 /-- **the capability for a target that is never met is 0**, for every weight, with the
 continuation 0.
 
+* `n`: the number of humans
+* `u`: a state
 * `S`, `X`, `D`: the signature, the states and the laws of waiting times (implicit)
 * `G`: the event game form over ℝ
 * `hR`: the rank decreases along the moves

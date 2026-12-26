@@ -26,6 +26,7 @@ variable {X : Situation → ℝ}
 
 /-- a mean under the law of a sure outcome.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
 * `B`: the outcomes, finitely many and at least one (implicit)
 * `b`: the sure outcome
 * `g`: the numbers
@@ -38,6 +39,7 @@ theorem sum_pickOne {B : Type} [Fintype B] [Nonempty B] (b : B) (g : B → ℝ) 
 
 /-- every law is a mixture of sure outcomes.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
 * `B`: the outcomes, finitely many and at least one (implicit)
 * `g`: the numbers of the law
 * `y`: the outcome
@@ -50,6 +52,9 @@ theorem mix_pickOne {B : Type} [Fintype B] [Nonempty B] (g : B → ℝ) (y : B) 
 
 /-- a free choice among fewer sure outcomes does not give more power.
 
+* `[Fintype B]`, `[Nonempty B]`, `[Fintype B']`, `[Nonempty B']`: `B` is finite; `B` is not empty;
+  `B'` is finite; `B'` is not empty
+* `hX`: `GoalFree.BitsAxioms X`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `B`, `B'`: the outcomes of the two choices, finitely many and at least one (implicit)
 * `h`: `B'` has at most as many
@@ -73,6 +78,9 @@ theorem freeChoice_le_of_card (hX : BitsAxioms X) {B B' : Type} [Fintype B] [Non
 
 /-- **the free choice of a pair gives the sum of the powers.**
 
+* `[Fintype B]`, `[Nonempty B]`, `[Fintype B']`, `[Nonempty B']`: `B` is finite; `B` is not empty;
+  `B'` is finite; `B'` is not empty
+* `hX`: `GoalFree.BitsAxioms X`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `B`, `B'`: the outcomes of the two choices, finitely many and at least one
 
@@ -100,6 +108,9 @@ theorem freeChoice_prod (hX : BitsAxioms X) (B B' : Type) [Fintype B] [Nonempty 
 
 /-- **the free choice among `2^k` sure outcomes gives `k` bits.**
 
+* `B`: the outcomes, finitely many and at least one
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
+* `hX`: `GoalFree.BitsAxioms X`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `k`: the number of bits
 
@@ -130,6 +141,8 @@ theorem freeChoice_two_pow (hX : BitsAxioms X) (k : ℕ) : ∀ (B : Type) [Finty
 
 /-- **with at most `2^k` outcomes there are at most `k` bits.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hX`, `hM`, `hk`: `GoalFree.BitsAxioms X`; `M.Ok`; `Fintype.card Ω ≤ 2 ^ k`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: probability laws
@@ -148,6 +161,8 @@ theorem bare_le (hX : BitsAxioms X) {Ω : Type} [Fintype Ω] {M : Menu Ω} (hM :
 
 /-- **a free choice among at least `2^k` sure outcomes gives at least `k` bits.**
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
+* `hX`, `hk`: `GoalFree.BitsAxioms X`; `2 ^ k ≤ Fintype.card B`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `B`: the outcomes, finitely many and at least one (implicit)
 * `k`: the number of bits (implicit), with `hk`: there are at least `2^k` outcomes

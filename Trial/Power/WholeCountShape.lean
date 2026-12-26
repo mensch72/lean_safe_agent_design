@@ -24,6 +24,7 @@ variable {H A Ar : Type} {𝒟 : HierClass H A Ar} {p₀ : ℝ}
 
 /-- the waypoints that a situation shows fit the weights of the actions in its model.
 
+* `hp`: `0 < p₀`
 * `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `Hy`, `Vbar`: the hierarchy and its counts at the edge (implicit)
 * `hC`: they are sound

@@ -29,6 +29,8 @@ variable (Hy : Hierarchy ℝ D H A Ar ι St)
 /-- **One step of the note's recursion for the count**: at a hand-over the mean, at the edge the
 value there, and at a move `1 + ∑_y term(y) V(s after y)`.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
 * `Hy`: the hierarchy
 * `term`: the term of a waypoint, a function of its volume and its capability
 * `p₀`: the yardstick of volumes
@@ -45,6 +47,8 @@ noncomputable def countStep (term : ℝ → ℝ → ℝ) (p₀ : ℝ) (disc : D 
 
 /-- **The count of a play that is cut after `n` steps**, with the count 1 at the cut.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
 * `Hy`: the hierarchy
 * `term`: the term of a waypoint, a function of its volume and its capability
 * `p₀`: the yardstick of volumes
@@ -62,6 +66,9 @@ noncomputable def cutCount (term : ℝ → ℝ → ℝ) (p₀ : ℝ) (disc : D �
 
 /-- At a hand-over the step is the mean.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `hμ`: `Hy.hand s = some μ`
 * `Hy`: the hierarchy
 * `term`: the term of a waypoint, a function of its volume and its capability
 * `p₀`: the yardstick of volumes
@@ -81,6 +88,9 @@ theorem countStep_hand (term : ℝ → ℝ → ℝ) (p₀ : ℝ) (disc : D → �
 
 /-- At the edge the step is the value there.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `hs`, `he`: `Hy.hand s = none`; `Hy.atEdge s = true`
 * `Hy`: the hierarchy
 * `term`: the term of a waypoint, a function of its volume and its capability
 * `p₀`: the yardstick of volumes
@@ -105,6 +115,9 @@ theorem countStep_edge (term : ℝ → ℝ → ℝ) (p₀ : ℝ) (disc : D → �
 
 /-- At a move the step is 1 for the present situation and what each waypoint contributes.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `hs`, `ht`: `Hy.hand (ix :: up) = none`; `(Hy.model ix.fst).terminal ix.snd = false`
 * `Hy`: the hierarchy
 * `term`: the term of a waypoint, a function of its volume and its capability
 * `p₀`: the yardstick of volumes
@@ -135,6 +148,10 @@ theorem countStep_move (term : ℝ → ℝ → ℝ) (p₀ : ℝ) (disc : D → �
 /-- **At the cut a value is `b`**: a function on the situations of the cut hierarchy that is a mean
 at hand-overs, and `b` at the edge where no steps are left, is `b` wherever no steps are left.
 
+* `D`, `H`, `A`, `Ar`, `ι`: the durations of moves, the players, the players' actions, the robot's
+  actions, the names of the models (implicit)
+* `[∀ (i : ι), Nonempty (St i)]`: each `St i` is not empty
+* `s`: an element of `Sit ι fun i ↦ St i × ℕ`
 * `Hy`: the hierarchy
 * `St`: the states of each model, with at least one state in each
 * `v`, `b`: the function and the value (implicit)
@@ -167,6 +184,10 @@ theorem cut_zero [∀ i, Nonempty (St i)] {v : Sit ι (fun i => St i × ℕ) →
 /-- **The count on the cut hierarchy** is the count after as many steps of the recursion as are
 left.
 
+* `D`, `H`, `A`, `Ar`, `ι`: the durations of moves, the players, the players' actions, the robot's
+  actions, the names of the models (implicit)
+* `[∀ (i : ι), Nonempty (St i)]`: each `St i` is not empty
+* `s`: an element of `Sit ι fun i ↦ St i × ℕ`
 * `Hy`: the hierarchy
 * `St`: the states of each model, with at least one state in each
 * `term`: the term of a waypoint, a function of its volume and its capability
@@ -227,6 +248,8 @@ theorem count_cut [∀ i, Nonempty (St i)] (term : ℝ → ℝ → ℝ) (p₀ : 
 /-- **One step of the recursion for the count of powerlessness**: at a hand-over the mean, at the
 edge the value there, and at a move the mean of `low · tw(D) + disc(D) · v(next situation)`.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
 * `Hy`: the hierarchy
 * `low`: the lack of power now, `2^(−η P)`
 * `tw`: the weight of the present, a function of the time of the move
@@ -243,6 +266,8 @@ noncomputable def lowStep (low : Sit ι St → ℝ) (tw discR : D → ℝ) (VLba
 /-- **The count of powerlessness of a play that is cut after `n` steps**, with the value `b` at the
 cut.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
 * `Hy`: the hierarchy
 * `low`: the lack of power now, for each number of steps that are left
 * `tw`: the weight of the present, a function of the time of the move
@@ -259,6 +284,9 @@ noncomputable def cutLow (low : ℕ → Sit ι St → ℝ) (tw discR : D → ℝ
 
 /-- At a hand-over the step is the mean.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `hμ`: `Hy.hand s = some μ`
 * `Hy`: the hierarchy
 * `low`, `tw`, `discR`: the lack of power now, the weight of the present and the discount factor
 * `VLbar`, `v`: the values at the edge and after the step
@@ -274,6 +302,9 @@ theorem lowStep_hand (low : Sit ι St → ℝ) (tw discR : D → ℝ) (VLbar v :
 
 /-- At the edge the step is the value there.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `hs`, `he`: `Hy.hand s = none`; `Hy.atEdge s = true`
 * `Hy`: the hierarchy
 * `low`, `tw`, `discR`: the lack of power now, the weight of the present and the discount factor
 * `VLbar`, `v`: the values at the edge and after the step
@@ -295,6 +326,9 @@ theorem lowStep_edge (low : Sit ι St → ℝ) (tw discR : D → ℝ) (VLbar v :
 /-- At a move the step is the mean of the present and of what follows, weighted by the time of the
 move.
 
+* `D`, `H`, `A`, `Ar`, `ι`, `St`: the durations of moves, the players, the players' actions, the
+  robot's actions, the names of the models, the states of each model (implicit)
+* `hs`, `ht`: `Hy.hand (ix :: up) = none`; `(Hy.model ix.fst).terminal ix.snd = false`
 * `Hy`: the hierarchy
 * `low`, `tw`, `discR`: the lack of power now, the weight of the present and the discount factor
 * `VLbar`, `v`: the values at the edge and after the step
@@ -325,6 +359,11 @@ theorem lowStep_move (low : Sit ι St → ℝ) (tw discR : D → ℝ) (VLbar v :
 /-- **The count of powerlessness on the cut hierarchy** is its value after as many steps of the
 recursion as are left.
 
+* `D`, `H`, `A`, `Ar`, `ι`: the durations of moves, the players, the players' actions, the robot's
+  actions, the names of the models (implicit)
+* `[∀ (i : ι), Nonempty (St i)]`: each `St i` is not empty
+* `s`: an element of `Sit ι fun i ↦ St i × ℕ`
+* `hlow`: `∀ (s : Sit ι fun i ↦ St i × ℕ), low' s = low (cutLeft s) (cutErase s)`
 * `Hy`: the hierarchy
 * `St`: the states of each model, with at least one state in each
 * `low'`, `low`: the lack of power now on the cut hierarchy, and for each number of steps left

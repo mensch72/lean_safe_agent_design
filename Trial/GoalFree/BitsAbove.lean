@@ -38,6 +38,9 @@ variable {X : Situation → ℝ} {Ω : Type} [Fintype Ω]
 /-- **a menu imitated by draws**: after `N` draws from the law `q` each plan names the first one
 that it accepts, or tells that there is none.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hA`, `q0`, `q1`, `r0`: `A.Ok`; `∀ (y : Ω), 0 < q y`; `∑ y, q y = 1`; `0 ≤ ρ`
+* `h`: `∀ (i : A.Opt) (y : Ω), ρ * A.law i y ≤ q y`
 * `Ω`: the outcomes, finitely many (implicit)
 * `A`: the menu (implicit), with `hA`: probability laws
 * `q`: the law of the draws (implicit), with `q0`: nowhere 0, `q1`: of sum 1
@@ -113,6 +116,10 @@ theorem exists_draws {A : Menu Ω} (hA : A.Ok) {q : Ω → ℝ} (q0 : ∀ y, 0 <
 
 /-- **a menu that can be imitated by draws has at most the power of the messages.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hX`, `hA`, `q0`, `q1`: `GoalFree.BitsAxioms X`; `A.Ok`; `∀ (y : Ω), 0 < q y`; `∑ y, q y = 1`
+* `r0`, `r1`, `h`, `hN`: `0 < ρ`; `ρ < 1`; `∀ (i : A.Opt) (y : Ω), ρ * A.law i y ≤ q y`; `N ≠ 0`
+* `hk`: `N + 1 ≤ 2 ^ k`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `Ω`: the outcomes, finitely many (implicit)
 * `A`: the menu (implicit), with `hA`: probability laws
@@ -179,6 +186,9 @@ theorem all_fail_le (k s : ℕ) :
 
 /-- **a menu whose plans all stay below `2^k` times one law has hardly more than `k` bits.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hX`, `hA`, `q0`, `q1`: `GoalFree.BitsAxioms X`; `A.Ok`; `∀ (y : Ω), 0 < q y`; `∑ y, q y = 1`
+* `hk`, `h`, `hs`: `k ≠ 0`; `∀ (i : A.Opt) (y : Ω), A.law i y ≤ 2 ^ k * q y`; `s ≠ 0`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `Ω`: the outcomes, finitely many (implicit)
 * `A`: the menu (implicit), with `hA`: probability laws
@@ -211,6 +221,10 @@ theorem below_law (hX : BitsAxioms X) {A : Menu Ω} (hA : A.Ok) {q : Ω → ℝ}
 /-- **a menu whose plans exceed a bound with a small chance only is a lot whose result is
 forgotten**: over a menu that stays below twice the bound, and some other menu.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hX`, `hM`, `g0`, `e0`: `GoalFree.BitsAxioms X`; `M.Ok`; `∀ (y : Ω), 0 ≤ g y`; `0 < ε`
+* `e1`, `hk`: `ε ≤ 1 / 2`; `Fintype.card Ω ≤ 2 ^ k`
+* `h`: `∀ (i : M.Opt), (∑ y, if g y < M.law i y then M.law i y else 0) ≤ ε`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: probability laws
@@ -285,6 +299,10 @@ theorem cut_le (hX : BitsAxioms X) {M : Menu Ω} (hM : M.Ok) {g : Ω → ℝ} (g
 /-- **both steps together**: an upper bound of power from the mean of a power of the ratio to one
 law.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hX`, `hM`, `q0`, `q1`: `GoalFree.BitsAxioms X`; `M.Ok`; `∀ (y : Ω), 0 < q y`; `∑ y, q y = 1`
+* `hθ`, `hs`, `hk`, `e0`: `0 < θ`; `s ≠ 0`; `Fintype.card Ω ≤ 2 ^ k`; `0 < ε`
+* `e1`: `ε ≤ 1 / 2`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: probability laws
@@ -318,6 +336,7 @@ theorem above_once (hX : BitsAxioms X) {M : Menu Ω} (hM : M.Ok) {q : Ω → ℝ
 
 /-- the number of outcomes of the situation `n` times.
 
+* `hk`: `Fintype.card S.Out ≤ 2 ^ k`
 * `S`: the situation (implicit)
 * `k`: a number of bits (implicit), with `hk`: `S` has at most `2^k` outcomes
 * `n`: how often
@@ -335,6 +354,7 @@ theorem card_copies_le {S : Situation} {k : ℕ} (hk : Fintype.card S.Out ≤ 2 
 open Filter Topology in
 /-- **a metric that meets the axioms is at most Klyubin's empowerment.**
 
+* `hX`, `hS`: `GoalFree.BitsAxioms X`; `S.Ok`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `S`: the situation (implicit), with `hS`: its laws
 

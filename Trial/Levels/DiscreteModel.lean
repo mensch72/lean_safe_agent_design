@@ -35,6 +35,9 @@ variable {X : Type} {rank : X → ℕ} {ω δ : ℝ}
 /-- **Smaller weights, from below**: if every weight and every constant keeps at least the share
 `g`, the value keeps at least the share `g ^ rank x`.
 
+* `rank`: the rank of each state, a bound for the number of events to come (implicit)
+* `h`, `h'`, `hg0`, `hg1`: `RankDecreasing rank k`; `RankDecreasing rank k'`; `0 ≤ g`; `g ≤ 1`
+* `hc`: `∀ (x : X), 0 ≤ c x`
 * `X`: the states; `rank`: the rank, a bound for the number of events to come (implicit)
 * `k`, `k'`: the two kernels (implicit), with `h`, `h'`: both lower the rank
 * `hk`: the weights of `k` are not negative
@@ -121,6 +124,8 @@ noncomputable def waitValue (rank : X → ℕ) (c : X → ℝ) (p : Kern ℝ X X
 
 /-- weights do not add moves.
 
+* `rank`: the rank of each state, a bound for the number of events to come (implicit)
+* `h`: `RankDecreasing rank p`
 * `p`: the probabilities of the moves (implicit), with `h`: they lower the rank
 * `w`: the weights
 
@@ -133,6 +138,11 @@ theorem rankDecreasing_reweight {p : Kern ℝ X X} (h : RankDecreasing rank p) (
 /-- **Weights that shrink by a factor between `g` and 1**: the value shrinks by a factor between
 `g ^ n` and 1, if at most `n` events are to come.
 
+* `rank`: the rank of each state, a bound for the number of events to come (implicit)
+* `x`: the state (implicit)
+* `h`, `hp`, `hc`, `hw`: `RankDecreasing rank p`; `∀ (x : X), (p x).NonNeg`; `∀ (x : X), 0 ≤ c x`;
+  `∀ (x y : X), 0 ≤ w x y`
+* `hg0`, `hg1`, `hhi`, `hn`: `0 ≤ g`; `g ≤ 1`; `∀ (x y : X), w' x y ≤ w x y`; `rank x ≤ n`
 * `X`: the states; `rank`: their ranks (implicit)
 * `p`: the probabilities of the moves (implicit), with `h`: they lower the rank and `hp`: they are
   not negative
@@ -173,6 +183,11 @@ theorem waitValue_between {p : Kern ℝ X X} (h : RankDecreasing rank p)
 /-- **A whole model in discretised time, for every law of the waits**: every wait is rounded up to
 the grid with the step `δ`.
 
+* `rank`: the rank of each state, a bound for the number of events to come (implicit)
+* `x`: the state (implicit)
+* `h`, `hp`, `hc`, `hm`: `RankDecreasing rank p`; `∀ (x : X), (p x).NonNeg`; `∀ (x : X), 0 ≤ c x`;
+  `∀ (x y : X), IsTimeLaw (m x y)`
+* `hω`, `hδ`, `hn`: `0 ≤ ω`; `0 < δ`; `rank x ≤ n`
 * `X`: the states; `rank`: their ranks (implicit)
 * `p`: the probabilities of the moves (implicit), with `h`: they lower the rank and `hp`: they are
   not negative
@@ -210,6 +225,11 @@ theorem waitValue_roundUp_mem {p : Kern ℝ X X} (h : RankDecreasing rank p)
 /-- **A whole model with clocks in discretised time**, one event per step: the wait of each move is
 a clock, whose rate may depend on the move.
 
+* `rank`: the rank of each state, a bound for the number of events to come (implicit)
+* `x`: the state (implicit)
+* `h`, `hp`, `hc`, `hΛ`: `RankDecreasing rank p`; `∀ (x : X), (p x).NonNeg`; `∀ (x : X), 0 ≤ c x`;
+  `∀ (x y : X), 0 < Λ x y`
+* `hω`, `hδ`, `hn`: `0 ≤ ω`; `0 < δ`; `rank x ≤ n`
 * `X`: the states; `rank`: their ranks (implicit)
 * `p`: the probabilities of the moves (implicit), with `h`: they lower the rank and `hp`: they are
   not negative
@@ -234,6 +254,11 @@ theorem waitValue_clock_mem {p : Kern ℝ X X} (h : RankDecreasing rank p)
 /-- **The Euler variant of a whole model**: in each step the event of the current move happens with
 the probability `Λ δ`, and a step is discounted by `e^(-ω δ)`.
 
+* `rank`: the rank of each state, a bound for the number of events to come (implicit)
+* `x`: the state (implicit)
+* `h`, `hp`, `hc`, `hΛ`: `RankDecreasing rank p`; `∀ (x : X), (p x).NonNeg`; `∀ (x : X), 0 ≤ c x`;
+  `∀ (x y : X), 0 < Λ x y`
+* `hω`, `hδ`, `h2`, `hn`: `0 ≤ ω`; `0 < δ`; `ω * δ ≤ 2`; `rank x ≤ n`
 * `X`: the states; `rank`: their ranks (implicit)
 * `p`: the probabilities of the moves (implicit), with `h`: they lower the rank and `hp`: they are
   not negative
@@ -274,6 +299,9 @@ theorem waitValue_euler_mem {p : Kern ℝ X X} (h : RankDecreasing rank p)
 /-- **No error at all** for expected discounted payments, with the probability `Λ δ` and the
 discount `1/(1 + ω δ)` per step.
 
+* `rank`: the rank of each state, a bound for the number of events to come
+* `p`: an element of `Kern ℝ X X`
+* `hΛ`, `hω`, `hδ`: `∀ (x y : X), 0 < Λ x y`; `0 ≤ ω`; `0 < δ`
 * `X`: the states; `rank`: their ranks
 * `c`: the payments; `p`: the probabilities of the moves
 * `Λ`: the rate of each move (implicit), with `hΛ`: it is positive
@@ -329,6 +357,7 @@ theorem waitValue_chain (w : ℝ) (n : ℕ) :
 
 /-- **The factor `e^(-n ω δ)` is approached** on the chain of `n` events with fast clocks.
 
+* `hω`, `hδ`: `0 ≤ ω`; `0 < δ`
 * `ω`: the discount rate (implicit), with `hω`: `0 ≤ ω`
 * `δ`: the step (implicit), with `hδ`: it is positive
 * `n`: the number of events
@@ -352,6 +381,12 @@ theorem chain_ratio_tendsto (hω : 0 ≤ ω) (hδ : 0 < δ) (n : ℕ) :
 /-- **Payments while waiting**: besides `c x` on entering the state `x` a payment at the rate `r x`
 flows until the next event. The waits get longer by the discretisation, so this part can grow.
 
+* `rank`: the rank of each state, a bound for the number of events to come (implicit)
+* `x`: the state (implicit)
+* `h`, `hp`, `hp1`, `hc`: `RankDecreasing rank p`; `∀ (x : X), (p x).NonNeg`; `∀ (x : X), (p x).mass
+  ≤ 1`; `∀ (x : X), 0 ≤ c x`
+* `hr`, `hm`, `hω`, `hδ`: `∀ (x : X), 0 ≤ r x`; `∀ (x y : X), IsTimeLaw (m x y)`; `0 < ω`; `0 < δ`
+* `hn`: `rank x ≤ n`
 * `X`: the states; `rank`: their ranks (implicit)
 * `p`: the probabilities of the moves (implicit), with `h`: they lower the rank, `hp`: they are not
   negative, and `hp1`: they add up to at most 1
@@ -446,6 +481,7 @@ theorem waitValue_flow_mem {p : Kern ℝ X X} (h : RankDecreasing rank p)
 The discretised value `(1 - w')/ω` is larger than the exact value `(1 - w)/ω = 1/(Λ + ω)`, for every
 step.
 
+* `hΛ`, `hω`, `hδ`: `0 < Λ`; `0 < ω`; `0 < δ`
 * `Λ`: the rate (implicit), with `hΛ`: it is positive
 * `ω`: the discount rate (implicit), with `hω`: it is positive
 * `δ`: the step (implicit), with `hδ`: it is positive

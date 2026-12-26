@@ -37,7 +37,10 @@ on a bounded part of a space in which every plan has a density below one common 
 The result is the statement that the laws hold, that the volume is finite, and that there is such a
 bound. -/
 structure WideProspect.Bounded (S : WideProspect) : Prop extends S.Ok where
-  /-- the volume of all outcomes together is finite -/
+  /-- the volume of all outcomes together is finite
+
+  * `S`: an element of `GoalFree.WideProspect`
+  * `self`: `S.Bounded` -/
   finite : S.vol univ ≠ ∞
   /-- for one number `C`, no plan reaches a set with a chance above `C` times its volume -/
   dense : ∃ C : ℝ≥0, ∀ a B, MeasurableSet B → S.law a (B ×ˢ univ) ≤ C * S.vol B
@@ -48,6 +51,7 @@ variable {S T : WideProspect}
 
 /-- Something can be reached, so there is some volume.
 
+* `hS`: `S.Ok`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 
 The result is this fact. -/
@@ -59,6 +63,7 @@ theorem Ok.vol_ne (hS : S.Ok) : S.vol univ ≠ 0 := fun h => by
 
 /-- Some plan has a positive chance to reach anything.
 
+* `hS`: `S.Ok`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 
 The result is such a plan. -/
@@ -68,6 +73,7 @@ theorem Ok.exists_pos (hS : S.Ok) : ∃ a, S.law a univ ≠ 0 := by
 
 /-- The bound of the densities, for each plan as a measure.
 
+* `hS`: `S.Bounded`
 * `S`: the wide prospect (implicit), with `hS`: it is bounded
 
 The result is such a bound. -/
@@ -78,6 +84,7 @@ theorem Bounded.disc_le (hS : S.Bounded) : ∃ C : ℝ≥0, ∀ a, S.disc 0 a �
 
 /-- The bound of the densities also bounds the best plans.
 
+* `hS`: `S.Bounded`
 * `S`: the wide prospect (implicit), with `hS`: it is bounded
 
 The result is such a bound. -/
@@ -90,6 +97,7 @@ theorem Bounded.top_le (hS : S.Bounded) : ∃ C : ℝ≥0, S.top 0 ≤ C • S.v
 /-- **The law of two prospects, one after the other**, as one integral over the outcome and the time
 of the first one.
 
+* `hS`, `hT`, `hD`: `S.Ok`; `T.Ok`; `MeasurableSet D`
 * `S`, `T`: the wide prospects (implicit), with `hS`, `hT`: their laws
 * `a`: the plan
 * `D`: the set of outcomes and times (implicit), with `hD`: it is measurable
@@ -109,6 +117,7 @@ theorem Ok.law_andThen (hS : S.Ok) (hT : T.Ok) (a : (S.andThen T).Opt)
 
 /-- Two bounded prospects one after the other are bounded.
 
+* `hS`, `hT`: `S.Bounded`; `T.Bounded`
 * `S`, `T`: the wide prospects (implicit), with `hS`, `hT`: they are bounded
 
 The result is the conditions of a bounded prospect. -/
@@ -145,6 +154,7 @@ theorem Bounded.andThen (hS : S.Bounded) (hT : T.Bounded) : (S.andThen T).Bounde
 
 /-- If two prospects one after the other are bounded, each of them is.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the wide prospects (implicit), with `hS`, `hT`: their laws
 * `h`: the construction is bounded
 
@@ -205,6 +215,7 @@ theorem Bounded.of_andThen (hS : S.Ok) (hT : T.Ok) (h : (S.andThen T).Bounded) :
 
 /-- The law of a plan that takes the first prospect.
 
+* `hB`, `hD`: `MeasurableSet B`; `MeasurableSet D`
 * `S`, `T`: the wide prospects
 * `a`: the plan
 * `B`: the set of outcomes (implicit), with `hB`: it is measurable
@@ -220,6 +231,7 @@ theorem law_choice_inl (S T : WideProspect) (a : S.Opt) {B : Set (S.Out ⊕ T.Ou
 
 /-- The law of a plan that takes the second prospect.
 
+* `hB`, `hD`: `MeasurableSet B`; `MeasurableSet D`
 * `S`, `T`: the wide prospects
 * `b`: the plan
 * `B`: the set of outcomes (implicit), with `hB`: it is measurable
@@ -235,6 +247,7 @@ theorem law_choice_inr (S T : WideProspect) (b : T.Opt) {B : Set (S.Out ⊕ T.Ou
 
 /-- The law of a plan after a fair lot in the place of the choice.
 
+* `hB`, `hD`: `MeasurableSet B`; `MeasurableSet D`
 * `S`, `T`: the wide prospects
 * `a`: a plan for each of the two prospects
 * `B`: the set of outcomes (implicit), with `hB`: it is measurable
@@ -250,6 +263,7 @@ theorem law_coin (S T : WideProspect) (a : (S.coin T).Opt) {B : Set (S.Out ⊕ T
 
 /-- The volume of a choice.
 
+* `hB`: `MeasurableSet B`
 * `S`, `T`: the wide prospects
 * `B`: the set of outcomes (implicit), with `hB`: it is measurable
 
@@ -270,6 +284,8 @@ def part {C : Type} (U : C → WideProspect) (c : C) : (U c).Out → Σ c, (U c)
 
 /-- This part is embedded.
 
+* `C`: what the lot can show (implicit)
+* `[Fintype C]`: `C` is finite
 * `U`: for each result of the lot what follows
 * `c`: the result of the lot
 
@@ -280,6 +296,9 @@ theorem embedding_part {C : Type} [Fintype C] (U : C → WideProspect) (c : C) :
 
 /-- The law of a plan after a lot that is seen.
 
+* `C`: what the lot can show (implicit)
+* `[Fintype C]`: `C` is finite
+* `hB`, `hD`: `MeasurableSet B`; `MeasurableSet D`
 * `γ`: the chances of the lot
 * `U`: for each result of the lot what follows
 * `f`: for each result of the lot a plan
@@ -301,6 +320,9 @@ theorem law_lot {C : Type} [Fintype C] (γ : C → ℝ) (U : C → WideProspect)
 
 /-- The volume after a lot that is seen.
 
+* `C`: what the lot can show (implicit)
+* `[Fintype C]`: `C` is finite
+* `hB`: `MeasurableSet B`
 * `γ`: the chances of the lot
 * `U`: for each result of the lot what follows
 * `B`: the set of outcomes (implicit), with `hB`: it is measurable
@@ -317,6 +339,7 @@ theorem vol_lot {C : Type} [Fintype C] (γ : C → ℝ) (U : C → WideProspect)
 
 /-- A choice between two bounded prospects is bounded.
 
+* `hS`, `hT`: `S.Bounded`; `T.Bounded`
 * `S`, `T`: the wide prospects (implicit), with `hS`, `hT`: they are bounded
 
 The result is the conditions of a bounded prospect. -/
@@ -346,6 +369,7 @@ theorem Bounded.choice (hS : S.Bounded) (hT : T.Bounded) : (S.choice T).Bounded 
 
 /-- If a choice is bounded, each of its parts is.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the wide prospects (implicit), with `hS`, `hT`: their laws
 * `h`: the construction is bounded
 
@@ -374,6 +398,7 @@ theorem Bounded.of_choice (hS : S.Ok) (hT : T.Ok) (h : (S.choice T).Bounded) :
 
 /-- A fair lot in the place of a choice between two bounded prospects is bounded.
 
+* `hS`, `hT`: `S.Bounded`; `T.Bounded`
 * `S`, `T`: the wide prospects (implicit), with `hS`, `hT`: they are bounded
 
 The result is the conditions of a bounded prospect. -/
@@ -394,6 +419,7 @@ theorem Bounded.coin (hS : S.Bounded) (hT : T.Bounded) : (S.coin T).Bounded wher
 
 /-- If such a fair lot is bounded, each of its parts is.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the wide prospects (implicit), with `hS`, `hT`: their laws
 * `h`: the construction is bounded
 
@@ -420,6 +446,9 @@ theorem Bounded.of_coin (hS : S.Ok) (hT : T.Ok) (h : (S.coin T).Bounded) :
 
 /-- A lot that is seen, followed by bounded prospects, is bounded.
 
+* `C`: what the lot can show (implicit)
+* `[Fintype C]`: `C` is finite
+* `hγ`, `h1`, `hU`: `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c : C), (U c).Bounded`
 * `γ`: the chances of the lot (implicit), with `hγ`: they are positive, and `h1`: they add up to 1
 * `U`: for each result of the lot what follows (implicit), with `hU`: each is bounded
 
@@ -446,6 +475,9 @@ theorem Bounded.lot {C : Type} [Fintype C] {γ : C → ℝ} (hγ : ∀ c, 0 < γ
 
 /-- If a lot that is seen is bounded, so is what follows each of its results.
 
+* `C`: what the lot can show (implicit)
+* `[Fintype C]`: `C` is finite
+* `hγ`, `hU`: `∀ (c : C), 0 < γ c`; `∀ (c : C), (U c).Ok`
 * `γ`: the chances of the lot (implicit), with `hγ`: they are positive
 * `U`: for each result of the lot what follows (implicit), with `hU`: the laws of each
 * `h`: the construction is bounded
@@ -495,6 +527,9 @@ theorem Bounded.of_lot {C : Type} [Fintype C] {γ : C → ℝ} (hγ : ∀ c, 0 <
 
 /-- **A change of the outcome that nobody steers keeps the bound.**
 
+* `[MeasurableSpace Ω]`, `[ProbabilityTheory.IsMarkovKernel κ]`: the measurable sets of `Ω`; the
+  laws are probabilities
+* `hS`: `S.Bounded`
 * `S`: the wide prospect (implicit), with `hS`: it is bounded
 * `Ω`: the new outcomes (implicit)
 * `κ`: for each old outcome the law of the new one
@@ -527,6 +562,8 @@ end WideProspect
 open WideProspect in
 /-- **Noise, with further plans left out or made worse, does not raise power.**
 
+* `[ProbabilityTheory.IsMarkovKernel κ]`: the laws are probabilities
+* `hY`, `hS`, `hT`: `GoalFree.FiveOn D Y`; `S.Bounded`; `T.Bounded`
 * `D`, `Y`: the class of wide prospects and the metric (implicit), with `hY`: the five axioms
 * `S`, `T`: the prospect before and after the change (implicit), with `hS`, `hT`: they are bounded
 * `hD`: every bounded prospect belongs to the class
@@ -555,6 +592,7 @@ theorem FiveOn.le_of_noise {D : WideProspect → Prop} {Y : WideProspect → ERe
 
 /-- **The same for a map**: outcomes are named anew or put together.
 
+* `hY`, `hS`, `hT`, `hh`: `GoalFree.FiveOn D Y`; `S.Bounded`; `T.Bounded`; `Measurable h`
 * `D`, `Y`: the class of wide prospects and the metric (implicit), with `hY`: the five axioms
 * `S`, `T`: the prospect before and after the change (implicit), with `hS`, `hT`: they are bounded
 * `hD`: every bounded prospect belongs to the class

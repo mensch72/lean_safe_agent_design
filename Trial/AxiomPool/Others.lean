@@ -72,6 +72,8 @@ namespace Duel
 
 /-- every pair of acts has a probability law on the outcomes.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `D`: the round
 
 The result is a proposition. -/
@@ -80,6 +82,7 @@ def Ok [Fintype Ω] (D : Duel Ω) : Prop :=
 
 /-- the believed behaviour of the other player is a probability law.
 
+* `Ω`: the outcomes (implicit)
 * `D`: the round
 * `b`: the believed probability of each act of the other
 
@@ -88,6 +91,7 @@ def Belief (D : Duel Ω) (b : D.Other → ℝ) : Prop := (∀ j, 0 ≤ b j) ∧ 
 
 /-- **the human's menu against the believed behaviour of the other.**
 
+* `Ω`: the outcomes (implicit)
 * `D`: the round
 * `b`: the believed probability of each act of the other
 
@@ -98,6 +102,7 @@ noncomputable def against (D : Duel Ω) (b : D.Other → ℝ) : Menu Ω where
 
 /-- **the menu of one who decides for both.**
 
+* `Ω`: the outcomes (implicit)
 * `D`: the round
 
 The result is the menu on the outcomes whose options are the pairs of acts. -/
@@ -107,6 +112,7 @@ def together (D : Duel Ω) : Menu Ω where
 
 /-- the same round with the roles exchanged.
 
+* `Ω`: the outcomes (implicit)
 * `D`: the round
 
 The result is the round in which the other player is the one whose power is measured. -/
@@ -117,6 +123,8 @@ def swap (D : Duel Ω) : Duel Ω where
 
 /-- the round in which the other player has kept the acts of `T` only.
 
+* `Ω`: the outcomes (implicit)
+* `hT`: `T.Nonempty`
 * `D`: the round
 * `T`: the acts that are kept, with `hT`: at least one
 
@@ -129,6 +137,8 @@ variable [Fintype Ω]
 
 /-- the chance of a goal for a pair of acts.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `D`: the round
 * `u`: how far each outcome attains the goal
 * `i`, `j`: the acts of the human and of the other
@@ -140,6 +150,8 @@ noncomputable def chance (D : Duel Ω) (u : Ω → ℝ) (i : D.Own) (j : D.Other
 /-- **the guaranteed chance of a goal**: the greatest chance that the human can be sure of, whatever
 the other does.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `D`: the round
 * `u`: how far each outcome attains the goal
 
@@ -150,6 +162,8 @@ noncomputable def guaranteed (D : Duel Ω) (u : Ω → ℝ) : ℝ :=
 
 /-- the guaranteed chance is what the best act has against the worst answer.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `D`: the round
 * `u`: how far each outcome attains the goal
 
@@ -169,6 +183,9 @@ theorem guaranteed_spec (D : Duel Ω) (u : Ω → ℝ) :
 
 /-- the menu against a belief is a menu.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hD`, `hb`: `D.Ok`; `D.Belief b`
 * `D`: the round, with `hD`: its laws are probability laws
 * `b`: the belief, with `hb`: a probability law
 
@@ -184,6 +201,9 @@ theorem Ok.against {D : Duel Ω} (hD : D.Ok) {b : D.Other → ℝ} (hb : D.Belie
 
 /-- the menu of one who decides for both is a menu.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hD`: `D.Ok`
 * `D`: the round, with `hD`: its laws are probability laws
 
 The result is the property. -/
@@ -191,6 +211,8 @@ theorem Ok.together {D : Duel Ω} (hD : D.Ok) : D.together.Ok := fun i => hD i.1
 
 /-- the chance of a goal under an option of `against` is the believed average of the chances.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `D`: the round
 * `b`: the belief
 * `u`: how far each outcome attains the goal
@@ -207,6 +229,8 @@ theorem sum_against (D : Duel Ω) (b : D.Other → ℝ) (u : Ω → ℝ) (i : D.
 omit [Fintype Ω] in
 /-- a sum over pairs whose first member is fixed.
 
+* `[Fintype A]`, `[Fintype B]`, `[DecidableEq A]`: `A` is finite; `B` is finite; equality in `A` can
+  be decided
 * `A`, `B`: the two types (implicit)
 * `i`: the fixed first member
 * `f`: the weights of the second members
@@ -227,6 +251,8 @@ theorem sum_pair {A B : Type} [Fintype A] [Fintype B] [DecidableEq A] (i : A) (f
 omit [Fintype Ω] in
 /-- **one who decides for both can do whatever the human can do alone.**
 
+* `Ω`: the outcomes (implicit)
+* `hb`: `D.Belief b`
 * `D`: the round
 * `b`: the belief about the other, with `hb`: a probability law
 
@@ -248,6 +274,8 @@ theorem against_within (D : Duel Ω) {b : D.Other → ℝ} (hb : D.Belief b) :
 omit [Fintype Ω] in
 /-- the same for the other player.
 
+* `Ω`: the outcomes (implicit)
+* `hc`: `D.swap.Belief c`
 * `D`: the round
 * `c`: the belief about the human's act, with `hc`: a probability law
 
@@ -276,24 +304,38 @@ each round, belief about the other, and goal.
 The result is a type of functions. -/
 abbrev GameChance (Ω : Type) : Type 1 := ∀ D : Duel Ω, (D.Other → ℝ) → (Ω → ℝ) → ℝ
 
-/-- the note's version: the greatest chance against the believed behaviour. -/
+/-- the note's version: the greatest chance against the believed behaviour.
+
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite -/
 noncomputable def believed : GameChance Ω := fun D b u => (D.against b).best u
 
-/-- the version that does not read the belief: the guaranteed chance. -/
+/-- the version that does not read the belief: the guaranteed chance.
+
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite -/
 noncomputable def sure : GameChance Ω := fun D _ u => D.guaranteed u
 
 /-- the chance of the goal under the worst own act, against the believed behaviour: what the human
-gets in any case. -/
+gets in any case.
+
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite -/
 noncomputable def least : GameChance Ω := fun D b u =>
   Finset.univ.inf' Finset.univ_nonempty fun i => ∑ j, b j * D.chance u i j
 
-/-- the version in which a goal is within reach only from the chance 1/2 on. -/
+/-- the version in which a goal is within reach only from the chance 1/2 on.
+
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite -/
 noncomputable def half : GameChance Ω := fun D b u =>
   if 1 / 2 ≤ (D.against b).best u then (D.against b).best u else 0
 
 /-- **power follows from the rules of the game** (strict reading): the chance of each goal is the
 same for all beliefs about the other player.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `C`: the version
 
 The axiom quantifies over the round `D`, two beliefs `b` and `b'`, and the goal `u`. The result is a
@@ -304,6 +346,8 @@ def AxiomRightsOnly (C : GameChance Ω) : Prop := ∀ (D : Duel Ω) (b b' : D.Ot
 /-- **which goals are within reach follows from the rules of the game** (the reading on scope):
 under two beliefs that exclude no act of the other, the same goals have a positive chance.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `C`: the version
 
 The axiom quantifies over the round `D`, two beliefs `b` and `b'` with positive probabilities, and
@@ -315,6 +359,8 @@ def AxiomSameScope (C : GameChance Ω) : Prop := ∀ (D : Duel Ω) (b b' : D.Oth
 /-- **if the other player loses options, no goal becomes less attainable.** The belief about the
 acts that are left is the old one, divided by its sum.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `C`: the version
 
 The axiom quantifies over the round `D`, the set `T` of the acts that are left, with a positive
@@ -326,6 +372,8 @@ def AxiomOthersLose (C : GameChance Ω) : Prop := ∀ (D : Duel Ω) (T : Finset 
 
 /-- **not to know which of two behaviours the other has does not help.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `C`: the version
 
 The axiom quantifies over the round `D`, two beliefs `b` and `b'`, the probability `c` of the first,
@@ -337,6 +385,8 @@ def AxiomUncertain (C : GameChance Ω) : Prop := ∀ (D : Duel Ω) (b b' : D.Oth
 /-- the same for a metric of power: with the uncertain behaviour the power is at most the greater of
 the two.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `X`: the metric of menus
 
 The axiom quantifies over the round `D`, two beliefs `b` and `b'`, and the probability `c` of the
@@ -347,6 +397,8 @@ def AxiomUncertainPower (X : Menu Ω → ℝ) : Prop := ∀ (D : Duel Ω) (b b' 
 
 /-- **to take over the decision of another player does not lower power.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `X`: the metric of menus
 
 The axiom quantifies over the round `D` and the belief `b` about the other's act. The result is a
@@ -356,6 +408,8 @@ def AxiomAnnex (X : Menu Ω → ℝ) : Prop := ∀ (D : Duel Ω) (b : D.Other �
 
 /-- **a group that decides jointly has at least the power of each member**, for the same goals.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `X`: the metric of menus
 
 The axiom quantifies over the round `D`, the belief `b` about the second member's act and the belief
@@ -368,6 +422,8 @@ def AxiomCoalition (X : Menu Ω → ℝ) : Prop := ∀ (D : Duel Ω) (b : D.Othe
 
 /-- the note's capability as a maximum over the own acts.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `D`: the round
 * `b`: the belief about the other
 * `u`: the goal
@@ -385,6 +441,9 @@ theorem believed_spec (D : Duel Ω) (b : D.Other → ℝ) (u : Ω → ℝ) :
 
 /-- a chance is not negative.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hD`, `hu`: `D.Ok`; `∀ (ω : Ω), 0 ≤ u ω ∧ u ω ≤ 1`
 * `D`: the round, with `hD`: its laws are probability laws
 * `u`: the goal, with `hu`: between 0 and 1
 * `i`, `j`: the two acts
@@ -397,6 +456,9 @@ theorem chance_nonneg {D : Duel Ω} (hD : D.Ok) {u : Ω → ℝ} (hu : ∀ ω, 0
 /-- **which goals the note finds within reach follows from the rules of the game**: with a belief
 that excludes no act, exactly those that some pair of acts can attain.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hD`, `hb`, `hu`: `D.Ok`; `∀ (j : D.Other), 0 < b j`; `∀ (ω : Ω), 0 ≤ u ω ∧ u ω ≤ 1`
 * `D`: the round, with `hD`: its laws are probability laws
 * `b`: the belief, with `hb`: positive for every act
 * `u`: the goal, with `hu`: between 0 and 1
@@ -418,12 +480,18 @@ theorem believed_pos_iff {D : Duel Ω} (hD : D.Ok) {b : D.Other → ℝ} (hb : �
 
 /-- **the note's version has the same scope under all beliefs that exclude no act.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+
 The result is the axiom. -/
 theorem believed_sameScope : AxiomSameScope (believed (Ω := Ω)) :=
   fun _ _ _ _ hD _ _ hb hb' hu =>
     (believed_pos_iff hD hb hu).trans (believed_pos_iff hD hb' hu).symm
 
 /-- **the note's version: not to know which behaviour the other has does not help.**
+
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 
 The result is the axiom. -/
 theorem believed_uncertain : AxiomUncertain (believed (Ω := Ω)) := by
@@ -440,6 +508,9 @@ theorem believed_uncertain : AxiomUncertain (believed (Ω := Ω)) := by
 /-- **when the other's loss of options does not lower the note's capability**: if the lost acts are,
 for this goal and every own act, no better for the human than those that are left.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hT`, `hb`, `hT'`: `T.Nonempty`; `D.Belief b`; `0 < ∑ j ∈ T, b j`
 * `D`: the round
 * `T`: the acts that are left, with `hT`: at least one
 * `b`: the belief, with `hb`: a probability law, and `hT'`: positive on `T` as a whole
@@ -481,6 +552,9 @@ theorem best_lose (D : Duel Ω) (T : Finset D.Other) (hT : T.Nonempty) {b : D.Ot
 /-- **the guaranteed chance follows from the rules of the game**, and does not fall if the other
 loses options.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+
 The result is the conjunction of the strict reading, the reading on scope, and the axiom on lost
 options. -/
 theorem sure_verdicts : AxiomRightsOnly (sure (Ω := Ω)) ∧ AxiomSameScope (sure (Ω := Ω)) ∧
@@ -495,6 +569,10 @@ theorem sure_verdicts : AxiomRightsOnly (sure (Ω := Ω)) ∧ AxiomSameScope (su
 
 /-- the note's metric does not fall when the menu grows.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`, `hM`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y`; `M.Ok`
+* `hL`, `h`: `L.Ok`; `M.Within L`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: not negative
@@ -521,6 +599,9 @@ theorem noteMenu_within {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ y
 
 /-- **to annex a decision, or to decide as a group, does not lower the note's metric.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: not negative
@@ -537,6 +618,8 @@ theorem note_annex_coalition {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : 
 omit [Fintype Ω] in
 /-- the mixture of two beliefs is a belief.
 
+* `Ω`: the outcomes (implicit)
+* `hb`, `hb'`, `h0`, `h1`: `D.Belief b`; `D.Belief b'`; `0 ≤ c`; `c ≤ 1`
 * `D`: the round
 * `b`, `b'`: the two, with `hb`, `hb'`: probability laws
 * `c`: the probability of the first, with `h0`, `h1`: between 0 and 1
@@ -550,6 +633,9 @@ theorem Duel.Belief.mix {D : Duel Ω} {b b' : D.Other → ℝ} (hb : D.Belief b)
 /-- **not to know which behaviour the other has does not raise the note's metric above the greater
 of the two** for `ζ ≥ 1`: the count is at most the average of the two counts.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `1 ≤ ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y ∧ t y ≤ 1`
 * `ζ`: the exponent, with `hζ`: at least 1
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: between 0 and 1

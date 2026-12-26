@@ -31,6 +31,9 @@ variable {Ω Ω' : Type} [Fintype Ω] [Fintype Ω']
 /-- **whatever law one compares with, some plan stands out by the capacity**: relative entropy and
 worth of it add up to at least the capacity.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hq`, `hc`: `M.Ok`; `GoalFree.IsLaw q`; `∀ (i : M.Opt), GoalFree.Covers q (M.law i)`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `c`: the worth of each plan
 * `q`: the law to compare with (implicit), with `hq`: a probability law, `hc`: it covers every plan
@@ -43,6 +46,9 @@ theorem exists_le_worth {M : Menu Ω} (hM : M.Ok) (c : M.Opt → ℝ) {q : Ω �
 
 /-- **the same for any finite measure and for a share of the plan**: one plan does for all shares.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `h0`: `M.Ok`; `∀ (y : Ω), 0 ≤ q y`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `c`: the worth of each plan
 * `q`: the measure (implicit), with `h0`: not negative
@@ -76,6 +82,10 @@ theorem exists_part_worth {M : Menu Ω} (hM : M.Ok) (c : M.Opt → ℝ) {q : Ω 
 /-- **a bound for relative entropy and worth, with a finite measure to compare with, bounds the
 capacity.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `h0`, `hc`, `h`: `M.Ok`; `∀ (y : Ω), 0 ≤ q y`; `∀ (i : M.Opt), GoalFree.Covers q (M.law i)`;
+  `∀ (i : M.Opt), GoalFree.relEnt (M.law i) q + c i ≤ x`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `c`: the worth of each plan (implicit)
 * `q`: the measure (implicit), with `h0`: not negative, `hc`: it covers every plan
@@ -100,6 +110,7 @@ theorem two_rpow_planCapacity_le {M : Menu Ω} (hM : M.Ok) {c : M.Opt → ℝ} {
 
 /-- **what happens to the outcome later without influence does not raise the regularised version.**
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `r`: the rate of time (implicit), with `hr`: not negative
 
@@ -143,6 +154,8 @@ theorem regKlyubin_unsteered {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) :
 
 /-- the mean of a number on the outcome under a mixture of plans.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `M`: the menu
 * `p`: the weights of the plans
 * `e`: the number for each outcome
@@ -156,6 +169,7 @@ theorem play_mean (M : Menu Ω) (p : M.Opt → ℝ) (e : Ω → ℝ) :
 
 /-- **more plans do not lower the regularised version, and a mixture of plans adds nothing.**
 
+* `hζ`: `0 ≤ ζ`
 * `ζ`: the exponent (implicit), with `hζ`: not negative
 * `r`: the rate of time, any real
 
@@ -215,6 +229,7 @@ theorem regKlyubin_idle (ζ r : ℝ) : AxiomOutOfReach (regKlyubin ζ r) := by
 /-- the worth of a plan for two situations, one after the other: the worth of its first part, and
 the mean worth of what it does after each outcome.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `ζ`, `r`: the two numbers of the metric
 * `S`, `T`: the situations (implicit), with `hS`, `hT`: their laws
 * `i`: the plan for the first

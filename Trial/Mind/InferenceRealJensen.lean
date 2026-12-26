@@ -93,6 +93,8 @@ for
 one fixed behaviour that reads the label, and exact beliefs.  For every function in the place of the
 logarithm; no hypothesis on the length of the play.
 
+* `hex`: the beliefs are exact at the draws
+* `hπ`: `∀ (e : S.E) (y : X), σ e y = π (lab (e, y)) e`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
   the form
 * `Ω`, `L`: the readings and the labels
@@ -169,6 +171,8 @@ variable [DecidableEq Ω] {G : EventGameForm S X ℝ D} {σ : StatePolicy S X �
 /-- **classical at most sophisticated** (Jensen): for one fixed behaviour with exact beliefs the
 classical expected free energy is at most the mean of the costs at the beliefs.
 
+* `π`: an element of `L → S.E → FinDist ℝ S.A`
+* `hπ`: `∀ (e : S.E) (y : X), σ e y = π (lab (e, y)) e`
 * `S`, `X`, `D`: the signature, the states and the laws of waiting times of the form
 * `Ω`, `L`: the readings and the labels
 * `[DecidableEq Ω]`: merging equal readings

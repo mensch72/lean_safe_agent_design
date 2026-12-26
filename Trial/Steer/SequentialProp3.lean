@@ -185,6 +185,7 @@ theorem worstPath_bounds (M : LayeredModel K St Ah Ar C) (hM : M.WF) (greedy : S
 
 /-- the worst-path product is at most the greedy capability of every goal in `G(s)`.
 
+* `g`: the goal
 * `K`: the scalars, the type of the weights and probabilities
 * `C`: the cells of the robot's actions
 * `St`: the states of the model

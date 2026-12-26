@@ -43,6 +43,7 @@ namespace TimedSit
 situation over ℝ, for a goal of a counted human: the law of the next start state is a probability,
 so its charged points are those of its denotation.
 
+* `y`: an element of `σ.X`
 * `σ`: the timed situation over ℝ (implicit)
 * `hA`: `σ` is admissible
 * `h`: the human (implicit)
@@ -75,6 +76,7 @@ namespace TickSit
 situation of the Tick domain over ℝ, for a goal of a counted human: as
 `TimedSit.levelCV_charges_eq`.
 
+* `y`: an element of `σ.X`
 * `σ`: the situation of the Tick domain over ℝ (implicit)
 * `hA`: `σ` is admissible
 * `h`: the human (implicit)

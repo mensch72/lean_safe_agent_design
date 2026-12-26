@@ -36,6 +36,7 @@ variable {B : Measure ℝ → ℝ}
 
 /-- a linear reading is monotone in the law.
 
+* `h`, `hν`, `hle`: `WholeCount.LinRead B`; `IsTimeLaw ν`; `μ ≤ ν`
 * `B`: the reading (implicit), with `h`: it is linear and multiplicative
 * `μ`, `ν`: two laws (implicit), with `hν`: the second is a law of a wait, `hle`: `μ ≤ ν`
 
@@ -50,6 +51,7 @@ theorem LinRead.mono (h : LinRead B) {μ ν : Measure ℝ} (hν : IsTimeLaw ν) 
 
 /-- the value of `n` equal sure waits, one after the other.
 
+* `h`, `hd`: `WholeCount.LinRead B`; `0 ≤ d`
 * `B`: the reading (implicit), with `h`: it is linear and multiplicative
 * `d`: the wait (implicit), with `hd`: it is not negative
 * `n`: how many
@@ -66,6 +68,7 @@ theorem LinRead.dirac_mul (h : LinRead B) {d : ℝ} (hd : 0 ≤ d) (n : ℕ) :
 /-- **A sure wait never counts more than no wait**, for a reading that is linear and multiplicative
 on all laws.
 
+* `h`, `hd`: `WholeCount.LinRead B`; `0 ≤ d`
 * `B`: the reading (implicit), with `h`: it is linear and multiplicative
 * `d`: the wait (implicit), with `hd`: it is not negative
 
@@ -109,6 +112,7 @@ theorem LinRead.dirac_le_one (h : LinRead B) {d : ℝ} (hd : 0 ≤ d) : B (Measu
 /-- **A longer sure wait never counts more**, for a reading that is linear and multiplicative on all
 laws. So the example with a negative discount rate has no counterpart for random times.
 
+* `h`, `hp`, `hd`, `hdd`: `WholeCount.LinRead B`; `0 ≤ p`; `0 ≤ d`; `d ≤ d'`
 * `B`: the reading (implicit), with `h`: it is linear and multiplicative
 * `p`: the chance (implicit), with `hp`: it is not negative
 * `d`, `d'`: the waits (implicit), with `hd`: `0 ≤ d`, `hdd`: `d ≤ d'`
@@ -124,6 +128,7 @@ theorem LinRead.longer (h : LinRead B) {p d d' : ℝ} (hp : 0 ≤ p) (hd : 0 ≤
 /-- **A negative exponent breaks the axiom that an earlier arrival does not count less.** With
 `ζ < 0` half a chance to be there at once counts more than certainty.
 
+* `hζ`: `ζ < 0`
 * `ζ`, `ω`: the exponent and the discount rate, with `hζ`: `ζ < 0`
 
 The result is that `timeCount ζ ω` does not meet `sooner`. -/

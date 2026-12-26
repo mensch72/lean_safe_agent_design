@@ -192,6 +192,7 @@ theorem durEquations_of_chain {c δ : ℝ → ℝ} {y : ℝ} (hy : y ≠ 1)
 `c(d₁ + d₂) = c(d₁) + δ(d₁) c(d₂)`, the two functions are those of D-t, for `0 < a ≠ 1` and
 `ζ > 0` (`lemmaD_mul`, `lemmaD`).
 
+* `d`: a number
 * `c`, `δ`: the own term and the discount of a wait (implicit)
 * `a`, `ζ`: the discount per step and the exponent (implicit)
 * `ha`: `0 < a`

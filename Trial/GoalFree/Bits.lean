@@ -40,6 +40,8 @@ variable {X Y : Situation → ℝ}
 
 /-- the first five axioms speak of situations with their laws only.
 
+* `hY`: `GoalFree.AxiomUnsteered Y ∧ GoalFree.AxiomMorePlans Y ∧ GoalFree.AxiomOneAfterOther Y ∧
+  GoalFree.AxiomSeenLotBits Y ∧ GoalFree.AxiomMenuOnly Y`
 * `X`, `Y`: two metrics (implicit), with `hY`: the second meets the five axioms
 * `h`: they agree on all situations with their laws
 
@@ -59,6 +61,11 @@ theorem fiveBits_congr (hY : AxiomUnsteered Y ∧ AxiomMorePlans Y ∧ AxiomOneA
 
 /-- sums of two metrics with factors that are not negative meet the first five axioms again.
 
+* `a0`, `b0`: `0 ≤ a`; `0 ≤ b`
+* `hX`: `GoalFree.AxiomUnsteered X ∧ GoalFree.AxiomMorePlans X ∧ GoalFree.AxiomOneAfterOther X ∧
+  GoalFree.AxiomSeenLotBits X ∧ GoalFree.AxiomMenuOnly X`
+* `hY`: `GoalFree.AxiomUnsteered Y ∧ GoalFree.AxiomMorePlans Y ∧ GoalFree.AxiomOneAfterOther Y ∧
+  GoalFree.AxiomSeenLotBits Y ∧ GoalFree.AxiomMenuOnly Y`
 * `X`, `Y`: two metrics (implicit), with `hX`, `hY`: they meet the five axioms
 * `a`, `b`: the factors (implicit), with `a0`, `b0`: not negative
 
@@ -104,6 +111,7 @@ theorem klyubin_bits : BitsAxioms klyubin where
 
 /-- the list speaks of situations with their laws only.
 
+* `hY`: `GoalFree.BitsAxioms Y`
 * `X`, `Y`: two metrics (implicit), with `hY`: the second meets the axioms of the list
 * `h`: they agree on all situations with their laws
 
@@ -128,6 +136,8 @@ theorem klyubin_iff (X : Situation → ℝ) :
 /-- **the free choice among `n` sure outcomes has `log₂ n` bits**, under every metric that meets the
 axioms; only the case of two outcomes is an axiom.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
+* `hX`: `GoalFree.BitsAxioms X`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `B`: the outcomes, finitely many and at least one
 

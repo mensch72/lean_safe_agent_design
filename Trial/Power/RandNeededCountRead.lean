@@ -52,6 +52,8 @@ structure LinRead (B : Measure ℝ → ℝ) : Prop where
 /-- **A linear reading, alone.** With `f = g = id` and without volumes it meets the condition of
 every axiom that does not compare waits.
 
+* `h`, `ha`, `ha'`: `WholeCount.LinRead B`; `a ≠ WholeCount.TimeCountClause.sooner`; `a ≠
+  WholeCount.TimeCountClause.someWait`
 * `B`: the reading (implicit), with `h`: it is linear and multiplicative
 * `a`: the axiom (implicit), with `ha`, `ha'`: it is not one of the two that compare waits
 
@@ -77,6 +79,9 @@ theorem LinRead.cond {B : Measure ℝ → ℝ} (h : LinRead B) {a : TimeCountCla
 /-- **A product of two linear readings**, with the exponent `−1` of the volume of the state, meets
 the condition of every axiom but four.
 
+* `h₁`, `h₂`, `h1`, `h2`: `WholeCount.LinRead B₁`; `WholeCount.LinRead B₂`; `a ≠
+  WholeCount.TimeCountClause.sooner`; `a ≠ WholeCount.TimeCountClause.someWait`
+* `h3`, `h4`: `a ≠ WholeCount.TimeCountClause.exchange`; `a ≠ WholeCount.TimeCountClause.sameData`
 * `B₁`, `B₂`: the two readings (implicit), with `h₁`, `h₂`: they are linear and multiplicative
 * `β`: the exponent of the weight of the action
 * `a`: the axiom (implicit), with `h1`, `h2`, `h3`, `h4`: it is none of the four
@@ -111,6 +116,7 @@ theorem LinRead.mul_cond {B₁ B₂ : Measure ℝ → ℝ} (h₁ : LinRead B₁)
 
 /-- how a chance to be there at once is read.
 
+* `h`, `hc`: `WholeCount.LinRead B`; `0 ≤ c`
 * `B`: the reading (implicit), with `h`: it is linear and multiplicative
 * `c`: the chance (implicit), with `hc`: it is not negative
 
@@ -120,6 +126,7 @@ theorem LinRead.gate {B : Measure ℝ → ℝ} (h : LinRead B) {c : ℝ} (hc : 0
 
 /-- a linear reading takes a chance with the exponent 1.
 
+* `h`, `hc`: `WholeCount.LinRead B`; `0 < c`
 * `B`: the reading (implicit), with `h`: it is linear and multiplicative
 * `c`: the chance, with `hc`: it is positive; the last argument: it is at most 1
 
@@ -129,6 +136,7 @@ theorem LinRead.gate_one {B : Measure ℝ → ℝ} (h : LinRead B) (c : ℝ) (hc
 
 /-- a product of two linear readings takes a chance with the exponent 2.
 
+* `h₁`, `h₂`, `hc`: `WholeCount.LinRead B₁`; `WholeCount.LinRead B₂`; `0 < c`
 * `B₁`, `B₂`: the readings (implicit), with `h₁`, `h₂`: they are linear and multiplicative
 * `c`: the chance, with `hc`: it is positive; the last argument: it is at most 1
 
@@ -142,6 +150,7 @@ theorem LinRead.gate_two {B₁ B₂ : Measure ℝ → ℝ} (h₁ : LinRead B₁)
 
 /-- **The discounted probability of arrival is linear and multiplicative.**
 
+* `hω`: `0 ≤ ω`
 * `ω`: the rate (implicit), with `hω`: it is not negative
 
 The result is `LinRead (laplace ω)`. -/
@@ -158,6 +167,7 @@ theorem linRead_laplace {ω : ℝ} (hω : 0 ≤ ω) : LinRead (laplace ω) where
 /-- the probability of arrival meets the two conditions that compare waits, and so does the
 discounted probability for every rate `ω ≥ 0`.
 
+* `hω`: `0 ≤ ω`
 * `ω`: the rate (implicit), with `hω`: it is not negative
 
 The result is the conjunction of the two. -/
@@ -172,6 +182,7 @@ theorem laplace_waits {ω : ℝ} (hω : 0 ≤ ω) :
 /-- **The chance that a sum of two independent times is `t`** is the sum of the chances of the pairs
 of single values that add up to `t`.
 
+* `[MeasureTheory.SFinite ν]`: the measure is a sum of finite ones
 * `μ`, `ν`: the two laws
 * `t`: the time
 
@@ -196,6 +207,7 @@ theorem conv_singleton (μ ν : Measure ℝ) [SFinite ν] (t : ℝ) :
 
 /-- **The chances of single points of time multiply** for a sum of two independent times.
 
+* `[MeasureTheory.SFinite ν]`: the measure is a sum of finite ones
 * `μ`, `ν`: the two laws
 
 The result is `∑ (μ ∗ ν){t} = ∑ μ{t} · ∑ ν{t}`. -/
@@ -239,6 +251,7 @@ theorem atomRead_dirac (d : ℝ) : atomRead (Measure.dirac d) = 1 := by
 
 /-- a law without single values of positive chance does not count.
 
+* `h`: `∀ (t : ℝ), μ {t} = 0`
 * `μ`: the law (implicit), with `h`: no single time has a positive chance
 
 The result is `atomRead μ = 0`. -/
@@ -278,6 +291,7 @@ noncomputable def nowRead (μ : Measure ℝ) : ℝ := (μ {0}).toReal
 
 /-- a law of a wait has no mass at a negative time.
 
+* `h`, `ht`: `IsTimeLaw μ`; `t < 0`
 * `μ`: the law (implicit), with `h`: it is one
 * `t`: the time (implicit), with `ht`: it is negative
 

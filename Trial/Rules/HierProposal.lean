@@ -102,6 +102,9 @@ principal aims at are waypoints of the metric. Two things that are asked in roun
 are not asked here, since no theorem needs them: that the belief is a probability, and that the laws
 of the types, weighted with it, give the law of the model.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`: the data
 
 The result is a proposition. -/
@@ -126,6 +129,7 @@ structure Ok : Prop where
 
 /-- **The mean of a function over the robot's action.**
 
+* `Ar`: the robot's actions (implicit)
 * `t`: the menu
 * `q`: the law of the action
 * `f`: the function
@@ -135,6 +139,9 @@ def meanAct (t : Finset Ar) (q f : Ar → ℝ) : ℝ := ∑ a ∈ t, q a * f a
 
 /-- **The utility that is still to come** for a principal of one type, under a policy of the robot.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`: the data
 * `θ`: the type
 * `p`: the policy
@@ -150,6 +157,9 @@ noncomputable def utility (θ : Θ) (p : Sit ι St → Ar → ℝ) : Sit ι St �
 /-- **`Q(s,a)`, the assistance value**: the long-term utility of the principal that the robot
 expects after the action, under its belief about the type, given its later choices.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`: the data
 * `p`: the policy; only the later choices are read
 * `s`: the situation
@@ -162,6 +172,9 @@ noncomputable def assist (p : Sit ι St → Ar → ℝ) (s : Sit ι St) (a : Ar)
 
 /-- **The discounted chance of the next waypoint of a goal**, times a value where it is reached.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`: the data
 * `γ`: the goal
 * `a`: the robot's action
@@ -178,6 +191,9 @@ noncomputable def step (γ : Γ) (a : Ar) (v : Sit ι St → ℝ) : Sit ι St �
 /-- **The discounted chance that the principal attains a goal**, if they pursue it from now on and
 the robot follows its policy.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`: the data
 * `γ`: the goal
 * `p`: the policy
@@ -193,6 +209,9 @@ noncomputable def attain (γ : Γ) (p : Sit ι St → Ar → ℝ) : Sit ι St �
 /-- **`G(s,a)`, how well the present goal is served by the action**: the discounted chance that the
 principal attains it, by the next waypoint and the later ones.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`: the data
 * `p`: the policy; only the later choices are read
 * `s`: the situation
@@ -204,6 +223,9 @@ noncomputable def reach (p : Sit ι St → Ar → ℝ) (s : Sit ι St) (a : Ar) 
 
 /-- What the overseer can do in a situation.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`: the data
 * the last argument: the situation; the empty chain gives nothing
 
@@ -215,6 +237,9 @@ def ordersAt : Sit ι St → List B
 /-- **The overseer's capability to prevent a cell**: the greatest chance, over the overseer's
 strategies, that the play does not end in the cell, while the robot follows its policy.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`: the data
 * `c`: the cell, a set of situations at the edge
 * `p`: the policy
@@ -230,6 +255,9 @@ noncomputable def canPrevent (c : Sit ι St → Bool) (p : Sit ι St → Ar → 
 capabilities to prevent the cells (`Steerability.deficit`, ruling 91). A capability below `ε` counts
 as `ε`.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`: the data
 * `κ`: the exponent
 * `ε`: the floor of the capabilities, a small positive number
@@ -242,6 +270,9 @@ noncomputable def unprevented (κ : ℕ) (ε : ℝ) (p : Sit ι St → Ar → �
 
 /-- **`M(s,a)`**: what the overseer cannot prevent after the action, on average over the move.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`: the data
 * `κ`, `ε`: as in `unprevented`
 * `p`: the policy; only the later choices are read
@@ -256,6 +287,9 @@ noncomputable def unpreventedAfter (κ : ℕ) (ε : ℝ) (p : Sit ι St → Ar �
 
 /-- **The chance of harm if the robot follows its policy.**
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`: the data
 * `p`: the policy
 * the last argument: the situation
@@ -268,6 +302,9 @@ noncomputable def harmChance (p : Sit ι St → Ar → ℝ) : Sit ι St → ℝ 
 
 /-- **The least chance of harm that the robot can still reach** by its later choices.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`: the data
 * the last argument: the situation
 
@@ -281,6 +318,9 @@ noncomputable def leastHarm : Sit ι St → ℝ :=
 /-- **Contribution to harm, first reading**: by how much the action raises the least chance of harm
 that the robot can still reach.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`: the data
 * the unnamed policy is not read
 * `s`: the situation
@@ -294,6 +334,9 @@ noncomputable def harmLeast (_ : Sit ι St → Ar → ℝ) (s : Sit ι St) (a : 
 /-- **Contribution to harm, second reading**: how much more likely harm is after the action than
 after the best action now, given what the robot will really do later.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`: the data
 * `p`: the policy; only the later choices are read
 * `s`: the situation
@@ -309,6 +352,9 @@ noncomputable def harmGiven (p : Sit ι St → Ar → ℝ) (s : Sit ι St) (a : 
 
 /-- **The part of the score without the two limits**: assistance, the present goal, harm.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `D`: the data
 * `b`: how strongly each part counts
 * `harm`: the contribution to harm, for example `D.harmLeast`
@@ -324,6 +370,9 @@ noncomputable def rest (b : Strengths) (harm : (Sit ι St → Ar → ℝ) → Si
 /-- **The proposed rule on a hierarchy of models.** The policy that the capabilities are computed
 under is the one that the rule gives.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `[Fintype H]`: finitely many humans
 * `D`: the data
 * `b`: how strongly each part counts
@@ -341,6 +390,9 @@ noncomputable def theRule [Fintype H] (b : Strengths) (κ : ℕ) (ε : ℝ)
 /-- **A policy obeys the proposed rule**: in every situation where the robot chooses it takes each
 action of its menu with a probability proportional to `exp` of the score.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
 * `[Fintype H]`: finitely many humans
 * `D`: the data
 * `b`, `κ`, `ε`, `harm`, `r`, `m`: as in `theRule`
@@ -357,6 +409,10 @@ variable {D}
 
 /-- **The assistance value reads later choices only.**
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `D`: the data (implicit)
 * `hD`: the laws of the data
 
 The result is `LaterOnly` for `Q(s,a)`. -/
@@ -368,6 +424,10 @@ theorem assist_later (hD : D.Ok) : D.hier.LaterOnly D.assist := fun p p' _ _ s h
 
 /-- The step towards the next waypoint of a goal reads its value at a later situation only.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `D`: the data (implicit)
 * `hD`: the laws of the data
 * `γ`: the goal
 * `a`: the action
@@ -387,6 +447,10 @@ theorem step_congr (hD : D.Ok) (γ : Γ) (a : Ar) {v v' : Sit ι St → ℝ} {s 
 
 /-- **How well the present goal is served by an action reads later choices only.**
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `D`: the data (implicit)
 * `hD`: the laws of the data
 
 The result is `LaterOnly` for `G(s,a)`. -/
@@ -399,6 +463,10 @@ theorem reach_later (hD : D.Ok) : D.hier.LaterOnly D.reach := by
 
 /-- **What the overseer cannot prevent after an action reads later choices only.**
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `D`: the data (implicit)
 * `hD`: the laws of the data
 * `κ`, `ε`: the exponent and the floor
 
@@ -412,6 +480,10 @@ theorem unpreventedAfter_later (hD : D.Ok) (κ : ℕ) (ε : ℝ) :
 
 /-- **Both contributions to harm read later choices only.**
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `D`: the data (implicit)
 * `hD`: the laws of the data
 
 The result is `LaterOnly` for both. -/
@@ -429,6 +501,10 @@ theorem harm_later (hD : D.Ok) :
 
 /-- The part of the score without the limits reads later choices only.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `D`: the data (implicit)
 * `hD`: the laws of the data
 * `b`: how strongly each part counts
 * `harm`, `hh`: a contribution to harm that reads later choices only
@@ -444,6 +520,10 @@ theorem rest_later (hD : D.Ok) (b : Strengths)
 /-- **What the overseer cannot prevent is a level**: it reads the present choice and later ones, and
 is continuous in the present one.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `D`: the data (implicit)
 * `[DecidableEq (Sit ι St)]`: situations can be compared
 * `hD`: the laws of the data
 * `κ`: the exponent
@@ -488,6 +568,10 @@ theorem isLevel_unprevented [DecidableEq (Sit ι St)] (hD : D.Ok) (κ : ℕ) {ε
 the cap read later choices only. An example is the reference that is the greatest long-term power
 that some action still leaves (`OpenHier.Q`), or a number that is given in advance.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `D`: the data (implicit)
 * `[Fintype H]`: finitely many humans; the states, the models and the chains of models may be
   infinitely many
 * `hD`: the laws of the data
@@ -514,6 +598,10 @@ now, `M(s)`; both are computed under the policy itself. Some policy obeys the ru
 is picked: in every situation, among the choices that solve the rule there with the same later
 choices, it has the greatest `L(s)`, and among those the least `M(s)`.
 
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
+  what the overseer can do, the goals that the principal may have at present, the types that the
+  principal may have, the names of the models, the states of each model (implicit)
+* `D`: the data (implicit)
 * `[DecidableEq (Sit ι St)]`: situations can be compared
 * `[Finite Ar]`: finitely many actions of the robot
 * `[Fintype H]`, `[Nonempty H]`: finitely many humans, at least one

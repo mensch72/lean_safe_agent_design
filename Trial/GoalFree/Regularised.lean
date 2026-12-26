@@ -42,6 +42,7 @@ variable {Ω : Type} [Fintype Ω]
 
 /-- **The entropy of a law**, in bits: `−∑_y p_y log₂ p_y`.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `p`: the law
 
@@ -52,6 +53,7 @@ noncomputable def bitsEntropy (p : Ω → ℝ) : ℝ := -∑ y, p y * Real.logb 
 the mutual information between plan and outcome minus `ζ − 1` times the residual entropy, that is,
 the mean entropy of the outcome given the plan; over all ways to draw the plan at random.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `ζ`: the number that sets the weight of the penalty; with `ζ = 1` there is none
 * `M`: the menu
@@ -89,6 +91,7 @@ noncomputable def regKlyubin (ζ r : ℝ) (S : Situation) : ℝ :=
 
 /-- **with all volumes 1 and all delays 0 the version for situations is the one for menus.**
 
+* `hv`, `hd`: `∀ (y : S.Out), S.vol y = 1`; `∀ (y : S.Out), S.delay y = 0`
 * `ζ`, `r`: the two numbers of the metric
 * `S`: the situation (implicit), with `hv`: all volumes are 1, `hd`: all delays are 0
 
@@ -110,6 +113,8 @@ theorem regKlyubin_unit (ζ r : ℝ) {S : Situation} (hv : ∀ y, S.vol y = 1)
 /-- the menu version is the capacity with minus `ζ − 1` times the entropy as the worth of a plan,
 and also the version for situations with volumes 1 and delays 0.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `ζ`: the number of the metric
 * `M`: the menu
 
@@ -130,6 +135,8 @@ theorem regKlyubin_one (S : Situation) : regKlyubin 1 0 S = klyubin S := by
 
 /-- with `ζ = 1` the menu version is Klyubin's empowerment too.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `M`: the menu
 
 The result is the equation. -/
@@ -143,6 +150,7 @@ theorem regKlyubinEmpowerment_one (M : Menu Ω) :
 /-- **The entropy-regularised version of Klyubin's empowerment is at most `ζ` times the individual
 power**, in every situation: with volumes, delays and any number of plans.
 
+* `hζ`, `hS`: `0 < ζ`; `S.Ok`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the rate of time, any real
 * `S`: the situation (implicit), with `hS`: its laws
@@ -170,6 +178,9 @@ theorem regKlyubin_le {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {S : Situation} (hS : 
 mutual information minus `ζ − 1` times the residual entropy; on the right the individual power, not
 divided by `ζ`, of a person whose goals are the single outcomes and who always takes the best plan.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hM`: `0 ≤ ζ`; `M.Ok`
 * `ζ`: the number of the metric (implicit), with `hζ`: not negative
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 
@@ -188,6 +199,9 @@ theorem regKlyubinEmpowerment_le {ζ : ℝ} (hζ : 0 ≤ ζ) {M : Menu Ω} (hM :
 
 /-- the entropy of a law on `k` outcomes is at most `log₂ k`.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hp`: `GoalFree.IsLaw p`
 * `p`: the law (implicit), with `hp`: a probability law
 
 The result is the inequality. -/
@@ -210,6 +224,9 @@ theorem bitsEntropy_le {p : Ω → ℝ} (hp : IsLaw p) :
 
 /-- the entropy of a probability law is not negative.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hp`: `GoalFree.IsLaw p`
 * `p`: the law (implicit), with `hp`: a probability law
 
 The result is the inequality. -/
@@ -223,6 +240,9 @@ theorem bitsEntropy_nonneg {p : Ω → ℝ} (hp : IsLaw p) : 0 ≤ bitsEntropy p
 /-- **the lower end of the range**: with `k` outcomes and `ζ ≥ 1` the regularised version is at
 least `−(ζ − 1) log₂ k`, and so is the individual power, by `regKlyubinEmpowerment_le`.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hM`: `1 ≤ ζ`; `M.Ok`
 * `ζ`: the number of the metric (implicit), with `hζ`: at least 1
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 
@@ -247,6 +267,9 @@ theorem regKlyubinEmpowerment_ge {ζ : ℝ} (hζ : 1 ≤ ζ) {M : Menu Ω} (hM :
 /-- **the upper end of the range**: with `k` outcomes and `ζ ≥ 0` the individual power, not divided
 by `ζ`, is at most `log₂ k`; so the regularised version is too, by `regKlyubinEmpowerment_le`.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hM`: `0 ≤ ζ`; `M.Ok`
 * `ζ`: the exponent (implicit), with `hζ`: not negative
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 
@@ -265,6 +288,7 @@ theorem logb_sum_reach_le {ζ : ℝ} (hζ : 0 ≤ ζ) {M : Menu Ω} (hM : M.Ok) 
 /-- **the lower end is attained by the individual power**, not divided by `ζ`: a single plan that
 leaves everything to an even lot has `−(ζ − 1) log₂ k`.
 
+* `[Fintype Ω]`, `[Nonempty Ω]`: `Ω` is finite; `Ω` is not empty
 * `ζ`: the exponent, any real
 * `Ω`: the outcomes, finitely many and at least one
 
@@ -284,6 +308,8 @@ theorem logb_sum_reach_even (ζ : ℝ) (Ω : Type) [Fintype Ω] [Nonempty Ω] :
 
 /-- **the lower end is attained by the regularised version too**, for the same menu.
 
+* `[Fintype Ω]`, `[Nonempty Ω]`: `Ω` is finite; `Ω` is not empty
+* `hζ`: `1 ≤ ζ`
 * `ζ`: the number of the metric (implicit), with `hζ`: at least 1
 * `Ω`: the outcomes, finitely many and at least one
 
@@ -299,6 +325,8 @@ theorem regKlyubinEmpowerment_even {ζ : ℝ} (hζ : 1 ≤ ζ) (Ω : Type) [Fint
 /-- **the upper end is attained by the regularised version**: the free choice among `k` sure
 outcomes has `log₂ k`.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
+* `hζ`: `0 ≤ ζ`
 * `ζ`: the number of the metric (implicit), with `hζ`: not negative
 * `B`: the outcomes, finitely many and at least one
 
@@ -324,6 +352,8 @@ theorem regKlyubinEmpowerment_pickOne {ζ : ℝ} (hζ : 0 ≤ ζ) (B : Type) [Fi
 
 /-- **the upper end is attained by the individual power**, not divided by `ζ`, for the same menu.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
+* `hζ`: `0 ≤ ζ`
 * `ζ`: the exponent (implicit), with `hζ`: not negative
 * `B`: the outcomes, finitely many and at least one
 

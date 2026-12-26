@@ -457,6 +457,7 @@ theorem gacStep_one_surj {C : RoundGACObject ℝ} {𝒟 : RoundDomain ℝ} {f F 
 strictly increasing on `[0, γ]` with `u 0 = 0`, `A` is monotone there with `A 0 = 0`, and
 `u y₁ + u y₂ = u y₃` gives `A y₁ + A y₂ = A y₃`, then `A` is proportional to `u` on `[0, γ]`.
 
+* `y`: the value
 * `u`, `A`: the two functions (implicit)
 * `γ`: the end of the range (implicit)
 * `hγ`: `0 < γ`

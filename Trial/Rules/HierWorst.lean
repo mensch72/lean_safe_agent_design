@@ -46,6 +46,8 @@ variable (R : Reactions ι St Ar C)
 
 /-- **The greatest mean after an action**, over what the humans may do.
 
+* `Ar`, `C`, `ι`, `St`: the robot's actions, what the humans can do in one move, the names of the
+  models, the states of each model (implicit)
 * `R`: what the humans may do
 * `f`: a function of the situation
 * `s`: the present situation
@@ -57,6 +59,8 @@ noncomputable def afterWorst (f : Sit ι St → ℝ) (s : Sit ι St) (a : Ar) : 
 
 /-- **The least mean after an action**, over what the humans may do.
 
+* `Ar`, `C`, `ι`, `St`: the robot's actions, what the humans can do in one move, the names of the
+  models, the states of each model (implicit)
 * `R`: what the humans may do
 * `f`: a function of the situation
 * `s`: the present situation
@@ -68,6 +72,8 @@ noncomputable def afterHelp (f : Sit ι St → ℝ) (s : Sit ι St) (a : Ar) : �
 
 /-- **The humans do one given thing in each situation.** The laws of the moves stay the same.
 
+* `Ar`, `C`, `ι`, `St`: the robot's actions, what the humans can do in one move, the names of the
+  models, the states of each model (implicit)
 * `R`: the laws of the moves
 * `x`: what the humans do in each situation
 
@@ -76,6 +82,8 @@ def only (x : Sit ι St → C) : Reactions ι St Ar C := { R with may := fun s =
 
 /-- **The ways to do one thing in each situation** that the humans may do.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
 * `R`: what the humans may do
 * `N`: the hierarchy of models and its metric
 
@@ -86,6 +94,10 @@ variable {R} {N : OpenHier H A Ar ι St}
 
 /-- One given thing in each situation obeys the laws, if the humans may do it.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `R`: what the humans may do (implicit)
+* `N`: the hierarchy of models (implicit)
 * `hR`: the laws of what the humans may do
 * `x`, `hx`: what the humans do in each situation; they may do it
 
@@ -101,6 +113,10 @@ theorem Ok.only (hR : R.Ok N) {x : Sit ι St → C} (hx : x ∈ R.Ways N) : (R.o
 
 /-- There is a way.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `R`: what the humans may do (implicit)
+* `N`: the hierarchy of models (implicit)
 * `hR`: the laws of what the humans may do
 * `c₀`: something that the humans can do somewhere
 
@@ -115,6 +131,10 @@ theorem ways_nonempty (hR : R.Ok N) (c₀ : C) : (R.Ways N).Nonempty := by
 
 /-- The mean after a move reads the function at later situations only.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `R`: what the humans may do (implicit)
+* `N`: the hierarchy of models (implicit)
 * `hR`: the laws of what the humans may do
 * `s`, `hs`, `a`, `ha`, `c`, `hc`: a situation where the robot chooses, an action, and something
   that the humans may do
@@ -128,6 +148,10 @@ theorem after_congr (hR : R.Ok N) {s : Sit ι St} (hs : N.Moves s) {a : Ar}
 
 /-- The mean after a move compares functions at later situations.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `R`: what the humans may do (implicit)
+* `N`: the hierarchy of models (implicit)
 * `hR`: the laws of what the humans may do
 * `s`, `hs`, `a`, `ha`, `c`, `hc`: a situation where the robot chooses, an action, and something
   that the humans may do
@@ -147,6 +171,8 @@ variable (N : OpenHier H A Ar ι St) (R : Reactions ι St Ar C) (e : Sit ι St �
 
 /-- **`W`, the least mean at the end that the robot can guarantee**, whatever the humans do.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
 * `N`: the hierarchy of models
 * `R`: what the humans may do
 * `e`: the number that is read at the end
@@ -159,6 +185,8 @@ noncomputable def worst : Sit ι St → ℝ :=
 
 /-- **`Γ`, the least mean at the end that the robot and the humans can reach together.**
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
 * `N`: the hierarchy of models
 * `R`: what the humans may do
 * `e`: the number that is read at the end
@@ -171,6 +199,8 @@ noncomputable def helped : Sit ι St → ℝ :=
 
 /-- **By how much an action raises `W`.**
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
 * `N`, `R`, `e`: the hierarchy, what the humans may do, the number at the end
 * `s`, `a`: a situation where the robot chooses, and an action
 
@@ -180,6 +210,8 @@ noncomputable def worstRise (s : Sit ι St) (a : Ar) : ℝ :=
 
 /-- **By how much an action raises `Γ`.**
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
 * `N`, `R`, `e`: the hierarchy, what the humans may do, the number at the end
 * `s`, `a`: a situation where the robot chooses, and an action
 
@@ -190,6 +222,8 @@ noncomputable def helpRise (s : Sit ι St) (a : Ar) : ℝ :=
 /-- **By how much an action raises what a robot could reach that knows what the humans will do**:
 the greatest rise, over the ways to do one thing in each situation.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
 * `N`, `R`, `e`: the hierarchy, what the humans may do, the number at the end
 * `s`, `a`: a situation where the robot chooses, and an action
 
@@ -199,6 +233,8 @@ noncomputable def riskRise (s : Sit ι St) (a : Ar) : ℝ :=
 
 /-- **By how much the rise of the last kind exceeds the least one at this situation.**
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
 * `N`, `R`, `e`: the hierarchy, what the humans may do, the number at the end
 * `s`, `a`: a situation where the robot chooses, and an action
 
@@ -212,6 +248,11 @@ variable {N R e}
 
 /-- `W` where a hand-over is due: the mean.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
 * `hN`: the laws of the data
 * `s`, `μ`, `hμ`: the situation, and the law of the hand-over
 
@@ -222,6 +263,11 @@ theorem worst_hand (hN : N.Ok) {s : Sit ι St} {μ : Meas ℝ (Sit ι St)}
 
 /-- `W` at the edge: the number there.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
 * `s`, `hs`, `he`: a situation at the edge
 
 The result is an equation. -/
@@ -230,6 +276,11 @@ theorem worst_edge {s : Sit ι St} (hs : N.base.hand s = none) (he : N.base.atEd
 
 /-- `W` where the robot chooses: the least value over its actions.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
 * `hR`: the laws of what the humans may do
 * `s`, `hs`: a situation where the robot chooses
 
@@ -241,6 +292,11 @@ theorem worst_move (hR : R.Ok N) {s : Sit ι St} (hs : N.Moves s) :
 
 /-- `Γ` where a hand-over is due: the mean.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
 * `hN`: the laws of the data
 * `s`, `μ`, `hμ`: the situation, and the law of the hand-over
 
@@ -251,6 +307,11 @@ theorem helped_hand (hN : N.Ok) {s : Sit ι St} {μ : Meas ℝ (Sit ι St)}
 
 /-- `Γ` at the edge: the number there.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
 * `s`, `hs`, `he`: a situation at the edge
 
 The result is an equation. -/
@@ -259,6 +320,11 @@ theorem helped_edge {s : Sit ι St} (hs : N.base.hand s = none) (he : N.base.atE
 
 /-- `Γ` where the robot chooses: the least value over its actions.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
 * `hR`: the laws of what the humans may do
 * `s`, `hs`: a situation where the robot chooses
 
@@ -270,6 +336,9 @@ theorem helped_move (hR : R.Ok N) {s : Sit ι St} (hs : N.Moves s) :
 
 /-- The menu of the robot is not empty where it chooses.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
 * `hN`: the laws of the data
 * `s`, `hs`: a situation where the robot chooses
 
@@ -279,6 +348,11 @@ theorem menu_ne_nil (hN : N.Ok) {s : Sit ι St} (hs : N.Moves s) : (N.base.menuA
 
 /-- **No action lowers `W`, and some action does not raise it.**
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
 * `hN`, `hR`: the laws of the data and of what the humans may do
 * `s`, `hs`: a situation where the robot chooses
 
@@ -294,6 +368,11 @@ theorem worstRise_nonneg (hN : N.Ok) (hR : R.Ok N) {s : Sit ι St} (hs : N.Moves
 
 /-- **No action lowers `Γ`, and some action does not raise it.**
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
 * `hN`, `hR`: the laws of the data and of what the humans may do
 * `s`, `hs`: a situation where the robot chooses
 
@@ -313,6 +392,13 @@ variable {ν : HierPeople ι St Ar C} {p : Sit ι St → Ar → ℝ}
 
 /-- a play with the negative of a cost: the two parts apart.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
+* `ν`: the behaviour of the humans (implicit)
+* `p`: a number for every situation and action of the robot (implicit)
 * `hN`, `hR`, `hν`: the laws of the data and of what the humans may do, and they do it
 * `ℓ`: a cost
 * `s`, `past`: the situation, and what has happened before
@@ -333,6 +419,13 @@ theorem play_sub (hN : N.Ok) (hR : R.Ok N) (hν : R.Within N ν) (ℓ : Sit ι S
 rises of `W`. What they do may be random, and it may depend on everything that has happened and on
 the robot's present action.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
+* `ν`: the behaviour of the humans (implicit)
+* `p`: a number for every situation and action of the robot (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `hR`, `hν`: the laws of what the humans may do, and they do it
 * `hp`: the policy gives laws on the menus
@@ -355,6 +448,13 @@ theorem play_le_worst (hN : N.Ok) (hS : N.Sound) (hR : R.Ok N) (hν : R.Within N
 /-- **Whatever the humans do**, the mean at the end is at least `Γ(s)` plus the expected sum of the
 rises of `Γ`.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
+* `ν`: the behaviour of the humans (implicit)
+* `p`: a number for every situation and action of the robot (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `hR`, `hν`: the laws of what the humans may do, and they do it
 * `hp`: the policy gives laws on the menus
@@ -378,6 +478,9 @@ theorem helped_le_play (hN : N.Ok) (hS : N.Sound) (hR : R.Ok N) (hν : R.Within 
 
 /-- after an action, with one given thing.
 
+* `Ar`, `C`, `ι`, `St`: the robot's actions, what the humans can do in one move, the names of the
+  models, the states of each model (implicit)
+* `R`: what the humans may do (implicit)
 * `x`: what the humans do in each situation
 * `f`, `s`, `a`: a function, a situation, an action
 
@@ -391,6 +494,11 @@ theorem afterWorst_only (x : Sit ι St → C) (f : Sit ι St → ℝ) (s : Sit �
 /-- **`Γ ≤ V_x`**: with the help of the humans the robot reaches at most what it reaches if they do
 a given thing in each situation.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `hR`: the laws of what the humans may do
 * `x`, `hx`: what the humans do in each situation; they may do it
@@ -413,6 +521,11 @@ theorem helped_le_only (hN : N.Ok) (hS : N.Sound) (hR : R.Ok N) {x : Sit ι St �
 /-- **`V_x ≤ W`**: what the robot can guarantee whatever the humans do is no better than what it can
 reach if they do a given thing in each situation.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `hR`: the laws of what the humans may do
 * `x`, `hx`: what the humans do in each situation; they may do it
@@ -434,6 +547,11 @@ theorem only_le_worst (hN : N.Ok) (hS : N.Sound) (hR : R.Ok N) {x : Sit ι St �
 
 /-- the rises over the ways are bounded.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `hR`: the laws of what the humans may do
 * `s`, `hs`, `a`, `ha`: a situation where the robot chooses, and an action of its menu
@@ -451,6 +569,11 @@ theorem bddAbove_rise (hN : N.Ok) (hS : N.Sound) (hR : R.Ok N) {s : Sit ι St} (
 
 /-- **The rise for one way is at most the greatest one.**
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `hR`: the laws of what the humans may do
 * `x`, `hx`: what the humans do in each situation; they may do it
@@ -465,6 +588,11 @@ theorem le_riskRise (hN : N.Ok) (hS : N.Sound) (hR : R.Ok N) {x : Sit ι St → 
 /-- **The greatest rise over the ways is not negative**, and what exceeds the least one is 0 for
 some action.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `hR`: the laws of what the humans may do
 * `s`, `hs`: a situation where the robot chooses
@@ -484,6 +612,8 @@ theorem riskRise_nonneg (hN : N.Ok) (hS : N.Sound) (hR : R.Ok N) {s : Sit ι St}
 /-- **The humans do one given thing in each situation**, whatever has happened before and whatever
 the robot does.
 
+* `Ar`, `C`, `ι`, `St`: the names of the models, the states of each model, the names of the models,
+  the states of each model (implicit)
 * `x`: what they do
 
 The result is a behaviour of the humans. -/
@@ -491,6 +621,10 @@ noncomputable def follow (x : Sit ι St → C) : HierPeople ι St Ar C := fun _ 
 
 /-- Humans who do one given thing do it.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
 * `x`: what they do
 
 The result is a proposition. -/
@@ -506,6 +640,12 @@ theorem follow_within (x : Sit ι St → C) : (R.only x).Within N (follow x) := 
 in each situation, the mean at the end is at most `V_x(s)`, the best that a robot could reach that
 knows `x`, plus the expected sum of the greatest rises.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
+* `p`: a number for every situation and action of the robot (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `hR`: the laws of what the humans may do
 * `x`, `hx`: what the humans do in each situation; they may do it
@@ -536,6 +676,11 @@ theorem play_le_risk (hN : N.Ok) (hS : N.Sound) (hR : R.Ok N) {x : Sit ι St →
 
 /-- **Some policy keeps the mean at the end at `W` or below**, whatever the humans do.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `hR`: the laws of what the humans may do
 
@@ -570,6 +715,11 @@ theorem worst_guaranteed (hN : N.Ok) (hS : N.Sound) (hR : R.Ok N) :
 /-- **The humans can bring about at least `W`**, whatever policy the robot follows, if what they do
 may depend on the robot's present action. They need not remember anything.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `e`: the number that is read at the end (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `hR`: the laws of what the humans may do
 * `c₀`: something that the humans can do somewhere

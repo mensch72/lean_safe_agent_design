@@ -24,6 +24,8 @@ namespace GoalFree
 open Classical in
 /-- the worth of a plan after a lot that is seen: the mean worth of what it does in each case.
 
+* `[Fintype C]`: `C` is finite
+* `h0`, `hS`: `∀ (c : C), 0 < γ c`; `∀ (c : C), (S c).Ok`
 * `ζ`, `r`: the two numbers of the metric
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: their chances (implicit), with `h0`: positive
@@ -182,6 +184,11 @@ theorem planWorth_choice_inr (ζ r : ℝ) (S T : Situation) (j : T.menu.Opt) :
 
 /-- one half of `regKlyubin_choice`: the choice gives at most the logarithm of the sum.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
+* `ha`: `∃ q, GoalFree.IsLaw q ∧ (∀ (i : S.menu.Opt), GoalFree.Covers q (S.menu.law i)) ∧ ∀ (i :
+  S.menu.Opt), GoalFree.relEnt (S.menu.law i) q + GoalFree.planWorth ζ r S i ≤ a`
+* `hb`: `∃ q, GoalFree.IsLaw q ∧ (∀ (i : T.menu.Opt), GoalFree.Covers q (T.menu.law i)) ∧ ∀ (i :
+  T.menu.Opt), GoalFree.relEnt (T.menu.law i) q + GoalFree.planWorth ζ r T i ≤ b`
 * `ζ`, `r`: the two numbers of the metric
 * `S`, `T`: the situations (implicit), with `hS`, `hT`: their laws
 * `a`, `b`: bounds for the two (implicit), with `ha`, `hb`: some law on the outcomes of each covers
@@ -272,6 +279,7 @@ theorem regKlyubin_choice (ζ r : ℝ) : AxiomOptionsAdd (regKlyubin ζ r) := by
 
 /-- **the entropy-regularised version of Klyubin's empowerment meets its list of axioms.**
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `r`: the rate of time (implicit), with `hr`: not negative
 
@@ -286,6 +294,7 @@ theorem regAxioms_regKlyubin {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) :
 
 /-- **it also meets the axioms that it shares with `ζ · power ζ r`.**
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `r`: the rate of time (implicit), with `hr`: not negative
 

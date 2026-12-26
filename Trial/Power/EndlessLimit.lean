@@ -75,6 +75,7 @@ theorem continuous_lack (ξ : ℝ) : Continuous (lack ξ) :=
 
 /-- For a positive real count this is the usual logarithm.
 
+* `hv`: `0 < v`
 * `c`: the factor
 * `v`: the count (implicit), with `hv`: it is positive
 
@@ -103,6 +104,9 @@ variable {X : Type} {k : Kern ℝ X X}
 /-- **A bounded error dies out if the kernel does**: errors `e` with `e (n+1) = δ n + k (e n)`,
 where `δ` goes to 0 and the total weight of `n` steps of `k` goes to 0, go to 0.
 
+* `hk`, `he`, `hC`: `∀ (x : X), (k x).NonNeg`; `∀ (n : ℕ) (x : X), e (n + 1) x = δ n x + (k
+  x).expect (e n)`; `∀ (n : ℕ) (x : X), |e n x| ≤ C`
+* `hδ`: `∀ (x : X), Filter.Tendsto (fun n ↦ δ n x) Filter.atTop (nhds 0)`
 * `X`, `k`: the states and a kernel on them (implicit), with `hk`: its weights are not negative
 * `hk1`: its total weights are at most 1
 * `h0`: the total weight of `n` steps goes to 0
@@ -182,6 +186,7 @@ noncomputable def expectTop (d : Meas ℝ X) (f : X → ℝ≥0∞) : ℝ≥0∞
 
 /-- A larger function has a larger mean.
 
+* `h`: `∀ (x : X), f x ≤ g x`
 * `X`: the states (implicit)
 * `d`: the weights
 * `f`, `g`: the functions (implicit), with `h`: the second is at least the first
@@ -193,6 +198,7 @@ theorem expectTop_mono (d : Meas ℝ X) {f g : X → ℝ≥0∞} (h : ∀ x, f x
 
 /-- For a function with nonnegative real values this is the usual mean.
 
+* `hd`, `hf`: `d.NonNeg`; `∀ (x : X), 0 ≤ f x`
 * `X`, `d`: the states and the weights (implicit), with `hd`: they are not negative
 * `f`: the function (implicit), with `hf`: it is not negative
 
@@ -206,6 +212,9 @@ variable {c : X → ℝ} {u : ℕ → X → ℝ}
 
 /-- **The supremum over all numbers of steps solves the recursion.**
 
+* `hk`, `hc`, `hu`, `h0`: `∀ (x : X), (k x).NonNeg`; `∀ (x : X), 0 ≤ c x`; `∀ (n : ℕ) (x : X), u (n
+  + 1) x = c x + (k x).expect (u n)`; `∀ (n : ℕ) (x : X), 0 ≤ u n x`
+* `hm`: `∀ (x : X), Monotone fun n ↦ u n x`
 * `X`, `k`: the states and a kernel on them (implicit), with `hk`: its weights are not negative
 * `c`: what each step adds (implicit), with `hc`: it is not negative
 * `u`: the values after `n` steps (implicit), with `hu`: the recursion, `h0`: they are not negative,
@@ -233,6 +242,10 @@ theorem iSup_step (hk : ∀ x, Meas.NonNeg (k x)) (hc : ∀ x, 0 ≤ c x)
 /-- **The supremum is below every function that one step does not raise** and that is at least the
 start.
 
+* `hk`, `hc`, `hu`, `h0`: `∀ (x : X), (k x).NonNeg`; `∀ (x : X), 0 ≤ c x`; `∀ (n : ℕ) (x : X), u (n
+  + 1) x = c x + (k x).expect (u n)`; `∀ (n : ℕ) (x : X), 0 ≤ u n x`
+* `hs`: `∀ (x : X), ENNReal.ofReal (u 0 x) ≤ U x`
+* `hU`: `∀ (x : X), ENNReal.ofReal (c x) + Endless.expectTop (k x) U ≤ U x`
 * `X`, `k`: the states and a kernel on them (implicit), with `hk`: its weights are not negative
 * `c`: what each step adds (implicit), with `hc`: it is not negative
 * `u`: the values after `n` steps (implicit), with `hu`: the recursion, and `h0`: they are not
@@ -257,6 +270,7 @@ theorem iSup_le_of_super (hk : ∀ x, Meas.NonNeg (k x)) (hc : ∀ x, 0 ≤ c x)
 
 /-- **If the first step does not lower the values, no step does.**
 
+* `hk`, `hu`: `∀ (x : X), (k x).NonNeg`; `∀ (n : ℕ) (x : X), u (n + 1) x = c x + (k x).expect (u n)`
 * `X`, `k`: the states and a kernel on them (implicit), with `hk`: its weights are not negative
 * `c`, `u`: what each step adds, and the values after `n` steps (implicit), with `hu`: the recursion
 * `h1`: the first step does not lower the values

@@ -26,6 +26,7 @@ variable {K α β : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 `[0, R]` the two expectations differ by at most `ε R`.  For laws of equal mass this says that the
 total variation distance is at most `ε`.
 
+* `[Field K]`, `[LinearOrder K]`: `K` is a field; `K` is linearly ordered
 * `K`, `α`: the scalars and the points
 * `ε`: the tolerance
 * `d`, `d'`: the two laws
@@ -37,6 +38,8 @@ def FinDist.Near (ε : K) (d d' : FinDist K α) : Prop :=
 /-- **the total variation distance** of two finite laws: half the sum, over the points of the
 two lists, of the differences of the weights.
 
+* `[Field K]`, `[LinearOrder K]`, `[DecidableEq α]`: `K` is a field; `K` is linearly ordered;
+  equality in `α` can be decided
 * `K`, `α`: the scalars and the points; `[DecidableEq α]`: points are compared
 * `d`, `d'`: the two laws
 
@@ -47,6 +50,8 @@ def FinDist.tv [DecidableEq α] (d d' : FinDist K α) : K :=
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- an expectation as a sum over any finite set that contains the points of the list
 
+* `[Field K]`, `[DecidableEq α]`: `K` is a field; equality in `α` can be decided
+* `hs`: `∀ a ∈ d.points, a ∈ s`
 * `K`, `α`: the scalars and the points; `[DecidableEq α]`: points are compared
 * `d`: the law
 * `s`: the finite set, with `hs`: it contains the points of `d`
@@ -66,6 +71,10 @@ theorem FinDist.expect_eq_sum_weight [DecidableEq α] (d : FinDist K α) (s : Fi
 /-- **the total variation distance bounds every integrand**: laws of equal mass whose total
 variation distance is at most `ε` are `ε`-near.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq α]`: `K` is a field; `K`
+  is linearly ordered; sums and products in `K` respect the order strictly; equality in `α` can be
+  decided
+* `hm`, `h`: `d.mass = d'.mass`; `d.tv d' ≤ ε`
 * `K`, `α`: the scalars and the points; `[DecidableEq α]`: points are compared
 * `d`, `d'`: the two laws, with `hm`: they have the same mass
 * `ε`: the tolerance, with `h`: `d.tv d' ≤ ε`
@@ -104,6 +113,9 @@ theorem FinDist.near_of_tv [DecidableEq α] {d d' : FinDist K α} (hm : d.mass =
 
 /-- the expectation is monotone in the integrand on the charged points
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
+* `hd`, `h`: `d.NonNeg`; `∀ (a : α), d.Charges a → f a ≤ g a`
 * `K`, `α`: the scalars and the points
 * `d`: the law, with `hd`: its weights are non-negative
 * `f`, `g`: the integrands, with `h`: `f a ≤ g a` at every charged point
@@ -117,6 +129,8 @@ theorem FinDist.expect_mono_charges {d : FinDist K α} (hd : d.NonNeg) {f g : α
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- a constant comes out of the expectation under a law of mass one
 
+* `[Field K]`: `K` is a field
+* `hd`: `d.mass = 1`
 * `K`, `α`: the scalars and the points
 * `d`: the law, with `hd`: its mass is one
 * `f`: the integrand
@@ -136,6 +150,12 @@ image of `d`; the two integrands lie in `[0, q]` and differ by at most `c` along
 the expectations differ by at most `c + ε (q - c)`: an error `c` that is there already leaves
 only the range `q - c` to the new error `ε`.
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
+* `hd`, `hd'`, `hcq`, `hu`: `d.IsProb`; `d'.IsProb`; `c ≤ q`; `∀ (a : α), d.Charges a → 0 ≤ u a ∧ u
+  a ≤ q`
+* `hu'`, `huu`: `∀ (b : β), d'.Charges b → 0 ≤ u' b ∧ u' b ≤ q`; `∀ (a : α), d.Charges a → |u' (p a)
+  - u a| ≤ c`
 * `K`, `α`, `β`: the scalars, the points of reality and those of the model
 * `d`, `d'`: the two laws, with `hd`, `hd'`: both are probability laws
 * `p`: the map from the points of reality to those of the model
@@ -193,6 +213,7 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 probability-like number "a discounted deviation has happened within `n` events", if at every event
 a deviation happens with probability `ε` and every event is discounted by `q`.
 
+* `[Field K]`: `K` is a field
 * `K`: the scalars
 * `q`: the bound on the weight of a move (the discount factor of one event; 1 without)
 * `ε`: the misspecification per event
@@ -205,6 +226,7 @@ def errBound (q ε : K) : ℕ → K
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- the bound as a geometric sum
 
+* `[Field K]`: `K` is a field
 * `K`: the scalars
 * `q`, `ε`: the discount factor and the misspecification per event
 * `n`: the number of events
@@ -222,6 +244,7 @@ theorem errBound_eq_sum (q ε : K) (n : ℕ) :
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- without discounting the bound is the probability of at least one deviation in `n` events
 
+* `[Field K]`: `K` is a field
 * `K`: the scalars
 * `ε`: the misspecification per event
 * `n`: the number of events
@@ -236,6 +259,9 @@ theorem errBound_one (ε : K) (n : ℕ) : errBound 1 ε n = 1 - (1 - ε) ^ n := 
 
 /-- the bound lies in `[0, 1]`
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
+* `hq0`, `hq1`, `hε0`, `hε1`: `0 ≤ q`; `q ≤ 1`; `0 ≤ ε`; `ε ≤ 1`
 * `K`: the scalars
 * `q`, `ε`: the discount factor and the misspecification per event, with `hq0`, `hq1`, `hε0`,
   `hε1`: both lie in `[0, 1]`
@@ -255,6 +281,9 @@ theorem errBound_mem {q ε : K} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (hε0 : 0 ≤ ε
 
 /-- **the bound with a horizon**: at most `n q ε`
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
+* `hq0`, `hq1`, `hε0`, `hε1`: `0 ≤ q`; `q ≤ 1`; `0 ≤ ε`; `ε ≤ 1`
 * `K`: the scalars
 * `q`, `ε`: the discount factor and the misspecification per event, with `hq0`, `hq1`, `hε0`,
   `hε1`: both lie in `[0, 1]`
@@ -276,6 +305,9 @@ theorem errBound_le_mul {q ε : K} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (hε0 : 0 ≤
 
 /-- **the bound with discounting**: at most `q ε / (1 - q)`, whatever the number of events
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
+* `hq0`, `hq1`, `hε0`, `hε1`: `0 ≤ q`; `q < 1`; `0 ≤ ε`; `ε ≤ 1`
 * `K`: the scalars
 * `q`, `ε`: the discount factor and the misspecification per event, with `hq0`, `hq1`: `q` lies
   in `[0, 1)`, and `hε0`, `hε1`: `ε` lies in `[0, 1]`
@@ -299,6 +331,10 @@ theorem errBound_le_disc {q ε : K} (hq0 : 0 ≤ q) (hq1 : q < 1) (hε0 : 0 ≤ 
 
 /-- powers of two numbers of `[0, 1]` that differ by at most `c` differ by at most `1 - (1 - c)^ζ`
 
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a field; `K` is linearly
+  ordered; sums and products in `K` respect the order strictly
+* `hb`, `hab`, `ha`, `h`: `0 ≤ b`; `b ≤ a`; `a ≤ 1`; `a - b ≤ c`
+* `hc`: `c ≤ 1`
 * `K`: the scalars
 * `a`, `b`: the two numbers, with `hb`, `hab`, `ha`: `0 ≤ b ≤ a ≤ 1`
 * `c`: the bound on the difference, with `h`: `a - b ≤ c`, and `hc`: `c ≤ 1`

@@ -28,6 +28,9 @@ variable {N : OpenHier H A Ar ι St} {F : Finset (Sit ι St)}
 
 /-- **Where every move lowers the rank, time goes on** in the sense that is asked here.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
 * `hN`: the laws of the data
 * `F`: the set
 
@@ -38,6 +41,10 @@ theorem Ok.timeRuns (hN : N.Ok) (F : Finset (Sit ι St)) : N.TimeRuns F :=
 /-- **Where plays end, the weighted numbers of goals of the metric solve the recursion** on every
 set that a play does not leave.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
+* `F`: the set (implicit)
 * `hN`, `hS`, `hF`: the laws and the signs of the data; the set is not left
 * `p`, `hp`: a policy that gives laws on the menus of the set
 
@@ -72,6 +79,10 @@ theorem countsOn_V (hN : N.Ok) (hS : N.Sound) (hF : N.StaysIn F) {p : Sit ι St 
 /-- **Where plays end, the values of `V_L` of the metric solve the recursion** on every set that a
 play does not leave.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
+* `F`: the set (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`, `hS`, `hF`: the laws and the signs of the data; the set is not left
 * `p`, `hp`: a policy that gives laws on the menus of the set
@@ -84,6 +95,9 @@ theorem lowsOn_VL [Fintype H] (hN : N.Ok) (hS : N.Sound) (hF : N.StaysIn F)
 
 /-- **The rule computed from the metric's values of `V_L` is the note's rule.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`: the laws of the data
 * `p`: the policy
@@ -98,6 +112,10 @@ theorem ruleOf_VL [Fintype H] (hN : N.Ok) (p : Sit ι St → Ar → ℝ) {s : Si
 /-- **A policy that is consistent where plays end is consistent in the sense for recurring
 situations**, with the numbers of the metric.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
+* `F`: the set (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`, `hS`, `hF`: the laws and the signs of the data; the set is not left
 * `p`, `h`: a consistent policy
@@ -117,6 +135,10 @@ theorem Consistent.steady [Fintype H] (hN : N.Ok) (hS : N.Sound) (hF : N.StaysIn
 /-- **Where plays end, the numbers of the reading for recurring situations are those of the
 metric**, and the policy is the note's rule.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
+* `F`: the set (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`, `hS`, `hF`: the laws and the signs of the data; the set is not left
 * `p`, `V`, `W`, `hp`, `h`: a policy with its numbers, consistent in the sense for recurring

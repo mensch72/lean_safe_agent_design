@@ -60,6 +60,7 @@ variable {S : Type} {F : Flow S}
 /-- **the situation lasts for some time**: it is the last one, or with positive probability it takes
 a positive time until the next.
 
+* `S`: the situations (implicit)
 * `F`: the course of events
 * `u`: the situation
 
@@ -68,6 +69,7 @@ def Flow.Lasts (F : Flow S) (u : S) : Prop := F.edge u ∨ ∃ m ∈ (F.next u).
 
 /-- a mean rises strictly if no value falls and one value of positive weight rises.
 
+* `hd`, `h`, `hs`: `∀ (x : X), 0 ≤ d x`; `∀ x ∈ d.support, f x ≤ g x`; `∃ x ∈ d.support, f x < g x`
 * `X`: the values
 * `d`: the law, with `hd`: no weight is negative
 * `f`, `g`: the two functions, with `h`: `f` is at most `g` where the law has weight, and `hs`:
@@ -84,6 +86,8 @@ theorem expect_lt {X : Type} {d : Meas ℝ X} (hd : ∀ x, 0 ≤ d x) {f g : X �
 /-- **long-term powerlessness rises strictly** if present powerlessness falls nowhere and rises in
 one situation that can be reached and lasts for some time.
 
+* `S`: the situations (implicit)
+* `ht`: `F.Reach s t`
 * `F`: the course of events
 * `p`: the parameters
 * `y`, `y'`: two courses of present powerlessness
@@ -134,6 +138,8 @@ theorem longLow_strict (p : LongPar) {y y' : S → ℝ} {s t : S} (ht : F.Reach 
 
 /-- the sum over those who are counted is not negative.
 
+* `S`: the situations (implicit)
+* `hm`: `Lives.PosNumbers m`
 * `p`: the parameters
 * `w`: who is counted
 * `m`: the population, with `hm`: positive numbers of humans
@@ -150,6 +156,8 @@ theorem counted_nonneg (p : LongPar) (w : CountRule) {m : Population (Life S)} (
 
 /-- present powerlessness follows the sum over those who are counted.
 
+* `S`: the situations (implicit)
+* `hm`: `Lives.PosNumbers m`
 * `p`: the parameters
 * `w`: who is counted
 * `m`, `m'`: two populations, with `hm`: positive numbers of humans in the first
@@ -165,6 +173,8 @@ theorem present_mono (p : LongPar) (w : CountRule) {m m' : Population (Life S)}
 
 /-- present powerlessness follows the sum over those who are counted, strictly.
 
+* `S`: the situations (implicit)
+* `hm`: `Lives.PosNumbers m`
 * `p`: the parameters
 * `w`: who is counted
 * `m`, `m'`: two populations, with `hm`: positive numbers of humans in the first
@@ -181,6 +191,8 @@ theorem present_strict (p : LongPar) (w : CountRule) {m m' : Population (Life S)
 /-- the sum over those who are counted when one player has another life with at most the power
 there.
 
+* `S`: the situations (implicit)
+* `hω`: `0 < ω`
 * `p`: the parameters
 * `w`: who is counted
 * `ω`: the number of humans of the player, with `hω`: positive
@@ -208,6 +220,8 @@ theorem counted_swap (p : LongPar) (w : CountRule) {ω : ℝ} (hω : 0 < ω) {l 
 
 /-- the same, strictly, for a player who counts and has strictly less power.
 
+* `S`: the situations (implicit)
+* `hω`: `0 < ω`
 * `p`: the parameters
 * `w`: who is counted
 * `ω`: the number of humans of the player, with `hω`: positive
@@ -229,6 +243,7 @@ theorem counted_swap_lt (p : LongPar) (w : CountRule) {ω : ℝ} (hω : 0 < ω) 
 /-- the sum over those who are counted is the same if everybody counts at both places or at neither,
 with the same power.
 
+* `S`: the situations (implicit)
 * `p`: the parameters
 * `w`: who is counted
 * `m`: the population
@@ -248,6 +263,8 @@ theorem counted_congr (p : LongPar) (w : CountRule) {m : Population (Life S)} {s
 
 /-- one player more keeps the numbers of humans positive.
 
+* `S`: the situations (implicit)
+* `hm`, `hω`: `Births.Peopled m`; `0 < ω`
 * `m`: the population, with `hm`: somebody lives in every situation, and numbers are positive
 * `ω`: the number of humans of the new player, with `hω`: positive
 * `l`: its life
@@ -315,6 +332,7 @@ theorem deathPasses_verdicts (p : LongPar) : AxiomDeathPasses p countAll ∧
 /-- **two branches that run alike**: the map `φ` carries the course of events after `u` onto the one
 after `φ u`.
 
+* `S`: the situations (implicit)
 * `F`: the course of events
 * `φ`: the map
 * `u`: the first situation of the one branch
@@ -329,6 +347,8 @@ structure Alike (F : Flow S) (φ : S → S) (u : S) : Prop where
 
 /-- the long-term powerlessness of one of two branches that run alike, read on the other.
 
+* `S`: the situations (implicit)
+* `h`: `Births.Alike F φ u`
 * `F`: the course of events
 * `p`: the parameters
 * `y`: a course of present powerlessness
@@ -392,6 +412,10 @@ def AxiomNewbornNext : BirthAxiom := fun p w => ∀ (S : Type) (F : Flow S)
 /-- the comparison of two branches that run alike, for any rule that counts the newborn where their
 power differs.
 
+* `S`: the situations (implicit)
+* `F`: the course of events (implicit)
+* `hm`, `hω`, `ha`, `ht`: `Lives.PosNumbers m`; `0 < ω`; `Births.Alike F φ u`; `F.Reach u t`
+* `hl`, `hw`, `hw'`, `hp`: `F.Lasts t`; `w S l s t`; `w S l s' (φ t)`; `l.power (φ t) < l.power t`
 * `p`: the parameters
 * `w`: who is counted
 * `m`: the others, with `hm`: positive numbers of humans
@@ -580,6 +604,7 @@ theorem laterLoss_verdicts (p : LongPar) : AxiomLaterLoss p countAll ∧
 open Classical in
 /-- **one value after a certain moment and another before.**
 
+* `u`: a situation
 * `S`: the situations (implicit)
 * `D`: the situations after that moment
 * `a`: the value there
@@ -605,6 +630,7 @@ theorem twoPart_eq (D : S → Prop) (a b : S → ℝ) (u : S) :
 the second lives after that moment only. Where `own` holds, the first pays with its own later power;
 otherwise the second pays.
 
+* `S`: the situations (implicit)
 * `ω`: the number of humans of each of the two
 * `D`: the situations after the moment
 * `gain`: the power of the first before the moment
@@ -637,6 +663,7 @@ def AxiomTradeLater : BirthAxiom := fun p w => ∀ (S : Type) (F : Flow S) (m : 
 /-- **both trades have the same value** for a rule that counts after the moment `D` both players or
 neither, and before it treats the two trades alike.
 
+* `S`: the situations (implicit)
 * `F`: the course of events
 * `p`: the parameters
 * `w`: who is counted
@@ -745,6 +772,7 @@ theorem tradeLater_verdicts (p : LongPar) : AxiomTradeLater p countAll ∧
 /-- **no trade is strictly worse for being against those who come later**: the three rules that meet
 `AxiomTradeLater` give both trades the same value.
 
+* `S`: the situations (implicit)
 * `F`: the course of events
 * `p`: the parameters
 * `ω`: the number of humans of each of the two
@@ -793,6 +821,9 @@ def AxiomOneLevel (c : ℝ) : BirthAxiom := fun p w => ∀ (S : Type) (F : Flow 
 /-- for the rule that counts everybody always, two lives that differ only in a constant power after
 a moment have the same value exactly if the constants are equal.
 
+* `S`: the situations (implicit)
+* `hm`, `hω`, `ht`, `hl`: `Births.Peopled m`; `0 < ω`; `F.Reach s t`; `F.Lasts t`
+* `hD`: `D t`
 * `F`: the course of events
 * `p`: the parameters
 * `m`: the others, with `hm`: somebody lives in every situation, and numbers are positive
@@ -882,6 +913,8 @@ open Classical in
 the rule that counts everybody always adds up `ω_h (2^(−ξ I_h) − 2^(−ξ c))` over those who live, and
 a constant that depends on the numbers of humans only.
 
+* `S`: the situations (implicit)
+* `h`: `∀ q ∈ m, ∀ (u : S), ¬q.2.alive u → q.2.power u = c`
 * `p`: the parameters
 * `c`: the level
 * `m`: the population, with `h`: whoever is not alive has the power `c`

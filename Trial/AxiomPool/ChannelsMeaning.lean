@@ -41,6 +41,7 @@ variable {Ω : Type} [Fintype Ω]
 
 /-- **the information of the outcome about the option**, in bits (known as mutual information).
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu
 * `p`: the law by which the option is drawn
@@ -51,6 +52,8 @@ noncomputable def Menu.info (M : Menu Ω) (p : M.Opt → ℝ) : ℝ :=
 
 /-- **the information is at most `log₂` of the sum of the greatest chances of the outcomes.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `h0`, `h1`: `M.Ok`; `∀ (i : M.Opt), 0 ≤ p i`; `∑ i, p i = 1`
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu, with `hM`: its laws are probability laws
 * `p`: the law by which the option is drawn, with `h0`, `h1`: it is a probability law
@@ -135,6 +138,7 @@ def AxiomRate (X : MenuMetric) : Prop := ∀ (Ω : Type) [Fintype Ω] (M : Menu 
 /-- **the note's metric is at least the information exactly for `ζ ≤ 1`; for no positive `ζ` is it
 the greatest rate**, since one sure outcome has the power `1/ζ` and carries no message.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the pair of the two verdicts. -/
@@ -231,6 +235,7 @@ def AxiomCounts (k : ℕ) (X : MenuMetric) : Prop := ∀ (Ω : Type) [Fintype Ω
 
 /-- **the note's metric counts the goals attained in `k` attempts exactly for `ζ = k`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `k`: the number of attempts
 
@@ -269,6 +274,7 @@ theorem counts_iff {ζ : ℝ} (hζ : 0 < ζ) (k : ℕ) : AxiomCounts k (noteMetr
 /-- **the chance to guess the option from the outcome**, by the rule that guesses best, if the
 option was drawn by a fair lot.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu
 
@@ -279,6 +285,7 @@ noncomputable def Menu.guess (M : Menu Ω) : ℝ :=
 /-- **the best guess**: the number of options times the chance to guess right is the sum of the
 greatest chances of the outcomes.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu
 
@@ -310,6 +317,7 @@ def AxiomGuess (X : MenuMetric) : Prop := ∃ φ : ℝ → ℝ, StrictMono φ �
 /-- **the note's metric tells how far the outcome betrays the option exactly for `ζ = 1`**; there
 the factor is the count without staying.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the equivalence. -/

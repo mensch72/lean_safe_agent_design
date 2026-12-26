@@ -57,6 +57,8 @@ variable (R : Reactions ι St Ar C)
 
 /-- **The mean of a function after a move**, if the humans do a given thing.
 
+* `Ar`, `C`, `ι`, `St`: the robot's actions, what the humans can do in one move, the names of the
+  models, the states of each model (implicit)
 * `R`: what the humans may do
 * `f`: the function of the situation
 * `s`: the present situation
@@ -69,6 +71,8 @@ noncomputable def after (f : Sit ι St → ℝ) (s : Sit ι St) (a : Ar) (c : C)
 
 /-- **The laws of what the humans may do.**
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
 * `R`: what the humans may do
 * `N`: the hierarchy of models and its metric
 
@@ -93,6 +97,8 @@ structure Ok (N : OpenHier H A Ar ι St) : Prop where
 
 /-- **The humans do what they may do**, with some probabilities, wherever the robot chooses.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
 * `R`: what the humans may do
 * `N`: the hierarchy of models and its metric
 * `ν`: how the humans behave
@@ -104,6 +110,8 @@ def Within (N : OpenHier H A Ar ι St) (ν : HierPeople ι St Ar C) : Prop :=
 
 /-- **A bound of the number of choices that are still to come**, whatever the humans do.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
 * `R`: what the humans may do
 * `N`: the hierarchy of models and its metric
 * `k`: the bound, for each situation
@@ -129,6 +137,10 @@ variable {R}
 
 /-- The rank bounds the number of choices that are still to come.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `R`: what the humans may do (implicit)
+* `N`: the hierarchy of models and its metric (implicit)
 * `hN`, `hR`: the laws of the data and of what the humans may do
 
 The result is a proposition. -/
@@ -139,6 +151,9 @@ theorem choices_rank {N : OpenHier H A Ar ι St} (hN : N.Ok) (hR : R.Ok N) :
 
 /-- The mean after a move compares functions at later situations.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `R`: what the humans may do (implicit)
 * `N`, `hR`: the hierarchy, and the laws of what the humans may do
 * `s`, `hs`, `a`, `ha`, `c`, `hc`: a situation where the robot chooses, an action, and something
   that the humans may do
@@ -156,6 +171,9 @@ theorem mean_mono {N : OpenHier H A Ar ι St} (hR : R.Ok N) {s : Sit ι St} (hs 
 
 /-- The mean after a move of a constant is this constant.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `R`: what the humans may do (implicit)
 * `N`, `hR`: the hierarchy, and the laws of what the humans may do
 * `s`, `hs`, `a`, `ha`, `c`, `hc`: a situation where the robot chooses, an action, and something
   that the humans may do
@@ -179,6 +197,8 @@ variable (N : OpenHier H A Ar ι St)
 /-- **What a play brings on average**, for given humans and a given policy of the robot: a number at
 the end, plus the sum of a cost for each choice.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
 * `N`: the hierarchy of models
 * `R`: the laws of the moves, for each thing that the humans may do
 * `ν`: how the humans behave
@@ -203,6 +223,8 @@ variable {N} {R : Reactions ι St Ar C} {ν : HierPeople ι St Ar C} {p : Sit ι
 
 /-- The value of a play is one step, and the values at later situations.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
 * `N`, `R`, `ν`, `p`, `e`, `ℓ`: as in `play`
 * `s`, `past`: the situation, and what has happened before
 
@@ -227,6 +249,14 @@ theorem play_eq (e : Sit ι St → ℝ) (ℓ : Sit ι St → Ar → ℝ) (s : Si
 
 /-- **Where a hand-over is due** the value is the mean over the situation that is handed over to.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models and its metric (implicit)
+* `R`: what the humans may do (implicit)
+* `ν`: how the humans behave (implicit)
+* `p`: the robot's policy (implicit)
+* `e`: the number at the end; it is read at the edge of the hierarchy
+* `ℓ`: the cost, for a situation and the action taken there
 * `hN`: the laws of the data
 * `s`, `μ`, `hμ`: the situation, and the law of the hand-over
 * `past`: what has happened before
@@ -242,6 +272,14 @@ theorem play_hand (hN : N.Ok) (e : Sit ι St → ℝ) (ℓ : Sit ι St → Ar �
 
 /-- **At the edge** the value is the number there.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models and its metric (implicit)
+* `R`: what the humans may do (implicit)
+* `ν`: how the humans behave (implicit)
+* `p`: the robot's policy (implicit)
+* `e`: the number at the end; it is read at the edge of the hierarchy
+* `ℓ`: the cost, for a situation and the action taken there
 * `s`, `hs`, `he`: a situation at the edge
 * `past`: what has happened before
 
@@ -255,6 +293,14 @@ theorem play_edge (e : Sit ι St → ℝ) (ℓ : Sit ι St → Ar → ℝ) {s : 
 /-- **Where the robot chooses** the value is the mean over its action, over what the humans do, and
 over the move.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models and its metric (implicit)
+* `R`: what the humans may do (implicit)
+* `ν`: how the humans behave (implicit)
+* `p`: the robot's policy (implicit)
+* `e`: the number at the end; it is read at the edge of the hierarchy
+* `ℓ`: the cost, for a situation and the action taken there
 * `hR`, `hν`: the laws of what the humans may do, and they do it
 * `s`, `hs`: a situation where the robot chooses
 * `past`: what has happened before
@@ -273,6 +319,12 @@ theorem play_move (hR : R.Ok N) (hν : R.Within N ν) (e : Sit ι St → ℝ) (�
 
 /-- **A function that bounds one step from above bounds the whole play**, whatever the humans do.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models and its metric (implicit)
+* `R`: what the humans may do (implicit)
+* `ν`: how the humans behave (implicit)
+* `p`: the robot's policy (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `hR`, `hν`: the laws of what the humans may do, and they do it
 * `hp`: the policy gives laws on the menus
@@ -313,6 +365,12 @@ theorem play_le (hN : N.Ok) (hS : N.Sound) (hR : R.Ok N) (hν : R.Within N ν) (
 /-- **The two parts of a play can be taken apart**: the value is linear in the number at the end and
 in the cost of the choices.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models and its metric (implicit)
+* `R`: what the humans may do (implicit)
+* `ν`: how the humans behave (implicit)
+* `p`: the robot's policy (implicit)
 * `hN`: the laws of the data
 * `hR`, `hν`: the laws of what the humans may do, and they do it
 * `e`, `e'`, `ℓ`, `ℓ'`: two numbers at the end, and two costs
@@ -358,6 +416,12 @@ theorem play_lin (hN : N.Ok) (hR : R.Ok N) (hν : R.Within N ν) (e e' : Sit ι 
 /-- **A function that bounds one step from below bounds the whole play from below**, whatever the
 humans do.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models and its metric (implicit)
+* `R`: what the humans may do (implicit)
+* `ν`: how the humans behave (implicit)
+* `p`: the robot's policy (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `hR`, `hν`: the laws of what the humans may do, and they do it
 * `hp`: the policy gives laws on the menus
@@ -394,6 +458,12 @@ theorem le_play (hN : N.Ok) (hS : N.Sound) (hR : R.Ok N) (hν : R.Within N ν) (
 /-- **At most `k` choices that cost at most `C` each** cost at most `k·C` together, on average and
 whatever the humans do.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models and its metric (implicit)
+* `R`: what the humans may do (implicit)
+* `ν`: how the humans behave (implicit)
+* `p`: the robot's policy (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `hR`, `hν`: the laws of what the humans may do, and they do it
 * `hp`: the policy gives laws on the menus

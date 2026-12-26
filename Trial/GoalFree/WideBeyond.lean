@@ -47,6 +47,7 @@ noncomputable def topElsewhere (ζ r : ℝ) (S : WideProspect) : EReal :=
 
 /-- Its value on a bounded prospect.
 
+* `h`: `S.Bounded`
 * `ζ`, `r`: the exponent and the rate (implicit)
 * `S`: the wide prospect (implicit), with `h`: it is bounded
 
@@ -56,6 +57,7 @@ theorem topElsewhere_of {ζ r : ℝ} {S : WideProspect} (h : S.Bounded) :
 
 /-- Its value on any other prospect.
 
+* `h`: `¬S.Bounded`
 * `ζ`, `r`: the exponent and the rate (implicit)
 * `S`: the wide prospect (implicit), with `h`: it is not bounded
 
@@ -65,6 +67,7 @@ theorem topElsewhere_not {ζ r : ℝ} {S : WideProspect} (h : ¬ S.Bounded) :
 
 /-- Something can always be reached, so the metric is never `⊥`.
 
+* `hS`, `hζ`, `hr`: `S.Ok`; `1 ≤ ζ`; `0 ≤ r`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 * `ζ`: the exponent (implicit), with `hζ`: it is at least 1
 * `r`: the rate (implicit), with `hr`: it is not negative
@@ -79,6 +82,7 @@ theorem WideProspect.Ok.widePower_ne_bot {S : WideProspect} (hS : S.Ok) {ζ r : 
 
 /-- The same for the metric with infinite power elsewhere.
 
+* `hS`, `hζ`, `hr`: `S.Ok`; `1 ≤ ζ`; `0 ≤ r`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 * `ζ`: the exponent (implicit), with `hζ`: it is at least 1
 * `r`: the rate (implicit), with `hr`: it is not negative
@@ -94,6 +98,7 @@ theorem topElsewhere_ne_bot {S : WideProspect} (hS : S.Ok) {ζ r : ℝ} (hζ : 1
 
 /-- **It meets the five axioms on every class of wide prospects.**
 
+* `hζ`, `hr`, `hD`: `1 ≤ ζ`; `0 ≤ r`; `∀ (S : GoalFree.WideProspect), D S → S.Ok`
 * `ζ`: the exponent (implicit), with `hζ`: it is at least 1
 * `r`: the rate (implicit), with `hr`: it is not negative
 * `D`: the class of wide prospects (implicit), with `hD`: the laws hold in it
@@ -173,6 +178,8 @@ theorem topElsewhere_five {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) (hD : ∀
 /-- **When five axioms do not suffice**: as soon as the class has one prospect that is not bounded
 and has a finite power by every metric of the family.
 
+* `hD`, `h₀`, `hb`, `hfin`: `∀ (S : GoalFree.WideProspect), D S → S.Ok`; `D S₀`; `¬S₀.Bounded`; `∀
+  (ζ r : ℝ), 1 ≤ ζ → 0 ≤ r → GoalFree.widePower ζ r S₀ ≠ ⊤`
 * `D`: the class of wide prospects (implicit), with `hD`: the laws hold in it
 * `S₀`: the prospect (implicit), with `h₀`: it belongs to the class, `hb`: it is not bounded, and
   `hfin`: its power is finite for every exponent `ζ ≥ 1` and every rate `r ≥ 0`
@@ -219,6 +226,7 @@ theorem lintegral_halves : ∫⁻ n : ℕ, (2⁻¹ : ℝ≥0∞) ^ (n + 1) ∂Me
 
 /-- A finite value gives a finite power.
 
+* `hζ`, `h`: `0 < ζ`; `GoalFree.wideValue ζ r S ≠ ⊤`
 * `ζ`: the exponent (implicit), with `hζ`: it is positive
 * `r`: the rate (implicit)
 * `S`: the wide prospect (implicit), with `h`: its value is finite
@@ -270,6 +278,7 @@ theorem manyOutcomes_not : ¬ manyOutcomes.Bounded := fun h =>
 
 /-- Its power is finite.
 
+* `hζ`: `1 ≤ ζ`
 * `ζ`: the exponent (implicit), with `hζ`: it is at least 1
 * `r`: the rate
 
@@ -364,6 +373,7 @@ theorem steepOutcomes_not : ¬ steepOutcomes.Bounded := by
 
 /-- Its power is finite, since a power of `n` is small against `4 ^ n`.
 
+* `hζ`: `1 ≤ ζ`
 * `ζ`: the exponent (implicit), with `hζ`: it is at least 1
 * `r`: the rate
 

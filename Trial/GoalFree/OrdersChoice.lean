@@ -25,6 +25,9 @@ variable {ι : Type} [Fintype ι]
 
 /-- a common factor of the weights comes out of the mean with its root.
 
+* `ι`: the points, finitely many (implicit)
+* `[Fintype ι]`: `ι` is finite
+* `hp`, `hx`, `hc`: `∀ (i : ι), 0 ≤ p i`; `∀ (i : ι), 0 ≤ x i`; `0 ≤ c`
 * `α`: the order (implicit)
 * `p`, `x`: the weights and the numbers (implicit), with `hp`, `hx`: none is negative
 * `c`: the factor (implicit), with `hc`: not negative
@@ -37,6 +40,7 @@ theorem meanOrder_weights {α : ℝ} {p x : ι → ℝ} (hp : ∀ i, 0 ≤ p i) 
 
 /-- a common factor `c` of the weights of the plans multiplies the sum by `c^(ζ/α)`.
 
+* `hS`, `hp`, `hc`: `S.Ok`; `∀ (i : S.menu.Opt), 0 ≤ p i`; `0 ≤ c`
 * `α`, `ζ`, `r`: the order, the exponent and the discount rate (implicit)
 * `S`: the situation (implicit), with `hS`: its laws hold
 * `p`: the weights of the plans (implicit), with `hp`: none is negative
@@ -58,6 +62,7 @@ theorem orderSum_weights {α ζ r : ℝ} {S : Situation} (hS : S.Ok) {p : S.menu
 
 /-- a bound of the sum for weights that need not be a law.
 
+* `hα`, `hζ`, `hS`, `hw`: `0 < α`; `0 < ζ`; `S.Ok`; `∀ (i : S.menu.Opt), 0 ≤ w i`
 * `α`, `ζ`: the order and the exponent (implicit), with `hα`, `hζ`: positive
 * `r`: the discount rate
 * `S`: the situation (implicit), with `hS`: its laws hold
@@ -84,6 +89,7 @@ theorem orderSum_weights_le {α ζ : ℝ} (hα : 0 < α) (hζ : 0 < ζ) (r : ℝ
 
 /-- over a choice between two situations the sums add up.
 
+* `hα`: `0 < α`
 * `α`, `ζ`: the order and the exponent (implicit), with `hα`: a positive order
 * `r`: the discount rate
 * `S`, `T`: the two situations
@@ -115,6 +121,8 @@ theorem orderSum_choice {α ζ : ℝ} (hα : 0 < α) (r : ℝ) (S T : Situation)
 /-- the greatest value of `l^t A + m^t B` over shares `l + m = 1`, for `0 < t < 1`: it is
 `(A^s + B^s)^(1/s)` with `s = 1 / (1 − t)`.
 
+* `h0`, `h1`, `hs`, `hA`: `0 < t`; `t < 1`; `s = 1 / (1 - t)`; `0 < A`
+* `hB`: `0 < B`
 * `t`: the exponent of the shares (implicit), with `h0`, `h1`: between 0 and 1
 * `s`: the number `1 / (1 − t)` (implicit), with `hs`: this equation
 * `A`, `B`: the two factors (implicit), with `hA`, `hB`: positive
@@ -160,6 +168,7 @@ theorem share_max {t s A B : ℝ} (h0 : 0 < t) (h1 : t < 1) (hs : s = 1 / (1 - t
 
 /-- over a choice between two situations a power of the greatest sums adds up.
 
+* `hζ`, `hα`, `hS`, `hT`: `0 < ζ`; `ζ < α`; `S.Ok`; `T.Ok`
 * `α`, `ζ`: the order and the exponent (implicit), with `hζ`: a positive exponent, `hα`: smaller
   than the order
 * `r`: the discount rate

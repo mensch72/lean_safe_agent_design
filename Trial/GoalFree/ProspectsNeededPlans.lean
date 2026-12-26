@@ -62,6 +62,7 @@ structure IsTimeWeight (F : Measure ℝ → ℝ≥0∞) : Prop where
 
 /-- what never comes has the weight 0.
 
+* `hF`: `GoalFree.IsTimeWeight F`
 * `F`: the weight (implicit), with `hF`
 
 The result is the equation. -/
@@ -85,6 +86,7 @@ variable {F : Measure ℝ → ℝ≥0∞}
 
 /-- the prospect with the weights as chances has its laws.
 
+* `hF`, `hS`: `GoalFree.IsTimeWeight F`; `S.Ok`
 * `F`: the weight (implicit), with `hF`
 * `S`: the prospect (implicit), with `hS`: its laws
 
@@ -112,6 +114,7 @@ theorem Prospect.Ok.atOnce (hF : IsTimeWeight F) {S : Prospect} (hS : S.Ok) : (S
 /-- **If a metric meets the axioms, then the metric that reads the weights as chances at once meets
 all of them but perhaps the one on further plans.**
 
+* `hX`, `hF`: `GoalFree.ProspectAxioms X`; `GoalFree.IsTimeWeight F`
 * `X`: the metric (implicit), with `hX`: the five axioms
 * `F`: the weight (implicit), with `hF`
 
@@ -234,6 +237,7 @@ theorem add_sq_div_le (a b p q : ℝ≥0∞) : (a + b) ^ 2 / (p + q) ≤ a ^ 2 /
 
 /-- **`squareDisc r` is a weight of a law of the time.**
 
+* `hr`: `0 ≤ r`
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 
 The result is the list of the five properties. -/
@@ -288,6 +292,7 @@ first plan brings one outcome at once with the chance 1/2, and else nothing. The
 it at once with the chance 1/2, and else after the time at which the discount is 1/4. The second is
 sooner and surer, but its weight is 25/64, that of the first 1/2.
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 < r`
 * `ζ`, `r`: the exponent and the rate (implicit), with `hζ`: `1 ≤ ζ`, `hr`: `0 < r`
 
 The result is the negation of the axiom on further plans. -/
@@ -351,6 +356,7 @@ theorem not_morePlans_squareDisc {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 < r) :
 /-- **`AxiomMorePlans` cannot be left out**: the note's metric with the square of the mean discount
 in the place of the mean discount meets the other four axioms and not this one.
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 < r`
 * `ζ`, `r`: the exponent and the rate (implicit), with `hζ`: `1 ≤ ζ`, `hr`: `0 < r`
 
 The result is the negation of the axiom and the conjunction of the other four. -/

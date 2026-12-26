@@ -48,6 +48,7 @@ noncomputable def sayAfter {Ω : Type} (p : Ω × Bool → ℝ) (y : Ω) (b : Bo
 
 /-- the chance is not negative.
 
+* `hp`: `∀ (z : Ω × Bool), 0 ≤ p z`
 * `Ω`: the outcomes (implicit)
 * `p`: the law (implicit), with `hp`: no negative chances
 * `y`, `b`: the outcome and the case
@@ -77,6 +78,7 @@ theorem sayAfter_sum {Ω : Type} (p : Ω × Bool → ℝ) (y : Ω) : ∑ b, sayA
 
 /-- the chance of the outcome times the chance of the report is the chance of both.
 
+* `hp`: `∀ (z : Ω × Bool), 0 ≤ p z`
 * `Ω`: the outcomes (implicit)
 * `p`: the law (implicit), with `hp`: no negative chances
 * `y`, `b`: the outcome and the case
@@ -95,6 +97,7 @@ theorem sayAfter_mul {Ω : Type} {p : Ω × Bool → ℝ} (hp : ∀ z, 0 ≤ p z
 
 /-- the sum over all tables of a product with one factor for each outcome.
 
+* `[Fintype Ω]`, `[DecidableEq Ω]`: `Ω` is finite; equality in `Ω` can be decided
 * `Ω`: the outcomes, finitely many (implicit)
 * `f`: the factor for each outcome and each entry of the table
 
@@ -106,6 +109,8 @@ theorem sum_tables {Ω : Type} [Fintype Ω] [DecidableEq Ω] (f : Ω → Bool �
 /-- the chance that a table drawn at random, independently for each outcome, has the entry `b` at
 `y`.
 
+* `[Fintype Ω]`, `[DecidableEq Ω]`: `Ω` is finite; equality in `Ω` can be decided
+* `hf`: `∀ (y : Ω), ∑ b, f y b = 1`
 * `Ω`: the outcomes, finitely many (implicit)
 * `f`: the chance of each entry for each outcome (implicit), with `hf`: they add up to 1
 * `y`, `b`: the outcome and the entry
@@ -132,6 +137,8 @@ theorem sum_tables_at {Ω : Type} [Fintype Ω] [DecidableEq Ω] {f : Ω → Bool
 /-- **a menu that tells which of two cases occurred is a mixture of plans that first follow the menu
 without the case and then choose between two sure outcomes.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `Ω`: the outcomes, finitely many (implicit)
 * `v`, `d`: volumes and delays (implicit); they do not matter here
 * `M`: the menu on the outcomes together with the case (implicit), with `hM`: probability laws
@@ -176,6 +183,7 @@ theorem told_within {Ω : Type} [Fintype Ω] {v d : Ω → ℝ} {M : Menu (Ω ×
 /-- **to be told in addition which of two cases occurred adds at most the power of the choice
 between two sure outcomes of volume 1/2.**
 
+* `hX`: `GoalFree.AxiomsShared X`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms (two of them are used, on more
   plans and on one situation after the other)
 

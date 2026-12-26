@@ -11,19 +11,22 @@ A third rule for several people, next to those of `Trial/Rules/Principals.lean`:
 `ξ > 0` the worse off a person is with the action, the more their value counts.
 
 **Characterisation** (`worst_iff`). The rule reads of an action the **profile**: the list of pairs
-`(ω_i, Q_i(a))`. A positive rule in which other actions do not matter for the ratio of two
-probabilities (`AxiomD4`) has this form, with some `α > 0` and some `ξ ≠ 0`, if and only if
+`(ω_i, Q_i(a))`. Let there be at least three actions. A positive rule that does not read the names
+of the actions (`AxiomD2`), and in which other actions do not matter for the ratio of two
+probabilities (`AxiomD4`), has this form, with some `α > 0` and some `ξ ≠ 0`, if and only if
 
 * a player who stands for `ω + ω'` humans may be split into two (`SplitFree`);
 * a further person with the same value in both of two actions does not change which of the two is
   more probable, whatever the sizes of the two groups (`OthersFree`);
 * an amount that is added to all values of everybody, in every action, changes nothing
-  (`AllRaised`), and added to those of one action it makes this action more probable
-  (`RaiseCounts`).
+  (`AllRaised`);
+* of two actions with the same persons, the one that is worth more to everybody by the same amount
+  is more probable (`RaiseCounts`).
 
 The proof uses the theorem on the mean of the metric (`aggForms_iff`). The number of persons may
 differ from action to action. With one sum, `∑_i ω_i Q_i`, an amount that is added to all values
-would then count more for the action with more persons, so the third axiom excludes it.
+would then count more for the action with more persons, so the third axiom excludes it. If the
+persons were the same in all actions, one sum would meet all these axioms, too **[by hand]**.
 
 **Further facts.** An amount that is added to the values of one person changes the rule, as soon as
 there are two persons (`worst_not_noZero`; `worst_reads_zero` is an example). For fixed persons
@@ -64,6 +67,7 @@ noncomputable def worstRule (α ξ : ℝ) : DataRule (Multiset (ℝ × ℝ)) A :
 
 /-- **A player may be split into two** with the same value, in the data of one action.
 
+* `A`: the actions (implicit)
 * `R`: the rule
 
 The result is a proposition. -/
@@ -76,6 +80,7 @@ def SplitFree (R : DataRule (Multiset (ℝ × ℝ)) A) : Prop :=
 /-- **A further person who has the same value in all actions does not change which of two actions is
 more probable.**
 
+* `A`: the actions (implicit)
 * `R`: the rule
 
 The result is a proposition. -/
@@ -86,6 +91,7 @@ def OthersFree (R : DataRule (Multiset (ℝ × ℝ)) A) : Prop :=
 
 /-- **An amount that is added to all values of everybody, in every action, changes nothing.**
 
+* `A`: the actions (implicit)
 * `R`: the rule
 
 The result is a proposition. -/
@@ -95,6 +101,7 @@ def AllRaised (R : DataRule (Multiset (ℝ × ℝ)) A) : Prop :=
 /-- **Of two actions with the same persons, the one with which everybody has the same amount more is
 more probable.**
 
+* `A`: the actions (implicit)
 * `R`: the rule
 
 The result is a proposition. -/
@@ -163,6 +170,7 @@ theorem aggOf_raise {ξ : ℝ} (hξ : ξ ≠ 0) (t : ℝ) {m : Multiset (ℝ × 
 
 /-- **The rules that put the worse off (or the better off) first, by axioms.**
 
+* `A`: the actions (implicit)
 * `hA`: there are at least three actions
 * `R`, `hR`: a rule that reads groups with values, and its laws
 
@@ -346,6 +354,9 @@ theorem worst_iff (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z)
 whom stands for one human, and two actions with the values `(1, 0)` and `(0, 1)`: both actions have
 the same probability. After 1 is added to both values of the first person, they do not.
 
+* `A`: the actions (implicit)
+* `hxa`, `hxb`, `hya`, `hyb`: `x a = {(1, 1), (1, 0)}`; `x b = {(1, 0), (1, 1)}`; `y a = {(1, 2),
+  (1, 0)}`; `y b = {(1, 1), (1, 1)}`
 * `a`, `b`, `hab`: two different actions
 * `α`, `hα`, `ξ`, `hξ`: the parameters of the rule, with `α > 0` and `ξ ≠ 0`
 * `x`, `y`: the data before and after
@@ -397,6 +408,8 @@ theorem worst_reads_zero {a b : A} (hab : a ≠ b) {α ξ : ℝ} (hα : 0 < α) 
 
 /-- **The group with given numbers of humans and given values.**
 
+* `I`: the principals (implicit)
+* `[Fintype I]`: `I` is finite
 * `ω`, `x`: for each player the number of humans that they stand for, and their value
 
 The result is the multiset of pairs. -/
@@ -404,6 +417,8 @@ def groupOf [Fintype I] (ω x : I → ℝ) : Multiset (ℝ × ℝ) := Finset.uni
 
 /-- **The worst off first, for fixed persons.**
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[Fintype I]`: `I` is finite
 * `α`, `ξ`: the parameters of the rule
 * `ω`: for each player the number of humans that they stand for
 
@@ -413,6 +428,8 @@ noncomputable def worstOfRule [Fintype I] (α ξ : ℝ) (ω : I → ℝ) : DataR
 
 /-- the sum in the mean over fixed persons.
 
+* `I`: the principals (implicit)
+* `[Fintype I]`: `I` is finite
 * `ξ`, `ω`, `x`: the exponent, the numbers of humans and the values
 
 The result is the formula. -/
@@ -424,6 +441,8 @@ theorem aggLow_groupOf [Fintype I] (ξ : ℝ) (ω x : I → ℝ) :
 
 /-- the group of fixed persons is a group.
 
+* `I`: the principals (implicit)
+* `[Fintype I]`, `[Nonempty I]`: `I` is finite; `I` is not empty
 * `ω`, `hω`, `x`: positive numbers of humans, and values
 
 The result is the membership. -/
@@ -437,6 +456,8 @@ theorem groupOf_mem [Fintype I] [Nonempty I] {ω : I → ℝ} (hω : ∀ i, 0 < 
 
 /-- **With the worst off first, what is at least as good for everybody is at least as probable.**
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[Fintype I]`, `[Nonempty I]`: `I` is finite; `I` is not empty
 * `α`, `hα`, `ξ`, `hξ`: the parameters of the rule, `α ≥ 0` and `ξ > 0`
 * `ω`, `hω`: the numbers of humans, all positive
 
@@ -459,6 +480,8 @@ theorem worst_agree [Fintype I] [Nonempty I] {α ξ : ℝ} (hα : 0 ≤ α) (hξ
 /-- **With the worst off first the zero of one person's scale matters**, as soon as there are two
 persons.
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
 * `a`, `b`, `hab`: two different actions
 * `α`, `hα`, `ξ`, `hξ`: the parameters of the rule, both different from 0
 * `ω`, `hω`: the numbers of humans, all positive
@@ -538,6 +561,9 @@ theorem worst_not_noZero [Fintype I] [DecidableEq I] {a b : A} (hab : a ≠ b) {
 /-- **With the worst off first everybody can take over**: they say that every other action is a
 disaster for them.
 
+* `I`, `A`: the principals, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`, `[Nonempty I]`: `I` is finite; equality in `I` can be decided;
+  `I` is not empty
 * `α`, `hα`, `ξ`, `hξ`: the parameters of the rule, both positive
 * `ω`, `hω`: the numbers of humans, all positive
 * `i`: the person
@@ -609,6 +635,7 @@ theorem worst_takeOver [Fintype I] [DecidableEq I] [Nonempty I] {α ξ : ℝ} (h
 of whom stands for one human; the actions `a`, `b` and `z` have the values `(1, 0)`, `(0, 1)` and
 `(m, m)`, with `1/2 < m`.
 
+* `A`: the actions (implicit)
 * `a`, `b`, `z`, `hab`, `haz`, `hbz`: three different actions
 * `m`, `hm`: what the compromise is worth to each of the two
 * `ξ`, `hξ`: the exponent, positive

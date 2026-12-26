@@ -56,6 +56,7 @@ theorem steer_eq_map (ζ' : ℝ) (caps : List ℝ) :
 
 /-- the values `x^(−1/ζ′)` of capabilities in `(0, 1]` are at least 1.
 
+* `a`: a number
 * `ζ'`: the parameter of the functional
 * `hζ`: the hypothesis `0 < ζ′`
 * `caps`: the capabilities `x`
@@ -115,6 +116,7 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- the values `(x⁻¹)^κ` of capabilities in `(0, 1]` are at least 1.
 
+* `a`: a number
 * `K`: the scalars
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form an ordered field
 * `κ`: the natural exponent

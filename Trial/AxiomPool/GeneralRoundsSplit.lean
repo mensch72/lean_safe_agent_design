@@ -43,6 +43,11 @@ The result is a relation between two games. -/
 inductive SplitUp : Tree → Tree → Prop
   /-- the change of the next round.
 
+  * `Y'`: the copies (implicit)
+  * `[Fintype Y]`, `[Fintype Y']`: `Y` is finite; `Y'` is finite
+  * `channel`, `parts`, `pos`, `h0`: `Pool.IsChannel κ`; `∀ (y : Y) (z : Y'), κ y z ≠ 0 → f z = y`;
+    `0 < M.reach (f z)`; `0 < κ (f z) z`
+  * `h1`: `κ (f z) z < 1`
   * `Y`: the landings, `Y'`: their parts, finitely many (implicit)
   * `κ`: the lot, with `channel`: its rows are probability laws
   * `f`: the landing to which each part belongs, with `parts`: a landing shows itself only as one of
@@ -67,6 +72,9 @@ The result is a relation between two games. -/
 inductive Added : Tree → Tree → Prop
   /-- the change of the next round.
 
+  * `Y'`: the copies (implicit)
+  * `[Fintype Y]`, `[Fintype Y']`: `Y` is finite; `Y'` is finite
+  * `inj`, `ok`: `Function.Injective f`; `∀ (z : Y'), 0 < w z ∧ 0 ≤ d z ∧ (next z).Ok`
   * `Y`: the old landings, `Y'`: the old and the added ones, finitely many (implicit)
   * `f`: the place of the old landings among all, with `inj`: different ones stay different
   * `M`: the menu of the round
@@ -125,6 +133,7 @@ def AxiomApartRounds (X : Tree → ℝ) : Prop := ∃ φ : ℝ → ℝ, StrictMo
 
 /-- **the three axioms for games imply those for one round.**
 
+* `hr`: `0 ≤ r`
 * `X`: the metric on games
 * `r`: the discount rate (implicit), with `hr`: not negative
 
@@ -155,6 +164,7 @@ theorem splitRounds_oneRound (X : Tree → ℝ) {r : ℝ} (hr : 0 ≤ r) :
 /-- **for the note's metric sure landings give more power than lotteries, in any round, exactly for
 `ζ > 1`.**
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate
 
@@ -194,6 +204,7 @@ theorem reliableRounds_iff {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
 /-- **for the note's metric landings that can never be reached change nothing in any round**, for
 every positive `ζ`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate
 
@@ -214,6 +225,7 @@ theorem note_unreachableRounds {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
 them, for every positive `ζ`. The statement says that a scale exists; in the proof it is
 `2^(ζ X) − 1`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `r`: the discount rate
 
@@ -240,6 +252,7 @@ theorem note_apartRounds {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) : AxiomApartRounds 
 /-- **three metrics that look at the next round only and fail the axioms**: the number of landings
 within reach, the count of all sets of landings, and the highest probability of a landing.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent of the second metric (implicit), with `hζ`: positive
 
 The result is the triple of negations. -/

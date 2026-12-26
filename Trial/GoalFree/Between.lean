@@ -87,6 +87,9 @@ variable {β ζ r : ℝ}
 
 /-- the exponent of the chances after the change of the numbers is at least 1.
 
+* `β`: the order of the mean after a seen lot, meant to lie between 0 and 1 (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `h0`, `hζ`: `0 ≤ β`; `1 ≤ ζ`
 * `β` (implicit), with `h0`: at least 0
 * `ζ` (implicit), with `hζ`: at least 1
 
@@ -96,6 +99,9 @@ theorem one_le_betweenExp (h0 : 0 ≤ β) (hζ : 1 ≤ ζ) : 1 ≤ 1 + (ζ - 1) 
 
 /-- the order of the mean over the plans is greater than 1.
 
+* `β`: the order of the mean after a seen lot, meant to lie between 0 and 1 (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `h0`, `h1`, `hζ`: `0 < β`; `β < 1`; `1 ≤ ζ`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ` (implicit), with `hζ`: at least 1
 
@@ -108,6 +114,12 @@ theorem one_lt_betweenOrder (h0 : 0 < β) (h1 : β < 1) (hζ : 1 ≤ ζ) :
 /-- **the sum is one of the sums of `Orders.lean`**, with the exponent `z = 1 + (ζ − 1) β`, the
 order `z / (1 − β)` and the rate `ζ r β / z`.
 
+* `β`: the order of the mean after a seen lot, meant to lie between 0 and 1 (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `S`: the situation (implicit)
+* `p`: the chance with which each plan is drawn (implicit)
+* `h0`, `h1`, `hζ`, `hS`: `0 < β`; `β < 1`; `1 ≤ ζ`; `S.Ok`
+* `hp`: `∀ (i : S.menu.Opt), 0 ≤ p i`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r`: the rate of time
@@ -137,6 +149,10 @@ theorem betweenSum_eq_orderSum (h0 : 0 < β) (h1 : β < 1) (hζ : 1 ≤ ζ) (r :
 
 /-- **the greatest sums agree too.** The arguments are those of `betweenSum_eq_orderSum`.
 
+* `β`: the order of the mean after a seen lot, meant to lie between 0 and 1 (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `S`: the situation (implicit)
+* `h0`, `h1`, `hζ`, `hS`: `0 < β`; `β < 1`; `1 ≤ ζ`; `S.Ok`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r`: the rate of time
@@ -151,6 +167,10 @@ theorem betweenValue_eq_orderValue (h0 : 0 < β) (h1 : β < 1) (hζ : 1 ≤ ζ) 
 
 /-- the greatest sum is positive.
 
+* `β`: the order of the mean after a seen lot, meant to lie between 0 and 1 (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `S`: the situation (implicit)
+* `h0`, `h1`, `hζ`, `hS`: `0 < β`; `β < 1`; `1 ≤ ζ`; `S.Ok`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r`: the rate of time
@@ -165,6 +185,10 @@ theorem betweenValue_pos (h0 : 0 < β) (h1 : β < 1) (hζ : 1 ≤ ζ) (r : ℝ) 
 
 /-- `2^(β X)` is the greatest sum.
 
+* `β`: the order of the mean after a seen lot, meant to lie between 0 and 1 (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `S`: the situation (implicit)
+* `h0`, `h1`, `hζ`, `hS`: `0 < β`; `β < 1`; `1 ≤ ζ`; `S.Ok`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r`: the rate of time
@@ -180,6 +204,9 @@ theorem two_rpow_betweenPower (h0 : 0 < β) (h1 : β < 1) (hζ : 1 ≤ ζ) (r : 
 
 /-- outcomes that no plan can bring about do not change the greatest sum.
 
+* `β`: the order of the mean after a seen lot, meant to lie between 0 and 1 (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `h0`, `h1`, `hζ`: `0 < β`; `β < 1`; `1 ≤ ζ`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r`: the rate of time
@@ -208,6 +235,10 @@ theorem outOfReach_betweenPower (h0 : 0 < β) (h1 : β < 1) (hζ : 1 ≤ ζ) (r 
 /-- **For each order `β` between 0 and 1 the metric meets the common axioms, and after a lot that is
 seen it takes the mean of order `β` of the numbers of options.**
 
+* `β`: the order of the mean after a seen lot, meant to lie between 0 and 1 (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the rate of time (implicit)
+* `h0`, `h1`, `hζ`, `hr`: `0 < β`; `β < 1`; `1 ≤ ζ`; `0 ≤ r`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0

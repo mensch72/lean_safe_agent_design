@@ -82,6 +82,7 @@ theorem addBits_not_transfer (r κ : ℝ) :
 
 /-- **Adding up bits, the value grows with the number of humans** and is not only shifted.
 
+* `hκ`: `κ ≠ 0`
 * `r`, `κ`: the discount rate and the factor, `hκ`: the factor is not 0
 
 The result is the negation of `AxiomReplication`. -/

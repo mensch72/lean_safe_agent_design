@@ -34,6 +34,10 @@ variable {β β' ζ r : ℝ}
 
 /-- on situations the family does not fall if the order grows, with the end `β = 1`.
 
+* `β`, `β'`: a number (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `h0`, `h`, `h1`, `hζ`: `0 < β`; `β ≤ β'`; `β' ≤ 1`; `1 ≤ ζ`
+* `hT`: `T.Ok`
 * `β`, `β'` (implicit), with `h0`: the first order is positive, `h`: it is at most the second one,
   `h1`: this is at most 1
 * `ζ` (implicit), with `hζ`: at least 1
@@ -53,6 +57,11 @@ theorem familyPower_mono (h0 : 0 < β) (h : β ≤ β') (h1 : β' ≤ 1) (hζ : 
 
 /-- **The metrics of the family do not fall if the order `β` grows**, on all prospects.
 
+* `β`, `β'`: a number (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the rate (implicit)
+* `h0`, `h`, `h1`, `hζ`: `0 < β`; `β ≤ β'`; `β' ≤ 1`; `1 ≤ ζ`
+* `hr`, `hS`: `0 ≤ r`; `S.Ok`
 * `β`, `β'` (implicit), with `h0`: the first order is positive, `h`: it is at most the second one,
   `h1`: this is at most 1
 * `ζ` (implicit), with `hζ`: at least 1
@@ -71,6 +80,7 @@ theorem prospectFamily_mono (h0 : 0 < β) (h : β ≤ β') (h1 : β' ≤ 1) (hζ
 
 /-- at a smaller rate the discounted chance is not smaller.
 
+* `hS`, `hs`, `h`: `S.Ok`; `0 ≤ s`; `s ≤ r`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `s`, `r`: the rates (implicit), with `hs`: not negative, `h`: the first one is at most the second
 * `a`, `y`: a plan and an outcome
@@ -93,6 +103,8 @@ theorem Prospect.Ok.disc_anti {S : Prospect} (hS : S.Ok) {s : ℝ} (hs : 0 ≤ s
 
 /-- some plan comes near the best discounted chance of an outcome.
 
+* `r`: the rate (implicit)
+* `hS`, `hr`, `hε`: `S.Ok`; `0 ≤ r`; `0 < ε`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `r` (implicit), with `hr`: at least 0
 * `y`: the outcome
@@ -113,6 +125,11 @@ theorem Prospect.Ok.exists_near_best {S : Prospect} (hS : S.Ok) (hr : 0 ≤ r) (
 
 /-- the values `2^(β X_β)` for an order below 1.
 
+* `β`: a number (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the rate (implicit)
+* `h0`, `h1`, `hζ`, `hr`: `0 < β`; `β < 1`; `1 ≤ ζ`; `0 ≤ r`
+* `hS`: `S.Ok`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0
@@ -130,6 +147,11 @@ theorem two_rpow_prospectFamily (h0 : 0 < β) (h1 : β < 1) (hζ : 1 ≤ ζ) (hr
 
 /-- a lower bound for `2^(β X_β)`: draw evenly among plans that are good for one outcome each.
 
+* `β`: a number (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the rate (implicit)
+* `h0`, `h1`, `hζ`, `hr`: `0 < β`; `β < 1`; `1 ≤ ζ`; `0 ≤ r`
+* `hS`, `m0`, `hm`: `S.Ok`; `∀ (y : S.Out), 0 ≤ m y`; `∀ (y : S.Out), m y ≤ S.disc r (h y) y`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0
@@ -182,6 +204,9 @@ theorem sum_le_two_rpow_prospectFamily (h0 : 0 < β) (h1 : β < 1) (hζ : 1 ≤ 
 /-- **For `β → 1` the metrics of the family tend to `ζ` times the individual power**, on all
 prospects.
 
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the rate (implicit)
+* `hζ`, `hr`, `hS`: `1 ≤ ζ`; `0 ≤ r`; `S.Ok`
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0
 * `S`: the prospect (implicit), with `hS`: its laws

@@ -143,6 +143,7 @@ theorem firstP_ip_nonneg (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (ro
 /-- **the entries of every realised profile of individual powers are at least 0**, under the
 logarithmic form (`firstP_ip_nonneg`).
 
+* `x`: a number
 * `C`: the capability object (level C) on the Round domain over ℝ (implicit)
 * `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
 * `P`: the present aggregate power object (level P) on the Round domain over ℝ (implicit)
@@ -528,6 +529,7 @@ theorem sumPP_axiomP1a : AxiomP1a I (sumPP I g) 𝒟 := fun _ _ _ h h' =>
 /-- the entries of a realised profile are values of `I` at admissible pairs, so they lie in every
 set `S` that holds those values.
 
+* `x`: a number
 * `I`: the individual power object (implicit)
 * `𝒟`: the domain (implicit)
 * `P`: the present aggregate power object (implicit)

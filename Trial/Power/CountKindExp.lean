@@ -67,6 +67,9 @@ def AxiomC1Kind (V : KindCountObject κ) (𝒟 : RoundDomain ℝ) : Prop :=
 
 /-- the probabilities of the goals are at least 0.
 
+* `k`: a natural number
+* `s`: a state
+* `g`: an element of `List κ × ℝ`
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `κ`: as in `RoundModel.kindGoals` (implicit)
 * `M`: the model (implicit)
 * `hM`: the laws of `M`
@@ -98,6 +101,8 @@ theorem kindGoals_nonneg {M : RoundModel n St Ar Ah Γ ℝ} (hM : M.WF) {πr : S
 /-- **The count with one exponent is a sum over the labelled sequences**: a goal with the kinds
 `k₁ … k_m` on the way and the probability `p` counts `(a_{k₁} ⋯ a_{k_m})^ζ p^ζ`.
 
+* `k`: a natural number
+* `s`: a state
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `κ`: as in `RoundModel.kindGoals` (implicit)
 * `a`: the discounts (implicit)
 * `ha`: `0 ≤ a k` for every kind

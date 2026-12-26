@@ -28,6 +28,9 @@ variable [DecidableEq St] [Fintype St] {D : Proposal n St Ar Ah Γ Θ}
 
 /-- a label that occurs in no tree from a possible next state does not occur after the action.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `hD`: the data and their laws
 * `s`, `hs`, `a`, `ha`: a state that is not terminal and an action of its menu
 * `T`: the tree from each state on
@@ -44,6 +47,9 @@ theorem drawTree_labels (hD : D.Ok) {s : St} (hs : D.model.terminal s = false) {
 
 /-- **The labels fall**: in the tree from a state on, only states of at most its rank are labels.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `hD`: the data and their laws
 * `N`, `s`, `h`: a bound of the number of choices that is at least the rank of the start state
 * `y`, `hy`: a state of higher rank
@@ -73,6 +79,9 @@ theorem robotTree_labels (hD : D.Ok) (y : D.playSig.Y) : ∀ (N : ℕ) (s : St),
 
 /-- the chance node after an action is well formed.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `hD`: the data and their laws
 * `s`, `hs`, `a`, `ha`: a state that is not terminal and an action of its menu
 * `T`, `h`: the tree from each state on, which is well formed at the possible next states
@@ -97,6 +106,9 @@ theorem drawTree_wf (hD : D.Ok) {s : St} (hs : D.model.terminal s = false) {a : 
 
 /-- **The tree of a play is well formed.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `hD`: the data and their laws
 * `N`, `s`, `h`: a bound of the number of choices that is at least the rank of the start state
 

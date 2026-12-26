@@ -98,6 +98,7 @@ theorem timeFam_zero : timeFam f g β α B 0 = f 1 := by simp [timeFam]
 
 /-- the sum in a member of the family is not negative on good data.
 
+* `hm`: `∀ e ∈ m, e.Good`
 * `f`, `g`, `β`, `α`, `B`: as in `timeFam` (implicit)
 * `hF`: what is asked of a member
 * `m`: the waypoints (implicit), with `hm`: their data are good
@@ -114,6 +115,8 @@ theorem timeFam_sum_nonneg (hF : TimeFamBase f g B) {m : Multiset TimeDatum}
 
 /-- the scale takes each value once on `[1, ∞)`.
 
+* `hF`: what is asked of a member
+* `hx`, `hy`: `1 ≤ x`; `1 ≤ y`
 * `f`, `g`, `B`: as in `timeFam` (implicit), with `hF`: what is asked of a member
 * `x`, `y`: two numbers (implicit), with `hx`, `hy`: they are at least 1
 * `e`: they have the same value
@@ -246,6 +249,7 @@ theorem timeFam_holds (hF : TimeFamBase f g B) (a : TimeCountClause)
 
 /-- **The power of one player that goes with a member of the family** meets both axioms on it.
 
+* `hζ`: `ζ ≠ 0`
 * `f`, `g`, `β`, `α`, `B`: as in `timeFam` (implicit)
 * `hF`: what is asked of a member
 * `ζ`: the exponent of a chance (implicit), with `hζ`: it is not 0

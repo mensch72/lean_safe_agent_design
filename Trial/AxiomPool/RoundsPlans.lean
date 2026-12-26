@@ -64,6 +64,8 @@ namespace Tree
 /-- **the greatest mean of a goal over the plans of a round**: first the best plan after each
 waypoint, then the best option.
 
+* `[Fintype Y]`: `Y` is finite
+* `hM`: `M.Ok`
 * `Y`, `M`, `w`, `d`, `next`: the round (implicit), with `hM`: probability laws
 * `u`: the goal: how far each play attains it
 
@@ -111,6 +113,7 @@ theorem hasSure_itins (r : ℝ) (T : Tree) : (T.itins r).HasSure := by
 
 /-- **with the itineraries as goals the form `goalMetric` is the metric of the published note.**
 
+* `hr`, `hT`: `0 ≤ r`; `T.Ok`
 * `ζ`: the exponent
 * `r`: the rate of discounting, with `hr`: not negative
 * `T`: the tree, with `hT`: probability laws, positive volumes, no negative time
@@ -122,6 +125,7 @@ theorem goalMetric_itins (ζ : ℝ) {r : ℝ} (hr : 0 ≤ r) {T : Tree} (hT : T.
 /-- **the number of plans of a round**: the number of options times the numbers of plans after each
 waypoint.
 
+* `[Fintype Y]`: `Y` is finite
 * `Y`, `M`, `w`, `d`, `next`: the round
 
 The result is the equation. -/

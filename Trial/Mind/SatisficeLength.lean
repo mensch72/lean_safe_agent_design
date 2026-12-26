@@ -27,6 +27,7 @@ variable [CommRing K] [PartialOrder K] [IsOrderedRing K] [WaitWF D] {G : EventGa
 /-- the law of the reading of `r`'s `(k + 1)`-th move is a sub-probability: non-negative, of mass at
 most 1.  With no hypothesis on the length of the play.
 
+* `hG`, `hσ`: `G.WF`; `σ.IsPolicyAtDraws G`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
   the form
 * `Ω`: the readings
@@ -91,6 +92,9 @@ move is a probability for every `τ < T`.  So the risk at every step is the dive
 probability from the preference weights.  This is the only place where satisficing active inference
 uses a hypothesis on the length.
 
+* `hG`, `hσ`, `hstep`, `hT`: `G.WF`; `σ.IsPolicyAtDraws G`; `Mind.CountsMoves G r step`; `∀ (x : X),
+  G.isTerminal x = true → T ≤ step x`
+* `h0`, `hn`, `hτ`: `step x₀ = 0`; `G.rank x₀ < n`; `τ < T`
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
   the form
 * `Ω`: the readings

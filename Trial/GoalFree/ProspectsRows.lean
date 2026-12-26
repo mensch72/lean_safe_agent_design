@@ -28,6 +28,8 @@ variable {ι κ Ω Ω' : Type} [Fintype ι] [Fintype κ] [Fintype Ω] [Fintype �
 
 /-- the sum `∑_y v_y^(1−z) (∑_i w_i x_i(y)^α)^(z/α)` over the outcomes.
 
+* `ι`, `Ω`: the rows, finitely many; the outcomes, finitely many (implicit)
+* `[Fintype ι]`, `[Fintype Ω]`: `ι` is finite; `Ω` is finite
 * `α`: the order of the mean over the rows
 * `z`: the exponent of the chances
 * `v`: the volumes of the outcomes
@@ -42,6 +44,14 @@ variable {α z : ℝ} {v : Ω → ℝ} {x : ι → Ω → ℝ} {w : ι → ℝ}
 
 /-- the sum is not negative.
 
+* `ι`, `Ω`: the rows, finitely many; the outcomes, finitely many (implicit)
+* `[Fintype ι]`, `[Fintype Ω]`: `ι` is finite; `Ω` is finite
+* `α`: the order of the mean over the rows (implicit)
+* `z`: the exponent of the chances (implicit)
+* `v`: the volumes of the outcomes (implicit)
+* `x`: the rows (implicit)
+* `w`: an element of `ι → ℝ`
+* `hv`, `hx`, `hw`: `∀ (y : Ω), 0 < v y`; `∀ (i : ι) (y : Ω), 0 ≤ x i y`; `∀ (i : ι), 0 ≤ w i`
 * `α`, `z`, `v`, `x`, `w` (implicit), with `hv`: positive volumes, `hx`, `hw`: no negative numbers
 
 The result is the inequality. -/
@@ -52,6 +62,16 @@ theorem rowSum_nonneg (hv : ∀ y, 0 < v y) (hx : ∀ i y, 0 ≤ x i y) (hw : �
 
 /-- the sum reads the rows only through the sums `∑_i w_i x_i(y)^α`, and grows with them.
 
+* `ι`, `κ`, `Ω`: the rows, finitely many; the indices of the second family; the outcomes, finitely
+  many (implicit)
+* `[Fintype ι]`, `[Fintype κ]`, `[Fintype Ω]`: `ι` is finite; `κ` is finite; `Ω` is finite
+* `α`: the order of the mean over the rows (implicit)
+* `z`: the exponent of the chances (implicit)
+* `v`: the volumes of the outcomes (implicit)
+* `x`: the rows (implicit)
+* `w`: an element of `ι → ℝ`
+* `hα`, `hz`, `hv`, `hx`: `0 < α`; `0 ≤ z`; `∀ (y : Ω), 0 < v y`; `∀ (i : ι) (y : Ω), 0 ≤ x i y`
+* `hw`: `∀ (i : ι), 0 ≤ w i`
 * `α`, `z` (implicit), with `hα`: positive, `hz`: not negative
 * `v`, `x`, `w` (implicit), with `hv`: positive volumes, `hx`, `hw`: no negative numbers
 * `x'`, `w'`: other rows and weights (implicit)
@@ -69,6 +89,14 @@ theorem rowSum_le_of (hα : 0 < α) (hz : 0 ≤ z) (hv : ∀ y, 0 < v y) (hx : �
 
 /-- a common factor of the rows comes out with the exponent `z`.
 
+* `ι`, `Ω`: the rows, finitely many; the outcomes, finitely many (implicit)
+* `[Fintype ι]`, `[Fintype Ω]`: `ι` is finite; `Ω` is finite
+* `α`: the order of the mean over the rows (implicit)
+* `z`: the exponent of the chances (implicit)
+* `v`: the volumes of the outcomes (implicit)
+* `x`: the rows (implicit)
+* `w`: an element of `ι → ℝ`
+* `hα`, `hx`, `hw`, `hc`: `0 < α`; `∀ (i : ι) (y : Ω), 0 ≤ x i y`; `∀ (i : ι), 0 ≤ w i`; `0 ≤ c`
 * `α`, `z`, `v`, `x`, `w` (implicit), with `hα`: a positive order, `hx`, `hw`: no negative numbers
 * `c`: the factor (implicit), with `hc`: not negative
 
@@ -83,6 +111,14 @@ theorem rowSum_smul (hα : 0 < α) (hx : ∀ i y, 0 ≤ x i y) (hw : ∀ i, 0 �
 
 /-- a common factor of the weights comes out with the exponent `z/α`.
 
+* `ι`, `Ω`: the rows, finitely many; the outcomes, finitely many (implicit)
+* `[Fintype ι]`, `[Fintype Ω]`: `ι` is finite; `Ω` is finite
+* `α`: the order of the mean over the rows (implicit)
+* `z`: the exponent of the chances (implicit)
+* `v`: the volumes of the outcomes (implicit)
+* `x`: the rows (implicit)
+* `w`: an element of `ι → ℝ`
+* `hx`, `hw`, `hc`: `∀ (i : ι) (y : Ω), 0 ≤ x i y`; `∀ (i : ι), 0 ≤ w i`; `0 ≤ c`
 * `α`, `z`, `v`, `x`, `w` (implicit), with `hx`, `hw`: no negative numbers
 * `c`: the factor (implicit), with `hc`: not negative
 
@@ -97,6 +133,15 @@ theorem rowSum_weights (hx : ∀ i y, 0 ≤ x i y) (hw : ∀ i, 0 ≤ w i) {c : 
 
 /-- **a change of the outcomes that nobody steers does not raise the sum.**
 
+* `ι`, `Ω`, `Ω'`: the rows, finitely many; the outcomes, finitely many; the new outcomes (implicit)
+* `[Fintype ι]`, `[Fintype Ω]`, `[Fintype Ω']`: `ι` is finite; `Ω` is finite; `Ω'` is finite
+* `α`: the order of the mean over the rows (implicit)
+* `z`: the exponent of the chances (implicit)
+* `v`: the volumes of the outcomes (implicit)
+* `x`: the rows (implicit)
+* `w`: an element of `ι → ℝ`
+* `hα`, `hz`, `hv`, `hx`: `1 ≤ α`; `1 ≤ z`; `∀ (y : Ω), 0 < v y`; `∀ (i : ι) (y : Ω), 0 ≤ x i y`
+* `hw`, `hk`: `∀ (i : ι), 0 ≤ w i`; `Pool.IsChannel k`
 * `α`, `z` (implicit), with `hα`, `hz`: at least 1
 * `v`, `x`, `w` (implicit), with `hv`: positive volumes, `hx`, `hw`: no negative numbers
 * `k`: the chances of the new outcomes after each old one (implicit), with `hk`: laws
@@ -128,6 +173,10 @@ theorem rowSum_noise_le (hα : 1 ≤ α) (hz : 1 ≤ z) (hv : ∀ y, 0 < v y) (h
 
 /-- Jensen's inequality for weights that add up to at most 1.
 
+* `ι`: the rows, finitely many (implicit)
+* `[Fintype ι]`: `ι` is finite
+* `α`: the order of the mean over the rows (implicit)
+* `hα`, `h0`, `h1`, `ht`: `1 ≤ α`; `∀ (i : ι), 0 ≤ q i`; `∑ i, q i ≤ 1`; `∀ (i : ι), 0 ≤ t i`
 * `α` (implicit), with `hα`: at least 1
 * `q`: the weights (implicit), with `h0`: not negative, `h1`: of sum at most 1
 * `t`: the numbers (implicit), with `ht`: not negative
@@ -148,6 +197,9 @@ theorem sub_jensen (hα : 1 ≤ α) {q t : ι → ℝ} (h0 : ∀ i, 0 ≤ q i) (
 
 /-- weights that are not negative are a multiple of a law.
 
+* `ι`: the rows, finitely many (implicit)
+* `[Fintype ι]`, `[Nonempty ι]`: `ι` is finite; `ι` is not empty
+* `hu`: `∀ (i : ι), 0 ≤ u i`
 * `u`: the weights (implicit), with `hu`: not negative, on a set that is not empty
 
 The result is the law. -/
@@ -165,6 +217,19 @@ theorem exists_share [Nonempty ι] {u : ι → ℝ} (hu : ∀ i, 0 ≤ u i) :
 /-- **two matters, one after the other**: the sum for both is at most a sum for the first one times
 a bound for the second one.
 
+* `ι`, `Ω`, `Ω'`: the rows, finitely many; the outcomes, finitely many; the new outcomes (implicit)
+* `[Fintype ι]`, `[Fintype Ω]`, `[Fintype Ω']`: `ι` is finite; `Ω` is finite; `Ω'` is finite
+* `α`: the order of the mean over the rows (implicit)
+* `z`: the exponent of the chances (implicit)
+* `v`: the volumes of the outcomes (implicit)
+* `x`: the rows (implicit)
+* `w`: an element of `ι → ℝ`
+* `v'`: a number for each new outcome (implicit)
+* `x'`: an element of `ι → Ω → Ω' → ℝ`
+* `hv`, `hx`, `hw`, `hv'`: `∀ (y : Ω), 0 < v y`; `∀ (i : ι) (y : Ω), 0 ≤ x i y`; `GoalFree.IsLaw w`;
+  `∀ (t : Ω'), 0 < v' t`
+* `hx'`: `∀ (i : ι) (y : Ω) (t : Ω'), 0 ≤ x' i y t`
+* `h`: `∀ (y : Ω) (q : ι → ℝ), GoalFree.IsLaw q → GoalFree.rowSum α z v' (fun i ↦ x' i y) q ≤ b`
 * `α`, `z` (implicit)
 * `v`, `x`, `w` (implicit): the first matter, with `hv`: positive volumes, `hx`: no negative
   numbers, `hw`: a law
@@ -207,6 +272,21 @@ theorem rowSum_andThen (hv : ∀ y, 0 < v y) (hx : ∀ i y, 0 ≤ x i y)
 
 /-- if the rows for two matters are drawn independently, the sums multiply.
 
+* `ι`, `κ`, `Ω`, `Ω'`: the rows, finitely many; the indices of the second family; the outcomes,
+  finitely many; the new outcomes (implicit)
+* `[Fintype ι]`, `[Fintype κ]`, `[Fintype Ω]`, `[Fintype Ω']`: `ι` is finite; `κ` is finite; `Ω` is
+  finite; `Ω'` is finite
+* `α`: the order of the mean over the rows (implicit)
+* `z`: the exponent of the chances (implicit)
+* `v`: the volumes of the outcomes (implicit)
+* `x`: the rows (implicit)
+* `w`: an element of `ι → ℝ`
+* `v'`: a number for each new outcome (implicit)
+* `x'`: an element of `κ → Ω' → ℝ`
+* `w'`: a number for each index (implicit)
+* `hv`, `hx`, `hw`, `hv'`: `∀ (y : Ω), 0 < v y`; `∀ (i : ι) (y : Ω), 0 ≤ x i y`; `∀ (i : ι), 0 ≤ w
+  i`; `∀ (t : Ω'), 0 < v' t`
+* `hx'`, `hw'`: `∀ (j : κ) (t : Ω'), 0 ≤ x' j t`; `∀ (j : κ), 0 ≤ w' j`
 * `α`, `z` (implicit)
 * `v`, `x`, `w` (implicit): the first matter, with `hv`: positive volumes, `hx`, `hw`: no negative
   numbers
@@ -234,6 +314,14 @@ theorem rowSum_prod (hv : ∀ y, 0 < v y) (hx : ∀ i y, 0 ≤ x i y) (hw : ∀ 
 
 /-- **after a lot that is seen the sum is the mean of the sums.**
 
+* `ι`, `O`: the rows, finitely many; the outcomes for each result of the lot (implicit)
+* `[Fintype ι]`, `[Fintype C]`, `[(c : C) → Fintype (O c)]`: `ι` is finite; `C` is finite; each `O
+  c` is finite
+* `α`: the order of the mean over the rows (implicit)
+* `z`: the exponent of the chances (implicit)
+* `hα`, `hw`, `h0`, `hu`: `0 < α`; `∀ (i : ι), 0 ≤ w i`; `∀ (c : C), 0 < γ c`; `∀ (c : C) (y : O c),
+  0 < u c y`
+* `ht`: `∀ (i : ι) (c : C) (y : O c), 0 ≤ t i c y`
 * `C`: the results of the lot, finitely many (implicit), with their outcomes `O`
 * `γ`: the chances of the results (implicit), with `h0`: positive
 * `u`, `t`: the volumes and the rows after each result (implicit), with `hu`: positive volumes,

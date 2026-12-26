@@ -80,6 +80,7 @@ theorem home_cap_start (hπ : IsPolicy homeModel.robotMenu π) {g : HomeGoal}
 
 /-- **The long-term power at the start** reads how likely the robot is to block the garden door.
 
+* `hq1`: `q ≤ 1`
 * `π`, `hπ`: a policy of the robot
 * `q`, `hq`: the probability of `block` at the start
 

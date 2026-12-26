@@ -202,6 +202,8 @@ theorem sigTilde_isProb (M : LayeredModel K St Ah Ar C) (hM : M.WF) (greedy : St
 
 /-- the note's capability `C^g(s)` lies in [0, 1] for a goal that fits the horizon.
 
+* `g`: the rest of the goal
+* `s`: the state
 * `K`: the scalars, the type of the weights and probabilities
 * `C`: the cells of the robot's actions
 * `St`: the states of the model
@@ -260,6 +262,7 @@ theorem capGreedy_cons (M : LayeredModel K St Ah Ar C) (greedy : St → C → Ah
 /-- the greedy capability `Ĉ^g(s)` lies in (0, 1] for a goal of listed cells that fits the
 horizon.
 
+* `g`: the rest of the goal
 * `K`: the scalars, the type of the weights and probabilities
 * `C`: the cells of the robot's actions
 * `St`: the states of the model

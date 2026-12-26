@@ -174,6 +174,7 @@ noncomputable def counted (p : LongPar) (w : CountRule) (m : Population (Life S)
 
 /-- the present powerlessness `2^(−η P(u))` of those who are counted.
 
+* `S`: the situations (implicit)
 * `p`, `w`, `m`, `s`, `u`: as in `counted`
 
 The result is a real, 0 if nobody is counted (then `P = ⊤`). -/
@@ -182,6 +183,7 @@ noncomputable def present (p : LongPar) (w : CountRule) (m : Population (Life S)
 
 /-- `present` is `2^(−η P)` for `P = −(1/ξ) log₂` of the sum over those who are counted.
 
+* `S`: the situations (implicit)
 * `p`, `w`, `m`, `s`, `u`: as in `counted`
 * `h`: the sum is positive, that is, somebody is counted
 
@@ -194,6 +196,7 @@ theorem present_eq (p : LongPar) (w : CountRule) (m : Population (Life S)) (s u 
 open Classical in
 /-- one step of the recursion.
 
+* `S`: the situations (implicit)
 * `F`: the course of events
 * `p`: the parameters
 * `y`: the present powerlessness
@@ -206,6 +209,7 @@ noncomputable def longStep (F : Flow S) (p : LongPar) (y : S → ℝ) (u : S) (v
 
 /-- **Long-term powerlessness** `2^(−η L)` for a given present powerlessness `y`.
 
+* `S`: the situations (implicit)
 * `F`, `p`, `y`: as in `longStep`
 
 The result is a function on the situations (`longLow_edge`, `longLow_step`). -/
@@ -215,6 +219,7 @@ noncomputable def longLow (F : Flow S) (p : LongPar) (y : S → ℝ) : S → ℝ
 /-- **The family of long-term powerlessness**: at `u`, with those counted whom the evaluation at `s`
 counts.
 
+* `S`: the situations (implicit)
 * `F`, `p`: the course of events and the parameters
 * `w`, `m`, `s`, `u`: as in `counted`
 
@@ -225,6 +230,7 @@ noncomputable def lowFrom (F : Flow S) (p : LongPar) (w : CountRule) (m : Popula
 /-- **A version of long-term powerlessness** `2^(−η L(s))`: the family at the situation of the
 evaluation. Long-term power is `L(s) = −(1/η) log₂` of it.
 
+* `S`: the situations (implicit)
 * `F`, `p`, `w`, `m`, `s`: as in `lowFrom`
 
 The result is a real. -/
@@ -235,6 +241,7 @@ noncomputable def lowAt (F : Flow S) (p : LongPar) (w : CountRule) (m : Populati
 
 /-- positive numbers of humans, and some player who is alive in every situation.
 
+* `S`: the situations (implicit)
 * `m`: the population of lives
 
 The result is a proposition. -/
@@ -305,6 +312,7 @@ variable {F : Flow S} {p : LongPar} {w : CountRule} {m : Population (Life S)}
 
 /-- the defining equation of the recursion.
 
+* `S`: the situations (implicit)
 * `F`, `p`, `y`: as in `longStep`
 * `u`: the situation
 
@@ -319,6 +327,9 @@ theorem longLow_eq (F : Flow S) (p : LongPar) (y : S → ℝ) (u : S) :
 
 /-- the value at the edge.
 
+* `S`: the situations (implicit)
+* `F`: the course of events (implicit)
+* `p`: the parameters (implicit)
 * `y`, `u`: the present powerlessness and the situation (implicit)
 * `h`: it is at the edge
 
@@ -328,6 +339,9 @@ theorem longLow_edge {y : S → ℝ} {u : S} (h : F.edge u) : longLow F p y u = 
 
 /-- the value away from the edge.
 
+* `S`: the situations (implicit)
+* `F`: the course of events (implicit)
+* `p`: the parameters (implicit)
 * `y`, `u`: the present powerlessness and the situation (implicit)
 * `h`: it is not at the edge
 
@@ -340,6 +354,8 @@ theorem longLow_step {y : S → ℝ} {u : S} (h : ¬ F.edge u) :
 /-- **More present powerlessness in the situations that can be reached is more long-term
 powerlessness.**
 
+* `S`: the situations (implicit)
+* `F`: the course of events (implicit)
 * `p`: the parameters
 * `y`, `y'`: two courses of present powerlessness (implicit)
 * `s`: the situation
@@ -365,6 +381,8 @@ theorem longLow_mono (p : LongPar) {y y' : S → ℝ} (s : S)
 
 /-- long-term powerlessness reads only the situations that can be reached.
 
+* `S`: the situations (implicit)
+* `F`: the course of events (implicit)
 * `p`: the parameters
 * `y`, `y'`: two courses of present powerlessness (implicit)
 * `s`: the situation
@@ -377,6 +395,7 @@ theorem longLow_congr (p : LongPar) {y y' : S → ℝ} (s : S)
 
 /-- the sum over those who are counted, with one player more.
 
+* `S`: the situations (implicit)
 * `p`, `w`: the parameters and who is counted
 * `ω`, `l`: the player's number of humans and life
 * `m`: the others
@@ -398,6 +417,7 @@ theorem counted_cons (p : LongPar) (w : CountRule) (ω : ℝ) (l : Life S)
 players for `a` and `b` humans with the same life. So the death of `a` of the `a + b` humans is the
 death of a player, to which `AxiomDeath` applies.
 
+* `S`: the situations (implicit)
 * `F`, `p`, `w`: the course of events, the parameters, and who is counted
 * `a`, `b`, `l`: the numbers of humans of the two players, and their life
 * `m`: the others
@@ -417,6 +437,7 @@ theorem lowFrom_split (F : Flow S) (p : LongPar) (w : CountRule) (a b : ℝ) (l 
 
 /-- a player who is counted nowhere on the way from `s` changes nothing at `s`.
 
+* `S`: the situations (implicit)
 * `F`, `p`, `w`: the course of events, the parameters, and who is counted
 * `ω`, `l`, `m`: the player's number of humans and life, and the others
 * `s`: the situation
@@ -430,6 +451,7 @@ theorem lowAt_cons_of_not (F : Flow S) (p : LongPar) (w : CountRule) (ω : ℝ) 
 
 /-- a player whose life is replaced by one with the same power that is counted alike.
 
+* `S`: the situations (implicit)
 * `F`, `p`, `w`: the course of events, the parameters, and who is counted
 * `ω`, `l`, `l'`, `m`: the player's number of humans, the two lives, and the others
 * `s`: the situation

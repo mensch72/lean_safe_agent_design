@@ -35,6 +35,7 @@ variable {X : Prospect → ℝ} {β ζ r : ℝ}
 
 /-- **That nobody steers cannot be left out**: `ζ` times the individual power with `0 < ζ < 1`.
 
+* `h0`, `h1`, `hr`: `0 < ζ`; `ζ < 1`; `0 ≤ r`
 * `ζ`, `r`: the numbers (implicit), with `h0`, `h1`: between 0 and 1, `hr`: at least 0
 
 The result is the negation of the axiom and the conjunction of the other five. -/
@@ -57,6 +58,7 @@ theorem optionUnsteered_needed (h0 : 0 < ζ) (h1 : ζ < 1) (hr : 0 ≤ r) :
 
 /-- **That the numbers of options add up cannot be left out**: twice a metric with the list.
 
+* `hX`: `GoalFree.ProspectOptionAxioms X`
 * `X`: the metric (implicit), with `hX`: the list
 
 The result is the negation of the axiom and the conjunction of the other five. -/
@@ -76,6 +78,7 @@ theorem optionsAdd_needed (hX : ProspectOptionAxioms X) :
 /-- **That the powers of two unrelated prospects add up cannot be left out**: a metric with the
 list, plus 1.
 
+* `hX`: `GoalFree.ProspectOptionAxioms X`
 * `X`: the metric (implicit), with `hX`: the list
 
 The result is the negation of the axiom and the conjunction of the other five. -/
@@ -106,6 +109,7 @@ noncomputable def totalVol (S : Prospect) : ℝ := ∑ y, S.vol y
 
 /-- the total volume is positive.
 
+* `hS`: `S.Ok`
 * `S`: the prospect (implicit), with `hS`: its laws
 
 The result is the inequality. -/
@@ -155,6 +159,7 @@ theorem outOfReach_needed : ¬ AxiomOutOfReach (fun S => Real.logb 2 S.totalVol)
 power, where an outcome that comes with the chance `q` after the wait `D` counts
 `q * E[e^(−r D)] ^ 2`.
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 < r`
 * `ζ`, `r`: the numbers (implicit), with `hζ`: at least 1, `hr`: positive
 
 The result is the negation of the axiom and the conjunction of the other five. -/

@@ -55,6 +55,8 @@ variable {n : ℕ} {St Ar Ah Γ Θ : Type}
 * the second argument: the present state
 * the third argument: the robot's present action
 
+* `St`, `Ar`, `Ah`: the states, the robot's actions, the humans' actions
+
 The result is a law on the joint actions of the humans. -/
 abbrev People (St Ar Ah : Type) := List (St × Ar) → St → Ar → FinDist ℝ (List Ah)
 
@@ -64,6 +66,8 @@ variable (D : Proposal n St Ar Ah Γ Θ)
 
 /-- **What the humans may do**: a list of joint actions for each state.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `could`: the list, for each state
 
@@ -80,6 +84,8 @@ structure May (could : St → List (List Ah)) : Prop where
 
 /-- **The greatest mean after an action**, over what the humans may do.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `could`: what the humans may do
 * `f`: the function of the state
@@ -91,6 +97,8 @@ noncomputable def afterWorst (could : St → List (List Ah)) (f : St → ℝ) (s
 
 /-- **`W(s)`, the least chance of harm that the robot can guarantee**, whatever the humans do.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `could`: what the humans may do
 
@@ -103,6 +111,8 @@ noncomputable def worstHarm (could : St → List (List Ah)) : St → ℝ :=
 /-- **Contribution to harm, third reading**: by how much the action raises the least chance of harm
 that the robot can guarantee.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `could`: what the humans may do
 * the unnamed policy is not read
@@ -114,6 +124,8 @@ noncomputable def harmWorst (could : St → List (List Ah)) (_ : St → FinDist 
 
 /-- **The chance of harm if the humans behave in a given way**, within a number of steps.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `ν`: the way in which the humans behave
 * `π`: the robot's policy
@@ -131,6 +143,8 @@ noncomputable def harmIf (ν : People St Ar Ah) (π : St → FinDist ℝ Ar) :
 
 /-- **The mean of the sum of a number per round**, if the humans behave in a given way.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `g`: the number, for a state and an action of the robot
 * `ν`: the way in which the humans behave
@@ -150,6 +164,8 @@ noncomputable def sumIf (g : St → Ar → ℝ) (ν : People St Ar Ah) (π : St 
 /-- **The humans do what they may do**: at every state before the end and for every action of the
 robot, the law is a probability on the list.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `could`: what the humans may do
 * `ν`: the way in which they behave
@@ -163,7 +179,14 @@ variable {D}
 
 /-! ### The recursion -/
 
-/-- The value at an end state. -/
+/-- The value at an end state.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do
+* `s`: the state (implicit)
+* `hs`: `D.model.terminal s = true` -/
 theorem worstHarm_end (could : St → List (List Ah)) {s : St} (hs : D.model.terminal s = true) :
     D.worstHarm could s = if D.harmful s then 1 else 0 := by
   rw [worstHarm, below_eq]
@@ -171,6 +194,10 @@ theorem worstHarm_end (could : St → List (List Ah)) {s : St} (hs : D.model.ter
 
 /-- The mean after an action reads the function at states of lower rank only.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do (implicit)
 * `hD`, `hC`: the laws of the data and of the list
 * `s`, `hs`, `a`, `ha`: a state before the end and an action of its menu
 * `as`, `has`: what the humans do
@@ -186,6 +213,10 @@ theorem trans_reads (hD : D.Ok) {could : St → List (List Ah)} (hC : D.May coul
 
 /-- The value before the end: the least one over the robot's actions.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do (implicit)
 * `hD`, `hC`: the laws of the data and of the list
 * `s`, `hs`: a state before the end
 
@@ -208,6 +239,10 @@ theorem worstHarm_step (hD : D.Ok) {could : St → List (List Ah)} (hC : D.May c
 
 /-- **No contribution is negative**, and some action has the contribution 0.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do (implicit)
 * `hD`, `hC`: the laws of the data and of the list
 * `π`: the policy, not read
 * `s`, `hs`: a state before the end
@@ -233,6 +268,10 @@ theorem harmWorst_nonneg (hD : D.Ok) {could : St → List (List Ah)} (hC : D.May
 /-- **The bound that holds whatever the humans do**: if the mean contribution of the policy is at
 most `c` at every state before the end, the chance of harm is at most `W(s) + rank(s)·c`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 * `ν`, `hν`: a way in which the humans behave; it stays within the list, and may read the whole past
   and the robot's present action
@@ -302,6 +341,10 @@ theorem harmIf_le (hD : D.Ok) {could : St → List (List Ah)} (hC : D.May could)
 do. In the tree of the play the sum of the contributions is a degree of responsibility
 (`Trial/Rules/ProposalWorstDegree.lean`).
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 * `ν`, `hν`: a way in which the humans behave; it stays within the list
 * `π`, `hπ`: the robot's policy
@@ -350,6 +393,10 @@ theorem harmIf_le_sum (hD : D.Ok) {could : St → List (List Ah)} (hC : D.May co
 
 /-- **The robot can keep the chance of harm at `W(s)` or below**, whatever the humans do.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 
 The result: one policy does this against every way in which the humans may behave. -/
@@ -378,6 +425,10 @@ theorem worstHarm_guaranteed (hD : D.Ok) {could : St → List (List Ah)} (hC : D
 /-- **The humans can bring about at least `W(s)`** against every policy, if they see the robot's
 action before they act.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 
 The result: one way to behave does this against every policy of the robot. It reads the present
@@ -428,6 +479,9 @@ theorem worstHarm_reached (hD : D.Ok) {could : St → List (List Ah)} (hC : D.Ma
 /-- **If the humans behave as the robot predicts**, the chance of harm is the one of
 `Proposal.harmChance`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
 * `hD`: the laws of the data
 * `π`, `hπ`: the robot's policy
 * `k`, `past`, `s`, `hk`: a number of steps after which the play has ended, the past, and the state
@@ -462,6 +516,10 @@ theorem harmIf_joint (hD : D.Ok) {π : St → FinDist ℝ Ar} (hπ : IsPolicy D.
 /-- **This reading starts from a higher value**: `V(s) ≤ W(s)`, if the humans may do what the robot
 predicts.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `could`: what the humans may do (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 * `hj`: at every state before the end the prediction stays within the list
 * `s`: the state
@@ -483,6 +541,12 @@ variable {b : Strengths} {v : Versions St Ar} {p : St → Ar → ℝ}
 contributions to harm, and at every state some action keeps everything, the chance of harm is at
 most `W(s) + rank(s)·(α·U + log N)/b_R`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: the factors of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `p`: a number for every state and action of the robot (implicit)
 * `hH`: the setting: the data obey their laws, the behaviour follows the rule, no strength and no
   contribution is negative
 * `U`, `hU`, `N`, `hN`: the bounds, with `0 ≤ U` and `1 ≤ N`

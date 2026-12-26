@@ -67,6 +67,7 @@ structure TimeFamExcept (a : TimeCountClause) (f g : ℝ → ℝ) (β α : ℝ) 
 /-- a waypoint that is reached at once for sure, with weight 1, volume `v` and the count 1 after
 it, is good.
 
+* `hv`, `h`: `0 < v`; `IsTimeLaw μ`
 * `v`: the volume (implicit), with `hv`: it is positive
 * `μ`: the law (implicit), with `h`: it is a law of a wait
 
@@ -76,6 +77,7 @@ theorem good_one {v : ℝ} (hv : 0 < v) {μ : Measure ℝ} (h : IsTimeLaw μ) :
 
 /-- the empty list has no waypoint.
 
+* `e`: data about the time
 * `P`: a property (implicit)
 
 The result is that every waypoint of the empty list has it. -/
@@ -108,6 +110,7 @@ theorem timeFamCond_scale {f g : ℝ → ℝ} {b : TimeCountClause} (h1 : b = .t
 
 /-- the readings `f = g = id` are allowed in the family.
 
+* `h`: `∀ (μ : MeasureTheory.Measure ℝ), IsTimeLaw μ → 0 ≤ B μ`
 * `B`: how a law is read (implicit), with `h`: it is not negative on laws of waits
 
 The result is `TimeFamBase`. -/

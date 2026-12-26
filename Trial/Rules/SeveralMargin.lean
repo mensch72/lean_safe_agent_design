@@ -191,6 +191,7 @@ def AssistStays (R : ℝ → DataRule (ManyData I) A) : Prop :=
 /-- of two actions of a Luce rule, one is at most `B` times as probable as the other exactly if its
 weight is at most `B` times the other weight.
 
+* `hv`, `hm`, `ha`, `hb`: `∀ (y : V), 0 < v y`; `IsMenu Set.univ l x`; `a ∈ l`; `b ∈ l`
 * `V`, `A`: the data and the actions (implicit)
 * `v`: the weights (implicit), with `hv`: positive
 * `l`, `x`: the menu (implicit), with `hm`: it is one
@@ -206,6 +207,9 @@ theorem luce_le_iff {V : Type} {v : V → ℝ} (hv : ∀ y, 0 < v y) {l : List A
 
 /-- the weights of two data that differ in one level only.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `h`, `h2`: `∀ (j : I), j ≠ i → z.1 j = y.1 j`; `z.2 = y.2`
 * `t`, `α`, `b`, `c`: the targets and the factors
 * `y`, `z`: the data (implicit)
 * `i`: the constraint in which they may differ (implicit), with `h`: elsewhere the levels are equal,
@@ -230,6 +234,7 @@ theorem weight_of_one [Fintype I] [DecidableEq I] (t : I → ℝ) (α : ℝ) (b 
 
 /-- for two actions and two data there is a menu in which the actions have the data.
 
+* `y`, `z`: a value
 * `A`: the actions (implicit)
 * `hA`: there are two different actions
 * `V`: the data (implicit), `y`, `z`: the two data
@@ -258,6 +263,7 @@ theorem actProb_comp {V : Type} (v : V → ℝ) (T : V → V) (l : List A) (x : 
 
 /-- the positive part of a multiple.
 
+* `hs`: `0 ≤ s`
 * `s`: the factor (implicit), with `hs`: not negative
 * `u`: the number
 
@@ -267,6 +273,9 @@ theorem max_zero_mul {s : ℝ} (hs : 0 ≤ s) (u : ℝ) : max 0 (s * u) = s * ma
 
 /-- to scale the margins has the same effect as to scale the factors of long-term power.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `hs`: `0 < s`
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others
 * `α`, `b`, `c`: the factors
 * `m`: the margin
@@ -350,6 +359,7 @@ theorem onlyShares_iff [Fintype I] [DecidableEq I] (hA : ∃ a b : A, a ≠ b) (
 /-- a level that is at most `Δ` higher raises the term of its constraint by at most `Δ` times the
 greater of the two factors.
 
+* `hb`, `hc`, `hΔ`, `h`: `0 ≤ b`; `0 ≤ c`; `0 ≤ Δ`; `u ≤ v + Δ`
 * `t`: the target
 * `b`, `c`: the factors (implicit), with `hb`, `hc`: not negative
 * `Δ`: the difference (implicit), with `hΔ`: not negative
@@ -400,6 +410,7 @@ noncomputable def Factors.others [Fintype I] [DecidableEq I] (F : Factors I) (p 
 
 /-- **The exact condition for the protection of the last of the margin.**
 
+* `hF`, `hΔ`: `F.Ok`; `0 ≤ Δ`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are two different actions
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others
@@ -495,6 +506,7 @@ theorem protects_iff [Fintype I] [DecidableEq I] (hA : ∃ a b : A, a ≠ b) (p 
 /-- of two actions of a Luce rule, one is at least `B` times as probable as the other exactly if its
 weight is at least `B` times the other weight.
 
+* `hv`, `hm`, `ha`, `hb`: `∀ (y : V), 0 < v y`; `IsMenu Set.univ l x`; `a ∈ l`; `b ∈ l`
 * `V`, `A`: the data and the actions (implicit)
 * `v`: the weights (implicit), with `hv`: positive
 * `l`, `x`: the menu (implicit), with `hm`: it is one
@@ -510,6 +522,10 @@ theorem luce_ge_iff {V : Type} {v : V → ℝ} (hv : ∀ y, 0 < v y) {l : List A
 
 /-- the odds between just meeting a target and lying one unit below it.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `h1`, `h2`, `h3`, `h4`: `y.1 i = t i - 1`; `z.1 i = t i`; `∀ (j : I), j ≠ i → y.1 j = z.1 j`; `y.2
+  = z.2`
 * `t`, `α`, `b`, `c`: the targets and the factors
 * `y`, `z`: the data of the two actions (implicit)
 * `i`: the constraint (implicit), with `h1`: `y` lies one unit below its target, `h2`: `z` just
@@ -527,6 +543,9 @@ theorem odds_short [Fintype I] [DecidableEq I] (t : I → ℝ) (α : ℝ) (b c :
 
 /-- the odds of one unit of assistance.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`: `I` is finite
+* `h1`, `h2`: `y.1 = z.1`; `z.2 = y.2 + 1`
 * `t`, `α`, `b`, `c`: the targets and the factors
 * `y`, `z`: the data of the two actions (implicit), with `h1`: the same levels, `h2`: `z` gives one
   unit more
@@ -580,6 +599,7 @@ theorem finitePenalty_iff [Fintype I] [DecidableEq I] (hA : ∃ a b : A, a ≠ b
 /-- **A constraint keeps its weight exactly if the factor of its shortfall has a positive lower
 bound.**
 
+* `hj`: `j ≠ p`
 * `I`, `[Fintype I]`, `[DecidableEq I]`, `A`: the constraints and the actions
 * `hA`: there are two different actions
 * `p`, `t`: the constraint that stands for long-term power, and the targets of the others

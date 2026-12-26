@@ -70,6 +70,7 @@ structure BitsAxioms (X : Situation → ℝ) : Prop where
 
 /-- the list gives the four shared axioms; the scale of the fourth is the metric itself.
 
+* `hX`: `GoalFree.BitsAxioms X`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 
 The result is the property. -/
@@ -83,6 +84,7 @@ theorem BitsAxioms.shared (hX : BitsAxioms X) : AxiomsShared X where
 
 /-- **a menu as a situation**: every outcome has the volume 1 and comes at once.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu
 
@@ -91,6 +93,8 @@ abbrev bare {Ω : Type} [Fintype Ω] (M : Menu Ω) : Situation := ⟨Ω, M, fun 
 
 /-- it is a situation with its laws.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: probability laws
 
@@ -100,6 +104,7 @@ theorem ok_bare {Ω : Type} [Fintype Ω] {M : Menu Ω} (hM : M.Ok) : (bare M).Ok
 
 /-- power is that of the menu alone.
 
+* `hX`, `hS`: `GoalFree.BitsAxioms X`; `S.Ok`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `S`: the situation (implicit), with `hS`: its laws
 
@@ -111,6 +116,8 @@ theorem BitsAxioms.eq_bare (hX : BitsAxioms X) {S : Situation} (hS : S.Ok) :
 
 /-- a menu within another gives at most its power.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hX`, `hM`, `hL`, `h`: `GoalFree.BitsAxioms X`; `M.Ok`; `L.Ok`; `M.Within L`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`, `L`: the menus (implicit), with `hM`, `hL`: probability laws, `h`: each plan of `M` is a
@@ -123,6 +130,8 @@ theorem bare_within (hX : BitsAxioms X) {Ω : Type} [Fintype Ω] {M L : Menu Ω}
 
 /-- **merging outcomes does not raise power.**
 
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hX`, `hM`, `hL`, `hf`: `GoalFree.BitsAxioms X`; `M.Ok`; `L.Ok`; `Function.Surjective f`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `Ω`, `Ω'`: the old and the new outcomes, finitely many (implicit)
 * `M`, `L`: the menus on them (implicit), with `hM`, `hL`: probability laws
@@ -148,6 +157,8 @@ theorem bare_merge (hX : BitsAxioms X) {Ω Ω' : Type} [Fintype Ω] [Fintype Ω'
 
 /-- a menu has at least one outcome.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: probability laws
 
@@ -162,6 +173,8 @@ theorem nonempty_out {Ω : Type} [Fintype Ω] {M : Menu Ω} (hM : M.Ok) : Nonemp
 
 /-- **power is not negative**: all outcomes can be merged into one.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hX`, `hM`: `GoalFree.BitsAxioms X`; `M.Ok`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: probability laws
@@ -191,6 +204,8 @@ noncomputable def eitherLot {Ω Ω' : Type} (c : ℝ) (M : Menu Ω) (L : Menu Ω
 
 /-- its plans are probability laws.
 
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hM`, `hL`, `c0`, `c1`: `M.Ok`; `L.Ok`; `0 ≤ c`; `c ≤ 1`
 * `Ω`, `Ω'`: the outcomes, finitely many (implicit)
 * `M`, `L`: the menus (implicit), with `hM`, `hL`: probability laws
 * `c`: the chance of the first (implicit), with `c0`, `c1`: between 0 and 1
@@ -208,6 +223,7 @@ theorem ok_eitherLot {Ω Ω' : Type} [Fintype Ω] [Fintype Ω'] {M : Menu Ω} {L
 
 /-- the outcomes of the seen lot of `Situations.lean`, under the names used here.
 
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
 * `Ω`, `Ω'`: the outcomes, finitely many (implicit)
 * `M`, `L`: the menus
 
@@ -223,6 +239,9 @@ def eitherEquiv {Ω Ω' : Type} [Fintype Ω] [Fintype Ω'] (M : Menu Ω) (L : Me
 
 /-- **after a seen lot between two menus power is the mean of the two powers.**
 
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hX`, `hM`, `hL`, `c0`: `GoalFree.BitsAxioms X`; `M.Ok`; `L.Ok`; `0 < c`
+* `c1`: `c < 1`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `Ω`, `Ω'`: the outcomes, finitely many (implicit)
 * `M`, `L`: the menus (implicit), with `hM`, `hL`: probability laws
@@ -257,6 +276,9 @@ theorem bare_eitherLot (hX : BitsAxioms X) {Ω Ω' : Type} [Fintype Ω] [Fintype
 /-- **what yields a menu with the chance `c`, and else tells that it failed, has at least `c` times
 the power of this menu.**
 
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hX`, `hM`, `hL`, `c0`: `GoalFree.BitsAxioms X`; `M.Ok`; `L.Ok`; `0 < c`
+* `c1`, `hf`: `c < 1`; `Function.Surjective f`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `Ω`, `Ω'`: the outcomes of the two menus, finitely many (implicit)
 * `M`: the menu that is used (implicit), with `hM`: probability laws

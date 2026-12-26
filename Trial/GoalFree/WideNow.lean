@@ -31,6 +31,7 @@ variable {D : WideProspect → Prop} {Y : WideProspect → EReal}
 /-- **One plan and no wait**: the outcome has the density `d` for the volume `v`, and it is there at
 once.
 
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
 * `Ω`: the outcomes (implicit)
 * `v`: the volume
 * `d`: the density of the outcome
@@ -49,6 +50,9 @@ variable {Ω : Type} [MeasurableSpace Ω] {v : Measure Ω} {d : Ω → ℝ≥0�
 
 /-- The law of this prospect: the integral of the density, if the time 0 is asked for.
 
+* `Ω`: the outcomes (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
+* `hB`, `hE`: `MeasurableSet B`; `MeasurableSet E`
 * `v`: the volume (implicit)
 * `d`: the density (implicit)
 * `B`: the set of outcomes (implicit), with `hB`: it is measurable
@@ -66,6 +70,8 @@ theorem nowAlone_apply {B : Set Ω} (hB : MeasurableSet B) {E : Set ℝ} (hE : M
 
 /-- The chance to reach anything is the integral of the density.
 
+* `Ω`: the outcomes (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
 * `v`: the volume (implicit)
 * `d`: the density (implicit)
 
@@ -77,6 +83,9 @@ theorem nowAlone_univ : (nowAlone v d).law () univ = ∫⁻ y, d y ∂v := by
 
 /-- The laws of a wide prospect hold for a σ-finite volume.
 
+* `Ω`: the outcomes (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.SigmaFinite v]`: the measurable sets of `Ω`; the measure is
+  σ-finite
 * `v`: the volume (implicit)
 * `d`: the density (implicit)
 * `h1`, `h0`: the chances add up to at most 1, and not to 0
@@ -97,6 +106,9 @@ theorem nowAlone_ok [SigmaFinite v] (h1 : ∫⁻ y, d y ∂v ≤ 1) (h0 : ∫⁻
 
 /-- It is bounded for a finite volume and a bounded density.
 
+* `Ω`: the outcomes (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
+* `hv`, `hC`: `v Set.univ ≠ ⊤`; `∀ (y : Ω), d y ≤ ↑C`
 * `v`: the volume (implicit), with `hv`: it is finite
 * `d`: the density (implicit)
 * `h1`, `h0`: the chances add up to at most 1, and not to 0
@@ -115,6 +127,10 @@ theorem nowAlone_bounded (hv : v univ ≠ ∞) (h1 : ∫⁻ y, d y ∂v ≤ 1) (
 
 /-- **The value of this prospect** is the integral of the power `ζ` of the density.
 
+* `Ω`: the outcomes (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.SigmaFinite v]`: the measurable sets of `Ω`; the measure is
+  σ-finite
+* `hd`: `Measurable d`
 * `v`: the volume (implicit)
 * `d`: the density (implicit), with `hd`: it is measurable
 * `ζ`: the exponent
@@ -152,6 +168,8 @@ variable {Ω : Type} [MeasurableSpace Ω] {ι : Type} [Fintype ι] [MeasurableSp
 the levels with a positive volume; it is there at once, with the chance that the density gives this
 level, and it has the volume of the level.
 
+* `Ω`, `ι`: the outcomes, the levels (implicit)
+* `[MeasurableSpace Ω]`, `[Fintype ι]`: the measurable sets of `Ω`; `ι` is finite
 * `v`: the volume of the outcomes
 * `g`: the level of each outcome
 * `x`: the density on each level
@@ -168,6 +186,11 @@ variable {v g x}
 
 /-- A sum over the levels is an integral over the outcomes.
 
+* `Ω`, `ι`: the outcomes, the levels (implicit)
+* `[MeasurableSpace Ω]`, `[Fintype ι]`, `[MeasurableSpace ι]`, `[DiscreteMeasurableSpace ι]`: the
+  measurable sets of `Ω`; `ι` is finite; the measurable sets of `ι`; every set in `ι` is measurable
+* `x`: an element of `ι → ENNReal`
+* `hg`, `hμ`: `Measurable g`; `μ.AbsolutelyContinuous v`
 * `v`: the volume (implicit)
 * `g`: the level of each outcome (implicit), with `hg`: it is measurable
 * `μ`: a measure (implicit), with `hμ`: it has the null sets of the volume
@@ -190,6 +213,10 @@ theorem sum_strata (hg : Measurable g) {μ : Measure Ω} (hμ : μ ≪ v) (f : �
 
 /-- The laws of a prospect hold for the levels.
 
+* `Ω`, `ι`: the outcomes, the levels (implicit)
+* `[MeasurableSpace Ω]`, `[Fintype ι]`, `[MeasurableSpace ι]`, `[DiscreteMeasurableSpace ι]`: the
+  measurable sets of `Ω`; `ι` is finite; the measurable sets of `ι`; every set in `ι` is measurable
+* `hg`, `hv`: `Measurable g`; `v Set.univ ≠ ⊤`
 * `g`: the level of each outcome (implicit), with `hg`: it is measurable
 * `v`: the volume (implicit), with `hv`: it is finite
 * `x`: the density on each level (implicit)
@@ -219,6 +246,8 @@ theorem strata_ok (hg : Measurable g) (hv : v univ ≠ ∞) (h1 : ∫⁻ y, x (g
 
 /-- **Drawing an outcome within its level**, according to the volume.
 
+* `Ω`, `ι`: the outcomes, the levels (implicit)
+* `[MeasurableSpace Ω]`, `[Fintype ι]`: the measurable sets of `Ω`; `ι` is finite
 * `v`: the volume of the outcomes
 * `g`: the level of each outcome
 * `x`: the density on each level; it only names the prospect of the levels
@@ -230,6 +259,12 @@ noncomputable def withinStratum (v : Measure Ω) (g : Ω → ι) (x : ι → ℝ
 
 /-- The chance of a set within a level is its share of the volume of this level.
 
+* `Ω`, `ι`: the outcomes, the levels (implicit)
+* `[MeasurableSpace Ω]`, `[Fintype ι]`, `[MeasurableSpace ι]`, `[DiscreteMeasurableSpace ι]`: the
+  measurable sets of `Ω`; `ι` is finite; the measurable sets of `ι`; every set in `ι` is measurable
+* `v`: an element of `MeasureTheory.Measure Ω`
+* `x`: an element of `ι → ENNReal`
+* `hg`: `Measurable g`
 * `g`: the level of each outcome (implicit), with `hg`: it is measurable
 * `j`: the level
 * `B`: the set of outcomes
@@ -242,6 +277,11 @@ theorem withinStratum_apply (hg : Measurable g) (j : (strata v g x).wide.Out) (B
 omit [MeasurableSpace ι] [DiscreteMeasurableSpace ι] in
 /-- The volume of a level cancels, since it is neither 0 nor infinite.
 
+* `Ω`, `ι`: the outcomes, the levels (implicit)
+* `[MeasurableSpace Ω]`, `[Fintype ι]`: the measurable sets of `Ω`; `ι` is finite
+* `g`: an element of `Ω → ι`
+* `x`: an element of `ι → ENNReal`
+* `hv`: `v Set.univ ≠ ⊤`
 * `v`: the volume (implicit), with `hv`: it is finite
 * `j`: the level
 * `y`: the other factor
@@ -255,6 +295,9 @@ theorem cancel_volume (hv : v univ ≠ ∞) (j : (strata v g x).Out) (y : ℝ≥
 omit [MeasurableSpace ι] [DiscreteMeasurableSpace ι] in
 /-- The chances within a level add up to 1.
 
+* `Ω`, `ι`: the outcomes, the levels (implicit)
+* `[MeasurableSpace Ω]`, `[Fintype ι]`: the measurable sets of `Ω`; `ι` is finite
+* `hv`: `v Set.univ ≠ ⊤`
 * `v`: the volume (implicit), with `hv`: it is finite
 * `g`, `x`: the levels and the density on them (implicit)
 
@@ -265,6 +308,10 @@ theorem withinStratum_markov (hv : v univ ≠ ∞) : IsMarkovKernel (withinStrat
 
 /-- Drawing within the levels gives back the volume.
 
+* `Ω`, `ι`: the outcomes, the levels (implicit)
+* `[MeasurableSpace Ω]`, `[Fintype ι]`, `[MeasurableSpace ι]`, `[DiscreteMeasurableSpace ι]`: the
+  measurable sets of `Ω`; `ι` is finite; the measurable sets of `ι`; every set in `ι` is measurable
+* `hg`, `hv`: `Measurable g`; `v Set.univ ≠ ⊤`
 * `g`: the level of each outcome (implicit), with `hg`: it is measurable
 * `v`: the volume (implicit), with `hv`: it is finite
 * `x`: the density on each level (implicit)
@@ -288,6 +335,10 @@ theorem strata_vol (hg : Measurable g) (hv : v univ ≠ ∞) :
 
 /-- Drawing within the levels gives back the law of the outcome and the time.
 
+* `Ω`, `ι`: the outcomes, the levels (implicit)
+* `[MeasurableSpace Ω]`, `[Fintype ι]`, `[MeasurableSpace ι]`, `[DiscreteMeasurableSpace ι]`: the
+  measurable sets of `Ω`; `ι` is finite; the measurable sets of `ι`; every set in `ι` is measurable
+* `hg`, `hv`, `hB`, `hE`: `Measurable g`; `v Set.univ ≠ ⊤`; `MeasurableSet B`; `MeasurableSet E`
 * `g`: the level of each outcome (implicit), with `hg`: it is measurable
 * `v`: the volume (implicit), with `hv`: it is finite
 * `x`: the density on each level (implicit)
@@ -321,6 +372,10 @@ theorem strata_law (hg : Measurable g) (hv : v univ ≠ ∞) {B : Set Ω} (hB : 
 
 /-- The value of the levels.
 
+* `Ω`, `ι`: the outcomes, the levels (implicit)
+* `[MeasurableSpace Ω]`, `[Fintype ι]`, `[MeasurableSpace ι]`, `[DiscreteMeasurableSpace ι]`: the
+  measurable sets of `Ω`; `ι` is finite; the measurable sets of `ι`; every set in `ι` is measurable
+* `hg`, `hv`: `Measurable g`; `v Set.univ ≠ ⊤`
 * `g`: the level of each outcome (implicit), with `hg`: it is measurable
 * `v`: the volume (implicit), with `hv`: it is finite
 * `x`: the density on each level (implicit)
@@ -360,6 +415,11 @@ theorem strata_value (hg : Measurable g) (hv : v univ ≠ ∞) (h1 : ∫⁻ y, x
 
 /-- **What comes by itself, now, has no more power than its levels show.**
 
+* `Ω`, `ι`: the outcomes, the levels (implicit)
+* `[MeasurableSpace Ω]`, `[Fintype ι]`, `[MeasurableSpace ι]`, `[DiscreteMeasurableSpace ι]`: the
+  measurable sets of `Ω`; `ι` is finite; the measurable sets of `ι`; every set in `ι` is measurable
+* `hY`, `hζ`, `hg`, `hv`: `GoalFree.FiveOn D Y`; `0 < ζ`; `Measurable g`; `v Set.univ ≠ ⊤`
+* `hx`: `∀ (j : ι), x j ≠ ⊤`
 * `D`, `Y`: the class of wide prospects and the metric (implicit), with `hY`: the five axioms
 * `hD`: every bounded prospect belongs to the class
 * `ζ`: the exponent (implicit), with `hζ`: it is positive

@@ -33,6 +33,11 @@ variable {ι Ω : Type} [Fintype ι] [Fintype Ω]
 
 /-- **if all numbers grow by at most `g`, the root of the sum grows by at most a multiple of `g`.**
 
+* `ι`, `Ω`: the indices; the outcomes, finitely many (implicit)
+* `[Fintype ι]`, `[Fintype Ω]`: `ι` is finite; `Ω` is finite
+* `α`, `z`: a number (implicit)
+* `hα`, `hz`, `hv`, `hx`: `1 ≤ α`; `1 ≤ z`; `∀ (y : Ω), 0 < v y`; `∀ (i : ι) (y : Ω), 0 ≤ x i y`
+* `hw`, `hg`: `GoalFree.IsLaw w`; `0 ≤ g`
 * `α`, `z` (implicit), with `hα`, `hz`: at least 1
 * `v`, `x`, `w`: as in `rowSum` (implicit), with `hv`: positive volumes, `hx`: no negative numbers,
   `hw`: a law
@@ -80,6 +85,7 @@ variable {S : Prospect} {α z s : ℝ}
 
 /-- the discounted chance up to `N` tends to the whole one.
 
+* `hS`, `hs`: `S.Ok`; `0 ≤ s`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `s`: the rate (implicit), with `hs`: not negative
 * `a`, `y`: the plan and the outcome
@@ -117,6 +123,7 @@ theorem earlyGain_nonneg (s : ℝ) (N : ℕ) : 0 ≤ earlyGain s N := by
 
 /-- the discounted chance if everything after `N` comes at `N`.
 
+* `hS`, `hs`: `S.Ok`; `0 ≤ s`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `s`: the rate (implicit), with `hs`: not negative
 * `N`: the time
@@ -150,6 +157,7 @@ theorem Ok.disc_early_le (hS : S.Ok) (hs : 0 ≤ s) (N : ℕ) (a : S.Opt) (y : S
 
 /-- something comes up to some time.
 
+* `hS`: `S.Ok`
 * `S`: the prospect (implicit), with `hS`: its laws
 
 The result is that the part up to `N` has its laws, for all large `N`. -/
@@ -169,6 +177,9 @@ theorem Ok.eventually_cut (hS : S.Ok) : ∀ᶠ N : ℕ in atTop, (S.cut N).Ok :=
 
 /-- **what comes up to some time gives almost the greatest sum.**
 
+* `α`, `z`, `s`: a number (implicit)
+* `hS`, `hs`, `hα`, `hz`: `S.Ok`; `0 ≤ s`; `0 < α`; `0 ≤ z`
+* `ht`: `t < GoalFree.Prospect.bestSum α z s S`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `α`, `z`, `s` (implicit), with `hs`: not negative, `hα`: positive, `hz`: not negative
 * `t`: a number (implicit), with `ht`: smaller than the greatest sum
@@ -188,6 +199,8 @@ theorem Ok.exists_cut (hS : S.Ok) (hs : 0 ≤ s) (hα : 0 < α) (hz : 0 ≤ z) {
 
 /-- the greatest sum if everything after `N` comes at `N`.
 
+* `α`, `z`, `s`: a number (implicit)
+* `hS`, `hs`, `hα`, `hz`: `S.Ok`; `0 ≤ s`; `1 ≤ α`; `1 ≤ z`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `α`, `z`, `s` (implicit), with `hs`: not negative, `hα`, `hz`: at least 1
 * `N`: the time
@@ -219,6 +232,9 @@ theorem Ok.bestSum_early_le (hS : S.Ok) (hs : 0 ≤ s) (hα : 1 ≤ α) (hz : 1 
 
 /-- **if everything after some time comes at that time, the greatest sum hardly grows.**
 
+* `α`, `z`, `s`: a number (implicit)
+* `hS`, `hs`, `hα`, `hz`: `S.Ok`; `0 ≤ s`; `1 ≤ α`; `1 ≤ z`
+* `ht`: `GoalFree.Prospect.bestSum α z s S < t`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `α`, `z`, `s` (implicit), with `hs`: not negative, `hα`, `hz`: at least 1
 * `t`: a number (implicit), with `ht`: greater than the greatest sum
@@ -244,6 +260,9 @@ variable {S : Prospect} {ζ r β : ℝ}
 
 /-- **what comes up to some time gives almost the whole count.**
 
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the discount rate (implicit)
+* `hS`, `hζ`, `hr`, `ht`: `S.Ok`; `0 < ζ`; `0 ≤ r`; `t < GoalFree.prospectValue ζ r S`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `ζ`, `r` (implicit), with `hζ`: positive, `hr`: not negative
 * `t`: a number (implicit), with `ht`: smaller than the count
@@ -259,6 +278,9 @@ theorem exists_cut_value (hS : S.Ok) (hζ : 0 < ζ) (hr : 0 ≤ r) {t : ℝ}
 
 /-- **if everything after some time comes at that time, the count hardly grows.**
 
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the discount rate (implicit)
+* `hS`, `hζ`, `hr`, `ht`: `S.Ok`; `0 < ζ`; `0 ≤ r`; `GoalFree.prospectValue ζ r S < t`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `ζ`, `r` (implicit), with `hζ`: positive, `hr`: not negative
 * `t`: a number (implicit), with `ht`: greater than the count
@@ -286,6 +308,10 @@ variable {X Y : Prospect → ℝ}
 be at most the second one on situations. Then this holds for a prospect as well, if the second one
 hardly changes when what comes late comes earlier.
 
+* `V`: a function of prospects (implicit)
+* `hX`, `hY`, `hβ`, `hV`: `GoalFree.ProspectOptionAxioms X`; `GoalFree.ProspectOptionAxioms Y`; `0 <
+  β`; `∀ (S : GoalFree.Prospect), S.Ok → 2 ^ (β * Y S) = V S`
+* `hS`: `S.Ok`
 * `X`, `Y`: the metrics (implicit), with `hX`, `hY`: the list of axioms
 * `h`: on situations the first one is at most the second one
 * `β`: a positive number (implicit), with `hβ`; `V`: the values `2^(β Y)`, with `hV`
@@ -315,6 +341,10 @@ theorem ProspectOptionAxioms.le_of_limit (hX : ProspectOptionAxioms X)
 /-- **The step to all prospects.** Two metrics that meet the list and agree on situations agree on a
 prospect if one of them hardly changes when what comes late is lost, or comes earlier.
 
+* `V`: a function of prospects (implicit)
+* `hX`, `hY`, `hβ`, `hV`: `GoalFree.ProspectOptionAxioms X`; `GoalFree.ProspectOptionAxioms Y`; `0 <
+  β`; `∀ (S : GoalFree.Prospect), S.Ok → 2 ^ (β * Y S) = V S`
+* `hS`: `S.Ok`
 * `X`, `Y`: the metrics (implicit), with `hX`, `hY`: the list of axioms
 * `h`: they agree on situations
 * `β`: a positive number (implicit), with `hβ`; `V`: the values `2^(β Y)`, with `hV`
@@ -341,6 +371,10 @@ theorem ProspectOptionAxioms.eq_of_limits (hX : ProspectOptionAxioms X)
 
 /-- the values of a member of the family, and their limit when what comes late comes earlier.
 
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the discount rate (implicit)
+* `β`: a number (implicit)
+* `h0`, `h1`, `hζ`, `hr`: `0 < β`; `β ≤ 1`; `1 ≤ ζ`; `0 ≤ r`
 * `β` (implicit), with `h0`, `h1`: positive and at most 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0
@@ -371,6 +405,11 @@ theorem exists_family_limits (h0 : 0 < β) (h1 : β ≤ 1) (hζ : 1 ≤ ζ) (hr 
 /-- **A metric that meets the list and is a member of the family on situations is this member of the
 family on all prospects.**
 
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the discount rate (implicit)
+* `β`: a number (implicit)
+* `hX`, `h0`, `h1`, `hζ`: `GoalFree.ProspectOptionAxioms X`; `0 < β`; `β ≤ 1`; `1 ≤ ζ`
+* `hr`, `hS`: `0 ≤ r`; `S.Ok`
 * `X`: the metric (implicit), with `hX`: the list of axioms
 * `β` (implicit), with `h0`, `h1`: positive and at most 1
 * `ζ` (implicit), with `hζ`: at least 1

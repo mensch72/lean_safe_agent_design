@@ -50,6 +50,7 @@ def AtLeast : List (Z → ℝ) → Z → Z → Prop
 
 /-- Two things that are each at least as good as the other one agree in every number of the list.
 
+* `Z`: what is compared (implicit)
 * `z`, `z'`: the two things
 * `cs`: the list
 
@@ -71,6 +72,7 @@ theorem atLeast_antisymm {z z' : Z} : ∀ {cs : List (Z → ℝ)}, AtLeast cs z 
 
 /-- The comparison of two things by numbers that read them through a map.
 
+* `Z`, `Z'`: what is compared, the things after the map (implicit)
 * `f`: the map
 * `z`, `z'`: the two things
 * `cs`: the numbers of their images
@@ -83,6 +85,7 @@ theorem atLeast_map (f : Z → Z') (z z' : Z) : ∀ cs : List (Z' → ℝ),
 
 /-- **A best element of a compact set.**
 
+* `Z`: what is compared (implicit)
 * `[TopologicalSpace Z]`, `[T2Space Z]`: limits are unique
 * `cs`: the numbers
 * `K`, `hK`, `h0`: a compact set that is not empty
@@ -145,6 +148,7 @@ variable (R : StepRule X A)
 
 /-- **A behaviour gives laws on the menus.**
 
+* `X`, `A`: the states, the actions (implicit)
 * `R`: the rule
 * `p`: the behaviour: a probability for every state and action
 
@@ -153,6 +157,7 @@ def Laws (p : X → A → ℝ) : Prop := ∀ s, R.moves s → p s ∈ lawsOn (R.
 
 /-- **A behaviour solves the rule at a state.**
 
+* `X`, `A`: the states, the actions (implicit)
 * `R`: the rule
 * `p`: the behaviour
 * `s`: the state
@@ -165,6 +170,7 @@ def SolvesAt (p : X → A → ℝ) (s : X) : Prop :=
 
 /-- **A behaviour follows the rule**: it solves it at every state where the robot chooses.
 
+* `X`, `A`: the states, the actions (implicit)
 * `R`: the rule
 * `p`: the behaviour
 
@@ -174,6 +180,7 @@ def Follows (p : X → A → ℝ) : Prop := ∀ s, R.moves s → R.SolvesAt p s
 /-- **Two behaviours agree on what comes after a state**: at every state of lower rank where the
 robot chooses.
 
+* `X`, `A`: the states, the actions (implicit)
 * `R`: the rule
 * `p`, `p'`: the behaviours
 * `s`: the state
@@ -184,6 +191,7 @@ def SameLater (p p' : X → A → ℝ) (s : X) : Prop :=
 
 /-- **A number that reads the present choice and later ones only.**
 
+* `X`, `A`: the states, the actions (implicit)
 * `R`: the rule
 * `f`: the number, for a behaviour and a state
 
@@ -195,6 +203,8 @@ variable [DecidableEq X]
 
 /-- **A number that is continuous in the present choice.**
 
+* `X`, `A`: the states, the actions (implicit)
+* `[DecidableEq X]`: equality in `X` can be decided
 * `R`: the rule
 * `f`: the number, for a behaviour and a state
 
@@ -207,6 +217,8 @@ def ContNow (f : (X → A → ℝ) → X → ℝ) : Prop :=
 /-- **The laws of a rule**: the menus are not empty and name no action twice, and the scores read
 the present choice and later ones only and are continuous in the present one.
 
+* `X`, `A`: the states, the actions (implicit)
+* `[DecidableEq X]`: equality in `X` can be decided
 * `R`: the rule
 
 The result is a proposition. -/
@@ -237,6 +249,8 @@ structure Ok : Prop where
 /-- **The best choice at a state**: at least as good, by a list of numbers, as every other choice
 that solves the rule there with the same later choices.
 
+* `X`, `A`: the states, the actions (implicit)
+* `[DecidableEq X]`: equality in `X` can be decided
 * `R`: the rule
 * `crit`: the numbers, the most important one first
 * `p`: the behaviour
@@ -249,6 +263,8 @@ def BestAt (crit : List ((X → A → ℝ) → X → ℝ)) (p : X → A → ℝ)
 
 /-- **A behaviour follows the rule and is picked by a list of numbers.**
 
+* `X`, `A`: the states, the actions (implicit)
+* `[DecidableEq X]`: equality in `X` can be decided
 * `R`: the rule
 * `crit`: the numbers, the most important one first
 * `p`: the behaviour
@@ -260,6 +276,7 @@ def Picked (crit : List ((X → A → ℝ) → X → ℝ)) (p : X → A → ℝ)
 omit [DecidableEq X] in
 /-- **The numbers and the later choices determine the scores.**
 
+* `X`, `A`: the states, the actions (implicit)
 * `R`: the rule
 * `crit`: the numbers
 
@@ -277,6 +294,7 @@ omit [DecidableEq X] in
 some law on the menu is good, and if this depends on the later choices only, then some behaviour is
 good at every state.
 
+* `X`, `A`: the states, the actions (implicit)
 * `R`: the rule; only its ranks and menus matter here
 * `h0`, `h1`: the menus are not empty and name no action twice
 * `good`: which laws are good at a state, for given later choices
@@ -339,6 +357,8 @@ theorem build (h0 : ∀ s, R.moves s → R.menu s ≠ []) (h1 : ∀ s, R.moves s
 omit [DecidableEq X] in
 /-- A behaviour that solves the rule wherever the robot chooses gives laws on the menus.
 
+* `X`, `A`: the states, the actions (implicit)
+* `R`: the rule (implicit)
 * `p`, `h`: the behaviour, which follows the rule
 
 The result is `R.Laws p`. -/
@@ -347,6 +367,8 @@ theorem Follows.laws {p : X → A → ℝ} (h : R.Follows p) : R.Laws p := fun s
 omit [DecidableEq X] in
 /-- **Solving the rule at a state depends on the scores there only.**
 
+* `X`, `A`: the states, the actions (implicit)
+* `R`: the rule (implicit)
 * `p`, `p'`: two behaviours
 * `s`: the state
 * `h`: they agree at the state
@@ -365,6 +387,8 @@ theorem SolvesAt.congr {p p' : X → A → ℝ} {s : X} (h : p s = p' s)
 omit [DecidableEq X] in
 /-- Two behaviours that solve the rule at a state with the same scores agree there.
 
+* `X`, `A`: the states, the actions (implicit)
+* `R`: the rule (implicit)
 * `p`, `p'`, `hp`, `hp'`: two behaviours that solve the rule at the state
 * `s`: the state
 * `e`: they have the same scores there
@@ -381,6 +405,9 @@ theorem SolvesAt.unique {p p' : X → A → ℝ} {s : X} (hp : R.SolvesAt p s) (
 
 /-- A behaviour with a new law at one state gives laws on the menus.
 
+* `X`, `A`: the states, the actions (implicit)
+* `[DecidableEq X]`: equality in `X` can be decided
+* `R`: the rule (implicit)
 * `p`, `hp`: the behaviour
 * `s`: the state
 * `q`, `hq`: the new law there
@@ -399,6 +426,9 @@ omit [DecidableEq X] in
 /-- **Uniqueness, state by state.** Two behaviours that solve the rule agree wherever the robot
 chooses, if they have the same scores at each state as soon as they agree afterwards.
 
+* `X`, `A`: the states, the actions (implicit)
+* `R`: the rule (implicit)
+* `s`: the state
 * `p`, `p'`, `hp`, `hp'`: two behaviours that follow the rule
 * `h`: at a state, if they agree afterwards, they have the same scores
 
@@ -420,6 +450,8 @@ omit [DecidableEq X] in
 /-- **Exactly one behaviour follows a rule whose scores read later choices only.** The states and
 the actions may be infinitely many; every menu is a finite list.
 
+* `X`, `A`: the states, the actions (implicit)
+* `R`: the rule (implicit)
 * `h0`, `h1`: the menus are not empty and name no action twice
 * `h`: behaviours that agree after a state have the same scores there
 
@@ -446,6 +478,9 @@ theorem exactly_one (h0 : ∀ s, R.moves s → R.menu s ≠ [])
 
 /-- **The rule has a best solution at each state**, for given later choices.
 
+* `X`, `A`: the states, the actions (implicit)
+* `[DecidableEq X]`: equality in `X` can be decided
+* `R`: the rule (implicit)
 * `[Finite A]`: finitely many actions
 * `hR`: the laws of the rule
 * `crit`, `hc`: the numbers; they are continuous in the present choice
@@ -504,6 +539,9 @@ theorem best_exists [Finite A] (hR : R.Ok) {crit : List ((X → A → ℝ) → X
 /-- The numbers of a list at a state, for two behaviours that agree afterwards, are the same
 functions of the law there.
 
+* `X`, `A`: the states, the actions (implicit)
+* `[DecidableEq X]`: equality in `X` can be decided
+* `R`: the rule (implicit)
 * `crit`, `hr`: the numbers; they read the present choice and later ones only
 * `p`, `p'`, `hp`, `hp'`: two behaviours that give laws on the menus
 * `s`, `hs`, `hl`: a state where the robot chooses; the behaviours agree afterwards
@@ -540,6 +578,9 @@ theorem atLeast_later {crit : List ((X → A → ℝ) → X → ℝ)} (hr : ∀ 
 
 /-- **Exactly one behaviour follows the rule and is picked.**
 
+* `X`, `A`: the states, the actions (implicit)
+* `[DecidableEq X]`: equality in `X` can be decided
+* `R`: the rule (implicit)
 * `[Finite A]`: finitely many actions; the states may be infinitely many
 * `hR`: the laws of the rule: the scores read the present choice and later ones, and are continuous
   in the present one

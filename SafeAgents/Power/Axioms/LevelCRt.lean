@@ -66,6 +66,9 @@ variable {S : GameSig} {X K D A V : Type} [Field K] [LinearOrder K] [IsStrictOrd
 /-- **The path law does not depend on the fuel beyond the rank**, under a policy at the draws of
 a well-formed form.
 
+* `n`: the fuel
+* `n'`: a natural number
+* `x`: the start state
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
   (implicit)
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
@@ -167,6 +170,8 @@ event time `t₀ + d`), the mean of `f` at the hitting time counted from `t₀`,
 states after `v`, is the mean, over the first move that ends an event, of the mean of `f` at `d`
 plus the hitting time from its landing state, and `f none` for a history without such a move.
 
+* `n`: the fuel
+* `v`: a state
 * `S`, `X`, `K`, `D`, `A`, `V`: the signature, the states, the scalars, the laws of waiting times,
   the times and the values (implicit)
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field

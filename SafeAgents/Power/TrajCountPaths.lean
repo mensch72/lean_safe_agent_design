@@ -63,6 +63,7 @@ theorem mem_listsUpTo {α : Type} {L : List α} : ∀ {n : ℕ} {l : List α},
 
 /-- `listsUpTo L n` has no repetitions when `L` has none.
 
+* `n`: the bound on the length
 * `α`: the elements
 * `L`: the list of the elements that may occur
 * `hL`: `L` has no repetitions
@@ -103,6 +104,7 @@ def pathWeight {α K : Type} [Semiring K] (k : α → α → K) : α → List α
 /-- a path of nonzero weight is at most as long as the rank of its start, for a kernel that
 lowers the rank.
 
+* `l`: the list tested
 * `α`: the states
 * `K`: the scalars
 * `[Semiring K]`: the scalars form a semiring

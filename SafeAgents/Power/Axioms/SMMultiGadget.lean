@@ -37,7 +37,9 @@ inductive Mv (N : ℕ) : Type
   | robot
   /-- the chance mover, which owns every event -/
   | chance
-  /-- the human `i` -/
+  /-- the human `i`
+
+  * `i`: the human -/
   | human (i : Fin N)
   deriving DecidableEq
 
@@ -47,11 +49,19 @@ inductive Mv (N : ℕ) : Type
 
 The result is the type of the states; its constructors are below. -/
 inductive St (ι : Type) : Type
-  /-- the root `l` -/
+  /-- the root `l`
+
+  * `l`: the root -/
   | root (l : Bool)
-  /-- the state where the branch `b` below the root `l` starts -/
+  /-- the state where the branch `b` below the root `l` starts
+
+  * `l`: the root
+  * `b`: the branch -/
   | mid (l : Bool) (b : ι)
-  /-- the terminal state at the end of the branch `b` below the root `l` -/
+  /-- the terminal state at the end of the branch `b` below the root `l`
+
+  * `l`: the root
+  * `b`: the branch -/
   | goal (l : Bool) (b : ι)
   deriving DecidableEq
 

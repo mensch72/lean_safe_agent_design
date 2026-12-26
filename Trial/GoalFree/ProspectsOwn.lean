@@ -47,6 +47,7 @@ theorem meanDisc_smul (r : ℝ) (c : ℝ≥0∞) (μ : Measure ℝ) :
 
 /-- the mean of the discount under a sum of laws.
 
+* `ι`: the arguments (implicit)
 * `r`: the rate
 * `s`: the finite set of indices
 * `μ`: the laws
@@ -67,6 +68,7 @@ theorem meanDisc_dirac (r δ : ℝ) :
 
 /-- **For a sum of two independent times the mean discounts multiply.**
 
+* `[MeasureTheory.SFinite ν]`: the measure is a sum of finite ones
 * `r`: the rate
 * `μ`, `ν`: the laws of the two times, the second one with finite mass (or a countable sum of such)
 
@@ -103,6 +105,7 @@ theorem meanDisc_eq_zero_iff (r : ℝ) (μ : Measure ℝ) : meanDisc r μ = 0 �
 
 /-- the mean discount is at most the chance that the outcome comes.
 
+* `hr`, `h`: `0 ≤ r`; `μ (Set.Iio 0) = 0`
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 * `μ`: the law (implicit), with `h`: nothing comes before now
 
@@ -119,6 +122,7 @@ theorem meanDisc_le_mass {r : ℝ} (hr : 0 ≤ r) {μ : Measure ℝ} (h : μ (Ii
 
 /-- **What is no sooner and no surer has no greater mean discount.**
 
+* `hr`, `h`: `0 ≤ r`; `∀ (t : ℝ), μ (Set.Iic t) ≤ ν (Set.Iic t)`
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 * `μ`, `ν`: the two laws (implicit), with `h`: up to each time the first one has no more mass
 
@@ -150,6 +154,7 @@ theorem meanDisc_mono {r : ℝ} (hr : 0 ≤ r) {μ ν : Measure ℝ}
 
 /-- a supremum over all functions that reads one value only is the supremum over this value.
 
+* `[∀ (i : ι), Nonempty (π i)]`: each `π i` is not empty
 * `ι`: the arguments (implicit)
 * `π`: the types of the values (implicit), none of them empty
 * `i`: the argument
@@ -169,6 +174,7 @@ variable {S T : Prospect}
 
 /-- an outcome comes with at most the chance 1.
 
+* `hS`: `S.Ok`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `a`: the plan
 * `y`: the outcome
@@ -180,6 +186,7 @@ theorem Ok.law_le (hS : S.Ok) (a : S.Opt) (y : S.Out) : S.law a y univ ≤ 1 :=
 
 /-- the laws of a prospect have finite mass.
 
+* `hS`: `S.Ok`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `a`: the plan
 * `y`: the outcome
@@ -190,6 +197,7 @@ theorem Ok.finite (hS : S.Ok) (a : S.Opt) (y : S.Out) : IsFiniteMeasure (S.law a
 
 /-- the best discounted chance, before it is read as a real, is at most 1.
 
+* `hS`, `hr`: `S.Ok`; `0 ≤ r`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 * `y`: the outcome
@@ -201,6 +209,7 @@ theorem Ok.iSup_le_one (hS : S.Ok) {r : ℝ} (hr : 0 ≤ r) (y : S.Out) :
 
 /-- the best discounted chance as an extended real.
 
+* `hS`, `hr`: `S.Ok`; `0 ≤ r`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 * `y`: the outcome
@@ -221,6 +230,7 @@ theorem best_nonneg (S : Prospect) (r : ℝ) (y : S.Out) : 0 ≤ S.best r y := E
 
 /-- the best discounted chance is at least 0 and at most 1.
 
+* `hS`, `hr`: `S.Ok`; `0 ≤ r`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 * `y`: the outcome
@@ -232,6 +242,7 @@ theorem Ok.best_le_one (hS : S.Ok) {r : ℝ} (hr : 0 ≤ r) (y : S.Out) : S.best
 
 /-- some outcome has a positive best discounted chance.
 
+* `hS`, `hr`: `S.Ok`; `0 ≤ r`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 
@@ -245,6 +256,7 @@ theorem Ok.exists_best_pos (hS : S.Ok) {r : ℝ} (hr : 0 ≤ r) : ∃ y, 0 < S.b
 
 /-- **For two prospects one after the other the best discounted chances multiply.**
 
+* `hT`: `T.Ok`
 * `S`, `T`: the two prospects (implicit), with `hT`: the laws of the second one
 * `r`: the rate
 * `y`, `z`: an outcome of each
@@ -268,6 +280,8 @@ theorem best_andThen (S : Prospect) (hT : T.Ok) (r : ℝ) (y : S.Out) (z : T.Out
 
 /-- the best discounted chances after a lot.
 
+* `[Fintype C]`: `C` is finite
+* `h0`: `∀ (c : C), 0 ≤ γ c`
 * `C`: the results of the lot (implicit)
 * `γ`: their chances (implicit), with `h0`: not negative
 * `S`: the prospect after each result
@@ -342,6 +356,8 @@ theorem best_coin (S T : Prospect) (r : ℝ) :
 /-- after a change that nobody steers the best discounted chance of an outcome is at most the mean
 of the old ones.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hS`, `hr`, `h0`: `S.Ok`; `0 ≤ r`; `∀ (y : S.Out) (z : Ω), 0 ≤ κ y z`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 * `Ω`: the new outcomes (implicit)
@@ -370,6 +386,7 @@ open Prospect
 
 /-- the count of a prospect is positive.
 
+* `hr`, `hS`: `0 ≤ r`; `S.Ok`
 * `ζ`: the exponent
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 * `S`: the prospect (implicit), with `hS`: its laws
@@ -384,6 +401,7 @@ theorem prospectValue_pos (ζ : ℝ) {r : ℝ} (hr : 0 ≤ r) {S : Prospect} (hS
 
 /-- the count is `2^(ζ X)`, with `X` the power.
 
+* `hζ`, `hr`, `hS`: `0 < ζ`; `0 ≤ r`; `S.Ok`
 * `ζ`: the exponent (implicit), with `hζ`: `0 < ζ`
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 * `S`: the prospect (implicit), with `hS`: its laws
@@ -397,6 +415,7 @@ theorem two_rpow_prospectPower {ζ : ℝ} (hζ : 0 < ζ) {r : ℝ} (hr : 0 ≤ r
 
 /-- the powers of two prospects compare as their counts do.
 
+* `hζ`, `hr`, `hS`, `hT`: `0 < ζ`; `0 ≤ r`; `S.Ok`; `T.Ok`
 * `ζ`: the exponent (implicit), with `hζ`: `0 < ζ`
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 * `S`, `T`: the two prospects (implicit), with `hS`, `hT`: their laws
@@ -411,6 +430,7 @@ theorem prospectPower_le_iff {ζ : ℝ} (hζ : 0 < ζ) {r : ℝ} (hr : 0 ≤ r) 
 
 /-- **The counts of two prospects one after the other multiply.**
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `ζ`, `r`: the exponent and the rate
 * `S`, `T`: the two prospects (implicit), with `hS`, `hT`: their laws
 
@@ -426,6 +446,8 @@ theorem prospectValue_andThen (ζ r : ℝ) {S T : Prospect} (hS : S.Ok) (hT : T.
 
 /-- **After a seen lot the count is the mean of the counts.**
 
+* `[Fintype C]`: `C` is finite
+* `h0`, `hS`: `∀ (c : C), 0 < γ c`; `∀ (c : C), (S c).Ok`
 * `ζ`, `r`: the exponent and the rate
 * `C`: the results of the lot (implicit)
 * `γ`: their chances (implicit), with `h0`: positive
@@ -480,6 +502,8 @@ theorem prospectValue_coin (ζ r : ℝ) (S T : Prospect) :
 
 /-- a change that nobody steers does not raise the count, for `ζ ≥ 1`.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hr`, `hS`, `hκ`: `1 ≤ ζ`; `0 ≤ r`; `S.Ok`; `Pool.IsChannel κ`
 * `ζ`, `r`: the exponent and the rate (implicit), with `hζ`: `1 ≤ ζ`, `hr`: `0 ≤ r`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `Ω`: the new outcomes (implicit)
@@ -507,6 +531,9 @@ theorem prospectValue_noise_le {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) {S :
 
 /-- **Plans that are no sooner and no surer do not raise the best discounted chance.**
 
+* `hr`: `0 ≤ r`
+* `h`: `∀ (a : A), ∃ q, ∀ (y : Ω) (t : ℝ), (P a y) (Set.Iic t) ≤ ∑' (b : B), q b * (Q b y) (Set.Iic
+  t)`
 * `r`: the rate (implicit), with `hr`: `0 ≤ r`
 * `Ω`: the outcomes (implicit)
 * `A`, `B`: the two sets of plans (implicit)
@@ -542,6 +569,8 @@ theorem iSup_meanDisc_le {r : ℝ} (hr : 0 ≤ r) {Ω A B : Type} {P : A → Ω 
 
 /-- a change that nobody steers keeps the laws of a prospect.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hS`, `hκ`, `hz`: `S.Ok`; `Pool.IsChannel κ`; `∀ (z : Ω), ∃ y, κ y z ≠ 0`
 * `S`: the prospect (implicit), with `hS`: its laws
 * `Ω`: the new outcomes (implicit)
 * `κ`: the channel (implicit), with `hκ`: its laws, and `hz`: each new outcome can occur
@@ -586,6 +615,7 @@ theorem Prospect.Ok.noise {S : Prospect} (hS : S.Ok) {Ω : Type} [Fintype Ω] {�
 
 /-- two prospects one after the other keep the laws.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the two prospects (implicit), with `hS`, `hT`: their laws
 
 The result is `Prospect.Ok` for the pair. -/
@@ -633,6 +663,8 @@ theorem Prospect.Ok.andThen {S T : Prospect} (hS : S.Ok) (hT : T.Ok) : (S.andThe
 
 /-- a seen lot keeps the laws.
 
+* `[Fintype C]`: `C` is finite
+* `h0`, `h1`, `hS`: `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c : C), (S c).Ok`
 * `C`: the results of the lot (implicit)
 * `γ`: their chances (implicit), with `h0`: positive, `h1`: they add up to 1
 * `S`: the prospect after each result (implicit), with `hS`: their laws
@@ -672,6 +704,7 @@ theorem Prospect.ok_lot {C : Type} [Fintype C] {γ : C → ℝ} {S : C → Prosp
 
 /-- a choice keeps the laws.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the two prospects (implicit), with `hS`, `hT`: their laws
 
 The result is `Prospect.Ok` for the choice. -/
@@ -700,6 +733,7 @@ theorem Prospect.Ok.choice {S T : Prospect} (hS : S.Ok) (hT : T.Ok) : (S.choice 
 
 /-- a fair lot in the place of a choice keeps the laws.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the two prospects (implicit), with `hS`, `hT`: their laws
 
 The result is `Prospect.Ok` for the lot. -/
@@ -740,6 +774,7 @@ theorem Prospect.Ok.coin {S T : Prospect} (hS : S.Ok) (hT : T.Ok) : (S.coin T).O
 
 /-- **The note's metric meets the five axioms on prospects**, for `ζ ≥ 1` and `r ≥ 0`.
 
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
 * `ζ`, `r`: the exponent and the rate (implicit), with `hζ`: `1 ≤ ζ`, `hr`: `0 ≤ r`
 
 The result is the list of axioms. -/

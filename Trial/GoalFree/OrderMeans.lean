@@ -26,6 +26,7 @@ variable {ι K : Type} [Fintype ι] [Fintype K]
 
 /-- **the mean of order `α`** of the numbers `x_i` with the weights `p_i`: `(∑_i p_i x_i^α)^(1/α)`.
 
+* `[Fintype ι]`: `ι` is finite
 * `ι`: what the numbers belong to, with `[Fintype ι]`: finitely many (implicit)
 * `α`: the order
 * `p`: the weights
@@ -36,6 +37,8 @@ noncomputable def meanOrder (α : ℝ) (p x : ι → ℝ) : ℝ := (∑ i, p i *
 
 /-- the sum under the root is not negative.
 
+* `[Fintype ι]`: `ι` is finite
+* `hp`, `hx`: `∀ (i : ι), 0 ≤ p i`; `∀ (i : ι), 0 ≤ x i`
 * `α`: the order (implicit)
 * `p`, `x`: the weights and the numbers (implicit), with `hp`, `hx`: none is negative
 
@@ -46,6 +49,8 @@ theorem meanOrder_sum_nonneg {α : ℝ} {p x : ι → ℝ} (hp : ∀ i, 0 ≤ p 
 
 /-- the mean is not negative.
 
+* `[Fintype ι]`: `ι` is finite
+* `hp`, `hx`: `∀ (i : ι), 0 ≤ p i`; `∀ (i : ι), 0 ≤ x i`
 * `α`: the order (implicit)
 * `p`, `x`: the weights and the numbers (implicit), with `hp`, `hx`: none is negative
 
@@ -55,6 +60,8 @@ theorem meanOrder_nonneg {α : ℝ} {p x : ι → ℝ} (hp : ∀ i, 0 ≤ p i) (
 
 /-- a common factor of the numbers is a factor of the mean.
 
+* `[Fintype ι]`: `ι` is finite
+* `hα`, `hp`, `hx`, `hc`: `0 < α`; `∀ (i : ι), 0 ≤ p i`; `∀ (i : ι), 0 ≤ x i`; `0 ≤ c`
 * `α`: the order (implicit), with `hα`: positive
 * `p`, `x`: the weights and the numbers (implicit), with `hp`, `hx`: none is negative
 * `c`: the factor (implicit), with `hc`: not negative
@@ -73,6 +80,8 @@ theorem meanOrder_smul {α : ℝ} (hα : 0 < α) {p x : ι → ℝ} (hp : ∀ i,
 
 /-- the mean of the sums is at most the sum of the means (Minkowski's inequality).
 
+* `[Fintype ι]`: `ι` is finite
+* `hα`, `hp`, `hx`, `hy`: `1 ≤ α`; `∀ (i : ι), 0 ≤ p i`; `∀ (i : ι), 0 ≤ x i`; `∀ (i : ι), 0 ≤ y i`
 * `α`: the order (implicit), with `hα`: at least 1
 * `p`: the weights (implicit), with `hp`: none is negative
 * `x`, `y`: two families of numbers (implicit), with `hx`, `hy`: none is negative
@@ -97,6 +106,8 @@ theorem meanOrder_add_le {α : ℝ} (hα : 1 ≤ α) {p x y : ι → ℝ} (hp : 
 
 /-- the same for a finite sum of families.
 
+* `[Fintype ι]`: `ι` is finite
+* `hα`, `hp`, `hg`: `1 ≤ α`; `∀ (i : ι), 0 ≤ p i`; `∀ (y : Ω) (i : ι), 0 ≤ g y i`
 * `Ω`: the index of the families (implicit)
 * `s`: the families that are added
 * `α`: the order (implicit), with `hα`: at least 1
@@ -122,6 +133,9 @@ theorem meanOrder_sum_le {Ω : Type*} (s : Finset Ω) {α : ℝ} (hα : 1 ≤ α
 
 /-- a mixture of laws is a law.
 
+* `K`: the parts of the mean, finitely many (implicit)
+* `[Fintype ι]`, `[Fintype K]`: `ι` is finite; `K` is finite
+* `hw`, `hs`: `GoalFree.IsLaw w`; `∀ (k : K), GoalFree.IsLaw (s k)`
 * `w`: the weights of the mixture (implicit), with `hw`: a law
 * `s`: the laws that are mixed (implicit), with `hs`: each is a law
 
@@ -134,6 +148,8 @@ theorem IsLaw.mix {w : K → ℝ} (hw : IsLaw w) {s : K → ι → ℝ} (hs : �
 
 /-- a mean under a mixture is the mixture of the means.
 
+* `K`: the parts of the mean, finitely many (implicit)
+* `[Fintype ι]`, `[Fintype K]`: `ι` is finite; `K` is finite
 * `w`: the weights of the mixture
 * `s`: the families that are mixed
 * `F`: what is averaged
@@ -147,6 +163,9 @@ theorem sum_mix (w : K → ℝ) (s : K → ι → ℝ) (F : ι → ℝ) :
 
 /-- the law of a function of a random index.
 
+* `K`: the parts of the mean, finitely many (implicit)
+* `[Fintype ι]`, `[Fintype K]`: `ι` is finite; `K` is finite
+* `hw`: `GoalFree.IsLaw w`
 * `w`: the law of the index (implicit), with `hw`: a law
 * `g`: the function
 
@@ -165,6 +184,8 @@ theorem exists_push {w : K → ℝ} (hw : IsLaw w) (g : K → ι) :
 
 /-- some index has a positive chance.
 
+* `[Fintype ι]`: `ι` is finite
+* `hp`: `GoalFree.IsLaw p`
 * `p`: the chances (implicit), with `hp`: a law
 
 The result is the existence of the index. -/
@@ -177,6 +198,9 @@ theorem IsLaw.exists_ne {p : ι → ℝ} (hp : IsLaw p) : ∃ i, 0 < p i := by
 /-- the law of the tables `f` whose entries are drawn independently, the entry at `c` with the
 chances `p_c`: a mean that reads the entry at `c` only is a mean with the chances `p_c`.
 
+* `[Fintype C]`, `[DecidableEq C]`, `[(c : C) → Fintype (O c)]`: `C` is finite; equality in `C` can
+  be decided; each `O c` is finite
+* `h`: `∀ (c : C), ∑ i, p c i = 1`
 * `C`: the places of a table, finitely many (implicit)
 * `O`: the possible entries at each place, finitely many (implicit)
 * `p`: the chances of the entries at each place (implicit), with `h`: they sum to 1
@@ -207,6 +231,9 @@ theorem sum_table {C : Type} [Fintype C] [DecidableEq C] {O : C → Type} [∀ c
 
 /-- there is a law on the tables under which the entry at each place `c` has the chances `p_c`.
 
+* `[Fintype C]`, `[(c : C) → Fintype (O c)]`, `[Fintype ((c : C) → O c)]`: `C` is finite; each `O c`
+  is finite; `((c : C) → O c)` is finite
+* `h`: `∀ (c : C), GoalFree.IsLaw (p c)`
 * `C`: the places of a table, finitely many (implicit)
 * `O`: the possible entries at each place, finitely many (implicit)
 * `p`: the chances of the entries at each place (implicit), with `h`: each is a law

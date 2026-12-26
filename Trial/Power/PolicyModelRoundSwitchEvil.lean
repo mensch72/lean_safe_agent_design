@@ -41,6 +41,10 @@ basis with the adversary is at most the value of the round under the switching b
 other alternative `σ`, with the same components after the round; it is equal if `σ` takes only
 actions with the least value.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`, `[Field K]`, `[LinearOrder K]`,
+  `[IsStrictOrderedRing K]`: equality in `St` can be decided; equality in `Ar` can be decided;
+  equality in `Ah` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`, `M`, `p`, `γh`, `γr`, `F`: as in `RoundModel.switchingValue`
 * `hM`: the laws of the model
 * `πr`, `hr`: the planned policy, a policy on the robot's menu
@@ -117,6 +121,10 @@ theorem RoundModel.switchingValue_adversary_step (hM : M.WF) (hr : IsPolicy M.ro
 both flags, for every family of values that obeys equation (1) of the paper on the model with the
 flag; some policy of the states attains it.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`, `[Field K]`, `[LinearOrder K]`,
+  `[IsStrictOrderedRing K]`: equality in `St` can be decided; equality in `Ar` can be decided;
+  equality in `Ah` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`, `M`, `p`, `γh`, `γr`, `F`: as in `RoundModel.switchingValue`
 * `hM`, `πr`, `hr`, `t`, `ht`, `path`, `hp`, `V`, `hV`, `h`, `g`, `hg`: as in
   `RoundModel.switchingValue_adversary_step`
@@ -192,6 +200,10 @@ theorem RoundModel.switchingValue_adversary_isLeast (hM : M.WF) (hp0 : 0 ≤ p) 
 is the least capability in the model with the flag, over the alternatives that are policies of the
 states.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`, `[Field K]`, `[LinearOrder K]`,
+  `[IsStrictOrderedRing K]`: equality in `St` can be decided; equality in `Ar` can be decided;
+  equality in `Ah` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`, `M`, `p`, `γh`, `γr`, `F`: as in `RoundModel.switchingValue`
 * `hM`, `hp0`, `hp1`, `hγ`, `πr`, `hr`, `t`, `ht`, `path`, `hp`, `V`, `hV`, `h`, `g`, `hg`, `z`:
   as in `RoundModel.switchingValue_adversary_isLeast`
@@ -234,6 +246,8 @@ variable {M : RoundModel n St Ar Ah Γ ℝ} {p γh γr : ℝ} {F : St → (Fin n
 the least of the paper's capabilities on the model with the flag, over the alternatives that are
 policies of the states.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `M`, `p`, `γh`, `γr`, `F`: as in `RoundModel.switchingValue`, over ℝ
 * `hM`, `hp0`, `hp1`, `hγ`, `πr`, `hr`, `t`, `ht`, `path`, `hp`, `V`, `hV`, `h`, `g`, `hg`, `z`:
   as in `RoundModel.switchingValue_adversary_isLeast`
@@ -266,6 +280,8 @@ theorem RoundGACObject.exists_isSwitchEvilOf (C : RoundGACObject ℝ) (p : ℝ) 
 /-- **The component before the change is the library's switching form to an adversary**: it is the
 value of every object `B` that is the switching form "evil" of the paper's capability.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `M`, `p`, `γh`, `γr`, `F`: as in `RoundModel.switchingValue`, over ℝ
 * `hM`, `hp0`, `hp1`, `hγ`, `πr`, `hr`, `t`, `ht`, `path`, `hp`, `V`, `hV`, `h`, `g`, `hg`: as in
   `RoundModel.switchingValue_adversary_isLeast`

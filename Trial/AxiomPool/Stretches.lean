@@ -30,6 +30,7 @@ variable {S : Type} {L : LongMetric}
 
 /-- a list of stays, and then a course.
 
+* `S`: the situations (implicit)
 * `l`: the stays: pairs of a time and a situation
 * `c`: what follows
 
@@ -38,6 +39,7 @@ def after (l : List (ℝ × S)) (c : Course S) : Course S := l.foldr (fun q c =>
 
 /-- the duration of a list of stays.
 
+* `S`: the situations (implicit)
 * `l`: the stays
 
 The result is the sum of the times. -/
@@ -45,6 +47,7 @@ def duration (l : List (ℝ × S)) : ℝ := (l.map Prod.fst).sum
 
 /-- the discounted length of a stay that starts at `t` and lasts for `d`, times the rate.
 
+* `t`, `d`: a number
 * `r`: the rate; `t`, `d`: the start and the duration
 
 The result is `e^(−r t) (1 − e^(−r d))`. -/
@@ -70,6 +73,7 @@ def AxiomExchangeTimes (len : ℝ → ℝ → ℝ) (L : LongMetric) : Prop := �
 
 /-- the total of a list of stays and of what follows.
 
+* `S`: the situations (implicit)
 * `r`, `κ`, `y`: the rate, the unit and a number for each situation
 * `l`: the stays
 
@@ -93,6 +97,9 @@ theorem total_after (r κ : ℝ) (y : S → ℝ) (l : List (ℝ × S)) : ∃ a, 
 
 /-- two stays of the same discounted length may be exchanged in a discounted total.
 
+* `S`: the situations (implicit)
+* `h`: `Pool.discLength r (Pool.duration l) d = Pool.discLength r (Pool.duration l + d +
+  Pool.duration l') d'`
 * `r`, `κ`, `y`: the rate, the unit and a number for each situation
 * `l`, `d`, `s`, `l'`, `d'`, `s'`, `c`: the course; `h`: the two lengths are the same
 
@@ -132,6 +139,7 @@ theorem exchange_disc (p : Exps) : AxiomExchangeTimes (discLength p.r) (humansTi
 
 /-- **For one human on a sure course the metric is the step over time**, as for all three orders.
 
+* `L`: the metric
 * `p`: the numbers; `L`: the metric
 
 The result is a proposition (`oneLife`). -/
@@ -153,6 +161,8 @@ theorem oneLife (p : Exps) : OneLife p (humansTimeChance p) ∧ OneLife p (timeC
 /-- **With the plain duration as the length, two stays may not be exchanged**, in none of the three
 orders: what comes earlier has more weight.
 
+* `L`: the metric (implicit)
+* `hL`: `Pool.OneLife p L`
 * `p`: the numbers (implicit); `hL`: `OneLife`, which holds for all three orders
 
 The result: the axiom with the duration as the length is false. -/
@@ -193,6 +203,8 @@ def AxiomStretch (L : LongMetric) : Prop := ∀ (S : Type) (m : Population (S �
 
 /-- stays without negative times, and then a course without negative times.
 
+* `S`: the situations (implicit)
+* `hl`, `hc`: `∀ q ∈ l, 0 ≤ q.1`; `c.Ok`
 * `l`, `c`: the stays and the course (implicit); `hl`, `hc`: no negative time
 
 The result: the whole has no negative time. -/
@@ -205,6 +217,8 @@ theorem ok_after {l : List (ℝ × S)} {c : Course S} (hl : ∀ q ∈ l, 0 ≤ q
 
 /-- a metric that is first over the time of each life is the step over time for one human.
 
+* `L`: the metric (implicit)
+* `hL`: `Pool.LivesFirst p L`
 * `p`: the numbers (implicit); `hL`: `LivesFirst`
 
 The result is `OneLife`. -/
@@ -214,6 +228,8 @@ theorem LivesFirst.one {p : Exps} (hL : LivesFirst p L) : OneLife p L := fun S c
 /-- **Both orders over the time of lives need no more than what every human alone sees**, for all
 numbers.
 
+* `L`: the metric (implicit)
+* `hL`: `Pool.LivesFirst p L`
 * `p`: the numbers (implicit); `hL`: `LivesFirst`, which holds for both orders
 
 The result is the axiom. -/

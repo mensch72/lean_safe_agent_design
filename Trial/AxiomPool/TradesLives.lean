@@ -45,6 +45,8 @@ noncomputable def lowTotal (p : Exps) (c : Course S) (x : S → ℝ) : ℝ :=
 /-- two groups of the same size change their lives: how a metric that goes through the lives
 compares.
 
+* `S`: the situations (implicit)
+* `hc`, `hω`, `hm`: `c.Ok`; `0 < ω`; `Lives.PosNumbers m`
 * `p`, `L`: the numbers and the metric (implicit)
 * `h`: without chance it goes through the lives
 * `c`: the course (implicit), `hc`: no time is negative
@@ -71,6 +73,8 @@ theorem LivesSure.pair_lt {p : Exps} {L : LongMetric} (h : LivesSure p L) {c : C
 
 /-- the totals of the lives in a trade from equal lives.
 
+* `S`: the situations (implicit)
+* `hc`, `he`: `c.Ok`; `T.x = T.y`
 * `p`: the numbers
 * `c`: the course (implicit), `hc`: no time is negative
 * `T`: the trade, `he`: without it both groups have the same life
@@ -108,6 +112,8 @@ theorem Trade.totals (p : Exps) {c : Course S} (hc : c.Ok) (T : Trade (Meas.pure
 
 /-- **Through the lives, for `ξ > η`, the version against others is worse**, from equal lives.
 
+* `S`: the situations (implicit)
+* `hc`, `he`: `c.Ok`; `T.x = T.y`
 * `p`, `L`: the numbers and the metric (implicit)
 * `h`: without chance it goes through the lives
 * `hlt`: the exponent over the humans is above that over time
@@ -124,6 +130,7 @@ theorem LivesSure.cross_lt {p : Exps} {L : LongMetric} (h : LivesSure p L) (hlt 
 
 /-- **Through the lives, for `ξ < η`, the version against others is better**, from equal lives.
 
+* `S`: the situations (implicit)
 * `p`, `L`, `h`, `c`, `hc`, `T`, `he`: as in `LivesSure.cross_lt`
 * `hlt`: the exponent over the humans is below that over time
 
@@ -141,6 +148,8 @@ theorem LivesSure.lt_cross {p : Exps} {L : LongMetric} (h : LivesSure p L) (hlt 
 
 /-- through the lives, for `ξ = η`, the two versions have the same value.
 
+* `S`: the situations (implicit)
+* `hT`: `T.Level`
 * `p`, `L`, `h`, `c`, `hc`: as in `LivesSure.cross_lt`
 * `e`: the exponents over humans and over time agree
 * `T`: the trade, `hT`: without it the two groups have the same later power
@@ -155,6 +164,7 @@ theorem LivesSure.trade_eq {p : Exps} {L : LongMetric} (h : LivesSure p L) (e : 
 
 /-- **Through the lives, the sign of `ξ − η` decides each trade from equal lives**: strict form.
 
+* `S`: the situations (implicit)
 * `p`, `L`, `h`, `c`, `hc`, `T`, `he`: as in `LivesSure.cross_lt`
 
 The result: the version against others is worse exactly for `ξ > η`. -/
@@ -169,6 +179,7 @@ theorem LivesSure.cross_lt_iff {p : Exps} {L : LongMetric} (h : LivesSure p L) {
 
 /-- the weak form of `LivesSure.cross_lt_iff`.
 
+* `S`: the situations (implicit)
 * `p`, `L`, `h`, `c`, `hc`, `T`, `he`: as in `LivesSure.cross_lt`
 
 The result: the version against others is not better exactly for `ξ ≥ η`. -/

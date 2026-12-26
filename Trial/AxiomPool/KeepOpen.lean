@@ -51,6 +51,9 @@ def Course.Beside (R : S → S → Prop) : Course S → Course S → Prop
 
 /-- a discounted total along two courses side by side.
 
+* `S`: the situations (implicit)
+* `hr`, `hκ`, `h`, `hc`: `0 ≤ r`; `0 ≤ κ`; `∀ (s s' : S), R s s' → y s ≤ y s'`; `c.Ok`
+* `hb`: `Pool.Course.Beside R c c'`
 * `r`, `κ`: the rate and the unit of discounted time, with `hr`, `hκ`: not negative
 * `R`: the relation, with `h`: it goes with values in this order
 * `y`: a value for each situation
@@ -76,6 +79,8 @@ theorem total_beside {r κ : ℝ} (hr : 0 ≤ r) (hκ : 0 ≤ κ) {R : S → S �
 
 /-- a course beside one without negative time has none.
 
+* `S`: the situations (implicit)
+* `hc`, `hb`: `c.Ok`; `Pool.Course.Beside R c c'`
 * `R`: the relation (implicit)
 * `c`, `c'`: the courses (implicit), with `hc`: no negative time, and `hb`: they are side by side
 
@@ -94,6 +99,8 @@ theorem Course.Beside.ok {R : S → S → Prop} {c c' : Course S} (hc : c.Ok) (h
 
 /-- more power in each situation gives more after the step over time.
 
+* `S`: the situations (implicit)
+* `h`, `hc`, `hb`: `∀ (s s' : S), R s s' → x s' ≤ x s`; `c.Ok`; `Pool.Course.Beside R c c'`
 * `p`: the numbers
 * `R`: the relation (implicit), with `h`: the second situation gives at most the power of the first
 * `x`: the powers
@@ -108,6 +115,7 @@ theorem time_beside (p : Exps) {R : S → S → Prop} {x : S → ℝ} (h : ∀ s
 
 /-- more power for every player gives more after the step over the humans.
 
+* `hξ`, `hm`, `hω`, `h`: `0 < ξ`; `m ≠ 0`; `∀ q ∈ m, 0 < q.1`; `∀ q ∈ m, f q.2 ≤ g q.2`
 * `ξ`: the exponent, with `hξ`: positive
 * `X`: what a player can have (implicit)
 * `m`: the players, with `hm`: somebody is there, with positive numbers of humans
@@ -141,6 +149,7 @@ def powers (X : Menu Ω → ℝ) (m : Multiset (ℝ × (S → Menu Ω))) : Popul
 /-- **Of two actions of the robot, one that keeps at least the same options open for every human at
 every later time gives at least as much long-term power.**
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes of the options (implicit)
 * `X`: the power of a menu
 * `L`: the metric that adds up the powers of all humans over time and chance
@@ -157,6 +166,8 @@ def AxiomKeepOpen (X : Menu Ω → ℝ) (L : LongMetric) : Prop := ∀ (S : Type
 
 /-- the power of a menu does not fall when the menu grows, up to mixing options.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `X`: the power of a menu
 
 The result is a proposition. -/
@@ -164,6 +175,8 @@ def Grows (X : Menu Ω → ℝ) : Prop := ∀ M M' : Menu Ω, M.Ok → M'.Ok →
 
 /-- the step over chance for two courses side by side.
 
+* `S`: the situations (implicit)
+* `hθ`, `hγ`, `h`: `0 < θ`; `γ.IsProb`; `∀ c ∈ γ.support, y c.2 ≤ y c.1`
 * `θ`: the exponent, with `hθ`: positive
 * `γ`: the law of pairs, with `hγ`: a probability law
 * `y`: the power of a course, with `h`: in each pair at most as much for the second
@@ -180,6 +193,9 @@ theorem chance_beside {θ : ℝ} (hθ : 0 < θ) {γ : Meas ℝ (Course S × Cour
 
 /-- **if the power of a menu grows with the menu, all three orders of adding up meet the axiom.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hX`: `Pool.Grows X`
 * `p`: the numbers
 * `X`: the power of a menu, with `hX`: it does not fall when the menu grows
 
@@ -219,6 +235,10 @@ theorem keepOpen_of_grows (p : Exps) {X : Menu Ω → ℝ} (hX : Grows X) :
 /-- a metric that gives one human in a lasting situation the power there, up to a constant, meets
 the axiom only if the power of a menu grows with the menu.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `k`: a number (implicit)
+* `hL`: `∀ (x : Bool → ℝ) (s : Bool), L Bool (Meas.pure (Pool.Course.stay s)) {(1, x)} = x s + k`
 * `X`: the power of a menu
 * `L`: the metric, with `k`, `hL`: the constant, for one human in a situation that lasts for ever
 * `H`: the axiom
@@ -244,6 +264,8 @@ theorem grows_of_keepOpen {X : Menu Ω → ℝ} {L : LongMetric} {k : ℝ}
 /-- **Keeping options open, exactly**: for each of the three orders the axiom holds exactly if the
 power of a menu does not fall when the menu grows.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `p`: the numbers
 * `X`: the power of a menu
 
@@ -264,6 +286,9 @@ The result is the conjunction of three equivalences; the first with `θ = η` is
 
 /-- **the metric of the published note meets the axiom**, for all its numbers.
 
+* `Ω`: the outcomes of the options (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y`
 * `p`: the numbers of the step to long-term power
 * `ζ`: the exponent over the goals, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
@@ -276,12 +301,16 @@ theorem note_keepOpen (p : LongPar) {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ}
 
 /-! ### A metric that fails it -/
 
-/-- the first situation of a course. The argument is the course; the result is a situation. -/
+/-- the first situation of a course. The argument is the course; the result is a situation.
+
+* `S`: the situations (implicit) -/
 def Course.first : Course S → S
   | .stay s => s
   | .move _ s _ => s
 
-/-- the last situation of a course. The argument is the course; the result is a situation. -/
+/-- the last situation of a course. The argument is the course; the result is a situation.
+
+* `S`: the situations (implicit) -/
 def Course.last : Course S → S
   | .stay s => s
   | .move _ _ c => c.last
@@ -298,6 +327,10 @@ noncomputable def trend (ξ : ℝ) : LongMetric := fun _ μ m => Meas.expect μ 
 /-- **the rise of power fails the axiom**, as soon as some larger menu gives more power: who has it
 from the beginning on has nothing left to gain.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hξ`, `hM`, `hM'`, `h`: `ξ ≠ 0`; `M.Ok`; `M'.Ok`; `M'.Within M`
+* `hlt`: `X M' < X M`
 * `ξ`: the exponent over the humans, with `hξ`: not zero
 * `X`: the power of a menu
 * `M`, `M'`: two menus (implicit), with `hM`, `hM'`: their laws are probability laws, `h`: the first

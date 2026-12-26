@@ -42,6 +42,7 @@ noncomputable def roundUp (δ t : ℝ) : ℝ := ⌈t / δ⌉ * δ
 
 /-- rounding up adds less than one step.
 
+* `hδ`: `0 < δ`
 * `δ`: the step (implicit), with `hδ`: it is positive
 * `t`: the time
 
@@ -61,6 +62,7 @@ theorem measurable_roundUp (δ : ℝ) : Measurable (roundUp δ) :=
 
 /-- a rounded wait is a wait.
 
+* `hδ`, `h`: `0 < δ`; `IsTimeLaw m`
 * `δ`: the step (implicit), with `hδ`: it is positive
 * `m`: the law of the wait (implicit), with `h`: it is the law of a wait
 
@@ -88,6 +90,7 @@ theorem laplace_roundUp (ω δ : ℝ) (m : Measure ℝ) :
 /-- **Rounding up the wait, for every law of the wait**: the discounted probability of the event
 shrinks by a factor between `e^(-ω δ)` and 1.
 
+* `hω`, `hδ`, `h`: `0 ≤ ω`; `0 < δ`; `IsTimeLaw m`
 * `ω`: the discount rate (implicit), with `hω`: `0 ≤ ω`
 * `δ`: the step (implicit), with `hδ`: it is positive
 * `m`: the law of the wait (implicit), with `h`: it is the law of a wait
@@ -152,6 +155,7 @@ theorem gridWeight_unique {p g w : ℝ} (h : (1 - p) * g < 1) (hw : w = g * (p +
 
 /-- the sum over the step in which the event happens.
 
+* `hp`, `hg`: `p ≤ 1`; `0 ≤ g`
 * `p`: the probability of the event in one step (implicit), with `hp`: `p ≤ 1`
 * `g`: the discount of one step (implicit), with `hg`: `0 ≤ g`
 * `h`: `(1 - p) g < 1`
@@ -168,6 +172,7 @@ theorem hasSum_gridWeight {p g : ℝ} (hp : p ≤ 1) (hg : 0 ≤ g) (h : (1 - p)
 
 /-- the wait of a clock is a wait.
 
+* `hΛ`: `0 < Λ`
 * `Λ`: the rate (implicit), with `hΛ`: it is positive
 
 The result is `IsTimeLaw (expMeasure Λ)`. -/
@@ -177,6 +182,7 @@ theorem isTimeLaw_expMeasure (hΛ : 0 < Λ) : IsTimeLaw (expMeasure Λ) :=
 
 /-- the discounted probability of a clock.
 
+* `hΛ`, `hω`: `0 < Λ`; `0 ≤ ω`
 * `Λ`: the rate (implicit), with `hΛ`: it is positive
 * `ω`: the discount rate (implicit), with `hω`: `0 ≤ ω`
 
@@ -190,6 +196,7 @@ theorem laplace_expMeasure (hΛ : 0 < Λ) (hω : 0 ≤ ω) :
 
 /-- the probability that a clock rings by the time `t`.
 
+* `hΛ`, `ht`: `0 < Λ`; `0 ≤ t`
 * `Λ`: the rate (implicit), with `hΛ`: it is positive
 * `t`: the time (implicit), with `ht`: `0 ≤ t`
 
@@ -202,6 +209,7 @@ theorem expMeasure_real_Iic (hΛ : 0 < Λ) {t : ℝ} (ht : 0 ≤ t) :
 
 /-- the probability that a clock rings in the step `k + 1`.
 
+* `hΛ`, `hδ`: `0 < Λ`; `0 < δ`
 * `Λ`: the rate (implicit), with `hΛ`: it is positive
 * `δ`: the step (implicit), with `hδ`: it is positive
 * `k`: the number of the steps before
@@ -227,6 +235,7 @@ theorem expMeasure_real_step (hΛ : 0 < Λ) (hδ : 0 < δ) (k : ℕ) :
 /-- **A clock in discretised time**: the discounted probability of the rounded wait
 `⌈T/δ⌉ δ` of a clock.
 
+* `hΛ`, `hω`, `hδ`: `0 < Λ`; `0 ≤ ω`; `0 < δ`
 * `Λ`: the rate (implicit), with `hΛ`: it is positive
 * `ω`: the discount rate (implicit), with `hω`: `0 ≤ ω`
 * `δ`: the step (implicit), with `hδ`: it is positive
@@ -285,6 +294,7 @@ theorem laplace_roundUp_exp (hΛ : 0 < Λ) (hω : 0 ≤ ω) (hδ : 0 < δ) :
 
 /-- **The error of one discretised clock**: a factor between `e^(-ω δ)` and 1.
 
+* `hΛ`, `hω`, `hδ`: `0 < Λ`; `0 ≤ ω`; `0 < δ`
 * `Λ`: the rate (implicit), with `hΛ`: it is positive
 * `ω`: the discount rate (implicit), with `hω`: `0 ≤ ω`
 * `δ`: the step (implicit), with `hδ`: it is positive
@@ -319,6 +329,7 @@ theorem tendsto_gridWeight_one (g : ℝ) :
 /-- **The factor `e^(-ω δ)` cannot be improved for all rates at once**: for a fast clock nearly the
 whole step is added to the wait.
 
+* `hω`, `hδ`: `0 ≤ ω`; `0 < δ`
 * `ω`: the discount rate (implicit), with `hω`: `0 ≤ ω`
 * `δ`: the step (implicit), with `hδ`: it is positive
 
@@ -351,6 +362,8 @@ theorem tendsto_gridWeight_ratio (hω : 0 ≤ ω) (hδ : 0 < δ) :
 /-- **The Euler variant**: the event happens in a step with the probability `Λ δ`, and a step has a
 discount `g` between `1 - ω δ` and `1/(1 + ω δ)`; the exact discount `e^(-ω δ)` is one of these.
 
+* `hΛ`, `hω`, `hδ`, `hg`: `0 < Λ`; `0 ≤ ω`; `0 < δ`; `0 < g`
+* `hlo`, `hhi`: `1 - ω * δ ≤ g`; `g * (1 + ω * δ) ≤ 1`
 * `Λ`: the rate (implicit), with `hΛ`: it is positive
 * `ω`: the discount rate (implicit), with `hω`: `0 ≤ ω`
 * `δ`: the step (implicit), with `hδ`: it is positive
@@ -378,6 +391,7 @@ theorem gridWeight_euler_mem (hΛ : 0 < Λ) (hω : 0 ≤ ω) (hδ : 0 < δ) (h1 
 /-- **No error at all**: with the probability `Λ δ` and the discount `1/(1 + ω δ)` per step the
 discounted probability is that of the clock.
 
+* `hΛ`, `hω`, `hδ`: `0 < Λ`; `0 ≤ ω`; `0 < δ`
 * `Λ`: the rate (implicit), with `hΛ`: it is positive
 * `ω`: the discount rate (implicit), with `hω`: `0 ≤ ω`
 * `δ`: the step (implicit), with `hδ`: it is positive
@@ -395,6 +409,7 @@ theorem gridWeight_euler_implicit (hΛ : 0 < Λ) (hω : 0 ≤ ω) (hδ : 0 < δ)
 
 /-- an inequality for the exponential function: `1 - x/2 ≤ e^(-x) (1 + x/2)` for `x ≥ 0`.
 
+* `hx`: `0 ≤ x`
 * `x`: the number (implicit), with `hx`: `0 ≤ x`
 
 The result is the inequality. -/
@@ -421,6 +436,7 @@ theorem one_sub_half_le {x : ℝ} (hx : 0 ≤ x) : 1 - x / 2 ≤ Real.exp (-x) *
 /-- **The Euler variant with the exact discount**: half the error, to first order, of the bound for
 all rates.
 
+* `hΛ`, `hω`, `hδ`: `0 < Λ`; `0 ≤ ω`; `0 < δ`
 * `Λ`: the rate (implicit), with `hΛ`: it is positive
 * `ω`: the discount rate (implicit), with `hω`: `0 ≤ ω`
 * `δ`: the step (implicit), with `hδ`: it is positive

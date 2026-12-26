@@ -98,6 +98,7 @@ noncomputable def ManyPlay.step (G : ManyPlay I S A) (R : S → DataRule (ManyDa
 
 /-- the mean of a number per action under a rule is the sum over the menu.
 
+* `hR`, `h`: `DataRule.IsRuleOn D R`; `IsMenu D l x`
 * `V`, `A`: the data and the actions (implicit)
 * `D`: the admissible data (implicit)
 * `R`: the rule (implicit), with `hR`: its laws
@@ -119,6 +120,8 @@ theorem rule_expect {V : Type} {D : Set V} {R : DataRule V A} (hR : R.IsRuleOn D
 
 /-- the law of the next state under a rule is a probability.
 
+* `I`, `S`, `A`: the constraints, the states, the actions (implicit)
+* `hG`, `hR`, `hs`: `G.Ok`; `∀ (s : S), DataRule.IsRuleOn Set.univ (R s)`; `G.ended s = false`
 * `G`: the play (implicit), with `hG`: its laws
 * `R`: the rule at each state (implicit), with `hR`: the laws of a rule
 * `s`: a state (implicit), with `hs`: the play goes on
@@ -134,6 +137,8 @@ theorem ManyPlay.step_isProb {G : ManyPlay I S A} (hG : G.Ok) {R : S → DataRul
 
 /-- the mean of a function of the next state is the mean over the actions.
 
+* `I`, `S`, `A`: the constraints, the states, the actions (implicit)
+* `hG`, `hR`, `hs`: `G.Ok`; `∀ (s : S), DataRule.IsRuleOn Set.univ (R s)`; `G.ended s = false`
 * `G`: the play (implicit), with `hG`: its laws
 * `R`: the rule at each state (implicit), with `hR`: the laws of a rule
 * `s`: a state (implicit), with `hs`: the play goes on
@@ -149,6 +154,8 @@ theorem ManyPlay.step_mean {G : ManyPlay I S A} (hG : G.Ok) {R : S → DataRule 
 
 /-- the mean level is at least the target less the expected shortfall.
 
+* `I`, `A`: the constraints, the actions (implicit)
+* `hR`, `hm`: `DataRule.IsRuleOn Set.univ R`; `IsMenu Set.univ l x`
 * `T`: the targets
 * `R`: the rule (implicit), with `hR`: its laws
 * `l`, `x`: the menu (implicit), with `hm`: it is one
@@ -190,6 +197,8 @@ each times its factor, is at most the expected sum of `α U + log N` and of the 
 action that is singled out at each state, each times its factor. Here `N` is the number of available
 actions, so a state with a single action and no loss there adds nothing.
 
+* `hG`, `hα`, `ha`: `G.Ok`; `∀ (s : S), 0 ≤ α s`; `∀ (s : S), G.ended s = false → a₀ s ∈ G.menu s`
+* `hU`: `∀ (s : S), G.ended s = false → ∀ a ∈ G.menu s, (G.data s a).2 - (G.data s (a₀ s)).2 ≤ U s`
 * `I`, `[Fintype I]`, `S`, `A`: the constraints, the states and the actions
 * `G`: the play (implicit), with `hG`: its laws
 * `T`: the targets at each state
@@ -217,6 +226,7 @@ theorem ManyPlay.play_budget [Fintype I] {G : ManyPlay I S A} (hG : G.Ok) (T : S
 
 /-- the loss of one choice, if some action meets all targets, with a bound on the number of actions.
 
+* `hN`: `l.length ≤ N`
 * `I`, `[Fintype I]`, `A`, `T`, `α`, `hα`, `b`, `l`, `hn`, `x`, `a₀`, `ha`, `h`, `U`, `hU`: as in
   `several_kept`
 * `N`: a bound of the number of actions (implicit), with `hN`
@@ -233,6 +243,11 @@ theorem several_kept_le [Fintype I] (T : I → ℝ) {α : ℝ} (hα : 0 ≤ α) 
 /-- **If at every state some action meets all targets, `k` choices lose at most `k (α U + log N)`**,
 however many constraints there are.
 
+* `hα`, `ha`, `hU0`, `hN1`: `0 ≤ α`; `∀ (s : S), G.ended s = false → a₀ s ∈ G.menu s`; `0 ≤ U`; `1 ≤
+  N`
+* `hN`: `∀ (s : S), G.ended s = false → (G.menu s).length ≤ N`
+* `hT`: `∀ (s : S), G.ended s = false → ∀ (i : I), T s i ≤ (G.data s (a₀ s)).1 i`
+* `hU`: `∀ (s : S), G.ended s = false → ∀ a ∈ G.menu s, (G.data s a).2 - (G.data s (a₀ s)).2 ≤ U`
 * `I`, `[Fintype I]`, `S`, `A`, `G`, `hG`, `T`: as in `ManyPlay.play_budget`
 * `α`, `b`: the factors of assistance (implicit) and of the shortfalls, the same at every state,
   with `hα`: not negative
@@ -261,6 +276,9 @@ theorem ManyPlay.play_kept [Fintype I] {G : ManyPlay I S A} (hG : G.Ok) (T : S �
 choice.** Its level after an action is its mean at the next state, and its target is its present
 value.
 
+* `hb`, `hN1`, `hj`, `hf`: `∀ (i : I), 0 ≤ b i`; `1 ≤ N`; `0 < b j`; `∀ (s : S), G.ended s = false →
+  T s j = f s`
+* `hd`: `∀ (s : S), G.ended s = false → ∀ a ∈ G.menu s, (G.data s a).1 j = (G.next s a).expect f`
 * `I`, `[Fintype I]`, `S`, `A`, `G`, `hG`, `T`, `α`, `hα`, `a₀`, `ha`, `hT`, `U`, `hU0`, `hU`, `N`,
   `hN`: as in `ManyPlay.play_kept`
 * `b`: the factors of the shortfalls (implicit), with `hb`: not negative
@@ -385,6 +403,9 @@ structure ManyPlay.Keeps (G : ManyPlay I S A) (p : I) (t : S → I → ℝ) (m :
 
 /-- the shortfalls of the others and the softness are at most `othersCost`.
 
+* `I`: the constraints (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `hβ`, `hv`, `h0`, `hN`: `∀ (j : I), 0 ≤ β j`; `∀ (j : I), j ≠ p → v j ≤ D j`; `0 < n`; `n ≤ N`
 * `p`, `β`, `D`, `N`: as in `othersCost` (implicit), with `hβ`: no factor is negative
 * `v`: the shortfalls (implicit), with `hv`: they are at most `D`
 * `n`: the number of actions (implicit), with `h0`: positive, and `hN`: at most `N`
@@ -404,6 +425,11 @@ theorem le_othersCost [Fintype I] [DecidableEq I] {p : I} {β D v : I → ℝ} (
 
 /-- the mean of the next margin is at least the margin less the expected shortfall.
 
+* `I`, `S`, `A`: the constraints, the states, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `hG`, `hK`, `hR`, `hF`: `G.Ok`; `G.Keeps p t m D U N a₀`; `∀ (s : S), DataRule.IsRuleOn Set.univ
+  (R s)`; `F.surplus (m s) = 0`
+* `hs`, `hm`, `hv`: `G.ended s = false`; `0 < m s`; `R s = Constrained.marginRule p (t s) F (m s)`
 * `G`: the play (implicit), with `hG`: its laws
 * `p`, `t`, `m`, `D`, `U`, `N`, `a₀`: as in `ManyPlay.Keeps` (implicit), with `hK`: the properties
 * `R`: the rule at each state (implicit), with `hR`: the laws of a rule
@@ -435,6 +461,11 @@ theorem ManyPlay.margin_step [Fintype I] [DecidableEq I] {G : ManyPlay I S A} (h
 
 /-- **One choice where nothing gives way**: the mean of the next margin is at least `(1 − C/K) m`.
 
+* `I`, `S`, `A`: the constraints, the states, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `hα`, `h0`, `hβ`, `hs`: `0 ≤ α`; `0 < K`; `∀ (j : I), 0 ≤ β j`; `G.ended s = false`
+* `hm`: `0 < m s`
+* `hv`: `R s = Constrained.marginRule p (t s) (Constrained.stayFactors p α K β) (m s)`
 * `G`, `hG`, `p`, `t`, `m`, `D`, `U`, `N`, `a₀`, `hK`, `R`, `hR`: as in `ManyPlay.margin_step`
 * `α`, `K`, `β`: the numbers of the version at the state (implicit), with `hα`, `hβ`: not negative,
   `h0`: `K > 0`
@@ -460,6 +491,9 @@ theorem ManyPlay.stay_step [Fintype I] [DecidableEq I] {G : ManyPlay I S A} (hG 
 /-- **Where nothing gives way: the probability that the margin is never used up during `k` choices**
 is at least `(1 − C/K)^k m/M`. What the robot does where the margin is used up is not read.
 
+* `I`, `S`, `A`: the constraints, the states, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `hα`, `h0`, `hβ`, `hM`: `0 ≤ α`; `0 < K`; `∀ (j : I), 0 ≤ β j`; `∀ (s : S), m s ≤ M`
 * `G`, `hG`, `p`, `t`, `m`, `D`, `U`, `N`, `a₀`, `hK`, `R`, `hR`: as in `ManyPlay.margin_step`
 * `α`, `K`, `β`: the numbers of the version (implicit), with `hα`, `hβ`: not negative, `h0`: `K > 0`
 * `hv`: the rule is this version at every state with a positive margin
@@ -486,6 +520,12 @@ theorem ManyPlay.stay_play [Fintype I] [DecidableEq I] {G : ManyPlay I S A} (hG 
 /-- **Where nothing gives way: the margin is never used up, for ever.** The number `K` may depend on
 the state, and `B(s)` bounds the sum of the shares `C/K` along every path that starts at `s`.
 
+* `I`, `S`, `A`: the constraints, the states, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `hα`, `h0`, `hβ`, `hB0`: `0 ≤ α`; `∀ (s : S), 0 < K s`; `∀ (j : I), 0 ≤ β j`; `∀ (s : S), 0 ≤ B s`
+* `hB1`, `hM`, `hm`: `∀ (s : S), B s ≤ 1`; `∀ (s : S), m s ≤ M`; `0 < m s`
+* `hB`: `∀ (s : S), G.ended s = false → ∀ (s' : S), (G.step R s).Charges s' → Constrained.othersCost
+  p β D α U N / K s + B s' ≤ B s`
 * `G`, `hG`, `p`, `t`, `m`, `D`, `U`, `N`, `a₀`, `hK`, `R`, `hR`: as in `ManyPlay.margin_step`
 * `α`, `K`, `β`: the numbers of the version, `K` at each state (implicit), with `hα`, `hβ`: not
   negative, `h0`: `K > 0`
@@ -516,6 +556,11 @@ theorem ManyPlay.stay_forever [Fintype I] [DecidableEq I] {G : ManyPlay I S A} (
 follow from any state, then `K ≥ n C/ε` keeps the margin from being used up with probability at
 least `(1 − ε) m/M`.
 
+* `I`, `S`, `A`: the constraints, the states, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `h0`, `hn`, `hε`, `hnK`: `0 < K`; `∀ (s : S), len s ≤ n`; `ε ≤ 1`; `↑n * Constrained.othersCost p
+  β D α U N ≤ ε * K`
+* `hl`: `∀ (s : S), G.ended s = false → ∀ (s' : S), (G.step R s).Charges s' → len s' + 1 ≤ len s`
 * `G`, `hG`, `p`, `t`, `m`, `D`, `U`, `N`, `a₀`, `hK`, `R`, `hR`, `α`, `β`, `hα`, `hβ`, `hC0`, `M`,
   `hM`, `k`, `s`, `hm`: as in `ManyPlay.stay_forever`
 * `K`: the number of the version (implicit), with `h0`: `K > 0`
@@ -552,6 +597,11 @@ theorem ManyPlay.stay_length [Fintype I] [DecidableEq I] {G : ManyPlay I S A} (h
 /-- **Where everything but long-term power gives way: the probability that the margin is never used
 up during `k` choices** is at least `((1 − C/K)^k (m + e) − e)/M`, although the penalty is finite.
 
+* `I`, `S`, `A`: the constraints, the states, the actions (implicit)
+* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
+* `hD`, `hU`, `hN`, `hα`: `∀ (j : I), 0 ≤ D j`; `0 ≤ U`; `1 ≤ N`; `0 ≤ α`
+* `h0`, `hh`, `he`, `hβ`: `0 < K`; `0 < h`; `0 < e`; `∀ (j : I), 0 ≤ β j`
+* `hM`: `∀ (s : S), m s ≤ M`
 * `G`, `hG`, `p`, `t`, `m`, `D`, `U`, `N`, `a₀`, `hK`, `R`, `hR`: as in `ManyPlay.margin_step`, with
   `hD`, `hU`: the bounds `D` and `U` are not negative
 * `α`, `K`, `h`, `e`, `β`: the numbers of the version (implicit), with `hα`, `hβ`: not negative,

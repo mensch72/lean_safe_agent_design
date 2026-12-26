@@ -47,6 +47,8 @@ def ParallelLives (m : Population (S → ℝ)) : Prop :=
 
 /-- a common shift passes through the one value.
 
+* `a`: a number
+* `hξ`, `hm`: `ξ ≠ 0`; `Pool.Peopled m`
 * `X`: what a human can have (implicit)
 * `ξ`: the exponent (implicit), `hξ`: not 0
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
@@ -63,6 +65,9 @@ theorem oneValue_shift {X : Type} {ξ : ℝ} (hξ : ξ ≠ 0) {m : Population X}
 /-- for parallel lives, any way of reading one power off a life that passes on common shifts can be
 applied to the one stream instead of to the members.
 
+* `S`: the situations (implicit)
+* `hξ`, `hm`, `h`, `hΛ`: `ξ ≠ 0`; `Pool.Peopled m`; `Entity.ParallelLives m`; `∀ (x : S → ℝ) (a :
+  ℝ), (Λ fun s ↦ x s + a) = Λ x + a`
 * `ξ`: the exponent (implicit), `hξ`: not 0
 * `m`: the humans (implicit), `hm`: somebody is there; `h`: their lives are parallel
 * `s₀`: a situation
@@ -93,6 +98,8 @@ theorem ParallelLives.read {ξ : ℝ} (hξ : ξ ≠ 0) {m : Population (S → �
 
 /-- a mixture with an exponent other than 1 is not the mean, unless there is nothing to mix.
 
+* `he`, `ha`, `hb`, `hab`: `0 < e`; `0 < a`; `0 < b`; `a + b = 1`
+* `hu`, `hv`: `0 < u`; `0 < v`
 * `e`: the exponent (implicit), `he`: positive
 * `a`, `b`: the weights (implicit), `ha`, `hb`: positive; `hab`: they add up to 1
 * `u`, `v`: the numbers (implicit), `hu`, `hv`: positive
@@ -131,6 +138,11 @@ theorem mix_two {e a b u v : ℝ} (he : 0 < e) (ha : 0 < a) (hb : 0 < b) (hab : 
 mixture of the one stream is the one value of the members' mixtures, the members' powers differ from
 the one stream by the same number in both situations.
 
+* `S`: the situations (implicit)
+* `hξ`, `hγ`, `hne`, `ha`: `0 < ξ`; `0 < γ`; `ξ ≠ γ`; `0 < a`
+* `hb`, `hm`, `hq`: `0 < b`; `Pool.Peopled m`; `q ∈ m`
+* `hΛ`: `∀ (x : S → ℝ), WholeLow.lowOf γ (Λ x) = a * WholeLow.lowOf γ (x s) + b * WholeLow.lowOf γ
+  (x t)`
 * `ξ`: the exponent over the humans (implicit), `hξ`: positive
 * `γ`: the other exponent (implicit), `hγ`: positive; `hne`: it is another one
 * `a`, `b`: the weights of the two situations (implicit), `ha`, `hb`: positive
@@ -236,6 +248,7 @@ theorem parallel_of_two {ξ γ : ℝ} (hξ : 0 < ξ) (hγ : 0 < γ) (hne : ξ �
 /-- if every member differs from the one stream by the same number in any two situations, the lives
 are parallel.
 
+* `S`: the situations (implicit)
 * `ξ`: the exponent (implicit)
 * `m`: the humans (implicit)
 * `h`: the premise
@@ -253,6 +266,8 @@ theorem parallelLives_of {ξ : ℝ} {m : Population (S → ℝ)}
 
 /-- first over time, a stream that stands for `m` fits every course of events.
 
+* `S`: the situations (implicit)
+* `hL`, `hm`, `hc`: `Pool.LivesSure p L`; `Pool.Peopled m`; `c.Ok`
 * `p`: the numbers
 * `L`: the metric (implicit), `hL`: without chance it adds up each life over time first
 * `m`: the humans (implicit), `hm`: somebody is there, with positive numbers
@@ -274,6 +289,7 @@ theorem StandsFor.course (p : Exps) {L : LongMetric} (hL : LivesSure p L)
 /-- first over time, if one stream stands for `m` and the exponents over the humans and over time
 differ, the lives are parallel: let two situations follow each other.
 
+* `S`: the situations (implicit)
 * `p`: the numbers
 * `L`, `hL`, `m`, `hm`, `h`: as in `StandsFor.course`
 * `hne`: the exponents over the humans and over time differ
@@ -294,6 +310,8 @@ theorem StandsFor.parallel_time (p : Exps) {L : LongMetric} (hL : LivesSure p L)
 
 /-- **First over time, then over the humans, then over chance: when one stream of values suffices.**
 
+* `S`: the situations (implicit)
+* `hm`: `Pool.Peopled m`
 * `p`: the numbers
 * `m`: the humans (implicit), `hm`: somebody is there, with positive numbers
 * `z`: a stream of values
@@ -319,6 +337,9 @@ theorem thc_standsFor_iff (p : Exps) {m : Population (S → ℝ)} (hm : Peopled 
 
 /-- the own long-term power passes on common shifts.
 
+* `S`: the situations (implicit)
+* `a`: a number
+* `hμ`: `μ.Ok`
 * `p`: the numbers
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 * `x`: the life, `a`: the shift
@@ -331,6 +352,8 @@ theorem ownPower_shift (p : Exps) {μ : Prospect S} (hμ : μ.Ok) (x : S → ℝ
 
 /-- **First over the whole life, then over the humans: when one stream of values suffices.**
 
+* `S`: the situations (implicit)
+* `hm`: `Pool.Peopled m`
 * `p`: the numbers
 * `m`: the humans (implicit), `hm`: somebody is there, with positive numbers
 * `z`: a stream of values

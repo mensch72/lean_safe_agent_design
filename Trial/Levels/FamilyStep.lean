@@ -113,6 +113,9 @@ noncomputable def stepPart (ex : X → Bool) (π : X → Meas K A) (pay : X → 
 exactly if on the states it solves the reading in which the steps are averaged by the behaviour, and
 its value of a step is the payment and the mean over the landings of the step.
 
+* `K`, `V`, `X`, `A`: the scalars, the values, the states, the actions (implicit)
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `K` is a semiring; the elements of `V` can be
+  added; vectors with scalars
 * `K`, `V`, `X`, `A` and their instances: as in `stepPart`, with `[Module K V]`: the values form a
   module over the scalars
 * `ex`, `π`, `pay`, `kern`: as in `stepPart`

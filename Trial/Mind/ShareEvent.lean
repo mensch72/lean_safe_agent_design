@@ -70,6 +70,7 @@ variable [DecidableEq Ω] {G : EventGameForm S X K D} {σ : StatePolicy S X K} {
 
 /-- the filter keeps the hypothesis: from states with the hypothesis ϑ it charges only such states.
 
+* `x`: a state
 * `S`, `X`, `K`, `D`, `Θ`, `Ω`, `[Semiring K]`, `[DecidableEq Ω]`, `G`, `σ`, `see`: as for
   `filterLik`
 * `hσ`: σ charges menu actions only
@@ -116,6 +117,20 @@ theorem fwd_map_hyp [Semiring K] (hσ : σ.OnMenu G) (hh : HypFixed G hyp)
 /-- the probability of the record under the filter is that under prior and likelihood.
 
 * all arguments: as for `fwd_map_hyp`
+
+* `X`, `K`, `D`, `Θ`, `Ω`: the states, the scalars, the laws of waiting times of the form, the
+  hypotheses, what can be observed (implicit)
+* `[DecidableEq Ω]`, `[Semiring K]`: equality in `Ω` can be decided; `K` is a semiring
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `G`: the game form (implicit)
+* `σ`: the policy (implicit)
+* `see`: an element of `Mind.Sensor S X Ω`
+* `hyp`: an element of `X → Θ`
+* `start`: the start state of each hypothesis (implicit)
+* `hσ`: σ charges menu actions only
+* `p`: a law on the hypotheses
+* `o`: the record
+* `hh`, `hs`: `Mind.HypFixed G hyp`; `∀ (θ : Θ), hyp (start θ) = θ`
 
 The result is the equation of the two masses. -/
 theorem fwd_mass_start [Semiring K] (hσ : σ.OnMenu G) (hh : HypFixed G hyp)
@@ -177,6 +192,22 @@ same belief about ϑ, iff the priors are proportional with a non-zero factor on 
 hypotheses that some record leaves possible.
 
 * all arguments: as for `filter_agree_iff_propOn`
+
+* `X`, `K`, `D`, `Θ`, `Ω`: the states, the scalars, the laws of waiting times of the form, the
+  hypotheses, what can be observed (implicit)
+* `[DecidableEq Ω]`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[WaitWF D]`:
+  equality in `Ω` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly; the laws of waits of `D`
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `G`: the game form (implicit)
+* `σ`: the policy (implicit)
+* `see`: an element of `Mind.Sensor S X Ω`
+* `hyp`: an element of `X → Θ`
+* `start`: the start state of each hypothesis (implicit)
+* `p`, `q`: a law on the hypotheses (implicit)
+* `hG`, `hσ`, `hh`, `hs`: `G.WF`; `σ.IsPolicyAtDraws G`; `Mind.HypFixed G hyp`; `∀ (θ : Θ), hyp
+  (start θ) = θ`
+* `hp`, `hq`: `p.NonNeg`; `q.NonNeg`
 
 The result is the equivalence. -/
 theorem filter_agree_iff_scaledOn (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) (hh : HypFixed G hyp)
@@ -277,6 +308,16 @@ variable [DecidableEq Ω₁] {mem₁ : X → List Ω₁}
 /-- one move of a history: the receiver's step, restricted to the states in which the sender holds
 the record after the move, is a step of the filter with the joint record.
 
+* `X`, `K`, `D`, `Ω₁`, `Ω₂`: the states, the scalars, the laws of waiting times of the form, what
+  the first one observes, what the second one observes (implicit)
+* `[Semiring K]`, `[DecidableEq Ω₂]`, `[DecidableEq Ω₁]`: `K` is a semiring; equality in `Ω₂` can be
+  decided; equality in `Ω₁` can be decided
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `G`: the game form (implicit)
+* `σ`: the policy (implicit)
+* `see₂`: the receiver's own sensor (implicit)
+* `isShare`: the own readings that announce a sharing move (implicit)
+* `hσ`: σ charges menu actions only
 * `S`, `X`, `K`, `D`, `Ω₁`, `Ω₂` and their instances, `G`, `σ`, `hσ`, `isShare`, `see₂`: as for
   `bayesStep_shown`
 * `see₁`, `mem₁`, `hm`: the sender's sensor and its record (implicit); every move appends the
@@ -323,6 +364,19 @@ theorem bayesStep_shown_filter (hσ : σ.OnMenu G)
 /-- a whole history: whatever has been shown on the way, the receiver's belief, restricted to the
 states in which the sender holds the record of this history, is the filter with the joint record.
 
+* `X`, `K`, `D`, `Ω₁`, `Ω₂`: the states, the scalars, the laws of waiting times of the form, what
+  the first one observes, what the second one observes (implicit)
+* `[Semiring K]`, `[DecidableEq Ω₂]`, `[DecidableEq Ω₁]`: `K` is a semiring; equality in `Ω₂` can be
+  decided; equality in `Ω₁` can be decided
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `G`: the game form (implicit)
+* `σ`: the policy (implicit)
+* `see₁`: what is observed (implicit)
+* `see₂`: the receiver's own sensor (implicit)
+* `isShare`: the own readings that announce a sharing move (implicit)
+* `mem₁`: the memory at each state (implicit)
+* `hσ`: σ charges menu actions only
+* `hm`: `Mind.MemoryOf G see₁ mem₁ fun μ ω ↦ μ ++ [ω]`
 * `S`, `X`, `K`, `D`, `Ω₁`, `Ω₂` and their instances, `G`, `σ`, `hσ`, `isShare`, `see₁`, `see₂`,
   `mem₁`, `hm`: as for `bayesStep_shown_filter`
 * `h`: the list of moves
@@ -349,6 +403,19 @@ theorem fwd_shown_filter (hσ : σ.OnMenu G) (hm : MemoryOf G see₁ mem₁ fun 
 with a sharing move `m`, the receiver's filter equals the filter with the joint record of both
 players up to `m`, updated by the receiver's own reading of `m`.  Earlier sharing moves are allowed.
 
+* `X`, `K`, `D`, `Ω₁`, `Ω₂`: the states, the scalars, the laws of waiting times of the form, what
+  the first one observes, what the second one observes (implicit)
+* `[Semiring K]`, `[DecidableEq Ω₂]`, `[DecidableEq Ω₁]`: `K` is a semiring; equality in `Ω₂` can be
+  decided; equality in `Ω₁` can be decided
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `G`: the game form (implicit)
+* `σ`: the policy (implicit)
+* `see₁`: what is observed (implicit)
+* `see₂`: the receiver's own sensor (implicit)
+* `isShare`: the own readings that announce a sharing move (implicit)
+* `mem₁`: the memory at each state (implicit)
+* `hσ`: σ charges menu actions only
+* `hm`: `Mind.MemoryOf G see₁ mem₁ fun μ ω ↦ μ ++ [ω]`
 * `S`, `X`, `K`, `D`, `Ω₁`, `Ω₂` and their instances, `G`, `σ`, `hσ`, `isShare`, `see₁`, `see₂`,
   `mem₁`, `hm`: as for `bayesStep_shown_filter`
 * `x₀`, `b₀`, `h₀`: the start state of the history and the start belief (implicit); in every state

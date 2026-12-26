@@ -230,6 +230,8 @@ theorem startRef_total [DecidableEq St] {P : Par} (hP : P.Ok) {L : RoundLPObject
 
 /-- The expected sum of a constant over `k` choices is at most `k` times it.
 
+* `k`: the number of choices
+* `s`: a state
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `Whole.step`
 * `W`, `hW`, `p`, `hp`: the situation and the behaviour
 * `g`: the number for a choice at a state

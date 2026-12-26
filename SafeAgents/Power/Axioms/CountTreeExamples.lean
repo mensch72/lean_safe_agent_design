@@ -694,6 +694,7 @@ end FinTree
 
 /-- a list without repetitions of at least two entries has an entry other than any given `c`.
 
+* `[DecidableEq St]`: equality in `St` can be decided
 * `St`: the entries (implicit)
 * `l`: the list (implicit)
 * `hl`: `l` has no repetitions

@@ -27,6 +27,7 @@ variable {X : Situation → ℝ} {β b ρ : ℝ}
 
 /-- the weight of an outcome in the metric between the two is its number of options.
 
+* `hb`: `0 ≤ b`
 * `b`, `ρ`: the two numbers of the metric (implicit), with `hb`: `b` is not negative
 * `S`: the situation
 * `y`: the outcome
@@ -41,6 +42,9 @@ theorem outWeight_eq_sureCount (hb : 0 ≤ b) (S : Situation) (y : S.Out) :
 
 /-- **one term of the first-order condition**, written with the best measure.
 
+* `β`: a number (implicit)
+* `h0`, `h1`, `hb`, `hm`: `0 < β`; `β < 1`; `0 ≤ b`; `0 < m`
+* `hu`, `hB`, `hW`: `0 < u`; `0 < B`; `0 < W`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `b`: a number of the metric (implicit), with `hb`: not negative
 * `m`: the value of the metric (implicit), with `hm`: positive
@@ -69,6 +73,10 @@ theorem centre_term (h0 : 0 < β) (h1 : β < 1) (hb : 0 ≤ b) {m u B W : ℝ} (
 /-- **no metric with the mean of order `β` has more options than the metric between the two**, where
 the latter is at least 0.
 
+* `h`, `hm`, `h0`, `h1`: `GoalFree.SureForm X b ρ`; `GoalFree.AxiomSeenLotMean β X`; `0 < β`; `β <
+  1`
+* `hS`: `S.Ok`
+* `hv`: `1 ≤ GoalFree.betweenValue β (1 + b) (ρ * Real.log 2 / (1 + b)) S`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form, `hm`: after a seen
   lot the metric takes the mean of order `β`
 * `β`: the order (implicit), with `h0`, `h1`: between 0 and 1

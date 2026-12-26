@@ -26,6 +26,10 @@ variable {n : ℕ} {St Ar Ah Γ Θ : Type} {D : Proposal n St Ar Ah Γ Θ} {v : 
 
 /-- **The third reading does not depend on the policy.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
 * `π`, `π'`: two policies
 * `s`, `a`: a state and an action
 
@@ -35,6 +39,11 @@ theorem Proposal.harmWorst_const (π π' : St → FinDist ℝ Ar) (s : St) (a : 
 
 /-- **The measures of the project fit the induction** with this reading.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
 * `hD`: the laws of the data
 * `hL`: the measure of long-term power fits the induction, for example `paperLP_fits`
 * `κ`, `ε`, `hM`: what the overseer cannot prevent is measured by the deficit
@@ -51,6 +60,11 @@ theorem worst_fits (hD : D.Ok) (hL : LPFits v.lp) {κ : ℕ} {ε : ℝ}
 
 /-- **The measures of the project are continuous** with this reading and the own references.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
 * `hD`: the laws of the data
 * `hL`: the measure of long-term power is continuous, for example `paperLP_cont`
 * `hr`: the reference is the own one
@@ -73,6 +87,12 @@ variable {b : Strengths}
 /-- **Exactly one behaviour follows the rule** with this reading, if the reference and the level
 read later choices only.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`: equality in `St` can be decided
+* `D`: the data of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
 * `hD`: the laws of the data
 * `b`: the strengths
 * `hL`, `κ`, `ε`, `hM`, `hh`: as in `worst_fits`
@@ -87,6 +107,12 @@ theorem worst_exactly_one [DecidableEq St] (hD : D.Ok) (b : Strengths) (hL : LPF
 
 /-- **Some behaviour follows the rule** with this reading and the robot's own values as references.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
+* `b`: the strengths (implicit)
 * `[Finite St]`, `[Finite Ar]`: finitely many states and robot actions
 * `hD`, `hb`: the laws of the data; the strength of the restraint of power is continuous
 * `hL`, `hr`, `κ`, `ε`, `hε`, `hM`, `hm`, `hh`: as in `worst_cont`
@@ -101,6 +127,21 @@ theorem own_worst_exists [Finite St] [Finite Ar] (hD : D.Ok) (hb : Continuous b.
 /-- **With a pick exactly one behaviour is left**, with this reading and the robot's own values.
 
 * the arguments: as in `own_worst_exists`; and
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[Finite St]`, `[Finite Ar]`: `St` is finite; `Ar` is finite
+* `D`: the data of the rule (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
+* `b`: the strengths (implicit)
+* `hD`: the laws of the data
+* `hr`: the reference is the own one
+* `κ`: a natural number (implicit)
+* `ε`: a number (implicit)
+* `hm`: the level is the own one
+* `hh`: the contribution to harm is the third reading
+* `hb`, `hL`, `hε`, `hM`: `Continuous b.power`; `Constrained.LPCont v.lp`; `0 < ε`; `v.steer =
+  D.unprevented κ ε`
 * `hL'`: the measure of long-term power fits the induction
 * `k`, `hk`: the pick and its laws, for example `picks_ok`
 

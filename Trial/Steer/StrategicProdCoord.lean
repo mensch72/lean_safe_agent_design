@@ -336,6 +336,7 @@ theorem prevCaps_prod (ss : List (StratSetting K Str Ω)) (hne : ∀ s ∈ ss, s
 /-- the first member of a list, in the two forms that `StratSetting.prod` and the robots' values
 use.
 
+* `l`: a list of actions
 * `A`: the members
 * `d`: the value for the empty list
 

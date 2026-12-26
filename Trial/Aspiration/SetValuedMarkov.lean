@@ -153,6 +153,7 @@ theorem freeValue_eq (contV : X → V) (hG : G.RankLaw) (hσ : P.σ.OnMenu G)
 /-- **the value below a rank reads the laws below that rank**: two state policies that agree at the
 pending moves drawn by the states of rank below `n` have the same value at these states.
 
+* `x`: the state
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of `G`
 * `V`: the vectors of values
 * `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`: the ordered field of the
@@ -190,6 +191,7 @@ theorem freeValue_congr (contV : X → V) (hG : G.RankLaw) (hσ : P.σ.OnMenu G)
 
 /-- **the value at a state reads the policy at finitely many pending moves**.
 
+* `x`: the state
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of `G`
 * `V`: the vectors of values
 * `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`: the ordered field of the
@@ -339,6 +341,7 @@ variable [Field K] [LinearOrder K] [AddCommGroup V] [Module K V] {G : EventGameF
 `q`-average of the values with the pure laws at `p₀`.  By the rank law and `SourceDetermined` a
 history passes `p₀` at most once: after the move from its source only states of lower rank follow.
 
+* `x`: the state
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of `G`
 * `V`: the vectors of values
 * `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`, `[IsStrictOrderedRing K]`: the
@@ -414,6 +417,8 @@ theorem freeValue_setLaw [IsStrictOrderedRing K] [WaitWF D] (contV : X → V) (h
 on a list of pending moves and unchanged elsewhere (one application of `freeValue_setLaw` for each
 entry of the list).
 
+* `Q`: an element of `List (S.E × X)`
+* `τ`: the state policy
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of `G`
 * `V`: the vectors of values
 * `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`, `[IsStrictOrderedRing K]`: the

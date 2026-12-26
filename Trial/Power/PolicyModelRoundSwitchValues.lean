@@ -49,6 +49,7 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K] {M : RoundModel n St 
 omit [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah] [LinearOrder K] [IsStrictOrderedRing K] in
 /-- auxiliary: a mean at the next state of the model with the flag
 
+* `[Field K]`: `K` is a field
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: as in `RoundModel.switchingValue`
 * `M`, `p`: the model and the probability of the change per round
 * `π`, `ν`: the robot's policy and the humans' joint law, at the states with the flag
@@ -76,6 +77,12 @@ theorem RoundModel.withSwitch_stepLaw_expect (M : RoundModel n St Ar Ah Γ K) (p
 /-- **The value of the robot's action is the discounted mean at the next state of the model with
 the flag**, for a component and the mean over any policy of the robot.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`, `[Field K]`, `[LinearOrder K]`,
+  `[IsStrictOrderedRing K]`: equality in `St` can be decided; equality in `Ar` can be decided;
+  equality in `Ah` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly
+* `planned`, `alt`: a policy model for each human with a goal (implicit)
+* `path`: an element of `PolicyModel M.sig (RoundState St Ar Ah) K ((Fin n × Γ → K) × K)`
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`, `M`, `p`, `γh`, `γr`, `F`: as in `RoundModel.switchingValue`
 * `hM`, `hpl`, `ha`, `hp`, `V`, `hV`: as in `RoundModel.switchingValue_eq`
 * `π`, `hπ`: a policy of the robot on the model with the flag
@@ -101,6 +108,10 @@ theorem RoundModel.switchingValue_stepLaw (hM : M.WF) (hpl : ∀ i, (planned i).
 goal and from both flags: 1 in the goal, 0 at the other terminal states, else the discounted mean
 at the next state of `M.withSwitch p` under the switching behaviour.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`, `[Field K]`, `[LinearOrder K]`,
+  `[IsStrictOrderedRing K]`: equality in `St` can be decided; equality in `Ar` can be decided;
+  equality in `Ah` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`, `M`, `p`, `γh`, `γr`, `F`: as in `RoundModel.switchingValue`
 * `hM`: the laws of the model
 * `πr`, `α`, `hr`, `hα`: the planned policy and, for each aim, the alternative, policies on the menu
@@ -145,6 +156,10 @@ theorem RoundModel.switchingValue_cap_step (hM : M.WF) (hr : IsPolicy M.robotMen
 start of a round is the capability of `h` for `g` in the model with the flag, at the state with the
 flag `b`, under the switching behaviour with the alternative of this aim.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`, `[Field K]`, `[LinearOrder K]`,
+  `[IsStrictOrderedRing K]`: equality in `St` can be decided; equality in `Ar` can be decided;
+  equality in `Ah` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`, `M`, `p`, `γh`, `γr`, `F`: as in `RoundModel.switchingValue`
 * `hM`, `πr`, `α`, `hr`, `hα`, `path`, `hp`, `V`, `hV`: as in `RoundModel.switchingValue_cap_step`
 * `hp0`, `hp1`: the probability of the change lies between 0 and 1
@@ -183,6 +198,10 @@ theorem RoundModel.switchingValue_eq_cap (hM : M.WF) (hr : IsPolicy M.robotMenu 
 /-- **The aggregate obeys the Bellman equation of the planned policy on the model without the
 flag**, whatever the policy models of the components are.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`, `[Field K]`, `[LinearOrder K]`,
+  `[IsStrictOrderedRing K]`: equality in `St` can be decided; equality in `Ar` can be decided;
+  equality in `Ah` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`, `M`, `p`, `γh`, `γr`, `F`: as in `RoundModel.switchingValue`
 * `hM`: the laws of the model
 * `planned`, `alt`, `hpl`, `ha`: the policy models before and after the change, with their laws
@@ -224,6 +243,10 @@ theorem RoundModel.switchingValue_agg_step (hM : M.WF) (hpl : ∀ i, (planned i)
 believed behaviour without a goal.  The cost of a state is the per-state term at the components
 before the change, which level C identifies.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`, `[Field K]`, `[LinearOrder K]`,
+  `[IsStrictOrderedRing K]`: equality in `St` can be decided; equality in `Ar` can be decided;
+  equality in `Ah` can be decided; `K` is a field; `K` is linearly ordered; sums and products in `K`
+  respect the order strictly
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`, `M`, `p`, `γh`, `γr`, `F`: as in `RoundModel.switchingValue`
 * `hM`, `planned`, `alt`, `hpl`, `ha`, `πr`, `hr`, `V`, `hV`: as in
   `RoundModel.switchingValue_agg_step`
@@ -289,6 +312,8 @@ theorem RoundModel.paperC_eq {n : ℕ} {St Ar Ah Γ : Type} {M : RoundModel n St
 start of a round is the paper's capability `C_h^g = E γh^τ`, computed on the model with the flag at
 the state with the flag `b`, under the switching behaviour with the alternative of this aim.
 
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: equality in `St` can be decided;
+  equality in `Ar` can be decided; equality in `Ah` can be decided
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `RoundModel.switchingValue`; the scalars are the real numbers
 * `M`, `hM`: the model of the Round domain and its laws
 * `p`, `hp0`, `hp1`: the probability of the change per round, between 0 and 1

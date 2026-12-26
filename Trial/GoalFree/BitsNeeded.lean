@@ -187,6 +187,7 @@ theorem exists_planGap (S : Situation) : ∃ i j : S.menu.Opt,
 
 /-- the greatest distance is at most 1.
 
+* `hS`: `S.Ok`
 * `S`: the situation (implicit), with `hS`: its laws
 
 The result is the inequality. -/
@@ -200,6 +201,9 @@ theorem planGap_le_one {S : Situation} (hS : S.Ok) : planGap S ≤ 1 := by
 
 /-- a mixture of plans is not farther from a law than the farthest of these plans.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `r0`, `r1`, `h`: `∀ (j : L.Opt), 0 ≤ r j`; `∑ j, r j = 1`; `∀ (j : L.Opt), ∑ y, |L.law j y - q y|
+  ≤ c`
 * `Ω`: the outcomes, finitely many (implicit)
 * `L`: the menu (implicit)
 * `r`: the shares of the plans (implicit), with `r0`: not negative, `r1`: of sum 1

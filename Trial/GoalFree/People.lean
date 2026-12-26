@@ -47,6 +47,8 @@ variable {σ : Type*} [Outlook σ]
 /-- **A group of people**: at least one player, each with a positive number of humans and a sound
 situation.
 
+* `σ`, `[Outlook σ]`: the type of the situations that people can be in (implicit): for each of them
+  it is known whether it is sound, and what it is to have one situation after another
 * `m`: the multiset of the pairs (number of humans, situation)
 
 The result is a proposition, the conjunction of the fields. -/
@@ -58,6 +60,7 @@ structure IsPeople (m : Multiset (ℝ × σ)) : Prop where
 
 /-- **The value for one human alone.**
 
+* `σ`: the type of the situations (implicit)
 * `Φ`: the value of a group
 * `S`: the situation of the human
 
@@ -66,6 +69,8 @@ def alone (Φ : Multiset (ℝ × σ) → ℝ) (S : σ) : ℝ := Φ {(1, S)}
 
 /-- **Everybody has the same further situation afterwards**, unrelated to the first.
 
+* `σ`, `[Outlook σ]`: the type of the situations that people can be in (implicit): for each of them
+  it is known whether it is sound, and what it is to have one situation after another
 * `T`: the further situation
 * `m`: the group
 
@@ -76,6 +81,8 @@ noncomputable def alike (T : σ) (m : Multiset (ℝ × σ)) :
 /-- **Split**: a player who stands for `w + w′` humans counts as two players with the same situation
 who stand for `w` and for `w′` humans.
 
+* `σ`, `[Outlook σ]`: the type of the situations that people can be in (implicit): for each of them
+  it is known whether it is sound, and what it is to have one situation after another
 * `Φ`: the value of a group
 
 The axiom quantifies over the numbers `w`, `w'`, the situation `S` and the rest `m` of the group.
@@ -87,6 +94,8 @@ def AxiomPeopleSplit (Φ : Multiset (ℝ × σ) → ℝ) : Prop :=
 /-- **Separable**: one and the same further player does not change the comparison of two groups,
 whatever their sizes.
 
+* `σ`, `[Outlook σ]`: the type of the situations that people can be in (implicit): for each of them
+  it is known whether it is sound, and what it is to have one situation after another
 * `Φ`: the value of a group
 
 The axiom quantifies over the further player, with the number `w` and the situation `S`, and the
@@ -98,6 +107,8 @@ def AxiomPeopleSeparable (Φ : Multiset (ℝ × σ) → ℝ) : Prop :=
 /-- **The same for everybody**: if afterwards everybody has the same further, unrelated situation,
 the value rises by the value of that situation for one human alone.
 
+* `σ`, `[Outlook σ]`: the type of the situations that people can be in (implicit): for each of them
+  it is known whether it is sound, and what it is to have one situation after another
 * `Φ`: the value of a group
 
 The axiom quantifies over the further situation `T` and the group `m`. The result is a
@@ -109,6 +120,8 @@ def AxiomPeopleAlike (Φ : Multiset (ℝ × σ) → ℝ) : Prop :=
 /-- **No compensation**: for some group and some further player, no situation of that player makes
 up for the rest.
 
+* `σ`, `[Outlook σ]`: the type of the situations that people can be in (implicit): for each of them
+  it is known whether it is sound, and what it is to have one situation after another
 * `Φ`: the value of a group
 
 The axiom asks for the number `w` of humans for whom the further player stands, the bound `B` and
@@ -119,6 +132,8 @@ def AxiomPeopleNoComp (Φ : Multiset (ℝ × σ) → ℝ) : Prop :=
 
 /-- **The axioms on several persons**, without "no compensation".
 
+* `σ`, `[Outlook σ]`: the type of the situations that people can be in (implicit): for each of them
+  it is known whether it is sound, and what it is to have one situation after another
 * `Φ`: the value of a group
 
 The result is a proposition, the conjunction of the fields. -/
@@ -132,6 +147,7 @@ structure PeopleAxioms (Φ : Multiset (ℝ × σ) → ℝ) : Prop where
 
 /-- **The power of all, from a metric for one human**: `−(1/ξ) log₂ ∑ w 2^(−ξ X(S))`.
 
+* `σ`: the situations that a person can be in (implicit)
 * `ξ`: the exponent; for `ξ > 0` it says how much a lack of power weighs, for `ξ < 0` an abundance
 * `X`: the metric for one human
 * `m`: the group
@@ -144,6 +160,9 @@ noncomputable def peoplePower (ξ : ℝ) (X : σ → ℝ) (m : Multiset (ℝ × 
 
 /-- one player is a group.
 
+* `σ`: the situations that a person can be in (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `hw`, `hS`: `0 < w`; `GoalFree.Outlook.Ok S`
 * `w`: the number of humans (implicit), with `hw`: positive
 * `S`: the situation (implicit), with `hS`: sound
 
@@ -155,6 +174,9 @@ theorem isPeople_one {w : ℝ} {S : σ} (hw : 0 < w) (hS : Outlook.Ok S) : IsPeo
 
 /-- two groups together are a group.
 
+* `σ`: the situations that a person can be in (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `hm`, `hm'`: `GoalFree.IsPeople m`; `GoalFree.IsPeople m'`
 * `m`, `m'`: the groups (implicit), with `hm`, `hm'`
 
 The result is `IsPeople (m + m')`. -/
@@ -166,6 +188,9 @@ theorem IsPeople.add {m m' : Multiset (ℝ × σ)} (hm : IsPeople m) (hm' : IsPe
 
 /-- a group stays one if everybody has a further situation afterwards.
 
+* `σ`: the situations that a person can be in (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `hT`, `hm`: `GoalFree.Outlook.Ok T`; `GoalFree.IsPeople m`
 * `T`: the further situation (implicit), with `hT`: sound
 * `m`: the group (implicit), with `hm`
 
@@ -178,6 +203,9 @@ theorem IsPeople.alike {T : σ} (hT : Outlook.Ok T) {m : Multiset (ℝ × σ)}
 
 /-- **for one human alone**, "the same for everybody" is the axiom on two unrelated situations.
 
+* `σ`: the situations that a person can be in (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `ha`: `GoalFree.AxiomPeopleAlike Φ`
 * `Φ`: the value of a group (implicit), with `ha`: the axiom
 
 The result is `AxiomOneAfterOther (alone Φ)`. -/
@@ -193,6 +221,10 @@ variable {Φ : Multiset (ℝ × σ) → ℝ}
 
 /-- the same further players do not change a comparison.
 
+* `σ`: the situations that a person can be in (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `hs`, `hz`, `hm`, `hm'`: `GoalFree.AxiomPeopleSeparable Φ`; `∀ q ∈ z, 0 < q.1 ∧
+  GoalFree.Outlook.Ok q.2`; `GoalFree.IsPeople m`; `GoalFree.IsPeople m'`
 * `Φ`: the value of a group (implicit), with `hs`: separable
 * `z`: the further players, possibly none (implicit), with `hz`: each is sound
 * `m`, `m'`: the groups (implicit), with `hm`, `hm'`
@@ -215,6 +247,11 @@ theorem people_add_le (hs : AxiomPeopleSeparable Φ) {z m m' : Multiset (ℝ × 
 
 /-- groups of the same value may replace each other.
 
+* `σ`: the situations that a person can be in (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `hs`, `ha`, `ha'`, `hb`: `GoalFree.AxiomPeopleSeparable Φ`; `GoalFree.IsPeople a`;
+  `GoalFree.IsPeople a'`; `GoalFree.IsPeople b`
+* `hb'`: `GoalFree.IsPeople b'`
 * `Φ`: the value of a group (implicit), with `hs`: separable
 * `a`, `a'`, `b`, `b'`: the groups (implicit), with `ha`, `ha'`, `hb`, `hb'`
 * `h`, `h'`: the values agree
@@ -233,6 +270,7 @@ theorem people_congr (hs : AxiomPeopleSeparable Φ) {a a' b b' : Multiset (ℝ �
 /-- **The value of two groups together, as a function of their two values**: each group is replaced
 by one human whose situation has the value of the group, after both have been raised above 0.
 
+* `σ`: the situations that a person can be in (implicit)
 * `Φ`: the value of a group
 * `pt`: for each number from 0 on a situation that has this value for one human alone
 * `x`, `y`: the two values
@@ -245,6 +283,11 @@ variable {pt : ℝ → σ}
 
 /-- the amount by which the values are raised does not matter.
 
+* `σ`: the situations that a person can be in (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `hs`, `ha`, `hx`, `hy`: `GoalFree.AxiomPeopleSeparable Φ`; `GoalFree.AxiomPeopleAlike Φ`; `0 ≤ x +
+  t`; `0 ≤ y + t`
+* `hpt`: `∀ (x : ℝ), 0 ≤ x → GoalFree.Outlook.Ok (pt x) ∧ GoalFree.alone Φ (pt x) = x`
 * `Φ`: the value of a group (implicit), with `hs`: separable, `ha`: the same for everybody
 * `pt`: the situations (implicit), with `hpt`: they are sound and have the values
 * `x`, `y`: the two values (implicit)
@@ -284,6 +327,11 @@ theorem joinOf_eq (hs : AxiomPeopleSeparable Φ) (ha : AxiomPeopleAlike Φ)
 
 /-- **two groups enter the value of both together through their own values.**
 
+* `σ`: the situations that a person can be in (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `hs`, `ha`, `hm`, `hm'`: `GoalFree.AxiomPeopleSeparable Φ`; `GoalFree.AxiomPeopleAlike Φ`;
+  `GoalFree.IsPeople m`; `GoalFree.IsPeople m'`
+* `hpt`: `∀ (x : ℝ), 0 ≤ x → GoalFree.Outlook.Ok (pt x) ∧ GoalFree.alone Φ (pt x) = x`
 * `Φ`: the value of a group (implicit), with `hs`: separable, `ha`: the same for everybody
 * `pt`: the situations (implicit), with `hpt`: they are sound and have the values
 * `m`, `m'`: the groups (implicit), with `hm`, `hm'`
@@ -311,6 +359,10 @@ theorem people_add (hs : AxiomPeopleSeparable Φ) (ha : AxiomPeopleAlike Φ)
 /-- **The laws of joining hold for each situation**: the bridge to
 `Trial/Power/WholeAggJoin.lean`.
 
+* `σ`: the situations that a person can be in (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `h`, `hS`: `GoalFree.PeopleAxioms Φ`; `GoalFree.Outlook.Ok S`
+* `hpt`: `∀ (x : ℝ), 0 ≤ x → GoalFree.Outlook.Ok (pt x) ∧ GoalFree.alone Φ (pt x) = x`
 * `Φ`: the value of a group (implicit), with `h`: the axioms on several persons
 * `pt`: the situations (implicit), with `hpt`: they are sound and have the values
 * `S`: a situation (implicit), with `hS`: sound
@@ -383,6 +435,9 @@ end Join
 /-- **From the axioms on several persons to the form.** The value of a group is
 `−(1/ξ) log₂ ∑ w 2^(−ξ X(S))`, where `X(S)` is the value of the situation `S` for one human alone.
 
+* `σ`: the situations that a person can be in (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `h`: `GoalFree.PeopleAxioms Φ`
 * `Φ`: the value of a group (implicit), with `h`: the axioms on several persons
 * `hr`: every number from 0 on is the value of some sound situation for one human alone
 

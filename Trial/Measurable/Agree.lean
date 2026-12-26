@@ -33,7 +33,10 @@ open MeasureTheory ProbabilityTheory
 open scoped NNReal ENNReal
 
 /-- **What the power quantities read besides the model.** Parameters: `S`: the signature; `X`: the
-states; `D`: the laws of waiting times; `H`: the people; `Γ`: the names of goals. -/
+states; `D`: the laws of waiting times; `H`: the people; `Γ`: the names of goals.
+
+* `X`, `D`, `H`, `Γ`: the states, the laws of waiting times, the players, the goals
+* `S`: the signature: who moves at an event, and with which actions -/
 structure PowerSpec (S : GameSig) (X D H Γ : Type) where
   /-- the finite list of goals of every person -/
   goals : H → List Γ
@@ -69,29 +72,64 @@ namespace PowerSpec
 variable {S : GameSig} {X D D' H Γ : Type}
 
 /-- **the count** `∑_g ψ_h(g) C_h^g(x)^ζ_h`. `P`: the specification; `C`: the capabilities; `h`: the
-person; `x`: the state. The result is a real. -/
+person; `x`: the state. The result is a real.
+
+* `X`, `D`, `H`, `Γ`: the states, the laws of waiting times, the players, the goals (implicit)
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `P`: an element of `PowerSpec S X D H Γ`
+* `C`: an element of `H → Γ → X → ℝ`
+* `h`: a player
+* `x`: a state -/
 noncomputable def countOf (P : PowerSpec S X D H Γ) (C : H → Γ → X → ℝ) (h : H) (x : X) : ℝ :=
   ((P.goals h).map fun g => P.weight h g * C h g x ^ P.ζ h).sum
 
 /-- **individual power** `(1/ζ_h) log₂` of the count. `P`: the specification; `C`: the
-capabilities; `h`: the person; `x`: the state. The result is a real, in bits. -/
+capabilities; `h`: the person; `x`: the state. The result is a real, in bits.
+
+* `X`, `D`, `H`, `Γ`: the states, the laws of waiting times, the players, the goals (implicit)
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `P`: an element of `PowerSpec S X D H Γ`
+* `C`: an element of `H → Γ → X → ℝ`
+* `h`: a player
+* `x`: a state -/
 noncomputable def indivOf (P : PowerSpec S X D H Γ) (C : H → Γ → X → ℝ) (h : H) (x : X) : ℝ :=
   levelI (P.ζ h) (P.countOf C h x)
 
 /-- **present power** `−(1/ξ) log₂ ∑_h ω_h 2^(−ξ I_h)`. `P`: the specification; `C`: the
-capabilities; `x`: the state. The result is a real, in bits. -/
+capabilities; `x`: the state. The result is a real, in bits.
+
+* `X`, `D`, `H`, `Γ`: the states, the laws of waiting times, the players, the goals (implicit)
+* `[Fintype H]`: `H` is finite
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `P`: an element of `PowerSpec S X D H Γ`
+* `C`: an element of `H → Γ → X → ℝ`
+* `x`: a state -/
 noncomputable def presentOf [Fintype H] (P : PowerSpec S X D H Γ) (C : H → Γ → X → ℝ) (x : X) : ℝ :=
   levelP P.ξ P.people fun h => P.indivOf C h x
 
 /-- **the contribution of a stay** to the recursion of long-term power, `κ (1 − w) 2^(−η P(x))`.
 `P`: the specification; `C`: the capabilities; `w`: the discount of every move; `m`: the move, whose
-start is the state `x` of the stay. The result is a real. -/
+start is the state `x` of the stay. The result is a real.
+
+* `X`, `D`, `H`, `Γ`: the states, the laws of waiting times, the players, the goals (implicit)
+* `[Fintype H]`: `H` is finite
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `P`: an element of `PowerSpec S X D H Γ`
+* `C`: an element of `H → Γ → X → ℝ`
+* `w`: a number for each move
+* `m`: an element of `Move S X` -/
 noncomputable def stayOf [Fintype H] (P : PowerSpec S X D H Γ) (C : H → Γ → X → ℝ)
     (w : Move S X → ℝ) (m : Move S X) : ℝ :=
   P.κ * (1 - w m) * WholeLow.lowOf P.η (P.presentOf C m.src)
 
 /-- the same specification with other discounts, for another type of laws of waits. `P`: the
-specification; `dH`, `dR`: the two discounts. The result is a specification for the laws `D'`. -/
+specification; `dH`, `dR`: the two discounts. The result is a specification for the laws `D'`.
+
+* `X`, `D`, `D'`, `H`, `Γ`: the states, the laws of waiting times, the second type of laws, the
+  players, the goals (implicit)
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `P`: an element of `PowerSpec S X D H Γ`
+* `dH`, `dR`: an element of `D' → ℝ` -/
 def withDisc (P : PowerSpec S X D H Γ) (dH dR : D' → ℝ) : PowerSpec S X D' H Γ :=
   { P with discH := dH, discR := dR }
 
@@ -104,7 +142,14 @@ namespace EventGameForm
 variable {S : GameSig} {X D H Γ : Type} (G : EventGameForm S X ℝ D) (P : PowerSpec S X D H Γ)
 
 /-- the capability in a finite form. `G`: the form; `P`: the specification; `h`: the person; `g`:
-the goal. The result is a function of the state. -/
+the goal. The result is a function of the state.
+
+* `X`, `D`, `H`, `Γ`: the states, the laws of waiting times, the players, the goals (implicit)
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `G`: the game form
+* `P`: an element of `PowerSpec S X D H Γ`
+* `h`: a player
+* `g`: a goal -/
 noncomputable def powerCap (h : H) (g : Γ) : X → ℝ :=
   G.gac (G.weight P.discH) (P.aim h g) (P.target h g) (P.capEnd h g)
 
@@ -112,13 +157,26 @@ variable [Fintype H]
 
 /-- the powerlessness `V` of long-term power in a finite form: `V(x) = E[κ (1 − w) 2^(−η P(x)) +
 w V(x′)]` before the end. `G`: the form; `P`: the specification. The result is a function of the
-state. -/
+state.
+
+* `X`, `D`, `H`, `Γ`: the states, the laws of waiting times, the players, the goals (implicit)
+* `[Fintype H]`: `H` is finite
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `G`: the game form
+* `P`: an element of `PowerSpec S X D H Γ` -/
 noncomputable def powerLow : X → ℝ :=
   G.linValue (fun _ => 1) P.play (P.stayOf (G.powerCap P) (G.weight P.discR)) (G.weight P.discR)
     P.lowEnd
 
 /-- long-term power in a finite form, `−(1/η) log₂ V`. `G`: the form; `P`: the specification; `x`:
-the state. The result is a real, in bits. -/
+the state. The result is a real, in bits.
+
+* `X`, `D`, `H`, `Γ`: the states, the laws of waiting times, the players, the goals (implicit)
+* `[Fintype H]`: `H` is finite
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `G`: the game form
+* `P`: an element of `PowerSpec S X D H Γ`
+* `x`: a state -/
 noncomputable def powerLong (x : X) : ℝ := levelL P.η (G.powerLow P x)
 
 end EventGameForm
@@ -129,27 +187,61 @@ variable {S : GameSig} {X D H Γ : Type} [MeasurableSpace X] [Countable S.E] [Co
   (G : KernelForm S X D) (P : PowerSpec S X D H Γ)
 
 /-- the capability in a measurable form. `G`: the form; `P`: the specification; `h`: the person;
-`g`: the goal. The result is a function of the state. -/
+`g`: the goal. The result is a function of the state.
+
+* `X`, `D`, `H`, `Γ`: the states, the laws of waiting times, the players, the goals (implicit)
+* `[MeasurableSpace X]`, `[Countable S.E]`, `[Countable S.A]`: the measurable sets of `X`; `S.E` is
+  countable; `S.A` is countable
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `G`: the game form in measurable form
+* `P`: an element of `PowerSpec S X D H Γ`
+* `h`: a player
+* `g`: a goal -/
 noncomputable def powerCap (h : H) (g : Γ) : X → ℝ :=
   G.gac (G.weight P.discH) (P.aim h g) (P.target h g) (P.capEnd h g)
 
 variable [Fintype H]
 
 /-- the powerlessness `V` of long-term power in a measurable form (`powerLow_eq` is its recursion).
-`G`: the form; `P`: the specification. The result is a function of the state. -/
+`G`: the form; `P`: the specification. The result is a function of the state.
+
+* `X`, `D`, `H`, `Γ`: the states, the laws of waiting times, the players, the goals (implicit)
+* `[MeasurableSpace X]`, `[Countable S.E]`, `[Countable S.A]`, `[Fintype H]`: the measurable sets of
+  `X`; `S.E` is countable; `S.A` is countable; `H` is finite
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `G`: the game form in measurable form
+* `P`: an element of `PowerSpec S X D H Γ` -/
 noncomputable def powerLow : X → ℝ :=
   G.linValue (fun _ => 1) P.play (P.stayOf (G.powerCap P) (G.weight P.discR)) (G.weight P.discR)
     P.lowEnd
 
 /-- long-term power in a measurable form, `−(1/η) log₂ V`. `G`: the form; `P`: the specification;
-`x`: the state. The result is a real, in bits. -/
+`x`: the state. The result is a real, in bits.
+
+* `X`, `D`, `H`, `Γ`: the states, the laws of waiting times, the players, the goals (implicit)
+* `[MeasurableSpace X]`, `[Countable S.E]`, `[Countable S.A]`, `[Fintype H]`: the measurable sets of
+  `X`; `S.E` is countable; `S.A` is countable; `H` is finite
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `G`: the game form in measurable form
+* `P`: an element of `PowerSpec S X D H Γ`
+* `x`: a state -/
 noncomputable def powerLong (x : X) : ℝ := levelL P.η (G.powerLow P x)
 
 open Classical in
 /-- **the recursion of long-term power** in a measurable form with the rank law. `hG`: the rank law;
 `hσ`: the behaviour plays menu actions only; `hr`: the rank is measurable; `x`: the state. The
 result is `V(x) = E[κ (1 − w) 2^(−η P(x)) + w V(x′)]` before the end, and `V(x) = lowEnd x` at the
-end. -/
+end.
+
+* `X`, `D`, `H`, `Γ`: the states, the laws of waiting times, the players, the goals (implicit)
+* `[MeasurableSpace X]`, `[Countable S.E]`, `[Countable S.A]`, `[Fintype H]`,
+  `[ProbabilityTheory.IsSFiniteKernel G.landKernel]`: the measurable sets of `X`; `S.E` is
+  countable; `S.A` is countable; `H` is finite; the kernel is a sum of finite ones
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `G`: the game form in measurable form
+* `P`: an element of `PowerSpec S X D H Γ`
+* `x`: a state
+* `hG`, `hσ`, `hr`: `G.RankLaw`; `G.OnMenu P.play`; `Measurable G.rank` -/
 theorem powerLow_eq [IsSFiniteKernel G.landKernel] (hG : G.RankLaw) (hσ : G.OnMenu P.play)
     (hr : Measurable G.rank) (x : X) :
     G.powerLow P x = (if G.IsTerminal x then P.lowEnd x else 0) +
@@ -165,7 +257,19 @@ omit [Fintype H] in
 /-- a linear value reads its three functions of moves at almost every move only. `hG`: the rank law;
 `σ`, `hσ`: a policy that plays menu actions only; `hr`: the rank is measurable; `h`: the weights
 `w`, `w'`, the contributions `cm`, `cm'` and the factors `κ`, `κ'` agree at almost every move;
-`cont`: the values at the end. The result is the equality of the two values. -/
+`cont`: the values at the end. The result is the equality of the two values.
+
+* `X`, `D`: the states, the laws of waiting times (implicit)
+* `[MeasurableSpace X]`, `[Countable S.E]`, `[Countable S.A]`, `[ProbabilityTheory.IsSFiniteKernel
+  G.landKernel]`: the measurable sets of `X`; `S.E` is countable; `S.A` is countable; the kernel is
+  a sum of finite ones
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `G`: the game form in measurable form
+* `σ`: the policy (implicit)
+* `w`, `w'`, `cm`, `cm'`, `κ`, `κ'`: a number for each move (implicit)
+* `cont`: a number for each state
+* `hG`, `hσ`, `hr`: `G.RankLaw`; `G.OnMenu σ`; `Measurable G.rank`
+* `h`: `∀ (x : X), ∀ᵐ (m : Move S X) ∂(G.moveLaw σ) x, w m = w' m ∧ cm m = cm' m ∧ κ m = κ' m` -/
 theorem linValue_congr_ae [IsSFiniteKernel G.landKernel] (hG : G.RankLaw) {σ : StatePolicy S X ℝ}
     (hσ : G.OnMenu σ) (hr : Measurable G.rank) {w w' cm cm' κ κ' : Move S X → ℝ}
     (h : ∀ x, ∀ᵐ m ∂(G.moveLaw σ x), w m = w' m ∧ cm m = cm' m ∧ κ m = κ' m) (cont : X → ℝ) :
@@ -178,7 +282,16 @@ theorem linValue_congr_ae [IsSFiniteKernel G.landKernel] (hG : G.RankLaw) {σ : 
 
 omit [Fintype H] in
 /-- the law of the path does not read the laws of the waits. `f`: a map of the laws; `σ`: a policy;
-`n`: the number of moves. The result is the equality of the two kernels. -/
+`n`: the number of moves. The result is the equality of the two kernels.
+
+* `X`, `D`, `D'`, `n`: the states, the laws of waiting times, the second type of laws, the number of
+  events
+* `[MeasurableSpace X]`, `[Countable S.E]`, `[Countable S.A]`: the measurable sets of `X`; `S.E` is
+  countable; `S.A` is countable
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `G`: the game form in measurable form
+* `f`: a map of the durations
+* `σ`: the policy -/
 theorem pathLaw_mapLaw {D' : Type} (f : D → D') (σ : StatePolicy S X ℝ) (n : ℕ) :
     (G.mapLaw f).pathLaw σ n = G.pathLaw σ n := by
   induction n with
@@ -192,7 +305,17 @@ end KernelForm
 /-- **A finite form and a measurable form agree**: on the end, the laws of one move and of paths,
 the linear values and all power quantities. Parameters: `G`: the finite form; `K`: the measurable
 form; `P`, `Q`: what the power quantities of `G` and of `K` read (they may differ in the discounts,
-which are functions of different types of laws). -/
+which are functions of different types of laws).
+
+* `X`, `D`, `D'`, `H`, `Γ`: the states, the laws of waiting times, the second type of laws, the
+  players, the goals (implicit)
+* `[MeasurableSpace X]`, `[Countable S.E]`, `[Countable S.A]`, `[Fintype H]`: the measurable sets of
+  `X`; `S.E` is countable; `S.A` is countable; `H` is finite
+* `S`: the signature: who moves at an event, and with which actions (implicit)
+* `G`: the game form
+* `K`: an element of `KernelForm S X D'`
+* `P`: an element of `PowerSpec S X D H Γ`
+* `Q`: an element of `PowerSpec S X D' H Γ` -/
 structure Agreement {S : GameSig} {X D D' H Γ : Type} [MeasurableSpace X] [Countable S.E]
     [Countable S.A] [Fintype H] (G : EventGameForm S X ℝ D) (K : KernelForm S X D')
     (P : PowerSpec S X D H Γ) (Q : PowerSpec S X D' H Γ) : Prop where
@@ -228,6 +351,12 @@ variable {S : GameSig} {X D H Γ : Type} [MeasurableSpace X] [DiscreteMeasurable
 /-- **The theorem of agreement** (plan task 7.2): a well-formed finite form over ℝ on countably many
 states agrees with its image `G.toKernelForm`, for every specification of the power quantities.
 
+* `[MeasurableSpace X]`, `[DiscreteMeasurableSpace X]`, `[Countable X]`, `[Countable S.E]`,
+  `[Countable S.A]`, `[Fintype H]`, `[WaitWF D]`: the measurable sets of `X`; every set in `X` is
+  measurable; `X` is countable; `S.E` is countable; `S.A` is countable; `H` is finite; the laws of
+  waits of `D`
+* `G`: the game form (implicit)
+* `hA`, `hσ`: `∀ (h : H) (g : Γ), (P.aim h g).IsPolicyAtDraws G`; `P.play.IsPolicyAtDraws G`
 * `S`, `X`, `D`, `H`, `Γ`: the signature, the states, the laws of waits, the people, the goals
 * `hG`: `G` is well formed
 * `P`: the specification; `hA`, `hσ`: its behaviours are policies of `G`
@@ -259,13 +388,18 @@ theorem agreement [WaitWF D] {G : EventGameForm S X ℝ D} (hG : G.WF) (P : Powe
 
 open Classical in
 /-- a law of the finite family as a probability measure on `ℝ≥0`; a law that is not well formed
-becomes no wait. `l`: the law. The result is a probability measure. -/
+becomes no wait. `l`: the law. The result is a probability measure.
+
+* `l`: an element of `WaitLaw ℝ` -/
 noncomputable def WaitLaw.toProb (l : WaitLaw ℝ) : ProbabilityMeasure ℝ≥0 :=
   if h : l.WF then ⟨l.toMeasure, WaitLaw.isProbabilityMeasure_toMeasure h⟩ else NoWait.noWait
 
 omit [Countable S.E] [Countable S.A] [Fintype H] in
 /-- a well-formed law keeps its measure. `h`: the law `l` is well formed. The result is the equality
-of the measures. -/
+of the measures.
+
+* `l`: an element of `WaitLaw ℝ`
+* `h`: `l.WF` -/
 theorem WaitLaw.toProb_coe {l : WaitLaw ℝ} (h : l.WF) : (l.toProb : Measure ℝ≥0) = l.toMeasure := by
   exact congrArg (fun μ : ProbabilityMeasure ℝ≥0 => (μ : Measure ℝ≥0)) (dite_eq_left h)
 
@@ -274,6 +408,14 @@ whose waits are laws of the finite family, discounted by their standard weights 
 (the capabilities) and `ωR` (long-term power), agrees with the measurable form in which every wait
 is a probability measure `μ` on `ℝ≥0`, discounted by `∫ e^(−ω t) dμ(t)`.
 
+* `[MeasurableSpace X]`, `[DiscreteMeasurableSpace X]`, `[Countable X]`, `[Countable S.E]`,
+  `[Countable S.A]`, `[Fintype H]`: the measurable sets of `X`; every set in `X` is measurable; `X`
+  is countable; `S.E` is countable; `S.A` is countable; `H` is finite
+* `G`: the game form (implicit)
+* `ωH`, `ωR`: a number (implicit)
+* `hA`, `hσ`: `∀ (h : H) (g : Γ), (P.aim h g).IsPolicyAtDraws G`; `P.play.IsPolicyAtDraws G`
+* `hcut`: `∀ (m : Move S X), G.IsMove m → ∀ (ps : List (WaitPiece ℝ)), FinDist.Charges (G.hold
+  (WaitLaw ℝ) m) ps → ∀ (Λ d s : ℝ), WaitPiece.cut Λ d s ∈ ps → s = Real.exp (-(Λ * d))`
 * `S`, `X`, `H`, `Γ`: the signature, the states, the people, the goals
 * `hG`: `G` is well formed; `hcut`: at the moves of `G` every cut piece `cut Λ d s` of a charged
   sequence has the survival probability `s = e^(−Λ d)`

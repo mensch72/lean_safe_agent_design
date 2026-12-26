@@ -73,6 +73,8 @@ variable (D : Proposal n St Ar Ah Γ Θ)
 
 /-- **The data for one of the principals.**
 
+* `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the states, the robot's actions, the humans' actions, the goals
+  of the humans, the types that the principal may have, the number of humans (implicit)
 * `D`: the common data; those about its principal are not used
 * `P`: the person
 
@@ -89,6 +91,8 @@ def serving (P : Served n St Γ Θ) : Proposal n St Ar Ah Γ Θ :=
 /-- **What an action is worth for one person**, `x_i(s,a) = α_i Q_i(s,a) − β_i (y_i(s) −
 G_i(s,a))⁺`.
 
+* `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the states, the robot's actions, the humans' actions, the goals
+  of the humans, the types that the principal may have, the number of humans (implicit)
 * `D`, `P`: the common data and the person
 * `π`: the robot's policy; only its later choices are read
 * `s`, `a`: the state and the action
@@ -109,6 +113,8 @@ def Strengths.common (b : Strengths) : Strengths := { b with alpha := 0, aspire 
 
 /-- **The strengths of the rule that serves one person alone.**
 
+* `St`, `Γ`, `Θ`, `n`: the states, the names of the goals that the principal may have at present,
+  the types that the principal may have, the number of moves (implicit)
 * `b`: the strengths of the restraints
 * `P`: the person
 
@@ -122,6 +128,9 @@ variable (D : Proposal n St Ar Ah Γ Θ)
 
 /-- **One number for all principals**: `π(a|s) ∝ exp(W(x_1, …, x_k) − cost(s,a))`.
 
+* `I`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the principals, the states, the robot's actions, the humans'
+  actions, the goals of the humans, the types that the principal may have, the number of humans
+  (implicit)
 * `D`: the common data
 * `W`: how the numbers of the persons are put together
 * `P`: the persons
@@ -135,6 +144,8 @@ def ServesAll (W : (I → ℝ) → ℝ) (P : I → Served n St Γ Θ) (b : Stren
 
 /-- **What the rule for one person alone gives at a state**, if the robot later goes on with `π`.
 
+* `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the states, the robot's actions, the humans' actions, the goals
+  of the humans, the types that the principal may have, the number of humans (implicit)
 * `D`, `P`: the common data and the person
 * `b`, `v`: the strengths of the restraints, and the versions
 * `π`: the robot's later behaviour
@@ -148,6 +159,10 @@ noncomputable def ownLaw (P : Served n St Γ Θ) (b : Strengths) (v : Versions S
 
 /-- **A lottery between the principals**: `π(a|s) = ∑_i w_i π_i(a|s)`.
 
+* `I`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the principals, the states, the robot's actions, the humans'
+  actions, the goals of the humans, the types that the principal may have, the number of humans
+  (implicit)
+* `[Fintype I]`: `I` is finite
 * `D`: the common data
 * `w`: the chance of each person
 * `P`: the persons
@@ -166,6 +181,8 @@ variable {D}
 
 /-- the score for one person is the worth of the action less the cost of the restraints.
 
+* `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the states, the robot's actions, the humans' actions, the goals
+  of the humans, the types that the principal may have, the number of humans (implicit)
 * `D`, `P`, `b`, `v`, `π`, `s`, `a`: as in `Proposal.ownLaw`
 
 The result is the equation. -/
@@ -185,6 +202,8 @@ theorem score_serving (P : Served n St Γ Θ) (b : Strengths) (v : Versions St A
 
 /-- the score without assistance and without a goal is minus the cost of the restraints.
 
+* `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the states, the robot's actions, the humans' actions, the goals
+  of the humans, the types that the principal may have, the number of humans (implicit)
 * `D`, `b`, `v`, `π`, `s`, `a`: as in `Proposal.ownLaw`
 
 The result is the equation. -/
@@ -200,6 +219,8 @@ theorem score_common (b : Strengths) (v : Versions St Ar) (π : St → FinDist �
 
 /-- the data for one of the principals obey their laws.
 
+* `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the states, the robot's actions, the humans' actions, the goals
+  of the humans, the types that the principal may have, the number of humans (implicit)
 * `D`, `hD`: the common data and their laws
 * `P`, `hP`: the person; their present goal is one of their goals
 
@@ -217,6 +238,8 @@ theorem serving_ok (hD : D.Ok) {P : Served n St Γ Θ}
 
 /-- **What an action is worth for one person** reads later choices only.
 
+* `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the states, the robot's actions, the humans' actions, the goals
+  of the humans, the types that the principal may have, the number of humans (implicit)
 * `D`, `hD`, `P`, `hP`: as in `Proposal.serving_ok`
 
 The result is `CostLater`. -/
@@ -234,6 +257,10 @@ theorem worth_later (hD : D.Ok) {P : Served n St Γ Θ}
 
 /-- **With one number for all principals exactly one behaviour follows the rule.**
 
+* `I`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the principals, the states, the robot's actions, the humans'
+  actions, the goals of the humans, the types that the principal may have, the number of humans
+  (implicit)
+* `[DecidableEq St]`: equality in `St` can be decided
 * `D`, `hD`: the common data and their laws
 * `W`: how the numbers of the persons are put together, any function
 * `P`, `hP`: the persons; the present goal of each is one of their goals
@@ -255,6 +282,8 @@ theorem serves_exactly_one [DecidableEq St] (hD : D.Ok) (W : (I → ℝ) → ℝ
 /-- the rule for one person alone gives every action a positive probability, and the probabilities
 of a menu add up to 1.
 
+* `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the states, the robot's actions, the humans' actions, the goals
+  of the humans, the types that the principal may have, the number of humans (implicit)
 * `D`, `P`, `b`, `v`, `π`, `s`: as in `Proposal.ownLaw`
 * `hl`: the menu is not empty
 
@@ -275,6 +304,10 @@ def noStrengths : Strengths := ⟨0, 0, fun _ => 0, 0, 0⟩
 
 /-- the lottery as a rule with one further cost: minus the logarithm of the probability it gives.
 
+* `I`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the principals, the states, the robot's actions, the humans'
+  actions, the goals of the humans, the types that the principal may have, the number of humans
+  (implicit)
+* `[Fintype I]`: `I` is finite
 * `D`, `hD`: the common data and their laws
 * `w`, `hw`, `h1`: the chances, not negative and with sum 1
 * `P`, `b`, `v`: the persons, the strengths of the restraints, and the versions
@@ -317,6 +350,10 @@ theorem lot_iff [Fintype I] (hD : D.Ok) {w : I → ℝ} (hw : ∀ i, 0 ≤ w i) 
 
 /-- **With a lottery between the principals exactly one behaviour follows the rule.**
 
+* `I`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the principals, the states, the robot's actions, the humans'
+  actions, the goals of the humans, the types that the principal may have, the number of humans
+  (implicit)
+* `[Fintype I]`, `[DecidableEq St]`: `I` is finite; equality in `St` can be decided
 * `D`, `hD`: the common data and their laws
 * `w`, `hw`, `h1`: the chances, not negative and with sum 1
 * `P`, `hP`, `b`, `v`, `hv`, `hr`, `hm`: as in `Proposal.serves_exactly_one`
@@ -346,6 +383,7 @@ theorem lot_exactly_one [Fintype I] [DecidableEq St] (hD : D.Ok) {w : I → ℝ}
 /-- **One soft choice**: if some action costs nothing, and no other action is worth more than `C`
 more, the cost is on average at most `C + log N`.
 
+* `Ar`: the robot's actions (implicit)
 * `l`, `hn`: a menu in which no action is listed twice
 * `g`, `x`: what each action is worth, and what it costs
 * `a`, `ha`, `hx`: an action of the menu that costs nothing
@@ -381,6 +419,8 @@ theorem soft_cost_le {l : List Ar} (hn : l.Nodup) (g x : Ar → ℝ) {a : Ar} (h
 
 /-- the mean under the policy of a behaviour is the mean over the menu.
 
+* `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the states, the robot's actions, the humans' actions, the goals
+  of the humans, the types that the principal may have, the number of humans (implicit)
 * `D`, `p`: the data and the behaviour
 * `s`, `hs`: a state that is not terminal
 * `f`: a number for each action
@@ -396,6 +436,9 @@ theorem policy_expect (p : St → Ar → ℝ) {s : St} (hs : D.model.terminal s 
 
 /-- **One choice with one number for all**: the restraints cost on average at most `C + log N`.
 
+* `I`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the principals, the states, the robot's actions, the humans'
+  actions, the goals of the humans, the types that the principal may have, the number of humans
+  (implicit)
 * `D`, `hD`: the common data and their laws
 * `W`, `P`, `b`, `v`, `p`, `hp`: a behaviour that serves all with one number
 * `s`, `hs`: a state that is not terminal
@@ -427,6 +470,8 @@ theorem serves_cost_le (hD : D.Ok) {W : (I → ℝ) → ℝ} {P : I → Served n
 /-- **The bound for the sum**: if no value is more than `C_i` greater for person `i`, the sum is not
 more than `∑_i C_i` greater.
 
+* `I`: the principals (implicit)
+* `[Fintype I]`: `I` is finite
 * `x`, `y`: the values of two actions
 * `C`, `h`: the bounds
 
@@ -439,6 +484,8 @@ theorem sum_le_add [Fintype I] {x y C : I → ℝ} (h : ∀ i, y i ≤ x i + C i
 /-- **The bound for the worst off first**: if no value is more than `C` greater for anybody, the
 mean is not more than `C` greater.
 
+* `I`: the principals (implicit)
+* `[Fintype I]`, `[Nonempty I]`: `I` is finite; `I` is not empty
 * `ω`, `hω`: the numbers of humans, all positive
 * `ξ`, `hξ`: the exponent, positive
 * `x`, `y`: the values of two actions
@@ -461,6 +508,10 @@ theorem worst_le_add [Fintype I] [Nonempty I] {ω : I → ℝ} (hω : ∀ i, 0 <
 
 /-- **One choice of a lottery**: the restraints cost on average at most `∑_i w_i C_i + log N`.
 
+* `I`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the principals, the states, the robot's actions, the humans'
+  actions, the goals of the humans, the types that the principal may have, the number of humans
+  (implicit)
+* `[Fintype I]`: `I` is finite
 * `D`, `hD`: the common data and their laws
 * `w`, `hw`, `h1`: the chances, not negative and with sum 1
 * `P`, `b`, `v`, `p`, `hp`: a behaviour that serves by lot
@@ -502,6 +553,8 @@ theorem lot_cost_le [Fintype I] (hD : D.Ok) {w : I → ℝ} (hw : ∀ i, 0 ≤ w
 /-- **A play**: if the cost of a choice is on average at most `C`, every number whose rise costs at
 least `K` a unit rises on average by at most `C/K` a choice.
 
+* `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the states, the robot's actions, the humans' actions, the goals
+  of the humans, the types that the principal may have, the number of humans (implicit)
 * `D`, `hD`: the data and their laws
 * `p`, `hp`: a behaviour with a law on the menu at every state that is not terminal
 * `x`, `C`, `hC`, `hx`: what an action costs, and the bound of its mean
@@ -547,6 +600,9 @@ theorem play_charged (hD : D.Ok) {p : St → Ar → ℝ}
 
 /-- **Several principals as one**, whose gain is the weighted sum of theirs.
 
+* `I`, `St`, `Γ`, `Θ`, `n`: the principals, the states, the names of the goals that the principal
+  may have at present, the types that the principal may have, the number of moves (implicit)
+* `[Fintype I]`: `I` is finite
 * `P`: the persons
 * `r`: the discount factor of all of them
 * `P₀`: a person from whom the data on a present goal are taken; they do not matter, because no goal
@@ -563,6 +619,8 @@ def asOne [Fintype I] (P : I → Served n St Γ Θ) (r : ℝ) (P₀ : Served n S
 
 /-- the mean of a weighted sum is the weighted sum of the means.
 
+* `I`, `α`: the principals, the points (implicit)
+* `[Fintype I]`: `I` is finite
 * `d`: the law
 * `c`, `f`: the weights and the functions
 
@@ -574,6 +632,10 @@ theorem expect_weighted [Fintype I] {α : Type} (d : FinDist ℝ α) (c : I → 
 
 /-- the utility still to come of several principals as one is the weighted sum of theirs.
 
+* `I`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the principals, the states, the robot's actions, the humans'
+  actions, the goals of the humans, the types that the principal may have, the number of humans
+  (implicit)
+* `[Fintype I]`: `I` is finite
 * `D`: the common data
 * `P`, `r`, `hr`, `P₀`: the persons, who have one discount factor, and as in `Proposal.asOne`
 * `π`, `θ`, `s`: the robot's policy, the type and the state
@@ -610,6 +672,10 @@ theorem utility_asOne [Fintype I] (P : I → Served n St Γ Θ) {r : ℝ} (hr : 
 sum of what an action is worth for each of them is what it is worth for the one principal whose gain
 is the weighted sum of theirs.
 
+* `I`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the principals, the states, the robot's actions, the humans'
+  actions, the goals of the humans, the types that the principal may have, the number of humans
+  (implicit)
+* `[Fintype I]`: `I` is finite
 * `D`: the common data
 * `P`, `r`, `hr`, `P₀`: as in `Proposal.utility_asOne`
 * `h0`: no shortfall of a goal costs anything
@@ -644,6 +710,10 @@ theorem sum_one_principal [Fintype I] (P : I → Served n St Γ Θ) {r : ℝ}
 /-- **With the sum the rule for several principals is the rule for one**, if they have one discount
 factor and no goal counts.
 
+* `I`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `n`: the principals, the states, the robot's actions, the humans'
+  actions, the goals of the humans, the types that the principal may have, the number of humans
+  (implicit)
+* `[Fintype I]`: `I` is finite
 * `D`: the common data
 * `P`, `r`, `hr`, `P₀`, `h0`: as in `Proposal.sum_one_principal`
 * `b`, `v`, `p`: the strengths of the restraints, the versions and a behaviour

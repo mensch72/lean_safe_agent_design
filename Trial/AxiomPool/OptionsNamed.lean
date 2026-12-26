@@ -60,6 +60,7 @@ variable {Ω : Type} [Fintype Ω]
 /-- **the same acts give the same power**: `AxiomMenuOnly` in the reading in which acts keep their
 names. The acts of the two menus correspond one to one, and those that correspond have the same law.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -71,6 +72,7 @@ def AxiomSameActs (X : Menu Ω → ℝ) : Prop := ∀ (M L : Menu Ω) (e : M.Opt
 /-- **more acts do not give less power**: `AxiomMoreOptions` in the reading in which acts keep their
 names. Different acts of the first menu are different acts of the second, with the same laws.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -95,6 +97,7 @@ def AxiomCoinPicks (X : MenuMetric) : Prop := ∀ (Ω : Type) [Fintype Ω] (w t 
 /-- **if the laws of the acts change little, power changes little**: `AxiomCloseMenus` in the
 reading in which acts keep their names.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -108,6 +111,7 @@ def AxiomCloseActs (X : Menu Ω → ℝ) : Prop := ∀ M : Menu Ω, M.Ok → ∀
 /-- **a move of chance before the choice does not change whether more acts give more power**:
 `AxiomChanceInclusion` in the reading in which acts keep their names.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -120,6 +124,7 @@ def AxiomChanceMoreActs (X : Menu Ω → ℝ) : Prop := ∀ (M L K : Menu Ω) (f
 
 /-- **the menu with some of the acts.**
 
+* `hS`: `S.Nonempty`
 * `Ω`: the outcomes (implicit)
 * `M`: the menu
 * `S`: the acts that stay, with `hS`: at least one
@@ -132,6 +137,7 @@ def Menu.part {Ω : Type} (M : Menu Ω) (S : Finset M.Opt) (hS : S.Nonempty) : M
 /-- **acts can overlap**: `AxiomOverlap` in the reading in which acts keep their names. The two
 menus are parts of one menu, so that an act that both have is counted once.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `Ω`: the outcomes (implicit), finitely many
 * `X`: the metric of menus
 
@@ -145,6 +151,8 @@ def AxiomOverlapActs (X : Menu Ω → ℝ) : Prop := ∀ (M : Menu Ω) [Decidabl
 
 /-- **the readings with names follow from the literal ones**, for every metric.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `X`: the metric
 
 The result is a conjunction of implications; the second and the third are between the new axioms
@@ -183,6 +191,7 @@ omit [Fintype Ω] in
 /-- sums over the options of a menu with one option, of two menus together, and after a move of
 chance.
 
+* `Ω`: the outcomes (implicit)
 * `p`: the law of the one option
 * `M`, `L`: the two menus
 * `c`: the probability of the first menu
@@ -200,6 +209,10 @@ theorem sum_laws (p : Ω → ℝ) (M L : Menu Ω) (c : ℝ) (f : (Ω → ℝ) �
 
 /-- **the note's metric reads the sum of the shares of the acts.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`, `hM`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y`; `M.Ok`
+* `hL`: `L.Ok`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: not negative
@@ -221,6 +234,10 @@ theorem acts_value {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ y, 0 <
 
 /-- without a choice the two readings of the goals agree.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `t`: a number for each outcome (implicit)
+* `ht`, `hp`: `∀ (y : Ω), 0 ≤ t y`; `(Pool.Menu.single p).Ok`
 * `ζ`: the exponent
 * `w`: the volumes, `t`: the discount factors, with `ht`: not negative
 * `p`: the law of the only option, with `hp`: a probability law
@@ -239,6 +256,10 @@ theorem acts_single (ζ : ℝ) (w : Ω → ℝ) {t : Ω → ℝ} (ht : ∀ y, 0 
 
 /-- **every further act gives more power**, also one with the same law as another act.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`, `hM`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y`; `M.Ok`
+* `hp`: `(Pool.Menu.single p).Ok`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: positive
@@ -260,6 +281,9 @@ option that does not help never helps (since every further act helps, there is n
 menus of sure options count attributes; equal sure outcomes give equal power; names of landings do
 not count.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y ∧ t y ≤ 1`
 * `ζ`, `w`: as in `acts_add_lt`
 * `t`: the discount factors, with `ht`: positive and at most 1
 
@@ -305,6 +329,8 @@ theorem acts_met {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ y, 0 < w
 /-- **nine axioms fail as they stand, since a copy of an act is a second act.** They read a menu as
 a set of laws, or as the greatest chances of the landings.
 
+* `[Fintype Ω]`, `[Nonempty Ω]`: `Ω` is finite; `Ω` is not empty
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y`
 * `Ω`: the landings, at least one
 * `ζ`, `w`, `t`: as in `acts_add_lt`
 
@@ -348,6 +374,10 @@ theorem acts_count_copies [Nonempty Ω] {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → 
 
 /-- the share of an act changes continuously with its law.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `t`: a number for each outcome
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, `t`: the discount factors
 
@@ -361,6 +391,8 @@ all landings equally far in time. They are: no choice is worth the same whatever
 is least power; options further apart give no less power; and chance before the choice keeps the
 order of a menu and a part of it, where the part may have copies.
 
+* `[Fintype Ω]`, `[Nontrivial Ω]`: `Ω` is finite; `Ω` has at least two elements
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y ∧ t y ≤ 1`
 * `Ω`: the landings, at least two
 * `ζ`, `w`, `t`: as in `acts_met`
 
@@ -466,6 +498,8 @@ theorem acts_equal_iff [Nontrivial Ω] {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → �
 /-- a sum over some of the terms, all of them positive, is less than the whole sum unless it has all
 terms.
 
+* `[Fintype A]`, `[Fintype B]`: `A` is finite; `B` is finite
+* `hf`, `hg`: `Function.Injective f`; `∀ (b : B), 0 < g b`
 * `A`, `B`: the two index sets (implicit), finite
 * `f`: where the terms are, with `hf`: different places
 * `g`: the terms, with `hg`: positive
@@ -488,6 +522,9 @@ theorem sum_injective {A B : Type} [Fintype A] [Fintype B] {f : A → B} (hf : F
 
 /-- **both readings of the note's metric meet the six axioms with names.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y ∧ t y ≤ 1`
 * `ζ`, `w`, `t`: as in `acts_met`
 
 The result: five axioms for `noteActs`, the same five for `noteMenu`, and the one about a coin,

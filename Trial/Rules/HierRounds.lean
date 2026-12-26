@@ -41,6 +41,7 @@ noncomputable def Meas.listed {X Y : Type} (μ : Meas ℝ X) (g : X → Y) : Fin
 
 /-- The mean under the list is the mean under the law.
 
+* `X`, `Y`: the points, the points of the second kind (implicit)
 * `μ`, `g`: the law and the function
 * `f`: a function of the values
 
@@ -53,6 +54,7 @@ theorem Meas.expect_listed {X Y : Type} (μ : Meas ℝ X) (g : X → Y) (f : Y �
 
 /-- A value that the list names is the value of a point of the support.
 
+* `X`, `Y`: the points, the points of the second kind (implicit)
 * `μ`, `g`: the law and the function
 * `y`, `h`: a value with a weight that is not 0
 
@@ -65,6 +67,7 @@ theorem Meas.charges_listed {X Y : Type} {μ : Meas ℝ X} {g : X → Y} {y : Y}
 
 /-- The list of a probability is a probability.
 
+* `X`, `Y`: the points, the points of the second kind (implicit)
 * `μ`, `h`: a probability
 * `g`: the function
 
@@ -81,6 +84,7 @@ theorem Meas.isProb_listed {X Y : Type} {μ : Meas ℝ X} (h : Meas.IsProb μ) (
 
 /-- the least value over the image of a list.
 
+* `X`, `Y`: the points, the points of the second kind (implicit)
 * `f`, `g`, `l`: a function, another one, and the list
 
 The result is an equation. -/
@@ -92,6 +96,7 @@ theorem lmin_image {X Y : Type} (f : Y → ℝ) (g : X → Y) (l : List X) :
 
 /-- the greatest value over the image of a list.
 
+* `X`, `Y`: the points, the points of the second kind (implicit)
 * `f`, `g`, `l`: a function, another one, and the list
 
 The result is an equation. -/
@@ -109,6 +114,8 @@ variable (N : OpenHier H A Ar ι St) (R : Reactions ι St Ar C) (F : Finset (Sit
 
 /-- **A finite set of situations that a play does not leave.**
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
 * `N`: the hierarchy of models
 * `R`: what the humans may do
 * `F`: the set
@@ -133,6 +140,10 @@ variable {N R F}
 
 /-- **From each situation finitely many situations can be reached.**
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
 * `hN`, `hR`: the laws of the data and of what the humans may do
 * `s`: the situation
 
@@ -195,6 +206,7 @@ variable (N R F)
 open Classical in
 /-- **A situation as a state of the model in rounds.**
 
+* `ι`, `St`: the names of the models, the states of each model (implicit)
 * `F`: the finite set of situations
 * `x`: the present state; it stands in for situations outside the set, which are never reached
 * `s`: the situation
@@ -206,6 +218,8 @@ noncomputable def into (x : {s // s ∈ F}) (s : Sit ι St) : {s // s ∈ F} :=
 /-- **The robot's menu in rounds**: its actions where it chooses, and one entry without content
 where a hand-over is due.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the hierarchy of models
 * `s`: the situation
 
@@ -219,6 +233,8 @@ open Classical in
 /-- **The humans' menu in rounds**: what they may do where the robot chooses, and one entry without
 content where a hand-over is due. The humans count as one player.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
 * `N`: the hierarchy of models
 * `R`: what the humans may do
 * `s`: the situation
@@ -231,6 +247,8 @@ noncomputable def roundHuman (s : Sit ι St) : List (Option C) :=
 
 /-- **What the humans may do in rounds**, as lists with one entry, since they count as one player.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
 * `N`: the hierarchy of models
 * `may`: what the humans may do in each situation
 * `s`: the situation
@@ -243,6 +261,8 @@ noncomputable def roundMay (may : Sit ι St → List C) (s : Sit ι St) : List (
 
 /-- **The next state in rounds**: the result of the hand-over, or the landing of the move.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
 * `N`: the hierarchy of models
 * `R`: the laws of the moves
 * `F`: the finite set of situations
@@ -261,6 +281,8 @@ noncomputable def roundTrans (x : {s // s ∈ F}) (a : Option Ar) (as : List (Op
 /-- **A hierarchy of models as data in rounds.** Only the model and the harmful states matter here;
 the other parts, which the readings of the contribution to a harm do not use, are trivial.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
 * `N`: the hierarchy of models
 * `R`: what the humans may do
 * `F`: the finite set of situations
@@ -297,6 +319,8 @@ variable {N R F}
 
 /-- a situation of the set is itself as a state.
 
+* `ι`, `St`: the names of the models, the states of each model (implicit)
+* `F`: the finite set of situations (implicit)
 * `x`, `s`, `h`: the present state, and a situation of the set
 
 The result is an equation. -/
@@ -305,6 +329,10 @@ theorem into_mem (x : {s // s ∈ F}) {s : Sit ι St} (h : s ∈ F) : into F x s
 
 /-- the menus and the law of the next state where a hand-over is due.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
 * `s`, `μ`, `hμ`: the situation, and the law of the hand-over
 * `may`: what the humans may do
 
@@ -320,6 +348,10 @@ theorem round_hand {s : Sit ι St} {μ : Meas ℝ (Sit ι St)} (hμ : N.base.han
 open Classical in
 /-- the menus where no hand-over is due.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
 * `s`, `hs`: the situation
 * `may`: what the humans may do
 
@@ -335,6 +367,11 @@ theorem round_move {s : Sit ι St} (hs : N.base.hand s = none) (may : Sit ι St 
 
 /-- the law of the next state where a hand-over is due.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: the finite set of situations (implicit)
 * `x`, `μ`, `hμ`: the state, and the law of the hand-over
 * `a`, `as`: any entries
 
@@ -347,6 +384,11 @@ theorem roundTrans_hand {x : {s // s ∈ F}} {μ : Meas ℝ (Sit ι St)} (hμ : 
 
 /-- the law of the next state where the robot chooses.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: the finite set of situations (implicit)
 * `ix`, `up`, `h`, `hs`: the situation
 * `a`, `c`: the robot's action, and what the humans do
 
@@ -360,6 +402,11 @@ theorem roundTrans_move {ix : Σ i, St i} {up : Sit ι St} (h : ix :: up ∈ F)
 
 /-- **The mean after a hand-over** is the same in rounds.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: the finite set of situations (implicit)
 * `hF`: the set is not left
 * `hN`: the laws of the data
 * `x`, `μ`, `hμ`: the state, and the law of the hand-over
@@ -379,6 +426,11 @@ theorem expect_hand (hF : N.Closed R F) (hN : N.Ok) {x : {s // s ∈ F}} {μ : M
 
 /-- **The mean after a move** is the same in rounds.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: the finite set of situations (implicit)
 * `hF`: the set is not left
 * `hR`: the laws of what the humans may do
 * `x`, `hs`: a state where the robot chooses
@@ -404,6 +456,9 @@ theorem expect_move (hF : N.Closed R F) (hR : R.Ok N) {x : {s // s ∈ F}} (hs :
 
 /-- the three kinds of situations.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
 * `s`: the situation
 
 The result is a disjunction: a hand-over is due, the situation is at the edge, or the robot
@@ -421,6 +476,12 @@ variable {harmful : Sit ι St → Bool}
 
 /-- a state is terminal exactly at the edge.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: the finite set of situations (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
 * `x`: the state
 
 The result is a pair of implications. -/
@@ -441,6 +502,12 @@ theorem terminal_rounds (x : {s // s ∈ F}) :
 
 /-- where a hand-over is due or the robot chooses the state is not terminal.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: the finite set of situations (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
 * `x`, `h`: the state
 
 The result is an equation. -/
@@ -453,6 +520,12 @@ theorem rounds_go {x : {s // s ∈ F}} (h : (∃ μ, N.base.hand x.1 = some μ) 
 
 /-- a joint action in rounds is a list with one entry of the humans' menu.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: the finite set of situations (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
 * `x`, `as`: the state and the list
 
 The result is an equivalence. -/
@@ -471,6 +544,12 @@ theorem joint_rounds (x : {s // s ∈ F}) (as : List (Option C)) :
 
 /-- **What the humans may do obeys the laws in rounds**, also if only a part of the list is taken.
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: the finite set of situations (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
 * `may`, `hm`: what they may do; where the robot chooses it is something, and all of it is on the
   list of `R`
 
@@ -498,6 +577,12 @@ theorem may_rounds {may : Sit ι St → List C}
 
 /-- **The model in rounds obeys the laws.**
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: the finite set of situations (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `hR`: the laws of what the humans may do
 * `hF`: the set is not left
@@ -589,6 +674,7 @@ theorem rounds_ok (hN : N.Ok) (hS : N.Sound) (hR : R.Ok N) (hF : N.Closed R F) :
 /-- **The number 1 at a harmful situation, and 0 at any other**: its mean at the end of the play is
 the chance of harm.
 
+* `ι`, `St`: the names of the models, the states of each model (implicit)
 * `harmful`: the harmful situations at the edge
 * `s`: the situation
 
@@ -598,6 +684,12 @@ noncomputable def atHarm (harmful : Sit ι St → Bool) (s : Sit ι St) : ℝ :=
 
 /-- **What the robot can guarantee is the same in rounds.**
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: the finite set of situations (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `hR`: the laws of what the humans may do
 * `hF`: the set is not left
@@ -642,6 +734,12 @@ theorem worst_rounds (hN : N.Ok) (hS : N.Sound) (hR : R.Ok N) (hF : N.Closed R F
 
 /-- **What the robot and the humans can reach together is the same in rounds.**
 
+* `H`, `A`, `Ar`, `C`, `ι`, `St`: the players, the players' actions, the robot's actions, what the
+  humans can do in one move, the names of the models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `R`: what the humans may do (implicit)
+* `F`: the finite set of situations (implicit)
+* `harmful`: the harmful situations at the edge (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `hR`: the laws of what the humans may do
 * `hF`: the set is not left

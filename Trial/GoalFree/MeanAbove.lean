@@ -31,6 +31,7 @@ variable {X : Situation → ℝ} {β b ρ : ℝ}
 
 /-- the number of options of a sure outcome that has a share of a volume.
 
+* `ha`, `hm`: `0 < a`; `0 < m`
 * `b`, `ρ`: the two numbers of the metric (implicit)
 * `a`: the volume (implicit), with `ha`: positive
 * `m`: the number by which it is divided (implicit), with `hm`: positive
@@ -54,6 +55,8 @@ theorem sureCount_one : sureCount b ρ 1 0 = 1 := by
 /-- **the sum for one level**, in closed form: the plans of the part stay below `2^e g` with
 `e = k − θ (1 − k)`, and the outcomes have the share `1 / (M 2^(θ (1 − k)))` of their volumes.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `g0`, `v0`, `M0`: `∀ (y : Ω), 0 < g y`; `∀ (y : Ω), 0 < v y`; `0 < M`
 * `Ω`: the outcomes, finitely many (implicit)
 * `b`, `ρ`: the two numbers of the metric (implicit)
 * `g`, `v`: the measure and the volumes (implicit), with `g0`, `v0`: positive
@@ -79,6 +82,9 @@ theorem level_sum {Ω : Type} [Fintype Ω] {g v : Ω → ℝ} (g0 : ∀ y, 0 < g
 
 /-- **the bound for one level does not depend on the level.**
 
+* `β`: a number (implicit)
+* `h0`, `h1`, `hb`, `θ0`: `0 < β`; `β < 1`; `0 ≤ b`; `0 < θ`
+* `hθ`, `C0`, `hQ`, `hk`: `θ * (1 - β) = (1 + b) * β`; `0 ≤ C`; `1 ≤ Q`; `0 ≤ k`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1
 * `b`: a number of the metric (implicit), with `hb`: not negative
 * `θ`: the exponent (implicit), with `θ0`: positive, `hθ`: `θ (1 − β) = (1 + b) β`
@@ -121,6 +127,8 @@ theorem level_term (h0 : 0 < β) (h1 : β < 1) (hb : 0 ≤ b) {θ : ℝ} (θ0 : 
 /-- **one comparison measure bounds the power, up to a constant and a power of the number of
 levels.**
 
+* `h`, `hm`, `h0`, `h1`: `GoalFree.SureForm X b ρ`; `GoalFree.AxiomSeenLotMean β X`; `0 < β`; `β <
+  1`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form, `hm`: after a seen
   lot the metric takes the mean of order `β`
 * `β`: the order (implicit), with `h0`, `h1`: between 0 and 1
@@ -255,6 +263,7 @@ theorem SureForm.exists_poly (h : SureForm X b ρ) (hm : AxiomSeenLotMean β X) 
 
 /-- a lower bound for a product over the rounds of `n` copies.
 
+* `h`: `∀ (y : S.Out), 1 ≤ a * g y`
 * `S`: the situation (implicit)
 * `a`: a number (implicit)
 * `g`: the factor of each outcome (implicit), with `h`: it is at least 1 after multiplication by `a`
@@ -278,6 +287,11 @@ theorem one_le_copiesProd {S : Situation} {a : ℝ} {g : S.Out → ℝ} (h : ∀
 
 /-- **one comparison measure bounds the power**: `2^X ≤ Q`, stated for the `β`-th powers.
 
+* `h`, `hm`, `h0`, `h1`: `GoalFree.SureForm X b ρ`; `GoalFree.AxiomSeenLotMean β X`; `0 < β`; `β <
+  1`
+* `hS`, `g0`: `S.Ok`; `∀ (y : S.Out), 0 < g y`
+* `hr`: `∀ (i : S.menu.Opt), GoalFree.ratioMean ((1 + b) * β / (1 - β)) (S.menu.law i) g ≤ 1`
+* `hQ`: `1 ≤ ∑ y, g y ^ (1 + b) * GoalFree.sureCount b ρ (S.vol y) (S.delay y)`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form, `hm`: after a seen
   lot the metric takes the mean of order `β`
 * `β`: the order (implicit), with `h0`, `h1`: between 0 and 1

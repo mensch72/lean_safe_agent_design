@@ -50,6 +50,7 @@ def EventGameForm.coarseGamma (G : EventGameForm S X K D) (σ : StatePolicy S X 
 
 /-- **the minimax likelihood `μ` of an outcome set in a coarse model**, state by state.
 
+* `[Semiring K]`, `[LinearOrder K]`: `K` is a semiring; `K` is linearly ordered
 * `S`, `X`, `K`, `D`, `G`, `σ`, `bad`, `R`: as in `EventGameForm.coarseGamma`
 * `group`: the group, which minimises
 * `others`: the other movers with open choices, among them the ambiguity agent, which maximise
@@ -64,6 +65,7 @@ variable [IsOrderedRing K] [WaitWF D] {G : EventGameForm S X K D} {σ : StatePol
 /-- **brackets for `γ` and `μ`**: with a lower and an upper reading of the unresolved steps both lie
 between the computed values, at every state and after every option.
 
+* `[Semiring K]`, `[LinearOrder K]`: `K` is a semiring; `K` is linearly ordered
 * `S`, `X`, `K`, `D`, `G`, `σ`, `bad`, `who`, `group`, `others`: as in the two definitions
 * `[IsOrderedRing K]`, `[WaitWF D]`: an ordered semiring; the well-formedness of the laws
 * `hG`, `hσ`: `G` is well formed and `σ` a policy at its draws
@@ -92,6 +94,8 @@ theorem coarse_gamma_mu_bracket (hG : G.WF) (hσ : σ.IsPolicyAtDraws G)
 /-- **`γ` is the least likelihood over the policies of the open movers**, where every draw is made
 from one state.
 
+* `[Semiring K]`, `[LinearOrder K]`, `[IsOrderedRing K]`, `[WaitWF D]`: `K` is a semiring; `K` is
+  linearly ordered; sums and products in `K` respect the order; the laws of waits of `D`
 * `S`, `X`, `K`, `D`, `G`, `σ`, `bad`, `who`, `R`: as in `EventGameForm.coarseGamma`
 * `hG`, `hone`, `hσ`, `hm`, `hR`: `G` is well formed, every draw is made from one state, `σ` is a
   policy at the draws, `R` is monotone and reads states of lower rank only
@@ -111,6 +115,7 @@ omit [LinearOrder K] [IsOrderedRing K] [WaitWF D] in
 /-- needed to compile: a policy at the draws in which some movers follow another policy at the draws
 is a policy at the draws.
 
+* `[Semiring K]`, `[PartialOrder K]`: `K` is a semiring; `K` is ordered
 * `S`, `X`, `K`, `D`, `G`: as in `EventGameForm.coarseGamma`; `[PartialOrder K]`: the order
 * `α`, `β`, `hα`, `hβ`: two policies at the draws of `G`
 * `g`: the movers that follow `β`
@@ -130,6 +135,8 @@ private theorem isPolicyAtDraws_updateGroup [PartialOrder K] {α β : StatePolic
 /-- **`μ` is the minimax likelihood over policies**: the least cap that some policy of the group
 holds against every policy of the others, where every draw is made from one state.
 
+* `[Semiring K]`, `[LinearOrder K]`, `[IsOrderedRing K]`, `[WaitWF D]`: `K` is a semiring; `K` is
+  linearly ordered; sums and products in `K` respect the order; the laws of waits of `D`
 * `S`, `X`, `K`, `D`, `G`, `σ`, `bad`, `group`, `others`, `R`: as in `EventGameForm.coarseMu`
 * `hG`, `hone`, `hσ`, `hm`, `hR`, `x`: as in `isLeast_coarseGamma`
 
@@ -291,6 +298,7 @@ theorem mix_mem {c : ℚ} (h1 : 1 / 4 ≤ c) (h2 : c ≤ 3 / 4) {v v' : St → �
 
 /-- a refinement inside the bracket lies between the two readings.
 
+* `h1`, `h2`, `h1'`, `h2'`: `1 / 4 ≤ c`; `c ≤ 3 / 4`; `1 / 4 ≤ c'`; `c' ≤ 3 / 4`
 * `c`, `c'`: the probabilities at `xa` and `xb`, each with its bounds between 1/4 and 3/4
 
 The result is the conjunction of the two orders of readings. -/

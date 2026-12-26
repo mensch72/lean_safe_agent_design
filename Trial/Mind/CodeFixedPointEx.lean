@@ -287,6 +287,7 @@ theorem levels_value (q : ℕ → ℚ) :
 horizon is less than 1**, whichever codes the players ascribe to each other, themselves included.
 This is the instance that meets the hypotheses of `fixedPoint_model_existsUnique`.
 
+* `[Fintype C]`: `C` is finite
 * `C`: the codes, finitely many
 * `other`: the code ascribed to the other player (any)
 * `g`, `lam`: the constant and the factor of each code
@@ -372,6 +373,7 @@ theorem self_noSolution :
 /-- **(fixed-point construction) a model that contains itself with several solutions**: a player who
 guesses the same as a player with the same model, `v = v`.
 
+* `c`: an element of `Unit`
 * `v`: any value
 
 The result is that `v` solves the equation of the inner values. -/

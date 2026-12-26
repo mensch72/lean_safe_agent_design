@@ -32,6 +32,8 @@ variable (N : OpenHier H A Ar ι St)
 
 /-- **A value that is computed backwards on a hierarchy of models, under a policy.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data; its hand-overs, its edge and its ranks are read
 * `edge`: the value at the edge
 * `step`: the value where the robot chooses: from the law of the robot's action there, the
@@ -49,6 +51,9 @@ variable {N}
 
 /-- **The value where a hand-over is due** is its mean over the situation that is handed over to.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
 * `hN`: the laws of the data
 * `edge`, `step`, `p`: as in `back`
 * `s`, `μ`, `hμ`: a situation where a hand-over is due, and its law
@@ -65,6 +70,9 @@ theorem back_hand (hN : N.Ok) (edge : Sit ι St → ℝ)
 
 /-- **The value at the edge** is the given one.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
 * `edge`, `step`, `p`: as in `back`
 * `s`, `hs`, `he`: a settled situation at the edge
 
@@ -78,6 +86,9 @@ theorem back_edge (edge : Sit ι St → ℝ) (step : (Ar → ℝ) → Sit ι St 
 
 /-- **The value where the robot chooses** is that of the step.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
 * `edge`, `step`, `p`: as in `back`
 * `s`, `hs`: a situation where the robot chooses
 
@@ -92,6 +103,9 @@ theorem back_move (edge : Sit ι St → ℝ) (step : (Ar → ℝ) → Sit ι St 
 
 /-- **The value reads the policy from now on only.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
 * `hN`: the laws of the data
 * `edge`, `step`: as in `back`
 * `p`, `p'`: two policies
@@ -123,6 +137,9 @@ theorem back_congr (hN : N.Ok) (edge : Sit ι St → ℝ)
 
 /-- The values at later situations are the same for policies that agree there.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
 * `hN`: the laws of the data
 * `edge`, `step`: as in `back`
 * `p`, `p'`: two policies
@@ -144,6 +161,9 @@ theorem back_later (hN : N.Ok) (edge : Sit ι St → ℝ)
 /-- **A value that is computed backwards is a level**, if its step is continuous in the law of the
 robot's action.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
 * `[DecidableEq (Sit ι St)]`: situations can be compared
 * `hN`: the laws of the data
 * `edge`, `step`: as in `back`
@@ -170,6 +190,7 @@ theorem isLevel_back [DecidableEq (Sit ι St)] (hN : N.Ok) (edge : Sit ι St →
 
 /-- **The mean over a move of the finest model** of a function of the duration and the landing.
 
+* `ι`, `St`: the names of the models, the states of each model (implicit)
 * `law`: for each model and state, the law of the duration and the landing
 * `f`: the function of the duration and the situation in which the move lands
 * the last argument: the situation; the empty chain gives 0
@@ -182,6 +203,8 @@ noncomputable def mean (law : (i : ι) → St i → Meas ℝ (ℝ × St i)) (f :
 
 /-- **A law of moves that lead to later situations.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `law`: for each model and state, the law of the duration and the landing
 * `s`: the situation
@@ -195,6 +218,9 @@ def Leads (N : OpenHier H A Ar ι St) (law : (i : ι) → St i → Meas ℝ (ℝ
 
 /-- **The mean over a move reads its function at later situations only.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
 * `law`: the law of the move
 * `f`, `g`: two functions of the duration and the landing
 * `s`, `hs`: a situation from which the move leads to later ones
@@ -210,6 +236,9 @@ theorem mean_congr {law : (i : ι) → St i → Meas ℝ (ℝ × St i)} {f g : �
 
 /-- **The moves of the robot's actions lead to later situations.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
 * `hN`: the laws of the data
 * `s`, `hs`: a situation where the robot chooses
 * `a`, `ha`: an action of its menu
@@ -223,6 +252,9 @@ theorem leads_move (hN : N.Ok) {s : Sit ι St} (hs : N.Moves s) {a : Ar}
 
 /-- **The value of an action of the note** is the level of the mean of `V_L` over its move.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`: the laws of the data
 * `p`: the policy

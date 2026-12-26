@@ -172,6 +172,8 @@ variable {D : Proposal n St Ar Ah Γ Θ} {b : Strengths} {v : Versions St Ar} {k
 
 /-- The policies of two behaviours agree at a state where the behaviours agree.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `p`, `p'`: the behaviours
 * `s`, `h`: a state; if it is not terminal, the behaviours agree there
@@ -186,6 +188,8 @@ theorem policy_congr {p p' : St → Ar → ℝ} {s : St}
 
 /-- **The later choices and the two levels determine the scores.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `b`: the strengths
 * `v`, `hv`: the versions, and what their measures read
@@ -215,6 +219,8 @@ theorem score_eq_of_levels (hD : D.Ok) (b : Strengths) (hv : v.Fits D) {s : St}
 
 /-- **The answer of the rule at a state** reads the later choices and the two levels only.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`, `b`, `v`, `hv`, `s`, `hs`: as in `score_eq_of_levels`
 * `p`, `p'`, `hp`, `hp'`: two behaviours
 * `h`: they agree at every state of lower rank that is not terminal
@@ -247,6 +253,8 @@ theorem answer_eq (hD : D.Ok) (b : Strengths) (hv : v.Fits D) {s : St}
 state all states of lower rank, and let a behaviour follow the rule at the states of the set. Then
 some behaviour follows the rule everywhere and agrees with it on the set.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `[Finite St]`, `[Finite Ar]`: finitely many states and robot actions
 * `D`, `hD`: the data and their laws
 * `b`, `hb`: the strengths; the strength of the restraint of power is continuous
@@ -292,6 +300,8 @@ theorem obeys_extend [Finite St] [Finite Ar] (hD : D.Ok) (hb : Continuous b.powe
 
 /-- A behaviour follows the rule or not, whatever it says at terminal states.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `b`, `v`: the data, the strengths and the versions
 * `p`, `p'`: two behaviours
 * `h`: they agree at every state that is not terminal
@@ -308,6 +318,8 @@ theorem obeys_congr {p p' : St → Ar → ℝ} (h : ∀ s, D.model.terminal s = 
 
 /-- **There is a best solution with given later choices.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `[Finite St]`, `[Finite Ar]`, `D`, `hD`, `b`, `hb`, `v`, `hv`: as in `obeys_extend`
 * `k`, `hk`: the pick and its laws
 * `p₀`, `h₀`: a behaviour that follows the rule
@@ -405,6 +417,8 @@ theorem best_exists [Finite St] [Finite Ar] (hD : D.Ok) (hb : Continuous b.power
 
 /-- **Being the best solution at a state** depends on the behaviour from this state on only.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `b`, `v`, `k`: the strengths, the versions and the pick
 * `hr`, `hm`: the reference and the level read the present choice and later ones only
@@ -433,6 +447,8 @@ theorem BestAt.congr (hD : D.Ok) (hr : D.FromNow v.ref) (hm : D.FromNow v.cap)
 /-- **Exactly one behaviour follows the proposed rule and is picked.** So the rule with own levels
 becomes definite with one more sentence.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `[Finite St]`, `[Finite Ar]`: finitely many states and robot actions
 * `D`, `hD`: the data and their laws
 * `b`, `hb`: the strengths; the strength of the restraint of power is continuous in the reference
@@ -521,6 +537,9 @@ theorem picked_exactly_one [Finite St] [Finite Ar] (hD : D.Ok) (hb : Continuous 
 
 /-- **The own levels read the present choice and later ones only.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `L`: the metric that is studied (implicit)
 * `D`, `hD`: the data and their laws
 * `v`: the versions
 * `hL`: the measure of long-term power fits the induction, for example `paperLP_fits`
@@ -536,6 +555,8 @@ theorem own_fromNow (hD : D.Ok) {L : RoundLPObject ℝ} (hL : LPFits L) (κ : �
 /-- **The user's formula with one more sentence has exactly one solution**: both references are the
 robot's own values, `r(s) = L(s)` and `m(s) = M(s)`, and a pick says which solution is meant.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `[Finite St]`, `[Finite Ar]`: finitely many states and robot actions
 * `D`, `hD`: the data and their laws
 * `b`, `hb`: the strengths; the strength of the restraint of power is continuous in the reference

@@ -90,13 +90,17 @@ def WholeCount.TimeCountClause.Holds (Φ : Multiset TimeDatum → ℝ) : TimeCou
 conditions of `TimeMetricAxioms`. The other three follow (`timeParts_iff_short`).
 `TimeMetricClause.Holds` says what each name means. -/
 inductive WholeMetric.TimeMetricClause
-  /-- one of the nine axioms on the count -/
+  /-- one of the nine axioms on the count
+
+  * `a`: an element of `WholeCount.TimeCountClause` -/
   | count (a : TimeCountClause)
   /-- no waypoint, no power -/
   | noPower
   /-- halving a chance costs one bit -/
   | bits
-  /-- an axiom (P1) to (P5) on the power of all players -/
+  /-- an axiom (P1) to (P5) on the power of all players
+
+  * `b`: a clause of the list of axioms -/
   | together (b : AggClause)
   /-- moves, (L1): without a wait the present power plays no role -/
   | noTime
@@ -149,6 +153,7 @@ def WholeMetric.TimeMetricClause.Holds (Φ : Multiset TimeDatum → ℝ) (f : �
 
 /-- two chances to be there at once add up.
 
+* `ha`, `hb`: `0 ≤ a`; `0 ≤ b`
 * `a`, `b`: the two chances (implicit), with `ha`, `hb`: they are not negative
 
 The result is `a δ₀ + b δ₀ = (a + b) δ₀`. -/
@@ -159,6 +164,7 @@ theorem ofReal_smul_dirac_add {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
 
 /-- a chance to be there at once is a law of a wait.
 
+* `hp`: `p ≤ 1`
 * `p`: the chance (implicit), with `hp`: it is at most 1
 
 The result is `IsTimeLaw (p δ₀)`. -/
@@ -169,6 +175,8 @@ theorem isTimeLaw_now {p : ℝ} (hp : p ≤ 1) :
 /-- **(V5) that a larger probability counts more follows** from two parts of (V4) and the axiom on
 bits.
 
+* `hp`, `hpp`, `hp'`, `hk`: `0 ≤ p`; `p < p'`; `p' ≤ 1`; `k.Good`
+* `hn`: `∀ a ∈ n, a.Good`
 * `Φ`, `f`: the count from the data and the power from the count (implicit)
 * `hs`: an earlier arrival does not count less
 * `he`: laws that count alike may be exchanged

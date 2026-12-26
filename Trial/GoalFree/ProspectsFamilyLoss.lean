@@ -49,6 +49,7 @@ instance (μ : Measure ℝ) : Unique (wait μ).Out := inferInstanceAs (Unique Un
 
 /-- the laws of one outcome after a random wait.
 
+* `h1`, `h0`, `hμ`: `μ Set.univ ≤ 1`; `μ (Set.Iio 0) = 0`; `μ ≠ 0`
 * `μ`: the law of the wait (implicit), with `h1`: its mass is at most 1, `h0`: nothing comes before
   now, `hμ`: the outcome can come
 
@@ -61,6 +62,10 @@ theorem ok_wait (h1 : μ univ ≤ 1) (h0 : μ (Iio 0) = 0) (hμ : μ ≠ 0) : (w
 
 /-- the greatest sum for one outcome after a random wait.
 
+* `μ`: an element of `MeasureTheory.Measure ℝ`
+* `α`, `z`, `s`: a number (implicit)
+* `h1`, `h0`, `hμ`, `hs`: `μ Set.univ ≤ 1`; `μ (Set.Iio 0) = 0`; `μ ≠ 0`; `0 ≤ s`
+* `hα`, `hz`: `0 < α`; `0 ≤ z`
 * `μ` (implicit), with `h1`, `h0`, `hμ` as in `ok_wait`
 * `α`, `z`, `s` (implicit), with `hs`: a rate that is not negative, `hα`: a positive order, `hz`: an
   exponent that is not negative
@@ -84,6 +89,11 @@ theorem bestSum_wait (h1 : μ univ ≤ 1) (h0 : μ (Iio 0) = 0) (hμ : μ ≠ 0)
 
 /-- **What a random wait counts**: `κ log₂ E[e^(−(ζ r / κ) D)]` with `κ = ζ − 1 + 1/β`.
 
+* `β`: a number (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the discount rate (implicit)
+* `hb`, `hb'`, `hζ`, `hr`: `0 < β`; `β ≤ 1`; `1 ≤ ζ`; `0 ≤ r`
+* `h1`, `h0`, `hμ`: `μ Set.univ ≤ 1`; `μ (Set.Iio 0) = 0`; `μ ≠ 0`
 * `β` (implicit), with `hb`, `hb'`: positive and at most 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0
@@ -126,6 +136,11 @@ theorem prospectFamily_wait (hb : 0 < β) (hb' : β ≤ 1) (hζ : 1 ≤ ζ) (hr 
 /-- **What a chance to fail costs**: if every plan is carried out with the chance `p` only, the
 metric falls by `κ log₂ (1/p)` with `κ = ζ − 1 + 1/β`, the same for all prospects.
 
+* `β`: a number (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the discount rate (implicit)
+* `hb`, `hb'`, `hζ`, `hr`: `0 < β`; `β ≤ 1`; `1 ≤ ζ`; `0 ≤ r`
+* `hS`, `hp`, `hp'`: `S.Ok`; `0 < p`; `p ≤ 1`
 * `β` (implicit), with `hb`, `hb'`: positive and at most 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0
@@ -152,6 +167,11 @@ theorem prospectFamily_thin (hb : 0 < β) (hb' : β ≤ 1) (hζ : 1 ≤ ζ) (hr 
 
 /-- **A fixed wait costs the same for each member of the family with the same `ζ` and `r`.**
 
+* `β`: a number (implicit)
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `r`: the discount rate (implicit)
+* `hb`, `hb'`, `hζ`, `hr`: `0 < β`; `β ≤ 1`; `1 ≤ ζ`; `0 ≤ r`
+* `hd`: `0 ≤ d`
 * `β` (implicit), with `hb`, `hb'`: positive and at most 1
 * `ζ` (implicit), with `hζ`: at least 1
 * `r` (implicit), with `hr`: at least 0

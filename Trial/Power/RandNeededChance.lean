@@ -35,6 +35,9 @@ open RandTime
 
 /-- **Two descriptions with the same joint law give the same mean.**
 
+* `hK`, `hb`, `hf`, `h`: `Measurable K`; `∀ (x : ℝ), ∃ C, ∀ (t : ℝ), 0 ≤ t → |K (t, x)| ≤ C`; `∀ (m
+  : RandTime × ℝ), f m = ∫ (t : ℝ), K (t, m.2) ∂m.1.law`; `WholeLow.IsMoveLaw lam`
+* `h'`, `e`: `WholeLow.IsMoveLaw lam'`; `WholeLow.timeLaw lam = WholeLow.timeLaw lam'`
 * `K`: a function of the time and of the later value (implicit), with `hK`: measurable, `hb`: for
   each later value it is bounded on the times from 0 on
 * `f`: its mean over a random time (implicit), with `hf`
@@ -58,6 +61,7 @@ theorem lowOf_one_one : lowOf 1 1 = 1 / 2 := by
 
 /-- the mean of the discount and of its complement, as integrals against the law of the time.
 
+* `hω`: `0 ≤ ω`
 * `ω`: the rate (implicit), with `hω`: `0 ≤ ω`
 * `v`, `u`: two numbers
 * `d`: the random time

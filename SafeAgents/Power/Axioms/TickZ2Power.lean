@@ -86,6 +86,8 @@ theorem tickDisc_pos {a : ℝ} (ha : 0 < a) (ha1 : a ≤ 1) {σ : TickSit ℝ} (
 
 /-- **A sum over the pairs of goals** is a double sum.
 
+* `n`: the number of humans (implicit)
+* `m`: a natural number (implicit)
 * `u`: the summand
 
 The result is the equation between the sum over the list of the pairs and the double sum. -/
@@ -123,6 +125,7 @@ variable {C : GACObject ℝ} {I : IPObject ℝ} {f F G : ℝ → ℝ} {a : ℝ}
 /-- **The individual power of a gadget** from the sum form: `F` of the sum of `f (G E)` over the
 goals, `E` the mean discount of the hitting time.
 
+* `n`: the number of humans (implicit)
 * `C`, `I`: the capability and the individual power (implicit)
 * `f`, `F`: the inner and the outer function of the sum form (implicit)
 * `G`, `a`: the capability is `G` of the mean of `a^τ` (implicit)
@@ -148,6 +151,8 @@ theorem ipv_sit (hform : ∀ (σ : TickSit ℝ) (h : σ.S.M) (g : σ.Γ) (x : σ
 /-- **The individual power of a product of two gadgets** from the sum form: `F` of the double sum
 of `f (G (E E'))`, since the mean discounts multiply (`tickDisc_par`).
 
+* `n`: the number of humans (implicit)
+* `m`: a natural number (implicit)
 * `C`, `I`: the capability and the individual power (implicit)
 * `f`, `F`: the inner and the outer function of the sum form (implicit)
 * `G`, `a`: the capability is `G` of the mean of `a^τ` (implicit)
@@ -207,6 +212,7 @@ noncomputable def famP (k n : ℕ) (u : ℝ) : Fin (k + n) → ℝ :=
 
 /-- The probabilities of the family lie in `[0, 1]`.
 
+* `g`: the goal
 * `k`, `n`: the numbers of the goals
 * `u`: the probability for the goals `{hit}` (implicit)
 * `hu`: it lies in `[0, 1]`

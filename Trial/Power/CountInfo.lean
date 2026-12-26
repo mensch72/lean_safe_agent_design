@@ -122,6 +122,7 @@ noncomputable abbrev ofFull (M : RoundModel n St Ar Ah Γ ℝ) (d : St → ℝ) 
 
 /-- with full information the law `ReadsInfo` holds in every model.
 
+* `[NeZero n]`: it is not 0
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `InfoModel` (implicit)
 * `M`: the model of the Round domain
 * `d`: the durations

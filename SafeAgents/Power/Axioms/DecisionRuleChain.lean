@@ -239,6 +239,7 @@ theorem scaleRatio_rpow {v : ℝ → ℝ} (hv : ∀ x, 0 < x → 0 < v x)
 function on the positive reals with both properties is constant. Neither monotonicity nor
 continuity is asked.
 
+* `x`: a number
 * `v`: the function
 * `hv`: `v` is positive on the positive reals
 * `hscale`: `v (s x) / v (s y) = v x / v y` for positive `x`, `y`, `s`, multiplied out

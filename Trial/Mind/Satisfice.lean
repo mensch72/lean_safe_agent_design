@@ -101,6 +101,8 @@ noncomputable def histTotals (G : EventGameForm S X ℝ D) (σ : StatePolicy S X
 /-- **the classical expected free energy of a behaviour with memory**: `classicalEFE` of the closed
 policy on the states with a history; the readings are those of the form.
 
+* `Ω`: the readings (implicit)
+* `[DecidableEq Ω]`: equality in `Ω` can be decided
 * `S`, `X`, `D`: the signature, the states and the laws of waiting times of the form
 * `Ω`, with `[DecidableEq Ω]`: the readings
 * `G`: the form
@@ -126,6 +128,7 @@ variable [WaitWF D] {G : EventGameForm S X ℝ D} {σ : StatePolicy S X ℝ} {r 
 
 /-- the form whose states carry the history is well formed.
 
+* `hG`: `G.WF`
 * `S`, `X`, `D`: the signature, the states and the laws of waiting times of the form
 * `[WaitWF D]`: well-formedness of the laws of waiting times
 * `G`: the form, with `hG`: it is well formed
@@ -137,6 +140,7 @@ theorem histForm_wf (hG : G.WF) (x₀ : X) : (histForm G x₀).WF := augment_wf 
 omit [WaitWF D] in
 /-- the count of the state counts `r`'s moves on the form whose states carry the history.
 
+* `hstep`: `Mind.CountsMoves G r step`
 * `S`, `X`, `D`: the signature, the states and the laws of waiting times of the form
 * `G`: the form
 * `r`: the agent
@@ -151,6 +155,7 @@ theorem histForm_counts (hstep : CountsMoves G r step) (x₀ : X) :
 omit [WaitWF D] in
 /-- the policy on the states with a history is a policy at the draws.
 
+* `hσ`, `hpol`: `σ.IsPolicyAtDraws G`; `∀ (h : List (Move S X)), (pol h).IsPolicyAtDraws G`
 * `S`, `X`, `D`: the signature, the states and the laws of waiting times of the form
 * `G`: the form
 * `σ`: the state policy of the others, with `hσ`: it is a policy at the draws
@@ -217,6 +222,11 @@ theorem moveTotal_histForm (G : EventGameForm S X ℝ D) (σ : StatePolicy S X �
 /-- **the classical expected free energy of a behaviour with memory is the convex function `efeOf`
 of its vector of totals.**
 
+* `Ω`: the readings (implicit)
+* `[DecidableEq Ω]`: equality in `Ω` can be decided
+* `hG`, `hσ`, `hstep`, `h0`: `G.WF`; `σ.IsPolicyAtDraws G`; `Mind.CountsMoves G r step`; `step x₀ =
+  0`
+* `hn`, `hpol`: `G.rank x₀ < n`; `∀ (h : List (Move S X)), (pol h).IsPolicyAtDraws G`
 * `S`, `X`, `D`: the signature, the states and the laws of waiting times of the form
 * `Ω`, with `[DecidableEq Ω]`: the readings
 * `[WaitWF D]`: well-formedness of the laws of waiting times
@@ -245,6 +255,9 @@ theorem histEFE_eq [DecidableEq Ω] (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) (se
 
 /-- the law of the readings at a step, as a part of the vector of totals of a behaviour.
 
+* `hG`, `hσ`, `hstep`, `h0`: `G.WF`; `σ.IsPolicyAtDraws G`; `Mind.CountsMoves G r step`; `step x₀ =
+  0`
+* `hpol`: `∀ (h : List (Move S X)), (pol h).IsPolicyAtDraws G`
 * `S`, `X`, `D`: the signature, the states and the laws of waiting times of the form
 * `Ω`: the readings
 * `[WaitWF D]`: well-formedness of the laws of waiting times
@@ -274,6 +287,9 @@ theorem histTotals_fst (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) (see : Sensor S 
 the `f_{τ,o}` over `o` are a probability at every step, for every behaviour with memory; so each
 risk term is the divergence of a probability from the preference weights.
 
+* `hG`, `hσ`, `hstep`, `hT`: `G.WF`; `σ.IsPolicyAtDraws G`; `Mind.CountsMoves G r step`; `∀ (x : X),
+  G.isTerminal x = true → T ≤ step x`
+* `h0`, `hpol`: `step x₀ = 0`; `∀ (h : List (Move S X)), (pol h).IsPolicyAtDraws G`
 * `S`, `X`, `D`: the signature, the states and the laws of waiting times of the form
 * `Ω`: the readings
 * `[WaitWF D]`: well-formedness of the laws of waiting times
@@ -304,6 +320,7 @@ theorem histTotals_isProb (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) (see : Sensor
 /-- **the feasible vectors are the vectors of totals of the behaviours with memory**
 (`feas_eq_values_hist` for the metrics of active inference).
 
+* `hG`, `hσ`: `G.WF`; `σ.IsPolicyAtDraws G`
 * `S`, `X`, `D`: the signature, the states and the laws of waiting times of the form
 * `Ω`: the readings
 * `[WaitWF D]`: well-formedness of the laws of waiting times
@@ -327,6 +344,8 @@ theorem mem_feas_iff (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) (see : Sensor S X 
 /-- **an aspiration set that meets the feasibility set at the start contains the totals of a
 behaviour with memory** (`guarantee`; the convexity of the set is not used).
 
+* `hG`, `hσ`, `hmeet`: `G.WF`; `σ.IsPolicyAtDraws G`; `(A ∩ (Mind.efeSpec G σ see r step T).feas
+  x₀).Nonempty`
 * `S`, `X`, `D`: the signature, the states and the laws of waiting times of the form
 * `Ω`: the readings
 * `[WaitWF D]`: well-formedness of the laws of waiting times
@@ -351,6 +370,11 @@ theorem exists_histTotals_mem (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) (see : Se
 free energy of at most `G₀` exactly if the convex set `{G ≤ G₀}` meets the feasibility set at the
 start.  No hypothesis on the length of the play and none on the dimension.
 
+* `Ω`: the readings (implicit)
+* `[DecidableEq Ω]`: equality in `Ω` can be decided
+* `hG`, `hσ`, `hstep`, `h0`: `G.WF`; `σ.IsPolicyAtDraws G`; `Mind.CountsMoves G r step`; `step x₀ =
+  0`
+* `hn`: `G.rank x₀ < n`
 * `S`, `X`, `D`: the signature, the states and the laws of waiting times of the form
 * `Ω`, with `[DecidableEq Ω]`: the readings
 * `[WaitWF D]`: well-formedness of the laws of waiting times
@@ -389,6 +413,14 @@ a behaviour with memory: an aspiration "G equals G₀" can be met wherever one b
 and another at least this value (continuity of G along the segment of the two vectors of totals,
 which lies in the feasibility set).
 
+* `Ω`: the readings (implicit)
+* `[DecidableEq Ω]`: equality in `Ω` can be decided
+* `hG`, `hσ`, `hstep`, `h0`: `G.WF`; `σ.IsPolicyAtDraws G`; `Mind.CountsMoves G r step`; `step x₀ =
+  0`
+* `hn`, `h₁`, `h₂`, `hle₁`: `G.rank x₀ < n`; `∀ (h : List (Move S X)), (pol₁ h).IsPolicyAtDraws G`;
+  `∀ (h : List (Move S X)), (pol₂ h).IsPolicyAtDraws G`; `Mind.histEFE G σ see r pref n x₀ T pol₁ ≤
+  G₀`
+* `hle₂`: `G₀ ≤ Mind.histEFE G σ see r pref n x₀ T pol₂`
 * `S`, `X`, `D`: the signature, the states and the laws of waiting times of the form
 * `Ω`, with `[DecidableEq Ω]`: the readings
 * `[WaitWF D]`: well-formedness of the laws of waiting times
@@ -431,6 +463,7 @@ theorem exists_histEFE_eq [DecidableEq Ω] (hG : G.WF) (hσ : σ.IsPolicyAtDraws
 /-- **the satisficing vectors of totals form a convex set**: the intersection of `{G ≤ G₀}` and the
 feasibility set.  (The set of behaviours itself is not convex in a natural way; the totals are.)
 
+* `hG`, `hσ`: `G.WF`; `σ.IsPolicyAtDraws G`
 * `S`, `X`, `D`: the signature, the states and the laws of waiting times of the form
 * `Ω`: the readings
 * `[WaitWF D]`: well-formedness of the laws of waiting times

@@ -37,6 +37,8 @@ variable {Ω : Type} [Fintype Ω]
 
 /-- the count of a menu of one option, for volumes 1 and no waiting.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `h0`, `h1`: `∀ (y : Ω), 0 ≤ p y`; `∑ y, p y = 1`
 * `Ω`: the outcomes, finitely many (implicit)
 * `ζ`: the exponent
 * `p`: the law of the outcome, with `h0`, `h1`: it is a probability law
@@ -82,6 +84,8 @@ def AxiomAverageBits (X : MenuMetric) : Prop := ∀ (B Ω : Type) [Fintype B] [N
 
 /-- a mixture of laws is a law.
 
+* `[Fintype Ω]`, `[Fintype B]`, `[Nonempty B]`: `Ω` is finite; `B` is finite; `B` is not empty
+* `h`, `h'`, `h0`, `h1`: `(Pool.acts κ).Ok`; `(Pool.acts κ').Ok`; `0 ≤ c`; `c ≤ 1`
 * `Ω`: the outcomes, finitely many (implicit)
 * `B`: the options, finite and not empty (implicit)
 * `κ`, `κ'`: the laws for each option, with `h`, `h'`: they are probability laws
@@ -101,6 +105,7 @@ theorem acts_mix {B : Type} [Fintype B] [Nonempty B] {κ κ' : B → Ω → ℝ}
 /-- **a draw that the person does not see, exactly for `ζ ≥ 1`**: on the scale of the count the
 note's metric is at most the average.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the equivalence. -/
@@ -168,6 +173,7 @@ theorem average_iff {ζ : ℝ} (hζ : 0 < ζ) : AxiomAverage (noteMetric ζ) ↔
 /-- **a draw that the person does not see never gives more than the greater of the two powers,
 exactly for `ζ ≥ 1`** (the axiom `AxiomUncertainPower`, with the converse of `note_uncertain`).
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the equivalence. -/
@@ -217,6 +223,7 @@ theorem uncertain_iff {ζ : ℝ} (hζ : 0 < ζ) : (∀ (Ω : Type) [Fintype Ω] 
 /-- **on the scale of bits the note's metric can exceed the average**, for every positive `ζ`: a
 draw between a choice among many sure outcomes and no choice at all.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the negation of the axiom. -/
@@ -297,6 +304,7 @@ theorem not_note_averageBits {ζ : ℝ} (hζ : 0 < ζ) : ¬ AxiomAverageBits (no
 open Classical in
 /-- **chance draws one of several situations, the person sees which, and then chooses.**
 
+* `[Fintype C]`: `C` is finite
 * `Ω`: the outcomes, finitely many (implicit)
 * `C`: the results of the draw (implicit)
 * `γ`: the probability of each
@@ -312,6 +320,8 @@ noncomputable def chanceSeen {C : Type} [Fintype C] (γ : C → ℝ) (M : C → 
 /-- the draw gives a menu, which reaches an outcome with the chance of the draw times the greatest
 chance after it.
 
+* `[Fintype Ω]`, `[Fintype C]`: `Ω` is finite; `C` is finite
+* `h0`, `h1`, `hM`: `∀ (c : C), 0 ≤ γ c`; `∑ c, γ c = 1`; `∀ (c : C), (M c).Ok`
 * `Ω`: the outcomes, finitely many (implicit)
 * `C`: the results of the draw (implicit)
 * `γ`: the probability of each result, with `h0`, `h1`: it is a probability law
@@ -366,6 +376,10 @@ def AxiomChanceSeenBits (X : MenuMetric) : Prop := ∀ (C Ω : Type) [Fintype C]
 
 /-- **the count after a draw that the person sees is the average of the counts.**
 
+* `[Fintype Ω]`, `[Fintype C]`: `Ω` is finite; `C` is finite
+* `hζ`, `h0`, `h1`, `hw`: `0 < ζ`; `∀ (c : C), 0 ≤ γ c`; `∑ c, γ c = 1`; `∀ (c : C) (y : Ω), 0 ≤ w c
+  y`
+* `ht`, `hM`: `∀ (c : C) (y : Ω), 0 ≤ t c y`; `∀ (c : C), (M c).Ok`
 * `Ω`: the outcomes, finitely many (implicit)
 * `C`: the results of the draw (implicit)
 * `ζ`: the exponent, with `hζ`: positive
@@ -396,6 +410,7 @@ theorem count_chanceSeen {C : Type} [Fintype C] {ζ : ℝ} (hζ : 0 < ζ) {γ : 
 every positive `ζ`, and for no `ζ` on the scale of bits. The number of reachable outcomes is an
 average on no scale.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the triple of the verdicts. -/
@@ -471,6 +486,8 @@ def AxiomProportion (X : MenuMetric) : Prop := ∀ (B Ω : Type) [Fintype B] [No
 
 /-- a power with an exponent of at least 1 grows at most at the rate of the exponent below 1.
 
+* `hζ`, `ha`, `ha'`, `hb`: `1 ≤ ζ`; `0 ≤ a`; `a ≤ 1`; `0 ≤ b`
+* `hδ`, `h`: `0 ≤ δ`; `a ≤ b + δ`
 * `ζ`: the exponent, with `hζ`: at least 1
 * `a`, `b`: the numbers, with `ha`, `ha'`: `a` is between 0 and 1, and `hb`: `b` is not negative
 * `δ`: the difference, with `hδ`: not negative, and `h`: `a` is at most `b + δ`
@@ -500,6 +517,7 @@ theorem pow_rate {ζ : ℝ} (hζ : 1 ≤ ζ) {a b δ : ℝ} (ha : 0 ≤ a) (ha' 
 /-- **the note's metric changes in proportion to the chances exactly for `ζ ≥ 1`.** For `ζ < 1` a
 new outcome of the small probability `ε` adds about `ε^ζ` to the count, which is far more than `ε`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the equivalence. -/

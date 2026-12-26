@@ -61,6 +61,7 @@ def Goals.flat (G : Goals Ω) : Goals Ω where
 
 /-- the greatest value over the goals is attained, and bounds the others.
 
+* `[Fintype ι]`, `[Nonempty ι]`: `ι` is finite; `ι` is not empty
 * `ι`: the names, finitely many and at least one (implicit)
 * `f`: the values
 
@@ -155,6 +156,7 @@ theorem bestGoalMetric_verdicts : ¬ AxiomContributions bestGoalMetric ∧
 /-- **a strictly increasing function of a metric** keeps the axiom on contributions and the axiom on
 divisions by a lot.
 
+* `hC`, `hS`, `hf`: `Pool.AxiomContributions X`; `Pool.AxiomSplitGoals X`; `StrictMono f`
 * `X`: the metric (implicit), with `hC`, `hS`: it meets the two axioms
 * `f`: the function (implicit), with `hf`: strictly increasing
 
@@ -333,6 +335,9 @@ def AxiomSureBetter (X : GoalMetric) : Prop := ∀ (Ω : Type) [Fintype Ω] (G :
 /-- **the formula of the note meets `AxiomSureBetter` exactly if `ζ > 1`.** In the proof: the power
 falls by `(ζ − 1)/ζ` bits.
 
+* `hζ`: `0 < ζ`
+* `h`: `∀ (Ω : Type) [inst : Fintype Ω] (G : Pool.Goals Ω) (M : Pool.Menu Ω), G.Ok → M.Ok →
+  G.Capable M → X Ω G M = Pool.goalPower ζ G M`
 * `ζ`: the exponent (implicit), with `hζ`: positive
 * `X`: the metric (implicit), with `h`: it agrees with `goalPower ζ`
 
@@ -405,6 +410,8 @@ theorem shortList_above_one {X : GoalMetric} :
 as the choice of a plan, with the itineraries as goals: the metric is then the one of the note, for
 exactly one `ζ > 0`, every discount rate and every game.
 
+* `hX`: `Pool.AxiomContributions X ∧ Pool.AxiomProduct X ∧ Pool.AxiomSplitGoals X ∧ Pool.AxiomHalf
+  X`
 * `X`: the metric (implicit), with `hX`: it meets the four axioms
 
 The result is the exponent with the equation. -/

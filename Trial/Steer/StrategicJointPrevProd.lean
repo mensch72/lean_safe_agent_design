@@ -150,6 +150,7 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- the step for `prob_sim_of_cellsIndep`: independence extends to the complements, one robot after
 the other, in the presence of a further event `E`.
 
+* `cs`: an element of `List (Ω → Bool)`
 * `K`: the scalars
 * `Str`, `Ω`: the strategies and the outcomes of `s`
 * `[Field K]`: the arithmetic of the scalars

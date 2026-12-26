@@ -29,6 +29,8 @@ variable {S T Ω X H : Type}
 
 /-- two numbers inside an interval, against its ends, for a strictly convex function.
 
+* `c`, `d`: a number (implicit)
+* `hf`, `h`: `StrictConvexOn ℝ (Set.Ici 0) f`; `c + d = a + b`
 * `f`: the function (implicit), `hf`: strictly convex
 * `a`, `b`: the ends; `c`, `d`: the numbers inside (implicit), with the same sum (`h`)
 * `ha`, `hac`, `hcb`: `0 ≤ a < c < b`
@@ -60,6 +62,7 @@ theorem convex_spread {f : ℝ → ℝ} (hf : StrictConvexOn ℝ (Set.Ici 0) f) 
 
 /-- sums of powers with an exponent above 1: the wider pair has the larger sum.
 
+* `ha`, `hac`, `hcb`, `h`: `0 ≤ a`; `a < c`; `c < b`; `c + d = a + b`
 * `q`, `a`, `b`, `c`, `d`: the exponent and the numbers (implicit)
 * `hq`: `1 < q`; `ha`, `hac`, `hcb`, `h`: as in `convex_spread`
 
@@ -70,6 +73,7 @@ theorem pow_spread {q a b c d : ℝ} (hq : 1 < q) (ha : 0 ≤ a) (hac : a < c) (
 
 /-- sums of powers with an exponent below 1: the wider pair has the smaller sum.
 
+* `ha`, `hac`, `hcb`, `h`: `0 ≤ a`; `a < c`; `c < b`; `c + d = a + b`
 * `q`, `a`, `b`, `c`, `d`: the exponent and the numbers (implicit)
 * `h0`, `h1`: `0 < q < 1`; `ha`, `hac`, `hcb`, `h`: as in `convex_spread`
 
@@ -82,6 +86,7 @@ theorem spread_pow {q a b c d : ℝ} (h0 : 0 < q) (h1 : q < 1) (ha : 0 ≤ a) (h
 
 /-- the power of a mean, for an exponent above 1.
 
+* `ha`, `hb`, `hab`: `0 < a`; `0 < b`; `a ≠ b`
 * `q`, `a`, `b`: the exponent and the numbers (implicit)
 * `hq`: `1 < q`; `ha`, `hb`: the numbers are positive; `hab`: they differ
 
@@ -98,6 +103,7 @@ theorem pow_mean_lt {q a b : ℝ} (hq : 1 < q) (ha : 0 < a) (hb : 0 < b) (hab : 
 
 /-- the power of a mean, for an exponent below 1.
 
+* `ha`, `hb`, `hab`: `0 < a`; `0 < b`; `a ≠ b`
 * `q`, `a`, `b`: the exponent and the numbers (implicit)
 * `h0`, `h1`: `0 < q < 1`; `ha`, `hb`: the numbers are positive; `hab`: they differ
 
@@ -114,6 +120,7 @@ theorem lt_pow_mean {q a b : ℝ} (h0 : 0 < q) (h1 : q < 1) (ha : 0 < a) (hb : 0
 
 /-- the power of a mean is not the mean of the powers.
 
+* `ha`, `hb`, `hab`: `0 < a`; `0 < b`; `a ≠ b`
 * `q`, `a`, `b`: the exponent and the numbers (implicit)
 * `h0`, `hq`: `0 < q`, `q ≠ 1`; `ha`, `hb`: the numbers are positive; `hab`: they differ
 
@@ -126,6 +133,7 @@ theorem pow_mean_ne {q a b : ℝ} (h0 : 0 < q) (hq : q ≠ 1) (ha : 0 < a) (hb :
 
 /-- a change of the exponent.
 
+* `hθ`: `θ ≠ 0`
 * `θ`: the old exponent (implicit), `hθ`: not 0
 * `ξ`, `y`: the new exponent and the power
 
@@ -135,6 +143,7 @@ theorem lowOf_rpow {θ : ℝ} (hθ : θ ≠ 0) (ξ y : ℝ) : lowOf θ y ^ (ξ /
 
 /-- more power is less powerlessness.
 
+* `hθ`: `0 < θ`
 * `θ`: the exponent (implicit), `hθ`: positive
 * `x`, `y`: two powers (implicit)
 
@@ -155,6 +164,7 @@ noncomputable def mixLaw (t : ℝ) (μ ν : Meas ℝ Ω) : Meas ℝ Ω := t • 
 
 /-- the expectation under a mixture.
 
+* `Ω`: the outcomes (implicit)
 * `t`, `μ`, `ν`: as in `mixLaw`
 * `f`: the numbers
 
@@ -165,6 +175,7 @@ theorem expect_mix (t : ℝ) (μ ν : Meas ℝ Ω) (f : Ω → ℝ) : Meas.expec
 
 /-- a mixture of a law with itself.
 
+* `Ω`: the outcomes (implicit)
 * `t`, `μ`: the chance and the law
 
 The result is `mixLaw t μ μ = μ`. -/
@@ -173,6 +184,9 @@ theorem mix_self (t : ℝ) (μ : Meas ℝ Ω) : mixLaw t μ μ = μ := by
 
 /-- the image of a mixture.
 
+* `Ω`, `Y`: the outcomes; the waypoints, finitely many (implicit)
+* `t`: a number
+* `μ`, `ν`: a law on the outcomes
 * `f`: the function; `t`, `μ`, `ν`: as in `mixLaw`
 
 The result is the mixture of the images. -/
@@ -182,6 +196,8 @@ theorem map_mix {Y : Type} (f : Ω → Y) (t : ℝ) (μ ν : Meas ℝ Ω) :
 
 /-- a mixture of two probability laws is one.
 
+* `Ω`: the outcomes (implicit)
+* `hμ`, `hν`, `h0`, `h1`: `μ.IsProb`; `ν.IsProb`; `0 ≤ t`; `t ≤ 1`
 * `μ`, `ν`: the laws (implicit), `hμ`, `hν`: probability laws
 * `t`: the chance (implicit), `h0`, `h1`: between 0 and 1
 
@@ -199,6 +215,8 @@ theorem isProb_mix {μ ν : Meas ℝ Ω} (hμ : μ.IsProb) (hν : ν.IsProb) {t 
 
 /-- a mixture of two prospects is one.
 
+* `S`: the situations (implicit)
+* `hμ`, `hν`, `h0`, `h1`: `μ.Ok`; `ν.Ok`; `0 ≤ t`; `t ≤ 1`
 * `μ`, `ν`: the prospects (implicit), `hμ`, `hν`: probability laws without negative times
 * `t`: the chance (implicit), `h0`, `h1`: between 0 and 1
 
@@ -213,6 +231,8 @@ theorem ok_mix {μ ν : Prospect S} (hμ : μ.Ok) (hν : ν.Ok) {t : ℝ} (h0 : 
 
 /-- a sure course is a prospect.
 
+* `S`: the situations (implicit)
+* `hc`: `c.Ok`
 * `c`: the course (implicit), `hc`: no time is negative
 
 The result is `Prospect.Ok`. -/
@@ -223,6 +243,8 @@ theorem ok_pure {c : Course S} (hc : c.Ok) : Prospect.Ok (Meas.pure c) :=
 
 /-- the step over chance for a sure outcome.
 
+* `Ω`: the outcomes (implicit)
+* `hθ`: `θ ≠ 0`
 * `θ`: the exponent (implicit), `hθ`: not 0
 * `a`, `y`: the outcome and the powers
 
@@ -233,6 +255,10 @@ theorem overChance_sure {θ : ℝ} (hθ : θ ≠ 0) (a : Ω) (y : Ω → ℝ) :
 
 /-- the step over chance for the image of a law.
 
+* `Ω`, `Y`: the outcomes; the waypoints, finitely many (implicit)
+* `g`: a map of the outcomes
+* `μ`: a law on the outcomes
+* `y`: a number for each waypoint
 * `θ`: the exponent; `g`: the function; `μ`: the law; `y`: the powers
 
 The result is the step over chance of `y ∘ g`. -/
@@ -242,6 +268,8 @@ theorem overChance_map {Y : Type} (θ : ℝ) (g : Ω → Y) (μ : Meas ℝ Ω) (
 
 /-- more power in every outcome gives more after the step over chance.
 
+* `Ω`: the outcomes (implicit)
+* `hθ`, `hμ`, `h`: `0 < θ`; `μ.IsProb`; `∀ c ∈ μ.support, y c ≤ z c`
 * `θ`: the exponent (implicit), `hθ`: positive
 * `μ`: the law (implicit), `hμ`: a probability law
 * `y`, `z`: the powers (implicit), `h`: `y` is at most `z` at the charged outcomes
@@ -293,6 +321,7 @@ def Course.map (f : S → T) : Course S → Course T
 
 /-- the total along a course that is read through a function.
 
+* `S`, `T`: the situations, the situations that are read (implicit)
 * `r`, `κ`: the rate and the unit (implicit)
 * `f`, `y`, `c`: the function, the numbers and the course
 
@@ -305,6 +334,7 @@ theorem total_map {r κ : ℝ} (f : S → T) (y : T → ℝ) (c : Course S) :
 
 /-- the times stay.
 
+* `S`, `T`: the situations, the situations that are read (implicit)
 * `f`, `c`: the function and the course (implicit)
 
 The result: no time of `c.map f` is negative exactly if none of `c` is. -/
@@ -315,6 +345,7 @@ theorem ok_map {f : S → T} {c : Course S} : (c.map f).Ok ↔ c.Ok := by
 
 /-- a prospect whose situations are read through a function.
 
+* `S`, `T`: the situations, the situations that are read (implicit)
 * `f`: the function
 * `μ`: the prospect
 
@@ -323,6 +354,8 @@ noncomputable def relabel (f : S → T) (μ : Prospect S) : Prospect T := Meas.m
 
 /-- a renamed prospect is a prospect.
 
+* `S`, `T`: the situations, the situations that are read (implicit)
+* `hμ`: `μ.Ok`
 * `f`: the function
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 
@@ -334,6 +367,7 @@ theorem ok_relabel (f : S → T) {μ : Prospect S} (hμ : μ.Ok) : (relabel f μ
 
 /-- the lives on the new situations, read on the old ones.
 
+* `S`, `T`: the situations, the situations that are read (implicit)
 * `f`: the function
 * `m`: the population
 
@@ -352,6 +386,7 @@ def ReadsStreams (L : LongMetric) : Prop := ∀ (S T : Type) (f : S → T) (μ :
 
 /-- one life on renamed situations.
 
+* `S`, `T`: the situations, the situations that are read (implicit)
 * `p`, `f`, `μ`, `x`: the numbers, the function, the prospect and the life
 
 The result is the own long-term power of `x ∘ f`. -/
@@ -396,6 +431,9 @@ theorem thc_streams (p : Exps) : ReadsStreams (timeHumansChance p) := fun S T f 
 
 /-- expectations and sums over the players change places.
 
+* `Ω`, `X`: the outcomes, what a human can have (implicit)
+* `m`: an element of `Lives.Population X`
+* `f`: a number for each index and outcome
 * `μ`: the law; `m`: the players; `f`: a number for each player's `x` and each outcome
 
 The result is the equality. -/
@@ -411,6 +449,9 @@ theorem expect_agg (μ : Meas ℝ Ω) (m : Population X) (f : X → Ω → ℝ) 
 
 /-- totals and sums over the players change places.
 
+* `S`, `X`: the situations, what a human can have (implicit)
+* `m`: an element of `Lives.Population X`
+* `f`: a number for each index and situation
 * `r`, `κ`: the rate and the unit (implicit)
 * `c`: the course; `m`: the players; `f`: a number for each player's `x` and each situation
 
@@ -426,6 +467,8 @@ theorem total_agg {r κ : ℝ} (c : Course S) (m : Population X) (f : X → S �
 
 /-- the step over the humans without the logarithm, for powers that are read off by a function.
 
+* `X`: what a human can have (implicit)
+* `hξ`, `hm`: `ξ ≠ 0`; `Pool.Peopled m`
 * `ξ`: the exponent (implicit), `hξ`: not 0
 * `m`: the players (implicit), `hm`: somebody is there, with positive numbers
 * `f`: a power for each player's `x`
@@ -439,6 +482,8 @@ theorem low_humans {ξ : ℝ} (hξ : ξ ≠ 0) {m : Population X} (hm : Peopled 
 
 /-- **Chance and humans change places** if their exponents agree.
 
+* `S`: the situations (implicit)
+* `h`, `hμ`, `hm`: `p.ξ = p.θ`; `μ.Ok`; `Pool.Peopled m`
 * `p`: the numbers (implicit), `h`: `ξ = θ`
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
@@ -458,6 +503,8 @@ theorem tch_eq_thc {p : Exps} (h : p.ξ = p.θ) {μ : Prospect S} (hμ : μ.Ok)
 
 /-- **Time and humans change places** if their exponents agree.
 
+* `S`: the situations (implicit)
+* `h`, `hμ`, `hm`: `p.ξ = p.η`; `μ.Ok`; `Pool.Peopled m`
 * `p`: the numbers (implicit), `h`: `ξ = η`
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 * `m`: the population (implicit), `hm`: somebody is there, with positive numbers
@@ -478,6 +525,7 @@ theorem htc_eq_thc {p : Exps} (h : p.ξ = p.η) {μ : Prospect S} (hμ : μ.Ok)
 
 /-- **Labelled players**: each player with its number of humans and with what they have.
 
+* `[Fintype H]`: `H` is finite
 * `H`: the players (implicit), finitely many
 * `X`: what a human can have (implicit)
 * `ω`: the numbers of humans
@@ -489,6 +537,9 @@ def players [Fintype H] (ω : H → ℝ) (x : H → X) : Population X :=
 
 /-- somebody is there.
 
+* `X`, `H`: what a human can have, the players (implicit)
+* `[Fintype H]`, `[Nonempty H]`: `H` is finite; `H` is not empty
+* `hω`: `∀ (h : H), 0 < ω h`
 * `ω`: the numbers of humans (implicit), `hω`: positive
 * `x`: what they have
 
@@ -502,6 +553,11 @@ theorem players_peopled [Fintype H] [Nonempty H] {ω : H → ℝ} (hω : ∀ h, 
 
 /-- the powers of labelled players in one situation, summed up.
 
+* `S`, `H`: the situations, the players (implicit)
+* `[Fintype H]`: `H` is finite
+* `ω`: a number for each player
+* `x`: a number for each player and situation
+* `s`: a situation
 * `ξ`: the exponent; `ω`, `x`: the numbers of humans and the lives; `s`: the situation
 
 The result is `∑ ω 2^(−ξ x(s))` over the players. -/
@@ -512,6 +568,7 @@ theorem low_players [Fintype H] (ξ : ℝ) (ω : H → ℝ) (x : H → S → ℝ
 
 /-- two players.
 
+* `a`, `b`, `x`, `y`: a number
 * `ξ`: the exponent; `a`, `b`: the numbers of humans; `x`, `y`: their powers
 
 The result is `a 2^(−ξ x) + b 2^(−ξ y)`. -/
@@ -522,6 +579,8 @@ theorem low_pair (ξ a b x y : ℝ) :
 
 /-- two players are a population.
 
+* `X`: what a human can have (implicit)
+* `ha`, `hb`: `0 < a`; `0 < b`
 * `a`, `b`: the numbers of humans (implicit), `ha`, `hb`: positive
 * `x`, `y`: what they have
 
@@ -533,6 +592,8 @@ theorem pair_peopled {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (x y : X) :
 
 /-- one player is a population.
 
+* `X`: what a human can have (implicit)
+* `ha`: `0 < a`
 * `a`: the number of humans (implicit), `ha`: positive
 * `x`: what they have
 

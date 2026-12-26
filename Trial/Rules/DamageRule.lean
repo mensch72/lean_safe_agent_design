@@ -16,8 +16,9 @@ harm. With several harms the contribution can be charged one by one or together
   that at every state some action keeps everything (`KeepsAll`).
   * *Together* (`Held.play_damage`, `Held.play_together`): the expected total damage is at most
     its least value at the start plus `n·C/b_R`, and `β_j P(harm j)` is at most this number, too.
-  * *One by one* (`Held.play_oneByOne`): `P(harm j) ≤ V_j(start) + n·C/(b_R β_j)` for each harm.
-    But then no state has a conflict, and the two versions are the same (`keepsAll_noConflict`).
+  * *One by one* (`Held.play_oneByOne`): `P(harm j) ≤ V_j(start) + n·C/(b_R β_j)` for each harm
+    with `β_j > 0`. But then no state has a conflict, and the two versions are the same
+    (`keepsAll_noConflict`).
   * *One by one where harms conflict* (`Held.play_conflict`): if the conflict is at most `δ` at
     every state, and the action that is free for all harms together keeps everything else, then the
     expected total damage is at most `∑_j β_j V_j(start) + n·(C/b_R + δ)`. The part `n·δ` does not
@@ -48,6 +49,11 @@ variable {D : Proposal n St Ar Ah Γ Θ} {b : Strengths} {v : Versions St Ar} {p
 /-- **Exactly one behaviour follows the rule**, whether the harms are charged one by one or
 together, if the reference and the level read later choices only.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`: equality in `St` can be decided
+* `D`: the data (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
 * `hD`: the laws of the data
 * `b`: the strengths
 * `hL`: the measure of long-term power fits the induction, for example `paperLP_fits`
@@ -66,6 +72,12 @@ theorem several_exactly_one [DecidableEq St] (hD : D.Ok) (b : Strengths) (hL : L
 /-- **With a pick exactly one behaviour is left** if the reference and the level are the robot's own
 values, whether the harms are charged one by one or together.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[Finite St]`, `[Finite Ar]`: `St` is finite; `Ar` is finite
+* `D`: the data (implicit)
+* `b`: the strengths (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
 * `hD`: the laws of the data
 * `hb`: the strength for long-term power is a continuous function of the reference
 * `hL`, `hL'`: the measure of long-term power is continuous and fits the induction
@@ -92,6 +104,12 @@ theorem several_own_exactly_one [Finite St] [Finite Ar] (hD : D.Ok) (hb : Contin
 least expected damage, and at every state some action keeps everything, then the expected damage is
 at most its least value at the start plus the budgets of the choices, divided by the strength.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: the strengths (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `p`: a number for every state and action of the robot (implicit)
 * `hH`: the setting
 * `U`, `hU`, `N`, `hN`: bounds of the assistance forgone and of the number of actions
 * `h`: at every state that is not terminal some action keeps everything
@@ -114,6 +132,8 @@ theorem Held.play_damage (hH : D.Held b v p) {U : ℝ} (hU : 0 ≤ U) {N : ℕ} 
 
 /-- Each harm, times its strength, is at most the total damage, on average.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `l`: the harms with their strengths
 * `π`, `hπ`: a policy of the robot
@@ -136,6 +156,12 @@ action keeps everything, then the expected total damage, and so each harm times 
 most the least expected total damage at the start plus the budgets of the choices, divided by the
 strength of the restraint.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: the strengths (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `p`: a number for every state and action of the robot (implicit)
 * `hH`: the setting
 * `U`, `hU`, `N`, `hN`: bounds of the assistance forgone and of the number of actions
 * `h`: at every state that is not terminal some action keeps everything
@@ -157,6 +183,8 @@ theorem Held.play_together (hH : D.Held b v p) {U : ℝ} (hU : 0 ≤ U) {N : ℕ
 
 /-- The charge one by one is not negative, and it is at least the charge for each harm.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `l`: the harms with their strengths
 * `s`, `hs`: a state that is not terminal
@@ -175,6 +203,8 @@ theorem chargeEach_ge (hD : D.Ok) (l : Harms St) {s : St} (hs : D.model.terminal
 /-- **If at every state some action is free one by one, no state has a conflict**, and the two ways
 of charging are the same (`each_eq_all_iff`).
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `l`: the harms with their strengths
 * `h`: at every state that is not terminal some action of the menu has no positive charge
@@ -192,6 +222,12 @@ keeps everything, then the probability of each harm, times its strength, is at m
 could reach for this harm alone plus the budgets of the choices, divided by the strength of the
 restraint.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: the strengths (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `p`: a number for every state and action of the robot (implicit)
 * `hH`: the setting
 * `U`, `hU`, `N`, `hN`: bounds of the assistance forgone and of the number of actions
 * `h`: at every state that is not terminal some action keeps everything
@@ -225,6 +261,12 @@ and that at every state some action that is free for all harms *together* keeps 
 Then the expected total damage is at most what the robot could reach for each harm alone, added up,
 plus the budgets of the choices divided by the strength of the restraint, plus `δ` for each choice.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data (implicit)
+* `b`: the strengths (implicit)
+* `v`: the versions: reference, level and contribution to harm (implicit)
+* `p`: a number for every state and action of the robot (implicit)
 * `hH`: the setting
 * `U`, `hU`, `N`, `hN`: bounds of the assistance forgone and of the number of actions
 * `l`, `hv`: the harms with their strengths, charged one by one
@@ -280,6 +322,8 @@ theorem Held.play_conflict (hH : D.Held b v p) {U : ℝ} (hU : 0 ≤ U) {N : ℕ
 /-- **A shift of the charge that does not depend on the action changes nothing**: the same
 behaviours follow the rule.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `b`, `v`, `p`: the strengths, the versions and the behaviour
 * `ρ`: another contribution to harm
@@ -323,6 +367,8 @@ variable (D)
 after the action than after the best action for this harm, given what the robot will do later; times
 the strengths, added up.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `l`: the harms with their strengths
 * `π`: the robot's policy; only the later choices are read
@@ -337,6 +383,8 @@ noncomputable def givenEach (l : Harms St) (π : St → FinDist ℝ Ar) (s : St)
 /-- **The second reading for several harms, together**: how much greater the expected total damage
 is after the action than after the best action, given what the robot will do later.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `l`: the harms with their strengths
 * `π`: the robot's policy; only the later choices are read
@@ -352,6 +400,8 @@ end defs
 
 /-- For one harm this is the second reading of `Trial/Rules/Proposal.lean`.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`: the data
 * `π`, `s`, `a`: the policy, the state and the action
 
@@ -363,6 +413,8 @@ theorem harmGiven_eq (π : St → FinDist ℝ Ar) (s : St) (a : Ar) : D.harmGive
 /-- **Given what the robot will do later, one by one and together are the same rule.** The two
 charges differ by a number that is the same for all actions.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `b`, `v`, `p`: the strengths, the versions and the behaviour
 * `l`, `hv`: the harms with their strengths, charged together in the second reading

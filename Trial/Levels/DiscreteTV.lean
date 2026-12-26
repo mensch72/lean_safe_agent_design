@@ -36,6 +36,7 @@ variable {S : Type} [Fintype S] [DecidableEq S]
 
 /-- **The total variation distance of the laws of the next state.**
 
+* `[Fintype S]`: `S` is finite
 * `S`: the states, finitely many
 * `A`, `B`: two matrices of transition probabilities
 * `s`: the present state
@@ -45,6 +46,12 @@ noncomputable def rowTV (A B : Matrix S S ℝ) (s : S) : ℝ := (∑ t, |A s t -
 
 /-- **A common part bounds the distance.**
 
+* `S`: the states (implicit)
+* `[Fintype S]`, `[DecidableEq S]`: `S` is finite; equality in `S` can be decided
+* `s`: the state (implicit)
+* `hA`, `hB`, `h1`, `h2`: `A ∈ Matrix.rowStochastic ℝ S`; `B ∈ Matrix.rowStochastic ℝ S`; `∀ (s t :
+  S), M s t ≤ A s t`; `∀ (s t : S), M s t ≤ B s t`
+* `hM`: `1 - ε ≤ ∑ t, M s t`
 * `A`, `B`: two matrices of transition probabilities (implicit), with `hA`, `hB`: they are
   stochastic
 * `M`: the common part (implicit), with `h1`, `h2`: entry by entry it is at most `A` and at most
@@ -65,6 +72,10 @@ theorem rowTV_le_of_common {A B M : Matrix S S ℝ} (hA : A ∈ rowStochastic �
 
 /-- **One step after another**: the distances of the steps add up.
 
+* `S`: the states (implicit)
+* `[Fintype S]`, `[DecidableEq S]`: `S` is finite; equality in `S` can be decided
+* `hB`, `hA'`, `h`: `B ∈ Matrix.rowStochastic ℝ S`; `A' ∈ Matrix.rowStochastic ℝ S`; `∀ (u : S),
+  Discretise.rowTV A' B' u ≤ ε`
 * `A`, `B`: the first steps of the two models (implicit), with `hB`: `B` is stochastic
 * `A'`, `B'`: the later steps (implicit), with `hA'`: `A'` is stochastic
 * `ε`: a bound (implicit), with `h`: `rowTV A' B' u ≤ ε` for every `u`
@@ -100,6 +111,11 @@ theorem rowTV_mul_le {A B A' B' : Matrix S S ℝ} (hB : B ∈ rowStochastic ℝ 
 
 /-- **`k` steps**: the distance is at most `k` times that of one step.
 
+* `S`: the states (implicit)
+* `[Fintype S]`, `[DecidableEq S]`: `S` is finite; equality in `S` can be decided
+* `s`: the state
+* `hA`, `hB`, `h`: `A ∈ Matrix.rowStochastic ℝ S`; `B ∈ Matrix.rowStochastic ℝ S`; `∀ (u : S),
+  Discretise.rowTV A B u ≤ ε`
 * `A`, `B`: the steps of the two models (implicit), with `hA`, `hB`: they are stochastic
 * `ε`: a bound for one step (implicit), with `h`: `rowTV A B u ≤ ε` for every `u`
 * `k`: the number of steps; `s`: the state
@@ -117,6 +133,11 @@ theorem rowTV_pow_le {A B : Matrix S S ℝ} (hA : A ∈ rowStochastic ℝ S)
 
 /-- **Expected values**: they differ by at most the range times the distance.
 
+* `S`: the states (implicit)
+* `[Fintype S]`, `[DecidableEq S]`: `S` is finite; equality in `S` can be decided
+* `lo`, `hi`: a number (implicit)
+* `hA`, `hB`, `hf`: `A ∈ Matrix.rowStochastic ℝ S`; `B ∈ Matrix.rowStochastic ℝ S`; `∀ (t : S), lo ≤
+  f t ∧ f t ≤ hi`
 * `A`, `B`: the laws of the next state (implicit), with `hA`, `hB`: they are stochastic
 * `f`: the function of the state (implicit), with `hf`: its values lie in `[lo, hi]`
 * `s`: the state
@@ -151,6 +172,10 @@ set_option backward.isDefEq.respectTransparency false in
 open scoped Norms.Operator in
 /-- the exponential of a matrix as a sum, entry by entry.
 
+* `S`: the states (implicit)
+* `[Fintype S]`, `[DecidableEq S]`: `S` is finite; equality in `S` can be decided
+* `s`: the state
+* `t`: a situation
 * `M`: the matrix; `s`, `t`: the row and the column
 
 The result is that `(n !)⁻¹ * (M ^ n) s t` adds up to `exp M s t`. -/
@@ -161,6 +186,10 @@ theorem hasSum_exp_entry (M : Matrix S S ℝ) (s t : S) :
 
 /-- **Eigenvectors**: if `M v = μ v`, then `exp M v = e^μ v`.
 
+* `S`: the states (implicit)
+* `[Fintype S]`, `[DecidableEq S]`: `S` is finite; equality in `S` can be decided
+* `v`: a number for each situation (implicit)
+* `μ`: a number (implicit)
 * `M`: the matrix (implicit); `v`: the vector (implicit); `μ`: the eigenvalue (implicit)
 * `h`: `M *ᵥ v = μ • v`
 
@@ -186,6 +215,8 @@ theorem exp_mulVec_of_eigen {M : Matrix S S ℝ} {v : S → ℝ} {μ : ℝ} (h :
 
 /-- **The rates of a model in continuous time**, whose states are left at a rate of at most `Λ`.
 
+* `S`: the states (implicit)
+* `[Fintype S]`: `S` is finite
 * `Λ`: the bound of the rates
 * `Q`: the matrix: `Q s t` is the rate at which `s` changes into `t`, and `-Q s s` the rate at which
   `s` is left
@@ -204,6 +235,12 @@ variable {Λ δ : ℝ} {Q : Matrix S S ℝ}
 /-- the rates times `δ`, made non-negative by adding `Λ δ` on the diagonal: the entries of
 `(Λ δ) • 1 + δ • Q`.
 
+* `S`: the states (implicit)
+* `[Fintype S]`, `[DecidableEq S]`: `S` is finite; equality in `S` can be decided
+* `Λ`: the bound of the rates (implicit)
+* `δ`: a number (implicit)
+* `Q`: an element of `Matrix S S ℝ`
+* `hδ`: `0 ≤ δ`
 * `hQ`: `Q` is a matrix of rates of at most `Λ`; `hδ`: `0 ≤ δ`
 * `s`, `t`: the states
 
@@ -221,6 +258,12 @@ theorem IsGenerator.shift_nonneg (hQ : IsGenerator Λ Q) (hδ : 0 ≤ δ) (s t :
 /-- **No event and exactly one event within the time `δ`**: the law of the model in continuous time
 has at least this part.
 
+* `S`: the states (implicit)
+* `[Fintype S]`, `[DecidableEq S]`: `S` is finite; equality in `S` can be decided
+* `Λ`: the bound of the rates (implicit)
+* `δ`: a number (implicit)
+* `Q`: an element of `Matrix S S ℝ`
+* `hδ`: `0 ≤ δ`
 * `hQ`: `Q` is a matrix of rates of at most `Λ`; `hδ`: `0 ≤ δ`
 * `s`, `t`: the states
 
@@ -269,6 +312,12 @@ theorem exp_generator_ge (hQ : IsGenerator Λ Q) (hδ : 0 ≤ δ) (s t : S) :
 /-- **The model in continuous time has laws of the state**: the rows of `exp (δ • Q)` are
 probabilities.
 
+* `S`: the states (implicit)
+* `[Fintype S]`, `[DecidableEq S]`: `S` is finite; equality in `S` can be decided
+* `Λ`: the bound of the rates (implicit)
+* `δ`: a number (implicit)
+* `Q`: an element of `Matrix S S ℝ`
+* `hδ`: `0 ≤ δ`
 * `hQ`: `Q` is a matrix of rates of at most `Λ`; `hδ`: `0 ≤ δ`
 
 The result is `exp (δ • Q) ∈ rowStochastic ℝ S`. -/
@@ -282,6 +331,12 @@ theorem exp_generator_mem (hQ : IsGenerator Λ Q) (hδ : 0 ≤ δ) :
 
 /-- **One step compared with the model in continuous time.**
 
+* `S`: the states (implicit)
+* `[Fintype S]`, `[DecidableEq S]`: `S` is finite; equality in `S` can be decided
+* `Λ`: the bound of the rates (implicit)
+* `δ`: a number (implicit)
+* `Q`: an element of `Matrix S S ℝ`
+* `hδ`, `hB`, `hC`: `0 ≤ δ`; `B ∈ Matrix.rowStochastic ℝ S`; `C ≤ Real.exp (-(Λ * δ))`
 * `hQ`: `Q` is a matrix of rates of at most `Λ`; `hδ`: `0 ≤ δ`
 * `B`: the law of a step (implicit), with `hB`: it is stochastic
 * `C`: a factor (implicit), with `hC`: `C ≤ e^(-Λ δ)`
@@ -306,6 +361,13 @@ theorem rowTV_exp_le (hQ : IsGenerator Λ Q) (hδ : 0 ≤ δ) {B : Matrix S S �
 
 /-- **`k` steps compared with the model in continuous time** at the time `k δ`.
 
+* `S`: the states (implicit)
+* `[Fintype S]`, `[DecidableEq S]`: `S` is finite; equality in `S` can be decided
+* `Λ`: the bound of the rates (implicit)
+* `δ`: a number (implicit)
+* `Q`: an element of `Matrix S S ℝ`
+* `s`: the state
+* `hδ`, `hB`, `hC`: `0 ≤ δ`; `B ∈ Matrix.rowStochastic ℝ S`; `C ≤ Real.exp (-(Λ * δ))`
 * `hQ`: `Q` is a matrix of rates of at most `Λ`; `hδ`: `0 ≤ δ`
 * `B`: the law of a step (implicit), with `hB`: it is stochastic
 * `C`: a factor (implicit), with `hC`: `C ≤ e^(-Λ δ)`

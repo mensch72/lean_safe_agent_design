@@ -42,10 +42,13 @@ variable {σ : Type 1} [Outlook σ] {Φ : Multiset (ℝ × σ) → ℝ} {R : Mov
 
 * `σ`: the kind of outlook that a person has, `Situation` or `Prospect` -/
 inductive Future (σ : Type 1) : Type 1
-  /-- an end, with the long-term power `x` -/
+  /-- an end, with the long-term power `x`
+
+  * `x`: the long-term power after it -/
   | stop (x : ℝ) : Future σ
   /-- one state.
 
+  * `[Fintype K]`: `K` is finite
   * `m`: the group: how many humans each player stands for, and the outlook of these humans
   * `K`: what can come next, with `[Fintype K]`: finitely many cases
   * `q`: their chances
@@ -56,6 +59,7 @@ inductive Future (σ : Type 1) : Type 1
 
 /-- the law of the wait and of a later value.
 
+* `[Fintype K]`: `K` is finite
 * `K`: the cases, a finite type (implicit)
 * `q`: their chances
 * `d`: the waits
@@ -72,6 +76,9 @@ negative.
 
 * the argument: the future
 
+* `σ`: the kind of outlook that a person has, `Situation` or `Prospect` (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+
 The result is a proposition. -/
 def Ok : Future σ → Prop
   | stop _ => True
@@ -81,6 +88,7 @@ def Ok : Future σ → Prop
 omit [Outlook σ] in
 /-- **Long-term power**, for a value of groups and a rule for one move.
 
+* `σ`: the kind of outlook that a person has, `Situation` or `Prospect` (implicit)
 * `Φ`: the value of a group
 * `R`: the rule: the long-term power of a state, from its present power and the law of the wait and
   of the later long-term power
@@ -95,6 +103,7 @@ omit [Outlook σ] in
 /-- **The lack of long-term power** of the published note, with a free unit `κ`, as a recursion:
 `W = E[κ (1 − e^(−ω D)) 2^(−η P) + e^(−ω D) W']`, and `W = 2^(−η x)` at an end.
 
+* `σ`: the kind of outlook that a person has, `Situation` or `Prospect` (implicit)
 * `η`: the exponent
 * `ω`: the rate
 * `κ`: the unit
@@ -113,6 +122,7 @@ end Future
 
 /-- the expectation under the law of a move.
 
+* `[Fintype K]`: `K` is finite
 * `K`, `q`, `d`, `x`: the cases, their chances, waits and later values (`K` implicit)
 * `f`: the function
 
@@ -129,6 +139,7 @@ theorem expect_moveLaw {K : Type} [Fintype K] (q d x : K → ℝ) (f : ℝ × �
 
 /-- the law of a move is one, for chances that form a law and waits that are not negative.
 
+* `[Fintype K]`: `K` is finite
 * `K`, `q`, `d`, `x`: the cases, their chances, waits and later values (implicit)
 * `h0`, `h1`: the chances are not negative and sum to 1
 * `hd`: no wait is negative
@@ -160,6 +171,8 @@ theorem isMoveLaw_moveLaw {K : Type} [Fintype K] {q d : K → ℝ} (x : K → �
 /-- **The axioms on the complete metric.** None of them names a goal if none in the list for one
 human does.
 
+* `σ`: the kind of outlook that a person has, `Situation` or `Prospect` (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
 * `A`: the list for one human, a property of a metric on outlooks
 * `Φ`: the value of a group
 * `R`: the rule for one move, which gives long-term power
@@ -203,6 +216,8 @@ theorem lowAxiomsUnit_real_iff (R : MoveRule ℝ) :
 /-- **The complete metric, for any kind of outlook and any list of axioms on one human** (compare
 `people_iff_of`).
 
+* `σ`: the kind of outlook that a person has, `Situation` or `Prospect` (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
 * `A`: the list (implicit), with
   * `h1`: it says that the powers of two unrelated outlooks add up
   * `h2`: it gives every number from 0 on as the power of some outlook
@@ -248,6 +263,8 @@ theorem complete_iff (Φ : Multiset (ℝ × Situation) → ℝ) (R : MoveRule �
 
 /-- **The rule for one move determines its three numbers.**
 
+* `hη`, `hω`, `hκ`, `hη'`: `0 < η`; `0 < ω`; `0 < κ`; `0 < η'`
+* `hω'`, `hκ'`: `0 < ω'`; `0 < κ'`
 * `η`, `ω`, `κ` and `η'`, `ω'`, `κ'`: the numbers (implicit), each positive
 * `h`: the two rules agree on all laws of a move, for the present power 0
 
@@ -268,6 +285,9 @@ theorem lowRuleUnit_numbers {η ω κ η' ω' κ' : ℝ} (hη : 0 < η) (hω : 0
 
 /-- **The values determine the six numbers.**
 
+* `hξ`, `hζ`, `hr`, `hη`: `0 < ξ`; `1 ≤ ζ`; `0 ≤ r`; `0 < η`
+* `hω`, `hκ`, `hξ'`, `hζ'`: `0 < ω`; `0 < κ`; `0 < ξ'`; `1 ≤ ζ'`
+* `hr'`, `hη'`, `hω'`, `hκ'`: `0 ≤ r'`; `0 < η'`; `0 < ω'`; `0 < κ'`
 * `ξ`, `ζ`, `r`, `η`, `ω`, `κ` and `ξ'`, `ζ'`, `r'`, `η'`, `ω'`, `κ'`: the numbers (implicit), each
   with its condition
 * `h`: the two powers of all agree on all groups
@@ -286,6 +306,11 @@ theorem complete_numbers {ξ ζ r η ω κ ξ' ζ' r' η' ω' κ' : ℝ} (hξ : 
 
 /-- **On a whole future** the metric is `−(1/η) log₂` of the solution of the note's recursion.
 
+* `σ`: the kind of outlook that a person has, `Situation` or `Prospect` (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `F`: an element of `GoalFree.Future σ`
+* `hΦ`, `hη`, `hω`, `hκ`: `∀ (m : Multiset (ℝ × σ)), GoalFree.IsPeople m → Φ m = P m`; `0 < η`; `0 <
+  ω`; `0 < κ`
 * `Φ`, `R`: the value of a group and the rule for one move (implicit)
 * `P`: the power of a group (implicit), with `hΦ`: on groups `Φ` is `P`
 * `η`, `ω`, `κ`: the exponent, the rate and the unit (implicit), with `hη`, `hω`, `hκ`: positive
@@ -329,6 +354,8 @@ state lasts for the time `d`, and after it the long-term power is `x`, whoever h
 situation. If the state is the one before a fair lot, its long-term power is larger than if it is
 decided already.
 
+* `hR`, `hξ`, `hg`, `hS`: `WholeLow.LowAxiomsUnit R`; `0 < ξ`; `GoalFree.AxiomLotNoGain X`; `S.Ok`
+* `hT`, `hne`, `hw`, `hd`: `T.Ok`; `X S ≠ X T`; `0 < w`; `0 < d`
 * `R`: the rule for one move (implicit), with `hR`: the axioms on power over time
 * `ξ`: the exponent (implicit), with `hξ`: positive
 * `X`: the metric for one human (implicit), with `hg`: no gain on average by drawing a lot

@@ -301,6 +301,8 @@ theorem countAxiomsCopies_iff (h𝒟 : 𝒟.Rich) (hp : 0 < p₀)
 
 /-- **(V1) holds for the rival count exactly for `θ = 1`**, if the humans have an action.
 
+* `[Nonempty H]`, `[Nonempty A]`, `[Nonempty Ar]`: `H` is not empty; `A` is not empty; `Ar` is not
+  empty
 * `H`, `A`, `Ar`: there are a human, an action of the humans and one of the robot (implicit)
 * `𝒟`, `p₀`: the class and the yardstick (implicit)
 * `h𝒟`, `hp`: the class is rich and `0 < p₀`

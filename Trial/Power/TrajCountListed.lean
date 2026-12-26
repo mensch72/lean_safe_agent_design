@@ -26,6 +26,7 @@ variable {n : ℕ} {St Ar Ah Γ X K : Type}
 
 /-- **The two sums of powers over the listed goals are equal.**
 
+* `[Semiring K]`: `K` is a semiring
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
   actions, the goal labels and the scalars (implicit), `[Semiring K]`: the scalars form a semiring
 * `C`: goal-attainment capability on the Round domain
@@ -39,6 +40,7 @@ theorem RoundGACObject.powerCount_eq_countPower [Semiring K] (C : RoundGACObject
 
 /-- **The power count of listed goals with volumes** is the sum over the list, for a real exponent.
 
+* `hg`: `goals.Nodup`
 * `Γ`, `X`: the goal labels and the states (implicit)
 * `goals`: the listed goals (implicit), `hg`: no goal is listed twice
 * `target`, `volume`: the target set and the volume of each goal
@@ -54,6 +56,8 @@ theorem GoalSet.listed_isPowerCountReal {goals : List Γ} (hg : goals.Nodup)
 
 /-- **`countPower` is the power count of the goal set with volume 1**, at a natural exponent.
 
+* `X`: the states (implicit)
+* `hg`: `(M.goals h).Nodup`
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `RoundGACObject.powerCount_eq_countPower` (implicit), `X`: the
   states of the target sets (implicit)
 * `M`: the model

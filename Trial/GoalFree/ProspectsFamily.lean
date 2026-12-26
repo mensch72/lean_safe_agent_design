@@ -42,6 +42,7 @@ namespace Prospect
 
 /-- **Further outcomes that no plan can bring about**, added to a prospect.
 
+* `[Fintype Ω]`: `Ω` is finite
 * `S`: the prospect
 * `Ω`: the further outcomes, finitely many (implicit)
 * `v`: their volumes
@@ -71,7 +72,10 @@ outcomes out of reach do not matter, and that over a choice the numbers of optio
 
 The result is a proposition, the conjunction of the fields. -/
 structure ProspectOptionAxioms (X : Prospect → ℝ) : Prop extends ProspectShared X where
-  /-- what no plan can bring about does not matter -/
+  /-- what no plan can bring about does not matter
+
+  * `X`: the metric (implicit)
+  * `self`: `GoalFree.ProspectOptionAxioms X` -/
   outOfReach : Prospect.AxiomOutOfReach X
   /-- over a choice the numbers of options add up -/
   optionsAdd : Prospect.AxiomOptionsAdd X
@@ -127,6 +131,9 @@ variable {S T : Prospect} {α z s : ℝ}
 
 /-- the mean discount is at most 1.
 
+* `S`: the prospect (implicit)
+* `s`: the rate (implicit)
+* `hS`, `hs`: `S.Ok`; `0 ≤ s`
 * `S` (implicit), with `hS`: its laws, `hs`: a rate that is not negative
 * `a`, `y`: a plan and an outcome
 
@@ -146,6 +153,9 @@ theorem disc_nonneg (S : Prospect) (s : ℝ) (a : S.Opt) (y : S.Out) : 0 ≤ S.d
 
 /-- the discounted chance is at most 1.
 
+* `S`: the prospect (implicit)
+* `s`: the rate (implicit)
+* `hS`, `hs`: `S.Ok`; `0 ≤ s`
 * `S` (implicit), with `hS`: its laws, `hs`: a rate that is not negative
 * `a`, `y`: a plan and an outcome
 
@@ -157,6 +167,11 @@ theorem Ok.disc_le_one (hS : S.Ok) (hs : 0 ≤ s) (a : S.Opt) (y : S.Out) : S.di
 
 /-- the sums are bounded.
 
+* `S`: the prospect (implicit)
+* `α`: the order of the mean over the plans (implicit)
+* `z`: the exponent of the chances (implicit)
+* `s`: the rate (implicit)
+* `hS`, `hs`, `hα`, `hz`: `S.Ok`; `0 ≤ s`; `0 < α`; `0 ≤ z`
 * `S` (implicit), with `hS`: its laws, `hs`: a rate that is not negative
 * `α`, `z` (implicit), with `hα`: positive, `hz`: not negative
 
@@ -177,6 +192,14 @@ theorem Ok.bddAbove_sums (hS : S.Ok) (hs : 0 ≤ s) (hα : 0 < α) (hz : 0 ≤ z
 
 /-- each way to draw one of finitely many plans gives at most the greatest sum.
 
+* `[Fintype J]`: `J` is finite
+* `S`: the prospect (implicit)
+* `α`: the order of the mean over the plans (implicit)
+* `z`: the exponent of the chances (implicit)
+* `s`: the rate (implicit)
+* `h`: an element of `J → S.Opt`
+* `hS`, `hs`, `hα`, `hz`: `S.Ok`; `0 ≤ s`; `0 < α`; `0 ≤ z`
+* `hw`: `GoalFree.IsLaw w`
 * `S` (implicit), with `hS`: its laws, `hs`: a rate that is not negative
 * `α`, `z` (implicit), with `hα`: positive, `hz`: not negative
 * `J`: names of the plans, finitely many (implicit), `h`: the plans
@@ -197,6 +220,13 @@ theorem Ok.rowSum_le (hS : S.Ok) (hs : 0 ≤ s) (hα : 0 < α) (hz : 0 ≤ z) {J
 
 /-- a common bound of all multiples of the sums is a bound of this multiple of the greatest one.
 
+* `S`: the prospect (implicit)
+* `α`: the order of the mean over the plans (implicit)
+* `z`: the exponent of the chances (implicit)
+* `s`: the rate (implicit)
+* `hc`: `0 ≤ c`
+* `h`: `∀ (n : ℕ) (h : Fin n → S.Opt) (w : Fin n → ℝ), GoalFree.IsLaw w → c * GoalFree.rowSum α z
+  S.vol (fun i ↦ S.disc s (h i)) w ≤ b`
 * `S`, `α`, `z`, `s` (implicit)
 * `c`: the factor (implicit), with `hc`: not negative
 * `b`: the bound (implicit), with `h`: it holds for each way to draw one of finitely many plans
@@ -219,6 +249,12 @@ theorem mul_bestSum_le {c b : ℝ} (hc : 0 ≤ c) (h : ∀ (n : ℕ) (h : Fin n 
 
 /-- a bound of all sums is a bound of the greatest one.
 
+* `S`: the prospect (implicit)
+* `α`: the order of the mean over the plans (implicit)
+* `z`: the exponent of the chances (implicit)
+* `s`: the rate (implicit)
+* `h`: `∀ (n : ℕ) (h : Fin n → S.Opt) (w : Fin n → ℝ), GoalFree.IsLaw w → GoalFree.rowSum α z S.vol
+  (fun i ↦ S.disc s (h i)) w ≤ b`
 * `S`, `α`, `z`, `s` (implicit)
 * `b`: the bound (implicit), with `h`: it holds for each way to draw one of finitely many plans
 
@@ -231,6 +267,11 @@ theorem bestSum_le {b : ℝ} (h : ∀ (n : ℕ) (h : Fin n → S.Opt) (w : Fin n
 
 /-- below the greatest sum there is always a sum that is greater.
 
+* `S`: the prospect (implicit)
+* `α`: the order of the mean over the plans (implicit)
+* `z`: the exponent of the chances (implicit)
+* `s`: the rate (implicit)
+* `ht`: `t < GoalFree.Prospect.bestSum α z s S`
 * `S`, `α`, `z`, `s` (implicit)
 * `t`: a number (implicit), with `ht`: smaller than the greatest sum
 
@@ -246,6 +287,11 @@ theorem exists_lt_rowSum {t : ℝ} (ht : t < S.bestSum α z s) :
 
 /-- the greatest sum is positive.
 
+* `S`: the prospect (implicit)
+* `α`: the order of the mean over the plans (implicit)
+* `z`: the exponent of the chances (implicit)
+* `s`: the rate (implicit)
+* `hS`, `hs`, `hα`, `hz`: `S.Ok`; `0 ≤ s`; `0 < α`; `0 ≤ z`
 * `S` (implicit), with `hS`: its laws, `hs`: a rate that is not negative
 * `α`, `z` (implicit), with `hα`: positive, `hz`: not negative
 
@@ -268,6 +314,14 @@ theorem Ok.bestSum_pos (hS : S.Ok) (hs : 0 ≤ s) (hα : 0 < α) (hz : 0 ≤ z) 
 
 /-- a change of the outcome that nobody steers does not raise the greatest sum.
 
+* `Ω`: the further outcomes, finitely many (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `S`: the prospect (implicit)
+* `α`: the order of the mean over the plans (implicit)
+* `z`: the exponent of the chances (implicit)
+* `s`: the rate (implicit)
+* `hS`, `hs`, `hα`, `hz`: `S.Ok`; `0 ≤ s`; `1 ≤ α`; `1 ≤ z`
+* `hκ`: `Pool.IsChannel κ`
 * `S` (implicit), with `hS`: its laws, `hs`: a rate that is not negative
 * `α`, `z` (implicit), with `hα`, `hz`: at least 1
 * `κ`: the channel (implicit), with `hκ`: its laws
@@ -292,6 +346,15 @@ theorem Ok.bestSum_noise_le (hS : S.Ok) (hs : 0 ≤ s) (hα : 1 ≤ α) (hz : 1 
 
 /-- **mixtures of plans, and plans that are no sooner and no surer, add nothing.**
 
+* `[Fintype Ω]`, `[Nonempty A]`, `[Nonempty B]`: `Ω` is finite; `A` is not empty; `B` is not empty
+* `α`: the order of the mean over the plans (implicit)
+* `z`: the exponent of the chances (implicit)
+* `s`: the rate (implicit)
+* `P`: an element of `A → Ω → MeasureTheory.Measure ℝ`
+* `Q`: an element of `B → Ω → MeasureTheory.Measure ℝ`
+* `hs`, `hα`, `hz`: `0 ≤ s`; `1 ≤ α`; `1 ≤ z`
+* `hP`: `{ Out := Ω, fin := inst✝², Opt := A, ne := inst✝¹, law := P, vol := v }.Ok`
+* `hQ`: `{ Out := Ω, fin := inst✝², Opt := B, ne := inst✝, law := Q, vol := v }.Ok`
 * `Ω`, `A`, `B`: the outcomes and the two sets of plans (implicit)
 * `v`: the volumes, `P`, `Q`: the laws of the times (implicit), with `hP`, `hQ`: both prospects have
   their laws

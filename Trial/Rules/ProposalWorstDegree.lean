@@ -63,6 +63,9 @@ variable [DecidableEq St] [Fintype St]
 
 /-- **The trees that hang at the nodes of this tree.** A device of the proof.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `could`: the data and what the humans may do
 * the tree
 
@@ -95,6 +98,9 @@ inductive OfPeople (D : Proposal n St Ar Ah Γ Θ) (could : St → List (List Ah
 
 /-- **A step is the robot's decision for an action at a state.** A device of the proof.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `could`: the data and what the humans may do
 * `t`, `st`: the tree (implicit) and the step
 * `s`, `i`, `a`: the state, the place in the menu, and the action there
@@ -115,6 +121,9 @@ structure IsMove (D : Proposal n St Ar Ah Γ Θ) (could : St → List (List Ah))
 /-- **The action that a step of the tree stands for**: the state and the robot's action, if the step
 is a decision of the robot.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `could`: the data and what the humans may do
 * `t`: the tree in which the step is taken (implicit)
 * `st`: the step
@@ -130,6 +139,9 @@ noncomputable def moved (D : Proposal n St Ar Ah Γ Θ) (could : St → List (Li
 
 /-- **The robot's choices on the way to a node.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
 * `D`, `could`: the data and what the humans may do
 * `T`: the tree (implicit)
 * `p`: the way
@@ -143,6 +155,11 @@ variable {D : Proposal n St Ar Ah Γ Θ} {could : St → List (List Ah)}
 
 /-- the tree of a play is one of these trees.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
+* `D`: the data of the rule (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
 * `hD`: the laws of the data
 * `N`, `s`, `h`: a bound of the number of rounds that is at least the rank of the state
 
@@ -161,6 +178,11 @@ theorem ofPeople_tree (hD : D.Ok) {N : ℕ} {s : St} (h : D.model.rank s ≤ N) 
 /-- **Every step** leads to one of these trees again, and it is the robot's decision for an action,
 or a step at a node that the robot does not own.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
+* `D`: the data of the rule (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
 * `hD`, `hC`: the laws of the data and of the list
 * `t`, `ht`, `st`: a tree at a node of the tree of a play, and a step in it
 
@@ -224,6 +246,11 @@ theorem people_cases (hD : D.Ok) (hC : D.May could) {t : GTree (D.peopleSig coul
 
 /-- the trees at the nodes below are of the same kind.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `[DecidableEq St]`, `[Fintype St]`: equality in `St` can be decided; `St` is finite
+* `D`: the data of the rule (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
 * `hD`, `hC`: the laws of the data and of the list
 * `t`, `h`, `p`: a tree at a node of the tree of a play, and a way in it
 
@@ -242,6 +269,13 @@ variable {I : Type} [DecidableEq I] {ag : OwnerMap (D.peopleSig could) I}
 
 /-- the likelihood of harm at a node where the robot decides reads its state only.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the constraints
+  (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
+* `D`: the data of the rule (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
 * `hD`, `hC`: the laws of the data and of the list
 * `ag`, `G`, `hG`, `hP`: the owners of the information sets, and a group that owns those of the
   robot and none of the humans
@@ -270,6 +304,13 @@ theorem like_at (hD : D.Ok) (hC : D.May could) (hG : ∀ s, ag (.inl s) ∈ G)
 
 /-- the worst likelihood of a strategy at such a node.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the constraints
+  (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
+* `D`: the data of the rule (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
 * `hD`, `hC`, `ag`, `G`, `hG`, `hP`: as in `like_at`
 * `T`, `hT`: a tree at a node of the tree of a play
 * `IM`, `hIM`: an information model that keeps the information sets apart
@@ -289,6 +330,25 @@ theorem lam_at (hD : D.Ok) (hC : D.May could) (hG : ∀ s, ag (.inl s) ∈ G)
 
 * the arguments: as in `lam_at`
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the constraints
+  (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
+* `D`: the data of the rule (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
+* `ag`: who decides at each node (implicit)
+* `G`: a group of players (implicit)
+* `IM`: what each player knows (implicit)
+* `T`: the tree (implicit)
+* `hD`: the laws of the data
+* `hT`: the tree is one of the play
+* `p`: a path in the tree (implicit)
+* `s`: the end state (implicit)
+* `hC`, `hG`, `hP`, `hIM`: `D.May could`; `∀ (s : St), ag (Sum.inl s) ∈ G`; `∀ (s : St), ag (Sum.inr
+  s) ∉ G`; `Constrained.KeepsLabels IM`
+* `hl`: `p.subtree.label? = some (Sum.inl s)`
+
 The result is an equation. -/
 theorem mu_at (hD : D.Ok) (hC : D.May could) (hG : ∀ s, ag (.inl s) ∈ G)
     (hP : ∀ s, ag (.inr s) ∉ G) (hT : OfPeople D could T) (hIM : KeepsLabels IM) {p : Path T}
@@ -306,6 +366,24 @@ theorem mu_at (hD : D.Ok) (hC : D.May could) (hG : ∀ s, ag (.inl s) ∈ G)
 state.
 
 * the arguments: as in `lam_at`; and
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the constraints
+  (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
+* `D`: the data of the rule (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
+* `ag`: who decides at each node (implicit)
+* `G`: a group of players (implicit)
+* `IM`: what each player knows (implicit)
+* `T`: the tree (implicit)
+* `hD`: the laws of the data
+* `hT`: the tree is one of the play
+* `p`: a path in the tree (implicit)
+* `s`: the end state (implicit)
+* `hC`, `hG`, `hP`, `hIM`: `D.May could`; `∀ (s : St), ag (Sum.inl s) ∈ G`; `∀ (s : St), ag (Sum.inr
+  s) ∉ G`; `Constrained.KeepsLabels IM`
+* `hl`: `p.subtree.label? = some (Sum.inl s)`
 * `i`, `a`, `hs`, `ha`: the place in the menu and the action there, at a state before the end
 
 The result is an equation. -/
@@ -349,6 +427,22 @@ theorem muAct_at (hD : D.Ok) (hC : D.May could) (hG : ∀ s, ag (.inl s) ∈ G)
 of the robot.
 
 * the arguments: as in `lam_at`; and
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the constraints
+  (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
+* `D`: the data of the rule (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
+* `ag`: who decides at each node (implicit)
+* `G`: a group of players (implicit)
+* `IM`: what each player knows (implicit)
+* `T`: the tree (implicit)
+* `hD`: the laws of the data
+* `hT`: the tree is one of the play
+* `p`: a path in the tree (implicit)
+* `hC`, `hG`, `hP`, `hIM`: `D.May could`; `∀ (s : St), ag (Sum.inl s) ∈ G`; `∀ (s : St), ag (Sum.inr
+  s) ∉ G`; `Constrained.KeepsLabels IM`
 * `π`: a policy; it is not read
 * `st`, `s`, `i`, `a`, `hc`: a step at `p` that is the robot's decision for the action `a` at `s`
 
@@ -370,6 +464,16 @@ theorem dmu_at (hD : D.Ok) (hC : D.May could) (hG : ∀ s, ag (.inl s) ∈ G)
 the robot chooses `a` at `s`. Then its sum along the way to a node, over the decisions of the robot,
 is the sum of `g` over the robot's choices.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the constraints
+  (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
+* `D`: the data of the rule (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
+* `ag`: who decides at each node (implicit)
+* `G`: a group of players (implicit)
+* `T`: the tree (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 * `hG`, `hP`: the group owns the decisions of the robot and none of the humans
 * `hT`: the tree is one of the play
@@ -415,6 +519,13 @@ humans' behaviour is not known. At every node of the tree in which the humans de
 contributions of the third reading along the way is the backward degree of responsibility of the
 robot for the harm in variant 2 of the library, the caused increase in the minimax likelihood.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `I`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have, the constraints
+  (implicit)
+* `[DecidableEq St]`, `[Fintype St]`, `[DecidableEq I]`: equality in `St` can be decided; `St` is
+  finite; equality in `I` can be decided
+* `D`: the data of the rule (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
 * `ag`, `G`, `hG`, `hP`: the owners of the information sets, and a group that owns those of the
   robot and none of the humans; for example the robot alone

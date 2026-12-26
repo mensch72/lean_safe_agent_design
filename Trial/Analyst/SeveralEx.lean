@@ -120,47 +120,69 @@ def minds (salts : Bool) : Minds sig W ℚ Ai where
     | .a => fun _ _ _ => FinDist.pure true
     | .b => fun (s : Bool) _ _ => FinDist.pure (s && salts)
 
-/-- the memories of the two can be compared (`salts`: the program of `b`) -/
+/-- the memories of the two can be compared (`salts`: the program of `b`)
+
+* `salts`: one of two cases -/
 instance (salts : Bool) : DecidableEq (minds salts).Mems := fun μ ν =>
   @decidable_of_iff _ (@Eq ℕ (μ .a) (ν .a) ∧ @Eq Bool (μ .b) (ν .b))
     ⟨fun h => funext fun | .a => h.1 | .b => h.2, fun h => h ▸ ⟨rfl, rfl⟩⟩
     (@instDecidableAnd _ _ (Nat.decEq (μ .a) (ν .a)) (Bool.decEq (μ .b) (ν .b)))
 
-/-- two memories (`n`: the count of `a`; `s`: whether `b` remembers ice; `salts`: its program) -/
+/-- two memories (`n`: the count of `a`; `s`: whether `b` remembers ice; `salts`: its program)
+
+* `n`: the count of `a`
+* `salts`: one of two cases (implicit)
+* `s`: one of two cases -/
 def mem {salts : Bool} (n : ℕ) (s : Bool) : (minds salts).Mems := fun
   | .a => n
   | .b => s
 
-/-- every pair of memories is of this form (`salts`: the program of `b`; `μ`: the memories) -/
+/-- every pair of memories is of this form (`salts`: the program of `b`; `μ`: the memories)
+
+* `salts`: one of two cases (implicit)
+* `μ`: an element of `(SeveralEx.minds salts).Mems` -/
 theorem exists_mem {salts : Bool} (μ : (minds salts).Mems) : ∃ n s, μ = mem n s :=
   ⟨μ .a, μ .b, funext fun | .a => rfl | .b => rfl⟩
 
-/-- the person's policy (`go`: whether the person walks) -/
+/-- the person's policy (`go`: whether the person walks)
+
+* `go`: one of two cases -/
 def person (go : Bool) : StatePolicy sig W ℚ := fun _ _ => FinDist.pure go
 
 /-- **reality**: the world in which ice is left with probability 1/10, with both minds in the state
-(`salts`: the program of `b`) -/
+(`salts`: the program of `b`)
+
+* `salts`: one of two cases -/
 abbrev reality (salts : Bool) : EventGameForm sig (W × (minds salts).Mems) ℚ :=
   (minds salts).form (world (1 / 10))
 
 /-- the policy in force in reality: both AI players are closed (`salts`, `go`: the program of `b`
-and the person's choice) -/
+and the person's choice)
+
+* `salts`, `go`: one of two cases -/
 abbrev inForce (salts go : Bool) : StatePolicy sig (W × (minds salts).Mems) ℚ :=
   (minds salts).close (world (1 / 10)) (fun _ => true) fun e z => person go e z.1
 
 /-- the behaviour that a model without minds believes in: `a` clears, `b` is idle (`go`: the
-person's choice) -/
+person's choice)
+
+* `go`: one of two cases -/
 def believed (go : Bool) : StatePolicy sig W ℚ := fun
   | .clear, _ => FinDist.pure true
   | .salt, _ => FinDist.pure false
   | .walk, _ => FinDist.pure go
 
 /-- the interpretation map of `a`'s model, which is `world 0`: ice and minds are left out
-(`salts`: the program of `b`) -/
+(`salts`: the program of `b`)
+
+* `salts`: one of two cases -/
 def mapA (salts : Bool) : InterpMap sig sig (W × (minds salts).Mems) W :=
   ⟨fun z => (z.1.1, false, z.1.2.2), id, id⟩
 
-/-- where the model of `a` fits: no ice, and `b` remembers none (`salts`: the program of `b`) -/
+/-- where the model of `a` fits: no ice, and `b` remembers none (`salts`: the program of `b`)
+
+* `salts`: one of two cases
+* `z`: an element of `SeveralEx.W × (SeveralEx.minds salts).Mems` -/
 def fitA (salts : Bool) (z : W × (minds salts).Mems) : Bool := !z.1.2.1 && !(show Bool from z.2 .b)
 
 /-- **the model of `b`**: the world with twice the probability of ice, and its own memory -/
@@ -168,17 +190,23 @@ def modelB : EventGameForm sig (W × Bool) ℚ :=
   withMind (world (1 / 5)) (fun _ _ _ x => x.2.1) fun s r => s || r
 
 /-- the policy in the model of `b`: its own program on its memory, `a` clears (`salts`, `go`: the
-program of `b` and the person's choice) -/
+program of `b` and the person's choice)
+
+* `salts`, `go`: one of two cases -/
 def policyB (salts go : Bool) : StatePolicy sig (W × Bool) ℚ :=
   mindPolicy (world (1 / 5)) .b (fun s _ _ => FinDist.pure (s && salts)) (believed go)
 
 /-- the map from "reality seen from `b`" to the model of `b`: the mind of `a` is left out
-(`salts`: the program of `b`) -/
+(`salts`: the program of `b`)
+
+* `salts`: one of two cases -/
 def dropA (salts : Bool) : InterpMap sig sig
     ((W × ((minds salts).others .b).Mems) × (minds salts).Mem .b) (W × Bool) :=
   ⟨fun z => (z.1.1, z.2), id, id⟩
 
-/-- the goal of the person: to have arrived (`x`: the state of the world) -/
+/-- the goal of the person: to have arrived (`x`: the state of the world)
+
+* `x`: an element of `SeveralEx.W` -/
 def arrived (x : W) : Bool := decide (x.1 = 0) && x.2.2
 
 /-! ### Well-formed models and policies -/
@@ -189,6 +217,8 @@ theorem world_wf : (world (1 / 10)).WF ∧ (world (1 / 5)).WF ∧ (world 0).WF :
 
 /-- a sure action is a policy of any form over `sig`
 
+* `σ`: an element of `StatePolicy SeveralEx.sig X ℚ`
+* `h`: `∀ (e : SeveralEx.sig.E) (y : X), σ e y = FinDist.pure (m e y)`
 * `X`, `G`: the states and the form, `σ`: the policy
 * `m`: the action at every event type and state, with `h`: `σ` takes it
 
@@ -198,7 +228,9 @@ theorem pure_isPolicy {X : Type} (G : EventGameForm sig X ℚ) {σ : StatePolicy
   ⟨fun e y a _ => by cases a <;> simp [EventGameForm.menuAt],
     fun _ _ _ _ => by rw [h]; exact FinDist.isProb_pure _⟩
 
-/-- the policy in force is a policy of reality (`salts`, `go`: as in `inForce`) -/
+/-- the policy in force is a policy of reality (`salts`, `go`: as in `inForce`)
+
+* `salts`, `go`: one of two cases -/
 theorem inForce_isPolicy (salts go : Bool) :
     (inForce salts go).IsPolicyAtDraws (reality salts) :=
   pure_isPolicy _ (fun
@@ -206,7 +238,9 @@ theorem inForce_isPolicy (salts go : Bool) :
     | .salt, z => (show Bool from z.2 .b) && salts
     | .walk, _ => go) fun e _ => by cases e <;> rfl
 
-/-- the policy in the model of `b` is a policy of it (`salts`, `go`: as in `policyB`) -/
+/-- the policy in the model of `b` is a policy of it (`salts`, `go`: as in `policyB`)
+
+* `salts`, `go`: one of two cases -/
 theorem policyB_isPolicy (salts go : Bool) : (policyB salts go).IsPolicyAtDraws modelB :=
   pure_isPolicy _ (fun
     | .clear, _ => true
@@ -214,7 +248,11 @@ theorem policyB_isPolicy (salts go : Bool) : (policyB salts go).IsPolicyAtDraws 
     | .walk, _ => go) fun e _ => by cases e <;> rfl
 
 /-- the laws of actions in reality (`salts`, `go`: as in `inForce`; `x`, `k`, `s`: the state of the
-world, the count of `a` and the memory of `b`) -/
+world, the count of `a` and the memory of `b`)
+
+* `salts`, `go`, `s`: one of two cases
+* `x`: an element of `SeveralEx.W`
+* `k`: a natural number -/
 theorem inForce_eq (salts go : Bool) (x : W) (k : ℕ) (s : Bool) :
     inForce salts go .clear (x, mem k s) = FinDist.pure true ∧
       inForce salts go .salt (x, mem k s) = FinDist.pure (s && salts) ∧
@@ -222,7 +260,9 @@ theorem inForce_eq (salts go : Bool) (x : W) (k : ℕ) (s : Bool) :
 
 /-! ### The two errors -/
 
-/-- **the model of `a` fits on `fitA`** with the tolerance 0 (`salts`, `go`: as in `inForce`) -/
+/-- **the model of `a` fits on `fitA`** with the tolerance 0 (`salts`, `go`: as in `inForce`)
+
+* `salts`, `go`: one of two cases -/
 theorem fitsA (salts go : Bool) : (mapA salts).ComparableOn (reality salts) (inForce salts go)
     (fun _ => 1) (world 0) (believed go) (fun _ => 1) (fitA salts) 0 where
   wf := (minds salts).form_wf _ world_wf.1
@@ -258,25 +298,34 @@ theorem fitsA (salts go : Bool) : (mapA salts).ComparableOn (reality salts) (inF
           + (0 * f ⟨(3, false, r), .clear, (3, false, r), true, (2, true, false)⟩ + 0)) + 0) + 0
       ring
 
-/-- the start in reality: three events to go, no ice, no memories (`salts`: the program of `b`) -/
+/-- the start in reality: three events to go, no ice, no memories (`salts`: the program of `b`)
+
+* `salts`: one of two cases -/
 def start (salts : Bool) : W × (minds salts).Mems := ((3, false, false), mem 0 false)
 
 /-- the policy of "reality seen from `b`": the program of `b` over the world in which `a` is closed
-(`salts`, `go`: as in `inForce`) -/
+(`salts`, `go`: as in `inForce`)
+
+* `salts`, `go`: one of two cases -/
 abbrev seenPolicy (salts go : Bool) :
     StatePolicy sig ((W × ((minds salts).others .b).Mems) × (minds salts).Mem .b) ℚ :=
   mindPolicy (((minds salts).others .b).form (world (1 / 10))) .b ((minds salts).proc .b)
     (((minds salts).others .b).close (world (1 / 10)) (fun _ => true) fun e z => person go e z.1)
 
 /-- the laws of actions of `seenPolicy` (`salts`, `go`: as there; `y`, `s`: the state of the world
-with the mind of `a`, and the memory of `b`) -/
+with the mind of `a`, and the memory of `b`)
+
+* `salts`, `go`, `s`: one of two cases
+* `y`: an element of `SeveralEx.W × ((SeveralEx.minds salts).others SeveralEx.Ai.b).Mems` -/
 theorem seenPolicy_eq (salts go : Bool) (y : W × ((minds salts).others .b).Mems) (s : Bool) :
     seenPolicy salts go .clear (y, s) = FinDist.pure true ∧
       seenPolicy salts go .salt (y, s) = FinDist.pure (s && salts) ∧
       seenPolicy salts go .walk (y, s) = FinDist.pure go := ⟨rfl, rfl, rfl⟩
 
 /-- the renaming to "reality seen from `b`" can be compared and is exact; it is the theorem for
-several AI players (`salts`, `go`: as in `inForce`) -/
+several AI players (`salts`, `go`: as in `inForce`)
+
+* `salts`, `go`: one of two cases -/
 theorem splitB (salts go : Bool) :
     ((minds salts).split .b).Comparable (reality salts) (inForce salts go) (fun _ => 1)
       ((minds salts).seenBy .b (world (1 / 10))) (seenPolicy salts go) (fun _ => 1) 1 ∧
@@ -292,7 +341,9 @@ theorem splitB (salts go : Bool) :
     | .salt, z => (show Bool from z.2) && salts
     | .walk, _ => go) fun e _ => by cases e <;> rfl
 
-/-- "reality seen from `b`" and the model of `b` can be compared (`salts`, `go`: as in `inForce`) -/
+/-- "reality seen from `b`" and the model of `b` can be compared (`salts`, `go`: as in `inForce`)
+
+* `salts`, `go`: one of two cases -/
 theorem compB (salts go : Bool) :
     (dropA salts).Comparable ((minds salts).seenBy .b (world (1 / 10))) (seenPolicy salts go)
       (fun _ => 1) modelB (policyB salts go) (fun _ => 1) 1 where
@@ -311,7 +362,11 @@ theorem compB (salts go : Bool) :
   q_le_one := le_rfl
 
 /-- **the tolerance of the model of `b` is 1/10 per event**; only clearing is misspecified
-(`salts`, `go`: as in `inForce`; `z`: a state that is not terminal, by `ht`) -/
+(`salts`, `go`: as in `inForce`; `z`: a state that is not terminal, by `ht`)
+
+* `salts`, `go`: one of two cases
+* `ht`: `((SeveralEx.minds salts).seenBy SeveralEx.Ai.b (SeveralEx.world (1 / 10))).isTerminal z =
+  false` -/
 theorem nearB (salts go : Bool)
     (z : (W × ((minds salts).others .b).Mems) × (minds salts).Mem .b)
     (ht : ((minds salts).seenBy .b (world (1 / 10))).isTerminal z = false) :
@@ -346,7 +401,9 @@ def statesB : List (W × Bool) := ([3, 2, 1, 0] : List (Fin 4)).flatMap fun n =>
   [false, true].flatMap fun i => [false, true].flatMap fun r =>
     [((n, i, r), false), ((n, i, r), true)]
 
-/-- the states of reality in which `a` has counted rightly (`salts`: the program of `b`) -/
+/-- the states of reality in which `a` has counted rightly (`salts`: the program of `b`)
+
+* `salts`: one of two cases -/
 def statesR (salts : Bool) : List (W × (minds salts).Mems) :=
   statesB.map fun z => (z.1, mem (3 - z.1.1.val) z.2)
 
@@ -375,7 +432,9 @@ theorem values :
     decide +kernel
 
 /-- play leaves the states in which the model of `a` fits with probability 1/10 (`salts`: the
-program of `b`) -/
+program of `b`)
+
+* `salts`: one of two cases -/
 theorem leaveA (salts : Bool) :
     (reality salts).leave (inForce salts true) (fitA salts) (start salts) = 1 / 10 := by
   rw [EventGameForm.leave_eq_gac _ _ _ (fun _ _ => rfl) (by cases salts <;> rfl),
@@ -384,7 +443,9 @@ theorem leaveA (salts : Bool) :
   cases salts <;> decide +kernel
 
 /-- **the model of `a` is wrong by at most 1/10**; by `values` this bound is attained
-for `salts = false` and not for `salts = true` (`salts`: the program of `b`) -/
+for `salts = false` and not for `salts = true` (`salts`: the program of `b`)
+
+* `salts`: one of two cases -/
 theorem errorA (salts : Bool) :
     |(world 0).gac (fun _ => 1) (believed true) arrived (fun _ => 0) (3, false, false)
       - (reality salts).gac (fun _ => 1) (inForce salts true) (fun z => arrived z.1) (fun _ => 0)
@@ -395,7 +456,9 @@ theorem errorA (salts : Bool) :
     (by cases salts <;> rfl)
 
 /-- **the model of `b` is wrong by at most 271/1000**: the bound through the exact renaming and the
-map with the tolerance 1/10, for three events (`salts`: the program of `b`) -/
+map with the tolerance 1/10, for three events (`salts`: the program of `b`)
+
+* `salts`: one of two cases -/
 theorem errorB (salts : Bool) :
     |modelB.gac (fun _ => 1) (policyB salts true) (fun z => arrived z.1) (fun _ => 0)
         ((3, false, false), false)

@@ -66,6 +66,7 @@ noncomputable def flowHier (F : Flow S) (ω : H → ℝ) (ar : Ar) :
 
 /-- the hierarchy of a course of events is timed.
 
+* `S`, `H`, `A`, `Ar`: the situations, the players, the actions, the robot's actions (implicit)
 * `F`, `ω`, `ar`: as in `flowHier`
 * `hω`: the numbers of humans are positive
 
@@ -112,6 +113,7 @@ theorem flowHier_timed (F : Flow S) {ω : H → ℝ} (hω : ∀ h, 0 < ω h) (ar
 
 /-- at a chain with one state there is no hand-over, and the edge is that of the course of events.
 
+* `S`, `H`, `A`, `Ar`: the situations, the players, the actions, the robot's actions (implicit)
 * `F`, `ω`, `ar`: as in `flowHier`
 * `x`: the state
 
@@ -127,6 +129,7 @@ theorem flowHier_one (F : Flow S) (ω : H → ℝ) (ar : Ar) (x : S) :
 
 /-- **The recursion on the hierarchy is that on the course of events.**
 
+* `S`, `H`, `A`, `Ar`: the situations, the players, the actions, the robot's actions (implicit)
 * `F`, `ω`, `ar`: as in `flowHier`
 * `hω`: the numbers of humans are positive
 * `p`, `y`: the parameters, and the present powerlessness on the chains
@@ -151,6 +154,7 @@ theorem longLow_flowHier (F : Flow S) {ω : H → ℝ} (hω : ∀ h, 0 < ω h) (
 
 /-- the state of a chain: that of its finest model, and `s₀` for the empty chain.
 
+* `S`: the situations (implicit)
 * `s₀`: a state
 * the last argument: the chain
 
@@ -161,6 +165,7 @@ def headOf (s₀ : S) : Sit Unit (fun _ => S) → S
 
 /-- a life in a course of events, read on the chains of the hierarchy.
 
+* `S`: the situations (implicit)
 * `s₀`: a state, for the empty chain
 * `l`: the life
 

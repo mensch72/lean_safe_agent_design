@@ -114,6 +114,17 @@ theorem le_solution_of_lower {rank : X → ℕ} {k : Kern K X X} (hk : RankDecre
 /-- **A function above one step of the system is above its solution**, for weights that are not
 negative and finite play.
 
+* `X`, `K`, `V`: the states, the scalars, the values (implicit)
+* `[Semiring K]`, `[PartialOrder K]`, `[AddCommMonoid V]`, `[PartialOrder V]`, `[IsOrderedAddMonoid
+  V]`, `[Module K V]`, `[PosSMulMono K V]`: `K` is a semiring; `K` is ordered; the elements of `V`
+  can be added; `V` is ordered; sums in `V` respect the order; vectors with scalars; multiples
+  respect the order
+* `rank`: a natural number for each state (implicit)
+* `k`: the kernel (implicit)
+* `hk`: every real move lowers the rank
+* `hn`: the weights are not negative
+* `c`, `v`: a value for each state (implicit)
+* `hv`: `∀ (x : X), v x = c x + (k x).expect v`
 * `X`, `K`, `V` and their instances, `rank`, `k`, `hk`, `hn`, `c`, `v`, `hv`: as in
   `le_solution_of_lower`
 * `U`, `hU`: a function with `c x + E_{k x}[U] ≤ U x` at every state
@@ -239,6 +250,10 @@ def IsLower [LE V] (𝓕 : Set (ModelFamily K V ι St × (Place ι St → V))) (
 /-- **An upper function for all possibilities**: at every place it lies above one step of the
 joined system of every possibility.
 
+* `K`, `V`, `ι`, `St`: the scalars, the values, the names of the models, the states of each model
+  (implicit)
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`, `[LE V]`: `K` is a semiring; the elements of
+  `V` can be added; vectors with scalars; the order of `V`
 * `K`, `V`, `ι`, `St` and their instances, `[LE V]`: as in `IsLower`
 * `𝓕`, `r`: the possibilities and the rule
 * `U`: the function on the places
@@ -251,6 +266,10 @@ def IsUpper [LE V] (𝓕 : Set (ModelFamily K V ι St × (Place ι St → V))) (
 /-- **Fewer possibilities keep a lower function**: a refinement that excludes possibilities only
 narrows the bounds.
 
+* `K`, `V`, `ι`, `St`: the scalars, the values, the names of the models, the states of each model
+  (implicit)
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`, `[LE V]`: `K` is a semiring; the elements of
+  `V` can be added; vectors with scalars; the order of `V`
 * `K`, `V`, `ι`, `St` and their instances, `[LE V]`: as in `IsLower`
 * `𝓕`, `𝓖`, `h𝓕`: two sets of possibilities, the first inside the second (implicit)
 * `r`, `L`, `h`: a lower function for the second set
@@ -262,6 +281,10 @@ theorem IsLower.anti [LE V] {𝓕 𝓖 : Set (ModelFamily K V ι St × (Place ι
 
 /-- **Fewer possibilities keep an upper function.**
 
+* `K`, `V`, `ι`, `St`: the scalars, the values, the names of the models, the states of each model
+  (implicit)
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`, `[LE V]`: `K` is a semiring; the elements of
+  `V` can be added; vectors with scalars; the order of `V`
 * `K`, `V`, `ι`, `St` and their instances, `[LE V]`: as in `IsLower`
 * `𝓕`, `𝓖`, `h𝓕`: two sets of possibilities, the first inside the second (implicit)
 * `r`, `U`, `h`: an upper function for the second set
@@ -278,6 +301,12 @@ variable [PartialOrder K] [PartialOrder V] [IsOrderedAddMonoid V] [PosSMulMono K
 /-- **The lower bound alone**: a lower function for all possibilities bounds the value of reality
 from below, at every real state that a model describes.
 
+* `K`, `V`, `ι`, `St`, `Ω`: the scalars, the values, the names of the models, the states of each
+  model, the possibilities (implicit)
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`, `[PartialOrder K]`, `[PartialOrder V]`,
+  `[IsOrderedAddMonoid V]`, `[PosSMulMono K V]`: `K` is a semiring; the elements of `V` can be
+  added; vectors with scalars; `K` is ordered; `V` is ordered; sums in `V` respect the order;
+  multiples respect the order
 * `K`, `V`, `ι`, `St`, `Ω` and their instances: as in `Contained`, with the ordered module of
   `le_solution_of_lower`
 * `𝓕`, `r`, `rank`, `c`, `k`, `read`, `h`, `hk`: as in `Contained.exists_value`
@@ -304,6 +333,12 @@ theorem Contained.lower {𝓕 : Set (ModelFamily K V ι St × (Place ι St → V
 /-- **The upper bound alone**: an upper function for all possibilities bounds the value of reality
 from above, at every real state that a model describes.
 
+* `K`, `V`, `ι`, `St`, `Ω`: the scalars, the values, the names of the models, the states of each
+  model, the possibilities (implicit)
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`, `[PartialOrder K]`, `[PartialOrder V]`,
+  `[IsOrderedAddMonoid V]`, `[PosSMulMono K V]`: `K` is a semiring; the elements of `V` can be
+  added; vectors with scalars; `K` is ordered; `V` is ordered; sums in `V` respect the order;
+  multiples respect the order
 * `K`, `V`, `ι`, `St`, `Ω` and their instances: as in `Contained.lower`
 * `𝓕`, `r`, `rank`, `c`, `k`, `read`, `h`, `hk`, `rk`, `hr`, `hn`: as in `Contained.lower`
 * `U`, `hU`: the upper function
@@ -331,6 +366,11 @@ omit [PartialOrder K] [PosSMulMono K V] in
 constants that are at least `clo`, the solution with the constant `clo` is a lower function. The
 payments may have any sign.
 
+* `K`, `V`, `ι`, `St`: the scalars, the values, the names of the models, the states of each model
+  (implicit)
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`, `[PartialOrder V]`, `[IsOrderedAddMonoid V]`:
+  `K` is a semiring; the elements of `V` can be added; vectors with scalars; `V` is ordered; sums in
+  `V` respect the order
 * `K`, `V`, `ι`, `St` and their instances: as in `Contained.lower`, the scalars without order
 * `𝓕`, `r`: the possibilities and the rule (implicit)
 * `kj`, `hkj`: the joined kernel of all possibilities
@@ -349,6 +389,15 @@ omit [PartialOrder K] [PosSMulMono K V] in
 /-- **A bracket of payments and inputs, from above**: the solution with constants that are at least
 those of every possibility is an upper function. The payments may have any sign.
 
+* `K`, `V`, `ι`, `St`: the scalars, the values, the names of the models, the states of each model
+  (implicit)
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`, `[PartialOrder V]`, `[IsOrderedAddMonoid V]`:
+  `K` is a semiring; the elements of `V` can be added; vectors with scalars; `V` is ordered; sums in
+  `V` respect the order
+* `𝓕`: an element of `Set (ModelFamily K V ι St × (Place ι St → V))`
+* `r`: the rule of the metric (implicit)
+* `kj`: an element of `Kern K (Place ι St) (Place ι St)`
+* `hkj`: `∀ Fb ∈ 𝓕, Fb.1.joinKern r = kj`
 * `K`, `V`, `ι`, `St` and their instances, `𝓕`, `r`, `kj`, `hkj`: as in `isLower_of_pay`
 * `chi`, `hc`: a constant for each place, at least the constant of every possibility
 * `U`, `hU`: the solution of the system with the constant `chi`
@@ -366,6 +415,11 @@ omit [PosSMulMono K V] in
 at most those of every possibility is a lower function, if it is not negative (so it is for payments
 that are not negative, `linSolve_nonneg`).
 
+* `K`, `V`, `ι`, `St`: the scalars, the values, the names of the models, the states of each model
+  (implicit)
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`, `[PartialOrder K]`, `[PartialOrder V]`,
+  `[IsOrderedAddMonoid V]`: `K` is a semiring; the elements of `V` can be added; vectors with
+  scalars; `K` is ordered; `V` is ordered; sums in `V` respect the order
 * `K`, `V`, `ι`, `St` and their instances: as in `Contained.lower`
 * `[SMulPosMono K V]`: a value `≥ 0` keeps the order of the weights
 * `𝓕`, `r`: the possibilities and the rule (implicit)
@@ -385,6 +439,14 @@ omit [PosSMulMono K V] in
 /-- **A bracket of the weights too, from above**: the solution with constants and weights that are
 at least those of every possibility is an upper function, if it is not negative.
 
+* `K`, `V`, `ι`, `St`: the scalars, the values, the names of the models, the states of each model
+  (implicit)
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`, `[PartialOrder K]`, `[PartialOrder V]`,
+  `[IsOrderedAddMonoid V]`, `[SMulPosMono K V]`: `K` is a semiring; the elements of `V` can be
+  added; vectors with scalars; `K` is ordered; `V` is ordered; sums in `V` respect the order;
+  multiples respect the order
+* `𝓕`: an element of `Set (ModelFamily K V ι St × (Place ι St → V))`
+* `r`: the rule of the metric (implicit)
 * `K`, `V`, `ι`, `St` and their instances, `[SMulPosMono K V]`, `𝓕`, `r`: as in
   `isLower_of_bracket`
 * `chi`, `khi`, `hc`, `hk`: constants and weights that are at least those of every possibility

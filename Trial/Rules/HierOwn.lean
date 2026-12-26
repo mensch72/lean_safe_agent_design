@@ -46,6 +46,8 @@ variable (N : OpenHier H A Ar ι St)
 /-- **The signs of the data**: volumes are not negative, laws are probabilities, durations are not
 negative, and the values at the edge are in their ranges.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 
 The result is a proposition. -/
@@ -101,6 +103,8 @@ structure Sound : Prop where
 
 /-- **A rule with the given score on the situations where the robot chooses.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `score`: the score, for a policy, a situation and an action
 
@@ -114,6 +118,8 @@ noncomputable def rule (score : (Sit ι St → Ar → ℝ) → Sit ι St → Ar 
 
 /-- **A policy that gives laws on the menus.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `p`: the policy
 
@@ -127,6 +133,7 @@ variable {N}
 
 /-- The weights of a law on a finite menu add up to 1.
 
+* `Ar`: the robot's actions (implicit)
 * `t`: the menu
 * `q`, `hq`: a law on it
 
@@ -137,6 +144,9 @@ theorem sum_laws {t : Finset Ar} {q : Ar → ℝ} (hq : q ∈ lawsOn t.toList) :
 
 /-- **`V_h` is at least 1** under a policy that gives laws on the menus.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `p`, `hp`: the policy
 * `h`: the human
@@ -184,6 +194,9 @@ theorem stayExp_nonneg {ω d : ℝ} (hω : 0 < ω) (hd : 0 ≤ d) : 0 ≤ stayEx
 
 /-- **`V_L` is positive** under a policy that gives laws on the menus.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`, `hS`: the laws and the signs of the data
 * `p`, `hp`: the policy
@@ -232,6 +245,10 @@ variable [DecidableEq (Sit ι St)]
 
 /-- A policy with a new law at one situation gives laws on the menus.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
+* `N`: the data (implicit)
 * `p`, `hp`: the policy
 * `s`: the situation
 * `q`, `hq`: the new law there
@@ -249,6 +266,10 @@ theorem Laws.update {p : Sit ι St → Ar → ℝ} (hp : N.Laws p) {s : Sit ι S
 omit [DecidableEq (Sit ι St)] in
 /-- Two policies that differ at one situation agree below its rank.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
+* `s'`: a situation
 * `[DecidableEq (Sit ι St)]`: situations can be compared (implicit in `Function.update`)
 * `p`: the policy
 * `s`: the situation
@@ -263,6 +284,10 @@ theorem update_below [DecidableEq (Sit ι St)] (p : Sit ι St → Ar → ℝ) (s
 
 /-- **`V_h` is continuous in the present choice.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
+* `N`: the data (implicit)
 * `hN`, `hS`: the laws and the signs of the data
 * `p`: the policy; only its later choices matter
 * `h`: the human
@@ -292,6 +317,10 @@ theorem V_cont (hN : N.Ok) (hS : N.Sound) (p : Sit ι St → Ar → ℝ) (h : H)
 
 /-- **The power of all is continuous in the present choice.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
+* `N`: the data (implicit)
 * `[Fintype H]`, `[Nonempty H]`: finitely many humans, at least one
 * `hN`, `hS`: the laws and the signs of the data
 * `p`, `hp`: the policy, which gives laws on the menus
@@ -314,6 +343,10 @@ theorem P_cont [Fintype H] [Nonempty H] (hN : N.Ok) (hS : N.Sound) {p : Sit ι S
 
 /-- **`V_L` is continuous in the present choice.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
+* `N`: the data (implicit)
 * `[Fintype H]`, `[Nonempty H]`: finitely many humans, at least one
 * `hN`, `hS`: the laws and the signs of the data
 * `p`, `hp`: the policy, which gives laws on the menus
@@ -354,6 +387,10 @@ theorem VL_cont [Fintype H] [Nonempty H] (hN : N.Ok) (hS : N.Sound) {p : Sit ι 
 
 /-- **Long-term power is continuous in the present choice.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
+* `N`: the data (implicit)
 * `[Fintype H]`, `[Nonempty H]`: finitely many humans, at least one
 * `hN`, `hS`: the laws and the signs of the data
 * `p`, `hp`: the policy, which gives laws on the menus
@@ -371,6 +408,9 @@ theorem L_cont [Fintype H] [Nonempty H] (hN : N.Ok) (hS : N.Sound) {p : Sit ι S
 omit [DecidableEq (Sit ι St)] in
 /-- **The power of all and `V_L` read the present choice and later ones only.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`: the laws of the data
 * `p`, `p'`: two policies
@@ -402,6 +442,8 @@ theorem levels_now [Fintype H] (hN : N.Ok) {p p' : Sit ι St → Ar → ℝ} {s 
 /-- **The score of a rule with two limits.** From the rest of the score, a penalty is subtracted for
 the loss of long-term power below a reference, and one for the rise of a second level above a cap.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `[Fintype H]`: finitely many humans
 * `N`: the data
 * `rest`: the rest of the score, for a policy, a situation and an action
@@ -423,6 +465,8 @@ noncomputable def limitScore [Fintype H] (N : OpenHier H A Ar ι St)
 
 /-- **A quantity that reads later choices only.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `N`: the data
 * `f`: the quantity, for a policy, a situation and an action
 
@@ -435,6 +479,9 @@ def LaterOnly (N : OpenHier H A Ar ι St) (f : (Sit ι St → Ar → ℝ) → Si
 
 /-- **A level that reads the present choice and later ones, and is continuous in the present one.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
 * `N`: the data
 * `M`: the level, for a policy and a situation
 
@@ -455,6 +502,10 @@ structure IsLevel (N : OpenHier H A Ar ι St) (M : (Sit ι St → Ar → ℝ) �
 
 /-- Long-term power is such a level.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
+* `N`: the data (implicit)
 * `[Fintype H]`, `[Nonempty H]`: finitely many humans, at least one
 * `hN`, `hS`: the laws and the signs of the data
 
@@ -465,6 +516,10 @@ theorem isLevel_L [Fintype H] [Nonempty H] (hN : N.Ok) (hS : N.Sound) : N.IsLeve
 
 /-- The power of all is such a level.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
+* `N`: the data (implicit)
 * `[Fintype H]`, `[Nonempty H]`: finitely many humans, at least one
 * `hN`, `hS`: the laws and the signs of the data
 
@@ -477,6 +532,9 @@ omit [DecidableEq (Sit ι St)] in
 /-- **Exactly one policy follows the rule with limits, if the reference and the cap read later
 choices only.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`: the laws of the data
 * `rest`, `hrest`: the rest of the score, which reads later choices only
@@ -506,6 +564,10 @@ theorem limited_exactly_one [Fintype H] (hN : N.Ok)
 
 /-- The laws of the rule with limits, if the reference and the cap are levels.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`: the laws of the data
 * `rest`, `hrest`: the rest of the score, which reads later choices only
@@ -552,6 +614,10 @@ then by the least cap: in every situation, among the choices that solve the rule
 later choices. With `r = N.L` the robot compares with its own present level of long-term power, and
 the policy that is picked has the greatest such level.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
+* `N`: the data (implicit)
 * `[Finite Ar]`: finitely many actions of the robot; the states, the models and the chains of models
   may be infinitely many
 * `[Fintype H]`: finitely many humans
@@ -596,6 +662,8 @@ theorem limited_picked [Finite Ar] [Fintype H] (hN : N.Ok)
 /-- **The value of an action when its duration counts**: the level of the mean of `V_L` from the
 start of the action, so that the power of all now counts while the action lasts.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `[Fintype H]`: finitely many humans
 * `N`: the data
 * `p`: the policy
@@ -611,6 +679,9 @@ noncomputable def QMove [Fintype H] (N : OpenHier H A Ar ι St) (p : Sit ι St �
 omit [DecidableEq (Sit ι St)] in
 /-- **The value of an action with its duration**, from the power of all now and `V_L` later.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`: the laws of the data
 * `p`: the policy
@@ -632,6 +703,8 @@ theorem QMove_eq [Fintype H] (hN : N.Ok) (p : Sit ι St → Ar → ℝ) (ix : Σ
 /-- **The variant of the note's rule that counts how long an action lasts**, as a rule that is
 computed state by state.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
 * `[Fintype H]`: finitely many humans
 * `N`: the data
 
@@ -643,6 +716,9 @@ omit [DecidableEq (Sit ι St)] in
 /-- The value of an action with its duration is determined by the power of all now and the later
 choices.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data (implicit)
 * `[Fintype H]`: finitely many humans
 * `hN`: the laws of the data
 * `p`, `p'`: two policies
@@ -665,6 +741,10 @@ theorem QMove_congr [Fintype H] (hN : N.Ok) {p p' : Sit ι St → Ar → ℝ} {s
 
 /-- **The value of an action with its duration is continuous in the present choice.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
+* `N`: the data (implicit)
 * `[Fintype H]`, `[Nonempty H]`: finitely many humans, at least one
 * `hN`, `hS`: the laws and the signs of the data
 * `p`, `hp`: the policy, which gives laws on the menus
@@ -715,6 +795,10 @@ by the greatest power of all in every situation, among the choices that solve th
 the same later choices. The variant reads the present choice, since the power of all now counts
 while an action lasts, and it depends on what the robot does now.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
+* `N`: the data (implicit)
 * `[Finite Ar]`: finitely many actions of the robot
 * `[Fintype H]`, `[Nonempty H]`: finitely many humans, at least one
 * `hN`, `hS`: the laws and the signs of the data

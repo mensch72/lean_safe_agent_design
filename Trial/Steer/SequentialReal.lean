@@ -68,6 +68,7 @@ theorem jensen_expect_concave {K α : Type} [Field K] [LinearOrder K] [IsStrictO
 
 /-- auxiliary: a sum of `f a − 1` over a list.
 
+* `l`: a list
 * `α`: the points
 * `f`: the summand
 

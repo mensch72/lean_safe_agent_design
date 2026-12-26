@@ -38,6 +38,10 @@ variable {N : OpenHier H A Ar ι St} {F : Finset (Sit ι St)}
 
 /-- the mean of positive values after a move is positive.
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
+* `F`: the set (implicit)
 * `hS`, `hF`: the signs of the data; the set is not left
 * `W`, `hW`: values that are positive on the set
 * `s`, `hs`, `hm`: a situation of the set where the robot chooses
@@ -55,6 +59,11 @@ theorem after_pos (hS : N.Sound) (hF : N.StaysIn F) {W : Sit ι St → ℝ} (hW 
 
 /-- **The rule depends continuously on the values of `V_L`.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `[TopologicalSpace X]`: the topology of `X`
+* `N`: the open hierarchy of models (implicit)
+* `F`: the set (implicit)
 * `X`: the parameters
 * `hS`, `hF`: the signs of the data; the set is not left
 * `W`, `hW`, `hc`: positive values for each parameter, continuous in the parameter
@@ -84,6 +93,7 @@ theorem ruleOf_continuous {X : Type} [TopologicalSpace X] (hS : N.Sound) (hF : N
 
 /-- A policy on the finite set as a policy on all situations, with the value 0 elsewhere.
 
+* `Ar`, `ι`, `St`: the robot's actions, the names of the models, the states of each model (implicit)
 * `F`: the set
 * `x`: the policy on the set
 * `s`, `a`: the situation and the action
@@ -95,6 +105,8 @@ noncomputable def everywhere (F : Finset (Sit ι St)) (x : {s // s ∈ F} → Ar
 
 /-- on the set the policy is the given one.
 
+* `Ar`, `ι`, `St`: the robot's actions, the names of the models, the states of each model (implicit)
+* `F`: the set (implicit)
 * `x`, `s`, `h`: the policy on the set, and a situation of the set
 
 The result is an equation. -/
@@ -104,6 +116,10 @@ theorem everywhere_of (x : {s // s ∈ F} → Ar → ℝ) {s : Sit ι St} (h : s
 
 /-- **Where situations recur, some policy is consistent with the note's rule.**
 
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the open hierarchy of models (implicit)
+* `F`: the set (implicit)
 * `[Fintype H]`, `[Finite Ar]`: finitely many humans and actions of the robot
 * `hH`: hand-overs lower the rank
 * `hS`: the signs of the data

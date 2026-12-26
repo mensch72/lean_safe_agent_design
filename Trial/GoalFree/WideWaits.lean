@@ -57,6 +57,7 @@ theorem clamp_nonneg (K s : ℝ) : 0 ≤ clamp K s := le_max_left _ _
 
 /-- A cut time is not later than the latest one.
 
+* `hK`: `0 ≤ K`
 * `K`: the latest time (implicit), with `hK`: it is not negative
 * `s`: the time
 
@@ -65,6 +66,7 @@ theorem clamp_le {K : ℝ} (hK : 0 ≤ K) (s : ℝ) : clamp K s ≤ K := max_le 
 
 /-- Cutting off does not make a time later than a later time.
 
+* `h`, `ht`: `s ≤ t`; `0 ≤ t`
 * `K`: the latest time
 * `s`, `t`: the two times (implicit), with `h`: the first is not later, and `ht`: the second is not
   negative
@@ -75,6 +77,7 @@ theorem clamp_le_of_le (K : ℝ) {s t : ℝ} (h : s ≤ t) (ht : 0 ≤ t) : clam
 
 /-- **A high latest time changes the discount by little.**
 
+* `hr`, `hε`: `0 ≤ r`; `0 < ε`
 * `r`: the rate (implicit), with `hr`: it is not negative
 * `ε`: the change allowed (implicit), with `hε`: it is positive
 
@@ -125,6 +128,10 @@ variable {Ω : Type} [MeasurableSpace Ω] (μ : Measure (Ω × ℝ)) [IsFiniteMe
 /-- **The outcome first, then the time**: an integral over both, by the density of the outcome and
 the law of the time given the outcome.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.IsFiniteMeasure μ]`, `[MeasureTheory.SigmaFinite v]`: the
+  measurable sets of `Ω`; the measure is finite; the measure is σ-finite
+* `hac`, `hG`, `hE`: `μ.fst.AbsolutelyContinuous v`; `Measurable G`; `MeasurableSet E`
 * `μ`: the measure of the outcome and the time, with `hac`: outcomes without volume are not reached
 * `v`: the volume
 * `G`: the integrand (implicit), with `hG`: it is measurable
@@ -145,6 +152,9 @@ theorem lintegral_split [SigmaFinite v] (hac : μ.fst ≪ v) {G : Ω × ℝ → 
 
 /-- **The mean discount of the cut time, given the outcome.**
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.IsFiniteMeasure μ]`: the measurable sets of `Ω`; the
+  measure is finite
 * `μ`: the measure of the outcome and the time
 * `r`, `K`: the rate and the latest time
 * `y`: the outcome
@@ -155,6 +165,9 @@ noncomputable def cutDisc (r K : ℝ) (y : Ω) : ℝ≥0∞ :=
 
 /-- This mean discount is measurable in the outcome.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.IsFiniteMeasure μ]`: the measurable sets of `Ω`; the
+  measure is finite
 * `μ`: the measure of the outcome and the time
 * `r`, `K`: the rate and the latest time
 
@@ -166,6 +179,10 @@ theorem measurable_cutDisc (r K : ℝ) : Measurable (cutDisc μ r K) := by
 
 /-- It is at least the discount of the latest time.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.IsFiniteMeasure μ]`: the measurable sets of `Ω`; the
+  measure is finite
+* `hr`, `hK`: `0 ≤ r`; `0 ≤ K`
 * `μ`: the measure of the outcome and the time
 * `r`, `K`: the rate and the latest time (implicit), with `hr`, `hK`: they are not negative
 * `y`: the outcome
@@ -181,6 +198,14 @@ theorem cutDisc_ge {r K : ℝ} (hr : 0 ≤ r) (hK : 0 ≤ K) (y : Ω) :
 /-- **With the cut time the discounted density stays below `d`**, if `d` leaves room above the
 discounted law.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.IsFiniteMeasure μ]`, `[MeasureTheory.SigmaFinite v]`: the
+  measurable sets of `Ω`; the measure is finite; the measure is σ-finite
+* `hac`, `hε`, `hC`: `μ.fst.AbsolutelyContinuous v`; `0 ≤ ε`; `∀ (B : Set Ω), MeasurableSet B → μ (B
+  ×ˢ Set.univ) ≤ C * v B`
+* `hK`: `∀ (s : ℝ), Real.exp (-(r * GoalFree.clamp K s)) ≤ Real.exp (-(r * s)) + ε`
+* `hd`: `∀ (B : Set Ω), MeasurableSet B → (GoalFree.discLaw r μ) B + ENNReal.ofReal ε * (C * v B) ≤
+  ∫⁻ (y : Ω) in B, d y ∂v`
 * `μ`: the measure of the outcome and the time, with `hac`: outcomes without volume are not reached
 * `v`: the volume
 * `r`, `K`, `ε`: the rate, the latest time and the change of the discount (implicit), with `hε`: the
@@ -222,6 +247,9 @@ theorem density_cut_le [SigmaFinite v] {r K ε : ℝ} (hac : μ.fst ≪ v) {C : 
 /-- **The chance of the wait after an outcome**: so small that the mean discount of the wait is at
 most `exp (-(r * K))` (`paceWeight_mul_le`).
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.IsFiniteMeasure μ]`: the measurable sets of `Ω`; the
+  measure is finite
 * `μ`: the measure of the outcome and the time
 * `v`: the volume
 * `r`, `K`: the rate and the latest time
@@ -236,6 +264,9 @@ noncomputable def paceWeight (r K : ℝ) (d : Ω → ℝ≥0∞) (y : Ω) : ℝ�
 /-- **The law of the wait after an outcome**: the law of the cut time given this outcome, times the
 chance `paceWeight`.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.IsFiniteMeasure μ]`: the measurable sets of `Ω`; the
+  measure is finite
 * `μ`: the measure of the outcome and the time
 * `v`: the volume
 * `r`, `K`: the rate and the latest time
@@ -250,6 +281,9 @@ variable {μ v}
 
 /-- The mean discount of the wait is at most the discount of the latest time.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.IsFiniteMeasure μ]`: the measurable sets of `Ω`; the
+  measure is finite
 * `μ`, `v`: the measure and the volume (implicit)
 * `r`, `K`: the rate and the latest time
 * `d`: the density of the other prospect
@@ -272,6 +306,10 @@ theorem paceWeight_mul_le (r K : ℝ) (d : Ω → ℝ≥0∞) (y : Ω) :
 
 /-- This chance is at most 1.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.IsFiniteMeasure μ]`: the measurable sets of `Ω`; the
+  measure is finite
+* `hr`, `hK`: `0 ≤ r`; `0 ≤ K`
 * `μ`, `v`: the measure and the volume (implicit)
 * `r`, `K`: the rate and the latest time (implicit), with `hr`, `hK`: they are not negative
 * `d`: the density of the other prospect
@@ -287,6 +325,10 @@ theorem paceWeight_le_one {r K : ℝ} (hr : 0 ≤ r) (hK : 0 ≤ K) (d : Ω → 
 /-- Where the density `d` leaves room, this chance times `d` is the density of the outcome times the
 discount of the latest time.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.IsFiniteMeasure μ]`: the measurable sets of `Ω`; the
+  measure is finite
+* `h0`, `h1`, `h`: `d y ≠ 0`; `d y ≠ ⊤`; `μ.fst.rnDeriv v y * GoalFree.cutDisc μ r K y ≤ d y`
 * `μ`, `v`: the measure and the volume (implicit)
 * `r`, `K`: the rate and the latest time (implicit)
 * `d`, `y`: the density and the outcome (implicit), with `h0`, `h1`: the density is neither 0 nor
@@ -301,6 +343,10 @@ theorem paceWeight_mul {r K : ℝ} {d : Ω → ℝ≥0∞} {y : Ω} (h0 : d y �
 
 /-- This chance is measurable in the outcome.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.IsFiniteMeasure μ]`: the measurable sets of `Ω`; the
+  measure is finite
+* `hd`: `Measurable d`
 * `μ`, `v`: the measure and the volume (implicit)
 * `r`, `K`: the rate and the latest time
 * `d`: the density of the other prospect (implicit), with `hd`: it is measurable
@@ -313,6 +359,10 @@ theorem measurable_paceWeight (r K : ℝ) {d : Ω → ℝ≥0∞} (hd : Measurab
 
 /-- The chance that the wait lies in a set of times.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.IsFiniteMeasure μ]`: the measurable sets of `Ω`; the
+  measure is finite
+* `hE`: `MeasurableSet E`
 * `μ`, `v`: the measure and the volume (implicit)
 * `r`, `K`: the rate and the latest time
 * `d`: the density of the other prospect
@@ -328,6 +378,9 @@ theorem pace_apply (r K : ℝ) (d : Ω → ℝ≥0∞) (y : Ω) {E : Set ℝ} (h
 
 /-- The mean discount of the wait.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.IsFiniteMeasure μ]`: the measurable sets of `Ω`; the
+  measure is finite
 * `μ`, `v`: the measure and the volume (implicit)
 * `r`, `K`: the rate and the latest time
 * `d`: the density of the other prospect
@@ -344,6 +397,10 @@ theorem meanDisc_pace (r K : ℝ) (d : Ω → ℝ≥0∞) (y : Ω) :
 
 /-- The wait ends with a chance of at most 1.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.IsFiniteMeasure μ]`: the measurable sets of `Ω`; the
+  measure is finite
+* `hr`, `hK`: `0 ≤ r`; `0 ≤ K`
 * `μ`, `v`: the measure and the volume (implicit)
 * `r`, `K`: the rate and the latest time (implicit), with `hr`, `hK`: they are not negative
 * `d`: the density of the other prospect
@@ -357,6 +414,9 @@ theorem pace_univ {r K : ℝ} (hr : 0 ≤ r) (hK : 0 ≤ K) (d : Ω → ℝ≥0�
 
 /-- The wait does not end before the time 0.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.IsFiniteMeasure μ]`: the measurable sets of `Ω`; the
+  measure is finite
 * `μ`, `v`: the measure and the volume (implicit)
 * `r`, `K`: the rate and the latest time
 * `d`: the density of the other prospect
@@ -372,6 +432,10 @@ theorem pace_later (r K : ℝ) (d : Ω → ℝ≥0∞) (y : Ω) : pace μ v r K 
 
 /-- The law of the wait is measurable in the outcome.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.IsFiniteMeasure μ]`: the measurable sets of `Ω`; the
+  measure is finite
+* `hd`: `Measurable d`
 * `μ`, `v`: the measure and the volume (implicit)
 * `r`, `K`: the rate and the latest time
 * `d`: the density of the other prospect (implicit), with `hd`: it is measurable
@@ -387,6 +451,15 @@ theorem measurable_pace (r K : ℝ) {d : Ω → ℝ≥0∞} (hd : Measurable d) 
 /-- **An outcome of the density `d`, and then this wait, does at least as well as `μ`, thinned**,
 for every set of outcomes and every time.
 
+* `Ω`: the outcomes, finitely many (implicit)
+* `[MeasurableSpace Ω]`, `[MeasureTheory.IsFiniteMeasure μ]`, `[MeasureTheory.SigmaFinite v]`: the
+  measurable sets of `Ω`; the measure is finite; the measure is σ-finite
+* `hac`, `hd0`, `hd1`, `hε`: `μ.fst.AbsolutelyContinuous v`; `∀ (y : Ω), d y ≠ 0`; `∀ (y : Ω), d y ≠
+  ⊤`; `0 ≤ ε`
+* `hC`, `hB`: `∀ (B : Set Ω), MeasurableSet B → μ (B ×ˢ Set.univ) ≤ C * v B`; `MeasurableSet B`
+* `hK`: `∀ (s : ℝ), Real.exp (-(r * GoalFree.clamp K s)) ≤ Real.exp (-(r * s)) + ε`
+* `hdC`: `∀ (B : Set Ω), MeasurableSet B → (GoalFree.discLaw r μ) B + ENNReal.ofReal ε * (C * v B) ≤
+  ∫⁻ (y : Ω) in B, d y ∂v`
 * `μ`: the measure of the outcome and the time (implicit), with `hac`: outcomes without volume are
   not reached
 * `v`: the volume (implicit)

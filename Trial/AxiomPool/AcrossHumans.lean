@@ -50,6 +50,7 @@ def lives {X S : Type} (n : Population X) (f : X → S → ℝ) : Population (S 
 
 /-- positive numbers of humans stay positive if only the kinds change.
 
+* `hn`: `Lives.PosNumbers n`
 * `X`, `Y`: the kinds (implicit)
 * `n`: the population (implicit), `hn`: positive numbers
 * `f`: the change of the kinds
@@ -281,6 +282,8 @@ def AxiomReplication (L : LongMetric) : Prop :=
 
 /-- with `AxiomReplication`, `k` times as many humans on both sides change no comparison.
 
+* `hμ`: the world is a probability law without negative times
+* `hμ'`, `hm`, `hm'`, `hk`: `μ'.Ok`; `Pool.Peopled m`; `Pool.Peopled m'`; `0 < k`
 * `L`: the metric (implicit)
 * `h`: the axiom
 * `S`, `S'`, `μ`, `μ'`: two worlds and prospects (implicit), `hμ`, `hμ'`: probability laws without
@@ -298,6 +301,7 @@ theorem AxiomReplication.le_iff {L : LongMetric} (h : AxiomReplication L) {S S' 
 
 /-- the step over the humans with `k` times as many humans.
 
+* `hk`, `hn`: `0 < k`; `Pool.Peopled n`
 * `X`: the kinds (implicit)
 * `ξ`: the exponent (implicit)
 * `k`: the factor (implicit), `hk`: positive
@@ -320,6 +324,8 @@ theorem overHumans_scale {X : Type} {ξ : ℝ} {k : ℝ} (hk : 0 < k) {n : Popul
 /-- **With `k` times as many humans of every kind each of the three orders changes by
 `−(1/ξ) log₂ k`**, for all numbers.
 
+* `hμ`: the world is a probability law without negative times
+* `hm`, `hk`: `Pool.Peopled m`; `0 < k`
 * `p`: the numbers
 * `S`: the situations (implicit)
 * `μ`: the prospect (implicit), with `hμ`: proper

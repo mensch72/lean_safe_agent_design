@@ -166,7 +166,11 @@ reached.
 
 The result is a proposition, the conjunction of the fields. -/
 structure Cells (S : WideProspect) (T : Finset (Set S.Out)) : Prop extends IsCells S.vol T where
-  /-- some plan reaches one of the sets with a positive chance -/
+  /-- some plan reaches one of the sets with a positive chance
+
+  * `S`: the wide prospect (implicit)
+  * `T`: the sets of outcomes (implicit)
+  * `self`: `S.Cells T` -/
   some : ∃ a, ∃ B ∈ T, S.law a (B ×ˢ univ) ≠ 0
 
 end WideProspect

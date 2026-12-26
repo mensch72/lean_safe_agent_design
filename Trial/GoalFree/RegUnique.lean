@@ -60,6 +60,8 @@ theorem planWorth_eq (ζ r : ℝ) (S : Situation) (i : S.menu.Opt) :
 
 /-- no worth in a free choice among sure outcomes of volume 1 at once.
 
+* `[Fintype B]`, `[Nonempty B]`: `B` is finite; `B` is not empty
+* `i`: an element of `(GoalFree.freeChoice B).menu.Opt`
 * `ζ`, `r`: the exponent and the rate
 * `B`: the outcomes, finitely many and at least one
 
@@ -81,6 +83,7 @@ theorem planWorth_freeChoice (ζ r : ℝ) (B : Type) [Fintype B] [Nonempty B] :
 
 /-- the numbers of a metric on the list, given as exponent and rate.
 
+* `h`: `GoalFree.RegForm X (ζ - 1) (ζ * r / Real.log 2)`
 * `X`: the metric (implicit), with `h`: it is on the list, and its numbers are `ζ − 1` and
   `ζ r / log 2`
 * `ζ`, `r`: the exponent and the rate (implicit)
@@ -95,6 +98,7 @@ theorem RegForm.numbers (h : RegForm X (ζ - 1) (ζ * r / Real.log 2)) : 1 ≤ �
 
 /-- **a metric on the list is at most the regularised version.**
 
+* `h`, `hS`: `GoalFree.RegForm X (ζ - 1) (ζ * r / Real.log 2)`; `S.Ok`
 * `X`: the metric (implicit), with `h`: it is on the list, and its numbers are `ζ − 1` and
   `ζ r / log 2`
 * `ζ`, `r`: the exponent and the rate (implicit)
@@ -126,6 +130,7 @@ theorem RegForm.le_regKlyubin (h : RegForm X (ζ - 1) (ζ * r / Real.log 2)) (hS
 
 /-- **a metric on the list is at least the regularised version.**
 
+* `h`, `hS`: `GoalFree.RegForm X (ζ - 1) (ζ * r / Real.log 2)`; `S.Ok`
 * `X`: the metric (implicit), with `h`: it is on the list, and its numbers are `ζ − 1` and
   `ζ r / log 2`
 * `ζ`, `r`: the exponent and the rate (implicit)
@@ -166,6 +171,7 @@ theorem RegForm.ge_regKlyubin (h : RegForm X (ζ - 1) (ζ * r / Real.log 2)) (hS
 
 /-- **a metric on the list is the regularised version for some exponent and rate.**
 
+* `hX`: `GoalFree.RegAxioms X`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 
 The result is the existence of the two numbers. -/
@@ -184,6 +190,7 @@ theorem regKlyubin_unique (hX : RegAxioms X) :
 
 /-- the list speaks of situations with their laws only.
 
+* `hY`: `GoalFree.RegAxioms Y`
 * `X`, `Y`: two metrics (implicit), with `hY`: the second meets the axioms of the list
 * `h`: they agree on all situations with their laws
 
@@ -211,6 +218,7 @@ theorem regAxioms_iff (X : Situation → ℝ) : RegAxioms X ↔
 
 /-- **the values of sure outcomes fix exponent and rate.**
 
+* `h0`: `ζ ≠ 0`
 * `ζ`, `r`, `ζ'`, `r'`: two exponents and two rates (implicit), with `h0`: the first exponent is not
   0
 * `h`: the two metrics agree on sure outcomes
@@ -230,6 +238,7 @@ theorem regKlyubin_numbers {ζ r ζ' r' : ℝ} (h0 : ζ ≠ 0) (h : ∀ a δ : �
 
 /-- **a metric on the list fixes its exponent and its rate.**
 
+* `hX`: `GoalFree.RegAxioms X`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 
 The result: there is exactly one pair of numbers. -/
@@ -248,6 +257,8 @@ theorem existsUnique_regKlyubin (hX : RegAxioms X) : ∃! n : ℝ × ℝ,
 with different numbers meets the other axioms, and it gives one bit to a free choice between two
 sure outcomes, but it does not meet this one.
 
+* `h1`, `h2`, `h1'`, `h2'`: `1 ≤ ζ`; `0 ≤ r`; `1 ≤ ζ'`; `0 ≤ r'`
+* `h`: `¬(ζ = ζ' ∧ r = r')`
 * `ζ`, `r`, `ζ'`, `r'`: the exponents and rates (implicit), with `h1`, `h1'`: the exponents are at
   least 1, `h2`, `h2'`: the rates are not negative, `h`: the two pairs differ
 

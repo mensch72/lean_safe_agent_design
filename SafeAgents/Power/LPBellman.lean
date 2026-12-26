@@ -162,6 +162,9 @@ theorem lpBellman_restLaw (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
 
 /-- A list of later states charged by the law of the trajectories is a possible trajectory.
 
+* `[CommSemiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`, `[Nontrivial K]`: `K` is a
+  commutative semiring; `K` is ordered; sums and products in `K` respect the order; `K` has at least
+  two elements
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: as in `lpBellman_restLaw` (implicit)
 * `M`: the model (implicit)
 * `π`: the robot's policy (implicit)

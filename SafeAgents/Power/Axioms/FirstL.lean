@@ -227,6 +227,19 @@ theorem firstL_realise (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roun
 every `n` that is large enough for a lower bound of its values (`firstL_realise`, the lottery
 indexed by its support).
 
+* `lamI`, `κ`, `lamT`, `γ`: a number (implicit)
+* `φ`: a function of a number (implicit)
+* `ξ`: how strongly the least powerful count (implicit)
+* `η`: how strongly the times with the least power count (implicit)
+* `hlamI`, `hφc`, `hφm`, `hφ0`: `0 < lamI`; `ContinuousOn φ (Set.Icc 0 1)`; `StrictMonoOn φ (Set.Icc
+  0 1)`; `φ 0 = 0`
+* `hφ1`, `hform`, `hκ`, `hξ`: `φ 1 = 1`; `IPSumForm C I (roundDomain ℝ) φ fun y ↦ lamI * Real.logb 2
+  y`; `0 < κ`; `0 < ξ`
+* `hlamT`, `hγ`, `hη`: `0 < lamT`; `0 < γ`; `0 < η`
+* `hP`: `∀ (ms : Multiset ℝ) (v : ℝ), PPAt I P (roundDomain ℝ) ms v → v = -κ * Real.logb 2
+  (Multiset.map (fun x ↦ 2 ^ (-(ξ * x))) ms).sum`
+* `hT`: `TPOfSeq P T (roundDomain ℝ) fun xs ↦ -(lamT * Real.logb 2 (discSum γ (List.map (fun x ↦ 2 ^
+  (-(η * x))) xs)))`
 * `C`: the capability object (level C) on the Round domain over ℝ (implicit)
 * `I`: the individual power object (level I) (implicit)
 * `P`: the object of present aggregate power (implicit)
@@ -745,6 +758,7 @@ variable {C : RoundGACObject ℝ} {I : RoundIPObject ℝ} {P : RoundPPObject ℝ
 /-- **every lottery on the real line is a realised law of `T`** where `I`, `P` and `T` have the
 forms `IPLogForm`, `PPLogSumForm` and `TPThirdForm` (`firstL_realise_law`).
 
+* `ℓ`: finitely many numbers with weights
 * `C`: the capability object (implicit)
 * `I`: the individual power object (implicit)
 * `P`: the object of present aggregate power (implicit)

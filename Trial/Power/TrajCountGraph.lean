@@ -34,11 +34,18 @@ the form (draws, menus, landings) and no policy.
 
 The result is a relation between states: the start and the next waypoint. -/
 inductive EventGameForm.IsNextWaypoint [Zero K] (G : EventGameForm S X K D) : X → X → Prop
-  /-- a waypoint move `m` of the form: its landing state is a next waypoint of its source -/
+  /-- a waypoint move `m` of the form: its landing state is a next waypoint of its source
+
+  * `m`: an element of `Move S X`
+  * `hm`, `hw`: `G.IsMove m`; `G.wp m.e m.y = true` -/
   | land (m : Move S X) (hm : G.IsMove m) (hw : G.wp m.e m.y = true) :
       G.IsNextWaypoint m.src m.dst
   /-- a move `m` that is no waypoint move: a next waypoint `a` of its landing state is one of its
-  source -/
+  source
+
+  * `m`: an element of `Move S X`
+  * `a`: a state
+  * `hm`, `hw`, `h`: `G.IsMove m`; `G.wp m.e m.y = false`; `G.IsNextWaypoint m.dst a` -/
   | pass (m : Move S X) (a : X) (hm : G.IsMove m) (hw : G.wp m.e m.y = false)
       (h : G.IsNextWaypoint m.dst a) : G.IsNextWaypoint m.src a
 

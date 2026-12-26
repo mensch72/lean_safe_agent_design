@@ -137,6 +137,8 @@ theorem Whole.step_mean [DecidableEq St] (W : Whole n St Ar Ah Γ) (p : St → A
 state is at least `f(s) − g(s)`, then its mean after `k` choices is at least `f` less the expected
 sum of `g`.
 
+* `k`: a natural number
+* `s`: the state
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `Whole.step`
 * `W`, `hW`, `p`, `hp`: the situation and the behaviour
 * `f`, `g`: the function of the state and the loss per choice
@@ -238,6 +240,8 @@ theorem Follows.one_choice [DecidableEq St] {P : Par} (hP : P.Ok) {L : RoundLPOb
 `k` choices is at least the present one less the expected sum of the forced loss and of the loss that
 the softness allows.
 
+* `k`: a natural number
+* `s`: the state
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `[DecidableEq St]`, `P`, `hP`, `L`, `hL`, `W`, `hW`, `V`, `p`, `hp`: as
   in `Follows.one_choice`
 * `U`, `hU`: a bound of the differences of the assistance values, at every state
@@ -268,6 +272,8 @@ theorem Follows.total_decline [DecidableEq St] {P : Par} (hP : P.Ok) {L : RoundL
 /-- **The total decline for the own version**, `r = L(s)`. This also covers its greatest and its least
 solution, which follow the own version.
 
+* `k`: a natural number
+* `s`: the state
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `[DecidableEq St]`, `P`, `hP`, `L`, `hL`, `W`, `hW`: as in
   `Follows.one_choice`
 * `p`, `hp`: a behaviour that follows the own version
@@ -295,6 +301,8 @@ theorem Follows.own_total [DecidableEq St] {P : Par} (hP : P.Ok) {L : RoundLPObj
 version; the other one reads the soft maximum of the levels after the actions instead of the present
 level.
 
+* `k`: a natural number
+* `s`: the state
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `[DecidableEq St]`, `P`, `hP`, `L`, `hL`, `W`, `hW`: as in
   `Follows.one_choice`
 * `p`, `hp`: a behaviour that follows the version with the soft maximum
@@ -323,6 +331,8 @@ theorem Follows.softMax_total [DecidableEq St] {P : Par} (hP : P.Ok) {L : RoundL
 /-- **From one choice to a play, with a factor.** If a function `f ≥ 0` of the state loses in the mean
 at most the share `δ` per choice, then after `k` choices its mean is at least `(1 − δ)^k f`.
 
+* `k`: a natural number
+* `s`: the state
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `Whole.step`
 * `W`, `hW`, `p`, `hp`: the situation and the behaviour
 * `f`, `h0`: the function, not negative
@@ -355,6 +365,8 @@ theorem Whole.laterMean_geom {W : Whole n St Ar Ah Γ} (hW : W.model.WF) {p : St
 
 /-- The mean after `k` choices is monotone in the function of the state.
 
+* `k`: a natural number
+* `s`: the state
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `Whole.step`
 * `W`, `hW`, `p`, `hp`: the situation and the behaviour
 * `f`, `g`, `h`: two functions, `f ≤ g` at every state
@@ -378,6 +390,8 @@ theorem Whole.laterMean_mono {W : Whole n St Ar Ah Γ} (hW : W.model.WF) {p : St
 
 /-- The mean after `k` choices of `c f + e`.
 
+* `k`: a natural number
+* `s`: the state
 * `n`, `St`, `Ar`, `Ah`, `Γ`: as in `Whole.step`
 * `W`, `hW`, `p`, `hp`: the situation and the behaviour
 * `f`: the function of the state
@@ -406,6 +420,8 @@ margin `m = L − L_crit` and a number `e ≥ 0` such that `m + e ≥ m_min` at 
 after `k` choices is at least `(1 − δ)^k (m + e) − e`. If the margin is at least `m_min` everywhere,
 `e = 0` is allowed.
 
+* `k`: a natural number
+* `s`: the state
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `[DecidableEq St]`, `P`, `hP`, `L`, `hL`, `W`, `hW`, `p`, `hp`, `U`,
   `hU`, `N`, `hN`, `b`, `hb`: as in `Follows.own_total`
 * `hU0`: the bound `U` is not negative
@@ -457,6 +473,8 @@ theorem Follows.own_margin [DecidableEq St] {P : Par} (hP : P.Ok) {L : RoundLPOb
 `L_crit` after `k` choices is at least `((1 − δ)^k (m + e) − e)/M`. If a play has ended before, its
 last state counts.
 
+* `k`: a natural number
+* `s`: the state
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `[DecidableEq St]`, `P`, `hP`, `L`, `hL`, `W`, `hW`, `p`, `hp`, `U`,
   `hU0`, `hU`, `N`, `hN`, `b`, `hb`, `hk`, `e`, `he0`, `he`, `hδ`: as in `Follows.own_margin`
 * `M`, `hM0`, `hM`: a positive upper bound of the margins

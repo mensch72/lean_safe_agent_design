@@ -36,6 +36,7 @@ noncomputable def sureOf (y : Ω) : Ω → ℝ := fun ω => if ω = y then 1 els
 
 /-- the sure outcome has the probability 1.
 
+* `Ω`: the outcomes (implicit)
 * `y`: the outcome
 
 The result is the equation. -/
@@ -43,6 +44,9 @@ theorem sureOf_self (y : Ω) : sureOf y y = 1 := ite_eq_left rfl
 
 /-- another outcome has the probability 0.
 
+* `Ω`: the outcomes (implicit)
+* `z`: an outcome (implicit)
+* `h`: `z ≠ y`
 * `y`: the sure outcome, `z`: another one, with `h`: they differ
 
 The result is the equation. -/
@@ -50,6 +54,7 @@ theorem sureOf_ne {y z : Ω} (h : z ≠ y) : sureOf y z = 0 := ite_eq_right h
 
 /-- without a choice the greatest probability is the probability.
 
+* `Ω`: the outcomes (implicit)
 * `p`: the law of the outcome
 * `y`: the outcome
 
@@ -59,6 +64,7 @@ theorem reach_single (p : Ω → ℝ) (y : Ω) : (Menu.single p).reach y = p y :
 
 /-- the greatest probability after one more option.
 
+* `Ω`: the outcomes (implicit)
 * `M`: the menu
 * `p`: the law of the new option
 * `y`: the outcome
@@ -76,6 +82,8 @@ variable [Fintype Ω]
 
 /-- the mean of a goal at a sure outcome.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `y`: the outcome
 * `u`: the goal
 
@@ -86,6 +94,8 @@ theorem sum_sureOf (y : Ω) (u : Ω → ℝ) : ∑ ω, sureOf y ω * u ω = u y 
 
 /-- a sure outcome is a probability law.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `y`: the outcome
 
 The result is the property, for the menu with this one option. -/
@@ -95,6 +105,8 @@ theorem ok_sureOf (y : Ω) : (Menu.single (sureOf y)).Ok :=
 
 /-- the greatest probability of an outcome is the capability for the goal to reach it.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `M`: the menu
 * `y`: the outcome
 
@@ -108,6 +120,8 @@ theorem reach_eq_best (M : Menu Ω) (y : Ω) : M.reach y = M.best (sureOf y) := 
 
 /-- the greatest probability for the options of two menus.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `M`, `L`: the menus
 * `y`: the outcome
 
@@ -117,6 +131,9 @@ theorem reach_or (M L : Menu Ω) (y : Ω) : (M.or L).reach y = max (M.reach y) (
 
 /-- the greatest probability if chance decides which menu comes and the human sees it.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `h0`, `h1`: `0 ≤ c`; `c ≤ 1`
 * `c`: the probability of the first menu, with `h0`, `h1`: between 0 and 1
 * `M`, `L`: the menus
 * `y`: the outcome
@@ -128,6 +145,9 @@ theorem reach_mix {c : ℝ} (h0 : 0 ≤ c) (h1 : c ≤ 1) (M L : Menu Ω) (y : �
 
 /-- of two different laws the second gives some outcome a greater probability.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hp`, `hq`, `h`: `(Pool.Menu.single p).Ok`; `(Pool.Menu.single q).Ok`; `p ≠ q`
 * `p`, `q`: the laws, with `hp`, `hq`: they are probability laws, and `h`: they differ
 
 The result is the existence of the outcome. -/
@@ -140,6 +160,9 @@ theorem exists_lt_law {p q : Ω → ℝ} (hp : (Menu.single p).Ok) (hq : (Menu.s
 
 /-- a law between two laws is a probability law.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hp`, `hq`, `h0`, `h1`: `(Pool.Menu.single p).Ok`; `(Pool.Menu.single q).Ok`; `0 ≤ c`; `c ≤ 1`
 * `p`, `q`: the laws, with `hp`, `hq`: they are probability laws
 * `c`: the weight of the first, with `h0`, `h1`: between 0 and 1
 
@@ -154,6 +177,9 @@ theorem ok_between {p q : Ω → ℝ} (hp : (Menu.single p).Ok) (hq : (Menu.sing
 
 /-- a menu with one more option that is a probability law is in order.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `hp`: `M.Ok`; `(Pool.Menu.single p).Ok`
 * `M`: the menu, with `hM`: its options are probability laws
 * `p`: the new option, with `hp`: it is a probability law
 
@@ -175,6 +201,8 @@ def Goals.Stays (G : Goals Ω) : Prop := ∃ g, ∀ ω, G.util g ω = 1
 
 /-- the goals of the note after one round contain to stay.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `w`, `t`: the volumes and the discount factors of the waypoints
 
 The result is the property. -/
@@ -193,6 +221,9 @@ theorem options_stays_itins (r : ℝ) (T : Tree) : (T.itins r).Stays := by
 
 /-- the count is positive if to stay is one of the goals.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hG`, `hS`, `hM`: `G.Ok`; `G.Stays`; `M.Ok`
 * `ζ`: the exponent
 * `G`: the goals, with `hG`: positive volumes, degrees in [0, 1], and `hS`: to stay is one of them
 * `M`: the menu, with `hM`: its options are probability laws
@@ -209,6 +240,10 @@ theorem options_count_pos (ζ : ℝ) {G : Goals Ω} (hG : G.Ok) (hS : G.Stays) {
 
 /-- power ranks menus as the count does.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hG`, `hS`, `hM`: `0 < ζ`; `G.Ok`; `G.Stays`; `M.Ok`
+* `hL`: `L.Ok`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the goals, with `hG`, `hS`: a proper family that contains to stay
 * `M`, `L`: the menus, with `hM`, `hL`: their options are probability laws
@@ -221,6 +256,10 @@ theorem options_le_iff {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS 
 
 /-- two menus have equal power exactly if their counts are equal.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hG`, `hS`, `hM`: `0 < ζ`; `G.Ok`; `G.Stays`; `M.Ok`
+* `hL`: `L.Ok`
 * `ζ`, `G`, `M`, `L`: as in `options_le_iff`
 
 The result is the equivalence. -/
@@ -232,6 +271,10 @@ theorem options_eq_iff {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS 
 
 /-- the strict form of `options_le_iff`.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hG`, `hS`, `hM`: `0 < ζ`; `G.Ok`; `G.Stays`; `M.Ok`
+* `hL`: `L.Ok`
 * `ζ`, `G`, `M`, `L`: as in `options_le_iff`
 
 The result is the equivalence. -/
@@ -243,6 +286,10 @@ theorem options_lt_iff {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS 
 /-- **a menu that is no worse for any goal has equal power only if it is equally good for each
 goal**: the count increases strictly with each capability.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hG`, `hS`, `hM`: `0 < ζ`; `G.Ok`; `G.Stays`; `M.Ok`
+* `hL`, `h`: `L.Ok`; `∀ (g : G.Goal), M.best (G.util g) ≤ L.best (G.util g)`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the goals, with `hG`, `hS`: a proper family that contains to stay
 * `M`, `L`: the menus, with `hM`, `hL`: their options are probability laws, and `h`: no capability
@@ -264,6 +311,9 @@ theorem options_eq_goalwise {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok)
 /-- the count of the note if all waypoints have volume 1 and take no time: 1 for to stay, and the
 powers of the greatest probabilities.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`: `M.Ok`
 * `ζ`: the exponent
 * `M`: the menu, with `hM`: its options are probability laws
 
@@ -309,6 +359,8 @@ noncomputable def blind (X : Menu Ω → ℝ) (M : Menu Ω) : ℝ :=
 omit [Fintype Ω] in
 /-- a new option adds one to the number of different options.
 
+* `Ω`: the outcomes (implicit)
+* `h`: `∀ (i : M.Opt), M.law i ≠ p`
 * `M`: the menu
 * `p`: the law of the new option, with `h`: no option has it yet
 
@@ -332,6 +384,8 @@ theorem lawCount_add {M : Menu Ω} {p : Ω → ℝ} (h : ∀ i, M.law i ≠ p) :
 omit [Fintype Ω] in
 /-- a new option raises the number of different options.
 
+* `Ω`: the outcomes (implicit)
+* `h`: `∀ (i : M.Opt), M.law i ≠ p`
 * `M`: the menu
 * `p`: the law of the new option, with `h`: no option has it yet
 
@@ -345,6 +399,7 @@ theorem lawCount_lt {M : Menu Ω} {p : Ω → ℝ} (h : ∀ i, M.law i ≠ p) :
 omit [Fintype Ω] in
 /-- the metric of a human who chooses blindly between two options is the value of the average.
 
+* `Ω`: the outcomes (implicit)
 * `X`: the metric for a human who aims well
 * `p`, `q`: the laws of the two options
 

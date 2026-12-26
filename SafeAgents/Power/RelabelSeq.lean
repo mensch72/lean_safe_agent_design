@@ -70,6 +70,8 @@ actions and states, the weights and the boundary values agree along them, and th
 correspond one by one (the law of one move under the policy of the leg is carried, and the cells
 agree along the map of states), the two capabilities agree along the map of states.
 
+* `hw`, `hcont`: `∀ (m : Move S X), w' (Move.map E A f m) = w m`; `∀ (x : X) (j : ℕ), cont' (f x) j
+  = cont x j`
 * `S`, `S'`, `X`, `X'`: the signatures and the states of the two models
 * `K`, `D`: the scalars and the laws of waiting times
 * `[Semiring K]`: the scalars form a semiring

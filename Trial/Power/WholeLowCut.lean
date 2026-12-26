@@ -111,6 +111,7 @@ theorem eq_of_mem_support_pure {α : Type} {a b : α} (h : b ∈ (Meas.pure a : 
 
 /-- a sure wait and then a drawn landing is the law of a move.
 
+* `D`: the durations (implicit)
 * `[Zero D]`, `[LE D]`: the durations
 * `d`: the wait (implicit)
 * `hd`: it is not negative
@@ -127,6 +128,7 @@ theorem isMoveLaw_afterWait [Zero D] [LE D] {d : D} (hd : 0 ≤ d) {μ : Meas �
 
 /-- a sure wait and a sure landing are the law of a move.
 
+* `D`: the durations (implicit)
 * `[Zero D]`, `[LE D]`: the durations
 * `d`: the wait (implicit)
 * `hd`: it is not negative
@@ -142,6 +144,7 @@ theorem isMoveLaw_pure [Zero D] [LE D] {d : D} (hd : 0 ≤ d) (x : ℝ) :
 
 /-- a law of a move stays one if only the later values are changed.
 
+* `D`: the durations (implicit)
 * `[Zero D]`, `[LE D]`: the durations
 * `lam`: the law (implicit)
 * `h`: it is the law of a move
@@ -159,6 +162,8 @@ variable [AddCommMonoid D] [PartialOrder D]
 
 /-- two moves as one are the law of a move.
 
+* `D`: the durations (implicit)
+* `[AddCommMonoid D]`, `[PartialOrder D]`: the elements of `D` can be added; `D` is ordered
 * `[IsOrderedAddMonoid D]`: the durations form an ordered monoid
 * `M`: the law of the first wait and of the law of the second move (implicit)
 * `hM`: it is a probability

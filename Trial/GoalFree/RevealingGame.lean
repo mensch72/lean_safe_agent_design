@@ -34,6 +34,8 @@ variable {S Ah : Type} [Fintype S] [Fintype Ah] {T : ℕ}
 
 /-- **One round as a menu**: the plans are the acts, the outcomes the next states.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `Ah` is not empty
 * `κ`: the channel from state and act to the next state
 * `s`: the state
 
@@ -44,6 +46,8 @@ noncomputable abbrev stepMenu [Nonempty Ah] (κ : S → Ah → FinProb S) (s : S
 /-- **A play of the paper as a tree**: `T` rounds; the waypoints are the states, all volumes are 1
 and all times 0.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `Ah` is not empty
 * `κ`: the channel from state and act to the next state
 * the last arguments: the number of rounds, and the state at the start
 
@@ -56,6 +60,8 @@ variable [Nonempty Ah] (κ : S → Ah → FinProb S)
 
 /-- the laws of one round.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `Ah` is not empty
 * `κ`: the channel
 * `s`: the state
 
@@ -64,6 +70,10 @@ theorem stepMenu_ok (s : S) : (stepMenu κ s).Ok := fun a => ⟨(κ s a).nonneg,
 
 /-- the laws of the play.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `Ah` is not empty
+* `T`: a natural number
+* `s`: a situation
 * `κ`: the channel
 * the last arguments: the number of rounds, and the state at the start
 
@@ -74,6 +84,8 @@ theorem playTree_ok : ∀ (T : ℕ) (s : S), (playTree κ T s).Ok
 
 /-- the capacity of the play by its recursion over the rounds.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `Ah` is not empty
 * `κ`: the channel
 * `T`: the number of rounds
 * `s`: the state at the start
@@ -83,6 +95,8 @@ noncomputable def playValue (T : ℕ) (s : S) : ℝ := roundsCapacity 1 0 1 (pla
 
 /-- it is Klyubin's empowerment of the play as one situation.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `Ah` is not empty
 * `κ`: the channel
 * `T`: the number of rounds
 * `s`: the state at the start
@@ -93,6 +107,8 @@ theorem playValue_eq (T : ℕ) (s : S) : playValue κ T s = klyubin (untilEnd (p
 
 /-- one round of the recursion.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `Ah` is not empty
 * `κ`: the channel
 * `T`: the number of rounds after this one
 * `s`: the state
@@ -111,6 +127,8 @@ theorem playValue_succ (T : ℕ) (s : S) : playValue κ (T + 1) s
 /-- the law on the courses that draws each state by a law that depends on the state before it and on
 the number of rounds that are left.
 
+* `S`: the states (implicit)
+* `T`: a natural number
 * `c`: these laws: `c T s x` is the chance of `x` after `s`, if `T` rounds follow
 * the last arguments: the number of rounds, the state at the start and the course
 
@@ -120,7 +138,11 @@ def courseLaw (c : ℕ → S → S → ℝ) : (T : ℕ) → S → (Fin T → S) 
   | T + 1, s, x => c T s (x 0) * courseLaw c T (x 0) (Fin.tail x)
 
 /-- the sum of the logarithms of the chances along a course; the arguments are those of
-`courseLaw`. The result is a real, in bits. -/
+`courseLaw`. The result is a real, in bits.
+
+* `S`: the states (implicit)
+* `c`: an element of `ℕ → S → S → ℝ`
+* `T`: a natural number -/
 noncomputable def courseBits (c : ℕ → S → S → ℝ) : (T : ℕ) → S → (Fin T → S) → ℝ
   | 0, _, _ => 0
   | T + 1, s, x => log2 (c T s (x 0)) + courseBits c T (x 0) (Fin.tail x)
@@ -129,6 +151,11 @@ variable {c : ℕ → S → S → ℝ}
 
 /-- it is a law.
 
+* `S`: the states (implicit)
+* `[Fintype S]`: `S` is finite
+* `T`: a natural number
+* `s`: a situation
+* `hc`: `∀ (T : ℕ) (s : S), GoalFree.IsLaw (c T s)`
 * `c`: the laws of the steps (implicit), with `hc`: they are laws
 * the last arguments: the number of rounds, and the state at the start
 
@@ -145,6 +172,10 @@ theorem courseLaw_isLaw (hc : ∀ T s, IsLaw (c T s)) : ∀ (T : ℕ) (s : S), I
 omit [Fintype S] in
 /-- the sum of the logarithms is the logarithm of the chance, where this is not 0.
 
+* `S`: the states (implicit)
+* `T`: a natural number
+* `s`: a situation (implicit)
+* `x`: the course (implicit)
 * `c`: the laws of the steps (implicit)
 * the last arguments: the number of rounds, the state at the start (implicit), the course (implicit)
   and the condition
@@ -164,6 +195,14 @@ omit [Nonempty Ah] in
 /-- what can happen in the play has a positive chance under the law on courses, if the laws of the
 steps cover the channel.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`: `S` is finite; `Ah` is finite
+* `T`: a natural number
+* `s`: a situation (implicit)
+* `q`: the policy (implicit)
+* `ω`: an element of `(Fin T → Ah) × (Fin T → S)`
+* `hc`: `∀ (T : ℕ) (s : S), GoalFree.IsLaw (c T s)`
+* `hcov`: `∀ (T : ℕ) (s : S) (a : Ah) (x : S), c T s x = 0 → (κ s a).p x = 0`
 * `κ`: the channel
 * `c`: the laws of the steps (implicit), with `hc`: they are laws, `hcov`: they cover the channel
 * the last arguments: the number of rounds, the state at the start (implicit), the policy
@@ -188,6 +227,8 @@ omit [Nonempty Ah] in
 /-- **one round of the mean of the logarithms** of the chances of the channel over those of a law on
 courses: the relative entropy of the round, and the mean of the same number for the rest.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`: `S` is finite; `Ah` is finite
 * `κ`: the channel
 * `c`: the laws of the steps (implicit)
 * `T`: the number of rounds after the first
@@ -234,6 +275,13 @@ theorem sum_bits_succ (T : ℕ) (s : S) (q : Policy S Ah (T + 1))
 omit [Nonempty Ah] in
 /-- if each round is worth at most `v`, by the recursion of the play, then so is the whole play.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`: `S` is finite; `Ah` is finite
+* `T`: a natural number
+* `s`: a situation
+* `q`: the policy
+* `h0`: `∀ (s : S), v 0 s = 0`
+* `hcov`: `∀ (T : ℕ) (s : S) (a : Ah) (x : S), c T s x = 0 → (κ s a).p x = 0`
 * `κ`: the channel
 * `c`: the laws of the steps (implicit), with `hcov`: they cover the channel
 * `v`: the values (implicit): `v T s` for `T` rounds from the state `s`, with `h0`: 0 at the end
@@ -264,6 +312,8 @@ theorem sum_bits_le {v : ℕ → S → ℝ} (hcov : ∀ T s a x, c T s x = 0 →
 
 /-- **no policy gets more directed information than the recursion of the play gives.**
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `Ah` is not empty
 * `κ`: the channel
 * `T`: the number of rounds
 * `s`: the state at the start
@@ -312,6 +362,8 @@ theorem dirInfo_le_playValue (T : ℕ) (s : S) (q : Policy S Ah T) :
 /-- **a best way to draw the next act**, for a given number of rounds that follow: one that attains
 the capacity in the recursion of the play.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `Ah` is not empty
 * `κ`: the channel
 * `T`: the number of rounds after this one
 * `s`: the state
@@ -323,6 +375,8 @@ noncomputable def bestDraw (T : ℕ) (s : S) : FinProb Ah :=
 
 /-- it attains the value of the play.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `Ah` is not empty
 * `κ`: the channel
 * `T`: the number of rounds after this one
 * `s`: the state
@@ -337,6 +391,9 @@ theorem playValue_bestDraw (T : ℕ) (s : S) : playValue κ (T + 1) s
 /-- **the policy that draws every act in this way**. It reads the present state and the number of
 rounds that are left, and nothing else.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `Ah` is not empty
+* `T`: a natural number
 * `κ`: the channel
 * the last arguments: the number of rounds, and the state at the start
 
@@ -348,6 +405,8 @@ noncomputable def bestPolicy : (T : ℕ) → S → Policy S Ah T
 
 /-- the law of the next state under it.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `Ah` is not empty
 * `κ`: the channel
 * `T`: the number of rounds after this one
 * `s`: the state
@@ -358,6 +417,11 @@ noncomputable def bestStep (T : ℕ) (s x : S) : ℝ := play (stepMenu κ s) (be
 
 /-- a mean over the course of the states under this policy.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `Ah` is not empty
+* `T`: a natural number
+* `s`: a situation
+* `f`: an element of `(Fin T → S) → ℝ`
 * `κ`: the channel
 * the last arguments: the number of rounds, the state at the start, and the number to average
 
@@ -385,6 +449,8 @@ theorem sum_bestPolicy : ∀ (T : ℕ) (s : S) (f : (Fin T → S) → ℝ),
 
 /-- so the course of the states has this law.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `Ah` is not empty
 * `κ`: the channel
 * `T`: the number of rounds
 * `s`: the state at the start
@@ -404,6 +470,10 @@ theorem law_bestPolicy (T : ℕ) (s : S) (x : Fin T → S) :
 
 /-- the mean of the logarithms under this policy is the value of the play.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `Ah` is not empty
+* `T`: a natural number
+* `s`: a situation
 * `κ`: the channel
 * the last arguments: the number of rounds, and the state at the start
 
@@ -425,6 +495,8 @@ theorem sum_bits_bestPolicy : ∀ (T : ℕ) (s : S), ∑ ω, rollW κ s (bestPol
 
 /-- **the directed information under this policy is the value of the play.**
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `Ah` is not empty
 * `κ`: the channel
 * `T`: the number of rounds
 * `s`: the state at the start
@@ -453,6 +525,8 @@ theorem dirInfo_bestPolicy (T : ℕ) (s : S) :
 greatest directed information from the acts to the states, over all policies, is the capacity from
 the plans for the whole play to its courses.
 
+* `S`, `Ah`: the states, the human's actions (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`: `S` is finite; `Ah` is finite; `Ah` is not empty
 * `κ`: the channel from state and act to the next state
 * `T`: the number of rounds
 * `s`: the state at the start
@@ -473,6 +547,12 @@ revelation of the goal by the course; this is at most the directed information; 
 Klyubin's empowerment of the play; and this is at most the individual power of the play, for the
 exponent 1 and no discount.
 
+* `S`, `Ah`, `𝒢`: the states, the human's actions, the goals (implicit)
+* `[Fintype S]`, `[Fintype Ah]`, `[Nonempty Ah]`, `[Fintype 𝒢]`, `[Nonempty 𝒢]`: `S` is finite; `Ah`
+  is finite; `Ah` is not empty; `𝒢` is finite; `𝒢` is not empty
+* `T`: a natural number (implicit)
+* `hdisj`, `hγ0`, `hγ1`, `hζ`: `∀ (g g' : 𝒢), g ≠ g' → Disjoint (sat g) (sat g')`; `0 ≤ γ`; `γ ≤ 1`;
+  `1 ≤ ζ`
 * `G`: the game of the paper (channel, first state, prior law of the goal, policy for each goal)
 * `hprior`: all goals have the same prior chance
 * `sat`: the set of courses that satisfy each goal, with `hdisj`: they are disjoint

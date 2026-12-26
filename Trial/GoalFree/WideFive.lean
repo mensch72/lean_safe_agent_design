@@ -36,6 +36,8 @@ variable {S T : WideProspect} {ζ r : ℝ}
 
 /-- **The value, from any density of the best discounted chance.**
 
+* `h`, `hm`, `ht`: `MeasureTheory.SigmaFinite S.vol`; `Measurable m`; `S.top r = S.vol.withDensity
+  m`
 * `S`: the wide prospect (implicit), with `h`: its volume is σ-finite
 * `m`: the density (implicit), with `hm`: it is measurable, and `ht`: it belongs to the best
   discounted chance
@@ -54,6 +56,7 @@ theorem value_of_density (h : SigmaFinite S.vol) {m : S.Out → ℝ≥0∞} (hm 
 
 /-- The best discounted chance has a density.
 
+* `hS`, `hr`: `S.Ok`; `0 ≤ r`
 * `S`: the wide prospect (implicit), with `hS`: its laws
 * `r`: the rate (implicit), with `hr`: it is not negative
 
@@ -65,6 +68,7 @@ theorem Ok.exists_top (hS : S.Ok) (hr : 0 ≤ r) :
 
 /-- **Values of unrelated prospects multiply.**
 
+* `hS`, `hT`, `hζ`, `hr`: `S.Ok`; `T.Ok`; `0 ≤ ζ`; `0 ≤ r`
 * `S`, `T`: the wide prospects (implicit), with `hS`, `hT`: their laws
 * `ζ`: the exponent (implicit), with `hζ`: it is not negative
 * `r`: the rate (implicit), with `hr`: it is not negative
@@ -85,6 +89,7 @@ theorem Ok.value_andThen (hS : S.Ok) (hT : T.Ok) (hζ : 0 ≤ ζ) (hr : 0 ≤ r)
 
 /-- The volume of a choice is σ-finite.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the wide prospects (implicit), with `hS`, `hT`: their laws
 
 The result is this fact. -/
@@ -100,6 +105,7 @@ theorem Ok.sigma_sum (hS : S.Ok) (hT : T.Ok) : SigmaFinite (S.choice T).vol := b
 
 /-- **Values of a choice add up.**
 
+* `hS`, `hT`, `hr`: `S.Ok`; `T.Ok`; `0 ≤ r`
 * `S`, `T`: the wide prospects (implicit), with `hS`, `hT`: their laws
 * `r`: the rate (implicit), with `hr`: it is not negative
 * `ζ`: the exponent (implicit)
@@ -123,6 +129,7 @@ theorem Ok.value_choice (hS : S.Ok) (hT : T.Ok) (hr : 0 ≤ r) :
 
 /-- A fair lot in the place of the choice halves all chances.
 
+* `hS`, `hT`, `hζ`, `hr`: `S.Ok`; `T.Ok`; `0 ≤ ζ`; `0 ≤ r`
 * `S`, `T`: the wide prospects (implicit), with `hS`, `hT`: their laws
 * `ζ`: the exponent (implicit), with `hζ`: it is not negative
 * `r`: the rate (implicit), with `hr`: it is not negative
@@ -148,6 +155,9 @@ theorem Ok.value_coin (hS : S.Ok) (hT : T.Ok) (hζ : 0 ≤ ζ) (hr : 0 ≤ r) :
 
 /-- The volume after a lot is σ-finite.
 
+* `C`: the results of the lot, finitely many (implicit)
+* `[Fintype C]`: `C` is finite
+* `hU`: `∀ (c : C), (U c).Ok`
 * `γ`: the chances of the lot
 * `U`: for each result of the lot what follows (implicit), with `hU`: the laws of each
 
@@ -166,6 +176,9 @@ theorem sigma_lot {C : Type} [Fintype C] (γ : C → ℝ) {U : C → WideProspec
 
 /-- **The value of a lot that is seen is the mean of the values.**
 
+* `C`: the results of the lot, finitely many (implicit)
+* `[Fintype C]`: `C` is finite
+* `hγ`, `hU`, `hr`: `∀ (c : C), 0 < γ c`; `∀ (c : C), (U c).Ok`; `0 ≤ r`
 * `γ`: the chances of the lot (implicit), with `hγ`: they are positive
 * `U`: for each result of the lot what follows (implicit), with `hU`: the laws of each
 * `r`: the rate (implicit), with `hr`: it is not negative
@@ -194,6 +207,7 @@ theorem value_lot {C : Type} [Fintype C] {γ : C → ℝ} (hγ : ∀ c, 0 < γ c
 
 /-- The laws of a wide prospect, from a density of the best chance without a discount.
 
+* `top`: `S.top 0 = S.vol.withDensity m`
 * `S`: the wide prospect (implicit)
 * `mass`: a plan has a chance of at most 1
 * `later`: nothing comes before the time 0
@@ -216,6 +230,10 @@ theorem ok_of {S : WideProspect} (mass : ∀ a, S.law a univ ≤ 1)
 
 /-- Other names for the outcomes do not change the law of the time.
 
+* `Ω`, `Ω'`: the outcomes, finitely many; the new outcomes (implicit)
+* `[MeasurableSpace Ω]`, `[MeasurableSpace Ω']`: the measurable sets of `Ω`; the measurable sets of
+  `Ω'`
+* `hi`, `hD`: `Measurable i`; `MeasurableSet D`
 * `μ`: the measure of the outcome and the time
 * `i`: the new name of each outcome (implicit), with `hi`: this map is measurable
 * `D`: the set of times (implicit), with `hD`: it is measurable
@@ -231,6 +249,7 @@ theorem map_univ_prod {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω']
 
 /-- Two prospects one after the other keep the laws.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the wide prospects (implicit), with `hS`, `hT`: their laws
 
 The result is the laws of a wide prospect. -/
@@ -278,6 +297,7 @@ theorem Ok.andThen (hS : S.Ok) (hT : T.Ok) : (S.andThen T).Ok := by
 
 /-- A choice keeps the laws.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the wide prospects (implicit), with `hS`, `hT`: their laws
 
 The result is the laws of a wide prospect. -/
@@ -310,6 +330,7 @@ theorem Ok.choice (hS : S.Ok) (hT : T.Ok) : (S.choice T).Ok := by
 
 /-- A fair lot in the place of the choice keeps the laws.
 
+* `hS`, `hT`: `S.Ok`; `T.Ok`
 * `S`, `T`: the wide prospects (implicit), with `hS`, `hT`: their laws
 
 The result is the laws of a wide prospect. -/
@@ -348,6 +369,9 @@ theorem Ok.coin (hS : S.Ok) (hT : T.Ok) : (S.coin T).Ok := by
 
 /-- A lot that is seen keeps the laws.
 
+* `C`: the results of the lot, finitely many (implicit)
+* `[Fintype C]`: `C` is finite
+* `hγ`, `h1`, `hU`: `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c : C), (U c).Ok`
 * `γ`: the chances of the lot (implicit), with `hγ`: they are positive, and `h1`: they add up to 1
 * `U`: for each result of the lot what follows (implicit), with `hU`: the laws of each
 
@@ -430,6 +454,7 @@ structure FiveOn (D : WideProspect → Prop) (Y : WideProspect → EReal) : Prop
 
 /-- **From values to bits**: `x ↦ (1/ζ) log₂ x`, with `⊥` for `0` and `⊤` for `∞`.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: it is positive
 
 The result is a map that keeps the order, with its inverse. -/
@@ -439,6 +464,7 @@ noncomputable def bitsIso {ζ : ℝ} (hζ : 0 < ζ) : ℝ≥0∞ ≃o EReal :=
 
 /-- The metric is the value in bits.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: it is positive
 * `r`: the rate
 * `S`: the wide prospect
@@ -452,6 +478,7 @@ theorem widePower_eq_bitsIso {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) (S : WideProspe
 
 /-- Factors of the value are summands in bits.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: it is positive
 * `x`, `y`: the two values
 
@@ -466,6 +493,7 @@ theorem bitsIso_mul {ζ : ℝ} (hζ : 0 < ζ) (x y : ℝ≥0∞) :
 
 /-- Half the chances are one bit less.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent (implicit), with `hζ`: it is positive
 
 The result is the equation. -/
@@ -483,6 +511,11 @@ theorem bitsIso_half {ζ : ℝ} (hζ : 0 < ζ) : bitsIso hζ (ENNReal.ofReal (1 
 /-- What is no sooner and no surer than a mixture of plans has at most the best discounted chance of
 these plans.
 
+* `Ω`, `B`: the outcomes, finitely many; the outcomes (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
+* `hr`, `hE`: `0 ≤ r`; `MeasurableSet E`
+* `h`: `∀ (E : Set Ω), MeasurableSet E → ∀ (t : ℝ), μ (E ×ˢ Set.Iic t) ≤ ∑' (b : B), q b * (Q b) (E
+  ×ˢ Set.Iic t)`
 * `r`: the rate (implicit), with `hr`: it is not negative
 * `μ`: the measure of the outcome and the time (implicit)
 * `Q`: for each plan of the mixture the measure of the outcome and the time (implicit)
@@ -510,6 +543,9 @@ theorem disc_le_iSup {r : ℝ} (hr : 0 ≤ r) {Ω B : Type} [MeasurableSpace Ω]
 
 /-- A mean of values, read as a sum of extended real numbers.
 
+* `C`: the results of the lot, finitely many (implicit)
+* `[Fintype C]`: `C` is finite
+* `hγ`: `∀ (c : C), 0 < γ c`
 * `γ`: the chances of the lot (implicit), with `hγ`: they are positive
 * `v`: for each result of the lot the value
 
@@ -530,6 +566,9 @@ theorem coe_mean {C : Type} [Fintype C] {γ : C → ℝ} (hγ : ∀ c, 0 < γ c)
 
 /-- **After a lot that is seen, the metric is the mean of the powers on the scale of the values.**
 
+* `C`: the results of the lot, finitely many (implicit)
+* `[Fintype C]`: `C` is finite
+* `hζ`, `hr`, `hγ`, `hU`: `0 < ζ`; `0 ≤ r`; `∀ (c : C), 0 < γ c`; `∀ (c : C), (U c).Ok`
 * `ζ`: the exponent (implicit), with `hζ`: it is positive
 * `r`: the rate (implicit), with `hr`: it is not negative
 * `γ`: the chances of the lot (implicit), with `hγ`: they are positive
@@ -547,6 +586,7 @@ theorem widePower_lot {ζ r : ℝ} (hζ : 0 < ζ) (hr : 0 ≤ r) {C : Type} [Fin
 
 /-- **The metric meets the five axioms on every class of wide prospects.**
 
+* `hζ`, `hr`, `hD`: `1 ≤ ζ`; `0 ≤ r`; `∀ (S : GoalFree.WideProspect), D S → S.Ok`
 * `ζ`: the exponent (implicit), with `hζ`: it is at least 1
 * `r`: the rate (implicit), with `hr`: it is not negative
 * `D`: the class of wide prospects (implicit), with `hD`: the laws hold in it

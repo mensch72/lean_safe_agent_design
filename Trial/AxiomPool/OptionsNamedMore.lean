@@ -60,6 +60,7 @@ act; `AxiomMoreActs` a human who chooses blindly; `AxiomCloseActs` and `AxiomCha
 number of outcomes that can be made sure; `AxiomOverlapActs` the number of pairs of acts;
 `AxiomCoinPicks` the number of different laws.
 
+* `hζ`: `1 < ζ`
 * `ζ`: the exponent, with `hζ`: greater than 1
 
 The result is the conjunction of the negations. -/
@@ -138,6 +139,9 @@ theorem named_fail {ζ : ℝ} (hζ : 1 < ζ) : ¬ AxiomSameActs (nameReader true
 
 /-- **a renaming of the landings changes no power exactly if it keeps their weights.**
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y ∧ t y ≤ 1`
 * `ζ`, `w`: as in `acts_add_lt`
 * `t`: the discount factors, with `ht`: between 0 and 1
 * `π`: the renaming
@@ -172,6 +176,9 @@ theorem acts_rename_iff {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ y
 
 /-- **the same probability of a failure keeps the order of menus**, if the failure is no waypoint.
 
+* `Ω`: the landings, at least two (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`, `hf`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y`; `t f = 0`
 * `ζ`, `w`: as in `acts_add_lt`
 * `t`: the discount factors, with `ht`: not negative
 * `f`: the failure, with `hf`: it is no waypoint
@@ -201,6 +208,10 @@ theorem acts_failure {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ y, 0
 the version of the note's metric that counts only what the choice changes (`widthPower`) is the
 note's metric. For each act there is another one, under which this act does not happen.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `t`: a number for each outcome (implicit)
+* `ht`, `hM`, `h`: `∀ (y : Ω), 0 ≤ t y`; `M.Ok`; `∀ (i : M.Opt), ∃ j, j ≠ i`
 * `ζ`: the exponent
 * `w`: the volumes, `t`: the discount factors, with `ht`: not negative
 * `M`: the menu, with `hM`: its options are probability laws, and `h`: each act has another one
@@ -222,6 +233,8 @@ theorem acts_width (ζ : ℝ) (w : Ω → ℝ) {t : Ω → ℝ} (ht : ∀ y, 0 �
 /-- **one number of difference decides about pairs of acts exactly if every act has the same
 share**, as for the landing only (`note_dissimilar_iff`). Then all pairs give equal power.
 
+* `[Fintype Ω]`, `[Nontrivial Ω]`: `Ω` is finite; `Ω` has at least two elements
+* `hζ`, `hw`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 < t y ∧ t y ≤ 1`
 * `Ω`: the landings, at least two
 * `ζ`, `w`, `t`: as in `acts_met`
 
@@ -252,6 +265,7 @@ theorem acts_dissimilar_iff [Nontrivial Ω] {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω 
 their order**, for every exponent: the plan for both results is the act, so that a menu with more
 acts gains more.
 
+* `hζ`: `0 < ζ`
 * `ζ`: the exponent, with `hζ`: positive
 
 The result: the two axioms on such moves fail. For `noteMenu` they hold for `ζ = 1`
@@ -273,6 +287,11 @@ theorem acts_not_chanceHidden {ζ : ℝ} (hζ : 0 < ζ) :
 /-- **the power over two unrelated situations is the sum of the powers over each.** The goals of the
 pair are the pairs of goals: in each situation to stay, or an act with its landing.
 
+* `Ω`, `Ω'`: the outcomes, the outcomes (implicit)
+* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
+* `hw`, `ht`, `hw'`, `ht'`: `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y ∧ t y ≤ 1`; `∀ (y : Ω'), 0 <
+  w' y`; `∀ (y : Ω'), 0 ≤ t' y ∧ t' y ≤ 1`
+* `hM`, `hL`: `M.Ok`; `L.Ok`
 * `ζ`: the exponent
 * `w`, `w'`: the volumes for the two situations, with `hw`, `hw'`: positive
 * `t`, `t'`: the discount factors, with `ht`, `ht'`: between 0 and 1
@@ -293,6 +312,8 @@ theorem acts_product {Ω' : Type} [Fintype Ω'] (ζ : ℝ) {w t : Ω → ℝ} {w
 
 /-- a comparison of all whole multiples of two numbers tells their ratio.
 
+* `ha`, `hb`, `hb'`: `0 < a`; `0 < b`; `0 < b'`
+* `h`: `∀ (m n : ℕ), (↑m + 1) * a ≤ (↑n + 1) * b → (↑m + 1) * a' ≤ (↑n + 1) * b'`
 * `a`, `b`: the two numbers, with `ha`, `hb`: positive
 * `a'`, `b'`: two other numbers, with `hb'`: the second is positive, and `h`: a multiple of `a'` is
   at most a multiple of `b'` if the same holds for `a` and `b`
@@ -314,6 +335,8 @@ theorem ratio_le {a b a' b' : ℝ} (ha : 0 < a) (hb : 0 < b) (hb' : 0 < b')
 /-- **the ranking of menus tells the volumes exactly if `ζ ≠ 1`**, up to a common factor, as for the
 landing only (`note_reveals_iff`).
 
+* `[Fintype Ω]`, `[Nontrivial Ω]`: `Ω` is finite; `Ω` has at least two elements
+* `hζ`, `ht`: `0 < ζ`; `∀ (y : Ω), 0 < t y ∧ t y ≤ 1`
 * `Ω`: the landings, at least two
 * `ζ`: the exponent, with `hζ`: positive
 * `t`: the discount factors, with `ht`: positive and at most 1
@@ -381,6 +404,8 @@ theorem acts_reveals_iff [Nontrivial Ω] {ζ : ℝ} (hζ : 0 < ζ) {t : Ω → �
 or to prevent, one pair of an act and a landing. Who has two acts can prevent each pair, by the
 other act, whatever the laws of the acts are; but the power to attain reads these laws.
 
+* `[Fintype Ω]`, `[Nontrivial Ω]`: `Ω` is finite; `Ω` has at least two elements
+* `hζ`: `0 < ζ`
 * `Ω`: the landings, at least two
 * `ζ`: the exponent, with `hζ`: positive
 * `H`: the axiom, for landings of equal volume that take no time

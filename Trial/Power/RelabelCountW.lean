@@ -35,6 +35,7 @@ variable {f : St ≃ St'} {ar : Ar ≃ Ar'} {ah : Ah ≃ Ah'} {γ : Γ ≃ Γ'}
 
 /-- **the mass of a state is carried**.
 
+* `hM`: `RoundModel.RelabelledAlong f ar ah γ M M'`
 * `n`: the number of humans
 * `St`, `St'`, `Ar`, `Ar'`, `Ah`, `Ah'`, `Γ`, `Γ'`: the states, the robot's actions, the humans'
   actions and the goal labels of the two models
@@ -51,6 +52,10 @@ theorem RoundModel.RelabelledAlong.mass_eq (hM : M.RelabelledAlong f ar ah γ M'
 
 /-- **the fold with masses is carried**, for every fuel, in models with singleton goals.
 
+* `k`: a natural number
+* `s`: the state
+* `hM`, `hπ`: `RoundModel.RelabelledAlong f ar ah γ M M'`; `∀ (s : St), πr' (f s) = FinDist.map
+  (⇑ar) (πr s)`
 * `n`: the number of humans
 * `St`, `St'`, `Ar`, `Ar'`, `Ah`, `Ah'`, `Γ`, `Γ'`: the states, the robot's actions, the humans'
   actions and the goal labels of the two models
@@ -79,6 +84,10 @@ theorem RoundModel.RelabelledAlong.wFold_eq (hM : M.RelabelledAlong f ar ah γ M
 /-- **the fold of a rule on the pairs is carried**, for every fuel, in models with singleton
 goals.
 
+* `k`: a natural number
+* `s`: the state
+* `hM`, `hπ`: `RoundModel.RelabelledAlong f ar ah γ M M'`; `∀ (s : St), πr' (f s) = FinDist.map
+  (⇑ar) (πr s)`
 * `n`: the number of humans
 * `St`, `St'`, `Ar`, `Ar'`, `Ah`, `Ah'`, `Γ`, `Γ'`: the states, the robot's actions, the humans'
   actions and the goal labels of the two models
@@ -108,6 +117,10 @@ theorem RoundModel.RelabelledAlong.treeFold_eq (hM : M.RelabelledAlong f ar ah �
 /-- **the discounted probability of reaching a goal is carried**, for every fuel, in every
 model.
 
+* `k`: a natural number
+* `s`: the state
+* `hM`, `hπ`: `RoundModel.RelabelledAlong f ar ah γ M M'`; `∀ (s : St), πr' (f s) = FinDist.map
+  (⇑ar) (πr s)`
 * `n`: the number of humans
 * `St`, `St'`, `Ar`, `Ar'`, `Ah`, `Ah'`, `Γ`, `Γ'`: the states, the robot's actions, the humans'
   actions and the goal labels of the two models
@@ -140,6 +153,7 @@ state is one function of the multiset of the triples (mass, aim probability, cou
 successors, it has equal values on relabelled pairs of admissible situations.  By induction on
 the rank.
 
+* `hsub`: `SubDomain 𝒟 singletonDagDomain`
 * `V`: the count object
 * `𝒟`: the domain, with `hsub`: it lies inside 𝒟₁
 * `h1`: equal realised multisets of triples give equal counts on `𝒟`
@@ -171,6 +185,7 @@ theorem roundAxiomRelabelCount_of_countRecW {V : RoundCountObject ℝ} {𝒟 : R
 
 /-- **(CW1) forces invariance under relabelling of the count with masses**, on the domain 𝒟₂.
 
+* `h1`: `AxiomCW1 V`
 * `V`: the count object, with `h1`: (CW1) for `V`
 
 The result is `RoundAxiomRelabelCount V weightedDagDomain`. -/
@@ -182,6 +197,7 @@ theorem roundAxiomRelabelCount_of_axiomCW1 {V : RoundCountObject ℝ} (h1 : Axio
 `roundAxiomRelabelCount_of_axiomCN1` for domains inside 𝒟₁, where a state may have several
 predecessors.
 
+* `hsub`: `SubDomain 𝒟 singletonDagDomain`
 * `V`: the count object
 * `𝒟`: the domain, with `hsub`: it lies inside 𝒟₁
 * `h1`: (CN1) for `V` on `𝒟`

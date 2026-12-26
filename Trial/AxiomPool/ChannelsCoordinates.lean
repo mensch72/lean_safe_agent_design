@@ -30,6 +30,8 @@ open MeasureTheory
 
 /-- **the note's count for a continuum of outcomes.**
 
+* `A`: the options (implicit)
+* `[MeasurableSpace Ω]`: the measurable sets of `Ω`
 * `Ω`: the outcomes, `A`: the options (implicit)
 * `ζ`: the exponent
 * `μ`: the measure of the volumes
@@ -42,6 +44,9 @@ noncomputable def continuumCount {Ω A : Type*} [MeasurableSpace Ω] (ζ : ℝ) 
 /-- **other coordinates for the same outcomes change nothing**, if the volumes go along: the
 densities relative to them then stay the same numbers.
 
+* `A`: the options (implicit)
+* `[MeasurableSpace Ω]`, `[MeasurableSpace Ω']`: the measurable sets of `Ω`; the measurable sets of
+  `Ω'`
 * `Ω`, `Ω'`: the outcomes in the old and the new coordinates, `A`: the options (implicit)
 * `ζ`: the exponent
 * `μ`: the measure of the volumes in the old coordinates
@@ -59,6 +64,7 @@ theorem continuum_coordinates {Ω Ω' A : Type*} [MeasurableSpace Ω] [Measurabl
 /-- the count of one option whose outcome is spread evenly over an interval, with the length as the
 volume.
 
+* `hζ`, `hb`: `0 < ζ`; `0 < b`
 * `ζ`: the exponent, with `hζ`: positive
 * `b`: the length of the interval, with `hb`: positive
 
@@ -82,6 +88,7 @@ theorem continuum_even {ζ : ℝ} (hζ : 0 < ζ) {b : ℝ} (hb : 0 < b) :
 the count**, for every positive `ζ` except 1. The example: an even spread over an interval of length
 1, which has length 2 in the other unit.
 
+* `hζ`, `h1`: `0 < ζ`; `ζ ≠ 1`
 * `ζ`: the exponent, with `hζ`: positive, and `h1`: not 1
 
 The result: the two counts differ. -/

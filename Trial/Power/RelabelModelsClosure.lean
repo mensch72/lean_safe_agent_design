@@ -21,27 +21,47 @@ variable {S S' S'' : GameSig} {Γ Γ' Γ'' A A' A'' X X' X'' K D : Type}
 
 /-! ### Images along composed maps -/
 
-/-- the image under a map that moves nothing -/
+/-- the image under a map that moves nothing
+
+* `K`, `α`: the scalars, the points (implicit)
+* `d`: a law
+* `p`: a map (implicit)
+* `hp`: an element of `∀ (a : α), p a = a` -/
 private theorem dist_map_id {α : Type} (d : FinDist K α) {p : α → α} (hp : ∀ a, p a = a) :
     d.map p = d := by
   obtain rfl : p = id := funext hp
   cases d
   simp [FinDist.map]
 
-/-- the image of an image -/
+/-- the image of an image
+
+* `K`, `α`, `β`, `γ`: the scalars, the points, the points of the second kind, the points of the
+  third kind (implicit)
+* `d`: a law
+* `p`, `q`: a map -/
 private theorem dist_map_map {α β γ : Type} (d : FinDist K α) (p : α → β) (q : β → γ) :
     (d.map p).map q = d.map fun a => q (p a) := by
   cases d
   simp [FinDist.map, Function.comp_def]
 
-/-- a meaning read through a map that moves nothing -/
+/-- a meaning read through a map that moves nothing
+
+* `X`: the states (implicit)
+* `m`: a meaning of the goals
+* `p`: a map of the states (implicit)
+* `hp`: an element of `∀ (x : X), p x = x` -/
 private theorem comap_self (m : Meaning X) {p : X → X} (hp : ∀ x, p x = x) : m.comap p = m := by
   obtain rfl : p = id := funext hp
   cases m with
   | reach t => rfl
   | waypoints cells => simp [Meaning.comap]
 
-/-- a meaning read through two maps -/
+/-- a meaning read through two maps
+
+* `X`, `X'`, `X''`: the states, the states of the second model, the states of the third model
+  (implicit)
+* `m`: a meaning of the goals
+* `p`, `q`: a map of the states -/
 private theorem comap_comap_eq (m : Meaning X'') (p : X' → X'') (q : X → X') :
     (m.comap p).comap q = m.comap fun x => p (q x) := by
   cases m with
@@ -62,6 +82,7 @@ theorem Profile.RelabelledAlong.refl (π : Profile S K) :
 
 /-- the relation between profiles, in the other direction
 
+* `h`: `Profile.RelabelledAlong ρ π π'`
 * `S`, `S'`, `K`, `ρ`: the signatures, the scalars and the relabelling
 * `π`, `π'`: the profiles, with `h`: `π'` is `π` relabelled
 
@@ -77,6 +98,7 @@ theorem Profile.RelabelledAlong.symm {ρ : S.Relabelling S'} {π : Profile S K}
 
 /-- the relations between profiles compose
 
+* `h`, `h'`: `Profile.RelabelledAlong ρ π π'`; `Profile.RelabelledAlong ρ' π' π''`
 * `S`, `S'`, `S''`, `K`, `ρ`, `ρ'`: the signatures, the scalars and the two relabellings
 * `π`, `π'`, `π''`: the profiles, with `h`, `h'`: each is the one before it, relabelled
 
@@ -104,6 +126,7 @@ theorem InfoPolicy.RelabelledAlong.refl (τ : InfoPolicy S K) :
 
 /-- the relation between joint policies, in the other direction
 
+* `h`: `InfoPolicy.RelabelledAlong ρ τ τ'`
 * `S`, `S'`, `K`, `ρ`: the signatures, the scalars and the relabelling
 * `τ`, `τ'`: the joint policies, with `h`: `τ'` is `τ` relabelled
 
@@ -124,6 +147,7 @@ theorem InfoPolicy.RelabelledAlong.symm {ρ : S.Relabelling S'} {τ : InfoPolicy
 
 /-- the relations between joint policies compose
 
+* `h`, `h'`: `InfoPolicy.RelabelledAlong ρ τ τ'`; `InfoPolicy.RelabelledAlong ρ' τ' τ''`
 * `S`, `S'`, `S''`, `K`, `ρ`, `ρ'`: the signatures, the scalars and the two relabellings
 * `τ`, `τ'`, `τ''`: the joint policies, with `h`, `h'`: each is the one before it, relabelled
 
@@ -162,6 +186,7 @@ theorem GoalSet.RelabelledAlong.refl (𝒢 : GoalSet Γ A X K) :
 
 /-- the relation between goal sets, in the other direction
 
+* `h`: `GoalSet.RelabelledAlong γ α f 𝒢 𝒢'`
 * `Γ`, `Γ'`, `A`, `A'`, `X`, `X'`, `K`: the goal labels, the aims, the states and the scalars
 * `γ`, `α`, `f`: the bijections of the goal labels, the aims and the states
 * `𝒢`, `𝒢'`: the goal sets, with `h`: `𝒢'` is `𝒢` relabelled
@@ -185,6 +210,7 @@ theorem GoalSet.RelabelledAlong.symm {γ : Γ ≃ Γ'} {α : A ≃ A'} {f : X �
 
 /-- the relations between goal sets compose
 
+* `h`, `h'`: `GoalSet.RelabelledAlong γ α f 𝒢 𝒢'`; `GoalSet.RelabelledAlong γ' α' f' 𝒢' 𝒢''`
 * `Γ`, `Γ'`, `Γ''`, `A`, `A'`, `A''`, `X`, `X'`, `X''`, `K`: the goal labels, the aims, the
   states and the scalars
 * `γ`, `γ'`, `α`, `α'`, `f`, `f'`: the bijections of the goal labels, the aims and the states
@@ -224,6 +250,7 @@ theorem HumanModel.RelabelledAlong.refl (H : HumanModel S (GoalSet Γ A X K) A X
 
 /-- the relation between records, in the other direction
 
+* `h`: `HumanModel.RelabelledAlong ρ γ α f H H'`
 * `S`, `S'`, `Γ`, `Γ'`, `A`, `A'`, `X`, `X'`, `K`: the signatures, the goal labels, the aims, the
   states and the scalars
 * `ρ`, `γ`, `α`, `f`: the relabelling and the bijections
@@ -260,6 +287,8 @@ theorem HumanModel.RelabelledAlong.symm {ρ : S.Relabelling S'} {γ : Γ ≃ Γ'
 
 /-- the relations between records compose
 
+* `h`, `h'`: `HumanModel.RelabelledAlong ρ γ α f H H'`; `HumanModel.RelabelledAlong ρ' γ' α' f' H'
+  H''`
 * `S`, `S'`, `S''`, `Γ`, `Γ'`, `Γ''`, `A`, `A'`, `A''`, `X`, `X'`, `X''`, `K`: the signatures, the
   goal labels, the aims, the states and the scalars
 * `ρ`, `ρ'`, `γ`, `γ'`, `α`, `α'`, `f`, `f'`: the relabellings and the bijections
@@ -295,6 +324,7 @@ theorem WorldModel.RelabelledAlong.refl (W : WorldModel S X K D) :
 
 /-- the relation between world models, in the other direction
 
+* `h`: `WorldModel.RelabelledAlong ρ f W W'`
 * `S`, `S'`, `X`, `X'`, `K`, `D`: the signatures, the states, the scalars and the laws of waiting
   times
 * `ρ`, `f`: the relabelling and the bijection of the states
@@ -311,6 +341,7 @@ theorem WorldModel.RelabelledAlong.symm {ρ : S.Relabelling S'} {f : X ≃ X'}
 
 /-- the relations between world models compose
 
+* `h`, `h'`: `WorldModel.RelabelledAlong ρ f W W'`; `WorldModel.RelabelledAlong ρ' f' W' W''`
 * `S`, `S'`, `S''`, `X`, `X'`, `X''`, `K`, `D`: the signatures, the states, the scalars and the
   laws of waiting times
 * `ρ`, `ρ'`, `f`, `f'`: the relabellings and the bijections of the states

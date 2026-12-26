@@ -176,6 +176,7 @@ theorem peopled_stay : Peopled ({(1, stay)} : Population (Life Four)) :=
 
 /-- one human more keeps the model peopled.
 
+* `S`: the situations (implicit)
 * `m`: the population (implicit)
 * `l`: the life of the further human
 * `h`: the model is peopled

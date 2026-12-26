@@ -365,6 +365,7 @@ theorem weight_now (p : Sit Bool Place → Bool → ℝ) (s : Sit Bool Place)
 
 /-- The weight of an action in the rule is 1 over the mean that stands in its value.
 
+* `hx`: `0 < x`
 * `x`: the mean, a positive number
 
 The result is an equation. -/

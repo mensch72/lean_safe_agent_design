@@ -146,6 +146,7 @@ theorem exists_bestResponse (s : StratSetting ℝ Str Ω) (hne : s.strats ≠ []
 
 /-- the law of the image of a probability under a map with two values.
 
+* `Ω`: the outcomes (implicit)
 * `X`: the values
 * `d`: the finite weighted list
 * `g`: the event on which the value is `a`

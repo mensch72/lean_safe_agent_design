@@ -65,6 +65,7 @@ namespace LowAxiomsShort
 
 /-- **Chance alone is a certainty equivalent**, also without (L5′).
 
+* `h`: `WholeLow.LowAxiomsShort R`
 * `D`, `[AddCommMonoid D]`, `[PartialOrder D]`: the durations (implicit)
 * `R`: the rule (implicit), with `h`: the shorter list
 * `p`: the present power
@@ -114,6 +115,8 @@ theorem isCertEquiv_chance (h : LowAxiomsShort R) (p : ℝ) : IsCertEquiv (value
 increasing `g` of the value of a chance move is the expectation of `g`, then `g(W(0, d, x))` is an
 affine function of `g(x)`.
 
+* `h`, `hg`, `hd`: `WholeLow.LowAxiomsShort R`; `StrictMono g`; `0 ≤ d`
+* `hgen`: `∀ (μ : Meas ℝ ℝ), μ.IsProb → g (WholeLow.valueChance R 0 μ) = μ.expect g`
 * `D`, `[AddCommMonoid D]`, `[PartialOrder D]`: the durations (implicit)
 * `R`: the rule (implicit), with `h`: the shorter list
 * `g`: the function (implicit), with `hg`: strictly increasing, `hgen`: chance keeps it
@@ -134,6 +137,7 @@ theorem exists_affine_sure (h : LowAxiomsShort R) {g : ℝ → ℝ} (hg : Strict
 
 /-- **The exponent of chance alone is positive**: (L6) excludes the mean and a negative exponent.
 
+* `h`: `WholeLow.LowAxiomsShort R`
 * `D`, `[AddCommMonoid D]`, `[PartialOrder D]`: the durations (implicit)
 * `R`: the rule (implicit), with `h`: the shorter list
 
@@ -246,6 +250,7 @@ theorem exists_heavy : ∃ d : RandTime, ∀ k : ℕ,
 
 /-- two sums of the same two functions agree only if the coefficients do.
 
+* `hη`: `0 < η`
 * `η`: the exponent (implicit), with `hη`: positive
 * `a`, `b`, `a'`, `b'`: the coefficients (implicit)
 * `h`: `a 2^(−η x) + b 2^(−η p)` is the same with `a'` and `b'`, for all `p` and `x`
@@ -266,6 +271,7 @@ theorem coef_ext {η : ℝ} (hη : 0 < η) {a b a' b' : ℝ}
 /-- **With random times the steady state follows**: a rule for one move that meets (L1) to (L4),
 (L6) and (L7) meets (L5′).
 
+* `h`, `h7`: `WholeLow.LowAxiomsShort R`; `WholeLow.AxiomLawOnly R`
 * `R`: the rule (implicit), with `h`: the shorter list, `h7`: only the joint law of the time and of
   the later value counts
 
@@ -350,6 +356,7 @@ theorem LowAxiomsShort.steady {R : MoveRule RandTime} (h : LowAxiomsShort R)
 /-- **The shorter list on one move**: if only the joint law of the time and of the later value
 counts, the axioms with (L5′) are the same as the axioms without it.
 
+* `h7`: `WholeLow.AxiomLawOnly R`
 * `R`: the rule, with `h7`: (L7)
 
 The result is the equivalence. -/

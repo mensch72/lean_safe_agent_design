@@ -102,6 +102,7 @@ theorem sureStep_eq (x : ℝ) :
 
 /-- the count of the note at a situation that shows given waypoints.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `H`, `ι`, `St`, `Hy`, `Vbar`: as in `MetricClass` (implicit)
 * `hC`: the hierarchy is sound
 * `m`: the parameters
@@ -149,6 +150,8 @@ theorem exists_fan_note [Nonempty Ar] (H : Type) (m : MetricPar) (hp : 0 < m.p�
 the note's for two types of players, with parameters `m` and `m'`, and it does not matter who else
 plays, then `ζ` and `ω_H` are the same.
 
+* `[Fintype H]`, `[Fintype H']`, `[Nonempty H]`, `[Nonempty H']`: `H` is finite; `H'` is finite; `H`
+  is not empty; `H'` is not empty
 * `A`, `Ar`: the actions (implicit)
 * `[Nonempty Ar]`: the robot has an action
 * `M`, `p₀`: the metric and the yardstick (implicit)
@@ -211,6 +214,7 @@ theorem par_eq [Nonempty Ar] {M : HierMetric A Ar} {p₀ : ℝ} (hacross : Axiom
 /-- **The bit and the zero give the logarithm**: if the count of a metric is the note's, and the power
 of a player meets the three axioms, then `I_h = (1/ζ) log₂ V_h`.
 
+* `[Fintype H]`: `H` is finite
 * `A`, `Ar`: the actions (implicit)
 * `[Nonempty Ar]`: the robot has an action
 * `M`, `m`: the metric and the parameters (implicit)
@@ -296,6 +300,7 @@ theorem power_eq [Nonempty Ar] {M : HierMetric A Ar} {m : MetricPar} (hp : 0 < m
 
 /-- the note's power of one player meets the axiom of the bit.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `H`, `ι`, `St`, `Hy`, `Vbar`, `hC`: a hierarchy of the class (implicit, up to `hC`)
 * `m`: the parameters
 * `hp`, `hζ`: the yardstick and the exponent are positive
@@ -335,6 +340,7 @@ theorem note_bits {H ι : Type} {St : ι → Type} {Hy : Hierarchy ℝ ℝ H A A
 /-- **A function that follows the rule of the note is the solution of its equation**, with a constant
 `c` added to the present power, that is, with the unit `κ = 2^(−η c)`.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `H`, `ι`, `St`, `Hy`: as in `Hierarchy` (implicit)
 * `hT`: the hierarchy is timed
 * `η`, `ω`, `c`: the exponent, the rate and the constant (implicit)
@@ -366,6 +372,8 @@ theorem long_eq {H ι : Type} {St : ι → Type} {Hy : Hierarchy ℝ ℝ H A Ar 
 /-- **The note's long-term power follows its rule**: at the edge it has the given values, and
 elsewhere it is the rule at the present power plus the level L of the unit `κ`.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
+* `[Fintype H]`: `H` is finite
 * `H`, `ι`, `St`, `Hy`: as in `Hierarchy` (implicit)
 * `hT`: the hierarchy is timed
 * `m`: the parameters
@@ -641,6 +649,7 @@ theorem metricAxiomsUnit_iff [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀) (M : Hie
 
 /-- **The note's `metricL` is the case `κ = 1/ω_r`**, with the powerlessness `2^(−η L̄)` at the edge.
 
+* `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `H`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `[Fintype H]`: finitely many players
 * `Hy`: the hierarchy

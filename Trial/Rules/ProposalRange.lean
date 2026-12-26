@@ -29,6 +29,8 @@ variable {D : Proposal n St Ar Ah Γ Θ} {π : St → FinDist ℝ Ar}
 
 /-- The next state is drawn from a probability, if the overseer plays an action of their menu.
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `s`, `hs`: a state that is not terminal
 * `x`, `hx`: an action of the overseer's menu
@@ -45,6 +47,8 @@ theorem overruled_next (hD : D.Ok) {s : St} (hs : D.model.terminal s = false) {x
 
 /-- **The overseer's capability to prevent a cell lies between 0 and 1.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `π`, `hπ`: a policy of the robot
 * `c`: the cell
@@ -89,6 +93,8 @@ theorem canPrevent_range (hD : D.Ok) (hπ : IsPolicy D.model.robotMenu π) (c : 
 
 /-- **What the overseer cannot prevent is at least 0.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `π`, `hπ`: a policy of the robot
 * `κ`: the exponent of the deficit
@@ -108,6 +114,8 @@ theorem unprevented_nonneg (hD : D.Ok) (hπ : IsPolicy D.model.robotMenu π) (κ
 
 /-- **How well the present goal is met lies between 0 and 1.**
 
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
 * `D`, `hD`: the data and their laws
 * `h0`, `h1`: the discount factor `patience` lies between 0 and 1
 * `π`, `hπ`: a policy of the robot

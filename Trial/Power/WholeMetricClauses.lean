@@ -71,7 +71,9 @@ theorem aggAxioms_iff_clauses (Φ : Multiset (ℝ × ℝ) → ℝ) :
 
 /-- **The names of the axioms on a power metric on hierarchies.** -/
 inductive MetricClause
-  /-- an axiom (V0) to (V6) on the count, for each type of players -/
+  /-- an axiom (V0) to (V6) on the count, for each type of players
+
+  * `a`: an element of `CountAxiom` -/
   | count (a : CountAxiom)
   /-- it does not matter who else plays, `AxiomSameAcross` -/
   | across
@@ -81,9 +83,13 @@ inductive MetricClause
   | bits
   /-- no waypoint, no power, `AxiomNoPower` -/
   | noPower
-  /-- an axiom (P1) to (P5) on the power of all players -/
+  /-- an axiom (P1) to (P5) on the power of all players
+
+  * `b`: a clause of the list of axioms -/
   | together (b : AggClause)
-  /-- a clause of (L1) to (L6) on long-term power -/
+  /-- a clause of (L1) to (L6) on long-term power
+
+  * `c`: an element of `WholeLow.LowClause` -/
   | long (c : LowClause)
 
 /-! ### The frame -/

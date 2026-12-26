@@ -51,6 +51,9 @@ noncomputable def bentWorth (κ ζ r : ℝ) (S : Situation) (Q : S.menu.Opt → 
 
 /-- a term of the count of the individual power is positive for each outcome that can be reached.
 
+* `ζ`: how strongly unreliable outcomes are discounted
+* `r`: the rate of time, any real
+* `hS`, `hy`: `S.Ok`; `0 < S.menu.reach y`
 * `ζ` (implicit), `r`: the numbers of the individual power
 * `S`: the situation (implicit), with `hS`: its laws
 * `y`: the outcome (implicit), with `hy`: some plan reaches it
@@ -65,6 +68,7 @@ theorem value_term_pos (ζ r : ℝ) {S : Situation} (hS : S.Ok) {y : S.Out} (hy 
 compare with is the one in proportion to the terms of the count `value ζ r S`. All terms cancel but
 `log₂` of the count, and `ζ` times the logarithm of the true chance over the greatest one.
 
+* `hS`, `hQ`, `hc`: `S.Ok`; `GoalFree.IsLaw (Q i)`; `GoalFree.Covers (S.menu.law i) (Q i)`
 * `ζ`, `r`: the numbers of the individual power
 * `S`: the situation (implicit), with `hS`: its laws
 * `Q`: the new chances (implicit)
@@ -112,6 +116,9 @@ theorem relEnt_add_bentWorth (ζ r : ℝ) {S : Situation} (hS : S.Ok)
 /-- **no change of the chances gives more than `ζ` times the individual power**, if each bit of
 change costs `ζ`.
 
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `hζ`, `hS`, `hQ`, `hc`: `0 < ζ`; `S.Ok`; `∀ (i : S.menu.Opt), GoalFree.IsLaw (Q i)`; `∀ (i :
+  S.menu.Opt), GoalFree.Covers (S.menu.law i) (Q i)`
 * `ζ` (implicit), with `hζ`: positive
 * `r`: the rate of time, any real
 * `S`: the situation (implicit), with `hS`: its laws
@@ -151,6 +158,8 @@ chances, if each bit of change costs `ζ`.** The best change: draw an outcome in
 term in the count of the individual power, and take the plan that is the surest for it; the plan
 gets the chances of the outcomes that it is drawn for.
 
+* `ζ`: how strongly unreliable outcomes are discounted (implicit)
+* `hζ`, `hS`: `0 < ζ`; `S.Ok`
 * `ζ` (implicit), with `hζ`: positive
 * `r`: the rate of time, any real
 * `S`: the situation (implicit), with `hS`: its laws

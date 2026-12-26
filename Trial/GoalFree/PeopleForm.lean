@@ -34,6 +34,7 @@ variable {X : Situation → ℝ}
 
 /-- some situation has the power `n a`, if some situation has the power `a`.
 
+* `hX`, `hS`: `GoalFree.AxiomsShared X`; `S.Ok`
 * `X`: the metric (implicit), with `hX`: the shared axioms
 * `S`: the situation (implicit), with `hS`: sound
 * `n`: the number of repetitions
@@ -52,6 +53,8 @@ theorem exists_multiple (hX : AxiomsShared X) {S : Situation} (hS : S.Ok) (n : �
 /-- **Every number from 0 on is the power of some situation**, if after a lot that is seen the
 metric takes the mean in bits or of a positive order.
 
+* `hX`, `hS`, `h0`, `hx`: `GoalFree.AxiomsShared X`; `S.Ok`; `0 < X S`; `0 ≤ x`
+* `hl`: `GoalFree.AxiomSeenLotBits X ∨ ∃ β, 0 < β ∧ GoalFree.AxiomSeenLotMean β X`
 * `X`: the metric (implicit), with `hX`: the shared axioms, `hl`: the mean
 * `S`: a situation (implicit), with `hS`: sound, `h0`: its power is positive
 * `x`: the number (implicit), with `hx`: not negative
@@ -118,6 +121,8 @@ variable {σ : Type*} [Outlook σ] {X : σ → ℝ} {Φ : Multiset (ℝ × σ) �
 omit [Outlook σ] in
 /-- the powers of a group matter only for the situations in it.
 
+* `σ`: the situations that a person can be in (implicit)
+* `h`: `∀ q ∈ m, X q.2 = Y q.2`
 * `ξ`: the exponent (implicit)
 * `X`, `Y`: two metrics for one human (implicit)
 * `m`: the group (implicit), with `h`: the metrics agree on its situations
@@ -130,6 +135,8 @@ theorem peoplePower_congr {ξ : ℝ} {X Y : σ → ℝ} {m : Multiset (ℝ × σ
 omit [Outlook σ] in
 /-- for one human alone the form gives the metric for one human.
 
+* `σ`: the situations that a person can be in (implicit)
+* `hξ`: `ξ ≠ 0`
 * `ξ`: the exponent (implicit), with `hξ`: not 0
 * `X`: the metric for one human
 * `S`: the situation
@@ -141,6 +148,9 @@ theorem alone_peoplePower {ξ : ℝ} (hξ : ξ ≠ 0) (X : σ → ℝ) (S : σ) 
 
 /-- the sum of the lacks of power of a group is positive.
 
+* `σ`: the situations that a person can be in (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `hm`: `GoalFree.IsPeople m`
 * `ξ`: the exponent
 * `X`: the metric for one human
 * `m`: the group (implicit), with `hm`
@@ -154,6 +164,9 @@ theorem peopleLow_pos (ξ : ℝ) (X : σ → ℝ) {m : Multiset (ℝ × σ)}
 
 /-- **the form meets the axioms on several persons**, for an exponent of either sign.
 
+* `σ`: the situations that a person can be in (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `hξ`, `hX`: `ξ ≠ 0`; `GoalFree.Outlook.AxiomOneAfterOther X`
 * `ξ`: the exponent (implicit), with `hξ`: not 0
 * `X`: the metric for one human (implicit), with `hX`: the powers of two unrelated situations add up
 
@@ -187,6 +200,9 @@ theorem peoplePower_axioms {ξ : ℝ} (hξ : ξ ≠ 0) (hX : Outlook.AxiomOneAft
 
 /-- for a positive exponent a further player never raises the power of all.
 
+* `σ`: the situations that a person can be in (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `hξ`, `hw`, `hm`: `0 < ξ`; `0 < w`; `GoalFree.IsPeople m`
 * `ξ`: the exponent (implicit), with `hξ`: positive
 * `X`: the metric for one human
 * `w`: the number of humans of the further player (implicit), with `hw`: positive
@@ -205,6 +221,9 @@ theorem peoplePower_cons_le {ξ : ℝ} (hξ : 0 < ξ) (X : σ → ℝ) {w : ℝ}
 
 /-- for a negative exponent the power of all is at least that of each player.
 
+* `σ`: the situations that a person can be in (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `hξ`, `hw`, `hm`: `ξ < 0`; `0 < w`; `GoalFree.IsPeople m`
 * `ξ`: the exponent (implicit), with `hξ`: negative
 * `X`: the metric for one human
 * `w`: the number of humans of one player (implicit), with `hw`: positive
@@ -223,6 +242,9 @@ theorem le_peoplePower_cons {ξ : ℝ} (hξ : ξ < 0) (X : σ → ℝ) {w : ℝ}
 /-- **no compensation says that the exponent is positive**, if the metric for one human is not
 bounded.
 
+* `σ`: the situations that a person can be in (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `hξ`, `hX`: `ξ ≠ 0`; `∀ (b : ℝ), ∃ S, GoalFree.Outlook.Ok S ∧ b < X S`
 * `ξ`: the exponent (implicit), with `hξ`: not 0
 * `X`: the metric for one human (implicit), with `hX`: it exceeds every bound
 
@@ -244,6 +266,9 @@ theorem peoplePower_noComp_iff {ξ : ℝ} (hξ : ξ ≠ 0) (hX : ∀ b, ∃ S : 
 
 /-- the axioms on several persons read a value only on groups.
 
+* `σ`: the situations that a person can be in (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
+* `hΨ`: `GoalFree.PeopleAxioms Ψ`
 * `Φ`: the value of a group (implicit)
 * `Ψ`: another one (implicit), with `hΨ`: it meets the axioms
 * `h`: the two agree on all groups
@@ -273,6 +298,8 @@ theorem PeopleAxioms.congr {Ψ : Multiset (ℝ × σ) → ℝ} (hΨ : PeopleAxio
 compensation", and the list for one human alone hold together exactly for the form
 `−(1/ξ) log₂ ∑ w 2^(−ξ X(S))` with `ξ > 0` and a metric `X` that meets the list.
 
+* `σ`: the situations that a person can be in (implicit)
+* `[GoalFree.Outlook σ]`: what a sound situation is, and one situation after another
 * `A`: the list, a property of a metric for one human (implicit), with
   * `h1`: it says that the powers of two unrelated situations add up
   * `h2`: it gives every number from 0 on as the power of some situation

@@ -64,6 +64,9 @@ def AxiomOwnTradeSure (L : LongMetric) : Prop :=
 
 /-- two metrics that agree give each human the same own long-term power.
 
+* `S`: the situations (implicit)
+* `hμ`: the world is a probability law without negative times
+* `hs`: `Pool.Same L' L`
 * `L`, `L'`: the metrics (implicit), `hs`: they agree
 * `μ`: the prospect (implicit), `hμ`: a probability law without negative times
 * `x`: the life
@@ -241,6 +244,8 @@ def AxiomNeutralNoGain (L : LongMetric) : Prop :=
 
 /-- through the lives, a trade with oneself that keeps one's own long-term power changes nothing.
 
+* `S`: the situations (implicit)
+* `hc`: `c.Ok`
 * `p`, `L`: the numbers and the metric (implicit)
 * `h`: without chance it goes through the lives
 * `c`: the course (implicit), `hc`: no time is negative

@@ -43,6 +43,8 @@ open RandTime
 /-- **An average over the branches is an integral against the joint law**, for any function of the
 time and of the later value.
 
+* `hK`, `hb`, `h`: `Measurable K`; `∀ (x : ℝ), ∃ C, ∀ (t : ℝ), 0 ≤ t → |K (t, x)| ≤ C`; `∀ (m :
+  RandTime × ℝ), 0 ≤ lam m`
 * `K`: the function (implicit), with `hK`: measurable, `hb`: for each later value it is bounded on
   the times from 0 on
 * `lam`: the law of the move (implicit), with `h`: its weights are not negative
@@ -67,6 +69,7 @@ theorem integral_timeLaw_kernel {K : ℝ × ℝ → ℝ} (hK : Measurable K)
 
 /-- the mean of a bounded function of a random time is integrable.
 
+* `hk`, `hb`: `Measurable k`; `∀ (t : ℝ), 0 ≤ t → 0 ≤ k t ∧ k t ≤ 1`
 * `k`: the function (implicit), with `hk`: measurable, `hb`: from 0 on it has values in `[0, 1]`
 * `d`: the random time
 
@@ -81,6 +84,8 @@ theorem integrable_kernel {k : ℝ → ℝ} (hk : Measurable k) (hb : ∀ t, 0 �
 /-- **A rule that averages a generator meets (L7)**, if the weight of the later value is the mean of
 a function of the time.
 
+* `h`, `hk`, `hb`: `WholeLow.IsGenRule g a R`; `Measurable k`; `∀ (t : ℝ), 0 ≤ t → 0 ≤ k t ∧ k t ≤
+  1`
 * `g`, `a`, `R`: the generator, the weights and the rule (implicit), with `h`: `R` averages `g` with
   the weights `a`
 * `k`: the function of the time (implicit), with `hk`: measurable, `hb`: from 0 on it has values in
@@ -116,6 +121,7 @@ theorem lawOnly_of_kernel {g : ℝ → ℝ → ℝ} {a : RandTime → ℝ} {R : 
 
 /-- the discount as a function of the time, measurable and between 0 and 1 from 0 on.
 
+* `hω`: `0 ≤ ω`
 * `ω`: the rate (implicit), with `hω`: `0 ≤ ω`
 
 The result is the conjunction of the two facts. -/
@@ -128,6 +134,7 @@ theorem discExp_kernel {ω : ℝ} (hω : 0 ≤ ω) :
 
 /-- **Any two random times have a mixture.**
 
+* `h0`, `h1`: `0 ≤ w`; `w ≤ 1`
 * `w`: the probability of the first one (implicit), with `h0`, `h1`: `0 ≤ w ≤ 1`
 * `d₁`, `d₂`: the two random times
 
@@ -146,6 +153,7 @@ theorem exists_isMix {w : ℝ} (h0 : 0 ≤ w) (h1 : w ≤ 1) (d₁ d₂ : RandTi
 /-- **The rule of the note with any weights from 0 to 1** averages the generator `−2^(−x)`, has the
 common shift, and has no compensation if some positive wait has a positive weight.
 
+* `h0`, `h1`: `∀ (d : RandTime), 0 ≤ a d`; `∀ (d : RandTime), a d ≤ 1`
 * `a`: the weights (implicit), with `h0`, `h1`: `0 ≤ a d ≤ 1`
 
 The result is the conjunction of the three facts, the last one as an implication. -/
@@ -274,6 +282,7 @@ theorem rand_monoPower_needed :
 
 /-- a random time that is 0 almost surely is no wait.
 
+* `h`: `d.law {0} = 1`
 * `d`: the random time (implicit), with `h`: its law gives the time 0 the mass 1
 
 The result is `d = 0`. -/

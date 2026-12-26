@@ -30,6 +30,9 @@ variable {X : Situation → ℝ}
 /-- **comparison by simulation**: if every plan of the second situation is a plan of the first one
 followed by the same change that nobody steers, the second has at most the power of the first.
 
+* `hX`, `hS`, `hT`, `hκ`: `GoalFree.AxiomsShared X`; `S.Ok`; `T.Ok`; `Pool.IsChannel κ`
+* `hv`, `hd`: `∀ (z : T.Out), T.vol z = ∑ y, S.vol y * κ y z`; `∀ (y : S.Out) (z : T.Out), κ y z ≠ 0
+  → S.delay y ≤ T.delay z`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `S`, `T`: the two situations (implicit), with `hS`, `hT`: their laws
 * `κ`: the change, with `hκ`: it is a channel, `hv`: the volumes go through it, `hd`: nothing comes
@@ -61,6 +64,7 @@ theorem le_of_simulated (hX : AxiomsShared X) {S T : Situation} (hS : S.Ok) (hT 
 
 /-- a sum through a renaming of the terms.
 
+* `[Fintype α]`, `[Fintype β]`: `α` is finite; `β` is finite
 * `α`, `β`: the old and the new names, finitely many (implicit)
 * `e`: the renaming
 * `f`: the terms
@@ -78,6 +82,9 @@ theorem sum_mergeBy {α β : Type} [Fintype α] [Fintype β] (e : α ≃ β) (f 
 
 /-- **other names of the outcomes and of the plans do not change power.**
 
+* `hX`, `hS`, `hT`, `hv`: `GoalFree.AxiomsShared X`; `S.Ok`; `T.Ok`; `∀ (y : S.Out), T.vol (e y) =
+  S.vol y`
+* `hd`: `∀ (y : S.Out), T.delay (e y) = S.delay y`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `S`, `T`: the two situations (implicit), with `hS`, `hT`: their laws
 * `e`: the renaming of the outcomes, with `hv`: it keeps the volumes, `hd`: it keeps the delays
@@ -110,6 +117,8 @@ theorem eq_of_relabel (hX : AxiomsShared X) {S T : Situation} (hS : S.Ok) (hT : 
 
 /-- one sure outcome after the other is one sure outcome.
 
+* `hX`, `ha`, `hb`, `hδ`: `GoalFree.AxiomsShared X`; `0 < a`; `0 < b`; `0 ≤ δ`
+* `hε`: `0 ≤ ε`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `a`, `b`: the volumes (implicit), with `ha`, `hb`: positive
 * `δ`, `ε`: the delays (implicit), with `hδ`, `hε`: not negative
@@ -126,6 +135,7 @@ theorem sure_andThen (hX : AxiomsShared X) {a b δ ε : ℝ} (ha : 0 < a) (hb : 
 /-- **one sure outcome of volume 1 has the power 0**: twice this outcome, one after the other, is
 the same outcome.
 
+* `hX`: `GoalFree.AxiomsShared X`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 
 The result is the axiom `AxiomSureWorld`. -/
@@ -138,6 +148,10 @@ theorem sureWorld_of (hX : AxiomsShared X) : AxiomSureWorld X := by
 
 /-- a lot, and a further situation whatever it brings: the power of the further situation is added.
 
+* `[Fintype C]`: `C` is finite
+* `hX`, `h0`, `h1`, `hS`: `GoalFree.AxiomsShared X`; `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`; `∀ (c :
+  C), (S c).Ok`
+* `hK`: `K.Ok`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: their chances (implicit), with `h0`: positive, `h1`: of sum 1
@@ -162,6 +176,7 @@ theorem lot_andThen (hX : AxiomsShared X) {C : Type} [Fintype C] {γ : C → ℝ
 
 /-- the values of a metric that meets the axioms.
 
+* `hX`: `GoalFree.AxiomsShared X`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms
 
 The result is the set of the values on all situations with their laws; sums of values are values. -/
@@ -173,6 +188,7 @@ def valuesOf (hX : AxiomsShared X) : AddSubsemigroup ℝ where
 
 /-- **the scale of a seen lot is linear or exponential.**
 
+* `hX`, `hb`: `GoalFree.AxiomsShared X`; `∃ S, S.Ok ∧ X S = 1`
 * `X`: the metric (implicit), with `hX`: it meets the shared axioms, `hb`: it has the value 1
 
 The result: the power after a lot is the mean of the powers, for all lots; or there is `l ≠ 0` such

@@ -36,6 +36,9 @@ variable {X : Situation → ℝ} {Ω : Type} [Fintype Ω]
 open Classical in
 /-- **a menu whose plans stand out has a code with many words.**
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hL`, `hp`, `ht`, `hK`: `L.Ok`; `GoalFree.IsLaw p`; `0 < t`; `↑K ≤ t * (β - ε)`
+* `h`: `(∑ i, p i * ∑ y, if t * GoalFree.play L p y < L.law i y then 0 else L.law i y) ≤ ε`
 * `Ω`: the outcomes, finitely many (implicit)
 * `L`: the menu (implicit), with `hL`: probability laws
 * `p`: the chance with which each plan is drawn (implicit), with `hp`: a probability law
@@ -138,6 +141,9 @@ theorem exists_words {L : Menu Ω} (hL : L.Ok) {p : L.Opt → ℝ} (hp : IsLaw p
 open Classical in
 /-- **a menu with a code has almost the power of a free choice of a word.**
 
+* `[Fintype Ω]`, `[Fintype W]`, `[Nonempty W]`: `Ω` is finite; `W` is finite; `W` is not empty
+* `hX`, `hL`, `b0`, `b1`: `GoalFree.BitsAxioms X`; `L.Ok`; `0 < β`; `β < 1`
+* `h`: `∀ (w : W), 1 - β ≤ ∑ y, if d y = some w then L.law (c w) y else 0`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `Ω`: the outcomes, finitely many (implicit)
 * `L`: the menu (implicit), with `hL`: probability laws
@@ -233,6 +239,10 @@ theorem words_le (hX : BitsAxioms X) {L : Menu Ω} (hL : L.Ok) {W : Type} [Finty
 
 /-- **both steps together**: a lower bound of power.
 
+* `[Fintype Ω]`: `Ω` is finite
+* `hX`, `hL`, `hp`, `ht`: `GoalFree.BitsAxioms X`; `L.Ok`; `GoalFree.IsLaw p`; `0 < t`
+* `b0`, `b1`, `hx`: `0 < β`; `β < 1`; `2 ^ x ≤ t * (β - ε)`
+* `h`: `(∑ i, p i * ∑ y, if t * GoalFree.play L p y < L.law i y then 0 else L.law i y) ≤ ε`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `Ω`: the outcomes, finitely many (implicit)
 * `L`: the menu (implicit), with `hL`: probability laws
@@ -268,6 +278,7 @@ theorem below_once (hX : BitsAxioms X) {L : Menu Ω} (hL : L.Ok) {p : L.Opt → 
 open Filter Topology in
 /-- **a metric that meets the axioms is at least Klyubin's empowerment.**
 
+* `hX`, `hS`: `GoalFree.BitsAxioms X`; `S.Ok`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 * `S`: the situation (implicit), with `hS`: its laws
 

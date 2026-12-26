@@ -36,6 +36,8 @@ variable {Ω : Type}
 open Classical in
 /-- **the round in which the two acts fix the outcome.**
 
+* `[Fintype A]`, `[Nonempty A]`, `[Fintype B]`, `[Nonempty B]`: `A` is finite; `A` is not empty; `B`
+  is finite; `B` is not empty
 * `Ω`: the outcomes (implicit)
 * `A`, `B`: the acts of the human and of the other, both finite and not empty
 * `f`: the outcome of each pair of acts
@@ -52,6 +54,10 @@ variable [Fintype Ω] {A B : Type} [Fintype A] [Nonempty A] [Fintype B] [Nonempt
 omit [Fintype Ω] in
 /-- the menu against a belief in such a round.
 
+* `Ω`, `A`, `B`: the outcomes; the acts of the person, finitely many; the acts of the other person,
+  finitely many (implicit)
+* `[Fintype A]`, `[Nonempty A]`, `[Fintype B]`, `[Nonempty B]`, `[DecidableEq Ω]`: `A` is finite;
+  `A` is not empty; `B` is finite; `B` is not empty; equality in `Ω` can be decided
 * `f`: the outcome of each pair of acts
 * `b`: the belief about the other's act
 * `i`: the human's act
@@ -67,6 +73,10 @@ theorem Duel.against_fixed [DecidableEq Ω] (f : A → B → Ω) (b : B → ℝ)
 omit [Fintype Ω] in
 /-- the joint menu in such a round.
 
+* `Ω`, `A`, `B`: the outcomes; the acts of the person, finitely many; the acts of the other person,
+  finitely many (implicit)
+* `[Fintype A]`, `[Nonempty A]`, `[Fintype B]`, `[Nonempty B]`, `[DecidableEq Ω]`: `A` is finite;
+  `A` is not empty; `B` is finite; `B` is not empty; equality in `Ω` can be decided
 * `f`: the outcome of each pair of acts
 * `i`: the pair of acts
 * `ω`: the outcome
@@ -79,6 +89,10 @@ theorem Duel.together_fixed [DecidableEq Ω] (f : A → B → Ω) (i : A × B) (
 
 /-- the chance of a goal is its degree at the fixed outcome.
 
+* `Ω`, `A`, `B`: the outcomes; the acts of the person, finitely many; the acts of the other person,
+  finitely many (implicit)
+* `[Fintype Ω]`, `[Fintype A]`, `[Nonempty A]`, `[Fintype B]`, `[Nonempty B]`: `Ω` is finite; `A` is
+  finite; `A` is not empty; `B` is finite; `B` is not empty
 * `f`: the outcome of each pair of acts
 * `u`: the goal
 * `i`, `j`: the acts
@@ -92,6 +106,10 @@ theorem Duel.chance_fixed (f : A → B → Ω) (u : Ω → ℝ) (i : A) (j : B) 
 
 /-- the laws of such a round are probability laws.
 
+* `Ω`, `A`, `B`: the outcomes; the acts of the person, finitely many; the acts of the other person,
+  finitely many (implicit)
+* `[Fintype Ω]`, `[Fintype A]`, `[Nonempty A]`, `[Fintype B]`, `[Nonempty B]`: `Ω` is finite; `A` is
+  finite; `A` is not empty; `B` is finite; `B` is not empty
 * `f`: the outcome of each pair of acts
 
 The result is the property. -/
@@ -114,6 +132,7 @@ noncomputable def toss (x : ℝ) (j : Bool) : ℝ := if j then x else 1 - x
 
 /-- a coin is a belief.
 
+* `h0`, `h1`: `0 ≤ x`; `x ≤ 1`
 * `x`: the probability, with `h0`, `h1`: between 0 and 1
 
 The result is the conjunction of the two conditions. -/
@@ -242,6 +261,8 @@ theorem not_least_uncertain : ¬ AxiomUncertain (least (Ω := Bool)) := fun H =>
 
 /-- the chance of a goal under the worst option of a menu.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
 * `M`: the menu
 * `u`: the goal
 
@@ -301,6 +322,9 @@ def AxiomGroupAtLeast (n₁ n₂ : ℝ) (X : MenuMetric) : Prop := ∀ (Ω : Typ
 
 /-- the note's count of a menu whose outcomes all have the volume 1, no waiting and the same reach.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `h`: `M.Ok`; `∀ (y : Ω), M.reach y = x`
 * `ζ`: the exponent
 * `M`: the menu, with `hM`: its laws are probability laws
 * `x`: the reach, with `h`: that of every outcome
@@ -313,6 +337,9 @@ theorem count_even (ζ : ℝ) {M : Menu Ω} (hM : M.Ok) {x : ℝ} (h : ∀ y, M.
 
 /-- the reach of one who can bring about every outcome.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hM`, `h`: `M.Ok`; `∃ i, M.law i y = 1`
 * `M`: the menu, with `hM`: its laws are probability laws
 * `y`: the outcome, with `h`: some option brings it about for sure
 
@@ -378,6 +405,10 @@ theorem secret_reach (N : ℕ) (y : Fin (N + 1)) :
 
 /-- the note's metric is at most `1/ζ` if all outcomes have the same small reach.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hM`, `h`, `hx`: `0 < ζ`; `M.Ok`; `∀ (y : Ω), M.reach y = x`; `↑(Fintype.card Ω) * x ^ ζ ≤
+  1`
 * `ζ`: the exponent, with `hζ`: positive
 * `M`: the menu, with `hM`: its laws are probability laws
 * `x`: the reach, with `h`: that of every outcome, and `hx`: `|Ω| x^ζ` is at most 1
@@ -396,6 +427,7 @@ theorem power_le_inv {ζ : ℝ} (hζ : 0 < ζ) {M : Menu Ω} (hM : M.Ok) {x : �
 
 /-- the small reach of the members of the round `secret`.
 
+* `hζ`: `1 ≤ ζ`
 * `ζ`: the exponent, with `hζ`: at least 1
 * `N`: one less than the number of outcomes
 
@@ -416,6 +448,7 @@ theorem secret_small {ζ : ℝ} (hζ : 1 ≤ ζ) (N : ℕ) :
 /-- **a group can have far more power than its members**: the note's metric fails `AxiomGroupAtMost`
 for all numbers of humans.
 
+* `hζ`, `h1`, `h2`: `1 ≤ ζ`; `0 ≤ n₁`; `0 ≤ n₂`
 * `ζ`: the exponent, with `hζ`: at least 1
 * `n₁`, `n₂`: the numbers of humans, with `h1`, `h2`: not negative
 
@@ -488,6 +521,9 @@ theorem either_reach (y : Bool) : (either.against passes).reach y = 1 ∧
 
 /-- the note's metric of one round is not negative.
 
+* `Ω`: the outcomes (implicit)
+* `[Fintype Ω]`: `Ω` is finite
+* `hζ`, `hw`, `ht`, `hM`: `0 < ζ`; `∀ (y : Ω), 0 < w y`; `∀ (y : Ω), 0 ≤ t y`; `M.Ok`
 * `ζ`: the exponent, with `hζ`: positive
 * `w`: the volumes, with `hw`: positive
 * `t`: the discount factors, with `ht`: not negative
@@ -501,6 +537,7 @@ theorem noteMenu_nonneg {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : ∀ y
 /-- **when a group has at least the sum of its members' powers**: for the note's metric exactly if
 the numbers of humans add up to at most 1.
 
+* `hζ`, `h1`, `h2`: `0 < ζ`; `0 ≤ n₁`; `0 ≤ n₂`
 * `ζ`: the exponent, with `hζ`: positive
 * `n₁`, `n₂`: the numbers of humans, with `h1`, `h2`: not negative
 
