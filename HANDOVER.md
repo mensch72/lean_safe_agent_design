@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 06:59 UTC)
+## Resume here (26 December 2026, 07:07 UTC)
 
 - **State.** `main` is at merge batch 67 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -20,15 +20,17 @@ Keep this file current: update it whenever the state changes, and push.
 - **Running**, at most three agents at a time: none at present. The main session: the summary of the
   night was sent to the user at 05:48 UTC, with the PDF of the paper draft and the reading list;
   when the user writes, two decisions follow, one at a time in question boxes (publish the section
-  without goals in the note; one paper or several). In work: the results of batches 65 to 67 in the
-  paper draft. The helper sessions A and B are idle. After a usage limit the container is new: the
-  hourly scheduled task "Wave 12 watchdog" starts the main session again; it is to follow the minute
-  of the resets if that moves.
-- **Next, in this order.** (1) Batches 65 to 67 in the paper draft; the open questions of
-  `notes/weighted-metric.md`, Section 7.1, and the same for the rule of `notes/proposed-rule.md`.
-  (2) The other open points of `notes/proposed-rule.md`, Section 9 (several harms, several
-  principals or overseers), of `notes/goal-free.md` and `notes/constrained-rules.md`. (3) Task 6.6:
-  the other readings of entities as players.
+  without goals in the note; one paper or several). The results of batches 65 to 67 are in the
+  private paper draft. In work: the rule of `notes/proposed-rule.md` with several harms: charged one
+  by one or together, by axioms, with an example of a dilemma; then several overseers and several
+  principals. Nothing of this is written to the repository yet. The helper sessions A and B are
+  idle. After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog"
+  starts the main session again; it is to follow the minute of the resets if that moves.
+- **Next, in this order.** (1) The rule of `notes/proposed-rule.md` with several harms, several
+  overseers and several principals (Section 9 there), in Lean, in the note and in the paper draft.
+  (2) The open questions of `notes/weighted-metric.md`, Section 7.1, and the same for the rule of
+  `notes/proposed-rule.md`; the open points of `notes/goal-free.md` and
+  `notes/constrained-rules.md`. (3) Task 6.6: the other readings of entities as players.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
