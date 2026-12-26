@@ -26,17 +26,19 @@ Output, in `tools/browser/out/`:
 | `index.html` | the page with the project data (modules, imports, claims, verdicts, documents) |
 | `data/<library>.js` | the declarations of one library, loaded by the page when needed |
 | `data/src/<module>.js` | the source text of one module with its highlighting and links, loaded when shown |
-| `decls.json` | the records of `SafeAgents` and `Trial` (`declsJson`); read by `check_cites.py` |
-| `summary.md` | counts; concrete scalars; `sorry` and added axioms; layers; claims; verdicts; argument documentation |
+| `decls.json` | the records of `SafeAgents` and `Trial` (`declsJson`); read by `check_cites.py` and `check_argdocs.py`; not committed (about 80 MB) |
+| `decls.json.gz` | the same, packed (about 8 MB); the scripts read the newer one of the two (`scripts/declsfile.py`) |
+| `summary.md` | counts by kind and by folder, with the statements over concrete scalars; `sorry` and added axioms; layers; claims; verdicts; files with an argument that has no explanation |
 
 After a refactoring, the usual sequence is `lake build`, `tools/browser/build.py`, then
 `scripts/check_cites.py --lib SafeAgents --lib Trial` (with `--fix` to rewrite line numbers that
 moved); `scripts/check_argdocs.py` lists, per file, the arguments without an entry in their
 docstring (ruling 102; `--strict` exits with code 1 if there are any, `--counts` for one line
-per file).
+per file). Both scripts say so if Lean files have changed since the dump was made. Then
+`tools/map/map.py` writes the map of the trial layer, `Trial/MAP.md`, from the same dump.
 
-All of these are generated: never edit them by hand. They are committed at checkpoints only
-(rule 18); the shard of the responsibility library is large (below).
+All of these are generated: never edit them by hand. `index.html`, `summary.md` and `decls.json.gz`
+are committed at checkpoints only (rule 18); the shards in `data/` are never committed.
 
 Needs: finished builds of the libraries to be shown; `lake` on the `PATH` or in `~/.elan/bin`;
 Python 3 (standard library only). The page needs no network access, no external script and no
@@ -211,11 +213,11 @@ an entry for each of them: a binder name, or an instance in brackets, matched by
 (`` `[Zero K]` ``), else by its class if exactly one instance argument has that class, or by a
 name (`` `[h : C x]` ``). The sentence on the result is the first sentence that begins with "The
 result", "Result", "Returns" or "The value". A name that is no argument, or a second entry for an
-argument, is reported (`argIssues`, in `summary.md` and in the panel). Instance binders that Lean
+argument, is reported (`argIssues`, by `check_argdocs.py` and in the panel). Instance binders that Lean
 named `inst` count as anonymous.
 
 The filter "arguments without a role" keeps the declarations with an argument (or a field)
-without an entry. `summary.md` counts, per library and per file, the arguments that need an entry
+without an entry. `summary.md` counts, per library and for each file with a gap, the arguments that need an entry
 (all arguments; for a constructor those after the parameters; every field; projections and the
 constructor of a structure need none), those without an entry, and those without any role.
 
@@ -283,8 +285,8 @@ shards are about 1.7 times as large.
 
 The peak is the resident size, most of it memory-mapped `.olean` files of Mathlib (about 6.6 GB).
 From cached dumps the Python part takes about 1.5 s, and the up-to-date check
-(`lake build --no-build`) about 15 s more; `decls.json` of `SafeAgents` and `Trial` is about
-10.6 MB, `index.html` about 1 MB; the sources of the 455 modules (`data/src/`) 20.5 MB in all. The page loads `SafeAgents` and `Trial` at start; the
+(`lake build --no-build`) about 15 s more. On 26 December 2026 `decls.json` of `SafeAgents` and
+`Trial` has about 79 MB and `index.html` 2.3 MB, for 1,287 modules. The page loads `SafeAgents` and `Trial` at start; the
 responsibility shard is loaded on request.
 
 ## Known limits

@@ -12,9 +12,11 @@ runs `Dump.lean` on them (one Lean process per library, one at a time, each unde
     index.html        the page (project data embedded; opens from disk, no server)
     data/<lib>.js     the declarations of one library, loaded by the page when needed
     decls.json        one record per declaration of the libraries marked `declsJson`; also read
-                      by `scripts/check_cites.py`
-    summary.md        counts, statements over concrete scalars, added axioms and `sorry`, the
-                      layer check, the claims and the verdict matrices
+                      by `scripts/check_cites.py` and `scripts/check_argdocs.py`
+    decls.json.gz     the same, packed; this copy is committed
+    summary.md        counts by kind and by folder (statements over concrete scalars among them),
+                      added axioms and `sorry`, the layer check, the claims, the verdict matrices
+                      and the arguments without an explanation
 
 The raw dump of a library is kept in `tools/browser/.cache/` and reused while its compiled
 modules and `Dump.lean` are unchanged, so a library that did not change starts no Lean process.
@@ -26,6 +28,7 @@ import argparse
 import bisect
 import fcntl
 import fnmatch
+import gzip
 import hashlib
 import importlib.util
 import json
@@ -1068,12 +1071,15 @@ def cite(d):
 
 def write_summary(path, meta, decls, generated, warnings, arch, ledger, matrices, all_decls=()):
     kinds = {}
-    files = {}
+    folders = {}
     for d in decls:
         kinds[d["kind"]] = kinds.get(d["kind"], 0) + 1
-        f = files.setdefault(d["file"], [0, 0])
-        f[0] += 1
-        f[1] += d["kind"] == "theorem"
+        f = folders.setdefault(folder_name(d["file"]), [set(), 0, 0, 0, 0])
+        f[0].add(d["file"])
+        f[1] += 1
+        f[2] += d["kind"] == "theorem"
+        f[3] += bool(d["scalars"])
+        f[4] += bool(not d["scalars"] and d["scalarsVia"])
     direct = [d for d in decls if d["scalars"]]
     indirect = [d for d in decls if not d["scalars"] and d["scalarsVia"]]
     added = [d for d in decls if any(a not in STANDARD_AXIOMS for a in d["axioms"])]
@@ -1090,19 +1096,16 @@ def write_summary(path, meta, decls, generated, warnings, arch, ledger, matrices
     out += ["", "## Declarations by kind", "", "| Kind | Count |", "|---|---:|"]
     out += [f"| {k} | {n} |" for k, n in sorted(kinds.items(), key=lambda kv: (-kv[1], kv[0]))]
     out.append(f"| total | {len(decls)} |")
-    out += ["", "## Declarations by file", "", "| File | Declarations | Theorems |", "|---|---:|---:|"]
-    out += [f"| `{f}` | {n} | {t} |" for f, (n, t) in sorted(files.items())]
-
     scalar_list = ", ".join(f"`{s}`" for s in meta["scalarTypes"])
-    out += ["", "## Statements over concrete scalars", ""]
-    out.append(f"Types watched: {scalar_list}. The core is to be stated over a generic ordered "
-               "field; entries here should be examples or belong to a layer that needs the type.")
-    out += ["", f"### The type mentions a concrete scalar type ({len(direct)})", ""]
-    out += [f"- {cite(d)}: {', '.join(d['scalars'])}" for d in direct] or ["None."]
-    out += ["", "### The type refers to a declaration whose type or definition does "
-            f"({len(indirect)})", ""]
-    out += [f"- {cite(d)}: through {', '.join(f'`{n}`' for n in d['scalarsVia'])}"
-            for d in indirect] or ["None."]
+    out += ["", "## Declarations by folder", "",
+            f"The last two columns count the statements over a concrete scalar type ({scalar_list}): "
+            f"those whose type mentions one ({len(direct)}), and those whose type refers to a "
+            f"declaration that does ({len(indirect)}). The core is stated over a generic ordered "
+            "field; the page lists the single declarations.", "",
+            "| Folder | Files | Declarations | Theorems | Concrete | Through others |",
+            "|---|---:|---:|---:|---:|---:|"]
+    out += [f"| `{f}` | {len(fs)} | {n} | {t} | {c or ''} | {i or ''} |"
+            for f, (fs, n, t, c, i) in sorted(folders.items())]
 
     std = ", ".join(f"`{a}`" for a in STANDARD_AXIOMS)
     out += ["", f"## Declarations depending on `sorryAx` or on axioms other than {std} "
@@ -1130,6 +1133,11 @@ def write_summary(path, meta, decls, generated, warnings, arch, ledger, matrices
     out += argument_summary(decls, all_decls)
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
     return len(direct), len(indirect), len(added)
+
+
+def folder_name(f):
+    """The folder of a source file, with the library: `SafeAgents/Power/Axioms`."""
+    return f.rsplit("/", 1)[0] if "/" in f else f
 
 
 def argument_summary(decls, all_decls):
@@ -1160,13 +1168,15 @@ def argument_summary(decls, all_decls):
     files = {}
     for d in decls:
         files.setdefault(d["file"], []).append(d)
-    out += ["", "| File | Arguments | Without an entry | Without a role |", "|---|---:|---:|---:|"]
+    out += ["", "Files with an argument without an entry:", "",
+            "| File | Arguments | Without an entry | Without a role |", "|---|---:|---:|---:|"]
     for f, ds in sorted(files.items()):
         _, need, miss, no_role, _ = count(ds)
-        out.append(f"| `{f}` | {need} | {miss} | {no_role} |")
+        if miss:
+            out.append(f"| `{f}` | {need} | {miss} | {no_role} |")
     issues = [(d, x) for d in decls for x in d.get("argIssues", [])]
-    out += ["", f"### Entries that do not fit the convention ({len(issues)})", ""]
-    out += [f"- {cite(d)}: {x}" for d, x in issues[:200]] or ["None."]
+    out += ["", f"{len(issues)} entries do not fit the convention (for example an entry for a name "
+            "that is no argument of the declaration); `scripts/check_argdocs.py` lists them."]
     return out
 
 
@@ -1363,7 +1373,10 @@ def main():
     lines += [json.dumps(compact(for_json(d)), ensure_ascii=False, sort_keys=True)
               + ("," if i + 1 < len(json_decls) else "") for i, d in enumerate(json_decls)]
     lines += ["],", '"generated": ' + json.dumps(generated, ensure_ascii=False), "}"]
-    (out / "decls.json").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # The packed copy is the one that is committed; without a time stamp it depends on the text only.
+    text = "\n".join(lines) + "\n"
+    (out / "decls.json").write_text(text, encoding="utf-8")
+    (out / "decls.json.gz").write_bytes(gzip.compress(text.encode("utf-8"), 9, mtime=0))
 
     # data/<lib>.js: the declarations of one library.
     shard_sizes = {}

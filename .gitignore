@@ -16,3 +16,5 @@
 __pycache__/
 # Generated data shards and sources of the browser (large; never committed, rule 18)
 /tools/browser/out/data/
+# The dump of the declarations; the packed copy decls.json.gz is committed at checkpoints
+/tools/browser/out/decls.json

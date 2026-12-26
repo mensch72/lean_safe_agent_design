@@ -40,10 +40,13 @@ import tempfile
 from collections import namedtuple
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # also when build.py loads this file
+import declsfile                                            # noqa: E402
+
 # ---- Configuration -------------------------------------------------------------------------
 
 ROOT_NAMESPACE = "SafeAgents"
-DUMP = "tools/browser/out/decls.json"
+DUMP = "tools/browser/out/decls.json"     # or, if it is newer, the packed copy `decls.json.gz`
 DEFAULT_FOLDERS = ["notes", "checkpoints"]
 NOT_BY_DEFAULT = {"plan.md"}                      # checked only when given explicitly
 SKIPPED_FOLDERS = {"literature", ".git", ".lake"}  # not entered unless given explicitly
@@ -102,7 +105,7 @@ def load_dump(repo, path):
     if not path.is_file():
         return None, f"no dump at {path}", None
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = declsfile.load(path)
         meta = data["meta"]
         index = Index("dump")
         for d in data["decls"]:
@@ -110,11 +113,9 @@ def load_dump(repo, path):
             index.add(d["name"], Entry(d["file"], line, d.get("firstLine", line), d.get("lastLine", line)))
         index.generated = set(data.get("generated", []))
         index.modules = set(meta.get("modules", []))
-    except (ValueError, KeyError, TypeError) as e:
+    except (ValueError, KeyError, TypeError, OSError, EOFError) as e:
         return None, f"cannot read the dump {path} ({e.__class__.__name__}: {e})", None
-    changed = [f for f, digest in sorted(meta.get("sources", {}).items())
-               if not (repo / f).is_file()
-               or hashlib.sha256((repo / f).read_bytes()).hexdigest() != digest]
+    changed = declsfile.changed(repo, meta)
     index.libraries = meta.get("libraries", [])
     if changed:
         more = f" and {len(changed) - 1} more" if len(changed) > 1 else ""
@@ -514,7 +515,7 @@ def collect_documents(repo, given):
 def run(repo, given=(), dump=None, use="auto", libraries=None, allow_range=False, fix=False, out=print):
     """Check the documents. Returns (index, number of citations, problems)."""
     index, reason, stale = (None, "the source index was asked for", None) if use == "source" else \
-        load_dump(repo, Path(dump) if dump else repo / DUMP)
+        load_dump(repo, declsfile.find(repo, dump))
     if index is not None and stale:
         if use == "dump":
             out(f"check_cites: warning: {stale}; it is used because of --index dump.")

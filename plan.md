@@ -6138,7 +6138,10 @@ Added in Stage 0:
     and very useful for checking what was actually proved. So that readers need no Lean
     installation, commit the generated page and its data at checkpoints only, or publish them
     outside the main history: generated data that is rewritten at every regeneration bloats the
-    history (default, to be confirmed; register RU-8).
+    history (default, to be confirmed; register RU-8). Of the data only the packed dump
+    `decls.json.gz` is committed, which the checks read. A checkpoint is closed only when the
+    page, the dump, `summary.md` and the map of the trial layer (`Trial/MAP.md`) were made from
+    its commit.
 19. Cite Lean declarations as rule 7 says (the full name everywhere; file and line once per
     document), and check the citations with `scripts/check_cites.py` after every refactoring.
 20. For later papers and supplements: first a purely mathematical section that defines the framework
