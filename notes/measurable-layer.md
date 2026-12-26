@@ -1063,12 +1063,13 @@ SafeAgents.Measurable.Stated` passes [checked]. `Form.lean` (738 lines), `Embed.
 
 ### 11.1 What is proved, against Section 6.5
 
-- **Proved (P as planned)** [checked]: every item of the row P except two; `linValue_local` is
-  named `linOp_local` (the one-step operator is `linOp`), and E10 on the embedded form
-  `lift_toKernelForm_measurableIn` (`lift_measurableIn` is the general lemma). Beyond the list: `toMeasure_eq_sum`,
-  `ae_toMeasure_iff`, `lintegral_toMeasure_bind` and `_map`, `isSFiniteKernel_of_discrete`,
-  `kappa_condKernel` (every finite κ on a standard Borel space is `kappa h` of the form with
-  `pre := κ.fst`), `laplaceWeight_timeInState`, `ae_moveLaw`, `expMeasure_singleton`.
+- **Proved (P as planned)** [checked]: every item of the row P except two; `linValue_local` is named
+  `linOp_local` (the one-step operator is `linOp`), and E10 on the embedded form
+  `lift_toKernelForm_measurableIn` (`lift_measurableIn` is the general lemma). Beyond the list:
+  `toMeasure_eq_sum`, `ae_toMeasure_iff`, `lintegral_toMeasure_bind` and `_map`,
+  `isSFiniteKernel_of_discrete`, `kappa_condKernel` (every finite κ on a standard Borel space is
+  `kappa h` of the form with `pre := κ.fst`), `laplaceWeight_timeInState`, `ae_moveLaw`,
+  `expMeasure_singleton`.
 - **Marked P, not proved** (reported as not run): `measurable_cons` and E6 `pathLaw_toKernelForm`,
   now statements of `Stated.lean`. Without `measurable_cons` the path law of Section 2.7 may be
   the junk value 0 from its first step; the path law is not part of the shape (σ1 to σ5).
@@ -1210,3 +1211,13 @@ does not contain the position 0 [by hand].
 `LongTerm.lean`: for `ρ = 1`, along one path on which power is constant between its finitely many
 events, the integral over real time of the discounted powerlessness is the sum over the stays
 (`integral_path`), so `κ = 1/ω`.
+
+### 12.5 Actions from a compact space (26 December 2026)
+
+**[Lean]**, `Trial/Measurable/VersionsCompact.lean` and `VersionsCompactAhead.lean`. States are
+discrete and at most countably many, the number of moves is bounded, and the actions form a compact
+metric space; chances, rewards and discounts are continuous in the action, and rewards are bounded
+(`CompactMenu`). Then a best behaviour exists. It draws no lots and reads only the state and the
+number of moves left (`CompactMenu.exists_best`), and no behaviour gets more, also with lots and
+with a memory for all that has happened (`behave_le_best`). Finite menus whose greatest distance to
+an action tends to 0 have best values that tend to the best value (`tendsto_bestOn`).

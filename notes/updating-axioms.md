@@ -465,6 +465,15 @@ and the filter keeps one belief per resolution (`notes/mind.md`, Section 2.7).
 - *Candidate* (defined here, by its name). `mlUpdate`: keep the members of the family under
   which P̄(ω) is largest, and update them by `bayes`. It is defined by a maximisation over the
   family (Section 7).
+- *In Lean* (26 December 2026; `Trial/Mind/VersionsLawSet.lean`, with laws on one finite set and a
+  record as an event). `bayesAll` updates each law under which the record is possible,
+  `bayesLikeliest` only those under which it was most likely. The second set of beliefs is a part of
+  the first (`bayesLikeliest_subset`), and equal to it if all laws give the record the same chance
+  (`bayesLikeliest_eq_bayesAll`). Let a bet be worth its least mean over the set. In an urn with a
+  red ball and two balls that are black or yellow, the two ways choose differently after "it is not
+  yellow" (`Urn.choose_differently`), and each can overturn a plan that was the better one before
+  (`not_plansStayBest_bayesAll`, `not_plansStayBest_bayesLikeliest`; the axiom is `PlansStayBest`,
+  compare UA4).
 
 ### UA3. Rectangularity
 

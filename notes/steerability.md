@@ -714,3 +714,34 @@ and `capExactGreedy` of the model (`Trial/Steer/EventImage.lean`), so nothing ch
 optimum is attained by an overseer whose information shows the state, the number of completed events
 and the robot's moves in the event in progress (`eventCapOpt_isGreatest`); the state alone is not
 enough (`not_attainedByState`).
+
+*Status (26 December 2026, other versions of the axioms).* All in `Trial/Steer/Versions*.lean`
+**[Lean]**.
+
+* *The hardest goal once more* (`VersionsHardest.lean`): `(1 − w) ∑ log₂ x_i + w log₂ min x_i`. For
+  `0 < w < 1` it meets all axioms of Proposition 1(b) and has the unit `S[1/2] = −1`, except "what
+  two lists share does not matter" (`steerHardest_verdicts`). So this axiom does not follow from the
+  others.
+* *A shift for delay* (`VersionsDelay.lean`). Let a delay of all goals by the factor `γ` change `S`
+  by an amount that depends only on `γ` and on the number of goals (`DelayShift`), in the place of
+  "delay keeps the order". Then exactly `κ ∑ log₂ x_i` with `κ > 0` is left (`delayForm_iff`). The
+  forms with a finite `ζ` fail this axiom (`steer_no_delayShift`).
+* *Every further robot costs something* (`VersionsFleetCost.lean`). In the place of "a robot that is
+  very easy to steer hardly counts" let such a robot lower `F` by an amount `δ_n`, where `n` is the
+  number of robots before (`AxiomSP4c`). Then exactly `−(1/ξ) log₂ ∑_r 2^(−ξ S_r)` minus the amounts
+  for all robots but the first is left (`fleetCost_iff`). Every further robot lowers `F` by at least
+  `d` exactly if every `δ_n` is at least `d` (`fleetCost_entry_iff`).
+* *The requirement as a power of the power* (`VersionsRequirement.lean`). Let a multiple of a
+  robot's power give a fixed multiple of the steerability that is asked of it, let more power never
+  lower this requirement, and let it not be negative. For positive powers it is then exactly `κ I^p`
+  with `κ, p ≥ 0` (`scale_iff`), and with it the fleet has
+  `−(κ₁/ξ) log₂ ∑_r 2^(−ξ (S_r − κ I_r^p))`, with `κ₁, ξ > 0` (`requirementForm_iff`). At the power
+  0 it is 0 if `p > 0`, and any number from 0 to `κ` if `p = 0` (`scale_iff_zero`,
+  `not_ScaleAtZero`).
+* *Goals on what came out of a move* (`VersionsMoveOut*.lean`). The goals above name what the robot
+  did. Notes taken after each move can say, too, what came of it (`NotedGoalMet`). A goal on moves
+  cannot tell two histories apart in which the robot makes the same moves (`eventGoalMet_congr`). In
+  an example the robot always pushes a door. For goals on moves every chance is 0 or 1, whatever the
+  overseer does (`PushDoor.push_moves`). For goals on results the overseer matters: by locking the
+  door they prevent for sure that it opens, and that it stays shut they prevent with a chance of at
+  most 1/2 (`PushDoor.push_results`). So `S = −1` for `ζ = 1` (`push_steer`).

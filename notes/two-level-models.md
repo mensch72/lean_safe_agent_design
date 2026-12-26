@@ -619,6 +619,29 @@ way, to an option that is worth at least as much there, no state loses value
 every policy of the coarse model has at most 3/4, and with a change on the way it is 7/8
 (`HallDoors.leaveEarly_gain`).
 
+*Options that end by a rule of their own* **[Lean]** (`Trial/Levels/VersionsStopping*.lean`; 26
+December 2026). An option may end after each step with a chance that its own rule gives
+(`StopRule`). If the options look the same from all fine states of a coarse state, the coarse value
+is the value of the behaviour that draws options by the coarse state and follows each until it ends
+(`StopRule.coarseValue_eq`). To end when the cell is left is the special case
+(`stopKernel_of_cells`, `stopConst_of_cells`).
+
+*Coarse states with a record* **[Lean]** (`Trial/Levels/VersionsRecord.lean`; 26 December 2026).
+With fixed weights for the fine states of a cell the coarse value is right only under an assumption
+(`CellsKept`, `InputsAgree`). Let the coarse state hold the list of all options and coarse states so
+far, and weigh the fine states by their chances given this record. Then every option leads back to
+such weights, and for any number of options in a row the coarse value is the mean of the fine ones,
+without any assumption of this kind (`RecordModel.option_leads_back`, `.coarseValue_eq_mean`). In an
+example the weight of one fine state changes from 1/2 to 2/3 to 4/5
+(`RecordModel.Survive.weights_change`).
+
+*The least value, step by step* **[Lean]** (`Trial/Levels/VersionsLeast.lean`; 26 December 2026).
+Take at each state the worst that others may do there. The value found in this way is the least one
+of the whole play if they may choose anew in each step, also by all that has happened
+(`OpenOthers.leastValue_isLeast`). If they are bound to one of some behaviours, it is only a bound
+from below (`leastValue_le_of_bound`): in an example it is 0, and the least value is 1
+(`not_StepwiseIsLeast`).
+
 - `macroForm_weight`. Not proved. The proof along the definitions needs two inductions on the
   rank that are not written: the landing marginal of `exitDurL` is `exitKernelL` (denotations),
   and the exit law of the weighted fine kernel is the image of the joint law of landing and

@@ -1041,6 +1041,31 @@ after a move tells which move it was, and no discount is 0, then this is also ne
 value to be right for all rewards and all values of the ends (`right_iff_alike`). Without the first
 of these two conditions the errors of two moves can cancel (`not_rightOnlyIfAlike`).
 
+*Wishes that change* **[Lean]** (`Trial/CIRL/VersionsWishes.lean`; 26 December 2026). Above, the
+label never changes. Let moves change what the principal wants, and let a move count by the wish
+that holds before it. A filter that predicts with these moves is then right about the present wish
+(`present_label_exact`), and values follow step by step from this belief if discount times factor
+shows in the perception (`labelValue_belief_step`). In an example the robot can talk the principal
+into another wish. It gains by the wish at the end, 3/4 against 1/2, and loses by the wish at the
+start, 0 against 1/2 (`Talked.talk_gains`, `Talked.talk_loses`).
+
+*Both choose their rules together* **[Lean]** (`Trial/CIRL/VersionsTeam*.lean`; 26 December 2026).
+Above, the principal's rule is given. Let principal and robot choose both rules before the play,
+with one reward. If neither of them meets the same information twice in a play, a best pair of rules
+exists; it needs no lots, nothing with lots is better (`exists_best_rules`), and each rule is a best
+answer to the other (`best_answers`). If someone does meet the same information twice, lots can be
+better: a driver who does not know which of two crossings they are at gets 4/3 with lots, and at
+most 1 without (`not_LotsNeverBetter`). In another example the principal of every best pair presses
+the less comfortable button for one of two wishes, to show it (`Shown.best_pair_shows`); against a
+robot that does not read the button they never do (`Shown.comfortable_if_fixed`).
+
+*Time as a sign* **[Lean]** (`Trial/CIRL/VersionsHesitate.lean`; 26 December 2026). Let waiting be
+an action in short steps, and let the principal act with a rate `λ_θ` that depends on the wish. For
+steps that become short, the belief after an act at the time `t` tends to the one with weights
+`p(θ) λ_θ e^(−λ_θ t)` (`tendsto_belief`). With the rates 1 and 2 and even chances at first, the
+second wish has the chance 2/3 after an act at time 0, and 1/3 after the same act at time `ln 4`
+(`two_rates`).
+
 The decision rules of the example are `tiltRule` (reads the tilted belief) and `plainRule` (reads
 the posterior); both are candidates. Which result of plan task 5.3 uses which rule is the plan's
 text (ruling 86 (b)); the trial states, for each statement, which rule it is about.

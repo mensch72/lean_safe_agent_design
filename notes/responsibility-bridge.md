@@ -833,3 +833,18 @@ rock-throwing tree, so it depends on that statement. No other declaration of `Ex
    trip and the tree at the four outcome positions. For this tree, this group and this measure the
    contraction leaves the outcome degrees unchanged.
 
+### 10.7 What lots and ambiguity add (26 December 2026)
+
+**[Lean]**, `Trial/Resp/VersionsLots.lean` and `VersionsLotsMean.lean`; on any tree of the library
+`Responsibility`. Let `γ` be the least chance of the event that all players together can reach from
+a node, in the best case for ambiguity. Along a history take the backward degree of all players in
+variant 1 (`Rb_lbods`), the sum of the changes of `γ` at the lots (`lotSum`), and the same at the
+points of ambiguity (`doubtSum`).
+
+* The three add up to `1(event) − γ(start)`, in each history (`shares_add_up`). So for an event that
+  has happened, that all together could have avoided for sure, and without ambiguity, what is
+  missing from 1 is exactly what the lots add (`share_gap_eq_lots`).
+* What the lots add has a mean of at most 0 (`lots_mean_le`): once a lot is seen, the players can
+  choose better. The mean is 0 if every lot shows in what is decided after it (`SeenLots`,
+  `lots_mean_eq`), whatever the players do and however ambiguity is settled. With a coin that a
+  player does not see it can be less than 0 (`not_LotsFair`).

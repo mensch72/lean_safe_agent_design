@@ -17,8 +17,8 @@ this one.
 | `AxiomOutOfReach` | `log₂` of the total volume | `Prospect.outOfReach_needed` |
 | `AxiomOptionsAdd` | twice one of the family | `Prospect.optionsAdd_needed` |
 
-Whether `AxiomSeenLot` follows from
-the other five is open. New definition: `Prospect.totalVol`, an example.
+The sixth axiom, `AxiomSeenLot`, follows from the other five (`noLotAxioms_iff`,
+`NoLotsFamily.lean`). New definition: `Prospect.totalVol`, an example.
 -/
 
 namespace SafeAgents

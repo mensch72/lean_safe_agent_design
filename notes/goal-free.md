@@ -304,6 +304,20 @@ the greatest value over the laws `p` on the plans. These metrics lie between the
 * **An inequality is enough for `β = 1`** (`options_noGain_iff`). If in addition the *number of
   options* does not rise on average when a lot is drawn, `∑_c γ_c 2^(X(S_c)) ≤ 2^(X(lot γ S))`
   (`AxiomLotNoGainOptions`), then only `ζ · power ζ r` is left.
+* **A coin that costs at least the unit** (`Trial/GoalFree/VersionsCoinAtLeast.lean`). For Klyubin's
+  empowerment a fair coin in the place of a choice costs at least one bit, and exactly one only
+  between two situations that are equally good (Section 6). Take this as an axiom, with the unit
+  `u > 0` left open (`AxiomCoinAtLeast`). In the family it holds exactly for `β < 1`, and then
+  `u = ζ` (`familyPower_coinAtLeast_iff`); that a coin always costs the same, `AxiomLotLoss`, holds
+  there exactly for `β = 1` (`familyPower_lotLoss_iff`). So the list of `family_iff` with this axiom
+  added holds exactly for the metrics with `β < 1` (`coinAtLeast_family_iff`).
+* **Another way to join the two ends** (`mixPower`, `Trial/GoalFree/VersionsMix*.lean`):
+  `l ζ power ζ r + (1 − l) regKlyubin ζ r` with a fixed weight `0 < l < 1`. For `ζ ≥ 1` and `r ≥ 0`
+  it meets the axioms that ask for an inequality or for a sum: unsteered, more plans, out of reach,
+  one after the other, and `AxiomLotNoGain` (`mixPower_meets`). But no scale describes what it does
+  after a seen lot, options do not add up, and a coin can cost exactly `ζ` also between two
+  situations that are not equally good (`not_seenLot_mixPower`, `not_optionsAdd_mixPower`,
+  `mixPower_coin_example`).
 
 **Other chances at a price** (`Bent.lean`, `BetweenBent.lean`). Suppose that a person may count
 with other chances `Q(y | a)` in the place of the true ones. Nothing impossible may become possible,
@@ -356,6 +370,19 @@ in the place of one for each course, the last inequality fails if courses can me
 of two sure options each, where the same two states follow after both, the recursion with `γ = 1`
 gives `n` bits, and there are only `2n + 1` states [by hand].
 
+**Acts fixed in advance, and the end alone** **[Lean]** (`Trial/GoalFree/VersionsActsFixed.lean`,
+`VersionsEndState*.lean`). A plan is a strategy here, and an outcome is a whole course. Suppose that
+every round offers the same acts, and that a person fixes all of them before the play begins
+(`actsFixed`). `I_h` then stays the same (`power_actsFixed`). Klyubin's empowerment can only fall
+(`actsFixed_le`), and in an example it does, from `(log₂ 3 + 1)/2` to `log₂ (1 + √2)`
+(`klyubin_actsFixed_lt`). If only the state at the end is read (`endMenu`), it can only fall, too
+(`klyubin_endMenu_le`): where the state is the last act, whole courses of `n` rounds give `n` bits
+and the last state one bit (`klyubin_echo`, `klyubin_echo_end`). Both changes together give the
+definition of Klyubin, Polani and Nehaniv (2005): the capacity from the sequences of `n` acts to the
+state after `n` steps (`openLoop`, `klyubin_openLoop`). In a further example with two rounds this is
+0 bits, while strategies give one bit in the last state (`klyubin_lamp_openLoop`,
+`klyubin_lamp_end`).
+
 ## 11. How well the outcome predicts the goal
 
 Ruiz-Serra, Gavenčiak and Heitzig (2026, https://arxiv.org/abs/2611.07247) compare `E` with what an
@@ -380,6 +407,13 @@ the goal. In a play over several rounds the plans are whole policies.
 * **`goalInfo_le_info`, `goalInfo_le`.** `goalInfo ≤ I(plan; outcome) ≤ E`, whatever the goals are
   and however they are pursued. The first difference is what the outcome tells about the plan once
   the goal is known (`goalInfo_split`).
+* **Goals that overlap** (`Trial/GoalFree/VersionsOverlap*.lean`). Let there be `N` equally likely
+  goals, and let each outcome lie in at most `k < N` of them. If the mean capability `c` is at least
+  `k/N`, then `d(c ‖ k/N) ≤ goalInfo ≤ E`, where
+  `d(c ‖ t) = c log₂ (c/t) + (1 − c) log₂ ((1 − c)/(1 − t))` is the relative entropy of two coins
+  (`coinBits`; `coinBits_le_goalInfo_even`, `coinBits_le_klyubin`). It is at least `c log₂ (N/k)`
+  minus the entropy of a coin with the chance `c` (`le_coinBits`). The bound cannot be improved: it
+  is reached for all such numbers (`exists_goalInfo_eq`).
 * **`goalInfo_sub_le`, `exists_goalInfo_sub_eq`.** For volumes 1 and no delays, `E^ζ` is the
   greatest value, over all goals and ways to pursue them, of `goalInfo − (ζ − 1) H(outcome | goal)`:
   how well the outcome predicts the goal, minus `ζ − 1` times how badly the goal predicts the
@@ -547,6 +581,19 @@ laws of the plans are from each other: with one plan only there is no difference
 `E^ζ` with `ζ > 1` reads in addition, as `I_h` does, how sure a plan is of its outcome. With volumes
 1 and `r = 0`, for example, both are 0 for a single plan with a sure outcome, and negative for a
 single plan that leaves the outcome to chance.
+
+**Two axioms in another version** **[Lean]**.
+
+* *Average delays* (`Trial/GoalFree/VersionsMeanTime*.lean`). In `AxiomUnsteered` chance turns
+  outcomes into new ones, and a new outcome comes no earlier than any outcome from which it can
+  come. Let it come instead after the mean of their delays, weighted by the volumes that they bring
+  (`Situation.meanDelay`, `AxiomUnsteeredMean`). Then the five axioms hold exactly for `power ζ 0`
+  with `ζ ≥ 1`: no discounting is left (`meanTime_iff`).
+* *The better one of two situations* (`Trial/GoalFree/VersionsBetterOne*.lean`). In the list for the
+  regularised version (Section 8) let a choice between two separate situations be worth as much as
+  the better one, in the place of "options add up" (`AxiomBetterOne`). Then exactly the worth of the
+  best plan is left, for `ζ ≥ 1` and `r ≥ 0` (`betterOne_iff`): the greatest `c_a` of Section 8
+  (`bestWorth`), without any information between plan and outcome.
 
 ## 14. Several persons, and power over time
 
@@ -716,6 +763,53 @@ does not matter, and that over a choice the numbers of options add up (`Prospect
   (`AxiomUnsteered`), the same for `ζ ≥ 1` with the other weight of times of Section 12
   (`AxiomMorePlans`), a metric of the family plus 1 (`AxiomOneAfterOther`), twice such a metric
   (`AxiomOptionsAdd`), and `log₂` of the total volume of the outcomes (`AxiomOutOfReach`).
+
+**The axiom on seen lots can be left out here** (`NoLots*.lean`, ten files). On prospects
+`AxiomSeenLot` follows from the other five axioms of the list; the scale of the mean need not be
+asked for.
+
+* **`noLotAxioms_iff`.** A metric meets the five axioms without `AxiomSeenLot` (`NoLotAxioms`) iff
+  it meets all six. So the five leave exactly the metrics `prospectFamily β ζ r`, each for exactly
+  one choice of the three numbers (`noLotAxioms_existsUnique`). None of the five follows from the
+  other four (`noLotAxioms_needed`).
+
+*Proof.* Let `F = 2^X` be the number of options.
+
+1. *One outcome.* Take one outcome that comes with the chance `p` after the time `δ` and has the
+   volume `a`. Power is monotone in each of the three and adds up if one such outcome comes after
+   another. So `F = p^χ a^(−c) 2^(−ρ δ)` with `c ≥ 0`, `χ ≥ 1 + c` and `ρ ≥ 0`
+   (`NoLotAxioms.exists_pointForm`). Over a choice between finitely many such outcomes these
+   numbers add up (`PointForm.pool`). Let `β = 1/(χ − c)`, and let `u_y` be the number of options
+   of the outcome `y` if it were sure.
+2. *Lots that have nothing to do with the prospect.* A lot whose result is seen has power 0 if the
+   volumes are in proportion to the chances. So two prospects may be compared separately for each
+   result of such a lot (`NoLotAxioms.timed_le_lot`). The proof uses lots in no other way.
+3. *From below: a random code book.* A lot draws `M` plans and shows them. The person picks one,
+   and the outcome tells which one it was if no other plan in the book fits. So the prospect is at
+   least as good as a choice between `M` words that are read rightly with a certain chance
+   (`PointForm.book_le`).
+4. *From above: random rooms.* A lot puts outcomes, each with its own chance to come about, into
+   `N` rooms, and besides the prospect the person has a free choice between the rooms. A plan for a
+   room is replaced by a draw among the outcomes in this room. So a choice between these outcomes
+   is at least as good as the prospect together with the choice between the rooms, up to a factor
+   that does not depend on `N` (`PointForm.rooms_le`).
+5. *No factor is left.* For `n` plays both bounds hold up to a factor that grows at most like a
+   power of `n`; so for one play they hold without it (`PointForm.le_of_counts`,
+   `PointForm.le_of_cert`). With finitely many plans and fixed times they meet
+   (`PointForm.timed_eq`): `F^β` is the greatest value of
+   `∑_y u_y^β (∑_a p_a q_a(y)^(β χ/(1−β)))^(1−β)` over the laws `p` of the plans, and
+   `F = ∑_y u_y max_a q_a(y)^χ` if `β = 1`.
+6. *Random times, any number of plans.* Slots of time, finitely many plans and the limits work as
+   in the proof below (`PointForm.eq_of_bounded`, `PointForm.eq_family`).
+
+Two remarks. With `AxiomLotForChoice` in place of the last two axioms, that is for the list of
+Section 4, the axiom on seen lots cannot be left out on prospects either (`Prospect.seenLot_needed`,
+`ProspectsNeeded.lean`). On situations, where no plan fails, the corresponding five axioms
+(`OptionAxioms`) do not imply it [by hand]: the capacity of order 0, `log₂` of the greatest value
+over the laws `p` of the plans of `min_y 1/p({a : q_a(y) > 0})`, meets them and takes the least
+value after a lot that is seen. The same formula on prospects breaks `AxiomMorePlans`: it gives one
+bit to the choice between two outcomes that each come with the chance 1/2 only, and none to the one
+plan that brings either of them with the chance 1/2.
 
 *Why no other metric.* Take a prospect `n` times. Split its outcomes by slots of time
 (`ProspectShared.le_slots`, `.slots_le`), keep finitely many plans, which are as good as all of them
@@ -985,6 +1079,53 @@ then to lose the outcomes that come after `N` does not raise power, and to let t
   additivity and a unit. We have not found a list in the literature that holds exactly for the
   capacity of a channel, as the one of Section 7 does.
 
+### Measures in use, and the five axioms
+
+Many other numbers are in use for what a person or a machine can do, and name no goal either. The
+table says which of the five axioms of Section 4 each of them meets (proved in `KnownMeasures.lean`,
+`KnownPlans.lean` and `KnownGoals.lean`). A **no** is meant on every scale: the axiom fails for each
+strictly increasing function of the measure, and the fifth one also with the unit left open.
+
+| Measure, in one choice | 1 unsteered | 2 more plans | 3 one after other | 4 seen lot | 5 lot for choice |
+|---|---|---|---|---|---|
+| `I_{ζ,r}` with `ζ ≥ 1`, `r ≥ 0` | yes | yes | yes | yes | yes |
+| `orderCapacity α` with `0 < α < ∞`; `α = 1` is Klyubin's empowerment | yes | yes | yes | yes | **no** |
+| `outcomeEntropy`: the greatest entropy of the outcome | **no** | yes | yes | **no** | **no** |
+| `reachBits`: the number of outcomes in reach, in bits | **no** | yes | yes | **no** | **no** |
+| `evenEntropy`: the entropy of the outcome if every plan is equally likely | **no** | **no** | yes | **no** | **no** |
+| `evenInfo`: what the outcome tells of a plan that is drawn evenly | yes | **no** | yes | yes | **no** |
+| `planBits`: the number of plans, in bits | yes | **no** | **no** | **no** | **no** |
+| `meanBest`: the best chance to reach a goal, averaged over all goals | **no** | yes | **no** | yes | **no** |
+
+* **Where they are used.** To count what is in reach is the measure of freedom of choice that
+  Pattanaik and Xu (1990; https://doi.org/10.1017/s0770451800043955) characterise for sure outcomes.
+  Suppes (1996; https://doi.org/10.1007/BF00183350) measures freedom by entropy, and exploration by
+  the greatest entropy of the states that are visited is studied by Hazan, Kakade, Singh and Van
+  Soest (2019; https://arxiv.org/abs/1812.02690). The entropy of the futures that start from the
+  present state, without anybody who chooses, is the causal path entropy of Wissner-Gross and Freer
+  (2013; https://doi.org/10.1103/PhysRevLett.110.168702). The information between skill and state,
+  with skills that are drawn evenly, is what the method of Eysenbach, Gupta, Ibarz and Levine (2018;
+  https://arxiv.org/abs/1802.06070) maximises to learn skills. The best value, averaged over reward
+  functions that are drawn at random, is, up to a factor and a term, the power of a state in Turner,
+  Smith, Shah, Critch and Tadepalli (2019; https://arxiv.org/abs/1912.01683). `meanBest` is a simple
+  case: one choice, the reward is 1 for a set of outcomes, and each outcome belongs to this set with
+  the chance `1/2`, independently of the others.
+* **Chance and choice.** The two entropies and the number of outcomes in reach give `log₂ n` to
+  every situation whose `n` outcomes are equally likely for a plan that is drawn evenly
+  (`TakesSpread`). Such a measure cannot tell a fair coin from a free choice between two sure
+  outcomes, and fails the axioms 1, 4 and 5 (`TakesSpread.fails`).
+* **How the plans are written down.** `evenEntropy`, `evenInfo` and `planBits` change if the same
+  plan is written down twice. So they fail axiom 2.
+* **Goals drawn at random.** Without a choice `meanBest` is `1/2`, whether the outcome is sure or a
+  coin decides. The choice between two sure outcomes has `3/4`, the choice between two coins, each
+  with two outcomes of its own, has `11/16`. So it rises if one forgets how the coin fell, and the
+  value of two situations, one after the other, is no function of the two values: a coin alone has
+  the value of a sure outcome alone (`meanBest_verdicts`).
+* **Another scale does not help with axiom 5** where the other four hold and options add up: if on
+  some scale the lot always costs the same, then so it does on the scale of the measure
+  (`AxiomLotLoss.of_scale`). So the capacities fail it on every scale
+  (`not_lotLoss_scale_orderCapacity`).
+
 ## 18. Open
 
 * For `β < 0` some metrics meet the five axioms of Section 9 and `AxiomSeenLotMean β`: `lowPower β ζ
@@ -998,7 +1139,6 @@ then to lose the outcomes that come after `N` does not raise power, and to let t
 * Any number of outcomes (Section 15): the axioms on groups and on long-term power there, where the
   power of a person may be `∞`; several rounds with infinitely many waypoints; whether a weaker
   axiom than the one on finite descriptions suffices on prospects that are not bounded.
-* Whether `AxiomSeenLot` follows from the other five axioms of `ProspectOptionAxioms` on prospects.
 * In Section 15 a plan names for each waypoint one plan of what comes after it, not one for each
   moment at which the waypoint may be reached. The published note's count would be the same [by
   hand], since the best continuation for a given course does not depend on the moment.

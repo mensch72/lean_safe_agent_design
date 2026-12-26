@@ -128,6 +128,14 @@ limit (`endlessMetric`).*
   particular if for each rate there are a number of steps and a bound `q < 1` such that this mean is
   at most `q` at every situation (`Hierarchy.Sound.runsOn_of_steps`). There the only bounded
   solution of the note's recursion gives long-term power (`long_only`).
+* **Cuts after a time** (`Trial/Power/VersionsCutTime*.lean`, `VersionsTimeRunsOn.lean`). A play may
+  also be cut when a time `T` has passed, instead of after `n` steps. For ever longer `T` this gives
+  the same `I_h`, `P` and `L` (`tendsto_timeCut_powers`, `tendsto_timeLong`), whatever number is
+  written for `L` at the cut; that time runs on is not needed. A cut at `T` changes `V_L` by at most
+  `C e^(−ω_r T)` (`timedLow_close`). Where time runs on, `n` and `T` may grow together in any way
+  (`tendsto_bothLong`). And time runs on exactly if in any given time a play makes only finitely
+  many steps: for each `T`, the chance that it still goes on after `n` steps although no more than
+  `T` has passed goes to 0 (`runsOn_iff_late`).
 * *Example* (`Rounds`, `EndlessExample.lean`): one of `m` things of the volume `v`, each of which
   takes the random time `D`, again and again. With `θ = m (v/p₀)^(1−ζ) E[e^(−ω_H D)]^ζ` the count is
   `1/(1 − θ)` if `θ < 1`, and `∞` otherwise. For `v = p₀` and a fixed time `D` it is finite exactly
@@ -200,6 +208,30 @@ the axioms leave no count with a later deadline: if a sure arrival after some ti
 nothing, then so does a sure arrival after any time `d > 0` (`TimeCountRest.no_later_deadline`
 **[Lean]**).
 
+*Kinds and durations in one count* **[Lean]** (`Trial/Power/VersionsKindTime*.lean`). Let the count
+read the kind of an event, for example who decides, and how long the event takes, and let a wait be
+one that may be cut in two (Section 7). The axioms for counts by kinds and for counts by durations,
+put together, leave exactly `V(s) = c_k(d) + a_k^(ζ d) ∑ q^ζ V(c)`: each kind `k` keeps a rate `a_k`
+for each unit of time, all kinds share one `ζ`, and `c_k(d)` is `(1 − a_k^(ζ d))/(1 − a_k^ζ)`, or
+`d` if `a_k = 1` (`kindTime_iff`, `kindTime_unique`). A factor of its own for each event is
+impossible then, since an event of the duration 0 would discount what follows
+(`not_KindTimeFactorClaim`). It is possible if of a goal only its probability, the kinds of the
+events before it and the time in each kind are read: then exactly
+`V(s) = 1 + (f_k a_k^d)^ζ ∑ q^ζ V(c)` is left (`kindEvent_iff`). The two demands exclude each other
+(`not_split_and_arrival`).
+
+*Goals that are alike* **[Lean]** (`Trial/Power/VersionsLikeness*.lean`). In the count above every
+waypoint adds its full term `c_y`, however much it is like the others. Let each waypoint have shares
+`a_y(f) ≥ 0` in features `f`, which add up to 1, and let in each feature only the goal count that
+adds most there: `1 + ∑_f max_y a_y(f) c_y` (`likeCount`). Two goals add up exactly if they share no
+feature (`likeCount_pair_iff`). So the count is the present one where no two goals share a feature;
+it is never above it, and never below 1 plus the term of one goal (`likeCount_eq_timeCount`,
+`likeCount_bounds`). If all goals are alike, only the best one counts, and of nine axioms exactly
+five hold: end of play, only the product of weight and volume is read, longer wait, some wait, and
+the unit (`bestCount_iff`). Another formula weights each goal by its part in what all goals like it
+add; it can fall when a goal is added, in an example from 2 to 11/6 (`ratioCount_falls`). Open:
+which axioms hold where goals are only partly alike.
+
 ## 4. The axioms on the power of one player
 
 | Axiom | In words | A power that breaks only this one **[Lean]** |
@@ -230,6 +262,15 @@ They hold exactly for the formula of Section 1 with some `ξ > 0` (`aggHierAxiom
 `exists_not_ratio`, `exists_not_noComp`, `exists_not_unit`) **[Lean]**. Without the last two axioms
 the same formula remains with any `ξ ≠ 0`, plus a constant (`aggForms_iff`). The least power
 `min_h I_h` is the limit `ξ → ∞`; it breaks (P2).
+
+*Goals that exclude each other* **[Lean]** (`Trial/Power/VersionsExclude.lean`). `P` reads two
+numbers of each player and nothing else, so it does not tell whether the goals of two people exclude
+each other. Take two people with a lamp each, and two people with one lamp that each of them can set
+if the other does nothing. Each person has the same menu in both cases, so `I_h` and `P` are the
+same (`Pool.same_group_power`, for every metric of a menu and every rule that reads two numbers for
+each player). But in the first case any two goals can be reached together, and in the second no two
+different ones (`Pool.both_twoLamps`, `.both_either`). The power of the two as one agent shows the
+difference; no function of the two own powers gives it (`Pool.group_not_from_own`).
 
 ## 6. The axioms on long-term power
 
@@ -313,9 +354,26 @@ ordered commutative monoid **[Lean]**.
   best end the axioms leave the effect of time open (`IsPull`, `lowAxiomsWeak_of_ends`): the later
   value may, for example, move towards the present power by at most `k` per unit of time
   (`pullBy_noComp`). (`Trial/Power/VersionsWeakMono*.lean`.)
+  Suppose in addition that short waits have small effects and that every wait counts. Then the
+  effect of time on the distance `u` of the later value from the present power is a step on a scale:
+  after a wait `d` it is `φ⁻¹(φ(u) + d)`, or 0 if the scale ends before, with a falling convex `φ`,
+  one for later values above the present power and one for those below (`lowAxiomsWeak_ends_iff`,
+  `isShrink_iff`, `lowAxiomsWeak_scales_iff`). Each scale is fixed up to a constant
+  (`scale_unique`). In the example just named it is linear, and for hyperbolic discounting of the
+  distance it is `1/(k u)` (`pullBy_scales`, `hyperPull_scales`).
+  (`Trial/Power/VersionsTimeFlow*.lean`.)
 * *Without (L6).* Exactly the same formula remains with any real `η`, where `η = 0` stands for
   discounted sums of power, `(1 − e^(−ω_r D)) P + e^(−ω_r D) L`, on average (`lowAxiomsFree_iff`;
   with a free unit, (L5′), `lowAxiomsUnitFree_iff`). (`Trial/Power/VersionsNoCompensation*.lean`.)
+
+**Whatever people do** **[Lean]** (`Trial/Power/VersionsAdversary*.lean`). The metric reads
+long-term power for the usual behaviour of people. Let them instead do anything that is possible to
+them, as a function of all that has happened (`PeopleMay`, `Conduct`). The least and the greatest
+long-term power that they can bring about are found move by move backwards (`worstLow`, `bestLow`;
+`isGreatest_worstLow`, `isLeast_worstLong`, `isLeast_bestLow`), and behaviour that reads only the
+present situation reaches them (`exists_worst_conduct`). The metric lies between the two for every
+usual behaviour that is possible (`metricVL_mem`). The present power `P` is the one of the hierarchy
+in all cases.
 
 **The power at the end of a move** **[Lean]** (`Trial/Power/VersionsEndWeight.lean`). Let a rule
 read the power of the situation where the move ends, too, beside the present power, the wait and the
@@ -476,6 +534,68 @@ One of them alone leaves more: own values one number `γ ≥ 0` with which those
 there (`own_family`), death one number `γ ≥ 0` for those who do not live now (`death_family`), and
 absent the two numbers `c(1,0)` and `c(0,1)` (`absent_family`).
 
+*Whatever one does at one moment.* The lists do not need the sum over humans. Let `Φ` be any metric
+of groups whose players live now or not, and there or not, and let only a common gain count in full:
+if the power of everybody rises by `c ≥ 0`, so does the power of the group (`Births.CommonGain`).
+Then each axiom over time is an identity at one moment, and each line is an equivalence
+(`BirthsAny.lean`, `BirthsAnyOrder.lean`):
+
+| Axiom | What it asks of `Φ` | Theorem |
+|---|---|---|
+| *absent* | a player who lives neither now nor there changes nothing | `absent_moment` |
+| *death* | it makes no difference whether a player lives there | `death_moment` |
+| *own values* | it makes no difference whether a player lives now | `own_moment` |
+| an earlier and a later evaluation rank two situations alike | the power is the one it would be if everybody lived now, plus a term that reads only who lives now, with the numbers of humans | `order_moment` |
+
+So each two of *absent*, *death* and *own values* leave exactly the metric of one moment, applied to
+everybody, to those who live there, or to those who live now (`any_all_iff`, `any_there_iff`,
+`any_now_iff`, `BirthsAnyLists.lean`), and all three contradict each other (`any_not_three`). They
+do so even if own values is weakened to the axiom on the order in the last line (`any_not_order`).
+For the sum the two say the same; in general they do not: the sum over those who live there, divided
+by the number of those who live *now*, meets the axiom on the order and not own values
+(`perNow_spec`). For *absent* and *death* nothing is assumed on `Φ`, not even common gains.
+
+So *who is counted* and *how the powers of those who are counted are put together* are two separate
+questions. The axioms at one moment, asked only for groups in which everybody lives all the time,
+answer the second: (P1), (P3), (P4) and (P2) for equal numbers leave the sum over those who are
+counted, divided by a function of *their* number (`counted_divided_iff`), and with "a group of
+equals has their power" it is the mean over them (`counted_mean_iff`; `mean_over_time` has the lists
+for the mean over everybody, over those who live there, and over those who live now).
+
+*Several kinds of humans, and a divisor.* A group may have players of several kinds, among them
+always one of a reference kind that counts in full. Ask (P1) for each kind, (P4) for the reference
+kind, that common gains count in full, and (P2) only for two groups with the same number of humans
+of each kind. This leaves exactly
+
+`−(1/ξ) log₂ (∑_h ω_h c(k_h) 2^(−ξ I_h) / u(N))`,
+
+with a weight `c(k) ≥ 0` for each kind `k` and a divisor `u > 0` that reads the numbers `N` of the
+humans of all kinds (`kindsNumbers_iff`, `BirthsKindsNumbersForm.lean`). The exponent, the weights
+and the divisor are determined (`kindsNumbers_unique`), and (P2) holds for all groups exactly if
+the divisor is constant (`HasKindDivisor.separable_iff`). Take the four kinds of who lives now or
+not, and there or not. Then the axioms over time ask of the weights what the first table says, and
+of the divisor (`BirthsKindsNumbersSeen.lean`): for *absent*, that it does not read how many live
+at neither moment (`divided_absent_iff`); for *death*, that it reads only how many live now and how
+many do not (`divided_death_iff`); for *own values*, the same for those who live there
+(`divided_own_iff`).
+
+*A critical level.* Here the sum over a group can be 0 or less, so there is a ranking and no power
+of the group. Let a human who lives at both moments add `2^(−ξ I_h) − 2^(−ξ c)` to the sum, and let
+all others add any function of their power. With `η = ξ` the long-term value is the mean of the
+discounted sums, and less ranks higher (`BirthsCriticalTime.lean`). Two courses of events are
+compared for one population, and the last situation lasts for ever. Asked for this ranking, each
+two of *absent*, *death* and the axiom on the order leave exactly one rule on who counts, as above
+(`termAll_iff`, `termThere_iff`, `termNow_iff`, `BirthsCriticalTimeLists.lean`), and all three
+contradict each other (`term_not_three`).
+
+The ranking shows the level only if those count who live there. In the other two cases the same
+humans count in every course of events, and what the level adds is the same in all of them. If those
+count who live there, a birth that does not come about and a death are judged alike: it is at least
+as good that the human is not there exactly if its power would be at most `c` (`there_verdict`). So
+no death is a gain exactly if `c ≤ 0` (`there_noGain`). If the values themselves are to agree, which
+compares different populations too, the axioms leave the same three rules, with the level of one
+moment (`value_lists`, `BirthsCriticalTimeValues.lean`).
+
 *If a metric may look at whole lives.* Now let the weight of a human depend on the whole set of
 situations in which it lives, past ones included, and on `s` and `u` (`BirthsWhole*.lean`). One more
 axiom is then used, *reach*: only what can still come about matters. It holds exactly if the weight
@@ -486,6 +606,14 @@ None of the axioms in these lists can be left out (`whole_needed`), and absent, 
 still contradict each other (`not_whole`). The rule that counts whoever lives in some situation of
 the model meets death and own values, but not reach: it tells the dead from those who never live.
 The verdicts on eight rules are in `BirthsWholeTable.lean` (`who_table`).
+
+These lists, too, do not need the sum. Let `Φ₁` be any metric of groups at one moment, and let the
+metric for whole lives be `Φ₁` where everybody always lives, with common gains in full (`WholeOf`).
+Then the same three lists leave exactly `Φ₁` of everybody, of those who live there, and of those who
+live now (`any_whole_all_iff`, `any_whole_there_iff`, `any_whole_now_iff`), and absent, death and
+own values contradict each other (`any_not_whole`, all in `BirthsAnyWhole.lean`). Here own values
+says that the power of a group does not depend on the evaluation (`whole_own_moment`), and death
+that who lives now counts as if it always lived (`whole_death_moment`).
 
 ## 7. Beside it
 
@@ -509,6 +637,17 @@ The verdicts on eight rules are in `BirthsWholeTable.lean` (`who_table`).
   whole plays. On laws of plays, such an `L` is fixed by its values after a first stretch exactly in
   the third of the three forms that they leave, and exactly for `ρ λ_T = 1` (`cutPlays_third_iff`,
   `not_cutPlays_first`, `not_cutPlays_second` **[Lean]**).
+* *Who sees the robot's action first* **[Lean]** (`Trial/Rules/VersionsSeenFirst.lean`). In every
+  hierarchy and under every policy of the robot, a person who sees the robot's action before they
+  choose has at least the `I_h` of a person who has to plan without it (`OpenHier.V_plan_le_answer`,
+  `.I_plan_le_answer`). In an example the two versions differ only in the given chances of one
+  waypoint, and `I_h` is 1 and not `log₂ (3/2)` (`SeenFirst.seen_first`).
+* *Plans that bind the robot* **[Lean]** (`Trial/Rules/VersionsPlans*.lean`). The robot may choose
+  plans in the place of actions. A plan names an action in each state and says when it ends; while
+  it runs the robot follows it, and people know what is left of it (`PlanBook`). Where every play
+  ends, again exactly one policy is consistent with the note's rule (`OpenHier.plans_exactly_one`,
+  `.plans_bind`), for example if each action may be repeated a number of times
+  (`.repeat_exactly_one`). Plans of one move give back the rule for actions (`.repeat_zero`).
 * *Earlier theorems* characterise parts of the metric on other kinds of models: the state weights on
   Round models (`firstTheoremCountWeightedAll`); the weights of players and the form of `P` for
   goals that are sets of states (`smFirstTheoremPWeightedScale`); time weights and `η > 0` on the
@@ -562,12 +701,18 @@ with positive probability, or else it leads to situations of lower rank only (`.
   cannot be left out: suppose that the human in the room can reach something only with the robot's
   help. The more likely the robot is to help, the greater is their power in the room, and the more
   reason the robot has to stay and help; so a habit of helping keeps itself up, and so does a habit
-  of leaving. With `β = η` three policies are consistent there (`EndlessHelp.three`).
+  of leaving. With `β = η` three policies are consistent there (`EndlessHelp.three`);
+* infinitely many situations may recur, too (`Trial/Rules/VersionsMany*.lean`). Some policy is
+  consistent if the numbers of the plays that are cut after `n` moves converge uniformly in the
+  policy (`OpenHier.Settles`, `.steady_everywhere`), and if time goes on. They do if each move
+  shrinks what comes after it by a factor `q < 1` and the numbers at the edge are bounded
+  (`OpenHier.ShrinksBy.steady_forever`), for example on a line of infinitely many places
+  (`OpenHier.EndlessLine.line_fits`). Without uniform convergence this is open.
 
 So where situations recur the note's rule may need one more sentence that tells which consistent
 policy is meant, and cutting the plays off later and later does not always single one out. Open:
-whether `steady_exactly_one` holds when moves from a situation take different times; and the same
-questions for the rule of `notes/proposed-rule.md`.
+whether `steady_exactly_one` holds when moves from a situation take different times. Section 8 of
+`notes/proposed-rule.md` has the same questions for the rule there.
 
 ## 8. What is open
 
@@ -578,10 +723,15 @@ questions for the rule of `notes/proposed-rule.md`.
   limits.
 * Where situations recur: which of several consistent policies the robot's rule is to mean (Section
   7.1).
+* Where infinitely many situations recur and the cut plays do not converge uniformly: whether some
+  policy is consistent (Section 7.1).
+* Goals that are only partly alike: which axioms on the count hold; and how to share a term among
+  features if a goal is read as a whole path (Section 3).
 * Births and deaths, beyond Section 6: at one moment and over time, lists of axioms leave exactly
-  one version each. Over time this holds for sums over humans as in (P1) to (P5); a mean per human
-  and a critical level are characterised at one moment only. The powers in the counterexamples are
-  given, not computed from goals. On a hierarchy every player counts in every situation and for the
-  same number of humans, so a group that grows or shrinks has to be split into several players.
+  one version each, and over time they do so for every metric of one moment in which a common gain
+  counts in full, and for a critical level if `η = ξ`. For a critical level and `η ≠ ξ` there are no
+  lists yet. The powers in the counterexamples are given, not computed from goals. On a hierarchy
+  every player counts in every situation and for the same number of humans, so a group that grows or
+  shrinks has to be split into several players.
 * The robot's rule is not part of the list (`notes/phase-b-decision-rules.md`,
   `notes/constrained-rules.md`).

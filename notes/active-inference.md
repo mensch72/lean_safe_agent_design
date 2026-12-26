@@ -444,14 +444,34 @@ needed list forms in a semiring with `Inv`), the size of the five-rule evaluatio
    reference; the soft rule gives 38/17 and 4, and its first law is irrational.
 8. Findings 3, 4 and 6 of the earlier version (the logarithm in the kernel; risk and entropy are
    not linear; classical and sophisticated EFE differ, 3 against 4) hold unchanged.
-9. **Preferences about states** (26 December 2026). Here the agent prefers perceptions. If it
-   prefers states, the risk is the risk on perceptions plus the mean distance of the predicted and
-   the preferred law of the state given the perception (`Mind.riskStates_eq`), so it is never
-   smaller, and both are equal exactly if these two laws agree for every perception that can occur
-   (`Mind.riskObs_le_riskStates`, `Mind.riskObs_eq_riskStates_iff`). The two versions can order two
-   actions the other way round (`Mind.ThreePlaces.order_reversed`). Assumed: the preferred law gives
-   a positive weight to every state that can occur (`Trial/Mind/VersionsRiskStates*.lean`
-   **[Lean]**).
+
+Added on 26 December 2026:
+
+* **Preferences about states.** Here the agent prefers perceptions. If it prefers states, the risk
+  is the risk on perceptions plus the mean distance of the predicted and the preferred law of the
+  state given the perception (`Mind.riskStates_eq`), so it is never smaller, and both are equal
+  exactly if these two laws agree for every perception that can occur (`Mind.riskObs_le_riskStates`,
+  `Mind.riskObs_eq_riskStates_iff`). The two versions can order two actions the other way round
+  (`Mind.ThreePlaces.order_reversed`). Assumed: the preferred law gives a positive weight to every
+  state that can occur (`Trial/Mind/VersionsRiskStates*.lean` **[Lean]**).
+* **Costs by time** (`Trial/Mind/VersionsCostTime*.lean` **[Lean]**). The classical value adds up
+  the costs of the first `T` own moves. Let each cost count by the time of its move, with a factor
+  for each unit of time (`Mind.CostTime.timeEFE`). It is again at most the mean cost at the beliefs,
+  discounted by the time, if the agent knows the time and has on average at most one own move at
+  each time (`timeEFE_le`), which holds if time passes from each own move to the next
+  (`drawsAt_mass_le`). In an example the two counts order two policies differently
+  (`PutOff.counts_differ`). The present bound does not need that the agent surely makes `T` moves
+  (`classicalEFE_le_of_fewer`).
+* **Beliefs that are a little wrong** (`Trial/Mind/VersionsBeliefError*.lean` **[Lean]**). Let `t`
+  be the mean distance between the beliefs that the agent has and the right ones, as the sum of the
+  differences of all weights. The mean cost that it computes is then off by at most a constant times
+  `t` minus `t log t` (`Mind.BeliefError.mean_cost_sub_le`, `classicalEFE_le_add_error`). A constant
+  times `t` is not always enough (`not_LinearBound`); it is if nothing that can be perceived is
+  unlikely under either belief (`cost_sub_le_linear`).
+* **What is perceived of the moves of others** (`Trial/Mind/VersionsOthersSeen.lean` **[Lean]**). If
+  this counts in the cost of an action, too, up to the agent's next move, the cost is the present
+  one in a model that merges all moves up to then (`Mind.OthersSeen.efeCost_merged`); its plays end,
+  too (`merged_rankLaw`).
 
 ---
 

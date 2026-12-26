@@ -225,6 +225,15 @@ stays the same on average, whatever hint comes before the choice (`mean_iff_neut
 has this property only if all types agree (`guess_neutral_iff`); in an example its value falls from
 1 to 3/5 on average (`cup_guess`).
 
+*The principal's best chance* **[Lean]** (`Trial/Rules/VersionsBestChance*.lean`). In the rule the
+principal acts as the robot forecasts for their goal. Another version asks for the greatest chance
+over all strategies of the principal, for a given policy of the robot and with the others as in the
+forecast (`bestGoal`, `bestGoal_isGreatest`). A further option of the principal never lowers it
+(`bestGoal_le_more`), but it can lower the forecast, if it tempts: in an example from `γ` to `γ/2`
+(`not_ForecastKeeps`). The forecast is at most the best chance if the principal acts independently
+of the others in it (`forecast_le_best`); if two people act together it can be greater
+(`not_ForecastBelowBest`). The rule with this version is not written down in Lean.
+
 The theorems above on exactly one behaviour hold with each of the six readings of `ρ`: with every
 reading that does not depend on the robot's policy (`const_exactly_one`, `own_const_exactly_one`
 **[Lean]**), and with reading 2, which depends on it.
@@ -263,8 +272,18 @@ Let no other action there give more than `U` units of assistance more. Then the 
 losses are at most those of the picked actions at the states that the robot visits, plus `k·C`
 (`Proposal.Held.play_cost_of` **[Lean]**).
 
+**How far one play can be from the mean** **[Lean]** (`Trial/Rules/VersionsTail*.lean`). If in every
+state some action keeps everything, then the losses of `k` choices, as the rule reads them and each
+times its strength, add up to at least `k·C + t` with a chance of at most `e^(−t)`
+(`Proposal.Held.play_tail`; on a hierarchy `HierProposal.play_tail`). For what happens this is
+false: the rule reads the expected level after the action, and a landing can lie far below it
+(`not_HappenedTail`). Let `b_L` be the same number `β` at every reference, let the reference be at
+least the present value `L(s)`, and let no landing give a value of `L` that differs by more than `d`
+from the mean after the action. Then after `k` choices `L` lies at least `(k (C + (β d)²/2) + t)/β`
+below its present value with a chance of at most `e^(−t)` (`Proposal.Held.power_tail`).
+
 **Where this is weak.** The bounds grow with the number of choices, and they are small only if the
-strengths are large against `k·C`. They hold for averages, not for each play. They speak about the
+strengths are large against `k·C`. The first ones hold for averages only. They speak about the
 robot's model and belief: if these are wrong, they say nothing on what will happen. Only the bound
 for reading 3 holds for every behaviour of the humans within the list, and it still takes the
 robot's word for what follows from the actions. And an action that keeps everything need not exist.
@@ -429,6 +448,14 @@ in every situation where the robot chooses some action keeps everything, and `k(
 number of choices to come whatever the humans do (`HierProposal.play_worst`). And the two statements
 above on exactly one policy hold for every reading that does not depend on the robot's policy
 (`HierProposal.const_exactly_one`, `.own_const_picked`).
+
+**Lots that people do not see** **[Lean]** (`Trial/Rules/VersionsHiddenHier*.lean`). `W(s)` is the
+least chance of harm that the robot can promise if people see its action before they act. Now let
+the robot draw lots, and let people act before they see the draw. Then the least number that it can
+promise, `V(s)`, is found backwards: where the robot chooses it is the value of a zero-sum game
+between the robot and the people (`OpenHier.hiddenLeast`). No policy of the robot can promise less,
+not even one that reads the past (`OpenHier.hiddenLeast_least`). `V(s) ≤ W(s)`
+(`.hiddenLeast_le_worst`), and in an example `V = 1/2` and `W = 1` (`HiddenCoin.coin_values`).
 
 **Contributions to harm are degrees of responsibility there, too** **[Lean]**. From each situation a
 play can reach finitely many situations only (`OpenHier.exists_closed`). So it is also a play in
@@ -816,9 +843,9 @@ two ways the level depends on the path, so the state has to hold it **[by hand]*
   6); they stand side by side, too.
 * **[open]** Several harms with the readings that ask what the humans may do; on a hierarchy of
   models the axioms for several harms, and overseers of whom one is enough or who act together.
-  Several principals: what a person can gain by exaggerating over a whole play. Lots that people do
-  not see, on a hierarchy. Where situations recur (Section 8), a reading of the contribution to harm
-  that depends on the policy, and a sentence that picks one of several behaviours that fit.
+  Several principals: what a person can gain by exaggerating over a whole play. Where situations
+  recur (Section 8), a reading of the contribution to harm that depends on the policy, and a
+  sentence that picks one of several behaviours that fit.
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set
@@ -848,4 +875,6 @@ two ways the level depends on the path, so the state has to hold it **[by hand]*
   `.ServesByLot`); a promise and the best chance that listed actions give (`Proposal.Promise`,
   `.ExactPromise`, `.bestChance`, `.UsesOnly`, `HierProposal.Promise`, `.bestAttain`, `.Steps`,
   `.Discounts`), a lot whose result is seen (`Luck`, `HandOn`) with the axioms on it, and "at least
-  as good" for a level that is to be met (`AsGood`, `SeveralAxiom.HoldsExact`).
+  as good" for a level that is to be met (`AsGood`, `SeveralAxiom.HoldsExact`); the losses of one
+  play (`lossMean`, `lossChance`), the principal's best chance (`bestGoal`, `ActsAlone`), and what
+  the robot can promise where people do not see its lots (`OpenHier.hiddenLeast`, `.lotRise`).

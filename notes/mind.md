@@ -282,6 +282,13 @@ route M. `augmentInfo_step` states that the two closed chains agree when the pol
 correspond. Phase 2 writes the filter on route M and uses route I where a core predicate or the
 tree view needs it (Sections 2.6 and 4.3).
 
+*A look that takes time* **[Lean]** (`Trial/Mind/VersionsSlowMemory.lean`; 26 December 2026). In
+both routes the memory is read in no time. Let a look into it cost a factor that depends on its
+content (`slowValue`). If looks into two memories take alike long, the finer one never does harm
+(`finer_never_worse`). If they do not, more memory can lower the best value: in an example it is 1/2
+without memory, 1 with a memory that is read in no time, and at most 1/3 if each look costs the
+factor 1/3 (`Recall.more_memory_worse`).
+
 ### 2.6 The AI player's own policy (question C19)
 
 The filter of Section 2.2 takes a state policy of the whole form, the AI player's part included
@@ -384,6 +391,14 @@ standing hypothesis. The proposed repair counts references after at least one mo
 hold no code (`RefersAfter`, `WellNested`, `wellNested_iff_existsUnique`); for the user's decision.
 The fixed-point construction for codes that contain themselves is built, kept apart
 (`CodeFixedPoint.lean`).
+
+*Models of different make* **[Lean]** (`Trial/Mind/VersionsUnion*.lean`; 26 December 2026). So far
+all codes stand for models of one make with different data. Let each code have a model of its own,
+with its own states and moves. Put side by side, these models are one model of the present kind with
+the same inner values (`Union.innerStep_union`). So every code has exactly one value if there are no
+endless chains of codes (`Union.existsUnique_of_nested`), and also if models contain themselves, if
+there are finitely many of them and in each the total weight of the inner values that are read is on
+average at most some number below 1 (`Union.existsUnique_of_lt_one`).
 
 ## 4. Task 2.10: an embedded AI player
 
@@ -704,19 +719,30 @@ their options are axioms or readings, and the results say which candidates satis
 | | AgreesAtPositive | ProductForm | StaysProb | OrderIndependent | PathConsistent |
 |---|---|---|---|---|---|
 | `bayes` | holds | holds | fails | holds | holds¹ |
-| `resetAt b₀` | holds | holds | holds² | not stated | holds¹ |
+| `resetAt b₀` | holds | holds | holds² | fails | holds¹ |
+| `keepOld` | holds | holds | holds | fails | holds |
 | `noUpdate` | fails | fails³ | holds | holds | fails |
 | `predictOnly` | fails | fails³ | fails | holds | fails |
 | `partialBayes (1/2)` | fails | fails³ | fails | not stated | not stated |
 
 ¹ through `fwd_eq_viewMass` (`BeliefPath.lean`). ² for a prior b₀ that is a probability. ³ from
-`productForm_iff_agreesAtPositive`: for non-negative data the two axioms are equivalent for
-every rule. Failures are counterexamples on `Forgetful`, by the kernel. Also proved:
-`partialBayes 1` and `partialBayes 0` have the denotations of `bayes` and `predictOnly`; the
-history filter implements `bayes` and ticks; a memory that some move keeps (the unit memory)
-does not tick. M2 (b) is the definition of `IsBeliefAt` (the ratio of expected visits);
-`fibre_mass_le_one` carries `MemTicks`; `Filter.exact` is stated without it. M2 (a) is not
-stated as a predicate. M3 is unchanged: exactness is stated for one form.
+`productForm_iff_agreesAtPositive`: for non-negative data the two axioms are equivalent for every
+rule. Failures are counterexamples on `Forgetful`, by the kernel; those of `keepOld` and of
+`resetAt` are in `Trial/Mind/VersionsKeepOld.lean`. Also proved: `partialBayes 1` and
+`partialBayes 0` have the denotations of `bayes` and `predictOnly`; the history filter implements
+`bayes` and ticks; a memory that some move keeps (the unit memory) does not tick. M2 (b) is the
+definition of `IsBeliefAt` (the ratio of expected visits); `fibre_mass_le_one` carries `MemTicks`;
+`Filter.exact` is stated without it. M2 (a) is not stated as a predicate. M3 is unchanged: exactness
+is stated for one form.
+
+*Keeping the old belief* **[Lean]** (`keepOld`, `Trial/Mind/VersionsKeepOld.lean`; 26 December
+2026). After an observation that had the probability 0 the belief stays as it was. It keeps
+probabilities, and it is Bayes' rule wherever that is defined (`keepOld_staysProb`,
+`keepOld_agreesAtPositive`). `keepOld` and `resetAt` can depend on the order of two perceptions
+although Bayes' rule does not, but in opposite cases: `keepOld` only if each perception alone is
+possible and the two together are not (`keepOld_order`), `resetAt` only if one of them alone is
+impossible (`resetAt_order`). Examples: `keepOld_not_orderIndependent`,
+`resetAt_not_orderIndependent`.
 
 ### Differences from Sections 1 to 6
 

@@ -92,6 +92,12 @@ in are asked.
 | `CopyFree`, `CopyFreeAll`, `ContData` | A further action with the data of an action on the menu takes nothing from the actions with other data; or nothing from any action but that one, further copies included, as (K14) asks. The probability of an action is continuous in the data of all actions. | Both on data of any kind; (K14) is the second one for the data of a rule with one limit. |
 | `RatioOfDifferent`, `shareRule` | On menus without copies, the ratio of two probabilities does not depend on the other actions; all copies of an action share one weight, which depends on the data alone. | One weight for each action, copies included: Luce's rule. |
 | `Constrained.EqualAlike`, `.BetterSomewhere`, `.BetterUpTo`, `.BetterEverywhere` | Equal data have equal probabilities; three strict forms of (K8): better in something and worse in nothing; the same, where a better level has to count only if the other action is below its target; better in everything at once. | (K8): at least as probable. |
+| `Constrained.lossMean`, `.lossChance` | The mean loss of one play, and the chance that its loss exceeds a number. A loss is what the rule itself reads: for each choice the level now less the expected level after the action. | What happens (level now less level afterwards) may differ much more; `Held.power_tail` bounds that too, if no landing differs much from the mean. |
+| `Constrained.bestGoal` | The greatest chance with which the principal can reach a goal, if the others act as forecast and the robot follows its own policy. | The chance under a forecast of what the principal will do. The two need not order goals or states alike. |
+| `OpenHier.withAim`, `SeenFirst.seen`, `.unseen` | A person plans before the robot moves, or answers to what it has just done. Both are models in rounds of the same hierarchy. | Persons who see the move only sometimes. |
+| `OpenHier.hiddenLeast`, `.lotRise` | On a hierarchy: the least chance of harm that the robot can promise if it draws lots and people act before they see the draw; and by how much the present lots of a policy raise that chance at worst. | `OpenHier.worst`: people see what the robot does before they act. |
+| `PlanBook`, `OpenHier.withPlans` | The robot chooses plans. A plan names an action in every state and says when it ends; while it runs it binds the robot, and people know what is left of it. If its action is not available, the robot is free again. | A choice at every step; or people who do not know the plan. |
+| `OpenHier.Settles`, `.ShrinksBy` | Two conditions under which infinitely many situations that recur leave one steady behaviour: the values of the cut plays converge uniformly; or every step shrinks later differences by one factor below 1. | Finitely many situations (`steady_exists`). Without uniform convergence nothing is proved. |
 
 ## 2. How the AI players behave in a model
 
@@ -121,6 +127,8 @@ in are asked.
 | `InputsAgree` | What the metric reads at a coarse state is what it reads at the fine states that it stands for. | A named hypothesis: the coarse model is exact under it, not in general. |
 | `CellsKept` | From the weights of a cell every option ends in the weights of the cells that it reaches. The data may differ within a cell. | A named hypothesis: the coarse model is exact on average over the weights of a cell. |
 | `optionForm`, `optionMemory` | The choice of an option is a move of its own; or the running option is part of the state. | Both. |
+| `RecordModel.recordWeights` | The coarse state is the list of the options so far and the coarse states they led to. A fine state weighs as much as its chance given this record. | Weights that are fixed for each cell; then the coarse value is exact only under an assumption (`CellsKept`, `InputsAgree`). |
+| `StopRule.chance`, `.stopKernel`, `.stopConst` | After every step an option ends with a chance that its own rule gives, and surely where the play ends. | An option that ends in given cells (`MacroSpec`); or that is given up for another one (`leaveEarly`). |
 
 ## 5. Waits
 
@@ -188,6 +196,8 @@ in are asked.
 | `DominantAlong` | At each of its decisions in the play, whatever the others do and however ambiguity is resolved, the group could have taken the action of the plan, with suitable later choices, without making the undesired outcome more probable. | Asked along one play, not everywhere. |
 | `PerfectGroupRecall` | If the members of a group have the same label at two moves, the group has the same record before both: the labels and actions of its earlier moves. | `PerfectGroupRecallAll` asks this at all histories and is stronger. For one member it is the perfect recall of this player. |
 | `CompleteInformationAtDraws` | At each of their moves the people assessed know the history and the chance draw of the move. | `CompleteInformation` asks for the history only; that is not the library's complete information (`not_CompleteInformationCounts`). |
+| `Resp.lotSum`, `.doubtSum` | Along a history: what the lots, and what the points of ambiguity, add to the probability of the outcome. With the shares of all players they add up to 1 or 0 (did it happen) less the probability at the start. | The whole rest is given to nobody, without a name. |
+| `Resp.SeenLots` | Every lot shows in what is decided after it. Then lots add nothing on average. | With a hidden lot the average can be below 0 (`not_LotsFair`). |
 
 ## 12. Beliefs, assistance games, and models held as codes
 
@@ -213,6 +223,13 @@ in are asked.
 | `CIRL.onWeight`, `.Alike`, `.Right`, `.LandingTells` | The discount of the wait times the stopping factor, for one label and one move; alike for all labels that are possible after the move. A value read from the plain posterior is right if it is the mean of the per-label values; this is asked for all rewards and all values of the ends. The state after a move tells which move it was. | A value that is right for the given rewards only. |
 | `Mind.ErrSensor`, `.errWorld` | The reading of a move is drawn from a law that depends on this move alone. In the larger world the state holds the last reading, too; behaviours do not look at it. | Errors that depend on earlier errors: they have to stand in the state of the world. |
 | `Mind.ReadingLaws`, `.Possible`, `.Merge` | The readings are drawn independently, each from the law of the true hypothesis. A belief holds a law possible if it gives weight to a hypothesis with this law. Two beliefs merge along a sequence of readings if their difference tends to 0 for each hypothesis. | Beliefs that are equal from some reading on (`Mind.Coins.never_agree`). |
+| `CIRL.presentGain`, `.presentFactor` | What the principal wants may change with a move. A move counts by the wish that holds before it, an end by the wish that holds then. | By the first wish, or by the last one. |
+| `CIRL.teamValue`, `.NoLabelTwice` | Principal and robot choose both rules before the play, with one reward; the value is the mean over what the principal wants. No player meets the same information twice in a play. | The principal follows a fixed rule and the robot answers it. If someone meets the same information twice, a lot can help (`not_LotsNeverBetter`). |
+| `CIRL.stepLik` | The principal acts, with a rate that depends on what it wants; the robot sees after every short step whether it has acted. | A belief that reads only the act, not the time before it. |
+| `Mind.keepOld` | After an observation that had probability 0 the old belief is kept. | Back to a fixed belief (`resetAt`); a plausibility order with several levels. |
+| `Mind.bayesAll`, `.bayesLikeliest` | A set of laws is updated law by law; or only the laws are kept under which the record was most likely. | One law. With either rule a plan that is best in the beginning by its least mean need not stay so. |
+| `Mind.slowValue` | A look into the memory is part of a move and takes time, by a factor that depends on what is stored. | `agent_never_worse_full`: looking is free. |
+| `Mind.Union.step`, `.Reads` | Codes may stand for models of different make; a move that lands in a state with a code reads the value of that code. | Models of one make with different data (`CodeSpec`). |
 
 ## 13. Aspirations
 
@@ -267,10 +284,20 @@ The axioms that hold exactly for this metric (`notes/weighted-metric.md`; none i
 | `Births.IsKindGroup`, `.KindGroupAxioms`, `.HasKindWeights` | Groups in which each player also has a kind; (P1) to (P5) for them, where a raise, a split and a further player keep the kinds; the metric `−(1/ξ) log₂ ∑ ω c(k) 2^(−ξ x)`, with `c = 1` for one kind. | One kind only: the published metric. |
 | `Births.SeenPower`, `.SeenAxioms` | Of each human the metric sees the power at the situation `u`, whether the human lives now, at the evaluation `s`, and whether it lives at `u`. If everybody lives at both, it is the published metric. | A metric that sees the whole life (`Births.WholePower`). |
 | `Births.AxiomSeenAbsent` to `.AxiomSeenOrder` | The eight axioms over time in the table of `weighted-metric.md`, Section 6.1. Each speaks of long-term power `L` at the evaluation, for all courses of events and all lives. | Read on one rule of counting (`Births.CountRule`), as in the verdict tables. |
+| `Births.CommonGain`, `.CountsOnly` | If the power of everybody rises by `c ≥ 0`, whether they live now and there or not, so does the power of the group. Only certain players count: the power of a group is the one that these players would have as a group in which everybody lives all the time. | A gain only of those who are counted (the same for the three rules, since the others do not enter). |
+| `Births.AxiomSeenOrder`, read by `.order_moment` | An earlier and a later evaluation compare two situations that can come next in the same way. | Own values (`Births.AxiomSeenOwn`), which asks for more (`Births.perNow_spec`). |
 | `Births.WholeAxioms`, `.AxiomWholeReach` | A life is a power in each situation and the set of all situations in which the human lives, past ones included, and those that cannot come about any more. *Reach*: only what can still come about from the evaluation on matters. | How long a human has lived: no time is recorded in this set. |
+| `Births.WholeOf`, `.CountsWho` | A metric that may look at whole lives, is a given metric of one moment `Φ₁` where everybody always lives, whatever the evaluation and the place, and in which a common gain counts in full; only certain players count: the power is `Φ₁` of them. | A value that depends on the evaluation or the place even where everybody always lives. |
 | `Births.Who`, `.wholePower` | A yes or no for each whole life, each evaluation and each situation where the sum is taken: who is counted. | Any weight of at least 0 (`Births.HasWholeWeights`). |
 | `TimeCountRest`, `nowCount` | The axioms on the count for waits with any law, without "some wait leaves something"; the count in which only the probability to arrive at once counts. | `TimeCountAxioms`. |
 | `WholeLow.EndRule`, `.AxiomEndCut`, `.EndAxioms` | A rule for one move that may also read the power where the move ends. A move may be cut in two where power is still that of the beginning. The other axioms are asked of the moves at whose end the power is that of the beginning. | A cut where power has changed: then one has to say what it is there (`WholeLow.lineEnd`: on the line between the two). |
+| `KindTimeCountObject`, `AxiomRecKindTime` | A count that may read the kind of an event and how long it takes; one function of kind, duration and successors for all models. | A count that reads only the kind (`KindCountObject`), or only the duration (`SMCountObject`). |
+| `kindTimeCount`, `kindEventCount` | A wait of kind `k` counts and is discounted at the rate of its kind; or every event has a factor for its kind and one for its duration. | Both. With a factor for each event, a wait that is cut in two counts differently. |
+| `LikeWay`, `likeCount`, `bestCount` | Goals share features; in each feature only the best goal counts. If all goals have the same shares, only the best goal counts. | Goals all count in full (`timeCount`); or each is weighted by its part in what all goals like it add (`ratioCount`), which can fall when a goal is added. |
+| `Hierarchy.timeCut`, `.timeLong`, `.bothLong` | A play that may never end is cut after a length of time, or after a time or a number of steps, whichever comes first; a given value is written at the cut. | A cut after a number of steps (`endCount`). If time runs on, all have the same limit. |
+| `WholeLow.PeopleMay`, `.Conduct`, `.worstLow`, `.bestLow` | People may do anything that is possible to them, as a function of all that has happened; the two numbers are the least and the greatest long-term power over all such conduct. | `metricVL` with the usual conduct of people; it lies between the two if the usual conduct is possible. |
+| `WholeLow.IsShrink`, `.IsScale` | An effect of time on distances: every wait makes every positive distance smaller, and short waits have small effects. A scale is a convex falling function on which every wait is a shift by its length. | Discounting by a constant rate is the scale `−log`. Effects that jump, or waits without effect, are not covered. |
+| `Duel.ownMenu`, `Duel.bothChance` | What one person can do, given how the other is expected to act; and the chance that both reach their goals. The power of each does not show whether their goals exclude each other. | `Duel.Ladder` and `NetWaits`, which read it from sets of goals. |
 
 ## 15. Steerability
 
@@ -286,6 +313,11 @@ The axioms that hold exactly for this metric (`notes/weighted-metric.md`; none i
 | `EventBehaviour`, `EventGoalMet` | A prevention goal is read event by event (ruling 52): the robot's behaviour in an event is the ordered list of its moves there. The event in progress is not counted. | Counting the event in progress; goals by single moves. The recursions and Proposition 3 hold for both starts. |
 | `eventCapOpt` | The best chance of a prevention goal for an overseer who knows the state, the cells still to be avoided and the robot's earlier moves in the same event. | `ObservesEvents` says when the overseer's information is enough for this. |
 | `IsEventGreedy` | The greedy overseer has one plan for each cell and keeps it until the tested event ends. | The recursion of the note read word for word counts moves twice (`not_literalBound`). |
+| `Steerability.steerHardest` | The hardest goal of prevention counts once more, with weight `w`; `w = 0` and `w = 1` are two known forms. | `steer ζ`, where the exponent sets how much hard goals weigh. |
+| `Steerability.DelayAxioms` | If all goals are delayed alike, steerability falls by an amount that depends only on the delay and on the number of goals. | `PrevAxioms`: the delay only keeps the order. Then the forms with a finite `ζ` are possible, too. |
+| `Steerability.fleetCost`, `.AxiomSP4c` | Every robot beyond the first costs an amount that depends on the number of robots, even if it is very easy to steer. | `fleet`: a robot that is very easy to steer costs nothing in the limit. |
+| `Steerability.ScaleLaw`, `.RequirementScales` | How much steerability is asked of a robot depends on its power, and a multiple of the power gives a fixed multiple of the requirement. | A requirement that is proportional to the power in bits. |
+| `Steerability.NotedGoalMet` | A goal of prevention may name what came of an act (a push that failed, a gear that broke), by notes taken after each move. | `EventGoalMet`, which names what the robot did. |
 
 ## 16. Groups and ambiguity
 
@@ -341,6 +373,7 @@ An open point does not hold up work: the default is used, or the variants stand 
 | `StepUpdate.Sound` | New inputs of a step are functions of the later values that bound the refined step whatever these values are. | Numbers, computed for the present values. A lower one may be kept if the later values that it was computed for were lower bounds (`optValue_kept_number`). |
 | `StepUpdate.accLow`, `accHigh` | Accumulation: of an old and a new lower input the larger is used, of two upper ones the smaller. | Replacement of the old input by the new one: the bracket can become wider (`not_ReplaceNarrows`). |
 | `subOpt` | The value of a step from a sub-model whose players optimise, too, state by state; the later values are read where the sub-model ends. | One model spliced from the coarse model and the sub-model: not in Lean. |
+| `OpenOthers.leastValue`, `.IsBehaviour` | The least value for all behaviours of others that may read all that has happened: step by step, at each state the worst that they may do. | One behaviour from a given set, the same in all steps: then the step-by-step value is only a bound from below (`not_StepwiseIsLeast`). |
 
 ## 20. Discretised and truncated models
 
@@ -356,6 +389,7 @@ and `Trial/`; `notes/error-bounds.md`.
 | `emptyCount` | A step in which nothing happens is a waypoint. This is a choice of the model, and the results say what follows from it. | Only events are waypoints: then the count does not depend on the grid (`count_without_empty`). |
 | `Discretise.roundNear` | The nearest multiple of `δ`; in the middle between two of them the upper one. | Rounding up (`roundUp`). |
 | `Truncate.meanEvents` | The mean number of events that still come: the sum over `n ≥ 1` of the probabilities of at least `n` events. | A bound on the mean wait (`MeanWaitBound`), which is not enough. |
+| `CompactMenu` | The actions of the player form a compact space; chances, rewards and discounts are continuous in the action. States are discrete, time comes in steps. | Finite menus, whose best values tend to this one. |
 
 ## 21. Several AI players, maps, and motion
 
@@ -419,6 +453,8 @@ and `Trial/`; `notes/error-bounds.md`.
 | `Pool.IsWaitMean` | One number sums up the pairs of a wait and a next value; a sure wait does not change it. | |
 | `Pool.AxiomStretchChance`, `Pool.AxiomStretchLaws` | In the first a single stretch is sure; chance comes before and after it, and decides which stretch is replaced. In the second the stretch is a law of lists of stays, with random durations. No human alone sees a difference, whatever comes after the stretch. | |
 | `Pool.AxiomFutureEquityChance` | The present stay ends after at most `D`, with a future that may depend on chance; every later situation gains. | |
+| `Births.KindNumbersAxioms`, `.HasKindDivisor` | Players of several kinds, one of them the reference kind; only groups with the same number of beings of each kind are compared. The weight of a kind and a divisor, a function of all numbers, stay free. | `KindGroupAxioms`, where groups of any numbers are compared: no divisor. |
+| `Births.LevelTerm`, `.termAt`, `.TermAxiom` | A critical level over time: a human who lives at both moments adds its powerlessness less a fixed amount; what those add who live at one moment only is left open. Less ranks higher. The rates `η` and `ξ` are equal. | `η ≠ ξ`: then the long-term value is not a sum over the humans. |
 
 ## 23. Active inference and satisficing
 
@@ -435,6 +471,9 @@ and `Trial/`; `notes/active-inference.md`, Section 7; `notes/aspiration.md`, Sec
 | `ExactAtDraws` | What the agent believes about the state before its move is the true law given what it knows. | |
 | `SetSpec.MacroSound` | A macro set is reachable in one micro step from the macro sets that follow. | Derived from a relation between the two models: open. |
 | `Aspiration.SetSpec.sure`, `.AspRule.AllPlaysIn` | The sets that some choice reaches in every branch of chance, computed backwards; every play that a rule makes possible has its total in the set. | The aspiration is met on average (`SetSpec.value`). |
+| `Mind.CostTime.timeEFE` | Each cost counts by the time of its move, with a factor for each unit of time that has passed. | By the number of the move (`classicalEFE`). The two can order policies differently. |
+| `Mind.BeliefError.apart`, `.meanApart` | How wrong a belief is: the sum of the differences of all weights, between 0 and 2, averaged over the moves that the agent makes. | Relative entropy, which is infinite if the belief excludes what happens. |
+| `Mind.OthersSeen.merged`, `.costWithOthers` | What an agent perceives of the moves of others between two of its own moves counts for its present cost. | Only what it perceives after its own move counts. |
 
 ## 24. Families of models, and players that stand for several humans
 
@@ -497,7 +536,12 @@ Namespace `SafeAgents.GoalFree`, `Trial/GoalFree/`; plan task 3.8 (h), rulings 1
 | `GoalFree.Prospect.goOn` | A plan names for each waypoint one plan of what comes after it, whenever the waypoint is reached. | One plan for each waypoint and each moment. |
 | `GoalFree.Prospect.CanStay`, `cutProspect` | One can stay if some plan surely brings, at once, one of finitely many outcomes whose volumes add up to 1, each with a chance equal to its volume; at the cut of a play that may never end stands one such outcome. | Only one outcome of volume 1: then a lot over what follows would leave the class. |
 | `GoalFree.orderCapacity` | Sibson's form of the capacity of order `α`: the greatest value over the laws on the plans of `α/(α − 1) log₂ ∑_y (∑_i p_i W_i(y)^α)^(1/α)`; for `α = 1` the channel capacity. | Forms with another information of order `α` for a given law on the plans. |
+| `GoalFree.outcomeEntropy`, `.evenEntropy` | The entropy of the outcome of one choice in bits: the greatest one over all ways to draw the plan, and the one if every plan is equally likely. | The entropy of all states on the way, or of whole paths. The entropy that is left under the best plan alone. |
+| `GoalFree.reachBits`, `.planBits` | `log₂` of the number of outcomes that some plan brings with a positive chance, and of the number of plans, where two plans with the same law count twice. | Only outcomes that some plan brings for sure. Plans with the same law counted once. |
+| `GoalFree.evenInfo` | The information between plan and outcome if every plan is equally likely. | Another fixed law; the best law (Klyubin's empowerment). |
+| `GoalFree.meanBest` | A goal is a set of outcomes. The best chance to end in it, averaged over all sets of outcomes with equal weight. | Goals that are single outcomes; goals with a value for each outcome, drawn from another law, as in the literature (`notes/goal-free.md`, Section 17). |
 | `GoalFree.prospectFamily`, `.ProspectOptionAxioms` | On prospects the metric of order `β` is a supremum over the ways to draw one of finitely many plans; the discounted chance in it has the rate `β ζ r / (1 + (ζ − 1) β)`. | |
+| `GoalFree.NoLotAxioms` | The list for the family on prospects without the axiom on seen lots; the others are as in `ProspectOptionAxioms`. | |
 | `GoalFree.HierClause`, `WholeLow.LowAxiomsShort` | The axiom (L2) is counted by its clauses, so the list for hierarchies has twenty conditions, of which seventeen are left. | (L2) as one axiom: then seventeen, of which two follow, and one clause of (L2). |
 | `WholeCount.TimeCountClause`, `WholeMetric.TimeMetricClause` | The conditions of the list with goals are counted one by one, (L2) by its clauses: 28, of which 25 are left. | One structure for each group of axioms. |
 | `ruleMetric` | The metric on hierarchies that reads the prospects of the players with a given value of groups and follows a given rule for one move. | |
@@ -509,3 +553,9 @@ Namespace `SafeAgents.GoalFree`, `Trial/GoalFree/`; plan task 3.8 (h), rulings 1
 | `OutlookMetric.Follows` | The power of each player reads only the prospect of this player, the power of all only the numbers of humans with the prospects, long-term power only the next move and the power now. | |
 | `GoalFree.CompleteAxioms` | The list of axioms for one human alone is an argument. | One structure for each list. |
 | `GoalFree.Prospect.AxiomLaterFactor` | What comes after a prospect counts by a factor `γ`, the same for all prospects. | A factor that depends on what came first, as for `GoalFree.flatPower`. |
+| `GoalFree.AxiomCoinAtLeast` | A coin in the place of a choice costs at least a positive unit, and exactly the unit if and only if both situations are equally good. | `AxiomLotForChoice`: always exactly the unit. |
+| `GoalFree.mixPower` | A mean with fixed weights of `ζ I_h` and the regularised version of Klyubin's empowerment. | `familyPower`, the other way to join the two; the mixture fails two of its axioms. |
+| `GoalFree.MeanTimeAxioms` | A new outcome gets the average of the delays of the outcomes it comes from, weighted by their volumes and chances. | `GoalFreeAxioms`: the delay stays what it was. With averages only the metric without discounting is left. |
+| `GoalFree.AxiomBetterOne`, `.bestWorth` | A choice between two situations is worth as much as the better one. | `AxiomOptionsAdd`: the options add up. |
+| `GoalFree.actsFixed`, `.endMenu`, `.openLoop` | A person fixes all acts in advance; only the state at the end counts; both together give the channel of Klyubin and co-authors. | Plans that react (`play`), and outcomes that are whole courses. Each of the two differences can matter. |
+| `GoalFree.coinBits` | The relative entropy of two coins; with it the bound on what an observer learns about goals that overlap is sharp. | `Rev`, for goals that exclude each other and are equally likely. |
