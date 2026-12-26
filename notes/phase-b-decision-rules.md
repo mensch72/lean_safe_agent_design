@@ -131,6 +131,13 @@ Verdicts for `κ > 0`, `β > 0` (`SafeAgents/Power/DecisionVerdictsLaw.lean`):
 what singles out `λ = κ`), `powerForm_closed_iff` for the second, `tendsto_powerLaw_leastRule` for
 the third. The points are kept as they were written.*
 
+*Added on 26 December 2026:* (D2) and (D4) alone, without (D3), hold for at least three actions
+exactly for the rules of the following kind: the possible data are ordered in classes; only the
+actions of the best class that is present are taken, in proportion to fixed weights `v > 0`
+(`bestClass_iff`, `Trial/Rules/VersionsLuceForm.lean` **[Lean]**). A single class gives Luce's rule.
+"Take only actions whose value reaches a level, all equally likely, as long as there is one" is
+another case (`threshold_same`, `threshold_axioms`), and so is the least cost **[by hand]**.
+
 - Which cost of a law should be read is still put in by hand (in (D6)). `[a sketch]`: an
   independence axiom for mixtures, with the shift of `L` and monotonicity, should leave
   `π(a) ∝ (E 2^(−λL))^(−β/λ)` with one more parameter `λ`; (a) is `λ = 1`, (b) is `λ = κ`.

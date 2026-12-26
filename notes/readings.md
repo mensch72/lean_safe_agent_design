@@ -13,10 +13,10 @@ How to read an entry:
 * The first paragraph says what the definition says. “Lean has proved” means a theorem, not an
   assumption.
 * *Could also be meant* names another version.
-* *In Lean* says where that version is or what is known about it (81 entries); *in Lean, in part*,
-  that only a part or a special case is there (63); *not in Lean*, that it is missing (15). The
+* *In Lean* says where that version is or what is known about it (92 entries); *in Lean, in part*,
+  that only a part or a special case is there (57); *not in Lean*, that it is missing (10). The
   other 11 entries have a remark or nothing.
-* *Open* (66 entries) names a statement or an example that is **not in Lean**: what one would
+* *Open* (55 entries) names a statement or an example that is **not in Lean**: what one would
   expect, or what would be worth knowing. Such statements are checked by hand at best.
 * *Definitions* are the Lean names, without the prefix `SafeAgents.`, with their files. Fields and
   instances without a name of their own are left out.
@@ -67,10 +67,10 @@ that every outcome has come by every time with at least the same chance. So soon
 never worse, and lots among plans are allowed. The axiom: power is then no lower.
 
 * *Could also be meant:* Compare with single plans only, without lots. Then the axiom asks for less.
-* *In Lean, in part:* Both versions are defined, for one round. `Pool.AxiomMoreOptions`,
-  `Pool.lawCount_fails` (`Trial/AxiomPool/Options.lean`).
-* *Open:* With the other axioms the one with single plans suffices, since the lot can be drawn first
-  and its result then be forgotten.
+* *In Lean:* With the other axioms of this section the version with single plans gives the one with
+  lots: a lot can be drawn first and its result then be forgotten. So exactly the same metrics
+  remain. `GoalFree.prospectShared_iff_single` (`Trial/GoalFree/VersionsSinglePlansRandom.lean`);
+  `hier_single_iff_unique` (`Trial/GoalFree/VersionsSinglePlansWhole.lean`).
 * *Definitions:* `GoalFree.Prospect.AxiomMorePlans` (`SafeAgents/GoalFree/Prospects.lean`).
 
 **What nobody steers adds no power.** Suppose that after the outcome `y` chance turns it into `z`
@@ -168,11 +168,12 @@ gets a further term.
 
 * *Could also be meant:* Compare only groups with the same number of humans. Then a mean over all
   humans in the place of the sum fits, too, and a further person need not lower `P`.
-* *In Lean:* The mean breaks only this axiom; in rounds or with durations, if only groups of equal
-  size are compared and n copies of a group have its power, the axioms for the EMPO paper’s metrics
-  leave exactly the mean. `Births.mean_aggAxioms` (`Trial/Power/BirthsMomentMean.lean`);
-  `smFirstTheoremPMean` (`SafeAgents/Power/Axioms/SMFirstPMeanClaim.lean`); `pRound_logMean`
-  (`SafeAgents/Power/Axioms/FirstPRoundMean.lean`).
+* *In Lean:* If only groups with the same number N of humans are compared, exactly the formula
+  −(1/ξ) log₂ (∑ ω 2^(−ξ x) / u(N)) remains, with any function u > 0. This axiom for all groups
+  makes u constant; “a group of equals has their power” makes it N, which is the mean.
+  `Births.numbers_iff` (`Trial/Power/BirthsNumbers.lean`); `Births.mean_iff`
+  (`Trial/Power/BirthsNumbersLists.lean`); `smFirstTheoremPMean`
+  (`SafeAgents/Power/Axioms/SMFirstPMeanClaim.lean`).
 * *Definitions:* `GoalFree.AxiomPeopleSeparable` (`SafeAgents/GoalFree/People.lean`).
 
 **The same for everybody.** If afterwards everybody has the same further, unrelated prospect, the
@@ -369,11 +370,11 @@ the move is sure and the move can take time (which may be random).
 
 * *Could also be meant:* Not strictly. Then the minimum or the maximum over all possible ends of a
   move would be allowed.
-* *In Lean, in part:* The rule that reads only the worst end meets all other axioms.
-  `WholeLow.onlyFails_monoLater` (`Trial/Power/WholeLowWorstRule.lean`); `certEquiv_iff`
-  (`SafeAgents/Power/CertEquiv.lean`).
-* *Open:* With the weak demand, chance is summed up exactly by exponential means, the worst end
-  alone or the best end alone.
+* *In Lean:* With the weak demand, chance is summed up by the plain mean, an exponential mean, the
+  worst end or the best end, and by nothing else. `WholeLow.isWeakEquiv_iff`
+  (`Trial/Power/VersionsWeakMono.lean`); `WholeLow.lowAxiomsWeak_iff`
+  (`Trial/Power/VersionsWeakMonoRule.lean`).
+* *Open:* For the worst and the best end, which effects of the duration of a move remain.
 * *Definitions:* `WholeLow.AxiomMonoLater`, `WholeLow.AxiomMonoPower`
   (`SafeAgents/Power/WholeLowRule.lean`).
 
@@ -383,12 +384,10 @@ is again a weak form; with the other axioms it yields `η > 0`.
 
 * *Could also be meant:* Leave the axiom out. It does not follow from the others: then rules fit,
   too, in which great power now makes up for powerlessness later.
-* *In Lean, in part:* Discounted sums of power meet all other axioms; for one sure play the axioms
-  for the EMPO paper’s metrics leave the same formula with η > 0 or η < 0.
-  `WholeLow.onlyFails_noComp` (`Trial/Power/WholeLowRivals.lean`); `WholeLow.rand_noComp_needed`
-  (`Trial/Power/RandNeededRules.lean`); `smFirstTheoremTEv`
+* *In Lean:* Without this axiom exactly the same formula remains with any real η, where η = 0 stands
+  for discounted sums of power. `WholeLow.lowAxiomsFree_iff`
+  (`Trial/Power/VersionsNoCompensation.lean`); `smFirstTheoremTEv`
   (`SafeAgents/Power/Axioms/SMFirstTEvClaim.lean`).
-* *Open:* With chance exactly every real η, where 0 gives these sums.
 * *Definitions:* `WholeLow.AxiomNoComp` (`SafeAgents/Power/WholeLowRule.lean`);
   `WholeLow.LowAxiomsUnit` (`SafeAgents/Power/WholeLowUnit.lean`); `GoalFree.HierAxioms`
   (`SafeAgents/GoalFree/HierComplete.lean`).
@@ -405,10 +404,11 @@ least powerful count. `η > 0`: the same over time. `ω_r > 0`: discount rate fo
 
 * *Could also be meant:* Numbers that differ from person to person, for example their discount
   rates.
-* *In Lean, in part:* With own discount rates for the future, a common first stretch changes no
-  comparison only if all rates agree and ξ = η; own numbers ζ and ω_H in the count are not treated.
-  `Pool.ownRates_iff` (`Trial/AxiomPool/FutureRates.lean`); `WholeMetric.onlyBreaks_across`
-  (`Trial/Power/WholeMetricIndep.lean`).
+* *In Lean, in part:* The axioms on the count allow own ζ and ω_H for each person, since no step
+  leads from one person to another; between situations that follow each other they must be equal.
+  With own discount rates for the future, a common first stretch changes no comparison only if all
+  rates agree and ξ = η. `ownNumbers_iff`, `ownNumbers_free`
+  (`Trial/Power/VersionsOwnNumbers.lean`); `Pool.ownRates_iff` (`Trial/AxiomPool/FutureRates.lean`).
 * *Definitions:* `WholeMetric.Numbers`, `WholeMetric.Numbers.Ok`
   (`SafeAgents/Power/WholeMetricNumbers.lean`); `noteOutlook`
   (`SafeAgents/GoalFree/HierComplete.lean`); `timeMetric` (`SafeAgents/Power/RandMetric.lean`).
@@ -637,11 +637,11 @@ change if one and the same further player joins both, also if the groups have di
 
 * *Could also be meant:* Compare only groups with the same number of humans. Then a mean over all
   humans fits, too.
-* *In Lean:* The mean meets the other four axioms; with durations, if only groups of equal size are
-  compared and n copies of a group have its power, the axioms for the EMPO paper’s metrics leave
-  exactly the mean. `Births.vMean` (`Trial/Power/BirthsMoment.lean`); `Births.mean_aggAxioms`
-  (`Trial/Power/BirthsMomentMean.lean`); `smFirstTheoremPMean`
-  (`SafeAgents/Power/Axioms/SMFirstPMeanClaim.lean`).
+* *In Lean:* If only groups with the same number N of humans are compared, exactly the formula
+  −(1/ξ) log₂ (∑ ω 2^(−ξ x) / u(N)) remains, with any function u > 0; what each axiom on births and
+  deaths asks of u is in `Trial/Power/BirthsNumbersTable.lean`. `Births.numbers_iff`
+  (`Trial/Power/BirthsNumbers.lean`); `Births.mean_iff` (`Trial/Power/BirthsNumbersLists.lean`);
+  `smFirstTheoremPMean` (`SafeAgents/Power/Axioms/SMFirstPMeanClaim.lean`).
 * *Definitions:* `WholeAgg.AxiomSeparable` (`SafeAgents/Power/WholeAggRule.lean`).
 
 **Scale and unit of the power of all.** (P3) If everybody’s power rises by `c` bits, so does the
@@ -650,10 +650,11 @@ power of all. (P5) One human alone has their own power as the power of all. With
 
 * *Could also be meant:* `n` humans with the power `x` each have the power `x` together. This is the
   mean of the entry before.
-* *In Lean:* The mean has this property, and with durations a theorem characterises it: n copies of
-  a group have its power, and only groups of equal size are compared. `Births.mean_one`,
-  `Births.mean_ratio` (`Trial/Power/BirthsMomentMean.lean`); `smFirstTheoremPMean`
-  (`SafeAgents/Power/Axioms/SMFirstPMeanClaim.lean`).
+* *In Lean:* The unit “one human has the power of all that is their own” and “a group of equals has
+  their power” each choose one member of a family: the total or the mean. Without a common scale,
+  only as a ranking, there are the versions with a critical level c, by ∑ ω (2^(−ξ x) − 2^(−ξ c)).
+  `Births.total_iff`, `Births.mean_iff` (`Trial/Power/BirthsNumbersLists.lean`);
+  `Births.critical_iff` (`Trial/Power/BirthsCritical.lean`).
 * *Definitions:* `WholeAgg.AxiomRatio`, `WholeAgg.raise`, `WholeAgg.AxiomUnit`
   (`SafeAgents/Power/WholeAggRule.lean`).
 
@@ -679,11 +680,11 @@ axioms are asked of these rules.
 
 * *Could also be meant:* The rules may differ from situation to situation, for example with a
   person’s age.
-* *In Lean, in part:* Examples in which the rules vary from hierarchy to hierarchy.
+* *In Lean, in part:* With own ζ and ω_H in each situation, “a goal is a path” already makes them
+  equal along every play. For the other numbers there are examples in which the rules vary from
+  hierarchy to hierarchy. `ownCounts_iff` (`Trial/Power/VersionsOwnNumbers.lean`);
   `WholeMetric.onlyBreaks_across`, `WholeMetric.onlyBreaks_samePower`
   (`Trial/Power/WholeMetricIndep.lean`).
-* *Open:* With own ζ and ω_H in each situation, “a goal is a path” already makes them equal along
-  every play.
 * *Definitions:* `TimeMetricAxioms`, `TimeMetric`, `Hierarchy.CountFollows`
   (`SafeAgents/Power/RandMetric.lean`).
 
@@ -851,12 +852,11 @@ power; lots among plans are allowed. One after the other: powers add up. A lot w
 before planning: a mean of the powers on one increasing scale. They say the same as in Section 1.
 
 * *Could also be meant:* Each of the four can be worded in other ways, as in Section 1.
-* *In Lean, in part:* Other means after a lot are there, each with its theorem.
-  `GoalFree.AxiomSeenLotBits` (`SafeAgents/GoalFree/Differences.lean`);
-  `GoalFree.AxiomSeenLotOptions` (`SafeAgents/GoalFree/Options.lean`); `GoalFree.AxiomSeenLotMean`
-  (`SafeAgents/GoalFree/Between.lean`).
-* *Open:* Compare single plans only, so that ‘lots among plans add nothing’ should follow from the
-  other axioms.
+* *In Lean:* Other means after a lot are there, each with its theorem. Comparing single plans only
+  leaves the same metrics each time: that lots among plans add nothing follows from the other
+  axioms. `GoalFree.goalFree_single_iff`, `GoalFree.klyubin_single_iff`
+  (`Trial/GoalFree/VersionsSinglePlans.lean`); `GoalFree.AxiomSeenLotBits`
+  (`SafeAgents/GoalFree/Differences.lean`).
 * *Definitions:* `GoalFree.AxiomUnsteered`, `GoalFree.AxiomMorePlans`,
   `GoalFree.AxiomOneAfterOther`, `GoalFree.AxiomSeenLot`, `GoalFree.AxiomsShared`,
   `GoalFree.Situation.andThen`, `GoalFree.lot` (`SafeAgents/GoalFree/Situations.lean`);
@@ -1066,11 +1066,11 @@ the probability 0, since `β_r` is finite.
 
 * *Could also be meant:* Only actions whose value is at least some level are taken, all with the
   same probability.
-* *In Lean, in part:* That no action below the level is taken is there as a condition, which rules
-  out continuity. `Constrained.HardPriority`, `Constrained.hardPriority_excl`
-  (`Trial/Rules/ConstrainedPriority.lean`); `powerForm_closed_iff`
+* *In Lean:* Without this demand, the axioms of Luce’s theorem leave exactly the rules that use only
+  the best class of values present, with fixed weights inside it. To take no action below a level
+  while there is another one is one case. `bestClass_iff` (`Trial/Rules/VersionsLuceForm.lean`);
+  `threshold_same` (`Trial/Rules/VersionsThreshold.lean`); `powerForm_closed_iff`
   (`Trial/Power/DecisionFormsClosed.lean`).
-* *Open:* Luce’s theorem without ‘every action keeps a chance’, with this rule as one case.
 * *Definitions:* `softRule` (`SafeAgents/Power/CompoundLevels.lean`); `Hierarchy.metricPi`
   (`SafeAgents/Power/CompoundMetric.lean`).
 
@@ -1384,8 +1384,11 @@ model. The laws ask that every move leads to later situations. This is not asked
 an order of the overseer: there a situation that is not later counts as not prevented.
 
 * *Could also be meant:* Situations may recur. For the proposed rule nothing is proved there yet.
-* *Open:* With finitely many situations that may recur, if time goes on, some behaviour fits the
-  proposed rule, as for the note’s rule, and in an example several fit even with fixed levels.
+* *In Lean:* With finitely many situations that may recur, if time goes on, some behaviour fits the
+  proposed rule, as for the note’s rule, and in an example three fit even with fixed levels. The
+  contribution to harm is then one that does not depend on the behaviour. `HierProposal.fits_exists`
+  (`Trial/Rules/VersionsEndlessExists.lean`); `HierProposal.three_fit`
+  (`Trial/Rules/VersionsEndlessThree.lean`).
 * *Definitions:* `Constrained.Proposal.Ok`, `Constrained.Proposal.after`
   (`SafeAgents/Rules/Proposal.lean`); `HierProposal.Ok` (`SafeAgents/Rules/HierProposal.lean`);
   `Constrained.nextLaw` (`SafeAgents/Rules/ReferenceRound.lean`); `OpenHier.Leads`
@@ -1515,11 +1518,13 @@ is charged with the rise of `W` to its greatest value over what people may do no
 
 * *Could also be meant:* People cannot see the action first, and the robot may draw lots. Then it
   can often promise less harm.
-* *In Lean, in part:* Each alone changes nothing, unseen without lots or lots that are seen.
-  `Constrained.Proposal.exists_answer` (`SafeAgents/Rules/ProposalWorstTree.lean`);
-  `OpenHier.worst_reached` (`SafeAgents/Rules/HierWorst.lean`).
-* *Open:* Both together promise the value of a zero-sum game in each situation, at most W, in an
-  example 1/2 and not 1.
+* *In Lean:* Each alone changes nothing, unseen without lots or lots that are seen. Both together
+  let the robot promise, in rounds, the value of a zero-sum game in each situation and nothing less;
+  it is at most W, in an example 1/2 and not 1. `Constrained.Proposal.hiddenHarm_least`
+  (`Trial/Rules/VersionsHidden.lean`); `Constrained.corridor_hidden`
+  (`Trial/Rules/VersionsCorridor.lean`); `OpenHier.worst_reached`
+  (`SafeAgents/Rules/HierWorst.lean`).
+* *Open:* The same on hierarchies.
 * *Definitions:* `OpenHier.worst`, `OpenHier.worstRise` (`SafeAgents/Rules/HierWorst.lean`);
   `OpenHier.atHarm` (`SafeAgents/Rules/HierRounds.lean`).
 
@@ -2058,8 +2063,11 @@ Lean has proved: whenever the set and what can be reached have a point in common
 knows all that has happened meets it.
 
 * *Could also be meant:* The value of each single play lies in the set, not only the mean.
-* *Open:* An aspiration can be met in every single play exactly if a backward recursion works that
-  asks each branch of chance, not just their mean, to stay inside.
+* *In Lean:* Some policy brings the total of every possible play into the set exactly if a backward
+  recursion works that asks each branch of chance, not just their mean, to stay inside; with a coin
+  this can fail although the mean is met. `Aspiration.mem_sure_iff_exists_policy`
+  (`Trial/Aspiration/VersionsSurePolicy.lean`); `Aspiration.CoinOrSafe.half_mean_not_sure`
+  (`Trial/Aspiration/VersionsSureMean.lean`).
 * *Definitions:* `Aspiration.AspRule`, `Aspiration.AspRule.value`, `Aspiration.AspRule.lin`,
   `Aspiration.AspRule.ofHistory` (`SafeAgents/Aspiration/Rule.lean`).
 
@@ -2068,8 +2076,10 @@ come. The new ones are chosen such that, on average, what the move brings plus t
 discounted, lies in the old one. So good luck in one branch may make up for bad luck in another one.
 
 * *Could also be meant:* Hand on the same aspiration to each branch.
-* *Open:* Handing each branch the same aspiration, less what the move brought, is the same as
-  meeting it in every single play; if a coin settles the result, it can fail.
+* *In Lean:* Handing each branch the old aspiration, less what the move brought, is the same as
+  meeting it in every single play, for every rule; if a coin settles the result, it can fail.
+  `Aspiration.AspRule.allPlaysIn_iff_handed`, `Aspiration.mem_sure_iff_sureRule`
+  (`Trial/Aspiration/VersionsSurePolicy.lean`).
 * *Definitions:* `Aspiration.SetSpec.DrawSplit`, `Aspiration.SetSpec.ActSplit`,
   `Aspiration.SetSpec.LandSplit` (`SafeAgents/Aspiration/SetValued.lean`);
   `Aspiration.AspRule.Splits` (`SafeAgents/Aspiration/Rule.lean`);
@@ -2144,9 +2154,11 @@ one with weight 1, since Lean sets `log 0 = 0`. So it costs less than one with a
 
 * *Could also be meant:* A perception with weight 0 costs infinitely much. Or: preferences are about
   states, not perceptions.
-* *Not in Lean:* Neither is there.
-* *Open:* The risk on states is the risk on perceptions plus the mean distance of the predicted and
-  the preferred law of the state given the perception.
+* *In Lean, in part:* For preferences about states the risk is the risk on perceptions plus the mean
+  distance of the predicted and the preferred law of the state given the perception, so it is never
+  smaller, and it can order two actions the other way round. An infinite cost for weight 0 is not
+  there. `Mind.riskStates_eq` (`Trial/Mind/VersionsRiskStates.lean`);
+  `Mind.ThreePlaces.order_reversed` (`Trial/Mind/VersionsRiskStatesCost.lean`).
 * *Definitions:* `Mind.riskWith`, `Mind.riskList` (`SafeAgents/Mind/Inference.lean`).
 
 **The cost of an action.** The risk of the predicted perception, plus the mean uncertainty of the
@@ -2246,8 +2258,11 @@ and in which cell it was chosen. Choosing an option is a step of its own and tak
 given who knows which option runs.
 
 * *Could also be meant:* An option may be broken off at any time for another one.
-* *Open:* If the player may change at any state to an option that is worth more there, no state
-  loses value; an example where the gain is strict and no policy of the coarse model has it.
+* *In Lean:* If the player may change at any state to an option that is worth at least as much
+  there, no state loses value. In an example every policy of the coarse model has at most 3/4, and
+  with a change on the way it is 7/8. `optionsValue_le_leaveEarly`
+  (`Trial/Levels/VersionsLeaveEarly.lean`); `HallDoors.leaveEarly_gain`
+  (`Trial/Levels/VersionsLeaveEarlyGain.lean`).
 * *Definitions:* `optionSig`, `EventGameForm.optionForm`, `MacroSpec.behaviour`, `Move.fineOf`
   (`SafeAgents/Levels/HierarchyOptions.lean`).
 
@@ -2462,9 +2477,11 @@ may have states that nothing real corresponds to.
 
 * *Could also be meant:* A real state may correspond to several states of the model, each with a
   chance.
-* *In Lean, in part:* Read with the two roles exchanged, this theorem says that values agree in the
-  mean. `ModelFamily.ConsistentMean.value_eq` (`Trial/Levels/FamilyMean.lean`).
-* *Open:* An example that no map fits, as the model tosses a coin before reality does.
+* *In Lean:* If each real state stands for a law on model states that the moves carry along, values
+  under given behaviour agree in the mean. A model that tosses a coin before reality does is read
+  so, but by no map that keeps what the ends are worth. `ReadsAsLaw.linValue_eq`
+  (`Trial/Analyst/VersionsLawReading.lean`); `EarlyCoin.no_map_fits`
+  (`Trial/Analyst/VersionsLawReadingEx.lean`).
 * *Definitions:* `InterpMap`, `InterpMap.move` (`SafeAgents/Analyst/Interp.lean`).
 
 **When a model fits exactly.** What the model draws at the image of a state is the image of what

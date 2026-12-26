@@ -365,6 +365,15 @@ recursion of the micro model lie in its feasibility sets, so an aspiration that 
 of the start is met in the micro model (`MacroSound.guarantee`). The macro sets are given; no macro
 model is in the statement. Open: this condition derived from a relation between the two models.
 
+*Met in every play (26 December 2026).* The aspiration of this step is met on average. A stricter
+version asks that the total of every possible play lies in the set. Some policy does this exactly if
+a backward recursion works that asks each branch of chance, not only their mean, to stay inside
+(`mem_sure_iff_exists_policy`), and drawing lots does not help (`mem_sure_iff_exists_pure_policy`).
+It is the same as to hand every branch the old aspiration, less what the move brought
+(`AspRule.allPlaysIn_iff_handed`, `mem_sure_iff_sureRule`). If a coin settles the result, the mean
+can be met and this version not (`CoinOrSafe.half_mean_not_sure`;
+`Trial/Aspiration/VersionsSure*.lean` **[Lean]**).
+
 Choices to revisit (easy to reverse): the data of the recursion as one record `SetSpec`; the
 value below the rank is `∅` for sets and `[]` for lists (never read under the rank law); the
 draw splits are stated at states that are not terminal only; `AspRule.Splits` joins the act and

@@ -186,6 +186,13 @@ with one exponent `ζ ≠ 0` for all players, so an example must have such an ex
 `1 + ∑ v_state^(−1) κ² V(y)`, in which the weight of an action plays no role; for "likelier" it is
 `1 + ∑ v² κ^(−1) V(y)`, the case `ζ = −1` (`WholeMetric.exists_countRival` **[Lean]**).
 
+*Own numbers in each situation.* Let each situation have a count of its own that meets the axioms of
+this section, and let the axiom "flat" hold across a step from a situation to the next one. Then `ζ`
+and `ω_H` are the same in both, so along every play (`ownCounts_iff`, `ownNumbers_iff` **[Lean]**).
+No step leads from one person to another, so these axioms allow each person numbers of their own
+(`ownNumbers_free` **[Lean]**; both in `Trial/Power/VersionsOwnNumbers.lean`, for a relation "comes
+next" between situations; hand-overs between models are not treated).
+
 ## 4. The axioms on the power of one player
 
 | Axiom | In words | A power that breaks only this one **[Lean]** |
@@ -288,6 +295,21 @@ its mass, by the mean of `e^(−t)` or by the chance of no wait at all. Two do n
   (`likelier_needed_sameMass`). Without the axiom that halving a chance costs one bit, the count in
   which chance plays no role is one (`likelier_needed_alone`).
 
+**Two weaker versions of the list.** Both are for one move of a process, with durations in any
+ordered commutative monoid **[Lean]**.
+
+* *More is only never worse.* (L4) asks that more power is strictly more. If it asks only that more
+  power is no less, then the possible ends of a move without duration are summed up by an
+  exponential mean of either sign, the plain mean, the worst end or the best end, and by nothing
+  else (`isWeakEquiv_iff`, `weakChance_iff`). With durations, the rules are exactly the pairs of
+  such a mean and an effect of time that go together (`lowAxiomsWeak_iff`). For the worst and the
+  best end the axioms leave the effect of time open (`IsPull`, `lowAxiomsWeak_of_ends`): the later
+  value may, for example, move towards the present power by at most `k` per unit of time
+  (`pullBy_noComp`). (`Trial/Power/VersionsWeakMono*.lean`.)
+* *Without (L6).* Exactly the same formula remains with any real `η`, where `η = 0` stands for
+  discounted sums of power, `(1 − e^(−ω_r D)) P + e^(−ω_r D) L`, on average (`lowAxiomsFree_iff`;
+  with a free unit, (L5′), `lowAxiomsUnitFree_iff`). (`Trial/Power/VersionsNoCompensation*.lean`.)
+
 ### 6.1 Which human lives which life
 
 A player stands for `ω_h` humans, who act as one and fare alike. "It does not matter which human
@@ -334,6 +356,49 @@ total of all humans who live at some time, with a power `z₀ ≥ 0` for those w
   changes no comparison; there is a constant critical level (`not_level`).
 * With a critical level, no death raises the value exactly if `c = 0`, and there is no repugnant
   conclusion above a level `b ≥ 0` exactly if `c > b`.
+
+*Which of them the axioms leave.* Separability, (P2), says that a further player changes no
+comparison of two groups. It also compares groups with different numbers of humans. Let it be asked
+only for two groups with the same number. Then (P1), (P3), (P4) and this form of (P2) hold exactly
+for
+
+`P = −(1/ξ) log₂ (∑_h ω_h 2^(−ξ I_h) / u(N))`, `N = ∑_h ω_h`,
+
+with some `ξ > 0` and any function `u > 0` of the number `N` of humans (`Births.numbers_iff`,
+`Trial/Power/BirthsNumbers.lean`). So how powers are summed up does not depend on births and deaths;
+they decide only by which number the sum is divided. The metric determines `ξ` and `u`
+(`HasDivisor.unique`). Each further axiom is a condition on `u` alone, and each line is an
+equivalence (`BirthsNumbersTable.lean`, `BirthsNumbersLists.lean`):
+
+| Axiom | What it asks of `u` | Theorem |
+|---|---|---|
+| (P2) for all groups | `u` is constant | `separable_iff` |
+| (P5): one human has the power of all that is their own | `u(1) = 1` | `unit_iff` |
+| a group in which all have the same power has this power | `u(N) = N` | `equals_iff` |
+| only the shares of the numbers count | `u(N) = u(1)·N` | `shares_iff` |
+| two groups that are equally good are as good together | `u(N) = u(1)·N` | `join_iff` |
+| humans who are born with the power that the group has change nothing | `u(N) = N + c` for some `c ≥ 0` | `present_iff` |
+| humans who are born with at least this power never lower the value | `u(N) − N` never falls | `presentUp_iff` |
+| humans who are born with at most this power never raise the value | `u(N) − N` never rises | `presentDown_iff` |
+| of two groups in which all have the same power `x`, the larger is at least as good | `u(N)/N` never falls | `moreEquals_iff` |
+| no birth raises the value | `u` never rises | `birthsNoGain_iff` |
+| no repugnant conclusion | `u(N)/N` is bounded from some `N` on | `noRepugnant_iff` |
+| from some power on, a birth never lowers the value | impossible | `not_addition` |
+
+The total is `u = 1`, so the list with (P2) for all groups and (P5) has it alone (`total_iff`). The
+mean is `u(N) = N`: the list with the third line has it alone (`mean_iff`), and so has the one with
+the fifth line and (P5) (`mean_iff_join`). For groups with the same number of humans the formula
+without (P4) is the same with any real `ξ`, plus a function of `N` (`equalNumbers_iff`). Behind this
+stands a theorem on means over groups of people, without an axiom on continuity (`isMean_iff`,
+`BirthsMeansForm.lean`).
+
+A critical level breaks (P3), so it is characterised as a ranking of groups. Let the axioms, read as
+statements on rankings, hold for groups with the same number of humans. Then each group is as good
+as a group of equally many humans who all have its mean (`rankEqual_iff`), and what is open is only
+how groups of equals with different numbers compare. If there is also a power `c ≥ 0` such that one
+more human with this power never changes the rank, and no compensation, the ranking is the one by
+`∑_h ω_h (2^(−ξ I_h) − 2^(−ξ c))`, where less ranks higher, for some `ξ > 0` (`critical_iff`), and `c`
+is determined (`critical_unique`, `BirthsCritical.lean`).
 
 *Over time*, for `ξ, η > 0`, there are three rules for the sum inside `L`: (A) all humans, (B) those
 who live where the sum is taken, (C) those who live where `L` is evaluated, at all later situations.
@@ -439,9 +504,10 @@ questions for the rule of `notes/proposed-rule.md`.
   limits.
 * Where situations recur: which of several consistent policies the robot's rule is to mean (Section
   7.1).
-* Births and deaths, beyond Section 6: the mean, the critical level and the rules (A) and (C) are
-  compared, but not characterised by lists of axioms; the powers in the counterexamples are given,
-  not computed from goals. On a hierarchy every player counts in every situation and for the same
-  number of humans, so a group that grows or shrinks has to be split into several players.
+* Births and deaths, beyond Section 6: the versions at one moment are characterised by lists of
+  axioms, but the rules (A), (B) and (C) over time are only compared; the powers in the
+  counterexamples are given, not computed from goals. On a hierarchy every player counts in every
+  situation and for the same number of humans, so a group that grows or shrinks has to be split into
+  several players.
 * The robot's rule is not part of the list (`notes/phase-b-decision-rules.md`,
   `notes/constrained-rules.md`).

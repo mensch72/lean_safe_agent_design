@@ -117,6 +117,16 @@ The scale `φ` of the fourth axiom is not given: the axiom says that one exists,
 situations and lots. The one bit of the fifth axiom is the unit; `AxiomLotLoss` asks only that the
 loss is the same for all pairs of situations, and greater than 0.
 
+*Single plans only.* The second axiom also compares menus in which a plan is a lot among plans of
+the other menu. If it is asked only where one menu has every plan of the other (`AxiomSinglePlans`),
+it says less (`singlePlans_weaker`). In the lists of this note nothing changes: together with the
+other axioms it leaves exactly the same metrics, for this list (`goalFree_single_iff`), for
+Klyubin's empowerment and its regularised version (`klyubin_single_iff`, `regAxioms_single_iff`),
+for the family of Section 9 (`family_single_iff`), for random times and plans that may fail
+(`prospectShared_iff_single`) and for the complete metric on hierarchies (`hier_single_iff_unique`).
+A lot among plans can be drawn first and its result then be forgotten, and the first axiom says that
+this does not raise power. (`Trial/GoalFree/VersionsSinglePlans*.lean` **[Lean]**.)
+
 Three properties follow and are therefore not on the list:
 
 * One sure outcome of volume 1 that comes at once gives the power 0 (`AxiomSureWorld`; from 1 to 3).

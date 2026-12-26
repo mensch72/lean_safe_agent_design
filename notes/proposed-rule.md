@@ -176,6 +176,25 @@ person who decides at the same time; a wrong guess is a harm. The action has the
 robot that knew the person's way would guess right; but nobody can make use of that. The risk is
 charged to the guess.
 
+*Lots that people do not see* **[Lean]**, in rounds. Let the humans not see the robot's present
+action, and let the robot draw lots. Then it can promise, from each state on, the value of a
+zero-sum game that is played backwards from the end, and nothing less (`Proposal.hiddenHarm_least`,
+`Trial/Rules/VersionsHidden.lean`). This number is at most `W(s)` (`hiddenHarm_le_worstHarm`); in
+example (b) it is 1/2, and `W` is 1 (`corridor_hidden`, `corridor_worst`). A charge then belongs to
+the lots and not to a single action: in example (b) every charge for single actions that bounds the
+chance of harm costs every policy at least 1/2 (`corridor_no_charge`), while a charge on the lots is
+0 for the fair one (`corridor_fair`).
+
+*What the overseer can do* **[Lean]**. The number `q` behind `M(s)` is computed backwards, with the
+best order at each state. It is the greatest chance, over all behaviours of the overseer that may
+order at random and read all that has happened, but not the robot's present action, that the play
+ends outside the set (`Proposal.canPrevent_isGreatest`, `Trial/Rules/OverseerPlansRound.lean`; on a
+hierarchy `HierProposal.canPrevent_isGreatest`, `Trial/Rules/OverseerPlans.lean`). An overseer who
+sees the present action before they order can prevent at least as much, and in an example more, 1
+and not 1/2 (`canPreventSeen_isGreatest`, `capability_seen`, `capability_unseen`). On a hierarchy
+the statement needs that the forecasts for moves under an order are probabilities
+(`HierProposal.OrdersOk`); the laws of a hierarchy do not contain this (`ok_ordered`).
+
 The theorems above on exactly one behaviour hold with each of the six readings of `ρ`: with every
 reading that does not depend on the robot's policy (`const_exactly_one`, `own_const_exactly_one`
 **[Lean]**), and with reading 2, which depends on it.
@@ -399,6 +418,23 @@ If the humans behave as the robot predicts, the four variants agree, and each is
 contributions in reading 1 (`HierProposal.predicted_degree`). The mean of this sum is exactly the
 avoidable part of the chance of harm: `P_s(harm) = V(s) + E Σ_t ρ(s_t, a_t)` for every behaviour of
 the robot (`HierProposal.harmChance_eq_sum`, `Trial/Rules/HierSum.lean`).
+
+**Situations that recur** **[Lean]** (`Trial/Rules/VersionsEndless*.lean`). So far every play ends.
+Now let a play come back to a situation it has been in, as in Section 7.1 of
+`notes/weighted-metric.md`. The rule is then an equation for a policy: the score reads values that
+belong to this policy itself (`HierProposal.FitsOn`). Let the play stay in a finite set of
+situations, let time go on in the moves, in the forecasts and on the principal's way to their goal,
+let every weighted number of goals be finite, and let the contribution to harm be one that does not
+depend on the policy (`HierProposal.Recurs`). Then some policy fits (`fits_exists`), and it gives
+every action a positive probability. There may be several: with fixed levels, only the restraint for
+long-term power switched on and `β > η`, three policies fit in an example (`three_fit`); this is the
+example for the note's rule, since a fixed level that no action reaches turns the restraint into
+this rule (`fits_iff_steady`).
+
+One quantity needs care there. The chance that the overseer keeps the play out of a cell for good
+has no discount. As a function of the policy it is continuous as long as every action keeps a chance
+(`StayGame.stay_continuous`), and it can jump where an action loses its last chance (`leak_jump`).
+The rule gives every action a chance, so a policy that fits exists all the same.
 
 ## 9. Several harms, several overseers, several principals
 
@@ -750,9 +786,9 @@ two ways the level depends on the path, so the state has to hold it **[by hand]*
   6); they stand side by side, too.
 * **[open]** Several harms with the readings that ask what the humans may do; on a hierarchy of
   models the axioms for several harms, and overseers of whom one is enough or who act together.
-  Several principals: what a person can gain by exaggerating over a whole play. Situations that
-  recur: for the rule of the published note some policy is consistent there, and there may be
-  several (`notes/weighted-metric.md`, Section 7.1); for the rule of this note the question is open.
+  Several principals: what a person can gain by exaggerating over a whole play. Lots that people do
+  not see, on a hierarchy. Where situations recur (Section 8), a reading of the contribution to harm
+  that depends on the policy, and a sentence that picks one of several behaviours that fit.
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set

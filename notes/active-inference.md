@@ -444,6 +444,14 @@ needed list forms in a semiring with `Inv`), the size of the five-rule evaluatio
    reference; the soft rule gives 38/17 and 4, and its first law is irrational.
 8. Findings 3, 4 and 6 of the earlier version (the logarithm in the kernel; risk and entropy are
    not linear; classical and sophisticated EFE differ, 3 against 4) hold unchanged.
+9. **Preferences about states** (26 December 2026). Here the agent prefers perceptions. If it
+   prefers states, the risk is the risk on perceptions plus the mean distance of the predicted and
+   the preferred law of the state given the perception (`Mind.riskStates_eq`), so it is never
+   smaller, and both are equal exactly if these two laws agree for every perception that can occur
+   (`Mind.riskObs_le_riskStates`, `Mind.riskObs_eq_riskStates_iff`). The two versions can order two
+   actions the other way round (`Mind.ThreePlaces.order_reversed`). Assumed: the preferred law gives
+   a positive weight to every state that can occur (`Trial/Mind/VersionsRiskStates*.lean`
+   **[Lean]**).
 
 ---
 

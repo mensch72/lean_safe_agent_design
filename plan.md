@@ -5313,7 +5313,10 @@ user's choice among the candidates. Until then a formula appears here only as a 
   edge after which nothing comes, long-term power `∞`, is included, with no further number
   (`metricAxiomsTop_iff_unique`, `Trial/Power/WholeMetricTop.lean`). Births and deaths: four
   versions at one moment and three rules over time stand side by side with verdict tables
-  (`Trial/Power/Births*.lean`; the note, Section 6). Waits with any law, exponential clocks included
+  (`Trial/Power/Births*.lean`; the note, Section 6). At one moment the axioms that do not compare
+  different numbers of humans leave exactly one function of this number, by which the sum over
+  humans is divided, and each further axiom on births is a condition on this function
+  (`Births.numbers_iff`; for the critical level `Births.critical_iff`). Waits with any law, exponential clocks included
   (`RandTime`): the theorem holds there too, again for exactly one choice of the six numbers
   (`timeMetricAxioms_iff_unique`, `Power/Rand*.lean` in `SafeAgents/` and `Trial/`); of its 28
   conditions, (L2) counted by its clauses, three follow from the others there, and each of the other
@@ -5326,7 +5329,8 @@ user's choice among the candidates. Until then a formula appears here only as a 
   situations recur: some policy is consistent with it, and there may be several (`steady_exists`,
   `EndlessExample.steady_iff`, `Rules/EndlessRule*.lean` in `SafeAgents/` and `Trial/`; the note,
   Section 7.1). Left: landings with infinitely many values, and models that are uncertain among
-  several.
+  several; lists of axioms for the rules on births and deaths over time. Weaker versions of single
+  axioms and what they leave: `Trial/Power/Versions*.lean`, `Trial/GoalFree/Versions*.lean`.
 - 3.13 The pool of candidate axioms (added 25 December 2026, on the user's question; ruling 120).
   Further axioms from the literature on social choice, on time and risk, on freedom of choice and on
   information, stated in Lean (those that add up over humans for players that stand for several

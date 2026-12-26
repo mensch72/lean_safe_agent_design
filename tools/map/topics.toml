@@ -29,9 +29,9 @@ name = "Axioms on the count of one person"
 notes = ["weighted-metric"]
 ask = "Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints?"
 main = []
-also = ["SafeAgents.timeCount_iff", "SafeAgents.countAxioms_iff"]
+also = ["SafeAgents.timeCount_iff", "SafeAgents.countAxioms_iff", "SafeAgents.ownNumbers_iff"]
 order = "`RandCount` and `RandCountIff` first: the time of arrival may have any law. The files `WholeCount…` treat sure durations, the special case; `WholeCountIndep`, `…Rivals`, `RandNeeded…` show which axioms are needed."
-modules = ["Power/WholeCount*", "Power/RandCount*", "Power/RandTime", "Power/RandDisc", "Power/RandCells", "Power/RandNeeded*"]
+modules = ["Power/WholeCount*", "Power/RandCount*", "Power/RandTime", "Power/RandDisc", "Power/RandCells", "Power/RandNeeded*", "Power/VersionsOwnNumbers"]
 
 [[topic]]
 part = "The metric of the published note"
@@ -39,9 +39,9 @@ name = "Axioms on the power of all and on long-term power"
 notes = ["weighted-metric"]
 ask = "Which axioms force the aggregate over people with their numbers, and the discounted sum over time?"
 main = []
-also = ["SafeAgents.WholeAgg.aggHierAxioms_iff", "SafeAgents.WholeLow.lowRand_iff"]
+also = ["SafeAgents.WholeAgg.aggHierAxioms_iff", "SafeAgents.WholeLow.lowRand_iff", "SafeAgents.WholeLow.lowAxiomsFree_iff", "SafeAgents.WholeLow.isWeakEquiv_iff"]
 order = "`WholeAggRule` and `WholeLowRule` state the axioms; `RandLow` admits random durations. `WholeLowTop…` admits the value `∞` at the edge."
-modules = ["Power/WholeAgg*", "Power/WholeLow*", "Power/RandLow"]
+modules = ["Power/WholeAgg*", "Power/WholeLow*", "Power/RandLow", "Power/Versions(TwoEnds|WeakMono*|NoCompensation*)"]
 
 [[topic]]
 part = "The metric of the published note"
@@ -68,8 +68,8 @@ name = "Births, deaths, and which human lives which life"
 notes = ["entities", "axiom-pool"]
 ask = "Who is counted if people are born or die, and does it matter which human lives which life?"
 main = []
-also = ["SafeAgents.Births.RanksBy.noSadistic_iff", "SafeAgents.Lives.aggOf_swap_iff"]
-order = "`BirthsMoment` (one moment), `BirthsTime` (over time), `BirthsTimeHier` (on hierarchies); `Newborn` and `GeneralBirths` state further axioms on who is counted; `WeightedLives` for players that stand for several humans."
+also = ["SafeAgents.Births.numbers_iff", "SafeAgents.Births.mean_iff", "SafeAgents.Births.critical_iff", "SafeAgents.Births.RanksBy.noSadistic_iff", "SafeAgents.Lives.aggOf_swap_iff"]
+order = "`BirthsMoment` (one moment), `BirthsNumbers` (what the axioms without births leave open), `BirthsNumbersTable`, `BirthsCritical`; `BirthsTime` (over time), `BirthsTimeHier` (on hierarchies); `Newborn` and `GeneralBirths` state further axioms on who is counted; `WeightedLives` for players that stand for several humans."
 modules = ["Power/Births*", "Power/WeightedLives*", "AxiomPool/Newborn", "AxiomPool/GeneralBirths"]
 
 [[topic]]
@@ -79,7 +79,7 @@ notes = ["goal-free"]
 ask = "Which axioms that name no goal leave exactly the individual power of the note?"
 main = ["SafeAgents.GoalFree.goalFree_iff"]
 order = "`Situations` states the five axioms, `Unique` has the theorem. `Needed` and `NeededPlans` show which axioms are needed; `Differences` has axioms on which this metric and Klyubin's empowerment part."
-modules = ["GoalFree/Situations*", "GoalFree/Complete", "GoalFree/Own", "GoalFree/Unique*", "GoalFree/Differences", "GoalFree/Needed*", "GoalFree/Options*", "GoalFree/OnePlan"]
+modules = ["GoalFree/Situations*", "GoalFree/Complete", "GoalFree/Own", "GoalFree/Unique*", "GoalFree/Differences", "GoalFree/Needed*", "GoalFree/Options*", "GoalFree/OnePlan", "GoalFree/VersionsSinglePlans"]
 
 [[topic]]
 part = "Power without goals"
@@ -114,9 +114,9 @@ name = "Random times, plans that may fail, any number of plans"
 notes = ["goal-free"]
 ask = "Do the characterisations hold where outcomes come at random times or not at all?"
 main = []
-also = ["SafeAgents.GoalFree.prospectAxioms_existsUnique", "SafeAgents.GoalFree.prospectOptionAxioms_existsUnique"]
+also = ["SafeAgents.GoalFree.prospectAxioms_existsUnique", "SafeAgents.GoalFree.prospectOptionAxioms_existsUnique", "SafeAgents.GoalFree.prospectShared_iff_single"]
 order = "`Prospects` contains the situations with sure delays as a special case; `ProspectsUnique` has the characterisation, `ProspectsFamily…` the one of the whole family."
-modules = ["GoalFree/Prospects*"]
+modules = ["GoalFree/Prospects*", "GoalFree/VersionsSampling", "GoalFree/VersionsSinglePlansRandom"]
 
 [[topic]]
 part = "Power without goals"
@@ -135,7 +135,7 @@ notes = ["goal-free", "hierarchy-metric"]
 ask = "Do axioms that name no goal leave exactly the complete metric of the note, on every hierarchy?"
 main = ["SafeAgents.hier_iff_unique"]
 order = "`People` (several persons), `HierOutlook` (what a person has before them in a hierarchy), `HierComplete` (the theorem)."
-modules = ["GoalFree/People*", "GoalFree/Veil", "GoalFree/Outlook", "GoalFree/Hier*", "GoalFree/CommonLot"]
+modules = ["GoalFree/People*", "GoalFree/Veil", "GoalFree/Outlook", "GoalFree/Hier*", "GoalFree/CommonLot", "GoalFree/VersionsSinglePlansWhole"]
 
 [[topic]]
 part = "A pool of candidate axioms"
@@ -170,8 +170,9 @@ name = "Families of rules, from axioms"
 notes = ["constrained-rules"]
 ask = "Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability?"
 main = ["SafeAgents.Constrained.severalForm_iff_unique"]
+also = ["SafeAgents.bestClass_iff"]
 order = "`ConstrainedFamily` (what is read at one state), `SeveralForm` (several constraints at once), `SeveralFormIff` (the theorem); `PlayBounds` goes from one choice to a whole play."
-modules = ["Rules/LinearOn", "Rules/PlayBounds", "Rules/Several*", "Rules/Constrained(Axioms|Facts|Family|Form*|Guarantee|Numbers|Priority|Shape)"]
+modules = ["Rules/LinearOn", "Rules/PlayBounds", "Rules/Several*", "Rules/Constrained(Axioms|Facts|Family|Form*|Guarantee|Numbers|Priority|Shape)", "Rules/VersionsLuce*", "Rules/VersionsThreshold"]
 
 [[topic]]
 part = "Rules of the robot"
@@ -189,8 +190,9 @@ name = "The proposed rule, in rounds"
 notes = ["proposed-rule"]
 ask = "Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee?"
 main = ["SafeAgents.Constrained.obeys_exactly_one", "SafeAgents.Constrained.Proposal.Held.play_all"]
+also = ["SafeAgents.Constrained.Proposal.hiddenHarm_least", "SafeAgents.Constrained.Proposal.canPrevent_isGreatest"]
 order = "`Proposal` (the rule), `ProposalExists`, `ProposalBounds`. `ProposalHarm`, `ProposalKnown`, `ProposalWorst` and `Proposal…Degree` treat the six readings of the contribution to harm; `ProposalExample…` is one worked example."
-modules = ["Rules/Proposal(|Bounds*|Brouwer|Cont|Degree*|Example*|Exists|Harm*|Known*|Local|OneChoice|Pick|Range|Refs|Strict|Tree*|Worst*)"]
+modules = ["Rules/Proposal(|Bounds*|Brouwer|Cont|Degree*|Example*|Exists|Harm*|Known*|Local|OneChoice|Pick|Range|Refs|Strict|Tree*|Worst*)", "Rules/OverseerPlansRound", "Rules/VersionsHidden*", "Rules/VersionsGame", "Rules/VersionsCorridor"]
 
 [[topic]]
 part = "Rules of the robot"
@@ -218,17 +220,19 @@ name = "The rules on hierarchies of models"
 notes = ["proposed-rule", "weighted-metric"]
 ask = "The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee?"
 main = ["SafeAgents.OpenHier.consistent_exactly_one", "SafeAgents.HierProposal.obeys_exactly_one", "SafeAgents.HierProposal.play_all", "SafeAgents.OpenHier.worst_degree"]
+also = ["SafeAgents.HierProposal.canPrevent_isGreatest"]
 order = "`HierBack` (values computed backwards), `HierRule` (the note's rule), `HierProposal` (the proposed rule), `HierPlay` (a whole play), `HierDegree` (degrees of responsibility). `HierRounds` reads a hierarchy as a model in rounds, so results on rounds can be used."
-modules = ["Rules/Hier*", "Rules/StepRule"]
+modules = ["Rules/Hier*", "Rules/StepRule", "Rules/OverseerPlans(|Example)"]
 
 [[topic]]
 part = "Rules of the robot"
-name = "The note's rule where situations recur"
+name = "The note's rule and the proposed rule where situations recur"
 notes = ["weighted-metric"]
 ask = "Does some behaviour fit its own consequences where a play may never end, and is it the only one?"
 main = ["SafeAgents.OpenHier.steady_exists"]
+also = ["SafeAgents.HierProposal.fits_exists", "SafeAgents.HierProposal.three_fit"]
 order = "`EndlessRule`, `EndlessRuleExists`, `EndlessRuleOne` (when there is exactly one), `EndlessRuleThree` (when there may be three)."
-modules = ["Rules/Endless*"]
+modules = ["Rules/Endless*", "Rules/VersionsEndless*", "Rules/VersionsStay*", "Rules/VersionsSoft"]
 
 [[topic]]
 part = "Rules of the robot"
@@ -236,6 +240,7 @@ name = "Aspirations instead of maximisation"
 notes = ["aspiration"]
 ask = "Can a robot meet an aspiration, a set of acceptable values, without maximising anything?"
 main = ["SafeAgents.Aspiration.guarantee", "SafeAgents.Aspiration.exists_rule_of_sourceDetermined"]
+also = ["SafeAgents.Aspiration.mem_sure_iff_exists_policy"]
 order = "`Rule`, `RuleGuarantee`; `SetValued` for several goals at once."
 modules = ["Aspiration/*", "Mind/SatisficeMacro"]
 
@@ -382,8 +387,9 @@ name = "Active inference, and how to be satisfied with enough"
 notes = ["active-inference", "aspiration"]
 ask = "How do the forms of the expected free energy compare, and what does a rule guarantee that stops at enough?"
 main = ["SafeAgents.Mind.bayes_believesSuccessors", "SafeAgents.Mind.classicalEFE_le_sum_cost"]
+also = ["SafeAgents.Mind.riskStates_eq"]
 order = "`Inference`, `InferenceReal…`, `Satisfice`."
-modules = ["Mind/Inference*", "Mind/Satisfice(|Ex|Length|Totals)"]
+modules = ["Mind/Inference*", "Mind/Satisfice(|Ex|Length|Totals)", "Mind/VersionsRiskStates*"]
 
 [[topic]]
 part = "Hierarchies of models"
@@ -391,8 +397,9 @@ name = "Two-level models and options"
 notes = ["two-level-models"]
 ask = "When is a coarse model exact for policies over options of the fine one?"
 main = ["SafeAgents.BldgExample.mixed_exact", "SafeAgents.linValueRepl_macro_mean"]
+also = ["SafeAgents.optionsValue_le_leaveEarly"]
 order = "`Hierarchy`, `HierarchyOptions`, `HierarchyOptionsMean`."
-modules = ["Levels/Hierarchy*"]
+modules = ["Levels/Hierarchy*", "Levels/VersionsLeaveEarly*"]
 
 [[topic]]
 part = "Hierarchies of models"

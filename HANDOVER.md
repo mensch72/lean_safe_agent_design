@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 14:33 UTC)
+## Resume here (26 December 2026, 14:41 UTC)
 
-- **State.** `main` is at merge batch 76 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 77 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,34 +16,22 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running** (since 13:44 UTC): three helpers in the main session on other versions of the
-  definitions behind the main theorems, with a brief each (private folder
-  `drafts/briefs-2026-12-26/`: `common.md`, `versions-A.md` for the power metrics, `versions-B.md`
-  for the rules of the robot, `versions-C.md` for aspirations, beliefs, coarse and wrong models).
-  They write new files `Versions*.lean` in `Trial/` and keep copies, progress and reports in the
-  private folders `drafts/task-versions-a/`, `-b/`, `-c/`. The main session writes
-  `Trial/Rules/OverseerPlans.lean`, `OverseerPlansExample.lean` and `OverseerPlansRound.lean` (not
-  merged yet): the overseer's capability to prevent a cell is the greatest chance over all
-  strategies of the overseer, in rounds and on hierarchies, with the law that hierarchies need for
-  it. The user's ruling 123 (26 December): "only ask me decisions that cause lock ins. remember, we
-  don't settle on any candidates, just characterize them and might recommend some in papers". By
-  14:33 UTC all three have reported (items 1 to 4, 1 to 3 and 1 to 4 of the briefs proved; 11, 18
-  and 11 files); the items that are left go to fresh helpers, which are running (private folders
-  `drafts/task-versions-a2/`, `-b2/`, `-c2/`). **Batch 77 is in preparation** in the checkout of the
-  main session: these 40 files and ten of its own (`Trial/Rules/OverseerPlans*.lean` and the seven
-  on births), with their registers and notes. The main session itself has written, checked and not
-  yet merged seven files on births and deaths,
-  `Trial/Power/Births{Means,MeansScale,MeansForm,Numbers,NumbersTable,NumbersLists,Critical}.lean`:
-  the axioms that say nothing on groups of different sizes leave exactly one function of the number
-  of humans, a divisor `u(N)` (`numbers_iff`); what each axiom on births asks of it, with lists for
-  the total and the mean; and the versions with a critical level by axioms on a ranking
-  (`critical_iff`). Next there: the rules over time.
-- **Next, in this order.** (1) Merge batch 77 (above; the steps are in the private guide
-  `drafts/merge-tools/README.md`); then, when the fresh helpers have ended, their files as batch 78,
-  and once no helper is running the last explanations of arguments (`args.py` in the private folder
-  `drafts/merge-tools/scratch/`). (2) The open points of `notes/proposed-rule.md`, Section 10, and
-  of `notes/weighted-metric.md`, Section 8. (3) The private paper draft: the remaining points of its
-  internal review.
+- **Running**: three helpers in the main session on the statements that are left about other
+  versions of the definitions behind the main theorems, with the briefs of the private folder
+  `drafts/briefs-2026-12-26/` (`common.md`; items 5 to 7 of `versions-A.md` and `versions-C.md`,
+  items 4 to 6 of `versions-B.md`). They write new files `Versions*.lean` in `Trial/` and keep
+  copies, progress and reports in the private folders `drafts/task-versions-a2/`, `-b2/`, `-c2/`.
+  The first round of all three is merged (batch 77). The user's ruling 123 (26 December): "only ask
+  me decisions that cause lock ins. remember, we don't settle on any candidates, just characterize
+  them and might recommend some in papers".
+- **Next, in this order.** (1) New dump and `MAP.md` after batch 77, then the private site with the
+  texts of `notes/readings.md`. (2) Births and deaths over time: lists of axioms for the rules (A),
+  (B), (C) of `notes/weighted-metric.md`, Section 6.1. (3) When the helpers have ended: read their
+  statements against `notes/readings.md` and merge their files as batch 78 (the steps are in the
+  private guide `drafts/merge-tools/README.md`); once no helper is running, the last explanations of
+  arguments (`args.py` in the private folder `drafts/merge-tools/scratch/`). (4) The open points of
+  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8. (5) The
+  private paper draft: the remaining points of its internal review.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -73,7 +61,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 76 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 77 below. (The entries before
   batch 70 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 70 (26 December, GATE-OK at 08:17 UTC): the rule with several principals, in three
   versions.** At one choice: one sum of all values, the worst off first (the mean over persons of
@@ -152,6 +140,21 @@ step, is in `HISTORY.md`.
   `notes/proposed-rule.md`, Section 9.5. Two definitions of the library that stood there twice are
   one each now, with their lemmas (`evW`, `ticks`), and `MAP.md` says of the other pairs with the
   same words why there are two.
+- **Merge batch 77 (26 December, GATE-OK at 14:41 UTC): births and deaths by axioms, and other
+  versions of the definitions behind the main theorems.** 50 new files in `Trial/`, no Lean file
+  changed. *Births and deaths at one moment* (`Trial/Power/BirthsMeans*.lean`,
+  `BirthsNumbers*.lean`, `BirthsCritical.lean`): the axioms that do not compare different numbers of
+  humans leave exactly the metric of the note divided inside by a function `u(N)` of the number of
+  humans (`Births.numbers_iff`); each further axiom on births is a condition on `u`; the total, the
+  mean and the versions with a critical level each have a list of axioms. *Power*: single plans in
+  the place of lots of plans leave the same metrics; what is left if more is only never worse, or
+  without the axiom on compensation; own numbers in each situation. *Rules of the robot*: the
+  overseer's capability is the best of all behaviours (`OverseerPlans*.lean`); the least harm that
+  can be promised if people do not see what the robot draws; some behaviour fits the proposed rule
+  where situations recur, and there may be three; the decision rules that may leave an action out.
+  *Aspirations, beliefs, options, models*: aspirations met in every play, preferences about states,
+  options that are left early, a law on model states in the place of one. `notes/readings.md` has
+  now 92 other versions in Lean, 57 in part, 10 not, and 55 open statements.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

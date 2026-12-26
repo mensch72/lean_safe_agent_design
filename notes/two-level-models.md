@@ -613,6 +613,12 @@ cell, it is proved on average over the weights of the cell, if every option ends
 the cells that it reaches (`CellsKept`; `linValueRepl_macro_mean`, `HierarchyOptionsMean.lean`). The
 two items below are the plan of 13 December.*
 
+*26 December 2026:* an option may also be left early. If the player changes, at any state on the
+way, to an option that is worth at least as much there, no state loses value
+(`optionsValue_le_leaveEarly`, `Trial/Levels/VersionsLeaveEarly.lean` **[Lean]**). In an example
+every policy of the coarse model has at most 3/4, and with a change on the way it is 7/8
+(`HallDoors.leaveEarly_gain`).
+
 - `macroForm_weight`. Not proved. The proof along the definitions needs two inductions on the
   rank that are not written: the landing marginal of `exitDurL` is `exitKernelL` (denotations),
   and the exit law of the weighted fine kernel is the image of the joint law of landing and

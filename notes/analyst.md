@@ -29,6 +29,14 @@ maps of models that need not be bijections (`moveLaw_toFinsupp_map`, `gac_map`, 
 `closeWith_map`). New are the structure, the two predicates, the path law along a map that forgets
 states, and linear metrics without the hypothesis that the ranks agree.
 
+*A law in the place of one state* **[Lean]** (`Trial/Analyst/VersionsLawReading.lean`). Each real
+state may also stand for a law on model states. If the moves carry these laws along (`ReadsAsLaw`),
+the value of the real state under given behaviour is the mean of the values of the model states
+(`ReadsAsLaw.linValue_eq`). A model that tosses a coin before reality does is read so, but by no map
+that keeps what the ends are worth (`EarlyCoin.no_map_fits`). This is about given behaviour only: a
+player who sees the coin early can do better in the model, 1 against 1/2 in the example
+(`EarlyCoin.best_bets`).
+
 ## 2. Misspecification
 
 **The number.** Per state, `misPre` is the total variation distance between the image of the law of
