@@ -90,7 +90,8 @@ expected value ends up in it. Here the state holds the level, and that guarantee
 | | with help (`Proposal.harmHelped`): `min_x E[Γ(s') ∣ s,a,x] − Γ(s)`, over what the humans may do | no |
 | | risk (`Proposal.harmRisk`): the greatest rise of `V` for one fixed way in which the humans may answer | no |
 | | negligence (`Proposal.harmNegligence`): the risk less the least risk of an action at `s` | no |
-| | for several harms: reading 1 one by one or together (Section 9) | no |
+| | for several harms: reading 1 one by one or together (Section 9.1) | no |
+| several overseers | five ways to charge for what they lose (Section 9.2) | no, if the levels do not |
 
 `V(s)` is the least probability of harm that the robot can still reach from `s`. `H(s)` is the
 probability of harm if the robot goes on with its rule. So reading 1 asks: how much of the chance to
@@ -394,9 +395,13 @@ contributions in reading 1 (`HierProposal.predicted_degree`). The mean of this s
 avoidable part of the chance of harm: `P_s(harm) = V(s) + E Σ_t ρ(s_t, a_t)` for every behaviour of
 the robot (`HierProposal.harmChance_eq_sum`, `Trial/Rules/HierSum.lean`).
 
-## 9. Several harms
+## 9. Several harms, several overseers
 
-Files: `Trial/Rules/Damage*.lean`, `Solo.lean`. The model is the one in rounds of Section 3.
+The model is the one in rounds of Section 3.
+
+### 9.1 Several harms
+
+Files: `Trial/Rules/Damage*.lean`, `Solo.lean`.
 
 The robot may be asked to avoid several harms. Harm `j` is a set of end states with a strength `β_j
 ≥ 0`. Let `V_j(s)` be the least probability of harm `j` that the robot can still reach. Two ways to
@@ -471,15 +476,81 @@ action keeps everything. Then **[Lean]**:
 **With reading 2** the two ways are the same rule (`given_same` **[Lean]**): given what the robot
 will do later, the two charges differ by a number that is the same for all actions.
 
+### 9.2 Several overseers
+
+Files: `Trial/Rules/Losses.lean`, `ProposalPlus.lean`, `Overseers*.lean`.
+
+Several humans `o` may be able to stop the robot. Let `M_o(s)` measure what overseer `o` cannot
+prevent alone, if everybody else acts as the model predicts (`Proposal.unpreventedBy`). An action
+changes these numbers by `x_o = E[M_o(s') ∣ s,a] − m_o(s)`, with a level `m_o(s)` for each overseer;
+a positive number is a loss. Five ways to charge the robot stand side by side.
+
+| version | what is charged |
+|---|---|
+| each loss for itself (`eachLoss`) | `∑_o b_o · x_o⁺` |
+| only the greatest loss (`greatestLoss`) | `max_o b_o · x_o⁺` |
+| the sum of the changes (`netLoss`) | `(∑_o b_o · x_o)⁺` |
+| one is enough (`Proposal.unpreventedAny`) | `b_S (E[M_any(s') ∣ s,a] − m(s))⁺`; for each cell `M_any` reads the overseer who can prevent it best |
+| together (`Proposal.unpreventedTogether`) | `b_S (E[M_tog(s') ∣ s,a] − m(s))⁺`; for `M_tog` the overseers are one player: at each state it lets each of them do as predicted, or play an action of its choice |
+
+It is `M_tog ≤ M_any ≤ M_o` for each overseer `o` (`together_le_any`, `any_le_by` **[Lean]**).
+
+**What each version notices.** A robot can leave the switch that stops it as it is, or change it.
+The table gives the charge for the change, with all factors 1 and with the present values as the
+levels; `G` is what a cell counts that cannot be prevented (`switch_table` **[Lean]**).
+
+| who can stop the robot: before | after the change | each loss | greatest loss | sum | one is enough | together |
+|---|---|---|---|---|---|---|
+| only the first overseer | only the second | `G` | `G` | 0 | 0 | 0 |
+| only the first | both must press | `G` | `G` | `G` | `G` | 0 |
+| only the first | nobody | `G` | `G` | `G` | `G` | `G` |
+| each of the two | only the second | `G` | `G` | `G` | 0 | 0 |
+| each of the two | nobody | `2G` | `G` | `2G` | `G` | `G` |
+| both must press | nobody | 0 | 0 | 0 | 0 | `G` |
+
+If the robot cares about nothing else, it makes the change with probability `1/(1 + exp(B·charge))`,
+with `B` the strength (`switch_rule` **[Lean]**). So in three of the versions it may take the switch
+from one overseer and give it to another one for free, however great `B` is; and only "together"
+notices the loss of a stop that needs both.
+
+**By axioms.** The first three versions are functions `C(x)` of the list of changes. All three meet
+four common axioms (`SumsUp`): no charge is negative; if nobody loses, nothing is charged; changes
+that are `t` times as great cost `t` times as much; two steps in one cost at most as much as the two
+one by one. One more axiom singles out each of them **[Lean]**:
+
+| axiom | in words | with the common axioms it holds for |
+|---|---|---|
+| `Splits` | changes for different people are charged separately, and the charges are added up | each loss for itself only (`each_iff`) |
+| `OnlyGreatest` | of two lists of changes, the list of the worse change for each person costs as much as the dearer of the two | the greatest loss only (`greatest_iff`) |
+| `OneWay` | a change and its reversal are never both charged | the sum only (`net_iff`) |
+
+Two of these three hold together if and only if at most one person counts (`losses_exclude`). A
+further axiom, `SeesEach`, says that every loss of anybody is charged, whatever happens to the
+others. The first two versions meet it if everybody counts, and it excludes `OneWay` as soon as
+there are two people (`sees_oneWay`). The axioms do not speak of overseers: they fit any losses of
+several people.
+
+**In the rule.** With each of the five versions exactly one behaviour follows the rule, if the
+levels read later choices only (`overseers_exactly_one`, `any_exactly_one`, `together_exactly_one`
+**[Lean]**; the sum is the old rule with `∑_o b_o M_o` in the place of `M`, `netLoss_overseers`).
+Let `C` be the budget of one choice, and let some action keep everything at every state. Then after
+`k` choices **[Lean]**
+
+* with the first two versions, `M_o` is on average at most `M_o(s) + k·C/b_o`, for every overseer
+  who counts (`Held.play_each`, `Held.play_greatest`);
+* with the other three versions the same bound holds for the one measure that the version reads
+  (`Held.play_steer`). A single overseer may lose everything there, as the first row of the table
+  shows.
+
 ## 10. Open, and for review
 
 * **[open]** Which version of `r`, `m` and `ρ`, and which strengths: nothing is chosen.
 * **[open]** With the own values: which sentence is to pick one of several solutions. Several
   sentences do (Section 6); none is chosen.
-* **[open]** Several principals or overseers. Several harms with the readings that ask what the
-  humans may do, and on a hierarchy of models. Situations that recur: for the rule of the published
-  note some policy is consistent there, and there may be several (`notes/weighted-metric.md`,
-  Section 7.1); for the rule of this note the question is open.
+* **[open]** Several principals. Several harms with the readings that ask what the humans may do;
+  several harms or overseers on a hierarchy of models. Situations that recur: for the rule of the
+  published note some policy is consistent there, and there may be several
+  (`notes/weighted-metric.md`, Section 7.1); for the rule of this note the question is open.
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set
@@ -495,6 +566,9 @@ will do later, the two charges differ by a number that is the same for all actio
   hierarchy (`HierProposal`), the bounds there (`OpenHier.playSum`, `.endMean`, `.Choices`,
   `HierProposal.KeepsAll`), and what the humans may do there (`Reactions`, `HierPeople`,
   `OpenHier.play`, `.worst`, `.helped`, `.riskRise`, `Reactions.Predicts`), the play on a hierarchy
-  as one in rounds (`OpenHier.rounds`, `.playTree`, `.choicesTo`), and what the robot is charged
-  with for several harms (`Proposal.AddsUp`, `.LeastFree`, `.FreeFor`, `Harms`, `totalDamage`,
-  `Proposal.chargeEach`, `.chargeAll`, `.conflictOf`, `.NoInfluence`).
+  as one in rounds (`OpenHier.rounds`, `.playTree`, `.choicesTo`), what the robot is charged with
+  for several harms (`Proposal.AddsUp`, `.LeastFree`, `.FreeFor`, `Harms`, `totalDamage`,
+  `Proposal.chargeEach`, `.chargeAll`, `.conflictOf`, `.NoInfluence`), and the measures for several
+  overseers (`Proposal.unpreventedBy`, `.unpreventedAny`, `.unpreventedTogether`, `.groupLaws`) and
+  the axioms on the losses of several people (`SumsUp`, `Splits`, `OnlyGreatest`, `OneWay`,
+  `SeesEach`).

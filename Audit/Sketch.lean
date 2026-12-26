@@ -788,6 +788,10 @@ import Trial.Rules.HierSum
 import Trial.Rules.HierWorst
 import Trial.Rules.HierWorstRule
 import Trial.Rules.LinearOn
+import Trial.Rules.Losses
+import Trial.Rules.Overseers
+import Trial.Rules.OverseersExample
+import Trial.Rules.OverseersGroup
 import Trial.Rules.PlayBounds
 import Trial.Rules.Proposal
 import Trial.Rules.ProposalBounds
@@ -815,6 +819,7 @@ import Trial.Rules.ProposalKnownRule
 import Trial.Rules.ProposalLocal
 import Trial.Rules.ProposalOneChoice
 import Trial.Rules.ProposalPick
+import Trial.Rules.ProposalPlus
 import Trial.Rules.ProposalRange
 import Trial.Rules.ProposalRefs
 import Trial.Rules.ProposalStrict
