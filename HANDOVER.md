@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 20:57 UTC)
+## Resume here (26 December 2026, 21:07 UTC)
 
 - **State.** `main` is at merge batch 80 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -24,12 +24,11 @@ step, is in `HISTORY.md`.
   cause lock ins. remember, we don't settle on any candidates, just characterize them and might
   recommend some in papers".
 - **Next, in this order.** (1) The three open statements of `notes/readings.md`: whether some policy
-  fits where infinitely many situations recur without uniform convergence (being written for batch
-  81, not yet merged. Proved: some policy fits if the numbers of goals grow at most linearly with
-  the number of moves, `Trial/Rules/VersionsManySlow.lean`, and, if `ζ < 1`, whenever there is a
-  bound on them that no policy raises, `VersionsManyCeiling.lean`. For `ζ = 1` this can fail,
-  `VersionsManyGarden*.lean`; the example is being rewritten so that it covers every `ζ ≥ 1`;
-  working copies and plan in the private folder `drafts/task-many/`); goals that are only partly
+  fits where infinitely many situations recur without uniform convergence (answered in Lean, not yet
+  merged, batch 81: some policy fits if the numbers of goals grow at most linearly with the number
+  of moves, `Trial/Rules/VersionsManySlow.lean`; and, if `ζ < 1`, whenever there is a bound on them
+  that no policy raises, `VersionsManyCeiling.lean`; for every `ζ ≥ 1` such a bound is not enough,
+  `VersionsManyGarden*.lean`; still to do: registers, notes, gate); goals that are only partly
   alike; the capacities of all orders as the metrics that are left with any scale after a seen lot
   (on paper, not in Lean). (2) The private paper draft (93 pages): which passages move to an
   appendix. (3) The open points of `notes/proposed-rule.md`, Section 10, and of
