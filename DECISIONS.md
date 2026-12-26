@@ -5108,8 +5108,11 @@ it; "all levels rise by the same number" keeps `L_crit` fixed.
 **Which axioms are needed where durations have any law (wave 12, 26 December 2026; plan tasks 3.8
 (h) and 3.12; `notes/goal-free.md`, end of Section 12).** The list for the complete metric on
 hierarchies is counted with (L2) by its clauses: twenty conditions, of which three follow from the
-others, and each of the other seventeen is needed. The theorems keep the longer list, which is
-easier to compare with the one for sure durations.
+others, and each of the other seventeen is needed. Of the list with goals (`notes/weighted-metric.md`,
+Section 6), counted in the same way, three of 28 follow, and each of the other 25 is needed. The
+theorems keep the longer lists, which are easier to compare with the ones for sure durations. That a
+larger probability counts more follows because "longer wait" also compares laws with different
+probabilities of arrival; with laws of the same probability only it would not follow.
 
 **Any number of outcomes, without goals (wave 12, 26 December 2026; plan task 3.8 (h);
 `notes/goal-free.md`, Section 15).** `WideProspect` has a measurable space of outcomes with a
@@ -5117,7 +5120,10 @@ easier to compare with the one for sure durations.
 so a plan that hits a single point of a line has to be given with the precision that it really has;
 the metric has extended reals as values, since the count may be infinite; the five axioms are asked
 for finitely many outcomes only, and the step to any number is one axiom, that power is the
-supremum over the finite descriptions.
+supremum over the finite descriptions. Beside this list stands a second one, the five axioms asked
+of all wide prospects of a class (`FiveOn`); on the prospects with a finite volume and bounded
+densities it needs no further axiom (`bounded_iff`), and without one of the two conditions it does
+(`finiteVol_needed`, `dense_needed`).
 
 **The complete metric on hierarchies of models, without goals (wave 12, 26 December 2026; plan task
 3.8 (h); `notes/goal-free.md`, Section 15).** `Hierarchy.outlook` builds the prospect of a player

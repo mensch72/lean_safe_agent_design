@@ -50,11 +50,12 @@ with `E^ζ` or with a metric of the family for one person (Section 14).
 
 **Random times, and plans that may fail.** The same five axioms, asked of prospects in which the
 time to an outcome is random and a plan may come to nothing, hold exactly for the published note's
-metric with its mean discount. There a mean in bits after a seen lot is no longer possible, so
-`E^ζ` has no counterpart. With the axioms on groups and on long-term power they single out the
-complete metric of the published note on hierarchies of models, with exactly one choice of its six
-numbers. For any number of outcomes the metric is an integral, and one more axiom forces it: power
-is what finite descriptions show (Section 15).
+metric with its mean discount. There a mean in bits after a seen lot is no longer possible, so `E^ζ`
+has no counterpart. With the axioms on groups and on long-term power they single out the complete
+metric of the published note on hierarchies of models, with exactly one choice of its six numbers.
+For any number of outcomes the metric is an integral. The same five axioms force it where the volume
+is finite and the densities are bounded; in general one more axiom does: power is what finite
+descriptions show (Section 15).
 
 ## 2. Situations
 
@@ -712,6 +713,37 @@ of the densities of countably many of the `q_a` (`exists_iSup_withDensity`). The
   double the length of the line gives `1/ζ` bits. Without a bound on the precision the power is
   `∞`.
 
+**The five axioms, asked of wide prospects** (`WideOps.lean`, `WideFive.lean`, `WideBounded.lean`,
+`WideFinite.lean`, `WideNow.lean`, `WideWaits.lean`, `WideUpper.lean`, `WideIff.lean`,
+`WideBeyond.lean`). The four constructions make sense for wide prospects too, so the five axioms can
+be asked of all wide prospects of a class (`FiveOn`). Call a wide prospect *bounded*
+(`WideProspect.Bounded`) if the volume `v` of all outcomes together is finite, and if for one number
+`C` no plan reaches a set `B` with a chance above `C v(B)`.
+
+* **`widePower_five`.** For `ζ ≥ 1` and `r ≥ 0` the metric meets the five axioms on every class of
+  wide prospects.
+* **`bounded_iff`, `bounded_existsUnique`.** On the bounded prospects the five axioms hold exactly
+  for the metric, for exactly one pair of numbers `ζ ≥ 1` and `r ≥ 0`. No sixth axiom is needed
+  there. *Proof.* Prospects with finitely many outcomes are bounded, so the two numbers are settled.
+  *At least:* a finite description that leaves no volume out only tells less, and nobody steers
+  this. *At most:* take a density `d` with finitely many values, a little above `m`. Let the outcome
+  first come by itself, now, with the density `c d`, and let the person then choose among all random
+  waits whose mean discount is at most `β`. Compare this with the given prospect `S`, followed by
+  one outcome that comes at once with the chance `c β`. For each plan of `S` there is a choice of
+  waits that does at least as well: after the outcome `y` take the law of the time given `y`, cut
+  off at a late time, with a suitable chance (`pace_law`). Since powers of unrelated prospects add
+  up, `X(S) + log₂(c β) ≤ X(c d) + log₂ β`, where `X(c d)` is the power of the outcome that comes by
+  itself. It is at most `log₂ c + (1/ζ) log₂ ∫ d^ζ dv`, since this prospect is one with finitely
+  many outcomes, followed by a change that nobody steers. So `X(S) ≤ (1/ζ) log₂ ∫ d^ζ dv`; now let
+  `d` come down to `m`.
+* **`finiteVol_needed`, `dense_needed`, `wide_needs_more`.** Neither condition can be dropped. A
+  construction is bounded exactly if its parts are, so the axioms never link bounded prospects with
+  others: the metric on the bounded ones, and `∞` on all others, meets the five axioms too
+  (`topElsewhere_five`). It differs from the metric where infinitely many outcomes of the volume 1
+  come by themselves with the chances `1/2, 1/4, 1/8, …`, and where the outcome number `n` has the
+  volume `4^(−n)` and the chance `n 4^(−n)`. So on all wide prospects the axiom on finite
+  descriptions says more than the five.
+
 **Hierarchies of models** (`HierOutlook.lean`, `HierComplete.lean`). The published note reads its
 metric off a hierarchy of models (`notes/hierarchy-metric.md`). A situation is a stack of states,
 one for each model in use, the finest first. A play can hand over from one model to another, and it
@@ -877,9 +909,9 @@ then to lose the outcomes that come after `N` does not raise power, and to let t
   moment at which the goal is certain. The published note counts paths of waypoints in several
   rounds, and discounts up to the last waypoint. Section 11 has the goals of the paper as the
   outcomes of one prospect. No theorem compares the two counts on one play.
-* Any number of outcomes (Section 15): whether the axiom on finite descriptions follows from the
-  five axioms, asked of wide prospects; the axioms on groups and on long-term power there, where
-  the power of a person may be `∞`; several rounds with infinitely many waypoints.
+* Any number of outcomes (Section 15): the axioms on groups and on long-term power there, where the
+  power of a person may be `∞`; several rounds with infinitely many waypoints; whether a weaker
+  axiom than the one on finite descriptions suffices on prospects that are not bounded.
 * The metrics of the family with `0 < β < 1` on prospects: their formula [by hand] and whether the
   axioms of Section 9 leave any other metric there.
 * In Section 15 a plan names for each waypoint one plan of what comes after it, not one for each

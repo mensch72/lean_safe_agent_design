@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 02:45 UTC)
+## Resume here (26 December 2026, 02:53 UTC)
 
-- **State.** `main` is at merge batch 54 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 55 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -19,30 +19,24 @@ Keep this file current: update it whenever the state changes, and push.
   open that holds work up.
 - **Running**, at most three agents at a time. PRO (first round): the user's proposed rule of the
   robot as one closed definition with the actual metrics as constraints (brief `proposal.md`, folder
-  `drafts/task-proposal/`). IND (second round): which axioms on the count are needed for random
-  times (brief `needed-2.md`, folder `drafts/task-needed/`). See
-  `drafts/briefs-2026-12-24/agents.txt`. The main session: on wide prospects with finite volume and
-  bounded densities the five axioms hold exactly for the metric, without the axiom on finite
-  descriptions, and neither of the two conditions can be dropped; proved in `WideOps`, `WideFive`,
-  `WideBounded`, `WideFinite`, `WideNow`, `WideWaits`, `WideUpper`, `WideIff`, `WideBeyond`
-  (`Trial/GoalFree/`, not merged yet, backup in `drafts/task-klyubin/wip/`); docstrings, notes,
-  registers and the paper follow, then batch 55. The paper draft has complete proofs now (74 pages,
-  `drafts/paper-power/`). The user is asleep and said at 23:23 UTC on 25 December: "go on
-  autonomously until morning"; a short message with the results of the night, the newest PDF of the
-  paper draft and the reading list is to be ready then. The helper sessions A and B are idle. After
-  a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3) starts
-  the main session again; it is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) The paper's sentences on the results of batch 54. (2) The bounded
-  wide prospects: characterisation by the five axioms, the example beyond them, notes, paper (batch
-  55). (3) Whether each axiom of the complete list with goals is needed for random times; two of
-  them follow there. (4) One closed definition of the user's proposed rule of the robot with the
-  actual metrics as constraints. (5) The family between the two metrics on prospects
-  (`notes/goal-free.md`, Section 18). (6) The open points of `notes/constrained-rules.md` and of
-  `notes/weighted-metric.md`, Section 8. (7) Task 6.6: the main measure and the forward degrees for
-  all steps at once. Without an owner: task 3.9; the open points of the pool (`notes/axiom-pool.md`,
-  Section 9), of `drafts/task-births/REPORT.md` and of S9A; the points under "What is left" in the
-  notes of the Checkpoints 6 to 9. An objection of the user to a row of
-  `notes/definitions-settled.md` reopens its definition (ruling 117).
+  `drafts/task-proposal/`). Next: an audit of the texts of tonight's Lean files
+  (`drafts/briefs-2026-12-24/agents.txt` says what runs). The main session goes on with the paper
+  draft (`drafts/paper-power/`, 74 pages, complete proofs): the results of the batches 54 and 55.
+  The user is asleep and said at 23:23 UTC on 25 December: "go on autonomously until morning"; a
+  short message with the results of the night, the newest PDF of the paper draft and the reading
+  list is to be ready then. The helper sessions A and B are idle. After a usage limit the container
+  is new: the hourly scheduled task "Wave 12 watchdog" starts the main session again; it is to
+  follow the minute of the resets if that moves.
+- **Next, in this order.** (1) The paper's sentences on the results of the batches 54 and 55. (2)
+  The user's proposed rule of the robot as one closed definition (PRO): review, merge, a part of the
+  paper. (3) An audit of the texts of `Prospects*`, `Hier*`, `Wide*`, `RevealingPower`, `RefAxioms*`
+  and `*Needed*`. (4) The family between the two metrics on prospects (`notes/goal-free.md`, Section
+  18). (5) The open points of `notes/constrained-rules.md` and of `notes/weighted-metric.md`,
+  Section 8. (6) Task 6.6: the main measure and the forward degrees for all steps at once. Without
+  an owner: task 3.9; the open points of the pool (`notes/axiom-pool.md`, Section 9), of
+  `drafts/task-births/REPORT.md` and of S9A; the points under "What is left" in the notes of the
+  Checkpoints 6 to 9. An objection of the user to a row of `notes/definitions-settled.md` reopens
+  its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -79,7 +73,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 54 below.
+  of the merge batches 1 to 55 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -891,6 +885,16 @@ Keep this file current: update it whenever the state changes, and push.
   `Trial/Power/RandNeeded*.lean`). Main session: the individual power of the goal-revelation paper,
   for the best way to pursue each goal, is `ζ` times the metric with random times
   (`indPower_of_axioms`, `Trial/GoalFree/RevealingPower.lean`).
+- **Merge batch 55 (26 December, GATE-OK at 02:53 UTC): five axioms without goals for any number of
+  outcomes; which axioms with goals are needed where durations have any law.** Main session: asked
+  of prospects with any number of outcomes, a finite volume and bounded densities, the five axioms
+  hold exactly for the metric of the published note, for exactly one pair of numbers (`bounded_iff`,
+  `bounded_existsUnique`, `Trial/GoalFree/WideIff.lean`), and neither of the two conditions can be
+  dropped (`finiteVol_needed`, `dense_needed`, `WideBeyond.lean`; `notes/goal-free.md`, Section 15).
+  IND, second round: of the 28 conditions of the complete list with goals for durations of any law
+  three follow from the others, and each of the other 25 is needed, on hierarchies of models too
+  (`timeMetricShort_iff_unique`, `time_needed`, `Trial/Power/RandNeededCountHier.lean`;
+  `notes/weighted-metric.md`, Section 6).
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

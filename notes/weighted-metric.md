@@ -98,8 +98,8 @@ differently:
   (`WholeLow.AxiomLawOnly`, Section 6).
 
 The step from finitely many values to any law puts a law between two laws on a grid, one sooner and
-one later, whose discounted probabilities meet in the limit (`RandCells.lean`). That no axiom can be
-left out is shown for laws with finitely many values only; for all laws it is **[open]**.
+one later, whose discounted probabilities meet in the limit (`RandCells.lean`). Which axioms can be
+left out is said at the end of Section 6.
 
 **Exponential clocks.** A model of the SemiMarkov domain is such a hierarchy with one model: the
 wait of a round is a mixture of sums of fixed durations, exponential clocks and cut clocks, and its
@@ -220,14 +220,33 @@ with `E[e^(−ω_r D)]` as the discount of a random duration `D`, for some `η`,
 discount that is multiplicative over independent durations, positive, below 1 and affine under
 chance is a Laplace transform (`RandTime.isDisc_affine_iff`, `RandDisc.lean` **[Lean]**).
 
-If a duration may have any law, two demands of the list follow from the others: that a power that
-never changes is its own long-term power up to one constant, (L5′) (`LowAxiomsShort.steady`), and
-the clause of (L2) that two chance moves without a wait are one (`twoChances_of_rest`). With sure
-durations only, neither follows. None of the other nine demands can be left out: (L1), the three
-other clauses of (L2), (L3), both clauses of (L4), (L6), and that only the joint law of time and
-later power counts (`lowAxiomsShort_iff_clauses`, `rand_noTime_needed` and eight more;
-`Trial/Power/RandNeeded*.lean` **[Lean]**; the examples are in the table at the end of Section 12
-of `notes/goal-free.md`).
+If a duration may have any law, three demands of the complete list follow from the others
+(`Trial/Power/RandNeeded*.lean` **[Lean]**): that a larger probability counts more, (V5)
+(`likelier_of_rest`); that a power that never changes is its own long-term power up to one constant,
+(L5′) (`LowAxiomsShort.steady`); and the clause of (L2) that two chance moves without a wait are one
+(`twoChances_of_rest`). With sure durations only, none of them follows. The 25 demands that are left
+hold exactly for the metric of Section 1, for exactly one choice of the six numbers
+(`timeMetricShort_iff_unique`). None of them can be left out: for each there is a metric on
+hierarchies that meets all the others and not the list (`time_needed`, `exists_timeOnlyBreaks`).
+They are nine on the count, two on the power of one player, (P1) to (P5), and nine on a move: (L1),
+the three other clauses of (L2), (L3), both clauses of (L4), (L6), and that only the joint law of
+time and later power counts.
+
+The examples on a move are in the table at the end of Section 12 of `notes/goal-free.md`. Those on
+the count are the ones of Section 3 (for (V1) the one at its end), if a law of the wait is read by
+its mass, by the mean of `e^(−t)` or by the chance of no wait at all. Two do not carry over:
+
+* *A negative discount rate*, for "longer wait". Some random times have no finite value then, and no
+  reading that is linear in the law and multiplicative over independent waits lets a later sure
+  arrival count more (`LinRead.longer`). In its place stands `1 + ∑ a V(y)`, where `a` adds up the
+  chances of single points of time only. To come after one hour for sure counts like now; to come at
+  some time in this hour, all equally likely, does not count at all.
+* *The case `ζ = −1`*, for "likelier". It breaks "longer wait" here, which compares laws with
+  different probabilities of arrival too (`timeCount_neg_not_sooner`). No example takes its place,
+  since (V5) follows from the rest. This depends on two axioms. If "longer wait" compared only laws
+  with the same probability, the case `ζ = −1` would be an example again
+  (`likelier_needed_sameMass`). Without the axiom that halving a chance costs one bit, the count in
+  which chance plays no role is one (`likelier_needed_alone`).
 
 ### 6.1 Which human lives which life
 
@@ -319,8 +338,8 @@ who live where the sum is taken, (C) those who live where `L` is evaluated, at a
 ## 8. What is open
 
 * Models with recurrence, infinitely many players, landings with infinitely many values, and models
-  that are uncertain among several. Durations with any law are covered (Section 2). Which axioms on
-  a move are needed there is settled (Section 6); for the axioms on the count it is not examined.
+  that are uncertain among several. Durations with any law are covered (Section 2), and which axioms
+  are needed for them is settled (Section 6).
 * Births and deaths, beyond Section 6: the mean, the critical level and the rules (A) and (C) are
   compared, but not characterised by lists of axioms; the powers in the counterexamples are given,
   not computed from goals. On a hierarchy every player counts in every situation and for the same

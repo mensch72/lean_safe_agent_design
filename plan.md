@@ -4921,7 +4921,9 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   `HierComplete.lean`); of its twenty conditions three follow from the others, and none of the
   other seventeen can be left out (`hier_needed`, `HierNeeded.lean`). With any number of outcomes
   the metric is an integral, `(1/ζ) log₂ ∫ m^ζ dv`, and the five axioms with one more, that power
-  is what finite descriptions show, hold exactly for it (`wideAxioms_iff`, `WideForm.lean`). Open:
+  is what finite descriptions show, hold exactly for it (`wideAxioms_iff`, `WideForm.lean`). Where
+  the volume is finite and the densities are bounded, the five axioms suffice (`bounded_iff`,
+  `WideIff.lean`), and neither condition can be dropped (`WideBeyond.lean`). Open:
   the family between the two on prospects. The goal-revelation paper (Ruiz-Serra, Gavenčiak and
   Heitzig 2026) proves a chain from a floor of IP through goal revelation to `KlyubinEmpowerment`,
   and its Propositions 2 and 3 are test cases for such axioms (`notes/revealing-goals.md`).
@@ -5263,10 +5265,10 @@ user's choice among the candidates. Until then a formula appears here only as a 
   over time stand side by side with verdict tables (`Trial/Power/Births*.lean`; the note, Section
   6). Waits with any law, exponential clocks included (`RandTime`): the theorem holds there too,
   again for exactly one choice of the six numbers (`timeMetricAxioms_iff_unique`,
-  `Trial/Power/Rand*.lean`); two demands on a move follow from the others there, and the other nine
-  are needed (`Trial/Power/RandNeeded*.lean`). For SemiMarkov models it gives the four levels in
-  recursive form
-  (`timeMetricAxioms_semiMarkov`, `SemiMarkovMetric.lean`). Left: landings with infinitely many
+  `Trial/Power/Rand*.lean`); of its 28 conditions, (L2) counted by its clauses, three follow from the
+  others there, and each of the other 25 is needed (`time_needed`, `Trial/Power/RandNeeded*.lean`).
+  For SemiMarkov models it gives the four levels in recursive form (`timeMetricAxioms_semiMarkov`,
+  `SemiMarkovMetric.lean`). Left: landings with infinitely many
   values, recurrence, models that are uncertain among several.
 - 3.13 The pool of candidate axioms (added 25 December 2026, on the user's question; ruling 120).
   Further axioms from the literature on social choice, on time and risk, on freedom of choice and on
