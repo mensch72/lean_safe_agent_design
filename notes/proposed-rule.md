@@ -309,7 +309,7 @@ laws, the quantities are the old ones (`OpenHier.V_given`, `.VL_given`, `.consis
 | `G(s,a)` | the present goal names in each situation the next waypoint to aim at; the discounted chance that all of them are attained until the goal is met, a product of the chances `q_h` of the note |
 | `E[L(s') ∣ s,a]` | the value `Q_r(s,a)` of the action in the note, the level that belongs to the mean of `V_L` over the landings |
 | `E[M(s') ∣ s,a]` | the mean over the move of `M`; for `M` there is a law of the move for each thing that the overseer can do, and the cells are sets of situations at the edge |
-| `ρ(s,a)` | the two readings of Section 5, with harmful situations at the edge |
+| `ρ(s,a)` | the readings of Section 5, with harmful situations at the edge; those that ask what the humans may do are at the end of this section |
 
 * If `r` and `m` read later choices only, exactly one policy follows the rule
   (`HierProposal.obeys_exactly_one` **[Lean]**).
@@ -351,14 +351,36 @@ The hypotheses can be met. In the example with two models the long way keeps eve
 robot's own levels as references, and all weighted losses are together at most `ln 2`
 (`HierExample.long_keeps`, `.kept` in `Trial/Rules/HierPlayExample.lean` **[Lean]**).
 
+**What the humans may do.** The readings of `ρ` that do not use the robot's prediction (Section 5)
+exist on a hierarchy, too (`Trial/Rules/HierPeople.lean`, `HierWorst.lean`, `HierWorstRule.lean`).
+For each situation a list says what the humans may do during the next move, and for each entry there
+is a law of the duration and the landing (`Reactions`). What they really do may be random. It may
+depend on everything that has happened, the durations included, and on the robot's present action
+(`HierPeople`). A hand-over is not their choice; its law is the one of the hierarchy. For every
+policy of the robot **[Lean]**:
+
+* `Γ(s) + E Σ ρ₁ ≤ P(harm) ≤ W(s) + E Σ ρ₂`, whatever the humans do, where `ρ₁` is the reading with
+  help and `ρ₂` reading 3 (`OpenHier.helped_le_play`, `.play_le_worst`);
+* if the humans do one fixed thing in each situation, `P(harm)` is at most the least chance of harm
+  for a robot that knows it, plus the expected sum of the risks (`OpenHier.play_le_risk`);
+* some policy keeps `P(harm)` at `W(s)` or below, and the humans can bring about at least `W(s)`, if
+  what they do may depend on the robot's present action (`OpenHier.worst_guaranteed`,
+  `.worst_reached`).
+
+These statements hold for every number that is read where the play ends, not only for harm. For the
+proposed rule **[Lean]**: with reading 3 `P(harm) ≤ W(s) + k(s)·C/b_R`, whatever the humans do, if
+in every situation where the robot chooses some action keeps everything, and `k(s)` bounds the
+number of choices to come whatever the humans do (`HierProposal.play_worst`). And the two statements
+above on exactly one policy hold for every reading that does not depend on the robot's policy
+(`HierProposal.const_exactly_one`, `.own_const_picked`).
+
 ## 9. Open, and for review
 
 * **[open]** Which version of `r`, `m` and `ρ`, and which strengths: nothing is chosen.
 * **[open]** With the own values: which sentence is to pick one of several solutions. Several
   sentences do (Section 6); none is chosen.
 * **[open]** Several principals or overseers, and plays without an end.
-* **[open]** On a hierarchy (Section 8): the link to the degrees of responsibility of Section 6, and
-  the readings of `ρ` that ask what the humans may do.
+* **[open]** On a hierarchy (Section 8): the link to the degrees of responsibility of Section 6.
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set
@@ -371,5 +393,6 @@ robot's own levels as references, and all weighted losses are together at most `
   `Proposal.Within`, `Proposal.harmIf`), the two trees of a play, "keeps everything"
   (`Proposal.KeepsAll`), the example, the way to pick a solution (`Pick`, `Proposal.Picked`,
   `StepRule.Picked`), the unrolled hierarchy (`Hierarchy.under`, `OpenHier`), the data on a
-  hierarchy (`HierProposal`), and the bounds there (`OpenHier.playSum`, `.endMean`, `.Choices`,
-  `HierProposal.KeepsAll`).
+  hierarchy (`HierProposal`), the bounds there (`OpenHier.playSum`, `.endMean`, `.Choices`,
+  `HierProposal.KeepsAll`), and what the humans may do there (`Reactions`, `HierPeople`,
+  `OpenHier.play`, `.worst`, `.helped`, `.riskRise`, `Reactions.Predicts`).
