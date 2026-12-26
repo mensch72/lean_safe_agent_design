@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 03:57 UTC)
+## Resume here (26 December 2026, 04:06 UTC)
 
 - **State.** `main` is at merge batch 57 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -19,20 +19,23 @@ Keep this file current: update it whenever the state changes, and push.
   open that holds work up.
 - **Running**, at most three agents at a time. BYH (Opus): the metrics between the two of
   `notes/goal-free.md` (order `β` of the mean after a seen lot) on prospects, in Lean (new files
-  `Trial/GoalFree/Prospects{Rows,Family,Agree}.lean`, `drafts/task-byhand/`). The main session: the
-  paper draft (`drafts/paper-power/`), a part on the proposed rule. The user is asleep and said at
-  23:23 UTC on 25 December: "go on autonomously until morning"; a short message with the results of
-  the night, the newest PDF of the paper draft and the reading list is to be ready then. The helper
-  sessions A and B are idle. After a usage limit the container is new: the hourly scheduled task
-  "Wave 12 watchdog" starts the main session again; it is to follow the minute of the resets if that
-  moves.
-- **Next, in this order.** (1) The paper draft: a part on the proposed rule. (2) Review and merge
-  BYH's last item (batch 58). (3) The open points of `notes/proposed-rule.md`, of
-  `notes/constrained-rules.md` and of `notes/weighted-metric.md`, Section 8. (4) Task 6.6: the main
-  measure and the forward degrees for all steps at once. Without an owner: task 3.9; the open points
-  of the pool (`notes/axiom-pool.md`, Section 9), of `drafts/task-births/REPORT.md` and of S9A; the
-  points under "What is left" in the notes of the Checkpoints 6 to 9. An objection of the user to a
-  row of `notes/definitions-settled.md` reopens its definition (ruling 117).
+  `Trial/GoalFree/Prospects{Rows,Family,FamilyAxioms,FamilyList,Net,Slots,Agree}.lean`,
+  `drafts/task-byhand/`). The main session: it compares the short proofs of the paper draft
+  (`drafts/paper-power/`) with the Lean files, and then takes the open question of
+  `notes/proposed-rule.md` which of several solutions of the rule is meant. The user is asleep and
+  said at 23:23 UTC on 25 December: "go on autonomously until morning"; a short message with the
+  results of the night, the newest PDF of the paper draft and the reading list is to be ready then.
+  The helper sessions A and B are idle. After a usage limit the container is new: the hourly
+  scheduled task "Wave 12 watchdog" starts the main session again; it is to follow the minute of the
+  resets if that moves.
+- **Next, in this order.** (1) Review and merge BYH's last item (batch 58). (2) The paper draft: the
+  referee's open points (examples for the axioms on waits are in; a table of symbols; repetitions).
+  (3) The open points of `notes/proposed-rule.md`, of `notes/constrained-rules.md` and of
+  `notes/weighted-metric.md`, Section 8. (4) Task 6.6: the main measure and the forward degrees for
+  all steps at once. Without an owner: task 3.9; the open points of the pool (`notes/axiom-pool.md`,
+  Section 9), of `drafts/task-births/REPORT.md` and of S9A; the points under "What is left" in the
+  notes of the Checkpoints 6 to 9. An objection of the user to a row of
+  `notes/definitions-settled.md` reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
