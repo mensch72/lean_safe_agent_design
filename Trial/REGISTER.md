@@ -2,7 +2,12 @@
 
 What each step of the work added to `Trial/`, in the order of the work. This table is history: it
 ends with batch 71 of wave 12 and is not continued. What a module holds now stands in its header
-and, by topic, in `MAP.md`; what a later step added stands in `HANDOVER.md`.
+and, by topic, in `MAP.md`; what a later step added stands in `HANDOVER.md`. Fourteen files of this
+table were deleted on 26 December 2026 (merge batch 74), since they held no declaration any more or
+only what a theorem elsewhere covers: `Models/Goals`, `Models/Humans`, `Power/Objects`,
+`Power/CountTree`, `Power/SemiMarkovModel`, `Power/TickModel`, `Power/SMFirstIPPow`,
+`Power/Axioms/Duration`, `Power/SMFirstPC01`, `Power/SMFirstPSumWF`, `Power/SMIPC01`,
+`Power/Axioms/FirstIPVerdictZ`, `GoalFree/PeopleNeeded`, `Rules/ProposalWorstRule`.
 
 *14 December 2026: names updated for ruling 61 (task 2.18): `Profile.Legal`, `legalB`,
 `exists_legal`, `StatePolicy.Legal`, `StatePolicy.LegalAtDraws`, `InfoPolicy.LegalOn`,

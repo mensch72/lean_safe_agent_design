@@ -12,12 +12,9 @@ The readings are predicates on the general objects (`GACObject`, `IPObject`, `PP
 `IsTick`, and the robot's profile, which is the robot's planned policy (ruling 63; the other bases
 are in `SafeAgents/Power/Axioms/Bases.lean`). A situation is admissible (`TickSit.Adm`) if the
 clauses of `IsTick` hold, the profile is a policy and weak coverage holds under it. The discount
-rule is the object's own (ruling 57). The claims and the statements not yet proved are trial
-statements.
+rule is the object's own (ruling 57).
 
-Moved from `Trial/Power/TickReadings.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification: `notes/tick-domain.md`,
-Sections 1.4, 3 and 4, with rulings 56, 59, 62 and 63.
+Specification: `notes/tick-domain.md`, Sections 1.4, 3 and 4, with rulings 56, 59, 62 and 63.
 -/
 
 namespace SafeAgents

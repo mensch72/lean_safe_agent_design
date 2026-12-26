@@ -3,12 +3,11 @@ import SafeAgents.Power.Axioms.SMFirstPMean
 /-!
 # The claims `SMFirstTheoremPMean` and `SMFirstTheoremPMeanNonneg`, with (C01), proved
 
-The claims `SMFirstTheoremPMean` and `SMFirstTheoremPMeanNonneg` of `Trial/Power/SMLevels.lean`
-and their variants with (C01) `SMFirstTheoremPMeanC01` and `SMFirstTheoremPMeanNonnegC01` of
-`Trial/Power/SMFirstPC01.lean` (ruling 112), moved here with their statements unchanged, and their
-proofs: the log-mean form of the aggregate of several counted humans (`SMMulti.logMeanForm`,
-`SafeAgents/Power/Axioms/SMFirstPMean.lean`), which does not use (C01).  (P7a) with `x₁ ≥ 0`
-implies (P7a), so the second claim follows from the first.
+The claims `SMFirstTheoremPMean` and `SMFirstTheoremPMeanNonneg` and their variants with (C01)
+`SMFirstTheoremPMeanC01` and `SMFirstTheoremPMeanNonnegC01` (ruling 112), and their proofs: the
+log-mean form of the aggregate of several counted humans (`SMMulti.logMeanForm`,
+`SafeAgents/Power/Axioms/SMFirstPMean.lean`), which does not use (C01). (P7a) with `x₁ ≥ 0` implies
+(P7a), so the second claim follows from the first.
 -/
 
 namespace SafeAgents

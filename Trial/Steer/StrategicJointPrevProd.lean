@@ -1,7 +1,7 @@
 import Trial.Steer.StrategicJointPrev
 
 /-!
-# Trial: Proposition 9(b), (c) of the steerability note, product fleets and independence (task 4.5)
+# Trial: Prevention capabilities of a fleet of independent robots, from those of each robot
 
 The claims of Proposition 9 on product fleets and on independent behaviours, for the goal sets of
 `Trial/Steer/StrategicJointPrev.lean`.  A component `s` of a product fleet is read through its first

@@ -10,9 +10,7 @@ The capabilities of the copy (`EventGameForm.roundCopy_gac` and the others,
 `SafeAgents/Models/Domains/RoundCopy.lean`; the statements on the paper's formulas are trial
 statements.
 
-Moved from `Trial/Power/RoundCopy.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification:
-`notes/semi-markov-domain.md`, Section 11.3; ruling 84 (c).
+Specification: `notes/semi-markov-domain.md`, Section 11.3; ruling 84 (c).
 -/
 
 namespace SafeAgents

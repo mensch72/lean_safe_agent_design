@@ -2,7 +2,7 @@ import Trial.GoalFree.ProspectsNet
 import Trial.GoalFree.ProspectsRepeat
 
 /-!
-# Slots of time (trial, for review)
+# Trial: Prospects whose outcomes are split by slots of time
 
 A step on the way to `ProspectsAgree.lean`. Let all outcomes of a prospect come up to the time `M`.
 Each outcome `y` is split into the outcomes `(y, k)`, one for each of the slots of time from `k` to

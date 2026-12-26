@@ -2,7 +2,7 @@ import Trial.Mind.CodeOrder
 import Trial.Mind.CodeFinite
 
 /-!
-# Trial: the nesting depth of codes, and orders by the horizon (plan task 5.4, HX-4)
+# Trial: How deep models are nested inside models, and when cutting the nesting off is exact
 
 * **The nesting depth.**  `NestLE R n c`: below `c` there are at most `n` levels of inner models.
   `rankRec_eq_of_nestLE`: the evaluation that is cut off after `n + 1` levels (the iterate

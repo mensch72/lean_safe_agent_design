@@ -1,7 +1,7 @@
 import Trial.Power.RandNeededRules
 
 /-!
-# Trial: which axioms on a move with a random time can be left out (part 3)
+# Trial: Axioms on a move with random time: the clauses on chance around a wait are needed
 
 The axiom (L2) on cuts is the conjunction of four clauses (`axiomCut_iff`). `RandNeeded.lean` leaves
 out the clause that a wait may be cut in two. Here are the two clauses on chance before and after a

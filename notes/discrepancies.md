@@ -670,7 +670,8 @@ ids and leave the details to the reports.
 - **After the rulings (ruling 27):** discount rates are no part of a world model, and a game form
   stores none; they enter only in metrics. The paper's candidate has one rate for the robot and one
   for all humans alike; other candidates may have a rate for each human, or for each state
-  (`DiscountRule`, `Trial/Power/Objects.lean`). The paper's results are stated for the paper's rule.
+  (`DiscountRule`, `SafeAgents/Power/Axioms/Objects.lean`). The paper's results are stated for the
+  paper's rule.
 
 ---
 

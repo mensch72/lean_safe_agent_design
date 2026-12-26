@@ -9,9 +9,7 @@ Assumption T (`HumanModel.capability`, `HumanModel.cap`). Both read the goal-att
 of `SafeAgents/Power/Metrics.lean`, so they stand here and not beside the record
 (`SafeAgents/Models/Humans.lean`).
 
-Moved from `Trial/Models/Humans.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification: `notes/model-design.md`,
-Section 6.4.
+Specification: `notes/model-design.md`, Section 6.4.
 -/
 
 namespace SafeAgents

@@ -151,7 +151,8 @@ theorem react_values : undesired react und = [false, false, true, false, false, 
 
 /-- the values in `common`, at the positions: start; after the resolution 0, then after each of the
 two actions; after the resolution 1, then after each of the two actions.  All are 0.  No parameters.
--/ theorem common_values : undesired common und = [false, false, true, true, false, false, false] ∧
+-/
+theorem common_values : undesired common und = [false, false, true, true, false, false, false] ∧
     values common und = [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0],
       [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]] := by
   decide +kernel

@@ -6,11 +6,9 @@ import SafeAgents.Models.Round
 Adding a goal or a human, delays and products on the Round domain as a type, and the synchronous
 product along a matching of the movers on the general layer, each with the statement that it does
 not lead out of the domain where that is proved (plan decision 16 (b)). No metric and no axiom is
-here; the closure statements not yet proved are trial statements.
+here.
 
-Moved from `Trial/Power/Operations.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification: `notes/model-design.md`,
-Section 8.4, and `notes/power-axiomatics.md`, Section 6.4.
+Specification: `notes/model-design.md`, Section 8.4, and `notes/power-axiomatics.md`, Section 6.4.
 -/
 
 namespace SafeAgents
@@ -252,9 +250,9 @@ theorem addHuman_stepLaw {Γ' : Type} [Semiring K] (M : RoundModel n St Ar Ah Γ
 /-- adding a human does not lead out of the Round domain, if the new laws are joint laws of the
 form with the added human.
 
-Status: proved (step X3 of `notes/phase-a-ptl-findings.md`, Section 7; moved from
-`Trial/Power/Operations.lean`): the first `n` actions of a joint action of the new form are a joint
-action of `M`, at which the transition kernel of `M` is read.
+Status: proved (step X3 of `notes/phase-a-ptl-findings.md`, Section 7): the first `n` actions of a
+joint action of the new form are a joint action of `M`, at which the transition kernel of `M` is
+read.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
   actions, the goal labels and the scalars

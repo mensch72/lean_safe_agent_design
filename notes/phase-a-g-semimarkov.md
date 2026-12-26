@@ -835,12 +835,12 @@ the form (`RoundForm.domQB_gacBelow_round`), which admissibility does not give; 
 counter-situation found.
 
 **Status (18 December 2026, wave 11; steps J5 to J7).** The six claims of the trial
-`Trial/Power/CountTree.lean` are proved and moved to the library; the trial holds no claim.
-Library `SafeAgents/Power/Axioms/CountTreeTwo.lean`: two-level tree models (`twoModel`) with
-their children, aim probabilities and goals, and the aim probability 1 of an only child in
-general models (`RoundModel.aimProb_only`). `CountTreeFirst.lean` (J5): `FirstTheoremCountTree`
-((CN0) to (CN5) on 𝒟₀ give `V = V_θ` with `a, ζ, θ > 0` on the admissible pairs;
-`firstTheoremCountTree`) and `FirstTheoremCountTreeN2` (with (CN6), N2;
+`Trial/Power/CountTree.lean` are proved and moved to the library; the trial file held nothing more
+and was deleted on 26 December 2026. Library `SafeAgents/Power/Axioms/CountTreeTwo.lean`: two-level
+tree models (`twoModel`) with their children, aim probabilities and goals, and the aim probability 1
+of an only child in general models (`RoundModel.aimProb_only`). `CountTreeFirst.lean` (J5):
+`FirstTheoremCountTree` ((CN0) to (CN5) on 𝒟₀ give `V = V_θ` with `a, ζ, θ > 0` on the admissible
+pairs; `firstTheoremCountTree`) and `FirstTheoremCountTreeN2` (with (CN6), N2;
 `firstTheoremCountTreeN2`): the realised rule is read off two-level tree models
 (`countReal_gen`) and has the form `(a q)^ζ (θ + x − 1)` by the merge and exchange of leaves and
 Lemma M (`countG_form`). `CountTreeCompat.lean` (J6): `CountCompatRound` with `countOfIP`, both
@@ -901,9 +901,10 @@ met, so the claim does not hold emptily (`SMIPC01.exists_axiomsSepC01`, `SMIPC01
 constructed. Beside it, `SMFirstTheoremIPC01Static` adds `SMStaticMultiples` (static race
 products realise `m`, `k` ones and `k • m` together) and is proved (`smFirstTheoremIPC01Static`;
 the log form by Q3 from `F (k u) = F u + F k`, the convexity on `[0, 1]` by F7 from (I5a));
-`smFirstTheoremIPC01_of_staticMultiples` in `Trial/Power/SMIPC01.lean`. Y7: the variants with
+`smFirstTheoremIPC01_of_staticMultiples` in a trial file. Y7: the variants with
 (C01) of `SMFirstTheoremPOne`, `…PSum`, `…PMean`, `…PMeanNonneg` and `…PWeightedScale` are
-stated in `Trial/Power/SMFirstPC01.lean`, open, as the claims, which the leak does not reach;
+stated in a trial file, open then (all five are proved since,
+`SafeAgents/Power/Axioms/SMFirstP…Claim.lean`), as the claims, which the leak does not reach;
 both need static race products ((I7-S), (P8-S), (P5-S), (P5-SC)), `…PSum` and the weighted
 claim also the bystanders of (P4a).
 
@@ -1020,12 +1021,13 @@ every real power is realised here, so (P7a) is not idle (its witness `x₁` beco
 after the shift). `SMSuffPMean.lean`: the hypotheses are met together (`exists_axiomsPMean`, with
 the log-mean aggregate `smLogMeanPP` and the witnesses `0` and `1 / ξ` of (P7a)); those of the
 sum form with (P4a) on well-formed models too (`exists_axiomsPSumWF`). Trial
-`Trial/Power/SMFirstPSumWF.lean`: `SMFirstTheoremPSumWF`, which gives `SMFirstTheoremPSum`
-(`smFirstTheoremPSum_of_WF`). Open: `SMFirstTheoremPSum`, `…PSumWF`, `…PWeightedScale` (and
-`…WF`, `…C01`), since (P4a) speaks of the situations `M.sit πr πh` of models `SemiMarkovModel`
-with a bystander `M.addHuman …`, and the gadgets are timed situations of another form; whether
-any aggregate meets `AxiomP4aSM` (no laws of the models) is open; the hypotheses of the variants
-with (C01) of the mean form are not shown to be met together ((C01) with (I7-S)).
+file: `SMFirstTheoremPSumWF`, which gives `SMFirstTheoremPSum`. Open then (proved since,
+`SafeAgents/Power/Axioms/SMFirstPSumClaim.lean`, `SMFirstPWScaleClaim.lean`): `SMFirstTheoremPSum`,
+`…PSumWF`, `…PWeightedScale` (and `…WF`, `…C01`), since (P4a) speaks of the situations `M.sit πr πh`
+of models `SemiMarkovModel` with a bystander `M.addHuman …`, and the gadgets are timed situations of
+another form; whether any aggregate meets `AxiomP4aSM` (no laws of the models) is open; the
+hypotheses of the variants with (C01) of the mean form are not shown to be met together ((C01) with
+(I7-S)).
 
 **Status (18 December 2026, wave 11; step Y9, level T per event).** Library
 `SafeAgents/Power/Axioms/SMFirstTEvCore.lean`, the analytic core: a function `Φ` of the lists of

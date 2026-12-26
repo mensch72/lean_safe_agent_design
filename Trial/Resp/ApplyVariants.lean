@@ -1,7 +1,7 @@
 import Trial.Resp.Apply
 
 /-!
-# Trial: the axioms of the library for the variants 0 to 4 on unfolded models (task 4.2)
+# Trial: Which axioms the five measures of responsibility meet on our models
 
 `Trial/Resp/Apply.lean` transfers an axiom of the responsibility library from a measure to its
 values on models.  This file applies the transfer to the variants for which the library proves the

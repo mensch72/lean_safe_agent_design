@@ -2,7 +2,7 @@ import Trial.Resp.ApplyVoid
 import Trial.Resp.ApplyRecall
 
 /-!
-# Trial: a model on which the theorems of task 4.2 are checked by computation
+# Trial: One choice between a good and a bad end: the degrees of responsibility, computed
 
 `OneChoice`: one player, who sees nothing, chooses between a good and a bad end.  The hypotheses
 of the theorems on models without uncertainty hold (`game_wf`, `prof_isPolicy`,

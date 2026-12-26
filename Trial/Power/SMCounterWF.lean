@@ -3,7 +3,7 @@ import Trial.Power.SMCounter
 import SafeAgents.Power.Axioms.SMFirstPWScaleClaim
 
 /-!
-# Trial: the weighted log-sum form with (P4a) on well-formed models (wave 11)
+# Trial: A stronger variant of the false claim on weighted present power is false too
 
 The variants of `SMFirstTheoremPWeighted` and `SMFirstTheoremPWeightedScale`
 (`Trial/Power/SMLevels.lean`) with the reading (P4a) with the laws of the models

@@ -11,8 +11,7 @@ with one reading has the bare name (`AxiomC3`); an axiom with several readings h
 predicate per reading and no bare name. Neighbouring statements that are not readings keep their
 codes: (C3w) and (CM).
 
-Moved from `Trial/Power/Axioms/C.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e), level C.
+Specification: plan task 2.1 (e), level C.
 -/
 
 namespace SafeAgents

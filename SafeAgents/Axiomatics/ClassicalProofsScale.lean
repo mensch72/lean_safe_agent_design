@@ -3,10 +3,10 @@ import SafeAgents.Axiomatics.ClassicalProofsShift
 /-!
 # The scaling form of Q2 on `(0, 1]` (`InvariantGeneratorScale`), with its proof
 
-The claim `InvariantGeneratorScale` (moved here from `Trial/Power/Axioms/FirstTheorems.lean`) is on
-`(0, 1]` with factors in `(0, 1)`, so with `x = e^{-s}` it is a statement on the half-line
-`s ≥ 0` with shifts `e > 0`, and `invariantGeneratorShift_holds` (whole line) does not apply
-directly.  This file repeats the chain of `ClassicalProofsShift` on the half-line:
+The claim `InvariantGeneratorScale` is on `(0, 1]` with factors in `(0, 1)`, so with `x = e^{-s}` it
+is a statement on the half-line `s ≥ 0` with shifts `e > 0`, and `invariantGeneratorShift_holds`
+(whole line) does not apply directly. This file repeats the chain of `ClassicalProofsShift` on the
+half-line:
 
 1. `exists_nat_div_of_pos_rat`, `halfline_additive_linear`: monotone Cauchy on `[0, ∞)`;
 2. `halfline_two_weights`, `halfline_shift_ratio`: a shift keeps the ratios of differences;
@@ -293,11 +293,9 @@ theorem halfline_shift_forms (ψ : ℝ → ℝ) (hψ : StrictMonoOn ψ (Set.Ici 
     rw [← h x hx, neg_neg, mul_add, inv_mul_cancel_left₀ hk.ne]
     ring
 
-/-- **Q2, scaling** (moved from `Trial/Power/Axioms/FirstTheorems.lean`, statement unchanged;
-proved below, so it is a theorem and not a named hypothesis).
-A continuous strictly increasing `f` on `(0, 1]` for which scaling all
-entries by a factor in `(0, 1)` keeps the ordering of the sums `∑ f (xᵢ)` is a power function
-or a logarithm, up to an affine change.
+/-- **Q2, scaling** (proved below, so it is a theorem and not a named hypothesis). A continuous
+strictly increasing `f` on `(0, 1]` for which scaling all entries by a factor in `(0, 1)` keeps the
+ordering of the sums `∑ f (xᵢ)` is a power function or a logarithm, up to an affine change.
 
 Source: the EMPO paper cites K. W. S. Roberts, "Possibility theorems with interpersonally
 comparable welfare levels", *Review of Economic Studies* 47 (1980); the functional equation is

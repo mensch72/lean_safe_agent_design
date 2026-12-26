@@ -2,7 +2,7 @@ import SafeAgents.Axiomatics.ClassicalProofsLottery
 import Trial.Power.Z2MatchEndMap
 
 /-!
-# `TickZ2CDtEndMatch` is false
+# Trial: With whole time steps one claim on formula (2) fails: a capability without the power form
 
 On the Tick domain (CD-t), a factor per duration of a sure wait, does not give the power form of the
 capability: the log-periodic `C = ψ(E e^(−τ))`, `ψ = selCLogPer 1` (`levelCEndLogPerGAC`), meets the

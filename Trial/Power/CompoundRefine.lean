@@ -1,7 +1,7 @@
 import Trial.Power.CompoundCut
 
 /-!
-# Trial: what a refinement does to the count: (H3), and (H1) for stretches of one fine move
+# Trial: What refining one stretch of a model does to the count
 
 For the axioms of `Trial/Power/CompoundAxioms.lean`.
 

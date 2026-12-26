@@ -3,7 +3,7 @@ import Trial.Rules.ReferenceRoundDoorThree
 import Trial.Rules.ReferenceWholeVersions
 
 /-!
-# With the paper's metric the gap of the reference stays (trial)
+# Trial: The bound on the total decline needs a term for how low the reference lies: an example
 
 `Trial/Rules/RefAxiomsDecline.lean` bounds the total decline with any reference; the bound has a
 term for the gap by which the reference lies below the present level. With the paper's metric, too,

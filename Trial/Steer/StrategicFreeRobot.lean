@@ -2,7 +2,7 @@ import Trial.Steer.StrategicProdCoord
 import Trial.Steer.StrategicProp7b
 
 /-!
-# Trial: free robots; Propositions 7(b) and 8(a) on them (plan task 4.5, part (A))
+# Trial: A robot whose behaviour the overseer selects freely: its values, alone and in a fleet
 
 The free robot with `k` behaviours (`freeRobot`, `Trial/Steer/Strategic.lean`) is the deterministic
 robot whose behaviour the overseer selects freely.

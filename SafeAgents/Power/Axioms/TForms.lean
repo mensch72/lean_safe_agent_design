@@ -23,12 +23,11 @@ proofs by hand of Sections 2, 4.1, 4.2, 4.4, 4.5 and 5.1 of that note.
   the count (`RoundModel.sum_ite_target`), which coverage makes positive
   (`RoundModel.goalCount_pos`); at a terminal state an expectation over the trajectories is the
   value at `[]` (`RoundModel.expect_restLaw_terminal`).
-* **The findings of Sections 4.1, 4.2, 4.4 and 4.5**, moved from `Trial/Power/Axioms/Findings.lean`
-  with their statements and docstrings unchanged but for the status, and proved:
-  `FindingT8aForms`, `FindingL5aForms`, `FindingT4aForms`, `FindingT4aT8aNoForm`,
-  `FindingT7aExcludesFirst`. In `A` and `A × A` the aggregate is 0 at the four states
-  (`tforms_pp_zero`: one profile `{1}` by (C3w), one value by (I1a) and (P1a), which (P8a) at
-  `(s, s)` makes 0), so both plays realise the sequence `(0, 0)` (`tforms_tpAt_zero`).
+* **The findings of Sections 4.1, 4.2, 4.4 and 4.5**, proved: `FindingT8aForms`, `FindingL5aForms`,
+  `FindingT4aForms`, `FindingT4aT8aNoForm`, `FindingT7aExcludesFirst`. In `A` and `A × A` the
+  aggregate is 0 at the four states (`tforms_pp_zero`: one profile `{1}` by (C3w), one value by
+  (I1a) and (P1a), which (P8a) at `(s, s)` makes 0), so both plays realise the sequence `(0, 0)`
+  (`tforms_tpAt_zero`).
 
 **Status**: proved in Lean, with the standard axioms only.
 -/
@@ -518,8 +517,7 @@ private theorem tforms_discSum_zero (γ η : ℝ) :
     discSum γ (([0, 0] : List ℝ).map fun x => (2 : ℝ) ^ (-(η * x))) = 1 + γ := by
   simp [discSum_cons, discSum_nil]
 
-/-! ### (T8), (L5), (T4) and (T7) against the forms of Proposition 5 (step W7), moved from
-`Trial/Power/Axioms/Findings.lean` -/
+/-! ### (T8), (L5), (T4) and (T7) against the forms of Proposition 5 -/
 
 /-- **(T8a) excludes the second and the third form of Proposition 5** [proved].  In the model
 `A` (`s → t`, one goal `{s, t}`) and in `A × A` every state has the capability profile `(1)` by

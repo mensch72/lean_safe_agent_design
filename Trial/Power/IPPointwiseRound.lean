@@ -1,7 +1,7 @@
 import Trial.Power.IPPointwise
 
 /-!
-# Individual power, pointwise: the statements on the Round domain (trial)
+# Trial: Individual power on models in rounds is not negative where every state lies in a goal
 
 Task 3.2 (a) of the plan (Phase B), continued from `Trial/Power/IPPointwise.lean`.  The laws of
 the power sum of a list are read here for the count `RoundGACObject.powerCount` of a model of

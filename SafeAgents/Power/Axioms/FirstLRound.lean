@@ -6,13 +6,12 @@ import SafeAgents.Power.Axioms.FirstLT
 /-!
 # The first theorem of the level L on the Round domain: steps X10 and X10T
 
-The claims of step X10 of `notes/phase-a-ptl-findings.md` (Section 6.4), moved here from the
-trial (`Trial/Power/Axioms/FirstLRound.lean`) with their statements unchanged, and proved:
+The claims of step X10 of `notes/phase-a-ptl-findings.md` (Section 6.4), proved:
 `FirstTheoremLRound` (one of the three forms of Proposition 6) and, beside it,
-`FirstTheoremLRoundRA` and `FirstTheoremLRoundT4`, with (L-RA), resp. (L-T4), added, concluding
-the third form (with `λ > 0` under (L-RA)); and (ruling 112) the claims
-`FirstTheoremLRoundSC`, `FirstTheoremLRoundSCRA` and `FirstTheoremLRoundSCT4`, with (T8-SC)
-(`AxiomT8SC`) added to the hypotheses on `T`.
+`FirstTheoremLRoundRA` and `FirstTheoremLRoundT4`, with (L-RA), resp. (L-T4), added, concluding the
+third form (with `λ > 0` under (L-RA)); and (ruling 112) the claims `FirstTheoremLRoundSC`,
+`FirstTheoremLRoundSCRA` and `FirstTheoremLRoundSCT4`, with (T8-SC) (`AxiomT8SC`) added to the
+hypotheses on `T`.
 
 All six follow from the repaired first theorem of the level T, `FirstTheoremTRoundSC`, proved in
 `SafeAgents/Power/Axioms/FirstTSC.lean` (`firstTheoremTRoundSC`). With (T8-SC):

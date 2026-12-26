@@ -181,7 +181,6 @@ import Trial.GoalFree.Own
 import Trial.GoalFree.People
 import Trial.GoalFree.PeopleForm
 import Trial.GoalFree.PeopleMetrics
-import Trial.GoalFree.PeopleNeeded
 import Trial.GoalFree.PeopleNeededLists
 import Trial.GoalFree.PlanCapacity
 import Trial.GoalFree.Prospects
@@ -389,8 +388,6 @@ import Trial.Mind.ShareEvent
 import Trial.Mind.ShareEventEx
 import Trial.Models.Discount
 import Trial.Models.GoalExamples
-import Trial.Models.Goals
-import Trial.Models.Humans
 import Trial.Models.Inputs
 import Trial.Models.Reorder
 import Trial.Models.ReorderChain
@@ -412,12 +409,10 @@ import Trial.Parallel.TickProduct
 import Trial.Parallel.UnitDiscount
 import Trial.Power.AdversaryPlayers
 import Trial.Power.Axioms.Counters
-import Trial.Power.Axioms.Duration
 import Trial.Power.Axioms.Findings
 import Trial.Power.Axioms.FirstIP34E
 import Trial.Power.Axioms.FirstIPVerdict
 import Trial.Power.Axioms.FirstIPVerdictUncond
-import Trial.Power.Axioms.FirstIPVerdictZ
 import Trial.Power.Axioms.FirstIPVerdictZCap
 import Trial.Power.Axioms.FirstIPVerdictZEmpty
 import Trial.Power.Axioms.FirstIPVerdictZFaithful
@@ -501,7 +496,6 @@ import Trial.Power.CountSMCounts
 import Trial.Power.CountSMFirst
 import Trial.Power.CountSMReadings
 import Trial.Power.CountSMUnique
-import Trial.Power.CountTree
 import Trial.Power.Data
 import Trial.Power.DecisionAxioms
 import Trial.Power.DecisionForms
@@ -534,7 +528,6 @@ import Trial.Power.LevelCEnd
 import Trial.Power.LevelCSelection
 import Trial.Power.LimitI
 import Trial.Power.LimitPTL
-import Trial.Power.Objects
 import Trial.Power.Operations
 import Trial.Power.OperationsProdCounter
 import Trial.Power.P5aExpClaims
@@ -605,11 +598,7 @@ import Trial.Power.SMCounter
 import Trial.Power.SMCounterP4
 import Trial.Power.SMCounterWF
 import Trial.Power.SMFirstIP
-import Trial.Power.SMFirstIPPow
-import Trial.Power.SMFirstPC01
-import Trial.Power.SMFirstPSumWF
 import Trial.Power.SMFirstTEv
-import Trial.Power.SMIPC01
 import Trial.Power.SMInstClaims
 import Trial.Power.SMInstTCoupled
 import Trial.Power.SMInstTCoupledEx
@@ -622,12 +611,10 @@ import Trial.Power.SMSplitGoalUnit
 import Trial.Power.SMSplitGoalVerdict
 import Trial.Power.SemiMarkovExamples
 import Trial.Power.SemiMarkovMetric
-import Trial.Power.SemiMarkovModel
 import Trial.Power.SemiMarkovReadings
 import Trial.Power.SemiMarkovWay
 import Trial.Power.Shape
 import Trial.Power.TickExamples
-import Trial.Power.TickModel
 import Trial.Power.TickReadings
 import Trial.Power.TrajCount
 import Trial.Power.TrajCountAgree
@@ -835,7 +822,6 @@ import Trial.Rules.ProposalTree
 import Trial.Rules.ProposalTreeWF
 import Trial.Rules.ProposalWorst
 import Trial.Rules.ProposalWorstDegree
-import Trial.Rules.ProposalWorstRule
 import Trial.Rules.ProposalWorstTree
 import Trial.Rules.RefAxioms
 import Trial.Rules.RefAxiomsDecline

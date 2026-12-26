@@ -11,8 +11,7 @@ predicate of its own (ruling 46): (I1a) to (I1c), (I2a), (I2b), (I3a) to (I3c), 
 (I5a), (I5b), (I6a), (I6e), (I6n); (I7) has one reading on the synchronous product and the bare
 name. Of the readings of (I1), the user takes (I1a) for the meaning of the EMPO paper.
 
-Moved from `Trial/Power/Axioms/I.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e), level I.
+Specification: plan task 2.1 (e), level I.
 -/
 
 namespace SafeAgents

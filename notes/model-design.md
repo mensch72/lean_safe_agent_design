@@ -54,7 +54,7 @@ take "one time unit". The user had not asked for any of this (the ruling says ho
   The statements of Sections 2.3, 2.4 and 2.7 to 2.9 are proved in
   `Trial/Models/Discount.lean` (step 4 of the batch).
 - *Marks.* The world model of Section 4.2 and the records of Sections 8.1 and 8.2 are in the
-  library in the new form (`Trial/Models/World.lean`, `Trial/Power/Objects.lean`,
+  library in the new form (`SafeAgents/Models/World.lean`, `SafeAgents/Power/Axioms/Objects.lean`,
   `Trial/Power/Round.lean`; steps 5, 7 and 8 of the batch).
 - *The record of the earlier checks*, Sections 12 to 15, speaks of the time unit, of `units`,
   of `FactorFits` and of tied factors as they stood in those versions.
@@ -2552,7 +2552,7 @@ def HumanModel.PosWeights [Zero K] [LT K] (H : HumanModel S F A X K) : Prop :=
   weighted readings divide by the total weight in K. Positive scalars as a subtype: it needs an
   order where the structure is declared, as in (b).
 
-**[compiled]** in the library (`Trial/Models/Humans.lean`; the builders in
+**[compiled]** in the library (`SafeAgents/Models/Humans.lean`; the builders in
 `Trial/Power/Data.lean`, `Trial/Power/Round.lean`, `Trial/Power/Operations.lean` and
 `Trial/Parallel/Product.lean`); `toHumanModel_unitWeights`, `prod_unitWeights` and
 `par_unitWeights` are **[proved in the library]**.
@@ -3194,10 +3194,10 @@ theorem DiscountRule.paper_weight [Field K] (dr dh : Discount K) (G : EventGameF
       (DiscountRule.paper dr dh).weight G none = G.weight dr.weight
 ```
 
-**[compiled]** in the library (`Trial/Power/Objects.lean`, step 8 of the batch); `ofRate_fits`
-and `paper_weight` are **[proved in the library]**. In the form of Version 2.3 the declarations
-were compiled and `paper_weight` was proved in scratch. That form had one number in the place
-of the factor function, a predicate `Fits` relative to a world model's time unit, and a
+**[compiled]** in the library (`SafeAgents/Power/Axioms/Objects.lean`, step 8 of the batch);
+`ofRate_fits` and `paper_weight` are **[proved in the library]**. In the form of Version 2.3 the
+declarations were compiled and `paper_weight` was proved in scratch. That form had one number in the
+place of the factor function, a predicate `Fits` relative to a world model's time unit, and a
 predicate `Tied` for two models; `ofRate` is new. The library adds `DiscountRule.paper_fits`:
 the paper's rule fits if its two pairs fit.
 
@@ -3460,7 +3460,7 @@ nothing, and weighted objects are judged by the weighted readings; (3)
 `GACObject.IsAdversarialOf` asks B to have the rule of C (before, both were evaluated at one
 rule).
 
-**[compiled]** in the library (`Trial/Power/Objects.lean` and the files above);
+**[compiled]** in the library (`SafeAgents/Power/Axioms/Objects.lean` and the files above);
 `paper_sameAlong` and the three statements of the link are **[proved in the library]**.
 
 ### 8.2 The Round domain as a type, and its interpretation

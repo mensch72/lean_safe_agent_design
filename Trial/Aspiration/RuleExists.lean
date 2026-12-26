@@ -1,7 +1,7 @@
 import Trial.Aspiration.RuleGuarantee
 
 /-!
-# Trial: the statement `exists_rule`, and why it is weaker than its name (plan task 9.2)
+# Trial: A rule whose labels code the history reaches every aspiration that can be reached
 
 The statement `exists_rule` of `Trial/Aspiration/Rule.lean`, proved here unchanged.  **It does not
 carry its intended meaning.**  It asks only that the value of a rule with labels `Set V` lies in the

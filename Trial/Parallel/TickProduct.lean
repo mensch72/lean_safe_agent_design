@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.Domains
 import Trial.Parallel.Relations
 
 /-!
-# Trial: the parallel products on the Tick domain (plan task 2.20)
+# Trial: Two plays side by side on the Tick domain: claims that fail, with counterexamples
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Domains/Parallel/TickProduct.lean`; wave 11 moved the proved

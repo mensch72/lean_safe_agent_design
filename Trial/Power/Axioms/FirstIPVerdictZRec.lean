@@ -1,7 +1,7 @@
 import Trial.Power.Axioms.Parallel
 
 /-!
-# A repair of `FirstTheoremIPZRel`: the coverage domain with the laws of the record
+# Trial: General models in which the records of the humans obey their laws, and an empty claim
 
 For review (rule 37).  `coverageDomain` asks nothing of the record's policies `H.cond` and
 `H.joint`, under which the capability is evaluated (`HumanModel.aimed`), so capabilities

@@ -10,9 +10,7 @@ time in the state is the named predicate `EventGameForm.Timed`; and the inclusio
 SemiMarkov. The admissible pairs, with weak coverage, and the domain on the general layer
 (`SemiMarkovAdm`, `semiMarkovDomain`) are in `SafeAgents/Power/Axioms/Domains.lean`.
 
-Moved from `Trial/Power/SemiMarkovDomain.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with
-names, statements, proofs and documentation comments unchanged. Specification:
-`notes/semi-markov-domain.md`, Sections 2, 5, 8.1 and 11, with rulings 82 to 85.
+Specification: `notes/semi-markov-domain.md`, Sections 2, 5, 8.1 and 11, with rulings 82 to 85.
 -/
 
 namespace SafeAgents

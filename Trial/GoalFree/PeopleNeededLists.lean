@@ -2,17 +2,22 @@ import Trial.GoalFree.PeopleMetrics
 import Trial.GoalFree.ProspectsNeededPeople
 
 /-!
-# Trial: no axiom on several persons can be left out, for the other lists on one human
+# Trial: No axiom on several persons can be left out, for each of three lists for one human
 
-`PeopleNeeded.lean` shows this if the list for one human alone is `GoalFreeAxioms`. Here are the
-two other lists of `PeopleMetrics.lean`: `RegAxioms`, the list of `regKlyubin ζ r`, and the list of
-`family_iff`, whose metrics are `familyPower β ζ r` with `0 ≤ β ≤ 1`.
+The four axioms on groups (`People.lean`) stand beside a list of axioms for one human alone. There
+are three such lists (`PeopleMetrics.lean`): `GoalFreeAxioms`, the list of `power ζ r`, the
+individual power of the published note; `RegAxioms`, the list of `regKlyubin ζ r`; and the list of
+`family_iff`, whose metrics are `familyPower β ζ r` with `0 ≤ β ≤ 1`. With each of them none of the
+four axioms follows from the others.
 
 The examples are those of `ProspectsNeededPeople.lean`. They work for every metric for one human
 under which the powers of two unrelated outlooks add up and every number from 0 on is a power.
 A metric with one of the two lists is one (`OptionAxioms.exists_value`, `RegAxioms.exists_value`).
 
 * `people_needed`: the four examples in one statement, for such a metric.
+* **`people_power_needed`**: for each `ζ ≥ 1` and `r ≥ 0`, and for each of the four axioms on
+  groups, a value of groups that is `power ζ r` for one human alone and so meets the list
+  `GoalFreeAxioms` there, meets the other three axioms on groups, and does not meet this one.
 * **`people_reg_needed`**: for each `ζ ≥ 1` and `r ≥ 0`, and for each of the four axioms on groups,
   a value of groups that is `regKlyubin ζ r` for one human alone and so meets the list `RegAxioms`
   there, meets the other three axioms on groups, and does not meet this one.
@@ -63,6 +68,30 @@ theorem RegAxioms.exists_value (hX : RegAxioms X) {x : ℝ} (hx : 0 ≤ x) :
   have h1 : X (freeChoice Bool) = 1 := freeChoice_bool hX.shared hX.optionsAdd
   exact GoalFree.exists_value hX.shared (Or.inl hX.seenLotBits) (ok_freeChoice Bool)
     (h1 ▸ one_pos) hx
+
+/-- **None of the four axioms on groups can be left out if the list for one human is
+`GoalFreeAxioms`.**
+
+* `hζ`, `hr`: `1 ≤ ζ`; `0 ≤ r`
+* `ζ`, `r`: the numbers of the metric for one human (implicit), with `hζ`: at least 1, `hr`: at
+  least 0
+
+The result: for each of the four axioms a value of groups that is `power ζ r`, the individual power
+of the published note, for one human alone, with the list `GoalFreeAxioms`, meets the other three
+and does not meet this one. The axioms come in the order `AxiomPeopleSplit`,
+`AxiomPeopleSeparable`, `AxiomPeopleAlike`, `AxiomPeopleNoComp`. -/
+theorem people_power_needed {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) :
+    GoalFreeAxioms (power ζ r) ∧
+      (∃ Φ : Multiset (ℝ × Situation) → ℝ, alone Φ = power ζ r ∧ ¬ AxiomPeopleSplit Φ ∧
+        AxiomPeopleSeparable Φ ∧ AxiomPeopleAlike Φ ∧ AxiomPeopleNoComp Φ) ∧
+      (∃ Φ : Multiset (ℝ × Situation) → ℝ, alone Φ = power ζ r ∧ AxiomPeopleSplit Φ ∧
+        ¬ AxiomPeopleSeparable Φ ∧ AxiomPeopleAlike Φ ∧ AxiomPeopleNoComp Φ) ∧
+      (∃ Φ : Multiset (ℝ × Situation) → ℝ, alone Φ = power ζ r ∧ AxiomPeopleSplit Φ ∧
+        AxiomPeopleSeparable Φ ∧ ¬ AxiomPeopleAlike Φ ∧ AxiomPeopleNoComp Φ) ∧
+      ∃ Φ : Multiset (ℝ × Situation) → ℝ, alone Φ = power ζ r ∧ AxiomPeopleSplit Φ ∧
+        AxiomPeopleSeparable Φ ∧ AxiomPeopleAlike Φ ∧ ¬ AxiomPeopleNoComp Φ :=
+  have h := power_axioms hζ hr
+  ⟨h, people_needed h.oneAfterOther fun _ hx => h.exists_value hx⟩
 
 /-- **None of the four axioms on groups can be left out if the list for one human is that of
 `regKlyubin`.**

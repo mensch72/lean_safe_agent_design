@@ -3,7 +3,7 @@ import SafeAgents.Power.Axioms.FirstTSC
 import Trial.Power.Axioms.SumForm
 
 /-!
-# The first theorem of the level T on the Round domain: the claim of step X8
+# Trial: A claim that singles out the form of trajectory power on models in rounds is false
 
 The candidate claim `FirstTheoremTRound` of step X8 of `notes/phase-a-ptl-findings.md` (Section
 6.3), stated; it is false as stated (ruling 108): `not_firstTheoremTRound` [proved] refutes it,

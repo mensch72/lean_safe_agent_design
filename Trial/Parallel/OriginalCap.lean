@@ -1,7 +1,7 @@
 import SafeAgents.Power.Axioms.ParRelationsCap
 
 /-!
-# The original waypoint-ending pair-capability claim
+# Trial: Two plays side by side: a claim on the capability for a pair of goals that fails
 
 The strengthened proof in `ParRelationsCap` suggests two possible relaxations.  Persistence is
 enough in the `joint₂` sub-move branch: if component 1 is already in its goal, its capability is

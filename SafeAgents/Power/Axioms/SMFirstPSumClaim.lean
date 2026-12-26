@@ -4,14 +4,12 @@ import SafeAgents.Power.Axioms.SMFirstIP
 /-!
 # The claims `SMFirstTheoremPSum`, `SMFirstTheoremPSumWF` and `SMFirstTheoremPSumC01`, proved
 
-The claim `SMFirstTheoremPSum` of `Trial/Power/SMLevels.lean`, its variant with (P4a) on the
-well-formed models `SMFirstTheoremPSumWF` of `Trial/Power/SMFirstPSumWF.lean` and its variant
-with (C01) `SMFirstTheoremPSumC01` of `Trial/Power/SMFirstPC01.lean` (ruling 112), moved here with
-their statements unchanged, and their proofs: the log-sum form of the aggregate of several counted
-humans (`SMLat.logSumForm`, `SafeAgents/Power/Axioms/SMFirstPSumModel.lean`), which reads (P4a) on
-the well-formed models only, at the profiles of whole goal counts, and does not use (C01).
-(P4a) implies (P4a) on the well-formed models (`axiomP4aSMWF_of_axiomP4aSM`), so the first claim
-follows from the second.
+The claim `SMFirstTheoremPSum`, its variant with (P4a) on the well-formed models
+`SMFirstTheoremPSumWF` and its variant with (C01) `SMFirstTheoremPSumC01` (ruling 112), and their
+proofs: the log-sum form of the aggregate of several counted humans (`SMLat.logSumForm`,
+`SafeAgents/Power/Axioms/SMFirstPSumModel.lean`), which reads (P4a) on the well-formed models only,
+at the profiles of whole goal counts, and does not use (C01). (P4a) implies (P4a) on the well-formed
+models (`axiomP4aSMWF_of_axiomP4aSM`), so the first claim follows from the second.
 -/
 
 namespace SafeAgents

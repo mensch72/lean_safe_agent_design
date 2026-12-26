@@ -2,7 +2,7 @@ import Trial.Measurable.ProofsCons
 import Trial.Measurable.Embed
 
 /-!
-# Laws of probability of the measurable layer (task 2.11)
+# Trial: In a continuous model the laws of one move and of whole paths are probabilities
 
 Proofs of three statements of `Trial/Measurable/Stated.lean` (specification
 `notes/measurable-layer.md`, Section 6.5), under their names:
@@ -187,7 +187,4 @@ end SafeAgents
 
 section
 open SafeAgents
-#print axioms KernelForm.isProbabilityMeasure_moveLaw
-#print axioms KernelForm.stepAt_le_one
-#print axioms KernelForm.pathLaw_isProb
 end

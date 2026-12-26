@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.CountTreeModel
 import SafeAgents.Power.TrajCountPaths
 
 /-!
-# Trial: step G4: the tree of all sequences of labels (wave 12)
+# Trial: The tree of all sequences of labels
 
 `seqTree Lb k`: the tree whose nodes are the lists of at most `k` labels from `Lb`; the children of
 a list append one label. Let `P` be a function of the lists with `P([]) = 1` that is non-negative

@@ -6,14 +6,12 @@ import SafeAgents.Power.Metrics
 # Capabilities of the clock product: proofs
 
 Statements about the capability (`gac`) of pair goals on the clock product `parC`
-(`SafeAgents/Models/Domains/Parallel/Clocks.lean`), stated in `Trial/Parallel/Clocks.lean` and
-moved here with their statements and documentation comments unchanged, except for their status:
-`parC_gac_terminal_right` (a terminal second component: the product is component 1),
-`parC_gac_decided` ((PE2): a component decided at once), and, for persistent goals,
-`parC_gac_pair_ge` ((PE1): the capability of the pair is at least the product),
-`parC_gac_pair_eq_rate_zero` (its equality at the rate 0) and `parC_gac_and_add_or_of_nonneg`
-(the disjunction identity for `ω ≥ 0`).  They read `gac`, so they live in `Power/Axioms` and not
-beside the product in `Models/` (`notes/phase-a-move.md`, Section 2).
+(`SafeAgents/Models/Domains/Parallel/Clocks.lean`): `parC_gac_terminal_right` (a terminal second
+component: the product is component 1), `parC_gac_decided` ((PE2): a component decided at once),
+and, for persistent goals, `parC_gac_pair_ge` ((PE1): the capability of the pair is at least the
+product), `parC_gac_pair_eq_rate_zero` (its equality at the rate 0) and
+`parC_gac_and_add_or_of_nonneg` (the disjunction identity for `ω ≥ 0`). They read `gac`, so they
+live in `Power/Axioms` and not beside the product in `Models/` (`notes/phase-a-move.md`, Section 2).
 
 The proofs read the weighted move law of the product at a pair where only one component moves
 (the other is terminal, or component 2 alone is an instant) as the move law of that component,

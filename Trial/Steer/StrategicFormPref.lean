@@ -1,7 +1,7 @@
 import Trial.Steer.StrategicFormAtt
 
 /-!
-# Trial: the exponents in Proposition 1 of the steerability note (plan task 4.5, part (A))
+# Trial: Which exponents the axioms on preference between goals leave
 
 Moving capability from a more to a less attainable goal raises `∑_g C_g^ζ′` iff `ζ′ < 1`, and
 lowers it iff `ζ′ > 1`.  So the axioms of `StrategicFormAtt.lean` with (sI5′), Weakest-Goal

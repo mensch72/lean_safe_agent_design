@@ -1,7 +1,7 @@
 import Trial.Mind.Belief
 
 /-!
-# Trial: perfect recall on route I with the view as the memory (plan task 5.2)
+# Trial: An AI player whose memory is all that it has seen has perfect recall
 
 `perfectRecall_of_recordsView`: on the form of route I whose memory is the view, shown to the AI
 player `r` alone, a sensor that shows `r` its own play gives `r` perfect recall and no

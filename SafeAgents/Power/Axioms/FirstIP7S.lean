@@ -37,9 +37,7 @@ Q1 (`QuasiArithRepSeq`) as an argument (rule 8a). `S` is `[0, γ_C]` (`Icc 0 (ga
 * **P9, the separable form**: `ip7S_separable` (`IPSeparable`), with `f` extended linearly to
   `[γ_C, 1]`.
 * **The claims** `FirstTheoremIP7S` (ruling 97) and `FirstTheoremIPRound` (ruling 103), with
-  `firstTheoremIPRound_of_IP7S`, moved from `Trial/Power/Axioms/FirstTheorems.lean` with their
-  statements and documentation comments unchanged but for the statuses (rule 37), and their
-  proofs `firstTheoremIP7S` and `firstTheoremIPRound`.
+  `firstTheoremIPRound_of_IP7S`, and their proofs `firstTheoremIP7S` and `firstTheoremIPRound`.
 
 **Status**: proved in Lean, with the standard axioms only (`propext`, `Classical.choice`,
 `Quot.sound`). Of the hypotheses of `FirstTheoremIP7S`, (C1a) and (C6a) are not used; P3 does

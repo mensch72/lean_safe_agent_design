@@ -4,13 +4,12 @@ import SafeAgents.Power.Axioms.SMFirstIP
 /-!
 # The claims `SMFirstTheoremPWeightedScale`, `…WF` and `…C01`, proved
 
-The claim `SMFirstTheoremPWeightedScale` of `Trial/Power/SMLevels.lean`, its variant with (P4a)
-on the well-formed models `SMFirstTheoremPWeightedScaleWF` of `Trial/Power/SMCounterWF.lean` and
-its variant with (C01) `SMFirstTheoremPWeightedScaleC01` of `Trial/Power/SMFirstPC01.lean`
-(ruling 112), moved here with their statements unchanged, and their proofs: the weighted log-sum
-form (`SMWLat.weightedForm`, `SafeAgents/Power/Axioms/SMFirstPWScale.lean`), which reads (P4a) on
-the well-formed models only and does not use (C01). (P4a) implies (P4a) on the well-formed models
-(`axiomP4aSMWF_of_axiomP4aSM`), so the first claim follows from the second.
+The claim `SMFirstTheoremPWeightedScale`, its variant with (P4a) on the well-formed models
+`SMFirstTheoremPWeightedScaleWF` and its variant with (C01) `SMFirstTheoremPWeightedScaleC01`
+(ruling 112), and their proofs: the weighted log-sum form (`SMWLat.weightedForm`,
+`SafeAgents/Power/Axioms/SMFirstPWScale.lean`), which reads (P4a) on the well-formed models only and
+does not use (C01). (P4a) implies (P4a) on the well-formed models (`axiomP4aSMWF_of_axiomP4aSM`), so
+the first claim follows from the second.
 -/
 
 namespace SafeAgents

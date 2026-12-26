@@ -4,12 +4,11 @@ import SafeAgents.Axiomatics.Steps
 /-!
 # The separable form of the level I on the SemiMarkov domain, with (C01)
 
-The argument for the repair `SMFirstTheoremIPSepC01` (`notes/phase-a-g-semimarkov.md`, Section
-3.3; step Y6 of its Section 6): with (C01) the separable form of the level I holds on the
-SemiMarkov domain.  The claim, moved from `Trial/Power/SMFirstIP.lean` with its statement
-unchanged, and its proof are in `SMIPC01Claim.lean`.  For the logarithmic form, the variant
-`SMFirstTheoremIPC01Static` of `SMFirstTheoremIPC01` adds the hypothesis `SMStaticMultiples`
-(static race products realise `m`, `k` ones and `k • m` together) and is proved here.
+The argument for the repair `SMFirstTheoremIPSepC01` (`notes/phase-a-g-semimarkov.md`, Section 3.3;
+step Y6 of its Section 6): with (C01) the separable form of the level I holds on the SemiMarkov
+domain. The claim and its proof are in `SMIPC01Claim.lean`. For the logarithmic form, the variant
+`SMFirstTheoremIPC01Static` of `SMFirstTheoremIPC01` adds the hypothesis `SMStaticMultiples` (static
+race products realise `m`, `k` ones and `k • m` together) and is proved here.
 
 Write `Φ(m)` for the power of a realised profile `m` (`SMIPC01.phi`; unique by (I1a)), and call a
 profile *filled* (`SMIPC01.Fill`) if its entries lie in `[0, 1]` and one is positive.  The level C

@@ -1,7 +1,7 @@
 import Trial.Rules.SeveralVersions
 
 /-!
-# The order that reads shares only, and how strict a rule is (trial, for review)
+# Trial: Rules for which only the share of the margin that an action leaves counts
 
 `SeveralVersions.lean` has two versions of a rule with several constraints near the critical level.
 In the first the factors of assistance and of the other constraints are constant and the penalty on

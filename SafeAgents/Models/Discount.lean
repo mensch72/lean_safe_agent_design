@@ -10,9 +10,7 @@ metric's weight takes, beside its rate `ω`, a factor function `χ`, where `χ d
 over the real numbers it is `expFactor ω`. Time is one real variable on a single scale, and no model
 has a time unit (ruling 38).
 
-Moved from `Trial/Models/Discount.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification: `notes/model-design.md`,
-Sections 2.3, 2.4, 2.7, 2.8 and 2.9.
+Specification: `notes/model-design.md`, Sections 2.3, 2.4, 2.7, 2.8 and 2.9.
 -/
 
 namespace SafeAgents

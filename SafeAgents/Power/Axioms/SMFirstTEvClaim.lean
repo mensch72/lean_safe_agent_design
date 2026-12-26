@@ -3,9 +3,8 @@ import SafeAgents.Power.Axioms.SMEvChainReal
 /-!
 # The claims `SMFirstTheoremTEvSC` and `SMFirstTheoremTEv`, proved
 
-The claims `SMFirstTheoremTEvSC` and `SMFirstTheoremTEv` of `Trial/Power/SMLevels.lean` (the
-first theorems of the level T per event on the SemiMarkov domain), moved here with their
-statements unchanged, and their proofs `smFirstTheoremTEvSC` and `smFirstTheoremTEv`.
+The claims `SMFirstTheoremTEvSC` and `SMFirstTheoremTEv` (the first theorems of the level T per
+event on the SemiMarkov domain), and their proofs `smFirstTheoremTEvSC` and `smFirstTheoremTEv`.
 
 Under the hypotheses of `SMFirstTheoremPOne` the chains of
 `SafeAgents/Power/Axioms/SMEvChainWorld.lean` realise every list of a play with one counted

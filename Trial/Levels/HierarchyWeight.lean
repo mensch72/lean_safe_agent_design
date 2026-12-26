@@ -1,7 +1,7 @@
 import Trial.Levels.Hierarchy
 
 /-!
-# Trial: the weighted macro form (plan task 2.9, Stage 6)
+# Trial: The discounted steps of a coarse model are mixtures of those of the fine one
 
 `macroForm_weight` with its proof: the weighted closed kernel of the macro form is the mixture
 of the lumped exit kernels of the weighted fine kernel.  The statement stood in

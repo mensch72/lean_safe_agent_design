@@ -7,10 +7,8 @@ import SafeAgents.Power.Axioms.RoundSim
 
 Adding a human, a delay and the time refinement (inserting copies) on the SemiMarkov domain as a
 type (`SemiMarkovModel`): their capabilities and weak coverage, as on the Tick domain
-(`SafeAgents/Power/Axioms/TickOps.lean`).  Moved from `Trial/Power/SemiMarkovModel.lean` in
-Phase A (plan task 3.8 (b)), with names, statements and documentation comments unchanged; the
-proofs and the helpers (prefix `domQB`) are new.  The laws of the round structure of the changed
-models are those of their models of the Tick domain with no time (`toTick0`).
+(`SafeAgents/Power/Axioms/TickOps.lean`). The laws of the round structure of the changed models are
+those of their models of the Tick domain with no time (`toTick0`).
 -/
 
 namespace SafeAgents

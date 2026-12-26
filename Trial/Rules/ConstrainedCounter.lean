@@ -2,7 +2,7 @@ import Trial.Rules.ConstrainedVerdictsYes
 import Trial.Rules.ConstrainedDoor
 
 /-!
-# Counterexamples on two and three actions (trial)
+# Trial: Counterexamples for rules constrained by long-term power, on two and three actions
 
 The small choice points that show which axioms the versions of the reference fail
 (`Trial/Rules/ConstrainedVerdictsNo.lean`), one lemma for each axiom, stated for every version that

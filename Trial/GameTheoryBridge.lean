@@ -4,7 +4,7 @@ import GameTheory.Languages.FOSG
 import GameTheory.Protocol.Backward
 
 /-!
-# Trial bridge into GameTheory (plan task 2.14)
+# Trial: An event game form as a stochastic game of the library GameTheory
 
 A real event game form, from a start state, is compiled into a factored-observation stochastic game
 of GameTheory (`GameTheory.Languages.FOSG.Game`): for real scalars, without discounting, with a set

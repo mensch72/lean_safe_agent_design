@@ -5,9 +5,8 @@ import SafeAgents.Power.Axioms.Realise
 /-!
 # The first theorem at the level C on the Round domain (Proposition 1 of the EMPO paper)
 
-Step T1 of `notes/phase-a-gac-ip.md`, Section 9: `FirstTheoremGAC`, moved here from
-`Trial/Power/Axioms/FirstTheorems.lean` once proved, unchanged (rule 37), and its proof
-`firstTheoremGAC`, following Section 3 of the note, items (A) to (I).
+Step T1 of `notes/phase-a-gac-ip.md`, Section 9: `FirstTheoremGAC` and its proof `firstTheoremGAC`,
+following Section 3 of the note, items (A) to (I).
 
 * **The capability of a law** (`gacOfLaw`): the value `Φ ℓ` of a realised law `ℓ` of the next
   capability, one for all models by (C4a) (`gacOfLaw_eq`); every lottery on `V₀ = [0, γ_C] ∪ {1}`

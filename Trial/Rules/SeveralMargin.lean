@@ -2,7 +2,7 @@ import Trial.Rules.SeveralFormIff
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
-# Several constraints: how the factors read the margin (trial, for review)
+# Trial: Several constraints: how their weights may depend on the margin above the critical level
 
 `SeveralForm.lean` gives the form of a rule at one reference. This file asks how its factors may
 depend on the **margin** `m`: how far the long-term power at the present state lies above the

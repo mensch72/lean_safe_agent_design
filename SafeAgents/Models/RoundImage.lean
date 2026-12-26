@@ -11,10 +11,6 @@ waypoint move; at every draw of a human the interpreted joint law is a probabili
 well-formed model lies in the Round domain; and the kernel of its waypoint chain from the start of
 a round is the weight of the duration 1 times the image of the paper's law of the next state.
 
-Moved from `Trial/Power/Round.lean` in Phase A (plan task 3.8 (b)), with names, statements and
-documentation comments unchanged except for their status lines; the proofs and the helpers
-(prefix `domQB`) are new.
-
 The chain rule behind the last statement: the product of the conditional laws of the humans'
 sub-moves (`FinDist.condNext`) gives back the joint law.  It is proved as
 `RoundForm.domQB_chain`: from a valid state inside a round, the mass of the recorded prefix times a

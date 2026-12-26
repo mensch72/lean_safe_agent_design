@@ -1,7 +1,7 @@
 import Trial.Examples.Grid
 
 /-!
-# Trial: the remedy of L15, a listing by rank and a table on a search tree (plan task 2.17)
+# Trial: Test: Lean computes the reachable states and a capability on a grid with 2,440 states
 
 On the grid of `Trial/Examples/Grid.lean` (2,440 states) the test of L15 applied on both counts:
 `reachableStates` did not evaluate in the kernel (its sort `List.mergeSort` was defined by

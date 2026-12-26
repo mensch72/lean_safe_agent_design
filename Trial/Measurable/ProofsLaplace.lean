@@ -252,5 +252,4 @@ end SafeAgents
 
 section
 open SafeAgents
-#print axioms WaitLaw.laplaceWeight_toMeasure
 end

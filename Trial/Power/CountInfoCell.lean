@@ -2,7 +2,7 @@ import Trial.Power.CountInfoBlind
 import Trial.Power.CountInfoLinear
 
 /-!
-# Trial: step G4: the count that REC alone selects (wave 12)
+# Trial: Observed states as events: the one count that the recursion axiom selects
 
 With observed states as waypoints, at unit waits. `cellCount a ζ`: N2 along the paths of world
 states, with the aims at the observations. It is N2 with full information (`cellCount_full`) and

@@ -4,13 +4,12 @@ import SafeAgents.Models.Domains.Parallel.Product
 # The laws of the race product: proofs
 
 The rank law, the time in the state and the well-formedness of the race product `parA`
-(`SafeAgents/Models/Domains/Parallel/Product.lean`), stated in `Trial/Parallel/Product.lean` and
-moved here with their statements and documentation comments unchanged, except for their status.
-The fourth statement of the trial, `WaypointBeforeEnd` of the product from that of the components
-and the event times of component 1, is false (`not_parAWaypointBeforeEnd`, in the trial file:
-a sub-move of component 1 that goes back in time inside a joint event lands at a terminal state);
-the repair beside it, `parA_waypointBeforeEnd_of_timeInState`, asks in addition that the time is
-in the state of component 1 (`TimeInState`), so that sub-moves keep the time.
+(`SafeAgents/Models/Domains/Parallel/Product.lean`). The fourth statement of the trial,
+`WaypointBeforeEnd` of the product from that of the components and the event times of component 1,
+is false (`not_parAWaypointBeforeEnd`, in the trial file: a sub-move of component 1 that goes back
+in time inside a joint event lands at a terminal state); the repair beside it,
+`parA_waypointBeforeEnd_of_timeInState`, asks in addition that the time is in the state of component
+1 (`TimeInState`), so that sub-moves keep the time.
 
 The proofs read the moves of the product through `parA_isMove_cases`: every move of `parA` is a
 move of one component, outside a joint event or in one of its two parts, with the rank and the

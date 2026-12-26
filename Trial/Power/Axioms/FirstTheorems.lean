@@ -4,20 +4,20 @@ import SafeAgents.Axiomatics.ClassicalProofsScale
 import Trial.Power.Axioms.Paper
 
 /-!
-# Trial: the representation results Q1 to Q3 as named hypotheses, and the statements of the
-# first theorems of Phase A
+# Trial: Three statements of the EMPO paper's Proposition 2 on individual power
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Axiomatics/Classical.lean` and
-`SafeAgents/Power/Axioms/FirstTheorems.lean`. What stays here: the claims (`def … : Prop`), which
-move once proved. `InvariantGeneratorScale` (stronger than its sources, so never a named
+`SafeAgents/Power/Axioms/FirstTheorems.lean`. What stays here: three claims (`def … : Prop`), all
+of them settled since: `not_firstTheoremIP`, `not_firstTheoremIP4S`, `firstTheoremIP34E`.
+`InvariantGeneratorScale` (stronger than its sources, so never a named
 hypothesis, plan rule 8a) is proved and moved to
 `SafeAgents/Axiomatics/ClassicalProofsScale.lean` (`invariantGeneratorScale_holds`, 24 December
 2026). Added on 15 December 2026, for review (rule 37): the statements
 of rulings 97 and 98, `FirstTheoremIP7S` and `FirstTheoremIP4SRound`, with the two definitions
 the second needs, `RealisedCap` and `IPLogFormConvexRealised`.
 
-Everything here is a `def … : Prop`: a statement, neither assumed nor proved.
+Everything here is a `def … : Prop`, a statement; the theorems about it are in other files.
 
 * **Named hypotheses** (plan rule 8a), with Mathlib's types only: `QuasiArithRepSeq` and
   `QuasiArithRepLottery` (Q1), `InvariantGeneratorScale` and `InvariantGeneratorShift` (Q2),

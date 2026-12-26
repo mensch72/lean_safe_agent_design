@@ -3,7 +3,7 @@ import SafeAgents.Power.Axioms.SMInstTBend
 import SafeAgents.Power.Axioms.UncondQ1
 
 /-!
-# Trial: the claims of the level T under the instant reading (wave 11), disproved
+# Trial: Two claims on trajectory power read at every instant are false
 
 `notes/phase-a-g-semimarkov.md`, Section 3.6 (step Y11). The two claims here are false, with the
 disproofs beside them; the settled claims of the same step are in the library, in

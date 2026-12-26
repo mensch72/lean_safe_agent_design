@@ -16,8 +16,6 @@ theorem of the note's Section 4.4 (`CountCompatRound`) on the domain `singletonT
 * `CountCompatTheta` (`countCompatTheta`): if the count is `V_θ` with `(a, ζ′, θ)`, then `a = α`,
   `ζ′ = ζ` and `θ = c′ (f 1 − f 0)^ζ`; two-level tree models compare the two local rules.
 
-Both claims are moved verbatim from `Trial/Power/CountTree.lean`.
-
 **Status**: every theorem is proved in Lean, with the standard axioms only.
 -/
 

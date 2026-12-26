@@ -4,9 +4,8 @@ import SafeAgents.Axiomatics.Translation
 /-!
 # The first theorem of the level P on the Round domain, sum form: X6, sufficiency
 
-Step X6 of `notes/phase-a-ptl-findings.md`, Section 7 (the note's Section 6.2, many humans, the
-sum form first, ruling 111): the sufficiency of the candidate `FirstTheoremPRoundSum`, moved here
-from the trial (`Trial/Power/Axioms/FirstPRound.lean`) with its statement unchanged and proved
+Step X6 of `notes/phase-a-ptl-findings.md`, Section 7 (the note's Section 6.2, many humans, the sum
+form first, ruling 111): the sufficiency of the candidate `FirstTheoremPRoundSum`
 (`firstTheoremPRoundSum`). Its necessity and the independence of its axioms are in
 `SafeAgents/Power/Axioms/FirstPRound.lean`.
 

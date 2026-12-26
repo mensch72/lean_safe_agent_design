@@ -7,8 +7,7 @@ import SafeAgents.Power.Axioms.LimitI
 
 Step T5 of `notes/phase-a-gac-ip.md`, Section 9: `PaperCSatisfies`, moved here from
 `Trial/Power/Axioms/Findings.lean` with its statement unchanged (plan rule 37), and proved. It
-stays in the trial with the paper's formulas (`Trial/Power/Axioms/Paper.lean`), which enter the
-library in Phase B (`notes/phase-a-move.md`).
+stays in the trial with the paper's formulas (`Trial/Power/Axioms/Paper.lean`).
 
 * The law of the trajectories, one step at a time (`RoundModel.expect_restLaw_step`): a cut of
   the law at or beyond the rank of the state denotes the law itself.

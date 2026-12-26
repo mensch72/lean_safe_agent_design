@@ -8,8 +8,7 @@ The readings of `notes/phase-a-g-semimarkov.md`, Sections 3.3 and 3.4 (steps Y5 
 `SemiMarkovReadings.lean` does not have: (I3a) and (I7-S) at level I, and (P1a), (P1b), (P2a),
 (P3a), (P4a), (P5-S), (P5-SC), (P6a), (P7a) and (P8-S) at level P with unit weights, with the
 forms that the first theorems of these levels claim, and the weighted profiles of ruling 85 (b).
-The readings stand beside those of the Round domain (rulings 107 to 109); they are definitions,
-and the claims about them are trial statements.
+The readings stand beside those of the Round domain (rulings 107 to 109); they are definitions.
 
 A composition with a static component is read on the race product (`TimedSit.par`) of a timed
 situation and one whose states are all terminal (`StaticPairSM`), at the fresh pair of two start

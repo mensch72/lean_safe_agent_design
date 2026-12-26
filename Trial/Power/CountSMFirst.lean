@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.CountSMChain
 import Trial.Power.CountSM
 
 /-!
-# Trial: step G3 of the bridge on SemiMarkov models with durations: the characterisation
+# Trial: The count on models with durations: the split of a wait forces the discount
 
 The split of a wait gives D-t on models (`notes/phase-a-g-semimarkov.md`, Section 5.3), with the
 statements of `Trial/Power/CountSM.lean`.

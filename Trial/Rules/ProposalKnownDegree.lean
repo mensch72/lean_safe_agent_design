@@ -2,7 +2,7 @@ import Trial.Rules.ProposalKnown
 import Trial.Rules.ProposalWorstDegree
 
 /-!
-# Three more degrees of responsibility where the humans decide (trial)
+# Trial: The contributions with help, by risk and by negligence are degrees of responsibility
 
 In the tree of a play in which the humans decide (`Proposal.peopleTree`) the sum of the third
 reading of the contribution to harm is variant 2 of the library `Responsibility/`

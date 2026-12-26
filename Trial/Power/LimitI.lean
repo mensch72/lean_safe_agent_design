@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.LimitI
 import Trial.Power.Axioms.Paper
 
 /-!
-# Trial: limit statements for the composition axiom (I7) (plan task 3.11, (a) to (c))
+# Trial: How far the EMPO paper's individual power misses the composition axiom
 
 Plan task 3.11, parts (a) to (c), for the EMPO paper's individual power `paperIP γ_h ζ`
 (`Trial/Power/Axioms/Paper.lean`), on the product of two models of the Round domain in which a

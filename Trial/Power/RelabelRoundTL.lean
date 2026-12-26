@@ -2,7 +2,7 @@ import Trial.Power.RelabelRoundClosure
 import SafeAgents.Power.Axioms.RestLaw
 
 /-!
-# Trial: relabelling on the Round domain, the levels T and L (plan task 3.3)
+# Trial: Relabelling on models in rounds: power along a trajectory and long-term power
 
 The two candidate axioms that `Trial/Power/RelabelRound.lean` states only, decided: invariance
 under relabelling of trajectory-specific power (level T) and of long-term power (level L) on

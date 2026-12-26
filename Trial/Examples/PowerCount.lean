@@ -1,7 +1,7 @@
 import SafeAgents.Power.Axioms.Common
 
 /-!
-# Trial: the count-level quantities of the EMPO chain on a model of the Round domain
+# Trial: Power and long-term power without logarithms, for models in rounds
 
 Definitions for review (plan rule 37), written for the worked example
 `Trial/Examples/PowerRound.lean` (Checkpoint 3).  They are the quantities of plan Section 3.3

@@ -5,9 +5,7 @@ import SafeAgents.Models.Domains.Parallel.Product
 
 The race product of forms whose waits are clocks or instants, with ties by ruling 55.
 
-Moved from `Trial/Parallel/Clocks.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification:
-`notes/parallel-evolution.md`, Sections 1.2, 2.7 and 5.
+Specification: `notes/parallel-evolution.md`, Sections 1.2, 2.7 and 5.
 -/
 
 namespace SafeAgents

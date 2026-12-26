@@ -1,7 +1,7 @@
 import Trial.Power.Axioms.FirstIPVerdictZProof
 
 /-!
-# Why `ParFaithful` asks matched own movers and no waits inside events
+# Trial: Two conditions on faithful pairs of models cannot be left out
 
 **Own movers.**  The instance of `FirstIPVerdictZEmpty.lean` lies in `coverageExactDomain` too, so
 the separable form excludes (I7-Zr) and (I7-Sr) there as well (`FindingIPZRelExactEmpty`): exact

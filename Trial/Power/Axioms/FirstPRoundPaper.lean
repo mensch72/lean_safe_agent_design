@@ -2,15 +2,14 @@ import Trial.Power.Axioms.FirstPRound
 import Trial.Power.Axioms.Findings
 
 /-!
-# The claim `FirstTheoremPRoundMean` refuted with the EMPO paper's objects (step X6)
+# Trial: The false claim on the mean form of present power, refuted with the EMPO paper's metrics
 
 Step X6 of `notes/phase-a-ptl-findings.md` (Section 6.2, the mean form):
 `not_firstTheoremPRoundMean` refutes `FirstTheoremPRoundMean` (in
 `Trial/Power/Axioms/FirstPRound.lean`) under Q1 and Q3, by `not_firstTheoremPRoundMean_of` with
 the EMPO paper's capability `paperC (1/2)` and individual power `paperIP (1/2) 2`, which meet the
-hypotheses on `C` and `I` (`PaperCSatisfies`, `PaperISatisfies`, `PaperICorrected`). The file
-has no `sorry`; it imports `Trial/Power/Axioms/Findings.lean` for the paper's objects, and so is
-not in the audit.
+hypotheses on `C` and `I` (`PaperCSatisfies`, `PaperISatisfies`, `PaperICorrected`). It imports
+`Trial/Power/Axioms/Findings.lean` for the paper's objects.
 -/
 
 namespace SafeAgents

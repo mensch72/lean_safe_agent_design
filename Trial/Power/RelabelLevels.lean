@@ -3,7 +3,7 @@ import SafeAgents.Power.Axioms.SMSuffPMean
 import SafeAgents.Power.Axioms.SMExistsLEv
 
 /-!
-# Trial: invariance under relabelling on the general layer, levels I, P, T, L (plan task 3.3)
+# Trial: Relabelling changes no level of power above the capability, on the general layer
 
 The candidate axioms of invariance above GAC on the abstract objects of the general layer
 (`IPObject` to `LPObject`, `CountObject`), and the proof that the forms of the library satisfy

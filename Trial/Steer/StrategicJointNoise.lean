@@ -1,7 +1,7 @@
 import Trial.Steer.StrategicJointEx
 
 /-!
-# Trial: noise in another robot, and the range of Proposition 8(c) (plan task 4.5, part (A))
+# Trial: Noise in another robot: for which exponents a fleet is as steerable as each robot
 
 The third example after Proposition 8 of the steerability note, and what the examples show
 together (`Trial/Steer/StrategicJoint.lean`, `Trial/Steer/StrategicJointEx.lean`).

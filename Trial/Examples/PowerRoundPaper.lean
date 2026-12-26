@@ -1,7 +1,7 @@
 import Trial.Examples.PowerRound
 
 /-!
-# Trial: the worked example in the paper's quantities, without logarithms (Checkpoint 3)
+# Trial: The worked example in rounds, read in the quantities of the paper, without logarithms
 
 The paper's levels are logarithms of the count-level quantities of
 `Trial/Examples/PowerCount.lean`.  With the paper's labels `ξ = a`, `η = b` and `ρ = 1`:

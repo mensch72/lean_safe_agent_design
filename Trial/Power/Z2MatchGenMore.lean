@@ -2,7 +2,7 @@ import Trial.Power.Z2MatchGen
 import Trial.Power.Axioms.FirstIPVerdictZSat
 
 /-!
-# (P8-Zf) on the general layer is met by formula (2), and what fails in the pair against (P8-Z)
+# Trial: On general models, formula (2) meets the weaker composition axiom of present power
 
 Three facts beside `Trial/Power/Z2MatchGen.lean` (wave 12, second round of task S3TI).
 

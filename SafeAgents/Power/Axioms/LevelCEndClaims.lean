@@ -3,9 +3,8 @@ import SafeAgents.Power.Axioms.LevelCSelectionForms
 /-!
 # Claims with the next start state read at the end of the event
 
-The proved level-C claims, the settled I6 claims, and their supporting form conversion are moved
-verbatim from `Trial/Power/LevelCEnd.lean`, with status comments made current. The other, still
-open claims remain in that trial file.
+The proved level-C claims, the settled I6 claims, and their supporting form conversion. Further
+claims, with their verdicts, are in `Trial/Power/LevelCEnd.lean`.
 -/
 
 namespace SafeAgents

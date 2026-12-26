@@ -3,7 +3,7 @@ import Trial.GoalFree.ProspectsUnique
 import Trial.GoalFree.WideCells
 
 /-!
-# Power without goals: any number of outcomes (trial, for review)
+# Trial: Power without goals for any set of outcomes: definitions, and a list of six axioms
 
 A prospect (`Prospects.lean`) has finitely many outcomes. In a *wide prospect* the outcomes may be
 the points of a region, or any other set with a volume: a measure on the outcomes. A plan gives the

@@ -1,7 +1,7 @@
 import Trial.Steer.SequentialReal
 
 /-!
-# Trial: the greedy recursion of a chain of steps (steerability note, Proposition 3; task 4.5)
+# Trial: A greedy overseer over a chain of steps: the recursion against the sum over the goals
 
 The recursion of the steerability note for the sum over the goals of a greedy overseer reads little
 of the sequential model: for each state `s` and each cell `c`, the law `κ s c` of the next state on

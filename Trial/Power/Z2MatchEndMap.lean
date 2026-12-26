@@ -1,7 +1,7 @@
 import Trial.Power.Z2MatchEndMean
 
 /-!
-# A capability changed by a function: devices for `TickZ2CDtEndMatch`
+# Trial: A capability changed by a function: what carries over
 
 `mapGAC ψ C` is the capability with the value `ψ(C)` at every state.  A list of capabilities
 realised for it with an individual power is the image under `ψ` of one realised for `C` with the

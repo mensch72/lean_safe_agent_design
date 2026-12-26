@@ -1,7 +1,7 @@
 import Trial.Power.WholeCountIff
 
 /-!
-# Trial: the axioms (V4) of the count in one axiom, with a capability
+# Trial: Four axioms on waits in the count replaced by one that names a capability
 
 `countAxioms_iff_cap`: in the list (V0) to (V6) the four axioms `longer`, `someWait`, `exchange`
 and `likelier` may be replaced by the one axiom `AxiomV4Cap`: the law of the wait until a waypoint

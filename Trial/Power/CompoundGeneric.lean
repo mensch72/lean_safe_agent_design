@@ -1,7 +1,7 @@
 import Trial.Power.CompoundH1Not
 
 /-!
-# Trial: (GR), generic refinement consistency, fixes the yardstick
+# Trial: If a random split of waypoints must not change the count, the unit of volume is fixed
 
 The public note "A candidate power metric for a hierarchy of models" proposes (GR): split every
 waypoint into many micro-waypoints between which the human cannot steer; nature divides the

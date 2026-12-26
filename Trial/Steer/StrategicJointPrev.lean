@@ -2,7 +2,7 @@ import Trial.Steer.StrategicJoint
 import Trial.Steer.StrategicProps
 
 /-!
-# Trial: Proposition 9(b), (c) of the steerability note, general settings (plan task 4.5, part (A))
+# Trial: Prevention steerability of a fleet as a whole, against that of its robots
 
 Prevention goals of a fleet, on any setting that satisfies its laws at the outcomes that occur
 (`StratSetting.WFSupp`).  Product fleets and independent behaviours are in

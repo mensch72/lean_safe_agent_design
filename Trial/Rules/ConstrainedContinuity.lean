@@ -1,7 +1,7 @@
 import Trial.Rules.ConstrainedVerdictsNoFun
 
 /-!
-# A true level excludes continuity (trial)
+# Trial: If the reference is people's true long-term power, the rule cannot be continuous
 
 Statement 3 of the work on constrained rules, the counterpart for (K6): with two actions no version
 of the reference meets (K4), "the reference is the long-term power that people have at `s`", and

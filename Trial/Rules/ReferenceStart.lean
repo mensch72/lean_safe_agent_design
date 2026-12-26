@@ -2,7 +2,7 @@ import Trial.Rules.ReferenceWholeCont
 import Trial.Rules.ReferenceWholeVersions
 
 /-!
-# Versions that read the start state (trial)
+# Trial: Versions of the reference that read the long-term power at the start state
 
 Two versions of ruling 118 (d) speak of a number that is set before the choice.
 

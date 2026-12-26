@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.SMZ2
 import Trial.Power.SemiMarkovReadings
 
 /-!
-# (Z2) and (P8-Z) on the Tick and the SemiMarkov domain hold emptily
+# Trial: Four claims on a component that is decided at once are empty: nothing meets their axioms
 
 The four claims about a component decided at once, `TickZ2`, `TickP8Z`
 (`Trial/Power/TickReadings.lean`) and `SMZ2`, `SMP8Z` (`Trial/Power/SemiMarkovReadings.lean`), are

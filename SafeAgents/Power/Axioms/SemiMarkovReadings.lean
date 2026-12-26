@@ -11,11 +11,10 @@ situations: those of the SemiMarkov domain (`SemiMarkovSit`: a model with the wi
 and the event times, in the scalars, and `EventGameForm.Timed` in the admissibility). Weak coverage
 is asked at given states (`AdmAt`), at the start states of a member (`Adm`) and at `parFreshStart`
 for a race product (`ParAdm`). The objects stay at the finite family of laws (ruling 85 (a)). The
-paper's formulas on this layer, the claims and the statements not yet proved are trial statements.
+paper's formulas on this layer are in `Trial/Power/SemiMarkovReadings.lean`.
 
-Moved from `Trial/Power/SemiMarkovReadings.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with
-names, statements, proofs and documentation comments unchanged. Specification:
-`notes/semi-markov-domain.md`, Sections 6, 8.4, 11.4 and 11.5, with rulings 84 and 85.
+Specification: `notes/semi-markov-domain.md`, Sections 6, 8.4, 11.4 and 11.5, with rulings 84 and
+85.
 -/
 
 namespace SafeAgents

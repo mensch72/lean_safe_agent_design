@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.SMSuffP4Plain
 import Trial.Power.SMCounter
 
 /-!
-# Trial: `SMFirstTheoremPWeighted` is false (wave 11)
+# Trial: A claim on the form of weighted present power on models with durations is false
 
 `not_smFirstTheoremPWeighted_of_P4a` (`Trial/Power/SMCounter.lean`) refutes the claim
 `SMFirstTheoremPWeighted` of `Trial/Power/SMLevels.lean` once (P4a) as read (`AxiomP4aSM`) holds

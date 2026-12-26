@@ -2,7 +2,7 @@ import Trial.Rules.ConstrainedNumbers
 import Trial.Rules.ReferenceRoundDoor
 
 /-!
-# Three solutions in a Round model (trial)
+# Trial: A reference that is the level that results can have three values, in a model in rounds
 
 The rule that uses its own long-term power as the reference (`own`), at the door of
 `Trial/Rules/ReferenceRoundDoor.lean`: a finite model of the Round domain, with the paper's metric

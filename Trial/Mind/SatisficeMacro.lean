@@ -1,7 +1,7 @@
 import Trial.Aspiration.RuleGuarantee
 
 /-!
-# Trial: macro aspirations under refinement (plan task 9.2, the part left open; Section 5.11)
+# Trial: When an aspiration that is feasible in a coarse model is feasible in the fine one
 
 A macro model gives a set of vectors to each macro state.  When is an aspiration that is feasible
 there also feasible in the micro model?

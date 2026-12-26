@@ -32,6 +32,8 @@ proofs. What stays here: other versions, examples, proofs that an axiom is neede
   that is false).
 * The first line of its header says in one sentence what it holds. This sentence stands in the map.
 * `python3 tools/map/map.py --topics` must find exactly one topic for it; the commit gate runs this.
+* If no main theorem needs it, it gets a line in `tools/map/kinds.tsv` with its kind (another
+  version, a link, verdicts, a proof that an axiom is needed, an example, tools).
   `python3 tools/map/map.py` writes the map anew after `tools/browser/build.py`.
 
 **Versions and repeated definitions**

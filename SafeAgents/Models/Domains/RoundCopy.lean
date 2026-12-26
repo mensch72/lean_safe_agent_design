@@ -11,9 +11,7 @@ event raises the count by 1, a move inside an event keeps it (`EventGameForm.rou
 (`IsRound.roundCopy_isTick`). The capabilities of the copy and the candidate axiom `AxiomRoundCopy`
 are in `SafeAgents/Power/Axioms/RoundCopy.lean`.
 
-Moved from `Trial/Power/RoundCopy.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification:
-`notes/semi-markov-domain.md`, Section 11.3; ruling 84 (c).
+Specification: `notes/semi-markov-domain.md`, Section 11.3; ruling 84 (c).
 -/
 
 namespace SafeAgents

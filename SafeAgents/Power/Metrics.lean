@@ -22,7 +22,7 @@ reference solver `linSolve` on denotations, and are evaluated by the table evalu
 
 Part `Metrics` of the strand library `Power` (plan Section 7.3, decision 17).  Every formula here
 is a candidate: no characterisation selects it yet.  The trial of task 2.2 found that the
-steerability strand reads none of them.  Moved here from `SafeAgents/Metrics/Goals.lean` by task
+steerability strand reads none of them.  Moved here from `SafeAgents/Models/Goals.lean` by task
 2.18, with the statements and names unchanged; the names stay in `SafeAgents.EventGameForm`.
 -/
 

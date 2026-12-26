@@ -716,27 +716,28 @@ are moved there with their statements unchanged and their docstrings changed onl
 trial copies are deleted. W8, in `SafeAgents/Power/Axioms/Duration.lean`: `Duration.FindingTicks`,
 through the private `findingTicks_normalForm` (a value of `T` realised at a sequence with durations
 in ℕ is realised, the same, at its tick sequence), moved with its statement unchanged and its
-docstring changed only in status; `Trial/Power/Axioms/Duration.lean` keeps only its overview. W13,
-in the trial: `paperIP_prodStatic` (in `M₁.prodStatic M₂` under the static policy, `I^E(s, t₂) =
-I^E(s) + ld k`, `k` the number of goals of the human that contain `t₂`), through the private
-`prodStatic_ldSumIP`; the private `prodStatic_paperPP` (`P^E` gains `ξ ld k`); `PaperPCorrected` is
-proved in place. W15: in the new file `SafeAgents/Power/Axioms/ProdStatic.lean` (imported by
-`SafeAgents/Power.lean`), `prodStatic_stepLaw_fst`, `prodStatic_restLawAux`, `prodStatic_restLaw`
-(from `(x, t₂)` the law of the rest is that of `M₁` from `x`, each state paired with `t₂`),
-`prodStatic_restLaw_joint` and `prodStatic_restLaw_cond`; `restLaw_congr` is not needed, the types
-of states being different. In the trial, private: `prodStatic_discSum_mul`, `…_discSum_pos`,
-`…_expect_pos`, `…_rpow_add`, `prodStatic_paperTP` (`T^E` gains `η ξ ld k`), `prodStatic_paperLP`
-(`L^E` gains `ρ η ξ ld k`) and their values in the static model (`prodStatic_paperPP_static`,
-`…_paperTP_static`, `…_paperLP_static`); `PaperTLCorrected` is proved in place. W16, in
-`Conflicts.lean`: `L3bState`, `L3bGoal`, `l3bTarget`, `l3bModel` (`M(q)` of 5.5), `l3bModel_wf`,
-`…_adm`, `…_isPlay`, `…_restLaw`, `…_valueLaw`, `…_capProfile`, `…_lpAt`, the core `l3bCore` (with
-`X`, `Y` the same in `M(1/4)` and `M(3/4)`, `L(1/4) < L(3/4)` contradicts (L3b)) and the new
-statement `ConflictL3bRaises` of 6.5, proved; of (I2a), (P2a) and (T2a), stated in full, only the
-monotonicity parts are used. In the trial: `theorem paperL3bFails : PaperL3bFails`, through the
-private `l3bPaperIP`, `l3bPaperPP`, `l3bPaperTP` (`X = −ld(a + γ_r a)`, `Y = −ld(a + γ_r)`, `a =
-2^(−ηξ)`) and `l3bPaperLP`, and `l3bCore`; the docstring of `PaperL3bFails` changed in status (the
-four laws are realised by `M(q)`). Of `PaperRange`, `paperL3bFails` uses all but `γ_r < 1`. The line
-counts include the docstrings of ruling 102.
+docstring changed only in status; the trial file of the same name kept only its overview and was
+deleted on 26 December 2026. W13, in the trial: `paperIP_prodStatic` (in `M₁.prodStatic M₂` under
+the static policy, `I^E(s, t₂) = I^E(s) + ld k`, `k` the number of goals of the human that contain
+`t₂`), through the private `prodStatic_ldSumIP`; the private `prodStatic_paperPP` (`P^E` gains `ξ ld
+k`); `PaperPCorrected` is proved in place. W15: in the new file
+`SafeAgents/Power/Axioms/ProdStatic.lean` (imported by `SafeAgents/Power.lean`),
+`prodStatic_stepLaw_fst`, `prodStatic_restLawAux`, `prodStatic_restLaw` (from `(x, t₂)` the law of
+the rest is that of `M₁` from `x`, each state paired with `t₂`), `prodStatic_restLaw_joint` and
+`prodStatic_restLaw_cond`; `restLaw_congr` is not needed, the types of states being different. In
+the trial, private: `prodStatic_discSum_mul`, `…_discSum_pos`, `…_expect_pos`, `…_rpow_add`,
+`prodStatic_paperTP` (`T^E` gains `η ξ ld k`), `prodStatic_paperLP` (`L^E` gains `ρ η ξ ld k`) and
+their values in the static model (`prodStatic_paperPP_static`, `…_paperTP_static`,
+`…_paperLP_static`); `PaperTLCorrected` is proved in place. W16, in `Conflicts.lean`: `L3bState`,
+`L3bGoal`, `l3bTarget`, `l3bModel` (`M(q)` of 5.5), `l3bModel_wf`, `…_adm`, `…_isPlay`, `…_restLaw`,
+`…_valueLaw`, `…_capProfile`, `…_lpAt`, the core `l3bCore` (with `X`, `Y` the same in `M(1/4)` and
+`M(3/4)`, `L(1/4) < L(3/4)` contradicts (L3b)) and the new statement `ConflictL3bRaises` of 6.5,
+proved; of (I2a), (P2a) and (T2a), stated in full, only the monotonicity parts are used. In the
+trial: `theorem paperL3bFails : PaperL3bFails`, through the private `l3bPaperIP`, `l3bPaperPP`,
+`l3bPaperTP` (`X = −ld(a + γ_r a)`, `Y = −ld(a + γ_r)`, `a = 2^(−ηξ)`) and `l3bPaperLP`, and
+`l3bCore`; the docstring of `PaperL3bFails` changed in status (the four laws are realised by
+`M(q)`). Of `PaperRange`, `paperL3bFails` uses all but `γ_r < 1`. The line counts include the
+docstrings of ruling 102.
 
 X1, X5 and X6 (wave 6). X1: `shift_linear` in `SafeAgents/Axiomatics/Steps.lean` (with the
 private `shift_dense`), as in 6.1. X5, in the new file `SafeAgents/Power/Axioms/FirstP.lean`:

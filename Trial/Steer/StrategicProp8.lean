@@ -1,7 +1,7 @@
 import Trial.Steer.StrategicProdLaw
 
 /-!
-# Trial: Proposition 8(a) of the steerability note (plan task 4.5, part (A))
+# Trial: In a fleet of independent robots the joint attainment steerability is the sum
 
 On a product fleet the joint attainment steerability S_R⁺ is the sum of the robots' S_r⁺.  The
 definitions are those of `Trial/Steer/Strategic.lean`; the product law is in

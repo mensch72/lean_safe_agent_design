@@ -8,9 +8,7 @@ x` is the law of the landing state of the first waypoint move from `x` under the
 every move weighted by `w`, written with the core's `EventGameForm.linValue`;
 `EventGameForm.nextWaypointAt_eq` is its defining equation.
 
-Moved from `Trial/Power/Waypoints.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification: `notes/power-axiomatics.md`,
-Section 6.2.
+Specification: `notes/power-axiomatics.md`, Section 6.2.
 -/
 
 namespace SafeAgents

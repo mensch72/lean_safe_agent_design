@@ -12,8 +12,6 @@ with the inclusions (`IsRound.tickAdm`, `TickAdm.toSemiMarkov`, `IsRound.semiMar
 lemmas on the capability that they use. The clauses of the domains are in
 `SafeAgents/Models/Domains/Tick.lean` and `SafeAgents/Models/Domains/SemiMarkov.lean`.
 
-Moved from `Trial/Power/TickDomain.lean` and `Trial/Power/SemiMarkovDomain.lean` in Phase A, step 1
-(`notes/phase-a-move.md`), with names, statements, proofs and documentation comments unchanged.
 Specification: `notes/tick-domain.md`, Section 2, and `notes/semi-markov-domain.md`, Sections 5 and
 8.1.
 -/

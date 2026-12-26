@@ -1,7 +1,7 @@
 import SafeAgents.Power.Axioms.CountGraph
 
 /-!
-# Trial: events of different kinds, 5: several robots that act at once (wave 12)
+# Trial: Several robots that act at once count as one robot with joint actions
 
 Question B4 for events of different kinds within one model (step (g) of
 `notes/phase-a-g-semimarkov.md`, Section 5): a round in which `m` robots act at once. The robots

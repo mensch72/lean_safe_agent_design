@@ -1,7 +1,7 @@
 import Trial.Steer.StrategicIndep
 
 /-!
-# Trial: Proposition 8(b), (c) of the steerability note (plan task 4.5, part (A))
+# Trial: Attainment steerability of a fleet as a whole, against that of its robots
 
 Joint and individual attainment steerability on a setting that need not be a product fleet.  The
 definitions are those of `Trial/Steer/Strategic.lean`; part (a) of the proposition is in

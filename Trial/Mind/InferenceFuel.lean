@@ -1,7 +1,7 @@
 import Trial.Mind.InferenceTower
 
 /-!
-# Trial: the horizon of the sophisticated recursion, at the readings of moves (plan task 2.7)
+# Trial: A horizon beyond the longest play does not change the recursive value
 
 The recursion reads the value of an updated memory at the readings of moves only, as long as the
 decision rule reads the action values on the menu only (`ReadsMenu`).  So `sophV_fuel` of

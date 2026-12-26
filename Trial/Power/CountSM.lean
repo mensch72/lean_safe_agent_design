@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.CountGraph
 import SafeAgents.Power.Axioms.OnRound
 
 /-!
-# Trial: step G3 of the bridge on SemiMarkov models with durations: the statements (wave 12)
+# Trial: The count on models with durations: the axioms
 
 Step G3 of `notes/phase-a-g-semimarkov.md`, Section 5.3, was proved on the rule of a state only
 (`SafeAgents/Power/Axioms/CountDuration.lean`). Here it is stated on models; the characterisation

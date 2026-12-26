@@ -3,7 +3,7 @@ import SafeAgents.Power.Axioms.SMFirstPWScale
 import SafeAgents.Power.Axioms.SMEvChainPlay
 
 /-!
-# Trial: a goal-coupled split of waits (ruling 112 variant of `SplitOf`)
+# Trial: Splitting a wait with the humans' goals kept: definitions, and two claims that are false
 
 `TimedSit.SplitOf` relates the times and the law of the start states of a split to those of
 the original situation, and nothing of the humans' record: the split proved to exist in

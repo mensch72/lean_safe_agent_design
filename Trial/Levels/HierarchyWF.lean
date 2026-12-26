@@ -1,7 +1,7 @@
 import Trial.Levels.HierarchyWeight
 
 /-!
-# Trial: the macro form is well-formed (plan task 2.9, Stage 6; the test of L7)
+# Trial: A coarse model that is built from a fine one meets the laws of a model
 
 `macroForm_wf` with its proof: the eliminated model is an event game form that meets every
 clause of `EventGameForm.WF`, under the hypotheses of the statement (with `hlive`, without which

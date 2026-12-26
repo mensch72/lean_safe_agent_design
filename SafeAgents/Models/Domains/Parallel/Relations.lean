@@ -7,9 +7,7 @@ The events of two members of the Round domain with equal horizons tie at every r
 of the product is one joint event of a round of each component, and only its end is a waypoint
 (ruling 55).
 
-Moved from `Trial/Parallel/Relations.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification:
-`notes/parallel-evolution.md`, Sections 1.3, 4 and 5.
+Specification: `notes/parallel-evolution.md`, Sections 1.3, 4 and 5.
 -/
 
 namespace SafeAgents

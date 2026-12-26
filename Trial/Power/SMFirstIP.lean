@@ -5,7 +5,7 @@ import SafeAgents.Power.Axioms.SMIPC01Claim
 import SafeAgents.Power.Axioms.SMIPC01LogClaim
 
 /-!
-# Trial: the separable and the logarithmic form of the level I on the SemiMarkov domain (wave 11)
+# Trial: Two claims on the form of individual power on models with durations are false
 
 Verdicts on `SMFirstTheoremIPSep` and `SMFirstTheoremIP` of `Trial/Power/SMLevels.lean` (step Y6
 of `notes/phase-a-g-semimarkov.md`, Section 6), and their repairs (ruling 112).  The counter-models

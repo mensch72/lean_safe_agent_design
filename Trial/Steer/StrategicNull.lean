@@ -2,7 +2,7 @@ import SafeAgents.Axiomatics.ClassicalProofsScale
 import Trial.Steer.StrategicRange
 
 /-!
-# Trial: the null axiom and attainment goals (plan task 4.5, part (A))
+# Trial: The null axiom (robots that ignore the overseer count alike), for attainment goals
 
 Proposition 4 of the steerability note.  A steerability `S` is read as a function of the list of the
 capabilities of the robot's goals; the goals are a partition of the robot's behaviour, so the lists

@@ -2,7 +2,7 @@ import Trial.Power.Axioms.FirstIPVerdictZFaithful
 import Trial.Power.Axioms.FirstIPVerdictZEmpty
 
 /-!
-# The gadget for `FirstTheoremIPZFaithful`
+# Trial: The model used in the proof of formula (2) for individual power on general models
 
 One model, with two durations and any profile of probabilities, realises everything that the proof
 of `FirstTheoremIPZFaithful` needs (`Trial/Power/Axioms/FirstIPVerdictZProof.lean`).  At `wait`

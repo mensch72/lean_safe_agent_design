@@ -4,9 +4,8 @@ import SafeAgents.Power.Axioms.SMFirstLGadget
 # The first theorems of the level L per event, proved
 
 The six claims `SMFirstTheoremLEv`, `SMFirstTheoremLEvRA`, `SMFirstTheoremLEvT4`,
-`SMFirstTheoremLEvSC`, `SMFirstTheoremLEvSCRA` and `SMFirstTheoremLEvSCT4` of
-`Trial/Power/SMLevels.lean` (the first theorems of the level L per event on the SemiMarkov
-domain), moved here with their statements unchanged, and their proofs.
+`SMFirstTheoremLEvSC`, `SMFirstTheoremLEvSCRA` and `SMFirstTheoremLEvSCT4` (the first theorems of
+the level L per event on the SemiMarkov domain), and their proofs.
 
 The objects below L have the forms of the lower levels (`SMLGadget.forms`, with
 `smFirstTheoremTEv` and (T4a) per event). The gadgets `SMIPC01.sit` with the durations

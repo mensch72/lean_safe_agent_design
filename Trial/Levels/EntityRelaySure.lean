@@ -1,7 +1,7 @@
 import Trial.Levels.EntityRelayRisk
 
 /-!
-# A player that acts for a group as one: strict causation, variant 0 (trial, for review)
+# Trial: A player for a group: responsibility by strict causation is that of its members
 
 Plan task 6.6, second round. `carried c g T` is the tree of the members if `T` is that of the
 player (`EntityRelay.lean`): one move of the player stands for any number of moves of members, and

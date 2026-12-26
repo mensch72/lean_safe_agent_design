@@ -1,7 +1,7 @@
 import Trial.Power.CountInfoChain
 
 /-!
-# Trial: step G4: the two observation maps on the fork (wave 12)
+# Trial: Two ways to observe the same fork, the models of a counterexample
 
 The models of the proof of `Trial/Power/CountInfoRec.lean`. The world is the fork `0 → 1, 2` with
 probability `½` each, `1 → 3`, `2 → 4`. The human does not tell 1 from 2; under `fineObs` it tells

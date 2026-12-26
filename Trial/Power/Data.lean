@@ -1,13 +1,13 @@
 import SafeAgents.Examples.Toy
-import Trial.Models.Humans
+import SafeAgents.Power.Axioms.Capability
 
 /-!
-# Trial: helpers of the power strand, Assumption A, and the record of the toy model
+# Trial: Helpers on distributions and policies, and the record of the toy model
 
 Until step 8 of the batch (`notes/model-design.md`, Section 10.4) this file held `PowerData`, the
 data that the power metrics read beside an event game form (plan task 2.1 (a)).  The record of
-the other players (`HumanModel`, `Trial/Models/Humans.lean`) with its goal sets
-(`Trial/Models/Goals.lean`) and the world model (`Trial/Models/World.lean`) replace it
+the other players (`HumanModel`, `SafeAgents/Models/Humans.lean`) with its goal sets
+(`SafeAgents/Models/GoalSets.lean`) and the world model (`SafeAgents/Models/World.lean`) replace it
 (Sections 5.7 and 6.5 of the specification): `PowerData`, its laws, the flat case,
 `AvgReadsInfo` and `GoalPolicy.aimVia` are gone.  What does not concern the record stays here,
 unchanged in content, and the data of the toy model are restated for the record.

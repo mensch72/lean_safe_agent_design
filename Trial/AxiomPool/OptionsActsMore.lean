@@ -1,7 +1,7 @@
 import Trial.AxiomPool.OptionsNamedMore
 
 /-!
-# Three more verdicts where goals read the own act (trial, for review)
+# Trial: Goals that read the own act: prevention, a common chance of failure, joint waypoints
 
 Goals on the pair of the own act and the landing (`noteActs`), one round. Before, three verdicts
 were given for goals on the landing only, or in one direction only.

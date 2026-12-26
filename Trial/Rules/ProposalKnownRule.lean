@@ -1,5 +1,7 @@
 import Trial.Rules.ProposalKnown
-import Trial.Rules.ProposalWorstRule
+import Trial.Rules.ProposalBrouwer
+import Trial.Rules.ProposalPick
+import Trial.Rules.ProposalWorst
 
 /-!
 # The proposed rule with any contribution to harm that does not read the policy (trial)
@@ -22,6 +24,19 @@ namespace SafeAgents.Constrained
 
 variable {n : ℕ} {St Ar Ah Γ Θ : Type} {D : Proposal n St Ar Ah Γ Θ} {v : Versions St Ar}
   {could : St → List (List Ah)}
+
+/-- **The third reading does not depend on the policy.**
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
+  humans' actions, the goals of the humans, the types that the principal may have (implicit)
+* `D`: the data of the rule (implicit)
+* `could`: what the humans may do at each state, as lists of joint actions (implicit)
+* `π`, `π'`: two policies
+* `s`, `a`: a state and an action
+
+The result is an equation. -/
+theorem Proposal.harmWorst_const (π π' : St → FinDist ℝ Ar) (s : St) (a : Ar) :
+    D.harmWorst could π s a = D.harmWorst could π' s a := rfl
 
 /-- **The readings with help, by risk and by negligence do not depend on the policy.**
 

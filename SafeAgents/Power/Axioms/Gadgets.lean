@@ -8,8 +8,7 @@ two operations on `RoundModel` that `SafeAgents/Models/Domains/Operations.lean` 
 are defined here, beside the axioms that use them, with their closure lemmas `prodStatic_wf` and
 `gadget_wf` (Phase A, step R0 of `notes/phase-a-gac-ip.md`, Section 9).
 
-Moved from `Trial/Power/Axioms/Gadgets.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with
-names, statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e).
+Specification: plan task 2.1 (e).
 -/
 
 namespace SafeAgents

@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.CountGraphB4
 import Trial.Power.CountInfoObs
 
 /-!
-# Trial: step G4: chain models with an observation map (wave 12)
+# Trial: Chain models with a map from states to observations
 
 `FinChain.obsModel C b L`: the chain model of `SafeAgents/Power/Axioms/CountGraphB4.lean` (one
 human and the robot, one action each) with an observation map `b` and the observations `L` as

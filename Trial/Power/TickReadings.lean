@@ -1,21 +1,26 @@
 import SafeAgents.Axiomatics.Classical
-import SafeAgents.Power.Axioms.TickReadings
+import SafeAgents.Models.Domains.TickModel
+import SafeAgents.Models.Domains.TickModelImage
+import SafeAgents.Power.Axioms.Domains
 import SafeAgents.Power.Axioms.LevelCSelectionForms
 import SafeAgents.Power.Axioms.TickFindingsC
+import SafeAgents.Power.Axioms.TickOps
+import SafeAgents.Power.Axioms.TickReadings
+import Trial.Parallel.Relations
 import Trial.Parallel.TickProduct
-import Trial.Power.TickModel
 
 /-!
-# Trial: the readings of part (e) on the Tick domain (plan task 2.20)
+# Trial: Five claims on axioms of capability, individual and present power, with whole time steps
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
-file, unchanged, to `SafeAgents/Power/Axioms/TickReadings.lean`. What stays here: the claims
-(`def … : Prop`), which move once proved.  Phase A (plan task 3.8 (b)) proved the two theorems that
-were open here, `FindingC3StatesC1c` and `FindingC4aC3t`, and moved them unchanged to
+file, unchanged, to `SafeAgents/Power/Axioms/TickReadings.lean`. What stays here: claims
+(`def … : Prop`), each of them settled since by a theorem (its name with a small first letter, or
+with `not_` before it).  Phase A (plan task 3.8 (b)) proved the two theorems that were open here,
+`FindingC3StatesC1c` and `FindingC4aC3t`, and moved them unchanged to
 `SafeAgents/Power/Axioms/TickFindingsC.lean`.
 
 The specification is `notes/tick-domain.md`, Sections 1.4, 3 and 4, with rulings 56, 59, 62 and
-63.  The readings are predicates on the general objects of `Trial/Power/Objects.lean`
+63.  The readings are predicates on the general objects of `SafeAgents/Power/Axioms/Objects.lean`
 (`GACObject`, `IPObject`, `PPObject`, `TPObject`, `LPObject`), over the situations of the Tick
 domain (`TickSit`): a model with the witnesses of `IsTick`, and the robot's profile.  The profile
 is the robot's planned policy, the basis of the readings under ruling 63; the other bases are
@@ -29,7 +34,7 @@ states) is gone: the rule is a part of each object, and every reading and claim 
 `ρ`; they say the same.  The record's weights (ruling 58), which P, T and L may read, are 1 on
 the Tick domain: `IsTick` repeats the record clauses of `IsRound`, which now include unit weights
 (`unitWeights`), so every reading here is the paper's unweighted reading; the weighted forms are
-those of `Trial/Power/Axioms/Weighted.lean`.
+those of `SafeAgents/Power/Axioms/Weighted.lean`.
 
 *14 December 2026, the finding of `notes/semi-markov-domain.md`, Section 10, item 1* (fixed as
 its Section 11.5 says).  `TickSit.par` has the start states `parStart`, so the admissibility of a
@@ -47,8 +52,8 @@ claims `TickZ2` and `TickP8Z`, which take `AxiomI7Z` and `AxiomP8Z` as hypothese
 them.  No other reading changed.
 
 The helpers for laws and sequences of values (`valueLaw`, `RaisesLaw`, `NearLaw`, `NearList`,
-`NearProfile`) are those of `Trial/Power/Axioms/Common.lean`.  Every reading is a predicate of its
-own (ruling 46); a claim whose argument in the specification is a sketch or cites a theorem is
+`NearProfile`) are those of `SafeAgents/Power/Axioms/Common.lean`.  Every reading is a predicate of
+its own (ruling 46); a claim whose argument in the specification is a sketch or cites a theorem is
 stated as a proposition (as the first theorems of part (e) are); a claim argued by hand in full is
 a theorem, without proof.
 

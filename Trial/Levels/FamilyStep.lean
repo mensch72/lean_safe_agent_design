@@ -2,7 +2,7 @@ import Trial.Levels.Family
 import SafeAgents.Core.Fin
 
 /-!
-# Trial: where the readings of a family come from (plan task 6.1): game forms, states and steps
+# Trial: How a game form gives a model of a family, and hand-overs at single steps
 
 `Family.lean` starts from what a linear quantity reads of a model. This file says how a model gives
 such a reading, and how a hand-over can be attached to a step instead of a state.

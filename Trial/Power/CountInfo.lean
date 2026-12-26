@@ -2,7 +2,7 @@ import Trial.Power.CountSMReadings
 import Trial.Power.CountSMUnique
 
 /-!
-# Trial: step G4, partial observability: world states as waypoints (wave 12)
+# Trial: The count under partial observation, with world states as the events of a goal
 
 Step G4 of `notes/phase-a-g-semimarkov.md`, Section 5.4: information maps are added to the models
 with durations of step G3, and the policies read information states. The definitions carry meaning

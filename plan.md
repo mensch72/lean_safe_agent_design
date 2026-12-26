@@ -3375,7 +3375,8 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   human, the goal-averaging measure and the goal-conditioned policies; `GoalSpec`, `GoalPolicy` and
   `AimPolicy` are reused unchanged.
   Amended by step 8 of the batch: `PowerData` is gone; the record of the other players
-  (`HumanModel`, `Trial/Models/Humans.lean`) and the world model (`Trial/Models/World.lean`)
+  (`HumanModel`, `SafeAgents/Models/Humans.lean`) and the world model
+  (`SafeAgents/Models/World.lean`)
   replace it, and the weight w is Ψ/p₀ (`notes/model-design.md`, Section 4.2).
   Open (core-design question 5): does landing in the goal after a sub-move count as a hit? Default:
   no; after the start state only waypoint moves count as visits (decision 1). Separately, the
@@ -4241,7 +4242,7 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   count, as a function on the models of the domain of (b), without a formula. Their signatures are
   also written for event game forms in general, so that the core is known to carry them when the
   domain widens.
-  Done (3 December 2026): `Trial/Power/Objects.lean`, specified in Section 6.3 of
+  Done (3 December 2026; now `SafeAgents/Power/Axioms/Objects.lean`), specified in Section 6.3 of
   `notes/power-axiomatics.md`: six types on the models of the Round domain as a type, and six on
   event game forms with data, which serve as the general signatures and as the objects of the Round
   domain as a predicate.

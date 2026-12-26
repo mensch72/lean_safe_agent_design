@@ -2,7 +2,7 @@ import SafeAgents.Power.EmbeddingPath
 import SafeAgents.Power.Axioms.TForms
 
 /-!
-# The embedding theorem, level L: the occupation sum over an ordered field (trial)
+# Trial: Long-term power as a sum over time and as a sum over events differ only by a factor
 
 Plan task 3.1 (Phase B), point (d): "under the time integral of decision 2 the theorem reads
 'occupation form = κ · per-event form', with `κ = (1 − γ_r)/ω_r`".  Over ℝ this is proved in

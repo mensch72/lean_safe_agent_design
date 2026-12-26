@@ -11,9 +11,7 @@ the Round domain (`IsRound.toTick`, `isRound_iff_tick`). Weak coverage, which re
 and the admissible pairs (`TickAdm`) are in `SafeAgents/Power/Axioms/Domains.lean`. The name of the
 domain is that of ruling 83.
 
-Moved from `Trial/Power/TickDomain.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification: `notes/tick-domain.md`,
-Sections 1.1, 2 and 3.7, with rulings 56, 59 and 62.
+Specification: `notes/tick-domain.md`, Sections 1.1, 2 and 3.7, with rulings 56, 59 and 62.
 -/
 
 namespace SafeAgents

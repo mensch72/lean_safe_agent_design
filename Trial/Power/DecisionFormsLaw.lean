@@ -1,7 +1,7 @@
 import Trial.Power.DecisionFormsCost
 
 /-!
-# The forms (a), (b), (c) of question B2 as rules on laws of `L` (trial; plan task 3.2)
+# Trial: Three forms of the robot's policy, as rules that read laws of long-term power
 
 Question B2 (`notes/normalisation.md`, Section 2.7) names three forms of the robot's policy once
 `L` is rescaled. With `s′` the random successor of the action `a` and `κ = ηρ`:

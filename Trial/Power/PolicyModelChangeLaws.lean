@@ -1,7 +1,7 @@
 import Trial.Power.PolicyModelChange
 
 /-!
-# What the switching basis with a probability per unit of time does (trial; plan task 3.6)
+# Trial: Capability before and after a change to a harmful policy: two first facts
 
 Theorems on `switchValue` of `Trial/Power/PolicyModelChange.lean` (rulings 69 (d) and 74 (c)).
 

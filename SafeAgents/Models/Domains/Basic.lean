@@ -10,9 +10,7 @@ are the Round domain as a type (`roundDomain`), parts of domains (`SubDomain`), 
 and the coverage domain of the general layer (`coverageDomain`). The SemiMarkov domain on the
 general layer reads the capability and is in `SafeAgents/Power/Axioms/Domains.lean`.
 
-Moved from `Trial/Power/Axioms/Common.lean`, `Trial/Power/Axioms/Findings.lean` and
-`Trial/Power/Axioms/Parallel.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e).
+Specification: plan task 2.1 (e).
 -/
 
 namespace SafeAgents

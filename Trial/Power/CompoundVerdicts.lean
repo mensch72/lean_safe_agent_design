@@ -1,7 +1,7 @@
 import Trial.Power.CompoundStretch
 
 /-!
-# Trial: the count of the candidate metric meets (H3), and (H1) for stretches of one fine move
+# Trial: A consistent refinement never lowers the count; when it leaves the count unchanged
 
 For the axioms of `Trial/Power/CompoundAxioms.lean`.
 

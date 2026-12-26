@@ -1,7 +1,7 @@
 import Trial.Power.SMSplitGoalUnit
 
 /-!
-# Trial: which coupling of a split makes the instant reading of P non-empty on waits
+# Trial: Splitting a wait while the humans' goals stay coupled: the possible definitions compared
 
 `notes/phase-a-g-semimarkov.md`, Section 3.6 (ruling 112). The path of P along a play asks that
 all admissible splits of the waits agree on P at every age before the end. With `SplitOf`, which

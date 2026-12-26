@@ -2,7 +2,7 @@ import Trial.Power.RandNeeded
 import Trial.Power.WholeLowIndep
 
 /-!
-# Trial: which axioms on a move with a random time can be left out (part 2)
+# Trial: Axioms on a move with random time: five more that do not follow from the others
 
 `RandNeeded.lean` has the tools and three examples. Here are five more, each a rule for one move
 that meets all clauses of the list on one move but the named one:

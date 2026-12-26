@@ -1,34 +1,44 @@
-import SafeAgents.Power.Axioms.SemiMarkovReadings
+import SafeAgents.Models.Domains.SemiMarkovModel
+import SafeAgents.Models.Domains.SemiMarkovModelImage
+import SafeAgents.Models.Domains.TickModel
+import SafeAgents.Models.Domains.TickModelImage
+import SafeAgents.Power.Axioms.Common
+import SafeAgents.Power.Axioms.Domains
 import SafeAgents.Power.Axioms.LevelCSelectionForms
+import SafeAgents.Power.Axioms.Objects
+import SafeAgents.Power.Axioms.SemiMarkovOps
+import SafeAgents.Power.Axioms.SemiMarkovReadings
 import SafeAgents.Power.Axioms.TickFindingsC
+import SafeAgents.Power.Axioms.TickOps
+import Trial.Parallel.Relations
 import Trial.Parallel.SemiMarkovProduct
 import Trial.Power.Axioms.Parallel
-import Trial.Power.SemiMarkovModel
 import Trial.Power.TickReadings
 
 /-!
-# Trial: the readings of part (e) on the SemiMarkov domain (plan tasks 2.20 and 2.1 (b))
+# Trial: The EMPO paper's formulas and five claims on axioms of power, on models with durations
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
-file, unchanged, to `SafeAgents/Power/Axioms/SemiMarkovReadings.lean`. What stays here: the claims
-(`def … : Prop`), which move once proved; and the paper's formulas and what reads them (Phase B).
+file, unchanged, to `SafeAgents/Power/Axioms/SemiMarkovReadings.lean`. What stays here: claims
+(`def … : Prop`), each of them settled since by a theorem (its name with a small first letter, or
+with `not_` before it); and the EMPO paper's formulas with what reads them.
 Phase A (plan task 3.8 (b)) proved the two theorems that were open here, `FindingC3StatesC1cSM` and
 `FindingC4aC3tSM`, and moved them unchanged to `SafeAgents/Power/Axioms/TickFindingsC.lean`.
 
 The specification is `notes/semi-markov-domain.md`, Sections 6, 8.4, 11.4 and 11.5, with rulings
-84 and 85.  The readings are predicates on the general objects of `Trial/Power/Objects.lean`, as
-on the Tick domain (`Trial/Power/TickReadings.lean`), over two kinds of situations: those of the
-SemiMarkov domain (`SemiMarkovSit`: a model with the witnesses of `IsSemiMarkov` and the robot's
-profile) and the timed ones (`TimedSit`: with the time in the state and the event times, in the
-scalars, and `EventGameForm.Timed` in the admissibility).  The readings that read times are on
-`TimedSit`; the others on `SemiMarkovSit`.  Weak coverage is asked at given states
-(`AdmAt`), at the start states of a member (`Adm`) and at `parFreshStart` for a race product
-(`ParAdm`), as on the Tick domain since the fix of 14 December 2026.  The objects stay at the
-finite family of laws (ruling 85 (a)).
+84 and 85.  The readings are predicates on the general objects of
+`SafeAgents/Power/Axioms/Objects.lean`, as on the Tick domain (`Trial/Power/TickReadings.lean`),
+over two kinds of situations: those of the SemiMarkov domain (`SemiMarkovSit`: a model with the
+witnesses of `IsSemiMarkov` and the robot's profile) and the timed ones (`TimedSit`: with the time
+in the state and the event times, in the scalars, and `EventGameForm.Timed` in the admissibility).
+The readings that read times are on `TimedSit`; the others on `SemiMarkovSit`.  Weak coverage is
+asked at given states (`AdmAt`), at the start states of a member (`Adm`) and at `parFreshStart` for
+a race product (`ParAdm`), as on the Tick domain since the fix of 14 December 2026.  The objects
+stay at the finite family of laws (ruling 85 (a)).
 
 **Unit weights** (ruling 85 (b)).  The SemiMarkov domain asks positive weights; the unweighted
 readings of the levels P, T and L (the paper's) ask unit weights of the situations they read
-(`SemiMarkovSit.Unit`); the weighted forms are those of `Trial/Power/Axioms/Weighted.lean`.
+(`SemiMarkovSit.Unit`); the weighted forms are those of `SafeAgents/Power/Axioms/Weighted.lean`.
 
 **Two readings of T** (ruling 85 (c)).  The per-event reading (suffix `Ev`) reads the pairs of
 the value of P at a start state and the duration of its event (`eventPairs`); the instant reading

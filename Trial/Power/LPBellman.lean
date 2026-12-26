@@ -2,7 +2,7 @@ import SafeAgents.Power.LPBellman
 import Trial.Power.Axioms.Paper
 
 /-!
-# The Bellman equation of long-term power for `ρ = 1`: names and the paper's objects (trial)
+# Trial: The EMPO paper's equation (7), a Bellman equation, for its own long-term power
 
 Task 3.2 of the plan (Phase B).  `SafeAgents/Power/LPBellman.lean` proves the recursion for the
 expected discounted sum of a cost of the states and, as a corollary, for objects of the third

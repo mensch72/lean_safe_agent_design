@@ -4,8 +4,7 @@ import SafeAgents.Power.Axioms.Capability
 /-!
 # The paper's capability on the general layer
 
-`paperGAC`, moved verbatim from `Trial/Power/Axioms/Parallel.lean` with the proved I6 claims
-whose closure uses it. Its statement and definition are unchanged.
+`paperGAC`, with the proved claims on (I6) that use it.
 -/
 
 namespace SafeAgents

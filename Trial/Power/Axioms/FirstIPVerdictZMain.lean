@@ -1,7 +1,7 @@
 import Trial.Power.Axioms.FirstIPVerdictZProof
 
 /-!
-# `FirstTheoremIPZFaithful`: the wait, the two functions, and the theorem
+# Trial: The EMPO paper's formula (2) for individual power on general models, from axioms
 
 * `IPZGadget.order_wait`: (I6-Dr) keeps the order of the sums `f x + f y` under every factor
   `e^(−ω d₀)`;
@@ -313,9 +313,9 @@ theorem exists_wait {ω : ℝ} (hω : 0 < ω) {c : ℝ} (h0 : 0 < c) (h1 : c < 1
 
 /-! ### The last step and the theorem -/
 
-/-- **Formula (2) on `coverageExactDomain` from the two functions**: the hypotheses `hC` and `hge`
-of `ipPaperFormGenRel_of_forms`, for relevant humans, are theorems there (`paperGAC_mem_Icc`,
-`one_le_sum_paperGAC`).
+/-- **Formula (2) on `coverageExactDomain` from the two functions**, for relevant humans: their
+capabilities lie in `[0, 1]` (`paperGAC_mem_Icc`), and the powers `C^ζ` add up to at least 1
+(`one_le_sum_paperGAC`).
 
 * `dr`: the discount of the robot (implicit)
 * `ω`: the rate of the humans (implicit)

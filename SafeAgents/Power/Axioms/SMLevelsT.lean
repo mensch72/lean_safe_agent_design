@@ -20,7 +20,7 @@ The readings of `notes/phase-a-g-semimarkov.md`, Sections 3.5 to 3.7 (steps Y8 a
   so they serve the instant reading as they are.
 
 The readings stand beside those of the Round and Tick domains (rulings 107 to 109); they are
-definitions, and the claims about them are trial statements.
+definitions.
 -/
 
 namespace SafeAgents

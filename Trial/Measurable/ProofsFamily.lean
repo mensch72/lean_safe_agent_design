@@ -110,5 +110,4 @@ end SafeAgents
 
 section
 open SafeAgents
-#print axioms WaitLaw.isProbabilityMeasure_toMeasure
 end

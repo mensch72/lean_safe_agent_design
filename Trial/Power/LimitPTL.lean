@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.LimitPTL
 import Trial.Power.Axioms.PaperP
 
 /-!
-# Trial: limit statements for the composition axioms of the levels P, T and L (task 3.11 (d), (e))
+# Trial: How far the EMPO paper's present and long-term power miss the composition axioms
 
 Plan task 3.11, parts (d) and (e), for the EMPO paper's present aggregate power, its
 trajectory-specific power and its long-term power (`paperP`, `paperPP`, `paperT`, `paperTP`,

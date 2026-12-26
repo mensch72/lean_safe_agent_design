@@ -18,8 +18,7 @@ the domain `singletonTreeDomain`.
 * **The direct part** (`forms_of_compat`): two leaves below one child give the additive equation
   of `φ ∘ ψ_q` in `φ` on `[0, γ_C]` (`additive_param_linear`, the additive equation on a bounded
   range in a parameter, with `gacStep_one_surj`), and Lemma M (`lemmaM`) the powers.
-* `CountCompatRound` (`countCompatRound`), moved verbatim from `Trial/Power/CountTree.lean` with
-  `countOfIP`.
+* `CountCompatRound` (`countCompatRound`), with `countOfIP`.
 
 **Status**: every theorem is proved in Lean, with the standard axioms only.
 -/

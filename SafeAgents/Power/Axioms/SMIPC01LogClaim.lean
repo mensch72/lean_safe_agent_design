@@ -3,10 +3,9 @@ import SafeAgents.Power.Axioms.SMIPC01Race
 /-!
 # The claim `SMFirstTheoremIPC01`, proved
 
-The repair `SMFirstTheoremIPC01` of `Trial/Power/SMFirstIP.lean` (ruling 112), moved here with its
-statement unchanged, and its proof `smFirstTheoremIPC01`: the variant with static multiples
-(`smFirstTheoremIPC01Static`, `SMIPC01.lean`) and the static multiples of every capability object
-that meets the level C (`smStaticMultiples`, `SMIPC01Race.lean`).
+The repair `SMFirstTheoremIPC01` (ruling 112), and its proof `smFirstTheoremIPC01`: the variant with
+static multiples (`smFirstTheoremIPC01Static`, `SMIPC01.lean`) and the static multiples of every
+capability object that meets the level C (`smStaticMultiples`, `SMIPC01Race.lean`).
 -/
 
 namespace SafeAgents

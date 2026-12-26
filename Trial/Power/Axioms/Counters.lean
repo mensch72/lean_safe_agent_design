@@ -4,7 +4,7 @@ import Trial.Power.Axioms.Parallel
 import Trial.Power.Axioms.SumForm
 
 /-!
-# Trial: three findings against the first theorems of individual power
+# Trial: Three counterexamples to claims on the form of individual power
 
 Steps T2, T4 and T7 of `notes/phase-a-gac-ip.md`, Section 9: the findings of Sections 4, 5.2 and
 7 of that note, stated for review (plan rule 37) before any proof; reviewed by the main session

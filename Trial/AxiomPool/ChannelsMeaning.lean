@@ -1,7 +1,7 @@
 import Trial.AxiomPool.ChannelsMixtures
 
 /-!
-# The pool of axioms without goals: what the number means (trial, for review)
+# Trial: The pool of axioms without goals: power read as information, guesses or goals attained
 
 | Axiom | the note's metric, for `ζ > 0` | another version |
 |---|---|---|

@@ -9,9 +9,28 @@ properties of the believed behaviour, the paper's setting among them. The capabi
 from the record reads the goal-attainment capability of `SafeAgents/Power/Metrics.lean`, so it is in
 `SafeAgents/Power/Axioms/Capability.lean`.
 
-Moved from `Trial/Models/Humans.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification: `notes/model-design.md`,
-Sections 6.1 to 6.3.
+Specification: `notes/model-design.md`, Sections 6.1 to 6.3.
+
+## Readings
+
+* One record belongs to one modeller, and there is one record for each model of that modeller. In a
+  modeller's model only the policy of the modeller's own movers is open; every other player, human
+  or robot, is believed (ruling 17). The name `HumanModel` is older than this ruling: the record is
+  about all believed players.
+* One label type serves all humans of a record, so two humans may give one label different meanings.
+* The record is generic in the type of its goal families: it serves goal sets with volume
+  (`GoalSet`) and families without (`GoalFamily`). "Uncorrelated" for a record is asked at the draws
+  of the form, and the properties about the others are stated event by event.
+* No law relates `cond` to `joint`, nor the policies of two aims (ruling 26): `OthersIgnoreAim`,
+  `OthersAsJoint`, `Uncorrelated`, `UncorrelatedAtDraws`, `Unweighted`, `TrajectoryGoals` and
+  `PaperSetting` are named properties, hypotheses of the statements that need them.
+* The field `weight` says how many humans a counted player stands for (ruling 58). `UnitWeights` is
+  the default 1; `PosWeights`, positivity, is a hypothesis of the weighted readings and not a law of
+  `WF`.
+* The functions of the record take forms of every type `D` of laws of waiting times (ruling 85 (a));
+  none of them reads `hold`, but for the weight `w` of a capability.
+* Nothing here reads how a simultaneous selection of a round is written: no information map of the
+  Round domain is read.
 -/
 
 namespace SafeAgents

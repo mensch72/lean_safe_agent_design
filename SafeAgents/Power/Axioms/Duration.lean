@@ -9,10 +9,9 @@ d)` of a value and a duration means "P has the value `x` for the time `d`". The 
 on a realised relation `R : List (K × K) → K → Prop` between sequences of pairs (value of P,
 duration) and values of T, so that they apply on every domain.
 
-Moved from `Trial/Power/Axioms/Duration.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with
-names, statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e).
-`FindingTicks` followed in step W8 of `notes/phase-a-ptl-findings.md` (Section 4.7), proved, with
-its statement and docstring unchanged but for its status.
+Specification: plan task 2.1 (e). `FindingTicks` followed in step W8 of
+`notes/phase-a-ptl-findings.md` (Section 4.7), proved, with its statement and docstring unchanged
+but for its status.
 
 Below, `R ps v` reads "the sequence `ps = [(x₁, d₁), …, (x_k, d_k)]` of pairs (value of P,
 duration) is realised with the value `v` of T"; every axiom is a property of `R`.

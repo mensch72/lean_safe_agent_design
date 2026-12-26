@@ -223,7 +223,7 @@ The core is generic in the type of laws `D` (`EventGameForm S X K D`, default `W
 classes `NoWait` and `WaitWF`; `weight δ m = δ (G.hold m)`), and so are `StartStates`,
 `Persistent`, `EventPersistent`, `TimeInState`, `parA`, `parC` and the metrics [read off]. The
 record layer is not: `WorldModel S X K` extends `EventGameForm S X K` (`Trial/Models/World.lean`);
-`HumanModel.WF`, `aimed` and `cap` take `EventGameForm S X K` (`Trial/Models/Humans.lean`); the
+`HumanModel.WF`, `aimed` and `cap` take `EventGameForm S X K` (`SafeAgents/Models/Humans.lean`); the
 objects of part (e) and `GenDomain` read `WorldModel S X K`, and `RuleFamily` gives weights through
 `WaitLaw.discount` [read off].
 
@@ -856,7 +856,7 @@ record, the finite family for the objects). This section says what changes in Se
 - `WorldModel S X K D` with the default `D := WaitLaw K` (`Trial/Models/World.lean`);
   `WorldModel.WF` asks `[WaitWF D]`; `WorldModel.meanDuration` reads `WaitLaw.mean` and stays at
   the default.
-- The functions of `HumanModel` take `EventGameForm S X K D` (`Trial/Models/Humans.lean`):
+- The functions of `HumanModel` take `EventGameForm S X K D` (`SafeAgents/Models/Humans.lean`):
   `WF`, `aimed`, `plain`, the two policy lemmas, `eventLaw`, `EventStart`, `othersLaw`,
   `OthersIgnoreAim`, `OthersAsJoint`, `UncorrelatedAtDraws`, `PaperSetting`, `capability` and
   `cap`; `TrajectoryGoals` and `GoalSet.trajectory` take `WorldModel S X K D`.

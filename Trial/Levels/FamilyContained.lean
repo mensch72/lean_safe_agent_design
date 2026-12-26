@@ -1,7 +1,7 @@
 import Trial.Levels.FamilyConsistent
 
 /-!
-# Trial: a contained family of models (plan task 6.1): what it gives are bounds
+# Trial: A family of models that only contains reality: what it gives are bounds
 
 *Contained* (ruling 15; `notes/model-families.md`, Section 8): the coarse description is a set of
 possibilities, and the summary of the finer one is one of them. A possibility is a family with its

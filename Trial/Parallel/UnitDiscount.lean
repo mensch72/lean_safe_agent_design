@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.ParUnitCap
 import Trial.Parallel.OriginalCap
 
 /-!
-# The unit-discount domain and the original pair-capability claim (ruling 112)
+# Trial: Two plays side by side: the claim on pairs of goals holds if no discount is above 1
 
 `Trial/Parallel/OriginalCap.lean` disproves the original waypoint-ending pair-capability claim
 `ParAGacPairGeOfWaypointEnd` by a sub-move whose wait has a discount above 1: `WF` admits a cut

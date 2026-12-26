@@ -6,12 +6,10 @@ import SafeAgents.Power.Axioms.RoundSim
 # The operations of the Tick domain keep weak coverage
 
 Adding a human, a delay and the time refinement (inserting copies) on the Tick domain as a type
-(`TickModel`): their capabilities and weak coverage.  Moved from `Trial/Power/TickModel.lean` in
-Phase A (plan task 3.8 (b)), with names, statements and documentation comments unchanged; the
-proofs and the helpers (prefix `domQB`) are new.  The proofs compare the image of the changed
+(`TickModel`): their capabilities and weak coverage. The proofs compare the image of the changed
 model with that of the old one round by round (`RoundForm.domQB_gacBelow_sim`), and read the new
-rounds and the rounds of the added human by the chain rule (`RoundForm.domQB_gacBelow_round`),
-by induction on the rank.
+rounds and the rounds of the added human by the chain rule (`RoundForm.domQB_gacBelow_round`), by
+induction on the rank.
 -/
 
 namespace SafeAgents

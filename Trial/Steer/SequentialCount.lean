@@ -3,7 +3,7 @@ import Mathlib.Analysis.Convex.Jensen
 import Mathlib.Analysis.Convex.Mul
 
 /-!
-# Trial: Proposition 3 (b), (c), (d) at count level (task 4.5 (B))
+# Trial: The note's sequential model: the greedy recursion against the sum over the goals
 
 `notes/steerability.md`, Section 3; the objects are those of `Trial/Steer/Sequential.lean`.
 Proved as stated there: `prop3b` (R_e = N̂_e for e = 1 or point masses σ̃), `prop3c_count`

@@ -11,8 +11,7 @@ side by side on one time axis, ties as one joint event, ruling 55) gives (I7) a 
 general layer. The predicates here take the abstract objects of the general layer (`IPObject`,
 `PPObject`, `GACObject`) and a domain `𝒟 : GenDomain K`.
 
-Moved from `Trial/Power/Axioms/Parallel.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with
-names, statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e).
+Specification: plan task 2.1 (e).
 -/
 
 namespace SafeAgents

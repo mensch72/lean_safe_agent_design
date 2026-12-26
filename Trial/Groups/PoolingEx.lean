@@ -2,7 +2,7 @@ import Trial.Groups.Pooling
 import Trial.Levels.Entity
 
 /-!
-# Groups of agents: the coin example (trial; plan task 4.7)
+# Trial: Two members and one coin: what pooled information adds, with exact numbers
 
 Two members of a group choose a side each.  A fair coin is drawn first, and only the first member
 sees it.  The goal is that both choose the side of the coin.  The form is `CoinExample.fine` of

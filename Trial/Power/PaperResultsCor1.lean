@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.FirstPRoundSum
 import SafeAgents.Power.PaperResultsLoss
 
 /-!
-# Trial: Corollary 1 of the EMPO paper for any initial level of individual power
+# Trial: A loss of one person's power is not made up by gains of a few others, at any initial level
 
 Plan task 3.7 (a) with ruling 72 (`notes/phase-b-paper-results.md`).  The corollary protects a
 person's last bit of power: if `k ≤ 2^ξ − 1`, then reducing one human's power from 1 to 0 cannot

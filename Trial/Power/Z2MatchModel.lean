@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.SMZ2Forms
 import Trial.Power.Z2Match
 
 /-!
-# The hypotheses of the claims with (I7-Zm) and (P8-Zm) hold together
+# Trial: The axioms of the claims in Z2Match can be met together
 
 The claims `TickZ2MatchNonneg`, `TickP8ZMatch`, `SMZ2MatchNonneg` and `SMP8ZMatch`
 (`Trial/Power/Z2Match.lean`) are not empty (wave 12, task S3TI): for all `λ > 0` and `ζ > 1` the

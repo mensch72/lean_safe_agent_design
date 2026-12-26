@@ -1,7 +1,7 @@
 import Trial.Mind.InferenceFixed
 
 /-!
-# Trial: `bayes` with the own action as an input, and the linear form (plan task 2.7)
+# Trial: A Bayesian player that reads its own action: recursive and linear value of a plan agree
 
 * `sophFixed_eq_linear_bayes`: with the rule `UpdateRule.ownInput r dec bayes`, from the point
   mass at the start, the sophisticated value of a fixed procedure is its linear value, if the

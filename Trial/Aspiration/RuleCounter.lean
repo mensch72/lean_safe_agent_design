@@ -1,7 +1,7 @@
 import Trial.Aspiration.RulePropagates
 
 /-!
-# Trial: aspiration labels do not carry the source of a move (plan task 9.2)
+# Trial: The claim that a propagating aspiration rule exists fails: a coin whose toss is hidden
 
 The counter-model to `ExistsPropagatingRule` (`Trial/Aspiration/RulePropagates.lean`): chance tosses
 a coin, and the AI player guesses the result in a pre-event state that does not show it.  A right

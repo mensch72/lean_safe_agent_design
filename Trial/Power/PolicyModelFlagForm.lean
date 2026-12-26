@@ -1,7 +1,7 @@
 import Trial.Power.PolicyModelChangeLaws
 
 /-!
-# The two forms of the switching basis agree (trial; plan task 3.6)
+# Trial: A possible change to a harmful policy: two ways to write it down agree
 
 The switching basis has two Lean forms: a policy model that reads a flag of the state
 (`PolicyModel.switching`), and the recursion with the flag as an index of the capability

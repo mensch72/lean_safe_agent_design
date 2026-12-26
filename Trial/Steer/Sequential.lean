@@ -1,4 +1,4 @@
-import Trial.Models.Humans
+import SafeAgents.Power.Axioms.Capability
 import Trial.Steer.Strategic
 
 /-!

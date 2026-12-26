@@ -1,7 +1,7 @@
 import Trial.Power.CountActTree
 
 /-!
-# Trial: step G6, the split at any action and depth, and the link to the Round models (wave 12)
+# Trial: Splitting an action anywhere in a tree keeps the count; the link to models in rounds
 
 * `ActTreeSplit θ`: the relation "one action of one state, anywhere in the tree, is split into
   two copies", up to the order of the actions and of the successors (a relation, ruling 107).

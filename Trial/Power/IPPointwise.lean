@@ -1,7 +1,7 @@
 import SafeAgents.Power.Axioms.FirstTheorems
 
 /-!
-# Individual power, pointwise from the GAC values (trial)
+# Trial: Individual power at a state as a function of the goal-attainment capabilities there
 
 Task 3.2 (a) of the plan (Phase B).  The EMPO paper's individual power is
 `I_h(s) = ld ∑_{g ∈ 𝒢_h} C_h^g(s)^ζ` (its equation (2)): at each state it is a function of the

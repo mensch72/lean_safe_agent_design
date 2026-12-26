@@ -2,7 +2,7 @@ import Trial.Power.CountActModel
 import SafeAgents.Power.Axioms.CountTree
 
 /-!
-# Trial: step G6, the count with volumes on actions on a whole tree (wave 12)
+# Trial: The count with weights on actions, on trees
 
 * **Trees with volumes on actions** (`ActTreeN n`, depth at most `n`): a state is the list of
   the human's actions, each with its volume and the list of its successors, each with its mass,

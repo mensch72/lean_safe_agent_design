@@ -69,8 +69,8 @@ notes = ["entities", "axiom-pool"]
 ask = "Who is counted if people are born or die, and does it matter which human lives which life?"
 main = []
 also = ["SafeAgents.Births.RanksBy.noSadistic_iff", "SafeAgents.Lives.aggOf_swap_iff"]
-order = "`BirthsMoment` (one moment), `BirthsTime` (over time), `BirthsTimeHier` (on hierarchies); `WeightedLives` for players that stand for several humans."
-modules = ["Power/Births*", "Power/WeightedLives*"]
+order = "`BirthsMoment` (one moment), `BirthsTime` (over time), `BirthsTimeHier` (on hierarchies); `Newborn` and `GeneralBirths` state further axioms on who is counted; `WeightedLives` for players that stand for several humans."
+modules = ["Power/Births*", "Power/WeightedLives*", "AxiomPool/Newborn", "AxiomPool/GeneralBirths"]
 
 [[topic]]
 part = "Power without goals"
@@ -79,7 +79,7 @@ notes = ["goal-free"]
 ask = "Which axioms that name no goal leave exactly the individual power of the note?"
 main = ["SafeAgents.GoalFree.goalFree_iff"]
 order = "`Situations` states the five axioms, `Unique` has the theorem. `Needed` and `NeededPlans` show which axioms are needed; `Differences` has axioms on which this metric and Klyubin's empowerment part."
-modules = ["GoalFree/Situations*", "GoalFree/Complete", "GoalFree/Own", "GoalFree/Unique*", "GoalFree/Differences", "GoalFree/Needed*", "GoalFree/Options*", "GoalFree/OnePlan", "GoalFree/LotStrict", "GoalFree/LowPower", "GoalFree/CommonLot"]
+modules = ["GoalFree/Situations*", "GoalFree/Complete", "GoalFree/Own", "GoalFree/Unique*", "GoalFree/Differences", "GoalFree/Needed*", "GoalFree/Options*", "GoalFree/OnePlan"]
 
 [[topic]]
 part = "Power without goals"
@@ -97,7 +97,7 @@ notes = ["goal-free"]
 ask = "What lies between the regularised version and individual power, and which list of axioms holds for all of it?"
 main = ["SafeAgents.GoalFree.family_iff"]
 order = "`Between` (the metrics), `Family` (one list for all orders `β`). `Mean…` and `Order…` are lemmas on means of an order."
-modules = ["GoalFree/Between*", "GoalFree/Family", "GoalFree/Mean*", "GoalFree/Order*", "GoalFree/Bent"]
+modules = ["GoalFree/Between*", "GoalFree/Family", "GoalFree/Mean*", "GoalFree/Order*", "GoalFree/Bent", "GoalFree/LotStrict", "GoalFree/LowPower"]
 
 [[topic]]
 part = "Power without goals"
@@ -135,7 +135,7 @@ notes = ["goal-free", "hierarchy-metric"]
 ask = "Do axioms that name no goal leave exactly the complete metric of the note, on every hierarchy?"
 main = ["SafeAgents.hier_iff_unique"]
 order = "`People` (several persons), `HierOutlook` (what a person has before them in a hierarchy), `HierComplete` (the theorem)."
-modules = ["GoalFree/People*", "GoalFree/Veil", "GoalFree/Outlook", "GoalFree/Hier*"]
+modules = ["GoalFree/People*", "GoalFree/Veil", "GoalFree/Outlook", "GoalFree/Hier*", "GoalFree/CommonLot"]
 
 [[topic]]
 part = "A pool of candidate axioms"
@@ -144,7 +144,7 @@ notes = ["axiom-pool"]
 ask = "Which axioms from the literature on choice and information hold for the metric of the note, and for which numbers?"
 main = []
 order = "`Menus` first; each file starts with a table of its axioms and verdicts."
-modules = ["AxiomPool/Menus", "AxiomPool/Volumes", "AxiomPool/Channels*", "AxiomPool/Options*", "AxiomPool/ShortList*", "AxiomPool/AddBits", "AxiomPool/Others*"]
+modules = ["AxiomPool/Menus", "AxiomPool/Volumes", "AxiomPool/Channels*", "AxiomPool/Options*", "AxiomPool/ShortList*", "AxiomPool/Others*"]
 
 [[topic]]
 part = "A pool of candidate axioms"
@@ -153,7 +153,7 @@ notes = ["axiom-pool"]
 ask = "The same for games of several rounds."
 main = []
 order = "`Trees` and `Rounds` first. `GeneralRounds…` states the axioms of one round for games of several rounds; those for one round follow (`onOneRound`)."
-modules = ["AxiomPool/Trees", "AxiomPool/Rounds*", "AxiomPool/GeneralRounds*", "AxiomPool/Rewriting", "AxiomPool/Recursion*", "AxiomPool/KeepOpen"]
+modules = ["AxiomPool/Trees", "AxiomPool/Rounds*", "AxiomPool/GeneralRounds*", "AxiomPool/Rewriting"]
 
 [[topic]]
 part = "A pool of candidate axioms"
@@ -161,8 +161,8 @@ name = "Several people, time and chance"
 notes = ["axiom-pool"]
 ask = "Which axioms on equity, on time and on risk hold for which order of aggregation?"
 main = []
-order = "`Orders` states the three orders of aggregation. `GeneralLives`, `GeneralTimes`, `GeneralStretches`, `GeneralStretchLaws` and `GeneralBirths` state axioms for every prospect with chance; the ones for sure courses (`Transfers`, `Trades`, `Stretches`, `OverTime`, …) follow."
-modules = ["AxiomPool/Orders*", "AxiomPool/Chance*", "AxiomPool/Compare", "AxiomPool/AcrossHumans", "AxiomPool/Agree", "AxiomPool/Stretches", "AxiomPool/Trades*", "AxiomPool/Transfers*", "AxiomPool/Future*", "AxiomPool/OverTime", "AxiomPool/OwnTrade", "AxiomPool/TwoWorlds", "AxiomPool/LaterLives", "AxiomPool/Newborn", "AxiomPool/General(Births|Lives|StretchLaws|Stretches|Times)"]
+order = "`Orders` states the three orders of aggregation. `GeneralLives`, `GeneralTimes`, `GeneralStretches` and `GeneralStretchLaws` state axioms for every prospect with chance; the ones for sure courses (`Transfers`, `Trades`, `Stretches`, `OverTime`, …) follow. The axioms on births stand under “Births, deaths, and which human lives which life”."
+modules = ["AxiomPool/Orders*", "AxiomPool/Chance*", "AxiomPool/Compare", "AxiomPool/AcrossHumans", "AxiomPool/Agree", "AxiomPool/Stretches", "AxiomPool/Trades*", "AxiomPool/Transfers*", "AxiomPool/Future*", "AxiomPool/OverTime", "AxiomPool/OwnTrade", "AxiomPool/TwoWorlds", "AxiomPool/LaterLives", "AxiomPool/General(Lives|StretchLaws|Stretches|Times)", "AxiomPool/AddBits", "AxiomPool/Recursion*", "AxiomPool/KeepOpen"]
 
 [[topic]]
 part = "Rules of the robot"
@@ -171,7 +171,7 @@ notes = ["constrained-rules"]
 ask = "Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability?"
 main = ["SafeAgents.Constrained.severalForm_iff_unique"]
 order = "`ConstrainedFamily` (what is read at one state), `SeveralForm` (several constraints at once), `SeveralFormIff` (the theorem); `PlayBounds` goes from one choice to a whole play."
-modules = ["Rules/Constrained*", "Rules/LinearOn", "Rules/PlayBounds", "Rules/Several*", "Rules/Losses"]
+modules = ["Rules/LinearOn", "Rules/PlayBounds", "Rules/Several*", "Rules/Constrained(Axioms|Facts|Family|Form*|Guarantee|Numbers|Priority|Shape)"]
 
 [[topic]]
 part = "Rules of the robot"
@@ -180,8 +180,8 @@ notes = ["constrained-rules"]
 ask = "A decline from which level: the present one, the one at the start, the greatest that some action leaves?"
 main = []
 also = ["SafeAgents.Constrained.step_iff", "SafeAgents.Constrained.present_iff"]
-order = "`ReferenceVersions` and `RefAxioms` state versions and axioms; `ReferenceRound` and `ReferenceWhole` use them in one round and in a whole model."
-modules = ["Rules/RefAxioms*", "Rules/Reference*"]
+order = "`ReferenceVersions` and `RefAxioms` state versions and axioms; `ReferenceRound` and `ReferenceWhole` use them in one round and in a whole model. `ConstrainedVerdicts…` say which axioms each version of the reference meets; `ConstrainedExist`, `ConstrainedDoor`, `ConstrainedExclusion` and `ConstrainedContinuity` treat the robot’s own long-term power as the reference."
+modules = ["Rules/RefAxioms*", "Rules/Reference*", "Rules/Constrained(Continuity|Counter|Decline|Door|Exclusion|Exist|Verdicts*)"]
 
 [[topic]]
 part = "Rules of the robot"
@@ -200,7 +200,7 @@ ask = "What does the rule become with several harms, principals or overseers, an
 main = []
 also = ["SafeAgents.Constrained.sum_iff", "SafeAgents.Constrained.lottery_iff", "SafeAgents.Constrained.worst_iff", "SafeAgents.Constrained.Proposal.conflict_iff"]
 order = "`ProposalPlus` (further parts of the rule), `Damage`, `Overseers`, `Principals`; the hierarchy versions are in the next topic (`HierPlus`, `HierDamage`, `HierPrincipals`)."
-modules = ["Rules/Damage*", "Rules/Solo", "Rules/Overseers*", "Rules/Principals*", "Rules/ProposalPlus"]
+modules = ["Rules/Damage*", "Rules/Solo", "Rules/Overseers*", "Rules/Principals*", "Rules/ProposalPlus", "Rules/Losses"]
 
 [[topic]]
 part = "Rules of the robot"
@@ -227,7 +227,7 @@ notes = ["aspiration"]
 ask = "Can a robot meet an aspiration, a set of acceptable values, without maximising anything?"
 main = ["SafeAgents.Aspiration.guarantee", "SafeAgents.Aspiration.exists_rule_of_sourceDetermined"]
 order = "`Rule`, `RuleGuarantee`; `SetValued` for several goals at once."
-modules = ["Aspiration/*"]
+modules = ["Aspiration/*", "Mind/SatisficeMacro"]
 
 [[topic]]
 part = "Rules of the robot"
@@ -246,7 +246,7 @@ notes = ["model-design", "what-belongs-where"]
 ask = "Which data does a metric read, and on which domain?"
 main = []
 order = "Most of these definitions are in the library now; what is left here are tests of their shape and helpers."
-modules = ["Basics", "Models/(Discount|Goals|Humans|GoalExamples|Inputs)", "Power/(Objects|Operations*|Data|Shape|Bases|Round|RoundCopy)", "GameTheoryBridge"]
+modules = ["Basics", "Models/(Discount|GoalExamples|Inputs)", "Power/(Operations*|Data|Shape|Bases|Round)", "GameTheoryBridge"]
 
 [[topic]]
 part = "The axioms of the EMPO paper"
@@ -255,7 +255,7 @@ notes = ["power-axiomatics", "phase-a-gac-ip", "phase-a-ip-findings", "phase-a-p
 ask = "Do the paper's axioms leave its metrics, level by level?"
 main = ["SafeAgents.firstTheoremGAC_uncond", "SafeAgents.firstTheoremIPRound_uncond", "SafeAgents.firstTheoremPRoundSum_uncond", "SafeAgents.firstTheoremTRoundSC", "SafeAgents.firstTheoremLRoundSC"]
 order = "The first theorems are proved in the library. Here are the claims that turned out false, with their counter-models, and the paper's own formulas (`Axioms/Paper`)."
-modules = ["Power/Axioms/*", "Power/(PaperResults*|IPPointwise*|LPBellman|I6nI2aNot|P5aExpClaims|LevelC*|Limit*|Z2*|Embedding*)"]
+modules = ["Power/Axioms/*", "Power/(PaperResults*|IPPointwise*|LPBellman|Limit*|Z2MatchGen*|Embedding*|RoundCopy)"]
 
 [[topic]]
 part = "The axioms of the EMPO paper"
@@ -263,8 +263,8 @@ name = "Moves that take time: the SemiMarkov and the Tick domain"
 notes = ["semi-markov-domain", "tick-domain", "phase-a-g-semimarkov"]
 ask = "The same where moves have durations."
 main = ["SafeAgents.smFirstTheoremGACEnd_uncond", "SafeAgents.smFirstTheoremIPC01", "SafeAgents.smFirstTheoremPSum_uncond", "SafeAgents.smFirstTheoremTEv_uncond", "SafeAgents.smFirstTheoremLEv_uncond"]
-order = "`SemiMarkovModel`, `TickModel`, `SMLevels`; `SMSplit…` and `SMInst…` treat ways to split a wait."
-modules = ["Power/SM*", "Power/SemiMarkov(Examples|Model|Readings)", "Power/Tick*"]
+order = "The two domains are in the library (`SafeAgents/Models/Domains/SemiMarkovModel.lean`, `TickModel.lean`). Here: `SMLevels`; `SMSplit…` and `SMInst…` treat ways to split a wait."
+modules = ["Power/SM*", "Power/SemiMarkov(Examples|Readings)", "Power/Tick*", "Power/(LevelC*|I6nI2aNot|P5aExpClaims)", "Power/Z2(Empty*|Match|MatchEnd*|MatchModel|MatchProof)"]
 
 [[topic]]
 part = "The axioms of the EMPO paper"
@@ -308,8 +308,8 @@ name = "One robot"
 notes = ["steerability"]
 ask = "Which axioms leave the prevention steerability of one robot?"
 main = ["SafeAgents.Steerability.prop1b"]
-order = "`Strategic` (definitions), `StrategicForm`; `StrategicJoint…`, `StrategicNull…`, `StrategicProp…` follow the propositions of the steerability note."
-modules = ["Steer/Strategic", "Steer/Strategic(Discount|Form|FormAtt|FormAttCont|FormPref|FreeRobot|Indep|Joint*|Lists|Null*|Obs*|Prod*|Prop*|Range|Supp|Uncomp)"]
+order = "`Strategic` (definitions), `StrategicProps`, `StrategicForm`; `StrategicNull…` add the axiom that all robots that ignore the overseer count alike."
+modules = ["Steer/Strategic", "Steer/Strategic(Discount|Form|FormAtt|FormAttCont|FormPref|Lists|Null*|ObsModel|Props|Range|Supp)"]
 
 [[topic]]
 part = "Steerability"
@@ -317,8 +317,8 @@ name = "A fleet of robots"
 notes = ["steerability"]
 ask = "Which axioms leave the aggregate over several robots, with kinds and with weights?"
 main = ["SafeAgents.Steerability.fleet_iff", "SafeAgents.Steerability.kindForm_iff", "SafeAgents.Steerability.kind_sP8_iff", "SafeAgents.Steerability.powerWeight_iff"]
-order = "`StrategicFleetAxioms`, `StrategicFleetSuff`, `StrategicKinds`, `StrategicPower`."
-modules = ["Steer/StrategicFleet*", "Steer/StrategicKinds", "Steer/StrategicPower", "Steer/StrategicWeight*"]
+order = "`StrategicFleetAxioms`, `StrategicFleetSuff`, `StrategicKinds`, `StrategicPower`. `StrategicProp…`, `StrategicProd…`, `StrategicJoint…` and `StrategicUncomp` follow the propositions of the steerability note on several robots."
+modules = ["Steer/StrategicFleet*", "Steer/StrategicKinds", "Steer/StrategicPower", "Steer/StrategicWeight*", "Steer/Strategic(FreeRobot|Indep|Joint*|Obs|Prod*|Prop7b|Prop8|Uncomp)"]
 
 [[topic]]
 part = "Responsibility, ambiguity, groups"
@@ -373,7 +373,7 @@ notes = ["active-inference", "aspiration"]
 ask = "How do the forms of the expected free energy compare, and what does a rule guarantee that stops at enough?"
 main = ["SafeAgents.Mind.bayes_believesSuccessors", "SafeAgents.Mind.classicalEFE_le_sum_cost"]
 order = "`Inference`, `InferenceReal…`, `Satisfice`."
-modules = ["Mind/Inference*", "Mind/Satisfice*"]
+modules = ["Mind/Inference*", "Mind/Satisfice(|Ex|Length|Totals)"]
 
 [[topic]]
 part = "Hierarchies of models"

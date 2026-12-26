@@ -1,7 +1,7 @@
 import Trial.AxiomPool.RecursionLemmas
 
 /-!
-# The pool of axioms: courses of events with chance (trial, for review)
+# Trial: Axioms on recursion and on a stable ranking over time, for courses of events with chance
 
 Axioms on metrics that give a value to every situation of a course of events with chance (`Flow`),
 with numbers of humans. A metric on prospects is such a metric through the prospect of the

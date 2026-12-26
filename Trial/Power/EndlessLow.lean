@@ -1,7 +1,7 @@
 import Trial.Power.EndlessRec
 
 /-!
-# Trial: when time runs on, and the note's recursion for long-term power
+# Trial: Endless plays: when long-term power is the only bounded solution of the note's recursion
 
 * `Hierarchy.runsOn_iff`: **time runs on exactly if what stands at the cut does not matter in the
   end**: the difference between the values with 1 and with 0 at the cut goes to 0.

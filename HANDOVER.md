@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 12:05 UTC)
+## Resume here (26 December 2026, 12:10 UTC)
 
-- **State.** `main` is at merge batch 73 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 74 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -15,38 +15,26 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session reviews them against their sources and moves what the main
   theorems need to the library. `Trial/MAP.md` says which module holds what and which definitions
   the 58 main theorems rest on.
-- **Running**: (a) Batch 74 is applied in the main checkout, uncommitted; its full build has 21,000
-  jobs behind it without a failure (`build-74a.log` in the scratch folder); then list, assembling,
-  gate (`list-b74.txt`, `msg-b74.txt`, `handover-b74.json` are ready). Contents: a title that says
-  what the file shows for about 270 trial files; 14 trial files without content of their own
-  deleted; `tools/map/kinds.tsv` with the kind of each trial module that no main theorem needs. (b)
-  The public note `notes/readings.md` is ready to be made by a script (`rev2/readings.py` in the
-  scratch folder) from the texts of the private review site and from what three agents found out:
-  for each of the 170 entries on the definitions behind the main theorems it says whether the
-  version that could also be meant is in Lean. It becomes part of batch 75. The private review site
-  has a new version that asks for nothing (`rev2/ref.py` in the scratch folder), to be put in place
-  after batch 75. (c) Batch 75 is prepared by scripts in the scratch folder `split/`, to be run in
-  this order: `pre75.py` (three imports), `clean.py`, `hand75.py` (remarks "for review", "trial" and
-  "no sorry" leave the headers; ruling 123), `move.py` (what the main theorems rest on moves to the
-  library as whole files: 353 of 949 trial files, 159,000 of 367,000 lines; no file is cut, no name
-  changes; a run on a copy fits the layers planned for Section 7.3 of the plan), `map75.py` (one map
-  for the library and the trial), `waves75.py`, `fit75.py`, `docs75.py`, `plan75.py` (wording,
-  README files, plan, registers), `read75.py` (the public note), `review75.py` (remarks "for review"
-  leave notes and plan); `all75.sh <repository>` runs all of them (copies: private folder
-  `drafts/merge-tools/split/`). The user's ruling 123 (26 December): "only ask me decisions that
-  cause lock ins. remember, we don't settle on any candidates, just characterize them and might
-  recommend some in papers". No new theorems until the consolidation after the user's review of the
-  state (08:42 UTC) is through.
-- **Next, in this order.** (1) Merge batch 74; new dump, map and checks. (2) Batch 75: `clean.py`,
-  the three repairs, `move.py` with the new dump, full build, layers in `scripts/check_sources.py`
-  and in plan Section 7.3, a map of the whole repository instead of `Trial/MAP.md`, README. (3) The
-  public note with the meanings, the other versions and whether they exist. (4) The private review
-  site with the new names, as a reference that asks for nothing. (5) The paths in the index of the
-  paper draft (private). (6) Then new theorems again: versions named in (3) that do not exist yet
-  and make sense (ruling 112; three briefs are ready in the private folder
-  `drafts/briefs-2026-12-26/`, for the power metrics, for the rules of the robot, and for minds,
-  aspirations and coarse models); a level for the present goal that is handed on from choice to
-  choice (`notes/proposed-rule.md`, Section 4, "Well enough"); the open points of that note.
+- **Running**: (a) Three agents find out, for each of the 170 entries on the definitions behind the
+  main theorems, whether the version that could also be meant exists in Lean (brief and results in
+  the scratch folder `readings/`; letters A to C); the result becomes a public note. (b) Batch 75 is
+  prepared by scripts in the scratch folder `split/`: `pre75.py`, `clean.py`, `hand75.py` (remarks
+  "for review", "trial" and "no sorry" leave the headers; ruling 123) `move.py` (what the main
+  theorems rest on moves to the library as whole files: 353 of 949 trial files, 159,000 of 367,000
+  lines; no file is cut, no name changes) and `map75.py` (a map of the whole repository; a trial run
+  on a copy fits the layers of plan Section 7.3 but for three imports, which `pre75.py` repairs).
+  The user's ruling 123 (26 December): "only ask me decisions that cause lock ins. remember, we
+  don't settle on any candidates, just characterize them and might recommend some in papers". No new
+  theorems until the consolidation after the user's review of the state (08:42 UTC) is through.
+- **Next, in this order.** (1) New dump, map and checks after batch 74. (2) Batch 75: the scripts in
+  the order `pre75.py`, `clean.py`, `hand75.py`, `move.py`, `map75.py` with the new dump, full
+  build, layers in `scripts/check_sources.py` and in plan Section 7.3, a map of the whole repository
+  instead of `Trial/MAP.md`, README. (3) The public note with the meanings, the other versions and
+  whether they exist. (4) The private review site with the new names, as a reference that asks for
+  nothing. (5) The paths in the index of the paper draft (private). (6) Then new theorems again:
+  versions named in (3) that do not exist yet and make sense (ruling 112); a level for the present
+  goal that is handed on from choice to choice (`notes/proposed-rule.md`, Section 4, "Well enough");
+  the open points of that note.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -76,7 +64,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 73 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 74 below. (The entries before
   batch 70 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 70 (26 December, GATE-OK at 08:17 UTC): the rule with several principals, in three
   versions.** At one choice: one sum of all values, the worst off first (the mean over persons of
@@ -115,6 +103,18 @@ step, is in `HISTORY.md`.
   docstrings corrected after the check of the review texts: the laws of the data on a hierarchy ask
   nothing of the moves under an order of the overseer (`HierProposal.Ok`), and "time goes on" says
   that in every loop some move can take time (`OpenHier.TimeRuns`).
+- **Merge batch 74 (26 December, GATE-OK at 12:10 UTC): the trial layer sorted, dead files gone.**
+  Three agents read the 672 trial modules that no main theorem needs. `tools/map/kinds.tsv` has one
+  of nine kinds for each (another version, a link, verdicts, a proof that an axiom is needed, an
+  example, tools, covered, outdated, loose), and the map shows it. Only 17 are covered by another
+  file or had no content of their own; 14 of them are deleted (listed at the top of
+  `Trial/REGISTER.md`), the other three hold definitions or an example that nothing else has. About
+  270 files have a title that says what they show instead of a task number. The comments of the
+  library no longer say from which trial file something was moved, and no comment calls a proved
+  statement open. The readings that stood only in deleted files are in the headers of
+  `SafeAgents/Models/GoalSets.lean`, `SafeAgents/Models/Humans.lean` and
+  `SafeAgents/Power/Axioms/Objects.lean`. `GoalFree.people_power_needed` takes the place of the
+  deleted `Trial/GoalFree/PeopleNeeded.lean`. No statement changes its meaning.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

@@ -2,7 +2,7 @@ import Trial.Power.LevelCEnd
 import Trial.Power.Z2MatchProof
 
 /-!
-# The claims with the suffix `End` and with (I7-Zm), (P8-Zm)
+# Trial: Individual and present power from axioms, composed only where capabilities multiply
 
 The eight claims of `Trial/Power/LevelCEnd.lean` that use (I7-Z) or (P8-Z) hold only emptily: no
 individual power meets their hypotheses (`Trial/Power/Z2EmptyEnd.lean`).  This file states them with

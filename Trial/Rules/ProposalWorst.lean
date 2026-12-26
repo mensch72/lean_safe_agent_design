@@ -34,7 +34,8 @@ Results:
   it starts from a higher value.
 
 The reading is one more value of the field `harm` of `Versions`. That the rule with it leaves
-exactly one behaviour is in `Trial/Rules/ProposalWorstRule.lean`, as for the other two readings.
+exactly one behaviour is in `Trial/Rules/ProposalKnownRule.lean`, as for every reading that does not
+read the policy.
 
 **Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
 review: `Proposal.May`, `Proposal.worstHarm`, `Proposal.harmWorst`, `People`, `Proposal.Within`,

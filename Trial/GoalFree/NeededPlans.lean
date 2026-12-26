@@ -1,7 +1,7 @@
 import Trial.GoalFree.SituationsOk
 
 /-!
-# Power without goals: `AxiomMorePlans` cannot be left out (trial, for review)
+# Trial: Power without goals: that further plans do not lower power cannot be left out
 
 The metric of this file meets every axiom of the list `GoalFreeAxioms` but `AxiomMorePlans`. (The
 other axioms are treated in `Needed.lean`.) The metric of the published note reads the greatest

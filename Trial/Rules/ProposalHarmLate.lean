@@ -1,7 +1,7 @@
 import Trial.Rules.ProposalHarm
 
 /-!
-# The second reading of the contribution to harm depends on the later self (trial)
+# Trial: Contributions to harm, given the robot's later choices: two claims on their sum fail
 
 The second reading of `Trial/Rules/Proposal.lean` (`harmGiven`) measures an action against the best
 action of the same moment, given what the robot will really do later. Two tempting claims on its sum

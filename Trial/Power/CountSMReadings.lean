@@ -1,7 +1,7 @@
 import Trial.Power.CountSMCounts
 
 /-!
-# Trial: step G3 on SemiMarkov models: D-t meets the axioms, the per-state count does not
+# Trial: The count on models with durations: which of two counts meets the axioms
 
 The two readings of step G3 (`notes/phase-a-g-semimarkov.md`, Section 5.3) on models, with the
 counts of `Trial/Power/CountSMCounts.lean` and the axioms of `Trial/Power/CountSM.lean`.

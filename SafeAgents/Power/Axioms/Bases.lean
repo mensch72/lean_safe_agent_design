@@ -8,9 +8,7 @@ itself (the EMPO paper's basis), a reference policy (passive), the worst case (a
 planned policy left for a fixed alternative at most once and for good, with a probability per unit
 of time (switching).
 
-Moved from `Trial/Power/Bases.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification:
-`notes/robot-policy-bases.md`.
+Specification: `notes/robot-policy-bases.md`.
 -/
 
 namespace SafeAgents

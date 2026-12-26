@@ -1,7 +1,7 @@
 import Trial.Mind.InferenceFuel
 
 /-!
-# Trial: the linear form of a fixed procedure (plan task 2.7)
+# Trial: When the recursive (sophisticated) value of a fixed plan is its linear value
 
 The sophisticated value of a fixed procedure is its linear value on the form with a mind (value
 consistency in the path law, ruling 94 (a)), for every rule whose memories are beliefs given the

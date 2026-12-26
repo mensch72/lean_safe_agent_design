@@ -3,7 +3,7 @@ import Trial.Power.TrajCountAgree
 import Trial.Power.IPPointwiseGen
 
 /-!
-# Trial: contributions with a real exponent, and the agreement theorem over ℝ (Phase B, task 3.2)
+# Trial: The weighted count of trajectories is the sum over the goals, for any real exponent
 
 The plan's task 3.2 states the contribution of a goal, `μ(g)^(1−ζ) · C(g)^ζ`, for a real exponent
 `ζ > 0`; the exact layer has natural exponents (`goalContribution`).

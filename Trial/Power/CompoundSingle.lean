@@ -3,7 +3,7 @@ import Trial.Power.CompoundSound
 import SafeAgents.Power.Axioms.CountWeighted
 
 /-!
-# Trial: a hierarchy of one model, and the weighted count N2-w
+# Trial: A hierarchy of one single model gives the weighted count of the round model
 
 For the definitions of `Trial/Power/Compound.lean`; specification: `notes/hierarchy-metric.md`,
 Section 2.

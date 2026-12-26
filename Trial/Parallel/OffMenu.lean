@@ -3,7 +3,7 @@ import SafeAgents.Power.Axioms.ParStaticCap
 import SafeAgents.Models.Discount
 
 /-!
-# A believed policy off the menu: the counter-model of the static capability of the race product
+# Trial: Two plays side by side: claims that fail if a believed policy leaves the menu
 
 The record of a member of the Tick or SemiMarkov domain asks the believed policy `π_H(a)` to keep
 to the menus only for the aims `a` of goals of the human's goal set (`HumanModel.WF`).  For a goal

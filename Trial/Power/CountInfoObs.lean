@@ -3,7 +3,7 @@ import SafeAgents.Power.TrajCountSeq
 import Trial.Power.CountInfo
 
 /-!
-# Trial: step G4, partial observability: observed states as waypoints (wave 12)
+# Trial: The count under partial observation, with observed states as the events of a goal
 
 The second reading of step G4 of `notes/phase-a-g-semimarkov.md`, Section 5.4, at unit waits, beside
 the reading with world states as waypoints of `Trial/Power/CountInfo.lean`. The definitions carry

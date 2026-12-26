@@ -14,11 +14,9 @@ and the three forms of L), and the implications between readings that are proved
 `ReadingRelationsT`, `ReadingRelationsTFirst`, `ReadingRelationsL`; the claim `FindingC1aFromC4a`,
 (C1a) from (C2a), (C3w) and (C4a), with its proof `findingC1aFromC4a`), and seven findings on the
 Round domain proved in Phase A, `FindingProfileHasOne`, `FindingI6aEmpty`, `FindingI6eEmpty`,
-`FindingDelayOpEmpty`, `FindingP5aEmpty`, `FindingT7cEmpty` and `FindingL4bEmpty`. The findings
-not yet proved are trial statements.
+`FindingDelayOpEmpty`, `FindingP5aEmpty`, `FindingT7cEmpty` and `FindingL4bEmpty`.
 
-Moved from `Trial/Power/Axioms/Findings.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with
-names, statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e).
+Specification: plan task 2.1 (e).
 -/
 
 namespace SafeAgents
@@ -144,9 +142,8 @@ def LPThirdForm (T : RoundTPObject ℝ) (L : RoundLPObject ℝ) (𝒟 : RoundDom
 /-! ### Implications between readings
 
 Proved by unfolding the definitions: the premises of the weaker statement give those of the
-stronger, except where a hypothesis of the domain is named. The last, `FindingC1aFromC4a`
-(moved from `Trial/Power/Axioms/Findings.lean`, 17 December 2026), is proved by induction on the
-rank (`findingC1aFromC4a`). -/
+stronger, except where a hypothesis of the domain is named. The last, `FindingC1aFromC4a`, is
+proved by induction on the rank (`findingC1aFromC4a`). -/
 
 section Relations
 
@@ -452,8 +449,7 @@ theorem findingC1aFromC4a : FindingC1aFromC4a K := by
 
 end Relations
 
-/-! ### Seven findings on the Round domain, proved (moved from `Trial/Power/Axioms/Findings.lean`,
-15 and 17 December 2026) -/
+/-! ### Seven findings on the Round domain, proved -/
 
 section Profile
 

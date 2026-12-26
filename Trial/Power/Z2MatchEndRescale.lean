@@ -1,7 +1,7 @@
 import Trial.Power.Z2MatchEndMap
 
 /-!
-# What holds under the hypotheses of `TickZ2CDtEndMatch`: formula (2) for a changed capability
+# Trial: With whole time steps, formula (2) holds for a rescaled capability
 
 `TickZ2CDtEndMatch` is false (`Trial/Power/Z2MatchEndNot.lean`): with (CD-t) on the Tick domain the
 capability is `C = G(E a^τ)` with a `G` that need not be a power, and formula (2) for `C` would make

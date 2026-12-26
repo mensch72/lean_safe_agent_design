@@ -1,7 +1,7 @@
 import Trial.AxiomPool.ChanceLemmas
 
 /-!
-# The pool of axioms: chance (trial, for review)
+# Trial: The pool of axioms: lotteries, fair coins, and first verdicts for the three orders
 
 Axioms on lotteries, stated for every metric of long-term power, with numbers of humans, and first
 verdicts. No axiom is required. `p` are the numbers of a metric: `ξ` over the humans, `η` over time,

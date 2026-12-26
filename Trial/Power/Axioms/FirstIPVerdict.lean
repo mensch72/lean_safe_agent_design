@@ -2,7 +2,7 @@ import Trial.Power.Axioms.Counters
 import Trial.Power.Axioms.PaperC
 
 /-!
-# Verdicts on `FirstTheoremIP` and `FirstTheoremIP4S` (Proposition 2 on the Round domain)
+# Trial: The EMPO paper's Proposition 2 on individual power fails as stated: the counterexamples
 
 Both claims of `Trial/Power/Axioms/FirstTheorems.lean` are false under their named hypotheses.
 The counter-models are those of `Trial/Power/Axioms/Counters.lean` (`FindingIPLexCounter`,

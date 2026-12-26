@@ -2,7 +2,7 @@ import Trial.Rules.RefAxiomsDecline
 import Trial.Rules.ReferenceIdle
 
 /-!
-# A gate with three positions, with the paper's metric (trial)
+# Trial: Example model: the robot leaves 1, 3 or 4 places open, with the paper's metric
 
 A model of the Round domain in which the robot chooses once among three actions with three
 different levels of long-term power; it is used in `Trial/Rules/RefAxiomsGateStays.lean`. The robot

@@ -4,12 +4,11 @@ import SafeAgents.Power.Axioms.TickFindingsC
 /-!
 # Level C read at the end of the event: (C4a) conflicts with (C3-t)
 
-With the next start state read at the end of the event (`TickSit.nextLawEnd`,
-`TimedSit.nextLawEnd`, `SafeAgents/Power/Axioms/LevelCEnd.lean`), (C4a) read on the steps
-`TickGACStepEnd` (`AxiomC4aTickEnd`) still conflicts with (C3-t) (`AxiomC3t`): `findingC4aC3tEnd`
-proves the claim `FindingC4aC3tEnd`, (M3) read at the end of the event; the same on the timed part
-of the SemiMarkov domain (`findingC4aC3tSMEnd`, `FindingC4aC3tSMEnd`).  The two claims were stated
-in `Trial/Power/LevelCEnd.lean` (wave 9) and moved here with their statements unchanged.
+With the next start state read at the end of the event (`TickSit.nextLawEnd`, `TimedSit.nextLawEnd`,
+`SafeAgents/Power/Axioms/LevelCEnd.lean`), (C4a) read on the steps `TickGACStepEnd`
+(`AxiomC4aTickEnd`) still conflicts with (C3-t) (`AxiomC3t`): `findingC4aC3tEnd` proves the claim
+`FindingC4aC3tEnd`, (M3) read at the end of the event; the same on the timed part of the SemiMarkov
+domain (`findingC4aC3tSMEnd`, `FindingC4aC3tSMEnd`).
 
 The counter-situation is that of (M3) for the first reading (`FindingC4aC3t`,
 `SafeAgents/Power/Axioms/TickFindingsC.lean`), `domQBTimeC.sit`, over any ordered field, with two

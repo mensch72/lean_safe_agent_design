@@ -1,7 +1,7 @@
 import SafeAgents.Models.Waypoints
 
 /-!
-# Trial: reordering hidden sub-moves within an event (plan task 4.4, first part)
+# Trial: Two players who move at once: the order of one pair of hidden moves does not matter
 
 Two event game forms `G`, `G'` on the same signature and states are compared at a state `z`
 where `G` plays a sub-move of type `e₁` and then one of type `e₂`, and `G'` plays `e₂` and then

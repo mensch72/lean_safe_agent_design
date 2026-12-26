@@ -12,8 +12,7 @@ along the trajectory, and (T2), (T3), (T5), (T6), (T7) are stated for `Φ`. Here
 relation `TPAt P T 𝒟 x v`: some possible trajectory of some admissible situation has the sequence
 `x` of values of `P` and the value `v` of `T`.
 
-Moved from `Trial/Power/Axioms/T.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e), level T.
+Specification: plan task 2.1 (e), level T.
 -/
 
 namespace SafeAgents

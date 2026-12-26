@@ -1,7 +1,7 @@
 import Trial.Levels.EntityRelayRisk
 
 /-!
-# A player that acts for a group as one: variant 1 (trial, for review)
+# Trial: A player for a group: responsibility measured by the raise of the guaranteed likelihood
 
 Plan task 6.6, second round. Variant 1 of the measures of responsibility adds up, over the acts of
 the group on a play, how much each act raises the likelihood of the undesired outcomes that is

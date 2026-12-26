@@ -1,7 +1,7 @@
 import Trial.Power.CompoundAxioms
 
 /-!
-# Trial: locality (H2) holds for the count of the candidate metric
+# Trial: The count of a model depends on the rest of the hierarchy only through its exit values
 
 For the axioms of `Trial/Power/CompoundAxioms.lean`.
 

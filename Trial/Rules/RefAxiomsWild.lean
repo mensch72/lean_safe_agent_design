@@ -1,7 +1,7 @@
 import Trial.Rules.RefAxiomsTwoStepsIndep
 
 /-!
-# The two-step axioms are independent of each other (trial)
+# Trial: The axioms that characterise the soft maximum as a reference are independent of each other
 
 **`refTwoSteps_independent`**: for a type with three different actions and for each of the six
 axioms of the characterisation `refTwoSteps_iff` (`Trial/Rules/RefAxiomsTwoSteps.lean`) there is a

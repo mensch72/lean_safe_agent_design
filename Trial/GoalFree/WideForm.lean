@@ -1,7 +1,7 @@
 import Trial.GoalFree.Wide
 
 /-!
-# Power without goals: the axioms for any number of outcomes force the formula (trial, for review)
+# Trial: Power without goals for any set of outcomes: six axioms single out the note's metric
 
 * `WideProspect.Ok.value_eq`: for `ζ ≥ 1` the count `∫ m^ζ dv` of a wide prospect (`wideValue`) is
   the supremum of the counts of all its finite descriptions.

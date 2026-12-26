@@ -571,8 +571,8 @@ given beforehand.
   published note with `ζ ≥ 1`, one fixed delay for each outcome and a free unit `κ` of long-term
   power (the published note has `κ = 1/ω`). The metric determines the six numbers `ξ`, `ζ`, `r`,
   `η`, `ω`, `κ` (`complete_numbers`). `Future.long_eq` has the note's recursion for a whole play.
-* None of the four axioms on groups can be left out (`PeopleNeeded.lean`), also with the lists of
-  `E^ζ` and of the family for one human alone (`people_reg_needed`, `people_family_needed`,
+* None of the four axioms on groups can be left out (`people_power_needed`), also with the lists of
+  `E^ζ` and of the family for one human alone (`people_reg_needed`, `people_family_needed`;
   `PeopleNeededLists.lean`). The third axiom of Section 4 for one human alone follows from
   `AxiomPeopleAlike` (`oneAfterOther_of_alike`).
 

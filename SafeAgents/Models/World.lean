@@ -8,9 +8,7 @@ The importance measure Ψ and the consistency of two weights (`MergedAlong`); th
 record beside the event game form, with its laws (`WorldModel.WF`) and the mean duration of a move.
 A world model has no time unit: time is measured on one scale in all models (ruling 38).
 
-Moved from `Trial/Models/World.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification: `notes/model-design.md`,
-Section 4.
+Specification: `notes/model-design.md`, Section 4.
 -/
 
 namespace SafeAgents

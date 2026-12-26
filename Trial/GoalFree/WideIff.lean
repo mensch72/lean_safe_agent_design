@@ -1,7 +1,7 @@
 import Trial.GoalFree.WideUpper
 
 /-!
-# Power without goals: five axioms for any number of outcomes (trial, for review)
+# Trial: Any set of outcomes: five axioms suffice for finite volume and bounded densities
 
 On wide prospects with a finite volume and bounded densities (`WideBounded.lean`) the five axioms
 hold exactly for the metric of the published note.

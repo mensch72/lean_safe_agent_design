@@ -1,7 +1,7 @@
 import Trial.Measurable.WalkForm
 
 /-!
-# A continuous example: a person rides on a line (Checkpoint 7), the power quantities
+# Trial: A continuous example: a person rides on a line; power in closed form
 
 For the model of `WalkForm.lean`, with the speeds `v s > 0`, the rate `Λ > 0` of the bell, goals
 "end in the interval `[a, b)`" to the right of the start `p`, and the discount rate `ω ≥ 0`:

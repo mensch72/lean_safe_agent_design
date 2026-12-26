@@ -2,7 +2,7 @@ import Trial.Mind.Satisfice
 import Trial.Mind.InferenceRealInfo
 
 /-!
-# Trial: satisficing active inference, 3: an exact example (task 9.3)
+# Trial: Active inference that stops at enough: a level that only randomised behaviour meets
 
 One move of `r` with two actions, `false` and `true`; the reading is the action; both readings have
 the preference weight 1/2.  With the real logarithm:

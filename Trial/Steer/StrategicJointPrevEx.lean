@@ -3,7 +3,7 @@ import Trial.Steer.StrategicJointPrevMono
 import Trial.Steer.StrategicJointPrevSim
 
 /-!
-# Trial: the prevention values of the bottleneck and the shared coin (plan task 4.5, part (A))
+# Trial: Prevention values of two robots under one command, and of two with a shared coin
 
 The text after Proposition 9 of the steerability note, on the settings of
 `Trial/Steer/StrategicJointEx.lean`.

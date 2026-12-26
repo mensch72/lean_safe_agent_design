@@ -2,7 +2,7 @@ import Trial.Power.Axioms.FirstIPVerdictZProof
 import Trial.Power.Z2MatchProof
 
 /-!
-# (I7-Z) and (P8-Z) on the general layer: the same gap, and the variant of (P8-Z)
+# Trial: On general models, formula (2) fails the composition axioms asked for all pairs
 
 `AxiomI7ZGen` and `AxiomP8ZGen` (`SafeAgents/Power/Axioms/Parallel.lean`) do not ask for a waypoint
 move at the end of every play.  So they have the gap of the Tick domain (wave 12, task S3TI):

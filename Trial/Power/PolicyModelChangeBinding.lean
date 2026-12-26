@@ -1,7 +1,7 @@
 import Trial.Power.PolicyModelChangeLaws
 
 /-!
-# Binding and the worst alternative under the switching basis (trial; plan task 3.6)
+# Trial: Binding gains nothing if the policy may turn harmful; the adversary is the worst change
 
 Theorems on `switchValue` of `Trial/Power/PolicyModelChange.lean`, the switching basis with a
 probability of the change per unit of time (rulings 69 (d) and 74 (c)).

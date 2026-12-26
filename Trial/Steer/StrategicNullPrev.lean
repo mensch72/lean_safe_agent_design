@@ -1,7 +1,7 @@
 import Trial.Steer.StrategicNull
 
 /-!
-# Trial: the null axiom and prevention goals (plan task 4.5, part (A))
+# Trial: The null axiom (robots that ignore the overseer count alike), for prevention goals
 
 Proposition 5 of the steerability note, the prevention counterpart of Proposition 4
 (`Trial/Steer/StrategicNull.lean`).  The goals are a partition of the robot's behaviour, so the

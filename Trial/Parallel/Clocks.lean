@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.ParClockGac
 import Trial.Parallel.Product
 
 /-!
-# The parallel product of forms whose waits are clocks or instants (plan task 2.19 (b), (d))
+# Trial: Two plays with clocks side by side: two claims that fail, with counterexamples
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Domains/Parallel/Clocks.lean`. What stays here: two

@@ -1,7 +1,7 @@
 import Trial.Steer.StrategicForm
 
 /-!
-# Trial: continuity is not needed for values at most 0 (plan task 4.5, part (A))
+# Trial: Fleet aggregate for values at most 0: continuity follows from the other axioms
 
 `fleetZeroOrAdd_iff` (`StrategicFleetZeroNec.lean`) and `prevForm_iff` (`StrategicForm.lean`)
 require continuity, as the steerability note does in (sP2) and (sI2).  This file derives it from

@@ -9,9 +9,7 @@ without a formula (plan decision 16). Here are the discount rules of rulings 57 
 those of the Round domain as a type (`RoundGACObject` to `RoundILPObject`). No formula is here, and
 nothing here is a metric.
 
-Moved from `Trial/Power/Objects.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification: `notes/model-design.md`,
-Sections 8.1 and 8.1a, with Section 6.7.
+Specification: `notes/model-design.md`, Sections 8.1 and 8.1a, with Section 6.7.
 
 The arguments that recur below: `S : GameSig` is the signature of a model (its movers `S.M`,
 event types, information states and actions); `X` its states; `K` the scalars; `Γ` the goal
@@ -19,6 +17,44 @@ labels and `A` the aim labels of the record's goal sets; `W` a world model (an e
 with the importance weight Ψ); `H` the modeller's record of the other players (`HumanModel`);
 `π` the own policy, a profile (`Profile S K`: a finite law of the action for each event type and
 information state) of which the metric uses the part of the modeller's own movers (`H.own`).
+
+## How an object takes discounting
+
+* **The rates belong to the metric, not to the model** (rulings 27 and 38). `Discount` is a rate
+  with its factor function, where `factor d` stands for `e^(−rate·d)` at the duration `d`;
+  `Discount.Fits` says so over the real numbers, and `Discount.ofRate` is the pair that fits.
+  `DiscountRule` gives a `Discount` for the robot (`none`) and for each human (`some h`) at each
+  state, `DiscountRule.weight` the weight per move that follows, and `DiscountRule.paper` the rule
+  of the EMPO paper's candidate: one pair for the robot and one for all humans.
+* **The rule is part of the object** (ruling 57): `RuleFamily`, a rule for each world model, is the
+  field `rule` of every general object, and which of its entries the object reads is its own. "The
+  same rates in all models of one modeller" is `RuleFamily.SameAlong`, a relation between the rules
+  of two models along the modeller's correspondence of players and states
+  (`DiscountRule.AgreeAlong`); `RuleFamily.paper` meets it along every correspondence.
+* **The objects of the Round domain take no rule**: every round has the duration 1, so the factors
+  of a round are fixed with the object.
+
+## What the objects read
+
+* **The modeller's own policy** (plan decision 13): on a `RoundModel` the robot's policy, on the
+  general layer a profile, of which the parts of the modeller's own movers are read. `LPObject` and
+  `ILPObject` take a second profile, which generates the law of the paths.
+* **The humans whose power counts** (ruling 12) are an argument of the aggregating objects: on the
+  general layer a function of the state, by default the field `relevant` of the record; in the
+  Round domain, whose population is constant, one list. Which of them an object sums at which state
+  is the rule of its candidate (ruling 28).
+* The objects of the levels P, T and L may read the weights of the record (ruling 58). `ITPObject`
+  and `ILPObject` are a human's power along one trajectory, and over time and trajectories (ruling
+  36). `GACObjectAt` serves models with blind spots (ruling 30); the others are objects of models
+  without exits and without blind spots.
+
+## Remarks on the representation
+
+* An object is a function on all models, also on those outside a domain, where no axiom speaks
+  about it. The alternative, a function that takes a proof of membership, would make every
+  statement carry that proof.
+* A structure with the field `val` is used instead of a plain function type, because a variable of
+  a function type with implicit arguments is elaborated with these arguments filled in at once.
 -/
 
 namespace SafeAgents

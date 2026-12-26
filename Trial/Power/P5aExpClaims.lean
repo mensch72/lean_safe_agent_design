@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.P5aExpSatTick
 import Trial.Power.LevelCEnd
 
 /-!
-# (P5a) with (A-P) leaves `f` exponential: the claims, proved, and their sharp forms
+# Trial: If scaling all capabilities keeps the order of present power, its sum is of exponentials
 
 The claims `FindingP5aExpSM` (`Trial/Power/SemiMarkovReadings.lean`) and `FindingP5aExpWC`
 (`Trial/Power/TickReadings.lean`) say: under weak coverage, (P5a) with the additive form (A-P) and

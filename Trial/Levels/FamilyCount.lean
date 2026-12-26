@@ -3,7 +3,7 @@ import Mathlib.Analysis.MeanInequalitiesPow
 import Trial.Power.CompoundSplit
 
 /-!
-# Trial: the count across a hand-over with a spread entry law (plan task 6.1)
+# Trial: Two ways to count at the passage from one model to another
 
 At an exit `e` of one model the description passes to another, which is entered with the law `ε`.
 For `ζ ≠ 1` the count of trajectory goals is not linear in the probabilities, so there are two ways

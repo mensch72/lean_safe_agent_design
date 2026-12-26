@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.TickP8ZRepair
 import Trial.Power.Z2MatchModel
 
 /-!
-# The claims with (I7-Zm) and (P8-Zm): proofs, and the disproof without the sign condition
+# Trial: Individual and present power composed only where capabilities multiply: the proofs
 
 The claims of `Trial/Power/Z2Match.lean` (wave 12, task S3TI); that their hypotheses hold together
 is proved in `Trial/Power/Z2MatchModel.lean`.

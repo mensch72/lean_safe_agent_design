@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 /-!
-# Trial: the shape tests of plan task 2.1 (f)
+# Trial: Tests that metrics can be written as recursions on event game forms
 
 The specification is `notes/power-axiomatics.md`, Section 6.5, tests (S1) to (S5).  Every
 definition here is a shape test, not a definition of a metric; Phase A of Stage 3 does not use

@@ -3,11 +3,10 @@ import SafeAgents.Power.Axioms.SMFirstPOne
 /-!
 # The claims `SMFirstTheoremPOne` and `SMFirstTheoremPOneC01`, proved
 
-The claim `SMFirstTheoremPOne` of `Trial/Power/SMLevels.lean` and its variant with (C01)
-`SMFirstTheoremPOneC01` of `Trial/Power/SMFirstPC01.lean` (ruling 112), moved here with their
-statements unchanged, and their proofs `smFirstTheoremPOne` and `smFirstTheoremPOneC01`: the linear
-form of the aggregate of one counted human (`SMIPC01.one_linear`,
-`SafeAgents/Power/Axioms/SMFirstPOne.lean`), which does not use (C01).
+The claim `SMFirstTheoremPOne` and its variant with (C01) `SMFirstTheoremPOneC01` (ruling 112), and
+their proofs `smFirstTheoremPOne` and `smFirstTheoremPOneC01`: the linear form of the aggregate of
+one counted human (`SMIPC01.one_linear`, `SafeAgents/Power/Axioms/SMFirstPOne.lean`), which does not
+use (C01).
 -/
 
 namespace SafeAgents

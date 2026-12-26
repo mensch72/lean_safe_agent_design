@@ -1,7 +1,7 @@
 import Trial.Measurable.Form
 
 /-!
-# Values of the measurable layer: a linear metric is measurable in the state (task 2.11)
+# Trial: In a continuous model a linear metric is a measurable function of the state
 
 Proof of `KernelForm.measurable_linValue` of `Trial/Measurable/Stated.lean` (specification
 `notes/measurable-layer.md`, Section 6.5), under its name. The proof is
@@ -120,5 +120,4 @@ end SafeAgents
 
 section
 open SafeAgents
-#print axioms KernelForm.measurable_linValue
 end

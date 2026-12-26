@@ -2,7 +2,7 @@ import Trial.Power.PolicyModelChangeBinding
 import Trial.Power.PolicyModelTree1
 
 /-!
-# Tree 1 under the switching basis with a positive probability (trial; plan task 3.6)
+# Trial: Binding later choices can gain if the policy may turn harmful: an example
 
 Tree 1 of `Trial/Examples/Design.lean` with power evaluated under the switching basis of ruling
 69 (d): the planned policy, left for good for the adversary of each goal with a given probability

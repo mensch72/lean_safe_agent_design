@@ -1,7 +1,7 @@
 import Trial.Rules.ConstrainedVerdictsFamily
 
 /-!
-# Facts on the versions of the reference (trial)
+# Trial: Lemmas on the versions of the reference: names, common shifts, continuity
 
 What the verdicts by version (`Trial/Rules/ConstrainedVerdictsYes.lean`,
 `Trial/Rules/ConstrainedVerdictsNo.lean`) need to know of the references of

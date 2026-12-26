@@ -3,12 +3,12 @@ import Trial.Power.SemiMarkovExamples
 import Trial.Power.SemiMarkovReadings
 
 /-!
-# Trial: the copying by round count (plan tasks 2.20 and 2.1 (b); ruling 84 (c))
+# Trial: The EMPO paper's formulas do not change if the state also counts the rounds
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Domains/RoundCopy.lean` and
-`SafeAgents/Power/Axioms/RoundCopy.lean`. What stays here: the paper's formulas and what reads them
-(Phase B) and the examples.
+`SafeAgents/Power/Axioms/RoundCopy.lean`. What stays here: the paper's formulas with what reads
+them, and the examples.
 
 The specification is `notes/semi-markov-domain.md`, Section 11.3.  The copy of an event game form
 has the states `X × ℕ`: a state and the number of rounds so far.  Its draws, menus, information,

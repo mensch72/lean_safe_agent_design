@@ -1,7 +1,7 @@
 import Trial.Power.CompoundH1Not
 
 /-!
-# Trial: (H4), one hierarchy for all actions of a decision
+# Trial: All actions of one decision must be evaluated on the same hierarchy of models
 
 The public note "A candidate power metric for a hierarchy of models" asks in (H4): "at one
 decision, every action is evaluated on the same hierarchy". This is a condition on the use of the

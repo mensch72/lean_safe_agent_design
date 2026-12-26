@@ -2,7 +2,7 @@ import SafeAgents.Power.EmbeddingRank
 import Trial.Power.Axioms.PaperC
 
 /-!
-# The embedding theorem: the paper's acyclic form, and the paper's capability (trial)
+# Trial: The EMPO paper's acyclic models are the models in rounds, and its capability is ours there
 
 Plan task 3.1 (Phase B).  Statements for review, with their proofs.
 

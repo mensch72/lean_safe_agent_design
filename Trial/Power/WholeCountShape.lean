@@ -1,7 +1,7 @@
 import Trial.Power.WholeCountIff
 
 /-!
-# Trial: the form of a count without the axioms (V4) and with a weaker (V1)
+# Trial: The form of a count while nothing is said on random waits and on the weight of an action
 
 The rivals of the note's count differ from it in two axioms: the reading of a random wait (V4), and
 whether the weight of an action is read as a volume (V1). This file says what the other axioms

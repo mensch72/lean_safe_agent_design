@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.FirstLNec
 import Trial.Power.Axioms.PaperP
 
 /-!
-# Trial: the EMPO paper's formulas meet the hypotheses of `firstL_forms_not_selected`
+# Trial: The EMPO paper's metrics meet the axioms that leave the form of long-term power open
 
 `firstL_forms_not_selected` (`SafeAgents/Power/Axioms/FirstLNec.lean`, step X10 of
 `notes/phase-a-ptl-findings.md`) takes the objects `C`, `I`, `P`, `T` of the levels C to T as

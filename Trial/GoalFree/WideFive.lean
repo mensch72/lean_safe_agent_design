@@ -1,7 +1,7 @@
 import Trial.GoalFree.WideOps
 
 /-!
-# Power without goals: the five axioms for any number of outcomes (trial, for review)
+# Trial: Power without goals for any set of outcomes: the note's metric meets the five axioms
 
 `Wide.lean` asks for the five axioms where there are finitely many outcomes, and for a sixth one:
 power is what finite descriptions show. Here the five axioms are asked of wide prospects directly.

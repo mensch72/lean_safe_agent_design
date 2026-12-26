@@ -2,7 +2,7 @@ import Trial.Power.CountInfoPaths
 import Trial.Power.CountInfoTree
 
 /-!
-# Trial: step G4: (C1) and N2 with full information force the count of the observed sequences
+# Trial: Observed states as events: which count depends on their probabilities alone?
 
 With observed states as waypoints, at unit waits (`Trial/Power/CountInfoObs.lean`), wave 12.
 

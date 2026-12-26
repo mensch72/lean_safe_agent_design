@@ -1,7 +1,7 @@
 import Trial.Power.SMSplitGoalCover
 
 /-!
-# Trial: the weak coverage of the split with the record
+# Trial: Splitting a wait with the goals kept: capabilities stay the same, so weak coverage holds
 
 * The capability of a reach goal in the split world, with the target false at the new states, is
   that of the original world at the old states (`split_gacBelow_old`, by induction on the rank

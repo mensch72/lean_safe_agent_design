@@ -1,7 +1,7 @@
 import Trial.Rules.SeveralOrder
 
 /-!
-# The finite penalty, characterised (trial, for review)
+# Trial: The rule whose penalty stays finite near the critical level, characterised
 
 The second version of `SeveralVersions.lean` lets everything but long-term power give way near the
 critical level, and its penalty stays finite: weight `min(1, m/h)` on assistance and on the other

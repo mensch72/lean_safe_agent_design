@@ -1,7 +1,7 @@
 import Trial.Mind.InferenceRule
 
 /-!
-# Trial: plain `bayes` with a self-model that covers the play (plan task 2.7)
+# Trial: A Bayesian player with a model of its own behaviour: recursive and linear value agree
 
 Finding 3 of `notes/active-inference.md`: the expected free energy of an action needs the action as
 an input of the update, or a self-model with full support.  The first alternative is

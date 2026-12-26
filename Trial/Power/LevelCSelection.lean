@@ -9,7 +9,7 @@ import SafeAgents.Power.Axioms.LevelCOpsAdmClaim
 import SafeAgents.Power.Axioms.LevelCOpsAdmSMClaim
 
 /-!
-# Trial: the selection of the level-C form on the SemiMarkov and Tick domains (ruling 101)
+# Trial: Candidate axioms for the form of a capability on models with durations, with verdicts
 
 Statements for the user's review (plan rule 37): claims `def … : Prop` and theorems, without
 `sorry`.  The specification is `notes/phase-a-level-c-selection.md`.

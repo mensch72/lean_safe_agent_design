@@ -1,7 +1,7 @@
 import Trial.Examples.PowerRound
 
 /-!
-# Trial: the laws of the worked example on the Round domain (Checkpoint 3)
+# Trial: The worked example in rounds meets the laws of a model
 
 `model_wf`: the model of `Trial/Examples/PowerRound.lean` satisfies `RoundModel.WF` (the laws
 of the form, the goal lists without repetition, the believed behaviour as joint laws, and

@@ -291,7 +291,7 @@ Section 12). No named hypothesis: the scaling step is to be proved directly, as 
 `notes/phase-a-gac-ip.md`, Section 6, steps 2 to 4, with F2 and F3
 (`SafeAgents/Axiomatics/Steps.lean`); `InvariantGeneratorScale` was excluded (rule 8a, ruling 99;
 now a theorem). **Status (wave 11)**: false (`not_findingI6dPowerSM`,
-`Trial/Power/SMFirstIPPow.lean`):
+`SafeAgents/Power/Axioms/SMFirstIPPowClaim.lean`):
 `SMIPSumForm` does not ask `f` increasing, so the zero power has it with `f x = −(x − x²)²`; the
 repair is `FindingI6dPowerSMMono` [proved].
 

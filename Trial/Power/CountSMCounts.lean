@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.CountSMFold
 import Trial.Power.CountSMFirst
 
 /-!
-# Trial: step G3 on SemiMarkov models: the counts with a wait as counts on models (wave 12)
+# Trial: The count on models with durations: the counts that are compared
 
 The two readings of step G3 (`notes/phase-a-g-semimarkov.md`, Section 5.3) as counts on the
 SemiMarkov domain as a type, with the statements of `Trial/Power/CountSM.lean`. The definitions

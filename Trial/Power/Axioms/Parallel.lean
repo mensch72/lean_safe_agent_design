@@ -4,16 +4,15 @@ import Trial.Parallel.Clocks
 import Trial.Power.Axioms.FirstTheorems
 
 /-!
-# Trial: the axioms of part (e) on the general layer: (I7) on the parallel evolution, and the
-# forms with content of (I6), (I7) and (P8) there
+# Trial: Composition axioms on general models, and two claims on individual power that are empty
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Domains/Basic.lean` and
-`SafeAgents/Power/Axioms/Parallel.lean`. What stays here: the claims (`def … : Prop`), which move
-once proved and the paper's formulas and what reads them (Phase B). Added on 15 December 2026,
-for review (rule 37): the corrected statement `FirstTheoremIPZRel` of `notes/phase-a-gac-ip.md`,
-Section 7, with its axioms `AxiomI7ZGenRel` and `AxiomI7SGenRel` and its conclusion
-`IPPaperFormGenRel`. On 21 December 2026 `paperGAC` moved unchanged to
+`SafeAgents/Power/Axioms/Parallel.lean`. What stays here: the claims `FirstTheoremIPZ` and
+`FirstTheoremIPZRel`, both proved since (`firstTheoremIPZ`, `firstTheoremIPZRel`). Added on
+15 December 2026, for review (rule 37): the corrected statement `FirstTheoremIPZRel` of
+`notes/phase-a-gac-ip.md`, Section 7, with its axioms `AxiomI7ZGenRel` and `AxiomI7SGenRel` and its
+conclusion `IPPaperFormGenRel`. On 21 December 2026 `paperGAC` moved unchanged to
 `SafeAgents/Power/Axioms/PaperGAC.lean`, as part of the no-`sorry` closure of the proved I6 claims.
 
 The parallel evolution `parA` of task 2.19 (`Trial/Parallel/Product.lean`: two world models side

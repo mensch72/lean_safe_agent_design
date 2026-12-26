@@ -7,7 +7,7 @@ import Trial.Parallel.Clocks
 import Trial.Parallel.StuckEvent
 
 /-!
-# The parallel product: the Round domain, sampling, and (I7) on `parA` (task 2.19 (c), (d))
+# Trial: Two plays side by side: what holds between the product and its parts, and what fails
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Domains/Parallel/Relations.lean`. What stays here (no

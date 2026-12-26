@@ -1,7 +1,7 @@
-import Trial.Models.Humans
+import SafeAgents.Power.Axioms.Capability
 
 /-!
-# Trial: what an evaluation takes (step 6 of the batch)
+# Trial: what an evaluation takes beside the model
 
 The specification is `notes/model-design.md`, Section 7, as far as it has Lean: the numbers at
 blind spots in the replacement candidate (Section 7.2), with its defining equation, its values
@@ -28,7 +28,7 @@ and the named property `WithinInfo` (Section 7.3).  Sections 7.1, 7.4 and 7.5 ha
   and `replKernel_rankDecreasing` (steps of the proofs of `linValueRepl_none` and
   `linValueRepl_eq`); `seqCapRepl_none` is named by the specification.
 * *14 December 2026, ruling 85 (a)*: the forms here are of every type `D` of laws of waiting
-  times, as those of the record (`Trial/Models/Humans.lean`); at the default nothing changes.
+  times, as those of the record (`SafeAgents/Models/Humans.lean`); at the default nothing changes.
 -/
 
 namespace SafeAgents
@@ -692,7 +692,7 @@ A world model contains no present state; the modeller's belief about it is a sep
 its state, one for each model (ruling 23), and a metric stays a function of the state.  Two named
 properties, no laws (a reading of ruling 23): the belief lies within one information state of the
 modeller's mover (`WithinInfo`); two beliefs of one modeller in two of its models are consistent
-where one is the image of the other (`MergedAlong`, `Trial/Models/World.lean`). -/
+where one is the image of the other (`MergedAlong`, `SafeAgents/Models/World.lean`). -/
 
 /-- the mean over a belief of a function of the state: `∑_x b(x) • v(x)` (`FinDist.expect`).
 

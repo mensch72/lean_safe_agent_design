@@ -1,7 +1,7 @@
 import SafeAgents.Power.Axioms.CountAct
 
 /-!
-# Trial: step G6 of the bridge, weights on actions (wave 12)
+# Trial: Which weight of an action does its split into copies force?
 
 Step G6 of `notes/phase-a-g-semimarkov.md`, Section 5.6, on the kernel of one contribution: a
 goal "the action of volume `v`, then the state of mass `p`", aimed at with the discounted

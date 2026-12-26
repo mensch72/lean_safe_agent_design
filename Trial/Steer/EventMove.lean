@@ -2,7 +2,7 @@ import Trial.Steer.SequentialAttain
 import Trial.Steer.SequentialImage
 
 /-!
-# Trial: one move with an optimising mover (task 4.5, ruling 52), technical lemmas
+# Trial: one move with an optimising mover, technical lemmas
 
 The optimum `autoOpt` of `Trial/Steer/Sequential.lean`, for any automaton that reads the moves of an
 event game form, satisfies a one-move equation: the expectation over the draw, then the maximum over

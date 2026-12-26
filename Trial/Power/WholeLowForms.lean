@@ -3,7 +3,7 @@ import Trial.Power.CertEquivConsistent
 import Trial.Power.WholeLowSat
 
 /-!
-# Trial: which forms of the SemiMarkov domain keep the value at a cut
+# Trial: Long-term power with durations: which forms need only the value at a cut, not the play
 
 The SemiMarkov domain has two levels where the note has one: trajectory-specific power T, a
 number for each play, and long-term power L, a function of the law of T. The library states the

@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.CountSMCherry
 import Trial.Power.CountSMCounts
 
 /-!
-# Trial: step G3 on SemiMarkov models: the count is D-t (wave 12)
+# Trial: The count on models with durations: the axioms leave one count
 
 The characterisation of step G3 (`notes/phase-a-g-semimarkov.md`, Section 5.3) on models, in
 full: `Trial/Power/CountSMFirst.lean` gives the functions `c`, `δ` of the shape; here the

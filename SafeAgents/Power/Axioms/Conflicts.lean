@@ -44,12 +44,8 @@ under `RoundModel.prodPolicy unitPolicy unitPolicy`.
 `Quot.sound`). Not used: the model `A`, (I4a), the continuity part of (I2a), and in
 `ConflictI7CoverageArch` the instance `[Archimedean K]`; in `ConflictC3I7` (C1a), (C5a), (C6a),
 (CM), (I3a), (I5a), (I6a) and the strict part of (C3); in `ConflictC3I7Absorbing` (C1a), (C6a),
-(CM), (I5a) and (I6a); in the two conflicts of (P8) (I4a), (P0a), the continuity parts of (I2a)
-and (P2a), and `[Archimedean K]`; in `ConflictL3bRaises` the continuity parts of (I2a), (P2a)
-and (T2a). The six statements and their docstrings were moved from
-`Trial/Power/Axioms/Findings.lean` (`ConflictC3I7Absorbing` in step U17, the two conflicts of
-(P8) in step W6); only their statuses changed, and the docstring of `ConflictI7Coverage` gained
-one sentence on its proof. `ConflictL3bRaises` is new (step W16).
+(CM), (I5a) and (I6a); in the two conflicts of (P8) (I4a), (P0a), the continuity parts of (I2a) and
+(P2a), and `[Archimedean K]`; in `ConflictL3bRaises` the continuity parts of (I2a), (P2a) and (T2a).
 -/
 
 namespace SafeAgents

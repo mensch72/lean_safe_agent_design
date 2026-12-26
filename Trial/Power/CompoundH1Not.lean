@@ -1,7 +1,7 @@
 import Trial.Power.CompoundCut
 
 /-!
-# Trial: (H1) as the note words it is false for the count of the candidate metric
+# Trial: Counterexample: a refinement with proportional capabilities can change the count
 
 The public note "A candidate power metric for a hierarchy of models" claims (H1), "no gain from
 consistent detail": a consistent refinement whose capabilities are proportional to the volumes

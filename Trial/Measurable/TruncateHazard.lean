@@ -2,7 +2,7 @@ import SafeAgents.Core.Linear
 import Trial.Measurable.TruncateCut
 
 /-!
-# Trial: a model cut after `n` events, with a terminal hazard (task 7.4)
+# Trial: A model cut after `n` events, if the world ends at a random time
 
 The model ends at the ringing of a clock of the rate `h`, independent of everything else (the
 terminal hazard `λ_∂`). Another event comes before the end if the wait `T` is shorter than the time

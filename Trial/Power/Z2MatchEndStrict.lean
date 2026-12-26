@@ -1,7 +1,7 @@
 import Trial.Power.Z2MatchEndModel
 
 /-!
-# (P8-Zm) is strictly weaker than (P8-Z) on the Tick domain
+# Trial: The composition axiom asked only where capabilities multiply is strictly weaker
 
 `not_axiomP8Z_of_logPowTick`: an aggregate that is the individual power of the one counted human,
 for a power with formula (2) and a capability `C = G(E a^τ)`, does not meet (P8-Z).  The pair of the

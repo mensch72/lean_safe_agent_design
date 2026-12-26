@@ -347,7 +347,7 @@ specification that follows from the answers is `model-design.md`.
   parts are settled, in neither of the forms asked. For a goal that is a sequence of targets the
   modeller's belief is one joint behaviour of the believed players for each aim, that is for each
   target. It is a field of the modeller's record (`cond` of `HumanModel`,
-  `Trial/Models/Humans.lean`) and no argument of a metric. The behaviour for a whole sequence
+  `SafeAgents/Models/Humans.lean`) and no argument of a metric. The behaviour for a whole sequence
   follows leg by leg; that it does is the named Assumption T, "one target at a time"
   (`model-design.md`, Section 5.3), which takes the place of the stepwise hypothesis and is to be
   admitted wherever it is used: convenient, and not perfectly realistic. The third part keeps its
@@ -455,11 +455,11 @@ specification that follows from the answers is `model-design.md`.
 - **First needed.** Stage 2: the recorded batch of `what-belongs-where.md`, which comes before part
   (e) of task 2.1.
 - **Sources.** `what-belongs-where.md`, Sections 3 and 7; plan:690–696, 1645–1657; C1.
-- **Applied (the batch of 9 and 10 December 2026).** `GoalSet.volume` (`Trial/Models/Goals.lean`);
-  in the Round domain every goal has the volume 1 (ruling 12). That volumes add up when goals are
-  merged is a named property of two goal sets (`GoalSet.IsMerge`) and no law of the type, which is a
-  reading (`model-design.md`, Section 11.2). The trial no longer reads `GoalSpec.weight` (plan
-  Section 5.5).
+- **Applied (the batch of 9 and 10 December 2026).** `GoalSet.volume`
+  (`SafeAgents/Models/GoalSets.lean`); in the Round domain every goal has the volume 1 (ruling 12).
+  That volumes add up when goals are merged is a named property of two goal sets (`GoalSet.IsMerge`)
+  and no law of the type, which is a reading (`model-design.md`, Section 11.2). The trial no longer
+  reads `GoalSpec.weight` (plan Section 5.5).
 
 ### B10. Ψ and p₀: the evaluator's choice, or a fact about the human?
 

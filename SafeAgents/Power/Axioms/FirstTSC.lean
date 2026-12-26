@@ -6,10 +6,8 @@ import SafeAgents.Power.Axioms.ProdStatic
 # The repaired first theorem of the level T on the Round domain: X8
 
 Step X8 of `notes/phase-a-ptl-findings.md`, Section 7 (the note's Section 6.3; ruling 112): the
-repaired claim `FirstTheoremTRoundSC`, moved here from the trial
-(`Trial/Power/Axioms/FirstTRound.lean`) with its statement unchanged, and proved
-(`firstTheoremTRoundSC`). The analytic part of the proof is in
-`SafeAgents/Power/Axioms/FirstTSCCore.lean` (`firstTSC_core`).
+repaired claim `FirstTheoremTRoundSC`, proved (`firstTheoremTRoundSC`). The analytic part of the
+proof is in `SafeAgents/Power/Axioms/FirstTSCCore.lean` (`firstTSC_core`).
 
 * **Trajectory-specific power as a function of the sequence**: `firstTSCΦ P T`, with
   `firstTSCΦ_tpAt` and `firstTSCΦ_eq` ((T1a)).

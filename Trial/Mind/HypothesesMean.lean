@@ -2,7 +2,7 @@ import Trial.Mind.Belief
 import Trial.Power.IPPointwiseGen
 
 /-!
-# Model uncertainty in the aggregate: two applications of one metric (trial, task 5.6)
+# Trial: Power if the model is uncertain: hypothesis known to the humans, or hidden from them
 
 An AI player is uncertain about a hypothesis ϑ, a component of the state of its model `G`.  Two
 quantities, one metric:

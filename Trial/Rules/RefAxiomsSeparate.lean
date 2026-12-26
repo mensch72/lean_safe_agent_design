@@ -1,7 +1,7 @@
 import Trial.Rules.RefAxiomsVerdicts
 
 /-!
-# Two separate choices at once, and the reference (trial)
+# Trial: References for two separate choices made at once: which ones add up
 
 A further axiom on references, beside those of `Trial/Rules/RefAxioms.lean`. The robot makes two
 choices at the same time that have nothing to do with each other: every pair of an action of the

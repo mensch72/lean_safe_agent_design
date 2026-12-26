@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.Capability
 import Trial.Power.IPPointwiseGen
 
 /-!
-# Trial: the weighted trajectory count and its agreement theorem (Phase B, task 3.2 (b))
+# Trial: The weighted count of trajectories on a finite model
 
 The count of a human `h` on a finite world model `W` with the record `H`, defined by its count
 kernel at the finest resolution (the cells are the single states, the aims are the states).

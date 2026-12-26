@@ -9,7 +9,7 @@ import Trial.Power.Operations
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Power/Axioms/Common.lean`. What stays here: the paper's formulas and
-what reads them (Phase B).
+what reads them.
 
 The formulas (1) to (4) of the EMPO paper and its long-term power, as objects of the Round
 domain over the real numbers (`paperC`, `paperI`, `paperP`, `paperT`, `paperL`, and `paperIP` to

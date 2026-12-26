@@ -5,13 +5,11 @@ import SafeAgents.Models.Discount
 # The laws of the clock product: proofs
 
 The rank law and the addition of the jump intensities of the clock product `parC`
-(`SafeAgents/Models/Domains/Parallel/Clocks.lean`), stated in `Trial/Parallel/Clocks.lean` and
-moved here with their statements and documentation comments unchanged, except for their status.
-The statement of the trial that the product is well-formed is false (`not_parCWF`, in the trial
-file): at a state of phase `joint₂` that no idle state reaches, the law of waiting times is the
-clock of a total rate in which component 1's rate at an instant state, which `ClockForm` leaves
-free, may make the total negative; the repair beside it, `parC_wf_of_rate_nonneg`, asks that the
-rates of component 1 are not negative.
+(`SafeAgents/Models/Domains/Parallel/Clocks.lean`). The statement of the trial that the product is
+well-formed is false (`not_parCWF`, in the trial file): at a state of phase `joint₂` that no idle
+state reaches, the law of waiting times is the clock of a total rate in which component 1's rate at
+an instant state, which `ClockForm` leaves free, may make the total negative; the repair beside it,
+`parC_wf_of_rate_nonneg`, asks that the rates of component 1 are not negative.
 
 The proofs read the moves of the product through `parC_isMove_cases` (four kinds: a move of one
 component alone, as an instant or in the race of the clocks, and the two moves of a joint

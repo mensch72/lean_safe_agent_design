@@ -1,7 +1,7 @@
 import Trial.Examples.PowerRoundWF
 
 /-!
-# Trial: a worked example with a solved robot policy: the model and its laws (Checkpoint 3)
+# Trial: A worked example in which the robot follows the power-law policy: the model
 
 The example of `Trial/Examples/PowerRound.lean` has two weaknesses: its robot's action never
 changes the law of the next state while the humans follow `π⁰_H`, so that the power-law policy

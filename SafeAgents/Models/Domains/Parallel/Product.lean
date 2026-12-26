@@ -7,9 +7,7 @@ Two world models side by side on one time axis (`parA`). Simultaneous events of 
 form one joint event, in which neither component sees the other's result of that instant, and goals
 are evaluated after both (ruling 55).
 
-Moved from `Trial/Parallel/Product.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification:
-`notes/parallel-evolution.md`, Sections 1.1 and 2.
+Specification: `notes/parallel-evolution.md`, Sections 1.1 and 2.
 -/
 
 namespace SafeAgents

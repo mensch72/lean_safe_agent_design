@@ -3,7 +3,7 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 import Mathlib.Analysis.MeanInequalities
 
 /-!
-# Trial: Proposition 3 (c) and (d) over ℝ (task 4.5 (B))
+# Trial: The note's sequential model: the same comparison for real exponents, and steerability
 
 `notes/steerability.md`, Section 3; the objects are those of `Trial/Steer/Sequential.lean`.
 Proved as stated there: `prop3c_real` (N̂_e ≤ R_e for e ≥ 1 and e < 0, R_e ≤ N̂_e for 0 < e ≤ 1)

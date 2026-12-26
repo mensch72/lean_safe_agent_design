@@ -1,7 +1,7 @@
 import Trial.Steer.EventChain
 
 /-!
-# Trial: the greedy recursion of a chain with integer and real powers (Proposition 3; task 4.5)
+# Trial: A greedy overseer over a chain of steps: the comparison for integer and real exponents
 
 `Trial/Steer/EventChain.lean` compares the recursion of a chain of steps with the sum over the
 goals, for every power with Jensen's inequality.  Here the powers are `x ^ e`:

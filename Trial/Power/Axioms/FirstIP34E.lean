@@ -3,12 +3,11 @@ import Trial.Power.Axioms.FirstTheorems
 import Trial.Power.Axioms.PaperC
 
 /-!
-# Trial: parts 3 and 4 of Proposition 2, corrected, proved: `FirstTheoremIP34E` (step T6)
+# Trial: The EMPO paper's formula (2) for individual power follows from corrected axioms
 
 Step T6 of `notes/phase-a-gac-ip.md`, Section 9: the proof of its Section 6, steps 1 to 7, for
 the claim `FirstTheoremIP34E` (`Trial/Power/Axioms/FirstTheorems.lean`, unchanged, rule 37). It
-stays in the trial with the claim, since both name the EMPO paper's capability `paperC`, which
-enters the library in Phase B (`notes/phase-a-move.md`).
+stays in the trial with the claim, since both name the EMPO paper's capability `paperC`.
 
 Write `C = paperC γ_h`, `γ_C = gacGap C`, `V₀ = gacValues C = [0, γ_C] ∪ {1}`, and `f`, `F` for
 the inner and outer functions of the separable form (`IPSeparable`).

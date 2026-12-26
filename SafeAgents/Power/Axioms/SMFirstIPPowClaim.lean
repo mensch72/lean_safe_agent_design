@@ -5,8 +5,8 @@ import SafeAgents.Power.Axioms.SMPowMono
 /-!
 # Verdicts on the SemiMarkov I6 power claims
 
-The disproofs of the original claims and the proved repairs with a strictly increasing inner
-function are moved verbatim from `Trial/Power/SMFirstIPPow.lean`.
+The disproofs of the original claims, and the proved repairs with a strictly increasing inner
+function.
 -/
 
 namespace SafeAgents

@@ -1,7 +1,7 @@
 import Trial.Power.CountRand
 
 /-!
-# Trial: step G5, the capability axiom read through `E a^(ζD)` (wave 12)
+# Trial: A move of random time: the axiom read through the mean discount of the count
 
 The variant of (Cap) (`AxiomG5Cap`, `Trial/Power/CountRand.lean`) in which the count depends on
 the wait only through the mean of the discount of the count, `E a^(ζD)` (`AxiomG5CapZ`). With the

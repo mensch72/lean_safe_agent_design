@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.CountDuration
 import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 
 /-!
-# Trial: step G5 of the bridge, random waits (wave 12)
+# Trial: The count where a move takes a random time: two rules, each from its own axiom
 
 Step G5 of `notes/phase-a-g-semimarkov.md`, Section 5.5, on the rule of a state, as G3 is read in
 `SafeAgents/Power/Axioms/CountDuration.lean`: a state has a random wait, a finite family of pairs

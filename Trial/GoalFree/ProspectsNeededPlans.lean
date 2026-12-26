@@ -1,7 +1,7 @@
 import Trial.GoalFree.ProspectsCount
 
 /-!
-# Power without goals, with random times: `AxiomMorePlans` cannot be left out (trial, for review)
+# Trial: Power without goals, random times: that further plans do not lower power is needed
 
 The axiom `Prospect.AxiomMorePlans` says that a plan adds nothing if some mixture of the other plans
 reaches every outcome no later and no less surely. Of the axioms on prospects it is the only one

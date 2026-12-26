@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.Common
 import SafeAgents.Power.Axioms.Objects
 
 /-!
-# Trial: the parallel products on the SemiMarkov domain (plan tasks 2.20 and 2.1 (b))
+# Trial: Two plays side by side on the SemiMarkov domain: claims that fail, with counterexamples
 
 The specification is `notes/semi-markov-domain.md`, Sections 3.3, 8.3 and 11.5.  The race product
 `parA` (`Trial/Parallel/Product.lean`) reads the times of its components, so its components are

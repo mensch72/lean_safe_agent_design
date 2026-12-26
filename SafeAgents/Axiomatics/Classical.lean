@@ -17,9 +17,7 @@ it is a theorem, `invariantGeneratorScale_holds` (`ClassicalProofsScale.lean`).
 `additiveOuter_holds` (`ClassicalProofs.lean`). The theorems that use them keep them as arguments
 (rule 8a); corollaries without them are in `SafeAgents/Power/Axioms/Uncond*.lean`.
 
-Moved from `Trial/Power/Axioms/FirstTheorems.lean` in Phase A, step 1 (`notes/phase-a-move.md`),
-with names, statements, proofs and documentation comments unchanged. Specification: plan task 2.1
-(e) and rule 8a.
+Specification: plan task 2.1 (e) and rule 8a.
 -/
 
 namespace SafeAgents

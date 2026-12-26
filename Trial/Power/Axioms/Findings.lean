@@ -9,13 +9,12 @@ import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.SumForm
 
 /-!
-# Trial: the findings of part (e) as statements
+# Trial: Which axioms the EMPO paper's metrics meet and which they fail, level by level
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Domains/Basic.lean` and
-`SafeAgents/Power/Axioms/Findings.lean`. What stays here: the theorems whose proofs are left as
-`sorry` and the claims (`def … : Prop`), which move once proved, and the proved theorems that name
-the EMPO paper's objects (`paperC`, `paperIP`, `counterI`, `paperPP`, `counterP`; rule 37):
+`SafeAgents/Power/Axioms/Findings.lean`. What stays here: the theorems that name the EMPO paper's
+objects (`paperC`, `paperIP`, `counterI`, `paperPP`, `counterP`; rule 37):
 `PaperISatisfies`, `PaperIFails`, `FindingIPPowerCounter`, `PaperIFailsI6n` and `PaperICorrected`
 (steps U10 and U11 of `notes/phase-a-ip-findings.md`), `FindingPPExpCounter`,
 `FindingP5eExcludesCounter`, `PaperPSatisfies` and `PaperPFails` (steps W11 and W12 of
@@ -25,9 +24,8 @@ the EMPO paper's objects (`paperC`, `paperIP`, `counterI`, `paperPP`, `counterP`
 
 The results that the derivations by hand of part (e) report, as statements on the abstract
 objects.  A tag says how each is known: **[read]** (seen by reading the formula), **[by hand]**
-(derived by hand), **[a sketch]** (derived by hand with a step not checked in detail).  The
-results tagged [read] or [by hand] are theorems, left as `sorry` unless proved; those tagged
-[a sketch] are `def … : Prop`, stated and not claimed.  The implications between readings are
+(derived by hand), **[a sketch]** (derived by hand with a step not checked in detail).  All of
+them are proved or refuted by now.  The implications between readings are
 proved and in the library.  The models of the Round domain that the derivations
 use (products among them) lie in it: `prod_wf` and `addHuman_wf` are proved in the library (steps
 U1 and X3).

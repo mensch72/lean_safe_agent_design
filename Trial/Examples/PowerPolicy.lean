@@ -2,7 +2,7 @@ import Trial.Examples.PowerPolicyModel
 import Trial.Examples.PowerRoundPaper
 
 /-!
-# Trial: a worked example in which the robot's policy solves the paper's equation (5)
+# Trial: A worked example in which the robot follows the paper's power-law policy
 
 The exact values of the levels C, I, P and L, of the robot's action values and of its policy, on
 the model of `Trial/Examples/PowerPolicyModel.lean`, whose docstring describes it and says how

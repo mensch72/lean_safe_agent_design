@@ -3,14 +3,10 @@ import SafeAgents.Power.Axioms.SemiMarkovReadings
 /-!
 # Level C: (C3) conflicts with (C1c) and with (C4a), on the Tick domain and on the timed part
 
-The strict part of (C3) read at states (`AxiomC3Tick`) fails for every capability object that
-meets (C1c) on the Tick domain (`AxiomC1cTick`; `FindingC3StatesC1c`, (M2)), and (C3-t)
-(`AxiomC3t`) fails for every capability object that meets (C4a) (`AxiomC4aTick`;
-`FindingC4aC3t`, (M3)); the same on the timed part of the SemiMarkov domain
-(`FindingC3StatesC1cSM`, `FindingC4aC3tSM`).  Moved from `Trial/Power/TickReadings.lean` and
-`Trial/Power/SemiMarkovReadings.lean` in Phase A (plan task 3.8 (b)), with names, statements and
-documentation comments unchanged; the proofs and the counter-situation (namespace `domQBTimeC`)
-are new.
+The strict part of (C3) read at states (`AxiomC3Tick`) fails for every capability object that meets
+(C1c) on the Tick domain (`AxiomC1cTick`; `FindingC3StatesC1c`, (M2)), and (C3-t) (`AxiomC3t`) fails
+for every capability object that meets (C4a) (`AxiomC4aTick`; `FindingC4aC3t`, (M3)); the same on
+the timed part of the SemiMarkov domain (`FindingC3StatesC1cSM`, `FindingC4aC3tSM`).
 
 The counter-situation `domQBTimeC.sit`, over any ordered field: the start state `a0` (time 0)
 has a sure event of duration 0 into the state `b` (time 0), the start state `a1` (time `-1`) a

@@ -6,11 +6,9 @@ import SafeAgents.Models.Domains.TickModel
 `SemiMarkovModel` extends `RoundModel` by the law of the wait of every round, read at the state
 before the landing of chance and the landing; its interpretation is the image of `RoundForm.toGame`
 in which the landing of chance has that law. With `ofRound` and `ofTick`, and the operations
-`addHuman`, `delay` and `insertCopy`. The statements not yet proved are trial statements.
+`addHuman`, `delay` and `insertCopy`.
 
-Moved from `Trial/Power/SemiMarkovModel.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with
-names, statements, proofs and documentation comments unchanged. Specification:
-`notes/semi-markov-domain.md`, Sections 8.2 and 11.5.
+Specification: `notes/semi-markov-domain.md`, Sections 8.2 and 11.5.
 -/
 
 namespace SafeAgents

@@ -1,7 +1,7 @@
 import Trial.Resp.UnfoldAttain
 
 /-!
-# Trial: the unfolded tree and the core's path law (task 4.1, question B6)
+# Trial: When the likelihoods in a model's tree are the probabilities of the model
 
 The tree resolves ambiguity per history; the core's path law `pathLaw` reads a state policy, so
 it resolves ambiguity per draw, as a function `k e y` of the event type and the pre-event state.

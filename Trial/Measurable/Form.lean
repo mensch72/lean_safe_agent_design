@@ -613,7 +613,7 @@ structure EventTimes (t τ : X → ℝ) : Prop where
   not_past : ∀ x, ∀ᵐ p ∂(G.pre x), t x ≤ τ p.2
 
 /-- **the time and the event times are in the state**: the counterpart of `Timed` of
-`Trial/Power/SemiMarkovDomain.lean`
+`SafeAgents/Models/Domains/SemiMarkov.lean`
 
 * `S`: the signature
 * `X`: the states

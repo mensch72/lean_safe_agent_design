@@ -14,7 +14,7 @@ Both goal types have semantics, given by the metrics of `SafeAgents/Power/Metric
   the successive cells.
 
 Part of the library `Models/` (plan Section 7.3, decision 17); moved here from
-`SafeAgents/Metrics/Goals.lean` by task 2.18, with the statements and names unchanged.
+`SafeAgents/Power/Metrics.lean` by task 2.18, with the statements and names unchanged.
 -/
 
 namespace SafeAgents

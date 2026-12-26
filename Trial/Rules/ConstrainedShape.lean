@@ -2,7 +2,7 @@ import Trial.Rules.ConstrainedForm
 import Trial.Rules.ConstrainedVerdictsYes
 
 /-!
-# The fourteen axioms do not force the exponential form (trial)
+# Trial: Fourteen axioms on rules constrained by long-term power do not force the exponential form
 
 The version `stateLevel` of the family, whose reference is a component of the state, meets twelve of
 the axioms (K1) to (K14), three of them in the reading `used` (`stateLevel_meets`). `LevelAxioms`

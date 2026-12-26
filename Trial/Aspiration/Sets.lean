@@ -10,8 +10,7 @@ the policy (other movers), and a weighted sum over landing states.  The sums run
 only: a term of weight zero is not neutral for sets (`0 • ∅ = ∅`).
 
 `Trial/Aspiration/SetValued.lean` uses `FinDist.setSum` for its recursion and shows that
-`EventGameForm.hullStaged` is a special case of it.  Until batch 73 both stood in the sketch of the
-core (`Views.lean`), whose tree view is superseded by `Trial/Resp/Unfold.lean`.
+`EventGameForm.hullStaged` is a special case of it.
 
 **Status**: proved with the standard axioms only; no `sorry`.  Definitions for review:
 `FinDist.setSum`, `EventGameForm.hullStaged`.

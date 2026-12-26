@@ -2,7 +2,7 @@ import Trial.Power.CountInfoB4
 import Trial.Power.CountInfoC1
 
 /-!
-# Trial: step G4: REC alone gives the paths of world states (wave 12)
+# Trial: Observed states as events: the recursion axiom alone gives the paths of world states
 
 With observed states as waypoints, at unit waits (`Trial/Power/CountInfoObs.lean`). REC as on the
 acyclic graphs, a function of the pairs (probability, count) of the world successors alone

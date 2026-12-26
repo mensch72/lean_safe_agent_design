@@ -5219,6 +5219,39 @@ Read as follows.
   amends plan rule 37 and ruling 117.
 * Recommendations stay reserved for papers (ruling 119).
 
+**The trial layer sorted by kind; files without content of their own deleted (batch 74, 26 December
+2026).** Each of the trial modules that no main theorem needs has a kind in `tools/map/kinds.tsv`:
+another version side by side with others, a link between two notions, verdicts on axioms, a proof
+that an axiom is needed or that a claim fails, an example, tools for other files, covered by another
+theorem, outdated, loose. The map shows it. Fourteen files are deleted: five that held no
+declaration any more, three with type checks only, and six whose theorems are special cases of
+theorems elsewhere (`Trial/REGISTER.md` names them). A covered file stays if another file uses its
+definitions (`Power/PolicyModelCommit`, `Power/LPBellman`) or if it holds an example of its own
+(`Parallel/UnitDiscount`). A module is named in a comment by its path of today; where something was
+moved from is told by the history of the repository only.
+
+**The trial layer sorted by kind; files without content of their own deleted (batch 74, 26 December
+2026).** Each of the trial modules that no main theorem needs has a kind in `tools/map/kinds.tsv`:
+another version side by side with others, a link between two notions, verdicts on axioms, a proof
+that an axiom is needed or that a claim fails, an example, tools for other files, covered by another
+theorem, outdated, loose. The map shows it. Fourteen files are deleted: five that held no
+declaration any more, three with type checks only, and six whose theorems are special cases of
+theorems elsewhere (`Trial/REGISTER.md` names them). A covered file stays if another file uses its
+definitions (`Power/PolicyModelCommit`, `Power/LPBellman`) or if it holds an example of its own
+(`Parallel/UnitDiscount`). A module is named in a comment by its path of today; where something was
+moved from is told by the history of the repository only.
+
+**The trial layer sorted by kind; files without content of their own deleted (batch 74, 26 December
+2026).** Each of the trial modules that no main theorem needs has a kind in `tools/map/kinds.tsv`:
+another version side by side with others, a link between two notions, verdicts on axioms, a proof
+that an axiom is needed or that a claim fails, an example, tools for other files, covered by another
+theorem, outdated, loose. The map shows it. Fourteen files are deleted: five that held no
+declaration any more, three with type checks only, and six whose theorems are special cases of
+theorems elsewhere (`Trial/REGISTER.md` names them). A covered file stays if another file uses its
+definitions (`Power/PolicyModelCommit`, `Power/LPBellman`) or if it holds an example of its own
+(`Parallel/UnitDiscount`). A module is named in a comment by its path of today; where something was
+moved from is told by the history of the repository only.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

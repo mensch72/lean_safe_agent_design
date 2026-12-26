@@ -136,5 +136,4 @@ end SafeAgents
 
 section
 open SafeAgents
-#print axioms measurable_cons
 end

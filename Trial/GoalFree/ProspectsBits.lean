@@ -1,7 +1,7 @@
 import Trial.GoalFree.ProspectsUnique
 
 /-!
-# Plans that may come to nothing, and the mean in bits
+# Trial: No metric meets the axioms of the regularised empowerment once plans may come to nothing
 
 On situations two kinds of metrics share the first four axioms: the individual power of the
 published note, and the regularised version of Klyubin's empowerment (`regKlyubin`), whose value

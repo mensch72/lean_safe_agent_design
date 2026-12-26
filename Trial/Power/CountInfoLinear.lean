@@ -1,7 +1,7 @@
 import Trial.Power.CountInfoRec
 
 /-!
-# Trial: step G4: for `ζ = 1` the count of the observed sequences meets REC (wave 12)
+# Trial: Observed states as events: for exponent 1 the count meets the recursion axiom
 
 The converse of `Trial/Power/CountInfoRec.lean`. For `ζ = 1` the count of the observed sequences is
 linear in the probabilities, so the hidden states add up:

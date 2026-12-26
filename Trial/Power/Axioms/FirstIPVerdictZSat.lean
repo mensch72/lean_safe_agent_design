@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.FirstIPRelWait
 import Trial.Power.Axioms.FirstIPVerdictZMain
 
 /-!
-# The hypotheses of `FirstTheoremIPZFaithful` are met: formula (2) is equivalent to them
+# Trial: Formula (2) for individual power meets the axioms that single it out on general models
 
 `FirstTheoremIPZRel` and `FirstTheoremIPZRelRec` hold emptily, so the repair is tested for this:
 on `coverageExactDomain`, formula (2) for relevant humans gives (I7-Zf), (I7-Sf) and (I6-Dr)

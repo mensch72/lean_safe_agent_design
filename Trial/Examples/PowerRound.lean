@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.OnRound
 import Trial.Examples.PowerCount
 
 /-!
-# Trial: a worked example on the Round domain over `ℚ` (Checkpoint 3)
+# Trial: A worked example in rounds: two humans, one robot, all levels of power as fractions
 
 A model of the Round domain as a type (`RoundModel`), with two humans, one robot and three
 rounds, on which the levels of the EMPO chain are computed exactly at the count level.

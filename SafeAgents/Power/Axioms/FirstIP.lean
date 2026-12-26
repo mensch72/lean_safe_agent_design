@@ -22,10 +22,8 @@ of the level C; the named hypothesis `AdditiveOuter` (Q3) is an argument (rule 8
   (`strictConvexOn_Icc_of_transfer`) on the profiles `{1, x, y}` (`LemmaV4`);
   `ipLogFormConvexRealised_of_logForm` gives `IPLogFormConvexRealised`, since every capability
   below 1 that occurs lies in `[0, γ_C]` (`LemmaV3`).
-* **The claim** `FirstTheoremIP4SRound`, with `RealisedCap` and `IPLogFormConvexRealised`, moved
-  from `Trial/Power/Axioms/FirstTheorems.lean` with its statement and documentation comment
-  unchanged (`notes/phase-a-move.md`: a claim moves when it is proved), and its proof
-  `firstTheoremIP4SRound`. Of the hypotheses, (C1a), (C6a) and (I1a) to (I4a) are not used.
+* **The claim** `FirstTheoremIP4SRound`, with `RealisedCap` and `IPLogFormConvexRealised`, and its
+  proof `firstTheoremIP4SRound`. Of the hypotheses, (C1a), (C6a) and (I1a) to (I4a) are not used.
 
 **Status**: proved in Lean, with the standard axioms only (`propext`, `Classical.choice`,
 `Quot.sound`), under the named hypothesis `AdditiveOuter`, taken as an argument.

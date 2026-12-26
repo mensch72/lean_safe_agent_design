@@ -1,7 +1,7 @@
 import Trial.Power.CountRand
 
 /-!
-# Trial: step G5, the split of a random wait (wave 12)
+# Trial: A move of random time: both rules let a wait be split into two waits
 
 The axiom (a) of G3 (`AxiomG3Split`) read on random waits: a state whose wait is the sum of two
 independent random waits `D₁` and `D₂` (`waitAdd`) has the count of a state with the wait `D₁`

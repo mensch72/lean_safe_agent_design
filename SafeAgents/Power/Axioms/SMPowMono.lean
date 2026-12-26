@@ -4,8 +4,8 @@ import SafeAgents.Power.Axioms.SMPowMonoScale
 /-!
 # The power form of the inner function from (I6a) and (I6d) on the SemiMarkov domain
 
-The repairs `FindingI6aPowerSMMono` and `FindingI6dPowerSMMono` of `Trial/Power/SMFirstIPPow.lean`
-(ruling 112) hold: under the form `SMGACPowForm` (here `FormOn C s a`), the sum form (A-I) with
+The repairs `FindingI6aPowerSMMono` and `FindingI6dPowerSMMono` (`SMFirstIPPow.lean`, ruling 112)
+hold: under the form `SMGACPowForm` (here `FormOn C s a`), the sum form (A-I) with
 `f` strictly increasing on `[0, 1]`, and (I6a) or (I6d), `f` is a power on `[0, 1]`
 (`SMPowMono.power_of_i6a`, `SMPowMono.power_of_i6d`).  This is steps 2 to 4 of
 `notes/phase-a-gac-ip.md`, Section 6, on the profiles with two entries of the timed part.

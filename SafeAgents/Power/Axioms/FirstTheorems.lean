@@ -10,9 +10,7 @@ import SafeAgents.Power.Axioms.Objects
 (the family that the composition with a static component leaves). The statements of the theorems
 themselves are claims (`def … : Prop`) and stay trial statements until they are proved.
 
-Moved from `Trial/Power/Axioms/FirstTheorems.lean` in Phase A, step 1 (`notes/phase-a-move.md`),
-with names, statements, proofs and documentation comments unchanged. Specification: plan task 2.1
-(e).
+Specification: plan task 2.1 (e).
 -/
 
 namespace SafeAgents

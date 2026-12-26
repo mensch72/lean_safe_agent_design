@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.FirstPRoundSum
 import SafeAgents.Power.Axioms.FirstPRoundMean
 
 /-!
-# First theorems of the level P on the Round domain, many humans: the false claim (step X6)
+# Trial: A claim that singles out the mean form of present power on models in rounds is false
 
 The candidate claim of step X6 of `notes/phase-a-ptl-findings.md` (Section 6.2, many humans) on
 the mean form, `FirstTheoremPRoundMean`, is false under Q1 and Q3 [disproved in Lean]: (P7a)
@@ -10,7 +10,7 @@ holds emptily, and the arithmetic mean meets the other hypotheses (`firstPRoundM
 Here `not_firstTheoremPRoundMean_of` refutes it for any `C`, `I` that meet its hypotheses; with
 the EMPO paper's capability and individual power for `C` and `I` it is refuted outright in
 `Trial/Power/Axioms/FirstPRoundPaper.lean` (`not_firstTheoremPRoundMean`), which this file does
-not import, as the paper's objects come with trial files that have `sorry`. The repaired claim
+not import. The repaired claim
 `FirstTheoremPRoundMeanNonneg`, with (P7a) read at realised powers, is proved in
 `SafeAgents/Power/Axioms/FirstPRoundMean.lean`. The claim on the sum form,
 `FirstTheoremPRoundSum`, is proved and has moved to `SafeAgents/Power/Axioms/FirstPRoundSum.lean`

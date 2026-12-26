@@ -1,7 +1,7 @@
 import Trial.Power.WholeCountExcept
 
 /-!
-# Trial: the twelve axioms (V0) to (V6) of the count are independent
+# Trial: The twelve axioms on the count of one person are independent
 
 * `countAxioms_independent`: for each axiom `a` of `CountAxioms`, the count `exceptCount p₀ a`
   meets exactly the other eleven, on every rich class of hierarchies. So no axiom of the list

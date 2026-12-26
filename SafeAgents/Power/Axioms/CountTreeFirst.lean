@@ -21,7 +21,7 @@ the domain `singletonTreeDomain`, in the readings of `SafeAgents/Power/Axioms/Co
   the merge of two sets of leaves gives the additive equation (`countG_affine`), the exchange of
   a leaf between two children gives the multiplicative one, and Lemma M (`lemmaM`) the powers.
 * `FirstTheoremCountTree` (`firstTheoremCountTree`) and `FirstTheoremCountTreeN2`
-  (`firstTheoremCountTreeN2`), moved verbatim from `Trial/Power/CountTree.lean`.
+  (`firstTheoremCountTreeN2`).
 
 **Status**: every theorem is proved in Lean, with the standard axioms only.
 -/

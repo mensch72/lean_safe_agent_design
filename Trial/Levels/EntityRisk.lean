@@ -2,7 +2,7 @@ import Trial.Levels.EntityRelay
 import Responsibility.Results.AddLabel
 
 /-!
-# The risk of an act in variant 3 (trial, for review)
+# Trial: A degree of responsibility as the sum of the risks that the group's acts take
 
 Plan task 6.6, second round. Variant 3 of the measures of responsibility adds up, over the acts of
 the group on a play, the risk that each act takes: the greatest loss, over all scenarios and all

@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.DecisionRuleChain
 import Trial.Rules.RefAxiomsMap
 
 /-!
-# The power only version of the reference, characterised (trial)
+# Trial: The present level under a choice for long-term power alone, characterised as a reference
 
 The version `powerOnly` takes the long-term power that people would have at `s` if the robot chose
 there softly for long-term power alone, `r = Λ(π)` with `π(a) ∝ e^(β ℓ a)`. Here it is

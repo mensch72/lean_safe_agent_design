@@ -1,7 +1,7 @@
 import Trial.Power.EndlessLow
 
 /-!
-# Trial: one of `m` things, again and again
+# Trial: An endless play in closed form: one of `m` things, again and again
 
 One player, one model, one state: in each round the player does one of `m` things, which takes the
 random time `d`, with the same law in each round, and then everything is as before. Each thing has

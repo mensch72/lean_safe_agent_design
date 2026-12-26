@@ -1,7 +1,7 @@
 import Trial.Steer.StrategicProp8
 
 /-!
-# Trial: Proposition 7(b) of the steerability note (plan task 4.5, part (A))
+# Trial: The one fleet value that extends one robot's and does not change when robots merge
 
 A function of settings that equals S_r⁺ on settings with one robot and does not change under
 coalition merges is S_R⁺ (`prop7b_joint` in `Trial/Steer/Strategic.lean`).

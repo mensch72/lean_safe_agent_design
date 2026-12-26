@@ -2,8 +2,7 @@ import Trial.Mind.SatisficeLength
 import Trial.Aspiration.RuleGuarantee
 
 /-!
-# Trial: satisficing active inference, 2: the guarantee (plan Section 5.11, "A bridge between the
-two"; task 9.3)
+# Trial: Active inference that stops at enough: between two attained values each value is attained
 
 `r` is the free mover, the others play σ.  A behaviour with memory is a map `pol` from the histories
 to state policies; its classical expected free energy `histEFE` is `classicalEFE` on the form whose

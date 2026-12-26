@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.LimitI
 import Trial.Rules.ProposalStrict
 
 /-!
-# The second reading of the contribution to harm as a degree of one decision (trial)
+# Trial: A contribution to harm, given the later choices, is the degree of a single decision
 
 The second reading of the contribution to harm in `Trial/Rules/Proposal.lean` (`Proposal.harmGiven`)
 says how much more likely harm is after an action than after the best action now, given what the

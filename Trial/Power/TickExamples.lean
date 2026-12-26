@@ -1,4 +1,8 @@
-import Trial.Power.TickModel
+import SafeAgents.Models.Domains.TickModel
+import SafeAgents.Models.Domains.TickModelImage
+import SafeAgents.Power.Axioms.Domains
+import SafeAgents.Power.Axioms.TickOps
+import Trial.Parallel.Relations
 
 /-!
 # Trial: examples of the Tick domain (plan task 2.20)

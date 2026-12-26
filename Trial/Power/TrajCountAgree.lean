@@ -1,7 +1,7 @@
 import Trial.Power.TrajCount
 
 /-!
-# Trial: the agreement theorem of the weighted trajectory count (Phase B, task 3.2 (b))
+# Trial: The weighted count of trajectories is the sum over the goals, for a natural exponent
 
 The weighted trajectory count `HumanModel.trajCount` (`Trial/Power/TrajCount.lean`) at a state
 `x` is the integral, over the trajectory goal set at the finest resolution

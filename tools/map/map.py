@@ -7,7 +7,8 @@ title of a module from its header. Every module gets one mark:
 
     R  it holds a definition that the statement of a main theorem uses: to be read and reviewed
     P  no such definition, but the proof of a main theorem uses it
-    ·  neither: a special case, an example, a proof that an axiom is needed, a verdict, a variant
+    otherwise its kind, from `kinds.tsv` beside this file (written by hand; module, kind, the name
+    of what covers it, remark; tabs between them), or a dot if it is not in that file
 
     python3 tools/map/map.py            write Trial/MAP.md
     python3 tools/map/map.py --check    only look: 1 if a module has no topic or two, if a pattern
@@ -29,6 +30,18 @@ CACHE = REPO / "tools" / "browser" / ".cache"
 OUT = REPO / "Trial" / "MAP.md"
 DEF = {"def", "abbrev", "structure", "inductive", "class", "instance", "opaque"}
 WIDTH = 150
+KINDS = {
+    "version": "another version side by side with others (another list of axioms, another order, "
+               "rule or domain), with results of its own",
+    "link": "compares two metrics, two layers, or a notion of this project with one from the literature",
+    "verdicts": "which axioms a given metric or rule meets, without a characterisation",
+    "needed": "shows that an axiom cannot be left out or that a claim fails, or gives a counterexample",
+    "example": "worked numbers, or a test that a definition can be computed",
+    "tools": "lemmas and constructions that other files use",
+    "covered": "all that it proves of any interest is a special case of the theorem named",
+    "outdated": "its definitions are an earlier form of the one named",
+    "loose": "lemmas that no other file uses",
+}
 
 
 def pattern(p):
@@ -62,12 +75,29 @@ def title(m):
     text = (REPO / "Trial" / (m + ".lean")).read_text(encoding="utf-8")
     h = re.search(r"/-!\s*(.*?)-/", text, re.S)
     k = re.match(r"#+\s*(.*?)(\n\s*\n|\n(?=[A-Z*`]))", (h.group(1) if h else "") + "\n\n", re.S)
-    t = re.sub(r"\s+", " ", k.group(1)) if k else ""
+    t = re.sub(r"\s+", " ", re.sub(r"\n#+\s*", " ", k.group(1))) if k else ""
     t = re.sub(r"^Trial:\s*", "", t)
     t = re.sub(r"\s*\((?:trial|plan|for plan|Stage|ruling|wave|task)[^()]*(?:\([^()]*\)[^()]*)*\)\s*$",
                "", t)
     t = t.strip().rstrip(".").replace("|", "\\|")
     return t[:1].upper() + t[1:]
+
+
+def kinds(mods):
+    """The kind of each module that has one, and what does not fit."""
+    of, bad = {}, []
+    f = HERE / "kinds.tsv"
+    for i, l in enumerate(f.read_text(encoding="utf-8").split("\n") if f.is_file() else [], 1):
+        if l.strip():
+            m, k, by, note = (l.split("\t") + ["", "", ""])[:4]
+            if m not in mods:
+                bad.append(f"kinds.tsv:{i}: no such module: {m}")
+            if k not in KINDS:
+                bad.append(f"kinds.tsv:{i}: no such kind: {k}")
+            if m in of:
+                bad.append(f"kinds.tsv:{i}: twice: {m}")
+            of[m] = (k, by, note)
+    return of, bad
 
 
 def load():
@@ -199,6 +229,8 @@ def main():
     topics, twice = hand["topic"], hand["twice"]
     mods = modules()
     of, bad = assign(topics, mods)
+    kind, worse = kinds(set(mods))
+    bad += worse
     if args.topics:
         print("\n".join(bad) or f"map: {len(mods)} modules, {len(topics)} topics, every module has one")
         return 1 if bad else 0
@@ -225,6 +257,19 @@ def main():
     in_use = {file_of(recs[x])[6:] for x in used if recs[x]["file"].startswith("Trial/")}
     mark = {m: "R" if n_read[m] else "P" if m in in_use else "·" for m in mods}
     c = collections.Counter(mark.values())
+    rest = [m for m in mods if mark[m] == "·"]
+    n_kind = collections.Counter(kind[m][0] for m in rest if m in kind)
+    without = [m for m in rest if m not in kind]
+    place = {k: i for i, k in enumerate(["R", "P", *KINDS, "·"])}
+
+    def row(m):
+        """The place of a module in the table of its topic, and its first and last cell."""
+        if mark[m] != "·":
+            return mark[m], f"R ({n_read[m]})" if mark[m] == "R" else "P", ""
+        k, by, note = kind.get(m, ("·", "", ""))
+        more = "; ".join(x for x in (f"contained in `{by}`" if by else "", note) if x)
+        return k, k, f" ({more})" if more else ""
+
     out = ["# Map of `Trial/`", "",
            "Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and "
            "the compiled files; not to be edited by hand.", "",
@@ -234,8 +279,11 @@ def main():
            "review: if they say what they should, the main theorems say what they should.",
            f"* **P**, {c['P']} modules: no such definition, but the proof of a main theorem uses it. "
            "Lean checks proofs; they need no review.",
-           f"* **·**, {c['·']} modules: neither. Special cases, examples, proofs that an axiom is "
-           "needed, verdicts on axioms that are not on a list, variants.", "",
+           f"* The other {c['·']} modules are needed by no main theorem. Instead of a mark they have "
+           "their kind:"]
+    out += [f"  * **{k}**, {n_kind[k]}: {v}" for k, v in KINDS.items() if n_kind[k]]
+    out += [f"  * **·**, {len(without)}: not sorted yet"] if without else []
+    out += ["",
            "## Topics", "",
            "| topic | question | modules | R | P |", "|---|---|---|---|---|"]
     part = None
@@ -263,9 +311,8 @@ def main():
         out.append(f"* **Read first**: {t['order']}")
         out.append("* Notes: " + ", ".join(f"`notes/{x}.md`" for x in t["notes"]) + ".")
         out += ["", "| | module | what it holds |", "|---|---|---|"]
-        for m in [m for m in mods if of[m] is t]:
-            k = f"R ({n_read[m]})" if mark[m] == "R" else mark[m]
-            out.append(f"| {k} | `{m}` | {title(m)} |")
+        for m in sorted((m for m in mods if of[m] is t), key=lambda m: (place[row(m)[0]], m)):
+            out.append(f"| {row(m)[1]} | `{m}` | {title(m)}{row(m)[2]} |")
     same = repeats(recs)
     out += ["", "## Same definition, two names", "",
             f"{len(same)} groups of definitions have the same body, up to the names of variables. "
@@ -279,7 +326,8 @@ def main():
         out.append(f"| {show[0]} | {', '.join(show[1:])} | {why[0] if why else ''} |")
     OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"map: {len(mods)} modules, {len(topics)} topics; R {c['R']} ({sum(n_read.values())} "
-          f"definitions), P {c['P']}, · {c['·']}; {len(heads)} main theorems")
+          f"definitions), P {c['P']}, · {c['·']} ({len(without)} without a kind); {len(heads)} main "
+          "theorems")
     return 0
 
 

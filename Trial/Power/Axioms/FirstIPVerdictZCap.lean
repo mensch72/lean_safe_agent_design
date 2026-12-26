@@ -1,14 +1,14 @@
 import Trial.Power.Axioms.FirstIPVerdictZRec
 
 /-!
-# On `coverageDomain` every real number is a capability
+# Trial: Without laws for the policies assumed of the humans a capability can be any number
 
 `coverageDomain` asks nothing of the conditioned policy `H.cond` of the record, and a `FinDist` is
 a weighted list with any weights.  So the capability of a goal, the weighted sum of the first hits
 under `H.cond`, can be any real number: `coverageDomain_cap_any`, with a model of one human, two
 states, one event and one action, whose conditioned policy is the action with the weight `c`.  In
-particular the hypothesis `hC` of `ipPaperFormGenRel_of_forms` (capabilities in `[0, 1]`) fails on
-`coverageDomain` (`not_coverageDomain_cap_mem`).
+particular "the capabilities of carried goals lie in `[0, 1]`" (`hC` for short, a step on the way to
+formula (2)) fails on `coverageDomain` (`not_coverageDomain_cap_mem`).
 
 The laws of the record do not suffice for `hC`: a cut clock of the finite family of waiting times
 stores its survival probability as a number of its own, and with a wrong number its discount weight
@@ -190,8 +190,8 @@ theorem coverageDomain_cap_any (dr : Discount ℝ) (ω c : ℝ) :
         mul_one]⟩
 
 /-- **The capabilities of carried goals of relevant humans do not lie in `[0, 1]` on
-`coverageDomain`** [proved], from `coverageDomain_cap_any` with `c = 2`.  So the hypothesis `hC` of
-`ipPaperFormGenRel_of_forms` cannot be met on `coverageDomain`.
+`coverageDomain`** [proved], from `coverageDomain_cap_any` with `c = 2`.  So a proof of
+formula (2) on `coverageDomain` cannot go through capabilities in `[0, 1]`.
 
 * `dr`: the discount of the robot
 * `ω`: the rate of the humans

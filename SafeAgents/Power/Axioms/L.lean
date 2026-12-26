@@ -8,8 +8,7 @@ K` for (L4b). The law of the trajectories from `s` is `M.restLaw πr M.joint s`:
 and the believed behaviour of the humans that is not conditioned on a goal (the planned basis of
 rulings 63 and 69; the statements for other bases are in `SafeAgents/Power/Axioms/Bases.lean`).
 
-Moved from `Trial/Power/Axioms/L.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e), level L.
+Specification: plan task 2.1 (e), level L.
 -/
 
 namespace SafeAgents

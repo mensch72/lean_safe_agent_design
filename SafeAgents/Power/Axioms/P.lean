@@ -11,8 +11,7 @@ RoundPPObject K` and a domain. Every reading is a predicate of its own with a le
 46); no axiom of this level has one reading only. Of the readings, the user takes (P1a) and (P4b)
 for the meaning of the EMPO paper.
 
-Moved from `Trial/Power/Axioms/P.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e), level P.
+Specification: plan task 2.1 (e), level P.
 -/
 
 namespace SafeAgents

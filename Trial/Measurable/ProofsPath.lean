@@ -108,5 +108,4 @@ end SafeAgents
 
 section
 open SafeAgents
-#print axioms EventGameForm.pathLaw_toKernelForm
 end

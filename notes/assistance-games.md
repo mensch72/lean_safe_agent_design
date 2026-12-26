@@ -44,15 +44,15 @@ library is set up. Nothing changes the core or another trial file.
 
 | Existing declaration | Use in this step |
 |---|---|
-| `GoalFamily` (`Trial/Models/Goals.lean`) | reused: utility goals are a `GoalFamily` whose kind of meaning is designed here (Section 1) |
+| `GoalFamily` (`SafeAgents/Models/GoalSets.lean`) | reused: utility goals are a `GoalFamily` whose kind of meaning is designed here (Section 1) |
 | `GoalSet`, `GoalSpec`, `Meaning` | not used: they carry a volume or have no utility kind (ruling 21) |
-| `HumanModel` (`Trial/Models/Humans.lean`) | reused as the record: `goals h` is the utility family of the principal, `cond h θ` the believed behaviour given the label θ; its laws and `aimed` fix the type of laws (finding 1, Section 9), so the trial closes models with `closeWith` |
+| `HumanModel` (`SafeAgents/Models/Humans.lean`) | reused as the record: `goals h` is the utility family of the principal, `cond h θ` the believed behaviour given the label θ; its laws and `aimed` fix the type of laws (finding 1, Section 9), so the trial closes models with `closeWith` |
 | `EventGameForm.closeWith`, `liftInfo`, `believed` (core) | the believed behaviour given a label, closed with the AI player's profile |
 | `EventGameForm.linValue`, `linValue_eq` (core) | the value is a linear metric (plan Section 5.4) |
 | `EventGameForm.weight`, `UnitWeight`, `moveLawAt` (core) | the human's own discount enters as a weight function on laws of waits |
 | `WaitLaw.discount`, `weightOf_seq`, `weightOf_mix` (core and `Trial/Models/Discount.lean`) | the standard weight of the finite family of laws; products along sequences, means over mixtures |
 | `laplaceWeight`, `laplaceWeight_unitWeight` (`SafeAgents/Bridges/Mathlib.lean`) | the standard weight of Mathlib's laws on `[0, ∞)` |
-| `Discount`, `DiscountRule` (`Trial/Power/Objects.lean`) | not used: they are the metric's discount (ruling 57); the human's own discount is not a parameter of a metric (ruling 21) |
+| `Discount`, `DiscountRule` (`SafeAgents/Power/Axioms/Objects.lean`) | not used: they are the metric's discount (ruling 57); the human's own discount is not a parameter of a metric (ruling 21) |
 | `EventGameForm.gacBelow`, `hit` (`SafeAgents/Power/Metrics.lean`) | a reach goal is the special case of a utility goal (`utilValue_ofReach`) |
 | `EventGameForm.augment`, `Move.forget`, `augment_isMove` (`Trial/Aspiration/Rule.lean`) | the label as a state component (`withLabel`) and the belief form |
 | `GameSig.withMemoryFor`, `EventGameForm.writeMem`, `MemRule`, `Move.forgetMem` (`Trial/Aspiration/Rule.lean`; the core once the second core batch has moved them, ruling 76) | the rule that writes memory (L3, Section 5); imported from where they are at phase 2, never copied |
@@ -281,8 +281,8 @@ discounted.
 function `D → K`, with the named property that it is exponential in time: `ExpAt u ω χ :=
 u.disc = WaitLaw.discount ω χ` on the finite family (and `Discount.Fits` over ℝ), `LaplaceAt u ω
 := u.disc = laplaceWeight ω` on Mathlib's laws. (b) A rate and a factor function (the record
-`Discount K` of `Trial/Power/Objects.lean`), which fixes D = `WaitLaw K`. (c) A rate over ℝ only.
-(d) The metric's `DiscountRule`.
+`Discount K` of `SafeAgents/Power/Axioms/Objects.lean`), which fixes D = `WaitLaw K`. (c) A rate
+over ℝ only. (d) The metric's `DiscountRule`.
 **Recommendation.** (a). **Reason.** It is the one interface by which the core reads laws, so the
 statements hold for laws of any type (rulings 48 and 82); exponential discounting is a named
 property, so a human whose discount is per event and not per unit of time (a constant weight on
@@ -950,8 +950,8 @@ including the move of `withMemoryFor` (ruling 76) and a `DecidableEq` instance f
 For the note of Checkpoint 2; each is a statement of this note, to be confirmed in phase 2.
 
 1. **The laws of `HumanModel` fix the type of laws.** `HumanModel.WF`, `aimed`, `plain` and
-   `capability` (`Trial/Models/Humans.lean`) take `G : EventGameForm S X K`, so D is the
-   default `WaitLaw K`; `WorldModel` (`Trial/Models/World.lean`) extends the same. Rulings 48
+   `capability` (`SafeAgents/Models/Humans.lean`) take `G : EventGameForm S X K`, so D is the
+   default `WaitLaw K`; `WorldModel` (`SafeAgents/Models/World.lean`) extends the same. Rulings 48
    and 82 state results for laws of any type; the trial closes models with `closeWith` directly.
    Remedy: a parameter D in these declarations.
 2. **`FinDist` has no decidable equality.** A state type with a belief component needs one for

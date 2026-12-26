@@ -1,7 +1,7 @@
 import Trial.Aspiration.SetValuedJoint
 
 /-!
-# Trial: Lemma 1 of the aspiration paper (plan task 9.2)
+# Trial: Lemma 1 of the aspiration paper: feasible values are mixtures of those of pure policies
 
 The statement `SetSpec.feas_eq_convexHull_pure` of `Trial/Aspiration/SetValued.lean`, proved here
 unchanged: the feasibility set is the convex hull of the values of the pure Markov policies.  It

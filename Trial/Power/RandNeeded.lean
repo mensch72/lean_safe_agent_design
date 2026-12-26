@@ -2,7 +2,7 @@ import Trial.Power.RandLow
 import Trial.Power.WholeLowRivalsB
 
 /-!
-# Trial: which axioms on a move with a random time can be left out (part 1)
+# Trial: Axioms on a move with random time: cutting a wait and monotony do not follow from others
 
 The list on one move, `LowAxiomsUnit` with `AxiomLawOnly` (`RandLow.lean`), says that only the joint
 law of the time and of the later value counts. `WholeLowIndep.lean` has examples for moves with

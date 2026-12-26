@@ -8,9 +8,17 @@ Goal families of every kind; goal sets with volume, listed and of trajectories; 
 goal family; the merge of two goal sets; capability at most volume (`CapBelowVolume`). The goal
 labels and their meanings are in `SafeAgents/Models/Goals.lean`.
 
-Moved from `Trial/Models/Goals.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification: `notes/model-design.md`,
-Section 5, and `GoalSet.trajectory_scale` of Section 4.1.
+Specification: `notes/model-design.md`, Section 5, and `GoalSet.trajectory_scale` of Section 4.1.
+
+## Readings
+
+* The carrier of a goal family is a predicate, so `GoalSet.WF` has no Boolean checker in general.
+* The capability of a sequence goal (`seqKernel`, `seqConst`, `seqCap` in
+  `SafeAgents/Power/Metrics.lean`) is defined leg by leg, under Assumption T ("one target at a
+  time", ruling 19). This is an assumption on the modeller's belief, named by every statement that
+  rests on it; it is not a hypothesis in Lean, since the record has no belief for a whole sequence.
+* The empty sequence has the volume 1, the empty product, and the capability 1
+  (`EventGameForm.seqCap_nil`).
 -/
 
 namespace SafeAgents

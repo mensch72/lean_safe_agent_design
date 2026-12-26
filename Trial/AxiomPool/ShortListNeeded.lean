@@ -1,7 +1,7 @@
 import Trial.AxiomPool.ShortList
 
 /-!
-# The short list: each axiom is needed, the range `ζ > 1`, several rounds (trial, for review)
+# Trial: The short list of axioms for one round: each is needed, and a fifth one gives `ζ > 1`
 
 `ShortList.lean` shows that four axioms single out the formula of the published note for one round,
 for exactly one `ζ > 0`. Here:

@@ -2,7 +2,7 @@ import Trial.Power.RelabelRoundClosure
 import SafeAgents.Power.Axioms.CountTree
 
 /-!
-# Trial: relabelling on the Round domain, the count (plan task 3.3)
+# Trial: Relabelling on models in rounds: the count on trees
 
 The count `V_h(s)` of the Round domain (`RoundCountObject`) on trees with singleton goals
 (the domain 𝒟₀, `singletonTreeDomain`).  The candidate axiom `RoundAxiomRelabelCount` says

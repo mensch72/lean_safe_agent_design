@@ -10,7 +10,7 @@ import SafeAgents.Power.Axioms.SMFirstTEvClaim
 import SafeAgents.Power.Axioms.SMFirstLEvClaim
 
 /-!
-# Trial: the first theorems of the levels I, P, T and L on the SemiMarkov domain (wave 10)
+# Trial: Three claims on the forms of individual and present power on models with durations
 
 The restatements of the Round first theorems on the SemiMarkov domain that
 `notes/phase-a-g-semimarkov.md`, Sections 3.3 to 3.7, proposes (steps Y5, Y7, Y8; ruling 82 (c):

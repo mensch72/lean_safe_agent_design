@@ -1,7 +1,7 @@
 import Trial.AxiomPool.Orders
 
 /-!
-# Comparing the three orders (trial, for review)
+# Trial: Tools on the three orders: one human alone, and more power in one situation
 
 Tools for the axioms of this folder that concern several humans.
 

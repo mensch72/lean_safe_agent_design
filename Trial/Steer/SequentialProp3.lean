@@ -1,7 +1,7 @@
 import Trial.Steer.SequentialBounds
 
 /-!
-# Trial: Proposition 3 on the layered model, parts (a) and (e), and R_0 = |G| (task 4.5 (B))
+# Trial: The note's sequential model: bounds by a greedy overseer and by the worst path
 
 `notes/steerability.md`, Section 3; the objects are those of `Trial/Steer/Sequential.lean`.
 Proved as stated there: `prop3a` (Ĉ ≤ C), `prevRec_zero_eq_card` (R_0 = |G|) and `prop3e`

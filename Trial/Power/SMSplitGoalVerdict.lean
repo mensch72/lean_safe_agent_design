@@ -1,7 +1,7 @@
 import Trial.Power.SMSplitGoalGac
 
 /-!
-# Trial: the verdicts on the goal-coupled split of waits (ruling 112 variant)
+# Trial: Splitting a wait with the goals kept: the repaired claims hold
 
 The weak coverage of the split with the record is proved (`SMSplitGoal.goalSplitCoverage`,
 `Trial/Power/SMSplitGoalGac.lean`), so the claims that were derived from it hold without a

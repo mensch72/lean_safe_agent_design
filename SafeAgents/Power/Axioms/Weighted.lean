@@ -8,8 +8,7 @@ weights are in the modeller's record, default 1; the Round domain is unweighted)
 weighted versions of the axioms of level P, and of those of the levels T and L that aggregate across
 humans.
 
-Moved from `Trial/Power/Axioms/Weighted.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with
-names, statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e).
+Specification: plan task 2.1 (e).
 -/
 
 namespace SafeAgents

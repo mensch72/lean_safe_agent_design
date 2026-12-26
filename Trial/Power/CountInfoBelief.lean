@@ -1,7 +1,7 @@
 import Trial.Power.CountInfoLinear
 
 /-!
-# Trial: step G4: the count of the observed sequences meets REC on beliefs (wave 12)
+# Trial: Observed states as events: the recursion of the count on beliefs about the hidden state
 
 `Trial/Power/CountInfoRec.lean` shows that for `ζ ≠ 1` the count of the observed sequences breaks
 REC on the world states. Here is the recursion that it meets, for every `ζ`: on the laws `μ` of the

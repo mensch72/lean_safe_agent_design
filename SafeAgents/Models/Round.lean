@@ -7,11 +7,9 @@ The EMPO paper's setting under its coverage condition (G1): discrete time with r
 length, a state that everyone observes at each round, many humans and one robot, finite and acyclic,
 goal sets that cover the states (plan decision 16). It is written twice: as a type (`RoundModel`)
 and as a predicate on the general layer (`IsRound`). No metric is defined. The statements on the
-interpretation that are not yet proved, and the examples, are trial statements.
+interpretation are in `SafeAgents/Models/RoundImage.lean`.
 
-Moved from `Trial/Power/Round.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification: `notes/model-design.md`,
-Sections 8.2 and 8.3, with Sections 2.11 and 3.3.
+Specification: `notes/model-design.md`, Sections 8.2 and 8.3, with Sections 2.11 and 3.3.
 -/
 
 namespace SafeAgents

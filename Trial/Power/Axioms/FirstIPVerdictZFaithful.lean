@@ -3,7 +3,7 @@ import SafeAgents.Axiomatics.ClassicalProofs
 import Trial.Power.Axioms.FirstIPVerdictZRec
 
 /-!
-# Proposition 2 on the general layer, repaired: components that the product represents faithfully
+# Trial: Individual power on general models, composed only where the product is faithful: claims
 
 For review (rule 37).  `FirstTheoremIPZRel` and `FirstTheoremIPZRelRec` hold emptily
 (`Trial/Power/Axioms/FirstIPVerdictZEmpty.lean`): the parallel evolution forgets some data of its

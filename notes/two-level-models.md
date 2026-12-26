@@ -406,7 +406,7 @@ no reader so far) is an argument of the reader `addWith`, and no model type gets
 | `macroForm_weight` | `stepAt`, `weight`, `WaitLaw.weightOf`, `WaitLaw.seq` | none | a weight of a metric that is not linear in the law breaks it: a result, not a failure |
 | `Summarises`, `RealisesOutcome` | `elimKernel`, `Meas.map`, `step`, `toKern` | none | none |
 | `RealisableProfile`, `RealisableJoint` | `Profile.updateGroup`, `lift`, `liftInfo`, `InfoPolicy.IsPolicyOn`, `Profile.IsPolicyFor` | none | none |
-| `RealisesAction` | `eventLaw` (`Trial/Models/Humans.lean`) | its fuel recursion on moves | none |
+| `RealisesAction` | `eventLaw` (`SafeAgents/Models/Humans.lean`) | its fuel recursion on moves | none |
 | `addWith`, `fromFine` | `PeopleInputs`, `List.sum`, `FinDist.expect` | none | none |
 | `humanTerm`, `fleetTerm`, `addWith_fleet` | field operations; `fleetCount`, `prop7a_count` | none | none |
 

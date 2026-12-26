@@ -1,7 +1,7 @@
 import Trial.Rules.ProposalBounds
 
 /-!
-# What the robot is charged with for a harm: the axioms behind the first reading (trial)
+# Trial: What the robot is charged with for a harm: axioms that single out one measure
 
 `Trial/Rules/Proposal.lean` has several readings of the robot's contribution to a harm. The first
 one (`harmLeast`) is the rise of the least probability of harm that the robot can still reach. This

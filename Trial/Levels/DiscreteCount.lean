@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import SafeAgents.Core.Linear
 
 /-!
-# Trial: counts in a discretised model (task 6.3)
+# Trial: If time is cut into steps, the empty steps change the power count
 
 One event is to come, after the wait of a clock. A discretisation adds a state at the end of every
 step in which nothing has happened. For the expected discounted payments this changes nothing, but

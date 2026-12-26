@@ -5,12 +5,11 @@ import SafeAgents.Power.Axioms.Findings
 
 Step W18 of `notes/phase-a-ptl-findings.md` (Sections 4.3 and 7) and ruling 110.
 
-`FindingT8bForms`, moved from `Trial/Power/Axioms/Findings.lean` as a claim, is false
-(`not_findingT8bForms`): (P8a) makes `P` additive only at pairs of models with a common time
-horizon, while (T8b) asks `T` to add at every pair of terminal states. The counter-model of
-Section 4.3: `t8bP` (0 on models with a horizon, 1 on the others), `t8bT` (`discSum (1/2)` of its
-sequence, the first form of Proposition 5), the chain `t8bChain` without a horizon and the static
-model `staticCountsModel (1)`.
+`FindingT8bForms` is false (`not_findingT8bForms`): (P8a) makes `P` additive only at pairs of models
+with a common time horizon, while (T8b) asks `T` to add at every pair of terminal states. The
+counter-model of Section 4.3: `t8bP` (0 on models with a horizon, 1 on the others), `t8bT` (`discSum
+(1/2)` of its sequence, the first form of Proposition 5), the chain `t8bChain` without a horizon and
+the static model `staticCountsModel (1)`.
 
 Beside it, the two repaired claims of Section 4.3, proved: (a) `FindingT8bFormsCIP`, with (C2a),
 (C3w), (I1a) and (P1a) added (a terminal state has the capability profile of a static model,

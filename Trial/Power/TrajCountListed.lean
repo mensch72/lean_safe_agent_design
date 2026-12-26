@@ -3,7 +3,7 @@ import Trial.Power.IPPointwise
 import Trial.Power.TrajCountPower
 
 /-!
-# Trial: the counts of listed goals are one quantity (task 3.2 (b))
+# Trial: Three definitions of the count over a list of goals agree
 
 Two files of the trial library write the sum `∑_{g ∈ 𝒢_h} C_h^g(s)^ζ` for the listed goals of a
 model of the Round domain: `RoundGACObject.powerCount` (`Trial/Power/IPPointwise.lean`) and

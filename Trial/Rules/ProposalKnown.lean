@@ -1,7 +1,7 @@
 import Trial.Rules.ProposalWorst
 
 /-!
-# Three more readings of the contribution to harm (trial)
+# Trial: Contributions to harm by what people may do: with help, by risk, by negligence
 
 `Trial/Rules/ProposalWorst.lean` has a reading of the robot's contribution to a harm that asks what
 the humans *may* do, not what the robot predicts: by how much does the action raise `W(s)`, the

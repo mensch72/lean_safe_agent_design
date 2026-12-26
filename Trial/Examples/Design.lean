@@ -3,7 +3,7 @@ import Trial.Models.Discount
 import Trial.Power.Shape
 
 /-!
-# Trial: the design counterexamples of plan task 2.12
+# Trial: Counterexamples behind the design: what a power count depends on, with exact numbers
 
 The specification is `notes/design-examples.md`.  Every quantity that the library does not define
 (the trajectory count, the aimed hitting value, the state-wise power-law rule of decision 13) is

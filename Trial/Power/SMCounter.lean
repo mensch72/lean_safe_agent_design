@@ -3,7 +3,7 @@ import SafeAgents.Power.Axioms.SMSuffPW
 import Trial.Power.SMLevels
 
 /-!
-# Trial: the counter-models of the claims of `Trial/Power/SMLevels.lean` (wave 11)
+# Trial: On models with durations a claim on weighted present power fails: the counterexample
 
 `SMFirstTheoremPWeighted` (`notes/phase-a-g-semimarkov.md`, Section 3.4) is refuted by every
 capability, individual power and aggregate that meet its hypotheses and realise one counted human

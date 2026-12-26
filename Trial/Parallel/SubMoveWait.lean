@@ -1,7 +1,7 @@
 import Trial.Parallel.OffMenu
 
 /-!
-# A wait inside an event: the counter-model of the repaired (PE2) on the race product
+# Trial: Two plays side by side: with a wait inside an event the capabilities do not multiply
 
 The time in the state (`TimeInState`) asks a move inside an event (not a waypoint) to keep the
 time; it does not ask it to have no wait.  The race product gives such a move no wait.  A

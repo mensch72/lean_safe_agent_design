@@ -2,7 +2,7 @@ import Trial.Resp.ApplyReach
 import Trial.Resp.ApplyNode
 
 /-!
-# Trial: the variants 1 and 3 read in the closed model (task 4.2)
+# Trial: Two measures of responsibility read as conditional probabilities of the model
 
 The definitions of the library read likelihoods from the nodes of a tree.  On the tree view of a
 well-formed model they are conditional probabilities of the closed model (`condLike`):

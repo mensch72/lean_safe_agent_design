@@ -98,6 +98,4 @@ end SafeAgents
 
 section
 open SafeAgents
-#print axioms restLaw_expWait
-#print axioms raceKernel_eq_race
 end

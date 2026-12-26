@@ -1,8 +1,7 @@
 import Trial.Mind.InferenceRealInfo
 
 /-!
-# Trial: the expected free energy with the real logarithm, 3: a person with a goal (plan Section
-5.11, test case 1, "Role"; task 9.1)
+# Trial: Expected free energy of a person with a goal: when it ranks one action before another
 
 * **A believed behaviour for each goal.**  `efeGoalPolicy`: the sophisticated rule with the
   exponential law, one preference for each goal label, is a goal-conditioned policy model

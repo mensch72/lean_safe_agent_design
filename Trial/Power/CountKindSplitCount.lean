@@ -1,7 +1,7 @@
 import Trial.Power.CountKindSplit
 
 /-!
-# Trial: events of different kinds, 1: the counts of a round played in two sub-rounds (wave 12)
+# Trial: When the count with durations does not see that a round has two sub-rounds
 
 The counts of step G3 (`Trial/Power/CountSMCounts.lean`) on a model `M` and on a model `M'` that
 plays some rounds of `M` in two sub-rounds (`RoundModel.SubRounds`,

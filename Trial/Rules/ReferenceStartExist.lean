@@ -1,7 +1,7 @@
 import Trial.Rules.ReferenceStart
 
 /-!
-# One equation for one number: the versions that read the start state (trial)
+# Trial: The versions that read the start state have a solution: one equation for one number
 
 For the two versions of `Trial/Rules/ReferenceStart.lean` that read the long-term power `x = L(s₀)`
 at the start state:

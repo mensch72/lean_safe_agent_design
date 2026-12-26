@@ -11,9 +11,7 @@ with the robot, the humans in their order and the start states of stage 0.
 `SemiMarkovModel.toWorld_timed`: with a clock (`HasClock`) the form of the image is timed.  Both
 rest on the statements of the Round domain on its image (`SafeAgents/Models/RoundImage.lean`).
 
-Moved from `Trial/Power/SemiMarkovModel.lean` in Phase A (plan task 3.8 (b)), with names,
-statements and documentation comments unchanged; the proofs and the helper (prefix `domQB`) are
-new.  Specification: `notes/semi-markov-domain.md`.
+Specification: `notes/semi-markov-domain.md`.
 -/
 
 namespace SafeAgents

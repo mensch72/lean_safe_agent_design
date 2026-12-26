@@ -1,7 +1,7 @@
 import Trial.Power.Z2MatchEnd
 
 /-!
-# Formula (2) with (I7-Zm) gives the power form; the claim `TickP8ZCDtEndMatch`
+# Trial: With whole time steps, formula (2) for individual power forces the capability's power form
 
 On the Tick domain the axioms (C1c), (C2a), (C3-t), (C4-t), (C5a) (the last two on the steps read at
 the end of the event) give the capability `C = G(E a^τ)` with `G` continuous and strictly increasing

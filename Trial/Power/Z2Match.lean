@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.SMFirstIP
 import Trial.Power.SemiMarkovReadings
 
 /-!
-# (I7-Z) and (P8-Z) asked only where the capabilities multiply: statements
+# Trial: Composition axioms asked only where the capabilities multiply: statements
 
 For review (rule 37).  The axioms `AxiomI7Z`, `AxiomP8Z` (Tick) and `AxiomI7ZSM`, `AxiomP8ZSM`
 (SemiMarkov) speak about every admissible race product with a component decided at once.  If that

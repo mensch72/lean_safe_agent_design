@@ -4,7 +4,7 @@ import SafeAgents.Models.Waypoints
 import SafeAgents.Power.Axioms.Capability
 
 /-!
-# Trial: the Round domain (step 7 of the batch)
+# Trial: Examples for models in rounds: their moves one by one give the same law of the next state
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Round.lean`.  Phase A (plan task 3.8 (b)) proved the five

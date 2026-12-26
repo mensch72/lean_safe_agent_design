@@ -8,9 +8,7 @@ units of time) and the time at each state. Its interpretation is the image of `R
 which the landing of chance has the fixed duration of its round. The operations that add a human, a
 state or a copy of a state are written on this type.
 
-Moved from `Trial/Power/TickModel.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
-statements, proofs and documentation comments unchanged. Specification: `notes/tick-domain.md`,
-Sections 1.2, 2.6 and 3.5.
+Specification: `notes/tick-domain.md`, Sections 1.2, 2.6 and 3.5.
 -/
 
 namespace SafeAgents

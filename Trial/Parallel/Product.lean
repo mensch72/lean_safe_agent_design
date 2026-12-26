@@ -2,12 +2,11 @@ import SafeAgents.Models.Domains.Parallel.ProductProof
 import Trial.Power.Operations
 
 /-!
-# The independent parallel evolution: the race product (plan task 2.19 (b))
+# Trial: Two plays side by side: the product may end inside an event, a counterexample
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
-file, unchanged, to `SafeAgents/Models/Domains/Parallel/Product.lean`. What stays here: the theorems
-whose proofs were left as `sorry` until wave 11 (now proved in the library), and a statement that
-is false as stated, with its disproof.
+file, unchanged, to `SafeAgents/Models/Domains/Parallel/Product.lean`. What stays here: a statement
+that is false as stated, with its disproof, and what the disproof needs.
 
 Specification: `notes/parallel-evolution.md`, Sections 1.1 and 2; the rule at ties is ruling 55:
 simultaneous events of the two components form **one joint event**, in which neither component

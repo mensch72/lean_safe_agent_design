@@ -1,7 +1,7 @@
 import Trial.GoalFree.Capacity
 
 /-!
-# What an observer can guess, in bits (trial, for review)
+# Trial: Lower bounds of mutual information from the chance to guess right (Fano, Gibbs)
 
 Tools for `Floor.lean` and `Revelation.lean`: lower bounds of the mutual information between plan
 and outcome from the chance to guess right.

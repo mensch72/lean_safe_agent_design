@@ -2,7 +2,7 @@ import Trial.Measurable.Agree
 import Trial.Measurable.ProofsValue
 
 /-!
-# A continuous example: a person rides on a line (Checkpoint 7), the model
+# Trial: A continuous example: a person rides on a line; the model
 
 States `((k, s), p)`: the stage `k`, the vehicle `s` (slow or fast) and the position `p ∈ ℝ`.
 

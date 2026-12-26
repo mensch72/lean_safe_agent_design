@@ -4,11 +4,11 @@ import Trial.Power.RandNeededRules
 /-!
 # Trial: no axiom on several persons can be left out, for prospects
 
-`PeopleNeeded.lean` shows this for situations with fixed times and finitely many plans. Its examples
-use that no power is negative, which holds there. The power of a *prospect* (random times, plans
-that may come to nothing) can be negative. So here are examples that need no such bound. They work
-for every metric `X` for one human under which the powers of two unrelated outlooks add up and every
-number from 0 on is a power; every metric with the five axioms on prospects is one
+`PeopleNeededLists.lean` shows this for situations with fixed times and finitely many plans. Its
+examples use that no power is negative, which holds there. The power of a *prospect* (random times,
+plans that may come to nothing) can be negative. So here are examples that need no such bound. They
+work for every metric `X` for one human under which the powers of two unrelated outlooks add up and
+every number from 0 on is a power; every metric with the five axioms on prospects is one
 (`ProspectAxioms.exists_value`).
 
 For each axiom there is a value `Φ` of groups that meets the other three and not this one, and has

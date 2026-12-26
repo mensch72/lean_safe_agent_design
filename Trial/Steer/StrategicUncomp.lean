@@ -1,7 +1,7 @@
 import Trial.Steer.StrategicFleetAxioms
 
 /-!
-# Trial: Proposition 6 of the steerability note, uncompensability (plan task 4.5, part (A))
+# Trial: Can other robots make up for one robot's loss of steerability?
 
 Robot 0 and `k` further robots have the same steerability `x`.  Robot 0 loses `δ > 0` bits (the
 note: one bit).  The loss is **uncompensable** (`Uncompensable`) if the fleet aggregate falls

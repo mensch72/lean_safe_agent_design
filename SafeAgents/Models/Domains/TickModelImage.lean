@@ -12,8 +12,6 @@ their order, the start states of stage 0, the time `TickModel.time` and the even
 (`SafeAgents/Models/RoundImage.lean`): the image of the form is well-formed, and the interpreted
 joint laws are probabilities at the draws.
 
-Moved from `Trial/Power/TickModel.lean` in Phase A (plan task 3.8 (b)), with its name, statement
-and documentation comment unchanged; the proof and the helper (prefix `domQB`) are new.
 Specification: `notes/tick-domain.md`.
 -/
 

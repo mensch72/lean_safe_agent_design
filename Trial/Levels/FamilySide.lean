@@ -1,7 +1,7 @@
 import Trial.Levels.FamilyPosed
 
 /-!
-# Trial: two models side by side (plan task 6.1): when the overlap has one value
+# Trial: Two models side by side: when the part that both describe has one value
 
 Two models of a family may describe one situation by a state each, and neither contains the other.
 The joined system gives two numbers there, and the types do not relate them. This file gives

@@ -9,8 +9,6 @@ The trajectories of a round form and their laws (`RoundForm.restLaw`, `RoundForm
 one-shot situations (`OneShotAt`, `OneShot`), `OnInputs`, and the discounted sum of a sequence
 (`discSum`). Nothing here is a metric.
 
-Moved from `Trial/Power/Axioms/Common.lean` and `Trial/Power/Axioms/Paper.lean` in Phase A, step 1
-(`notes/phase-a-move.md`), with names, statements, proofs and documentation comments unchanged.
 Specification: plan task 2.1 (e).
 -/
 

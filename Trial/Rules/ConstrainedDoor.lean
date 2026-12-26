@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.SpecialFunctions.Sigmoid
 
 /-!
-# The rule whose reference is its own long-term power: the door (trial)
+# Trial: An example at a door: the rule that refers to its own long-term power has three solutions
 
 Statement 2 of the work on constrained rules (ruling 118 (d) 2). The robot locks a door or keeps it
 open; the principal wants it locked. The numbers are those of the metric with `ζ = η = 2` and the

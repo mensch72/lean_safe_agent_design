@@ -1,7 +1,7 @@
 import Trial.Levels.FamilyData
 
 /-!
-# Trial: consistent, one datum at a time (plan task 6.1)
+# Trial: A coarse model is consistent with reality, one datum at a time
 
 `notes/model-families.md`, Section 8, says for each datum of a coarse model what *consistent* means.
 Here the rows of the believed behaviour, the landing laws and the durations are stated one by one,

@@ -8,8 +8,7 @@ Step J7 of `notes/phase-a-g-semimarkov.md`, Section 6: the examples of the note'
 the domain `singletonTreeDomain`, in the readings of `SafeAgents/Power/Axioms/CountTree.lean`.
 
 * `CountSquareIndep` (`countSquareIndep`): the count with the local rule `q² + q (x − 1)` meets
-  (CN0) to (CN4) and fails (CN5); moved verbatim from `Trial/Power/CountTree.lean`, with
-  `squareCount`.
+  (CN0) to (CN4) and fails (CN5) (`squareCount`).
 * `CountMixIndep` (`countMixIndep`): the count `1 + ∑_g a^(k_g) (p_g + p_g²)/2` meets (CN0) and
   (CN5) and fails (CN1); moved verbatim, with `mixCount`.
 * `CountMixIndepNote` (`not_countMixIndepNote`): the note's claim that it also meets (CN2), (CN3)

@@ -4,7 +4,7 @@ import SafeAgents.Power.Axioms.SMFirstIPPowClaim
 import Trial.Power.SemiMarkovReadings
 
 /-!
-# The claims `FindingI6nI2aSM` and `FindingI6nI2aTick` are false as they stand
+# Trial: Two claims that a pair of axioms of individual power exclude each other are false
 
 The two claims (`Trial/Power/SemiMarkovReadings.lean`, `Trial/Power/TickReadings.lean`) say
 that (I2a) and (I6n) do not both hold for a pair of objects that meets (I1a) and (I4b), realises

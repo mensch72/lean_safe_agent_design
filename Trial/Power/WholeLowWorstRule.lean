@@ -1,7 +1,7 @@
 import Trial.Power.WholeLowWorst
 
 /-!
-# Trial: two clauses on long-term power and the worst branch
+# Trial: Two more clauses on long-term power that do not follow: rules that weigh the worst branch
 
 Two more of the ten clauses of `WholeLowGen.lean` do not follow from the others. The rules here
 take, in place of the expected powerlessness of the note, the share `θ` of the expectation and the

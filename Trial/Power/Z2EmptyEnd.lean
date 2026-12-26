@@ -2,7 +2,7 @@ import Trial.Power.Z2Empty
 import Trial.Power.LevelCEnd
 
 /-!
-# (Z2) and (P8-Z) under the axioms of the level C hold emptily
+# Trial: Eight more claims on a component that is decided at once are empty
 
 The eight claims of `Trial/Power/LevelCEnd.lean` about a component decided at once that ask the
 axioms of the level C, with the steps read at the end of the event, in place of its power form.

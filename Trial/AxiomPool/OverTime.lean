@@ -1,7 +1,7 @@
 import Trial.AxiomPool.RecursionVerdicts
 
 /-!
-# The pool of axioms: time (trial, for review)
+# Trial: The pool of axioms: a common past, and times at which two worlds agree
 
 Axioms on sure courses of events, for every metric of long-term power, with numbers of humans. No
 axiom is required. `p` are the numbers of a metric: `ξ` over the humans, `η` over time, `r` the rate

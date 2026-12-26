@@ -1,7 +1,7 @@
 import Trial.Levels.FamilyPosed
 
 /-!
-# Trial: a consistent family of models (plan task 6.1): the values are those of reality
+# Trial: A consistent family of models: its values are those of reality
 
 Two models of one modeller may disagree; *consistent* is a named property and no law (ruling 15;
 `notes/model-families.md`, Section 8). It is said relative to a model that is taken as reality (the

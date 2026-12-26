@@ -2,7 +2,7 @@ import SafeAgents.Power.Axioms.CountWeightedAx
 import Trial.Power.CountInfoFork
 
 /-!
-# Trial: step G4: REC and (C1) with observed states as waypoints force `ζ = 1` (wave 12)
+# Trial: Observed states as events: two axioms on the count agree only for exponent 1
 
 What the axioms force when the waypoints of a trajectory goal are the observed states
 (`Trial/Power/CountInfoObs.lean`; `notes/phase-a-g-semimarkov.md`, Section 5.4), at unit waits.

@@ -7,7 +7,7 @@ import SafeAgents.Power.Axioms.LevelCEndPow
 import SafeAgents.Power.Axioms.LevelCEndClaims
 
 /-!
-# Trial: the level-C claims with the steps read at the end of the event (wave 9)
+# Trial: Claims on models with durations, with each step read at the end of the event
 
 No capability object meets (C1c), (C2a) and (C5a) on the Tick domain, nor on the timed part of the
 SemiMarkov domain, with the steps read by `TickSit.nextLaw` and `TimedSit.nextLaw`

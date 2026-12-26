@@ -2,7 +2,7 @@ import Trial.Rules.ConstrainedExist
 import Trial.Rules.ConstrainedNumbers
 
 /-!
-# True level against independence of the choice: exclusion theorems (trial)
+# Trial: No reference is both the true long-term power and independent of the robot's choice
 
 Statement 3 of the work on constrained rules (ruling 118 (d)): "the reference does not depend on the
 choice at `s`" (K3) and "the reference is the long-term power that people have at `s`" (K4) exclude

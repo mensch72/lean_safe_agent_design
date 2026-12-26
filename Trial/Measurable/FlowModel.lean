@@ -1,7 +1,7 @@
 import Trial.Measurable.Occupation
 
 /-!
-# Flows with a bounded intensity of events: the four properties (plan tasks 7.1 and 7.3)
+# Trial: Motion along a flow with random events at a bounded rate has all four named properties
 
 `FlowModel`: between events the state follows a flow `φ`, `φ_(s+t) = φ_t ∘ φ_s`; at a state `x`
 events come with the intensity `rate x ≤ Λ`; an event has a type drawn at the pre-event state; no

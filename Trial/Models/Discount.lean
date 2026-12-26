@@ -1,7 +1,7 @@
 import SafeAgents.Models.Discount
 
 /-!
-# Trial: the metric's weights (step 4 of the batch)
+# Trial: Examples for the weight that a metric gives to a waiting time
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Discount.lean`. What stays here: the examples.

@@ -1,7 +1,7 @@
 import Trial.Power.CountInfoObs
 
 /-!
-# Trial: step G4: sequences of goals as paths of the graph (wave 12)
+# Trial: Sequences of goals as paths of the graph
 
 Tools for `Trial/Power/CountInfoC1.lean`, which shows that (C1) and N2 with full information force
 the count of the observed sequences.

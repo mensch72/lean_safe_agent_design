@@ -2,7 +2,7 @@ import Trial.Power.CountAct
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!
-# Trial: step G6 on a model of one state, and the aim probability with several robots (wave 12)
+# Trial: The count with weights on actions at one state, and aims when several robots act
 
 * **A model with volumes on actions** (`ActModel`): one state with the actions `a` of the
   human, of volumes `vol a`, the successors `s` of masses `mass s` and counts `next s`, and the
