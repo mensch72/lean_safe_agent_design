@@ -1301,8 +1301,8 @@ limit.
 0. The number `b_L` for long-term power may depend on the level that is to be kept, so it can grow
 where power is low.
 
-* *Could also be meant:* Below a critical level of `L` the assistance drops out altogether, as in
-  ruling 90. (Lean has that rule beside this one, for one limit.)
+* *Could also be meant:* Below a critical level of `L` the assistance drops out altogether. (Lean
+  has that rule beside this one, for one limit.)
 * *In Lean:* Defined for one limit; for several: if the last remainder of power above the critical
   level is protected at a finite price, all else must give way, and five axioms give just such a
   version. `Constrained.Par.rule` (`SafeAgents/Rules/ConstrainedFamily.lean`);
@@ -1730,7 +1730,7 @@ group bears more than 0 in variant 0.
 
 ### Steerability along a play: what the overseer can prevent
 
-Goals of the overseer are read event by event (ruling 52). An event ends at a waypoint.
+Goals of the overseer are read event by event. An event ends at a waypoint.
 
 **What the robot did in an event.** The list of its moves in that event, in order, each with the
 kind of event and the action. If it did nothing, the list is empty, and that is a behaviour, too.
