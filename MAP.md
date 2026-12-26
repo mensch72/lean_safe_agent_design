@@ -3,19 +3,19 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 823 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 828 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 51 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 257: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 259: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 89: compares two metrics, two layers, or a notion of this project with one from the literature
   * **verdicts**, 119: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 118: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
-  * **example**, 88: worked numbers, or a test that a definition can be computed
-  * **tools**, 150: lemmas and constructions that other files use
+  * **example**, 89: worked numbers, or a test that a definition can be computed
+  * **tools**, 152: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
 ## Topics
@@ -48,7 +48,7 @@ The modules stand under 51 topics. The mark in front of a module:
 | [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 14 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
 | [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 15 |
-| [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 26 |
+| [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 31 |
 | [Aspirations instead of maximisation](#aspirations-instead-of-maximisation) | Can a robot meet an aspiration, a set of acceptable values, without maximising anything? | 2 | 7 | 11 |
 | [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 9 | 25 |
 | **The axioms of the EMPO paper** | | | | |
@@ -1069,8 +1069,11 @@ Does some behaviour fit its own consequences where a play may never end, and is 
 * **Main theorem** [`OpenHier.steady_exists`](SafeAgents/Rules/EndlessRuleExists.lean#L115): Where situations recur, some policy is consistent with the note's rule.
 * [`HierProposal.fits_exists`](Trial/Rules/VersionsEndlessExists.lean#L207): Where situations recur, some policy fits the proposed rule.
 * [`HierProposal.three_fit`](Trial/Rules/VersionsEndlessThree.lean#L171): Several behaviours may fit the proposed rule, although the levels are fixed.
-* [`OpenHier.steady_everywhere`](Trial/Rules/VersionsManyRecur.lean#L174): Some policy is consistent with the note's rule in infinitely many situations that recur, if the cuts converge uniformly in the policy, and if time goes on.
-* **Read first**: `EndlessRule`, `EndlessRuleExists`, `EndlessRuleOne` (when there is exactly one), `EndlessRuleThree` (when there may be three). `VersionsMany…`: infinitely many situations that recur.
+* [`OpenHier.steady_everywhere`](Trial/Rules/VersionsManyRecur.lean#L176): Some policy is consistent with the note's rule in infinitely many situations that recur, if the cuts converge uniformly in the policy, and if time goes on.
+* [`OpenHier.steady_slow`](Trial/Rules/VersionsManySlow.lean#L410): Where the numbers of goals grow slowly and each move takes time, some policy is consistent with the note's rule in all situations, however many there are.
+* [`OpenHier.steady_ceiling`](Trial/Rules/VersionsManyCeiling.lean#L448): If `ζ < 1`, the numbers of goals have a ceiling and each move takes time, some policy is consistent with the note's rule in all situations, however many there are.
+* [`OpenHier.Garden.ceiling_not_enough`](Trial/Rules/VersionsManyGarden.lean#L1213): With an exponent `ζ ≥ 1` a ceiling is not enough.
+* **Read first**: `EndlessRule`, `EndlessRuleExists`, `EndlessRuleOne` (when there is exactly one), `EndlessRuleThree` (when there may be three). `VersionsMany…`: infinitely many situations: when some policy fits (`VersionsManySlow`, `VersionsManyCeiling`), and a world where none does (`VersionsManyWorld`, `VersionsManyGarden`).
 * Notes: [`weighted-metric`](notes/weighted-metric.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -1089,8 +1092,10 @@ Does some behaviour fit its own consequences where a play may never end, and is 
 | version | [`Rules/VersionsEndlessPrevent`](Trial/Rules/VersionsEndlessPrevent.lean) | What the overseer can prevent where situations recur: recursion and continuity (the same: steerability) |
 | version | [`Rules/VersionsEndlessRule`](Trial/Rules/VersionsEndlessRule.lean) | The proposed rule on a hierarchy of models where situations recur (the same: what it means that a policy fits the rule) |
 | version | [`Rules/VersionsEndlessSolve`](Trial/Rules/VersionsEndlessSolve.lean) | The proposed rule where situations recur: the utility and the present goal are determined (the same: the recursions have solutions) |
+| version | [`Rules/VersionsManyCeiling`](Trial/Rules/VersionsManyCeiling.lean) | With an exponent below 1 a ceiling is enough: some policy fits the note's rule (some policy fits if the exponent is less than 1 and the numbers of goals have a ceiling) |
 | version | [`Rules/VersionsManyRecur`](Trial/Rules/VersionsManyRecur.lean) | Infinitely many situations that recur: some policy fits the note's rule (some policy fits where infinitely many situations recur, if the cuts converge uniformly) |
 | version | [`Rules/VersionsManyRecurShrink`](Trial/Rules/VersionsManyRecurShrink.lean) | Where each move shrinks what comes after it, some policy fits the note's rule (VersionsManyRecur if each move shrinks what comes after it) |
+| version | [`Rules/VersionsManySlow`](Trial/Rules/VersionsManySlow.lean) | Where the numbers of goals grow slowly, some policy fits the note's rule (some policy fits if the numbers of goals grow slowly) |
 | link | [`Rules/EndlessRuleEnds`](Trial/Rules/EndlessRuleEnds.lean) | Where plays end, the rule for recurring situations is the rule that is known already |
 | needed | [`Rules/EndlessRuleExample`](Trial/Rules/EndlessRuleExample.lean) | Where situations recur, three policies may be consistent with the note's rule (exactly three; EndlessRuleThree has three for every `β > η`, not that there are no more) |
 | needed | [`Rules/EndlessRuleHelp`](Trial/Rules/EndlessRuleHelp.lean) | Where situations recur: power that feeds on itself, three consistent policies with `β = η` (a condition of EndlessRuleOne cannot be left out) |
@@ -1098,12 +1103,15 @@ Does some behaviour fit its own consequences where a play may never end, and is 
 | needed | [`Rules/EndlessRuleThree`](Trial/Rules/EndlessRuleThree.lean) | Where situations recur: for every `β > η` there may be three consistent policies (the condition `β ≤ η` of EndlessRuleOne cannot be weakened) |
 | example | [`Rules/EndlessRuleExampleCut`](Trial/Rules/EndlessRuleExampleCut.lean) | Which consistent policy the plays that are cut off lead to |
 | example | [`Rules/VersionsEndlessThree`](Trial/Rules/VersionsEndlessThree.lean) | Several behaviours may fit the proposed rule with fixed levels, where situations recur (the same: three policies fit) |
+| example | [`Rules/VersionsManyGarden`](Trial/Rules/VersionsManyGarden.lean) | Gardens that are always left to a later block: with an exponent `ζ ≥ 1` a ceiling is not enough (a world for every exponent of at least 1: the numbers of goals have a ceiling, and no policy fits) |
 | example | [`Rules/VersionsManyRecurLine`](Trial/Rules/VersionsManyRecurLine.lean) | A robot on an endless line (the integers as places; every situation recurs) |
 | example | [`Rules/VersionsStayJump`](Trial/Rules/VersionsStayJump.lean) | A chance without discount may jump: a room with a door that opens ever more rarely (otherwise it may jump) |
 | tools | [`Rules/EndlessRoom`](Trial/Rules/EndlessRoom.lean) | A room that the robot may leave: the smallest play in which a situation recurs (the smallest play in which a situation recurs; four examples use it) |
 | tools | [`Rules/VersionsManyCuts`](Trial/Rules/VersionsManyCuts.lean) | The numbers of the note's rule, cut after `n` steps (the metric cut after n steps is continuous in the policy) |
+| tools | [`Rules/VersionsManyGardenNumbers`](Trial/Rules/VersionsManyGardenNumbers.lean) | Gardens that are always left to a later block: the numbers (the sequences of numbers behind VersionsManyGarden) |
 | tools | [`Rules/VersionsManyMenus`](Trial/Rules/VersionsManyMenus.lean) | A continuous rule on infinitely many menus has a behaviour that fits (a behaviour that fits on infinitely many finite menus) |
 | tools | [`Rules/VersionsManySteps`](Trial/Rules/VersionsManySteps.lean) | Steps that shrink what comes after them (one step shrinks differences by a factor) |
+| tools | [`Rules/VersionsManyWorld`](Trial/Rules/VersionsManyWorld.lean) | A world with one human and a robot, read by the note's rule (a world with one human and a robot, and the data of the rule that are read off from it) |
 | tools | [`Rules/VersionsSoft`](Trial/Rules/VersionsSoft.lean) | Soft rules whose scores read numbers that are continuous only while every action keeps a chance (fixed points of soft rules) |
 | tools | [`Rules/VersionsStay`](Trial/Rules/VersionsStay.lean) | The best chance that a play never ends in a given set, where situations recur (the greatest chance never to end badly) |
 | tools | [`Rules/VersionsStayCont`](Trial/Rules/VersionsStayCont.lean) | The best chance that a play never ends badly depends continuously on what stays possible (it is continuous if every action keeps a chance) |
