@@ -1,9 +1,10 @@
 # Rules of the robot constrained by long-term power, in Lean (trial, for review)
 
 Written 25 December 2026 (wave 12). Sources: rulings 88 to 92, 118 and 119
-of `DECISIONS.md`. Files: `Trial/Rules/Constrained*.lean`, `Reference*.lean` and `Several*.lean`,
-namespace `SafeAgents.Constrained`. Nothing here is adopted. The versions of the rule stand side by
-side, and the note says which axioms each of them meets; it does not recommend one (ruling 119).
+of `DECISIONS.md`. Files: `Trial/Rules/Constrained*.lean`, `Reference*.lean`, `RefAxioms*.lean` and
+`Several*.lean`, namespace `SafeAgents.Constrained`. Nothing here is adopted. The versions of the
+rule stand side by side, and the note says which axioms each of them meets; it does not recommend
+one (ruling 119).
 Tags: **[Lean]** proved in Lean with the standard axioms and no `sorry`, **[by hand]**,
 **[numerically]** computed in floating point, **[open]**.
 
@@ -433,6 +434,182 @@ other factors that read the margin:
   margins only `SameOthers`. With two thresholds the second version meets `SharesOrder` exactly if
   `e = h` (`yield_sharesOrder_iff`).
 
+## 12. Axioms on the reference
+
+`Trial/Rules/RefAxioms*.lean` **[Lean]**, if nothing else is said. Sections 6 and 7 are about axioms
+on the rule. This section is about the reference alone: a map that reads a choice point and says
+which numbers can be used as `r` there (`Ref`; a relation, since `own` can have several solutions).
+The numbers of the rule are fixed. No axiom is required, and none is preferred to another. The
+*level* of an action is the long-term power after it, `ℓ a`.
+
+| axiom | in one sentence |
+|---|---|
+| (R1) `RefOne` | there is exactly one reference |
+| (R2) `RefNames` | neither the names nor the order of the actions matter |
+| (R3) `RefShift` | if all levels rise by the same number, so does the reference |
+| (R4) `RefLevels` | it reads the levels after the available actions, and nothing else |
+| (R5) `RefMono`; (R5′) `RefStrict` | a higher level after some action never lowers it; it raises it |
+| (R6) `RefTwoSteps` | a group of actions counts as **one** action with the group's reference |
+| (R7) `RefGroups` | a group counts as **as many** actions, each with the group's reference |
+| (R8) `RefMore`; (R8′) `RefMoreStrict` | a further action never lowers it; it always raises it |
+| (R9) `RefCopies` | an action that is there twice changes nothing |
+| (R10) `RefMenuFree` | it does not depend on which actions are available |
+| (R11) `RefAgree` | where all levels are the same number, it is this number |
+| (R12) `RefCalm` | where `Λ` is one number whatever the robot does, it is that number |
+| (R13) `RefReached` | the best action reaches it |
+| (R14) `RefBest` | no action exceeds it |
+| (R15) `RefNoAssist` | it does not read the assistance values |
+| (R16) `RefNoPresent` | it does not read `Λ` |
+| (R17) `RefNoLevel` | it does not read the level that was set earlier |
+| (R18) `RefCont` | it can be chosen continuously in the levels and the assistance values |
+| (R19) `RefTrue` | it is the actual level under the law that results |
+| (R20) `RefImagined` | it is the present level under an imagined choice that reads levels only |
+| (R21) `RefAboveMean` | where two levels differ, it lies above the plain mean of the levels |
+| (R22) `RefLocal` | it reads only what the choice point offers, not data of absent actions |
+| (R23) `RefKept` | the level that results is at least the reference |
+| (R24) `RefHighest` | no higher number is kept in this sense |
+| (R24′) `RefLowest` | no lower number leaves a level that is at most that number |
+| (R25) `RefPresentUp` | if `Λ` is higher under every law, the reference is not lower |
+| (R26) `RefSeparate` | for two separate choices at once, whose data add up, the references add up |
+
+(R6) and (R7) are two readings of a choice in two steps, first the group and then the action. (R23)
+to (R24′) are used for the own versions only.
+
+**Which axioms force which version.** Each row is an equivalence, for every type with three
+different actions; the number `β` is unique. "(R1) to (R6)" means (R5), not (R5′). "Needed": for
+each axiom named there is a reference that meets the others of the row and not this one (in the last
+two rows for three actions). The axioms on the imagined choice in (R20) are those of Section 9 with
+the level as the datum: (D2) names, (D3) positive probabilities, (D4) Luce's axiom; and (D6): of two
+actions the one with the higher level is at least as probable (strict: more probable).
+
+| axioms | hold exactly for | theorem | needed |
+|---|---|---|---|
+| (R1) to (R6) | the soft maxima with some `β ≠ 0`, the highest level, the lowest level | `refTwoSteps_iff` | all six |
+| (R1) to (R6), (R8′) | the soft maxima with `β > 0`: `softMaxRef` | `softMax_iff` | (R8′) |
+| (R1) to (R6), (R8) | these and the highest level | `refTwoSteps_more_iff` | |
+| (R1) to (R6), and (R9) or (R11) | the highest level, the lowest level | `refTwoSteps_copies_iff`, `refTwoSteps_agree_iff` | |
+| (R1) to (R4), (R5′), (R7) | the soft means with any `β`; `β = 0` is the plain mean | `refGroups_iff` | all six |
+| the same with (R21) | the soft means with `β > 0`: `softMeanRef` | `softMean_iff` | (R21) |
+| (R3), and (R20) with a choice that meets (D2), (D3), (D4), (D6) | `Λ` at the choice `∝ exp(β ℓ a)`, `β ≥ 0` | `powerAt_iff` | all but (D2) |
+| the same with the strict (D6) | the same with `β > 0`: `powerOnly` | `powerOnly_iff` | |
+| (R1), (R10), (R11), (R22) | the level that was set earlier: `stateLevel` | `stateLevel_iff` | all four |
+| (R1), (R23), (R24) | the greatest solution | `ownGreatest_iff` | all three |
+| (R1), (R24′), and that the level that results is at most the reference | the least solution | `ownLeast_iff` | all three |
+
+* A reference with (R19) allows solutions of the own equation only, and `own` is the weakest such
+  reference: it allows all of them (`own_iff`). (R1), (R2), (R19) and (R25) together do not single
+  out the greatest or the least solution (`true_not_enough`).
+* (R1) with (R13) and (R14) leaves only the highest level (`refReached_best_iff`).
+* If there are three actions, (D2) follows from the other axioms on the imagined choice
+  **[by hand]**.
+* (R1) to (R4), (R5′) and (R26) do not single out the soft means and the soft maxima: the average of
+  the plain mean and the soft mean with `β = 1` meets them, and it is not even a soft mean plus a
+  multiple of the logarithm of the number of actions (`separate_not_enough`).
+* That (R1) to (R6) give a soft maximum rests on a theorem on operations that join two levels:
+  commutative, associative, monotone and shifting with both levels, they are `(1/β) log(e^(β x) +
+  e^(β y))` with `β ≠ 0`, the maximum or the minimum (`JoinOn.classify`). That (R7) gives a soft
+  mean rests on a characterisation of quasi-arithmetic means (`exists_mean_form`).
+
+**Verdicts**, for all numbers of the rule with the signs of `Par.Ok`. For `own` the type has three
+actions; for the others it is every type with three different actions. The start value is, at every
+single state, a level that was set earlier (`startRef_state`), so the last column holds for it too.
+
+| axiom | own | greatest | least | power only | soft max | soft mean | level |
+|---|---|---|---|---|---|---|---|
+| (R1) one number | no | yes | yes | yes | yes | yes | yes |
+| (R2) names | yes | yes | yes | yes | yes | yes | yes |
+| (R3) shift¹ | no | no | no | yes | yes | yes | yes |
+| (R4) levels only | no | no | no | no | yes | yes | no |
+| (R5) monotone | no | no | no | no | yes | yes | yes |
+| (R5′) strictly | no | no | no | no | yes | yes | no |
+| (R6) a group as one | no | no | no | no | yes | no | yes |
+| (R7) a group as many | no | no | no | no | no | yes | yes |
+| (R8) more actions | no | no | no | no | yes | no | yes |
+| (R8′) strictly | no | no | no | no | yes | no | no |
+| (R9) copies | no | no | no | no | no | no | yes |
+| (R10) menu-free | no | no | no | no | no | no | yes |
+| (R11) agreement | yes | yes | yes | yes | no | yes | yes |
+| (R12) calm | yes | yes | yes | yes | no | no | no |
+| (R13) reached | no | no | no | no | no | yes | no |
+| (R14) not exceeded | no | no | no | no | yes | no | no |
+| (R15) no assistance | no | no | no | yes | yes | yes | yes |
+| (R16) no `Λ` | no | no | no | no | yes | yes | yes |
+| (R17) no earlier level | yes | yes | yes | yes | yes | yes | no |
+| (R18) continuous | no | no | no | yes | yes | yes | yes |
+| (R19) true | yes | yes | yes | no | no | no | no |
+| (R20) imagined choice | no | no | no | yes | no | no | no |
+| (R21) above the mean | no | no | no | no | yes | yes | no |
+| (R22) local | yes | yes | yes | yes | yes | yes | yes |
+| (R25) rises with `Λ` | no | yes | yes | yes | yes | yes | yes |
+| (R26) separate choices | no | no | no | yes | yes | yes | yes |
+
+¹ With `L_crit` fixed. If `L_crit` is shifted too, the own versions shift with it (`own_shift`).
+The theorems are `own_verdicts`, `ownGreatest_verdicts`, … and `stateLevel_verdicts`; for (R26)
+`separate_yes` and `separate_no`.
+
+**Axioms that exclude each other** (for references that allow some number at every choice point, and
+with three different actions).
+
+* *References that are `Λ` at a law that follows the levels* (`RefFollows`): where all actions bring
+  the same assistance, equal levels have equal probabilities, and a lower level that falls short of
+  the reference has a lower one. Every reference with (R19) is of this kind, and so is power only.
+  For all of them (R4) to (R10), (R13), (R14), (R16) and (R21) fail (`follows_excludes`).
+* **(R19)** excludes these and also (R3), (R15), (R18), (R20) (`true_excludes`) and (R26)
+  (`not_true_separate`): a true reference reads the assistance values, jumps, and does not shift
+  with the levels while `L_crit` stays.
+* (R26) gives (R3) for every reference that is the sure level where one action is available
+  (`separate_shift`).
+* (R12) with (R16), so also with (R4) (`not_calm_noPresent`). (R19) and (R20) each give (R12)
+  (`refTrue_calm`, `refImagined_calm`).
+* (R6) with (R7), under (R1) to (R4) and (R5′) (`not_twoSteps_groups`).
+* (R8′) with (R9), and with (R11) (`not_moreStrict_copies`, `not_moreStrict_agree`).
+* (R10) with (R4) and (R11) (`not_menuFree_levels`), and with (R1), (R11), (R17) and (R22)
+  (`not_menuFree_noLevel`): of such references only the level that was set earlier is menu-free.
+
+**A reference that is carried over time** (`RefAxiomsTime.lean`). At one state the axioms above do
+not separate the start value from another level that was set earlier. What separates them is how the
+reference moves on: let it begin as the present level, and let `g(r, x)` be the new reference, given
+the old one `r` and the new present level `x`. If `g` shifts with `r` and `x`, does not depend on
+the unit of the levels and lies between `r` and `x`, then the reference makes up a share `u` of
+every rise and a share `d` of every fall, with `u` and `d` in [0, 1] and unique (`step_iff`); each
+of the three axioms is needed (`step_independent`).
+
+| axioms on `g` (beside "between") | shares | the reference is |
+|---|---|---|
+| never falls, never rises | `u = 0`, `d = 0` | the start value (`start_iff`) |
+| never below and never above the present level | `u = 1`, `d = 1` | the present level (`present_iff`) |
+| never falls, never below the present level | `u = 1`, `d = 0` | the highest level so far (`highest_iff`) |
+| never rises, never above the present level | `u = 0`, `d = 1` | the lowest level so far (`lowest_iff`) |
+
+In a model, a reference that is the long-term power at the start, never falls and never rises is the
+start value at every state that can be reached (`carried_start_iff`). A reference that is the
+present level at every state never falls exactly if the present level never does
+(`true_noFall_iff`).
+
+**The total decline with any reference** (`RefAxiomsDecline.lean`), in the terms of Section 10. In a
+whole model, whatever the references `r(s)` are, the mean of the long-term power after `k` choices
+is at least the present one less the expected sum, over these choices, of three losses
+(`Whole.total_by`): the forced loss `max(0, L(s) − ℓ b)`; the **gap of the reference**,
+`max(0, min(L(s), ℓ b) − r(s))`; and the loss that the softness allows,
+`δ max(r(s) − L_crit, m_min)`, which vanishes with a strong penalty.
+
+* For the own versions and the soft maximum the gap is 0.
+* For the soft mean it is at most `(log N)/β` (`softMean_total`).
+* For power only it is at most the height of `L(s)` above `Λ` at the choice `∝ exp(β_P ℓ a)`
+  (`powerOnly_total`).
+* For the start version it is at most the height of `L(s)` above the start value `x`
+  (`startRef_total`). If the level never rises above `x` and some action always keeps it, the loss
+  after `k` choices is at most `k δ max(x − L_crit, m_min)` (`startRef_total_below`). If chance can
+  raise the level above `x`, a later decline down to `x` is no shortfall **[by hand]**.
+* *The gap cannot be left out*, with the paper's metric either (`gate_stays`). In a model of the
+  Round domain (`gateModel`; `γ_h = 4/5`, `ζ = ξ = 2`, `γ_r = 1/2`) the robot sets a gate that
+  leaves 1, 3 or 4 places open, and assistance speaks for the middle position. With power only
+  (`β_P = 1/10`), the soft mean (`β = 1`) and a level of 0 that was set earlier, the reference lies
+  at or below the level behind this position. So the position brings no penalty, and the robot takes
+  it with at least 96 %. The mean level after the choice is then at least 2/25 below the present
+  level less the forced loss of the open gate, for every strength of the penalty. So for these
+  three versions no bound by the forced loss and a term that vanishes with a strong penalty holds in
+  all models.
 
 ## Not done yet
 
@@ -443,11 +620,13 @@ other factors that read the margin:
   the penalty `K/m`, with a surplus factor `K′/m` and constant other factors, is characterised
   (Section 11, `stay_iff`), and so is
   the weight `min(1, m/k)` with the penalty `K/max(m, k)` (`yield_iff`). A least margin `m_min` that
-  differs from the band `h`, and the pull `β_P`, are **[open]**, and so is which axioms on a
-  reference force each version.
-* **[open]** Whether power only, the soft mean and the level have a bound of the total decline in
-  whole models. At a single choice point they have none that vanishes with a strong penalty ((K19)
-  for the actual level).
+  differs from the band `h`, and the pull `β_P`, are **[open]**.
+* **[open]** Which references meet (R1) to (R4), (R5′) and (R26), two separate choices at once. Sums
+  of multiples of soft means and of the logarithm of the number of actions meet (R26)
+  (`average_separate`, `count_separate`). For bounded random variables the monotone maps that add up
+  over independent summands, and give each constant its value, are the averages over `β` of the soft
+  means, the highest and the lowest value included (Mu, Pomatto, Strack and Tamuz, *Monotone
+  additive statistics*, Econometrica 92, 2024, 995–1031).
 * **[open]** `startScale`: whether it can have several solutions; existence for `V` one of `own`
   **[by hand]** (Brouwer's theorem, for finitely many states), `ownGreatest` and `ownLeast` (there
   `F` can jump). (K6) and (K11) to (K14) for the start versions.

@@ -56,6 +56,10 @@ all over ℝ.
    (`Trial/GoalFree/Revelation.lean`, `Floor.lean`). The capacity `empow` of the copied library is
    `KlyubinEmpowerment` of the whole play, taken as one situation (`empow_eq_klyubin`,
    `Trial/GoalFree/RevealingGame.lean`), so the chain holds with it for every game of the paper.
+   The paper's individual power, with the best way to pursue each goal, is `ζ` times the metric
+   that the goal-free axioms force on prospects with random times (`exists_indPower_eq`,
+   `indPower_of_axioms`, `Trial/GoalFree/RevealingPower.lean`), and the chain can start from it
+   (`power_chain`).
 2. **Trajectory goals (G1, question B4, decision 10).** Definition 1 is a general GAC for goals
    that are sets of trajectories in a finite window, with the certificate time as the discount
    clock. It is a *candidate* (a row of the verdict matrix at step G1), not an axiom; but any

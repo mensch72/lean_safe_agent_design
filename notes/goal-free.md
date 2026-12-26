@@ -399,6 +399,27 @@ outcomes are the courses of the states.
   its games with equally likely, disjoint goals: floor ≤ revelation ≤ directed information ≤ `E` of
   the play ≤ `I_h` of the play for `ζ = 1`, `r = 0`, with every course of the states as a goal.
 
+**Its individual power** (`RevealingPower.lean`). The paper measures the individual power of a
+person who pursues the goal `g` with the policy `π_g` by `log₂ ∑_g C_g^ζ`. The capability `C_g` is
+the mean of `γ^τ` on the event that the course is in the goal `g`, and `τ` is the first time at
+which the course so far makes this certain. For goals of the kind "reach the set `S_g` before the
+play stops" it is the time at which the set is reached. Now take as the outcome *which goal is
+attained, and when this is certain*, with the volume 1 for each goal, and all policies as plans.
+This is a prospect in the sense of Section 15 (`goalOutlook`). With `r = −log γ`, `C_g` is the
+discounted chance of its outcome `g` under the plan `π_g` (`capability_eq_meanDisc`). Goals are
+disjoint sets of courses, and some goal can be attained.
+
+* **`indPower_le`, `exists_indPower_eq`.** The individual power of the paper is at most `ζ ·
+  prospectPower ζ r` of this prospect, whatever way each goal is pursued. For some choice of one
+  policy for each goal the two are equal, for every `ζ > 0` at once.
+* **`indPower_of_axioms`.** So let `X` be any metric that meets the five axioms on prospects. Then
+  there are numbers `ζ ≥ 1` and `r ≥ 0` such that, in every play and for all such goals, `ζ · X` is
+  the greatest individual power of the paper over all ways to pursue the goals.
+* **`power_chain`.** If `N` equally likely goals are pursued in these best ways, the chain of the
+  paper starts from the metric. With `x = ζ · prospectPower ζ r` and Fano's function `f` from
+  above, `log₂ N − f(min(1 − 2^x / N, 1 − 1 / N)) ≤ revelation ≤ directed information ≤ E` of the
+  play.
+
 The lower bounds of `E^ζ` above need that every outcome is a goal. A high `E` alone says neither
 that the goals of a given person show in the outcome, nor that they are attained: see the
 constructions `CapSep.capacity_without_revelation` and `ScrGame.no_converse_game` in
@@ -437,6 +458,54 @@ For the two lists of Section 9:
 | the axiom on the mean, either list | the metric of the other list | `not_seenLotOptions_regKlyubin`, `not_seenLotBits_options` |
 
 Whether the remaining axioms of Section 9 can be left out is not examined.
+
+**Random times.** The theorem `hier_iff` at the end of Section 15 has a list of seventeen axioms
+(`HierAxioms`): five on prospects for one human alone, four on groups, and eight on the rule `R` for
+one move, whose time `D` may have any law. The last eight are (L1) to (L4), (L5′) and (L6) of
+`notes/weighted-metric.md`, Section 6, and one more, here called (L7): only the joint law of the
+time `D` and of the later long-term power `L′` counts. With the four clauses of (L2) these are
+twenty conditions. Three of them follow from the others, and the remaining seventeen say the same as
+the whole list (`hierAxioms_iff_short`):
+
+* *The powers of two unrelated prospects add up* (`AxiomOneAfterOther`). This follows from
+  `AxiomPeopleAlike`, as in Section 14.
+* *A power that never changes is its own long-term power, up to one constant* (L5′). This follows
+  from the other axioms on a move (`LowAxiomsShort.steady`). If all times are sure it does not: a
+  sum over time without a discount meets the others (`sumRule_holds`). But a random time can have an
+  infinite mean, and then this sum would be infinite. (L5) itself, without the constant, does not
+  follow (`rand_steady_needed`).
+* *Two chance moves without a wait are one*, the first clause of (L2). This, too, follows from the
+  other axioms on a move (`twoChances_of_rest`), and does not if all times are sure
+  (`onlyFails_twoChances`). The reason: a lot over random times is a random time. So by (L7) and the
+  clause on chance before a wait, a lot over values that waits lead to can be replaced by one wait.
+  By (L3) and (L4), waits before one and the same later value can lead to any finitely many values,
+  up to a common shift.
+
+None of the seventeen can be left out. For each there are a value `Φ` of groups and a rule `R` that
+meet the other sixteen and not this one (`hierClause_needed`). They belong to a power metric on
+hierarchies whose values they determine, and these are the values of the published note for no
+choice of the six numbers with `ζ ≥ 1` (`hier_needed`). In the table, `X` is the metric for one
+human alone and `P` the present power.
+
+| Left out | The example | Lean |
+|---|---|---|
+| `AxiomUnsteered` | `X = prospectPower ζ r` with `0 < ζ < 1` | `Prospect.unsteered_needed` |
+| `AxiomMorePlans` | `prospectPower ζ r`, `r > 0`, with another weight of a time: if the outcome comes with the chance `q`, then `q · E[e^(−r D) ∣ it comes]²` in the place of `q · E[e^(−r D) ∣ it comes]` | `Prospect.morePlans_needed` |
+| `AxiomSeenLot` | the mean of `prospectPower 1 r` and `prospectPower 2 r` | `Prospect.seenLot_needed` |
+| `AxiomLotForChoice` | `2 · prospectPower ζ r` | `Prospect.lotForChoice_needed` |
+| `AxiomPeopleSplit` | the form of Section 14 without the numbers `w`: it counts players and not humans | `people_split_needed` |
+| `AxiomPeopleSeparable` | that form with the number of humans as its exponent `ξ` | `people_separable_needed` |
+| `AxiomPeopleAlike` | that form with sums of `2^(−X) + 4^(−X)` in the place of `2^(−ξ X)` | `people_alike_needed` |
+| `AxiomPeopleNoComp` | that form with `ξ = −1` | `people_noComp_needed` |
+| (L1) no time, no power | an average centred at the present power: `P + arsinh(E[e^(−D) sinh(L′ − P)])` | `rand_noTime_needed` |
+| (L2) cut of a wait | the discount `(E[e^(−D)] + E[e^(−2 D)]) / 2` | `rand_cutWait_needed` |
+| (L2) chance before a wait | the mean discount taken apart: `2^(−L) = E[1 − e^(−D)] 2^(−P) + E[e^(−D)] E[2^(−L′)]` | `rand_chanceBefore_needed` |
+| (L2) chance after a wait | the rate 1 for a later value above `P`, and the rate 2 for any other one | `rand_chanceAfter_needed` |
+| (L3) common shift | averages of `2^(−x) + 4^(−x)` in the place of `2^(−η x)` | `rand_shift_needed` |
+| (L4) later power | only what comes at once counts: the discount is the chance of `D = 0` | `rand_monoLater_needed` |
+| (L4) present power | only the end counts: the discount is 1 | `rand_monoPower_needed` |
+| (L6) no compensation | discounted sums of power: `E[(1 − e^(−D)) P + e^(−D) L′]` | `rand_noComp_needed` |
+| (L7) only the joint law | the product of two discounts, `E[e^(−D)] · E[e^(−2 D)]` | `rand_lawOnly_needed` |
 
 ## 13. Further axioms
 
@@ -664,7 +733,8 @@ a prospect again (`Hierarchy.outlook`), built from the end of the play backwards
   and `R` meet the axioms (`HierAxioms`): the five axioms on prospects for one human alone, the
   four on groups, and those on a move with a random time. (b) It has the values of the published
   note for some numbers `ζ ≥ 1`, `ω_H ≥ 0` and `ξ, η, ω_r, κ > 0`.
-* **`hier_iff_unique`.** Then there is exactly one choice of these six numbers.
+* **`hier_iff_unique`.** Then there is exactly one choice of these six numbers. Which of the axioms
+  can be left out: end of Section 12.
 
 So the whole metric of the published note with `ζ ≥ 1` has a list of axioms none of which names a
 goal, on the domain on which the note defines it, as long as every play ends and each move and each
@@ -803,9 +873,10 @@ then to lose the outcomes that come after `N` does not raise power, and to let t
 
 * For `β < 0` some metrics meet the five axioms of Section 9 and `AxiomSeenLotMean β`, among them
   the capacities of order `α = 1/(1 − β)` [by hand]; it is open whether there are others.
-* The capabilities of `RevealingGoals/` are discounted up to the moment at which the goal is
-  certain, those of the published note up to the last waypoint of the goal. No theorem links the
-  two.
+* A goal in `RevealingGoals/` is a set of courses, and its capability is discounted up to the
+  moment at which the goal is certain. The published note counts paths of waypoints in several
+  rounds, and discounts up to the last waypoint. Section 11 has the goals of the paper as the
+  outcomes of one prospect. No theorem compares the two counts on one play.
 * Any number of outcomes (Section 15): whether the axiom on finite descriptions follows from the
   five axioms, asked of wide prospects; the axioms on groups and on long-term power there, where
   the power of a person may be `∞`; several rounds with infinitely many waypoints.

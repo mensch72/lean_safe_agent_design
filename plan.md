@@ -4918,12 +4918,13 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   `E^ζ` has no counterpart (`ProspectShared.not_bits`, `not_regProspect`). On hierarchies of
   models, with hand-overs and an edge, the same axioms hold exactly for the complete metric of the
   published note, with exactly one choice of its six numbers (`hier_iff_unique`,
-  `HierComplete.lean`). With any number of outcomes the metric is an integral, `(1/ζ) log₂ ∫ m^ζ
-  dv`, and the five axioms with one more, that power is what finite descriptions show, hold exactly
-  for it (`wideAxioms_iff`, `WideForm.lean`). Open: the family between the two on prospects. The
-  goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig 2026) proves a chain from a floor of IP
-  through goal revelation to `KlyubinEmpowerment`, and its Propositions 2 and 3 are test cases for
-  such axioms (`notes/revealing-goals.md`).
+  `HierComplete.lean`); of its twenty conditions three follow from the others, and none of the
+  other seventeen can be left out (`hier_needed`, `HierNeeded.lean`). With any number of outcomes
+  the metric is an integral, `(1/ζ) log₂ ∫ m^ζ dv`, and the five axioms with one more, that power
+  is what finite descriptions show, hold exactly for it (`wideAxioms_iff`, `WideForm.lean`). Open:
+  the family between the two on prospects. The goal-revelation paper (Ruiz-Serra, Gavenčiak and
+  Heitzig 2026) proves a chain from a floor of IP through goal revelation to `KlyubinEmpowerment`,
+  and its Propositions 2 and 3 are test cases for such axioms (`notes/revealing-goals.md`).
 
   *Workflow for characterisations* (provisional, 3 December 2026; modelled on the responsibility
   work, whose prompt log is in private storage; may change). (1) Axioms first: a level's work starts
@@ -5233,7 +5234,11 @@ user's choice among the candidates. Until then a formula appears here only as a 
   (`notes/goal-free.md`, Section 11). The first bridge theorem to the copy is in the trial file
   `Trial/GoalFree/RevealingGame.lean`, which imports it: its closed-loop capacity `empow` is
   `klyubin` of the whole play (`empow_eq_klyubin`), so its chain ends in the metrics of task 3.8 (h)
-  (`game_chain`). Open: a theorem that links its capabilities with the project's GAC.
+  (`game_chain`). Its individual power, for the best way to pursue each goal, is `ζ` times the
+  metric of task 3.8 (h) with random times, for the outcome "which goal is attained, and when this
+  is certain" (`exists_indPower_eq`, `RevealingPower.lean`), so the chain can start from that
+  metric (`power_chain`). Open: a theorem that links its capabilities with the project's GAC for
+  the goals of the EMPO paper.
 
 - 3.12 One list of axioms for the complete weighted metric (added 25 December 2026, on the user's
   question whether the weighted metric of the published note is characterised by formalised axioms;
@@ -5258,7 +5263,9 @@ user's choice among the candidates. Until then a formula appears here only as a 
   over time stand side by side with verdict tables (`Trial/Power/Births*.lean`; the note, Section
   6). Waits with any law, exponential clocks included (`RandTime`): the theorem holds there too,
   again for exactly one choice of the six numbers (`timeMetricAxioms_iff_unique`,
-  `Trial/Power/Rand*.lean`). For SemiMarkov models it gives the four levels in recursive form
+  `Trial/Power/Rand*.lean`); two demands on a move follow from the others there, and the other nine
+  are needed (`Trial/Power/RandNeeded*.lean`). For SemiMarkov models it gives the four levels in
+  recursive form
   (`timeMetricAxioms_semiMarkov`, `SemiMarkovMetric.lean`). Left: landings with infinitely many
   values, recurrence, models that are uncertain among several.
 - 3.13 The pool of candidate axioms (added 25 December 2026, on the user's question; ruling 120).

@@ -5098,6 +5098,19 @@ the long run are stated for every kind of outlook (`GoalFree.Outlook`), and `Com
 the list for one human as an argument; so a further kind of outlook needs no new definitions for
 groups.
 
+**Axioms on the reference of a constrained rule (wave 12, 26 December 2026; rulings 90, 118 and
+119; `notes/constrained-rules.md`, Section 12).** The versions of the reference are characterised
+by axioms on the reference alone, side by side; none is adopted. Defaults for objection: a
+reference is a relation, since the own version can have several solutions; both readings of a
+choice in two steps are stated; a reference may read data of absent actions unless an axiom forbids
+it; "all levels rise by the same number" keeps `L_crit` fixed.
+
+**Which axioms are needed where durations have any law (wave 12, 26 December 2026; plan tasks 3.8
+(h) and 3.12; `notes/goal-free.md`, end of Section 12).** The list for the complete metric on
+hierarchies is counted with (L2) by its clauses: twenty conditions, of which three follow from the
+others, and each of the other seventeen is needed. The theorems keep the longer list, which is
+easier to compare with the one for sure durations.
+
 **Any number of outcomes, without goals (wave 12, 26 December 2026; plan task 3.8 (h);
 `notes/goal-free.md`, Section 15).** `WideProspect` has a measurable space of outcomes with a
 σ-finite volume. Defaults for objection: no plan reaches a set of volume 0 with a positive chance,
