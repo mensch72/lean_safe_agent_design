@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 12:50 UTC)
+## Resume here (26 December 2026, 13:01 UTC)
 
 - **State.** `main` is at merge batch 74 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -34,10 +34,9 @@ step, is in `HISTORY.md`.
   with a brief each on versions that `notes/readings.md` calls open and that make sense (ruling 112;
   private folder `drafts/briefs-2026-12-26/`: the power metrics; the rules of the robot; minds,
   aspirations, coarse and wrong models); and helping well enough: a level for the present goal that
-  is promised and handed on after luck (`notes/proposed-rule.md`, Section 4, "Well enough"; design
-  and five Lean files that compile, in rounds and on hierarchies, in the private folder
-  `drafts/task-satisficing/`; they become `Trial/Rules/Promise*.lean` and `HierPromise.lean` in
-  batch 76).
+  is promised and handed on after luck (`notes/proposed-rule.md`, Section 4, "Well enough"; six Lean
+  files that compile, note and registers, all applied by `b76/apply.py`; private folder
+  `drafts/task-satisficing/`; this is batch 76).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
