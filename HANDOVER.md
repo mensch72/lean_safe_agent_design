@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 05:17 UTC)
+## Resume here (26 December 2026, 05:29 UTC)
 
 - **State.** `main` is at merge batch 59 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -18,22 +18,24 @@ Keep this file current: update it whenever the state changes, and push.
   metrics of channel capacity), 122 (its entropy-regularised version). No question to the user is
   open that holds work up.
 - **Running**, at most three agents at a time: one, AUT (agent `aa9a6319fdc142cef`), which checks
-  the claims of the batches 56 to 59 against the Lean statements, first in the paper draft, then in
-  the notes and registers (private `drafts/audit-12/`). The main session:
-  `Trial/Rules/ProposalWorst.lean` (begun, for batch 60: a third reading of the robot's contribution
-  to harm, for the worst that people may do; the bound on the chance of harm then holds whatever
-  people do), and the paper draft (`drafts/paper-power/`, 82 pages, with the results of batch 59,
-  and `SPLIT.md`, an outline of how the paper could be split). The user is asleep and said at 23:23
-  UTC on 25 December: "go on autonomously until morning"; a short message with the results of the
-  night, the newest PDF of the paper draft and the reading list is to be ready then; after it, one
-  at a time, two decisions (publish the section without goals in the note; one paper or several).
-  The helper sessions A and B are idle. After a usage limit the container is new: the hourly
-  scheduled task "Wave 12 watchdog" starts the main session again; it is to follow the minute of the
-  resets if that moves.
-- **Next, in this order.** (1) Apply the findings of AUT, after a check of each against the Lean
-  statement. (2) The message to the user. (3) Finish `Trial/Rules/ProposalWorst.lean` and its link
-  to the degrees of responsibility in trees where people decide, then merge batch 60 with its rows
-  in the registers. (4) The open points of `notes/proposed-rule.md`, Section 9, and of
+  the claims of the batches 56 to 59 against the Lean statements (private `drafts/audit-12/`). Part
+  1, the paper draft, is done and applied: one claim wrong as told, one too strong, five hypotheses
+  missing in the words, no Lean statement affected; parts 2 to 5 (notes, definitions, registers) are
+  running. The main session: four new files `Trial/Rules/ProposalWorst*.lean` (done, for batch 60: a
+  third reading of the robot's contribution to harm, by what people may do and not by what the robot
+  predicts; the bound on the chance of harm then holds whatever people do, and in the tree in which
+  people decide the sum over a play is a degree of responsibility), their rows in the registers, and
+  the paper draft (`drafts/paper-power/`, 82 pages). The user is asleep and said at 23:23 UTC on 25
+  December: "go on autonomously until morning"; a short message with the results of the night, the
+  newest PDF of the paper draft and the reading list is to be ready then; after it, one at a time,
+  two decisions (publish the section without goals in the note; one paper or several). The helper
+  sessions A and B are idle. After a usage limit the container is new: the hourly scheduled task
+  "Wave 12 watchdog" starts the main session again; it is to follow the minute of the resets if that
+  moves.
+- **Next, in this order.** (1) Merge batch 60 (`ProposalWorst.lean`, `ProposalWorstTree.lean`,
+  `ProposalWorstDegree.lean`, `ProposalWorstRule.lean`) with its rows in the registers. (2) The
+  message to the user. (3) Apply the findings of AUT on the notes, after a check of each against the
+  Lean statement. (4) The open points of `notes/proposed-rule.md`, Section 9, and of
   `notes/goal-free.md`, `notes/weighted-metric.md` and `notes/constrained-rules.md`. (5) Task 6.6:
   the other readings of entities as players.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
