@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 00:59 UTC)
+## Resume here (26 December 2026, 01:19 UTC)
 
 - **State.** `main` is at merge batch 52 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,34 +17,36 @@ Keep this file current: update it whenever the state changes, and push.
   humans, in the reading that the note's metrics are more likely to meet), 121 (the comparison with
   metrics of channel capacity), 122 (its entropy-regularised version). No question to the user is
   open that holds work up.
-- **Running**, at most three agents at a time. REF (a referee's reading of the whole private paper
-  draft: is it true against the Lean statements, is it readable; brief
-  `drafts/briefs-2026-12-24/referee.md`, results in `drafts/audit-10/`) and RUL (axioms on the
-  reference level of a constrained rule; brief `references.md`, results in `drafts/task-refs/`, new
-  files `Trial/Rules/RefAxioms*.lean`), both started at 00:33 UTC on 26 December; IND (which axioms
-  of the complete list without goals can be left out, on prospects and for random times; brief
-  `needed.md`, results in `drafts/task-needed/`, new files `Trial/GoalFree/*Needed.lean` and
-  `Trial/Power/RandNeeded*.lean`), started at 00:56 UTC. The main session has written
-  `tools/closure/` (main checkout, not yet merged): the reading list of a theorem, that is, every
-  definition on which its meaning depends, as one page; for `hier_iff_unique` there are 123. It is
-  for the user's review of the definitions. It has two scripts ready for the private paper draft
-  (the part on hierarchies, a computed example that compares the metrics), to be applied after the
-  referee's corrections. The user is asleep and said at 23:23 UTC on 25 December: "go on
-  autonomously until morning"; a short message with the results of the night, the newest PDF of the
-  paper draft and the reading list is to be ready then. The helper sessions A and B are idle. After
-  a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3) starts
-  the main session again; it is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) The paper draft: the referee's corrections, the part on hierarchies,
-  the example, a new PDF. (2) What RUL and IND deliver, and `tools/closure/`: review, merge (batch
-  53), the paper's sentences on them. (3) Infinitely many outcomes in Lean (by hand in
-  `notes/goal-free.md`, Section 15), and the family between the two metrics on prospects (Section 18
-  there). (4) The open points of `notes/constrained-rules.md` and of `notes/weighted-metric.md`,
-  Section 8. (5) The rest of task 3.10 (b): the capabilities of `RevealingGoals/` against the
-  project's. (6) Task 6.6: the main measure and the forward degrees for all steps at once. Without
-  an owner: task 3.9; the open points of the pool (`notes/axiom-pool.md`, Section 9), of
-  `drafts/task-births/REPORT.md` and of S9A; the points under "What is left" in the notes of the
-  Checkpoints 6 to 9. An objection of the user to a row of `notes/definitions-settled.md` reopens
-  its definition (ruling 117).
+- **Running**, at most three agents at a time. RUL (axioms on the reference level of a constrained
+  rule; brief `drafts/briefs-2026-12-24/references.md`, results in `drafts/task-refs/`, new files
+  `Trial/Rules/RefAxioms*.lean`), started at 00:33 UTC on 26 December; IND (which axioms of the
+  complete list without goals can be left out, on prospects and for random times; brief `needed.md`,
+  results in `drafts/task-needed/`, new files `Trial/GoalFree/*Needed.lean` and
+  `Trial/Power/RandNeeded*.lean`), started at 00:56 UTC; PRF (proofs that a person can read, for the
+  paper; brief `proofs.md`, results in `drafts/paper-proofs/`), started at 01:10 UTC. REF (the
+  referee's reading of the paper draft) has finished: the main theorem stood as printed, several
+  printed axioms and five other statements were wrong in the words, with Lean right; all corrected,
+  report in `drafts/audit-10/`. The main session has revised the draft (57 pages: four lines and an
+  example at the beginning, a picture of a hierarchy, overview tables, related work, a discussion;
+  `drafts/paper-power/`), and has written `tools/closure/` (the reading list of a theorem for the
+  user's review of the definitions) and, in Lean, the axioms without goals for any number of
+  outcomes (`Trial/GoalFree/Wide*.lean`); both are in the main checkout, not yet merged. The user is
+  asleep and said at 23:23 UTC on 25 December: "go on autonomously until morning"; a short message
+  with the results of the night, the newest PDF of the paper draft and the reading list is to be
+  ready then. The helper sessions A and B are idle. After a usage limit the container is new: the
+  hourly scheduled task "Wave 12 watchdog" (minute 3) starts the main session again; it is to follow
+  the minute of the resets if that moves.
+- **Next, in this order.** (1) Batch 53: `Trial/GoalFree/Wide*.lean`, `tools/closure/`, and what RUL
+  and IND deliver after a review; notes, registers, the paper's sentences on them. (2) The paper
+  draft: what PRF delivers, the referee's remaining points on readability (list in
+  `drafts/audit-10/REPORT.md`, part B), a new PDF. (3) The family between the two metrics on
+  prospects (`notes/goal-free.md`, Section 18). (4) The open points of `notes/constrained-rules.md`
+  and of `notes/weighted-metric.md`, Section 8. (5) The rest of task 3.10 (b): the capabilities of
+  `RevealingGoals/` against the project's. (6) Task 6.6: the main measure and the forward degrees
+  for all steps at once. Without an owner: task 3.9; the open points of the pool
+  (`notes/axiom-pool.md`, Section 9), of `drafts/task-births/REPORT.md` and of S9A; the points under
+  "What is left" in the notes of the Checkpoints 6 to 9. An objection of the user to a row of
+  `notes/definitions-settled.md` reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
