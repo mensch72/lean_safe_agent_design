@@ -5098,6 +5098,16 @@ the long run are stated for every kind of outlook (`GoalFree.Outlook`), and `Com
 the list for one human as an argument; so a further kind of outlook needs no new definitions for
 groups.
 
+**The robot's rules on hierarchies of models (wave 12, 26 December 2026; rulings 86, 88 to 92, 118
+and 119; `notes/proposed-rule.md`, Section 8).** The laws of the moves in a hierarchy are those
+under the robot's policy, and the rule gives this policy from the metric. Exactly one policy is
+consistent with the rule of the published note. Defaults for objection: a policy may read the whole
+situation, so the hierarchy is unrolled, with one node for each chain of models; on a hierarchy the
+present goal names the next waypoint to aim at, the overseer has a law of the move for each thing
+they can do, and the cells and harms are sets of situations at the edge. With the robot's own
+present levels, one more sentence picks one of several solutions; several such sentences stand side
+by side, and none is adopted.
+
 **The proposed rule of the robot in one model (wave 12, 26 December 2026; rulings 86, 88 to 92, 118
 and 119; `notes/proposed-rule.md`).** The user's rule is one definition,
 `Constrained.Proposal.Obeys`, on the Round domain; nothing is adopted. Defaults for objection: the
@@ -5133,6 +5143,12 @@ for the count and the only bounded solution for long-term power are theorems. De
 objection: at the cut the count is 1; moves and hand-overs both count as steps; values may be
 infinite; long-term power is asked only where time runs on, a condition on the model alone; the
 behaviour of all agents is part of the model.
+
+**The metrics between empowerment and individual power, for random times (wave 12, 26 December 2026;
+ruling 122; plan task 3.8 (h); `notes/goal-free.md`, Section 15).** Asked of prospects, the axioms
+of the family hold for exactly one metric for each `0 < β ≤ 1`, `ζ ≥ 1`, `r ≥ 0`; for `β = 0` no
+metric on prospects meets them. Default for objection: with infinitely many plans the metric is a
+supremum over the ways to draw one of finitely many of them.
 
 **The same without goals (wave 12, 26 December 2026; plan task 3.8 (h); `notes/goal-free.md`,
 Section 15).** Defaults for objection: at the cut a player has one outcome of volume 1 that surely

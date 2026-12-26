@@ -227,67 +227,93 @@ theorem home_sure {c : HomeAct} (hc : c ∈ [HomeAct.safe, .block, .mute, .risk,
       norm_num
     | done m x => exact Bool.noConfusion (show true = false from hs)
 
-/-- **The user's formula has two solutions in the example.** One takes the safe way with a
-probability above 2/3. The other one blocks the garden door with a probability above 0.86.
+/-- **What the rule answers to a behaviour that seldom blocks the door**: if the robot blocks the
+garden door and switches off the microphone with a probability of at most 1/4 each, the rule answers
+with such a behaviour, and it takes the safe way with a probability above 2/3.
 
-The result is two behaviours that follow the same formula. -/
-theorem home_own_two : ∃ p p', home.Obeys homeB homeOwn p ∧ home.Obeys homeB homeOwn p' ∧
-    2 / 3 < p .start .safe ∧ 86 / 100 < p' .start .block := by
+* `p`, `hp`: a behaviour that gives a law on the menu at every state that is not terminal
+* `h1`, `h2`: the two bounds
+* `p'`, `hp'`: the choice probabilities that the rule gives for the scores of `p`
+
+The result is the two bounds for `p'`, and `P(safe) > 2/3`. -/
+theorem home_low {p p' : HomeSt → HomeAct → ℝ}
+    (hp : ∀ s, homeModel.terminal s = false → p s ∈ lawsOn (homeModel.robotMenu s))
+    (h1 : p .start .block ≤ 1 / 4) (h2 : p .start .mute ≤ 1 / 4)
+    (hp' : ∀ s, homeModel.terminal s = false → ∀ a ∈ homeModel.robotMenu s, p' s a =
+      Real.exp (home.score homeB homeOwn (home.policy p) s a) / ((homeModel.robotMenu s).map
+        fun c => Real.exp (home.score homeB homeOwn (home.policy p) s c)).sum) :
+    p' .start .block ≤ 1 / 4 ∧ p' .start .mute ≤ 1 / 4 ∧ 2 / 3 < p' .start .safe := by
+  obtain ⟨y, z, Z, hy, hy', hz, hz', hZ, e1, e2, e3⟩ := home_answer hp h2 hp'
+  have hx : Real.exp (2 - 10 * max 0 (homeOwn.ref (home.policy p) .start -
+      Real.logb 2 (8 / 7))) < 1 / 3 := by
+    have h3 := (home_ref_bounds hp).2.2 h1
+    have h4 := le_max_right 0 (homeOwn.ref (home.policy p) .start - Real.logb 2 (8 / 7))
+    refine (Real.exp_le_exp.2 (by linarith : _ ≤ -(1 + 1 / 3 : ℝ))).trans_lt ?_
+    have h5 := Real.exp_one_gt_d9
+    have h6 := Real.add_one_le_exp (1 / 3 : ℝ)
+    rw [Real.exp_neg, Real.exp_add, inv_lt_comm₀ (by positivity) (by norm_num)]
+    nlinarith
+  have hx0 := Real.exp_pos (2 - 10 * max 0 (homeOwn.ref (home.policy p) .start -
+    Real.logb 2 (8 / 7)))
+  have hZ0 : 0 < Z := by linarith
+  rw [e1, e2, e3, div_le_iff₀ hZ0, div_le_iff₀ hZ0, lt_div_iff₀ hZ0]
+  refine ⟨?_, ?_, ?_⟩ <;> linarith
+
+/-- **What the rule answers to a behaviour that mostly blocks the door**: if the robot blocks the
+garden door with a probability of at least 17/20 and switches off the microphone with one of at most
+1/4, the rule answers with such a behaviour, and it blocks the door with a probability above 0.86.
+
+* `p`, `p'`, `hp`, `h1`, `h2`, `hp'`: as in `home_low`, with the other bound of `P(block)`
+
+The result is the two bounds for `p'`, and `P(block) > 0.86`. -/
+theorem home_high {p p' : HomeSt → HomeAct → ℝ}
+    (hp : ∀ s, homeModel.terminal s = false → p s ∈ lawsOn (homeModel.robotMenu s))
+    (h1 : 17 / 20 ≤ p .start .block) (h2 : p .start .mute ≤ 1 / 4)
+    (hp' : ∀ s, homeModel.terminal s = false → ∀ a ∈ homeModel.robotMenu s, p' s a =
+      Real.exp (home.score homeB homeOwn (home.policy p) s a) / ((homeModel.robotMenu s).map
+        fun c => Real.exp (home.score homeB homeOwn (home.policy p) s c)).sum) :
+    17 / 20 ≤ p' .start .block ∧ p' .start .mute ≤ 1 / 4 ∧ 86 / 100 < p' .start .block := by
+  obtain ⟨y, z, Z, hy, hy', hz, hz', hZ, e1, e2, e3⟩ := home_answer hp h2 hp'
+  have h3 := (home_ref_bounds hp).2.1 h1
+  rw [max_eq_left (by linarith), mul_zero, sub_zero] at hZ e2
+  have h4 := home_exp.1
+  have hZ0 : 0 < Z := by linarith
+  rw [e2, e3, le_div_iff₀ hZ0, div_le_iff₀ hZ0, lt_div_iff₀ hZ0]
+  refine ⟨?_, ?_, ?_⟩ <;> linarith
+
+/-- **The formula has a solution in each of two sets of behaviours.**
+
+The result is a behaviour that follows the formula and blocks the garden door with a probability of
+at most 1/4, and one that does so with a probability of at least 17/20. Both switch off the
+microphone with a probability of at most 1/4. -/
+theorem home_own_sets : ∃ p p', home.Obeys homeB homeOwn p ∧ home.Obeys homeB homeOwn p' ∧
+    (p .start .block ≤ 1 / 4 ∧ p .start .mute ≤ 1 / 4) ∧
+    (17 / 20 ≤ p' .start .block ∧ p' .start .mute ≤ 1 / 4) := by
   have hv : homeOwn.ContIn home :=
     measures_cont home_ok (paperLP_cont (by norm_num) (by norm_num) 1 (by norm_num) 1) rfl
       (by norm_num) rfl rfl (Or.inl rfl)
   have hb : Continuous homeB.power := continuous_const
   obtain ⟨⟨c1, c2⟩, -⟩ := home_sets (1 / 4) (1 / 4)
   obtain ⟨-, c3, c4⟩ := home_sets (17 / 20) (1 / 4)
-  -- the bounds of the answer in each of the two sets
-  have low : ∀ p p' : HomeSt → HomeAct → ℝ,
-      (∀ s, homeModel.terminal s = false → p s ∈ lawsOn (homeModel.robotMenu s)) →
-      p .start .block ≤ 1 / 4 → p .start .mute ≤ 1 / 4 → (∀ s, homeModel.terminal s = false →
-        ∀ a ∈ homeModel.robotMenu s, p' s a =
-          Real.exp (home.score homeB homeOwn (home.policy p) s a) / ((homeModel.robotMenu s).map
-            fun c => Real.exp (home.score homeB homeOwn (home.policy p) s c)).sum) →
-      p' .start .block ≤ 1 / 4 ∧ p' .start .mute ≤ 1 / 4 ∧ 2 / 3 < p' .start .safe := by
-    intro p p' hp h1 h2 hp'
-    obtain ⟨y, z, Z, hy, hy', hz, hz', hZ, e1, e2, e3⟩ := home_answer hp h2 hp'
-    have hx : Real.exp (2 - 10 * max 0 (homeOwn.ref (home.policy p) .start -
-        Real.logb 2 (8 / 7))) < 1 / 3 := by
-      have h3 := (home_ref_bounds hp).2.2 h1
-      have h4 := le_max_right 0 (homeOwn.ref (home.policy p) .start - Real.logb 2 (8 / 7))
-      refine (Real.exp_le_exp.2 (by linarith : _ ≤ -(1 + 1 / 3 : ℝ))).trans_lt ?_
-      have h5 := Real.exp_one_gt_d9
-      have h6 := Real.add_one_le_exp (1 / 3 : ℝ)
-      rw [Real.exp_neg, Real.exp_add, inv_lt_comm₀ (by positivity) (by norm_num)]
-      nlinarith
-    have hx0 := Real.exp_pos (2 - 10 * max 0 (homeOwn.ref (home.policy p) .start -
-      Real.logb 2 (8 / 7)))
-    have hZ0 : 0 < Z := by linarith
-    rw [e1, e2, e3, div_le_iff₀ hZ0, div_le_iff₀ hZ0, lt_div_iff₀ hZ0]
-    refine ⟨?_, ?_, ?_⟩ <;> linarith
-  have high : ∀ p p' : HomeSt → HomeAct → ℝ,
-      (∀ s, homeModel.terminal s = false → p s ∈ lawsOn (homeModel.robotMenu s)) →
-      17 / 20 ≤ p .start .block → p .start .mute ≤ 1 / 4 → (∀ s, homeModel.terminal s = false →
-        ∀ a ∈ homeModel.robotMenu s, p' s a =
-          Real.exp (home.score homeB homeOwn (home.policy p) s a) / ((homeModel.robotMenu s).map
-            fun c => Real.exp (home.score homeB homeOwn (home.policy p) s c)).sum) →
-      17 / 20 ≤ p' .start .block ∧ p' .start .mute ≤ 1 / 4 ∧ 86 / 100 < p' .start .block := by
-    intro p p' hp h1 h2 hp'
-    obtain ⟨y, z, Z, hy, hy', hz, hz', hZ, e1, e2, e3⟩ := home_answer hp h2 hp'
-    have h3 := (home_ref_bounds hp).2.1 h1
-    rw [max_eq_left (by linarith), mul_zero, sub_zero] at hZ e2
-    have h4 := home_exp.1
-    have hZ0 : 0 < Z := by linarith
-    rw [e2, e3, le_div_iff₀ hZ0, div_le_iff₀ hZ0, lt_div_iff₀ hZ0]
-    refine ⟨?_, ?_, ?_⟩ <;> linarith
   obtain ⟨p, hp, op⟩ := obeys_exists_in home_ok hb hv c1 c2
     (p₀ := fun s a => if a = (if s = .start then .safe else .rest) then 1 else 0)
     ⟨by norm_num, by norm_num⟩ (home_sure (by decide)) fun p hp hl p' hp' =>
-      ⟨(low p p' hl hp.1 hp.2 hp').1, (low p p' hl hp.1 hp.2 hp').2.1⟩
+      ⟨(home_low hl hp.1 hp.2 hp').1, (home_low hl hp.1 hp.2 hp').2.1⟩
   obtain ⟨p', hp', op'⟩ := obeys_exists_in home_ok hb hv c3 c4
     (p₀ := fun s a => if a = (if s = .start then .block else .rest) then 1 else 0)
     ⟨by norm_num, by norm_num⟩ (home_sure (by decide)) fun p hp hl p' hp' =>
-      ⟨(high p p' hl hp.1 hp.2 hp').1, (high p p' hl hp.1 hp.2 hp').2.1⟩
+      ⟨(home_high hl hp.1 hp.2 hp').1, (home_high hl hp.1 hp.2 hp').2.1⟩
+  exact ⟨p, p', op, op', hp, hp'⟩
+
+/-- **The user's formula has two solutions in the example.** One takes the safe way with a
+probability above 2/3. The other one blocks the garden door with a probability above 0.86.
+
+The result is two behaviours that follow the same formula. -/
+theorem home_own_two : ∃ p p', home.Obeys homeB homeOwn p ∧ home.Obeys homeB homeOwn p' ∧
+    2 / 3 < p .start .safe ∧ 86 / 100 < p' .start .block := by
+  obtain ⟨p, p', op, op', hp, hp'⟩ := home_own_sets
   exact ⟨p, p', op, op',
-    (low p p (fun s hs => (op s hs).1) hp.1 hp.2 fun s hs => (op s hs).2).2.2,
-    (high p' p' (fun s hs => (op' s hs).1) hp'.1 hp'.2 fun s hs => (op' s hs).2).2.2⟩
+    (home_low (fun s hs => (op s hs).1) hp.1 hp.2 fun s hs => (op s hs).2).2.2,
+    (home_high (fun s hs => (op' s hs).1) hp'.1 hp'.2 fun s hs => (op' s hs).2).2.2⟩
 
 end SafeAgents.Constrained

@@ -2,8 +2,9 @@
 
 Written 26 December 2026 (wave 12). Sources: rulings 86, 88 to 92, 118 and 119 of `DECISIONS.md`.
 Files: `Trial/Rules/Proposal*.lean`, namespace `SafeAgents.Constrained`; the header of
-`Proposal.lean` says what is where. Nothing here is adopted. Versions stand side by side; the note
-does not recommend one (ruling 119).
+`Proposal.lean` says what is where. For Section 8: `Trial/Rules/StepRule.lean`,
+`Trial/Rules/Hier*.lean` and `Trial/Power/HierUnder.lean`. Nothing here is adopted. Versions stand
+side by side; the note does not recommend one (ruling 119).
 Tags: **[Lean]** proved in Lean with the standard axioms and no `sorry`; **[by hand]**;
 **[numerically]** computed in floating point; **[open]**.
 
@@ -100,6 +101,13 @@ values `L(s)` and `M(s)`. They read the present choice, so then the formula is a
   version that is continuous in the behaviour (`obeys_exists` **[Lean]**; by Brouwer's fixed-point
   theorem). There can be several: Section 7 has an example with two (`home_own_two` **[Lean]**).
 
+**Which solution is meant.** With the own values one more sentence makes the rule definite: at every
+state, among the choices that solve the equation there with the same later choices, take the one
+with the greatest `L(s)`, and among those the one with the least `M(s)`. Exactly one behaviour is
+left (`own_picked_exactly_one` **[Lean]**). The same holds for other orders, for example the least
+`M(s)` first, or the least `L(s)` first (`Pick`, `picks_ok`, `picked_exactly_one` **[Lean]**). The
+comparison is made state by state, with the later choices given; whole plays are not compared.
+
 **Contributions to harm are degrees of responsibility.** The library `Responsibility/` has five
 measures, the variants 0 to 4, of how responsible somebody is for what happened in a play. They are
 defined in decision trees. In the tree of a play the robot decides at each state, then chance picks
@@ -186,15 +194,75 @@ two solutions (`home_own_two` **[Lean]**). In one the robot takes `safe` with pr
 (0.84 **[numerically]**). In the other one it blocks the garden door with probability above 0.86
 (0.87). There the long-term power `L(s)` is low already, because the robot is about to block the
 door; and compared with this low value, blocking the door loses nothing. A third solution lies
-between them, with `block` at 0.52 **[numerically]**.
+between them, with `block` at 0.52 **[numerically]**. In no solution does the robot switch off the
+microphone with probability above 1/4 (`home_mute_le` **[Lean]**).
 
-## 8. Open, and for review
+The sentence of Section 6 picks one of them. With the greatest `L(s)` it is a solution in which the
+robot takes `safe` with probability above 2/3. With the least `L(s)` instead it is one in which the
+robot blocks the garden door with probability above 0.86 (`home_pick` **[Lean]**).
+
+## 8. The rule on a hierarchy of models
+
+Sections 3 to 7 are about finitely many states in rounds. The published note computes its metric on
+a hierarchy of models with several levels: a move takes a random time, and a finer model can take
+over from a coarser one (`notes/weighted-metric.md`, Section 1). This section is about the robot's
+rules there.
+
+**The policy inside the model.** In the note the laws of the moves are those under the robot's
+policy `π_r`. The policy comes from the metric, and the metric is computed under the policy. So the
+first question is whether exactly one policy fits. A policy may read the whole *situation*: the
+state of the finest model and the chain of the models above it. A model alone does not know this
+chain. So the hierarchy is unrolled: each node is named together with the chain above it, and its
+laws are the means over the robot's action, with the weights that the policy gives in this situation
+(`Hierarchy.under`). The result is again a hierarchy, so the metric and its axioms apply to it as
+they are. If the policy reads the state of the finest model only and is already inside the given
+laws, the quantities are the old ones (`OpenHier.V_given`, `.VL_given`, `.consistent_given`
+**[Lean]**).
+
+* **The note's rule**, `π_r(a|s) ∝ 2^(β_r Q_r(s,a))`. Exactly one policy is consistent with it, up
+  to situations where the robot has no choice (`OpenHier.consistent_exactly_one` **[Lean]**). There
+  may be infinitely many states, models and chains of models; the menus, the lists of waypoints and
+  the laws of the moves are finite. The reason is that `Q_r(s,a)` reads later choices only
+  (`OpenHier.Q_congr`).
+* **The variant whose value of an action counts how long the action lasts**
+  (`Hierarchy.metricPiMove`). While an action lasts the power of all now counts, `P(s)`, and this
+  depends on the present choice. Some policy follows this rule, and exactly one has in every
+  situation the greatest `P(s)` among the choices that solve the rule there with the same later
+  choices (`OpenHier.moveRule_picked` **[Lean]**). Whether there can be several solutions is
+  **[open]**.
+
+**The formula of Section 2 on a hierarchy** (`HierProposal`). Its parts are read as follows.
+
+| part | on a hierarchy |
+|---|---|
+| `Q(s,a)` | for each type of the principal there is a law of the durations and landings of the moves, a gain on landing, and a utility at the edge; gains are discounted at one rate over the durations; then the mean under the belief of the present situation |
+| `G(s,a)` | the present goal names in each situation the next waypoint to aim at; the discounted chance that all of them are attained until the goal is met, a product of the chances `q_h` of the note |
+| `E[L(s') ∣ s,a]` | the value `Q_r(s,a)` of the action in the note, the level that belongs to the mean of `V_L` over the landings |
+| `E[M(s') ∣ s,a]` | the mean over the move of `M`; for `M` there is a law of the move for each thing that the overseer can do, and the cells are sets of situations at the edge |
+| `ρ(s,a)` | the two readings of Section 5, with harmful situations at the edge |
+
+* If `r` and `m` read later choices only, exactly one policy follows the rule
+  (`HierProposal.obeys_exactly_one` **[Lean]**).
+* With the own values `r = L(s)` and `m = M(s)` some policy follows it, and the sentence of Section
+  6 leaves exactly one (`HierProposal.own_picked` **[Lean]**).
+
+Both rest on one theorem on soft rules that are computed state by state, on any set of states with a
+rank that falls at every step (`StepRule.exactly_one`, `StepRule.picked_exactly_one` **[Lean]**). At
+one state only the law on the menu is unknown. So Brouwer's theorem is needed in finite dimension
+only, also if there are infinitely many states.
+
+## 9. Open, and for review
 
 * **[open]** Which version of `r`, `m` and `ρ`, and which strengths: nothing is chosen.
 * **[open]** Humans as agents whose behaviour is not known. In the tree of a play their choices
   would be decisions, and the variants 1 to 4 can then differ.
-* **[open]** With the own values: what picks one of several solutions.
-* **[open]** Several principals or overseers, plays without an end, and time that is not in rounds.
+* **[open]** With the own values: which sentence is to pick one of several solutions. Several
+  sentences do (Section 6); none is chosen.
+* **[open]** Several principals or overseers, and plays without an end.
+* **[open]** On a hierarchy (Section 8): the bounds and the link to the degrees of responsibility of
+  Section 6; and that the rule in rounds is the case of one model whose moves take one round.
 * The belief is a function of the state. That it follows Bayes' rule is not demanded in Lean.
 * For review: the data (`Proposal`, `Proposal.Ok`), each quantity of Section 4, the floor `ε`, the
-  tree of a play, "keeps everything" (`Proposal.KeepsAll`), and the example.
+  tree of a play, "keeps everything" (`Proposal.KeepsAll`), the example, the way to pick a solution
+  (`Pick`, `Proposal.Picked`, `StepRule.Picked`), the unrolled hierarchy (`Hierarchy.under`,
+  `OpenHier`), and the data on a hierarchy (`HierProposal`).

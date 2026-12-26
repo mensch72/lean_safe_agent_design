@@ -662,13 +662,48 @@ The reason: to fail with the chance 1/2 costs at least what the choice between t
 worth, compared with the one of volume 2 (`half_loss`). To fail so `n` times in a row costs `n`
 times as much, without bound. But a fair lot one of whose two results is a prospect that almost
 surely fails keeps what the other result is worth, whatever happens in the first one. So the scale
-of the mean is bounded below, and the scale of bits is not. For the family of Section 9 the chance
-`p` costs `κ log₂ (1/p)` with the price `κ = ζ − 1 + 1/β` [by hand], in units in which `β = 1` gives
-`ζ I_h`; it grows without bound for `β → 0`.
+of the mean is bounded below, and the scale of bits is not.
 
 A remark on the word *fail*. If a failure is itself an outcome that the person sees, then it is an
 outcome in the list, with its volume, and all of this is a situation. Here it is not: nothing in the
 prospect says what happens then.
+
+**The family on prospects** (`ProspectsFamily*.lean`, `ProspectsAgree.lean`). Ask of prospects what
+Section 9 asks of the family on situations: the first four axioms, that what no plan can bring about
+does not matter, and that over a choice the numbers of options add up (`ProspectOptionAxioms`).
+
+* **`prospectOptionAxioms_iff`.** They hold exactly for `prospectFamily β ζ r` with `0 < β ≤ 1`,
+  `ζ ≥ 1` and `r ≥ 0`, and the metric determines the three numbers
+  (`prospectOptionAxioms_existsUnique`). For `β = 1` it is `ζ I_h`. For `β < 1`, with
+  `z = 1 + (ζ − 1) β` and `s = β ζ r / z`,
+
+  `2^(β X) = sup_p ∑_y v_y^(1−z) (∑_a p_a q_a(y)^(z/(1−β)))^(1−β)`,
+  `q_a(y) = ∫ e^(−s t) dμ_{a,y}(t)`.
+* **`ProspectOptionAxioms.exists_iff`.** So a metric on situations has an extension that meets this
+  list iff it belongs to the family and `β > 0`; and there is only one. That to draw a lot is no
+  gain on average need not be asked; it follows (`ProspectOptionAxioms.lotNoGain`).
+* **What failing and waiting cost** (`ProspectsFamilyLoss.lean`). The chance `p` costs
+  `κ log₂ (1/p)` with the price `κ = ζ − 1 + 1/β` of Section 9 (`prospectFamily_thin`). One outcome
+  of volume 1 after a random wait `D` is worth `κ log₂ E[e^(−(ζ r / κ) D)]` (`prospectFamily_wait`),
+  and a fixed wait `d` costs `ζ r d / ln 2`, whatever `β` is.
+* **`prospectFamily_mono`, `tendsto_prospectFamily_one`.** The metric does not fall if `β` grows,
+  and tends to `ζ I_h` for `β → 1`.
+* **`prospect_people_family_iff`, `prospect_complete_family_iff`.** With this list for one human
+  alone the axioms on groups and on long-term power hold exactly for the power of all and the
+  complete metric with `prospectFamily β ζ r` in the place of the individual power.
+* **What cannot be left out** (`ProspectsFamilyNeeded.lean`). For each axiom but `AxiomSeenLot`
+  there is a metric that meets the other five and not this one: `ζ I_h` with `0 < ζ < 1`
+  (`AxiomUnsteered`), the same for `ζ ≥ 1` with the other weight of times of Section 12
+  (`AxiomMorePlans`), a metric of the family plus 1 (`AxiomOneAfterOther`), twice such a metric
+  (`AxiomOptionsAdd`), and `log₂` of the total volume of the outcomes (`AxiomOutOfReach`).
+
+*Why no other metric.* Take a prospect `n` times. Split its outcomes by slots of time
+(`ProspectShared.le_slots`, `.slots_le`), keep finitely many plans, which are as good as all of them
+up to a factor 2 in the chances (`exists_net`), and make a failure an outcome of its own. This gives
+a situation, and it changes the metric by at most a constant and a multiple of `log n`. So two
+metrics with this list that agree on situations agree on prospects with bounded times
+(`ProspectOptionAxioms.eq_of_bounded`). For all others let what comes late be lost, or come earlier
+(`ProspectOptionAxioms.eq_family`).
 
 **Several rounds** (`ProspectsRounds.lean`). In a play over finitely many rounds (`Journey`) each
 round is a prospect, whose outcomes are the waypoints that can come next. The count of the play is
@@ -943,8 +978,7 @@ then to lose the outcomes that come after `N` does not raise power, and to let t
 * Any number of outcomes (Section 15): the axioms on groups and on long-term power there, where the
   power of a person may be `∞`; several rounds with infinitely many waypoints; whether a weaker
   axiom than the one on finite descriptions suffices on prospects that are not bounded.
-* The metrics of the family with `0 < β < 1` on prospects: their formula [by hand] and whether the
-  axioms of Section 9 leave any other metric there.
+* Whether `AxiomSeenLot` follows from the other five axioms of `ProspectOptionAxioms` on prospects.
 * In Section 15 a plan names for each waypoint one plan of what comes after it, not one for each
   moment at which the waypoint may be reached. The published note's count would be the same [by
   hand], since the best continuation for a given course does not depend on the moment.

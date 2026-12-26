@@ -4928,7 +4928,9 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   densities are bounded, the five axioms suffice if finitely many outcomes give a real number
   (`bounded_iff`, `WideIff.lean`), and neither condition on volume and densities can be dropped
   (`WideBeyond.lean`). On situations there are also metrics that take a mean of an order below 0
-  after a seen lot (`lowPower_axioms`). Open: the family between the two on prospects.
+  after a seen lot (`lowPower_axioms`). For prospects the family between the two has a list of its
+  own, for exactly one choice of its three numbers (`prospectOptionAxioms_existsUnique`,
+  `ProspectsFamilyIff.lean`).
   The goal-revelation paper (Ruiz-Serra, Gavenčiak and
   Heitzig 2026) proves a chain from a floor of IP through goal revelation to `KlyubinEmpowerment`,
   and its Propositions 2 and 3 are test cases for such axioms (`notes/revealing-goals.md`).
