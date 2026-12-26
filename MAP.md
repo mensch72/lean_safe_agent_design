@@ -3,7 +3,7 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 828 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 829 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 51 topics. The mark in front of a module:
 
@@ -12,7 +12,7 @@ The modules stand under 51 topics. The mark in front of a module:
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
   * **version**, 259: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 89: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 119: which axioms a given metric or rule meets, without a characterisation
+  * **verdicts**, 120: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 118: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
   * **example**, 89: worked numbers, or a test that a definition can be computed
   * **tools**, 152: lemmas and constructions that other files use
@@ -24,7 +24,7 @@ The modules stand under 51 topics. The mark in front of a module:
 |---|---|---|---|---|
 | **The metric of the published note** | | | | |
 | [One model out of a hierarchy, and its count](#one-model-out-of-a-hierarchy-and-its-count) | How is the metric computed from a hierarchy of models that refine each other? |  | 15 | 6 |
-| [Axioms on the count of one person](#axioms-on-the-count-of-one-person) | Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints? |  | 15 | 32 |
+| [Axioms on the count of one person](#axioms-on-the-count-of-one-person) | Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints? |  | 15 | 33 |
 | [Axioms on the power of all and on long-term power](#axioms-on-the-power-of-all-and-on-long-term-power) | Which axioms force the aggregate over people with their numbers, and the discounted sum over time? |  | 14 | 27 |
 | [One list of axioms for the whole metric](#one-list-of-axioms-for-the-whole-metric) | Do the axioms leave exactly the metric of the note, with exactly one choice of its six numbers? | 1 | 6 | 7 |
 | [Plays that may never end](#plays-that-may-never-end) | What is the metric where situations can recur? | 1 | 8 | 7 |
@@ -171,6 +171,7 @@ Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints?
 | version | [`Power/WholeCountMean`](Trial/Power/WholeCountMean.lean) | The rival count that averages over a random wait (one axiom replaced: how a random wait is read) |
 | verdicts | [`Power/VersionsKindTimeVerdicts`](Trial/Power/VersionsKindTimeVerdicts.lean) | A count that reads kinds and durations: verdicts on the two lists of axioms (a factor per event and split waits exclude each other; special cases and examples) |
 | verdicts | [`Power/VersionsLikenessAxioms`](Trial/Power/VersionsLikenessAxioms.lean) | Which axioms on the count remain if goals that are alike add less (which axioms the count of VersionsLikeness meets if all goals are alike) |
+| verdicts | [`Power/VersionsLikenessPartly`](Trial/Power/VersionsLikenessPartly.lean) | Goals that are partly alike: when each axiom on the count holds (goals that are partly alike: for which shares each axiom on the count holds) |
 | needed | [`Power/RandNeeded`](Trial/Power/RandNeeded.lean) | Axioms on a move with random time: cutting a wait and monotony do not follow from others (also tools for the two files that follow it (RandNeededRules, RandNeededChance)) |
 | needed | [`Power/RandNeededChance`](Trial/Power/RandNeededChance.lean) | Axioms on a move with random time: the clauses on chance around a wait are needed |
 | needed | [`Power/RandNeededCountHier`](Trial/Power/RandNeededCountHier.lean) | Nothing can be left out of the shorter list for durations with any law (final theorem on the independence of the 25 conditions, for metrics on hierarchies) |
@@ -2506,4 +2507,4 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `cutErase` (`SafeAgents/Power/EndlessCut`) | `withoutPlans` (`Trial/Rules/VersionsPlansBook`) | the same words for different types |
 | `goalContribution` (`SafeAgents/Power/IPPointwiseGen`) | `goalContributionReal` (`Trial/Power/TrajCountReal`) | whole and real exponents |
 | `listPowSum` (`SafeAgents/Power/IPPointwise`) | `Steerability.attCount` (`SafeAgents/Steer/Strategic`), `Steerability.fleetCount` (`SafeAgents/Steer/Strategic`) | the same sum for different quantities; whole exponents in the last one |
-| `players` (`SafeAgents/Models/Basics`) | `GoalFree.pairs` (`Trial/GoalFree/NoLotsTypes`) | the same words for different types |
+| `players` (`SafeAgents/Models/Basics`) | `GoalFree.pairs` (`Trial/GoalFree/NoLotsTypes`), `Likeness.others` (`Trial/Power/VersionsLikenessPartly`) | the same words for different types |
