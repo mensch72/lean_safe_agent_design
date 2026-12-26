@@ -229,8 +229,27 @@ it is never above it, and never below 1 plus the term of one goal (`likeCount_eq
 `likeCount_bounds`). If all goals are alike, only the best one counts, and of nine axioms exactly
 five hold: end of play, only the product of weight and volume is read, longer wait, some wait, and
 the unit (`bestCount_iff`). Another formula weights each goal by its part in what all goals like it
-add; it can fall when a goal is added, in an example from 2 to 11/6 (`ratioCount_falls`). Open:
-which axioms hold where goals are only partly alike.
+add; it can fall when a goal is added, in an example from 2 to 11/6 (`ratioCount_falls`).
+
+*Goals that are partly alike* **[Lean]** (`Trial/Power/VersionsLikenessPartly.lean`). Five of the
+nine axioms hold for all shares: end of play, only the product of weight and volume is read, longer
+wait, some wait, and the unit. Each of the others holds exactly under a condition on the shares. The
+shares are given, and each axiom is asked for all data (chances, times, volumes, counts after the
+goals):
+
+| Axiom | holds exactly if |
+|---|---|
+| goals are counted one by one (`Likeness.oneByOne_iff`) | the goal shares no feature with the others |
+| a larger chance counts more (`Likeness.likelier_iff`); laws that count alike may be exchanged (`Likeness.exchange_iff`) | the goal has a feature that none of the others has |
+| a state split in two counts the same, beside any other goals (`Likeness.split_iff`) | the two halves share no feature, and the shares of the state are the mixture of theirs, weighted by volume |
+| a goal is a path (`Likeness.path_iff`) | the paths through a goal are as alike as the goals after it are, and share no feature with this goal; the other goals share no feature with this goal and with these paths |
+
+(That a larger chance counts more is no tenth axiom: in the present list it follows from the
+others.) The conditions are nested: where a goal is a path it is also counted one by one, and then
+the two axioms on chances hold (`Likeness.oneByOne_of_path`, `.chances_of_oneByOne`). For these two
+it is enough that each goal has something of its own, however much else it shares. A path may be
+given the products of the shares of its steps. Then a goal is a path exactly if the first goal
+shares no feature with the others (`Likeness.path_steps`).
 
 ## 4. The axioms on the power of one player
 
@@ -754,8 +773,6 @@ the same questions for the rule there.
   limits.
 * Where plays may go on for ever: which of several consistent policies the robot's rule is to mean,
   and what the robot is to do where there is none (Section 7.1).
-* Goals that are only partly alike: which axioms on the count hold; and how to share a term among
-  features if a goal is read as a whole path (Section 3).
 * Births and deaths, beyond Section 6: at one moment and over time, lists of axioms leave exactly
   one version each, and over time they do so for every metric of one moment in which a common gain
   counts in full, and for a critical level if `η = ξ`. For a critical level and `η ≠ ξ` there are no

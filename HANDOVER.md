@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 22:00 UTC)
+## Resume here (26 December 2026, 22:04 UTC)
 
-- **State.** `main` is at merge batch 81 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 82 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -22,13 +22,12 @@ step, is in `HISTORY.md`.
   definitions say" is that of batch 80. The user got a complete message at 19:35 UTC. The user's
   ruling 123 (26 December): "only ask me decisions that cause lock ins. remember, we don't settle on
   any candidates, just characterize them and might recommend some in papers".
-- **Next, in this order.** (1) The two open statements of `notes/readings.md`: goals that are only
-  partly alike (answered in Lean, not yet merged, batch 82:
-  `Trial/Power/VersionsLikenessPartly.lean` says for each axiom on the count for which shares it
-  holds); the capacities of all orders as the metrics that are left with any scale after a seen lot
-  (on paper, not in Lean). (2) The private paper draft (93 pages): a short passage on plays without
-  end, and which passages move to an appendix. (3) The open points of `notes/proposed-rule.md`,
-  Section 10, and of `notes/weighted-metric.md`, Section 8.
+- **Next, in this order.** (1) The last open statement of `notes/readings.md`: the capacities of all
+  orders as the metrics that are left with any scale after a seen lot (on paper in the private
+  folder `drafts/task-versions-d/`, not in Lean). (2) The generated files after batch 82 and the
+  private site. (3) The private paper draft (93 pages): a short passage on plays without end, and
+  which passages move to an appendix. (4) The open points of `notes/proposed-rule.md`, Section 10,
+  and of `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -58,7 +57,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 81 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 82 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -150,6 +149,17 @@ step, is in `HISTORY.md`.
   (`OneHumanWorld`, `VersionsManyWorld.lean`). This answers one of the three open statements of
   `notes/readings.md` (145 of 170 entries have their other version in Lean, 12 a part of it; 2
   statements are open); `notes/weighted-metric.md`, Section 7.1.
+- **Merge batch 82 (26 December, GATE-OK at 22:04 UTC): goals that are partly alike.**
+  `Trial/Power/VersionsLikenessPartly.lean`: goals have shares in features, and in each feature only
+  the goal counts that adds most there. Five of the nine axioms on the count hold for all shares.
+  Each of the others holds exactly under a condition on the shares: goals are counted one by one if
+  they share no feature (`Likeness.oneByOne_iff`); laws that count alike may be exchanged, and a
+  larger chance counts more, if the goal has a feature of its own (`.exchange_iff`,
+  `.likelier_iff`); a state may be split in two if its halves share no feature and its shares are
+  the mixture of theirs (`.split_iff`); and a goal is a path if the paths through it are as alike as
+  the goals after it and unlike everything else in the list (`.path_iff`). The conditions are
+  nested. This answers another open statement of `notes/readings.md`; one is left.
+  `notes/weighted-metric.md`, Section 3.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

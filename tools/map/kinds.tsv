@@ -611,6 +611,7 @@ Trial/Power/VersionsKindTimeTree	tools		test trees for VersionsKindTimeTests
 Trial/Power/VersionsKindTimeVerdicts	verdicts		a factor per event and split waits exclude each other; special cases and examples
 Trial/Power/VersionsLikeness	version		goals that are alike add less
 Trial/Power/VersionsLikenessAxioms	verdicts		which axioms the count of VersionsLikeness meets if all goals are alike
+Trial/Power/VersionsLikenessPartly	verdicts		goals that are partly alike: for which shares each axiom on the count holds
 Trial/Power/VersionsNoCompensation	version		long-term power without the axiom on compensation
 Trial/Power/VersionsNoCompensationUnit	version		the same with a free unit
 Trial/Power/VersionsOwnNumbers	version		own numbers in each situation

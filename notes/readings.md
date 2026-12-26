@@ -16,7 +16,7 @@ How to read an entry:
 * *In Lean* says where that version is or what is known about it (145 entries); *in Lean, in part*,
   that only a part or a special case is there (12); *not in Lean*, that it is missing (2). The other
   11 entries have a remark or nothing.
-* *Open* (2 entries) names a statement or an example that is **not in Lean**: what one would expect,
+* *Open* (1 entry) names a statement or an example that is **not in Lean**: what one would expect,
   or what would be worth knowing. Such statements are checked by hand at best.
 * *Definitions* are the Lean names, without the prefix `SafeAgents.`, with their files. Fields and
   instances without a name of their own are left out.
@@ -539,11 +539,14 @@ waypoints there are.
   how alike two goals are.
 * *In Lean:* If each goal has shares in features, and for each feature only the goal counts that
   adds most there, the count is the present one where no two goals share a feature, and never above
-  it. If all goals are alike only the best one counts, and five of the nine axioms hold.
-  `WholeCount.timeExcept_separate` (`Trial/Power/RandNeededCountRivals.lean`);
-  `likeCount_eq_timeCount`, `likeCount_bounds` (`Trial/Power/VersionsLikeness.lean`);
-  `bestCount_iff` (`Trial/Power/VersionsLikenessAxioms.lean`).
-* *Open:* Which axioms hold if goals are only partly alike.
+  it. Five of the nine axioms hold for all shares, and no others if all goals are alike; then only
+  the best goal counts. Each of the others holds exactly under a condition on the shares: a goal is
+  counted one by one if it shares no feature with the others, and for the axiom on chances it is
+  enough that it has a feature of its own. `WholeCount.timeExcept_separate`
+  (`Trial/Power/RandNeededCountRivals.lean`); `likeCount_eq_timeCount`, `likeCount_bounds`
+  (`Trial/Power/VersionsLikeness.lean`); `bestCount_iff`
+  (`Trial/Power/VersionsLikenessAxioms.lean`); `Likeness.oneByOne_iff`, `Likeness.path_iff`
+  (`Trial/Power/VersionsLikenessPartly.lean`).
 * *Definitions:* `TimeCountAxioms` (`SafeAgents/Power/RandCount.lean`).
 
 **A goal is a path.** What can be brought about after a waypoint may be listed as if it came next:

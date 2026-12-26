@@ -553,6 +553,7 @@ import Trial.Power.VersionsKindTimeTree
 import Trial.Power.VersionsKindTimeVerdicts
 import Trial.Power.VersionsLikeness
 import Trial.Power.VersionsLikenessAxioms
+import Trial.Power.VersionsLikenessPartly
 import Trial.Power.VersionsNoCompensation
 import Trial.Power.VersionsNoCompensationUnit
 import Trial.Power.VersionsOwnNumbers
