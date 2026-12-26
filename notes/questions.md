@@ -46,7 +46,7 @@ short paper. DC = dynamic-consistency note (CC = its script). DD = design docume
 of sources are those of the reports; only the lines named in Section 6.2 were opened again for this
 list.
 
-**Already decided by the user** (framework `HANDOVER.md`, Section 4; not asked again): repository
+**Already decided by the user** (framework `HISTORY.md`, Section 4; not asked again): repository
 details and licence; no continuous integration; pull requests only at checkpoints; reach-type and
 waypoint-sequence goals from the start; the rank law; the ambiguity agent as an ordinary mover;
 goal weights as a general function into the field. Where a question below touches one of these,
@@ -2050,7 +2050,7 @@ NM:476–478, 584–585 (places as in lit-namdp-D8); `code/empo_tree.py:106–10
   paper's appendix (E1 to E4, E8). They read as the reports say.
 - Read in `plan.md`: Sections 6, 7.2 to 7.4, 8.6, 9.6 and 10, for the stages, the freezing
   points and the questions the plan already holds.
-- Read: Section 4 of the framework's `HANDOVER.md` (the user's later decisions), the design
+- Read: Section 4 of the framework's `HISTORY.md` (the user's later decisions), the design
   brief, the trial-upgrade report and the report on the Lake experiments.
 - All other source lines are those of the reports and their verifications.
 

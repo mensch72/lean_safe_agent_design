@@ -18,7 +18,7 @@ Tick domain; `IsSync`, `IsMain` are now `IsRound`, `IsTick`.*
   `responsibility_theory`) and the designated mature version of the EMPO paper (Heitzig and Potham
   2026) win over the plan. Among the other materials (plan, design document, notes, drafts) the
   most coherent reading is chosen and the reason is given.
-- The user's later decisions (`HANDOVER.md` of the framework repository, Section 4; design brief,
+- The user's later decisions (`HISTORY.md` of the framework repository, Section 4; design brief,
   fixed points F1 to F13) count as decided and are cited as "HANDOVER" or "brief F…".
 - Rows that describe the same discrepancy are merged; all their ids are kept. An id may occur in
   two entries when a row has two separable parts.

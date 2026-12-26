@@ -38,11 +38,12 @@ which axioms each of them satisfies, and which axioms single one of them out.
 | File | Content |
 |---|---|
 | `plan.md` | the plan: purpose, glossary, mathematical design, decisions, workplan, working rules |
-| `DECISIONS.md` | the long form of the Lean representation choices (plan Section 6.2); the design decisions are in plan Section 6.1 |
+| `DECISIONS.md` | the rulings of the user, and what was decided on the design and in Lean (with plan Section 6) |
 | `NAMES.md` | names and symbols: literature against framework and Lean (from Checkpoint 0 on) |
 | `notes/` | notes on the libraries this project builds on and on the background materials |
 | `checkpoints/` | one note per finished stage |
 | `HANDOVER.md` | the current state of the work, for whoever continues it |
+| `HISTORY.md` | what was done until 26 December 2026, step by step (a record, not kept up to date) |
 | `literature/README.md` | index of the background materials |
 
 ## The responsibility library
