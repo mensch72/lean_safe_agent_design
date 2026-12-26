@@ -151,7 +151,7 @@ The result is that the rule for the value `v u` in the room is consistent, and t
 staying. -/
 theorem steady_of_root {m : MetricPar} (hx : m.ξ ≠ 0) {d v c : ℝ} (hv : 0 < v)
     (hc : stayExp m.ωr d = v * c) {u : ℝ} (hu : 0 < u)
-    (h : u = c + discExp m.ωr d * ((u + u ^ (m.β / m.η)) / (1 + u ^ (m.β / m.η)))) :
+    (h : u = c + expFactor m.ωr d * ((u + u ^ (m.β / m.η)) / (1 + u ^ (m.β / m.η)))) :
     (roomData m d ∅ (fun _ => 0) 1 v).Steady places
         ((roomData m d ∅ (fun _ => 0) 1 v).ruleOf (vals v (v * u))) (fun _ => vals 1 1)
         (vals v (v * u)) ∧
@@ -181,7 +181,7 @@ theorem steady_of_root {m : MetricPar} (hx : m.ξ ≠ 0) {d v c : ℝ} (hv : 0 <
     _ * ((2 : ℝ) ^ (-(m.η * (1 / m.ζ * Real.logb 2 1))) * (v * c) + _)
   rw [Real.logb_one, mul_zero, mul_zero, neg_zero, Real.rpow_zero, one_mul]
   generalize u ^ (m.β / m.η) = s at *
-  generalize discExp m.ωr d = δ at *
+  generalize expFactor m.ωr d = δ at *
   have e2 : v * u = v * (c + δ * ((u + s) / (1 + s))) := congrArg (v * ·) h
   refine e2.trans ?_
   field_simp
@@ -208,8 +208,8 @@ theorem three_of_lt {m : MetricPar} (hp : 0 ≤ m.p₀) (hz : 0 < m.ζ) (hx : m.
               p₁ home true < p₂ home true ∧ p₂ home true < p₃ home true := by
   have hb : 1 < m.β / m.η := (one_lt_div hη).2 hβ
   obtain ⟨δ, c, h0, h1, hc, x, y, z, hx0, hxy, hyz, ex, ey, ez⟩ := three_points hb
-  have hd : discExp m.ωr (-Real.log δ / m.ωr) = δ := by
-    unfold discExp
+  have hd : expFactor m.ωr (-Real.log δ / m.ωr) = δ := by
+    unfold expFactor
     rw [mul_div_cancel₀ _ hr.ne', neg_neg, Real.exp_log h0]
   have hv : 0 < (1 - δ) / m.ωr / c := div_pos (div_pos (sub_pos.2 h1) hr) hc
   have hk : stayExp m.ωr (-Real.log δ / m.ωr) = (1 - δ) / m.ωr / c * c := by

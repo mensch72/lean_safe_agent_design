@@ -73,8 +73,8 @@ The result: without the logarithm, the value is a weighted mean of the values of
 situations. -/
 theorem htc_stays (p : Exps) (m : Population (S → ℝ)) {d : ℝ} (hd : 0 ≤ d) (s u : S) :
     lowOf p.η (humansTimeChance p S (Meas.pure (.move d s (.stay u))) m) =
-      (1 - discExp p.r d) * lowOf p.η (humansTimeChance p S (Meas.pure (.stay s)) m) +
-        discExp p.r d * lowOf p.η (humansTimeChance p S (Meas.pure (.stay u)) m) := by
+      (1 - expFactor p.r d) * lowOf p.η (humansTimeChance p S (Meas.pure (.stay s)) m) +
+        expFactor p.r d * lowOf p.η (humansTimeChance p S (Meas.pure (.stay u)) m) := by
   rw [low_htc p m (c := .move d s (.stay u)) ⟨hd, trivial⟩, low_htc p m (c := .stay s) trivial,
     low_htc p m (c := .stay u) trivial]
   simp only [Course.total]
@@ -96,8 +96,8 @@ The result is the inequality of the two weighted means. -/
 theorem OneLife.future {p : Exps} (hL : OneLife p L) {D : ℝ} (hD : 0 ≤ D) {fair : ℝ → ℝ → Prop}
     (h : AxiomFutureEquity D fair L) {a a' b b' : ℝ} (ha : 0 < a) (ha' : 0 < a') (h1 : a' ≤ b')
     (h2 : b' ≤ b) (hf : fair (levelL p.η a - levelL p.η a') (levelL p.η b' - levelL p.η b)) :
-    (1 - discExp p.r D) * a' + discExp p.r D * b' ≤
-      (1 - discExp p.r D) * a + discExp p.r D * b := by
+    (1 - expFactor p.r D) * a' + expFactor p.r D * b' ≤
+      (1 - expFactor p.r D) * a + expFactor p.r D * b := by
   have hb' := ha'.trans_le h1
   have hb := hb'.trans_le h2
   have hκ := p.κ_pos
@@ -128,7 +128,7 @@ theorem OneLife.future {p : Exps} (hL : OneLife p L) {D : ℝ} (hD : 0 ≤ D) {f
   rw [hL, hL, ← low_le_iff p.η_pos, lowOf_overTime p x (o _ _), lowOf_overTime p x (o _ _)] at k
   simp only [Course.total] at k
   rw [e3, e4] at k
-  linear_combination k + (1 - discExp p.r D) * e1 - (1 - discExp p.r D) * e2
+  linear_combination k + (1 - expFactor p.r D) * e1 - (1 - expFactor p.r D) * e2
 
 /-- **When no order can meet the axioms on the future.** For one human all three orders agree, and
 the axiom needs a present stay that is short enough.
@@ -141,22 +141,22 @@ the axiom needs a present stay that is short enough.
 The result: with "at most the gain is given up" the axiom needs `1/2 ≤ e^(−r D)`; with a gain of `δ`
 bits or more, for `δ ≥ 0`, it needs `1 ≤ e^(−r D) 2^(η δ)`; with any gain it fails for `D > 0`. -/
 theorem OneLife.future_only {p : Exps} (hL : OneLife p L) {D : ℝ} (hD : 0 ≤ D) :
-    (AxiomFutureEquity D (· ≤ ·) L → 1 / 2 ≤ discExp p.r D) ∧
+    (AxiomFutureEquity D (· ≤ ·) L → 1 / 2 ≤ expFactor p.r D) ∧
     (∀ δ : ℝ, 0 ≤ δ → AxiomFutureEquity D (fun _ g => δ ≤ g) L →
-      1 ≤ discExp p.r D * (2 : ℝ) ^ (p.η * δ)) ∧
+      1 ≤ expFactor p.r D * (2 : ℝ) ^ (p.η * δ)) ∧
     (0 < D → ¬ AxiomFutureEquity D (fun _ g => 0 < g) L) := by
-  have w0 : 0 < discExp p.r D := Real.exp_pos _
-  have w1 := disc_le_one p.r_pos.le hD
+  have w0 : 0 < expFactor p.r D := Real.exp_pos _
+  have w1 := expFactor_le_one p.r_pos.le hD
   have hη := p.η_pos
   have l1 : levelL p.η 1 = 0 := by
     have := levelL_mul p.η one_pos one_pos
     rw [mul_one] at this
     linarith
   refine ⟨fun h => not_lt.1 fun hw => ?_, fun δ hδ h => not_lt.1 fun hw => ?_, fun hD' h => ?_⟩
-  · have u0 : 0 < 1 - discExp p.r D := by linarith
-    obtain ⟨t, ht⟩ : ∃ t, t = 1 / (2 * (1 - discExp p.r D)) := ⟨_, rfl⟩
+  · have u0 : 0 < 1 - expFactor p.r D := by linarith
+    obtain ⟨t, ht⟩ : ∃ t, t = 1 / (2 * (1 - expFactor p.r D)) := ⟨_, rfl⟩
     have t0 : 0 < t := by rw [ht]; positivity
-    have t2 : (1 - discExp p.r D) * t = 1 / 2 := by rw [ht]; field_simp
+    have t2 : (1 - expFactor p.r D) * t = 1 / 2 := by rw [ht]; field_simp
     have t1 : t < 1 := lt_of_not_ge fun h' => by nlinarith
     have k := hL.future hD h (mul_pos t0 t0) t0 le_rfl t1.le (by
       rw [levelL_mul p.η t0 t0, l1]
@@ -175,11 +175,11 @@ theorem OneLife.future_only {p : Exps} (hL : OneLife p L) {D : ℝ} (hD : 0 ≤ 
       linarith)
     have := mul_nonneg w0.le (half_pos (sub_pos.2 hw)).le
     linarith
-  · have w2 : discExp p.r D < 1 := by
-      rw [discExp, ← Real.exp_zero]
+  · have w2 : expFactor p.r D < 1 := by
+      rw [expFactor, ← Real.exp_zero]
       exact Real.exp_lt_exp.2 (by have := mul_pos p.r_pos hD'; linarith)
-    obtain ⟨t, ht⟩ : ∃ t, t = (1 + 1 / discExp p.r D) / 2 := ⟨_, rfl⟩
-    have t2 : discExp p.r D * t = (discExp p.r D + 1) / 2 := by rw [ht]; field_simp
+    obtain ⟨t, ht⟩ : ∃ t, t = (1 + 1 / expFactor p.r D) / 2 := ⟨_, rfl⟩
+    have t2 : expFactor p.r D * t = (expFactor p.r D + 1) / 2 := by rw [ht]; field_simp
     have t1 : 1 < t := lt_of_not_ge fun h' => by nlinarith
     have k := hL.future hD h (div_pos (sub_pos.2 w2) four_pos) one_pos le_rfl t1.le (by
       rw [l1]
@@ -197,12 +197,12 @@ future**: the bounds are exact.
 The result: with "at most the gain is given up" the axiom holds exactly if `1/2 ≤ e^(−r D)`; with a
 gain of `δ` bits or more, for `δ ≥ 0`, exactly if `1 ≤ e^(−r D) 2^(η δ)`. -/
 theorem htc_future_iff (p : Exps) {D : ℝ} (hD : 0 ≤ D) :
-    (AxiomFutureEquity D (· ≤ ·) (humansTimeChance p) ↔ 1 / 2 ≤ discExp p.r D) ∧
+    (AxiomFutureEquity D (· ≤ ·) (humansTimeChance p) ↔ 1 / 2 ≤ expFactor p.r D) ∧
     (∀ δ : ℝ, 0 ≤ δ → (AxiomFutureEquity D (fun _ g => δ ≤ g) (humansTimeChance p) ↔
-      1 ≤ discExp p.r D * (2 : ℝ) ^ (p.η * δ))) := by
+      1 ≤ expFactor p.r D * (2 : ℝ) ^ (p.η * δ))) := by
   have o := (oneLife p).1.future_only hD
   have hη := p.η_pos
-  have mono : ∀ d, d ≤ D → discExp p.r D ≤ discExp p.r d := fun d h =>
+  have mono : ∀ d, d ≤ D → expFactor p.r D ≤ expFactor p.r d := fun d h =>
     Real.exp_le_exp.2 (neg_le_neg (mul_le_mul_of_nonneg_left h p.r_pos.le))
   refine ⟨⟨o.1, fun h S m d s s' u u' _ h0 hd h1 h2 h3 => ?_⟩, fun δ hδ => ⟨o.2.1 δ hδ,
     fun h S m d s s' u u' _ h0 hd h1 h2 h3 => ?_⟩⟩
@@ -210,7 +210,7 @@ theorem htc_future_iff (p : Exps) {D : ℝ} (hD : 0 ≤ D) :
     beta_reduce at h3
     rw [← low_le_iff hη, htc_stays p m h0, htc_stays p m h0]
     have w := mono d hd
-    have w1 := disc_le_one p.r_pos.le h0
+    have w1 := expFactor_le_one p.r_pos.le h0
     have b1 := (low_le_iff hη).2 h1
     have b2 := (low_le_iff hη).2 h2
     have a0 := lowOf_pos p.η (humansTimeChance p S (Meas.pure (.stay s)) m)
@@ -239,8 +239,8 @@ theorem htc_future_iff (p : Exps) {D : ℝ} (hD : 0 ≤ D) :
     generalize lowOf p.η (humansTimeChance p S (Meas.pure (.stay s')) m) = a' at *
     generalize lowOf p.η (humansTimeChance p S (Meas.pure (.stay u)) m) = b at *
     generalize lowOf p.η (humansTimeChance p S (Meas.pure (.stay u')) m) = b' at *
-    have hw : 0 < discExp p.r d := Real.exp_pos _
-    have g1 : b' ≤ discExp p.r d * (b' * T) := by
+    have hw : 0 < expFactor p.r d := Real.exp_pos _
+    have g1 : b' ≤ expFactor p.r d * (b' * T) := by
       have := mul_le_mul_of_nonneg_left (h.trans (mul_le_mul_of_nonneg_right w T0.le))
         (a1.trans_le b2).le
       linarith
@@ -368,7 +368,7 @@ theorem ownRates_iff (p : Exps) {R : Set ℝ} (hR : ∀ r ∈ R, 0 < r) (hne : R
     have e' := congrArg (lowOf p.ξ) (le_antisymm ((k _ _).2 e.le) ((k _ _).2 e.ge))
     rw [low _ (o1 _), low _ (o1 _)] at e'
     simp only [Course.total, x1, x2, x3, y1, y2, y3] at e'
-    have e2 : discExp r 1 = discExp r' 1 := by
+    have e2 : expFactor r 1 = expFactor r' 1 := by
       refine mul_left_cancel₀ p.κ_pos.ne' ?_
       linear_combination -e'
     have := Real.exp_injective e2

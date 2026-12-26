@@ -34,7 +34,7 @@ variable {Ω Ω' ι : Type} [Fintype Ω] [Fintype Ω'] [Fintype ι]
 /-- **a bound on the mean of `x` bounds the mean of `2^(θ x)` for small `θ`.**
 
 * `[Fintype ι]`: `ι` is finite
-* `hw`, `h`: `GoalFree.IsLaw w`; `∑ i, w i * x i < m`
+* `hw`, `h`: `IsLaw w`; `∑ i, w i * x i < m`
 * `ι`: the cases, finitely many (implicit)
 * `w`: their chances (implicit), with `hw`: a probability law
 * `x`: the numbers (implicit)
@@ -157,7 +157,7 @@ theorem two_rpow_pow (a : ℝ) (n : ℕ) : ((2 : ℝ) ^ a) ^ n = 2 ^ (a * n) := 
 `2^(θ m)` for small `θ`.
 
 * `[Fintype Ω]`: `Ω` is finite
-* `hp`, `hq`, `h`: `GoalFree.IsLaw p`; `∀ (y : Ω), 0 < q y`; `GoalFree.relEnt p q < m`
+* `hp`, `hq`, `h`: `IsLaw p`; `∀ (y : Ω), 0 < q y`; `GoalFree.relEnt p q < m`
 * `Ω`: the outcomes, finitely many (implicit)
 * `p`, `q`: the laws (implicit), with `hp`: `p` is a probability law, `hq`: `q` is positive
 * `m`: the bound (implicit), with `h`: the relative entropy is below it

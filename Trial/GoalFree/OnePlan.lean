@@ -46,7 +46,7 @@ uncertain.
 
 * `Ω`: the outcomes, finitely many (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hζ`, `hp`, `hu`: `1 < ζ`; `GoalFree.IsLaw p`; `∀ (y : Ω), p y ≠ 1`
+* `hζ`, `hp`, `hu`: `1 < ζ`; `IsLaw p`; `∀ (y : Ω), p y ≠ 1`
 * `ζ`: the exponent (implicit), with `hζ`: more than 1
 * `p`: the law of the plan (implicit), with `hp`: a probability law, `hu`: no outcome is sure
 
@@ -77,7 +77,7 @@ theorem sum_rpow_lt_one {ζ : ℝ} (hζ : 1 < ζ) {p : Ω → ℝ} (hp : IsLaw p
 both metrics**, the individual power and the entropy-regularised version of Klyubin's empowerment.
 
 * `[Fintype Ω]`: `Ω` is finite
-* `hζ`, `hp`, `hu`: `1 < ζ`; `GoalFree.IsLaw p`; `∀ (y : Ω), p y ≠ 1`
+* `hζ`, `hp`, `hu`: `1 < ζ`; `IsLaw p`; `∀ (y : Ω), p y ≠ 1`
 * `ζ`: the exponent (implicit), with `hζ`: more than 1
 * `Ω`: the outcomes, finitely many (implicit)
 * `p`: the law of the plan (implicit), with `hp`: a probability law, `hu`: no outcome is sure
@@ -102,7 +102,7 @@ theorem onePlan_neg {ζ : ℝ} (hζ : 1 < ζ) {p : Ω → ℝ} (hp : IsLaw p) (h
 
 * `Ω`: the outcomes, finitely many (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hζ`, `hp`, `hy`: `1 ≤ ζ`; `GoalFree.IsLaw p`; `p y = 1`
+* `hζ`, `hp`, `hy`: `1 ≤ ζ`; `IsLaw p`; `p y = 1`
 * `ζ`: the exponent (implicit), with `hζ`: at least 1
 * `p`: the law of the plan (implicit), with `hp`: a probability law
 * `y`: the outcome (implicit), with `hy`: it is sure
@@ -134,7 +134,7 @@ theorem onePlan_sure {ζ : ℝ} (hζ : 1 ≤ ζ) {p : Ω → ℝ} (hp : IsLaw p)
 
 * `Ω`: the outcomes, finitely many (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hζ`, `hp`: `1 < ζ`; `GoalFree.IsLaw p`
+* `hζ`, `hp`: `1 < ζ`; `IsLaw p`
 * `ζ`: the exponent (implicit), with `hζ`: more than 1
 * `p`: the law of the plan (implicit), with `hp`: a probability law
 

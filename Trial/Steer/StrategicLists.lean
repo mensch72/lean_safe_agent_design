@@ -417,6 +417,16 @@ theorem rpow_transfer_lt (c : ℝ) (hc : c < 0) (u v δ : ℝ) (hδ : 0 < δ) (h
   rw [e1, e2]
   nlinarith [hprod]
 
+/-! ### Two independent parts -/
+
+/-- **The capabilities for the conjunction goals of two independent models**: all products of a
+capability of the first and one of the second.
+
+* `l`, `l'`: the capabilities in the two models
+
+The result is the list of the products `x y`. -/
+def conjCaps (l l' : List ℝ) : List ℝ := l.flatMap fun x => l'.map fun y => x * y
+
 end Steerability
 
 end SafeAgents

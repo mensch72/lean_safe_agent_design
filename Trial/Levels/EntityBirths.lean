@@ -29,7 +29,7 @@ place of the group in the long-term powerlessness of every course of events, wit
 * `birth_example`: the smallest case, two members of whom one is born.
 
 **Status**: every theorem is proved with the standard axioms only; no `sorry`. Definition for
-review: `LivesFor`; technical: `edgeFlow`, `stepFlow`, `aliveAt`, `groupLife`; example `newborn`.
+review: `LivesFor`; technical: `stepFlow`, `aliveAt`, `groupLife`; example `newborn`.
 -/
 
 namespace SafeAgents
@@ -56,19 +56,6 @@ def LivesFor (p : LongPar) (w : CountRule) (m : Population (Life S)) (N : ℝ) (
     lowAt F p w ((N, l) ::ₘ n) s = lowAt F p w (m + n) s
 
 /-! ### What has to agree -/
-
-/-- the course of events in which nothing happens: the model says nothing beyond any situation.
-
-* `S`: the situations
-
-The result is a course of events. -/
-def edgeFlow (S : Type) : Flow S where
-  next _ := 0
-  edge _ := True
-  rank _ := 0
-  prob _ h := absurd trivial h
-  wait_nonneg _ h := absurd trivial h
-  lower _ h := absurd trivial h
 
 open Classical in
 /-- the course of events with one step, after the time 1.
@@ -115,7 +102,7 @@ theorem livesFor_iff (p : LongPar) (w : CountRule) {m : Population (Life S)} (hm
       have h := H F 0 s
       rwa [add_zero] at h
     have h0 : ∀ s, present p w {(N, l)} s s = present p w m s s := fun s => by
-      have h := one (edgeFlow S) s
+      have h := one (stays (S := S)) s
       rw [lowAt, lowAt, lowFrom, lowFrom, longLow_edge trivial, longLow_edge trivial] at h
       exact mul_left_cancel₀ p.κ_pos.ne' h
     intro s u

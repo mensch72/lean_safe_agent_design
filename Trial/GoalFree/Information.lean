@@ -34,7 +34,7 @@ theorems on `relEnt p q` with a given `q` assume `Covers q p`, which excludes th
 `info M p` it does not occur for a plan that is drawn with a positive chance (`play_covers`).
 
 **Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `IsLaw`, `Covers`, `relEnt`, `play`, `info`, `klyubinEmpowerment`.
+review: `Covers`, `relEnt`, `play`, `info`, `klyubinEmpowerment`.
 -/
 
 namespace SafeAgents
@@ -46,15 +46,6 @@ namespace GoalFree
 variable {Ω Ω' ι : Type} [Fintype Ω] [Fintype Ω'] [Fintype ι]
 
 /-! ### Laws and relative entropy -/
-
-/-- **A probability law on finitely many things**: the numbers are not negative, their sum is 1.
-
-* `ι`: the points of the law, finitely many (implicit)
-* `[Fintype ι]`: `ι` is finite
-* `p`: the numbers
-
-The result is a proposition. -/
-def IsLaw (p : ι → ℝ) : Prop := (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1
 
 /-- **`q` covers `p`**: where `q` is 0, `p` is 0 too.
 
@@ -114,7 +105,7 @@ theorem tangent {p q r : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (hpq : q = 0 → p =
 
 * `Ω`: the outcomes, finitely many (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hp`, `hq`, `hc`: `GoalFree.IsLaw p`; `GoalFree.IsLaw q`; `GoalFree.Covers q p`
+* `hp`, `hq`, `hc`: `IsLaw p`; `IsLaw q`; `GoalFree.Covers q p`
 * `p`, `q`: the laws (implicit), with `hp`, `hq`: probability laws, `hc`: `q` covers `p`
 
 The result is the inequality. -/
@@ -221,7 +212,7 @@ noncomputable def klyubinEmpowerment (M : Menu Ω) : ℝ :=
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hp`: `M.Ok`; `GoalFree.IsLaw p`
+* `hM`, `hp`: `M.Ok`; `IsLaw p`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `p`: the chance with which each plan is drawn (implicit), with `hp`: a probability law
 
@@ -291,7 +282,7 @@ more than `c` bits of mutual information.**
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hp`, `hq`, `hc`: `M.Ok`; `GoalFree.IsLaw p`; `GoalFree.IsLaw q`; `∀ (i : M.Opt),
+* `hM`, `hp`, `hq`, `hc`: `M.Ok`; `IsLaw p`; `IsLaw q`; `∀ (i : M.Opt),
   GoalFree.Covers q (M.law i)`
 * `h`: `∀ (i : M.Opt), GoalFree.relEnt (M.law i) q ≤ c`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
@@ -360,7 +351,7 @@ theorem exists_max {M : Menu Ω} (hM : M.Ok) :
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hp`: `M.Ok`; `GoalFree.IsLaw p`
+* `hM`, `hp`: `M.Ok`; `IsLaw p`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `p`: the chance with which each plan is drawn (implicit), with `hp`: a probability law
 
@@ -390,7 +381,7 @@ most `c`.**
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hq`, `hc`, `h`: `M.Ok`; `GoalFree.IsLaw q`; `∀ (i : M.Opt), GoalFree.Covers q (M.law i)`;
+* `hM`, `hq`, `hc`, `h`: `M.Ok`; `IsLaw q`; `∀ (i : M.Opt), GoalFree.Covers q (M.law i)`;
   `∀ (i : M.Opt), GoalFree.relEnt (M.law i) q ≤ c`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `q`: the law to compare with (implicit), with `hq`: a probability law, `hc`: it covers every plan
@@ -407,7 +398,7 @@ theorem klyubin_le {M : Menu Ω} (hM : M.Ok) {q : Ω → ℝ} (hq : IsLaw q)
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hp`: `M.Ok`; `GoalFree.IsLaw p`
+* `hM`, `hp`: `M.Ok`; `IsLaw p`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `p`: the chance with which each plan is drawn (implicit), with `hp`: a probability law
 
@@ -453,7 +444,7 @@ theorem play_shift (M : Menu Ω) [DecidableEq M.Opt] (p : M.Opt → ℝ) (x : M.
 
 * `ι`: the points of the law, finitely many (implicit)
 * `[Fintype ι]`, `[DecidableEq ι]`: `ι` is finite; equality in `ι` can be decided
-* `hp`, `h0`, `h1`: `GoalFree.IsLaw p`; `0 ≤ t`; `t ≤ 1`
+* `hp`, `h0`, `h1`: `IsLaw p`; `0 ≤ t`; `t ≤ 1`
 * `p`: the old chances (implicit), with `hp`: a probability law
 * `x`: the plan that gets more weight
 * `t`: the weight that it gets (implicit), with `h0`, `h1`: it lies between 0 and 1
@@ -473,7 +464,7 @@ if one did, a little more weight for it would give more mutual information.
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hp`, `hE`, `h0`: `M.Ok`; `GoalFree.IsLaw p`; `GoalFree.klyubinEmpowerment M = GoalFree.info
+* `hM`, `hp`, `hE`, `h0`: `M.Ok`; `IsLaw p`; `GoalFree.klyubinEmpowerment M = GoalFree.info
   M p`; `0 < t`
 * `h1`: `t < 1`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws

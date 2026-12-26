@@ -162,7 +162,7 @@ theorem linRead_laplace {ω : ℝ} (hω : 0 ≤ ω) : LinRead (laplace ω) where
     exact laplace_conv ω μ ν
   add _ _ hμ hν := laplace_add hω hμ hν
   smul r μ hr := by rw [laplace_smul, ENNReal.toReal_ofReal hr]
-  now := by rw [laplace_dirac, discExp_zero]
+  now := by rw [laplace_dirac, expFactor_zero]
 
 /-- the probability of arrival meets the two conditions that compare waits, and so does the
 discounted probability for every rate `ω ≥ 0`.
@@ -173,9 +173,9 @@ discounted probability for every rate `ω ≥ 0`.
 The result is the conjunction of the two. -/
 theorem laplace_waits {ω : ℝ} (hω : 0 ≤ ω) :
     TimeFamCond id id 0 0 (laplace ω) .sooner ∧ TimeFamCond id id 0 0 (laplace ω) .someWait := by
-  refine ⟨fun μ ν hμ hν h => laplace_mono hω hμ hν h, 1, discExp ω 1, one_pos, Real.exp_pos _,
-    discExp_le_one hω zero_le_one, ?_⟩
-  rw [(linRead_laplace hω).gate (c := discExp ω 1) (Real.exp_pos _).le, laplace_dirac]
+  refine ⟨fun μ ν hμ hν h => laplace_mono hω hμ hν h, 1, expFactor ω 1, one_pos, Real.exp_pos _,
+    expFactor_le_one hω zero_le_one, ?_⟩
+  rw [(linRead_laplace hω).gate (c := expFactor ω 1) (Real.exp_pos _).le, laplace_dirac]
 
 /-! ### Single points of time -/
 

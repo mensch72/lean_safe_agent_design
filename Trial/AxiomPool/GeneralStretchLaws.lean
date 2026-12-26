@@ -172,7 +172,7 @@ theorem tch_stretchLaws (p : Exps) (h : p.θ = p.η) : AxiomStretchLaws (timeCha
   have e : ∀ {τ : Meas ℝ (List (ℝ × S))}, IsStretch τ →
       (Meas.expect (Meas.map (fun l => after f.1 (after l f.2)) τ) fun c =>
         c.total p.r p.κ fun s => lowOf p.η (q.2 s)) =
-      a + discExp p.r (duration f.1) * lowOf p.θ (ownPower p (Meas.map (after · f.2) τ) q.2) :=
+      a + expFactor p.r (duration f.1) * lowOf p.θ (ownPower p (Meas.map (after · f.2) τ) q.2) :=
     fun hτ => by
       rw [lin (hτ.ok he), Meas.expect_map, Meas.expect_map, ← expect_const_add hτ.prob]
       exact Meas.expect_congr fun l _ => ha _
@@ -209,7 +209,7 @@ theorem AxiomStretchLaws.linear (p : Exps) (h1 : ∀ (S : Type) (μ : Prospect S
   have hκ := p.κ_pos
   have five : (0 : ℝ) < 5 := by norm_num
   obtain ⟨d, hd, e⟩ := exists_disc p.r_pos (w := 1 / 2) (by norm_num) (by norm_num)
-  have D : ∀ a : ℝ, 0 < a → a < 5 → ∃ d, 0 < d ∧ discExp p.r d = a / 5 := fun a h h' =>
+  have D : ∀ a : ℝ, 0 < a → a < 5 → ∃ d, 0 < d ∧ expFactor p.r d = a / 5 := fun a h h' =>
     exists_disc p.r_pos (div_pos h five) ((div_lt_one five).2 h')
   obtain ⟨d1, hd1, e1⟩ := D 2 two_pos (by norm_num)
   obtain ⟨d2, hd2, e2⟩ := D 4 four_pos (by norm_num)
@@ -217,7 +217,7 @@ theorem AxiomStretchLaws.linear (p : Exps) (h1 : ∀ (S : Type) (μ : Prospect S
   let one : ℝ → ℝ → List (ℝ × ℝ) := fun a d => [(d, a / (5 - a))]
   have hP : ∀ {a d : ℝ}, 0 < d → ∀ q ∈ one a d, 0 ≤ q.1 := fun hd q hq => by
     rw [List.mem_singleton.1 hq]; exact hd.le
-  have T : ∀ {a d : ℝ} (b : Course ℝ), 0 < a → a < 5 → discExp p.r d = a / 5 →
+  have T : ∀ {a d : ℝ} (b : Course ℝ), 0 < a → a < 5 → expFactor p.r d = a / 5 →
       (after (one a d) b).total p.r p.κ (fun s => lowOf p.η (levelL p.η s)) =
         a / 5 * (p.κ + b.total p.r p.κ fun s => lowOf p.η (levelL p.η s)) := fun b h0 h5 e => by
     have h5' : (0 : ℝ) < 5 - _ := sub_pos.2 h5
@@ -251,11 +251,11 @@ theorem AxiomStretchLaws.linear (p : Exps) (h1 : ∀ (S : Type) (μ : Prospect S
           Real.mul_rpow (div_pos t0 five).le hs, Real.div_rpow t0.le five.le, tq,
           Real.div_rpow two_pos.le five.le, Real.div_rpow four_pos.le five.le]
         ring⟩)
-  have T2 : ∀ {a d' : ℝ}, 0 < a → a < 5 → discExp p.r d' = a / 5 →
+  have T2 : ∀ {a d' : ℝ}, 0 < a → a < 5 → expFactor p.r d' = a / 5 →
       (after [(d, 2 * c / 5)] (after (one a d') (.stay 1))).total p.r p.κ
         (fun s => lowOf p.η (levelL p.η s)) = p.κ / 5 * (c + a) := fun {a d'} h0 h5 e' => by
     have hA : 0 < 2 * c / 5 := by positivity
-    show p.κ * (1 - discExp p.r d) * lowOf p.η (levelL p.η (2 * c / 5)) + discExp p.r d *
+    show p.κ * (1 - expFactor p.r d) * lowOf p.η (levelL p.η (2 * c / 5)) + expFactor p.r d *
       (after (one a d') (.stay 1)).total p.r p.κ (fun s => lowOf p.η (levelL p.η s)) = _
     rw [T _ h0 h5 e', e, lowOf_levelL p.η_pos.ne' hA, Course.total,
       lowOf_levelL p.η_pos.ne' one_pos]
@@ -281,8 +281,8 @@ theorem AxiomStretchLaws.linear (p : Exps) (h1 : ∀ (S : Type) (μ : Prospect S
 
 The result is the equation. -/
 theorem overTime_first (p : Exps) (x : S → ℝ) (d : ℝ) (s : S) (c : Course S) :
-    overTime p.η p.r p.κ x (after [(d, s)] c) = levelL p.η (p.κ * (1 - discExp p.r d) *
-      lowOf p.η (x s) + discExp p.r d * c.total p.r p.κ fun s => lowOf p.η (x s)) := rfl
+    overTime p.η p.r p.κ x (after [(d, s)] c) = levelL p.η (p.κ * (1 - expFactor p.r d) *
+      lowOf p.η (x s) + expFactor p.r d * c.total p.r p.κ fun s => lowOf p.η (x s)) := rfl
 
 /-- a coin decides between two courses: the value for the order lives, humans, chance.
 
@@ -359,8 +359,8 @@ theorem thc_stretch_coin (p : Exps) (h : AxiomStretchLaws (timeHumansChance p)) 
         rw [add_comm])
   rw [withStretch, withStretch, Meas.pure_bind, Meas.pure_bind, map_mix, map_mix, map_sure,
     map_sure, map_sure, map_sure, low_thc_coin p hm, low_thc_coin p hm] at k
-  obtain ⟨V, hV⟩ : ∃ V : Bool → ℝ, ∀ i, V i = levelL p.η (p.κ * (1 - discExp p.r d) *
-      lowOf p.η (u i) + discExp p.r d * (p.κ * lowOf p.η 1)) := ⟨_, fun _ => rfl⟩
+  obtain ⟨V, hV⟩ : ∃ V : Bool → ℝ, ∀ i, V i = levelL p.η (p.κ * (1 - expFactor p.r d) *
+      lowOf p.η (u i) + expFactor p.r d * (p.κ * lowOf p.η 1)) := ⟨_, fun _ => rfl⟩
   have none : ∀ c : Course (Bool × Bool), after [] c = c := fun _ => rfl
   have vx : ∀ i j, overTime p.η p.r p.κ x (after [] (after [(d, (i, j))] (.stay (true, true)))) =
       V i := fun i j => by
@@ -377,9 +377,9 @@ theorem thc_stretch_coin (p : Exps) (h : AxiomStretchLaws (timeHumansChance p)) 
   refine pow_mean_ne (a := A + A) (b := B + B) (div_pos p.θ_pos p.ξ_pos)
     (fun h' => hne ((div_eq_one_iff_eq p.ξ_pos.ne').1 h').symm) (add_pos A0 A0) (add_pos B0 B0)
     (fun h' => ?_) ?_
-  · have hd2 : 0 < 1 - discExp p.r d := by rw [e]; norm_num
-    have pos : ∀ i, 0 < p.κ * (1 - discExp p.r d) * lowOf p.η (u i) +
-        discExp p.r d * (p.κ * lowOf p.η 1) := fun i =>
+  · have hd2 : 0 < 1 - expFactor p.r d := by rw [e]; norm_num
+    have pos : ∀ i, 0 < p.κ * (1 - expFactor p.r d) * lowOf p.η (u i) +
+        expFactor p.r d * (p.κ * lowOf p.η 1) := fun i =>
       add_pos (mul_pos (mul_pos p.κ_pos hd2) (lowOf_pos _ _))
         (mul_pos (Real.exp_pos _) (mul_pos p.κ_pos (lowOf_pos _ _)))
     have h1 : A = B := by linarith

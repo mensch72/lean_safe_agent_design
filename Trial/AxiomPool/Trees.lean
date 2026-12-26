@@ -75,7 +75,7 @@ The result is a real number. -/
 noncomputable def count (ζ r : ℝ) : Tree → ℝ
   | .stop => 1
   | @round _ _ M w d next =>
-    1 + ∑ y, w y ^ (1 - ζ) * (discExp r (d y) * M.reach y) ^ ζ * (next y).count ζ r
+    1 + ∑ y, w y ^ (1 - ζ) * (expFactor r (d y) * M.reach y) ^ ζ * (next y).count ζ r
 
 /-- **individual power in the published note**, in bits: `(1/ζ) log₂` of the count.
 
@@ -264,7 +264,7 @@ The result is a real number. -/
 noncomputable def itinUtil (r : ℝ) : (T : Tree) → T.Itin → T.Play → ℝ
   | .stop, _, _ => 1
   | @round _ _ _ _ d next, c, x => Option.elim (β := ℝ) c 1 fun c =>
-      if h : x.1 = c.1 then discExp r (d c.1) * (next c.1).itinUtil r c.2 (h ▸ x.2) else 0
+      if h : x.1 = c.1 then expFactor r (d c.1) * (next c.1).itinUtil r c.2 (h ▸ x.2) else 0
 
 /-- **the goals of a tree**: its itineraries.
 
@@ -336,10 +336,10 @@ theorem itinUtil_mem {r : ℝ} (hr : 0 ≤ r) {T : Tree} (hT : T.Ok) (c : T.Itin
     | some c =>
       by_cases h : x.1 = c.1
       · have e : (round Y M w d next).itinUtil r (some c) x
-            = discExp r (d c.1) * (next c.1).itinUtil r c.2 (h ▸ x.2) := dite_eq_left h
+            = expFactor r (d c.1) * (next c.1).itinUtil r c.2 (h ▸ x.2) := dite_eq_left h
         have i := ih c.1 (hT.2.2.2 c.1) c.2 (h ▸ x.2)
         rw [e]
-        have hd : discExp r (d c.1) ≤ 1 :=
+        have hd : expFactor r (d c.1) ≤ 1 :=
           Real.exp_le_one_iff.2 (neg_nonpos.2 (mul_nonneg hr (hT.2.2.1 c.1)))
         exact ⟨mul_nonneg (Real.exp_pos _).le i.1,
           (mul_le_mul hd i.2 i.1 zero_le_one).trans (one_mul 1).le⟩
@@ -375,21 +375,21 @@ The result is the equation. -/
 theorem best_itin {r : ℝ} (hr : 0 ≤ r) {Y : Type} [Fintype Y] {M : Menu Y} {w d : Y → ℝ}
     {next : Y → Tree} (hT : (round Y M w d next).Ok) (y : Y) (c : (next y).Itin) :
     (round Y M w d next).menu.best ((round Y M w d next).itinUtil r (some ⟨y, c⟩))
-      = discExp r (d y) * M.reach y * (next y).menu.best ((next y).itinUtil r c) := by
+      = expFactor r (d y) * M.reach y * (next y).menu.best ((next y).itinUtil r c) := by
   classical
   have hs : ∀ s : (round Y M w d next).Plan,
       ∑ x, (round Y M w d next).playLaw s x * (round Y M w d next).itinUtil r (some ⟨y, c⟩) x
-        = discExp r (d y) * M.law s.1 y
+        = expFactor r (d y) * M.law s.1 y
           * ∑ x, (next y).playLaw (s.2 y) x * (next y).itinUtil r c x := fun s => by
     have h : ∑ x : (Σ y : Y, (next y).Play),
         (round Y M w d next).playLaw s x * (round Y M w d next).itinUtil r (some ⟨y, c⟩) x
-          = discExp r (d y) * M.law s.1 y
+          = expFactor r (d y) * M.law s.1 y
             * ∑ x, (next y).playLaw (s.2 y) x * (next y).itinUtil r c x := by
       rw [Fintype.sum_sigma, Finset.sum_eq_single y]
       · rw [Finset.mul_sum]
         refine Finset.sum_congr rfl fun x _ => ?_
         have e : (round Y M w d next).itinUtil r (some ⟨y, c⟩) ⟨y, x⟩
-            = discExp r (d y) * (next y).itinUtil r c x := dite_eq_left rfl
+            = expFactor r (d y) * (next y).itinUtil r c x := dite_eq_left rfl
         rw [e]
         simp only [playLaw]
         ring
@@ -399,7 +399,7 @@ theorem best_itin {r : ℝ} (hr : 0 ≤ r) {Y : Type} [Fintype Y] {M : Menu Y} {
         rw [e, mul_zero]
       · exact fun h => absurd (Finset.mem_univ y) h
     exact h
-  have hd : 0 ≤ discExp r (d y) := (Real.exp_pos _).le
+  have hd : 0 ≤ expFactor r (d y) := (Real.exp_pos _).le
   have hn := ok_menu (hT.2.2.2 y)
   have hu : ∀ x, 0 ≤ (next y).itinUtil r c x := fun x => (itinUtil_mem hr (hT.2.2.2 y) c x).1
   refine le_antisymm (Menu.best_le fun s => ?_) ?_
@@ -448,7 +448,7 @@ theorem count_eq_goalCount (ζ : ℝ) {r : ℝ} (hr : 0 ≤ r) {T : Tree} (hT : 
       refine congrArg _ (Finset.sum_congr rfl fun y _ => ?_)
       rw [ih y (hT.2.2.2 y), goalCount, Finset.mul_sum]
       refine Finset.sum_congr rfl fun c _ => ?_
-      have hq : 0 ≤ discExp r (d y) * M.reach y :=
+      have hq : 0 ≤ expFactor r (d y) * M.reach y :=
         mul_nonneg (Real.exp_pos _).le (Menu.reach_nonneg hT.1 y)
       have hb : 0 ≤ (next y).menu.best ((next y).itinUtil r c) :=
         Menu.best_nonneg (ok_menu (hT.2.2.2 y)) fun x => (itinUtil_mem hr (hT.2.2.2 y) c x).1
@@ -499,9 +499,9 @@ def oneRound {Y : Type} [Fintype Y] (M : Menu Y) (w d : Y → ℝ) : Tree :=
 
 The result is the equation. -/
 theorem power_oneRound (ζ r : ℝ) {Y : Type} [Fintype Y] {M : Menu Y} (hM : M.Ok) (w d : Y → ℝ) :
-    (oneRound M w d).power ζ r = noteMenu ζ w (fun y => discExp r (d y)) M := by
-  have h : (oneRound M w d).count ζ r = goalCount ζ (stepGoals w fun y => discExp r (d y)) M := by
-    rw [goalCount_step ζ w (t := fun y => discExp r (d y)) (fun y => (Real.exp_pos _).le) hM]
+    (oneRound M w d).power ζ r = noteMenu ζ w (fun y => expFactor r (d y)) M := by
+  have h : (oneRound M w d).count ζ r = goalCount ζ (stepGoals w fun y => expFactor r (d y)) M := by
+    rw [goalCount_step ζ w (t := fun y => expFactor r (d y)) (fun y => (Real.exp_pos _).le) hM]
     simp only [oneRound, count, mul_one]
   rw [power, h, noteMenu, goalPower]
 

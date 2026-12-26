@@ -145,16 +145,16 @@ theorem count_ways {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {T : Tree} (hT : T.Ok) :
     · intro hr hv
       refine add_le_add le_rfl (Finset.sum_le_sum fun y _ => ?_)
       have h0 := Menu.reach_nonneg hT.1 y
-      have p : 0 ≤ discExp r (d y) := (Real.exp_pos _).le
+      have p : 0 ≤ expFactor r (d y) := (Real.exp_pos _).le
       rw [factor, hv.1 y, Real.one_rpow, one_mul]
       split_ifs with h
       · exact (mul_le_of_le_one_left (count_pos ζ r (hT.2.2.2 y)).le (Real.rpow_le_one
-          (mul_nonneg p h0) ((mul_le_of_le_one_left h0 (disc_le_one hr (hT.2.2.1 y))).trans
+          (mul_nonneg p h0) ((mul_le_of_le_one_left h0 (expFactor_le_one hr (hT.2.2.1 y))).trans
             (Menu.reach_le_one hT.1 y)) hζ.le)).trans ((ih y (hT.2.2.2 y)).1 hr (hv.2 y))
       · rw [le_antisymm (not_lt.1 h) h0, mul_zero, Real.zero_rpow hζ.ne', zero_mul]
     · intro hv hs
       refine congrArg _ (Finset.sum_congr rfl fun y _ => ?_)
-      rw [factor, (hv.1 y).1, (hv.1 y).2, discount_none, Real.one_rpow, one_mul, one_mul]
+      rw [factor, (hv.1 y).1, (hv.1 y).2, expFactor_zero, Real.one_rpow, one_mul, one_mul]
       rcases reach_certain hT.1 hs.1 y with h | h
       · simp [h, Real.zero_rpow hζ.ne']
       · simp [h, (ih y (hT.2.2.2 y)).2 (hv.2 y) (hs.2 y)]
@@ -177,8 +177,8 @@ theorem count_sequences {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) {T : Tree} 
     have h : ∀ y, factor ζ r M w d y * (next y).count ζ r
         ≤ (∑ i, M.law i y) * (1 + S) := fun y => by
       have h0 := Menu.reach_nonneg hT.1 y
-      have p : 0 ≤ discExp r (d y) * M.reach y := mul_nonneg (Real.exp_pos _).le h0
-      have h2 := mul_le_of_le_one_left h0 (disc_le_one hr (hT.2.2.1 y))
+      have p : 0 ≤ expFactor r (d y) * M.reach y := mul_nonneg (Real.exp_pos _).le h0
+      have h2 := mul_le_of_le_one_left h0 (expFactor_le_one hr (hT.2.2.1 y))
       have h3 := Real.rpow_le_rpow_of_exponent_ge' p (h2.trans (Menu.reach_le_one hT.1 y))
         zero_le_one hζ
       rw [Real.rpow_one] at h3
@@ -186,7 +186,7 @@ theorem count_sequences {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) {T : Tree} 
       refine mul_le_mul ?_ ((ih y (hT.2.2.2 y) (hv.2 y)).trans (add_le_add le_rfl (Nat.cast_le.2
         (Finset.le_sup (f := fun y => (next y).sequences) (Finset.mem_univ y)))))
         (count_pos ζ r (hT.2.2.2 y)).le (Finset.sum_nonneg fun i _ => (hT.1 i).1 y)
-      calc _ ≤ 1 * (discExp r (d y) * M.reach y) ^ ζ := mul_le_mul_of_nonneg_right
+      calc _ ≤ 1 * (expFactor r (d y) * M.reach y) ^ ζ := mul_le_mul_of_nonneg_right
             (Real.rpow_le_one_of_one_le_of_nonpos (hv.1 y) (by linarith)) (Real.rpow_nonneg p _)
         _ ≤ M.law i y := by rw [one_mul, ← hi]; exact h3.trans h2
         _ ≤ _ := Finset.single_le_sum (f := fun i => M.law i y) (fun j _ => (hT.1 j).1 y)
@@ -208,7 +208,7 @@ theorem count_sequences {ζ r : ℝ} (hζ : 1 ≤ ζ) (hr : 0 ≤ r) {T : Tree} 
 The result: it is at most this power exactly if the count is at most `1 + |B|`. -/
 theorem power_le_hall {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {T : Tree} (hT : T.Ok) (B : Type) [Fintype B]
     [Nonempty B] : T.power ζ r ≤ (hall B 0).power ζ r ↔ T.count ζ r ≤ 1 + Fintype.card B := by
-  rw [power_le_iff hζ r hT (ok_hall B le_rfl), count_hall, discount_none, Real.one_rpow, mul_one]
+  rw [power_le_iff hζ r hT (ok_hall B le_rfl), count_hall, expFactor_zero, Real.one_rpow, mul_one]
 
 end Tree
 
@@ -277,10 +277,10 @@ theorem not_power_ends {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
   have o1 : (Tree.stop.pass 1 0).Ok := Tree.Ok.pass (T := .stop) trivial one_pos le_rfl
   have o2 : ((Tree.stop.pass 1 0).pass 1 0).Ok := o1.pass one_pos le_rfl
   have c1 : (Tree.stop.pass 1 0).count ζ r = 2 := by
-    rw [Tree.count_pass, Tree.count, discount_none]
+    rw [Tree.count_pass, Tree.count, expFactor_zero]
     norm_num
   have c2 : ((Tree.stop.pass 1 0).pass 1 0).count ζ r = 3 := by
-    rw [Tree.count_pass, c1, discount_none]
+    rw [Tree.count_pass, c1, expFactor_zero]
     norm_num
   have one : ∀ T : Tree, T.Ok → Subsingleton T.Play → T.ends = 1 := fun T hT hs => by
     obtain ⟨x, hx⟩ := exists_reach_pos (Tree.ok_menu hT)
@@ -340,7 +340,7 @@ theorem optionSequences_iff {ζ : ℝ} (hζ : 0 < ζ) {r : ℝ} (hr : 0 ≤ r) :
     ⟨coinMenu_ok, fun _ => one_pos, fun _ => le_rfl, fun _ => trivial⟩
     ⟨fun _ => le_rfl, fun _ => trivial⟩ (by simp [Tree.oneRound, Tree.sequences]; rfl)
   refine (coin_sure_iff hζ).1.1 (((power_now ζ r coinMenu_ok _).symm.trans_le k).trans_eq ?_)
-  rw [Tree.power, Tree.count_hall, discount_none]
+  rw [Tree.power, Tree.count_hall, expFactor_zero]
   show _ = 1 / ζ * Real.logb 2 _
   rw [(count_luck hζ).1, Fintype.card_unit, Real.one_rpow]
   norm_num
@@ -463,7 +463,7 @@ theorem infoFloorRounds_iff {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
     have k := Real.rpow_le_rpow_of_exponent_ge' (hr x) (Menu.reach_le_one (Tree.ok_menu hT) x)
       hζ.le h
     rw [Real.rpow_one] at k
-    rwa [(play_every hv x).1, (play_every hv x).2, discount_none, Real.one_rpow, one_mul, one_mul]
+    rwa [(play_every hv x).1, (play_every hv x).2, expFactor_zero, Real.one_rpow, one_mul, one_mul]
 
 end Pool
 

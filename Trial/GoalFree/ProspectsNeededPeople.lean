@@ -21,7 +21,7 @@ For each axiom there is a value `Φ` of groups that meets the other three and no
 | `AxiomPeopleAlike` | sums of `2^(−X) + 4^(−X)` over the humans | `people_alike_needed` |
 | `AxiomPeopleNoComp` | the exponent `ξ = −1` | `people_noComp_needed` |
 
-`peoplePower_noComp`: for `ξ > 0` the form meets "no compensation", whatever the metric for one
+`groupPower_noComp`: for `ξ > 0` the form meets "no compensation", whatever the metric for one
 human is.
 
 **Status**: every theorem is proved in Lean, with the standard axioms only; no new definition.
@@ -44,11 +44,11 @@ variable {σ : Type*} [Outlook σ] {X : σ → ℝ}
 * `X`: the metric for one human
 * `S₀`: an outlook (implicit), with `h₀`: sound
 
-The result is `AxiomPeopleNoComp (peoplePower ξ X)`. -/
-theorem peoplePower_noComp {ξ : ℝ} (hξ : 0 < ξ) (X : σ → ℝ) {S₀ : σ} (h₀ : Outlook.Ok S₀) :
-    AxiomPeopleNoComp (peoplePower ξ X) :=
+The result is `AxiomPeopleNoComp (groupPower ξ X)`. -/
+theorem groupPower_noComp {ξ : ℝ} (hξ : 0 < ξ) (X : σ → ℝ) {S₀ : σ} (h₀ : Outlook.Ok S₀) :
+    AxiomPeopleNoComp (groupPower ξ X) :=
   ⟨1, _, _, one_pos, isPeople_one one_pos h₀, fun S _ =>
-    peoplePower_cons_le hξ X one_pos S (isPeople_one one_pos h₀)⟩
+    groupPower_cons_le_self hξ X one_pos S (isPeople_one one_pos h₀)⟩
 
 /-- the sum of a positive number for each player of a group is positive.
 
@@ -83,7 +83,7 @@ theorem people_split_needed (ho : Outlook.AxiomOneAfterOther X)
       alone Φ = X ∧ ¬ AxiomPeopleSplit Φ ∧ AxiomPeopleSeparable Φ ∧ AxiomPeopleAlike Φ ∧
         AxiomPeopleNoComp Φ := by
   obtain ⟨S₀, h₀, e₀⟩ := hv 0 le_rfl
-  have hP : PeopleAxioms (peoplePower 1 X) := peoplePower_axioms one_ne_zero ho
+  have hP : PeopleAxioms (groupPower 1 X) := groupPower_axioms one_ne_zero ho
   -- every player counts as one human
   obtain ⟨c, hc⟩ : ∃ c : ℝ × σ → ℝ × σ, ∀ q, c q = (1, q.2) := ⟨_, fun _ => rfl⟩
   have hm : ∀ {m : Multiset (ℝ × σ)}, IsPeople m → IsPeople (m.map c) := fun {m} hm =>
@@ -91,11 +91,11 @@ theorem people_split_needed (ho : Outlook.AxiomOneAfterOther X)
       obtain ⟨p, hp, rfl⟩ := Multiset.mem_map.1 hq
       rw [hc]
       exact ⟨one_pos, (hm.member p hp).2⟩⟩
-  have ha : ∀ S, peoplePower 1 X (Multiset.map c {(1, S)}) = X S := fun S => by
+  have ha : ∀ S, groupPower 1 X (Multiset.map c {(1, S)}) = X S := fun S => by
     rw [Multiset.map_singleton, hc]
-    exact alone_peoplePower one_ne_zero X S
-  refine ⟨fun m => peoplePower 1 X (m.map c), funext ha, fun h => ?_, fun w S m m' _ hS h1 h2 => ?_,
-    fun T m hT h1 => ?_, 1, peoplePower 1 X (Multiset.map c {(1, S₀)}), {(1, S₀)}, one_pos,
+    exact alone_groupPower one_ne_zero X S
+  refine ⟨fun m => groupPower 1 X (m.map c), funext ha, fun h => ?_, fun w S m m' _ hS h1 h2 => ?_,
+    fun T m hT h1 => ?_, 1, groupPower 1 X (Multiset.map c {(1, S₀)}), {(1, S₀)}, one_pos,
       isPeople_one one_pos h₀, fun S _ => ?_⟩
   · -- one human in two parts
     have e := h 1 1 S₀ 0 ⟨Multiset.cons_ne_zero, fun q hq => by
@@ -105,7 +105,7 @@ theorem people_split_needed (ho : Outlook.AxiomOneAfterOther X)
         · exact ⟨one_pos, h₀⟩
         · exact absurd hq (Multiset.notMem_zero _)⟩
     have e2 := congrArg (lowOf 1) e
-    simp only [peoplePower, aggOf, Multiset.map_cons, Multiset.map_zero, hc, aggLow_cons, e₀,
+    simp only [groupPower, aggOf, Multiset.map_cons, Multiset.map_zero, hc, aggLow_cons, e₀,
       lowOf_zero] at e2
     have z : aggLow 1 0 = 0 := by rw [aggLow, Multiset.map_zero, Multiset.sum_zero]
     rw [z, lowOf_levelL one_ne_zero (by norm_num), lowOf_levelL one_ne_zero (by norm_num)] at e2
@@ -117,9 +117,9 @@ theorem people_split_needed (ho : Outlook.AxiomOneAfterOther X)
     have k : (alike T m).map c = alike T (m.map c) := by
       rw [alike, alike, Multiset.map_map, Multiset.map_map]
       exact Multiset.map_congr rfl fun q _ => by simp only [Function.comp, hc]
-    show peoplePower 1 X ((alike T m).map c) = _ + peoplePower 1 X (Multiset.map c {(1, T)})
-    rw [k, e, ha, alone_peoplePower one_ne_zero]
-  · have e := peoplePower_cons_le one_pos X one_pos S (hm (isPeople_one one_pos h₀))
+    show groupPower 1 X ((alike T m).map c) = _ + groupPower 1 X (Multiset.map c {(1, T)})
+    rw [k, e, ha, alone_groupPower one_ne_zero]
+  · have e := groupPower_cons_le_self one_pos X one_pos S (hm (isPeople_one one_pos h₀))
     simp only [Multiset.map_cons, hc] at e ⊢
     exact e
 
@@ -148,33 +148,33 @@ theorem people_separable_needed (ho : Outlook.AxiomOneAfterOther X)
     exact h.sum_pos fun q hq => (h.member q hq).1
   have n1 : ∀ (w : ℝ) (S : σ), n {(w, S)} = w := fun w S => by
     rw [hn, Multiset.map_singleton, Multiset.sum_singleton]
-  have ha : ∀ S, peoplePower (n {(1, S)}) X {(1, S)} = X S := fun S => by
+  have ha : ∀ S, groupPower (n {(1, S)}) X {(1, S)} = X S := fun S => by
     rw [n1]
-    exact alone_peoplePower one_ne_zero X S
-  have hs : AxiomPeopleSplit fun m => peoplePower (n m) X m := fun w w' S m hm => by
-    have e := (peoplePower_axioms (npos hm).ne' ho).split w w' S m hm
+    exact alone_groupPower one_ne_zero X S
+  have hs : AxiomPeopleSplit fun m => groupPower (n m) X m := fun w w' S m hm => by
+    have e := (groupPower_axioms (npos hm).ne' ho).split w w' S m hm
     have k : n ((w + w', S) ::ₘ m) = n ((w, S) ::ₘ (w', S) ::ₘ m) := by
       rw [nc, nc, nc, add_assoc]
-    show peoplePower (n ((w + w', S) ::ₘ m)) X _ = _
+    show groupPower (n ((w + w', S) ::ₘ m)) X _ = _
     rw [k, e]
-  have hk : AxiomPeopleAlike fun m => peoplePower (n m) X m := fun T m hT hm => by
-    have e := (peoplePower_axioms (npos hm).ne' ho).alike T m hT hm
+  have hk : AxiomPeopleAlike fun m => groupPower (n m) X m := fun T m hT hm => by
+    have e := (groupPower_axioms (npos hm).ne' ho).alike T m hT hm
     have k : n (alike T m) = n m := by
       rw [hn, hn, alike, Multiset.map_map]
       rfl
-    show peoplePower (n (alike T m)) X _ = _ + peoplePower (n {(1, T)}) X {(1, T)}
-    rw [k, e, ha, alone_peoplePower (npos hm).ne']
-  refine ⟨fun m => peoplePower (n m) X m, funext ha, hs, fun h => ?_, hk,
-    1, peoplePower 2 X {(1, S₀)}, {(1, S₀)}, one_pos, isPeople_one one_pos h₀, fun S _ => ?_⟩
+    show groupPower (n (alike T m)) X _ = _ + groupPower (n {(1, T)}) X {(1, T)}
+    rw [k, e, ha, alone_groupPower (npos hm).ne']
+  refine ⟨fun m => groupPower (n m) X m, funext ha, hs, fun h => ?_, hk,
+    1, groupPower 2 X {(1, S₀)}, {(1, S₀)}, one_pos, isPeople_one one_pos h₀, fun S _ => ?_⟩
   · -- the values of 2 and of 4 humans with the power 0 agree, which no single exponent allows
     obtain ⟨ξ, hξ, e⟩ := people_form ⟨hs, h, hk⟩ fun x hx => by
       obtain ⟨T, hT, eT⟩ := hv x hx
       exact ⟨T, hT, (ha T).trans eT⟩
-    have hal : alone (fun m => peoplePower (n m) X m) = X := funext ha
+    have hal : alone (fun m => groupPower (n m) X m) = X := funext ha
     have key : ∀ w : ℝ, 0 < w → levelL w w = levelL ξ w := fun w hw => by
       have k := e _ (isPeople_one hw h₀)
       rw [hal] at k
-      simp only [n1, peoplePower, aggOf, Multiset.map_singleton, aggLow_singleton, e₀, lowOf_zero,
+      simp only [n1, groupPower, aggOf, Multiset.map_singleton, aggLow_singleton, e₀, lowOf_zero,
         mul_one] at k
       exact k
     have k2 := key 2 two_pos
@@ -190,9 +190,9 @@ theorem people_separable_needed (ho : Outlook.AxiomOneAfterOther X)
   · have k : n ((1, S) ::ₘ {(1, S₀)}) = 2 := by
       rw [nc, n1]
       norm_num
-    show peoplePower (n ((1, S) ::ₘ {(1, S₀)})) X _ ≤ _
+    show groupPower (n ((1, S) ::ₘ {(1, S₀)})) X _ ≤ _
     rw [k]
-    exact peoplePower_cons_le two_pos X one_pos S (isPeople_one one_pos h₀)
+    exact groupPower_cons_le_self two_pos X one_pos S (isPeople_one one_pos h₀)
 
 /-- **The axiom on a common further outlook cannot be left out**: add up another lack of power over
 the humans, `2^(−X) + 4^(−X)`.
@@ -277,10 +277,10 @@ theorem people_noComp_needed (ho : Outlook.AxiomOneAfterOther X)
       alone Φ = X ∧ AxiomPeopleSplit Φ ∧ AxiomPeopleSeparable Φ ∧ AxiomPeopleAlike Φ ∧
         ¬ AxiomPeopleNoComp Φ := by
   have h1 : (-1 : ℝ) ≠ 0 := by norm_num
-  have hP := peoplePower_axioms h1 ho
-  refine ⟨peoplePower (-1) X, funext (alone_peoplePower h1 X), hP.split, hP.separable, hP.alike,
+  have hP := groupPower_axioms h1 ho
+  refine ⟨groupPower (-1) X, funext (alone_groupPower h1 X), hP.split, hP.separable, hP.alike,
     fun h => ?_⟩
-  have e := (peoplePower_noComp_iff h1 fun b => by
+  have e := (groupPower_noComp_iff h1 fun b => by
     obtain ⟨T, hT, eT⟩ := hv (|b| + 1) (by positivity)
     exact ⟨T, hT, by rw [eT]; linarith [le_abs_self b]⟩).1 h
   norm_num at e

@@ -74,7 +74,7 @@ theorem total_beside {r κ : ℝ} (hr : 0 ≤ r) (hκ : 0 ≤ κ) {R : S → S �
     | move d' s' c' =>
       obtain ⟨rfl, hs, hb⟩ := hb
       exact add_le_add (mul_le_mul_of_nonneg_left (h s s' hs) (mul_nonneg hκ
-        (sub_nonneg.2 (disc_le_one hr hc.1)))) (mul_le_mul_of_nonneg_left (ih hc.2 hb)
+        (sub_nonneg.2 (expFactor_le_one hr hc.1)))) (mul_le_mul_of_nonneg_left (ih hc.2 hb)
           (Real.exp_pos _).le)
 
 /-- a course beside one without negative time has none.
@@ -301,13 +301,6 @@ theorem note_keepOpen (p : LongPar) {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ}
 
 /-! ### A metric that fails it -/
 
-/-- the first situation of a course. The argument is the course; the result is a situation.
-
-* `S`: the situations (implicit) -/
-def Course.first : Course S → S
-  | .stay s => s
-  | .move _ s _ => s
-
 /-- the last situation of a course. The argument is the course; the result is a situation.
 
 * `S`: the situations (implicit) -/
@@ -322,7 +315,7 @@ def Course.last : Course S → S
 
 The result is a metric. -/
 noncomputable def trend (ξ : ℝ) : LongMetric := fun _ μ m => Meas.expect μ fun c =>
-  overHumans ξ (profile m c.last) - overHumans ξ (profile m c.first)
+  overHumans ξ (profile m c.last) - overHumans ξ (profile m c.head)
 
 /-- **the rise of power fails the axiom**, as soon as some larger menu gives more power: who has it
 from the beginning on has nothing left to gain.

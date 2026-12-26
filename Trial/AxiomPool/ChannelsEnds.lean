@@ -82,12 +82,12 @@ theorem count_viaTree (ζ r : ℝ) (B : Type) [Fintype B] [Nonempty B] :
     (viaTree (pickOne B) (fun _ => 1) (fun _ => sureUnit) fun _ => 1).Ok ∧
       (viaTree (pickOne B) (fun _ => 1) (fun _ => sureUnit) fun _ => 1).count ζ r
         = 1 + 2 * Fintype.card B := by
-  have hd : discExp r 0 = 1 := by simp [discExp]
+  have hd : expFactor r 0 = 1 := by simp [expFactor]
   have hu : ∀ e, sureUnit.reach e = 1 := fun _ => reach_eq_one sureUnit_ok ⟨(), rfl⟩
   refine ⟨⟨(pickOne_ok B).1, fun _ => one_pos, fun _ => le_rfl, fun _ => ⟨sureUnit_ok,
     fun _ => one_pos, fun _ => le_rfl, fun _ => trivial⟩⟩, ?_⟩
-  show 1 + ∑ y : B, (1 : ℝ) ^ (1 - ζ) * (discExp r 0 * (pickOne B).reach y) ^ ζ
-    * (1 + ∑ e : Unit, (1 : ℝ) ^ (1 - ζ) * (discExp r 0 * sureUnit.reach e) ^ ζ * 1) = _
+  show 1 + ∑ y : B, (1 : ℝ) ^ (1 - ζ) * (expFactor r 0 * (pickOne B).reach y) ^ ζ
+    * (1 + ∑ e : Unit, (1 : ℝ) ^ (1 - ζ) * (expFactor r 0 * sureUnit.reach e) ^ ζ * 1) = _
   simp only [hd, hu, (pickOne_ok B).2, mul_one, Real.one_rpow, Finset.sum_const, Finset.card_univ,
     Fintype.card_unit, nsmul_eq_mul]
   push_cast

@@ -1,4 +1,5 @@
 import Trial.Power.WholeLowRule
+import Trial.Basics
 
 /-!
 # Trial: the axioms on aggregate power, on profiles
@@ -143,6 +144,17 @@ noncomputable def aggLow (ξ : ℝ) (m : Multiset (ℝ × ℝ)) : ℝ :=
 
 The result is a value of level P. -/
 noncomputable def aggOf (ξ : ℝ) (m : Multiset (ℝ × ℝ)) : ℝ := levelL ξ (aggLow ξ m)
+
+/-- **The power of all, from a metric for one human**: `−(1/ξ) log₂ ∑ ω 2^(−ξ X(s))`.
+
+* `σ`: what a human can have: a menu, a situation, a whole life (implicit)
+* `ξ`: the exponent of adding up over humans
+* `X`: the metric for one human
+* `m`: the group: how many humans each player stands for, and what each of them has
+
+The result is a real number, in bits. -/
+noncomputable def groupPower {σ : Type*} (ξ : ℝ) (X : σ → ℝ) (m : Multiset (ℝ × σ)) : ℝ :=
+  aggOf ξ (m.map fun q => (q.1, X q.2))
 
 end WholeAgg
 

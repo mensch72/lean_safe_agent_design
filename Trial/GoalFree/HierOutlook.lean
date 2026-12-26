@@ -244,7 +244,7 @@ theorem WayModel.Sound.prospectValue_outlook (ζ : ℝ) {r : ℝ} (hr : 0 ≤ r)
   · have e : (M.aims p₀ h x).best r (none : Option {y // y ∈ M.ways h x}) = 1 := by
       rw [WayModel.best_aims]
       change laplace r (Measure.dirac 0) = 1
-      rw [laplace_dirac, WholeCount.discExp_zero]
+      rw [laplace_dirac, expFactor_zero]
     rw [e]
     change (1 : ℝ) ^ (1 - ζ) * 1 ^ ζ * prospectValue ζ r (Prospect.point 1 1 0) = 1
     rw [prospectValue_point_one, Real.one_rpow, Real.one_rpow, one_mul, one_mul]

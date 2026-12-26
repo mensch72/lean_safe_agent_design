@@ -128,7 +128,7 @@ with those of the others.
 
 The result is the pair of the two facts. -/
 theorem Team.fixed_law {I Ω : Type} [Fintype I] [DecidableEq I] (T : Team I Ω)
-    (g₀ : ∀ j, T.Plan j) : T.IsBelief (T.fixed g₀) ∧ ∀ i h ω,
+    (g₀ : ∀ j, T.Plan j) : IsLaw (T.fixed g₀) ∧ ∀ i h ω,
       (T.member i (T.fixed g₀)).law h ω = T.law (T.asOne (Function.update g₀ i h)) ω := by
   have e : ∀ f : (∀ j, T.Plan j) → ℝ, ∑ g, T.fixed g₀ g * f g = f g₀ := fun f => by
     rw [Finset.sum_eq_single g₀ (fun g _ h => by rw [Team.fixed, ite_eq_right h, zero_mul])

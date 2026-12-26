@@ -107,7 +107,7 @@ theorem htc_prefix_times (p : Exps) :
   refine ⟨fun S m d s c c' _ hd hc hc' => ?_, fun S H _ _ c ω x x' y y' A hc _ h1 h2 => ?_⟩
   · have o1 : (Course.move d s c).Ok := ⟨hd, hc⟩
     have o2 : (Course.move d s c').Ok := ⟨hd, hc'⟩
-    have h0 : 0 < discExp p.r d := Real.exp_pos _
+    have h0 : 0 < expFactor p.r d := Real.exp_pos _
     rw [← low_le_iff p.η_pos, low_htc p m o1, low_htc p m o2, Course.total, Course.total,
       ← low_htc p m hc, ← low_htc p m hc', add_le_add_iff_left, mul_le_mul_iff_right₀ h0,
       low_le_iff p.η_pos]
@@ -334,41 +334,44 @@ theorem LivesFirst.past {p : Exps} (hL : LivesFirst p L) {m : Population (S → 
       L S (Meas.pure (.move d s (.stay v))) (duo ω x y m)) := by
   have hP := duo_peopled hω x y hm
   have hκ := p.κ_pos
-  have w0 : 0 < discExp p.r d := Real.exp_pos _
-  have w1 : discExp p.r d < 1 := by
-    rw [discExp, ← Real.exp_zero]
+  have w0 : 0 < expFactor p.r d := Real.exp_pos _
+  have w1 : expFactor p.r d < 1 := by
+    rw [expFactor, ← Real.exp_zero]
     exact Real.exp_lt_exp.2 (by have := mul_pos p.r_pos hd; linarith)
   have low : ∀ z, lowOf p.ξ (L S (Meas.pure (.move d s (.stay z))) (duo ω x y m)) =
-      ω * (p.κ * (1 - discExp p.r d) * lowOf p.η (x s) + discExp p.r d * (p.κ * lowOf p.η (x z))) ^
-        (p.ξ / p.η) + (ω * (p.κ * (1 - discExp p.r d) * lowOf p.η (y s) +
-          discExp p.r d * (p.κ * lowOf p.η (y z))) ^ (p.ξ / p.η) +
-      (m.map fun q => q.1 * (p.κ * (1 - discExp p.r d) * lowOf p.η (q.2 s) +
-        discExp p.r d * (p.κ * lowOf p.η (q.2 z))) ^ (p.ξ / p.η)).sum) := fun z => by
+      ω * (p.κ * (1 - expFactor p.r d) * lowOf p.η (x s)
+        + expFactor p.r d * (p.κ * lowOf p.η (x z))) ^
+        (p.ξ / p.η) + (ω * (p.κ * (1 - expFactor p.r d) * lowOf p.η (y s) +
+          expFactor p.r d * (p.κ * lowOf p.η (y z))) ^ (p.ξ / p.η) +
+      (m.map fun q => q.1 * (p.κ * (1 - expFactor p.r d) * lowOf p.η (q.2 s) +
+        expFactor p.r d * (p.κ * lowOf p.η (q.2 z))) ^ (p.ξ / p.η)).sum) := fun z => by
     rw [hL.low hP (c := .move d s (.stay z)) ⟨hd.le, trivial⟩]
     simp only [duo, Multiset.map_cons, Multiset.sum_cons, Course.total]
   have eu := low u
   have ev := low v
-  rw [show (m.map fun q => q.1 * (p.κ * (1 - discExp p.r d) * lowOf p.η (q.2 s) +
-      discExp p.r d * (p.κ * lowOf p.η (q.2 v))) ^ (p.ξ / p.η)) = m.map fun q => q.1 *
-      (p.κ * (1 - discExp p.r d) * lowOf p.η (q.2 s) + discExp p.r d *
+  rw [show (m.map fun q => q.1 * (p.κ * (1 - expFactor p.r d) * lowOf p.η (q.2 s) +
+      expFactor p.r d * (p.κ * lowOf p.η (q.2 v))) ^ (p.ξ / p.η)) = m.map fun q => q.1 *
+      (p.κ * (1 - expFactor p.r d) * lowOf p.η (q.2 s) + expFactor p.r d *
       (p.κ * lowOf p.η (q.2 u))) ^ (p.ξ / p.η) from
       Multiset.map_congr rfl fun q hq => by rw [h5 q hq], h3, h4] at ev
   have g1 := mul_lt_mul_of_pos_left ((lowOf_lt_iff p.η_pos).2 h1)
     (mul_pos hκ (sub_pos.2 w1))
   have g2 := mul_lt_mul_of_pos_left (mul_lt_mul_of_pos_left ((lowOf_lt_iff p.η_pos).2 h2) hκ) w0
-  have g0 : 0 ≤ p.κ * (1 - discExp p.r d) * lowOf p.η (y s) +
-      discExp p.r d * (p.κ * lowOf p.η (x u)) := by
+  have g0 : 0 ≤ p.κ * (1 - expFactor p.r d) * lowOf p.η (y s) +
+      expFactor p.r d * (p.κ * lowOf p.η (x u)) := by
     have := lowOf_pos p.η (y s)
     have := lowOf_pos p.η (x u)
     have := sub_pos.2 w1
     positivity
   have q0 := div_pos p.ξ_pos p.η_pos
-  have c1 := add_lt_add_of_lt_of_le g1 (le_refl (discExp p.r d * (p.κ * lowOf p.η (x u))))
-  have c2 := add_lt_add_of_le_of_lt (le_refl (p.κ * (1 - discExp p.r d) * lowOf p.η (x s))) g2
-  have c3 : p.κ * (1 - discExp p.r d) * lowOf p.η (x s) + discExp p.r d * (p.κ * lowOf p.η (x u)) +
-      (p.κ * (1 - discExp p.r d) * lowOf p.η (y s) + discExp p.r d * (p.κ * lowOf p.η (y u))) =
-      p.κ * (1 - discExp p.r d) * lowOf p.η (y s) + discExp p.r d * (p.κ * lowOf p.η (x u)) +
-      (p.κ * (1 - discExp p.r d) * lowOf p.η (x s) + discExp p.r d * (p.κ * lowOf p.η (y u))) := by
+  have c1 := add_lt_add_of_lt_of_le g1 (le_refl (expFactor p.r d * (p.κ * lowOf p.η (x u))))
+  have c2 := add_lt_add_of_le_of_lt (le_refl (p.κ * (1 - expFactor p.r d) * lowOf p.η (x s))) g2
+  have c3 : p.κ * (1 - expFactor p.r d) * lowOf p.η (x s)
+      + expFactor p.r d * (p.κ * lowOf p.η (x u)) +
+      (p.κ * (1 - expFactor p.r d) * lowOf p.η (y s) + expFactor p.r d * (p.κ * lowOf p.η (y u))) =
+      p.κ * (1 - expFactor p.r d) * lowOf p.η (y s) + expFactor p.r d * (p.κ * lowOf p.η (x u)) +
+      (p.κ * (1 - expFactor p.r d) * lowOf p.η (x s)
+        + expFactor p.r d * (p.κ * lowOf p.η (y u))) := by
     ring
   refine ⟨fun h => (lowOf_lt_iff p.ξ_pos).1 ?_, fun h => lowOf_inj p.ξ_pos.ne' ?_,
     fun h => (lowOf_lt_iff p.ξ_pos).1 ?_⟩

@@ -107,14 +107,14 @@ theorem longLow_strict (p : LongPar) {y y' : S → ℝ} {s t : S} (ht : F.Reach 
       exact mul_lt_mul_of_pos_left hy p.κ_pos
     · rw [longLow_step he, longLow_step he]
       obtain ⟨m, hm, hm0⟩ := hl.resolve_left he
-      have hd : ∀ a ∈ (F.next t).support, discExp p.r a.1 ≤ 1 := fun a ha => Real.exp_le_one_iff.2
+      have hd : ∀ a ∈ (F.next t).support, expFactor p.r a.1 ≤ 1 := fun a ha => Real.exp_le_one_iff.2
         (neg_nonpos.2 (mul_nonneg p.r_pos.le (F.wait_nonneg t he a ha)))
       have hv : ∀ a ∈ (F.next t).support, longLow F p y a.2 ≤ longLow F p y' a.2 := fun a ha =>
         longLow_mono p a.2 fun u hu => h u (ReflTransGen.head ⟨he, a.1, ha⟩ hu)
       refine expect_lt (F.prob t he).1 (fun a ha => ?_) ⟨m, hm, ?_⟩
       · exact add_le_add (mul_le_mul_of_nonneg_left hy.le (mul_nonneg p.κ_pos.le
           (sub_nonneg.2 (hd a ha)))) (mul_le_mul_of_nonneg_left (hv a ha) (Real.exp_pos _).le)
-      · have h1 : discExp p.r m.1 < 1 :=
+      · have h1 : expFactor p.r m.1 < 1 :=
           Real.exp_lt_one_iff.2 (neg_neg_of_pos (mul_pos p.r_pos hm0))
         exact add_lt_add_of_lt_of_le (mul_lt_mul_of_pos_left hy (mul_pos p.κ_pos (sub_pos.2 h1)))
           (mul_le_mul_of_nonneg_left (hv m hm) (Real.exp_pos _).le)
@@ -124,12 +124,12 @@ theorem longLow_strict (p : LongPar) {y y' : S → ℝ} {s t : S} (ht : F.Reach 
     have h1 := ih fun v hv => h v (ReflTransGen.head ⟨he, d, hd⟩ hv)
     rw [longLow_step he, longLow_step he]
     refine expect_lt (F.prob s he).1 (fun a ha => ?_) ⟨(d, u), hd, ?_⟩
-    · have h2 : discExp p.r a.1 ≤ 1 := Real.exp_le_one_iff.2
+    · have h2 : expFactor p.r a.1 ≤ 1 := Real.exp_le_one_iff.2
         (neg_nonpos.2 (mul_nonneg p.r_pos.le (F.wait_nonneg s he a ha)))
       exact add_le_add (mul_le_mul_of_nonneg_left (h s ReflTransGen.refl) (mul_nonneg p.κ_pos.le
         (sub_nonneg.2 h2))) (mul_le_mul_of_nonneg_left (longLow_mono p a.2 fun v hv =>
           h v (ReflTransGen.head ⟨he, a.1, ha⟩ hv)) (Real.exp_pos _).le)
-    · have h2 : discExp p.r d ≤ 1 := Real.exp_le_one_iff.2
+    · have h2 : expFactor p.r d ≤ 1 := Real.exp_le_one_iff.2
         (neg_nonpos.2 (mul_nonneg p.r_pos.le (F.wait_nonneg s he (d, u) hd)))
       exact add_lt_add_of_le_of_lt (mul_le_mul_of_nonneg_left (h s ReflTransGen.refl)
         (mul_nonneg p.κ_pos.le (sub_nonneg.2 h2))) (mul_lt_mul_of_pos_left h1 (Real.exp_pos _))

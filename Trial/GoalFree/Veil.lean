@@ -10,7 +10,7 @@ one human will have. Or a group can be split into shares that have these situati
 decides between the `S_c`. This is the idea of the veil of ignorance: to value a group, think of one
 human who does not know yet which place in it they will have.
 
-* `peoplePower_veil_iff`: the power of all `−(1/ξ) log₂ ∑ w 2^(−ξ X(S))` meets the axiom exactly if
+* `groupPower_veil_iff`: the power of all `−(1/ξ) log₂ ∑ w 2^(−ξ X(S))` meets the axiom exactly if
   `X` takes, after a lot that is seen, the mean of order `−ξ` of the numbers `2^X` of options.
 * `not_mean_of_neg`: with the list of `family_iff` no metric for one human takes the mean of a
   negative order.
@@ -21,7 +21,7 @@ human who does not know yet which place in it they will have.
 * **`not_veil_of_noComp`**: so with "no compensation" the veil axiom fails, whichever metric of the
   family is taken for one human. `regKlyubin ζ r` (`β = 0`) fails it even without "no
   compensation" (`not_veil_of_bits`).
-* `peoplePower_times`: `k` times as many humans in the same situations change the power of all by
+* `groupPower_times`: `k` times as many humans in the same situations change the power of all by
   `−(1/ξ) log₂ k`; so the veil axiom, which speaks of one human in total, says for any other total
   that the value is the one of the lot plus a term that depends only on the number of humans.
 * `veil_spread`: whatever else holds, with the veil axiom and with no gain on average by drawing a
@@ -41,18 +41,6 @@ variable {X : Situation → ℝ} {Φ : Multiset (ℝ × Situation) → ℝ}
 
 /-! ### The axiom -/
 
-/-- **A group, given as a family**: the player `h` stands for `w h` humans and has the situation
-`S h`.
-
-* `[Fintype H]`: `H` is finite
-* `H`: the players, a finite type (implicit)
-* `w`: the numbers of humans
-* `S`: the situations
-
-The result is the group, a multiset of pairs (number of humans, situation). -/
-def people {H : Type} [Fintype H] (w : H → ℝ) (S : H → Situation) : Multiset (ℝ × Situation) :=
-  Finset.univ.val.map fun h => (w h, S h)
-
 /-- a family of players is a group.
 
 * `H`: the players (implicit)
@@ -61,9 +49,9 @@ def people {H : Type} [Fintype H] (w : H → ℝ) (S : H → Situation) : Multis
 * `w`: the numbers of humans (implicit), with `hw`: positive
 * `S`: the situations (implicit), with `hS`: sound
 
-The result is `IsPeople (people w S)`. -/
+The result is `IsPeople (players w S)`. -/
 theorem isPeople_people {H : Type} [Fintype H] [Nonempty H] {w : H → ℝ} {S : H → Situation}
-    (hw : ∀ h, 0 < w h) (hS : ∀ h, (S h).Ok) : IsPeople (people w S) :=
+    (hw : ∀ h, 0 < w h) (hS : ∀ h, (S h).Ok) : IsPeople (players w S) :=
   ⟨fun e => (Finset.univ_nonempty (α := H)).ne_empty
       (Finset.val_eq_zero.1 (Multiset.map_eq_zero.1 e)), fun q hq => by
     obtain ⟨h, _, rfl⟩ := Multiset.mem_map.1 hq
@@ -79,7 +67,7 @@ The axiom quantifies over the cases `C`, the shares or chances `γ`, and the sit
 result is a proposition. -/
 def AxiomVeil (Φ : Multiset (ℝ × Situation) → ℝ) : Prop :=
   ∀ (C : Type) [Fintype C] (γ : C → ℝ) (S : C → Situation), (∀ c, 0 < γ c) → ∑ c, γ c = 1 →
-    (∀ c, (S c).Ok) → Φ (people γ S) = alone Φ (lot γ S)
+    (∀ c, (S c).Ok) → Φ (players γ S) = alone Φ (lot γ S)
 
 /-- the power of all, for a group that is given as a family.
 
@@ -90,10 +78,10 @@ def AxiomVeil (Φ : Multiset (ℝ × Situation) → ℝ) : Prop :=
 * `w`, `S`: their numbers of humans and their situations
 
 The result is the equation. -/
-theorem peoplePower_people (ξ : ℝ) (X : Situation → ℝ) {H : Type} [Fintype H] (w : H → ℝ)
+theorem groupPower_players (ξ : ℝ) (X : Situation → ℝ) {H : Type} [Fintype H] (w : H → ℝ)
     (S : H → Situation) :
-    peoplePower ξ X (people w S) = levelL ξ (∑ h, w h * lowOf ξ (X (S h))) := by
-  rw [peoplePower, people, Multiset.map_map, aggOf, aggLow, Multiset.map_map]
+    groupPower ξ X (players w S) = levelL ξ (∑ h, w h * lowOf ξ (X (S h))) := by
+  rw [groupPower, players, Multiset.map_map, aggOf, aggLow, Multiset.map_map]
   rfl
 
 /-! ### When the form meets it -/
@@ -106,8 +94,8 @@ the order `−ξ`** after a lot that is seen.
 * `X`: the metric for one human (implicit)
 
 The result is the equivalence. -/
-theorem peoplePower_veil_iff {ξ : ℝ} (hξ : ξ ≠ 0) :
-    AxiomVeil (peoplePower ξ X) ↔ AxiomSeenLotMean (-ξ) X := by
+theorem groupPower_veil_iff {ξ : ℝ} (hξ : ξ ≠ 0) :
+    AxiomVeil (groupPower ξ X) ↔ AxiomSeenLotMean (-ξ) X := by
   have l : ∀ x : ℝ, (2 : ℝ) ^ (-ξ * x) = lowOf ξ x := fun x => by rw [lowOf, neg_mul]
   constructor
   · intro h C _ γ S h0 h1 hS
@@ -119,13 +107,13 @@ theorem peoplePower_veil_iff {ξ : ℝ} (hξ : ξ ≠ 0) :
       exact zero_ne_one h1
     have pos : 0 < ∑ c, γ c * lowOf ξ (X (S c)) :=
       Finset.sum_pos (fun c _ => mul_pos (h0 c) (lowOf_pos ξ _)) Finset.univ_nonempty
-    rw [alone_peoplePower hξ, peoplePower_people] at e
+    rw [alone_groupPower hξ, groupPower_players] at e
     simp only [l]
     rw [← e, lowOf_levelL hξ pos]
   · intro h C _ γ S h0 h1 hS
     have e := h C γ S h0 h1 hS
     simp only [l] at e
-    rw [alone_peoplePower hξ, peoplePower_people, ← e, levelL_lowOf hξ]
+    rw [alone_groupPower hξ, groupPower_players, ← e, levelL_lowOf hξ]
 
 /-- **More humans in the same situations**: if each player stands for `k` times as many humans, the
 power of all rises by `−(1/ξ) log₂ k`.
@@ -139,10 +127,10 @@ power of all rises by `−(1/ξ) log₂ k`.
 * `k`: the factor (implicit), with `hk`: positive
 
 The result is the equation. -/
-theorem peoplePower_times (ξ : ℝ) (X : Situation → ℝ) {H : Type} [Fintype H] [Nonempty H]
+theorem groupPower_times (ξ : ℝ) (X : Situation → ℝ) {H : Type} [Fintype H] [Nonempty H]
     {w : H → ℝ} (S : H → Situation) (hw : ∀ h, 0 < w h) {k : ℝ} (hk : 0 < k) :
-    peoplePower ξ X (people (fun h => k * w h) S) = levelL ξ k + peoplePower ξ X (people w S) := by
-  rw [peoplePower_people, peoplePower_people, ← levelL_mul ξ hk
+    groupPower ξ X (players (fun h => k * w h) S) = levelL ξ k + groupPower ξ X (players w S) := by
+  rw [groupPower_players, groupPower_players, ← levelL_mul ξ hk
     (Finset.sum_pos (fun h _ => mul_pos (hw h) (lowOf_pos ξ _)) Finset.univ_nonempty),
     Finset.mul_sum]
   exact congrArg (levelL ξ) (Finset.sum_congr rfl fun h _ => mul_assoc _ _ _)
@@ -247,22 +235,22 @@ theorem people_veil_iff (Φ : Multiset (ℝ × Situation) → ℝ) :
         (OptionAxioms (alone Φ) ∧ AxiomSeenLot (alone Φ) ∧ AxiomLotNoGain (alone Φ)) ∧
         AxiomVeil Φ) ↔
       ∃ β ζ r : ℝ, 0 < β ∧ β ≤ 1 ∧ 1 ≤ ζ ∧ 0 ≤ r ∧
-        ∀ m, IsPeople m → Φ m = peoplePower (-β) (familyPower β ζ r) m := by
+        ∀ m, IsPeople m → Φ m = groupPower (-β) (familyPower β ζ r) m := by
   constructor
   · rintro ⟨hp, ⟨hX, hs, hg⟩, hv⟩
     obtain ⟨ξ, hξ, e⟩ := people_form hp fun x hx => hX.exists_value hs hg hx
     obtain ⟨h0, h1, ζ, r, hζ, hr, e'⟩ :=
-      veil_order hX hs hg hξ ((peoplePower_veil_iff hξ).1 (hv.congr e))
+      veil_order hX hs hg hξ ((groupPower_veil_iff hξ).1 (hv.congr e))
     refine ⟨-ξ, ζ, r, h0, h1, hζ, hr, fun m hm => ?_⟩
     rw [neg_neg]
-    exact (e m hm).trans (peoplePower_congr fun q hq => e' _ (hm.member q hq).2)
+    exact (e m hm).trans (groupPower_congr fun q hq => e' _ (hm.member q hq).2)
   · rintro ⟨β, ζ, r, h0, h1, hζ, hr, e⟩
     have hn : -β ≠ 0 := (neg_neg_of_pos h0).ne
     obtain ⟨a1, a2, a3⟩ := familyPower_axioms h0.le h1 hζ hr
-    refine ⟨(peoplePower_axioms hn a1.oneAfterOther).congr e, ?_, ?_⟩
+    refine ⟨(groupPower_axioms hn a1.oneAfterOther).congr e, ?_, ?_⟩
     · exact (family_iff _).2 ⟨β, ζ, r, h0.le, h1, hζ, hr, fun S hS =>
-        (e _ (isPeople_one one_pos hS)).trans (alone_peoplePower hn _ S)⟩
-    · refine AxiomVeil.congr ((peoplePower_veil_iff hn).2 ?_) fun m hm => (e m hm).symm
+        (e _ (isPeople_one one_pos hS)).trans (alone_groupPower hn _ S)⟩
+    · refine AxiomVeil.congr ((groupPower_veil_iff hn).2 ?_) fun m hm => (e m hm).symm
       rw [neg_neg]
       exact (familyPower_mean h0 h1 hζ hr).2
 
@@ -281,7 +269,7 @@ theorem not_veil_of_noComp (hp : PeopleAxioms Φ) (hn : AxiomPeopleNoComp Φ)
     ¬ AxiomVeil Φ := fun hv => by
   obtain ⟨ξ, β, ζ, r, hξ, h0, h1, hζ, hr, e⟩ :=
     (people_family_iff Φ).1 ⟨hp, hn, hX, hs, hg⟩
-  have hm := (peoplePower_veil_iff hξ.ne').1 (hv.congr e)
+  have hm := (groupPower_veil_iff hξ.ne').1 (hv.congr e)
   obtain ⟨a1, a2, a3⟩ := familyPower_axioms h0 h1 hζ hr
   exact not_mean_of_neg a1 a2 a3 (neg_neg_of_pos hξ) hm
 
@@ -300,7 +288,7 @@ theorem not_veil_of_bits (hp : PeopleAxioms Φ) (hX : RegAxioms (alone Φ)) : ¬
     obtain ⟨ξ, hξ, e⟩ := people_form hp fun x hx =>
       exists_value hX.shared (Or.inl hX.seenLotBits) (ok_freeChoice Bool) (h1 ▸ one_pos) hx
     exact not_mean_of_bits hX.shared hX.optionsAdd (neg_ne_zero.2 hξ)
-      ((peoplePower_veil_iff hξ).1 (hv.congr e)) hX.seenLotBits
+      ((groupPower_veil_iff hξ).1 (hv.congr e)) hX.seenLotBits
 
 /-- **Behind the veil inequality does not lower the value**: a group in which the shares `γ c` have
 the powers `X (S c)` is worth at least the mean of these powers, in bits.
@@ -318,7 +306,7 @@ the powers `X (S c)` is worth at least the mean of these powers, in bits.
 The result is the inequality. -/
 theorem veil_spread (hv : AxiomVeil Φ) (hg : AxiomLotNoGain (alone Φ)) {C : Type} [Fintype C]
     {γ : C → ℝ} {S : C → Situation} (h0 : ∀ c, 0 < γ c) (h1 : ∑ c, γ c = 1)
-    (hS : ∀ c, (S c).Ok) : ∑ c, γ c * alone Φ (S c) ≤ Φ (people γ S) := by
+    (hS : ∀ c, (S c).Ok) : ∑ c, γ c * alone Φ (S c) ≤ Φ (players γ S) := by
   rw [hv C γ S h0 h1 hS]
   exact hg C γ S h0 h1 hS
 

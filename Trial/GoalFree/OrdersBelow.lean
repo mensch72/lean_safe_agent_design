@@ -118,7 +118,7 @@ noncomputable def leastValue (α ζ r : ℝ) (S : Situation) : ℝ :=
 
 /-- a bound of all sums from below is a bound of the least one.
 
-* `h`: `∀ (p : S.menu.Opt → ℝ), GoalFree.IsLaw p → b ≤ GoalFree.orderSum α ζ r S p`
+* `h`: `∀ (p : S.menu.Opt → ℝ), IsLaw p → b ≤ GoalFree.orderSum α ζ r S p`
 * `α`, `ζ`, `r`: the order, the exponent and the discount rate
 * `S`: the situation (implicit)
 * `b`: the bound (implicit), with `h`: it holds for each law on the plans
@@ -131,7 +131,7 @@ theorem le_leastValue (α ζ r : ℝ) {S : Situation} {b : ℝ}
 
 /-- the least sum is not greater than any other one.
 
-* `hS`, `hp`: `S.Ok`; `GoalFree.IsLaw p`
+* `hS`, `hp`: `S.Ok`; `IsLaw p`
 * `α`, `ζ`, `r`: the order, the exponent and the discount rate
 * `S`: the situation (implicit), with `hS`: its laws hold
 * `p`: the chances of the plans (implicit), with `hp`: a law
@@ -297,7 +297,7 @@ theorem leastValue_within_le {α ζ : ℝ} (a0 : 0 < α) (a1 : α ≤ 1) (hζ : 
 
 * `[Fintype J]`, `[Nonempty J]`, `[Fintype (I × (Y → J))]`: `J` is finite; `J` is not empty; `(I ×
   (Y → J))` is finite
-* `hP`, `hw`: `GoalFree.IsLaw P`; `∀ (i : I), 0 ≤ w i`
+* `hP`, `hw`: `IsLaw P`; `∀ (i : I), 0 ≤ w i`
 * `I`, `Y`, `J`: the first plans, the first outcomes and the later plans, finitely many plans
   (implicit)
 * `P`: the chances of the pairs of a first plan and later plans (implicit), with `hP`: a law

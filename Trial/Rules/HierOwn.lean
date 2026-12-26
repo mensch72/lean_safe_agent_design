@@ -225,7 +225,7 @@ theorem VL_pos [Fintype H] (hN : N.Ok) (hS : N.Sound) {p : Sit ι St → Ar → 
           have h2 : ∀ a ∈ (N.base.model ix.1).robotMenu ix.2, 0 <
               Meas.expect ((N.base.model ix.1).moveLawOf ix.2 a) fun m =>
                 (2 : ℝ) ^ (-(N.par.η * N.P p (ix :: up))) * stayExp N.par.ωr m.1 +
-                  discExp N.par.ωr m.1 * N.VL p ((⟨ix.1, m.2⟩ : Σ i, St i) :: up) :=
+                  expFactor N.par.ωr m.1 * N.VL p ((⟨ix.1, m.2⟩ : Σ i, St i) :: up) :=
             fun a ha => WholeLow.expect_pos_on (hS.move ix.1 ix.2 ht a ha) fun m hm =>
               add_pos_of_nonneg_of_pos (mul_nonneg (Real.rpow_nonneg zero_le_two _)
                 (stayExp_nonneg hS.rate (hS.dur ix.1 ix.2 ht a ha m hm)))
@@ -303,7 +303,7 @@ theorem V_cont (hN : N.Ok) (hS : N.Sound) (p : Sit ι St → Ar → ℝ) (h : H)
         1 + ∑ y ∈ (N.base.model ix.1).ways h ix.2,
           termReal N.par.ζ ((N.base.model ix.1).wayW h y / N.par.p₀)
             (∑ a ∈ (N.base.model ix.1).robotMenu ix.2, q a *
-              Meas.expect (N.aimOf ix.1 h ix.2 y a) (discExp N.par.ωH)) *
+              Meas.expect (N.aimOf ix.1 h ix.2 y a) (expFactor N.par.ωH)) *
             N.V p h ((⟨ix.1, y.2⟩ : Σ i, St i) :: up) := funext fun q => by
       rw [V_move hN _ h hs.1 hs.2, Function.update_self]
       refine congrArg (1 + ·) (Finset.sum_congr rfl fun y hy => ?_)
@@ -366,7 +366,7 @@ theorem VL_cont [Fintype H] [Nonempty H] (hN : N.Ok) (hS : N.Sound) {p : Sit ι 
             (N.base.model ix.1).moveLawOf ix.2 a m *
               ((2 : ℝ) ^ (-(N.par.η * N.P (Function.update p (ix :: up) q) (ix :: up))) *
                 stayExp N.par.ωr m.1 +
-                  discExp N.par.ωr m.1 * N.VL p ((⟨ix.1, m.2⟩ : Σ i, St i) :: up)) :=
+                  expFactor N.par.ωr m.1 * N.VL p ((⟨ix.1, m.2⟩ : Σ i, St i) :: up)) :=
         funext fun q => by
       rw [VL_move hN _ hs.1 hs.2]
       refine Finset.sum_congr rfl fun a ha => ?_
@@ -693,10 +693,10 @@ theorem QMove_eq [Fintype H] (hN : N.Ok) (p : Sit ι St → Ar → ℝ) (ix : Σ
     (up : Sit ι St) (a : Ar) : N.QMove p (ix :: up) a = levelL N.par.η
       (Meas.expect ((N.base.model ix.1).moveLawOf ix.2 a) fun m =>
         (2 : ℝ) ^ (-(N.par.η * N.P p (ix :: up))) * stayExp N.par.ωr m.1 +
-          discExp N.par.ωr m.1 * N.VL p ((⟨ix.1, m.2⟩ : Σ i, St i) :: up)) := by
+          expFactor N.par.ωr m.1 * N.VL p ((⟨ix.1, m.2⟩ : Σ i, St i) :: up)) := by
   refine congrArg (levelL N.par.η) (Meas.expect_congr fun m _ => ?_)
   refine congrArg (fun v => (2 : ℝ) ^ (-(N.par.η * N.P p (ix :: up))) * stayExp N.par.ωr m.1 +
-    discExp N.par.ωr m.1 * v) ?_
+    expFactor N.par.ωr m.1 * v) ?_
   exact ((N.under p).lowCount_settle (handLaw_under N.aimOf p hN.hand)
     (flowLaw_under N.aimOf p hN.act) _ _ _ _ _).symm
 
@@ -768,7 +768,7 @@ theorem QMove_cont [Fintype H] [Nonempty H] (hN : N.Ok) (hS : N.Sound) {p : Sit 
           (N.base.model ix.1).moveLawOf ix.2 a m *
             ((2 : ℝ) ^ (-(N.par.η * N.P (Function.update p (ix :: up) q) (ix :: up))) *
               stayExp N.par.ωr m.1 +
-                discExp N.par.ωr m.1 * N.VL p ((⟨ix.1, m.2⟩ : Σ i, St i) :: up))) :=
+                expFactor N.par.ωr m.1 * N.VL p ((⟨ix.1, m.2⟩ : Σ i, St i) :: up))) :=
         funext fun q => by
       rw [QMove_eq hN]
       refine congrArg _ (Finset.sum_congr rfl fun m hm => ?_)
@@ -784,7 +784,7 @@ theorem QMove_cont [Fintype H] [Nonempty H] (hN : N.Ok) (hS : N.Sound) {p : Sit 
             continuousOn_const) continuousOn_const)) fun q hq => ?_) _)
     refine (WholeLow.expect_pos_on (hS.move ix.1 ix.2 hs.2 a ha) (f := fun m =>
       (2 : ℝ) ^ (-(N.par.η * N.P (Function.update p (ix :: up) q) (ix :: up))) *
-        stayExp N.par.ωr m.1 + discExp N.par.ωr m.1 *
+        stayExp N.par.ωr m.1 + expFactor N.par.ωr m.1 *
           N.VL p ((⟨ix.1, m.2⟩ : Σ i, St i) :: up)) fun m hm => ?_).ne'
     exact add_pos_of_nonneg_of_pos (mul_nonneg (Real.rpow_nonneg zero_le_two _)
       (stayExp_nonneg hS.rate (hS.dur ix.1 ix.2 hs.2 a ha m hm)))

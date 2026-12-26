@@ -177,8 +177,8 @@ theorem lottery_own (p : Exps) (z : Option Bool → ℝ) {U T : ℝ}
     lowOf p.η (ownPower p (lottery p.r) z) =
       ((U ^ (p.θ / p.η) + T ^ (p.θ / p.η)) / 2) ^ (p.η / p.θ) := by
   have hc : ∀ b, (future p.r b).Ok := fun b => ⟨(clock_time p.r_pos).le, trivial⟩
-  have hD : discExp p.r (Real.log 2 / p.r) = 1 / 2 := by
-    rw [discExp, mul_div_cancel₀ _ p.r_pos.ne', Real.exp_neg, Real.exp_log two_pos, one_div]
+  have hD : expFactor p.r (Real.log 2 / p.r) = 1 / 2 := by
+    rw [expFactor, mul_div_cancel₀ _ p.r_pos.ne', Real.exp_neg, Real.exp_log two_pos, one_div]
   have h1 : ∀ b, lowOf p.θ (overTime p.η p.r p.κ z (future p.r b)) =
       (p.κ * ((lowOf p.η (z none) + lowOf p.η (z (some b))) / 2)) ^ (p.θ / p.η) := fun b => by
     rw [overTime, lowOf_levelL_rpow p.θ p.η (time_pos p z (hc b)), future, Course.total,

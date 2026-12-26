@@ -341,14 +341,6 @@ theorem not_sI5_of_sN {V : Type} [Preorder V] (S : List ℝ → V) (hN : AxiomSN
 
 /-! ### Composition additivity gives the parameter 1 -/
 
-/-- **the capabilities of the conjunction goals of two independent models**: all products of a
-capability of the first and one of the second.
-
-* `l`, `l'`: the capabilities in the two models
-
-The result is the list of the products `x y`. -/
-def prodCaps (l l' : List ℝ) : List ℝ := l.flatMap fun x => l'.map fun y => x * y
-
 /-- sums over the conjunction goals of a multiplicative function.
 
 * `e`: the function
@@ -356,10 +348,10 @@ def prodCaps (l l' : List ℝ) : List ℝ := l.flatMap fun x => l'.map fun y => 
 * `h`: the hypothesis `e (x y) = e x · e y` for `x ∈ l`, `y ∈ l'`
 
 The result is `∑ e (x y) = (∑ e x) (∑ e y)`. -/
-theorem sum_map_prodCaps (e : ℝ → ℝ) (l l' : List ℝ)
+theorem sum_map_conjCaps (e : ℝ → ℝ) (l l' : List ℝ)
     (h : ∀ x ∈ l, ∀ y ∈ l', e (x * y) = e x * e y) :
-    ((prodCaps l l').map e).sum = (l.map e).sum * (l'.map e).sum := by
-  unfold prodCaps
+    ((conjCaps l l').map e).sum = (l.map e).sum * (l'.map e).sum := by
+  unfold conjCaps
   induction l with
   | nil => simp
   | cons a l ih =>
@@ -376,16 +368,16 @@ theorem sum_map_prodCaps (e : ℝ → ℝ) (l l' : List ℝ)
 * `l`, `l'`: the capabilities in the two models
 * `hl`, `hl'`: the hypotheses that both satisfy `PartAttCaps`
 
-The result is `PartAttCaps (prodCaps l l')`. -/
-theorem partAttCaps_prodCaps (l l' : List ℝ) (hl : PartAttCaps l) (hl' : PartAttCaps l') :
-    PartAttCaps (prodCaps l l') := by
+The result is `PartAttCaps (conjCaps l l')`. -/
+theorem partAttCaps_conjCaps (l l' : List ℝ) (hl : PartAttCaps l) (hl' : PartAttCaps l') :
+    PartAttCaps (conjCaps l l') := by
   refine ⟨fun z hz => ?_, ?_⟩
   · obtain ⟨x, hx, h⟩ := List.mem_flatMap.1 hz
     obtain ⟨y, hy, rfl⟩ := List.mem_map.1 h
     obtain ⟨h1, h2⟩ := hl.1 x hx
     obtain ⟨h3, h4⟩ := hl'.1 y hy
     exact ⟨mul_nonneg h1 h3, (mul_le_of_le_one_right h1 h4).trans h2⟩
-  · have h := sum_map_prodCaps id l l' fun _ _ _ _ => rfl
+  · have h := sum_map_conjCaps id l l' fun _ _ _ _ => rfl
     simp only [List.map_id_fun, id_eq] at h
     rw [h]
     nlinarith [hl.2, hl'.2]
@@ -395,10 +387,10 @@ steerability is additive over independent product models with conjunction goals.
 
 * `S`: the steerability, a function of the list of the capabilities
 
-The result is the proposition `S (prodCaps l l') = S l + S l'` for the capabilities `l`, `l'` of any
+The result is the proposition `S (conjCaps l l') = S l + S l'` for the capabilities `l`, `l'` of any
 two partitions. -/
 def AxiomSI7caps (S : List ℝ → ℝ) : Prop :=
-  ∀ l l', PartAttCaps l → PartAttCaps l' → S (prodCaps l l') = S l + S l'
+  ∀ l l', PartAttCaps l → PartAttCaps l' → S (conjCaps l l') = S l + S l'
 
 /-- every sum `≥ 1` is that of the capabilities of a partition.
 
@@ -460,9 +452,9 @@ theorem prop4_sI7 (S : List ℝ → ℝ) (φ Φ : ℝ → ℝ) (hφ : StrictMono
       obtain ⟨l, hl, hls⟩ := exists_partAttCaps_sum _ (hpow s hs)
       obtain ⟨l', hl', hls'⟩ := exists_partAttCaps_sum _ (hpow t ht)
       have h4 := h7 l l' hl hl'
-      have h5 : (prodCaps l l').sum = l.sum * l'.sum := by
-        simpa using sum_map_prodCaps id l l' fun _ _ _ _ => rfl
-      rw [hS' l hl, hS' l' hl', hS' _ (partAttCaps_prodCaps l l' hl hl'), h5, hls, hls',
+      have h5 : (conjCaps l l').sum = l.sum * l'.sum := by
+        simpa using sum_map_conjCaps id l l' fun _ _ _ _ => rfl
+      rw [hS' l hl, hS' l' hl', hS' _ (partAttCaps_conjCaps l l' hl hl'), h5, hls, hls',
         ← Real.rpow_add two_pos] at h4
       exact h4
   refine ⟨_, h2, fun l hl => ?_⟩
@@ -524,7 +516,7 @@ theorem steerAtt_sI7 (ζp : ℝ) (hζ : ζp ≠ 0) : AxiomSI7caps (steerAtt ζp)
     have h2 := hl.2
     rw [List.sum_eq_zero h1] at h2
     linarith
-  rw [steerAtt, steerAtt, steerAtt, sum_map_prodCaps (fun x => x ^ ζp) l l'
+  rw [steerAtt, steerAtt, steerAtt, sum_map_conjCaps (fun x => x ^ ζp) l l'
     fun x hx y hy => Real.mul_rpow (hl.1 x hx).1 (hl'.1 y hy).1]
   exact Real.logb_mul (hpos l hl) (hpos l' hl')
 

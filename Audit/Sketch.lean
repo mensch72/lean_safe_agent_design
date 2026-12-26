@@ -28,6 +28,7 @@ import Trial.Aspiration.SetValuedJoint
 import Trial.Aspiration.SetValuedLemma1
 import Trial.Aspiration.SetValuedMarkov
 import Trial.Aspiration.SetValuedSplit
+import Trial.Aspiration.Sets
 import Trial.AxiomPool.AcrossHumans
 import Trial.AxiomPool.AddBits
 import Trial.AxiomPool.Agree
@@ -106,6 +107,7 @@ import Trial.AxiomPool.TransfersLives
 import Trial.AxiomPool.Trees
 import Trial.AxiomPool.TwoWorlds
 import Trial.AxiomPool.Volumes
+import Trial.Basics
 import Trial.CIRL.Belief
 import Trial.CIRL.BeliefAlg
 import Trial.CIRL.BeliefDefect
@@ -114,7 +116,6 @@ import Trial.CIRL.BeliefPost
 import Trial.CIRL.Kitchen
 import Trial.CIRL.KitchenBelief
 import Trial.CIRL.Utility
-import Trial.CoreSketch.Views
 import Trial.Examples.Design
 import Trial.Examples.EvalRemedy
 import Trial.Examples.Grid

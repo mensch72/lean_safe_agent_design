@@ -63,11 +63,11 @@ noncomputable def ofWait (ps : List (WaitPiece ℝ)) : RandTime :=
 The result is `E[e^(−ω D)] = ∏ discount of the piece`. -/
 theorem disc_ofWait {ω : ℝ} (hω : 0 ≤ ω) {ps : List (WaitPiece ℝ)} (h : ∀ p ∈ ps, p.WF)
     (hx : ∀ p ∈ ps, p.Exact) :
-    disc ω (ofWait ps) = (ps.map (WaitPiece.discount ω (discExp ω))).prod := by
+    disc ω (ofWait ps) = (ps.map (WaitPiece.discount ω (expFactor ω))).prod := by
   have e : (ofWait ps).law = (WaitPiece.seqMeasure ps).map ((↑) : ℝ≥0 → ℝ) := by
     rw [ofWait, dite_eq_left h]
   rw [disc, laplace, e, integral_map measurable_coe_nnreal_real.aemeasurable
-    (continuous_discExp ω).aestronglyMeasurable]
+    (continuous_expFactor ω).aestronglyMeasurable]
   exact WaitPiece.integral_seqMeasure hω h fun Λ d s hm => hx _ hm
 
 end RandTime
@@ -100,8 +100,8 @@ The result is `E[e^(−ω D)] = WaitLaw.discount ω (e^(−ω ·))` of the law o
 theorem expect_disc {M : SemiMarkovModel n St Ar Ah Γ ℝ} (hM : M.WF) (hx : M.ExactWaits) {ω : ℝ}
     (hω : 0 ≤ ω) (y : RoundState St Ar Ah) (c : St) :
     ((M.wait y c).expect fun ps => RandTime.disc ω (RandTime.ofWait ps)) =
-      (M.wait y c).discount ω (discExp ω) := by
-  show _ = (M.wait y c).expect fun ps => (ps.map (WaitPiece.discount ω (discExp ω))).prod
+      (M.wait y c).discount ω (expFactor ω) := by
+  show _ = (M.wait y c).expect fun ps => (ps.map (WaitPiece.discount ω (expFactor ω))).prod
   exact FinDist.expect_congr _ _ _ fun p hp h0 => RandTime.disc_ofWait hω
     ((hM.wait_wf y c).2 p.1 ⟨p.2, hp, h0⟩) (hx y c p.1 ⟨p.2, hp, h0⟩)
 
@@ -156,7 +156,7 @@ The result is that `aimCap` is the same for the two ways to write the discount o
 theorem aimCap_disc {M : SemiMarkovModel n St Ar Ah Γ ℝ} (hM : M.WF) (hx : M.ExactWaits) {ω : ℝ}
     (hω : 0 ≤ ω) (πr : St → FinDist ℝ Ar) (h : Fin n) (s c : St) :
     M.aimCap (fun l => l.expect fun ps => RandTime.disc ω (RandTime.ofWait ps)) πr h s c =
-      M.aimCap (WaitLaw.discount ω (discExp ω)) πr h s c := by
+      M.aimCap (WaitLaw.discount ω (expFactor ω)) πr h s c := by
   classical
   unfold aimCap
   split
@@ -186,7 +186,7 @@ theorem hier_count_move {M : SemiMarkovModel n St Ar Ah Γ ℝ} (hM : M.WF) (hx 
     (hs : M.terminal s = false) :
     (M.hier πr w).count (termReal ζ) p₀ (RandTime.disc ω) (RoundModel.hierBar n St) h [⟨(), s⟩] =
       1 + ∑ c ∈ M.toRoundModel.children s,
-        termReal ζ (M.mass c / p₀) (M.aimCap (WaitLaw.discount ω (discExp ω)) πr h s c) *
+        termReal ζ (M.mass c / p₀) (M.aimCap (WaitLaw.discount ω (expFactor ω)) πr h s c) *
           (M.hier πr w).count (termReal ζ) p₀ (RandTime.disc ω) (RoundModel.hierBar n St) h
             [⟨(), c⟩] := by
   have e : ∀ x, (M.hier πr w).count (termReal ζ) p₀ (RandTime.disc ω) (RoundModel.hierBar n St) h
@@ -195,7 +195,8 @@ theorem hier_count_move {M : SemiMarkovModel n St Ar Ah Γ ℝ} (hM : M.WF) (hx 
     Hierarchy.single_count (wayModel_rankLaw hM.form _ πr) w (termReal ζ) p₀ (RandTime.disc ω)
       (fun _ _ => 1) h x
   rw [e, wayModel_count_move hM.form RandTime.ofWait (RandTime.disc ω)
-    (fun l => l.expect fun ps => RandTime.disc ω (RandTime.ofWait ps)) (fun _ => rfl) πr ζ p₀ _ h hs]
+    (fun l => l.expect fun ps => RandTime.disc ω (RandTime.ofWait ps))
+      (fun _ => rfl) πr ζ p₀ _ h hs]
   refine congrArg (1 + ·) (Finset.sum_congr rfl fun c _ => ?_)
   rw [aimCap_disc hM hx hω, e c]
 
@@ -229,8 +230,8 @@ theorem lowOf_rule_move {M : SemiMarkovModel n St Ar Ah Γ ℝ} (hM : M.WF) (hx 
     (hL : L [⟨(), s⟩] = lowRuleUnit η κ (RandTime.disc ω) p ((M.hier πr w).nextData L [⟨(), s⟩])) :
     lowOf η (L [⟨(), s⟩]) = (πr s).expect fun ar => (M.joint s).expect fun as =>
       (M.trans s ar as).expect fun c =>
-        κ * (1 - (M.wait (.mid s ar as) c).discount ω (discExp ω)) * lowOf η p +
-          (M.wait (.mid s ar as) c).discount ω (discExp ω) * lowOf η (L [⟨(), c⟩]) := by
+        κ * (1 - (M.wait (.mid s ar as) c).discount ω (expFactor ω)) * lowOf η p +
+          (M.wait (.mid s ar as) c).discount ω (expFactor ω) * lowOf η (L [⟨(), c⟩]) := by
   have hhand : (M.hier πr w).hand [⟨(), s⟩] = none :=
     Hierarchy.single_hand_one (M.wayModel RandTime.ofWait πr) w ⟨(), s⟩
   have hedge : ¬ (M.hier πr w).IsEdge [⟨(), s⟩] := fun h => by
@@ -309,7 +310,7 @@ theorem timeMetricAxioms_semiMarkov {Ah Ar : Type} {p₀ : ℝ} (hp : 0 < p₀) 
             M.V (Fin n) Unit _ (Mo.hier πr w) (RoundModel.hierBar n St) h [⟨(), s⟩] =
               1 + ∑ c ∈ Mo.toRoundModel.children s,
                 termReal q.ζ (Mo.mass c / p₀)
-                    (Mo.aimCap (WaitLaw.discount q.ωH (discExp q.ωH)) πr h s c) *
+                    (Mo.aimCap (WaitLaw.discount q.ωH (expFactor q.ωH)) πr h s c) *
                   M.V (Fin n) Unit _ (Mo.hier πr w) (RoundModel.hierBar n St) h [⟨(), c⟩]) ∧
           (∀ h, M.I (Fin n) Unit _ (Mo.hier πr w) (RoundModel.hierBar n St) h [⟨(), s⟩] =
             levelI q.ζ
@@ -325,10 +326,10 @@ theorem timeMetricAxioms_semiMarkov {Ah Ar : Type} {p₀ : ℝ} (hp : 0 < p₀) 
                 [⟨(), s⟩]) =
               (πr s).expect fun ar => (Mo.joint s).expect fun as =>
                 (Mo.trans s ar as).expect fun c =>
-                  q.κ * (1 - (Mo.wait (.mid s ar as) c).discount q.ωr (discExp q.ωr)) *
+                  q.κ * (1 - (Mo.wait (.mid s ar as) c).discount q.ωr (expFactor q.ωr)) *
                       lowOf q.η (M.P (Fin n) Unit _ (Mo.hier πr w) (RoundModel.hierBar n St)
                         [⟨(), s⟩]) +
-                    (Mo.wait (.mid s ar as) c).discount q.ωr (discExp q.ωr) *
+                    (Mo.wait (.mid s ar as) c).discount q.ωr (expFactor q.ωr) *
                       lowOf q.η (M.L (Fin n) Unit _ (Mo.hier πr w) (RoundModel.hierBar n St) Lbar
                         [⟨(), c⟩])) := by
   obtain ⟨q, ho, hq⟩ := (timeMetricAxioms_iff hp M).1 h

@@ -77,7 +77,7 @@ theorem type_term (β b ρ : ℝ) {w v : ℝ} (w0 : 0 < w) (v0 : 0 < v) (δ x : 
 * `[Fintype T]`: `T` is finite
 * `h`, `hm`, `h0`, `h1`: `GoalFree.SureForm X b ρ`; `GoalFree.AxiomSeenLotMean β X`; `0 < β`; `β <
   1`
-* `hS`, `hp`, `w0`, `v0`: `S.Ok`; `GoalFree.IsLaw p`; `∀ (k : T), 0 < w k`; `∀ (k : T), 0 < v k`
+* `hS`, `hp`, `w0`, `v0`: `S.Ok`; `IsLaw p`; `∀ (k : T), 0 < w k`; `∀ (k : T), 0 < v k`
 * `δ0`, `hJ`: `∀ (k : T), 0 ≤ δ k`; `Fintype.card S.Out < 2 ^ J`
 * `hw`: `∀ (i : S.menu.Opt) (y : S.Out), S.menu.law i y ≠ 0 → w (τ i y) ≤ S.menu.law i y ∧
   S.menu.law i y ≤ 2 * w (τ i y)`

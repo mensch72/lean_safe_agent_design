@@ -6,7 +6,7 @@ import Trial.Power.IPPointwiseGen
 # Trial: contributions with a real exponent, and the agreement theorem over ℝ (Phase B, task 3.2)
 
 The plan's task 3.2 states the contribution of a goal, `μ(g)^(1−ζ) · C(g)^ζ`, for a real exponent
-`ζ > 0`; the exact layer has natural exponents (`goalContribution`, `powContribution`).
+`ζ > 0`; the exact layer has natural exponents (`goalContribution`).
 
 * **Definitions, for review** (plan rule 37), one real form for the two parts of the task:
   `goalContributionReal` (the contribution `μ · (c/μ)^ζ`, `ζ` real) and `GoalSet.IsPowerCountReal`
@@ -51,18 +51,6 @@ The result is `goalContributionReal (z : ℝ) μ c = goalContribution z μ c`. -
 theorem goalContributionReal_natCast (z : ℕ) (μ c : ℝ) :
     goalContributionReal (z : ℝ) μ c = goalContribution z μ c := by
   simp only [goalContributionReal, goalContribution, Real.rpow_natCast]
-
-/-- the two names of the contribution with a natural exponent agree.
-
-* `K`: the scalars
-* `[Field K]`: the scalars form a field
-* `z`: the exponent
-* `μ`: the volume
-* `c`: the capability
-
-The result is `powContribution z μ c = goalContribution z μ c`. -/
-theorem powContribution_eq_goalContribution {K : Type} [Field K] (z : ℕ) (μ c : K) :
-    powContribution z μ c = goalContribution z μ c := rfl
 
 /-- **The contribution is `μ^(1−ζ) · c^ζ`** for a positive volume and a capability that is not
 negative.

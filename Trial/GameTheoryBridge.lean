@@ -1,4 +1,4 @@
-import Trial.CoreSketch.Views
+import SafeAgents.Examples.Toy
 import SafeAgents.Bridges.Mathlib
 import GameTheory.Languages.FOSG
 import GameTheory.Protocol.Backward
@@ -42,7 +42,7 @@ case in which the ambiguity agent is not opened).  The specification is Addendum
 
 ## Changes to the data of the Stage 1 sketch
 
-The data stood in `Trial/CoreSketch/Views.lean`, uncompiled against GameTheory.  Three changed:
+The data stood in the sketch of the core, uncompiled against GameTheory.  Three changed:
 `gtActive` takes the set of opened movers (before: every owner but chance); `gtTerminal` also
 holds at uncharged pending moves (before: at no pending move); `gtObserve` records the event
 type only for an opened owner.  New: `gtActionLaw`, `gtStepLaw`, `gtMenu`, `gtRank`.
@@ -698,6 +698,10 @@ end EventGameForm
 /-! ### The toy model of task 1.8, compiled -/
 
 namespace Toy
+
+/-- the opened movers: both players, the human `h` and the robot `r` (the ambiguity agent is
+always an ambiguity node).  The result is the indicator on the movers `Mv`. -/
+def opened : Mv → Bool := fun i => decide (i = Mv.h) || decide (i = Mv.r)
 
 /-- the cast of the rationals into the reals, as a ring homomorphism.  It has no parameters. -/
 noncomputable abbrev castR : ℚ →+* ℝ := Rat.castHom ℝ

@@ -151,8 +151,8 @@ variable {p : LongPar} {w : CountRule}
 
 The result is its value, with the discount of one step. -/
 theorem fork_now (p : LongPar) (y : Four → ℝ) : longLow fork p y .now =
-    p.κ * (1 - discExp p.r 1) * y .now +
-      discExp p.r 1 * (p.κ * ((y .left + y .right) / 2)) := by
+    p.κ * (1 - expFactor p.r 1) * y .now +
+      expFactor p.r 1 * (p.κ * ((y .left + y .right) / 2)) := by
   rw [longLow_step fork_not_edge.2]
   show Meas.expect ((1 / 2 : ℝ) • Meas.pure (1, Four.left) +
     (1 - 1 / 2 : ℝ) • Meas.pure (1, Four.right)) _ = _
@@ -335,7 +335,7 @@ theorem countThere_verdicts (p : LongPar) : AxiomDummy p countThere ∧ AxiomAbs
       fork_not_edge.2, (present_stay p countThere short .now .left (hn _)).2.2
       fun h => h (Or.inl rfl), (present_stay p countThere short .now .right (hn _)).2.2
       fun h => h (Or.inr rfl)] at h
-    simp only [stay, short, discExp] at h
+    simp only [stay, short, expFactor] at h
     linarith
   · have h := H Four fork {(1, stay)} 1 later .now one_pos peopled_stay fork_not_edge.2
       ⟨.left, ReflTransGen.single fork_moves.2.1, Or.inl rfl⟩
@@ -344,7 +344,7 @@ theorem countThere_verdicts (p : LongPar) : AxiomDummy p countThere ∧ AxiomAbs
     rw [fork_now, fork_now, e, e, e, (present_stay p countThere later .now .now (hn _)).2.2
       fork_not_edge.2, (present_stay p countThere later .now .left (hn _)).2.1 (Or.inl rfl),
       (present_stay p countThere later .now .right (hn _)).2.1 (Or.inr rfl)] at h
-    simp only [later, discExp] at h
+    simp only [later, expFactor] at h
     linarith
 
 /-- a human who lives at `now` only and has the power 0 there and `x` in every other situation.
@@ -376,7 +376,7 @@ theorem not_cutOwn_countNow (p : LongPar) : ¬ AxiomCutOwn p countNow := fun H =
   have h : longLow fork p _ .now = longLow fork p _ .now := h
   have e := fun x u => (present_stay p countNow (dying x) .now u (hs _ u)).2.1 (hd x u)
   rw [fork_now, fork_now, e, e, e, e, e, e] at h
-  simp only [dying, discExp] at h
+  simp only [dying, expFactor] at h
   linarith [mul_pos (mul_pos (Real.exp_pos (-(p.r * 1))) p.κ_pos) (sub_pos.2 (low_one_lt p))]
 
 /-- a human who lives at `before` only, with the power 1 at `left` and 0 elsewhere. -/

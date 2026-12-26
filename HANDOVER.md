@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 11:02 UTC)
+## Resume here (26 December 2026, 11:10 UTC)
 
-- **State.** `main` is at merge batch 72 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 73 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -14,36 +14,39 @@ step, is in `HISTORY.md`.
   definitions behind these results are in `Trial/` and wait for the user's review (review site, see
   "Next"). `Trial/MAP.md` says which module holds what and which definitions the 58 main theorems
   rest on.
-- **Running**: batch 73 (definitions that stood twice become one: 14 groups and the old sketch, 180
-  files, new shared file `Trial/Basics.lean`) is applied in the main checkout, uncommitted; its full
-  build there (`build-73f.log`) is nearly through, then it is merged. Batch 74 is prepared
-  (`t74.py`, `t74b.py`, `moved.py` in the scratch folder): a title that says what the file shows for
-  about 300 trial files; 14 trial files deleted that hold nothing or only what another theorem
-  covers; remarks that call proved things unproved; remarks in the library on where a file was moved
-  from; `tools/map/kinds.tsv` with the kind of each of the 672 trial modules that no main theorem
-  needs. That survey is done (three agents, results `status/out-A.tsv` to `-C.tsv` in the scratch
-  folder): verdicts, versions, proofs that an axiom is needed, links, examples and tools; only 16 of
-  the 672 are covered by another file or outdated. In work, too: a tool that moves what the main
-  theorems of an approved review page need from `Trial/` to the library, cutting each file in two
-  (private `drafts/merge-tools/split/`; all ten pages together: about 63,700 lines out of 296 files;
-  not yet compiled). The user's review of the state came on 26 December at 08:42 UTC. Its four
-  concerns: the definitions that await review are the bottleneck; the trial layer is hard to
-  navigate; the README and the generated files lag behind; the pace may cost depth. So the main
-  session has stopped adding new theorems and consolidates: README corrected, every argument
-  explained (batch 72), fresh dump and map (`Trial/MAP.md`), this file shortened (its log is
-  `HISTORY.md`), and a private review site for the user: ten pages with 177 decisions behind the 58
-  main theorems, 18 of them put first (those that neither the note, nor the EMPO paper, nor a ruling
-  settles). Three agents compared its texts with the Lean code; all findings are applied. Where the
-  site is, how it is made and where the answers are: the private `drafts/review/README.md`. The user
-  reviews it in the evening of 26 December and asked at 09:30 UTC: "i can only do that tonight. keep
-  working until then autonomously." So until then no questions.
-- **Next, in this order.** (1) Merge batch 73, then batch 74; new dump, map and checks after each.
-  (2) Rebuild the review site with the new names and update it before the evening. (3) Read the
-  user's answers there (private `drafts/review/README.md`); an objection reopens the definition. (4)
-  Definitions that the user has approved move from `Trial/` to the library, with their proofs (the
-  tool is ready but for a compile test). (5) Only then new theorems: a level for the present goal
-  that is handed on from choice to choice (`notes/proposed-rule.md`, Section 4, "Well enough"), and
-  the open points of that note.
+- **Running**: the last of the three agents that compare the texts of the review site with the Lean
+  code (parts 7 to 10); the reports on the parts 1 to 6 had 43 findings, all confirmed in the code
+  and corrected in the generator (scratch folder `rev2/`), not yet on the site. Next is the new
+  dump, then the site with the new names and line numbers. The user will go through the review pages
+  tonight (26 December) and asked at 09:30 UTC: "i can only do that tonight. keep working until then
+  autonomously." So until then no questions. The ten review pages are now one private site with an
+  overview (177 decisions behind the 58 main theorems, 18 of them put first: those that neither the
+  note, nor the EMPO paper, nor a ruling settles), built from the dump of batch 72 and tested in a
+  browser; it takes the place of the first page, under the same link, and keeps its answers. The
+  user's review of the state came at 08:42 UTC. Its four concerns: the definitions that await review
+  are the bottleneck; the trial layer is hard to navigate; the README and the generated files lag
+  behind; the pace may cost depth. So the main session has stopped adding new theorems and
+  consolidates. Done: README corrected; a fresh dump (1,287 modules, 25,657 declarations); the audit
+  of the texts of batches 60 to 71 applied to the notes; a private review page for the user on the
+  first package (the published metric, by axioms that name no goal: 123 definitions put into 30
+  decisions, each with the other possible reading). Where the page is, how it is made and where the
+  answers are: the private `drafts/review/README.md`. A map of `Trial/` (`Trial/MAP.md`, written by
+  `tools/map/map.py`): 962 modules under 47 topics, each topic with its question, its main theorems
+  and what to read first; 132 modules hold the 673 definitions that the 58 main theorems use
+  (earlier entries say 53 theorems; that was a miscount); the map also lists 61 groups of
+  definitions with the same body. The commit gate now asks for exactly one topic for every module.
+  `Trial/README.md` is short now; its old table is the history `Trial/REGISTER.md` and is not
+  continued. The checks of citations and of argument explanations now say when the dump they read is
+  older than the Lean files; the dump is to be committed packed (`decls.json.gz`), and `summary.md`
+  counts by folder instead of listing 17,000 lines; all three come with the new dump after batch 72.
+  The paper part of audit 13 is applied to the private draft (91 pages). Batch 72 gives every
+  argument in `Trial/` and in `SafeAgents/` (without the frozen core) its explanation. In work: the
+  new dump, then the review pages.
+- **Next, in this order.** (1) Read the user's answers on the review site (private
+  `drafts/review/README.md`); an objection reopens the definition. (2) Definitions that the user has
+  approved move from `Trial/` to the library, with their proofs. (3) Only then new theorems: a level
+  for the present goal that is handed on from choice to choice (`notes/proposed-rule.md`, Section 4,
+  "Well enough"), and the open points of that note.
 - **Questions to the user** (rulings 115 and 117): only what the main session cannot decide; one at
   a time, in a question box, clear and self-contained, with pros, cons and a recommendation. Two
   decisions wait for an evening when the user has time: whether the section on axioms without goals
@@ -70,7 +73,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 72 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 73 below. (The entries before
   batch 70 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 70 (26 December, GATE-OK at 08:17 UTC): the rule with several principals, in three
   versions.** At one choice: one sum of all values, the worst off first (the mean over persons of
@@ -98,6 +101,17 @@ step, is in `HISTORY.md`.
   comes from lists by name and type that were written for this purpose, so some texts are general.
   Only comments have changed; the code without comments was compared file by file. 182 arguments are
   left, mostly of derived instances without a docstring.
+- **Merge batch 73 (26 December, GATE-OK at 11:10 UTC): definitions that stood twice become one.**
+  Fourteen groups of definitions had the same body under two or three names, since each topic had
+  begun with a copy of its own; now each is defined once (180 Lean files changed, no statement
+  changes its meaning). New shared file `Trial/Basics.lean` (`IsLaw`, `players`, `leastOf`); the
+  library's `expFactor` takes the place of `discExp`, `limitIHit` that of `hitValue`;
+  `WholeAgg.groupPower` serves every kind of situation. The sketch of the core, `Trial/CoreSketch/`,
+  is deleted; what was still used of it is in `Trial/Aspiration/Sets.lean`. Old and new names:
+  `NAMES.md`; reasons for the groups that stay apart: `[[twice]]` in `tools/map/topics.toml`. Two
+  docstrings corrected after the check of the review texts: the laws of the data on a hierarchy ask
+  nothing of the moves under an order of the overseer (`HierProposal.Ok`), and "time goes on" says
+  that in every loop some move can take time (`OpenHier.TimeRuns`).
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

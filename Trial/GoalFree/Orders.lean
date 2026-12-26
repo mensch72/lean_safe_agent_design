@@ -93,7 +93,7 @@ theorem orderSum_nonneg {α ζ r : ℝ} {S : Situation} (hS : S.Ok) {p : S.menu.
 
 /-- the sum is positive if the weights are a law.
 
-* `hS`, `hp`: `S.Ok`; `GoalFree.IsLaw p`
+* `hS`, `hp`: `S.Ok`; `IsLaw p`
 * `α`, `ζ`, `r`: the order, the exponent and the discount rate (implicit)
 * `S`: the situation (implicit), with `hS`: its laws hold
 * `p`: the chances of the plans (implicit), with `hp`: a law
@@ -133,7 +133,7 @@ theorem exists_orderMax {α ζ : ℝ} (hα : 0 < α) (hζ : 0 ≤ ζ) (r : ℝ) 
 
 /-- no law on the plans gives more than the greatest sum.
 
-* `hα`, `hζ`, `hp`: `0 < α`; `0 ≤ ζ`; `GoalFree.IsLaw p`
+* `hα`, `hζ`, `hp`: `0 < α`; `0 ≤ ζ`; `IsLaw p`
 * `α`, `ζ`: the order and the exponent (implicit), with `hα`, `hζ`: positive, and not negative
 * `r`: the discount rate
 * `S`: the situation (implicit)
@@ -148,7 +148,7 @@ theorem orderSum_le {α ζ : ℝ} (hα : 0 < α) (hζ : 0 ≤ ζ) (r : ℝ) {S :
 
 /-- a bound of all sums is a bound of the greatest one.
 
-* `h`: `∀ (p : S.menu.Opt → ℝ), GoalFree.IsLaw p → GoalFree.orderSum α ζ r S p ≤ b`
+* `h`: `∀ (p : S.menu.Opt → ℝ), IsLaw p → GoalFree.orderSum α ζ r S p ≤ b`
 * `α`, `ζ`, `r`: the order, the exponent and the discount rate
 * `S`: the situation (implicit)
 * `b`: the bound (implicit), with `h`: it holds for each law on the plans

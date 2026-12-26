@@ -1,6 +1,7 @@
 import SafeAgents.Power.TrajCountSeq
 import SafeAgents.Power.TrajCountRank
 import SafeAgents.Power.Axioms.Capability
+import Trial.Power.IPPointwiseGen
 
 /-!
 # Trial: the weighted trajectory count and its agreement theorem (Phase B, task 3.2 (b))
@@ -12,13 +13,13 @@ kernel at the finest resolution (the cells are the single states, the aims are t
   (`WorldModel.posStates`), the step capability towards one state (`HumanModel.aimStep`,
   Assumption T: the policy for the one target), the weight of one step of the count kernel
   (`HumanModel.trajStep`), the count kernel (`HumanModel.trajKernel`), the count
-  (`HumanModel.trajCount`), and the contribution of a goal with a natural exponent
-  (`powContribution`).
+  (`HumanModel.trajCount`), with the contribution of a goal with a natural exponent
+  (`goalContribution`, `Trial/Power/IPPointwiseGen.lean`).
 * **`V = 1 + K_h V`** (`HumanModel.trajCount_eq`): the count is an instance of the linear core.
 * **The agreement theorem** (`HumanModel.trajCount_hasIntegral`, from the form with a general
   contribution function `HumanModel.trajCount_hasIntegral_of`): the count at `x` is the integral
   over the trajectory goal set at the finest resolution of the contributions
-  `μ(g) · (C(g)/μ(g))^ζ` (`= μ(g)^(1−ζ) · C(g)^ζ`, `powContribution_eq_zpow`), with the boundary
+  `μ(g) · (C(g)/μ(g))^ζ` (`= μ(g)^(1−ζ) · C(g)^ζ`, `goalContribution_eq_zpow`), with the boundary
   values 0; the count kernel is 0 at the states of importance 0 by its definition.
 * **Volume 1** (`HumanModel.trajCount_hasIntegral_unweighted`): the count is `∑_g C(g)^ζ`.
 
@@ -146,20 +147,6 @@ noncomputable def HumanModel.trajCount [Field K] [LinearOrder K] [DecidableEq X]
     (h : S.M) (κ : K → K → K) (p₀ : K) : X → K :=
   linSolve W.rank (fun _ => 1) (H.trajKernel W w π h κ p₀).toKern
 
-/-- **The contribution of a goal to the count, with a natural exponent**:
-`μ · (C/μ)^ζ` for the volume `μ` and the capability `C` of the goal; for `μ ≠ 0` it is
-`μ^(1−ζ) · C^ζ` (`powContribution_eq_zpow`).  Why this form: it needs no negative power, and
-it is the first form of the specification (`notes/model-design.md`, Section 5.4).
-
-* `K`: the scalars
-* `[Field K]`: the scalars form a field
-* `ζ`: the exponent, a natural number
-* `μ`: the volume of the goal
-* `C`: the capability of the goal
-
-The result is a scalar. -/
-def powContribution [Field K] (ζ : ℕ) (μ C : K) : K := μ * (C / μ) ^ ζ
-
 /-- the legs of the trajectory goal `l` at the finest resolution: for each state `a` of `l`,
 the closed policy in which `h` aims at `a`, with the cell `{a}`.
 
@@ -187,10 +174,10 @@ def HumanModel.trajLegs [DecidableEq X] (H : HumanModel S F X X K) (G : EventGam
 * `C`: the capability
 * `hμ`: `μ ≠ 0`
 
-The result is `powContribution ζ μ C = μ ^ (1 - (ζ : ℤ)) * C ^ ζ`. -/
-theorem powContribution_eq_zpow [Field K] (ζ : ℕ) {μ : K} (C : K) (hμ : μ ≠ 0) :
-    powContribution ζ μ C = μ ^ (1 - (ζ : ℤ)) * C ^ ζ := by
-  rw [powContribution, div_pow, zpow_sub₀ hμ, zpow_one, zpow_natCast]
+The result is `goalContribution ζ μ C = μ ^ (1 - (ζ : ℤ)) * C ^ ζ`. -/
+theorem goalContribution_eq_zpow [Field K] (ζ : ℕ) {μ : K} (C : K) (hμ : μ ≠ 0) :
+    goalContribution ζ μ C = μ ^ (1 - (ζ : ℤ)) * C ^ ζ := by
+  rw [goalContribution, div_pow, zpow_sub₀ hμ, zpow_one, zpow_natCast]
   ring
 
 /-- the contribution of volume 1 and capability 1 is 1.
@@ -199,9 +186,9 @@ theorem powContribution_eq_zpow [Field K] (ζ : ℕ) {μ : K} (C : K) (hμ : μ 
 * `[Field K]`: the scalars form a field
 * `ζ`: the exponent
 
-The result is `powContribution ζ 1 1 = 1`. -/
-theorem powContribution_one_one [Field K] (ζ : ℕ) : powContribution ζ (1 : K) 1 = 1 := by
-  simp [powContribution]
+The result is `goalContribution ζ 1 1 = 1`. -/
+theorem goalContribution_one_one [Field K] (ζ : ℕ) : goalContribution ζ (1 : K) 1 = 1 := by
+  simp [goalContribution]
 
 /-- the contribution of capability 0 is 0, for an exponent at least 1.
 
@@ -211,10 +198,10 @@ theorem powContribution_one_one [Field K] (ζ : ℕ) : powContribution ζ (1 : K
 * `hζ`: `1 ≤ ζ`
 * `μ`: the volume
 
-The result is `powContribution ζ μ 0 = 0`. -/
-theorem powContribution_zero [Field K] {ζ : ℕ} (hζ : 1 ≤ ζ) (μ : K) :
-    powContribution ζ μ 0 = 0 := by
-  rw [powContribution, zero_div, zero_pow (by omega), mul_zero]
+The result is `goalContribution ζ μ 0 = 0`. -/
+theorem goalContribution_zero [Field K] {ζ : ℕ} (hζ : 1 ≤ ζ) (μ : K) :
+    goalContribution ζ μ 0 = 0 := by
+  rw [goalContribution, zero_div, zero_pow (by omega), mul_zero]
 
 /-- the contribution is multiplicative in the pair (volume, capability).
 
@@ -225,11 +212,11 @@ theorem powContribution_zero [Field K] {ζ : ℕ} (hζ : 1 ≤ ζ) (μ : K) :
 * `c₁`, `c₂`: two capabilities
 
 The result is
-`powContribution ζ (μ₁ * μ₂) (c₁ * c₂) = powContribution ζ μ₁ c₁ * powContribution ζ μ₂ c₂`. -/
-theorem powContribution_mul [Field K] (ζ : ℕ) (μ₁ μ₂ c₁ c₂ : K) :
-    powContribution ζ (μ₁ * μ₂) (c₁ * c₂)
-      = powContribution ζ μ₁ c₁ * powContribution ζ μ₂ c₂ := by
-  simp only [powContribution]
+`goalContribution ζ (μ₁ * μ₂) (c₁ * c₂) = goalContribution ζ μ₁ c₁ * goalContribution ζ μ₂ c₂`. -/
+theorem goalContribution_mul [Field K] (ζ : ℕ) (μ₁ μ₂ c₁ c₂ : K) :
+    goalContribution ζ (μ₁ * μ₂) (c₁ * c₂)
+      = goalContribution ζ μ₁ c₁ * goalContribution ζ μ₂ c₂ := by
+  simp only [goalContribution]
   rw [mul_div_mul_comm, mul_pow]
   ring
 

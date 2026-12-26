@@ -199,7 +199,7 @@ theorem Ok.bddAbove_sums (hS : S.Ok) (hs : 0 ≤ s) (hα : 0 < α) (hz : 0 ≤ z
 * `s`: the rate (implicit)
 * `h`: an element of `J → S.Opt`
 * `hS`, `hs`, `hα`, `hz`: `S.Ok`; `0 ≤ s`; `0 < α`; `0 ≤ z`
-* `hw`: `GoalFree.IsLaw w`
+* `hw`: `IsLaw w`
 * `S` (implicit), with `hS`: its laws, `hs`: a rate that is not negative
 * `α`, `z` (implicit), with `hα`: positive, `hz`: not negative
 * `J`: names of the plans, finitely many (implicit), `h`: the plans
@@ -225,7 +225,7 @@ theorem Ok.rowSum_le (hS : S.Ok) (hs : 0 ≤ s) (hα : 0 < α) (hz : 0 ≤ z) {J
 * `z`: the exponent of the chances (implicit)
 * `s`: the rate (implicit)
 * `hc`: `0 ≤ c`
-* `h`: `∀ (n : ℕ) (h : Fin n → S.Opt) (w : Fin n → ℝ), GoalFree.IsLaw w → c * GoalFree.rowSum α z
+* `h`: `∀ (n : ℕ) (h : Fin n → S.Opt) (w : Fin n → ℝ), IsLaw w → c * GoalFree.rowSum α z
   S.vol (fun i ↦ S.disc s (h i)) w ≤ b`
 * `S`, `α`, `z`, `s` (implicit)
 * `c`: the factor (implicit), with `hc`: not negative
@@ -253,7 +253,7 @@ theorem mul_bestSum_le {c b : ℝ} (hc : 0 ≤ c) (h : ∀ (n : ℕ) (h : Fin n 
 * `α`: the order of the mean over the plans (implicit)
 * `z`: the exponent of the chances (implicit)
 * `s`: the rate (implicit)
-* `h`: `∀ (n : ℕ) (h : Fin n → S.Opt) (w : Fin n → ℝ), GoalFree.IsLaw w → GoalFree.rowSum α z S.vol
+* `h`: `∀ (n : ℕ) (h : Fin n → S.Opt) (w : Fin n → ℝ), IsLaw w → GoalFree.rowSum α z S.vol
   (fun i ↦ S.disc s (h i)) w ≤ b`
 * `S`, `α`, `z`, `s` (implicit)
 * `b`: the bound (implicit), with `h`: it holds for each way to draw one of finitely many plans

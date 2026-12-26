@@ -55,7 +55,7 @@ omit [Fintype Ω] in
 /-- the mean worth of the plan is at most the sum of all amounts.
 
 * `Ω`: the outcomes (implicit)
-* `hp`: `GoalFree.IsLaw p`
+* `hp`: `IsLaw p`
 * `M`: the menu (implicit)
 * `c`: the worth of each plan
 * `p`: the chances of the plans (implicit), with `hp`: a probability law
@@ -74,7 +74,7 @@ theorem meanWorth_le {M : Menu Ω} (c : M.Opt → ℝ) {p : M.Opt → ℝ} (hp :
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hp`: `M.Ok`; `GoalFree.IsLaw p`
+* `hM`, `hp`: `M.Ok`; `IsLaw p`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `c`: the worth of each plan
 * `p`: the chances of the plans (implicit), with `hp`: a probability law
@@ -91,7 +91,7 @@ theorem le_planCapacity {M : Menu Ω} (hM : M.Ok) (c : M.Opt → ℝ) {p : M.Opt
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hq`, `hc`, `h`: `M.Ok`; `GoalFree.IsLaw q`; `∀ (i : M.Opt), GoalFree.Covers q (M.law i)`;
+* `hM`, `hq`, `hc`, `h`: `M.Ok`; `IsLaw q`; `∀ (i : M.Opt), GoalFree.Covers q (M.law i)`;
   `∀ (i : M.Opt), GoalFree.relEnt (M.law i) q + c i ≤ x`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `c`: the worth of each plan (implicit)
@@ -154,7 +154,7 @@ did, a little more weight for it would give more.
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hp`, `h0`, `h1`: `M.Ok`; `GoalFree.IsLaw p`; `0 < t`; `t < 1`
+* `hM`, `hp`, `h0`, `h1`: `M.Ok`; `IsLaw p`; `0 < t`; `t < 1`
 * `hE`: `GoalFree.planCapacity M c = GoalFree.info M p + ∑ i, p i * c i`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `c`: the worth of each plan (implicit)

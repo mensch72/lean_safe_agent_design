@@ -9,9 +9,9 @@ meets the axioms if and only if it is the metric of the note for some numbers `�
 
 * `metric_numbers_unique`: two choices with the same values on every hierarchy of the class are the
   same. Which hierarchies tell them apart: for `ζ` a gate that opens with the probability 1/2 and
-  for `ω_H` a sure wait (`par_eq`); for `ξ` one player who stands for two humans (`oneMove_metricP`);
-  for `η` one move without a wait to one of two later values, for `ω_r` and `κ` one move with the
-  wait 1 to two later values (`lowRule_numbers`).
+  for `ω_H` a sure wait (`par_eq`); for `ξ` one player who stands for two humans
+  (`oneMove_metricP`); for `η` one move without a wait to one of two later values, for `ω_r` and `κ`
+  one move with the wait 1 to two later values (`lowRule_numbers`).
 * `metricAxiomsUnit_iff_unique`: the characterisation with "exactly one": a power metric meets the
   axioms with a free unit if and only if there is exactly one choice of the six numbers (`Numbers`,
   with the signs of `Numbers.Ok`) for which it has the values of the note's metric.
@@ -46,10 +46,10 @@ power that the rule reads, then the numbers are the same.
 The result is `η = η'`, `ω = ω'` and `c = c'`. -/
 theorem lowRule_numbers {η η' ω ω' c c' : ℝ} (hη : 0 < η) (hη' : 0 < η') (hω : 0 < ω)
     (hω' : 0 < ω') (h : ∀ lam : Meas ℝ (ℝ × ℝ), IsMoveLaw lam →
-      lowRule η (discExp ω) c lam = lowRule η' (discExp ω') c' lam) :
+      lowRule η (expFactor ω) c lam = lowRule η' (expFactor ω') c' lam) :
     η = η' ∧ ω = ω' ∧ c = c' := by
-  have ha : IsDisc (discExp ω) := isDisc_exp hω
-  have ha' : IsDisc (discExp ω') := isDisc_exp hω'
+  have ha : IsDisc (expFactor ω) := isDisc_exp hω
+  have ha' : IsDisc (expFactor ω') := isDisc_exp hω'
   have hc : ∀ {ζ : ℝ}, 0 < ζ → ∀ {b : ℝ → ℝ}, IsDisc b → ∀ (q : ℝ) (μ : Meas ℝ ℝ),
       lowRule ζ b q (afterWait 0 μ) = certEquiv ζ μ := fun hζ b hb q μ => by
     rw [lowRule, lowMean_chance hb, certEquiv, ite_eq_right hζ.ne']
@@ -58,22 +58,22 @@ theorem lowRule_numbers {η η' ω ω' c c' : ℝ} (hη : 0 < η) (hη' : 0 < η
     rw [← hc hη ha c, ← hc hη' ha' c']
     exact h _ (isMoveLaw_afterWait le_rfl hμ)
   subst e
-  have e : ∀ x : ℝ, (1 - discExp ω 1) * lowOf η c + discExp ω 1 * lowOf η x =
-      (1 - discExp ω' 1) * lowOf η c' + discExp ω' 1 * lowOf η x := fun x => by
+  have e : ∀ x : ℝ, (1 - expFactor ω 1) * lowOf η c + expFactor ω 1 * lowOf η x =
+      (1 - expFactor ω' 1) * lowOf η c' + expFactor ω' 1 * lowOf η x := fun x => by
     have e := congrArg (lowOf η) (h _ (isMoveLaw_pure zero_le_one x))
     rwa [lowRule, lowRule, lowOf_levelL hη.ne' (lowMean_pos ha η c (isMoveLaw_pure zero_le_one x)),
       lowOf_levelL hη.ne' (lowMean_pos ha' η c' (isMoveLaw_pure zero_le_one x)), lowMean_pure,
       lowMean_pure] at e
   have hlt : lowOf η 1 < lowOf η 0 := (lowOf_lt_iff hη).2 one_pos
-  have e1 : discExp ω 1 = discExp ω' 1 := by
-    have h' : (discExp ω 1 - discExp ω' 1) * (lowOf η 0 - lowOf η 1) = 0 := by
+  have e1 : expFactor ω 1 = expFactor ω' 1 := by
+    have h' : (expFactor ω 1 - expFactor ω' 1) * (lowOf η 0 - lowOf η 1) = 0 := by
       linarith [e 0, e 1]
     rcases mul_eq_zero.1 h' with h' | h' <;> linarith
   have e2 : ω = ω' := by
     have h' := Real.exp_injective e1
     linarith
   refine ⟨rfl, e2, lowOf_inj hη.ne' ?_⟩
-  have h' : (1 - discExp ω 1) * (lowOf η c - lowOf η c') = 0 := by
+  have h' : (1 - expFactor ω 1) * (lowOf η c - lowOf η c') = 0 := by
     have h'' := e 0
     rw [← e1] at h''
     linarith
@@ -154,7 +154,7 @@ theorem oneMove_metricL (m : MetricPar) (hp : 0 < m.p₀) (hη : 0 < m.η) (hω 
     (hκ : 0 < κ) (ar : Ar) {lam : Meas ℝ (ℝ × ℝ)} (h : IsMoveLaw lam) :
     (oneMoveHier (fun _ : Unit => 1) ar lam : Hierarchy ℝ ℝ Unit A Ar Unit _).metricLUnit m κ
       (fun _ _ => 1) (oneMoveEdge lam) (oneMoveStart lam) =
-        lowRule m.η (discExp m.ωr) (levelL m.η κ) lam := by
+        lowRule m.η (expFactor m.ωr) (levelL m.η κ) lam := by
   have hT : (oneMoveHier (fun _ : Unit => 1) ar lam : Hierarchy ℝ ℝ Unit A Ar Unit _).Timed :=
     oneMove_timed (fun _ => one_pos) ar h
   obtain ⟨he, hs⟩ := metricLUnit_rule hT m hη hω hκ (fun _ _ => 1) (oneMoveEdge lam)

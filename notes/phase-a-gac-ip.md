@@ -469,7 +469,7 @@ December 2026; standard axioms; 330 lines), with `RealisedCap`, `IPLogFormConvex
 T5 is in the trial file `Trial/Power/Axioms/PaperC.lean` (15 December 2026; standard axioms;
 660 lines), with `PaperCSatisfies`, moved there from `Trial/Power/Axioms/Findings.lean` unchanged
 (rule 37), and proved; it stays in the trial with the paper's formulas until Phase B
-(`notes/phase-a-move.md`). `paperC` is the expectation of `hitValue` (`γ_h^τ`, or 0) over the
+(`notes/phase-a-move.md`). `paperC` is the expectation of `limitIHit` (`γ_h^τ`, or 0) over the
 trajectories; the law of the trajectories splits one step at a time
 (`RoundModel.expect_restLaw_step`: a cut at the rank or beyond denotes the law), so `paperC_step`
 gives `C(s) = γ_h E C(s′)` outside the goal and the terminal states, and a realised law `ℓ` is a

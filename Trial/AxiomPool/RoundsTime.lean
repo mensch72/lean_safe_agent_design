@@ -68,14 +68,14 @@ theorem note_impatient_iff {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
     have hn : Tree.stop.pass 1 0 ≠ .stop := fun h => by cases h
     have h := (Tree.power_lt_iff hζ r (k.delay zero_le_one) k).1 (H _ 1 k hn one_pos)
     have h1 := Tree.one_lt_count ζ r k hn
-    have h2 : 1 ≤ discExp r 1 ^ ζ :=
+    have h2 : 1 ≤ expFactor r 1 ^ ζ :=
       Real.one_le_rpow (Real.one_le_exp (by linarith [not_lt.1 hr])) hζ.le
     rw [Tree.count_delay ζ r 1 k] at h
     nlinarith
   · intro hr T δ hT h hδ
     refine (Tree.power_lt_iff hζ r (hT.delay hδ.le) hT).2 ?_
     have h1 := Tree.one_lt_count ζ r hT h
-    have h2 : discExp r δ ^ ζ < 1 := Real.rpow_lt_one (Real.exp_pos _).le
+    have h2 : expFactor r δ ^ ζ < 1 := Real.rpow_lt_one (Real.exp_pos _).le
       (Real.exp_lt_one_iff.2 (neg_neg_of_pos (mul_pos hr hδ))) hζ
     rw [Tree.count_delay ζ r δ hT]
     nlinarith
@@ -93,19 +93,19 @@ theorem not_pass_impatient {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {v : ℝ} (hv : 0
     ¬ AxiomImpatient (Tree.pass v) (Tree.power ζ r) := fun H => by
   have ha : 0 < v ^ (1 - ζ) := Real.rpow_pos_of_pos hv _
   have k : (Tree.stop.pass v 0).Ok := Tree.Ok.pass (T := .stop) trivial hv le_rfl
-  obtain ⟨δ, hδ, h1⟩ : ∃ δ, 0 < δ ∧ 1 ≤ discExp r δ ^ ζ * (1 + v ^ (1 - ζ)) := by
+  obtain ⟨δ, hδ, h1⟩ : ∃ δ, 0 < δ ∧ 1 ≤ expFactor r δ ^ ζ * (1 + v ^ (1 - ζ)) := by
     rcases le_or_gt r 0 with hr | hr
-    · have h2 : 1 ≤ discExp r 1 ^ ζ := Real.one_le_rpow (Real.one_le_exp (by linarith)) hζ.le
+    · have h2 : 1 ≤ expFactor r 1 ^ ζ := Real.one_le_rpow (Real.one_le_exp (by linarith)) hζ.le
       exact ⟨1, one_pos, by nlinarith⟩
     · refine ⟨Real.log (1 + v ^ (1 - ζ)) / (r * ζ),
         div_pos (Real.log_pos (by linarith)) (mul_pos hr hζ), ?_⟩
-      have e : discExp r (Real.log (1 + v ^ (1 - ζ)) / (r * ζ)) ^ ζ = (1 + v ^ (1 - ζ))⁻¹ := by
-        rw [discExp, ← Real.exp_mul, show -(r * (Real.log (1 + v ^ (1 - ζ)) / (r * ζ))) * ζ
+      have e : expFactor r (Real.log (1 + v ^ (1 - ζ)) / (r * ζ)) ^ ζ = (1 + v ^ (1 - ζ))⁻¹ := by
+        rw [expFactor, ← Real.exp_mul, show -(r * (Real.log (1 + v ^ (1 - ζ)) / (r * ζ))) * ζ
           = -Real.log (1 + v ^ (1 - ζ)) by field_simp, Real.exp_neg, Real.exp_log (by linarith)]
       rw [e, inv_mul_cancel₀ (by linarith)]
   have h := (Tree.power_lt_iff hζ r (k.pass hv hδ.le) k).1
     (H _ δ k (fun h => by cases h) hδ)
-  rw [Tree.count_pass, Tree.count_pass, Tree.count, discount_none, Real.one_rpow, mul_one,
+  rw [Tree.count_pass, Tree.count_pass, Tree.count, expFactor_zero, Real.one_rpow, mul_one,
     mul_one] at h
   nlinarith
 
@@ -143,7 +143,7 @@ The result is the conjunction of the axiom for the two ways. -/
 theorem note_delayOrder {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {v : ℝ} (hv : 0 < v) :
     AxiomDelayOrder Tree.delay (Tree.power ζ r) ∧
       AxiomDelayOrder (Tree.pass v) (Tree.power ζ r) := by
-  have hk : ∀ δ, 0 < discExp r δ ^ ζ := fun δ => Real.rpow_pos_of_pos (Real.exp_pos _) _
+  have hk : ∀ δ, 0 < expFactor r δ ^ ζ := fun δ => Real.rpow_pos_of_pos (Real.exp_pos _) _
   constructor
   · intro T T' δ hT hT' hδ
     rw [Tree.power_le_iff hζ r (hT.delay hδ) (hT'.delay hδ), Tree.power_le_iff hζ r hT hT',
@@ -197,21 +197,21 @@ theorem note_delayShift {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {v : ℝ} (hv : 0 < 
   have k1 : (Tree.hall Unit 0).Ok := Tree.ok_hall Unit le_rfl
   have k2 : (Tree.hall Bool 0).Ok := Tree.ok_hall Bool le_rfl
   have c1 : (Tree.hall Unit 0).count ζ r = 2 := by
-    rw [Tree.count_hall, discount_none]; norm_num
+    rw [Tree.count_hall, expFactor_zero]; norm_num
   have c2 : (Tree.hall Bool 0).count ζ r = 3 := by
-    rw [Tree.count_hall, discount_none]; norm_num
+    rw [Tree.count_hall, expFactor_zero]; norm_num
   refine ⟨⟨fun H => ?_, fun hr δ hδ => ⟨0, fun T hT _ => ?_⟩⟩, fun H => ?_⟩
   · obtain ⟨c, h⟩ := H 1 zero_le_one
     have e := counts_of_shift hζ r k1 k2 (k1.delay zero_le_one) (k2.delay zero_le_one)
       (h _ k1 fun h => by cases h) (h _ k2 fun h => by cases h)
     rw [Tree.count_delay ζ r 1 k1, Tree.count_delay ζ r 1 k2, c1, c2] at e
-    have e1 : discExp r 1 ^ ζ = 1 := by linarith
-    rw [discExp, ← Real.exp_mul, Real.exp_eq_one_iff] at e1
+    have e1 : expFactor r 1 ^ ζ = 1 := by linarith
+    rw [expFactor, ← Real.exp_mul, Real.exp_eq_one_iff] at e1
     have e2 : r * ζ = 0 := by linarith
     exact (mul_eq_zero.1 e2).resolve_right hζ.ne'
   · subst hr
     rw [sub_zero, Tree.power_eq_iff hζ 0 (hT.delay hδ) hT, Tree.count_delay ζ 0 δ hT]
-    simp [discExp]
+    simp [expFactor]
   · obtain ⟨c, h⟩ := H 1 zero_le_one
     have e := counts_of_shift hζ r k1 k2 (k1.pass hv zero_le_one) (k2.pass hv zero_le_one)
       (h _ k1 fun h => by cases h) (h _ k2 fun h => by cases h)
@@ -251,8 +251,8 @@ noncomputable def powerBy (D : ℝ → ℝ) (ζ : ℝ) (T : Tree) : ℝ := 1 / �
 
 The result is the pair of equations for the count and the power. -/
 theorem countBy_exp (r ζ : ℝ) (T : Tree) :
-    T.countBy (discExp r) ζ = T.count ζ r ∧ T.powerBy (discExp r) ζ = T.power ζ r := by
-  have h : T.countBy (discExp r) ζ = T.count ζ r := by
+    T.countBy (expFactor r) ζ = T.count ζ r ∧ T.powerBy (expFactor r) ζ = T.power ζ r := by
+  have h : T.countBy (expFactor r) ζ = T.count ζ r := by
     induction T with
     | stop => rfl
     | round Y M w d next ih => simp only [countBy, count, ih]
@@ -458,14 +458,14 @@ volume of this waypoint. The round is a hall with one door or with two.
 The result is the negation of the axiom. -/
 theorem not_marked_cutRound {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {v : ℝ} (hv : 0 < v) :
     ¬ AxiomCutRound fun L => (L.marked v).power ζ r := fun H => by
-  have k : 0 < discExp r 1 ^ ζ := Real.rpow_pos_of_pos (Real.exp_pos _) _
+  have k : 0 < expFactor r 1 ^ ζ := Real.rpow_pos_of_pos (Real.exp_pos _) _
   have h : ∀ (Y : Type) [Fintype Y] [Nonempty Y],
       v ^ (1 - ζ) * (1 + Fintype.card Y) = Fintype.card Y := fun Y _ _ => by
     have hY : (Tree.hall Y 0).Ok := Tree.ok_hall Y le_rfl
     have e : ((Tree.hall Y 0).pass v 1).power ζ r = ((Tree.hall Y 0).delay 1).power ζ r :=
       H 1 Y (doors Y) (fun _ => 1) (fun _ => 0) (fun _ => .stop) zero_le_one hY
     rw [Tree.power_eq_iff hζ r (hY.pass hv zero_le_one) (hY.delay zero_le_one), Tree.count_pass,
-      Tree.count_delay ζ r 1 hY, Tree.count_hall, discount_none, Real.one_rpow] at e
+      Tree.count_delay ζ r 1 hY, Tree.count_hall, expFactor_zero, Real.one_rpow] at e
     refine mul_left_cancel₀ k.ne' ?_
     linarith
   have h1 := h Unit

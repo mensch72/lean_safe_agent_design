@@ -5182,6 +5182,18 @@ count there; a plan names one plan for each situation that can follow, whenever 
 `OutlookMetric.Follows` asks that the metric reads the prospects alone: the power of a player does
 not depend on anything else in the hierarchy.
 
+**Definitions that stood twice in the trial layer become one (batch 73, 26 December 2026).**
+Fourteen groups of definitions had the same body under two or three names, since each topic had
+begun with a copy of its own. Each is now defined once: `IsLaw`, `players` and `leastOf` in
+`Trial/Basics.lean`; `WholeAgg.groupPower`, for any kind of situation; `Goals.HasSure`,
+`Goals.prod` and `staying` beside `Goals`; `Course.head` beside `Course`; `Births.stays` beside
+`Flow`; `sidesEquiv`; `conjCaps`; `goalContribution`; and the library's `expFactor` (was `discExp`)
+and `limitIHit` (was `hitValue`). The sketch of the core, `Trial/CoreSketch/`, is deleted: its tree
+view is superseded by `Trial/Resp/Unfold.lean` since task 2.3, its set-valued operator is in
+`Trial/Aspiration/Sets.lean`. No statement changes its meaning. For the groups that stay apart
+`tools/map/topics.toml` gives the reason, and so does the map (`Trial/MAP.md`, "Same definition,
+two names").
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

@@ -271,7 +271,7 @@ end Family
 * `μ`: the law of the wait
 
 The result is `(∫ e^(−ω d) dμ(d))^ζ`. -/
-noncomputable def capRead (ζ ω : ℝ) (μ : Meas ℝ ℝ) : ℝ := Meas.expect μ (discExp ω) ^ ζ
+noncomputable def capRead (ζ ω : ℝ) (μ : Meas ℝ ℝ) : ℝ := Meas.expect μ (expFactor ω) ^ ζ
 
 /-- the note's function of the data is a member of the family.
 
@@ -292,16 +292,9 @@ theorem dataCount_eq_famCount (ζ ω : ℝ) {m : Multiset WayDatum} (hm : ∀ e 
 * `ζ`, `ω`: the exponent and the discount rate
 * `p`, `d`: the probability and the wait
 
-The result is `capRead ζ ω (p • Meas.pure d) = (p * discExp ω d) ^ ζ`. -/
-theorem capRead_sure (ζ ω p d : ℝ) : capRead ζ ω (p • Meas.pure d) = (p * discExp ω d) ^ ζ := by
+The result is `capRead ζ ω (p • Meas.pure d) = (p * expFactor ω d) ^ ζ`. -/
+theorem capRead_sure (ζ ω p d : ℝ) : capRead ζ ω (p • Meas.pure d) = (p * expFactor ω d) ^ ζ := by
   rw [capRead, Meas.expect_smul, Meas.expect_pure, smul_eq_mul]
-
-/-- there is no discount for no wait.
-
-* `ω`: the discount rate
-
-The result is `discExp ω 0 = 1`. -/
-theorem discExp_zero (ω : ℝ) : discExp ω 0 = 1 := by simp [discExp]
 
 /-- the note's count is at least 1.
 
@@ -322,8 +315,8 @@ theorem famBase_note (ζ ω : ℝ) : FamBase id id (capRead ζ ω) :=
 The result is `FamCond` for the member of the note. -/
 theorem famCond_note {ζ ω : ℝ} (hζ : 0 < ζ) (a : CountAxiom) (hω : a = .longer → 0 ≤ ω) :
     FamCond id id (1 - ζ) (1 - ζ) (capRead ζ ω) a := by
-  have hd0 : ∀ d, 0 < discExp ω d := fun d => Real.exp_pos _
-  have hcap : ∀ μ, IsWaitLaw μ → 0 ≤ Meas.expect μ (discExp ω) := fun μ h =>
+  have hd0 : ∀ d, 0 < expFactor ω d := fun d => Real.exp_pos _
+  have hcap : ∀ μ, IsWaitLaw μ → 0 ≤ Meas.expect μ (expFactor ω) := fun μ h =>
     Meas.expect_nonneg h.sub.1 fun d _ => (hd0 d).le
   cases a with
   | edge => trivial
@@ -333,7 +326,7 @@ theorem famCond_note {ζ ω : ℝ} (hζ : 0 < ζ) (a : CountAxiom) (hω : a = .l
   | separate => exact ⟨0, fun y => (add_zero y).symm⟩
   | flat =>
     refine ⟨fun y _ => (add_sub_cancel (1 : ℝ) y).symm, fun μ ν hμ hν => ?_⟩
-    rw [capRead, expect_waitConv (discExp_add ω), Real.mul_rpow (hcap μ hμ) (hcap ν hν)]
+    rw [capRead, expect_waitConv (expFactor_add ω), Real.mul_rpow (hcap μ hμ) (hcap ν hν)]
     rfl
   | longer =>
     intro p d d' hw hd
@@ -342,8 +335,8 @@ theorem famCond_note {ζ ω : ℝ} (hζ : 0 < ζ) (a : CountAxiom) (hω : a = .l
     refine Real.rpow_le_rpow (mul_nonneg hp (hd0 d').le) (mul_le_mul_of_nonneg_left ?_ hp) hζ.le
     exact Real.exp_le_exp.2 (neg_le_neg (mul_le_mul_of_nonneg_left hd (hω rfl)))
   | someWait =>
-    refine ⟨1, min 1 (discExp ω 1), one_pos, lt_min one_pos (hd0 1), min_le_left _ _, ?_⟩
-    rw [capRead_sure, discExp_zero, mul_one, capRead, Meas.expect_pure]
+    refine ⟨1, min 1 (expFactor ω 1), one_pos, lt_min one_pos (hd0 1), min_le_left _ _, ?_⟩
+    rw [capRead_sure, expFactor_zero, mul_one, capRead, Meas.expect_pure]
     exact Real.rpow_le_rpow (le_min zero_le_one (hd0 1).le) (min_le_right _ _) hζ.le
   | exchange =>
     intro μ μ' ν h1 h2 _ _ e
@@ -351,10 +344,10 @@ theorem famCond_note {ζ ω : ℝ} (hζ : 0 < ζ) (a : CountAxiom) (hω : a = .l
     rw [capRead, capRead, Meas.expect_add, Meas.expect_add, e']
   | likelier =>
     intro p p' hp hpp
-    rw [capRead_sure, capRead_sure, discExp_zero, mul_one, mul_one]
+    rw [capRead_sure, capRead_sure, expFactor_zero, mul_one, mul_one]
     exact Real.rpow_lt_rpow hp hpp hζ
   | unit =>
-    refine ⟨by rw [capRead, Meas.expect_pure, discExp_zero, Real.one_rpow], ?_⟩
+    refine ⟨by rw [capRead, Meas.expect_pure, expFactor_zero, Real.one_rpow], ?_⟩
     show (1 : ℝ) + 1 = 2 * 1
     norm_num
   | split =>

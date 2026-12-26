@@ -209,7 +209,7 @@ theorem waveMetric_verdicts : AxiomContributions waveMetric ∧ ¬ AxiomProduct 
       cases i
       · exact ⟨hc0, hc1⟩
       · exact ⟨zero_le_one, le_rfl⟩⟩
-    have hs : G.Stays := ⟨true, fun _ => rfl⟩
+    have hs : G.HasSure := ⟨true, fun _ => rfl⟩
     have e1 : goalPower 1 G sureUnit = 1 / 4 := by
       rw [goalPower, count_table, Fintype.sum_bool]
       simp only [ite_true, Bool.false_eq_true, ite_false, Real.one_rpow, Real.rpow_one, one_mul,
@@ -430,8 +430,8 @@ theorem shortList_rounds {X : GoalMetric} (hX : AxiomContributions X ∧ AxiomPr
   have hT : T.Ok := ⟨sureUnit_ok, fun _ => one_pos, fun _ => le_rfl, fun _ => trivial⟩
   have val : ∀ z : ℝ, T.power z 0 = 1 / z := fun z => by
     have e : T.count z 0 = 2 := by
-      show 1 + ∑ y : Unit, (1 : ℝ) ^ (1 - z) * (discExp 0 0 * sureUnit.reach y) ^ z * 1 = 2
-      rw [Finset.univ_unique, Finset.sum_singleton, reach_eq_one sureUnit_ok ⟨(), rfl⟩, discExp,
+      show 1 + ∑ y : Unit, (1 : ℝ) ^ (1 - z) * (expFactor 0 0 * sureUnit.reach y) ^ z * 1 = 2
+      rw [Finset.univ_unique, Finset.sum_singleton, reach_eq_one sureUnit_ok ⟨(), rfl⟩, expFactor,
         zero_mul, neg_zero, Real.exp_zero, one_mul, Real.one_rpow, Real.one_rpow]
       norm_num
     rw [Tree.power, e, Real.logb_self_eq_one one_lt_two, mul_one]

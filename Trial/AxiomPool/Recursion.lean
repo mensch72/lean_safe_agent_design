@@ -33,19 +33,6 @@ variable {S T H : Type} {L : LongMetric} {K : FlowMetric}
 
 /-! ### The axioms -/
 
-/-- the model in which every situation lasts for ever.
-
-* `S`: the situations (implicit)
-
-The result is a course of events in which nothing moves. -/
-def stays : Flow S where
-  next _ := 0
-  edge _ := True
-  rank _ := 0
-  prob _ h := absurd trivial h
-  wait_nonneg _ h := absurd trivial h
-  lower _ h := absurd trivial h
-
 /-- **It does not matter when chance is resolved**: if two situations give the same chances to the
 same courses of everybody's powers, they have the same value.
 
@@ -217,13 +204,13 @@ The result is one step of the recursion. -/
 theorem note_step (p : LongPar) (F : Flow S) {m : Population (S → ℝ)} (hm : Peopled m) {s : S}
     {d : ℝ} {ν : Meas ℝ S} (hν : ν.IsProb) (he : ¬ F.edge s)
     (hn : F.next s = Meas.map (Prod.mk d) ν) :
-    lowOf p.η (onFlow (noteLong p) S F m s) = (1 - discExp p.r d) *
+    lowOf p.η (onFlow (noteLong p) S F m s) = (1 - expFactor p.r d) *
       lowOf p.η (onFlow (noteLong p) S stays m s) +
-      discExp p.r d * Meas.expect ν fun u => lowOf p.η (onFlow (noteLong p) S F m u) := by
+      expFactor p.r d * Meas.expect ν fun u => lowOf p.η (onFlow (noteLong p) S F m u) := by
   simp only [onFlow, noteLong_eq_recursion _ p hm]
   rw [longLow_step he, hn, Meas.expect_map, longLow_edge (F := stays) trivial]
   dsimp only
-  rw [Meas.expect_add_fun, expect_const, hν.2, ← smul_eq_mul (discExp p.r d),
+  rw [Meas.expect_add_fun, expect_const, hν.2, ← smul_eq_mul (expFactor p.r d),
     ← Meas.expect_smul_fun]
   simp only [smul_eq_mul]
   ring
@@ -236,24 +223,26 @@ numbers.
 The result is the axiom: the summary of the next values is the step over chance with the exponent
 `η`. -/
 theorem note_recursion (p : LongPar) : AxiomRecursion (onFlow (noteLong p)) := by
-  refine ⟨fun d a b => levelL p.η ((1 - discExp p.r d) * lowOf p.η a + discExp p.r d * lowOf p.η b),
+  refine ⟨fun d a b => levelL p.η
+    ((1 - expFactor p.r d) * lowOf p.η a + expFactor p.r d * lowOf p.η b),
     fun ν => overChance p.η ν fun y => y, ⟨fun a => overChance_sure p.η_pos.ne' a _,
       fun Ω ν f g hν h => ?_⟩, fun d a hd b c hbc => ?_, fun S F m s d ν hm hν he hd hn => ?_⟩
   · rw [overChance_map, overChance_map]
     exact overChance_mono p.η_pos hν h
-  · have h0 : ∀ b, 0 < (1 - discExp p.r d) * lowOf p.η a + discExp p.r d * lowOf p.η b := fun b =>
-      add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.2 (disc_le_one p.r_pos.le hd))
+  · have h0 : ∀ b, 0 < (1 - expFactor p.r d) * lowOf p.η a + expFactor p.r d * lowOf p.η b :=
+      fun b =>
+      add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.2 (expFactor_le_one p.r_pos.le hd))
         (lowOf_pos _ _).le) (mul_pos (Real.exp_pos _) (lowOf_pos _ _))
     refine lt_of_not_ge fun h => ?_
     have h1 := (levelL_le_iff p.η_pos (h0 c) (h0 b)).1 h
     have h2 := mul_lt_mul_of_pos_left ((lowOf_lt_iff p.η_pos).2 hbc) (Real.exp_pos (-(p.r * d)))
-    rw [discExp] at h1
+    rw [expFactor] at h1
     linarith
   · refine lowOf_inj p.η_pos.ne' ?_
     beta_reduce
     rw [note_step p F hm hν he hn, overChance_map, lowOf_levelL p.η_pos.ne',
       lowOf_overChance p.η_pos.ne' hν]
-    exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.2 (disc_le_one p.r_pos.le hd))
+    exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.2 (expFactor_le_one p.r_pos.le hd))
       (lowOf_pos _ _).le) (mul_pos (Real.exp_pos _) (lowOf_pos _ _))
 
 /-- **The metric of the published note keeps the ranking over time**, for all its numbers.

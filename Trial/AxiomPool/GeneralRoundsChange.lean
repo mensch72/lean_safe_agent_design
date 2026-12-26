@@ -122,16 +122,16 @@ theorem count_near {ζ : ℝ} (hζ : 1 ≤ ζ) (r : ℝ) (F : GameForm) : ∃ U 
       exact le_rfl⟩⟩
   | round B Y w d next ih =>
     choose U K hU hK h using ih
-    have ha : ∀ y, 0 ≤ |w y ^ (1 - ζ) * discExp r (d y) ^ ζ| := fun y => abs_nonneg _
-    refine ⟨1 + ∑ y, |w y ^ (1 - ζ) * discExp r (d y) ^ ζ| * U y,
-      ∑ y, |w y ^ (1 - ζ) * discExp r (d y) ^ ζ| * (K y + ζ * U y),
+    have ha : ∀ y, 0 ≤ |w y ^ (1 - ζ) * expFactor r (d y) ^ ζ| := fun y => abs_nonneg _
+    refine ⟨1 + ∑ y, |w y ^ (1 - ζ) * expFactor r (d y) ^ ζ| * U y,
+      ∑ y, |w y ^ (1 - ζ) * expFactor r (d y) ^ ζ| * (K y + ζ * U y),
       add_nonneg zero_le_one (Finset.sum_nonneg fun y _ => mul_nonneg (ha y) (hU y)),
       Finset.sum_nonneg fun y _ => mul_nonneg (ha y) (add_nonneg (hK y) (mul_nonneg hz (hU y))),
       fun κ hκ => ?_⟩
     have f : ∀ κ : (round B Y w d next).Chances, ((round B Y w d next).tree κ).Ok → ∀ y,
         Tree.factor ζ r (acts κ.1) w d y
-          = |w y ^ (1 - ζ) * discExp r (d y) ^ ζ| * (acts κ.1).reach y ^ ζ := fun κ hκ y => by
-      have p : 0 ≤ discExp r (d y) := (Real.exp_pos _).le
+          = |w y ^ (1 - ζ) * expFactor r (d y) ^ ζ| * (acts κ.1).reach y ^ ζ := fun κ hκ y => by
+      have p : 0 ≤ expFactor r (d y) := (Real.exp_pos _).le
       rw [Tree.factor, Real.mul_rpow p (Menu.reach_nonneg hκ.1 y), ← mul_assoc,
         abs_of_nonneg (mul_nonneg (Real.rpow_nonneg (hκ.2.1 y).le _) (Real.rpow_nonneg p _))]
     have v0 := fun y => (Tree.count_pos ζ r (hκ.2.2.2 y)).le

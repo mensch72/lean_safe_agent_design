@@ -51,13 +51,13 @@ metric of the family for each person. -/
 theorem prospect_people_family_iff (Φ : Multiset (ℝ × Prospect) → ℝ) :
     (PeopleAxioms Φ ∧ AxiomPeopleNoComp Φ ∧ ProspectOptionAxioms (alone Φ)) ↔
       ∃ ξ β ζ r : ℝ, 0 < ξ ∧ 0 < β ∧ β ≤ 1 ∧ 1 ≤ ζ ∧ 0 ≤ r ∧
-        ∀ m, IsPeople m → Φ m = peoplePower ξ (prospectFamily β ζ r) m := by
+        ∀ m, IsPeople m → Φ m = groupPower ξ (prospectFamily β ζ r) m := by
   refine (people_iff_of (fun X hX => hX.oneAfterOther) (fun X hX x hx => hX.exists_value hx)
     (fun X Y h hY => hY.congr h) Φ).trans ⟨?_, ?_⟩
   · rintro ⟨ξ, X, hξ, hX, e⟩
     obtain ⟨β, ζ, r, h0, h1, hζ, hr, e'⟩ := (prospectOptionAxioms_iff X).1 hX
     exact ⟨ξ, β, ζ, r, hξ, h0, h1, hζ, hr, fun m hm =>
-      (e m hm).trans (peoplePower_congr fun q hq => e' _ (hm.member q hq).2)⟩
+      (e m hm).trans (groupPower_congr fun q hq => e' _ (hm.member q hq).2)⟩
   · rintro ⟨ξ, β, ζ, r, hξ, h0, h1, hζ, hr, e⟩
     exact ⟨ξ, prospectFamily β ζ r, hξ, (prospectFamily_axioms h0 h1 hζ hr).1, e⟩
 
@@ -73,9 +73,9 @@ with the unit `κ`. -/
 theorem prospect_complete_family_iff (Φ : Multiset (ℝ × Prospect) → ℝ) (R : MoveRule ℝ) :
     CompleteAxioms ProspectOptionAxioms Φ R ↔ ∃ ξ β ζ r η ω κ : ℝ,
       (0 < ξ ∧ 0 < β ∧ β ≤ 1 ∧ 1 ≤ ζ ∧ 0 ≤ r) ∧ (0 < η ∧ 0 < ω ∧ 0 < κ) ∧
-      (∀ m, IsPeople m → Φ m = peoplePower ξ (prospectFamily β ζ r) m) ∧
+      (∀ m, IsPeople m → Φ m = groupPower ξ (prospectFamily β ζ r) m) ∧
       ∀ (p : ℝ) (lam : Meas ℝ (ℝ × ℝ)), IsMoveLaw lam →
-        R p lam = lowRuleUnit η κ (discExp ω) p lam := by
+        R p lam = lowRuleUnit η κ (expFactor ω) p lam := by
   constructor
   · rintro ⟨h1, h2, h3, h4⟩
     obtain ⟨ξ, β, ζ, r, hξ, b0, b1, hζ, hr, e⟩ := (prospect_people_family_iff Φ).1 ⟨h2, h3, h1⟩
@@ -98,7 +98,7 @@ The result is the equality of the numbers. -/
 theorem prospect_people_family_numbers {ξ β ζ r ξ' β' ζ' r' : ℝ} (hξ : 0 < ξ) (h0 : 0 < β)
     (h1 : β ≤ 1) (hζ : 1 ≤ ζ) (hr : 0 ≤ r) (hξ' : 0 < ξ') (h0' : 0 < β') (h1' : β' ≤ 1)
     (hζ' : 1 ≤ ζ') (hr' : 0 ≤ r') (h : ∀ m, IsPeople m →
-      peoplePower ξ (prospectFamily β ζ r) m = peoplePower ξ' (prospectFamily β' ζ' r') m) :
+      groupPower ξ (prospectFamily β ζ r) m = groupPower ξ' (prospectFamily β' ζ' r') m) :
     ξ = ξ' ∧ β = β' ∧ ζ = ζ' ∧ r = r' := by
   refine people_family_numbers hξ h0.le h1 hζ hr hξ' h0'.le h1' hζ' hr' fun m hm => ?_
   have hm' : IsPeople (m.map fun q : ℝ × Situation => (q.1, q.2.toProspect)) :=
@@ -106,9 +106,9 @@ theorem prospect_people_family_numbers {ξ β ζ r ξ' β' ζ' r' : ℝ} (hξ : 
       obtain ⟨p, hp, rfl⟩ := Multiset.mem_map.1 hq
       exact ⟨(hm.member p hp).1, (hm.member p hp).2.toProspect⟩⟩
   have key : ∀ {ξ β ζ r : ℝ}, 0 < β → β ≤ 1 → 1 ≤ ζ → 0 ≤ r →
-      peoplePower ξ (prospectFamily β ζ r) (m.map fun q : ℝ × Situation => (q.1, q.2.toProspect))
-        = peoplePower ξ (familyPower β ζ r) m := fun {ξ β ζ r} b0 b1 hζ hr => by
-    rw [peoplePower, Multiset.map_map]
+      groupPower ξ (prospectFamily β ζ r) (m.map fun q : ℝ × Situation => (q.1, q.2.toProspect))
+        = groupPower ξ (familyPower β ζ r) m := fun {ξ β ζ r} b0 b1 hζ hr => by
+    rw [groupPower, Multiset.map_map]
     refine congrArg (aggOf ξ) (Multiset.map_congr rfl fun q hq => ?_)
     exact congrArg (Prod.mk q.1) (prospectFamily_toProspect b0 b1 hζ hr (hm.member q hq).2)
   rw [← key h0 h1 hζ hr, ← key h0' h1' hζ' hr']

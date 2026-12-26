@@ -23,7 +23,7 @@ locality. 4. Feasibility sets and self-supporting families. 5. Memory and the as
 ## 1. What the step delivers
 
 Two files in the Lake library `Trial`, namespace `SafeAgents.Aspiration`. Neither changes the
-core or another trial file. `SetValued.lean` imports `Trial/CoreSketch/Views.lean` for the
+core or another trial file. `SetValued.lean` imports `Trial/Aspiration/Sets.lean` for the
 weighted Minkowski sum `FinDist.setSum` and the operator `hullStaged`, which it generalises
 (principle 5: no new operator where the existing one serves; the existing one has no state
 policy, no factor and no continuation sets, see Section 3).
@@ -299,7 +299,7 @@ aspirations; the measurable layer; power under an aspiration rule (question C27)
 
 Both files compile with `scripts/check.sh` (the options of the build); no core change, no other
 trial file changed. `Rule.lean` imports `SetValued.lean`, which imports
-`Trial/CoreSketch/Views.lean`. The tests:
+`Trial/Aspiration/Sets.lean`. The tests:
 
 - **L12 passes.** The set-valued operator with explicit stages, a state policy for the other
   movers, a factor per move and continuation sets is local (`SetSpec.stages_local`) and has its

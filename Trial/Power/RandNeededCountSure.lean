@@ -154,7 +154,7 @@ theorem timeCount_neg_not_sooner {ζ : ℝ} (hζ : ζ < 0) (ω : ℝ) :
 
 The result is `laplace 0 μ = μ(ℝ)`. -/
 theorem laplace_zero (μ : Measure ℝ) : laplace 0 μ = (μ univ).toReal := by
-  rw [laplace, show discExp 0 = fun _ => (1 : ℝ) from funext fun t => by simp [discExp],
+  rw [laplace, show expFactor 0 = fun _ => (1 : ℝ) from funext fun t => by simp [expFactor],
     integral_const, smul_eq_mul, mul_one]
   rfl
 
@@ -193,7 +193,7 @@ theorem likelier_needed_sameMass :
     | someWait =>
       refine ⟨1, 1, one_pos, one_pos, le_rfl, ?_⟩
       show (laplace 0 (ENNReal.ofReal 1 • Measure.dirac 0))⁻¹ ≤ (laplace 0 (Measure.dirac 1))⁻¹
-      rw [hB.gate zero_le_one, laplace_dirac, discExp, zero_mul, neg_zero, Real.exp_zero]
+      rw [hB.gate zero_le_one, laplace_dirac, expFactor, zero_mul, neg_zero, Real.exp_zero]
     | exchange =>
       intro μ μ' ν h1 h2 h3 _ e
       have h4 : IsTimeLaw ν := h3.mono (Measure.le_add_left le_rfl)

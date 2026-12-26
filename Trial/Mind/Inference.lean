@@ -1,5 +1,6 @@
 import Trial.Mind.Belief
 import Mathlib.Analysis.SpecialFunctions.Log.Base
+import Trial.Basics
 
 /-!
 # Trial: active inference for any updating rule (plan task 2.7)
@@ -1189,18 +1190,6 @@ theorem softWith_isPolicy [Field K] [LinearOrder K] [IsStrictOrderedRing K] (ex 
 The result is the rule, a map from the memory, the label and the action values to a law. -/
 noncomputable def efeSoftmax (β : ℝ) : FinDist ℝ X → S.E → S.B → (S.A → ℝ) → FinDist ℝ S.A :=
   softWith fun t => Real.exp (-(β * t))
-
-/-- the actions of least value in a list, in listed order.
-
-* `K`: the scalars
-* `[LinearOrder K]`: the comparison
-* `α`: the actions
-* `l`: the list
-* `f`: the values
-
-The result is the sublist of `l` of the least values. -/
-def leastOf [LinearOrder K] {α : Type} (l : List α) (f : α → K) : List α :=
-  l.filter fun a => l.all fun b => decide (f a ≤ f b)
 
 /-- **the reference rule** (ruling 88: a reference point, never the rule of a robot): the tie
 rule's weight on the actions of the menu of least value, at `r`'s information state (ruling 65).

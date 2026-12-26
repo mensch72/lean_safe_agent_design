@@ -39,13 +39,13 @@ All in `Trial/Power/TrajCount.lean`.
   `K_h(x, a) = 0` where `Ψ({a}) = 0`, by the definition.
 * `HumanModel.trajCount`: the count `V_h = linSolve W.rank 1 K_h`, the solution of
   `V = 1 + K_h V` in the linear core.
-* `powContribution ζ μ C = μ · (C/μ)^ζ`, the contribution with a natural exponent; for `μ ≠ 0`
-  it is `μ^(1−ζ) · C^ζ` (`powContribution_eq_zpow`).
+* `goalContribution ζ μ C = μ · (C/μ)^ζ`, the contribution with a natural exponent; for `μ ≠ 0`
+  it is `μ^(1−ζ) · C^ζ` (`goalContribution_eq_zpow`).
 
 Points for review.
 
 1. The contribution function `κ` is a parameter of the kernel and of the count; the count of
-   the specification is the instance `κ = powContribution ζ`. The reason is that the exponent
+   the specification is the instance `κ = goalContribution ζ`. The reason is that the exponent
    is a natural number on the exact layer and a real number over ℝ (ruling 70).
 2. The count needs the aims to be the states (a record `HumanModel S F X X K`). The abstract
    object `CountObject` takes records with any goal and aim labels; the count is not given as
@@ -103,7 +103,7 @@ Limits.
 * Real `ζ > 0` over ℝ [proved]: `HumanModel.trajCount_isPowerCountReal`
   (`Trial/Power/TrajCountReal.lean`). The contribution is `goalContributionReal ζ μ C =
   μ · (C/μ)^ζ` with the real power; for `μ > 0` and `C ≥ 0` it is `μ^(1−ζ) · C^ζ`
-  (`goalContributionReal_eq_rpow`), and at a natural exponent it is `powContribution`. The
+  (`goalContributionReal_eq_rpow`), and at a natural exponent it is `goalContribution`. The
   theorem asks more than the natural case: `p₀ > 0`, the laws of the game form, move weights
   that are not negative, and that the closed policy for every aim is a policy at the draws.
   From these, `q_h ≥ 0` (`HumanModel.aimStep_nonneg`).
@@ -221,8 +221,8 @@ axioms (CN0), (CW1) to (CW4) and (CW6) are proved there for `n2WeightCount`
   `linSolve_one_ofFn_eq`, `GoalFamily.HasIntegral.congr`.
 * `Trial/Power/TrajCount.lean`: the definitions, for review (`WorldModel.posStates`,
   `HumanModel.aimStep`, `HumanModel.trajStep`, `HumanModel.trajKernel`,
-  `HumanModel.trajCount`, `powContribution`); proved: `HumanModel.trajCount_eq`,
-  `HumanModel.aimStep_eq_seqCap`, `HumanModel.trajStep_rank_lt`, `powContribution_eq_zpow`.
+  `HumanModel.trajCount`, `goalContribution`); proved: `HumanModel.trajCount_eq`,
+  `HumanModel.aimStep_eq_seqCap`, `HumanModel.trajStep_rank_lt`, `goalContribution_eq_zpow`.
 * `Trial/Power/TrajCountAgree.lean` (proved): `HumanModel.cap_trajectory`,
   `HumanModel.trajContribution_eq_pathWeight`, `HumanModel.trajCount_hasIntegral_of`,
   `HumanModel.trajCount_hasIntegral`, `HumanModel.trajCount_hasIntegral_unweighted`.

@@ -313,18 +313,18 @@ theorem coin_mid : (coinFlow d hd true).courses .mid = mixLaw (1 / 2)
 
 * `d`: a number (implicit)
 * `b`: one of two cases
-* `e`: `discExp r d = 1 / 2`
+* `e`: `expFactor r d = 1 / 2`
 * `r`, `κ`: the rate and the unit (implicit); `d`: the time (implicit), `e`: its discount factor
 * `y`: a number for each situation; `b`: how the coin fell
 
 The result is the four totals. -/
-theorem coin_totals {r κ : ℝ} (e : discExp r d = 1 / 2) (y : Spot → ℝ) (b : Bool) :
+theorem coin_totals {r κ : ℝ} (e : expFactor r d = 1 / 2) (y : Spot → ℝ) (b : Bool) :
     (Course.move d .start (.stay .mid)).total r κ y = κ / 2 * (y .start + y .mid) ∧
     (Course.move d .start (.move 0 .mid (.stay (.fin b)))).total r κ y =
       κ / 2 * (y .start + y (.fin b)) ∧
     (Course.stay Spot.mid).total r κ y = κ * y .mid ∧
     (Course.move 0 .mid (.stay (.fin b))).total r κ y = κ * y (.fin b) := by
-  have e0 : discExp r 0 = 1 := by rw [discExp, mul_zero, neg_zero, Real.exp_zero]
+  have e0 : expFactor r 0 = 1 := by rw [expFactor, mul_zero, neg_zero, Real.exp_zero]
   exact ⟨by simp only [Course.total, e]; ring, by simp only [Course.total, e, e0]; ring, rfl,
     by simp only [Course.total, e0]; ring⟩
 

@@ -1,4 +1,4 @@
-import Trial.CoreSketch.Views
+import Trial.Aspiration.Sets
 import Mathlib.Analysis.Convex.Combination
 
 /-!
@@ -8,7 +8,7 @@ The specification is `notes/aspiration.md`, Sections 2 to 4 and 6.  Extension po
 Section 5.11): the feasibility sets of an AI player's own choices, as a staged recursion of the
 core (L12) with values in `Set V`; self-supporting families (the aspiration paper's conditions (6)
 and (7), Dima et al. 2025, Section 3); the three kinds of propagation step.  The file changes
-nothing in the core and nothing in the other trial files; it imports `Trial/CoreSketch/Views.lean`
+nothing in the core and nothing in the other trial files; it imports `Trial/Aspiration/Sets.lean`
 for `FinDist.setSum` and `hullStaged`.
 
 * **The recursion (test of L12): pass.**  `SetSpec.stages` (draw: continuation set plus weighted

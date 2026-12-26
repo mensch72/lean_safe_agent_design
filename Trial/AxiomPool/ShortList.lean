@@ -462,13 +462,13 @@ theorem pairs_ok {Ω Ω' : Type} {G : Goals Ω} {G' : Goals Ω'} (hG : G.Ok) (hG
 /-- a family that contains to stay has a goal that can be attained.
 
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hs`: `M.Ok`; `G.Stays`
+* `hM`, `hs`: `M.Ok`; `G.HasSure`
 * `Ω`: the outcomes, finitely many (implicit)
 * `G`: the goals (implicit), with `hs`: to stay is one of them
 * `M`: the menu (implicit), with `hM`: its options are probability laws
 
 The result is that some goal can be attained. -/
-theorem capable_of_stays [Fintype Ω] {G : Goals Ω} {M : Menu Ω} (hM : M.Ok) (hs : G.Stays) :
+theorem capable_of_stays [Fintype Ω] {G : Goals Ω} {M : Menu Ω} (hM : M.Ok) (hs : G.HasSure) :
     G.Capable M := by
   obtain ⟨g, hg⟩ := hs
   refine ⟨g, ?_⟩
@@ -588,7 +588,7 @@ theorem shortList_holds {ζ : ℝ} (hζ : 0 < ζ) {X : GoalMetric}
   · intro Ω Ω' _ _ G G' M L hG hG' hs hs' hM hL
     obtain ⟨g, hg⟩ := hs
     obtain ⟨g', hg'⟩ := hs'
-    have hPs : (G.prod G').Stays := ⟨(g, g'), fun ω => by
+    have hPs : (G.prod G').HasSure := ⟨(g, g'), fun ω => by
       show G.util g ω.1 * G'.util g' ω.2 = 1
       rw [hg, hg', one_mul]⟩
     rw [h _ _ _ (pairs_ok hG hG') (hM.prod hL) (capable_of_stays (hM.prod hL) hPs),
@@ -722,7 +722,7 @@ theorem shortList_iff {X : GoalMetric} :
         have p := hP Unit Unit _ _ sureUnit sureUnit (ok (n := n) hc hc') (ok (n := m) hd hd')
           ⟨none, fun _ => rfl⟩ ⟨none, fun _ => rfl⟩ sureUnit_ok sureUnit_ok
         have hPs : ((tableGoals (fun _ : Option (Fin n) => 1) fun i => i.elim 1 fun _ => c).prod
-            (tableGoals (fun _ : Option (Fin m) => 1) fun i => i.elim 1 fun _ => d)).Stays :=
+            (tableGoals (fun _ : Option (Fin m) => 1) fun i => i.elim 1 fun _ => d)).HasSure :=
           ⟨(none, none), fun _ => one_mul 1⟩
         rw [key _ _ _ (ok hc hc') sureUnit_ok cap, key _ _ _ (ok hd hd') sureUnit_ok cap,
           key _ _ _ (pairs_ok (ok hc hc') (ok hd hd')) (sureUnit_ok.prod sureUnit_ok)

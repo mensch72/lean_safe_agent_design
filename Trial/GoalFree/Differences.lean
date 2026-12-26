@@ -96,7 +96,7 @@ theorem power_nowhereBest (ζ r : ℝ) : AxiomNowhereBest (power ζ r) := by
 /-- **a way to play against which all plans stand out equally gives Klyubin's empowerment.**
 
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hp`, `hq`, `hc`: `M.Ok`; `GoalFree.IsLaw p`; `GoalFree.play M p = q`; `∀ (i : M.Opt),
+* `hM`, `hp`, `hq`, `hc`: `M.Ok`; `IsLaw p`; `GoalFree.play M p = q`; `∀ (i : M.Opt),
   GoalFree.Covers q (M.law i)`
 * `h`: `∀ (i : M.Opt), GoalFree.relEnt (M.law i) q = c`
 * `Ω`: the outcomes, finitely many (implicit)

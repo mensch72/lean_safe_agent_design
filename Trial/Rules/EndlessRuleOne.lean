@@ -149,14 +149,14 @@ theorem low_same [Fintype H] {V : H → Sit ι St → ℝ} {W : Sit ι St → �
     (h1 : ∑ a ∈ (N.base.model ix.1).robotMenu ix.2, p a = 1) :
     ∑ a ∈ (N.base.model ix.1).robotMenu ix.2, p a * N.lowAfter V W ix up a =
       (2 : ℝ) ^ (-(N.par.η * N.powerOf V (ix :: up))) * stayExp N.par.ωr d +
-        discExp N.par.ωr d *
+        expFactor N.par.ωr d *
           ∑ a ∈ (N.base.model ix.1).robotMenu ix.2, p a * N.after W (ix :: up) a := by
   have key : ∀ a ∈ (N.base.model ix.1).robotMenu ix.2, N.lowAfter V W ix up a =
       (2 : ℝ) ^ (-(N.par.η * N.powerOf V (ix :: up))) * stayExp N.par.ωr d +
-        discExp N.par.ωr d * N.after W (ix :: up) a := fun a ha => by
+        expFactor N.par.ωr d * N.after W (ix :: up) a := fun a ha => by
     have e : N.lowAfter V W ix up a = Meas.expect ((N.base.model ix.1).moveLawOf ix.2 a) fun m =>
         (2 : ℝ) ^ (-(N.par.η * N.powerOf V (ix :: up))) * stayExp N.par.ωr d +
-          discExp N.par.ωr d * W ((⟨ix.1, m.2⟩ : Σ i, St i) :: up) :=
+          expFactor N.par.ωr d * W ((⟨ix.1, m.2⟩ : Σ i, St i) :: up) :=
       Meas.expect_congr fun m hm' => by rw [h a ha m hm']
     rw [e, expect_add', compound_expect_const, (hS.move ix.1 ix.2 hm.2 a ha).2, mul_one,
       expect_mul']
@@ -228,7 +228,7 @@ theorem rule_step_lt [Fintype H] (hS : N.Sound) (hF : N.StaysIn F) (h0 : 0 ≤ N
   have k2 : 0 < (2 : ℝ) ^ (-(N.par.η * N.powerOf V (ix :: up))) * stayExp N.par.ωr d := by
     refine mul_pos (Real.rpow_pos_of_pos two_pos _) (div_pos (sub_pos.2 ?_) hS.rate)
     exact (Real.exp_lt_exp.2 (neg_lt_zero.2 (mul_pos hS.rate hd))).trans_eq Real.exp_zero
-  have k3 : 0 ≤ discExp N.par.ωr d := (Real.exp_pos _).le
+  have k3 : 0 ≤ expFactor N.par.ωr d := (Real.exp_pos _).le
   nlinarith [mul_le_mul_of_nonneg_left k1 k3, mul_pos (sub_pos.2 hc) k2]
 
 /-- **Two consistent policies that give the humans the same power are the same**, if `β ≤ η` and all
@@ -300,8 +300,8 @@ def NoHand (N : OpenHier H A Ar ι St) (F : Finset (Sit ι St)) : Prop :=
   ∀ (ix : Σ i, St i) (up : Sit ι St), ix :: up ∈ F → N.Moves (ix :: up) →
     ∀ h, ∀ y ∈ (N.base.model ix.1).ways h ix.2, ∀ a ∈ (N.base.model ix.1).robotMenu ix.2,
       ∀ a' ∈ (N.base.model ix.1).robotMenu ix.2,
-        Meas.expect (N.aimOf ix.1 h ix.2 y a) (discExp N.par.ωH) =
-          Meas.expect (N.aimOf ix.1 h ix.2 y a') (discExp N.par.ωH)
+        Meas.expect (N.aimOf ix.1 h ix.2 y a) (expFactor N.par.ωH) =
+          Meas.expect (N.aimOf ix.1 h ix.2 y a') (expFactor N.par.ωH)
 
 /-- Then the weighted numbers of goals do not depend on the policy.
 
@@ -326,8 +326,8 @@ theorem CountsOn.of_noHand (h : N.NoHand F) (hm : ∀ s ∈ F, N.Moves s → (N.
     obtain ⟨a₀, h₀⟩ := hm _ hs hs'
     have key : ∀ {q : Sit ι St → Ar → ℝ}, N.LawsIn F q →
         ∑ a ∈ (N.base.model ix.1).robotMenu ix.2, q (ix :: up) a *
-          Meas.expect (N.aimOf ix.1 g ix.2 y a) (discExp N.par.ωH) =
-        Meas.expect (N.aimOf ix.1 g ix.2 y a₀) (discExp N.par.ωH) := fun {q} hq => by
+          Meas.expect (N.aimOf ix.1 g ix.2 y a) (expFactor N.par.ωH) =
+        Meas.expect (N.aimOf ix.1 g ix.2 y a₀) (expFactor N.par.ωH) := fun {q} hq => by
       have e := (hq _ hs hs').2.2
       rw [Finset.sum_map_toList] at e
       rw [Finset.sum_congr rfl fun a ha => congrArg (q (ix :: up) a * ·)

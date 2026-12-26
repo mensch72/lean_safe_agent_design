@@ -261,29 +261,6 @@ theorem waitLaw_induction {P : Meas ℝ ℝ → Prop} (h0 : P 0)
 
 /-! ### The discount of a sure wait -/
 
-/-- the discount turns sums into products.
-
-* `ω`: the discount rate
-* `d`, `e`: the waits
-
-The result is `discExp ω (d + e) = discExp ω d * discExp ω e`. -/
-theorem discExp_add (ω d e : ℝ) : discExp ω (d + e) = discExp ω d * discExp ω e := by
-  unfold discExp
-  rw [← Real.exp_add]
-  congr 1
-  ring
-
-/-- the discount is between 0 and 1.
-
-* `ω`: the discount rate (implicit)
-* `hω`: `0 ≤ ω`
-* `d`: the wait (implicit)
-* `hd`: `0 ≤ d`
-
-The result is `discExp ω d ≤ 1`. -/
-theorem discExp_le_one {ω : ℝ} (hω : 0 ≤ ω) {d : ℝ} (hd : 0 ≤ d) : discExp ω d ≤ 1 :=
-  Real.exp_le_one_iff.2 (neg_nonpos.2 (mul_nonneg hω hd))
-
 /-- **The rate of a discount**: a function of a sure wait that is 1 at 0, turns sums into products,
 does not increase and is positive at some `d > 0` is `e^(−ω d)`, with no continuity.
 
@@ -293,11 +270,11 @@ does not increase and is positive at some `d > 0` is `e^(−ω d)`, with no cont
 * `hanti`: `β` does not increase on `[0, ∞)`
 * `hsome`: `β d > 0` for some `d > 0`
 
-The result is a rate `ω ≥ 0` with `β d = discExp ω d` for `d ≥ 0`. -/
+The result is a rate `ω ≥ 0` with `β d = expFactor ω d` for `d ≥ 0`. -/
 theorem exists_rate {β : ℝ → ℝ} (h0 : β 0 = 1)
     (hadd : ∀ d e, 0 ≤ d → 0 ≤ e → β (d + e) = β d * β e)
     (hanti : ∀ d e, 0 ≤ d → d ≤ e → β e ≤ β d) (hsome : ∃ d, 0 < d ∧ 0 < β d) :
-    ∃ ω : ℝ, 0 ≤ ω ∧ ∀ d, 0 ≤ d → β d = discExp ω d := by
+    ∃ ω : ℝ, 0 ≤ ω ∧ ∀ d, 0 ≤ d → β d = expFactor ω d := by
   obtain ⟨d₀, hd₀, hβ⟩ := hsome
   have hn : ∀ n : ℕ, 0 < β (n * d₀) := fun n => by
     induction n with
@@ -313,7 +290,7 @@ theorem exists_rate {β : ℝ → ℝ} (h0 : β 0 = 1)
   have h1 : β 1 ≤ 1 := (hanti 0 1 le_rfl zero_le_one).trans_eq h0
   refine ⟨-Real.log (β 1), neg_nonneg.2 (Real.log_nonpos (hpos 1 zero_le_one).le h1),
     fun d hd => ?_⟩
-  rw [hform d hd, Real.rpow_def_of_pos (hpos 1 zero_le_one), discExp, neg_mul, neg_neg]
+  rw [hform d hd, Real.rpow_def_of_pos (hpos 1 zero_le_one), expFactor, neg_mul, neg_neg]
 
 end WholeCount
 
@@ -329,7 +306,7 @@ rate.
 The result is: `κ` meets `IsCapability` exactly if `κ(μ) = ∫ e^(−ω d) dμ(d)` on the laws of waits,
 for some `ω ≥ 0`. -/
 theorem isCapability_iff (κ : Meas ℝ ℝ → ℝ) : IsCapability κ ↔
-    ∃ ω : ℝ, 0 ≤ ω ∧ ∀ μ, IsWaitLaw μ → κ μ = Meas.expect μ (discExp ω) := by
+    ∃ ω : ℝ, 0 ≤ ω ∧ ∀ μ, IsWaitLaw μ → κ μ = Meas.expect μ (expFactor ω) := by
   constructor
   · intro h
     -- a landing at once with the probability `p` has the capability `p`
@@ -357,7 +334,7 @@ theorem isCapability_iff (κ : Meas ℝ ℝ → ℝ) : IsCapability κ ↔
           (by simpa using isWaitLaw_sure he zero_le_one le_rfl)
         rwa [waitConv_sure] at e') h.antitone h.some_wait
     refine ⟨ω, hω, fun μ hμ => waitLaw_induction
-      (P := fun μ => κ μ = Meas.expect μ (discExp ω)) ?_ ?_ hμ⟩
+      (P := fun μ => κ μ = Meas.expect μ (expFactor ω)) ?_ ?_ hμ⟩
     · have h0 : IsWaitLaw (0 : Meas ℝ ℝ) := by
         simpa using isWaitLaw_sure (le_refl (0 : ℝ)) le_rfl zero_le_one
       have e := h.add 0 0 h0 h0 (by rwa [add_zero])
@@ -377,13 +354,13 @@ theorem isCapability_iff (κ : Meas ℝ ℝ → ℝ) : IsCapability κ ↔
         Meas.expect_pure, smul_eq_mul]
       exact congrArg (p * · + _) (hβ d hd)
   · rintro ⟨ω, hω, hκ⟩
-    have hs : ∀ d : ℝ, 0 ≤ d → κ (Meas.pure d) = discExp ω d := fun d hd => by
+    have hs : ∀ d : ℝ, 0 ≤ d → κ (Meas.pure d) = expFactor ω d := fun d hd => by
       rw [hκ _ (by simpa using isWaitLaw_sure hd zero_le_one le_rfl), Meas.expect_pure]
     refine ⟨fun μ ν hμ hν hs => ?_, fun μ ν hμ hν => ?_, ?_, fun d e hd hde => ?_,
       1, one_pos, ?_⟩
     · rw [hκ _ hs, hκ _ hμ, hκ _ hν, Meas.expect_add]
-    · rw [hκ _ (isWaitLaw_conv hμ hν), hκ _ hμ, hκ _ hν, expect_waitConv (discExp_add ω)]
-    · rw [hs 0 le_rfl, discExp, mul_zero, neg_zero, Real.exp_zero]
+    · rw [hκ _ (isWaitLaw_conv hμ hν), hκ _ hμ, hκ _ hν, expect_waitConv (expFactor_add ω)]
+    · rw [hs 0 le_rfl, expFactor, mul_zero, neg_zero, Real.exp_zero]
     · rw [hs e (hd.trans hde), hs d hd]
       exact Real.exp_le_exp.2 (neg_le_neg (mul_le_mul_of_nonneg_left hde hω))
     · rw [hs 1 zero_le_one]
@@ -458,7 +435,7 @@ theorem exists_rate_rpow {B : Meas ℝ ℝ → ℝ} {ζ : ℝ} (hζ : 0 < ζ)
     (hanti : ∀ d e : ℝ, 0 ≤ d → d ≤ e → B (Meas.pure e) ≤ B (Meas.pure d))
     (hsome : ∃ d : ℝ, 0 < d ∧ 0 < B (Meas.pure d)) :
     ∃ ω : ℝ, 0 ≤ ω ∧ ∀ p d : ℝ, 0 ≤ p → p ≤ 1 → 0 ≤ d →
-      B (p • Meas.pure d) = p ^ ζ * discExp ω d ^ ζ := by
+      B (p • Meas.pure d) = p ^ ζ * expFactor ω d ^ ζ := by
   have hw : ∀ d : ℝ, 0 ≤ d → IsWaitLaw (Meas.pure d) := fun d hd => by
     simpa using isWaitLaw_sure hd zero_le_one le_rfl
   have h0 : B (Meas.pure 0) = 1 := by simpa using hnow 1 zero_le_one le_rfl
@@ -489,10 +466,10 @@ theorem exists_rate_rpow {B : Meas ℝ ℝ → ℝ} {ζ : ℝ} (hζ : 0 < ζ)
 
 The result is `0 ≤ ∫ e^(−ω d) dμ(d) ≤ mass μ`. -/
 theorem capability_mem {ω : ℝ} (hω : 0 ≤ ω) {μ : Meas ℝ ℝ} (h : IsWaitLaw μ) :
-    0 ≤ Meas.expect μ (discExp ω) ∧ Meas.expect μ (discExp ω) ≤ Meas.mass μ := by
+    0 ≤ Meas.expect μ (expFactor ω) ∧ Meas.expect μ (expFactor ω) ≤ Meas.mass μ := by
   refine ⟨Meas.expect_nonneg h.sub.1 fun d _ => (Real.exp_pos _).le, ?_⟩
   rw [Meas.mass_eq_expect]
-  exact Meas.expect_mono h.sub.1 fun d hd => discExp_le_one hω (h.nonneg d hd)
+  exact Meas.expect_mono h.sub.1 fun d hd => expFactor_le_one hω (h.nonneg d hd)
 
 /-- **The reading by substitution**: laws that count alike may be exchanged as parts of a law. Then
 a random wait is read through its capability alone.
@@ -510,33 +487,33 @@ theorem reading_subst {B : Meas ℝ ℝ → ℝ} {ζ : ℝ} (hζ : 0 < ζ)
     (hsome : ∃ d : ℝ, 0 < d ∧ 0 < B (Meas.pure d))
     (hsub : ∀ μ μ' ν, IsWaitLaw μ → IsWaitLaw μ' → IsWaitLaw ν → IsWaitLaw (μ + ν) →
       IsWaitLaw (μ' + ν) → B μ = B μ' → B (μ + ν) = B (μ' + ν)) :
-    ∃ ω : ℝ, 0 ≤ ω ∧ ∀ μ, IsWaitLaw μ → B μ = Meas.expect μ (discExp ω) ^ ζ := by
+    ∃ ω : ℝ, 0 ≤ ω ∧ ∀ μ, IsWaitLaw μ → B μ = Meas.expect μ (expFactor ω) ^ ζ := by
   obtain ⟨ω, hω, hs⟩ := exists_rate_rpow hζ hnow hconv hanti hsome
   refine ⟨ω, hω, fun μ hμ => ?_⟩
   -- every law counts as much as a landing at once with its capability
-  have key : B μ = B (Meas.expect μ (discExp ω) • Meas.pure 0) := by
+  have key : B μ = B (Meas.expect μ (expFactor ω) • Meas.pure 0) := by
     refine waitLaw_induction
-      (P := fun μ => B μ = B (Meas.expect μ (discExp ω) • Meas.pure 0)) ?_ ?_ hμ
+      (P := fun μ => B μ = B (Meas.expect μ (expFactor ω) • Meas.pure 0)) ?_ ?_ hμ
     · rw [Meas.expect_zero, zero_smul]
     · intro d p ν hd hp hν hμ ih
       have hm := hμ.sub.2
       rw [mass_add, mass_smul, Meas.mass_pure, mul_one] at hm
       have hν0 := capability_mem hω hν
       have hp1 : p ≤ 1 := by linarith [hν0.1.trans hν0.2]
-      have ha0 : 0 ≤ discExp ω d := (Real.exp_pos _).le
-      have ha1 : discExp ω d ≤ 1 := discExp_le_one hω hd
-      have hq0 : 0 ≤ p * discExp ω d := mul_nonneg hp.le ha0
-      have hqp : p * discExp ω d ≤ p := mul_le_of_le_one_right hp.le ha1
+      have ha0 : 0 ≤ expFactor ω d := (Real.exp_pos _).le
+      have ha1 : expFactor ω d ≤ 1 := expFactor_le_one hω hd
+      have hq0 : 0 ≤ p * expFactor ω d := mul_nonneg hp.le ha0
+      have hqp : p * expFactor ω d ≤ p := mul_le_of_le_one_right hp.le ha1
       have w1 := isWaitLaw_sure hd hp.le hp1
       have w2 := isWaitLaw_sure (le_refl (0 : ℝ)) hq0 (hqp.trans hp1)
       have w3 := isWaitLaw_sure (le_refl (0 : ℝ)) hν0.1 (hν0.2.trans (by linarith))
-      have m2 : Meas.mass ((p * discExp ω d) • (Meas.pure 0 : Meas ℝ ℝ)) = p * discExp ω d := by
+      have m2 : Meas.mass ((p * expFactor ω d) • (Meas.pure 0 : Meas ℝ ℝ)) = p * expFactor ω d := by
         rw [mass_smul, Meas.mass_pure, mul_one]
-      have m3 : Meas.mass (Meas.expect ν (discExp ω) • (Meas.pure 0 : Meas ℝ ℝ)) =
-          Meas.expect ν (discExp ω) := by rw [mass_smul, Meas.mass_pure, mul_one]
+      have m3 : Meas.mass (Meas.expect ν (expFactor ω) • (Meas.pure 0 : Meas ℝ ℝ)) =
+          Meas.expect ν (expFactor ω) := by rw [mass_smul, Meas.mass_pure, mul_one]
       have e1 := hsub _ _ ν w1 w2 hν hμ (isWaitLaw_add w2 hν (by rw [m2]; linarith))
         (by rw [hs p d hp.le hp1 hd, hnow _ hq0 (hqp.trans hp1), Real.mul_rpow hp.le ha0])
-      have e2 := hsub ν _ ((p * discExp ω d) • Meas.pure 0) hν w3 w2
+      have e2 := hsub ν _ ((p * expFactor ω d) • Meas.pure 0) hν w3 w2
         (isWaitLaw_add hν w2 (by rw [m2]; linarith))
         (isWaitLaw_add w3 w2 (by rw [m2, m3]; linarith [hν0.2])) ih
       rw [e1, add_comm, e2, ← add_smul, Meas.expect_add, Meas.expect_smul, Meas.expect_pure,
@@ -563,7 +540,7 @@ theorem reading_mean {B : Meas ℝ ℝ → ℝ} {ζ : ℝ} (hζ : 0 < ζ)
     (hmean : ∀ μ, IsWaitLaw μ →
       Meas.mass μ * B μ = Meas.expect μ fun d => B (Meas.mass μ • Meas.pure d)) :
     ∃ ω : ℝ, 0 ≤ ω ∧ ∀ μ, IsWaitLaw μ → 0 < Meas.mass μ →
-      B μ = Meas.mass μ ^ (ζ - 1) * Meas.expect μ fun d => discExp ω d ^ ζ := by
+      B μ = Meas.mass μ ^ (ζ - 1) * Meas.expect μ fun d => expFactor ω d ^ ζ := by
   obtain ⟨ω, hω, hs⟩ := exists_rate_rpow hζ hnow hconv hanti hsome
   refine ⟨ω, hω, fun μ hμ hq => ?_⟩
   have e := hmean μ hμ

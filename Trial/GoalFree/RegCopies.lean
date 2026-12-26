@@ -255,7 +255,7 @@ noncomputable def meanOf (M : Menu Ω) (p : M.Opt → ℝ) (x : M.Opt → Ω →
 /-- it is not negative.
 
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hp`, `hx`: `M.Ok`; `GoalFree.IsLaw p`; `∀ (i : M.Opt) (y : Ω), 0 ≤ x i y`
+* `hM`, `hp`, `hx`: `M.Ok`; `IsLaw p`; `∀ (i : M.Opt) (y : Ω), 0 ≤ x i y`
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: probability laws
 * `p`: the chances of the plans (implicit), with `hp`: a probability law
@@ -292,7 +292,7 @@ theorem meanOf_prod (M : Menu Ω) (L : Menu Ω') (p : M.Opt → ℝ) (r : L.Opt 
 /-- **three bounds at once for the copies**, with plans that ignore the earlier outcomes: how much
 the drawn plan stands out, how likely the outcome is compared with its volume, and the delay.
 
-* `hS`, `hp`: `S.Ok`; `GoalFree.IsLaw p`
+* `hS`, `hp`: `S.Ok`; `IsLaw p`
 * `h1`: `(GoalFree.meanOf S.menu p fun i y ↦ (S.menu.law i y / GoalFree.play S.menu p y) ^ (-θ)) ≤
   B₁`
 * `h2`: `(GoalFree.meanOf S.menu p fun i y ↦ (S.menu.law i y / S.vol y) ^ (-θ)) ≤ B₂`

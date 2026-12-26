@@ -121,7 +121,7 @@ theorem OneLife.rate_of_exchange {p : Exps} (hL : OneLife p L) {r : ℝ} (hr : 0
   have k : L Bool (Meas.pure (.move d true (.move d' false (.stay true)))) {(1, x)} =
       L Bool (Meas.pure (.move d false (.move d' true (.stay true)))) {(1, x)} :=
     h Bool {(1, x)} [] [] d d' true false (.stay true) (one_peopled one_pos x) (ok _ _) (by
-      have e0 : discExp r 0 = 1 := by rw [discExp, mul_zero, neg_zero, Real.exp_zero]
+      have e0 : expFactor r 0 = 1 := by rw [expFactor, mul_zero, neg_zero, Real.exp_zero]
       simp only [discLength, duration, List.map_nil, List.sum_nil, zero_add, add_zero, e, e', e0]
       norm_num)
   rw [hL, hL] at k
@@ -130,11 +130,11 @@ theorem OneLife.rate_of_exchange {p : Exps} (hL : OneLife p L) {r : ℝ} (hr : 0
   simp only [Course.total] at k'
   have hne : lowOf p.η (x true) - lowOf p.η (x false) ≠ 0 := sub_ne_zero.2 fun h' =>
     one_ne_zero (lowOf_inj p.η_pos.ne' h')
-  have k2 : 1 - discExp p.r d = discExp p.r d * (1 - discExp p.r d') := by
+  have k2 : 1 - expFactor p.r d = expFactor p.r d * (1 - expFactor p.r d') := by
     refine mul_left_cancel₀ (mul_ne_zero p.κ_pos.ne' hne) ?_
     linear_combination k'
-  have pw : ∀ d, discExp p.r d = discExp r d ^ (p.r / r) := fun d => by
-    rw [discExp, discExp, ← Real.exp_mul]
+  have pw : ∀ d, expFactor p.r d = expFactor r d ^ (p.r / r) := fun d => by
+    rw [expFactor, expFactor, ← Real.exp_mul]
     congr 1
     field_simp
   by_contra hr'
@@ -309,10 +309,10 @@ The result is the axiom. -/
 theorem htc_future_of (p : Exps) {D : ℝ} {fair : ℝ → ℝ → Prop} (h : ∀ (S : Type) (P : S → ℝ)
     (d : ℝ) (c : Course S) (s s' : S) (φ : S → S), 0 ≤ d → d ≤ D → c.Ok →
     (∀ u ∈ c.sits, P u ≤ P (φ u) ∧ P (φ u) ≤ P s' ∧ fair (P s - P s') (P (φ u) - P u)) →
-    p.κ * (1 - discExp p.r d) * lowOf p.η (P s') +
-        discExp p.r d * c.total p.r p.κ (fun u => lowOf p.η (P (φ u))) ≤
-      p.κ * (1 - discExp p.r d) * lowOf p.η (P s) +
-        discExp p.r d * c.total p.r p.κ fun u => lowOf p.η (P u)) :
+    p.κ * (1 - expFactor p.r d) * lowOf p.η (P s') +
+        expFactor p.r d * c.total p.r p.κ (fun u => lowOf p.η (P (φ u))) ≤
+      p.κ * (1 - expFactor p.r d) * lowOf p.η (P s) +
+        expFactor p.r d * c.total p.r p.κ fun u => lowOf p.η (P u)) :
     AxiomFutureEquityChance D fair (humansTimeChance p) := by
   intro S m ν s s' φ _ hν ht hu
   have e : ∀ u, humansTimeChance p S (Meas.pure (.stay u)) m =
@@ -339,20 +339,20 @@ future, with chance**: the bounds are those without chance, and they are exact.
 The result: with "at most the gain is given up" the axiom holds exactly if `1/2 ≤ e^(−r D)`; with a
 gain of `δ` bits or more, for `δ ≥ 0`, exactly if `1 ≤ e^(−r D) 2^(η δ)`. -/
 theorem futureChance_iff (p : Exps) {D : ℝ} (hD : 0 ≤ D) :
-    (AxiomFutureEquityChance D (· ≤ ·) (humansTimeChance p) ↔ 1 / 2 ≤ discExp p.r D) ∧
+    (AxiomFutureEquityChance D (· ≤ ·) (humansTimeChance p) ↔ 1 / 2 ≤ expFactor p.r D) ∧
     (∀ δ : ℝ, 0 ≤ δ → (AxiomFutureEquityChance D (fun _ g => δ ≤ g) (humansTimeChance p) ↔
-      1 ≤ discExp p.r D * (2 : ℝ) ^ (p.η * δ))) := by
+      1 ≤ expFactor p.r D * (2 : ℝ) ^ (p.η * δ))) := by
   have o := htc_future_iff p hD
   have hη := p.η_pos
   have hκ := p.κ_pos
-  have mono : ∀ d, d ≤ D → discExp p.r D ≤ discExp p.r d := fun d h =>
+  have mono : ∀ d, d ≤ D → expFactor p.r D ≤ expFactor p.r d := fun d h =>
     Real.exp_le_exp.2 (neg_le_neg (mul_le_mul_of_nonneg_left h p.r_pos.le))
   refine ⟨⟨fun h => o.1.1 h.sure, fun h => htc_future_of p fun S P d c s s' φ h0 hd hc hu => ?_⟩,
     fun δ hδ => ⟨fun h => (o.2 δ hδ).1 h.sure, fun h => htc_future_of p
       fun S P d c s s' φ h0 hd hc hu => ?_⟩⟩
   all_goals
     have w := mono d hd
-    have w1 := disc_le_one p.r_pos.le h0
+    have w1 := expFactor_le_one p.r_pos.le h0
   · have t1 : c.total p.r p.κ (fun u => lowOf p.η (P (φ u))) ≤
         c.total p.r p.κ fun u => lowOf p.η (P u) :=
       total_mono p.r_pos.le hκ.le hc fun u hc' => (lowOf_le hη).2 (hu u hc').1
@@ -383,7 +383,7 @@ theorem futureChance_iff (p : Exps) {D : ℝ} (hD : 0 ≤ D) :
       exact total_mono p.r_pos.le hκ.le hc fun u hc' => (lowOf_le hη).2 (hu u hc').2.1
     have a0 := mul_pos hκ (lowOf_pos p.η (P s'))
     have a1 := mul_pos hκ (lowOf_pos p.η (P s))
-    have w0 : 0 < discExp p.r d := Real.exp_pos _
+    have w0 : 0 < expFactor p.r d := Real.exp_pos _
     have t3 := mul_le_mul_of_nonneg_left t1 w0.le
     have t4 := mul_le_mul_of_nonneg_right (h.trans (mul_le_mul_of_nonneg_right w T0.le))
       (a0.trans_le t2).le
@@ -404,7 +404,7 @@ The result is the conjunction of the verdicts. -/
 theorem noteLong_generalStretches (p : LongPar) {D : ℝ} (hD : 0 ≤ D) :
     AxiomExchangeTimesChance (discLength p.r) (noteLong p) ∧
     (AxiomStretchChance (noteLong p) ↔ p.ξ = p.η) ∧
-    (AxiomFutureEquityChance D (· ≤ ·) (noteLong p) ↔ 1 / 2 ≤ discExp p.r D) :=
+    (AxiomFutureEquityChance D (· ≤ ·) (noteLong p) ↔ 1 / 2 ≤ expFactor p.r D) :=
   ⟨(exchangeChance_iff (noteExps p) p.r_pos).1.2 rfl, (stretchChance_verdicts (noteExps p)).2.2,
     (futureChance_iff (noteExps p) hD).1⟩
 

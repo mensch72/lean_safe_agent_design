@@ -34,7 +34,7 @@ variable {X Y : Prospect → ℝ} {A Ω : Type} [Fintype Ω]
 
 * `B`: the plans of the second prospect (implicit)
 * `[Fintype I]`: `I` is finite
-* `hw`: `GoalFree.IsLaw w`
+* `hw`: `IsLaw w`
 * `I`: the names of the things that are drawn, finitely many (implicit)
 * `w`: their chances (implicit), with `hw`: a law
 * `g`: the things
@@ -275,7 +275,7 @@ variable {q : A → Ω → ℝ} {v d : Ω → ℝ}
 * `hX`, `h0`, `h1`, `hv`: `GoalFree.ProspectOptionAxioms X`; `∀ (a : A) (y : Ω), 0 ≤ q a y`; `∀ (a :
   A), ∑ y, q a y ≤ 1`; `∀ (y : Ω), 0 < v y`
 * `hd`, `hs`: `∀ (y : Ω), 0 ≤ d y`; `∃ a y, 0 < q a y`
-* `hg`: `∀ (a : A), ∃ w, GoalFree.IsLaw w ∧ ∀ (y : Ω), q a y / 2 ≤ ∑ i, w i * q (g i) y`
+* `hg`: `∀ (a : A), ∃ w, IsLaw w ∧ ∀ (y : Ω), q a y / 2 ≤ ∑ i, w i * q (g i) y`
 * `X`: the metric (implicit), with `hX`: the list of axioms
 * `q`, `v`, `d` (implicit), with `h0`, `h1`, `hv`, `hd`, `hs` as in `ok_timed`
 * `g`: the finitely many plans (implicit), with `hg`: the property from `exists_net`

@@ -150,7 +150,8 @@ theorem longLow_flowHier (F : Flow S) {ω : H → ℝ} (hω : ∀ h, 0 < ω h) (
       rw [Hierarchy.nextLaw_move _ h1, Meas.expect_map]
       refine Meas.expect_congr fun a ha => ?_
       have h3 := ih _ (hn ▸ F.lower s hs a ha) a.2 rfl
-      exact congrArg (fun v => p.κ * (1 - discExp p.r a.1) * y [⟨(), s⟩] + discExp p.r a.1 * v) h3
+      exact congrArg
+        (fun v => p.κ * (1 - expFactor p.r a.1) * y [⟨(), s⟩] + expFactor p.r a.1 * v) h3
 
 /-- the state of a chain: that of its finest model, and `s₀` for the empty chain.
 

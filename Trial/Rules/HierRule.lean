@@ -223,7 +223,7 @@ theorem V_hand (hN : N.Ok) (p : Sit ι St → Ar → ℝ) (h : H) {s : Sit ι St
     rw [under, hand_under_lift, hμ]
     rfl
   refine ((N.under p).count_hand (handLaw_under N.aimOf p hN.hand) (wayLaw_under N.aimOf p hN.way)
-    (termReal N.par.ζ) N.par.p₀ (discExp N.par.ωH) (fun h s => N.edgeV h (flat s)) h e).trans ?_
+    (termReal N.par.ζ) N.par.p₀ (expFactor N.par.ωH) (fun h s => N.edgeV h (flat s)) h e).trans ?_
   rw [Meas.expect_map]
   rfl
 
@@ -242,7 +242,7 @@ theorem V_edge (p : Sit ι St → Ar → ℝ) (h : H) {s : Sit ι St} (hs : N.ba
   have e : (N.under p).hand (lift s) = none := by
     rw [under, hand_under_lift, hs]
     rfl
-  refine ((N.under p).count_edge (termReal N.par.ζ) N.par.p₀ (discExp N.par.ωH)
+  refine ((N.under p).count_edge (termReal N.par.ζ) N.par.p₀ (expFactor N.par.ωH)
     (fun h s => N.edgeV h (flat s)) h e ((atEdge_lift N.base N.aimOf p s).trans he)).trans ?_
   show N.edgeV h (flat (lift s)) = _
   rw [flat_lift]
@@ -266,18 +266,19 @@ theorem V_move (hN : N.Ok) (p : Sit ι St → Ar → ℝ) (h : H) {ix : Σ i, St
     N.V p h (ix :: up) = 1 + ∑ y ∈ (N.base.model ix.1).ways h ix.2,
       termReal N.par.ζ ((N.base.model ix.1).wayW h y / N.par.p₀)
         (∑ a ∈ (N.base.model ix.1).robotMenu ix.2, p (ix :: up) a *
-          Meas.expect (N.aimOf ix.1 h ix.2 y a) (discExp N.par.ωH)) *
+          Meas.expect (N.aimOf ix.1 h ix.2 y a) (expFactor N.par.ωH)) *
         N.V p h ((⟨ix.1, y.2⟩ : Σ i, St i) :: up) := by
   have e : (N.under p).hand (lift (ix :: up)) = none := by
     rw [under, hand_under_lift, hs]
     rfl
   refine ((N.under p).count_move (handLaw_under N.aimOf p hN.hand) (wayLaw_under N.aimOf p hN.way)
-    (termReal N.par.ζ) N.par.p₀ (discExp N.par.ωH) (fun h s => N.edgeV h (flat s)) h e ht).trans ?_
+    (termReal N.par.ζ) N.par.p₀ (expFactor N.par.ωH)
+      (fun h s => N.edgeV h (flat s)) h e ht).trans ?_
   refine congrArg (1 + ·) (Finset.sum_congr rfl fun y _ => ?_)
   refine congrArg (fun q => termReal N.par.ζ ((N.base.model ix.1).wayW h y / N.par.p₀) q *
     N.V p h ((⟨ix.1, y.2⟩ : Σ i, St i) :: up)) ?_
   show Meas.expect (∑ a ∈ (N.base.model ix.1).robotMenu ix.2,
-    p (ix :: up) a • N.aimOf ix.1 h ix.2 y a) (discExp N.par.ωH) = _
+    p (ix :: up) a • N.aimOf ix.1 h ix.2 y a) (expFactor N.par.ωH) = _
   rw [compound_expect_sum]
   exact Finset.sum_congr rfl fun a _ => by rw [Meas.expect_smul, smul_eq_mul]
 
@@ -353,7 +354,7 @@ theorem VL_move [Fintype H] (hN : N.Ok) (p : Sit ι St → Ar → ℝ) {ix : Σ 
     N.VL p (ix :: up) = ∑ a ∈ (N.base.model ix.1).robotMenu ix.2, p (ix :: up) a *
       Meas.expect ((N.base.model ix.1).moveLawOf ix.2 a) fun m =>
         (2 : ℝ) ^ (-(N.par.η * N.P p (ix :: up))) * stayExp N.par.ωr m.1 +
-          discExp N.par.ωr m.1 * N.VL p ((⟨ix.1, m.2⟩ : Σ i, St i) :: up) := by
+          expFactor N.par.ωr m.1 * N.VL p ((⟨ix.1, m.2⟩ : Σ i, St i) :: up) := by
   have e : (N.under p).hand (lift (ix :: up)) = none := by
     rw [under, hand_under_lift, hs]
     rfl

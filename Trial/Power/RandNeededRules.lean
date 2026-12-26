@@ -114,7 +114,7 @@ theorem rand_shift_needed : ∃ R : MoveRule RandTime, OnlyFails R .shift ∧ Ax
     rw [smul_eq_mul]
     ring
   refine ⟨R, onlyFails_of (fun hc => ?_) fun c hc => ?_, lawOnly_of_kernel h
-    (discExp_kernel zero_le_one).1 (discExp_kernel zero_le_one).2 fun _ => rfl⟩
+    (expFactor_kernel zero_le_one).1 (expFactor_kernel zero_le_one).2 fun _ => rfl⟩
   · -- a coin on 0 and 1, shifted by 1
     obtain ⟨v0, v1, v2⟩ := twoLow_values
     have hμ : Meas.IsProb ((1 / 2 : ℝ) • Meas.pure 0 + (1 - 1 / 2 : ℝ) • Meas.pure 1 : Meas ℝ ℝ) :=
@@ -165,7 +165,7 @@ theorem rand_noComp_needed : ∃ R : MoveRule RandTime, OnlyFails R .noComp ∧ 
   have h : IsGenRule (fun _ x => x) (disc 1) (fun p lam => Meas.expect lam fun m : RandTime × ℝ =>
       (1 - disc 1 m.1) * p + disc 1 m.1 * m.2) := ⟨fun _ _ _ hx => hx, fun _ _ _ => rfl⟩
   refine ⟨_, onlyFails_of (fun hc => ?_) fun c hc => ?_, lawOnly_of_kernel h
-    (discExp_kernel zero_le_one).1 (discExp_kernel zero_le_one).2 fun _ => rfl⟩
+    (expFactor_kernel zero_le_one).1 (expFactor_kernel zero_le_one).2 fun _ => rfl⟩
   · obtain ⟨d, hd, x, B, hB⟩ := hc
     have h1 : 0 < 1 - disc 1 d := sub_pos.2 (ha.lt_one d hd)
     have e := hB ((B - disc 1 d * x + 1) / (1 - disc 1 d))
@@ -204,7 +204,7 @@ theorem rand_noTime_needed : ∃ R : MoveRule RandTime, OnlyFails R .noTime ∧ 
   have hs : ∀ p d x, valueSure R p d x = p + Real.arsinh (disc 1 d * Real.sinh (x - p)) :=
     fun p d x => by rw [valueSure, hR, Meas.expect_pure]
   refine ⟨R, onlyFails_of (fun hc => ?_) fun c hc => ?_, lawOnly_of_kernel h
-    (discExp_kernel zero_le_one).1 (discExp_kernel zero_le_one).2 fun _ => rfl⟩
+    (expFactor_kernel zero_le_one).1 (expFactor_kernel zero_le_one).2 fun _ => rfl⟩
   · -- a coin on 1 and −1, at the present powers 0 and 1
     have hc : AxiomNoTime R := hc
     have hμ : Meas.IsProb ((1 / 2 : ℝ) • Meas.pure 1 + (1 - 1 / 2 : ℝ) • Meas.pure (-1) :
@@ -245,7 +245,7 @@ theorem rand_noTime_needed : ∃ R : MoveRule RandTime, OnlyFails R .noTime ∧ 
     | noComp =>
       refine ⟨sure 1, sure_pos one_pos, 0, 1, fun p => ?_⟩
       have e : Real.arsinh (disc 1 (sure 1) * Real.sinh (0 - p)) ≤ 1 - p := by
-        rw [← Real.arsinh_sinh (1 - p), Real.arsinh_le_arsinh, disc_sure _ zero_le_one, discExp,
+        rw [← Real.arsinh_sinh (1 - p), Real.arsinh_le_arsinh, disc_sure _ zero_le_one, expFactor,
           mul_one, Real.sinh_eq, Real.sinh_eq, mul_div_assoc', mul_sub, ← Real.exp_add,
           ← Real.exp_add]
         have e1 : Real.exp (-1 + (0 - p)) ≤ Real.exp (1 - p) := Real.exp_le_exp.2 (by linarith)
@@ -290,7 +290,7 @@ theorem rand_lawOnly_needed : ∃ R : MoveRule RandTime, LowAxioms R ∧ ¬ Axio
   rw [e1, e2, Meas.expect_pure, expect_coin] at e
   obtain ⟨q, hq⟩ : ∃ q, q = disc 1 (sure 1) := ⟨_, rfl⟩
   have q2 : disc 2 (sure 1) = q * q := by
-    rw [hq, disc_sure _ zero_le_one, disc_sure _ zero_le_one, discExp, discExp, ← Real.exp_add]
+    rw [hq, disc_sure _ zero_le_one, disc_sure _ zero_le_one, expFactor, expFactor, ← Real.exp_add]
     norm_num
   have z1 : disc 1 0 = 1 := (isDisc_disc one_pos).zero
   have z2 : disc 2 0 = 1 := (isDisc_disc two_pos).zero

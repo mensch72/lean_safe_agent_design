@@ -102,7 +102,7 @@ The result is `V_h(s)` as the value of `n2WeightCount` with the discount `e^(−
 theorem hier_metricV {M : RoundModel n St Ar Ah Γ ℝ} (hM : M.toRoundForm.WF)
     (πr : St → FinDist ℝ Ar) (ω : Fin n → ℝ) (m : MetricPar) (h : Fin n) (s : St) :
     (M.hier πr ω).metricV m (hierBar n St) h [⟨(), s⟩] =
-      (n2WeightCount (discExp m.ωH 1) m.ζ m.p₀).val M πr h s :=
+      (n2WeightCount (expFactor m.ωH 1) m.ζ m.p₀).val M πr h s :=
   single_count_eq_n2Weight hM πr ω _ m.ζ m.p₀ _ rfl h s
 
 /-- **Long-term power at a terminal state** is the given value.
@@ -155,9 +155,9 @@ theorem hier_metricL_move {M : RoundModel n St Ar Ah Γ ℝ} (hM : M.WF) {πr : 
     (hω : 0 < m.ωr) {κ : ℝ} (hκ : 0 < κ) (Lbar : Sit Unit (fun _ => St) → ℝ) {s : St}
     (hs : M.terminal s = false) :
     lowOf m.η ((M.hier πr ω).metricLUnit m κ (hierBar n St) Lbar [⟨(), s⟩]) =
-      κ * (1 - discExp m.ωr 1) *
+      κ * (1 - expFactor m.ωr 1) *
           lowOf m.η ((M.hier πr ω).metricP m (hierBar n St) [⟨(), s⟩]) +
-        discExp m.ωr 1 * (M.stepLaw πr M.joint s).expect fun s' =>
+        expFactor m.ωr 1 * (M.stepLaw πr M.joint s).expect fun s' =>
           lowOf m.η ((M.hier πr ω).metricLUnit m κ (hierBar n St) Lbar [⟨(), s'⟩]) := by
   have hhand : (M.hier πr ω).hand [⟨(), s⟩] = none :=
     Hierarchy.single_hand_one (M.wayModel πr) ω ⟨(), s⟩
@@ -177,17 +177,18 @@ theorem hier_metricL_move {M : RoundModel n St Ar Ah Γ ℝ} (hM : M.WF) {πr : 
     rw [Meas.map_map]
     rfl
   have hlam := hC.timed.isMoveLaw_nextData le_rfl L hedge
-  have hd : IsDisc (discExp m.ωr) := isDisc_exp hω
-  rw [hrule, lowRule, lowOf_levelL hη.ne' (lowMean_pos hd m.η _ hlam), lowMean, hdata, Meas.expect_map,
+  have hd : IsDisc (expFactor m.ωr) := isDisc_exp hω
+  rw [hrule, lowRule, lowOf_levelL hη.ne' (lowMean_pos hd m.η _ hlam), lowMean, hdata,
+    Meas.expect_map,
     ← FinDist.expect_toFinsupp]
-  have e : ∀ s' : St, (1 - discExp m.ωr 1) * lowOf m.η (P + levelL m.η κ) +
-      discExp m.ωr 1 * lowOf m.η (L [⟨(), s'⟩]) =
-        (κ * (1 - discExp m.ωr 1) * lowOf m.η P) • (1 : ℝ) +
-          discExp m.ωr 1 • lowOf m.η (L [⟨(), s'⟩]) := fun s' => by
+  have e : ∀ s' : St, (1 - expFactor m.ωr 1) * lowOf m.η (P + levelL m.η κ) +
+      expFactor m.ωr 1 * lowOf m.η (L [⟨(), s'⟩]) =
+        (κ * (1 - expFactor m.ωr 1) * lowOf m.η P) • (1 : ℝ) +
+          expFactor m.ωr 1 • lowOf m.η (L [⟨(), s'⟩]) := fun s' => by
     rw [lowOf_add, lowOf_levelL hη.ne' hκ, smul_eq_mul, smul_eq_mul]
     ring
-  rw [show (fun s' : St => (1 - discExp m.ωr 1) * lowOf m.η (P + levelL m.η κ) +
-      discExp m.ωr 1 * lowOf m.η (L [⟨(), s'⟩])) = _ from funext e, Meas.expect_add_fun,
+  rw [show (fun s' : St => (1 - expFactor m.ωr 1) * lowOf m.η (P + levelL m.η κ) +
+      expFactor m.ωr 1 * lowOf m.η (L [⟨(), s'⟩])) = _ from funext e, Meas.expect_add_fun,
     Meas.expect_smul_fun, Meas.expect_smul_fun, ← Meas.mass_eq_expect, hprob.2, smul_eq_mul,
     smul_eq_mul, mul_one]
 
@@ -212,14 +213,14 @@ theorem hier_metricL_paper {M : RoundModel n St Ar Ah Γ ℝ} (hM : M.WF) {πr :
     (hπ : IsPolicy M.robotMenu πr) {ω : Fin n → ℝ}
     (hC : MetricClass Unit _ (M.hier πr ω) (hierBar n St)) (m : MetricPar) (hη : 0 < m.η)
     (hω : 0 < m.ωr) (Lbar : Sit Unit (fun _ => St) → ℝ) {s : St} (hs : M.terminal s = false) :
-    lowOf m.η ((M.hier πr ω).metricLUnit m (1 / (1 - discExp m.ωr 1)) (hierBar n St) Lbar
+    lowOf m.η ((M.hier πr ω).metricLUnit m (1 / (1 - expFactor m.ωr 1)) (hierBar n St) Lbar
         [⟨(), s⟩]) =
       lowOf m.η ((M.hier πr ω).metricP m (hierBar n St) [⟨(), s⟩]) +
-        discExp m.ωr 1 * (M.stepLaw πr M.joint s).expect fun s' =>
-          lowOf m.η ((M.hier πr ω).metricLUnit m (1 / (1 - discExp m.ωr 1)) (hierBar n St) Lbar
+        expFactor m.ωr 1 * (M.stepLaw πr M.joint s).expect fun s' =>
+          lowOf m.η ((M.hier πr ω).metricLUnit m (1 / (1 - expFactor m.ωr 1)) (hierBar n St) Lbar
             [⟨(), s'⟩]) := by
-  have hd : IsDisc (discExp m.ωr) := isDisc_exp hω
-  have h1 : 0 < 1 - discExp m.ωr 1 := sub_pos.2 (hd.lt_one 1 one_pos)
+  have hd : IsDisc (expFactor m.ωr) := isDisc_exp hω
+  have h1 : 0 < 1 - expFactor m.ωr 1 := sub_pos.2 (hd.lt_one 1 one_pos)
   rw [hier_metricL_move hM hπ hC m hη hω (one_div_pos.2 h1) Lbar hs, one_div_mul_cancel h1.ne',
     one_mul]
 
@@ -249,22 +250,22 @@ theorem metricAxiomsUnit_round {Ah Ar : Type} [Nonempty Ar] {p₀ : ℝ} (hp : 0
         (ω : Fin n → ℝ), Mo.WF → IsPolicy Mo.robotMenu πr → (∀ s, 0 < Mo.mass s) →
         (∀ h, 0 < ω h) → ∀ (Lbar : Sit Unit (fun _ => St) → ℝ) (s : St),
           (∀ h, M.V (Fin n) Unit _ (Mo.hier πr ω) (RoundModel.hierBar n St) h [⟨(), s⟩] =
-            (n2WeightCount (discExp q.ωH 1) q.ζ p₀).val Mo πr h s) ∧
+            (n2WeightCount (expFactor q.ωH 1) q.ζ p₀).val Mo πr h s) ∧
           (∀ h, M.I (Fin n) Unit _ (Mo.hier πr ω) (RoundModel.hierBar n St) h [⟨(), s⟩] =
-            levelI q.ζ ((n2WeightCount (discExp q.ωH 1) q.ζ p₀).val Mo πr h s)) ∧
+            levelI q.ζ ((n2WeightCount (expFactor q.ωH 1) q.ζ p₀).val Mo πr h s)) ∧
           M.P (Fin n) Unit _ (Mo.hier πr ω) (RoundModel.hierBar n St) [⟨(), s⟩] =
             levelP q.ξ ω (fun h =>
-              levelI q.ζ ((n2WeightCount (discExp q.ωH 1) q.ζ p₀).val Mo πr h s)) ∧
+              levelI q.ζ ((n2WeightCount (expFactor q.ωH 1) q.ζ p₀).val Mo πr h s)) ∧
           (Mo.terminal s = true →
             M.L (Fin n) Unit _ (Mo.hier πr ω) (RoundModel.hierBar n St) Lbar [⟨(), s⟩] =
               Lbar [⟨(), s⟩]) ∧
           (Mo.terminal s = false →
             lowOf q.η (M.L (Fin n) Unit _ (Mo.hier πr ω) (RoundModel.hierBar n St) Lbar
                 [⟨(), s⟩]) =
-              q.κ * (1 - discExp q.ωr 1) *
+              q.κ * (1 - expFactor q.ωr 1) *
                   lowOf q.η (M.P (Fin n) Unit _ (Mo.hier πr ω) (RoundModel.hierBar n St)
                     [⟨(), s⟩]) +
-                discExp q.ωr 1 * (Mo.stepLaw πr Mo.joint s).expect fun s' =>
+                expFactor q.ωr 1 * (Mo.stepLaw πr Mo.joint s).expect fun s' =>
                   lowOf q.η (M.L (Fin n) Unit _ (Mo.hier πr ω) (RoundModel.hierBar n St) Lbar
                     [⟨(), s'⟩])) := by
   obtain ⟨q, ⟨ho, hq⟩, -⟩ := (metricAxiomsUnit_iff_unique hp M).1 h
@@ -272,10 +273,10 @@ theorem metricAxiomsUnit_round {Ah Ar : Type} [Nonempty Ar] {p₀ : ℝ} (hp : 0
   have hC := RoundModel.hier_class hM hπ hmass hω
   obtain ⟨eV, eI, eP, eL⟩ := hq (Fin n) Unit _ (Mo.hier πr ω) (RoundModel.hierBar n St) hC
   have hV : ∀ h, (Mo.hier πr ω).metricV (q.par p₀) (RoundModel.hierBar n St) h [⟨(), s⟩] =
-      (n2WeightCount (discExp q.ωH 1) q.ζ p₀).val Mo πr h s := fun h =>
+      (n2WeightCount (expFactor q.ωH 1) q.ζ p₀).val Mo πr h s := fun h =>
     RoundModel.hier_metricV hM.form πr ω (q.par p₀) h s
   have hI : ∀ h, (Mo.hier πr ω).metricI (q.par p₀) (RoundModel.hierBar n St) h [⟨(), s⟩] =
-      levelI q.ζ ((n2WeightCount (discExp q.ωH 1) q.ζ p₀).val Mo πr h s) := fun h => by
+      levelI q.ζ ((n2WeightCount (expFactor q.ωH 1) q.ζ p₀).val Mo πr h s) := fun h => by
     rw [← hV h]
     rfl
   rw [eV, eI, eP, eL Lbar]

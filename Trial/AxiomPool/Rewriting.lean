@@ -212,24 +212,6 @@ theorem not_firstOptions_rewrite (r : ℝ) : ¬ AxiomRewrite r firstOptions := f
 
 /-! ### All choices at once -/
 
-/-- nothing is discounted without waiting.
-
-The argument is the rate `r`; the result is `e^(−r 0) = 1`.
-
-* `r`: a number -/
-theorem discount_none (r : ℝ) : discExp r 0 = 1 := by simp [discExp]
-
-/-- the discount factor of two waits after each other.
-
-* `r`: the rate
-* `a`, `b`: the two waits
-
-The result: `e^(−r (a + b)) = e^(−r a) e^(−r b)`. -/
-theorem discount_both (r a b : ℝ) : discExp r (a + b) = discExp r a * discExp r b := by
-  rw [discExp, discExp, discExp, ← Real.exp_add]
-  congr 1
-  ring
-
 namespace Tree
 
 /-- **the volume of a complete play**: the product of the volumes of its landings.
@@ -270,7 +252,7 @@ round. -/
 noncomputable def endCount (ζ r : ℝ) : Tree → ℝ
   | .stop => 1
   | @round _ _ M w d next =>
-    ∑ y, w y ^ (1 - ζ) * (discExp r (d y) * M.reach y) ^ ζ * (next y).endCount ζ r
+    ∑ y, w y ^ (1 - ζ) * (expFactor r (d y) * M.reach y) ^ ζ * (next y).endCount ζ r
 
 /-- **the power that counts complete plays only**, in bits: `(1/ζ) log₂ B`.
 
@@ -348,35 +330,36 @@ theorem reach_play {Y : Type} [Fintype Y] {M : Menu Y} {w d : Y → ℝ} {next :
 
 The result is the equation. -/
 theorem endCount_eq_sum (ζ r : ℝ) {T : Tree} (hT : T.Ok) : T.endCount ζ r =
-    ∑ x : T.Play, T.playVol x ^ (1 - ζ) * (discExp r (T.playTime x) * T.menu.reach x) ^ ζ := by
+    ∑ x : T.Play, T.playVol x ^ (1 - ζ) * (expFactor r (T.playTime x) * T.menu.reach x) ^ ζ := by
   induction T with
   | stop =>
     have h1 : Tree.stop.menu.reach () = 1 := le_antisymm (Menu.reach_le fun _ => le_rfl)
       (Tree.stop.menu.le_reach () ())
     have h : (1 : ℝ) = ∑ x : Unit, (1 : ℝ) ^ (1 - ζ) *
-        (discExp r 0 * Tree.stop.menu.reach x) ^ ζ := by
-      rw [Fintype.sum_unique, discount_none, show Tree.stop.menu.reach (default : Unit) = 1 from h1]
+        (expFactor r 0 * Tree.stop.menu.reach x) ^ ζ := by
+      rw [Fintype.sum_unique, expFactor_zero,
+        show Tree.stop.menu.reach (default : Unit) = 1 from h1]
       simp
     exact h
   | round Y M w d next ih =>
-    have h : ∑ y, w y ^ (1 - ζ) * (discExp r (d y) * M.reach y) ^ ζ * (next y).endCount ζ r =
+    have h : ∑ y, w y ^ (1 - ζ) * (expFactor r (d y) * M.reach y) ^ ζ * (next y).endCount ζ r =
         ∑ x : (Σ y : Y, (next y).Play), (w x.1 * (next x.1).playVol x.2) ^ (1 - ζ) *
-          (discExp r (d x.1 + (next x.1).playTime x.2)
+          (expFactor r (d x.1 + (next x.1).playTime x.2)
             * (round Y M w d next).menu.reach x) ^ ζ := by
       rw [Fintype.sum_sigma]
       refine Finset.sum_congr rfl fun y _ => ?_
       rw [ih y (hT.2.2.2 y), Finset.mul_sum]
       refine Finset.sum_congr rfl fun x _ => ?_
-      have hd : ∀ t, 0 ≤ discExp r t := fun t => (Real.exp_pos _).le
+      have hd : ∀ t, 0 ≤ expFactor r t := fun t => (Real.exp_pos _).le
       have hr := Menu.reach_nonneg hT.1 y
       have hr' := Menu.reach_nonneg (ok_menu (hT.2.2.2 y)) x
-      have e : discExp r (d y + (next y).playTime x) * (round Y M w d next).menu.reach ⟨y, x⟩
-          = (discExp r (d y) * M.reach y)
-            * (discExp r ((next y).playTime x) * (next y).menu.reach x) := by
-        rw [reach_play hT, discount_both]
+      have e : expFactor r (d y + (next y).playTime x) * (round Y M w d next).menu.reach ⟨y, x⟩
+          = (expFactor r (d y) * M.reach y)
+            * (expFactor r ((next y).playTime x) * (next y).menu.reach x) := by
+        rw [reach_play hT, expFactor_add]
         ring
       show _ = (w y * (next y).playVol x) ^ (1 - ζ) *
-        (discExp r (d y + (next y).playTime x) * (round Y M w d next).menu.reach ⟨y, x⟩) ^ ζ
+        (expFactor r (d y + (next y).playTime x) * (round Y M w d next).menu.reach ⟨y, x⟩) ^ ζ
       rw [e, Real.mul_rpow (hT.2.1 y).le (playVol_pos (hT.2.2.2 y) x).le,
         Real.mul_rpow (mul_nonneg (hd _) hr) (mul_nonneg (hd _) hr')]
       ring
@@ -391,7 +374,8 @@ theorem endCount_eq_sum (ζ r : ℝ) {T : Tree} (hT : T.Ok) : T.endCount ζ r =
 The result is the pair of equations for the two counts of the rewritten tree. -/
 theorem count_atOnce (ζ r : ℝ) {T : Tree} (hT : T.Ok) :
     T.atOnce.count ζ r = 1 + T.endCount ζ r ∧ T.atOnce.endCount ζ r = T.endCount ζ r := by
-  have h : ∑ x : T.Play, T.playVol x ^ (1 - ζ) * (discExp r (T.playTime x) * T.menu.reach x) ^ ζ * 1
+  have h : ∑ x : T.Play,
+      T.playVol x ^ (1 - ζ) * (expFactor r (T.playTime x) * T.menu.reach x) ^ ζ * 1
       = T.endCount ζ r := by
     simp only [mul_one]
     exact (endCount_eq_sum ζ r hT).symm
@@ -435,24 +419,24 @@ theorem not_power_atOnce {ζ : ℝ} (hζ : ζ ≠ 0) (r : ℝ) : ¬ AxiomAtOnce 
     ⟨ho, fun _ => one_pos, fun _ => le_rfl, fun _ => h1⟩
   have hr : only.reach () = 1 := le_antisymm (Menu.reach_le fun _ => le_rfl) (only.le_reach () ())
   have e1 : (Tree.oneRound only (fun _ => 1) fun _ => 0).count ζ r = 2 := by
-    show 1 + ∑ y : Unit, (1 : ℝ) ^ (1 - ζ) * (discExp r 0 * only.reach y) ^ ζ * 1 = 2
-    rw [Fintype.sum_unique, show only.reach default = 1 from hr, discount_none]
+    show 1 + ∑ y : Unit, (1 : ℝ) ^ (1 - ζ) * (expFactor r 0 * only.reach y) ^ ζ * 1 = 2
+    rw [Fintype.sum_unique, show only.reach default = 1 from hr, expFactor_zero]
     norm_num
   have e2 : (Tree.oneRound only (fun _ => 1) fun _ => 0).endCount ζ r = 1 := by
-    show ∑ y : Unit, (1 : ℝ) ^ (1 - ζ) * (discExp r 0 * only.reach y) ^ ζ * 1 = 1
-    rw [Fintype.sum_unique, show only.reach default = 1 from hr, discount_none]
+    show ∑ y : Unit, (1 : ℝ) ^ (1 - ζ) * (expFactor r 0 * only.reach y) ^ ζ * 1 = 1
+    rw [Fintype.sum_unique, show only.reach default = 1 from hr, expFactor_zero]
     norm_num
   have e3 : (Tree.round Unit only (fun _ => 1) (fun _ => 0)
       fun _ => Tree.oneRound only (fun _ => 1) fun _ => 0).count ζ r = 3 := by
-    show 1 + ∑ y : Unit, (1 : ℝ) ^ (1 - ζ) * (discExp r 0 * only.reach y) ^ ζ *
+    show 1 + ∑ y : Unit, (1 : ℝ) ^ (1 - ζ) * (expFactor r 0 * only.reach y) ^ ζ *
       (Tree.oneRound only (fun _ => 1) fun _ => 0).count ζ r = 3
-    rw [Fintype.sum_unique, show only.reach default = 1 from hr, discount_none, e1]
+    rw [Fintype.sum_unique, show only.reach default = 1 from hr, expFactor_zero, e1]
     norm_num
   have e4 : (Tree.round Unit only (fun _ => 1) (fun _ => 0)
       fun _ => Tree.oneRound only (fun _ => 1) fun _ => 0).endCount ζ r = 1 := by
-    show ∑ y : Unit, (1 : ℝ) ^ (1 - ζ) * (discExp r 0 * only.reach y) ^ ζ *
+    show ∑ y : Unit, (1 : ℝ) ^ (1 - ζ) * (expFactor r 0 * only.reach y) ^ ζ *
       (Tree.oneRound only (fun _ => 1) fun _ => 0).endCount ζ r = 1
-    rw [Fintype.sum_unique, show only.reach default = 1 from hr, discount_none, e2]
+    rw [Fintype.sum_unique, show only.reach default = 1 from hr, expFactor_zero, e2]
     norm_num
   have h := H Unit only (fun _ => 1) (fun _ => 0) _ h2
   rw [Tree.power, Tree.power, (Tree.count_atOnce ζ r h2).1, e3, e4] at h

@@ -346,7 +346,7 @@ The result is an equation. -/
 theorem lowAfter_home (V : Unit → Sit Unit Room → ℝ) (W : Sit Unit Room → ℝ) (a : Bool) :
     (roomData m d y aim e v).lowAfter V W (⟨(), true⟩ : Σ i, Room i) [] a =
       (2 : ℝ) ^ (-(m.η * (roomData m d y aim e v).powerOf V home)) * stayExp m.ωr d +
-        discExp m.ωr d * W [⟨(), a⟩] :=
+        expFactor m.ωr d * W [⟨(), a⟩] :=
   Meas.expect_pure _ _
 
 /-- **The power of the one human** is the level of the weighted number of goals.
@@ -453,9 +453,9 @@ noncomputable def lowStepRoom (m : MetricPar) (d : ℝ) (y : Finset (Option Unit
     (aim : Bool → Meas ℝ ℝ) (e v : ℝ) (p : Sit Unit Room → Bool → ℝ)
     (V : Unit → Sit Unit Room → ℝ) (w : ℝ) : ℝ :=
   p home true * ((2 : ℝ) ^ (-(m.η * (roomData m d y aim e v).powerOf V home)) * stayExp m.ωr d +
-      discExp m.ωr d * w) +
+      expFactor m.ωr d * w) +
     p home false * ((2 : ℝ) ^ (-(m.η * (roomData m d y aim e v).powerOf V home)) * stayExp m.ωr d +
-      discExp m.ωr d * v)
+      expFactor m.ωr d * v)
 
 /-- **A family of numbers for plays that are cut off**, from two sequences of values in the room.
 

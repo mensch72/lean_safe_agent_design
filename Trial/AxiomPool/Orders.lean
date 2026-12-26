@@ -77,6 +77,16 @@ def Course.Ok : Course S → Prop
   | .stay _ => True
   | .move d _ c => 0 ≤ d ∧ c.Ok
 
+/-- the first situation of a course.
+
+* `S`: the situations (implicit)
+* the last argument: the course
+
+The result is a situation. -/
+def Course.head : Course S → S
+  | .stay s => s
+  | .move _ s _ => s
+
 /-- the situations of a course, in their order.
 
 * `S`: the situations (implicit)
@@ -100,7 +110,7 @@ lasts for ever and has the weight `κ e^(−r t)`. So all weights add up to `κ`
 The result is a real. -/
 noncomputable def Course.total (r κ : ℝ) (y : S → ℝ) : Course S → ℝ
   | .stay s => κ * y s
-  | .move d s c => κ * (1 - discExp r d) * y s + discExp r d * c.total r κ y
+  | .move d s c => κ * (1 - expFactor r d) * y s + expFactor r d * c.total r κ y
 
 /-- **A prospect**: the chances of finitely many courses of events.
 
@@ -263,15 +273,6 @@ noncomputable def noteLong (p : LongPar) : LongMetric := humansTimeChance (noteE
 
 /-! ### Totals along a course -/
 
-/-- the discount factor of a time that is not negative is at most 1.
-
-* `r`, `d`: the rate and the time (implicit)
-* `hr`, `hd`: they are not negative
-
-The result is `discExp r d ≤ 1`. -/
-theorem disc_le_one {r d : ℝ} (hr : 0 ≤ r) (hd : 0 ≤ d) : discExp r d ≤ 1 :=
-  Real.exp_le_one_iff.2 (neg_nonpos.2 (mul_nonneg hr hd))
-
 /-- every number between 0 and 1 is the discount factor of some time.
 
 * `hr`, `h0`, `h1`: `0 < r`; `0 < w`; `w < 1`
@@ -280,9 +281,9 @@ theorem disc_le_one {r d : ℝ} (hr : 0 ≤ r) (hd : 0 ≤ d) : discExp r d ≤ 
 
 The result is such a time, which is positive. -/
 theorem exists_disc {r : ℝ} (hr : 0 < r) {w : ℝ} (h0 : 0 < w) (h1 : w < 1) :
-    ∃ d, 0 < d ∧ discExp r d = w := by
+    ∃ d, 0 < d ∧ expFactor r d = w := by
   refine ⟨-Real.log w / r, div_pos (neg_pos.2 (Real.log_neg h0 h1)) hr, ?_⟩
-  rw [discExp, mul_div_cancel₀ _ hr.ne', neg_neg, Real.exp_log h0]
+  rw [expFactor, mul_div_cancel₀ _ hr.ne', neg_neg, Real.exp_log h0]
 
 variable {r κ : ℝ}
 
@@ -361,7 +362,7 @@ theorem total_mono (hr : 0 ≤ r) (hκ : 0 ≤ κ) {y z : S → ℝ} {c : Course
   | move d s c ih =>
     simp only [Course.total]
     exact add_le_add (mul_le_mul_of_nonneg_left (h s List.mem_cons_self)
-        (mul_nonneg hκ (sub_nonneg.2 (disc_le_one hr hc.1))))
+        (mul_nonneg hκ (sub_nonneg.2 (expFactor_le_one hr hc.1))))
       (mul_le_mul_of_nonneg_left (ih hc.2 fun s' hs' => h s' (List.mem_cons_of_mem _ hs'))
         (Real.exp_pos _).le)
 
@@ -382,7 +383,7 @@ theorem total_pos (hr : 0 ≤ r) (hκ : 0 < κ) {y : S → ℝ} {c : Course S} (
   | move d s c ih =>
     simp only [Course.total]
     exact add_pos_of_nonneg_of_pos (mul_nonneg (mul_nonneg hκ.le
-        (sub_nonneg.2 (disc_le_one hr hc.1))) (h s List.mem_cons_self).le)
+        (sub_nonneg.2 (expFactor_le_one hr hc.1))) (h s List.mem_cons_self).le)
       (mul_pos (Real.exp_pos _) (ih hc.2 fun s' hs' => h s' (List.mem_cons_of_mem _ hs')))
 
 /-! ### The steps without logarithms -/
@@ -786,9 +787,9 @@ theorem longLow_eq_expect (F : Flow S) (p : LongPar) (y : S → ℝ) (s : S) :
       have h1 := (courses_ok F a.2).prob.2
       rw [Meas.expect_map, ih _ (hn ▸ F.lower s hs a ha) a.2 rfl]
       show _ = Meas.expect (F.courses a.2) fun c =>
-        p.κ * (1 - discExp p.r a.1) * y s + discExp p.r a.1 * c.total p.r p.κ y
+        p.κ * (1 - expFactor p.r a.1) * y s + expFactor p.r a.1 * c.total p.r p.κ y
       rw [Meas.expect_add_fun, expect_const, h1, one_mul]
-      exact congrArg _ (Meas.expect_smul_fun (F.courses a.2) (discExp p.r a.1) _).symm
+      exact congrArg _ (Meas.expect_smul_fun (F.courses a.2) (expFactor p.r a.1) _).symm
 
 /-- **The metric of the published note on prospects is the recursion of that note.** In every
 situation `s` of a course of events with chance, `2^(−η L)` for `L = noteLong p` is the solution at

@@ -305,7 +305,7 @@ and the beliefs `b` and `c` about the acts of the second and the first member. T
 proposition. -/
 def AxiomGroupAtMost (n₁ n₂ : ℝ) (X : MenuMetric) : Prop := ∀ (Ω : Type) [Fintype Ω] (w t : Ω → ℝ)
   (D : Duel Ω) (b : D.Other → ℝ) (c : D.Own → ℝ), (∀ y, 0 < w y) → (∀ y, 0 < t y ∧ t y ≤ 1) →
-    D.Ok → D.Belief b → D.swap.Belief c →
+    D.Ok → IsLaw b → IsLaw c →
       X Ω w t D.together ≤ n₁ * X Ω w t (D.against b) + n₂ * X Ω w t (D.swap.against c)
 
 /-- **the power of a group is at least the sum of the powers of its members**, each times the number
@@ -317,7 +317,7 @@ of humans that it stands for.
 The axiom quantifies over the same data as `AxiomGroupAtMost`. The result is a proposition. -/
 def AxiomGroupAtLeast (n₁ n₂ : ℝ) (X : MenuMetric) : Prop := ∀ (Ω : Type) [Fintype Ω]
   (w t : Ω → ℝ) (D : Duel Ω) (b : D.Other → ℝ) (c : D.Own → ℝ), (∀ y, 0 < w y) →
-    (∀ y, 0 < t y ∧ t y ≤ 1) → D.Ok → D.Belief b → D.swap.Belief c →
+    (∀ y, 0 < t y ∧ t y ≤ 1) → D.Ok → IsLaw b → IsLaw c →
       n₁ * X Ω w t (D.against b) + n₂ * X Ω w t (D.swap.against c) ≤ X Ω w t D.together
 
 /-- the note's count of a menu whose outcomes all have the volume 1, no waiting and the same reach.

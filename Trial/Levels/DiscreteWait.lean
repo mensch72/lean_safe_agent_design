@@ -84,8 +84,8 @@ theorem isTimeLaw_roundUp (hδ : 0 < δ) {m : Measure ℝ} (h : IsTimeLaw m) :
 
 The result is `laplace ω (m.map (roundUp δ)) = ∫ t, e^(-ω ⌈t/δ⌉ δ) dm(t)`. -/
 theorem laplace_roundUp (ω δ : ℝ) (m : Measure ℝ) :
-    laplace ω (m.map (roundUp δ)) = ∫ t, discExp ω (roundUp δ t) ∂m :=
-  integral_map (measurable_roundUp δ).aemeasurable (by unfold discExp; fun_prop)
+    laplace ω (m.map (roundUp δ)) = ∫ t, expFactor ω (roundUp δ t) ∂m :=
+  integral_map (measurable_roundUp δ).aemeasurable (by unfold expFactor; fun_prop)
 
 /-- **Rounding up the wait, for every law of the wait**: the discounted probability of the event
 shrinks by a factor between `e^(-ω δ)` and 1.
@@ -98,19 +98,19 @@ shrinks by a factor between `e^(-ω δ)` and 1.
 The result is `e^(-ω δ) L ≤ L_δ ≤ L`, with `L = laplace ω m` and `L_δ` the same for the rounded
 wait. -/
 theorem laplace_roundUp_mem (hω : 0 ≤ ω) (hδ : 0 < δ) {m : Measure ℝ} (h : IsTimeLaw m) :
-    discExp ω δ * laplace ω m ≤ laplace ω (m.map (roundUp δ)) ∧
+    expFactor ω δ * laplace ω m ≤ laplace ω (m.map (roundUp δ)) ∧
       laplace ω (m.map (roundUp δ)) ≤ laplace ω m := by
-  have hi : Integrable (fun t => discExp ω (roundUp δ t)) m :=
+  have hi : Integrable (fun t => expFactor ω (roundUp δ t)) m :=
     ((isTimeLaw_roundUp hδ h).integrable hω).comp_measurable (measurable_roundUp δ)
   rw [laplace_roundUp]
   constructor
   · rw [laplace, ← integral_const_mul]
     refine integral_mono ((h.integrable hω).const_mul _) hi fun t => ?_
-    simp only [discExp, ← Real.exp_add]
+    simp only [expFactor, ← Real.exp_add]
     have := mul_le_mul_of_nonneg_left (roundUp_mem hδ t).2.le hω
     exact Real.exp_le_exp.2 (by linarith)
   · refine integral_mono hi (h.integrable hω) fun t => ?_
-    simp only [discExp]
+    simp only [expFactor]
     have := mul_le_mul_of_nonneg_left (roundUp_mem hδ t).1 hω
     exact Real.exp_le_exp.2 (by linarith)
 
@@ -192,7 +192,7 @@ theorem laplace_expMeasure (hΛ : 0 < Λ) (hω : 0 ≤ ω) :
   rw [← integral_exp_expMeasure hΛ hω]
   refine integral_congr_ae ?_
   filter_upwards [ae_nonneg_expMeasure Λ] with t ht
-  simp only [discExp, Real.coe_toNNReal t ht]
+  simp only [expFactor, Real.coe_toNNReal t ht]
 
 /-- the probability that a clock rings by the time `t`.
 
@@ -267,7 +267,7 @@ theorem laplace_roundUp_exp (hΛ : 0 < Λ) (hω : 0 ≤ ω) (hδ : 0 < δ) :
     have hm : Monotone fun k : ℕ => (k : ℝ) * δ := fun a b h =>
       mul_le_mul_of_nonneg_right (Nat.cast_le.2 h) hδ.le
     simpa using hm.pairwise_disjoint_on_Ioc_succ
-  have hi : Integrable (fun t => discExp ω (roundUp δ t)) (expMeasure Λ) :=
+  have hi : Integrable (fun t => expFactor ω (roundUp δ t)) (expMeasure Λ) :=
     ((isTimeLaw_roundUp hδ hT).integrable hω).comp_measurable (measurable_roundUp δ)
   have hs := hasSum_integral_iUnion (μ := expMeasure Λ) (fun k : ℕ => measurableSet_Ioc) hdisj
     (hi.integrableOn (s := ⋃ k : ℕ, Ioc (k * δ) ((k + 1) * δ)))
@@ -277,7 +277,7 @@ theorem laplace_roundUp_exp (hΛ : 0 < Λ) (hω : 0 ≤ ω) (hδ : 0 < δ) :
   refine hs.unique ((hasSum_gridWeight (by linarith [Real.exp_pos (-(Λ * δ))])
     (Real.exp_pos _).le ?_).congr_fun fun k => ?_)
   · nlinarith [Real.exp_pos (-(Λ * δ)), Real.exp_pos (-(ω * δ))]
-  · have hc : EqOn (fun t => discExp ω (roundUp δ t)) (fun _ => Real.exp (-(ω * δ)) ^ (k + 1))
+  · have hc : EqOn (fun t => expFactor ω (roundUp δ t)) (fun _ => Real.exp (-(ω * δ)) ^ (k + 1))
         (Ioc (k * δ) ((k + 1) * δ)) := by
       intro t ht
       have h1 : ⌈t / δ⌉ = (k + 1 : ℤ) := by
@@ -285,7 +285,7 @@ theorem laplace_roundUp_exp (hΛ : 0 < Λ) (hω : 0 ≤ ω) (hδ : 0 < δ) :
         push_cast
         exact ⟨by rw [add_sub_cancel_right, lt_div_iff₀ hδ]; exact ht.1,
           (div_le_iff₀ hδ).2 ht.2⟩
-      simp only [roundUp, h1, discExp, ← Real.exp_nat_mul]
+      simp only [roundUp, h1, expFactor, ← Real.exp_nat_mul]
       push_cast
       ring_nf
     rw [setIntegral_congr_fun measurableSet_Ioc hc, setIntegral_const, smul_eq_mul,

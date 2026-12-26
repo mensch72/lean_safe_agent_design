@@ -23,7 +23,8 @@ the set of opened movers (question C5), and the statements say so where it matte
 
 **Evidence.** Scratch experiments outside the repository checked the types and values cited
 below. They are evidence, not theorems; phase 2 turns them into theorems. They show that the
-unfolding of `Trial/CoreSketch/Views.lean` compiles against the library's own types once the names
+unfolding of the sketch (`Trial/CoreSketch/Views.lean`, deleted since)
+compiles against the library's own types once the names
 are changed. They also show that the embedding with its round trip compiles, and that the kernel
 evaluates degrees on five library trees and on the toy model's view (Section 4).
 
@@ -52,7 +53,8 @@ qualified (`Responsibility.GTree`), and the namespace is never opened at file le
 Section 8.6; `NAMES.md` 4.2). Local `open Responsibility (GTree Path Step OwnerMap)` inside a
 section is the most that is used.
 
-**What of `Trial/CoreSketch/Views.lean` is superseded.** This step does not edit that file. Once
+**What of `Trial/CoreSketch/Views.lean` is superseded** (deleted on 26 December 2026, batch 73;
+its set-valued operator is in `Trial/Aspiration/Sets.lean`). This step does not edit that file. Once
 the trial files of this step are in the repository, two parts of it are superseded, and the main
 session removes them later (`NAMES.md` 6, item 12):
 - the copy `TreeTarget` (`Ix`, `Sig`, `GTree`, `countLabel`, `wfB`, `leaves`, `mkChance`,

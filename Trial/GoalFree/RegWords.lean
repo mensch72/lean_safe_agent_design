@@ -38,7 +38,7 @@ open Classical in
 /-- **a menu whose plans mostly have good outcomes has a code with many words.**
 
 * `[Fintype Ω]`: `Ω` is finite
-* `hL`, `hp`, `ht`, `h`: `L.Ok`; `GoalFree.IsLaw p`; `0 < t`; `(∑ i, p i * ∑ y, if good i y then 0
+* `hL`, `hp`, `ht`, `h`: `L.Ok`; `IsLaw p`; `0 < t`; `(∑ i, p i * ∑ y, if good i y then 0
   else L.law i y) ≤ ε`
 * `hK`: `↑K ≤ t * (β - ε)`
 * `hg`: `∀ (i : L.Opt) (y : Ω), good i y → t * GoalFree.play L p y < L.law i y`
@@ -397,7 +397,7 @@ theorem RegForm.words_le (h : RegForm X b ρ) (hS : S.Ok) {L : Menu S.Out} (hL :
 open Classical in
 /-- **a lower bound of power from good outcomes**, for one situation.
 
-* `h`, `hS`, `hL`, `hp`: `GoalFree.RegForm X b ρ`; `S.Ok`; `L.Ok`; `GoalFree.IsLaw p`
+* `h`, `hS`, `hL`, `hp`: `GoalFree.RegForm X b ρ`; `S.Ok`; `L.Ok`; `IsLaw p`
 * `h1`, `h2`, `δ0`, `hD`: `0 < t₁`; `0 < t₂`; `0 ≤ δ`; `∀ (y : S.Out), S.delay y ≤ D`
 * `b0`, `b1`, `hβ`: `0 < β`; `β ≤ 1 / 2`; `2 ≤ t₁ * β`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list

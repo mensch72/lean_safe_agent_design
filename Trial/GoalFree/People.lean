@@ -145,17 +145,6 @@ structure PeopleAxioms (Φ : Multiset (ℝ × σ) → ℝ) : Prop where
   /-- the same further situation for everybody adds its value for one human -/
   alike : AxiomPeopleAlike Φ
 
-/-- **The power of all, from a metric for one human**: `−(1/ξ) log₂ ∑ w 2^(−ξ X(S))`.
-
-* `σ`: the situations that a person can be in (implicit)
-* `ξ`: the exponent; for `ξ > 0` it says how much a lack of power weighs, for `ξ < 0` an abundance
-* `X`: the metric for one human
-* `m`: the group
-
-The result is a real, in bits. -/
-noncomputable def peoplePower (ξ : ℝ) (X : σ → ℝ) (m : Multiset (ℝ × σ)) : ℝ :=
-  aggOf ξ (m.map fun q => (q.1, X q.2))
-
 /-! ### Joining two groups -/
 
 /-- one player is a group.
@@ -444,7 +433,7 @@ end Join
 The result is one number `ξ ≠ 0` for all groups. -/
 theorem people_form {Φ : Multiset (ℝ × σ) → ℝ} (h : PeopleAxioms Φ)
     (hr : ∀ x, 0 ≤ x → ∃ T : σ, Outlook.Ok T ∧ alone Φ T = x) :
-    ∃ ξ : ℝ, ξ ≠ 0 ∧ ∀ m, IsPeople m → Φ m = peoplePower ξ (alone Φ) m := by
+    ∃ ξ : ℝ, ξ ≠ 0 ∧ ∀ m, IsPeople m → Φ m = groupPower ξ (alone Φ) m := by
   classical
   obtain ⟨S₁, o1, _⟩ := hr 0 le_rfl
   obtain ⟨pt, hpt⟩ : ∃ pt : ℝ → σ, ∀ x, 0 ≤ x → Outlook.Ok (pt x) ∧ alone Φ (pt x) = x :=
@@ -482,7 +471,7 @@ theorem people_form {Φ : Multiset (ℝ × σ) → ℝ} (h : PeopleAxioms Φ)
     intro hm
     have hq := hm.member q (Multiset.mem_cons_self _ _)
     rcases eq_or_ne m 0 with rfl | hne
-    · rw [peoplePower, Multiset.map_cons, Multiset.map_zero, aggOf,
+    · rw [groupPower, Multiset.map_cons, Multiset.map_zero, aggOf,
         show ∀ a : ℝ × ℝ, a ::ₘ (0 : Multiset (ℝ × ℝ)) = {a} from fun _ => rfl, aggLow_singleton]
       exact hone hq.1 hq.2
     · have hm' : IsPeople m := ⟨hne, fun r hr => hm.member r (Multiset.mem_cons_of_mem hr)⟩
@@ -493,7 +482,7 @@ theorem people_form {Φ : Multiset (ℝ × σ) → ℝ} (h : PeopleAxioms Φ)
           exact (hm'.member p hp).1
       have e := people_add h.separable h.alike hpt (isPeople_one hq.1 hq.2) hm'
       rw [Multiset.singleton_add, ih hm', hone hq.1 hq.2] at e
-      rw [e, peoplePower, peoplePower, aggOf, aggOf, Multiset.map_cons, aggLow_cons, ← hW o1 hp,
+      rw [e, groupPower, groupPower, aggOf, aggOf, Multiset.map_cons, aggLow_cons, ← hW o1 hp,
         ← hW o1 hp', ← hW o1 (add_pos hp hp')]
       exact ((JL o1).add _ _ hp hp').symm
 

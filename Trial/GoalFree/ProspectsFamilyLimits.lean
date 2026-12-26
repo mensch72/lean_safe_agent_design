@@ -37,7 +37,7 @@ variable {ι Ω : Type} [Fintype ι] [Fintype Ω]
 * `[Fintype ι]`, `[Fintype Ω]`: `ι` is finite; `Ω` is finite
 * `α`, `z`: a number (implicit)
 * `hα`, `hz`, `hv`, `hx`: `1 ≤ α`; `1 ≤ z`; `∀ (y : Ω), 0 < v y`; `∀ (i : ι) (y : Ω), 0 ≤ x i y`
-* `hw`, `hg`: `GoalFree.IsLaw w`; `0 ≤ g`
+* `hw`, `hg`: `IsLaw w`; `0 ≤ g`
 * `α`, `z` (implicit), with `hα`, `hz`: at least 1
 * `v`, `x`, `w`: as in `rowSum` (implicit), with `hv`: positive volumes, `hx`: no negative numbers,
   `hw`: a law

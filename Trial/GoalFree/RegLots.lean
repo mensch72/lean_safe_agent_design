@@ -11,8 +11,8 @@ A device for both halves of the proof that the axioms `RegAxioms` hold for no me
   has at least the mean of the two powers. The volumes go along with the outcomes.
 * `either_lot`, `either_le`: what both say under the shared axioms alone, for any mean.
 
-**Status**: proved with the standard axioms only; no `sorry`. New definitions: `Situation.either`,
-`sidesEquiv`, devices of the proof.
+**Status**: proved with the standard axioms only; no `sorry`. New definition: `Situation.either`,
+a device of the proof.
 -/
 
 namespace SafeAgents
@@ -48,19 +48,6 @@ theorem ok_either {S T : Situation} (hS : S.Ok) (hT : T.Ok) {c : ℝ} (c0 : 0 < 
   menu := ok_eitherLot hS.menu hT.menu c0.le c1.le
   vol := Sum.rec (fun y => mul_pos c0 (hS.vol y)) fun z => mul_pos (sub_pos.2 c1) (hT.vol z)
   delay := Sum.rec hS.delay hT.delay
-
-/-- the outcomes of the seen lot of `Situations.lean`, under the names used here.
-
-* `S`, `T`: the situations
-
-The result is the renaming. -/
-def sidesEquiv (S T : Situation) : (Σ b : Bool, (cond b S T).Out) ≃ S.Out ⊕ T.Out where
-  toFun z := match z with
-    | ⟨true, y⟩ => Sum.inl y
-    | ⟨false, y⟩ => Sum.inr y
-  invFun := Sum.elim (fun y => ⟨true, y⟩) fun y => ⟨false, y⟩
-  left_inv := by rintro ⟨_ | _, y⟩ <;> rfl
-  right_inv := by rintro (y | y) <;> rfl
 
 /-- **a seen lot between two situations is a lot as in `Situations.lean`**, over two cases.
 

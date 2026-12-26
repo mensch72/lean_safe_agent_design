@@ -27,7 +27,7 @@ player that stands for these humans (`EntityValue.lean`)?
 How far the group's power can be from the right value is in `EntityTeamEx.lean`.
 
 **Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `countFrom`, `powerFrom`, `Team` with `group`, `tuples`, `member`, `sure`, `IsBelief`.
+review: `countFrom`, `powerFrom`, `Team` with `group`, `tuples`, `member`, `sure`.
 -/
 
 namespace SafeAgents
@@ -291,16 +291,6 @@ noncomputable def sure [Fintype Ω] (T : Team I Ω) (i : I) (u : Ω → ℝ) : �
     Finset.univ.inf' Finset.univ_nonempty fun g : ∀ j, T.Plan j =>
       ∑ ω, T.law (T.asOne (Function.update g i h)) ω * u ω
 
-/-- a believed behaviour is a probability law on the tuples of plans.
-
-* `I`, `Ω`: the members, the outcomes (implicit)
-* `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
-* `T`: the team
-* `b`: the believed probabilities
-
-The result is a proposition. -/
-def IsBelief (T : Team I Ω) (b : (∀ j, T.Plan j) → ℝ) : Prop := (∀ g, 0 ≤ b g) ∧ ∑ g, b g = 1
-
 variable [Fintype Ω] {T : Team I Ω}
 
 /-- the menus of a team are proper.
@@ -314,7 +304,7 @@ variable [Fintype Ω] {T : Team I Ω}
 The result: so have the options of the menus of the group as one, of all tuples, and of each member
 against a believed behaviour. -/
 theorem Ok.menus (hT : T.Ok) : T.group.Ok ∧ T.tuples.Ok ∧
-    ∀ i b, T.IsBelief b → (T.member i b).Ok :=
+    ∀ i b, IsLaw b → (T.member i b).Ok :=
   ⟨hT, fun g => hT (T.asOne g), fun i b hb h =>
     ⟨fun ω => Finset.sum_nonneg fun g _ => mul_nonneg (hb.1 g) ((hT _).1 ω), by
       show ∑ ω, ∑ g, b g * T.law (T.asOne (Function.update g i h)) ω = 1
@@ -326,13 +316,13 @@ omit [Fintype Ω] in
 
 * `I`, `Ω`: the members, the outcomes (implicit)
 * `[Fintype I]`, `[DecidableEq I]`: `I` is finite; equality in `I` can be decided
-* `hb`: `T.IsBelief b`
+* `hb`: `IsLaw b`
 * `T`: the team (implicit)
 * `i`: the member
 * `b`: the believed behaviour (implicit), `hb`: a probability law
 
 The result is `Menu.Within`. -/
-theorem member_within (i : I) {b : (∀ j, T.Plan j) → ℝ} (hb : T.IsBelief b) :
+theorem member_within (i : I) {b : (∀ j, T.Plan j) → ℝ} (hb : IsLaw b) :
     (T.member i b).Within T.tuples := fun h => by
   classical
   -- the indicator of a tuple
@@ -369,7 +359,7 @@ theorem member_within (i : I) {b : (∀ j, T.Plan j) → ℝ} (hb : T.IsBelief b
 * `I`, `Ω`: the members, the outcomes (implicit)
 * `[Fintype I]`, `[DecidableEq I]`, `[Fintype Ω]`: `I` is finite; equality in `I` can be decided;
   `Ω` is finite
-* `hb`: `T.IsBelief b`
+* `hb`: `IsLaw b`
 * `T`: the team (implicit)
 * `i`: the member
 * `b`: a believed behaviour of the others (implicit), `hb`: a probability law
@@ -377,7 +367,7 @@ theorem member_within (i : I) {b : (∀ j, T.Plan j) → ℝ} (hb : T.IsBelief b
 
 The result: the chance that the member can be sure of is at most its chance against `b`, this is at
 most the best chance of the tuples, and this is at most the chance of the group as one. -/
-theorem chain (i : I) {b : (∀ j, T.Plan j) → ℝ} (hb : T.IsBelief b) (u : Ω → ℝ) :
+theorem chain (i : I) {b : (∀ j, T.Plan j) → ℝ} (hb : IsLaw b) (u : Ω → ℝ) :
     T.sure i u ≤ (T.member i b).best u ∧ (T.member i b).best u ≤ T.tuples.best u ∧
       T.tuples.best u ≤ T.group.best u := by
   refine ⟨Finset.sup'_le _ _ fun h _ => ?_, (member_within i hb).best_le u,
@@ -423,7 +413,7 @@ value exactly if every member alone attains every goal as well as the group as o
 * `[Fintype I]`, `[DecidableEq I]`, `[Fintype Ω]`, `[Nonempty I]`: `I` is finite; equality in `I`
   can be decided; `Ω` is finite; `I` is not empty
 * `hT`, `hξ`, `hζ`, `hG`: `T.Ok`; `0 < ξ`; `0 < ζ`; `G.Ok`
-* `hS`, `hω`, `hb`: `G.Stays`; `∀ (i : I), 0 < ω i`; `∀ (i : I), T.IsBelief (b i)`
+* `hS`, `hω`, `hb`: `G.HasSure`; `∀ (i : I), 0 < ω i`; `∀ (i : I), IsLaw (b i)`
 * `T`: the team (implicit), `hT`: its plans have probability laws
 * `ξ`: the exponent over the humans (implicit), `hξ`: positive
 * `ζ`: the exponent of capabilities (implicit), `hζ`: positive
@@ -433,8 +423,8 @@ value exactly if every member alone attains every goal as well as the group as o
 
 The result: the one value of the members' powers is at most the power of the group as one, and
 equality holds exactly if for every member and every goal the two capabilities are the same. -/
-theorem oneValue_le (hT : T.Ok) (hξ : 0 < ξ) (hζ : 0 < ζ) (hG : G.Ok) (hS : G.Stays) {ω : I → ℝ}
-    (hω : ∀ i, 0 < ω i) {b : I → (∀ j, T.Plan j) → ℝ} (hb : ∀ i, T.IsBelief (b i)) :
+theorem oneValue_le (hT : T.Ok) (hξ : 0 < ξ) (hζ : 0 < ζ) (hG : G.Ok) (hS : G.HasSure) {ω : I → ℝ}
+    (hω : ∀ i, 0 < ω i) {b : I → (∀ j, T.Plan j) → ℝ} (hb : ∀ i, IsLaw (b i)) :
     oneValue ξ (players ω fun i => goalPower ζ G (T.member i (b i))) ≤ goalPower ζ G T.group ∧
       (oneValue ξ (players ω fun i => goalPower ζ G (T.member i (b i))) = goalPower ζ G T.group ↔
         ∀ i g, (T.member i (b i)).best (G.util g) = T.group.best (G.util g)) :=
@@ -456,7 +446,7 @@ theorem oneValue_le (hT : T.Ok) (hξ : 0 < ξ) (hζ : 0 < ζ) (hG : G.Ok) (hS : 
 
 The result: the one value of the members' powers is at least `c`. -/
 theorem le_oneValue (hT : T.Ok) (hξ : 0 < ξ) (hζ : 0 < ζ) (hG : G.Ok) {ω : I → ℝ}
-    (hω : ∀ i, 0 < ω i) {b : I → (∀ j, T.Plan j) → ℝ} (hb : ∀ i, T.IsBelief (b i)) {c : ℝ}
+    (hω : ∀ i, 0 < ω i) {b : I → (∀ j, T.Plan j) → ℝ} (hb : ∀ i, IsLaw (b i)) {c : ℝ}
     (h : ∀ i, c ≤ powerFrom ζ G.vol fun g => T.sure i (G.util g))
     (hpos : ∀ i, 0 < countFrom ζ G.vol fun g => T.sure i (G.util g)) :
     c ≤ oneValue ξ (players ω fun i => goalPower ζ G (T.member i (b i))) := by

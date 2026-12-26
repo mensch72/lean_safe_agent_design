@@ -221,7 +221,7 @@ theorem timeExcept_sameData :
     · subst h2
       refine ⟨1, 1, one_pos, one_pos, le_rfl, ?_⟩
       show laplace 0 _ * laplace 0 _ ≤ laplace 0 _ * laplace 0 _
-      rw [hB.gate zero_le_one, laplace_dirac, discExp, zero_mul, neg_zero, Real.exp_zero]
+      rw [hB.gate zero_le_one, laplace_dirac, expFactor, zero_mul, neg_zero, Real.exp_zero]
     by_cases h3 : b = .exchange
     · subst h3
       intro μ μ' ν h1 h2 h3 _ e
@@ -308,22 +308,22 @@ theorem timeExcept_exchange :
         (laplace_mono zero_le_one hμ hν h) (hB'.nonneg μ) (hB.nonneg ν)
     by_cases h2 : b = .someWait
     · subst h2
-      have hc : 0 < discExp 1 1 := Real.exp_pos _
-      refine ⟨1, discExp 1 1, one_pos, hc, discExp_le_one zero_le_one zero_le_one, ?_⟩
+      have hc : 0 < expFactor 1 1 := Real.exp_pos _
+      refine ⟨1, expFactor 1 1, one_pos, hc, expFactor_le_one zero_le_one zero_le_one, ?_⟩
       show laplace 0 _ * laplace 1 _ ≤ laplace 0 _ * laplace 1 _
       rw [hB.gate hc.le, hB'.gate hc.le, laplace_dirac, laplace_dirac]
       refine mul_le_mul_of_nonneg_right ?_ hc.le
-      rw [show discExp 0 1 = 1 by simp [discExp]]
-      exact discExp_le_one zero_le_one zero_le_one
+      rw [show expFactor 0 1 = 1 by simp [expFactor]]
+      exact expFactor_le_one zero_le_one zero_le_one
     by_cases h3 : b = .sameData
     · subst h3
       exact rfl
     exact hB.mul_cond hB' (-1) h1 h2 hb h3
   · -- `δ_{log 4}/2` and `δ₀/4` count alike, but not together with `δ₀/2`
-    have h4 : discExp 1 (Real.log 4) = 1 / 4 := by
-      rw [discExp, one_mul, Real.exp_neg, Real.exp_log (by norm_num)]
+    have h4 : expFactor 1 (Real.log 4) = 1 / 4 := by
+      rw [expFactor, one_mul, Real.exp_neg, Real.exp_log (by norm_num)]
       norm_num
-    have h0 : ∀ d, discExp 0 d = 1 := fun d => by simp [discExp]
+    have h0 : ∀ d, expFactor 0 d = 1 := fun d => by simp [expFactor]
     have w1 : IsTimeLaw (ENNReal.ofReal (1 / 2) • Measure.dirac (Real.log 4)) :=
       (isTimeLaw_dirac (Real.log_nonneg (by norm_num))).smul (by
         rw [ENNReal.ofReal_le_one]; norm_num)
@@ -343,7 +343,7 @@ theorem timeExcept_exchange :
       rw [ofReal_smul_dirac_add (by norm_num) (by norm_num)]
       exact isTimeLaw_now (by norm_num)
     have v1 : ∀ ω, laplace ω (ENNReal.ofReal (1 / 2) • Measure.dirac (Real.log 4)) =
-        1 / 2 * discExp ω (Real.log 4) := fun ω => laplace_ofReal_dirac ω (by norm_num) _
+        1 / 2 * expFactor ω (Real.log 4) := fun ω => laplace_ofReal_dirac ω (by norm_num) _
     have h' := h ⟨1, 1, ENNReal.ofReal (1 / 2) • Measure.dirac (Real.log 4), 1⟩
       (ENNReal.ofReal (1 / 4) • Measure.dirac 0) (ENNReal.ofReal (1 / 2) • Measure.dirac 0) 0
       (good_one one_pos w1) w2 w4 w5 forall_mem_none (by

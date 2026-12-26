@@ -155,7 +155,7 @@ variable {c : ℕ → S → S → ℝ}
 * `[Fintype S]`: `S` is finite
 * `T`: a natural number
 * `s`: a situation
-* `hc`: `∀ (T : ℕ) (s : S), GoalFree.IsLaw (c T s)`
+* `hc`: `∀ (T : ℕ) (s : S), IsLaw (c T s)`
 * `c`: the laws of the steps (implicit), with `hc`: they are laws
 * the last arguments: the number of rounds, and the state at the start
 
@@ -201,7 +201,7 @@ steps cover the channel.
 * `s`: a situation (implicit)
 * `q`: the policy (implicit)
 * `ω`: an element of `(Fin T → Ah) × (Fin T → S)`
-* `hc`: `∀ (T : ℕ) (s : S), GoalFree.IsLaw (c T s)`
+* `hc`: `∀ (T : ℕ) (s : S), IsLaw (c T s)`
 * `hcov`: `∀ (T : ℕ) (s : S) (a : Ah) (x : S), c T s x = 0 → (κ s a).p x = 0`
 * `κ`: the channel
 * `c`: the laws of the steps (implicit), with `hc`: they are laws, `hcov`: they cover the channel

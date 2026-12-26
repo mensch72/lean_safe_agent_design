@@ -246,7 +246,7 @@ notes = ["model-design", "what-belongs-where"]
 ask = "Which data does a metric read, and on which domain?"
 main = []
 order = "Most of these definitions are in the library now; what is left here are tests of their shape and helpers."
-modules = ["CoreSketch/*", "Models/(Discount|Goals|Humans|GoalExamples|Inputs)", "Power/(Objects|Operations*|Data|Shape|Bases|Round|RoundCopy)", "GameTheoryBridge"]
+modules = ["Basics", "Models/(Discount|Goals|Humans|GoalExamples|Inputs)", "Power/(Objects|Operations*|Data|Shape|Bases|Round|RoundCopy)", "GameTheoryBridge"]
 
 [[topic]]
 part = "The axioms of the EMPO paper"
@@ -479,3 +479,27 @@ why = "one list for two classes of situations"
 [[twice]]
 names = ["TimeDatum.joint", "Entity.Team.Ok", "Move.fst", "IPObject.onRound"]
 why = "the same words for different types"
+
+[[twice]]
+names = ["EventGameForm.capCount", "EventGameForm.capCountR", "goalContribution*"]
+why = "whole and real exponents"
+
+[[twice]]
+names = ["RoundModel.IsChild", "RoundForm.Next"]
+why = "the same words for different types"
+
+[[twice]]
+names = ["Lives.PosNumbers", "SMWLat.PosW"]
+why = "the library has it for pairs of numbers; to be joined when the trial definition moves to the library"
+
+[[twice]]
+names = ["Steerability.kindShift", "WholeAgg.raise"]
+why = "for lists with kinds and for multisets"
+
+[[twice]]
+names = ["listPowSum", "Steerability.attCount", "Steerability.fleetCount"]
+why = "the same sum for different quantities; whole exponents in the last one"
+
+[[twice]]
+names = ["WholeCount.famCount", "WholeCount.timeFam"]
+why = "for sure and for random times"

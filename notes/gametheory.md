@@ -964,7 +964,7 @@ is contacted when a bridge theorem is planned, with a text that the user approve
    and the test that the answer to question A2 names: the time of a `lake build` of the default
    target that has nothing to do, before and after, and the time of the fetch.
 2. One file, `Trial/GameTheoryBridge.lean`, in the Lake library `Trial`. It imports
-   `Trial.CoreSketch.Views` and `GameTheory.Languages.FOSG`, and contains:
+   `SafeAgents.Examples.Toy` and `GameTheory.Languages.FOSG`, and contains:
    - the compilation of a real event game form into `GameTheory.Languages.FOSG.Game`, with all data
      written out; the proof fields of GameTheory's structures and the proofs that a weighted list is
      a probability may be `sorry`;

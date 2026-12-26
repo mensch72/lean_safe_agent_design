@@ -76,7 +76,7 @@ noncomputable def goalInfo [Nonempty G] (M : Menu Ω) (σ : G → M.Opt → ℝ)
 
 * `Ω`, `G`: the outcomes, the goals (implicit)
 * `[Fintype Ω]`, `[Fintype G]`, `[Nonempty G]`: `Ω` is finite; `G` is finite; `G` is not empty
-* `hM`, `hσ`: `M.Ok`; `∀ (g : G), GoalFree.IsLaw (σ g)`
+* `hM`, `hσ`: `M.Ok`; `∀ (g : G), IsLaw (σ g)`
 * `M`: the menu of the plans (implicit), with `hM`: its laws are probability laws
 * `σ`: the chance of each plan, for each goal (implicit), with `hσ`: probability laws
 
@@ -89,7 +89,7 @@ omit [Fintype Ω] in
 
 * `Ω`, `G`: the outcomes, the goals (implicit)
 * `[Fintype G]`, `[Nonempty G]`: `G` is finite; `G` is not empty
-* `hσ`: `∀ (g : G), GoalFree.IsLaw (σ g)`
+* `hσ`: `∀ (g : G), IsLaw (σ g)`
 * `M`: the menu of the plans (implicit)
 * `σ`: the chance of each plan, for each goal (implicit), with `hσ`: probability laws
 
@@ -122,7 +122,7 @@ it tells about the plan once the goal is known.**
 
 * `Ω`, `G`: the outcomes, the goals (implicit)
 * `[Fintype Ω]`, `[Fintype G]`, `[Nonempty G]`: `Ω` is finite; `G` is finite; `G` is not empty
-* `hM`, `hσ`, `hp`: `M.Ok`; `∀ (g : G), GoalFree.IsLaw (σ g)`; `GoalFree.IsLaw p`
+* `hM`, `hσ`, `hp`: `M.Ok`; `∀ (g : G), IsLaw (σ g)`; `IsLaw p`
 * `M`: the menu of the plans (implicit), with `hM`: its laws are probability laws
 * `σ`: the chance of each plan, for each goal (implicit), with `hσ`: probability laws
 * `p`: the chance of each goal (implicit), with `hp`: a probability law
@@ -155,7 +155,7 @@ theorem goalInfo_split [Nonempty G] {M : Menu Ω} (hM : M.Ok) {σ : G → M.Opt 
 
 * `Ω`, `G`: the outcomes, the goals (implicit)
 * `[Fintype Ω]`, `[Fintype G]`, `[Nonempty G]`: `Ω` is finite; `G` is finite; `G` is not empty
-* `hM`, `hσ`, `hp`: `M.Ok`; `∀ (g : G), GoalFree.IsLaw (σ g)`; `GoalFree.IsLaw p`
+* `hM`, `hσ`, `hp`: `M.Ok`; `∀ (g : G), IsLaw (σ g)`; `IsLaw p`
 * `M`: the menu of the plans (implicit), with `hM`: its laws are probability laws
 * `σ`: the chance of each plan, for each goal (implicit), with `hσ`: probability laws
 * `p`: the chance of each goal (implicit), with `hp`: a probability law
@@ -173,7 +173,7 @@ goals are and however they are pursued.
 
 * `Ω`, `G`: the outcomes, the goals (implicit)
 * `[Fintype Ω]`, `[Fintype G]`, `[Nonempty G]`: `Ω` is finite; `G` is finite; `G` is not empty
-* `hM`, `hσ`, `hp`: `M.Ok`; `∀ (g : G), GoalFree.IsLaw (σ g)`; `GoalFree.IsLaw p`
+* `hM`, `hσ`, `hp`: `M.Ok`; `∀ (g : G), IsLaw (σ g)`; `IsLaw p`
 * `M`: the menu of the plans (implicit), with `hM`: its laws are probability laws
 * `σ`: the chance of each plan, for each goal (implicit), with `hσ`: probability laws
 * `p`: the chance of each goal (implicit), with `hp`: a probability law
@@ -191,7 +191,7 @@ times how badly the goal predicts the outcome. No goals and no way to pursue the
 
 * `Ω`, `G`: the outcomes, the goals (implicit)
 * `[Fintype Ω]`, `[Fintype G]`, `[Nonempty G]`: `Ω` is finite; `G` is finite; `G` is not empty
-* `hζ`, `hM`, `hσ`, `hp`: `0 ≤ ζ`; `M.Ok`; `∀ (g : G), GoalFree.IsLaw (σ g)`; `GoalFree.IsLaw p`
+* `hζ`, `hM`, `hσ`, `hp`: `0 ≤ ζ`; `M.Ok`; `∀ (g : G), IsLaw (σ g)`; `IsLaw p`
 * `ζ`: the number of the metric (implicit), with `hζ`: not negative
 * `M`: the menu of the plans (implicit), with `hM`: its laws are probability laws
 * `σ`: the chance of each plan, for each goal (implicit), with `hσ`: probability laws
@@ -262,7 +262,7 @@ about the goal.
 
 * `Ω`, `G`: the outcomes, the goals (implicit)
 * `[Fintype Ω]`, `[Fintype G]`, `[Nonempty G]`: `Ω` is finite; `G` is finite; `G` is not empty
-* `hM`, `hσ`, `hB`, `hζ`: `M.Ok`; `∀ (g : G), GoalFree.IsLaw (σ g)`; `∀ (g g' : G), g ≠ g' →
+* `hM`, `hσ`, `hB`, `hζ`: `M.Ok`; `∀ (g : G), IsLaw (σ g)`; `∀ (g g' : G), g ≠ g' →
   Disjoint (B g) (B g')`; `1 ≤ ζ`
 * `M`: the menu of the plans (implicit), with `hM`: its laws are probability laws
 * `σ`: the chance of each plan, for each goal (implicit), with `hσ`: probability laws

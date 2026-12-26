@@ -176,7 +176,7 @@ theorem LivesSure.two {p : Exps} (hL : LivesSure p L) {m : Population (S → ℝ
     lowOf p.ξ (L S (Meas.pure (.stay s)) m) =
         (m.map fun q => q.1 * lowOf p.ξ (overTime p.η p.r p.κ q.2 (.stay s))).sum ∧
       lowOf p.ξ (L S (Meas.pure (.move d s (.stay u))) m) =
-        (m.map fun q => q.1 * mean2 (p.η / p.ξ) (discExp p.r d)
+        (m.map fun q => q.1 * mean2 (p.η / p.ξ) (expFactor p.r d)
           (lowOf p.ξ (overTime p.η p.r p.κ q.2 (.stay s)))
           (lowOf p.ξ (overTime p.η p.r p.κ q.2 (.stay u)))).sum := by
   have ok : (Course.move d s (.stay u)).Ok := ⟨hd, trivial⟩
@@ -204,8 +204,8 @@ theorem LivesSure.exists_two {p : Exps} (hL : LivesSure p L) (f g : Spot → ℝ
     (hg : ∀ s, 0 < g s) : ∃ m : Population (Spot → ℝ), Peopled m ∧
       (∀ s, lowOf p.ξ (L Spot (Meas.pure (.stay s)) m) = f s + g s) ∧
       ∀ (s u : Spot) (d : ℝ), 0 ≤ d → lowOf p.ξ (L Spot (Meas.pure (.move d s (.stay u))) m) =
-        mean2 (p.η / p.ξ) (discExp p.r d) (f s) (f u) +
-          mean2 (p.η / p.ξ) (discExp p.r d) (g s) (g u) := by
+        mean2 (p.η / p.ξ) (expFactor p.r d) (f s) (f u) +
+          mean2 (p.η / p.ξ) (expFactor p.r d) (g s) (g u) := by
   -- the life with the given powerlessness
   have life : ∀ h : Spot → ℝ, (∀ s, 0 < h s) → ∀ s, lowOf p.ξ (overTime p.η p.r p.κ
       (fun s => levelL p.η (h s ^ (p.η / p.ξ) / p.κ)) (.stay s)) = h s := fun h hh s => by
@@ -254,16 +254,16 @@ that of the course is at least the root of `w` times `A(u)`; it is at most `(1 �
 for `η ≤ ξ`, and at most the same sum with the roots of the weights for `ξ ≤ η`. -/
 theorem LivesSure.bounds {p : Exps} (hL : LivesSure p L) {m : Population (S → ℝ)} (hm : Peopled m)
     (s u : S) {d : ℝ} (hd : 0 ≤ d) :
-    discExp p.r d ^ (1 / (p.η / p.ξ)) * lowOf p.ξ (L S (Meas.pure (.stay u)) m) ≤
+    expFactor p.r d ^ (1 / (p.η / p.ξ)) * lowOf p.ξ (L S (Meas.pure (.stay u)) m) ≤
         lowOf p.ξ (L S (Meas.pure (.move d s (.stay u))) m) ∧
       (p.η ≤ p.ξ → lowOf p.ξ (L S (Meas.pure (.move d s (.stay u))) m) ≤
-        (1 - discExp p.r d) * lowOf p.ξ (L S (Meas.pure (.stay s)) m) +
-          discExp p.r d * lowOf p.ξ (L S (Meas.pure (.stay u)) m)) ∧
+        (1 - expFactor p.r d) * lowOf p.ξ (L S (Meas.pure (.stay s)) m) +
+          expFactor p.r d * lowOf p.ξ (L S (Meas.pure (.stay u)) m)) ∧
       (p.ξ ≤ p.η → lowOf p.ξ (L S (Meas.pure (.move d s (.stay u))) m) ≤
-        (1 - discExp p.r d) ^ (1 / (p.η / p.ξ)) * lowOf p.ξ (L S (Meas.pure (.stay s)) m) +
-          discExp p.r d ^ (1 / (p.η / p.ξ)) * lowOf p.ξ (L S (Meas.pure (.stay u)) m)) := by
-  have w0 : 0 ≤ discExp p.r d := (Real.exp_pos _).le
-  have w1 := disc_le_one p.r_pos.le hd
+        (1 - expFactor p.r d) ^ (1 / (p.η / p.ξ)) * lowOf p.ξ (L S (Meas.pure (.stay s)) m) +
+          expFactor p.r d ^ (1 / (p.η / p.ξ)) * lowOf p.ξ (L S (Meas.pure (.stay u)) m)) := by
+  have w0 : 0 ≤ expFactor p.r d := (Real.exp_pos _).le
+  have w1 := expFactor_le_one p.r_pos.le hd
   have hρ : 0 < p.η / p.ξ := div_pos p.η_pos p.ξ_pos
   have h := hL.two hm s u hd
   have k := (hL.two hm u u hd).1
@@ -301,21 +301,22 @@ The result: the means of `x`, `y` and of `y`, `x` add up to at most `2^(ξ δ)` 
 weight of the later time times `x + y`. -/
 theorem LivesSure.future_needs {p : Exps} (hL : LivesSure p L) {D : ℝ} (hD : 0 ≤ D) {δ : ℝ}
     (hδ : 0 ≤ δ) (h : AxiomFutureEquity D (fun _ g => δ ≤ g) L) {x y : ℝ} (hx : 0 ≤ x)
-    (hy : 0 ≤ y) : mean2 (p.η / p.ξ) (discExp p.r D) x y + mean2 (p.η / p.ξ) (discExp p.r D) y x ≤
-      discExp p.r D ^ (1 / (p.η / p.ξ)) * ((2 : ℝ) ^ (p.ξ * δ) * (x + y)) := by
+    (hy : 0 ≤ y) :
+    mean2 (p.η / p.ξ) (expFactor p.r D) x y + mean2 (p.η / p.ξ) (expFactor p.r D) y x ≤
+      expFactor p.r D ^ (1 / (p.η / p.ξ)) * ((2 : ℝ) ^ (p.ξ * δ) * (x + y)) := by
   have hξ := p.ξ_pos
   have hρ : 0 < p.η / p.ξ := div_pos p.η_pos hξ
-  have w0 : 0 < discExp p.r D := Real.exp_pos _
+  have w0 : 0 < expFactor p.r D := Real.exp_pos _
   have eT : lowOf p.ξ (-δ) = (2 : ℝ) ^ (p.ξ * δ) := by rw [lowOf]; congr 1; ring
   have T1 : 1 ≤ (2 : ℝ) ^ (p.ξ * δ) := Real.one_le_rpow one_le_two (mul_nonneg hξ.le hδ)
   obtain ⟨T, hT⟩ : ∃ T, T = (2 : ℝ) ^ (p.ξ * δ) := ⟨_, rfl⟩
   rw [← hT] at eT T1 ⊢
   have T0 : 0 < T := one_pos.trans_le T1
   -- the inequality for positive numbers, with all of them a little greater
-  have key : ∀ ε : ℝ, 0 < ε → mean2 (p.η / p.ξ) (discExp p.r D) (x + ε) (y + ε) +
-      mean2 (p.η / p.ξ) (discExp p.r D) (y + ε) (x + ε) ≤
-        mean2 (p.η / p.ξ) (discExp p.r D) ε (T * (x + y + 2 * ε) / 2) +
-          mean2 (p.η / p.ξ) (discExp p.r D) ε (T * (x + y + 2 * ε) / 2) := fun ε hε => by
+  have key : ∀ ε : ℝ, 0 < ε → mean2 (p.η / p.ξ) (expFactor p.r D) (x + ε) (y + ε) +
+      mean2 (p.η / p.ξ) (expFactor p.r D) (y + ε) (x + ε) ≤
+        mean2 (p.η / p.ξ) (expFactor p.r D) ε (T * (x + y + 2 * ε) / 2) +
+          mean2 (p.η / p.ξ) (expFactor p.r D) ε (T * (x + y + 2 * ε) / 2) := fun ε hε => by
     have hxe : 0 < x + ε := by linarith
     have hye : 0 < y + ε := by linarith
     have hs : 0 < T * (x + y + 2 * ε) / 2 := by
@@ -353,7 +354,7 @@ theorem LivesSure.future_needs {p : Exps} (hL : LivesSure p L) {D : ℝ} (hD : 0
     exact k
   -- and the limit
   have cont : ∀ f g : ℝ → ℝ, Continuous f → Continuous g →
-      Continuous fun ε => mean2 (p.η / p.ξ) (discExp p.r D) (f ε) (g ε) := fun f g hf hg => by
+      Continuous fun ε => mean2 (p.η / p.ξ) (expFactor p.r D) (f ε) (g ε) := fun f g hf hg => by
     unfold mean2
     exact ((continuous_const.mul (hf.rpow_const fun _ => .inr hρ.le)).add (continuous_const.mul
       (hg.rpow_const fun _ => .inr hρ.le))).rpow_const fun _ => .inr (one_div_pos.2 hρ).le
@@ -365,8 +366,8 @@ theorem LivesSure.future_needs {p : Exps} (hL : LivesSure p L) {D : ℝ} (hD : 0
     ((((cont _ _ continuous_id cT).add (cont _ _ continuous_id cT)).tendsto 0).mono_left
       nhdsWithin_le_nhds) (Filter.eventually_of_mem (self_mem_nhdsWithin (s := Set.Ioi (0 : ℝ)))
         fun ε hε => key ε hε)
-  have e0 : ∀ b : ℝ, 0 ≤ b → mean2 (p.η / p.ξ) (discExp p.r D) 0 b =
-      discExp p.r D ^ (1 / (p.η / p.ξ)) * b := fun b hb => by
+  have e0 : ∀ b : ℝ, 0 ≤ b → mean2 (p.η / p.ξ) (expFactor p.r D) 0 b =
+      expFactor p.r D ^ (1 / (p.η / p.ξ)) * b := fun b hb => by
     rw [mean2, Real.zero_rpow hρ.ne', mul_zero, zero_add,
       Real.mul_rpow w0.le (Real.rpow_nonneg hb _), root_pow hρ.ne' hb]
   simp only [Pi.add_apply, add_zero, id_eq, mul_zero] at lim
@@ -387,26 +388,26 @@ to at most `2^(ξ δ)` times the root of the weight of the later time. -/
 theorem LivesSure.future_gain_iff {p : Exps} (hL : LivesSure p L) {D : ℝ} (hD : 0 ≤ D) {δ : ℝ}
     (hδ : 0 ≤ δ) :
     (p.η ≤ p.ξ → (AxiomFutureEquity D (fun _ g => δ ≤ g) L ↔
-      1 ≤ discExp p.r D * (2 : ℝ) ^ (p.η * δ))) ∧
+      1 ≤ expFactor p.r D * (2 : ℝ) ^ (p.η * δ))) ∧
     (p.ξ ≤ p.η → (AxiomFutureEquity D (fun _ g => δ ≤ g) L ↔
-      (1 - discExp p.r D) ^ (p.ξ / p.η) + discExp p.r D ^ (p.ξ / p.η) ≤
-        discExp p.r D ^ (p.ξ / p.η) * (2 : ℝ) ^ (p.ξ * δ))) := by
+      (1 - expFactor p.r D) ^ (p.ξ / p.η) + expFactor p.r D ^ (p.ξ / p.η) ≤
+        expFactor p.r D ^ (p.ξ / p.η) * (2 : ℝ) ^ (p.ξ * δ))) := by
   have hξ := p.ξ_pos
   have hη := p.η_pos
   have hρ : 0 < p.η / p.ξ := div_pos hη hξ
   have hi : 0 < 1 / (p.η / p.ξ) := one_div_pos.2 hρ
   have hk : p.ξ / p.η = 1 / (p.η / p.ξ) := (one_div_div _ _).symm
-  have w0 : 0 < discExp p.r D := Real.exp_pos _
-  have w1 := disc_le_one p.r_pos.le hD
+  have w0 : 0 < expFactor p.r D := Real.exp_pos _
+  have w1 := expFactor_le_one p.r_pos.le hD
   have T1 : 1 ≤ (2 : ℝ) ^ (p.ξ * δ) := Real.one_le_rpow one_le_two (mul_nonneg hξ.le hδ)
   have eT : lowOf p.ξ (-δ) = (2 : ℝ) ^ (p.ξ * δ) := by rw [lowOf]; congr 1; ring
-  have mono : ∀ d, d ≤ D → discExp p.r D ≤ discExp p.r d := fun d h =>
+  have mono : ∀ d, d ≤ D → expFactor p.r D ≤ expFactor p.r d := fun d h =>
     Real.exp_le_exp.2 (neg_le_neg (mul_le_mul_of_nonneg_left h p.r_pos.le))
   -- if a bound by the later powerlessness is small enough, the axiom holds
   have enough : (∀ d, 0 ≤ d → d ≤ D → ∀ a b, 0 ≤ a → a ≤ b → ∃ c, (p.η ≤ p.ξ ∧
-      c = (1 - discExp p.r d) * a + discExp p.r d * b ∨ p.ξ ≤ p.η ∧ c = (1 - discExp p.r d) ^
-        (1 / (p.η / p.ξ)) * a + discExp p.r d ^ (1 / (p.η / p.ξ)) * b) ∧
-      c ≤ discExp p.r d ^ (1 / (p.η / p.ξ)) * (b * (2 : ℝ) ^ (p.ξ * δ))) →
+      c = (1 - expFactor p.r d) * a + expFactor p.r d * b ∨ p.ξ ≤ p.η ∧ c = (1 - expFactor p.r d) ^
+        (1 / (p.η / p.ξ)) * a + expFactor p.r d ^ (1 / (p.η / p.ξ)) * b) ∧
+      c ≤ expFactor p.r d ^ (1 / (p.η / p.ξ)) * (b * (2 : ℝ) ^ (p.ξ * δ))) →
       AxiomFutureEquity D (fun _ g => δ ≤ g) L := fun H S m d s s' u u' hm h0 hd _ h2 h3 => by
     beta_reduce at h3
     rw [← low_le_iff hξ]
@@ -417,7 +418,7 @@ theorem LivesSure.future_gain_iff {p : Exps} (hL : LivesSure p L) {D : ℝ} (hD 
     rw [lowOf_add, eT] at k
     have B' := hL.bounds hm s' u' h0
     have B := (hL.bounds hm s u h0).1
-    have hw : 0 ≤ discExp p.r d ^ (1 / (p.η / p.ξ)) := Real.rpow_nonneg (Real.exp_pos _).le _
+    have hw : 0 ≤ expFactor p.r d ^ (1 / (p.η / p.ξ)) := Real.rpow_nonneg (Real.exp_pos _).le _
     refine le_trans ?_ (hc'.trans ((mul_le_mul_of_nonneg_left k hw).trans B))
     rcases hc with ⟨hx, e⟩ | ⟨hx, e⟩
     · rw [e]; exact B'.2.1 hx
@@ -430,9 +431,9 @@ theorem LivesSure.future_gain_iff {p : Exps} (hL : LivesSure p L) {D : ℝ} (hD 
     by_contra hw
     have := Real.rpow_lt_one (mul_pos w0 (Real.rpow_pos_of_pos two_pos _)).le (not_le.1 hw) hi
     linarith
-  · have v0 : 0 < discExp p.r d := Real.exp_pos _
-    have v1 := disc_le_one p.r_pos.le h0
-    have k : 1 ≤ discExp p.r d ^ (1 / (p.η / p.ξ)) * (2 : ℝ) ^ (p.ξ * δ) := by
+  · have v0 : 0 < expFactor p.r d := Real.exp_pos _
+    have v1 := expFactor_le_one p.r_pos.le h0
+    have k : 1 ≤ expFactor p.r d ^ (1 / (p.η / p.ξ)) * (2 : ℝ) ^ (p.ξ * δ) := by
       rw [root_gain p v0]
       exact Real.one_le_rpow (h.trans (mul_le_mul_of_nonneg_right (mono d hd)
         (Real.rpow_nonneg zero_le_two _))) hi.le
@@ -440,20 +441,21 @@ theorem LivesSure.future_gain_iff {p : Exps} (hL : LivesSure p L) {D : ℝ} (hD 
       mul_nonneg (sub_nonneg.2 k) (ha.trans hab)]
   · have k := hL.future_needs hD hδ h zero_le_one le_rfl
     rw [hk]
-    have e1 : mean2 (p.η / p.ξ) (discExp p.r D) 1 0 = (1 - discExp p.r D) ^ (1 / (p.η / p.ξ)) := by
+    have e1 : mean2 (p.η / p.ξ) (expFactor p.r D) 1 0
+        = (1 - expFactor p.r D) ^ (1 / (p.η / p.ξ)) := by
       rw [mean2, Real.one_rpow, Real.zero_rpow hρ.ne', mul_one, mul_zero, add_zero]
-    have e2 : mean2 (p.η / p.ξ) (discExp p.r D) 0 1 = discExp p.r D ^ (1 / (p.η / p.ξ)) := by
+    have e2 : mean2 (p.η / p.ξ) (expFactor p.r D) 0 1 = expFactor p.r D ^ (1 / (p.η / p.ξ)) := by
       rw [mean2, Real.one_rpow, Real.zero_rpow hρ.ne', mul_one, mul_zero, zero_add]
     rwa [e1, e2, add_zero, mul_one] at k
   · rw [hk] at h
-    have v0 : 0 < discExp p.r d := Real.exp_pos _
-    have v1 := disc_le_one p.r_pos.le h0
+    have v0 : 0 < expFactor p.r d := Real.exp_pos _
+    have v1 := expFactor_le_one p.r_pos.le h0
     have hv := mono d hd
     have k1 := Real.rpow_le_rpow (sub_nonneg.2 v1) (sub_le_sub_left hv 1) hi.le
     have k2 := Real.rpow_le_rpow w0.le hv hi.le
     have k3 := mul_le_mul_of_nonneg_right k2 (sub_nonneg.2 T1)
-    have k4 : (1 - discExp p.r d) ^ (1 / (p.η / p.ξ)) + discExp p.r d ^ (1 / (p.η / p.ξ)) ≤
-        discExp p.r d ^ (1 / (p.η / p.ξ)) * (2 : ℝ) ^ (p.ξ * δ) := by linarith
+    have k4 : (1 - expFactor p.r d) ^ (1 / (p.η / p.ξ)) + expFactor p.r d ^ (1 / (p.η / p.ξ)) ≤
+        expFactor p.r d ^ (1 / (p.η / p.ξ)) * (2 : ℝ) ^ (p.ξ * δ) := by linarith
     have k5 := mul_le_mul_of_nonneg_left hab (Real.rpow_nonneg (sub_nonneg.2 v1)
       (1 / (p.η / p.ξ)))
     have k6 := mul_le_mul_of_nonneg_right k4 (ha.trans hab)
@@ -477,19 +479,19 @@ theorem LivesSure.future_fair_iff {p : Exps} (hL : LivesSure p L) (hne : p.ξ �
   · intro h
     by_contra h0
     have hD' : 0 < D := lt_of_le_of_ne hD (Ne.symm h0)
-    have w0 : 0 < discExp p.r D := Real.exp_pos _
-    have w1 : discExp p.r D < 1 := by
-      rw [discExp, ← Real.exp_zero]
+    have w0 : 0 < expFactor p.r D := Real.exp_pos _
+    have w1 : expFactor p.r D < 1 := by
+      rw [expFactor, ← Real.exp_zero]
       exact Real.exp_lt_exp.2 (by have := mul_pos p.r_pos hD'; linarith)
     have n1 := mean2_ne hρ w0 w1 (zero_le_one (α := ℝ)) (by norm_num : (0 : ℝ) ≤ 3) (by norm_num)
     have n2 := mean2_ne hρ w0 w1 (by norm_num : (0 : ℝ) ≤ 3) (zero_le_one (α := ℝ)) (by norm_num)
-    have e2 := mean2_self (w := discExp p.r D) hρ.ne' (zero_le_two (α := ℝ))
+    have e2 := mean2_self (w := expFactor p.r D) hρ.ne' (zero_le_two (α := ℝ))
     -- one human is weak now and one later, or both are equally weak at all times
     have go : ∀ f g : Spot → ℝ, (∀ s, 0 < f s) → (∀ s, 0 < g s) → (∀ s, f s + g s = 4) →
-        mean2 (p.η / p.ξ) (discExp p.r D) (f .mid) (f (.fin false)) +
-          mean2 (p.η / p.ξ) (discExp p.r D) (g .mid) (g (.fin false)) ≤
-        mean2 (p.η / p.ξ) (discExp p.r D) (f .start) (f (.fin true)) +
-          mean2 (p.η / p.ξ) (discExp p.r D) (g .start) (g (.fin true)) := fun f g hf hg hs => by
+        mean2 (p.η / p.ξ) (expFactor p.r D) (f .mid) (f (.fin false)) +
+          mean2 (p.η / p.ξ) (expFactor p.r D) (g .mid) (g (.fin false)) ≤
+        mean2 (p.η / p.ξ) (expFactor p.r D) (f .start) (f (.fin true)) +
+          mean2 (p.η / p.ξ) (expFactor p.r D) (g .start) (g (.fin true)) := fun f g hf hg hs => by
       obtain ⟨m, hm, h1, h2⟩ := hL.exists_two f g hf hg
       have same : ∀ s u, L Spot (Meas.pure (.stay s)) m ≤ L Spot (Meas.pure (.stay u)) m :=
         fun s u => by rw [← low_le_iff hξ, h1, h1, hs, hs]
@@ -527,7 +529,7 @@ theorem LivesSure.future_fair_iff {p : Exps} (hL : LivesSure p L) (hne : p.ξ �
         lowOf p.ξ (L S (Meas.pure (.stay z)) m) := fun v z => by
       rw [(hL.two hm v z le_rfl).2, (hL.two hm z z le_rfl).1]
       refine congrArg Multiset.sum (Multiset.map_congr rfl fun q _ => congrArg (q.1 * ·) ?_)
-      rw [mean2, show discExp p.r 0 = 1 by rw [discExp, mul_zero, neg_zero, Real.exp_zero],
+      rw [mean2, show expFactor p.r 0 = 1 by rw [expFactor, mul_zero, neg_zero, Real.exp_zero],
         sub_self, zero_mul, zero_add, one_mul, root_pow hρ.ne' (lowOf_pos _ _).le]
     rw [← low_le_iff hξ, e, e, low_le_iff hξ]
     exact h1

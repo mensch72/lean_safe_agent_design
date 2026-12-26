@@ -419,11 +419,11 @@ theorem counts_halls (ζ r : ℝ) : (Tree.hall Unit 0).count ζ r = 2 ∧
   have h : ∀ (Y : Type) [Fintype Y] [Nonempty Y], (Tree.hall Y 0).endCount ζ r = Fintype.card Y :=
     fun Y _ _ => by
       show ∑ y : Y, Tree.factor ζ r (doors Y) (fun _ => 1) (fun _ => 0) y * 1 = _
-      simp [Tree.factor, (doors_spec Y).2, discount_none]
+      simp [Tree.factor, (doors_spec Y).2, expFactor_zero]
   refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [Tree.count_hall, discount_none]; norm_num
+  · rw [Tree.count_hall, expFactor_zero]; norm_num
   · rw [h]; norm_num
-  · rw [Tree.count_hall, discount_none]; norm_num
+  · rw [Tree.count_hall, expFactor_zero]; norm_num
   · rw [h]; norm_num
 
 /-- **the note's metric fails both axioms in the stricter reading.** After a hall with one door
@@ -531,15 +531,15 @@ theorem not_lookahead_between {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
   have k1 : ((Tree.stop.pass 1 0).pass 1 0).Ok := k0.pass one_pos le_rfl
   have k2 : (Tree.hall Bool 0).Ok := Tree.ok_hall Bool le_rfl
   have c0 : (Tree.stop.pass 1 0).count ζ r = 2 := by
-    rw [Tree.count_pass, Tree.count, discount_none]; norm_num
+    rw [Tree.count_pass, Tree.count, expFactor_zero]; norm_num
   have c1 : ((Tree.stop.pass 1 0).pass 1 0).count ζ r = 3 := by
-    rw [Tree.count_pass, c0, discount_none]; norm_num
+    rw [Tree.count_pass, c0, expFactor_zero]; norm_num
   have h : (((Tree.hall Bool 0).pass 1 0)).power ζ r ≤ ((Tree.stop.pass 1 0).pass 1 0).power ζ r :=
     (H (Tree.stop.pass 1 0) (fun _ => (Tree.stop.pass 1 0).pass 1 0) (Tree.hall Bool 0) k0
       (fun _ => k1) k2).1 fun _ _ => (Tree.power_le_iff hζ r k2 k1).2
         ((counts_halls ζ r).2.2.1.trans c1.symm).le
   rw [Tree.power_le_iff hζ r (k2.pass one_pos le_rfl) k1, c1, Tree.count_pass,
-    (counts_halls ζ r).2.2.1, discount_none] at h
+    (counts_halls ζ r).2.2.1, expFactor_zero] at h
   norm_num at h
 
 /-- **the note's metric meets the upper bound by the sum, and fails the lower one.** The example of

@@ -37,8 +37,8 @@ noncomputable abbrev data : OpenHier Unit Unit Bool Unit Room :=
 /-! ### The equations in the room -/
 
 /-- The discount of a move is `13/16`. -/
-theorem disc_move : discExp 1 (Real.log (16 / 13)) = 13 / 16 := by
-  rw [discExp, one_mul, Real.exp_neg, Real.exp_log (by norm_num)]
+theorem disc_move : expFactor 1 (Real.log (16 / 13)) = 13 / 16 := by
+  rw [expFactor, one_mul, Real.exp_neg, Real.exp_log (by norm_num)]
   norm_num
 
 /-- The weight of the time of a move is `3/16`. -/

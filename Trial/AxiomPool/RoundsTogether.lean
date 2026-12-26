@@ -435,11 +435,11 @@ theorem not_note_togetherTree {ζ : ℝ} (hζ : ζ ≠ 0) (r : ℝ) :
     have k : (Tree.stop.pass 1 0).Ok := Tree.Ok.pass (T := .stop) trivial one_pos le_rfl
     have h := H _ k
     have e1 : (Tree.stop.pass 1 0).count ζ r = 2 := by
-      rw [Tree.count_pass, Tree.count, discount_none]; norm_num
+      rw [Tree.count_pass, Tree.count, expFactor_zero]; norm_num
     have e2 : ((Tree.stop.pass 1 0).both (Tree.stop.pass 1 0)).count ζ r = 2 := by
       show 1 + ∑ y : Unit × Unit, ((1 : ℝ) * 1) ^ (1 - ζ)
-        * (discExp r (max 0 0) * (only.prod only).reach y) ^ ζ * 1 = 2
-      simp only [reach_pair only_spec.1 only_spec.1, only_spec.2, max_self, discount_none]
+        * (expFactor r (max 0 0) * (only.prod only).reach y) ^ ζ * 1 = 2
+      simp only [reach_pair only_spec.1 only_spec.1, only_spec.2, max_self, expFactor_zero]
       norm_num
     rw [Tree.power, Tree.power, e1, e2, Real.logb_self_eq_one one_lt_two, mul_one] at h
     exact one_div_ne_zero hζ (by linarith)
@@ -471,14 +471,14 @@ theorem endCount_pos (ζ r : ℝ) {T : Tree} (hT : T.Ok) : 0 < T.endCount ζ r :
 The result is the equation. -/
 theorem endCount_both (ζ : ℝ) {T : Tree} (hT : T.Ok) {T' : Tree} (hT' : T'.Ok) :
     (T.both T').endCount ζ 0 = T.endCount ζ 0 * T'.endCount ζ 0 := by
-  have h0 : ∀ d, discExp 0 d = 1 := fun d => by simp [discExp]
+  have h0 : ∀ d, expFactor 0 d = 1 := fun d => by simp [expFactor]
   induction T generalizing T' with
   | stop => exact (one_mul _).symm
   | round Y M w d next ih =>
     cases T' with
     | stop => exact (mul_one _).symm
     | round Y' M' w' d' next' =>
-      show ∑ y : Y × Y', (w y.1 * w' y.2) ^ (1 - ζ) * (discExp 0 (max (d y.1) (d' y.2))
+      show ∑ y : Y × Y', (w y.1 * w' y.2) ^ (1 - ζ) * (expFactor 0 (max (d y.1) (d' y.2))
         * (M.prod M').reach y) ^ ζ * ((next y.1).both (next' y.2)).endCount ζ 0 = _
       rw [endCount, endCount, Finset.sum_mul_sum, Fintype.sum_prod_type]
       refine Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun y' _ => ?_
@@ -503,21 +503,21 @@ theorem endPower_togetherTree_iff {ζ : ℝ} (hζ : ζ ≠ 0) (r : ℝ) :
   · intro H
     have k : (Tree.stop.pass 1 1).Ok := Tree.Ok.pass (T := .stop) trivial one_pos zero_le_one
     have h := H _ _ k k
-    have kp : 0 < discExp r 1 ^ ζ := Real.rpow_pos_of_pos (Real.exp_pos _) _
-    have e1 : (Tree.stop.pass 1 1).endCount ζ r = discExp r 1 ^ ζ := by
-      show ∑ y : Unit, (1 : ℝ) ^ (1 - ζ) * (discExp r 1 * only.reach y) ^ ζ * 1 = _
+    have kp : 0 < expFactor r 1 ^ ζ := Real.rpow_pos_of_pos (Real.exp_pos _) _
+    have e1 : (Tree.stop.pass 1 1).endCount ζ r = expFactor r 1 ^ ζ := by
+      show ∑ y : Unit, (1 : ℝ) ^ (1 - ζ) * (expFactor r 1 * only.reach y) ^ ζ * 1 = _
       rw [Fintype.sum_unique, only_spec.2, Real.one_rpow, one_mul, mul_one, mul_one]
     have e2 : ((Tree.stop.pass 1 1).both (Tree.stop.pass 1 1)).endCount ζ r
-        = discExp r 1 ^ ζ := by
+        = expFactor r 1 ^ ζ := by
       show ∑ y : Unit × Unit, ((1 : ℝ) * 1) ^ (1 - ζ)
-        * (discExp r (max 1 1) * (only.prod only).reach y) ^ ζ * 1 = _
+        * (expFactor r (max 1 1) * (only.prod only).reach y) ^ ζ * 1 = _
       simp [reach_pair only_spec.1 only_spec.1, only_spec.2]
     rw [Tree.endPower, Tree.endPower, e1, e2] at h
-    have h1 : 1 / ζ * Real.logb 2 (discExp r 1 ^ ζ) = 0 := by linarith
+    have h1 : 1 / ζ * Real.logb 2 (expFactor r 1 ^ ζ) = 0 := by linarith
     have h2 := (mul_eq_zero.1 h1).resolve_left (one_div_ne_zero hζ)
-    have h3 : discExp r 1 ^ ζ = 1 := Real.logb_injOn_pos one_lt_two (Set.mem_Ioi.2 kp)
+    have h3 : expFactor r 1 ^ ζ = 1 := Real.logb_injOn_pos one_lt_two (Set.mem_Ioi.2 kp)
       (Set.mem_Ioi.2 one_pos) (h2.trans Real.logb_one.symm)
-    rw [discExp, ← Real.exp_mul, Real.exp_eq_one_iff] at h3
+    rw [expFactor, ← Real.exp_mul, Real.exp_eq_one_iff] at h3
     exact (mul_eq_zero.1 (show r * ζ = 0 by linarith)).resolve_right hζ
   · rintro rfl T T' hT hT'
     rw [Tree.endPower, Tree.endPower, Tree.endPower, Tree.endCount_both ζ hT hT',

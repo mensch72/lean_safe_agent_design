@@ -38,7 +38,7 @@ variable {X : Situation → ℝ} {b ρ : ℝ} {S : Situation}
 the uniform law.
 
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hq`, `hc`, `hτ`: `M.Ok`; `GoalFree.IsLaw q`; `∀ (i : M.Opt), GoalFree.Covers q (M.law i)`;
+* `hM`, `hq`, `hc`, `hτ`: `M.Ok`; `IsLaw q`; `∀ (i : M.Opt), GoalFree.Covers q (M.law i)`;
   `0 < τ`
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: probability laws
@@ -71,7 +71,7 @@ theorem exists_mixed {Ω : Type} [Fintype Ω] {M : Menu Ω} (hM : M.Ok) {q : Ω 
 
 /-- **a reference that takes volumes and delays into account.**
 
-* `hb`, `hS`, `hq`, `hc`: `0 ≤ b`; `S.Ok`; `GoalFree.IsLaw q`; `∀ (i : S.menu.Opt), GoalFree.Covers
+* `hb`, `hS`, `hq`, `hc`: `0 ≤ b`; `S.Ok`; `IsLaw q`; `∀ (i : S.menu.Opt), GoalFree.Covers
   q (S.menu.law i)`
 * `hτ`: `0 < τ`
 * `hm`: `∀ (i : S.menu.Opt), GoalFree.relEnt (S.menu.law i) q + (b * GoalFree.relEnt (S.menu.law i)
@@ -302,7 +302,7 @@ open Filter Topology in
 /-- **an upper bound of power**: if no plan exceeds `m`, compared with one law and with volumes and
 delays, power is at most `m`.
 
-* `h`, `hS`, `hq`, `hc`: `GoalFree.RegForm X b ρ`; `S.Ok`; `GoalFree.IsLaw q`; `∀ (i : S.menu.Opt),
+* `h`, `hS`, `hq`, `hc`: `GoalFree.RegForm X b ρ`; `S.Ok`; `IsLaw q`; `∀ (i : S.menu.Opt),
   GoalFree.Covers q (S.menu.law i)`
 * `m0`: `0 ≤ m`
 * `hm`: `∀ (i : S.menu.Opt), GoalFree.relEnt (S.menu.law i) q + (b * GoalFree.relEnt (S.menu.law i)

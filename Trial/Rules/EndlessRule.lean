@@ -84,7 +84,7 @@ noncomputable def wayTerm (p : Sit ι St → Ar → ℝ) (h : H) (ix : Σ i, St 
     (y : Option A × St ix.1) : ℝ :=
   termReal N.par.ζ ((N.base.model ix.1).wayW h y / N.par.p₀)
     (∑ a ∈ (N.base.model ix.1).robotMenu ix.2, p (ix :: up) a *
-      Meas.expect (N.aimOf ix.1 h ix.2 y a) (discExp N.par.ωH))
+      Meas.expect (N.aimOf ix.1 h ix.2 y a) (expFactor N.par.ωH))
 
 /-- **Numbers that solve the recursion for the weighted numbers of goals**, on a set of situations
 and under a policy of the robot.
@@ -147,7 +147,7 @@ noncomputable def lowAfter [Fintype H] (V : H → Sit ι St → ℝ) (W : Sit ι
     (up : Sit ι St) (a : Ar) : ℝ :=
   Meas.expect ((N.base.model ix.1).moveLawOf ix.2 a) fun m =>
     (2 : ℝ) ^ (-(N.par.η * N.powerOf V (ix :: up))) * stayExp N.par.ωr m.1 +
-      discExp N.par.ωr m.1 * W ((⟨ix.1, m.2⟩ : Σ i, St i) :: up)
+      expFactor N.par.ωr m.1 * W ((⟨ix.1, m.2⟩ : Σ i, St i) :: up)
 
 /-- **Numbers that solve the recursion for `V_L`**, on a set of situations and under a policy of the
 robot.
@@ -240,7 +240,7 @@ theorem wayTerm_nonneg (hS : N.Sound) {p : Sit ι St → Ar → ℝ} (h : H) {ix
     (hq : ∀ a ∈ (N.base.model ix.1).robotMenu ix.2, 0 ≤ p (ix :: up) a) :
     0 ≤ N.wayTerm p h ix up y := by
   have h1 : 0 ≤ ∑ a ∈ (N.base.model ix.1).robotMenu ix.2, p (ix :: up) a *
-      Meas.expect (N.aimOf ix.1 h ix.2 y a) (discExp N.par.ωH) :=
+      Meas.expect (N.aimOf ix.1 h ix.2 y a) (expFactor N.par.ωH) :=
     Finset.sum_nonneg fun a ha => mul_nonneg (hq a ha)
       (Finset.sum_nonneg fun d _ => mul_nonneg (hS.aim ix.1 h ix.2 y a d) (Real.exp_pos _).le)
   have h2 : 0 ≤ (N.base.model ix.1).wayW h y := by
@@ -401,7 +401,7 @@ theorem CountsOn.unique (hH : N.base.HandLaw) (hS : N.Sound) (hF : N.StaysIn F)
 /-! ### Long-term power -/
 
 /-- **Time goes on**: every action of the robot takes time with positive probability, or else it
-leads to situations of lower rank only. So no loop is free of time.
+leads to situations of lower rank only. So in every loop some move can take time.
 
 * `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
   the models, the states of each model (implicit)
@@ -453,7 +453,7 @@ noncomputable def lowPart (N : OpenHier H A Ar ι St) (p : Sit ι St → Ar → 
   | some μ => Meas.expect μ f
   | none => if N.base.atEdge s = true then 0 else
       ∑ a ∈ N.base.menuAt s, p s a *
-        mean (fun i x => (N.base.model i).moveLawOf x a) (fun d s' => discExp N.par.ωr d * f s') s
+        mean (fun i x => (N.base.model i).moveLawOf x a) (fun d s' => expFactor N.par.ωr d * f s') s
 
 /-- **The part of the recursion for `V_L` that is given**: 0 at a hand-over, the given value at the
 edge, and the value of the power of all during the move where the robot chooses.
@@ -567,7 +567,7 @@ theorem low_iff [Fintype H] {p : Sit ι St → Ar → ℝ} {V : H → Sit ι St 
 
 The result is a pair of statements. -/
 theorem disc_le {ω : ℝ} (hω : 0 < ω) {d : ℝ} (hd : 0 ≤ d) :
-    discExp ω d ≤ 1 ∧ (0 < d → discExp ω d < 1) := by
+    expFactor ω d ≤ 1 ∧ (0 < d → expFactor ω d < 1) := by
   refine ⟨Real.exp_le_one_iff.2 ?_, fun h => (Real.exp_lt_exp.2 ?_).trans_eq Real.exp_zero⟩
   · have := mul_nonneg hω.le hd
     linarith
@@ -594,23 +594,23 @@ theorem disc_mean_lt (hS : N.Sound) (hF : N.StaysIn F) (hT : N.TimeRuns F) {ix :
     (h1 : ∀ s ∈ F, f s ≤ c)
     (h2 : ∀ s ∈ F, N.base.rank s < N.base.rank (ix :: up) → f s < c) :
     Meas.expect ((N.base.model ix.1).moveLawOf ix.2 a) (fun m =>
-      discExp N.par.ωr m.1 * f ((⟨ix.1, m.2⟩ : Σ i, St i) :: up)) < c := by
+      expFactor N.par.ωr m.1 * f ((⟨ix.1, m.2⟩ : Σ i, St i) :: up)) < c := by
   have hp := hS.move ix.1 ix.2 hm.2 a ha
   have hd := hS.dur ix.1 ix.2 hm.2 a ha
   have hle : ∀ m ∈ ((N.base.model ix.1).moveLawOf ix.2 a).support,
-      discExp N.par.ωr m.1 * f ((⟨ix.1, m.2⟩ : Σ i, St i) :: up) ≤ c := fun m hm' => by
-    have e1 : 0 < discExp N.par.ωr m.1 := Real.exp_pos _
+      expFactor N.par.ωr m.1 * f ((⟨ix.1, m.2⟩ : Σ i, St i) :: up) ≤ c := fun m hm' => by
+    have e1 : 0 < expFactor N.par.ωr m.1 := Real.exp_pos _
     have e2 := (disc_le hS.rate (hd m hm')).1
     have e3 := h1 _ (hF.move ix up hs hm a ha m hm')
-    calc discExp N.par.ωr m.1 * f _ ≤ discExp N.par.ωr m.1 * c :=
+    calc expFactor N.par.ωr m.1 * f _ ≤ expFactor N.par.ωr m.1 * c :=
           mul_le_mul_of_nonneg_left e3 e1.le
       _ ≤ 1 * c := mul_le_mul_of_nonneg_right e2 hc.le
       _ = c := one_mul c
   refine expect_lt_of hp hle ?_
   rcases hT ix up hs hm a ha with ⟨m, hm', h0⟩ | hr
   · refine ⟨m, hm', ?_⟩
-    have e1 : 0 < discExp N.par.ωr m.1 := Real.exp_pos _
-    calc discExp N.par.ωr m.1 * f _ ≤ discExp N.par.ωr m.1 * c :=
+    have e1 : 0 < expFactor N.par.ωr m.1 := Real.exp_pos _
+    calc expFactor N.par.ωr m.1 * f _ ≤ expFactor N.par.ωr m.1 * c :=
           mul_le_mul_of_nonneg_left (h1 _ (hF.move ix up hs hm a ha m hm')) e1.le
       _ < 1 * c := mul_lt_mul_of_pos_right ((disc_le hS.rate h0.le).2 h0) hc
       _ = c := one_mul c
@@ -622,9 +622,9 @@ theorem disc_mean_lt (hS : N.Sound) (hF : N.StaysIn F) (hT : N.TimeRuns F) {ix :
         ((N.base.model ix.1).moveLawOf ix.2 a) x from rfl, h] at this
       exact absurd this (by simp)
     refine ⟨m, hm', ?_⟩
-    have e1 : 0 < discExp N.par.ωr m.1 := Real.exp_pos _
+    have e1 : 0 < expFactor N.par.ωr m.1 := Real.exp_pos _
     have e3 := h2 _ (hF.move ix up hs hm a ha m hm') (hr m hm')
-    calc discExp N.par.ωr m.1 * f _ < discExp N.par.ωr m.1 * c := mul_lt_mul_of_pos_left e3 e1
+    calc expFactor N.par.ωr m.1 * f _ < expFactor N.par.ωr m.1 * c := mul_lt_mul_of_pos_left e3 e1
       _ ≤ 1 * c := mul_le_mul_of_nonneg_right (disc_le hS.rate (hd m hm')).1 hc.le
       _ = c := one_mul c
 
@@ -735,8 +735,8 @@ theorem lowPart_lin (p : Sit ι St → Ar → ℝ) (c : ℝ) (f g : Sit ι St �
       simp only [Bool.false_eq_true, ite_false]
       rw [Finset.mul_sum, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun a _ => ?_
-      rw [show (fun d s' => discExp N.par.ωr d * (c * f s' + g s')) = fun d s' =>
-        c * (discExp N.par.ωr d * f s') + discExp N.par.ωr d * g s' from
+      rw [show (fun d s' => expFactor N.par.ωr d * (c * f s' + g s')) = fun d s' =>
+        c * (expFactor N.par.ωr d * f s') + expFactor N.par.ωr d * g s' from
           funext fun d => funext fun s' => by ring, mean_lin]
       ring
 
@@ -804,12 +804,12 @@ or if the later value is more.
 The result is a pair of statements. -/
 theorem low_step {ω : ℝ} (hω : 0 < ω) {d : ℝ} (hd : 0 ≤ d) {k : ℝ} (hk : 0 < k) {w x : ℝ}
     (hw : w ≤ 0) (hx : w ≤ x) :
-    w ≤ k * stayExp ω d + discExp ω d * x ∧
-      (0 < d ∨ w < x → w < k * stayExp ω d + discExp ω d * x) := by
+    w ≤ k * stayExp ω d + expFactor ω d * x ∧
+      (0 < d ∨ w < x → w < k * stayExp ω d + expFactor ω d * x) := by
   obtain ⟨c2, c3⟩ := stay_nonneg hω hd
-  have c4 : 0 < discExp ω d := Real.exp_pos _
+  have c4 : 0 < expFactor ω d := Real.exp_pos _
   have c5 := (disc_le hω hd).1
-  have c7 : w ≤ discExp ω d * w := by nlinarith
+  have c7 : w ≤ expFactor ω d * w := by nlinarith
   have c8 := mul_le_mul_of_nonneg_left hx c4.le
   have c9 := mul_nonneg hk.le c2
   refine ⟨by linarith, fun h => ?_⟩

@@ -80,15 +80,6 @@ The result is a proposition. -/
 def Ok [Fintype Ω] (D : Duel Ω) : Prop :=
   ∀ i j, (∀ ω, 0 ≤ D.law i j ω) ∧ ∑ ω, D.law i j ω = 1
 
-/-- the believed behaviour of the other player is a probability law.
-
-* `Ω`: the outcomes (implicit)
-* `D`: the round
-* `b`: the believed probability of each act of the other
-
-The result is a proposition. -/
-def Belief (D : Duel Ω) (b : D.Other → ℝ) : Prop := (∀ j, 0 ≤ b j) ∧ ∑ j, b j = 1
-
 /-- **the human's menu against the believed behaviour of the other.**
 
 * `Ω`: the outcomes (implicit)
@@ -185,12 +176,12 @@ theorem guaranteed_spec (D : Duel Ω) (u : Ω → ℝ) :
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hD`, `hb`: `D.Ok`; `D.Belief b`
+* `hD`, `hb`: `D.Ok`; `IsLaw b`
 * `D`: the round, with `hD`: its laws are probability laws
 * `b`: the belief, with `hb`: a probability law
 
 The result is the property. -/
-theorem Ok.against {D : Duel Ω} (hD : D.Ok) {b : D.Other → ℝ} (hb : D.Belief b) :
+theorem Ok.against {D : Duel Ω} (hD : D.Ok) {b : D.Other → ℝ} (hb : IsLaw b) :
     (D.against b).Ok := fun i =>
   ⟨fun ω => Finset.sum_nonneg fun j _ => mul_nonneg (hb.1 j) ((hD i j).1 ω), by
     show ∑ ω, ∑ j, b j * D.law i j ω = 1
@@ -252,13 +243,13 @@ omit [Fintype Ω] in
 /-- **one who decides for both can do whatever the human can do alone.**
 
 * `Ω`: the outcomes (implicit)
-* `hb`: `D.Belief b`
+* `hb`: `IsLaw b`
 * `D`: the round
 * `b`: the belief about the other, with `hb`: a probability law
 
 The result is that the human's menu lies within the joint one: each own act is a lottery between
 pairs of acts. -/
-theorem against_within (D : Duel Ω) {b : D.Other → ℝ} (hb : D.Belief b) :
+theorem against_within (D : Duel Ω) {b : D.Other → ℝ} (hb : IsLaw b) :
     (D.against b).Within D.together := by
   classical
   intro (i : D.Own)
@@ -275,12 +266,12 @@ omit [Fintype Ω] in
 /-- the same for the other player.
 
 * `Ω`: the outcomes (implicit)
-* `hc`: `D.swap.Belief c`
+* `hc`: `IsLaw c`
 * `D`: the round
 * `c`: the belief about the human's act, with `hc`: a probability law
 
 The result is that the other's menu lies within the joint one. -/
-theorem swap_within (D : Duel Ω) {c : D.Own → ℝ} (hc : D.swap.Belief c) :
+theorem swap_within (D : Duel Ω) {c : D.Own → ℝ} (hc : IsLaw c) :
     (D.swap.against c).Within D.together := by
   intro j
   obtain ⟨r, h0, h1, h2⟩ := D.swap.against_within hc j
@@ -341,7 +332,7 @@ same for all beliefs about the other player.
 The axiom quantifies over the round `D`, two beliefs `b` and `b'`, and the goal `u`. The result is a
 proposition. -/
 def AxiomRightsOnly (C : GameChance Ω) : Prop := ∀ (D : Duel Ω) (b b' : D.Other → ℝ) (u : Ω → ℝ),
-  D.Ok → D.Belief b → D.Belief b' → (∀ ω, 0 ≤ u ω ∧ u ω ≤ 1) → C D b u = C D b' u
+  D.Ok → IsLaw b → IsLaw b' → (∀ ω, 0 ≤ u ω ∧ u ω ≤ 1) → C D b u = C D b' u
 
 /-- **which goals are within reach follows from the rules of the game** (the reading on scope):
 under two beliefs that exclude no act of the other, the same goals have a positive chance.
@@ -353,7 +344,7 @@ under two beliefs that exclude no act of the other, the same goals have a positi
 The axiom quantifies over the round `D`, two beliefs `b` and `b'` with positive probabilities, and
 the goal `u`. The result is a proposition. -/
 def AxiomSameScope (C : GameChance Ω) : Prop := ∀ (D : Duel Ω) (b b' : D.Other → ℝ) (u : Ω → ℝ),
-  D.Ok → D.Belief b → D.Belief b' → (∀ j, 0 < b j) → (∀ j, 0 < b' j) →
+  D.Ok → IsLaw b → IsLaw b' → (∀ j, 0 < b j) → (∀ j, 0 < b' j) →
     (∀ ω, 0 ≤ u ω ∧ u ω ≤ 1) → (0 < C D b u ↔ 0 < C D b' u)
 
 /-- **if the other player loses options, no goal becomes less attainable.** The belief about the
@@ -366,7 +357,7 @@ acts that are left is the old one, divided by its sum.
 The axiom quantifies over the round `D`, the set `T` of the acts that are left, with a positive
 believed probability, the belief `b` and the goal `u`. The result is a proposition. -/
 def AxiomOthersLose (C : GameChance Ω) : Prop := ∀ (D : Duel Ω) (T : Finset D.Other)
-  (hT : T.Nonempty) (b : D.Other → ℝ) (u : Ω → ℝ), D.Ok → D.Belief b → 0 < ∑ j ∈ T, b j →
+  (hT : T.Nonempty) (b : D.Other → ℝ) (u : Ω → ℝ), D.Ok → IsLaw b → 0 < ∑ j ∈ T, b j →
     (∀ ω, 0 ≤ u ω ∧ u ω ≤ 1) →
       C D b u ≤ C (D.keep T hT) (fun j => b j.1 / ∑ k ∈ T, b k) u
 
@@ -379,7 +370,7 @@ def AxiomOthersLose (C : GameChance Ω) : Prop := ∀ (D : Duel Ω) (T : Finset 
 The axiom quantifies over the round `D`, two beliefs `b` and `b'`, the probability `c` of the first,
 and the goal `u`. The result is a proposition. -/
 def AxiomUncertain (C : GameChance Ω) : Prop := ∀ (D : Duel Ω) (b b' : D.Other → ℝ) (c : ℝ)
-  (u : Ω → ℝ), D.Ok → D.Belief b → D.Belief b' → 0 ≤ c → c ≤ 1 → (∀ ω, 0 ≤ u ω ∧ u ω ≤ 1) →
+  (u : Ω → ℝ), D.Ok → IsLaw b → IsLaw b' → 0 ≤ c → c ≤ 1 → (∀ ω, 0 ≤ u ω ∧ u ω ≤ 1) →
     C D (fun j => c * b j + (1 - c) * b' j) u ≤ c * C D b u + (1 - c) * C D b' u
 
 /-- the same for a metric of power: with the uncertain behaviour the power is at most the greater of
@@ -392,7 +383,7 @@ the two.
 The axiom quantifies over the round `D`, two beliefs `b` and `b'`, and the probability `c` of the
 first. The result is a proposition. -/
 def AxiomUncertainPower (X : Menu Ω → ℝ) : Prop := ∀ (D : Duel Ω) (b b' : D.Other → ℝ) (c : ℝ),
-  D.Ok → D.Belief b → D.Belief b' → 0 ≤ c → c ≤ 1 →
+  D.Ok → IsLaw b → IsLaw b' → 0 ≤ c → c ≤ 1 →
     X (D.against fun j => c * b j + (1 - c) * b' j) ≤ max (X (D.against b)) (X (D.against b'))
 
 /-- **to take over the decision of another player does not lower power.**
@@ -403,7 +394,7 @@ def AxiomUncertainPower (X : Menu Ω → ℝ) : Prop := ∀ (D : Duel Ω) (b b' 
 
 The axiom quantifies over the round `D` and the belief `b` about the other's act. The result is a
 proposition. -/
-def AxiomAnnex (X : Menu Ω → ℝ) : Prop := ∀ (D : Duel Ω) (b : D.Other → ℝ), D.Ok → D.Belief b →
+def AxiomAnnex (X : Menu Ω → ℝ) : Prop := ∀ (D : Duel Ω) (b : D.Other → ℝ), D.Ok → IsLaw b →
   X (D.against b) ≤ X D.together
 
 /-- **a group that decides jointly has at least the power of each member**, for the same goals.
@@ -415,7 +406,7 @@ def AxiomAnnex (X : Menu Ω → ℝ) : Prop := ∀ (D : Duel Ω) (b : D.Other �
 The axiom quantifies over the round `D`, the belief `b` about the second member's act and the belief
 `c` about the first member's. The result is a proposition. -/
 def AxiomCoalition (X : Menu Ω → ℝ) : Prop := ∀ (D : Duel Ω) (b : D.Other → ℝ) (c : D.Own → ℝ),
-  D.Ok → D.Belief b → D.swap.Belief c →
+  D.Ok → IsLaw b → IsLaw c →
     X (D.against b) ≤ X D.together ∧ X (D.swap.against c) ≤ X D.together
 
 /-! ### The note's version -/
@@ -510,7 +501,7 @@ for this goal and every own act, no better for the human than those that are lef
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hT`, `hb`, `hT'`: `T.Nonempty`; `D.Belief b`; `0 < ∑ j ∈ T, b j`
+* `hT`, `hb`, `hT'`: `T.Nonempty`; `IsLaw b`; `0 < ∑ j ∈ T, b j`
 * `D`: the round
 * `T`: the acts that are left, with `hT`: at least one
 * `b`: the belief, with `hb`: a probability law, and `hT'`: positive on `T` as a whole
@@ -519,7 +510,7 @@ for this goal and every own act, no better for the human than those that are lef
 
 The result is the inequality of `AxiomOthersLose`. -/
 theorem best_lose (D : Duel Ω) (T : Finset D.Other) (hT : T.Nonempty) {b : D.Other → ℝ}
-    (hb : D.Belief b) (hT' : 0 < ∑ j ∈ T, b j) (u : Ω → ℝ)
+    (hb : IsLaw b) (hT' : 0 < ∑ j ∈ T, b j) (u : Ω → ℝ)
     (h : ∀ i, ∀ j ∉ T, ∀ k ∈ T, D.chance u i j ≤ D.chance u i k) :
     believed D b u ≤ believed (D.keep T hT) (fun j => b j.1 / ∑ k ∈ T, b k) u := by
   classical
@@ -615,21 +606,6 @@ theorem note_annex_coalition {ζ : ℝ} (hζ : 0 < ζ) {w t : Ω → ℝ} (hw : 
       noteMenu_within hζ hw ht (Duel.Ok.against (D := D.swap) (fun j i => hD i j) hc) hD.together
         (D.swap_within hc)⟩⟩
 
-omit [Fintype Ω] in
-/-- the mixture of two beliefs is a belief.
-
-* `Ω`: the outcomes (implicit)
-* `hb`, `hb'`, `h0`, `h1`: `D.Belief b`; `D.Belief b'`; `0 ≤ c`; `c ≤ 1`
-* `D`: the round
-* `b`, `b'`: the two, with `hb`, `hb'`: probability laws
-* `c`: the probability of the first, with `h0`, `h1`: between 0 and 1
-
-The result is the property. -/
-theorem Duel.Belief.mix {D : Duel Ω} {b b' : D.Other → ℝ} (hb : D.Belief b) (hb' : D.Belief b')
-    {c : ℝ} (h0 : 0 ≤ c) (h1 : c ≤ 1) : D.Belief fun j => c * b j + (1 - c) * b' j :=
-  ⟨fun j => add_nonneg (mul_nonneg h0 (hb.1 j)) (mul_nonneg (sub_nonneg.2 h1) (hb'.1 j)), by
-    rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hb.2, hb'.2]; ring⟩
-
 /-- **not to know which behaviour the other has does not raise the note's metric above the greater
 of the two** for `ζ ≥ 1`: the count is at most the average of the two counts.
 
@@ -647,8 +623,8 @@ theorem note_uncertain {ζ : ℝ} (hζ : 1 ≤ ζ) {w t : Ω → ℝ} (hw : ∀ 
   have hz : 0 < ζ := zero_lt_one.trans_le hζ
   have h2 : 0 ≤ 1 - c := sub_nonneg.2 h1
   have hG := stepGoals_ok hw ht
-  have hB := hb.mix hb' h0 h1
-  have hp : ∀ {b : D.Other → ℝ}, D.Belief b → 0 < goalCount ζ (stepGoals w t) (D.against b) :=
+  have hB := hb.mix_two hb' h0 h1
+  have hp : ∀ {b : D.Other → ℝ}, IsLaw b → 0 < goalCount ζ (stepGoals w t) (D.against b) :=
     fun hb => zero_lt_one.trans_le (one_le_goalCount_step ζ hw (fun y => (ht y).1) (hD.against hb))
   have key : goalCount ζ (stepGoals w t) (D.against fun j => c * b j + (1 - c) * b' j)
       ≤ c * goalCount ζ (stepGoals w t) (D.against b)
@@ -659,7 +635,7 @@ theorem note_uncertain {ζ : ℝ} (hζ : 1 ≤ ζ) {w t : Ω → ℝ} (hw : ∀ 
     set u := (stepGoals w t).util g
     have hv : 0 ≤ (stepGoals w t).vol g ^ (1 - ζ) := Real.rpow_nonneg (hG.1 g).le _
     have h3 := believed_uncertain D b b' c u hD hb hb' h0 h1 (hG.2 g)
-    have h4 : ∀ {b : D.Other → ℝ}, D.Belief b → 0 ≤ believed D b u := fun hb =>
+    have h4 : ∀ {b : D.Other → ℝ}, IsLaw b → 0 ≤ believed D b u := fun hb =>
       Menu.best_nonneg (hD.against hb) fun ω => (hG.2 g ω).1
     have h5 := (convexOn_rpow hζ).2 (h4 hb) (h4 hb') h0 h2 (by ring)
     simp only [smul_eq_mul] at h5

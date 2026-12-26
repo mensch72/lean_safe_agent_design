@@ -227,7 +227,7 @@ theorem timeCount_gate (ζ ω : ℝ) {c : ℝ} (hc : 0 ≤ c) (x : ℝ) :
     timeCount ζ ω {⟨1, 1, ENNReal.ofReal c • Measure.dirac 0, x⟩} = c ^ ζ * x + 1 := by
   rw [← Multiset.cons_zero, timeCount_cons, timeCount_zero]
   show termReal ζ (1 * 1) (laplace ω (ENNReal.ofReal c • Measure.dirac 0)) * x + 1 = _
-  rw [laplace_ofReal_dirac ω hc, discExp_zero, termReal, mul_one, mul_one, Real.one_rpow, one_mul]
+  rw [laplace_ofReal_dirac ω hc, expFactor_zero, termReal, mul_one, mul_one, Real.one_rpow, one_mul]
 
 /-- **The axioms on the power of one player give the logarithm.**
 
@@ -289,7 +289,7 @@ theorem powerAxioms_levelI {ζ ω : ℝ} (hζ : 0 < ζ) :
   have e2 : timeCount ζ ω ({ k with law := Measure.dirac 0, later := x' } ::ₘ n) =
       termReal ζ (k.act * k.vol) (laplace ω (Measure.dirac 0)) * x' + timeCount ζ ω n :=
     timeCount_cons _ _ _ _
-  rw [e1, e2, laplace_ofReal_dirac ω hc.le, laplace_dirac, discExp_zero, mul_one, termReal,
+  rw [e1, e2, laplace_ofReal_dirac ω hc.le, laplace_dirac, expFactor_zero, mul_one, termReal,
     termReal, Real.one_rpow, mul_one, mul_assoc] at e
   have e3 : c ^ ζ * x = x' := mul_left_cancel₀ hw.ne' (add_right_cancel e)
   rw [levelI, levelI, ← e3, Real.logb_mul (Real.rpow_pos_of_pos hc _).ne'
@@ -320,7 +320,8 @@ theorem longUnit_rule {D : Type} [AddCommMonoid D] [PartialOrder D] {H A Ar ι :
     ∀ s, ¬ Hy.IsEdge s → levelL η (Hy.lowCount (fun s => lowOf η (pow s))
       (fun d => κ * (1 - a d)) a (fun s => lowOf η (Lbar s)) s) =
         lowRuleUnit η κ a (pow s) (Hy.nextData (fun s => levelL η (Hy.lowCount
-          (fun s => lowOf η (pow s)) (fun d => κ * (1 - a d)) a (fun s => lowOf η (Lbar s)) s)) s) :=
+          (fun s => lowOf η (pow s)) (fun d => κ * (1 - a d)) a
+          (fun s => lowOf η (Lbar s)) s)) s) :=
     by
   have hr : HasRule (ruleLong (lowRule η a) : HierLong D H A Ar) (lowRule η a) :=
     hasRule_ruleLong le_rfl _
@@ -358,7 +359,8 @@ theorem timeMetric_axioms {n : Numbers} (hn : n.Ok) {p₀ : ℝ} (hp : 0 < p₀)
     ⟨timeCountAxioms_timeCount hn.ζ_pos hn.ωH_nonneg, powerAxioms_levelI hn.ζ_pos,
       (aggAxioms_iff _).2 ⟨n.ξ, hn.ξ_pos, fun _ _ => rfl⟩, hlow.1, hlow.2⟩,
     fun H _ _ ι St Hy Vbar hC => ⟨hC.countFollows n.ζ hn.ωH_nonneg hp, fun _ _ => rfl,
-      fun s => (aggOf_profileAt n.ξ Hy ((timeMetric n p₀ : TimeMetric A Ar).I H ι St Hy Vbar) s).symm,
+      fun s => (aggOf_profileAt n.ξ Hy
+        ((timeMetric n p₀ : TimeMetric A Ar).I H ι St Hy Vbar) s).symm,
       fun Lbar => ?_⟩⟩
   exact longUnit_rule hC.timed hn.η_pos hn.κ_pos (RandTime.isDisc_disc hn.ωr_pos) _ Lbar
 

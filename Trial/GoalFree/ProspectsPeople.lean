@@ -57,13 +57,13 @@ exponents `ξ > 0`, `ζ ≥ 1` and a rate `r ≥ 0`. -/
 theorem prospect_people_iff (Φ : Multiset (ℝ × Prospect) → ℝ) :
     (PeopleAxioms Φ ∧ AxiomPeopleNoComp Φ ∧ ProspectAxioms (alone Φ)) ↔
       ∃ ξ ζ r : ℝ, 0 < ξ ∧ 1 ≤ ζ ∧ 0 ≤ r ∧
-        ∀ m, IsPeople m → Φ m = peoplePower ξ (prospectPower ζ r) m := by
+        ∀ m, IsPeople m → Φ m = groupPower ξ (prospectPower ζ r) m := by
   refine (people_iff_of (fun X hX => hX.oneAfterOther) (fun X hX x hx => hX.exists_value hx)
     (fun X Y h hY => hY.congr h) Φ).trans ⟨?_, ?_⟩
   · rintro ⟨ξ, X, hξ, hX, e⟩
     obtain ⟨ζ, r, hζ, hr, e'⟩ := (prospectAxioms_iff X).1 hX
     exact ⟨ξ, ζ, r, hξ, hζ, hr, fun m hm =>
-      (e m hm).trans (peoplePower_congr fun q hq => e' _ (hm.member q hq).2)⟩
+      (e m hm).trans (groupPower_congr fun q hq => e' _ (hm.member q hq).2)⟩
   · rintro ⟨ξ, ζ, r, hξ, hζ, hr, e⟩
     exact ⟨ξ, prospectPower ζ r, hξ, prospect_axioms hζ hr, e⟩
 
@@ -78,9 +78,9 @@ for long-term power with the unit `κ`. -/
 theorem prospect_complete_iff (Φ : Multiset (ℝ × Prospect) → ℝ) (R : MoveRule ℝ) :
     CompleteAxioms ProspectAxioms Φ R ↔ ∃ ξ ζ r η ω κ : ℝ, (0 < ξ ∧ 1 ≤ ζ ∧ 0 ≤ r) ∧
       (0 < η ∧ 0 < ω ∧ 0 < κ) ∧
-      (∀ m, IsPeople m → Φ m = peoplePower ξ (prospectPower ζ r) m) ∧
+      (∀ m, IsPeople m → Φ m = groupPower ξ (prospectPower ζ r) m) ∧
       ∀ (p : ℝ) (lam : Meas ℝ (ℝ × ℝ)), IsMoveLaw lam →
-        R p lam = lowRuleUnit η κ (discExp ω) p lam := by
+        R p lam = lowRuleUnit η κ (expFactor ω) p lam := by
   constructor
   · rintro ⟨h1, h2, h3, h4⟩
     obtain ⟨ξ, ζ, r, hξ, hζ, hr, e⟩ := (prospect_people_iff Φ).1 ⟨h2, h3, h1⟩
@@ -101,7 +101,7 @@ theorem prospect_long {Φ : Multiset (ℝ × Prospect) → ℝ} {R : MoveRule �
     (h : CompleteAxioms ProspectAxioms Φ R) :
     ∃ ξ ζ r η ω κ : ℝ, (0 < ξ ∧ 1 ≤ ζ ∧ 0 ≤ r) ∧ (0 < η ∧ 0 < ω ∧ 0 < κ) ∧
       ∀ F : Future Prospect, F.Ok → F.long Φ R =
-        levelL η (F.lack η ω κ (peoplePower ξ (prospectPower ζ r))) := by
+        levelL η (F.lack η ω κ (groupPower ξ (prospectPower ζ r))) := by
   obtain ⟨ξ, ζ, r, η, ω, κ, h1, h2, e, e'⟩ := (prospect_complete_iff Φ R).1 h
   exact ⟨ξ, ζ, r, η, ω, κ, h1, h2,
     fun F hF => (Future.long_eq e h2.1 h2.2.1 h2.2.2 e' F hF).2⟩
@@ -117,17 +117,17 @@ The result is the equality of the numbers. -/
 theorem prospect_people_numbers {ξ ζ r ξ' ζ' r' : ℝ} (hξ : 0 < ξ) (hζ : 1 ≤ ζ) (hr : 0 ≤ r)
     (hξ' : 0 < ξ') (hζ' : 1 ≤ ζ') (hr' : 0 ≤ r')
     (h : ∀ m, IsPeople m →
-      peoplePower ξ (prospectPower ζ r) m = peoplePower ξ' (prospectPower ζ' r') m) :
+      groupPower ξ (prospectPower ζ r) m = groupPower ξ' (prospectPower ζ' r') m) :
     ξ = ξ' ∧ ζ = ζ' ∧ r = r' := by
   refine people_numbers hξ hζ hr hξ' hζ' hr' fun m hm => ?_
   have hm' : IsPeople (m.map fun q : ℝ × Situation => (q.1, q.2.toProspect)) :=
     ⟨fun e => hm.ne_zero (Multiset.map_eq_zero.1 e), fun q hq => by
       obtain ⟨p, hp, rfl⟩ := Multiset.mem_map.1 hq
       exact ⟨(hm.member p hp).1, (hm.member p hp).2.toProspect⟩⟩
-  have key : ∀ {ξ ζ r : ℝ}, 0 < ζ → peoplePower ξ (prospectPower ζ r)
-      (m.map fun q : ℝ × Situation => (q.1, q.2.toProspect)) = peoplePower ξ (power ζ r) m :=
+  have key : ∀ {ξ ζ r : ℝ}, 0 < ζ → groupPower ξ (prospectPower ζ r)
+      (m.map fun q : ℝ × Situation => (q.1, q.2.toProspect)) = groupPower ξ (power ζ r) m :=
     fun {ξ ζ r} hz => by
-      rw [peoplePower, Multiset.map_map]
+      rw [groupPower, Multiset.map_map]
       refine congrArg (aggOf ξ) (Multiset.map_congr rfl fun q hq => ?_)
       exact congrArg (Prod.mk q.1) (prospectPower_toProspect _ _ (hm.member q hq).2)
   rw [← key (one_pos.trans_le hζ), ← key (one_pos.trans_le hζ')]
@@ -148,9 +148,9 @@ theorem prospect_complete_numbers {ξ ζ r η ω κ ξ' ζ' r' η' ω' κ' : ℝ
     (hr : 0 ≤ r) (hη : 0 < η) (hω : 0 < ω) (hκ : 0 < κ) (hξ' : 0 < ξ') (hζ' : 1 ≤ ζ')
     (hr' : 0 ≤ r') (hη' : 0 < η') (hω' : 0 < ω') (hκ' : 0 < κ')
     (h : ∀ m, IsPeople m →
-      peoplePower ξ (prospectPower ζ r) m = peoplePower ξ' (prospectPower ζ' r') m)
+      groupPower ξ (prospectPower ζ r) m = groupPower ξ' (prospectPower ζ' r') m)
     (h' : ∀ (p : ℝ) (lam : Meas ℝ (ℝ × ℝ)), IsMoveLaw lam →
-      lowRuleUnit η κ (discExp ω) p lam = lowRuleUnit η' κ' (discExp ω') p lam) :
+      lowRuleUnit η κ (expFactor ω) p lam = lowRuleUnit η' κ' (expFactor ω') p lam) :
     (ξ = ξ' ∧ ζ = ζ' ∧ r = r') ∧ η = η' ∧ ω = ω' ∧ κ = κ' :=
   ⟨prospect_people_numbers hξ hζ hr hξ' hζ' hr' h,
     lowRuleUnit_numbers hη hω hκ hη' hω' hκ' (h' 0)⟩

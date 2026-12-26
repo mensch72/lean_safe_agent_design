@@ -109,7 +109,7 @@ noncomputable def avoidGoals (Ω : Type) [Fintype Ω] : Goals Ω where
 * `Ω`: the outcomes, finitely many
 
 The result is the conjunction of the two properties. -/
-theorem avoidGoals_ok (Ω : Type) [Fintype Ω] : (avoidGoals Ω).Ok ∧ (avoidGoals Ω).Stays := by
+theorem avoidGoals_ok (Ω : Type) [Fintype Ω] : (avoidGoals Ω).Ok ∧ (avoidGoals Ω).HasSure := by
   refine ⟨⟨fun _ => one_pos, fun g ω => ?_⟩, ⟨none, fun _ => rfl⟩⟩
   cases g with
   | none => exact ⟨zero_le_one, le_rfl⟩

@@ -102,17 +102,17 @@ theorem VL_start (p : Sit Bool Place → Bool → ℝ) (up : Sit Bool Place) :
   rw [m, Fintype.sum_bool] at h
   have q1 : Meas.expect ((data.base.model true).moveLawOf (0 : Fin 3) true) (fun m =>
       (2 : ℝ) ^ (-(data.par.η * data.P p s)) * stayExp data.par.ωr m.1 +
-        discExp data.par.ωr m.1 * data.VL p ((⟨true, m.2⟩ : Σ i, Place i) :: up)) =
+        expFactor data.par.ωr m.1 * data.VL p ((⟨true, m.2⟩ : Σ i, Place i) :: up)) =
       (2 : ℝ) ^ (-(2 * data.P p s)) * stayExp 1 (Real.log 2) +
-        discExp 1 (Real.log 2) * data.VL p ((⟨true, (1 : Fin 3)⟩ : Σ i, Place i) :: up) :=
+        expFactor 1 (Real.log 2) * data.VL p ((⟨true, (1 : Fin 3)⟩ : Σ i, Place i) :: up) :=
     Meas.expect_pure (Real.log 2, (1 : Fin 3)) _
   have q2 : Meas.expect ((data.base.model true).moveLawOf (0 : Fin 3) false) (fun m =>
       (2 : ℝ) ^ (-(data.par.η * data.P p s)) * stayExp data.par.ωr m.1 +
-        discExp data.par.ωr m.1 * data.VL p ((⟨true, m.2⟩ : Σ i, Place i) :: up)) =
+        expFactor data.par.ωr m.1 * data.VL p ((⟨true, m.2⟩ : Σ i, Place i) :: up)) =
       (2 : ℝ) ^ (-(2 * data.P p s)) * stayExp 1 0 +
-        discExp 1 0 * data.VL p ((⟨true, (2 : Fin 3)⟩ : Σ i, Place i) :: up) :=
+        expFactor 1 0 * data.VL p ((⟨true, (2 : Fin 3)⟩ : Σ i, Place i) :: up) :=
     Meas.expect_pure ((0 : ℝ), (2 : Fin 3)) _
-  have d0 : discExp 1 0 = 1 := by rw [discExp, mul_zero, neg_zero, Real.exp_zero]
+  have d0 : expFactor 1 0 = 1 := by rw [expFactor, mul_zero, neg_zero, Real.exp_zero]
   rw [q1, q2, hw, stayExp, stayExp, disc_log, d0, VL_end p (e := 1) (by decide) up true,
     VL_end p (e := 2) (by decide) up true, ite_eq_left rfl, ite_eq_right (by decide)] at h
   refine h.trans ?_
@@ -276,15 +276,15 @@ theorem assist_eq (p : Sit Bool Place → Bool → ℝ) (up : Sit Bool Place) :
       assistData.assist p ((⟨true, (0 : Fin 3)⟩ : Σ i, Place i) :: up) false = 0 := by
   have h : ∀ e : Fin 3, e ≠ 0 → assistData.utility () p ((⟨true, e⟩ : Σ i, Place i) :: up) =
       if e = 1 then 1 else 0 := fun e he => back_end _ _ p he (fun _ _ => rfl) up true
-  have d0 : discExp 1 0 = 1 := by rw [discExp, mul_zero, neg_zero, Real.exp_zero]
+  have d0 : expFactor 1 0 = 1 := by rw [expFactor, mul_zero, neg_zero, Real.exp_zero]
   constructor
   · refine (Fintype.sum_unique _).trans ((one_mul _).trans ?_)
     refine (Meas.expect_pure (Real.log 2, (1 : Fin 3)) _).trans ?_
-    show discExp 1 (Real.log 2) * (0 + assistData.utility () p _) = _
+    show expFactor 1 (Real.log 2) * (0 + assistData.utility () p _) = _
     rw [h 1 (by decide), disc_log, ite_eq_left rfl, zero_add, mul_one]
   · refine (Fintype.sum_unique _).trans ((one_mul _).trans ?_)
     refine (Meas.expect_pure ((0 : ℝ), (2 : Fin 3)) _).trans ?_
-    show discExp 1 0 * (0 + assistData.utility () p _) = _
+    show expFactor 1 0 * (0 + assistData.utility () p _) = _
     rw [h 2 (by decide), d0, ite_eq_right (by decide), zero_add, mul_zero]
 
 /-- **The long way serves the present goal** with the discounted chance 1/2.
@@ -297,7 +297,7 @@ theorem reach_long (p : Sit Bool Place → Bool → ℝ) (up : Sit Bool Place) :
     assistData.reach p ((⟨true, (0 : Fin 3)⟩ : Σ i, Place i) :: up) true = 1 / 2 := by
   have h : assistData.attain () p ((⟨true, (1 : Fin 3)⟩ : Σ i, Place i) :: up) = 1 :=
     back_end _ _ p (by decide) (fun _ _ => rfl) up true
-  exact (congrArg₂ (· * ·) ((Meas.expect_pure (Real.log 2) (discExp 1)).trans disc_log) h).trans
+  exact (congrArg₂ (· * ·) ((Meas.expect_pure (Real.log 2) (expFactor 1)).trans disc_log) h).trans
     (mul_one _)
 
 /-! ### The hypotheses are met -/

@@ -296,7 +296,7 @@ theorem endCount_ne_top_iff_time (hm : 0 < m) (ζ : ℝ) {p₀ ω t : ℝ} (hp :
   have hm' : (0 : ℝ) < m := Nat.cast_pos.2 hm
   have e : ratio m (RandTime.sure t) ζ p₀ ω p₀ = Real.exp (Real.log m - ζ * (ω * t)) := by
     rw [ratio, termReal, RandTime.disc_sure ω ht, div_self hp.ne', Real.one_rpow, one_mul,
-      discExp, ← Real.exp_mul, Real.exp_sub, Real.exp_log hm', div_eq_mul_inv, ← Real.exp_neg]
+      expFactor, ← Real.exp_mul, Real.exp_sub, Real.exp_log hm', div_eq_mul_inv, ← Real.exp_neg]
     congr 2
     ring
   rw [endCount_ne_top_iff m hp ar _ ζ hp.le hω, e, Real.exp_lt_one_iff, sub_neg]

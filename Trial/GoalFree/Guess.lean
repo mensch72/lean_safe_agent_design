@@ -37,7 +37,7 @@ variable {Ω G : Type} [Fintype Ω] [Fintype G]
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hp`, `h0`, `h1`: `M.Ok`; `GoalFree.IsLaw p`; `∀ (y : Ω) (i : M.Opt), 0 ≤ q y i`; `∀ (y :
+* `hM`, `hp`, `h0`, `h1`: `M.Ok`; `IsLaw p`; `∀ (y : Ω) (i : M.Opt), 0 ≤ q y i`; `∀ (y :
   Ω), ∑ i, q y i ≤ 1`
 * `hc`: `∀ (i : M.Opt) (y : Ω), p i ≠ 0 → M.law i y ≠ 0 → q y i ≠ 0`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
@@ -96,7 +96,7 @@ theorem le_info {M : Menu Ω} (hM : M.Ok) {p : M.Opt → ℝ} (hp : IsLaw p) {q 
 
 * `Ω`: the outcomes, finitely many (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hw`, `hv`, `h0`, `h1`: `GoalFree.IsLaw w`; `∀ (y : Ω), 0 < v y`; `∀ (y : Ω), 0 ≤ q y`; `∑ y, q y
+* `hw`, `hv`, `h0`, `h1`: `IsLaw w`; `∀ (y : Ω), 0 < v y`; `∀ (y : Ω), 0 ≤ q y`; `∑ y, q y
   ≤ 1`
 * `hc`: `∀ (y : Ω), w y ≠ 0 → q y ≠ 0`
 * `w`: the law of the outcome (implicit), with `hw`: a probability law
@@ -126,7 +126,7 @@ theorem le_relEnt_of_guess {w v q : Ω → ℝ} (hw : IsLaw w) (hv : ∀ y, 0 < 
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
-* `hM`, `hp`, `hκ`: `M.Ok`; `GoalFree.IsLaw p`; `Pool.IsChannel κ`
+* `hM`, `hp`, `hκ`: `M.Ok`; `IsLaw p`; `Pool.IsChannel κ`
 * `Ω'`: the new outcomes (implicit)
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `p`: the chance of each plan (implicit), with `hp`: a probability law
@@ -311,7 +311,7 @@ theorem sum_aim_logb [DecidableEq G] (hN : 2 ≤ Fintype.card G) {x : ℝ} (h0 :
 
 * `G`: the things (implicit)
 * `[Fintype G]`: `G` is finite
-* `hw`, `h`, `hy`: `GoalFree.IsLaw w`; `w g = 1`; `y ≠ g`
+* `hw`, `h`, `hy`: `IsLaw w`; `w g = 1`; `y ≠ g`
 * `w`: the law (implicit), with `hw`: a probability law
 * `g`, `y`: the two things (implicit), with `h`: `g` is certain, `hy`: `y` is another one
 
@@ -339,7 +339,7 @@ about the thing drawn, with Fano's function `f`.
 
 * `G`: the things (implicit)
 * `[Fintype G]`, `[Nonempty G]`: `G` is finite; `G` is not empty
-* `hW`, `h`, `hx`: `∀ (g : G), GoalFree.IsLaw (W g)`; `1 - (∑ g, W g g) / ↑(Fintype.card G) ≤ x`; `x
+* `hW`, `h`, `hx`: `∀ (g : G), IsLaw (W g)`; `1 - (∑ g, W g g) / ↑(Fintype.card G) ≤ x`; `x
   ≤ 1 - 1 / ↑(Fintype.card G)`
 * `W`: the law of the report for each thing (implicit), with `hW`: probability laws
 * `hN`: there are at least two things

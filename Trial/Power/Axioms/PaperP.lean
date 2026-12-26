@@ -379,7 +379,7 @@ theorem paperC_addHuman (γh : ℝ) (M : RoundModel n St Ar Ah Γ ℝ) (menu : S
     (paperC γh).val (M.addHuman menu goals' target' cond' joint') πr h.castSucc (Sum.inl g) s
       = (paperC γh).val M πr h g s := by
   rw [paperC_val, paperC_val, ← FinDist.expect_toFinsupp, ← FinDist.expect_toFinsupp]
-  exact congrArg (fun μ => Meas.expect μ fun rest => hitValue γh (M.target g) (s :: rest))
+  exact congrArg (fun μ => Meas.expect μ fun rest => limitIHit γh (M.target g) (s :: rest))
     (RoundModel.addHuman_restLaw_cond M menu goals' target' cond' joint' hK πr h hg s)
 
 /-- **adding a bystander keeps the EMPO paper's individual power of every old human**
@@ -649,8 +649,8 @@ theorem paperP_paperC_twoStateB (γh : ℝ) (h : Fin 1) :
     (paperC γh).val (twoStateB ℝ) unitPolicy h .sOnly .s = 1 ∧
       (paperC γh).val (twoStateB ℝ) unitPolicy h .tOnly .s = γh := by
   simp only [paperC_val, twoStateModel_restLaw, FinDist.expect_pure]
-  refine ⟨hitValue_cons_of_true rfl _, ?_⟩
-  rw [hitValue_cons_of_false rfl, hitValue_cons_of_true rfl, mul_one]
+  refine ⟨limitIHit_cons_true _ rfl _, ?_⟩
+  rw [limitIHit_cons_false _ rfl, limitIHit_cons_true _ rfl, mul_one]
 
 /-- **the EMPO paper's aggregate on the model `B` at `s`**, one human counted: `ξ ld(1 + γ_h^ζ)`
 (`P = ξ I` for one human, and `I = ld(1^ζ + γ_h^ζ)`).
@@ -689,12 +689,12 @@ theorem paperP_paperC_twoStateB_prod (γh : ℝ) (h : Fin 1) :
       (paperC γh).val ((twoStateB ℝ).prod (twoStateB ℝ))
         (RoundModel.prodPolicy unitPolicy unitPolicy) h (.tOnly, .tOnly) (.s, .s) = γh := by
   simp only [paperC_val, twoStateModel_prod_restLaw, FinDist.expect_pure]
-  refine ⟨hitValue_cons_of_true rfl _, ?_, ?_, ?_⟩
-  · rw [hitValue_cons_of_false rfl, hitValue_cons_of_false rfl, hitValue_nil, mul_zero,
+  refine ⟨limitIHit_cons_true _ rfl _, ?_, ?_, ?_⟩
+  · rw [limitIHit_cons_false _ rfl, limitIHit_cons_false _ rfl, limitIHit_nil, mul_zero,
       mul_zero]
-  · rw [hitValue_cons_of_false rfl, hitValue_cons_of_false rfl, hitValue_nil, mul_zero,
+  · rw [limitIHit_cons_false _ rfl, limitIHit_cons_false _ rfl, limitIHit_nil, mul_zero,
       mul_zero]
-  · rw [hitValue_cons_of_false rfl, hitValue_cons_of_true rfl, mul_one]
+  · rw [limitIHit_cons_false _ rfl, limitIHit_cons_true _ rfl, mul_one]
 
 /-- **the EMPO paper's aggregate on `B × B` at `(s, s)`**, one human counted: again
 `ξ ld(1 + γ_h^ζ)`, as the two mixed pair goals have the capability 0 and `0^ζ = 0`.

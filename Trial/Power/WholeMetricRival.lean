@@ -294,7 +294,7 @@ end Rival
 
 The result is `c^ζ`. -/
 theorem capRead_now (ζ ω c : ℝ) : capRead ζ ω (c • Meas.pure 0) = c ^ ζ := by
-  rw [capRead_sure, discExp_zero, mul_one]
+  rw [capRead_sure, expFactor_zero, mul_one]
 
 /-- the note's reading of a sure landing at once.
 
@@ -302,7 +302,7 @@ theorem capRead_now (ζ ω c : ℝ) : capRead ζ ω (c • Meas.pure 0) = c ^ ζ
 
 The result is 1. -/
 theorem capRead_pure (ζ ω : ℝ) : capRead ζ ω (Meas.pure 0) = 1 := by
-  rw [capRead, Meas.expect_pure, discExp_zero, Real.one_rpow]
+  rw [capRead, Meas.expect_pure, expFactor_zero, Real.one_rpow]
 
 /-- **A member of the family that fails one axiom on some data is a rival.**
 
@@ -374,15 +374,15 @@ not 0: only "likelier" needs a positive one.
 The result is the condition. -/
 theorem famCond_timeless {ζ : ℝ} (hζ : ζ ≠ 0) (a : CountAxiom) (ha : a = .likelier → 0 < ζ) :
     FamCond id id (1 - ζ) (1 - ζ) (capRead ζ 0) a := by
-  have hcap : ∀ μ, IsWaitLaw μ → 0 ≤ Meas.expect μ (discExp 0) := fun μ h =>
+  have hcap : ∀ μ, IsWaitLaw μ → 0 ≤ Meas.expect μ (expFactor 0) := fun μ h =>
     Meas.expect_nonneg h.sub.1 fun d _ => (Real.exp_pos _).le
-  have hone : ∀ d : ℝ, discExp 0 d = 1 := fun d => by
-    rw [discExp, zero_mul, neg_zero, Real.exp_zero]
+  have hone : ∀ d : ℝ, expFactor 0 d = 1 := fun d => by
+    rw [expFactor, zero_mul, neg_zero, Real.exp_zero]
   refine famCond_reading (fun _ μ ν hμ hν => ?_) (fun _ p d d' _ _ => ?_)
     (fun _ => ⟨1, 1, one_pos, one_pos, le_rfl, ?_⟩) (fun _ μ μ' ν h1 h2 _ _ e => ?_)
     (fun h => famCond_note (ha h) .likelier (by simp)) (fun _ => capRead_pure ζ 0)
     fun _ μ r hμ hr => ?_
-  · rw [capRead, expect_waitConv (discExp_add 0), Real.mul_rpow (hcap μ hμ) (hcap ν hν)]
+  · rw [capRead, expect_waitConv (expFactor_add 0), Real.mul_rpow (hcap μ hμ) (hcap ν hν)]
     rfl
   · rw [capRead_sure, capRead_sure, hone, hone]
   · rw [capRead_now, Real.one_rpow, capRead, Meas.expect_pure, hone, Real.one_rpow]
@@ -517,12 +517,13 @@ theorem exists_countRival [Nonempty A] [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀
   | exchange =>
     refine ⟨_, _, _, _, _, _, _, countRival_of_except hp (except_exchange A) (ζ := 2) two_ne_zero ?_
       fun c _ => ?_⟩
-    · show Meas.mass (Meas.pure 0 : Meas ℝ ℝ) * Meas.expect (Meas.pure 0 : Meas ℝ ℝ) (discExp 1) = 1
-      rw [Meas.mass_pure, Meas.expect_pure, discExp_zero, one_mul]
+    · show Meas.mass (Meas.pure 0 : Meas ℝ ℝ) *
+        Meas.expect (Meas.pure 0 : Meas ℝ ℝ) (expFactor 1) = 1
+      rw [Meas.mass_pure, Meas.expect_pure, expFactor_zero, one_mul]
     · show Meas.mass (c • Meas.pure 0 : Meas ℝ ℝ) *
-        Meas.expect (c • Meas.pure 0) (discExp 1) = c ^ (2 : ℝ)
-      rw [mass_smul, Meas.mass_pure, Meas.expect_smul, Meas.expect_pure, discExp_zero, smul_eq_mul,
-        mul_one, Real.rpow_two, sq]
+        Meas.expect (c • Meas.pure 0) (expFactor 1) = c ^ (2 : ℝ)
+      rw [mass_smul, Meas.mass_pure, Meas.expect_smul, Meas.expect_pure, expFactor_zero,
+        smul_eq_mul, mul_one, Real.rpow_two, sq]
 
 end WholeMetric
 

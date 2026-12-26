@@ -8,11 +8,11 @@ the count `V_h` and the power `I_h` of each player, the power `P` of all players
 power `L`.
 
 * **`metricAxioms_iff`**: a power metric meets the axioms if and only if there are numbers `ζ > 0`,
-  `ω_H ≥ 0`, `ξ > 0`, `η > 0`, `ω_r > 0` such that on every hierarchy of the class its four values are
-  those of the published note: `V = metricV`, `I = metricI`, `P = metricP`, and `L` is the solution
-  of the note's equation with the weight `1 − e^(−ω_r d)` of a stay.
-* **`metricAxiomsUnit_iff`**: with (L5′) for (L5) the weight of a stay is `κ (1 − e^(−ω_r d))` with one
-  more free number `κ > 0`, the unit of `L`.
+  `ω_H ≥ 0`, `ξ > 0`, `η > 0`, `ω_r > 0` such that on every hierarchy of the class its four values
+  are those of the published note: `V = metricV`, `I = metricI`, `P = metricP`, and `L` is the
+  solution of the note's equation with the weight `1 − e^(−ω_r d)` of a stay.
+* **`metricAxiomsUnit_iff`**: with (L5′) for (L5) the weight of a stay is `κ (1 − e^(−ω_r d))` with
+  one more free number `κ > 0`, the unit of `L`.
 * **`noteMetric_axiomsUnit`** and `metricLUnit_note`: the metric of the note, with its weight
   `(1 − e^(−ω_r d))/ω_r` of a stay, is the case `κ = 1/ω_r`.
 
@@ -43,7 +43,7 @@ variable {A Ar : Type}
 The result is the equation for `dataCount`. -/
 theorem dataCount_cons (ζ ω : ℝ) (e : WayDatum) (n : Multiset WayDatum) :
     dataCount ζ ω (e ::ₘ n) =
-      termReal ζ (e.act * e.vol) (Meas.expect e.law (discExp ω)) * e.later + dataCount ζ ω n := by
+      termReal ζ (e.act * e.vol) (Meas.expect e.law (expFactor ω)) * e.later + dataCount ζ ω n := by
   rw [dataCount, dataCount, Multiset.map_cons, Multiset.sum_cons]
   ring
 
@@ -61,8 +61,8 @@ theorem dataCount_zero (ζ ω : ℝ) : dataCount ζ ω 0 = 1 := by
 * `c`: the probability
 
 The result is the expectation of the discount. -/
-theorem expect_gate (ω c : ℝ) : Meas.expect (c • (Meas.pure 0 : Meas ℝ ℝ)) (discExp ω) = c := by
-  rw [Meas.expect_smul, Meas.expect_pure, discExp, mul_zero, neg_zero, Real.exp_zero, smul_eq_mul,
+theorem expect_gate (ω c : ℝ) : Meas.expect (c • (Meas.pure 0 : Meas ℝ ℝ)) (expFactor ω) = c := by
+  rw [Meas.expect_smul, Meas.expect_pure, expFactor, mul_zero, neg_zero, Real.exp_zero, smul_eq_mul,
     mul_one]
 
 /-- the count with one waypoint of volume 1, a gate.
@@ -75,7 +75,7 @@ The result is `dataCount ζ ω {⟨1, 1, c • Meas.pure 0, x⟩} = c ^ ζ * x +
 theorem dataCount_gate (ζ ω c x : ℝ) :
     dataCount ζ ω {⟨1, 1, c • Meas.pure 0, x⟩} = c ^ ζ * x + 1 := by
   rw [← Multiset.cons_zero, dataCount_cons, dataCount_zero]
-  show termReal ζ (1 * 1) (Meas.expect (c • Meas.pure (0 : ℝ)) (discExp ω)) * x + 1 = _
+  show termReal ζ (1 * 1) (Meas.expect (c • Meas.pure (0 : ℝ)) (expFactor ω)) * x + 1 = _
   rw [expect_gate, termReal, mul_one, Real.one_rpow, one_mul]
 
 /-- the count with one waypoint of volume 1 that is reached for sure after the wait `d`.
@@ -86,9 +86,9 @@ theorem dataCount_gate (ζ ω c x : ℝ) :
 
 The result is the equation for `dataCount`. -/
 theorem dataCount_wait (ζ ω d x : ℝ) :
-    dataCount ζ ω {⟨1, 1, Meas.pure d, x⟩} = discExp ω d ^ ζ * x + 1 := by
+    dataCount ζ ω {⟨1, 1, Meas.pure d, x⟩} = expFactor ω d ^ ζ * x + 1 := by
   rw [← Multiset.cons_zero, dataCount_cons, dataCount_zero]
-  show termReal ζ (1 * 1) (Meas.expect (Meas.pure d) (discExp ω)) * x + 1 = _
+  show termReal ζ (1 * 1) (Meas.expect (Meas.pure d) (expFactor ω)) * x + 1 = _
   rw [Meas.expect_pure, termReal, mul_one, Real.one_rpow, one_mul]
 
 /-- a sure step is a gate that opens with the probability 1.
@@ -179,7 +179,8 @@ theorem par_eq [Nonempty Ar] {M : HierMetric A Ar} {p₀ : ℝ} (hacross : Axiom
     · rw [Multiset.mem_singleton.1 he]
       exact ⟨Or.inl rfl, one_pos, WholeCount.isWaitLaw_pure zero_le_one, le_rfl⟩
     · rw [Multiset.mem_singleton.1 he]
-      exact ⟨Or.inl rfl, one_pos, WholeCount.isWaitLaw_sure le_rfl (by norm_num) (by norm_num), le_rfl⟩
+      exact ⟨Or.inl rfl, one_pos, WholeCount.isWaitLaw_sure le_rfl (by norm_num) (by norm_num),
+        le_rfl⟩
   obtain ⟨X, Hy, Vbar, s, hC, hs⟩ := exists_fan_note (Ar := Ar) H m (h0 ▸ hp) l hl
   obtain ⟨X', Hy', Vbar', s', hC', hs'⟩ := exists_fan_note (Ar := Ar) H' m' (h0' ▸ hp) l hl
   obtain ⟨h⟩ := ‹Nonempty H›
@@ -201,7 +202,7 @@ theorem par_eq [Nonempty Ar] {M : HierMetric A Ar} {p₀ : ℝ} (hacross : Axiom
     exact mul_right_cancel₀ (Real.log_neg (by norm_num) (by norm_num)).ne e
   refine ⟨hζe, ?_⟩
   have e := key false
-  simp only [l, Bool.cond_false, dataCount_wait, mul_one, discExp] at e
+  simp only [l, Bool.cond_false, dataCount_wait, mul_one, expFactor] at e
   have e2 : Real.exp (-m.ωH) ^ m.ζ = Real.exp (-m'.ωH) ^ m.ζ := by
     rw [← hζe] at e
     linarith
@@ -211,8 +212,8 @@ theorem par_eq [Nonempty Ar] {M : HierMetric A Ar} {p₀ : ℝ} (hacross : Axiom
 
 /-! ### The power of one player -/
 
-/-- **The bit and the zero give the logarithm**: if the count of a metric is the note's, and the power
-of a player meets the three axioms, then `I_h = (1/ζ) log₂ V_h`.
+/-- **The bit and the zero give the logarithm**: if the count of a metric is the note's, and the
+power of a player meets the three axioms, then `I_h = (1/ζ) log₂ V_h`.
 
 * `[Fintype H]`: `H` is finite
 * `A`, `Ar`: the actions (implicit)
@@ -235,15 +236,18 @@ theorem power_eq [Nonempty Ar] {M : HierMetric A Ar} {m : MetricPar} (hp : 0 < m
     M.I H ι St Hy Vbar h s = Hy.metricI m Vbar h s := by
   have : Nonempty H := ⟨h⟩
   obtain ⟨x, hxe⟩ : ∃ x, Hy.metricV m Vbar h s = x := ⟨_, rfl⟩
-  have hx : 1 ≤ x := hxe ▸ Hierarchy.one_le_metricV hC.timed.lawful hC.timed.sound hp.le hC.one_le h s
+  have hx : 1 ≤ x :=
+    hxe ▸ Hierarchy.one_le_metricV hC.timed.lawful hC.timed.sound hp.le hC.one_le h s
   have hx0 : 0 < x := one_pos.trans_le hx
   -- a gate whose count is `x`
-  obtain ⟨y, hy1, hyx⟩ : ∃ y : ℝ, 1 ≤ y ∧ x - 1 ≤ y := ⟨max 1 (x - 1), le_max_left _ _, le_max_right _ _⟩
+  obtain ⟨y, hy1, hyx⟩ : ∃ y : ℝ, 1 ≤ y ∧ x - 1 ≤ y := ⟨max 1 (x - 1), le_max_left _ _,
+    le_max_right _ _⟩
   have hy0 : 0 < y := one_pos.trans_le hy1
   have hr0 : 0 ≤ (x - 1) / y := div_nonneg (by linarith) hy0.le
   have hr1 : (x - 1) / y ≤ 1 := (div_le_one hy0).2 hyx
   have hc1 : (((x - 1) / y) ^ (1 / m.ζ)) ^ m.ζ * y + 1 = x := by
-    rw [← Real.rpow_mul hr0, one_div, inv_mul_cancel₀ hζ.ne', Real.rpow_one, div_mul_cancel₀ _ hy0.ne']
+    rw [← Real.rpow_mul hr0, one_div, inv_mul_cancel₀ hζ.ne', Real.rpow_one,
+      div_mul_cancel₀ _ hy0.ne']
     ring
   -- a gate to `x` that counts as much as a sure step to the end of the play
   have hc2 : (x ^ (-(1 / m.ζ))) ^ m.ζ * x + 1 = 1 + 1 := by
@@ -337,8 +341,8 @@ theorem note_bits {H ι : Type} {St : ι → Type} {Hy : Hierarchy ℝ ℝ H A A
 
 /-! ### Long-term power -/
 
-/-- **A function that follows the rule of the note is the solution of its equation**, with a constant
-`c` added to the present power, that is, with the unit `κ = 2^(−η c)`.
+/-- **A function that follows the rule of the note is the solution of its equation**, with a
+constant `c` added to the present power, that is, with the unit `κ = 2^(−η c)`.
 
 * `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `H`, `ι`, `St`, `Hy`: as in `Hierarchy` (implicit)
@@ -354,16 +358,17 @@ The result is the formula for `v s`. -/
 theorem long_eq {H ι : Type} {St : ι → Type} {Hy : Hierarchy ℝ ℝ H A Ar ι St} (hT : Hy.Timed)
     {η ω c : ℝ} (hη : 0 < η) (hω : 0 < ω) {pow Lbar v : Sit ι St → ℝ}
     (he : ∀ s, Hy.IsEdge s → v s = Lbar s)
-    (hs : ∀ s, ¬ Hy.IsEdge s → v s = lowRule η (discExp ω) (pow s + c) (Hy.nextData v s))
+    (hs : ∀ s, ¬ Hy.IsEdge s → v s = lowRule η (expFactor ω) (pow s + c) (Hy.nextData v s))
     (s : Sit ι St) :
     v s = levelL η (Hy.lowCount (fun s => lowOf η (pow s))
-      (fun d => lowOf η c * (1 - discExp ω d)) (discExp ω) (fun s => lowOf η (Lbar s)) s) := by
-  have hr : HasRule (ruleLong (lowRule η (discExp ω)) : HierLong ℝ H A Ar) (lowRule η (discExp ω)) :=
+      (fun d => lowOf η c * (1 - expFactor ω d)) (expFactor ω) (fun s => lowOf η (Lbar s)) s) := by
+  have hr : HasRule (ruleLong (lowRule η (expFactor ω)) : HierLong ℝ H A Ar)
+      (lowRule η (expFactor ω)) :=
     hasRule_ruleLong le_rfl _
-  have ev : v = (ruleLong (lowRule η (discExp ω)) : HierLong ℝ H A Ar) ι St Hy
+  have ev : v = (ruleLong (lowRule η (expFactor ω)) : HierLong ℝ H A Ar) ι St Hy
       (fun s => pow s + c) Lbar :=
     eq_of_rule le_rfl _ hT _ Lbar he hs (hr.edge ι St Hy hT _ Lbar) (hr.step ι St Hy hT _ Lbar)
-  have hd : IsDisc (discExp ω) := isDisc_exp hω
+  have hd : IsDisc (expFactor ω) := isDisc_exp hω
   rw [← levelL_lowOf hη.ne' (v s), ev, hr.lowOf_eq hη.ne' hd hT]
   have e : (fun s => lowOf η (pow s + c)) = fun s => lowOf η c * lowOf η (pow s) :=
     funext fun s => by rw [lowOf_add, mul_comm]
@@ -387,12 +392,12 @@ theorem metricLUnit_rule {H ι : Type} {St : ι → Type} [Fintype H] {Hy : Hier
     (Vbar : H → Sit ι St → ℝ) (Lbar : Sit ι St → ℝ) :
     (∀ s, Hy.IsEdge s → Hy.metricLUnit m κ Vbar Lbar s = Lbar s) ∧
       ∀ s, ¬ Hy.IsEdge s → Hy.metricLUnit m κ Vbar Lbar s =
-        lowRule m.η (discExp m.ωr) (Hy.metricP m Vbar s + levelL m.η κ)
+        lowRule m.η (expFactor m.ωr) (Hy.metricP m Vbar s + levelL m.η κ)
           (Hy.nextData (Hy.metricLUnit m κ Vbar Lbar) s) := by
-  have hr : HasRule (ruleLong (lowRule m.η (discExp m.ωr)) : HierLong ℝ H A Ar)
-      (lowRule m.η (discExp m.ωr)) := hasRule_ruleLong le_rfl _
+  have hr : HasRule (ruleLong (lowRule m.η (expFactor m.ωr)) : HierLong ℝ H A Ar)
+      (lowRule m.η (expFactor m.ωr)) := hasRule_ruleLong le_rfl _
   have ev : Hy.metricLUnit m κ Vbar Lbar =
-      (ruleLong (lowRule m.η (discExp m.ωr)) : HierLong ℝ H A Ar) ι St Hy
+      (ruleLong (lowRule m.η (expFactor m.ωr)) : HierLong ℝ H A Ar) ι St Hy
         (fun s => Hy.metricP m Vbar s + levelL m.η κ) Lbar := funext fun s => by
     rw [long_eq hT hη hω (c := levelL m.η κ) (pow := Hy.metricP m Vbar)
       (hr.edge ι St Hy hT _ Lbar) (hr.step ι St Hy hT _ Lbar) s, lowOf_levelL hη.ne' hκ]
@@ -409,7 +414,7 @@ unit.
 
 The result is `LowAxiomsUnit`. -/
 theorem shiftedRule_axioms {η ω : ℝ} (hη : 0 < η) (hω : 0 < ω) (c : ℝ) :
-    LowAxiomsUnit fun (p : ℝ) (lam : Meas ℝ (ℝ × ℝ)) => lowRule η (discExp ω) (p + c) lam :=
+    LowAxiomsUnit fun (p : ℝ) (lam : Meas ℝ (ℝ × ℝ)) => lowRule η (expFactor ω) (p + c) lam :=
   (lowAxiomsUnit_iff_shift _).2 ⟨c, (lowAxioms_iff_real _).2 ⟨η, ω, hη, hω, fun p lam _ => by
     rw [sub_add_cancel]; rfl⟩⟩
 
@@ -458,8 +463,8 @@ theorem now_values [Nonempty Ar] {M : HierMetric A Ar} {p₀ : ℝ} (hp : 0 < p�
     hC.timed.sound.humans_pos fun h' => Hierarchy.metricI_nonneg hC.timed.lawful hC.timed.sound
       hpm.le hζm hC.one_le h' s), aggOf_profileAt, Hierarchy.metricP, e4]
 
-/-- **The axioms on long-term power give the note's `L`** at the note's `P`, for a rule that meets (L1)
-to (L6) after a constant `c` is taken off the present power.
+/-- **The axioms on long-term power give the note's `L`** at the note's `P`, for a rule that meets
+(L1) to (L6) after a constant `c` is taken off the present power.
 
 * `A`, `Ar`: the actions (implicit)
 * `M`: the metric (implicit)
@@ -468,8 +473,8 @@ to (L6) after a constant `c` is taken off the present power.
 * `hR`: the axioms on the rule
 * `hL`: the long-term power of the metric follows the rule
 
-The result is two numbers `η > 0` and `ω_r > 0` such that for all parameters with these numbers `L` is
-the note's, with the unit `κ = 2^(−η c)`, wherever `P` is the note's. -/
+The result is two numbers `η > 0` and `ω_r > 0` such that for all parameters with these numbers `L`
+is the note's, with the unit `κ = 2^(−η c)`, wherever `P` is the note's. -/
 theorem long_values {M : HierMetric A Ar} {R : MoveRule ℝ} {c : ℝ}
     (hR : LowAxioms fun p lam => R (p - c) lam)
     (hL : ∀ (H : Type) [Fintype H] [Nonempty H] (ι : Type) (St : ι → Type)
@@ -487,7 +492,7 @@ theorem long_values {M : HierMetric A Ar} {R : MoveRule ℝ} {c : ℝ}
   refine ⟨η, ω, hη, hω, fun m e1 e2 H _ _ ι St Hy Vbar hC hP Lbar => funext fun s => ?_⟩
   obtain ⟨he, hs⟩ := hL H ι St Hy Vbar hC Lbar
   have hstep : ∀ s, ¬ Hy.IsEdge s → M.L H ι St Hy Vbar Lbar s =
-      lowRule η (discExp ω) (M.P H ι St Hy Vbar s + c)
+      lowRule η (expFactor ω) (M.P H ι St Hy Vbar s + c)
         (Hy.nextData (M.L H ι St Hy Vbar Lbar) s) := fun s hse => by
     have e3 := e (M.P H ι St Hy Vbar s + c) _
       (hC.timed.isMoveLaw_nextData le_rfl (M.L H ι St Hy Vbar Lbar) hse)
@@ -554,7 +559,7 @@ theorem now_of_values {M : HierMetric A Ar} {m : MetricPar} (hp : 0 < m.p₀) (h
 The result is `AxiomsLong M Low`. -/
 theorem long_of_values {M : HierMetric A Ar} {m : MetricPar} {κ : ℝ} (hη : 0 < m.η)
     (hω : 0 < m.ωr) (hκ : 0 < κ) {Low : MoveRule ℝ → Prop}
-    (hLow : Low fun p lam => lowRule m.η (discExp m.ωr) (p + levelL m.η κ) lam)
+    (hLow : Low fun p lam => lowRule m.η (expFactor m.ωr) (p + levelL m.η κ) lam)
     (hM : ∀ (H : Type) [Fintype H] [Nonempty H] (ι : Type) (St : ι → Type)
       (Hy : Hierarchy ℝ ℝ H A Ar ι St) (Vbar : H → Sit ι St → ℝ), MetricClass ι St Hy Vbar →
         M.P H ι St Hy Vbar = Hy.metricP m Vbar ∧
@@ -571,9 +576,9 @@ on hierarchies of models meets the axioms if and only if there are numbers `ζ >
 `ξ > 0`, `η > 0`, `ω_r > 0` such that, on every hierarchy of the class, for every finite type of
 players,
 
-* `V_h(s) = 1 + ∑ v^(1−ζ) κ(μ)^ζ V_h(s′)` over the waypoints of the player `h` at `s`, where `v` is the
-  weight of the action times the weight of the state in units of `p₀`, and `κ(μ)` is the discounted
-  probability to reach the waypoint when aiming at it (`Hierarchy.metricV`),
+* `V_h(s) = 1 + ∑ v^(1−ζ) κ(μ)^ζ V_h(s′)` over the waypoints of the player `h` at `s`, where `v` is
+  the weight of the action times the weight of the state in units of `p₀`, and `κ(μ)` is the
+  discounted probability to reach the waypoint when aiming at it (`Hierarchy.metricV`),
 * `I_h(s) = (1/ζ) log₂ V_h(s)` (`Hierarchy.metricI`),
 * `P(s) = −(1/ξ) log₂ ∑_h ω_h 2^(−ξ I_h(s))` (`Hierarchy.metricP`),
 * `L(s) = −(1/η) log₂ V(s)` with `V(s) = E[(1 − e^(−ω_r D)) 2^(−η P(s)) + e^(−ω_r D) V(s′)]`
@@ -611,8 +616,8 @@ theorem metricAxioms_iff [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀) (M : HierMet
     rw [levelL, Real.logb_one, mul_zero, add_zero]
     rfl
 
-/-- **The same with a free unit of long-term power.** With (L5′) in place of (L5), a power metric meets
-the axioms if and only if its values are those of `metricAxioms_iff`, but with the weight
+/-- **The same with a free unit of long-term power.** With (L5′) in place of (L5), a power metric
+meets the axioms if and only if its values are those of `metricAxioms_iff`, but with the weight
 `κ (1 − e^(−ω_r D))` of a stay for one more number `κ > 0`.
 
 * `A`, `Ar`: the actions (implicit)
@@ -647,7 +652,8 @@ theorem metricAxiomsUnit_iff [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀) (M : Hie
 
 /-! ### The metric of the published note -/
 
-/-- **The note's `metricL` is the case `κ = 1/ω_r`**, with the powerlessness `2^(−η L̄)` at the edge.
+/-- **The note's `metricL` is the case `κ = 1/ω_r`**, with the powerlessness `2^(−η L̄)` at the
+edge.
 
 * `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `H`, `ι`, `St`: as in `Hierarchy` (implicit)
@@ -662,7 +668,7 @@ theorem metricLUnit_note {H ι : Type} {St : ι → Type} [Fintype H] (Hy : Hier
     (m : MetricPar) (Vbar : H → Sit ι St → ℝ) (Lbar : Sit ι St → ℝ) (s : Sit ι St) :
     Hy.metricLUnit m (1 / m.ωr) Vbar Lbar s =
       Hy.metricL m Vbar (fun s => lowOf m.η (Lbar s)) s := by
-  have e : (fun d => 1 / m.ωr * (1 - discExp m.ωr d)) = stayExp m.ωr := funext fun d => by
+  have e : (fun d => 1 / m.ωr * (1 - expFactor m.ωr d)) = stayExp m.ωr := funext fun d => by
     rw [stayExp]
     ring
   rw [Hierarchy.metricLUnit, e]

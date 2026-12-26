@@ -35,7 +35,7 @@ the length of the wait.
 The result is `q^(ζ−1) ∫ e^(−ζ ω d) dμ(d)`, with `q` the mass of `μ`, the probability of reaching
 the waypoint. -/
 noncomputable def meanRead (ζ ω : ℝ) (μ : Meas ℝ ℝ) : ℝ :=
-  Meas.mass μ ^ (ζ - 1) * Meas.expect μ fun d => discExp ω d ^ ζ
+  Meas.mass μ ^ (ζ - 1) * Meas.expect μ fun d => expFactor ω d ^ ζ
 
 namespace WholeCount
 
@@ -63,7 +63,7 @@ theorem eq_zero_of_mass {μ : Meas ℝ ℝ} (h : IsWaitLaw μ) (h0 : Meas.mass �
 
 The result is `p^ζ e^(−ω d)^ζ`, as for the capability. -/
 theorem meanRead_sure {ζ : ℝ} (hζ : 0 < ζ) (ω : ℝ) {p : ℝ} (hp : 0 ≤ p) (d : ℝ) :
-    meanRead ζ ω (p • Meas.pure d) = p ^ ζ * discExp ω d ^ ζ := by
+    meanRead ζ ω (p • Meas.pure d) = p ^ ζ * expFactor ω d ^ ζ := by
   rw [meanRead, mass_smul, Meas.mass_pure, mul_one, Meas.expect_smul, Meas.expect_pure,
     smul_eq_mul, ← mul_assoc]
   rcases hp.eq_or_lt with rfl | hp
@@ -108,17 +108,18 @@ theorem famBase_mean (ζ ω : ℝ) : FamBase id id (meanRead ζ ω) :=
 The result is `FamCond` for `a`. -/
 theorem famCond_mean {ζ ω : ℝ} (hζ : 0 < ζ) (hω : 0 ≤ ω) {a : CountAxiom} (ha : a ≠ .exchange) :
     FamCond id id (1 - ζ) (1 - ζ) (meanRead ζ ω) a := by
-  have hd0 : ∀ d, 0 < discExp ω d := fun d => Real.exp_pos _
+  have hd0 : ∀ d, 0 < expFactor ω d := fun d => Real.exp_pos _
   have hm : ∀ μ, IsWaitLaw μ → 0 ≤ Meas.mass μ := fun μ h =>
     Finset.sum_nonneg fun x _ => (Meas.nonNeg_iff μ).1 h.sub.1 x
-  have h1 : ∀ d, meanRead ζ ω (Meas.pure d) = discExp ω d ^ ζ := fun d => by
+  have h1 : ∀ d, meanRead ζ ω (Meas.pure d) = expFactor ω d ^ ζ := fun d => by
     simpa using meanRead_sure hζ ω zero_le_one d
   refine famCond_reading (fun _ μ ν hμ hν => ?_) (fun _ p d d' hw hd => ?_)
-    (fun _ => ⟨1, discExp ω 1, one_pos, hd0 1, discExp_le_one hω zero_le_one, ?_⟩)
-    (fun h => absurd h ha) (fun _ p p' hp h => ?_) (fun _ => by rw [h1, discExp_zero,
+    (fun _ => ⟨1, expFactor ω 1, one_pos, hd0 1, expFactor_le_one hω zero_le_one, ?_⟩)
+    (fun h => absurd h ha) (fun _ p p' hp h => ?_) (fun _ => by rw [h1, expFactor_zero,
       Real.one_rpow]) fun _ μ r hμ hr => ?_
-  · have e : ∀ d e : ℝ, discExp ω (d + e) ^ ζ = discExp ω d ^ ζ * discExp ω e ^ ζ := fun d e => by
-      rw [discExp_add, Real.mul_rpow (hd0 d).le (hd0 e).le]
+  · have e : ∀ d e : ℝ, expFactor ω (d + e) ^ ζ = expFactor ω d ^ ζ * expFactor ω e ^ ζ :=
+      fun d e => by
+      rw [expFactor_add, Real.mul_rpow (hd0 d).le (hd0 e).le]
     rw [meanRead, meanRead, meanRead, expect_waitConv e, Meas.mass_eq_expect,
       expect_waitConv (f := fun _ => 1) (fun _ _ => (one_mul _).symm), ← Meas.mass_eq_expect,
       ← Meas.mass_eq_expect, Real.mul_rpow (hm μ hμ) (hm ν hν)]
@@ -127,9 +128,9 @@ theorem famCond_mean {ζ ω : ℝ} (hζ : 0 < ζ) (hω : 0 ≤ ω) {a : CountAxi
     rw [meanRead_sure hζ ω hp, meanRead_sure hζ ω hp]
     refine mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (hd0 _).le ?_ hζ.le) (Real.rpow_nonneg hp _)
     exact Real.exp_le_exp.2 (neg_le_neg (mul_le_mul_of_nonneg_left hd hω))
-  · rw [meanRead_sure hζ ω (hd0 1).le, h1, discExp_zero, Real.one_rpow, mul_one]
+  · rw [meanRead_sure hζ ω (hd0 1).le, h1, expFactor_zero, Real.one_rpow, mul_one]
   · show meanRead ζ ω _ < meanRead ζ ω _
-    rw [meanRead_sure hζ ω hp, meanRead_sure hζ ω (hp.trans h.le), discExp_zero, Real.one_rpow,
+    rw [meanRead_sure hζ ω hp, meanRead_sure hζ ω (hp.trans h.le), expFactor_zero, Real.one_rpow,
       mul_one, mul_one]
     exact Real.rpow_lt_rpow hp h hζ
   · show meanRead ζ ω (r • μ) = r ^ (1 - (1 - ζ)) * meanRead ζ ω μ
@@ -401,11 +402,11 @@ theorem mass_even : Meas.mass evenWait = 1 := by
 /-- a rate with `e^(−ω) = 1` is 0.
 
 * `ω`: the rate (implicit)
-* `h`: `discExp ω 1 = 1`
+* `h`: `expFactor ω 1 = 1`
 
 The result is `ω = 0`. -/
-theorem rate_eq_zero {ω : ℝ} (h : discExp ω 1 = 1) : ω = 0 := by
-  rw [discExp, mul_one, Real.exp_eq_one_iff] at h
+theorem rate_eq_zero {ω : ℝ} (h : expFactor ω 1 = 1) : ω = 0 := by
+  rw [expFactor, mul_one, Real.exp_eq_one_iff] at h
   exact neg_eq_zero.1 h
 
 /-- **The capability and the mean over the wait** are the same reading exactly if `ζ = 1` or there
@@ -420,13 +421,13 @@ theorem capRead_eq_meanRead_iff {ζ ω : ℝ} (hζ : 0 < ζ) :
   constructor
   · intro h
     have h1 := h _ isWaitLaw_even
-    rw [capRead, meanRead, expect_even, expect_even, mass_even, discExp_zero, Real.one_rpow,
+    rw [capRead, meanRead, expect_even, expect_even, mass_even, expFactor_zero, Real.one_rpow,
       Real.one_rpow, one_mul] at h1
     exact (one_or_one_of_half hζ (Real.exp_pos _) h1).imp_right rate_eq_zero
   · rintro (rfl | rfl) μ hμ
     · rw [capRead, meanRead, sub_self, Real.rpow_zero, one_mul, Real.rpow_one]
       exact Meas.expect_congr fun d _ => (Real.rpow_one _).symm
-    · have e : ∀ d, discExp 0 d = 1 := fun d => by simp [discExp]
+    · have e : ∀ d, expFactor 0 d = 1 := fun d => by simp [expFactor]
       have hq : 0 ≤ Meas.mass μ :=
         Finset.sum_nonneg fun x _ => (Meas.nonNeg_iff μ).1 hμ.sub.1 x
       rw [capRead, meanRead, congrArg (Meas.expect μ) (funext e), ← Meas.mass_eq_expect]
@@ -472,10 +473,10 @@ theorem countAxioms_mean_iff (h𝒟 : 𝒟.Rich) (hp : 0 < p₀) (F : HierCount 
       exact localCount_reads h𝒟 m.p₀ _ ι St Hy h _ ⟨Vbar, hD, rfl⟩ s D hs
     have h := hmean.onData h𝒟 hp r h₀ hΦ hF.edge (ψ := fun _ => 1) (fun _ => one_pos) ⟨1, 1, 0, 1⟩
       evenWait 0 (lawDatum_fits isWaitLaw_even) forall_none
-    have hd0 : ∀ d, 0 < discExp m.ωH d := fun d => Real.exp_pos _
+    have hd0 : ∀ d, 0 < expFactor m.ωH d := fun d => Real.exp_pos _
     simp only [dataCount, Multiset.map_cons, Multiset.map_zero, Multiset.sum_cons,
       Multiset.sum_zero, mass_even, one_smul, Meas.expect_pure, termReal, one_mul, mul_one,
-      Real.one_rpow, add_zero, expect_even, discExp_zero] at h
+      Real.one_rpow, add_zero, expect_even, expFactor_zero] at h
     exact (one_or_one_of_half hζ (hd0 1) (by linarith)).imp_right rate_eq_zero
   · rintro ⟨m, hζ, hω, rfl, h1, hV⟩
     have hF : CountAxioms F m.p₀ 𝒟 := (countAxioms_iff h𝒟 hp F).2 ⟨m, hζ, hω, rfl, hV⟩

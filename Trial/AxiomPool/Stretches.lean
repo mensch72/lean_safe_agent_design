@@ -51,7 +51,7 @@ def duration (l : List (ℝ × S)) : ℝ := (l.map Prod.fst).sum
 * `r`: the rate; `t`, `d`: the start and the duration
 
 The result is `e^(−r t) (1 − e^(−r d))`. -/
-noncomputable def discLength (r t d : ℝ) : ℝ := discExp r t * (1 - discExp r d)
+noncomputable def discLength (r t d : ℝ) : ℝ := expFactor r t * (1 - expFactor r d)
 
 /-- **Two stays of the same length may be exchanged**: if what happens during two stays changes
 places, the value stays.
@@ -80,14 +80,14 @@ def AxiomExchangeTimes (len : ℝ → ℝ → ℝ) (L : LongMetric) : Prop := �
 The result: a number for the stays, plus the total of what follows, discounted by the duration of
 the stays. -/
 theorem total_after (r κ : ℝ) (y : S → ℝ) (l : List (ℝ × S)) : ∃ a, ∀ c : Course S,
-    (after l c).total r κ y = a + discExp r (duration l) * c.total r κ y := by
+    (after l c).total r κ y = a + expFactor r (duration l) * c.total r κ y := by
   induction l with
-  | nil => exact ⟨0, fun c => by simp [after, duration, discExp]⟩
+  | nil => exact ⟨0, fun c => by simp [after, duration, expFactor]⟩
   | cons q l ih =>
     obtain ⟨a, ha⟩ := ih
-    refine ⟨κ * (1 - discExp r q.1) * y q.2 + discExp r q.1 * a, fun c => ?_⟩
-    have e : discExp r (duration (q :: l)) = discExp r q.1 * discExp r (duration l) := by
-      simp only [duration, List.map_cons, List.sum_cons, discExp]
+    refine ⟨κ * (1 - expFactor r q.1) * y q.2 + expFactor r q.1 * a, fun c => ?_⟩
+    have e : expFactor r (duration (q :: l)) = expFactor r q.1 * expFactor r (duration l) := by
+      simp only [duration, List.map_cons, List.sum_cons, expFactor]
       rw [← Real.exp_add]
       congr 1
       ring
@@ -111,9 +111,9 @@ theorem total_exchange (r κ : ℝ) (y : S → ℝ) (l l' : List (ℝ × S)) (d 
       (after l (.move d s' (after l' (.move d' s c)))).total r κ y := by
   obtain ⟨a, ha⟩ := total_after r κ y l
   obtain ⟨a', ha'⟩ := total_after r κ y l'
-  have e : discExp r (duration l + d + duration l') =
-      discExp r (duration l) * discExp r d * discExp r (duration l') := by
-    simp only [discExp, ← Real.exp_add]
+  have e : expFactor r (duration l + d + duration l') =
+      expFactor r (duration l) * expFactor r d * expFactor r (duration l') := by
+    simp only [expFactor, ← Real.exp_add]
     congr 1
     ring
   rw [discLength, discLength, e] at h

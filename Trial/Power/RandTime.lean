@@ -49,7 +49,7 @@ structure IsTimeLaw (m : Measure ℝ) : Prop where
 * `m`: the law of the wait
 
 The result is a real. -/
-noncomputable def laplace (ω : ℝ) (m : Measure ℝ) : ℝ := ∫ t, discExp ω t ∂m
+noncomputable def laplace (ω : ℝ) (m : Measure ℝ) : ℝ := ∫ t, expFactor ω t ∂m
 
 namespace IsTimeLaw
 
@@ -92,12 +92,12 @@ theorem mono (h : IsTimeLaw m) (hle : m' ≤ m) : IsTimeLaw m' :=
 * `hω`: `0 ≤ ω`
 
 The result is integrability of `t ↦ e^(−ω t)`. -/
-theorem integrable (h : IsTimeLaw m) {ω : ℝ} (hω : 0 ≤ ω) : Integrable (discExp ω) m := by
+theorem integrable (h : IsTimeLaw m) {ω : ℝ} (hω : 0 ≤ ω) : Integrable (expFactor ω) m := by
   have := h.finite
-  refine Integrable.of_bound (C := 1) (by unfold discExp; fun_prop) ?_
+  refine Integrable.of_bound (C := 1) (by unfold expFactor; fun_prop) ?_
   filter_upwards [h.ae_nonneg] with t ht
-  rw [Real.norm_of_nonneg (show 0 ≤ discExp ω t from (Real.exp_pos _).le)]
-  exact WholeCount.discExp_le_one hω ht
+  rw [Real.norm_of_nonneg (show 0 ≤ expFactor ω t from (Real.exp_pos _).le)]
+  exact expFactor_le_one hω ht
 
 /-- the law of two independent waits, one after the other.
 
@@ -135,7 +135,7 @@ variable {ω : ℝ} {m m' : Measure ℝ}
 
 The result is `laplace ω (c • δ_d) = c e^(−ω d)`. -/
 theorem laplace_smul_dirac (ω : ℝ) (c : ℝ≥0∞) (d : ℝ) :
-    laplace ω (c • Measure.dirac d) = c.toReal * discExp ω d := by
+    laplace ω (c • Measure.dirac d) = c.toReal * expFactor ω d := by
   rw [laplace, integral_smul_measure, integral_dirac, smul_eq_mul]
 
 /-- **Additive**: the discounted probabilities of two ways that exclude each other add up.
@@ -172,8 +172,8 @@ probabilities.
 The result is `laplace ω (m ∗ m') = laplace ω m * laplace ω m'`. -/
 theorem laplace_conv (ω : ℝ) (m m' : Measure ℝ) [SFinite m] [SFinite m'] :
     laplace ω (m ∗ m') = laplace ω m * laplace ω m' := by
-  rw [laplace, Measure.conv, integral_map (by fun_prop) (by unfold discExp; fun_prop)]
-  simp only [WholeCount.discExp_add]
+  rw [laplace, Measure.conv, integral_map (by fun_prop) (by unfold expFactor; fun_prop)]
+  simp only [expFactor_add]
   exact integral_prod_mul _ _
 
 /-- the discounted probability is not negative and at most the probability.
@@ -190,12 +190,12 @@ theorem laplace_mem (hω : 0 ≤ ω) (h : IsTimeLaw m) :
   refine ⟨integral_nonneg fun t => (Real.exp_pos _).le, ?_⟩
   refine (integral_mono_ae (h.integrable hω) (integrable_const (1 : ℝ)) ?_).trans ?_
   · filter_upwards [h.ae_nonneg] with t ht
-    exact WholeCount.discExp_le_one hω ht
+    exact expFactor_le_one hω ht
   · rw [integral_const, smul_eq_mul, mul_one]
     rfl
 
-/-- **The order of the waits**: if by every time `t` the event is at least as likely to have happened
-under `m'` as under `m`, its discounted probability is at least as large.
+/-- **The order of the waits**: if by every time `t` the event is at least as likely to have
+happened under `m'` as under `m`, its discounted probability is at least as large.
 
 * `ω`: the discount rate (implicit)
 * `hω`: `0 ≤ ω`
@@ -211,7 +211,7 @@ theorem laplace_mono (hω : 0 ≤ ω) (h : IsTimeLaw m) (h' : IsTimeLaw m')
   have huniv : m univ ≤ m' univ :=
     le_of_tendsto_of_tendsto' (tendsto_measure_Iic_atTop m) (tendsto_measure_Iic_atTop m') hle
   have key : ∀ μ : Measure ℝ, IsTimeLaw μ →
-      ENNReal.ofReal (laplace ω μ) = ∫⁻ u in Ioi 0, μ {a | u ≤ discExp ω a} := fun μ hμ => by
+      ENNReal.ofReal (laplace ω μ) = ∫⁻ u in Ioi 0, μ {a | u ≤ expFactor ω a} := fun μ hμ => by
     rw [laplace, ofReal_integral_eq_lintegral_ofReal (hμ.integrable hω)
       (ae_of_all _ fun t => (Real.exp_pos _).le)]
     exact lintegral_eq_lintegral_meas_le μ (ae_of_all _ fun t => (Real.exp_pos _).le)
@@ -220,13 +220,13 @@ theorem laplace_mono (hω : 0 ≤ ω) (h : IsTimeLaw m) (h' : IsTimeLaw m')
   refine setLIntegral_mono' measurableSet_Ioi fun u hu => ?_
   -- the set is empty, everything, or a half line
   rcases hω.eq_or_lt with rfl | hω
-  · have e : {a : ℝ | u ≤ discExp 0 a} = if u ≤ 1 then univ else ∅ := by
-      split_ifs with hu1 <;> ext a <;> simp [discExp, hu1]
+  · have e : {a : ℝ | u ≤ expFactor 0 a} = if u ≤ 1 then univ else ∅ := by
+      split_ifs with hu1 <;> ext a <;> simp [expFactor, hu1]
     rw [e]
     split_ifs
     · exact huniv
     · simp
-  · have e : {a : ℝ | u ≤ discExp ω a} = Iic (-(Real.log u) / ω) := by
+  · have e : {a : ℝ | u ≤ expFactor ω a} = Iic (-(Real.log u) / ω) := by
       ext a
       rw [mem_Iic, le_div_iff₀ hω]
       show u ≤ Real.exp (-(ω * a)) ↔ _
@@ -314,8 +314,8 @@ noncomputable instance : AddCommMonoid RandTime where
   add_comm d d' := RandTime.ext (Measure.conv_comm _ _)
   nsmul := nsmulRec
 
-/-- **The stochastic order**: `d ≤ d'` if for every time `t` it is at least as likely for `d'` as for
-`d` that at least the time `t` passes. -/
+/-- **The stochastic order**: `d ≤ d'` if for every time `t` it is at least as likely for `d'` as
+for `d` that at least the time `t` passes. -/
 instance : PartialOrder RandTime where
   le d d' := ∀ t, d.law (Ici t) ≤ d'.law (Ici t)
   le_refl _ _ := le_rfl
@@ -380,7 +380,7 @@ noncomputable def disc (ω : ℝ) (d : RandTime) : ℝ := laplace ω d.law
 * `hd`: it is not negative
 
 The result is `disc ω (sure d) = e^(−ω d)`. -/
-theorem disc_sure (ω : ℝ) {d : ℝ} (hd : 0 ≤ d) : disc ω (sure d) = discExp ω d := by
+theorem disc_sure (ω : ℝ) {d : ℝ} (hd : 0 ≤ d) : disc ω (sure d) = expFactor ω d := by
   rw [disc, law_sure hd, laplace, integral_dirac]
 
 /-- the discount of two independent durations is the product.
@@ -416,13 +416,13 @@ theorem disc_lt_one {ω : ℝ} (hω : 0 < ω) {d : RandTime} (hd : 0 < d) : disc
   refine lt_of_le_of_ne (disc_mem hω.le d).2 fun h => hd.ne' ?_
   -- the discount is 1 almost everywhere, so the duration is 0 almost everywhere
   have hi := d.isTimeLaw.integrable hω.le
-  have h1 : ∫ t, (1 - discExp ω t) ∂d.law = 0 := by
+  have h1 : ∫ t, (1 - expFactor ω t) ∂d.law = 0 := by
     rw [integral_sub (integrable_const _) hi, integral_const, smul_eq_mul, mul_one]
     show (d.law univ).toReal - disc ω d = 0
     rw [d.mass, h, ENNReal.toReal_one, sub_self]
   have h2 := (integral_eq_zero_iff_of_nonneg_ae (by
     filter_upwards [d.isTimeLaw.ae_nonneg] with t ht
-    exact sub_nonneg.2 (WholeCount.discExp_le_one hω.le ht))
+    exact sub_nonneg.2 (expFactor_le_one hω.le ht))
       ((integrable_const (1 : ℝ)).sub hi)).1 h1
   have h3 : ∀ᵐ t ∂d.law, t = 0 := by
     filter_upwards [h2] with t ht

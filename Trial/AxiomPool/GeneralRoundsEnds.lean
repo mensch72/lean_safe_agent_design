@@ -38,7 +38,7 @@ namespace Pool
 The result: its power is the note's metric for one round, on the menu of plans, where the outcomes
 are the complete plays with their volumes and discount factors. -/
 theorem playsPower_eq (ζ r : ℝ) {T : Tree} (hT : T.Ok) : T.atOnce.power ζ r =
-    noteMetric ζ T.Play T.playVol (fun x => discExp r (T.playTime x)) T.menu :=
+    noteMetric ζ T.Play T.playVol (fun x => expFactor r (T.playTime x)) T.menu :=
   Tree.power_oneRound ζ r (Tree.ok_menu hT) T.playVol T.playTime
 
 /-- **if nothing is random in a game, nothing is random in the choice of a plan**: each plan leads
@@ -89,7 +89,7 @@ theorem playsPower_hall (ζ r : ℝ) (B : Type) [Fintype B] [Nonempty B] :
   have e : (Tree.hall B 0).endCount ζ r = Fintype.card B := by
     have h := Tree.count_hall ζ r B 0
     have h2 : (Tree.hall B 0).count ζ r = 1 + (Tree.hall B 0).endCount ζ r := rfl
-    rw [h2, discount_none, Real.one_rpow, mul_one] at h
+    rw [h2, expFactor_zero, Real.one_rpow, mul_one] at h
     exact add_left_cancel h
   rw [Tree.power, (Tree.count_atOnce ζ r (Tree.ok_hall B le_rfl)).1, e]
   show _ = 1 / ζ * Real.logb 2 _
@@ -111,15 +111,15 @@ theorem playsPower_numbers {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
         (0 ≤ r → (AxiomOptionCeilingRounds (fun T => Fintype.card T.Plan)
           (fun T => T.atOnce.power ζ r) ↔ 1 ≤ ζ)) := by
   obtain ⟨⟨φ, hφ, H⟩, C⟩ := note_sureNumber hζ
-  have ht : 0 ≤ r → ∀ {T : Tree}, T.Ok → ∀ x, 0 < discExp r (T.playTime x) ∧
-      discExp r (T.playTime x) ≤ 1 := fun hr {T} hT x =>
-    ⟨Real.exp_pos _, Pool.disc_le_one hr (Tree.playTime_nonneg hT x)⟩
+  have ht : 0 ≤ r → ∀ {T : Tree}, T.Ok → ∀ x, 0 < expFactor r (T.playTime x) ∧
+      expFactor r (T.playTime x) ≤ 1 := fun hr {T} hT x =>
+    ⟨Real.exp_pos _, expFactor_le_one hr (Tree.playTime_nonneg hT x)⟩
   refine ⟨⟨φ, hφ, fun T hT hv hs => ?_⟩, fun hr T B _ _ hT hv hB => ?_, fun hr => ⟨fun K => ?_,
     fun h T B _ _ hT hv hB => ?_⟩⟩
   · beta_reduce
     rw [playsPower_eq ζ r hT, show T.playVol = fun _ => 1 from funext fun x => (play_every hv x).1,
-      show (fun x => discExp r (T.playTime x)) = fun _ => 1 from
-        funext fun x => by rw [(play_every hv x).2, discount_none]]
+      show (fun x => expFactor r (T.playTime x)) = fun _ => 1 from
+        funext fun x => by rw [(play_every hv x).2, expFactor_zero]]
     exact H T.Play T.menu (Tree.ok_menu hT) (menu_certain hs)
   · beta_reduce
     rw [playsPower_eq ζ r hT, playsPower_hall, show T.playVol = fun _ => 1 from
@@ -138,7 +138,7 @@ theorem playsPower_numbers {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
       rw [Tree.power, Tree.power, (Tree.count_atOnce ζ r hT).1, h]
     rw [e o rfl, e (Tree.ok_hall Unit le_rfl) rfl] at k
     refine (coin_sure_iff hζ).1.1 (((power_now ζ r coinMenu_ok _).symm.trans_le k).trans_eq ?_)
-    rw [Tree.power, Tree.count_hall, discount_none]
+    rw [Tree.power, Tree.count_hall, expFactor_zero]
     show _ = 1 / ζ * Real.logb 2 _
     rw [(count_luck hζ).1, Fintype.card_unit, Real.one_rpow]
     norm_num
@@ -176,15 +176,15 @@ theorem no_common_number {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) (N : Tree → ℕ) 
   have hr : ∀ y, only.reach y = 1 := fun y =>
     le_antisymm (Menu.reach_le fun _ => le_rfl) (only.le_reach y ())
   have c1 : (Tree.stop.pass 1 0).count ζ r = 2 := by
-    rw [Tree.count_pass, Tree.count, discount_none]
+    rw [Tree.count_pass, Tree.count, expFactor_zero]
     norm_num
   have c2 : ((Tree.stop.pass 1 0).pass 1 0).count ζ r = 3 := by
-    rw [Tree.count_pass, c1, discount_none]
+    rw [Tree.count_pass, c1, expFactor_zero]
     norm_num
   have e : (Tree.stop.pass 1 0).atOnce.power ζ r =
       ((Tree.stop.pass 1 0).pass 1 0).atOnce.power ζ r := by
     rw [Tree.power, Tree.power, (Tree.count_atOnce ζ r o1).1, (Tree.count_atOnce ζ r o2).1]
-    simp [Tree.pass, Tree.endCount, hr, discount_none]
+    simp [Tree.pass, Tree.endCount, hr, expFactor_zero]
   have n : N (Tree.stop.pass 1 0) = N ((Tree.stop.pass 1 0).pass 1 0) :=
     hψ.injective ((K _ o1 v1 s1).symm.trans (e.trans (K _ o2 v2 s2)))
   have h := (H _ o1 v1 s1).trans ((congrArg φ n).trans (H _ o2 v2 s2).symm)

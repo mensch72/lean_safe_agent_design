@@ -13,7 +13,8 @@ the pool.
   `thc_streams`).
 * **Exchange of two steps**: two neighbouring steps with the same exponent may change places
   (`htc_eq_thc` for `ξ = η`, `tch_eq_thc` for `ξ = θ`).
-* **Labelled players** (`players`), for axioms that follow each human through two models.
+* **Labelled players** (`players`, `Trial/Basics.lean`), for axioms that follow each human through
+  two models.
 **Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/
 
@@ -522,18 +523,6 @@ theorem htc_eq_thc {p : Exps} (h : p.ξ = p.η) {μ : Prospect S} (hμ : μ.Ok)
     (funext fun s => low_humans p.η_pos.ne' hm fun x => x s)
 
 /-! ### Labelled players -/
-
-/-- **Labelled players**: each player with its number of humans and with what they have.
-
-* `[Fintype H]`: `H` is finite
-* `H`: the players (implicit), finitely many
-* `X`: what a human can have (implicit)
-* `ω`: the numbers of humans
-* `x`: what they have
-
-The result is a population. -/
-def players [Fintype H] (ω : H → ℝ) (x : H → X) : Population X :=
-  Finset.univ.val.map fun h => (ω h, x h)
 
 /-- somebody is there.
 

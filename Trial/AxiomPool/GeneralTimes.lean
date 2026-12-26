@@ -123,14 +123,14 @@ theorem note_prefixChance (p : LongPar) : AxiomPrefixChance (noteLong p) :=
   fun S m d s μ μ' hm hd hμ hμ' => by
     have e : ∀ {μ : Prospect S}, μ.Ok →
         lowOf p.η (noteLong p S (Meas.map (Course.move d s) μ) m) =
-          p.κ * (1 - discExp p.r d) * aggLow p.ξ (profile m s) ^ (p.η / p.ξ) +
-            discExp p.r d * lowOf p.η (noteLong p S μ m) := fun {μ} hμ => by
+          p.κ * (1 - expFactor p.r d) * aggLow p.ξ (profile m s) ^ (p.η / p.ξ) +
+            expFactor p.r d * lowOf p.η (noteLong p S μ m) := fun {μ} hμ => by
       rw [low_note p (ok_first hd s hμ) hm, low_note p hμ hm, Meas.expect_map]
       simp only [Course.total]
-      rw [Meas.expect_add_fun, expect_const, hμ.prob.2, one_mul, ← smul_eq_mul (discExp p.r d),
+      rw [Meas.expect_add_fun, expect_const, hμ.prob.2, one_mul, ← smul_eq_mul (expFactor p.r d),
         ← Meas.expect_smul_fun]
       rfl
-    have h0 : 0 < discExp p.r d := Real.exp_pos _
+    have h0 : 0 < expFactor p.r d := Real.exp_pos _
     rw [← low_le_iff p.η_pos, e hμ, e hμ', add_le_add_iff_left, mul_le_mul_iff_right₀ h0,
       low_le_iff p.η_pos]
 
@@ -192,7 +192,7 @@ theorem note_timesChance (p : LongPar) : AxiomTimesChance (noteLong p) :=
 * `z`: the life
 
 The result is `2^(−θ own)`, by the fair coin. -/
-theorem coin_own (p : Exps) {d : ℝ} (hd : 0 ≤ d) (e : discExp p.r d = 1 / 2) (z : Spot → ℝ) :
+theorem coin_own (p : Exps) {d : ℝ} (hd : 0 ≤ d) (e : expFactor p.r d = 1 / 2) (z : Spot → ℝ) :
     lowOf p.θ (ownPower p ((coinFlow d hd true).courses .start) z) =
       ((p.κ / 2 * (lowOf p.η (z .start) + lowOf p.η (z (.fin true)))) ^ (p.θ / p.η) +
         (p.κ / 2 * (lowOf p.η (z .start) + lowOf p.η (z (.fin false)))) ^ (p.θ / p.η)) / 2 := by
@@ -346,7 +346,7 @@ theorem note_sameLaterChance (p : LongPar) : AxiomSameLaterChance (onFlow (noteL
     rw [← e, ← e]
     exact congrArg _ ((timing_past (noteExps p)).1.2 S H F F' ω x x' a.2 (ho a ha hne))
   obtain ⟨q, hq⟩ : ∃ q, q = Meas.expect (F.next s) fun a =>
-    if a.2 = u then discExp p.r a.1 else 0 := ⟨_, rfl⟩
+    if a.2 = u then expFactor p.r a.1 else 0 := ⟨_, rfl⟩
   have h0 := (Meas.nonNeg_iff _).1 (F.prob s he).1
   have q0 : 0 < q := by
     rw [hq]
@@ -361,7 +361,7 @@ theorem note_sameLaterChance (p : LongPar) : AxiomSameLaterChance (onFlow (noteL
   have key : longLow F p (y x) s + q * longLow F' p (y x') u =
       longLow F' p (y x') s + q * longLow F p (y x) u := by
     have m : ∀ t : ℝ, q * t = Meas.expect (F.next s) fun a =>
-        t * if a.2 = u then discExp p.r a.1 else 0 := fun t => by
+        t * if a.2 = u then expFactor p.r a.1 else 0 := fun t => by
       rw [hq, mul_comm, ← smul_eq_mul, ← Meas.expect_smul_fun]
       rfl
     rw [longLow_step he, longLow_step he', hn, m, m, ← Meas.expect_add_fun, ← Meas.expect_add_fun]
@@ -448,15 +448,15 @@ The result is the axiom. -/
 theorem note_recursionWaits (p : LongPar) : AxiomRecursionWaits (onFlow (noteLong p)) := by
   have hη := p.η_pos.ne'
   have D0 : ∀ {Ω : Type} {ν : Meas ℝ Ω} (t : Ω → ℝ), ν.IsProb →
-      0 < Meas.expect ν fun a => discExp p.r (t a) := fun t hν =>
+      0 < Meas.expect ν fun a => expFactor p.r (t a) := fun t hν =>
     expect_pos hν fun _ _ => Real.exp_pos _
   have V0 : ∀ {Ω : Type} {ν : Meas ℝ Ω} (t f : Ω → ℝ), ν.IsProb →
-      0 < Meas.expect ν fun a => discExp p.r (t a) * lowOf p.η (f a) := fun t f hν =>
+      0 < Meas.expect ν fun a => expFactor p.r (t a) * lowOf p.η (f a) := fun t f hν =>
     expect_pos hν fun _ _ => mul_pos (Real.exp_pos _) (lowOf_pos _ _)
-  refine ⟨fun ν a b => levelL p.η ((1 - Meas.expect ν (discExp p.r)) * lowOf p.η a +
-      Meas.expect ν (discExp p.r) * lowOf p.η b),
-    fun ρ => levelL p.η ((Meas.expect ρ fun a => discExp p.r a.1 * lowOf p.η a.2) /
-      Meas.expect ρ fun a => discExp p.r a.1),
+  refine ⟨fun ν a b => levelL p.η ((1 - Meas.expect ν (expFactor p.r)) * lowOf p.η a +
+      Meas.expect ν (expFactor p.r) * lowOf p.η b),
+    fun ρ => levelL p.η ((Meas.expect ρ fun a => expFactor p.r a.1 * lowOf p.η a.2) /
+      Meas.expect ρ fun a => expFactor p.r a.1),
     ⟨fun ν a hν => ?_, fun Ω ν t f g hν h => ?_, fun d ν hν hd => ?_⟩,
     fun ν a hν hd b c hbc => ?_, fun S F m s hm he => ?_⟩
   · rw [Meas.expect_map, Meas.expect_map]
@@ -469,29 +469,30 @@ theorem note_recursionWaits (p : LongPar) : AxiomRecursionWaits (onFlow (noteLon
       (div_pos (V0 _ _ hν) (D0 _ hν))).2 (div_le_div_of_nonneg_right ?_ (D0 _ hν).le)
     exact Meas.expect_mono hν.1 fun a ha =>
       mul_le_mul_of_nonneg_left ((lowOf_le p.η_pos).2 (h a ha)) (Real.exp_pos _).le
-  · have k : ∀ d : ℝ, (Meas.expect ν fun b => discExp p.r d * lowOf p.η b) /
-        (Meas.expect ν fun _ => discExp p.r d) = Meas.expect ν (lowOf p.η) := fun d => by
-      have hd : discExp p.r d ≠ 0 := (Real.exp_pos _).ne'
+  · have k : ∀ d : ℝ, (Meas.expect ν fun b => expFactor p.r d * lowOf p.η b) /
+        (Meas.expect ν fun _ => expFactor p.r d) = Meas.expect ν (lowOf p.η) := fun d => by
+      have hd : expFactor p.r d ≠ 0 := (Real.exp_pos _).ne'
       rw [expect_const, hν.2, one_mul, div_eq_iff hd, mul_comm, ← smul_eq_mul,
         ← Meas.expect_smul_fun]
       rfl
     rw [Meas.expect_map, Meas.expect_map, Meas.expect_map, Meas.expect_map]
     exact congrArg (levelL p.η) ((k d).trans (k 0).symm)
-  · have h1 : Meas.expect ν (discExp p.r) ≤ 1 := by
-      have := Meas.expect_mono hν.1 fun d hd' => disc_le_one p.r_pos.le (hd d hd')
+  · have h1 : Meas.expect ν (expFactor p.r) ≤ 1 := by
+      have := Meas.expect_mono hν.1 fun d hd' => expFactor_le_one p.r_pos.le (hd d hd')
       rwa [expect_const, hν.2, one_mul] at this
-    have h0 : 0 < Meas.expect ν (discExp p.r) := D0 id hν
-    have hb : ∀ b, 0 < (1 - Meas.expect ν (discExp p.r)) * lowOf p.η a +
-        Meas.expect ν (discExp p.r) * lowOf p.η b := fun b => add_pos_of_nonneg_of_pos
+    have h0 : 0 < Meas.expect ν (expFactor p.r) := D0 id hν
+    have hb : ∀ b, 0 < (1 - Meas.expect ν (expFactor p.r)) * lowOf p.η a +
+        Meas.expect ν (expFactor p.r) * lowOf p.η b := fun b => add_pos_of_nonneg_of_pos
       (mul_nonneg (sub_nonneg.2 h1) (lowOf_pos _ _).le) (mul_pos h0 (lowOf_pos _ _))
     refine lt_of_not_ge fun hle => ?_
     have h2 := (levelL_le_iff p.η_pos (hb c) (hb b)).1 hle
     have h3 := mul_lt_mul_of_pos_left ((lowOf_lt_iff p.η_pos).2 hbc) h0
     linarith
   · have hP := F.prob s he
-    have h0 : 0 < Meas.expect (F.next s) fun a => discExp p.r a.1 := D0 Prod.fst hP
-    have h1 : (Meas.expect (F.next s) fun a => discExp p.r a.1) ≤ 1 := by
-      have := Meas.expect_mono hP.1 fun a ha => disc_le_one p.r_pos.le (F.wait_nonneg s he a ha)
+    have h0 : 0 < Meas.expect (F.next s) fun a => expFactor p.r a.1 := D0 Prod.fst hP
+    have h1 : (Meas.expect (F.next s) fun a => expFactor p.r a.1) ≤ 1 := by
+      have := Meas.expect_mono hP.1 fun a ha => expFactor_le_one p.r_pos.le
+        (F.wait_nonneg s he a ha)
       rwa [expect_const, hP.2, one_mul] at this
     refine lowOf_inj hη ?_
     beta_reduce
@@ -502,10 +503,10 @@ theorem note_recursionWaits (p : LongPar) : AxiomRecursionWaits (onFlow (noteLon
     simp only [onFlow, noteLong_eq_recursion _ p hm]
     rw [longLow_step he, longLow_edge (F := stays) trivial, Meas.expect_add_fun]
     obtain ⟨y, hy⟩ : ∃ y, y = aggLow p.ξ (profile m s) ^ (p.η / p.ξ) := ⟨_, rfl⟩
-    have k := Meas.expect_add_fun (F.next s) (fun a => p.κ * (1 - discExp p.r a.1) * y)
-      fun a => (p.κ * y) • discExp p.r a.1
-    rw [Meas.expect_smul_fun, show (fun a : ℝ × S => p.κ * (1 - discExp p.r a.1) * y +
-      (p.κ * y) • discExp p.r a.1) = fun _ => p.κ * y from funext fun a => by
+    have k := Meas.expect_add_fun (F.next s) (fun a => p.κ * (1 - expFactor p.r a.1) * y)
+      fun a => (p.κ * y) • expFactor p.r a.1
+    rw [Meas.expect_smul_fun, show (fun a : ℝ × S => p.κ * (1 - expFactor p.r a.1) * y +
+      (p.κ * y) • expFactor p.r a.1) = fun _ => p.κ * y from funext fun a => by
         rw [smul_eq_mul]; ring, expect_const, hP.2, one_mul, smul_eq_mul] at k
     rw [← hy]
     linear_combination -k

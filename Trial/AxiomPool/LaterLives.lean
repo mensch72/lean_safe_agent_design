@@ -78,22 +78,6 @@ def AxiomSmoothing (L : LongMetric) : Prop :=
     x' s₁ = x s₁ + δ → x' s₂ = x s₂ - δ → (∀ s, s ≠ s₁ → s ≠ s₂ → x' s = x s) →
     x s₁ + δ ≤ x s₂ - δ → L S (Meas.pure c) {(ω, x)} < L S (Meas.pure c) {(ω, x')}
 
-/-- nothing is discounted at the time 0. The argument is the discount rate `r`; the result is
-`e^(−r 0) = 1`.
-
-* `r`: a number -/
-theorem disc_begin (r : ℝ) : discExp r 0 = 1 := by
-  rw [discExp, mul_zero, neg_zero, Real.exp_zero]
-
-/-- the discount factor of two times after each other.
-
-* `r`: the discount rate
-* `t`, `d`: the two times
-
-The result: `e^(−r (t + d)) = e^(−r t) e^(−r d)`. -/
-theorem disc_two (r t d : ℝ) : discExp r (t + d) = discExp r t * discExp r d := by
-  rw [discExp, discExp, discExp, ← Real.exp_add, mul_add, neg_add]
-
 /-- the total along a course if only the value in a situation changes that is met once.
 
 * `S`: the situations (implicit)
@@ -106,14 +90,15 @@ theorem disc_two (r t d : ℝ) : discExp r (t + d) = discExp r t * discExp r d :
 The result: the total changes by `κ e^(−r t)(1 − e^(−r d))` times the change in `s`. -/
 theorem Course.Once.total_sub {s : S} {t d : ℝ} {c : Course S} (h : c.Once s t d) (r κ : ℝ)
     {y z : S → ℝ} (hz : ∀ u, u ≠ s → z u = y u) : c.total r κ z - c.total r κ y =
-      κ * discExp r t * (1 - discExp r d) * (z s - y s) := by
+      κ * expFactor r t * (1 - expFactor r d) * (z s - y s) := by
   induction h with
   | here d c h =>
-    rw [Course.total, Course.total, total_congr fun u hu => hz u fun e => h (e ▸ hu), disc_begin]
+    rw [Course.total, Course.total, total_congr fun u hu => hz u fun e => h (e ▸ hu),
+      expFactor_zero]
     ring
   | there e t d u c hu h ih =>
-    rw [Course.total, Course.total, hz u hu, disc_two]
-    linear_combination discExp r e * ih
+    rw [Course.total, Course.total, hz u hu, expFactor_add]
+    linear_combination expFactor r e * ih
 
 /-- **Moving power from a later to an earlier period raises a human's own long-term power.**
 
@@ -152,16 +137,16 @@ theorem overTime_smoothing (p : Exps) {c : Course S} (hc : c.Ok) {s₁ s₂ : S}
   simp only [one_mul] at h3
   have h4 : lowOf p.η (x s₁ + δ) < lowOf p.η (x s₁) :=
     (lowOf_lt_iff p.η_pos).2 (lt_add_of_pos_right _ hδ)
-  have h5 : discExp p.r t₂ ≤ discExp p.r t₁ :=
+  have h5 : expFactor p.r t₂ ≤ expFactor p.r t₁ :=
     Real.exp_le_exp.2 (neg_le_neg (mul_le_mul_of_nonneg_left (by linarith) p.r_pos.le))
-  have h6 : discExp p.r d < 1 := Real.exp_lt_one_iff.2 (neg_lt_zero.2 (mul_pos p.r_pos hd))
+  have h6 : expFactor p.r d < 1 := Real.exp_lt_one_iff.2 (neg_lt_zero.2 (mul_pos p.r_pos hd))
   have h7 := mul_pos p.κ_pos (sub_pos.2 h6)
   have h8 := mul_pos h7 (Real.exp_pos (-(p.r * t₂)))
   have h9 := mul_lt_mul_of_pos_left (by linarith : lowOf p.η (x s₂ - δ) - lowOf p.η (x s₂) <
     lowOf p.η (x s₁) - lowOf p.η (x s₁ + δ)) h8
   have h10 := mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_right h5 (sub_pos.2 h4).le) h7.le
-  change _ * discExp p.r t₂ * _ < _ * discExp p.r t₂ * _ at h9
+  change _ * expFactor p.r t₂ * _ < _ * expFactor p.r t₂ * _ at h9
   linarith
 
 /-- **All three orders have `AxiomSmoothing`**, for all numbers of the family.
@@ -210,7 +195,7 @@ noncomputable def Course.at : Course S → ℝ → S
 
 The result: `e^(−r τ) y(c at τ)` for `τ ≥ 0`, and 0 for `τ < 0`. -/
 noncomputable def path (r : ℝ) (y : S → ℝ) (c : Course S) (τ : ℝ) : ℝ :=
-  if 0 ≤ τ then discExp r τ * y (c.at τ) else 0
+  if 0 ≤ τ then expFactor r τ * y (c.at τ) else 0
 
 /-- **The discounted total along a course is an integral over time.**
 
@@ -224,9 +209,9 @@ The result: `e^(−r τ) y(c at τ)` is integrable over all times `τ ≥ 0`, an
 is `c.total r κ y`, for every `κ`. -/
 theorem total_eq_integral {r : ℝ} (hr : 0 < r) (y : S → ℝ) {c : Course S} (hc : c.Ok) :
     Integrable (path r y c) ∧ ∀ κ, c.total r κ y = κ * (r * ∫ τ, path r y c τ) := by
-  let e : ℝ → ℝ := fun τ => if 0 ≤ τ then discExp r τ else 0
+  let e : ℝ → ℝ := fun τ => if 0 ≤ τ then expFactor r τ else 0
   have e0 : e = (Set.Ici 0).indicator fun τ => Real.exp (-r * τ) := funext fun τ => by
-    simp only [e, Set.indicator_apply, Set.mem_Ici, discExp, neg_mul]
+    simp only [e, Set.indicator_apply, Set.mem_Ici, expFactor, neg_mul]
   have he : Integrable e := by
     rw [e0, integrable_indicator_iff measurableSet_Ici, integrableOn_Ici_iff_integrableOn_Ioi]
     exact integrableOn_exp_mul_Ioi (neg_lt_zero.2 hr) 0
@@ -247,10 +232,10 @@ theorem total_eq_integral {r : ℝ} (hr : 0 < r) (y : S → ℝ) {c : Course S} 
   | move d s c ih =>
     obtain ⟨ih1, ih2⟩ := ih hc.2
     have hd := hc.1
-    have h : path r y (.move d s c) = fun τ => y s * (e τ - discExp r d * e (τ - d)) +
-        discExp r d * path r y c (τ - d) := funext fun τ => by
-      have hD : discExp r τ = discExp r d * discExp r (τ - d) := by
-        rw [← disc_two, add_sub_cancel]
+    have h : path r y (.move d s c) = fun τ => y s * (e τ - expFactor r d * e (τ - d)) +
+        expFactor r d * path r y c (τ - d) := funext fun τ => by
+      have hD : expFactor r τ = expFactor r d * expFactor r (τ - d) := by
+        rw [← expFactor_add, add_sub_cancel]
       rcases lt_or_ge τ 0 with h0 | h0
       · simp only [path, e, ite_eq_right h0.not_ge, ite_eq_right (by linarith : ¬ 0 ≤ τ - d)]
         ring
@@ -261,16 +246,16 @@ theorem total_eq_integral {r : ℝ} (hr : 0 < r) (y : S → ℝ) {c : Course S} 
         · simp only [path, e, ite_eq_left h0, Course.at, ite_eq_right h1.not_gt,
             ite_eq_left (sub_nonneg.2 h1), hD]
           ring
-    have i1 := (he.comp_sub_right d).const_mul (discExp r d)
-    have i2 := (ih1.comp_sub_right d).const_mul (discExp r d)
+    have i1 := (he.comp_sub_right d).const_mul (expFactor r d)
+    have i2 := (ih1.comp_sub_right d).const_mul (expFactor r d)
     rw [h]
     refine ⟨((he.sub i1).const_mul _).add i2, fun κ => ?_⟩
-    rw [integral_add (f := fun τ => y s * (e τ - discExp r d * e (τ - d)))
-      (g := fun τ => discExp r d * path r y c (τ - d)) ((he.sub i1).const_mul _) i2,
+    rw [integral_add (f := fun τ => y s * (e τ - expFactor r d * e (τ - d)))
+      (g := fun τ => expFactor r d * path r y c (τ - d)) ((he.sub i1).const_mul _) i2,
       integral_const_mul, integral_const_mul,
-      integral_sub (f := e) (g := fun τ => discExp r d * e (τ - d)) he i1, integral_const_mul,
+      integral_sub (f := e) (g := fun τ => expFactor r d * e (τ - d)) he i1, integral_const_mul,
       integral_sub_right_eq_self e, integral_sub_right_eq_self (path r y c), Course.total, ih2 κ]
-    linear_combination (-(κ * (1 - discExp r d) * y s)) * hi
+    linear_combination (-(κ * (1 - expFactor r d) * y s)) * hi
 
 /-- **A change that comes later by `t` changes the total by `e^(−r t)` times as much.**
 
@@ -288,10 +273,10 @@ The result: `total y' − total y = e^(−r t)(total x' − total x)`. -/
 theorem later_total {r : ℝ} (hr : 0 < r) {c : Course S} (hc : c.Ok) {t : ℝ} {x x' y y' : S → ℝ}
     (h : ∀ τ, 0 ≤ τ → y (c.at (τ + t)) = x (c.at τ) ∧ y' (c.at (τ + t)) = x' (c.at τ))
     (h0 : ∀ τ, 0 ≤ τ → τ < t → y (c.at τ) = y' (c.at τ)) (ht : 0 ≤ t) (κ : ℝ) :
-    c.total r κ y' - c.total r κ y = discExp r t * (c.total r κ x' - c.total r κ x) := by
+    c.total r κ y' - c.total r κ y = expFactor r t * (c.total r κ x' - c.total r κ x) := by
   have hI := fun z : S → ℝ => total_eq_integral hr z hc
   have e : (fun τ => path r y' c τ - path r y c τ) =
-      fun τ => discExp r t * (path r x' c (τ - t) - path r x c (τ - t)) := funext fun τ => by
+      fun τ => expFactor r t * (path r x' c (τ - t) - path r x c (τ - t)) := funext fun τ => by
     rcases lt_or_ge τ 0 with h1 | h1
     · simp only [path, ite_eq_right h1.not_ge, ite_eq_right (by linarith : ¬ 0 ≤ τ - t), sub_self,
         mul_zero]
@@ -299,8 +284,8 @@ theorem later_total {r : ℝ} (hr : 0 < r) {c : Course S} (hc : c.Ok) {t : ℝ} 
       · simp only [path, ite_eq_left h1, ite_eq_right (by linarith : ¬ 0 ≤ τ - t), h0 τ h1 h2,
           sub_self, mul_zero]
       · obtain ⟨h3, h4⟩ := h (τ - t) (sub_nonneg.2 h2)
-        have hD : discExp r τ = discExp r t * discExp r (τ - t) := by
-          rw [← disc_two, add_sub_cancel]
+        have hD : expFactor r τ = expFactor r t * expFactor r (τ - t) := by
+          rw [← expFactor_add, add_sub_cancel]
         rw [sub_add_cancel] at h3 h4
         simp only [path, ite_eq_left h1, ite_eq_left (sub_nonneg.2 h2), h3, h4, hD]
         ring
@@ -348,8 +333,8 @@ theorem LivesSure.laterLife {p : Exps} {L : LongMetric} (h : LivesSure p L) (e :
     (y' := fun s => lowOf p.η (y' s))
     (fun τ hτ => ⟨congrArg (lowOf p.η) (h1 τ hτ).1, congrArg (lowOf p.η) (h1 τ hτ).2⟩)
     (fun τ hτ hτ' => congrArg (lowOf p.η) (h0 τ hτ hτ')) ht p.κ
-  have hD : Real.exp (p.r * t) * discExp p.r t = 1 := by
-    rw [discExp, ← Real.exp_add, add_neg_cancel, Real.exp_zero]
+  have hD : Real.exp (p.r * t) * expFactor p.r t = 1 := by
+    rw [expFactor, ← Real.exp_add, add_neg_cancel, Real.exp_zero]
   rw [h S c _ hc (hP _ _), h S c _ hc (hP _ _), e]
   refine congrArg (levelL p.η) ?_
   simp only [Multiset.map_cons, aggLow_cons, lowOf_overTime p _ hc]

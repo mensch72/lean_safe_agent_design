@@ -11,7 +11,7 @@ all, `P(m) = −(1/ξ) log₂ ∑ w 2^(−ξ X(S))` with `ξ > 0`?
 * **`commonLot_mean`**, `commonLot_bits`: if for one human `X` takes the mean of order `β > 0`
   after a lot that is seen, the number `2^P` of all has, before the draw, at least the mean of order
   `β` of its values after the draw. With the mean in bits for one human the same holds in bits.
-* **`peoplePower_lotNoGain`**: so if to draw a lot does not raise the power of one human on average,
+* **`groupPower_lotNoGain`**: so if to draw a lot does not raise the power of one human on average,
   it does not raise the power of all on average either (`AxiomPeopleLotNoGain`), for each metric of
   the family.
 * `lot_for_the_better`: of two players for equally many humans one will have the better of two
@@ -44,7 +44,7 @@ def AxiomPeopleLotNoGain (Φ : Multiset (ℝ × Situation) → ℝ) : Prop :=
   ∀ (H C : Type) [Fintype H] [Nonempty H] [Fintype C] (w : H → ℝ) (γ : C → ℝ)
     (S : C → H → Situation), (∀ h, 0 < w h) → (∀ c, 0 < γ c) → ∑ c, γ c = 1 →
       (∀ c h, (S c h).Ok) →
-        ∑ c, γ c * Φ (people w (S c)) ≤ Φ (people w fun h => lot γ fun c => S c h)
+        ∑ c, γ c * Φ (players w (S c)) ≤ Φ (players w fun h => lot γ fun c => S c h)
 
 /-! ### The inequality -/
 
@@ -110,8 +110,7 @@ before the draw is at least `Q`.
 * `H`, `C`: the players; the results of the lot, finitely many (implicit)
 * `[Fintype H]`, `[Fintype C]`, `[Nonempty H]`: `H` is finite; `C` is finite; `H` is not empty
 * `hξ`, `hw`, `hl`, `hl1`: `0 < ξ`; `∀ (h : H), 0 < w h`; `∀ (c : C), 0 ≤ l c`; `∑ c, l c = 1`
-* `hy`: `∀ (h : H), Q + ∑ c, l c * (X (S c h) - GoalFree.peoplePower ξ X (GoalFree.people w (S c)))
-  ≤ X (T h)`
+* `hy`: `∀ (h : H), Q + ∑ c, l c * (X (S c h) - groupPower ξ X (players w (S c))) ≤ X (T h)`
 * `ξ`: the exponent (implicit), with `hξ`: positive
 * `X`: the metric for one human
 * `w`: the numbers of humans (implicit), with `hw`: positive
@@ -120,18 +119,18 @@ before the draw is at least `Q`.
 * `T`: their situations before the draw
 * `Q`: a number (implicit), with `hy`: the bound
 
-The result is `Q ≤ peoplePower ξ X (people w T)`. -/
-theorem le_peoplePower_of_mean [Nonempty H] (hξ : 0 < ξ) (X : Situation → ℝ) (hw : ∀ h, 0 < w h)
+The result is `Q ≤ groupPower ξ X (players w T)`. -/
+theorem le_groupPower_of_mean [Nonempty H] (hξ : 0 < ξ) (X : Situation → ℝ) (hw : ∀ h, 0 < w h)
     {l : C → ℝ} (hl : ∀ c, 0 ≤ l c) (hl1 : ∑ c, l c = 1) (S : C → H → Situation)
     (T : H → Situation) {Q : ℝ}
-    (hy : ∀ h, Q + ∑ c, l c * (X (S c h) - peoplePower ξ X (people w (S c))) ≤ X (T h)) :
-    Q ≤ peoplePower ξ X (people w T) := by
+    (hy : ∀ h, Q + ∑ c, l c * (X (S c h) - groupPower ξ X (players w (S c))) ≤ X (T h)) :
+    Q ≤ groupPower ξ X (players w T) := by
   have pos : ∀ z : H → ℝ, 0 < ∑ h, w h * lowOf ξ (z h) := fun z =>
     Finset.sum_pos (fun h _ => mul_pos (hw h) (lowOf_pos ξ _)) Finset.univ_nonempty
   have k := lack_le_of_mean hξ (fun h => (hw h).le) hl hl1 (x := fun c h => X (S c h))
-    (p := fun c => peoplePower ξ X (people w (S c)))
-    (fun c => by rw [peoplePower_people, lowOf_levelL hξ.ne' (pos _)]) hy
-  rw [peoplePower_people]
+    (p := fun c => groupPower ξ X (players w (S c)))
+    (fun c => by rw [groupPower_players, lowOf_levelL hξ.ne' (pos _)]) hy
+  rw [groupPower_players]
   calc Q = levelL ξ (lowOf ξ Q) := (levelL_lowOf hξ.ne' Q).symm
     _ ≤ _ := (levelL_le_iff hξ (lowOf_pos ξ Q) (pos _)).2 k
 
@@ -208,9 +207,9 @@ least the mean of its values after the draw.
 The result is the inequality. -/
 theorem commonLot_bits (hξ : 0 < ξ) (hX : AxiomSeenLotBits X) (hw : ∀ h, 0 < w h)
     (h0 : ∀ c, 0 < γ c) (h1 : ∑ c, γ c = 1) (hS : ∀ c h, (S c h).Ok) :
-    ∑ c, γ c * peoplePower ξ X (people w (S c)) ≤
-      peoplePower ξ X (people w fun h => lot γ fun c => S c h) :=
-  le_peoplePower_of_mean hξ X hw (fun c => (h0 c).le) h1 S _ fun h => by
+    ∑ c, γ c * groupPower ξ X (players w (S c)) ≤
+      groupPower ξ X (players w fun h => lot γ fun c => S c h) :=
+  le_groupPower_of_mean hξ X hw (fun c => (h0 c).le) h1 S _ fun h => by
     rw [hX C γ (fun c => S c h) h0 h1 fun c => hS c h, ← Finset.sum_add_distrib]
     exact le_of_eq (Finset.sum_congr rfl fun c _ => by ring)
 
@@ -231,22 +230,22 @@ draw is at least the mean of the same order of its values after the draw.
 The result is the inequality. -/
 theorem commonLot_mean {β : ℝ} (hξ : 0 < ξ) (hβ : 0 < β) (hX : AxiomSeenLotMean β X)
     (hw : ∀ h, 0 < w h) (h0 : ∀ c, 0 < γ c) (h1 : ∑ c, γ c = 1) (hS : ∀ c h, (S c h).Ok) :
-    ∑ c, γ c * (2 : ℝ) ^ (β * peoplePower ξ X (people w (S c))) ≤
-      2 ^ (β * peoplePower ξ X (people w fun h => lot γ fun c => S c h)) := by
+    ∑ c, γ c * (2 : ℝ) ^ (β * groupPower ξ X (players w (S c))) ≤
+      2 ^ (β * groupPower ξ X (players w fun h => lot γ fun c => S c h)) := by
   have hC : Nonempty C := by
     by_contra hc
     rw [not_nonempty_iff] at hc
     rw [Finset.univ_eq_empty, Finset.sum_empty] at h1
     exact zero_ne_one h1
   have t0 : ∀ z : ℝ, (0 : ℝ) < 2 ^ z := fun z => Real.rpow_pos_of_pos two_pos z
-  obtain ⟨G, hG⟩ : ∃ G, G = ∑ c, γ c * (2 : ℝ) ^ (β * peoplePower ξ X (people w (S c))) :=
+  obtain ⟨G, hG⟩ : ∃ G, G = ∑ c, γ c * (2 : ℝ) ^ (β * groupPower ξ X (players w (S c))) :=
     ⟨_, rfl⟩
   have G0 : 0 < G := hG ▸ Finset.sum_pos (fun c _ => mul_pos (h0 c) (t0 _)) Finset.univ_nonempty
   obtain ⟨Q, hQ⟩ : ∃ Q, (2 : ℝ) ^ (β * Q) = G := ⟨Real.logb 2 G / β, by
     rw [mul_div_cancel₀ _ hβ.ne', Real.rpow_logb two_pos (by norm_num) G0]⟩
-  have key : Q ≤ peoplePower ξ X (people w fun h => lot γ fun c => S c h) :=
-    le_peoplePower_of_mean hξ X hw
-      (l := fun c => γ c * (2 : ℝ) ^ (β * peoplePower ξ X (people w (S c))) / G)
+  have key : Q ≤ groupPower ξ X (players w fun h => lot γ fun c => S c h) :=
+    le_groupPower_of_mean hξ X hw
+      (l := fun c => γ c * (2 : ℝ) ^ (β * groupPower ξ X (players w (S c))) / G)
       (fun c => div_nonneg (mul_pos (h0 c) (t0 _)).le G0.le)
       (by rw [← Finset.sum_div, ← hG, div_self G0.ne']) S _ fun h =>
         bits_le_mean hβ h0 hG G0 hQ (hX C γ (fun c => S c h) h0 h1 fun c => hS c h)
@@ -262,20 +261,20 @@ is so for each metric that meets the list of `family_iff`.
 * `X`: the metric for one human (implicit), with `hX`: the option axioms, `hs`: a scale after a lot
   that is seen, `hg`: no gain on average by drawing a lot
 
-The result is `AxiomPeopleLotNoGain (peoplePower ξ X)`. -/
-theorem peoplePower_lotNoGain (hξ : 0 < ξ) (hX : OptionAxioms X) (hs : AxiomSeenLot X)
-    (hg : AxiomLotNoGain X) : AxiomPeopleLotNoGain (peoplePower ξ X) := by
+The result is `AxiomPeopleLotNoGain (groupPower ξ X)`. -/
+theorem groupPower_lotNoGain (hξ : 0 < ξ) (hX : OptionAxioms X) (hs : AxiomSeenLot X)
+    (hg : AxiomLotNoGain X) : AxiomPeopleLotNoGain (groupPower ξ X) := by
   intro H C _ _ _ w γ S hw h0 h1 hS
   rcases bits_or_mean hX hs hg with hb | ⟨β, hβ, _, hm⟩
   · exact commonLot_bits hξ hb hw h0 h1 hS
   · have a := commonLot_mean hξ hβ hm hw h0 h1 hS
     have j := (convexOn_rpow_left (b := (2 : ℝ)) two_pos).map_sum_le (t := Finset.univ) (w := γ)
-      (p := fun c => β * peoplePower ξ X (people w (S c))) (fun c _ => (h0 c).le) h1
+      (p := fun c => β * groupPower ξ X (players w (S c))) (fun c _ => (h0 c).le) h1
       fun c _ => Set.mem_univ _
     simp only [smul_eq_mul] at j
     have b := (Real.rpow_le_rpow_left_iff one_lt_two).1 (j.trans a)
-    have s : ∑ c, γ c * (β * peoplePower ξ X (people w (S c))) =
-        β * ∑ c, γ c * peoplePower ξ X (people w (S c)) := by
+    have s : ∑ c, γ c * (β * groupPower ξ X (players w (S c))) =
+        β * ∑ c, γ c * groupPower ξ X (players w (S c)) := by
       rw [Finset.mul_sum]
       exact Finset.sum_congr rfl fun c _ => by ring
     rw [s] at b
@@ -298,8 +297,8 @@ once**, as long as it is not drawn.
 The result is the strict inequality. -/
 theorem lot_for_the_better {ξ : ℝ} (hξ : 0 < ξ) (hg : AxiomLotNoGain X) {S T : Situation}
     (hS : S.Ok) (hT : T.Ok) (hne : X S ≠ X T) {w : ℝ} (hw : 0 < w) :
-    peoplePower ξ X {(w, S), (w, T)} <
-      peoplePower ξ X {(w, lot (fun _ : Bool => 1 / 2) fun b => cond b S T),
+    groupPower ξ X {(w, S), (w, T)} <
+      groupPower ξ X {(w, lot (fun _ : Bool => 1 / 2) fun b => cond b S T),
         (w, lot (fun _ : Bool => 1 / 2) fun b => cond b T S)} := by
   have half : ∀ {A B : Situation}, A.Ok → B.Ok → (X A + X B) / 2 ≤
       X (lot (fun _ : Bool => 1 / 2) fun b => cond b A B) := fun {A B} hA hB => by
@@ -309,9 +308,9 @@ theorem lot_for_the_better {ξ : ℝ} (hξ : 0 < ξ) (hg : AxiomLotNoGain X) {S 
     replace g : 1 / 2 * X A + 1 / 2 * X B ≤
       X (lot (fun _ : Bool => 1 / 2) fun b => cond b A B) := g
     linarith
-  have two : ∀ A B : Situation, peoplePower ξ X {(w, A), (w, B)} =
+  have two : ∀ A B : Situation, groupPower ξ X {(w, A), (w, B)} =
       levelL ξ (w * lowOf ξ (X A) + w * lowOf ξ (X B)) := fun A B => by
-    rw [peoplePower, Multiset.insert_eq_cons, Multiset.map_cons, Multiset.map_singleton, aggOf,
+    rw [groupPower, Multiset.insert_eq_cons, Multiset.map_cons, Multiset.map_singleton, aggOf,
       aggLow_cons, aggLow_singleton]
   have pos : ∀ a b : ℝ, 0 < w * lowOf ξ a + w * lowOf ξ b := fun a b =>
     add_pos (mul_pos hw (lowOf_pos ξ a)) (mul_pos hw (lowOf_pos ξ b))

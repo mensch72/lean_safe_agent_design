@@ -14,7 +14,7 @@ exclude.
   metric for a human who takes each option with the same probability whatever the goal.
 
 **Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `sureOf`, `Goals.Stays`, `optionCount`, `lawCount`, `blind`.
+review: `sureOf`, `optionCount`, `lawCount`, `blind`.
 -/
 
 namespace SafeAgents
@@ -189,16 +189,6 @@ theorem ok_add {M : Menu Ω} (hM : M.Ok) {p : Ω → ℝ} (hp : (Menu.single p).
 
 /-! ### Goals that contain to stay -/
 
-omit [Fintype Ω] in
-/-- **to stay is one of the goals**: some goal is attained in any case. In the published note this
-is the empty itinerary; it keeps the count positive.
-
-* `Ω`: the outcomes (implicit)
-* `G`: the goals
-
-The result is a proposition. -/
-def Goals.Stays (G : Goals Ω) : Prop := ∃ g, ∀ ω, G.util g ω = 1
-
 /-- the goals of the note after one round contain to stay.
 
 * `Ω`: the outcomes (implicit)
@@ -206,7 +196,7 @@ def Goals.Stays (G : Goals Ω) : Prop := ∃ g, ∀ ω, G.util g ω = 1
 * `w`, `t`: the volumes and the discount factors of the waypoints
 
 The result is the property. -/
-theorem options_stays_step (w t : Ω → ℝ) : (stepGoals w t).Stays := ⟨none, fun _ => rfl⟩
+theorem options_stays_step (w t : Ω → ℝ) : (stepGoals w t).HasSure := ⟨none, fun _ => rfl⟩
 
 /-- the goals of the note on a tree contain to stay.
 
@@ -214,7 +204,7 @@ theorem options_stays_step (w t : Ω → ℝ) : (stepGoals w t).Stays := ⟨none
 * `T`: the tree
 
 The result is the property. -/
-theorem options_stays_itins (r : ℝ) (T : Tree) : (T.itins r).Stays := by
+theorem options_stays_itins (r : ℝ) (T : Tree) : (T.itins r).HasSure := by
   cases T with
   | stop => exact ⟨(), fun _ => rfl⟩
   | round Y M w d next => exact ⟨none, fun _ => rfl⟩
@@ -223,13 +213,13 @@ theorem options_stays_itins (r : ℝ) (T : Tree) : (T.itins r).Stays := by
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hG`, `hS`, `hM`: `G.Ok`; `G.Stays`; `M.Ok`
+* `hG`, `hS`, `hM`: `G.Ok`; `G.HasSure`; `M.Ok`
 * `ζ`: the exponent
 * `G`: the goals, with `hG`: positive volumes, degrees in [0, 1], and `hS`: to stay is one of them
 * `M`: the menu, with `hM`: its options are probability laws
 
 The result is the inequality. -/
-theorem options_count_pos (ζ : ℝ) {G : Goals Ω} (hG : G.Ok) (hS : G.Stays) {M : Menu Ω}
+theorem options_count_pos (ζ : ℝ) {G : Goals Ω} (hG : G.Ok) (hS : G.HasSure) {M : Menu Ω}
     (hM : M.Ok) : 0 < goalCount ζ G M := by
   obtain ⟨g, hg⟩ := hS
   refine Finset.sum_pos' (fun k _ => mul_nonneg (Real.rpow_nonneg (hG.1 k).le _)
@@ -242,14 +232,15 @@ theorem options_count_pos (ζ : ℝ) {G : Goals Ω} (hG : G.Ok) (hS : G.Stays) {
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hζ`, `hG`, `hS`, `hM`: `0 < ζ`; `G.Ok`; `G.Stays`; `M.Ok`
+* `hζ`, `hG`, `hS`, `hM`: `0 < ζ`; `G.Ok`; `G.HasSure`; `M.Ok`
 * `hL`: `L.Ok`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the goals, with `hG`, `hS`: a proper family that contains to stay
 * `M`, `L`: the menus, with `hM`, `hL`: their options are probability laws
 
 The result is the equivalence. -/
-theorem options_le_iff {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.Stays) {M L : Menu Ω}
+theorem options_le_iff {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.HasSure)
+    {M L : Menu Ω}
     (hM : M.Ok) (hL : L.Ok) :
     goalPower ζ G M ≤ goalPower ζ G L ↔ goalCount ζ G M ≤ goalCount ζ G L :=
   goalPower_le_iff hζ (options_count_pos ζ hG hS hM) (options_count_pos ζ hG hS hL)
@@ -258,12 +249,13 @@ theorem options_le_iff {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS 
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hζ`, `hG`, `hS`, `hM`: `0 < ζ`; `G.Ok`; `G.Stays`; `M.Ok`
+* `hζ`, `hG`, `hS`, `hM`: `0 < ζ`; `G.Ok`; `G.HasSure`; `M.Ok`
 * `hL`: `L.Ok`
 * `ζ`, `G`, `M`, `L`: as in `options_le_iff`
 
 The result is the equivalence. -/
-theorem options_eq_iff {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.Stays) {M L : Menu Ω}
+theorem options_eq_iff {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.HasSure)
+    {M L : Menu Ω}
     (hM : M.Ok) (hL : L.Ok) :
     goalPower ζ G M = goalPower ζ G L ↔ goalCount ζ G M = goalCount ζ G L := by
   rw [le_antisymm_iff, options_le_iff hζ hG hS hM hL, options_le_iff hζ hG hS hL hM,
@@ -273,12 +265,13 @@ theorem options_eq_iff {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS 
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hζ`, `hG`, `hS`, `hM`: `0 < ζ`; `G.Ok`; `G.Stays`; `M.Ok`
+* `hζ`, `hG`, `hS`, `hM`: `0 < ζ`; `G.Ok`; `G.HasSure`; `M.Ok`
 * `hL`: `L.Ok`
 * `ζ`, `G`, `M`, `L`: as in `options_le_iff`
 
 The result is the equivalence. -/
-theorem options_lt_iff {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.Stays) {M L : Menu Ω}
+theorem options_lt_iff {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.HasSure)
+    {M L : Menu Ω}
     (hM : M.Ok) (hL : L.Ok) :
     goalPower ζ G M < goalPower ζ G L ↔ goalCount ζ G M < goalCount ζ G L := by
   rw [← not_le, options_le_iff hζ hG hS hL hM, not_le]
@@ -288,7 +281,7 @@ goal**: the count increases strictly with each capability.
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hζ`, `hG`, `hS`, `hM`: `0 < ζ`; `G.Ok`; `G.Stays`; `M.Ok`
+* `hζ`, `hG`, `hS`, `hM`: `0 < ζ`; `G.Ok`; `G.HasSure`; `M.Ok`
 * `hL`, `h`: `L.Ok`; `∀ (g : G.Goal), M.best (G.util g) ≤ L.best (G.util g)`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the goals, with `hG`, `hS`: a proper family that contains to stay
@@ -296,7 +289,7 @@ goal**: the count increases strictly with each capability.
   of `M` exceeds that of `L`
 
 The result is the equivalence. -/
-theorem options_eq_goalwise {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.Stays)
+theorem options_eq_goalwise {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.HasSure)
     {M L : Menu Ω} (hM : M.Ok) (hL : L.Ok) (h : ∀ g, M.best (G.util g) ≤ L.best (G.util g)) :
     goalPower ζ G M = goalPower ζ G L ↔ ∀ g, M.best (G.util g) = L.best (G.util g) := by
   have h0 : ∀ g, 0 ≤ M.best (G.util g) := fun g => Menu.best_nonneg hM fun ω => (hG.2 g ω).1

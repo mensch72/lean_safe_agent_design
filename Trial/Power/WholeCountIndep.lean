@@ -240,17 +240,17 @@ theorem exceptData_gate {w : ℝ} (hw : 0 < w) (a : CountAxiom) :
     ring
   | sameData =>
     refine ⟨1 + w, by linarith, id, hid, fun c x _ _ => ?_⟩
-    simp [exceptData, famCount, nowDatum, capRead_sure, discExp_zero]
+    simp [exceptData, famCount, nowDatum, capRead_sure, expFactor_zero]
   | longer =>
     refine ⟨1, zero_le_one, id, hid, fun c x _ _ => ?_⟩
-    simp [exceptData, famCount, nowDatum, capRead_sure, discExp_zero]
+    simp [exceptData, famCount, nowDatum, capRead_sure, expFactor_zero]
   | someWait =>
     refine ⟨1, zero_le_one, id, hid, fun c x _ _ => ?_⟩
     simp [exceptData, famCount, nowDatum, smul_pure]
   | exchange =>
     refine ⟨2, zero_le_two, id, hid, fun c x _ _ => ?_⟩
     simp [exceptData, famCount, nowDatum, mass_smul, Meas.expect_smul, Meas.expect_pure,
-      Meas.mass_pure, discExp_zero, sq]
+      Meas.mass_pure, expFactor_zero, sq]
   | likelier =>
     refine ⟨0, le_rfl, id, hid, fun c x _ _ => ?_⟩
     simp [exceptData, famCount, nowDatum]
@@ -413,7 +413,7 @@ theorem exceptCount_sameData [Nonempty H] [Nonempty Ar] (h𝒟 : 𝒟.Rich) (hp 
       have hs' := hs h _ (edge _ _ Hy Vbar hD h) ()
       refine ⟨X, Hy, _, s (), hV, hs', (exceptCount_shows h𝒟 hV hs').trans ?_⟩
       rw [hw' h]
-      simp [exceptData, famCount, nowDatum, capRead_sure, discExp_zero]
+      simp [exceptData, famCount, nowDatum, capRead_sure, expFactor_zero]
     obtain ⟨X₁, Hy₁, V₁, s₁, hV₁, hs₁, e₁⟩ := key 1 one_pos
     obtain ⟨X₂, Hy₂, V₂, s₂, hV₂, hs₂, e₂⟩ := key 2 two_pos
     have h1 := hb _ _ _ _ _ hV₁ _ _ _ _ _ hV₂ s₁ s₂ _ _ hs₁ hs₂ rfl
@@ -431,7 +431,7 @@ theorem exceptCount_sameData [Nonempty H] [Nonempty Ar] (h𝒟 : 𝒟.Rich) (hp 
     · subst hw
       refine ⟨1, 1, one_pos, one_pos, le_rfl, fun ι St Hy g V hV k n s s' hs hs' => le_of_eq ?_⟩
       rw [exceptCount_shows h𝒟 hV hs, exceptCount_shows h𝒟 hV hs']
-      simp [exceptData, famCount, capRead, discExp]
+      simp [exceptData, famCount, capRead, expFactor]
     · refine CountAxiom.Holds.of_on h𝒟 (J := {w : ℝ // 0 < w}) ⟨1, one_pos⟩ he hh
         (fun h => absurd h (not_or.2 ⟨hb, hw⟩)) (fun w => famCount_holds countClass_rich hp
           (famBase_note (1 + w.1) 0) (cond w.1 b w.2)) fun ι St Hy g V hV => ?_

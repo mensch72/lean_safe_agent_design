@@ -1,5 +1,6 @@
 import Trial.Power.Axioms.Paper
 import SafeAgents.Power.Axioms.Realise
+import SafeAgents.Power.Axioms.LimitI
 
 /-!
 # Trial: the EMPO paper's capability satisfies (C1a) to (C6a) on the Round domain
@@ -11,7 +12,7 @@ library in Phase B (`notes/phase-a-move.md`).
 
 * The law of the trajectories, one step at a time (`RoundModel.expect_restLaw_step`): a cut of
   the law at or beyond the rank of the state denotes the law itself.
-* `paperC` is the expectation of `hitValue` (`γ_h^τ`, or 0) over the trajectories: 1 in the goal
+* `paperC` is the expectation of `limitIHit` (`γ_h^τ`, or 0) over the trajectories: 1 in the goal
   (`paperC_target`), 0 at a terminal state outside it (`paperC_terminal`), and
   `C(s) = γ_h E C(s′)` elsewhere (`paperC_step`), with values in `[0, 1]`.
 * A realised law `ℓ` of the next capability is a probability on `[0, 1]`, and the capability is
@@ -291,96 +292,9 @@ end RoundModel
 
 /-! ### The EMPO paper's capability -/
 
-/-- the value of a trajectory for the EMPO paper's capability: `γ^u` for the first index `u` at
-which the trajectory is in the set `t`, and 0 if it never is.
-In a formula: `hitValue γ t l = γ^u` with `u` the least index of `l` in `t`, else 0.
-
-* `St`: the states
-* `γ`: the discount factor
-* `t`: the set of states, as an indicator
-* `l`: the trajectory, a list of states
-
-The result is a real number. -/
-noncomputable def hitValue {St : Type} (γ : ℝ) (t : St → Bool) (l : List St) : ℝ :=
-  (l.findIdx? t).elim 0 fun u => γ ^ u
-
 section HitValue
 
 variable {St : Type} {γ : ℝ} {t : St → Bool}
-
-/-- **the empty trajectory has the value 0**.
-
-* `St`: the states
-* `γ`: the discount factor
-* `t`: the set of states, as an indicator
-
-The result is `hitValue γ t [] = 0`. -/
-theorem hitValue_nil : hitValue γ t [] = 0 := rfl
-
-/-- **a trajectory that starts in `t` has the value 1**.
-
-* `St`: the states
-* `γ`: the discount factor
-* `t`: the set of states, as an indicator
-* `a`: the first state
-* `ha`: `a` lies in `t`
-* `l`: the rest of the trajectory
-
-The result is `hitValue γ t (a :: l) = 1`. -/
-theorem hitValue_cons_of_true {a : St} (ha : t a = true) (l : List St) :
-    hitValue γ t (a :: l) = 1 := by
-  simp [hitValue, List.findIdx?_cons, ha]
-
-/-- **a trajectory that starts outside `t` has `γ` times the value of its rest**.
-
-* `St`: the states
-* `γ`: the discount factor
-* `t`: the set of states, as an indicator
-* `a`: the first state
-* `ha`: `a` does not lie in `t`
-* `l`: the rest of the trajectory
-
-The result is `hitValue γ t (a :: l) = γ * hitValue γ t l`. -/
-theorem hitValue_cons_of_false {a : St} (ha : t a = false) (l : List St) :
-    hitValue γ t (a :: l) = γ * hitValue γ t l := by
-  simp only [hitValue, List.findIdx?_cons, ha, Bool.false_eq_true, ↓reduceIte]
-  cases l.findIdx? t with
-  | none => simp
-  | some u => simp [pow_succ']
-
-/-- **the value of a trajectory is not negative** for `γ ≥ 0`.
-
-* `St`: the states
-* `γ`: the discount factor
-* `t`: the set of states, as an indicator
-* `hγ0`: `0 ≤ γ`
-* `l`: the trajectory, a list of states
-
-The result: `0 ≤ hitValue γ t l` for every trajectory `l`. -/
-theorem hitValue_nonneg (hγ0 : 0 ≤ γ) : ∀ l : List St, 0 ≤ hitValue γ t l
-  | [] => le_refl _
-  | a :: l => by
-    cases ha : t a
-    · rw [hitValue_cons_of_false ha]; exact mul_nonneg hγ0 (hitValue_nonneg hγ0 l)
-    · rw [hitValue_cons_of_true ha]; exact zero_le_one
-
-/-- **the value of a trajectory is at most 1** for `0 ≤ γ ≤ 1`.
-
-* `St`: the states
-* `γ`: the discount factor
-* `t`: the set of states, as an indicator
-* `hγ0`, `hγ1`: `0 ≤ γ ≤ 1`
-* `l`: the trajectory, a list of states
-
-The result: `hitValue γ t l ≤ 1` for every trajectory `l`. -/
-theorem hitValue_le_one (hγ0 : 0 ≤ γ) (hγ1 : γ ≤ 1) : ∀ l : List St, hitValue γ t l ≤ 1
-  | [] => zero_le_one
-  | a :: l => by
-    cases ha : t a
-    · rw [hitValue_cons_of_false ha]
-      exact (mul_le_mul hγ1 (hitValue_le_one hγ0 hγ1 l) (hitValue_nonneg hγ0 l)
-        zero_le_one).trans_eq (one_mul 1)
-    · rw [hitValue_cons_of_true ha]
 
 /-- for `γ > 0` the value of a trajectory is 0 exactly if the trajectory never visits `t`.
 
@@ -390,16 +304,16 @@ theorem hitValue_le_one (hγ0 : 0 ≤ γ) (hγ1 : γ ≤ 1) : ∀ l : List St, h
 * `hγ`: `0 < γ`
 * `l`: the trajectory, a list of states
 
-The result: for every trajectory `l`, `hitValue γ t l = 0` if and only if no state of `l` lies in
+The result: for every trajectory `l`, `limitIHit γ t l = 0` if and only if no state of `l` lies in
 `t`. -/
-theorem hitValue_eq_zero_iff (hγ : 0 < γ) :
-    ∀ l : List St, hitValue γ t l = 0 ↔ l.any t = false
-  | [] => by simp [hitValue_nil]
+theorem limitIHit_eq_zero_iff (hγ : 0 < γ) :
+    ∀ l : List St, limitIHit γ t l = 0 ↔ l.any t = false
+  | [] => by simp [limitIHit_nil]
   | a :: l => by
     cases ha : t a
-    · rw [hitValue_cons_of_false ha, mul_eq_zero, hitValue_eq_zero_iff hγ l]
+    · rw [limitIHit_cons_false _ ha, mul_eq_zero, limitIHit_eq_zero_iff hγ l]
       simp [ha, hγ.ne']
-    · rw [hitValue_cons_of_true ha]
+    · rw [limitIHit_cons_true _ ha]
       simp [ha]
 
 end HitValue
@@ -409,7 +323,7 @@ section PaperC
 variable {γ : ℝ} {n : ℕ} {St Ar Ah Γ : Type} {M : RoundModel n St Ar Ah Γ ℝ}
   {π : St → FinDist ℝ Ar} {h : Fin n} {g : Γ}
 
-/-- the EMPO paper's capability is the expectation of `hitValue` over the trajectories.
+/-- the EMPO paper's capability is the expectation of `limitIHit` over the trajectories.
 
 * `γ`: the human's discount factor `γ_h`
 * `n`: the number of humans
@@ -420,11 +334,11 @@ variable {γ : ℝ} {n : ℕ} {St Ar Ah Γ : Type} {M : RoundModel n St Ar Ah Γ
 * `g`: the goal label
 * `s`: the state
 
-The result is `C_h^g(s) = E_{rest}[hitValue γ (target g) (s :: rest)]`, the expectation under
+The result is `C_h^g(s) = E_{rest}[limitIHit γ (target g) (s :: rest)]`, the expectation under
 `M.restLaw π (M.cond h g) s`. -/
 theorem paperC_val (s : St) :
     (paperC γ).val M π h g s =
-      (M.restLaw π (M.cond h g) s).expect fun rest => hitValue γ (M.target g) (s :: rest) :=
+      (M.restLaw π (M.cond h g) s).expect fun rest => limitIHit γ (M.target g) (s :: rest) :=
   rfl
 
 /-- **in the goal the EMPO paper's capability is 1**.
@@ -445,7 +359,7 @@ The result is `C_h^g(s) = 1`. -/
 theorem paperC_target (hM : Adm (roundDomain ℝ) M π) (hg : g ∈ M.goals h) {s : St}
     (hs : M.target g s = true) : (paperC γ).val M π h g s = 1 := by
   rw [paperC_val]
-  simp only [hitValue_cons_of_true hs]
+  simp only [limitIHit_cons_true _ hs]
   rw [← FinDist.mass_eq_expect]
   exact (RoundModel.restLaw_isProb hM.1 hM.2 (hM.1.cond_joint h g hg) s).2
 
@@ -466,7 +380,7 @@ The result is `C_h^g(s) = 0`. -/
 theorem paperC_terminal {s : St} (hs : M.terminal s = true) (ht : M.target g s = false) :
     (paperC γ).val M π h g s = 0 := by
   rw [paperC_val, RoundForm.restLaw, RoundForm.restLawAux_terminal _ _ _ _ hs,
-    FinDist.expect_pure, hitValue_cons_of_false ht, hitValue_nil, mul_zero]
+    FinDist.expect_pure, limitIHit_cons_false _ ht, limitIHit_nil, mul_zero]
 
 /-- **the recursion of the EMPO paper's capability**: outside the goal and the terminal states,
 `C(s) = γ_h E C(s′)`, the expectation over the next state.
@@ -491,7 +405,7 @@ theorem paperC_step (hM : Adm (roundDomain ℝ) M π) (hg : g ∈ M.goals h) {s 
     (paperC γ).val M π h g s =
       γ * (M.stepLaw π (M.cond h g) s).expect ((paperC γ).val M π h g) := by
   rw [paperC_val, RoundModel.expect_restLaw_step hM.1 hM.2 (hM.1.cond_joint h g hg) hs]
-  simp only [hitValue_cons_of_false ht, FinDist.expect_const_mul]
+  simp only [limitIHit_cons_false _ ht, FinDist.expect_const_mul]
   rfl
 
 /-- the EMPO paper's capability is non-negative for `γ_h ≥ 0`.
@@ -512,7 +426,7 @@ The result is `0 ≤ C_h^g(s)`. -/
 theorem paperC_nonneg (hM : Adm (roundDomain ℝ) M π) (hg : g ∈ M.goals h) (hγ0 : 0 ≤ γ)
     (s : St) : 0 ≤ (paperC γ).val M π h g s :=
   FinDist.le_expect_of_isProb (RoundModel.restLaw_isProb hM.1 hM.2 (hM.1.cond_joint h g hg) s)
-    fun _ => hitValue_nonneg hγ0 _
+    fun _ => limitIHit_nonneg hγ0 _ _
 
 /-- the EMPO paper's capability is at most 1 for `0 ≤ γ_h ≤ 1`.
 
@@ -532,7 +446,7 @@ The result is `C_h^g(s) ≤ 1`. -/
 theorem paperC_le_one (hM : Adm (roundDomain ℝ) M π) (hg : g ∈ M.goals h) (hγ0 : 0 ≤ γ)
     (hγ1 : γ ≤ 1) (s : St) : (paperC γ).val M π h g s ≤ 1 :=
   FinDist.expect_le_of_isProb (RoundModel.restLaw_isProb hM.1 hM.2 (hM.1.cond_joint h g hg) s)
-    fun _ => hitValue_le_one hγ0 hγ1 _
+    fun _ => limitIHit_le_one hγ0 hγ1 _ _
 
 end PaperC
 
@@ -745,10 +659,10 @@ theorem paperC_axiomC2a (hγ : 0 < γ) : AxiomC2a (paperC γ) (roundDomain ℝ) 
     FinDist.le_expect_of_isProb hd hind
   have key : (paperC γ).val M π h g s = 0 ↔ M.reachProb π (M.cond h g) (M.target g) s = 0 := by
     rw [paperC_val, RoundForm.reachProb,
-      FinDist.expect_eq_zero_iff hd.1 fun _ => hitValue_nonneg hγ.le _,
+      FinDist.expect_eq_zero_iff hd.1 fun _ => limitIHit_nonneg hγ.le _ _,
       FinDist.expect_eq_zero_iff hd.1 hind]
     refine forall₂_congr fun p _ => imp_congr_right fun _ => ?_
-    rw [hitValue_eq_zero_iff hγ]
+    rw [limitIHit_eq_zero_iff hγ]
     cases (s :: p.1).any (M.target g) <;> simp
   rw [key]
   exact ⟨fun h0 => by rw [h0]; exact lt_irrefl 0, fun h0 => le_antisymm (not_lt.1 h0) hr0⟩

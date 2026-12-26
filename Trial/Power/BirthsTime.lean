@@ -7,8 +7,9 @@ Definitions for review (plan rule 37). The setting: a **course of events** (`Flo
 situation the joint law of the wait and of the next situation, up to an edge), and a population of
 **lives** (`Life`): a player for `ω > 0` humans has a power in every situation and is alive in some
 of them. The power is given by the same formulas whether the player is alive or not (goals do not
-end at death), so a life has it everywhere. `Hierarchy.flow` reads a course of events off a timed
-hierarchy, `markedLives` the lives off its players, their powers and the datum `alive`.
+end at death), so a life has it everywhere. `stays` is the course of events in which nothing
+happens; `Hierarchy.flow` reads a course of events off a timed hierarchy, `markedLives` the lives
+off its players, their powers and the datum `alive`.
 
 **Who is counted** (`CountRule`) in the aggregate power at a situation `u`, when long-term power is
 evaluated at `s`:
@@ -61,6 +62,20 @@ structure Flow (S : Type) where
   wait_nonneg : ∀ s, ¬ edge s → ∀ m ∈ (next s).support, 0 ≤ m.1
   /-- the next situations have a lower rank -/
   lower : ∀ s, ¬ edge s → ∀ m ∈ (next s).support, rank m.2 < rank s
+
+/-- the course of events in which nothing happens: every situation lasts for ever, and the model
+says nothing beyond any of them.
+
+* `S`: the situations (implicit)
+
+The result is a course of events. -/
+def stays {S : Type} : Flow S where
+  next _ := 0
+  edge _ := True
+  rank _ := 0
+  prob _ h := absurd trivial h
+  wait_nonneg _ h := absurd trivial h
+  lower _ h := absurd trivial h
 
 /-- the course of events of a timed hierarchy.
 
@@ -205,7 +220,7 @@ open Classical in
 The result is the value at `u`. -/
 noncomputable def longStep (F : Flow S) (p : LongPar) (y : S → ℝ) (u : S) (v : S → ℝ) : ℝ :=
   if F.edge u then p.κ * y u else Meas.expect (F.next u) fun m =>
-    p.κ * (1 - discExp p.r m.1) * y u + discExp p.r m.1 * v m.2
+    p.κ * (1 - expFactor p.r m.1) * y u + expFactor p.r m.1 * v m.2
 
 /-- **Long-term powerlessness** `2^(−η L)` for a given present powerlessness `y`.
 
@@ -348,7 +363,7 @@ theorem longLow_edge {y : S → ℝ} {u : S} (h : F.edge u) : longLow F p y u = 
 The result is the expectation over the next step. -/
 theorem longLow_step {y : S → ℝ} {u : S} (h : ¬ F.edge u) :
     longLow F p y u = Meas.expect (F.next u) fun m =>
-      p.κ * (1 - discExp p.r m.1) * y u + discExp p.r m.1 * longLow F p y m.2 := by
+      p.κ * (1 - expFactor p.r m.1) * y u + expFactor p.r m.1 * longLow F p y m.2 := by
   rw [longLow_eq, longStep, ite_eq_right h]
 
 /-- **More present powerlessness in the situations that can be reached is more long-term
@@ -374,7 +389,7 @@ theorem longLow_mono (p : LongPar) {y y' : S → ℝ} (s : S)
       refine Meas.expect_mono (F.prob s hs).1 fun a ha => ?_
       have h1 := ih _ (hn ▸ F.lower s hs a ha) a.2
         (fun u hu => h u (ReflTransGen.head ⟨hs, a.1, ha⟩ hu)) rfl
-      have h2 : discExp p.r a.1 ≤ 1 := Real.exp_le_one_iff.2
+      have h2 : expFactor p.r a.1 ≤ 1 := Real.exp_le_one_iff.2
         (neg_nonpos.2 (mul_nonneg p.r_pos.le (F.wait_nonneg s hs a ha)))
       exact add_le_add (mul_le_mul_of_nonneg_left h0 (mul_nonneg p.κ_pos.le (sub_nonneg.2 h2)))
         (mul_le_mul_of_nonneg_left h1 (Real.exp_pos _).le)

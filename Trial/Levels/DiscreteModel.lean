@@ -206,7 +206,7 @@ theorem waitValue_roundUp_mem {p : Kern ℝ X X} (h : RankDecreasing rank p)
     let Vδ := waitValue rank c p (fun x y => laplace ω ((m x y).map (roundUp δ))) x
     Real.exp (-(n * ω * δ)) * V ≤ Vδ ∧ Vδ ≤ V ∧ V - Vδ ≤ n * ω * δ * V := by
   intro V Vδ
-  have hg : discExp ω δ ≤ 1 := Real.exp_le_one_iff.2 (by nlinarith)
+  have hg : expFactor ω δ ≤ 1 := Real.exp_le_one_iff.2 (by nlinarith)
   obtain ⟨h1, h2⟩ := waitValue_between (w' := fun x y => laplace ω ((m x y).map (roundUp δ)))
     h hp hc (fun x y => (laplace_mem hω (hm x y)).1) (Real.exp_pos _).le hg
     (fun x y => (laplace_roundUp_mem hω hδ (hm x y)).1)
@@ -411,12 +411,12 @@ theorem waitValue_flow_mem {p : Kern ℝ X X} (h : RankDecreasing rank p)
       p w' x
     Real.exp (-(n * ω * δ)) * V ≤ Vδ ∧ Vδ ≤ V + δ * waitValue rank r p w x := by
   intro w w' V Vδ
-  have hg : discExp ω δ ≤ 1 := Real.exp_le_one_iff.2 (by nlinarith)
-  have hg0 : 0 ≤ discExp ω δ := (Real.exp_pos _).le
+  have hg : expFactor ω δ ≤ 1 := Real.exp_le_one_iff.2 (by nlinarith)
+  have hg0 : 0 ≤ expFactor ω δ := (Real.exp_pos _).le
   have hw : ∀ x y, 0 ≤ w x y ∧ w x y ≤ 1 := fun x y =>
     ⟨(laplace_mem hω.le (hm x y)).1, (laplace_mem hω.le (hm x y)).2.trans
       (ENNReal.toReal_le_of_le_ofReal zero_le_one (by simpa using (hm x y).le_one))⟩
-  have hlo : ∀ x y, discExp ω δ * w x y ≤ w' x y := fun x y =>
+  have hlo : ∀ x y, expFactor ω δ * w x y ≤ w' x y := fun x y =>
     (laplace_roundUp_mem hω.le hδ (hm x y)).1
   have hhi : ∀ x y, w' x y ≤ w x y := fun x y => (laplace_roundUp_mem hω.le hδ (hm x y)).2
   have hk : ∀ x, Meas.NonNeg (Meas.reweight (w x) (p x)) := fun x y => by
@@ -437,15 +437,15 @@ theorem waitValue_flow_mem {p : Kern ℝ X X} (h : RankDecreasing rank p)
         ≤ Meas.expect (p x) (fun y => (1 - w x y) / ω + δ) := by
       refine Meas.expect_mono (hp x) fun y _ => ?_
       rw [← sub_le_iff_le_add', ← sub_div, div_le_iff₀ hω]
-      have h2 : 1 - ω * δ ≤ discExp ω δ := Real.one_sub_le_exp_neg _
+      have h2 : 1 - ω * δ ≤ expFactor ω δ := Real.one_sub_le_exp_neg _
       have h3 := mul_le_mul_of_nonneg_right h2 (hw x y).1
       have h4 : ω * δ * w x y ≤ ω * δ := mul_le_of_le_one_right (by positivity) (hw x y).2
       nlinarith [hlo x y]
     rw [Meas.expect_add_fun, expect_const] at h1
     nlinarith [hp1 x]
   constructor
-  · have e : discExp ω δ ^ n = Real.exp (-(n * ω * δ)) := by
-      rw [discExp, ← Real.exp_nat_mul]
+  · have e : expFactor ω δ ^ n = Real.exp (-(n * ω * δ)) := by
+      rw [expFactor, ← Real.exp_nat_mul]
       ring_nf
     have hc0 : ∀ x, 0 ≤ c x + r x * Meas.expect (p x) (fun y => (1 - w x y) / ω) := fun x =>
       add_nonneg (hc x) (mul_nonneg (hr x) (hstay0 x))

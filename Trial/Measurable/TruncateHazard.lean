@@ -143,7 +143,7 @@ variable {X : Type} [MeasurableSpace X]
 The result is the law of the next state on the event that the next event comes before the end: the
 joint law with the density `e^(-h t)` at the wait `t`. -/
 noncomputable def hazardStep (h : ℝ) (κ : X → Measure (ℝ × X)) (x : X) : Measure X :=
-  ((κ x).withDensity fun p => ENNReal.ofReal (discExp h p.1)).map Prod.snd
+  ((κ x).withDensity fun p => ENNReal.ofReal (expFactor h p.1)).map Prod.snd
 
 /-- the probability that another event comes before the end.
 
@@ -159,8 +159,8 @@ The result is `hazardStep h κ x univ = laplace h ((κ x).map Prod.fst)`. -/
 theorem hazardStep_univ (hh : 0 ≤ h) {κ : X → Measure (ℝ × X)} {x : X}
     (hx : IsTimeLaw ((κ x).map Prod.fst)) :
     hazardStep h κ x univ = ENNReal.ofReal (laplace h ((κ x).map Prod.fst)) := by
-  have hf : Measurable fun t => ENNReal.ofReal (discExp h t) := by
-    unfold discExp
+  have hf : Measurable fun t => ENNReal.ofReal (expFactor h t) := by
+    unfold expFactor
     fun_prop
   rw [hazardStep, Measure.map_apply measurable_snd MeasurableSet.univ, preimage_univ,
     withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ, laplace,
@@ -227,7 +227,7 @@ theorem reach_hazard_instant (hh : 0 ≤ h) {κ : X → Measure (ℝ × X)}
     reach (hazardStep h κ) n x = 1 := by
   rw [reach_eq_pow (q := 1) (fun x => ?_) n x, one_pow]
   rw [hazardStep_univ hh (by rw [hκ x]; exact ⟨by simp, by simp⟩), hκ x]
-  simp [laplace, discExp]
+  simp [laplace, expFactor]
 
 /-- **The error of a cut under a terminal hazard**, for states of any kind.
 

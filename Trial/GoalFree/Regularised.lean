@@ -201,7 +201,7 @@ theorem regKlyubinEmpowerment_le {ζ : ℝ} (hζ : 0 ≤ ζ) {M : Menu Ω} (hM :
 
 * `Ω`: the outcomes, finitely many (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hp`: `GoalFree.IsLaw p`
+* `hp`: `IsLaw p`
 * `p`: the law (implicit), with `hp`: a probability law
 
 The result is the inequality. -/
@@ -226,7 +226,7 @@ theorem bitsEntropy_le {p : Ω → ℝ} (hp : IsLaw p) :
 
 * `Ω`: the outcomes, finitely many (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hp`: `GoalFree.IsLaw p`
+* `hp`: `IsLaw p`
 * `p`: the law (implicit), with `hp`: a probability law
 
 The result is the inequality. -/

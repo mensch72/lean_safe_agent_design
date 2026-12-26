@@ -4,9 +4,9 @@ import Trial.Power.WholeCountIff
 /-!
 # Trial: the count where the time of arrival may have any law
 
-The axioms (V0) to (V6) of `WholeCountAxioms.lean` are stated for hierarchies whose random waits take
-finitely many values. Here the law of the time until a waypoint is any measure on `[0, ∞)` with at
-most the mass 1 (`IsTimeLaw`), its mass being the probability to reach the waypoint. What a count
+The axioms (V0) to (V6) of `WholeCountAxioms.lean` are stated for hierarchies whose random waits
+take finitely many values. Here the law of the time until a waypoint is any measure on `[0, ∞)` with
+at most the mass 1 (`IsTimeLaw`), its mass being the probability to reach the waypoint. What a count
 reads of a waypoint is then a `TimeDatum`: the weight of the action, the volume, the law of the time
 of arrival, and the count after the waypoint.
 
@@ -294,7 +294,7 @@ theorem isTimeLaw_lawMeasure {μ : Meas ℝ ℝ} (h : IsWaitLaw μ) : IsTimeLaw 
 
 The result is `laplace ω (lawMeasure μ) = E_μ[e^(−ω d)]`. -/
 theorem laplace_lawMeasure (ω : ℝ) {μ : Meas ℝ ℝ} (h : IsWaitLaw μ) :
-    laplace ω (lawMeasure μ) = Meas.expect μ (discExp ω) :=
+    laplace ω (lawMeasure μ) = Meas.expect μ (expFactor ω) :=
   integral_lawMeasure ((Meas.nonNeg_iff μ).1 h.sub.1) _
 
 end SafeAgents

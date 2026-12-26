@@ -222,12 +222,12 @@ theorem total_lt {r κ : ℝ} (hr : 0 < r) (hκ : 0 < κ) {y z : S → ℝ} {c :
   | move d u c ih =>
     simp only [Course.total]
     rcases hs with ⟨rfl, hd⟩ | hs
-    · have h2 : 0 < κ * (1 - discExp r d) :=
+    · have h2 : 0 < κ * (1 - expFactor r d) :=
         mul_pos hκ (sub_pos.2 (Real.exp_lt_one_iff.2 (neg_neg_of_pos (mul_pos hr hd))))
       exact add_lt_add_of_lt_of_le (mul_lt_mul_of_pos_left h1 h2) (mul_le_mul_of_nonneg_left
         (total_mono hr.le hκ.le hc.2 fun s _ => h s) (Real.exp_pos _).le)
     · exact add_lt_add_of_le_of_lt (mul_le_mul_of_nonneg_left (h u) (mul_nonneg hκ.le
-        (sub_nonneg.2 (disc_le_one hr.le hc.1)))) (mul_lt_mul_of_pos_left (ih hc.2 hs)
+        (sub_nonneg.2 (expFactor_le_one hr.le hc.1)))) (mul_lt_mul_of_pos_left (ih hc.2 hs)
           (Real.exp_pos _))
 
 /-- the step over time rises with the powers.

@@ -71,12 +71,12 @@ theorem termReal_splits (ζ : ℝ) : TermSplits (termReal ζ) := fun _ _ _ hw hq
 * `[Field K]`, `[LE K]`: a field with an order relation
 * `n`: the exponent
 
-The result is `TermSplits (powContribution n)`. -/
-theorem powContribution_splits {K : Type} [Field K] [LE K] (n : ℕ) :
-    TermSplits (powContribution (K := K) n) := fun w q r _ _ _ => by
+The result is `TermSplits (goalContribution n)`. -/
+theorem goalContribution_splits {K : Type} [Field K] [LE K] (n : ℕ) :
+    TermSplits (goalContribution (K := K) n) := fun w q r _ _ _ => by
   by_cases hr : r = 0
-  · simp [powContribution, hr]
-  · simp only [powContribution, mul_div_mul_right q w hr]
+  · simp [goalContribution, hr]
+  · simp only [goalContribution, mul_div_mul_right q w hr]
     ring
 
 /-- the two terms agree at a natural exponent and a positive volume.
@@ -86,10 +86,10 @@ theorem powContribution_splits {K : Type} [Field K] [LE K] (n : ℕ) :
 * `hw`: `w` is positive
 * `q`: the discounted probability
 
-The result is `termReal n w q = powContribution n w q`. -/
+The result is `termReal n w q = goalContribution n w q`. -/
 theorem termReal_natCast (n : ℕ) {w : ℝ} (hw : 0 < w) (q : ℝ) :
-    termReal n w q = powContribution n w q := by
-  rw [termReal, powContribution, Real.rpow_sub hw, Real.rpow_one, Real.rpow_natCast,
+    termReal n w q = goalContribution n w q := by
+  rw [termReal, goalContribution, Real.rpow_sub hw, Real.rpow_one, Real.rpow_natCast,
     Real.rpow_natCast, div_pow]
   ring
 

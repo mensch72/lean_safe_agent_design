@@ -136,7 +136,7 @@ one of them, and 0 otherwise. -/
 theorem tendsto_softWeight [DecidableEq A] {l : List A} {q vol : A → ℝ} (hq : ∀ b ∈ l, 0 < q b)
     (hv : ∀ b ∈ l, 0 < vol b) {a : A} (ha : a ∈ l) :
     Tendsto (fun β : ℝ => vol a * q a ^ (-β) / (l.map fun b => vol b * q b ^ (-β)).sum) atTop
-      (𝓝 (if a ∈ leastActions l q then vol a / ((leastActions l q).map vol).sum else 0)) := by
+      (𝓝 (if a ∈ leastOf l q then vol a / ((leastOf l q).map vol).sum else 0)) := by
   have hl : l ≠ [] := List.ne_nil_of_mem ha
   obtain ⟨c, hc, hmin⟩ := exists_least_of_ne_nil q l hl
   have hm : 0 < q c := hq c hc
@@ -160,16 +160,16 @@ theorem tendsto_softWeight [DecidableEq A] {l : List A} {q vol : A → ℝ} (hq 
           ((div_lt_one (hq b hb)).2 hlt)
       simpa only [h, Bool.false_eq_true, ite_false, mul_zero] using h0.const_mul (vol b)
   have hsum : Tendsto (fun β : ℝ => (l.map fun b => vol b * (q c / q b) ^ β).sum) atTop
-      (𝓝 ((leastActions l q).map vol).sum) := by
+      (𝓝 ((leastOf l q).map vol).sum) := by
     have h := tendsto_list_sum (f := fun b (β : ℝ) => vol b * (q c / q b) ^ β)
       (a := fun b => if P b then vol b else 0) (x := atTop) l hterm
     rwa [volumeTie_sum_filter vol P l] at h
-  have hpos : 0 < ((leastActions l q).map vol).sum :=
-    volumeTie_sum_pos (fun b hb => hv b (mem_leastActions.1 hb).1) (leastActions_ne_nil q hl)
+  have hpos : 0 < ((leastOf l q).map vol).sum :=
+    volumeTie_sum_pos (fun b hb => hv b (mem_leastOf.1 hb).1) (leastOf_ne_nil q hl)
   have hlim := (hterm a ha).div hsum hpos.ne'
-  have hval : (if P a then vol a else 0) / ((leastActions l q).map vol).sum
-      = if a ∈ leastActions l q then vol a / ((leastActions l q).map vol).sum else 0 := by
-    have hiff : P a = true ↔ a ∈ leastActions l q :=
+  have hval : (if P a then vol a else 0) / ((leastOf l q).map vol).sum
+      = if a ∈ leastOf l q then vol a / ((leastOf l q).map vol).sum else 0 := by
+    have hiff : P a = true ↔ a ∈ leastOf l q :=
       ⟨fun h => List.mem_filter.2 ⟨ha, h⟩, fun h => (List.mem_filter.1 h).2⟩
     by_cases h : P a = true
     · rw [ite_eq_left h, ite_eq_left (hiff.1 h)]

@@ -110,7 +110,7 @@ theorem addBits_not_smoothing (κ : ℝ) : ¬ AxiomSmoothing (addBits 0 κ) := f
       show (0 : ℝ) + 1 / 2 ≤ 2 - 1 / 2
       norm_num)
   refine h.ne ?_
-  have hd : discExp 0 1 = 1 := by rw [discExp, zero_mul, neg_zero, Real.exp_zero]
+  have hd : expFactor 0 1 = 1 := by rw [expFactor, zero_mul, neg_zero, Real.exp_zero]
   simp [addBits, Meas.expect_pure, Course.total, hd]
 
 end Pool

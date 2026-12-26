@@ -18,7 +18,7 @@ in Lean with the standard axioms, **[by hand]**, **[open]**.
 * **`Ψ_h(y) = Ψ_h(a) Ψ(x′)`**: `WayModel.wayW`. **`q_h(y ∣ x)`**: `WayModel.aimQ disc`, the
   expectation of the discount `disc` of the duration under `aimLaw`.
 * **The term of a waypoint**: `WayModel.wayTerm term p₀ disc`, with `term` a parameter:
-  `termReal ζ w q = w^(1−ζ) q^ζ` over ℝ, `powContribution n w q = w (q/w)^n` over a field
+  `termReal ζ w q = w^(1−ζ) q^ζ` over ℝ, `goalContribution n w q = w (q/w)^n` over a field
   (`Trial/Power/TrajCount.lean`). `Hierarchy.count` is the metric of the note only for a term with
   `term (w r) (q r) = r term(w, q)` (`TermSplits`); both terms have this property [Lean].
 * **`V_h` on one model**: `WayModel.count`, the core's `linSolve` with the constant `V̄_h` at the

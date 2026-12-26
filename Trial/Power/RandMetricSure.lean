@@ -298,7 +298,7 @@ theorem timeMetric_sure (n : Numbers) (p₀ : ℝ) [Fintype H] {Hy : Hierarchy �
     funext fun s => congrArg (levelP n.ξ Hy.humans) (funext fun h => congrFun (congrFun eI h) s)
   refine ⟨eV, eI, eP, fun Lbar => funext fun s => ?_⟩
   refine congrArg (levelL n.η) (congrFun ((Hy.lowCount_mapDur RandTime.sure _
-    (tw' := fun d => n.κ * (1 - discExp n.ωr d)) (discR' := discExp n.ωr)
+    (tw' := fun d => n.κ * (1 - expFactor n.ωr d)) (discR' := expFactor n.ωr)
     (fun i x hx m hm => ?_) _).trans (congrArg (fun low => Hy.lowCount low _ _ _)
       (funext fun s => congrArg (lowOf n.η) (congrFun eP s)))) s)
   have e := RandTime.disc_sure n.ωr (hC.timed.wait_nonneg i x hx m hm)

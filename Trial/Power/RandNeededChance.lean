@@ -68,10 +68,11 @@ theorem lowOf_one_one : lowOf 1 1 = 1 / 2 := by
 
 The result is `(1 − a) v + a u = ∫ ((1 − e^(−ω t)) v + e^(−ω t) u) dD(t)` with `a = E e^(−ω D)`. -/
 theorem disc_mix {ω : ℝ} (hω : 0 ≤ ω) (v u : ℝ) (d : RandTime) :
-    (1 - disc ω d) * v + disc ω d * u = ∫ t, ((1 - discExp ω t) * v + discExp ω t * u) ∂d.law := by
-  obtain ⟨hk, hb⟩ := discExp_kernel hω
+    (1 - disc ω d) * v + disc ω d * u
+      = ∫ t, ((1 - expFactor ω t) * v + expFactor ω t * u) ∂d.law := by
+  obtain ⟨hk, hb⟩ := expFactor_kernel hω
   have i1 := integrable_kernel hk hb d
-  have i2 : Integrable (fun t => 1 - discExp ω t) d.law := (integrable_const 1).sub i1
+  have i2 : Integrable (fun t => 1 - expFactor ω t) d.law := (integrable_const 1).sub i1
   rw [integral_add (i2.mul_const _) (i1.mul_const _), integral_mul_const, integral_mul_const,
     integral_sub (integrable_const _) i1, integral_const, smul_eq_mul, mul_one, probReal_univ]
   rfl
@@ -158,9 +159,9 @@ theorem rand_chanceBefore_needed :
         linarith
       · exact LowClause.holds_of_oneWait' hone hc h2 h3 ((lowAxioms_iff_clauses _).1
           (lowRule_axioms ⟨sure 1, sure_pos one_pos⟩ one_pos ha fun _ _ _ => rfl) c)
-  · obtain ⟨hk, hb⟩ := discExp_kernel (zero_le_one (α := ℝ))
+  · obtain ⟨hk, hb⟩ := expFactor_kernel (zero_le_one (α := ℝ))
     have m1 := fun v u => expect_eq_of_timeLaw
-      (K := fun z => (1 - discExp 1 z.1) * v + discExp 1 z.1 * u) (by fun_prop)
+      (K := fun z => (1 - expFactor 1 z.1) * v + expFactor 1 z.1 * u) (by fun_prop)
       (fun x => ⟨|v| + |u|, fun t ht => by
         obtain ⟨b0, b1⟩ := hb t ht
         refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
@@ -250,7 +251,8 @@ theorem rand_chanceAfter_needed :
       ite_eq_right (lt_irrefl _), lowOf_zero, lowOf_one_one, hy] at e
     obtain ⟨q, hq⟩ : ∃ q, q = disc 1 (sure 1) := ⟨_, rfl⟩
     have q2 : disc 2 (sure 1) = q * q := by
-      rw [hq, disc_sure _ zero_le_one, disc_sure _ zero_le_one, discExp, discExp, ← Real.exp_add]
+      rw [hq, disc_sure _ zero_le_one, disc_sure _ zero_le_one, expFactor, expFactor,
+        ← Real.exp_add]
       norm_num
     rw [q2, ← hq] at e
     have q0 : 0 < q := hq ▸ (disc_mem zero_le_one _).1
@@ -343,18 +345,18 @@ theorem rand_chanceAfter_needed :
       simp only [hω]
       exact Measurable.ite (measurableSet_lt measurable_const measurable_snd) measurable_const
         measurable_const
-    have hd : Measurable fun z : ℝ × ℝ => discExp (ω p z.2) z.1 :=
+    have hd : Measurable fun z : ℝ × ℝ => expFactor (ω p z.2) z.1 :=
       Real.measurable_exp.comp (hm.mul measurable_fst).neg
     have hu : Measurable fun z : ℝ × ℝ => lowOf 1 z.2 := by
       unfold lowOf
       fun_prop
     rw [hR p lam hl, hR p lam' hl']
-    refine expect_eq_of_timeLaw (K := fun z => (1 - discExp (ω p z.2) z.1) * lowOf 1 p +
-      discExp (ω p z.2) z.1 * lowOf 1 z.2)
+    refine expect_eq_of_timeLaw (K := fun z => (1 - expFactor (ω p z.2) z.1) * lowOf 1 p +
+      expFactor (ω p z.2) z.1 * lowOf 1 z.2)
       (((measurable_const.sub hd).mul measurable_const).add (hd.mul hu))
       (fun x => ⟨|lowOf 1 p| + |lowOf 1 x|, fun t ht => ?_⟩)
       (fun m => (hW p m.1 m.2).trans (disc_mix (ω0 p m.2).le _ _ _)) hl hl' e
-    obtain ⟨b0, b1⟩ := (discExp_kernel (ω0 p x).le).2 t ht
+    obtain ⟨b0, b1⟩ := (expFactor_kernel (ω0 p x).le).2 t ht
     refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
     · rw [abs_mul, abs_of_nonneg (sub_nonneg.2 b1)]
       exact mul_le_of_le_one_left (abs_nonneg _) (by linarith)

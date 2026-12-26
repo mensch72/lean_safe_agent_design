@@ -97,10 +97,13 @@ namespace HierProposal
 
 variable (D : HierProposal H A Ar B Γ Θ ι St)
 
-/-- **The laws of the data**: every move leads to later situations, and the waypoints that the
-principal aims at are waypoints of the metric. Two things that are asked in rounds (`Proposal.Ok`)
-are not asked here, since no theorem needs them: that the belief is a probability, and that the laws
-of the types, weighted with it, give the law of the model.
+/-- **The laws of the data**: every move of the model, and every move that is forecast for a type,
+leads to later situations, and the waypoints that the principal aims at are waypoints of the metric.
+Two things that are asked in rounds (`Proposal.Ok`) are not asked here, since no theorem needs them:
+that the belief is a probability, and that the laws of the types, weighted with it, give the law of
+the model. Nor is anything asked of the moves under an order of the overseer (`ordered`): there a
+situation that is not later counts as not prevented, and where the overseer can give no order,
+nothing counts as prevented.
 
 * `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, the players' actions, the robot's actions,
   what the overseer can do, the goals that the principal may have at present, the types that the
@@ -152,7 +155,7 @@ and the move of the discounted sum of the gain on landing and the utility from t
 noncomputable def utility (θ : Θ) (p : Sit ι St → Ar → ℝ) : Sit ι St → ℝ :=
   D.hier.back (D.edgeGain θ) (fun q s v => meanAct (D.hier.base.menuAt s) q fun a =>
     OpenHier.mean (fun i x => D.given θ i x a)
-      (fun d s' => discExp D.rate d * (D.gain θ s' + v s')) s) p
+      (fun d s' => expFactor D.rate d * (D.gain θ s' + v s')) s) p
 
 /-- **`Q(s,a)`, the assistance value**: the long-term utility of the principal that the robot
 expects after the action, under its belief about the type, given its later choices.
@@ -168,7 +171,7 @@ expects after the action, under its belief about the type, given its later choic
 The result is a number. -/
 noncomputable def assist (p : Sit ι St → Ar → ℝ) (s : Sit ι St) (a : Ar) : ℝ :=
   ∑ θ ∈ D.types, D.belief s θ * OpenHier.mean (fun i x => D.given θ i x a)
-    (fun d s' => discExp D.rate d * (D.gain θ s' + D.utility θ p s')) s
+    (fun d s' => expFactor D.rate d * (D.gain θ s' + D.utility θ p s')) s
 
 /-- **The discounted chance of the next waypoint of a goal**, times a value where it is reached.
 
@@ -185,7 +188,7 @@ The result is `E[e^{−ω_H D}; the waypoint | the principal aims at it, a] · v
 noncomputable def step (γ : Γ) (a : Ar) (v : Sit ι St → ℝ) : Sit ι St → ℝ
   | [] => 0
   | ix :: up => Meas.expect
-      (D.hier.aimOf ix.1 D.principal ix.2 (D.aim γ ix.1 ix.2 up) a) (discExp D.hier.par.ωH) *
+      (D.hier.aimOf ix.1 D.principal ix.2 (D.aim γ ix.1 ix.2 up) a) (expFactor D.hier.par.ωH) *
         v ((⟨ix.1, (D.aim γ ix.1 ix.2 up).2⟩ : Σ i, St i) :: up)
 
 /-- **The discounted chance that the principal attains a goal**, if they pursue it from now on and

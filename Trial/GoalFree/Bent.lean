@@ -68,7 +68,7 @@ theorem value_term_pos (ζ r : ℝ) {S : Situation} (hS : S.Ok) {y : S.Out} (hy 
 compare with is the one in proportion to the terms of the count `value ζ r S`. All terms cancel but
 `log₂` of the count, and `ζ` times the logarithm of the true chance over the greatest one.
 
-* `hS`, `hQ`, `hc`: `S.Ok`; `GoalFree.IsLaw (Q i)`; `GoalFree.Covers (S.menu.law i) (Q i)`
+* `hS`, `hQ`, `hc`: `S.Ok`; `IsLaw (Q i)`; `GoalFree.Covers (S.menu.law i) (Q i)`
 * `ζ`, `r`: the numbers of the individual power
 * `S`: the situation (implicit), with `hS`: its laws
 * `Q`: the new chances (implicit)
@@ -117,7 +117,7 @@ theorem relEnt_add_bentWorth (ζ r : ℝ) {S : Situation} (hS : S.Ok)
 change costs `ζ`.
 
 * `ζ`: how strongly unreliable outcomes are discounted (implicit)
-* `hζ`, `hS`, `hQ`, `hc`: `0 < ζ`; `S.Ok`; `∀ (i : S.menu.Opt), GoalFree.IsLaw (Q i)`; `∀ (i :
+* `hζ`, `hS`, `hQ`, `hc`: `0 < ζ`; `S.Ok`; `∀ (i : S.menu.Opt), IsLaw (Q i)`; `∀ (i :
   S.menu.Opt), GoalFree.Covers (S.menu.law i) (Q i)`
 * `ζ` (implicit), with `hζ`: positive
 * `r`: the rate of time, any real

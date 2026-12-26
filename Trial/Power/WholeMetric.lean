@@ -170,8 +170,8 @@ def AxiomNoPower : Prop :=
 
 /-! ### The power `P` of all players now -/
 
-/-- **The axioms on `P`** (for review): (P0), `P` at a situation is a function `Φ` of the multiset of
-the pairs (number of humans `ω_h`, power `I_h`) of the players; and `Φ` meets (P1) to (P5),
+/-- **The axioms on `P`** (for review): (P0), `P` at a situation is a function `Φ` of the multiset
+of the pairs (number of humans `ω_h`, power `I_h`) of the players; and `Φ` meets (P1) to (P5),
 `WholeAgg.AggAxioms`.
 
 * `A`, `Ar`: the players' actions, the robot's actions (implicit)
@@ -186,9 +186,9 @@ def AxiomsTogether : Prop :=
 
 /-! ### Long-term power `L` -/
 
-/-- **The axioms on `L`** (for review): (L0), at the edge `L` is the given value, and elsewhere it is
-a function `R` of the present power `P` and of the joint law of the wait and of the later `L`; and
-`R` meets the axioms on a rule for one move.
+/-- **The axioms on `L`** (for review): (L0), at the edge `L` is the given value, and elsewhere it
+is a function `R` of the present power `P` and of the joint law of the wait and of the later `L`;
+and `R` meets the axioms on a rule for one move.
 
 * `A`, `Ar`: the players' actions, the robot's actions (implicit)
 * `M`: the metric
@@ -279,8 +279,8 @@ The result is a real. -/
 noncomputable def Hierarchy.metricLUnit {H ι : Type} {St : ι → Type} [Fintype H]
     (Hy : Hierarchy ℝ ℝ H A Ar ι St) (m : MetricPar) (κ : ℝ) (Vbar : H → Sit ι St → ℝ)
     (Lbar : Sit ι St → ℝ) (s : Sit ι St) : ℝ :=
-  levelL m.η (Hy.lowCount (Hy.metricLow m Vbar) (fun d => κ * (1 - discExp m.ωr d))
-    (discExp m.ωr) (fun s => lowOf m.η (Lbar s)) s)
+  levelL m.η (Hy.lowCount (Hy.metricLow m Vbar) (fun d => κ * (1 - expFactor m.ωr d))
+    (expFactor m.ωr) (fun s => lowOf m.η (Lbar s)) s)
 
 /-- **The metric of the note as a power metric on hierarchies.**
 

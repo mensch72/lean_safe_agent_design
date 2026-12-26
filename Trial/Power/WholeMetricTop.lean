@@ -11,13 +11,13 @@ This file admits that value.
 
 * `HierMetricTop`: a power metric whose long-term power reads, and has, values in `WithTop ℝ`, the
   reals with `⊤ = ∞`. The other three levels are as in `HierMetric`.
-* `MetricAxiomsTop`: the same axioms on `V`, `I` and `P`, and the axioms of `WholeLowTop.lean` on the
-  rule of long-term power.
+* `MetricAxiomsTop`: the same axioms on `V`, `I` and `P`, and the axioms of `WholeLowTop.lean` on
+  the rule of long-term power.
 * `Hierarchy.metricLTop`: the note's long-term power, with the powerlessness 0 for `∞` and back.
 * **`metricAxiomsTop_iff`**: the axioms hold exactly for the metric of the note, and
   **`metricAxiomsTop_iff_unique`**: with exactly one choice of its six numbers.
-* `MetricAxiomsTop.finite`, `MetricAxiomsTop.coe_finite`: with real values at the edge such a metric is
-  real, and is a metric of the main theorem for real values. So the case `∞` needs no new number.
+* `MetricAxiomsTop.finite`, `MetricAxiomsTop.coe_finite`: with real values at the edge such a metric
+  is real, and is a metric of the main theorem for real values. So the case `∞` needs no new number.
 
 **Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
@@ -30,8 +30,8 @@ variable {D H A Ar ι : Type} {St : ι → Type}
 
 /-! ### The rule on a hierarchy -/
 
-/-- **The data of one step, where the later value may be infinite**: the joint law of the wait and of
-the value `v` at the next situation.
+/-- **The data of one step, where the later value may be infinite**: the joint law of the wait and
+of the value `v` at the next situation.
 
 * `D`, `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `[Zero D]`: the wait 0 of a hand-over
@@ -92,8 +92,8 @@ theorem eq_of_topRule {Hy : Hierarchy ℝ ℝ H A Ar ι St} (hT : Hy.Timed) {R :
 /-! ### The long-term power of the note -/
 
 /-- **Long-term power with the unit `κ`, where the value at the edge may be `∞`**: the level of the
-solution of `V(s) = E[κ (1 − e^(−ω_r D)) 2^(−η P(s)) + e^(−ω_r D) V(s′)]` with `2^(−η L̄)` at the edge,
-which is 0 for `L̄ = ∞`; and the level of 0 is `∞`.
+solution of `V(s) = E[κ (1 − e^(−ω_r D)) 2^(−η P(s)) + e^(−ω_r D) V(s′)]` with `2^(−η L̄)` at the
+edge, which is 0 for `L̄ = ∞`; and the level of 0 is `∞`.
 
 * `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `[Fintype H]`: finitely many players
@@ -108,8 +108,8 @@ The result is a real number or `⊤`. -/
 noncomputable def Hierarchy.metricLTop [Fintype H] (Hy : Hierarchy ℝ ℝ H A Ar ι St)
     (m : MetricPar) (κ : ℝ) (Vbar : H → Sit ι St → ℝ) (Lbar : Sit ι St → WithTop ℝ)
     (s : Sit ι St) : WithTop ℝ :=
-  levelTop m.η (Hy.lowCount (Hy.metricLow m Vbar) (fun d => κ * (1 - discExp m.ωr d))
-    (discExp m.ωr) (fun s => lowTop m.η (Lbar s)) s)
+  levelTop m.η (Hy.lowCount (Hy.metricLow m Vbar) (fun d => κ * (1 - expFactor m.ωr d))
+    (expFactor m.ωr) (fun s => lowTop m.η (Lbar s)) s)
 
 /-- the powerlessness count of the note is not negative.
 
@@ -130,17 +130,17 @@ The result: the count at `s` is at least 0. -/
 theorem lowCount_nonneg_note [Fintype H] {Hy : Hierarchy ℝ ℝ H A Ar ι St} (hT : Hy.Timed)
     (m : MetricPar) (hω : 0 < m.ωr) {κ : ℝ} (hκ : 0 ≤ κ) (Vbar : H → Sit ι St → ℝ)
     {VL : Sit ι St → ℝ} (hV : ∀ s, 0 ≤ VL s) (s : Sit ι St) :
-    0 ≤ Hy.lowCount (Hy.metricLow m Vbar) (fun d => κ * (1 - discExp m.ωr d))
-      (discExp m.ωr) VL s := by
-  have ha : IsDisc (discExp m.ωr) := isDisc_exp hω
+    0 ≤ Hy.lowCount (Hy.metricLow m Vbar) (fun d => κ * (1 - expFactor m.ωr d))
+      (expFactor m.ωr) VL s := by
+  have ha : IsDisc (expFactor m.ωr) := isDisc_exp hω
   induction hn : Hy.rank s using Nat.strong_induction_on generalizing s with
   | _ n ih =>
     by_cases hs : Hy.IsEdge s
     · rw [Hy.lowCount_edge _ _ _ _ hs.1 hs.2]
       exact hV s
     · rw [Hy.lowCount_next hT.lawful.hand hT.flow _
-        (show (fun d => κ * (1 - discExp m.ωr d)) (0 : ℝ) = 0 by
-          show κ * (1 - discExp m.ωr 0) = 0
+        (show (fun d => κ * (1 - expFactor m.ωr d)) (0 : ℝ) = 0 by
+          show κ * (1 - expFactor m.ωr 0) = 0
           rw [ha.zero, sub_self, mul_zero]) ha.zero _ hs]
       refine Finset.sum_nonneg fun k hk => ?_
       obtain ⟨h0, h1⟩ := (hT.nextLaw_spec le_rfl hs).2 k hk
@@ -167,23 +167,23 @@ theorem metricLTop_rule [Fintype H] {Hy : Hierarchy ℝ ℝ H A Ar ι St} (hT : 
     (Vbar : H → Sit ι St → ℝ) (Lbar : Sit ι St → WithTop ℝ) :
     (∀ s, Hy.IsEdge s → Hy.metricLTop m κ Vbar Lbar s = Lbar s) ∧
       ∀ s, ¬ Hy.IsEdge s → Hy.metricLTop m κ Vbar Lbar s =
-        topRule m.η κ (discExp m.ωr) (Hy.metricP m Vbar s)
+        topRule m.η κ (expFactor m.ωr) (Hy.metricP m Vbar s)
           (Hy.nextDataTop (Hy.metricLTop m κ Vbar Lbar) s) := by
-  have ha : IsDisc (discExp m.ωr) := isDisc_exp hω
+  have ha : IsDisc (expFactor m.ωr) := isDisc_exp hω
   refine ⟨fun s hs => ?_, fun s hs => ?_⟩
   · rw [Hierarchy.metricLTop, Hy.lowCount_edge _ _ _ _ hs.1 hs.2, levelTop_lowTop hη.ne']
-  · have e : topMean m.η κ (discExp m.ωr) (Hy.metricP m Vbar s)
+  · have e : topMean m.η κ (expFactor m.ωr) (Hy.metricP m Vbar s)
         (Hy.nextDataTop (Hy.metricLTop m κ Vbar Lbar) s) =
-        Hy.lowCount (Hy.metricLow m Vbar) (fun d => κ * (1 - discExp m.ωr d))
-          (discExp m.ωr) (fun s => lowTop m.η (Lbar s)) s := by
+        Hy.lowCount (Hy.metricLow m Vbar) (fun d => κ * (1 - expFactor m.ωr d))
+          (expFactor m.ωr) (fun s => lowTop m.η (Lbar s)) s := by
       rw [Hy.lowCount_next hT.lawful.hand hT.flow _
-        (show (fun d => κ * (1 - discExp m.ωr d)) (0 : ℝ) = 0 by
-          show κ * (1 - discExp m.ωr 0) = 0
+        (show (fun d => κ * (1 - expFactor m.ωr d)) (0 : ℝ) = 0 by
+          show κ * (1 - expFactor m.ωr 0) = 0
           rw [ha.zero, sub_self, mul_zero]) ha.zero _ hs, topMean, Hierarchy.nextDataTop,
         Meas.expect_map]
       refine Meas.expect_congr fun k _ => ?_
-      show κ * (1 - discExp m.ωr k.1) * lowOf m.η (Hy.metricP m Vbar s) +
-        discExp m.ωr k.1 * lowTop m.η (Hy.metricLTop m κ Vbar Lbar k.2) = _
+      show κ * (1 - expFactor m.ωr k.1) * lowOf m.η (Hy.metricP m Vbar s) +
+        expFactor m.ωr k.1 * lowTop m.η (Hy.metricLTop m κ Vbar Lbar k.2) = _
       rw [Hierarchy.metricLTop, lowTop_levelTop hη.ne'
         (lowCount_nonneg_note hT m hω hκ.le Vbar (fun s => lowTop_nonneg _ _) k.2)]
       refine congrArg₂ _ ?_ rfl
@@ -191,7 +191,8 @@ theorem metricLTop_rule [Fintype H] {Hy : Hierarchy ℝ ℝ H A Ar ι St} (hT : 
       rfl
     rw [topRule, e, Hierarchy.metricLTop]
 
-/-- **With real values at the edge the long-term power is real**, and it is that of the main theorem.
+/-- **With real values at the edge the long-term power is real**, and it is that of the main
+theorem.
 
 * `H`, `A`, `Ar`, `ι`, `St`: as in `Hierarchy` (implicit)
 * `[Fintype H]`: finitely many players
@@ -213,7 +214,7 @@ theorem metricLTop_coe [Fintype H] {Hy : Hierarchy ℝ ℝ H A Ar ι St} (hT : H
   obtain ⟨h1, h2⟩ := metricLTop_rule hT m hη hω hκ Vbar fun s => (Lbar s : WithTop ℝ)
   obtain ⟨h3, h4⟩ := WholeMetric.metricLUnit_rule hT m hη hω hκ Vbar Lbar
   refine eq_of_topRule hT h1 h2 (fun s hs => congrArg _ (h3 s hs)) fun s hs => ?_
-  have ha : IsDisc (discExp m.ωr) := isDisc_exp hω
+  have ha : IsDisc (expFactor m.ωr) := isDisc_exp hω
   have hl := hT.isMoveLaw_nextData le_rfl (Hy.metricLUnit m κ Vbar Lbar) hs
   have e : Hy.nextDataTop (fun s => ((Hy.metricLUnit m κ Vbar Lbar s : ℝ) : WithTop ℝ)) s =
       toTop (Hy.nextData (Hy.metricLUnit m κ Vbar Lbar) s) := by
@@ -223,8 +224,8 @@ theorem metricLTop_coe [Fintype H] {Hy : Hierarchy ℝ ℝ H A Ar ι St} (hT : H
 
 /-! ### Power metrics whose long-term power may be infinite -/
 
-/-- **A power metric on hierarchies whose long-term power may be `∞`** (for review): as `HierMetric`,
-but `L` reads values in `WithTop ℝ` at the edge and has values there.
+/-- **A power metric on hierarchies whose long-term power may be `∞`** (for review): as
+`HierMetric`, but `L` reads values in `WithTop ℝ` at the edge and has values there.
 
 * `A`: the players' actions
 * `Ar`: the robot's actions
@@ -243,8 +244,8 @@ structure HierMetricTop (A Ar : Type) where
     Hierarchy ℝ ℝ H A Ar ι St → (H → Sit ι St → ℝ) → (Sit ι St → WithTop ℝ) →
       Sit ι St → WithTop ℝ
 
-/-- **The metric for real values at the edge**: `L` at such values, read as a real number (0 where it
-is `∞`, which the axioms exclude, `MetricAxiomsTop.coe_finite`).
+/-- **The metric for real values at the edge**: `L` at such values, read as a real number (0 where
+it is `∞`, which the axioms exclude, `MetricAxiomsTop.coe_finite`).
 
 * `A`, `Ar`: the actions (implicit)
 * `M`: the metric
@@ -283,9 +284,9 @@ def HierMetricTop.Same (M M' : HierMetricTop A Ar) : Prop :=
         M.P H ι St Hy Vbar = M'.P H ι St Hy Vbar ∧
           ∀ Lbar, M.L H ι St Hy Vbar Lbar = M'.L H ι St Hy Vbar Lbar
 
-/-- **The axioms on `L`, where its values may be `∞`** (for review): (L0), at the edge `L` is the given
-value, and elsewhere it is a function `R` of the present power `P` and of the joint law of the wait
-and of the later `L`; and `R` meets `TopAxioms`.
+/-- **The axioms on `L`, where its values may be `∞`** (for review): (L0), at the edge `L` is the
+given value, and elsewhere it is a function `R` of the present power `P` and of the joint law of the
+wait and of the later `L`; and `R` meets `TopAxioms`.
 
 * `A`, `Ar`: the actions (implicit)
 * `M`: the metric
@@ -316,10 +317,11 @@ structure MetricAxiomsTop (M : HierMetricTop A Ar) (p₀ : ℝ) : Prop where
 
 namespace WholeMetric
 
-/-- **The axioms hold exactly for the metric of the note, also where long-term power may be `∞`** (main
-theorem of this file). A metric meets `MetricAxiomsTop` if and only if there are numbers `ζ > 0`,
-`ω_H ≥ 0`, `ξ > 0`, `η > 0`, `ω_r > 0` and `κ > 0` such that its values are `metricV`, `metricI`,
-`metricP` and `metricLTop`, on every hierarchy of the class and for all values at the edge.
+/-- **The axioms hold exactly for the metric of the note, also where long-term power may be `∞`**
+(main theorem of this file). A metric meets `MetricAxiomsTop` if and only if there are numbers `ζ >
+0`, `ω_H ≥ 0`, `ξ > 0`, `η > 0`, `ω_r > 0` and `κ > 0` such that its values are `metricV`,
+`metricI`, `metricP` and `metricLTop`, on every hierarchy of the class and for all values at the
+edge.
 
 * `A`, `Ar`: the actions (implicit)
 * `[Nonempty Ar]`: the robot has an action
@@ -338,8 +340,8 @@ theorem metricAxiomsTop_iff [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀) (M : Hier
     obtain ⟨γ, h0, h1, hγ⟩ := isDisc_real ha
     -- the rate that belongs to the discount
     have hωr : 0 < -Real.log γ := neg_pos.2 (Real.log_neg h0 h1)
-    have hd : ∀ d, 0 ≤ d → a d = discExp (-Real.log γ) d := fun d hd => by
-      rw [hγ d hd, discExp, Real.rpow_def_of_pos h0]
+    have hd : ∀ d, 0 ≤ d → a d = expFactor (-Real.log γ) d := fun d hd => by
+      rw [hγ d hd, expFactor, Real.rpow_def_of_pos h0]
       exact congrArg _ (by ring)
     refine ⟨⟨ζ, ξ, η, 1, p₀, ωH, -Real.log γ⟩, κ, rfl, hζ, hω, hξ, hη, hωr, hκ,
       fun H _ _ ι St Hy Vbar hC => ?_⟩
@@ -348,7 +350,7 @@ theorem metricAxiomsTop_iff [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀) (M : Hier
     obtain ⟨he, hs⟩ := hL H ι St Hy Vbar hC Lbar
     obtain ⟨he', hs'⟩ := metricLTop_rule hC.timed ⟨ζ, ξ, η, 1, p₀, ωH, -Real.log γ⟩ hη hωr hκ
       Vbar Lbar
-    refine eq_of_topRule (R := topRule η κ (discExp (-Real.log γ))) hC.timed he (fun s hse => ?_)
+    refine eq_of_topRule (R := topRule η κ (expFactor (-Real.log γ))) hC.timed he (fun s hse => ?_)
       he' hs'
     have hl := hC.timed.isTopLaw_nextData (M.L H ι St Hy Vbar Lbar) hse
     have e3' : M.P H ι St Hy Vbar = Hy.metricP ⟨ζ, ξ, η, 1, p₀, ωH, -Real.log γ⟩ Vbar := e3
@@ -358,7 +360,7 @@ theorem metricAxiomsTop_iff [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀) (M : Hier
   · rintro ⟨m, κ, rfl, hζ, hω, hξ, hη, hωr, hκ, hM⟩
     refine ⟨now_of_values hp hζ hω hξ fun H _ _ ι St Hy Vbar hC =>
       ⟨(hM H ι St Hy Vbar hC).1, (hM H ι St Hy Vbar hC).2.1, (hM H ι St Hy Vbar hC).2.2.1⟩,
-      topRule m.η κ (discExp m.ωr), topRule_axioms ⟨1, one_pos⟩ hη hκ (isDisc_exp hωr)
+      topRule m.η κ (expFactor m.ωr), topRule_axioms ⟨1, one_pos⟩ hη hκ (isDisc_exp hωr)
         fun _ _ _ => rfl, fun H _ _ ι St Hy Vbar hC Lbar => ?_⟩
     obtain ⟨_, _, e3, e4⟩ := hM H ι St Hy Vbar hC
     rw [e3, e4 Lbar]
@@ -374,7 +376,8 @@ theorem metricAxiomsTop_iff [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀) (M : Hier
 * `h`: it meets the axioms
 
 The result: `M.finite` meets `MetricAxiomsUnit`. -/
-theorem _root_.SafeAgents.MetricAxiomsTop.finite [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀) {M : HierMetricTop A Ar}
+theorem _root_.SafeAgents.MetricAxiomsTop.finite [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀)
+    {M : HierMetricTop A Ar}
     (h : MetricAxiomsTop M p₀) : MetricAxiomsUnit M.finite p₀ := by
   obtain ⟨m, κ, h1, h2, h3, h4, h5, h6, h7, hM⟩ := (metricAxiomsTop_iff hp M).1 h
   refine (metricAxiomsUnit_iff hp _).2 ⟨m, κ, h1, h2, h3, h4, h5, h6, h7,
@@ -402,7 +405,8 @@ theorem _root_.SafeAgents.MetricAxiomsTop.finite [Nonempty Ar] {p₀ : ℝ} (hp 
 * `s`: the situation
 
 The result: the long-term power at `s` is the real number that `M.finite` gives. -/
-theorem _root_.SafeAgents.MetricAxiomsTop.coe_finite [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀) {M : HierMetricTop A Ar}
+theorem _root_.SafeAgents.MetricAxiomsTop.coe_finite [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀)
+    {M : HierMetricTop A Ar}
     (h : MetricAxiomsTop M p₀) {H : Type} [Fintype H] [Nonempty H] {ι : Type} {St : ι → Type}
     {Hy : Hierarchy ℝ ℝ H A Ar ι St} {Vbar : H → Sit ι St → ℝ} (hC : MetricClass ι St Hy Vbar)
     (Lbar : Sit ι St → ℝ) (s : Sit ι St) :

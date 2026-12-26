@@ -325,7 +325,7 @@ theorem lateLaw_le (h : IsTimeLaw m) (n : ℕ) (t : ℝ) :
 * `ω`: the discount rate
 
 The result is that continuity. -/
-theorem continuous_discExp (ω : ℝ) : Continuous (discExp ω) :=
+theorem continuous_expFactor (ω : ℝ) : Continuous (expFactor ω) :=
   Real.continuous_exp.comp (continuous_const.mul continuous_id).neg
 
 /-- the discounted probabilities of the sooner laws converge.
@@ -337,17 +337,17 @@ theorem continuous_discExp (ω : ℝ) : Continuous (discExp ω) :=
 
 The result is that limit. -/
 theorem tendsto_soonLaw (h : IsTimeLaw m) (hω : 0 ≤ ω) :
-    Tendsto (fun n => Meas.expect (soonLaw n m) (discExp ω)) atTop (𝓝 (laplace ω m)) := by
+    Tendsto (fun n => Meas.expect (soonLaw n m) (expFactor ω)) atTop (𝓝 (laplace ω m)) := by
   have := h.finite
   simp only [soonLaw, expect_cellLaw_eq h (measurable_gridCell _)]
   refine tendsto_integral_of_dominated_convergence (fun _ => (1 : ℝ)) (fun n =>
-    ((measurable_of_finite fun i => discExp ω (gridDown n i)).comp
+    ((measurable_of_finite fun i => expFactor ω (gridDown n i)).comp
       (measurable_gridCell n)).aestronglyMeasurable) (integrable_const _)
     (fun n => Eventually.of_forall fun t => ?_) ?_
-  · rw [Real.norm_eq_abs, abs_of_pos (show 0 < discExp ω _ from Real.exp_pos _)]
-    exact discExp_le_one hω (gridDown_nonneg _)
+  · rw [Real.norm_eq_abs, abs_of_pos (show 0 < expFactor ω _ from Real.exp_pos _)]
+    exact expFactor_le_one hω (gridDown_nonneg _)
   · filter_upwards [h.ae_nonneg] with t ht
-    exact ((continuous_discExp ω).tendsto t).comp (tendsto_gridDown ht)
+    exact ((continuous_expFactor ω).tendsto t).comp (tendsto_gridDown ht)
 
 /-- the discounted probabilities of the later laws converge.
 
@@ -358,25 +358,25 @@ theorem tendsto_soonLaw (h : IsTimeLaw m) (hω : 0 ≤ ω) :
 
 The result is that limit. -/
 theorem tendsto_lateLaw (h : IsTimeLaw m) (hω : 0 ≤ ω) :
-    Tendsto (fun n => Meas.expect (lateLaw n m) (discExp ω)) atTop (𝓝 (laplace ω m)) := by
+    Tendsto (fun n => Meas.expect (lateLaw n m) (expFactor ω)) atTop (𝓝 (laplace ω m)) := by
   have := h.finite
-  have e : ∀ n : ℕ, Meas.expect (lateLaw n m) (discExp ω) =
+  have e : ∀ n : ℕ, Meas.expect (lateLaw n m) (expFactor ω) =
       ∫ t, (Iio ((n : ℝ) + 1)).indicator
-        (fun t => discExp ω (gridDown n (gridCell n t) + 1 / (n + 1))) t ∂m := fun n => by
+        (fun t => expFactor ω (gridDown n (gridCell n t) + 1 / (n + 1))) t ∂m := fun n => by
     rw [lateLaw, expect_cellLaw_eq (h.mono Measure.restrict_le_self) (measurable_gridCell n),
       integral_indicator measurableSet_Iio]
   simp only [e]
   refine tendsto_integral_of_dominated_convergence (fun _ => (1 : ℝ)) (fun n =>
-    (((measurable_of_finite fun i => discExp ω (gridDown n i + 1 / ((n : ℝ) + 1))).comp
+    (((measurable_of_finite fun i => expFactor ω (gridDown n i + 1 / ((n : ℝ) + 1))).comp
       (measurable_gridCell n)).indicator measurableSet_Iio).aestronglyMeasurable)
     (integrable_const _) (fun n => Eventually.of_forall fun t => ?_) ?_
   · refine (norm_indicator_le_norm_self _ _).trans ?_
-    rw [Real.norm_eq_abs, abs_of_pos (show 0 < discExp ω _ from Real.exp_pos _)]
-    exact discExp_le_one hω (add_nonneg (gridDown_nonneg _) (by positivity))
+    rw [Real.norm_eq_abs, abs_of_pos (show 0 < expFactor ω _ from Real.exp_pos _)]
+    exact expFactor_le_one hω (add_nonneg (gridDown_nonneg _) (by positivity))
   · filter_upwards [h.ae_nonneg] with t ht
     have h1 : Tendsto (fun n : ℕ => gridDown n (gridCell n t) + 1 / ((n : ℝ) + 1)) atTop (𝓝 t) := by
       simpa using (tendsto_gridDown ht).add (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
-    refine Tendsto.congr' ?_ (((continuous_discExp ω).tendsto t).comp h1)
+    refine Tendsto.congr' ?_ (((continuous_expFactor ω).tendsto t).comp h1)
     filter_upwards [eventually_ge_atTop ⌈t⌉₊] with n hn
     have h3 : t < (n : ℝ) + 1 := lt_of_le_of_lt ((Nat.le_ceil t).trans (by exact_mod_cast hn))
       (lt_add_one _)

@@ -30,7 +30,7 @@ had.*
 
 | File | Content | Plan task |
 |---|---|---|
-| `CoreSketch/Views.lean` | the tree view, against a structural copy of the responsibility library's tree type; the set-valued staged operator | 2.3; the operator is the special case `SetSpec.hullStaged_eq` of `Aspiration/SetValued.lean` (2.8) |
+| `Aspiration/Sets.lean` (until batch 73 in `CoreSketch/Views.lean`, whose tree view `Resp/Unfold.lean` superseded) | the weighted sum of sets; the set-valued staged operator | 2.3; the operator is the special case `SetSpec.hullStaged_eq` of `Aspiration/SetValued.lean` (2.8) |
 | `GameTheoryBridge.lean` | a real event game form compiled into GameTheory's `FOSG.Game`; it imports GameTheory, so `lake build Trial` compiles the modules of GameTheory that it needs (23 modules, about 30 s) | 2.14 |
 | `Models/Discount.lean` | since Phase A in `SafeAgents/Models/Discount.lean`; here 6 tests (`example`). Before: the metric's weights (specification `notes/model-design.md`, Sections 2.3, 2.4 and 2.7 to 2.9, without time units, ruling 38): closure of the well-formed laws of waiting times; the mean duration; the laws of the standard weight `WaitLaw.discount ω χ` with a factor function `χ`; `expFactor` and the exact fit over the real numbers; `SameDiscount`; the terminal hazard piece by piece; all proved | batch step 4 (specification Section 10.4) |
 | `Models/World.lean` | deleted in Phase A; now `SafeAgents/Models/World.lean`: the world model (specification Section 4): the importance measure Ψ on the states, the consistency of two weights (`MergedAlong`), the record `WorldModel` beside the event game form with its laws, the mean duration of a move; no time unit (ruling 38) | batch step 5 |

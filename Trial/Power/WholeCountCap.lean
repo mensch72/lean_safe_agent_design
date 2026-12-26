@@ -50,23 +50,23 @@ theorem AxiomV4Cap.parts (h𝒟 : 𝒟.Rich) (hp : 0 < p₀) (hF : AxiomV4Cap F 
     AxiomV4Wait F p₀ 𝒟 ∧ AxiomV4Some F p₀ 𝒟 ∧ AxiomV4Subst F p₀ 𝒟 ∧ AxiomV5Prob F p₀ 𝒟 := by
   obtain ⟨κ, hκ, hF⟩ := hF
   obtain ⟨ω, hω, hκ⟩ := (isCapability_iff κ).1 hκ
-  have hd0 : ∀ d, 0 < discExp ω d := fun d => Real.exp_pos _
-  have sure : ∀ p d : ℝ, IsWaitLaw (p • Meas.pure d) → κ (p • Meas.pure d) = p * discExp ω d :=
+  have hd0 : ∀ d, 0 < expFactor ω d := fun d => Real.exp_pos _
+  have sure : ∀ p d : ℝ, IsWaitLaw (p • Meas.pure d) → κ (p • Meas.pure d) = p * expFactor ω d :=
     fun p d h => by rw [hκ _ h, Meas.expect_smul, Meas.expect_pure, smul_eq_mul]
-  refine ⟨?_, ⟨1, discExp ω 1, one_pos, hd0 1, discExp_le_one hω zero_le_one, ?_⟩, ?_, ?_⟩
+  refine ⟨?_, ⟨1, expFactor ω 1, one_pos, hd0 1, expFactor_le_one hω zero_le_one, ?_⟩, ?_, ?_⟩
   · intro ι St Hy h V hV k p d d' n s s' hd hs hs'
     have w := hs.isWaitLaw h𝒟 hp hV (Multiset.mem_cons_self _ _)
     have w' := hs'.isWaitLaw h𝒟 hp hV (Multiset.mem_cons_self _ _)
     obtain ⟨h1, h2⟩ := hF ι St Hy h V hV k _ _ n s' s hs' hs
     rw [sure _ _ w, sure _ _ w'] at h1 h2
-    have hle : p * discExp ω d' ≤ p * discExp ω d := mul_le_mul_of_nonneg_left
+    have hle : p * expFactor ω d' ≤ p * expFactor ω d := mul_le_mul_of_nonneg_left
       (Real.exp_le_exp.2 (neg_le_neg (mul_le_mul_of_nonneg_left hd hω))) (nonneg_of_isWaitLaw w)
     exact hle.eq_or_lt.elim (fun e => (h1 e).le) fun e => (h2 e).le
   · intro ι St Hy h V hV k n s s' hs hs'
     have w := hs.isWaitLaw h𝒟 hp hV (Multiset.mem_cons_self _ _)
     have w' := hs'.isWaitLaw h𝒟 hp hV (Multiset.mem_cons_self _ _)
     refine ((hF ι St Hy h V hV k _ _ n s' s hs' hs).1 ?_).le
-    rw [sure _ _ w', hκ _ w, Meas.expect_pure, discExp_zero, mul_one]
+    rw [sure _ _ w', hκ _ w, Meas.expect_pure, expFactor_zero, mul_one]
   · intro ι St Hy h V hV k μ μ' ν n s s' t t' hs hs' e ht ht'
     have w := hs.isWaitLaw h𝒟 hp hV (Multiset.mem_cons_self _ _)
     have w' := hs'.isWaitLaw h𝒟 hp hV (Multiset.mem_cons_self _ _)
@@ -84,7 +84,7 @@ theorem AxiomV4Cap.parts (h𝒟 : 𝒟.Rich) (hp : 0 < p₀) (hF : AxiomV4Cap F 
     have w := hs.isWaitLaw h𝒟 hp hV (Multiset.mem_cons_self _ _)
     have w' := hs'.isWaitLaw h𝒟 hp hV (Multiset.mem_cons_self _ _)
     refine (hF ι St Hy h V hV k _ _ n s s' hs hs').2 ?_
-    rwa [sure _ _ w, sure _ _ w', discExp_zero, mul_one, mul_one]
+    rwa [sure _ _ w, sure _ _ w', expFactor_zero, mul_one, mul_one]
 
 /-- **The list with the capability in place of four axioms** (for review): a count meets the axioms
 (V0) to (V6) exactly if it meets the eight that do not speak about the wait or the probability of
@@ -105,7 +105,7 @@ theorem countAxioms_iff_cap (h𝒟 : 𝒟.Rich) (hp : 0 < p₀) (F : HierCount �
   · intro hF
     refine ⟨fun a _ _ _ _ => countAxioms_iff_holds.1 hF a, ?_⟩
     obtain ⟨m, hζ, hω, rfl, hV⟩ := (countAxioms_iff h𝒟 hp F).1 hF
-    refine ⟨fun μ => Meas.expect μ (discExp m.ωH),
+    refine ⟨fun μ => Meas.expect μ (expFactor m.ωH),
       (isCapability_iff _).2 ⟨m.ωH, hω, fun _ _ => rfl⟩,
       fun ι St Hy h V hV' k μ μ' n s s' hs hs' => ?_⟩
     have w := hs.isWaitLaw h𝒟 hp hV' (Multiset.mem_cons_self _ _)
@@ -126,7 +126,7 @@ theorem countAxioms_iff_cap (h𝒟 : 𝒟.Rich) (hp : 0 < p₀) (F : HierCount �
     rw [e _ _ hs, e _ _ hs']
     simp only [dataCount, Multiset.map_cons, Multiset.sum_cons, termReal]
     refine ⟨fun h => by rw [h], fun h => ?_⟩
-    have h5 : Meas.expect μ (discExp m.ωH) ^ m.ζ < Meas.expect μ' (discExp m.ωH) ^ m.ζ :=
+    have h5 : Meas.expect μ (expFactor m.ωH) ^ m.ζ < Meas.expect μ' (expFactor m.ωH) ^ m.ζ :=
       Real.rpow_lt_rpow (capability_mem hω w).1 h hζ
     gcongr
   · rintro ⟨hF, hcap⟩

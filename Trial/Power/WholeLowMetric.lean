@@ -233,8 +233,8 @@ theorem longAxioms_iff_real (L : HierLong ℝ H A Ar) :
     LongAxioms L ↔ ∃ η ω : ℝ, 0 < η ∧ 0 < ω ∧
       ∀ (ι : Type) (St : ι → Type) (Hy : Hierarchy ℝ ℝ H A Ar ι St), Hy.Timed →
         ∀ (pow Lbar : Sit ι St → ℝ) (s : Sit ι St), L ι St Hy pow Lbar s =
-          levelL η (Hy.lowCount (fun s => lowOf η (pow s)) (fun d => 1 - discExp ω d)
-            (discExp ω) (fun s => lowOf η (Lbar s)) s) := by
+          levelL η (Hy.lowCount (fun s => lowOf η (pow s)) (fun d => 1 - expFactor ω d)
+            (expFactor ω) (fun s => lowOf η (Lbar s)) s) := by
   constructor
   · rintro ⟨R, hR, h⟩
     obtain ⟨η, ω, hη, hω, e⟩ := (lowAxioms_iff_real R).1 h
@@ -243,7 +243,7 @@ theorem longAxioms_iff_real (L : HierLong ℝ H A Ar) :
     rw [← levelL_lowOf hη.ne' (L ι St Hy pow Lbar s), e1]
     rfl
   · rintro ⟨η, ω, hη, hω, h⟩
-    exact (longAxioms_iff ⟨1, one_pos⟩ L).2 ⟨η, discExp ω, hη, isDisc_exp hω, h⟩
+    exact (longAxioms_iff ⟨1, one_pos⟩ L).2 ⟨η, expFactor ω, hη, isDisc_exp hω, h⟩
 
 /-- **With the note's present power, a long-term power that meets the axioms is the note's `metricL`
 up to a constant.** For the exponent `η` and the rate `ω` of the axioms, and all parameters of
@@ -279,9 +279,9 @@ theorem LongAxioms.eq_metricL {L : HierLong ℝ H A Ar} (h : LongAxioms L) :
       fun s => m.ωr * VLbar s := funext fun s => by
     rw [← hlev (hpos s), lowOf_levelL hη.ne' (mul_pos hω (hpos s))]
   have htw : (fun d : ℝ => 1 - Real.exp (-(m.ωr * d))) = fun d => m.ωr * stayExp m.ωr d :=
-    funext fun d => by rw [stayExp, discExp, mul_div_cancel₀ _ hω.ne']
-  have h0 : stayExp m.ωr 0 = 0 := by simp [stayExp, discExp]
-  have h1 : discExp m.ωr 0 = 1 := by simp [discExp]
+    funext fun d => by rw [stayExp, expFactor, mul_div_cancel₀ _ hω.ne']
+  have h0 : stayExp m.ωr 0 = 0 := by simp [stayExp, expFactor]
+  have h1 : expFactor m.ωr 0 = 1 := by simp [expFactor]
   rw [hedge, htw] at e1
   have e2 := (hT.lowCount_mul le_rfl (fun s => lowOf m.η (Hy.metricP m Vbar s)) h0 h1 VLbar m.ωr s)
   have e3 : lowOf m.η (L ι St Hy (Hy.metricP m Vbar)

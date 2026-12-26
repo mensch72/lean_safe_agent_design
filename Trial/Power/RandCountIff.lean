@@ -70,7 +70,7 @@ theorem termReal_mul (ζ : ℝ) {w w' q q' : ℝ} (hw : 0 ≤ w) (hw' : 0 ≤ w'
 
 The result is `p e^(−ω d)`. -/
 theorem laplace_ofReal_dirac (ω : ℝ) {p : ℝ} (hp : 0 ≤ p) (d : ℝ) :
-    laplace ω (ENNReal.ofReal p • Measure.dirac d) = p * discExp ω d := by
+    laplace ω (ENNReal.ofReal p • Measure.dirac d) = p * expFactor ω d := by
   rw [laplace_smul_dirac, ENNReal.toReal_ofReal hp]
 
 /-- the discounted probability of a sure time.
@@ -79,7 +79,7 @@ theorem laplace_ofReal_dirac (ω : ℝ) {p : ℝ} (hp : 0 ≤ p) (d : ℝ) :
 * `d`: the time
 
 The result is `e^(−ω d)`. -/
-theorem laplace_dirac (ω d : ℝ) : laplace ω (Measure.dirac d) = discExp ω d := by
+theorem laplace_dirac (ω d : ℝ) : laplace ω (Measure.dirac d) = expFactor ω d := by
   have h := laplace_smul_dirac ω 1 d
   rwa [one_smul, ENNReal.toReal_one, one_mul] at h
 
@@ -126,14 +126,14 @@ theorem timeCountAxioms_timeCount (hζ : 0 < ζ) (hω : 0 ≤ ω) :
     refine add_le_add_left (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ?_
       (wpos hk).le) (zero_le_one.trans hk.one_le)) _
     exact Real.rpow_le_rpow (cap hk.wait) (laplace_mono hω hk.wait hμ hle) hζ.le
-  · refine ⟨1, discExp ω 1, one_pos, Real.exp_pos _, discExp_le_one hω zero_le_one,
+  · refine ⟨1, expFactor ω 1, one_pos, Real.exp_pos _, expFactor_le_one hω zero_le_one,
       fun k n _ _ => ?_⟩
     rw [timeCount_cons, timeCount_cons]
-    show termReal ζ (k.act * k.vol) (laplace ω (ENNReal.ofReal (discExp ω 1) •
+    show termReal ζ (k.act * k.vol) (laplace ω (ENNReal.ofReal (expFactor ω 1) •
       Measure.dirac 0)) * k.later + _ ≤ termReal ζ (k.act * k.vol)
         (laplace ω (Measure.dirac 1)) * k.later + _
-    rw [laplace_ofReal_dirac ω (show 0 ≤ discExp ω 1 from (Real.exp_pos _).le), laplace_dirac,
-      discExp_zero, mul_one]
+    rw [laplace_ofReal_dirac ω (show 0 ≤ expFactor ω 1 from (Real.exp_pos _).le), laplace_dirac,
+      expFactor_zero, mul_one]
   · rw [timeCount_cons, timeCount_cons] at e ⊢
     have h3 : laplace ω k.law = laplace ω μ := by
       have h4 := mul_right_cancel₀ (zero_lt_one.trans_le hk.one_le).ne' (add_right_cancel e)
@@ -148,12 +148,12 @@ theorem timeCountAxioms_timeCount (hζ : 0 < ζ) (hω : 0 ≤ ω) :
       (zero_lt_one.trans_le hk.one_le)) _
     show laplace ω (ENNReal.ofReal p • Measure.dirac 0) ^ ζ <
       laplace ω (ENNReal.ofReal p' • Measure.dirac 0) ^ ζ
-    rw [laplace_ofReal_dirac ω hp, laplace_ofReal_dirac ω (hp.trans hlt.le), discExp_zero,
+    rw [laplace_ofReal_dirac ω hp, laplace_ofReal_dirac ω (hp.trans hlt.le), expFactor_zero,
       mul_one, mul_one]
     exact Real.rpow_lt_rpow hp hlt hζ
   · rw [← Multiset.cons_zero, timeCount_cons, timeCount_zero]
     show termReal ζ (1 * 1) (laplace ω (Measure.dirac 0)) * 1 + 1 = 2 * 1
-    rw [laplace_dirac, discExp_zero, termReal, Real.one_rpow, mul_one (1 : ℝ), Real.one_rpow]
+    rw [laplace_dirac, expFactor_zero, termReal, Real.one_rpow, mul_one (1 : ℝ), Real.one_rpow]
     norm_num
   · have hs : 0 < v + v' := add_pos hv hv'
     have term : ∀ u : ℝ, 0 < u → termReal ζ (k.act * u)
@@ -387,7 +387,7 @@ theorem exists_one (h : TimeCountAxioms Φ) : ∃ ζ ω : ℝ, 0 < ζ ∧ 0 ≤ 
   have none : ∀ a ∈ (0 : Multiset TimeDatum), a.Good := fun a ha =>
     absurd ha (Multiset.notMem_zero a)
   have lim : ∀ s : ℕ → Meas ℝ ℝ, (∀ n, IsWaitLaw (s n)) →
-      Tendsto (fun n => Meas.expect (s n) (discExp ω)) atTop (𝓝 (laplace ω e.law)) →
+      Tendsto (fun n => Meas.expect (s n) (expFactor ω)) atTop (𝓝 (laplace ω e.law)) →
         Tendsto (fun n => timeCount ζ ω {(⟨e.act, e.vol, s n, e.later⟩ : WayDatum).toTime}) atTop
           (𝓝 (timeCount ζ ω {e})) := fun s hs hl => by
     have h1 := (((hl.rpow_const (p := ζ) (Or.inr hζ.le)).const_mul
@@ -547,8 +547,8 @@ theorem timeCount_unique {ζ ω ζ' ω' : ℝ} (hζ' : 0 < ζ')
   have e1 : ζ = ζ' := by
     have h1 := get (ENNReal.ofReal (1 / 2) • Measure.dirac 0)
       ((isTimeLaw_dirac le_rfl).smul (by simp))
-    rw [laplace_ofReal_dirac _ (by norm_num), laplace_ofReal_dirac _ (by norm_num), discExp_zero,
-      discExp_zero, mul_one] at h1
+    rw [laplace_ofReal_dirac _ (by norm_num), laplace_ofReal_dirac _ (by norm_num), expFactor_zero,
+      expFactor_zero, mul_one] at h1
     exact (Real.rpow_right_inj (by norm_num) (by norm_num)).1 h1
   refine ⟨e1, ?_⟩
   have h2 := get (Measure.dirac 1) (isTimeLaw_dirac zero_le_one)

@@ -3813,7 +3813,8 @@ nine files; L1 to L7, L10 to L16) is the starting point of Stage 1. Its referenc
 recursion to `Core/Fin`, its goal labels and first metrics to `Metrics/` (split by task 2.18
 between `Models/Goals` and `Power/Metrics`), and its tree view and its bridges of distributions to
 `Models/EFG` and `Bridges/Mathlib`; the module names of the sketch are
-not kept. The tree view stays in `Trial/CoreSketch/Views.lean` until task 2.3, because it is
+not kept. The tree view stayed in `Trial/CoreSketch/Views.lean` until task 2.3
+(`Trial/Resp/Unfold.lean`; the sketch was deleted on 26 December 2026), because it was
 compiled against a structural copy of the library's tree type, which the main library should not
 carry. Working default for Stage 1: the core files are built in the design's order, the reference
 layer, `Core/Dist`, `Core/Linear`, `Core/Eval`, `Core/Fin` and the first metrics, with views and
@@ -4421,8 +4422,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   Result (13 December 2026): under L16 (Section 6.2, "Result (task 2.3 …)") and in
   `notes/responsibility-bridge.md`, Section 10; `Trial/Resp/Unfold.lean`, `Embed.lean` (one
   `sorry`, `roundTrip_renaming`, proved on 24 December 2026 in `EmbedRoundTrip.lean`) and
-  `Examples.lean`. Left: the superseded copy `TreeTarget` in
-  `Trial/CoreSketch/Views.lean`.
+  `Examples.lean`. The superseded copy `TreeTarget` in
+  `Trial/CoreSketch/Views.lean` was deleted on 26 December 2026 (batch 73).
 - 2.4 Assistance games: the optional utility label; the AI player's belief as a conditional
   probability; the value as an expected discounted sum. Utility goals are a goal family without a
   volume, the prior over them is a probability that belongs to `CIRL`, and the human's own
@@ -4907,7 +4908,7 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   lists for `E^ζ` and for the family. An axiom that treats chance for one human and inequality
   between humans alike excludes "no compensation" (`people_veil_iff`, `not_veil_of_noComp`), and a
   lot that everybody sees is no gain on average for all if it is none for one human
-  (`peoplePower_lotNoGain`). *Random times (26 December 2026; Section 15 of the note):* the same
+  (`groupPower_lotNoGain`). *Random times (26 December 2026; Section 15 of the note):* the same
   five axioms, asked of prospects, in which the time to an outcome is random with any law, a plan
   may come to nothing and there may be any number of plans, hold exactly for the metric of the
   published note with its mean discount (`prospectAxioms_iff`); so do the axioms on groups and on
@@ -6722,8 +6723,8 @@ modules `SafeAgents.Core.Dist.Meas`, `SafeAgents.Core.Dist.FinDist`, `SafeAgents
 `SafeAgents.Models.Goals` and `SafeAgents.Power.Metrics`), `SafeAgents.Examples.Toy` and
 `SafeAgents.Bridges.Mathlib` (in the sketch: `Trial.CoreSketch.Meas`, `Dist`, `Linear`, `Eval`,
 `Game`, `Metric`, `Toy` and `Bridges`), to which the batch of 9 and 10 December 2026 added
-`SafeAgents.Core.Wait`; the tree view and the set-valued operator stay in
-`Trial/CoreSketch/Views.lean` until task 2.3. The namespace is `SafeAgents`. The blocks below are
+`SafeAgents.Core.Wait`; the tree view is in `Trial/Resp/Unfold.lean` since task 2.3, the set-valued
+operator in `Trial/Aspiration/Sets.lean`. The namespace is `SafeAgents`. The blocks below are
 quoted verbatim from these files as they are after that batch. `Charges` and `toFinsupp` are in
 namespace `FinDist`; `isTerminal`, `IsMove`, `WF` and `Staged` are in namespace `EventGameForm`,
 with the variables `{S : GameSig} {X K : Type} (G : EventGameForm S X K)`; `OnMenu` and `Legal` are

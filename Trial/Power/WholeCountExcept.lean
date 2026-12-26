@@ -54,7 +54,7 @@ noncomputable def exceptData (w : ℝ) : CountAxiom → Multiset WayDatum → �
   | .flat => famCount id Real.sqrt 0 0 (capRead 1 0)
   | .longer => famCount id id 0 0 (capRead 1 (-1))
   | .someWait => famCount id id 0 0 fun μ => μ 0
-  | .exchange => famCount id id (-1) (-1) fun μ => Meas.mass μ * Meas.expect μ (discExp 1)
+  | .exchange => famCount id id (-1) (-1) fun μ => Meas.mass μ * Meas.expect μ (expFactor 1)
   | .likelier => famCount id id 1 1 fun _ => 1
   | .unit => famCount id (fun x => x + 1) 0 0 (capRead 1 0)
   | .split => famCount id id 1 1 (capRead 1 0)
@@ -165,7 +165,7 @@ theorem famCond_reading {α : ℝ} {B : Meas ℝ ℝ → ℝ} {b : CountAxiom}
 
 The result is `capRead 1 0 (c • Meas.pure 0) = c`. -/
 theorem capRead_one_now (c : ℝ) : capRead 1 0 (c • Meas.pure 0) = c := by
-  rw [capRead_sure, discExp_zero, mul_one, Real.rpow_one]
+  rw [capRead_sure, expFactor_zero, mul_one, Real.rpow_one]
 
 /-- the empty list has no waypoint.
 
@@ -268,10 +268,10 @@ theorem except_longer (A : Type) : FamExcept A .longer id id 0 0 (capRead 1 (-1)
       (lawDatum_fits (isWaitLaw_sure le_rfl zero_le_one le_rfl))
       (lawDatum_fits (isWaitLaw_sure zero_le_one zero_le_one le_rfl)) forall_none
     simp only [famCount, Multiset.map_cons, Multiset.map_zero, Multiset.sum_cons,
-      Multiset.sum_zero, capRead_sure, discExp_zero, Real.one_rpow, Real.rpow_one, id, one_mul,
+      Multiset.sum_zero, capRead_sure, expFactor_zero, Real.one_rpow, Real.rpow_one, id, one_mul,
       mul_one, add_zero] at h'
-    have h2 : (1 : ℝ) < discExp (-1) 1 := by
-      rw [discExp]
+    have h2 : (1 : ℝ) < expFactor (-1) 1 := by
+      rw [expFactor]
       exact Real.one_lt_exp_iff.2 (by norm_num)
     linarith
 
@@ -322,42 +322,42 @@ theorem except_someWait (A : Type) : FamExcept A .someWait id id 0 0 fun μ => �
 
 The result is `FamExcept`. -/
 theorem except_exchange (A : Type) : FamExcept A .exchange id id (-1) (-1)
-    fun μ => Meas.mass μ * Meas.expect μ (discExp 1) := by
+    fun μ => Meas.mass μ * Meas.expect μ (expFactor 1) := by
   have hs : ∀ p d : ℝ, Meas.mass (p • Meas.pure d : Meas ℝ ℝ) *
-      Meas.expect (p • Meas.pure d) (discExp 1) = p * (p * discExp 1 d) := fun p d => by
+      Meas.expect (p • Meas.pure d) (expFactor 1) = p * (p * expFactor 1 d) := fun p d => by
     rw [mass_smul, Meas.mass_pure, mul_one, Meas.expect_smul, Meas.expect_pure, smul_eq_mul]
-  have hd0 : ∀ d, 0 < discExp 1 d := fun d => Real.exp_pos _
+  have hd0 : ∀ d, 0 < expFactor 1 d := fun d => Real.exp_pos _
   have hs1 : ∀ d : ℝ, Meas.mass (Meas.pure d : Meas ℝ ℝ) *
-      Meas.expect (Meas.pure d : Meas ℝ ℝ) (discExp 1) = discExp 1 d := fun d => by
+      Meas.expect (Meas.pure d : Meas ℝ ℝ) (expFactor 1) = expFactor 1 d := fun d => by
     simpa using hs 1 d
   refine ⟨⟨fun _ _ _ h => h, le_rfl, (famBase_note 1 0).g_pos, fun μ h => mul_nonneg
     ((capability_mem zero_le_one h).1.trans (capability_mem zero_le_one h).2)
     (capability_mem zero_le_one h).1⟩, fun b hb => famCond_reading (fun _ μ ν _ _ => ?_)
-      (fun _ p d d' hw hd => ?_) (fun _ => ⟨1, discExp 1 1, one_pos, hd0 1,
-        discExp_le_one zero_le_one zero_le_one, ?_⟩) (fun h => absurd h hb)
-      (fun _ p p' hp h => ?_) (fun _ => by rw [hs1, discExp_zero]) fun _ μ r _ hr => ?_,
+      (fun _ p d d' hw hd => ?_) (fun _ => ⟨1, expFactor 1 1, one_pos, hd0 1,
+        expFactor_le_one zero_le_one zero_le_one, ?_⟩) (fun h => absurd h hb)
+      (fun _ p p' hp h => ?_) (fun _ => by rw [hs1, expFactor_zero]) fun _ μ r _ hr => ?_,
     fun h => ?_⟩
   · rw [Meas.mass_eq_expect, Meas.mass_eq_expect, Meas.mass_eq_expect,
       expect_waitConv (f := fun _ => 1) (fun _ _ => (one_mul _).symm),
-      expect_waitConv (discExp_add 1)]
+      expect_waitConv (expFactor_add 1)]
     ring
   · have hp0 := nonneg_of_isWaitLaw hw
     simp only [hs]
     refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ hp0) hp0
     exact Real.exp_le_exp.2 (by linarith)
   · show Meas.mass _ * _ ≤ Meas.mass _ * _
-    rw [hs, hs1, discExp_zero, mul_one]
-    exact mul_le_of_le_one_right (hd0 1).le (discExp_le_one zero_le_one zero_le_one)
+    rw [hs, hs1, expFactor_zero, mul_one]
+    exact mul_le_of_le_one_right (hd0 1).le (expFactor_le_one zero_le_one zero_le_one)
   · show Meas.mass _ * _ < Meas.mass _ * _
-    rw [hs, hs, discExp_zero, mul_one, mul_one]
+    rw [hs, hs, expFactor_zero, mul_one, mul_one]
     nlinarith
   · show Meas.mass (r • μ) * _ = r ^ (1 - (-1 : ℝ)) * (Meas.mass μ * _)
     rw [mass_smul, Meas.expect_smul, smul_eq_mul, show 1 - (-1 : ℝ) = (2 : ℕ) by norm_num,
       Real.rpow_natCast]
     ring
   · -- `δ_{log 4}/2` and `δ₀/4` count alike, but not together with `δ₀/2`
-    have h4 : discExp 1 (Real.log 4) = 1 / 4 := by
-      rw [discExp, one_mul, Real.exp_neg, Real.exp_log (by norm_num)]
+    have h4 : expFactor 1 (Real.log 4) = 1 / 4 := by
+      rw [expFactor, one_mul, Real.exp_neg, Real.exp_log (by norm_num)]
       norm_num
     have hl : 0 ≤ Real.log 4 := Real.log_nonneg (by norm_num)
     have w1 := isWaitLaw_sure hl (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)
@@ -370,11 +370,11 @@ theorem except_exchange (A : Type) : FamExcept A .exchange id id (-1) (-1)
       (lawDatum_fits (isWaitLaw_add w2 w3 (by
         rw [mass_smul, mass_smul, Meas.mass_pure]; norm_num))) forall_none
       (by
-        simp only [famCount, Multiset.map_cons, Multiset.map_zero, hs, h4, discExp_zero]
+        simp only [famCount, Multiset.map_cons, Multiset.map_zero, hs, h4, expFactor_zero]
         norm_num)
     simp only [famCount, Multiset.map_cons, Multiset.map_zero, Multiset.sum_cons,
       Multiset.sum_zero, mass_add, mass_smul, Meas.mass_pure, Meas.expect_add, Meas.expect_smul,
-      Meas.expect_pure, h4, discExp_zero, Real.one_rpow, id, smul_eq_mul] at h'
+      Meas.expect_pure, h4, expFactor_zero, Real.one_rpow, id, smul_eq_mul] at h'
     norm_num at h'
 
 /-- `likelier`: `V = 1 + ∑ v V(s′)`.

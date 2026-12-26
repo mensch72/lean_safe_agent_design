@@ -303,8 +303,8 @@ theorem VL_end (p : Sit Bool Place → Bool → ℝ) {e : Fin 3} (he : e ≠ 0) 
     exact ih false
 
 /-- What the end of the long way counts now: half of it, since the way takes the time `log 2`. -/
-theorem disc_log : discExp 1 (Real.log 2) = 1 / 2 := by
-  rw [discExp, one_mul, Real.exp_neg, Real.exp_log two_pos, one_div]
+theorem disc_log : expFactor 1 (Real.log 2) = 1 / 2 := by
+  rw [expFactor, one_mul, Real.exp_neg, Real.exp_log two_pos, one_div]
 
 /-- **The number of goals at the start**: `1 + 75 t²` if the robot takes the long way with
 probability `t`.
@@ -326,11 +326,11 @@ theorem V_start (p : Sit Bool Place → Bool → ℝ) (up : Sit Bool Place) :
     show (1 : ℝ) * 1 / 1 = 1
     norm_num
   have a1 : Meas.expect (data.aimOf true () (0 : Fin 3) (none, (1 : Fin 3)) true)
-      (discExp data.par.ωH) = 1 / 2 := by
-    show Meas.expect (Meas.pure (Real.log 2)) (discExp 1) = 1 / 2
+      (expFactor data.par.ωH) = 1 / 2 := by
+    show Meas.expect (Meas.pure (Real.log 2)) (expFactor 1) = 1 / 2
     rw [Meas.expect_pure, disc_log]
   have a2 : Meas.expect (data.aimOf true () (0 : Fin 3) (none, (1 : Fin 3)) false)
-      (discExp data.par.ωH) = 0 := Meas.expect_zero _
+      (expFactor data.par.ωH) = 0 := Meas.expect_zero _
   have v : data.V p () ((⟨true, (1 : Fin 3)⟩ : Σ i, Place i) :: up) = 300 :=
     V_end p (by decide) up true
   rw [w, a1, a2, v]
@@ -394,14 +394,14 @@ theorem weights (p : Sit Bool Place → Bool → ℝ) (up : Sit Bool Place) :
   have hw := weight_now p s (by rw [V_start]; exact hV)
   rw [V_start] at hw
   have q1 : data.QMove p s true = levelL 2 ((2 : ℝ) ^ (-(2 * data.P p s)) * stayExp 1 (Real.log 2) +
-      discExp 1 (Real.log 2) * data.VL p ((⟨true, (1 : Fin 3)⟩ : Σ i, Place i) :: up)) :=
+      expFactor 1 (Real.log 2) * data.VL p ((⟨true, (1 : Fin 3)⟩ : Σ i, Place i) :: up)) :=
     (OpenHier.QMove_eq ok p ⟨true, (0 : Fin 3)⟩ up true).trans
       (congrArg (levelL 2) (Meas.expect_pure (Real.log 2, (1 : Fin 3)) _))
   have q2 : data.QMove p s false = levelL 2 ((2 : ℝ) ^ (-(2 * data.P p s)) * stayExp 1 0 +
-      discExp 1 0 * data.VL p ((⟨true, (2 : Fin 3)⟩ : Σ i, Place i) :: up)) :=
+      expFactor 1 0 * data.VL p ((⟨true, (2 : Fin 3)⟩ : Σ i, Place i) :: up)) :=
     (OpenHier.QMove_eq ok p ⟨true, (0 : Fin 3)⟩ up false).trans
       (congrArg (levelL 2) (Meas.expect_pure ((0 : ℝ), (2 : Fin 3)) _))
-  have d0 : discExp 1 0 = 1 := by rw [discExp, mul_zero, neg_zero, Real.exp_zero]
+  have d0 : expFactor 1 0 = 1 := by rw [expFactor, mul_zero, neg_zero, Real.exp_zero]
   constructor
   · show Real.exp (Real.log 2 * (2 * data.QMove p s true)) = _
     rw [q1, hw, stayExp, disc_log, VL_end p (by decide) up true, ite_eq_left rfl,

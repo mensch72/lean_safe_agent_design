@@ -607,23 +607,23 @@ theorem utility_asOne [Fintype I] (hD : D.Ok) (P : I → HierServed H A Γ Θ ι
     rfl
   · have e : ∀ P : HierServed H A Γ Θ ι St, (D.serving P).utility θ p s =
         meanAct (D.hier.base.menuAt s) (p s) fun a => OpenHier.mean (fun i x => D.given θ i x a)
-          (fun d s' => discExp P.rate d * (P.gain θ s' + (D.serving P).utility θ p s')) s :=
+          (fun d s' => expFactor P.rate d * (P.gain θ s' + (D.serving P).utility θ p s')) s :=
       fun P => (OpenHier.back_move _ _ p hs).trans (Finset.sum_congr rfl fun a ha =>
         congrArg (p s a * ·) (OpenHier.mean_congr (hD.given θ hθ s hs a ha) fun d s' h =>
-          congrArg (fun z => discExp P.rate d * (P.gain θ s' + z)) (ite_eq_left h)))
+          congrArg (fun z => expFactor P.rate d * (P.gain θ s' + z)) (ite_eq_left h)))
     rw [e, Finset.sum_congr rfl fun i _ => by rw [e (P i)]]
     simp only [meanAct, Finset.mul_sum]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun a ha => ?_
     have h1 : OpenHier.mean (fun i x => D.given θ i x a) (fun d s' =>
-        discExp (asOne P ω P₀).rate d * ((asOne P ω P₀).gain θ s' +
+        expFactor (asOne P ω P₀).rate d * ((asOne P ω P₀).gain θ s' +
           (D.serving (asOne P ω P₀)).utility θ p s')) s =
         ∑ i, (P i).alpha * OpenHier.mean (fun i x => D.given θ i x a) (fun d s' =>
-          discExp (P i).rate d * ((P i).gain θ s' + (D.serving (P i)).utility θ p s')) s := by
+          expFactor (P i).rate d * ((P i).gain θ s' + (D.serving (P i)).utility θ p s')) s := by
       rw [← mean_weighted]
       refine OpenHier.mean_congr (hD.given θ hθ s hs a ha) fun d s' h => ?_
       rw [ih s' h]
-      show discExp ω d * (∑ i, (P i).alpha * (P i).gain θ s' + _) = _
+      show expFactor ω d * (∑ i, (P i).alpha * (P i).gain θ s' + _) = _
       rw [← Finset.sum_add_distrib, Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ => by rw [hω i]; ring
     rw [h1, Finset.mul_sum]
@@ -658,10 +658,10 @@ theorem sum_one_principal [Fintype I] (hD : D.Ok) (P : I → HierServed H A Γ �
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun θ hθ => ?_
   have h1 : OpenHier.mean (fun i x => D.given θ i x a) (fun d s' =>
-      discExp ω d * (∑ i, (P i).alpha * (P i).gain θ s' +
+      expFactor ω d * (∑ i, (P i).alpha * (P i).gain θ s' +
         (D.serving (asOne P ω P₀)).utility θ p s')) s =
       ∑ i, (P i).alpha * OpenHier.mean (fun i x => D.given θ i x a) (fun d s' =>
-        discExp (P i).rate d * ((P i).gain θ s' + (D.serving (P i)).utility θ p s')) s := by
+        expFactor (P i).rate d * ((P i).gain θ s' + (D.serving (P i)).utility θ p s')) s := by
     rw [← mean_weighted]
     refine congrArg (fun f => OpenHier.mean _ f s) (funext fun d => funext fun s' => ?_)
     rw [utility_asOne hD P hω P₀ hθ, ← Finset.sum_add_distrib, Finset.mul_sum]

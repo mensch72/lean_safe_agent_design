@@ -128,8 +128,8 @@ omit [Outlook σ] in
 * `m`: the group (implicit), with `h`: the metrics agree on its situations
 
 The result is the equation of the two values. -/
-theorem peoplePower_congr {ξ : ℝ} {X Y : σ → ℝ} {m : Multiset (ℝ × σ)}
-    (h : ∀ q ∈ m, X q.2 = Y q.2) : peoplePower ξ X m = peoplePower ξ Y m :=
+theorem groupPower_congr {ξ : ℝ} {X Y : σ → ℝ} {m : Multiset (ℝ × σ)}
+    (h : ∀ q ∈ m, X q.2 = Y q.2) : groupPower ξ X m = groupPower ξ Y m :=
   congrArg (aggOf ξ) (Multiset.map_congr rfl fun q hq => by rw [h q hq])
 
 omit [Outlook σ] in
@@ -141,10 +141,10 @@ omit [Outlook σ] in
 * `X`: the metric for one human
 * `S`: the situation
 
-The result is `alone (peoplePower ξ X) S = X S`. -/
-theorem alone_peoplePower {ξ : ℝ} (hξ : ξ ≠ 0) (X : σ → ℝ) (S : σ) :
-    alone (peoplePower ξ X) S = X S := by
-  rw [alone, peoplePower, Multiset.map_singleton, aggOf_one hξ]
+The result is `alone (groupPower ξ X) S = X S`. -/
+theorem alone_groupPower {ξ : ℝ} (hξ : ξ ≠ 0) (X : σ → ℝ) (S : σ) :
+    alone (groupPower ξ X) S = X S := by
+  rw [alone, groupPower, Multiset.map_singleton, aggOf_one hξ]
 
 /-- the sum of the lacks of power of a group is positive.
 
@@ -170,18 +170,18 @@ theorem peopleLow_pos (ξ : ℝ) (X : σ → ℝ) {m : Multiset (ℝ × σ)}
 * `ξ`: the exponent (implicit), with `hξ`: not 0
 * `X`: the metric for one human (implicit), with `hX`: the powers of two unrelated situations add up
 
-The result is `PeopleAxioms (peoplePower ξ X)`. -/
-theorem peoplePower_axioms {ξ : ℝ} (hξ : ξ ≠ 0) (hX : Outlook.AxiomOneAfterOther X) :
-    PeopleAxioms (peoplePower ξ X) where
+The result is `PeopleAxioms (groupPower ξ X)`. -/
+theorem groupPower_axioms {ξ : ℝ} (hξ : ξ ≠ 0) (hX : Outlook.AxiomOneAfterOther X) :
+    PeopleAxioms (groupPower ξ X) where
   split w w' S m _ := by
-    simp only [peoplePower, aggOf, Multiset.map_cons, aggLow_cons]
+    simp only [groupPower, aggOf, Multiset.map_cons, aggLow_cons]
     refine congrArg (levelL ξ) ?_
     ring
   separable w S m m' hw _ hm hm' := by
     have hp := mul_pos hw (lowOf_pos ξ (X S))
     have h1 := peopleLow_pos ξ X hm
     have h2 := peopleLow_pos ξ X hm'
-    simp only [peoplePower, aggOf, Multiset.map_cons, aggLow_cons]
+    simp only [groupPower, aggOf, Multiset.map_cons, aggLow_cons]
     rcases lt_or_gt_of_ne hξ with h | h
     · rw [levelL_le_iff_neg h (add_pos hp h1) (add_pos hp h2), levelL_le_iff_neg h h1 h2,
         add_le_add_iff_left]
@@ -194,7 +194,7 @@ theorem peoplePower_axioms {ξ : ℝ} (hξ : ξ ≠ 0) (hX : Outlook.AxiomOneAft
         exact Multiset.map_congr rfl fun q hq => by
           simp only [Function.comp]
           rw [hX _ _ (hm.member q hq).2 hT]
-    rw [alone_peoplePower hξ, peoplePower, e, aggOf, aggLow_raise,
+    rw [alone_groupPower hξ, groupPower, e, aggOf, aggLow_raise,
       levelL_mul ξ (lowOf_pos ξ _) (peopleLow_pos ξ X hm), levelL_lowOf hξ, add_comm]
     rfl
 
@@ -210,12 +210,12 @@ theorem peoplePower_axioms {ξ : ℝ} (hξ : ξ ≠ 0) (hX : Outlook.AxiomOneAft
 * `m`: the group (implicit), with `hm`
 
 The result is the inequality. -/
-theorem peoplePower_cons_le {ξ : ℝ} (hξ : 0 < ξ) (X : σ → ℝ) {w : ℝ} (hw : 0 < w)
+theorem groupPower_cons_le_self {ξ : ℝ} (hξ : 0 < ξ) (X : σ → ℝ) {w : ℝ} (hw : 0 < w)
     (S : σ) {m : Multiset (ℝ × σ)} (hm : IsPeople m) :
-    peoplePower ξ X ((w, S) ::ₘ m) ≤ peoplePower ξ X m := by
+    groupPower ξ X ((w, S) ::ₘ m) ≤ groupPower ξ X m := by
   have hp := mul_pos hw (lowOf_pos ξ (X S))
   have h1 := peopleLow_pos ξ X hm
-  simp only [peoplePower, aggOf, Multiset.map_cons, aggLow_cons]
+  simp only [groupPower, aggOf, Multiset.map_cons, aggLow_cons]
   rw [levelL_le_iff hξ (add_pos hp h1) h1]
   linarith
 
@@ -231,10 +231,10 @@ theorem peoplePower_cons_le {ξ : ℝ} (hξ : 0 < ξ) (X : σ → ℝ) {w : ℝ}
 * `m`: the other players (implicit), with `hm`
 
 The result is the inequality. -/
-theorem le_peoplePower_cons {ξ : ℝ} (hξ : ξ < 0) (X : σ → ℝ) {w : ℝ} (hw : 0 < w)
+theorem le_groupPower_cons {ξ : ℝ} (hξ : ξ < 0) (X : σ → ℝ) {w : ℝ} (hw : 0 < w)
     (S : σ) {m : Multiset (ℝ × σ)} (hm : IsPeople m) :
-    levelL ξ w + X S ≤ peoplePower ξ X ((w, S) ::ₘ m) := by
-  rw [peoplePower, Multiset.map_cons]
+    levelL ξ w + X S ≤ groupPower ξ X ((w, S) ::ₘ m) := by
+  rw [groupPower, Multiset.map_cons]
   exact le_aggOf_cons_of_neg hξ hw _ fun r hr => by
     obtain ⟨p, hp, rfl⟩ := Multiset.mem_map.1 hr
     exact (hm.member p hp).1
@@ -248,19 +248,19 @@ bounded.
 * `ξ`: the exponent (implicit), with `hξ`: not 0
 * `X`: the metric for one human (implicit), with `hX`: it exceeds every bound
 
-The result is `AxiomPeopleNoComp (peoplePower ξ X) ↔ 0 < ξ`. -/
-theorem peoplePower_noComp_iff {ξ : ℝ} (hξ : ξ ≠ 0) (hX : ∀ b, ∃ S : σ, Outlook.Ok S ∧ b < X S) :
-    AxiomPeopleNoComp (peoplePower ξ X) ↔ 0 < ξ := by
+The result is `AxiomPeopleNoComp (groupPower ξ X) ↔ 0 < ξ`. -/
+theorem groupPower_noComp_iff {ξ : ℝ} (hξ : ξ ≠ 0) (hX : ∀ b, ∃ S : σ, Outlook.Ok S ∧ b < X S) :
+    AxiomPeopleNoComp (groupPower ξ X) ↔ 0 < ξ := by
   constructor
   · rintro ⟨w, B, m, hw, hm, hB⟩
     by_contra hcon
     have hneg : ξ < 0 := lt_of_le_of_ne (not_lt.1 hcon) hξ
     obtain ⟨S, hS, hb⟩ := hX (B - levelL ξ w)
-    linarith [le_peoplePower_cons hneg X hw S hm, hB S hS]
+    linarith [le_groupPower_cons hneg X hw S hm, hB S hS]
   · intro h
     obtain ⟨S₁, h₁, _⟩ := hX 0
     have hm := isPeople_one one_pos h₁
-    exact ⟨1, _, _, one_pos, hm, fun S _ => peoplePower_cons_le h X one_pos S hm⟩
+    exact ⟨1, _, _, one_pos, hm, fun S _ => groupPower_cons_le_self h X one_pos S hm⟩
 
 /-! ### The characterisation, for any list on one human -/
 
@@ -313,14 +313,14 @@ theorem people_iff_of {A : (σ → ℝ) → Prop} (h1 : ∀ X, A X → Outlook.A
     (Φ : Multiset (ℝ × σ) → ℝ) :
     (PeopleAxioms Φ ∧ AxiomPeopleNoComp Φ ∧ A (alone Φ)) ↔
       ∃ (ξ : ℝ) (X : σ → ℝ), 0 < ξ ∧ A X ∧
-        ∀ m, IsPeople m → Φ m = peoplePower ξ X m := by
+        ∀ m, IsPeople m → Φ m = groupPower ξ X m := by
   have big : ∀ X, A X → ∀ b, ∃ S : σ, Outlook.Ok S ∧ b < X S := fun X hX b => by
     obtain ⟨T, hT, e⟩ := h2 X hX (|b| + 1) (by positivity)
     exact ⟨T, hT, by rw [e]; linarith [le_abs_self b]⟩
   constructor
   · rintro ⟨hp, hn, ha⟩
     obtain ⟨ξ, hξ, e⟩ := people_form hp (h2 _ ha)
-    have hn' : AxiomPeopleNoComp (peoplePower ξ (alone Φ)) := by
+    have hn' : AxiomPeopleNoComp (groupPower ξ (alone Φ)) := by
       obtain ⟨w, B, m, hw, hm, hB⟩ := hn
       exact ⟨w, B, m, hw, hm, fun S hS => by
         have hc : IsPeople ((w, S) ::ₘ m) := by
@@ -328,10 +328,10 @@ theorem people_iff_of {A : (σ → ℝ) → Prop} (h1 : ∀ X, A X → Outlook.A
           exact (isPeople_one hw hS).add hm
         rw [← e _ hc]
         exact hB S hS⟩
-    exact ⟨ξ, alone Φ, (peoplePower_noComp_iff hξ (big _ ha)).1 hn', ha, e⟩
+    exact ⟨ξ, alone Φ, (groupPower_noComp_iff hξ (big _ ha)).1 hn', ha, e⟩
   · rintro ⟨ξ, X, hξ, hX, e⟩
-    refine ⟨(peoplePower_axioms hξ.ne' (h1 X hX)).congr e, ?_, h3 _ X (fun S hS => ?_) hX⟩
-    · obtain ⟨w, B, m, hw, hm, hB⟩ := (peoplePower_noComp_iff hξ.ne' (big X hX)).2 hξ
+    refine ⟨(groupPower_axioms hξ.ne' (h1 X hX)).congr e, ?_, h3 _ X (fun S hS => ?_) hX⟩
+    · obtain ⟨w, B, m, hw, hm, hB⟩ := (groupPower_noComp_iff hξ.ne' (big X hX)).2 hξ
       exact ⟨w, B, m, hw, hm, fun S hS => by
         have hc : IsPeople ((w, S) ::ₘ m) := by
           rw [← Multiset.singleton_add]
@@ -339,7 +339,7 @@ theorem people_iff_of {A : (σ → ℝ) → Prop} (h1 : ∀ X, A X → Outlook.A
         rw [e _ hc]
         exact hB S hS⟩
     · rw [alone, e _ (isPeople_one one_pos hS)]
-      exact alone_peoplePower hξ.ne' X S
+      exact alone_groupPower hξ.ne' X S
 
 end GoalFree
 

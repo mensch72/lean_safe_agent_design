@@ -165,7 +165,7 @@ The result is `IsDisc (disc ω)`. -/
 theorem isDisc_disc {ω : ℝ} (hω : 0 < ω) : IsDisc (disc ω) where
   zero := by
     show disc ω (sure 0) = 1
-    rw [disc_sure ω le_rfl, discExp, mul_zero, neg_zero, Real.exp_zero]
+    rw [disc_sure ω le_rfl, expFactor, mul_zero, neg_zero, Real.exp_zero]
   add d d' _ _ := disc_add ω d d'
   pos d _ := (disc_mem hω.le d).1
   lt_one _ hd := disc_lt_one hω hd
@@ -458,21 +458,21 @@ theorem tendsto_tail (d : RandTime) {ε : ℝ} (hε : 0 < ε) :
 
 The result is `a = b`. -/
 theorem eq_of_sure {b : RandTime → ℝ} (h : IsDisc a) (hA : IsAffine a) (h' : IsDisc b)
-    (hB : IsAffine b) {ω : ℝ} (e : ∀ d, 0 ≤ d → a (sure d) = discExp ω d)
-    (e' : ∀ d, 0 ≤ d → b (sure d) = discExp ω d) : a = b := by
+    (hB : IsAffine b) {ω : ℝ} (e : ∀ d, 0 ≤ d → a (sure d) = expFactor ω d)
+    (e' : ∀ d, 0 ≤ d → b (sure d) = expFactor ω d) : a = b := by
   funext d
-  have h1 : ∀ ε : ℝ, 0 < ε → |a d - b d| ≤ 1 - Real.exp (-ε) * discExp ω ε := fun ε hε => by
+  have h1 : ∀ ε : ℝ, 0 < ε → |a d - b d| ≤ 1 - Real.exp (-ε) * expFactor ω ε := fun ε hε => by
     have h2 := (tendsto_tail d hε).const_add (1 - Real.exp (-ε) * a (sure ε))
     rw [add_zero] at h2
     rw [← e ε hε.le]
     exact ge_of_tendsto' h2 fun n =>
       abs_sub_le_of_sure h hA h' hB hε.le ((e ε hε.le).trans (e' ε hε.le).symm) n d
-  have h3 : Tendsto (fun ε : ℝ => 1 - Real.exp (-ε) * discExp ω ε) (𝓝[>] 0) (𝓝 0) := by
-    have hc : Continuous fun ε : ℝ => 1 - Real.exp (-ε) * discExp ω ε := by
-      unfold discExp
+  have h3 : Tendsto (fun ε : ℝ => 1 - Real.exp (-ε) * expFactor ω ε) (𝓝[>] 0) (𝓝 0) := by
+    have hc : Continuous fun ε : ℝ => 1 - Real.exp (-ε) * expFactor ω ε := by
+      unfold expFactor
       fun_prop
     have h4 := (hc.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))
-    simpa [discExp] using h4
+    simpa [expFactor] using h4
   have h5 : |a d - b d| ≤ 0 :=
     ge_of_tendsto h3 (eventually_nhdsWithin_of_forall fun ε hε => h1 ε hε)
   exact sub_eq_zero.1 (abs_eq_zero.1 (le_antisymm h5 (abs_nonneg _)))
@@ -494,7 +494,7 @@ theorem eq_disc (h : IsDisc a) (hA : IsAffine a) : ∃ ω : ℝ, 0 < ω ∧ a = 
   have hω : 0 < -Real.log γ := neg_pos.2 (Real.log_neg h0 h1)
   refine ⟨-Real.log γ, hω, eq_of_sure h hA (isDisc_disc hω) (isAffine_disc hω.le)
     (fun d hd => ?_) fun d hd => disc_sure _ hd⟩
-  rw [hγ d hd, Real.rpow_def_of_pos h0, discExp]
+  rw [hγ d hd, Real.rpow_def_of_pos h0, expFactor]
   congr 1
   ring
 

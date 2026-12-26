@@ -490,13 +490,13 @@ theorem TwoPoint.groups {μ : Prospect Bool} {θ ξ k : ℝ} (h : TwoPoint L μ 
 
 /-- a sure course with two halves of the same weight, first over the humans.
 
-* `hd`, `e`: `0 ≤ d`; `discExp p.r d = 1 / 2`
+* `hd`, `e`: `0 ≤ d`; `expFactor p.r d = 1 / 2`
 * `p`: the numbers
 * `d`: the time in the first situation (implicit), `hd`: not negative, `e`: its discount factor is
   one half
 
 The result is `TwoPoint` with the exponents `η` and `ξ`. -/
-theorem htc_half (p : Exps) {d : ℝ} (hd : 0 ≤ d) (e : discExp p.r d = 1 / 2) :
+theorem htc_half (p : Exps) {d : ℝ} (hd : 0 ≤ d) (e : expFactor p.r d = 1 / 2) :
     TwoPoint (humansTimeChance p) (Meas.pure (.move d true (.stay false))) p.η p.ξ (p.κ / 2) :=
   fun m hm => by
   have k : ∀ s, lowOf p.η (overHumans p.ξ (profile m s)) =

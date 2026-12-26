@@ -130,7 +130,7 @@ theorem mass_pos {M : Menu Ω} (hM : M.Ok) {q : Ω → ℝ} (h0 : ∀ y, 0 ≤ q
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hq`, `hc`: `M.Ok`; `GoalFree.IsLaw q`; `∀ (i : M.Opt), GoalFree.Covers q (M.law i)`
+* `hM`, `hq`, `hc`: `M.Ok`; `IsLaw q`; `∀ (i : M.Opt), GoalFree.Covers q (M.law i)`
 * `M`: the menu, with `hM`: its laws are probability laws
 * `q`: the law to compare with, with `hq`: a probability law, `hc`: it covers every plan
 

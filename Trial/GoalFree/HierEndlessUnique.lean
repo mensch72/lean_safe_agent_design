@@ -89,8 +89,8 @@ theorem sameNow_of_same {M : EndlessOutlookMetric A Ar} (hn : n.Ok) (hn' : n'.Ok
 The result is that the powers of this group of one player are the same. -/
 theorem SameNow.one (h : SameNow A Ar n n' p₀) (hn : n.Ok) (hn' : n'.Ok) (hp : 0 < p₀) (ar : Ar)
     {w : ℝ} (hw : 0 < w) {S : Prospect} (hS : S.Ok) (hS' : S.CanStay) :
-    peoplePower n.ξ (prospectPower n.ζ n.ωH) {(w, S)} =
-      peoplePower n'.ξ (prospectPower n'.ζ n'.ωH) {(w, S)} := by
+    groupPower n.ξ (prospectPower n.ζ n.ωH) {(w, S)} =
+      groupPower n'.ξ (prospectPower n'.ζ n'.ωH) {(w, S)} := by
   have hL : IsMoveLaw (Meas.pure ((0 : RandTime), (0 : ℝ))) := isMoveLaw_pure le_rfl 0
   have hC := oneMove_edgeClass (A := A) (w := fun _ : Unit => w) (fun _ => hw) ar hL
     (B := fun _ _ => S) fun _ _ => hS
@@ -158,8 +158,8 @@ theorem SameNow.numbers [Nonempty Ar] (h : SameNow A Ar n n' p₀) (hn : n.Ok) (
   have ha : ∀ {S : Prospect}, S.Ok → S.CanStay →
       prospectPower n.ζ n.ωH S = prospectPower n'.ζ n'.ωH S := fun {S} hS hS' => by
     have := h.one hn hn' hp ar one_pos hS hS'
-    rw [← alone_peoplePower hn.ξ_pos.ne' (prospectPower n.ζ n.ωH) S,
-      ← alone_peoplePower hn'.ξ_pos.ne' (prospectPower n'.ζ n'.ωH) S]
+    rw [← alone_groupPower hn.ξ_pos.ne' (prospectPower n.ζ n.ωH) S,
+      ← alone_groupPower hn'.ξ_pos.ne' (prospectPower n'.ζ n'.ωH) S]
     exact this
   -- two outcomes at once give the exponent
   have e2 : n.ζ = n'.ζ := by
@@ -182,9 +182,9 @@ theorem SameNow.numbers [Nonempty Ar] (h : SameNow A Ar n n' p₀) (hn : n.Ok) (
     have h1 := h.one hn hn' hp ar two_pos o1 canStay_point
     have e : ∀ ζ r : ℝ, prospectPower ζ r (Prospect.point 1 1 0) = 0 := fun ζ r => by
       rw [prospectPower, prospectValue_point_one, Real.logb_one, mul_zero]
-    have v : ∀ ξ ζ r : ℝ, peoplePower ξ (prospectPower ζ r) {((2 : ℝ), Prospect.point 1 1 0)} =
+    have v : ∀ ξ ζ r : ℝ, groupPower ξ (prospectPower ζ r) {((2 : ℝ), Prospect.point 1 1 0)} =
         -(1 / ξ) := fun ξ ζ r => by
-      rw [peoplePower, Multiset.map_singleton, aggOf, aggLow, Multiset.map_singleton,
+      rw [groupPower, Multiset.map_singleton, aggOf, aggLow, Multiset.map_singleton,
         Multiset.sum_singleton, e, lowOf, mul_zero, neg_zero, Real.rpow_zero, mul_one, levelL,
         Real.logb_self_eq_one one_lt_two, mul_one]
     rw [v, v] at h1

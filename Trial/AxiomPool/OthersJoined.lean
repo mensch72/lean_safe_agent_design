@@ -89,7 +89,7 @@ the beliefs `b` and `c` about the acts of the second and the first player, their
 `n₁` and `n₂`, and the other players `m`. The result is a proposition. -/
 def AxiomCoalitionWhole (Φ : GroupMetric) : Prop := ∀ (Ω : Type) [Fintype Ω] (w t : Ω → ℝ)
   (D : Duel Ω) (b : D.Other → ℝ) (c : D.Own → ℝ) (n₁ n₂ : ℝ) (m : Multiset (ℝ × Menu Ω)),
-    (∀ y, 0 < w y) → (∀ y, 0 < t y ∧ t y ≤ 1) → D.Ok → D.Belief b → D.swap.Belief c →
+    (∀ y, 0 < w y) → (∀ y, 0 < t y ∧ t y ≤ 1) → D.Ok → IsLaw b → IsLaw c →
       0 < n₁ → 0 < n₂ → (∀ q ∈ m, 0 < q.1) →
         Φ Ω w t ((n₁, D.against b) ::ₘ (n₂, D.swap.against c) ::ₘ m) ≤
           Φ Ω w t ((n₁ + n₂, D.together) ::ₘ m)
@@ -128,8 +128,8 @@ player and every exponent `ξ > 0`.
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hξ`, `h`, `hD`, `hb`: `0 < ξ`; `Pool.AxiomCoalition X`; `D.Ok`; `D.Belief b`
-* `hc`, `h1`, `h2`, `hm`: `D.swap.Belief c`; `0 < n₁`; `0 < n₂`; `∀ q ∈ m, 0 < q.1`
+* `hξ`, `h`, `hD`, `hb`: `0 < ξ`; `Pool.AxiomCoalition X`; `D.Ok`; `IsLaw b`
+* `hc`, `h1`, `h2`, `hm`: `IsLaw c`; `0 < n₁`; `0 < n₂`; `∀ q ∈ m, 0 < q.1`
 * `ξ`: the exponent (implicit), with `hξ`: positive
 * `X`: the metric of one player (implicit), with `h`: it meets `AxiomCoalition`
 * `D`: the round (implicit), with `hD`: its laws are probability laws
@@ -139,8 +139,8 @@ player and every exponent `ξ > 0`.
 
 The result is the inequality. -/
 theorem AxiomCoalition.whole [Fintype Ω] {ξ : ℝ} (hξ : 0 < ξ) {X : Menu Ω → ℝ}
-    (h : AxiomCoalition X) {D : Duel Ω} (hD : D.Ok) {b : D.Other → ℝ} (hb : D.Belief b)
-    {c : D.Own → ℝ} (hc : D.swap.Belief c) {n₁ n₂ : ℝ} (h1 : 0 < n₁) (h2 : 0 < n₂)
+    (h : AxiomCoalition X) {D : Duel Ω} (hD : D.Ok) {b : D.Other → ℝ} (hb : IsLaw b)
+    {c : D.Own → ℝ} (hc : IsLaw c) {n₁ n₂ : ℝ} (h1 : 0 < n₁) (h2 : 0 < n₂)
     {m : Multiset (ℝ × Menu Ω)} (hm : ∀ q ∈ m, 0 < q.1) :
     groupPower ξ X ((n₁, D.against b) ::ₘ (n₂, D.swap.against c) ::ₘ m) ≤
       groupPower ξ X ((n₁ + n₂, D.together) ::ₘ m) := by
@@ -227,7 +227,7 @@ the beliefs `b` and `c` about the acts of the second and the first player, and t
 `m`, and asks for the law `q` of the pair of acts. The result is a proposition. -/
 def AxiomAnnexWhole (Φ : GroupMetric) (n₁ n₂ : ℝ) : Prop := ∀ (Ω : Type) [Fintype Ω] (w t : Ω → ℝ)
   (D : Duel Ω) (b : D.Other → ℝ) (c : D.Own → ℝ) (m : Multiset (ℝ × Menu Ω)), (∀ y, 0 < w y) →
-    (∀ y, 0 < t y ∧ t y ≤ 1) → D.Ok → D.Belief b → D.swap.Belief c → (∀ q ∈ m, 0 < q.1) →
+    (∀ y, 0 < t y ∧ t y ≤ 1) → D.Ok → IsLaw b → IsLaw c → (∀ q ∈ m, 0 < q.1) →
       ∃ q : D.Own × D.Other → ℝ, (∀ i, 0 ≤ q i) ∧ ∑ i, q i = 1 ∧
         Φ Ω w t ((n₁, D.against b) ::ₘ (n₂, D.swap.against c) ::ₘ m) ≤
           Φ Ω w t ((n₁, D.together) ::ₘ (n₂, D.under q) ::ₘ m)
@@ -312,10 +312,10 @@ theorem ownParts_counts (ζ : ℝ) (N : ℕ) :
         ((ownParts N).swap.against fun i : Fin (N + 1) => if i = 0 then 1 else 0) := by
   have hD : (ownParts N).Ok := Duel.fixed_ok _
   have hD' : (ownParts N).swap.Ok := fun j i => hD i j
-  have hb : (ownParts N).Belief fun _ => 1 / 2 := ⟨fun _ => by norm_num, by
+  have hb : IsLaw fun _ : (ownParts N).Other => (1 / 2 : ℝ) := ⟨fun _ => by norm_num, by
     show ∑ _ : Bool, (1 / 2 : ℝ) = 1
     simp⟩
-  have hc : (ownParts N).swap.Belief fun i : Fin (N + 1) => if i = 0 then 1 else 0 :=
+  have hc : IsLaw fun i : Fin (N + 1) => if i = 0 then (1 : ℝ) else 0 :=
     ⟨fun i => by beta_reduce; split_ifs <;> norm_num, by
       show ∑ i : Fin (N + 1), (if i = 0 then (1 : ℝ) else 0) = 1
       simp⟩
@@ -380,10 +380,10 @@ theorem not_note_annexWhole {ζ ξ : ℝ} (hζ : 1 ≤ ζ) (hξ : 0 < ξ) {n₁ 
   obtain ⟨N, hN⟩ := exists_nat_gt ((2 : ℝ) ^ (ζ * Y) * 2 ^ ζ)
   have hD : (ownParts N).Ok := Duel.fixed_ok _
   have hD' : (ownParts N).swap.Ok := fun j i => hD i j
-  have hb : (ownParts N).Belief fun _ => 1 / 2 := ⟨fun _ => by norm_num, by
+  have hb : IsLaw fun _ : (ownParts N).Other => (1 / 2 : ℝ) := ⟨fun _ => by norm_num, by
     show ∑ _ : Bool, (1 / 2 : ℝ) = 1
     simp⟩
-  have hc : (ownParts N).swap.Belief fun i : Fin (N + 1) => if i = 0 then 1 else 0 :=
+  have hc : IsLaw fun i : Fin (N + 1) => if i = 0 then (1 : ℝ) else 0 :=
     ⟨fun i => by beta_reduce; split_ifs <;> norm_num, by
       show ∑ i : Fin (N + 1), (if i = 0 then (1 : ℝ) else 0) = 1
       simp⟩
@@ -475,7 +475,7 @@ which one is to stay. The outcomes may be itineraries, and the acts plans for se
 
 The result is the conjunction of the two axioms. -/
 theorem goals_annex_coalition [Fintype Ω] {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok)
-    (hS : G.Stays) : AxiomAnnex (goalPower ζ G) ∧ AxiomCoalition (goalPower ζ G) := by
+    (hS : G.HasSure) : AxiomAnnex (goalPower ζ G) ∧ AxiomCoalition (goalPower ζ G) := by
   have key : ∀ {M L : Menu Ω}, M.Ok → L.Ok → M.Within L → goalPower ζ G M ≤ goalPower ζ G L :=
     fun hM hL h => goals_everyGoal hζ hG hS _ _ hM hL fun u _ => h.best_le u
   exact ⟨fun D _ hD hb => key (hD.against hb) hD.together (D.against_within hb),
@@ -536,7 +536,7 @@ theorem goals_average [Fintype Ω] {ζ : ℝ} (hζ : 1 ≤ ζ) {G : Goals Ω} (h
 * `hS`: to stay is one of the goals
 
 The result is the inequality. -/
-theorem goals_uncertain [Fintype Ω] {ζ : ℝ} (hζ : 1 ≤ ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.Stays)
+theorem goals_uncertain [Fintype Ω] {ζ : ℝ} (hζ : 1 ≤ ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.HasSure)
     {B : Type} [Fintype B] [Nonempty B] {κ κ' : B → Ω → ℝ} (h : (acts κ).Ok) (h' : (acts κ').Ok)
     {c : ℝ} (h0 : 0 ≤ c) (h1 : c ≤ 1) :
     goalPower ζ G (acts fun b y => c * κ b y + (1 - c) * κ' b y) ≤

@@ -166,9 +166,9 @@ theorem GoalFree.hierClause_needed (c : HierClause) :
   have grp : ∀ X : Prospect → ℝ, Prospect.AxiomOneAfterOther X → ∃ Φ : Multiset (ℝ × Prospect) → ℝ,
       alone Φ = X ∧ AxiomPeopleSplit Φ ∧ AxiomPeopleSeparable Φ ∧ AxiomPeopleAlike Φ ∧
         AxiomPeopleNoComp Φ := fun X h => by
-    obtain ⟨g1, g2, g3⟩ := peoplePower_axioms (ξ := 1) one_ne_zero h
-    exact ⟨peoplePower 1 X, funext (alone_peoplePower one_ne_zero X), g1, g2, g3,
-      peoplePower_noComp one_pos X (S₀ := Prospect.point 1 1 0) ok_point_one⟩
+    obtain ⟨g1, g2, g3⟩ := groupPower_axioms (ξ := 1) one_ne_zero h
+    exact ⟨groupPower 1 X, funext (alone_groupPower one_ne_zero X), g1, g2, g3,
+      groupPower_noComp one_pos X (S₀ := Prospect.point 1 1 0) ok_point_one⟩
   obtain ⟨Φ, e, g1, g2, g3, g4⟩ := grp X ho
   obtain ⟨o1, o2, o3, o4⟩ : Prospect.AxiomUnsteered (alone Φ) ∧ Prospect.AxiomMorePlans (alone Φ) ∧
       Prospect.AxiomSeenLot (alone Φ) ∧ Prospect.AxiomLotForChoice (alone Φ) := by

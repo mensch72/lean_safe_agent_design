@@ -54,7 +54,7 @@ open Classical in
 inequality).
 
 * `[Fintype Ω]`: `Ω` is finite
-* `hL`, `hp`, `hv`, `hθ`: `L.Ok`; `GoalFree.IsLaw p`; `∀ (y : Ω), 0 < v y`; `0 < θ`
+* `hL`, `hp`, `hv`, `hθ`: `L.Ok`; `IsLaw p`; `∀ (y : Ω), 0 < v y`; `0 < θ`
 * `h1`, `h2`: `0 < t₁`; `0 < t₂`
 * `Ω`: the outcomes, finitely many (implicit)
 * `L`: the menu (implicit), with `hL`: probability laws
@@ -118,7 +118,7 @@ theorem miss_le {L : Menu Ω} (hL : L.Ok) {p : L.Opt → ℝ} (hp : IsLaw p) {v 
 drawn.
 
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hp`, `h`: `M.Ok`; `GoalFree.IsLaw p`; `GoalFree.meanOf M p x < m`
+* `hM`, `hp`, `h`: `M.Ok`; `IsLaw p`; `GoalFree.meanOf M p x < m`
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: probability laws
 * `p`: the chance with which each plan is drawn (implicit), with `hp`: a probability law
@@ -146,7 +146,7 @@ theorem exists_meanOf_moment {M : Menu Ω} (hM : M.Ok) {p : M.Opt → ℝ} (hp :
 /-- **the same for the ratio of the chance under the plan to a number of the outcome.**
 
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hp`, `hq`, `hτ`: `M.Ok`; `GoalFree.IsLaw p`; `∀ (i : M.Opt) (y : Ω), p i ≠ 0 → 0 < M.law i
+* `hM`, `hp`, `hq`, `hτ`: `M.Ok`; `IsLaw p`; `∀ (i : M.Opt) (y : Ω), p i ≠ 0 → 0 < M.law i
   y → 0 < q y`; `0 < τ`
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: probability laws
@@ -179,7 +179,7 @@ theorem exists_ratio_moment {M : Menu Ω} (hM : M.Ok) {p : M.Opt → ℝ} (hp : 
 
 /-- **the three numbers of one round.**
 
-* `hS`, `hp`, `hτ`: `S.Ok`; `GoalFree.IsLaw p`; `0 < τ`
+* `hS`, `hp`, `hτ`: `S.Ok`; `IsLaw p`; `0 < τ`
 * `S`: the situation (implicit), with `hS`: its laws
 * `p`: the chance with which each plan is drawn (implicit), with `hp`: a probability law
 * `τ`: how much less (implicit), with `hτ`: positive
@@ -209,7 +209,7 @@ theorem exists_typical (hS : S.Ok) {p : S.menu.Opt → ℝ} (hp : IsLaw p) {τ :
 open Classical in
 /-- **the lower bound for `n` rounds.**
 
-* `h`, `hS`, `hp`, `T0`: `GoalFree.RegForm X b ρ`; `S.Ok`; `GoalFree.IsLaw p`; `0 ≤ T`
+* `h`, `hS`, `hp`, `T0`: `GoalFree.RegForm X b ρ`; `S.Ok`; `IsLaw p`; `0 ≤ T`
 * `hτ`, `hθ`, `b0`, `b1`: `0 < τ`; `0 < θ`; `0 < β`; `β ≤ 1 / 2`
 * `hn`, `hn'`: `3 * (2 ^ (-(θ * τ))) ^ n ≤ β / 2`; `Real.logb 2 (2 / β) ≤ (I - 2 * τ) * ↑n`
 * `m1`: `(GoalFree.meanOf S.menu p fun i y ↦ (S.menu.law i y / GoalFree.play S.menu p y) ^ (-θ)) ≤ 2
@@ -289,7 +289,7 @@ open Filter Topology in
 /-- **a lower bound of power**: if the plan is drawn at random, the information that plan and
 outcome share, together with the means that belong to volumes and delays, is at most power.
 
-* `h`, `hS`, `hp`, `h0`: `GoalFree.RegForm X b ρ`; `S.Ok`; `GoalFree.IsLaw p`; `0 < GoalFree.info
+* `h`, `hS`, `hp`, `h0`: `GoalFree.RegForm X b ρ`; `S.Ok`; `IsLaw p`; `0 < GoalFree.info
   S.menu p`
 * `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
 * `S`: the situation (implicit), with `hS`: its laws

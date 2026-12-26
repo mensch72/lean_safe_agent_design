@@ -559,7 +559,7 @@ given beforehand.
 * **`people_form`.** The first three axioms leave exactly the forms
   `Φ(m) = −(1/ξ) log₂ ∑ w 2^(−ξ X(S))` with `X = alone Φ` and a number `ξ ≠ 0`, if `X` takes every
   value from 0 on. The converse holds for every `X` with the third axiom of Section 4
-  (`peoplePower_axioms`). In particular the situation of a player matters only through the metric
+  (`groupPower_axioms`). In particular the situation of a player matters only through the metric
   for one human alone. This is a consequence and not an axiom.
 * **`people_iff`.** With the five axioms of Section 4 for one human alone and with "no
   compensation", exactly the power `P` of all of the published note remains, `X = power ζ r` and
@@ -595,13 +595,13 @@ the group will be theirs.
   "no compensation".
 * `veil_spread`: with the veil axiom, a group of one human in total, in which the powers of the
   shares may differ, is worth at least the mean of these powers in bits, if for one human to draw a
-  lot is no gain on average. `peoplePower_times`: for `k` times as many humans in the same
+  lot is no gain on average. `groupPower_times`: for `k` times as many humans in the same
   situations the power of all changes by `−(1/ξ) log₂ k`.
 
 **A lot that everybody sees** (`CommonLot.lean`). Each result `c` of a lot, with the chance `γ_c`,
 gives each player `h` a situation `S_{c,h}`.
 
-* **`peoplePower_lotNoGain`.** For each metric of the family and each `ξ > 0`, to draw a lot is no
+* **`groupPower_lotNoGain`.** For each metric of the family and each `ξ > 0`, to draw a lot is no
   gain on average for all either: the power of all before the draw is at least the mean of its
   values after the draw. If after a lot one human has the mean of order `β > 0` of the numbers of
   options, then all have at least that mean (`commonLot_mean`).

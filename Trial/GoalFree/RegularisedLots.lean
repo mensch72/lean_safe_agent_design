@@ -185,9 +185,9 @@ theorem planWorth_choice_inr (ζ r : ℝ) (S T : Situation) (j : T.menu.Opt) :
 /-- one half of `regKlyubin_choice`: the choice gives at most the logarithm of the sum.
 
 * `hS`, `hT`: `S.Ok`; `T.Ok`
-* `ha`: `∃ q, GoalFree.IsLaw q ∧ (∀ (i : S.menu.Opt), GoalFree.Covers q (S.menu.law i)) ∧ ∀ (i :
+* `ha`: `∃ q, IsLaw q ∧ (∀ (i : S.menu.Opt), GoalFree.Covers q (S.menu.law i)) ∧ ∀ (i :
   S.menu.Opt), GoalFree.relEnt (S.menu.law i) q + GoalFree.planWorth ζ r S i ≤ a`
-* `hb`: `∃ q, GoalFree.IsLaw q ∧ (∀ (i : T.menu.Opt), GoalFree.Covers q (T.menu.law i)) ∧ ∀ (i :
+* `hb`: `∃ q, IsLaw q ∧ (∀ (i : T.menu.Opt), GoalFree.Covers q (T.menu.law i)) ∧ ∀ (i :
   T.menu.Opt), GoalFree.relEnt (T.menu.law i) q + GoalFree.planWorth ζ r T i ≤ b`
 * `ζ`, `r`: the two numbers of the metric
 * `S`, `T`: the situations (implicit), with `hS`, `hT`: their laws

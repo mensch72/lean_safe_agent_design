@@ -4347,7 +4347,7 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
     it follows and the names that this note does not print. `seqCap_nil` is the core's.
     `GoalSet` and `GoalFamily` stand beside the core's `GoalSpec` until step 7.
   - Step 3 keeps profiles where only individuals act: `AimPolicy` and `GoalPolicy` of
-    `Models/Goals.lean`, the staged hull of `Trial/CoreSketch/Views.lean` and the bridge into
+    `Models/Goals.lean`, the staged hull (`Trial/Aspiration/Sets.lean`) and the bridge into
     `GameTheory` are stated for profiles. `Leg` is a pair of a state policy and a cell;
     `believed` is a top-level function; `expect_mul_const`, `expect_const_mul` and
     `isProb_map_iff` stand in `Core/Wait.lean`. Section 3.3 was held back for step 7. The

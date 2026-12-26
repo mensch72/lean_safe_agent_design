@@ -49,16 +49,6 @@ def Goals.pull {Ω Ω' : Type} (G : Goals Ω) (f : Ω' → Ω) : Goals Ω' where
   vol := G.vol
   util := fun g ω => G.util g (f ω)
 
-/-- **the goal to stay alone**: one goal of volume 1, which is attained in any case.
-
-* `Ω`: the outcomes
-
-The result is a family of goals. -/
-def staying (Ω : Type) : Goals Ω where
-  Goal := Unit
-  vol := fun _ => 1
-  util := fun _ _ => 1
-
 namespace Tree
 
 /-- **the greatest mean of a goal over the plans of a round**: first the best plan after each

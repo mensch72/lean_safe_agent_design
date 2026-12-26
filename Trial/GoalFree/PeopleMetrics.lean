@@ -70,7 +70,7 @@ some numbers `ξ > 0`, `ζ ≥ 1` and `r ≥ 0`. -/
 theorem people_iff (Φ : Multiset (ℝ × Situation) → ℝ) :
     (PeopleAxioms Φ ∧ AxiomPeopleNoComp Φ ∧ GoalFreeAxioms (alone Φ)) ↔
       ∃ ξ ζ r : ℝ, 0 < ξ ∧ 1 ≤ ζ ∧ 0 ≤ r ∧
-        ∀ m, IsPeople m → Φ m = peoplePower ξ (power ζ r) m := by
+        ∀ m, IsPeople m → Φ m = groupPower ξ (power ζ r) m := by
   refine (people_iff_of (fun X hX => hX.oneAfterOther) (fun X hX x hx => hX.exists_value hx)
     (fun X Y h hY => ?_) Φ).trans ⟨?_, ?_⟩
   · obtain ⟨ζ, r, hζ, hr, e⟩ := (goalFree_iff Y).1 hY
@@ -78,7 +78,7 @@ theorem people_iff (Φ : Multiset (ℝ × Situation) → ℝ) :
   · rintro ⟨ξ, X, hξ, hX, e⟩
     obtain ⟨ζ, r, hζ, hr, e'⟩ := (goalFree_iff X).1 hX
     exact ⟨ξ, ζ, r, hξ, hζ, hr, fun m hm =>
-      (e m hm).trans (peoplePower_congr fun q hq => e' _ (hm.member q hq).2)⟩
+      (e m hm).trans (groupPower_congr fun q hq => e' _ (hm.member q hq).2)⟩
   · rintro ⟨ξ, ζ, r, hξ, hζ, hr, e⟩
     exact ⟨ξ, power ζ r, hξ, power_axioms hζ hr, e⟩
 
@@ -90,7 +90,7 @@ The result is the equivalence, with the list `RegAxioms` for one human alone. -/
 theorem people_reg_iff (Φ : Multiset (ℝ × Situation) → ℝ) :
     (PeopleAxioms Φ ∧ AxiomPeopleNoComp Φ ∧ RegAxioms (alone Φ)) ↔
       ∃ ξ ζ r : ℝ, 0 < ξ ∧ 1 ≤ ζ ∧ 0 ≤ r ∧
-        ∀ m, IsPeople m → Φ m = peoplePower ξ (regKlyubin ζ r) m := by
+        ∀ m, IsPeople m → Φ m = groupPower ξ (regKlyubin ζ r) m := by
   refine (people_iff_of (fun X hX => hX.oneAfterOther) (fun X hX x hx => ?_)
     (fun X Y h hY => ?_) Φ).trans ⟨?_, ?_⟩
   · have h1 : X (freeChoice Bool) = 1 := freeChoice_bool hX.shared hX.optionsAdd
@@ -100,7 +100,7 @@ theorem people_reg_iff (Φ : Multiset (ℝ × Situation) → ℝ) :
   · rintro ⟨ξ, X, hξ, hX, e⟩
     obtain ⟨ζ, r, hζ, hr, e'⟩ := (regAxioms_iff X).1 hX
     exact ⟨ξ, ζ, r, hξ, hζ, hr, fun m hm =>
-      (e m hm).trans (peoplePower_congr fun q hq => e' _ (hm.member q hq).2)⟩
+      (e m hm).trans (groupPower_congr fun q hq => e' _ (hm.member q hq).2)⟩
   · rintro ⟨ξ, ζ, r, hξ, hζ, hr, e⟩
     exact ⟨ξ, regKlyubin ζ r, hξ, regAxioms_regKlyubin hζ hr, e⟩
 
@@ -113,7 +113,7 @@ theorem people_family_iff (Φ : Multiset (ℝ × Situation) → ℝ) :
     (PeopleAxioms Φ ∧ AxiomPeopleNoComp Φ ∧
         (OptionAxioms (alone Φ) ∧ AxiomSeenLot (alone Φ) ∧ AxiomLotNoGain (alone Φ))) ↔
       ∃ ξ β ζ r : ℝ, 0 < ξ ∧ 0 ≤ β ∧ β ≤ 1 ∧ 1 ≤ ζ ∧ 0 ≤ r ∧
-        ∀ m, IsPeople m → Φ m = peoplePower ξ (familyPower β ζ r) m := by
+        ∀ m, IsPeople m → Φ m = groupPower ξ (familyPower β ζ r) m := by
   refine (people_iff_of (A := fun X => OptionAxioms X ∧ AxiomSeenLot X ∧ AxiomLotNoGain X)
     (fun X hX => hX.1.oneAfterOther) (fun X hX x hx => hX.1.exists_value hX.2.1 hX.2.2 hx)
     (fun X Y h hY => ?_) Φ).trans ⟨?_, ?_⟩
@@ -122,7 +122,7 @@ theorem people_family_iff (Φ : Multiset (ℝ × Situation) → ℝ) :
   · rintro ⟨ξ, X, hξ, hX, e⟩
     obtain ⟨β, ζ, r, h0, h1, hζ, hr, e'⟩ := (family_iff X).1 hX
     exact ⟨ξ, β, ζ, r, hξ, h0, h1, hζ, hr, fun m hm =>
-      (e m hm).trans (peoplePower_congr fun q hq => e' _ (hm.member q hq).2)⟩
+      (e m hm).trans (groupPower_congr fun q hq => e' _ (hm.member q hq).2)⟩
   · rintro ⟨ξ, β, ζ, r, hξ, h0, h1, hζ, hr, e⟩
     exact ⟨ξ, familyPower β ζ r, hξ, familyPower_axioms h0 h1 hζ hr, e⟩
 
@@ -137,13 +137,13 @@ theorem people_family_iff (Φ : Multiset (ℝ × Situation) → ℝ) :
 * `h`: the two forms agree on all groups
 
 The result is `ξ = ξ'`. -/
-theorem peoplePower_exponent {ξ ξ' : ℝ} (hξ : ξ ≠ 0) (hξ' : ξ' ≠ 0) {Y : Situation → ℝ}
+theorem groupPower_exponent {ξ ξ' : ℝ} (hξ : ξ ≠ 0) (hξ' : ξ' ≠ 0) {Y : Situation → ℝ}
     (hX : X (sure 1 0) = 0) (hY : Y (sure 1 0) = 0)
-    (h : ∀ m, IsPeople m → peoplePower ξ X m = peoplePower ξ' Y m) : ξ = ξ' := by
+    (h : ∀ m, IsPeople m → groupPower ξ X m = groupPower ξ' Y m) : ξ = ξ' := by
   have e := h _ (isPeople_one two_pos (ok_sure (a := 1) one_pos (le_refl (0 : ℝ))))
   have l : ∀ {η : ℝ} {Z : Situation → ℝ}, Z (sure 1 0) = 0 →
-      peoplePower η Z {(2, sure 1 0)} = -(1 / η) := fun {η Z} hZ => by
-    rw [peoplePower, Multiset.map_singleton, aggOf, aggLow_singleton, hZ, lowOf_zero, mul_one,
+      groupPower η Z {(2, sure 1 0)} = -(1 / η) := fun {η Z} hZ => by
+    rw [groupPower, Multiset.map_singleton, aggOf, aggLow_singleton, hZ, lowOf_zero, mul_one,
       levelL, Real.logb_self_eq_one one_lt_two, mul_one]
   rw [l hX, l hY, neg_inj] at e
   field_simp at e
@@ -159,15 +159,15 @@ theorem peoplePower_exponent {ξ ξ' : ℝ} (hξ : ξ ≠ 0) (hξ' : ξ' ≠ 0) 
 The result is the equality of the numbers. -/
 theorem people_numbers {ξ ζ r ξ' ζ' r' : ℝ} (hξ : 0 < ξ) (hζ : 1 ≤ ζ) (hr : 0 ≤ r) (hξ' : 0 < ξ')
     (hζ' : 1 ≤ ζ') (hr' : 0 ≤ r')
-    (h : ∀ m, IsPeople m → peoplePower ξ (power ζ r) m = peoplePower ξ' (power ζ' r') m) :
+    (h : ∀ m, IsPeople m → groupPower ξ (power ζ r) m = groupPower ξ' (power ζ' r') m) :
     ξ = ξ' ∧ ζ = ζ' ∧ r = r' := by
   have hone : ∀ S : Situation, S.Ok → power ζ r S = power ζ' r' S := fun S hS => by
-    have e : alone (peoplePower ξ (power ζ r)) S = alone (peoplePower ξ' (power ζ' r')) S :=
+    have e : alone (groupPower ξ (power ζ r)) S = alone (groupPower ξ' (power ζ' r')) S :=
       h _ (isPeople_one one_pos hS)
-    rwa [alone_peoplePower hξ.ne', alone_peoplePower hξ'.ne'] at e
+    rwa [alone_groupPower hξ.ne', alone_groupPower hξ'.ne'] at e
   have s := sureWorld_of (power_axioms hζ hr).toAxiomsShared
   have s' := sureWorld_of (power_axioms hζ' hr').toAxiomsShared
-  refine ⟨peoplePower_exponent hξ.ne' hξ'.ne' s s' h, ?_⟩
+  refine ⟨groupPower_exponent hξ.ne' hξ'.ne' s s' h, ?_⟩
   obtain ⟨p, -, u⟩ := (goalFree_existsUnique (power ζ r)).1 (power_axioms hζ hr)
   have a := u (ζ, r) ⟨hζ, hr, fun S _ => rfl⟩
   have b := u (ζ', r') ⟨hζ', hr', hone⟩
@@ -185,16 +185,16 @@ The result is the equality of the numbers. -/
 theorem people_family_numbers {ξ β ζ r ξ' β' ζ' r' : ℝ} (hξ : 0 < ξ) (h0 : 0 ≤ β) (h1 : β ≤ 1)
     (hζ : 1 ≤ ζ) (hr : 0 ≤ r) (hξ' : 0 < ξ') (h0' : 0 ≤ β') (h1' : β' ≤ 1) (hζ' : 1 ≤ ζ')
     (hr' : 0 ≤ r') (h : ∀ m, IsPeople m →
-      peoplePower ξ (familyPower β ζ r) m = peoplePower ξ' (familyPower β' ζ' r') m) :
+      groupPower ξ (familyPower β ζ r) m = groupPower ξ' (familyPower β' ζ' r') m) :
     ξ = ξ' ∧ β = β' ∧ ζ = ζ' ∧ r = r' := by
   have hone : ∀ S : Situation, S.Ok → familyPower β ζ r S = familyPower β' ζ' r' S :=
     fun S hS => by
-      have e : alone (peoplePower ξ (familyPower β ζ r)) S =
-          alone (peoplePower ξ' (familyPower β' ζ' r')) S := h _ (isPeople_one one_pos hS)
-      rwa [alone_peoplePower hξ.ne', alone_peoplePower hξ'.ne'] at e
+      have e : alone (groupPower ξ (familyPower β ζ r)) S =
+          alone (groupPower ξ' (familyPower β' ζ' r')) S := h _ (isPeople_one one_pos hS)
+      rwa [alone_groupPower hξ.ne', alone_groupPower hξ'.ne'] at e
   obtain ⟨a1, a2, -⟩ := familyPower_axioms h0 h1 hζ hr
   obtain ⟨b1, b2, -⟩ := familyPower_axioms h0' h1' hζ' hr'
-  exact ⟨peoplePower_exponent hξ.ne' hξ'.ne' (sureWorld_of (a1.shared a2))
+  exact ⟨groupPower_exponent hξ.ne' hξ'.ne' (sureWorld_of (a1.shared a2))
     (sureWorld_of (b1.shared b2)) h, family_numbers h0 h1 hζ hr h0' h1' hζ' hr' hone⟩
 
 end GoalFree

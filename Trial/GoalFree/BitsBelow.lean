@@ -37,7 +37,7 @@ open Classical in
 /-- **a menu whose plans stand out has a code with many words.**
 
 * `[Fintype Ω]`: `Ω` is finite
-* `hL`, `hp`, `ht`, `hK`: `L.Ok`; `GoalFree.IsLaw p`; `0 < t`; `↑K ≤ t * (β - ε)`
+* `hL`, `hp`, `ht`, `hK`: `L.Ok`; `IsLaw p`; `0 < t`; `↑K ≤ t * (β - ε)`
 * `h`: `(∑ i, p i * ∑ y, if t * GoalFree.play L p y < L.law i y then 0 else L.law i y) ≤ ε`
 * `Ω`: the outcomes, finitely many (implicit)
 * `L`: the menu (implicit), with `hL`: probability laws
@@ -240,7 +240,7 @@ theorem words_le (hX : BitsAxioms X) {L : Menu Ω} (hL : L.Ok) {W : Type} [Finty
 /-- **both steps together**: a lower bound of power.
 
 * `[Fintype Ω]`: `Ω` is finite
-* `hX`, `hL`, `hp`, `ht`: `GoalFree.BitsAxioms X`; `L.Ok`; `GoalFree.IsLaw p`; `0 < t`
+* `hX`, `hL`, `hp`, `ht`: `GoalFree.BitsAxioms X`; `L.Ok`; `IsLaw p`; `0 < t`
 * `b0`, `b1`, `hx`: `0 < β`; `β < 1`; `2 ^ x ≤ t * (β - ε)`
 * `h`: `(∑ i, p i * ∑ y, if t * GoalFree.play L p y < L.law i y then 0 else L.law i y) ≤ ε`
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list

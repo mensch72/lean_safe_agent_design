@@ -83,7 +83,7 @@ multiplied by it.
 
 The result is `w_y^(1−ζ) (e^(−r d_y) max_a P(y|a))^ζ`, a real. -/
 noncomputable def factor (ζ r : ℝ) (M : Menu Y) (w d : Y → ℝ) (y : Y) : ℝ :=
-  w y ^ (1 - ζ) * (discExp r (d y) * M.reach y) ^ ζ
+  w y ^ (1 - ζ) * (expFactor r (d y) * M.reach y) ^ ζ
 
 /-- the count of a round with the factors of its waypoints.
 
@@ -295,14 +295,14 @@ theorem ok_hall (Y : Type) [Fintype Y] [Nonempty Y] {δ : ℝ} (hδ : 0 ≤ δ) 
 
 The result is the equation. -/
 theorem count_delay (ζ r δ : ℝ) {T : Tree} (hT : T.Ok) :
-    (T.delay δ).count ζ r = 1 + discExp r δ ^ ζ * (T.count ζ r - 1) := by
+    (T.delay δ).count ζ r = 1 + expFactor r δ ^ ζ * (T.count ζ r - 1) := by
   cases T with
   | stop => simp [delay, count]
   | round Y M w d next =>
     rw [delay, count_round, count_round, add_sub_cancel_left, Finset.mul_sum]
     refine congrArg (1 + ·) (Finset.sum_congr rfl fun y _ => ?_)
-    have hp : ∀ a, 0 ≤ discExp r a := fun a => (Real.exp_pos _).le
-    rw [factor, factor, discount_both, mul_assoc (discExp r δ),
+    have hp : ∀ a, 0 ≤ expFactor r a := fun a => (Real.exp_pos _).le
+    rw [factor, factor, expFactor_add, mul_assoc (expFactor r δ),
       Real.mul_rpow (hp δ) (mul_nonneg (hp _) (Menu.reach_nonneg hT.1 y))]
     ring
 
@@ -314,7 +314,7 @@ theorem count_delay (ζ r δ : ℝ) {T : Tree} (hT : T.Ok) :
 
 The result is the equation. -/
 theorem count_pass (ζ r v δ : ℝ) (T : Tree) :
-    (T.pass v δ).count ζ r = 1 + v ^ (1 - ζ) * discExp r δ ^ ζ * T.count ζ r := by
+    (T.pass v δ).count ζ r = 1 + v ^ (1 - ζ) * expFactor r δ ^ ζ * T.count ζ r := by
   rw [pass, count_round, Fintype.sum_unique, factor, only_spec.2, mul_one]
 
 /-- the count of a hall: 1 for staying, and the same for each door.
@@ -326,7 +326,7 @@ theorem count_pass (ζ r v δ : ℝ) (T : Tree) :
 
 The result is the equation. -/
 theorem count_hall (ζ r : ℝ) (Y : Type) [Fintype Y] [Nonempty Y] (δ : ℝ) :
-    (hall Y δ).count ζ r = 1 + Fintype.card Y * discExp r δ ^ ζ := by
+    (hall Y δ).count ζ r = 1 + Fintype.card Y * expFactor r δ ^ ζ := by
   show 1 + ∑ y : Y, factor ζ r (doors Y) (fun _ => 1) (fun _ => δ) y * 1 = _
   simp [factor, (doors_spec Y).2]
 
@@ -398,16 +398,16 @@ theorem not_lookahead_nextPowers {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
   have k2 : ((Tree.stop.pass 1 0).pass 1 0).Ok := k1.pass one_pos le_rfl
   have k3 : (Tree.hall Bool 0).Ok := Tree.ok_hall Bool le_rfl
   have c1 : (Tree.stop.pass 1 0).count ζ r = 2 := by
-    rw [Tree.count_pass, Tree.count, discount_none]; norm_num
+    rw [Tree.count_pass, Tree.count, expFactor_zero]; norm_num
   have c2 : ((Tree.stop.pass 1 0).pass 1 0).count ζ r = 3 := by
-    rw [Tree.count_pass, c1, discount_none]; norm_num
+    rw [Tree.count_pass, c1, expFactor_zero]; norm_num
   have c3 : (Tree.hall Bool 0).count ζ r = 3 := by
-    rw [Tree.count_hall, discount_none]; norm_num
+    rw [Tree.count_hall, expFactor_zero]; norm_num
   have h := H Unit only (fun _ => 1) (fun _ => 0) (fun _ => Tree.hall Bool 0)
     (fun _ => (Tree.stop.pass 1 0).pass 1 0) (k3.pass one_pos le_rfl) (k2.pass one_pos le_rfl)
     fun _ => (Tree.power_eq_iff hζ r k3 k2).2 (c3.trans c2.symm)
   have h' := (Tree.power_eq_iff hζ r (k3.pass one_pos le_rfl) (k1.pass one_pos le_rfl)).1 h
-  rw [Tree.count_pass, Tree.count_pass, c3, c1, discount_none] at h'
+  rw [Tree.count_pass, Tree.count_pass, c3, c1, expFactor_zero] at h'
   norm_num at h'
 
 /-! ### The horizon -/
@@ -446,8 +446,8 @@ theorem not_endPower_horizon {ζ : ℝ} (hζ : 1 < ζ) (r : ℝ) : ¬ AxiomHoriz
       fun _ => hs.pass two_pos le_rfl
     have e : ∀ (v : ℝ) (T : Tree), (T.pass v 0).endCount ζ r = v ^ (1 - ζ) * T.endCount ζ r :=
       fun v T => by
-        show ∑ y : Unit, v ^ (1 - ζ) * (discExp r 0 * only.reach y) ^ ζ * T.endCount ζ r = _
-        rw [Fintype.sum_unique, only_spec.2, discount_none, mul_one, Real.one_rpow, mul_one]
+        show ∑ y : Unit, v ^ (1 - ζ) * (expFactor r 0 * only.reach y) ^ ζ * T.endCount ζ r = _
+        rw [Fintype.sum_unique, only_spec.2, expFactor_zero, mul_one, Real.one_rpow, mul_one]
     have e' : ((Tree.stop.pass 1 0).attach fun _ => Tree.stop.pass 2 0)
         = (Tree.stop.pass 2 0).pass 1 0 := rfl
     rw [e', Tree.endPower, Tree.endPower, e, e, e, Tree.endCount, Real.one_rpow, one_mul, one_mul,

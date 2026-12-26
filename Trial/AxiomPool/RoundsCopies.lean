@@ -155,11 +155,11 @@ theorem Tree.Copies.count (ζ r : ℝ) {T T' : Tree} (h : T.Copies T') (hT : T.O
       refine congrArg (1 + ·) (Finset.sum_congr rfl fun z _ => ?_)
       have e : s z ^ (1 - ζ) * s z ^ ζ = s z := by
         rw [← Real.rpow_add (pos z), sub_add_cancel, Real.rpow_one]
-      have hq : 0 ≤ discExp r (d (f z)) * M.reach (f z) :=
+      have hq : 0 ≤ expFactor r (d (f z)) * M.reach (f z) :=
         mul_nonneg (Real.exp_pos _).le (Menu.reach_nonneg hT.1 _)
       rw [(ih z (hT.2.2.2 _)).2, Tree.factor, Tree.factor, reach_split M f pos, ← mul_assoc
-        (discExp r _), Real.mul_rpow (hT.2.1 _).le (pos z).le, Real.mul_rpow hq (pos z).le]
-      linear_combination (w (f z) ^ (1 - ζ) * (discExp r (d (f z)) * M.reach (f z)) ^ ζ
+        (expFactor r _), Real.mul_rpow (hT.2.1 _).le (pos z).le, Real.mul_rpow hq (pos z).le]
+      linear_combination (w (f z) ^ (1 - ζ) * (expFactor r (d (f z)) * M.reach (f z)) ^ ζ
         * (next (f z)).count ζ r) * e
 
 /-- **States that differ only by name count as one**, if nobody can steer between them.
@@ -204,14 +204,14 @@ theorem not_plain_stateCopies {ζ : ℝ} (hζ : 0 < ζ) (h1 : ζ ≠ 1) (r : ℝ
   have h := H _ _ k hc
   have e1 : (Tree.stop.pass 1 0).plain.count ζ r = 2 := by
     show (Tree.stop.pass 1 0).count ζ r = 2
-    rw [Tree.count_pass, Tree.count, discount_none]; norm_num
+    rw [Tree.count_pass, Tree.count, expFactor_zero]; norm_num
   have e2 : (Tree.round Bool (only.split (fun _ => ()) fun _ => 1 / 2)
       (fun _ => 1 * (1 / 2)) (fun _ => 0) fun _ => .stop).plain.count ζ r
         = 1 + 2 * (1 / 2 : ℝ) ^ ζ := by
-    show 1 + ∑ z : Bool, (1 : ℝ) ^ (1 - ζ) * (discExp r 0
+    show 1 + ∑ z : Bool, (1 : ℝ) ^ (1 - ζ) * (expFactor r 0
       * (only.split (fun _ : Bool => ()) fun _ => 1 / 2).reach z) ^ ζ * 1 = _
     simp only [reach_split only (fun _ : Bool => ()) (s := fun _ => 1 / 2) (fun _ => by norm_num),
-      only_spec.2, discount_none]
+      only_spec.2, expFactor_zero]
     simp
   beta_reduce at h
   rw [Tree.power, Tree.power, e1, e2] at h
@@ -271,11 +271,11 @@ theorem not_note_mergeStates {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
       (through (along fun _ : Bool => ()) fun _ => 1) (fun _ => 0) fun _ => .stop).count ζ r
         = 1 + 2 ^ (1 - ζ) := by
     rw [Tree.count_round, Fintype.sum_unique, Tree.factor]
-    show 1 + through (along fun _ : Bool => ()) (fun _ => (1 : ℝ)) () ^ (1 - ζ) * (discExp r 0
+    show 1 + through (along fun _ : Bool => ()) (fun _ => (1 : ℝ)) () ^ (1 - ζ) * (expFactor r 0
       * ((doors Bool).garble (along fun _ : Bool => ())).reach ()) ^ ζ * 1 = _
-    rw [hv, hr, discount_none, mul_one, mul_one, Real.one_rpow, mul_one]
+    rw [hv, hr, expFactor_zero, mul_one, mul_one, Real.one_rpow, mul_one]
   have e2 : (Tree.hall Bool 0).count ζ r = 3 := by
-    rw [Tree.count_hall, discount_none]; norm_num
+    rw [Tree.count_hall, expFactor_zero]; norm_num
   have h' : 1 / ζ * Real.logb 2 (1 + 2 ^ (1 - ζ)) = 1 / ζ * Real.logb 2 3 := by
     rw [← e1, ← e2]; exact h
   have h2 : 1 + (2 : ℝ) ^ (1 - ζ) = 3 := Real.logb_injOn_pos one_lt_two
@@ -447,16 +447,16 @@ theorem not_note_writtenState {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) :
   have h := (Tree.power_eq_iff hζ r k.written k).1 (H _ k)
   have e : ∀ (M : Menu Bool) (_ : ∀ y, M.reach y = 1 / 2), (Tree.round Bool M (fun _ => 1)
       (fun _ => 0) fun _ => Tree.stop).count ζ r = 1 + 2 * (1 / 2 : ℝ) ^ ζ := fun M hM => by
-    show 1 + ∑ y : Bool, (1 : ℝ) ^ (1 - ζ) * (discExp r 0 * M.reach y) ^ ζ * 1 = _
-    simp [hM, discount_none]
+    show 1 + ∑ y : Bool, (1 : ℝ) ^ (1 - ζ) * (expFactor r 0 * M.reach y) ^ ζ * 1 = _
+    simp [hM, expFactor_zero]
   have e1 : (twoTosses .stop).count ζ r = 1 + 2 * (1 / 2 : ℝ) ^ ζ :=
     e _ fun _ => reach_const _ fun _ => rfl
   have e2 : (twoTosses .stop).written.count ζ r = 1 + 2 * (1 + 2 * (1 / 2 : ℝ) ^ ζ) := by
-    show 1 + ∑ i : Bool, (1 : ℝ) ^ (1 - ζ) * (discExp r 0 * (doors Bool).reach i) ^ ζ
+    show 1 + ∑ i : Bool, (1 : ℝ) ^ (1 - ζ) * (expFactor r 0 * (doors Bool).reach i) ^ ζ
       * (Tree.round Bool (Menu.single fun _ => 1 / 2) (fun _ => 1) (fun _ => 0)
         fun _ => Tree.stop).count ζ r = _
     rw [e _ fun _ => reach_const _ fun _ => rfl]
-    simp [(doors_spec Bool).2, discount_none]
+    simp [(doors_spec Bool).2, expFactor_zero]
     ring
   rw [e1, e2] at h
   have := Real.rpow_pos_of_pos (by norm_num : (0 : ℝ) < 1 / 2) ζ

@@ -249,11 +249,11 @@ theorem exists_bit (A Ar : Type) [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀) :
   have e₀ : dataCount 1 1 (bitData 0) = 2 := by
     have : bitData 0 = {⟨1, 1, (1 / 2 : ℝ) • Meas.pure 0, 2⟩} := rfl
     rw [this, dataCount, Multiset.map_singleton, Multiset.sum_singleton]
-    show 1 + termReal 1 (1 * 1) (Meas.expect ((1 / 2 : ℝ) • Meas.pure 0) (discExp 1)) * 2 = 2
-    rw [Meas.expect_smul, Meas.expect_pure, discExp_zero, termReal]
+    show 1 + termReal 1 (1 * 1) (Meas.expect ((1 / 2 : ℝ) • Meas.pure 0) (expFactor 1)) * 2 = 2
+    rw [Meas.expect_smul, Meas.expect_pure, expFactor_zero, termReal]
     norm_num
   have e₁ : dataCount 1 1 {⟨1, 1, Meas.pure 0, 1⟩} = 2 := by
-    rw [dataCount_wait, discExp_zero]
+    rw [dataCount_wait, expFactor_zero]
     norm_num
   have v₂ : Hy.metricV (onePar p₀) Vbar () (s 2) = 2 := (hs () 2).2.trans e₁
   have v₃ : Hy.metricV (onePar p₀) Vbar () (s 3) = 1 := (hs () 3).2.trans (dataCount_zero 1 1)
@@ -420,12 +420,12 @@ theorem onlyBreaks_across [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀) :
       hC' () true (s ()) (s' ()) _ (hs () ()).1 (hs' true ()).1
     have e' := ((hs () ()).2.symm.trans e).trans (hs' true ()).2
     rw [dataCount_wait, dataCount_wait] at e'
-    have h₁ : discExp (Fintype.card Unit : ℝ) 1 = Real.exp (-1) := by
-      rw [discExp, Fintype.card_unit, Nat.cast_one, mul_one]
-    have h₂ : discExp (Fintype.card Bool : ℝ) 1 = Real.exp (-2) := by
-      rw [discExp, Fintype.card_bool, Nat.cast_ofNat, mul_one]
-    have e₃ : discExp (Fintype.card Unit : ℝ) 1 ^ (1 : ℝ) * 1 + 1 =
-        discExp (Fintype.card Bool : ℝ) 1 ^ (1 : ℝ) * 1 + 1 := e'
+    have h₁ : expFactor (Fintype.card Unit : ℝ) 1 = Real.exp (-1) := by
+      rw [expFactor, Fintype.card_unit, Nat.cast_one, mul_one]
+    have h₂ : expFactor (Fintype.card Bool : ℝ) 1 = Real.exp (-2) := by
+      rw [expFactor, Fintype.card_bool, Nat.cast_ofNat, mul_one]
+    have e₃ : expFactor (Fintype.card Unit : ℝ) 1 ^ (1 : ℝ) * 1 + 1 =
+        expFactor (Fintype.card Bool : ℝ) 1 ^ (1 : ℝ) * 1 + 1 := e'
     rw [h₁, h₂, Real.rpow_one, Real.rpow_one, mul_one, mul_one] at e₃
     have := Real.exp_injective (add_right_cancel e₃)
     norm_num at this
@@ -549,7 +549,7 @@ theorem onlyBreaks_samePower [Nonempty Ar] {p₀ : ℝ} (hp : 0 < p₀) :
     have v₁ : Hy'.metricV (onePar p₀) (fanBar l) () [⟨(), ((), none)⟩] = 2 := by
       refine (metricV_shows hC' (onePar p₀) hp hs₁).trans ?_
       show dataCount 1 1 {⟨1, 1, Meas.pure 0, 1⟩} = 2
-      rw [dataCount_wait, discExp_zero]
+      rw [dataCount_wait, expFactor_zero]
       norm_num
     have e : openI p₀ Unit Unit (fun _ => X) Hy Vbar () s =
         openI p₀ Unit Unit (fun _ => Unit × Option ℕ) Hy' (fanBar l) () [⟨(), ((), none)⟩] :=

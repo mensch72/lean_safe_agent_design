@@ -359,32 +359,32 @@ theorem sameOn_leastRule_of_pairZero {r : DecisionRule ℝ A} (hr : r.IsRule)
     (h : ∀ x y : ℝ, 0 < x → x < y → PairZero r x y) :
     SameOn costs r (leastRule uniformTie) := by
   intro l c hm a ha
-  have hout : ∀ b ∈ l, b ∉ leastActions l c → actProb r l c b = 0 := by
+  have hout : ∀ b ∈ l, b ∉ leastOf l c → actProb r l c b = 0 := by
     intro b hb hnot
-    rw [mem_leastActions] at hnot
+    rw [mem_leastOf] at hnot
     push Not at hnot
     obtain ⟨b', hb', hlt⟩ := hnot hb
     exact (h _ _ (hm.mem b' hb') hlt).actProb_eq_zero hr h4 hm hb' hb fun e => by
       rw [e] at hlt
       exact lt_irrefl _ hlt
-  by_cases hmem : a ∈ leastActions l c
+  by_cases hmem : a ∈ leastOf l c
   · rw [actProb_leastRule_of_mem hm.nodup hmem]
     have hsum := (hr.isRuleOn costs).sum_actProb hm
     have e : l.map (actProb r l c) = l.map fun b =>
         if (l.all fun b' => decide (c b ≤ c b')) then (fun _ => actProb r l c a) b else 0 := by
       refine List.map_congr_left fun b hb => ?_
-      by_cases hb' : b ∈ leastActions l c
+      by_cases hb' : b ∈ leastOf l c
       · have hP : (l.all fun b' => decide (c b ≤ c b')) = true := (List.mem_filter.1 hb').2
         rw [ite_eq_left hP]
-        have h1 := (mem_leastActions.1 hmem).2 b hb
-        have h2 := (mem_leastActions.1 hb').2 a ha
+        have h1 := (mem_leastOf.1 hmem).2 b hb
+        have h2 := (mem_leastOf.1 hb').2 a ha
         exact le_antisymm (h6 l c hm a ha b hb h1) (h6 l c hm b hb a ha h2)
       · have hP : ¬ (l.all fun b' => decide (c b ≤ c b')) = true := fun hP =>
           hb' (List.mem_filter.2 ⟨hb, hP⟩)
         rw [ite_eq_right hP]
         exact hout b hb hb'
     rw [e, volumeTie_sum_filter] at hsum
-    change ((leastActions l c).map fun _ => actProb r l c a).sum = 1 at hsum
+    change ((leastOf l c).map fun _ => actProb r l c a).sum = 1 at hsum
     rw [List.map_const', List.sum_replicate, nsmul_eq_mul] at hsum
     exact eq_one_div_of_mul_eq_one_right hsum
   · rw [hout a ha hmem, actProb_leastRule_of_not_mem hmem]
@@ -495,8 +495,8 @@ theorem tendsto_powerLaw_leastRule {l : List A} {c : A → ℝ} (hm : IsMenu cos
   have h := tendsto_softWeight (vol := fun _ => 1) (fun b hb => hm.mem b hb)
     (fun _ _ => one_pos) ha
   have e : actProb (leastRule uniformTie) l c a =
-      if a ∈ leastActions l c then 1 / ((leastActions l c).map fun _ => (1 : ℝ)).sum else 0 := by
-    by_cases hmem : a ∈ leastActions l c
+      if a ∈ leastOf l c then 1 / ((leastOf l c).map fun _ => (1 : ℝ)).sum else 0 := by
+    by_cases hmem : a ∈ leastOf l c
     · rw [ite_eq_left hmem, actProb_leastRule_of_mem hm.nodup hmem, List.map_const',
         List.sum_replicate, nsmul_eq_mul, mul_one]
     · rw [ite_eq_right hmem, actProb_leastRule_of_not_mem hmem]

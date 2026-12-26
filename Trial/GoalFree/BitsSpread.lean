@@ -70,7 +70,7 @@ theorem exists_spread {M : Menu Ω} (hM : M.Ok) {τ : ℝ} (hτ : 0 < τ) :
 
 /-- **the same for the situation `n` times**, with plans that ignore the earlier outcomes.
 
-* `hS`, `hp`: `S.Ok`; `GoalFree.IsLaw p`
+* `hS`, `hp`: `S.Ok`; `IsLaw p`
 * `h`: `∑ i, p i * GoalFree.ratioMean θ (S.menu.law i) (GoalFree.play S.menu p) ≤ b`
 * `S`: the situation (implicit), with `hS`: its laws
 * `p`: the chance with which each plan is drawn (implicit), with `hp`: a probability law
@@ -129,7 +129,7 @@ theorem copies_spread {S : Situation} (hS : S.Ok) {p : S.menu.Opt → ℝ} (hp :
 /-- **the chance that the drawn plan stands out little** (Markov's inequality).
 
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hp`, `hθ`, `ht`: `M.Ok`; `GoalFree.IsLaw p`; `0 < θ`; `0 < t`
+* `hM`, `hp`, `hθ`, `ht`: `M.Ok`; `IsLaw p`; `0 < θ`; `0 < t`
 * `h`: `∑ i, p i * GoalFree.ratioMean (-θ) (M.law i) (GoalFree.play M p) ≤ t ^ (-θ) * ε`
 * `Ω`: the outcomes, finitely many (implicit)
 * `M`: the menu (implicit), with `hM`: probability laws

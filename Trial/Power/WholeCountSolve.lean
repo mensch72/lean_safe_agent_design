@@ -234,7 +234,7 @@ The result is that equality of functions. -/
 theorem metricV_eq_localCount {𝒟 : HierClass H A Ar} (h𝒟 : 𝒟.Rich) (m : MetricPar)
     (hp : 0 < m.p₀) {Vbar : H → Sit ι St → ℝ} (hD : 𝒟 ι St Hy Vbar) :
     Hy.metricV m Vbar = localCount m.p₀ (dataCount m.ζ m.ωH) ι St Hy Vbar := by
-  refine eq_localCount (F := compoundCount (termReal m.ζ) m.p₀ (discExp m.ωH)) h𝒟 hp
+  refine eq_localCount (F := compoundCount (termReal m.ζ) m.p₀ (expFactor m.ωH)) h𝒟 hp
     (one_le_dataCount m.ζ m.ωH) (fun _ _ Hy Vbar _ h s hs hi => Hy.count_edge _ _ _ Vbar h hs hi)
     ?_ ?_ hD
   · rintro _ _ Hy h _ ⟨Vbar, hD, rfl⟩ s μ hμ

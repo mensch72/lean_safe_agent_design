@@ -417,7 +417,7 @@ theorem note_chanceFirst {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) : AxiomChanceFirst 
   rw [Tree.power_le_iff hζ r hT hT', Tree.power_le_iff hζ r (hT.2.2.2 y) (hT'.2.2.2 y)]
   simp only [Tree.chance, Tree.count, reach_single]
   rw [add_le_add_iff_left, ← Finset.add_sum_erase _ _ (Finset.mem_univ y),
-    ← Finset.add_sum_erase _ (fun z => w z ^ (1 - ζ) * (discExp r (d z) * p z) ^ ζ
+    ← Finset.add_sum_erase _ (fun z => w z ^ (1 - ζ) * (expFactor r (d z) * p z) ^ ζ
       * (next' z).count ζ r) (Finset.mem_univ y),
     Finset.sum_congr rfl fun z hz => by rw [← h z (Finset.ne_of_mem_erase hz)],
     add_le_add_iff_right]
@@ -452,7 +452,7 @@ theorem note_chanceAverage {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) : AxiomChanceAver
   have hT : (Tree.chance p p (fun _ => 0) next).Ok := ⟨hp, h0, fun _ => le_rfl, hn⟩
   beta_reduce
   simp only [Tree.two_rpow_power hζ r hT, fun y => Tree.two_rpow_power hζ r (hn y)]
-  have hd : discExp r 0 = 1 := by simp [discExp]
+  have hd : expFactor r 0 = 1 := by simp [expFactor]
   simp only [Tree.chance, Tree.count, reach_single, hd, one_mul]
   refine congrArg _ (Finset.sum_congr rfl fun y _ => ?_)
   rw [← Real.rpow_add (h0 y), sub_add_cancel, Real.rpow_one]

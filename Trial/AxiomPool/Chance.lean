@@ -81,17 +81,6 @@ The result is a proposition. -/
 def SureStreams (L : LongMetric) : Prop := ∀ (S : Type) (c : Course S) (m n : Population (S → ℝ)),
   humans (streamsOn m c) = humans (streamsOn n c) → L S (Meas.pure c) m = L S (Meas.pure c) n
 
-/-- the first value of a course of powers.
-
-* the last argument: the course
-
-* `S`: the situations (implicit)
-
-The result is a real. -/
-def Course.head : Course S → S
-  | .stay s => s
-  | .move _ s _ => s
-
 /-- a course without its first stay; the last stay remains.
 
 * the last argument: the course
@@ -146,7 +135,7 @@ theorem htc_sureStreams (p : Exps) : SureStreams (humansTimeChance p) := fun S c
       rw [← humans_map, ← humans_map, streamsOn, streamsOn, Multiset.map_map,
         Multiset.map_map] at e'
       exact e'
-    exact congrArg₂ (fun z w => p.κ * (1 - discExp p.r d) * lowOf p.η z + discExp p.r d * w) e
+    exact congrArg₂ (fun z w => p.κ * (1 - expFactor p.r d) * lowOf p.η z + expFactor p.r d * w) e
       (ih h')
 
 /-- first over time, then over the humans: on a sure course only what they live through counts.

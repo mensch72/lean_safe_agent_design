@@ -46,8 +46,8 @@ theorem rpow_le_tangent (h0 : 0 < β) (h1 : β < 1) {x z : ℝ} (hx : 0 ≤ x) (
 * `[Fintype ι]`, `[Fintype Ω]`: `ι` is finite; `Ω` is finite
 * `β`: a number (implicit)
 * `h0`, `h1`, `hw`, `hA`: `0 < β`; `β < 1`; `∀ (y : Ω), 0 < w y`; `∀ (i : ι) (y : Ω), 0 ≤ A i y`
-* `hp`: `GoalFree.IsLaw p`
-* `hmax`: `∀ (q : ι → ℝ), GoalFree.IsLaw q → ∑ y, w y * (∑ j, q j * A j y) ^ (1 - β) ≤ ∑ y, w y * (∑
+* `hp`: `IsLaw p`
+* `hmax`: `∀ (q : ι → ℝ), IsLaw q → ∑ y, w y * (∑ j, q j * A j y) ^ (1 - β) ≤ ∑ y, w y * (∑
   j, p j * A j y) ^ (1 - β)`
 * `ι`, `Ω`: the plans and the outcomes, finitely many (implicit)
 * `β` (implicit), with `h0`, `h1`: between 0 and 1; the exponent is `1 − β`

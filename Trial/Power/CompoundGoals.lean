@@ -56,10 +56,10 @@ theorem termReal_termMul (ζ : ℝ) : TermMul (termReal ζ) := by
 * `[Field K]`, `[LE K]`: a field with an order relation
 * `n`: the exponent
 
-The result is `TermMul (powContribution n)`. -/
-theorem powContribution_termMul {K : Type} [Field K] [LE K] (n : ℕ) :
-    TermMul (powContribution (K := K) n) :=
-  ⟨powContribution_one_one n, fun w w' q q' _ _ _ _ => powContribution_mul n w w' q q'⟩
+The result is `TermMul (goalContribution n)`. -/
+theorem goalContribution_termMul {K : Type} [Field K] [LE K] (n : ℕ) :
+    TermMul (goalContribution (K := K) n) :=
+  ⟨goalContribution_one_one n, fun w w' q q' _ _ _ _ => goalContribution_mul n w w' q q'⟩
 
 namespace WayModel
 

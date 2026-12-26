@@ -185,9 +185,9 @@ theorem uniformRule_not_axiomD6Strict (hA : ∃ a b : A, a ≠ b) :
 
 The result is one over the number of the actions of least cost. -/
 theorem actProb_leastRule_of_mem {l : List A} (hl : l.Nodup) {c : A → ℝ} {a : A}
-    (ha : a ∈ leastActions l c) :
-    actProb (leastRule uniformTie) l c a = 1 / ((leastActions l c).length : ℝ) :=
-  FinDist.toFinsupp_ofFn (hl.filter _) (fun _ => 1 / ((leastActions l c).length : ℝ)) ha
+    (ha : a ∈ leastOf l c) :
+    actProb (leastRule uniformTie) l c a = 1 / ((leastOf l c).length : ℝ) :=
+  FinDist.toFinsupp_ofFn (hl.filter _) (fun _ => 1 / ((leastOf l c).length : ℝ)) ha
 
 /-- The probability of any other action under the rule of least cost is 0.
 
@@ -199,7 +199,7 @@ theorem actProb_leastRule_of_mem {l : List A} (hl : l.Nodup) {c : A → ℝ} {a 
 
 The result is `actProb (leastRule uniformTie) l c a = 0`. -/
 theorem actProb_leastRule_of_not_mem {l : List A} {c : A → ℝ} {a : A}
-    (ha : a ∉ leastActions l c) : actProb (leastRule uniformTie) l c a = 0 := by
+    (ha : a ∉ leastOf l c) : actProb (leastRule uniformTie) l c a = 0 := by
   by_contra h
   exact ha (uniformTie_isTie.onList _ a
     (FinDist.charges_of_mem_support (Finsupp.mem_support_iff.2 h)))
@@ -228,31 +228,31 @@ theorem leastRule_ordinal (t : TieRule ℝ A) {l : List A} {c c' : A → ℝ}
 The result is `AxiomD2 costs (leastRule uniformTie)`. -/
 theorem leastRule_axiomD2 : AxiomD2 costs (leastRule uniformTie : DecisionRule ℝ A) := by
   intro σ l l' c c' hm hm' hp hc a ha
-  have hmem : ∀ b, b ∈ leastActions l' c' ↔ b ∈ (leastActions l c).map σ := by
+  have hmem : ∀ b, b ∈ leastOf l' c' ↔ b ∈ (leastOf l c).map σ := by
     intro b
-    rw [mem_leastActions, List.mem_map, hp.mem_iff, List.mem_map]
+    rw [mem_leastOf, List.mem_map, hp.mem_iff, List.mem_map]
     constructor
     · rintro ⟨⟨d, hd, rfl⟩, hmin⟩
-      refine ⟨d, mem_leastActions.2 ⟨hd, fun e he => ?_⟩, rfl⟩
+      refine ⟨d, mem_leastOf.2 ⟨hd, fun e he => ?_⟩, rfl⟩
       have := hmin (σ e) (hp.mem_iff.2 (List.mem_map_of_mem he))
       rwa [hc d hd, hc e he] at this
     · rintro ⟨d, hd, rfl⟩
-      obtain ⟨hd1, hd2⟩ := mem_leastActions.1 hd
+      obtain ⟨hd1, hd2⟩ := mem_leastOf.1 hd
       refine ⟨⟨d, hd1, rfl⟩, fun e he => ?_⟩
       obtain ⟨e', he', rfl⟩ := List.mem_map.1 (hp.mem_iff.1 he)
       rw [hc d hd1, hc e' he']
       exact hd2 e' he'
-  have hnd : ((leastActions l c).map σ).Nodup :=
+  have hnd : ((leastOf l c).map σ).Nodup :=
     (hp.nodup_iff.1 hm'.nodup).sublist (List.filter_sublist.map σ)
-  have hperm : (leastActions l' c').Perm ((leastActions l c).map σ) :=
+  have hperm : (leastOf l' c').Perm ((leastOf l c).map σ) :=
     (List.perm_ext_iff_of_nodup (hm'.nodup.filter _) hnd).2 hmem
-  by_cases h : a ∈ leastActions l c
+  by_cases h : a ∈ leastOf l c
   · rw [actProb_leastRule_of_mem hm.nodup h,
       actProb_leastRule_of_mem hm'.nodup ((hmem _).2 (List.mem_map_of_mem h)), hperm.length_eq,
       List.length_map]
   · rw [actProb_leastRule_of_not_mem h, actProb_leastRule_of_not_mem fun h' => ?_]
-    obtain ⟨h1, h2⟩ := mem_leastActions.1 h'
-    exact h (mem_leastActions.2 ⟨ha, fun e he => by
+    obtain ⟨h1, h2⟩ := mem_leastOf.1 h'
+    exact h (mem_leastOf.2 ⟨ha, fun e he => by
       have := h2 (σ e) (hp.mem_iff.2 (List.mem_map_of_mem he))
       rwa [hc a ha, hc e he] at this⟩)
 
@@ -272,11 +272,11 @@ theorem actProb_leastRule_compare {l : List A} (hl : l.Nodup) (c : A → ℝ) {a
     (c a = c b → actProb (leastRule uniformTie) l c a = actProb (leastRule uniformTie) l c b) ∧
       (c a < c b → actProb (leastRule uniformTie) l c b = 0) := by
   refine ⟨fun h => ?_, fun h => actProb_leastRule_of_not_mem fun hb' =>
-    absurd ((mem_leastActions.1 hb').2 a ha) (not_le.2 h)⟩
-  have hiff : a ∈ leastActions l c ↔ b ∈ leastActions l c := by
-    rw [mem_leastActions, mem_leastActions, h]
+    absurd ((mem_leastOf.1 hb').2 a ha) (not_le.2 h)⟩
+  have hiff : a ∈ leastOf l c ↔ b ∈ leastOf l c := by
+    rw [mem_leastOf, mem_leastOf, h]
     exact ⟨fun h' => ⟨hb, h'.2⟩, fun h' => ⟨ha, h'.2⟩⟩
-  by_cases h' : a ∈ leastActions l c
+  by_cases h' : a ∈ leastOf l c
   · rw [actProb_leastRule_of_mem hl h', actProb_leastRule_of_mem hl (hiff.1 h')]
   · rw [actProb_leastRule_of_not_mem h', actProb_leastRule_of_not_mem fun hb' => h' (hiff.2 hb')]
 

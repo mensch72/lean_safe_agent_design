@@ -5,8 +5,8 @@ import Trial.Power.WholeLowUnit
 # Trial: long-term power where a move may take a random time with any law
 
 The rules for one move of `WholeLowRule.lean` are generic in the durations. Here the durations are
-random (`RandTime`): the law of a move is a law on pairs (random duration, later value). So a move is
-described in two stages, first a branch with its later value, then the time that passes in this
+random (`RandTime`): the law of a move is a law on pairs (random duration, later value). So a move
+is described in two stages, first a branch with its later value, then the time that passes in this
 branch, which may have any law. One axiom is added to (L1) to (L6):
 
 * (L7) `AxiomLawOnly`: only the joint law of the time and of the later value counts (`timeLaw`), not
@@ -128,18 +128,18 @@ theorem timeLaw_mix {w : ℝ} (h0 : 0 < w) (h1 : w < 1) {d d₁ d₂ : RandTime}
 The result is `∫ (e^(−ω t) y(ℓ) + (1 − e^(−ω t)) x) = E[disc ω D · y(ℓ) + (1 − disc ω D) x]`. -/
 theorem integral_timeLaw {ω : ℝ} (hω : 0 ≤ ω) (x : ℝ) {y : ℝ → ℝ} (hy : Measurable y)
     {lam : Meas ℝ (RandTime × ℝ)} (h : ∀ m, 0 ≤ lam m) :
-    ∫ z, (discExp ω z.1 * y z.2 + (1 - discExp ω z.1) * x) ∂timeLaw lam
+    ∫ z, (expFactor ω z.1 * y z.2 + (1 - expFactor ω z.1) * x) ∂timeLaw lam
       = Meas.expect lam fun m => disc ω m.1 * y m.2 + (1 - disc ω m.1) * x := by
-  have hg : Measurable fun z : ℝ × ℝ => discExp ω z.1 * y z.2 + (1 - discExp ω z.1) * x := by
-    unfold discExp
+  have hg : Measurable fun z : ℝ × ℝ => expFactor ω z.1 * y z.2 + (1 - expFactor ω z.1) * x := by
+    unfold expFactor
     fun_prop
   have hφ : ∀ ℓ : ℝ, Measurable fun t : ℝ => (t, ℓ) := fun ℓ => by fun_prop
-  have i1 : ∀ d : RandTime, Integrable (fun t => discExp ω t) d.law := fun d =>
+  have i1 : ∀ d : RandTime, Integrable (fun t => expFactor ω t) d.law := fun d =>
     d.isTimeLaw.integrable hω
-  have i2 : ∀ d : RandTime, Integrable (fun t => 1 - discExp ω t) d.law := fun d =>
+  have i2 : ∀ d : RandTime, Integrable (fun t => 1 - expFactor ω t) d.law := fun d =>
     (integrable_const 1).sub (i1 d)
   have hi : ∀ m ∈ lam.support, Integrable
-      (fun z : ℝ × ℝ => discExp ω z.1 * y z.2 + (1 - discExp ω z.1) * x)
+      (fun z : ℝ × ℝ => expFactor ω z.1 * y z.2 + (1 - expFactor ω z.1) * x)
         (ENNReal.ofReal (lam m) • m.1.law.map fun t => (t, m.2)) := fun m _ => by
     refine Integrable.smul_measure ?_ ENNReal.ofReal_ne_top
     refine (integrable_map_measure hg.aestronglyMeasurable (hφ m.2).aemeasurable).2 ?_
@@ -149,11 +149,11 @@ theorem integral_timeLaw {ω : ℝ} (hω : 0 ≤ ω) (x : ℝ) {y : ℝ → ℝ}
   rw [integral_smul_measure, ENNReal.toReal_ofReal (h m),
     integral_map (hφ m.2).aemeasurable hg.aestronglyMeasurable]
   refine congrArg (lam m • ·) ?_
-  have e1 : ∫ t, (discExp ω t * y m.2 + (1 - discExp ω t) * x) ∂m.1.law
-      = (∫ t, discExp ω t ∂m.1.law) * y m.2 + (∫ t, (1 - discExp ω t) ∂m.1.law) * x := by
+  have e1 : ∫ t, (expFactor ω t * y m.2 + (1 - expFactor ω t) * x) ∂m.1.law
+      = (∫ t, expFactor ω t ∂m.1.law) * y m.2 + (∫ t, (1 - expFactor ω t) ∂m.1.law) * x := by
     rw [integral_add ((i1 m.1).mul_const (y m.2)) ((i2 m.1).mul_const x), integral_mul_const,
       integral_mul_const]
-  have e2 : ∫ t, (1 - discExp ω t) ∂m.1.law = 1 - ∫ t, discExp ω t ∂m.1.law := by
+  have e2 : ∫ t, (1 - expFactor ω t) ∂m.1.law = 1 - ∫ t, expFactor ω t ∂m.1.law := by
     rw [integral_sub (integrable_const _) (i1 m.1), integral_const, smul_eq_mul, mul_one,
       probReal_univ]
   rw [e1, e2]
@@ -174,7 +174,8 @@ theorem lawOnly_lowRuleUnit {η κ ω : ℝ} (hω : 0 ≤ ω) :
     fun_prop
   have key : ∀ l : Meas ℝ (RandTime × ℝ), IsMoveLaw l →
       (Meas.expect l fun m => κ * (1 - disc ω m.1) * lowOf η p + disc ω m.1 * lowOf η m.2)
-        = ∫ z, (discExp ω z.1 * lowOf η z.2 + (1 - discExp ω z.1) * (κ * lowOf η p)) ∂timeLaw l :=
+        = ∫ z, (expFactor ω z.1 * lowOf η z.2
+          + (1 - expFactor ω z.1) * (κ * lowOf η p)) ∂timeLaw l :=
     fun l hl => by
       rw [integral_timeLaw hω _ hy hl.prob.1]
       exact Meas.expect_congr fun m _ => by ring

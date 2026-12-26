@@ -262,13 +262,13 @@ theorem relabel_coinTurn (d u v : ℝ) :
 /-- **In the note's order the coin does not matter if both situations have the same discounted
 time.**
 
-* `hd`, `e`: `0 ≤ d`; `discExp p.r d = 1 / 2`
+* `hd`, `e`: `0 ≤ d`; `expFactor p.r d = 1 / 2`
 * `p`: the numbers
 * `d`: the time in the first situation (implicit), with `hd`: not negative, and `e`: its discount
   factor is one half
 
 The result is `TwoPoint` with the exponents `η` and `ξ`. -/
-theorem htc_coinTurn (p : Exps) {d : ℝ} (hd : 0 ≤ d) (e : discExp p.r d = 1 / 2) :
+theorem htc_coinTurn (p : Exps) {d : ℝ} (hd : 0 ≤ d) (e : expFactor p.r d = 1 / 2) :
     TwoPoint (humansTimeChance p) (coinTurn d) p.η p.ξ (p.κ / 2) := fun m hm => by
   have k : ∀ s, lowOf p.η (overHumans p.ξ (profile m s)) =
       aggLow p.ξ (profile m s) ^ (p.η / p.ξ) := fun s =>
@@ -388,14 +388,14 @@ def AtMost (L L' : LongMetric) : Prop := ∀ (S : Type) (μ : Prospect S) (m : P
 
 /-- a world with one course and two humans in which the two orders differ.
 
-* `hd`, `e`: `0 ≤ d`; `discExp p.r d = 1 / 2`
+* `hd`, `e`: `0 ≤ d`; `expFactor p.r d = 1 / 2`
 * `p`: the numbers
 * `d`: the time in the first situation (implicit), with `hd`: not negative, and `e`: its discount
   factor is one half
 
 The result: `timeHumansChance` finds different fates and a common one equal, and gives the common
 one what `humansTimeChance` gives. -/
-theorem turn_example (p : Exps) {d : ℝ} (hd : 0 ≤ d) (e : discExp p.r d = 1 / 2) :
+theorem turn_example (p : Exps) {d : ℝ} (hd : 0 ≤ d) (e : expFactor p.r d = 1 / 2) :
     timeHumansChance p Bool (Meas.pure (.move d true (.stay false)))
         {(1, headTail 0 1), (1, headTail 1 0)} =
       humansTimeChance p Bool (Meas.pure (.move d true (.stay false)))

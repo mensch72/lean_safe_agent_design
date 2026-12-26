@@ -233,7 +233,7 @@ of a stay, the discount `e^(−ω d)` and the continuation powerlessness `2^(−
 The result is a long-term power on hierarchies with real waits; with the present power `metricP`
 it is `metricL` (`metricL_eq_noteLong`). -/
 noncomputable def noteLong (η ω : ℝ) : HierLong ℝ H A Ar := fun _ _ Hy pow Lbar s =>
-  levelL η (Hy.lowCount (fun s => lowOf η (pow s)) (stayExp ω) (discExp ω)
+  levelL η (Hy.lowCount (fun s => lowOf η (pow s)) (stayExp ω) (expFactor ω)
     (fun s => lowOf η (Lbar s)) s)
 
 /-- **The note's `metricL` is `noteLong`** at the note's present power and at the level L of its
@@ -307,10 +307,10 @@ theorem longAxiomsUnit_iff_real (L : HierLong ℝ H A Ar) :
     LongAxiomsUnit L ↔ ∃ η ω κ : ℝ, 0 < η ∧ 0 < ω ∧ 0 < κ ∧
       ∀ (ι : Type) (St : ι → Type) (Hy : Hierarchy ℝ ℝ H A Ar ι St), Hy.Timed →
         ∀ (pow Lbar : Sit ι St → ℝ) (s : Sit ι St), L ι St Hy pow Lbar s =
-          levelL η (Hy.lowCount (fun s => lowOf η (pow s)) (fun d => κ * (1 - discExp ω d))
-            (discExp ω) (fun s => lowOf η (Lbar s)) s) := by
-  have h0 : ∀ ω : ℝ, (fun d => 1 - discExp ω d) 0 = 0 := fun ω => by simp [discExp]
-  have h1 : ∀ ω : ℝ, discExp ω 0 = 1 := fun ω => by simp [discExp]
+          levelL η (Hy.lowCount (fun s => lowOf η (pow s)) (fun d => κ * (1 - expFactor ω d))
+            (expFactor ω) (fun s => lowOf η (Lbar s)) s) := by
+  have h0 : ∀ ω : ℝ, (fun d => 1 - expFactor ω d) 0 = 0 := fun ω => by simp [expFactor]
+  have h1 : ∀ ω : ℝ, expFactor ω 0 = 1 := fun ω => by simp [expFactor]
   rw [longAxiomsUnit_iff_shift]
   constructor
   · rintro ⟨c, h⟩
@@ -343,7 +343,7 @@ theorem noteLong_axioms {η ω : ℝ} (hη : 0 < η) (hω : 0 < ω) :
     LongAxiomsUnit (noteLong η ω : HierLong ℝ H A Ar) := by
   refine (longAxiomsUnit_iff_real _).2 ⟨η, ω, 1 / ω, hη, hω, one_div_pos.2 hω,
     fun ι St Hy _ pow Lbar s => ?_⟩
-  have e : stayExp ω = fun d => 1 / ω * (1 - discExp ω d) := funext fun d => by
+  have e : stayExp ω = fun d => 1 / ω * (1 - expFactor ω d) := funext fun d => by
     rw [stayExp]
     ring
   rw [noteLong, e]
@@ -395,9 +395,9 @@ theorem noteLong_longAxioms_iff [Nonempty Ar] {η ω : ℝ} (hη : 0 < η) (hω 
   have key : LongAxioms (D := ℝ) fun ι St Hy pow Lbar =>
       (noteLong η ω : HierLong ℝ H A Ar) ι St Hy (fun s => pow s - levelL η (1 / ω)) Lbar := by
     refine (longAxioms_iff_real _).2 ⟨η, ω, hη, hω, fun ι St Hy hT pow Lbar s => ?_⟩
-    have h0 : (fun d => 1 - discExp ω d) 0 = 0 := by simp [discExp]
-    have h1 : discExp ω 0 = 1 := by simp [discExp]
-    have e : stayExp ω = fun d => 1 / ω * (1 - discExp ω d) := funext fun d => by
+    have h0 : (fun d => 1 - expFactor ω d) 0 = 0 := by simp [expFactor]
+    have h1 : expFactor ω 0 = 1 := by simp [expFactor]
+    have e : stayExp ω = fun d => 1 / ω * (1 - expFactor ω d) := funext fun d => by
       rw [stayExp]
       ring
     have hlow : (fun s => 1 / ω * lowOf η (pow s - levelL η (1 / ω))) = fun s => lowOf η (pow s) :=

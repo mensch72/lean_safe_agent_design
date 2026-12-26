@@ -420,14 +420,14 @@ theorem best_unseen {r : ℝ} (hr : 0 ≤ r) {S : SameActs A} (hS : S.tree.Ok) (
         have h : ∑ x : (Σ y : Y, (next y).tree.Play), law i x.1
             * (next x.1).tree.playLaw ((next x.1).unseeing f) x.2
               * (round Y law w d next).tree.itinUtil r (some ⟨y, c⟩) x
-                = discExp r (d y) * law i y
+                = expFactor r (d y) * law i y
                   * ∑ x, (next y).tree.playLaw ((next y).unseeing f) x
                     * (next y).tree.itinUtil r c x := by
           rw [Fintype.sum_sigma, Finset.sum_eq_single y]
           · rw [Finset.mul_sum]
             refine Finset.sum_congr rfl fun x _ => ?_
             have e : (round Y law w d next).tree.itinUtil r (some ⟨y, c⟩) ⟨y, x⟩
-                = discExp r (d y) * (next y).tree.itinUtil r c x := dite_eq_left rfl
+                = expFactor r (d y) * (next y).tree.itinUtil r c x := dite_eq_left rfl
             rw [e]
             ring
           · intro y' _ hy

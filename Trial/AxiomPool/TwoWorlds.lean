@@ -103,8 +103,8 @@ theorem clock_ok {r : ℝ} (hr : 0 < r) : (clock r).Ok := ⟨(clock_time hr).le,
 The result is the total. -/
 theorem total_clock {r : ℝ} (hr : 0 < r) (κ : ℝ) (y : Bool → ℝ) :
     (clock r).total r κ y = κ * ((y false + y true) / 2) := by
-  have e : discExp r (Real.log 2 / r) = 1 / 2 := by
-    rw [discExp, mul_div_cancel₀ _ hr.ne', Real.exp_neg, Real.exp_log two_pos, one_div]
+  have e : expFactor r (Real.log 2 / r) = 1 / 2 := by
+    rw [expFactor, mul_div_cancel₀ _ hr.ne', Real.exp_neg, Real.exp_log two_pos, one_div]
   simp only [clock, Course.total, e]
   ring
 

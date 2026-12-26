@@ -42,8 +42,8 @@ noncomputable abbrev data : OpenHier Unit Unit Bool Unit Room :=
     (fun a => if a then 0 else Meas.pure (Real.log (18 / 5))) 648 (13 / 99)
 
 /-- The discount of a move is `5/18`. -/
-theorem disc_move : discExp 1 (Real.log (18 / 5)) = 5 / 18 := by
-  rw [discExp, one_mul, Real.exp_neg, Real.exp_log (by norm_num)]
+theorem disc_move : expFactor 1 (Real.log (18 / 5)) = 5 / 18 := by
+  rw [expFactor, one_mul, Real.exp_neg, Real.exp_log (by norm_num)]
   norm_num
 
 /-- The weight of the time of a move is `13/18`. -/
@@ -67,13 +67,13 @@ theorem goals_eq (p : Sit Unit Room → Bool → ℝ) {V : Sit Unit Room → ℝ
   have e : data.wayTerm p () (⟨(), true⟩ : Σ i, Room i) [] (none, false) =
       (5 / 18 * p home false) ^ 2 := by
     have q : (∑ a : Bool, p home a * Meas.expect
-        (if a then (0 : Meas ℝ ℝ) else Meas.pure (Real.log (18 / 5))) (discExp 1)) =
+        (if a then (0 : Meas ℝ ℝ) else Meas.pure (Real.log (18 / 5))) (expFactor 1)) =
         5 / 18 * p home false := by
       rw [Fintype.sum_bool, ite_eq_left rfl, ite_eq_right (by simp), Meas.expect_pure, disc_move,
-        show Meas.expect (0 : Meas ℝ ℝ) (discExp 1) = 0 from Finsupp.sum_zero_index, mul_zero,
+        show Meas.expect (0 : Meas ℝ ℝ) (expFactor 1) = 0 from Finsupp.sum_zero_index, mul_zero,
         zero_add, mul_comm]
     show termReal 2 _ (∑ a : Bool, p home a * Meas.expect
-        (if a then (0 : Meas ℝ ℝ) else Meas.pure (Real.log (18 / 5))) (discExp 1)) = _
+        (if a then (0 : Meas ℝ ℝ) else Meas.pure (Real.log (18 / 5))) (expFactor 1)) = _
     rw [q]
     show (((1 : ℝ) * 1) / 1) ^ ((1 : ℝ) - 2) * (5 / 18 * p home false) ^ (2 : ℝ) = _
     rw [mul_one, div_one, Real.one_rpow, one_mul, Real.rpow_two]

@@ -265,14 +265,6 @@ theorem goalCount_cons (ζ : ℝ) (G : Goals Ω) (v : ℝ) (u : Ω → ℝ) (M :
   rw [Fintype.sum_option]
   rfl
 
-/-- a family has a goal that every outcome attains, as to stay where one is.
-
-* `Ω`: the outcomes (implicit)
-* `G`: the family
-
-The result is a proposition. -/
-def Goals.HasSure (G : Goals Ω) : Prop := ∃ g, ∀ ω, G.util g ω = 1
-
 /-- a chance that no option changes is the capability.
 
 * `Ω`: the outcomes (implicit)
@@ -411,14 +403,6 @@ theorem luck_counts {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hs : G
   rw [goalPower_cons_le hζ hG hs hv hu hM hL, h1, h2, h3, add_le_add_iff_right,
     mul_le_mul_iff_right₀ (Real.rpow_pos_of_pos hv _), Real.rpow_le_rpow_iff hc hc' hζ]
 
-/-- the family with the one goal of staying where one is.
-
-* `Ω`: the outcomes (implicit) -/
-def stayOnly : Goals Ω where
-  Goal := Unit
-  vol := fun _ => 1
-  util := fun _ _ => 1
-
 /-- **without the condition the count fails**: a sure goal against an impossible one.
 
 * `hζ`: `0 < ζ`
@@ -427,8 +411,8 @@ def stayOnly : Goals Ω where
 The result is the negation of the axiom. -/
 theorem not_goalPower_uncontrollableAny {ζ : ℝ} (hζ : 0 < ζ) :
     ¬ AxiomUncontrollableAny (fun (G : Goals Bool) M => goalPower ζ G M) := fun H => by
-  have hG : (stayOnly (Ω := Bool)).Ok := ⟨fun _ => one_pos, fun _ _ => ⟨zero_le_one, le_rfl⟩⟩
-  have hs : (stayOnly (Ω := Bool)).HasSure := ⟨(), fun _ => rfl⟩
+  have hG : (staying Bool).Ok := ⟨fun _ => one_pos, fun _ _ => ⟨zero_le_one, le_rfl⟩⟩
+  have hs : (staying Bool).HasSure := ⟨(), fun _ => rfl⟩
   have hF : (Menu.single fun y : Bool => if y then (0 : ℝ) else 1).Ok :=
     Menu.ok_single (fun y => by split_ifs <;> norm_num) (by simp)
   have h1 : ∀ i, ∑ ω, sureTrue.law i ω * isTrue ω = 1 := fun i => by
@@ -439,14 +423,14 @@ theorem not_goalPower_uncontrollableAny {ζ : ℝ} (hζ : 0 < ζ) :
     fun i => by
       show ∑ ω : Bool, (if ω then (0 : ℝ) else 1) * isTrue ω = 0
       simp [isTrue]
-  have he : ∀ M : Menu Bool, M.Ok → goalPower ζ stayOnly M = goalPower ζ stayOnly sureTrue :=
+  have he : ∀ M : Menu Bool, M.Ok → goalPower ζ (staying _) M = goalPower ζ (staying _) sureTrue :=
     fun M hM => by
-      have h3 : ∀ M : Menu Bool, M.Ok → goalCount ζ stayOnly M = 1 := fun M hM => by
+      have h3 : ∀ M : Menu Bool, M.Ok → goalCount ζ (staying _) M = 1 := fun M hM => by
         show ∑ _ : Unit, (1 : ℝ) ^ (1 - ζ) * M.best (fun _ => 1) ^ ζ = 1
         rw [Menu.best_const hM]
         simp
       rw [goalPower, goalPower, h3 M hM, h3 _ sureTrue_ok]
-  have h4 := (H stayOnly 1 isTrue _ _ 1 0 hG hs one_pos isTrue_mem sureTrue_ok hF h1 h2).2
+  have h4 := (H (staying _) 1 isTrue _ _ 1 0 hG hs one_pos isTrue_mem sureTrue_ok hF h1 h2).2
     (he _ hF).symm.le
   exact absurd ((luck_counts hζ hG hs one_pos isTrue_mem sureTrue_ok hF (he _ hF).symm h1 h2).1 h4)
     (by norm_num)

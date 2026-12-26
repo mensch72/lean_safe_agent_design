@@ -52,14 +52,6 @@ structure MetricPar where
   /-- the robot's discount rate `ω_r` -/
   ωr : ℝ
 
-/-- **The discount of a duration**: `e^(−ω d)`.
-
-* `ω`: the discount rate
-* `d`: the duration
-
-The result is a real. -/
-noncomputable def discExp (ω d : ℝ) : ℝ := Real.exp (-(ω * d))
-
 /-- **The weight of a stay**: `(1 − e^(−ω d))/ω`, the discounted length of a stay of duration `d`
 (`stayExp_eq_integral`).
 
@@ -67,7 +59,7 @@ noncomputable def discExp (ω d : ℝ) : ℝ := Real.exp (-(ω * d))
 * `d`: the duration
 
 The result is a real (0 for `ω = 0`, where the formula has no meaning). -/
-noncomputable def stayExp (ω d : ℝ) : ℝ := (1 - discExp ω d) / ω
+noncomputable def stayExp (ω d : ℝ) : ℝ := (1 - expFactor ω d) / ω
 
 /-- the weight of a stay is the integral of the discount over the stay.
 
@@ -75,22 +67,22 @@ noncomputable def stayExp (ω d : ℝ) : ℝ := (1 - discExp ω d) / ω
 * `hω`: `ω` is not 0
 * `d`: the duration
 
-The result is `stayExp ω d = ∫ t in 0..d, discExp ω t`. -/
+The result is `stayExp ω d = ∫ t in 0..d, expFactor ω t`. -/
 theorem stayExp_eq_integral {ω : ℝ} (hω : ω ≠ 0) (d : ℝ) :
-    stayExp ω d = ∫ t in (0 : ℝ)..d, discExp ω t := by
+    stayExp ω d = ∫ t in (0 : ℝ)..d, expFactor ω t := by
   have hder : ∀ t ∈ Set.uIcc (0 : ℝ) d,
-      HasDerivAt (fun t => -(Real.exp (-(ω * t)) / ω)) (discExp ω t) t := fun t _ => by
+      HasDerivAt (fun t => -(Real.exp (-(ω * t)) / ω)) (expFactor ω t) t := fun t _ => by
     have h1 : HasDerivAt (fun t : ℝ => -(ω * t)) (-(ω * 1)) t := ((hasDerivAt_id t).const_mul ω).neg
     have h2 := (h1.exp.div_const ω).neg
     refine h2.congr_deriv ?_
-    unfold discExp
+    unfold expFactor
     field_simp
-  have hint : IntervalIntegrable (fun t => discExp ω t) MeasureTheory.volume 0 d := by
+  have hint : IntervalIntegrable (fun t => expFactor ω t) MeasureTheory.volume 0 d := by
     apply Continuous.intervalIntegrable
-    unfold discExp
+    unfold expFactor
     fun_prop
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hder hint]
-  simp only [stayExp, discExp, mul_zero, neg_zero, Real.exp_zero]
+  simp only [stayExp, expFactor, mul_zero, neg_zero, Real.exp_zero]
   ring
 
 namespace Hierarchy
@@ -108,7 +100,7 @@ variable {H A Ar ι : Type} {St : ι → Type} (Hy : Hierarchy ℝ ℝ H A Ar ι
 
 The result is a function on the situations. -/
 noncomputable def metricV (Vbar : H → Sit ι St → ℝ) (h : H) : Sit ι St → ℝ :=
-  Hy.count (termReal m.ζ) m.p₀ (discExp m.ωH) Vbar h
+  Hy.count (termReal m.ζ) m.p₀ (expFactor m.ωH) Vbar h
 
 /-- **Level I**: `I_h(s) = (1/ζ) log₂ V_h(s)`.
 
@@ -163,7 +155,7 @@ noncomputable def metricLow [Fintype H] (Vbar : H → Sit ι St → ℝ) (s : Si
 The result is a function on the situations. -/
 noncomputable def metricVL [Fintype H] (Vbar : H → Sit ι St → ℝ) (VLbar : Sit ι St → ℝ) :
     Sit ι St → ℝ :=
-  Hy.lowCount (Hy.metricLow m Vbar) (stayExp m.ωr) (discExp m.ωr) VLbar
+  Hy.lowCount (Hy.metricLow m Vbar) (stayExp m.ωr) (expFactor m.ωr) VLbar
 
 /-- **Level L**: `L(s) = −(1/η) log₂ V_L(s)`, the case `ρ = 1` of the note's general form.
 
@@ -211,7 +203,7 @@ noncomputable def metricQ [Fintype H] (Vbar : H → Sit ι St → ℝ) (VLbar : 
 The result is the value in bits. -/
 noncomputable def metricQMove [Fintype H] (Vbar : H → Sit ι St → ℝ) (VLbar : Sit ι St → ℝ)
     (s : Sit ι St) (a : Ar) : ℝ :=
-  levelL m.η (Hy.actLow (Hy.metricLow m Vbar) (stayExp m.ωr) (discExp m.ωr)
+  levelL m.η (Hy.actLow (Hy.metricLow m Vbar) (stayExp m.ωr) (expFactor m.ωr)
     (Hy.metricVL m Vbar VLbar) a s)
 
 /-- the robot's menu at a situation: that of the finest model at its state.
@@ -351,7 +343,7 @@ theorem metricVL_eq [Fintype H] [Nonempty H] (hl : Hy.Lawful) (hs : Hy.Sound) (h
     {Vbar : H → Sit ι St → ℝ} (hV : ∀ h s, 1 ≤ Vbar h s) (VLbar : Sit ι St → ℝ) :
     Hy.metricVL m Vbar VLbar = Hy.lowCount
       (fun s => lowWeight m.ζ m.ξ m.η Hy.humans fun h => Hy.metricV m Vbar h s)
-      (stayExp m.ωr) (discExp m.ωr) VLbar := by
+      (stayExp m.ωr) (expFactor m.ωr) VLbar := by
   have e : Hy.metricLow m Vbar =
       fun s => lowWeight m.ζ m.ξ m.η Hy.humans fun h => Hy.metricV m Vbar h s :=
     funext fun s => two_rpow_neg_levelP m.ζ m.ξ m.η Hy.humans (fun h => Hy.metricV m Vbar h s)
@@ -410,7 +402,7 @@ theorem metricL_const [Fintype H] (hl : Hy.Lawful) (hs : Hy.Sound) (hf : Hy.Flow
     unfold metricVL
     rw [e]
     exact Hy.lowCount_const hl.hand hf (fun s μ hμ => (hs.hand_prob hμ).2)
-      (fun i x hx => ((hs.model i).move_prob x hx).2) (discExp m.ωr) _ hω.ne' s
+      (fun i x hx => ((hs.model i).move_prob x hx).2) (expFactor m.ωr) _ hω.ne' s
   have hp : (0 : ℝ) < (2 : ℝ) ^ (-(m.η * c)) := Real.rpow_pos_of_pos two_pos _
   rw [metricL, hV, levelL, div_eq_mul_one_div ((2 : ℝ) ^ (-(m.η * c))) m.ωr,
     Real.logb_mul hp.ne' (one_div_pos.2 hω).ne',

@@ -54,7 +54,7 @@ def bentValues (κ ζ r : ℝ) (S : Situation) : Set ℝ :=
 
 * `[Fintype Ω]`: `Ω` is finite
 * `p`, `q`: a number for each outcome (implicit)
-* `hp`, `hq`, `h1`, `hc`: `GoalFree.IsLaw p`; `∀ (y : Ω), 0 ≤ q y`; `∑ y, q y ≤ 1`; `GoalFree.Covers
+* `hp`, `hq`, `h1`, `hc`: `IsLaw p`; `∀ (y : Ω), 0 ≤ q y`; `∑ y, q y ≤ 1`; `GoalFree.Covers
   q p`
 * `Ω`: the outcomes, finitely many (implicit)
 * `p`, `q` (implicit), with `hp`: a law, `hq`: not negative, `h1`: the sum is at most 1, `hc`: `q`
@@ -76,7 +76,7 @@ to the best change of the plan.
 
 * `β`: a number (implicit)
 * `S`: the situation, with the true chances (implicit)
-* `h0`, `h1`, `hS`, `hQ`: `0 < β`; `β < 1`; `S.Ok`; `GoalFree.IsLaw (Q i)`
+* `h0`, `h1`, `hS`, `hQ`: `0 < β`; `β < 1`; `S.Ok`; `IsLaw (Q i)`
 * `hc`, `hB`, `hF`: `GoalFree.Covers (S.menu.law i) (Q i)`; `∀ (y : S.Out), Q i y ≠ 0 → 0 < B y`; `0
   < F`
 * `β` (implicit), with `h0`, `h1`: between 0 and 1

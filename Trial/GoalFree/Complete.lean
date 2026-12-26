@@ -114,7 +114,7 @@ The result is a real number. -/
 noncomputable def lack (η ω κ : ℝ) (P : Multiset (ℝ × σ) → ℝ) : Future σ → ℝ
   | stop x => lowOf η x
   | @move _ m _ _ q d next => ∑ k, q k *
-      (κ * (1 - discExp ω (d k)) * lowOf η (P m) + discExp ω (d k) * (next k).lack η ω κ P)
+      (κ * (1 - expFactor ω (d k)) * lowOf η (P m) + expFactor ω (d k) * (next k).lack η ω κ P)
 
 end Future
 
@@ -198,7 +198,7 @@ The result is the equivalence. -/
 theorem lowAxiomsUnit_real_iff (R : MoveRule ℝ) :
     LowAxiomsUnit R ↔ ∃ η ω κ : ℝ, (0 < η ∧ 0 < ω ∧ 0 < κ) ∧
       ∀ (p : ℝ) (lam : Meas ℝ (ℝ × ℝ)), IsMoveLaw lam →
-        R p lam = lowRuleUnit η κ (discExp ω) p lam := by
+        R p lam = lowRuleUnit η κ (expFactor ω) p lam := by
   constructor
   · intro h
     obtain ⟨η, κ, a, hη, hκ, ha, e⟩ := (lowAxiomsUnit_iff ⟨1, one_pos⟩ R).1 h
@@ -207,11 +207,11 @@ theorem lowAxiomsUnit_real_iff (R : MoveRule ℝ) :
     refine ⟨η, -Real.log γ, κ, ⟨hη, hω, hκ⟩, fun p lam hlam => ?_⟩
     rw [e p lam hlam, lowRuleUnit, lowRuleUnit]
     refine congrArg (levelL η) (Meas.expect_congr fun b hb => ?_)
-    have : a b.1 = discExp (-Real.log γ) b.1 := by
-      rw [eγ _ (hlam.wait_nonneg b hb), discExp, neg_mul, neg_neg, Real.rpow_def_of_pos g0]
+    have : a b.1 = expFactor (-Real.log γ) b.1 := by
+      rw [eγ _ (hlam.wait_nonneg b hb), expFactor, neg_mul, neg_neg, Real.rpow_def_of_pos g0]
     rw [this]
   · rintro ⟨η, ω, κ, ⟨hη, hω, hκ⟩, e⟩
-    exact (lowAxiomsUnit_iff ⟨1, one_pos⟩ R).2 ⟨η, κ, discExp ω, hη, hκ, isDisc_exp hω, e⟩
+    exact (lowAxiomsUnit_iff ⟨1, one_pos⟩ R).2 ⟨η, κ, expFactor ω, hη, hκ, isDisc_exp hω, e⟩
 
 /-- **The complete metric, for any kind of outlook and any list of axioms on one human** (compare
 `people_iff_of`).
@@ -231,10 +231,10 @@ theorem complete_iff_of {A : (σ → ℝ) → Prop} (h1 : ∀ X, A X → Outlook
     (h3 : ∀ X Y, (∀ S : σ, Outlook.Ok S → X S = Y S) → A Y → A X)
     (Φ : Multiset (ℝ × σ) → ℝ) (R : MoveRule ℝ) :
     CompleteAxioms A Φ R ↔ (∃ (ξ : ℝ) (X : σ → ℝ), 0 < ξ ∧ A X ∧
-        ∀ m, IsPeople m → Φ m = peoplePower ξ X m) ∧
+        ∀ m, IsPeople m → Φ m = groupPower ξ X m) ∧
       ∃ η ω κ : ℝ, (0 < η ∧ 0 < ω ∧ 0 < κ) ∧
         ∀ (p : ℝ) (lam : Meas ℝ (ℝ × ℝ)), IsMoveLaw lam →
-          R p lam = lowRuleUnit η κ (discExp ω) p lam := by
+          R p lam = lowRuleUnit η κ (expFactor ω) p lam := by
   rw [← people_iff_of h1 h2 h3 Φ, ← lowAxiomsUnit_real_iff R]
   exact ⟨fun h => ⟨⟨h.people, h.noComp, h.one⟩, h.time⟩,
     fun ⟨⟨a, b, c⟩, d⟩ => ⟨c, a, b, d⟩⟩
@@ -249,9 +249,9 @@ The result is the equivalence: the axioms hold exactly if there are numbers `ξ 
 for long-term power with the unit `κ`. The note has `κ = 1/ω`; the axioms leave `κ` free. -/
 theorem complete_iff (Φ : Multiset (ℝ × Situation) → ℝ) (R : MoveRule ℝ) :
     CompleteAxioms GoalFreeAxioms Φ R ↔ ∃ ξ ζ r η ω κ : ℝ, (0 < ξ ∧ 1 ≤ ζ ∧ 0 ≤ r) ∧
-      (0 < η ∧ 0 < ω ∧ 0 < κ) ∧ (∀ m, IsPeople m → Φ m = peoplePower ξ (power ζ r) m) ∧
+      (0 < η ∧ 0 < ω ∧ 0 < κ) ∧ (∀ m, IsPeople m → Φ m = groupPower ξ (power ζ r) m) ∧
       ∀ (p : ℝ) (lam : Meas ℝ (ℝ × ℝ)), IsMoveLaw lam →
-        R p lam = lowRuleUnit η κ (discExp ω) p lam := by
+        R p lam = lowRuleUnit η κ (expFactor ω) p lam := by
   constructor
   · rintro ⟨h1, h2, h3, h4⟩
     obtain ⟨ξ, ζ, r, hξ, hζ, hr, e⟩ := (people_iff Φ).1 ⟨h2, h3, h1⟩
@@ -272,7 +272,7 @@ The result is the equality of the numbers. -/
 theorem lowRuleUnit_numbers {η ω κ η' ω' κ' : ℝ} (hη : 0 < η) (hω : 0 < ω) (hκ : 0 < κ)
     (hη' : 0 < η') (hω' : 0 < ω') (hκ' : 0 < κ')
     (h : ∀ lam : Meas ℝ (ℝ × ℝ), IsMoveLaw lam →
-      lowRuleUnit η κ (discExp ω) 0 lam = lowRuleUnit η' κ' (discExp ω') 0 lam) :
+      lowRuleUnit η κ (expFactor ω) 0 lam = lowRuleUnit η' κ' (expFactor ω') 0 lam) :
     η = η' ∧ ω = ω' ∧ κ = κ' := by
   obtain ⟨e1, e2, e3⟩ := WholeMetric.lowRule_numbers (c := 0 + levelL η κ) (c' := 0 + levelL η' κ')
     hη hη' hω hω' fun lam hlam => by
@@ -297,9 +297,9 @@ The result is the equality of the numbers. -/
 theorem complete_numbers {ξ ζ r η ω κ ξ' ζ' r' η' ω' κ' : ℝ} (hξ : 0 < ξ) (hζ : 1 ≤ ζ)
     (hr : 0 ≤ r) (hη : 0 < η) (hω : 0 < ω) (hκ : 0 < κ) (hξ' : 0 < ξ') (hζ' : 1 ≤ ζ')
     (hr' : 0 ≤ r') (hη' : 0 < η') (hω' : 0 < ω') (hκ' : 0 < κ')
-    (h : ∀ m, IsPeople m → peoplePower ξ (power ζ r) m = peoplePower ξ' (power ζ' r') m)
+    (h : ∀ m, IsPeople m → groupPower ξ (power ζ r) m = groupPower ξ' (power ζ' r') m)
     (h' : ∀ (p : ℝ) (lam : Meas ℝ (ℝ × ℝ)), IsMoveLaw lam →
-      lowRuleUnit η κ (discExp ω) p lam = lowRuleUnit η' κ' (discExp ω') p lam) :
+      lowRuleUnit η κ (expFactor ω) p lam = lowRuleUnit η' κ' (expFactor ω') p lam) :
     (ξ = ξ' ∧ ζ = ζ' ∧ r = r') ∧ η = η' ∧ ω = ω' ∧ κ = κ' :=
   ⟨people_numbers hξ hζ hr hξ' hζ' hr' h,
     lowRuleUnit_numbers hη hω hκ hη' hω' hκ' (h' 0)⟩
@@ -321,13 +321,13 @@ its level. -/
 theorem Future.long_eq {P : Multiset (ℝ × σ) → ℝ} (hΦ : ∀ m, IsPeople m → Φ m = P m)
     {η ω κ : ℝ} (hη : 0 < η) (hω : 0 < ω) (hκ : 0 < κ)
     (hR : ∀ (p : ℝ) (lam : Meas ℝ (ℝ × ℝ)), IsMoveLaw lam →
-      R p lam = lowRuleUnit η κ (discExp ω) p lam) :
+      R p lam = lowRuleUnit η κ (expFactor ω) p lam) :
     ∀ F : Future σ, F.Ok → 0 < F.lack η ω κ P ∧ F.long Φ R = levelL η (F.lack η ω κ P)
   | stop x, _ => ⟨lowOf_pos η x, (levelL_lowOf hη.ne' x).symm⟩
   | @move _ m K _ q d next, h => by
     obtain ⟨hm, ⟨h0, h1⟩, hd, hn⟩ := h
     have ih := fun k => long_eq hΦ hη hω hκ hR (next k) (hn k)
-    have disc : ∀ k, 0 < discExp ω (d k) ∧ discExp ω (d k) ≤ 1 := fun k =>
+    have disc : ∀ k, 0 < expFactor ω (d k) ∧ expFactor ω (d k) ≤ 1 := fun k =>
       ⟨Real.exp_pos _, Real.exp_le_one_iff.2 (neg_nonpos.2 (mul_nonneg hω.le (hd k)))⟩
     constructor
     · rw [lack]
@@ -335,16 +335,16 @@ theorem Future.long_eq {P : Multiset (ℝ × σ) → ℝ} (hΦ : ∀ m, IsPeople
         refine Finset.exists_lt_of_sum_lt (s := Finset.univ) (f := fun _ => (0 : ℝ)) ?_
         rw [Finset.sum_const_zero, h1]
         exact one_pos
-      have pos : ∀ j, 0 < κ * (1 - discExp ω (d j)) * lowOf η (P m) +
-          discExp ω (d j) * (next j).lack η ω κ P := fun j =>
+      have pos : ∀ j, 0 < κ * (1 - expFactor ω (d j)) * lowOf η (P m) +
+          expFactor ω (d j) * (next j).lack η ω κ P := fun j =>
         add_pos_of_nonneg_of_pos (mul_nonneg (mul_nonneg hκ.le (sub_nonneg.2 (disc j).2))
           (lowOf_pos η _).le) (mul_pos (disc j).1 (ih j).1)
       exact Finset.sum_pos' (fun j _ => mul_nonneg (h0 j) (pos j).le)
         ⟨k, Finset.mem_univ k, mul_pos hk (pos k)⟩
     · rw [long, hR _ _ (isMoveLaw_moveLaw _ h0 h1 hd), lowRuleUnit, expect_moveLaw, lack, hΦ m hm]
       refine congrArg (levelL η) (Finset.sum_congr rfl fun k _ => ?_)
-      show q k * (κ * (1 - discExp ω (d k)) * lowOf η (P m) +
-        discExp ω (d k) * lowOf η ((next k).long Φ R)) = _
+      show q k * (κ * (1 - expFactor ω (d k)) * lowOf η (P m) +
+        expFactor ω (d k) * lowOf η ((next k).long Φ R)) = _
       rw [(ih k).2, lowOf_levelL hη.ne' (ih k).1]
 
 /-! ### Who gets the better situation, over time -/
@@ -369,8 +369,8 @@ theorem lot_long_lt (hR : LowAxiomsUnit R) {X : Situation → ℝ} {ξ : ℝ} (h
     (hg : AxiomLotNoGain X)
     {S T : Situation} (hS : S.Ok) (hT : T.Ok) (hne : X S ≠ X T) {w : ℝ} (hw : 0 < w) {d : ℝ}
     (hd : 0 < d) (x : ℝ) :
-    valueSure R (peoplePower ξ X {(w, S), (w, T)}) d x <
-      valueSure R (peoplePower ξ X {(w, lot (fun _ : Bool => 1 / 2) fun b => cond b S T),
+    valueSure R (groupPower ξ X {(w, S), (w, T)}) d x <
+      valueSure R (groupPower ξ X {(w, lot (fun _ : Bool => 1 / 2) fun b => cond b S T),
         (w, lot (fun _ : Bool => 1 / 2) fun b => cond b T S)}) d x :=
   hR.monoPower _ _ d x (lot_for_the_better hξ hg hS hT hne hw) hd
 

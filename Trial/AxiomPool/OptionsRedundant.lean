@@ -191,12 +191,12 @@ where an option raises no capability of the small menu, it raises none of the la
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hζ`, `hG`, `hS`: `0 < ζ`; `G.Ok`; `G.Stays`
+* `hζ`, `hG`, `hS`: `0 < ζ`; `G.Ok`; `G.HasSure`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the goals, with `hG`, `hS`: a proper family that contains to stay
 
 The result is the axiom. -/
-theorem goals_noHelp {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.Stays) :
+theorem goals_noHelp {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.HasSure) :
     AxiomNoHelp (goalPower ζ G) := fun M L K hM hL hK h => by
   have h1 := (options_eq_goalwise hζ hG hS hM (hM.or hL) fun g => by
     rw [Menu.best_or]; exact le_max_left _ _).1 h.symm
@@ -230,12 +230,12 @@ theorem near_best {M L : Menu Ω} {d : ℝ} (h : M.Near d L) {u : Ω → ℝ}
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hζ`, `hG`, `hS`: `0 < ζ`; `G.Ok`; `G.Stays`
+* `hζ`, `hG`, `hS`: `0 < ζ`; `G.Ok`; `G.HasSure`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the goals, with `hG`, `hS`: a proper family that contains to stay
 
 The result is the axiom. -/
-theorem goals_closeMenus {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.Stays) :
+theorem goals_closeMenus {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.HasSure) :
     AxiomCloseMenus (goalPower ζ G) := fun M hM ε hε => by
   let F : (G.Goal → ℝ) → ℝ := fun c => 1 / ζ * Real.logb 2 (∑ g, G.vol g ^ (1 - ζ) * c g ^ ζ)
   have hs : Continuous fun c : G.Goal → ℝ => ∑ g, G.vol g ^ (1 - ζ) * c g ^ ζ :=
@@ -259,12 +259,12 @@ count of goals.
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hζ`, `hG`, `hS`: `0 < ζ`; `G.Ok`; `G.Stays`
+* `hζ`, `hG`, `hS`: `0 < ζ`; `G.Ok`; `G.HasSure`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the goals, with `hG`, `hS`: a proper family that contains to stay
 
 The result is the axiom. -/
-theorem goals_chanceInclusion {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.Stays) :
+theorem goals_chanceInclusion {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.HasSure) :
     AxiomChanceInclusion (goalPower ζ G) := fun M L K c hM hL hK h0 h1 h => by
   have hA : (Menu.mix c M K).Ok := hM.mix h0.le h1 hK
   have hB : (Menu.mix c L K).Ok := hL.mix h0.le h1 hK
@@ -313,12 +313,12 @@ theorem goals_overlap_count {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok)
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hζ`, `hG`, `hS`: `0 < ζ`; `G.Ok`; `G.Stays`
+* `hζ`, `hG`, `hS`: `0 < ζ`; `G.Ok`; `G.HasSure`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the goals, with `hG`, `hS`: a proper family that contains to stay
 
 The result is the axiom. -/
-theorem goals_overlap {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.Stays) :
+theorem goals_overlap {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.HasSure) :
     AxiomOverlap (goalPower ζ G) := fun A B C hA hB hC h1 h2 => by
   have hs := goals_overlap_count hζ hG hC h1.within h2.within
   have hca := goalCount_mono hζ.le hG hC fun g => h1.within.best_le (L := A) (G.util g)
@@ -383,12 +383,12 @@ at least 1: there `2^X` is the count to the power `1/ζ`.
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hζ`, `hG`, `hS`: `1 ≤ ζ`; `G.Ok`; `G.Stays`
+* `hζ`, `hG`, `hS`: `1 ≤ ζ`; `G.Ok`; `G.HasSure`
 * `ζ`: the exponent, with `hζ`: at least 1
 * `G`: the goals, with `hG`, `hS`: a proper family that contains to stay
 
 The result is the axiom for this scale. -/
-theorem goals_overlap_scale {ζ : ℝ} (hζ : 1 ≤ ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.Stays) :
+theorem goals_overlap_scale {ζ : ℝ} (hζ : 1 ≤ ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.HasSure) :
     AxiomOverlap fun M => (2 : ℝ) ^ goalPower ζ G M := fun A B C hA hB hC h1 h2 => by
   have h0 : 0 < ζ := one_pos.trans_le hζ
   have e : ∀ {M : Menu Ω}, M.Ok → (2 : ℝ) ^ goalPower ζ G M = goalCount ζ G M ^ (1 / ζ) :=

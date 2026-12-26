@@ -35,7 +35,7 @@ open Classical in
 /-- **the information adds up over two situations, one after the other**, if the plan for the second
 one is drawn independently, with the same chances after each outcome of the first.
 
-* `hS`, `hT`, `hp`, `hq`: `S.Ok`; `T.Ok`; `GoalFree.IsLaw p`; `GoalFree.IsLaw q`
+* `hS`, `hT`, `hp`, `hq`: `S.Ok`; `T.Ok`; `IsLaw p`; `IsLaw q`
 * `p0`, `q0`: `∀ (i : S.menu.Opt), 0 < p i`; `∀ (j : T.menu.Opt), 0 < q j`
 * `S`, `T`: the situations (implicit), with `hS`, `hT`: their laws
 * `P`: the chances of the plans for both (implicit)
@@ -82,7 +82,7 @@ theorem info_andThen {S T : Situation} (hS : S.Ok) (hT : T.Ok) {P : (S.andThen T
 results of the lot are drawn with given chances for each result.
 
 * `[Fintype C]`: `C` is finite
-* `h0`, `hS`, `hp`, `p0`: `∀ (c : C), 0 < γ c`; `∀ (c : C), (S c).Ok`; `∀ (c : C), GoalFree.IsLaw (p
+* `h0`, `hS`, `hp`, `p0`: `∀ (c : C), 0 < γ c`; `∀ (c : C), (S c).Ok`; `∀ (c : C), IsLaw (p
   c)`; `∀ (c : C) (i : (S c).menu.Opt), 0 < p c i`
 * `C`: the results of the lot, finitely many (implicit)
 * `γ`: their chances (implicit), with `h0`: positive

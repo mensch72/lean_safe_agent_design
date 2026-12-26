@@ -125,10 +125,10 @@ theorem lawOnly_of_kernel {g : ℝ → ℝ → ℝ} {a : RandTime → ℝ} {R : 
 * `ω`: the rate (implicit), with `hω`: `0 ≤ ω`
 
 The result is the conjunction of the two facts. -/
-theorem discExp_kernel {ω : ℝ} (hω : 0 ≤ ω) :
-    Measurable (discExp ω) ∧ ∀ t, 0 ≤ t → 0 ≤ discExp ω t ∧ discExp ω t ≤ 1 :=
-  ⟨by unfold discExp; fun_prop, fun _ ht =>
-    ⟨(Real.exp_pos _).le, WholeCount.discExp_le_one hω ht⟩⟩
+theorem expFactor_kernel {ω : ℝ} (hω : 0 ≤ ω) :
+    Measurable (expFactor ω) ∧ ∀ t, 0 ≤ t → 0 ≤ expFactor ω t ∧ expFactor ω t ≤ 1 :=
+  ⟨by unfold expFactor; fun_prop, fun _ ht =>
+    ⟨(Real.exp_pos _).le, expFactor_le_one hω ht⟩⟩
 
 /-! ### Mixtures -/
 
@@ -234,7 +234,8 @@ theorem rand_cutWait_needed : ∃ R : MoveRule RandTime, OnlyFails R .cutWait �
     have k : a (sure 1 + sure 1) = a (sure 1) * a (sure 1) := by linarith
     obtain ⟨q, hq⟩ : ∃ q, q = disc 1 (sure 1) := ⟨_, rfl⟩
     have q2 : disc 2 (sure 1) = q * q := by
-      rw [hq, disc_sure _ zero_le_one, disc_sure _ zero_le_one, discExp, discExp, ← Real.exp_add]
+      rw [hq, disc_sure _ zero_le_one, disc_sure _ zero_le_one, expFactor, expFactor,
+        ← Real.exp_add]
       norm_num
     rw [ha, ha, disc_add, disc_add, q2, ← hq] at k
     have q0 : 0 < q := hq ▸ (m1 _).1
@@ -248,9 +249,9 @@ theorem rand_cutWait_needed : ∃ R : MoveRule RandTime, OnlyFails R .cutWait �
         rw [ha]
         linarith [disc_lt_one one_pos hd, (m2 d).2],
       hg.steady, hn ⟨sure 1, sure_pos one_pos, h0 _⟩]
-  · obtain ⟨k1, b1⟩ := discExp_kernel (zero_le_one (α := ℝ))
-    obtain ⟨k2, b2⟩ := discExp_kernel (zero_le_two (α := ℝ))
-    refine lawOnly_of_kernel hg (k := fun t => (discExp 1 t + discExp 2 t) / 2) (by fun_prop)
+  · obtain ⟨k1, b1⟩ := expFactor_kernel (zero_le_one (α := ℝ))
+    obtain ⟨k2, b2⟩ := expFactor_kernel (zero_le_two (α := ℝ))
+    refine lawOnly_of_kernel hg (k := fun t => (expFactor 1 t + expFactor 2 t) / 2) (by fun_prop)
       (fun t ht => ?_) fun d => ?_
     · have u := b1 t ht
       have v := b2 t ht

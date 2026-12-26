@@ -69,7 +69,7 @@ disjoint sets of one size.
   `ι` is finite
 * `β`: a number (implicit)
 * `U`: a finite set of outcomes
-* `h0`, `h1`, `hp`, `A0`: `0 < β`; `β < 1`; `GoalFree.IsLaw p`; `0 ≤ A`
+* `h0`, `h1`, `hp`, `A0`: `0 < β`; `β < 1`; `IsLaw p`; `0 ≤ A`
 * `h`: `∀ (s : ℕ) (F : Finset (Finset Ω)), 0 < s → F.Nonempty → (↑F).PairwiseDisjoint id → (∀ B ∈ F,
   B.card = s ∧ ∃ i, B ⊆ E i) → ↑s * ↑F.card ^ β ≤ A`
 * `ι`, `Ω`: the index and the elements, finitely many (implicit)

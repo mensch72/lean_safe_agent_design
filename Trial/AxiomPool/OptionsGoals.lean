@@ -18,7 +18,7 @@ import Trial.AxiomPool.OptionsChance
   stay. If only joint waypoints count, it fails (`note_not_productJoint`).
 
 **Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Menu.rename`, `Goals.prod`, the axioms.
+review: `Menu.rename`, the axioms.
 -/
 
 namespace SafeAgents
@@ -65,19 +65,6 @@ The axiom quantifies over the renaming `π` and the menu `M`. The result is a pr
 def AxiomNeutral (w t : Ω → ℝ) (X : Menu Ω → ℝ) : Prop := ∀ (π : Equiv.Perm Ω) (M : Menu Ω),
   M.Ok → (∀ y, w (π y) = w y) → (∀ y, t (π y) = t y) → X (M.rename π) = X M
 
-omit [Fintype Ω] [Fintype Ω'] in
-/-- **the goals for two situations at once**: the pairs of a goal for the first and a goal for the
-second. Volumes and degrees multiply; the degree of a sure goal is 1.
-
-* `Ω`, `Ω'`: the outcomes of the two (implicit)
-* `G`, `G'`: the goals of the two
-
-The result is a family of goals on the pairs of outcomes. -/
-def Goals.prod (G : Goals Ω) (G' : Goals Ω') : Goals (Ω × Ω') where
-  Goal := G.Goal × G'.Goal
-  vol := fun g => G.vol g.1 * G'.vol g.2
-  util := fun g ω => G.util g.1 ω.1 * G'.util g.2 ω.2
-
 /-- **the power over two unrelated situations is the sum of the powers over each.** The goals are
 the pairs of goals, and to stay is one of the goals of each situation.
 
@@ -87,7 +74,7 @@ The axiom quantifies over the outcomes `Ω` and `Ω'`, the goals `G` and `G'` an
 `L` of the two situations. The result is a proposition. -/
 def AxiomProduct (X : ∀ (Ω : Type) [Fintype Ω], Goals Ω → Menu Ω → ℝ) : Prop :=
   ∀ (Ω Ω' : Type) [Fintype Ω] [Fintype Ω'] (G : Goals Ω) (G' : Goals Ω') (M : Menu Ω)
-    (L : Menu Ω'), G.Ok → G'.Ok → G.Stays → G'.Stays → M.Ok → L.Ok →
+    (L : Menu Ω'), G.Ok → G'.Ok → G.HasSure → G'.HasSure → M.Ok → L.Ok →
       X (Ω × Ω') (G.prod G') (M.prod L) = X Ω G M + X Ω' G' L
 
 /-- the same if only joint waypoints count: the goals of the pair are to stay, and to reach a pair

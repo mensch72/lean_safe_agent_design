@@ -460,7 +460,7 @@ def TellsActs : Tree → Prop
 * `δ`: the time until it is reached
 
 The result is a real. -/
-noncomputable def wayGain (ζ r p v δ : ℝ) : ℝ := (p / v) ^ (ζ - 1) * discExp r δ ^ ζ
+noncomputable def wayGain (ζ r p v δ : ℝ) : ℝ := (p / v) ^ (ζ - 1) * expFactor r δ ^ ζ
 
 /-- the factor of a possible waypoint is positive.
 
@@ -521,7 +521,7 @@ theorem planWorth_add_mean (ζ r : ℝ) {S : Situation} (hS : S.Ok) {N : S.Out �
   · rw [← h]; ring
   have hp := div_pos h (hS.vol y)
   have hE : (0 : ℝ) < Real.exp (-(r * S.delay y)) := Real.exp_pos _
-  rw [Real.logb_mul (wayGain_pos ζ r h (hS.vol y) _).ne' (hN y).ne', wayGain, discExp,
+  rw [Real.logb_mul (wayGain_pos ζ r h (hS.vol y) _).ne' (hN y).ne', wayGain, expFactor,
     Real.logb_mul (Real.rpow_pos_of_pos hp _).ne' (Real.rpow_pos_of_pos hE _).ne',
     Real.logb_rpow_eq_mul_logb_of_pos hp, Real.logb_rpow_eq_mul_logb_of_pos hE,
     show Real.logb 2 (Real.exp (-(r * S.delay y))) = -(r * S.delay y) / Real.log 2 by
@@ -580,7 +580,7 @@ theorem count_tells {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {Y : Type} [Fintype Y] {
     have h1 : ∀ j, j ≠ i → M.law j y = 0 := fun j hj => by_contra fun h' => hj (h j i y h' hi)
     have hp : 0 < M.law i y := ((hT.1 i).1 y).lt_of_ne hi.symm
     have hw := hT.2.1 y
-    have hE : 0 < discExp r (d y) := Real.exp_pos _
+    have hE : 0 < expFactor r (d y) := Real.exp_pos _
     rw [reach_tells hT.1 h y, Fintype.sum_eq_single i h1,
       Fintype.sum_eq_single i fun j hj => by rw [h1 j hj, zero_mul], wayGain,
       Real.mul_rpow hE.le hp.le, Real.div_rpow hp.le hw.le, Real.rpow_sub_one hp.ne',
@@ -702,9 +702,9 @@ theorem roundsCapacity_le {ζ : ℝ} (hζ : 0 ≤ ζ) (r : ℝ) {γ : ℝ} (h0 :
           (Real.rpow_pos_of_pos (hy.trans_le (M.le_reach y i)) _))
           (Real.rpow_pos_of_pos two_pos _)⟩
     · refine le_trans (Finset.sum_le_sum fun y _ => ?_) (le_add_of_nonneg_left zero_le_one)
-      have hE : 0 < discExp r (d y) := Real.exp_pos _
-      have h5 : (2 : ℝ) ^ (-(ζ * r / Real.log 2) * d y) = discExp r (d y) ^ ζ := by
-        rw [discExp, ← Real.exp_mul, Real.rpow_def_of_pos two_pos]
+      have hE : 0 < expFactor r (d y) := Real.exp_pos _
+      have h5 : (2 : ℝ) ^ (-(ζ * r / Real.log 2) * d y) = expFactor r (d y) ^ ζ := by
+        rw [expFactor, ← Real.exp_mul, Real.rpow_def_of_pos two_pos]
         congr 1
         have := log_two_pos.ne'
         field_simp
@@ -712,8 +712,8 @@ theorem roundsCapacity_le {ζ : ℝ} (hζ : 0 ≤ ζ) (r : ℝ) {γ : ℝ} (h0 :
       have h6 : (2 : ℝ) ^ (γ * roundsCapacity ζ r γ (next y)) ≤ (next y).count ζ r :=
         (Real.le_logb_iff_rpow_le one_lt_two (one_pos.trans_le (hN y))).1 (h2 y)
       calc w y ^ (1 - ζ) * M.reach y ^ ζ
-            * (discExp r (d y) ^ ζ * 2 ^ (γ * roundsCapacity ζ r γ (next y)))
-          = w y ^ (1 - ζ) * (discExp r (d y) ^ ζ * M.reach y ^ ζ)
+            * (expFactor r (d y) ^ ζ * 2 ^ (γ * roundsCapacity ζ r γ (next y)))
+          = w y ^ (1 - ζ) * (expFactor r (d y) ^ ζ * M.reach y ^ ζ)
             * 2 ^ (γ * roundsCapacity ζ r γ (next y)) := by ring
         _ ≤ _ := mul_le_mul_of_nonneg_left h6 (mul_nonneg (Real.rpow_pos_of_pos (hT.2.1 y) _).le
             (mul_nonneg (Real.rpow_pos_of_pos hE _).le

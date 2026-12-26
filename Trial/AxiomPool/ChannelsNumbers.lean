@@ -32,8 +32,7 @@ import Trial.AxiomPool.ChannelsLoss
   `AxiomProfile`, which follows: **power depends only on how surely each outcome can be reached.**
 
 **Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `optionMetric`, `surestMetric`, `Menu.Certain`, `Menu.apart`, `Goals.times`, `onOff`, the
-axioms.
+review: `optionMetric`, `surestMetric`, `Menu.Certain`, `Menu.apart`, `onOff`, the axioms.
 -/
 
 namespace SafeAgents
@@ -389,18 +388,6 @@ theorem apart_verdicts {ζ : ℝ} (hζ : 0 < ζ) :
 
 /-! ### A free binary choice -/
 
-/-- **the pairs of goals of two families**: a pair is attained as far as both are.
-
-* `Ω`, `Ω'`: the outcomes that the goals of the first and of the second family read, finitely many
-  (implicit)
-* `G`, `H`: the families
-
-The result is a family for the pairs of outcomes; volumes and degrees are multiplied. -/
-def Goals.times (G : Goals Ω) (H : Goals Ω') : Goals (Ω × Ω') where
-  Goal := G.Goal × H.Goal
-  vol := fun g => G.vol g.1 * H.vol g.2
-  util := fun g ω => G.util g.1 ω.1 * H.util g.2 ω.2
-
 /-- **the count of the pairs of goals is the product of the counts.**
 
 * `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
@@ -413,7 +400,7 @@ def Goals.times (G : Goals Ω) (H : Goals Ω') : Goals (Ω × Ω') where
 The result is the equation. -/
 theorem count_times (ζ : ℝ) {G : Goals Ω} (hG : G.Ok) {H : Goals Ω'} (hH : H.Ok) {M : Menu Ω}
     (hM : M.Ok) {L : Menu Ω'} (hL : L.Ok) :
-    goalCount ζ (G.times H) (M.prod L) = goalCount ζ G M * goalCount ζ H L := by
+    goalCount ζ (G.prod H) (M.prod L) = goalCount ζ G M * goalCount ζ H L := by
   unfold goalCount
   rw [Finset.sum_mul_sum]
   refine (Fintype.sum_prod_type _).trans (Finset.sum_congr rfl fun g _ =>
@@ -441,7 +428,7 @@ The axiom asks for the amount `c`, and quantifies over the outcomes `Ω`, the go
 is attained in any case: to stay), and the menu `M`. The result is a proposition. -/
 def AxiomToggle (X : ∀ (Ω : Type) [Fintype Ω], Goals Ω → Menu Ω → ℝ) : Prop := ∃ c : ℝ, 0 < c ∧
   ∀ (Ω : Type) [Fintype Ω] (G : Goals Ω) (M : Menu Ω), G.Ok → G.HasSure → M.Ok →
-    X (Ω × Bool) (G.times onOff) (M.prod (pickOne Bool)) = X Ω G M + c
+    X (Ω × Bool) (G.prod onOff) (M.prod (pickOne Bool)) = X Ω G M + c
 
 /-- the reading in which the outcomes of the pair are the waypoints, with the volumes and the times
 that they have without the switch.
@@ -479,13 +466,13 @@ of the pair are the pairs of goals.
 The result is the equation. -/
 theorem note_toggle_eq (ζ : ℝ) {Ω : Type} [Fintype Ω] {G : Goals Ω} {M : Menu Ω}
     (hG : G.Ok) (hs : G.HasSure) (hM : M.Ok) :
-    goalPower ζ (G.times onOff) (M.prod (pickOne Bool)) = goalPower ζ G M + 1 / ζ := by
+    goalPower ζ (G.prod onOff) (M.prod (pickOne Bool)) = goalPower ζ G M + 1 / ζ := by
   obtain ⟨ho, hb⟩ := onOff_facts
   have e : goalCount ζ onOff (pickOne Bool) = 2 := by
     show ∑ g : Bool, (1 : ℝ) ^ (1 - ζ) * (pickOne Bool).best (onOff.util g) ^ ζ = 2
     simp only [hb, Real.one_rpow, mul_one]
     norm_num
-  show 1 / ζ * Real.logb 2 (goalCount ζ (G.times onOff) (M.prod (pickOne Bool)))
+  show 1 / ζ * Real.logb 2 (goalCount ζ (G.prod onOff) (M.prod (pickOne Bool)))
     = 1 / ζ * Real.logb 2 (goalCount ζ G M) + 1 / ζ
   rw [count_times ζ hG ho hM (pickOne_ok Bool).1, e,
     Real.logb_mul (goalCount_pos ζ hG hs hM).ne' two_ne_zero, Real.logb_self_eq_one one_lt_two]
@@ -509,14 +496,14 @@ theorem toggle_verdicts {ζ : ℝ} (hζ : 0 < ζ) : AxiomToggle (fun _ _ G M => 
       ⟨fun _ => one_pos, fun _ _ => ⟨zero_le_one, le_rfl⟩⟩ ⟨(), fun _ => rfl⟩ sureUnit_ok
     set G : Goals Unit := { Goal := Unit, vol := fun _ => 1, util := fun _ _ => 1 }
     have e1 : ∀ g : Unit × Bool,
-        (sureUnit.prod (pickOne Bool)).best ((G.times onOff).util g) = 1 := fun g => by
+        (sureUnit.prod (pickOne Bool)).best ((G.prod onOff).util g) = 1 := fun g => by
       refine (Menu.best_prod sureUnit_ok (pickOne_ok Bool).1 (u := fun _ => 1)
         (v := onOff.util g.2) (fun _ => zero_le_one) fun ω => (ho.2 g.2 ω).1).trans ?_
       rw [Menu.best_const sureUnit_ok, hb, one_mul]
     have e2 : (⨆ _ : Unit, sureUnit.best fun _ => 1) = 1 := by
       rw [ciSup_const, Menu.best_const sureUnit_ok]
     have e3 : (⨆ g : Unit × Bool,
-        (sureUnit.prod (pickOne Bool)).best ((G.times onOff).util g)) = 1 := by
+        (sureUnit.prod (pickOne Bool)).best ((G.prod onOff).util g)) = 1 := by
       rw [iSup_congr e1, ciSup_const]
     exact hc.ne' (by linarith [e3.symm.trans (h.trans (congrArg (· + c) e2))])
 

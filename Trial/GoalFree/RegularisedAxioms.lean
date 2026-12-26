@@ -33,7 +33,7 @@ worth of it add up to at least the capacity.
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hM`, `hq`, `hc`: `M.Ok`; `GoalFree.IsLaw q`; `∀ (i : M.Opt), GoalFree.Covers q (M.law i)`
+* `hM`, `hq`, `hc`: `M.Ok`; `IsLaw q`; `∀ (i : M.Opt), GoalFree.Covers q (M.law i)`
 * `M`: the menu (implicit), with `hM`: its laws are probability laws
 * `c`: the worth of each plan
 * `q`: the law to compare with (implicit), with `hq`: a probability law, `hc`: it covers every plan

@@ -43,8 +43,8 @@ noncomputable def timeFor (r t : ℝ) : ℝ := -Real.log t / r
 * `t`: the discount factor (implicit), with `ht`: positive
 
 The result is the equation `e^(−r d) = t` for this time `d`. -/
-theorem timeFor_spec {r : ℝ} (hr : 0 < r) {t : ℝ} (ht : 0 < t) : discExp r (timeFor r t) = t := by
-  rw [discExp, timeFor, mul_div_cancel₀ _ hr.ne', neg_neg, Real.exp_log ht]
+theorem timeFor_spec {r : ℝ} (hr : 0 < r) {t : ℝ} (ht : 0 < t) : expFactor r (timeFor r t) = t := by
+  rw [expFactor, timeFor, mul_div_cancel₀ _ hr.ne', neg_neg, Real.exp_log ht]
 
 /-- the waiting time is not negative.
 
@@ -138,7 +138,7 @@ theorem ok_oneRound {r : ℝ} (hr : 0 ≤ r) {Ω : Type} [Fintype Ω] {w t : Ω 
 The result: it is the metric of the note for the menu, with all discount factors 1. -/
 theorem power_now (ζ r : ℝ) {Ω : Type} [Fintype Ω] {M : Menu Ω} (hM : M.Ok) (w : Ω → ℝ) :
     (Tree.oneRound M w fun _ => 0).power ζ r = noteMenu ζ w (fun _ => 1) M := by
-  rw [Tree.power_oneRound ζ r hM, discount_none]
+  rw [Tree.power_oneRound ζ r hM, expFactor_zero]
 
 /-- a smaller count is a smaller power, also if some volumes are 0.
 
@@ -169,7 +169,7 @@ theorem power_le_of_count {ζ : ℝ} (hζ : 0 < ζ) {r : ℝ} {T T' : Tree}
 
 The result is `c e^(−r d) V^(1/ζ)`, where `V` is the count of the game after the landing. -/
 noncomputable def worth (ζ r c : ℝ) {Y : Type} (d : Y → ℝ) (next : Y → Tree) (y : Y) : ℝ :=
-  c * (discExp r (d y) * (next y).count ζ r ^ (1 / ζ))
+  c * (expFactor r (d y) * (next y).count ζ r ^ (1 / ζ))
 
 /-- these discount factors are not negative.
 
@@ -211,11 +211,11 @@ theorem count_worth {ζ : ℝ} (hζ : 0 < ζ) (r : ℝ) {c : ℝ} (hc : 0 ≤ c)
     Finset.mul_sum]
   congr 1
   refine Finset.sum_congr rfl fun y _ => ?_
-  have h1 : 0 ≤ discExp r (d y) := (Real.exp_pos _).le
+  have h1 : 0 ≤ expFactor r (d y) := (Real.exp_pos _).le
   have h2 := Menu.reach_nonneg hM y
   have h3 : 0 ≤ (next y).count ζ r ^ (1 / ζ) := Real.rpow_nonneg (hn y) _
   have e : worth ζ r c d next y * M.reach y
-      = c * ((discExp r (d y) * M.reach y) * (next y).count ζ r ^ (1 / ζ)) := by
+      = c * ((expFactor r (d y) * M.reach y) * (next y).count ζ r ^ (1 / ζ)) := by
     rw [worth]
     ring
   rw [e, Real.mul_rpow hc (mul_nonneg (mul_nonneg h1 h2) h3), Real.mul_rpow (mul_nonneg h1 h2) h3,
@@ -236,9 +236,9 @@ The result is a positive factor for which they are positive and at most 1. -/
 theorem exists_worth (ζ r : ℝ) {Y : Type} [Fintype Y] (d : Y → ℝ) {next : Y → Tree}
     (hn : ∀ y, (next y).Ok) :
     ∃ c, 0 < c ∧ ∀ y, 0 < worth ζ r c d next y ∧ worth ζ r c d next y ≤ 1 := by
-  have h : ∀ y, 0 < discExp r (d y) * (next y).count ζ r ^ (1 / ζ) := fun y =>
+  have h : ∀ y, 0 < expFactor r (d y) * (next y).count ζ r ^ (1 / ζ) := fun y =>
     mul_pos (Real.exp_pos _) (Real.rpow_pos_of_pos (Tree.count_pos ζ r (hn y)) _)
-  have hs : 0 < 1 + ∑ y, discExp r (d y) * (next y).count ζ r ^ (1 / ζ) :=
+  have hs : 0 < 1 + ∑ y, expFactor r (d y) * (next y).count ζ r ^ (1 / ζ) :=
     add_pos_of_pos_of_nonneg one_pos (Finset.sum_nonneg fun y _ => (h y).le)
   refine ⟨_, inv_pos.2 hs, fun y => ⟨mul_pos (inv_pos.2 hs) (h y), ?_⟩⟩
   rw [worth, inv_mul_le_iff₀ hs, mul_one]

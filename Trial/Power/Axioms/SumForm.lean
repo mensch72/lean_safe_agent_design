@@ -368,7 +368,7 @@ end Lemma
 /-- **the capability curve of the EMPO paper's capability is linear**: `c(q) = γ_h q`, for all
 real `γ_h` and `q`. The root of R1 (`succModel q`) is not in the goal `{win}` and is followed by
 `win` with the weight `q` and by `lose` with the weight `1 − q`; the trajectories `root, win` and
-`root, lose` have the values `γ_h` and 0 (`hitValue`), so `c(q) = q γ_h + (1 − q) 0`. Neither
+`root, lose` have the values `γ_h` and 0 (`limitIHit`), so `c(q) = q γ_h + (1 − q) 0`. Neither
 `0 ≤ q ≤ 1` nor a range of `γ_h` is used: the computation does not need `succModel q` to lie in
 the Round domain.
 
@@ -383,8 +383,8 @@ theorem gacCurve_paperC (γh q : ℝ) : gacCurve (paperC γh) q = γh * q := by
   rw [gacCurve, paperC_val, hr, FinDist.expect_bind]
   simp only [RoundForm.stepLaw, FinDist.expect_bind, FinDist.expect_map, FinDist.expect_pure,
     unitPolicy]
-  simp [succModel, FinDist.expect, FinDist.pure, hitValue_cons_of_false, hitValue_cons_of_true,
-    hitValue_nil]
+  simp [succModel, FinDist.expect, FinDist.pure, limitIHit_cons_false _, limitIHit_cons_true _,
+    limitIHit_nil]
   ring
 
 /-- **`γ_C` of the EMPO paper's capability is `γ_h`**: `gacGap (paperC γh) = gacCurve (paperC γh)

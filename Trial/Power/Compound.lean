@@ -18,8 +18,8 @@ are to be stated as predicates beside it.
 * **The count of one model** (`WayModel.count`): the solution of
   `V_h(x) = 1 + ∑_y term(Ψ_h(y)/p₀, q_h(y | x)) V_h(x′)`, `V_h = V̄_h` at the terminal states, by
   the core's `linSolve`. The term of a waypoint is a parameter: `termReal ζ` is
-  `w^(1−ζ) q^ζ` over ℝ, `powContribution n` (`Trial/Power/TrajCount.lean`) is `w (q/w)^n` over a
-  field (the exact layer). It must be split in proportion by a hand-over (`TermSplits`).
+  `w^(1−ζ) q^ζ` over ℝ, `goalContribution n` (`Trial/Power/IPPointwiseGen.lean`) is `w (q/w)^n` over
+  a field (the exact layer). It must be split in proportion by a hand-over (`TermSplits`).
 * **A hierarchy** (`Hierarchy`): a family of models indexed by the nodes of a tree (`root`,
   `parent`, `depth`), with the entry law of a child at each state that starts a refined stretch
   (`enter`), the exit law of each model (`exit`), the number of humans of each player (`humans`)
@@ -95,8 +95,8 @@ noncomputable def termReal (ζ w q : ℝ) : ℝ := w ^ (1 - ζ) * q ^ ζ
 /-- **A term that a split in proportion leaves alone**: `term (w r) (q r) = term(w, q) r` for
 arguments that are not negative. Why it is asked: a hand-over splits the volume and the
 capability of a waypoint in proportion to its law `R`, so the count of the compound model is the
-count of one model exactly for such terms; `termReal ζ` and `powContribution n` are two
-(`termReal_splits`, `powContribution_splits`, `CompoundSplit.lean`), `q ^ 2` alone is none.
+count of one model exactly for such terms; `termReal ζ` and `goalContribution n` are two
+(`termReal_splits`, `goalContribution_splits`, `CompoundSplit.lean`), `q ^ 2` alone is none.
 
 * `K`: the scalars (implicit)
 * `[Semiring K]`, `[LE K]`: their arithmetic and order
@@ -495,7 +495,7 @@ situation `s = ⟨i, x⟩ :: up` off the edge it is
 `V_h(s) = 1 + ∑_y term(Ψ_h(y)/p₀, q_h(y | x)) ∑_s′ R(s′ | s, x′) V_h(s′)` over the waypoints
 `y = (a, x′)` of `h` in the finest model (`count_handover`, `CompoundRec.lean`). It is the count
 of one model, applied to the compound model with the waypoints `(a, x′, s′)`, for a term that a
-split in proportion leaves alone (`TermSplits`; `termReal ζ` and `powContribution n` are such). The
+split in proportion leaves alone (`TermSplits`; `termReal ζ` and `goalContribution n` are such). The
 reading with the waypoints `(a, s′)` of the note's text is `Hierarchy.mergedCount`
 (`CompoundMerge.lean`): it differs when two landings lead to the same `s′`.
 

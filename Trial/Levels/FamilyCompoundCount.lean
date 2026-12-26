@@ -243,7 +243,8 @@ variable {Hy : Hierarchy ℝ ℝ H A Ar ι St} (m : MetricPar)
 The result is the value of the family of the counts, a function on the places. -/
 noncomputable def placeV (Hy : Hierarchy ℝ ℝ H A Ar ι St) (m : MetricPar) (Vbar : H → Sit ι St → ℝ)
     (h : H) : Place ι St → ℝ :=
-  (countFamily Hy.model Hy.passLink (termReal m.ζ) (fun _ => m.p₀) (discExp m.ωH) h).value Hy.passOn
+  (countFamily Hy.model Hy.passLink (termReal m.ζ) (fun _ => m.p₀)
+    (expFactor m.ωH) h).value Hy.passOn
     fun p => Vbar h [p]
 
 /-- the powerlessness of a place, `2^(−η P)`, computed from the counts at the place.
@@ -286,7 +287,7 @@ theorem metricVL_eq_value [Fintype H] (ht : Hy.IsTree) (hh : Hy.HandLaw) (hw : H
     {up : Sit ι St} (hu : Hy.Above p.1 up) :
     Hy.metricVL m Vbar VLbar (p :: up) =
       (Hy.family fun i => (Hy.model i).lowPart (fun x => Hy.placeLow m Vbar ⟨i, x⟩) (stayExp m.ωr)
-        (discExp m.ωr)).value Hy.passOn (fun p => VLbar [p]) p :=
+        (expFactor m.ωr)).value Hy.passOn (fun p => VLbar [p]) p :=
   lowCount_eq_value ht hh hf (lowAt := Hy.placeLow m Vbar) (fun p up hu => by
     simp only [metricLow, metricP, metricI, placeLow, metricV_eq_value m ht hh hw Vbar _ p hu])
     _ _ VLbar p hu

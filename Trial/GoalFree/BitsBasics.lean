@@ -29,7 +29,7 @@ menu (`bare M` is the menu `M` with all volumes 1 and all delays 0). For it:
   has at least `c` times the power of `L`. Both halves of the main proof use this step.
 
 **Status**: proved with the standard axioms only; no `sorry`. Definitions for review: `AxiomOneBit`,
-`BitsAxioms`. Devices of the proof: `bare`, `eitherLot`, `eitherEquiv`.
+`BitsAxioms`. Devices of the proof: `bare`, `eitherLot`, `sidesEquiv`.
 -/
 
 namespace SafeAgents
@@ -221,15 +221,13 @@ theorem ok_eitherLot {Ω Ω' : Type} [Fintype Ω] [Fintype Ω'] {M : Menu Ω} {L
       simp only [Sum.elim_inl, Sum.elim_inr, ← Finset.mul_sum, (hM _).2, (hL _).2]
       ring⟩
 
-/-- the outcomes of the seen lot of `Situations.lean`, under the names used here.
+/-- the outcomes of the seen lot of `Situations.lean` between two situations, as the outcomes of the
+one or of the other.
 
-* `[Fintype Ω]`, `[Fintype Ω']`: `Ω` is finite; `Ω'` is finite
-* `Ω`, `Ω'`: the outcomes, finitely many (implicit)
-* `M`, `L`: the menus
+* `S`, `T`: the situations
 
 The result is the renaming. -/
-def eitherEquiv {Ω Ω' : Type} [Fintype Ω] [Fintype Ω'] (M : Menu Ω) (L : Menu Ω') :
-    (Σ b : Bool, (cond b (bare M) (bare L)).Out) ≃ Ω ⊕ Ω' where
+def sidesEquiv (S T : Situation) : (Σ b : Bool, (cond b S T).Out) ≃ S.Out ⊕ T.Out where
   toFun z := match z with
     | ⟨true, y⟩ => Sum.inl y
     | ⟨false, y⟩ => Sum.inr y
@@ -265,7 +263,7 @@ theorem bare_eitherLot (hX : BitsAxioms X) {Ω Ω' : Type} [Fintype Ω] [Fintype
   refine Eq.trans ?_ e
   rw [hX.eq_bare okS]
   refine eq_of_relabel hX.shared (ok_bare okS.menu) (ok_bare (ok_eitherLot hM hL c0.le c1.le))
-    (eitherEquiv M L) (fun _ => rfl) (fun _ => rfl) (fun i => ?_) fun j => ?_
+    (sidesEquiv (bare M) (bare L)) (fun _ => rfl) (fun _ => rfl) (fun i => ?_) fun j => ?_
   · refine ⟨fun b => match b with
       | true => i.1
       | false => i.2, ?_⟩

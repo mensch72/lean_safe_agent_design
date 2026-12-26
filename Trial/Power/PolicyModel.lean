@@ -1,4 +1,5 @@
 import SafeAgents.Power.PolicyModelCompare
+import Trial.Basics
 
 /-!
 # Decision rules, tie rules and policy models of the AI players (trial; plan task 3.6)
@@ -11,7 +12,7 @@ candidate, and its docstring says what it means and why it has this form.
   the values of the available actions to a weighted list of them; its laws.
 * `TieRule K A`, `TieRule.IsTie`, `uniformTie`: the tie rule is a parameter of the rule; the
   default is the uniform distribution on the best actions (`uniformTie_isTie`).
-* `leastActions`, `leastRule`: the rule that puts all weight on the actions of least value and
+* `leastOf`, `leastRule`: the rule that puts all weight on the actions of least value and
   divides it by the tie rule (the case β_r = ∞ of the paper's rule, stated on costs);
   `leastRule_isRule`, `leastRule_charges`.
 * `PolicyModel S X K V`, `PolicyModel.IsModel`: a policy model of the AI players reads the values
@@ -164,19 +165,6 @@ theorem uniformTie_isTie [Field K] [LinearOrder K] [IsStrictOrderedRing K] :
     · show ((l.map fun a => (a, 1 / (l.length : K))).map Prod.snd).sum = 1
       rw [sum_map_pair_const, mul_one_div_cancel hn]
 
-/-- The **actions of least value** on a list: those whose value is at most the value of every
-listed action, in listed order.  A device of `leastRule`.
-
-* `K`: the values
-* `A`: the actions
-* `[LinearOrder K]`: values are compared
-* `l`: the available actions
-* `q`: the values of the actions
-
-The result is the sublist of `l` of the actions `a` with `q a ≤ q b` for all `b` in `l`. -/
-def leastActions [LinearOrder K] (l : List A) (q : A → K) : List A :=
-  l.filter fun a => l.all fun b => decide (q a ≤ q b)
-
 /-- Membership in the list of the actions of least value.
 
 * `K`: the values
@@ -186,11 +174,11 @@ def leastActions [LinearOrder K] (l : List A) (q : A → K) : List A :=
 * `q`: the values of the actions
 * `a`: the action
 
-The result: `a` is in `leastActions l q` if and only if it is in `l` and its value is at most
+The result: `a` is in `leastOf l q` if and only if it is in `l` and its value is at most
 the value of every action in `l`. -/
-theorem mem_leastActions [LinearOrder K] {l : List A} {q : A → K} {a : A} :
-    a ∈ leastActions l q ↔ a ∈ l ∧ ∀ b ∈ l, q a ≤ q b := by
-  simp only [leastActions, List.mem_filter, List.all_eq_true, decide_eq_true_eq]
+theorem mem_leastOf [LinearOrder K] {l : List A} {q : A → K} {a : A} :
+    a ∈ leastOf l q ↔ a ∈ l ∧ ∀ b ∈ l, q a ≤ q b := by
+  simp only [leastOf, List.mem_filter, List.all_eq_true, decide_eq_true_eq]
 
 /-- A non-empty list has an action of least value.
 
@@ -226,11 +214,11 @@ theorem exists_least_of_ne_nil [LinearOrder K] (q : A → K) :
 * `q`: the values of the actions
 * `hl`: `l` is not empty
 
-The result is `leastActions l q ≠ []`. -/
-theorem leastActions_ne_nil [LinearOrder K] {l : List A} (q : A → K) (hl : l ≠ []) :
-    leastActions l q ≠ [] := by
+The result is `leastOf l q ≠ []`. -/
+theorem leastOf_ne_nil [LinearOrder K] {l : List A} (q : A → K) (hl : l ≠ []) :
+    leastOf l q ≠ [] := by
   obtain ⟨a, ha, hmin⟩ := exists_least_of_ne_nil q l hl
-  exact List.ne_nil_of_mem (mem_leastActions.2 ⟨ha, hmin⟩)
+  exact List.ne_nil_of_mem (mem_leastOf.2 ⟨ha, hmin⟩)
 
 /-- The list of the actions of least value reads the values on the list only.
 
@@ -241,10 +229,10 @@ theorem leastActions_ne_nil [LinearOrder K] {l : List A} (q : A → K) (hl : l �
 * `q`, `q'`: two assignments of values
 * `h`: `q` and `q'` agree on `l`
 
-The result is `leastActions l q = leastActions l q'`. -/
-theorem leastActions_congr [LinearOrder K] {l : List A} {q q' : A → K}
-    (h : ∀ a ∈ l, q a = q' a) : leastActions l q = leastActions l q' := by
-  unfold leastActions
+The result is `leastOf l q = leastOf l q'`. -/
+theorem leastOf_congr [LinearOrder K] {l : List A} {q q' : A → K}
+    (h : ∀ a ∈ l, q a = q' a) : leastOf l q = leastOf l q' := by
+  unfold leastOf
   apply List.filter_congr
   intro a ha
   rw [Bool.eq_iff_iff]
@@ -262,9 +250,9 @@ rule at β_r = ∞ (there: the largest `Q_r`, and `Q_r` falls as the cost rises)
 * `[LinearOrder K]`: values are compared
 * `t`: the tie rule
 
-The result is the decision rule `fun l q => t (leastActions l q)`. -/
+The result is the decision rule `fun l q => t (leastOf l q)`. -/
 def leastRule [LinearOrder K] (t : TieRule K A) : DecisionRule K A := fun l q =>
-  t (leastActions l q)
+  t (leastOf l q)
 
 /-- The rule of least value charges only available actions of least value.
 
@@ -282,7 +270,7 @@ The result: `a` is in `l` and `q a ≤ q b` for every `b` in `l`. -/
 theorem leastRule_charges [Semiring K] [LinearOrder K] {t : TieRule K A} (ht : t.IsTie)
     {l : List A} {q : A → K} {a : A} (h : (leastRule t l q).Charges a) :
     a ∈ l ∧ ∀ b ∈ l, q a ≤ q b :=
-  mem_leastActions.1 (ht.onList _ a h)
+  mem_leastOf.1 (ht.onList _ a h)
 
 /-- The rule of least value obeys the laws of a decision rule, for every tie rule that obeys
 the laws of a tie rule.
@@ -297,8 +285,8 @@ The result is `(leastRule t).IsRule`. -/
 theorem leastRule_isRule [Semiring K] [LinearOrder K] {t : TieRule K A} (ht : t.IsTie) :
     (leastRule t).IsRule where
   onList _ _ _ h := (leastRule_charges ht h).1
-  reads _ _ _ h := congrArg t (leastActions_congr h)
-  prob _ q hl := ht.prob _ (leastActions_ne_nil q hl)
+  reads _ _ _ h := congrArg t (leastOf_congr h)
+  prob _ q hl := ht.prob _ (leastOf_ne_nil q hl)
 
 /-! ### Policy models -/
 

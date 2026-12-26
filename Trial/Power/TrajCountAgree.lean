@@ -213,7 +213,7 @@ theorem HumanModel.trajCount_hasIntegral_of [Field K] [LinearOrder K] [Decidable
 count at `x` is the integral, over the trajectory goal set at the finest resolution, of
 `μ(g) · (C(g)(x)/μ(g))^ζ = μ(g)^(1−ζ) · C(g)(x)^ζ`, with `μ(g)` the volume of the goal `g` and
 `C(g)` its capability read from the record with the boundary values 0 (Assumption T).  The equality
-of the two forms needs `μ(g) ≠ 0`; a goal of volume 0 contributes 0 (`powContribution`).  In a
+of the two forms needs `μ(g) ≠ 0`; a goal of volume 0 contributes 0 (`goalContribution`).  In a
 formula: `V_h(x) = ∑_g μ(g)^(1−ζ) · C_h(g)(x)^ζ`.
 
 * `S`, `X`, `K`: the signature, the states and the scalars
@@ -233,7 +233,7 @@ formula: `V_h(x) = ∑_g μ(g)^(1−ζ) · C_h(g)(x)^ζ`.
 * `x`: the state
 
 The result is `GoalFamily.HasIntegral` of the contributions with the value
-`H.trajCount W w π h (powContribution ζ) p₀ x`. -/
+`H.trajCount W w π h (goalContribution ζ) p₀ x`. -/
 theorem HumanModel.trajCount_hasIntegral [Field K] [LinearOrder K] [DecidableEq X]
     (H : HumanModel S (GoalSet (List X) X X K) X X K) (W : WorldModel S X K)
     (w : Move S X → K) (π : Profile S K) (h : S.M) (p₀ : K) (ζ : ℕ) (hζ : 1 ≤ ζ)
@@ -241,15 +241,15 @@ theorem HumanModel.trajCount_hasIntegral [Field K] [LinearOrder K] [DecidableEq 
     (hσ : ∀ a, (H.aimed W.toEventGameForm π h a).OnMenu W.toEventGameForm)
     (hH : H.goals h = GoalSet.trajectory W (fun s y => decide (y = s)) p₀) (x : X) :
     (GoalSet.trajectory W (fun s y => decide (y = s)) p₀).HasIntegral
-      (fun l => powContribution ζ
+      (fun l => goalContribution ζ
         ((GoalSet.trajectory W (fun s y => decide (y = s)) p₀).volume l)
         (H.cap W.toEventGameForm w π h (fun _ _ => 0) l x))
-      (H.trajCount W w π h (powContribution ζ) p₀ x) :=
-  H.trajCount_hasIntegral_of W w π h (powContribution ζ) p₀ hG hσ hH
+      (H.trajCount W w π h (goalContribution ζ) p₀ x) :=
+  H.trajCount_hasIntegral_of W w π h (goalContribution ζ) p₀ hG hσ hH
     (P := fun _ => True) (Q := fun _ => True) trivial (fun _ _ _ _ => trivial)
     (fun _ _ => trivial) trivial (fun _ _ _ _ => trivial) (fun _ _ => trivial)
-    (powContribution_one_one ζ) (powContribution_zero hζ)
-    (fun μ₁ μ₂ c₁ c₂ _ _ _ _ => powContribution_mul ζ μ₁ μ₂ c₁ c₂) x
+    (goalContribution_one_one ζ) (goalContribution_zero hζ)
+    (fun μ₁ μ₂ c₁ c₂ _ _ _ _ => goalContribution_mul ζ μ₁ μ₂ c₁ c₂) x
 
 /-- **The special case of volume 1**: if every trajectory goal at the finest resolution has
 volume 1 (the goal set is unweighted), the weighted trajectory count at `x` is the integral of
@@ -273,7 +273,7 @@ volume 1 (the goal set is unweighted), the weighted trajectory count at `x` is t
 * `x`: the state
 
 The result is `GoalFamily.HasIntegral` of `fun l => C(l)(x) ^ ζ` with the value
-`H.trajCount W w π h (powContribution ζ) p₀ x`. -/
+`H.trajCount W w π h (goalContribution ζ) p₀ x`. -/
 theorem HumanModel.trajCount_hasIntegral_unweighted [Field K] [LinearOrder K] [DecidableEq X]
     (H : HumanModel S (GoalSet (List X) X X K) X X K) (W : WorldModel S X K)
     (w : Move S X → K) (π : Profile S K) (h : S.M) (p₀ : K) (ζ : ℕ) (hζ : 1 ≤ ζ)
@@ -283,10 +283,10 @@ theorem HumanModel.trajCount_hasIntegral_unweighted [Field K] [LinearOrder K] [D
     (hU : (GoalSet.trajectory W (fun s y => decide (y = s)) p₀).Unweighted) (x : X) :
     (GoalSet.trajectory W (fun s y => decide (y = s)) p₀).HasIntegral
       (fun l => H.cap W.toEventGameForm w π h (fun _ _ => 0) l x ^ ζ)
-      (H.trajCount W w π h (powContribution ζ) p₀ x) :=
+      (H.trajCount W w π h (goalContribution ζ) p₀ x) :=
   (H.trajCount_hasIntegral W w π h p₀ ζ hζ hG hσ hH x).congr fun g hg => by
-    show powContribution ζ _ _ = _
+    show goalContribution ζ _ _ = _
     rw [hU g hg]
-    simp [powContribution]
+    simp [goalContribution]
 
 end SafeAgents

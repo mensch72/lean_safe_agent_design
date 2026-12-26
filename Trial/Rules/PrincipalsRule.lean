@@ -494,15 +494,15 @@ mean is not more than `C` greater.
 The result is the inequality that `Proposal.serves_cost_le` asks for. -/
 theorem worst_le_add [Fintype I] [Nonempty I] {ω : I → ℝ} (hω : ∀ i, 0 < ω i) {ξ : ℝ}
     (hξ : 0 < ξ) {x y : I → ℝ} {C : ℝ} (h : ∀ i, y i ≤ x i + C) :
-    WholeAgg.aggOf ξ (groupOf ω y) ≤ WholeAgg.aggOf ξ (groupOf ω x) + C := by
-  have pos : ∀ y : I → ℝ, 0 < WholeAgg.aggLow ξ (groupOf ω y) := fun y =>
-    WholeAgg.aggLow_pos ξ (groupOf_mem hω y).1 (groupOf_mem hω y).2
-  have e : WholeAgg.raise C (groupOf ω x) = groupOf ω fun i => x i + C := by
-    rw [WholeAgg.raise, groupOf, Multiset.map_map]
+    WholeAgg.aggOf ξ (players ω y) ≤ WholeAgg.aggOf ξ (players ω x) + C := by
+  have pos : ∀ y : I → ℝ, 0 < WholeAgg.aggLow ξ (players ω y) := fun y =>
+    WholeAgg.aggLow_pos ξ (players_mem hω y).1 (players_mem hω y).2
+  have e : WholeAgg.raise C (players ω x) = players ω fun i => x i + C := by
+    rw [WholeAgg.raise, players, Multiset.map_map]
     rfl
-  rw [← aggOf_raise hξ.ne' C (groupOf_mem hω x), e]
+  rw [← aggOf_raise hξ.ne' C (players_mem hω x), e]
   refine (WholeAgg.levelL_le_iff hξ (pos _) (pos _)).2 ?_
-  rw [aggLow_groupOf, aggLow_groupOf]
+  rw [aggLow_players, aggLow_players]
   exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left
     (not_lt.1 fun h' => absurd ((WholeLow.lowOf_lt_iff hξ).1 h') (not_lt.2 (h i))) (hω i).le
 

@@ -406,15 +406,6 @@ theorem worst_reads_zero {a b : A} (hab : a ≠ b) {α ξ : ℝ} (hα : 0 < α) 
 
 /-! ### Fixed persons -/
 
-/-- **The group with given numbers of humans and given values.**
-
-* `I`: the principals (implicit)
-* `[Fintype I]`: `I` is finite
-* `ω`, `x`: for each player the number of humans that they stand for, and their value
-
-The result is the multiset of pairs. -/
-def groupOf [Fintype I] (ω x : I → ℝ) : Multiset (ℝ × ℝ) := Finset.univ.val.map fun i => (ω i, x i)
-
 /-- **The worst off first, for fixed persons.**
 
 * `I`, `A`: the principals, the actions (implicit)
@@ -424,7 +415,7 @@ def groupOf [Fintype I] (ω x : I → ℝ) : Multiset (ℝ × ℝ) := Finset.uni
 
 The result is a rule that reads one number for each person. -/
 noncomputable def worstOfRule [Fintype I] (α ξ : ℝ) (ω : I → ℝ) : DataRule (I → ℝ) A :=
-  fun l x => worstRule α ξ l fun a => groupOf ω (x a)
+  fun l x => worstRule α ξ l fun a => players ω (x a)
 
 /-- the sum in the mean over fixed persons.
 
@@ -433,8 +424,8 @@ noncomputable def worstOfRule [Fintype I] (α ξ : ℝ) (ω : I → ℝ) : DataR
 * `ξ`, `ω`, `x`: the exponent, the numbers of humans and the values
 
 The result is the formula. -/
-theorem aggLow_groupOf [Fintype I] (ξ : ℝ) (ω x : I → ℝ) :
-    aggLow ξ (groupOf ω x) = ∑ i, ω i * lowOf ξ (x i) := by
+theorem aggLow_players [Fintype I] (ξ : ℝ) (ω x : I → ℝ) :
+    aggLow ξ (players ω x) = ∑ i, ω i * lowOf ξ (x i) := by
   show ((Finset.univ.val.map fun i => (ω i, x i)).map _).sum = _
   rw [Multiset.map_map]
   rfl
@@ -446,8 +437,8 @@ theorem aggLow_groupOf [Fintype I] (ξ : ℝ) (ω x : I → ℝ) :
 * `ω`, `hω`, `x`: positive numbers of humans, and values
 
 The result is the membership. -/
-theorem groupOf_mem [Fintype I] [Nonempty I] {ω : I → ℝ} (hω : ∀ i, 0 < ω i) (x : I → ℝ) :
-    groupOf ω x ∈ groups := by
+theorem players_mem [Fintype I] [Nonempty I] {ω : I → ℝ} (hω : ∀ i, 0 < ω i) (x : I → ℝ) :
+    players ω x ∈ groups := by
   refine ⟨fun h => ?_, fun q hq => ?_⟩
   · have h1 := Multiset.map_eq_zero.1 h
     exact (Finset.univ_nonempty (α := I)).ne_empty (Finset.val_eq_zero.1 h1)
@@ -465,15 +456,15 @@ The result is `AllAgree`. -/
 theorem worst_agree [Fintype I] [Nonempty I] {α ξ : ℝ} (hα : 0 ≤ α) (hξ : 0 < ξ) {ω : I → ℝ}
     (hω : ∀ i, 0 < ω i) : AllAgree (worstOfRule α ξ ω : DataRule (I → ℝ) A) :=
   fun l x hm a ha b hb hab => by
-    show actProb (luceRule fun m => Real.exp (α * aggOf ξ m)) l (fun c => groupOf ω (x c)) b ≤
-      actProb (luceRule fun m => Real.exp (α * aggOf ξ m)) l (fun c => groupOf ω (x c)) a
+    show actProb (luceRule fun m => Real.exp (α * aggOf ξ m)) l (fun c => players ω (x c)) b ≤
+      actProb (luceRule fun m => Real.exp (α * aggOf ξ m)) l (fun c => players ω (x c)) a
     rw [actProb_luceRule _ hm.nodup _ ha, actProb_luceRule _ hm.nodup _ hb]
     refine div_le_div_of_nonneg_right (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left ?_ hα))
       (sum_map_pos_of_pos hm.ne_nil fun _ _ => Real.exp_pos _).le
-    have pos : ∀ y : I → ℝ, 0 < aggLow ξ (groupOf ω y) := fun y =>
-      aggLow_pos ξ (groupOf_mem hω y).1 (groupOf_mem hω y).2
+    have pos : ∀ y : I → ℝ, 0 < aggLow ξ (players ω y) := fun y =>
+      aggLow_pos ξ (players_mem hω y).1 (players_mem hω y).2
     refine (levelL_le_iff hξ (pos _) (pos _)).2 ?_
-    rw [aggLow_groupOf, aggLow_groupOf]
+    rw [aggLow_players, aggLow_players]
     exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left
       (not_lt.1 fun h => absurd ((WholeLow.lowOf_lt_iff hξ).1 h) (not_lt.2 (hab i))) (hω i).le
 
@@ -493,8 +484,8 @@ theorem worst_not_noZero [Fintype I] [DecidableEq I] {a b : A} (hab : a ≠ b) {
     ¬ NoZero (worstOfRule α ξ ω : DataRule (I → ℝ) A) := by
   intro h
   have : Nonempty I := ⟨i⟩
-  set S : (I → ℝ) → ℝ := fun y => aggLow ξ (groupOf ω y) with hS
-  have pos : ∀ y, 0 < S y := fun y => aggLow_pos ξ (groupOf_mem hω y).1 (groupOf_mem hω y).2
+  set S : (I → ℝ) → ℝ := fun y => aggLow ξ (players ω y) with hS
+  have pos : ∀ y, 0 < S y := fun y => aggLow_pos ξ (players_mem hω y).1 (players_mem hω y).2
   obtain ⟨x, hxa, hxb⟩ := exists_pair_data hab (0 : I → ℝ) (Pi.single j 1)
   have hn : [a, b].Nodup := by simp [hab]
   have hm : ∀ y : A → I → ℝ, IsMenu Set.univ [a, b] y := fun _ =>
@@ -511,20 +502,20 @@ theorem worst_not_noZero [Fintype I] [DecidableEq I] {a b : A} (hab : a ≠ b) {
   have low0 : lowOf ξ 0 = 1 := by simp [lowOf]
   have s0 : S 0 = ∑ k, ω k := by
     rw [hS]
-    show aggLow ξ (groupOf ω 0) = _
-    rw [aggLow_groupOf]
+    show aggLow ξ (players ω 0) = _
+    rw [aggLow_players]
     exact Finset.sum_congr rfl fun k _ => by rw [Pi.zero_apply, low0, mul_one]
   have one : ∀ k₀ : I, S (Pi.single k₀ 1) = ∑ k, ω k + ω k₀ * (u - 1) := fun k₀ => by
-    show aggLow ξ (groupOf ω (Pi.single k₀ 1)) = _
-    rw [aggLow_groupOf, ← Finset.add_sum_erase _ _ (Finset.mem_univ k₀),
+    show aggLow ξ (players ω (Pi.single k₀ 1)) = _
+    rw [aggLow_players, ← Finset.add_sum_erase _ _ (Finset.mem_univ k₀),
       ← Finset.add_sum_erase _ ω (Finset.mem_univ k₀), Pi.single_eq_same,
       Finset.sum_congr rfl fun k hk => by
         rw [Pi.single_eq_of_ne (Finset.ne_of_mem_erase hk), low0, mul_one]]
     ring
   have both : S (Pi.single j 1 + Pi.single i 1) = ∑ k, ω k + ω i * (u - 1) + ω j * (u - 1) := by
-    show aggLow ξ (groupOf ω (Pi.single j 1 + Pi.single i 1)) = _
+    show aggLow ξ (players ω (Pi.single j 1 + Pi.single i 1)) = _
     have hj : j ∈ Finset.univ.erase i := Finset.mem_erase.2 ⟨hij.symm, Finset.mem_univ j⟩
-    rw [aggLow_groupOf, ← Finset.add_sum_erase _ _ (Finset.mem_univ i),
+    rw [aggLow_players, ← Finset.add_sum_erase _ _ (Finset.mem_univ i),
       ← Finset.add_sum_erase _ ω (Finset.mem_univ i), ← Finset.add_sum_erase _ _ hj,
       ← Finset.add_sum_erase _ ω hj, Pi.add_apply, Pi.add_apply, Pi.single_eq_same,
       Pi.single_eq_same, Pi.single_eq_of_ne hij, Pi.single_eq_of_ne hij.symm, zero_add, add_zero,
@@ -537,7 +528,7 @@ theorem worst_not_noZero [Fintype I] [DecidableEq I] {a b : A} (hab : a ≠ b) {
   have pr : ∀ y : A → I → ℝ, actProb (worstOfRule α ξ ω) [a, b] y a =
       Real.exp (α * levelL ξ (S (y a))) /
         (Real.exp (α * levelL ξ (S (y a))) + Real.exp (α * levelL ξ (S (y b)))) := fun y =>
-    (actProb_luceRule_pair (fun m => Real.exp (α * aggOf ξ m)) hab fun c => groupOf ω (y c)).1
+    (actProb_luceRule_pair (fun m => Real.exp (α * aggOf ξ m)) hab fun c => players ω (y c)).1
   rw [pr, pr, div_eq_div_iff (by positivity) (by positivity)] at h1
   have h2 : Real.exp (α * levelL ξ (S (x a + Pi.single i 1))) * Real.exp (α * levelL ξ (S (x b))) =
       Real.exp (α * levelL ξ (S (x a))) * Real.exp (α * levelL ξ (S (x b + Pi.single i 1))) := by
@@ -574,15 +565,15 @@ theorem worst_takeOver [Fintype I] [DecidableEq I] [Nonempty I] {α ξ : ℝ} (h
     CanTakeOver i (worstOfRule α ξ ω : DataRule (I → ℝ) A) := by
   classical
   intro l x hm a ha ε hε
-  set v : (I → ℝ) → ℝ := fun y => Real.exp (α * aggOf ξ (groupOf ω y)) with hv
+  set v : (I → ℝ) → ℝ := fun y => Real.exp (α * aggOf ξ (players ω y)) with hv
   -- what an action is worth at most, if it is worth `-T` to person `i`
   have low : ∀ (y : I → ℝ) (T : ℝ), v (Function.update y i (-T)) ≤
       Real.exp (α * (levelL ξ (ω i) - T)) := by
     intro y T
     refine Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left ?_ hα.le)
     have h1 : 0 < ω i * lowOf ξ (-T) := mul_pos (hω i) (lowOf_pos ξ _)
-    have h2 : ω i * lowOf ξ (-T) ≤ aggLow ξ (groupOf ω (Function.update y i (-T))) := by
-      rw [aggLow_groupOf, ← Finset.add_sum_erase _ _ (Finset.mem_univ i), Function.update_self]
+    have h2 : ω i * lowOf ξ (-T) ≤ aggLow ξ (players ω (Function.update y i (-T))) := by
+      rw [aggLow_players, ← Finset.add_sum_erase _ _ (Finset.mem_univ i), Function.update_self]
       exact le_add_of_nonneg_right (Finset.sum_nonneg fun j _ =>
         mul_nonneg (hω j).le (lowOf_pos ξ _).le)
     have h3 := (levelL_le_iff hξ (h1.trans_le h2) h1).2 h2
@@ -649,18 +640,18 @@ theorem worst_compromise {a b z : A} (hab : a ≠ b) (haz : a ≠ z) (hbz : b �
     ∃ δ : ℝ, 0 < δ ∧ ∀ α : ℝ,
       1 - 2 * Real.exp (-(α * δ)) ≤ actProb (worstOfRule α ξ fun _ => 1) [a, b, z] x z := by
   have hω : ∀ _ : Fin 2, (0 : ℝ) < 1 := fun _ => one_pos
-  have pa := aggLow_pos ξ (groupOf_mem hω (x a)).1 (groupOf_mem hω (x a)).2
-  have pz := aggLow_pos ξ (groupOf_mem hω (x z)).1 (groupOf_mem hω (x z)).2
-  have ea : aggLow ξ (groupOf (fun _ => 1) (x a)) = lowOf ξ 1 + 1 := by
-    rw [aggLow_groupOf, Fin.sum_univ_two, hxa]
+  have pa := aggLow_pos ξ (players_mem hω (x a)).1 (players_mem hω (x a)).2
+  have pz := aggLow_pos ξ (players_mem hω (x z)).1 (players_mem hω (x z)).2
+  have ea : aggLow ξ (players (fun _ => 1) (x a)) = lowOf ξ 1 + 1 := by
+    rw [aggLow_players, Fin.sum_univ_two, hxa]
     simp [lowOf]
-  have eb : aggLow ξ (groupOf (fun _ => 1) (x b)) = lowOf ξ 1 + 1 := by
-    rw [aggLow_groupOf, Fin.sum_univ_two, hxb]
+  have eb : aggLow ξ (players (fun _ => 1) (x b)) = lowOf ξ 1 + 1 := by
+    rw [aggLow_players, Fin.sum_univ_two, hxb]
     simp [lowOf, add_comm]
-  have ez : aggLow ξ (groupOf (fun _ => 1) (x z)) = 2 * lowOf ξ m := by
-    rw [aggLow_groupOf, Fin.sum_univ_two, hxz]
+  have ez : aggLow ξ (players (fun _ => 1) (x z)) = 2 * lowOf ξ m := by
+    rw [aggLow_players, Fin.sum_univ_two, hxz]
     simp [two_mul]
-  have hlt : aggLow ξ (groupOf (fun _ => 1) (x z)) < aggLow ξ (groupOf (fun _ => 1) (x a)) := by
+  have hlt : aggLow ξ (players (fun _ => 1) (x z)) < aggLow ξ (players (fun _ => 1) (x a)) := by
     rw [ea, ez]
     have h1 : lowOf ξ m < lowOf ξ (1 / 2) := (WholeLow.lowOf_lt_iff hξ).2 hm
     have h2 : lowOf ξ 1 = lowOf ξ (1 / 2) * lowOf ξ (1 / 2) := by
@@ -669,19 +660,19 @@ theorem worst_compromise {a b z : A} (hab : a ≠ b) (haz : a ≠ z) (hbz : b �
       ring
     rw [h2]
     nlinarith [sq_nonneg (lowOf ξ (1 / 2) - 1)]
-  have hδ : aggOf ξ (groupOf (fun _ => 1) (x a)) < aggOf ξ (groupOf (fun _ => 1) (x z)) :=
+  have hδ : aggOf ξ (players (fun _ => 1) (x a)) < aggOf ξ (players (fun _ => 1) (x z)) :=
     not_le.1 fun h => absurd ((levelL_le_iff hξ pz pa).1 h) (not_le.2 hlt)
   refine ⟨_, sub_pos.2 hδ, fun α => ?_⟩
   have hn : [a, b, z].Nodup := by simp [hab, haz, hbz]
   have hz : z ∈ [a, b, z] := by simp
   show _ ≤ actProb (luceRule fun m => Real.exp (α * aggOf ξ m)) [a, b, z]
-    (fun c => groupOf (fun _ => 1) (x c)) z
+    (fun c => players (fun _ => 1) (x c)) z
   rw [actProb_luceRule _ hn _ hz]
-  have eab : aggOf ξ (groupOf (fun _ => 1) (x b)) = aggOf ξ (groupOf (fun _ => 1) (x a)) := by
+  have eab : aggOf ξ (players (fun _ => 1) (x b)) = aggOf ξ (players (fun _ => 1) (x a)) := by
     rw [aggOf, aggOf, ea, eb]
   simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero, eab]
-  set u := aggOf ξ (groupOf (fun _ => 1) (x a))
-  set w := aggOf ξ (groupOf (fun _ => 1) (x z))
+  set u := aggOf ξ (players (fun _ => 1) (x a))
+  set w := aggOf ξ (players (fun _ => 1) (x z))
   have e1 : Real.exp (α * u) = Real.exp (-(α * (w - u))) * Real.exp (α * w) := by
     rw [← Real.exp_add]
     congr 1

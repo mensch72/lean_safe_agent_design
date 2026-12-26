@@ -41,14 +41,6 @@ variable {S : List ℝ → ℝ}
 The result is that proposition. -/
 def AttCaps (l : List ℝ) : Prop := (∀ x ∈ l, 0 ≤ x ∧ x ≤ 1) ∧ ∃ x ∈ l, 0 < x
 
-/-- the capabilities for the conjunction goals of two independent models: the products of a
-capability from each.
-
-* `l`, `l'`: the capabilities in the two models
-
-The result is the list of the products. -/
-def conjCaps (l l' : List ℝ) : List ℝ := l.flatMap fun x => l'.map fun y => x * y
-
 /-- **The axioms of Proposition 1(a)** for a functional on the lists of capabilities in `[0, 1]`
 with a positive one, without (sI5), (sI5′) and (sI6).
 

@@ -5,12 +5,11 @@ import Responsibility.Results.Convention
 # Trial: the unfolding into the responsibility library's own trees (task 2.3)
 
 The specification is `notes/responsibility-bridge.md`, Sections 1.1 and 2.  The extensive-form
-view of `Trial/CoreSketch/Views.lean` (L16), written against `Responsibility.GTree` instead of the
-structural copy `TreeTarget`.  The library is imported module by module and never edited; its
-namespace is not opened (plan Section 8.6, rule 25).
+view (L16), written against `Responsibility.GTree`.  The library is imported module by module and
+never edited; its namespace is not opened (plan Section 8.6, rule 25).
 
 * `occLabels`, `treeSig`, `treeOwner`, `mkChance`, `mkAmbiguity`, `unfold`, `treeView`: the
-  definitions of `Views.lean`, with the model as an explicit argument.
+  definitions, with the model as an explicit argument.
 * the statements `TreeViewWF`, `TreeViewLeaves`, `TreeViewTerminal`, `TreeViewNoUnary`,
   `TreeViewPosProb` and their proofs `treeView_wf`, `treeView_leaves`, `treeView_terminal`,
   `treeView_noUnary`, `treeView_posProb`.

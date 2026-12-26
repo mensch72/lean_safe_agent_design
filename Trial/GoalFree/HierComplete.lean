@@ -62,7 +62,7 @@ The result is the equivalence: the axioms hold exactly if there are numbers with
 `Numbers.Ok` and `ζ ≥ 1` such that `Φ` is the power of all of the note and `R` its rule. -/
 theorem GoalFree.hierAxioms_iff (Φ : Multiset (ℝ × Prospect) → ℝ) (R : MoveRule RandTime) :
     HierAxioms Φ R ↔ ∃ n : Numbers, (n.Ok ∧ 1 ≤ n.ζ) ∧
-      (∀ m, IsPeople m → Φ m = peoplePower n.ξ (prospectPower n.ζ n.ωH) m) ∧
+      (∀ m, IsPeople m → Φ m = groupPower n.ξ (prospectPower n.ζ n.ωH) m) ∧
       ∀ (p : ℝ) (lam : Meas ℝ (RandTime × ℝ)), IsMoveLaw lam →
         R p lam = lowRuleUnit n.η n.κ (RandTime.disc n.ωr) p lam := by
   constructor
@@ -234,9 +234,9 @@ theorem EdgeClass.power_outlook [Fintype H] (hC : EdgeClass ι St Hy B) (hn : n.
 
 The result is the equation. -/
 theorem EdgeClass.people_outlooks [Fintype H] (hC : EdgeClass ι St Hy B) (hn : n.Ok) (hp : 0 < p₀)
-    (s : Sit ι St) : peoplePower n.ξ (prospectPower n.ζ n.ωH) (Hy.outlooks p₀ B s) =
+    (s : Sit ι St) : groupPower n.ξ (prospectPower n.ζ n.ωH) (Hy.outlooks p₀ B s) =
       (noteOutlook n p₀ : OutlookMetric A Ar).P H ι St Hy B s := by
-  rw [peoplePower, Hierarchy.outlooks, Multiset.map_map]
+  rw [groupPower, Hierarchy.outlooks, Multiset.map_map]
   refine Eq.trans (congrArg (aggOf n.ξ) (Multiset.map_congr rfl fun h _ => ?_))
     (aggOf_profileAt n.ξ Hy ((noteOutlook n p₀ : OutlookMetric A Ar).I H ι St Hy B) s)
   exact congrArg (Prod.mk _) (hC.power_outlook hn hp h s)
@@ -288,7 +288,7 @@ theorem hier_iff {p₀ : ℝ} (hp : 0 < p₀) (M : OutlookMetric A Ar) :
     refine ⟨funext fun h => funext fun s => ?_, eP, fun Lbar => ?_⟩
     · have hS := Hierarchy.ok_outlook hC.lawful hC.sound hp h (hC.ok h) s
       rw [hI h s, ← hC.power_outlook hn.1 hp h s,
-        ← alone_peoplePower hn.1.ξ_pos.ne' (prospectPower n.ζ n.ωH) (Hy.outlook p₀ h (B h) s)]
+        ← alone_groupPower hn.1.ξ_pos.ne' (prospectPower n.ζ n.ωH) (Hy.outlook p₀ h (B h) s)]
       exact eΦ _ (isPeople_one one_pos hS)
     · obtain ⟨he, hs⟩ := hL Lbar
       obtain ⟨he', hs'⟩ := longUnit_rule (A := A) (Ar := Ar) hC.timed hn.1.η_pos hn.1.κ_pos
@@ -299,12 +299,12 @@ theorem hier_iff {p₀ : ℝ} (hp : 0 < p₀) (M : OutlookMetric A Ar) :
       rw [eP]
       rfl
   · rintro ⟨n, hn, hM⟩
-    refine ⟨peoplePower n.ξ (prospectPower n.ζ n.ωH), lowRuleUnit n.η n.κ (RandTime.disc n.ωr),
+    refine ⟨groupPower n.ξ (prospectPower n.ζ n.ωH), lowRuleUnit n.η n.κ (RandTime.disc n.ωr),
       (hierAxioms_iff _ _).2 ⟨n, hn, fun _ _ => rfl, fun _ _ _ => rfl⟩,
       fun H _ _ ι St Hy B hC => ?_⟩
     obtain ⟨eI, eP, eL⟩ := hM H ι St Hy B hC
     refine ⟨fun h s => ?_, fun s => ?_, fun Lbar => ?_⟩
-    · rw [eI, alone_peoplePower hn.1.ξ_pos.ne', hC.power_outlook hn.1 hp h s]
+    · rw [eI, alone_groupPower hn.1.ξ_pos.ne', hC.power_outlook hn.1 hp h s]
     · rw [eP, hC.people_outlooks hn.1 hp s]
     · rw [eL Lbar, eP]
       exact longUnit_rule hC.timed hn.1.η_pos hn.1.κ_pos (RandTime.isDisc_disc hn.1.ωr_pos) _ Lbar
@@ -348,7 +348,7 @@ The result is that the powers of the group are the same. -/
 theorem people_of_same (hn : n.Ok) (hn' : n'.Ok) (hp : 0 < p₀) (ar : Ar)
     (h : (noteOutlook n p₀ : OutlookMetric A Ar).Same (noteOutlook n' p₀))
     {m : Multiset (ℝ × Prospect)} (hm : IsPeople m) :
-    peoplePower n.ξ (prospectPower n.ζ n.ωH) m = peoplePower n'.ξ (prospectPower n'.ζ n'.ωH) m := by
+    groupPower n.ξ (prospectPower n.ζ n.ωH) m = groupPower n'.ξ (prospectPower n'.ζ n'.ωH) m := by
   obtain ⟨l, rfl⟩ := Quot.exists_rep m
   have hl : l ≠ [] := fun e => hm.ne_zero (congrArg _ e)
   have hne : Nonempty (Fin l.length) := ⟨⟨0, List.length_pos_iff.2 hl⟩⟩
@@ -390,7 +390,7 @@ theorem people_of_same (hn : n.Ok) (hn' : n'.Ok) (hp : 0 < p₀) (ar : Ar)
 The result is that sure durations give the rule for numbers. -/
 theorem lowRuleUnit_sure (η κ ω p : ℝ) {lam : Meas ℝ (ℝ × ℝ)} (h : IsMoveLaw lam) :
     lowRuleUnit η κ (RandTime.disc ω) p (Meas.map (fun m => (RandTime.sure m.1, m.2)) lam) =
-      lowRuleUnit η κ (discExp ω) p lam := by
+      lowRuleUnit η κ (expFactor ω) p lam := by
   rw [lowRuleUnit, lowRuleUnit, Meas.expect_map]
   exact congrArg (levelL η) (Meas.expect_congr fun m hm => by
     simp only [RandTime.disc_sure ω (h.wait_nonneg m hm)])
@@ -423,7 +423,7 @@ theorem oneMove_long (hn : n.Ok) (hp : 0 < p₀) (ar : Ar) {lam : Meas ℝ (Rand
           fun y hy => absurd hy (Finset.notMem_empty y)]
       exact (congrArg (1 + ·) Finset.sum_empty).trans (add_zero 1)
     rw [← hC.people_outlooks hn hp, Hierarchy.outlooks]
-    refine (alone_peoplePower hn.ξ_pos.ne' (prospectPower n.ζ n.ωH) _).trans ?_
+    refine (alone_groupPower hn.ξ_pos.ne' (prospectPower n.ζ n.ωH) _).trans ?_
     rw [prospectPower, hV, Real.logb_one, mul_zero]
   obtain ⟨he, hs⟩ := longUnit_rule (A := A) (Ar := Ar) hC.timed hn.η_pos hn.κ_pos
     (RandTime.isDisc_disc hn.ωr_pos) ((noteOutlook n p₀ : OutlookMetric A Ar).P Unit Unit _

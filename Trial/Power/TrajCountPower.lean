@@ -139,7 +139,7 @@ then the weighted trajectory count at `x₀` is the count of the EMPO paper's in
 * `hH`: the goal set of `h` is `GoalSet.statePoints W p₀`
 
 The result is `GoalFamily.HasIntegral` over the goals of `h` of `fun s => C({s})(x₀) ^ ζ` with the
-value `H.trajCount W w π h (powContribution ζ) p₀ x₀`. -/
+value `H.trajCount W w π h (goalContribution ζ) p₀ x₀`. -/
 theorem HumanModel.trajCount_tree [Field K] [LinearOrder K] [DecidableEq X]
     (H : HumanModel S (GoalSet X X X K) X X K) (W : WorldModel S X K) (w : Move S X → K)
     (π : Profile S K) (h : S.M) {p₀ : K} {ζ : ℕ} (hp₀ : 0 < p₀) (hζ : 1 ≤ ζ)
@@ -149,25 +149,25 @@ theorem HumanModel.trajCount_tree [Field K] [LinearOrder K] [DecidableEq X]
     (hvol : ∀ a, W.toEventGameForm.WaypointReach x₀ a → W.importance.weight a = p₀)
     (hH : H.goals h = GoalSet.statePoints W p₀) :
     (H.goals h).HasIntegral (fun s => H.cap W.toEventGameForm w π h (fun _ _ => 0) s x₀ ^ ζ)
-      (H.trajCount W w π h (powContribution ζ) p₀ x₀) := by
+      (H.trajCount W w π h (goalContribution ζ) p₀ x₀) := by
   have hcap : ∀ s, H.cap W.toEventGameForm w π h (fun _ _ => 0) s x₀ =
       H.stateCap W.toEventGameForm w π h s x₀ := fun s => by
     unfold HumanModel.cap
     rw [hH]
     rfl
-  rw [← H.trajCount_tree_of W w π h (powContribution ζ) hp₀ hG hσ hT hA hvol
+  rw [← H.trajCount_tree_of W w π h (goalContribution ζ) hp₀ hG hσ hT hA hvol
     (Q := fun _ => True) trivial trivial (fun _ _ _ _ => trivial) (fun _ _ => trivial)
-    (powContribution_zero hζ) (powContribution_one_one ζ)
-    (fun a b _ _ => by rw [← powContribution_mul, one_mul]) x₀ Relation.ReflTransGen.refl]
+    (goalContribution_zero hζ) (goalContribution_one_one ζ)
+    (fun a b _ _ => by rw [← goalContribution_mul, one_mul]) x₀ Relation.ReflTransGen.refl]
   simp only [hcap]
-  have hl : (W.posStates.map fun s => powContribution ζ (W.importance.weight s / p₀)
+  have hl : (W.posStates.map fun s => goalContribution ζ (W.importance.weight s / p₀)
       (H.stateCap W.toEventGameForm w π h s x₀)) =
       W.posStates.map fun s => H.stateCap W.toEventGameForm w π h s x₀ ^ ζ := by
     refine List.map_congr_left fun s _ => ?_
     by_cases h0 : H.stateCap W.toEventGameForm w π h s x₀ = 0
-    · rw [h0, powContribution_zero hζ, zero_pow (by omega)]
+    · rw [h0, goalContribution_zero hζ, zero_pow (by omega)]
     · rw [hvol s (W.toEventGameForm.waypointReach_of_gac_ne_zero hG w _ (hσ s) s x₀ h0),
-        div_self hp₀.ne', powContribution, one_mul, div_one]
+        div_self hp₀.ne', goalContribution, one_mul, div_one]
   rw [hl, hH]
   exact GoalSet.listed_hasIntegral W.posStates_nodup _ _ _
 

@@ -8,8 +8,8 @@ Tools for `Trial/GoalFree/Orders.lean`.
 * `meanOrder α p x` is the mean of order `α` of the numbers `x_i` with the weights `p_i`,
   `(∑_i p_i x_i^α)^(1/α)`. For `α ≥ 1` the mean of a sum is at most the sum of the means
   (`meanOrder_add_le`, `meanOrder_sum_le`).
-* A mixture of laws, the law of a function, and a law on tables whose entries are drawn
-  independently (`IsLaw.mix`, `exists_push`, `exists_table`).
+* The law of a function, and a law on tables whose entries are drawn independently
+  (`exists_push`, `exists_table`).
 
 **Status**: proved with the standard axioms only; no `sorry`. New definition: `meanOrder`.
 -/
@@ -131,21 +131,6 @@ theorem meanOrder_sum_le {Ω : Type*} (s : Finset Ω) {α : ℝ} (hα : 1 ≤ α
 
 /-! ### Laws made from laws -/
 
-/-- a mixture of laws is a law.
-
-* `K`: the parts of the mean, finitely many (implicit)
-* `[Fintype ι]`, `[Fintype K]`: `ι` is finite; `K` is finite
-* `hw`, `hs`: `GoalFree.IsLaw w`; `∀ (k : K), GoalFree.IsLaw (s k)`
-* `w`: the weights of the mixture (implicit), with `hw`: a law
-* `s`: the laws that are mixed (implicit), with `hs`: each is a law
-
-The result is the claim about the mixture. -/
-theorem IsLaw.mix {w : K → ℝ} (hw : IsLaw w) {s : K → ι → ℝ} (hs : ∀ k, IsLaw (s k)) :
-    IsLaw fun i => ∑ k, w k * s k i :=
-  ⟨fun i => Finset.sum_nonneg fun k _ => mul_nonneg (hw.1 k) ((hs k).1 i), by
-    rw [Finset.sum_comm]
-    simp only [← Finset.mul_sum, (hs _).2, mul_one, hw.2]⟩
-
 /-- a mean under a mixture is the mixture of the means.
 
 * `K`: the parts of the mean, finitely many (implicit)
@@ -165,7 +150,7 @@ theorem sum_mix (w : K → ℝ) (s : K → ι → ℝ) (F : ι → ℝ) :
 
 * `K`: the parts of the mean, finitely many (implicit)
 * `[Fintype ι]`, `[Fintype K]`: `ι` is finite; `K` is finite
-* `hw`: `GoalFree.IsLaw w`
+* `hw`: `IsLaw w`
 * `w`: the law of the index (implicit), with `hw`: a law
 * `g`: the function
 
@@ -181,19 +166,6 @@ theorem exists_push {w : K → ℝ} (hw : IsLaw w) (g : K → ι) :
         split_ifs <;> norm_num, by simp⟩, fun F => ?_⟩
   rw [sum_mix]
   simp
-
-/-- some index has a positive chance.
-
-* `[Fintype ι]`: `ι` is finite
-* `hp`: `GoalFree.IsLaw p`
-* `p`: the chances (implicit), with `hp`: a law
-
-The result is the existence of the index. -/
-theorem IsLaw.exists_ne {p : ι → ℝ} (hp : IsLaw p) : ∃ i, 0 < p i := by
-  by_contra! h
-  have h1 := Finset.sum_nonpos fun i (_ : i ∈ Finset.univ) => h i
-  rw [hp.2] at h1
-  linarith
 
 /-- the law of the tables `f` whose entries are drawn independently, the entry at `c` with the
 chances `p_c`: a mean that reads the entry at `c` only is a mean with the chances `p_c`.
@@ -233,7 +205,7 @@ theorem sum_table {C : Type} [Fintype C] [DecidableEq C] {O : C → Type} [∀ c
 
 * `[Fintype C]`, `[(c : C) → Fintype (O c)]`, `[Fintype ((c : C) → O c)]`: `C` is finite; each `O c`
   is finite; `((c : C) → O c)` is finite
-* `h`: `∀ (c : C), GoalFree.IsLaw (p c)`
+* `h`: `∀ (c : C), IsLaw (p c)`
 * `C`: the places of a table, finitely many (implicit)
 * `O`: the possible entries at each place, finitely many (implicit)
 * `p`: the chances of the entries at each place (implicit), with `h`: each is a law

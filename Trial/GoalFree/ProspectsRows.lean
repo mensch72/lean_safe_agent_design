@@ -226,10 +226,10 @@ a bound for the second one.
 * `w`: an element of `ι → ℝ`
 * `v'`: a number for each new outcome (implicit)
 * `x'`: an element of `ι → Ω → Ω' → ℝ`
-* `hv`, `hx`, `hw`, `hv'`: `∀ (y : Ω), 0 < v y`; `∀ (i : ι) (y : Ω), 0 ≤ x i y`; `GoalFree.IsLaw w`;
+* `hv`, `hx`, `hw`, `hv'`: `∀ (y : Ω), 0 < v y`; `∀ (i : ι) (y : Ω), 0 ≤ x i y`; `IsLaw w`;
   `∀ (t : Ω'), 0 < v' t`
 * `hx'`: `∀ (i : ι) (y : Ω) (t : Ω'), 0 ≤ x' i y t`
-* `h`: `∀ (y : Ω) (q : ι → ℝ), GoalFree.IsLaw q → GoalFree.rowSum α z v' (fun i ↦ x' i y) q ≤ b`
+* `h`: `∀ (y : Ω) (q : ι → ℝ), IsLaw q → GoalFree.rowSum α z v' (fun i ↦ x' i y) q ≤ b`
 * `α`, `z` (implicit)
 * `v`, `x`, `w` (implicit): the first matter, with `hv`: positive volumes, `hx`: no negative
   numbers, `hw`: a law

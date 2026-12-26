@@ -30,8 +30,9 @@ the published note** is the case in which the goals are to stay and to reach one
 the formula of the note for one round after which nothing comes. A theorem about `goalPower` for all
 goals therefore holds for the note's metric, and for several rounds as well (`Trees.lean`).
 
-**Several humans**: a player stands for a number of humans; `groupPower ξ X m` is the power of all
-humans, `−(1/ξ) log₂ ∑ ω_h 2^(−ξ X(M_h))`, for a population `m` of menus.
+**Several humans**: a player stands for a number of humans; `groupPower ξ X m`
+(`Trial/Power/WholeAggRule.lean`) is the power of all humans, `−(1/ξ) log₂ ∑ ω_h 2^(−ξ X(M_h))`, for
+a population `m` of menus.
 
 **Operations**: `single`, `add` (one more option), `or` (the options of both menus), `mix` (chance
 decides which menu comes, and the person sees it), `prod` (two menus at once), `garble` (the outcome
@@ -44,8 +45,9 @@ waypoints of the note do. `aimedCount` is the count for a person whose behaviour
 given and need not be the best (`aimedCount_le`: it is never more).
 
 **Status**: every theorem is proved with the standard axioms only; no `sorry`. Definitions for
-review: `Menu`, `Menu.best`, `Menu.reach`, the operations, `Menu.recorded`, `Goals`, `goalCount`,
-`goalPower`, `aimedCount`, `stepGoals`, `noteMenu`, `MenuMetric`, `groupPower`.
+review: `Menu`, `Menu.best`, `Menu.reach`, the operations, `Menu.recorded`, `Goals` with
+`Goals.HasSure`, `Goals.prod` and `staying`, `goalCount`, `goalPower`, `aimedCount`, `stepGoals`,
+`noteMenu`, `MenuMetric`.
 -/
 
 namespace SafeAgents
@@ -717,6 +719,37 @@ structure Goals (Ω : Type) where
 
 attribute [instance] Goals.fin
 
+/-- **some goal is attained in any case**, as to stay where one is. In the published note this is
+the empty itinerary; it keeps the count positive.
+
+* `Ω`: the outcomes (implicit)
+* `G`: the goals
+
+The result is a proposition. -/
+def Goals.HasSure {Ω : Type} (G : Goals Ω) : Prop := ∃ g, ∀ ω, G.util g ω = 1
+
+/-- **the pairs of goals of two families**, for the pairs of outcomes: the volumes multiply, and so
+do the degrees to which the goals are attained.
+
+* `Ω`, `Ω'`: the outcomes of each (implicit)
+* `G`, `G'`: the families
+
+The result is a family of goals on the pairs of outcomes. -/
+def Goals.prod {Ω Ω' : Type} (G : Goals Ω) (G' : Goals Ω') : Goals (Ω × Ω') where
+  Goal := G.Goal × G'.Goal
+  vol := fun g => G.vol g.1 * G'.vol g.2
+  util := fun g ω => G.util g.1 ω.1 * G'.util g.2 ω.2
+
+/-- **the goal to stay alone**: one goal of volume 1, which is attained in any case.
+
+* `Ω`: the outcomes
+
+The result is a family of goals. -/
+def staying (Ω : Type) : Goals Ω where
+  Goal := Unit
+  vol := fun _ => 1
+  util := fun _ _ => 1
+
 omit [Fintype Ω] in
 /-- the volumes are positive, and the degree to which a goal is attained lies in [0, 1].
 
@@ -970,18 +1003,6 @@ The result is a metric on menus. -/
 noncomputable def noteMetric (ζ : ℝ) : MenuMetric := fun _ _ w t M => noteMenu ζ w t M
 
 /-! ### Several humans -/
-
-omit [Fintype Ω] in
-/-- **the power of all humans** for a population of menus: `−(1/ξ) log₂ ∑_h ω_h 2^(−ξ X(M_h))`.
-
-* `Ω`: the outcomes
-* `ξ`: the exponent of adding up over humans
-* `X`: the metric for one human
-* `m`: the population: how many humans each player stands for, and its menu
-
-The result is a real number, in bits. -/
-noncomputable def groupPower (ξ : ℝ) (X : Menu Ω → ℝ) (m : Multiset (ℝ × Menu Ω)) : ℝ :=
-  aggOf ξ (m.map fun q => (q.1, X q.2))
 
 end Pool
 

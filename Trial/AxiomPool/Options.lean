@@ -245,12 +245,12 @@ theorem AxiomEveryGoal.rest {U : Set (Ω → ℝ)} {X : Menu Ω → ℝ} (H : Ax
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hζ`, `hG`, `hS`: `0 < ζ`; `G.Ok`; `G.Stays`
+* `hζ`, `hG`, `hS`: `0 < ζ`; `G.Ok`; `G.HasSure`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the goals, with `hG`, `hS`: a proper family that contains to stay
 
 The result is the axiom for these goals. -/
-theorem goals_everyGoal {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.Stays) :
+theorem goals_everyGoal {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.HasSure) :
     AxiomEveryGoal (Set.range G.util) (goalPower ζ G) := fun _ _ hM hL h =>
   (options_le_iff hζ hG hS hM hL).2 (goalCount_mono hζ.le hG hM fun g => h _ ⟨g, rfl⟩)
 
@@ -295,12 +295,12 @@ two different laws some goal is attained better under the second.
 
 * `Ω`: the outcomes (implicit)
 * `[Fintype Ω]`: `Ω` is finite
-* `hζ`, `hG`, `hS`: `0 < ζ`; `G.Ok`; `G.Stays`
+* `hζ`, `hG`, `hS`: `0 < ζ`; `G.Ok`; `G.HasSure`
 * `ζ`: the exponent, with `hζ`: positive
 * `G`: the goals, with `hG`, `hS`: a proper family that contains to stay
 
 The result is the equivalence. -/
-theorem goals_twoOptions_iff {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.Stays) :
+theorem goals_twoOptions_iff {ζ : ℝ} (hζ : 0 < ζ) {G : Goals Ω} (hG : G.Ok) (hS : G.HasSure) :
     AxiomTwoOptions (goalPower ζ G) ↔ ∀ p q : Ω → ℝ, (Menu.single p).Ok → (Menu.single q).Ok →
       p ≠ q → ∃ g, ∑ ω, p ω * G.util g ω < ∑ ω, q ω * G.util g ω := by
   refine forall₂_congr fun p q => forall₃_congr fun hp hq _ => ?_

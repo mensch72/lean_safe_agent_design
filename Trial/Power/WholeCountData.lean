@@ -91,7 +91,7 @@ end WayDatum
 The result is a real. -/
 noncomputable def dataCount (ζ ω : ℝ) (m : Multiset WayDatum) : ℝ :=
   1 + (m.map fun e =>
-    termReal ζ (e.act * e.vol) (Meas.expect e.law (discExp ω)) * e.later).sum
+    termReal ζ (e.act * e.vol) (Meas.expect e.law (expFactor ω)) * e.later).sum
 
 namespace Hierarchy
 
@@ -338,7 +338,7 @@ theorem metricV_eq_dataCount (hC : CountClass ι St Hy Vbar) (m : MetricPar) (hp
   | nil => simp [atEdge] at hi
   | cons ix up =>
     rw [dataCount, sum_wayData]
-    refine (count_split hC.lawful hC.sound (termReal_splits m.ζ) hp.le (disc := discExp m.ωH)
+    refine (count_split hC.lawful hC.sound (termReal_splits m.ζ) hp.le (disc := expFactor m.ωH)
       (fun d => (Real.exp_pos _).le) Vbar h hs hi).trans
         (congrArg (1 + ·) (Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun s' _ => ?_))
     have e1 : (Hy.model ix.1).wayW h y / m.p₀ *
@@ -347,10 +347,10 @@ theorem metricV_eq_dataCount (hC : CountClass ι St Hy Vbar) (m : MetricPar) (hp
           Hy.settle ((⟨ix.1, y.2⟩ : Σ i, St i) :: up) s' / m.p₀) := by
       unfold WayModel.wayW
       ring
-    have e2 : (Hy.model ix.1).aimQ (discExp m.ωH) h ix.2 y *
+    have e2 : (Hy.model ix.1).aimQ (expFactor m.ωH) h ix.2 y *
         Hy.settle ((⟨ix.1, y.2⟩ : Σ i, St i) :: up) s' =
         Meas.expect (Hy.settle ((⟨ix.1, y.2⟩ : Σ i, St i) :: up) s' •
-          (Hy.model ix.1).aimLaw h ix.2 y) (discExp m.ωH) := by
+          (Hy.model ix.1).aimLaw h ix.2 y) (expFactor m.ωH) := by
       rw [Meas.expect_smul, smul_eq_mul, mul_comm]
       rfl
     show termReal m.ζ _ _ * _ = _
