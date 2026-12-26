@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 08:00 UTC)
+## Resume here (26 December 2026, 08:09 UTC)
 
 - **State.** `main` is at merge batch 69 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -21,12 +21,13 @@ Keep this file current: update it whenever the state changes, and push.
   night was sent to the user at 05:48 UTC, with the PDF of the paper draft and the reading list;
   when the user writes, two decisions follow, one at a time in question boxes (publish the section
   without goals in the note; one paper or several). In work, not merged yet: the rule of
-  `notes/proposed-rule.md` with several principals. Two files are written and proved in the main
-  checkout. `Trial/Rules/Principals.lean`: at one choice, one sum of all values, or a lottery
-  between the rules of the single persons; each is singled out by axioms, and both ideas together
-  leave only the rule of one person. `Trial/Rules/PrincipalsSay.lean`: what a person can gain by
-  exaggerating, what everybody is assured of, and a compromise. Next come the worst off first
-  (`PrincipalsWorst.lean`) and all versions in the model of the note. The helper sessions A and B
+  `notes/proposed-rule.md` with several principals. Four files are written and proved in the main
+  checkout (`Trial/Rules/Principals.lean`, `PrincipalsSay.lean`, `PrincipalsWorst.lean`,
+  `PrincipalsRule.lean`): at one choice one sum of all values, the worst off first, or a lottery
+  between the rules of the single persons, each singled out by axioms; what a person can gain by
+  exaggerating and what everybody is assured of; and all of them in the model of the note, with
+  exactly one behaviour and bounds. Next come two more facts for the table of properties, the
+  section of the note (9.3), the registers and the merge as batch 70. The helper sessions A and B
   are idle. After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog"
   starts the main session again; it is to follow the minute of the resets if that moves.
 - **Next, in this order.** (1) The rule of `notes/proposed-rule.md` with several principals, and
