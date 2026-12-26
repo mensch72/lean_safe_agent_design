@@ -5278,9 +5278,10 @@ user's choice among the candidates. Until then a formula appears here only as a 
   `SemiMarkovMetric.lean`). Plays that may never end, and situations that recur: with one axiom
   more, that the values are the limits of those for plays that are cut after more and more steps,
   the theorem holds there too (`endless_iff_unique`, `Trial/Power/Endless*.lean`); the count may be
-  infinite, and long-term power is asked where time runs on. Left: landings with infinitely many
-  values, models that are uncertain among several, and a robot whose rule reads the long-term power
-  of later situations where plays may never end.
+    infinite, and long-term power is asked where time runs on. The note's rule for the robot where
+  situations recur: some policy is consistent with it, and there may be several (`steady_exists`,
+  `EndlessExample.steady_iff`, `Trial/Rules/EndlessRule*.lean`; the note, Section 7.1). Left:
+  landings with infinitely many values, and models that are uncertain among several.
 - 3.13 The pool of candidate axioms (added 25 December 2026, on the user's question; ruling 120).
   Further axioms from the literature on social choice, on time and risk, on freedom of choice and on
   information, stated in Lean (those that add up over humans for players that stand for several

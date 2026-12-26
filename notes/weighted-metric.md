@@ -373,6 +373,44 @@ who live where the sum is taken, (C) those who live where `L` is evaluated, at a
   goals that are sets of states (`smFirstTheoremPWeightedScale`); time weights and `η > 0` on the
   same models (`smFirstTheoremTEv_uncond`, `smFirstTheoremLEv_uncond`).
 
+### 7.1 The robot's rule where situations recur
+
+The rule of the published note is `π(a|s) ∝ 2^(β Q(s,a))`, `Q(s,a) = −(1/η) log₂ E[V_L(s') | s, a]`,
+where `V_L` is computed for what the robot will really do. Where every play ends, exactly one policy
+is consistent with it (`OpenHier.consistent_exactly_one` **[Lean]**; `notes/proposed-rule.md`,
+Section 8). Now let situations recur. A policy gives the robot's law in each situation, however
+often it comes back. The numbers `V_h` and `V_L` that belong to it solve the recursions of Section 1
+(`OpenHier.CountsOn`, `.LowsOn`), and the policy is consistent if the rule computed from them is the
+policy (`.Steady`; `Trial/Rules/EndlessRule.lean`).
+
+Let a play stay in a finite set of situations (`.StaysIn`), and let time go on: each move takes time
+with positive probability, or else it leads to situations of lower rank only (`.TimeRuns`). Then
+**[Lean]**:
+
+* for each policy at most one family of numbers `V_h ≥ 1` solves the recursion (`CountsOn.unique`),
+  and exactly one function `V_L > 0` does so for given `V_h` (`LowsOn.unique`, `lowsOn_exists`).
+  Both depend continuously on the policy (`counts_continuous`, `lows_continuous`);
+* where every play ends, this is the consistent policy that is known already (`Consistent.steady`,
+  `Steady.eq_metric`);
+* if the numbers `V_h` are finite whatever the robot does, some policy is consistent
+  (`steady_exists`, by Brouwer's theorem; finitely many actions of the robot);
+* there may be several. A robot may stay in a room, where the same situation comes back, or leave it
+  for good; outside `V_L = 15`, and staying for ever would give `V_L = 1` **[by hand]**. With `β =
+  2η` and a discount of `13/16` per move, exactly three policies are consistent: it stays with
+  chance `4/5`, `25/26` or `64/65`. In the room `V_L` is then `15/2`, `3` or `15/8`
+  (`EndlessExample.steady_iff`, `.steady_home`). A robot that will leave soon has less reason to
+  stay now;
+* plays that are cut off after `n` moves have an end, so there the rule can be computed from the
+  numbers that are assumed at the cut (`OpenHier.CutRun`). If the numbers have limits as `n` grows,
+  and those of `V_L` are positive, the limit is a consistent policy (`CutRun.limit`). Which one it
+  is may depend on the assumption: in the example any value less than 3 for `V_L` in the room at the
+  cut leads to `15/8`, any value above 3 to `15/2`, and 3 to 3 (`cut_low`, `cut_high`,
+  `cut_middle`).
+
+So where situations recur the note's rule needs one more sentence that tells which consistent policy
+is meant. Open: whether the plays that are cut off always have limits; a condition for exactly one
+consistent policy; and the same questions for the rule of `notes/proposed-rule.md`.
+
 ## 8. What is open
 
 * Infinitely many players, landings with infinitely many values, and models that are uncertain among
@@ -380,7 +418,8 @@ who live where the sum is taken, (C) those who live where `L` is evaluated, at a
   are needed is settled where every play ends (Section 6); whether each of them is still needed if
   the limits of cut plays are asked as well is open, since a rival formula need not have such
   limits.
-* Where plays may never end: a robot whose rule reads the long-term power of later situations.
+* Where situations recur: which of several consistent policies the robot's rule is to mean (Section
+  7.1).
 * Births and deaths, beyond Section 6: the mean, the critical level and the rules (A) and (C) are
   compared, but not characterised by lists of axioms; the powers in the counterexamples are given,
   not computed from goals. On a hierarchy every player counts in every situation and for the same

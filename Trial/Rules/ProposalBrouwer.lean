@@ -19,7 +19,7 @@ to find two solutions of the user's formula in one example.
 
 **For the merging session**: Mathlib has no Brouwer theorem. This file is the only one that imports
 the package `fixed-point-theorems`, which `lake-manifest.json` lists already (it is inherited from
-GameTheory). Only `Trial/Rules/ProposalExampleTwo.lean` imports this one.
+GameTheory). `Trial/Rules/ProposalExampleTwo.lean` and `EndlessRuleExists.lean` import this one.
 
 **Status**: every theorem is proved with the standard axioms only; no `sorry`.
 -/

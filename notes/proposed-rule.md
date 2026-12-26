@@ -398,7 +398,9 @@ the robot (`HierProposal.harmChance_eq_sum`, `Trial/Rules/HierSum.lean`).
 * **[open]** Which version of `r`, `m` and `ρ`, and which strengths: nothing is chosen.
 * **[open]** With the own values: which sentence is to pick one of several solutions. Several
   sentences do (Section 6); none is chosen.
-* **[open]** Several principals or overseers, and plays without an end.
+* **[open]** Several principals or overseers. Situations that recur: for the rule of the published
+  note some policy is consistent there, and there may be several (`notes/weighted-metric.md`,
+  Section 7.1); for the rule of this note the question is open.
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set
