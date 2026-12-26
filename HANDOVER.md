@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 17:46 UTC)
+## Resume here (26 December 2026, 17:58 UTC)
 
 - **State.** `main` is at merge batch 79 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,15 +16,15 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: two helpers on the open statements of `notes/readings.md` and on two further
-  theorems: `versions-d` (the metrics) and `versions-g` (counts that read kinds and durations;
-  births with several kinds of persons and a divisor; a critical power over time). Done, with
-  reports in the private folders `drafts/task-versions-f/` and `drafts/task-versions-e/`:
-  `versions-f` (beliefs, assistance games, hierarchies, continuous models; 14 of its 15 statements,
-  the last one went to `versions-g`) and `versions-e` (rules, responsibility, steerability; all 12).
-  They write in the main checkout, in new files only. The user's ruling 123 (26 December): "only ask
-  me decisions that cause lock ins. remember, we don't settle on any candidates, just characterize
-  them and might recommend some in papers".
+- **Running**: one helper, `versions-g` (counts that read kinds and durations; births with several
+  kinds of persons and a divisor; a critical power over time). Done, with reports in the private
+  folders `drafts/task-versions-d/`, `task-versions-e/` and `task-versions-f/`: `versions-d` (the
+  metrics; 11 of 12 statements in Lean, the last one on paper as planned), `versions-e` (rules,
+  responsibility, steerability; all 12) and `versions-f` (beliefs, assistance games, hierarchies,
+  continuous models; 14 of its 15 statements, the last one went to `versions-g`). They write in the
+  main checkout, in new files only. The user's ruling 123 (26 December): "only ask me decisions that
+  cause lock ins. remember, we don't settle on any candidates, just characterize them and might
+  recommend some in papers".
 - **Next, in this order.** (1) Batch 80: the table of known measures
   (`Trial/GoalFree/KnownMeasures.lean`, `KnownPlans.lean`, `KnownGoals.lean`; Lean,
   `notes/goal-free.md`, Section 17, and the registers are written, not yet merged), births and
@@ -41,13 +41,13 @@ step, is in `HISTORY.md`.
   **follows** from the other five axioms of the list for the metrics of order β on prospects
   (`notes/goal-free.md`, Section 18, asks this). An earlier version of this entry said the opposite;
   the metric named there breaks the axiom "one after the other", because the second plan may depend
-  on the first outcome. Lean in work, in new files only: `Trial/GoalFree/NoLotsBasics.lean` (the
-  list `NoLotAxioms` and one general comparison of two prospects) and `NoLotsNumbers.lean` (single
-  outcomes, choices between outcomes) compile. To come: (a) a bound from above from one lot of equal
-  prospects (a random assignment of outcomes to `N` rooms), (b) a bound from below from another one
-  (a random code book), both up to a constant factor, (c) `n` copies in a row, which remove the
-  factors, (d) from fixed times to all prospects. The axiom on seen lots then holds because the
-  formula has it. (5) The open points of `notes/proposed-rule.md`, Section 10, and of
+  on the first outcome. Lean in work, in new files only, `Trial/GoalFree/NoLots*.lean`:
+  `NoLotsBasics` (the list `NoLotAxioms`, a general comparison of two prospects), `NoLotsNumbers`
+  (single outcomes, choices between outcomes), `NoLotsBelow` (a bound from below by a random code
+  book) and `NoLotsAbove` (a bound from above by a random assignment of outcomes to `N` rooms)
+  compile without errors. To come: `n` copies in a row, which remove the constant factors of the two
+  bounds, and the step from fixed times to all prospects. The axiom on seen lots then holds because
+  the formula has it. (5) The open points of `notes/proposed-rule.md`, Section 10, and of
   `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
