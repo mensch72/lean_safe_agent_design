@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 04:06 UTC)
+## Resume here (26 December 2026, 04:16 UTC)
 
 - **State.** `main` is at merge batch 57 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -20,10 +20,12 @@ Keep this file current: update it whenever the state changes, and push.
 - **Running**, at most three agents at a time. BYH (Opus): the metrics between the two of
   `notes/goal-free.md` (order `β` of the mean after a seen lot) on prospects, in Lean (new files
   `Trial/GoalFree/Prospects{Rows,Family,FamilyAxioms,FamilyList,Net,Slots,Agree}.lean`,
-  `drafts/task-byhand/`). The main session: it compares the short proofs of the paper draft
-  (`drafts/paper-power/`) with the Lean files, and then takes the open question of
-  `notes/proposed-rule.md` which of several solutions of the rule is meant. The user is asleep and
-  said at 23:23 UTC on 25 December: "go on autonomously until morning"; a short message with the
+  `drafts/task-byhand/`). The main session: proved for batch 58 that the proposed rule with the
+  robot's own levels has exactly one solution if one more sentence says which one is meant
+  (`Trial/Rules/ProposalPick.lean`, `ProposalExamplePick.lean`, in the main checkout, not yet
+  merged; note and registers still to be changed); now the robot's rule on hierarchies of models,
+  where the capabilities are computed for the policy that the rule itself yields. The user is asleep
+  and said at 23:23 UTC on 25 December: "go on autonomously until morning"; a short message with the
   results of the night, the newest PDF of the paper draft and the reading list is to be ready then.
   The helper sessions A and B are idle. After a usage limit the container is new: the hourly
   scheduled task "Wave 12 watchdog" starts the main session again; it is to follow the minute of the
