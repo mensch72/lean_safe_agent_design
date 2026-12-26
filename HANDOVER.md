@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 02:15 UTC)
+## Resume here (26 December 2026, 02:36 UTC)
 
 - **State.** `main` is at merge batch 54 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
