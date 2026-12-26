@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 22:57 UTC)
+## Resume here (26 December 2026, 23:10 UTC)
 
 - **State.** `main` is at merge batch 82 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -25,14 +25,13 @@ step, is in `HISTORY.md`.
 - **Next, in this order.** (1) Merge batch 83. The last open statement of `notes/readings.md` is
   proved in the main checkout (`menuAxioms_iff`, `Trial/GoalFree/AllOrders.lean`; seven files
   `Trial/GoalFree/AllOrders*.lean`): the metrics on menus alone with any scale after a seen lot are
-  the capacities of all orders `0 < α < ∞` and, for `α = ∞`, individual power with `ζ = 1` and
-  without a discount. For it two devices of proofs in the library, `HasCount` and `SureForm`, now
-  ask for free choices among sure outcomes only, in the place of all choices; so all that uses them
-  has to be built again. Copies are in the private folder `drafts/task-orders/`. Still to do: that
-  different orders give different metrics, explanations of the arguments, notes, registers, gate.
-  (2) The private site. (3) The private paper draft (93 pages): a short passage on plays without
-  end, and which passages move to an appendix. (4) The open points of `notes/proposed-rule.md`,
-  Section 10, and of `notes/weighted-metric.md`, Section 8.
+  the capacities of all orders `0 < α ≤ ∞`. Notes, registers and the texts of the merge are written
+  there, too; the last full build is almost done, then the gate. (2) The generated files after batch
+  83, then the private site "What the definitions say". (3) Means of a negative order after a seen
+  lot where volumes and delays do matter: by hand the family `lowPower` has one more member at its
+  end; to be checked in Lean. (4) The private paper draft (93 pages): the theorem of batch 83, a
+  short passage on plays without end, and which passages move to an appendix. (5) The open points of
+  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
