@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 13:52 UTC)
+## Resume here (26 December 2026, 14:04 UTC)
 
 - **State.** `main` is at merge batch 76 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -21,18 +21,20 @@ step, is in `HISTORY.md`.
   `drafts/briefs-2026-12-26/`: `common.md`, `versions-A.md` for the power metrics, `versions-B.md`
   for the rules of the robot, `versions-C.md` for aspirations, beliefs, coarse and wrong models).
   They write new files `Versions*.lean` in `Trial/` and keep copies, progress and reports in the
-  private folders `drafts/task-versions-a/`, `-b/`, `-c/`. The main session makes the generated
-  files (dump, `MAP.md`) for batch 76. The user's ruling 123 (26 December): "only ask me decisions
-  that cause lock ins. remember, we don't settle on any candidates, just characterize them and might
-  recommend some in papers".
-- **Next, in this order.** (1) Generated files for batch 76, then the private site with the texts of
-  `notes/readings.md` as a reference that asks for nothing (generator in the private folder
-  `drafts/review/`). (2) When a helper has ended: read its statements against `notes/readings.md`,
-  merge its files as batch 77 (the steps are in the private guide `drafts/merge-tools/README.md`),
-  and bring up to date `notes/readings.md`, `tools/map/kinds.tsv`, `tools/map/topics.toml` and the
-  site. (3) The open points of `notes/proposed-rule.md`, Section 10, and of
-  `notes/weighted-metric.md`, Section 8. (4) The private paper draft: the remaining points of its
-  internal review.
+  private folders `drafts/task-versions-a/`, `-b/`, `-c/`. The main session writes
+  `Trial/Rules/OverseerPlans.lean`, `OverseerPlansExample.lean` and `OverseerPlansRound.lean` (not
+  merged yet): the overseer's capability to prevent a cell is the greatest chance over all
+  strategies of the overseer, in rounds and on hierarchies, with the law that hierarchies need for
+  it. The user's ruling 123 (26 December): "only ask me decisions that cause lock ins. remember, we
+  don't settle on any candidates, just characterize them and might recommend some in papers".
+- **Next, in this order.** (1) When a helper has ended: read its statements against
+  `notes/readings.md`, merge its files as batch 77 (the steps are in the private guide
+  `drafts/merge-tools/README.md`), together with the main session's files
+  `Trial/Rules/OverseerPlans*.lean` and the last explanations of arguments (`args.py` in the private
+  folder `drafts/merge-tools/scratch/`), and bring up to date `notes/readings.md`,
+  `tools/map/kinds.tsv`, `tools/map/topics.toml` and the private site. (2) The open points of
+  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8. (3) The
+  private paper draft: the remaining points of its internal review.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
