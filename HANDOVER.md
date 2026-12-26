@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 08:57 UTC)
+## Resume here (26 December 2026, 09:05 UTC)
 
 - **State.** `main` is at merge batch 71 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -20,21 +20,25 @@ Keep this file current: update it whenever the state changes, and push.
 - **Running**: no agent. The user is back and has sent a review of the state (26 December, 08:42
   UTC). Its four concerns: the definitions that await review are the bottleneck; the trial layer is
   hard to navigate; the README and the generated files lag behind; the pace may cost depth. So the
-  main session has stopped adding new theorems and consolidates: README corrected; a fresh dump made
-  (1,287 modules, 25,657 declarations); 53 main theorems chosen and the 673 trial definitions
-  counted on which their statements depend (3,442 lines without comments); 663 of 953 trial modules
-  are used by no main theorem. The audit of the texts of batches 60 to 71 is finished: five wrong
-  passages, corrected in the notes with this push, in headers and docstrings with batch 72; no Lean
-  statement is affected.
-- **Next, in this order.** (1) A review page for the user, private, with one card per definition in
-  reading order, starting with the published metric (package 1: 127 definitions); its answers are
-  kept in the page's database. (2) Batch 72: explanations of all arguments of the definitions to be
-  reviewed (871 were missing, 72 are written), and the audit's docstrings (12 files of
-  `Trial/Rules/`); both lie uncommitted in the main checkout. (3) `summary.md` of the browser and
-  the counts of `check_argdocs.py` from the new dump; `notes/review-queue.md`; a map of `Trial/`,
-  with superseded and unused modules marked. (4) The user's review of the definitions. (5) Only then
-  new theorems: a level for the present goal that is handed on from choice to choice
-  (`notes/proposed-rule.md`, Section 4, "Well enough"), and the open points of that note.
+  main session has stopped adding new theorems and consolidates. Done: README corrected; a fresh
+  dump (1,287 modules, 25,657 declarations); the audit of the texts of batches 60 to 71 applied to
+  the notes; a private review page for the user on the first package (the published metric, by
+  axioms that name no goal: 123 definitions put into 30 decisions, each with the other possible
+  reading; https://claude.ai/artifact/Hxeh4Cosk2M4dEy4gEyZsS, slug
+  `89575a83-b169-4524-b3ab-f6eb5c5ced9d`). The answers are documents `reviews/p1-<card>` in the
+  page's database (`verdict` is `ok` or `no`, with a `comment`); read them with the tool `db_list`.
+  The generator is in the private `drafts/review/`.
+- **Next, in this order.** (1) Read the user's answers on the review page; an objection reopens the
+  definition. (2) Batch 72: explanations of all arguments of the definitions to be reviewed (871
+  were missing, 72 are written), and the audit's docstrings (12 files of `Trial/Rules/`); both lie
+  uncommitted in the main checkout. (3) `summary.md` of the browser and the counts of
+  `check_argdocs.py` from the new dump; a map of `Trial/`, with superseded and unused modules marked
+  (663 of 953 modules are used by none of the 53 main theorems). (4) Review pages for the next
+  packages: the same metric with goals; situations and Klyubin's empowerment; the note's rule; the
+  proposed rule in rounds and on hierarchies. (5) Definitions that the user has approved move from
+  `Trial/` to the library, with their proofs. (6) Only then new theorems: a level for the present
+  goal that is handed on from choice to choice (`notes/proposed-rule.md`, Section 4, "Well enough"),
+  and the open points of that note.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
