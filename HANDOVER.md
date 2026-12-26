@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 12:10 UTC)
+## Resume here (26 December 2026, 12:29 UTC)
 
 - **State.** `main` is at merge batch 74 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -15,26 +15,27 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session reviews them against their sources and moves what the main
   theorems need to the library. `Trial/MAP.md` says which module holds what and which definitions
   the 58 main theorems rest on.
-- **Running**: (a) Three agents find out, for each of the 170 entries on the definitions behind the
-  main theorems, whether the version that could also be meant exists in Lean (brief and results in
-  the scratch folder `readings/`; letters A to C); the result becomes a public note. (b) Batch 75 is
-  prepared by scripts in the scratch folder `split/`: `pre75.py`, `clean.py`, `hand75.py` (remarks
-  "for review", "trial" and "no sorry" leave the headers; ruling 123) `move.py` (what the main
-  theorems rest on moves to the library as whole files: 353 of 949 trial files, 159,000 of 367,000
-  lines; no file is cut, no name changes) and `map75.py` (a map of the whole repository; a trial run
-  on a copy fits the layers of plan Section 7.3 but for three imports, which `pre75.py` repairs).
-  The user's ruling 123 (26 December): "only ask me decisions that cause lock ins. remember, we
-  don't settle on any candidates, just characterize them and might recommend some in papers". No new
-  theorems until the consolidation after the user's review of the state (08:42 UTC) is through.
-- **Next, in this order.** (1) New dump, map and checks after batch 74. (2) Batch 75: the scripts in
-  the order `pre75.py`, `clean.py`, `hand75.py`, `move.py`, `map75.py` with the new dump, full
-  build, layers in `scripts/check_sources.py` and in plan Section 7.3, a map of the whole repository
-  instead of `Trial/MAP.md`, README. (3) The public note with the meanings, the other versions and
-  whether they exist. (4) The private review site with the new names, as a reference that asks for
-  nothing. (5) The paths in the index of the paper draft (private). (6) Then new theorems again:
-  versions named in (3) that do not exist yet and make sense (ruling 112); a level for the present
-  goal that is handed on from choice to choice (`notes/proposed-rule.md`, Section 4, "Well enough");
-  the open points of that note.
+- **Running**: (a) Batch 75 is applied in the main checkout, uncommitted, by `all75.sh` and
+  `fiximports.py` (scratch folder `split/`; copies in the private folder
+  `drafts/merge-tools/split/`): what the 58 main theorems rest on, 348 files, moves from `Trial/` to
+  `SafeAgents/` as whole files, with layers, `notes/readings.md`, README, plan and registers. Its
+  full build runs (`build-75b.log` in the scratch folder; start it from inside the repository,
+  `leanslot lake -d <repository> build SafeAgents Audit.Sketch`); 15 files that had an import only
+  through a file that stays behind have got it directly. After the build: `rm /tmp/w12-nosync`,
+  `mk75.py`, `mkho.py 75`, `presync`, `w12assemble`, `w12chain 75`. (b) The private review site has
+  a new version that asks for nothing (`rev2/ref.py` in the scratch folder), to be put in place
+  after batch 75; the index of the private paper draft has the new places already. The user's ruling
+  123 (26 December): "only ask me decisions that cause lock ins. remember, we don't settle on any
+  candidates, just characterize them and might recommend some in papers". No new theorems until the
+  consolidation after the user's review of the state (08:42 UTC) is through.
+- **Next, in this order.** (1) Merge batch 75; new dump; `map.py` writes `MAP.md` for the library
+  and the trial; checks; this file names `MAP.md` (`hd75.py`). (2) The private site with the new
+  names and paths, as a reference that asks for nothing. (3) Then new theorems again. Three rounds
+  with a brief each on versions that `notes/readings.md` calls open and that make sense (ruling 112;
+  private folder `drafts/briefs-2026-12-26/`: the power metrics; the rules of the robot; minds,
+  aspirations, coarse and wrong models); and helping well enough: a level for the present goal that
+  is promised and handed on after luck (`notes/proposed-rule.md`, Section 4, "Well enough"; design
+  in the private folder `drafts/task-satisficing/`).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
