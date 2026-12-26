@@ -1,7 +1,7 @@
 import Trial.GoalFree.ProspectsFamily
 
 /-!
-# The sums of the metrics between empowerment and individual power (trial, for review)
+# The sums of the metrics between Klyubin's empowerment and individual power (trial, for review)
 
 `ProspectsFamily.lean` has for each order `β` between 0 and 1 a metric on prospects, where delays
 are random and plans may fail. This file shows how its sums `Prospect.bestSum` behave for two

@@ -20,22 +20,26 @@ units of assistance more. Let `n` be the greatest number of actions in a menu, a
 * **`le_endMean_add`**: if a function falls on average by at most `ℓ(s,a)` with a move, and not at a
   hand-over, then over the whole play it falls on average by at most the expected sum of `ℓ`.
 * **`HierProposal.play_cost`**: the expected sum of all weighted losses is at most `k(s)·C`.
-* **`HierProposal.play_all`**: the weighted shortfalls of the present goal, the fall of long-term
-  power until the edge, the rises of what the overseer cannot prevent at the moves, and the
-  avoidable part of the chance of harm are together at most `k(s)·C`.
+* **`HierProposal.play_all`**: let the reference be at least the present level `L(s)`, the cap at
+  most the present value `M(s)` of what the overseer cannot prevent, and let the contribution to
+  harm be the first reading. Then the weighted shortfalls of the present goal, the fall of long-term
+  power until the edge, the expected changes of `M` at the moves (a fall counts with a minus sign),
+  and the avoidable part of the chance of harm are together at most `k(s)·C`.
 * **`HierProposal.play_power`**, **`HierProposal.play_harm`**: so the level `L` falls by at most
   `k(s)·C/b_L` on average until the edge, and the chance of harm is at most `k(s)·C/b_R` above the
   least one that the robot could reach.
 * **`HierProposal.play_cost_of`**: if no action keeps everything, compare with any plan that picks
-  one action in each situation: the losses are at most those of the picked actions plus `k(s)·C`.
+  one action in each situation: the losses are at most those of the picked actions, in the
+  situations that the robot comes to, plus `k(s)·C`. Here `U` bounds the assistance that a picked
+  action forgoes.
 
 Two things differ from rounds. **Long-term power**: the rule reads `Q_r(s,a)`, the level that
 belongs to the mean of `V_L` after the action. It is at most the mean of the level `L`
 (`Q_le_after`), and at a hand-over the mean of `L` is at least the present value (`L_hand_le`), both
 by Jensen's inequality. So the bound on the losses that the rule reads is also one on the fall of
 `L` itself. **What the overseer cannot prevent**: at a hand-over whose result is random its mean can
-rise, and the robot has no part in this. So here only the rises at the moves are added up; the whole
-rise is bounded if no hand-over raises the mean (`HierProposal.play_steer`).
+rise, and the robot has no part in this. So here only the changes at the moves are added up; the
+whole rise is bounded if no hand-over raises the mean (`HierProposal.play_steer`).
 
 **Status**: every theorem is proved in Lean, with the standard axioms only. Definitions for review:
 `endMean`, `playSum`, `Choices`, `KeepsAll`.
@@ -757,8 +761,8 @@ theorem play_cost [Fintype H] (hD : D.Ok) (hS : D.hier.Sound) {b : Strengths} (h
       obtain ⟨a, ha⟩ := h s hs
       exact cost_le hα hR hp hs ha) s
 
-/-- **The avoidable part of the chance of harm** is the expected sum of the contributions of the
-first reading: over the whole play, the chance of harm under the policy exceeds the least chance
+/-- **The avoidable part of the chance of harm** is at most the expected sum of the contributions of
+the first reading: over the whole play, the chance of harm under the policy exceeds the least chance
 that the robot could reach by at most this sum.
 
 * `hD`, `hS`: the laws of the data and the signs of the metric
@@ -798,7 +802,8 @@ of one budget.
 * `s`: the situation
 
 The result: `b_G·E Σ (y − G)⁺ + β·(L(s) − E L_end) + b_S·E Σ (E M(s') − M) + b_R·(P(harm) − V(s))`
-is at most `k(s)·(α·U + log n)`. The second sum adds up the expected rises at the moves. -/
+is at most `k(s)·(α·U + log n)`. The second sum adds up the expected changes at the moves; a fall
+counts with a minus sign. By hand, from `play_cost`: the bound also holds if only rises count. -/
 theorem play_all [Fintype H] [Nonempty H] (hD : D.Ok) (hS : D.hier.Sound) (hη : 0 < D.hier.par.η)
     {b : Strengths} (hα : 0 ≤ b.alpha) (hs' : 0 ≤ b.steer) (hR : 0 ≤ b.harm)
     {β : ℝ} (hβ0 : 0 ≤ β) (hβ : ∀ x, β ≤ b.power x) {κ : ℕ} {ε : ℝ}
@@ -950,8 +955,9 @@ theorem play_harm [Fintype H] (hD : D.Ok) (hS : D.hier.Sound) {b : Strengths} (h
   linarith
 
 /-- **What the overseer cannot prevent, over a whole play**: if no hand-over raises it on average,
-its mean at the end exceeds the present value by at most the expected sum of its rises at the
-moves. A hand-over whose result is sure never raises it (`unprevented_hand_sure`).
+its mean at the end exceeds the present value by at most the expected sum of its changes at the
+moves, where a fall counts with a minus sign. A hand-over whose result is sure never raises it
+(`unprevented_hand_sure`).
 
 * `hD`, `hS`: the laws of the data and the signs of the metric
 * `κ`, `ε`: the exponent and the floor in what the overseer cannot prevent

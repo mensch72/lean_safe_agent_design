@@ -3,7 +3,7 @@ import Trial.GoalFree.ProspectsBits
 import Trial.GoalFree.Family
 
 /-!
-# The metrics between empowerment and individual power, for random times (trial, for review)
+# Metrics between Klyubin's empowerment and individual power, for random times (trial, for review)
 
 `Between.lean` has for each order `β` between 0 and 1 a metric on situations, where each outcome
 comes after one fixed delay and each plan brings exactly one outcome. This file has the metric for
@@ -107,7 +107,8 @@ noncomputable def bestSum (α z s : ℝ) (S : Prospect) : ℝ :=
 
 end Prospect
 
-/-- **The metric of order `β` between empowerment and individual power, for prospects**, in bits.
+/-- **The metric of order `β` between Klyubin's empowerment and individual power, for prospects**,
+in bits.
 
 * `β`: the order of the mean after a seen lot, meant to lie between 0 and 1
 * `ζ`, `r`: the exponent of the chances and the rate of time, as in `power ζ r`

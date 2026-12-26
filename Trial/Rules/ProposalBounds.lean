@@ -18,9 +18,11 @@ contributes nothing to harm, and no other action gives more than `U` units of as
 * `play_cost`: over `k` choices it is at most `k·C`.
 * `cost_le_of` needs no action that keeps everything: the expected cost is at most the cost of any
   fixed action plus `C`. `play_cost_of` in the next file says this for a whole play.
-* **`play_all`**: one inequality for the whole play. The weighted shortfalls of the present goal,
-  the fall of long-term power, the rise of what the overseer cannot prevent, and the avoidable part
-  of the probability of harm are, together, at most `k·C`.
+* **`play_all`**: one inequality for the whole play. Let `r(s) ≥ L(s)` and `m(s) ≤ M(s)`, let `b_L`
+  be one number, let the contribution to harm be the first reading, and let every play end after at
+  most `k` choices. Then the weighted shortfalls of the present goal, the fall of long-term power,
+  the rise of what the overseer cannot prevent, and the avoidable part of the probability of harm
+  are, together, at most `k·C`.
 
 What each part alone satisfies is in `Trial/Rules/ProposalBoundsParts.lean`.
 

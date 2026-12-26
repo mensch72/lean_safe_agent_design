@@ -786,6 +786,9 @@ import Trial.Rules.ProposalExampleTwo
 import Trial.Rules.ProposalExists
 import Trial.Rules.ProposalHarm
 import Trial.Rules.ProposalHarmLate
+import Trial.Rules.ProposalKnown
+import Trial.Rules.ProposalKnownDegree
+import Trial.Rules.ProposalKnownRule
 import Trial.Rules.ProposalLocal
 import Trial.Rules.ProposalOneChoice
 import Trial.Rules.ProposalPick

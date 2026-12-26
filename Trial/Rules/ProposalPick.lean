@@ -17,7 +17,8 @@ other order; `Pick.powerLeast` takes the least long-term power first.
 
 **`picked_exactly_one`**: in a model with finitely many states and robot actions, exactly one
 behaviour follows the rule and is picked in this way, if the two numbers together determine `r` and
-`m`. The levels may read the present choice and later ones, and have to be continuous.
+`m`. The levels may read the present choice and later ones, and have to be continuous. The strength
+`b_L` has to be a continuous function of `r`.
 **`own_picked_exactly_one`** says this for the user's formula with the project's measures.
 
 **The proof.** Given the later choices, the solutions at a state form a compact set that is not

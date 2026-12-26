@@ -31,7 +31,9 @@ published note. In every situation where the robot chooses,
   the same later choices, it has the greatest `L(s)`, and among those the least `M(s)`.
 
 The states, the models and the chains of models may be infinitely many. The menus, the lists of
-waypoints and the laws of the moves are finite.
+waypoints and the laws of the moves are finite. For **`own_picked`** the robot has finitely many
+actions in all, there is at least one human, the floor `ε` in `M` is positive, and `b_L` is a
+continuous function of `r`.
 
 **Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
@@ -96,7 +98,9 @@ namespace HierProposal
 variable (D : HierProposal H A Ar B Γ Θ ι St)
 
 /-- **The laws of the data**: every move leads to later situations, and the waypoints that the
-principal aims at are waypoints of the metric.
+principal aims at are waypoints of the metric. Two things that are asked in rounds (`Proposal.Ok`)
+are not asked here, since no theorem needs them: that the belief is a probability, and that the laws
+of the types, weighted with it, give the law of the model.
 
 * `D`: the data
 
@@ -179,7 +183,8 @@ the robot follows its policy.
 * `p`: the policy
 * the last argument: the situation
 
-The result is a number: 1 where the goal is attained, 0 at the edge otherwise, and before that the
+The result is a number. Where a hand-over is due it is the mean over the next situation, and `met`
+is not read. Else it is 1 where the goal is attained, 0 at the edge otherwise, and before that the
 mean over the robot's action of the chance of the next waypoint times the chance from there. -/
 noncomputable def attain (γ : Γ) (p : Sit ι St → Ar → ℝ) : Sit ι St → ℝ :=
   D.hier.back (fun s => if D.met γ s then 1 else 0) (fun q s v => if D.met γ s then 1 else

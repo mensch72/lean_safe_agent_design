@@ -14,7 +14,8 @@ the robot for the harm in **variant 2** of the library, `Rb_quwods`: the caused 
 minimax likelihood. It holds for every information model that never confuses two different
 information sets (`KeepsLabels`), for example for the two models of the library.
 
-The other variants measure something else here. Two small examples **[by hand]**.
+The variants 1, 3 and 4 are the sums of other readings here
+(`Trial/Rules/ProposalKnownDegree.lean`). Two small examples **[by hand]**.
 
 * The robot leaves a door open or shuts it, and harm occurs if it is open and a person walks
   through. Then leaving it open has the contribution 1 in the variants 2, 3 and 4, but 0 in variant
@@ -365,26 +366,23 @@ theorem dmu_at (hD : D.Ok) (hC : D.May could) (hG : ∀ s, ag (.inl s) ∈ G)
 
 /-! ### The sum over a play -/
 
-/-- **The sum of the contributions to harm over a play is a degree of responsibility**, also if the
-humans' behaviour is not known. At every node of the tree in which the humans decide, the sum of the
-contributions of the third reading along the way is the backward degree of responsibility of the
-robot for the harm in variant 2 of the library, the caused increase in the minimax likelihood.
+/-- **A sum over the robot's choices.** Let a number `Δ` for the steps of the tree be `g(s,a)` where
+the robot chooses `a` at `s`. Then its sum along the way to a node, over the decisions of the robot,
+is the sum of `g` over the robot's choices.
 
 * `hD`, `hC`: the laws of the data and of the list of what the humans may do
-* `ag`, `G`, `hG`, `hP`: the owners of the information sets, and a group that owns those of the
-  robot and none of the humans; for example the robot alone
-* `IM`, `hIM`: an information model that keeps the information sets apart
-* `N`, `s`, `hN`: a bound of the number of rounds that is at least the rank of the start state
-* `π`: a policy; it is not read
-* `p`: the way from the start to the node
+* `hG`, `hP`: the group owns the decisions of the robot and none of the humans
+* `hT`: the tree is one of the play
+* `Δ`, `g`, `h`: the two numbers, and that they agree at every choice of the robot
+* `p`: the node
 
 The result is an equation. -/
-theorem worst_degree_eq_sum (hD : D.Ok) (hC : D.May could) (hG : ∀ s, ag (.inl s) ∈ G)
-    (hP : ∀ s, ag (.inr s) ∉ G) (hIM : KeepsLabels IM) {N : ℕ} {s : St}
-    (hN : D.model.rank s ≤ N) (π : St → FinDist ℝ Ar) (p : Path (D.peopleTree could N s)) :
-    Rb_quwods IM ag G D.harmEvent (D.peopleTree could N s) p =
-      ((D.moves could p).map fun c => D.harmWorst could π c.1 c.2).sum := by
-  have hT := ofPeople_tree (could := could) hD hN
+theorem pathSum_moves (hD : D.Ok) (hC : D.May could) (hG : ∀ s, ag (.inl s) ∈ G)
+    (hP : ∀ s, ag (.inr s) ∉ G) (hT : OfPeople D could T) {Δ : (q : Path T) → Step q.subtree → ℝ}
+    {g : St → Ar → ℝ} (h : ∀ (q : Path T) (st : Step q.subtree) (s : St)
+      (i : (D.peopleSig could).Act (.inl s)) (a : Ar), IsMove D could st s i a → Δ q st = g s a)
+    (p : Path T) :
+    pathSum ag G T Δ p = ((D.moves could p).map fun c => g c.1 c.2).sum := by
   refine sum_filterMap p.prefixes fun x _ => ?_
   rcases (people_cases hD hC (hT.subtree hD hC x.1) x.2).2 with ⟨h1, hl⟩ | ⟨s', i, a, hc⟩
   · have h2 : x.1.subtree.isGdec ag G = false := by
@@ -410,7 +408,29 @@ theorem worst_degree_eq_sum (hD : D.Ok) (hC : D.May could) (hG : ∀ s, ag (.inl
       rw [hc.get]
       rfl
     rw [isGdec_of_label hc.label (hG s'), h1]
-    exact dmu_at hD hC hG hP hT hIM π hc
+    exact h x.1 x.2 s' i a hc
+
+/-- **The sum of the contributions to harm over a play is a degree of responsibility**, also if the
+humans' behaviour is not known. At every node of the tree in which the humans decide, the sum of the
+contributions of the third reading along the way is the backward degree of responsibility of the
+robot for the harm in variant 2 of the library, the caused increase in the minimax likelihood.
+
+* `hD`, `hC`: the laws of the data and of the list of what the humans may do
+* `ag`, `G`, `hG`, `hP`: the owners of the information sets, and a group that owns those of the
+  robot and none of the humans; for example the robot alone
+* `IM`, `hIM`: an information model that keeps the information sets apart
+* `N`, `s`, `hN`: a bound of the number of rounds that is at least the rank of the start state
+* `π`: a policy; it is not read
+* `p`: the way from the start to the node
+
+The result is an equation. -/
+theorem worst_degree_eq_sum (hD : D.Ok) (hC : D.May could) (hG : ∀ s, ag (.inl s) ∈ G)
+    (hP : ∀ s, ag (.inr s) ∉ G) (hIM : KeepsLabels IM) {N : ℕ} {s : St}
+    (hN : D.model.rank s ≤ N) (π : St → FinDist ℝ Ar) (p : Path (D.peopleTree could N s)) :
+    Rb_quwods IM ag G D.harmEvent (D.peopleTree could N s) p =
+      ((D.moves could p).map fun c => D.harmWorst could π c.1 c.2).sum := by
+  have hT := ofPeople_tree (could := could) hD hN
+  exact pathSum_moves hD hC hG hP hT (fun _ _ _ _ _ hc => dmu_at hD hC hG hP hT hIM π hc) p
 
 end Proposal
 

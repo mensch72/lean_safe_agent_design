@@ -17,7 +17,9 @@ the situations of a hierarchy of models, which are infinitely many.
   in it, some behaviour follows the rule, and there can be several. A list of numbers (`crit`) says
   which one is meant: at every state, among the choices that solve the rule there with the same
   later choices, the first number is to be as great as possible, then the second, and so on. Exactly
-  one behaviour is picked in this way, if the numbers and the later choices determine the scores.
+  one behaviour is picked in this way, if there are finitely many actions in all, the numbers read
+  the present choice and later ones and are continuous in the present one, and the numbers and the
+  later choices determine the scores. The first theorem needs finite menus only.
 
 **The proof** goes from the states of low rank to those of higher rank. At one state only the law on
 the menu is unknown, so Brouwer's theorem is needed in finite dimension only, also if there are

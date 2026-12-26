@@ -26,6 +26,10 @@ models, with the quantities of the published note (`Trial/Rules/HierRule.lean`).
   present choice. **`moveRule_picked`**: some policy follows it, and exactly one has in every
   situation the greatest `P(s)` among those with the same later choices.
 
+**`limited_picked`** and **`moveRule_picked`** ask for finitely many actions of the robot in all,
+the other theorems for finite menus only. **`limited_picked`** also asks that the weight of the
+first penalty is a continuous function of the reference.
+
 **Status**: definitions for review; every theorem is proved in Lean, with the standard axioms only.
 -/
 

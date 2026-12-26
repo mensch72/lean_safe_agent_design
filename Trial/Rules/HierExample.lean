@@ -5,9 +5,9 @@ import Trial.Rules.HierProposal
 
 A coarse model has one move, and a finer model describes it. In the finer model the robot takes a
 long way or a short one. The short way takes no time. The long way takes the time `log 2`, so with
-the rates 1 half of a value is left when it ends. The human can aim at the end of the long way, and
-many goals can be reached from there. So the human is more powerful now if the robot is more likely
-to take the long way.
+the rates 1 half of a value is left when it ends. The human's only waypoint is the end of the long
+way, and many goals can be reached from there. So the human is more powerful now if the robot is
+more likely to take the long way.
 
 **The variant that counts how long an action lasts can have several solutions**
 (`OpenHier.moveRule`). While the robot is on the long way, the present power of the human counts. If
