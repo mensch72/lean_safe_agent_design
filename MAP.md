@@ -129,8 +129,8 @@ Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints?
 
 * [`timeCount_iff`](SafeAgents/Power/RandCountIff.lean#L506): The axioms on the count characterise the count of the note, for any law of the time of arrival.
 * [`countAxioms_iff`](SafeAgents/Power/WholeCountIff.lean#L178): The axioms (V0) to (V6) characterise the note's count (main theorem of the count).
-* [`ownNumbers_iff`](Trial/Power/VersionsOwnNumbers.lean#L170): Own numbers in each situation: "a goal is a path" holds along all steps if and only if the numbers are the same in all situations that are connected by plays, forwards or backwards.
-* [`timeCountRest_iff`](Trial/Power/VersionsDeadlineIff.lean#L358): Without the axiom that some wait is not fatal there is one further kind of count: the one in which only what comes at once counts.
+* [`ownNumbers_iff`](Trial/Power/VersionsOwnNumbers.lean#L178): Own numbers in each situation: "a goal is a path" holds along all steps if and only if the numbers are the same in all situations that are connected by plays, forwards or backwards.
+* [`timeCountRest_iff`](Trial/Power/VersionsDeadlineIff.lean#L383): Without the axiom that some wait is not fatal there is one further kind of count: the one in which only what comes at once counts.
 * **Read first**: `RandCount` and `RandCountIff` first: the time of arrival may have any law. The files `WholeCount…` treat sure durations, the special case; `WholeCountIndep`, `…Rivals`, `RandNeeded…` show which axioms are needed.
 * Notes: [`weighted-metric`](notes/weighted-metric.md).
 
@@ -184,9 +184,9 @@ Which axioms force the aggregate over people with their numbers, and the discoun
 
 * [`WholeAgg.aggHierAxioms_iff`](SafeAgents/Power/WholeAggHier.lean#L254): The axioms characterise the note's level P on hierarchies: an aggregate power meets the axioms if and only if there is one `ξ > 0` such that on every hierarchy with at least one player and positive numbers of humans, for every level I of at least 0, `P(s) = −(1/ξ) log₂ ∑_h ω_h 2^(−ξ I_h(s))`.
 * [`WholeLow.lowRand_iff`](SafeAgents/Power/RandLow.lean#L182): The characterisation, for one move with random times: a rule meets (L1) to (L4), (L5′), (L6) and (L7) if and only if, on every law of a move, it is `L = −(1/η) log₂ E[κ (1 − e^(−ω D)) 2^(−η P) + e^(−ω D) 2^(−η L′)]` for some `η, κ, ω > 0`, where the durations may have any law.
-* [`WholeLow.lowAxiomsFree_iff`](Trial/Power/VersionsNoCompensation.lean#L314): Long-term power without the axiom against compensation: a rule meets (L1) to (L5) if and only if it is the formula with some real exponent, positive, negative or 0, and some discount.
-* [`WholeLow.isWeakEquiv_iff`](Trial/Power/VersionsWeakMono.lean#L293): The weak certainty equivalents: with "a better possible end is never worse", chance is summed up by the plain mean or an exponential mean, by the worst end, or by the best end, and by nothing else.
-* [`WholeLow.endAxioms_iff`](Trial/Power/VersionsEndWeight.lean#L198): Reading the power at the end leaves the rules of the note, and nothing else.
+* [`WholeLow.lowAxiomsFree_iff`](Trial/Power/VersionsNoCompensation.lean#L327): Long-term power without the axiom against compensation: a rule meets (L1) to (L5) if and only if it is the formula with some real exponent, positive, negative or 0, and some discount.
+* [`WholeLow.isWeakEquiv_iff`](Trial/Power/VersionsWeakMono.lean#L304): The weak certainty equivalents: with "a better possible end is never worse", chance is summed up by the plain mean or an exponential mean, by the worst end, or by the best end, and by nothing else.
+* [`WholeLow.endAxioms_iff`](Trial/Power/VersionsEndWeight.lean#L200): Reading the power at the end leaves the rules of the note, and nothing else.
 * **Read first**: `WholeAggRule` and `WholeLowRule` state the axioms; `RandLow` admits random durations. `WholeLowTop…` admits the value `∞` at the edge.
 * Notes: [`weighted-metric`](notes/weighted-metric.md).
 
@@ -288,7 +288,7 @@ What is the metric where situations can recur?
 Who is counted if people are born or die, and does it matter which human lives which life?
 
 * [`Births.numbers_iff`](Trial/Power/BirthsNumbers.lean#L319): Births and deaths decide only by which number the sum is divided.
-* [`Births.mean_iff`](Trial/Power/BirthsNumbersLists.lean#L246): The list for the mean: the common axioms (P1), (P3), (P4), (P2) for equal numbers; and, on groups of different sizes, that equals have their power as the value.
+* [`Births.mean_iff`](Trial/Power/BirthsNumbersLists.lean#L250): The list for the mean: the common axioms (P1), (P3), (P4), (P2) for equal numbers; and, on groups of different sizes, that equals have their power as the value.
 * [`Births.critical_iff`](Trial/Power/BirthsCritical.lean#L359): The versions with a critical level, by axioms.
 * [`Births.whole_all_iff`](Trial/Power/BirthsWholeLists.lean#L132): Only what can still come about matters, an earlier death of somebody who lives now changes nothing now, and the metric's own values suffice: exactly the metric that counts everybody at all times.
 * [`Births.whole_there_iff`](Trial/Power/BirthsWholeLists.lean#L167): Only what can still come about matters, who lives in no situation from now on does not count, and the metric's own values suffice: exactly the metric that counts those who live where the powers are added up.
@@ -470,8 +470,8 @@ Do the characterisations hold where outcomes come at random times or not at all?
 
 * [`GoalFree.prospectAxioms_existsUnique`](SafeAgents/GoalFree/ProspectsUnique.lean#L407): The characterisation, for exactly one pair of numbers.
 * [`GoalFree.prospectOptionAxioms_existsUnique`](Trial/GoalFree/ProspectsFamilyIff.lean#L210): The characterisation, for exactly one triple of numbers.
-* [`GoalFree.prospectShared_iff_single`](Trial/GoalFree/VersionsSinglePlansRandom.lean#L332): The four shared axioms with lots and with single plans say the same.
-* [`GoalFree.laterFactor_iff`](Trial/GoalFree/VersionsHandOver.lean#L132): With a factor other than 1 only constants are left.
+* [`GoalFree.prospectShared_iff_single`](Trial/GoalFree/VersionsSinglePlansRandom.lean#L336): The four shared axioms with lots and with single plans say the same.
+* [`GoalFree.laterFactor_iff`](Trial/GoalFree/VersionsHandOver.lean#L135): With a factor other than 1 only constants are left.
 * **Read first**: `Prospects` contains the situations with sure delays as a special case; `ProspectsUnique` has the characterisation, `ProspectsFamily…` the one of the whole family.
 * Notes: [`goal-free`](notes/goal-free.md).
 
@@ -896,9 +896,9 @@ What does the rule become with several harms, principals or overseers, and what 
 Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck?
 
 * [`Constrained.Proposal.best_kept`](Trial/Rules/PromiseBest.lean#L393): The rule gives a fraction of the best chance, up to a known loss.
-* [`Constrained.fraction_iff_own`](Trial/Rules/PromiseLuck.lean#L651): The same fraction, first characterisation.
-* [`Constrained.level_iff`](Trial/Rules/PromiseLuckLevel.lean#L190): The same level wherever it is possible, characterised.
-* [`Constrained.loss_iff`](Trial/Rules/PromiseLuckLevel.lean#L406): The same shortfall wherever something is promised, characterised.
+* [`Constrained.fraction_iff_own`](Trial/Rules/PromiseLuck.lean#L661): The same fraction, first characterisation.
+* [`Constrained.level_iff`](Trial/Rules/PromiseLuckLevel.lean#L191): The same level wherever it is possible, characterised.
+* [`Constrained.loss_iff`](Trial/Rules/PromiseLuckLevel.lean#L407): The same shortfall wherever something is promised, characterised.
 * **Read first**: `Promise`, `PromiseBest`, `PromiseLuck`, `PromiseLuckLevel`; on a hierarchy `HierPromise`, in the next topic.
 * Notes: [`proposed-rule`](notes/proposed-rule.md).
 
@@ -917,7 +917,7 @@ The note's rule and the proposed rule on a hierarchy of models: does exactly one
 * **Main theorem** [`HierProposal.obeys_exactly_one`](SafeAgents/Rules/HierProposal.lean#L568): Exactly one policy obeys the proposed rule on a hierarchy of models, if the reference and the cap read later choices only.
 * **Main theorem** [`HierProposal.play_all`](SafeAgents/Rules/HierPlay.lean#L872): One budget for a whole play on a hierarchy of models.
 * **Main theorem** [`OpenHier.worst_degree`](SafeAgents/Rules/HierDegree.lean#L534): Variant 2, minimax likelihood: at every node of the tree the sum of the contributions by what the robot can still promise, over its choices on the way, is the backward degree of responsibility of the robot for the harm in variant 2 of the library.
-* [`HierProposal.canPrevent_isGreatest`](Trial/Rules/OverseerPlans.lean#L362): The overseer's capability is the greatest chance to prevent the cell, over all behaviours that do not see the robot's present action.
+* [`HierProposal.canPrevent_isGreatest`](Trial/Rules/OverseerPlans.lean#L364): The overseer's capability is the greatest chance to prevent the cell, over all behaviours that do not see the robot's present action.
 * [`HierProposal.habits_end`](Trial/Rules/VersionsHabitRules.lean#L170): On a hierarchy, the proposed rule applied again and again leads from any habits to the one policy that obeys it, if the reference and the cap read later choices only.
 * **Read first**: `HierBack` (values computed backwards), `HierRule` (the note's rule), `HierProposal` (the proposed rule), `HierPlay` (a whole play), `HierDegree` (degrees of responsibility). `HierRounds` reads a hierarchy as a model in rounds, so results on rounds can be used.
 * Notes: [`proposed-rule`](notes/proposed-rule.md), [`weighted-metric`](notes/weighted-metric.md).
@@ -1960,7 +1960,7 @@ Which bounds does a coarse model give, and what happens to them if a part is ref
 
 How far is a model with time steps from one with waits of any law?
 
-* **Main theorem** [`Discretise.waitValue_roundUp_mem`](SafeAgents/Levels/DiscreteModel.lean#L181): A whole model in discretised time, for every law of the waits: every wait is rounded up to the grid with the step `δ`.
+* **Main theorem** [`Discretise.waitValue_roundUp_mem`](SafeAgents/Levels/DiscreteModel.lean#L183): A whole model in discretised time, for every law of the waits: every wait is rounded up to the grid with the step `δ`.
 * [`Discretise.waitValue_roundNear_mem`](Trial/Levels/VersionsRounding.lean#L240): A whole model with each wait rounded to the nearest multiple of the step, for every law of the waits: the value changes at most by the factor `e^(n ω δ/2)` up or down.
 * **Read first**: `DiscreteWait`, `DiscreteModel`; `DiscreteClocks` for several clocks.
 * Notes: [`error-bounds`](notes/error-bounds.md).
@@ -2050,7 +2050,7 @@ Do the finite definitions agree with those by measures, and how far is a model t
 
 * **Main theorem** [`agreement`](SafeAgents/Measurable/Agree.lean#L349): The theorem of agreement (plan task 7.2): a well-formed finite form over ℝ on countably many states agrees with its image `G.toKernelForm`, for every specification of the power quantities.
 * **Main theorem** [`agreement_laws`](SafeAgents/Measurable/Agree.lean#L404): The theorem of agreement for the core's laws of waits: a well-formed finite form over ℝ whose waits are laws of the finite family, discounted by their standard weights at the rates `ωH` (the capabilities) and `ωR` (long-term power), agrees with the measurable form in which every wait is a ….
-* **Main theorem** [`Truncate.cut_error_horizon`](SafeAgents/Measurable/TruncateHorizon.lean#L273): The error of a cut under a time horizon.
+* **Main theorem** [`Truncate.cut_error_horizon`](SafeAgents/Measurable/TruncateHorizon.lean#L275): The error of a cut under a time horizon.
 * [`Truncate.cut_error_mean`](Trial/Measurable/VersionsCut.lean#L130): The error of a cut at the `n`-th event, with at most `m` events in the mean, is at most `R m/n`.
 * **Read first**: `Form`, `Embed`, `Agree`; `Truncate…` for errors; `FlowModel` and `Walk…` are an example.
 * Notes: [`measurable-layer`](notes/measurable-layer.md), [`error-bounds`](notes/error-bounds.md).
