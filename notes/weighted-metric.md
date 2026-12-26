@@ -405,11 +405,18 @@ with positive probability, or else it leads to situations of lower rank only (`.
   and those of `V_L` are positive, the limit is a consistent policy (`CutRun.limit`). Which one it
   is may depend on the assumption: in the example any value less than 3 for `V_L` in the room at the
   cut leads to `15/8`, any value above 3 to `15/2`, and 3 to 3 (`cut_low`, `cut_high`,
-  `cut_middle`).
+  `cut_middle`);
+* a limit need not exist, not even where exactly one policy is consistent. Here the human in the
+  room wants that the robot does them a favour and leaves; so their power in the room is the greater
+  the more likely the robot is to leave, and the greater this power, the more reason the robot has
+  to stay. With `β = 2η` and the right value at the cut the robot leaves with chance `1/5`, `4/5`,
+  `1/5`, `4/5`, … as `n` grows (`EndlessSwing.swing`, `.no_limit`), and exactly one policy is
+  consistent (`EndlessSwing.exactly_one`).
 
 So where situations recur the note's rule needs one more sentence that tells which consistent policy
-is meant. Open: whether the plays that are cut off always have limits; a condition for exactly one
-consistent policy; and the same questions for the rule of `notes/proposed-rule.md`.
+is meant, and cutting the plays off later and later does not always single one out. Open: a
+condition on the data for exactly one consistent policy; and the same questions for the rule of
+`notes/proposed-rule.md`.
 
 ## 8. What is open
 

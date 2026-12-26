@@ -1,5 +1,4 @@
 import Trial.Rules.EndlessRuleExample
-import Trial.Rules.EndlessRuleCut
 
 /-!
 # Which consistent policy the plays that are cut off lead to (trial)
@@ -23,7 +22,7 @@ middle is the limit for one assumption only.
 
 namespace SafeAgents.OpenHier.EndlessExample
 
-open Hierarchy Constrained Filter Topology
+open Hierarchy Constrained EndlessRoom Filter Topology
 
 /-- **One more move**: the value of `V_L` in the room with one more move, if the robot follows the
 rule for the value `w` that belongs to the rest.
@@ -51,17 +50,10 @@ theorem oneMore_pos {w : ℝ} (hw : 0 < w) : 0 < oneMore w := by
 The result is an equation. -/
 theorem cut_step {V : ℕ → Unit → Sit Unit Room → ℝ} {W : ℕ → Sit Unit Room → ℝ}
     (h : data.CutRun places V W) (n : ℕ) : W (n + 1) home = oneMore (W n home) := by
-  have hF : home ∈ places := Finset.mem_insert_self _ _
-  obtain ⟨e1, e2⟩ := h.move n (⟨(), true⟩ : Σ i, Room i) [] hF moves_home
-  have hV : ∀ k, V (n + 1) k home = 1 := fun k => (e1 k).trans (add_eq_left.2 Finset.sum_empty)
-  have h2 : W n away = 15 := (h.edge n away
-    (Finset.mem_insert_of_mem (Finset.mem_singleton_self _)) (hand_none false) edge_away).2
-  obtain ⟨r1, r2⟩ := rule_home (h.pos n home hF) h2
-  refine e2.trans ((Fintype.sum_bool _).trans ?_)
-  rw [lowAfter_home hV, lowAfter_home hV]
-  show data.ruleOf (W n) home true * (3 / 16 + 13 / 16 * W n home) +
-    data.ruleOf (W n) home false * (3 / 16 + 13 / 16 * W n away) = _
-  rw [r1, r2, h2]
+  obtain ⟨e1, e2⟩ := cut_home h n
+  have h2 : W n away = 15 := (h.edge n away away_mem (no_hand away_mem) edge_away).2
+  obtain ⟨r1, r2⟩ := rule_eq (h.pos n home home_mem) h2
+  rw [e2, lowStep_eq _ (e1.trans (add_eq_left.2 Finset.sum_empty)), r1, r2]
   rfl
 
 /-- The step moves the value towards `15/8`, or away from it.
@@ -118,8 +110,7 @@ The result is that `V_L` in the room tends to `15/8`. -/
 theorem cut_low {V : ℕ → Unit → Sit Unit Room → ℝ} {W : ℕ → Sit Unit Room → ℝ}
     (h : data.CutRun places V W) (h0 : W 0 home < 3) :
     Tendsto (fun n => W n home) atTop (𝓝 (15 / 8)) := by
-  have hF : home ∈ places := Finset.mem_insert_self _ _
-  have hpos : ∀ n, 0 < W n home := fun n => h.pos n home hF
+  have hpos : ∀ n, 0 < W n home := fun n => h.pos n home home_mem
   -- a bound below 3 that the values never exceed
   set m := max (W 0 home) (15 / 8) with hm
   have hm3 : m < 3 := max_lt h0 (by norm_num)
@@ -241,30 +232,11 @@ theorem cut_exists {w : ℝ} (hw : 0 < w) :
     | succ n ih =>
       rw [Function.iterate_succ_apply']
       exact oneMore_pos ih
-  have no : ∀ {s : Sit Unit Room}, s ∈ places → ∀ μ, data.base.hand s ≠ some μ := by
-    intro s hs μ hμ
-    rcases Finset.mem_insert.1 hs with h | h
-    · exact absurd ((hand_none true).symm.trans (h ▸ hμ)) (by simp)
-    · exact absurd ((hand_none false).symm.trans ((Finset.mem_singleton.1 h) ▸ hμ)) (by simp)
-  refine ⟨fun _ _ _ => 1, fun n => vals (oneMore^[n] w), ⟨fun _ _ _ _ => le_rfl, fun n s hs => ?_,
-    fun n s hs μ hμ => absurd hμ (no hs μ), fun n s hs _ he => ?_, fun n ix up hs hm => ?_⟩, rfl⟩
-  · rcases Finset.mem_insert.1 hs with h | h
-    · exact h ▸ hpos n
-    · exact (Finset.mem_singleton.1 h) ▸ (show (0 : ℝ) < 15 by norm_num)
-  · rcases Finset.mem_insert.1 hs with h | h
-    · rw [h] at he
-      exact absurd (moves_home.2.symm.trans he) (by simp)
-    · exact (Finset.mem_singleton.1 h) ▸ ⟨fun _ => rfl, rfl⟩
-  · have e := eq_home hs hm
-    cases e
-    refine ⟨fun _ => (add_eq_left.2 Finset.sum_empty).symm, ?_⟩
-    obtain ⟨r1, r2⟩ := rule_home (W := vals (oneMore^[n] w)) (hpos n) rfl
-    refine Eq.trans ?_ (Fintype.sum_bool _).symm
-    rw [lowAfter_home fun _ => rfl, lowAfter_home fun _ => rfl]
-    show oneMore^[n + 1] w = data.ruleOf (vals (oneMore^[n] w)) home true *
-        (3 / 16 + 13 / 16 * oneMore^[n] w) +
-      data.ruleOf (vals (oneMore^[n] w)) home false * (3 / 16 + 13 / 16 * 15)
-    rw [r1, r2, Function.iterate_succ_apply']
-    rfl
+  refine ⟨fun _ _ => vals 1 1, fun n => vals 15 (oneMore^[n] w), cutRun_mk (c := fun _ => 1)
+    (w := fun n => oneMore^[n] w) le_rfl (by norm_num) (fun _ => le_rfl) hpos
+    (fun _ => (add_eq_left.2 Finset.sum_empty).symm) fun n => ?_, rfl⟩
+  obtain ⟨r1, r2⟩ := rule_eq (W := vals 15 (oneMore^[n] w)) (hpos n) rfl
+  rw [lowStep_eq _ rfl, r1, r2, Function.iterate_succ_apply']
+  rfl
 
 end SafeAgents.OpenHier.EndlessExample

@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 06:42 UTC)
+## Resume here (26 December 2026, 06:51 UTC)
 
-- **State.** `main` is at merge batch 65 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 66 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -20,12 +20,11 @@ Keep this file current: update it whenever the state changes, and push.
 - **Running**, at most three agents at a time: none at present. The main session: the summary of the
   night was sent to the user at 05:48 UTC, with the PDF of the paper draft and the reading list;
   when the user writes, two decisions follow, one at a time in question boxes (publish the section
-  without goals in the note; one paper or several). In work: the results of batch 65 in the paper
-  draft, and the questions that they leave (do the plays that are cut off always have limits; when
-  is there exactly one consistent policy). The helper sessions A and B are idle. After a usage limit
-  the container is new: the hourly scheduled task "Wave 12 watchdog" starts the main session again;
-  it is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) Batch 65 in the paper draft; the open questions of
+  without goals in the note; one paper or several). In work: the results of batches 65 and 66 in the
+  paper draft, and the question when there is exactly one consistent policy. The helper sessions A
+  and B are idle. After a usage limit the container is new: the hourly scheduled task "Wave 12
+  watchdog" starts the main session again; it is to follow the minute of the resets if that moves.
+- **Next, in this order.** (1) Batches 65 and 66 in the paper draft; the open questions of
   `notes/weighted-metric.md`, Section 7.1, and the same for the rule of `notes/proposed-rule.md`.
   (2) The other open points of `notes/proposed-rule.md`, Section 9 (several harms, several
   principals or overseers), of `notes/goal-free.md` and `notes/constrained-rules.md`. (3) Task 6.6:
@@ -66,7 +65,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 65 below.
+  of the merge batches 1 to 66 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -988,6 +987,12 @@ Keep this file current: update it whenever the state changes, and push.
   (`EndlessExample.steady_iff`). A limit of plays that are cut off later and later is consistent
   (`CutRun.limit`); in the example it depends on what is assumed at the cut (`cut_low`, `cut_high`).
   `notes/weighted-metric.md`, Section 7.1.
+- **Merge batch 66 (26 December, GATE-OK at 06:51 UTC): plays that are cut off later and later need
+  not have a limit.** In a second example a human in a room wants that the robot does them a favour
+  and leaves. Cut off after `n` moves, the robot leaves with chance `1/5`, `4/5`, `1/5`, `4/5`, … as
+  `n` grows (`EndlessSwing.swing`, `.no_limit`), and still exactly one policy is consistent with the
+  note's rule (`EndlessSwing.exactly_one`; `Trial/Rules/EndlessRuleSwing.lean`). Both examples now
+  stand on one common form, `Trial/Rules/EndlessRoom.lean`. `notes/weighted-metric.md`, Section 7.1.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

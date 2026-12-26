@@ -758,6 +758,7 @@ import Trial.Rules.ConstrainedVerdictsFamily
 import Trial.Rules.ConstrainedVerdictsNo
 import Trial.Rules.ConstrainedVerdictsNoFun
 import Trial.Rules.ConstrainedVerdictsYes
+import Trial.Rules.EndlessRoom
 import Trial.Rules.EndlessRule
 import Trial.Rules.EndlessRuleCont
 import Trial.Rules.EndlessRuleCut
@@ -765,6 +766,7 @@ import Trial.Rules.EndlessRuleEnds
 import Trial.Rules.EndlessRuleExample
 import Trial.Rules.EndlessRuleExampleCut
 import Trial.Rules.EndlessRuleExists
+import Trial.Rules.EndlessRuleSwing
 import Trial.Rules.HierBack
 import Trial.Rules.HierDegree
 import Trial.Rules.HierExample
