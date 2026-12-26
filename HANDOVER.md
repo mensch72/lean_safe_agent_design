@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 11:54 UTC)
+## Resume here (26 December 2026, 12:05 UTC)
 
 - **State.** `main` is at merge batch 73 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -15,34 +15,38 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session reviews them against their sources and moves what the main
   theorems need to the library. `Trial/MAP.md` says which module holds what and which definitions
   the 58 main theorems rest on.
-- **Running**: (a) Batch 74 is applied in the main checkout, uncommitted; its full build is almost
-  through without a failure (`build-74a.log` in the scratch folder); then list, assembling, gate
-  (`list-b74.txt`, `msg-b74.txt`, `handover-b74.json` are ready). Contents: a title that says what
-  the file shows for about 270 trial files; 14 trial files without content of their own deleted;
-  `tools/map/kinds.tsv` with the kind of each trial module that no main theorem needs. (b) The
-  public note `notes/readings.md` is ready to be made by a script (`rev2/readings.py` in the scratch
-  folder) from the texts of the private review site and from what three agents found out: for each
-  of the 170 entries on the definitions behind the main theorems it says whether the version that
-  could also be meant is in Lean. It becomes part of batch 75. The private review site has a new
-  version that asks for nothing (`rev2/ref.py` in the scratch folder), to be put in place after
-  batch 75. (c) Batch 75 is prepared by scripts in the scratch folder `split/`, to be run in this
-  order: `pre75.py` (three imports), `clean.py`, `hand75.py` (remarks "for review", "trial" and "no
-  sorry" leave the headers; ruling 123), `move.py` (what the main theorems rest on moves to the
+- **Running**: (a) Batch 74 is applied in the main checkout, uncommitted; its full build has 21,000
+  jobs behind it without a failure (`build-74a.log` in the scratch folder); then list, assembling,
+  gate (`list-b74.txt`, `msg-b74.txt`, `handover-b74.json` are ready). Contents: a title that says
+  what the file shows for about 270 trial files; 14 trial files without content of their own
+  deleted; `tools/map/kinds.tsv` with the kind of each trial module that no main theorem needs. (b)
+  The public note `notes/readings.md` is ready to be made by a script (`rev2/readings.py` in the
+  scratch folder) from the texts of the private review site and from what three agents found out:
+  for each of the 170 entries on the definitions behind the main theorems it says whether the
+  version that could also be meant is in Lean. It becomes part of batch 75. The private review site
+  has a new version that asks for nothing (`rev2/ref.py` in the scratch folder), to be put in place
+  after batch 75. (c) Batch 75 is prepared by scripts in the scratch folder `split/`, to be run in
+  this order: `pre75.py` (three imports), `clean.py`, `hand75.py` (remarks "for review", "trial" and
+  "no sorry" leave the headers; ruling 123), `move.py` (what the main theorems rest on moves to the
   library as whole files: 353 of 949 trial files, 159,000 of 367,000 lines; no file is cut, no name
   changes; a run on a copy fits the layers planned for Section 7.3 of the plan), `map75.py` (one map
   for the library and the trial), `waves75.py`, `fit75.py`, `docs75.py`, `plan75.py` (wording,
-  README files, plan, registers); `all75.sh <repository>` runs all of them. The user's ruling 123
-  (26 December): "only ask me decisions that cause lock ins. remember, we don't settle on any
-  candidates, just characterize them and might recommend some in papers". No new theorems until the
-  consolidation after the user's review of the state (08:42 UTC) is through.
+  README files, plan, registers), `read75.py` (the public note), `review75.py` (remarks "for review"
+  leave notes and plan); `all75.sh <repository>` runs all of them (copies: private folder
+  `drafts/merge-tools/split/`). The user's ruling 123 (26 December): "only ask me decisions that
+  cause lock ins. remember, we don't settle on any candidates, just characterize them and might
+  recommend some in papers". No new theorems until the consolidation after the user's review of the
+  state (08:42 UTC) is through.
 - **Next, in this order.** (1) Merge batch 74; new dump, map and checks. (2) Batch 75: `clean.py`,
   the three repairs, `move.py` with the new dump, full build, layers in `scripts/check_sources.py`
   and in plan Section 7.3, a map of the whole repository instead of `Trial/MAP.md`, README. (3) The
   public note with the meanings, the other versions and whether they exist. (4) The private review
   site with the new names, as a reference that asks for nothing. (5) The paths in the index of the
   paper draft (private). (6) Then new theorems again: versions named in (3) that do not exist yet
-  and make sense (ruling 112); a level for the present goal that is handed on from choice to choice
-  (`notes/proposed-rule.md`, Section 4, "Well enough"); the open points of that note.
+  and make sense (ruling 112; three briefs are ready in the private folder
+  `drafts/briefs-2026-12-26/`, for the power metrics, for the rules of the robot, and for minds,
+  aspirations and coarse models); a level for the present goal that is handed on from choice to
+  choice (`notes/proposed-rule.md`, Section 4, "Well enough"); the open points of that note.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
