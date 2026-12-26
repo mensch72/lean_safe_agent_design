@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 18:06 UTC)
+## Resume here (26 December 2026, 18:18 UTC)
 
 - **State.** `main` is at merge batch 79 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -41,16 +41,13 @@ step, is in `HISTORY.md`.
   **follows** from the other five axioms of the list for the metrics of order β on prospects
   (`notes/goal-free.md`, Section 18, asks this). An earlier version of this entry said the opposite;
   the metric named there breaks the axiom "one after the other", because the second plan may depend
-  on the first outcome. Lean in work, in new files only, `Trial/GoalFree/NoLots*.lean` (all compile
-  without errors): `NoLotsBasics` (the list `NoLotAxioms`, a general comparison of two prospects),
-  `NoLotsNumbers` (single outcomes, choices between outcomes), `NoLotsBelow` and `NoLotsTypes`
-  (bound from below by random code books, then for `n` copies), `NoLotsAbove` and `NoLotsLevels`
-  (bound from above by random rooms, then for `n` copies), `NoLotsValue` (`PointForm.timed_eq`: two
-  metrics with the same three numbers agree on all prospects with finitely many plans and fixed
-  times). To come: from fixed times to all prospects (time slots, a finite net of plans, `n`
-  copies), then docstrings and notes. The axiom on seen lots then holds because the formula has it.
-  (5) The open points of `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`,
-  Section 8.
+  on the first outcome. Proved in Lean, in new files only, `Trial/GoalFree/NoLots*.lean` (ten files,
+  0 errors, 0 warnings, standard axioms, not merged yet): `noLotAxioms_iff` (the five axioms without
+  the one on seen lots leave the same metrics as all six), `noLotAxioms_existsUnique` (exactly one
+  choice of the three numbers), `noLotAxioms_needed` (each of the five is needed). To do: docstrings
+  and headers of these files, `notes/goal-free.md` Sections 15 and 18, the header of
+  `Trial/GoalFree/ProspectsFamilyNeeded.lean`, registers. (5) The open points of
+  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
