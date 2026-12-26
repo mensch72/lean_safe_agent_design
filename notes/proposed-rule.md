@@ -374,13 +374,29 @@ number of choices to come whatever the humans do (`HierProposal.play_worst`). An
 above on exactly one policy hold for every reading that does not depend on the robot's policy
 (`HierProposal.const_exactly_one`, `.own_const_picked`).
 
+**Contributions to harm are degrees of responsibility there, too** **[Lean]**. From each situation a
+play can reach finitely many situations only (`OpenHier.exists_closed`). So it is also a play in
+rounds: one round is one move, or one hand-over, in which nobody has a choice (`OpenHier.rounds`).
+The durations are left out, since none of the readings depends on them. What the robot can guarantee
+is the same in both, and so are the contributions of all actions; a hand-over contributes nothing
+(`Trial/Rules/HierRounds.lean`, `HierDegree.lean`). In the tree of the play (`OpenHier.playTree`)
+the sum of the contributions along the way to a node, for example to an end, is the backward degree
+of responsibility of the robot for the harm in the library `Responsibility`:
+
+* the contributions with help give variant 1 (`helped_degree`),
+* reading 3 gives variant 2 (`worst_degree`),
+* the risks give variant 3 (`risk_degree`),
+* the negligences give variant 4 (`negligence_degree`).
+
+If the humans behave as the robot predicts, the four variants agree, and each is the sum of the
+contributions in reading 1 (`HierProposal.predicted_degree`).
+
 ## 9. Open, and for review
 
 * **[open]** Which version of `r`, `m` and `ρ`, and which strengths: nothing is chosen.
 * **[open]** With the own values: which sentence is to pick one of several solutions. Several
   sentences do (Section 6); none is chosen.
 * **[open]** Several principals or overseers, and plays without an end.
-* **[open]** On a hierarchy (Section 8): the link to the degrees of responsibility of Section 6.
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set
@@ -395,4 +411,5 @@ above on exactly one policy hold for every reading that does not depend on the r
   `StepRule.Picked`), the unrolled hierarchy (`Hierarchy.under`, `OpenHier`), the data on a
   hierarchy (`HierProposal`), the bounds there (`OpenHier.playSum`, `.endMean`, `.Choices`,
   `HierProposal.KeepsAll`), and what the humans may do there (`Reactions`, `HierPeople`,
-  `OpenHier.play`, `.worst`, `.helped`, `.riskRise`, `Reactions.Predicts`).
+  `OpenHier.play`, `.worst`, `.helped`, `.riskRise`, `Reactions.Predicts`), and the play on a
+  hierarchy as one in rounds (`OpenHier.rounds`, `.playTree`, `.choicesTo`).

@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 05:59 UTC)
+## Resume here (26 December 2026, 06:10 UTC)
 
-- **State.** `main` is at merge batch 62 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 63 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -20,16 +20,15 @@ Keep this file current: update it whenever the state changes, and push.
 - **Running**, at most three agents at a time: none at present. The main session: the summary of the
   night was sent to the user at 05:48 UTC, with the PDF of the paper draft (83 pages) and the
   reading list; when the user writes, two decisions follow, one at a time in question boxes (publish
-  the section without goals in the note; one paper or several). In work: the link of the
-  contributions to harm on hierarchies to the degrees of responsibility (a hierarchy with finitely
-  many situations as a model in rounds). The helper sessions A and B are idle. After a usage limit
-  the container is new: the hourly scheduled task "Wave 12 watchdog" starts the main session again;
-  it is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) The degrees of responsibility on hierarchies. (2) The results of
-  batch 62 in the paper draft (Proposition 11.6 and the open problem "A robot with limits"). (3) The
-  open points of `notes/proposed-rule.md`, Section 9, of `notes/goal-free.md`,
+  the section without goals in the note; one paper or several). In work: the results of batches 62
+  and 63 in the paper draft. The helper sessions A and B are idle. After a usage limit the container
+  is new: the hourly scheduled task "Wave 12 watchdog" starts the main session again; it is to
+  follow the minute of the resets if that moves.
+- **Next, in this order.** (1) The results of batches 62 and 63 in the paper draft (Proposition 11.6
+  and the open problem "A robot with limits"). (2) The open points of `notes/proposed-rule.md`,
+  Section 9 (several principals or overseers, plays without an end), of `notes/goal-free.md`,
   `notes/weighted-metric.md` (a robot whose rule reads long-term power where plays never end) and
-  `notes/constrained-rules.md`. (4) Task 6.6: the other readings of entities as players.
+  `notes/constrained-rules.md`. (3) Task 6.6: the other readings of entities as players.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -66,7 +65,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 62 below.
+  of the merge batches 1 to 63 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -962,6 +961,15 @@ Keep this file current: update it whenever the state changes, and push.
   (`HierProposal.const_exactly_one`, `.own_const_picked`, `.play_worst`).
   `Trial/Rules/HierPeople.lean`, `HierWorst.lean`, `HierWorstRule.lean`; `notes/proposed-rule.md`,
   Section 8.
+- **Merge batch 63 (26 December, GATE-OK at 06:10 UTC): degrees of responsibility on a hierarchy of
+  models.** From each situation finitely many situations can be reached (`OpenHier.exists_closed`),
+  so a play on a hierarchy is also one in rounds, where a hand-over is a round in which nobody has a
+  choice (`OpenHier.rounds`, `.rounds_ok`). The guaranteed values and the contributions to harm are
+  the same in both. In the tree of the play the sums of the contributions are the degrees of
+  responsibility in the variants 1 to 4 of the library `Responsibility` (`.helped_degree`,
+  `.worst_degree`, `.risk_degree`, `.negligence_degree`); if the humans behave as the robot
+  predicts, the four agree (`HierProposal.predicted_degree`). `Trial/Rules/HierRounds.lean`,
+  `HierDegree.lean`; `notes/proposed-rule.md`, Section 8.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
