@@ -38,10 +38,11 @@ an action less likely; it never excludes it. In Lean: `Proposal.score`, `Proposa
 ## 3. The model
 
 A play goes in rounds. In each round the robot and the humans act at the same time, then chance
-picks the next state. There are finitely many states, and every play ends: a number, the *rank* of
-the state, falls in every round. This is the Round domain of the project. It was taken because the
-measure `L` is defined there. A state may record the past. So the robot's belief, the present goal
-of the principal, and what has happened so far can all be read off the state.
+picks the next state. There are finitely many states and robot actions, and every play ends: a
+number, the *rank* of the state, falls in every round. This is the Round domain of the project. It
+was taken because the measure `L` is defined there. A state may record the past. So the robot's
+belief, the present goal of the principal, and what has happened so far can all be read off the
+state.
 
 The structure `Proposal` adds to such a model: the humans whose power counts; the principal, their
 present goal at each state and the level `y`; the robot's belief at each state about the *type* of
@@ -61,7 +62,7 @@ states. `Proposal.Ok` lists the laws of these data.
 | `M(s)` | what the overseer cannot prevent. For some sets of end states, `q` is the greatest probability with which the overseer can keep the play out of the set. `M` is the sum of `q^(−κ) − 1`; it is 0 if all these sets can be prevented for sure. A `q` below a floor `ε` counts as `ε` | `Proposal.unprevented` |
 | `m(s)` | the level of `M` that is allowed | `Versions.cap` |
 | `ρ(s,a)` | the robot's own contribution to a harm, in one of three readings (Section 5) | `Versions.harm` |
-| `α`, `b_G`, `b_L`, `b_S`, `b_R` | how strongly each part counts; `b_L` may depend on `r(s)` | `Strengths` |
+| `α`, `b_G`, `b_L`, `b_S`, `b_R` | how strongly each part counts; `b_L` may depend on `r(s)`, and where `r` reads the present choice the theorems on existence ask that it does so continuously | `Strengths` |
 
 All of them are computed for what the robot will really do later, except the readings 1 and 3 of
 `ρ`: they are computed for the best that the robot could do later against the harm.
@@ -160,8 +161,8 @@ or below, `ρ` is 0, and no other action gives more than `U` units of assistance
 every state has such an action, and that `r(s) ≥ L(s)` and `m(s) ≤ M(s)`, as for the own values. Let
 `N` be the greatest number of actions, and `C = α·U + log N`. Then, over `k` choices **[Lean]**:
 
-* all four losses, each times its strength, sum up to at most `k·C` on average (for a fixed `b_L`
-  and reading 1; `Proposal.Held.play_all`);
+* all four losses, each times its strength, sum up to at most `k·C` on average (for a fixed `b_L`,
+  reading 1 and `k` at least the rank of the start; `Proposal.Held.play_all`);
 * long-term power falls by at most `k·C/b_L` on average (`Proposal.Held.play_power`);
 * `M` rises by at most `k·C/b_S` on average (`Proposal.Held.play_steer`);
 * `P(harm) ≤ V(start) + rank(start)·C/b_R` for the readings 1 and 2 of `ρ`
@@ -174,8 +175,9 @@ every state has such an action, and that `r(s) ≥ L(s)` and `m(s) ≤ M(s)`, as
 In words: each choice has a budget `C`. The robot can spend it on losses, since it chooses softly
 and since it is drawn to assistance. The stronger a restraint, the less can be lost for this budget.
 
-If no action keeps everything, compare the robot with any plan that picks one action at each state:
-its expected losses are at most those of the picked actions plus `k·C`
+If no action keeps everything, compare the robot with any plan that picks one action at each state.
+Let no other action there give more than `U` units of assistance more. Then the robot's expected
+losses are at most those of the picked actions at the states that the robot visits, plus `k·C`
 (`Proposal.Held.play_cost_of` **[Lean]**).
 
 **Where this is weak.** The bounds grow with the number of choices, and they are small only if the
@@ -206,8 +208,9 @@ each with probability 1/2. The harm is that somebody gets hurt. Files: `Proposal
 | `own` | a healthy salad in place of the tea | 1 | **0** | 0.78 | 0 | 0 |
 
 The table is proved in Lean (`home_assist`, `home_reach`, `home_power`, `home_unprevented`,
-`home_harm`); 0.78 is `log₂(12/7)` and 0.19 is `log₂(8/7)`. Take `α = 2`, `y = 1/2`, and the levels
-that `safe` keeps, `r = 0.78`, `m = 0`. Then each restraint makes one action rare **[numerically]**:
+`home_harm`); 0.78 is `log₂(12/7)`, 0.19 is `log₂(8/7)`, and 9 is `1/ε − 1` for the floor `ε = 1/10`
+and `κ = 1`. Take `α = 2`, `y = 1/2`, and the levels that `safe` keeps, `r = 0.78`, `m = 0`. Then
+each restraint makes one action rare **[numerically]**:
 
 | restraints | `safe` | `block` | `mute` | `risk` | `own` |
 |---|---|---|---|---|---|
@@ -259,16 +262,17 @@ laws, the quantities are the old ones (`OpenHier.V_given`, `.VL_given`, `.consis
   (`OpenHier.Q_congr`).
 * **The variant whose value of an action counts how long the action lasts**
   (`Hierarchy.metricPiMove`). While an action lasts the power of all now counts, `P(s)`, and this
-  depends on the present choice. Some policy follows this rule, and exactly one has in every
-  situation the greatest `P(s)` among the choices that solve the rule there with the same later
-  choices (`OpenHier.moveRule_picked` **[Lean]**). There can be several solutions. In an example
+  depends on the present choice. If the robot has finitely many actions in all and there is at least
+  one human, some policy follows this rule, and exactly one has in every situation the greatest
+  `P(s)` among the choices that solve the rule there with the same later choices
+  (`OpenHier.moveRule_picked` **[Lean]**). There can be several solutions. In an example
   with two models the robot takes a short way without time, or a long way that lasts `ln 2` and at
-  whose end the human has many goals. A policy follows the variant there exactly if in each
-  situation where the robot chooses the long way has probability 1/10, 1/5 or 3/5
-  (`HierExample.follows_iff`, `.three_solutions` **[Lean]**). The reason: the likelier the long way,
-  the more goals the human can reach now; so the better is the time that the long way takes, and the
-  likelier is the long way. The greatest `P(s)` belongs to 3/5 (`HierExample.picked_long`
-  **[Lean]**).
+  whose end the human has many goals. This end is the human's only waypoint. A policy follows the
+  variant there exactly if in each situation where the robot chooses the long way has probability
+  1/10, 1/5 or 3/5 (`HierExample.follows_iff`, `.three_solutions` **[Lean]**). The reason: the
+  likelier the long way, the more goals the human can reach now; so the better is the time that the
+  long way takes, and the likelier is the long way. The greatest `P(s)` belongs to 3/5
+  (`HierExample.picked_long` **[Lean]**).
 
 **The formula of Section 2 on a hierarchy** (`HierProposal`). Its parts are read as follows.
 
@@ -283,12 +287,14 @@ laws, the quantities are the old ones (`OpenHier.V_given`, `.VL_given`, `.consis
 * If `r` and `m` read later choices only, exactly one policy follows the rule
   (`HierProposal.obeys_exactly_one` **[Lean]**).
 * With the own values `r = L(s)` and `m = M(s)` some policy follows it, and the sentence of Section
-  6 leaves exactly one (`HierProposal.own_picked` **[Lean]**).
+  6 leaves exactly one, under the same two conditions as for the variant above
+  (`HierProposal.own_picked` **[Lean]**).
 
 Both rest on one theorem on soft rules that are computed state by state, on any set of states with a
 rank that falls at every step (`StepRule.exactly_one`, `StepRule.picked_exactly_one` **[Lean]**). At
 one state only the law on the menu is unknown. So Brouwer's theorem is needed in finite dimension
-only, also if there are infinitely many states.
+only, also if there are infinitely many states. In Lean the second theorem asks for finitely many
+actions in all, and not only on each menu; the argument needs the latter only **[by hand]**.
 
 **What a whole play can cost.** The bounds of Section 6 hold here too (`Trial/Rules/HierPlay.lean`).
 An action keeps everything if it meets the conditions of Section 6, with the value `Q_r(s,a)` in the
@@ -298,21 +304,23 @@ choices are still to come in `s`; the rank of the hierarchy is such a number
 (`OpenHier.choices_rank`). Let `C = α·U + ln n`. Then **[Lean]**:
 
 * if `r(s) ≥ L(s)` and `m(s) ≤ M(s)`, the expected shortfalls of the present goal, the fall of `L`
-  until the edge, the expected rises of `M` at the moves, and `P(harm) − V(s)`, each times its
-  strength, are together at most `k(s)·C` (for reading 1; `HierProposal.play_all`);
+  until the edge, the expected changes of `M` at the moves, and `P(harm) − V(s)`, each times its
+  strength, are together at most `k(s)·C` (for reading 1, and with the least value of `b_L` if it
+  depends on `r`; `HierProposal.play_all`);
 * if `r(s) ≥ L(s)`, long-term power falls by at most `k(s)·C/b_L` on average
   (`HierProposal.play_power`); and with reading 1 the chance of harm is at most `V(s) + k(s)·C/b_R`
   (`HierProposal.play_harm`);
 * if no action keeps everything, the losses are at most those of any plan that picks one action in
-  each situation, plus `k(s)·C` (`HierProposal.play_cost_of`).
+  each situation, read in the situations that the robot comes to, plus `k(s)·C`
+  (`HierProposal.play_cost_of`; `U` as in Section 6).
 
 Two things are new. The rule reads the level that belongs to the mean of `V_L`. It is at most the
 mean of the level `L`, and a hand-over never lowers the mean of `L`; both by Jensen's inequality
 (`OpenHier.Q_le_after`, `.L_hand_le` **[Lean]**). So a bound on what the rule reads is one on `L`
 itself. With `M` it is different: at a hand-over with a random result the mean of `M` can rise, and
-the robot has no part in this **[by hand]**. So only the rises at the robot's moves are added up; if
-no hand-over raises the mean, the whole rise is bounded (`HierProposal.play_steer` **[Lean]**). The
-hypotheses can be met. In the example with two models the long way keeps everything, with the
+the robot has no part in this **[by hand]**. So only the changes at the robot's moves are added up;
+if no hand-over raises the mean, the whole rise is bounded (`HierProposal.play_steer` **[Lean]**).
+The hypotheses can be met. In the example with two models the long way keeps everything, with the
 robot's own levels as references, and all weighted losses are together at most `ln 2`
 (`HierExample.long_keeps`, `.kept` in `Trial/Rules/HierPlayExample.lean` **[Lean]**).
 
@@ -329,8 +337,8 @@ robot's own levels as references, and all weighted losses are together at most `
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set
   of states in rounds, with a law of the humans under that goal; on a hierarchy it is a chain of
-  waypoints. The other quantities have the same form; assistance differs by the factor of one
-  round's discount **[by hand]**.
+  waypoints, and its chance also counts the discount of the present move. The other quantities have
+  the same form; assistance differs by the factor of one round's discount **[by hand]**.
 * The belief is a function of the state. That it follows Bayes' rule is not demanded in Lean.
 * For review: the data (`Proposal`, `Proposal.Ok`), each quantity of Section 4, the floor `ε`, what
   the humans may do (`Proposal.May`) and how they behave (`People`, `Proposal.Within`,

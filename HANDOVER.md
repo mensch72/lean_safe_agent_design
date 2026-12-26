@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 05:30 UTC)
+## Resume here (26 December 2026, 05:38 UTC)
 
 - **State.** `main` is at merge batch 60 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,20 +17,25 @@ Keep this file current: update it whenever the state changes, and push.
   humans, in the reading that the note's metrics are more likely to meet), 121 (the comparison with
   metrics of channel capacity), 122 (its entropy-regularised version). No question to the user is
   open that holds work up.
-- **Running**, at most three agents at a time: one, AUT (agent `aa9a6319fdc142cef`), which checks
-  the claims of the batches 56 to 59 against the Lean statements (private `drafts/audit-12/`). Part
-  1, the paper draft, is done and applied; the notes, definitions and registers are running. The
-  main session: the message to the user, who is asleep and said at 23:23 UTC on 25 December: "go on
+- **Running**, at most three agents at a time: none at present. AUT (claims audit of the batches 56
+  to 59, private `drafts/audit-12/`) is done: no claim in the three notes is wrong; some lacked a
+  condition, three docstrings or register entries were too strong; no Lean statement affected; the
+  notes and registers are corrected here, the docstrings in nine Lean files come with batch 61. The
+  main session: new files `Trial/Rules/ProposalKnown*.lean` (in work, for batch 61: which readings
+  of the contribution to harm the variants 1, 3 and 4 of the degrees of responsibility give where
+  the humans decide for themselves, and what each of them bounds), and the paper draft
+  (`drafts/paper-power/`, 83 pages). The user is asleep and said at 23:23 UTC on 25 December: "go on
   autonomously until morning"; a short message with the results of the night, the newest PDF of the
   paper draft and the reading list is to be ready then; after it, one at a time, two decisions
   (publish the section without goals in the note; one paper or several). The helper sessions A and B
   are idle. After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog"
   starts the main session again; it is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) The message to the user. (2) Apply the findings of AUT on the notes,
-  after a check of each against the Lean statement. (3) The results of batch 60 in the paper draft.
-  (4) The open points of `notes/proposed-rule.md`, Section 9, and of `notes/goal-free.md`,
-  `notes/weighted-metric.md` and `notes/constrained-rules.md`. (5) Task 6.6: the other readings of
-  entities as players.
+- **Next, in this order.** (1) The message to the user. (2) Batch 61: `ProposalKnown*.lean` with its
+  rows in the registers, and the corrected docstrings of `HierPlay`, `HierProposal`, `HierOwn`,
+  `StepRule`, `HierExample`, `ProposalPick`, `ProposalBounds` (`Trial/Rules/`), `ProspectsFamily`
+  and `ProspectsFamilyAxioms` (`Trial/GoalFree/`). (3) The open points of `notes/proposed-rule.md`,
+  Section 9, and of `notes/goal-free.md`, `notes/weighted-metric.md` and
+  `notes/constrained-rules.md`. (4) Task 6.6: the other readings of entities as players.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -780,38 +785,40 @@ Keep this file current: update it whenever the state changes, and push.
   empowerment; the entropy-regularised version is at most `ζ` times the individual power for every
   `ζ`, also over several rounds and with a discount for each round; two lists of axioms that differ
   in one mean hold exactly for these two metrics; how well the outcome predicts the goal lies
-  between a floor and the empowerment, and the regularised version has a lower bound by the
+  between a floor and Klyubin's empowerment, and the regularised version has a lower bound by the
   individual power. Private: `drafts/task-klyubin/`.
-- **Merge batch 44 (25 December, GATE-OK at 21:54 UTC): a family of metrics between the two of batch
-  43.** `Trial/GoalFree/` (six files: `OrderMeans`, `Orders`, `OrdersChoice`, `Between`,
+- **Merge batch 44 (25 December, GATE-OK at 21:54 UTC): a family of metrics between the two of
+  batch 43.** `Trial/GoalFree/` (six files: `OrderMeans`, `Orders`, `OrdersChoice`, `Between`,
   `BetweenOrder`, `BetweenEnds`; the main session; plan task 3.8 (h), ruling 122;
   `notes/goal-free.md`, Section 9): for each `β` between 0 and 1 the metric `betweenPower β ζ r`
   meets the five common axioms and takes, after a lot that is seen, the mean of order `β` of the
-  numbers of options; it grows with `β`, and its limits are the regularised empowerment for `β → 0`
-  and `ζ` times the individual power for `β → 1`. The note now cites Proposition 3 and Conjecture 1
-  of the public paper of Heitzig and Potham. Private: `drafts/task-klyubin/`.
+  numbers of options; it grows with `β`, and its limits are the regularised version of Klyubin's
+  empowerment for `β → 0` and `ζ` times the individual power for `β → 1`. The note now cites
+  Proposition 3 and Conjecture 1 of the public paper of Heitzig and Potham. Private:
+  `drafts/task-klyubin/`.
 - **Merge batch 45 (25 December, GATE-OK at 22:06 UTC): the whole family in one definition;
-  individual power as empowerment at a price.** `Trial/GoalFree/` (`MeanOrder`, `Family`, `Bent`;
-  the main session; plan task 3.8 (h), ruling 122; `notes/goal-free.md`, Section 9): the order of
-  the mean after a lot that is seen is at most 1 and unique; `familyPower β ζ r` with both ends,
-  fixed by its three numbers; if the number of options does not rise on average when a lot is drawn,
-  only `ζ` times the individual power is left; and `ζ` times the individual power is the greatest
-  regularised empowerment over all changes of the chances, if each bit of change costs `ζ` bits.
-  Private: `drafts/task-klyubin/`.
+  individual power as Klyubin's empowerment at a price.** `Trial/GoalFree/` (`MeanOrder`, `Family`,
+  `Bent`; the main session; plan task 3.8 (h), ruling 122; `notes/goal-free.md`, Section 9): the
+  order of the mean after a lot that is seen is at most 1 and unique; `familyPower β ζ r` with both
+  ends, fixed by its three numbers; if the number of options does not rise on average when a lot is
+  drawn, only `ζ` times the individual power is left; and `ζ` times the individual power is the
+  greatest value of the regularised version of Klyubin's empowerment over all changes of the
+  chances, if each bit of change costs `ζ` bits. Private: `drafts/task-klyubin/`.
 - **Merge batch 46 (25 December, GATE-OK at 22:27 UTC): a price for luck.** `Trial/GoalFree/`
   (`BetweenFirst`, `BetweenBent`; the main session; plan task 3.8 (h), ruling 122;
-  `notes/goal-free.md`, Section 9): each metric of the family between the regularised empowerment
-  and `ζ` times the individual power is the greatest regularised empowerment over all changes of the
-  chances, if each bit of change costs `ζ − 1 + 1/β` bits; and a price gives a metric that meets the
-  shared axioms iff it is at least `ζ`. Private: `drafts/task-klyubin/`.
+  `notes/goal-free.md`, Section 9): each metric of the family between the regularised version of
+  Klyubin's empowerment and `ζ` times the individual power is the greatest value of the regularised
+  version of Klyubin's empowerment over all changes of the chances, if each bit of change costs `ζ
+  − 1 + 1/β` bits; and a price gives a metric that meets the shared axioms iff it is at least `ζ`.
+  Private: `drafts/task-klyubin/`.
 - **Merge batch 47 (25 December, GATE-OK at 22:42 UTC): one list of axioms for the whole family.**
   `Trial/GoalFree/` (plan tasks 3.8 (h) and 3.10; ruling 122; `notes/goal-free.md`, Sections 9 and
   11). GF4 (`Mean*.lean` without `MeanOrder.lean`): with the mean of order `β` the axioms hold for
-  no other metric than `betweenPower β ζ r`. So one list of axioms holds exactly for the family from
-  the regularised empowerment to `ζ` times the individual power (`family_iff`). The main session
-  (`RevealingPlay.lean`, `RevealingGame.lean`): the capacity `empow` of the copied goal-revelation
-  development is Klyubin's empowerment of the whole play, so its chain of inequalities ends in the
-  metrics of this folder. Private: `drafts/task-klyubin/`.
+  no other metric than `betweenPower β ζ r`. So one list of axioms holds exactly for the family
+  from the regularised version of Klyubin's empowerment to `ζ` times the individual power
+  (`family_iff`). The main session (`RevealingPlay.lean`, `RevealingGame.lean`): the capacity
+  `empow` of the copied goal-revelation development is Klyubin's empowerment of the whole play, so
+  its chain of inequalities ends in the metrics of this folder. Private: `drafts/task-klyubin/`.
 - **Merge batch 48 (25 December, GATE-OK at 23:13 UTC): several persons and power over time without
   goals.** `Trial/GoalFree/` (plan task 3.8 (h); `notes/goal-free.md`, Section 14), main session.
   Four axioms on groups of persons, with the list for one human alone, hold exactly for the power of
@@ -911,16 +918,16 @@ Keep this file current: update it whenever the state changes, and push.
   exactly for the metric of the published note also where a situation can recur
   (`hierEndless_iff_unique`; `notes/goal-free.md`, Section 15).
 - **Merge batch 58 (26 December, GATE-OK at 04:41 UTC): the robot's rules on hierarchies of models,
-  and the metrics between empowerment and individual power for random times.** Main session: exactly
-  one policy is consistent with the rule of the published note on a hierarchy of models
-  (`OpenHier.consistent_exactly_one`); the user's proposed rule on hierarchies, with exactly one
-  policy if the references read later choices only, and with the robot's own present levels some
-  policy, of which one more sentence picks exactly one (`HierProposal.own_picked`); the same in
-  rounds (`own_picked_exactly_one`, `home_pick`; `notes/proposed-rule.md`, Sections 6 to 8). BYH:
-  the axioms of the family between the regularised version of Klyubin's empowerment and `ζ` times
-  the individual power, asked of prospects, hold for exactly one metric for each choice of its three
-  numbers (`prospectOptionAxioms_existsUnique`; 13 files `Trial/GoalFree/Prospects*.lean`;
-  `notes/goal-free.md`, Section 15).
+  and the metrics between Klyubin's empowerment and individual power for random times.** Main
+  session: exactly one policy is consistent with the rule of the published note on a hierarchy of
+  models (`OpenHier.consistent_exactly_one`); the user's proposed rule on hierarchies, with exactly
+  one policy if the references read later choices only, and with the robot's own present levels
+  some policy, of which one more sentence picks exactly one (`HierProposal.own_picked`); the same
+  in rounds (`own_picked_exactly_one`, `home_pick`; `notes/proposed-rule.md`, Sections 6 to 8).
+  BYH: the axioms of the family between the regularised version of Klyubin's empowerment and `ζ`
+  times the individual power, asked of prospects, hold for exactly one metric for each choice of
+  its three numbers (`prospectOptionAxioms_existsUnique`; 13 files
+  `Trial/GoalFree/Prospects*.lean`; `notes/goal-free.md`, Section 15).
 - **Merge batch 59 (26 December, GATE-OK at 05:07 UTC): what the proposed rule can lose over a whole
   play on a hierarchy of models, and an example with two models.** If in every situation where the
   robot chooses some action keeps everything, all weighted losses of a play are together at most `k

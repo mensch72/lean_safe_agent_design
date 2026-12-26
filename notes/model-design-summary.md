@@ -108,7 +108,7 @@ $$
 
 where $x'$ is the state after the round in which it takes $a$; the larger $\beta_r$, the more decidedly the robot prefers actions after which $V$ is small. *Example:* with $\beta_r = 10$, and the robot following (5) at every state, also inside the capabilities, at (hall, open, 2) it slightly prefers to shut the door ($0.38$ against $0.31$ for each other action): without a goal Ann may wander into the garden, from which fewer rooms are within reach.
 
-This power is not information-theoretic empowerment, a channel capacity between actions and later states.
+This power is not Klyubin's empowerment, a channel capacity between actions and later states.
 
 **Status.** Computed for this document: the numbers of the example.
 

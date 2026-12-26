@@ -5070,12 +5070,13 @@ residual entropy is taken relative to them, and the mean delay is charged at the
 goals are outcomes or disjoint sets of outcomes, equally likely. Between the two metrics lies a
 family with one more number `β` in `(0, 1)`, the order of the mean after a lot that is seen
 (`betweenPower β ζ r`; `notes/goal-free.md`, Section 9). It can be read as a price for luck: each
-metric of the family is the greatest regularised empowerment over all changed chances if a bit of
-change costs `ζ − 1 + 1/β` bits (`familyPower_bent`). Default for objection: the change is measured
-for each plan by the relative entropy of the new law to the true one. One list of axioms holds
-exactly for the family with its two ends (`family_iff`). The capacity in the Lean development of the
-goal-revelation paper is Klyubin's empowerment of the whole play (`empow_eq_klyubin`); the file with
-this theorem imports the copy `RevealingGoals/`, which stays unchanged.
+metric of the family is the greatest value, over all changed chances, of the regularised version of
+Klyubin's empowerment if a bit of change costs `ζ − 1 + 1/β` bits (`familyPower_bent`). Default for
+objection: the change is measured for each plan by the relative entropy of the new law to the true
+one. One list of axioms holds exactly for the family with its two ends (`family_iff`). The capacity
+in the Lean development of the goal-revelation paper is Klyubin's empowerment of the whole play
+(`empow_eq_klyubin`); the file with this theorem imports the copy `RevealingGoals/`, which stays
+unchanged.
 
 **Several persons and power over time without goals (wave 12, 25 December 2026; plan task 3.8 (h);
 `notes/goal-free.md`, Section 14).** A value `Φ` of groups, that is of lists of numbers of humans
@@ -5105,8 +5106,10 @@ consistent with the rule of the published note. Defaults for objection: a policy
 situation, so the hierarchy is unrolled, with one node for each chain of models; on a hierarchy the
 present goal names the next waypoint to aim at, the overseer has a law of the move for each thing
 they can do, and the cells and harms are sets of situations at the edge. With the robot's own
-present levels, one more sentence picks one of several solutions; several such sentences stand side
-by side, and none is adopted.
+present levels, and finitely many actions of the robot in all, one more sentence picks one of
+several solutions. On hierarchies one such sentence is stated for the proposed rule (`own_picked`),
+and the theorem behind it allows others (`StepRule.picked_exactly_one`); in rounds several stand
+side by side (`Pick`). None is adopted.
 
 **The proposed rule of the robot in one model (wave 12, 26 December 2026; rulings 86, 88 to 92, 118
 and 119; `notes/proposed-rule.md`).** The user's rule is one definition,
@@ -5141,20 +5144,22 @@ Section 2).** Where a situation can recur, the metric is the limit over plays th
 more and more steps, and this is asked as an axiom of its own; the least solution of the recursion
 for the count and the only bounded solution for long-term power are theorems. Defaults for
 objection: at the cut the count is 1; moves and hand-overs both count as steps; values may be
-infinite; long-term power is asked only where time runs on, a condition on the model alone; the
-behaviour of all agents is part of the model.
+infinite; long-term power is asked only where time runs on, a condition on the model alone, and
+where its values at the edge are bounded below; the behaviour of all agents is part of the model.
 
-**The metrics between empowerment and individual power, for random times (wave 12, 26 December 2026;
-ruling 122; plan task 3.8 (h); `notes/goal-free.md`, Section 15).** Asked of prospects, the axioms
-of the family hold for exactly one metric for each `0 < β ≤ 1`, `ζ ≥ 1`, `r ≥ 0`; for `β = 0` no
-metric on prospects meets them. Default for objection: with infinitely many plans the metric is a
-supremum over the ways to draw one of finitely many of them.
+**The metrics between Klyubin's empowerment and individual power, for random times (wave 12, 26
+December 2026; ruling 122; plan task 3.8 (h); `notes/goal-free.md`, Section 15).** Asked of
+prospects, the axioms of the family hold exactly for its metrics with `0 < β ≤ 1`, `ζ ≥ 1` and
+`r ≥ 0`, one for each choice of the three numbers. The metric with `β = 0`, the regularised version
+of Klyubin's empowerment, has no extension from situations to prospects that meets them. Default
+for objection: with infinitely many plans the metric is a supremum over the ways to draw one of
+finitely many of them.
 
-**The same without goals (wave 12, 26 December 2026; plan task 3.8 (h); `notes/goal-free.md`,
-Section 15).** Defaults for objection: at the cut a player has one outcome of volume 1 that surely
-comes at once; at the edge one can stay (`GoalFree.Prospect.CanStay`), so that the count there is at
-least 1 for all numbers. This condition speaks of the prospect alone, and `endless_iff_unique` asks
-for the count of at least 1 directly.
+**Plays that may never end, without goals (wave 12, 26 December 2026; plan task 3.8 (h);
+`notes/goal-free.md`, Section 15).** Defaults for objection: at the cut a player has one outcome of
+volume 1 that surely comes at once; at the edge one can stay (`GoalFree.Prospect.CanStay`), so that
+the count there is at least 1 for all numbers. This condition speaks of the prospect alone, and
+`endless_iff_unique` asks for the count of at least 1 directly.
 
 **Any number of outcomes, without goals (wave 12, 26 December 2026; plan task 3.8 (h);
 `notes/goal-free.md`, Section 15).** `WideProspect` has a measurable space of outcomes with a

@@ -828,7 +828,7 @@ a prospect again (`Hierarchy.outlook`), built from the end of the play backwards
   brings at once one of a few outcomes whose volumes add up to 1, each with a chance equal to its
   volume. Then the axioms hold exactly for the metric of the published note, read as this limit,
   with `ζ ≥ 1` and with exactly one choice of the six numbers. Values may be infinite, and long-term
-  power is asked only where time runs on.
+  power is asked only where time runs on and its values at the edge are bounded below.
 
 So the whole metric of the published note with `ζ ≥ 1` has a list of axioms none of which names a
 goal, on the domain on which the note defines it, as long as each move and each hand-over has

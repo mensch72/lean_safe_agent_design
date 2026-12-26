@@ -47,7 +47,8 @@ in this section `∞` is admitted too, and models in which a situation can recur
 **[Lean]** (`metricAxiomsUnit_iff_unique`) *A power metric meets the axioms of Sections 3 to 6 if
 and only if there is exactly one choice of six numbers `ζ > 0`, `ω_H ≥ 0`, `ξ > 0`, `η > 0`,
 `ω_r > 0`, `κ > 0` for which it is the metric of Section 1 on every such hierarchy, for every finite
-type of players that is not empty.*
+type of players that is not empty.* Here and in the other theorems of this section "exactly one"
+assumes that the robot has at least one action; else nothing moves.
 
 * With the stronger form of the axiom on the steady state the unit is `κ = 1` (`metricAxioms_iff`).
 * The metric of the published note meets the axioms, for all values of its numbers
@@ -118,8 +119,9 @@ limit (`endlessMetric`).*
   (`Hierarchy.Sound.endCount_solves`, `endCount_le`). It is finite if at every situation the terms
   of the waypoints add up to at most some `q < 1` and the counts at the edge are at most `1/(1−q)`;
   then it is at most `1/(1−q)` too (`endCount_le_of_sum`).
-* **Long-term power** is asked only where *time runs on* (`Hierarchy.RunsOn`): for every positive
-  rate `ω` the mean of `e^(−ω D)` over the time `D` of the next `n` steps goes to 0. This holds
+* **Long-term power** is asked only where *time runs on* (`Hierarchy.RunsOn`) and the values at the
+  edge are bounded below. Time runs on if for every positive rate `ω` the mean of `e^(−ω D)` goes to
+  0, where `D` is the time of the next `n` steps and a play that has ended counts 0. This holds
   exactly if the number at the cut does not matter in the limit (`Hierarchy.runsOn_iff`), and in
   particular if for each rate there are a number of steps and a bound `q < 1` such that this mean is
   at most `q` at every situation (`Hierarchy.Sound.runsOn_of_steps`). There the only bounded
