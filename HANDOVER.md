@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 18:18 UTC)
+## Resume here (26 December 2026, 18:30 UTC)
 
 - **State.** `main` is at merge batch 79 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,37 +16,28 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: one helper, `versions-g` (counts that read kinds and durations; births with several
-  kinds of persons and a divisor; a critical power over time). Done, with reports in the private
-  folders `drafts/task-versions-d/`, `task-versions-e/` and `task-versions-f/`: `versions-d` (the
-  metrics; 11 of 12 statements in Lean, the last one on paper as planned), `versions-e` (rules,
-  responsibility, steerability; all 12) and `versions-f` (beliefs, assistance games, hierarchies,
-  continuous models; 14 of its 15 statements, the last one went to `versions-g`). They write in the
-  main checkout, in new files only. The user's ruling 123 (26 December): "only ask me decisions that
-  cause lock ins. remember, we don't settle on any candidates, just characterize them and might
-  recommend some in papers".
-- **Next, in this order.** (1) Batch 80: the table of known measures
-  (`Trial/GoalFree/KnownMeasures.lean`, `KnownPlans.lean`, `KnownGoals.lean`; Lean,
-  `notes/goal-free.md`, Section 17, and the registers are written, not yet merged), births and
-  deaths over time for **any** metric of one moment in which a common gain counts in full
-  (`Trial/Power/BirthsAnyKinds.lean`, `BirthsAny.lean`, `BirthsAnyLists.lean`,
-  `BirthsAnyOrder.lean`, `BirthsAnyWhole.lean`; Lean, `notes/weighted-metric.md`, Sections 6.1 and
-  8, and the registers and the private paper are written) together with the results of the three
-  helpers and the rows of `notes/readings.md`. The briefs with sketches of the proofs are
-  `versions-D.md`, `versions-E.md` and `versions-F.md` in the private folder
-  `drafts/briefs-2026-12-26/`; more than two thirds of the 39 items are done. (2) The private site
-  with the texts of `notes/readings.md` after that. (3) The private paper draft has the table of
-  known measures, the theorems on births and deaths and the weaker axioms of batches 77 and 78 now;
-  left: which passages move to an appendix. (4) In work by the main session: the axiom on seen lots
-  **follows** from the other five axioms of the list for the metrics of order β on prospects
-  (`notes/goal-free.md`, Section 18, asks this). An earlier version of this entry said the opposite;
-  the metric named there breaks the axiom "one after the other", because the second plan may depend
-  on the first outcome. Proved in Lean, in new files only, `Trial/GoalFree/NoLots*.lean` (ten files,
-  0 errors, 0 warnings, standard axioms, not merged yet): `noLotAxioms_iff` (the five axioms without
-  the one on seen lots leave the same metrics as all six), `noLotAxioms_existsUnique` (exactly one
-  choice of the three numbers), `noLotAxioms_needed` (each of the five is needed). To do: docstrings
-  and headers of these files, `notes/goal-free.md` Sections 15 and 18, the header of
-  `Trial/GoalFree/ProspectsFamilyNeeded.lean`, registers. (5) The open points of
+- **Running**: no helper. The four helpers of the third round on the open statements of
+  `notes/readings.md` are done; their reports are in the private folders `drafts/task-versions-d/`
+  (the metrics; 11 of 12 statements in Lean, the last one on paper), `task-versions-e/` (rules,
+  responsibility, steerability; all 12), `task-versions-f/` (beliefs, assistance games, hierarchies,
+  continuous models; 14) and `task-versions-g/` (kinds and durations in one count, kinds of persons
+  with a divisor, a critical power over time; all 3). Their 95 new files lie in the main checkout
+  and are not merged yet. The main session prepares batch 80. The user's ruling 123 (26 December):
+  "only ask me decisions that cause lock ins. remember, we don't settle on any candidates, just
+  characterize them and might recommend some in papers".
+- **Next, in this order.** (1) Batch 80, in the main checkout: (a) the axiom on seen lots follows
+  from the other five axioms of the list for the metrics of order β on prospects
+  (`Trial/GoalFree/NoLots*.lean`, ten files, 0 errors, 0 warnings, every argument explained:
+  `noLotAxioms_iff`, `noLotAxioms_existsUnique`, `noLotAxioms_needed`); to do: `notes/goal-free.md`,
+  Sections 15 and 18, the header of `Trial/GoalFree/ProspectsFamilyNeeded.lean`, registers; (b) the
+  table of known measures (`Trial/GoalFree/KnownMeasures.lean`, `KnownPlans.lean`,
+  `KnownGoals.lean`; note and registers written); (c) births and deaths over time for **any** metric
+  of one moment in which a common gain counts in full (`Trial/Power/BirthsAny*.lean`, five files;
+  `notes/weighted-metric.md`, Sections 6.1 and 8, registers and the private paper written); (d) the
+  95 files of the helpers: read the statements against the reports, then topics, kinds, names and
+  the rows of `notes/readings.md`. (2) Generated files after the merge, then the private site with
+  the texts of `notes/readings.md`. (3) The private paper draft: the result (a), the critical power
+  over time; left: which passages move to an appendix. (4) The open points of
   `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
