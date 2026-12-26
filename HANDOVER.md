@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 11:29 UTC)
+## Resume here (26 December 2026, 11:37 UTC)
 
 - **State.** `main` is at merge batch 73 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -23,14 +23,14 @@ step, is in `HISTORY.md`.
   agents find out, for each of the 170 entries on the definitions behind the main theorems, whether
   the version that could also be meant exists in Lean (brief and results in the scratch folder
   `readings/`; letters A to C); the result becomes a public note. (c) Batch 75 is prepared by
-  scripts in the scratch folder `split/`: `clean.py` (remarks "for review", "trial" and "no sorry"
-  leave the headers; ruling 123) and `move.py` (what the main theorems rest on moves to the library
-  as whole files: 353 of 949 trial files, 159,000 of 367,000 lines; no file is cut, no name changes;
-  a trial run on a copy fits the layers of plan Section 7.3 but for three imports that are to be
-  repaired first). The user's ruling 123 (26 December): "only ask me decisions that cause lock ins.
-  remember, we don't settle on any candidates, just characterize them and might recommend some in
-  papers". No new theorems until the consolidation after the user's review of the state (08:42 UTC)
-  is through.
+  scripts in the scratch folder `split/`, to be run in this order: `pre75.py` (three imports),
+  `clean.py`, `hand75.py` (remarks "for review", "trial" and "no sorry" leave the headers; ruling
+  123), `move.py` (what the main theorems rest on moves to the library as whole files: 353 of 949
+  trial files, 159,000 of 367,000 lines; no file is cut, no name changes; a run on a copy fits the
+  layers planned for Section 7.3 of the plan), and `map75.py` (one map for the library and the
+  trial). The user's ruling 123 (26 December): "only ask me decisions that cause lock ins. remember,
+  we don't settle on any candidates, just characterize them and might recommend some in papers". No
+  new theorems until the consolidation after the user's review of the state (08:42 UTC) is through.
 - **Next, in this order.** (1) Merge batch 74; new dump, map and checks. (2) Batch 75: `clean.py`,
   the three repairs, `move.py` with the new dump, full build, layers in `scripts/check_sources.py`
   and in plan Section 7.3, a map of the whole repository instead of `Trial/MAP.md`, README. (3) The
