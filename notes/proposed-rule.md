@@ -389,7 +389,9 @@ of responsibility of the robot for the harm in the library `Responsibility`:
 * the negligences give variant 4 (`negligence_degree`).
 
 If the humans behave as the robot predicts, the four variants agree, and each is the sum of the
-contributions in reading 1 (`HierProposal.predicted_degree`).
+contributions in reading 1 (`HierProposal.predicted_degree`). The mean of this sum is exactly the
+avoidable part of the chance of harm: `P_s(harm) = V(s) + E Σ_t ρ(s_t, a_t)` for every behaviour of
+the robot (`HierProposal.harmChance_eq_sum`, `Trial/Rules/HierSum.lean`).
 
 ## 9. Open, and for review
 

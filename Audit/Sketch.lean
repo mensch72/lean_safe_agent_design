@@ -768,6 +768,7 @@ import Trial.Rules.HierPlayExample
 import Trial.Rules.HierProposal
 import Trial.Rules.HierRounds
 import Trial.Rules.HierRule
+import Trial.Rules.HierSum
 import Trial.Rules.HierWorst
 import Trial.Rules.HierWorstRule
 import Trial.Rules.PlayBounds
