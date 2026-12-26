@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 14:49 UTC)
+## Resume here (26 December 2026, 15:03 UTC)
 
 - **State.** `main` is at merge batch 77 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -23,19 +23,24 @@ step, is in `HISTORY.md`.
   reports in the private folders `drafts/task-versions-b2/`, `-c2/`. The helper for `versions-A.md`
   has ended (items 5 and 6 proved, four files for the next batch; item 7 is open, with sketches on
   paper in `drafts/task-versions-a2/PROGRESS.md`). The first round of all three is merged (batch
-  77). The main session writes `Trial/Power/BirthsKinds.lean` (groups with players of several kinds:
-  one weight for each kind is all that is left open; checked) and then `BirthsSeen.lean` (which
-  rules on births and deaths over time the axioms leave). The user's ruling 123 (26 December): "only
-  ask me decisions that cause lock ins. remember, we don't settle on any candidates, just
-  characterize them and might recommend some in papers".
+  77). The main session has proved, in four new files of `Trial/Power/` that wait for batch 78,
+  which rules on births and deaths over time the axioms leave: `BirthsKinds.lean` (groups with
+  players of several kinds: exactly one weight for each kind stays open), `BirthsSeen.lean`,
+  `BirthsSeenAxioms.lean` (each axiom over time as a condition on the weights) and
+  `BirthsSeenLists.lean` (of the three axioms *who lives in no situation still to come does not
+  count*, *an earlier death changes nothing before it* and *the metric's own later values suffice*,
+  each two single out one of the three rules, and all three contradict each other). The user's
+  ruling 123 (26 December): "only ask me decisions that cause lock ins. remember, we don't settle on
+  any candidates, just characterize them and might recommend some in papers".
 - **Next, in this order.** (1) The private site with the texts of `notes/readings.md` after batch 77
-  (the generated files and `MAP.md` are done). (2) Births and deaths over time: lists of axioms for
-  the rules (A), (B), (C) of `notes/weighted-metric.md`, Section 6.1. (3) When the helpers have
-  ended: read their statements against `notes/readings.md` and merge their files as batch 78 (the
-  steps are in the private guide `drafts/merge-tools/README.md`); once no helper is running, the
-  last explanations of arguments (`args.py` in the private folder `drafts/merge-tools/scratch/`).
-  (4) The open points of `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`,
-  Section 8. (5) The private paper draft: the remaining points of its internal review.
+  (the generated files and `MAP.md` are done). (2) Births and deaths over time: the new results go
+  into `notes/weighted-metric.md`, Sections 6.1 and 8, and into the registers. (3) When the helpers
+  have ended: read their statements against `notes/readings.md` and merge their files as batch 78
+  (the steps are in the private guide `drafts/merge-tools/README.md`); once no helper is running,
+  the last explanations of arguments (`args.py` in the private folder
+  `drafts/merge-tools/scratch/`). (4) The open points of `notes/proposed-rule.md`, Section 10, and
+  of `notes/weighted-metric.md`, Section 8. (5) The private paper draft: the remaining points of its
+  internal review.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
