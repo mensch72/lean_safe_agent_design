@@ -794,6 +794,10 @@ import Trial.Rules.ProposalRefs
 import Trial.Rules.ProposalStrict
 import Trial.Rules.ProposalTree
 import Trial.Rules.ProposalTreeWF
+import Trial.Rules.ProposalWorst
+import Trial.Rules.ProposalWorstDegree
+import Trial.Rules.ProposalWorstRule
+import Trial.Rules.ProposalWorstTree
 import Trial.Rules.RefAxioms
 import Trial.Rules.RefAxiomsDecline
 import Trial.Rules.RefAxiomsExclusion

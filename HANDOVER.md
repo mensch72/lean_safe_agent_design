@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 05:29 UTC)
+## Resume here (26 December 2026, 05:30 UTC)
 
-- **State.** `main` is at merge batch 59 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 60 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -19,25 +19,18 @@ Keep this file current: update it whenever the state changes, and push.
   open that holds work up.
 - **Running**, at most three agents at a time: one, AUT (agent `aa9a6319fdc142cef`), which checks
   the claims of the batches 56 to 59 against the Lean statements (private `drafts/audit-12/`). Part
-  1, the paper draft, is done and applied: one claim wrong as told, one too strong, five hypotheses
-  missing in the words, no Lean statement affected; parts 2 to 5 (notes, definitions, registers) are
-  running. The main session: four new files `Trial/Rules/ProposalWorst*.lean` (done, for batch 60: a
-  third reading of the robot's contribution to harm, by what people may do and not by what the robot
-  predicts; the bound on the chance of harm then holds whatever people do, and in the tree in which
-  people decide the sum over a play is a degree of responsibility), their rows in the registers, and
-  the paper draft (`drafts/paper-power/`, 82 pages). The user is asleep and said at 23:23 UTC on 25
-  December: "go on autonomously until morning"; a short message with the results of the night, the
-  newest PDF of the paper draft and the reading list is to be ready then; after it, one at a time,
-  two decisions (publish the section without goals in the note; one paper or several). The helper
-  sessions A and B are idle. After a usage limit the container is new: the hourly scheduled task
-  "Wave 12 watchdog" starts the main session again; it is to follow the minute of the resets if that
-  moves.
-- **Next, in this order.** (1) Merge batch 60 (`ProposalWorst.lean`, `ProposalWorstTree.lean`,
-  `ProposalWorstDegree.lean`, `ProposalWorstRule.lean`) with its rows in the registers. (2) The
-  message to the user. (3) Apply the findings of AUT on the notes, after a check of each against the
-  Lean statement. (4) The open points of `notes/proposed-rule.md`, Section 9, and of
-  `notes/goal-free.md`, `notes/weighted-metric.md` and `notes/constrained-rules.md`. (5) Task 6.6:
-  the other readings of entities as players.
+  1, the paper draft, is done and applied; the notes, definitions and registers are running. The
+  main session: the message to the user, who is asleep and said at 23:23 UTC on 25 December: "go on
+  autonomously until morning"; a short message with the results of the night, the newest PDF of the
+  paper draft and the reading list is to be ready then; after it, one at a time, two decisions
+  (publish the section without goals in the note; one paper or several). The helper sessions A and B
+  are idle. After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog"
+  starts the main session again; it is to follow the minute of the resets if that moves.
+- **Next, in this order.** (1) The message to the user. (2) Apply the findings of AUT on the notes,
+  after a check of each against the Lean statement. (3) The results of batch 60 in the paper draft.
+  (4) The open points of `notes/proposed-rule.md`, Section 9, and of `notes/goal-free.md`,
+  `notes/weighted-metric.md` and `notes/constrained-rules.md`. (5) Task 6.6: the other readings of
+  entities as players.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -74,7 +67,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 59 below.
+  of the merge batches 1 to 60 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -937,6 +930,15 @@ Keep this file current: update it whenever the state changes, and push.
   example the variant of the note's rule that counts how long an action lasts has exactly three
   solutions in each situation where the robot chooses (`HierExample.follows_iff`), and the
   hypotheses of the bound are met (`HierExample.kept`). `notes/proposed-rule.md`, Section 8.
+- **Merge batch 60 (26 December, GATE-OK at 05:30 UTC): contributions to harm by what people may do,
+  not by what the robot predicts.** A third reading of the robot's own contribution to a harm: by
+  how much an action raises `W(s)`, the least chance of harm that the robot can guarantee whatever
+  people do (`Proposal.harmWorst`). Whatever people do, the chance of harm is at most `W` at the
+  start plus the mean of the sum of these contributions (`Proposal.harmIf_le_sum`); under the
+  proposed rule it is at most `W + rank * C / b_R` if at every state some action keeps everything
+  (`Proposal.Held.play_worst`). In the tree in which people decide, too, the sum over a play is the
+  degree of responsibility in variant 2 (`Proposal.worst_degree_eq_sum`).
+  `Trial/Rules/ProposalWorst*.lean`; `notes/proposed-rule.md`, Sections 5 and 6.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

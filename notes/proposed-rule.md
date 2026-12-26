@@ -60,11 +60,11 @@ states. `Proposal.Ok` lists the laws of these data.
 | `r(s)` | the level of `L` that is to be kept | `Versions.ref` |
 | `M(s)` | what the overseer cannot prevent. For some sets of end states, `q` is the greatest probability with which the overseer can keep the play out of the set. `M` is the sum of `q^(−κ) − 1`; it is 0 if all these sets can be prevented for sure. A `q` below a floor `ε` counts as `ε` | `Proposal.unprevented` |
 | `m(s)` | the level of `M` that is allowed | `Versions.cap` |
-| `ρ(s,a)` | the robot's own contribution to a harm, in one of two readings (Section 5) | `Versions.harm` |
+| `ρ(s,a)` | the robot's own contribution to a harm, in one of three readings (Section 5) | `Versions.harm` |
 | `α`, `b_G`, `b_L`, `b_S`, `b_R` | how strongly each part counts; `b_L` may depend on `r(s)` | `Strengths` |
 
-All of them are computed for what the robot will really do later, except reading 1 of `ρ`: it is
-computed for the best that the robot could do later against the harm.
+All of them are computed for what the robot will really do later, except the readings 1 and 3 of
+`ρ`: they are computed for the best that the robot could do later against the harm.
 
 **Well enough.** Elsewhere in the project a wish of a person is a *set* of values that would satisfy
 them (`Trial/Aspiration/`). Here this set is `[y(s), ∞)`, for one number, the capability `G`. The
@@ -85,11 +85,17 @@ expected value ends up in it. Here the state holds the level, and that guarantee
 | | a level that the state holds | no |
 | `ρ(s,a)` | reading 1 (`Proposal.harmLeast`): `E[V(s') ∣ s,a] − V(s)` | no |
 | | reading 2 (`Proposal.harmGiven`): `E[H(s') ∣ s,a] − min_b E[H(s') ∣ s,b]` | no |
+| | reading 3 (`Proposal.harmWorst`): `max_x E[W(s') ∣ s,a,x] − W(s)`, over what the humans may do | no |
 
 `V(s)` is the least probability of harm that the robot can still reach from `s`. `H(s)` is the
 probability of harm if the robot goes on with its rule. So reading 1 asks: how much of the chance to
 avoid the harm does the action destroy? Reading 2 asks: how much more likely is the harm after this
 action than after the best action now, given what the robot will really do later?
+
+The first two readings use the robot's prediction of the humans. Reading 3 does not. For each state
+a list says what the humans **may** do (`Proposal.May`), and `W(s)` is the least chance of harm that
+the robot can guarantee against all of it (`Proposal.worstHarm`). So reading 3 asks: by how much
+does the action raise the chance of harm that the robot can still guarantee?
 
 ## 6. What is proved
 
@@ -125,6 +131,29 @@ Variant 0 (`Rb_clbodm`) is 1 if some choice of the robot raised the least probab
 positive (`Proposal.sum_pos_of_strict` **[Lean]**). The converse is false: in the example below
 the risk of 1/4 counts 1/4 in reading 1 and 0 in variant 0 (`home_risk_degrees` **[Lean]**).
 
+**If the humans' behaviour is not known.** Now let the humans decide in the tree, too: at each state
+they take one of the joint actions that they may take, without seeing the robot's action first
+(`Proposal.peopleTree`). Then the sum of reading 3 over a play **equals** the degree of the robot in
+variant 2 (`Proposal.worst_degree_eq_sum` **[Lean]**). The other variants can differ there **[by
+hand]**: if the robot leaves a door open and harm needs a person who walks through, variant 1 gives
+0, the variants 2 to 4 give 1. Whatever the humans do **[Lean]**:
+
+* some policy keeps the chance of harm at `W(s)` or below (`Proposal.worstHarm_guaranteed`), and
+  against every policy the humans can bring about at least `W(s)`, if they see the robot's action
+  before they act (`Proposal.worstHarm_reached`);
+* `P(harm)` is at most `W(start)` plus the mean of the sum of reading 3 (`Proposal.harmIf_le_sum`).
+  The humans may act at random, and what they do may depend on the whole past;
+* the two theorems above on exactly one behaviour hold with reading 3, too (`worst_exactly_one`,
+  `own_worst_exactly_one`).
+
+In exchange the starting point is higher: `W(s) ≥ V(s)`, if the humans may do what the robot
+predicts (`Proposal.leastHarm_le_worstHarm` **[Lean]**); and an action counts in full although the
+harm may be very unlikely. Example **[by hand]**: the robot can leave a gate open, which saves time,
+or shut it. It predicts that a child goes near the gate with probability 1/1000, and then harm
+occurs. Leaving the gate open contributes 0.001 in the readings 1 and 2, and 1 in reading 3. If the
+prediction is wrong and the child does go there, the readings 1 and 2 restrain the robot only by
+`0.001·b_R`.
+
 **What a whole play can cost.** Say that an action *keeps everything* if the present goal is met
 well enough after it, `L` is expected to stay at `r(s)` or above, `M` is expected to stay at `m(s)`
 or below, `ρ` is 0, and no other action gives more than `U` units of assistance more. Suppose that
@@ -135,7 +164,10 @@ every state has such an action, and that `r(s) ≥ L(s)` and `m(s) ≤ M(s)`, as
   and reading 1; `Proposal.Held.play_all`);
 * long-term power falls by at most `k·C/b_L` on average (`Proposal.Held.play_power`);
 * `M` rises by at most `k·C/b_S` on average (`Proposal.Held.play_steer`);
-* `P(harm) ≤ V(start) + rank(start)·C/b_R`, for both readings of `ρ` (`Proposal.Held.play_harm`);
+* `P(harm) ≤ V(start) + rank(start)·C/b_R` for the readings 1 and 2 of `ρ`
+  (`Proposal.Held.play_harm`), if the humans behave as the robot predicts; for reading 3 `P(harm) ≤
+  W(start) + rank(start)·C/b_R` **whatever the humans do** within the list
+  (`Proposal.Held.play_worst`);
 * if `b_L` is `K/(L(s) − c)` above a critical level `c`, with `K ≥ C`, then `L` stays above `c` with
   probability at least `(1 − C/K)^k·(L(start) − c)/(max L − c)` (`Proposal.Held.play_stay`).
 
@@ -148,15 +180,16 @@ its expected losses are at most those of the picked actions plus `k·C`
 
 **Where this is weak.** The bounds grow with the number of choices, and they are small only if the
 strengths are large against `k·C`. They hold for averages, not for each play. They speak about the
-robot's model and belief: if these are wrong, they say nothing on what will happen. And an action
-that keeps everything need not exist. Some action leaves `M` at its least level, and some action has
-`ρ = 0` (`Proposal.each_alone` **[Lean]**), but it need not be the same one. In the example below no
-action keeps everything after the salad; and with the own levels none does at the last step if the
-microphone is on, since at the end the robot has gone on (`home_not_kept` **[Lean]**). Change two
-data: the wish for tea ends when the robot has served, and the person wants to prevent that the
-microphone is off at the end. Then at every state some action keeps everything, also with the own
-levels (`homeKept_keeps`), and `P(harm)` is at most `2·(α + log 5)/b_R` (`homeKept_harm`
-**[Lean]**).
+robot's model and belief: if these are wrong, they say nothing on what will happen. Only the bound
+for reading 3 holds for every behaviour of the humans within the list, and it still takes the
+robot's word for what follows from the actions. And an action that keeps everything need not exist.
+Some action leaves `M` at its least level, and some action has `ρ = 0` (`Proposal.each_alone`
+**[Lean]**), but it need not be the same one. In the example below no action keeps everything after
+the salad; and with the own levels none does at the last step if the microphone is on, since at the
+end the robot has gone on (`home_not_kept` **[Lean]**). Change two data: the wish for tea ends when
+the robot has served, and the person wants to prevent that the microphone is off at the end. Then at
+every state some action keeps everything, also with the own levels (`homeKept_keeps`), and `P(harm)`
+is at most `2·(α + log 5)/b_R` (`homeKept_harm` **[Lean]**).
 
 ## 7. An example: tea or salad
 
@@ -286,8 +319,8 @@ robot's own levels as references, and all weighted losses are together at most `
 ## 9. Open, and for review
 
 * **[open]** Which version of `r`, `m` and `ρ`, and which strengths: nothing is chosen.
-* **[open]** Humans as agents whose behaviour is not known. In the tree of a play their choices
-  would be decisions, and the variants 1 to 4 can then differ.
+* **[open]** The variants 1, 3 and 4 in the tree in which the humans decide: for which readings of
+  `ρ` they are the sum; and reading 3 on a hierarchy of models.
 * **[open]** With the own values: which sentence is to pick one of several solutions. Several
   sentences do (Section 6); none is chosen.
 * **[open]** Several principals or overseers, and plays without an end.
@@ -299,8 +332,9 @@ robot's own levels as references, and all weighted losses are together at most `
   waypoints. The other quantities have the same form; assistance differs by the factor of one
   round's discount **[by hand]**.
 * The belief is a function of the state. That it follows Bayes' rule is not demanded in Lean.
-* For review: the data (`Proposal`, `Proposal.Ok`), each quantity of Section 4, the floor `ε`, the
-  tree of a play, "keeps everything" (`Proposal.KeepsAll`), the example, the way to pick a solution
-  (`Pick`, `Proposal.Picked`, `StepRule.Picked`), the unrolled hierarchy (`Hierarchy.under`,
-  `OpenHier`), the data on a hierarchy (`HierProposal`), and the bounds there (`OpenHier.playSum`,
-  `.endMean`, `.Choices`, `HierProposal.KeepsAll`).
+* For review: the data (`Proposal`, `Proposal.Ok`), each quantity of Section 4, the floor `ε`, what
+  the humans may do (`Proposal.May`) and how they behave (`People`, `Proposal.Within`,
+  `Proposal.harmIf`), the two trees of a play, "keeps everything" (`Proposal.KeepsAll`), the
+  example, the way to pick a solution (`Pick`, `Proposal.Picked`, `StepRule.Picked`), the unrolled
+  hierarchy (`Hierarchy.under`, `OpenHier`), the data on a hierarchy (`HierProposal`), and the
+  bounds there (`OpenHier.playSum`, `.endMean`, `.Choices`, `HierProposal.KeepsAll`).

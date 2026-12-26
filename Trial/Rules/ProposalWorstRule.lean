@@ -1,0 +1,119 @@
+import Trial.Rules.ProposalBrouwer
+import Trial.Rules.ProposalPick
+import Trial.Rules.ProposalWorst
+
+/-!
+# The proposed rule with the third reading of the contribution to harm (trial)
+
+`Trial/Rules/ProposalWorst.lean` measures the robot's contribution to a harm by what the humans
+**may** do (`Proposal.harmWorst`), not by what the robot predicts. This file shows that the theorems
+on the proposed rule hold with this reading, too:
+
+* **`worst_exactly_one`**: if the reference and the level read later choices only, exactly one
+  behaviour follows the rule.
+* **`own_worst_exists`**, **`own_worst_exactly_one`**: if they are the robot's own values `L(s)` and
+  `M(s)`, some behaviour follows it, and a pick leaves exactly one.
+
+The reason is that the reading does not depend on the robot's policy (`harmWorst_const`).
+
+**Status**: every theorem is proved with the standard axioms only; no `sorry`. No new definition.
+-/
+
+namespace SafeAgents.Constrained
+
+variable {n : ℕ} {St Ar Ah Γ Θ : Type} {D : Proposal n St Ar Ah Γ Θ} {v : Versions St Ar}
+  {could : St → List (List Ah)}
+
+/-- **The third reading does not depend on the policy.**
+
+* `π`, `π'`: two policies
+* `s`, `a`: a state and an action
+
+The result is an equation. -/
+theorem Proposal.harmWorst_const (π π' : St → FinDist ℝ Ar) (s : St) (a : Ar) :
+    D.harmWorst could π s a = D.harmWorst could π' s a := rfl
+
+/-- **The measures of the project fit the induction** with this reading.
+
+* `hD`: the laws of the data
+* `hL`: the measure of long-term power fits the induction, for example `paperLP_fits`
+* `κ`, `ε`, `hM`: what the overseer cannot prevent is measured by the deficit
+* `hh`: the contribution to harm is the third reading
+
+The result is `v.Fits D`. -/
+theorem worst_fits (hD : D.Ok) (hL : LPFits v.lp) {κ : ℕ} {ε : ℝ}
+    (hM : v.steer = D.unprevented κ ε) (hh : v.harm = D.harmWorst could) : v.Fits D where
+  lp := hL
+  steer := (measures_fit (v := { v with harm := D.harmLeast }) hD hL hM (.inl rfl)).steer
+  harm _ _ _ _ _ _ _ _ _ := by
+    rw [hh]
+    rfl
+
+/-- **The measures of the project are continuous** with this reading and the own references.
+
+* `hD`: the laws of the data
+* `hL`: the measure of long-term power is continuous, for example `paperLP_cont`
+* `hr`: the reference is the own one
+* `κ`, `ε`, `hε`, `hM`: what the overseer cannot prevent is measured by the deficit
+* `hm`: the level is the own one
+* `hh`: the contribution to harm is the third reading
+
+The result is `v.ContIn D`. -/
+theorem worst_cont (hD : D.Ok) (hL : LPCont v.lp) (hr : v.ref = D.refOwn v.lp) {κ : ℕ} {ε : ℝ}
+    (hε : 0 < ε) (hM : v.steer = D.unprevented κ ε) (hm : v.cap = v.steer)
+    (hh : v.harm = D.harmWorst could) : v.ContIn D := by
+  have h := measures_cont (v := { v with harm := D.harmLeast }) hD hL hr hε hM hm (.inl rfl)
+  refine ⟨h.lp, h.ref, h.steer, h.cap, fun a => ?_⟩
+  intro X _ p hB hp s
+  rw [hh]
+  exact continuous_const
+
+variable {b : Strengths}
+
+/-- **Exactly one behaviour follows the rule** with this reading, if the reference and the level
+read later choices only.
+
+* `hD`: the laws of the data
+* `b`: the strengths
+* `hL`, `κ`, `ε`, `hM`, `hh`: as in `worst_fits`
+* `hr`, `hm`: the reference and the level read later choices only, for example the least level
+
+The result is such a behaviour, and every other one agrees with it at every state before the end. -/
+theorem worst_exactly_one [DecidableEq St] (hD : D.Ok) (b : Strengths) (hL : LPFits v.lp) {κ : ℕ}
+    {ε : ℝ} (hM : v.steer = D.unprevented κ ε) (hh : v.harm = D.harmWorst could)
+    (hr : D.Later v.ref) (hm : D.Later v.cap) : ∃ p, D.Obeys b v p ∧ ∀ p', D.Obeys b v p' →
+      ∀ s, D.model.terminal s = false → p' s = p s :=
+  obeys_exactly_one hD b (worst_fits hD hL hM hh) hr hm
+
+/-- **Some behaviour follows the rule** with this reading and the robot's own values as references.
+
+* `[Finite St]`, `[Finite Ar]`: finitely many states and robot actions
+* `hD`, `hb`: the laws of the data; the strength of the restraint of power is continuous
+* `hL`, `hr`, `κ`, `ε`, `hε`, `hM`, `hm`, `hh`: as in `worst_cont`
+
+The result is a behaviour. -/
+theorem own_worst_exists [Finite St] [Finite Ar] (hD : D.Ok) (hb : Continuous b.power)
+    (hL : LPCont v.lp) (hr : v.ref = D.refOwn v.lp) {κ : ℕ} {ε : ℝ} (hε : 0 < ε)
+    (hM : v.steer = D.unprevented κ ε) (hm : v.cap = v.steer) (hh : v.harm = D.harmWorst could) :
+    ∃ p, D.Obeys b v p :=
+  obeys_exists hD hb (worst_cont hD hL hr hε hM hm hh)
+
+/-- **With a pick exactly one behaviour is left**, with this reading and the robot's own values.
+
+* the arguments: as in `own_worst_exists`; and
+* `hL'`: the measure of long-term power fits the induction
+* `k`, `hk`: the pick and its laws, for example `picks_ok`
+
+The result is a behaviour that follows the rule and is picked, and every other one agrees with it at
+every state before the end. -/
+theorem own_worst_exactly_one [Finite St] [Finite Ar] (hD : D.Ok) (hb : Continuous b.power)
+    (hL : LPCont v.lp) (hL' : LPFits v.lp) (hr : v.ref = D.refOwn v.lp) {κ : ℕ} {ε : ℝ}
+    (hε : 0 < ε) (hM : v.steer = D.unprevented κ ε) (hm : v.cap = v.steer)
+    (hh : v.harm = D.harmWorst could) {k : Pick} (hk : k.Ok) :
+    ∃ p, D.Picked b v k p ∧ ∀ p', D.Picked b v k p' →
+      ∀ s, D.model.terminal s = false → p' s = p s := by
+  obtain ⟨h1, h2⟩ := own_fromNow hD hL' κ ε
+  exact picked_exactly_one hD hb (worst_cont hD hL hr hε hM hm hh) (worst_fits hD hL' hM hh)
+    (hr ▸ h1) (by rw [hm, hM]; exact h2) hk
+
+end SafeAgents.Constrained
