@@ -3,19 +3,19 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 710 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 823 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 51 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 200: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
-  * **link**, 85: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 111: which axioms a given metric or rule meets, without a characterisation
+  * **version**, 257: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **link**, 89: compares two metrics, two layers, or a notion of this project with one from the literature
+  * **verdicts**, 119: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 118: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
-  * **example**, 78: worked numbers, or a test that a definition can be computed
-  * **tools**, 116: lemmas and constructions that other files use
+  * **example**, 88: worked numbers, or a test that a definition can be computed
+  * **tools**, 150: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
 ## Topics
@@ -24,17 +24,17 @@ The modules stand under 51 topics. The mark in front of a module:
 |---|---|---|---|---|
 | **The metric of the published note** | | | | |
 | [One model out of a hierarchy, and its count](#one-model-out-of-a-hierarchy-and-its-count) | How is the metric computed from a hierarchy of models that refine each other? |  | 15 | 6 |
-| [Axioms on the count of one person](#axioms-on-the-count-of-one-person) | Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints? |  | 15 | 23 |
-| [Axioms on the power of all and on long-term power](#axioms-on-the-power-of-all-and-on-long-term-power) | Which axioms force the aggregate over people with their numbers, and the discounted sum over time? |  | 14 | 20 |
+| [Axioms on the count of one person](#axioms-on-the-count-of-one-person) | Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints? |  | 15 | 32 |
+| [Axioms on the power of all and on long-term power](#axioms-on-the-power-of-all-and-on-long-term-power) | Which axioms force the aggregate over people with their numbers, and the discounted sum over time? |  | 14 | 27 |
 | [One list of axioms for the whole metric](#one-list-of-axioms-for-the-whole-metric) | Do the axioms leave exactly the metric of the note, with exactly one choice of its six numbers? | 1 | 6 | 7 |
-| [Plays that may never end](#plays-that-may-never-end) | What is the metric where situations can recur? | 1 | 8 | 2 |
-| [Births, deaths, and which human lives which life](#births-deaths-and-which-human-lives-which-life) | Who is counted if people are born or die, and does it matter which human lives which life? |  |  | 26 |
+| [Plays that may never end](#plays-that-may-never-end) | What is the metric where situations can recur? | 1 | 8 | 7 |
+| [Births, deaths, and which human lives which life](#births-deaths-and-which-human-lives-which-life) | Who is counted if people are born or die, and does it matter which human lives which life? |  |  | 42 |
 | **Power without goals** | | | | |
-| [One choice with finitely many outcomes](#one-choice-with-finitely-many-outcomes) | Which axioms that name no goal leave exactly the individual power of the note? | 1 | 15 | 4 |
-| [Klyubin's empowerment and its regularised version](#klyubins-empowerment-and-its-regularised-version) | Which axioms hold exactly for a channel capacity, and how does it compare with individual power? | 3 | 23 | 5 |
-| [The family between the two metrics](#the-family-between-the-two-metrics) | What lies between the regularised version and individual power, and which list of axioms holds for all of it? | 1 | 17 | 6 |
-| [Several rounds, and how well a goal can be read from behaviour](#several-rounds-and-how-well-a-goal-can-be-read-from-behaviour) | How do the metrics of a whole play compare with the predictability of a goal? | 1 | 4 | 2 |
-| [Random times, plans that may fail, any number of plans](#random-times-plans-that-may-fail-any-number-of-plans) | Do the characterisations hold where outcomes come at random times or not at all? |  | 11 | 21 |
+| [One choice with finitely many outcomes](#one-choice-with-finitely-many-outcomes) | Which axioms that name no goal leave exactly the individual power of the note? | 1 | 15 | 9 |
+| [Klyubin's empowerment and its regularised version](#klyubins-empowerment-and-its-regularised-version) | Which axioms hold exactly for a channel capacity, and how does it compare with individual power? | 3 | 23 | 10 |
+| [The family between the two metrics](#the-family-between-the-two-metrics) | What lies between the regularised version and individual power, and which list of axioms holds for all of it? | 1 | 17 | 9 |
+| [Several rounds, and how well a goal can be read from behaviour](#several-rounds-and-how-well-a-goal-can-be-read-from-behaviour) | How do the metrics of a whole play compare with the predictability of a goal? | 1 | 4 | 7 |
+| [Random times, plans that may fail, any number of plans](#random-times-plans-that-may-fail-any-number-of-plans) | Do the characterisations hold where outcomes come at random times or not at all? |  | 11 | 31 |
 | [Any set of outcomes](#any-set-of-outcomes) | What remains if the outcomes form any measurable space? |  |  | 14 |
 | [Several persons, hierarchies, the complete metric](#several-persons-hierarchies-the-complete-metric) | Do axioms that name no goal leave exactly the complete metric of the note, on every hierarchy? | 1 | 8 | 5 |
 | **A pool of candidate axioms** | | | | |
@@ -44,11 +44,11 @@ The modules stand under 51 topics. The mark in front of a module:
 | **Rules of the robot** | | | | |
 | [Families of rules, from axioms](#families-of-rules-from-axioms) | Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability? | 1 | 16 | 16 |
 | [What long-term power is compared with](#what-long-term-power-is-compared-with) | A decline from which level: the present one, the one at the start, the greatest that some action leaves? |  | 16 | 37 |
-| [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 30 |
+| [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 38 |
 | [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 14 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
-| [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 12 |
-| [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 20 |
+| [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 15 |
+| [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 26 |
 | [Aspirations instead of maximisation](#aspirations-instead-of-maximisation) | Can a robot meet an aspiration, a set of acceptable values, without maximising anything? | 2 | 7 | 11 |
 | [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 9 | 25 |
 | **The axioms of the EMPO paper** | | | | |
@@ -59,25 +59,25 @@ The modules stand under 51 topics. The mark in front of a module:
 | [Renaming, and the order of simultaneous events](#renaming-and-the-order-of-simultaneous-events) | Do the metrics ignore names, and the order in which simultaneous moves are written? |  | 4 | 22 |
 | [Two plays side by side](#two-plays-side-by-side) | What is the product of two models, with rounds, clocks or ticks? |  |  | 11 |
 | **Steerability** | | | | |
-| [Prevention along a path](#prevention-along-a-path) | How well can an overseer prevent things step by step, against the best that is possible? | 1 | 17 | 7 |
-| [One robot](#one-robot) | Which axioms leave the prevention steerability of one robot? | 1 | 4 | 11 |
-| [A fleet of robots](#a-fleet-of-robots) | Which axioms leave the aggregate over several robots, with kinds and with weights? | 4 | 10 | 20 |
+| [Prevention along a path](#prevention-along-a-path) | How well can an overseer prevent things step by step, against the best that is possible? | 1 | 17 | 9 |
+| [One robot](#one-robot) | Which axioms leave the prevention steerability of one robot? | 1 | 4 | 13 |
+| [A fleet of robots](#a-fleet-of-robots) | Which axioms leave the aggregate over several robots, with kinds and with weights? | 4 | 10 | 22 |
 | **Responsibility, ambiguity, groups** | | | | |
-| [Our models as trees of the responsibility library](#our-models-as-trees-of-the-responsibility-library) | Do the theorems of the responsibility library hold on our models? | 3 | 11 | 20 |
+| [Our models as trees of the responsibility library](#our-models-as-trees-of-the-responsibility-library) | Do the theorems of the responsibility library hold on our models? | 3 | 11 | 22 |
 | [Moves without probabilities, and groups that act as one](#moves-without-probabilities-and-groups-that-act-as-one) | What is a value if the chances of a move are unknown, and what can a group do that shares its information? |  |  | 8 |
 | **Beliefs and inference** | | | | |
-| [What an AI player remembers and believes](#what-an-ai-player-remembers-and-believes) | When is the memory of an AI player a posterior, and when do two AI players agree? | 1 | 7 | 16 |
-| [Models inside models](#models-inside-models) | Does a model code that may contain itself have exactly one value? | 1 | 7 | 1 |
-| [Assistance games](#assistance-games) | Can an assistance game be solved with the belief as the robot's memory? | 2 | 8 | 6 |
-| [Active inference, and how to be satisfied with enough](#active-inference-and-how-to-be-satisfied-with-enough) | How do the forms of the expected free energy compare, and what does a rule guarantee that stops at enough? | 2 | 6 | 13 |
+| [What an AI player remembers and believes](#what-an-ai-player-remembers-and-believes) | When is the memory of an AI player a posterior, and when do two AI players agree? | 1 | 7 | 19 |
+| [Models inside models](#models-inside-models) | Does a model code that may contain itself have exactly one value? | 1 | 7 | 3 |
+| [Assistance games](#assistance-games) | Can an assistance game be solved with the belief as the robot's memory? | 2 | 8 | 10 |
+| [Active inference, and how to be satisfied with enough](#active-inference-and-how-to-be-satisfied-with-enough) | How do the forms of the expected free energy compare, and what does a rule guarantee that stops at enough? | 2 | 6 | 20 |
 | **Hierarchies of models** | | | | |
-| [Two-level models and options](#two-level-models-and-options) | When is a coarse model exact for policies over options of the fine one? | 2 | 7 | 8 |
+| [Two-level models and options](#two-level-models-and-options) | When is a coarse model exact for policies over options of the fine one? | 2 | 7 | 13 |
 | [Bounds on coarse models, and updates](#bounds-on-coarse-models-and-updates) | Which bounds does a coarse model give, and what happens to them if a part is refined? | 1 | 4 | 3 |
 | [Discretised time](#discretised-time) | How far is a model with time steps from one with waits of any law? | 1 | 2 | 6 |
 | [Families of models of partial scope](#families-of-models-of-partial-scope) | What do models that each cover a part of the world say together? |  |  | 21 |
 | [Players that stand for several humans](#players-that-stand-for-several-humans) | What is lost if one player stands for many humans or for a group? |  |  | 20 |
 | **Other layers** | | | | |
-| [Continuous states and times](#continuous-states-and-times) | Do the finite definitions agree with those by measures, and how far is a model that is cut? | 3 | 13 | 11 |
+| [Continuous states and times](#continuous-states-and-times) | Do the finite definitions agree with those by measures, and how far is a model that is cut? | 3 | 13 | 13 |
 | [The model in the robot's head against reality](#the-model-in-the-robots-head-against-reality) | How wrong are the values if the robot's model is wrong? | 4 | 7 | 12 |
 | [Worked examples with exact numbers](#worked-examples-with-exact-numbers) | Do the definitions compute what was worked out by hand? |  | 2 | 9 |
 | **Foundations** | | | | |
@@ -131,7 +131,10 @@ Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints?
 * [`countAxioms_iff`](SafeAgents/Power/WholeCountIff.lean#L178): The axioms (V0) to (V6) characterise the note's count (main theorem of the count).
 * [`ownNumbers_iff`](Trial/Power/VersionsOwnNumbers.lean#L178): Own numbers in each situation: "a goal is a path" holds along all steps if and only if the numbers are the same in all situations that are connected by plays, forwards or backwards.
 * [`timeCountRest_iff`](Trial/Power/VersionsDeadlineIff.lean#L383): Without the axiom that some wait is not fatal there is one further kind of count: the one in which only what comes at once counts.
-* **Read first**: `RandCount` and `RandCountIff` first: the time of arrival may have any law. The files `WholeCount…` treat sure durations, the special case; `WholeCountIndep`, `…Rivals`, `RandNeeded…` show which axioms are needed.
+* [`kindTime_iff`](Trial/Power/VersionsKindTimeRate.lean#L297): Kinds and durations in one count: a count that reads the kinds of the events and how long they take meets the axioms of both theorems, put together, if and only if it is `kindTimeCount a ζ` on the domain: each kind keeps a rate `a k > 0` per unit of time of its own, and the exponent `ζ > 0` is the ….
+* [`kindEvent_iff`](Trial/Power/VersionsKindTimeEvent.lean#L315): A factor per event and a rate per unit of time for each kind: a count that reads the kinds of the events and how long they take meets the shared axioms and reads of a goal only the kinds of the events before it in their order, the time spent in events of each kind, and its probability, if and only ….
+* [`bestCount_iff`](Trial/Power/VersionsLikenessAxioms.lean#L355): which axioms on the count hold if all goals are alike.
+* **Read first**: `RandCount` and `RandCountIff` first: the time of arrival may have any law. The files `WholeCount…` treat sure durations, the special case; `WholeCountIndep`, `…Rivals`, `RandNeeded…` show which axioms are needed. `VersionsKindTime…`: kinds and durations in one count; `VersionsLikeness…`: goals that are alike add less.
 * Notes: [`weighted-metric`](notes/weighted-metric.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -159,10 +162,15 @@ Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints?
 | version | [`Power/RandNeededSteady`](Trial/Power/RandNeededSteady.lean) | With random times the steady state axiom follows from the other axioms on a move (a shorter list for one move, with a characterisation) |
 | version | [`Power/VersionsDeadline`](Trial/Power/VersionsDeadline.lean) | A count without the axiom that some wait is not fatal (the count without "some wait is not fatal") |
 | version | [`Power/VersionsDeadlineIff`](Trial/Power/VersionsDeadlineIff.lean) | No deadline but the present: the counts without the axiom that some wait is not fatal (its characterisation: one further kind of count) |
+| version | [`Power/VersionsKindTimeEvent`](Trial/Power/VersionsKindTimeEvent.lean) | A count that reads kinds and durations: a factor per event and a rate per unit of time (kinds and durations, only the way to a goal is read: also a factor per event for each kind) |
+| version | [`Power/VersionsKindTimeRate`](Trial/Power/VersionsKindTimeRate.lean) | A count that reads kinds and durations: each kind keeps a rate of its own (kinds and durations, a wait can be split: a rate for each kind, one exponent) |
+| version | [`Power/VersionsLikeness`](Trial/Power/VersionsLikeness.lean) | A count in which goals that are alike add less (goals that are alike add less) |
 | version | [`Power/VersionsOwnNumbers`](Trial/Power/VersionsOwnNumbers.lean) | Numbers of the count that depend on the situation (own numbers in each situation) |
 | version | [`Power/WholeCountCap`](Trial/Power/WholeCountCap.lean) | Four axioms on waits in the count replaced by one that names a capability (the twelve axioms with one axiom in place of four; same counts) |
 | version | [`Power/WholeCountCopies`](Trial/Power/WholeCountCopies.lean) | The rival count with another exponent for the weight of an action (one axiom replaced: how the split of an action in two copies counts) |
 | version | [`Power/WholeCountMean`](Trial/Power/WholeCountMean.lean) | The rival count that averages over a random wait (one axiom replaced: how a random wait is read) |
+| verdicts | [`Power/VersionsKindTimeVerdicts`](Trial/Power/VersionsKindTimeVerdicts.lean) | A count that reads kinds and durations: verdicts on the two lists of axioms (a factor per event and split waits exclude each other; special cases and examples) |
+| verdicts | [`Power/VersionsLikenessAxioms`](Trial/Power/VersionsLikenessAxioms.lean) | Which axioms on the count remain if goals that are alike add less (which axioms the count of VersionsLikeness meets if all goals are alike) |
 | needed | [`Power/RandNeeded`](Trial/Power/RandNeeded.lean) | Axioms on a move with random time: cutting a wait and monotony do not follow from others (also tools for the two files that follow it (RandNeededRules, RandNeededChance)) |
 | needed | [`Power/RandNeededChance`](Trial/Power/RandNeededChance.lean) | Axioms on a move with random time: the clauses on chance around a wait are needed |
 | needed | [`Power/RandNeededCountHier`](Trial/Power/RandNeededCountHier.lean) | Nothing can be left out of the shorter list for durations with any law (final theorem on the independence of the 25 conditions, for metrics on hierarchies) |
@@ -176,6 +184,10 @@ Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints?
 | tools | [`Power/RandNeededCountFan`](Trial/Power/RandNeededCountFan.lean) | Data with any laws occur on hierarchies with random durations (carries examples from data to hierarchies, for RandNeededCountHier) |
 | tools | [`Power/RandNeededCountRead`](Trial/Power/RandNeededCountRead.lean) | Readings of the law of a time of arrival, for the examples (for the examples in RandNeededCountRivals) |
 | tools | [`Power/RandNeededMix`](Trial/Power/RandNeededMix.lean) | Lots over random times, and the values that random waits can give (for RandNeededCuts) |
+| tools | [`Power/VersionsKindTime`](Trial/Power/VersionsKindTime.lean) | A count that reads the kinds of the events and how long they take: definitions (definitions only: counts that read kinds and durations; the theorems are in VersionsKindTimeRate and VersionsKindTimeEvent) |
+| tools | [`Power/VersionsKindTimeForm`](Trial/Power/VersionsKindTimeForm.lean) | A count that reads kinds and durations: the rule of one kind, read on all models (from one kind to all kinds, for both lists of axioms) |
+| tools | [`Power/VersionsKindTimeTests`](Trial/Power/VersionsKindTimeTests.lean) | A count that reads kinds and durations: three tests on the tree with two branches (what the test trees force; for VersionsKindTimeRate and VersionsKindTimeEvent) |
+| tools | [`Power/VersionsKindTimeTree`](Trial/Power/VersionsKindTimeTree.lean) | A count that reads kinds and durations: a tree with two branches (test trees for VersionsKindTimeTests) |
 | tools | [`Power/WholeCountShape`](Trial/Power/WholeCountShape.lean) | The form of a count while nothing is said on random waits and on the weight of an action (first step of the characterisations in WholeCountMean and WholeCountCopies) |
 
 ### Axioms on the power of all and on long-term power
@@ -187,7 +199,9 @@ Which axioms force the aggregate over people with their numbers, and the discoun
 * [`WholeLow.lowAxiomsFree_iff`](Trial/Power/VersionsNoCompensation.lean#L327): Long-term power without the axiom against compensation: a rule meets (L1) to (L5) if and only if it is the formula with some real exponent, positive, negative or 0, and some discount.
 * [`WholeLow.isWeakEquiv_iff`](Trial/Power/VersionsWeakMono.lean#L304): The weak certainty equivalents: with "a better possible end is never worse", chance is summed up by the plain mean or an exponential mean, by the worst end, or by the best end, and by nothing else.
 * [`WholeLow.endAxioms_iff`](Trial/Power/VersionsEndWeight.lean#L200): Reading the power at the end leaves the rules of the note, and nothing else.
-* **Read first**: `WholeAggRule` and `WholeLowRule` state the axioms; `RandLow` admits random durations. `WholeLowTop…` admits the value `∞` at the edge.
+* [`WholeLow.isGreatest_worstLow`](Trial/Power/VersionsAdversary.lean#L378): the greatest value `V_L` over all that people may do is the one that is found move by move backwards.
+* [`WholeLow.lowAxiomsWeak_scales_iff`](Trial/Power/VersionsTimeFlowEnds.lean#L277): the worst end or the best end, with real waits: exactly the convex scales remain.
+* **Read first**: `WholeAggRule` and `WholeLowRule` state the axioms; `RandLow` admits random durations. `WholeLowTop…` admits the value `∞` at the edge. `VersionsAdversary…`: the least and the greatest long-term power over all that people may do; `VersionsTimeFlow…`: which other effects of time the axioms leave.
 * Notes: [`weighted-metric`](notes/weighted-metric.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -209,9 +223,14 @@ Which axioms force the aggregate over people with their numbers, and the discoun
 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
+| version | [`Power/VersionsAdversary`](Trial/Power/VersionsAdversary.lean) | The worst that people may do for long-term power (the greatest and the least long-term power over all that people may do) |
+| version | [`Power/VersionsAdversaryHier`](Trial/Power/VersionsAdversaryHier.lean) | The worst and the best that people may do for long-term power, on a hierarchy of models (the same for hierarchies) |
 | version | [`Power/VersionsEndWeight`](Trial/Power/VersionsEndWeight.lean) | A weight of its own for the power at the end of a move (a weight of its own for the power at the end of a move) |
 | version | [`Power/VersionsNoCompensation`](Trial/Power/VersionsNoCompensation.lean) | Long-term power without the axiom against compensation (long-term power without the axiom on compensation) |
 | version | [`Power/VersionsNoCompensationUnit`](Trial/Power/VersionsNoCompensationUnit.lean) | Long-term power without the axiom against compensation, with a free unit (the same with a free unit) |
+| version | [`Power/VersionsTimeFlow`](Trial/Power/VersionsTimeFlow.lean) | What a wait does to a distance, if times are real numbers (an effect of time is a step on a scale) |
+| version | [`Power/VersionsTimeFlowEnds`](Trial/Power/VersionsTimeFlowEnds.lean) | Long-term power that reads the worst or the best end: which effects of time remain (the worst and the best end: which effects of time remain) |
+| version | [`Power/VersionsTimeFlowScale`](Trial/Power/VersionsTimeFlowScale.lean) | The scales of the effect of time (which scales occur, and when two of them have the same effect) |
 | version | [`Power/VersionsWeakMono`](Trial/Power/VersionsWeakMono.lean) | What is left of the certainty equivalents if more is only never worse (more is only never worse: certainty equivalents) |
 | version | [`Power/VersionsWeakMonoKinds`](Trial/Power/VersionsWeakMonoKinds.lean) | The kinds of long-term power that are left if more is only never worse (more is only never worse: the five kinds, and the effect of time) |
 | version | [`Power/VersionsWeakMonoRule`](Trial/Power/VersionsWeakMonoRule.lean) | Long-term power if more is only never worse (more is only never worse: rules for one move) |
@@ -226,6 +245,8 @@ Which axioms force the aggregate over people with their numbers, and the discoun
 | needed | [`Power/WholeLowRivalsB`](Trial/Power/WholeLowRivalsB.lean) | Two more clauses on long-term power that do not follow from the others (examples for WholeLowIndep) |
 | needed | [`Power/WholeLowSum`](Trial/Power/WholeLowSum.lean) | The steady state with a free unit does not follow from the other clauses (also for the list with a free unit in the steady state) |
 | needed | [`Power/WholeLowWorstRule`](Trial/Power/WholeLowWorstRule.lean) | Two more clauses on long-term power that do not follow: rules that weigh the worst branch (examples for WholeLowIndep) |
+| example | [`Power/VersionsExclude`](Trial/Power/VersionsExclude.lean) | Two people whose goals exclude each other, or do not (same powers, but the goals of two people exclude each other in one case only) |
+| example | [`Power/VersionsTimeFlowExamples`](Trial/Power/VersionsTimeFlowExamples.lean) | Three effects of time on long-term power, with their scales (effects of time that are not linear) |
 | tools | [`Power/VersionsTwoEnds`](Trial/Power/VersionsTwoEnds.lean) | Two possible ends: where a mean stops to increase, only one end counts (for VersionsWeakMono) |
 | tools | [`Power/WholeLowGen`](Trial/Power/WholeLowGen.lean) | The ten clauses of the axioms on long-term power, and rules that average a generator (for the independence proofs in WholeLowRivals, WholeLowIndep and WholeMetricClauses) |
 | tools | [`Power/WholeLowWorst`](Trial/Power/WholeLowWorst.lean) | A share of the expectation and a share of the largest value (for WholeLowWorstRule) |
@@ -264,7 +285,9 @@ Do the axioms leave exactly the metric of the note, with exactly one choice of i
 What is the metric where situations can recur?
 
 * **Main theorem** [`endless_iff_unique`](SafeAgents/Power/EndlessRec.lean#L63): The characterisation with exactly one choice of the six numbers.
-* **Read first**: `EndlessCut`, `EndlessLimit`, `EndlessMetric`, `EndlessAxioms`; the theorem is in `EndlessRec`.
+* [`tendsto_timeCut_powers`](Trial/Power/VersionsCutTime.lean#L410): individual power and the power of all have the same limits, too.
+* [`timedLow_close`](Trial/Power/VersionsCutTimeLong.lean#L27): for each number of steps, the cut at `T` changes the value by at most `C e^(−ω T)`.
+* **Read first**: `EndlessCut`, `EndlessLimit`, `EndlessMetric`, `EndlessAxioms`; the theorem is in `EndlessRec`. `VersionsCutTime…`: plays cut after a length of time instead of a number of steps.
 * Notes: [`weighted-metric`](notes/weighted-metric.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -280,8 +303,13 @@ What is the metric where situations can recur?
 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
+| version | [`Power/VersionsCutTime`](Trial/Power/VersionsCutTime.lean) | A play that is cut when a time has passed (plays cut after a length of time: the counts, I_h and P) |
+| version | [`Power/VersionsCutTimeLong`](Trial/Power/VersionsCutTimeLong.lean) | Long-term power if a play is cut at a time: the limits (the same for long-term power) |
 | link | [`Power/EndlessLow`](Trial/Power/EndlessLow.lean) | Endless plays: when long-term power is the only bounded solution of the note's recursion (where time runs on, the limit over cut plays is the only bounded solution) |
+| link | [`Power/VersionsTimeRunsOn`](Trial/Power/VersionsTimeRunsOn.lean) | Time runs on exactly if any given time holds only finitely many steps (time runs on exactly if a given time holds finitely many steps) |
 | example | [`Power/EndlessExample`](Trial/Power/EndlessExample.lean) | An endless play in closed form: one of `m` things, again and again (count and long-term power in closed form; when the count is finite) |
+| tools | [`Power/VersionsCutTimeLow`](Trial/Power/VersionsCutTimeLow.lean) | The value `V_L` of a play that is cut at a time (for VersionsCutTimeLong) |
+| tools | [`Power/VersionsCutTimeParts`](Trial/Power/VersionsCutTimeParts.lean) | What counts before and after a cut at a time `T` (for VersionsCutTimeLow) |
 
 ### Births, deaths, and which human lives which life
 
@@ -290,19 +318,41 @@ Who is counted if people are born or die, and does it matter which human lives w
 * [`Births.numbers_iff`](Trial/Power/BirthsNumbers.lean#L319): Births and deaths decide only by which number the sum is divided.
 * [`Births.mean_iff`](Trial/Power/BirthsNumbersLists.lean#L250): The list for the mean: the common axioms (P1), (P3), (P4), (P2) for equal numbers; and, on groups of different sizes, that equals have their power as the value.
 * [`Births.critical_iff`](Trial/Power/BirthsCritical.lean#L359): The versions with a critical level, by axioms.
+* [`Births.any_all_iff`](Trial/Power/BirthsAnyLists.lean#L38): An earlier death changes nothing, and own values suffice: everybody counts, at every place and seen from every evaluation, in the way of the metric of one moment.
+* [`Births.any_there_iff`](Trial/Power/BirthsAnyLists.lean#L61): Who never lives again changes nothing, and own values suffice: who lives there counts, in the way of the metric of one moment.
+* [`Births.any_now_iff`](Trial/Power/BirthsAnyLists.lean#L87): Who never lives again changes nothing, and neither does an earlier death: who lives now counts, at all later places, in the way of the metric of one moment.
+* [`Births.any_not_order`](Trial/Power/BirthsAnyOrder.lean#L262): Absent, death and the order contradict each other, for every metric of one moment in which a common gain counts in full: who lives in no situation from now on changes nothing, an earlier death changes nothing before it, and the earlier and the later robot rank alike.
+* [`Births.mean_over_time`](Trial/Power/BirthsAnyLists.lean#L253): The mean over time: with the list for the mean at one moment, each two of the three demands leave exactly the mean over everybody, over who lives there, or over who lives now; and all three contradict each other.
+* [`Births.any_whole_all_iff`](Trial/Power/BirthsAnyWhole.lean#L494): Reach, death and own values leave: everybody counts.
+* [`Births.any_whole_there_iff`](Trial/Power/BirthsAnyWhole.lean#L533): Reach, absent and own values leave: who lives there counts.
+* [`Births.any_whole_now_iff`](Trial/Power/BirthsAnyWhole.lean#L563): Absent, unborn and death leave: who lives now counts, at all later places.
+* [`Births.any_not_whole`](Trial/Power/BirthsAnyWhole.lean#L578): Absent, death and own values contradict each other, for every metric that is a given one where everybody always lives and in which a common gain counts in full.
 * [`Births.whole_all_iff`](Trial/Power/BirthsWholeLists.lean#L132): Only what can still come about matters, an earlier death of somebody who lives now changes nothing now, and the metric's own values suffice: exactly the metric that counts everybody at all times.
 * [`Births.whole_there_iff`](Trial/Power/BirthsWholeLists.lean#L167): Only what can still come about matters, who lives in no situation from now on does not count, and the metric's own values suffice: exactly the metric that counts those who live where the powers are added up.
 * [`Births.whole_now_iff`](Trial/Power/BirthsWholeLists.lean#L199): Who lives in no situation from now on does not count, nor does who is still to be born, and an earlier death of somebody who lives now changes nothing now: exactly the metric that counts those who live at the evaluation, at all later places.
 * [`Births.not_whole`](Trial/Power/BirthsWholeLists.lean#L231): The contradiction, for every metric that may look at whole lives: no such metric meets the axioms at one moment together with these three, that who lives in no situation from now on does not count, that an earlier death of somebody who lives now changes nothing now, and that the metric's own later ….
 * [`Births.RanksBy.noSadistic_iff`](Trial/Power/BirthsMomentTable.lean#L331): No sadistic conclusion for `b > 0`: exactly for `k = 2^(−ξ b)`.
 * [`Lives.aggOf_swap_iff`](Trial/Power/WeightedLives.lean#L390): When two players may exchange their powers in the weighted metric: if the powers differ, exactly when the players stand for the same number of humans.
-* **Read first**: `BirthsMoment` (one moment), `BirthsNumbers` (what the axioms without births leave open), `BirthsNumbersTable`, `BirthsCritical`; `BirthsTime` (over time), `BirthsTimeHier` (on hierarchies); `BirthsKinds` (players of several kinds), `BirthsSeen…` (which rules over time the axioms leave, if a metric sees who lives now and there), `BirthsWhole…` (the same, if it may look at whole lives; `BirthsWholeTable` has the verdicts on eight rules); `Newborn` and `GeneralBirths` state further axioms on who is counted; `WeightedLives` for players that stand for several humans.
+* [`Births.kindsNumbers_iff`](Trial/Power/BirthsKindsNumbersForm.lean#L251): Kinds of players and groups of the same numbers: weights and one divisor are all that is left open.
+* [`Births.HasKindDivisor.separable_iff`](Trial/Power/BirthsKindsNumbersLists.lean#L32): A further player changes no comparison of any two groups exactly if the divisor is constant.
+* [`Births.term_not_three`](Trial/Power/BirthsCriticalTimeLists.lean#L237): All three demands contradict each other, as they do for powers.
+* [`Births.value_lists`](Trial/Power/BirthsCriticalTimeValues.lean#L177): Which rules the demands on the values leave: each two leave exactly one, with the amount `k` of those who live at both moments, and all three contradict each other.
+* **Read first**: `BirthsMoment` (one moment), `BirthsNumbers` (what the axioms without births leave open), `BirthsNumbersTable`, `BirthsCritical`; `BirthsTime` (over time), `BirthsTimeHier` (on hierarchies); `BirthsKinds` (players of several kinds), `BirthsSeen…` (which rules over time the axioms leave, if a metric sees who lives now and there), `BirthsAny…` (the same for any metric of one moment, for example the mean), `BirthsWhole…` (for sums, if the metric may look at whole lives; `BirthsWholeTable` has the verdicts on eight rules); `Newborn` and `GeneralBirths` state further axioms on who is counted; `WeightedLives` for players that stand for several humans. `BirthsKindsNumbers…`: several kinds of players with a divisor; `BirthsCriticalTime…`: a critical level over time.
 * Notes: [`entities`](notes/entities.md), [`axiom-pool`](notes/axiom-pool.md).
 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
+| version | [`Power/BirthsAnyLists`](Trial/Power/BirthsAnyLists.lean) | Births and deaths over time: the lists, for any metric of one moment (the lists for the three rules over time, for any metric of one moment; the mean) |
+| version | [`Power/BirthsAnyOrder`](Trial/Power/BirthsAnyOrder.lean) | Births and deaths over time: the order of later situations, for any metric of one moment (the axiom on the order of later situations; a contradiction with fewer demands) |
+| version | [`Power/BirthsAnyWhole`](Trial/Power/BirthsAnyWhole.lean) | Births and deaths over time: metrics that look at whole lives, whatever one does at one moment (the lists for the three rules, for metrics that look at whole lives, for any metric of one moment) |
 | version | [`Power/BirthsCritical`](Trial/Power/BirthsCritical.lean) | The versions with a critical level, by axioms on a ranking (the versions with a critical level, by axioms on a ranking) |
+| version | [`Power/BirthsCriticalTime`](Trial/Power/BirthsCriticalTime.lean) | Births and deaths over time with a critical level: rankings of courses of events (definitions: rankings over time with a critical level; first facts and the example) |
+| version | [`Power/BirthsCriticalTimeLists`](Trial/Power/BirthsCriticalTimeLists.lean) | Births and deaths over time with a critical level: which rules the demands leave (the lists for the three rules, as rankings with a critical level; verdicts on births and deaths) |
+| version | [`Power/BirthsCriticalTimeValues`](Trial/Power/BirthsCriticalTimeValues.lean) | Births and deaths over time with a critical level: demands on the values (the same lists for demands on the values) |
 | version | [`Power/BirthsKinds`](Trial/Power/BirthsKinds.lean) | Groups with players of several kinds (groups with players of several kinds: exactly one weight for each kind) |
+| version | [`Power/BirthsKindsNumbers`](Trial/Power/BirthsKindsNumbers.lean) | Groups with players of several kinds, and a divisor: the axioms (definitions: groups with players of several kinds, and a divisor; the formula meets the axioms) |
+| version | [`Power/BirthsKindsNumbersForm`](Trial/Power/BirthsKindsNumbersForm.lean) | Groups with players of several kinds, and a divisor: what the axioms leave (weights for the kinds and one divisor that reads the numbers of all kinds, by axioms) |
+| version | [`Power/BirthsKindsNumbersLists`](Trial/Power/BirthsKindsNumbersLists.lean) | Groups with players of several kinds, and a divisor: who counts, and when the divisor is constant (the lists for the three rules over time, with a divisor; when the divisor is constant) |
 | version | [`Power/BirthsMeansForm`](Trial/Power/BirthsMeansForm.lean) | The form of all means over groups of people (all means over groups of people, by axioms) |
 | version | [`Power/BirthsMoment`](Trial/Power/BirthsMoment.lean) | Births and deaths at one moment, who is counted (definitions of the versions and axioms; one impossibility theorem on the critical level) |
 | version | [`Power/BirthsNumbers`](Trial/Power/BirthsNumbers.lean) | What births and deaths leave open: one function of the number of humans (the axioms without a comparison of different numbers leave one function of the number of humans) |
@@ -316,6 +366,9 @@ Who is counted if people are born or die, and does it matter which human lives w
 | link | [`Power/WeightedLivesOrder`](Trial/Power/WeightedLivesOrder.lean) | Two orders of aggregation, with the numbers of humans (people first or moments first: the same for equal exponents; verdicts on anonymity) |
 | verdicts | [`AxiomPool/GeneralBirths`](Trial/AxiomPool/GeneralBirths.lean) | The pool of axioms in general: births and deaths with time and chance (axioms of BirthsMoment, stated over time and with chance) |
 | verdicts | [`AxiomPool/Newborn`](Trial/AxiomPool/Newborn.lean) | The pool of axioms: births, deaths and trades with those who come later (who is counted: six axioms, four rules) |
+| verdicts | [`Power/BirthsAny`](Trial/Power/BirthsAny.lean) | Births and deaths over time, whatever one does at one moment (each axiom over time as an identity at one moment, for any metric with common gains) |
+| verdicts | [`Power/BirthsCriticalTimeDemands`](Trial/Power/BirthsCriticalTimeDemands.lean) | Births and deaths over time with a critical level: what the demands ask of the terms (each demand on the ranking as a condition on the terms; powers as a case) |
+| verdicts | [`Power/BirthsKindsNumbersSeen`](Trial/Power/BirthsKindsNumbersSeen.lean) | Births and deaths over time: the weights and the divisor (each demand over time as a condition on the weights and the divisor) |
 | verdicts | [`Power/BirthsMomentMean`](Trial/Power/BirthsMomentMean.lean) | Births and deaths at one moment, the verdicts for the mean |
 | verdicts | [`Power/BirthsMomentTable`](Trial/Power/BirthsMomentTable.lean) | Births and deaths at one moment, the verdicts for total, critical level and "all" (the lemmas behind the tables in BirthsMomentVerdicts) |
 | verdicts | [`Power/BirthsMomentVerdicts`](Trial/Power/BirthsMomentVerdicts.lean) | Births and deaths at one moment, the tables of the four versions |
@@ -325,6 +378,10 @@ Who is counted if people are born or die, and does it matter which human lives w
 | verdicts | [`Power/BirthsWholeAxioms`](Trial/Power/BirthsWholeAxioms.lean) | Births and deaths over time, whole lives: each axiom is a condition on the weights (each axiom as a condition on the weights of whole lives) |
 | verdicts | [`Power/BirthsWholeTable`](Trial/Power/BirthsWholeTable.lean) | Births and deaths over time, whole lives: verdicts on eight rules, and no axiom too many (eight rules on who is counted; no axiom of the lists can be left out) |
 | verdicts | [`Power/WeightedLives`](Trial/Power/WeightedLives.lean) | Which human lives which life, for players that stand for several humans (two readings of the axiom; the one for humans is equivalent to the split of a player) |
+| tools | [`Power/BirthsAnyKinds`](Trial/Power/BirthsAnyKinds.lean) | Groups with players of several kinds: which kinds count, for any metric (which kinds of players count, for any metric of groups; for the other BirthsAny files) |
+| tools | [`Power/BirthsKindsNumbersAffine`](Trial/Power/BirthsKindsNumbersAffine.lean) | Groups with players of several kinds, and a divisor: what a list of players adds (for BirthsKindsNumbersForm) |
+| tools | [`Power/BirthsKindsNumbersCore`](Trial/Power/BirthsKindsNumbersCore.lean) | Groups with players of several kinds, and a divisor: the proof in terms of powerlessness (for BirthsKindsNumbersForm) |
+| tools | [`Power/BirthsKindsNumbersWeights`](Trial/Power/BirthsKindsNumbersWeights.lean) | Groups with players of several kinds, and a divisor: the weights and the divisor (for BirthsKindsNumbersForm) |
 | tools | [`Power/BirthsMeans`](Trial/Power/BirthsMeans.lean) | Means over groups of people (means over groups of people, first facts; for BirthsMeansForm) |
 | tools | [`Power/BirthsMeansScale`](Trial/Power/BirthsMeansScale.lean) | Only the shares of the numbers count (only the shares of the numbers count, without continuity; for BirthsMeansForm) |
 
@@ -335,7 +392,10 @@ Who is counted if people are born or die, and does it matter which human lives w
 Which axioms that name no goal leave exactly the individual power of the note?
 
 * **Main theorem** [`GoalFree.goalFree_iff`](SafeAgents/GoalFree/Unique.lean#L116): the characterisation: the five axioms hold exactly for the metrics `power ζ r` with `ζ ≥ 1`, `r ≥ 0`.
-* **Read first**: `Situations` states the five axioms, `Unique` has the theorem. `Needed` and `NeededPlans` show which axioms are needed; `Differences` has axioms on which this metric and Klyubin's empowerment part.
+* [`GoalFree.TakesSpread.fails`](Trial/GoalFree/KnownMeasures.lean#L262): A measure that takes chance for choice fails three of the five axioms, on every scale: a change of the outcome that nobody steers raises it, a lot that is seen raises it even if both results are alike, and a fair lot in the place of a choice costs nothing.
+* [`GoalFree.AxiomLotLoss.of_scale`](Trial/GoalFree/KnownMeasures.lean#L90): where the other four axioms hold and options add up, a change of the scale does not help with the fifth one: if on some scale a lot in the place of a choice always costs the same, then so it does on the scale of the measure.
+* [`GoalFree.meanTime_iff`](Trial/GoalFree/VersionsMeanTime.lean#L205): the list with average delays singles out the metric without discounting.
+* **Read first**: `Situations` states the five axioms, `Unique` has the theorem. `Needed` and `NeededPlans` show which axioms are needed; `Differences` has axioms on which this metric and Klyubin's empowerment part. `KnownMeasures` has a table of other measures in use and the axioms they meet; its last rows are in `KnownPlans` and `KnownGoals`. `VersionsMeanTime`: delays averaged by volumes.
 * Notes: [`goal-free`](notes/goal-free.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -358,10 +418,15 @@ Which axioms that name no goal leave exactly the individual power of the note?
 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
+| version | [`GoalFree/VersionsMeanTime`](Trial/GoalFree/VersionsMeanTime.lean) | Average times when outcomes blur (times averaged by volumes: only no discounting is left) |
 | version | [`GoalFree/VersionsSinglePlans`](Trial/GoalFree/VersionsSinglePlans.lean) | One plan against one plan: sure times (single plans in the place of lots of plans, sure times) |
+| verdicts | [`GoalFree/KnownGoals`](Trial/GoalFree/KnownGoals.lean) | Power without goals: the best chance, averaged over all goals (the best chance averaged over all goals, against the five axioms) |
+| verdicts | [`GoalFree/KnownMeasures`](Trial/GoalFree/KnownMeasures.lean) | Power without goals: known measures and the five axioms (the entropy of the outcome, the number of outcomes in reach, the capacities of all orders) |
+| verdicts | [`GoalFree/KnownPlans`](Trial/GoalFree/KnownPlans.lean) | Power without goals: measures that read how the plans are written down (measures that change if a plan is written down twice) |
 | needed | [`GoalFree/Needed`](Trial/GoalFree/Needed.lean) | Power without goals: which axioms cannot be left out (four of the five axioms) |
 | needed | [`GoalFree/NeededPlans`](Trial/GoalFree/NeededPlans.lean) | Power without goals: that further plans do not lower power cannot be left out (the fifth axiom; the others are in GoalFree/Needed) |
 | example | [`GoalFree/OnePlan`](Trial/GoalFree/OnePlan.lean) | A single plan with an uncertain outcome, and two plans that end in even lots (negative values of both metrics for a single uncertain plan) |
+| tools | [`GoalFree/VersionsMeanTimeSteps`](Trial/GoalFree/VersionsMeanTimeSteps.lean) | Average times when outcomes blur: the axioms and the main step (for VersionsMeanTime) |
 
 ### Klyubin's empowerment and its regularised version
 
@@ -370,7 +435,8 @@ Which axioms hold exactly for a channel capacity, and how does it compare with i
 * **Main theorem** [`GoalFree.klyubin_iff`](SafeAgents/GoalFree/Bits.lean#L125): the six axioms hold exactly for Klyubin's empowerment.
 * **Main theorem** [`GoalFree.regAxioms_iff`](SafeAgents/GoalFree/RegUnique.lean#L210): the list holds exactly for the regularised versions with `ζ ≥ 1` and `r ≥ 0`.
 * **Main theorem** [`GoalFree.regKlyubin_le`](SafeAgents/GoalFree/Regularised.lean#L149): The entropy-regularised version of Klyubin's empowerment is at most `ζ` times the individual power, in every situation: with volumes, delays and any number of plans.
-* **Read first**: `Information` (the capacity of a menu), `Capacity`, `BitsBasics` (six axioms) and `Bits` (they hold for Klyubin's empowerment only); `Regularised`, `RegularisedAxioms`, `RegUnique` for the regularised version.
+* [`GoalFree.betterOne_iff`](Trial/GoalFree/VersionsBetterOneAbove.lean#L374): only the best plan counts: the list with the better of two situations leaves just the worth of the best plan.
+* **Read first**: `Information` (the capacity of a menu), `Capacity`, `BitsBasics` (six axioms) and `Bits` (they hold for Klyubin's empowerment only); `Regularised`, `RegularisedAxioms`, `RegUnique` for the regularised version. `VersionsBetterOne…`: the better of two situations in the place of the sum.
 * Notes: [`goal-free`](notes/goal-free.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -401,18 +467,25 @@ Which axioms hold exactly for a channel capacity, and how does it compare with i
 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
+| version | [`GoalFree/VersionsBetterOne`](Trial/GoalFree/VersionsBetterOne.lean) | The better of two situations (the better of two situations in the place of the sum; uniqueness: VersionsBetterOneAbove) |
+| version | [`GoalFree/VersionsBetterOneAbove`](Trial/GoalFree/VersionsBetterOneAbove.lean) | The better of two situations: only the best plan counts (characterisation of the worth of the best plan) |
 | link | [`GoalFree/CapacityOrders`](Trial/GoalFree/CapacityOrders.lean) | The capacities of the orders `α` of information theory (for ζ = 1 the metrics between empowerment and individual power are capacities of orders above 1) |
 | verdicts | [`GoalFree/RegularisedMore`](Trial/GoalFree/RegularisedMore.lean) | The entropy-regularised version of Klyubin's empowerment: further axioms |
 | needed | [`GoalFree/BitsNeeded`](Trial/GoalFree/BitsNeeded.lean) | Power without goals, in bits: which axioms cannot be left out (four of the six axioms) |
 | needed | [`GoalFree/BitsNeededNoise`](Trial/GoalFree/BitsNeededNoise.lean) | Power without goals, in bits: the axiom on changes that nobody steers is needed |
 | needed | [`GoalFree/BitsNeededPlans`](Trial/GoalFree/BitsNeededPlans.lean) | Power without goals, in bits: the axiom on further plans is needed, and so all six are (with the final theorem for all six) |
+| tools | [`GoalFree/VersionsBetterOneDraws`](Trial/GoalFree/VersionsBetterOneDraws.lean) | The better of two situations: candidates that are drawn at random (for VersionsBetterOneAbove) |
+| tools | [`GoalFree/VersionsBetterOnePlan`](Trial/GoalFree/VersionsBetterOnePlan.lean) | The better of two situations: what one plan is worth (the value of one plan; for VersionsBetterOneAbove) |
+| tools | [`GoalFree/VersionsBetterOneSure`](Trial/GoalFree/VersionsBetterOneSure.lean) | The better of two situations: sure outcomes (sure outcomes and free choices; for VersionsBetterOneAbove) |
 
 ### The family between the two metrics
 
 What lies between the regularised version and individual power, and which list of axioms holds for all of it?
 
 * **Main theorem** [`GoalFree.family_iff`](SafeAgents/GoalFree/Family.lean#L301): The list holds exactly for the family.
-* **Read first**: `Between` (the metrics), `Family` (one list for all orders `β`). `Mean…` and `Order…` are lemmas on means of an order.
+* [`GoalFree.coinAtLeast_family_iff`](Trial/GoalFree/VersionsCoinAtLeast.lean#L345): the list of the family together with this version of the coin axiom: it holds exactly for the metrics of the family with `β < 1`.
+* [`GoalFree.mixPower_meets`](Trial/GoalFree/VersionsMix.lean#L44): the mix keeps the axioms that ask for one inequality or for a sum.
+* **Read first**: `Between` (the metrics), `Family` (one list for all orders `β`). `Mean…` and `Order…` are lemmas on means of an order. `VersionsCoinAtLeast`: a coin costs at least the unit; `VersionsMix`: mixtures of the two ends.
 * Notes: [`goal-free`](notes/goal-free.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -438,18 +511,24 @@ What lies between the regularised version and individual power, and which list o
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
 | version | [`GoalFree/LowPower`](Trial/GoalFree/LowPower.lean) | Metrics that take a mean of an order below 0 (further metrics that meet the common axioms, orders below 0) |
+| version | [`GoalFree/VersionsCoinAtLeast`](Trial/GoalFree/VersionsCoinAtLeast.lean) | A coin in the place of a choice costs at least the unit (a coin costs at least the unit: the family without its upper end) |
+| version | [`GoalFree/VersionsMix`](Trial/GoalFree/VersionsMix.lean) | The two ends of the family, mixed with fixed weights (the two ends of the family mixed with fixed weights: what holds, what fails) |
 | link | [`GoalFree/Bent`](Trial/GoalFree/Bent.lean) | Individual power as Klyubin's empowerment with chances changed at a price (the case of order 1; BetweenBent has the whole family and uses this file) |
 | link | [`GoalFree/BetweenBent`](Trial/GoalFree/BetweenBent.lean) | The whole family as Klyubin's empowerment with chances changed at a price (each metric of the family is the regularised empowerment with a price for luck) |
 | verdicts | [`GoalFree/LotStrict`](Trial/GoalFree/LotStrict.lean) | When a lot is drawn, power falls on average (strict version of a verdict in GoalFree/Family: when exactly the average falls) |
 | verdicts | [`GoalFree/OrderLoss`](Trial/GoalFree/OrderLoss.lean) | Means of any order: which order, and what a lot costs (a metric takes the mean of one order only; for orders but 0 and 1 the cost of a lot varies) |
 | tools | [`GoalFree/OrdersBelow`](Trial/GoalFree/OrdersBelow.lean) | Sums with a mean of an order below 1 over the plans (for LowPower) |
+| tools | [`GoalFree/VersionsMixLots`](Trial/GoalFree/VersionsMixLots.lean) | A lot between a free choice and one sure outcome (for VersionsMix) |
 
 ### Several rounds, and how well a goal can be read from behaviour
 
 How do the metrics of a whole play compare with the predictability of a goal?
 
 * **Main theorem** [`GoalFree.game_chain`](SafeAgents/GoalFree/RevealingGame.lean#L544): the chain of the paper, up to the individual power that counts courses.
-* **Read first**: `Rounds`, `RoundsCapacity`, then `RevealingGame`.
+* [`GoalFree.actsFixed_le`](Trial/GoalFree/VersionsActsFixed.lean#L80): a metric that does not fall when plans are added is at most as large as with strategies.
+* [`GoalFree.klyubin_endMenu_le`](Trial/GoalFree/VersionsEndState.lean#L60): if only the end counts, Klyubin's empowerment is at most as large as for whole courses.
+* [`GoalFree.coinBits_le_klyubin`](Trial/GoalFree/VersionsOverlap.lean#L299): the bound holds for Klyubin's empowerment, too, for every choice of goals and of ways to pursue them.
+* **Read first**: `Rounds`, `RoundsCapacity`, then `RevealingGame`. `VersionsActsFixed`, `VersionsEndState`: acts fixed in advance, and only the last state counts; `VersionsOverlap`: goals that overlap.
 * Notes: [`goal-free`](notes/goal-free.md), [`revealing-goals`](notes/revealing-goals.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -461,8 +540,13 @@ How do the metrics of a whole play compare with the predictability of a goal?
 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
+| version | [`GoalFree/VersionsActsFixed`](Trial/GoalFree/VersionsActsFixed.lean) | Acts that are fixed in advance (acts fixed in advance; with an example that tells the two metrics apart) |
+| version | [`GoalFree/VersionsEndState`](Trial/GoalFree/VersionsEndState.lean) | Only the state at the end counts (only the state at the end counts, with and without fixed acts) |
+| version | [`GoalFree/VersionsOverlap`](Trial/GoalFree/VersionsOverlap.lean) | Goals that may overlap: how much the course tells about the goal (goals that overlap: a lower bound for how well a goal can be read) |
 | link | [`GoalFree/RevealingPower`](Trial/GoalFree/RevealingPower.lean) | The individual power of the goal-revelation paper is the metric with random times |
 | link | [`GoalFree/Revelation`](Trial/GoalFree/Revelation.lean) | How well the outcome predicts the goal (bounds from the goal-revelation paper, for situations) |
+| example | [`GoalFree/VersionsEndStateExamples`](Trial/GoalFree/VersionsEndStateExamples.lean) | Only the state at the end counts: two examples (for VersionsEndState) |
+| example | [`GoalFree/VersionsOverlapSharp`](Trial/GoalFree/VersionsOverlapSharp.lean) | Goals that may overlap: the bound is reached (the bound of VersionsOverlap is reached) |
 
 ### Random times, plans that may fail, any number of plans
 
@@ -470,9 +554,10 @@ Do the characterisations hold where outcomes come at random times or not at all?
 
 * [`GoalFree.prospectAxioms_existsUnique`](SafeAgents/GoalFree/ProspectsUnique.lean#L407): The characterisation, for exactly one pair of numbers.
 * [`GoalFree.prospectOptionAxioms_existsUnique`](Trial/GoalFree/ProspectsFamilyIff.lean#L210): The characterisation, for exactly one triple of numbers.
+* [`GoalFree.noLotAxioms_iff`](Trial/GoalFree/NoLotsFamily.lean#L62): On prospects the axiom on seen lots follows from the other five axioms.
 * [`GoalFree.prospectShared_iff_single`](Trial/GoalFree/VersionsSinglePlansRandom.lean#L336): The four shared axioms with lots and with single plans say the same.
 * [`GoalFree.laterFactor_iff`](Trial/GoalFree/VersionsHandOver.lean#L135): With a factor other than 1 only constants are left.
-* **Read first**: `Prospects` contains the situations with sure delays as a special case; `ProspectsUnique` has the characterisation, `ProspectsFamily…` the one of the whole family.
+* **Read first**: `Prospects` contains the situations with sure delays as a special case; `ProspectsUnique` has the characterisation, `ProspectsFamily…` the one of the whole family; `NoLots…` shows that one of its six axioms follows from the others (start with `NoLotsFamily`).
 * Notes: [`goal-free`](notes/goal-free.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -491,6 +576,7 @@ Do the characterisations hold where outcomes come at random times or not at all?
 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
+| version | [`GoalFree/NoLotsFamily`](Trial/GoalFree/NoLotsFamily.lean) | On prospects the axiom on seen lots follows from the other axioms (the whole family on prospects from five axioms; the one on seen lots follows) |
 | version | [`GoalFree/ProspectsFamily`](Trial/GoalFree/ProspectsFamily.lean) | Metrics between Klyubin's empowerment and individual power, for random times (definitions; the characterisation is in ProspectsFamilyIff) |
 | version | [`GoalFree/ProspectsFamilyIff`](Trial/GoalFree/ProspectsFamilyIff.lean) | The characterisation of the family of metrics for random times (list of the whole family, on the larger domain with random times) |
 | version | [`GoalFree/ProspectsFamilyList`](Trial/GoalFree/ProspectsFamilyList.lean) | The family of metrics for random times meets its list of axioms (the easier half of the characterisation in ProspectsFamilyIff) |
@@ -505,6 +591,15 @@ Do the characterisations hold where outcomes come at random times or not at all?
 | needed | [`GoalFree/ProspectsNeededList`](Trial/GoalFree/ProspectsNeededList.lean) | A list without redundant axioms, for groups with prospects and for moves with random times (also: three of the twenty conditions follow from the others) |
 | needed | [`GoalFree/ProspectsNeededPeople`](Trial/GoalFree/ProspectsNeededPeople.lean) | No axiom on several persons can be left out, for prospects (for every metric for one human under which unrelated outlooks add up) |
 | needed | [`GoalFree/ProspectsNeededPlans`](Trial/GoalFree/ProspectsNeededPlans.lean) | Power without goals, random times: that further plans do not lower power is needed |
+| tools | [`GoalFree/NoLotsAbove`](Trial/GoalFree/NoLotsAbove.lean) | Prospects without the axiom on seen lots: a bound from above by random rooms (for NoLotsFamily: random rooms) |
+| tools | [`GoalFree/NoLotsAgree`](Trial/GoalFree/NoLotsAgree.lean) | Prospects without the axiom on seen lots: random times, and any number of plans (for NoLotsFamily: random times and any number of plans) |
+| tools | [`GoalFree/NoLotsBasics`](Trial/GoalFree/NoLotsBasics.lean) | Prospects without the axiom on seen lots: the list, and a general comparison (for NoLotsFamily: the list of five axioms and a general comparison) |
+| tools | [`GoalFree/NoLotsBelow`](Trial/GoalFree/NoLotsBelow.lean) | Prospects without the axiom on seen lots: a bound from below by a random code book (for NoLotsFamily: a random code book) |
+| tools | [`GoalFree/NoLotsLevels`](Trial/GoalFree/NoLotsLevels.lean) | Prospects without the axiom on seen lots: the bound from above without a constant (for NoLotsFamily: the bound from above without a constant) |
+| tools | [`GoalFree/NoLotsNumbers`](Trial/GoalFree/NoLotsNumbers.lean) | Prospects without the axiom on seen lots: the three numbers of a metric (for NoLotsFamily: the three numbers of a metric) |
+| tools | [`GoalFree/NoLotsSlots`](Trial/GoalFree/NoLotsSlots.lean) | Prospects without the axiom on seen lots: random times, in slots (for NoLotsFamily: random times in slots) |
+| tools | [`GoalFree/NoLotsTypes`](Trial/GoalFree/NoLotsTypes.lean) | Prospects without the axiom on seen lots: the bound from below without a constant (for NoLotsFamily: the bound from below without a constant) |
+| tools | [`GoalFree/NoLotsValue`](Trial/GoalFree/NoLotsValue.lean) | Prospects without the axiom on seen lots: finitely many plans, and fixed times (for NoLotsFamily: finitely many plans and fixed times) |
 | tools | [`GoalFree/ProspectsAgree`](Trial/GoalFree/ProspectsAgree.lean) | Metrics that agree on situations agree for random times (main step of the characterisation in ProspectsFamilyIff) |
 | tools | [`GoalFree/ProspectsFamilyAxioms`](Trial/GoalFree/ProspectsFamilyAxioms.lean) | The sums of the metrics between Klyubin's empowerment and individual power (for ProspectsFamilyList) |
 | tools | [`GoalFree/ProspectsFamilyLimits`](Trial/GoalFree/ProspectsFamilyLimits.lean) | The family of metrics for random times, and times without a bound (for ProspectsFamilyIff) |
@@ -807,7 +902,9 @@ Help one principal softly, keep long-term power and steerability, avoid responsi
 * **Main theorem** [`Constrained.Proposal.Held.play_all`](SafeAgents/Rules/ProposalBounds.lean#L377): Everything at once.
 * [`Constrained.Proposal.hiddenHarm_least`](Trial/Rules/VersionsHidden.lean#L248): `V(s)` is the least number that the robot can promise, if the humans do not see its present action.
 * [`Constrained.Proposal.canPrevent_isGreatest`](Trial/Rules/OverseerPlansRound.lean#L258): The overseer's capability is the greatest chance to prevent the cell, over all strategies that the overseer can follow.
-* **Read first**: `Proposal` (the rule), `ProposalExists`, `ProposalBounds`. `ProposalHarm`, `ProposalKnown`, `ProposalWorst` and `Proposal…Degree` treat the six readings of the contribution to harm; `ProposalExample…` is one worked example.
+* [`Constrained.Proposal.Held.play_tail`](Trial/Rules/VersionsTail.lean#L356): One play: if at every state some action keeps everything, the chance that the losses of `k` choices, as the rule reads them, add up to at least `k (α U + log N) + t` is at most `e^(−t)`.
+* [`Constrained.bestGoal_isGreatest`](Trial/Rules/VersionsBestChance.lean#L305): The best chance is the greatest chance over all strategies of the person, for a given policy of the robot.
+* **Read first**: `Proposal` (the rule), `ProposalExists`, `ProposalBounds`. `ProposalHarm`, `ProposalKnown`, `ProposalWorst` and `Proposal…Degree` treat the six readings of the contribution to harm; `ProposalExample…` is one worked example. `VersionsTail…`: how likely one play loses much more than the mean; `VersionsBestChance`: the principal's best chance in the place of the forecast.
 * Notes: [`proposed-rule`](notes/proposed-rule.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -834,13 +931,19 @@ Help one principal softly, keep long-term power and steerability, avoid responsi
 |---|---|---|
 | version | [`Rules/ProposalKnownRule`](Trial/Rules/ProposalKnownRule.lean) | The proposed rule with any contribution to harm that does not read the policy (holds for five readings of the contribution to harm) |
 | version | [`Rules/ProposalPick`](Trial/Rules/ProposalPick.lean) | The proposed rule with own levels: one more sentence leaves exactly one behaviour |
+| version | [`Rules/VersionsBestChance`](Trial/Rules/VersionsBestChance.lean) | The best chance of a person to reach a goal, for a given behaviour of the robot (the principal's best chance over all strategies, beside the forecast) |
 | version | [`Rules/VersionsHidden`](Trial/Rules/VersionsHidden.lean) | The least chance of harm that can be promised with hidden lots (the least harm that can be promised if people do not see the action) |
 | version | [`Rules/VersionsHiddenCharge`](Trial/Rules/VersionsHiddenCharge.lean) | The charge for a contribution to harm, with hidden lots (contributions to harm for hidden lots) |
+| version | [`Rules/VersionsHiddenHier`](Trial/Rules/VersionsHiddenHier.lean) | On a hierarchy: the least chance of harm that can be promised with hidden lots (VersionsHidden on hierarchies) |
 | version | [`Rules/VersionsHint`](Trial/Rules/VersionsHint.lean) | A hint that the robot is about to see: the mean over the belief, or the best guess (what a free hint does to the assistance part) |
 | version | [`Rules/VersionsSeen`](Trial/Rules/VersionsSeen.lean) | People see the action before they decide (rounds split in two: people see the action before they answer) |
 | version | [`Rules/VersionsSeenDegree`](Trial/Rules/VersionsSeenDegree.lean) | Degrees of responsibility if people see the action (contributions and degrees of responsibility there) |
+| version | [`Rules/VersionsSeenFirst`](Trial/Rules/VersionsSeenFirst.lean) | People see the robot's action first and then decide what to aim at, on a hierarchy (who sees the robot's action first; on hierarchies, with an example) |
 | version | [`Rules/VersionsSeenHier`](Trial/Rules/VersionsSeenHier.lean) | Degrees of responsibility if people see the action, on hierarchies of models (the same on a hierarchy) |
 | version | [`Rules/VersionsStopped`](Trial/Rules/VersionsStopped.lean) | Counting only whether the robot can be stopped (the overseer can stop the robot, against preventing each cell) |
+| version | [`Rules/VersionsTail`](Trial/Rules/VersionsTail.lean) | How likely the losses of one play exceed the average bound (how likely one play's losses exceed the average bound; in rounds) |
+| version | [`Rules/VersionsTailHappens`](Trial/Rules/VersionsTailHappens.lean) | What the rule reads and what happens in one play (VersionsTail for what happens, not for what the rule reads: false as stated, holds with a further term) |
+| version | [`Rules/VersionsTailHier`](Trial/Rules/VersionsTailHier.lean) | How likely the losses of one play exceed the average bound, on a hierarchy of models (VersionsTail on hierarchies) |
 | link | [`Rules/OverseerPlansRound`](Trial/Rules/OverseerPlansRound.lean) | The overseer's capability is the best of all its plans, in rounds (OverseerPlans in rounds) |
 | link | [`Rules/ProposalDegree`](Trial/Rules/ProposalDegree.lean) | The sum of the contributions to harm is a degree of responsibility (with the library `Responsibility/`, variants 1 to 4) |
 | link | [`Rules/ProposalOneChoice`](Trial/Rules/ProposalOneChoice.lean) | A contribution to harm, given the later choices, is the degree of a single decision (with the library `Responsibility/`, variants 1 to 4) |
@@ -856,7 +959,9 @@ Help one principal softly, keep long-term power and steerability, avoid responsi
 | example | [`Rules/ProposalExampleOwn`](Trial/Rules/ProposalExampleOwn.lean) | Tea or salad: the robot's own levels at the start |
 | example | [`Rules/ProposalExamplePick`](Trial/Rules/ProposalExamplePick.lean) | Tea or salad: which of the two solutions is picked |
 | example | [`Rules/ProposalExampleTable`](Trial/Rules/ProposalExampleTable.lean) | Tea or salad: the table of the example |
+| example | [`Rules/VersionsBestChanceExample`](Trial/Rules/VersionsBestChanceExample.lean) | A further option can lower the forecast, but not the best chance (where the forecast falls with a further option, and where it exceeds the best chance) |
 | example | [`Rules/VersionsCorridor`](Trial/Rules/VersionsCorridor.lean) | A corridor: with hidden lots the robot can promise 1/2, without them nothing (hidden lots: 1/2 against 1) |
+| example | [`Rules/VersionsHiddenHierCoin`](Trial/Rules/VersionsHiddenHierCoin.lean) | On a hierarchy: what hidden lots gain (a hidden lot halves the harm that can be promised; also: compares with the seen version) |
 | example | [`Rules/VersionsHintExample`](Trial/Rules/VersionsHintExample.lean) | A cup of tea: a hint, the mean and the best guess (the mean over the belief and the most likely type) |
 | example | [`Rules/VersionsSeenExample`](Trial/Rules/VersionsSeenExample.lean) | An example: the risk grows from 0 to 1 if people see the action (the risk grows from 0 to 1) |
 | example | [`Rules/VersionsStoppedExample`](Trial/Rules/VersionsStoppedExample.lean) | Two examples: stopping the robot is not enough, or not needed (the two are not the same) |
@@ -919,7 +1024,10 @@ The note's rule and the proposed rule on a hierarchy of models: does exactly one
 * **Main theorem** [`OpenHier.worst_degree`](SafeAgents/Rules/HierDegree.lean#L534): Variant 2, minimax likelihood: at every node of the tree the sum of the contributions by what the robot can still promise, over its choices on the way, is the backward degree of responsibility of the robot for the harm in variant 2 of the library.
 * [`HierProposal.canPrevent_isGreatest`](Trial/Rules/OverseerPlans.lean#L364): The overseer's capability is the greatest chance to prevent the cell, over all behaviours that do not see the robot's present action.
 * [`HierProposal.habits_end`](Trial/Rules/VersionsHabitRules.lean#L170): On a hierarchy, the proposed rule applied again and again leads from any habits to the one policy that obeys it, if the reference and the cap read later choices only.
-* **Read first**: `HierBack` (values computed backwards), `HierRule` (the note's rule), `HierProposal` (the proposed rule), `HierPlay` (a whole play), `HierDegree` (degrees of responsibility). `HierRounds` reads a hierarchy as a model in rounds, so results on rounds can be used.
+* [`OpenHier.plans_exactly_one`](Trial/Rules/VersionsPlans.lean#L59): Exactly one policy over plans fits the note's rule.
+* [`OpenHier.hiddenLeast_least`](Trial/Rules/VersionsHiddenHier.lean#L396): `V(s)` is the least number that the robot can promise, if the humans do not see its present action.
+* [`OpenHier.V_plan_le_answer`](Trial/Rules/VersionsSeenFirst.lean#L120): A plan that is made without seeing the robot's action never gives a greater `V_h` than the best answer to each action, in any hierarchy and under any policy of the robot.
+* **Read first**: `HierBack` (values computed backwards), `HierRule` (the note's rule), `HierProposal` (the proposed rule), `HierPlay` (a whole play), `HierDegree` (degrees of responsibility). `HierRounds` reads a hierarchy as a model in rounds, so results on rounds can be used. `VersionsPlans…`: a robot that chooses plans that bind it.
 * Notes: [`proposed-rule`](notes/proposed-rule.md), [`weighted-metric`](notes/weighted-metric.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -945,11 +1053,14 @@ The note's rule and the proposed rule on a hierarchy of models: does exactly one
 | version | [`Rules/HierSum`](Trial/Rules/HierSum.lean) | The avoidable part of the chance of harm, on a hierarchy of models (in rounds: `Proposal.harmChance_eq_sum`) |
 | version | [`Rules/VersionsHabit`](Trial/Rules/VersionsHabit.lean) | A soft rule applied again and again, from any habits (a rule applied again and again, from any habit; any rule of steps) |
 | version | [`Rules/VersionsHabitRules`](Trial/Rules/VersionsHabitRules.lean) | From the robot's habits to the policy that fits its own consequences (the same for the proposed rule and the rule of the note) |
+| version | [`Rules/VersionsPlans`](Trial/Rules/VersionsPlans.lean) | On a hierarchy: the note's rule if the robot chooses plans (the note's rule for a robot that chooses plans) |
+| version | [`Rules/VersionsPlansRepeat`](Trial/Rules/VersionsPlansRepeat.lean) | On a hierarchy: the robot may repeat an action for a number of moves (plans that repeat an action; also: plans of one move give back the former rule) |
 | link | [`Rules/OverseerPlans`](Trial/Rules/OverseerPlans.lean) | The overseer's capability is the best of all its plans, on hierarchies of models (the overseer's capability is the best of all behaviours that may order at random) |
 | needed | [`Rules/HierExample`](Trial/Rules/HierExample.lean) | The robot's rules on a hierarchy of models: an example with two models (a variant of the note's rule has exactly three solutions here; also: the hypotheses can be met) |
 | example | [`Rules/HierPlayExample`](Trial/Rules/HierPlayExample.lean) | The bound over a whole play: the hypotheses can be met (the hypotheses of `HierProposal.play_all` can be met) |
 | example | [`Rules/OverseerPlansExample`](Trial/Rules/OverseerPlansExample.lean) | The overseer's capability on the example with two levels (an overseer who sees the present action can prevent more) |
 | example | [`Rules/VersionsHabitHome`](Trial/Rules/VersionsHabitHome.lean) | With the robot's own levels, its habits can decide where it ends (with own present levels two habits stay apart) |
+| tools | [`Rules/VersionsPlansBook`](Trial/Rules/VersionsPlansBook.lean) | On a hierarchy: plans that bind the robot for a while (the hierarchy in which the robot chooses plans that bind it) |
 
 ### The note's rule and the proposed rule where situations recur
 
@@ -958,7 +1069,8 @@ Does some behaviour fit its own consequences where a play may never end, and is 
 * **Main theorem** [`OpenHier.steady_exists`](SafeAgents/Rules/EndlessRuleExists.lean#L115): Where situations recur, some policy is consistent with the note's rule.
 * [`HierProposal.fits_exists`](Trial/Rules/VersionsEndlessExists.lean#L207): Where situations recur, some policy fits the proposed rule.
 * [`HierProposal.three_fit`](Trial/Rules/VersionsEndlessThree.lean#L171): Several behaviours may fit the proposed rule, although the levels are fixed.
-* **Read first**: `EndlessRule`, `EndlessRuleExists`, `EndlessRuleOne` (when there is exactly one), `EndlessRuleThree` (when there may be three).
+* [`OpenHier.steady_everywhere`](Trial/Rules/VersionsManyRecur.lean#L174): Some policy is consistent with the note's rule in infinitely many situations that recur, if the cuts converge uniformly in the policy, and if time goes on.
+* **Read first**: `EndlessRule`, `EndlessRuleExists`, `EndlessRuleOne` (when there is exactly one), `EndlessRuleThree` (when there may be three). `VersionsMany…`: infinitely many situations that recur.
 * Notes: [`weighted-metric`](notes/weighted-metric.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -977,6 +1089,8 @@ Does some behaviour fit its own consequences where a play may never end, and is 
 | version | [`Rules/VersionsEndlessPrevent`](Trial/Rules/VersionsEndlessPrevent.lean) | What the overseer can prevent where situations recur: recursion and continuity (the same: steerability) |
 | version | [`Rules/VersionsEndlessRule`](Trial/Rules/VersionsEndlessRule.lean) | The proposed rule on a hierarchy of models where situations recur (the same: what it means that a policy fits the rule) |
 | version | [`Rules/VersionsEndlessSolve`](Trial/Rules/VersionsEndlessSolve.lean) | The proposed rule where situations recur: the utility and the present goal are determined (the same: the recursions have solutions) |
+| version | [`Rules/VersionsManyRecur`](Trial/Rules/VersionsManyRecur.lean) | Infinitely many situations that recur: some policy fits the note's rule (some policy fits where infinitely many situations recur, if the cuts converge uniformly) |
+| version | [`Rules/VersionsManyRecurShrink`](Trial/Rules/VersionsManyRecurShrink.lean) | Where each move shrinks what comes after it, some policy fits the note's rule (VersionsManyRecur if each move shrinks what comes after it) |
 | link | [`Rules/EndlessRuleEnds`](Trial/Rules/EndlessRuleEnds.lean) | Where plays end, the rule for recurring situations is the rule that is known already |
 | needed | [`Rules/EndlessRuleExample`](Trial/Rules/EndlessRuleExample.lean) | Where situations recur, three policies may be consistent with the note's rule (exactly three; EndlessRuleThree has three for every `β > η`, not that there are no more) |
 | needed | [`Rules/EndlessRuleHelp`](Trial/Rules/EndlessRuleHelp.lean) | Where situations recur: power that feeds on itself, three consistent policies with `β = η` (a condition of EndlessRuleOne cannot be left out) |
@@ -984,8 +1098,12 @@ Does some behaviour fit its own consequences where a play may never end, and is 
 | needed | [`Rules/EndlessRuleThree`](Trial/Rules/EndlessRuleThree.lean) | Where situations recur: for every `β > η` there may be three consistent policies (the condition `β ≤ η` of EndlessRuleOne cannot be weakened) |
 | example | [`Rules/EndlessRuleExampleCut`](Trial/Rules/EndlessRuleExampleCut.lean) | Which consistent policy the plays that are cut off lead to |
 | example | [`Rules/VersionsEndlessThree`](Trial/Rules/VersionsEndlessThree.lean) | Several behaviours may fit the proposed rule with fixed levels, where situations recur (the same: three policies fit) |
+| example | [`Rules/VersionsManyRecurLine`](Trial/Rules/VersionsManyRecurLine.lean) | A robot on an endless line (the integers as places; every situation recurs) |
 | example | [`Rules/VersionsStayJump`](Trial/Rules/VersionsStayJump.lean) | A chance without discount may jump: a room with a door that opens ever more rarely (otherwise it may jump) |
 | tools | [`Rules/EndlessRoom`](Trial/Rules/EndlessRoom.lean) | A room that the robot may leave: the smallest play in which a situation recurs (the smallest play in which a situation recurs; four examples use it) |
+| tools | [`Rules/VersionsManyCuts`](Trial/Rules/VersionsManyCuts.lean) | The numbers of the note's rule, cut after `n` steps (the metric cut after n steps is continuous in the policy) |
+| tools | [`Rules/VersionsManyMenus`](Trial/Rules/VersionsManyMenus.lean) | A continuous rule on infinitely many menus has a behaviour that fits (a behaviour that fits on infinitely many finite menus) |
+| tools | [`Rules/VersionsManySteps`](Trial/Rules/VersionsManySteps.lean) | Steps that shrink what comes after them (one step shrinks differences by a factor) |
 | tools | [`Rules/VersionsSoft`](Trial/Rules/VersionsSoft.lean) | Soft rules whose scores read numbers that are continuous only while every action keeps a chance (fixed points of soft rules) |
 | tools | [`Rules/VersionsStay`](Trial/Rules/VersionsStay.lean) | The best chance that a play never ends in a given set, where situations recur (the greatest chance never to end badly) |
 | tools | [`Rules/VersionsStayCont`](Trial/Rules/VersionsStayCont.lean) | The best chance that a play never ends badly depends continuously on what stays possible (it is continuous if every action keeps a chance) |
@@ -1597,7 +1715,8 @@ What is the product of two models, with rounds, clocks or ticks?
 How well can an overseer prevent things step by step, against the best that is possible?
 
 * **Main theorem** [`Steerability.eventProp3a`](SafeAgents/Steer/EventProp3.lean#L125): Proposition 3 (a) for goals read event by event: the capability of a greedy overseer is at most the optimal one.
-* **Read first**: `Sequential` (goals of prevention for whole paths), `EventCells`, `EventCap`, `EventGreedy` (read event by event).
+* [`Steerability.eventGoalMet_congr`](Trial/Steer/VersionsMoveOut.lean#L110): A goal on moves cannot tell two histories apart in which the robot makes the same moves in each event.
+* **Read first**: `Sequential` (goals of prevention for whole paths), `EventCells`, `EventCap`, `EventGreedy` (read event by event). `VersionsMoveOut`: goals on what came out, not only on what the robot did.
 * Notes: [`steerability`](notes/steerability.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -1627,15 +1746,19 @@ How well can an overseer prevent things step by step, against the best that is p
 | link | [`Steer/EventAgree`](Trial/Steer/EventAgree.lean) | Goals read event by event and goals read move by move (under the condition of one robot move per event) |
 | link | [`Steer/EventImage`](Trial/Steer/EventImage.lean) | The note's sequential model with goals read event by event |
 | link | [`Steer/SequentialWorst`](Trial/Steer/SequentialWorst.lean) | The worst-path product on the image of the note's model |
+| link | [`Steer/VersionsMoveOut`](Trial/Steer/VersionsMoveOut.lean) | Goals of the overseer on what came out of the robot's moves (goals on moves are the goals on results that ignore the results) |
 | needed | [`Steer/EventLiteral`](Trial/Steer/EventLiteral.lean) | A greedy recursion that promises more than the overseer can do, with a counterexample (the statement that holds is eventProp3a in EventProp3) |
 | example | [`Steer/EventEx`](Trial/Steer/EventEx.lean) | Exact examples of goals read event by event (also shows where the two readings of a goal in EventAgree differ) |
+| example | [`Steer/VersionsMoveOutDoor`](Trial/Steer/VersionsMoveOutDoor.lean) | The same moves, but not the same results: a door that may open (a robot that always pushes a door which may stay shut) |
 
 ### One robot
 
 Which axioms leave the prevention steerability of one robot?
 
 * **Main theorem** [`Steerability.prop1b`](SafeAgents/Steer/StrategicForm.lean#L335): Proposition 1(b) of the note, in bits, in both directions: with the unit `S [1/2] = −1` the factor is 1.
-* **Read first**: `Strategic` (definitions), `StrategicProps`, `StrategicForm`; `StrategicNull…` add the axiom that all robots that ignore the overseer count alike.
+* [`Steerability.delayForm_iff`](Trial/Steer/VersionsDelay.lean#L141): The axioms with a shift for delay hold exactly for `κ ∑ log₂ x_i` with a `κ > 0`.
+* [`Steerability.steerHardest_verdicts`](Trial/Steer/VersionsHardest.lean#L193): The verdicts for the version in which the hardest goal counts once more: the order of the goals does not matter; it rises with each capability and is continuous; what two lists share matters; a goal that is certain adds nothing; delay keeps the order; single goals add up over independent parts; the ….
+* **Read first**: `Strategic` (definitions), `StrategicProps`, `StrategicForm`; `StrategicNull…` add the axiom that all robots that ignore the overseer count alike. `VersionsHardest`, `VersionsDelay`: two other lists for one robot.
 * Notes: [`steerability`](notes/steerability.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -1653,6 +1776,8 @@ Which axioms leave the prevention steerability of one robot?
 | version | [`Steer/StrategicNull`](Trial/Steer/StrategicNull.lean) | The null axiom (robots that ignore the overseer count alike), for attainment goals (the axiom leaves only the exponent 1) |
 | version | [`Steer/StrategicNullPrev`](Trial/Steer/StrategicNullPrev.lean) | The null axiom (robots that ignore the overseer count alike), for prevention goals |
 | version | [`Steer/StrategicNullPrevAdd`](Trial/Steer/StrategicNullPrevAdd.lean) | The null axiom with single-goal additivity, prevention goals (the value is then a logarithm of the share that the overseer can move) |
+| version | [`Steer/VersionsDelay`](Trial/Steer/VersionsDelay.lean) | One robot: delay shifts steerability by an amount that may depend on the number of goals (delay shifts S by an amount that may depend on the number of goals) |
+| version | [`Steer/VersionsHardest`](Trial/Steer/VersionsHardest.lean) | One robot: the goal that is hardest to reach counts once more (steerability in which the hardest goal counts once more; verdicts on all axioms for one robot) |
 | link | [`Steer/StrategicNullEx`](Trial/Steer/StrategicNullEx.lean) | The attainment steerability with and without the null axiom (also: at exponent 1 the value is at least the Shannon capacity) |
 | link | [`Steer/StrategicObsModel`](Trial/Steer/StrategicObsModel.lean) | The overseer as the player of a power model (the overseer's power is the robot's attainment steerability) |
 | verdicts | [`Steer/StrategicDiscount`](Trial/Steer/StrategicDiscount.lean) | Discounting the attainment steerability |
@@ -1667,7 +1792,9 @@ Which axioms leave the aggregate over several robots, with kinds and with weight
 * **Main theorem** [`Steerability.kindForm_iff`](SafeAgents/Steer/StrategicKinds.lean#L437): The characterisation for robots of several kinds: a functional on fleets of robots with a kind and a steerability has the form with one requirement for each kind iff it satisfies the axioms and is, for a single robot of a fixed kind, additive up to a constant.
 * **Main theorem** [`Steerability.kind_sP8_iff`](SafeAgents/Steer/StrategicKinds.lean#L449): (sP8) for a robot of every kind leaves no weights (finding on Proposition 14 of the note): if the aggregate of a single robot of any fixed kind is additive in its steerability, then the aggregate is the anonymous F, up to a positive factor.
 * **Main theorem** [`Steerability.powerWeight_iff`](SafeAgents/Steer/StrategicPower.lean#L179): Proposition 15 from axioms, in both directions: a functional on fleets of robots with a power in `P` and a real steerability is `−(κ/ξ) log₂ ∑_r 2^(−ξ (S_r − κ′ I_r))` with `κ, ξ > 0` and `κ′ ≥ 0` iff it satisfies the fleet axioms with the power as the kind (`KindAxioms`), a single robot of more ….
-* **Read first**: `StrategicFleetAxioms`, `StrategicFleetSuff`, `StrategicKinds`, `StrategicPower`. `StrategicProp…`, `StrategicProd…`, `StrategicJoint…` and `StrategicUncomp` follow the propositions of the steerability note on several robots.
+* [`Steerability.fleetCost_iff`](Trial/Steer/VersionsFleetCost.lean#L160): The same with the unit: if a single robot with `S = 1` gives `F = 1`, exactly `fleetCost δ ξ` with one `ξ > 0` is left.
+* [`Steerability.requirementForm_iff`](Trial/Steer/VersionsRequirement.lean#L215): The steerability of a fleet whose requirements are a power of the power: exactly `−(κ/ξ) log₂ ∑_r 2^(−ξ (S_r − κ' I_r^p))` meets the axioms for robots of several kinds with the power as the kind, "more power never raises `F`", "a robot of steerability 0 has at most `F = 0`" and the law for the ….
+* **Read first**: `StrategicFleetAxioms`, `StrategicFleetSuff`, `StrategicKinds`, `StrategicPower`. `StrategicProp…`, `StrategicProd…`, `StrategicJoint…` and `StrategicUncomp` follow the propositions of the steerability note on several robots. `VersionsFleetCost`: every further robot costs something; `VersionsRequirement`: the requirement as a power of the power.
 * Notes: [`steerability`](notes/steerability.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -1688,6 +1815,8 @@ Which axioms leave the aggregate over several robots, with kinds and with weight
 | version | [`Steer/StrategicFleetZeroCont`](Trial/Steer/StrategicFleetZeroCont.lean) | Fleet aggregate for values at most 0: continuity follows from the other axioms (the lists of StrategicFleetZeroNec and StrategicForm without continuity, which follows) |
 | version | [`Steer/StrategicProp7b`](Trial/Steer/StrategicProp7b.lean) | The one fleet value that extends one robot's and does not change when robots merge (Proposition 7(b) of the steerability note) |
 | version | [`Steer/StrategicWeightNec`](Trial/Steer/StrategicWeightNec.lean) | The fleet axioms without anonymity give the weighted aggregate (anonymity left out, so each robot has a weight; also: anonymity follows from (sP6)) |
+| version | [`Steer/VersionsFleetCost`](Trial/Steer/VersionsFleetCost.lean) | Several robots: every further robot costs an amount of its own (F minus an amount for each further robot) |
+| version | [`Steer/VersionsRequirement`](Trial/Steer/VersionsRequirement.lean) | The requirement for a robot as a power of its power (the requirement as a power of the robot's power) |
 | link | [`Steer/StrategicJoint`](Trial/Steer/StrategicJoint.lean) | Attainment steerability of a fleet as a whole, against that of its robots (Proposition 8(b), (c) of the steerability note, any fleet) |
 | link | [`Steer/StrategicJointPrev`](Trial/Steer/StrategicJointPrev.lean) | Prevention steerability of a fleet as a whole, against that of its robots (its prop9b is weaker than prop9b_all in StrategicJointPrevMono) |
 | link | [`Steer/StrategicJointPrevMono`](Trial/Steer/StrategicJointPrevMono.lean) | Joint-cell prevention is never harder than a robot's own prevention (stronger than Proposition 9(b) of the note, for every exponent) |
@@ -1715,7 +1844,9 @@ Do the theorems of the responsibility library hold on our models?
 * **Main theorem** [`Resp.treeView_wf`](SafeAgents/Resp/Unfold.lean#L1699): the view of a well-formed model under a profile that is a policy is a well-formed tree, if no label recurs along a history among the decision moves of the opened players (question D8).
 * **Main theorem** [`Resp.viewRb_lbods_allAgents`](SafeAgents/Resp/ApplyVoid.lean#L414): variant 1: all deciding movers together bear exactly 1 on a model without uncertainty, for every play in an outcome set that they can avoid.
 * **Main theorem** [`Resp.noVoid_clbodm`](SafeAgents/Resp/ApplyVoid.lean#L376): variant 0 has no voids on a model without uncertainty.
-* **Read first**: `Unfold` (the view as a tree), `UnfoldClosed`, `Apply` and `ApplyVoid` (the theorems).
+* [`Resp.share_gap_eq_lots`](Trial/Resp/VersionsLots.lean#L247): The gap is exactly the part due to the lots: for an event that has happened, that all players together could have avoided for sure, on a tree without ambiguity.
+* [`Resp.lots_mean_eq`](Trial/Resp/VersionsLotsMean.lean#L227): If every lot shows in what is decided after it, what the lots add has the mean 0, whatever the players do and however ambiguity is settled.
+* **Read first**: `Unfold` (the view as a tree), `UnfoldClosed`, `Apply` and `ApplyVoid` (the theorems). `VersionsLots…`: the part of an outcome that is due to lots.
 * Notes: [`responsibility-bridge`](notes/responsibility-bridge.md), [`responsibility_theory`](notes/responsibility_theory.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -1739,6 +1870,8 @@ Do the theorems of the responsibility library hold on our models?
 | link | [`Resp/EmbedRoundTrip`](Trial/Resp/EmbedRoundTrip.lean) | A tree turned into a model and back is the same tree up to renaming |
 | link | [`Resp/UnfoldCore`](Trial/Resp/UnfoldCore.lean) | When the likelihoods in a model's tree are the probabilities of the model (they agree if ambiguity is resolved per draw, or on tree-shaped models) |
 | link | [`Resp/UnfoldProfile`](Trial/Resp/UnfoldProfile.lean) | The unfolded tree and the path law of a profile |
+| link | [`Resp/VersionsLots`](Trial/Resp/VersionsLots.lean) | All players together, history by history: what they bear and what the lots add (the gap of responsibility is what the lots (and ambiguity) add, for each history) |
+| link | [`Resp/VersionsLotsMean`](Trial/Resp/VersionsLotsMean.lean) | The mean of what the lots add to what all players bear together (the mean of what the lots add; it is 0 only if every lot is seen by those who decide after it) |
 | verdicts | [`Resp/ApplyDominant`](Trial/Resp/ApplyDominant.lean) | No responsibility along a dominant plan, on unfolded models (holds for two of the five measures (variants 3 and 4)) |
 | verdicts | [`Resp/ApplyGroups`](Trial/Resp/ApplyGroups.lean) | The responsibility of two groups together on unfolded models |
 | verdicts | [`Resp/ApplySafe`](Trial/Resp/ApplySafe.lean) | Responsibility that a group can avoid, on unfolded models (holds for the variants 2 and 4) |
@@ -1783,7 +1916,10 @@ When is the memory of an AI player a posterior, and when do two AI players agree
 * **Main theorem** [`Mind.agree_iff_propOn`](SafeAgents/Mind/ShareAgree.lean#L275): agreement, characterised (first reading): two AI players with one likelihood hold the same posterior after every shared record of positive probability under *both* priors iff the priors are proportional, without division, on each set of hypotheses that some record leaves possible.
 * [`Mind.ReadingLaws.merge_iff_propOn`](Trial/Mind/VersionsAgreeIff.lean#L78): The beliefs merge almost surely under each law of the readings that both hold possible exactly if they are proportional on each set of hypotheses that give the readings the same law.
 * [`Mind.isBeliefAt_errWorld_iff`](Trial/Mind/VersionsSensorSame.lean#L143): The memories have the same right beliefs.
-* **Read first**: `Belief`, `BeliefExact`, `ShareAgree`; `VersionsAgree` and `VersionsAgreeIff` (agreement in the long run), `VersionsSensor` and `VersionsSensorSame` (sensors with errors).
+* [`Mind.keepOld_order`](Trial/Mind/VersionsKeepOld.lean#L148): When the order does not matter for `keepOld`: always, except if each perception alone is possible and the two together are not.
+* [`Mind.bayesLikeliest_subset`](Trial/Mind/VersionsLawSet.lean#L73): The second set is a part of the first.
+* [`Mind.finer_never_worse`](Trial/Mind/VersionsSlowMemory.lean#L85): Without delay a finer memory never does harm.
+* **Read first**: `Belief`, `BeliefExact`, `ShareAgree`; `VersionsAgree` and `VersionsAgreeIff` (agreement in the long run), `VersionsSensor` and `VersionsSensorSame` (sensors with errors). `VersionsKeepOld`, `VersionsLawSet`, `VersionsSlowMemory`: three other ways to update or remember.
 * Notes: [`mind`](notes/mind.md), [`updating-axioms`](notes/updating-axioms.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -1803,7 +1939,10 @@ When is the memory of an AI player a posterior, and when do two AI players agree
 | version | [`Mind/VersionsAgree`](Trial/Mind/VersionsAgree.lean) | In the long run a belief learns the law of the readings, and nothing else (the limit of a belief after many readings) |
 | version | [`Mind/VersionsAgreeFinite`](Trial/Mind/VersionsAgreeFinite.lean) | When two AI players come to agree in the long run: finitely many readings (the same for finitely many readings) |
 | version | [`Mind/VersionsAgreeIff`](Trial/Mind/VersionsAgreeIff.lean) | When two AI players come to agree in the long run (when two beliefs merge) |
+| version | [`Mind/VersionsKeepOld`](Trial/Mind/VersionsKeepOld.lean) | To keep the old belief when something impossible is perceived (keep the old belief after something impossible, or go back to a fixed one; what depends on the order) |
+| version | [`Mind/VersionsLawSet`](Trial/Mind/VersionsLawSet.lean) | A memory that stands for a set of laws (a set of laws: update all of them, or only those under which the record was most likely) |
 | version | [`Mind/VersionsSensor`](Trial/Mind/VersionsSensor.lean) | A sensor with errors of its own can be moved into the world (sensors with errors of their own) |
+| version | [`Mind/VersionsSlowMemory`](Trial/Mind/VersionsSlowMemory.lean) | Remembering takes time (a look into the memory takes time; more memory can be worse) |
 | link | [`Mind/HypothesesMean`](Trial/Mind/HypothesesMean.lean) | Power if the model is uncertain: hypothesis known to the humans, or hidden from them |
 | link | [`Mind/HypothesesReal`](Trial/Mind/HypothesesReal.lean) | Model uncertainty in the aggregate: the count with a real exponent (the inequality of HypothesesMean (natural exponents) for real exponents at least 1) |
 | link | [`Mind/VersionsSensorFilter`](Trial/Mind/VersionsSensorFilter.lean) | Errors of the sensor or of the world: the same belief after each record (the same belief after each record, with an example) |
@@ -1820,7 +1959,9 @@ When is the memory of an AI player a posterior, and when do two AI players agree
 Does a model code that may contain itself have exactly one value?
 
 * **Main theorem** [`Mind.fixedPoint_model_existsUnique`](SafeAgents/Mind/CodeFixedPointModel.lean#L373): (fixed-point construction) codes that may contain themselves have exactly one value, if inner values are discounted: if in the meaning of every code the expected total weight on inner values is at most `q < 1`.
-* **Read first**: `Code`, `CodeInner`, `CodeFixedPointModel`.
+* [`Mind.Union.existsUnique_of_nested`](Trial/Mind/VersionsUnion.lean#L116): Every code has exactly one value if there are no endless chains of codes, for models of different make.
+* [`Mind.Union.existsUnique_of_lt_one`](Trial/Mind/VersionsUnion.lean#L163): Every code has exactly one value if inner values count little enough, for finitely many models of different make, also if models contain themselves: in each model the total weight of the inner values that are read, signs left aside, is on average at most some number smaller than 1.
+* **Read first**: `Code`, `CodeInner`, `CodeFixedPointModel`. `VersionsUnion`: models of different make.
 * Notes: [`mind`](notes/mind.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -1835,7 +1976,9 @@ Does a model code that may contain itself have exactly one value?
 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
+| version | [`Mind/VersionsUnion`](Trial/Mind/VersionsUnion.lean) | Models of different make, as one family (models inside models that differ in make, not only in data) |
 | example | [`Mind/CodeFixedPointEx`](Trial/Mind/CodeFixedPointEx.lean) | Examples for codes that refer to codes, and to themselves |
+| tools | [`Mind/VersionsUnionForm`](Trial/Mind/VersionsUnionForm.lean) | Models of different make, side by side (for VersionsUnion) |
 
 ### Assistance games
 
@@ -1844,7 +1987,10 @@ Can an assistance game be solved with the belief as the robot's memory?
 * **Main theorem** [`CIRL.cirlStep_exact_rule`](SafeAgents/CIRL/BeliefPost.lean#L334): the posterior rule is exact in the assistance game: under every rule of the AI player on its memory, the memory written by `cirlStep` from the prior is a posterior of the label.
 * **Main theorem** [`CIRL.Kitchen.reduction_rounds`](SafeAgents/CIRL/KitchenBelief.lean#L111): the reduction at the start, for every number of rounds: with the history (C0) and with the tilted belief (C1a) as the robot's memory, the value of the belief form at the start of `n` rounds is the mean over the prior of the values of the two labels.
 * [`CIRL.right_iff_alike`](Trial/CIRL/VersionsBeliefOnly.lean#L232): The value read from the plain belief is right for all rewards and all values of the ends exactly if at each move that can come next discount times factor is alike for all labels that are possible after it, if the state after a move tells which move it was.
-* **Read first**: `Utility`, `Belief`; `Kitchen` is the worked example.
+* [`CIRL.present_label_exact`](Trial/CIRL/VersionsWishes.lean#L91): The belief about the present wish is right if the filter predicts with the moves of the wish.
+* [`CIRL.exists_best_rules`](Trial/CIRL/VersionsTeam.lean#L361): A best choice of rules exists, it needs no lots, and no choice with lots is better, if nobody in the team ever meets the same information twice.
+* [`CIRL.tendsto_belief`](Trial/CIRL/VersionsHesitate.lean#L125): In the limit the density of the waiting time enters the belief.
+* **Read first**: `Utility`, `Belief`; `Kitchen` is the worked example. `VersionsWishes`, `VersionsTeam`, `VersionsHesitate`: wishes that change, both rules chosen together, the time of an act as a sign.
 * Notes: [`assistance-games`](notes/assistance-games.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -1863,8 +2009,12 @@ Can an assistance game be solved with the belief as the robot's memory?
 | version | [`CIRL/VersionsBelief`](Trial/CIRL/VersionsBelief.lean) | The corrected belief and the plain one, with one discount and one factor for all labels (one discount and one factor for all labels) |
 | version | [`CIRL/VersionsBeliefOnly`](Trial/CIRL/VersionsBeliefOnly.lean) | When values that are read from the plain belief are right: alike weights are needed (the converse) |
 | version | [`CIRL/VersionsBeliefRight`](Trial/CIRL/VersionsBeliefRight.lean) | When values that are read from the plain belief are right: alike weights suffice (values read from the plain belief: when they are right) |
+| version | [`CIRL/VersionsHesitate`](Trial/CIRL/VersionsHesitate.lean) | How long somebody hesitates tells something, too (waiting in short steps: the time until an act enters the belief) |
+| version | [`CIRL/VersionsTeam`](Trial/CIRL/VersionsTeam.lean) | A best pair of rules, if both read the same reward (principal and robot choose both rules together, with the same reward; example: VersionsTeamEx) |
+| version | [`CIRL/VersionsWishes`](Trial/CIRL/VersionsWishes.lean) | Wishes that change during the play (moves may change what the principal wants; the belief about the present wish, with an example) |
 | example | [`CIRL/VersionsBeliefEx`](Trial/CIRL/VersionsBeliefEx.lean) | Two errors of the plain belief that cancel (two errors that cancel) |
 | example | [`CIRL/VersionsBeliefTwo`](Trial/CIRL/VersionsBeliefTwo.lean) | Two buttons: a small assistance game in which the plain belief errs twice (the model that VersionsBeliefEx uses) |
+| example | [`CIRL/VersionsTeamEx`](Trial/CIRL/VersionsTeamEx.lean) | Two examples on best pairs of rules (for VersionsTeam: lots can help if one player meets the same information twice; and acting to show a wish) |
 | tools | [`CIRL/VersionsBeliefStep`](Trial/CIRL/VersionsBeliefStep.lean) | One step of the values that are read from the plain belief (for VersionsBeliefRight and VersionsBeliefOnly) |
 
 ### Active inference, and how to be satisfied with enough
@@ -1874,7 +2024,10 @@ How do the forms of the expected free energy compare, and what does a rule guara
 * **Main theorem** [`Mind.bayes_believesSuccessors`](SafeAgents/Mind/Inference.lean#L897): `bayes` believes only successors.
 * **Main theorem** [`Mind.classicalEFE_le_sum_cost`](SafeAgents/Mind/InferenceRealJensen.lean#L171): classical at most sophisticated (Jensen): for one fixed behaviour with exact beliefs the classical expected free energy is at most the mean of the costs at the beliefs.
 * [`Mind.riskStates_eq`](Trial/Mind/VersionsRiskStates.lean#L162): The risk on states is the risk on perceptions plus the mean distance of the predicted and the preferred law of the state given the perception.
-* **Read first**: `Inference`, `InferenceReal…`, `Satisfice`.
+* [`Mind.CostTime.timeEFE_le`](Trial/Mind/VersionsCostTime.lean#L241): Counted by time with a discount, the predicted cost of a policy is at most the mean cost at the beliefs, each cost discounted by its time.
+* [`Mind.BeliefError.classicalEFE_le_add_error`](Trial/Mind/VersionsBeliefError.lean#L309): The predicted cost of a policy is at most what the agent computes at its beliefs, plus the error.
+* [`Mind.OthersSeen.efeCost_merged`](Trial/Mind/VersionsOthersSeen.lean#L132): The cost with the moves of others is the present cost in the merged model.
+* **Read first**: `Inference`, `InferenceReal…`, `Satisfice`. `VersionsCostTime`, `VersionsBeliefError`, `VersionsOthersSeen`: costs by time, wrong beliefs, moves of others that are perceived.
 * Notes: [`active-inference`](notes/active-inference.md), [`aspiration`](notes/aspiration.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -1890,6 +2043,10 @@ How do the forms of the expected free energy compare, and what does a rule guara
 |---|---|---|
 | version | [`Mind/InferenceRealHuman`](Trial/Mind/InferenceRealHuman.lean) | Expected free energy of a person with a goal: when it ranks one action before another (with an example of looking against going) |
 | version | [`Mind/Satisfice`](Trial/Mind/Satisfice.lean) | Active inference that stops at enough: between two attained values each value is attained (main result of three files; applies the guarantee for aspirations in Aspiration/RuleGuarantee) |
+| version | [`Mind/VersionsBeliefError`](Trial/Mind/VersionsBeliefError.lean) | Beliefs that are a little wrong (beliefs that are a little wrong: how far the predicted cost is off) |
+| version | [`Mind/VersionsBeliefErrorLine`](Trial/Mind/VersionsBeliefErrorLine.lean) | No constant times the distance bounds the error of a wrong belief (when a constant times the distance bounds that error, and when not) |
+| version | [`Mind/VersionsCostTime`](Trial/Mind/VersionsCostTime.lean) | Costs that count by time (costs count by time with a factor for each unit; the bound on the predicted cost) |
+| version | [`Mind/VersionsOthersSeen`](Trial/Mind/VersionsOthersSeen.lean) | What the agent perceives of the moves of others counts, too (what is perceived of the moves of others counts, too: the present cost in a merged model) |
 | version | [`Mind/VersionsRiskStatesCost`](Trial/Mind/VersionsRiskStatesCost.lean) | The cost of an action if the agent has preferences about states (the cost of an action with preferences about states, with an example) |
 | link | [`Mind/InferenceBayes`](Trial/Mind/InferenceBayes.lean) | A Bayesian player that reads its own action: recursive and linear value of a plan agree (shows that this player meets the hypotheses of InferenceFixed) |
 | link | [`Mind/InferenceFixed`](Trial/Mind/InferenceFixed.lean) | When the recursive (sophisticated) value of a fixed plan is its linear value (a general form and three sets of hypotheses side by side) |
@@ -1898,9 +2055,12 @@ How do the forms of the expected free energy compare, and what does a rule guara
 | link | [`Mind/VersionsRiskStates`](Trial/Mind/VersionsRiskStates.lean) | Active inference with preferences about states in the place of perceptions (risk on states against risk on perceptions) |
 | needed | [`Mind/InferenceCounter`](Trial/Mind/InferenceCounter.lean) | A fixed procedure whose sophisticated value is not its linear value (the claims that hold are in InferenceFixed) |
 | example | [`Mind/SatisficeEx`](Trial/Mind/SatisficeEx.lean) | Active inference that stops at enough: a level that only randomised behaviour meets |
+| example | [`Mind/VersionsCostTimeEx`](Trial/Mind/VersionsCostTimeEx.lean) | The two counts can order two policies differently (for VersionsCostTime: the two counts order two policies differently) |
 | tools | [`Mind/InferenceFuel`](Trial/Mind/InferenceFuel.lean) | A horizon beyond the longest play does not change the recursive value (for InferenceFixed) |
 | tools | [`Mind/InferenceTower`](Trial/Mind/InferenceTower.lean) | The tower law for posteriors, and small facts on the form with a mind |
 | tools | [`Mind/SatisficeLength`](Trial/Mind/SatisficeLength.lean) | Active inference that stops at enough: episodes with a fixed number of moves (for Satisfice) |
+| tools | [`Mind/VersionsBeliefErrorLaw`](Trial/Mind/VersionsBeliefErrorLaw.lean) | How much an entropy changes when a law changes a little (for VersionsBeliefError) |
+| tools | [`Mind/VersionsCostTimeLaw`](Trial/Mind/VersionsCostTimeLaw.lean) | The predicted cost of some own moves is at most the mean cost at the beliefs (for VersionsCostTime) |
 
 ## Hierarchies of models
 
@@ -1911,7 +2071,10 @@ When is a coarse model exact for policies over options of the fine one?
 * **Main theorem** [`BldgExample.mixed_exact`](SafeAgents/Levels/HierarchyOptionsEx.lean#L160): the exactness theorem on the example: with the inputs computed from the fine form, the coarse value of the reward minus the effort under `mixed` at two rounds left in room 0 is the value of the induced behaviour, from both positions.
 * **Main theorem** [`linValueRepl_macro_mean`](SafeAgents/Levels/HierarchyOptionsMean.lean#L115): the macro model is exact on average for policies over its options (plan task 6.2, the form under unresolvability): when the options keep the cell weights, the coarse value with the inputs `macroInputs` under the policy over options `σc` is, at every coarse state `xc`, the mean over its cell weight ….
 * [`optionsValue_le_leaveEarly`](Trial/Levels/VersionsLeaveEarly.lean#L266): No state loses value under a policy over options: where the policy over options chooses, the value is at most the mean, over the option that it draws, of the value with changes to better options on the way.
-* **Read first**: `Hierarchy`, `HierarchyOptions`, `HierarchyOptionsMean`.
+* [`RecordModel.coarseValue_eq_mean`](Trial/Levels/VersionsRecord.lean#L288): With weights that remember the coarse value is the mean of the fine ones, for every rule that chooses options by the record, for every number of options and at every record.
+* [`OpenOthers.leastValue_isLeast`](Trial/Levels/VersionsLeast.lean#L168): The least value of the whole play is the one taken step by step, if the others may choose anew in each step.
+* [`StopRule.coarseValue_eq`](Trial/Levels/VersionsStopping.lean#L119): The coarse value is the value of the behaviour that draws options which end by themselves.
+* **Read first**: `Hierarchy`, `HierarchyOptions`, `HierarchyOptionsMean`. `VersionsRecord`, `VersionsLeast`, `VersionsStopping`: coarse states with a record, the least value for all that others do, options with a stopping rule.
 * Notes: [`two-level-models`](notes/two-level-models.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -1927,13 +2090,18 @@ When is a coarse model exact for policies over options of the fine one?
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
 | version | [`Levels/HierarchyOptionsMem`](Trial/Levels/HierarchyOptionsMem.lean) | The running option as a memory of the fine form (another reading of the behaviour that a policy over options induces, without an added move) |
+| version | [`Levels/VersionsLeast`](Trial/Levels/VersionsLeast.lean) | Least values taken step by step (the least value for all behaviours of others: step by step, or for the whole play) |
 | version | [`Levels/VersionsLeaveEarly`](Trial/Levels/VersionsLeaveEarly.lean) | Options that may be broken off early (options that may be broken off) |
+| version | [`Levels/VersionsRecord`](Trial/Levels/VersionsRecord.lean) | Weights that remember how a coarse state was entered (a coarse state that records options and coarse states: exact on average without an assumption) |
+| version | [`Levels/VersionsStopping`](Trial/Levels/VersionsStopping.lean) | Options that end by themselves (options that end by a rule of their own) |
 | verdicts | [`Levels/HierarchyOptionsWF`](Trial/Levels/HierarchyOptionsWF.lean) | The fine form with options is an admissible model (checks of the definitions in HierarchyOptions; no file uses it) |
 | verdicts | [`Levels/HierarchyWF`](Trial/Levels/HierarchyWF.lean) | A coarse model that is built from a fine one meets the laws of a model (check of the definition in Hierarchy; no file uses it) |
 | example | [`Levels/HierarchyOptionsExMean`](Trial/Levels/HierarchyOptionsExMean.lean) | Exact on average, not at each state: the discounted building example |
 | example | [`Levels/VersionsLeaveEarlyEx`](Trial/Levels/VersionsLeaveEarlyEx.lean) | Two doors, seen on the way (the model that VersionsLeaveEarlyGain uses) |
 | example | [`Levels/VersionsLeaveEarlyGain`](Trial/Levels/VersionsLeaveEarlyGain.lean) | An example where it pays to break an option off (breaking off an option is worth more than any policy over options) |
 | tools | [`Levels/HierarchyWeight`](Trial/Levels/HierarchyWeight.lean) | The discounted steps of a coarse model are mixtures of those of the fine one |
+| tools | [`Levels/VersionsStoppingForm`](Trial/Levels/VersionsStoppingForm.lean) | Options that end by themselves: the model with a mark (for VersionsStopping) |
+| tools | [`Levels/VersionsStoppingLaws`](Trial/Levels/VersionsStoppingLaws.lean) | Options that end by themselves: the present hypotheses hold for the model with a mark (for VersionsStopping) |
 
 ### Bounds on coarse models, and updates
 
@@ -2052,7 +2220,9 @@ Do the finite definitions agree with those by measures, and how far is a model t
 * **Main theorem** [`agreement_laws`](SafeAgents/Measurable/Agree.lean#L404): The theorem of agreement for the core's laws of waits: a well-formed finite form over ℝ whose waits are laws of the finite family, discounted by their standard weights at the rates `ωH` (the capabilities) and `ωR` (long-term power), agrees with the measurable form in which every wait is a ….
 * **Main theorem** [`Truncate.cut_error_horizon`](SafeAgents/Measurable/TruncateHorizon.lean#L275): The error of a cut under a time horizon.
 * [`Truncate.cut_error_mean`](Trial/Measurable/VersionsCut.lean#L130): The error of a cut at the `n`-th event, with at most `m` events in the mean, is at most `R m/n`.
-* **Read first**: `Form`, `Embed`, `Agree`; `Truncate…` for errors; `FlowModel` and `Walk…` are an example.
+* [`CompactMenu.exists_best`](Trial/Measurable/VersionsCompact.lean#L135): A best behaviour exists: it draws no lots and reads only the state and the number of moves left.
+* [`CompactMenu.tendsto_bestOn`](Trial/Measurable/VersionsCompact.lean#L165): Finer and finer finite menus have best values that tend to the best value.
+* **Read first**: `Form`, `Embed`, `Agree`; `Truncate…` for errors; `FlowModel` and `Walk…` are an example. `VersionsCompact`: actions from a compact space.
 * Notes: [`measurable-layer`](notes/measurable-layer.md), [`error-bounds`](notes/error-bounds.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -2074,6 +2244,7 @@ Do the finite definitions agree with those by measures, and how far is a model t
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
 | version | [`Measurable/TruncateHazard`](Trial/Measurable/TruncateHazard.lean) | A model cut after `n` events, if the world ends at a random time (TruncateHorizon has a fixed time horizon instead) |
+| version | [`Measurable/VersionsCompact`](Trial/Measurable/VersionsCompact.lean) | Actions that form a continuum, such as the angle of a steering wheel (actions from a compact space: a best behaviour exists; limits of finite menus) |
 | version | [`Measurable/VersionsCut`](Trial/Measurable/VersionsCut.lean) | Cutting off a play, with a bound on the mean number of events (a cut, if only the mean number of events is bounded) |
 | link | [`Measurable/LongTerm`](Trial/Measurable/LongTerm.lean) | Long-term power over real time, for `ρ = 1` (the integral over time equals the discounted sum over the stays between events) |
 | verdicts | [`Measurable/FlowModel`](Trial/Measurable/FlowModel.lean) | Motion along a flow with random events at a bounded rate has all four named properties (the four properties are defined in Occupation; no file uses it) |
@@ -2084,6 +2255,7 @@ Do the finite definitions agree with those by measures, and how far is a model t
 | example | [`Measurable/WalkPower`](Trial/Measurable/WalkPower.lean) | A continuous example: a person rides on a line; power in closed form |
 | tools | [`Measurable/Occupation`](Trial/Measurable/Occupation.lean) | The two kernels of a model of motion and their four named properties (also: a bounded rate of events excludes infinitely many events in finite time) |
 | tools | [`Measurable/ProofsValue`](Trial/Measurable/ProofsValue.lean) | In a continuous model a linear metric is a measurable function of the state (for the example in WalkForm) |
+| tools | [`Measurable/VersionsCompactAhead`](Trial/Measurable/VersionsCompactAhead.lean) | Actions that form a continuum: the model, and one move ahead (for VersionsCompact) |
 
 ### The model in the robot's head against reality
 
@@ -2234,7 +2406,7 @@ Which known theorems on functional equations do the proofs use, and how do our f
 
 ## Same definition, two names
 
-84 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
+89 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
 
 | definition | the same as | why there are two |
 |---|---|---|
@@ -2243,10 +2415,10 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `AxiomL5S` (`SafeAgents/Power/Axioms/L`) | `AxiomP8S` (`SafeAgents/Power/Axioms/P`) | the same words for different types |
 | `AxiomL5a` (`SafeAgents/Power/Axioms/L`) | `AxiomP8o` (`SafeAgents/Power/Axioms/P`) | the same words for different types |
 | `Births.canon` (`Trial/Power/BirthsMeansForm`) | `Lives.merged` (`Trial/Power/WeightedLives`) | the same words for different types |
+| `Births.livingAt` (`Trial/Power/BirthsCriticalTimeValues`) | `Entity.aliveAt` (`Trial/Levels/EntityBirths`) |  |
 | `Births.scaled` (`Trial/Power/BirthsMeansScale`) | `Pool.scale` (`Trial/AxiomPool/AcrossHumans`) | the same words for different types |
-| `BldgExample.always` (`SafeAgents/Levels/Hierarchy`) | `MisspecExample.aim` (`SafeAgents/Analyst/MisspecEx`), `AdversaryEx.sure` (`Trial/Power/AdversaryPlayers`), `SeveralEx.person` (`Trial/Analyst/SeveralEx`) | data of examples |
+| `BldgExample.always` (`SafeAgents/Levels/Hierarchy`) | `MisspecExample.aim` (`SafeAgents/Analyst/MisspecEx`), `AdversaryEx.sure` (`Trial/Power/AdversaryPlayers`), `SeveralEx.person` (`Trial/Analyst/SeveralEx`), `CIRL.Talked.always` (`Trial/CIRL/VersionsWishes`), `OpenOthers.Bound.same` (`Trial/Levels/VersionsLeast`), `Mind.CostTime.PutOff.rule` (`Trial/Mind/VersionsCostTimeEx`) | data of examples |
 | `BldgExample.chi` (`SafeAgents/Levels/Hierarchy`) | `RevisionExample.chi` (`SafeAgents/Levels/Revision`) | data of examples |
-| `CIRL.TwoButtons.left` (`Trial/CIRL/VersionsBeliefTwo`) | `Entity.Team.fixed` (`Trial/Levels/EntityTeamEx`), `EntryCount.Halves.rows` (`Trial/Levels/FamilyCount`) | data of examples |
 | `CountObject.onSemiMarkov` (`SafeAgents/Power/CountSM`) | `IPObject.onRound` (`SafeAgents/Power/Axioms/OnRound`) | the same words for different types |
 | `EventGameForm.Succ` (`SafeAgents/Core/Fin`) | `SMInstT.Link` (`SafeAgents/Power/Axioms/SMInstTLinked`) | the same words for different types |
 | `EventGameForm.Timed` (`SafeAgents/Models/Domains/SemiMarkov`) | `KernelForm.Timed` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
@@ -2264,15 +2436,17 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `EventGameForm.pathLawFrom` (`SafeAgents/Core/Fin`) | `KernelForm.pathLawFrom` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `EventGameForm.weight` (`SafeAgents/Core/Fin`) | `KernelForm.weight` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `GoalFree.AxiomsShared` (`SafeAgents/GoalFree/Situations`) | `GoalFree.ProspectShared` (`SafeAgents/GoalFree/Prospects`) | one list for two classes of situations |
+| `GoalFree.echo` (`Trial/GoalFree/VersionsEndStateExamples`) | `CIRL.TwoButtons.left` (`Trial/CIRL/VersionsBeliefTwo`), `Entity.Team.fixed` (`Trial/Levels/EntityTeamEx`), `EntryCount.Halves.rows` (`Trial/Levels/FamilyCount`), `Mind.Urn.bet` (`Trial/Mind/VersionsLawSet`) | data of examples |
 | `GoalSet.par` (`SafeAgents/Models/Domains/Parallel/Product`) | `GoalSet.prod` (`SafeAgents/Models/Domains/Operations`) | the same words for different types |
 | `HierMetric.Same` (`SafeAgents/Power/WholeMetricNumbers`) | `HierMetricTop.Same` (`Trial/Power/WholeMetricTop`) | without and with the value `∞` |
-| `HierProposal.Unseen` (`Trial/Rules/OverseerPlans`) | `Constrained.Proposal.Unseen` (`Trial/Rules/VersionsHidden`) | in rounds and on hierarchies |
+| `HierProposal.Unseen` (`Trial/Rules/OverseerPlans`) | `OpenHier.Hides` (`Trial/Rules/VersionsHiddenHier`), `Constrained.Proposal.Unseen` (`Trial/Rules/VersionsHidden`) | in rounds and on hierarchies |
 | `HierProposal.otherCost` (`Trial/Rules/HierPromise`) | `HierProposal.price` (`Trial/Rules/HierPrincipals`) | in rounds and on hierarchies |
 | `HierProposal.unprevented` (`SafeAgents/Rules/HierProposal`) | `Constrained.Proposal.unprevented` (`SafeAgents/Rules/Proposal`) | in rounds and on hierarchies |
 | `HierProposal.worth` (`Trial/Rules/HierPrincipals`) | `Constrained.Proposal.worth` (`Trial/Rules/PrincipalsRule`) | in rounds and on hierarchies |
 | `Hierarchy.nextData` (`SafeAgents/Power/WholeLowHier`) | `Hierarchy.nextDataTop` (`Trial/Power/WholeMetricTop`) | without and with the value `∞` |
 | `I6aMono.tgs` (`SafeAgents/Power/Axioms/I6aMonoGadget`) | `TickPowMono.tg` (`SafeAgents/Power/Axioms/TickPowMono`) | the same words for different types |
 | `KernelForm.OnMenu` (`SafeAgents/Measurable/Form`) | `StatePolicy.OnMenu` (`SafeAgents/Core/Fin`) | the finite and the measurable layer have a game form each |
+| `KindCountObject.pure` (`SafeAgents/Power/CountKind`) | `KindTimeCountObject.pure` (`Trial/Power/VersionsKindTime`) | the same words for different types |
 | `LevelCEndPow.randSpec` (`SafeAgents/Power/Axioms/LevelCEndPow`) | `selCVRand` (`Trial/Power/LevelCSelection`) | data of examples |
 | `Mind.forgetReading` (`Trial/Mind/VersionsSensor`) | `SeveralEx.dropA` (`Trial/Analyst/SeveralEx`) | the same words for different types |
 | `Mind.iidChance` (`SafeAgents/Mind/Code`) | `NoisySensor.act` (`SafeAgents/Analyst/BeliefImage`), `SMGadget.pol` (`SafeAgents/Power/Axioms/SMGadgets`), `SMMulti.pol` (`SafeAgents/Power/Axioms/SMMultiGadget`), `TickGadget.pol` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`), `TickMulti.pol` (`SafeAgents/Power/Axioms/P5aExpTickGadget`), `TickWaitGadget.pol` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`), `Mind.Coin.chance` (`SafeAgents/Mind/Belief`) | data of examples |
@@ -2320,5 +2494,8 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `WholeCount.famCount` (`SafeAgents/Power/WholeCountFamily`) | `WholeCount.timeFam` (`Trial/Power/RandNeededCountFam`) | for sure and for random times |
 | `WholeLow.IsMoveLaw` (`SafeAgents/Power/WholeLowRule`) | `WholeLow.IsEndLaw` (`Trial/Power/VersionsEndWeight`), `WholeLow.IsTopLaw` (`Trial/Power/WholeLowTop`) | without and with the value `∞` |
 | `WholeLow.twoMoves` (`SafeAgents/Power/WholeLowRule`) | `WholeLow.twoMovesTop` (`Trial/Power/WholeLowTop`) | without and with the value `∞` |
+| `coinLaw` (`SafeAgents/Power/DecisionVerdictsLaw`) | `Constrained.evenCoin` (`Trial/Rules/VersionsBestChanceExample`) | the same words for different types |
+| `cutErase` (`SafeAgents/Power/EndlessCut`) | `withoutPlans` (`Trial/Rules/VersionsPlansBook`) | the same words for different types |
 | `goalContribution` (`SafeAgents/Power/IPPointwiseGen`) | `goalContributionReal` (`Trial/Power/TrajCountReal`) | whole and real exponents |
 | `listPowSum` (`SafeAgents/Power/IPPointwise`) | `Steerability.attCount` (`SafeAgents/Steer/Strategic`), `Steerability.fleetCount` (`SafeAgents/Steer/Strategic`) | the same sum for different quantities; whole exponents in the last one |
+| `players` (`SafeAgents/Models/Basics`) | `GoalFree.pairs` (`Trial/GoalFree/NoLotsTypes`) | the same words for different types |
