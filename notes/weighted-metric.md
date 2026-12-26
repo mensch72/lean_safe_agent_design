@@ -230,7 +230,8 @@ hold exactly for the metric of Section 1, for exactly one choice of the six numb
 hierarchies that meets all the others and not the list (`time_needed`, `exists_timeOnlyBreaks`).
 They are nine on the count, two on the power of one player, (P1) to (P5), and nine on a move: (L1),
 the three other clauses of (L2), (L3), both clauses of (L4), (L6), and that only the joint law of
-time and later power counts.
+time and later power counts. (All this for models in which the robot and the persons have at least
+one action.)
 
 The examples on a move are in the table at the end of Section 12 of `notes/goal-free.md`. Those on
 the count are the ones of Section 3 (for (V1) the one at its end), if a law of the wait is read by

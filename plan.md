@@ -4914,17 +4914,20 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   the rule for one move for its complete metric (`prospect_complete_iff`), and its count over
   several rounds is the published recursion (`prospect_journeys`). That every plan comes to nothing
   with the chance `1 − p` costs `log₂ (1/p)` bits (`HasNumbers.loss`). There no metric that meets
-  the first four axioms takes the mean in bits after a seen lot, if a choice is worth anything; so
-  `E^ζ` has no counterpart (`ProspectShared.not_bits`, `not_regProspect`). On hierarchies of
+  the first four axioms takes the mean in bits after a seen lot, if a choice between two outcomes
+  is worth more than one outcome of the same total volume; so `E^ζ` has no counterpart
+  (`ProspectShared.not_bits`, `not_regProspect`). On hierarchies of
   models, with hand-overs and an edge, the same axioms hold exactly for the complete metric of the
-  published note, with exactly one choice of its six numbers (`hier_iff_unique`,
-  `HierComplete.lean`); of its twenty conditions three follow from the others, and none of the
+  published note with a free unit of long-term power, with exactly one choice of the six numbers
+  (`hier_iff_unique`, `HierComplete.lean`); of its twenty conditions three follow from the others,
+  and none of the
   other seventeen can be left out (`hier_needed`, `HierNeeded.lean`). With any number of outcomes
   the metric is an integral, `(1/ζ) log₂ ∫ m^ζ dv`, and the five axioms with one more, that power
   is what finite descriptions show, hold exactly for it (`wideAxioms_iff`, `WideForm.lean`). Where
-  the volume is finite and the densities are bounded, the five axioms suffice (`bounded_iff`,
-  `WideIff.lean`), and neither condition can be dropped (`WideBeyond.lean`). Open:
-  the family between the two on prospects. The goal-revelation paper (Ruiz-Serra, Gavenčiak and
+  the volume is finite and the densities are bounded, the five axioms suffice if finitely many
+  outcomes give a real number (`bounded_iff`, `WideIff.lean`), and neither condition on volume and
+  densities can be dropped (`WideBeyond.lean`). Open: the family between the two on prospects.
+  The goal-revelation paper (Ruiz-Serra, Gavenčiak and
   Heitzig 2026) proves a chain from a floor of IP through goal revelation to `KlyubinEmpowerment`,
   and its Propositions 2 and 3 are test cases for such axioms (`notes/revealing-goals.md`).
 

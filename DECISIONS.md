@@ -5121,8 +5121,9 @@ so a plan that hits a single point of a line has to be given with the precision 
 the metric has extended reals as values, since the count may be infinite; the five axioms are asked
 for finitely many outcomes only, and the step to any number is one axiom, that power is the
 supremum over the finite descriptions. Beside this list stands a second one, the five axioms asked
-of all wide prospects of a class (`FiveOn`); on the prospects with a finite volume and bounded
-densities it needs no further axiom (`bounded_iff`), and without one of the two conditions it does
+of all wide prospects of a class (`FiveOn`), with the condition that finitely many outcomes give a
+real number. On the prospects with a finite volume and bounded densities this list needs no
+further axiom (`bounded_iff`), and without one of the two conditions it does
 (`finiteVol_needed`, `dense_needed`).
 
 **The complete metric on hierarchies of models, without goals (wave 12, 26 December 2026; plan task
