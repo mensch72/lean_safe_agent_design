@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 16:39 UTC)
+## Resume here (26 December 2026, 16:53 UTC)
 
 - **State.** `main` is at merge batch 79 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -25,16 +25,16 @@ step, is in `HISTORY.md`.
   (`Trial/GoalFree/KnownMeasures.lean`, `KnownPlans.lean`, `KnownGoals.lean`; Lean,
   `notes/goal-free.md`, Section 17, and the registers are written, not yet merged), births and
   deaths over time for **any** metric of one moment in which a common gain counts in full
-  (`Trial/Power/BirthsAny.lean`, `BirthsAnyLists.lean`: Lean without errors; still to do: an example
-  that separates the axiom on the order from the one on own values, `notes/weighted-metric.md`,
-  Sections 6.1 and 8, registers, paper) together with the results of the three helpers and the rows
-  of `notes/readings.md`. The briefs with sketches of the proofs are `versions-D.md`,
-  `versions-E.md` and `versions-F.md` in the private folder `drafts/briefs-2026-12-26/`; about half
-  of the 39 items has a finished file. (2) The private site with the texts of `notes/readings.md`
-  after that. (3) The private paper draft has the table of known measures, the theorems on births
-  and deaths and the weaker axioms of batches 77 and 78 now; left: which passages move to an
-  appendix. (4) The open points of `notes/proposed-rule.md`, Section 10, and of
-  `notes/weighted-metric.md`, Section 8.
+  (`Trial/Power/BirthsAnyKinds.lean`, `BirthsAny.lean`, `BirthsAnyLists.lean`,
+  `BirthsAnyOrder.lean`, `BirthsAnyWhole.lean`; Lean, `notes/weighted-metric.md`, Sections 6.1 and
+  8, and the registers are written; the private paper still has the version for sums) together with
+  the results of the three helpers and the rows of `notes/readings.md`. The briefs with sketches of
+  the proofs are `versions-D.md`, `versions-E.md` and `versions-F.md` in the private folder
+  `drafts/briefs-2026-12-26/`; about half of the 39 items has a finished file. (2) The private site
+  with the texts of `notes/readings.md` after that. (3) The private paper draft has the table of
+  known measures, the theorems on births and deaths and the weaker axioms of batches 77 and 78 now;
+  left: which passages move to an appendix. (4) The open points of `notes/proposed-rule.md`, Section
+  10, and of `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
