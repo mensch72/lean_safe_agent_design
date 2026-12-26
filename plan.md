@@ -4918,10 +4918,12 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   `E^ζ` has no counterpart (`ProspectShared.not_bits`, `not_regProspect`). On hierarchies of
   models, with hand-overs and an edge, the same axioms hold exactly for the complete metric of the
   published note, with exactly one choice of its six numbers (`hier_iff_unique`,
-  `HierComplete.lean`). Open: infinitely many outcomes (a formula by hand is in the note); the
-  family between the two on prospects. The goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig
-  2026) proves a chain from a floor of IP through goal revelation to `KlyubinEmpowerment`, and its
-  Propositions 2 and 3 are test cases for such axioms (`notes/revealing-goals.md`).
+  `HierComplete.lean`). With any number of outcomes the metric is an integral, `(1/ζ) log₂ ∫ m^ζ
+  dv`, and the five axioms with one more, that power is what finite descriptions show, hold exactly
+  for it (`wideAxioms_iff`, `WideForm.lean`). Open: the family between the two on prospects. The
+  goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig 2026) proves a chain from a floor of IP
+  through goal revelation to `KlyubinEmpowerment`, and its Propositions 2 and 3 are test cases for
+  such axioms (`notes/revealing-goals.md`).
 
   *Workflow for characterisations* (provisional, 3 December 2026; modelled on the responsibility
   work, whose prompt log is in private storage; may change). (1) Axioms first: a level's work starts

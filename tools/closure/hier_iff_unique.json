@@ -1,0 +1,63 @@
+{
+  "theorem": "SafeAgents.hier_iff_unique",
+  "module": "Trial.GoalFree.HierComplete",
+  "title": "What the theorem hier_iff_unique says",
+  "intro": "**The theorem in words.** A power metric gives, in every situation of every hierarchy of models, the power of each player, the power of all players, and long-term power. Suppose that it reads only what each player has before them, and that long-term power follows one rule from move to move. Then this way of reading and this rule meet the axioms, none of which names a goal, exactly if the metric is that of the published note (https://mensch72.github.io/posts/2026-12-power-metric-candidate/) for one and only one choice of its six numbers, with `ζ ≥ 1`.\n\n**What has to be read.** Lean has checked the proof. It has not checked that the definitions mean what their names say. The statement depends on the definitions below and on Lean and Mathlib, and on nothing else in the project. Whoever finds each of them right can trust the theorem without reading a proof. A definition comes after those that it uses.\n\n**What the theorem does not say.** Every play ends, there are finitely many players, and each move and each hand-over has finitely many results; the times may have any law. At the edge of the models a prospect is given for each player. The numbers of humans, the weights of actions and states, and the yardstick `p₀` belong to the models and are not determined.",
+  "chapters": [
+    {
+      "title": "Finite laws of chance",
+      "intro": "A finite law is a list of weights on finitely many values. The weights are the probabilities if they are not negative and add up to 1.",
+      "definitions": ["Meas", "Kern", "Meas.pure", "Meas.map", "Meas.expect", "Meas.bind", "Meas.mass", "Meas.NonNeg", "Meas.IsProb", "Meas.IsSubProb"]
+    },
+    {
+      "title": "Random times",
+      "intro": "A wait may have any law on the times from 0 on. Two waits one after the other add up as independent times. A shorter wait is one that by every time is over with at least the same probability.",
+      "definitions": ["discExp", "laplace", "RandTime", "RandTime.sure", "RandTime.instZero", "RandTime.instAdd", "RandTime.instAddCommMonoid", "RandTime.instPartialOrder", "RandTime.disc", "mixLaw"]
+    },
+    {
+      "title": "Recursion from the end of the play",
+      "intro": "Every play ends: a rank goes down with each step. So a quantity can be computed from the end backwards. These definitions say how; `linSolve` is the case in which the value at a place is a constant plus a weighted sum of later values.",
+      "definitions": ["rankRec", "rankFix", "linStep", "linSolve", "stepRec"]
+    },
+    {
+      "title": "Models and hierarchies",
+      "intro": "A model lists for every state and every player the waypoints, that is an own action with the next state, the law of the time to a waypoint while the player aims at it, and the law of the next move while nobody aims at anything. A hierarchy puts finitely or infinitely many such models into a tree. A situation is a stack of states, the finest model first.",
+      "definitions": ["WayModel", "WayModel.RankLaw", "WayModel.Sound", "Sit", "Hierarchy", "Hierarchy.exitStep", "Hierarchy.enterStep", "Hierarchy.hand", "Hierarchy.atEdge", "Hierarchy.IsEdge", "Hierarchy.HandLaw", "Hierarchy.WayLaw", "Hierarchy.FlowLaw", "Hierarchy.Lawful", "Hierarchy.Sound", "Hierarchy.moveStep", "Hierarchy.nextLaw", "Hierarchy.nextData"]
+    },
+    {
+      "title": "Prospects",
+      "intro": "A prospect is what one human can bring about, told without a goal: outcomes with volumes, and plans, each with the law of the time at which it leads to each outcome. With the rest of the chance nothing comes of the plan. The further definitions make new prospects from given ones.",
+      "definitions": ["Pool.IsChannel", "Pool.through", "GoalFree.Prospect", "GoalFree.Prospect.Ok", "GoalFree.Prospect.point", "GoalFree.Prospect.noise", "GoalFree.Prospect.andThen", "GoalFree.Prospect.lot", "GoalFree.Prospect.choice", "GoalFree.Prospect.coin", "GoalFree.Prospect.goOn"]
+    },
+    {
+      "title": "The axioms for one human",
+      "intro": "They speak about a function `X` that gives each prospect a number in bits.",
+      "definitions": ["GoalFree.Prospect.AxiomUnsteered", "GoalFree.Prospect.AxiomMorePlans", "GoalFree.Prospect.AxiomOneAfterOther", "GoalFree.Prospect.AxiomSeenLot", "GoalFree.ProspectShared", "GoalFree.Prospect.AxiomLotForChoice", "GoalFree.ProspectAxioms"]
+    },
+    {
+      "title": "The axioms for groups",
+      "intro": "A group is a list of players, each with a number of humans and one prospect for all of them. The axioms speak about a function `Φ` that gives each group a number. They are stated for every kind of object that can come one after another (`Outlook`); here it is a prospect.",
+      "definitions": ["GoalFree.Outlook", "GoalFree.instOutlookProspect", "GoalFree.IsPeople", "GoalFree.alone", "GoalFree.alike", "GoalFree.AxiomPeopleSplit", "GoalFree.AxiomPeopleSeparable", "GoalFree.AxiomPeopleAlike", "GoalFree.PeopleAxioms", "GoalFree.AxiomPeopleNoComp"]
+    },
+    {
+      "title": "The axioms on power over time, and the whole list",
+      "intro": "A rule for one move gives long-term power from the present power and the law of the time and of the later long-term power. `HierAxioms` is the whole list.",
+      "definitions": ["WholeLow.MoveRule", "WholeLow.IsMoveLaw", "WholeLow.afterWait", "WholeLow.valueSure", "WholeLow.valueChance", "WholeLow.twoMoves", "WholeLow.AxiomNoTime", "WholeLow.AxiomCut", "WholeLow.AxiomShift", "WholeLow.AxiomMonoLater", "WholeLow.AxiomMonoPower", "WholeLow.AxiomSteadyUnit", "WholeLow.AxiomNoComp", "WholeLow.LowAxiomsUnit", "WholeLow.timeLaw", "WholeLow.AxiomLawOnly", "GoalFree.HierAxioms"]
+    },
+    {
+      "title": "What a player has before them in a situation",
+      "intro": "From the edge of the models backwards every situation gives every player a prospect. At a hand-over it is a lot whose result the player sees. At a move the player stops, or aims at one waypoint and has a plan for each situation that can follow.",
+      "definitions": ["WayModel.wayW", "WayModel.aims", "WayModel.afterAim", "WayModel.outlook", "Hierarchy.outlookStep", "Hierarchy.outlook", "Hierarchy.outlooks"]
+    },
+    {
+      "title": "Metrics on hierarchies",
+      "intro": "The class of hierarchies on which everything is read, what a metric is, and what it means that a metric follows a reading `Φ` and a rule `R`.",
+      "definitions": ["EdgeClass", "OutlookMetric", "OutlookMetric.Follows", "OutlookMetric.Same"]
+    },
+    {
+      "title": "The metric of the published note",
+      "intro": "The six numbers, the count of paths `V`, the power of one player `I`, the power of all `P`, and long-term power `L`, each as a formula. At the edge the count is that of the given prospect.",
+      "definitions": ["WholeMetric.Numbers", "WholeMetric.Numbers.Ok", "termReal", "WayModel.aimQ", "WayModel.wayTerm", "Hierarchy.moveKern", "Hierarchy.countKern", "Hierarchy.countConst", "Hierarchy.count", "levelI", "levelP", "levelL", "WholeLow.lowOf", "Hierarchy.stayOf", "Hierarchy.lowConst", "Hierarchy.flowKern", "Hierarchy.lowKern", "Hierarchy.lowCount", "TimeMetric", "timeMetric", "GoalFree.meanDisc", "GoalFree.Prospect.best", "GoalFree.prospectValue", "noteOutlook"]
+    }
+  ]
+}

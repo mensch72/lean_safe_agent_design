@@ -53,7 +53,8 @@ time to an outcome is random and a plan may come to nothing, hold exactly for th
 metric with its mean discount. There a mean in bits after a seen lot is no longer possible, so
 `E^ζ` has no counterpart. With the axioms on groups and on long-term power they single out the
 complete metric of the published note on hierarchies of models, with exactly one choice of its six
-numbers (Section 15).
+numbers. For any number of outcomes the metric is an integral, and one more axiom forces it: power
+is what finite descriptions show (Section 15).
 
 ## 2. Situations
 
@@ -611,24 +612,36 @@ the power of all and of the complete metric have a counterpart for prospects.
   for the next state. The six numbers are determined (`prospect_complete_numbers`). `prospect_long`
   has the recursion for a whole play.
 
-**Infinitely many outcomes** [by hand]. Let the outcomes be any measurable space with a σ-finite
-measure `v`, the volume, and let no plan reach a set of volume 0. A *finite description* names
-finitely many disjoint sets of outcomes with positive and finite volumes, and tells which of them,
-if any, the outcome falls into, and when. It is a prospect as above. Let the power of the whole be
-the supremum of the powers of all finite descriptions, `∞` included.
+**Any number of outcomes** (`WideCells.lean`, `Wide.lean`, `WideForm.lean`, `WideNoise.lean`,
+`WideExample.lean`). Let the outcomes be any measurable space with a σ-finite measure `v`, the
+volume, and let no plan reach a set of volume 0 with a positive chance (`WideProspect`). A *finite
+description* names finitely many separate sets of outcomes with positive and finite volumes, and
+tells which of them, if any, the outcome falls into, and when. It is a prospect as above
+(`WideProspect.seen`).
 
-* For a prospect with finitely many outcomes nothing changes: to merge outcomes or to leave some
-  out does not raise `prospectPower ζ r` for `ζ ≥ 1` (Jensen's inequality for `x^ζ`).
-* In general let `f_a` be the density with respect to `v` of the discounted law of the outcome
-  under the plan `a`, `q_a(B) = ∫_{B×[0,∞)} e^(−r t) dμ_a`. Then the power is `(1/ζ) log₂ ∫ (sup_a
-  f_a)^ζ dv`, where the supremum is the essential one if there are uncountably many plans. *At
-  most:* a set `B` adds `v(B)^(1−ζ) (sup_a q_a(B))^ζ`, and `sup_a q_a(B) ≤ ∫_B sup_a f_a dv`; now
-  use Hölder's inequality. *At least:* take finitely many plans, divide the outcomes by the plan
-  with the greatest density, and approximate this density from below by a function with finitely
-  many values.
-* This formula meets the five axioms, with measurable changes in `AxiomUnsteered`, product volumes
-  in `AxiomOneAfterOther`, and `∞` as a possible value. With the axiom that a prospect is worth the
-  supremum over its finite descriptions it is the only metric that does, up to the two numbers.
+Let `q_a(B) = ∫_{B×[0,∞)} e^(−r t) dμ_a` be the discounted chance of a set `B` under the plan `a`,
+where `μ_a` is the law of the outcome and its time. Let `m` be the density, with respect to `v`, of
+the least measure that lies above the `q_a` of all plans (`WideProspect.top`). It is the supremum
+of the densities of countably many of the `q_a` (`exists_iSup_withDensity`). The metric is
+`widePower ζ r = (1/ζ) log₂ ∫ m^ζ dv`, a real number or `∞`.
+
+* **`WideProspect.Ok.power_eq`.** For `ζ ≥ 1` and `r ≥ 0` it is the supremum of the powers
+  `prospectPower ζ r` of all finite descriptions. *At most:* a set `B` adds `v(B)^(1−ζ) (sup_a
+  q_a(B))^ζ`, and `sup_a q_a(B) ≤ ∫_B m dv`; now use Jensen's inequality for `x^ζ`. *At least:*
+  take a function with finitely many values just below `m^ζ`, and divide the outcomes by its values
+  and by the first plan whose density is large enough.
+* **`widePower_wide`.** For finitely many outcomes it is `prospectPower ζ r`.
+* **`wideAxioms_iff`, `wideAxioms_existsUnique`.** Two demands on a metric with extended reals as
+  values: for finitely many outcomes it is a real number and meets the five axioms; and the power
+  of a wide prospect is the supremum of the powers of its finite descriptions (`WideAxioms`). They
+  hold exactly for `widePower ζ r` with `ζ ≥ 1` and `r ≥ 0`, and only one such pair fits a metric.
+* **`WideProspect.Ok.power_noise_le`.** A change of the outcome that nobody steers does not raise
+  this power, for any number of outcomes, as long as the new volume is σ-finite.
+* *Example* (`power_marker`, `power_markerAny`). A human puts a marker on a line of length `L`. The
+  plan names the place, and the marker lands in an interval of length `ε`, with the same density
+  everywhere in it. The power is `log₂ (1/ε) + (1/ζ) log₂ L`: to halve the error gives one bit, to
+  double the length of the line gives `1/ζ` bits. Without a bound on the precision the power is
+  `∞`.
 
 **Hierarchies of models** (`HierOutlook.lean`, `HierComplete.lean`). The published note reads its
 metric off a hierarchy of models (`notes/hierarchy-metric.md`). A situation is a stack of states,
@@ -793,9 +806,9 @@ then to lose the outcomes that come after `N` does not raise power, and to let t
 * The capabilities of `RevealingGoals/` are discounted up to the moment at which the goal is
   certain, those of the published note up to the last waypoint of the goal. No theorem links the
   two.
-* Infinitely many outcomes in Lean; Section 15 has the formula [by hand]. Whether the axiom on
-  finite descriptions follows from the others if the value `∞` is allowed. (Infinitely many plans
-  are covered in Section 15.)
+* Any number of outcomes (Section 15): whether the axiom on finite descriptions follows from the
+  five axioms, asked of wide prospects; the axioms on groups and on long-term power there, where
+  the power of a person may be `∞`; several rounds with infinitely many waypoints.
 * The metrics of the family with `0 < β < 1` on prospects: their formula [by hand] and whether the
   axioms of Section 9 leave any other metric there.
 * In Section 15 a plan names for each waypoint one plan of what comes after it, not one for each

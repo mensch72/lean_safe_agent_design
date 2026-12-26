@@ -96,6 +96,7 @@ the default build compiles nothing of it.
 | `scripts/audit.sh` | textual audit of the main library (`sorry`, `admit`, `native_decide`, `axiom`) |
 | `scripts/check_cites.py` | checks citations of Lean declarations in documents |
 | `tools/browser/` | declaration dump and a static browser page generated from the compiled library |
+| `tools/closure/` | the reading list of a theorem: every definition on which its meaning depends, as one page |
 
 ## Working rules
 

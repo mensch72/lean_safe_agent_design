@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 01:19 UTC)
+## Resume here (26 December 2026, 01:29 UTC)
 
-- **State.** `main` is at merge batch 52 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 53 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -28,25 +28,21 @@ Keep this file current: update it whenever the state changes, and push.
   printed axioms and five other statements were wrong in the words, with Lean right; all corrected,
   report in `drafts/audit-10/`. The main session has revised the draft (57 pages: four lines and an
   example at the beginning, a picture of a hierarchy, overview tables, related work, a discussion;
-  `drafts/paper-power/`), and has written `tools/closure/` (the reading list of a theorem for the
-  user's review of the definitions) and, in Lean, the axioms without goals for any number of
-  outcomes (`Trial/GoalFree/Wide*.lean`); both are in the main checkout, not yet merged. The user is
-  asleep and said at 23:23 UTC on 25 December: "go on autonomously until morning"; a short message
-  with the results of the night, the newest PDF of the paper draft and the reading list is to be
-  ready then. The helper sessions A and B are idle. After a usage limit the container is new: the
-  hourly scheduled task "Wave 12 watchdog" (minute 3) starts the main session again; it is to follow
-  the minute of the resets if that moves.
-- **Next, in this order.** (1) Batch 53: `Trial/GoalFree/Wide*.lean`, `tools/closure/`, and what RUL
-  and IND deliver after a review; notes, registers, the paper's sentences on them. (2) The paper
-  draft: what PRF delivers, the referee's remaining points on readability (list in
-  `drafts/audit-10/REPORT.md`, part B), a new PDF. (3) The family between the two metrics on
-  prospects (`notes/goal-free.md`, Section 18). (4) The open points of `notes/constrained-rules.md`
-  and of `notes/weighted-metric.md`, Section 8. (5) The rest of task 3.10 (b): the capabilities of
-  `RevealingGoals/` against the project's. (6) Task 6.6: the main measure and the forward degrees
-  for all steps at once. Without an owner: task 3.9; the open points of the pool
-  (`notes/axiom-pool.md`, Section 9), of `drafts/task-births/REPORT.md` and of S9A; the points under
-  "What is left" in the notes of the Checkpoints 6 to 9. An objection of the user to a row of
-  `notes/definitions-settled.md` reopens its definition (ruling 117).
+  `drafts/paper-power/`), and works on it further. The user is asleep and said at 23:23 UTC on 25
+  December: "go on autonomously until morning"; a short message with the results of the night, the
+  newest PDF of the paper draft and the reading list is to be ready then. The helper sessions A and
+  B are idle. After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog"
+  (minute 3) starts the main session again; it is to follow the minute of the resets if that moves.
+- **Next, in this order.** (1) What RUL and IND deliver: review, merge (batch 54), notes, registers,
+  the paper's sentences on them. (2) The paper draft: what PRF delivers, the referee's remaining
+  points on readability (list in `drafts/audit-10/REPORT.md`, part B), a new PDF. (3) The family
+  between the two metrics on prospects (`notes/goal-free.md`, Section 18). (4) The open points of
+  `notes/constrained-rules.md` and of `notes/weighted-metric.md`, Section 8. (5) The rest of task
+  3.10 (b): the capabilities of `RevealingGoals/` against the project's. (6) Task 6.6: the main
+  measure and the forward degrees for all steps at once. Without an owner: task 3.9; the open points
+  of the pool (`notes/axiom-pool.md`, Section 9), of `drafts/task-births/REPORT.md` and of S9A; the
+  points under "What is left" in the notes of the Checkpoints 6 to 9. An objection of the user to a
+  row of `notes/definitions-settled.md` reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -83,7 +79,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 52 below.
+  of the merge batches 1 to 53 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -876,6 +872,15 @@ Keep this file current: update it whenever the state changes, and push.
   groups and those on a move with a random time, hold exactly for the complete metric of the note
   with `ζ ≥ 1`, with exactly one choice of its six numbers (`hier_iff_unique`,
   `Trial/GoalFree/HierComplete.lean`). At the edge the prospects of the players are given.
+- **Merge batch 53 (26 December, GATE-OK at 01:29 UTC): any number of outcomes, from axioms that
+  name no goal (task 3.8 (h)); the reading list of a theorem.** Main session: for outcomes in any
+  space with a volume the individual power of the published note is the integral `(1/ζ) log₂ ∫ m^ζ
+  dv`, and it is the supremum over all finite descriptions (`WideProspect.Ok.power_eq`); the five
+  axioms, asked for finitely many outcomes, together with the axiom that power is what finite
+  descriptions show, hold exactly for it (`wideAxioms_iff`, `Trial/GoalFree/WideForm.lean`); a
+  change that nobody steers does not raise it (`WideNoise.lean`); an example, placing a marker on a
+  line (`WideExample.lean`). `tools/closure/` writes the page with every definition on which the
+  meaning of a theorem depends, for the user's review of the definitions.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

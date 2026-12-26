@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<style>
+:root { --bg: #fbfaf7; --ink: #22252a; --soft: #646a73; --line: #dedbd2; --card: #ffffff; --link: #1b5fae; --code: #f4f2ec; --key: #8a3b12; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #17191c; --ink: #e4e4e0; --soft: #9aa0a8; --line: #34383e; --card: #1e2125; --link: #83b8f0; --code: #14161a; --key: #e2a06f; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Georgia, "Times New Roman", serif; }
+main { max-width: 62rem; margin: 0 auto; padding: 2.2rem 1.2rem 5rem; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 1rem; }
+h2 { font-size: 1.35rem; margin: 3rem 0 .6rem; padding-top: 1rem; border-top: 2px solid var(--line); }
+h3 { font-size: 1rem; margin: 0 0 .5rem; display: flex; flex-wrap: wrap; gap: .2rem 1rem; align-items: baseline; justify-content: space-between; }
+h3 code { font-weight: 700; background: none; padding: 0; overflow-wrap: anywhere; }
+.w { color: var(--soft); font: .75rem/1.4 system-ui, sans-serif; overflow-wrap: anywhere; }
+code, pre { font-family: "JuliaMono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: .84em; }
+code { background: var(--code); padding: .05em .28em; border-radius: 3px; }
+pre { background: var(--code); padding: .7rem .8rem; border-radius: 5px; overflow-x: auto; line-height: 1.45; margin: .6rem 0; font-size: .8rem; }
+a { color: var(--link); text-decoration: none; } a:hover, a:focus-visible { text-decoration: underline; }
+.d { background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: .9rem 1rem .7rem; margin: 1rem 0; }
+.d:target { outline: 2px solid var(--link); }
+.doc p { margin: .35rem 0; } .doc ul { margin: .35rem 0; padding-left: 1.3rem; } .doc li { margin: .1rem 0; }
+.u { font: .8rem/1.7 system-ui, sans-serif; margin: .35rem 0 0; color: var(--soft); } .u a { margin-right: .7rem; display: inline-block; } .u b { margin-right: .5rem; font-weight: 600; }
+.k { color: var(--key); } .c { color: var(--soft); }
+details { font: .8rem/1.5 system-ui, sans-serif; color: var(--soft); } summary { cursor: pointer; }
+.toc { columns: 2 20rem; padding-left: 1.4rem; font: .95rem/1.7 system-ui, sans-serif; } .n { color: var(--soft); font-size: .8rem; }
+.out code { font-size: .7rem; } .out { line-height: 1.9; }
+@media print {
+  :root { --bg: #fff; --ink: #000; --soft: #555; --line: #ccc; --card: #fff; --link: #000; --code: #f5f5f5; --key: #000; }
+  body { font-size: 10pt; } main { max-width: none; padding: 0; } pre { white-space: pre-wrap; font-size: 7.6pt; } details { display: none; }
+  .d { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: .5rem 0; } h3, .doc { break-after: avoid; } pre { break-inside: avoid; } h2 { break-after: avoid; } }
+</style>
+</head>
+<body><main>
+<h1>{{title}}</h1>
+<div class="intro">{{intro}}</div>
+<p>There are {{count}} definitions with {{lines}} lines, comments included.</p>
+<ol class="toc">{{toc}}<li><a href="#thm">The theorem</a></li></ol>
+{{body}}
+<h2 id="thm">{{n}}. The theorem</h2>
+{{theorem}}
+<h2>What is taken from Lean and Mathlib</h2>
+<details class="out"><summary>names used in the definitions (Lean {{lean}})</summary><p>{{outside}}</p></details>
+</main></body></html>

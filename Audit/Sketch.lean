@@ -211,6 +211,11 @@ import Trial.GoalFree.UniqueScale
 import Trial.GoalFree.UniqueSteps
 import Trial.GoalFree.UniqueTold
 import Trial.GoalFree.Veil
+import Trial.GoalFree.Wide
+import Trial.GoalFree.WideCells
+import Trial.GoalFree.WideExample
+import Trial.GoalFree.WideForm
+import Trial.GoalFree.WideNoise
 import Trial.Groups.GroupInfoEx
 import Trial.Groups.Pooling
 import Trial.Groups.PoolingEx

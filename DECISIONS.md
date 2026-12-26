@@ -5098,6 +5098,14 @@ the long run are stated for every kind of outlook (`GoalFree.Outlook`), and `Com
 the list for one human as an argument; so a further kind of outlook needs no new definitions for
 groups.
 
+**Any number of outcomes, without goals (wave 12, 26 December 2026; plan task 3.8 (h);
+`notes/goal-free.md`, Section 15).** `WideProspect` has a measurable space of outcomes with a
+σ-finite volume. Defaults for objection: no plan reaches a set of volume 0 with a positive chance,
+so a plan that hits a single point of a line has to be given with the precision that it really has;
+the metric has extended reals as values, since the count may be infinite; the five axioms are asked
+for finitely many outcomes only, and the step to any number is one axiom, that power is the
+supremum over the finite descriptions.
+
 **The complete metric on hierarchies of models, without goals (wave 12, 26 December 2026; plan task
 3.8 (h); `notes/goal-free.md`, Section 15).** `Hierarchy.outlook` builds the prospect of a player
 from the end of the play backwards. Defaults for objection: the player sees the result of a
