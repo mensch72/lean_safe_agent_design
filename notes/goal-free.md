@@ -611,6 +611,25 @@ the power of all and of the complete metric have a counterpart for prospects.
   for the next state. The six numbers are determined (`prospect_complete_numbers`). `prospect_long`
   has the recursion for a whole play.
 
+**Infinitely many outcomes** [by hand]. Let the outcomes be any measurable space with a σ-finite
+measure `v`, the volume, and let no plan reach a set of volume 0. A *finite description* names
+finitely many disjoint sets of outcomes with positive and finite volumes, and tells which of them,
+if any, the outcome falls into, and when. It is a prospect as above. Let the power of the whole be
+the supremum of the powers of all finite descriptions, `∞` included.
+
+* For a prospect with finitely many outcomes nothing changes: to merge outcomes or to leave some
+  out does not raise `prospectPower ζ r` for `ζ ≥ 1` (Jensen's inequality for `x^ζ`).
+* In general let `f_a` be the density with respect to `v` of the discounted law of the outcome
+  under the plan `a`, `q_a(B) = ∫_{B×[0,∞)} e^(−r t) dμ_a`. Then the power is `(1/ζ) log₂ ∫ (sup_a
+  f_a)^ζ dv`, where the supremum is the essential one if there are uncountably many plans. *At
+  most:* a set `B` adds `v(B)^(1−ζ) (sup_a q_a(B))^ζ`, and `sup_a q_a(B) ≤ ∫_B sup_a f_a dv`; now
+  use Hölder's inequality. *At least:* take finitely many plans, divide the outcomes by the plan
+  with the greatest density, and approximate this density from below by a function with finitely
+  many values.
+* This formula meets the five axioms, with measurable changes in `AxiomUnsteered`, product volumes
+  in `AxiomOneAfterOther`, and `∞` as a possible value. With the axiom that a prospect is worth the
+  supremum over its finite descriptions it is the only metric that does, up to the two numbers.
+
 **Hierarchies of models** (`HierOutlook.lean`, `HierComplete.lean`). The published note reads its
 metric off a hierarchy of models (`notes/hierarchy-metric.md`). A situation is a stack of states,
 one for each model in use, the finest first. A play can hand over from one model to another, and it
@@ -774,7 +793,9 @@ then to lose the outcomes that come after `N` does not raise power, and to let t
 * The capabilities of `RevealingGoals/` are discounted up to the moment at which the goal is
   certain, those of the published note up to the last waypoint of the goal. No theorem links the
   two.
-* Infinitely many outcomes. (Infinitely many plans are allowed in Section 15.)
+* Infinitely many outcomes in Lean; Section 15 has the formula [by hand]. Whether the axiom on
+  finite descriptions follows from the others if the value `∞` is allowed. (Infinitely many plans
+  are covered in Section 15.)
 * The metrics of the family with `0 < β < 1` on prospects: their formula [by hand] and whether the
   axioms of Section 9 leave any other metric there.
 * In Section 15 a plan names for each waypoint one plan of what comes after it, not one for each
