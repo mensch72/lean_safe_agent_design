@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 15:26 UTC)
+## Resume here (26 December 2026, 15:35 UTC)
 
-- **State.** `main` is at merge batch 77 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 78 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,28 +16,17 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: no helper. All three helpers for the second round of statements about other versions
-  of the definitions behind the main theorems have ended (briefs in the private folder
-  `drafts/briefs-2026-12-26/`, reports in `drafts/task-versions-a2/`, `-b2/`, `-c2/`). 53 new files
-  in `Trial/` wait for batch 78 in the main checkout: 4 of the helper for `versions-A.md`, 17 of the
-  one for `versions-B.md`, 24 of the one for `versions-C.md`, and 8 files
-  `Trial/Power/Births{Kinds,Seen*,Whole*}.lean` of the main session on the rules for births and
-  deaths over time (of the three axioms *who lives in no situation still to come does not count*,
-  *an earlier death changes nothing before it* and *the metric's own later values suffice*, each two
-  single out one of three rules, and all three contradict each other; the same for metrics that may
-  look at the whole life of every human, with the verdicts on eight rules, and no axiom of the lists
-  can be left out). The notes and registers for the first 29 files are written; those for the last
-  24 are being written. The user's ruling 123 (26 December): "only ask me decisions that cause lock
-  ins. remember, we don't settle on any candidates, just characterize them and might recommend some
-  in papers".
-- **Next, in this order.** (1) Merge batch 78 (the steps are in the private guide
-  `drafts/merge-tools/README.md`), then the generated files, `MAP.md` and the private site with the
-  texts of `notes/readings.md`. (2) While no helper is running: the last explanations of arguments
-  (`args.py` in the private folder `drafts/merge-tools/scratch/`). (3) What is left of the open
-  statements: item 7 of `versions-A.md` (sketches on paper in `drafts/task-versions-a2/PROGRESS.md`)
-  and the items not yet given out. (4) The open points of `notes/proposed-rule.md`, Section 10, and
-  of `notes/weighted-metric.md`, Section 8. (5) The private paper draft: the remaining points of its
-  internal review.
+- **Running**: no helper. The user's ruling 123 (26 December): "only ask me decisions that cause
+  lock ins. remember, we don't settle on any candidates, just characterize them and might recommend
+  some in papers".
+- **Next, in this order.** (1) The generated files, `MAP.md` and the private site with the texts of
+  `notes/readings.md` after batch 78. (2) While no helper is running: the last explanations of
+  arguments (`args.py` in the private folder `drafts/merge-tools/scratch/`), as a batch of its own,
+  since two of the files lie deep in the import tree. (3) What is left of the open statements in
+  `notes/readings.md` (39): item 7 of `versions-A.md` (sketches on paper in
+  `drafts/task-versions-a2/PROGRESS.md`) and the items not yet given out. (4) The open points of
+  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8. (5) The
+  private paper draft: the remaining points of its internal review.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -67,7 +56,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 77 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 78 below. (The entries before
   batch 70 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 70 (26 December, GATE-OK at 08:17 UTC): the rule with several principals, in three
   versions.** At one choice: one sum of all values, the worst off first (the mean over persons of
@@ -161,6 +150,30 @@ step, is in `HISTORY.md`.
   *Aspirations, beliefs, options, models*: aspirations met in every play, preferences about states,
   options that are left early, a law on model states in the place of one. `notes/readings.md` has
   now 92 other versions in Lean, 57 in part, 10 not, and 55 open statements.
+- **Merge batch 78 (26 December, GATE-OK at 15:35 UTC): births and deaths over time by axioms, and
+  the second round on other versions of the definitions behind the main theorems.** 53 new files in
+  `Trial/`, no Lean file changed. *Births and deaths over time* (`Trial/Power/BirthsKinds.lean`,
+  `BirthsSeen*.lean`, `BirthsWhole*.lean`): a metric that sees of each human whether it lives now
+  and there has exactly one weight for each of the four cases (`Births.seenAxioms_iff`); of the
+  axioms *absent*, *death* and *own values* each two leave exactly one of the three rules
+  (`all_iff`, `there_iff`, `now_iff`), and all three contradict each other; the same for metrics
+  that may look at whole lives, where no axiom of the lists can be left out (`whole_needed`), with
+  the verdicts on eight rules (`who_table`). *Versions of the metric*
+  (`Trial/Power/VersionsDeadline*.lean`, `VersionsEndWeight.lean`,
+  `Trial/GoalFree/VersionsHandOver.lean`): the count without "some wait leaves something", the power
+  at the end of a move, a fixed factor for what comes later. *The robot's rules*
+  (`Trial/Rules/Versions{Habit,Stopped,Hint,Copies,Signs,Seen}*.lean`): from any habit the rule ends
+  at the policy that fits; stopping the robot; free hints; copies of an action, with the finding
+  that (K14) holds for no rule in which every action keeps a chance (`axiomK14_excl`); numbers of
+  any sign; humans who see the action first. *Models and beliefs*
+  (`Trial/Analyst/VersionsError*.lean`, `Trial/Levels/VersionsRounding*.lean`,
+  `Trial/Measurable/VersionsCut*.lean`, `Trial/CIRL/VersionsBelief*.lean`,
+  `Trial/Mind/VersionsSensor*.lean`, `VersionsAgree*.lean`): errors with a number for each state,
+  times rounded to the nearest multiple, cuts with a mean number of events, when values read from
+  the plain belief are right, sensors with errors, beliefs that merge in the long run. In
+  `notes/readings.md` 108 of 170 entries now have their other version in Lean and 44 a part of it;
+  39 statements are open. The states in `NAMES.md` say again what is in the library and what is in
+  `Trial/`, and no row waits for a review.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

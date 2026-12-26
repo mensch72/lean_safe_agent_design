@@ -1,9 +1,9 @@
 # Errors of discretised and of truncated models (plan tasks 6.3 and 7.4)
 
-Status: 25 December 2026. Everything below that names a Lean theorem is proved in
-`Levels/Discrete*.lean` in `SafeAgents/` and `Trial/` or `Measurable/Truncate*.lean` in
-`SafeAgents/` and `Trial/`; [by hand] marks what is not. Decimal numbers are rounded values of the
-exact expressions beside them.
+Status: 26 December 2026. Everything below that names a Lean theorem is proved in
+`Levels/Discrete*.lean` or `Measurable/Truncate*.lean` in `SafeAgents/` and `Trial/`, or in
+`Trial/Levels/VersionsRounding*.lean` or `Trial/Measurable/VersionsCut*.lean`; [by hand] marks what
+is not. Decimal numbers are rounded values of the exact expressions beside them.
 
 Notation: `Λ` is the rate of a clock or a bound of the rates, `ω` the discount rate, `δ` the length
 of a step, `T` a horizon, `n` a number of events, `V` the exact value of a metric, and `V_δ` its
@@ -14,12 +14,14 @@ value in the discretised model. `R` is the range of the metric, its highest minu
 | approximation | bound of the error | theorem |
 |---|---|---|
 | one event per step, its time rounded up | `n ω δ V` | `waitValue_roundUp_mem` |
+| the same, its time rounded to the nearest multiple | `n (ω δ / 2) max(V, V_δ)` | `waitValue_roundNear_mem` |
 | the same, probability `Λ δ` per step (Euler) | `n (ω δ / 2) V` | `waitValue_euler_mem` |
 | the same, with the discount `1/(1 + ω δ)` | 0 | `waitValue_euler_implicit` |
 | several clocks, all drawn at once in a step | `R T Λ² δ / 2` | `value_sync_le` |
 | the same, probabilities `λ_i δ` (Euler) | `R T Λ² δ` | `value_euler_le` |
 | cut after `n` events, hazard `h` of the end | `R (Λ/(Λ + h))^(n+1)` | `cut_error_hazard` |
 | cut after `n` events, horizon `T` | `R P(Poisson(Λ T) > n)` | `cut_error_horizon` |
+| cut after `n` events, at most `m` events in the mean | `R m/(n+1)` | `cut_error_mean` |
 | power count, with empty steps as waypoints | none of the form `A δ` | `not_countStepError` |
 
 The conditions are in the sections below.
@@ -52,6 +54,11 @@ events come.
   The errors add up because the next clock starts only at the grid point. If instead only the time
   of each payment is rounded up, and several events may fall into one step, the factor is at least
   `e^(-ω δ)` for the whole model [by hand].
+* *Time rounded to the nearest multiple of `δ`* (`roundNear`), for any waits: `e^(-n ω δ/2) V ≤ V_δ
+  ≤ e^(n ω δ/2) V` (`waitValue_roundNear_mem`). So the value can be too low or too high
+  (`value_too_high`), and the exponent is half of the one above. Neither factor can be improved: a
+  chain of waits `δ/2` reaches the lower one (`lower_reached`), and waits just below `δ/2` come as
+  near to the upper one as one likes (`upper_near`).
 * *Euler variant*, for clocks with `Λ δ ≤ 1`, and `ω δ ≤ 2`: `(1 - ω δ/2)^n V ≤ V_δ ≤ V`, so the
   error is at most `n (ω δ/2) V` (`waitValue_euler_mem`); with the discount `1/(1 + ω δ)` it is 0
   (`waitValue_euler_implicit`).
@@ -111,6 +118,12 @@ condition (`not_rateLE_of_forced`). A mean wait of at least `1/Λ` is not enough
   waits), with equality if every wait is a clock of the rate `Λ` (`reach_horizon_clock`). So the
   error is at most `R P(Poisson(Λ T) > n) ≤ R (Λ T)^(n+1) / (n+1)!` (`cut_error_horizon`). For
   `Λ T = 2` and `n = 5` the probability is 0.017, and the simpler bound is 4/45, about 0.089.
+* *At most `m` events in the mean* (`meanEvents`), from the present state on, with or without a
+  horizon. Then at least `n + 1` events come with a probability of at most `m/(n+1)`, so the error
+  is at most `R m/(n+1)` (`cut_error_mean`, `cut_error_mean_horizon`). Nothing is asked of the
+  waits, and forced events are allowed. For each `n` a model reaches the bound
+  (`MeanCut.cut_error_mean_reached`). It has to depend on `n`: in one model with a finite mean, `n`
+  times the probability of at least `n` events tends to 0 (`tendsto_mul_reach`).
 
 ## 6. Counts
 

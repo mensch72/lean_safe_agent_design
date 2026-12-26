@@ -66,6 +66,11 @@ Trial/Analyst/RealExp	version		MisspecCount has natural exponents
 Trial/Analyst/Several	version		for a family of AI players what Mind.withMind is for one
 Trial/Analyst/SeveralEx	example
 Trial/Analyst/TwoAI	example		one message changes what one of the two does
+Trial/Analyst/VersionsError	version		how far off a model is, with a number for each state
+Trial/Analyst/VersionsErrorEx	example		the bounds reached and compared
+Trial/Analyst/VersionsErrorGac	version		the same for capabilities
+Trial/Analyst/VersionsErrorModel	version		the same with the plays of the model
+Trial/Analyst/VersionsErrorWay	example		the model that VersionsErrorEx uses
 Trial/Analyst/VersionsLawReading	version		a law on model states in the place of one model state
 Trial/Analyst/VersionsLawReadingEx	example		no map fits, and the best bets differ
 Trial/Aspiration/RuleCounter	needed		refutes the claim `ExistsPropagatingRule` of RulePropagates; RuleRepair repairs it
@@ -138,6 +143,12 @@ Trial/AxiomPool/TradesLives	verdicts
 Trial/AxiomPool/Transfers	verdicts
 Trial/AxiomPool/TransfersLives	verdicts
 Trial/AxiomPool/TwoWorlds	tools		the counterexamples of Trades and KeepOpen
+Trial/CIRL/VersionsBelief	version		one discount and one factor for all labels
+Trial/CIRL/VersionsBeliefEx	example		two errors that cancel
+Trial/CIRL/VersionsBeliefOnly	version		the converse
+Trial/CIRL/VersionsBeliefRight	version		values read from the plain belief: when they are right
+Trial/CIRL/VersionsBeliefStep	tools		for VersionsBeliefRight and VersionsBeliefOnly
+Trial/CIRL/VersionsBeliefTwo	example		the model that VersionsBeliefEx uses
 Trial/Examples/Design	needed		e.g. the options of a model do not determine its count; also a rule that is not optimal
 Trial/Examples/EvalRemedy	example		the evaluators are in the core now; only their checks on the grid are left here
 Trial/Examples/Grid	example
@@ -186,6 +197,7 @@ Trial/GoalFree/ProspectsSlots	tools		for ProspectsAgree
 Trial/GoalFree/RegularisedMore	verdicts
 Trial/GoalFree/RevealingPower	link
 Trial/GoalFree/Revelation	link		bounds from the goal-revelation paper, for situations
+Trial/GoalFree/VersionsHandOver	version		a fixed factor for what comes later
 Trial/GoalFree/VersionsSampling	tools		for VersionsSinglePlansRandom
 Trial/GoalFree/VersionsSinglePlans	version		single plans in the place of lots of plans, sure times
 Trial/GoalFree/VersionsSinglePlansRandom	version		single plans in the place of lots of plans, random times
@@ -263,6 +275,8 @@ Trial/Levels/UpdateStep	version		one refined step; UpdateAccum treats several
 Trial/Levels/VersionsLeaveEarly	version		options that may be broken off
 Trial/Levels/VersionsLeaveEarlyEx	example		the model that VersionsLeaveEarlyGain uses
 Trial/Levels/VersionsLeaveEarlyGain	example		breaking off an option is worth more than any policy over options
+Trial/Levels/VersionsRounding	version		waits rounded to the nearest multiple
+Trial/Levels/VersionsRoundingEx	example		neither of the two factors can be improved
 Trial/Measurable/FlowModel	verdicts		the four properties are defined in Occupation; no file uses it
 Trial/Measurable/LongTerm	link		the integral over time equals the discounted sum over the stays between events
 Trial/Measurable/Occupation	tools		also: a bounded rate of events excludes infinitely many events in finite time
@@ -270,6 +284,8 @@ Trial/Measurable/OccupationNot	needed		the properties are defined in Occupation
 Trial/Measurable/ProofsLaws	verdicts		proofs of three statements of Stated; no file uses it
 Trial/Measurable/ProofsValue	tools		for the example in WalkForm
 Trial/Measurable/TruncateHazard	version		TruncateHorizon has a fixed time horizon instead
+Trial/Measurable/VersionsCut	version		a cut, if only the mean number of events is bounded
+Trial/Measurable/VersionsCutEx	example		the bound is reached for each n
 Trial/Measurable/WalkForm	example
 Trial/Measurable/WalkPower	example
 Trial/Mind/BeliefRecall	verdicts
@@ -292,8 +308,17 @@ Trial/Mind/SatisficeLength	tools		for Satisfice
 Trial/Mind/SatisficeMacro	link		about aspirations (namespace Aspiration), not about active inference
 Trial/Mind/ShareEvent	version		ShareAgree with the likelihood that the filter gives, and two ways of sharing
 Trial/Mind/ShareEventEx	example
+Trial/Mind/VersionsAgree	version		the limit of a belief after many readings
+Trial/Mind/VersionsAgreeEx	example		beliefs that merge and never agree; a law that nobody expected
+Trial/Mind/VersionsAgreeFinite	version		the same for finitely many readings
+Trial/Mind/VersionsAgreeIff	version		when two beliefs merge
+Trial/Mind/VersionsAgreeLaw	tools		independent readings; for VersionsAgree
+Trial/Mind/VersionsAgreeStep	example		laws that change from step to step
 Trial/Mind/VersionsRiskStates	link		risk on states against risk on perceptions
 Trial/Mind/VersionsRiskStatesCost	version		the cost of an action with preferences about states, with an example
+Trial/Mind/VersionsSensor	version		sensors with errors of their own
+Trial/Mind/VersionsSensorFilter	link		the same belief after each record, with an example
+Trial/Mind/VersionsSensorSame	link		the same beliefs and values as with the errors in the world
 Trial/Models/Discount	example		the definitions are in `SafeAgents/Models/Discount.lean`
 Trial/Models/GoalExamples	example
 Trial/Models/Reorder	tools		one pair, movers independent; a case of IsHiddenSwapAt in ReorderSwap (isHiddenSwapAt)
@@ -341,6 +366,7 @@ Trial/Power/Axioms/Parallel	tools		its two claims hold emptily; the later form i
 Trial/Power/Axioms/SumForm	verdicts
 Trial/Power/Bases	needed		the definitions are in `SafeAgents/Power/Axioms/Bases.lean`, the repair in BasesMin.lean
 Trial/Power/BirthsCritical	version		the versions with a critical level, by axioms on a ranking
+Trial/Power/BirthsKinds	version		groups with players of several kinds: exactly one weight for each kind
 Trial/Power/BirthsMeans	tools		means over groups of people, first facts; for BirthsMeansForm
 Trial/Power/BirthsMeansForm	version		all means over groups of people, by axioms
 Trial/Power/BirthsMeansScale	tools		only the shares of the numbers count, without continuity; for BirthsMeansForm
@@ -351,9 +377,16 @@ Trial/Power/BirthsMomentVerdicts	verdicts
 Trial/Power/BirthsNumbers	version		the axioms without a comparison of different numbers leave one function of the number of humans
 Trial/Power/BirthsNumbersLists	version		the lists for the total and for the mean
 Trial/Power/BirthsNumbersTable	verdicts		what each axiom on births asks of this function
+Trial/Power/BirthsSeen	version		metrics that see whether a human lives now and there; the axioms over time
+Trial/Power/BirthsSeenAxioms	verdicts		each axiom over time as a condition on the weights
+Trial/Power/BirthsSeenLists	version		the lists for the rules (A), (B) and (C) over time
 Trial/Power/BirthsTime	version		definitions of the rules of counting and the axioms; first facts on all rules
 Trial/Power/BirthsTimeHier	link		every course of events occurs in a hierarchy, so the counterexamples hold there too
 Trial/Power/BirthsTimeVerdicts	verdicts
+Trial/Power/BirthsWhole	version		metrics that may look at the whole life; the axioms for them
+Trial/Power/BirthsWholeAxioms	verdicts		each axiom as a condition on the weights of whole lives
+Trial/Power/BirthsWholeLists	version		the lists for the three rules, for whole lives
+Trial/Power/BirthsWholeTable	verdicts		eight rules on who is counted; no axiom of the lists can be left out
 Trial/Power/CertEquivConsistent	version
 Trial/Power/CertEquivRule	version
 Trial/Power/CompoundCut	verdicts
@@ -492,6 +525,9 @@ Trial/Power/TrajCountRoundPower	link
 Trial/Power/TrajCountSmallTrees	tools		for the counterexamples in TrajCountAxiomsNot
 Trial/Power/TrajCountTree	link
 Trial/Power/TrajCountTreeModel	example		a check that the hypotheses of the tree theorems can hold together
+Trial/Power/VersionsDeadline	version		the count without "some wait is not fatal"
+Trial/Power/VersionsDeadlineIff	version		its characterisation: one further kind of count
+Trial/Power/VersionsEndWeight	version		a weight of its own for the power at the end of a move
 Trial/Power/VersionsNoCompensation	version		long-term power without the axiom on compensation
 Trial/Power/VersionsNoCompensationUnit	version		the same with a free unit
 Trial/Power/VersionsOwnNumbers	version		own numbers in each situation
@@ -657,6 +693,9 @@ Trial/Rules/SeveralPlay	version		what the rule with several constraints guarante
 Trial/Rules/SeveralPriority	needed		strict priority, continuity and an effect of the second constraint exclude each other
 Trial/Rules/SeveralRepeat	needed		the condition in SeveralPlay for protection for ever cannot simply be dropped
 Trial/Rules/Solo	tools		used by DamageExample
+Trial/Rules/VersionsCopies	version		a copy of an action takes nothing from the others; what this excludes
+Trial/Rules/VersionsCopiesForm	version		its characterisation
+Trial/Rules/VersionsCopiesShare	version		the rule in which copies share one probability
 Trial/Rules/VersionsCorridor	example		hidden lots: 1/2 against 1
 Trial/Rules/VersionsEndless	version		the proposed rule where situations recur: utility and present goal
 Trial/Rules/VersionsEndlessExists	version		the same: some policy fits
@@ -666,14 +705,28 @@ Trial/Rules/VersionsEndlessRule	version		the same: what it means that a policy f
 Trial/Rules/VersionsEndlessSolve	version		the same: the recursions have solutions
 Trial/Rules/VersionsEndlessThree	example		the same: three policies fit
 Trial/Rules/VersionsGame	tools		the value of a finite zero-sum game; for VersionsHidden
+Trial/Rules/VersionsHabit	version		a rule applied again and again, from any habit; any rule of steps
+Trial/Rules/VersionsHabitHome	example		with own present levels two habits stay apart
+Trial/Rules/VersionsHabitRules	version		the same for the proposed rule and the rule of the note
 Trial/Rules/VersionsHidden	version		the least harm that can be promised if people do not see the action
 Trial/Rules/VersionsHiddenCharge	version		contributions to harm for hidden lots
+Trial/Rules/VersionsHint	version		what a free hint does to the assistance part
+Trial/Rules/VersionsHintExample	example		the mean over the belief and the most likely type
 Trial/Rules/VersionsLuce	version		Luce's axioms without "every action keeps a chance": definitions
 Trial/Rules/VersionsLuceForm	version		the same: exactly the rules that use the best class present
+Trial/Rules/VersionsSeen	version		rounds split in two: people see the action before they answer
+Trial/Rules/VersionsSeenDegree	version		contributions and degrees of responsibility there
+Trial/Rules/VersionsSeenExample	example		the risk grows from 0 to 1
+Trial/Rules/VersionsSeenHier	version		the same on a hierarchy
+Trial/Rules/VersionsSigns	version		numbers of any sign in the rule with several limits
+Trial/Rules/VersionsSignsNames	example		without equal chances for equal data the names may count
+Trial/Rules/VersionsSignsStrict	version		three strict forms of "better in everything"
 Trial/Rules/VersionsSoft	tools		fixed points of soft rules
 Trial/Rules/VersionsStay	tools		the greatest chance never to end badly
 Trial/Rules/VersionsStayCont	tools		it is continuous if every action keeps a chance
 Trial/Rules/VersionsStayJump	example		otherwise it may jump
+Trial/Rules/VersionsStopped	version		the overseer can stop the robot, against preventing each cell
+Trial/Rules/VersionsStoppedExample	example		the two are not the same
 Trial/Rules/VersionsThreshold	example		the rule with a threshold as one case
 Trial/Steer/EventAgree	link		under the condition of one robot move per event
 Trial/Steer/EventEx	example		also shows where the two readings of a goal in EventAgree differ

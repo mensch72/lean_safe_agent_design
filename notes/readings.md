@@ -13,10 +13,10 @@ How to read an entry:
 * The first paragraph says what the definition says. “Lean has proved” means a theorem, not an
   assumption.
 * *Could also be meant* names another version.
-* *In Lean* says where that version is or what is known about it (92 entries); *in Lean, in part*,
-  that only a part or a special case is there (57); *not in Lean*, that it is missing (10). The
-  other 11 entries have a remark or nothing.
-* *Open* (55 entries) names a statement or an example that is **not in Lean**: what one would
+* *In Lean* says where that version is or what is known about it (108 entries); *in Lean, in part*,
+  that only a part or a special case is there (44); *not in Lean*, that it is missing (7). The other
+  11 entries have a remark or nothing.
+* *Open* (39 entries) names a statement or an example that is **not in Lean**: what one would
   expect, or what would be worth knowing. Such statements are checked by hand at best.
 * *Definitions* are the Lean names, without the prefix `SafeAgents.`, with their files. Fields and
   instances without a name of their own are left out.
@@ -93,11 +93,12 @@ one of them fails, the whole fails. The axiom: the power of both is the sum.
 
 * *Could also be meant:* What comes later counts less than what comes first, beyond the time that
   passes.
-* *In Lean, in part:* A metric with a factor γ for each further round is studied.
-  `GoalFree.roundsCapacity_le` (`SafeAgents/GoalFree/RoundsCapacity.lean`);
-  `Pool.not_eventCount_cutRound` (`Trial/AxiomPool/RoundsTime.lean`).
-* *Open:* X(S, then T) = X(S) + γ·X(T) with a fixed γ in (0, 1) forces X = 0, since three prospects
-  can be grouped in two ways.
+* *In Lean:* If what comes later counts by a fixed factor γ other than 1, only constants are left,
+  and for γ ≠ 0 only the power 0, since a sure outcome that comes at once may be put before every
+  prospect. A factor that depends on what came first is possible. For several rounds with a free
+  choice in each, a metric with a factor for each further round is studied.
+  `GoalFree.laterFactor_iff`, `GoalFree.factorAxioms_iff` (`Trial/GoalFree/VersionsHandOver.lean`);
+  `GoalFree.roundsCapacity_le` (`SafeAgents/GoalFree/RoundsCapacity.lean`).
 * *Definitions:* `GoalFree.Prospect.AxiomOneAfterOther`, `GoalFree.Prospect.andThen`
   (`SafeAgents/GoalFree/Prospects.lean`); `GoalFree.Prospect.goOn`
   (`SafeAgents/GoalFree/ProspectsRounds.lean`).
@@ -312,10 +313,12 @@ which it began counts. What becomes possible or impossible on the way is not see
 needs a finer model.
 
 * *Could also be meant:* An average of the power at the beginning and at the end of the move.
-* *In Lean, in part:* Power inside a move is not determined: finer models of one move disagree as
-  soon as it takes time. `InstPath` (`SafeAgents/Power/Axioms/SMLevelsT.lean`);
-  `TimedSit.not_instPath_of_pos` (`SafeAgents/Power/Axioms/SMInstTZero.lean`).
-* *Open:* A weight of its own for the power at the end must be 0, since moves may be cut.
+* *In Lean:* A weight of its own for the power at the end of a move is excluded, as moves may be cut
+  in two at unchanged power. An average of beginning and end is possible if the power at a cut is
+  taken to lie between the two. Finer models of one move disagree about the power inside it as soon
+  as it takes time. `WholeLow.endPower_unread`, `WholeLow.endAxioms_iff`, `WholeLow.line_cut`
+  (`Trial/Power/VersionsEndWeight.lean`); `TimedSit.not_instPath_of_pos`
+  (`SafeAgents/Power/Axioms/SMInstTZero.lean`).
 * *Definitions:* `Hierarchy.stayOf`, `Hierarchy.lowConst` (`SafeAgents/Power/CompoundLow.lean`).
 
 **Along which play.** Later long-term power is averaged (as `2^(−ηL)`, not as `L` itself) over the
@@ -553,9 +556,11 @@ wait is not fatal: there are a time `d > 0` and a chance `p > 0` such that arriv
 `d` counts no less than arriving at once with the chance `p`.
 
 * *Could also be meant:* There may be a time after which a goal counts nothing.
-* *In Lean, in part:* The count in which only what comes at once counts meets all other axioms.
+* *In Lean:* Without the demand that some wait is not fatal, exactly one further kind of count is
+  left: only what comes at once counts. So no later deadline is possible: if a sure arrival after
+  some time counts nothing, then so does one after any time. `timeCountRest_iff`,
+  `TimeCountRest.no_later_deadline` (`Trial/Power/VersionsDeadlineIff.lean`);
   `WholeCount.timeExcept_someWait` (`Trial/Power/RandNeededCountRivals.lean`).
-* *Open:* It is the only further kind, since waits add up, so that no later deadline is possible.
 * *Definitions:* `TimeCountAxioms` (`SafeAgents/Power/RandCount.lean`).
 
 **Uncertain times count by an average.** If two laws of the time of arrival count alike, they still
@@ -1131,10 +1136,12 @@ situations only.
 
 * *Could also be meant:* People’s power is computed under some given behaviour of the robot, for
   example its present habits, and the rule is applied once.
-* *In Lean, in part:* The rule for given laws is defined, and a policy inside them fits exactly if
-  one application returns it. `Hierarchy.metricPi` (`SafeAgents/Power/CompoundMetric.lean`);
-  `OpenHier.consistent_given` (`SafeAgents/Rules/HierRule.lean`).
-* *Open:* Applied again and again, from any habits, it ends at the policy that fits.
+* *In Lean:* Applied again and again, from any habit, the rule ends at the one policy that fits, at
+  each state after more steps than there can be choices still to come. If the limits are the robot’s
+  own present levels, two habits can stay apart for ever. `OpenHier.habits_end`,
+  `HierProposal.habits_end` (`Trial/Rules/VersionsHabitRules.lean`); `Constrained.home_habits_two`
+  (`Trial/Rules/VersionsHabitHome.lean`); `OpenHier.consistent_given`
+  (`SafeAgents/Rules/HierRule.lean`).
 * *Definitions:* `OpenHier.Consistent` (`SafeAgents/Rules/HierRule.lean`).
 
 **The numbers and their unit.** The seven numbers are those of the note. Here the unit of long-term
@@ -1267,8 +1274,12 @@ belief, must give the forecast that the other parts of the formula use; on a hie
 ask this.
 
 * *Could also be meant:* The robot takes its best guess about the principal for true.
-* *Open:* A hint that the robot is about to see changes the value of an action by 0 on average; if
-  sure types keep their value, only the mean over the belief does so, not the best guess.
+* *In Lean:* Of all ways to read the belief, only the mean over it stays the same on average under
+  every free hint that comes before the choice. ‘Assist the most likely type’ does so only if all
+  types give the same value; in an example its value falls from 1 to 3/5 on average.
+  `Constrained.mean_iff_neutral`, `Constrained.guess_neutral_iff`, `HierProposal.assist_hint`
+  (`Trial/Rules/VersionsHint.lean`); `Constrained.cup_guess`
+  (`Trial/Rules/VersionsHintExample.lean`).
 * *Definitions:* `Constrained.Proposal.assist`, `Constrained.Proposal.utility`,
   `Constrained.Proposal` (`SafeAgents/Rules/Proposal.lean`); `HierProposal.assist`,
   `HierProposal.utility`, `HierProposal` (`SafeAgents/Rules/HierProposal.lean`).
@@ -1331,10 +1342,13 @@ over these sets; it is 0 if each of them can be prevented for sure. A rise of `M
 
 * *Could also be meant:* Count only whether the overseer can switch the robot off, not what they can
   prevent with it.
-* *In Lean, in part:* It is the case of one set, ‘the robot was not stopped’ (an example).
-  `Constrained.switch_table` (`Trial/Rules/OverseersExample.lean`).
-* *Open:* If a stopped robot ends in none of the sets, each can be prevented at least as surely as
-  it can be stopped.
+* *In Lean:* With the one set ‘the robot was not stopped’: if a stopped robot ends in none of the
+  given sets, the charge for all of them is at most their number times the charge for this one. The
+  two are not the same: a set can be prevented without the robot being stopped, and the robot can be
+  stopped too late. `HierProposal.unprevented_le_stopOnly` (`Trial/Rules/VersionsStopped.lean`);
+  `Constrained.warned_not_stopped`, `Constrained.stopped_too_late`
+  (`Trial/Rules/VersionsStoppedExample.lean`); `Constrained.switch_table`
+  (`Trial/Rules/OverseersExample.lean`).
 * *Definitions:* `HierProposal.canPrevent`, `HierProposal.unprevented`,
   `HierProposal.unpreventedAfter`, `HierProposal.ordersAt` (`SafeAgents/Rules/HierProposal.lean`);
   `Steerability.deficit` (`SafeAgents/Steer/Strategic.lean`); `Constrained.Versions`
@@ -1454,10 +1468,12 @@ are added or removed.
 
 * *Could also be meant:* Two actions that are nearly the same share one probability between them.
   Then the ratio to a third one changes.
-* *In Lean, in part:* ‘A copy of an action takes nothing from the others’ is there, and the versions
-  with one limit break it. `Constrained.AxiomK14` (`SafeAgents/Rules/ConstrainedAxioms.lean`);
-  `Constrained.family_not_K14` (`SafeAgents/Rules/ConstrainedVerdictsFamily.lean`).
-* *Open:* It, continuity and fixed ratios between different actions exclude each other.
+* *In Lean:* ‘A copy of an action takes nothing from actions with other data’ excludes continuity,
+  if there are three actions. With fixed ratios between different actions it leaves exactly the
+  rules in which copies share one probability. If the copy may take nothing from further copies
+  either, no rule in which every action keeps a chance is left. `copies_excl`,
+  `Constrained.axiomK14_excl` (`Trial/Rules/VersionsCopies.lean`); `shareForm_iff`
+  (`Trial/Rules/VersionsCopiesForm.lean`).
 * *Definitions:* `AxiomD3`, `AxiomD4` (`SafeAgents/Power/DecisionAxioms.lean`); `luceRule`
   (`SafeAgents/Power/DecisionForms.lean`).
 
@@ -1465,10 +1481,12 @@ are added or removed.
 for each limit and for assistance, it is at least as probable.
 
 * *Could also be meant:* Strictly more probable if it is better in something.
-* *In Lean, in part:* Strictness for assistance and for power below its limit holds exactly if their
-  numbers are positive. `Constrained.assistCounts_iff`, `Constrained.powerCounts_iff`
-  (`Trial/Rules/SeveralOrder.lean`).
-* *Open:* Strict in everything also asks c_i > 0, so it excludes the proposed formula.
+* *In Lean:* ‘Better in something and worse in nothing is more probable’ holds exactly if all
+  numbers are positive, so it excludes the proposed formula, in which more than enough gives no
+  reward. ‘Better in everything at once’ does not exclude it. With continuity in the place of this
+  demand, numbers of any sign remain. `Constrained.betterSomewhere_iff`,
+  `Constrained.betterEverywhere_iff` (`Trial/Rules/VersionsSignsStrict.lean`);
+  `Constrained.signForm_iff_unique` (`Trial/Rules/VersionsSigns.lean`).
 * *Definitions:* `Constrained.SeveralAxiom.Holds`, `Constrained.SeveralAxiom`
   (`SafeAgents/Rules/SeveralForm.lean`).
 
@@ -1533,11 +1551,13 @@ action, then chance draws where the move ends. A hand-over is a draw of its own.
 same situation are not told apart.
 
 * *Could also be meant:* People see the robot’s action before they decide.
-* *In Lean, in part:* W is the same, seen or not, if the robot draws no lots.
-  `Constrained.Proposal.exists_answer` (`SafeAgents/Rules/ProposalWorstTree.lean`);
-  `OpenHier.worst_reached` (`SafeAgents/Rules/HierWorst.lean`).
-* *Open:* The tree in which people see the action, where variants 1 and 2 stay the same but the risk
-  can grow, in an example from 0 to 1.
+* *In Lean:* If people see the action before they answer, the degrees in the variants 1 and 2 are
+  the same sums as before, and in variant 3 the degree can only grow, in an example from 0 to 1. The
+  least chance of harm that can be promised is the same, seen or not, if the robot draws no lots.
+  Variant 4 is not treated. `OpenHier.seen_helped_degree`, `OpenHier.seen_worst_degree`,
+  `OpenHier.seen_risk_degree` (`Trial/Rules/VersionsSeenHier.lean`); `Constrained.greet_degree`
+  (`Trial/Rules/VersionsSeenExample.lean`); `OpenHier.worst_reached`
+  (`SafeAgents/Rules/HierWorst.lean`).
 * *Definitions:* `OpenHier.playTree` (`SafeAgents/Rules/HierDegree.lean`);
   `Constrained.Proposal.peopleSig`, `Constrained.Proposal.answerTree`,
   `Constrained.Proposal.peopleTree` (`SafeAgents/Rules/ProposalWorstTree.lean`);
@@ -1855,10 +1875,12 @@ the state after. So a sensor may show all of it, or next to nothing.
 
 * *Could also be meant:* A sensor makes random errors of its own. (Now such errors must be a part of
   the world.)
-* *In Lean, in part:* Examples put the errors into the world; a model that leaves them out gets no
-  right belief. `Mind.Reality.world₀` (`Trial/Mind/Embedded.lean`); `NoisySensor.posterior_ne`
-  (`SafeAgents/Analyst/BeliefImage.lean`).
-* *Open:* Every sensor with errors can be moved into the world so, with the same beliefs and values.
+* *In Lean:* A sensor with random errors can be moved into the world, whose state then holds the
+  last reading, too. Plays, values and right beliefs stay the same, and Bayes’ rule gives the same
+  belief after each record. A model that leaves the errors out gets no right belief in an example.
+  `Mind.forgetReading_commutes` (`Trial/Mind/VersionsSensor.lean`); `Mind.isBeliefAt_errWorld_iff`,
+  `Mind.linValue_errWorld` (`Trial/Mind/VersionsSensorSame.lean`); `Mind.errFwd_eq`
+  (`Trial/Mind/VersionsSensorFilter.lean`).
 * *Definitions:* `Mind.Sensor` (`SafeAgents/Mind/Belief.lean`); `CIRL.worldSensor`
   (`SafeAgents/CIRL/Belief.lean`).
 
@@ -1904,8 +1926,11 @@ different beliefs. They agree after every shared record that both held possible 
 first beliefs are proportional on each set of hypotheses that some record leaves over.
 
 * *Could also be meant:* Agree in the long run only, after more and more records.
-* *Open:* With independent readings the beliefs merge almost surely exactly if the first ones are
-  proportional on each set of hypotheses that give the readings the same law.
+* *In Lean:* In the long run: with independent readings of one law and finitely many hypotheses, the
+  beliefs merge almost surely, under each law that both hold possible, exactly if the first ones are
+  proportional on each set of hypotheses that give the readings the same law. Beliefs can merge and
+  never be equal. `Mind.ReadingLaws.merge_iff_propOn` (`Trial/Mind/VersionsAgreeIff.lean`);
+  `Mind.Coins.never_agree`, `Mind.not_mergeAnyway` (`Trial/Mind/VersionsAgreeEx.lean`).
 * *Definitions:* `Mind.leftBy`, `Mind.PropOn`, `Mind.jointGiven`, `Mind.postGiven`
   (`SafeAgents/Mind/ShareAgree.lean`).
 
@@ -1951,9 +1976,9 @@ end, and a discount for waiting. Each label has a discount of its own, so impati
 what they want (ruling 21).
 
 * *Could also be meant:* One discount for all.
-* *In Lean, in part:* One discount for all is a special case of the definition. `CIRL.UtilMeaning`
-  (`SafeAgents/CIRL/Utility.lean`); `CIRL.cirlStep` (`SafeAgents/CIRL/Belief.lean`).
-* *Open:* With one discount and one factor for all labels, the corrected belief is the plain one.
+* *In Lean:* With one discount and one factor for all labels the corrected belief is the plain one,
+  as long as discount times factor is not 0. `CIRL.foldl_tiltStep_eq`,
+  `CIRL.not_sameWeightSameBelief` (`Trial/CIRL/VersionsBelief.lean`).
 * *Definitions:* `CIRL.UtilMeaning`, `CIRL.UtilFamily`, `CIRL.UtilFamily.ofMeanings`,
   `CIRL.utilValue`, `CIRL.UtilMeaning.pull` (`SafeAgents/CIRL/Utility.lean`).
 
@@ -1997,11 +2022,13 @@ value as the mean over the labels.
 
 * *Could also be meant:* Use the plain belief for values, too. (That is right if all labels have the
   same discounts and factors.)
-* *In Lean, in part:* In the kitchen the plain belief in coffee is 3/4, the corrected one 3/8.
-  `CIRL.cirlStep_exact_rule` (`SafeAgents/CIRL/BeliefPost.lean`); `CIRL.Kitchen.example_numbers`
+* *In Lean:* If the state after a move tells which move it was, and no discount is 0, the plain
+  belief gives right values for all rewards exactly if discount times factor is alike for all labels
+  that are possible after each move. Without the first condition two errors can cancel. In the
+  kitchen the plain belief in coffee is 3/4, the corrected one 3/8. `CIRL.right_iff_alike`
+  (`Trial/CIRL/VersionsBeliefOnly.lean`); `CIRL.not_rightOnlyIfAlike`
+  (`Trial/CIRL/VersionsBeliefEx.lean`); `CIRL.Kitchen.example_numbers`
   (`SafeAgents/CIRL/Kitchen.lean`).
-* *Open:* The plain one gives right values for all rewards only if discount times factor is alike
-  for all labels.
 * *Definitions:* `CIRL.beliefForm`, `CIRL.beliefPolicy`, `CIRL.memPolicy`, `CIRL.beliefValue`,
   `CIRL.memValue`, `CIRL.tilt`, `CIRL.tiltStep`, `CIRL.tiltReward`, `CIRL.tiltFactor`,
   `CIRL.tiltFinal` (`SafeAgents/CIRL/Belief.lean`).
@@ -2346,8 +2373,10 @@ fall due when a state is entered and are discounted at the rate `ω`. With at mo
 value is too low by at most `n ω δ` times the value, and never too high.
 
 * *Could also be meant:* Round to the nearest multiple. Then the error can go both ways.
-* *Open:* With the nearest multiple the value changes at most by the factor exp(n ω δ/2) up or down,
-  about half the present bound; the proof for rounding up can be adapted.
+* *In Lean:* With the nearest multiple the value changes at most by the factor exp(n ω δ/2) up or
+  down, and neither factor can be improved. `Discretise.waitValue_roundNear_mem`
+  (`Trial/Levels/VersionsRounding.lean`); `Discretise.lower_reached`, `Discretise.upper_near`
+  (`Trial/Levels/VersionsRoundingEx.lean`).
 * *Definitions:* `Discretise.roundUp` (`SafeAgents/Levels/DiscreteWait.lean`);
   `Discretise.waitValue` (`SafeAgents/Levels/DiscreteModel.lean`).
 
@@ -2459,10 +2488,11 @@ with mean `Λ t` is at least `n`. Here `R` bounds how wrong the value at the cut
 that is sure to come by some time, for example after a fixed duration, fits no such `Λ`.
 
 * *Could also be meant:* A bound on the mean number of events.
-* *In Lean, in part:* An example shows that a long mean wait is not enough.
+* *In Lean:* If at most m events come in the mean, a cut at the n-th event errs by at most R m/n,
+  and for each n an example reaches this. That the mean wait is long is not enough for the bound of
+  this entry. `Truncate.cut_error_mean_horizon` (`Trial/Measurable/VersionsCut.lean`);
+  `Truncate.MeanCut.cut_error_mean_reached` (`Trial/Measurable/VersionsCutEx.lean`);
   `Truncate.not_meanWaitBound` (`SafeAgents/Measurable/TruncateHorizon.lean`).
-* *Open:* With at most m events in the mean the error is at most R m/n, and for each n an example
-  reaches this.
 * *Definitions:* `Truncate.RateLE` (`SafeAgents/Measurable/TruncateCut.lean`);
   `Truncate.horizonStep` (`SafeAgents/Measurable/TruncateHorizon.lean`); `Truncate.poissonTail`
   (`SafeAgents/Measurable/TruncatePoisson.lean`).
@@ -2516,10 +2546,13 @@ weight of at most `q ≤ 1` for each event. Then a capability is off by at most 
 
 * *Could also be meant:* Another distance between laws, or different numbers `ε` for different
   states.
-* *In Lean, in part:* Another distance is there: the error in the mean of the value at hand.
-  `InterpMap.Comparable.gac_error_le_integrand` (`SafeAgents/Analyst/MisspecCount.lean`);
-  `MisspecExample.deadEnd_exact` (`SafeAgents/Analyst/MisspecEx.lean`).
-* *Open:* With ε by state the error is at most the mean sum of the numbers ε met on the real play.
+* *In Lean:* With a number for each state the error is at most the mean sum of the numbers met on
+  the real play, or on the play of the model, and an example reaches this. The error in the mean of
+  the value at hand is there as another distance. `InterpMap.Comparable.gac_error_le_met_sum`
+  (`Trial/Analyst/VersionsErrorGac.lean`); `InterpMap.Comparable.gac_error_le_met_model`
+  (`Trial/Analyst/VersionsErrorModel.lean`); `ErrorByState.error_eq_sum`
+  (`Trial/Analyst/VersionsErrorEx.lean`); `InterpMap.Comparable.gac_error_le_integrand`
+  (`SafeAgents/Analyst/MisspecCount.lean`).
 * *Definitions:* `InterpMap.Comparable` (`SafeAgents/Analyst/Misspec.lean`); `FinDist.Near`,
   `errBound` (`SafeAgents/Analyst/MisspecLaws.lean`).
 

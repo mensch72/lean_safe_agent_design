@@ -170,7 +170,13 @@ the last three rows `K18_verdicts`, `family_K19_used` and `K19_actual_verdicts`.
   of the family, if there are two actions (`not_K4_K6`). **[Lean]** So the jumps of the own
   version cannot be removed by a clever choice among its solutions.
 * **(K14)** fails for every version of the family that is defined, if there are three actions
-  (`family_not_K14`). **[Lean]**
+  (`family_not_K14`), and for every rule in which every available action keeps a chance
+  (`axiomK14_excl`, `Trial/Rules/VersionsCopies.lean`): the axiom also speaks of further copies, so
+  of three equal actions two would have to keep what they had without the third. A weaker form,
+  `CopyFree`, speaks only of the actions with other data. It excludes continuity, if there are three
+  actions and every action keeps a chance or names do not matter (`copies_excl`). Together with
+  fixed ratios between different actions, it leaves exactly the rules in which the copies of an
+  action share one probability (`shareForm_iff`, `Trial/Rules/VersionsCopiesForm.lean`). **[Lean]**
 * **(K7) for the actual level with (K18)**: no rule that is defined everywhere meets both, if there
   are two actions (`not_K1_K7_K18`, for any rule, not only the family). **[Lean]** If only
   assistance counts wherever no action lowers the present level, a level that was lost earlier has
@@ -334,6 +340,16 @@ target a level changes nothing" holds exactly if `c_i = 0` (`enoughAt_iff`). If 
 come near their targets and not above them, (K8) says for them "at least as near, on the same side"
 in place of "at least as much"; then the same holds with `c_i ≤ 0` for these levels
 (`exactForm_iff_unique`).
+
+*The signs, and "better in something"* (`Trial/Rules/VersionsSigns*.lean`). (K8) is exactly the
+statement that no number is negative (`pareto_iff_signs`). Without it all real numbers `α, b_i, c_i`
+are left, if equal data are to have equal probabilities (`signForm_iff_unique`); this is a part of
+(K8), and without it the names of the actions may count (`names_needed`). A strict form of (K8) can
+be read in three ways. An action that is better in something and worse in nothing is more probable:
+exactly if all numbers are positive, so "enough" is excluded (`betterSomewhere_iff`, `enough_excl`).
+The same, where a better level has to count only if the other action is below its target: `α, b_i >
+0`, `c_i ≥ 0` (`betterUpTo_iff`). Better in everything at once: `α > 0`, or `b_i, c_i > 0` for some
+`i` (`betterEverywhere_iff`).
 
 **Near the critical level.** Let `p` be long-term power and `m = r − L_crit` the margin, with `r`
 the reference (for the version `own` the long-term power at the state); the factors may depend on

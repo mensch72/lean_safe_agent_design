@@ -193,6 +193,13 @@ No step leads from one person to another, so these axioms allow each person numb
 (`ownNumbers_free` **[Lean]**; both in `Trial/Power/VersionsOwnNumbers.lean`, for a relation "comes
 next" between situations; hand-overs between models are not treated).
 
+*Without "some wait".* If no clause says that some wait leaves something, exactly one further kind
+of count is left for each `ζ > 0`: the one in the table in which only what is reached at once counts
+(`timeCountRest_iff` **[Lean]**, `Trial/Power/VersionsDeadlineIff.lean`, for waits with any law). So
+the axioms leave no count with a later deadline: if a sure arrival after some time `d₀ > 0` counts
+nothing, then so does a sure arrival after any time `d > 0` (`TimeCountRest.no_later_deadline`
+**[Lean]**).
+
 ## 4. The axioms on the power of one player
 
 | Axiom | In words | A power that breaks only this one **[Lean]** |
@@ -310,6 +317,23 @@ ordered commutative monoid **[Lean]**.
   discounted sums of power, `(1 − e^(−ω_r D)) P + e^(−ω_r D) L`, on average (`lowAxiomsFree_iff`;
   with a free unit, (L5′), `lowAxiomsUnitFree_iff`). (`Trial/Power/VersionsNoCompensation*.lean`.)
 
+**The power at the end of a move** **[Lean]** (`Trial/Power/VersionsEndWeight.lean`). Let a rule
+read the power of the situation where the move ends, too, beside the present power, the wait and the
+later value.
+
+* Suppose that in a move without a wait the present power plays no role, (L1), that a move may be
+  cut in two where power is still the present one, and that a common shift of all powers shifts the
+  value, (L3). Then the power at the end is not read at all, whatever the form of the rule
+  (`endPower_unread`). With the other axioms exactly the rules of Section 1 are left
+  (`endAxioms_iff`).
+* For weights in a sum the cut alone suffices if the weights at the wait 0 are not negative
+  (`endWeight_zero`). With a negative weight it does not: the rule that counts a rise of power by
+  itself meets cuts, common shifts and steady states (`riseRule_cut`, `riseRule_shift`,
+  `riseRule_steady`), but reads the present power in a move without a wait (`not_noTime_riseRule`).
+* An average of the power at the beginning and at the end passes a cut if the power at the cut is
+  taken to lie on the line between the two (`line_cut`); its weight for the end is positive
+  (`lineEnd_pos`).
+
 ### 6.1 Which human lives which life
 
 A player stands for `ω_h` humans, who act as one and fare alike. "It does not matter which human
@@ -413,6 +437,56 @@ who live where the sum is taken, (C) those who live where `L` is evaluated, at a
 | a model can be cut where the version's own values are given | holds | holds | fails |
 | an earlier and a later evaluation rank two situations alike | holds | holds | fails |
 
+*Which of them the axioms leave, over time.* Now no rule is given. Let a metric see of each human,
+beside the power at the situation `u` where the sum is taken, only whether the human lives now, at
+the evaluation `s`, and whether it lives there, at `u`. Let it meet (P1) to (P5), where a further
+player of any kind changes no comparison, and let it be the published metric where everybody lives
+at both moments. Then exactly one weight for each of the four cases is left
+(`Births.seenAxioms_iff`, `Trial/Power/BirthsSeen.lean`; behind it stands a theorem on groups with
+players of any kinds, `kinds_iff`, `BirthsKinds.lean`):
+
+`P(u) = −(1/ξ) log₂ ∑_h ω_h c(now, there) 2^(−ξ I_h(u))`, `c ≥ 0`, `c(1,1) = 1`.
+
+So three numbers are open: `c(1,0)` for those who live now and no longer there, `c(0,1)` for those
+who are still to be born, and `c(0,0)` for those who live at neither moment. Each axiom over time is
+a condition on them, and each line is an equivalence (`BirthsSeenAxioms.lean`):
+
+| Axiom | What it asks of the weights | Theorem |
+|---|---|---|
+| *absent*: who lives neither now nor in any situation still to come changes nothing | `c(0,0) = 0` | `absent_iff` |
+| *unborn*: who does not live now, but in a situation still to come, changes nothing | `c(0,1) = c(0,0) = 0` | `unborn_iff` |
+| *death*: an earlier death that changes nobody's power changes nothing before it | `c(1,0) = 1`, `c(0,1) = c(0,0)` | `deathSame_iff` |
+| the same, only for the death of somebody who lives now | `c(1,0) = 1` | `deathNow_iff` |
+| an earlier death that changes nobody's power does not raise `L` before it | `c(1,0) ≥ 1`, `c(0,1) ≤ c(0,0)` | `noGain_iff` |
+| a later loss of power of the unborn is a loss now | `c(0,1) > 0` | `loss_iff` |
+| *own values*: a model can be cut where the version's own values are given | `c(0,1) = 1`, `c(1,0) = c(0,0)` | `own_iff` |
+| an earlier and a later evaluation rank two situations alike | the same | `order_iff` |
+
+Each two of the axioms *absent*, *death* and *own values* single out one rule, and all three
+contradict each other (`BirthsSeenLists.lean`):
+
+| Axioms over time | leave exactly | Theorem |
+|---|---|---|
+| death, own values | (A), everybody counts | `all_iff` |
+| absent, own values | (B), who lives there counts | `there_iff` |
+| absent, death | (C), who lives now counts, at all later situations | `now_iff` |
+| absent, death, own values | nothing | `not_all_three` |
+
+One of them alone leaves more: own values one number `γ ≥ 0` with which those count who do not live
+there (`own_family`), death one number `γ ≥ 0` for those who do not live now (`death_family`), and
+absent the two numbers `c(1,0)` and `c(0,1)` (`absent_family`).
+
+*If a metric may look at whole lives.* Now let the weight of a human depend on the whole set of
+situations in which it lives, past ones included, and on `s` and `u` (`BirthsWhole*.lean`). One more
+axiom is then used, *reach*: only what can still come about matters. It holds exactly if the weight
+reads only the two facts from above (`whole_reach_iff`). With *death* only for those who live now,
+the lists are: reach, death and own values leave exactly (A) (`whole_all_iff`); reach, absent and
+own values exactly (B) (`whole_there_iff`); absent, unborn and death exactly (C) (`whole_now_iff`).
+None of the axioms in these lists can be left out (`whole_needed`), and absent, death and own values
+still contradict each other (`not_whole`). The rule that counts whoever lives in some situation of
+the model meets death and own values, but not reach: it tells the dead from those who never live.
+The verdicts on eight rules are in `BirthsWholeTable.lean` (`who_table`).
+
 ## 7. Beside it
 
 * *Waits that count.* If a wait may be cut in two in the count as well, a wait of length `d` counts
@@ -504,10 +578,10 @@ questions for the rule of `notes/proposed-rule.md`.
   limits.
 * Where situations recur: which of several consistent policies the robot's rule is to mean (Section
   7.1).
-* Births and deaths, beyond Section 6: the versions at one moment are characterised by lists of
-  axioms, but the rules (A), (B) and (C) over time are only compared; the powers in the
-  counterexamples are given, not computed from goals. On a hierarchy every player counts in every
-  situation and for the same number of humans, so a group that grows or shrinks has to be split into
-  several players.
+* Births and deaths, beyond Section 6: at one moment and over time, lists of axioms leave exactly
+  one version each. Over time this holds for sums over humans as in (P1) to (P5); a mean per human
+  and a critical level are characterised at one moment only. The powers in the counterexamples are
+  given, not computed from goals. On a hierarchy every player counts in every situation and for the
+  same number of humans, so a group that grows or shrinks has to be split into several players.
 * The robot's rule is not part of the list (`notes/phase-b-decision-rules.md`,
   `notes/constrained-rules.md`).

@@ -1030,6 +1030,17 @@ Both rules are candidate updating rules of the AI player (ruling 54); neither is
   differently a rule that maximises this at every state is not time-consistent (Section 3.3; the
   example, Section 6.4).
 
+*When the two beliefs, or the two values, agree* **[Lean]** (`Trial/CIRL/VersionsBelief*.lean`; 26
+December 2026). If at each move the discount times the stopping factor is the same number for all
+labels, and not 0, then both rules give the same belief (`foldl_tiltStep_eq`,
+`tiltFilter_eq_postFilter`); for the number 0 the tilted belief is empty
+(`not_sameWeightSameBelief`). Now let the value be read from the posterior. It is the mean of the
+per-label values if, at each move that can come next, this number is alike for all labels that are
+possible after the move (`right_of_alike`); it may depend on the move, and may be 0. If the state
+after a move tells which move it was, and no discount is 0, then this is also necessary for the
+value to be right for all rewards and all values of the ends (`right_iff_alike`). Without the first
+of these two conditions the errors of two moves can cancel (`not_rightOnlyIfAlike`).
+
 The decision rules of the example are `tiltRule` (reads the tilted belief) and `plainRule` (reads
 the posterior); both are candidates. Which result of plan task 5.3 uses which rule is the plan's
 text (ruling 86 (b)); the trial states, for each statement, which rule it is about.

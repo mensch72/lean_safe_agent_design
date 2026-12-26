@@ -84,6 +84,14 @@ in are asked.
 | `Reactions`, `HierPeople`, `OpenHier.worst` | On a hierarchy of models a list says what the humans may do in each situation, with a law of the duration and landing for each entry. What they do may be random and depend on the whole past and on the robot's present action. The law of a hand-over stays the one of the hierarchy. | Humans who also choose the result of a hand-over: a hand-over says which finer state a coarse state stands for, and that is not something that they do. |
 | `OpenHier.rounds`, `.playTree` | For the degrees of responsibility a play on a hierarchy of models becomes one in rounds: one round for a move, one for a hand-over. In front of a hand-over stand two decisions with one action each. Durations are left out. Two nodes belong to one information set if the situation is the same. | A tree in which the players also remember the durations: no reading of the contribution to harm depends on them. |
 | `Constrained.SharesOrder`, `.SamePenalty`, `.SameOthers` | The order of the actions by probability is unchanged if the margin and the margins that the actions leave are multiplied by the same number; below a margin `k` a shift of all of them changes no probability among actions that differ in long-term power only; from `k` on it changes none among actions that keep the margin. | None is required; they tell versions apart. |
+| `Constrained.StepRule.applied`, `chainRule` | A habit gives a number for each state and action; one application of the rule gives, for all states at once, the soft choice for the scores that belong to the habit. | Only one state is changed at a time. |
+| `Proposal.stopOnly`, `HierProposal.stopOnly` | The given sets of end states are replaced by one, "the robot was not stopped"; which ends count as stopped is given. | All sets that the overseer may want to prevent (`Proposal.cells`). |
+| `Constrained.IsHint`, `.HintNeutral` | A hint is a law on finitely many signals, with a belief after each whose mean is the belief before; it comes before the choice and costs nothing. A way to read a belief is neutral if its value stays the same on average under every hint. | Hints that take time, or that depend on an action. |
+| `Proposal.typeValue`, `.assistGuess` | What an action is worth for one type of the principal; the version that assists one type, named by a function of the state, as if it were sure. | The mean over the belief (`Proposal.assist`). |
+| `Proposal.shown`, `.seen` | Each choice is split into two rounds: the robot acts, then the humans answer. Beliefs, forecasts, gains, ends and discounts are those of the first model. | Humans who see the action only sometimes. Variant 4 of the degree of responsibility is not treated here. |
+| `CopyFree`, `CopyFreeAll`, `ContData` | A further action with the data of an action on the menu takes nothing from the actions with other data; or nothing from any action but that one, further copies included, as (K14) asks. The probability of an action is continuous in the data of all actions. | Both on data of any kind; (K14) is the second one for the data of a rule with one limit. |
+| `RatioOfDifferent`, `shareRule` | On menus without copies, the ratio of two probabilities does not depend on the other actions; all copies of an action share one weight, which depends on the data alone. | One weight for each action, copies included: Luce's rule. |
+| `Constrained.EqualAlike`, `.BetterSomewhere`, `.BetterUpTo`, `.BetterEverywhere` | Equal data have equal probabilities; three strict forms of (K8): better in something and worse in nothing; the same, where a better level has to count only if the other action is below its target; better in everything at once. | (K8): at least as probable. |
 
 ## 2. How the AI players behave in a model
 
@@ -202,6 +210,9 @@ in are asked.
 | `Mind.shownBy` | Sharing as a record that is shown: the receiver sees the record that the sender holds when it shares, so not what the sender learns by the sharing move itself. | `Mind.toldBy`, a message. |
 | `Mind.toldBy`, `Mind.TalksBy` | A message is an action of the sender from its menu. The receiver reads it under its own model of the sender, in which the law of the message depends on the sender's record only. | Neither variant assumes that messages are free of cost or true. |
 | `Mind.MessageOnly` | Which message is sent changes neither the law of the next state nor what the receiver perceives beside the message. | Messages with side effects; there `told_eq_shown` is not claimed. |
+| `CIRL.onWeight`, `.Alike`, `.Right`, `.LandingTells` | The discount of the wait times the stopping factor, for one label and one move; alike for all labels that are possible after the move. A value read from the plain posterior is right if it is the mean of the per-label values; this is asked for all rewards and all values of the ends. The state after a move tells which move it was. | A value that is right for the given rewards only. |
+| `Mind.ErrSensor`, `.errWorld` | The reading of a move is drawn from a law that depends on this move alone. In the larger world the state holds the last reading, too; behaviours do not look at it. | Errors that depend on earlier errors: they have to stand in the state of the world. |
+| `Mind.ReadingLaws`, `.Possible`, `.Merge` | The readings are drawn independently, each from the law of the true hypothesis. A belief holds a law possible if it gives weight to a hypothesis with this law. Two beliefs merge along a sequence of readings if their difference tends to 0 for each hypothesis. | Beliefs that are equal from some reading on (`Mind.Coins.never_agree`). |
 
 ## 13. Aspirations
 
@@ -253,6 +264,13 @@ The axioms that hold exactly for this metric (`notes/weighted-metric.md`; none i
 | `Births.Life`, `Births.CountRule` | A life has a power in every situation, also before the birth and after the death, and is alive in some of them. Who is counted in the sum over humans is a separate rule: all; those who live where the sum is taken; those who live at the evaluation. | "Alive" as "named by the argument of the evaluation" (`notes/model-design.md`, Section 6.6). |
 | `Births.longLow` | In the tables on births and deaths the last situation of a model lasts for ever, so the value at the edge depends on who is counted. | A value that is given at the edge. |
 | `Births.AxiomNoRepugnant`, `Births.AxiomNoSadistic` | Both name a level `b`, just above which a power is called small, or which separates two kinds of additions. | |
+| `Births.IsKindGroup`, `.KindGroupAxioms`, `.HasKindWeights` | Groups in which each player also has a kind; (P1) to (P5) for them, where a raise, a split and a further player keep the kinds; the metric `−(1/ξ) log₂ ∑ ω c(k) 2^(−ξ x)`, with `c = 1` for one kind. | One kind only: the published metric. |
+| `Births.SeenPower`, `.SeenAxioms` | Of each human the metric sees the power at the situation `u`, whether the human lives now, at the evaluation `s`, and whether it lives at `u`. If everybody lives at both, it is the published metric. | A metric that sees the whole life (`Births.WholePower`). |
+| `Births.AxiomSeenAbsent` to `.AxiomSeenOrder` | The eight axioms over time in the table of `weighted-metric.md`, Section 6.1. Each speaks of long-term power `L` at the evaluation, for all courses of events and all lives. | Read on one rule of counting (`Births.CountRule`), as in the verdict tables. |
+| `Births.WholeAxioms`, `.AxiomWholeReach` | A life is a power in each situation and the set of all situations in which the human lives, past ones included, and those that cannot come about any more. *Reach*: only what can still come about from the evaluation on matters. | How long a human has lived: no time is recorded in this set. |
+| `Births.Who`, `.wholePower` | A yes or no for each whole life, each evaluation and each situation where the sum is taken: who is counted. | Any weight of at least 0 (`Births.HasWholeWeights`). |
+| `TimeCountRest`, `nowCount` | The axioms on the count for waits with any law, without "some wait leaves something"; the count in which only the probability to arrive at once counts. | `TimeCountAxioms`. |
+| `WholeLow.EndRule`, `.AxiomEndCut`, `.EndAxioms` | A rule for one move that may also read the power where the move ends. A move may be cut in two where power is still that of the beginning. The other axioms are asked of the moves at whose end the power is that of the beginning. | A cut where power has changed: then one has to say what it is there (`WholeLow.lineEnd`: on the line between the two). |
 
 ## 15. Steerability
 
@@ -291,6 +309,7 @@ The axioms that hold exactly for this metric (`notes/weighted-metric.md`; none i
 | `InterpMap.misPre`, `InterpMap.misLand` | Total variation distance between the image of reality's law and the model's law, for the draws and for the landings. | The difference in the integrand at hand, which depends on the goal (`gac_error_le_integrand`). |
 | `InterpMap.Comparable` | Reality and model are well formed, and both policies are legal; terminal flags, waypoint flags and weights agree along the map, and weights lie in `[0, q]` with `q ≤ 1`. | Models with other waiting times. |
 | `TwoAI.keep`, `TwoAI.most` | Two readings of "do not lower this person's power": no less than after doing nothing; no own action leaves more. | Both, side by side; the example separates them. |
+| `metSum` | For one play, the sum of the numbers of the states from which its moves are made, each times the factors on the way there. | One number for all states (`errBound`). |
 
 ## 18. Open, with the default used
 
@@ -335,6 +354,8 @@ and `Trial/`; `notes/error-bounds.md`.
 | `reach`, `horizonStep`, `hazardStep` | The probability of at least `n` more events. The time left is part of the state; a hazard of the end acts as an additional discount. | |
 | `PartRates`, `syncStep`, `eulerStep` | Several parts, each with its own clock: during a step the rates stay as they were at its beginning, and each part changes at most once. | In `syncStep` a part with the rate `λ` changes with the probability `1 − e^(−λδ)`, in `eulerStep` with `λδ`. In continuous time (`gen`) two parts never change at the same time. |
 | `emptyCount` | A step in which nothing happens is a waypoint. This is a choice of the model, and the results say what follows from it. | Only events are waypoints: then the count does not depend on the grid (`count_without_empty`). |
+| `Discretise.roundNear` | The nearest multiple of `δ`; in the middle between two of them the upper one. | Rounding up (`roundUp`). |
+| `Truncate.meanEvents` | The mean number of events that still come: the sum over `n ≥ 1` of the probabilities of at least `n` events. | A bound on the mean wait (`MeanWaitBound`), which is not enough. |
 
 ## 21. Several AI players, maps, and motion
 
@@ -487,3 +508,4 @@ Namespace `SafeAgents.GoalFree`, `Trial/GoalFree/`; plan task 3.8 (h), rulings 1
 | `Hierarchy.outlook` | What a player has before them in a situation of a hierarchy: given at the edge, a lot that the player sees at a hand-over, and at a move the choice of one aim with a plan for each situation that can follow. | The player does not see the result of a hand-over: a mixture of the menus. |
 | `OutlookMetric.Follows` | The power of each player reads only the prospect of this player, the power of all only the numbers of humans with the prospects, long-term power only the next move and the power now. | |
 | `GoalFree.CompleteAxioms` | The list of axioms for one human alone is an argument. | One structure for each list. |
+| `GoalFree.Prospect.AxiomLaterFactor` | What comes after a prospect counts by a factor `γ`, the same for all prospects. | A factor that depends on what came first, as for `GoalFree.flatPower`. |

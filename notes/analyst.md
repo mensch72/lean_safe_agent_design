@@ -74,6 +74,17 @@ value, and all capabilities are equal: the two landing states are worth the same
 The total variation number bounds the error for all goals at once; the number for the integrand
 depends on the goal and on the model's own values.
 
+**A number for each state** **[Lean]** (`Trial/Analyst/VersionsError*.lean`). Let each state `x` of
+reality have a number `ε(x)` of its own. Then a capability errs by at most the mean, over the plays
+of reality, of the sum of the numbers met (`gac_error_le_met_sum`); with weights by at most `q`
+times the mean of the discounted sum up to the goal (`gac_error_le_met`). If the numbers belong to
+the states of the model, the same holds with the plays of the model (`gac_error_le_met_model`). For
+every linear metric the first form holds with the range of what one move can bring in the model as a
+factor (`linValue_error_le_met`). A family of examples reaches the bound (`error_eq_sum`). A state
+that is hardly ever met hardly counts: with the number 1 at a state that is met with the probability
+1/100, the error and the bound are 1/100, while one number for all states gives 1 (`rare_danger`).
+None of the three bounds is always the smallest (`expected_danger`).
+
 **Real exponents** (`RealExp.lean`, over ℝ). If every capability is wrong by at most `b ≤ 1`, the
 count of `N` goals is wrong by at most `N (1 - (1 - b)^ζ) ≤ N ζ b` for `ζ ≥ 1` (`capCountR_sub_le`,
 `capCountR_sub_le_mul`), hence by at most `ζ n q ε` per goal (`capCountR_error_le`), and by at most

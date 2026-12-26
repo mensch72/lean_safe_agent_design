@@ -130,6 +130,15 @@ left (`own_picked_exactly_one` **[Lean]**). The same holds for other orders, for
 `M(s)` first, or the least `L(s)` first (`Pick`, `picks_ok`, `picked_exactly_one` **[Lean]**). The
 comparison is made state by state, with the later choices given; whole plays are not compared.
 
+*From a habit to the behaviour that fits* **[Lean]** (`Trial/Rules/VersionsHabit*.lean`). Let the
+robot start with any behaviour, and let it apply the rule again and again, each time to the
+behaviour that it has. If `r` and `m` do not read the present choice, it ends at the one behaviour
+that obeys the rule: at each state this is reached after more steps than the greatest number of
+choices still to come (`Proposal.habits_end`; on a hierarchy `HierProposal.habits_end`, and
+`OpenHier.habits_end` for the rule of the published note). Fewer steps are not enough in general
+(`chain_needs_all`). With the own values it can depend on the start: in the example of Section 7 two
+habits stay apart for ever (`home_habits_two`).
+
 **Contributions to harm are degrees of responsibility.** The library `Responsibility/` has five
 measures, the variants 0 to 4, of how responsible somebody is for what happened in a play. They are
 defined in decision trees. In the tree of a play the robot decides at each state, then chance picks
@@ -194,6 +203,27 @@ sees the present action before they order can prevent at least as much, and in a
 and not 1/2 (`canPreventSeen_isGreatest`, `capability_seen`, `capability_unseen`). On a hierarchy
 the statement needs that the forecasts for moves under an order are probabilities
 (`HierProposal.OrdersOk`); the laws of a hierarchy do not contain this (`ok_ordered`).
+
+*If the humans see the robot's action first* **[Lean]** (`Trial/Rules/VersionsSeen*.lean`). Split
+each round into two: the robot acts, then the humans answer what they see. In the variants 1 and 2
+the degrees of responsibility are the same sums as before; in variant 3 the degree is at least the
+sum of the risks, and in an example 1 instead of 0 (`Proposal.seen_helped_degree`,
+`seen_worst_degree`, `seen_risk_degree`, `greet_degree`; on a hierarchy the first three with
+`OpenHier`). Variant 4 is not treated.
+
+*Stopping the robot* **[Lean]** (`Trial/Rules/VersionsStopped*.lean`). In another version `M(s)`
+reads a single cell, that the robot is not stopped. If no end at which it is stopped lies in one of
+the given cells, then the charge for all cells is at most their number times the charge for this one
+cell (`HierProposal.unprevented_le_stopOnly`). The two are not the same: a cell can be prevented
+without the robot being stopped (`warned_not_stopped`), and the robot can be stopped too late
+(`stopped_too_late`).
+
+*A free hint about the principal* **[Lean]** (`Trial/Rules/VersionsHint*.lean`). The assistance part
+is the mean over the robot's belief of what is good for each type of principal. Exactly this mean
+stays the same on average, whatever hint comes before the choice (`mean_iff_neutral`,
+`Proposal.assist_hint`, `HierProposal.assist_hint`). The version that assists the most likely type
+has this property only if all types agree (`guess_neutral_iff`); in an example its value falls from
+1 to 3/5 on average (`cup_guess`).
 
 The theorems above on exactly one behaviour hold with each of the six readings of `ρ`: with every
 reading that does not depend on the robot's policy (`const_exactly_one`, `own_const_exactly_one`

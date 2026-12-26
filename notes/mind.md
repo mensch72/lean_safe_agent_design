@@ -177,6 +177,17 @@ function of the move (`Sensor`), a datum of the model like the information map. 
 is the sensor that needs no new datum. The view of a history has one reading for every move, so
 a memory that keeps the view counts the moves of all movers (Section 2.4).
 
+*Sensors with errors of their own* **[Lean]** (`Trial/Mind/VersionsSensor*.lean`; 26 December 2026).
+In another version the reading is drawn from a law that depends on the move (`ErrSensor`). Such a
+sensor can be moved into the world: the states then also hold the last reading (`errWorld`), and a
+sensor without errors reads it (`lastReading`). The model with the first sensor and the larger world
+with the second have the same plays, values and capabilities (`forgetReading_commutes`,
+`pathLaw_errWorld`, `linValue_errWorld`, `gac_errWorld`), the same beliefs are right in both
+(`isBeliefAt_errWorld_iff`), and Bayes' rule gives the same belief after each record (`errFwd_eq`).
+The world has to grow: in an example a thermometer with errors gives the belief 3/4 after one
+reading, and no sensor without errors on the old states, with the same two readings, does so
+(`thermoErr_needed`).
+
 ### 2.2 The filter in forward form
 
 `bayesStep` and `fwd` use `bind`, `filter` and `map` of `FinDist` only, so they are defined over
@@ -616,6 +627,17 @@ are proportional on each set of hypotheses that some record leaves possible. "Ev
 `SafeAgents/Mind/ShareAgree.lean`); a mixed reading is false (`not_AgreeScaledClaim`). A common
 prior is enough and not necessary; with two priors the beliefs can differ although everything is
 shared (`ShareAgreeEx`).
+*In the long run* **[Lean]** (`Trial/Mind/VersionsAgree*.lean`; 26 December 2026). Let the readings
+be drawn independently from one law, which depends on the hypothesis, and let there be finitely many
+hypotheses. The beliefs *merge* if their difference tends to 0 for each hypothesis (`Merge`). Under
+each law that both players hold possible they merge almost surely, exactly if the first beliefs are
+proportional on each set of hypotheses that give the readings the same law (`merge_iff_propOn`; with
+"at least one of them holds possible" `merge_iff_scaledOn`). To merge is less than to agree: two
+beliefs can merge and never be equal (`Coins.never_agree`). Under a law that neither of them holds
+possible they need not merge (`not_mergeAnyway`), and also not if the law of the independent
+readings changes from step to step (`not_independentIsEnough`). Open: infinitely many hypotheses,
+and readings that depend on each other.
+
 The power under uncertainty is the mean, under the AI player's credence, of a metric that is
 computed for each hypothesis (`powerUnderCredence`, `Trial/Mind/HypothesesMean.lean`). If ϑ is
 hidden from the humans too, the same metric is read on a second model (`HiddenStart.form`). For

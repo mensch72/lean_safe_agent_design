@@ -658,6 +658,16 @@ None of them says how a random time or a chance to fail is to be counted.
   (`ProspectShared.thin_eq`). With the fifth it is `log₂ (1/p)` bits, whatever `ζ` and `r` are
   (`HasNumbers.loss`).
 
+**What comes later cannot count less by a fixed factor** (`Trial/GoalFree/VersionsHandOver.lean`).
+Replace the third axiom by `X (S.andThen T) = X S + γ X T` with a number `γ ≠ 1`. If names do not
+count, which follows from the first two axioms, only constants `X = c` with `γ c = 0` are left
+(`laterFactor_iff`): for `γ ≠ 0` only `X = 0` (`laterFactor_zero`). Together with the axioms 1, 2
+and 4 the same constants are left (`factorAxioms_iff`), and none of them meets the axiom 5
+(`FactorAxioms.not_lotForChoice`). The reason: a sure outcome that comes at once may be put before
+every prospect. A factor that depends on what came first is possible: `1 − 2^(−X)` orders all
+prospects as `X` does, and in it what comes later counts by the factor `2^(−X S)`
+(`flatPower_later`).
+
 **The mean in bits does not survive** (`ProspectsBits.lean`). On situations the axioms of `E^ζ` and
 of `ζ I_h` differ in one mean only (Section 9). On prospects the first four axioms decide between
 the two. Suppose that the choice between two outcomes of volume 1 is worth more than one outcome of

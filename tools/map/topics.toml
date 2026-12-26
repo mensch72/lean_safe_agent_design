@@ -29,9 +29,9 @@ name = "Axioms on the count of one person"
 notes = ["weighted-metric"]
 ask = "Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints?"
 main = []
-also = ["SafeAgents.timeCount_iff", "SafeAgents.countAxioms_iff", "SafeAgents.ownNumbers_iff"]
+also = ["SafeAgents.timeCount_iff", "SafeAgents.countAxioms_iff", "SafeAgents.ownNumbers_iff", "SafeAgents.timeCountRest_iff"]
 order = "`RandCount` and `RandCountIff` first: the time of arrival may have any law. The files `WholeCount…` treat sure durations, the special case; `WholeCountIndep`, `…Rivals`, `RandNeeded…` show which axioms are needed."
-modules = ["Power/WholeCount*", "Power/RandCount*", "Power/RandTime", "Power/RandDisc", "Power/RandCells", "Power/RandNeeded*", "Power/VersionsOwnNumbers"]
+modules = ["Power/WholeCount*", "Power/RandCount*", "Power/RandTime", "Power/RandDisc", "Power/RandCells", "Power/RandNeeded*", "Power/VersionsOwnNumbers", "Power/VersionsDeadline*"]
 
 [[topic]]
 part = "The metric of the published note"
@@ -39,9 +39,9 @@ name = "Axioms on the power of all and on long-term power"
 notes = ["weighted-metric"]
 ask = "Which axioms force the aggregate over people with their numbers, and the discounted sum over time?"
 main = []
-also = ["SafeAgents.WholeAgg.aggHierAxioms_iff", "SafeAgents.WholeLow.lowRand_iff", "SafeAgents.WholeLow.lowAxiomsFree_iff", "SafeAgents.WholeLow.isWeakEquiv_iff"]
+also = ["SafeAgents.WholeAgg.aggHierAxioms_iff", "SafeAgents.WholeLow.lowRand_iff", "SafeAgents.WholeLow.lowAxiomsFree_iff", "SafeAgents.WholeLow.isWeakEquiv_iff", "SafeAgents.WholeLow.endAxioms_iff"]
 order = "`WholeAggRule` and `WholeLowRule` state the axioms; `RandLow` admits random durations. `WholeLowTop…` admits the value `∞` at the edge."
-modules = ["Power/WholeAgg*", "Power/WholeLow*", "Power/RandLow", "Power/Versions(TwoEnds|WeakMono*|NoCompensation*)"]
+modules = ["Power/WholeAgg*", "Power/WholeLow*", "Power/RandLow", "Power/Versions(TwoEnds|WeakMono*|NoCompensation*|EndWeight)"]
 
 [[topic]]
 part = "The metric of the published note"
@@ -68,8 +68,8 @@ name = "Births, deaths, and which human lives which life"
 notes = ["entities", "axiom-pool"]
 ask = "Who is counted if people are born or die, and does it matter which human lives which life?"
 main = []
-also = ["SafeAgents.Births.numbers_iff", "SafeAgents.Births.mean_iff", "SafeAgents.Births.critical_iff", "SafeAgents.Births.RanksBy.noSadistic_iff", "SafeAgents.Lives.aggOf_swap_iff"]
-order = "`BirthsMoment` (one moment), `BirthsNumbers` (what the axioms without births leave open), `BirthsNumbersTable`, `BirthsCritical`; `BirthsTime` (over time), `BirthsTimeHier` (on hierarchies); `Newborn` and `GeneralBirths` state further axioms on who is counted; `WeightedLives` for players that stand for several humans."
+also = ["SafeAgents.Births.numbers_iff", "SafeAgents.Births.mean_iff", "SafeAgents.Births.critical_iff", "SafeAgents.Births.whole_all_iff", "SafeAgents.Births.whole_there_iff", "SafeAgents.Births.whole_now_iff", "SafeAgents.Births.not_whole", "SafeAgents.Births.RanksBy.noSadistic_iff", "SafeAgents.Lives.aggOf_swap_iff"]
+order = "`BirthsMoment` (one moment), `BirthsNumbers` (what the axioms without births leave open), `BirthsNumbersTable`, `BirthsCritical`; `BirthsTime` (over time), `BirthsTimeHier` (on hierarchies); `BirthsKinds` (players of several kinds), `BirthsSeen…` (which rules over time the axioms leave, if a metric sees who lives now and there), `BirthsWhole…` (the same, if it may look at whole lives; `BirthsWholeTable` has the verdicts on eight rules); `Newborn` and `GeneralBirths` state further axioms on who is counted; `WeightedLives` for players that stand for several humans."
 modules = ["Power/Births*", "Power/WeightedLives*", "AxiomPool/Newborn", "AxiomPool/GeneralBirths"]
 
 [[topic]]
@@ -114,9 +114,9 @@ name = "Random times, plans that may fail, any number of plans"
 notes = ["goal-free"]
 ask = "Do the characterisations hold where outcomes come at random times or not at all?"
 main = []
-also = ["SafeAgents.GoalFree.prospectAxioms_existsUnique", "SafeAgents.GoalFree.prospectOptionAxioms_existsUnique", "SafeAgents.GoalFree.prospectShared_iff_single"]
+also = ["SafeAgents.GoalFree.prospectAxioms_existsUnique", "SafeAgents.GoalFree.prospectOptionAxioms_existsUnique", "SafeAgents.GoalFree.prospectShared_iff_single", "SafeAgents.GoalFree.laterFactor_iff"]
 order = "`Prospects` contains the situations with sure delays as a special case; `ProspectsUnique` has the characterisation, `ProspectsFamily…` the one of the whole family."
-modules = ["GoalFree/Prospects*", "GoalFree/VersionsSampling", "GoalFree/VersionsSinglePlansRandom"]
+modules = ["GoalFree/Prospects*", "GoalFree/VersionsSampling", "GoalFree/VersionsSinglePlansRandom", "GoalFree/VersionsHandOver"]
 
 [[topic]]
 part = "Power without goals"
@@ -170,9 +170,9 @@ name = "Families of rules, from axioms"
 notes = ["constrained-rules"]
 ask = "Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability?"
 main = ["SafeAgents.Constrained.severalForm_iff_unique"]
-also = ["SafeAgents.bestClass_iff"]
+also = ["SafeAgents.bestClass_iff", "SafeAgents.shareForm_iff", "SafeAgents.Constrained.signForm_iff_unique"]
 order = "`ConstrainedFamily` (what is read at one state), `SeveralForm` (several constraints at once), `SeveralFormIff` (the theorem); `PlayBounds` goes from one choice to a whole play."
-modules = ["Rules/LinearOn", "Rules/PlayBounds", "Rules/Several*", "Rules/Constrained(Axioms|Facts|Family|Form*|Guarantee|Numbers|Priority|Shape)", "Rules/VersionsLuce*", "Rules/VersionsThreshold"]
+modules = ["Rules/LinearOn", "Rules/PlayBounds", "Rules/Several*", "Rules/Constrained(Axioms|Facts|Family|Form*|Guarantee|Numbers|Priority|Shape)", "Rules/VersionsLuce*", "Rules/VersionsThreshold", "Rules/VersionsCopies*", "Rules/VersionsSigns*"]
 
 [[topic]]
 part = "Rules of the robot"
@@ -192,7 +192,7 @@ ask = "Help one principal softly, keep long-term power and steerability, avoid r
 main = ["SafeAgents.Constrained.obeys_exactly_one", "SafeAgents.Constrained.Proposal.Held.play_all"]
 also = ["SafeAgents.Constrained.Proposal.hiddenHarm_least", "SafeAgents.Constrained.Proposal.canPrevent_isGreatest"]
 order = "`Proposal` (the rule), `ProposalExists`, `ProposalBounds`. `ProposalHarm`, `ProposalKnown`, `ProposalWorst` and `Proposal…Degree` treat the six readings of the contribution to harm; `ProposalExample…` is one worked example."
-modules = ["Rules/Proposal(|Bounds*|Brouwer|Cont|Degree*|Example*|Exists|Harm*|Known*|Local|OneChoice|Pick|Range|Refs|Strict|Tree*|Worst*)", "Rules/OverseerPlansRound", "Rules/VersionsHidden*", "Rules/VersionsGame", "Rules/VersionsCorridor"]
+modules = ["Rules/Proposal(|Bounds*|Brouwer|Cont|Degree*|Example*|Exists|Harm*|Known*|Local|OneChoice|Pick|Range|Refs|Strict|Tree*|Worst*)", "Rules/OverseerPlansRound", "Rules/VersionsHidden*", "Rules/VersionsGame", "Rules/VersionsCorridor", "Rules/VersionsSeen*", "Rules/VersionsStopped*", "Rules/VersionsHint*"]
 
 [[topic]]
 part = "Rules of the robot"
@@ -220,9 +220,9 @@ name = "The rules on hierarchies of models"
 notes = ["proposed-rule", "weighted-metric"]
 ask = "The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee?"
 main = ["SafeAgents.OpenHier.consistent_exactly_one", "SafeAgents.HierProposal.obeys_exactly_one", "SafeAgents.HierProposal.play_all", "SafeAgents.OpenHier.worst_degree"]
-also = ["SafeAgents.HierProposal.canPrevent_isGreatest"]
+also = ["SafeAgents.HierProposal.canPrevent_isGreatest", "SafeAgents.HierProposal.habits_end"]
 order = "`HierBack` (values computed backwards), `HierRule` (the note's rule), `HierProposal` (the proposed rule), `HierPlay` (a whole play), `HierDegree` (degrees of responsibility). `HierRounds` reads a hierarchy as a model in rounds, so results on rounds can be used."
-modules = ["Rules/Hier*", "Rules/StepRule", "Rules/OverseerPlans(|Example)"]
+modules = ["Rules/Hier*", "Rules/StepRule", "Rules/OverseerPlans(|Example)", "Rules/VersionsHabit*"]
 
 [[topic]]
 part = "Rules of the robot"
@@ -360,8 +360,9 @@ name = "What an AI player remembers and believes"
 notes = ["mind", "updating-axioms"]
 ask = "When is the memory of an AI player a posterior, and when do two AI players agree?"
 main = ["SafeAgents.Mind.agree_iff_propOn"]
-order = "`Belief`, `BeliefExact`, `ShareAgree`."
-modules = ["Mind/Belief*", "Mind/Embedded", "Mind/Hypotheses*", "Mind/Share*"]
+also = ["SafeAgents.Mind.ReadingLaws.merge_iff_propOn", "SafeAgents.Mind.isBeliefAt_errWorld_iff"]
+order = "`Belief`, `BeliefExact`, `ShareAgree`; `VersionsAgree` and `VersionsAgreeIff` (agreement in the long run), `VersionsSensor` and `VersionsSensorSame` (sensors with errors)."
+modules = ["Mind/Belief*", "Mind/Embedded", "Mind/Hypotheses*", "Mind/Share*", "Mind/VersionsSensor*", "Mind/VersionsAgree*"]
 
 [[topic]]
 part = "Beliefs and inference"
@@ -378,6 +379,7 @@ name = "Assistance games"
 notes = ["assistance-games"]
 ask = "Can an assistance game be solved with the belief as the robot's memory?"
 main = ["SafeAgents.CIRL.cirlStep_exact_rule", "SafeAgents.CIRL.Kitchen.reduction_rounds"]
+also = ["SafeAgents.CIRL.right_iff_alike"]
 order = "`Utility`, `Belief`; `Kitchen` is the worked example."
 modules = ["CIRL/*"]
 
@@ -416,8 +418,9 @@ name = "Discretised time"
 notes = ["error-bounds"]
 ask = "How far is a model with time steps from one with waits of any law?"
 main = ["SafeAgents.Discretise.waitValue_roundUp_mem"]
+also = ["SafeAgents.Discretise.waitValue_roundNear_mem"]
 order = "`DiscreteWait`, `DiscreteModel`; `DiscreteClocks` for several clocks."
-modules = ["Levels/Discrete*"]
+modules = ["Levels/Discrete*", "Levels/VersionsRounding*"]
 
 [[topic]]
 part = "Hierarchies of models"
@@ -445,6 +448,7 @@ name = "Continuous states and times"
 notes = ["measurable-layer", "error-bounds"]
 ask = "Do the finite definitions agree with those by measures, and how far is a model that is cut?"
 main = ["SafeAgents.agreement", "SafeAgents.agreement_laws", "SafeAgents.Truncate.cut_error_horizon"]
+also = ["SafeAgents.Truncate.cut_error_mean"]
 order = "`Form`, `Embed`, `Agree`; `Truncate…` for errors; `FlowModel` and `Walk…` are an example."
 modules = ["Measurable/*"]
 
@@ -454,6 +458,7 @@ name = "The model in the robot's head against reality"
 notes = ["analyst"]
 ask = "How wrong are the values if the robot's model is wrong?"
 main = ["SafeAgents.InterpMap.CommutesOpen.filter_exact", "SafeAgents.InterpMap.Comparable.gac_error_le", "SafeAgents.InterpMap.ComparableOn.gac_error_le", "SafeAgents.MisspecExample.chain_error"]
+also = ["SafeAgents.InterpMap.Comparable.gac_error_le_met_sum"]
 order = "`Interp`, `Misspec`, `Partial`, `Several`."
 modules = ["Analyst/*"]
 
