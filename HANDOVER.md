@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 03:16 UTC)
+## Resume here (26 December 2026, 03:31 UTC)
 
 - **State.** `main` is at merge batch 55 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -19,15 +19,19 @@ Keep this file current: update it whenever the state changes, and push.
   open that holds work up.
 - **Running**, at most three agents at a time. PRO (Opus): the robot's rule that the user proposed,
   as one closed definition with the actual metrics (`Trial/Rules/Proposal*.lean`, private
-  `drafts/task-proposal/`). The main session: the complete metric for plays that never end and for
-  situations that recur, as the limit over cut plays (`Trial/Power/Endless*.lean`, private
-  `drafts/task-endless/`): the cut hierarchy, its values and the limits are proved, the list of
-  axioms comes next.
-- **Next, in this order.** (1) Finish the metric for plays without end, then batch 56 with the
-  comments that the audit of tonight's texts corrected in ten Lean files (private
-  `drafts/audit-11/`, `fix-public.py`; the notes are corrected already). (2) Review and merge what
-  PRO reports. (3) The family between the two metrics on prospects with random times. (4) Open
-  points of `notes/constrained-rules.md` and `notes/weighted-metric.md`, Section 8. (5) Task 6.6.
+  `drafts/task-proposal/`). BYH (Opus): calculations of the private paper draft that are done by
+  hand so far, in Lean (new files in `Trial/GoalFree/`, private `drafts/task-byhand/`). The main
+  session: the complete metric for plays that never end and for situations that recur, as the limit
+  over cut plays (ten files `Trial/Power/Endless*.lean`, private `drafts/task-endless/`): the axioms
+  hold exactly for the note's metric with one choice of the six numbers, the count is the least
+  solution of the note's recursion, long-term power the only bounded one where time runs on, and an
+  example is worked out; the documentation and the merge come next.
+- **Next, in this order.** (1) Batch 56: the files on plays without end with full docstrings, their
+  place in the notes and registers, and the comments that the audit of tonight's texts corrected in
+  ten Lean files (private `drafts/audit-11/`, `fix-public.py`; the notes are corrected already). (2)
+  Review and merge what PRO and BYH report. (3) The family between the two metrics on prospects with
+  random times. (4) Open points of `notes/constrained-rules.md` and `notes/weighted-metric.md`,
+  Section 8. (5) Task 6.6.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
