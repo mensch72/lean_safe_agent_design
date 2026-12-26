@@ -12,16 +12,26 @@ theories about AI systems acting among people in one mathematical framework:
 Results that are proved once (backward induction, reduction of a model to a coarser one, updating
 of beliefs) should then serve every strand, and the strands should become combinable.
 
-**Status: Stage 1 (the finite core) and Stage 2 (trial definitions) are finished, and Stage 3 (the
-power strand) is in progress.** The core interface is frozen at version 0.1
-(`checkpoints/CHECKPOINT-2.md`): finite distributions over a generic field, the finite event game
-form, the rank-based linear system with elimination, aggregation and bounds for the event cut,
-transfer lemmas, and bridges to Mathlib's `StdSimplex` and `PMF`. In Stage 3 the axioms of the
-power metrics are stated, and claims about them are proved or refuted. Some statements take
-classical representation theorems as explicit hypotheses; each of these is now proved in Lean as
-well (`SafeAgents/Axiomatics/ClassicalProofs*.lean`), so no result depends on an unproved one.
-Nothing here should be cited as a result yet. The plan (Version 3) puts axioms before formulas: no
-formula of a power metric is adopted yet.
+**Status on 26 December 2026.** Two layers have to be told apart.
+
+- *The library* `SafeAgents/` holds the finite core, frozen at version 0.1
+  (`checkpoints/CHECKPOINT-2.md`), and the power strand of Stage 3: the definitions reviewed in
+  Stage 2, with the theorems about them.
+- *The trial layer* `Trial/` holds everything newer: responsibility and steerability (Stage 4),
+  beliefs and assistance games (5), hierarchies of models (6), continuous time and space (7),
+  analysts and embedded AI players (8), active inference and aspirations (9), and the work on
+  weighted power metrics, on metrics without goals, and on rules for a robot. For Stages 3 to 9
+  there is a checkpoint note each. The criteria of Stages 4 to 9 are met **in the trial layer
+  only**, with the exceptions that the notes name, and the note of Stage 9 is still a draft.
+
+What is proved: every theorem has a Lean proof without `sorry` and with the standard axioms only,
+except in one trial file (`Trial/GameTheoryBridge.lean`). What this does **not** show: that a
+definition means what its name says. Most definitions of the trial layer still await the author's
+review; `notes/definitions-settled.md` lists them with their meaning in plain words. So nothing in
+the trial layer should be cited as a result yet.
+
+No metric, axiom or rule is recommended here. The library puts versions side by side and proves
+which axioms each of them satisfies, and which axioms single one of them out.
 
 ## Documents
 

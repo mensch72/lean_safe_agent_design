@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 08:32 UTC)
+## Resume here (26 December 2026, 08:47 UTC)
 
 - **State.** `main` is at merge batch 71 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,18 +17,18 @@ Keep this file current: update it whenever the state changes, and push.
   humans, in the reading that the note's metrics are more likely to meet), 121 (the comparison with
   metrics of channel capacity), 122 (its entropy-regularised version). No question to the user is
   open that holds work up.
-- **Running**, at most three agents at a time: none at present. The main session: the summary of the
-  night was sent to the user at 05:48 UTC, with the PDF of the paper draft and the reading list;
-  when the user writes, two decisions follow, one at a time in question boxes (publish the section
-  without goals in the note; one paper or several). Batch 71 is merged: several harms, overseers and
-  principals on a hierarchy of models (`notes/proposed-rule.md`, Section 9.4). The paper draft has a
-  new Section 11.7 on the results of batches 68 to 71 (private `drafts/paper-power/`, 91 pages). The
-  helper sessions A and B are idle. After a usage limit the container is new: the hourly scheduled
-  task "Wave 12 watchdog" starts the main session again; it is to follow the minute of the resets if
-  that moves.
-- **Next, in this order.** (1) An independent check of the texts of batches 60 to 71 and of Section
-  11 of the paper draft against the Lean theorems. (2) The rule of `notes/proposed-rule.md` where
-  situations recur (Section 10 there). (3) The two decisions of the user, as soon as they write.
+- **Running**: one agent (audit of the texts of batches 60 to 71). The user is back and has sent a
+  review of the state (26 December, 08:42 UTC). Its four concerns: the definitions that await review
+  are the bottleneck; the trial layer is hard to navigate; the README and the generated files lag
+  behind; the pace may cost depth. So the main session has stopped adding new theorems and
+  consolidates: README corrected; new dump of the declarations; a review queue with the definitions
+  on which the main theorems depend; a map of the trial layer with a status for each module.
+- **Next, in this order.** (1) Consolidation: `summary.md` of the browser and the counts of
+  `check_argdocs.py` from a new dump; `notes/review-queue.md`, the definitions to be read, in the
+  order of how many main theorems depend on them; a map of `Trial/`, with superseded and unused
+  modules marked. (2) The corrections of the audit. (3) The user's review of the definitions, one by
+  one. (4) Only then new theorems: a level for the present goal that is handed on from choice to
+  choice (`notes/proposed-rule.md`, Section 4, "Well enough"), and the open points of that note.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
