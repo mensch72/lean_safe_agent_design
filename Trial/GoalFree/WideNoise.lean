@@ -5,7 +5,7 @@ import Trial.GoalFree.WideForm
 # Power without goals: a change of the outcome that nobody steers, for any number of outcomes
 (trial, for review)
 
-`WideForm.lean` asks for the five axioms where there are finitely many outcomes. The first of them
+`Wide.lean` asks for the five axioms where there are finitely many outcomes. The first of them
 speaks of a change of the outcome that nobody steers: noise, a coarser description, a loss. Here it
 is shown for the metric on all wide prospects.
 

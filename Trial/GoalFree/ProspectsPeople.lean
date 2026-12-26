@@ -13,7 +13,8 @@ be any number of plans.
   `I = prospectPower ζ r`.
 * **`prospect_complete_iff`**: with the axioms on the rule for one move they hold exactly for the
   complete metric of the published note with `ζ ≥ 1` and a free unit `κ` (the note has `κ = 1/ω`).
-  The wait is random at both places, for the outcome of a plan and for the next state.
+  The wait is random at both places: for the outcome of a plan with any law, for the next state
+  with finitely many values.
 * `prospect_long`: on a whole future such a metric is the note's recursion for long-term power.
 * `prospect_people_numbers`, `prospect_complete_numbers`: the numbers are determined.
 

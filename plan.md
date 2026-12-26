@@ -5271,8 +5271,12 @@ user's choice among the candidates. Until then a formula appears here only as a 
   `Trial/Power/Rand*.lean`); of its 28 conditions, (L2) counted by its clauses, three follow from the
   others there, and each of the other 25 is needed (`time_needed`, `Trial/Power/RandNeeded*.lean`).
   For SemiMarkov models it gives the four levels in recursive form (`timeMetricAxioms_semiMarkov`,
-  `SemiMarkovMetric.lean`). Left: landings with infinitely many
-  values, recurrence, models that are uncertain among several.
+  `SemiMarkovMetric.lean`). Plays that may never end, and situations that recur: with one axiom
+  more, that the values are the limits of those for plays that are cut after more and more steps,
+  the theorem holds there too (`endless_iff_unique`, `Trial/Power/Endless*.lean`); the count may be
+  infinite, and long-term power is asked where time runs on. Left: landings with infinitely many
+  values, models that are uncertain among several, and a robot whose rule reads the long-term power
+  of later situations where plays may never end.
 - 3.13 The pool of candidate axioms (added 25 December 2026, on the user's question; ruling 120).
   Further axioms from the literature on social choice, on time and risk, on freedom of choice and on
   information, stated in Lean (those that add up over humans for players that stand for several

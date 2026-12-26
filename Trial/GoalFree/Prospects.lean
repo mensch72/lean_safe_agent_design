@@ -266,7 +266,7 @@ def AxiomLotForChoice (X : Prospect → ℝ) : Prop :=
 end Prospect
 
 /-- **The first four axioms, asked of prospects.** On situations the note's metric and the
-regularised empowerment share them (`AxiomsShared`).
+regularised version of Klyubin's empowerment share them (`AxiomsShared`).
 
 * `X`: the metric
 

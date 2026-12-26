@@ -63,7 +63,7 @@ of plan Version 2 (`Views/SG`, `Views/EFG`, `Views/Macro`, `Hierarchy/`, `Agents
 | `phase-b-trajectory-count.md` | Phase B, task 3.2 (b): the count of path goals with weights, and its verdicts on (I1) to (I7) |
 | `phase-b-policy-model.md` | Phase B, task 3.6: power when the behaviour of the AI players is a model that may read the metric |
 | `hierarchy-metric.md` | the weighted metric of the published note on a hierarchy of models, in Lean: definitions, axioms for a hierarchy, verdicts |
-| `weighted-metric.md` | the axioms that hold exactly for the complete weighted metric on hierarchies of models (count of paths, power of one player, of all players, long-term power), with a rival formula for each axiom and what is open; proved in Lean, for review (plan task 3.12) |
+| `weighted-metric.md` | the axioms that hold exactly for the complete weighted metric on hierarchies of models (count of paths, power of one player, of all players, long-term power), with a rival formula for each axiom and what is open; also where durations have any law and where plays may never end; proved in Lean, for review (plan task 3.12) |
 | `groups.md` | groups of agents (plan task 4.7): a group's strategy is the tuple of its members' policies; when sharing all information adds nothing; messages; the two models of what a group cannot tell apart |
 | `ambiguity.md` | ambiguity (plan task 4.6): the worst case computed state by state; one unknown fact as a hidden choice at the start; examples in which no policy is best at all states, in which the worst case for many goals has three versions, and in which responsibility depends on the place of the ambiguity |
 | `updating-axioms.md` | candidate axioms on rules for updating beliefs and models (for plan task 2.5) |

@@ -20,8 +20,8 @@ number:
 * `squareDisc r`: the chance that the outcome comes at all, times the *square* of the mean of
   `e^(−r D)` given that it comes. It is such a weight (`isTimeWeight_squareDisc`).
 * **`Prospect.morePlans_needed`**: with this weight `AxiomMorePlans` fails for `r > 0`. A plan that
-  brings the outcome at once with the chance 1/2, and else later, is worth less than the plan that
-  brings it at once with the chance 1/2, and else not at all.
+  brings the outcome at once with the chance 1/2, and else much later, is worth less than the plan
+  that brings it at once with the chance 1/2, and else not at all.
 
 On situations, where the time to an outcome is fixed, this metric is the note's with the rate `2 r`,
 and `AxiomMorePlans` holds there [by hand]. So the part of the axiom that the example violates is

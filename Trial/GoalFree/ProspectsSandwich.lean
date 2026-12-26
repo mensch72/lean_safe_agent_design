@@ -15,7 +15,7 @@ all outcomes of the prospect `S` come up to the time `N`, if at all. With
 * The lower bound (`HasNumbers.le_count`): `S` together with two doors gives at least a choice among
   targets, one for each outcome in reach and one for all the rest.
 
-The factors do not matter in the end: `ProspectsUnique.lean`.
+The factors do not matter in the end: `ProspectsRepeat.lean`.
 
 **Status**: trial, all proved, no `sorry`. No new definitions.
 -/

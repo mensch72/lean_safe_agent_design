@@ -1,12 +1,12 @@
 # The complete weighted power metric: the axioms that hold exactly for it
 
-25 December 2026. *Status: proved in Lean, as a trial for review (plan task 3.12).* Definitions and
+26 December 2026. *Status: proved in Lean, as a trial for review (plan task 3.12).* Definitions and
 main theorem: `Trial/Power/WholeMetric.lean`, `WholeMetricIff.lean`, `WholeMetricNumbers.lean`,
 `WholeMetricRound.lean`; independence of the axioms: `WholeMetricClauses.lean`,
 `WholeMetricRival.lean`, `WholeMetricIndep.lean`; the parts: `WholeCount*.lean` (the count),
 `WholeAgg*.lean` (all players), `WholeLow*.lean` (long-term power); durations with any law:
-`Rand*.lean`, `SemiMarkovMetric.lean`. Tags: **[Lean]** proved with the standard axioms and no
-`sorry`, **[by hand]**, **[open]**.
+`Rand*.lean`, `SemiMarkovMetric.lean`; plays that may never end: `Endless*.lean`. Tags: **[Lean]**
+proved with the standard axioms and no `sorry`, **[by hand]**, **[open]**.
 
 No axiom here is required, and the note does not rate the axioms or the versions (rulings 46, 109
 and 119 of `DECISIONS.md`). It says which axioms tell the versions apart.
@@ -41,8 +41,8 @@ The four levels are
 A *power metric on hierarchies* (`HierMetric`) assigns four functions `V`, `I`, `P`, `L` to every
 hierarchy, for every finite type of players. The axioms are read on all hierarchies whose data are
 sound: laws with finite support, no recurrence, positive weights, no negative wait, and counts of at
-least 1 at the edge (`MetricClass`). The long-term power given at the edge is any real number; the
-end of this section admits `∞` too.
+least 1 at the edge (`MetricClass`). The long-term power given at the edge is any real number; later
+in this section `∞` is admitted too, and models in which a situation can recur.
 
 **[Lean]** (`metricAxiomsUnit_iff_unique`) *A power metric meets the axioms of Sections 3 to 6 if
 and only if there is exactly one choice of six numbers `ζ > 0`, `ω_H ≥ 0`, `ξ > 0`, `η > 0`,
@@ -100,6 +100,40 @@ differently:
 The step from finitely many values to any law puts a law between two laws on a grid, one sooner and
 one later, whose discounted probabilities meet in the limit (`RandCells.lean`). Which axioms can be
 left out is said at the end of Section 6.
+
+**Plays that may never end.** Above, some rank falls at every move, so every play ends. In a model
+in which a situation can recur there is no such rank, and the recursion for the count may have
+several solutions, or none that is finite. The theorem extends to such models if one thing more is
+asked: *the values are the limits of those for plays that are cut after more and more steps*
+(`EndlessMetric.LimitOfCuts`). At the cut stands the count 1, as for a player that can only stay
+where it is. For long-term power any number may stand at the cut, and the limit has to be the same
+for each.
+
+**[Lean]** (`endless_iff_unique`) *A power metric whose values may be infinite meets the axioms
+`TimeMetricAxioms` where every play ends, and is the limit of cut plays elsewhere, if and only if
+there is exactly one choice of the six numbers for which it is the metric of Section 1, read as this
+limit (`endlessMetric`).*
+
+* **The count is the least solution of its recursion** that is at least 1, and it may be `∞`
+  (`Hierarchy.Sound.endCount_solves`, `endCount_le`). It is finite if at every situation the terms
+  of the waypoints add up to at most some `q < 1` and the counts at the edge are at most `1/(1−q)`;
+  then it is at most `1/(1−q)` too (`endCount_le_of_sum`).
+* **Long-term power** is asked only where *time runs on* (`Hierarchy.RunsOn`): for every positive
+  rate `ω` the mean of `e^(−ω D)` over the time `D` of the next `n` steps goes to 0. This holds
+  exactly if the number at the cut does not matter in the limit (`Hierarchy.runsOn_iff`), and in
+  particular if for each rate there are a number of steps and a bound `q < 1` such that this mean is
+  at most `q` at every situation (`Hierarchy.Sound.runsOn_of_steps`). There the only bounded
+  solution of the note's recursion gives long-term power (`long_only`).
+* *Example* (`Rounds`, `EndlessExample.lean`): one of `m` things of the volume `v`, each of which
+  takes the random time `D`, again and again. With `θ = m (v/p₀)^(1−ζ) E[e^(−ω_H D)]^ζ` the count is
+  `1/(1 − θ)` if `θ < 1`, and `∞` otherwise. For `v = p₀` and a fixed time `D` it is finite exactly
+  if `ζ ω_H D > ln m`. If a round takes time, long-term power is the power now, for `κ = 1`; if it
+  takes none, long-term power of every cut play is the number that stands at the cut.
+* The behaviour of the players and of the robot is part of a model. So a rule of the robot that
+  reads the long-term power of later situations is not covered: the laws of the moves and long-term
+  power would have to be found together **[open]**.
+
+Files: `Trial/Power/Endless*.lean`.
 
 **Exponential clocks.** A model of the SemiMarkov domain is such a hierarchy with one model: the
 wait of a round is a mixture of sums of fixed durations, exponential clocks and cut clocks, and its
@@ -338,9 +372,12 @@ who live where the sum is taken, (C) those who live where `L` is evaluated, at a
 
 ## 8. What is open
 
-* Models with recurrence, infinitely many players, landings with infinitely many values, and models
-  that are uncertain among several. Durations with any law are covered (Section 2), and which axioms
-  are needed for them is settled (Section 6).
+* Infinitely many players, landings with infinitely many values, and models that are uncertain among
+  several. Durations with any law and plays that may never end are covered (Section 2). Which axioms
+  are needed is settled where every play ends (Section 6); whether each of them is still needed if
+  the limits of cut plays are asked as well is open, since a rival formula need not have such
+  limits.
+* Where plays may never end: a robot whose rule reads the long-term power of later situations.
 * Births and deaths, beyond Section 6: the mean, the critical level and the rules (A) and (C) are
   compared, but not characterised by lists of axioms; the powers in the counterexamples are given,
   not computed from goals. On a hierarchy every player counts in every situation and for the same

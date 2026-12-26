@@ -10,7 +10,8 @@ power is what finite descriptions show. Here the five axioms are asked of wide p
   the metric does with the constructions of `WideOps.lean`.
 * `WideProspect.Ok.andThen`, `.choice`, `.coin`, `WideProspect.ok_lot`: the constructions keep the
   laws of a wide prospect.
-* `FiveOn D Y`: the five axioms, asked of all wide prospects of a class `D`.
+* `FiveOn D Y`: the five axioms, asked of all wide prospects of a class `D`, and a real number as
+  the value where there are finitely many outcomes.
 * `widePower_five`: the metric meets them, for `ζ ≥ 1` and `r ≥ 0`, on every class of wide
   prospects.
 

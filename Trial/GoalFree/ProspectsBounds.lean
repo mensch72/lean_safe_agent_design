@@ -17,7 +17,7 @@ steps that this needs:
   of `b_y` (`exists_measure_Iic`); so the prospect gives at least a choice among such targets, whose
   count is known (`HasNumbers.targets`).
 
-The factors vanish if a prospect is repeated many times (`ProspectsUnique.lean`).
+The factors vanish if a prospect is repeated many times (`ProspectsRepeat.lean`).
 
 **Status**: trial, all proved, no `sorry`. No new definitions.
 -/

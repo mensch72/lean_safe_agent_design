@@ -10,9 +10,9 @@ set of outcomes with a chance above a fixed multiple of its volume.
 * `WideProspect.Bounded`: this class.
 * `WideProspect.Bounded.andThen`, `.lot`, `.choice`, `.coin`, `.noise`: every construction that the
   axioms speak of stays in it.
-* `WideProspect.Bounded.of_andThen`, `.of_lot`, `.of_choice`, `.of_coin`: and a construction is in
-  it only if its parts are. So the axioms never link this class with other prospects, which is used
-  in `WideBeyond.lean`.
+* `WideProspect.Bounded.of_andThen`, `.of_lot`, `.of_choice`, `.of_coin`: and these four are in it
+  only if their parts are, which is used in `WideBeyond.lean`. (Noise can lead into it from
+  outside.)
 * `FiveOn.le_of_noise`, `FiveOn.le_of_map`: the two axioms on noise and on further plans in one
   step: a change of the outcome that nobody steers, after which some plans are left out or made
   worse, does not raise power.

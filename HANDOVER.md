@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 03:31 UTC)
+## Resume here (26 December 2026, 03:43 UTC)
 
-- **State.** `main` is at merge batch 55 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 56 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -17,21 +17,25 @@ Keep this file current: update it whenever the state changes, and push.
   humans, in the reading that the note's metrics are more likely to meet), 121 (the comparison with
   metrics of channel capacity), 122 (its entropy-regularised version). No question to the user is
   open that holds work up.
-- **Running**, at most three agents at a time. PRO (Opus): the robot's rule that the user proposed,
-  as one closed definition with the actual metrics (`Trial/Rules/Proposal*.lean`, private
-  `drafts/task-proposal/`). BYH (Opus): calculations of the private paper draft that are done by
-  hand so far, in Lean (new files in `Trial/GoalFree/`, private `drafts/task-byhand/`). The main
-  session: the complete metric for plays that never end and for situations that recur, as the limit
-  over cut plays (ten files `Trial/Power/Endless*.lean`, private `drafts/task-endless/`): the axioms
-  hold exactly for the note's metric with one choice of the six numbers, the count is the least
-  solution of the note's recursion, long-term power the only bounded one where time runs on, and an
-  example is worked out; the documentation and the merge come next.
-- **Next, in this order.** (1) Batch 56: the files on plays without end with full docstrings, their
-  place in the notes and registers, and the comments that the audit of tonight's texts corrected in
-  ten Lean files (private `drafts/audit-11/`, `fix-public.py`; the notes are corrected already). (2)
-  Review and merge what PRO and BYH report. (3) The family between the two metrics on prospects with
-  random times. (4) Open points of `notes/constrained-rules.md` and `notes/weighted-metric.md`,
-  Section 8. (5) Task 6.6.
+- **Running**, at most three agents at a time. PRO (Opus): the user's proposed rule of the robot as
+  one closed definition with the actual metrics as constraints (`Trial/Rules/Proposal*.lean`,
+  `drafts/task-proposal/`). BYH (Opus): the calculations that the paper draft has by hand so far, in
+  Lean (new files in `Trial/GoalFree/`, `drafts/task-byhand/`). The main session: the paper draft
+  (`drafts/paper-power/`) with the results of this batch, then the review of both agents' files. The
+  user is asleep and said at 23:23 UTC on 25 December: "go on autonomously until morning"; a short
+  message with the results of the night, the newest PDF of the paper draft and the reading list is
+  to be ready then. The helper sessions A and B are idle. After a usage limit the container is new:
+  the hourly scheduled task "Wave 12 watchdog" starts the main session again; it is to follow the
+  minute of the resets if that moves.
+- **Next, in this order.** (1) The paper draft: plays that never end. (2) Review and merge what PRO
+  and BYH report (batch 57); a part of the paper on the proposed rule. (3) The list of axioms
+  without goals where plays may never end. (4) The family between the two metrics on prospects
+  (`notes/goal-free.md`, Section 18). (5) The open points of `notes/constrained-rules.md` and of
+  `notes/weighted-metric.md`, Section 8. (6) Task 6.6: the main measure and the forward degrees for
+  all steps at once. Without an owner: task 3.9; the open points of the pool (`notes/axiom-pool.md`,
+  Section 9), of `drafts/task-births/REPORT.md` and of S9A; the points under "What is left" in the
+  notes of the Checkpoints 6 to 9. An objection of the user to a row of
+  `notes/definitions-settled.md` reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -68,7 +72,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 55 below.
+  of the merge batches 1 to 56 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -890,6 +894,16 @@ Keep this file current: update it whenever the state changes, and push.
   three follow from the others, and each of the other 25 is needed, on hierarchies of models too
   (`timeMetricShort_iff_unique`, `time_needed`, `Trial/Power/RandNeededCountHier.lean`;
   `notes/weighted-metric.md`, Section 6).
+- **Merge batch 56 (26 December, GATE-OK at 03:43 UTC): the complete metric where plays may never
+  end.** Main session: with one axiom more, that the values are the limits of those for plays that
+  are cut after more and more steps, the axioms of plan task 3.12 hold exactly for the metric of the
+  published note also where a situation can recur, for exactly one choice of the six numbers
+  (`endless_iff_unique`, `Trial/Power/Endless*.lean`; `notes/weighted-metric.md`, Section 2). The
+  count is the least solution of its recursion that is at least 1 and may be infinite; where time
+  runs on, the only bounded solution of the note's recursion gives long-term power; one of `m`
+  things of the volume `p₀`, again and again, has a finite count exactly if `ζ ω D > ln m`. Comments
+  in ten files of `Trial/GoalFree/` follow the audit of the night's texts (private
+  `drafts/audit-11/`); no statement changed.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

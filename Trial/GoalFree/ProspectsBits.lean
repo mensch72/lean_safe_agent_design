@@ -16,7 +16,7 @@ prospects, where the chances of all outcomes together may be less than 1.
 * `ProspectShared.half_loss`: the chance 1/2 of coming to nothing costs at least as much as the
   choice between two doors is worth, compared with one door of the same total volume.
 * **`ProspectShared.not_bits`**: so no metric meets the four axioms with the mean in bits, if the
-  choice between two doors is worth anything.
+  choice between two doors is worth more than one door of the same total volume.
 * **`ProspectShared.mean_order`**: the mean after a seen lot is that of the numbers `2^(β X)`, with
   one `β > 0`. (For the note's metric `β = ζ`.) Orders below 0 are excluded as well.
 * **`not_regProspect`**: no metric on prospects meets the five axioms that hold on situations
@@ -266,8 +266,9 @@ theorem ProspectShared.not_bits (hX : ProspectShared X) (hd : X (point 1 2 0) < 
   simp only [id] at this
   linarith
 
-/-- **No metric on prospects meets the five axioms of the regularised empowerment**: those that hold
-on situations exactly for `regKlyubin ζ r` with `ζ ≥ 1` and `r ≥ 0` (`regAxioms_iff`).
+/-- **No metric on prospects meets the five axioms of the regularised version of Klyubin's
+empowerment**: those that hold on situations exactly for `regKlyubin ζ r` with `ζ ≥ 1` and
+`r ≥ 0` (`regAxioms_iff`).
 
 * `X`: the metric (implicit), with `hX`: the four shared axioms
 * `hb`: the mean in bits after a seen lot

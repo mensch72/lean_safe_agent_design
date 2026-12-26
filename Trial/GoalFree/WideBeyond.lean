@@ -7,8 +7,9 @@ import Trial.GoalFree.WideIff
 densities. Here neither of the two conditions can be dropped.
 
 * `topElsewhere ζ r`: the metric on bounded prospects, and infinite power on all others. It meets
-  the five axioms on every class of wide prospects (`topElsewhere_five`), since a construction is
-  bounded exactly if its parts are.
+  the five axioms on every class of wide prospects (`topElsewhere_five`). For one prospect after
+  another, a lot, a choice and a coin are bounded exactly if their parts are; and the axioms on
+  noise and on further plans only ask that a prospect that is not bounded has no less power.
 * `manyOutcomes`: infinitely many outcomes of the volume 1, of which the outcome number `n` comes by
   itself with the chance `2 ^ -n`, for `n = 1, 2, …`. The densities are bounded, the volume is not
   finite, and the power is finite by every metric of the family.

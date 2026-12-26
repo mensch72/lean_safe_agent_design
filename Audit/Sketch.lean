@@ -488,6 +488,16 @@ import Trial.Power.DecisionVerdictsLaw
 import Trial.Power.DecisionVerdictsTwo
 import Trial.Power.Embedding
 import Trial.Power.EmbeddingOcc
+import Trial.Power.EndlessAxioms
+import Trial.Power.EndlessCut
+import Trial.Power.EndlessExample
+import Trial.Power.EndlessIff
+import Trial.Power.EndlessKernels
+import Trial.Power.EndlessLimit
+import Trial.Power.EndlessLow
+import Trial.Power.EndlessMetric
+import Trial.Power.EndlessRec
+import Trial.Power.EndlessValues
 import Trial.Power.I6nI2aNot
 import Trial.Power.IPPointwise
 import Trial.Power.IPPointwiseGen

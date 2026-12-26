@@ -5108,11 +5108,20 @@ it; "all levels rise by the same number" keeps `L_crit` fixed.
 **Which axioms are needed where durations have any law (wave 12, 26 December 2026; plan tasks 3.8
 (h) and 3.12; `notes/goal-free.md`, end of Section 12).** The list for the complete metric on
 hierarchies is counted with (L2) by its clauses: twenty conditions, of which three follow from the
-others, and each of the other seventeen is needed. Of the list with goals (`notes/weighted-metric.md`,
-Section 6), counted in the same way, three of 28 follow, and each of the other 25 is needed. The
-theorems keep the longer lists, which are easier to compare with the ones for sure durations. That a
-larger probability counts more follows because "longer wait" also compares laws with different
-probabilities of arrival; with laws of the same probability only it would not follow.
+others, and each of the other seventeen is needed. Of the list with goals
+(`notes/weighted-metric.md`, Section 6), counted in the same way, three of 28 follow, and each of
+the other 25 is needed. The theorems keep the longer lists, which are easier to compare with the
+ones for sure durations. That a larger probability counts more follows because "longer wait" also
+compares laws with different probabilities of arrival; with laws of the same probability only it
+would not follow.
+
+**Plays that may never end (wave 12, 26 December 2026; plan task 3.12; `notes/weighted-metric.md`,
+Section 2).** Where a situation can recur, the metric is the limit over plays that are cut after
+more and more steps, and this is asked as an axiom of its own; the least solution of the recursion
+for the count and the only bounded solution for long-term power are theorems. Defaults for
+objection: at the cut the count is 1; moves and hand-overs both count as steps; values may be
+infinite; long-term power is asked only where time runs on, a condition on the model alone; the
+behaviour of all agents is part of the model.
 
 **Any number of outcomes, without goals (wave 12, 26 December 2026; plan task 3.8 (h);
 `notes/goal-free.md`, Section 15).** `WideProspect` has a measurable space of outcomes with a
