@@ -6,18 +6,20 @@ import Trial.Rules.VersionsManyCuts
 A play may go on for ever, and infinitely many situations may be possible. The numbers of the metric
 are then computed by applying the note's recursions `n` times (`Trial/Rules/VersionsManyCuts.lean`).
 
-* **`ShrinksBy`**: each move shrinks what comes after it by a factor `q < 1`. For the numbers of
-  goals this means: the weights of the goals that a human can have for the next step add up to at
-  most `q`, whatever the robot does. For `V_L`: the mean discount of each move is at most `q`.
+* **`TimeShrinks`**: the mean discount of each move is at most `q < 1`. So each move shrinks what
+  comes after it in `V_L`.
+* **`ShrinksBy`**: moreover, each move shrinks what comes after it in the numbers of goals by the
+  factor `q`: the weights of the goals that a human can have for the next step add up to at most
+  `q`, whatever the robot does.
 * **`uniform_of_shrinks`**: repeated steps converge uniformly, if each step reads finitely many
   situations and shrinks distances, or else reads situations of lower rank only. The second case is
   that of a hand-over; since hand-overs lower the rank, there are finitely many of them in a row.
-* `ShrinksBy.countPart_le`, `ShrinksBy.lowPart_le`: the steps of the note's recursions are of this
+* `ShrinksBy.countPart_le`, `TimeShrinks.lowPart_le`: the steps of the note's recursions are of this
   kind.
 
 `Trial/Rules/VersionsManyRecurShrink.lean` concludes that the cuts converge.
 
-Definitions: `OpenHier.ShrinksBy`.
+Definitions: `OpenHier.TimeShrinks`, `OpenHier.ShrinksBy`.
 -/
 
 namespace SafeAgents
@@ -99,8 +101,8 @@ variable {H A Ar ι : Type} {St : ι → Type} {N : OpenHier H A Ar ι St}
 
 /-! ### Steps that shrink -/
 
-/-- **Each move shrinks what comes after it by a factor `q < 1`**, and the numbers at the edge are
-bounded.
+/-- **Time goes on in each move**: its mean discount factor is at most `q < 1`. The values of `V_L`
+at the edge are bounded.
 
 * `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
   the models, the states of each model (implicit)
@@ -108,21 +110,32 @@ bounded.
 * `q`, `B`: the factor and the bound
 
 The result is a proposition. -/
-structure ShrinksBy (N : OpenHier H A Ar ι St) (q B : ℝ) : Prop where
+structure TimeShrinks (N : OpenHier H A Ar ι St) (q B : ℝ) : Prop where
   /-- the factor is not negative -/
   nonneg : 0 ≤ q
   /-- the factor is less than 1 -/
   lt_one : q < 1
-  /-- the weights of the goals that a human can have for the next step add up to at most `q` -/
-  goals : ∀ p, N.Laws p → ∀ h (ix : Σ i, St i) (up : Sit ι St), N.Moves (ix :: up) →
-    ∑ y ∈ (N.base.model ix.1).ways h ix.2, N.wayTerm p h ix up y ≤ q
   /-- the mean discount factor of each move is at most `q` -/
   time : ∀ (ix : Σ i, St i) (up : Sit ι St), N.Moves (ix :: up) → ∀ a ∈ N.base.menuAt (ix :: up),
     Meas.expect ((N.base.model ix.1).moveLawOf ix.2 a) (fun m => expFactor N.par.ωr m.1) ≤ q
-  /-- the numbers of goals at the edge are at most `B` -/
-  edge : ∀ h s, N.edgeV h s ≤ B
   /-- the values of `V_L` at the edge are at most `B` -/
   edgeL : ∀ s, N.edgeVL s ≤ B
+
+/-- **Each move shrinks what comes after it by a factor `q < 1`**, in `V_L` and in the numbers of
+goals; and the numbers at the edge are bounded.
+
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`: the data
+* `q`, `B`: the factor and the bound
+
+The result is a proposition. -/
+structure ShrinksBy (N : OpenHier H A Ar ι St) (q B : ℝ) : Prop extends N.TimeShrinks q B where
+  /-- the weights of the goals that a human can have for the next step add up to at most `q` -/
+  goals : ∀ p, N.Laws p → ∀ h (ix : Σ i, St i) (up : Sit ι St), N.Moves (ix :: up) →
+    ∑ y ∈ (N.base.model ix.1).ways h ix.2, N.wayTerm p h ix up y ≤ q
+  /-- the numbers of goals at the edge are at most `B` -/
+  edge : ∀ h s, N.edgeV h s ≤ B
 
 /-- The size of a mean is at most the mean of the sizes.
 
@@ -190,12 +203,12 @@ theorem ShrinksBy.countPart_le {q B : ℝ} (h : N.ShrinksBy q B) (hH : N.base.Ha
 
 * `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
   the models, the states of each model (implicit)
-* `N`, `q`, `B`, `h`: the data, whose moves shrink what comes after them (the first three implicit)
+* `N`, `q`, `B`, `h`: the data, whose moves take time (the first three implicit)
 * `hH`, `hS`: hand-overs lower the rank, and the data are sound
 * `s`: the situation
 
 The result: a finite set of situations and a factor, the same for all policies. -/
-theorem ShrinksBy.lowPart_le {q B : ℝ} (h : N.ShrinksBy q B) (hH : N.base.HandLaw)
+theorem TimeShrinks.lowPart_le {q B : ℝ} (h : N.TimeShrinks q B) (hH : N.base.HandLaw)
     (hS : N.Sound) (s : Sit ι St) : ∃ (D : Finset (Sit ι St)) (r : ℝ),
       (r = q ∨ r = 1 ∧ ∀ s' ∈ D, N.base.rank s' < N.base.rank s) ∧ ∀ p, N.Laws p → ∀ g e, 0 ≤ e →
         (∀ s' ∈ D, |g s'| ≤ e) → |N.lowPart p g s| ≤ r * e := by

@@ -5332,9 +5332,12 @@ user's choice among the candidates. Until then a formula appears here only as a 
   infinite, and long-term power is asked where time runs on. The note's rule for the robot where
   situations recur: some policy is consistent with it, and there may be several (`steady_exists`,
   `EndlessExample.steady_iff`, `Rules/EndlessRule*.lean` in `SafeAgents/` and `Trial/`; the note,
-  Section 7.1). Left: landings with infinitely many values, and models that are uncertain among
-  several. Weaker versions of single axioms and what they leave: `Trial/Power/Versions*.lean`,
-  `Trial/GoalFree/Versions*.lean`.
+  Section 7.1). With infinitely many situations some policy is consistent if the numbers of goals
+  grow slowly, or if `ζ < 1` and they have a ceiling (`OpenHier.steady_slow`, `.steady_ceiling`);
+  for every `ζ ≥ 1` there is a world with a ceiling and no consistent policy
+  (`OpenHier.Garden.ceiling_not_enough`, `Trial/Rules/VersionsMany*.lean`). Left: landings with
+  infinitely many values, and models that are uncertain among several. Weaker versions of single
+  axioms and what they leave: `Trial/Power/Versions*.lean`, `Trial/GoalFree/Versions*.lean`.
 - 3.13 The pool of candidate axioms (added 25 December 2026, on the user's question; ruling 120).
   Further axioms from the literature on social choice, on time and risk, on freedom of choice and on
   information, stated in Lean (those that add up over humans for players that stand for several

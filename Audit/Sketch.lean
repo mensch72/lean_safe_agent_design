@@ -750,12 +750,17 @@ import Trial.Rules.VersionsHint
 import Trial.Rules.VersionsHintExample
 import Trial.Rules.VersionsLuce
 import Trial.Rules.VersionsLuceForm
+import Trial.Rules.VersionsManyCeiling
 import Trial.Rules.VersionsManyCuts
+import Trial.Rules.VersionsManyGarden
+import Trial.Rules.VersionsManyGardenNumbers
 import Trial.Rules.VersionsManyMenus
 import Trial.Rules.VersionsManyRecur
 import Trial.Rules.VersionsManyRecurLine
 import Trial.Rules.VersionsManyRecurShrink
+import Trial.Rules.VersionsManySlow
 import Trial.Rules.VersionsManySteps
+import Trial.Rules.VersionsManyWorld
 import Trial.Rules.VersionsPlans
 import Trial.Rules.VersionsPlansBook
 import Trial.Rules.VersionsPlansRepeat

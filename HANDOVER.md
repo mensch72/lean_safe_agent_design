@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 21:39 UTC)
+## Resume here (26 December 2026, 21:47 UTC)
 
-- **State.** `main` is at merge batch 80 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 81 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -18,22 +18,15 @@ step, is in `HISTORY.md`.
   definitions mean and what else could be meant.
 - **Running**: no helper. The reports of the third round are in the private folders
   `drafts/task-versions-d/` to `task-versions-g/`. The generated files and the private site "What
-  the definitions say" are those of batch 80 (1,493 modules, 28,828 declarations; no argument
-  without an explanation). The main session works on the first open statement below. The user got a
-  complete message at 19:35 UTC. The user's ruling 123 (26 December): "only ask me decisions that
-  cause lock ins. remember, we don't settle on any candidates, just characterize them and might
-  recommend some in papers".
-- **Next, in this order.** (1) The three open statements of `notes/readings.md`: whether some policy
-  fits where infinitely many situations recur without uniform convergence (answered in Lean, not yet
-  merged, batch 81: some policy fits if the numbers of goals grow at most linearly with the number
-  of moves, `Trial/Rules/VersionsManySlow.lean`; and, if `ζ < 1`, whenever there is a bound on them
-  that no policy raises, `VersionsManyCeiling.lean`; for every `ζ ≥ 1` such a bound is not enough,
-  `VersionsManyGarden*.lean`; the example is a world with one human and a robot from which all data
-  are read off, `VersionsManyWorld.lean`; still to do: registers, notes, gate); goals that are only
-  partly alike; the capacities of all orders as the metrics that are left with any scale after a
-  seen lot (on paper, not in Lean). (2) The private paper draft (93 pages): which passages move to
-  an appendix. (3) The open points of `notes/proposed-rule.md`, Section 10, and of
-  `notes/weighted-metric.md`, Section 8.
+  the definitions say" are those of batch 80. The user got a complete message at 19:35 UTC. The
+  user's ruling 123 (26 December): "only ask me decisions that cause lock ins. remember, we don't
+  settle on any candidates, just characterize them and might recommend some in papers".
+- **Next, in this order.** (1) The generated files after batch 81 (`tools/browser/build.py`,
+  `tools/map/map.py`, `scripts/check_argdocs.py --counts`). (2) The two open statements of
+  `notes/readings.md`: goals that are only partly alike; the capacities of all orders as the metrics
+  that are left with any scale after a seen lot (on paper, not in Lean). (3) The private paper draft
+  (93 pages): a short passage on plays without end, and which passages move to an appendix. (4) The
+  open points of `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -63,7 +56,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 80 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 81 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -140,6 +133,21 @@ step, is in `HISTORY.md`.
   beliefs, assistance games, coarse models, continuous actions; the results are in eleven notes, in
   passages of 26 December. In `notes/readings.md` 144 of 170 entries now have their other version in
   Lean and 13 a part of it; 3 statements are open (39 before). Every argument is explained.
+- **Merge batch 81 (26 December, GATE-OK at 21:47 UTC): when some policy fits the note's rule
+  although plays may go on for ever and infinitely many situations are possible.** Each move takes
+  time in all of this. (1) *Some policy fits if the numbers of goals grow slowly*: at most `C_k`
+  after `k` moves, whatever the robot does, with `∑ 1/C_k = ∞`; for example at most linearly
+  (`OpenHier.steady_slow`, `Trial/Rules/VersionsManySlow.lean`). (2) *If `ζ < 1`, a ceiling is
+  enough*: a number for each situation that no step of the recursion raises, whatever the robot does
+  (`OpenHier.steady_ceiling`, `VersionsManyCeiling.lean`). (3) *For every `ζ ≥ 1` and `ω_H ≥ 0` a
+  ceiling is not enough* (`OpenHier.Garden.ceiling_not_enough`, `VersionsManyGarden.lean`,
+  `VersionsManyGardenNumbers.lean`): there is a world with one human and a robot in which no policy
+  fits. The robot always leaves it to a later stretch of an endless road to open the gardens beside
+  it, and later never comes. Nobody can be in the same place twice there. (4) New and of use
+  elsewhere: a world with one human and a robot from which all data of the rule are read off
+  (`OneHumanWorld`, `VersionsManyWorld.lean`). This answers one of the three open statements of
+  `notes/readings.md` (145 of 170 entries have their other version in Lean, 12 a part of it; 2
+  statements are open); `notes/weighted-metric.md`, Section 7.1.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

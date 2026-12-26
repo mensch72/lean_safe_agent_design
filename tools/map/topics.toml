@@ -235,8 +235,8 @@ name = "The note's rule and the proposed rule where situations recur"
 notes = ["weighted-metric"]
 ask = "Does some behaviour fit its own consequences where a play may never end, and is it the only one?"
 main = ["SafeAgents.OpenHier.steady_exists"]
-also = ["SafeAgents.HierProposal.fits_exists", "SafeAgents.HierProposal.three_fit", "SafeAgents.OpenHier.steady_everywhere"]
-order = "`EndlessRule`, `EndlessRuleExists`, `EndlessRuleOne` (when there is exactly one), `EndlessRuleThree` (when there may be three). `VersionsMany…`: infinitely many situations that recur."
+also = ["SafeAgents.HierProposal.fits_exists", "SafeAgents.HierProposal.three_fit", "SafeAgents.OpenHier.steady_everywhere", "SafeAgents.OpenHier.steady_slow", "SafeAgents.OpenHier.steady_ceiling", "SafeAgents.OpenHier.Garden.ceiling_not_enough"]
+order = "`EndlessRule`, `EndlessRuleExists`, `EndlessRuleOne` (when there is exactly one), `EndlessRuleThree` (when there may be three). `VersionsMany…`: infinitely many situations: when some policy fits (`VersionsManySlow`, `VersionsManyCeiling`), and a world where none does (`VersionsManyWorld`, `VersionsManyGarden`)."
 modules = ["Rules/Endless*", "Rules/VersionsEndless*", "Rules/VersionsStay*", "Rules/VersionsSoft", "Rules/VersionsMany*"]
 
 [[topic]]

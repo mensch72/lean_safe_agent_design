@@ -10,7 +10,8 @@ numbers of the metric are uniform limits of cuts (`Trial/Rules/VersionsManyRecur
 is proved from a condition on single moves: each shrinks what comes after it by a factor `q < 1`
 (`ShrinksBy`, `Trial/Rules/VersionsManySteps.lean`).
 
-* **`ShrinksBy.cuts_settle`**: the cuts converge uniformly.
+* `TimeShrinks.low_settles`: where time goes on in each move, the cuts of `V_L` converge uniformly.
+* **`ShrinksBy.cuts_settle`**: all cuts converge uniformly.
 * **`ShrinksBy.steady_forever`**: so some policy is consistent with the note's rule in all
   situations, however many there are. The numbers that belong to it are the limits of the cuts
   (`countForever`, `lowForever`).
@@ -98,22 +99,21 @@ theorem powerOf_le [Fintype H] (hS : N.Sound) (hx : 0 < N.par.ξ) (he : 0 < N.pa
 * `[Fintype H]`: there are finitely many players
 * `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
   the models, the states of each model (implicit)
-* `N`, `q`, `B`, `h`: the data, whose moves shrink what comes after them (the first three implicit)
+* `N`, `hS`: the data, which are sound (the first implicit)
 * `C`, `hB`, `hC`, `h0`: the bound; it is large enough (the first implicit)
 * `M`, `V`, `hM`: a bound of the present part, for given numbers of goals (the first two implicit)
-* `hS`: the data are sound
 * `p`, `hp`: a policy (the first implicit)
 * `n`, `s`: the number of steps and the situation
 
 The result is an inequality. -/
-theorem ShrinksBy.lowWithin_le [Fintype H] {q B C M : ℝ} (h : N.ShrinksBy q B) (hS : N.Sound)
-    (hB : B ≤ C) (hC : M / N.par.ωr ≤ C) (h0 : 0 ≤ C) {V : H → Sit ι St → ℝ}
+theorem lowWithin_le [Fintype H] {C M : ℝ} (hS : N.Sound) (hB : ∀ s, N.edgeVL s ≤ C)
+    (hC : M / N.par.ωr ≤ C) (h0 : 0 ≤ C) {V : H → Sit ι St → ℝ}
     (hM : ∀ s, (2 : ℝ) ^ (-(N.par.η * N.powerOf V s)) ≤ M) {p : Sit ι St → Ar → ℝ}
     (hp : N.Laws p) : ∀ n s, N.lowWithin p V n s ≤ C
   | 0, _ => h0
   | n + 1, s => by
     show N.lowGiven p V s + N.lowPart p (N.lowWithin p V n) s ≤ C
-    have ih := h.lowWithin_le hS hB hC h0 hM hp n
+    have ih := lowWithin_le hS hB hC h0 hM hp n
     cases hμ : N.base.hand s with
     | some μ =>
       unfold lowGiven lowPart
@@ -128,7 +128,7 @@ theorem ShrinksBy.lowWithin_le [Fintype H] {q B C M : ℝ} (h : N.ShrinksBy q B)
         unfold lowGiven lowPart
         rw [hμ]
         simp only [he, ite_true, add_zero]
-        exact (h.edgeL s).trans hB
+        exact hB s
       | false =>
         match s, hμ, he with
         | [], _, he => exact absurd he (by simp [atEdge])
@@ -192,6 +192,48 @@ The result is a number; it means something if the cuts converge. -/
 noncomputable def lowForever [Fintype H] (N : OpenHier H A Ar ι St) (p : Sit ι St → Ar → ℝ)
     (s : Sit ι St) : ℝ := limUnder atTop fun n => N.lowWithin p (N.countForever p) n s
 
+/-- **Where time goes on in each move, the cuts of `V_L` converge uniformly in the policy**, for
+any numbers of goals.
+
+* `[Fintype H]`: there are finitely many players
+* `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
+  the models, the states of each model (implicit)
+* `N`, `q`, `B`, `h`: the data, whose moves take time (the first three implicit)
+* `hH`, `hS`: hand-overs lower the rank, and the data are sound
+* `hx`, `he`: `ξ` and `η` are positive
+* `V`, `hV`: numbers of goals for each policy, which are at least 1 (the first implicit)
+* `s`: the situation
+
+The result is uniform convergence. -/
+theorem TimeShrinks.low_settles [Fintype H] {q B : ℝ} (h : N.TimeShrinks q B)
+    (hH : N.base.HandLaw) (hS : N.Sound) (hx : 0 < N.par.ξ) (he : 0 < N.par.η)
+    {V : (Sit ι St → Ar → ℝ) → H → Sit ι St → ℝ} (hV : ∀ p, N.Laws p → ∀ k s, 1 ≤ V p k s)
+    (s : Sit ι St) : TendstoUniformlyOn (fun n p => N.lowWithin p (V p) n s)
+      (fun p => limUnder atTop fun n => N.lowWithin p (V p) n s) atTop {p | N.Laws p} := by
+  obtain ⟨M, hM0, hM⟩ := powerOf_le hS hx he
+  have hC : 0 ≤ max B (M / N.par.ωr) := le_max_of_le_right (div_pos hM0 hS.rate).le
+  have hl : UniformCauchySeqOn (fun n p => N.lowWithin p (V p) n s) atTop {p | N.Laws p} := by
+    refine uniform_of_shrinks (rank := N.base.rank) (c := fun n p s => N.lowWithin p (V p) n s)
+      h.nonneg h.lt_one hC (fun n p hp s => ?_) (fun s => ?_) s
+    · rw [abs_of_nonneg (lowWithin_nonneg hS hp _ n s)]
+      exact lowWithin_le hS (fun s => (h.edgeL s).trans (le_max_left _ _)) (le_max_right _ _) hC
+        (hM _ (hV p hp)) hp n s
+    · obtain ⟨D, r, hr, hD⟩ := h.lowPart_le hH hS s
+      refine ⟨D, r, hr, fun p hp m n e h0 hg => ?_⟩
+      have := hD p hp (fun s => -1 * N.lowWithin p (V p) n s + N.lowWithin p (V p) m s) e h0
+        fun s' hs' => by
+          rw [show -1 * N.lowWithin p (V p) n s' + N.lowWithin p (V p) m s' =
+            N.lowWithin p (V p) m s' - N.lowWithin p (V p) n s' by ring]
+          exact hg s' hs'
+      rw [lowPart_lin] at this
+      rwa [show N.lowWithin p (V p) (m + 1) s - N.lowWithin p (V p) (n + 1) s =
+        -1 * N.lowPart p (fun s => N.lowWithin p (V p) n s) s +
+          N.lowPart p (fun s => N.lowWithin p (V p) m s) s by
+        show (N.lowGiven p _ s + N.lowPart p (N.lowWithin p _ m) s) -
+          (N.lowGiven p _ s + N.lowPart p (N.lowWithin p _ n) s) = _
+        ring]
+  exact hl.tendstoUniformlyOn_of_tendsto fun p hp => CauchySeq.tendsto_limUnder (hl.cauchySeq hp)
+
 /-- **Where each move shrinks what comes after it, the cuts converge uniformly in the policy.**
 
 * `[Fintype H]`: there are finitely many players
@@ -241,33 +283,7 @@ theorem ShrinksBy.cuts_settle [Fintype H] {q B : ℝ} (h : N.ShrinksBy q B) (hH 
         ring]
   have hV : ∀ p, N.Laws p → ∀ k s, 1 ≤ N.countForever p k s := fun p hp k s =>
     ge_of_tendsto' ((lim (hc k s)).tendsto_at hp) fun n => one_le_countWithin hS hp k n s
-  -- the values of `V_L`
-  obtain ⟨M, hM0, hM⟩ := powerOf_le hS hx he
-  have hC : 0 ≤ max B (M / N.par.ωr) := le_max_of_le_right (div_pos hM0 hS.rate).le
-  have hl : ∀ s, UniformCauchySeqOn (fun n p => N.lowWithin p (N.countForever p) n s) atTop
-      {p | N.Laws p} := by
-    refine uniform_of_shrinks (rank := N.base.rank)
-      (c := fun n p s => N.lowWithin p (N.countForever p) n s)
-      h.nonneg h.lt_one hC (fun n p hp s => ?_) fun s => ?_
-    · rw [abs_of_nonneg (lowWithin_nonneg hS hp _ n s)]
-      exact h.lowWithin_le hS (le_max_left _ _) (le_max_right _ _) hC (hM _ (hV p hp)) hp n s
-    · obtain ⟨D, r, hr, hD⟩ := h.lowPart_le hH hS s
-      refine ⟨D, r, hr, fun p hp m n e h0 hg => ?_⟩
-      have := hD p hp (fun s => -1 * N.lowWithin p (N.countForever p) n s +
-        N.lowWithin p (N.countForever p) m s) e h0 fun s' hs' => by
-          rw [show -1 * N.lowWithin p (N.countForever p) n s' +
-              N.lowWithin p (N.countForever p) m s' =
-            N.lowWithin p (N.countForever p) m s' - N.lowWithin p (N.countForever p) n s' by ring]
-          exact hg s' hs'
-      rw [lowPart_lin] at this
-      rwa [show N.lowWithin p (N.countForever p) (m + 1) s -
-          N.lowWithin p (N.countForever p) (n + 1) s =
-        -1 * N.lowPart p (fun s => N.lowWithin p (N.countForever p) n s) s +
-          N.lowPart p (fun s => N.lowWithin p (N.countForever p) m s) s by
-        show (N.lowGiven p _ s + N.lowPart p (N.lowWithin p _ m) s) -
-          (N.lowGiven p _ s + N.lowPart p (N.lowWithin p _ n) s) = _
-        ring]
-  exact ⟨fun k s => lim (hc k s), fun s => lim (hl s)⟩
+  exact ⟨fun k s => lim (hc k s), h.low_settles hH hS hx he hV⟩
 
 /-- **Where each move shrinks what comes after it, some policy is consistent with the note's rule in
 all situations**, however many there are and however often they recur.

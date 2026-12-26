@@ -702,17 +702,48 @@ with positive probability, or else it leads to situations of lower rank only (`.
   help. The more likely the robot is to help, the greater is their power in the room, and the more
   reason the robot has to stay and help; so a habit of helping keeps itself up, and so does a habit
   of leaving. With `β = η` three policies are consistent there (`EndlessHelp.three`);
-* infinitely many situations may recur, too (`Trial/Rules/VersionsMany*.lean`). Some policy is
-  consistent if the numbers of the plays that are cut after `n` moves converge uniformly in the
-  policy (`OpenHier.Settles`, `.steady_everywhere`), and if time goes on. They do if each move
-  shrinks what comes after it by a factor `q < 1` and the numbers at the edge are bounded
-  (`OpenHier.ShrinksBy.steady_forever`), for example on a line of infinitely many places
-  (`OpenHier.EndlessLine.line_fits`). Without uniform convergence this is open.
+* infinitely many situations may be possible, too (`Trial/Rules/VersionsMany*.lean`). Let time go
+  on: the mean discount factor of each move is at most some `q < 1`, and the values of `V_L` at the
+  edge are bounded (`OpenHier.TimeShrinks`). Then some policy is consistent if the numbers `V_h` of
+  the plays that are cut after `n` moves converge uniformly in the policy (`.steady_of_counts`).
+  They do in three cases:
+  * each move shrinks what comes after it by a factor `q < 1` in `V_h`, too, and the numbers of
+    goals at the edge are bounded (`.ShrinksBy.steady_forever`), for example on a line of infinitely
+    many places (`.EndlessLine.line_fits`);
+  * `k` moves away the numbers `V_h` are at most `C_k`, whatever the robot does, and `∑ 1/C_k = ∞`
+    (`.steady_slow`): for example if they are bounded (`.steady_bounded`), or if they grow at most
+    linearly with the number of moves. The reason: in each situation the goal to be where one is
+    counts 1. So of a number that is at most `C` at most the share `1 − 1/C` can come from goals
+    that need a further move;
+  * `ζ < 1`, and `V_h` has a ceiling: a number for each situation that no step of the recursion
+    raises, whatever the robot does (`.Ceiling`, `.steady_ceiling`). The reason is luck. If the cuts
+    did not converge uniformly, there would be some `ε > 0` and, for each `K`, `K` policies under
+    which people collect at least `ε` each, in windows of time that do not overlap. A robot that
+    draws one of them by lot would give people at least `K · K^(−ζ) · ε`, and for `ζ < 1` this has
+    no bound;
+* for every `ζ ≥ 1` a ceiling is not enough (`OpenHier.Garden.ceiling_not_enough`,
+  `Trial/Rules/VersionsManyGarden.lean`): for all such numbers of the metric and the rule, with
+  `ω_H ≥ 0` and `ξ`, `η`, `β`, `p₀` and `ω_r` positive, there is a world with one human and a robot
+  in which each move takes one unit of time and the numbers `V_h` have a ceiling, and **no** policy
+  is consistent. All data of the rule are read off from the world (`OneHumanWorld`), except for the
+  number of goals and the value of `V_L` where play ends; these are given, as in the published note.
+  A road goes on without end, and at each gate the robot may open a garden. This is good for those
+  who want to go into the garden, but it lowers the chance to get on along the road. The places
+  beside the road are such that the rule opens a garden with chance at least 1/2 if the prospects on
+  the road are poor, and hardly ever if they are good; and the level at which this changes rises
+  slowly from one stretch of the road to the next, measured by all that the gardens of a stretch
+  have to offer. Suppose that a policy is consistent. Before each stretch the prospects are good,
+  for if they were poor, the robot would open the gardens of this stretch. So on the stretch before
+  it hardly opens any. This holds for every stretch. So hardly any garden is ever opened, and far
+  out on the road the prospects are poor, a contradiction. The robot always leaves it to later, and
+  later never comes. Nobody can be in the same place twice in this world (`.stage_lt`). So the cause
+  is that plays have no end, not that situations recur.
 
-So where situations recur the note's rule may need one more sentence that tells which consistent
-policy is meant, and cutting the plays off later and later does not always single one out. Open:
-whether `steady_exactly_one` holds when moves from a situation take different times. Section 8 of
-`notes/proposed-rule.md` has the same questions for the rule there.
+So where plays may go on for ever the note's rule may need one more sentence that tells which
+consistent policy is meant, and cutting the plays off later and later does not always single one
+out. With infinitely many situations there may be none at all. Open: whether `steady_exactly_one`
+holds when moves from a situation take different times. Section 8 of `notes/proposed-rule.md` has
+the same questions for the rule there.
 
 ## 8. What is open
 
@@ -721,10 +752,8 @@ whether `steady_exactly_one` holds when moves from a situation take different ti
   are needed is settled where every play ends (Section 6); whether each of them is still needed if
   the limits of cut plays are asked as well is open, since a rival formula need not have such
   limits.
-* Where situations recur: which of several consistent policies the robot's rule is to mean (Section
-  7.1).
-* Where infinitely many situations recur and the cut plays do not converge uniformly: whether some
-  policy is consistent (Section 7.1).
+* Where plays may go on for ever: which of several consistent policies the robot's rule is to mean,
+  and what the robot is to do where there is none (Section 7.1).
 * Goals that are only partly alike: which axioms on the count hold; and how to share a term among
   features if a goal is read as a whole path (Section 3).
 * Births and deaths, beyond Section 6: at one moment and over time, lists of axioms leave exactly

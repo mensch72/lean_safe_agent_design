@@ -13,10 +13,10 @@ How to read an entry:
 * The first paragraph says what the definition says. “Lean has proved” means a theorem, not an
   assumption.
 * *Could also be meant* names another version.
-* *In Lean* says where that version is or what is known about it (144 entries); *in Lean, in part*,
-  that only a part or a special case is there (13); *not in Lean*, that it is missing (2). The other
+* *In Lean* says where that version is or what is known about it (145 entries); *in Lean, in part*,
+  that only a part or a special case is there (12); *not in Lean*, that it is missing (2). The other
   11 entries have a remark or nothing.
-* *Open* (3 entries) names a statement or an example that is **not in Lean**: what one would expect,
+* *Open* (2 entries) names a statement or an example that is **not in Lean**: what one would expect,
   or what would be worth knowing. Such statements are checked by hand at best.
 * *Definitions* are the Lean names, without the prefix `SafeAgents.`, with their files. Fields and
   instances without a name of their own are left out.
@@ -1235,14 +1235,20 @@ what people aim at lead out of a finite set of situations. The policy is a law o
 of them.
 
 * *Could also be meant:* Infinitely many situations.
-* *In Lean, in part:* Where every play ends there may be infinitely many situations, with exactly
-  one fitting policy. Where infinitely many recur, some policy fits if the metric cut after n steps
-  converges uniformly in the policy, for instance if each move shrinks what comes after it by a
-  factor below 1. `OpenHier.consistent_exactly_one` (`SafeAgents/Rules/HierRule.lean`);
-  `OpenHier.steady_exists` (`SafeAgents/Rules/EndlessRuleExists.lean`); `OpenHier.steady_everywhere`
+* *In Lean:* Where every play ends there may be infinitely many situations, with exactly one fitting
+  policy. Where plays may go on for ever and infinitely many situations are possible, some policy
+  fits if each move takes time and the metric cut after n steps converges uniformly in the policy:
+  for instance if each move shrinks what comes after it by a factor below 1, if the numbers of goals
+  grow at most linearly with the number of moves, or if ζ < 1 and these numbers have a ceiling that
+  no step of the recursion raises. For every ζ ≥ 1 such a ceiling is not enough: there is a world
+  with one human and a robot in which no policy fits. `OpenHier.consistent_exactly_one`
+  (`SafeAgents/Rules/HierRule.lean`); `OpenHier.steady_exists`
+  (`SafeAgents/Rules/EndlessRuleExists.lean`); `OpenHier.steady_everywhere`
   (`Trial/Rules/VersionsManyRecur.lean`); `OpenHier.ShrinksBy.steady_forever`
-  (`Trial/Rules/VersionsManyRecurShrink.lean`).
-* *Open:* Whether some policy fits without this.
+  (`Trial/Rules/VersionsManyRecurShrink.lean`); `OpenHier.steady_slow`
+  (`Trial/Rules/VersionsManySlow.lean`); `OpenHier.steady_ceiling`
+  (`Trial/Rules/VersionsManyCeiling.lean`); `OpenHier.Garden.ceiling_not_enough`
+  (`Trial/Rules/VersionsManyGarden.lean`).
 * *Definitions:* `OpenHier.StaysIn`, `OpenHier.LawsIn` (`SafeAgents/Rules/EndlessRule.lean`);
   `Constrained.lawsOn` (`SafeAgents/Rules/ConstrainedFamily.lean`); `OpenHier.Sound`
   (`SafeAgents/Rules/HierOwn.lean`).

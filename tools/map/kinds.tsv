@@ -808,12 +808,17 @@ Trial/Rules/VersionsHint	version		what a free hint does to the assistance part
 Trial/Rules/VersionsHintExample	example		the mean over the belief and the most likely type
 Trial/Rules/VersionsLuce	version		Luce's axioms without "every action keeps a chance": definitions
 Trial/Rules/VersionsLuceForm	version		the same: exactly the rules that use the best class present
+Trial/Rules/VersionsManyCeiling	version		some policy fits if the exponent is less than 1 and the numbers of goals have a ceiling
 Trial/Rules/VersionsManyCuts	tools		the metric cut after n steps is continuous in the policy
+Trial/Rules/VersionsManyGarden	example		a world for every exponent of at least 1: the numbers of goals have a ceiling, and no policy fits
+Trial/Rules/VersionsManyGardenNumbers	tools		the sequences of numbers behind VersionsManyGarden
 Trial/Rules/VersionsManyMenus	tools		a behaviour that fits on infinitely many finite menus
 Trial/Rules/VersionsManyRecur	version		some policy fits where infinitely many situations recur, if the cuts converge uniformly
 Trial/Rules/VersionsManyRecurLine	example		the integers as places; every situation recurs
 Trial/Rules/VersionsManyRecurShrink	version		VersionsManyRecur if each move shrinks what comes after it
+Trial/Rules/VersionsManySlow	version		some policy fits if the numbers of goals grow slowly
 Trial/Rules/VersionsManySteps	tools		one step shrinks differences by a factor
+Trial/Rules/VersionsManyWorld	tools		a world with one human and a robot, and the data of the rule that are read off from it
 Trial/Rules/VersionsPlans	version		the note's rule for a robot that chooses plans
 Trial/Rules/VersionsPlansBook	tools		the hierarchy in which the robot chooses plans that bind it
 Trial/Rules/VersionsPlansRepeat	version		plans that repeat an action; also: plans of one move give back the former rule

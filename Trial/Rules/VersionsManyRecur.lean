@@ -13,8 +13,10 @@ numbers of the metric must then hardly depend on what the robot does far away.
 * **`steady_everywhere`**: then some policy is consistent with the note's rule in all situations, if
   time goes on. The numbers are the limits of the cuts.
 
-`Trial/Rules/VersionsManyRecurShrink.lean` has a condition under which the cuts converge uniformly,
-`Trial/Rules/VersionsManyRecurLine.lean` an example with infinitely many situations that recur.
+`Trial/Rules/VersionsManyRecurShrink.lean`, `VersionsManySlow.lean` and `VersionsManyCeiling.lean`
+have conditions under which the cuts converge uniformly. `Trial/Rules/VersionsManyRecurLine.lean` is
+an example with infinitely many situations that recur, and `VersionsManyGarden.lean` a world in
+which no policy fits.
 
 Definitions: `OpenHier.Settles`, `OpenHier.onMoves`.
 -/
