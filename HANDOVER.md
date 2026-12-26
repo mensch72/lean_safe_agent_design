@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 19:25 UTC)
+## Resume here (26 December 2026, 19:35 UTC)
 
 - **State.** `main` is at merge batch 80 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,18 +17,19 @@ step, is in `HISTORY.md`.
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
 - **Running**: no helper. The reports of the third round are in the private folders
-  `drafts/task-versions-d/` to `task-versions-g/`. The generated files are those of batch 80 (1,493
-  modules, 28,828 declarations; no argument without an explanation). The main session rebuilds the
-  private site, then goes on with the private paper and the open statements. The user's ruling 123
-  (26 December): "only ask me decisions that cause lock ins. remember, we don't settle on any
-  candidates, just characterize them and might recommend some in papers".
-- **Next, in this order.** (1) The private site with the texts of `notes/readings.md`, state of
-  batch 80. (2) The private paper draft (93 pages): which passages move to an appendix. (3) The
-  three open statements of `notes/readings.md`: goals that are only partly alike; the capacities of
-  all orders as the metrics that are left with any scale after a seen lot (on paper, not in Lean);
-  whether some policy fits where infinitely many situations recur without uniform convergence (the
-  main session has a counterexample on paper, to be written down in Lean). (4) The open points of
-  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
+  `drafts/task-versions-d/` to `task-versions-g/`. The generated files and the private site "What
+  the definitions say" are those of batch 80 (1,493 modules, 28,828 declarations; no argument
+  without an explanation). The main session works on the first open statement below. The user got a
+  complete message at 19:35 UTC. The user's ruling 123 (26 December): "only ask me decisions that
+  cause lock ins. remember, we don't settle on any candidates, just characterize them and might
+  recommend some in papers".
+- **Next, in this order.** (1) The three open statements of `notes/readings.md`: whether some policy
+  fits where infinitely many situations recur without uniform convergence (idea for a
+  counterexample: the robot leaves if and only if it will never leave later; being worked out);
+  goals that are only partly alike; the capacities of all orders as the metrics that are left with
+  any scale after a seen lot (on paper, not in Lean). (2) The private paper draft (93 pages): which
+  passages move to an appendix. (3) The open points of `notes/proposed-rule.md`, Section 10, and of
+  `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
