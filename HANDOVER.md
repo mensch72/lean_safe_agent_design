@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 17:32 UTC)
+## Resume here (26 December 2026, 17:46 UTC)
 
 - **State.** `main` is at merge batch 79 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -41,14 +41,14 @@ step, is in `HISTORY.md`.
   **follows** from the other five axioms of the list for the metrics of order β on prospects
   (`notes/goal-free.md`, Section 18, asks this). An earlier version of this entry said the opposite;
   the metric named there breaks the axiom "one after the other", because the second plan may depend
-  on the first outcome. Proof on paper, Lean to be written in `Trial/GoalFree/` (files
-  `ProspectsFive*.lean`): (a) a lot of equal prospects is a sure outcome followed by the prospect,
-  so it is worth what the prospect is worth; (b) a lot with `L` results is worth the mean of order β
-  up to a factor `L^(βχ)`, from "more plans" and "options add"; (c) for `n` copies in a row the
-  number of results grows only like a power of `n`, so the existing proof of uniqueness
-  (`SafeAgents/GoalFree/Mean*.lean`) goes through with (b) in the place of the exact mean; (d) the
-  axiom on seen lots then holds because the formula has it. (5) The open points of
-  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
+  on the first outcome. Lean in work, in new files only: `Trial/GoalFree/NoLotsBasics.lean` (the
+  list `NoLotAxioms` and one general comparison of two prospects) and `NoLotsNumbers.lean` (single
+  outcomes, choices between outcomes) compile. To come: (a) a bound from above from one lot of equal
+  prospects (a random assignment of outcomes to `N` rooms), (b) a bound from below from another one
+  (a random code book), both up to a constant factor, (c) `n` copies in a row, which remove the
+  factors, (d) from fixed times to all prospects. The axiom on seen lots then holds because the
+  formula has it. (5) The open points of `notes/proposed-rule.md`, Section 10, and of
+  `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
