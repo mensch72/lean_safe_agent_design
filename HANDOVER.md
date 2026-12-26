@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 23:16 UTC)
+## Resume here (26 December 2026, 23:19 UTC)
 
 - **State.** `main` is at merge batch 83 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,20 +16,23 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: no helper. The reports of the third round are in the private folders
-  `drafts/task-versions-d/` to `task-versions-g/`. The generated files are those of batch 82 (1,499
-  modules, 29,060 declarations; no argument without an explanation), the private site "What the
-  definitions say" is that of batch 80. The user got a complete message at 19:35 UTC. The user's
-  ruling 123 (26 December): "only ask me decisions that cause lock ins. remember, we don't settle on
-  any candidates, just characterize them and might recommend some in papers".
-- **Next, in this order.** (1) The generated files after batch 83, then the private site "What the
-  definitions say" (the cards that changed with batches 81 to 83). (2) Means of a negative order
-  after a seen lot where volumes and delays do matter (`notes/goal-free.md`, Section 18): by hand
-  the family `lowPower` has one more member at its end, where only the possible outcomes count and
-  not their chances; to be checked in Lean, then whether these are all. (3) The private paper draft
-  (93 pages): the theorem of batch 83, a short passage on plays without end, and which passages move
-  to an appendix. (4) The open points of `notes/proposed-rule.md`, Section 10, and of
-  `notes/weighted-metric.md`, Section 8.
+- **Running**: no helper. The user's newest message (26 December, about 23:20 UTC): "before running
+  into the weekly limit, bring everything in order and update the latex write-up to reflect the
+  state of the work. regularly update HANDOVER.md and push so that another session could take over
+  any time. i'm going to bed now." So: no new proofs; order, then the private paper draft (folder
+  `drafts/paper-power/` of the private storage, built with `build.sh` and `latexmk`). Batch 83 is
+  merged; the dump for its generated files is running in the gate worktree. Ruling 123 (26 December)
+  holds: "only ask me decisions that cause lock ins. remember, we don't settle on any candidates,
+  just characterize them and might recommend some in papers".
+- **Next, in this order.** (1) The generated files after batch 83 (`tools/browser/build.py` in the
+  gate worktree, then `tools/map/map.py`; sequence in the private guide
+  `drafts/merge-tools/README.md`). (2) The private paper draft: what batches 76 to 83 have added and
+  the draft does not have yet; build, check, push to the private storage, send the PDF to the user.
+  (3) The private site "What the definitions say" (state of batch 80; the cards that changed with
+  batches 81 to 83). (4) Only if the limit allows: metrics with a mean of a negative order after a
+  seen lot where volumes and delays matter (`notes/goal-free.md`, Section 18); the plan of the proof
+  is in the private folder `drafts/task-orders/`, `PROGRESS.md`. (5) The open points of
+  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
