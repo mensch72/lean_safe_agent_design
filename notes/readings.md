@@ -13,11 +13,9 @@ How to read an entry:
 * The first paragraph says what the definition says. “Lean has proved” means a theorem, not an
   assumption.
 * *Could also be meant* names another version.
-* *In Lean* says where that version is or what is known about it (145 entries); *in Lean, in part*,
-  that only a part or a special case is there (12); *not in Lean*, that it is missing (2). The other
+* *In Lean* says where that version is or what is known about it (146 entries); *in Lean, in part*,
+  that only a part or a special case is there (11); *not in Lean*, that it is missing (2). The other
   11 entries have a remark or nothing.
-* *Open* (1 entry) names a statement or an example that is **not in Lean**: what one would expect,
-  or what would be worth knowing. Such statements are checked by hand at best.
 * *Definitions* are the Lean names, without the prefix `SafeAgents.`, with their files. Fields and
   instances without a name of their own are left out.
 
@@ -975,12 +973,10 @@ it before they plan, the metric is the mean of its values after the lot. `I_h` t
 that of `2^ζI_h`.
 
 * *Could also be meant:* Any mean on an increasing scale, as in the five axioms above.
-* *In Lean, in part:* With any increasing scale the capacity of each order α from 0 to infinity
-  fits, each with a scale of its own, and so does I_h with ζ = 1 and r = 0, the limit for α → ∞; by
-  hand, these are all the metrics that are left. `GoalFree.bits_seenLot_needed`
-  (`Trial/GoalFree/BitsNeeded.lean`); `GoalFree.orderCapacity_shared`,
+* *In Lean:* With any increasing scale the metrics that are left are the capacities of all orders α
+  with 0 < α < ∞, each with a scale of its own, and I_h with ζ = 1 and r = 0, the limit for α → ∞.
+  `GoalFree.menuAxioms_iff`, `GoalFree.menuAxioms_iff_menuPower` (`Trial/GoalFree/AllOrders.lean`);
   `GoalFree.orderCapacity_scale_unique` (`Trial/GoalFree/CapacityOrders.lean`).
-* *Open:* This last statement in Lean.
 * *Definitions:* `GoalFree.AxiomSeenLotBits` (`SafeAgents/GoalFree/Differences.lean`).
 
 **One bit for a free choice between two.** Two outcomes, each of which can be had for sure: 1 bit.
@@ -1035,7 +1031,7 @@ P(y|i)^((1+(ζ−1)β)/(1−β)) )^(1−β)` with `w_y = v_y^(1−ζ) e^(−ζ r
 takes the mean of `2^βX`. So `β` says how much a lucky result of a lot counts.
 
 * *Could also be meant:* Mix the two ends with fixed weights, `λ · ζI_h + (1 − λ) · E`. Then no
-  single scale describes what happens after a seen lot (checked by hand).
+  single scale describes what happens after a seen lot.
 * *In Lean:* In the mean of the two ends with fixed weights no scale describes a seen lot, options
   do not add up, and a coin can cost exactly the unit also between two situations that are not
   equally good. Of two other mixes one has no scale for seen lots, in the other options do not add

@@ -89,9 +89,9 @@ name = "Klyubin's empowerment and its regularised version"
 notes = ["goal-free"]
 ask = "Which axioms hold exactly for a channel capacity, and how does it compare with individual power?"
 main = ["SafeAgents.GoalFree.klyubin_iff", "SafeAgents.GoalFree.regAxioms_iff", "SafeAgents.GoalFree.regKlyubin_le"]
-also = ["SafeAgents.GoalFree.betterOne_iff"]
-order = "`Information` (the capacity of a menu), `Capacity`, `BitsBasics` (six axioms) and `Bits` (they hold for Klyubin's empowerment only); `Regularised`, `RegularisedAxioms`, `RegUnique` for the regularised version. `VersionsBetterOne…`: the better of two situations in the place of the sum."
-modules = ["GoalFree/Capacity*", "GoalFree/Bits*", "GoalFree/Information", "GoalFree/Regularised*", "GoalFree/Reg(Above|Basics|Below|Copies|Draws|Lots|Unique|Words)", "GoalFree/PlanCapacity", "GoalFree/Guess", "GoalFree/Floor", "GoalFree/VersionsBetterOne*"]
+also = ["SafeAgents.GoalFree.betterOne_iff", "SafeAgents.GoalFree.menuAxioms_iff"]
+order = "`Information` (the capacity of a menu), `Capacity`, `BitsBasics` (six axioms) and `Bits` (they hold for Klyubin's empowerment only); `Regularised`, `RegularisedAxioms`, `RegUnique` for the regularised version. `VersionsBetterOne…`: the better of two situations in the place of the sum. `AllOrders…`: with any scale after a seen lot the capacities of all orders are left."
+modules = ["GoalFree/Capacity*", "GoalFree/AllOrders*", "GoalFree/Bits*", "GoalFree/Information", "GoalFree/Regularised*", "GoalFree/Reg(Above|Basics|Below|Copies|Draws|Lots|Unique|Words)", "GoalFree/PlanCapacity", "GoalFree/Guess", "GoalFree/Floor", "GoalFree/VersionsBetterOne*"]
 
 [[topic]]
 part = "Power without goals"

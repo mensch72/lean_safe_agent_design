@@ -22,7 +22,9 @@ negative, so that the least sum gives the greatest number of bits.
 That such a metric takes the mean of no second order, and what a fair lot costs in the place of a
 choice, is in `OrderLoss.lean`.
 
-Whether there are other metrics with a mean of an order below 0 is not known here. [open]
+**Others.** If volumes and delays do not matter, no other metric takes a mean of an order below 0
+(`MenuAxioms.eq_below`, `AllOrders.lean`). Whether there are others that depend on volumes or delays
+is not known here. [open]
 
 Definition: `lowPower`.
 -/

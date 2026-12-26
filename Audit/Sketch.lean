@@ -105,6 +105,13 @@ import Trial.Examples.PowerPolicyModel
 import Trial.Examples.PowerRound
 import Trial.Examples.PowerRoundPaper
 import Trial.Examples.PowerRoundWF
+import Trial.GoalFree.AllOrders
+import Trial.GoalFree.AllOrdersAbove
+import Trial.GoalFree.AllOrdersBasics
+import Trial.GoalFree.AllOrdersBelow
+import Trial.GoalFree.AllOrdersParts
+import Trial.GoalFree.AllOrdersSlots
+import Trial.GoalFree.AllOrdersTilt
 import Trial.GoalFree.Bent
 import Trial.GoalFree.BetweenBent
 import Trial.GoalFree.BitsNeeded

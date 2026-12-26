@@ -410,7 +410,7 @@ theorem below_part (h : HasCount X ζ r) (hX : AxiomsShared X) {b : ℝ} (hb : A
   have le3 : m * (2 : ℝ) ^ (ζ * X (pick (Likely S m) (fun t => S.vol t.1 / (2 * m))
       fun t => S.delay t.1)) + (1 - m) * 2 ^ (ζ * X (sure B D))
         ≤ 2 ^ (ζ * X S) * 2 ^ (ζ * b) := le2
-  rw [count_pick h hX (Likely S m) (fun t => S.vol t.1 / (2 * m)) (fun t => S.delay t.1) okP.vol
+  rw [count_pick h (Likely S m) (fun t => S.vol t.1 / (2 * m)) (fun t => S.delay t.1) okP.vol
     okP.delay, Finset.mul_sum] at le3
   have e : ∑ t : Likely S m, m * ((S.vol t.1 / (2 * m)) ^ (1 - ζ)
       * Real.exp (-(r * S.delay t.1)) ^ ζ) = 2 ^ ζ / 2 * ∑ t : Likely S m,

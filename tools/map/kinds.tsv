@@ -163,6 +163,13 @@ Trial/Examples/PowerRound	example
 Trial/Examples/PowerRoundPaper	example		exponent 1, the paper asks for more than 1; its definitions serve PowerPolicy
 Trial/Examples/PowerRoundWF	example		for PowerRound
 Trial/GameTheoryBridge	link
+Trial/GoalFree/AllOrders	version		on menus alone, with any scale after a seen lot, the capacities of all orders are left
+Trial/GoalFree/AllOrdersAbove	tools		for AllOrders: the bound from above for a mean of an order below 0
+Trial/GoalFree/AllOrdersBasics	tools		for AllOrders: the list and what follows at once
+Trial/GoalFree/AllOrdersBelow	tools		for AllOrders: the bound from below for a mean of an order below 0
+Trial/GoalFree/AllOrdersParts	tools		for AllOrders: laws that few draws in public describe
+Trial/GoalFree/AllOrdersSlots	tools		for AllOrders: a free choice between slots, made from one situation
+Trial/GoalFree/AllOrdersTilt	tools		for AllOrders: the bound from above up to factors
 Trial/GoalFree/Bent	link		the case of order 1; BetweenBent has the whole family and uses this file
 Trial/GoalFree/BetweenBent	link		each metric of the family is the regularised empowerment with a price for luck
 Trial/GoalFree/BitsNeeded	needed		four of the six axioms

@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 23:10 UTC)
+## Resume here (26 December 2026, 23:16 UTC)
 
-- **State.** `main` is at merge batch 82 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 83 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -22,16 +22,14 @@ step, is in `HISTORY.md`.
   definitions say" is that of batch 80. The user got a complete message at 19:35 UTC. The user's
   ruling 123 (26 December): "only ask me decisions that cause lock ins. remember, we don't settle on
   any candidates, just characterize them and might recommend some in papers".
-- **Next, in this order.** (1) Merge batch 83. The last open statement of `notes/readings.md` is
-  proved in the main checkout (`menuAxioms_iff`, `Trial/GoalFree/AllOrders.lean`; seven files
-  `Trial/GoalFree/AllOrders*.lean`): the metrics on menus alone with any scale after a seen lot are
-  the capacities of all orders `0 < α ≤ ∞`. Notes, registers and the texts of the merge are written
-  there, too; the last full build is almost done, then the gate. (2) The generated files after batch
-  83, then the private site "What the definitions say". (3) Means of a negative order after a seen
-  lot where volumes and delays do matter: by hand the family `lowPower` has one more member at its
-  end; to be checked in Lean. (4) The private paper draft (93 pages): the theorem of batch 83, a
-  short passage on plays without end, and which passages move to an appendix. (5) The open points of
-  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
+- **Next, in this order.** (1) The generated files after batch 83, then the private site "What the
+  definitions say" (the cards that changed with batches 81 to 83). (2) Means of a negative order
+  after a seen lot where volumes and delays do matter (`notes/goal-free.md`, Section 18): by hand
+  the family `lowPower` has one more member at its end, where only the possible outcomes count and
+  not their chances; to be checked in Lean, then whether these are all. (3) The private paper draft
+  (93 pages): the theorem of batch 83, a short passage on plays without end, and which passages move
+  to an appendix. (4) The open points of `notes/proposed-rule.md`, Section 10, and of
+  `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -61,7 +59,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 82 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 83 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -164,6 +162,17 @@ step, is in `HISTORY.md`.
   the goals after it and unlike everything else in the list (`.path_iff`). The conditions are
   nested. This answers another open statement of `notes/readings.md`; one is left.
   `notes/weighted-metric.md`, Section 3.
+- **Merge batch 83 (26 December, GATE-OK at 23:16 UTC): menus alone, with any scale after a seen
+  lot.** `Trial/GoalFree/AllOrders.lean` (`menuAxioms_iff`): take the list for Klyubin's
+  empowerment, and let power after a seen lot be a mean on *some* increasing scale instead of the
+  mean of the bits. The metrics that are left are the capacities of all orders `0 < α < ∞` and, as
+  the case `α = ∞`, individual power with `ζ = 1` and without a discount. Each belongs to exactly
+  one order (`menuAxioms_iff_menuPower`). If a fair lot in the place of a choice always costs one
+  bit, individual power alone is left; that options add up over a choice holds for all of them. New
+  are the two bounds for a mean of a negative order (six files `AllOrders*.lean`); for the other
+  orders the proofs in the library apply, since two of their devices, `SureForm` and `HasCount`, now
+  ask only for free choices among sure outcomes. This answers the last open statement of
+  `notes/readings.md`. `notes/goal-free.md`, Sections 7, 16, 17 and 18.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

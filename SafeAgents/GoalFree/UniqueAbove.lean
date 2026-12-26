@@ -91,7 +91,7 @@ theorem accept_le (h : HasCount X ζ r) (hX : AxiomsShared X) {S : Situation} (h
   have a := hX.morePlans Bool (accept S g y).vol (accept S g y).delay (accept S g y).menu
     (pickOne Bool) ok.vol ok.delay ok.menu (pickOne_ok Bool).1 fun (i : S.menu.Opt) =>
       ⟨fun b : Bool => (accept S g y).menu.law i b, (ok.menu i).1, (ok.menu i).2, fun b => ?_⟩
-  · have c := count_pick h hX Bool (accept S g y).vol (accept S g y).delay ok.vol ok.delay
+  · have c := count_pick h Bool (accept S g y).vol (accept S g y).delay ok.vol ok.delay
     refine (Real.rpow_le_rpow_of_exponent_le one_le_two
       (mul_le_mul_of_nonneg_left a (zero_le_one.trans h.exponent))).trans (c.trans ?_).le
     refine (Fintype.sum_bool _).trans ?_
@@ -391,7 +391,7 @@ theorem above (h : HasCount X ζ r) (hX : AxiomsShared X) {S : Situation} (hS : 
     ok_pick (fun _ => one_pos) fun _ => le_rfl
   have a := above_lim h hX (hS.andThen ok)
   rw [hX.oneAfterOther _ _ hS ok, mul_add, Real.rpow_add two_pos, value_andThen ζ r hS ok,
-    count_pick h hX _ _ _ (fun _ => one_pos) (fun _ => le_rfl), value_pick] at a
+    count_pick h _ _ _ (fun _ => one_pos) (fun _ => le_rfl), value_pick] at a
   simp only [Real.one_rpow, mul_zero, neg_zero, Real.exp_zero, mul_one, Finset.sum_const,
     Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at a
   rw [div_lt_iff₀ (sub_pos.2 hn)] at hn'

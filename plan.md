@@ -4974,7 +4974,10 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   after a seen lot (`lowPower_axioms`). For prospects the family between the two has a list of its
   own, for exactly one choice of its three numbers (`prospectOptionAxioms_existsUnique`,
   `ProspectsFamilyIff.lean`); its axiom on seen lots follows from the other five
-  (`noLotAxioms_iff`, `NoLotsFamily.lean`).
+  (`noLotAxioms_iff`, `NoLotsFamily.lean`). If neither volumes nor delays matter and a free choice
+  between two sure outcomes gives one bit, the four axioms that IP and `KlyubinEmpowerment` share
+  hold exactly for the capacities of all orders `0 < α < ∞` and, as the case `α = ∞`, IP with
+  `ζ = 1` (`menuAxioms_iff`, `Trial/GoalFree/AllOrders.lean`).
   The goal-revelation paper (Ruiz-Serra, Gavenčiak and
   Heitzig 2026) proves a chain from a floor of IP through goal revelation to `KlyubinEmpowerment`,
   and its Propositions 2 and 3 are test cases for such axioms (`notes/revealing-goals.md`).
