@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 20:32 UTC)
+## Resume here (26 December 2026, 20:41 UTC)
 
 - **State.** `main` is at merge batch 80 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -24,13 +24,14 @@ step, is in `HISTORY.md`.
   cause lock ins. remember, we don't settle on any candidates, just characterize them and might
   recommend some in papers".
 - **Next, in this order.** (1) The three open statements of `notes/readings.md`: whether some policy
-  fits where infinitely many situations recur without uniform convergence (being written for batch
-  81, not yet merged: some policy fits if the numbers of goals grow at most linearly with the number
-  of moves, `Trial/Rules/VersionsManySlow.lean`; not always if they grow faster,
-  `Trial/Rules/VersionsManyGarden*.lean`, for `ζ = 1`); goals that are only partly alike; the
-  capacities of all orders as the metrics that are left with any scale after a seen lot (on paper,
-  not in Lean). (2) The private paper draft (93 pages): which passages move to an appendix. (3) The
-  open points of `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
+  fits where infinitely many situations recur without uniform convergence (proved for batch 81, not
+  yet merged: some policy fits if the numbers of goals grow at most linearly with the number of
+  moves, `Trial/Rules/VersionsManySlow.lean`; if they grow faster there may be none, although all
+  numbers are finite for every policy, `Trial/Rules/VersionsManyGarden*.lean`, for `ζ = 1`; open for
+  other `ζ`; registers and notes to be done); goals that are only partly alike; the capacities of
+  all orders as the metrics that are left with any scale after a seen lot (on paper, not in Lean).
+  (2) The private paper draft (93 pages): which passages move to an appendix. (3) The open points of
+  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
