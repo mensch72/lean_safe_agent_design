@@ -758,6 +758,10 @@ import Trial.Rules.ConstrainedVerdictsFamily
 import Trial.Rules.ConstrainedVerdictsNo
 import Trial.Rules.ConstrainedVerdictsNoFun
 import Trial.Rules.ConstrainedVerdictsYes
+import Trial.Rules.Damage
+import Trial.Rules.DamageExample
+import Trial.Rules.DamageRule
+import Trial.Rules.DamageSeveral
 import Trial.Rules.EndlessRoom
 import Trial.Rules.EndlessRule
 import Trial.Rules.EndlessRuleCont
@@ -873,6 +877,7 @@ import Trial.Rules.SeveralPlay
 import Trial.Rules.SeveralPriority
 import Trial.Rules.SeveralRepeat
 import Trial.Rules.SeveralVersions
+import Trial.Rules.Solo
 import Trial.Rules.StepRule
 import Trial.Steer.EventAgree
 import Trial.Steer.EventCap

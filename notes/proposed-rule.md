@@ -90,6 +90,7 @@ expected value ends up in it. Here the state holds the level, and that guarantee
 | | with help (`Proposal.harmHelped`): `min_x E[Γ(s') ∣ s,a,x] − Γ(s)`, over what the humans may do | no |
 | | risk (`Proposal.harmRisk`): the greatest rise of `V` for one fixed way in which the humans may answer | no |
 | | negligence (`Proposal.harmNegligence`): the risk less the least risk of an action at `s` | no |
+| | for several harms: reading 1 one by one or together (Section 9) | no |
 
 `V(s)` is the least probability of harm that the robot can still reach from `s`. `H(s)` is the
 probability of harm if the robot goes on with its rule. So reading 1 asks: how much of the chance to
@@ -393,12 +394,90 @@ contributions in reading 1 (`HierProposal.predicted_degree`). The mean of this s
 avoidable part of the chance of harm: `P_s(harm) = V(s) + E Σ_t ρ(s_t, a_t)` for every behaviour of
 the robot (`HierProposal.harmChance_eq_sum`, `Trial/Rules/HierSum.lean`).
 
-## 9. Open, and for review
+## 9. Several harms
+
+Files: `Trial/Rules/Damage*.lean`, `Solo.lean`. The model is the one in rounds of Section 3.
+
+The robot may be asked to avoid several harms. Harm `j` is a set of end states with a strength `β_j
+≥ 0`. Let `V_j(s)` be the least probability of harm `j` that the robot can still reach. Two ways to
+charge the robot for an action stand side by side:
+
+* **one by one** (`Proposal.chargeEach`): `∑_j β_j (E[V_j(s') ∣ s,a] − V_j(s))`, reading 1 for each
+  harm alone, added up;
+* **together** (`Proposal.chargeAll`): `E[V(s') ∣ s,a] − V(s)`. Here the *total damage* of a play is
+  the sum of the strengths of the harms that have occurred, and `V(s)` is the least expected total
+  damage that the robot can still reach.
+
+**Where they differ.** It may be impossible to avoid all harms at once although each alone can be
+avoided. The *conflict* of a state is `V(s) − ∑_j β_j V_j(s)`. It is at least 0. It is 0 at all
+states if and only if one policy reaches, from every state, the least probability of each harm with
+a positive strength (`conflict_iff` **[Lean]**). The charge one by one is the charge together less
+the expected rise of the conflict (`each_sub_all` **[Lean]**). So one by one, a step into a dilemma
+is charged less, and what the robot does in the dilemma is charged more. The two charges are the
+same everywhere if and only if there is no conflict anywhere (`each_eq_all_iff` **[Lean]**).
+
+**A dilemma.** The robot can go to a safe end or into a dilemma. There one of its two actions leads
+to one harm, and the other action to another harm. Both harms have the strength 1, and the robot
+cares about the harms only. One by one, going into the dilemma is free, since each harm alone can
+still be avoided there; and in the dilemma both actions are charged alike. So the robot goes there
+with probability 1/2 **for every** `b_R`, and then a harm is certain (`dilemma_oneByOne`
+**[Lean]**). Together, going there is charged with 1, and its probability is `1/(1 + exp(b_R))`
+(`dilemma_together` **[Lean]**).
+
+**By axioms.** A way of charging gives a charge for each list of harms with their strengths
+**[Lean]**.
+
+| axiom | in words | one by one | together |
+|---|---|---|---|
+| `OneHarm` | one harm alone is charged by reading 1, times its strength | holds | holds |
+| `AddsUp` | over a play the charges add up, on average, to the expected total damage less a number that only the start state fixes | holds | holds |
+| `OneByOne` | the charge for two lists together is the sum of the two charges | holds | fails |
+| `SomeFree` | at every state no charge is negative, and some action is free | fails | holds |
+| `SameDamage` | how the damage is divided into harms does not matter | fails | holds |
+
+"Fails" is meant for every model in which the robot has some influence: the probability of some set
+of end states depends on its policy. Without influence both ways are the same, and all five hold.
+
+* `OneHarm` and `OneByOne` hold for the first way only (`oneByOne_iff`), and `AddsUp` with
+  `SomeFree` for the second way only (`together_iff`).
+* Beside `OneHarm` and `OneByOne`, neither `SameDamage` nor `SomeFree` is possible if the robot has
+  some influence (`same_exclusion`, `free_exclusion`). The reason: of a set of end states and its
+  complement exactly one is reached. If the division into harms does not matter, their least
+  probabilities add up to 1, and then every policy gives both the least probability.
+
+**What singles out reading 1.** The same axioms answer this for one harm **[Lean]**. A charge has
+`AddsUp` if and only if it is the expected rise `E[Φ(s') ∣ s,a] − Φ(s)` of some function `Φ` of the
+state that is the damage at the end (`addsUp_iff`). If, moreover, no charge is negative and some
+action is free at every state, only reading 1 is left (`least_iff`). If instead what a given policy
+`π₀` does is free on average, only the rise of the probability of harm under `π₀` is left
+(`default_iff`). So the two measure the robot against the best that it could still do, or against a
+given behaviour.
+
+**In the rule.** With either way exactly one behaviour follows the rule, under the same conditions
+as for one harm (`several_exactly_one`, `several_own_exactly_one` **[Lean]**). Let `C` be the budget
+of one choice as in Section 6, and `n` the rank of the start. Suppose that at every state some
+action keeps everything. Then **[Lean]**:
+
+* *together*, the expected total damage is at most `V(start) + n·C/b_R`, and `β_j P(harm j)` is at
+  most this number, too (`Held.play_damage`, `Held.play_together`);
+* *one by one*, `β_j P(harm j) ≤ β_j V_j(start) + n·C/b_R` (`Held.play_oneByOne`). But now some
+  action has to be free for each harm at every state. So there is no conflict anywhere
+  (`keepsAll_noConflict`), and the two ways are the same;
+* *one by one where harms conflict*, let some action keep everything if the harms are charged
+  together, and let the conflict be at most `δ` at every state. Then the expected total damage is at
+  most `∑_j β_j V_j(start) + n·(C/b_R + δ)` (`Held.play_conflict`). The example shows that a loss of
+  the kind of `δ` can remain however great `b_R` is.
+
+**With reading 2** the two ways are the same rule (`given_same` **[Lean]**): given what the robot
+will do later, the two charges differ by a number that is the same for all actions.
+
+## 10. Open, and for review
 
 * **[open]** Which version of `r`, `m` and `ρ`, and which strengths: nothing is chosen.
 * **[open]** With the own values: which sentence is to pick one of several solutions. Several
   sentences do (Section 6); none is chosen.
-* **[open]** Several principals or overseers. Situations that recur: for the rule of the published
+* **[open]** Several principals or overseers. Several harms with the readings that ask what the
+  humans may do, and on a hierarchy of models. Situations that recur: for the rule of the published
   note some policy is consistent there, and there may be several (`notes/weighted-metric.md`,
   Section 7.1); for the rule of this note the question is open.
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
@@ -415,5 +494,7 @@ the robot (`HierProposal.harmChance_eq_sum`, `Trial/Rules/HierSum.lean`).
   `StepRule.Picked`), the unrolled hierarchy (`Hierarchy.under`, `OpenHier`), the data on a
   hierarchy (`HierProposal`), the bounds there (`OpenHier.playSum`, `.endMean`, `.Choices`,
   `HierProposal.KeepsAll`), and what the humans may do there (`Reactions`, `HierPeople`,
-  `OpenHier.play`, `.worst`, `.helped`, `.riskRise`, `Reactions.Predicts`), and the play on a
-  hierarchy as one in rounds (`OpenHier.rounds`, `.playTree`, `.choicesTo`).
+  `OpenHier.play`, `.worst`, `.helped`, `.riskRise`, `Reactions.Predicts`), the play on a hierarchy
+  as one in rounds (`OpenHier.rounds`, `.playTree`, `.choicesTo`), and what the robot is charged
+  with for several harms (`Proposal.AddsUp`, `.LeastFree`, `.FreeFor`, `Harms`, `totalDamage`,
+  `Proposal.chargeEach`, `.chargeAll`, `.conflictOf`, `.NoInfluence`).

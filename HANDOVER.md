@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 07:19 UTC)
+## Resume here (26 December 2026, 07:25 UTC)
 
-- **State.** `main` is at merge batch 67 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 68 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -21,18 +21,15 @@ Keep this file current: update it whenever the state changes, and push.
   night was sent to the user at 05:48 UTC, with the PDF of the paper draft and the reading list;
   when the user writes, two decisions follow, one at a time in question boxes (publish the section
   without goals in the note; one paper or several). The results of batches 65 to 67 are in the
-  private paper draft. In work: the rule of `notes/proposed-rule.md` with several harms. Written and
-  proved, not merged yet, all in `Trial/Rules/`: `Damage.lean` (which axioms single out the first
-  reading of the contribution to harm), `DamageSeveral.lean` (several harms charged one by one or
-  together, by axioms, and what excludes what), `DamageRule.lean` (the rule with several harms,
-  bounds over a play), `Solo.lean` (a tool for examples). Being written: `DamageExample.lean` (a
-  dilemma). Then several overseers and several principals. The helper sessions A and B are idle.
-  After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" starts the
-  main session again; it is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) The rule of `notes/proposed-rule.md` with several harms, several
-  overseers and several principals (Section 9 there), in Lean, in the note and in the paper draft.
-  (2) The open questions of `notes/weighted-metric.md`, Section 7.1, and the same for the rule of
-  `notes/proposed-rule.md`; the open points of `notes/goal-free.md` and
+  private paper draft. In work: the rule of `notes/proposed-rule.md` with several overseers and
+  several principals, versions side by side; then several harms on hierarchies of models. The helper
+  sessions A and B are idle. After a usage limit the container is new: the hourly scheduled task
+  "Wave 12 watchdog" starts the main session again; it is to follow the minute of the resets if that
+  moves.
+- **Next, in this order.** (1) The rule of `notes/proposed-rule.md` with several overseers and
+  several principals, and several harms on hierarchies (Section 10 there), in Lean, in the note and
+  in the paper draft. (2) The open questions of `notes/weighted-metric.md`, Section 7.1, and the
+  same for the rule of `notes/proposed-rule.md`; the open points of `notes/goal-free.md` and
   `notes/constrained-rules.md`. (3) Task 6.6: the other readings of entities as players.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
@@ -70,7 +67,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 67 below.
+  of the merge batches 1 to 68 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -1006,6 +1003,16 @@ Keep this file current: update it whenever the state changes, and push.
   (`EndlessThree.three_of_lt`, `EndlessRuleThree.lean`). Where the human's power depends on the
   robot's help there may be three with `β = η`, too (`EndlessHelp.three`, `EndlessRuleHelp.lean`).
   `notes/weighted-metric.md`, Section 7.1.
+- **Merge batch 68 (26 December, GATE-OK at 07:25 UTC): the rule with several harms.** The robot can
+  be charged for the harms one by one (reading 1 for each harm, added up) or together (reading 1 for
+  the sum of the strengths of the harms that have occurred). The two differ where not all harms can
+  be avoided at once (`Proposal.each_sub_all`). Each is singled out by axioms (`.oneByOne_iff`,
+  `.together_iff`); "one by one" excludes that some action is always free, and that the division
+  into harms does not matter, in every model in which the robot has some influence
+  (`.free_exclusion`, `.same_exclusion`). Reading 1 itself is singled out by two axioms
+  (`.least_iff`). In a dilemma the restraint has no effect one by one (`dilemma_oneByOne`). Bounds
+  over a play for both. `Trial/Rules/Damage*.lean`, `Solo.lean`; `notes/proposed-rule.md`, Section 9
+  (the open points are now Section 10).
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
