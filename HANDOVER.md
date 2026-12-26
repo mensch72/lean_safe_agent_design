@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 18:56 UTC)
+## Resume here (26 December 2026, 19:09 UTC)
 
 - **State.** `main` is at merge batch 79 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -24,8 +24,8 @@ step, is in `HISTORY.md`.
   with a divisor, a critical power over time; all 3). Their 95 new files lie in the main checkout
   and are not merged yet. The main session prepares batch 80: all main statements of the four
   helpers are read and agree with the reports; all 113 new files build together without a warning of
-  their own; every one of their 10,076 arguments has an explanation; topics, kinds, names and
-  settled meanings are entered; the notes and the rows of `notes/readings.md` are being written. The
+  their own; every one of their 10,076 arguments has an explanation; registers, the rows of
+  `notes/readings.md` and the passages in the notes are written; the batch is being assembled. The
   user's ruling 123 (26 December): "only ask me decisions that cause lock ins. remember, we don't
   settle on any candidates, just characterize them and might recommend some in papers".
 - **Next, in this order.** (1) Batch 80, in the main checkout: (a) the axiom on seen lots follows
@@ -37,10 +37,11 @@ step, is in `HISTORY.md`.
   for **any** metric of one moment in which a common gain counts in full
   (`Trial/Power/BirthsAny*.lean`, five files; `notes/weighted-metric.md`, Sections 6.1 and 8,
   registers and the private paper written); (d) the 95 files of the helpers: statements read, all
-  arguments explained, topics, kinds, names and settled meanings entered; left are the notes and the
-  rows of `notes/readings.md`. (2) Generated files after the merge, then the private site with the
-  texts of `notes/readings.md`. (3) The private paper draft (93 pages) has (a) to (c) and the
-  critical power over time; left: which passages move to an appendix. (4) The open points of
+  arguments explained, registers, rows of `notes/readings.md` (now 144 of 170 readings have their
+  other version in Lean, 3 statements are open) and passages in eleven notes written. Left:
+  assemble, gate, merge. (2) Generated files after the merge, then the private site with the texts
+  of `notes/readings.md`. (3) The private paper draft (93 pages) has (a) to (c) and the critical
+  power over time; left: which passages move to an appendix. (4) The open points of
   `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
