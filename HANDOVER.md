@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 09:55 UTC)
+## Resume here (26 December 2026, 10:04 UTC)
 
 - **State.** `main` is at merge batch 72 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,30 +17,33 @@ Keep this file current: update it whenever the state changes, and push.
   humans, in the reading that the note's metrics are more likely to meet), 121 (the comparison with
   metrics of channel capacity), 122 (its entropy-regularised version). No question to the user is
   open that holds work up.
-- **Running**: no agent. The user will go through the review pages tonight (26 December) and asked
-  at 09:30 UTC: "i can only do that tonight. keep working until then autonomously." So until then no
-  questions. The ten review pages are now one private site with an overview (177 decisions behind
-  the 58 main theorems, 22 of them put first), built from the dump of batch 72 and tested in a
-  browser; it takes the place of the first page, under the same link, and keeps its answers. The
-  user's review of the state came at 08:42 UTC. Its four concerns: the definitions that await review
-  are the bottleneck; the trial layer is hard to navigate; the README and the generated files lag
-  behind; the pace may cost depth. So the main session has stopped adding new theorems and
-  consolidates. Done: README corrected; a fresh dump (1,287 modules, 25,657 declarations); the audit
-  of the texts of batches 60 to 71 applied to the notes; a private review page for the user on the
-  first package (the published metric, by axioms that name no goal: 123 definitions put into 30
-  decisions, each with the other possible reading). Where the page is, how it is made and where the
-  answers are: the private `drafts/review/README.md`. A map of `Trial/` (`Trial/MAP.md`, written by
-  `tools/map/map.py`): 962 modules under 47 topics, each topic with its question, its main theorems
-  and what to read first; 132 modules hold the 673 definitions that the 58 main theorems use
-  (earlier entries say 53 theorems; that was a miscount); the map also lists 61 groups of
-  definitions with the same body. The commit gate now asks for exactly one topic for every module.
-  `Trial/README.md` is short now; its old table is the history `Trial/REGISTER.md` and is not
-  continued. The checks of citations and of argument explanations now say when the dump they read is
-  older than the Lean files; the dump is to be committed packed (`decls.json.gz`), and `summary.md`
-  counts by folder instead of listing 17,000 lines; all three come with the new dump after batch 72.
-  The paper part of audit 13 is applied to the private draft (91 pages). Batch 72 gives every
-  argument in `Trial/` and in `SafeAgents/` (without the frozen core) its explanation. In work: the
-  new dump, then the review pages.
+- **Running**: three agents that compare the texts of the review site with the Lean code (parts 1 to
+  3, 4 to 6, 7 to 10; reports `check/report-A.md` to `-C.md` in the scratch folder `rev2/`); the
+  main session prepares batch 73 (repeated definitions become one). The user will go through the
+  review pages tonight (26 December) and asked at 09:30 UTC: "i can only do that tonight. keep
+  working until then autonomously." So until then no questions. The ten review pages are now one
+  private site with an overview (177 decisions behind the 58 main theorems, 18 of them put first:
+  those that neither the note, nor the EMPO paper, nor a ruling settles), built from the dump of
+  batch 72 and tested in a browser; it takes the place of the first page, under the same link, and
+  keeps its answers. The user's review of the state came at 08:42 UTC. Its four concerns: the
+  definitions that await review are the bottleneck; the trial layer is hard to navigate; the README
+  and the generated files lag behind; the pace may cost depth. So the main session has stopped
+  adding new theorems and consolidates. Done: README corrected; a fresh dump (1,287 modules, 25,657
+  declarations); the audit of the texts of batches 60 to 71 applied to the notes; a private review
+  page for the user on the first package (the published metric, by axioms that name no goal: 123
+  definitions put into 30 decisions, each with the other possible reading). Where the page is, how
+  it is made and where the answers are: the private `drafts/review/README.md`. A map of `Trial/`
+  (`Trial/MAP.md`, written by `tools/map/map.py`): 962 modules under 47 topics, each topic with its
+  question, its main theorems and what to read first; 132 modules hold the 673 definitions that the
+  58 main theorems use (earlier entries say 53 theorems; that was a miscount); the map also lists 61
+  groups of definitions with the same body. The commit gate now asks for exactly one topic for every
+  module. `Trial/README.md` is short now; its old table is the history `Trial/REGISTER.md` and is
+  not continued. The checks of citations and of argument explanations now say when the dump they
+  read is older than the Lean files; the dump is to be committed packed (`decls.json.gz`), and
+  `summary.md` counts by folder instead of listing 17,000 lines; all three come with the new dump
+  after batch 72. The paper part of audit 13 is applied to the private draft (91 pages). Batch 72
+  gives every argument in `Trial/` and in `SafeAgents/` (without the frozen core) its explanation.
+  In work: the new dump, then the review pages.
 - **Next, in this order.** (1) Read the user's answers on the review site (private
   `drafts/review/README.md`); an objection reopens the definition. (2) Definitions that stand twice
   in `Trial/` become one (batch 73; the section "Same definition, two names" of the map), and
