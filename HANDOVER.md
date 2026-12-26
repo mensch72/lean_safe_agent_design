@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 06:22 UTC)
+## Resume here (26 December 2026, 06:33 UTC)
 
 - **State.** `main` is at merge batch 64 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -20,14 +20,17 @@ Keep this file current: update it whenever the state changes, and push.
 - **Running**, at most three agents at a time: none at present. The main session: the summary of the
   night was sent to the user at 05:48 UTC, with the PDF of the paper draft and the reading list;
   when the user writes, two decisions follow, one at a time in question boxes (publish the section
-  without goals in the note; one paper or several). In work: the note's rule where situations recur
-  (`Trial/Rules/EndlessRule.lean`, not merged yet): some policy is consistent (Brouwer), an example
-  with exactly three, and which of them the plays that are cut off lead to. The helper sessions A
-  and B are idle. After a usage limit the container is new: the hourly scheduled task "Wave 12
-  watchdog" starts the main session again; it is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) The note's rule where situations recur: the definitions, the
-  existence theorem, the example, then notes, registers and the paper draft. (2) The other open
-  points of `notes/proposed-rule.md`, Section 9 (several harms, several principals or overseers), of
+  without goals in the note; one paper or several). In work: the note's rule where situations recur.
+  Written and proved, not merged yet: `Trial/Rules/EndlessRule.lean` (the definitions, at most one
+  solution for each policy), `LinearOn.lean`, `EndlessRuleCont.lean`, `EndlessRuleExists.lean` (some
+  policy is consistent, by Brouwer's theorem), `EndlessRuleEnds.lean` (where plays end it is the
+  known rule). Being written: `EndlessRuleExample.lean` (exactly three consistent policies, and
+  which of them the plays that are cut off lead to). The helper sessions A and B are idle. After a
+  usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" starts the main
+  session again; it is to follow the minute of the resets if that moves.
+- **Next, in this order.** (1) The note's rule where situations recur: the example, the limit of
+  plays that are cut off, then notes, registers and the paper draft. (2) The other open points of
+  `notes/proposed-rule.md`, Section 9 (several harms, several principals or overseers), of
   `notes/goal-free.md`, `notes/weighted-metric.md` and `notes/constrained-rules.md`. (3) Task 6.6:
   the other readings of entities as players.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
