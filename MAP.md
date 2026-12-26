@@ -3,19 +3,19 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 829 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 836 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 51 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 259: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 260: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 89: compares two metrics, two layers, or a notion of this project with one from the literature
   * **verdicts**, 120: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 118: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
   * **example**, 89: worked numbers, or a test that a definition can be computed
-  * **tools**, 152: lemmas and constructions that other files use
+  * **tools**, 158: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
 ## Topics
@@ -31,7 +31,7 @@ The modules stand under 51 topics. The mark in front of a module:
 | [Births, deaths, and which human lives which life](#births-deaths-and-which-human-lives-which-life) | Who is counted if people are born or die, and does it matter which human lives which life? |  |  | 42 |
 | **Power without goals** | | | | |
 | [One choice with finitely many outcomes](#one-choice-with-finitely-many-outcomes) | Which axioms that name no goal leave exactly the individual power of the note? | 1 | 15 | 9 |
-| [Klyubin's empowerment and its regularised version](#klyubins-empowerment-and-its-regularised-version) | Which axioms hold exactly for a channel capacity, and how does it compare with individual power? | 3 | 23 | 10 |
+| [Klyubin's empowerment and its regularised version](#klyubins-empowerment-and-its-regularised-version) | Which axioms hold exactly for a channel capacity, and how does it compare with individual power? | 3 | 23 | 17 |
 | [The family between the two metrics](#the-family-between-the-two-metrics) | What lies between the regularised version and individual power, and which list of axioms holds for all of it? | 1 | 17 | 9 |
 | [Several rounds, and how well a goal can be read from behaviour](#several-rounds-and-how-well-a-goal-can-be-read-from-behaviour) | How do the metrics of a whole play compare with the predictability of a goal? | 1 | 4 | 7 |
 | [Random times, plans that may fail, any number of plans](#random-times-plans-that-may-fail-any-number-of-plans) | Do the characterisations hold where outcomes come at random times or not at all? |  | 11 | 31 |
@@ -437,7 +437,8 @@ Which axioms hold exactly for a channel capacity, and how does it compare with i
 * **Main theorem** [`GoalFree.regAxioms_iff`](SafeAgents/GoalFree/RegUnique.lean#L210): the list holds exactly for the regularised versions with `ζ ≥ 1` and `r ≥ 0`.
 * **Main theorem** [`GoalFree.regKlyubin_le`](SafeAgents/GoalFree/Regularised.lean#L149): The entropy-regularised version of Klyubin's empowerment is at most `ζ` times the individual power, in every situation: with volumes, delays and any number of plans.
 * [`GoalFree.betterOne_iff`](Trial/GoalFree/VersionsBetterOneAbove.lean#L374): only the best plan counts: the list with the better of two situations leaves just the worth of the best plan.
-* **Read first**: `Information` (the capacity of a menu), `Capacity`, `BitsBasics` (six axioms) and `Bits` (they hold for Klyubin's empowerment only); `Regularised`, `RegularisedAxioms`, `RegUnique` for the regularised version. `VersionsBetterOne…`: the better of two situations in the place of the sum.
+* [`GoalFree.menuAxioms_iff`](Trial/GoalFree/AllOrders.lean#L218): the metrics on menus alone, with a mean on any increasing scale after a seen lot, are the capacities of all orders: those of the orders `0 < α < ∞`, among them Klyubin's empowerment with `α = 1`, and for `α = ∞` individual power with `ζ = 1` and without a discount.
+* **Read first**: `Information` (the capacity of a menu), `Capacity`, `BitsBasics` (six axioms) and `Bits` (they hold for Klyubin's empowerment only); `Regularised`, `RegularisedAxioms`, `RegUnique` for the regularised version. `VersionsBetterOne…`: the better of two situations in the place of the sum. `AllOrders…`: with any scale after a seen lot the capacities of all orders are left.
 * Notes: [`goal-free`](notes/goal-free.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -468,6 +469,7 @@ Which axioms hold exactly for a channel capacity, and how does it compare with i
 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
+| version | [`GoalFree/AllOrders`](Trial/GoalFree/AllOrders.lean) | Menus alone, with any scale after a seen lot: the capacities of all orders are what is left (on menus alone, with any scale after a seen lot, the capacities of all orders are left) |
 | version | [`GoalFree/VersionsBetterOne`](Trial/GoalFree/VersionsBetterOne.lean) | The better of two situations (the better of two situations in the place of the sum; uniqueness: VersionsBetterOneAbove) |
 | version | [`GoalFree/VersionsBetterOneAbove`](Trial/GoalFree/VersionsBetterOneAbove.lean) | The better of two situations: only the best plan counts (characterisation of the worth of the best plan) |
 | link | [`GoalFree/CapacityOrders`](Trial/GoalFree/CapacityOrders.lean) | The capacities of the orders `α` of information theory (for ζ = 1 the metrics between empowerment and individual power are capacities of orders above 1) |
@@ -475,6 +477,12 @@ Which axioms hold exactly for a channel capacity, and how does it compare with i
 | needed | [`GoalFree/BitsNeeded`](Trial/GoalFree/BitsNeeded.lean) | Power without goals, in bits: which axioms cannot be left out (four of the six axioms) |
 | needed | [`GoalFree/BitsNeededNoise`](Trial/GoalFree/BitsNeededNoise.lean) | Power without goals, in bits: the axiom on changes that nobody steers is needed |
 | needed | [`GoalFree/BitsNeededPlans`](Trial/GoalFree/BitsNeededPlans.lean) | Power without goals, in bits: the axiom on further plans is needed, and so all six are (with the final theorem for all six) |
+| tools | [`GoalFree/AllOrdersAbove`](Trial/GoalFree/AllOrdersAbove.lean) | With a mean of negative order after a seen lot, power is at most the capacity of an order below 1 (for AllOrders: the bound from above for a mean of an order below 0) |
+| tools | [`GoalFree/AllOrdersBasics`](Trial/GoalFree/AllOrdersBasics.lean) | Menus alone, with any scale after a seen lot: the list and first consequences (for AllOrders: the list and what follows at once) |
+| tools | [`GoalFree/AllOrdersBelow`](Trial/GoalFree/AllOrdersBelow.lean) | With a mean of negative order after a seen lot, power is at least the capacity of an order below 1 (for AllOrders: the bound from below for a mean of an order below 0) |
+| tools | [`GoalFree/AllOrdersParts`](Trial/GoalFree/AllOrdersParts.lean) | How much power a menu has whose laws contain parts that can be told in few words (for AllOrders: laws that few draws in public describe) |
+| tools | [`GoalFree/AllOrdersSlots`](Trial/GoalFree/AllOrdersSlots.lean) | A free choice between slots, made from one situation (for AllOrders: a free choice between slots, made from one situation) |
+| tools | [`GoalFree/AllOrdersTilt`](Trial/GoalFree/AllOrdersTilt.lean) | From a bound on the sums of an order to a bound on power, up to factors (for AllOrders: the bound from above up to factors) |
 | tools | [`GoalFree/VersionsBetterOneDraws`](Trial/GoalFree/VersionsBetterOneDraws.lean) | The better of two situations: candidates that are drawn at random (for VersionsBetterOneAbove) |
 | tools | [`GoalFree/VersionsBetterOnePlan`](Trial/GoalFree/VersionsBetterOnePlan.lean) | The better of two situations: what one plan is worth (the value of one plan; for VersionsBetterOneAbove) |
 | tools | [`GoalFree/VersionsBetterOneSure`](Trial/GoalFree/VersionsBetterOneSure.lean) | The better of two situations: sure outcomes (sure outcomes and free choices; for VersionsBetterOneAbove) |
