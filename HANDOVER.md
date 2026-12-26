@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (26 December 2026, 08:26 UTC)
+## Resume here (26 December 2026, 08:32 UTC)
 
 - **State.** `main` is at merge batch 71 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -20,15 +20,15 @@ Keep this file current: update it whenever the state changes, and push.
 - **Running**, at most three agents at a time: none at present. The main session: the summary of the
   night was sent to the user at 05:48 UTC, with the PDF of the paper draft and the reading list;
   when the user writes, two decisions follow, one at a time in question boxes (publish the section
-  without goals in the note; one paper or several). The results of batches 65 to 67 are in the
-  private paper draft. In work: the results of batches 68 to 71 go into the paper draft. The helper
-  sessions A and B are idle. After a usage limit the container is new: the hourly scheduled task
-  "Wave 12 watchdog" starts the main session again; it is to follow the minute of the resets if that
-  moves.
-- **Next, in this order.** (1) Several harms, overseers and principals in the paper draft. (2) The
-  open questions of `notes/weighted-metric.md`, Section 7.1, and the same for the rule of
-  `notes/proposed-rule.md`; the open points of `notes/goal-free.md` and
-  `notes/constrained-rules.md`. (3) Task 6.6: the other readings of entities as players.
+  without goals in the note; one paper or several). Batch 71 is merged: several harms, overseers and
+  principals on a hierarchy of models (`notes/proposed-rule.md`, Section 9.4). The paper draft has a
+  new Section 11.7 on the results of batches 68 to 71 (private `drafts/paper-power/`, 91 pages). The
+  helper sessions A and B are idle. After a usage limit the container is new: the hourly scheduled
+  task "Wave 12 watchdog" starts the main session again; it is to follow the minute of the resets if
+  that moves.
+- **Next, in this order.** (1) An independent check of the texts of batches 60 to 71 and of Section
+  11 of the paper draft against the Lean theorems. (2) The rule of `notes/proposed-rule.md` where
+  situations recur (Section 10 there). (3) The two decisions of the user, as soon as they write.
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
