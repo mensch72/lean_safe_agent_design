@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 23:48 UTC)
+## Resume here (27 December 2026, 23:49 UTC)
 
 - **State.** `main` is at merge batch 116 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -28,12 +28,17 @@ step, is in `HISTORY.md`.
   "before the 95% limit, only stop when you have a blocker that only i can resolve and nothing else
   can be done instead." (ruling 124), and "when a 5-hour limit lifts, always resume automatically
   (set a trigger!)" (ruling 125).
-- **Next, in this order.** (1) Open points of the notes: `notes/weighted-metric.md` Section 8,
-  `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10; further marks "by hand" in
-  Lean headers and in the notes on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). (2)
-  The reference site for the user (state of batch 88) can be brought up to date. When this list is
-  done, the session looks for the next useful work itself (ruling 124). After each two or three
-  batches the generated files (`tools/browser/build.py`, `tools/map/map.py`).
+- **Next, in this order.** (1) The short document on the most promising variant of the metric, which
+  the user asked for in December (`power-variant.tex`), is compiled, brought into step with the
+  batches 115 and 116, and kept in the private folder `drafts/power-variant/`. (2) Open points of
+  the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
+  `notes/proposed-rule.md` Section 10; further marks "by hand" in Lean headers and in the notes on
+  power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session
+  looks for the next useful work itself (ruling 124). After each two or three batches the generated
+  files (`tools/browser/build.py`, `tools/map/map.py`). The private reference page for the user
+  ("What the definitions say", state of batch 88) belongs to another account and cannot be reached
+  from here; it needs no change, because no definition behind a main theorem has changed since
+  (compared on 27 December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
