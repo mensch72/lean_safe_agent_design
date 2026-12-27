@@ -442,6 +442,8 @@ import Trial.Power.BirthsWholeLists
 import Trial.Power.BirthsWholeTable
 import Trial.Power.CertEquivClosed
 import Trial.Power.CertEquivConsistent
+import Trial.Power.CertEquivLimits
+import Trial.Power.CertEquivOrder
 import Trial.Power.CertEquivRule
 import Trial.Power.CompoundCut
 import Trial.Power.CompoundGeneric

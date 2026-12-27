@@ -33,8 +33,14 @@ A certainty equivalent `m` gives a law of `L` the sure value that is as good
   the library: expected utility for lotteries (Q1) gives `m = f⁻¹(E f(L))`, and invariance under
   shifts (Q2) makes `f` affine or exponential
   (`SafeAgents/Power/Axioms/CertEquivChain.lean`, `certEquiv_forms`, `certEquiv_forms_uncond`).
-- `certEquiv_unique`: `λ` is determined. For `λ > 0` the equivalent is below the mean, for `λ < 0`
-  above it, by Jensen's inequality `[a sketch]`; the axioms allow both.
+- `certEquiv_unique`: `λ` is determined. At every law with two different values the equivalent falls
+  strictly with `λ` (`certEquiv_strictAnti`, `Trial/Power/CertEquivOrder.lean`): it is above the mean
+  for `λ < 0` and below it for `λ > 0`. The axioms allow both.
+- **A weaker (M2)** (`AxiomM2Weak`: a higher value on a part of the law never gives a lower
+  equivalent). Then exactly two numbers join the family: the least value with a positive
+  probability, and the greatest one (`certEquiv_closed_iff`, `Trial/Power/CertEquivLimits.lean`).
+  They are the limits for `λ → ∞` and `λ → −∞` (`tendsto_certEquiv_least`,
+  `tendsto_certEquiv_greatest`) and no members of the family (`ends_not_strict`).
 - `certEquiv_tower`: every member can be computed in stages. So recursion alone selects no `λ`.
 
 ## 3. The decision rule as a whole
@@ -102,16 +108,18 @@ axioms of consistency, each separate from the others:
 (`powerForm_closed_iff_three`, `expForm_closed_iff_three`). The same holds on laws of `L`: a rule
 that reads each law through a certainty equivalent and meets (D4), a common shift and (D6) at sure
 values is `∝ 2^(β m_λ)` with some `β ≥ 0`, or it takes an action with the greatest `m_λ`, with equal
-chances among the best ones (`certRule_closed_iff`, `Trial/Power/CertEquivClosed.lean`).
+chances among the best ones (`certRule_closed_iff`, `Trial/Power/CertEquivClosed.lean`). With the
+weaker (M2) of Section 2 and positive probabilities the rules are `π(a) ∝ 2^(β m(a))`, where `m(a)`
+is `m_λ(a)`, or the least or the greatest long-term power that can come after `a`
+(`weakCertRule_iff`, `Trial/Power/CertEquivLimits.lean`).
 
 "The least cost" is the least cost with uniform ties, `β = ∞`. It is the limit of the power laws for
 `β → ∞` at every menu (`tendsto_powerLaw_leastRule`).
 
-## 6. Open
+## 6. The exponent `ρ ≠ 1`
 
-- With a weak (M2) the best and the worst value of `L` should join the family as `λ = −∞` and
-  `λ = ∞`, and nothing else `[a sketch]`.
-- (M5), (M6) and (D8) are stated for `ρ = 1`. For `ρ ≠ 1` the present term stands inside the power,
-  `W(s) = E (c(s) + γ Z)^ρ` with the trajectory count `Z` from the successor on, and `L(s)` is no
-  function of the law of `L` at the successors `[a sketch]`; `certEquiv_metric_iff` does not need
-  such a step.
+(M5), (M6) and (D8) are stated for `ρ = 1`. For `ρ ≠ 1` the present term stands inside the power,
+`W(s) = E (c(s) + γ Z)^ρ` with the trajectory count `Z` from the successor on. Then `L(s)` is no
+function of the law of `L` at the successors: `E (c + γ Z)^ρ` is a function of `E Z^ρ`, over all
+laws of `Z`, exactly for `ρ = 1` (`present_of_next_iff`, `Trial/Power/CertEquivOrder.lean`).
+`certEquiv_metric_iff` does not need such a step.

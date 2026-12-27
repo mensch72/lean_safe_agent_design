@@ -209,7 +209,8 @@ Round domain, the switching basis with a rate per unit of time (`SwitchWeights.p
   too (`not_aggregateOnFlaggedModel`, `not_levelLOnFlaggedModel`).  In an example with two rounds
   the aggregate is 8/3 and the sum on the model with the flag is 13/6.
 * `ρ ≠ 1`: C, I, P and T do not contain `ρ`.  Disproved for `ρ = 2`: that the square of the
-  aggregate is `2^(−L)` (`not_aggregateGivesRhoTwo`).  `[open]`: a recursion for L with `ρ ≠ 1`.
+  aggregate is `2^(−L)` (`not_aggregateGivesRhoTwo`).  A recursion in L alone does not exist for
+  `ρ ≠ 1` (`present_of_next_iff`, `Trial/Power/CertEquivOrder.lean`).
 
 ## 6. Commitments
 

@@ -500,6 +500,8 @@ Trial/Power/BirthsWholeLists	version		the lists for the three rules, for whole l
 Trial/Power/BirthsWholeTable	verdicts		eight rules on who is counted; no axiom of the lists can be left out
 Trial/Power/CertEquivClosed	version		the rules on laws of long-term power, if actions may have probability 0
 Trial/Power/CertEquivConsistent	version
+Trial/Power/CertEquivLimits	version		certainty equivalents if a better law need not have a higher one: the least and the greatest value join
+Trial/Power/CertEquivOrder	version		the certainty equivalents fall with their parameter; no step from the next to the present long-term power for other exponents
 Trial/Power/CertEquivRule	version
 Trial/Power/CompoundCut	verdicts
 Trial/Power/CompoundGeneric	version		another axiom: a random split of waypoints must not change the expected count

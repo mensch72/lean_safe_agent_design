@@ -148,9 +148,12 @@ actions of the best class that is present are taken, in proportion to fixed weig
 another case (`threshold_same`, `threshold_axioms`), and so is the least cost, where every cost is a
 class of its own (`leastRule_same`, `Trial/Power/CertEquivClosed.lean`).
 
-- Which cost of a law should be read is still put in by hand (in (D6)). `[a sketch]`: an
-  independence axiom for mixtures, with the shift of `L` and monotonicity, should leave
-  `π(a) ∝ (E 2^(−λL))^(−β/λ)` with one more parameter `λ`; (a) is `λ = 1`, (b) is `λ = κ`.
-- Without (D3), (D2), (D4), (D5) and (D6) should leave the power laws with `β` in `[0, ∞]`, where
-  `β = ∞` is the least cost with uniform ties `[a sketch]`.
-- The limit of the power law for `β → ∞` is the least cost with uniform ties `[open in Lean]`.
+Three points that were open here are settled:
+
+- Which cost of a law is read need not be put in by hand (in (D6)): an independence axiom for
+  mixtures, with the shift of `L` and monotonicity, leaves `π(a) ∝ (E 2^(−λL))^(−β/λ)` with one more
+  parameter `λ`; (a) is `λ = 1`, (b) is `λ = κ` (`certRule_iff_four`,
+  `notes/phase-b-certainty-equivalents.md`).
+- Without (D3), the axioms (D4), (D5) and (D6) leave the power laws with `β` in `[0, ∞]`, where
+  `β = ∞` is the least cost with uniform ties (`powerForm_closed_iff_three`).
+- This is the limit of the power laws for `β → ∞` at every menu (`tendsto_powerLaw_leastRule`).

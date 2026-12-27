@@ -68,8 +68,9 @@ signed form needs a ring and is the negative of the positive one.
   library's long-term power per event is `smEvLP` (`notes/phase-b-embedding.md`);
 * the robot's decision rule (ruling 71): candidates and axioms stand for review, none is chosen
   (`notes/phase-b-decision-rules.md`, `notes/phase-b-certainty-equivalents.md`);
-* for `ρ ≠ 1` no one-step recursion is claimed; general `ρ` beyond the definition
-  `longCostPow` is deferred, as the plan's default says.
+* for `ρ ≠ 1` there is no one-step recursion in the long-term power alone (`present_of_next_iff`,
+  `Trial/Power/CertEquivOrder.lean`); general `ρ` beyond the definition `longCostPow` is deferred,
+  as the plan's default says.
 
 ## 2. Individual power, pointwise from the values of capability
 
