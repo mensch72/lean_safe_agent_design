@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 05:18 UTC)
+## Resume here (27 December 2026, 05:31 UTC)
 
 - **State.** `main` is at merge batch 91 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,17 +17,20 @@ step, is in `HISTORY.md`.
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
 - **Running**: the main session. Batch 91 is merged, with its generated files and its part in the
-  paper draft (Section 8.6, private folder `drafts/paper-power/`). No agent and no helper session
-  runs. The weekly limit is read from the newest `rate_limit_event` of this session (field
-  `seven_day.utilization`): 86 % at 05:17 UTC, 27 December; it resets on 30 December, 23:00 UTC.
-  From 95 % on nothing new is begun; only the closing order is done.
-- **Next, in this order.** (1) A reading of the whole paper draft for order and consistency
-  (abstract, results, tables, open problems). (2) Open points: ways to help several persons that
-  react to what each has got so far (`notes/proposed-rule.md`, Section 10); several harms with the
-  readings of what the humans may do; `notes/weighted-metric.md`, Section 8 (three sides over whole
-  plays, a robot that does not see what the people do). (3) The reference site after some more
-  batches. (4) Closing order at 95 % of the weekly limit: all committed and pushed, paper built and
-  sent, private copies made, this file true.
+  paper draft (Section 8.6, private folder `drafts/paper-power/`). In work: batch 92, a model that
+  is only roughly right (`Trial/Power/Rough*.lean`, not merged yet, copies in the private folder
+  `drafts/task-orders/lean/`): proved are the bounds for the complete metric on hierarchies with a
+  fixed policy and with the note's rule; next come misplaced chance and the goal-free metrics. Two
+  agents read the whole paper draft for contradictions. The weekly limit is read from the newest
+  `rate_limit_event` of this session (field `seven_day.utilization`): 86 % at 05:17 UTC, 27
+  December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the closing
+  order is done.
+- **Next, in this order.** (1) Finish batch 92 (Lean, docstrings, note, registers, merge, generated
+  files, paper). (2) Correct the paper draft after the reading. (3) Open points: ways to help
+  several persons that react to what each has got so far (`notes/proposed-rule.md`, Section 10);
+  several harms with the readings of what the humans may do; `notes/weighted-metric.md`, Section 8.
+  (4) The reference site after some more batches. (5) Closing order at 95 % of the weekly limit: all
+  committed and pushed, paper built and sent, private copies made, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
