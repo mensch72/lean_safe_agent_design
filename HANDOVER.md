@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 09:27 UTC)
+## Resume here (27 December 2026, 09:34 UTC)
 
 - **State.** `main` is at merge batch 100 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,14 +17,18 @@ step, is in `HISTORY.md`.
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
 - **Running**: the main session. No agent and no helper session runs. Batch 101 is under way in the
-  main checkout: `Trial/Power/RoundCapability.lean` and `RoundCapabilityNeeded.lean` (built, with
-  explanations, not committed) prove that in rounds five axioms, (C2a), (C3), (C6a), failure scaling
-  (CF) and a fixed factor for a sure step (CDs), hold exactly for the EMPO paper's capability `E
-  γ^τ`, that (CDs) can be split into (CR) and (CD), and that each axiom is needed; next come the
-  note `notes/power-axiomatics.md`, Section 2, the registers and the merge. The weekly limit is read
-  from the newest `rate_limit_event` of this session (field `seven_day.utilization`): 92 % at 09:14
-  UTC, 27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
-  closing order is done.
+  main checkout, three files, not committed: `Trial/Power/RoundCapability.lean` and
+  `RoundCapabilityNeeded.lean` (built, with explanations) prove that in rounds five axioms, (C2a),
+  (C3), (C6a), failure scaling (CF) and a fixed factor for a sure step (CDs), hold exactly for the
+  EMPO paper's capability `E γ^τ`, that (CDs) can be split into (CR) and (CD), and that each axiom
+  is needed; `RoundCapabilityForms.lean` (first part checked) proves the converse of the first
+  theorem on capability, so (C1a) to (C6a) hold exactly for the form `F (E f(C(s′)))`, and will
+  prove that with (CM), chances that multiply within one step, in place of (CF) exactly the family
+  `(E κ^τ)^σ` is left (the user's question of 3 December in `notes/power-axiomatics.md`, Section 2).
+  Next come this note, the registers, the merge and the paper. The weekly limit is read from the
+  newest `rate_limit_event` of this session (field `seven_day.utilization`): 92 % at 09:26 UTC, 27
+  December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the closing
+  order is done.
 - **Next, in this order.** (1) Batch 101: capability in rounds. Three more axioms (failure scaling,
   timing of risk, consistent delay; `notes/power-axiomatics.md`, Section 2, so far by hand only)
   should leave exactly the EMPO paper's capability `γ E C(s′)`; to be proved in Lean with the lemmas
