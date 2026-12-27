@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 23:49 UTC)
+## Resume here (27 December 2026, 23:52 UTC)
 
 - **State.** `main` is at merge batch 116 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,29 +16,34 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: open points of `notes/weighted-metric.md` (see "Next"). Since 27 December, 20:12 UTC,
-  the session that had made the merge of 19 December goes on, on a machine and an account of its own
-  and without agents. It works in one checkout, makes one gate per batch there, and pushes to `main`
-  only. The merge batches 1 to 116 and their generated files are on `main`. Files that have not
-  passed the gate yet are kept in the private folder `drafts/merge-tools/b<batch>/`. The paper draft
-  (private folder `drafts/paper-power/`) is in step with `main`; the example of batch 116 is its
-  Section "An example with three levels". The weekly limit of this account stood at 15 % at 23:42
-  UTC, 27 December, and is reset on 1 January, 10:00 UTC. The user, 27 December: "do it
-  economically! keep pushing regularly, and stop when reaching 95% of the weekly usage limit.",
-  "before the 95% limit, only stop when you have a blocker that only i can resolve and nothing else
-  can be done instead." (ruling 124), and "when a 5-hour limit lifts, always resume automatically
-  (set a trigger!)" (ruling 125).
-- **Next, in this order.** (1) The short document on the most promising variant of the metric, which
-  the user asked for in December (`power-variant.tex`), is compiled, brought into step with the
-  batches 115 and 116, and kept in the private folder `drafts/power-variant/`. (2) Open points of
-  the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
-  `notes/proposed-rule.md` Section 10; further marks "by hand" in Lean headers and in the notes on
-  power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session
-  looks for the next useful work itself (ruling 124). After each two or three batches the generated
-  files (`tools/browser/build.py`, `tools/map/map.py`). The private reference page for the user
-  ("What the definitions say", state of batch 88) belongs to another account and cannot be reached
-  from here; it needs no change, because no definition behind a main theorem has changed since
-  (compared on 27 December).
+- **Running**: batch 117, a count that does not depend on how finely time is cut (see "Next"). Since
+  27 December, 20:12 UTC, the session that had made the merge of 19 December goes on, on a machine
+  and an account of its own and without agents. It works in one checkout, makes one gate per batch
+  there, and pushes to `main` only. The merge batches 1 to 116 and their generated files are on
+  `main`. Files that have not passed the gate yet are kept in the private folder
+  `drafts/merge-tools/b<batch>/`. The paper draft (private folder `drafts/paper-power/`) is in step
+  with `main`; the example of batch 116 is its Section "An example with three levels". The short
+  document on one candidate metric, which the user asked for in December, is up to date (4 pages,
+  private folder `drafts/power-variant/`; sent to the user on 27 December, 23:51 UTC). The weekly
+  limit of this account stood at 16 % at 23:49 UTC, 27 December, and is reset on 1 January, 10:00
+  UTC. The user, 27 December: "do it economically! keep pushing regularly, and stop when reaching
+  95% of the weekly usage limit.", "before the 95% limit, only stop when you have a blocker that
+  only i can resolve and nothing else can be done instead." (ruling 124), and "when a 5-hour limit
+  lifts, always resume automatically (set a trigger!)" (ruling 125).
+- **Next, in this order.** (1) Batch 117: refinement in time. The count of paths grows without bound
+  if a wait is cut into more and more events. If the 1 for each event is replaced by a term for the
+  length of the stay, the count does not depend on the cut exactly if this term is the discounted
+  length, `(1 − r^d)/(−ln r)` for a step with the factor `r^d`; that is the variant D-t of the
+  user's draft on weighted metrics. To be done: the functional equation, the count with this term on
+  hierarchies, cuts, limits; a variant beside the metric, no choice. (2) Open points of the notes:
+  `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md`
+  Section 10; further marks "by hand" in Lean headers and in the notes on power
+  (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session looks for
+  the next useful work itself (ruling 124). After each two or three batches the generated files
+  (`tools/browser/build.py`, `tools/map/map.py`). The private reference page for the user ("What the
+  definitions say", state of batch 88) belongs to another account and cannot be reached from here;
+  it needs no change, because no definition behind a main theorem has changed since (compared on 27
+  December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
