@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 12:12 UTC)
+## Resume here (27 December 2026, 12:19 UTC)
 
 - **State.** `main` is at merge batch 108 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,19 +16,18 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
-  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 94 % at 12:06 UTC,
-  27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun, and only the
-  closing order follows: everything committed and pushed, the paper draft built, stored privately
-  and sent, HANDOVER.md true and complete.
-- **Next, in this order.** (1) The generated files after batch 108, and its results in the paper
-  draft (private folder `drafts/paper-power/`, in step with batch 107). (2) From 95 % of the weekly
-  limit on: the closing order. (3) After the reset on 30 December, 23:00 UTC, or before, if the
-  limit allows: whether the bounds of `Rough.near_both` are the least ones
-  (`notes/weighted-metric.md`, Section 8); the constant of the least loss with a record
-  (`notes/proposed-rule.md`, Section 10); the other open points there and in `notes/goal-free.md`,
-  Section 18; statements of the paper draft that are still marked "by hand"; the private reference
-  page of definitions, which shows the state of batch 88.
+- **Running**: the main session is closing for this week. No agent and no helper session runs. The
+  weekly limit is read from the newest `rate_limit_event` of this session (field
+  `seven_day.utilization`): 95 % at 12:16 UTC, 27 December; it resets on 30 December, 23:00 UTC. The
+  merge batches 1 to 108 are on `main` with their generated files, nothing is half done, and the
+  paper draft (private folder `drafts/paper-power/`, 131 pages) is in step with batch 108. An hourly
+  scheduled task wakes the main session; after the reset it goes on with the next item.
+- **Next, in this order.** After the reset on 30 December, 23:00 UTC, or before, in small complete
+  steps, if the limit allows: (1) whether the bounds of `Rough.near_both` are the least ones
+  (`notes/weighted-metric.md`, Section 8); (2) the constant of the least loss with a record
+  (`notes/proposed-rule.md`, Section 10); (3) the other open points there and in
+  `notes/goal-free.md`, Section 18; (4) statements of the paper draft that are still marked "by
+  hand"; (5) the private reference page of definitions, which shows the state of batch 88.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
