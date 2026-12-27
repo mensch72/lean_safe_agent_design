@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 03:10 UTC)
+## Resume here (27 December 2026, 03:21 UTC)
 
 - **State.** `main` is at merge batch 88 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -18,15 +18,15 @@ step, is in `HISTORY.md`.
   definitions mean and what else could be meant.
 - **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
   the newest `rate_limit_event` of this session (field `seven_day.utilization`): 85 % at 02:57 UTC,
-  27 December; from 95 % on only the closing order.
-- **Next, in this order.** (1) The generated files after batch 88. (2) The paper draft (private
-  folder `drafts/paper-power/`): looks in the section on uncertain models, several persons over a
-  whole play in the section on the robot's behaviour, with claims and index of formal statements;
-  build, push, send the PDF. (3) The private site "What the definitions say" for the batches that it
-  does not cover yet (it shows the state of batch 80). (4) The open points of
-  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8. (5) From 95 %
-  of the weekly limit on: nothing new, only the closing order (all committed and pushed, paper
-  built, pushed and sent, this file true and complete).
+  27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
+  closing order below is done.
+- **Next, in this order.** (a) Several people to help over a whole play: ways to help that remember
+  what has been done, between one lot before the play and a new lot in every choice (Section 10 of
+  `notes/proposed-rule.md`): definitions, axioms, what each person is assured of, what a report can
+  gain. (b) The other open points of that section and of Section 8 of `notes/weighted-metric.md`.
+  (c) The private paper draft holds everything up to batch 88 (`drafts/paper-power/`, 107 pages);
+  the private page "What the definitions say" is brought to batch 88. (d) Closing order at 95 % of
+  the weekly limit: all committed and pushed, paper built and stored, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
