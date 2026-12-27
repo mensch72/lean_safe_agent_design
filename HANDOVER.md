@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 01:15 UTC)
+## Resume here (27 December 2026, 01:27 UTC)
 
 - **State.** `main` is at merge batch 85 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -26,17 +26,19 @@ step, is in `HISTORY.md`.
   done (all committed and pushed, paper built, pushed and sent, private copies, this file). Ruling
   123 (26 December) holds: only decisions that cannot be undone go to the user. The private site
   "What the definitions say" is that of batch 80.
-- **Next, in this order.** (1) In work, not yet committed: metrics strictly between `leastPossible`
-  and `mostPossible`. `Trial/GoalFree/OnlyPossibleCosts.lean` (main checkout; copy in the private
-  folder `drafts/task-orders/lean/`): for each `r ≥ 1` the weights `b` with `∑_y b_y d_y ≥ min_i
-  (∑_{y possible under i} d_y^r)^(1/r)` for all costs `d ≥ 0` fit the ways in which situations are
-  put together (`costWeights_rule`). Still to do: `r = 1` gives the least metric (duality), `r → ∞`
-  the greatest, the power is continuous in `1/r`; so in each situation every value between the two
-  is taken by such a metric. Then docstrings, `notes/goal-free.md` Sections 9, 16, 18, registers,
-  merge batch 86. (2) The paper draft: the theorem of batch 85 is in the working copy (private
-  folder `drafts/paper-power/`, next push), then that of batch 86; send the PDF. (3) The private
-  site "What the definitions say" for the batches 81 to 86. (4) The open points of
-  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
+- **Next, in this order.** (1) Merge batch 86, in work in the main checkout, not yet committed
+  (copies in the private folder `drafts/task-orders/lean/`): `Trial/GoalFree/OnlyPossibleCosts.lean`
+  and `OnlyPossibleValues.lean` (proved, with explanations): a family of metrics `betweenPossible
+  r`, `r ≥ 1`, from `leastPossible` to `mostPossible`, and in each situation the powers of all
+  metrics of this kind are exactly the numbers between the two (`onlyPossible_values`).
+  `OnlyPossibleMixed.lean`: from each rule for the weights and each `q ≥ 1` a further one (weights
+  that are at least a mean of weights whose powers of order `q` are admissible); with `BlockWeights`
+  this gives a second family, and it is not contained in the first (by hand; the example is
+  `threeWays` with a small volume of one outcome). Then `notes/goal-free.md` Sections 9, 16, 18,
+  registers. (2) The paper draft (private folder `drafts/paper-power/`): the theorem of batch 85 is
+  pushed; add batch 86, send the PDF. (3) The private site "What the definitions say" for the
+  batches 81 to 86. (4) The open points of `notes/proposed-rule.md`, Section 10, and of
+  `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
