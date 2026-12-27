@@ -3,19 +3,19 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 883 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 892 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
-The modules stand under 54 topics. The mark in front of a module:
+The modules stand under 55 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 281: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 283: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 90: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 132: which axioms a given metric or rule meets, without a characterisation
+  * **verdicts**, 137: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 118: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
   * **example**, 91: worked numbers, or a test that a definition can be computed
-  * **tools**, 169: lemmas and constructions that other files use
+  * **tools**, 171: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
 ## Topics
@@ -30,6 +30,7 @@ The modules stand under 54 topics. The mark in front of a module:
 | [Plays that may never end](#plays-that-may-never-end) | What is the metric where situations can recur? | 1 | 8 | 7 |
 | [Models that are uncertain among several](#models-that-are-uncertain-among-several) | What is the metric if it is not known which of several models holds? |  |  | 6 |
 | [What a person can reach while others act, too](#what-a-person-can-reach-while-others-act-too) | Which chance of a goal counts if it also depends on what the other people and the robot do? |  | 3 | 10 |
+| [A model that is only roughly right](#a-model-that-is-only-roughly-right) | How far off are the metric and the robot's behaviour if the chances in the model are not quite right? |  |  | 9 |
 | [Births, deaths, and which human lives which life](#births-deaths-and-which-human-lives-which-life) | Who is counted if people are born or die, and does it matter which human lives which life? |  |  | 42 |
 | **Power without goals** | | | | |
 | [One choice with finitely many outcomes](#one-choice-with-finitely-many-outcomes) | Which axioms that name no goal leave exactly the individual power of the note? | 1 | 15 | 9 |
@@ -376,6 +377,35 @@ Which chance of a goal counts if it also depends on what the other people and th
 | verdicts | [`AxiomPool/OthersNeeded`](Trial/AxiomPool/OthersNeeded.lean) | No axiom in the lists can be left out (no axiom in the lists of the other files can be left out) |
 | verdicts | [`AxiomPool/OthersTable`](Trial/AxiomPool/OthersTable.lean) | The table of verdicts: four readings, fifteen axioms (fifteen axioms and four readings) |
 | tools | [`AxiomPool/OthersValue`](Trial/AxiomPool/OthersValue.lean) | What a person can make sure of, whatever the others do (the sure chance with secret lots (minimax theorem), and what the other files use of it) |
+
+### A model that is only roughly right
+
+How far off are the metric and the robot's behaviour if the chances in the model are not quite right?
+
+* [`Rough.near_fixed`](Trial/Rules/RoughRule.lean#L124): A model that is only roughly right, with a fixed behaviour of the robot: the errors of the single steps add up.
+* [`Rough.near_rule`](Trial/Rules/RoughRule.lean#L423): A model that is only roughly right, with a robot that follows the rule of the note: the error stays bounded.
+* [`Rough.rule_tendsto`](Trial/Rules/RoughRule.lean#L481): if the models get better and better, the behaviour goes to the behaviour in the right model.
+* [`Rough.steady_any`](Trial/Power/RoughShift.lean#L525): if all volumes can occur, misplaced chance has a bounded effect just if `ζ = 1`.
+* [`Rough.steady_large`](Trial/Power/RoughShift.lean#L497): if every volume is at least 1, misplaced chance has a bounded effect just if `ζ ≥ 1`.
+* [`Rough.steady_total`](Trial/Power/RoughShift.lean#L509): if the volumes are at most 1 in total, misplaced chance has a bounded effect just if `ζ ≤ 1`.
+* [`GoalFree.errors_isLUB`](Trial/GoalFree/RoughLeast.lean#L219): the least bound for the metric of order `β ≠ 0` is `((1 + (ζ−1)β)/|β|) ε` bits, for every `ε ≥ 0`.
+* [`GoalFree.roughOrder_iff`](Trial/GoalFree/RoughLeast.lean#L292): The metrics without goals that have a bound for small errors in the chances.
+* [`GoalFree.lotRough_family_iff`](Trial/GoalFree/RoughLots.lean#L251): The individual power from the effect of errors in a seen lot.
+* [`GoalFree.shift_not_bdd`](Trial/GoalFree/RoughMissing.lean#L164): No metric with the axioms on options and on seen lots has a bound for misplaced chance, however little of it there is.
+* **Read first**: `RoughNumbers` (what right up to a factor means), `RoughHier` and `RoughRule` (the complete metric and the rule of the note), `RoughShift` (chance in the wrong place). For metrics without goals: `Rough` (bounds), `RoughCases` (Klyubin's empowerment has none), `RoughLeast` (the least bounds, and which metrics have one), `RoughLots` (errors in a seen lot), `RoughMissing` (misplaced chance).
+* Notes: [`weighted-metric`](notes/weighted-metric.md), [`goal-free`](notes/goal-free.md), [`error-bounds`](notes/error-bounds.md).
+
+| | in the trial, `Trial/` | what it holds |
+|---|---|---|
+| version | [`GoalFree/RoughLeast`](Trial/GoalFree/RoughLeast.lean) | Which metrics have a bound for small errors in the chances, and the least bound (the least bounds, and the metrics that have one) |
+| version | [`GoalFree/RoughLots`](Trial/GoalFree/RoughLots.lean) | Errors in the chances of a seen lot (errors in the chances of a seen lot, and a list for the individual power) |
+| verdicts | [`GoalFree/Rough`](Trial/GoalFree/Rough.lean) | Small errors in the chances, for metrics without goals (which metrics without goals have a bound for small errors in the chances) |
+| verdicts | [`GoalFree/RoughCases`](Trial/GoalFree/RoughCases.lean) | Klyubin's empowerment has no bound for small errors in the chances (the mean in bits after a seen lot has no bound for small errors) |
+| verdicts | [`GoalFree/RoughMissing`](Trial/GoalFree/RoughMissing.lean) | Misplaced chance, for metrics without goals (misplaced chance: no metric without goals has a bound) |
+| verdicts | [`Power/RoughShift`](Trial/Power/RoughShift.lean) | Chance that the model puts in the wrong place (for which exponents and volumes misplaced chance has a bounded effect, at the last choice of a play) |
+| verdicts | [`Rules/RoughRule`](Trial/Rules/RoughRule.lean) | How far off the metric and the robot are if the model is only roughly right (how far off the metric and the robot are if the model is only roughly right) |
+| tools | [`Power/RoughNumbers`](Trial/Power/RoughNumbers.lean) | Numbers that are right up to a factor (numbers, laws and levels that are right up to a factor) |
+| tools | [`Rules/RoughHier`](Trial/Rules/RoughHier.lean) | Two hierarchies whose chances are nearly the same (two hierarchies whose chances are nearly the same: the error of each part of the metric) |
 
 ### Births, deaths, and which human lives which life
 
