@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 09:47 UTC)
+## Resume here (27 December 2026, 09:53 UTC)
 
 - **State.** `main` is at merge batch 101 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,14 +16,18 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. No agent and no helper session runs. The generated files after
-  batch 101 are being made. The weekly limit is read from the newest `rate_limit_event` of this
-  session (field `seven_day.utilization`): 92 % at 09:45 UTC, 27 December; it resets on 30 December,
-  23:00 UTC. From 95 % on nothing new is begun; only the closing order is done.
-- **Next, in this order.** (1) The generated files after batch 101. The paper draft (private folder
-  `drafts/paper-power/`, 128 pages) is in step with batch 101; no claim in it rests on a calculation
-  by hand alone any more, except numbers in examples and remarks, which its Appendix on calculations
-  by hand lists. (2) The least factor for `η < 1` (`notes/weighted-metric.md`, Section 8). (3) The
+- **Running**: the main session. No agent and no helper session runs. Batch 102 is being written in
+  the main checkout (uncommitted): `Trial/Rules/LedgerMany.lean` is proved (the loss with a record
+  is at least `G √(n ⌊log₂ N⌋) / 10` for somebody, so its order is known); its explanations, the
+  notes and the registers are not written yet. The weekly limit is read from the newest
+  `rate_limit_event` of this session (field `seven_day.utilization`): 92 % at 09:45 UTC, 27
+  December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the closing
+  order is done.
+- **Next, in this order.** (1) Batch 102: `LedgerMany.lean` (above), and which capabilities in
+  rounds are left without the axiom on consistent delay (CD): exactly the means of `γ β^(τ−1)`, so
+  far by hand only (`notes/power-axiomatics.md`, Section 2). Then `notes/proposed-rule.md`, Section
+  9.3, the registers and the paper draft (private folder `drafts/paper-power/`, 128 pages, in step
+  with batch 101). (2) The least factor for `η < 1` (`notes/weighted-metric.md`, Section 8). (3) The
   reference site after some more batches. (4) Closing order at 95 % of the weekly limit: all
   committed and pushed, paper built and sent, private copies made, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
