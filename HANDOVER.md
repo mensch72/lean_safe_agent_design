@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 11:14 UTC)
+## Resume here (27 December 2026, 11:31 UTC)
 
-- **State.** `main` is at merge batch 104 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 105 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,22 +16,19 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. Batch 104 is merged with its generated files, and the paper draft
-  (private folder `drafts/paper-power/`, 130 pages) is in step with it. One reader compares the
-  newest claims of the paper (R71 to R84, C9 to C15) with the Lean statements; its report goes to
-  the private folder `drafts/audit-15/`. Batch 105 has begun: the least bounds for the errors of a
-  roughly right model if the robot does the same in both models. The weekly limit stands at 93 %
-  (10:54 UTC); it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun, and only the
-  closing order follows.
-- **Next, in this order.** (1) Batch 105, new files `Trial/Rules/RoughFixed.lean` and
-  `RoughFixedGrows.lean`: with the same behaviour in both models, chances and times off by `ε` bits
-  and the edge off by `ε₀` bits, the least bounds with `n ≥ 1` moves left are `ε₀ + nε` for the
-  power and `ε₀ + ε·max(n + 1/η, 1 + n/η)` for the long-term level; so far this is worked out by
-  hand. Also: over a whole play no bound in terms of misplaced chance alone, for any `ζ`. (2) The
-  corrections from the check of the newest claims, in the paper and the notes. (3) From 95 % of the
-  weekly limit on: the closing order (everything committed and pushed, the paper draft sent as PDF,
-  HANDOVER.md complete). (4) After the reset: the open points in `notes/proposed-rule.md` Section
-  10, `notes/weighted-metric.md` Section 8 and `notes/goal-free.md` Section 18.
+- **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
+  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 94 % at 11:24 UTC,
+  27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun, and only the
+  closing order follows: everything committed and pushed, the paper draft built, stored privately
+  and sent, HANDOVER.md true and complete.
+- **Next, in this order.** (1) The generated files after batch 105, and its results in the paper
+  draft (private folder `drafts/paper-power/`, in step with batch 104), with the corrections of the
+  independent comparison (private folder `drafts/audit-15/`). (2) From 95 % of the weekly limit on:
+  the closing order. (3) After the reset on 30 December, 23:00 UTC, or before, if the limit allows:
+  the least bounds for a robot that follows the rule if chances and times are wrong, too
+  (`notes/weighted-metric.md`, Section 8), the constant of the least loss with a record
+  (`notes/proposed-rule.md`, Section 10), and the other open points there and in
+  `notes/goal-free.md`, Section 18.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -61,7 +58,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 104 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 105 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -462,6 +459,18 @@ step, is in `HISTORY.md`.
   `(1 + 2β)^n ε₀`, and two actions are enough (`Rough.evenBounds_two`). `Rough.error_grows` now says
   that all its moves take the time 1. (4) `notes/weighted-metric.md`, Section 7.4, has the result
   with its reason and the example; Section 8 the open points.
+- **Merge batch 105 (27 December, GATE-OK at 11:31 UTC): the least bounds for the errors of a
+  roughly right model if the robot does the same in both models.** Chances and times of each move
+  are wrong by at most `ε` bits, the values at the edge by at most `ε₀` bits, and `n ≥ 1` moves are
+  left. (1) `Rough.near_lasting` (`Trial/Rules/RoughFixed.lean`): the long-term levels differ by at
+  most `ε₀ + max(n + 1/η, 1 + n/η) ε` bits; `near_fixed` had `(1 + 1/η)(ε₀ + n ε)`. (2)
+  `Rough.fixedBounds_iff` (`Trial/Rules/RoughFixedGrows.lean`): this bound and `ε₀ + n ε` for the
+  powers are the least ones, for all positive numbers of the metric, already with one person, one
+  model and a robot with a single action. (3) `Rough.misplaced_open`: over more than one move no
+  bound depends only on how much chance is in the wrong place. The note (`notes/weighted-metric.md`,
+  Section 7.4) said (2) for the powers and (3) by hand. An independent comparison of the newest
+  claims of the paper draft with Lean found one outdated sentence in the header of
+  `RoughGrowsFactor.lean` and two unclear ones in the note; they are corrected here.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

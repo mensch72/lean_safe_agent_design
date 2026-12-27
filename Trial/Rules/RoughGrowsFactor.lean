@@ -38,7 +38,7 @@ factor `1 + 2β`.
 These statements hold in the limit of large `j`. `chain_tends` has the limits, `rest_sub` the
 factor.
 
-For `η < 1` the least factor lies between `1 + 2β` and `1 + 2β/η`. Which one it is is open.
+For `η < 1` the least factor is `1 + 2β/η` (`RoughGrowsLeast.lean`).
 -/
 
 namespace SafeAgents.Rough
