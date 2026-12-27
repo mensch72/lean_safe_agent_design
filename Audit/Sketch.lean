@@ -128,6 +128,7 @@ import Trial.GoalFree.EveryOrderIff
 import Trial.GoalFree.HierEndless
 import Trial.GoalFree.HierEndlessUnique
 import Trial.GoalFree.HierNeeded
+import Trial.GoalFree.HitOrMiss
 import Trial.GoalFree.KnownGoals
 import Trial.GoalFree.KnownMeasures
 import Trial.GoalFree.KnownPlans
@@ -536,6 +537,7 @@ import Trial.Power.RelabelSM
 import Trial.Power.RelabelTick
 import Trial.Power.RelabelTraj
 import Trial.Power.RelabelUnique
+import Trial.Power.RemarksLevels
 import Trial.Power.RoughNumbers
 import Trial.Power.RoughShift
 import Trial.Power.Round
@@ -742,6 +744,7 @@ import Trial.Rules.PrincipalsPlayShare
 import Trial.Rules.PrincipalsRule
 import Trial.Rules.PrincipalsSay
 import Trial.Rules.PrincipalsTurns
+import Trial.Rules.PrincipalsTurnsAll
 import Trial.Rules.PrincipalsTurnsIff
 import Trial.Rules.PrincipalsTurnsRenew
 import Trial.Rules.PrincipalsTurnsSpread

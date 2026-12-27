@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 13:44 UTC)
+## Resume here (27 December 2026, 13:47 UTC)
 
-- **State.** `main` is at merge batch 110 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 111 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,19 +16,17 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. No agent and no helper session runs. The merge batches 1 to 110 are
-  on `main`, and the generated files belong to batch 110. The paper draft (private folder
-  `drafts/paper-power/`, 132 pages) is in step with `main`. The weekly limit is read from the newest
-  `rate_limit_event` of this session (field `seven_day.utilization`): 95 % at 13:32 UTC, 27
-  December; it resets on 30 December, 23:00 UTC. At about 98 % the session stops with everything in
-  order; an hourly scheduled task wakes it after the reset.
-- **Next, in this order.** (1) Batch 111, in progress: remarks of the paper draft that are only
-  calculated by hand (its appendix "The calculations by hand"), as checked statements in Lean;
-  unfinished files lie in the private folder `drafts/merge-tools/b111/plain/` (so far
-  `Trial/Rules/PrincipalsTurnsAll.lean` and `Trial/Power/RemarksLevels.lean`, both without errors,
-  still without explanations). (2) Open points of `notes/proposed-rule.md`, Section 10,
-  `notes/weighted-metric.md`, Section 8, and `notes/goal-free.md`, Section 18. (3) The private
-  reference page of definitions, which shows the state of batch 88.
+- **Running**: the main session. No agent and no helper session runs. The merge batches 1 to 111 are
+  on `main`. The weekly limit is read from the newest `rate_limit_event` of this session (field
+  `seven_day.utilization`): 95 % at 13:32 UTC, 27 December; at 98 % the session stops with
+  everything in order and goes on after the reset (30 December, 23:00 UTC).
+- **Next, in this order.** (1) The generated files after batch 111, and its results in the paper
+  draft (private folder `drafts/paper-power/`, in step with batch 110): the marks for calculations
+  by hand that are now covered go. (2) Batch 112, further remarks of this kind in Lean: rounds in
+  which different paths meet in one state (`notes/goal-free.md`, Section 10), and the small examples
+  of `notes/proposed-rule.md` that are marked **[by hand]**. (3) Open points of the notes:
+  `notes/proposed-rule.md` Section 10, `notes/weighted-metric.md` Section 8, `notes/goal-free.md`
+  Section 18.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -58,7 +56,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 110 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 111 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -515,6 +513,17 @@ step, is in `HISTORY.md`.
   (1 − 5/√(2 ln N) − 2 ln N / n)`. So a bound `c G √(n ln N)` can be promised for all `N ≥ 2` and `n
   ≥ 1` if and only if `c ≥ √(1/2)` (`Ledger.least_factor`). Note: `notes/proposed-rule.md`, Section
   9.3. For a fixed number of persons, for example two, the least loss is open (Section 10).
+- **Merge batch 111 (27 December, GATE-OK at 13:47 UTC): remarks that were only calculated by hand,
+  now in Lean.** `Trial/Rules/PrincipalsTurnsAll.lean`: a robot that draws a list of persons before
+  the play, and one that draws the next person after each choice from those helped so far, follow
+  the same rules (`Course.follow_eq_turns`, `Course.turns_eq_follow`).
+  `Trial/Power/RemarksLevels.lean`: small facts about the closed formulas, such as changes of the
+  unit (`Remarks.levelP_units`), the limit of a large exponent (`Remarks.levelL_tendsto`), how much
+  more for each of two persons is worth one bit more for one of them (`Remarks.evenGain_iff`), and
+  the numbers of an example (`Remarks.halls_one`, `Remarks.halls_two`).
+  `Trial/GoalFree/HitOrMiss.lean`: 1024 plans that mostly fail, with the values of all metrics of
+  the family from the axioms alone (`GoalFree.hitOrMiss_numbers`). Notes: `notes/proposed-rule.md`
+  Section 9.3, `notes/weighted-metric.md` Section 7, `notes/goal-free.md` Section 9.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

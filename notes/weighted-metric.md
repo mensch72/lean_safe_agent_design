@@ -667,6 +667,16 @@ that who lives now counts as if it always lived (`whole_death_moment`).
   ends, again exactly one policy is consistent with the note's rule (`OpenHier.plans_exactly_one`,
   `.plans_bind`), for example if each action may be repeated a number of times
   (`.repeat_exactly_one`). Plans of one move give back the rule for actions (`.repeat_zero`).
+* *Small facts about the formulas* **[Lean]** (`Trial/Power/RemarksLevels.lean`). If the individual
+  power is measured in a unit that is smaller by the factor `ζ`, the exponent `ξ` is divided by `ζ`
+  (`Remarks.levelP_units`). In terms of the numbers `2^(I_h)` the power of all is Atkinson's mean
+  with the parameter `1 + ξ`, if the weights add up to 1 (`.levelP_atkinson`). Let two persons have
+  the same power. Then `−(1/ξ) log₂ ((1 + 2^(−ξ))/2)` bits more for each of them are worth as much
+  as one bit more for one of them (`.evenGain_iff`). This number goes to 1/2 for `ξ → 0`, is about
+  0.415 for `ξ = 1`, and falls with `ξ` (`.evenGain_tendsto`, `.evenGain_one`, `.evenGain_anti`).
+  For `η → ∞` only the lowest power that can occur matters: the level over cases with the weights
+  `u_k` exceeds the lowest power by at most `(1/η) log₂ (1/u_k)`, with `k` the case where it occurs
+  (`.levelL_between`, `.levelL_tendsto`).
 * *Earlier theorems* characterise parts of the metric on other kinds of models: the state weights on
   Round models (`firstTheoremCountWeightedAll`); the weights of players and the form of `P` for
   goals that are sets of states (`smFirstTheoremPWeightedScale`); time weights and `η > 0` on the

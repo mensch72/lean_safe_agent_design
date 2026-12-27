@@ -186,6 +186,7 @@ Trial/GoalFree/EveryOrderIff	version		one list for the metrics of all orders up 
 Trial/GoalFree/HierEndless	version		characterisation without goals for plays that may never end
 Trial/GoalFree/HierEndlessUnique	version		the same with exactly one choice of the numbers
 Trial/GoalFree/HierNeeded	needed		final theorem for the seventeen conditions
+Trial/GoalFree/HitOrMiss	example		1024 plans that mostly fail: the values of all metrics of the family follow from the axioms
 Trial/GoalFree/KnownGoals	verdicts		the best chance averaged over all goals, against the five axioms
 Trial/GoalFree/KnownMeasures	verdicts		the entropy of the outcome, the number of outcomes in reach, the capacities of all orders
 Trial/GoalFree/KnownPlans	verdicts		measures that change if a plan is written down twice
@@ -594,6 +595,7 @@ Trial/Power/RelabelSM	version
 Trial/Power/RelabelTick	version
 Trial/Power/RelabelTraj	verdicts
 Trial/Power/RelabelUnique	verdicts		a check of the definition: there is exactly one relabelled model; no file uses it
+Trial/Power/RemarksLevels	example		numbers of examples, limits and changes of units for the closed formulas
 Trial/Power/RoughNumbers	tools		numbers, laws and levels that are right up to a factor
 Trial/Power/RoughShift	verdicts		for which exponents and volumes misplaced chance has a bounded effect, at the last choice of a play
 Trial/Power/Round	example		the definitions are in `SafeAgents/Models/Round.lean`
@@ -800,6 +802,7 @@ Trial/Rules/PrincipalsPlayShare	verdicts		shares of a whole play exclude rules t
 Trial/Rules/PrincipalsRule	version
 Trial/Rules/PrincipalsSay	verdicts		for the two rules of Principals
 Trial/Rules/PrincipalsTurns	version		several principals take turns by a schedule: what a report can change, which share is guaranteed
+Trial/Rules/PrincipalsTurnsAll	link		a list of persons drawn before the play, or the next person drawn after each choice: the same rules
 Trial/Rules/PrincipalsTurnsIff	verdicts		among schedules only one lot before the play has a small say or gives shares
 Trial/Rules/PrincipalsTurnsRenew	version		a lot that is drawn again now and then
 Trial/Rules/PrincipalsTurnsSpread	verdicts		mean and risk of schedules in separate choices

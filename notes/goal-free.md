@@ -403,10 +403,13 @@ taken with `Q`, comes the term `−κ ∑_a p_a ∑_y Q(y | a) log₂ (Q(y | a) 
   afterwards. Each plan can then count with one side of the coin, and this is worth `ζ − κ` bits.
 
 So `ζ I_h` counts as if luck could be had for `ζ` bits per bit, and `E^ζ` as if it could not be had
-at any price. An example [by hand]: each of 1024 plans hits a target of its own with the chance 1/8,
-and otherwise fails, all failures being the same outcome. Then `E = 10/8 = 1.25`, and `I_h` for
-`ζ = 1`, `r = 0` is `log₂ (1024/8 + 7/8) = 7.0`: a free choice among 1024 targets is worth 10 bits,
-and to count on a hit costs 3.
+at any price. An example (`Trial/GoalFree/HitOrMiss.lean`): each of 1024 plans hits a target of its
+own with the chance 1/8, and otherwise fails, all failures being the same outcome. Then
+`E = 10/8 = 1.25`, and `I_h` for `ζ = 1`, `r = 0` is `log₂ (1024/8 + 7/8) = 7.0`: a free choice
+among 1024 targets is worth 10 bits, and to count on a hit costs 3 (`hitOrMiss_numbers`). Both
+numbers follow from the axioms alone. So does the one of the metrics between: with the order `β` it
+is `(1/β) log₂ (1024^β/8 + 7/8)`, for example 2.6, 4.6 and 6.1 bits for `β = 1/4`, `1/2` and `3/4`
+(`hitOrMiss_mean`; the last three numbers are rounded by hand).
 
 ## 10. Several rounds
 

@@ -50,8 +50,8 @@ notes = ["weighted-metric"]
 ask = "Do the axioms leave exactly the metric of the note, with exactly one choice of its six numbers?"
 main = ["SafeAgents.timeMetricAxioms_iff_unique"]
 also = ["SafeAgents.WholeMetric.metricAxioms_iff", "SafeAgents.timeMetric_sure"]
-order = "`RandMetric` states the list for durations with any law, `RandMetricSure` has the theorem. `WholeMetric…` is the list for sure durations, a special case of the metric (`timeMetric_sure`); there each of the 31 axioms is shown to be needed (`WholeMetricIndep`)."
-modules = ["Power/WholeMetric*", "Power/RandMetric*", "Power/SemiMarkovMetric", "Power/SemiMarkovWay"]
+order = "`RandMetric` states the list for durations with any law, `RandMetricSure` has the theorem. `WholeMetric…` is the list for sure durations, a special case of the metric (`timeMetric_sure`); there each of the 31 axioms is shown to be needed (`WholeMetricIndep`). `RemarksLevels` has small facts about the formulas: units, limits, numbers."
+modules = ["Power/WholeMetric*", "Power/RemarksLevels", "Power/RandMetric*", "Power/SemiMarkovMetric", "Power/SemiMarkovWay"]
 
 [[topic]]
 part = "The metric of the published note"
@@ -130,8 +130,8 @@ notes = ["goal-free"]
 ask = "What lies between the regularised version and individual power, and which list of axioms holds for all of it?"
 main = ["SafeAgents.GoalFree.family_iff"]
 also = ["SafeAgents.GoalFree.everyOrder_iff", "SafeAgents.GoalFree.optionMetrics_cases", "SafeAgents.GoalFree.coinAtLeast_family_iff", "SafeAgents.GoalFree.mixPower_meets"]
-order = "`Between` (the metrics), `Family` (one list for all orders `β`). `Mean…` and `Order…` are lemmas on means of an order. `EveryOrder…`: one list for all orders up to 1, orders below 0 among them; `LowPower…` has the metrics of these orders and the proof that there are no others. `OnlyPossible…`: the case that this list leaves out, where only counts which outcomes are possible. `VersionsCoinAtLeast`: a coin costs at least the unit; `VersionsMix`: mixtures of the two ends."
-modules = ["GoalFree/Between*", "GoalFree/Family", "GoalFree/Mean*", "GoalFree/Order*", "GoalFree/Bent", "GoalFree/LotStrict", "GoalFree/LowPower*", "GoalFree/EveryOrder*", "GoalFree/OnlyPossible*", "GoalFree/VersionsCoinAtLeast", "GoalFree/VersionsMix*"]
+order = "`Between` (the metrics), `Family` (one list for all orders `β`), `HitOrMiss` (an example with numbers). `Mean…` and `Order…` are lemmas on means of an order. `EveryOrder…`: one list for all orders up to 1, orders below 0 among them; `LowPower…` has the metrics of these orders and the proof that there are no others. `OnlyPossible…`: the case that this list leaves out, where only counts which outcomes are possible. `VersionsCoinAtLeast`: a coin costs at least the unit; `VersionsMix`: mixtures of the two ends."
+modules = ["GoalFree/Between*", "GoalFree/Family", "GoalFree/HitOrMiss", "GoalFree/Mean*", "GoalFree/Order*", "GoalFree/Bent", "GoalFree/LotStrict", "GoalFree/LowPower*", "GoalFree/EveryOrder*", "GoalFree/OnlyPossible*", "GoalFree/VersionsCoinAtLeast", "GoalFree/VersionsMix*"]
 
 [[topic]]
 part = "Power without goals"

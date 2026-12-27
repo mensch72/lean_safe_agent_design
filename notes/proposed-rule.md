@@ -896,8 +896,10 @@ are ways to help that remember whom they have served. A *schedule* is a list tha
 robot serves in its first, second, … choice. In each choice it does what it would do if it served
 this person alone from now on (`tour`). A lot before the play can decide between several schedules
 (`turns`). So every way is covered in which the next person depends only on chance and on who has
-been served before, not on what happens in the play. One lot before the play is the case where each
-schedule names one person for ever.
+been served before, not on what happens in the play: to draw a whole list before the play, and to
+draw the next person after each choice, gives the same rules (`follow_eq_turns`, `turns_eq_follow`
+in `PrincipalsTurnsAll.lean`). One lot before the play is the case where each schedule names one
+person for ever.
 
 For plays with `K` choices let `S_i` be the chance that person `i` is served at least once, and
 `A_i` the chance that `i` is served in every choice (`sometime`, `always`). Then a report of `i`

@@ -10,7 +10,7 @@ drawn by lot before the play (`turns`). So the robot can take turns, draw a new 
 or stay with one person for ever. The last one is the lot before the play of `PrincipalsPlay.lean`
 (`turns_const`). If the next person depends only on who has been helped before and on chance, not on
 what happens in the play, then the persons in the first `K` choices are a random list, so for plays
-with at most `K` choices each such way is of this form.
+with at most `K` choices each such way is of this form (`PrincipalsTurnsAll.lean`).
 
 What a person can expect in a play with `K` choices:
 
