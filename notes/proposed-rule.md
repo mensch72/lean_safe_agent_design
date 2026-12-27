@@ -502,7 +502,8 @@ The model is the one in rounds of Section 3; Section 9.4 is about hierarchies of
 
 ### 9.1 Several harms
 
-Files: `Trial/Rules/Damage*.lean`, `Solo.lean`, `Appraisal*.lean`. The last part, on which axioms single out each way to look at the next move, is about one harm as well.
+Files: `Trial/Rules/Damage*.lean`, `Solo.lean`, `Appraisal*.lean`. The last part, on which axioms
+single out each way to look at the next move, is about one harm as well.
 
 The robot may be asked to avoid several harms. Harm `j` is a set of end states with a strength `β_j
 ≥ 0`. Let `V_j(s)` be the least probability of harm `j` that the robot can still reach. Two ways to
@@ -628,11 +629,11 @@ Here "fails" means that it fails in one of the two examples.
 * *Both charges at once* (`Appraisal.both`). The sum of the two charges is 1 for the critical step
   in both examples (`both_sees`), and it has `NewHarm` (`.both_newHarm`). But some way of charging
   has both `NewHarm` and `SomeFree` if and only if at every state one action is best against every
-  harm at once (`.newHarm_free_iff`). With the key this is so: keeping it is best against every harm
-  (`means_more`). In the dilemma it is not.
-* *When the two ways agree.* If one policy is best against each of the harms, and if after each
-  action one answer of the humans is worst for all of them, the two charges are the same
-  (`.each_eq_all`, `.worst_splits_iff`).
+  set of end states at once (`.newHarm_free_iff`). With the key this is so: keeping it is best
+  against every such set (`means_more`). In the dilemma it is not.
+* *When the two ways agree.* If one policy is best against each of the harms from every state on,
+  and if after each action one answer of the humans is worst for all of them, the two charges are
+  the same (`.each_eq_all`, `.worst_splits_iff`).
 * *Which possibilities of the humans cost something.* If every law of the next state that the humans
   can bring about after the action `a` is also possible after `b`, then `a` is charged at most as
   much as `b`, for every list of damages (`.fewer_charge`). Where the moves are sure and end the
@@ -1033,9 +1034,10 @@ Files: `Rules/Promise*.lean` and `Rules/HierPromise.lean` in `Trial/`, `Rules/Se
 **A promise** for a goal is a number `v(s)` for every state: at most 1 where the goal is attained,
 and at most 0 where the play has ended without it. Elsewhere, if `v(s) > 0`, the goal is the present
 one of the principal, `v(s) ≤ γ·y(s)`, and some action `a` hands the level on:
-`y(s) ≤ E[v(s') | s,a]`. Here `γ` is the factor by which a chance counts less per step; without it
-`v` and `y` can be the same number. The action costs at most `e` on the other parts of the rule, and
-no other action gives more than `U` units of assistance more (`Proposal.Promise`).
+`y(s) ≤ E[v(s') | s,a]`, where the mean is the one if the principal tries to attain the goal. Here
+`γ` is the factor by which a chance counts less per step; without it `v` and `y` can be the same
+number. The action costs at most `e` on the other parts of the rule, and no other action gives more
+than `U` units of assistance more (`Proposal.Promise`).
 
 **It is kept, up to a known loss.** Let `C(s)` be the chance that the principal attains the goal, if
 they pursue it and the robot follows the rule. Then **[Lean]**
@@ -1055,11 +1057,14 @@ the loss (`Proposal.best_kept`; on a hierarchy `HierProposal.best_kept`). No pro
 best chance over the whole menus (`Promise.le_best`). `B` reads the model and the list, not the
 robot's rule, so what Section 6 says on the number of behaviours that obey the rule stays as it is.
 
-**A level that is met, and not exceeded.** Suppose that the rule also takes `b₊ · (G(s,a) − y(s))⁺`
-from the score. Then the chance stays near the promise from both sides: `b_G (v − C)⁺ + b₊ (C − v)⁺`
-is at most `(α·U + log N + e) · (γ + … + γ^r)` (`ExactPromise.kept` **[Lean]**). Among the axioms on
-the form of the rule (`notes/constrained-rules.md`, Section 11) one changes: for this quantity "more
-is at least as good" becomes "nearer to the level, on the same side of it, is at least as good".
+**A level that is met, and not exceeded.** Suppose that the promise holds with equality: `v` is 1
+where the goal is attained and 0 where the play has ended without it, and elsewhere `v(s) = γ·y(s)`
+and `y(s) = E[v(s') | s,a]` (`ExactPromise`). Suppose also that the rule takes
+`b₊ · (G(s,a) − y(s))⁺` from the score. Then the chance stays near the promise from both sides:
+`b_G (v − C)⁺ + b₊ (C − v)⁺` is at most `(α·U + log N + e) · (γ + … + γ^r)` (`ExactPromise.kept`
+**[Lean]**). Among the axioms on the form of the rule (`notes/constrained-rules.md`, Section 11) one
+changes: for this quantity "more is at least as good" becomes "nearer to the level, on the same side
+of it, is at least as good".
 With at least three actions, the axioms then hold exactly for the rules with a loss for too little
 and a loss for too much, both proportional to the distance, and the two strengths are unique
 (`exactForm_iff_unique` **[Lean]**).
@@ -1224,8 +1229,9 @@ type is helped as if it was sure, now and later; the lots of Section 9.3 count w
   `Proposal.chargeEach`, `.chargeAll`, `.conflictOf`, `.NoInfluence`), the same for every way to rate
   the next state (`Appraisal`, `.mean`, `.worst`, `.help`, `.least`, `.run`, `.AddsUp`, `Damages`,
   `.charge`, `.each`, `.all`, `.both`, `.NewHarm`, `.Splits`, `Proposal.endIf`) and the axioms on
-  these ways (`Rating.Sound`, `Appraisal.Reading`, `.Between`, `.FewerLower`, `.FewerHigher`), the measures for several
-  overseers (`Proposal.unpreventedBy`, `.unpreventedAny`, `.unpreventedTogether`, `.groupLaws`) and
+  these ways (`Rating.Sound`, `Appraisal.Reading`, `.Between`, `.FewerLower`, `.FewerHigher`), the
+  measures for several overseers (`Proposal.unpreventedBy`, `.unpreventedAny`,
+  `.unpreventedTogether`, `.groupLaws`) and
   the axioms on the losses of several people (`SumsUp`, `Splits`, `OnlyGreatest`, `OneWay`,
   `SeesEach`), several principals (`sumRule`, `worstRule`, `lotteryRule`, `Served`,
   `Proposal.worth`, `.ServesAll`, `.ServesByLot`) with the axioms on them (`AllAgree`, `NoZero`,

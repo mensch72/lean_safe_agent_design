@@ -837,8 +837,9 @@ robot can also look.
   power as before in each model, then `2^(−λ P)` is on average not smaller after the act and any
   look (`look_never_pays`), and greater if the act takes something away in a model that is possible
   (`look_never_pays_strict`).
-* *Chances first, `ζ > 1`.* A look can make up for a loss. Let there be `k` equally likely models,
-  in each of them one goal that is reached surely, another one in each. An act shows which model
+* *Chances first, `ζ > 1`.* A look can make up for a loss. Let there be one player and `k` equally
+  likely models, in each of them one goal that is reached surely, another one in each, all with the
+  volume 1. An act shows which model
   holds and leaves only the chance `δ` of the goal there. For every `δ > 0` there is a `k` for which
   the count does not fall (`look_pays`). For `ζ = 2` and `k = 4` the chance `δ = 1/2` is enough: the
   count is 1.25 before and after the act (by hand).
