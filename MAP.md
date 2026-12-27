@@ -3,19 +3,19 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 848 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 852 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 51 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 263: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 265: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 90: compares two metrics, two layers, or a notion of this project with one from the literature
   * **verdicts**, 120: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 118: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
   * **example**, 90: worked numbers, or a test that a definition can be computed
-  * **tools**, 165: lemmas and constructions that other files use
+  * **tools**, 167: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
 ## Topics
@@ -32,7 +32,7 @@ The modules stand under 51 topics. The mark in front of a module:
 | **Power without goals** | | | | |
 | [One choice with finitely many outcomes](#one-choice-with-finitely-many-outcomes) | Which axioms that name no goal leave exactly the individual power of the note? | 1 | 15 | 9 |
 | [Klyubin's empowerment and its regularised version](#klyubins-empowerment-and-its-regularised-version) | Which axioms hold exactly for a channel capacity, and how does it compare with individual power? | 3 | 23 | 12 |
-| [The family between the two metrics](#the-family-between-the-two-metrics) | What lies between the regularised version and individual power, and which list of axioms holds for all of it? | 1 | 17 | 26 |
+| [The family between the two metrics](#the-family-between-the-two-metrics) | What lies between the regularised version and individual power, and which list of axioms holds for all of it? | 1 | 17 | 30 |
 | [Several rounds, and how well a goal can be read from behaviour](#several-rounds-and-how-well-a-goal-can-be-read-from-behaviour) | How do the metrics of a whole play compare with the predictability of a goal? | 1 | 4 | 7 |
 | [Random times, plans that may fail, any number of plans](#random-times-plans-that-may-fail-any-number-of-plans) | Do the characterisations hold where outcomes come at random times or not at all? |  | 11 | 31 |
 | [Any set of outcomes](#any-set-of-outcomes) | What remains if the outcomes form any measurable space? |  |  | 14 |
@@ -520,6 +520,8 @@ What lies between the regularised version and individual power, and which list o
 | version | [`GoalFree/LowPower`](Trial/GoalFree/LowPower.lean) | Metrics that take a mean of an order below 0 (further metrics that meet the common axioms, orders below 0) |
 | version | [`GoalFree/LowPowerUnique`](Trial/GoalFree/LowPowerUnique.lean) | A mean of negative order after a seen lot leaves only `lowPower`; no order is above 1 (for each order below 0 there are no other metrics; no order is above 1) |
 | version | [`GoalFree/OnlyPossibleIff`](Trial/GoalFree/OnlyPossibleIff.lean) | Metrics for which only counts what is possible: all of them lie between two (metrics for which only counts what is possible: a least and a greatest one, and all metrics of the axioms on options) |
+| version | [`GoalFree/OnlyPossibleOther`](Trial/GoalFree/OnlyPossibleOther.lean) | Metrics for which only counts what is possible: the family does not contain all of them (a second family of these metrics, not contained in the first; the metrics are not ordered) |
+| version | [`GoalFree/OnlyPossibleValues`](Trial/GoalFree/OnlyPossibleValues.lean) | Metrics for which only counts what is possible: all values between the two bounds are taken (metrics for which only counts what is possible: a family from the least to the greatest one; all values between them are taken) |
 | version | [`GoalFree/VersionsCoinAtLeast`](Trial/GoalFree/VersionsCoinAtLeast.lean) | A coin in the place of a choice costs at least the unit (a coin costs at least the unit: the family without its upper end) |
 | version | [`GoalFree/VersionsMix`](Trial/GoalFree/VersionsMix.lean) | The two ends of the family, mixed with fixed weights (the two ends of the family mixed with fixed weights: what holds, what fails) |
 | link | [`GoalFree/Bent`](Trial/GoalFree/Bent.lean) | Individual power as Klyubin's empowerment with chances changed at a price (the case of order 1; BetweenBent has the whole family and uses this file) |
@@ -539,6 +541,8 @@ What lies between the regularised version and individual power, and which list o
 | tools | [`GoalFree/OnlyPossible`](Trial/GoalFree/OnlyPossible.lean) | Metrics for which only counts what is possible: weights on the outcomes (for OnlyPossibleIff: metrics from admissible weights on the outcomes) |
 | tools | [`GoalFree/OnlyPossibleAbove`](Trial/GoalFree/OnlyPossibleAbove.lean) | Metrics for which only counts what is possible: an upper bound (for OnlyPossibleIff: the upper bound) |
 | tools | [`GoalFree/OnlyPossibleBelow`](Trial/GoalFree/OnlyPossibleBelow.lean) | Metrics for which only counts what is possible: a lower bound (for OnlyPossibleIff: the lower bound) |
+| tools | [`GoalFree/OnlyPossibleCosts`](Trial/GoalFree/OnlyPossibleCosts.lean) | Metrics for which only counts what is possible: weights and costs (for OnlyPossibleValues: weights from costs of the outcomes with an exponent) |
+| tools | [`GoalFree/OnlyPossibleMixed`](Trial/GoalFree/OnlyPossibleMixed.lean) | Metrics for which only counts what is possible: a further rule from each rule (for OnlyPossibleOther: a further rule for the weights from each rule) |
 | tools | [`GoalFree/OnlyPossibleTwo`](Trial/GoalFree/OnlyPossibleTwo.lean) | Metrics for which only counts what is possible: two rules for the weights (for OnlyPossibleIff: the two rules for the weights) |
 | tools | [`GoalFree/OrdersBelow`](Trial/GoalFree/OrdersBelow.lean) | Sums with a mean of an order below 1 over the plans (for LowPower) |
 | tools | [`GoalFree/VersionsMixLots`](Trial/GoalFree/VersionsMixLots.lean) | A lot between a free choice and one sure outcome (for VersionsMix) |
