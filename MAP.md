@@ -3,19 +3,19 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 852 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 857 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
-The modules stand under 51 topics. The mark in front of a module:
+The modules stand under 52 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 265: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 267: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 90: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 120: which axioms a given metric or rule meets, without a characterisation
+  * **verdicts**, 122: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 118: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
   * **example**, 90: worked numbers, or a test that a definition can be computed
-  * **tools**, 167: lemmas and constructions that other files use
+  * **tools**, 168: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
 ## Topics
@@ -28,6 +28,7 @@ The modules stand under 51 topics. The mark in front of a module:
 | [Axioms on the power of all and on long-term power](#axioms-on-the-power-of-all-and-on-long-term-power) | Which axioms force the aggregate over people with their numbers, and the discounted sum over time? |  | 14 | 27 |
 | [One list of axioms for the whole metric](#one-list-of-axioms-for-the-whole-metric) | Do the axioms leave exactly the metric of the note, with exactly one choice of its six numbers? | 1 | 6 | 7 |
 | [Plays that may never end](#plays-that-may-never-end) | What is the metric where situations can recur? | 1 | 8 | 7 |
+| [Models that are uncertain among several](#models-that-are-uncertain-among-several) | What is the metric if it is not known which of several models holds? |  |  | 5 |
 | [Births, deaths, and which human lives which life](#births-deaths-and-which-human-lives-which-life) | Who is counted if people are born or die, and does it matter which human lives which life? |  |  | 42 |
 | **Power without goals** | | | | |
 | [One choice with finitely many outcomes](#one-choice-with-finitely-many-outcomes) | Which axioms that name no goal leave exactly the individual power of the note? | 1 | 15 | 9 |
@@ -311,6 +312,29 @@ What is the metric where situations can recur?
 | example | [`Power/EndlessExample`](Trial/Power/EndlessExample.lean) | An endless play in closed form: one of `m` things, again and again (count and long-term power in closed form; when the count is finite) |
 | tools | [`Power/VersionsCutTimeLow`](Trial/Power/VersionsCutTimeLow.lean) | The value `V_L` of a play that is cut at a time (for VersionsCutTimeLong) |
 | tools | [`Power/VersionsCutTimeParts`](Trial/Power/VersionsCutTimeParts.lean) | What counts before and after a cut at a time `T` (for VersionsCutTimeLow) |
+
+### Models that are uncertain among several
+
+What is the metric if it is not known which of several models holds?
+
+* [`Uncertain.eachModel_eachPerson_iff`](Trial/Power/UncertainModels.lean#L360): each model and each person: exactly one version is left.
+* [`Uncertain.onlyChances_iff`](Trial/Power/UncertainGoals.lean#L233): "chances first" is the only version that reads nothing but the averaged chances and gives the known metric if the chances are known.
+* [`Uncertain.sameInEach_onlyChances_iff`](Trial/Power/UncertainClash.lean#L230): "The same in each model" and "only the chances count" exclude each other, but for a single person and `ζ = 1`.
+* [`Uncertain.eachPerson_onlyChances_iff`](Trial/Power/UncertainClash.lean#L297): "Only the prospects of each person count" and "only the chances count" go together exactly if `ζ = 1`, for versions that give the known metric if the chances are known.
+* [`Uncertain.modelsLast_eachPerson_iff`](Trial/Power/UncertainModels.lean#L610): `modelsLast lam` reads only the prospects of each person, taken alone, exactly if `lam = ξ`.
+* [`Uncertain.personsLast_eachModel_iff`](Trial/Power/UncertainModels.lean#L641): `personsLast lam` is at least as great whenever everybody's power is so in each model, exactly if `lam = ξ`.
+* [`Uncertain.exchange_iff_mean`](Trial/Power/UncertainMean.lean#L466): the three demands hold exactly for the mean.
+* [`Uncertain.beliefs_timeRule`](Trial/Power/UncertainLearning.lean#L517): long-term power on beliefs.
+* **Read first**: `UncertainModels` (from the powers), `UncertainGoals` (from the chances of the goals), `UncertainClash` (which demands exclude each other), `UncertainLearning` (what an observation changes, distances, over time). `UncertainMean` is a theorem on means that the first one uses. For one person whose situation is not known: `CountInfo…`.
+* Notes: [`weighted-metric`](notes/weighted-metric.md).
+
+| | in the trial, `Trial/` | what it holds |
+|---|---|---|
+| version | [`Power/UncertainGoals`](Trial/Power/UncertainGoals.lean) | Power when it is uncertain which of several models holds: the chances of the goals first (power from the chances of the goals, averaged over the models) |
+| version | [`Power/UncertainModels`](Trial/Power/UncertainModels.lean) | Power when it is uncertain which of several models holds: the models or the persons first (power if it is uncertain which model holds: first over the persons or first over the models) |
+| verdicts | [`Power/UncertainClash`](Trial/Power/UncertainClash.lean) | Uncertain models: which demands go together (which demands go together if it is uncertain which model holds) |
+| verdicts | [`Power/UncertainLearning`](Trial/Power/UncertainLearning.lean) | Uncertain models: what an observation changes, how far the versions are apart, and long-term power (what an observation changes, how far the versions are apart, long-term power on beliefs) |
+| tools | [`Power/UncertainMean`](Trial/Power/UncertainMean.lean) | Only the mean does not see how two drawn numbers go together (for UncertainModels: only the mean does not see how two drawn numbers go together) |
 
 ### Births, deaths, and which human lives which life
 
@@ -2441,7 +2465,7 @@ Which known theorems on functional equations do the proofs use, and how do our f
 
 ## Same definition, two names
 
-89 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
+90 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
 
 | definition | the same as | why there are two |
 |---|---|---|
@@ -2491,6 +2515,7 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `Pool.AxiomDeathLeast` (`SafeAgents/AxiomPool/OthersGoals`) | `Pool.AxiomChoiceHelps` (`Trial/AxiomPool/Options`) | one demand under two headings of the catalogue |
 | `Pool.AxiomDeathLeastAny` (`SafeAgents/AxiomPool/OthersGoals`) | `Pool.AxiomLeastPower` (`Trial/AxiomPool/OptionsChance`) | one demand under two headings of the catalogue |
 | `Pool.Menu.Ok` (`SafeAgents/AxiomPool/Menus`) | `Entity.Team.Ok` (`Trial/Levels/EntityTeam`) | the same words for different types |
+| `Pool.through` (`SafeAgents/AxiomPool/Volumes`) | `Uncertain.seenChance` (`Trial/Power/UncertainLearning`) | the same words for different types |
 | `PowerPolicy.cap` (`Trial/Examples/PowerPolicy`) | `PowerRound.cap` (`Trial/Examples/PowerRound`) | data of examples |
 | `PowerPolicy.capTab` (`Trial/Examples/PowerPolicy`) | `PowerRound.capTab` (`Trial/Examples/PowerRound`) | data of examples |
 | `RoundModel.IsChild` (`SafeAgents/Power/Axioms/CountTree`) | `RoundForm.Next` (`Trial/Power/Embedding`) | the same words for different types |
