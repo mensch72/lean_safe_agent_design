@@ -3,17 +3,17 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 914 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 917 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 55 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 294: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 296: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 92: compares two metrics, two layers, or a notion of this project with one from the literature
   * **verdicts**, 141: which axioms a given metric or rule meets, without a characterisation
-  * **needed**, 118: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
+  * **needed**, 119: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
   * **example**, 94: worked numbers, or a test that a definition can be computed
   * **tools**, 173: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
@@ -57,7 +57,7 @@ The modules stand under 55 topics. The mark in front of a module:
 | [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 9 | 25 |
 | **The axioms of the EMPO paper** | | | | |
 | [The objects that the axioms speak of](#the-objects-that-the-axioms-speak-of) | Which data does a metric read, and on which domain? |  | 2 | 7 |
-| [What holds, what fails, what repairs it](#what-holds-what-fails-what-repairs-it) | Do the paper's axioms leave its metrics, level by level? | 5 | 264 | 35 |
+| [What holds, what fails, what repairs it](#what-holds-what-fails-what-repairs-it) | Do the paper's axioms leave its metrics, level by level? | 5 | 264 | 38 |
 | [Moves that take time: the SemiMarkov and the Tick domain](#moves-that-take-time-the-semimarkov-and-the-tick-domain) | The same where moves have durations. | 5 |  | 35 |
 | [Goals as trajectories: which count of possibilities](#goals-as-trajectories-which-count-of-possibilities) | If a goal is a course of events, which weighted count of courses do the axioms leave? | 3 | 12 | 38 |
 | [Renaming, and the order of simultaneous events](#renaming-and-the-order-of-simultaneous-events) | Do the metrics ignore names, and the order in which simultaneous moves are written? |  | 4 | 22 |
@@ -1429,7 +1429,10 @@ Do the paper's axioms leave its metrics, level by level?
 * **Main theorem** [`firstTheoremPRoundSum_uncond`](SafeAgents/Power/Axioms/UncondQ3.lean#L100): `firstTheoremPRoundSum` (Round domain, many humans) without Q3.
 * **Main theorem** [`firstTheoremTRoundSC`](SafeAgents/Power/Axioms/FirstTSC.lean#L525): `FirstTheoremTRoundSC` holds (proved in Lean): `firstTheoremIPRound` gives `IPLogForm`, `firstTheoremPRoundSum` gives `PPLogSumForm`, and `firstTSC_forms` gives the forms.
 * **Main theorem** [`firstTheoremLRoundSC`](SafeAgents/Power/Axioms/FirstLRound.lean#L420): `FirstTheoremLRoundSC`, proved: `firstTheoremLRoundSC_of_TRoundSC` applied to `firstTheoremTRoundSC`.
-* **Read first**: The first theorems are proved in the library. Here are the claims that turned out false, with their counter-models, and the paper's own formulas (`Axioms/Paper`).
+* [`roundCapability_form_iff`](Trial/Power/RoundCapabilityForms.lean#L556): The first theorem on capability in both directions: in rounds the axioms (C1a) to (C6a) hold if and only if the capability is 1 in the goal, 0 at an end outside it, and `F (E f(C(s′)))` elsewhere, for some continuous and strictly growing `f` and `F` with `F (f 0) = 0` and `F (f 1) < 1`.
+* [`roundCapability_iff`](Trial/Power/RoundCapability.lean#L1097): Five axioms leave exactly the EMPO paper's capability in rounds: (C2a), the capability is 0 exactly if the goal cannot be reached; (C3), it is 1 in the goal and below 1 elsewhere; (C6a), what two laws have in common does not matter for which is better; (CF), failure scaling; and (CDs), a sure step ….
+* [`roundCapability_factors_iff`](Trial/Power/RoundCapabilityForms.lean#L1000): Chances that multiply in place of failure scaling: (C1a) to (C6a), (CM) and (CDs) hold if and only if the capability is `(E κ ^ τ) ^ σ` for some `κ` between 0 and 1 and some `σ > 0`.
+* **Read first**: The first theorems are proved in the library. Here are the claims that turned out false, with their counter-models, and the paper's own formulas (`Axioms/Paper`). `RoundCapability…`: which axioms leave exactly the paper's capability in rounds.
 * Notes: [`power-axiomatics`](notes/power-axiomatics.md), [`phase-a-gac-ip`](notes/phase-a-gac-ip.md), [`phase-a-ip-findings`](notes/phase-a-ip-findings.md), [`phase-a-ptl-findings`](notes/phase-a-ptl-findings.md), [`phase-b-embedding`](notes/phase-b-embedding.md), [`phase-b-ip-lp`](notes/phase-b-ip-lp.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -1706,6 +1709,8 @@ Do the paper's axioms leave its metrics, level by level?
 | version | [`Power/Axioms/FirstIPVerdictZMain`](Trial/Power/Axioms/FirstIPVerdictZMain.lean) | The EMPO paper's formula (2) for individual power on general models, from axioms |
 | version | [`Power/IPPointwiseRound`](Trial/Power/IPPointwiseRound.lean) | Individual power on models in rounds is not negative where every state lies in a goal (pointwise, used by no file; `SafeAgents.firstP_ip_nonneg` has it from the capability axioms) |
 | version | [`Power/PaperResultsCor1`](Trial/Power/PaperResultsCor1.lean) | A loss of one person's power is not made up by gains of a few others, at any initial level |
+| version | [`Power/RoundCapability`](Trial/Power/RoundCapability.lean) | Which axioms leave exactly the EMPO paper's capability in rounds (five axioms that leave exactly the capability of the EMPO paper in rounds) |
+| version | [`Power/RoundCapabilityForms`](Trial/Power/RoundCapabilityForms.lean) | The first theorem on capability in both directions, and chances that multiply (the first theorem on capability in both directions; chances that multiply in place of failure scaling) |
 | link | [`Power/Embedding`](Trial/Power/Embedding.lean) | The EMPO paper's acyclic models are the models in rounds, and its capability is ours there |
 | link | [`Power/EmbeddingOcc`](Trial/Power/EmbeddingOcc.lean) | Long-term power as a sum over time and as a sum over events differ only by a factor (over any ordered field; SafeAgents/Power/EmbeddingOcc.lean has the real numbers) |
 | verdicts | [`Power/Axioms/Findings`](Trial/Power/Axioms/Findings.lean) | Which axioms the EMPO paper's metrics meet and which they fail, level by level |
@@ -1729,6 +1734,7 @@ Do the paper's axioms leave its metrics, level by level?
 | needed | [`Power/Axioms/FirstPRoundPaper`](Trial/Power/Axioms/FirstPRoundPaper.lean) | The false claim on the mean form of present power, refuted with the EMPO paper's metrics (its two hypotheses are theorems now, so the claim is false outright; uses FirstPRound) |
 | needed | [`Power/Axioms/FirstTRound`](Trial/Power/Axioms/FirstTRound.lean) | A claim that singles out the form of trajectory power on models in rounds is false (the repair is `FirstTheoremTRoundSC` in SafeAgents/Power/Axioms/FirstTSC.lean) |
 | needed | [`Power/PaperResultsMenuNearest`](Trial/Power/PaperResultsMenuNearest.lean) | The optimal size of a menu is not always the nearest integer to the peak |
+| needed | [`Power/RoundCapabilityNeeded`](Trial/Power/RoundCapabilityNeeded.lean) | Each of the axioms on capability in rounds is needed (one capability for each of the axioms of RoundCapability) |
 | needed | [`Power/Z2MatchGen`](Trial/Power/Z2MatchGen.lean) | On general models, formula (2) fails the composition axioms asked for all pairs (also defines the weaker axiom that Z2MatchGenMore studies) |
 | tools | [`Power/Axioms/FirstIPVerdictZGadget`](Trial/Power/Axioms/FirstIPVerdictZGadget.lean) | The model used in the proof of formula (2) for individual power on general models (used in FirstIPVerdictZProof) |
 | tools | [`Power/Axioms/FirstIPVerdictZProof`](Trial/Power/Axioms/FirstIPVerdictZProof.lean) | First part of the proof of formula (2) for individual power on general models (used in FirstIPVerdictZMain) |
