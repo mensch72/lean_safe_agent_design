@@ -759,6 +759,7 @@ Trial/Rules/EndlessRuleHelp	needed		a condition of EndlessRuleOne cannot be left
 Trial/Rules/EndlessRuleOne	version
 Trial/Rules/EndlessRuleSwing	needed		although exactly one policy is consistent in the example
 Trial/Rules/EndlessRuleThree	needed		the condition `β ≤ η` of EndlessRuleOne cannot be weakened
+Trial/Rules/HierAppraisal	version		in rounds: Appraisal, AppraisalHarms, AppraisalVersions and AppraisalRule; the numbers are those of the play in rounds
 Trial/Rules/HierDamage	version		in rounds: DamageSeveral and DamageRule
 Trial/Rules/HierExample	needed		a variant of the note's rule has exactly three solutions here; also: the hypotheses can be met
 Trial/Rules/HierPlayExample	example		the hypotheses of `HierProposal.play_all` can be met

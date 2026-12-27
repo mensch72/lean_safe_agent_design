@@ -991,7 +991,7 @@ a lot can **[by hand]**.
 
 ### 9.4 On a hierarchy of models
 
-Files: `Trial/Rules/HierPlus.lean`, `HierDamage.lean`, `HierPrincipals.lean`.
+Files: `Trial/Rules/HierPlus.lean`, `HierDamage.lean`, `HierAppraisal.lean`, `HierPrincipals.lean`.
 
 The main statements of Sections 9.1 to 9.3 about the rule hold on a hierarchy of models (Section 8),
 too **[Lean]**; the list says which. In the bounds `k` is at least the number of the robot's choices
@@ -1008,6 +1008,18 @@ in a play, `n` at least the number of actions in a situation, and `C` as in the 
   one behaviour follows the rule (`HierProposal.several_exactly_one`), and the damage is bounded
   (`HierProposal.play_each`, `.play_together`). The two ways differ by the change of the conflict,
   and no conflict is negative (`OpenHier.each_eq_all_add`, `.conflictEnd_nonneg`).
+* **Several harms, by axioms, and if it is left open what the humans do.** A play on a hierarchy is
+  a play in rounds, too, in which a hand-over is a round without a choice (`OpenHier.rounds`,
+  Section 8). There the numbers of Section 9.1 are the hierarchy's own: the least mean damage that
+  the robot can promise, and the least one with the help of the humans (`OpenHier.least_rounds`),
+  and the charges that belong to them (`OpenHier.worstCharge`, `.helpCharge`, `.charge_rounds`). The
+  same holds for the charges with a prediction in the item above (`.damage_rounds`,
+  `.chargeEnd_rounds`). A hand-over costs nothing. So the axioms of Section 9.1 single out the same
+  charges on a hierarchy, and what is said there on when the charges agree, and on when some action
+  can be free, holds, too. Exactly one behaviour follows the rule with such a charge
+  (`HierProposal.worst_several_exactly_one`). And whatever the humans do, a damage with the strength
+  `b_j > 0` has at the end on average at most `W_j(s) + k·(α·U + log n)/(b_R·b_j)`, where `W_j(s)`
+  is the least mean of it that the robot can promise (`HierProposal.play_worstCharge`).
 * **Several overseers.** Each of them has orders of their own (`HierOverseer`). For every function
   of the list of their losses, so for the first three charges of Section 9.2, exactly one behaviour
   follows the rule (`HierProposal.overseers_exactly_one`). With each loss charged for itself, or
@@ -1021,8 +1033,8 @@ in a play, `n` at least the number of actions in a situation, and `C` as in the 
   `.lot_play`). With the sum, one rate of discounting and no goals to be met, several principals are
   one (`HierProposal.servesAll_sum_iff`).
 
-The axioms of Section 9.1 are about plays in rounds. Those of Sections 9.2 and 9.3 speak of a list
-of numbers or of one choice, so they need no model.
+The axioms of Sections 9.2 and 9.3 speak of a list of numbers or of one choice, so they need no
+model.
 
 ### 9.5 Helping well enough: a level that is promised
 
@@ -1201,10 +1213,9 @@ type is helped as if it was sure, now and later; the lots of Section 9.3 count w
   chosen (rulings 118 and 123).
 * With the own values there may be several solutions. Several sentences pick one of them (Section
   6); they stand side by side, too.
-* **[open]** On a hierarchy of models: the axioms for several harms, several harms if it is left
-  open what the humans do, and overseers of whom one is enough or who act together.
-  Several principals: with a record of what each person has got (Section 9.3), the exact least loss,
-  and plays in which a choice changes what can be offered later.
+* **[open]** On a hierarchy of models: overseers of whom one is enough or who act together. Several
+  principals: with a record of what each person has got (Section 9.3), the exact least loss, and
+  plays in which a choice changes what can be offered later.
   Where situations recur (Section 8), a reading of the contribution to harm that depends on the
   policy, and a sentence that picks one of several behaviours that fit.
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
@@ -1226,28 +1237,27 @@ type is helped as if it was sure, now and later; the lots of Section 9.3 count w
   `OpenHier.play`, `.worst`, `.helped`, `.riskRise`, `Reactions.Predicts`), the play on a hierarchy
   as one in rounds (`OpenHier.rounds`, `.playTree`, `.choicesTo`), what the robot is charged with
   for several harms (`Proposal.AddsUp`, `.LeastFree`, `.FreeFor`, `Harms`, `totalDamage`,
-  `Proposal.chargeEach`, `.chargeAll`, `.conflictOf`, `.NoInfluence`), the same for every way to rate
-  the next state (`Appraisal`, `.mean`, `.worst`, `.help`, `.least`, `.run`, `.AddsUp`, `Damages`,
-  `.charge`, `.each`, `.all`, `.both`, `.NewHarm`, `.Splits`, `Proposal.endIf`) and the axioms on
-  these ways (`Rating.Sound`, `Appraisal.Reading`, `.Between`, `.FewerLower`, `.FewerHigher`), the
-  measures for several overseers (`Proposal.unpreventedBy`, `.unpreventedAny`,
-  `.unpreventedTogether`, `.groupLaws`) and
-  the axioms on the losses of several people (`SumsUp`, `Splits`, `OnlyGreatest`, `OneWay`,
-  `SeesEach`), several principals (`sumRule`, `worstRule`, `lotteryRule`, `Served`,
-  `Proposal.worth`, `.ServesAll`, `.ServesByLot`) with the axioms on them (`AllAgree`, `NoZero`,
-  `ReadsOwn`, `SplitFree`, `OthersFree`, `AllRaised`, `RaiseCounts`, `SmallSay`, `CanTakeOver`,
-  `Assured`, `Unanimous`, `SayCounts`), the same over a whole play (`Course`, `lotOnce`, `lotEach`,
-  `oneSum`, `Helps`, `LooksAhead`, `ShareOfPlay`, `SmallSayOnPlay`, `ReadsAlone`, `ReadsAloneNow`,
-  `UnanimousOnPlay`, `SayCountsOnPlay`) and by schedules (`Course.turns`, `.sometime`, `.always`,
-  `.renewed`, `.series`), with a record of what each person has got (`Ledger.Offer`, `.due`, `.got`,
-  `.Shares`, `.Close`, `.Blind`), and the same on a hierarchy (`HierProposal.ObeysWith`,
-  `OpenHier.leastEnd`, `.riseEnd`, `.conflictEnd`, `HierOverseer`, `HierServed`,
-  `HierProposal.ServesAll`, `.ServesByLot`); a promise and the best chance that listed actions give
-  (`Proposal.Promise`, `.ExactPromise`, `.bestChance`, `.UsesOnly`, `HierProposal.Promise`,
-  `.bestAttain`, `.Steps`, `.Discounts`), a lot whose result is seen (`Luck`, `HandOn`) with the
-  axioms on it, and "at least as good" for a level that is to be met (`AsGood`,
-  `SeveralAxiom.HoldsExact`); the losses of one play (`lossMean`, `lossChance`), the principal's
-  best chance (`bestGoal`, `ActsAlone`), what the robot can promise where people do not see its lots
-  (`OpenHier.hiddenLeast`, `.lotRise`), and an uncertain principal (`Wishes.meanRule`, `.drawRule`,
-  `Quest`, `Quest.meanWay`, `.drawStep`) with the axioms on it (`Wishes.SureWish`, `.HintFree`,
-  `.JoinsAlike`).
+  `Proposal.chargeEach`, `.chargeAll`, `.conflictOf`, `.NoInfluence`), the same for every way to
+  rate the next state (`Appraisal`, `.mean`, `.worst`, `.help`, `.least`, `.run`, `.AddsUp`,
+  `Damages`, `.charge`, `.each`, `.all`, `.both`, `.NewHarm`, `.Splits`, `Proposal.endIf`) and the
+  axioms on these ways (`Rating.Sound`, `Appraisal.Reading`, `.Between`, `.FewerLower`,
+  `.FewerHigher`), the measures for several overseers (`Proposal.unpreventedBy`, `.unpreventedAny`,
+  `.unpreventedTogether`, `.groupLaws`) and the axioms on the losses of several people (`SumsUp`,
+  `Splits`, `OnlyGreatest`, `OneWay`, `SeesEach`), several principals (`sumRule`, `worstRule`,
+  `lotteryRule`, `Served`, `Proposal.worth`, `.ServesAll`, `.ServesByLot`) with the axioms on them
+  (`AllAgree`, `NoZero`, `ReadsOwn`, `SplitFree`, `OthersFree`, `AllRaised`, `RaiseCounts`,
+  `SmallSay`, `CanTakeOver`, `Assured`, `Unanimous`, `SayCounts`), the same over a whole play
+  (`Course`, `lotOnce`, `lotEach`, `oneSum`, `Helps`, `LooksAhead`, `ShareOfPlay`, `SmallSayOnPlay`,
+  `ReadsAlone`, `ReadsAloneNow`, `UnanimousOnPlay`, `SayCountsOnPlay`) and by schedules
+  (`Course.turns`, `.sometime`, `.always`, `.renewed`, `.series`), with a record of what each person
+  has got (`Ledger.Offer`, `.due`, `.got`, `.Shares`, `.Close`, `.Blind`), and the same on a
+  hierarchy (`HierProposal.ObeysWith`, `OpenHier.leastEnd`, `.riseEnd`, `.conflictEnd`,
+  `.worstCharge`, `.helpCharge`, `.asModel`, `HierOverseer`, `HierServed`, `HierProposal.ServesAll`,
+  `.ServesByLot`); a promise and the best chance that listed actions give (`Proposal.Promise`,
+  `.ExactPromise`, `.bestChance`, `.UsesOnly`, `HierProposal.Promise`, `.bestAttain`, `.Steps`,
+  `.Discounts`), a lot whose result is seen (`Luck`, `HandOn`) with the axioms on it, and "at least
+  as good" for a level that is to be met (`AsGood`, `SeveralAxiom.HoldsExact`); the losses of one
+  play (`lossMean`, `lossChance`), the principal's best chance (`bestGoal`, `ActsAlone`), what the
+  robot can promise where people do not see its lots (`OpenHier.hiddenLeast`, `.lotRise`), and an
+  uncertain principal (`Wishes.meanRule`, `.drawRule`, `Quest`, `Quest.meanWay`, `.drawStep`) with
+  the axioms on it (`Wishes.SureWish`, `.HintFree`, `.JoinsAlike`).

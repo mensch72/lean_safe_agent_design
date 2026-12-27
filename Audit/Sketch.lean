@@ -701,6 +701,7 @@ import Trial.Rules.EndlessRuleHelp
 import Trial.Rules.EndlessRuleOne
 import Trial.Rules.EndlessRuleSwing
 import Trial.Rules.EndlessRuleThree
+import Trial.Rules.HierAppraisal
 import Trial.Rules.HierDamage
 import Trial.Rules.HierExample
 import Trial.Rules.HierPlayExample
