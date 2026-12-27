@@ -595,6 +595,9 @@ Trial/Power/RelabelUnique	verdicts		a check of the definition: there is exactly 
 Trial/Power/RoughNumbers	tools		numbers, laws and levels that are right up to a factor
 Trial/Power/RoughShift	verdicts		for which exponents and volumes misplaced chance has a bounded effect, at the last choice of a play
 Trial/Power/Round	example		the definitions are in `SafeAgents/Models/Round.lean`
+Trial/Power/RoundCapability	version		five axioms that leave exactly the capability of the EMPO paper in rounds
+Trial/Power/RoundCapabilityForms	version		the first theorem on capability in both directions; chances that multiply in place of failure scaling
+Trial/Power/RoundCapabilityNeeded	needed		one capability for each of the axioms of RoundCapability
 Trial/Power/RoundCopy	verdicts		the axiom is `AxiomRoundCopy` in `SafeAgents/Power/Axioms/RoundCopy.lean`
 Trial/Power/SMCounter	needed		SMCounterP4 completes the disproof
 Trial/Power/SMCounterP4	needed		the final form of the verdict of SMCounter; its hypotheses are theorems now

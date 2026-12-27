@@ -137,35 +137,58 @@ the plan on 3 December 2026 without changing them, so they stand until the user 
 **Known points (all in the plan).** The necessity proofs rest on three representation
 results, used as named hypotheses (Q1 to Q3, rule 8a); paper axiom (I7) fails for the paper's
 equations (1) and (2) with γ_h < 1 under a synchronous product (question E2); (I7) and the other
-composition axioms need a precise product of game forms; and the GAC level is characterised only
-up to f and F.
+composition axioms need a precise product of game forms; and (C1) to (C6) fix the GAC level only
+up to f and F (on the Round domain exactly: `roundCapability_form_iff`). Section 2 has axioms that fix f and F.
 
 ## 2. Axioms not in the paper (codes, sources, status)
 
 Codes keep their meaning; a modified axiom gets a new code. All entries below are proposals, with
 hand derivations to be checked in Lean (steps A5 and A6); none is adopted.
 
-**Axioms that select the GAC form f = id, F = γ · id** (the user asked for them, 3 December 2026; a
-hand derivation, to be checked in Lean; independence not yet examined). Write the form of
-Proposition 1 (C1–C6) as GAC(s) = F(E f(GAC(s′))) for s ∉ g ∪ T, normalised so that f(0) = 0, and
-let "fail" be a terminal state outside g (GAC = 0 by (C2)).
+**Axioms that select the GAC form f = id, F = γ · id** (the user asked for them, 3 December 2026).
+Proved for models in rounds in `Trial/Power/RoundCapability.lean`; that each axiom is needed in
+`Trial/Power/RoundCapabilityNeeded.lean`. Let "fail" be a terminal state outside g (GAC = 0 by
+(C2)).
 
-- **(CF) Failure scaling.** Mixing the successor law with an independent probability 1 − p of
-  "fail" multiplies GAC by p. Applied to a sure goal successor: F(p f(1)) = p F(f(1)) for
-  p ∈ [0, 1], so F = c · id on [0, f(1)], which is the whole range of E f.
-- **(CR) Timing of risk.** A risk of failure that comes one step earlier or later gives the same
-  GAC: s → s₁ → (p: state of value x, 1 − p: fail) and s → (p: s₁′, 1 − p: fail), s₁′ → state of
-  value x, have equal GAC. With F = c · id: f(p z) = p f(z) for z = c f(x), so f is linear on
-  [0, γ], γ := c f(1), which holds every value of a state outside g; so
-  GAC(s) = β E[x; x < 1] + γ P(x = 1), β := c f(γ)/γ.
-- **(CD) Consistent delay.** Deterministic s₀ → s₁ → s₂ with s₂ ∈ g and s₀′ → s₂:
-  GAC(s₀) · GAC(s₂) = GAC(s₁) · GAC(s₀′), i.e. the second step of delay costs the same factor as
-  the first. This gives β γ = γ², so β = γ, and GAC(s) = γ E GAC(s′) with γ = F(f(1)) ∈ (0, 1)
-  by (C3).
+- **(CF) Failure scaling** (`AxiomCF`). Mixing the successor law with an independent probability 1 −
+  p of "fail" multiplies GAC by p, whatever happens else. For p = 1 it contains (C4a).
+- **(CR) Timing of risk** (`AxiomCR`). A risk of failure that comes one step earlier or later gives
+  the same GAC: s → s₁ → (p: state of value x, 1 − p: fail) and s → (p: s₁′, 1 − p: fail), s₁′ →
+  state of value x, have equal GAC.
+- **(CD) Consistent delay** (`AxiomCD`). Deterministic s₀ → s₁ → s₂ with s₂ ∈ g and s₀′ → s₂:
+  GAC(s₀) · GAC(s₂) = GAC(s₁) · GAC(s₀′), i.e. the second step of delay costs the same factor as the
+  first.
+- **(CDs) Sure step** (`AxiomCDs`). A sure step before a state multiplies GAC by a factor that
+  depends neither on the state nor on the model.
 
-The derivation is algebraic: it needs no continuity beyond what (C1)–(C6) already give, so it may
-hold over every ordered field. An alternative to (CF) and (CR), not checked: GAC depends only on
-the law of the time at which g is first reached, plus (CD).
+**On the Round domain (C2a), (C3), (C6a), (CF) and (CDs) hold if and only if GAC(s) = E γ^τ for some
+γ ∈ (0, 1)**, that is, GAC(s) = γ E GAC(s′) outside g ∪ T (`roundCapability_iff`). The same holds
+with (CR) and (CD) in place of (CDs) (`roundCapability_iff_delays`), and if the other four hold,
+(CDs) says the same as (CR) and (CD) together (`sureStep_iff_delays`). Neither (C1a) nor (C5a) is
+asked for: both follow, and so does (C4a) (`roundCapability_rest`). So no axiom says that GAC is
+continuous in the chances or that a better state is worth more.
+
+*Proof in short.* Let γ be the GAC one sure step before the goal. By (CF) a chance q of the goal in
+the next step is worth qγ, so every law on these numbers and 1 is the law of the next GAC in some
+model. By (C6a) the part that two laws have in common can be replaced by "fail" without changing
+whether they are equally good (`RoundCap.cancel`). With (CF) this says: the weight r at the number x
+is worth as much as the weight r x at 1 and r (1 − x) at 0. So each law is worth γ times its mean
+(`RoundCap.mean`). That γ is not negative comes from (C2a): if two sure steps had values of opposite
+signs, some law that can reach the goal would be worth as much as "fail" (`RoundCap.same_sign`).
+
+*Each axiom is needed.* For each one there is a capability that meets all others:
+
+| without | capability | theorem |
+|---|---|---|
+| (C2a) | 1 in the goal, 0 elsewhere | `reach_needed` |
+| (C3) | the chance to reach the goal, however late | `goal_needed` |
+| (C6a) | `(a + b)/2 − min(a, b)/8`, `a` the chance that the next state is in g, `b` the mean of the next GAC outside g | `independence_needed` |
+| (CF) | the square of the mean of `√GAC(s′)/2` | `fail_needed` |
+| (CR) | the mean of `min(2 GAC(s′)², GAC(s′))/2` | `risk_needed` |
+| (CD) | the last round before the goal costs the factor 1/2, each earlier round the factor 1/4 | `delay_needed` |
+
+The examples for (CR) and (CD) also show that (CDs) is needed. By hand only: without (CD) exactly
+the capabilities E[γ β^(τ − 1)] with 0 < γ < 1 and 0 < β ≤ 1 are left.
 
 Source note: (CD) is in the paper's source as a commented-out axiom (C7), "Consistent Delay
 Discounting", with the same content in ratio form.
@@ -199,20 +222,23 @@ question, 3 December 2026; notes, not checked.)
   GAC¹ · GAC² = γ² p₁ p₂; in general the conjunction is discounted by the later of the two hitting
   times, the product by their sum. This is the GAC-level form of question E2, so this version
   cannot select the paper's form.
-- *Within one step* (independent factors of one transition): with G(p) the GAC of a one-step
-  lottery that reaches g with probability p, demand G(p q) G(1) = G(p) G(q). With H = G/G(1) this
-  is H(p q) = H(p) H(q), H(1) = 1; with (C5) (monotone, continuous) H(p) = p^a for some a > 0
-  (Cauchy's multiplicative equation; needs continuity, so over ℝ, unlike (CF), which is
-  algebraic). It does not fix a: a = 1 needs a further axiom. On one-step lotteries a merges with
-  ζ at the IP level (Σ (p^a)^ζ = Σ p^(aζ)), so a = 1 may be a normalisation (GAC calibrated as a
-  probability) rather than a substantive axiom; whether that survives multi-step recursions,
-  together with (CR) and (CD), is open.
+- *Within one step* (independent factors of one transition): with G(p) the GAC of a one-step lottery
+  that reaches g with probability p, demand G(p q) G(1) = G(p) G(q) (`AxiomCM`). With H = G/G(1)
+  this is H(p q) = H(p) H(q), H(1) = 1; with (C5) (monotone, continuous) H(p) = p^σ for some σ > 0
+  (Cauchy's multiplicative equation; it needs continuity, so over ℝ). It does not fix σ, and this
+  stays so over several steps. *Proved on the Round domain*
+  (`Trial/Power/RoundCapabilityForms.lean`): **(C1a) to (C6a), (CM) and (CDs) hold if and only if
+  GAC(s) = (E κ^τ)^σ for some κ ∈ (0, 1) and σ > 0** (`roundCapability_factors_iff`), and the same
+  with (CR) and (CD) in place of (CDs) (`roundCapability_factors_iff_delays`). These capabilities
+  also meet a stronger demand, (CFs) (`AxiomCFs`): a risk of failure costs a factor χ(p), whatever
+  happens else. (CF) asks for χ(p) = p in addition, and this leaves σ = 1.
 - *The user's conjecture (3 December 2026):* the higher-level axioms, (I7) and its analogues (P8),
-  (T8), (L5), may enforce a = 1, so that within-step multiplicativity suffices at the GAC level.
-  A first look (not checked): on one-shot products, G(p) = G(1) p^a makes (I7) fail by the
-  constant ζ ld G(1) whatever a is, i.e. by the discount issue of question E2, so one-shot
-  products alone do not seem to fix a; multi-step products, or (I7) once E2 is settled, might.
-  To be examined in the verdict matrix.
+  (T8), (L5), may enforce σ = 1, so that within-step multiplicativity suffices at the GAC level.
+  They cannot, and at the higher levels nothing depends on it: the power ζ of (E κ^τ)^σ is the power
+  σζ of E κ^τ, in every model (`powerCap_rpow`). So the sum ∑ GAC^ζ over the goals with σ and ζ is
+  the same number as the one with 1 and σζ, and no axiom that speaks only of IP, P, T or L can tell
+  the two apart. In this sense σ = 1 is a normalisation (GAC is read as a probability), and
+  within-step multiplicativity suffices for the levels above as long as ζ is open.
 - *Consequence (the user, 3 December 2026):* (I7) on one-shot products then forces G(1) = 1
   (it needs G(1)^ζ = G(1)^(2ζ), and G(1) > 0). G(1) is the GAC one step before a sure success,
   i.e. the per-step discount γ_h, so this is γ_h = 1, which contradicts (C3) ("goals can become

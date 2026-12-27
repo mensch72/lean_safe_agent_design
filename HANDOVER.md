@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 09:34 UTC)
+## Resume here (27 December 2026, 09:44 UTC)
 
-- **State.** `main` is at merge batch 100 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 101 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,25 +16,14 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. No agent and no helper session runs. Batch 101 is under way in the
-  main checkout, three files, not committed: `Trial/Power/RoundCapability.lean` and
-  `RoundCapabilityNeeded.lean` (built, with explanations) prove that in rounds five axioms, (C2a),
-  (C3), (C6a), failure scaling (CF) and a fixed factor for a sure step (CDs), hold exactly for the
-  EMPO paper's capability `E γ^τ`, that (CDs) can be split into (CR) and (CD), and that each axiom
-  is needed; `RoundCapabilityForms.lean` (first part checked) proves the converse of the first
-  theorem on capability, so (C1a) to (C6a) hold exactly for the form `F (E f(C(s′)))`, and will
-  prove that with (CM), chances that multiply within one step, in place of (CF) exactly the family
-  `(E κ^τ)^σ` is left (the user's question of 3 December in `notes/power-axiomatics.md`, Section 2).
-  Next come this note, the registers, the merge and the paper. The weekly limit is read from the
-  newest `rate_limit_event` of this session (field `seven_day.utilization`): 92 % at 09:26 UTC, 27
-  December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the closing
-  order is done.
-- **Next, in this order.** (1) Batch 101: capability in rounds. Three more axioms (failure scaling,
-  timing of risk, consistent delay; `notes/power-axiomatics.md`, Section 2, so far by hand only)
-  should leave exactly the EMPO paper's capability `γ E C(s′)`; to be proved in Lean with the lemmas
-  `LemmaV1` to `LemmaV3` (`SafeAgents/Power/Axioms/Realise.lean`), then the note, the paper's
-  appendix on capability and row C9 of `claims.md`. The paper draft (private folder
-  `drafts/paper-power/`, 128 pages) is in step with batch 100. (2) The least factor for `η < 1`
+- **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
+  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 92 % at 09:26 UTC,
+  27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
+  closing order is done.
+- **Next, in this order.** (1) The generated files after batch 101, and its results in the paper
+  draft (private folder `drafts/paper-power/`, in step with batch 100: the theorem on capability in
+  rounds becomes an equivalence; in the appendix on capability a theorem takes the place of the
+  paragraph that was by hand only; row C9 of `claims.md`). (2) The least factor for `η < 1`
   (`notes/weighted-metric.md`, Section 8). (3) The reference site after some more batches. (4)
   Closing order at 95 % of the weekly limit: all committed and pushed, paper built and sent, private
   copies made, this file true.
@@ -67,7 +56,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 100 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 101 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -418,6 +407,20 @@ step, is in `HISTORY.md`.
   lots, person `i` gets at least `V_i − (1 − w_i) Z_i`, less what the softness of the robot costs
   (`Course.each_share`). Files: `Trial/Rules/Ledger.lean`, `LedgerSoft.lean`, `LedgerAhead.lean`,
   `LedgerAheadShare.lean`. Texts: `notes/proposed-rule.md`, Section 9.3.
+- **Merge batch 101 (27 December, GATE-OK at 09:44 UTC): which axioms leave exactly the EMPO paper's
+  capability in rounds.** (1) `roundCapability_form_iff` (`Trial/Power/RoundCapabilityForms.lean`):
+  the axioms (C1a) to (C6a) hold if and only if the capability has the form `F (E f(C(s′)))` of the
+  first theorem; so far only one direction was proved. (2) `roundCapability_iff`
+  (`Trial/Power/RoundCapability.lean`): (C2a), (C3), (C6a), failure scaling (CF) and a fixed factor
+  for a sure step (CDs) hold if and only if the capability is the mean of `γ ^ τ` for some `γ`
+  between 0 and 1. With (CF), the axiom (CDs) says the same as the timing of risk (CR) and
+  consistent delay (CD) together. No axiom on continuity or on better chances is needed. (3)
+  `RoundCapabilityNeeded.lean`: for each of these axioms a capability that meets all others. (4)
+  `roundCapability_factors_iff`: with chances that only multiply within one step (CM) in place of
+  (CF), and with (C1a) to (C6a), exactly the capabilities `(E κ ^ τ) ^ σ` are left. In the sum over
+  the goals `σ` and `ζ` occur only as their product (`powerCap_rpow`), so no axiom that speaks only
+  of the power of persons, or of the levels above, can tell them apart. This answers the user's
+  question and conjecture of 3 December (`notes/power-axiomatics.md`, Section 2).
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

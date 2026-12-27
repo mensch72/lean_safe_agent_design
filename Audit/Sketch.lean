@@ -537,6 +537,9 @@ import Trial.Power.RelabelUnique
 import Trial.Power.RoughNumbers
 import Trial.Power.RoughShift
 import Trial.Power.Round
+import Trial.Power.RoundCapability
+import Trial.Power.RoundCapabilityForms
+import Trial.Power.RoundCapabilityNeeded
 import Trial.Power.RoundCopy
 import Trial.Power.SMCounter
 import Trial.Power.SMCounterP4

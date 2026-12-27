@@ -314,8 +314,9 @@ name = "What holds, what fails, what repairs it"
 notes = ["power-axiomatics", "phase-a-gac-ip", "phase-a-ip-findings", "phase-a-ptl-findings", "phase-b-embedding", "phase-b-ip-lp"]
 ask = "Do the paper's axioms leave its metrics, level by level?"
 main = ["SafeAgents.firstTheoremGAC_uncond", "SafeAgents.firstTheoremIPRound_uncond", "SafeAgents.firstTheoremPRoundSum_uncond", "SafeAgents.firstTheoremTRoundSC", "SafeAgents.firstTheoremLRoundSC"]
-order = "The first theorems are proved in the library. Here are the claims that turned out false, with their counter-models, and the paper's own formulas (`Axioms/Paper`)."
-modules = ["Power/Axioms/*", "Power/(PaperResults*|IPPointwise*|LPBellman*|Limit*|Z2MatchGen*|Embedding*|RoundCopy)"]
+also = ["SafeAgents.roundCapability_form_iff", "SafeAgents.roundCapability_iff", "SafeAgents.roundCapability_factors_iff"]
+order = "The first theorems are proved in the library. Here are the claims that turned out false, with their counter-models, and the paper's own formulas (`Axioms/Paper`). `RoundCapability…`: which axioms leave exactly the paper's capability in rounds."
+modules = ["Power/Axioms/*", "Power/(PaperResults*|IPPointwise*|LPBellman*|Limit*|Z2MatchGen*|Embedding*|RoundCopy|RoundCapability*)"]
 
 [[topic]]
 part = "The axioms of the EMPO paper"
