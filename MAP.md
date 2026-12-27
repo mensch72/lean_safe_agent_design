@@ -3,7 +3,7 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 919 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 921 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 55 topics. The mark in front of a module:
 
@@ -12,7 +12,7 @@ The modules stand under 55 topics. The mark in front of a module:
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
   * **version**, 297: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 92: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 142: which axioms a given metric or rule meets, without a characterisation
+  * **verdicts**, 144: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 119: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
   * **example**, 94: worked numbers, or a test that a definition can be computed
   * **tools**, 173: lemmas and constructions that other files use
@@ -30,7 +30,7 @@ The modules stand under 55 topics. The mark in front of a module:
 | [Plays that may never end](#plays-that-may-never-end) | What is the metric where situations can recur? | 1 | 8 | 7 |
 | [Models that are uncertain among several](#models-that-are-uncertain-among-several) | What is the metric if it is not known which of several models holds? |  |  | 6 |
 | [What a person can reach while others act, too](#what-a-person-can-reach-while-others-act-too) | Which chance of a goal counts if it also depends on what the other people and the robot do? |  | 3 | 10 |
-| [A model that is only roughly right](#a-model-that-is-only-roughly-right) | How far off are the metric and the robot's behaviour if the chances in the model are not quite right? |  |  | 14 |
+| [A model that is only roughly right](#a-model-that-is-only-roughly-right) | How far off are the metric and the robot's behaviour if the chances in the model are not quite right? |  |  | 16 |
 | [Births, deaths, and which human lives which life](#births-deaths-and-which-human-lives-which-life) | Who is counted if people are born or die, and does it matter which human lives which life? |  |  | 42 |
 | **Power without goals** | | | | |
 | [One choice with finitely many outcomes](#one-choice-with-finitely-many-outcomes) | Which axioms that name no goal leave exactly the individual power of the note? | 1 | 15 | 9 |
@@ -384,8 +384,11 @@ How far off are the metric and the robot's behaviour if the chances in the model
 
 * [`Rough.near_fixed`](Trial/Rules/RoughRule.lean#L124): A model that is only roughly right, with a fixed behaviour of the robot: the errors of the single steps add up.
 * [`Rough.near_rule`](Trial/Rules/RoughRule.lean#L423): A model that is only roughly right, with a robot that follows the rule of the note: the error stays bounded.
-* [`Rough.near_rule_sharp`](Trial/Rules/RoughSharp.lean#L728): a model that is only roughly right, and a robot that follows the soft rule: the sharper bound.
+* [`Rough.near_rule_sharp`](Trial/Rules/RoughSharp.lean#L729): a model that is only roughly right, and a robot that follows the soft rule: the sharper bound.
+* [`Rough.near_power`](Trial/Rules/RoughGrowsLeast.lean#L223): The powers of the persons and of everybody differ by at most `powerSharp` bits.
 * [`Rough.error_grows`](Trial/Rules/RoughGrowsFactor.lean#L263): if the robot follows the soft rule, small errors at the edge have to grow by a factor with every move.
+* [`Rough.errors_grow`](Trial/Rules/RoughGrowsLevel.lean#L978): The errors can come as close as one likes to `(1 + 2β/η)^n ε₀` bits for the long-term level and to `(1 + η ((1 + 2β/η)^n − 1)) ε₀` bits for the power, in the same two hierarchies and the same situation, although all chances and times are the same and the values at the end differ by at most `ε₀` ….
+* [`Rough.bounds_iff`](Trial/Rules/RoughGrowsLeast.lean#L361): The least bounds.
 * [`Rough.bound_iff`](Trial/Rules/RoughGrowsFactor.lean#L361): for `η ≥ 1` the least bound is `(1 + 2β)^n ε₀`.
 * [`Rough.rule_tendsto`](Trial/Rules/RoughRule.lean#L481): if the models get better and better, the behaviour goes to the behaviour in the right model.
 * [`Rough.steady_any`](Trial/Power/RoughShift.lean#L525): if all volumes can occur, misplaced chance has a bounded effect just if `ζ = 1`.
@@ -395,7 +398,7 @@ How far off are the metric and the robot's behaviour if the chances in the model
 * [`GoalFree.roughOrder_iff`](Trial/GoalFree/RoughLeast.lean#L292): The metrics without goals that have a bound for small errors in the chances.
 * [`GoalFree.lotRough_family_iff`](Trial/GoalFree/RoughLots.lean#L251): The individual power from the effect of errors in a seen lot.
 * [`GoalFree.shift_not_bdd`](Trial/GoalFree/RoughMissing.lean#L164): No metric with the axioms on options and on seen lots has a bound for misplaced chance, however little of it there is.
-* **Read first**: `RoughNumbers` (what right up to a factor means), `RoughHier` and `RoughRule` (the complete metric and the rule of the note), `RoughSharp` (a sharper bound), `RoughGrows`, `RoughGrowsWorld`, `RoughGrowsRule`, `RoughGrowsFactor` (an example in which the errors have to grow with every move), `RoughShift` (chance in the wrong place). For metrics without goals: `Rough` (bounds), `RoughCases` (Klyubin's empowerment has none), `RoughLeast` (the least bounds, and which metrics have one), `RoughLots` (errors in a seen lot), `RoughMissing` (misplaced chance).
+* **Read first**: `RoughNumbers` (what right up to a factor means), `RoughHier` and `RoughRule` (the complete metric and the rule of the note), `RoughSharp` (a sharper bound), `RoughGrows`, `RoughGrowsWorld`, `RoughGrowsRule`, `RoughGrowsFactor` (an example in which the errors have to grow with every move), `RoughGrowsLevel` (one for `η ≤ 1`, in which they grow faster), `RoughGrowsLeast` (the least bounds for power and long-term level), `RoughShift` (chance in the wrong place). For metrics without goals: `Rough` (bounds), `RoughCases` (Klyubin's empowerment has none), `RoughLeast` (the least bounds, and which metrics have one), `RoughLots` (errors in a seen lot), `RoughMissing` (misplaced chance).
 * Notes: [`weighted-metric`](notes/weighted-metric.md), [`goal-free`](notes/goal-free.md), [`error-bounds`](notes/error-bounds.md).
 
 | | in the trial, `Trial/` | what it holds |
@@ -407,6 +410,8 @@ How far off are the metric and the robot's behaviour if the chances in the model
 | verdicts | [`GoalFree/RoughMissing`](Trial/GoalFree/RoughMissing.lean) | Misplaced chance, for metrics without goals (misplaced chance: no metric without goals has a bound) |
 | verdicts | [`Power/RoughShift`](Trial/Power/RoughShift.lean) | Chance that the model puts in the wrong place (for which exponents and volumes misplaced chance has a bounded effect, at the last choice of a play) |
 | verdicts | [`Rules/RoughGrowsFactor`](Trial/Rules/RoughGrowsFactor.lean) | With the soft rule, the error has to grow by a factor with every move (with the soft rule the error has to grow by a factor with every move; the least bounds) |
+| verdicts | [`Rules/RoughGrowsLeast`](Trial/Rules/RoughGrowsLeast.lean) | The least bounds for the errors of power and long-term level (the least bounds for the errors of power and long-term level, for all exponents) |
+| verdicts | [`Rules/RoughGrowsLevel`](Trial/Rules/RoughGrowsLevel.lean) | For a small exponent of the long-term level, errors can grow faster (for a small exponent of the long-term level its errors can grow faster than by 1 + 2β) |
 | verdicts | [`Rules/RoughRule`](Trial/Rules/RoughRule.lean) | How far off the metric and the robot are if the model is only roughly right (how far off the metric and the robot are if the model is only roughly right) |
 | verdicts | [`Rules/RoughSharp`](Trial/Rules/RoughSharp.lean) | A sharper bound for a robot that follows the soft rule (a sharper bound for the errors if the robot follows the soft rule) |
 | example | [`Rules/RoughGrowsRule`](Trial/Rules/RoughGrowsRule.lean) | What the metric and the soft rule give in the example (the metric and the soft rule in this example) |
