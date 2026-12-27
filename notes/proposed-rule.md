@@ -971,10 +971,13 @@ them, the other one 0. The robot can choose an end at once, or ask first and lea
 | the robot asks first with a probability | above 1/2 for `α > 0` (`Quest.mean_asks`), of at least `1 − e^(−α/4)` for `α ≥ ln 3` (`Quest.mean_asks_surely`) | of 1/2 (`Quest.draw_asks`) |
 | on average the principal gets | at least `1 − 2 ln 2/α` (`Quest.mean_value`) | `1/4 + s/2 < 3/4` with `s = e^α/(e^α + 1)` (`Quest.draw_value`) |
 
-**Known relatives.** To act by a type that is drawn from the present belief is the idea of Thompson
-(1933) for the choice between two treatments; Ortega and Braun (2010) derive such a rule, with
-controllers in the place of types, from a principle of least relative entropy. The mean is what
-assistance games use (Hadfield-Menell et al. 2016), there with a best action instead of a soft
+**Known relatives.** In a play the drawn type is a case of the Bayesian control rule of Ortega and
+Braun (2010): an action has the mean, over the types, of the probabilities that it would have if
+this type was sure, with the belief after the events seen so far. There, too, the robot's own
+actions are no evidence. They derive the rule from a principle of least relative entropy, for
+controllers of any kind in the place of the types. To choose between two treatments with chances
+that grow with the probability of being the better one was proposed by Thompson (1933). The mean is
+what assistance games use (Hadfield-Menell et al. 2016), there with a best action instead of a soft
 choice. That free information never hurts who maximises expected utility is a result of Good (1967).
 
 **Where this is limited.** The mean compares the values of different types, so the scale of each

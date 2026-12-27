@@ -12,17 +12,18 @@ theories about AI systems acting among people in one mathematical framework:
 Results that are proved once (backward induction, reduction of a model to a coarser one, updating
 of beliefs) should then serve every strand, and the strands should become combinable.
 
-**Status on 26 December 2026.** The repository has two layers.
+**Status on 27 December 2026.** The repository has two layers; `MAP.md` says how many modules each
+of them has.
 
-- *The library* `SafeAgents/` (683 files) holds the 58 main theorems, which `MAP.md` lists by topic,
-  and everything that they rest on: the finite core, frozen at version 0.1
+- *The library* `SafeAgents/` holds the 58 main theorems, which `MAP.md` lists by topic, and
+  everything that they rest on: the finite core, frozen at version 0.1
   (`checkpoints/CHECKPOINT-2.md`); models of a world, of people and of their goals; the power
   metrics of the EMPO paper and their axioms; the weighted metric of a [public
   note](https://mensch72.github.io/posts/2026-12-power-metric-candidate/), with and without goals;
   responsibility and steerability; beliefs, assistance games and models that contain models;
   hierarchies of models; aspirations; rules for a robot; continuous states and times.
-- *The trial layer* `Trial/` (602 files) holds what no main theorem needs: other versions of
-  definitions, links between them, verdicts on axioms, counterexamples, proofs that an axiom cannot
+- *The trial layer* `Trial/` holds what no main theorem needs: other versions of definitions,
+  links between them, verdicts on axioms, counterexamples, proofs that an axiom cannot
   be left out, worked examples.
 
 The Stages 3 to 9 of the plan have a checkpoint note each. Their criteria are met with the
