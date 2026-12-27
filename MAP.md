@@ -3,18 +3,18 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 901 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 907 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 55 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 286: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
-  * **link**, 90: compares two metrics, two layers, or a notion of this project with one from the literature
+  * **version**, 289: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **link**, 92: compares two metrics, two layers, or a notion of this project with one from the literature
   * **verdicts**, 140: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 118: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
-  * **example**, 93: worked numbers, or a test that a definition can be computed
+  * **example**, 94: worked numbers, or a test that a definition can be computed
   * **tools**, 172: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
@@ -48,7 +48,7 @@ The modules stand under 55 topics. The mark in front of a module:
 | [Families of rules, from axioms](#families-of-rules-from-axioms) | Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability? | 1 | 16 | 16 |
 | [What long-term power is compared with](#what-long-term-power-is-compared-with) | A decline from which level: the present one, the one at the start, the greatest that some action leaves? |  | 16 | 37 |
 | [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 38 |
-| [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 28 |
+| [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 34 |
 | [A principal whose wishes are uncertain](#a-principal-whose-wishes-are-uncertain) | The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do? |  |  | 6 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
 | [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 15 |
@@ -1102,6 +1102,9 @@ What does the rule become with several harms, principals or overseers, and what 
 * [`Constrained.lottery_iff`](Trial/Rules/Principals.lean#L414): A rule that reads the probabilities of the single persons' rules only, is a lottery.
 * [`Constrained.worst_iff`](Trial/Rules/PrincipalsWorst.lean#L169): The rules that put the worse off (or the better off) first, by axioms.
 * [`Constrained.Proposal.conflict_iff`](Trial/Rules/DamageSeveral.lean#L387): There is no conflict if and only if one policy avoids as much of every harm as possible: at every state it reaches the least probability of each harm that has a positive strength.
+* [`Constrained.Appraisal.together_iff`](Trial/Rules/AppraisalHarms.lean#L302): What singles out the charge together: for each list the charges add up to its total damage, none is negative, and at every state some action is free.
+* [`Constrained.Appraisal.worst_addsUp_iff`](Trial/Rules/AppraisalPeople.lean#L355): What it means in the worst case that charges add up: the greatest expected value of the damage less all charges, over all that the humans may do, is the same for every policy of the robot.
+* [`Constrained.Appraisal.newHarm_free_iff`](Trial/Rules/AppraisalHarms.lean#L430): When a charge for every new harm leaves some action free: if and only if at every state there is one action that is best against every harm.
 * [`Constrained.Course.lotOnce_iff`](Trial/Rules/PrincipalsPlayOwn.lean#L598): one lot before the play, by one axiom: for the whole play only what the robot would do for each person alone counts.
 * [`Constrained.Course.lotEach_iff`](Trial/Rules/PrincipalsPlayOwn.lean#L458): a new lot in every choice, by two axioms: the robot only looks ahead, and in every choice only what it would do for each person alone counts.
 * [`Constrained.Course.ahead_no_share`](Trial/Rules/PrincipalsPlayShare.lean#L195): no way to help that only looks ahead gives each person the share of the weight in every play, whatever the strengths are, if two persons have a positive weight.
@@ -1112,11 +1115,14 @@ What does the rule become with several harms, principals or overseers, and what 
 * [`Ledger.loss_needed`](Trial/Rules/LedgerLimits.lean#L471): without a lot, somebody can lack an amount of the order `√n` after `n` choices, whatever way to help the robot follows.
 * [`Ledger.leastFirst_iff`](Trial/Rules/LedgerEven.lean#L142): which ways keep the totals so close.
 * [`Ledger.not_close_and_shares`](Trial/Rules/LedgerEven.lean#L441): no way to help keeps the totals close and gives everybody a share.
-* **Read first**: `ProposalPlus` (further parts of the rule), `Damage`, `Overseers`, `Principals` (one choice; `PrincipalsPlay…` for whole plays, `PrincipalsTurns…` for taking turns), `Ledger…` (help with a record of what each person has got); the hierarchy versions are in the next topic (`HierPlus`, `HierDamage`, `HierPrincipals`).
+* **Read first**: `ProposalPlus` (further parts of the rule), `Damage`, `Appraisal` (the same if it is left open what the humans do), `Overseers`, `Principals` (one choice; `PrincipalsPlay…` for whole plays, `PrincipalsTurns…` for taking turns), `Ledger…` (help with a record of what each person has got); the hierarchy versions are in the next topic (`HierPlus`, `HierDamage`, `HierPrincipals`).
 * Notes: [`proposed-rule`](notes/proposed-rule.md).
 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
+| version | [`Rules/Appraisal`](Trial/Rules/Appraisal.lean) | Ways to rate what comes after an action (one theory for the readings 1, 3 and with help: which charges add up, and which are left) |
+| version | [`Rules/AppraisalHarms`](Trial/Rules/AppraisalHarms.lean) | Several harms, for every way to rate what comes next (several harms for every way to rate the next state; the axioms of each way of charging) |
+| version | [`Rules/AppraisalRule`](Trial/Rules/AppraisalRule.lean) | Several harms in the proposed rule, whatever the humans do (bounds whatever the humans do, and exactly one behaviour, for lists of damages) |
 | version | [`Rules/Damage`](Trial/Rules/Damage.lean) | What the robot is charged with for a harm: axioms that single out one measure (the charge is the rise of the least expected damage; other axioms give other charges) |
 | version | [`Rules/DamageRule`](Trial/Rules/DamageRule.lean) | The proposed rule with several harms (bounds and exactly one behaviour, for both ways of charging in DamageSeveral) |
 | version | [`Rules/DamageSeveral`](Trial/Rules/DamageSeveral.lean) | Several harms: charged one by one, or together |
@@ -1134,6 +1140,8 @@ What does the rule become with several harms, principals or overseers, and what 
 | version | [`Rules/PrincipalsTurns`](Trial/Rules/PrincipalsTurns.lean) | Taking turns: ways to help several persons that remember who has been helped (several principals take turns by a schedule: what a report can change, which share is guaranteed) |
 | version | [`Rules/PrincipalsTurnsRenew`](Trial/Rules/PrincipalsTurnsRenew.lean) | A lot that is drawn again now and then (a lot that is drawn again now and then) |
 | version | [`Rules/PrincipalsWorst`](Trial/Rules/PrincipalsWorst.lean) | Several principals at one choice: the worst off first |
+| link | [`Rules/AppraisalPeople`](Trial/Rules/AppraisalPeople.lean) | What the worst and the best case promise, whatever the humans do (what the worst and the best case say about what the humans can bring about) |
+| link | [`Rules/AppraisalVersions`](Trial/Rules/AppraisalVersions.lean) | Several harms by the mean, the worst and the best case (the mean, the worst and the best case; when the two ways of charging agree) |
 | verdicts | [`Rules/LedgerLimits`](Trial/Rules/LedgerLimits.lean) | Without a lot somebody can lack an amount of the order `√n` (without a lot the loss has to grow like the square root of the number of choices) |
 | verdicts | [`Rules/PrincipalsPlayGain`](Trial/Rules/PrincipalsPlayGain.lean) | What a person gains by exaggerating, over a whole play (what a person gains by exaggerating over a whole play) |
 | verdicts | [`Rules/PrincipalsPlayShare`](Trial/Rules/PrincipalsPlayShare.lean) | Shares of a whole play, and ways to help that only look ahead (shares of a whole play exclude rules that only look ahead; a threat) |
@@ -1141,6 +1149,7 @@ What does the rule become with several harms, principals or overseers, and what 
 | verdicts | [`Rules/PrincipalsTurnsIff`](Trial/Rules/PrincipalsTurnsIff.lean) | Taking turns: only one lot before the play has a small say, and only it gives shares (among schedules only one lot before the play has a small say or gives shares) |
 | verdicts | [`Rules/PrincipalsTurnsSpread`](Trial/Rules/PrincipalsTurnsSpread.lean) | What taking turns is good for: less risk in separate choices (mean and risk of schedules in separate choices) |
 | verdicts | [`Rules/PrincipalsTurnsVeto`](Trial/Rules/PrincipalsTurnsVeto.lean) | Taking turns: neither the bound on the say nor the one on the share can be improved (the bounds for schedules cannot be improved) |
+| example | [`Rules/AppraisalExample`](Trial/Rules/AppraisalExample.lean) | An example: a second means (a second means: the charges one by one and together lead to different behaviour in the worst case) |
 | example | [`Rules/DamageExample`](Trial/Rules/DamageExample.lean) | A dilemma: two harms, and at one state one of them must happen (shows that the two ways of charging in DamageSeveral can lead to different behaviour) |
 | example | [`Rules/OverseersExample`](Trial/Rules/OverseersExample.lean) | Two overseers and a switch: what each version of the rule notices |
 | tools | [`Rules/ProposalPlus`](Trial/Rules/ProposalPlus.lean) | The proposed rule with further parts (one further cost in the score; used for several overseers and several principals) |
