@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 11:09 UTC)
+## Resume here (27 December 2026, 11:14 UTC)
 
 - **State.** `main` is at merge batch 104 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,17 +16,22 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
-  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 93 % at 10:54 UTC,
-  27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun, and only the
-  closing order follows: everything committed and pushed, the paper draft built, stored privately
-  and sent, HANDOVER.md true and complete.
-- **Next, in this order.** (1) The generated files after batch 104, and its results in the paper
-  draft (private folder `drafts/paper-power/`, in step with batch 103). (2) From 95 % of the weekly
-  limit on: the closing order. (3) After the reset on 30 December, 23:00 UTC, or before, if the
-  limit allows: the least bounds if chances and times are wrong, too (`notes/weighted-metric.md`,
-  Section 8), the constant of the least loss with a record (`notes/proposed-rule.md`, Section 10),
-  and the other open points there and in `notes/goal-free.md`, Section 18.
+- **Running**: the main session. Batch 104 is merged with its generated files, and the paper draft
+  (private folder `drafts/paper-power/`, 130 pages) is in step with it. One reader compares the
+  newest claims of the paper (R71 to R84, C9 to C15) with the Lean statements; its report goes to
+  the private folder `drafts/audit-15/`. Batch 105 has begun: the least bounds for the errors of a
+  roughly right model if the robot does the same in both models. The weekly limit stands at 93 %
+  (10:54 UTC); it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun, and only the
+  closing order follows.
+- **Next, in this order.** (1) Batch 105, new files `Trial/Rules/RoughFixed.lean` and
+  `RoughFixedGrows.lean`: with the same behaviour in both models, chances and times off by `ε` bits
+  and the edge off by `ε₀` bits, the least bounds with `n ≥ 1` moves left are `ε₀ + nε` for the
+  power and `ε₀ + ε·max(n + 1/η, 1 + n/η)` for the long-term level; so far this is worked out by
+  hand. Also: over a whole play no bound in terms of misplaced chance alone, for any `ζ`. (2) The
+  corrections from the check of the newest claims, in the paper and the notes. (3) From 95 % of the
+  weekly limit on: the closing order (everything committed and pushed, the paper draft sent as PDF,
+  HANDOVER.md complete). (4) After the reset: the open points in `notes/proposed-rule.md` Section
+  10, `notes/weighted-metric.md` Section 8 and `notes/goal-free.md` Section 18.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
