@@ -775,8 +775,13 @@ import Trial.Rules.ReferenceRoundDoorThree
 import Trial.Rules.ReferenceStartDoor
 import Trial.Rules.ReferenceStartExist
 import Trial.Rules.ReferenceStartVerdicts
+import Trial.Rules.RoughGrows
+import Trial.Rules.RoughGrowsFactor
+import Trial.Rules.RoughGrowsRule
+import Trial.Rules.RoughGrowsWorld
 import Trial.Rules.RoughHier
 import Trial.Rules.RoughRule
+import Trial.Rules.RoughSharp
 import Trial.Rules.SeveralOrder
 import Trial.Rules.SeveralOrderForm
 import Trial.Rules.SeveralPlay

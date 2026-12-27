@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 06:26 UTC)
+## Resume here (27 December 2026, 06:41 UTC)
 
-- **State.** `main` is at merge batch 92 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 93 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,23 +16,17 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. No agent and no helper session runs. Batch 93 is in work: if the
-  robot follows the soft rule, the error of a model that is only roughly right has to grow by a
-  factor of at least `1 + 2 β` in every move, even if all chances are right and only the values at
-  the edge are a little off (`Trial/Rules/RoughGrows.lean`, `RoughGrowsWorld.lean`,
-  `RoughGrowsRule.lean`, `RoughGrowsFactor.lean`, theorems `error_grows`, `bound_grows`): proved in
-  the main checkout, not yet explained or merged. The paper draft (private folder
-  `drafts/paper-power/`, commit `b834a49`, 120 pages) has all corrections of the two readers. The
-  weekly limit is read from the newest `rate_limit_event` of this session (field
-  `seven_day.utilization`): 88 % at 06:18 UTC, 27 December; it resets on 30 December, 23:00 UTC.
-  From 95 % on nothing new is begun; only the closing order is done.
-- **Next, in this order.** (1) Done: the generated files after batch 92. (2) Done: the paper draft
-  with the corrections of both readers and the part on a model that is only roughly right. (3) Batch
-  93 (see above): explanations, `notes/weighted-metric.md` 7.4 and 8, registers, merge, dump, paper.
-  Then open points: ways to help several persons that react to what has happened
-  (`notes/proposed-rule.md`, Section 10); several harms with the readings of what the humans may do.
-  (4) The reference site after some more batches. (5) Closing order at 95 % of the weekly limit: all
-  committed and pushed, paper built and sent, private copies made, this file true.
+- **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
+  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 89 % at 06:31 UTC,
+  27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
+  closing order is done.
+- **Next, in this order.** (1) The generated files after batch 93. (2) The paper draft (private
+  folder `drafts/paper-power/`): the exact factor of batch 93 (paragraph after the proposition on a
+  roughly right model, list of open points, claims, index). (3) Open points: ways to help several
+  persons that react to what has happened (`notes/proposed-rule.md`, Section 10); several harms with
+  the readings of what the humans may do. (4) The reference site after some more batches. (5)
+  Closing order at 95 % of the weekly limit: all committed and pushed, paper built and sent, private
+  copies made, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -62,7 +56,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 92 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 93 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -311,6 +305,18 @@ step, is in `HISTORY.md`.
   (`roughOrder_iff`). Errors in the chances of a seen lot alone give one more list for `ζ` times the
   individual power (`lotRough_family_iff`). For misplaced chance no metric with these axioms has a
   bound (`shift_not_bdd`).
+- **Merge batch 93 (27 December, GATE-OK at 06:41 UTC): with the soft rule, small errors of the
+  model grow by a factor with every move.** The open point of batch 92 is settled for `η ≥ 1`
+  (`notes/weighted-metric.md`, Section 7.4; `Trial/Rules/RoughSharp.lean`, `RoughGrows.lean`,
+  `RoughGrowsWorld.lean`, `RoughGrowsRule.lean`, `RoughGrowsFactor.lean`). A sharper bound: if the
+  robot follows the soft rule in two hierarchies whose chances are right up to `2^ε` and whose
+  values at the edge are right up to `ε₀` bits, all `I_h`, `P`, `L` and the bits of its
+  probabilities are right up to `λ^n (ε₀ + n (1 + 1/η) ε)`, with `λ = 1 + 2β max(1, 1/η)`
+  (`Rough.near_rule_sharp`). An example with one person, one model and two actions, in which all
+  chances are right and only the values at the edge are a little wrong: the error of `P` and of `L`
+  comes as near to `(1 + 2β)^n ε₀` as one likes (`error_grows`). So for `η ≥ 1` the least bounds are
+  exactly `(1 + 2β)^n ε₀` (`bound_iff`). For `η < 1` the least factor lies between `1 + 2β` and `1 +
+  2β/η`; which one it is is open.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

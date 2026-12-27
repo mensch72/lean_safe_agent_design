@@ -974,8 +974,9 @@ the rule that the robot really follows.
 
 A robot computes the metric from its models, and no model is quite right. This section says how far
 off the metric and the behaviour are then. All statements are **[Lean]**
-(`Trial/Power/RoughNumbers.lean`, `RoughShift.lean`; `Trial/Rules/RoughHier.lean`, `RoughRule.lean`)
-but where it says "by hand". Models that are cut or discretised are in `notes/error-bounds.md`.
+(`Trial/Power/RoughNumbers.lean`, `RoughShift.lean`; `Trial/Rules/RoughHier.lean`, `RoughRule.lean`,
+`RoughSharp.lean`, `RoughGrowsFactor.lean`) but where it says "by hand". Models that are cut or
+discretised are in `notes/error-bounds.md`.
 
 **Two kinds of errors.** Either the chances are wrong by a small factor: two numbers are *right up
 to the factor* `2^ε` if neither is more than `2^ε` times the other (`Upto`). Or some chance is in
@@ -1002,13 +1003,29 @@ much (`near_fixed`). So the errors of the single steps add up, whatever `ζ` and
 
 **A small factor, and the robot follows the rule of the note.** Let the robot follow
 `π_r(a|s) ∝ 2^{β Q_r(s,a)}` in each of the two hierarchies, with the values of that hierarchy. Now
-errors in later values change the behaviour as well. With `λ = 1 + 2β(1 + 1/η)` every `I_h` and `P`
-are right up to `λ^n (ε₀ + n ε)` bits, `L` up to `1 + 1/η` times as much, and each probability of
-the robot up to the factor 2 to the power of this bound (`near_rule`). If the errors go to 0, the
-behaviour goes to the one in the right model (`rule_tendsto`). A robot that always takes the action
-of the greatest value has no such bound (by hand): where two actions are worth the same, the
-smallest error decides between them. Whether the bound for the soft rule really has to grow by a
-factor in every step is open.
+errors in later values change the behaviour as well. At the edge let `L` be right up to `ε₀` bits,
+too. With `λ = 1 + 2β max(1, 1/η)` every `I_h`, `P` and `L` are right up to
+`λ^n (ε₀ + n (1 + 1/η) ε)` bits, and each probability of the robot up to the factor 2 to the power
+of this bound (`near_rule_sharp`). A simpler estimate has the factor `1 + 2β(1 + 1/η)`
+(`near_rule`). If the errors go to 0, the behaviour goes to the one in the right model
+(`rule_tendsto`). A robot that always takes the action of the greatest value has no such bound (by
+hand): where two actions are worth the same, the smallest error decides between them.
+
+**This factor cannot be avoided.** Let all chances be right, and only the values at the edge a
+little wrong (`ε = 0`). For every number `B` below `(1 + 2β)^n ε₀` there are two hierarchies like
+this in which `P` differs by more than `B` bits with `n` moves left, and so does `L`. They have one
+person, one model and two actions of the robot (`error_grows`). So for `η ≥ 1` the least bounds are
+exactly `(1 + 2β)^n ε₀` (`bound_iff`). For `β = 1/2`, for example, the error can double with every
+move, while it does not grow at all if the behaviour is fixed. For `η < 1` the least factor lies
+between `1 + 2β` and `1 + 2β/η`.
+
+*The example.* In each place the robot can help the person on, or turn away, and then the play goes
+on at a mirrored place. Turning away is worth about `j` bits more in the long run, so the robot
+helps with a chance of about `2^(−βj)`. In bits, the power of the person is the power after help,
+less `β` times the difference between the two long-term levels, plus a constant. If the levels are
+wrong by `a` bits after help and by `−a` bits after turning away, this difference is wrong by `2a`,
+and the power before the move by `(1 + 2β) a`. At the mirrored place the errors have the opposite
+signs, so the same happens again with every move. The factor holds in the limit of large `j`.
 
 **Chance in the wrong place.** Take the last choice of a play and one own action. The count is
 `V = 1 + ∑_y w_y^(1−ζ) q_y^ζ`, and the misplaced chance is `d = ∑_y |q_y − q'_y|`. Is the error of
@@ -1049,8 +1066,8 @@ Section 13.
 * What a person can reach while others act (Section 7.3): a robot that does not see what the other
   people do, with the least chance outside of the mean; whole plays of three sides or more;
   infinitely many options; plays that need not end.
-* A model that is only roughly right (Section 7.4): whether the bound for a robot that follows the
-  soft rule has to grow by a factor in every step; errors in the volumes, the menus and the
-  waypoints; a bound for misplaced chance over a whole play in terms of what can be done afterwards.
+* A model that is only roughly right (Section 7.4): the least factor by which the errors grow with
+  every move for `η < 1`; errors in the volumes, the menus and the waypoints; a bound for misplaced
+  chance over a whole play in terms of what can be done afterwards.
 * The robot's rule is not part of the list (`notes/phase-b-decision-rules.md`,
   `notes/constrained-rules.md`).

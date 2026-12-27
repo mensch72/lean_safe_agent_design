@@ -833,8 +833,13 @@ Trial/Rules/ReferenceRoundDoorThree	needed		the version `own` does not determine
 Trial/Rules/ReferenceStartDoor	needed		the start version does not determine the behaviour: at least three solutions
 Trial/Rules/ReferenceStartExist	version		for both versions of ReferenceStart
 Trial/Rules/ReferenceStartVerdicts	verdicts		(K2) to (K5) fail on whole models
+Trial/Rules/RoughGrows	tools		limits for the example in which errors have to grow
+Trial/Rules/RoughGrowsFactor	verdicts		with the soft rule the error has to grow by a factor with every move; the least bounds
+Trial/Rules/RoughGrowsRule	example		the metric and the soft rule in this example
+Trial/Rules/RoughGrowsWorld	example		a robot that can help a person or turn away
 Trial/Rules/RoughHier	tools		two hierarchies whose chances are nearly the same: the error of each part of the metric
 Trial/Rules/RoughRule	verdicts		how far off the metric and the robot are if the model is only roughly right
+Trial/Rules/RoughSharp	verdicts		a sharper bound for the errors if the robot follows the soft rule
 Trial/Rules/SeveralOrder	verdicts		for each axiom the exact condition; the characterisation is in SeveralOrderForm
 Trial/Rules/SeveralOrderForm	version		also: none of the three axioms follows from the others
 Trial/Rules/SeveralPlay	version		what the rule with several constraints guarantees over a play
