@@ -2,15 +2,15 @@
 
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
-* **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 947 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The library**, `SafeAgents/`, 672 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
+* **The trial**, `Trial/`, 949 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 55 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 298: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 300: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 93: compares two metrics, two layers, or a notion of this project with one from the literature
   * **verdicts**, 153: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 120: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
@@ -45,7 +45,7 @@ The modules stand under 55 topics. The mark in front of a module:
 | [Several decisions in a row](#several-decisions-in-a-row) | The same for games of several rounds. |  | 8 | 8 |
 | [Several people, time and chance](#several-people-time-and-chance) | Which axioms on equity, on time and on risk hold for which order of aggregation? |  |  | 31 |
 | **Rules of the robot** | | | | |
-| [Families of rules, from axioms](#families-of-rules-from-axioms) | Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability? | 1 | 16 | 16 |
+| [Families of rules, from axioms](#families-of-rules-from-axioms) | Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability? | 1 | 17 | 16 |
 | [What long-term power is compared with](#what-long-term-power-is-compared-with) | A decline from which level: the present one, the one at the start, the greatest that some action leaves? |  | 16 | 37 |
 | [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 38 |
 | [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 47 |
@@ -54,7 +54,7 @@ The modules stand under 55 topics. The mark in front of a module:
 | [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 17 |
 | [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 31 |
 | [Aspirations instead of maximisation](#aspirations-instead-of-maximisation) | Can a robot meet an aspiration, a set of acceptable values, without maximising anything? | 2 | 7 | 11 |
-| [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 9 | 25 |
+| [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 10 | 27 |
 | **The axioms of the EMPO paper** | | | | |
 | [The objects that the axioms speak of](#the-objects-that-the-axioms-speak-of) | Which data does a metric read, and on which domain? |  | 2 | 7 |
 | [What holds, what fails, what repairs it](#what-holds-what-fails-what-repairs-it) | Do the paper's axioms leave its metrics, level by level? | 5 | 264 | 40 |
@@ -950,8 +950,8 @@ Which axioms leave a soft rule with penalties for a decline of long-term power o
 | P | [`Rules/ConstrainedAxioms`](SafeAgents/Rules/ConstrainedAxioms.lean) | Candidate axioms on rules constrained by long-term power |
 | P | [`Rules/ConstrainedFacts`](SafeAgents/Rules/ConstrainedFacts.lean) | Facts about the family of rules constrained by long-term power |
 | P | [`Rules/ConstrainedForm`](SafeAgents/Rules/ConstrainedForm.lean) | The exponential form with a separate shortfall term, at a given reference |
-| P | [`Rules/ConstrainedFormNames`](SafeAgents/Rules/ConstrainedFormNames.lean) | That names do not matter follows from the other axioms of the form |
 | P | [`Rules/ConstrainedGuarantee`](SafeAgents/Rules/ConstrainedGuarantee.lean) | What the constrained rule guarantees for long-term power, at one state |
+| P | [`Rules/FixedPoint`](SafeAgents/Rules/FixedPoint.lean) | Fixed points of rules on menus |
 | P | [`Rules/LinearOn`](SafeAgents/Rules/LinearOn.lean) | Linear systems on a finite set of situations |
 | P | [`Rules/SeveralFormIff`](SafeAgents/Rules/SeveralFormIff.lean) | Several constraints at once: converse, unique numbers, independence |
 | P | [`Rules/SeveralGuarantee`](SafeAgents/Rules/SeveralGuarantee.lean) | Several constraints: how much the rule can lose at one choice |
@@ -960,6 +960,7 @@ Which axioms leave a soft rule with penalties for a decline of long-term power o
 | verdicts | [`Rules/SeveralMargin`](SafeAgents/Rules/SeveralMargin.lean) | Several constraints: how their weights may depend on the margin above the critical level (for each axiom the exact condition on the weights) |
 | needed | [`Rules/ConstrainedFormIndep`](SafeAgents/Rules/ConstrainedFormIndep.lean) | The characterisation of the form as an equivalence, and which axioms it needs (also the characterisation as an equivalence; one constraint, several: SeveralFormIff) |
 | tools | [`Rules/ConstrainedNumbers`](SafeAgents/Rules/ConstrainedNumbers.lean) | Weight, penalty and net score at high and at low references |
+|  | [`Rules/ConstrainedFormNames`](SafeAgents/Rules/ConstrainedFormNames.lean) | That names do not matter follows from the other axioms of the form |
 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
@@ -1070,7 +1071,6 @@ Help one principal softly, keep long-term power and steerability, avoid responsi
 | R (1) | [`Rules/ProposalTree`](SafeAgents/Rules/ProposalTree.lean) | The play of the proposed rule as a decision tree |
 | R (2) | [`Rules/ProposalWorstDegree`](SafeAgents/Rules/ProposalWorstDegree.lean) | The third reading of the contribution to harm is a degree of responsibility |
 | R (4) | [`Rules/ProposalWorstTree`](SafeAgents/Rules/ProposalWorstTree.lean) | The tree of a play in which the humans decide |
-| P | [`Rules/ProposalBrouwer`](SafeAgents/Rules/ProposalBrouwer.lean) | The proposed rule has a solution for every continuous version |
 | P | [`Rules/ProposalDegreeNodes`](SafeAgents/Rules/ProposalDegreeNodes.lean) | The nodes of the tree of a play |
 | P | [`Rules/ProposalExists`](SafeAgents/Rules/ProposalExists.lean) | A behaviour that follows the proposed rule exists |
 | P | [`Rules/ProposalHarm`](SafeAgents/Rules/ProposalHarm.lean) | The contributions to harm, summed over a play |
@@ -1080,6 +1080,7 @@ Help one principal softly, keep long-term power and steerability, avoid responsi
 | link | [`Rules/ProposalKnownDegree`](SafeAgents/Rules/ProposalKnownDegree.lean) | The contributions with help, by risk and by negligence are degrees of responsibility (with the library `Responsibility/`, variants 1, 3 and 4) |
 | tools | [`Rules/ProposalCont`](SafeAgents/Rules/ProposalCont.lean) | The quantities of the proposed rule depend continuously on the behaviour |
 | tools | [`Rules/ProposalRefs`](SafeAgents/Rules/ProposalRefs.lean) | Versions of the two references in the proposed rule (defines the versions; ProposalExists and others use them) |
+|  | [`Rules/ProposalBrouwer`](SafeAgents/Rules/ProposalBrouwer.lean) | The proposed rule has a solution for every continuous version |
 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
@@ -1300,7 +1301,7 @@ The note's rule and the proposed rule on a hierarchy of models: does exactly one
 
 Does some behaviour fit its own consequences where a play may never end, and is it the only one?
 
-* **Main theorem** [`OpenHier.steady_exists`](SafeAgents/Rules/EndlessRuleExists.lean#L115): Where situations recur, some policy is consistent with the note's rule.
+* **Main theorem** [`OpenHier.steady_exists`](SafeAgents/Rules/EndlessRuleExists.lean#L116): Where situations recur, some policy is consistent with the note's rule.
 * [`HierProposal.fits_exists`](Trial/Rules/VersionsEndlessExists.lean#L207): Where situations recur, some policy fits the proposed rule.
 * [`HierProposal.three_fit`](Trial/Rules/VersionsEndlessThree.lean#L171): Several behaviours may fit the proposed rule, although the levels are fixed.
 * [`OpenHier.steady_everywhere`](Trial/Rules/VersionsManyRecur.lean#L176): Some policy is consistent with the note's rule in infinitely many situations that recur, if the cuts converge uniformly in the policy, and if time goes on.
@@ -1400,6 +1401,7 @@ Which axioms force the power law or the exponential rule, and which policy does 
 | R (2) | [`Power/PolicyModel`](SafeAgents/Power/PolicyModel.lean) | Decision rules, tie rules and policy models of the AI players |
 | P | [`Power/CertEquiv`](SafeAgents/Power/CertEquiv.lean) | Certainty equivalents of laws of `L` |
 | P | [`Power/DecisionFormsCost`](SafeAgents/Power/DecisionFormsCost.lean) | Which axioms force the power law and the exponential rule |
+| P | [`Power/DecisionNames`](SafeAgents/Power/DecisionNames.lean) | When the names of the actions do not matter |
 | P | [`Power/DecisionVerdictsLaw`](SafeAgents/Power/DecisionVerdictsLaw.lean) | The forms (a), (b), (c) of question B2 against the axioms |
 | version | [`Power/DecisionFormsLaw`](SafeAgents/Power/DecisionFormsLaw.lean) | Three forms of the robot's policy, as rules that read laws of long-term power |
 | verdicts | [`Power/DecisionVerdicts`](SafeAgents/Power/DecisionVerdicts.lean) | Which decision rule meets which axioms |
@@ -1408,9 +1410,11 @@ Which axioms force the power law or the exponential rule, and which policy does 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
 | version | [`Power/AdversaryPlayers`](Trial/Power/AdversaryPlayers.lean) | The worst case over whom? Two versions of the adversarial basis (over all players, or over the AI players only; an example shows that they differ) |
+| version | [`Power/CertEquivClosed`](Trial/Power/CertEquivClosed.lean) | The rules on laws of long-term power, if actions may have probability 0 (the rules on laws of long-term power, if actions may have probability 0) |
 | version | [`Power/CertEquivConsistent`](Trial/Power/CertEquivConsistent.lean) | Which certainty equivalent agrees with the long-term power metric |
 | version | [`Power/CertEquivRule`](Trial/Power/CertEquivRule.lean) | Decision rules that read laws of `L` through a certainty equivalent |
 | version | [`Power/DecisionFormsClosed`](Trial/Power/DecisionFormsClosed.lean) | Decision rules that may give an action the probability 0 (the characterisations of DecisionFormsCost without positive probabilities) |
+| version | [`Power/DecisionNamesForms`](Trial/Power/DecisionNamesForms.lean) | The forms of a rule of choice, without the axiom on names (the characterisations of decision rules without the axiom on names, which follows) |
 | version | [`Power/PolicyModelBinding`](Trial/Power/PolicyModelBinding.lean) | Binding later choices gains nothing (if power is evaluated under models that read capability only) |
 | version | [`Power/PolicyModelChange`](Trial/Power/PolicyModelChange.lean) | The change to a harmful policy, with a probability per unit of time (the change is an index of the capability; in PolicyModelSwitch the state shows it) |
 | version | [`Power/PolicyModelChangeBinding`](Trial/Power/PolicyModelChangeBinding.lean) | Binding gains nothing if the policy may turn harmful; the adversary is the worst change (the theorem of PolicyModelBinding with a change at a rate per unit of time) |

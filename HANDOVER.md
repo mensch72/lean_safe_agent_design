@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 21:58 UTC)
+## Resume here (27 December 2026, 22:03 UTC)
 
 - **State.** `main` is at merge batch 113 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,18 +16,17 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the generated files after batch 113, then batch 114 (see "Next"). Since 27 December,
-  20:12 UTC, the session that had made the merge of 19 December goes on, on a machine and an account
-  of its own and without agents. It works in one checkout, makes one gate per batch there, and
-  pushes to `main` only. The merge batches 1 to 113 are on `main`; the generated files are those of
-  batch 112. Files that have not passed the gate yet are kept in the private folder
-  `drafts/merge-tools/b114/`. The paper draft (private folder `drafts/paper-power/`) is in step with
-  `main` and has no mark "by hand" any more. The weekly limit of this account stood at 8 % at 21:51
-  UTC, 27 December, and is reset on 1 January, 10:00 UTC. The user, 27 December: "do it
-  economically! keep pushing regularly, and stop when reaching 95% of the weekly usage limit.",
-  "before the 95% limit, only stop when you have a blocker that only i can resolve and nothing else
-  can be done instead." (ruling 124), and "when a 5-hour limit lifts, always resume automatically
-  (set a trigger!)" (ruling 125).
+- **Running**: batch 114 (see "Next"). Since 27 December, 20:12 UTC, the session that had made the
+  merge of 19 December goes on, on a machine and an account of its own and without agents. It works
+  in one checkout, makes one gate per batch there, and pushes to `main` only. The merge batches 1 to
+  113 are on `main`, with the generated files of batch 113. Files that have not passed the gate yet
+  are kept in the private folder `drafts/merge-tools/b114/`. The paper draft (private folder
+  `drafts/paper-power/`) is in step with `main` and has no mark "by hand" any more. The weekly limit
+  of this account stood at 8 % at 21:51 UTC, 27 December, and is reset on 1 January, 10:00 UTC. The
+  user, 27 December: "do it economically! keep pushing regularly, and stop when reaching 95% of the
+  weekly usage limit.", "before the 95% limit, only stop when you have a blocker that only i can
+  resolve and nothing else can be done instead." (ruling 124), and "when a 5-hour limit lifts,
+  always resume automatically (set a trigger!)" (ruling 125).
 - **Next, in this order.** (1) Batch 114, files in `drafts/merge-tools/b114/`: certainty equivalents
   if a better law need not have a higher one: exactly the least and the greatest value join the
   family (`CertEquivLimits`, an open point of `notes/phase-b-certainty-equivalents.md`); then
