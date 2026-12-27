@@ -5245,6 +5245,17 @@ trigger!)". Applied the same day: a scheduled task wakes the working session eve
 after a limit that came without warning. The session switches it off when 95 % of the week are used
 (ruling 124).
 
+### Ruling 126. An example with three levels, one of them continuous
+
+*27 December 2026, the user, in chat, literally:* "at some point (soon?) we want a plausible and
+somehow interesting example with at least three hierarchical levels, one of which continuous, and
+at least two humans and two robots."
+
+* It is the next task after batch 115. The example has to be plausible as a story, and it has to
+  show something that a model with one level does not show.
+* It is worked out in Lean, with numbers, and told in a note that can be read without the Lean
+  files. The parameters in it are examples and settle nothing (rulings 46 and 119).
+
 **The trial layer sorted by kind; files without content of their own deleted (batch 74, 26 December
 2026).** Each of the trial modules that no main theorem needs has a kind in `tools/map/kinds.tsv`:
 another version side by side with others, a link between two notions, verdicts on axioms, a proof
@@ -5269,17 +5280,6 @@ put such files into Lake libraries of their own, so that the default build need 
 copied libraries, and it still compiles only the modules named here. Remarks that a definition is
 "for review" or "on trial" and that a file has no `sorry` are gone from the comments, since the
 first is overtaken by ruling 123 and the second is checked by the gate. All of this can be undone.
-
-### Ruling 126. An example with three levels, one of them continuous
-
-*27 December 2026, the user, in chat, literally:* "at some point (soon?) we want a plausible and
-somehow interesting example with at least three hierarchical levels, one of which continuous, and
-at least two humans and two robots."
-
-* It is the next task after batch 115. The example has to be plausible as a story, and it has to
-  show something that a model with one level does not show.
-* It is worked out in Lean, with numbers, and told in a note that can be read without the Lean
-  files. The parameters in it are examples and settle nothing (rulings 46 and 119).
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
