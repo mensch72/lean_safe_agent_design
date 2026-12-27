@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 04:35 UTC)
+## Resume here (27 December 2026, 04:45 UTC)
 
 - **State.** `main` is at merge batch 90 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,10 +17,14 @@ step, is in `HISTORY.md`.
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
 - **Running**: the main session, batch 91: which chance goes into the metric if other people act,
-  too (`Trial/Power/Others*.lean`, first in the main checkout, uncommitted until the merge). No
-  agent and no helper session runs. The weekly limit is read from the newest `rate_limit_event` of
-  this session (field `seven_day.utilization`): 85 % at 04:01 UTC, 27 December; it resets on 30
-  December, 23:00 UTC. From 95 % on nothing new is begun; only the closing order is done.
+  too (`Trial/Power/Others*.lean`, first in the main checkout, uncommitted until the merge). Proved
+  so far: the value of a game (`OthersValue.lean`), four base axioms and the three readings by who
+  sees what (`OthersReadings.lean`), a belief about the others and its two conflicts
+  (`OthersBelief.lean`), claims at once (`OthersAtOnce.lean`); each axiom is needed
+  (`OthersNeeded.lean`, nearly done). No agent and no helper session runs. The weekly limit is read
+  from the newest `rate_limit_event` of this session (field `seven_day.utilization`): 85 % at 04:01
+  UTC, 27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
+  closing order is done.
 - **Next, in this order.** (1) Batch 91. A game for one goal: own options, options of the others,
   the chance of the goal. Four base axioms (a sure chance counts as it is, monotone, fewer own
   options never help, fewer options of the others never hurt) leave an interval; further axioms on
