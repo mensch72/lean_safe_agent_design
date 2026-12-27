@@ -800,6 +800,7 @@ import Trial.Rules.ReferenceRoundDoorThree
 import Trial.Rules.ReferenceStartDoor
 import Trial.Rules.ReferenceStartExist
 import Trial.Rules.ReferenceStartVerdicts
+import Trial.Rules.RoughBoth
 import Trial.Rules.RoughEven
 import Trial.Rules.RoughEvenGrows
 import Trial.Rules.RoughFixed

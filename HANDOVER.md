@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 12:01 UTC)
+## Resume here (27 December 2026, 12:12 UTC)
 
-- **State.** `main` is at merge batch 107 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 108 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,17 +16,18 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. No agent and no helper session runs. Batch 107 is merged with its
-  generated files, and the paper draft (private folder `drafts/paper-power/`, 131 pages) is in step
-  with it. The weekly limit stands at 94 % (11:49 UTC, 27 December); it resets on 30 December, 23:00
-  UTC. From 95 % on nothing new is begun, and only the closing order follows: everything committed
-  and pushed, the paper draft sent, HANDOVER.md true and complete.
-- **Next, in this order.** (1) From 95 % of the weekly limit on: the closing order. (2) After the
-  reset on 30 December, 23:00 UTC, or before, if the limit allows: the least bounds for a robot that
-  follows the rule if chances and times are wrong, too (`notes/weighted-metric.md`, Section 8); the
-  constant of the least loss with a record (`notes/proposed-rule.md`, Section 10); the other open
-  points there and in `notes/goal-free.md`, Section 18; statements of the paper draft that are still
-  marked "by hand" (what is left are mostly short calculations with numbers); the private reference
+- **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
+  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 94 % at 12:06 UTC,
+  27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun, and only the
+  closing order follows: everything committed and pushed, the paper draft built, stored privately
+  and sent, HANDOVER.md true and complete.
+- **Next, in this order.** (1) The generated files after batch 108, and its results in the paper
+  draft (private folder `drafts/paper-power/`, in step with batch 107). (2) From 95 % of the weekly
+  limit on: the closing order. (3) After the reset on 30 December, 23:00 UTC, or before, if the
+  limit allows: whether the bounds of `Rough.near_both` are the least ones
+  (`notes/weighted-metric.md`, Section 8); the constant of the least loss with a record
+  (`notes/proposed-rule.md`, Section 10); the other open points there and in `notes/goal-free.md`,
+  Section 18; statements of the paper draft that are still marked "by hand"; the private reference
   page of definitions, which shows the state of batch 88.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
@@ -57,7 +58,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 107 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 108 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -486,6 +487,15 @@ step, is in `HISTORY.md`.
   for the metrics of an order below 0 the draw of a lot that is seen raises power on average, in
   bits, unless all results are worth the same (`GoalFree.seen_lot_raises`). Notes:
   `notes/weighted-metric.md`, Section 7.3; `notes/goal-free.md`, "Orders below 0".
+- **Merge batch 108 (27 December, GATE-OK at 12:12 UTC): better bounds for a robot that follows the
+  rule in a model with wrong chances and times.** Two hierarchies of models are close to each other:
+  chances and times of each move are off by at most `ε` bits, and the values at the edge by at most
+  `ε₀` bits. In each of them the robot follows the rule of the published note. `Rough.near_both`
+  (`Trial/Rules/RoughBoth.lean`) bounds the errors of `P` and `L` by two numbers that are found move
+  by move (`Rough.ruleP`, `Rough.ruleL`). In closed form (`Rough.rule_slow` for `η ≥ 1`,
+  `Rough.rule_fast` for `η ≤ 1`) the part with `ε` grows like `λ^n`, with `λ = 1 + 2β max(1, 1/η)`;
+  before, it was `n λ^n`. For `ε = 0` and for `β = 0` these are the least bounds. In general this is
+  open. Note: `notes/weighted-metric.md`, Section 7.4.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 
