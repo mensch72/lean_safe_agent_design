@@ -673,6 +673,12 @@ import Trial.Resp.UnfoldProfile
 import Trial.Resp.UnfoldToy
 import Trial.Resp.VersionsLots
 import Trial.Resp.VersionsLotsMean
+import Trial.Rules.Appraisal
+import Trial.Rules.AppraisalExample
+import Trial.Rules.AppraisalHarms
+import Trial.Rules.AppraisalPeople
+import Trial.Rules.AppraisalRule
+import Trial.Rules.AppraisalVersions
 import Trial.Rules.ConstrainedContinuity
 import Trial.Rules.ConstrainedCounter
 import Trial.Rules.ConstrainedDecline

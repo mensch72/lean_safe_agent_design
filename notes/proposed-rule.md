@@ -91,7 +91,7 @@ promised and how well the rule keeps them.
 | | with help (`Proposal.harmHelped`): `min_x E[Γ(s') ∣ s,a,x] − Γ(s)`, over what the humans may do | no |
 | | risk (`Proposal.harmRisk`): the greatest rise of `V` for one fixed way in which the humans may answer | no |
 | | negligence (`Proposal.harmNegligence`): the risk less the least risk of an action at `s` | no |
-| | for several harms: reading 1 one by one or together (Section 9.1) | no |
+| | for several harms: reading 1, 3 or the one with help, charged one by one, together, or both (Section 9.1) | no |
 | several overseers | five ways to charge for what they lose (Section 9.2) | no, if the levels do not |
 | several principals | one sum, the worst off first, or a lottery (Section 9.3) | no |
 | `Q(s,a)`, if the principal's type is uncertain | the mean over the belief (`Proposal.assist`), or the robot draws a type by its belief and helps as if this type was sure (Section 9.6) | no |
@@ -502,7 +502,7 @@ The model is the one in rounds of Section 3; Section 9.4 is about hierarchies of
 
 ### 9.1 Several harms
 
-Files: `Trial/Rules/Damage*.lean`, `Solo.lean`.
+Files: `Trial/Rules/Damage*.lean`, `Solo.lean`, `Appraisal*.lean`.
 
 The robot may be asked to avoid several harms. Harm `j` is a set of end states with a strength `β_j
 ≥ 0`. Let `V_j(s)` be the least probability of harm `j` that the robot can still reach. Two ways to
@@ -540,9 +540,10 @@ with probability 1/2 **for every** `b_R`, and then a harm is certain (`dilemma_o
 | `OneByOne` | the charge for two lists together is the sum of the two charges | holds | fails |
 | `SomeFree` | at every state no charge is negative, and some action is free | fails | holds |
 | `SameDamage` | how the damage is divided into harms does not matter | fails | holds |
+| `NewHarm` | an action that raises `V_j` for some harm with a positive strength is charged | holds | fails |
 
 "Fails" is meant for every model in which the robot has some influence: the probability of some set
-of end states depends on its policy. Without influence both ways are the same, and all five hold.
+of end states depends on its policy. Without influence both ways are the same, and all six hold.
 
 * `OneHarm` and `OneByOne` hold for the first way only (`oneByOne_iff`), and `AddsUp` with
   `SomeFree` for the second way only (`together_iff`).
@@ -550,6 +551,8 @@ of end states depends on its policy. Without influence both ways are the same, a
   some influence (`same_exclusion`, `free_exclusion`). The reason: of a set of end states and its
   complement exactly one is reached. If the division into harms does not matter, their least
   probabilities add up to 1, and then every policy gives both the least probability.
+* No way of charging has both `NewHarm` and `SomeFree` if the robot has some influence
+  (`Appraisal.mean_newHarm_iff`).
 
 **What singles out reading 1.** The same axioms answer this for one harm **[Lean]**. A charge has
 `AddsUp` if and only if it is the expected rise `E[Φ(s') ∣ s,a] − Φ(s)` of some function `Φ` of the
@@ -576,6 +579,79 @@ action keeps everything. Then **[Lean]**:
 
 **With reading 2** the two ways are the same rule (`given_same` **[Lean]**): given what the robot
 will do later, the two charges differ by a number that is the same for all actions.
+
+**If it is left open what the humans do** (`Trial/Rules/Appraisal*.lean`, **[Lean]**). Reading 1
+rates the next state by the mean over what the robot predicts. Reading 3 rates it by the greatest
+mean over what the humans may do (the *worst case*), and the reading with help by the least one (the
+*best case*). One theory covers all three. An *appraisal* rates, before the move, a number at the
+next state. It is monotone, and a constant added to the number is added to the rating. For each
+appraisal `V_j`, `V` and the two charges are defined as above, with the rating in the place of the
+mean.
+
+* *By axioms.* What singles out reading 1 also singles out the others. A charge adds up if and only
+  if it is the rise of a function of the state that is the damage at the end
+  (`Appraisal.addsUp_iff`). If, moreover, no charge is negative and some action is free at every
+  state, only the rise of the least rating is left (`.least_iff`). For one harm this is reading 3 in
+  the worst case, and the reading with help in the best case. For several harms the two lists of
+  axioms above have the same effect for every appraisal (`.oneByOne_iff`, `.together_iff`).
+* *What "adds up" means in the worst case:* the greatest expected value of the damage less all
+  charges, over all that the humans may do, is the same number for every policy of the robot
+  (`.worst_addsUp_iff`). The humans may draw what they do by chance, and they may react to the past
+  and to the robot's present action.
+* *What the robot can promise:* in the worst case `V(s)` is the least expected total damage that the
+  robot can guarantee, whatever the humans do (`.worst_promise`).
+
+In the worst case the two ways differ for a second reason, too. As before, the *robot* may be unable
+to avoid two harms at once. But also the *humans* may be unable to cause two harms at once.
+
+**A second means.** A person has matches and can burn the house down. The robot can also hand them
+the key to a sluice. With it they can flood the house instead, but they can do only one of the two.
+Both harms have the strength 1. The robot predicts that the person will do nothing, and it cares
+about these harms only. The worst total damage is 1, with and without the key. So *together*,
+handing over the key is free, and the robot does it with probability 1/2 **for every** `b_R`
+(`means_together`), although it could have promised that there will be no flood (`means_values`).
+*One by one* it is charged with 1, and its probability is `1/(1 + exp(b_R))` (`means_oneByOne`).
+This is the mirror image of the dilemma above, where the charge one by one does not see the critical
+step.
+
+| axiom, in the worst case | one by one | together |
+|---|---|---|
+| `OneHarm` | holds | holds |
+| `AddsUp` | fails (`means_facts`) | holds |
+| `OneByOne` | holds | fails (`means_more`) |
+| `SomeFree` | fails (`dilemma_worst`) | holds |
+| `SameDamage` | fails (`means_more`) | holds |
+| `NewHarm` | holds | fails (`means_facts`) |
+
+Here "fails" means that it fails in one of the two examples.
+
+* *Both charges at once* (`Appraisal.both`). The sum of the two charges is 1 for the critical step
+  in both examples (`both_sees`), and it has `NewHarm` (`.both_newHarm`). But some way of charging
+  has both `NewHarm` and `SomeFree` if and only if at every state one action is best against every
+  harm at once (`.newHarm_free_iff`). With the key this is so: keeping it is best against every harm
+  (`means_more`). In the dilemma it is not.
+* *When the two ways agree.* If one policy is best against each of the harms, and if after each
+  action one answer of the humans is worst for all of them, the two charges are the same
+  (`.each_eq_all`, `.worst_splits_iff`).
+* *Which possibilities of the humans cost something.* If every law of the next state that the humans
+  can bring about after the action `a` is also possible after `b`, then `a` is charged at most as
+  much as `b`, for every list of damages (`.fewer_charge`). Where the moves are sure and end the
+  play, the converse holds, too (`.fewer_iff`). So these charges are never lower because an action
+  leaves the humans more possibilities. Where the rule speaks for more possibilities, it does so
+  through its other parts, for example the one for long-term power.
+
+*In the rule*, exactly one behaviour follows it for every appraisal and each of the three ways
+(`.charge_exactly_one`, `.charge_own_exactly_one`), under the same conditions as for one harm.
+Suppose that at every state some action keeps everything. Then, whatever the humans do **[Lean]**:
+
+| charge, by the worst case | bound over a play |
+|---|---|
+| one by one | `β_j P(harm j) ≤ β_j V_j(start) + n·C/b_R` for each harm (`.play_each`) |
+| together | expected total damage `≤ V(start) + n·C/b_R` (`.play_all`) |
+| both | both bounds (`.play_both`) |
+
+The more is charged, the rarer is an action that keeps everything. In the dilemma there is none for
+the first and for the third way **[by hand]**.
 
 ### 9.2 Several overseers
 
@@ -1094,8 +1170,8 @@ type is helped as if it was sure, now and later; the lots of Section 9.3 count w
   chosen (rulings 118 and 123).
 * With the own values there may be several solutions. Several sentences pick one of them (Section
   6); they stand side by side, too.
-* **[open]** Several harms with the readings that ask what the humans may do; on a hierarchy of
-  models the axioms for several harms, and overseers of whom one is enough or who act together.
+* **[open]** On a hierarchy of models: the axioms for several harms, several harms if it is left
+  open what the humans do, and overseers of whom one is enough or who act together.
   Several principals: with a record of what each person has got (Section 9.3), the exact least loss,
   and plays in which a choice changes what can be offered later.
   Where situations recur (Section 8), a reading of the contribution to harm that depends on the
@@ -1119,7 +1195,9 @@ type is helped as if it was sure, now and later; the lots of Section 9.3 count w
   `OpenHier.play`, `.worst`, `.helped`, `.riskRise`, `Reactions.Predicts`), the play on a hierarchy
   as one in rounds (`OpenHier.rounds`, `.playTree`, `.choicesTo`), what the robot is charged with
   for several harms (`Proposal.AddsUp`, `.LeastFree`, `.FreeFor`, `Harms`, `totalDamage`,
-  `Proposal.chargeEach`, `.chargeAll`, `.conflictOf`, `.NoInfluence`), the measures for several
+  `Proposal.chargeEach`, `.chargeAll`, `.conflictOf`, `.NoInfluence`), the same for every way to rate
+  the next state (`Appraisal`, `.mean`, `.worst`, `.help`, `.least`, `.run`, `.AddsUp`, `Damages`,
+  `.charge`, `.each`, `.all`, `.both`, `.NewHarm`, `.Splits`, `Proposal.endIf`), the measures for several
   overseers (`Proposal.unpreventedBy`, `.unpreventedAny`, `.unpreventedTogether`, `.groupLaws`) and
   the axioms on the losses of several people (`SumsUp`, `Splits`, `OnlyGreatest`, `OneWay`,
   `SeesEach`), several principals (`sumRule`, `worstRule`, `lotteryRule`, `Served`,
