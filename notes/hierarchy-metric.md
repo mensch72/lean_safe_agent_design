@@ -170,12 +170,16 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
 * `CompoundSound.lean`: with sound data and continuation counts at least 1 every count is at least 1
   (`one_le_count`).
 
+* **An example with three levels**, two persons and two robots: `example-ramp.md` (batch 116).
+
 ## 5. Not yet defined or proved
 
 * The compound model as one `WayModel`, and the count of a hierarchy as a sum over goals; Lean has
   the first in the form of an equation (`count_split`), the second for one model.
-* A rank of the situations derived from the ranks of the models; that hand-overs and moves keep
-  `IsSit`.
+* That hand-overs and moves keep `IsSit`. (A rank of the situations derived from numbers of levels
+  of the models is in `SafeAgents/Power/CompoundRank.lean` since batch 116:
+  `Hierarchy.LevelNumbers.lawful` gives `Lawful` and `FlowLaw` for a hierarchy in which every event
+  of a model lowers the number of its state.)
 * That a soft rule can be its own forecast: `π_r` depends on the situation, the law of a move in a
   model (`moveLaw`) on the state only, so for a model that is entered from two places such a rule
   may not be expressible [by hand].

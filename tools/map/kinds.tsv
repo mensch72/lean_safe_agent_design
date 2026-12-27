@@ -577,6 +577,11 @@ Trial/Power/PolicyModelTree1	needed		a condition of `bindingGainsNothing` (Polic
 Trial/Power/PolicyModelTree1Change	needed		a condition of `bindingGainsNothing_change` cannot be left out
 Trial/Power/PolicyModelTree1Commit	needed
 Trial/Power/PolicyModelVolume	version
+Trial/Power/RampCount	example		closed forms for the example with three levels (RampModel)
+Trial/Power/RampModel	example		two persons, two robots, three levels, the finest one continuous (note example-ramp)
+Trial/Power/RampNumbers	example		the same in numbers
+Trial/Power/RampOrder	example		the finest level turns the best joint action into the worst, for all parameters
+Trial/Power/RampRobots	example		two robots that decide each for itself, and their forecasts of each other
 Trial/Power/RandNeeded	needed		also tools for the two files that follow it (RandNeededRules, RandNeededChance)
 Trial/Power/RandNeededChance	needed
 Trial/Power/RandNeededCount	version		25 conditions in place of 28; three of them follow from the others

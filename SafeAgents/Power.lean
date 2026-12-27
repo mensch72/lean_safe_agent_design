@@ -247,6 +247,7 @@ import SafeAgents.Power.CompoundLevels
 import SafeAgents.Power.CompoundLow
 import SafeAgents.Power.CompoundMerge
 import SafeAgents.Power.CompoundMetric
+import SafeAgents.Power.CompoundRank
 import SafeAgents.Power.CompoundRec
 import SafeAgents.Power.CompoundRefine
 import SafeAgents.Power.CompoundSingle

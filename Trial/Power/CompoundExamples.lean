@@ -510,7 +510,7 @@ structure TwoSteps (T : TwoTab) : Prop where
 /-- **Such a refinement is consistent, with capabilities in proportion to the volumes**, in the
 sense of the axioms (H1) and (H3), for a discount that multiplies over time.
 
-* `T`, `hT`: the tables, with `TwoSteps` (`T` implicit)
+* `T`, `hT`, `hO`: the tables, with `TwoSteps` and `Ok` (`T` implicit)
 * `p₀`, `hp`: the unit of volume, not 0 (`p₀` implicit)
 * `disc`, `hd`: the discount; that of two units of time is the square of that of one (`disc`
   implicit)

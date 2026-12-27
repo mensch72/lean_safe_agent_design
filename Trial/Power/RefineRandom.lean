@@ -565,8 +565,9 @@ structure IsSplit {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (ν : Meas
 
 * `g`: the numbers
 * `n`: how many shares there are
+* `j`: which of them
 
-The result is the list of the shares. -/
+The result is a real, the share `j`. -/
 noncomputable def sharesOf (g : ℕ → ℝ) (n : ℕ) (j : Fin n) : ℝ := g j / ∑ k : Fin n, g k
 
 /-- Shares of positive numbers are probabilities.

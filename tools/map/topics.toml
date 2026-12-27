@@ -25,6 +25,16 @@ modules = ["Power/Compound*", "Power/HierUnder", "Power/DrawnRec", "Power/Refine
 
 [[topic]]
 part = "The metric of the published note"
+name = "An example with three levels: two robots at a kerb ramp"
+notes = ["example-ramp"]
+ask = "What does a hierarchy of models show that one model does not?"
+main = []
+also = ["SafeAgents.Ramp.Street.order_two", "SafeAgents.Ramp.Street.order_near", "SafeAgents.Ramp.together_corner", "SafeAgents.Ramp.alone_corner"]
+order = "`RampModel` (the story and the models), `RampCount` (closed forms), `RampOrder` (which joint action is best), `RampRobots` (robots that decide each for itself), `RampNumbers` (one corner in numbers)."
+modules = ["Power/Ramp*"]
+
+[[topic]]
+part = "The metric of the published note"
 name = "Axioms on the count of one person"
 notes = ["weighted-metric"]
 ask = "Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints?"

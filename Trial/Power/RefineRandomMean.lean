@@ -377,8 +377,8 @@ coarse model with this unit of volume is exact, not a lower bound.
 
 * `D`, `H`, `A`, `Ar`, `ι`, `St`, `Hy`: the hierarchy (implicit)
 * `hl`, `hs`: it is lawful and its data are sound
-* `Ω`, `mΩ`, `μ`, `[IsProbabilityMeasure μ]`, `m`, `hm`, `hind`, `n`, `ν`, `hν`, `P`, `hP`, `hlaw`:
-  the draws, as in `integral_splitCount`
+* `Ω`, `mΩ`, `μ`, `[IsProbabilityMeasure μ]`, `m`, `hm`, `hind`, `n`, `ν`,
+  `[IsProbabilityMeasure ν]`, `hν`, `P`, `hP`, `hlaw`: the draws, as in `integral_splitCount`
 * `ζ`, `hζ`, `hζ1`: the exponent, not negative and not 1 (`ζ` implicit)
 * `p₀`, `hp`, `disc`, `hd`: the unit of volume, positive, and the discount, not negative (`p₀`,
   `disc` implicit)
