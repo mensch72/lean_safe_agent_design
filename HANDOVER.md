@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 04:27 UTC)
+## Resume here (27 December 2026, 04:35 UTC)
 
 - **State.** `main` is at merge batch 90 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,18 +16,24 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
-  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 85 % at 04:01 UTC,
-  27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
-  closing order is done.
-- **Next, in this order.** (1) The generated files after batch 90. (2) The paper draft (private
-  folder `drafts/paper-power/`): taking turns in the section on the robot's behaviour, with claims
-  and index of formal statements; build, push, send the PDF. (3) Open points: ways to help several
-  persons that react to what each has got so far (`notes/proposed-rule.md`, Section 10); several
-  harms with the readings of what the humans may do; hierarchies with several harms or overseers of
-  whom one is enough; `notes/weighted-metric.md`, Section 8. (4) The reference site after some more
-  batches. (5) Closing order at 95 % of the weekly limit: all committed and pushed, paper built and
-  sent, private copies made, this file true.
+- **Running**: the main session, batch 91: which chance goes into the metric if other people act,
+  too (`Trial/Power/Others*.lean`, first in the main checkout, uncommitted until the merge). No
+  agent and no helper session runs. The weekly limit is read from the newest `rate_limit_event` of
+  this session (field `seven_day.utilization`): 85 % at 04:01 UTC, 27 December; it resets on 30
+  December, 23:00 UTC. From 95 % on nothing new is begun; only the closing order is done.
+- **Next, in this order.** (1) Batch 91. A game for one goal: own options, options of the others,
+  the chance of the goal. Four base axioms (a sure chance counts as it is, monotone, fewer own
+  options never help, fewer options of the others never hurt) leave an interval; further axioms on
+  who sees what leave exactly one reading each: the value of the game with secret lots, the best of
+  the least, the least of the best. A belief about the others is what remains if chances of
+  exclusive goals add up; this contradicts the axiom on the options of the others. Sure chances are
+  the only ones above the guarantee that both sides can claim at once. Then the same over a whole
+  play. (2) Its note (`notes/weighted-metric.md`, Section 7 or 8; `notes/readings.md`, entry on what
+  the others do meanwhile) and the paper (open problem on the inputs). (3) A reading of the whole
+  paper draft for order and consistency. (4) Other open points: `notes/proposed-rule.md`, Section
+  10; `notes/weighted-metric.md`, Section 8. (5) The reference site after some more batches. (6)
+  Closing order at 95 % of the weekly limit: all committed and pushed, paper built and sent, private
+  copies made, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
