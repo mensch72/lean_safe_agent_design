@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 06:41 UTC)
+## Resume here (27 December 2026, 06:52 UTC)
 
 - **State.** `main` is at merge batch 93 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,15 +16,21 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
-  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 89 % at 06:31 UTC,
-  27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
-  closing order is done.
-- **Next, in this order.** (1) The generated files after batch 93. (2) The paper draft (private
-  folder `drafts/paper-power/`): the exact factor of batch 93 (paragraph after the proposition on a
-  roughly right model, list of open points, claims, index). (3) Open points: ways to help several
-  persons that react to what has happened (`notes/proposed-rule.md`, Section 10); several harms with
-  the readings of what the humans may do. (4) The reference site after some more batches. (5)
+- **Running**: the main session, on batch 94: help for several persons that keeps a record of what
+  each has got so far. Proved so far (not merged; the files lie in the private folder
+  `drafts/task-orders/lean/`, see `PROGRESS.md` there): a way without any lot that gives every
+  person in every play the mean of the lot, up to a loss of the order of the square root of the
+  number of choices (`Ledger.lean`). Next: this order cannot be avoided; a soft version; totals that
+  stay close to each other, and why this excludes shares. No agent and no helper session runs. The
+  weekly limit is read from the newest `rate_limit_event` of this session (field
+  `seven_day.utilization`): 89 % at 06:40 UTC, 27 December; it resets on 30 December, 23:00 UTC.
+  From 95 % on nothing new is begun; only the closing order is done.
+- **Next, in this order.** (1) Finish batch 94: the four files `Trial/Rules/Ledger*.lean`,
+  `notes/proposed-rule.md` (Sections 9.3 and 10), registers, merge, generated files. (2) The paper
+  draft (private folder `drafts/paper-power/`, in step with batch 93): the results of batch 94 in
+  the section on help for several persons and in the list of open points. (3) Open points: several
+  harms with the readings of what the humans may do; the least factor for `η < 1`
+  (`notes/weighted-metric.md`, Section 8). (4) The reference site after some more batches. (5)
   Closing order at 95 % of the weekly limit: all committed and pushed, paper built and sent, private
   copies made, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
