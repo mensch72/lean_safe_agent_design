@@ -855,6 +855,8 @@ Trial/Rules/ReferenceRoundDoorThree	needed		the version `own` does not determine
 Trial/Rules/ReferenceStartDoor	needed		the start version does not determine the behaviour: at least three solutions
 Trial/Rules/ReferenceStartExist	version		for both versions of ReferenceStart
 Trial/Rules/ReferenceStartVerdicts	verdicts		(K2) to (K5) fail on whole models
+Trial/Rules/RoughEven	verdicts		slower growth of the errors if all moves of a situation take equally long
+Trial/Rules/RoughEvenGrows	verdicts		an example with many equal actions, and the least bounds if all moves take equally long
 Trial/Rules/RoughGrows	tools		limits for the example in which errors have to grow
 Trial/Rules/RoughGrowsFactor	verdicts		with the soft rule the error has to grow by a factor with every move; the least bounds
 Trial/Rules/RoughGrowsLeast	verdicts		the least bounds for the errors of power and long-term level, for all exponents

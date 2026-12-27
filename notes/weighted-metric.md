@@ -976,8 +976,9 @@ the rule that the robot really follows.
 A robot computes the metric from its models, and no model is quite right. This section says how far
 off the metric and the behaviour are then. All statements are **[Lean]**
 (`Trial/Power/RoughNumbers.lean`, `RoughShift.lean`; `Trial/Rules/RoughHier.lean`, `RoughRule.lean`,
-`RoughSharp.lean`, `RoughGrowsFactor.lean`, `RoughGrowsLevel.lean`, `RoughGrowsLeast.lean`) but
-where it says "by hand". Models that are cut or discretised are in `notes/error-bounds.md`.
+`RoughSharp.lean`, `RoughGrowsFactor.lean`, `RoughGrowsLevel.lean`, `RoughGrowsLeast.lean`,
+`RoughEven.lean`, `RoughEvenGrows.lean`) but where it says "by hand". Models that are cut or
+discretised are in `notes/error-bounds.md`.
 
 **Two kinds of errors.** Either the chances are wrong by a small factor: two numbers are *right up
 to the factor* `2^ε` if neither is more than `2^ε` times the other (`Upto`). Or some chance is in
@@ -1045,8 +1046,33 @@ robot's rating of help the mirrored place counts, since this is what probably ha
 the next place counts, since what comes so late is discounted. Let the levels be wrong by `a` bits
 at the next place and by `−a` bits at the mirrored one. Then the chance of help is wrong by `−2βa`
 bits, `L` before the move by `a + (2β/η) a`, and `P` by `−2βa` in addition to what it is wrong by
-after the move. If all moves take equally long, this example does not work; the least factor is open
-then.
+after the move.
+
+**If all moves of a situation take equally long.** Take a model with time steps, or let the time
+differ only between situations and not between the moves of one situation (`EvenMoves`). Then the
+example for `η ≤ 1` does not work. Now let `g = max(1 + 2β, 2β/η − 1)`. For all positive numbers of
+the metric, and if the robot may have any number of actions, the least bounds are (`evenBounds_iff`)
+
+* `g^n ε₀` bits for `L`, and
+* `(1 + 2β/(g − 1) (g^n − 1)) ε₀` bits for `P`.
+
+For `β ≤ η (1 + β)`, so for all `η ≥ 1` and for all `β ≤ η`, both are `(1 + 2β)^n ε₀`, and a robot
+with two actions is enough to come as close to them as one likes (`evenBounds_two`). For smaller `η`
+the factor is `2β/η − 1`, which is 2 less than with moves of different length.
+
+*Why.* If all moves take equally long, `L` before the move depends only on `P` and on a mean of the
+numbers `q_a = E_a[V_L]` after the actions `a`, with weights in proportion to `q_a^(−β/η)`
+(`VL_even`). If each `q_a` is wrong by at most `b` bits, this mean is wrong by at most
+`max(1, 2β/η − 1) b` bits (`tiltedMean_upto`).
+
+*The example for `β ≥ η (1 + β)`* (`copies_grow`). The robot can turn away or help, and it has `K`
+actions that all help in the same way. Help leads to the mirrored place. Turning away makes the
+long-term level higher by about `x` bits, and `K` is about `2^((β − η/2) x)`. Then the robot almost
+surely turns away, but the mean comes almost only from help. Let the levels be wrong by `a` bits
+after turning away and by `−a` bits after help. Then `L` before the move is wrong by
+`(β/η) a + (β/η − 1) a`, and the chance of help by `−2βa` bits. The factor holds in the limit of
+large `K`; how fast errors can grow for such `β` and `η` if the robot has only a few actions is
+open.
 
 **Chance in the wrong place.** Take the last choice of a play and one own action. The count is
 `V = 1 + ∑_y w_y^(1−ζ) q_y^ζ`, and the misplaced chance is `d = ∑_y |q_y − q'_y|`. Is the error of
@@ -1088,7 +1114,8 @@ Section 13.
   people do, with the least chance outside of the mean; whole plays of three sides or more;
   infinitely many options; plays that need not end.
 * A model that is only roughly right (Section 7.4): the least bounds if chances and times are wrong,
-  too, and, for `η < 1`, if all moves take equally long; errors in the volumes, the menus and the
-  waypoints; a bound for misplaced chance over a whole play in terms of what can be done afterwards.
+  too, and, for moves of equal length and `β > η (1 + β)`, if the robot has only a few actions;
+  errors in the volumes, the menus and the waypoints; a bound for misplaced chance over a whole play
+  in terms of what can be done afterwards.
 * The robot's rule is not part of the list (`notes/phase-b-decision-rules.md`,
   `notes/constrained-rules.md`).

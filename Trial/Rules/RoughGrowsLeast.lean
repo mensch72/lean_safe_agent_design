@@ -18,6 +18,9 @@ differ in a situation with `n` moves left? Let `g = 1 + 2β max(1, 1/η)` (`pace
 The bound for the power (`powerSharp`) adds up what a move can add: `ε` for the way to the waypoint,
 and `2β` times the error of the robot's ratings, since the soft rule turns an error of `b` bits in
 the ratings into an error of at most `2βb` bits in a chance.
+
+If all moves of a situation take equally long, the least bounds for `η < 1` are smaller:
+`RoughEven.lean` and `RoughEvenGrows.lean`.
 -/
 
 namespace SafeAgents
@@ -331,7 +334,7 @@ theorem pace_grows {m : MetricPar} (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < 
       rw [pace, max_eq_left ((div_le_one hη).2 h), mul_one]
     rw [min_eq_left h, one_mul, add_sub_cancel] at hB'
     rw [h1] at hB hB'
-    obtain ⟨N, N', k1, k2, k3, k4, k5, k6, k7, p, p', k8, k9, s, k10, k11, k12⟩ :=
+    obtain ⟨N, N', k1, k2, k3, k4, k5, k6, k7, -, p, p', k8, k9, s, k10, k11, k12⟩ :=
       error_grows hζ hξ hη hβ hp₀ hω h0 n (max_lt hB hB')
     have q1 : B < |N.L p s - N'.L p' s| := by
       rw [abs_sub_comm]

@@ -264,8 +264,8 @@ theorem chain_tends (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hβ : 0 
 every move.** For every number of moves and every number of bits below `(1 + 2β)^n ε₀` there are two
 hierarchies with the same chances whose values at the edge differ by at most `ε₀` bits, and in which
 the powers and the long-term levels differ by more than this number of bits. They have one person,
-one model and two actions of the robot, and the long-term levels at the edge have the same error as
-the powers.
+one model and two actions of the robot, every move takes the time 1, and the long-term levels at the
+edge have the same error as the powers.
 
 * `m`: the numbers of the metric (implicit)
 * `hζ`: `0 < m.ζ`
@@ -286,6 +286,7 @@ theorem error_grows (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hβ : 0 
     (hω : 0 < m.ωr) {ε₀ : ℝ} (h0 : 0 ≤ ε₀) (n : ℕ) {B : ℝ} (hB : B < (1 + 2 * m.β) ^ n * ε₀) :
     ∃ N N' : OpenHier Unit Unit Bool Unit PlaceSt, N.par = m ∧ Near N N' 0 ε₀ ∧ N.Ok ∧ N'.Ok ∧
       N.Sound ∧ N'.Sound ∧ (∀ s, Upto (m.η * ε₀) (N.edgeVL s) (N'.edgeVL s)) ∧
+        (∀ i x a, ∀ y ∈ ((N.base.model i).moveLawOf x a).support, y.1 = 1) ∧
         ∃ p p', N.Consistent p ∧ N'.Consistent p' ∧
           ∃ s, N.base.rank s = n ∧ B < N'.P p' s - N.P p s ∧ B < N'.L p' s - N.L p s := by
   have hc : ∀ σ : Bool, 0 ≤ cond σ 0 ε₀ := fun σ => by cases σ <;> simp [h0]
@@ -322,7 +323,9 @@ theorem error_grows (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hβ : 0 
       cases x.side <;> simp [abs_of_nonneg h0]
   refine ⟨_, _, rfl, branching_near hζ.le hη.le h0 he, branching_ok, branching_ok,
     branching_sound hζ hp₀ hω (hs hc j), branching_sound hζ hp₀ hω (hs hc' j),
-    branching_edge hη.le he h0, p j, p' j, hp j, hp' j, sit ⟨n, true, 0⟩, sit_rank _, ?_, hj2⟩
+    branching_edge hη.le he h0, fun i x a y hy => ?_, p j, p' j, hp j, hp' j, sit ⟨n, true, 0⟩,
+    sit_rank _, ?_, hj2⟩
+  · rw [Finset.mem_singleton.1 (Finsupp.support_single_subset hy)]
   rw [powerAt_eq hξ.ne', powerAt_eq hξ.ne']
   exact hj1
 
@@ -352,7 +355,7 @@ theorem bound_grows (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hβ : 0 
           ∀ s, |N.P p s - N'.P p' s| ≤ E (N.base.rank s)) (n : ℕ) :
     (1 + 2 * m.β) ^ n * ε₀ ≤ E n := by
   by_contra h
-  obtain ⟨N, N', h1, h2, h3, h4, h5, h6, h7, p, p', h8, h9, s, h10, h11, -⟩ :=
+  obtain ⟨N, N', h1, h2, h3, h4, h5, h6, h7, -, p, p', h8, h9, s, h10, h11, -⟩ :=
     error_grows hζ hξ hη hβ hp₀ hω h0 n (not_le.1 h)
   have h12 := hE N N' h1 h2 h3 h4 h5 h6 h7 p p' h8 h9 s
   rw [h10, abs_sub_comm] at h12
