@@ -5270,6 +5270,17 @@ copied libraries, and it still compiles only the modules named here. Remarks tha
 "for review" or "on trial" and that a file has no `sorry` are gone from the comments, since the
 first is overtaken by ruling 123 and the second is checked by the gate. All of this can be undone.
 
+### Ruling 126. An example with three levels, one of them continuous
+
+*27 December 2026, the user, in chat, literally:* "at some point (soon?) we want a plausible and
+somehow interesting example with at least three hierarchical levels, one of which continuous, and
+at least two humans and two robots."
+
+* It is the next task after batch 115. The example has to be plausible as a story, and it has to
+  show something that a model with one level does not show.
+* It is worked out in Lean, with numbers, and told in a note that can be read without the Lean
+  files. The parameters in it are examples and settle nothing (rulings 46 and 119).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

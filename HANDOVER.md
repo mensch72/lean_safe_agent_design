@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 22:08 UTC)
+## Resume here (27 December 2026, 22:30 UTC)
 
 - **State.** `main` is at merge batch 114 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -32,12 +32,14 @@ step, is in `HISTORY.md`.
   its expected count, and the factor for shares drawn from a Dirichlet law with its limit
   (`CompoundGeneric`); an example for the powerlessness `L` under a refinement (`CompoundRefine`)
   and for the two readings of waypoints (`CompoundMerge`). (2) The generated files
-  (`tools/browser/build.py`, `tools/map/map.py`), after batch 115. (3) Open points of the notes:
-  `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md`
-  Section 10; further marks "by hand" in Lean headers and in the notes on power
-  (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). (4) The reference site for the user (state of
-  batch 88) can be brought up to date. When this list is done, the session looks for the next useful
-  work itself (ruling 124).
+  (`tools/browser/build.py`, `tools/map/map.py`), after batch 115. (3) The user's wish of 27
+  December (ruling 126): a plausible and interesting example with at least three levels, one of them
+  continuous, and at least two humans and two robots; in Lean, with a note. (4) Open points of the
+  notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
+  `notes/proposed-rule.md` Section 10; further marks "by hand" in Lean headers and in the notes on
+  power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). (5) The reference site for the user
+  (state of batch 88) can be brought up to date. When this list is done, the session looks for the
+  next useful work itself (ruling 124).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
