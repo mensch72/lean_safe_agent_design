@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 06:05 UTC)
+## Resume here (27 December 2026, 06:11 UTC)
 
 - **State.** `main` is at merge batch 92 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -18,11 +18,11 @@ step, is in `HISTORY.md`.
   definitions mean and what else could be meant.
 - **Running**: the main session. No agent and no helper session runs. In work: the corrections of
   the paper draft after the two readers' reports of 27 December (private folder
-  `drafts/paper-power/`; reports in its `reports/`). The first half is corrected; the section
-  without goals and the section on behaviour are being split into two each. The weekly limit is read
-  from the newest `rate_limit_event` of this session (field `seven_day.utilization`): 88 % at 05:47
-  UTC, 27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
-  closing order is done.
+  `drafts/paper-power/`; reports in its `reports/`). All sections are corrected; the section without
+  goals and the section on behaviour are split into two each. Being done: the claims register, the
+  index of theorems, the compiled PDF. The weekly limit is read from the newest `rate_limit_event`
+  of this session (field `seven_day.utilization`): 88 % at 06:03 UTC, 27 December; it resets on 30
+  December, 23:00 UTC. From 95 % on nothing new is begun; only the closing order is done.
 - **Next, in this order.** (1) Done: the generated files after batch 92. (2) The paper draft
   (private folder `drafts/paper-power/`): the corrections from the two readers' reports of 27
   December (both in `drafts/paper-power/reports/`), and a part on a model that is only roughly
