@@ -670,6 +670,7 @@ Q_i(a))`. Three rules for all of them together stand side by side.
 | one sum, `α_i ≥ 0` | positive rules in which the other actions do not matter for the ratio of two probabilities (`AxiomD4`), what is at least as good for everybody is at least as probable (`AllAgree`), and a number that is added to all values of one person changes nothing (`NoZero`) | `sum_iff` |
 | the worst off first, `α > 0`, `ξ ≠ 0` | positive rules with `AxiomD4` **for choices in which the players and their numbers may differ from action to action**, that do not read the names of the actions (`AxiomD2`), in which a player may be split into two (`SplitFree`), a further person with the same value in all actions does not change which of two actions is more probable (`OthersFree`), an amount that is added to all values of everybody changes nothing (`AllRaised`), and of two actions with the same persons the one that is worth more to everybody by the same amount is more probable (`RaiseCounts`) | `worst_iff` |
 | a lottery, all `α_i ≠ 0` | rules in which the probability of an action reads only the probabilities that the rules of the single persons give this action (`ReadsOwn`) | `lottery_iff` |
+| a lottery with given weights `w_i`, all `α_i ≠ 0`, any number of actions | rules that do what they would do for each person alone where this is the same for all (`Unanimous`), and in which a report of person `i` changes the probability of an action by at most `w_i` times what it would change in the rule for `i` alone (`SayCounts`) | `lottery_iff_say` |
 
 The first idea, `AxiomD4`, and the last one, `ReadsOwn`, hold together only if one person decides
 alone (`one_decides_iff` **[Lean]**). In the second row it matters that the players may differ from
@@ -747,6 +748,7 @@ only what the robot would do for each person alone counts.
 | version | holds exactly if | theorem |
 |---|---|---|
 | one lot before the play | the ends have a law (`GivesLaws`), and the probability of each event at the end reads only the probabilities that it would have if the robot served each person alone in the whole play (`ReadsAlone`) | `lotOnce_iff` |
+| one lot before the play with given weights `w_i`; two ends are enough | the ends have a law; where the robot would bring about the same for each person alone, it does this (`UnanimousOnPlay`); and a report of person `i` changes the probability of each event at the end by at most `w_i` times what it would change if `i` were served alone (`SayCountsOnPlay`) | `lotOnce_iff_say` |
 | a new lot in every choice, always with the same weights | the robot only looks ahead (`LooksAhead`), and the probability of an action reads only the probabilities that it would have in this choice for each person alone, with what really follows (`ReadsAloneNow`) | `lotEach_iff` |
 
 *The robot only looks ahead* means: what it does in the rest of a play is what it would do if the
@@ -785,6 +787,47 @@ least two persons:
 The facts on one lot before the play need nothing but that the report of person `i` changes only
 what the robot does when the lot falls on `i`. So `once_say` and `once_share` hold for any rule for
 one person, also with the restraints of Section 3 **[by hand]**.
+
+**Taking turns** (`Trial/Rules/PrincipalsTurns*.lean`, **[Lean]**). Between the two lotteries there
+are ways to help that remember whom they have served. A *schedule* is a list that says whom the
+robot serves in its first, second, … choice. In each choice it does what it would do if it served
+this person alone from now on (`tour`). A lot before the play can decide between several schedules
+(`turns`). So every way is covered in which the next person depends only on chance and on who has
+been served before, not on what happens in the play. One lot before the play is the case where each
+schedule names one person for ever.
+
+For plays with `K` choices let `S_i` be the chance that person `i` is served at least once, and
+`A_i` the chance that `i` is served in every choice (`sometime`, `always`). Then a report of `i`
+changes the probability of an event at the end by at most `S_i` (`turns_say`), and `i` gets at least
+the share `A_i` of what the robot would do for `i` alone (`turns_share`). For all strengths
+`α_i > 0` and any two ends neither number can be improved (`turns_say_sharp`, `turns_share_sharp`):
+there are plays in which the robot can stop in each choice, and waiting is a small risk. So let the
+weights add up to 1. For plays with at most `K` choices the small say holds exactly if everybody
+gets their share, and exactly if the schedule is one lot before the play (`turns_iff`; for all plays
+`turns_smallSay_iff`, `turns_shareOfPlay_iff`).
+
+| schedule | `S_i` in plays with `K + 1` choices | `A_i` | theorem |
+|---|---|---|---|
+| one lot before the play | `w_i` | `w_i` | |
+| the lot is drawn again before each later choice with probability `θ` (`renewed`) | `1 − (1 − w_i)(1 − θ w_i)^K` | `w_i (1 − θ(1 − w_i))^K` | `renew_sometime`, `renew_always` |
+| strict turns of two persons, a coin for who begins (`inTurn`), `K ≥ 1` | 1 | 0 | |
+
+The first and the last row follow from the definitions. With `θ = 1` a new lot is drawn before each
+choice. However small `θ > 0` is, in long plays each person with a positive weight can change almost
+everything by a report, and the guaranteed share of each person with a weight below 1 tends to 0
+(`renew_say_full`, `renew_share_gone`).
+
+*What turns are good for: less risk.* Let the same choice come `K` times, and let the value of the
+end be the sum of what the choices bring (`series`, `total`). What a person gets on average depends
+only on the chances with which each person is served in each single choice (`turns_mean`), and these
+are the same for one lot before the play and for a lot that is drawn again now and then
+(`renew_chanceAt`). But for all schedules with the same chances the mean square distance of what a
+person gets, from any number, is greatest for one lot before the play (`turns_spread_le`). With two
+persons and `2m` choices it is, measured from the mean, `m (v_1 + v_2)` for strict turns and
+`m (v_1 + v_2) + m² (g_1 − g_2)²` for one lot by a coin (`inTurn_spread`). Here `g_j` is what one
+choice brings on average if `j` is served, and `v_j` its variance, which is not 0 since the robot is
+soft. So among schedules the limit on what a report can change, and the share in every play, come
+with the greatest risk in such plays.
 
 ### 9.4 On a hierarchy of models
 
@@ -920,6 +963,7 @@ actions and three types.
 |---|---|---|
 | the mean, `α ≥ 0` | types that find the same count as one, and for each belief: no action has the probability 0 (D3), the ratio of two probabilities does not depend on what else is at hand (D4), an action that no type finds worse than another one is at least as probable (`AllAgree`), and nobody's zero counts (`NoZero`) | `Wishes.mean_iff` |
 | a drawn type, `α ≠ 0` | types that find the same count as one, and for each belief the probability of an action reads only the probabilities that it would have for each type alone (`ReadsOwn`) | `Wishes.draw_iff` |
+| a drawn type, `α ≠ 0`, any number of actions and types | what would be done for each type alone is done where it is the same for all types, and other values for one type change the probability of an action by at most the probability of the type times what they would change if the type was sure; `SureWish` is not needed | `Wishes.draw_iff_say` |
 | a drawn type, any `α` | a hint that the robot sees before it acts changes the probability of each action by 0 on average (`HintFree`) | `Wishes.draw_iff_hint` |
 
 So the mean of the values over the belief is a result here, not an assumption. The weights are the
@@ -995,9 +1039,10 @@ type is helped as if it was sure, now and later; the lots of Section 9.3 count w
   6); they stand side by side, too.
 * **[open]** Several harms with the readings that ask what the humans may do; on a hierarchy of
   models the axioms for several harms, and overseers of whom one is enough or who act together.
-  Several principals: other ways to help that remember what has been done, between the two lotteries
-  of Section 9.3. Where situations recur (Section 8), a reading of the contribution to harm that
-  depends on the policy, and a sentence that picks one of several behaviours that fit.
+  Several principals: ways to help that react to what has happened in the play, for example to how
+  much each person has got so far; the schedules of Section 9.3 react only to who has been served.
+  Where situations recur (Section 8), a reading of the contribution to harm that depends on the
+  policy, and a sentence that picks one of several behaviours that fit.
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set
@@ -1023,15 +1068,17 @@ type is helped as if it was sure, now and later; the lots of Section 9.3 count w
   `SeesEach`), several principals (`sumRule`, `worstRule`, `lotteryRule`, `Served`,
   `Proposal.worth`, `.ServesAll`, `.ServesByLot`) with the axioms on them (`AllAgree`, `NoZero`,
   `ReadsOwn`, `SplitFree`, `OthersFree`, `AllRaised`, `RaiseCounts`, `SmallSay`, `CanTakeOver`,
-  `Assured`), the same over a whole play (`Course`, `lotOnce`, `lotEach`, `oneSum`, `Helps`,
-  `LooksAhead`, `ShareOfPlay`, `SmallSayOnPlay`, `ReadsAlone`, `ReadsAloneNow`), and the same on a
-  hierarchy (`HierProposal.ObeysWith`, `OpenHier.leastEnd`, `.riseEnd`, `.conflictEnd`,
-  `HierOverseer`, `HierServed`, `HierProposal.ServesAll`, `.ServesByLot`); a promise and the best
-  chance that listed actions give (`Proposal.Promise`, `.ExactPromise`, `.bestChance`, `.UsesOnly`,
-  `HierProposal.Promise`, `.bestAttain`, `.Steps`, `.Discounts`), a lot whose result is seen
-  (`Luck`, `HandOn`) with the axioms on it, and "at least as good" for a level that is to be met
-  (`AsGood`, `SeveralAxiom.HoldsExact`); the losses of one play (`lossMean`, `lossChance`), the
-  principal's best chance (`bestGoal`, `ActsAlone`), what the robot can promise where people do not
-  see its lots (`OpenHier.hiddenLeast`, `.lotRise`), and an uncertain principal (`Wishes.meanRule`,
-  `.drawRule`, `Quest`, `Quest.meanWay`, `.drawStep`) with the axioms on it (`Wishes.SureWish`,
-  `.HintFree`, `.JoinsAlike`).
+  `Assured`, `Unanimous`, `SayCounts`), the same over a whole play (`Course`, `lotOnce`, `lotEach`,
+  `oneSum`, `Helps`, `LooksAhead`, `ShareOfPlay`, `SmallSayOnPlay`, `ReadsAlone`, `ReadsAloneNow`,
+  `UnanimousOnPlay`, `SayCountsOnPlay`) and by schedules (`Course.turns`, `.sometime`, `.always`,
+  `.renewed`, `.series`), and the same on a hierarchy (`HierProposal.ObeysWith`,
+  `OpenHier.leastEnd`, `.riseEnd`, `.conflictEnd`, `HierOverseer`, `HierServed`,
+  `HierProposal.ServesAll`, `.ServesByLot`); a promise and the best chance that listed actions give
+  (`Proposal.Promise`, `.ExactPromise`, `.bestChance`, `.UsesOnly`, `HierProposal.Promise`,
+  `.bestAttain`, `.Steps`, `.Discounts`), a lot whose result is seen (`Luck`, `HandOn`) with the
+  axioms on it, and "at least as good" for a level that is to be met (`AsGood`,
+  `SeveralAxiom.HoldsExact`); the losses of one play (`lossMean`, `lossChance`), the principal's
+  best chance (`bestGoal`, `ActsAlone`), what the robot can promise where people do not see its lots
+  (`OpenHier.hiddenLeast`, `.lotRise`), and an uncertain principal (`Wishes.meanRule`, `.drawRule`,
+  `Quest`, `Quest.meanWay`, `.drawStep`) with the axioms on it (`Wishes.SureWish`, `.HintFree`,
+  `.JoinsAlike`).

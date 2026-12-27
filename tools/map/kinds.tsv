@@ -753,9 +753,15 @@ Trial/Rules/Principals	version		a characterisation of the lottery (`lottery_iff`
 Trial/Rules/PrincipalsPlay	version		several principals over a whole play: one lot before it, a lot in every choice, one sum
 Trial/Rules/PrincipalsPlayGain	verdicts		what a person gains by exaggerating over a whole play
 Trial/Rules/PrincipalsPlayOwn	version		axioms that leave one lot before the play, or a new lot in every choice
+Trial/Rules/PrincipalsPlaySay	version		one lot before the play, from agreement and a limit on what a report can change
 Trial/Rules/PrincipalsPlayShare	verdicts		shares of a whole play exclude rules that only look ahead; a threat
 Trial/Rules/PrincipalsRule	version
 Trial/Rules/PrincipalsSay	verdicts		for the two rules of Principals
+Trial/Rules/PrincipalsTurns	version		several principals take turns by a schedule: what a report can change, which share is guaranteed
+Trial/Rules/PrincipalsTurnsIff	verdicts		among schedules only one lot before the play has a small say or gives shares
+Trial/Rules/PrincipalsTurnsRenew	version		a lot that is drawn again now and then
+Trial/Rules/PrincipalsTurnsSpread	verdicts		mean and risk of schedules in separate choices
+Trial/Rules/PrincipalsTurnsVeto	verdicts		the bounds for schedules cannot be improved
 Trial/Rules/PrincipalsWorst	version
 Trial/Rules/Promise	version		a level for the present goal is kept up to a known loss
 Trial/Rules/PromiseBest	version		promises made from the best chance that listed actions give

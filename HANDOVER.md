@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 04:16 UTC)
+## Resume here (27 December 2026, 04:27 UTC)
 
-- **State.** `main` is at merge batch 89 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 90 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -19,24 +19,15 @@ step, is in `HISTORY.md`.
 - **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
   the newest `rate_limit_event` of this session (field `seven_day.utilization`): 85 % at 04:01 UTC,
   27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
-  closing order is done. Merge batch 90 is in work in the main checkout, not committed yet:
-  `Trial/Rules/PrincipalsPlaySay.lean`, `PrincipalsTurns.lean`, `PrincipalsTurnsVeto.lean`,
-  `PrincipalsTurnsIff.lean`, `PrincipalsTurnsRenew.lean`, `PrincipalsTurnsSpread.lean` (all proofs
-  done, no `sorry`; copies in the private `drafts/task-orders/lean/`; explanations still missing).
-- **Next, in this order.** (1) Batch 90, ways to help several people that remember what has been
-  done. Proved: one lot before the play holds exactly if agreement of all is followed and nobody's
-  report counts for more than the weight times what it would count alone (`Course.lotOnce_iff_say`;
-  for one choice `lottery_iff_say`; for a drawn wish `Wishes.draw_iff_say`); if people take turns by
-  a schedule, the say of a person in plays with at most K choices is exactly the chance to be helped
-  at some time and the share exactly the chance to be helped always (`Course.turns_say`,
-  `.turns_share`, `.turns_say_sharp`, `.turns_share_sharp`), so that only one lot before the play
-  has a small say or gives shares (`Course.turns_iff`); a lot that is renewed with a fixed chance
-  (`Course.renew_always`, `.renew_sometime`); separate choices: the same mean, and one lot has the
-  greatest risk (`Course.turns_mean`, `.turns_spread`, `.turns_spread_le`, `.inTurn_spread`). To do:
-  explanations of all arguments, note (Section 9.3 and Section 10 of `notes/proposed-rule.md`),
-  registers, merge, dump, paper (Section 11). (2) The open points of `notes/weighted-metric.md`,
-  Section 8. (3) Closing order at 95 % of the weekly limit: all committed and pushed, paper built
-  and sent, private copies made, this file true.
+  closing order is done.
+- **Next, in this order.** (1) The generated files after batch 90. (2) The paper draft (private
+  folder `drafts/paper-power/`): taking turns in the section on the robot's behaviour, with claims
+  and index of formal statements; build, push, send the PDF. (3) Open points: ways to help several
+  persons that react to what each has got so far (`notes/proposed-rule.md`, Section 10); several
+  harms with the readings of what the humans may do; hierarchies with several harms or overseers of
+  whom one is enough; `notes/weighted-metric.md`, Section 8. (4) The reference site after some more
+  batches. (5) Closing order at 95 % of the weekly limit: all committed and pushed, paper built and
+  sent, private copies made, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -66,7 +57,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 89 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 90 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -263,6 +254,22 @@ step, is in `HISTORY.md`.
   probability of at least `1 − e^(−α/4)`, the drawn type with 1/2 (`.mean_asks_surely`,
   `.draw_asks`). Files `Trial/Rules/Wishes*.lean` (six); `notes/proposed-rule.md`, Section 9.6. No
   `sorry`.
+- **Merge batch 90 (27 December, GATE-OK at 04:27 UTC): several principals who take turns, and one
+  lot before the play from agreement.** For the ways to help several persons over a whole play
+  (batch 88). (1) `PrincipalsPlaySay.lean`: a way that gives probabilities, that does what it would
+  do for each person alone where this is the same for all, and in which a report counts for at most
+  the weight times what it would change for the person alone, is one lot before the play, and only
+  this (`lotOnce_iff_say`; for one choice `lottery_iff_say`; for a type drawn by the belief
+  `Wishes.draw_iff_say`). Neither three ends nor one function for all plays are needed, but the
+  weights are given. (2) `PrincipalsTurns*.lean`: the robot serves the persons by a schedule. In
+  plays with `K` choices the most that a report of a person can change is exactly the chance to be
+  served at least once, and the share that is guaranteed is exactly the chance to be served in every
+  choice (`turns_say`, `turns_share`, both sharp). So for weights that add up to 1 only one lot
+  before the play has a small say, and only it gives shares (`turns_iff`). For a lot that is drawn
+  again before each choice with probability `θ` both numbers are calculated; in long plays they tend
+  to 1 and 0. In plays of separate choices all schedules with the same chances are equally good on
+  average, and one lot has the greatest mean square distance (`turns_spread_le`, `inTurn_spread`).
+  Note: `notes/proposed-rule.md`, Sections 9.3, 9.6 and 10.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

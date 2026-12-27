@@ -695,9 +695,15 @@ import Trial.Rules.Principals
 import Trial.Rules.PrincipalsPlay
 import Trial.Rules.PrincipalsPlayGain
 import Trial.Rules.PrincipalsPlayOwn
+import Trial.Rules.PrincipalsPlaySay
 import Trial.Rules.PrincipalsPlayShare
 import Trial.Rules.PrincipalsRule
 import Trial.Rules.PrincipalsSay
+import Trial.Rules.PrincipalsTurns
+import Trial.Rules.PrincipalsTurnsIff
+import Trial.Rules.PrincipalsTurnsRenew
+import Trial.Rules.PrincipalsTurnsSpread
+import Trial.Rules.PrincipalsTurnsVeto
 import Trial.Rules.PrincipalsWorst
 import Trial.Rules.Promise
 import Trial.Rules.PromiseBest
