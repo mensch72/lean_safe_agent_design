@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 05:13 UTC)
+## Resume here (27 December 2026, 05:18 UTC)
 
 - **State.** `main` is at merge batch 91 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,18 +16,18 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
-  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 86 % at 05:02 UTC,
-  27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
-  closing order is done.
-- **Next, in this order.** (1) The generated files after batch 91. (2) The paper draft (private
-  folder `drafts/paper-power/`): a part on the inputs (what the others do meanwhile), and the item
-  on the inputs in the list of open problems; claims and index; build, push, send the PDF. (3) A
-  reading of the whole draft for order and consistency. (4) Open points: ways to help several
-  persons that react to what each has got so far (`notes/proposed-rule.md`, Section 10); several
-  harms with the readings of what the humans may do; `notes/weighted-metric.md`, Section 8. (5) The
-  reference site after some more batches. (6) Closing order at 95 % of the weekly limit: all
-  committed and pushed, paper built and sent, private copies made, this file true.
+- **Running**: the main session. Batch 91 is merged, with its generated files and its part in the
+  paper draft (Section 8.6, private folder `drafts/paper-power/`). No agent and no helper session
+  runs. The weekly limit is read from the newest `rate_limit_event` of this session (field
+  `seven_day.utilization`): 86 % at 05:17 UTC, 27 December; it resets on 30 December, 23:00 UTC.
+  From 95 % on nothing new is begun; only the closing order is done.
+- **Next, in this order.** (1) A reading of the whole paper draft for order and consistency
+  (abstract, results, tables, open problems). (2) Open points: ways to help several persons that
+  react to what each has got so far (`notes/proposed-rule.md`, Section 10); several harms with the
+  readings of what the humans may do; `notes/weighted-metric.md`, Section 8 (three sides over whole
+  plays, a robot that does not see what the people do). (3) The reference site after some more
+  batches. (4) Closing order at 95 % of the weekly limit: all committed and pushed, paper built and
+  sent, private copies made, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
