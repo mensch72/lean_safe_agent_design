@@ -829,6 +829,63 @@ choice brings on average if `j` is served, and `v_j` its variance, which is not 
 soft. So among schedules the limit on what a report can change, and the share in every play, come
 with the greatest risk in such plays.
 
+**Help that keeps a record** (`Trial/Rules/Ledger*.lean`, **[Lean]**). The ways above react at most
+to who has been served. Now the robot also keeps a record of what each person has got. A play is
+here a row of choices. Each choice is an offer (`Offer`): a lot over the actions, for example the
+lottery from above, and for each action what it gives each person, a gain between `0` and `G`. An
+offer may depend in any way on what has happened before. For each person `j` two numbers are
+recorded: `due_j`, the sum of what the lots so far give this person on average, and `got_j`, what
+the person has really got. If a new lot is drawn in every choice, everybody gets on average exactly
+what is due (`lot_exact`). But in a single play somebody can have bad luck.
+
+*No lot has to be drawn.* Let the robot take in each choice an action after which
+`∑_j exp(2(1 − θ)/G · (θ due_j − got_j))` is least (`ledger`). Then in every play each of the `N`
+persons gets at least `θ due_j − G ln N / (2(1 − θ))`, for every `θ < 1` (`ledger_share`). For plays
+of at most `n` choices and the right `θ` nobody gets less than `due_j − G √(2 n ln N)`
+(`ledger_loss`). If the lot of each choice decides whom the robot serves, person `j` with the chance
+`w_j`, then `due_j` is at least `w_j` times what `j` would get on average if the robot served them
+alone in each of these choices (`alone_le_due`, `ledger_alone`). The proof uses a known method,
+which replaces a lot by the action that keeps a mean small (Raghavan 1988).
+
+*A loss of this order cannot be avoided.* Let each action help one person, who gains, while the
+others gain nothing, and let the lot help person `k` with the chance `c_k`. If two persons have at
+least the chance `κ`, then for every way to help without a lot, and for every `n`, there is a play
+of at most `n` choices after which somebody lacks at least `κ²/(17 N) · G √n` (`loss_needed`). So no
+fixed bound holds for plays of every length (`no_full_share`). For items that are given to one of
+several persons, and with envy in the place of shares, the order `√n` is known (Benade et al. 2018).
+
+*The same with probabilities.* `softLedger` draws the action, with probabilities proportional to
+`lot(a) · after(a)^(−γ)`. Here `after(a)` is the sum above after the action `a`. For `γ = 0` this is
+the lot itself. Every probability stays within the factor `exp(2(1 − θ)γ)` of the one in the lot
+(`softLedger_near_lot`), and the greater `γ`, the smaller the mean of the sum after the choice
+(`softLedger_mono`). For every `γ ≥ 0`, and with `θ = 1 − y/(2nG)`, the probability that after `n`
+choices somebody lacks `y` or more is at most `N exp(−y²/(2 n G²))` (`soft_loss`). Except for a
+constant factor, the logarithm of the sum is minus the mean `W` of the rule "the worst off first",
+taken over what each person has got after the action, with sizes that depend on what is due. So
+`softLedger` is the lottery times this rule on the totals **[by hand]**.
+
+*Equal totals instead of shares.* If each action helps one person only, the robot can also always
+help the one who has got least so far, counted per `m_j`, for example per human if player `j` stands
+for `m_j` humans (`leastFirst`). For at least two persons with positive chances:
+
+| property, in plays in which each action helps one person | record of shares (`ledger`, `0 < θ < 1`) | who has got least first (`leastFirst`) | ways that ignore the gains (`Blind`), for example turns by a fixed plan |
+|---|---|---|---|
+| everybody gets in every play at least the part `θ` of what is due, up to a constant (`Shares`) | yes (`ledger_shares`) | no | no (`blind_no_shares`) |
+| the totals `got_j/m_j` differ by at most a constant (`Close`) | no | yes (`leastFirst_close`) | no (`blind_not_close`) |
+| gains that are the same in all choices: who reports small gains is helped | in at most about the part `1 − θ(1 − c_i)` of the choices (`shares_no_takeOver`) | in nearly all choices (`close_takeOver`) | as often as before, by definition |
+
+No way to help has both of the first two properties (`not_close_and_shares`). Among the ways that do
+not read the gains on offer, exactly those that always help somebody who has got least keep every
+total `got_i/m_i` at most `G/m_i` above all others (`leastFirst_iff`). Equal totals have a price: if
+the gains `g_k` are the same in all `n` choices, everybody ends near the level `n/∑_k (m_k/g_k)`
+(`close_level`). So a person to whom help brings little holds all others down (`close_held_down`).
+
+*What is not covered.* `due` counts the lots of the choices that really come about. If an early
+choice decides whom the robot can serve later, this can be far less than what the robot would reach
+for a person whom it serves from the start. One lot before the play gives everybody a share of that,
+on average (`once_share`). If the first choice decides for ever between two persons, no way without
+a lot can **[by hand]**.
+
 ### 9.4 On a hierarchy of models
 
 Files: `Trial/Rules/HierPlus.lean`, `HierDamage.lean`, `HierPrincipals.lean`.
@@ -1039,8 +1096,8 @@ type is helped as if it was sure, now and later; the lots of Section 9.3 count w
   6); they stand side by side, too.
 * **[open]** Several harms with the readings that ask what the humans may do; on a hierarchy of
   models the axioms for several harms, and overseers of whom one is enough or who act together.
-  Several principals: ways to help that react to what has happened in the play, for example to how
-  much each person has got so far; the schedules of Section 9.3 react only to who has been served.
+  Several principals: with a record of what each person has got (Section 9.3), the exact least loss,
+  and plays in which a choice changes what can be offered later.
   Where situations recur (Section 8), a reading of the contribution to harm that depends on the
   policy, and a sentence that picks one of several behaviours that fit.
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
@@ -1071,7 +1128,8 @@ type is helped as if it was sure, now and later; the lots of Section 9.3 count w
   `Assured`, `Unanimous`, `SayCounts`), the same over a whole play (`Course`, `lotOnce`, `lotEach`,
   `oneSum`, `Helps`, `LooksAhead`, `ShareOfPlay`, `SmallSayOnPlay`, `ReadsAlone`, `ReadsAloneNow`,
   `UnanimousOnPlay`, `SayCountsOnPlay`) and by schedules (`Course.turns`, `.sometime`, `.always`,
-  `.renewed`, `.series`), and the same on a hierarchy (`HierProposal.ObeysWith`,
+  `.renewed`, `.series`), with a record of what each person has got (`Ledger.Offer`, `.due`, `.got`,
+  `.Shares`, `.Close`, `.Blind`), and the same on a hierarchy (`HierProposal.ObeysWith`,
   `OpenHier.leastEnd`, `.riseEnd`, `.conflictEnd`, `HierOverseer`, `HierServed`,
   `HierProposal.ServesAll`, `.ServesByLot`); a promise and the best chance that listed actions give
   (`Proposal.Promise`, `.ExactPromise`, `.bestChance`, `.UsesOnly`, `HierProposal.Promise`,

@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 06:52 UTC)
+## Resume here (27 December 2026, 07:08 UTC)
 
-- **State.** `main` is at merge batch 93 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 94 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,21 +16,15 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session, on batch 94: help for several persons that keeps a record of what
-  each has got so far. Proved so far (not merged; the files lie in the private folder
-  `drafts/task-orders/lean/`, see `PROGRESS.md` there): a way without any lot that gives every
-  person in every play the mean of the lot, up to a loss of the order of the square root of the
-  number of choices (`Ledger.lean`). Next: this order cannot be avoided; a soft version; totals that
-  stay close to each other, and why this excludes shares. No agent and no helper session runs. The
-  weekly limit is read from the newest `rate_limit_event` of this session (field
-  `seven_day.utilization`): 89 % at 06:40 UTC, 27 December; it resets on 30 December, 23:00 UTC.
-  From 95 % on nothing new is begun; only the closing order is done.
-- **Next, in this order.** (1) Finish batch 94: the four files `Trial/Rules/Ledger*.lean`,
-  `notes/proposed-rule.md` (Sections 9.3 and 10), registers, merge, generated files. (2) The paper
-  draft (private folder `drafts/paper-power/`, in step with batch 93): the results of batch 94 in
-  the section on help for several persons and in the list of open points. (3) Open points: several
-  harms with the readings of what the humans may do; the least factor for `η < 1`
-  (`notes/weighted-metric.md`, Section 8). (4) The reference site after some more batches. (5)
+- **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
+  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 89 % at 07:03 UTC,
+  27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
+  closing order is done.
+- **Next, in this order.** (1) The generated files after batch 94. (2) The paper draft (private
+  folder `drafts/paper-power/`, in step with batch 93): the results of batch 94 in the section on
+  help for several persons and in the list of open points. (3) Open points: several harms with the
+  readings of what the humans may do (`notes/proposed-rule.md`, Section 10); the least factor for `η
+  < 1` (`notes/weighted-metric.md`, Section 8). (4) The reference site after some more batches. (5)
   Closing order at 95 % of the weekly limit: all committed and pushed, paper built and sent, private
   copies made, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
@@ -62,7 +56,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 93 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 94 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -323,6 +317,20 @@ step, is in `HISTORY.md`.
   comes as near to `(1 + 2β)^n ε₀` as one likes (`error_grows`). So for `η ≥ 1` the least bounds are
   exactly `(1 + 2β)^n ε₀` (`bound_iff`). For `η < 1` the least factor lies between `1 + 2β` and `1 +
   2β/η`; which one it is is open.
+- **Merge batch 94 (27 December, GATE-OK at 07:08 UTC): help for several persons that keeps a record
+  of what each has got.** An open point of `notes/proposed-rule.md`, Section 10 (new part of Section
+  9.3; `Trial/Rules/Ledger.lean`, `LedgerLimits.lean`, `LedgerSoft.lean`, `LedgerEven.lean`). A play
+  is a row of choices; in each there is a lot over the actions, and each action gives each person a
+  gain between 0 and `G`. Without any lot drawn, the robot can give each of `N` persons in every
+  play at least `θ` times the mean of the lots minus `G ln N/(2(1 − θ))`, and in `n` choices the
+  mean minus `G √(2 n ln N)` (`Ledger.ledger_share`, `.ledger_loss`). For every way without a lot
+  there are plays of at most `n` choices in which somebody lacks at least a constant times `G √n`
+  (`.loss_needed`). With probabilities that stay within a factor of those of the lot the same holds
+  with great probability (`.soft_loss`). Always helping the one who has got least keeps the totals
+  close (`.leastFirst_iff` says which ways do), but then who reports small gains is helped in nearly
+  all choices, and no way keeps the totals close and gives shares (`.close_takeOver`,
+  `.not_close_and_shares`). Ways that ignore the gains, such as fixed turns, do neither
+  (`.blind_not_close`, `.blind_no_shares`).
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 
