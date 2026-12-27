@@ -1050,8 +1050,10 @@ mean of its values after the lot. This excludes `β < 0`.
 * *In Lean:* Then there is one more metric for each order β < 0 and each admissible pair of the two
   other numbers, with the mean of 2^(βX) after a seen lot, which is below the plain mean. Besides
   these only metrics are left for which it does not matter how likely the outcomes are, but only
-  which ones are possible. `GoalFree.everyOrder_iff` (`Trial/GoalFree/EveryOrderIff.lean`);
-  `GoalFree.lowPower_axioms` (`Trial/GoalFree/LowPower.lean`).
+  which ones are possible. Each of them lies between a least and a greatest one.
+  `GoalFree.everyOrder_iff` (`Trial/GoalFree/EveryOrderIff.lean`); `GoalFree.lowPower_axioms`
+  (`Trial/GoalFree/LowPower.lean`); `GoalFree.optionMetrics_cases`
+  (`Trial/GoalFree/OnlyPossibleIff.lean`).
 * *Definitions:* `GoalFree.AxiomLotNoGain` (`SafeAgents/GoalFree/Family.lean`).
 
 **What is out of reach does not count.** Outcomes that no plan can bring about change nothing,

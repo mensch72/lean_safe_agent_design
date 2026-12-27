@@ -15,6 +15,9 @@ is the mean of the losses.
   outcomes of a situation `T`, where some outcomes of `S` may have no reading at all. If each plan
   of `T` can be had in this way from a plan of `S` that leads only to outcomes with a reading, then
   the loss of `S` is at most that of `T`.
+
+Definition: `PartialReads`, this property of a metric. It also holds, for each `b ρ`, if outcomes
+that no plan can reach count for nothing (`OnlyPossibleBelow.lean`).
 -/
 
 namespace SafeAgents
@@ -259,6 +262,35 @@ theorem SureForm.loss_le_of_partial (h : SureForm X b s) (h0 : 0 < ρ)
   refine ge_of_tendsto lim ?_
   filter_upwards [Ioo_mem_nhdsGT one_pos] with η hη
   exact main η hη.1 hη.2
+
+/-- **What can be made from a situation has at most its power, also if some outcomes have no
+reading.** Each outcome of `S` is read as an outcome of `T`, or it has no reading; the volumes of
+the outcomes that are read as `z` add up to that of `z`; nothing comes sooner; and each plan of `T`
+comes from a plan of `S` that leads only to outcomes with a reading.
+
+* `X`: the metric
+
+The result is a proposition. -/
+def PartialReads (X : Situation → ℝ) : Prop :=
+  ∀ {S T : Situation}, S.Ok → T.Ok → ∀ g : S.Out → Option T.Out,
+    (∀ F : T.Out → ℝ, ∑ z, T.vol z * F z = ∑ y, S.vol y * (g y).elim 0 F) →
+      (∀ y z, g y = some z → S.delay y ≤ T.delay z) →
+        (∀ i, ∃ j, ∀ F : T.Out → ℝ,
+          ∑ z, T.menu.law i z * F z = ∑ y, S.menu.law j y * (g y).elim 0 F) → X T ≤ X S
+
+/-- it holds for `b ρ < 1`.
+
+* `h`, `h0`, `hr`, `hq`: `GoalFree.SureForm X b s`; `0 < ρ`; `GoalFree.AxiomSeenLotMean (-ρ) X`;
+  `b * ρ < 1`
+* `X`: the metric (implicit), with `h`: it meets the shared axioms, and sure outcomes have the right
+  number of options, `hr`: after a seen lot it takes the mean of order `−ρ`
+* `b`, `s`: the exponent of the volumes and the rate of the delays (implicit), with `hq`: `b ρ < 1`
+* `ρ`: the number that fixes the order `−ρ` (implicit), with `h0`: positive
+
+The result is the property. -/
+theorem SureForm.partialReads (h : SureForm X b s) (h0 : 0 < ρ) (hr : AxiomSeenLotMean (-ρ) X)
+    (hq : b * ρ < 1) : PartialReads X := fun hS hT g hv hd hl =>
+  (loss_le_iff h0).1 (h.loss_le_of_partial h0 hr hq hS hT g hv hd hl)
 
 end GoalFree
 

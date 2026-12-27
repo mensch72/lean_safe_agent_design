@@ -144,6 +144,13 @@ import Trial.GoalFree.NoLotsSlots
 import Trial.GoalFree.NoLotsTypes
 import Trial.GoalFree.NoLotsValue
 import Trial.GoalFree.OnePlan
+import Trial.GoalFree.OnlyPossible
+import Trial.GoalFree.OnlyPossibleAbove
+import Trial.GoalFree.OnlyPossibleBelow
+import Trial.GoalFree.OnlyPossibleDiffer
+import Trial.GoalFree.OnlyPossibleIff
+import Trial.GoalFree.OnlyPossibleLimit
+import Trial.GoalFree.OnlyPossibleTwo
 import Trial.GoalFree.OrderLoss
 import Trial.GoalFree.OrdersBelow
 import Trial.GoalFree.PeopleNeededLists

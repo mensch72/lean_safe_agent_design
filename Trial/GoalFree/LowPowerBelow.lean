@@ -100,7 +100,7 @@ theorem SureForm.levels_loss (h : SureForm X b s) (h0 : 0 < ρ) (hr : AxiomSeenL
   have α0 : 0 < α := hα ▸ div_pos q0 t0
   have αt : α * (1 + ρ) = 1 - b * ρ := by rw [hα, div_mul_cancel₀ _ t0.ne']
   have w0 : ∀ t y, 0 ≤ S.menu.law (i t) y := fun t y => (hS.menu (i t)).1 y
-  have key := h.slots_loss h0 hr hq hS i lab
+  have key := h.slots_loss h0 hr (h.partialReads h0 hr hq) hS i lab
   have one : ∀ p : S.Out × Fin (2 * J + 1),
       (1 / (Fintype.card G : ℝ) * ∑ t ∈ slotsAt i lab p, S.menu.law (i t) p.1) ^ (1 - b * ρ)
           * ((slotsAt i lab p).card / Fintype.card G) ^ (ρ + b * ρ)
@@ -301,6 +301,69 @@ theorem SureForm.loss_le_planSum (h : SureForm X b s) (h0 : 0 < ρ)
           two_pos.le
     _ = _ := by ring
 
+/-- **a bound for all plans drawn by equal slots holds for each way to draw the plan.** The chances of
+a law are approached by those of ever more slots.
+
+* `[Fintype I]`, `[Fintype Y]`: `I` is finite; `Y` is finite
+* `u0`, `f0`, `t0`, `hp`: `∀ (y : Y), 0 ≤ u y`; `∀ (k : I) (y : Y), 0 ≤ f k y`; `0 < τ`;
+  `SafeAgents.IsLaw p`
+* `h`: `∀ (n : ℕ) [NeZero n] (i : Fin n → I), c ≤ ∑ y, u y * (∑ t, 1 / n * f (i t) y) ^ τ`
+* `I`, `Y`: the plans and the outcomes (implicit)
+* `u`: the weights of the outcomes (implicit), with `u0`: not negative
+* `f`: a number for each plan and outcome (implicit), with `f0`: not negative
+* `τ`: the exponent (implicit), with `t0`: positive
+* `c`: the lower bound (implicit), with `h`: it holds for equal slots
+* `p`: the chances of the plans (implicit), with `hp`: a law
+
+The result is the bound for the law `p`. -/
+theorem le_sum_of_slots {I Y : Type} [Fintype I] [Fintype Y] {u : Y → ℝ} (u0 : ∀ y, 0 ≤ u y)
+    {f : I → Y → ℝ} (f0 : ∀ k y, 0 ≤ f k y) {τ : ℝ} (t0 : 0 < τ) {c : ℝ}
+    (h : ∀ (n : ℕ) [NeZero n] (i : Fin n → I),
+      c ≤ ∑ y, u y * (∑ t, 1 / (n : ℝ) * f (i t) y) ^ τ) {p : I → ℝ} (hp : IsLaw p) :
+    c ≤ ∑ y, u y * (∑ k, p k * f k y) ^ τ := by
+  obtain ⟨φ, hφ⟩ : ∃ φ : ℝ → ℝ, φ = fun t => ∑ y, u y * (∑ k, (p k + t) * f k y) ^ τ := ⟨_, rfl⟩
+  have hc : Continuous φ := by
+    rw [hφ]
+    exact continuous_finsetSum _ fun y _ => continuous_const.mul
+      ((continuous_finsetSum _ fun k _ => (continuous_const.add continuous_id).mul
+        continuous_const).rpow_const fun _ => Or.inr t0.le)
+  have e0 : φ 0 = ∑ y, u y * (∑ k, p k * f k y) ^ τ := by
+    rw [hφ]
+    simp only [add_zero]
+  rw [← e0]
+  have lim : Tendsto (fun A : ℕ => φ (1 / ((A : ℝ) + 1))) atTop (𝓝 (φ 0)) :=
+    (hc.tendsto 0).comp tendsto_one_div_add_atTop_nhds_zero_nat
+  refine ge_of_tendsto' lim fun A => ?_
+  have a0 : (0 : ℝ) < (A : ℝ) + 1 := by positivity
+  have n1 : (A : ℝ) + 1 ≤ (∑ k, ⌈((A : ℝ) + 1) * p k⌉₊ : ℕ) := by
+    push_cast
+    calc (A : ℝ) + 1 = ∑ k, ((A : ℝ) + 1) * p k := by rw [← Finset.mul_sum, hp.2, mul_one]
+      _ ≤ _ := Finset.sum_le_sum fun k _ => Nat.le_ceil _
+  obtain ⟨n, hn⟩ : ∃ n, n = ∑ k, ⌈((A : ℝ) + 1) * p k⌉₊ := ⟨_, rfl⟩
+  rw [← hn] at n1
+  have n0 : (0 : ℝ) < n := a0.trans_le n1
+  have : NeZero n := ⟨(Nat.cast_pos.1 n0).ne'⟩
+  let e : Fin n ≃ Σ k, Fin ⌈((A : ℝ) + 1) * p k⌉₊ := Fintype.equivOfCardEq (by
+    rw [Fintype.card_fin, Fintype.card_sigma, hn]
+    exact Finset.sum_congr rfl fun k _ => (Fintype.card_fin _).symm)
+  refine (h n fun t => (e t).1).trans ?_
+  rw [hφ]
+  refine Finset.sum_le_sum fun y _ => mul_le_mul_of_nonneg_left ?_ (u0 y)
+  refine Real.rpow_le_rpow (Finset.sum_nonneg fun t _ => mul_nonneg (by positivity) (f0 _ _)) ?_
+    t0.le
+  rw [Equiv.sum_comp e fun w => 1 / (n : ℝ) * f w.1 y, Fintype.sum_sigma]
+  refine Finset.sum_le_sum fun k _ => ?_
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  rw [← mul_assoc]
+  refine mul_le_mul_of_nonneg_right ?_ (f0 k y)
+  have c1 : (⌈((A : ℝ) + 1) * p k⌉₊ : ℝ) ≤ ((A : ℝ) + 1) * p k + 1 :=
+    (Nat.ceil_lt_add_one (mul_nonneg a0.le (hp.1 k))).le
+  calc (⌈((A : ℝ) + 1) * p k⌉₊ : ℝ) * (1 / n)
+      ≤ (((A : ℝ) + 1) * p k + 1) * (1 / ((A : ℝ) + 1)) :=
+        mul_le_mul c1 (one_div_le_one_div_of_le a0 n1) (by positivity)
+          (add_nonneg (mul_nonneg a0.le (hp.1 k)) zero_le_one)
+    _ = p k + 1 / ((A : ℝ) + 1) := by field_simp
+
 /-- **the loss is at most the sum over the outcomes, for each way to draw the plan.**
 
 * `h`, `h0`, `hr`, `hq`, `hS`, `hp`: `GoalFree.SureForm X b s`; `0 < ρ`; `GoalFree.AxiomSeenLotMean
@@ -317,58 +380,11 @@ theorem SureForm.loss_le_sum (h : SureForm X b s) (h0 : 0 < ρ) (hr : AxiomSeenL
     (hq : b * ρ < 1) {S : Situation} (hS : S.Ok) {p : S.menu.Opt → ℝ} (hp : IsLaw p) :
     (2 : ℝ) ^ (-ρ * X S) ≤ ∑ y, sureCount b s (S.vol y) (S.delay y) ^ (-ρ)
       * (∑ k, p k * S.menu.law k y ^ ((1 - b * ρ) / (1 + ρ))) ^ (1 + ρ) := by
-  have t0 : 0 < 1 + ρ := by linarith
-  obtain ⟨α, hα⟩ : ∃ α, α = (1 - b * ρ) / (1 + ρ) := ⟨_, rfl⟩
-  have u0 : ∀ y, 0 ≤ sureCount b s (S.vol y) (S.delay y) ^ (-ρ) := fun y =>
-    Real.rpow_nonneg (sureCount_pos (hS.vol y) _).le _
-  obtain ⟨φ, hφ⟩ : ∃ φ : ℝ → ℝ, φ = fun t => ∑ y, sureCount b s (S.vol y) (S.delay y) ^ (-ρ)
-    * (∑ k, (p k + t) * S.menu.law k y ^ α) ^ (1 + ρ) := ⟨_, rfl⟩
-  have c : Continuous φ := by
-    rw [hφ]
-    exact continuous_finsetSum _ fun y _ => continuous_const.mul
-      ((continuous_finsetSum _ fun k _ => (continuous_const.add continuous_id).mul
-        continuous_const).rpow_const fun _ => Or.inr t0.le)
-  have e0 : φ 0 = ∑ y, sureCount b s (S.vol y) (S.delay y) ^ (-ρ)
-      * (∑ k, p k * S.menu.law k y ^ ((1 - b * ρ) / (1 + ρ))) ^ (1 + ρ) := by
-    rw [hφ, ← hα]
-    simp only [add_zero]
-  rw [← e0]
-  have lim : Tendsto (fun A : ℕ => φ (1 / ((A : ℝ) + 1))) atTop (𝓝 (φ 0)) :=
-    (c.tendsto 0).comp tendsto_one_div_add_atTop_nhds_zero_nat
-  refine ge_of_tendsto' lim fun A => ?_
-  have a0 : (0 : ℝ) < (A : ℝ) + 1 := by positivity
-  have n1 : (A : ℝ) + 1 ≤ (∑ k, ⌈((A : ℝ) + 1) * p k⌉₊ : ℕ) := by
-    push_cast
-    calc (A : ℝ) + 1 = ∑ k, ((A : ℝ) + 1) * p k := by rw [← Finset.mul_sum, hp.2, mul_one]
-      _ ≤ _ := Finset.sum_le_sum fun k _ => Nat.le_ceil _
-  obtain ⟨n, hn⟩ : ∃ n, n = ∑ k, ⌈((A : ℝ) + 1) * p k⌉₊ := ⟨_, rfl⟩
-  rw [← hn] at n1
-  have n0 : (0 : ℝ) < n := a0.trans_le n1
-  have : NeZero n := ⟨(Nat.cast_pos.1 n0).ne'⟩
-  let e : Fin n ≃ Σ k, Fin ⌈((A : ℝ) + 1) * p k⌉₊ := Fintype.equivOfCardEq (by
-    rw [Fintype.card_fin, Fintype.card_sigma, hn]
-    exact Finset.sum_congr rfl fun k _ => (Fintype.card_fin _).symm)
-  refine (h.loss_le_planSum h0 hr hq hS fun t => (e t).1).trans ?_
-  rw [hφ]
-  unfold planSum
-  rw [← hα]
-  refine Finset.sum_le_sum fun y _ => mul_le_mul_of_nonneg_left ?_ (u0 y)
-  have f0 : ∀ k, 0 ≤ S.menu.law k y ^ α := fun k => Real.rpow_nonneg ((hS.menu k).1 y) _
-  refine Real.rpow_le_rpow (Finset.sum_nonneg fun t _ => mul_nonneg (by positivity) (f0 _)) ?_
-    t0.le
-  rw [Equiv.sum_comp e fun w => 1 / (Fintype.card (Fin n) : ℝ) * S.menu.law w.1 y ^ α,
-    Fintype.sum_sigma]
-  refine Finset.sum_le_sum fun k _ => ?_
-  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  rw [← mul_assoc]
-  refine mul_le_mul_of_nonneg_right ?_ (f0 k)
-  have c1 : (⌈((A : ℝ) + 1) * p k⌉₊ : ℝ) ≤ ((A : ℝ) + 1) * p k + 1 :=
-    (Nat.ceil_lt_add_one (mul_nonneg a0.le (hp.1 k))).le
-  calc (⌈((A : ℝ) + 1) * p k⌉₊ : ℝ) * (1 / n)
-      ≤ (((A : ℝ) + 1) * p k + 1) * (1 / ((A : ℝ) + 1)) :=
-        mul_le_mul c1 (one_div_le_one_div_of_le a0 n1) (by positivity)
-          (add_nonneg (mul_nonneg a0.le (hp.1 k)) zero_le_one)
-    _ = p k + 1 / ((A : ℝ) + 1) := by field_simp
+  refine le_sum_of_slots (fun y => Real.rpow_nonneg (sureCount_pos (hS.vol y) _).le _)
+    (fun k y => Real.rpow_nonneg ((hS.menu k).1 y) _) (by linarith : 0 < 1 + ρ) (fun n _ i => ?_) hp
+  have l := h.loss_le_planSum h0 hr hq hS i
+  rw [planSum, Fintype.card_fin] at l
+  exact l
 
 end GoalFree
 

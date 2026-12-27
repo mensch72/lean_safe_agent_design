@@ -202,6 +202,13 @@ Trial/GoalFree/NoLotsSlots	tools		for NoLotsFamily: random times in slots
 Trial/GoalFree/NoLotsTypes	tools		for NoLotsFamily: the bound from below without a constant
 Trial/GoalFree/NoLotsValue	tools		for NoLotsFamily: finitely many plans and fixed times
 Trial/GoalFree/OnePlan	example		negative values of both metrics for a single uncertain plan
+Trial/GoalFree/OnlyPossible	tools		for OnlyPossibleIff: metrics from admissible weights on the outcomes
+Trial/GoalFree/OnlyPossibleAbove	tools		for OnlyPossibleIff: the upper bound
+Trial/GoalFree/OnlyPossibleBelow	tools		for OnlyPossibleIff: the lower bound
+Trial/GoalFree/OnlyPossibleDiffer	example		three plans and three outcomes where two metrics with the same powers of sure outcomes differ
+Trial/GoalFree/OnlyPossibleIff	version		metrics for which only counts what is possible: a least and a greatest one, and all metrics of the axioms on options
+Trial/GoalFree/OnlyPossibleLimit	link		the least of these metrics is the limit of the metrics of its order
+Trial/GoalFree/OnlyPossibleTwo	tools		for OnlyPossibleIff: the two rules for the weights
 Trial/GoalFree/OrderLoss	verdicts		a metric takes the mean of one order only; for orders but 0 and 1 the cost of a lot varies
 Trial/GoalFree/OrdersBelow	tools		for LowPower
 Trial/GoalFree/PeopleNeededLists	needed		people_needed: for every metric for one human under which unrelated outlooks add up

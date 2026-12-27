@@ -332,12 +332,23 @@ the greatest value over the laws `p` on the plans. These metrics lie between the
     plan. Among the metrics that meet the five axioms and `AxiomSeenLot` it holds exactly for those
     with an order `β < 0` for which a sure outcome of volume 2 is worth `1/β` bits, so that
     `1 + (ζ − 1) β = 0`. For the others `1 + (ζ − 1) β > 0` (`SureForm.mul_order_le_one`).
-  * **At least two such metrics for each `β < 0` and `r ≥ 0`** [by hand]. With `ζ = 1 − 1/β` one of
-    them takes the least `∑_y u_y^β (∑_a p_a)^(1 − β)`, the inner sum over the plans `a` that can
-    lead to `y`. It is the limit of `lowPower β ζ' r` for `ζ' → ζ`. The other one takes the least
-    `∑_y u_y^β b_y^(1 − β)` over all `b_y ≥ 0` that add up to at least 1 on every set of outcomes
-    that each plan can hit. With three outcomes of volume 1 and three plans, each of which can reach
-    another pair of them, the least sums are `3 (2/3)^(1 − β)` and `3 (1/2)^(1 − β)`.
+  * **These metrics lie between two** (`Trial/GoalFree/OnlyPossible*.lean`). Fix `β < 0` and
+    `r ≥ 0`, and let `ζ = 1 − 1/β`. Two of the metrics are `(1/β) log₂` of a least sum
+    `∑_y u_y^β b_y^(1 − β)` over weights `b_y ≥ 0` on the outcomes:
+    * for `leastPossible`, a plan is drawn at random, and `b_y` is at least the chance that the
+      drawn plan is one of those that can lead to `y`;
+    * for `mostPossible`, the weights add up to at least 1 on every set of outcomes that each plan
+      can hit.
+
+    Every metric for which only what is possible counts, with this `β` and this `r`, lies between
+    these two in every situation (**`onlyPossible_range`**). The two agree on sure outcomes, but not
+    everywhere. With three outcomes of volume 1 and three plans, each of which can reach another
+    pair of them, the least sums are `3 (2/3)^(1 − β)` and `3 (1/2)^(1 − β)` (`two_onlyPossible`).
+    The first metric is the limit of `lowPower β ζ' r'` for `ζ' → ζ` from below, with `ζ' r' = ζ r`
+    (`leastPossible_limit`). How many metrics lie between the two is open.
+  * **So all metrics are found, up to this one gap** (`optionMetrics_cases`): a metric that meets
+    the five axioms and `AxiomSeenLot` is `powerOfOrder β ζ r` for three numbers, or it lies between
+    `leastPossible` and `mostPossible` for some `β < 0` and `r ≥ 0`.
 * **An inequality is enough for `β = 1`** (`options_noGain_iff`). If in addition the *number of
   options* does not rise on average when a lot is drawn, `∑_c γ_c 2^(X(S_c)) ≤ 2^(X(lot γ S))`
   (`AxiomLotNoGainOptions`), then only `ζ · power ζ r` is left.
@@ -1070,9 +1081,28 @@ useful happens adds little to the loss if it is rare, whatever its volume is
 An order above 1 is impossible: a choice among `n` outcomes that succeeds with the chance `1/n` has
 at most one bit, since one outcome can be drawn for all to see, and the plan then only says whether
 it is the one it chose. A mean of such an order would let the power of this choice grow with `n`
-(`SureForm.order_le_one`). If `(ζ − 1) β = −1`, then a law can be replaced by any part of it: the
-chance of the part and the volume that it gets cancel. So only what is possible counts
-(`SureForm.onlyPossible`).
+(`SureForm.order_le_one`).
+
+**When only what is possible counts.** If `(ζ − 1) β = −1`, then a law can be replaced by any part
+of it: the chance of the part and the volume that it gets cancel (`SureForm.onlyPossible`).
+
+1. *Two metrics* (`OnlyPossible.lean`, `OnlyPossibleTwo.lean`). Say for each situation which weights
+   on its outcomes are admissible. The least sum over them gives a metric with the five axioms if
+   the admissible weights fit the ways in which situations are put together (`WeightRule`). For
+   instance, admissible weights for two situations one after the other are products, or at least
+   they can be split into weights for the first and, after each of its outcomes, weights for the
+   second.
+2. *Not less power than the first* (`OnlyPossibleBelow.lean`). This is the bound with the slots and
+   the shift from above. Here only the number of slots matters that can lead to an outcome, and no
+   factor is lost.
+3. *Not more power than the second* (`OnlyPossibleAbove.lean`). Let only the volumes vary. The loss
+   `2^(β X)` is proportional to them, and for a sum of volumes it is at least the sum of the losses.
+   So there are numbers `g_y` such that the loss is at most `∑_y v_y g_y` for all volumes `v`, and
+   equal to it for the given ones (`exists_slope`). Take a set of outcomes that each plan can hit. A
+   free choice among them can be mixed into the situation, and the same outcomes stay possible under
+   each plan. So its loss is at most the sum of its volumes times the numbers `g_y`, whatever its
+   volumes are. Written with weights `b_y`, this says that the weights add up to at least 1 on this
+   set.
 
 **Menus alone, with any scale: only the capacities of all orders** (`AllOrders.lean`,
 `AllOrdersBasics.lean` in `Trial/GoalFree/`). A free choice among `n` sure outcomes has `log₂ n`
@@ -1204,8 +1234,8 @@ strictly increasing function of the measure, and the fifth one also with the uni
 
 ## 18. Open
 
-* Which metrics meet the five axioms of Section 9 and `AxiomSeenLot` if only what is possible
-  counts: there are at least two for each order `β < 0` and each `r ≥ 0` (Section 9). All others are
+* How many metrics lie between `leastPossible` and `mostPossible`, for a given order `β < 0` and a
+  given `r ≥ 0` (Section 9). All other metrics that meet the five axioms and `AxiomSeenLot` are
   known (`everyOrder_iff`).
 * A goal in `RevealingGoals/` is a set of courses, and its capability is discounted up to the
   moment at which the goal is certain. The published note counts paths of waypoints in several

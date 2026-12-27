@@ -4973,10 +4973,12 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   (`WideBeyond.lean`). On situations the five axioms with any increasing scale after a seen lot
   hold, where the chances of the outcomes matter, exactly for one metric for each order `β ≤ 1` of
   the mean and each admissible pair of the two other numbers, orders below 0 among them
-  (`everyOrder_iff`, `Trial/GoalFree/EveryOrderIff.lean`). For prospects the family between the two
-  has a list of its own, for exactly one choice of its three numbers
-  (`prospectOptionAxioms_existsUnique`,
-  `ProspectsFamilyIff.lean`); its axiom on seen lots follows from the other five
+  (`everyOrder_iff`, `Trial/GoalFree/EveryOrderIff.lean`); where only counts which outcomes are
+  possible, every such metric lies between a least and a greatest one with the same two numbers
+  (`onlyPossible_range`, `Trial/GoalFree/OnlyPossibleIff.lean`). For prospects the family between
+  the two has a list of its own, for exactly one choice of its three numbers
+  (`prospectOptionAxioms_existsUnique`, `ProspectsFamilyIff.lean`); its axiom on seen lots follows
+  from the other five
   (`noLotAxioms_iff`, `NoLotsFamily.lean`). If neither volumes nor delays matter and a free choice
   between two sure outcomes gives one bit, the four axioms that IP and `KlyubinEmpowerment` share
   hold exactly for the capacities of all orders `0 < α < ∞` and, as the case `α = ∞`, IP with

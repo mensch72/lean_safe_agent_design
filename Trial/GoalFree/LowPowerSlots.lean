@@ -278,11 +278,12 @@ open Classical in
 
 * `[Fintype G]`, `[AddCommGroup G]`, `[Fintype V]`: `G` is finite; `G` is a commutative group; `V`
   is finite
-* `h`, `h0`, `hr`, `hq`, `hS`: `GoalFree.SureForm X b s`; `0 < ρ`; `GoalFree.AxiomSeenLotMean (-ρ)
-  X`; `b * ρ < 1`; `S.Ok`
+* `h`, `h0`, `hr`, `hp`, `hS`: `GoalFree.SureForm X b s`; `0 < ρ`; `GoalFree.AxiomSeenLotMean (-ρ)
+  X`; `GoalFree.PartialReads X`; `S.Ok`
 * `X`: the metric (implicit), with `h`: it meets the shared axioms, and sure outcomes have the right
-  number of options, `hr`: after a seen lot it takes the mean of order `−ρ`
-* `b`, `s`: the exponent of the volumes and the rate of the delays (implicit), with `hq`: `b ρ < 1`
+  number of options, `hr`: after a seen lot it takes the mean of order `−ρ`, `hp`: what can be made
+  from a situation has at most its power, also if some outcomes have no reading
+* `b`, `s`: the exponent of the volumes and the rate of the delays (implicit)
 * `ρ`: the number that fixes the order `−ρ` (implicit), with `h0`: positive
 * `S`: the situation (implicit), with `hS`: its laws
 * `G`: the slots (implicit)
@@ -292,7 +293,7 @@ open Classical in
 
 The result is the inequality: a sum over the pairs of an outcome and a label. -/
 theorem SureForm.slots_loss (h : SureForm X b s) (h0 : 0 < ρ) (hr : AxiomSeenLotMean (-ρ) X)
-    (hq : b * ρ < 1) {S : Situation} (hS : S.Ok) {G V : Type} [Fintype G] [AddCommGroup G]
+    (hp : PartialReads X) {S : Situation} (hS : S.Ok) {G V : Type} [Fintype G] [AddCommGroup G]
     [Fintype V] (i : G → S.menu.Opt) (lab : G → S.Out → V) :
     (2 : ℝ) ^ (-ρ * X S) ≤ (Fintype.card V : ℝ) ^ ρ * ∑ p,
       (1 / (Fintype.card G : ℝ) * ∑ t ∈ slotsAt i lab p, S.menu.law (i t) p.1) ^ (1 - b * ρ)
@@ -341,7 +342,7 @@ theorem SureForm.slots_loss (h : SureForm X b s) (h0 : 0 < ρ) (hr : AxiomSeenLo
   have okT := (ok_freeChoice G).andThen okL
   have okS := okG.andThen (ok_freeChoice (V × Fin N))
   obtain ⟨g, a, g1', g2, g3⟩ := exists_slotReads lab (slotsAt i lab) N0 m hm
-  have key := h.loss_le_of_partial h0 hr hq okS okT g ?_ ?_ ?_
+  have key := (loss_le_iff h0).2 (hp okS okT g ?_ ?_ ?_)
   · -- the numbers
     have fc : ∀ (B : Type) [Fintype B] [Nonempty B],
         (2 : ℝ) ^ (-ρ * X (freeChoice B)) = (Fintype.card B : ℝ) ^ (-ρ) := fun B _ _ => by
