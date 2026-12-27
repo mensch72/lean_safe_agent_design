@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 07:08 UTC)
+## Resume here (27 December 2026, 07:28 UTC)
 
 - **State.** `main` is at merge batch 94 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,17 +16,18 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
-  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 89 % at 07:03 UTC,
-  27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
-  closing order is done.
-- **Next, in this order.** (1) The generated files after batch 94. (2) The paper draft (private
-  folder `drafts/paper-power/`, in step with batch 93): the results of batch 94 in the section on
-  help for several persons and in the list of open points. (3) Open points: several harms with the
-  readings of what the humans may do (`notes/proposed-rule.md`, Section 10); the least factor for `η
-  < 1` (`notes/weighted-metric.md`, Section 8). (4) The reference site after some more batches. (5)
-  Closing order at 95 % of the weekly limit: all committed and pushed, paper built and sent, private
-  copies made, this file true.
+- **Running**: the main session, on merge batch 95: several harms if it is left open what the humans
+  may do. Six new files `Trial/Rules/Outlook*.lean` compile in the main checkout (not yet merged);
+  the explanations of the arguments, the note (`notes/proposed-rule.md`, Section 9.1), the registers
+  and the paper are still to be written. No agent and no helper session runs. The weekly limit is
+  read from the newest `rate_limit_event` of this session (field `seven_day.utilization`): 89 % at
+  07:14 UTC, 27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun;
+  only the closing order is done.
+- **Next, in this order.** (1) Merge batch 95, then its generated files and its results in the paper
+  draft (private folder `drafts/paper-power/`, in step with batch 94). (2) Open points: the least
+  factor for `η < 1` (`notes/weighted-metric.md`, Section 8); several harms on a hierarchy of
+  models. (3) The reference site after some more batches. (4) Closing order at 95 % of the weekly
+  limit: all committed and pushed, paper built and sent, private copies made, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
