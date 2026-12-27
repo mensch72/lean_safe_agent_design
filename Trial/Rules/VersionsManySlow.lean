@@ -375,7 +375,7 @@ theorem GrowsSlowly.count_settles {far : Sit ι St → ℕ} {C : ℕ → ℝ} (h
 is consistent with the note's rule in all situations**, however many there are. The numbers that
 belong to it are the limits of the cuts.
 
-* `[Fintype H]`, `[Finite Ar]`: finitely many humans, and finitely many actions of the robot
+* `[Fintype H]`: finitely many humans
 * `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
   the models, the states of each model (implicit)
 * `N`: the data (implicit)
@@ -387,7 +387,7 @@ belong to it are the limits of the cuts.
 * `hm`: the robot has some action wherever it chooses
 
 The result is a policy with its numbers. -/
-theorem steady_of_counts [Fintype H] [Finite Ar]
+theorem steady_of_counts [Fintype H]
     (hc : ∀ h s, TendstoUniformlyOn (fun n p => N.countWithin p h n s)
       (fun p => N.countForever p h s) atTop {p | N.Laws p})
     {q B : ℝ} (hT : N.TimeShrinks q B) (hH : N.base.HandLaw) (hS : N.Sound) (hx : 0 < N.par.ξ)
@@ -410,7 +410,7 @@ theorem steady_of_counts [Fintype H] [Finite Ar]
 /-- **Where the numbers of goals grow slowly and each move takes time, some policy is consistent
 with the note's rule in all situations**, however many there are.
 
-* `[Fintype H]`, `[Finite Ar]`: finitely many humans, and finitely many actions of the robot
+* `[Fintype H]`: finitely many humans
 * `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
   the models, the states of each model (implicit)
 * `N`, `far`, `C`, `hG`: data whose numbers of goals grow slowly (the first three implicit)
@@ -421,7 +421,7 @@ with the note's rule in all situations**, however many there are.
 * `hm`: the robot has some action wherever it chooses
 
 The result is a policy with its numbers. -/
-theorem steady_slow [Fintype H] [Finite Ar] {far : Sit ι St → ℕ} {C : ℕ → ℝ}
+theorem steady_slow [Fintype H] {far : Sit ι St → ℕ} {C : ℕ → ℝ}
     (hG : N.GrowsSlowly far C) {q B : ℝ} (hT : N.TimeShrinks q B) (hH : N.base.HandLaw)
     (hS : N.Sound) (hx : 0 < N.par.ξ) (he : 0 < N.par.η)
     (hm : ∀ s, N.Moves s → (N.base.menuAt s).Nonempty) :
@@ -431,7 +431,7 @@ theorem steady_slow [Fintype H] [Finite Ar] {far : Sit ι St → ℕ} {C : ℕ �
 /-- **Where the numbers of goals are bounded and each move takes time, some policy is consistent
 with the note's rule in all situations**, however many there are.
 
-* `[Fintype H]`, `[Finite Ar]`: finitely many humans, and finitely many actions of the robot
+* `[Fintype H]`: finitely many humans
 * `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
   the models, the states of each model (implicit)
 * `N`: the data (implicit)
@@ -444,7 +444,7 @@ with the note's rule in all situations**, however many there are.
 * `hm`: the robot has some action wherever it chooses
 
 The result is a policy with its numbers. -/
-theorem steady_bounded [Fintype H] [Finite Ar] {C : ℝ}
+theorem steady_bounded [Fintype H] {C : ℝ}
     (hC : ∀ p, N.Laws p → ∀ h n s, N.countWithin p h n s ≤ C) {q B : ℝ} (hT : N.TimeShrinks q B)
     (hH : N.base.HandLaw) (hS : N.Sound) (hx : 0 < N.par.ξ) (he : 0 < N.par.η)
     (hm : ∀ s, N.Moves s → (N.base.menuAt s).Nonempty) :

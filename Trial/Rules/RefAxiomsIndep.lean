@@ -156,24 +156,29 @@ theorem law_of_powerAt {K : DataRule ℝ A} {β : ℝ} (h : SameRef (imaginedRef
     actProb K l x a = actProb (luceRule fun y => Real.exp (β * y)) l x a :=
   (h ⟨l, x, fun _ => 0, fun p => p a, 0⟩ ⟨hl, hn, (continuous_apply a).continuousOn⟩ _).1 rfl
 
-/-- **None of (R3), (D3), (D4), (D6) follows from the others** in the characterisation of the power
-only version, for three different actions.
+/-- **None of four axioms on rules that read one level per action follows from the others**, for
+three different actions: positive probabilities (D3), Luce's axiom (D4), a common shift changes
+nothing, and a higher level never has the lower probability (D6). In all four examples the names of
+the actions do not matter.
 
 * `A`: the actions
 * `hA`: there are three different actions
 
-The result is, for each of the four, a reference that meets the others, with some imagined choice,
-and is not `powerAt β` for a `β ≥ 0`. -/
-theorem powerAt_independent (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z) :
-    (∃ R : Ref A, (∃ K, RefImagined K R ∧ AxiomD2 Set.univ K ∧ AxiomD3 Set.univ K ∧
-      AxiomD4 Set.univ K ∧ AxiomD6 Set.univ (fun x => -x) K) ∧
-      ∀ β, ¬ SameRef R (powerAt β)) ∧
-    (∃ R : Ref A, (∃ K, RefImagined K R ∧ AxiomD2 Set.univ K ∧ AxiomD4 Set.univ K ∧
-      AxiomD6 Set.univ (fun x => -x) K) ∧ RefShift R ∧ ∀ β, ¬ SameRef R (powerAt β)) ∧
-    (∃ R : Ref A, (∃ K, RefImagined K R ∧ AxiomD2 Set.univ K ∧ AxiomD3 Set.univ K ∧
-      AxiomD6 Set.univ (fun x => -x) K) ∧ RefShift R ∧ ∀ β, ¬ SameRef R (powerAt β)) ∧
-    ∃ R : Ref A, (∃ K, RefImagined K R ∧ AxiomD2 Set.univ K ∧ AxiomD3 Set.univ K ∧
-      AxiomD4 Set.univ K) ∧ RefShift R ∧ ∀ β, 0 ≤ β → ¬ SameRef R (powerAt β) := by
+The result is, for each of the four, a rule on levels that meets (D2) and the other three, and not
+this one. -/
+theorem levels_independent (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z) :
+    (∃ K : DataRule ℝ A, K.IsRuleOn Set.univ ∧ AxiomD2 Set.univ K ∧ ¬ AxiomD3 Set.univ K ∧
+      AxiomD4 Set.univ K ∧ (∀ t : ℝ, InvariantUnder Set.univ (fun x => x + t) K) ∧
+      AxiomD6 Set.univ (fun x => -x) K) ∧
+    (∃ K : DataRule ℝ A, K.IsRuleOn Set.univ ∧ AxiomD2 Set.univ K ∧ AxiomD3 Set.univ K ∧
+      ¬ AxiomD4 Set.univ K ∧ (∀ t : ℝ, InvariantUnder Set.univ (fun x => x + t) K) ∧
+      AxiomD6 Set.univ (fun x => -x) K) ∧
+    (∃ K : DataRule ℝ A, K.IsRuleOn Set.univ ∧ AxiomD2 Set.univ K ∧ AxiomD3 Set.univ K ∧
+      AxiomD4 Set.univ K ∧ (¬ ∀ t : ℝ, InvariantUnder Set.univ (fun x => x + t) K) ∧
+      AxiomD6 Set.univ (fun x => -x) K) ∧
+    ∃ K : DataRule ℝ A, K.IsRuleOn Set.univ ∧ AxiomD2 Set.univ K ∧ AxiomD3 Set.univ K ∧
+      AxiomD4 Set.univ K ∧ (∀ t : ℝ, InvariantUnder Set.univ (fun x => x + t) K) ∧
+      ¬ AxiomD6 Set.univ (fun x => -x) K := by
   classical
   have hA' := hA
   obtain ⟨a, b, z, hab, -, -⟩ := hA'
@@ -200,40 +205,37 @@ theorem powerAt_independent (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z
     ⟨fun l x a hm ha => h.onList l _ a (hpair hm) ha,
       fun l x x' hm hd => h.reads l _ _ (hpair hm) fun a ha => by rw [hd a ha],
       fun l x hm => h.prob l _ (hpair hm)⟩
-  have shift : ∀ {K : DataRule (ℝ × ℝ) A}, K.IsRuleOn Set.univ → FormAxiom.assistance.Holds 0 K →
-      RefShift (imaginedRef (levelRule K)) := fun {K} hr h => imaginedRef_shift
-    fun t l x hl hn u => by
-      by_cases hu : u ∈ l
-      · exact h t l (fun a => (0, x a)) (hpair (huniv x hl hn)) (hpair (huniv _ hl hn)) u hu
-      · rw [actProb_out (rule hr) hl hn _ hu, actProb_out (rule hr) hl hn _ hu]
-  refine ⟨⟨imaginedRef (luceRule fun x => 1 + Real.exp x), ⟨_, ⟨luceRule_isRuleOn fun x _ =>
-      add_pos one_pos (Real.exp_pos x), fun _ _ _ => Iff.rfl⟩, luceRule_axiomD2 _ _,
-      luceRule_axiomD3 fun x _ => add_pos one_pos (Real.exp_pos x), luceRule_axiomD4 _ _, ?_⟩,
-      fun β h => ?_⟩,
-    ⟨imaginedRef (levelRule mostAssist), ⟨_, ⟨rule (mostAssist_verdict ⟨a, b, hab⟩ 0).1,
-      fun _ _ _ => Iff.rfl⟩, two ?_, four ?_, six ?_⟩, shift ?_ ?_, fun β h => ?_⟩,
-    ⟨imaginedRef (levelRule countSharp), ⟨_, ⟨rule (countSharp_verdict hA 0).1,
-      fun _ _ _ => Iff.rfl⟩, two ?_, three ?_, six ?_⟩, shift ?_ ?_, fun β h => ?_⟩,
-    ⟨powerAt (-1), ⟨_, powerAt_imagined (-1), luceRule_axiomD2 _ _,
-      luceRule_axiomD3 fun _ _ => Real.exp_pos _, luceRule_axiomD4 _ _⟩, powerAt_shift (-1),
-      fun β hβ h => ?_⟩⟩
-  · intro l x hm u hu v hv hle
-    have hs : 0 < (l.map fun w => 1 + Real.exp (x w)).sum :=
-      List.sum_pos _ (by
-        intro y hy
-        obtain ⟨w, -, rfl⟩ := List.mem_map.1 hy
-        exact add_pos one_pos (Real.exp_pos _)) (by simpa using hm.ne_nil)
-    rw [actProb_luceRule _ hm.nodup _ hu, actProb_luceRule _ hm.nodup _ hv]
-    exact div_le_div_of_nonneg_right
-      (add_le_add_right (Real.exp_le_exp.2 (neg_le_neg_iff.1 hle)) 1) hs.le
+  have shift : ∀ {K : DataRule (ℝ × ℝ) A}, FormAxiom.assistance.Holds 0 K → ∀ t : ℝ,
+      InvariantUnder Set.univ (fun x => x + t) (levelRule K) := fun h t l x hm hm' u hu =>
+    h t l (fun a => (0, x a)) (hpair hm) (hpair hm') u hu
+  have hM := mostAssist_verdict (A := A) ⟨a, b, hab⟩ 0
+  have hC := countSharp_verdict hA 0
+  have hn : [a, b].Nodup := by simp [hab]
+  have he : ∀ x : ℝ, 0 < 1 + Real.exp x := fun x => add_pos one_pos (Real.exp_pos x)
+  obtain ⟨ℓ, ha, hb⟩ : ∃ ℓ : A → ℝ, ℓ a = 1 ∧ ℓ b = 0 :=
+    ⟨fun u => if u = a then 1 else 0, ite_eq_left rfl, ite_eq_right hab.symm⟩
+  have hm : ∀ x : A → ℝ, IsMenu Set.univ [a, b] x := fun x => huniv x (List.cons_ne_nil _ _) hn
+  refine ⟨⟨levelRule mostAssist, rule hM.1, two (hM.2.2 .names (by simp)), fun h => hM.2.1 ?_,
+      four (hM.2.2 .luce (by simp)), shift (hM.2.2 .assistance (by simp)),
+      six (hM.2.2 .pareto (by simp))⟩,
+    ⟨levelRule countSharp, rule hC.1, two (hC.2.2 .names (by simp)),
+      three (hC.2.2 .positive (by simp)), fun h => hC.2.1 ?_,
+      shift (hC.2.2 .assistance (by simp)), six (hC.2.2 .pareto (by simp))⟩,
+    ⟨luceRule fun x => 1 + Real.exp x, luceRule_isRuleOn fun x _ => he x, luceRule_axiomD2 _ _,
+      luceRule_axiomD3 fun x _ => he x, luceRule_axiomD4 _ _, fun h => ?_,
+      luceRule_axiomD6 (fun x _ => he x) fun x _ y _ hxy =>
+        add_le_add_right (Real.exp_le_exp.2 (neg_le_neg_iff.1 hxy)) 1⟩,
+    ⟨luceRule fun x => Real.exp (-x), luceRule_isRuleOn fun _ _ => Real.exp_pos _,
+      luceRule_axiomD2 _ _, luceRule_axiomD3 fun _ _ => Real.exp_pos _, luceRule_axiomD4 _ _,
+      fun t => luceRule_invariant_of_mul (k := Real.exp (-t)) (Real.exp_pos _).ne' fun x _ _ => by
+        rw [← Real.exp_add]
+        congr 1
+        ring, fun h => ?_⟩⟩
+  · exact fun l x hm u hu => h l (fun a => (x a).2) (huniv _ hm.ne_nil hm.nodup) u hu
+  · exact fun l l' x hm hm' u v h1 h2 h3 h4 => h l l' (fun a => (x a).2)
+      (huniv _ hm.ne_nil hm.nodup) (huniv _ hm'.ne_nil hm'.nodup) u v h1 h2 h3 h4
   · -- `1 + exp` does not shift
-    have hn : [a, b].Nodup := by simp [hab]
-    obtain ⟨ℓ, ha, hb⟩ : ∃ ℓ : A → ℝ, ℓ a = 0 ∧ ℓ b = 1 :=
-      ⟨fun u => if u = a then 0 else 1, ite_eq_left rfl, ite_eq_right hab.symm⟩
-    have hR : RefShift (imaginedRef (luceRule fun x => 1 + Real.exp x) : Ref A) :=
-      h.symm.refShift (powerAt_shift β)
-    have e := RefImagined.shift ⟨luceRule_isRuleOn fun x _ => add_pos one_pos (Real.exp_pos x),
-      fun _ _ _ => Iff.rfl⟩ hR (List.cons_ne_nil a [b]) hn ℓ 1 a
+    have e := h 1 [a, b] ℓ (hm _) (hm _) b (by simp)
     rw [actProb_luceRule _ hn _ (by simp), actProb_luceRule _ hn _ (by simp)] at e
     simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero, zero_add, ha, hb,
       Real.exp_zero] at e
@@ -243,32 +245,56 @@ theorem powerAt_independent (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z
     have h4 : (1 : ℝ) < Real.exp 1 := Real.one_lt_exp_iff.2 one_pos
     have h5 : Real.exp 1 - 1 = 0 := pow_eq_zero_iff two_ne_zero |>.1 h3
     linarith
-  · exact (mostAssist_verdict ⟨a, b, hab⟩ 0).2.2 .names (by simp)
-  · exact (mostAssist_verdict ⟨a, b, hab⟩ 0).2.2 .luce (by simp)
-  · exact (mostAssist_verdict ⟨a, b, hab⟩ 0).2.2 .pareto (by simp)
-  · exact (mostAssist_verdict ⟨a, b, hab⟩ 0).1
-  · exact (mostAssist_verdict ⟨a, b, hab⟩ 0).2.2 .assistance (by simp)
-  · refine (mostAssist_verdict ⟨a, b, hab⟩ 0).2.1 fun l x hm u hu => ?_
-    have e := law_of_powerAt h hm.ne_nil hm.nodup (fun a => (x a).2) u
-    show 0 < actProb (levelRule mostAssist) l (fun a => (x a).2) u
-    rw [e]
-    exact luceRule_axiomD3 (D := Set.univ) (fun _ _ => Real.exp_pos _) l _
-      (huniv _ hm.ne_nil hm.nodup) u hu
-  · exact (countSharp_verdict hA 0).2.2 .names (by simp)
-  · exact (countSharp_verdict hA 0).2.2 .positive (by simp)
-  · exact (countSharp_verdict hA 0).2.2 .pareto (by simp)
-  · exact (countSharp_verdict hA 0).1
-  · exact (countSharp_verdict hA 0).2.2 .assistance (by simp)
-  · refine (countSharp_verdict hA 0).2.1 fun l l' x hm hm' u v h1 h2 h3 h4 => ?_
-    show actProb (levelRule countSharp) l (fun a => (x a).2) u *
-        actProb (levelRule countSharp) l' (fun a => (x a).2) v =
-      actProb (levelRule countSharp) l (fun a => (x a).2) v *
-        actProb (levelRule countSharp) l' (fun a => (x a).2) u
-    rw [law_of_powerAt h hm.ne_nil hm.nodup, law_of_powerAt h hm.ne_nil hm.nodup,
-      law_of_powerAt h hm'.ne_nil hm'.nodup, law_of_powerAt h hm'.ne_nil hm'.nodup]
-    exact luceRule_axiomD4 (D := Set.univ) _ l l' _ (huniv _ hm.ne_nil hm.nodup)
-      (huniv _ hm'.ne_nil hm'.nodup) u v h1 h2 h3 h4
-  · have e := powerAt_inj hab h
-    linarith
+  · -- `exp(−ℓ a)` prefers the lower level
+    have e := h [a, b] ℓ (hm _) a (by simp) b (by simp) (by
+      show -(ℓ a) ≤ -(ℓ b)
+      rw [ha, hb]
+      norm_num)
+    rw [actProb_luceRule _ hn _ (by simp), actProb_luceRule _ hn _ (by simp), ha, hb,
+      div_le_div_iff_of_pos_right (by simp; positivity), Real.exp_le_exp] at e
+    norm_num at e
+
+/-- **None of (R3), (D3), (D4), (D6) follows from the others** in the characterisation of the power
+only version, for three different actions.
+
+* `A`: the actions
+* `hA`: there are three different actions
+
+The result is, for each of the four, a reference that meets the others, with some imagined choice,
+and is not `powerAt β` for a `β ≥ 0`. -/
+theorem powerAt_independent (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z) :
+    (∃ R : Ref A, (∃ K, RefImagined K R ∧ AxiomD2 Set.univ K ∧ AxiomD3 Set.univ K ∧
+      AxiomD4 Set.univ K ∧ AxiomD6 Set.univ (fun x => -x) K) ∧
+      ∀ β, ¬ SameRef R (powerAt β)) ∧
+    (∃ R : Ref A, (∃ K, RefImagined K R ∧ AxiomD2 Set.univ K ∧ AxiomD4 Set.univ K ∧
+      AxiomD6 Set.univ (fun x => -x) K) ∧ RefShift R ∧ ∀ β, ¬ SameRef R (powerAt β)) ∧
+    (∃ R : Ref A, (∃ K, RefImagined K R ∧ AxiomD2 Set.univ K ∧ AxiomD3 Set.univ K ∧
+      AxiomD6 Set.univ (fun x => -x) K) ∧ RefShift R ∧ ∀ β, ¬ SameRef R (powerAt β)) ∧
+    ∃ R : Ref A, (∃ K, RefImagined K R ∧ AxiomD2 Set.univ K ∧ AxiomD3 Set.univ K ∧
+      AxiomD4 Set.univ K) ∧ RefShift R ∧ ∀ β, 0 ≤ β → ¬ SameRef R (powerAt β) := by
+  have key : ∀ {K : DataRule ℝ A} {β : ℝ}, SameRef (imaginedRef K) (powerAt β) →
+      SameOn Set.univ (luceRule fun y => Real.exp (β * y)) K := fun h l x hm a _ =>
+    (law_of_powerAt h hm.ne_nil hm.nodup x a).symm
+  have sh : ∀ {K : DataRule ℝ A}, K.IsRuleOn Set.univ →
+      (∀ t : ℝ, InvariantUnder Set.univ (fun x => x + t) K) → RefShift (imaginedRef K) :=
+    fun hK h => imaginedRef_shift fun t l x hl hn u => by
+      by_cases hu : u ∈ l
+      · exact h t l x ⟨hl, hn, fun _ _ => trivial⟩ ⟨hl, hn, fun _ _ => trivial⟩ u hu
+      · rw [actProb_out hK hl hn _ hu, actProb_out hK hl hn _ hu]
+  obtain ⟨⟨K1, r1, a2, a3, a4, a5, a6⟩, ⟨K2, r2, b2, b3, b4, b5, b6⟩, ⟨K3, r3, c2, c3, c4, c5, c6⟩,
+    ⟨K4, r4, d2, d3, d4, d5, d6⟩⟩ := levels_independent hA
+  refine ⟨⟨imaginedRef K3, ⟨K3, ⟨r3, fun _ _ _ => Iff.rfl⟩, c2, c3, c4, c6⟩, fun β h => c5 ?_⟩,
+    ⟨imaginedRef K1, ⟨K1, ⟨r1, fun _ _ _ => Iff.rfl⟩, a2, a4, a6⟩, sh r1 a5, fun β h => a3 ?_⟩,
+    ⟨imaginedRef K2, ⟨K2, ⟨r2, fun _ _ _ => Iff.rfl⟩, b2, b3, b6⟩, sh r2 b5, fun β h => b4 ?_⟩,
+    ⟨imaginedRef K4, ⟨K4, ⟨r4, fun _ _ _ => Iff.rfl⟩, d2, d3, d4⟩, sh r4 d5, fun β hβ h => d6 ?_⟩⟩
+  · exact fun t => (key h).invariantUnder (luceRule_invariant_of_mul (k := Real.exp (β * t))
+      (Real.exp_pos _).ne' fun x _ _ => by
+        rw [← Real.exp_add]
+        congr 1
+        ring)
+  · exact (key h).axiomD3 (luceRule_axiomD3 fun _ _ => Real.exp_pos _)
+  · exact (key h).axiomD4 (luceRule_axiomD4 _ _)
+  · exact (key h).axiomD6 (luceRule_axiomD6 (fun _ _ => Real.exp_pos _) fun x _ y _ hxy =>
+      Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left (neg_le_neg_iff.1 hxy) hβ))
 
 end SafeAgents.Constrained

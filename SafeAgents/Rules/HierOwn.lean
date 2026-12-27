@@ -26,9 +26,9 @@ models, with the quantities of the published note (`SafeAgents/Rules/HierRule.le
   present choice. **`moveRule_picked`**: some policy follows it, and exactly one has in every
   situation the greatest `P(s)` among those with the same later choices.
 
-**`limited_picked`** and **`moveRule_picked`** ask for finitely many actions of the robot in all,
-the other theorems for finite menus only. **`limited_picked`** also asks that the weight of the
-first penalty is a continuous function of the reference.
+Each menu is finite; the actions, the states, the models and the chains of models may be infinitely
+many. **`limited_picked`** asks that the weight of the first penalty is a continuous function of the
+reference.
 -/
 
 namespace SafeAgents
@@ -616,8 +616,6 @@ the policy that is picked has the greatest such level.
   the models, the states of each model (implicit)
 * `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
 * `N`: the data (implicit)
-* `[Finite Ar]`: finitely many actions of the robot; the states, the models and the chains of models
-  may be infinitely many
 * `[Fintype H]`: finitely many humans
 * `hN`: the laws of the data
 * `rest`, `hrest`: the rest of the score, which reads later choices only
@@ -627,7 +625,7 @@ the policy that is picked has the greatest such level.
 
 The result is such a policy, and every other one agrees with it wherever the robot chooses. In
 particular some policy follows the rule. -/
-theorem limited_picked [Finite Ar] [Fintype H] (hN : N.Ok)
+theorem limited_picked [Fintype H] (hN : N.Ok)
     {rest : (Sit ι St → Ar → ℝ) → Sit ι St → Ar → ℝ} (hrest : N.LaterOnly rest) {b : ℝ → ℝ}
     (hb : Continuous b) (b' : ℝ) {r m : (Sit ι St → Ar → ℝ) → Sit ι St → ℝ} (hr : N.IsLevel r)
     (hm : N.IsLevel m) {after : (Sit ι St → Ar → ℝ) → Sit ι St → Ar → ℝ}
@@ -797,13 +795,12 @@ while an action lasts, and it depends on what the robot does now.
   the models, the states of each model (implicit)
 * `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
 * `N`: the data (implicit)
-* `[Finite Ar]`: finitely many actions of the robot
 * `[Fintype H]`, `[Nonempty H]`: finitely many humans, at least one
 * `hN`, `hS`: the laws and the signs of the data
 
 The result is such a policy, and every other one agrees with it wherever the robot chooses. In
 particular some policy follows the rule. -/
-theorem moveRule_picked [Finite Ar] [Fintype H] [Nonempty H] (hN : N.Ok) (hS : N.Sound) :
+theorem moveRule_picked [Fintype H] [Nonempty H] (hN : N.Ok) (hS : N.Sound) :
     ∃ p, N.moveRule.Picked [N.P] p ∧
       ∀ p', N.moveRule.Picked [N.P] p' → ∀ s, N.Moves s → p' s = p s := by
   have key : ∀ p p' : Sit ι St → Ar → ℝ, ∀ s, N.Moves s →

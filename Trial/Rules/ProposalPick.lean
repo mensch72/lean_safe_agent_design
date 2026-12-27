@@ -15,7 +15,7 @@ the state, and among those that agree in it a second one. The two numbers are re
 then the least mass of what the overseer cannot prevent; `Pick.steerFirst` takes the two in the
 other order; `Pick.powerLeast` takes the least long-term power first.
 
-**`picked_exactly_one`**: in a model with finitely many states and robot actions, exactly one
+**`picked_exactly_one`**: in a model with finitely many states, exactly one
 behaviour follows the rule and is picked in this way, if the two numbers together determine `r` and
 `m`. The levels may read the present choice and later ones, and have to be continuous. The strength
 `b_L` has to be a continuous function of `r`.
@@ -253,7 +253,7 @@ some behaviour follows the rule everywhere and agrees with it on the set.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
   humans' actions, the goals of the humans, the types that the principal may have (implicit)
-* `[Finite St]`, `[Finite Ar]`: finitely many states and robot actions
+* `[Finite St]`: finitely many states
 * `D`, `hD`: the data and their laws
 * `b`, `hb`: the strengths; the strength of the restraint of power is continuous
 * `v`, `hv`, `hf`: the versions; they are continuous, and `hf` says what their measures read
@@ -263,7 +263,7 @@ some behaviour follows the rule everywhere and agrees with it on the set.
 * `h`: it follows the rule at the states of the set that are not terminal
 
 The result is a behaviour that follows the rule and agrees with `p₀` on the set. -/
-theorem obeys_extend [Finite St] [Finite Ar] (hD : D.Ok) (hb : Continuous b.power)
+theorem obeys_extend [Finite St] (hD : D.Ok) (hb : Continuous b.power)
     (hv : v.ContIn D) (hf : v.Fits D) (hr : D.FromNow v.ref) (hm : D.FromNow v.cap)
     {T : St → Prop} (hT : ∀ s s', T s → D.model.rank s' < D.model.rank s → T s')
     {p₀ : St → Ar → ℝ}
@@ -318,14 +318,14 @@ theorem obeys_congr {p p' : St → Ar → ℝ} (h : ∀ s, D.model.terminal s = 
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
   humans' actions, the goals of the humans, the types that the principal may have (implicit)
-* `[Finite St]`, `[Finite Ar]`, `D`, `hD`, `b`, `hb`, `v`, `hv`: as in `obeys_extend`
+* `[Finite St]`, `D`, `hD`, `b`, `hb`, `v`, `hv`: as in `obeys_extend`
 * `k`, `hk`: the pick and its laws
 * `p₀`, `h₀`: a behaviour that follows the rule
 * `s`: the state
 
 The result is a behaviour that follows the rule, makes the later choices of `p₀`, and is the best
 one at `s`. -/
-theorem best_exists [Finite St] [Finite Ar] (hD : D.Ok) (hb : Continuous b.power)
+theorem best_exists [Finite St] (hD : D.Ok) (hb : Continuous b.power)
     (hv : v.ContIn D) (hk : k.Ok) {p₀ : St → Ar → ℝ} (h₀ : D.Obeys b v p₀) (s : St) :
     ∃ p, D.Obeys b v p ∧ (∀ s', D.model.rank s' < D.model.rank s →
       D.model.terminal s' = false → p s' = p₀ s') ∧ D.BestAt b v k p s := by
@@ -447,7 +447,7 @@ becomes definite with one more sentence.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
   humans' actions, the goals of the humans, the types that the principal may have (implicit)
-* `[Finite St]`, `[Finite Ar]`: finitely many states and robot actions
+* `[Finite St]`: finitely many states
 * `D`, `hD`: the data and their laws
 * `b`, `hb`: the strengths; the strength of the restraint of power is continuous in the reference
 * `v`, `hv`, `hf`: the versions; they are continuous, and `hf` says what their measures read
@@ -456,7 +456,7 @@ becomes definite with one more sentence.
 
 The result is a behaviour that follows the rule and is picked, and every other one agrees with it at
 every state that is not terminal. -/
-theorem picked_exactly_one [Finite St] [Finite Ar] (hD : D.Ok) (hb : Continuous b.power)
+theorem picked_exactly_one [Finite St] (hD : D.Ok) (hb : Continuous b.power)
     (hv : v.ContIn D) (hf : v.Fits D) (hr : D.FromNow v.ref) (hm : D.FromNow v.cap) (hk : k.Ok) :
     ∃ p, D.Picked b v k p ∧ ∀ p', D.Picked b v k p' →
       ∀ s, D.model.terminal s = false → p' s = p s := by
@@ -555,7 +555,7 @@ the robot's own values, `r(s) = L(s)` and `m(s) = M(s)`, and a pick says which s
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
   humans' actions, the goals of the humans, the types that the principal may have (implicit)
-* `[Finite St]`, `[Finite Ar]`: finitely many states and robot actions
+* `[Finite St]`: finitely many states
 * `D`, `hD`: the data and their laws
 * `b`, `hb`: the strengths; the strength of the restraint of power is continuous in the reference
 * `v`: the versions
@@ -569,7 +569,7 @@ the robot's own values, `r(s) = L(s)` and `m(s) = M(s)`, and a pick says which s
 
 The result is a behaviour that follows the rule and is picked, and every other one agrees with it at
 every state that is not terminal. -/
-theorem own_picked_exactly_one [Finite St] [Finite Ar] (hD : D.Ok) (hb : Continuous b.power)
+theorem own_picked_exactly_one [Finite St] (hD : D.Ok) (hb : Continuous b.power)
     (hL : LPCont v.lp) (hL' : LPFits v.lp) (hr : v.ref = D.refOwn v.lp) {κ : ℕ} {ε : ℝ}
     (hε : 0 < ε) (hM : v.steer = D.unprevented κ ε) (hm : v.cap = v.steer)
     (hh : v.harm = D.harmLeast ∨ v.harm = D.harmGiven) (hk : k.Ok) :

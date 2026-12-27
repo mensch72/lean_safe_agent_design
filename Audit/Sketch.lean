@@ -440,6 +440,7 @@ import Trial.Power.BirthsWhole
 import Trial.Power.BirthsWholeAxioms
 import Trial.Power.BirthsWholeLists
 import Trial.Power.BirthsWholeTable
+import Trial.Power.CertEquivClosed
 import Trial.Power.CertEquivConsistent
 import Trial.Power.CertEquivRule
 import Trial.Power.CompoundCut
@@ -475,6 +476,7 @@ import Trial.Power.CountSMReadings
 import Trial.Power.CountSMUnique
 import Trial.Power.Data
 import Trial.Power.DecisionFormsClosed
+import Trial.Power.DecisionNamesForms
 import Trial.Power.DecisionVerdictsTwo
 import Trial.Power.Embedding
 import Trial.Power.EmbeddingOcc

@@ -338,7 +338,7 @@ theorem CountsOn.of_noHand (h : N.NoHand F) (hm : ∀ s ∈ F, N.Moves s → (N.
 
 * `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
   the models, the states of each model (implicit)
-* `[Fintype H]`, `[Finite Ar]`: `H` is finite; `Ar` is finite
+* `[Fintype H]`: `H` is finite
 * `N`: the open hierarchy of models (implicit)
 * `F`: a finite set of situations (implicit)
 * `h0`, `h1`, `h2`: `0 ≤ β ≤ η` and `0 < η`;
@@ -353,7 +353,7 @@ and if, as for `steady_exists`,
 
 The result is that there is a consistent policy with its numbers, and that every other one gives the
 same laws on the set. -/
-theorem steady_exactly_one [Fintype H] [Finite Ar] (hH : N.base.HandLaw) (hS : N.Sound)
+theorem steady_exactly_one [Fintype H] (hH : N.base.HandLaw) (hS : N.Sound)
     (hF : N.StaysIn F) (h0 : 0 ≤ N.par.β) (h1 : N.par.β ≤ N.par.η) (h2 : 0 < N.par.η)
     (hT : N.SameTime F) (hN : N.NoHand F)
     (hm : ∀ s ∈ F, N.Moves s → (N.base.menuAt s).Nonempty)

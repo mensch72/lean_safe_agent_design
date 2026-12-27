@@ -101,7 +101,7 @@ main library `SafeAgents` with the modules of the two copied libraries that it i
 fetches the library GameTheory (`elazarg/GameTheory`, pinned at its release tag `v4.36.0`); only the
 trial bridge `Trial/GameTheoryBridge.lean` imports it, and the default build compiles nothing of it.
 GameTheory brings the package `fixed-point-theorems` (MIT licence), from which
-`SafeAgents/Rules/ProposalBrouwer.lean` takes Brouwer's fixed-point theorem.
+`SafeAgents/Rules/FixedPoint.lean` takes Brouwer's fixed-point theorem.
 
 ## Layout
 

@@ -163,7 +163,6 @@ there with the same later choices, the one with the greatest `L(s)`, and among t
   principal may have, the names of the models, the states of each model (implicit)
 * `D`: the data (implicit)
 * `[DecidableEq (Sit ι St)]`: situations can be compared
-* `[Finite Ar]`: finitely many actions of the robot
 * `[Fintype H]`, `[Nonempty H]`: finitely many humans, at least one
 * `hD`: the laws of the data
 * `hS`: the signs of the data of the metric
@@ -174,7 +173,7 @@ there with the same later choices, the one with the greatest `L(s)`, and among t
 * `ρ`: the contribution to harm of each action in each situation, for example that of `harmWorst`
 
 The result is such a policy, and every other one agrees with it wherever the robot chooses. -/
-theorem own_const_picked [DecidableEq (Sit ι St)] [Finite Ar] [Fintype H] [Nonempty H] (hD : D.Ok)
+theorem own_const_picked [DecidableEq (Sit ι St)] [Fintype H] [Nonempty H] (hD : D.Ok)
     (hS : D.hier.Sound) (b : Strengths) (hb : Continuous b.power) (κ : ℕ) {ε : ℝ} (hε : 0 < ε)
     (ρ : Sit ι St → Ar → ℝ) :
     ∃ p, (D.theRule b κ ε (fun _ => ρ) D.hier.L (D.unprevented κ ε)).Picked

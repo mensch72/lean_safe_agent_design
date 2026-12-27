@@ -7,9 +7,9 @@ A robot chooses in infinitely many situations, from a finite menu in each. A rul
 each menu, and it may read the whole behaviour. Which behaviours does the rule give back?
 
 * **`fits_on_all`**: there is one, if what the rule gives depends continuously on the behaviour. For
-  finitely many situations, with the rest fixed, this is Brouwer's theorem. The behaviours that fit
-  in a finite set of situations form a closed set, which shrinks as the set grows; since the
-  behaviours form a compact space, some behaviour lies in all of them.
+  finitely many situations, with the rest fixed, this is Brouwer's theorem (`fixed_behaviour`). The
+  behaviours that fit in a finite set of situations form a closed set, which shrinks as the set
+  grows; since the behaviours form a compact space, some behaviour lies in all of them.
 * **`fits_limit`**: every limit of behaviours that fit in more and more situations fits in all.
 
 Continuity is meant for the product topology: two behaviours are close if they are close in finitely
@@ -53,7 +53,6 @@ theorem lawsOn_nonempty {t : Finset A} (h : t.Nonempty) : (lawsOn t.toList).None
 
 /-- **A continuous rule on infinitely many menus has a behaviour that fits.**
 
-* `[Finite A]`: there are finitely many actions
 * `S`, `A`: the situations, maybe infinitely many, and the actions (implicit)
 * `menu`, `hm`: the menus, and that they are not empty (the first implicit)
 * `rule`, `h1`: for each behaviour what the rule gives for it, a law on each menu (the first
@@ -61,11 +60,10 @@ theorem lawsOn_nonempty {t : Finset A} (h : t.Nonempty) : (lawsOn t.toList).None
 * `h2`: this law depends continuously on the behaviour, in the product topology
 
 The result is a behaviour that the rule gives back, in all situations. -/
-theorem fits_on_all [Finite A] {menu : S → Finset A} (hm : ∀ s, (menu s).Nonempty)
+theorem fits_on_all {menu : S → Finset A} (hm : ∀ s, (menu s).Nonempty)
     {rule : ↥(allLaws menu) → S → A → ℝ} (h1 : ∀ p s, rule p s ∈ lawsOn (menu s).toList)
     (h2 : ∀ s a, Continuous fun p => rule p s a) : ∃ p : ↥(allLaws menu), rule p = p.1 := by
   classical
-  cases nonempty_fintype A
   have : CompactSpace ↥(allLaws menu) :=
     isCompact_iff_compactSpace.1 (isCompact_univ_pi fun s => isCompact_lawsOn _)
   choose p₀ hp₀ using fun s => lawsOn_nonempty (hm s)
@@ -85,9 +83,10 @@ theorem fits_on_all [Finite A] {menu : S → Finset A} (hm : ∀ s, (menu s).Non
         exact (continuous_apply _).comp continuous_subtype_val
       · simp only [h, dite_false]
         exact continuous_const) _
-    obtain ⟨x, hx⟩ := brouwer_fixed_point K (convex_pi fun i _ => convex_lawsOn _)
+    obtain ⟨x, hx⟩ := fixed_behaviour (convex_pi fun i _ => convex_lawsOn _)
       (isCompact_univ_pi fun i => isCompact_lawsOn _)
-      ⟨fun i : {s // s ∈ F} => p₀ i.1, fun i _ => hp₀ i.1⟩
+      ⟨fun i : {s // s ∈ F} => p₀ i.1, fun i _ => hp₀ i.1⟩ (l := fun i => (menu i.1).toList)
+      (fun p hp i a ha => (hp i (Set.mem_univ _)).2.1 a ha)
       ⟨fun x => ⟨fun i : {s // s ∈ F} => rule (ext x) i.1, fun i _ => h1 _ _⟩, Continuous.subtype_mk
         (continuous_pi fun i : {s // s ∈ F} => continuous_pi fun a => (h2 i.1 a).comp hext) _⟩
     refine ⟨ext x, fun s hs => ?_⟩

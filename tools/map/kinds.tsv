@@ -498,6 +498,7 @@ Trial/Power/BirthsWhole	version		metrics that may look at the whole life; the ax
 Trial/Power/BirthsWholeAxioms	verdicts		each axiom as a condition on the weights of whole lives
 Trial/Power/BirthsWholeLists	version		the lists for the three rules, for whole lives
 Trial/Power/BirthsWholeTable	verdicts		eight rules on who is counted; no axiom of the lists can be left out
+Trial/Power/CertEquivClosed	version		the rules on laws of long-term power, if actions may have probability 0
 Trial/Power/CertEquivConsistent	version
 Trial/Power/CertEquivRule	version
 Trial/Power/CompoundCut	verdicts
@@ -533,6 +534,7 @@ Trial/Power/CountSMReadings	verdicts
 Trial/Power/CountSMUnique	version
 Trial/Power/Data	tools		Levels/Entity uses its helpers on policies
 Trial/Power/DecisionFormsClosed	version		the characterisations of DecisionFormsCost without positive probabilities
+Trial/Power/DecisionNamesForms	version		the characterisations of decision rules without the axiom on names, which follows
 Trial/Power/DecisionVerdictsTwo	needed		DecisionForms and DecisionFormsCost need at least three actions
 Trial/Power/Embedding	link
 Trial/Power/EmbeddingOcc	link		over any ordered field; SafeAgents/Power/EmbeddingOcc.lean has the real numbers

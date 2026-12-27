@@ -18,6 +18,7 @@ import SafeAgents.Rules.ConstrainedVerdictsYes
 import SafeAgents.Rules.EndlessRule
 import SafeAgents.Rules.EndlessRuleCont
 import SafeAgents.Rules.EndlessRuleExists
+import SafeAgents.Rules.FixedPoint
 import SafeAgents.Rules.HierBack
 import SafeAgents.Rules.HierDegree
 import SafeAgents.Rules.HierOwn

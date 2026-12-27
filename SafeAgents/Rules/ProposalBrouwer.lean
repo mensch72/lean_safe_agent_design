@@ -1,4 +1,4 @@
-import FixedPointTheorems.brouwer
+import SafeAgents.Rules.FixedPoint
 import SafeAgents.Rules.ProposalCont
 
 /-!
@@ -10,43 +10,23 @@ and the argument with one number of `SafeAgents/Rules/ProposalExists.lean` does 
 Brouwer's fixed-point theorem does: the behaviours form a compact convex set, the scores are
 continuous in the behaviour, and the rule sends every behaviour to a behaviour.
 
-**`obeys_exists`**: with finitely many states and robot actions, every version that is continuous in
-the behaviour has a behaviour that follows the rule. **`own_obeys_exists`** says this for the
+**`obeys_exists`**: with finitely many states, every version that is continuous in the behaviour has
+a behaviour that follows the rule. **`own_obeys_exists`** says this for the
 proposed formula with the project's measures. The theorem also covers references that read a fixed
 start state (`refOwn_cont`). It says nothing on uniqueness. **`obeys_exists_in`** finds a solution
 in a given set of behaviours that the rule does not leave; `Trial/Rules/ProposalExampleTwo.lean`
 uses it to find two solutions of the proposed formula in one example.
-
-Mathlib has no Brouwer theorem. This file is the only one that imports the package
-`fixed-point-theorems`, which `lake-manifest.json` lists (it is inherited from GameTheory).
-`Trial/Rules/ProposalExampleTwo.lean` and `SafeAgents/Rules/EndlessRuleExists.lean` import this one.
 -/
 
 namespace SafeAgents.Constrained
 
 variable {n : ℕ} {St Ar Ah Γ Θ A : Type}
 
-/-- The laws on a menu form a convex set.
-
-* `A`: the actions
-* `l`: the menu
-
-The result is the convexity of `lawsOn l`. -/
-theorem convex_lawsOn (l : List A) : Convex ℝ (lawsOn l) := by
-  rintro p ⟨p1, p2, p3⟩ q ⟨q1, q2, q3⟩ x y hx hy hxy
-  refine ⟨fun a => add_nonneg (mul_nonneg hx (p1 a)) (mul_nonneg hy (q1 a)), fun a ha => ?_, ?_⟩
-  · show x * p a + y * q a = 0
-    rw [p2 a ha, q2 a ha, mul_zero, mul_zero, add_zero]
-  · show (l.map fun a => x * p a + y * q a).sum = 1
-    rw [List.sum_map_add, List.sum_map_mul_left, List.sum_map_mul_left]
-    show x * (l.map p).sum + y * (l.map q).sum = 1
-    rw [p3, q3, mul_one, mul_one, hxy]
-
 /-- **Some behaviour in a given set follows the proposed rule**, if the rule never leads out of the
 set. So one can look for several solutions, one in each of several sets.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: as in `Proposal`
-* `[Finite St]`, `[Finite Ar]`: finitely many states and robot actions
+* `[Finite St]`: finitely many states
 * `D`, `hD`: the data and their laws
 * `b`, `hb`: how strongly each part counts; the strength of the restraint of power depends
   continuously on the reference
@@ -58,7 +38,7 @@ set. So one can look for several solutions, one in each of several sets.
   gives for these scores are a behaviour in the set again
 
 The result is a behaviour in the set that follows the rule. -/
-theorem obeys_exists_in [Finite St] [Finite Ar] {D : Proposal n St Ar Ah Γ Θ} (hD : D.Ok)
+theorem obeys_exists_in [Finite St] {D : Proposal n St Ar Ah Γ Θ} (hD : D.Ok)
     {b : Strengths} (hb : Continuous b.power) {v : Versions St Ar} (hv : v.ContIn D)
     {C : Set (St → Ar → ℝ)} (hC : Convex ℝ C) (hC' : IsClosed C) {p₀ : St → Ar → ℝ} (h₀ : p₀ ∈ C)
     (h₀' : ∀ s, D.model.terminal s = false → p₀ s ∈ lawsOn (D.model.robotMenu s))
@@ -67,74 +47,48 @@ theorem obeys_exists_in [Finite St] [Finite Ar] {D : Proposal n St Ar Ah Γ Θ} 
         p' s a = Real.exp (D.score b v (D.policy p) s a) / ((D.model.robotMenu s).map fun c =>
           Real.exp (D.score b v (D.policy p) s c)).sum) → p' ∈ C) :
     ∃ p ∈ C, D.Obeys b v p := by
-  cases nonempty_fintype St
-  cases nonempty_fintype Ar
-  -- the behaviours, with the value 0 at terminal states
-  let K : St → Set (Ar → ℝ) := fun s =>
-    if D.model.terminal s then {fun _ => 0} else lawsOn (D.model.robotMenu s)
-  have hK : ∀ s, D.model.terminal s = false → K s = lawsOn (D.model.robotMenu s) := fun s hs => by
-    simp [K, hs]
-  let S : Set (St → Ar → ℝ) := Set.pi Set.univ K
-  have hconv : Convex ℝ S := convex_pi fun s _ => by
-    by_cases h : D.model.terminal s = true
-    · simp only [K, h, ite_true]
-      exact convex_singleton _
-    · simp only [K, h]
-      exact convex_lawsOn _
-  have hcomp : IsCompact S := isCompact_univ_pi fun s => by
-    by_cases h : D.model.terminal s = true
-    · simp only [K, h, ite_true]
-      exact isCompact_singleton
-    · simp only [K, h]
-      exact isCompact_lawsOn _
+  let c : St → Prop := fun s => D.model.terminal s = false
+  have hl : ∀ p ∈ behaviours c D.model.robotMenu, ∀ s, D.model.terminal s = false →
+      p s ∈ lawsOn (D.model.robotMenu s) := fun p hp s hs => (hp s).1 hs
   -- the rule as a map on behaviours
-  let F : (St → Ar → ℝ) → St → Ar → ℝ := fun p s => if D.model.terminal s then fun _ => 0 else
-    fun a => (boltz (D.model.robotMenu s) (D.score b v (D.policy p) s)).toFinsupp a
-  have hF : ∀ p, F p ∈ S := fun p s _ => by
-    by_cases h : D.model.terminal s = true
-    · simp only [K, F, h, ite_true]
-      exact Set.mem_singleton _
-    · have hs : D.model.terminal s = false := Bool.eq_false_iff.2 h
-      simp only [K, F, h]
-      exact boltz_mem (hD.wf.form.robotMenu_ok s hs).1 (hD.wf.form.robotMenu_ok s hs).2 _
+  let F : (St → Ar → ℝ) → St → Ar → ℝ := fun p s => if D.model.terminal s = false then
+    (boltz (D.model.robotMenu s) (D.score b v (D.policy p) s)).toFinsupp else 0
+  have hFs : ∀ p s, D.model.terminal s = false →
+      F p s = (boltz (D.model.robotMenu s) (D.score b v (D.policy p) s)).toFinsupp :=
+    fun p s hs => ite_eq_left hs
+  have hF : ∀ p, F p ∈ behaviours c D.model.robotMenu := fun p s => ⟨fun hs => by
+    rw [hFs p s hs]
+    exact boltz_mem (hD.wf.form.robotMenu_ok s hs).1 (hD.wf.form.robotMenu_ok s hs).2 _,
+    fun hs => ite_eq_right hs⟩
   have hFe : ∀ p s, D.model.terminal s = false → ∀ a ∈ D.model.robotMenu s,
       F p s a = Real.exp (D.score b v (D.policy p) s a) / ((D.model.robotMenu s).map fun c =>
         Real.exp (D.score b v (D.policy p) s c)).sum := fun p s hs a ha => by
-    have e : F p s a =
-        (boltz (D.model.robotMenu s) (D.score b v (D.policy p) s)).toFinsupp a := by
-      simp [F, hs]
-    rw [e, boltz_apply (hD.wf.form.robotMenu_ok s hs).2 _ ha]
-  have hS : ∀ p ∈ S, ∀ s, D.model.terminal s = false → p s ∈ lawsOn (D.model.robotMenu s) :=
-    fun p hp s hs => hK s hs ▸ hp s (Set.mem_univ _)
-  have hFC : ∀ p ∈ C, (∀ s, D.model.terminal s = false → p s ∈ lawsOn (D.model.robotMenu s)) →
-      F p ∈ S ∩ C := fun p hp hl => ⟨hF p, h p hp hl _ (hFe p)⟩
-  have hcont : Continuous fun p : ↥(S ∩ C) => F p.1 := by
+    rw [hFs p s hs, boltz_apply (hD.wf.form.robotMenu_ok s hs).2 _ ha]
+  have hcont : Continuous fun p : ↥(behaviours c D.model.robotMenu ∩ C) => F p.1 := by
     refine continuous_pi fun s => ?_
-    by_cases h : D.model.terminal s = true
-    · simp only [F, h, ite_true]
-      exact continuous_const
-    · have hs : D.model.terminal s = false := Bool.eq_false_iff.2 h
-      simp only [F, h]
-      refine continuous_pi fun a => continuous_boltz (hD.wf.form.robotMenu_ok s hs).1
-        (hD.wf.form.robotMenu_ok s hs).2 (fun c _ => Proposal.score_cont hD hb hv hs c
-          (fun p : ↥(S ∩ C) => p.1) (fun p s' hs' => hS p.1 p.2.1 s' hs') fun s' c => ?_) a
-      exact (continuous_apply c).comp ((continuous_apply s').comp continuous_subtype_val)
-  obtain ⟨p, hp⟩ := brouwer_fixed_point (S ∩ C) (hconv.inter hC) (hcomp.inter_right hC')
-    ⟨F p₀, hFC p₀ h₀ h₀'⟩ ⟨fun p => ⟨F p.1, hFC p.1 p.2.2 (hS p.1 p.2.1)⟩, hcont.subtype_mk _⟩
-  have hp' : F p.1 = p.1 := congrArg Subtype.val hp
-  exact ⟨p.1, p.2.2, fun s hs => ⟨hS p.1 p.2.1 s hs, fun a ha =>
-    (congrFun (congrFun hp' s) a).symm.trans (hFe p.1 s hs a ha)⟩⟩
+    by_cases hs : D.model.terminal s = false
+    · refine (continuous_pi fun a => continuous_boltz (hD.wf.form.robotMenu_ok s hs).1
+        (hD.wf.form.robotMenu_ok s hs).2 (fun a _ => Proposal.score_cont hD hb hv hs a
+          (fun p : ↥(behaviours c D.model.robotMenu ∩ C) => p.1) (fun p => hl p.1 p.2.1)
+          fun s' a => ?_) a).congr fun p => (hFs p.1 s hs).symm
+      exact (continuous_apply a).comp ((continuous_apply s').comp continuous_subtype_val)
+    · exact continuous_const.congr fun p => (ite_eq_right hs).symm
+  obtain ⟨p, hp⟩ := fixed_in_behaviours hC hC'
+    (fun p => ⟨hF p.1, h p.1 p.2.2 (hl p.1 p.2.1) _ (hFe p.1)⟩) hcont
+    ⟨hF p₀, h p₀ h₀ h₀' _ (hFe p₀)⟩
+  exact ⟨p.1, p.2.2, fun s hs => ⟨hl p.1 p.2.1 s hs, fun a ha =>
+    (congrFun (congrFun hp s) a).symm.trans (hFe p.1 s hs a ha)⟩⟩
 
 /-- **Some behaviour follows the proposed rule**, for every version that is continuous in the
-behaviour, in a model with finitely many states and robot actions.
+behaviour, in a model with finitely many states.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: as in `Proposal`
-* `[Finite St]`, `[Finite Ar]`: finitely many states and robot actions
+* `[Finite St]`: finitely many states
 * `D`, `hD`: the data and their laws
 * `b`, `hb`, `v`, `hv`: as in `obeys_exists_in`
 
 The result is a behaviour that follows the rule. -/
-theorem obeys_exists [Finite St] [Finite Ar] {D : Proposal n St Ar Ah Γ Θ} (hD : D.Ok)
+theorem obeys_exists [Finite St] {D : Proposal n St Ar Ah Γ Θ} (hD : D.Ok)
     {b : Strengths} (hb : Continuous b.power) {v : Versions St Ar} (hv : v.ContIn D) :
     ∃ p, D.Obeys b v p := by
   obtain ⟨p, -, hp⟩ := obeys_exists_in hD hb hv (C := Set.univ) convex_univ isClosed_univ
@@ -147,7 +101,7 @@ theorem obeys_exists [Finite St] [Finite Ar] {D : Proposal n St Ar Ah Γ Θ} (hD
 paper's metric with `ρ = 1`, what the overseer cannot prevent is the deficit, the references are the
 robot's own values `L(s)` and `M(s)`, and the contribution to harm is one of the two readings.
 
-* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `[Finite St]`, `[Finite Ar]`: as in `obeys_exists`
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`, `[Finite St]`: as in `obeys_exists`
 * `D`, `hD`: the data and their laws
 * `γh`, `ζ`, `ξ`, `γr`, `η`, `hγh`, `hζ`, `hγ`: the parameters of the paper's metric, with
   `0 ≤ γh`, `0 < ζ` and `0 ≤ γr`
@@ -156,7 +110,7 @@ robot's own values `L(s)` and `M(s)`, and the contribution to harm is one of the
 * `ρ`, `hρ`: the contribution to harm, one of the two readings
 
 The result is a behaviour that follows the rule. -/
-theorem own_obeys_exists [Finite St] [Finite Ar] {D : Proposal n St Ar Ah Γ Θ} (hD : D.Ok)
+theorem own_obeys_exists [Finite St] {D : Proposal n St Ar Ah Γ Θ} (hD : D.Ok)
     {γh ζ : ℝ} (hγh : 0 ≤ γh) (hζ : 0 < ζ) (ξ : ℝ) {γr : ℝ} (hγ : 0 ≤ γr) (η : ℝ) (κ : ℕ) {ε : ℝ}
     (hε : 0 < ε) (α bG bL bS bR : ℝ) {ρ : (St → FinDist ℝ Ar) → St → Ar → ℝ}
     (hρ : ρ = D.harmLeast ∨ ρ = D.harmGiven) :

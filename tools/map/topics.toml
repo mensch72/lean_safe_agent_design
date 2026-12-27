@@ -207,7 +207,7 @@ ask = "Which axioms leave a soft rule with penalties for a decline of long-term 
 main = ["SafeAgents.Constrained.severalForm_iff_unique"]
 also = ["SafeAgents.bestClass_iff", "SafeAgents.shareForm_iff", "SafeAgents.Constrained.signForm_iff_unique"]
 order = "`ConstrainedFamily` (what is read at one state), `SeveralForm` (several constraints at once), `SeveralFormIff` (the theorem); `PlayBounds` goes from one choice to a whole play."
-modules = ["Rules/LinearOn", "Rules/PlayBounds", "Rules/Several*", "Rules/Constrained(Axioms|Facts|Family|Form*|Guarantee|Numbers|Priority|Shape)", "Rules/VersionsLuce*", "Rules/VersionsThreshold", "Rules/VersionsCopies*", "Rules/VersionsSigns*"]
+modules = ["Rules/LinearOn", "Rules/FixedPoint", "Rules/PlayBounds", "Rules/Several*", "Rules/Constrained(Axioms|Facts|Family|Form*|Guarantee|Numbers|Priority|Shape)", "Rules/VersionsLuce*", "Rules/VersionsThreshold", "Rules/VersionsCopies*", "Rules/VersionsSigns*"]
 
 [[topic]]
 part = "Rules of the robot"

@@ -121,7 +121,7 @@ references.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
   humans' actions, the goals of the humans, the types that the principal may have (implicit)
-* `[Finite St]`, `[Finite Ar]`: `St` is finite; `Ar` is finite
+* `[Finite St]`: `St` is finite
 * `D`: the data of the rule (implicit)
 * `v`: the versions: reference, level and contribution to harm (implicit)
 * `b`: the strengths (implicit)
@@ -134,7 +134,7 @@ references.
 * `hh`: the contribution to harm does not depend on the policy
 
 The result is a behaviour. -/
-theorem own_const_exists [Finite St] [Finite Ar] (hD : D.Ok) (hb : Continuous b.power)
+theorem own_const_exists [Finite St] (hD : D.Ok) (hb : Continuous b.power)
     (hL : LPCont v.lp) (hr : v.ref = D.refOwn v.lp) {κ : ℕ} {ε : ℝ} (hε : 0 < ε)
     (hM : v.steer = D.unprevented κ ε) (hm : v.cap = v.steer)
     (hh : ∀ π π', v.harm π = v.harm π') : ∃ p, D.Obeys b v p :=
@@ -145,7 +145,7 @@ values.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
   humans' actions, the goals of the humans, the types that the principal may have (implicit)
-* `[Finite St]`, `[Finite Ar]`: `St` is finite; `Ar` is finite
+* `[Finite St]`: `St` is finite
 * `D`: the data of the rule (implicit)
 * `v`: the versions: reference, level and contribution to harm (implicit)
 * `b`: the strengths (implicit)
@@ -160,7 +160,7 @@ values.
 
 The result is a behaviour that follows the rule and is picked, and every other one agrees with it at
 every state before the end. -/
-theorem own_const_exactly_one [Finite St] [Finite Ar] (hD : D.Ok) (hb : Continuous b.power)
+theorem own_const_exactly_one [Finite St] (hD : D.Ok) (hb : Continuous b.power)
     (hL : LPCont v.lp) (hL' : LPFits v.lp) (hr : v.ref = D.refOwn v.lp) {κ : ℕ} {ε : ℝ}
     (hε : 0 < ε) (hM : v.steer = D.unprevented κ ε) (hm : v.cap = v.steer)
     (hh : ∀ π π', v.harm π = v.harm π') {k : Pick} (hk : k.Ok) :

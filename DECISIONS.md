@@ -5237,27 +5237,13 @@ Read as follows. A list of tasks that is done is no reason to stop: the session 
 next useful work itself, in the order of `plan.md`, `HANDOVER.md` and the open points of the notes.
 A question to the user does not stop the work either, as long as something else can be done.
 
-**The trial layer sorted by kind; files without content of their own deleted (batch 74, 26 December
-2026).** Each of the trial modules that no main theorem needs has a kind in `tools/map/kinds.tsv`:
-another version side by side with others, a link between two notions, verdicts on axioms, a proof
-that an axiom is needed or that a claim fails, an example, tools for other files, covered by another
-theorem, outdated, loose. The map shows it. Fourteen files are deleted: five that held no
-declaration any more, three with type checks only, and six whose theorems are special cases of
-theorems elsewhere (`Trial/REGISTER.md` names them). A covered file stays if another file uses its
-definitions (`Power/PolicyModelCommit`, `Power/LPBellman`) or if it holds an example of its own
-(`Parallel/UnitDiscount`). A module is named in a comment by its path of today; where something was
-moved from is told by the history of the repository only.
+### Ruling 125. Resume automatically when a five-hour limit lifts
 
-**The trial layer sorted by kind; files without content of their own deleted (batch 74, 26 December
-2026).** Each of the trial modules that no main theorem needs has a kind in `tools/map/kinds.tsv`:
-another version side by side with others, a link between two notions, verdicts on axioms, a proof
-that an axiom is needed or that a claim fails, an example, tools for other files, covered by another
-theorem, outdated, loose. The map shows it. Fourteen files are deleted: five that held no
-declaration any more, three with type checks only, and six whose theorems are special cases of
-theorems elsewhere (`Trial/REGISTER.md` names them). A covered file stays if another file uses its
-definitions (`Power/PolicyModelCommit`, `Power/LPBellman`) or if it holds an example of its own
-(`Parallel/UnitDiscount`). A module is named in a comment by its path of today; where something was
-moved from is told by the history of the repository only.
+The user, 27 December 2026: "when a 5-hour limit lifts, always resume automatically (set a
+trigger!)". Applied the same day: a scheduled task wakes the working session every hour at minute 13
+("Safe agents: resume after a five-hour limit"). It does not have to be renewed, so it also works
+after a limit that came without warning. The session switches it off when 95 % of the week are used
+(ruling 124).
 
 **The trial layer sorted by kind; files without content of their own deleted (batch 74, 26 December
 2026).** Each of the trial modules that no main theorem needs has a kind in `tools/map/kinds.tsv`:

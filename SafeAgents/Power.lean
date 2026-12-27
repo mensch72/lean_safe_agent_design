@@ -263,6 +263,7 @@ import SafeAgents.Power.DecisionAxioms
 import SafeAgents.Power.DecisionForms
 import SafeAgents.Power.DecisionFormsCost
 import SafeAgents.Power.DecisionFormsLaw
+import SafeAgents.Power.DecisionNames
 import SafeAgents.Power.DecisionVerdicts
 import SafeAgents.Power.DecisionVerdictsLaw
 import SafeAgents.Power.EndlessAxioms

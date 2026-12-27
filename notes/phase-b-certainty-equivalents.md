@@ -46,6 +46,10 @@ equivalent of the law of `L` at its successors (`AxiomD1Cert`), and (D2) to (D6)
 - `certRule_iff`: for at least three actions these axioms hold exactly for the rules
   `certRule lam β`, `π(a) ∝ 2^(β m_λ(a))`, with `β ≥ 0`. For `λ ≠ 0` this is
   `(E 2^(−λL))^(−β/λ)`, for `λ = 0` it is `2^(β E L)`.
+- *Added on 27 December 2026:* (D2) follows from (D4) and (D6) here too, so four axioms at sure
+  values are enough (`certRule_iff_four`, `Trial/Power/DecisionNamesForms.lean`). None of the four
+  follows from the others and (D2), for rules that read each law through a certainty equivalent
+  (`certRule_independent`).
 - `sureForm_iff`: at sure values, `π(a) ∝ 2^(β L_a)`.
 - `certRule_unique`: `β` is determined by the rule, and `λ` too unless `β = 0`.
 
@@ -94,6 +98,12 @@ axioms of consistency, each separate from the others:
 | (D2) (D4) (D5′) (D6) | exponential rules, `β ≥ 0`, and the least cost | `expForm_closed_iff` |
 | (D2) (D4) (D5) (D5′) (D6) | the uniform rule and the least cost | `uniformForm_closed_iff` |
 
+*Added on 27 December 2026:* (D2) can be left out in the first two rows
+(`powerForm_closed_iff_three`, `expForm_closed_iff_three`). The same holds on laws of `L`: a rule
+that reads each law through a certainty equivalent and meets (D4), a common shift and (D6) at sure
+values is `∝ 2^(β m_λ)` with some `β ≥ 0`, or it takes an action with the greatest `m_λ`, with equal
+chances among the best ones (`certRule_closed_iff`, `Trial/Power/CertEquivClosed.lean`).
+
 "The least cost" is the least cost with uniform ties, `β = ∞`. It is the limit of the power laws for
 `β → ∞` at every menu (`tendsto_powerLaw_leastRule`).
 
@@ -101,8 +111,6 @@ axioms of consistency, each separate from the others:
 
 - With a weak (M2) the best and the worst value of `L` should join the family as `λ = −∞` and
   `λ = ∞`, and nothing else `[a sketch]`.
-- The version of Section 5 for rules on laws of `L`: the highest certainty equivalent with uniform
-  ties `[open in Lean]`.
 - (M5), (M6) and (D8) are stated for `ρ = 1`. For `ρ ≠ 1` the present term stands inside the power,
   `W(s) = E (c(s) + γ Z)^ρ` with the trajectory count `Z` from the successor on, and `L(s)` is no
   function of the law of `L` at the successors `[a sketch]`; `certEquiv_metric_iff` does not need

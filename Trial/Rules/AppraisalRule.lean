@@ -75,7 +75,6 @@ robot's own values as references, if a rule picks one of the solutions.
 * `b`: the strengths of the rule (implicit)
 * `v`: the versions of the rule (implicit)
 * `[Finite St]`: finitely many states
-* `[Finite Ar]`: finitely many actions
 * `hD`: the laws of the data
 * `hb`: the strength for power is continuous
 * `hL`: the metric of long-term power is continuous in the policy (`LPCont`)
@@ -92,7 +91,7 @@ robot's own values as references, if a rule picks one of the solutions.
 * `hk`: the laws of this way (`Pick.Ok`)
 
 The result is this behaviour, and that every other one is the same at the states before the end. -/
-theorem charge_own_exactly_one [Finite St] [Finite Ar] (hD : D.Ok) (hb : Continuous b.power)
+theorem charge_own_exactly_one [Finite St] (hD : D.Ok) (hb : Continuous b.power)
     (hL : LPCont v.lp) (hL' : LPFits v.lp) (hr : v.ref = D.refOwn v.lp) {κ : ℕ} {ε : ℝ}
     (hε : 0 < ε) (hM : v.steer = D.unprevented κ ε) (hm : v.cap = v.steer) {l : Damages St}
     (hh : v.harm = fun _ => O.charge l) {k : Pick} (hk : k.Ok) :

@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 21:28 UTC)
+## Resume here (27 December 2026, 21:58 UTC)
 
-- **State.** `main` is at merge batch 112 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 113 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,27 +16,28 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 113 (see "Next"). Since 27 December, 20:12 UTC, the session that had made the
-  merge of 19 December goes on, on a machine and an account of its own and without agents. It works
-  in one checkout, makes one gate per batch there, and pushes to `main` only. The merge batches 1 to
-  112 are on `main`, with the generated files of batch 112. Files that have not passed the gate yet
-  are kept in the private folder `drafts/merge-tools/b113/`. The paper draft (private folder
-  `drafts/paper-power/`, 130 pages) is in step with `main` and has no mark "by hand" any more. The
-  weekly limit of this account stood at 6 % at 21:24 UTC, 27 December, and is reset on 1 January,
-  10:00 UTC. The user, 27 December: "do it economically! keep pushing regularly, and stop when
-  reaching 95% of the weekly usage limit.", and "before the 95% limit, only stop when you have a
-  blocker that only i can resolve and nothing else can be done instead." (ruling 124).
-- **Next, in this order.** (1) Batch 113, files in `drafts/merge-tools/b113/`: fixed points of rules
-  on menus for finitely many actions on each menu, not in all (new file
-  `SafeAgents/Rules/FixedPoint.lean`; then `[Finite Ar]` goes in `ProposalBrouwer`, `StepRule`,
-  `EndlessRuleExists` and what follows from them); that names do not matter follows from the other
-  axioms on a choice for all three forms (`names_of_same` for data in a set, then the forms of
-  `notes/phase-b-decision-rules.md` and the theorem on soft rules of the paper with one demand
-  less); the four marks "by hand" in `notes/constrained-rules.md`. (2) The generated files
-  (`tools/browser/build.py`, `tools/map/map.py`). (3) Open points of the notes:
-  `notes/proposed-rule.md` Section 10, `notes/weighted-metric.md` Section 8, `notes/goal-free.md`
-  Section 18. (4) The reference site for the user (state of batch 88) can be brought up to date.
-  When this list is done, the session looks for the next useful work itself (ruling 124).
+- **Running**: the generated files after batch 113, then batch 114 (see "Next"). Since 27 December,
+  20:12 UTC, the session that had made the merge of 19 December goes on, on a machine and an account
+  of its own and without agents. It works in one checkout, makes one gate per batch there, and
+  pushes to `main` only. The merge batches 1 to 113 are on `main`; the generated files are those of
+  batch 112. Files that have not passed the gate yet are kept in the private folder
+  `drafts/merge-tools/b114/`. The paper draft (private folder `drafts/paper-power/`) is in step with
+  `main` and has no mark "by hand" any more. The weekly limit of this account stood at 8 % at 21:51
+  UTC, 27 December, and is reset on 1 January, 10:00 UTC. The user, 27 December: "do it
+  economically! keep pushing regularly, and stop when reaching 95% of the weekly usage limit.",
+  "before the 95% limit, only stop when you have a blocker that only i can resolve and nothing else
+  can be done instead." (ruling 124), and "when a 5-hour limit lifts, always resume automatically
+  (set a trigger!)" (ruling 125).
+- **Next, in this order.** (1) Batch 114, files in `drafts/merge-tools/b114/`: certainty equivalents
+  if a better law need not have a higher one: exactly the least and the greatest value join the
+  family (`CertEquivLimits`, an open point of `notes/phase-b-certainty-equivalents.md`); then
+  further marks "by hand" and open points of the notes on rules and power
+  (`notes/power-axiomatics.md`, `notes/phase-b-*.md`, `notes/constrained-rules.md` "Not done yet").
+  (2) The generated files (`tools/browser/build.py`, `tools/map/map.py`). (3) Open points of the
+  notes: `notes/proposed-rule.md` Section 10, `notes/weighted-metric.md` Section 8,
+  `notes/goal-free.md` Section 18. (4) The reference site for the user (state of batch 88) can be
+  brought up to date. When this list is done, the session looks for the next useful work itself
+  (ruling 124).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -61,16 +62,19 @@ step, is in `HISTORY.md`.
   `limit: 100`; fields `unifiedWindows.five_hour` and `.seven_day`. At 95 % of the week nothing new
   is begun: what is finished is committed and pushed, and this file is made true. The user's
   instructions on resumption: "make sure to always automatically resume all sessions when the limit
-  resets!", "and keep autoresuming". This session sends itself one message for each window, three
-  minutes after the reset (the next one: 28 December, 01:13 UTC), and none after the 95 %. The three
-  scheduled tasks of wave 12 are switched off since 27 December, 13:59 UTC, but not deleted, because
-  each of them wakes a session that has stopped: the hourly "Wave 12 watchdog"
-  (`trig_015Bnc1RdwxrDKMjox8xkmjx`, minute 3) the former main session, two more the helper sessions
-  A and B. An agent whose context has grown beyond about 250 000 tokens is retired after its round,
-  and a fresh one continues from its report. The machine is stopped during a pause and started again
-  afterwards: files stay, processes are gone.
+  resets!", "and keep autoresuming", "when a 5-hour limit lifts, always resume automatically (set a
+  trigger!)" (ruling 125). A scheduled task wakes this session every hour at minute 13, since 27
+  December, 21:54 UTC ("Safe agents: resume after a five-hour limit",
+  `trig_01TvLHsH1b5ZxQPoZGtpZiZ6`): if work was cut off it goes on, if it is under way the message
+  needs no answer. At 95 % of the week the session switches it off (`update_trigger`, `enabled:
+  false`); after a new week begins it is switched on again. The three scheduled tasks of wave 12 are
+  switched off since 27 December, 13:59 UTC, but not deleted, because each of them wakes a session
+  that has stopped: the hourly "Wave 12 watchdog" (`trig_015Bnc1RdwxrDKMjox8xkmjx`, minute 3) the
+  former main session, two more the helper sessions A and B. An agent whose context has grown beyond
+  about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
+  machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 112 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 113 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -557,6 +561,22 @@ step, is in `HISTORY.md`.
   `notes/goal-free.md` and `notes/weighted-metric.md` have no mark "by hand" any more,
   `notes/proposed-rule.md` has one (that finitely many actions on each menu suffice), and the paper
   has none.
+- **Merge batch 113 (27 December, GATE-OK at 21:56 UTC): rules of choice need fewer axioms, and
+  fixed points on finite menus.** For rules on data of any type and at least three actions, that the
+  names of the actions do not matter (D2) follows from Luce's axiom and an axiom on order
+  (`SafeAgents/Power/DecisionNames.lean`: `names_of_same`, `names_of_order`, `names_of_strict`,
+  `luceForm_named`). So the characterisations of the power law, the exponential rule and the rules
+  on laws of long-term power hold without it, and the four axioms that are left are independent
+  (`Trial/Power/DecisionNamesForms.lean`: `powerForm_iff_four`, `certRule_iff_four`,
+  `certRule_independent`). If actions may have probability 0, the only further rule on laws takes a
+  greatest certainty equivalent, with equal chances (`Trial/Power/CertEquivClosed.lean`, an open
+  point of `notes/phase-b-certainty-equivalents.md`). Brouwer's theorem on menus is one file now
+  (`SafeAgents/Rules/FixedPoint.lean`); all theorems that used it ask for finitely many actions at
+  each state, no longer in all. New for the constrained rules: which axiom the rule with bent levels
+  breaks (`bentData_axioms`), a solution of the start version of the scale with the own reference
+  (`startScale_own_exists`), and that a decline down to the start value is no shortfall
+  (`startRef_no_shortfall`). `notes/constrained-rules.md`, `notes/phase-b-decision-rules.md` and
+  `notes/proposed-rule.md` have no mark "by hand" on a claim any more.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

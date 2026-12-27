@@ -11,12 +11,13 @@ of the equation.
 
 **`steady_exists`**: some policy is consistent, with the numbers of the metric that belong to it, if
 
-* the play stays in a finite set of situations (`OpenHier.StaysIn`), and the robot has finitely many
-  actions, and some action wherever it chooses,
+* the play stays in a finite set of situations (`OpenHier.StaysIn`), and the robot has some action
+  wherever it chooses,
 * time goes on (`OpenHier.TimeRuns`),
 * the weighted number of goals of each human is finite whatever the robot does.
 
-The proof is Brouwer's fixed-point theorem: the policies on the set form a compact convex set, and
+The proof is Brouwer's fixed-point theorem (`fixed_behaviour`, also for infinitely many actions of
+the robot, since each menu is finite): the policies on the set form a compact convex set, and
 the policy that the rule computes from the numbers of the metric depends continuously on the policy
 that the numbers are computed for (`SafeAgents/Rules/EndlessRuleCont.lean`).
 
@@ -118,7 +119,7 @@ theorem everywhere_of (x : {s // s ∈ F} → Ar → ℝ) {s : Sit ι St} (h : s
   the models, the states of each model (implicit)
 * `N`: the open hierarchy of models (implicit)
 * `F`: the set (implicit)
-* `[Fintype H]`, `[Finite Ar]`: finitely many humans and actions of the robot
+* `[Fintype H]`: finitely many humans
 * `hH`: hand-overs lower the rank
 * `hS`: the signs of the data
 * `hF`: the play stays in the finite set of situations
@@ -128,33 +129,18 @@ theorem everywhere_of (x : {s // s ∈ F} → Ar → ℝ) {s : Sit ι St} (h : s
 
 The result is a policy with the numbers of the metric that belong to it, such that the rule computed
 from these numbers is the policy. -/
-theorem steady_exists [Fintype H] [Finite Ar] (hH : N.base.HandLaw) (hS : N.Sound)
+theorem steady_exists [Fintype H] (hH : N.base.HandLaw) (hS : N.Sound)
     (hF : N.StaysIn F) (hT : N.TimeRuns F)
     (hm : ∀ s ∈ F, N.Moves s → (N.base.menuAt s).Nonempty)
     (hV : ∀ p, N.LawsIn F p → ∃ V, N.CountsOn F p V) :
     ∃ p V W, N.LawsIn F p ∧ N.Steady F p V W := by
   classical
-  cases nonempty_fintype Ar
   -- the policies on the set, with the value 0 where the robot does not choose
-  let K : {s // s ∈ F} → Set (Ar → ℝ) := fun i =>
-    if N.Moves i.1 then lawsOn (N.base.menuAt i.1).toList else {fun _ => 0}
-  let S : Set ({s // s ∈ F} → Ar → ℝ) := Set.pi Set.univ K
-  have hconv : Convex ℝ S := convex_pi fun i _ => by
-    by_cases h : N.Moves i.1
-    · simp only [K, h, ite_true]
-      exact convex_lawsOn _
-    · simp only [K, h, ite_false]
-      exact convex_singleton _
-  have hcomp : IsCompact S := isCompact_univ_pi fun i => by
-    by_cases h : N.Moves i.1
-    · simp only [K, h, ite_true]
-      exact isCompact_lawsOn _
-    · simp only [K, h, ite_false]
-      exact isCompact_singleton
+  let S : Set ({s // s ∈ F} → Ar → ℝ) :=
+    behaviours (fun i => N.Moves i.1) fun i => (N.base.menuAt i.1).toList
   have hlaws : ∀ x : ↥S, N.LawsIn F (everywhere F x.1) := fun x s hs hs' => by
-    have h := x.2 ⟨s, hs⟩ (Set.mem_univ _)
-    simp only [K, hs', ite_true] at h
-    rwa [everywhere_of x.1 hs]
+    rw [everywhere_of x.1 hs]
+    exact (x.2 ⟨s, hs⟩).1 hs'
   -- the numbers of the metric for each policy
   choose V hVx using fun x : ↥S => hV _ (hlaws x)
   choose W hWx using fun x : ↥S => lowsOn_exists hH hS hF hT (hlaws x) (V x)
@@ -166,28 +152,22 @@ theorem steady_exists [Fintype H] [Finite Ar] (hH : N.base.HandLaw) (hS : N.Soun
   -- the rule as a map on the policies
   let G : ↥S → {s // s ∈ F} → Ar → ℝ := fun x i a =>
     if N.Moves i.1 then N.ruleOf (W x) i.1 a else 0
-  have hG : ∀ x, G x ∈ S := fun x i _ => by
-    by_cases h : N.Moves i.1
-    · simp only [K, G, h, ite_true]
-      exact ruleOf_mem N (W x) (hm i.1 i.2 h)
-    · simp only [K, G, h, ite_false]
-      exact Set.mem_singleton _
+  have hr : ∀ (W : Sit ι St → ℝ) (i : {s // s ∈ F}), N.Moves i.1 →
+      (fun a => if N.Moves i.1 then N.ruleOf W i.1 a else 0) = N.ruleOf W i.1 :=
+    fun W i h => funext fun a => ite_eq_left h
+  have hG : ∀ W : Sit ι St → ℝ,
+      (fun (i : {s // s ∈ F}) a => if N.Moves i.1 then N.ruleOf W i.1 a else 0) ∈ S := fun W i =>
+    ⟨fun h => by
+      dsimp only
+      rw [hr W i h]
+      exact ruleOf_mem N W (hm i.1 i.2 h), fun h => funext fun a => ite_eq_right h⟩
   have hGc : Continuous G := continuous_pi fun i => continuous_pi fun a => by
     by_cases h : N.Moves i.1
     · simp only [G, h, ite_true]
       exact ruleOf_continuous hS hF (fun x => (hWx x).pos) hWc i.2 h a
     · simp only [G, h, ite_false]
       exact continuous_const
-  have hne : S.Nonempty := ⟨fun i a => if N.Moves i.1 then N.ruleOf (fun _ => 1) i.1 a else 0,
-    fun i _ => by
-      by_cases h : N.Moves i.1
-      · simp only [K, h, ite_true]
-        exact ruleOf_mem N _ (hm i.1 i.2 h)
-      · simp only [K, h, ite_false]
-        exact Set.mem_singleton _⟩
-  obtain ⟨x, hx⟩ := brouwer_fixed_point S hconv hcomp hne
-    ⟨fun x => ⟨G x, hG x⟩, hGc.subtype_mk _⟩
-  have hx' : G x = x.1 := congrArg Subtype.val hx
+  obtain ⟨x, hx'⟩ := fixed_on_behaviours ⟨_, hG fun _ => 1⟩ (fun x : ↥S => hG (W x)) hGc
   refine ⟨everywhere F x.1, V x, W x, hlaws x, hVx x, hWx x, fun s hs hs' a => ?_⟩
   rw [everywhere_of x.1 hs, ← hx']
   exact ite_eq_left hs'

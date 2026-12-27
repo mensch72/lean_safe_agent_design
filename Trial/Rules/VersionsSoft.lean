@@ -1,4 +1,3 @@
-import FixedPointTheorems.brouwer
 import SafeAgents.Rules.LinearOn
 import SafeAgents.Rules.ProposalBrouwer
 
@@ -166,7 +165,7 @@ action keeps a chance.**
 
 * `A`, `I`, `Y`: the actions, the situations, and the numbers that the score reads besides the
   behaviour (implicit)
-* `[Fintype A]`, `[Fintype I]`: finitely many actions and situations
+* `[Fintype I]`: finitely many situations
 * `[TopologicalSpace Y]`, `[CompactSpace Y]`: the numbers lie in a compact space
 * `menu`, `hm`: the menus, not empty (the first implicit)
 * `score`, `hs`: the score of each action in each situation, for a behaviour and for numbers `y`; it
@@ -176,7 +175,7 @@ action keeps a chance.**
 
 The result is a behaviour that the rule gives back, in which every action of a menu has a positive
 probability. -/
-theorem soft_fits [Fintype A] [Fintype I] [TopologicalSpace Y] [CompactSpace Y]
+theorem soft_fits [Fintype I] [TopologicalSpace Y] [CompactSpace Y]
     {menu : I → Finset A} (hm : ∀ i, (menu i).Nonempty)
     {score : ↥(plansFrom menu 0) → Y → I → A → ℝ}
     (hs : ∀ i, ∀ a ∈ menu i, Continuous fun z : ↥(plansFrom menu 0) × Y => score z.1 z.2 i a)
@@ -189,20 +188,21 @@ theorem soft_fits [Fintype A] [Fintype I] [TopologicalSpace Y] [CompactSpace Y]
   have : CompactSpace ↥(plansFrom menu 0) :=
     isCompact_iff_compactSpace.1 (isCompact_univ_pi fun _ => isCompact_lawsFrom _ _)
   -- one bound for all scores
-  have h1 : ∀ x : I × A, ∃ B : ℝ, x.2 ∈ menu x.1 → ∀ p y, |score p y x.1 x.2| ≤ B := fun x => by
-    by_cases hx : x.2 ∈ menu x.1
-    · obtain ⟨B, hB⟩ := isCompact_univ.exists_bound_of_continuousOn (hs x.1 x.2 hx).continuousOn
-      exact ⟨B, fun _ p y => hB (p, y) (Set.mem_univ _)⟩
-    · exact ⟨0, fun h => (hx h).elim⟩
+  have h1 : ∀ x : Σ i, {a // a ∈ menu i}, ∃ B : ℝ, ∀ p y, |score p y x.1 x.2.1| ≤ B := fun x => by
+    obtain ⟨B, hB⟩ :=
+      isCompact_univ.exists_bound_of_continuousOn (hs x.1 x.2.1 x.2.2).continuousOn
+    exact ⟨B, fun p y => hB (p, y) (Set.mem_univ _)⟩
   choose B' hB' using h1
   obtain ⟨B, hB⟩ := Finite.exists_le B'
   have hbound : ∀ p y i, ∀ a ∈ menu i, |score p y i a| ≤ B := fun p y i a ha =>
-    (hB' (i, a) ha p y).trans (hB (i, a))
+    (hB' ⟨i, a, ha⟩ p y).trans (hB ⟨i, a, ha⟩)
   -- so the rule gives every action a fixed least probability
-  set δ : ℝ := Real.exp (-B) / (((Fintype.card A : ℕ) + 1) * Real.exp B) with hδ
+  set δ : ℝ := Real.exp (-B) / (((∑ i, (menu i).card : ℕ) + 1) * Real.exp B) with hδ
   have hδ0 : 0 < δ := div_pos (Real.exp_pos _) (mul_pos (by positivity) (Real.exp_pos _))
   have hmem : ∀ p y, (fun i => expLaw (menu i) (score p y i)) ∈ plansFrom menu δ :=
-    fun p y i _ => expLaw_mem (hm i) (hbound p y i) (Finset.card_le_univ _)
+    fun p y i _ => expLaw_mem (hm i) (hbound p y i)
+      (Finset.single_le_sum (f := fun i => (menu i).card) (fun _ _ => Nat.zero_le _)
+        (Finset.mem_univ i))
   let into : ↥(plansFrom menu δ) → ↥(plansFrom menu 0) := fun p =>
     ⟨p.1, plansFrom_mono menu hδ0.le p.2⟩
   have hinto : Continuous into := continuous_subtype_val.subtype_mk _
@@ -223,9 +223,10 @@ theorem soft_fits [Fintype A] [Fintype I] [TopologicalSpace Y] [CompactSpace Y]
           (fun _ _ => by simp) le_rfl)
         exact ⟨this.1, fun a ha => (by positivity : (0 : ℝ) ≤ _).trans (this.2 a ha)⟩)
     exact ⟨_, hmem ⟨_, h0⟩ (u ⟨_, h0⟩)⟩
-  obtain ⟨p, hp⟩ := brouwer_fixed_point (plansFrom menu δ)
-    (convex_pi fun i _ => convex_lawsFrom _ _) (isCompact_univ_pi fun _ => isCompact_lawsFrom _ _)
-    hne ⟨fun p => ⟨R p, hmem _ _⟩, hRc.subtype_mk _⟩
+  obtain ⟨p, hp⟩ := fixed_behaviour (convex_pi fun i _ => convex_lawsFrom _ _)
+    (isCompact_univ_pi fun _ => isCompact_lawsFrom _ _) hne (l := fun i => (menu i).toList)
+    (fun p hp i a ha => (mem_lawsFrom.1 (hp i (Set.mem_univ _))).1.2.1 a ha)
+    ⟨fun p => ⟨R p, hmem _ _⟩, hRc.subtype_mk _⟩
   have hp' : R p = p.1 := congrArg Subtype.val hp
   exact ⟨into p, fun i a ha => hδ0.trans_le
     ((mem_lawsFrom.1 (p.2 i (Set.mem_univ _))).2 a (Finset.mem_toList.2 ha)),

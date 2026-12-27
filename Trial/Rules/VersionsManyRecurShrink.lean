@@ -289,7 +289,6 @@ theorem ShrinksBy.cuts_settle [Fintype H] {q B : ℝ} (h : N.ShrinksBy q B) (hH 
 all situations**, however many there are and however often they recur.
 
 * `[Fintype H]`: there are finitely many players
-* `[Finite Ar]`: there are finitely many actions of the robot
 * `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
   the models, the states of each model (implicit)
 * `N`, `q`, `B`, `h`: the data, whose moves shrink what comes after them (the first three implicit)
@@ -298,7 +297,7 @@ all situations**, however many there are and however often they recur.
 * `hm`: where the robot chooses, some action is available
 
 The result is a policy that is consistent in every finite set of situations, so in all of them. -/
-theorem ShrinksBy.steady_forever [Fintype H] [Finite Ar] {q B : ℝ} (h : N.ShrinksBy q B)
+theorem ShrinksBy.steady_forever [Fintype H] {q B : ℝ} (h : N.ShrinksBy q B)
     (hH : N.base.HandLaw) (hS : N.Sound) (hx : 0 < N.par.ξ) (he : 0 < N.par.η)
     (hm : ∀ s, N.Moves s → (N.base.menuAt s).Nonempty) :
     ∃ p, N.Laws p ∧ ∀ F, N.Steady F p (N.countForever p) (N.lowForever p) := by

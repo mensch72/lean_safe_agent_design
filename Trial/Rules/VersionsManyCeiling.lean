@@ -448,7 +448,7 @@ theorem Ceiling.count_settles {B : H → Sit ι St → ℝ} (hB : N.Ceiling B) (
 /-- **If `ζ < 1`, the numbers of goals have a ceiling and each move takes time, some policy is
 consistent with the note's rule in all situations**, however many there are.
 
-* `[Fintype H]`, `[Finite Ar]`: finitely many humans, and finitely many actions of the robot
+* `[Fintype H]`: finitely many humans
 * `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
   the models, the states of each model (implicit)
 * `N`, `C`, `hC`: the data and a ceiling (the first two implicit)
@@ -460,7 +460,7 @@ consistent with the note's rule in all situations**, however many there are.
 * `hm`: the robot has some action wherever it chooses
 
 The result is a policy with its numbers. -/
-theorem steady_ceiling [Fintype H] [Finite Ar] {C : H → Sit ι St → ℝ} (hC : N.Ceiling C)
+theorem steady_ceiling [Fintype H] {C : H → Sit ι St → ℝ} (hC : N.Ceiling C)
     (hζ : N.par.ζ < 1) {q B : ℝ} (hT : N.TimeShrinks q B) (hH : N.base.HandLaw) (hS : N.Sound)
     (hx : 0 < N.par.ξ) (he : 0 < N.par.η) (hm : ∀ s, N.Moves s → (N.base.menuAt s).Nonempty) :
     ∃ p, N.Laws p ∧ ∀ F, N.Steady F p (N.countForever p) (N.lowForever p) :=

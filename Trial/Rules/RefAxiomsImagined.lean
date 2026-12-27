@@ -1,4 +1,5 @@
 import SafeAgents.Power.Axioms.DecisionRuleChain
+import SafeAgents.Power.DecisionNames
 import Trial.Rules.RefAxiomsMap
 
 /-!
@@ -11,15 +12,17 @@ available actions and nothing else ((R20), `RefImagined`), with the axioms on su
 `SafeAgents/Power/DecisionAxioms.lean`.
 
 * **`powerAt_iff`**: for a type with three different actions, a reference is the present level under
-  an imagined choice that meets (D2), names do not matter, (D3), no available action is excluded,
-  (D4), Luce's axiom, and (D6), a higher level never has the lower probability, and it meets (R3), a
-  common shift, if and only if it is this reference for a number `β ≥ 0`; and there is only one such
-  number. For `β = 0` the robot is imagined to choose blindly.
+  an imagined choice that meets (D3), no available action is excluded, (D4), Luce's axiom, and
+  (D6), a higher level never has the lower probability, and it meets (R3), a common shift, if and
+  only if it is this reference for a number `β ≥ 0`; and there is only one such number. For `β = 0`
+  the robot is imagined to choose blindly.
 * **`powerOnly_iff`**: with the strict (D6), a higher level has the higher probability: if and only
   if it is this reference with a number `β > 0`, the version `powerOnly` with `β_P = β`.
 
-(R3) is asked of the reference alone. That it gives the exponential form of the choice is read off
-from choice points whose `Λ` is the probability of one action (`RefImagined.shift`).
+That the names of the actions do not matter (D2) follows from the other axioms, `names_of_order` and
+`names_of_strict` in `SafeAgents/Power/DecisionNames.lean`. (R3) is asked of the reference alone.
+That it gives the exponential form of the choice is read off from choice points whose `Λ` is the
+probability of one action (`RefImagined.shift`).
 
 Quoted: `luceForm_iff` and `shiftRatio_exp`, theorems of the repository on decision rules.
 
@@ -197,24 +200,24 @@ theorem powerAt_inj {a b : A} (hab : a ≠ b) {β β' : ℝ}
 /-! ### The characterisations -/
 
 /-- **The level under an imagined choice, characterised**: at least three actions. A reference is
-the present level under a choice that meets (D2), (D3), (D4) and (D6), and it meets (R3), if and
-only if it is `powerAt β` for a number `β ≥ 0`; and there is only one such number.
+the present level under a choice that meets (D3), (D4) and (D6), and it meets (R3), if and only if
+it is `powerAt β` for a number `β ≥ 0`; and there is only one such number.
 
 * `A`: the actions
 * `hA`: there are three different actions
 * `R`: the reference
 
-The result is the equivalence. (For three actions (D2) follows from the other axioms [by hand].) -/
+The result is the equivalence. -/
 theorem powerAt_iff (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z) (R : Ref A) :
-    ((∃ K : DataRule ℝ A, RefImagined K R ∧ AxiomD2 Set.univ K ∧ AxiomD3 Set.univ K ∧
-      AxiomD4 Set.univ K ∧ AxiomD6 Set.univ (fun x => -x) K) ∧ RefShift R) ↔
+    ((∃ K : DataRule ℝ A, RefImagined K R ∧ AxiomD3 Set.univ K ∧ AxiomD4 Set.univ K ∧
+      AxiomD6 Set.univ (fun x => -x) K) ∧ RefShift R) ↔
       ∃! β : ℝ, 0 ≤ β ∧ SameRef R (powerAt β) := by
   classical
   have hA' := hA
   obtain ⟨a, b, -, hab, -, -⟩ := hA'
   constructor
-  · rintro ⟨⟨K, hK, h2, h3, h4, h6⟩, hR⟩
-    obtain ⟨v, hv, hs⟩ := (luceForm_iff hA hK.1).1 ⟨h2, h3, h4⟩
+  · rintro ⟨⟨K, hK, h3, h4, h6⟩, hR⟩
+    obtain ⟨v, hv, hs⟩ := (luceForm_iff hA hK.1).1 ⟨names_of_order hA hK.1 h4 h6, h3, h4⟩
     have hv' : ∀ x, 0 < v x := fun x => hv x trivial
     have hm : Monotone v := fun x y hxy => by
       obtain ⟨ℓ, ha, hb⟩ : ∃ ℓ : A → ℝ, ℓ a = y ∧ ℓ b = x :=
@@ -235,7 +238,7 @@ theorem powerAt_iff (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z) (R : R
       powerAt_inj hab fun c hc r => (h'.2 c hc r).symm.trans (h c hc r)⟩
   · rintro ⟨β, ⟨hβ, h⟩, -⟩
     refine ⟨⟨luceRule fun x => Real.exp (β * x), ⟨(powerAt_imagined β).1, h⟩,
-      luceRule_axiomD2 _ _, luceRule_axiomD3 fun _ _ => Real.exp_pos _, luceRule_axiomD4 _ _,
+      luceRule_axiomD3 fun _ _ => Real.exp_pos _, luceRule_axiomD4 _ _,
       fun l x hm a ha b hb hab => ?_⟩, h.symm.refShift (powerAt_shift β)⟩
     rw [actProb_luceRule _ hm.nodup _ ha, actProb_luceRule _ hm.nodup _ hb]
     refine div_le_div_of_nonneg_right (Real.exp_le_exp.2 ?_)
@@ -243,8 +246,8 @@ theorem powerAt_iff (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z) (R : R
     exact mul_le_mul_of_nonneg_left (neg_le_neg_iff.1 hab) hβ
 
 /-- **The power only version, characterised**: at least three actions. A reference is the present
-level under a choice that meets (D2), (D3), (D4) and the strict (D6), and it meets (R3), if and only
-if it is `powerAt β` for a number `β > 0`, that is, `powerOnly` with `β_P = β`; and there is only
+level under a choice that meets (D3), (D4) and the strict (D6), and it meets (R3), if and only if it
+is `powerAt β` for a number `β > 0`, that is, `powerOnly` with `β_P = β`; and there is only
 one such number.
 
 * `A`: the actions
@@ -253,14 +256,19 @@ one such number.
 
 The result is the equivalence. -/
 theorem powerOnly_iff (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z) (R : Ref A) :
-    ((∃ K : DataRule ℝ A, RefImagined K R ∧ AxiomD2 Set.univ K ∧ AxiomD3 Set.univ K ∧
-      AxiomD4 Set.univ K ∧ AxiomD6Strict Set.univ (fun x => -x) K) ∧ RefShift R) ↔
+    ((∃ K : DataRule ℝ A, RefImagined K R ∧ AxiomD3 Set.univ K ∧ AxiomD4 Set.univ K ∧
+      AxiomD6Strict Set.univ (fun x => -x) K) ∧ RefShift R) ↔
       ∃! β : ℝ, 0 < β ∧ SameRef R (powerAt β) := by
   classical
   have hA' := hA
   obtain ⟨a, b, -, hab, -, -⟩ := hA'
   constructor
-  · rintro ⟨⟨K, hK, h2, h3, h4, h6⟩, hR⟩
+  · rintro ⟨⟨K, hK, h3, h4, h6⟩, hR⟩
+    have h2 : AxiomD2 Set.univ K := names_of_strict hA hK.1 h3 h4 h6
+      ⟨0, trivial, -1, trivial, by norm_num⟩ (fun t _ u _ h => ⟨(t + u) / 2, trivial, by
+        constructor <;> linarith⟩) fun a b hab t _ u _ => by
+      have e := hK.shift hR (List.cons_ne_nil a [b]) (by simp [hab]) (fun _ => t) (u - t) a
+      rw [← e, add_sub_cancel]
     obtain ⟨v, hv, hs⟩ := (luceForm_iff hA hK.1).1 ⟨h2, h3, h4⟩
     have hv' : ∀ x, 0 < v x := fun x => hv x trivial
     have hn : [a, b].Nodup := by simp [hab]
@@ -303,7 +311,7 @@ theorem powerOnly_iff (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z) (R :
       powerAt_inj hab fun c hc r => (h'.2 c hc r).symm.trans (h c hc r)⟩
   · rintro ⟨β, ⟨hβ, h⟩, -⟩
     refine ⟨⟨luceRule fun x => Real.exp (β * x), ⟨(powerAt_imagined β).1, h⟩,
-      luceRule_axiomD2 _ _, luceRule_axiomD3 fun _ _ => Real.exp_pos _, luceRule_axiomD4 _ _,
+      luceRule_axiomD3 fun _ _ => Real.exp_pos _, luceRule_axiomD4 _ _,
       fun l x hm a ha b hb hab => ?_⟩, h.symm.refShift (powerAt_shift β)⟩
     rw [actProb_luceRule _ hm.nodup _ ha, actProb_luceRule _ hm.nodup _ hb]
     refine div_lt_div_of_pos_right (Real.exp_lt_exp.2 ?_) (sum_exp_pos hm.ne_nil fun b => β * x b)

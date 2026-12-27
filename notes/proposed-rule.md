@@ -368,21 +368,19 @@ laws, the quantities are the old ones (`OpenHier.V_given`, `.VL_given`, `.consis
   (`OpenHier.Q_congr`).
 * **The variant whose value of an action counts how long the action lasts**
   (`Hierarchy.metricPiMove`). While an action lasts the power of all now counts, `P(s)`, and this
-  depends on the present choice. If the robot has finitely many actions in all and there is at least
-  one human, some policy follows this rule, and exactly one has in every situation the greatest
-  `P(s)` among the choices that solve the rule there with the same later choices
-  (`OpenHier.moveRule_picked` **[Lean]**). There can be several solutions. In an example
-  with two models the robot takes a short way without time, or a long way that lasts `ln 2` and at
-  whose end the human has many goals. This end is the human's only waypoint. A policy follows the
-  variant there exactly if in each situation where the robot chooses the long way has probability
-  1/10, 1/5 or 3/5 (`HierExample.follows_iff`, `.three_solutions` **[Lean]**). The reason: the
-  likelier the long way, the more goals the human can reach now; so the better is the time that the
-  long way takes, and the likelier is the long way. The greatest `P(s)` belongs to 3/5
-  (`HierExample.picked_long` **[Lean]**).
-  All this holds for the weight `1/ω_r` of the present in `V_L`, the one of the published note, and
-  for any other positive weight `κ`: then `V_L` is `κ ω_r` times the one for `1/ω_r` with other
-  values at the edge, so the same policies fit (`OpenHier.weighMove_eq`, `.isVL_iff`,
-  `.weighRule_picked` **[Lean]**).
+  depends on the present choice. If there is at least one human, some policy follows this rule, and
+  exactly one has in every situation the greatest `P(s)` among the choices that solve the rule there
+  with the same later choices (`OpenHier.moveRule_picked` **[Lean]**). There can be several
+  solutions. In an example with two models the robot takes a short way without time, or a long way
+  that lasts `ln 2` and at whose end the human has many goals. This end is the human's only
+  waypoint. A policy follows the variant there exactly if in each situation where the robot chooses
+  the long way has probability 1/10, 1/5 or 3/5 (`HierExample.follows_iff`, `.three_solutions`
+  **[Lean]**). The reason: the likelier the long way, the more goals the human can reach now; so the
+  better is the time that the long way takes, and the likelier is the long way. The greatest `P(s)`
+  belongs to 3/5 (`HierExample.picked_long` **[Lean]**). All this holds for the weight `1/ω_r` of
+  the present in `V_L`, the one of the published note, and for any other positive weight `κ`: then
+  `V_L` is `κ ω_r` times the one for `1/ω_r` with other values at the edge, so the same policies fit
+  (`OpenHier.weighMove_eq`, `.isVL_iff`, `.weighRule_picked` **[Lean]**).
 
 **The formula of Section 2 on a hierarchy** (`HierProposal`). Its parts are read as follows.
 
@@ -397,14 +395,13 @@ laws, the quantities are the old ones (`OpenHier.V_given`, `.VL_given`, `.consis
 * If `r` and `m` read later choices only, exactly one policy follows the rule
   (`HierProposal.obeys_exactly_one` **[Lean]**).
 * With the own values `r = L(s)` and `m = M(s)` some policy follows it, and the sentence of Section
-  6 leaves exactly one, under the same two conditions as for the variant above
-  (`HierProposal.own_picked` **[Lean]**).
+  6 leaves exactly one, again if there is at least one human (`HierProposal.own_picked` **[Lean]**).
 
 Both rest on one theorem on soft rules that are computed state by state, on any set of states with a
 rank that falls at every step (`StepRule.exactly_one`, `StepRule.picked_exactly_one` **[Lean]**). At
 one state only the law on the menu is unknown. So Brouwer's theorem is needed in finite dimension
-only, also if there are infinitely many states. In Lean the second theorem asks for finitely many
-actions in all, and not only on each menu; the argument needs the latter only **[by hand]**.
+only, also if there are infinitely many states, and infinitely many actions in all: only the menu at
+each state has to be finite (`Constrained.fixed_on_behaviours`, `SafeAgents/Rules/FixedPoint.lean`).
 
 **What a whole play can cost.** The bounds of Section 6 hold here too
 (`SafeAgents/Rules/HierPlay.lean`). An action keeps everything if it meets the conditions of Section

@@ -541,13 +541,12 @@ power of all state by state.**
   the models, the states of each model (implicit)
 * `[DecidableEq (Sit ι St)]`: equality in `Sit ι St` can be decided
 * `N`: the data (implicit)
-* `[Finite Ar]`: finitely many actions of the robot
 * `[Fintype H]`, `[Nonempty H]`: finitely many humans, at least one
 * `hN`, `hS`: the laws and the signs of the data
 * `κ`, `hκ`: the weight, positive
 
 The result is such a policy, and every other one agrees with it wherever the robot chooses. -/
-theorem weighRule_picked [DecidableEq (Sit ι St)] [Finite Ar] [Fintype H] [Nonempty H] (hN : N.Ok)
+theorem weighRule_picked [DecidableEq (Sit ι St)] [Fintype H] [Nonempty H] (hN : N.Ok)
     (hS : N.Sound) {κ : ℝ} (hκ : 0 < κ) : ∃ p, (N.weighRule κ).Picked [N.P] p ∧
       ∀ p', (N.weighRule κ).Picked [N.P] p' → ∀ s, N.Moves s → p' s = p s := by
   have hc : 0 < κ * N.par.ωr := mul_pos hκ hS.rate

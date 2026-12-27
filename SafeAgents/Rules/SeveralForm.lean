@@ -334,7 +334,7 @@ theorem exactForm_of_axioms [Fintype I] [DecidableEq I]
       (∀ i, ¬ E i → 0 ≤ c i) ∧ SameOn Set.univ R (severalRule t α b c) := by
   classical
   have hP := h .pareto
-  have h2 : AxiomD2 Set.univ R := names_of_same hA hR (h .positive) (h .luce)
+  have h2 : AxiomD2 Set.univ R := names_of_same hA hR (h .luce)
     fun l x hm a ha b hb e => le_antisymm (hP l x hm b hb a ha (by rw [e]; exact asGood_refl t E _))
       (hP l x hm a ha b hb (by rw [e]; exact asGood_refl t E _))
   obtain ⟨v, hv, hs⟩ := luceForm_of_axioms hA hR h2 (h .positive) (h .luce)

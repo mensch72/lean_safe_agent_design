@@ -74,7 +74,7 @@ values, whether the harms are charged one by one or together.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `Θ`: the number of humans, the states, the robot's actions, the
   humans' actions, the goals of the humans, the types that the principal may have (implicit)
-* `[Finite St]`, `[Finite Ar]`: `St` is finite; `Ar` is finite
+* `[Finite St]`: `St` is finite
 * `D`: the data (implicit)
 * `b`: the strengths (implicit)
 * `v`: the versions: reference, level and contribution to harm (implicit)
@@ -89,7 +89,7 @@ values, whether the harms are charged one by one or together.
 
 The result is a behaviour that follows the rule and is picked, and every other one agrees with it at
 every state before the end. -/
-theorem several_own_exactly_one [Finite St] [Finite Ar] (hD : D.Ok) (hb : Continuous b.power)
+theorem several_own_exactly_one [Finite St] (hD : D.Ok) (hb : Continuous b.power)
     (hL : LPCont v.lp) (hL' : LPFits v.lp) (hr : v.ref = D.refOwn v.lp) {κ : ℕ} {ε : ℝ}
     (hε : 0 < ε) (hM : v.steer = D.unprevented κ ε) (hm : v.cap = v.steer) {l : Harms St}
     (hh : (v.harm = fun _ => D.chargeEach l) ∨ v.harm = fun _ => D.chargeAll l) {k : Pick}

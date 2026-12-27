@@ -17,13 +17,14 @@ every step, for example the situations of a hierarchy of models, which are infin
   in it, some behaviour follows the rule, and there can be several. A list of numbers (`crit`) says
   which one is meant: at every state, among the choices that solve the rule there with the same
   later choices, the first number is to be as great as possible, then the second, and so on. Exactly
-  one behaviour is picked in this way, if there are finitely many actions in all, the numbers read
-  the present choice and later ones and are continuous in the present one, and the numbers and the
-  later choices determine the scores. The first theorem needs finite menus only.
+  one behaviour is picked in this way, if the numbers read the present choice and later ones and are
+  continuous in the present one, and the numbers and the later choices determine the scores.
+
+Each menu is a finite list. The states and the actions in all may be infinitely many.
 
 **The proof** goes from the states of low rank to those of higher rank. At one state only the law on
-the menu is unknown, so Brouwer's theorem is needed in finite dimension only, also if there are
-infinitely many states.
+the menu is unknown, and finitely many probabilities describe it, so Brouwer's theorem suffices
+(`fixed_law`).
 -/
 
 namespace SafeAgents.Constrained
@@ -479,7 +480,6 @@ theorem exactly_one (h0 : ∀ s, R.moves s → R.menu s ≠ [])
 * `X`, `A`: the states, the actions (implicit)
 * `[DecidableEq X]`: equality in `X` can be decided
 * `R`: the rule (implicit)
-* `[Finite A]`: finitely many actions
 * `hR`: the laws of the rule
 * `crit`, `hc`: the numbers; they are continuous in the present choice
 * `p`, `hp`: a behaviour that gives laws on the menus; only its later choices matter
@@ -487,12 +487,11 @@ theorem exactly_one (h0 : ∀ s, R.moves s → R.menu s ≠ [])
 
 The result is a law on the menu that solves the rule at the state and is at least as good as every
 other one that does. -/
-theorem best_exists [Finite A] (hR : R.Ok) {crit : List ((X → A → ℝ) → X → ℝ)}
+theorem best_exists (hR : R.Ok) {crit : List ((X → A → ℝ) → X → ℝ)}
     (hc : ∀ c ∈ crit, R.ContNow c) {p : X → A → ℝ} (hp : R.Laws p) {s : X} (hs : R.moves s) :
     ∃ q ∈ lawsOn (R.menu s), R.SolvesAt (Function.update p s q) s ∧
       ∀ q', R.SolvesAt (Function.update p s q') s →
         AtLeast (crit.map fun c q => c (Function.update p s q) s) q q' := by
-  cases nonempty_fintype A
   have h0 := hR.ne_nil s hs
   have h1 := hR.nodup s hs
   let Q := ↥(lawsOn (R.menu s))
@@ -518,8 +517,8 @@ theorem best_exists [Finite A] (hR : R.Ok) {crit : List ((X → A → ℝ) → X
   let K : Set Q := {x | T x = x.1}
   have hK : IsClosed K := isClosed_eq hcont continuous_subtype_val
   have hne : K.Nonempty := by
-    obtain ⟨x, hx⟩ := brouwer_fixed_point (lawsOn (R.menu s)) (convex_lawsOn _)
-      (isCompact_lawsOn _) ⟨_, boltz_mem h0 h1 fun _ => 0⟩
+    obtain ⟨x, hx⟩ := fixed_law (convex_lawsOn _) (isCompact_lawsOn _)
+      ⟨_, boltz_mem h0 h1 fun _ => 0⟩ (fun p hp a ha => hp.2.1 a ha)
       ⟨fun x => ⟨T x, hT x⟩, hcont.subtype_mk _⟩
     exact ⟨x, congrArg Subtype.val hx⟩
   obtain ⟨x, hx, hb⟩ := atLeast_exists
@@ -579,7 +578,6 @@ theorem atLeast_later {crit : List ((X → A → ℝ) → X → ℝ)} (hr : ∀ 
 * `X`, `A`: the states, the actions (implicit)
 * `[DecidableEq X]`: equality in `X` can be decided
 * `R`: the rule (implicit)
-* `[Finite A]`: finitely many actions; the states may be infinitely many
 * `hR`: the laws of the rule: the scores read the present choice and later ones, and are continuous
   in the present one
 * `crit`: the numbers that say which solution is meant, the most important one first
@@ -588,7 +586,7 @@ theorem atLeast_later {crit : List ((X → A → ℝ) → X → ℝ)} (hr : ∀ 
 
 The result is a behaviour that follows the rule and is picked, and every other one agrees with it
 wherever the robot chooses. -/
-theorem picked_exactly_one [Finite A] (hR : R.Ok) {crit : List ((X → A → ℝ) → X → ℝ)}
+theorem picked_exactly_one (hR : R.Ok) {crit : List ((X → A → ℝ) → X → ℝ)}
     (hr : ∀ c ∈ crit, R.FromNow c) (hc : ∀ c ∈ crit, R.ContNow c) (hs : R.Separates crit) :
     ∃ p, R.Picked crit p ∧ ∀ p', R.Picked crit p' → ∀ s, R.moves s → p' s = p s := by
   -- solving the rule with a law at a state depends on the later choices only

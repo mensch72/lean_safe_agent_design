@@ -676,7 +676,7 @@ theorem sum_iff [Fintype I] [DecidableEq I] (hA : ∃ a b z : A, a ≠ b ∧ a �
       ∃ α : I → ℝ, (∀ i, 0 ≤ α i) ∧ SameOn Set.univ R (sumRule α) := by
   constructor
   · rintro ⟨h3, h4, hP, h0⟩
-    have h2 : AxiomD2 Set.univ R := names_of_same hA hR h3 h4
+    have h2 : AxiomD2 Set.univ R := names_of_same hA hR h4
       fun l x hm a ha b hb e => le_antisymm (hP l x hm b hb a ha (by rw [e]))
         (hP l x hm a ha b hb (by rw [e]))
     obtain ⟨v, hv, hs⟩ := luceForm_of_axioms hA hR h2 h3 h4

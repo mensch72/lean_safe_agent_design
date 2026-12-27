@@ -210,7 +210,7 @@ theorem lack_exists (hS : D.hier.Sound) (hF : D.Remains F) (hO : D.OrdersLaw F) 
   what the overseer can do, the goals that the principal may have at present, the types that the
   principal may have, the names of the models, the states of each model (implicit)
 * `D`, `F`: the data and the set (implicit)
-* `[Fintype H]`, `[Finite Ar]`: finitely many humans and actions of the robot
+* `[Fintype H]`: finitely many humans
 * `h`: the conditions
 * `b`, `hb`: the strengths; that of long-term power is continuous in the reference (the first
   implicit)
@@ -222,7 +222,7 @@ theorem lack_exists (hS : D.hier.Sound) (hF : D.Remains F) (hO : D.OrdersLaw F) 
 
 The result is a policy with the values that belong to it, such that the rule computed from these
 values is the policy. Every action of a menu has a positive probability in it. -/
-theorem fits_exists [Fintype H] [Finite Ar] (h : D.Recurs F) {b : Strengths}
+theorem fits_exists [Fintype H] (h : D.Recurs F) {b : Strengths}
     (hb : Continuous b.power) (harm : Sit ι St → Ar → ℝ) {r m : Sit ι St → ℝ → ℝ}
     (hr : ∀ s, ContinuousOn (r s) (Set.Ioi 0)) (hm : ∀ s, Continuous (m s)) (κ : ℕ) {ε : ℝ}
     (hε : 0 < ε) (h1 : ε ≤ 1) :
@@ -232,7 +232,6 @@ theorem fits_exists [Fintype H] [Finite Ar] (h : D.Recurs F) {b : Strengths}
   classical
   have hS := h.sound
   have hF := h.stays
-  cases nonempty_fintype Ar
   have : Finite {s // s ∈ F ∧ D.hier.Moves s} :=
     (F.finite_toSet.subset (t := {s | s ∈ F ∧ D.hier.Moves s}) fun _ h => h.1).to_subtype
   cases nonempty_fintype {s // s ∈ F ∧ D.hier.Moves s}

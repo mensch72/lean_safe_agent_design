@@ -1,3 +1,4 @@
+import SafeAgents.Rules.FixedPoint
 import SafeAgents.Rules.ReferenceStart
 
 /-!
@@ -13,6 +14,13 @@ L(s₀)` at the start state:
   whole model;
 * **`startRef_exists`**, **`startScale_exists`**: so both versions have a solution, in every whole
   model of the Round domain and for every start state;
+* **`startOwn_exists`**, `startScale_own_exists`: with the own reference `r = L(s)` at every state
+  the second version has a solution as well, if there are finitely many states. There the reference
+  at each state is an unknown too, so this is one equation for the whole behaviour, and the proof
+  uses Brouwer's theorem;
+* `startRef_no_shortfall`: with the first version the restraint on power is silent at every state
+  where all actions keep the start value `x`. If chance has raised the level above `x`, a later
+  decline down to `x` is no shortfall;
 * `startRef_own_at_start`: at the start state itself the version `startRef` solves the equation of
   the own version;
 * `startRef_state`: at every state the behaviour follows the version `stateLevel` with the level
@@ -66,6 +74,53 @@ The result is the laws of the situation with these levels. -/
 theorem Whole.Ok.withLevel {W : Whole n St Ar Ah Γ} (hW : W.Ok) (v : St → ℝ) :
     (W.withLevel v).Ok := ⟨hW.wf, hW.nodup, hW.ne_nil, hW.later⟩
 
+/-- **The choice points at a state form a continuous family**, if the behaviour depends continuously
+on a parameter at the states of lower rank.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `[DecidableEq St]`: as in `Whole.point`
+* `X`, `[TopologicalSpace X]`: the parameters, with a topology (`X` implicit)
+* `L`, `hLc`: the object of long-term power, with `LPCont L` (`L` implicit)
+* `W`, `hW`, `hA`: the situation (implicit), its laws, and that its assistance values depend
+  continuously on the later choices
+* `lev`, `hlev`: the levels for each parameter (implicit); they are continuous
+* `p`, `hB`: a behaviour for each parameter (`p` implicit)
+* `s`, `hs`: a state that is not terminal (`s` implicit)
+* `hlow`: at the states of lower rank the behaviour is continuous in the parameter
+
+The result is `ContPoints` for the menu at `s`. -/
+theorem Whole.contPoints [DecidableEq St] {X : Type} [TopologicalSpace X] {L : RoundLPObject ℝ}
+    (hLc : LPCont L) {W : Whole n St Ar Ah Γ} (hW : W.Ok) (hA : W.ContAssist) {lev : X → St → ℝ}
+    (hlev : ∀ s, Continuous fun x => lev x s) {p : X → St → Ar → ℝ}
+    (hB : ∀ x, W.Behaviour (p x)) {s : St} (hs : W.model.terminal s = false)
+    (hlow : ∀ s', W.model.rank s' < W.model.rank s → W.model.terminal s' = false →
+      ∀ a, Continuous fun x => p x s' a) :
+    ContPoints (W.model.robotMenu s) fun x => (W.withLevel (lev x)).point L (p x) s := by
+  refine ⟨fun x => rfl, fun a ha => ?_, fun a _ => hA p hB s hlow a, fun y hy hyc => ?_, hlev s⟩
+  · refine continuous_expect (nextLaw W.model W.model.joint s a)
+      (f := fun x s' => L.val W.model (W.policy (p x)) W.who s') fun y hy => ?_
+    have hlt := nextLaw_rank_lt hW.wf hW.wf.joint_joint hs ha hy
+    exact hLc W hW.wf hW.nodup hW.ne_nil p hB y fun s' hs' =>
+      hlow s' (hs'.elim (fun h => h.trans hlt) fun h => h ▸ hlt)
+  · refine Continuous.congr ?_ fun x => (congrArg (fun π => L.val W.model π W.who s)
+      (W.choiceAt_policy (p x) hs (y x))).symm
+    refine hLc W hW.wf hW.nodup hW.ne_nil (fun x => Function.update (p x) s (y x))
+      (fun x s' hs' => ?_) s fun s' hs' hte b => ?_
+    · by_cases h : s' = s
+      · subst h
+        rw [Function.update_self]
+        exact hy x
+      · rw [Function.update_of_ne h]
+        exact hB x s' hs'
+    · rcases hs' with h | h
+      · have hne' : s' ≠ s := fun e => by
+          rw [e] at h
+          exact lt_irrefl _ h
+        simp only [Function.update_of_ne hne']
+        exact hlow s' h hte b
+      · subst h
+        simp only [Function.update_self]
+        exact hyc b
+
 /-- **The behaviour depends continuously on the number**, at every state that is not terminal.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `[DecidableEq St]`: as in `Whole.point`
@@ -100,33 +155,7 @@ theorem behaviours_cont [DecidableEq St] {L : RoundLPObject ℝ} (hLc : LPCont L
     have hlow : ∀ s', W.model.rank s' < W.model.rank s → W.model.terminal s' = false →
         ∀ a, Continuous fun x => p x s' a := fun s' h ht => ih _ h s' rfl ht
     obtain ⟨hne, hn⟩ := hW.wf.form.robotMenu_ok s hs
-    have hc : ContPoints (W.model.robotMenu s) fun x =>
-        (W.withLevel (lev x)).point L (p x) s := by
-      refine ⟨fun x => rfl, fun a ha => ?_, fun a _ => hA p hB s hlow a, fun y hy hyc => ?_, hlev s⟩
-      · refine continuous_expect (nextLaw W.model W.model.joint s a)
-          (f := fun x s' => L.val W.model (W.policy (p x)) W.who s') fun y hy => ?_
-        have hlt := nextLaw_rank_lt hW.wf hW.wf.joint_joint hs ha hy
-        exact hLc W hW.wf hW.nodup hW.ne_nil p hB y fun s' hs' =>
-          hlow s' (hs'.elim (fun h => h.trans hlt) fun h => h ▸ hlt)
-      · refine Continuous.congr ?_ fun x => (congrArg (fun π => L.val W.model π W.who s)
-          (W.choiceAt_policy (p x) hs (y x))).symm
-        refine hLc W hW.wf hW.nodup hW.ne_nil (fun x => Function.update (p x) s (y x))
-          (fun x s' hs' => ?_) s fun s' hs' hte b => ?_
-        · by_cases h : s' = s
-          · subst h
-            rw [Function.update_self]
-            exact hy x
-          · rw [Function.update_of_ne h]
-            exact hB x s' hs'
-        · rcases hs' with h | h
-          · have hne' : s' ≠ s := fun e => by
-              rw [e] at h
-              exact lt_irrefl _ h
-            simp only [Function.update_of_ne hne']
-            exact hlow s' h hte b
-          · subst h
-            simp only [Function.update_self]
-            exact hyc b
+    have hc := Whole.contPoints hLc hW hA hlev hB hs hlow
     obtain ⟨ρ, hρ, hρ'⟩ := functionVersions_ref hP hne hn hc m hV
     refine (continuous_family_law hP hne hn hc hm hρ a).congr fun x => ?_
     obtain ⟨r, hr, e⟩ := (hp x).2 s hs
@@ -222,6 +251,111 @@ theorem startScale_exists [DecidableEq St] {L : RoundLPObject ℝ} (hL : LPFits 
     ((continuous_id.sub continuous_const).max continuous_const)
     (fun _ => lt_max_of_lt_right hP.floor_pos) (lev := fun _ => W.level)
     (fun _ => continuous_const) s₀
+
+/-- **With the own reference there is a solution too**, for finitely many states: some behaviour and
+some number `x` solve the equations at all states together, each reference being the long-term power
+at its state, and the numbers of the rule being read off the long-term power `x` at the start.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `[DecidableEq St]`, `[Finite St]`: the number of people, the states,
+  finitely many, the actions of the robot and of the people, and the goals (implicit)
+* `L`, `hLc`: the long-term power (implicit); it is continuous
+* `W`, `hW`, `hA`: the situation (implicit); it obeys its laws, and its assistance values depend
+  continuously on the later choices
+* `P`, `hP`: the numbers of the rule (implicit), with the signs of `Par.Ok`
+* `m`, `hm`: the number `m₀` as a function of `x` (implicit); it is continuous
+* `lev`: the levels as a function of `x`; the own version does not read them
+* `s₀`: the start state
+
+The result is a behaviour and a number that solve the rule. -/
+theorem startOwn_exists [DecidableEq St] [Finite St] {L : RoundLPObject ℝ} (hLc : LPCont L)
+    {W : Whole n St Ar Ah Γ} (hW : W.Ok) (hA : W.ContAssist) {P : Par} (hP : P.Ok) {m : ℝ → ℝ}
+    (hm : Continuous m) (lev : ℝ → St → ℝ) (s₀ : St) :
+    ∃ p x, StartSolves own (fun x => P.scaled (m x)) lev L W s₀ p x := by
+  have hmenu := hW.wf.form.robotMenu_ok
+  let S := behaviours (fun s => W.model.terminal s = false) W.model.robotMenu
+  have hB : ∀ p : ↥S, W.Behaviour p.1 := fun p s hs => (p.2 s).1 hs
+  have hpc : ∀ s a, Continuous fun p : ↥S => p.1 s a := fun s a =>
+    (continuous_apply a).comp ((continuous_apply s).comp continuous_subtype_val)
+  -- the long-term power at each state, and the law that the rule gives for it
+  obtain ⟨V, hV⟩ : ∃ V : ↥S → St → ℝ, ∀ p s, V p s = L.val W.model (W.policy p.1) W.who s :=
+    ⟨_, fun _ _ => rfl⟩
+  have hVc : ∀ s, Continuous fun p : ↥S => V p s := fun s =>
+    (hLc W hW.wf hW.nodup hW.ne_nil (fun p : ↥S => p.1) hB s fun s' _ _ a => hpc s' a).congr
+      fun p => (hV p s).symm
+  obtain ⟨Q, hQ⟩ : ∃ Q : ↥S → St → Ar → ℝ, ∀ p s, Q p s = (P.scaled (m (V p s₀))).law
+      ((W.withLevel fun _ => 0).point L p.1 s) (V p s) := ⟨_, fun _ _ => rfl⟩
+  have hQm : ∀ p s, W.model.terminal s = false → Q p s ∈ lawsOn (W.model.robotMenu s) :=
+    fun p s hs => by
+      rw [hQ]
+      exact law_mem (P := P.scaled (m (V p s₀))) hP.beta_pos
+        (c := (W.withLevel fun _ => 0).point L p.1 s) (hmenu s hs).1 (hmenu s hs).2 _
+  have hQc : ∀ s, W.model.terminal s = false → Continuous fun p => Q p s := fun s hs =>
+    (continuous_pi fun a => continuous_family_law hP (hmenu s hs).1 (hmenu s hs).2
+      (Whole.contPoints hLc hW hA (fun _ => continuous_const) hB hs fun s' _ _ a => hpc s' a)
+      (hm.comp (hVc s₀)) (hVc s) a).congr fun p => (hQ p s).symm
+  obtain ⟨p, hp⟩ := fixed_on_behaviours (behaviours_nonempty hmenu)
+    (F := fun p s => if W.model.terminal s = false then Q p s else 0)
+    (fun p s => ⟨fun hs => by
+      show (if W.model.terminal s = false then Q p s else 0) ∈ _
+      rw [ite_eq_left hs]
+      exact hQm p s hs, fun hs => ite_eq_right hs⟩)
+    (continuous_pi fun s => by
+      by_cases hs : W.model.terminal s = false
+      · exact (hQc s hs).congr fun p => (ite_eq_left hs).symm
+      · exact continuous_const.congr fun p => (ite_eq_right hs).symm)
+  have hps : ∀ s, W.model.terminal s = false → p.1 s = Q p s := fun s hs =>
+    (congrFun hp s).symm.trans (ite_eq_left hs)
+  refine ⟨p.1, V p s₀, ⟨hB p, fun s hs => ⟨V p s, ?_, (hps s hs).trans (hQ p s)⟩⟩, (hV p s₀).symm⟩
+  -- the present value under the law that the rule gives is the reference itself
+  have h1 := (W.withLevel fun _ => 0).present_self L p.1 hs
+  rw [hps s hs, hQ] at h1
+  exact h1.trans (hV p s).symm
+
+/-- **The start version of the scale has a solution with the own reference too**, for finitely many
+states.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `[DecidableEq St]`, `[Finite St]`, `L`, `hLc`, `W`, `hW`, `hA`, `P`,
+  `hP`, `s₀`: as in `startOwn_exists`
+
+The result is a behaviour and a number that solve `startScale own`. -/
+theorem startScale_own_exists [DecidableEq St] [Finite St] {L : RoundLPObject ℝ} (hLc : LPCont L)
+    {W : Whole n St Ar Ah Γ} (hW : W.Ok) (hA : W.ContAssist) {P : Par} (hP : P.Ok) (s₀ : St) :
+    ∃ p x, startScale own P L W s₀ p x :=
+  startOwn_exists hLc hW hA hP ((continuous_id.sub continuous_const).max continuous_const)
+    (fun _ => W.level) s₀
+
+/-- **With the start value as reference, a decline down to it is no shortfall.** At a state where
+every action keeps a level of at least `x`, the penalty is silent, however high the present level
+is, for example because chance has raised it.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `[DecidableEq St]`: as in `Whole.point`
+* `P`, `hP`: the numbers of the rule (implicit), with the signs of `Par.Ok`
+* `L`, `W`, `s₀`, `p`, `x`: as in `startRef` (implicit)
+* `hW`: the laws of the situation
+* `h`: `p` and `x` solve the version `startRef`
+* `s`, `hs`: a state that is not terminal (`s` implicit)
+* `hx`: every action there leads to a level of at least `x`
+* `a`, `ha`: an action of the menu (`a` implicit)
+
+The result: the probability of `a` is proportional to `exp` of its score without the penalty. -/
+theorem startRef_no_shortfall [DecidableEq St] {P : Par} (hP : P.Ok) {L : RoundLPObject ℝ}
+    {W : Whole n St Ar Ah Γ} (hW : W.Ok) {s₀ : St} {p : St → Ar → ℝ} {x : ℝ}
+    (h : startRef P L W s₀ p x) {s : St} (hs : W.model.terminal s = false)
+    (hx : ∀ a ∈ W.model.robotMenu s, x ≤ (W.point L p s).after a) {a : Ar}
+    (ha : a ∈ W.model.robotMenu s) :
+    p s a = Real.exp (P.weight x * P.betaA * (W.point L p s).assist a +
+        (1 - P.weight x) * P.betaP * (W.point L p s).after a) /
+      ((W.model.robotMenu s).map fun b => Real.exp (P.weight x * P.betaA * (W.point L p s).assist b +
+        (1 - P.weight x) * P.betaP * (W.point L p s).after b)).sum := by
+  obtain ⟨r, hr, e⟩ := h.1.2 s hs
+  obtain rfl : r = x := hr
+  have hn : ∀ b ∈ W.model.robotMenu s, P.net (W.point L p s) r b =
+      P.weight r * P.betaA * (W.point L p s).assist b +
+        (1 - P.weight r) * P.betaP * (W.point L p s).after b := fun b hb => by
+    rw [Par.net_eq, max_eq_left (sub_nonpos.2 (hx b hb)), mul_zero, sub_zero]
+  have e' : p s a = P.law (W.point L p s) r a := congrFun e a
+  rw [e', law_apply hP.beta_pos (c := W.point L p s) (hW.wf.form.robotMenu_ok s hs).2 r ha, hn a ha]
+  exact congrArg (fun z => _ / z) (congrArg List.sum (List.map_congr_left fun b hb => by rw [hn b hb]))
 
 /-- **At the start state the version `startRef` solves the equation of the own version.**
 

@@ -265,9 +265,9 @@ is of this form, with `α = w β_A`, `b = B + (1 − w) β_P`, `c = (1 − w) β
   candidates: (K15), a common summand of all assistance values changes nothing; (K16), where no
   action lies above the target, a common shift of the levels that keeps this so changes nothing;
   (K17), the same where no action lies below the target.
-* **(D2) follows from the others** (`names_of_rest`), so six axioms are enough
-  (`shortfallForm_of_six`). **Each of the six is needed** (`form_independent`): for each there is a
-  rule that breaks this one and meets the others. **[Lean]**
+* **(D2) follows from the others** (`names_of_rest`; (D4) and (K8) are enough for this), so six
+  axioms are enough (`shortfallForm_of_six`). **Each of the six is needed** (`form_independent`):
+  for each there is a rule that breaks this one and meets the others. **[Lean]**
 
 | broken | the rule |
 |---|---|
@@ -500,8 +500,8 @@ to (R24′) are used for the own versions only.
 different actions; the number `β` is unique. "(R1) to (R6)" means (R5), not (R5′). "Needed": for
 each axiom named there is a reference that meets the others of the row and not this one (in the last
 two rows for three actions). The axioms on the imagined choice in (R20) are those of Section 9 with
-the level as the datum: (D2) names, (D3) positive probabilities, (D4) Luce's axiom; and (D6): of two
-actions the one with the higher level is at least as probable (strict: more probable).
+the level as the datum: (D3) positive probabilities, (D4) Luce's axiom; and (D6): of two actions the
+one with the higher level is at least as probable (strict: more probable).
 
 | axioms | hold exactly for | theorem | needed |
 |---|---|---|---|
@@ -511,7 +511,7 @@ actions the one with the higher level is at least as probable (strict: more prob
 | (R1) to (R6), and (R9) or (R11) | the highest level, the lowest level | `refTwoSteps_copies_iff`, `refTwoSteps_agree_iff` | |
 | (R1) to (R4), (R5′), (R7) | the soft means with any `β`; `β = 0` is the plain mean | `refGroups_iff` | all six |
 | the same with (R21) | the soft means with `β > 0`: `softMeanRef` | `softMean_iff` | (R21) |
-| (R3), and (R20) with a choice that meets (D2), (D3), (D4), (D6) | `Λ` at the choice `∝ exp(β ℓ a)`, `β ≥ 0` | `powerAt_iff` | all but (D2) |
+| (R3), and (R20) with a choice that meets (D3), (D4), (D6) | `Λ` at the choice `∝ exp(β ℓ a)`, `β ≥ 0` | `powerAt_iff` | all four |
 | the same with the strict (D6) | the same with `β > 0`: `powerOnly` | `powerOnly_iff` | |
 | (R1), (R10), (R11), (R22) | the level that was set earlier: `stateLevel` | `stateLevel_iff` | all four |
 | (R1), (R23), (R24) | the greatest solution | `ownGreatest_iff` | all three |
@@ -521,8 +521,9 @@ actions the one with the higher level is at least as probable (strict: more prob
   reference: it allows all of them (`own_iff`). (R1), (R2), (R19) and (R25) together do not single
   out the greatest or the least solution (`true_not_enough`).
 * (R1) with (R13) and (R14) leaves only the highest level (`refReached_best_iff`).
-* If there are three actions, (D2) follows from the other axioms on the imagined choice
-  **[by hand]**.
+* That the names of the actions do not matter, (D2), follows for the imagined choice: with three
+  actions it follows from (D4) and an axiom on order for rules on any data (`names_of_order`; with
+  the strict (D6) `names_of_strict`, `SafeAgents/Power/DecisionNames.lean`).
 * (R1) to (R4), (R5′) and (R26) do not single out the soft means and the soft maxima: the average of
   the plain mean and the soft mean with `β = 1` meets them, and it is not even a soft mean plus a
   multiple of the logarithm of the number of actions (`separate_not_enough`).
@@ -621,7 +622,7 @@ is at least the present one less the expected sum, over these choices, of three 
 * For the start version it is at most the height of `L(s)` above the start value `x`
   (`startRef_total`). If the level never rises above `x` and some action always keeps it, the loss
   after `k` choices is at most `k δ max(x − L_crit, m_min)` (`startRef_total_below`). If chance can
-  raise the level above `x`, a later decline down to `x` is no shortfall **[by hand]**.
+  raise the level above `x`, a later decline down to `x` is no shortfall (`startRef_no_shortfall`).
 * *The gap cannot be left out*, with the paper's metric either (`gate_stays`). In a model of the
   Round domain (`gateModel`; `γ_h = 4/5`, `ζ = ξ = 2`, `γ_r = 1/2`) the robot sets a gate that
   leaves 1, 3 or 4 places open, and assistance speaks for the middle position. With power only
@@ -636,7 +637,8 @@ is at least the present one less the expected sum, over these choices, of three 
 
 * The axioms that `stateLevel` meets do not force the form: the rule with `d + d²` in the place of
   the shortfall `d` meets them and has the form at no reference (`bentRule_levelAxioms`,
-  `not_axiomsForceForm` **[Lean]**). It breaks (K16) **[by hand]**.
+  `not_axiomsForceForm` **[Lean]**). At a given reference it breaks (K16), and it meets (K15) and
+  (K17) (`bentData_axioms` **[Lean]**).
 * Which axioms on the numbers `α`, `b`, `c` as functions of the margin `r − L_crit` give the family:
   the penalty `K/m`, with a surplus factor `K′/m` and constant other factors, is characterised
   (Section 11, `stay_iff`), and so is
@@ -648,9 +650,10 @@ is at least the present one less the expected sum, over these choices, of three 
   over independent summands, and give each constant its value, are the averages over `β` of the soft
   means, the highest and the lowest value included (Mu, Pomatto, Strack and Tamuz, *Monotone
   additive statistics*, Econometrica 92, 2024, 995–1031).
-* **[open]** `startScale`: whether it can have several solutions; existence for `V` one of `own`
-  **[by hand]** (Brouwer's theorem, for finitely many states), `ownGreatest` and `ownLeast` (there
-  `F` can jump). (K6) and (K11) to (K14) for the start versions.
+* **[open]** `startScale`: whether it can have several solutions; existence for `V` one of
+  `ownGreatest` and `ownLeast` (there `F` can jump). For `V = own` there is a solution if there are
+  finitely many states (`startScale_own_exists` **[Lean]**, by Brouwer's theorem). (K6) and (K11) to
+  (K14) for the start versions.
 * **[open]** Whether the own version has exactly three solutions in the two examples; only "at
   least three" is proved.
 * The paper's metric is treated for `ρ = 1`. For another `ρ` the recursion of `2^(−L)` is not

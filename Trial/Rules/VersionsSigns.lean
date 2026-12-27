@@ -310,7 +310,7 @@ theorem signForm_iff_unique [Fintype I] [DecidableEq I] (hA : ∃ a b z : A, a �
   · rintro ⟨he, hc, h⟩
     have h3 : AxiomD3 Set.univ R := h .positive (by simp)
     have h4 : AxiomD4 Set.univ R := h .luce (by simp)
-    obtain ⟨v, hv, hs⟩ := luceForm_of_axioms hA hR (names_of_same hA hR h3 h4 he) h3 h4
+    obtain ⟨v, hv, hs⟩ := luceForm_of_axioms hA hR (names_of_same hA hR h4 he) h3 h4
     obtain ⟨a₀, b₀, -, hab, -, -⟩ := hA
     have hA2 : ∃ a b : A, a ≠ b := ⟨a₀, b₀, hab⟩
     have hv' : ∀ y, 0 < v y := fun y => hv y (Set.mem_univ y)

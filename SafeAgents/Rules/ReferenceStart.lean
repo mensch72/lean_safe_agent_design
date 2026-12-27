@@ -25,8 +25,9 @@ fails (`Trial/Rules/ReferenceStartDoor.lean`).
 
 The versions `V` in `startScale` are the four whose reference is a continuous function of the data
 (power only, soft maximum, soft mean, level). For `V = own` a solution of the equations at all
-states together exists as well [by hand, with Brouwer's theorem, for finitely many reachable
-states]; for the greatest solution the map `F` can jump, and existence is [open].
+states together exists as well, for finitely many states (`startOwn_exists` in
+`Trial/Rules/ReferenceStartExist.lean`, with Brouwer's theorem); for the greatest solution the map
+`F` can jump, and existence is [open].
 -/
 
 namespace SafeAgents.Constrained
@@ -107,7 +108,7 @@ def startScale [DecidableEq St] (V : Version Ar) (P : Par) (L : RoundLPObject �
 
 The result is a proposition. -/
 def Whole.ContAssist (W : Whole n St Ar Ah Γ) : Prop :=
-  ∀ p : ℝ → St → Ar → ℝ, (∀ x, W.Behaviour (p x)) → ∀ s,
+  ∀ {X : Type} [TopologicalSpace X] (p : X → St → Ar → ℝ), (∀ x, W.Behaviour (p x)) → ∀ s,
     (∀ s', W.model.rank s' < W.model.rank s → W.model.terminal s' = false →
       ∀ a, Continuous fun x => p x s' a) →
     ∀ a, Continuous fun x => W.assist (W.policy (p x)) s a

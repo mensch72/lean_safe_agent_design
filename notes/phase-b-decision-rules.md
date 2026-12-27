@@ -69,6 +69,15 @@ holds for data of any type. No continuity is asked, and (T4) needs no monotonici
 function is unique up to a positive factor (`luceRule_unique`), `β` is unique (`powerLaw_unique`,
 `expRule_unique`).
 
+**Names.** *Added on 27 December 2026.* For at least three actions (D2) follows from (D4) and (D6),
+and more generally from (D4) if equal data get equal probabilities (`names_of_order`,
+`names_of_same`, `SafeAgents/Power/DecisionNames.lean`). (D3) and (D4) alone leave `∝ w_a(x_a)`,
+where the weight may depend on the action (`luceForm_named`). So the rows with (D6) hold without
+(D2): `powerForm_iff_four`, `expForm_iff_four`, and with the strict (D6)
+`powerForm_strict_iff_four`, `expForm_strict_iff_four` (`Trial/Power/DecisionNamesForms.lean`). With
+the strict (D6) alone, which does not speak of equal costs, the axioms (D3) and (D5) or (D5′) are
+used as well (`names_of_strict`).
+
 **Two actions.** If only two actions exist, (D4) says nothing, and all four theorems fail:
 `not_LuceFormAnyActions`, `not_PowerFormAnyActions` (also under the strict (D6)),
 `not_ExpFormAnyActions`, `not_UniformFormAnyActions` (`Trial/Power/DecisionVerdictsTwo.lean`). The
@@ -83,8 +92,8 @@ action, the law of `L` at its successors (`policyFormA`, `policyFormB`, `policyF
 
 - `lawForm_iff`: for `κ > 0` and at least three actions, (D2), (D3), (D4), a shift of `L`
   (`AxiomD5Law`) and (D6) for the cost `E 2^(−κL)` hold exactly for `π(a) ∝ (E 2^(−κL))^(−n)`,
-  `n ≥ 0`. (D1) for that cost follows. With `κ = ηρ` these are the forms (b) and (c), with `κ = 1`
-  the forms (a).
+  `n ≥ 0`. (D1) for that cost follows, and so does (D2) from the other axioms (`lawForm_iff_four`).
+  With `κ = ηρ` these are the forms (b) and (c), with `κ = 1` the forms (a).
 - `policyForm_family`: if also `L` can be rescaled together with `β` where every action has one
   successor (`AxiomD7Det`), then `n = k β` for one constant `k ≥ 0` (for each `κ`).
 - `policyFormB_family`, `policyFormC_family`: for a family of rules in `κ` and `β` that meets the
@@ -136,7 +145,8 @@ exactly for the rules of the following kind: the possible data are ordered in cl
 actions of the best class that is present are taken, in proportion to fixed weights `v > 0`
 (`bestClass_iff`, `Trial/Rules/VersionsLuceForm.lean` **[Lean]**). A single class gives Luce's rule.
 "Take only actions whose value reaches a level, all equally likely, as long as there is one" is
-another case (`threshold_same`, `threshold_axioms`), and so is the least cost **[by hand]**.
+another case (`threshold_same`, `threshold_axioms`), and so is the least cost, where every cost is a
+class of its own (`leastRule_same`, `Trial/Power/CertEquivClosed.lean`).
 
 - Which cost of a law should be read is still put in by hand (in (D6)). `[a sketch]`: an
   independence axiom for mixtures, with the shift of `L` and monotonicity, should leave

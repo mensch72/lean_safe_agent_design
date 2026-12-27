@@ -18,9 +18,11 @@ of `SafeAgents/Rules/ConstrainedForm.lean`? The answer is no.
   with no target and no factors.
 * **`not_axiomsForceForm`**: so the closed claim `AxiomsForceForm` is false.
 
-For comparison, every version of the family has the form at every reference (`family_hasForm`). By
-hand: the changed rule meets (K15) and (K17) of `SafeAgents/Rules/ConstrainedForm.lean` at a given
-reference and breaks (K16), that below the target only differences of levels count.
+For comparison, every version of the family has the form at every reference (`family_hasForm`).
+
+* **`bentData_axioms`**: of the axioms (K15) to (K17) of `SafeAgents/Rules/ConstrainedForm.lean`, at
+  a given reference, the changed rule breaks only (K16), that below the target only differences of
+  levels count. `bentData` is the changed rule at a given reference (`bentRule_iff`).
 -/
 
 namespace SafeAgents.Constrained
@@ -305,5 +307,136 @@ theorem not_axiomsForceForm : ¬ AxiomsForceForm := fun h => by
   have hP : (⟨1, 1, 1, 1, 0, 1, 1, 1⟩ : Par).Ok := by constructor <;> norm_num
   exact bentRule_no_form (A := Fin 3) ⟨0, 1, by decide⟩ hP 0
     (h (Fin 3) bentRule ⟨0, 1, 2, by decide, by decide, by decide⟩ bentRule_levelAxioms _ hP 0)
+
+/-! ### Which axiom on the shortfall the bent levels break -/
+
+/-- **The rule with bent levels at a given reference**, as a rule that reads the pairs of level and
+assistance value.
+
+* `A`: the actions (implicit)
+* `P`: the numbers of the rule
+* `r`: the reference
+
+The result is a rule on pairs. -/
+noncomputable def bentData (P : Par) (r : ℝ) : DataRule (ℝ × ℝ) A := fun l x =>
+  P.rule r l fun a => (bentLevel r (x a).1, (x a).2)
+
+/-- The probabilities of this rule are those of the family at bent levels.
+
+* `A`: the actions (implicit)
+* `P`: the numbers of the rule
+* `r`: the reference
+* `l`, `x`, `a`: a menu, the pairs of level and assistance value, and an action
+
+The result is that equality. -/
+theorem actProb_bentData (P : Par) (r : ℝ) (l : List A) (x : A → ℝ × ℝ) (a : A) :
+    actProb (bentData P r) l x a =
+      actProb (P.rule r) l (fun b => (bentLevel r (x b).1, (x b).2)) a := by
+  unfold actProb bentData
+  rfl
+
+/-- `bentRule` is this rule, at the reference that is a component of the state.
+
+* `A`: the actions (implicit)
+* `P`: the numbers of the rule
+* `c`, `r`, `p`: a choice point, a reference and a law
+
+The result is that equivalence. -/
+theorem bentRule_iff (P : Par) (c : ChoicePoint A) (r : ℝ) (p : A → ℝ) :
+    bentRule P c r p ↔ r = c.level ∧ p = actProb (bentData P r) c.menu c.data := by
+  have e : ∀ r, r = c.level → P.law c.bent r = actProb (bentData P r) c.menu c.data := fun r hr => by
+    funext a
+    rw [actProb_bentData, hr]
+    rfl
+  exact ⟨fun h => ⟨h.1, h.2.trans (e r h.1)⟩, fun h => ⟨h.1, h.2.trans (e r h.1).symm⟩⟩
+
+/-- **Which of the axioms (K15) to (K17) the rule with bent levels meets** at a given reference:
+(K15), a common summand of all assistance values changes nothing, and (K17), above the target only
+differences of levels count; with two different actions not (K16), the same below the target.
+
+* `A`: the actions (implicit)
+* `P`, `hP`: the numbers of the rule (implicit), with the signs of `Par.Ok`
+* `r`: the reference, which is the target
+
+The result is these three facts. -/
+theorem bentData_axioms {P : Par} (hP : P.Ok) (r : ℝ) :
+    AxiomK15 (bentData P r : DataRule (ℝ × ℝ) A) ∧ AxiomK17 r (bentData P r : DataRule (ℝ × ℝ) A) ∧
+      ((∃ a b : A, a ≠ b) → ¬ AxiomK16 r (bentData P r : DataRule (ℝ × ℝ) A)) := by
+  have hs := rule_sameOn_kinkRule (A := A) P hP.beta_pos r
+  have hu : ∀ {D : Set (ℝ × ℝ)} {l : List A} {x : A → ℝ × ℝ}, IsMenu D l x →
+      ∀ y : A → ℝ × ℝ, IsMenu Set.univ l y := fun hm y =>
+    ⟨hm.ne_nil, hm.nodup, fun _ _ => Set.mem_univ _⟩
+  have hbent : ∀ ℓ, r ≤ ℓ → bentLevel r ℓ = ℓ := fun ℓ h => by
+    rw [bentLevel, max_eq_left (sub_nonpos.2 h)]
+    ring
+  have hB : 0 < P.penalty r + (1 - P.weight r) * P.betaP := add_pos_of_pos_of_nonneg
+    (penalty_pos hP r) (mul_nonneg (sub_nonneg.2 (weight_mem P r).2) hP.betaP_pos.le)
+  obtain ⟨-, -, -, h15, -, h17⟩ := kinkRule_axioms (A := A) r
+    (mul_nonneg (weight_mem P r).1 hP.betaA_pos.le) hB.le
+    (mul_nonneg (sub_nonneg.2 (weight_mem P r).2) hP.betaP_pos.le)
+  -- where no level lies below the reference nothing is bent
+  have hab : ∀ {l : List A} {x : A → ℝ × ℝ}, IsMenu {y : ℝ × ℝ | r ≤ y.1} l x → ∀ a ∈ l,
+      actProb (bentData P r) l x a = actProb (kinkRule r (P.weight r * P.betaA)
+        (P.penalty r + (1 - P.weight r) * P.betaP) ((1 - P.weight r) * P.betaP)) l x a :=
+    fun {l x} hm a ha => by
+      rw [actProb_bentData, hs l _ (hu hm _) a ha]
+      exact congrArg (fun q => FinDist.toFinsupp q a) (luceRule_reads _ fun b hb => by
+        rw [hbent _ (hm.mem b hb)])
+  refine ⟨fun k l x hm _ a ha => ?_, fun k l x hm hm' a ha => ?_, ?_⟩
+  · rw [actProb_bentData, actProb_bentData]
+    exact hs.symm.invariantUnder (h15 k) l (fun b => (bentLevel r (x b).1, (x b).2)) (hu hm _)
+      (hu hm _) a ha
+  · rw [hab hm a ha, hab hm' a ha]
+    exact h17 k l x hm hm' a ha
+  · rintro ⟨a, b, hne⟩ h
+    obtain ⟨x, hxa, hxb⟩ : ∃ x : A → ℝ × ℝ, x a = (r, 0) ∧ x b = (r - 1, 0) := by
+      classical
+      exact ⟨fun w => if w = a then (r, 0) else (r - 1, 0), ite_eq_left rfl, ite_eq_right hne.symm⟩
+    have hm : IsMenu {y : ℝ × ℝ | y.1 ≤ r} [a, b] x := isMenu_pair hne
+      (by rw [hxa]; exact le_refl r) (by rw [hxb]; exact sub_le_self r one_pos.le)
+    have hm' : IsMenu {y : ℝ × ℝ | y.1 ≤ r} [a, b] fun w => ((x w).1 + -1, (x w).2) :=
+      isMenu_pair hne (by rw [hxa]; show r + -1 ≤ r; linarith)
+        (by rw [hxb]; show r - 1 + -1 ≤ r; linarith)
+    have e' := h (-1) [a, b] x hm hm' a (by simp)
+    rw [actProb_bentData, actProb_bentData, hs [a, b] _ (hu hm _) a (by simp),
+      hs [a, b] _ (hu hm _) a (by simp), kinkRule, (actProb_luceRule_pair _ hne _).1,
+      (actProb_luceRule_pair _ hne _).1] at e'
+    -- the weights are 1, `u`, `u` and `u³`, with `u = exp(−2b)`
+    set b₀ := P.penalty r + (1 - P.weight r) * P.betaP with hb₀
+    have w : ∀ ℓ : ℝ, ℓ ≤ r → kinkWeight r (P.weight r * P.betaA) b₀
+        ((1 - P.weight r) * P.betaP) (bentLevel r ℓ, 0) =
+          Real.exp (-b₀ * ((r - ℓ) + (r - ℓ) ^ 2)) := fun ℓ hℓ => by
+      have h1 : 0 ≤ (r - ℓ) + (r - ℓ) ^ 2 := add_nonneg (sub_nonneg.2 hℓ) (sq_nonneg _)
+      have h2 : bentLevel r ℓ = r - ((r - ℓ) + (r - ℓ) ^ 2) := by
+        rw [bentLevel, max_eq_right (sub_nonneg.2 hℓ)]
+        ring
+      rw [kinkWeight, h2]
+      show Real.exp (_ * 0 - b₀ * max 0 (r - (r - _)) + _ * max 0 (r - _ - r)) = _
+      rw [sub_sub_cancel, max_eq_right h1, max_eq_left (by linarith)]
+      congr 1
+      ring
+    simp only [hxa, hxb] at e'
+    rw [w r le_rfl, w (r - 1) (by linarith), w (r + -1) (by linarith),
+      w (r - 1 + -1) (by linarith)] at e'
+    have x0 : Real.exp (-b₀ * ((r - r) + (r - r) ^ 2)) = 1 := by simp
+    have x1 : Real.exp (-b₀ * ((r - (r - 1)) + (r - (r - 1)) ^ 2)) = Real.exp (-2 * b₀) := by
+      congr 1
+      ring
+    have x2 : Real.exp (-b₀ * ((r - (r + -1)) + (r - (r + -1)) ^ 2)) = Real.exp (-2 * b₀) := by
+      congr 1
+      ring
+    have x3 : Real.exp (-b₀ * ((r - (r - 1 + -1)) + (r - (r - 1 + -1)) ^ 2)) =
+        Real.exp (-2 * b₀) ^ 3 := by
+      rw [← Real.exp_nat_mul]
+      congr 1
+      push_cast
+      ring
+    rw [x0, x1, x2, x3] at e'
+    have u0 : 0 < Real.exp (-2 * b₀) := Real.exp_pos _
+    have u1 : Real.exp (-2 * b₀) < 1 := by
+      rw [← Real.exp_zero]
+      exact Real.exp_lt_exp.2 (by linarith)
+    rw [div_eq_div_iff (by positivity) (by positivity)] at e'
+    nlinarith [mul_pos u0 u0, mul_pos (mul_pos u0 u0) (sub_pos.2 u1)]
 
 end SafeAgents.Constrained

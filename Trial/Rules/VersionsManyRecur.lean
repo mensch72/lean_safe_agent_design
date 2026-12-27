@@ -177,7 +177,6 @@ theorem Settles.low_pos [Fintype H] (hH : N.base.HandLaw) (hS : N.Sound) (hT : �
 the cuts converge uniformly in the policy, and if time goes on.
 
 * `[Fintype H]`: there are finitely many players
-* `[Finite Ar]`: there are finitely many actions of the robot
 * `H`, `A`, `Ar`, `ι`, `St`: the players, the players' actions, the robot's actions, the names of
   the models, the states of each model (implicit)
 * `N`, `hH`, `hS`: the data; hand-overs lower the rank, and the data are sound (the first implicit)
@@ -187,7 +186,7 @@ the cuts converge uniformly in the policy, and if time goes on.
 
 The result is a policy that is consistent, with these numbers, in every finite set of situations, so
 in all of them. -/
-theorem steady_everywhere [Fintype H] [Finite Ar] (hH : N.base.HandLaw) (hS : N.Sound)
+theorem steady_everywhere [Fintype H] (hH : N.base.HandLaw) (hS : N.Sound)
     (hT : ∀ F, N.TimeRuns F) (hm : ∀ s, N.Moves s → (N.base.menuAt s).Nonempty)
     {V : (Sit ι St → Ar → ℝ) → H → Sit ι St → ℝ} {W : (Sit ι St → Ar → ℝ) → Sit ι St → ℝ}
     (h : N.Settles V W) : ∃ p, N.Laws p ∧ ∀ F, N.Steady F p (V p) (W p) := by
