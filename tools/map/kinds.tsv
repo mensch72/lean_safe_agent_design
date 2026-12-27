@@ -246,6 +246,11 @@ Trial/GoalFree/ProspectsSlots	tools		for ProspectsAgree
 Trial/GoalFree/RegularisedMore	verdicts
 Trial/GoalFree/RevealingPower	link
 Trial/GoalFree/Revelation	link		bounds from the goal-revelation paper, for situations
+Trial/GoalFree/Rough	verdicts		which metrics without goals have a bound for small errors in the chances
+Trial/GoalFree/RoughCases	verdicts		the mean in bits after a seen lot has no bound for small errors
+Trial/GoalFree/RoughLeast	version		the least bounds, and the metrics that have one
+Trial/GoalFree/RoughLots	version		errors in the chances of a seen lot, and a list for the individual power
+Trial/GoalFree/RoughMissing	verdicts		misplaced chance: no metric without goals has a bound
 Trial/GoalFree/VersionsActsFixed	version		acts fixed in advance; with an example that tells the two metrics apart
 Trial/GoalFree/VersionsBetterOne	version		the better of two situations in the place of the sum; uniqueness: VersionsBetterOneAbove
 Trial/GoalFree/VersionsBetterOneAbove	version		characterisation of the worth of the best plan
@@ -587,6 +592,8 @@ Trial/Power/RelabelSM	version
 Trial/Power/RelabelTick	version
 Trial/Power/RelabelTraj	verdicts
 Trial/Power/RelabelUnique	verdicts		a check of the definition: there is exactly one relabelled model; no file uses it
+Trial/Power/RoughNumbers	tools		numbers, laws and levels that are right up to a factor
+Trial/Power/RoughShift	verdicts		for which exponents and volumes misplaced chance has a bounded effect, at the last choice of a play
 Trial/Power/Round	example		the definitions are in `SafeAgents/Models/Round.lean`
 Trial/Power/RoundCopy	verdicts		the axiom is `AxiomRoundCopy` in `SafeAgents/Power/Axioms/RoundCopy.lean`
 Trial/Power/SMCounter	needed		SMCounterP4 completes the disproof
@@ -826,6 +833,8 @@ Trial/Rules/ReferenceRoundDoorThree	needed		the version `own` does not determine
 Trial/Rules/ReferenceStartDoor	needed		the start version does not determine the behaviour: at least three solutions
 Trial/Rules/ReferenceStartExist	version		for both versions of ReferenceStart
 Trial/Rules/ReferenceStartVerdicts	verdicts		(K2) to (K5) fail on whole models
+Trial/Rules/RoughHier	tools		two hierarchies whose chances are nearly the same: the error of each part of the metric
+Trial/Rules/RoughRule	verdicts		how far off the metric and the robot are if the model is only roughly right
 Trial/Rules/SeveralOrder	verdicts		for each axiom the exact condition; the characterisation is in SeveralOrderForm
 Trial/Rules/SeveralOrderForm	version		also: none of the three axioms follows from the others
 Trial/Rules/SeveralPlay	version		what the rule with several constraints guarantees over a play

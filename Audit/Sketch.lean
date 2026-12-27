@@ -188,6 +188,11 @@ import Trial.GoalFree.ProspectsSlots
 import Trial.GoalFree.RegularisedMore
 import Trial.GoalFree.RevealingPower
 import Trial.GoalFree.Revelation
+import Trial.GoalFree.Rough
+import Trial.GoalFree.RoughCases
+import Trial.GoalFree.RoughLeast
+import Trial.GoalFree.RoughLots
+import Trial.GoalFree.RoughMissing
 import Trial.GoalFree.VersionsActsFixed
 import Trial.GoalFree.VersionsBetterOne
 import Trial.GoalFree.VersionsBetterOneAbove
@@ -529,6 +534,8 @@ import Trial.Power.RelabelSM
 import Trial.Power.RelabelTick
 import Trial.Power.RelabelTraj
 import Trial.Power.RelabelUnique
+import Trial.Power.RoughNumbers
+import Trial.Power.RoughShift
 import Trial.Power.Round
 import Trial.Power.RoundCopy
 import Trial.Power.SMCounter
@@ -768,6 +775,8 @@ import Trial.Rules.ReferenceRoundDoorThree
 import Trial.Rules.ReferenceStartDoor
 import Trial.Rules.ReferenceStartExist
 import Trial.Rules.ReferenceStartVerdicts
+import Trial.Rules.RoughHier
+import Trial.Rules.RoughRule
 import Trial.Rules.SeveralOrder
 import Trial.Rules.SeveralOrderForm
 import Trial.Rules.SeveralPlay

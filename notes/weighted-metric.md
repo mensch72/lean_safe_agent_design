@@ -970,6 +970,66 @@ much as all its options", and (3) where the robot has no choice (`cautious_iff`)
 number predicts what the person does. The chance that counts as power there is then the one under
 the rule that the robot really follows.
 
+### 7.4 A model that is only roughly right
+
+A robot computes the metric from its models, and no model is quite right. This section says how far
+off the metric and the behaviour are then. All statements are **[Lean]**
+(`Trial/Power/RoughNumbers.lean`, `RoughShift.lean`; `Trial/Rules/RoughHier.lean`, `RoughRule.lean`)
+but where it says "by hand". Models that are cut or discretised are in `notes/error-bounds.md`.
+
+**Two kinds of errors.** Either the chances are wrong by a small factor: two numbers are *right up
+to the factor* `2^ε` if neither is more than `2^ε` times the other (`Upto`). Or some chance is in
+the wrong place, for example because the model misses an outcome altogether. The two behave quite
+differently.
+
+**A small factor, and the robot does the same.** Take two hierarchies with the same models, states,
+menus, waypoints, volumes and numbers (`Near`). Let the following be right up to `2^ε`: the
+discounted chance of each waypoint when the person aims at it, for each action of the robot, and
+what each move of the robot leads to, with and without discounting. The chances with which a finer
+model is entered or left enter the count linearly, so let them be right up to `2^(min(ζ,1) ε)`. At
+the edge of the hierarchy let the values be right up to `ε₀` bits. Then in a situation with at most
+`n` steps left every `I_h` and `P` are right up to `ε₀ + n ε` bits, and `L` up to `1 + 1/η` times as
+much (`near_fixed`). So the errors of the single steps add up, whatever `ζ` and `ξ` are.
+
+* For `I_h` and `P` this bound cannot be lowered (by hand): let each of `n` moves succeed with the
+  chance `1/2` in one model and `2^(−ε)/2` in the other, and let the last move have very many
+  options.
+* If only the durations are wrong, each by a factor between 1 and `1 + τ`, and if none of them is
+  longer than `D`, the condition on the robot's moves holds for `ε ≥ log₂(1 + τ)` and
+  `ε ≥ ω_r τ D / ln 2` (`stretched`).
+* If the numbers of humans are right up to the factor `2^(ξ d)`, this adds at most `d` bits to the
+  error of `P` (`levelP_upto`).
+
+**A small factor, and the robot follows the rule of the note.** Let the robot follow
+`π_r(a|s) ∝ 2^{β Q_r(s,a)}` in each of the two hierarchies, with the values of that hierarchy. Now
+errors in later values change the behaviour as well. With `λ = 1 + 2β(1 + 1/η)` every `I_h` and `P`
+are right up to `λ^n (ε₀ + n ε)` bits, `L` up to `1 + 1/η` times as much, and each probability of
+the robot up to the factor 2 to the power of this bound (`near_rule`). If the errors go to 0, the
+behaviour goes to the one in the right model (`rule_tendsto`). A robot that always takes the action
+of the greatest value has no such bound (by hand): where two actions are worth the same, the
+smallest error decides between them. Whether the bound for the soft rule really has to grow by a
+factor in every step is open.
+
+**Chance in the wrong place.** Take the last choice of a play and one own action. The count is
+`V = 1 + ∑_y w_y^(1−ζ) q_y^ζ`, and the misplaced chance is `d = ∑_y |q_y − q'_y|`. Is the error of
+`I_h` at most `g(d)`, for one function `g`, whatever the number of waypoints is?
+
+| volumes | such a bound exists just for | the bound in bits | theorems |
+|---|---|---|---|
+| any positive volumes | `ζ = 1` | `d / ln 2` | `steady_any`, `bits_above` |
+| every volume is at least 1 | `ζ ≥ 1` | `d / ln 2` | `steady_large`, `bits_above` |
+| the total volume is at most 1 | `0 < ζ ≤ 1` | `d^ζ / (ζ ln 2)` | `steady_total`, `bits_below` |
+
+For `ζ < 1` a little chance that is spread over very many waypoints adds as much power as one likes
+(`many_unbounded`), and for `ζ > 1` so does a little chance of one waypoint with a tiny volume
+(`tiny_unbounded`).
+
+Over a whole play there is no such bound for any `ζ` (by hand): a chance `d` to get into a situation
+with `k` further options adds at least `d^ζ k` to the count, for a waypoint of volume 1. What counts
+is therefore the misplaced chance together with what can be done afterwards. For metrics without
+goals the same is proved, and small factors separate the metrics there: `notes/goal-free.md`,
+Section 13.
+
 ## 8. What is open
 
 * Infinitely many players, and landings with infinitely many values. Durations with any law and
@@ -989,5 +1049,8 @@ the rule that the robot really follows.
 * What a person can reach while others act (Section 7.3): a robot that does not see what the other
   people do, with the least chance outside of the mean; whole plays of three sides or more;
   infinitely many options; plays that need not end.
+* A model that is only roughly right (Section 7.4): whether the bound for a robot that follows the
+  soft rule has to grow by a factor in every step; errors in the volumes, the menus and the
+  waypoints; a bound for misplaced chance over a whole play in terms of what can be done afterwards.
 * The robot's rule is not part of the list (`notes/phase-b-decision-rules.md`,
   `notes/constrained-rules.md`).

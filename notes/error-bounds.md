@@ -9,6 +9,10 @@ Notation: `Λ` is the rate of a clock or a bound of the rates, `ω` the discount
 of a step, `T` a horizon, `n` a number of events, `V` the exact value of a metric, and `V_δ` its
 value in the discretised model. `R` is the range of the metric, its highest minus its lowest value.
 
+How far off the metric and the robot's behaviour are if the chances themselves are only roughly
+right is in `notes/weighted-metric.md`, Section 7.4, and for metrics without goals in
+`notes/goal-free.md`, Section 13.
+
 ## 1. The bounds at a glance
 
 | approximation | bound of the error | theorem |

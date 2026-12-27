@@ -637,6 +637,7 @@ All verdicts are proved, for `ζ > 0` (`Differences.lean`, `RegularisedMore.lean
 | `AxiomNowhereBest` | A further plan that is for no outcome the surest way to bring it about changes nothing. | holds | fails | fails: 1/2 rises to `log₂ (3/2)` in the example `twoOfThree` |
 | `AxiomSeenLotBits` | After a lot that is seen, power is the mean of the powers, in bits. | fails | holds | holds |
 | `AxiomLosesHalf` | If with chance one half nothing comes of the plan, power is halved. | fails | among `ζ ≥ 1`, `r ≥ 0` exactly for `ζ = 1`, `r = 0` | holds |
+| `AxiomRough K`, for some `K` | If every chance is right up to the factor `2^ε`, power is wrong by at most `K ε` bits. | holds, with `K = 1` | fails | fails |
 
 What `power ζ r` reads of a menu is the greatest chance of each outcome, and nothing else
 (`best_chance`); this is the row on `AxiomNowhereBest` in another form. `E` reads how different the
@@ -657,6 +658,38 @@ single plan that leaves the outcome to chance.
   the better one, in the place of "options add up" (`AxiomBetterOne`). Then exactly the worth of the
   best plan is left, for `ζ ≥ 1` and `r ≥ 0` (`betterOne_iff`): the greatest `c_a` of Section 8
   (`bestWorth`), without any information between plan and outcome.
+
+**Small errors in the chances** **[Lean]** (`Trial/GoalFree/Rough*.lean`).
+
+*The question.* Two situations have the same outcomes, volumes, delays and plans, and every chance
+in the one is right up to the factor `2^ε` in the other: neither is more than `2^ε` times the other.
+How far can their powers be apart? The axiom `AxiomRough K` asks for at most `K ε` bits. In the
+units in which a free choice between `k` sure outcomes of volume 1 gives `log₂ k` bits:
+
+| metric | least constant `K` | theorem |
+|---|---|---|
+| of order `β ≠ 0`: `powerOfOrder β ζ r` | `(1 + (ζ − 1)β)/\|β\|`; for `0 < β ≤ 1` this is `ζ − 1 + 1/β` | `errors_isLUB`, `rough_order_iff` |
+| `β = 1`: `ζ` times `power ζ r` | `ζ`; for `power ζ r` itself 1 is enough | `rough_power` |
+| `β = 0`: Klyubin's empowerment and its regularised versions | none | `errors_not_bdd` |
+| those for which only what is possible counts | 0 | `rough_of_onlyPossible` |
+
+* These constants are the least ones for every single `ε > 0`. The test is a situation in which the
+  person has, with the chance `c`, a free choice between `k` things, and otherwise one sure outcome
+  (`manyCases`). For the mean in bits it is worth `c log₂ k` bits and a part that does not depend on
+  `k`. So a small error in `c` costs as much as one likes, if `k` is large. For the other orders an
+  error in `c` by a factor changes the number of options by a factor.
+* **`roughOrder_iff`.** The five axioms, `AxiomSeenLot` and `AxiomRough K` for some `K` hold, and
+  not only what is possible counts, exactly for `powerOfOrder β ζ r` with `β ≤ 1`, `β ≠ 0`, `ζ ≥ 1`,
+  `r ≥ 0` and `1 + (ζ − 1) β > 0`. So Klyubin's empowerment and its regularised versions are the
+  members of the family that this axiom excludes.
+* *Errors in the chances of a seen lot only* (`AxiomLotRough K`). The least constant is `1/|β|`, and
+  there is none for `β = 0` (`lotRough_iff`, `not_lotRough_of_bits`). This gives one more list for
+  the individual power: the five axioms, `AxiomSeenLot`, `AxiomLotNoGain` and `AxiomLotRough 1` hold
+  exactly for `ζ` times `power ζ r`, with `ζ ≥ 1` and `r ≥ 0` (`lotRough_family_iff`).
+* *Chance in the wrong place.* If the model puts a little chance on a wrong outcome, no metric with
+  the five axioms and `AxiomSeenLot` has a bound that depends only on the amount (`shift_not_bdd`).
+  For `β ≥ 0` a little chance of a very rich choice is enough, for `β < 0` a little chance to lose
+  one. Bounds for one own action are in `notes/weighted-metric.md`, Section 7.4.
 
 ## 14. Several persons, and power over time
 

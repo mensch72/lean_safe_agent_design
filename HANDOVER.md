@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 05:51 UTC)
+## Resume here (27 December 2026, 05:55 UTC)
 
-- **State.** `main` is at merge batch 91 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 92 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,21 +16,16 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. Batch 91 is merged, with its generated files and its part in the
-  paper draft (Section 8.6, private folder `drafts/paper-power/`). In work: batch 92, a model that
-  is only roughly right (`Trial/Power/Rough*.lean`, `Trial/Rules/Rough*.lean`,
-  `Trial/GoalFree/Rough*.lean`, not merged yet, copies in the private folder
-  `drafts/task-orders/lean/`): all proofs are done (bounds for the complete metric on hierarchies
-  with a fixed policy and with the note's rule; misplaced chance; the goal-free metrics); next come
-  the docstrings, the note, the registers and the merge. Two agents read the whole paper draft for
-  contradictions; the report on the second half has come and is being worked in. The weekly limit is
-  read from the newest `rate_limit_event` of this session (field `seven_day.utilization`): 86 % at
-  05:17 UTC, 27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun;
-  only the closing order is done.
-- **Next, in this order.** (1) Finish batch 92 (Lean, docstrings, note, registers, merge, generated
-  files, paper). (2) Correct the paper draft after the reading. (3) Open points: ways to help
-  several persons that react to what each has got so far (`notes/proposed-rule.md`, Section 10);
-  several harms with the readings of what the humans may do; `notes/weighted-metric.md`, Section 8.
+- **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
+  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 86 % at 05:17 UTC,
+  27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
+  closing order is done.
+- **Next, in this order.** (1) The generated files after batch 92. (2) The paper draft (private
+  folder `drafts/paper-power/`): the corrections from the two readers' reports of 27 December (both
+  in `drafts/paper-power/reports/`), and a part on a model that is only roughly right. (3) Open
+  points: whether the bound for the soft rule has to grow in every step (`notes/weighted-metric.md`,
+  Section 8); ways to help several persons that react to what each has got so far
+  (`notes/proposed-rule.md`, Section 10); several harms with the readings of what the humans may do.
   (4) The reference site after some more batches. (5) Closing order at 95 % of the weekly limit: all
   committed and pushed, paper built and sent, private copies made, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
@@ -62,7 +57,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 91 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 92 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -292,6 +287,25 @@ step, is in `HISTORY.md`.
   form, and new options of others never raise it (`Contest.total_fewer`). No axiom in the lists can
   be left out (`OthersNeeded.lean`); a table of fifteen axioms and four readings is in
   `OthersTable.lean`.
+- **Merge batch 92 (27 December, GATE-OK at 05:55 UTC): a model that is only roughly right.** How
+  far off are the metric and the robot's behaviour if the chances in the model are not quite right?
+  (`notes/weighted-metric.md`, Section 7.4; `Trial/Power/RoughNumbers.lean`, `RoughShift.lean`,
+  `Trial/Rules/RoughHier.lean`, `RoughRule.lean`.) If each discounted chance of a single step is
+  right up to the factor `2^ε` and the robot does the same in both hierarchies, every `I_h` and `P`
+  are right up to `ε₀ + n ε` bits with `n` steps left, for all `ζ` and `ξ` (`Rough.near_fixed`). If
+  the robot follows the soft rule of the note in each of them, the bound is `λ^n (ε₀ + n ε)` with `λ
+  = 1 + 2β(1 + 1/η)`, for the levels and for its probabilities (`near_rule`), and with the errors
+  going to 0 the behaviour converges (`rule_tendsto`). Chance in the wrong place, at the last choice
+  of a play: a bound in the amount alone exists for any volumes just for `ζ = 1` (`steady_any`), for
+  volumes of at least 1 just for `ζ ≥ 1`, for a total volume of at most 1 just for `ζ ≤ 1`.
+  **Metrics without goals** (`Trial/GoalFree/Rough*.lean`; `notes/goal-free.md`, Section 13): the
+  metric of order `β ≠ 0` is wrong by at most `((1 + (ζ−1)β)/|β|) ε` bits, and this is the least
+  bound for every `ε` (`errors_isLUB`); Klyubin's empowerment and its regularised versions have none
+  (`errors_not_bdd`); so the metrics with the axioms on options and on seen lots that have such a
+  bound, and for which not only what is possible counts, are exactly those with `β ≠ 0`
+  (`roughOrder_iff`). Errors in the chances of a seen lot alone give one more list for `ζ` times the
+  individual power (`lotRough_family_iff`). For misplaced chance no metric with these axioms has a
+  bound (`shift_not_bdd`).
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 
