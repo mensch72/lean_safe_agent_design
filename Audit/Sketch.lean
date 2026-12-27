@@ -580,6 +580,7 @@ import Trial.Power.TrajCountTreeModel
 import Trial.Power.UncertainClash
 import Trial.Power.UncertainGoals
 import Trial.Power.UncertainLearning
+import Trial.Power.UncertainLeast
 import Trial.Power.UncertainLook
 import Trial.Power.UncertainMean
 import Trial.Power.UncertainModels

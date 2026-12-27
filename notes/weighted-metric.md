@@ -842,16 +842,18 @@ robot can also look.
   volume 1. An act shows which model
   holds and leaves only the chance `δ` of the goal there. For every `δ > 0` there is a `k` for which
   the count does not fall (`look_pays`). For `ζ = 2` and `k = 4` the chance `δ = 1/2` is enough: the
-  count is 1.25 before and after the act (by hand).
+  count is 1.25 before and after the act (`look_pays_four`).
 * *Chances first, `ζ < 1`.* A mere look can lower the count, here from `1 + k^(1 − ζ)` to 2,
   although it takes nothing away (`look_costs`).
 
 **How far apart the versions are.** For `ζ ≥ 1` and `k` equally likely models the power of a player
 from the averaged chances is at most `(1/ζ) log₂` of the mean count, and at most `(1 − 1/ζ) log₂ k`
-bits less (`even_models_bits`). Let a player surely reach one goal in each of `k` equally likely
-models, another one in each. Then the power is `1/ζ` in each model, and `(1/ζ) log₂ (1 + k^(1 − ζ))`
-from the averaged chances (`own_goals`). With many models this goes to 0 for `ζ > 1` and grows
-without bound for `ζ < 1`.
+bits less (`even_models_bits`). This is the least bound that depends only on `ζ` and `k`
+(`even_models_least`): with `n` open doors in each model, different ones in each, the counts are
+`1 + n` and `1 + n k^(1 − ζ)`, and for many doors the difference comes as near to the bound as one
+likes. Let a player surely reach one goal in each of `k` equally likely models, another one in each.
+Then the power is `1/ζ` in each model, and `(1/ζ) log₂ (1 + k^(1 − ζ))` from the averaged chances
+(`own_goals`). With many models this goes to 0 for `ζ > 1` and grows without bound for `ζ < 1`.
 
 **Over time.** The metric of Section 1 can be used in two ways if the model is uncertain, and they
 give the two versions.
