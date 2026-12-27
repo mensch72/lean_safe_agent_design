@@ -3,16 +3,16 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 868 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 874 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 53 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 273: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 276: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 90: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 126: which axioms a given metric or rule meets, without a characterisation
+  * **verdicts**, 129: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 118: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
   * **example**, 91: worked numbers, or a test that a definition can be computed
   * **tools**, 168: lemmas and constructions that other files use
@@ -46,7 +46,7 @@ The modules stand under 53 topics. The mark in front of a module:
 | [Families of rules, from axioms](#families-of-rules-from-axioms) | Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability? | 1 | 16 | 16 |
 | [What long-term power is compared with](#what-long-term-power-is-compared-with) | A decline from which level: the present one, the one at the start, the greatest that some action leaves? |  | 16 | 37 |
 | [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 38 |
-| [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 18 |
+| [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 24 |
 | [A principal whose wishes are uncertain](#a-principal-whose-wishes-are-uncertain) | The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do? |  |  | 6 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
 | [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 15 |
@@ -1033,7 +1033,10 @@ What does the rule become with several harms, principals or overseers, and what 
 * [`Constrained.Course.lotOnce_iff`](Trial/Rules/PrincipalsPlayOwn.lean#L598): one lot before the play, by one axiom: for the whole play only what the robot would do for each person alone counts.
 * [`Constrained.Course.lotEach_iff`](Trial/Rules/PrincipalsPlayOwn.lean#L458): a new lot in every choice, by two axioms: the robot only looks ahead, and in every choice only what it would do for each person alone counts.
 * [`Constrained.Course.ahead_no_share`](Trial/Rules/PrincipalsPlayShare.lean#L195): no way to help that only looks ahead gives each person the share of the weight in every play, whatever the strengths are, if two persons have a positive weight.
-* **Read first**: `ProposalPlus` (further parts of the rule), `Damage`, `Overseers`, `Principals` (one choice; `PrincipalsPlay…` for whole plays); the hierarchy versions are in the next topic (`HierPlus`, `HierDamage`, `HierPrincipals`).
+* [`Constrained.Course.lotOnce_iff_say`](Trial/Rules/PrincipalsPlaySay.lean#L365): one lot before the play, from agreement and a limit on what a report can change.
+* [`Constrained.Course.turns_iff`](Trial/Rules/PrincipalsTurnsIff.lean#L123): among all schedules, only one lot before the play has a small say, and only it gives shares, for plays with at most `K` choices.
+* [`Constrained.Course.turns_spread_le`](Trial/Rules/PrincipalsTurnsSpread.lean#L475): taking turns is never more risky than one lot before the play: if the same choice comes `K` times and each person has the same chance in each of them, then the means are the same, and the mean square distance from any number is greatest for one lot.
+* **Read first**: `ProposalPlus` (further parts of the rule), `Damage`, `Overseers`, `Principals` (one choice; `PrincipalsPlay…` for whole plays, `PrincipalsTurns…` for taking turns); the hierarchy versions are in the next topic (`HierPlus`, `HierDamage`, `HierPrincipals`).
 * Notes: [`proposed-rule`](notes/proposed-rule.md).
 
 | | in the trial, `Trial/` | what it holds |
@@ -1047,11 +1050,17 @@ What does the rule become with several harms, principals or overseers, and what 
 | version | [`Rules/Principals`](Trial/Rules/Principals.lean) | Several principals at one choice: one sum, or a lottery between their own rules (a characterisation of the lottery (`lottery_iff`)) |
 | version | [`Rules/PrincipalsPlay`](Trial/Rules/PrincipalsPlay.lean) | A robot that helps several persons over a whole play (several principals over a whole play: one lot before it, a lot in every choice, one sum) |
 | version | [`Rules/PrincipalsPlayOwn`](Trial/Rules/PrincipalsPlayOwn.lean) | Two axioms for whole plays, and the two lotteries that they leave (axioms that leave one lot before the play, or a new lot in every choice) |
+| version | [`Rules/PrincipalsPlaySay`](Trial/Rules/PrincipalsPlaySay.lean) | One lot before the play, from agreement and a limit on what a report can change (one lot before the play, from agreement and a limit on what a report can change) |
 | version | [`Rules/PrincipalsRule`](Trial/Rules/PrincipalsRule.lean) | The proposed rule with several principals |
+| version | [`Rules/PrincipalsTurns`](Trial/Rules/PrincipalsTurns.lean) | Taking turns: ways to help several persons that remember who has been helped (several principals take turns by a schedule: what a report can change, which share is guaranteed) |
+| version | [`Rules/PrincipalsTurnsRenew`](Trial/Rules/PrincipalsTurnsRenew.lean) | A lot that is drawn again now and then (a lot that is drawn again now and then) |
 | version | [`Rules/PrincipalsWorst`](Trial/Rules/PrincipalsWorst.lean) | Several principals at one choice: the worst off first |
 | verdicts | [`Rules/PrincipalsPlayGain`](Trial/Rules/PrincipalsPlayGain.lean) | What a person gains by exaggerating, over a whole play (what a person gains by exaggerating over a whole play) |
 | verdicts | [`Rules/PrincipalsPlayShare`](Trial/Rules/PrincipalsPlayShare.lean) | Shares of a whole play, and ways to help that only look ahead (shares of a whole play exclude rules that only look ahead; a threat) |
 | verdicts | [`Rules/PrincipalsSay`](Trial/Rules/PrincipalsSay.lean) | Several principals at one choice: what exaggerating gains, and what everybody is assured of (for the two rules of Principals) |
+| verdicts | [`Rules/PrincipalsTurnsIff`](Trial/Rules/PrincipalsTurnsIff.lean) | Taking turns: only one lot before the play has a small say, and only it gives shares (among schedules only one lot before the play has a small say or gives shares) |
+| verdicts | [`Rules/PrincipalsTurnsSpread`](Trial/Rules/PrincipalsTurnsSpread.lean) | What taking turns is good for: less risk in separate choices (mean and risk of schedules in separate choices) |
+| verdicts | [`Rules/PrincipalsTurnsVeto`](Trial/Rules/PrincipalsTurnsVeto.lean) | Taking turns: neither the bound on the say nor the one on the share can be improved (the bounds for schedules cannot be improved) |
 | example | [`Rules/DamageExample`](Trial/Rules/DamageExample.lean) | A dilemma: two harms, and at one state one of them must happen (shows that the two ways of charging in DamageSeveral can lead to different behaviour) |
 | example | [`Rules/OverseersExample`](Trial/Rules/OverseersExample.lean) | Two overseers and a switch: what each version of the rule notices |
 | tools | [`Rules/ProposalPlus`](Trial/Rules/ProposalPlus.lean) | The proposed rule with further parts (one further cost in the score; used for several overseers and several principals) |
