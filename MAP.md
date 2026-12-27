@@ -3,16 +3,16 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 917 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 919 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 55 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 296: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 297: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 92: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 141: which axioms a given metric or rule meets, without a characterisation
+  * **verdicts**, 142: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 119: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
   * **example**, 94: worked numbers, or a test that a definition can be computed
   * **tools**, 173: lemmas and constructions that other files use
@@ -48,7 +48,7 @@ The modules stand under 55 topics. The mark in front of a module:
 | [Families of rules, from axioms](#families-of-rules-from-axioms) | Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability? | 1 | 16 | 16 |
 | [What long-term power is compared with](#what-long-term-power-is-compared-with) | A decline from which level: the present one, the one at the start, the greatest that some action leaves? |  | 16 | 37 |
 | [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 38 |
-| [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 39 |
+| [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 40 |
 | [A principal whose wishes are uncertain](#a-principal-whose-wishes-are-uncertain) | The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do? |  |  | 6 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
 | [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 17 |
@@ -57,7 +57,7 @@ The modules stand under 55 topics. The mark in front of a module:
 | [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 9 | 25 |
 | **The axioms of the EMPO paper** | | | | |
 | [The objects that the axioms speak of](#the-objects-that-the-axioms-speak-of) | Which data does a metric read, and on which domain? |  | 2 | 7 |
-| [What holds, what fails, what repairs it](#what-holds-what-fails-what-repairs-it) | Do the paper's axioms leave its metrics, level by level? | 5 | 264 | 38 |
+| [What holds, what fails, what repairs it](#what-holds-what-fails-what-repairs-it) | Do the paper's axioms leave its metrics, level by level? | 5 | 264 | 39 |
 | [Moves that take time: the SemiMarkov and the Tick domain](#moves-that-take-time-the-semimarkov-and-the-tick-domain) | The same where moves have durations. | 5 |  | 35 |
 | [Goals as trajectories: which count of possibilities](#goals-as-trajectories-which-count-of-possibilities) | If a goal is a course of events, which weighted count of courses do the axioms leave? | 3 | 12 | 38 |
 | [Renaming, and the order of simultaneous events](#renaming-and-the-order-of-simultaneous-events) | Do the metrics ignore names, and the order in which simultaneous moves are written? |  | 4 | 22 |
@@ -1114,8 +1114,9 @@ What does the rule become with several harms, principals or overseers, and what 
 * [`Constrained.Course.lotOnce_iff_say`](Trial/Rules/PrincipalsPlaySay.lean#L365): one lot before the play, from agreement and a limit on what a report can change.
 * [`Constrained.Course.turns_iff`](Trial/Rules/PrincipalsTurnsIff.lean#L123): among all schedules, only one lot before the play has a small say, and only it gives shares, for plays with at most `K` choices.
 * [`Constrained.Course.turns_spread_le`](Trial/Rules/PrincipalsTurnsSpread.lean#L475): taking turns is never more risky than one lot before the play: if the same choice comes `K` times and each person has the same chance in each of them, then the means are the same, and the mean square distance from any number is greatest for one lot.
-* [`Ledger.ledger_share`](Trial/Rules/Ledger.lean#L442): with the record everybody gets in every play nearly the mean of the lot, up to the part `1 − θ` and a constant that does not depend on the length of the play.
+* [`Ledger.ledger_share`](Trial/Rules/Ledger.lean#L443): with the record everybody gets in every play nearly the mean of the lot, up to the part `1 − θ` and a constant that does not depend on the length of the play.
 * [`Ledger.loss_needed`](Trial/Rules/LedgerLimits.lean#L471): without a lot, somebody can lack an amount of the order `√n` after `n` choices, whatever way to help the robot follows.
+* [`Ledger.loss_many`](Trial/Rules/LedgerMany.lean#L403): The loss grows with the number of persons: whatever way to help the robot follows, if it draws no lot, there is a play of at most `n` choices after which somebody has got at least `G √(n ⌊log₂ N⌋) / 10` less than what is due, where `N` is the number of persons.
 * [`Ledger.leastFirst_iff`](Trial/Rules/LedgerEven.lean#L142): which ways keep the totals so close.
 * [`Ledger.not_close_and_shares`](Trial/Rules/LedgerEven.lean#L442): no way to help keeps the totals close and gives everybody a share.
 * [`Constrained.Course.record_share`](Trial/Rules/LedgerAheadShare.lean#L207): What a record gives without a lot: at least `V_i − (1 − w i) Z_i − G √(K ln N / 2)` for everybody.
@@ -1153,6 +1154,7 @@ What does the rule become with several harms, principals or overseers, and what 
 | link | [`Rules/AppraisalVersions`](Trial/Rules/AppraisalVersions.lean) | Several harms by the mean, the worst and the best case (the mean, the worst and the best case; when the two ways of charging agree) |
 | verdicts | [`Rules/LedgerAheadLimits`](Trial/Rules/LedgerAheadLimits.lean) | When a share of the whole play can be promised, and when not (when a share of the whole play can be promised: neither condition can be left out) |
 | verdicts | [`Rules/LedgerLimits`](Trial/Rules/LedgerLimits.lean) | Without a lot somebody can lack an amount of the order `√n` (without a lot the loss has to grow like the square root of the number of choices) |
+| verdicts | [`Rules/LedgerMany`](Trial/Rules/LedgerMany.lean) | With many persons somebody can lack an amount of the order `√(n log N)` (with N persons the loss has to grow like the square root of n log N) |
 | verdicts | [`Rules/PrincipalsPlayGain`](Trial/Rules/PrincipalsPlayGain.lean) | What a person gains by exaggerating, over a whole play (what a person gains by exaggerating over a whole play) |
 | verdicts | [`Rules/PrincipalsPlayShare`](Trial/Rules/PrincipalsPlayShare.lean) | Shares of a whole play, and ways to help that only look ahead (shares of a whole play exclude rules that only look ahead; a threat) |
 | verdicts | [`Rules/PrincipalsSay`](Trial/Rules/PrincipalsSay.lean) | Several principals at one choice: what exaggerating gains, and what everybody is assured of (for the two rules of Principals) |
@@ -1430,8 +1432,9 @@ Do the paper's axioms leave its metrics, level by level?
 * **Main theorem** [`firstTheoremTRoundSC`](SafeAgents/Power/Axioms/FirstTSC.lean#L525): `FirstTheoremTRoundSC` holds (proved in Lean): `firstTheoremIPRound` gives `IPLogForm`, `firstTheoremPRoundSum` gives `PPLogSumForm`, and `firstTSC_forms` gives the forms.
 * **Main theorem** [`firstTheoremLRoundSC`](SafeAgents/Power/Axioms/FirstLRound.lean#L420): `FirstTheoremLRoundSC`, proved: `firstTheoremLRoundSC_of_TRoundSC` applied to `firstTheoremTRoundSC`.
 * [`roundCapability_form_iff`](Trial/Power/RoundCapabilityForms.lean#L556): The first theorem on capability in both directions: in rounds the axioms (C1a) to (C6a) hold if and only if the capability is 1 in the goal, 0 at an end outside it, and `F (E f(C(s′)))` elsewhere, for some continuous and strictly growing `f` and `F` with `F (f 0) = 0` and `F (f 1) < 1`.
-* [`roundCapability_iff`](Trial/Power/RoundCapability.lean#L1097): Five axioms leave exactly the EMPO paper's capability in rounds: (C2a), the capability is 0 exactly if the goal cannot be reached; (C3), it is 1 in the goal and below 1 elsewhere; (C6a), what two laws have in common does not matter for which is better; (CF), failure scaling; and (CDs), a sure step ….
+* [`roundCapability_iff`](Trial/Power/RoundCapability.lean#L1110): Five axioms leave exactly the EMPO paper's capability in rounds: (C2a), the capability is 0 exactly if the goal cannot be reached; (C3), it is 1 in the goal and below 1 elsewhere; (C6a), what two laws have in common does not matter for which is better; (CF), failure scaling; and (CDs), a sure step ….
 * [`roundCapability_factors_iff`](Trial/Power/RoundCapabilityForms.lean#L1000): Chances that multiply in place of failure scaling: (C1a) to (C6a), (CM) and (CDs) hold if and only if the capability is `(E κ ^ τ) ^ σ` for some `κ` between 0 and 1 and some `σ > 0`.
+* [`roundCapability_lag_iff`](Trial/Power/RoundCapabilityDelay.lean#L337): Capability in rounds without consistent delay.
 * **Read first**: The first theorems are proved in the library. Here are the claims that turned out false, with their counter-models, and the paper's own formulas (`Axioms/Paper`). `RoundCapability…`: which axioms leave exactly the paper's capability in rounds.
 * Notes: [`power-axiomatics`](notes/power-axiomatics.md), [`phase-a-gac-ip`](notes/phase-a-gac-ip.md), [`phase-a-ip-findings`](notes/phase-a-ip-findings.md), [`phase-a-ptl-findings`](notes/phase-a-ptl-findings.md), [`phase-b-embedding`](notes/phase-b-embedding.md), [`phase-b-ip-lp`](notes/phase-b-ip-lp.md).
 
@@ -1710,6 +1713,7 @@ Do the paper's axioms leave its metrics, level by level?
 | version | [`Power/IPPointwiseRound`](Trial/Power/IPPointwiseRound.lean) | Individual power on models in rounds is not negative where every state lies in a goal (pointwise, used by no file; `SafeAgents.firstP_ip_nonneg` has it from the capability axioms) |
 | version | [`Power/PaperResultsCor1`](Trial/Power/PaperResultsCor1.lean) | A loss of one person's power is not made up by gains of a few others, at any initial level |
 | version | [`Power/RoundCapability`](Trial/Power/RoundCapability.lean) | Which axioms leave exactly the EMPO paper's capability in rounds (five axioms that leave exactly the capability of the EMPO paper in rounds) |
+| version | [`Power/RoundCapabilityDelay`](Trial/Power/RoundCapabilityDelay.lean) | Capability in rounds without the axiom on consistent delay (the capabilities that are left without consistent delay: one factor for the last round, another for each earlier one) |
 | version | [`Power/RoundCapabilityForms`](Trial/Power/RoundCapabilityForms.lean) | The first theorem on capability in both directions, and chances that multiply (the first theorem on capability in both directions; chances that multiply in place of failure scaling) |
 | link | [`Power/Embedding`](Trial/Power/Embedding.lean) | The EMPO paper's acyclic models are the models in rounds, and its capability is ours there |
 | link | [`Power/EmbeddingOcc`](Trial/Power/EmbeddingOcc.lean) | Long-term power as a sum over time and as a sum over events differ only by a factor (over any ordered field; SafeAgents/Power/EmbeddingOcc.lean has the real numbers) |
