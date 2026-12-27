@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 13:23 UTC)
+## Resume here (27 December 2026, 13:35 UTC)
 
 - **State.** `main` is at merge batch 110 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -19,15 +19,16 @@ step, is in `HISTORY.md`.
 - **Running**: the main session. No agent and no helper session runs. The merge batches 1 to 110 are
   on `main`, and the generated files belong to batch 110. The paper draft (private folder
   `drafts/paper-power/`, 132 pages) is in step with `main`. The weekly limit is read from the newest
-  `rate_limit_event` of this session (field `seven_day.utilization`): 95 % at 13:09 UTC, 27
+  `rate_limit_event` of this session (field `seven_day.utilization`): 95 % at 13:32 UTC, 27
   December; it resets on 30 December, 23:00 UTC. At about 98 % the session stops with everything in
   order; an hourly scheduled task wakes it after the reset.
 - **Next, in this order.** (1) Batch 111, in progress: remarks of the paper draft that are only
   calculated by hand (its appendix "The calculations by hand"), as checked statements in Lean;
-  unfinished files lie in the private folder `drafts/merge-tools/b111/plain/`. (2) Open points of
-  `notes/proposed-rule.md`, Section 10, `notes/weighted-metric.md`, Section 8, and
-  `notes/goal-free.md`, Section 18. (3) The private reference page of definitions, which shows the
-  state of batch 88.
+  unfinished files lie in the private folder `drafts/merge-tools/b111/plain/` (so far
+  `Trial/Rules/PrincipalsTurnsAll.lean` and `Trial/Power/RemarksLevels.lean`, both without errors,
+  still without explanations). (2) Open points of `notes/proposed-rule.md`, Section 10,
+  `notes/weighted-metric.md`, Section 8, and `notes/goal-free.md`, Section 18. (3) The private
+  reference page of definitions, which shows the state of batch 88.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
