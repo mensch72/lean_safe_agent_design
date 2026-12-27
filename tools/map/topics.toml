@@ -221,6 +221,16 @@ modules = ["Rules/Damage*", "Rules/Solo", "Rules/Overseers*", "Rules/Principals*
 
 [[topic]]
 part = "Rules of the robot"
+name = "A principal whose wishes are uncertain"
+notes = ["proposed-rule"]
+ask = "The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do?"
+main = []
+also = ["SafeAgents.Constrained.Wishes.mean_iff", "SafeAgents.Constrained.Wishes.draw_iff", "SafeAgents.Constrained.Wishes.draw_iff_hint", "SafeAgents.Constrained.Quest.mean_near_most", "SafeAgents.Constrained.Quest.hint_can_hurt", "SafeAgents.Constrained.Quest.draw_no_ask"]
+order = "`Wishes` (the two rules and the axioms on sure types, hints and types that find the same), `WishesRules` (the characterisations), `WishesSay` (what one type can change), `WishesPlay` and `WishesAsk` (whole plays), `WishesAskExample`. `VersionsHint` in the topic of the proposed rule treats the value instead of the behaviour."
+modules = ["Rules/Wishes*"]
+
+[[topic]]
+part = "Rules of the robot"
 name = "Helping well enough: a level that is promised"
 notes = ["proposed-rule"]
 ask = "Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck?"

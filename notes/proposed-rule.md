@@ -94,6 +94,7 @@ promised and how well the rule keeps them.
 | | for several harms: reading 1 one by one or together (Section 9.1) | no |
 | several overseers | five ways to charge for what they lose (Section 9.2) | no, if the levels do not |
 | several principals | one sum, the worst off first, or a lottery (Section 9.3) | no |
+| `Q(s,a)`, if the principal's type is uncertain | the mean over the belief (`Proposal.assist`), or the robot draws a type by its belief and helps as if this type was sure (Section 9.6) | no |
 
 `V(s)` is the least probability of harm that the robot can still reach from `s`. `H(s)` is the
 probability of harm if the robot goes on with its rule. So reading 1 asks: how much of the chance to
@@ -223,7 +224,9 @@ is the mean over the robot's belief of what is good for each type of principal. 
 stays the same on average, whatever hint comes before the choice (`mean_iff_neutral`,
 `Proposal.assist_hint`, `HierProposal.assist_hint`). The version that assists the most likely type
 has this property only if all types agree (`guess_neutral_iff`); in an example its value falls from
-1 to 3/5 on average (`cup_guess`).
+1 to 3/5 on average (`cup_guess`). This is about the assistance part, not about what the robot does:
+Section 9.6 says what a hint does to its actions, and that it can lower what the principal gets on
+average.
 
 *The principal's best chance* **[Lean]** (`Trial/Rules/VersionsBestChance*.lean`). In the rule the
 principal acts as the robot forecasts for their goal. Another version asks for the greatest chance
@@ -890,6 +893,97 @@ promised. All chances are those of the robot's model. The axioms after luck spea
 a whole play the same fraction is the level `θ·B(s)`, which a state gives by itself; in the other
 two ways the level depends on the path, so the state has to hold it **[by hand]**.
 
+### 9.6 If the robot does not know what its principal wants
+
+Files: `Trial/Rules/Wishes*.lean`, **[Lean]**.
+
+The principal is of one of finitely many types (Section 3). A type says how good each action, or
+each end of a play, is for them, and the robot has a belief `b` over the types. The rule of Section
+2 helps by the mean over the belief. Another version draws a type by the belief and helps as if this
+type was sure. For one choice, with the strength `α` and the value `x(a,θ)` of the action `a` for
+the type `θ`:
+
+* *the mean* (`Wishes.meanRule`): the probability of `a` is proportional to `exp(α ∑_θ b_θ x(a,θ))`;
+* *a drawn type* (`Wishes.drawRule`): it is `∑_θ b_θ p_θ(a)`, where `p_θ(a)` is proportional to
+  `exp(α x(a,θ))`.
+
+Formally the types take the place of the persons in Section 9.3: the mean is one sum with the
+strengths `α b_θ`, and the drawn type is a lottery with the weights `b_θ`. What is new is that the
+weights are a belief, which changes with what the robot sees.
+
+**By axioms.** Both help a sure type softly, with the strength `α` (`SureWish`). For both, two types
+that find the same in all actions at hand count as one type, with the sum of their probabilities
+(`JoinsAlike`). What sets them apart is in this table; the first two rows need at least three
+actions and three types.
+
+| version | holds exactly if a sure type is helped softly, and | theorem |
+|---|---|---|
+| the mean, `α ≥ 0` | types that find the same count as one, and for each belief: no action has the probability 0 (D3), the ratio of two probabilities does not depend on what else is at hand (D4), an action that no type finds worse than another one is at least as probable (`AllAgree`), and nobody's zero counts (`NoZero`) | `Wishes.mean_iff` |
+| a drawn type, `α ≠ 0` | types that find the same count as one, and for each belief the probability of an action reads only the probabilities that it would have for each type alone (`ReadsOwn`) | `Wishes.draw_iff` |
+| a drawn type, any `α` | a hint that the robot sees before it acts changes the probability of each action by 0 on average (`HintFree`) | `Wishes.draw_iff_hint` |
+
+So the mean of the values over the belief is a result here, not an assumption. The weights are the
+probabilities of the belief because types that find the same may be joined
+(`Wishes.weights_of_joins`).
+
+**How much one type can change**, for `α > 0`:
+
+| property | the mean | a drawn type |
+|---|---|---|
+| other values for one type `θ` change no probability by more than `b_θ` | no: if `b_θ > 0`, some values bring the probability of any action as near to 1 as one likes (`mean_takeOver`) | yes (`draw_smallSay`) |
+| the same, if the values of `θ` stay in an interval of the length `D` | they change no probability by more than `α b_θ D/2` (`mean_say_bounded`) | yes |
+| the ratio of two probabilities does not depend on what else is at hand | yes | only if one type is sure (`draw_ratio_only_sure`) |
+| a hint changes no probability on average | no (`mean_not_hintFree`) | yes |
+
+**Over a whole play** (`Quest`). Now there are also events that the robot sees and whose
+probabilities may depend on the type, for example what the principal does. The belief changes by
+Bayes' rule. In each choice the mean is soft on what an action is worth on average over the belief
+at that moment, given how the robot goes on (`Quest.meanWay`).
+
+* *Near the best.* On average over the belief the mean stays at most `S/α` below the best that the
+  robot could do for the principal with what it knows and will see (`Quest.mean_near_most`). Here
+  `S` is the greatest sum of the numbers `ln N` on a way through the play, for choices between `N`
+  actions.
+* *A hint can hurt.* For a robot that always does the best, a free hint never lowers what the
+  principal gets on average (`Quest.most_mix`). For the soft one a hint before the play lowers it by
+  at most `S/α` (`Quest.hint_loss_le`), and it can lower it, for every strength
+  (`Quest.hint_can_hurt`). In the example both types find the same one of two ends better, the first
+  by `2u`, the second by `6u`, with `u = ln 2/α`. Without a hint the robot takes the better end with
+  the probability 16/17, which gives `64/17 u ≈ 3.76 u` on average; if a hint tells it the type, the
+  principal gets `244/65 u ≈ 3.75 u`. The reason is the softness: the robot takes the worse end the
+  more often, the less seems to be at stake.
+* *The soft maximum.* Suppose a choice is not worth the mean of what the robot will do in it, but
+  `(1/α) ln ∑_a exp(α q(a))`, which also counts the freedom of the robot's own choice. Then no hint
+  lowers the value (`Quest.softMax_hint`).
+* *Who asks?* In a play the other version draws a type in every choice, by the belief at that
+  moment, and does what it would do if this type was sure (`Quest.drawStep`); the same two axioms as
+  in the last row of the first table single it out in each choice (`Quest.drawStep_iff`). Each type
+  is sure of itself. So to look for a sign and then to go on is worth the same for it as to go on at
+  once (`Quest.sureValue_sign`), and the robot does both with the same probability, however much the
+  sign would tell (`Quest.draw_no_ask`). If asking costs every type `c`, it is less probable by the
+  factor `exp(−α c)` (`Quest.draw_price`).
+
+*An example.* Two types with even chances want opposite ends. The end that one wants is worth 1 for
+them, the other one 0. The robot can choose an end at once, or ask first and learn the type.
+
+| | the mean | a drawn type |
+|---|---|---|
+| the robot asks first with a probability | above 1/2 for `α > 0` (`Quest.mean_asks`), of at least `1 − e^(−α/4)` for `α ≥ ln 3` (`Quest.mean_asks_surely`) | of 1/2 (`Quest.draw_asks`) |
+| on average the principal gets | at least `1 − 2 ln 2/α` (`Quest.mean_value`) | `1/4 + s/2 < 3/4` with `s = e^α/(e^α + 1)` (`Quest.draw_value`) |
+
+**Known relatives.** To act by a type that is drawn from the present belief is the idea of Thompson
+(1933) for the choice between two treatments; Ortega and Braun (2010) derive such a rule, with
+controllers in the place of types, from a principle of least relative entropy. The mean is what
+assistance games use (Hadfield-Menell et al. 2016), there with a best action instead of a soft
+choice. That free information never hurts who maximises expected utility is a result of Good (1967).
+
+**Where this is limited.** The mean compares the values of different types, so the scale of each
+type counts; the drawn type compares nothing between types. That a hint changes nothing on average
+is asked of each choice taken alone. For two choices together it fails for the drawn type, too:
+without a hint the two draws are independent, and after a hint that tells the type both fall on this
+type **[by hand]**. In the model the robot's own actions tell it nothing about the type. A drawn
+type is helped as if it was sure, now and later; the lots of Section 9.3 count what really follows.
+
 ## 10. Open points, and the definitions that carry meaning
 
 * The versions of `r`, `m` and `ρ` stand side by side and the strengths are parameters: nothing is
@@ -907,7 +1001,8 @@ two ways the level depends on the path, so the state has to hold it **[by hand]*
   of states in rounds, with a law of the humans under that goal; on a hierarchy it is a chain of
   waypoints, and its chance also counts the discount of the present move. The other quantities have
   the same form; assistance differs by the factor of one round's discount **[by hand]**.
-* The belief is a function of the state. That it follows Bayes' rule is not demanded in Lean.
+* The belief is a function of the state. That it follows Bayes' rule is not demanded in Lean, except
+  in the plays of Section 9.6.
 * Definitions that carry meaning (`notes/readings.md`, Section 5, says of the main ones what each
   says and which other versions there are): the data (`Proposal`, `Proposal.Ok`), each quantity of
   Section 4, the floor `ε`, what the humans may do (`Proposal.May`), the readings that use it, and
@@ -933,5 +1028,7 @@ two ways the level depends on the path, so the state has to hold it **[by hand]*
   `HierProposal.Promise`, `.bestAttain`, `.Steps`, `.Discounts`), a lot whose result is seen
   (`Luck`, `HandOn`) with the axioms on it, and "at least as good" for a level that is to be met
   (`AsGood`, `SeveralAxiom.HoldsExact`); the losses of one play (`lossMean`, `lossChance`), the
-  principal's best chance (`bestGoal`, `ActsAlone`), and what the robot can promise where people do
-  not see its lots (`OpenHier.hiddenLeast`, `.lotRise`).
+  principal's best chance (`bestGoal`, `ActsAlone`), what the robot can promise where people do not
+  see its lots (`OpenHier.hiddenLeast`, `.lotRise`), and an uncertain principal (`Wishes.meanRule`,
+  `.drawRule`, `Quest`, `Quest.meanWay`, `.drawStep`) with the axioms on it (`Wishes.SureWish`,
+  `.HintFree`, `.JoinsAlike`).

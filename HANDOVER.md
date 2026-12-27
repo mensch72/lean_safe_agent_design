@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 03:43 UTC)
+## Resume here (27 December 2026, 03:47 UTC)
 
-- **State.** `main` is at merge batch 88 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 89 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -17,23 +17,16 @@ step, is in `HISTORY.md`.
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
 - **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
-  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 85 % at 02:57 UTC,
-  27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
-  closing order below is done. Merge batch 89 is in work in the main checkout, not committed yet:
-  `Trial/Rules/Wishes.lean`, `WishesRules.lean`, `WishesSay.lean`, `WishesPlay.lean`,
-  `WishesAsk.lean`, `WishesAskExample.lean` (proofs and explanations done, the check of the
-  explanations reports nothing); copies in the private `drafts/task-orders/lean/`.
-- **Next, in this order.** (a) Batch 89: what the robot does if it is uncertain what its principal
-  wants. Two versions: the mean of the utilities over the belief (`meanRule`), or a type drawn by
-  the belief (`drawRule`). Proved: each of them by axioms (`mean_iff`, `draw_iff`, `draw_iff_hint`),
-  who can take over, a bound on a common scale (`mean_say_bounded`), how near the mean comes to the
-  best possible over a whole play and what a hint can cost (`Quest.mean_near_most`,
-  `Quest.hint_loss_le`), a hint that hurts (`Quest.hint_can_hurt`), who sees a use in asking
-  (`Quest.draw_no_ask`, `Quest.mean_asks_surely`). To do: a section of `notes/proposed-rule.md`,
-  registers, merge, generated files, paper (Section 11). (b) Ways to help several people that
-  remember what has been done, between the two lotteries (Section 10 of that note), and Section 8 of
-  `notes/weighted-metric.md`. (c) Closing order at 95 % of the weekly limit: all committed and
-  pushed, paper built and sent, private copies made, this file true.
+  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 85 % at 03:43 UTC,
+  27 December; from 95 % on only the closing order.
+- **Next, in this order.** (1) The generated files after batch 89. (2) The paper draft (private
+  folder `drafts/paper-power/`): an uncertain principal in the section on the robot's behaviour,
+  with claims and index of formal statements; build, push, send the PDF. (3) Ways to help several
+  people that remember what has been done, between the two lotteries (`notes/proposed-rule.md`,
+  Section 10), and the open points of `notes/weighted-metric.md`, Section 8. (4) The private site
+  "What the definitions say" shows the state of batch 88; a new state after some more batches. (5)
+  From 95 % of the weekly limit on: nothing new, only the closing order (all committed and pushed,
+  paper built, pushed and sent, this file true and complete).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -63,7 +56,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 88 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 89 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -242,6 +235,24 @@ step, is in `HISTORY.md`.
   (`.each_threat`, `.each_not_smallSay`). Files `Trial/Power/UncertainLook.lean`,
   `Trial/Rules/PrincipalsPlay.lean`, `PrincipalsPlayGain.lean`, `PrincipalsPlayShare.lean`,
   `PrincipalsPlayOwn.lean`; notes `weighted-metric.md` (7.2), `proposed-rule.md` (9.3, 10).
+- **Merge batch 89 (27 December, GATE-OK at 03:47 UTC): what the robot does if it is uncertain what
+  its principal wants.** The principal is of one of finitely many types, and the robot has a belief
+  about it. Two versions for one choice: the mean of the values over the belief
+  (`Constrained.Wishes.meanRule`; this is how the proposed rule helps), or a type is drawn by the
+  belief and helped as if it was sure (`.drawRule`). Both are singled out by axioms. The mean: a
+  sure type is helped softly, types that find the same count as one, and for each belief (D3), (D4),
+  `AllAgree`, `NoZero` (`.mean_iff`). The drawn type: the first two and `ReadsOwn` (`.draw_iff`), or
+  the first one and "a hint changes no probability on average" (`.draw_iff_hint`). With the mean a
+  type with a small probability can take over by great numbers (`.mean_takeOver`); on a common scale
+  of the length `D` its say is at most `α p D/2` (`.mean_say_bounded`); with a drawn type it is
+  never more than `p` (`.draw_smallSay`). Whole plays with signs (`Quest`): the mean stays at most
+  `S/α` below the best, `S` the greatest sum of `ln N` on a way (`Quest.mean_near_most`), so a hint
+  costs at most this (`.hint_loss_le`); it can cost something even if all types agree on the better
+  action (`.hint_can_hurt`), but never if a choice is worth its soft maximum (`.softMax_hint`). A
+  robot that draws a type sees no use in asking (`.draw_no_ask`); in an example the mean asks with a
+  probability of at least `1 − e^(−α/4)`, the drawn type with 1/2 (`.mean_asks_surely`,
+  `.draw_asks`). Files `Trial/Rules/Wishes*.lean` (six); `notes/proposed-rule.md`, Section 9.6. No
+  `sorry`.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

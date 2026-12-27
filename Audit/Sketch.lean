@@ -816,6 +816,12 @@ import Trial.Rules.VersionsTail
 import Trial.Rules.VersionsTailHappens
 import Trial.Rules.VersionsTailHier
 import Trial.Rules.VersionsThreshold
+import Trial.Rules.Wishes
+import Trial.Rules.WishesAsk
+import Trial.Rules.WishesAskExample
+import Trial.Rules.WishesPlay
+import Trial.Rules.WishesRules
+import Trial.Rules.WishesSay
 import Trial.Steer.EventAgree
 import Trial.Steer.EventEx
 import Trial.Steer.EventImage

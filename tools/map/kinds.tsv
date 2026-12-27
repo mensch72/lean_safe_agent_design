@@ -874,6 +874,12 @@ Trial/Rules/VersionsTail	version		how likely one play's losses exceed the averag
 Trial/Rules/VersionsTailHappens	version		VersionsTail for what happens, not for what the rule reads: false as stated, holds with a further term
 Trial/Rules/VersionsTailHier	version		VersionsTail on hierarchies
 Trial/Rules/VersionsThreshold	example		the rule with a threshold as one case
+Trial/Rules/Wishes	version		an uncertain principal: the mean over the belief, or a type drawn by the belief
+Trial/Rules/WishesAsk	version		a type drawn in every choice; a hint that hurts; who sees a use in asking
+Trial/Rules/WishesAskExample	example		ask first or choose at once, with two opposite types
+Trial/Rules/WishesPlay	version		the mean over a whole play with signs: distance from the best, cost of a hint
+Trial/Rules/WishesRules	version		axioms that leave the mean, or the drawn type
+Trial/Rules/WishesSay	verdicts		what one type can change under the two rules of Wishes
 Trial/Steer/EventAgree	link		under the condition of one robot move per event
 Trial/Steer/EventEx	example		also shows where the two readings of a goal in EventAgree differ
 Trial/Steer/EventImage	link
