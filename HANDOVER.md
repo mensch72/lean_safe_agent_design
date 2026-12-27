@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 09:00 UTC)
+## Resume here (27 December 2026, 09:08 UTC)
 
 - **State.** `main` is at merge batch 100 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,15 +17,18 @@ step, is in `HISTORY.md`.
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
 - **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
-  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 92 % at 08:56 UTC,
+  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 92 % at 09:05 UTC,
   27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
   closing order is done.
-- **Next, in this order.** (1) The generated files after batch 100, and the results of the batches
-  99 and 100 in the paper draft (private folder `drafts/paper-power/`, in step with batch 98; the
-  theorem on shares without luck gets the better constant, and after it comes one on whole plays;
-  rows of `claims.md` from R77 on). (2) The least factor for `η < 1` (`notes/weighted-metric.md`,
-  Section 8). (3) The reference site after some more batches. (4) Closing order at 95 % of the
-  weekly limit: all committed and pushed, paper built and sent, private copies made, this file true.
+- **Next, in this order.** (1) Batch 101: capability in rounds. Three more axioms (failure scaling,
+  timing of risk, consistent delay; `notes/power-axiomatics.md`, Section 2, so far by hand only)
+  should leave exactly the EMPO paper's capability `γ E C(s′)`; to be proved in Lean with the lemmas
+  `LemmaV1` to `LemmaV3` (`SafeAgents/Power/Axioms/Realise.lean`), then the note, the paper's
+  appendix on capability and row C9 of `claims.md`. The paper draft (private folder
+  `drafts/paper-power/`, 128 pages) is in step with batch 100. (2) The least factor for `η < 1`
+  (`notes/weighted-metric.md`, Section 8). (3) The reference site after some more batches. (4)
+  Closing order at 95 % of the weekly limit: all committed and pushed, paper built and sent, private
+  copies made, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
