@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 06:15 UTC)
+## Resume here (27 December 2026, 06:26 UTC)
 
 - **State.** `main` is at merge batch 92 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,17 +16,20 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. No agent and no helper session runs. The paper draft (private
-  folder `drafts/paper-power/`, commit `b834a49`, 120 pages) has all corrections from the two
-  readers' reports of 27 December, a new order of sections and the results on a model that is only
-  roughly right; it compiles without an open reference. Next: private copies, then the open points
-  below. The weekly limit is read from the newest `rate_limit_event` of this session (field
-  `seven_day.utilization`): 88 % at 06:11 UTC, 27 December; it resets on 30 December, 23:00 UTC.
+- **Running**: the main session. No agent and no helper session runs. Batch 93 is in work: if the
+  robot follows the soft rule, the error of a model that is only roughly right has to grow by a
+  factor of at least `1 + 2 β` in every move, even if all chances are right and only the values at
+  the edge are a little off (`Trial/Rules/RoughGrows.lean`, `RoughGrowsWorld.lean`,
+  `RoughGrowsRule.lean`, `RoughGrowsFactor.lean`, theorems `error_grows`, `bound_grows`): proved in
+  the main checkout, not yet explained or merged. The paper draft (private folder
+  `drafts/paper-power/`, commit `b834a49`, 120 pages) has all corrections of the two readers. The
+  weekly limit is read from the newest `rate_limit_event` of this session (field
+  `seven_day.utilization`): 88 % at 06:18 UTC, 27 December; it resets on 30 December, 23:00 UTC.
   From 95 % on nothing new is begun; only the closing order is done.
 - **Next, in this order.** (1) Done: the generated files after batch 92. (2) Done: the paper draft
-  with the corrections of both readers and the part on a model that is only roughly right. (3) Open
-  points: whether the bound for the soft rule has to grow in every step (`notes/weighted-metric.md`,
-  Section 8); ways to help several persons that react to what each has got so far
+  with the corrections of both readers and the part on a model that is only roughly right. (3) Batch
+  93 (see above): explanations, `notes/weighted-metric.md` 7.4 and 8, registers, merge, dump, paper.
+  Then open points: ways to help several persons that react to what has happened
   (`notes/proposed-rule.md`, Section 10); several harms with the readings of what the humans may do.
   (4) The reference site after some more batches. (5) Closing order at 95 % of the weekly limit: all
   committed and pushed, paper built and sent, private copies made, this file true.
