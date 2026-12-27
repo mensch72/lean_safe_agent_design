@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 13:47 UTC)
+## Resume here (27 December 2026, 13:53 UTC)
 
 - **State.** `main` is at merge batch 111 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,16 +17,18 @@ step, is in `HISTORY.md`.
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
 - **Running**: the main session. No agent and no helper session runs. The merge batches 1 to 111 are
-  on `main`. The weekly limit is read from the newest `rate_limit_event` of this session (field
-  `seven_day.utilization`): 95 % at 13:32 UTC, 27 December; at 98 % the session stops with
-  everything in order and goes on after the reset (30 December, 23:00 UTC).
-- **Next, in this order.** (1) The generated files after batch 111, and its results in the paper
-  draft (private folder `drafts/paper-power/`, in step with batch 110): the marks for calculations
-  by hand that are now covered go. (2) Batch 112, further remarks of this kind in Lean: rounds in
-  which different paths meet in one state (`notes/goal-free.md`, Section 10), and the small examples
-  of `notes/proposed-rule.md` that are marked **[by hand]**. (3) Open points of the notes:
+  on `main`, and the generated files belong to batch 111. The paper draft (private folder
+  `drafts/paper-power/`, 131 pages) is in step with `main`. The weekly limit is read from the newest
+  `rate_limit_event` of this session (field `seven_day.utilization`): 96 % at 13:44 UTC, 27
+  December; at about 98 % the session stops with everything in order and goes on after the reset (30
+  December, 23:00 UTC).
+- **Next, in this order.** (1) Batch 112, further remarks that are only calculated by hand so far:
+  rounds in which different paths meet in one state (`notes/goal-free.md`, Section 10), and the
+  small examples of `notes/proposed-rule.md` that are marked **[by hand]**; unfinished files will
+  lie in the private folder `drafts/merge-tools/b112/plain/`. (2) Open points of the notes:
   `notes/proposed-rule.md` Section 10, `notes/weighted-metric.md` Section 8, `notes/goal-free.md`
-  Section 18.
+  Section 18. (3) After the reset the reference site for the user (state of batch 88) can be brought
+  up to date.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
