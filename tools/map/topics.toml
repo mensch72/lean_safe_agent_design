@@ -65,6 +65,16 @@ modules = ["Power/Endless*", "Power/VersionsCutTime*", "Power/VersionsTimeRunsOn
 
 [[topic]]
 part = "The metric of the published note"
+name = "Models that are uncertain among several"
+notes = ["weighted-metric"]
+ask = "What is the metric if it is not known which of several models holds?"
+main = []
+also = ["SafeAgents.Uncertain.eachModel_eachPerson_iff", "SafeAgents.Uncertain.onlyChances_iff", "SafeAgents.Uncertain.sameInEach_onlyChances_iff", "SafeAgents.Uncertain.eachPerson_onlyChances_iff", "SafeAgents.Uncertain.modelsLast_eachPerson_iff", "SafeAgents.Uncertain.personsLast_eachModel_iff", "SafeAgents.Uncertain.exchange_iff_mean", "SafeAgents.Uncertain.beliefs_timeRule"]
+order = "`UncertainModels` (from the powers), `UncertainGoals` (from the chances of the goals), `UncertainClash` (which demands exclude each other), `UncertainLearning` (what an observation changes, distances, over time). `UncertainMean` is a theorem on means that the first one uses. For one person whose situation is not known: `CountInfo…`."
+modules = ["Power/Uncertain*"]
+
+[[topic]]
+part = "The metric of the published note"
 name = "Births, deaths, and which human lives which life"
 notes = ["entities", "axiom-pool"]
 ask = "Who is counted if people are born or die, and does it matter which human lives which life?"

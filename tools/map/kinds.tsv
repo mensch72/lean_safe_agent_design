@@ -615,6 +615,11 @@ Trial/Power/TrajCountRoundPower	link
 Trial/Power/TrajCountSmallTrees	tools		for the counterexamples in TrajCountAxiomsNot
 Trial/Power/TrajCountTree	link
 Trial/Power/TrajCountTreeModel	example		a check that the hypotheses of the tree theorems can hold together
+Trial/Power/UncertainClash	verdicts		which demands go together if it is uncertain which model holds
+Trial/Power/UncertainGoals	version		power from the chances of the goals, averaged over the models
+Trial/Power/UncertainLearning	verdicts		what an observation changes, how far the versions are apart, long-term power on beliefs
+Trial/Power/UncertainMean	tools		for UncertainModels: only the mean does not see how two drawn numbers go together
+Trial/Power/UncertainModels	version		power if it is uncertain which model holds: first over the persons or first over the models
 Trial/Power/VersionsAdversary	version		the greatest and the least long-term power over all that people may do
 Trial/Power/VersionsAdversaryHier	version		the same for hierarchies
 Trial/Power/VersionsCutTime	version		plays cut after a length of time: the counts, I_h and P

@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 02:00 UTC)
+## Resume here (27 December 2026, 02:13 UTC)
 
-- **State.** `main` is at merge batch 86 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 87 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,22 +16,16 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session works on merge batch 87: power when it is uncertain which of several
-  models holds (`Trial/Power/UncertainMean.lean`, `UncertainModels.lean`, `UncertainGoals.lean`,
-  later `UncertainTime.lean`; copies of the present state in the private folder
-  `drafts/task-orders/lean/`). No agent and no helper session runs. Weekly limit: 84 % at 01:38 UTC,
-  27 December.
-- **Next, in this order.** (1) Merge batch 87: the versions of the power metric when it is uncertain
-  which of several models holds. Proved so far: for two or more persons only one version meets both
-  "what has at least as much power in each model has at least as much" and "only the prospects of
-  each person, taken alone, count"; "chances first" is the only one that reads nothing but the
-  averaged chance of each goal. Still to do: which demands exclude each other, what an observation
-  changes, long-term power; then explanations, `notes/weighted-metric.md`, registers, paper draft.
-  (2) The private site "What the definitions say" for the batches 81 to 87. (3) The open points of
-  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8. (4) From 95 %
-  of the weekly limit on: nothing new, only the closing order (all committed and pushed, paper
-  built, pushed and sent, this file true). The paper draft (private folder `drafts/paper-power/`,
-  102 pages) has all results up to merge batch 86.
+- **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
+  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 84 % at 01:38 UTC,
+  27 December; from 95 % on only the closing order.
+- **Next, in this order.** (1) The generated files after batch 87. (2) The paper draft (private
+  folder `drafts/paper-power/`): a section on uncertain models with claims and index of formal
+  statements; build, push, send the PDF. (3) The private site "What the definitions say" for the
+  batches 81 to 87. (4) The open points of `notes/proposed-rule.md`, Section 10, and of
+  `notes/weighted-metric.md`, Section 8. (5) From 95 % of the weekly limit on: nothing new, only the
+  closing order (all committed and pushed, paper built, pushed and sent, this file true and
+  complete).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -61,7 +55,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 86 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 87 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -207,6 +201,19 @@ step, is in `HISTORY.md`.
   `onlyPossible_incomparable`, `OnlyPossibleOther.lean`). New files: `OnlyPossibleCosts`,
   `OnlyPossibleValues`, `OnlyPossibleMixed`, `OnlyPossibleOther`. Notes: `notes/goal-free.md`,
   Sections 9, 16 and 18. Open: a list of all these metrics, and an axiom that singles one out.
+- **Merge batch 87 (27 December, GATE-OK at 02:13 UTC): power when it is uncertain which of several
+  models holds.** Three versions: average the chance of each goal over the models first
+  (`Uncertain.chancesFirst`), take the power of all in each model and then a mean over the models
+  (`.modelsLast`), or a mean for each person first (`.personsLast`). For two or more persons exactly
+  one version meets both "what gives all at least as much in each model gives them at least as much"
+  and "only the prospects of each person, taken alone, count": lack of power is added up over the
+  models with the exponent `ξ` of the persons (`.eachModel_eachPerson_iff`,
+  `Trial/Power/UncertainModels.lean`). "Only the averaged chances of the goals count" leaves exactly
+  "chances first" (`.onlyChances_iff`), and excludes "if it is `x` whichever model holds, it is
+  `x`", but for a single person and `ζ = 1` (`.sameInEach_onlyChances_iff`, `UncertainClash.lean`).
+  What an observation changes, how far the versions are apart, long-term power on beliefs:
+  `UncertainLearning.lean`. New files: `UncertainMean`, `UncertainModels`, `UncertainGoals`,
+  `UncertainClash`, `UncertainLearning`. Notes: `notes/weighted-metric.md`, Sections 7.2 and 8.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

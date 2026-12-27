@@ -499,6 +499,12 @@ and `Trial/`; `notes/active-inference.md`, Section 7; `notes/aspiration.md`, Sec
 | `Entity.Covers` | The members can do together whatever their player can do: every sure plan of the player is what some sure plans of the members amount to, at the labels that occur. | Mixed plans; a condition on what each member knows (`Entity.covers_of_separate` is sufficient). |
 | `Entity.LivesFor` | One life and one number of humans for all courses of events, all others and all evaluations. | For one course of events only: then the sums need agree only where it can lead. |
 | `Entity.Rounds` | What others do is part of the draw of the next state; the second member is not told what the first has done. | Other players as movers of their own. |
+| `Uncertain.chancesFirst` | It is uncertain which of finitely many models holds. The chance of each goal is averaged over the models with their probabilities, and the power of all is computed from these chances. | The best chance over the models; the chance in the most probable model. |
+| `Uncertain.modelsLast`, `.personsLast` | A mean of the order `λ` over the models, of the power of all in each model, or of the powers of each person before all are taken together. | Means that are not of the form `−(1/λ) log₂ E 2^(−λ X)`; the least value over the models. |
+| `Uncertain.AxiomEachPerson`, `.AxiomEachPersonPower` | Only the law of each person's power counts, taken alone; it does not matter who has much power in the same models as whom. | That persons may exchange their prospects. |
+| `Uncertain.AxiomEachModel`, `.AxiomSameInEach` | If all have at least as much power in each model, they have at least as much; the second one is weaker: if it is `x` in each model, it is `x`. | The same for each person instead of for all together. |
+| `Uncertain.AxiomOnlyChances` | Only the averaged chance of each goal of each person counts. A goal is set before one knows the model. | Goals that may depend on the model: then the count would be an average of the counts. |
+| `Uncertain.TimeRule` | The rule for long-term power with finitely many situations; the discount of the wait depends only on the situation and is the same in all models. | A wait whose law depends on the next situation or on the model: then the wait says something about the model. |
 
 ## 25. Power without goals
 

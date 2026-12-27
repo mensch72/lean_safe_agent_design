@@ -764,13 +764,97 @@ out. With infinitely many situations there may be none at all. Open: whether `st
 holds when moves from a situation take different times. Section 8 of `notes/proposed-rule.md` has
 the same questions for the rule there.
 
+### 7.2 When it is uncertain which of several models holds
+
+Let there be finitely many models, and let `p(m)` be the probability that the model `m` holds. In
+the model `m` the player `h` reaches the goal `g`, a path of waypoints, with the chance `c(m, h, g)`
+when aiming at it, and has the power `I(m, h)`. How much power do all have now if nobody says which
+model holds? The belief `p` is that of whoever computes the number, for example the robot. What the
+players know belongs to each model: it decides how well they do there. All statements of this
+section are **[Lean]** (`Trial/Power/Uncertain*.lean`) but where it says "by hand".
+
+**Three versions.**
+
+* *Chances first* (`chancesFirst`): average the chance of each goal over the models, then compute
+  the power as if this were one model.
+* *Models last*, of the order `λ` (`modelsLast`): compute the power of all in each model, `P(m)`;
+  then `−(1/λ) log₂ ∑_m p(m) 2^(−λ P(m))`.
+* *Persons last*, of the order `λ` (`personsLast`): for each player the mean of the order `λ` of the
+  own powers, `−(1/λ) log₂ ∑_m p(m) 2^(−λ I(m, h))`; then the power of all from these numbers.
+
+**Demands and verdicts**, for at least two players and at least two goals, and `λ > 0`.
+
+| Demand | chances first | models last | persons last |
+|---|---|---|---|
+| if all models agree, the number is the known one | yes | yes | yes |
+| what gives all at least as much power in each model gives them at least as much | no | yes | exactly if `λ = ξ` |
+| only the prospects of each player, taken alone, count: with which probability the player has which power | exactly if `ζ = 1` | exactly if `λ = ξ` | yes |
+| only the averaged chances of the goals count | yes | no | no (for `ζ = 1` by hand) |
+
+**What the demands leave.** The first demand is always asked.
+
+* *Each model and each player*, the second and the third demand together, hold for exactly one
+  version (`eachModel_eachPerson_iff`, for at least two players):
+  `2^(−ξ U) = ∑_m p(m) ∑_h ω_h 2^(−ξ I(m, h))`. It is "models last" and "persons last" at once, with
+  `λ = ξ`. No continuity is asked. The powers may be restricted to an interval, for example to the
+  numbers from 0 on.
+* *Only the chances*, the fourth demand, holds for "chances first" and for no other version
+  (`onlyChances_iff`).
+* *Each model and only the chances* exclude each other, even if the second demand is weakened to "if
+  the power of all is `x` whichever model holds, then it is `x`". The only exception is a single
+  player with `ζ = 1` (`sameInEach_onlyChances_iff`).
+* *Each player and only the chances* go together exactly if `ζ = 1` (`eachPerson_onlyChances_iff`),
+  and then for "chances first".
+
+The idea of the first theorem: a rule that gives a sure number for each drawn number is the mean if
+a sure number is its own equivalent, if more in every case is not less, and if of a sum of two parts
+only the laws of the parts count, not how they go together (`exchange_iff_mean`). For `X` may then
+be replaced by `(1 − β) X + β X′` with an independent copy `X′`; after many such steps the number is
+near its mean but for a rare event, and a rare event counts little. The parts are here the lacks of
+power of the players. For the third theorem let a player reach surely the one goal in the one model
+and the other goal in the other model. The power is the same in both. The averaged chances are 1/2
+and 1/2, and `2 · (1/2)^ζ ≠ 1` for `ζ ≠ 1`. For `ζ = 1` take two players, one of whom has a goal in
+the one model, and the other one in the other model.
+
+**What an observation changes.** An observation changes the belief by Bayes' rule. For "models last"
+the number `2^(−λ U)` before the observation is the mean of those after it (`modelsLast_learn`). For
+"chances first" and `ζ ≥ 1` the count of the goals of a player before the observation is at most the
+mean of the counts after it, and for `ζ ≤ 1` at least this mean (`count_before_le`,
+`count_after_le`). So for `ζ > 1` this version can give more power, on average, only because whoever
+computes it has learnt something, although nothing has changed for the players.
+
+**How far apart the versions are.** For `ζ ≥ 1` and `k` equally likely models the power of a player
+from the averaged chances is at most `(1/ζ) log₂` of the mean count, and at most `(1 − 1/ζ) log₂ k`
+bits less (`even_models_bits`). Let a player surely reach one goal in each of `k` equally likely
+models, another one in each. Then the power is `1/ζ` in each model, and `(1/ζ) log₂ (1 + k^(1 − ζ))`
+from the averaged chances (`own_goals`). With many models this goes to 0 for `ζ > 1` and grows
+without bound for `ζ < 1`.
+
+**Over time.** The metric of Section 1 can be used in two ways if the model is uncertain, and they
+give the two versions.
+
+* *The situations tell which model holds.* Nature draws the model in a first move without duration,
+  and the players are not told. Then the formula of Section 1 gives, by hand,
+  `2^(−η L) = ∑_m p(m) 2^(−η L(m))`: "models last" with `λ = η`. This number obeys the rule for `L`
+  on beliefs, too (`beliefs_timeRule`, for finitely many situations and waits that are the same in
+  all models): the present power is "models last" with `λ = η`, and what is seen next changes the
+  belief. So if the axioms of Section 6 are asked for such a play as well, they fix the order `λ`;
+  the third demand holds then exactly if `η = ξ`.
+* *The situations are what has been seen, and the belief is a part of them.* Then the chances `q` of
+  the waypoints are averages under the belief. The count of the goals is the one of "chances first"
+  for the paths of what is seen (`RoundModel.beliefCount_rec`, for rounds and goals of volume 1,
+  `Trial/Power/CountInfoBelief.lean`). The belief after a waypoint is the one if `h` aims at it. If
+  only nature's part of the laws is uncertain, this is the belief after this waypoint whoever acts
+  how, since a waypoint contains the actions (by hand).
+
 ## 8. What is open
 
-* Infinitely many players, landings with infinitely many values, and models that are uncertain among
-  several. Durations with any law and plays that may never end are covered (Section 2). Which axioms
-  are needed is settled where every play ends (Section 6); whether each of them is still needed if
-  the limits of cut plays are asked as well is open, since a rival formula need not have such
-  limits.
+* Infinitely many players, and landings with infinitely many values. Durations with any law and
+  plays that may never end are covered (Section 2). Which axioms are needed is settled where every
+  play ends (Section 6); whether each of them is still needed if the limits of cut plays are asked
+  as well is open, since a rival formula need not have such limits.
+* Models that are uncertain among several (Section 7.2): infinitely many models, waits whose law
+  depends on the model, and a theorem for whole hierarchies.
 * Where plays may go on for ever: which of several consistent policies the robot's rule is to mean,
   and what the robot is to do where there is none (Section 7.1).
 * Births and deaths, beyond Section 6: at one moment and over time, lists of axioms leave exactly
