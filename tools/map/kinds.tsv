@@ -164,18 +164,15 @@ Trial/Examples/PowerRoundPaper	example		exponent 1, the paper asks for more than
 Trial/Examples/PowerRoundWF	example		for PowerRound
 Trial/GameTheoryBridge	link
 Trial/GoalFree/AllOrders	version		on menus alone, with any scale after a seen lot, the capacities of all orders are left
-Trial/GoalFree/AllOrdersAbove	tools		for AllOrders: the bound from above for a mean of an order below 0
 Trial/GoalFree/AllOrdersBasics	tools		for AllOrders: the list and what follows at once
-Trial/GoalFree/AllOrdersBelow	tools		for AllOrders: the bound from below for a mean of an order below 0
-Trial/GoalFree/AllOrdersParts	tools		for AllOrders: laws that few draws in public describe
-Trial/GoalFree/AllOrdersSlots	tools		for AllOrders: a free choice between slots, made from one situation
-Trial/GoalFree/AllOrdersTilt	tools		for AllOrders: the bound from above up to factors
 Trial/GoalFree/Bent	link		the case of order 1; BetweenBent has the whole family and uses this file
 Trial/GoalFree/BetweenBent	link		each metric of the family is the regularised empowerment with a price for luck
 Trial/GoalFree/BitsNeeded	needed		four of the six axioms
 Trial/GoalFree/BitsNeededNoise	needed
 Trial/GoalFree/BitsNeededPlans	needed		with the final theorem for all six
 Trial/GoalFree/CapacityOrders	link		for ζ = 1 the metrics between empowerment and individual power are capacities of orders above 1
+Trial/GoalFree/EveryOrder	tools		for EveryOrderIff: metrics for which only what is possible counts
+Trial/GoalFree/EveryOrderIff	version		one list for the metrics of all orders up to 1, also below 0; GoalFree/Family has the orders from 0 to 1
 Trial/GoalFree/HierEndless	version		characterisation without goals for plays that may never end
 Trial/GoalFree/HierEndlessUnique	version		the same with exactly one choice of the numbers
 Trial/GoalFree/HierNeeded	needed		final theorem for the seventeen conditions
@@ -184,6 +181,14 @@ Trial/GoalFree/KnownMeasures	verdicts		the entropy of the outcome, the number of
 Trial/GoalFree/KnownPlans	verdicts		measures that change if a plan is written down twice
 Trial/GoalFree/LotStrict	verdicts		strict version of a verdict in GoalFree/Family: when exactly the average falls
 Trial/GoalFree/LowPower	version		further metrics that meet the common axioms, orders below 0
+Trial/GoalFree/LowPowerAbove	tools		for LowPowerUnique: not more power
+Trial/GoalFree/LowPowerBelow	tools		for LowPowerUnique: not less power
+Trial/GoalFree/LowPowerCore	tools		for LowPowerAbove: the bound up to factors
+Trial/GoalFree/LowPowerParts	tools		for LowPowerCore: parts of a situation, and menus with bounded chances
+Trial/GoalFree/LowPowerSlots	tools		for LowPowerBelow: plans drawn by means of slots
+Trial/GoalFree/LowPowerTilt	tools		for LowPowerCore: a part of a law with a bounded ratio
+Trial/GoalFree/LowPowerUnique	version		for each order below 0 there are no other metrics; no order is above 1
+Trial/GoalFree/LowPowerUnused	tools		for the LowPower files: outcomes that need no reading
 Trial/GoalFree/Needed	needed		four of the five axioms
 Trial/GoalFree/NeededPlans	needed		the fifth axiom; the others are in GoalFree/Needed
 Trial/GoalFree/NoLotsAbove	tools		for NoLotsFamily: random rooms

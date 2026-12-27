@@ -1,7 +1,6 @@
 import SafeAgents.GoalFree.Unique
-import Trial.GoalFree.AllOrdersAbove
-import Trial.GoalFree.AllOrdersBelow
 import Trial.GoalFree.BitsNeeded
+import Trial.GoalFree.LowPowerUnique
 
 /-!
 # Menus alone, with any scale after a seen lot: the capacities of all orders are what is left
@@ -31,7 +30,7 @@ of the numbers of options `2^X`:
 
 | Order `l` of the mean | Metric | Theorem |
 |---|---|---|
-| above 1 | none | `MenuAxioms.order_le_one` |
+| above 1 | none | `SureForm.order_le_one` |
 | 1 | individual power, `α = ∞` | `MenuAxioms.eq_top` |
 | between 0 and 1 | `α = 1/(1 − l) > 1` | `MenuAxioms.eq_above` |
 | plain mean of the bits | `α = 1` | `klyubin_iff` |
@@ -39,8 +38,9 @@ of the numbers of options `2^X`:
 
 For an order from 0 to 1 the theorems for individual power and for the regularised metrics apply,
 since free choices among sure outcomes have the right number of options (`MenuAxioms.sureForm`,
-`MenuAxioms.hasCount`). For a negative order the two bounds are proved in `AllOrdersBelow.lean` and
-`AllOrdersAbove.lean`.
+`MenuAxioms.hasCount`). For a negative order the metric is `lowPower l 1 0`, by the theorem for
+situations with volumes and delays (`LowPowerUnique.lean`), and this is the capacity of the order
+`1/(1 − l)`.
 -/
 
 namespace SafeAgents
@@ -198,20 +198,8 @@ theorem MenuAxioms.eq_above (hX : MenuAxioms X) {l : ℝ} (h0 : 0 < l) (h1 : l <
 The result is the equation; the order of the capacity is `1/(1 − l)`. -/
 theorem MenuAxioms.eq_below (hX : MenuAxioms X) {l : ℝ} (h0 : l < 0) (h : AxiomSeenLotMean l X)
     {S : Situation} (hS : S.Ok) : X S = orderCapacity (1 / (1 - l)) S.menu := by
-  obtain ⟨ρ, rfl⟩ : ∃ ρ, l = -ρ := ⟨-l, (neg_neg l).symm⟩
-  have hρ : 0 < ρ := neg_neg_iff_pos.1 h0
-  have t0 : 0 < 1 + ρ := by linarith
-  have e := le_antisymm (hX.le_leastValue hρ h hS) (hX.leastValue_le_two_rpow hρ h hS)
-  have a1 : 1 / (1 + ρ) < 1 := (div_lt_one t0).2 (by linarith)
-  rw [sub_neg_eq_add, orderCapacity_below (one_div_pos.2 t0) a1 hS, ← e,
-    Real.logb_rpow two_pos (by norm_num)]
-  have e2 : 1 / (1 + ρ) / (1 / (1 + ρ) - 1) = -(1 / ρ) := by
-    have h1 : 1 / (1 + ρ) - 1 = -(ρ / (1 + ρ)) := by
-      field_simp
-      ring
-    rw [h1, div_neg, div_div_div_cancel_right₀ t0.ne']
-  rw [e2]
-  field_simp
+  rw [hX.sureForm.eq_lowPower h h0 (by simp) hS, ← lowPower_eq_orderCapacity h0 hS]
+  simp
 
 /-! ### The main theorem -/
 
@@ -233,7 +221,7 @@ theorem menuAxioms_iff (X : Situation → ℝ) : MenuAxioms X ↔
           (orderCapacity_one S.menu).symm⟩
     · rcases l0.lt_or_gt with l0 | l0
       · exact Or.inl ⟨1 / (1 - l), one_div_pos.2 (by linarith), fun S hS => hX.eq_below l0 h hS⟩
-      · rcases (hX.order_le_one h).lt_or_eq with l1 | rfl
+      · rcases (hX.sureForm.order_le_one h).lt_or_eq with l1 | rfl
         · exact Or.inl ⟨1 / (1 - l), one_div_pos.2 (by linarith),
             fun S hS => hX.eq_above l0 l1 h hS⟩
         · exact Or.inr fun S hS => hX.eq_top h hS

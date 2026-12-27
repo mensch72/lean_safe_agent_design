@@ -11,13 +11,11 @@ proves which metrics are left.
 
 **Consequences.** For a metric `X` that meets the list:
 
-* `MenuAxioms.le_of_offers`: a situation that can be made from what several finite sets of messages
-  offer, one set for each case of a seen lot, has at most the power of this lot.
+* `MenuAxioms.le_of_made`, `MenuAxioms.le_of_map`: a situation that can be made from another one has
+  at most its power.
 * `MenuAxioms.freeChoice_eq`: the free choice among `n` sure outcomes gives `log₂ n` bits.
-  `MenuAxioms.le_card`: with `n` outcomes there are at most `log₂ n` bits, whatever the menu is.
 * `MenuAxioms.bits_or_mean`: the scale is that of the bits, or that of the numbers of options to
   the power `l`, for one `l ≠ 0` (`AxiomSeenLotMean l X`).
-* `MenuAxioms.order_le_one`: this `l` is at most 1.
 
 Definition: `MenuAxioms`.
 -/
@@ -149,74 +147,6 @@ theorem sum_lot {C : Type} [Fintype C] (γ : C → ℝ) (S : C → Situation) (f
   show ∑ z : Σ c, (S c).Out, γ z.1 * (S z.1).menu.law (f z.1) z.2 * F z = _
   rw [Fintype.sum_sigma]
   simp only [Finset.mul_sum, mul_assoc]
-
-/-- **a situation that can be made from offers.** A seen lot has the cases `C`. In the case `c` a
-message out of a finite set `B` is sent, drawn as the plan `i` wants it (`s i c`), and it stands for
-the outcome `g c b`. If each plan of `T` is imitated in this way, `T` has at most the power of the
-seen lot over these menus of messages.
-
-* `[Fintype C]`, `[Fintype B]`: `C` is finite; `B` is finite
-* `hX`, `hT`, `γ0`, `γ1`: `GoalFree.MenuAxioms X`; `T.Ok`; `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`
-* `hs`, `hg`: `∀ (i : T.menu.Opt) (c : C), SafeAgents.IsLaw (s i c)`; `∀ (z : T.Out), ∃ c b, g c b =
-  z`
-* `hl`: `∀ (i : T.menu.Opt) (F : T.Out → ℝ), ∑ z, T.menu.law i z * F z = ∑ c, γ c * ∑ b, s i c b *
-  F (g c b)`
-* `X`: the metric (implicit), with `hX`: it meets the axioms of the list
-* `T`: the situation (implicit), with `hT`: its laws
-* `C`: the cases of the lot, finitely many (implicit)
-* `B`: the messages, finitely many (implicit)
-* `γ`: the chances of the cases (implicit), with `γ0`: positive, `γ1`: of sum 1
-* `s`: the chance of each message for each plan and each case (implicit), with `hs`: laws
-* `g`: what a message stands for in each case (implicit), with `hg`: every outcome is offered; by
-  the equation above the mean of any number `F` of the outcomes is that over the messages
-
-The result is the inequality. -/
-theorem MenuAxioms.le_of_offers (hX : MenuAxioms X) {T : Situation} (hT : T.Ok) {C B : Type}
-    [Fintype C] [Fintype B] {γ : C → ℝ} (γ0 : ∀ c, 0 < γ c) (γ1 : ∑ c, γ c = 1)
-    {s : T.menu.Opt → C → B → ℝ} (hs : ∀ i c, IsLaw (s i c)) {g : C → B → T.Out}
-    (hg : ∀ z, ∃ c b, g c b = z)
-    (hl : ∀ i (F : T.Out → ℝ),
-      ∑ z, T.menu.law i z * F z = ∑ c, γ c * ∑ b, s i c b * F (g c b)) :
-    X T ≤ X (lot γ fun c => bare ⟨T.menu.Opt, fun i => s i c⟩) := by
-  have ok : ∀ c, (bare ⟨T.menu.Opt, fun i => s i c⟩ : Situation).Ok := fun c =>
-    ok_bare fun i => hs i c
-  refine hX.le_of_map (ok_lot γ0 γ1 ok) hT (g := fun w : Σ _ : C, B => g w.1 w.2) (fun z => ?_)
-    fun i => ⟨fun _ => i, fun F => ?_⟩
-  · obtain ⟨c, b, h⟩ := hg z
-    exact ⟨⟨c, b⟩, h⟩
-  · rw [hl i F]
-    exact (sum_lot γ (fun c => bare ⟨T.menu.Opt, fun i => s i c⟩) (fun _ => i) fun w =>
-      F (g w.1 w.2)).symm
-
-/-- **a mixture of menus has at most the power of the seen lot over them.** The chances of the lot
-are the same for all plans, and the mixture forgets its result.
-
-* `[Fintype C]`: `C` is finite
-* `hX`, `hT`, `γ0`, `γ1`: `GoalFree.MenuAxioms X`; `T.Ok`; `∀ (c : C), 0 < γ c`; `∑ c, γ c = 1`
-* `hs`, `hl`: `∀ (i : T.menu.Opt) (c : C), SafeAgents.IsLaw (s i c)`; `∀ (i : T.menu.Opt) (z :
-  T.Out), T.menu.law i z = ∑ c, γ c * s i c z`
-* `X`: the metric (implicit), with `hX`: it meets the axioms of the list
-* `T`: the situation (implicit), with `hT`: its laws, `hl`: they are mixtures
-* `C`: the cases of the lot, finitely many (implicit)
-* `γ`: their chances (implicit), with `γ0`: positive, `γ1`: of sum 1
-* `s`: the law of the outcome for each plan and each case (implicit), with `hs`: laws
-
-The result is the inequality. -/
-theorem MenuAxioms.le_of_mixed (hX : MenuAxioms X) {T : Situation} (hT : T.Ok) {C : Type}
-    [Fintype C] {γ : C → ℝ} (γ0 : ∀ c, 0 < γ c) (γ1 : ∑ c, γ c = 1)
-    {s : T.menu.Opt → C → T.Out → ℝ} (hs : ∀ i c, IsLaw (s i c))
-    (hl : ∀ i z, T.menu.law i z = ∑ c, γ c * s i c z) :
-    X T ≤ X (lot γ fun c => bare ⟨T.menu.Opt, fun i => s i c⟩) := by
-  have hC : Nonempty C := by
-    by_contra h
-    rw [not_nonempty_iff] at h
-    rw [Finset.univ_eq_empty, Finset.sum_empty] at γ1
-    exact zero_ne_one γ1
-  obtain ⟨c₀⟩ := hC
-  refine hX.le_of_offers hT γ0 γ1 hs (g := fun _ z => z) (fun z => ⟨c₀, z, rfl⟩) fun i F => ?_
-  simp only [hl, Finset.sum_mul, Finset.mul_sum]
-  rw [Finset.sum_comm]
-  simp only [mul_assoc]
 
 /-! ### Free choices -/
 
@@ -379,22 +309,6 @@ theorem MenuAxioms.freeChoice_eq (hX : MenuAxioms X) (B : Type) [Fintype B] [Non
     rw [e, e'] at this
     linarith
 
-/-- **with `n` outcomes there are at most `log₂ n` bits**, whatever the menu is.
-
-* `hX`, `hS`: `GoalFree.MenuAxioms X`; `S.Ok`
-* `X`: the metric (implicit), with `hX`: it meets the axioms of the list
-* `S`: the situation (implicit), with `hS`: its laws
-
-The result is the inequality. -/
-theorem MenuAxioms.le_card (hX : MenuAxioms X) {S : Situation} (hS : S.Ok) :
-    X S ≤ Real.logb 2 (Fintype.card S.Out) := by
-  have := nonempty_out hS.menu
-  rw [← hX.freeChoice_eq S.Out, hX.menuOnly S.Out S.menu S.vol S.delay (fun _ => 1) (fun _ => 0)
-    hS.menu hS.vol hS.delay (fun _ => one_pos) fun _ => le_rfl]
-  refine hX.morePlans S.Out _ _ S.menu (pickOne S.Out) (fun _ => one_pos) (fun _ => le_rfl)
-    hS.menu (pickOne_ok S.Out).1 fun i => ⟨S.menu.law i, (hS.menu i).1, (hS.menu i).2, fun y => ?_⟩
-  exact (mix_pickOne (S.menu.law i) y).symm
-
 /-! ### The scale -/
 
 /-- a seen lot between situations of at most `m` bits has at most `m` bits.
@@ -428,85 +342,6 @@ mean of order `l` of the numbers of options `2^X`. -/
 theorem MenuAxioms.bits_or_mean (hX : MenuAxioms X) :
     AxiomSeenLotBits X ∨ ∃ l : ℝ, l ≠ 0 ∧ AxiomSeenLotMean l X :=
   seenLot_form hX.toAxiomsShared ⟨_, ok_freeChoice Bool, hX.oneBit⟩
-
-/-- **the order of the mean is at most 1.** With the chance `1/n` there is a free choice among `n`
-sure outcomes, and else nothing. This can be made from yes or no, once one of the `n` outcomes has
-been drawn and shown; so it is worth at most one bit for every `n`. For `l > 1` the mean of order
-`l` would grow without bound.
-
-* `hX`, `hm`: `GoalFree.MenuAxioms X`; `GoalFree.AxiomSeenLotMean l X`
-* `X`: the metric (implicit), with `hX`: it meets the axioms of the list, `hm`: after a seen lot it
-  takes the mean of order `l`
-* `l`: the order (implicit)
-
-The result is the inequality. -/
-theorem MenuAxioms.order_le_one (hX : MenuAxioms X) {l : ℝ} (hm : AxiomSeenLotMean l X) :
-    l ≤ 1 := by
-  by_contra hl
-  push Not at hl
-  have key : ∀ n : ℕ, 2 ≤ n → (n : ℝ) ^ (l - 1) ≤ 2 ^ l := fun n hn => by
-    have n0 : (0 : ℝ) < n := Nat.cast_pos.2 (by omega)
-    have n1 : (1 : ℝ) < n := by exact_mod_cast hn
-    have : Nonempty (Fin n) := ⟨⟨0, by omega⟩⟩
-    have c0 : (0 : ℝ) < 1 / n := one_div_pos.2 n0
-    have c1 : (1 : ℝ) / n < 1 := (div_lt_one n0).2 n1
-    have ok1 : (sure 1 0).Ok := ok_sure one_pos le_rfl
-    have okL := ok_either (ok_freeChoice (Fin n)) ok1 c0 c1
-    have g1 : ∑ _ : Fin n, (1 : ℝ) / n = 1 := by
-      rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
-        mul_one_div_cancel n0.ne']
-    have le : X ((freeChoice (Fin n)).either (1 / n) (sure 1 0)) ≤ 1 := by
-      have hs : ∀ (i : Fin n × Unit) (c : Fin n),
-          IsLaw fun b : Bool => if (decide (c = i.1)) = b then (1 : ℝ) else 0 := fun i c =>
-        ⟨fun b => by positivity, by simp⟩
-      have okB : ∀ c : Fin n, (bare ⟨Fin n × Unit, fun i (b : Bool) =>
-          if (decide (c = i.1)) = b then (1 : ℝ) else 0⟩ : Situation).Ok := fun c =>
-        ok_bare fun i => hs i c
-      refine (hX.le_of_offers (T := (freeChoice (Fin n)).either (1 / n) (sure 1 0)) okL
-        (C := Fin n) (B := Bool) (fun _ => c0) g1 hs
-        (g := fun c b => (cond b (Sum.inl c) (Sum.inr ()) : Fin n ⊕ Unit)) ?_ ?_).trans
-          (lot_le_of hX.toAxiomsShared (fun _ => c0) g1 okB
-            fun c => (hX.le_card (okB c)).trans (le_of_eq ?_))
-      · rintro (y | y)
-        · exact ⟨y, true, rfl⟩
-        · exact ⟨⟨0, by omega⟩, false, rfl⟩
-      · intro (i : Fin n × Unit) (F : Fin n ⊕ Unit → ℝ)
-        have e1 : ∑ z : Fin n ⊕ Unit, Sum.elim (fun y => 1 / (n : ℝ) * (pickOne (Fin n)).law i.1 y)
-            (fun _ => (1 - 1 / (n : ℝ)) * 1) z * F z
-              = 1 / n * F (Sum.inl i.1) + (1 - 1 / n) * F (Sum.inr ()) := by
-          rw [Fintype.sum_sum_type, Fintype.sum_unique (ι := Unit)]
-          simp only [Sum.elim_inl, Sum.elim_inr, mul_assoc, ← Finset.mul_sum, sum_pickOne, one_mul]
-        have e2 : ∀ c : Fin n, 1 / (n : ℝ) * ∑ b : Bool, (if decide (c = i.1) = b then (1 : ℝ)
-            else 0) * F (cond b (Sum.inl c) (Sum.inr ())) = 1 / n * F (Sum.inr ())
-              + if c = i.1 then 1 / n * (F (Sum.inl i.1) - F (Sum.inr ())) else 0 := fun c => by
-          rw [Fintype.sum_bool]
-          by_cases h : c = i.1
-          · simp [h]
-            ring
-          · simp [h]
-        refine e1.trans (Eq.symm ((Finset.sum_congr rfl fun c _ => e2 c).trans ?_))
-        rw [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.sum_const, Finset.card_univ,
-          Fintype.card_fin, nsmul_eq_mul]
-        simp only [Finset.mem_univ, ite_true]
-        field_simp
-        ring
-      · show Real.logb 2 (Fintype.card Bool) = 1
-        rw [Fintype.card_bool, Nat.cast_ofNat, Real.logb_self_eq_one one_lt_two]
-    have e := either_mean hX.toAxiomsShared hm (ok_freeChoice (Fin n)) ok1 c0 c1
-    rw [sureWorld_of hX.toAxiomsShared, mul_zero, Real.rpow_zero, hX.freeChoice_eq,
-      Fintype.card_fin, two_rpow_mul_logb n0] at e
-    have h1 : (2 : ℝ) ^ (l * X ((freeChoice (Fin n)).either (1 / n) (sure 1 0))) ≤ 2 ^ l :=
-      Real.rpow_le_rpow_of_exponent_le one_le_two (by nlinarith)
-    rw [e] at h1
-    have h2 : 1 / (n : ℝ) * (n : ℝ) ^ l = (n : ℝ) ^ (l - 1) := by
-      rw [Real.rpow_sub_one n0.ne']
-      ring
-    rw [h2] at h1
-    linarith
-  have lim := (tendsto_rpow_atTop (sub_pos.2 hl)).comp tendsto_natCast_atTop_atTop
-  obtain ⟨n, h1, h2⟩ := ((lim.eventually_gt_atTop ((2 : ℝ) ^ l)).and
-    (Filter.eventually_ge_atTop 2)).exists
-  exact (key n h2).not_gt h1
 
 end GoalFree
 

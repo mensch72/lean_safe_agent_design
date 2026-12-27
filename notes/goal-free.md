@@ -21,6 +21,7 @@ This note compares the three by axioms that name no goal either.
 | `ζ I_h` | `ζ ≥ 1`, `r ≥ 0` | five axioms, and: after a lot that is seen, the number of options is the arithmetic mean | 9 |
 | `E^ζ` | `ζ ≥ 1`, `r ≥ 0` | the same five axioms, and: after a lot that is seen, it is the geometric mean | 9 |
 | the family from `E^ζ` to `ζ I_h` | `0 ≤ β ≤ 1`, `ζ ≥ 1`, `r ≥ 0` | the same five axioms, and: after a lot that is seen, some mean is taken; and to draw such a lot does not raise the metric on average | 9 |
+| the metrics of all orders up to 1 | `β ≤ 1`, `ζ ≥ 1`, `r ≥ 0`, `(ζ − 1) β > −1` | the same five axioms; after a lot that is seen, some mean is taken; and the chances of the outcomes matter | 9 |
 
 Here the number of options is `2^X` for a metric `X` in bits.
 
@@ -33,7 +34,9 @@ Here the number of options is `2^X` for a metric `X` in bits.
 * `E` and `E^ζ` fail the axiom on a lot in the place of a choice, and so does every metric that puts
   all situations in the same order as one of them (Sections 6 and 9).
 * The family from `E^ζ` to `ζ I_h` has one more number `β` between 0 and 1, the order of the mean
-  that is taken after a lot that is seen: `β = 0` gives `E^ζ` and `β = 1` gives `ζ I_h` (Section 9).
+  that is taken after a lot that is seen: `β = 0` gives `E^ζ` and `β = 1` gives `ζ I_h`. No order is
+  above 1; for each order below 0 there are metrics too, and to draw a lot that is seen can raise
+  these on average (Section 9).
 * For `β > 0` each metric of this family is the greatest `E^ζ` over all worlds with other chances,
   if each bit of change costs `ζ − 1 + 1/β` bits. For `ζ I_h` this price is `ζ`, and at a lower
   one the axioms that they share fail (Section 9).
@@ -317,6 +320,24 @@ the greatest value over the laws `p` on the plans. These metrics lie between the
   for `β = 0` the two are always equal.
 * **One list for all three numbers** (**`family_iff`**). So the five axioms, `AxiomSeenLot` and
   `AxiomLotNoGain` hold exactly for `familyPower β ζ r` with `0 ≤ β ≤ 1`, `ζ ≥ 1` and `r ≥ 0`.
+* **Orders below 0** (`Trial/GoalFree/EveryOrderIff.lean`). Without `AxiomLotNoGain` there are
+  further metrics, those with `β < 0`. They have the formula above with the least value over `p` in
+  the place of the greatest: `lowPower β ζ r`, with `1 + (ζ − 1) β > 0` (`lowPower_axioms`). Write
+  `powerOfOrder β ζ r` for this metric if `β < 0`, and for `familyPower β ζ r` if `0 ≤ β ≤ 1`.
+  * **`everyOrder_iff`.** The five axioms and `AxiomSeenLot` hold, and the chances of the outcomes
+    matter, exactly for `powerOfOrder β ζ r` with `β ≤ 1`, `ζ ≥ 1`, `r ≥ 0` and `1 + (ζ − 1) β > 0`.
+    The metric fixes the three numbers (`everyOrder_numbers`).
+  * **When the chances do not matter** (`onlyPossible_iff`). `AxiomOnlyPossible` says that power
+    stays the same when the chances change, as long as the same outcomes are possible under each
+    plan. Among the metrics that meet the five axioms and `AxiomSeenLot` it holds exactly for those
+    with an order `β < 0` for which a sure outcome of volume 2 is worth `1/β` bits, so that
+    `1 + (ζ − 1) β = 0`. For the others `1 + (ζ − 1) β > 0` (`SureForm.mul_order_le_one`).
+  * **At least two such metrics for each `β < 0` and `r ≥ 0`** [by hand]. With `ζ = 1 − 1/β` one of
+    them takes the least `∑_y u_y^β (∑_a p_a)^(1 − β)`, the inner sum over the plans `a` that can
+    lead to `y`. It is the limit of `lowPower β ζ' r` for `ζ' → ζ`. The other one takes the least
+    `∑_y u_y^β b_y^(1 − β)` over all `b_y ≥ 0` that add up to at least 1 on every set of outcomes
+    that each plan can hit. With three outcomes of volume 1 and three plans, each of which can reach
+    another pair of them, the least sums are `3 (2/3)^(1 − β)` and `3 (1/2)^(1 − β)`.
 * **An inequality is enough for `β = 1`** (`options_noGain_iff`). If in addition the *number of
   options* does not rise on average when a lot is drawn, `∑_c γ_c 2^(X(S_c)) ≤ 2^(X(lot γ S))`
   (`AxiomLotNoGainOptions`), then only `ζ · power ζ r` is left.
@@ -1023,29 +1044,42 @@ factors disappear.
    over the sizes 1, 2, 4, … of the sets, into a bound for the sum that defines the metric
    (`cover_sum_le`).
 
-**Menus alone, with any scale: only the capacities of all orders** (`AllOrders*.lean` in
-`Trial/GoalFree/`). A free choice among `n` sure outcomes has `log₂ n` bits, since the powers of `n`
-lie between powers of 2 (`MenuAxioms.freeChoice_eq`). The scale is that of the bits or that of
-`2^(β X)` (`MenuAxioms.bits_or_mean`). For the bits Section 7 applies. For `0 < β ≤ 1` the proofs
-above apply: all that they use of choices is the number of options of a free choice among sure
-outcomes. `β > 1` is impossible: a choice among `n` outcomes that succeeds with the chance `1/n` has
+**The mean of an order below 0 leaves only `lowPower β ζ r`, if the chances matter**
+(`LowPower*.lean`, `EveryOrder*.lean` in `Trial/GoalFree/`). It is convenient to speak of the loss
+`2^(β X)`, of which the least value is taken: less power is more loss. The exponent of the volumes,
+`ζ − 1`, is at most `−1/β`, since merging outcomes that need not be told apart does not raise power
+(`SureForm.mul_order_le_one`). Let it be less. Then a part of a situation in which nothing
+useful happens adds little to the loss if it is rare, whatever its volume is
+(`SureForm.loss_le_of_partial`). Two bounds are needed.
+
+1. *Not less power* (`LowPowerSlots.lean`, `LowPowerBelow.lean`). Give each plan slots in proportion
+   to its chance under `p`. Draw a shift for all to see. To say the slot `M`, play the plan of the
+   slot `M` plus the shift, and then use a free choice among sufficiently many numbers to tell which
+   one of the slots that can have led to this outcome it was. What is left of this choice is a
+   second free choice, and its size is decided by a lot that does not depend on `M`. The mean of
+   order `β` of these sizes is the sum that defines the metric, up to a power of the number of sizes
+   that the chances have.
+2. *Not more power* (`LowPowerParts.lean`, `LowPowerTilt.lean`, `LowPowerCore.lean`,
+   `LowPowerAbove.lean`). For a function `R` on the outcomes the law of each plan has a part whose
+   chances are bounded by means of `R`, except that it is rarer where it is further from `R`. A seen
+   lot that follows, over free choices of the sizes 1, 2, 4, …, evens this out: in a part where size
+   and ratio go together all chances are bounded by one function, and public random numbers imitate
+   all plans at once. The best `R` comes from the first-order condition at the least sum
+   (`exists_least`). Again the factors disappear if the situation is repeated.
+
+An order above 1 is impossible: a choice among `n` outcomes that succeeds with the chance `1/n` has
 at most one bit, since one outcome can be drawn for all to see, and the plan then only says whether
 it is the one it chose. A mean of such an order would let the power of this choice grow with `n`
-(`MenuAxioms.order_le_one`). Two bounds are needed for `β < 0`.
+(`SureForm.order_le_one`). If `(ζ − 1) β = −1`, then a law can be replaced by any part of it: the
+chance of the part and the volume that it gets cancel. So only what is possible counts
+(`SureForm.onlyPossible`).
 
-1. *Not less* (`AllOrdersSlots.lean`, `AllOrdersBelow.lean`). Give each plan slots in proportion to
-   its chance under `p`. Draw a shift for all to see. To say the slot `M`, play the plan of the slot
-   `M` plus the shift, and then use a free choice among sufficiently many numbers to tell which one
-   of the slots that can have led to this outcome it was. What is left of this choice is a second
-   free choice, and its size is decided by a lot that does not depend on `M`. The mean of order `β`
-   of these sizes is the sum that defines the capacity, up to a power of the number of sizes that
-   the chances have.
-2. *Not more* (`AllOrdersParts.lean`, `AllOrdersTilt.lean`, `AllOrdersAbove.lean`). For a law `Q` on
-   the outcomes the law of each plan has a part whose chances are close to those of `Q`, except that
-   it is rarer where it is further from `Q`. A seen lot that follows, over free choices of the sizes
-   1, 2, 4, …, evens this out: in a part where size and ratio go together all plans are described by
-   equally few draws in public. The best `Q` comes from the first-order condition at the least sum
-   (`exists_leastFirst`). Again the factors disappear if the situation is repeated.
+**Menus alone, with any scale: only the capacities of all orders** (`AllOrders.lean`,
+`AllOrdersBasics.lean` in `Trial/GoalFree/`). A free choice among `n` sure outcomes has `log₂ n`
+bits, since the powers of `n` lie between powers of 2 (`MenuAxioms.freeChoice_eq`). The scale is
+that of the bits or that of `2^(β X)` (`MenuAxioms.bits_or_mean`). For the bits Section 7 applies,
+and for the other scales the proofs above: all that they use of choices is the number of options of
+a free choice among sure outcomes.
 
 **The price for luck** (`Bent.lean`, `BetweenFirst.lean`, `BetweenBent.lean`). At a best law `p` no
 small step towards a single plan raises the sum. With `t = z / (1 − β)`, `B_y = ∑_a p_a P(y | a)^t`
@@ -1170,11 +1204,9 @@ strictly increasing function of the measure, and the fifth one also with the uni
 
 ## 18. Open
 
-* For `β < 0` some metrics meet the five axioms of Section 9 and `AxiomSeenLotMean β`: `lowPower β ζ
-  r` with `ζ ≥ 1`, `r ≥ 0` and `1 + (ζ − 1) β > 0` (`lowPower_axioms`, `LowPower.lean`). Among them
-  are the capacities of the orders `α = 1/(1 − β)` below 1 (`lowPower_eq_orderCapacity`). If volumes
-  and delays do not matter there are no others (`MenuAxioms.eq_below`, Section 7). It is open
-  whether there are others that depend on volumes or delays.
+* Which metrics meet the five axioms of Section 9 and `AxiomSeenLot` if only what is possible
+  counts: there are at least two for each order `β < 0` and each `r ≥ 0` (Section 9). All others are
+  known (`everyOrder_iff`).
 * A goal in `RevealingGoals/` is a set of courses, and its capability is discounted up to the
   moment at which the goal is certain. The published note counts paths of waypoints in several
   rounds, and discounts up to the last waypoint. Section 11 has the goals of the paper as the

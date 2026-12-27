@@ -99,9 +99,9 @@ name = "The family between the two metrics"
 notes = ["goal-free"]
 ask = "What lies between the regularised version and individual power, and which list of axioms holds for all of it?"
 main = ["SafeAgents.GoalFree.family_iff"]
-also = ["SafeAgents.GoalFree.coinAtLeast_family_iff", "SafeAgents.GoalFree.mixPower_meets"]
-order = "`Between` (the metrics), `Family` (one list for all orders `β`). `Mean…` and `Order…` are lemmas on means of an order. `VersionsCoinAtLeast`: a coin costs at least the unit; `VersionsMix`: mixtures of the two ends."
-modules = ["GoalFree/Between*", "GoalFree/Family", "GoalFree/Mean*", "GoalFree/Order*", "GoalFree/Bent", "GoalFree/LotStrict", "GoalFree/LowPower", "GoalFree/VersionsCoinAtLeast", "GoalFree/VersionsMix*"]
+also = ["SafeAgents.GoalFree.everyOrder_iff", "SafeAgents.GoalFree.coinAtLeast_family_iff", "SafeAgents.GoalFree.mixPower_meets"]
+order = "`Between` (the metrics), `Family` (one list for all orders `β`). `Mean…` and `Order…` are lemmas on means of an order. `EveryOrder…`: one list for all orders up to 1, orders below 0 among them; `LowPower…` has the metrics of these orders and the proof that there are no others. `VersionsCoinAtLeast`: a coin costs at least the unit; `VersionsMix`: mixtures of the two ends."
+modules = ["GoalFree/Between*", "GoalFree/Family", "GoalFree/Mean*", "GoalFree/Order*", "GoalFree/Bent", "GoalFree/LotStrict", "GoalFree/LowPower*", "GoalFree/EveryOrder*", "GoalFree/VersionsCoinAtLeast", "GoalFree/VersionsMix*"]
 
 [[topic]]
 part = "Power without goals"
