@@ -1114,12 +1114,12 @@ What does the rule become with several harms, principals or overseers, and what 
 * [`Constrained.Course.lotOnce_iff_say`](Trial/Rules/PrincipalsPlaySay.lean#L365): one lot before the play, from agreement and a limit on what a report can change.
 * [`Constrained.Course.turns_iff`](Trial/Rules/PrincipalsTurnsIff.lean#L123): among all schedules, only one lot before the play has a small say, and only it gives shares, for plays with at most `K` choices.
 * [`Constrained.Course.turns_spread_le`](Trial/Rules/PrincipalsTurnsSpread.lean#L475): taking turns is never more risky than one lot before the play: if the same choice comes `K` times and each person has the same chance in each of them, then the means are the same, and the mean square distance from any number is greatest for one lot.
-* [`Ledger.ledger_share`](Trial/Rules/Ledger.lean#L349): with the record everybody gets in every play nearly the mean of the lot, up to the part `1 − θ` and a constant that does not depend on the length of the play.
+* [`Ledger.ledger_share`](Trial/Rules/Ledger.lean#L442): with the record everybody gets in every play nearly the mean of the lot, up to the part `1 − θ` and a constant that does not depend on the length of the play.
 * [`Ledger.loss_needed`](Trial/Rules/LedgerLimits.lean#L471): without a lot, somebody can lack an amount of the order `√n` after `n` choices, whatever way to help the robot follows.
 * [`Ledger.leastFirst_iff`](Trial/Rules/LedgerEven.lean#L142): which ways keep the totals so close.
-* [`Ledger.not_close_and_shares`](Trial/Rules/LedgerEven.lean#L441): no way to help keeps the totals close and gives everybody a share.
-* [`Constrained.Course.record_share`](Trial/Rules/LedgerAheadShare.lean#L203): What a record gives without a lot: at least `V_i − (1 − w i) Z_i − G √(2 K ln N)` for everybody.
-* [`Constrained.Course.record_for_lots`](Trial/Rules/LedgerAheadShare.lean#L65): A record can replace the lots: everybody gets at least what the lots give on average, less `G √(2 K ln N)`.
+* [`Ledger.not_close_and_shares`](Trial/Rules/LedgerEven.lean#L442): no way to help keeps the totals close and gives everybody a share.
+* [`Constrained.Course.record_share`](Trial/Rules/LedgerAheadShare.lean#L207): What a record gives without a lot: at least `V_i − (1 − w i) Z_i − G √(K ln N / 2)` for everybody.
+* [`Constrained.Course.record_for_lots`](Trial/Rules/LedgerAheadShare.lean#L69): A record can replace the lots: everybody gets at least what the lots give on average, less `G √(K ln N / 2)`.
 * [`Constrained.Course.small_steps_no_share`](Trial/Rules/LedgerAheadLimits.lean#L413): Small steps are not enough for a share.
 * **Read first**: `ProposalPlus` (further parts of the rule), `Damage`, `Appraisal` (the same if it is left open what the humans do), `Overseers`, `Principals` (one choice; `PrincipalsPlay…` for whole plays, `PrincipalsTurns…` for taking turns), `Ledger…` (help with a record of what each person has got; `LedgerAhead…` for whole plays); the hierarchy versions are in the next topic (`HierPlus`, `HierDamage`, `HierAppraisal`, `HierGroups`, `HierPrincipals`).
 * Notes: [`proposed-rule`](notes/proposed-rule.md).
