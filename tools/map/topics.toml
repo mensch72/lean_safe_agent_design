@@ -75,6 +75,16 @@ modules = ["Power/Uncertain*"]
 
 [[topic]]
 part = "The metric of the published note"
+name = "What a person can reach while others act, too"
+notes = ["weighted-metric", "axiom-pool"]
+ask = "Which chance of a goal counts if it also depends on what the other people and the robot do?"
+main = []
+also = ["SafeAgents.Others.believed_iff", "SafeAgents.Others.shown_iff", "SafeAgents.Others.seeing_iff", "SafeAgents.Others.hidden_iff", "SafeAgents.Others.atOnce_iff", "SafeAgents.Others.beliefs_iff", "SafeAgents.Others.cautious_iff", "SafeAgents.Others.not_adds_of_others", "SafeAgents.Others.named_goal", "SafeAgents.Others.Contest.sureAlong_isGreatest", "SafeAgents.Others.Contest.total_fewer"]
+order = "`OthersTable` has the table of all verdicts. The files behind it: `OthersReadings` (sure chances), `OthersBelief` (a belief), `OthersAtOnce` (both sides at once), `OthersBeliefs` (several beliefs), `OthersRobot` (the robot apart from the people), `OthersPlay` (whole plays); `OthersValue` has the minimax theorem. `Others` and `OthersGames` are earlier: a round with a second player, and the power of a group."
+modules = ["AxiomPool/Others*"]
+
+[[topic]]
+part = "The metric of the published note"
 name = "Births, deaths, and which human lives which life"
 notes = ["entities", "axiom-pool"]
 ask = "Who is counted if people are born or die, and does it matter which human lives which life?"
@@ -159,7 +169,7 @@ notes = ["axiom-pool"]
 ask = "Which axioms from the literature on choice and information hold for the metric of the note, and for which numbers?"
 main = []
 order = "`Menus` first; each file starts with a table of its axioms and verdicts."
-modules = ["AxiomPool/Menus", "AxiomPool/Volumes", "AxiomPool/Channels*", "AxiomPool/Options*", "AxiomPool/ShortList*", "AxiomPool/Others*"]
+modules = ["AxiomPool/Menus", "AxiomPool/Volumes", "AxiomPool/Channels*", "AxiomPool/Options*", "AxiomPool/ShortList*"]
 
 [[topic]]
 part = "A pool of candidate axioms"

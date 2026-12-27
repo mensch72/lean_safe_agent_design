@@ -248,6 +248,15 @@ behave as the robot expects.
   the game alone, and plans made together never give less power than plans made alone.
   `Pool.sure_verdicts`, `Pool.note_annex_coalition` (`SafeAgents/AxiomPool/Others.lean`);
   `Pool.not_believed_rightsOnly` (`SafeAgents/AxiomPool/OthersGames.lean`).
+  Also characterised, each by the axioms that leave only it: a belief about the others, three kinds
+  of sure chances (seen by the others, with secret lots, seeing the others), a set of beliefs, and a
+  belief about the people with caution about the robot; for whole plays the sure chances
+  (`notes/weighted-metric.md`, Section 7.3). `Others.believed_iff`
+  (`Trial/AxiomPool/OthersBelief.lean`); `Others.shown_iff`, `Others.hidden_iff`,
+  `Others.seeing_iff`, `Others.named_goal` (`Trial/AxiomPool/OthersReadings.lean`);
+  `Others.beliefs_iff` (`Trial/AxiomPool/OthersBeliefs.lean`); `Others.cautious_iff`
+  (`Trial/AxiomPool/OthersRobot.lean`); `Others.Contest.sureAlong_isGreatest`
+  (`Trial/AxiomPool/OthersPlay.lean`).
 * *Definitions:* `WayModel`, `WayModel.aimQ` (`SafeAgents/Power/Compound.lean`); `WayModel.Sound`
   (`SafeAgents/Power/CompoundSound.lean`).
 

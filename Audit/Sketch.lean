@@ -66,7 +66,16 @@ import Trial.AxiomPool.OptionsRedundant
 import Trial.AxiomPool.OptionsWidths
 import Trial.AxiomPool.Orders
 import Trial.AxiomPool.OrdersCompared
+import Trial.AxiomPool.OthersAtOnce
+import Trial.AxiomPool.OthersBelief
+import Trial.AxiomPool.OthersBeliefs
 import Trial.AxiomPool.OthersJoined
+import Trial.AxiomPool.OthersNeeded
+import Trial.AxiomPool.OthersPlay
+import Trial.AxiomPool.OthersReadings
+import Trial.AxiomPool.OthersRobot
+import Trial.AxiomPool.OthersTable
+import Trial.AxiomPool.OthersValue
 import Trial.AxiomPool.OverTime
 import Trial.AxiomPool.OwnTrade
 import Trial.AxiomPool.Recursion

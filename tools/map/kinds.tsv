@@ -123,7 +123,16 @@ Trial/AxiomPool/OptionsRedundant	verdicts
 Trial/AxiomPool/OptionsWidths	verdicts		OptionsPrevent and OptionsDifference extend two of the verdicts
 Trial/AxiomPool/Orders	version		definitions: three orders side by side, the note's metric is one of them
 Trial/AxiomPool/OrdersCompared	link		which order gives more power, by the exponents
+Trial/AxiomPool/OthersAtOnce	verdicts		whether both sides can get their numbers at the same time
+Trial/AxiomPool/OthersBelief	version		a belief about the others, from the sum of the chances of exclusive goals
+Trial/AxiomPool/OthersBeliefs	version		a set of beliefs about the others
 Trial/AxiomPool/OthersJoined	verdicts		coalitions and annexations, seen from the power of all humans together
+Trial/AxiomPool/OthersNeeded	verdicts		no axiom in the lists of the other files can be left out
+Trial/AxiomPool/OthersPlay	version		sure chances in a whole play
+Trial/AxiomPool/OthersReadings	version		sure chances: seen by the others, with secret lots, seeing the others
+Trial/AxiomPool/OthersRobot	version		a belief about the other people and caution about the robot
+Trial/AxiomPool/OthersTable	verdicts		fifteen axioms and four readings
+Trial/AxiomPool/OthersValue	tools		the sure chance with secret lots (minimax theorem), and what the other files use of it
 Trial/AxiomPool/OverTime	verdicts		sure courses of events; with chance: GeneralTimes, GeneralLives
 Trial/AxiomPool/OwnTrade	verdicts
 Trial/AxiomPool/Recursion	verdicts		states the axioms; the table is proved in RecursionVerdicts

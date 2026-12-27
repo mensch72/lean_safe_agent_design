@@ -869,6 +869,107 @@ give the two versions.
   only nature's part of the laws is uncertain, this is the belief after this waypoint whoever acts
   how, since a waypoint contains the actions (by hand).
 
+### 7.3 Which chance counts if others act, too
+
+The metric reads, for each waypoint, the chance to reach it when aiming at it, discounted by the
+time that this takes. In most situations this number depends on what the others do meanwhile, that
+is, the other people and the robot. The models say what it is, and no axiom in Sections 3 to 6 asks
+where it comes from. This section lists ways to get it, and says which demands leave which way. All
+statements are **[Lean]** (`Trial/AxiomPool/Others*.lean`) but where it says "by hand".
+
+**One goal as a game.** Fix a person, a situation and a goal. The person has a finite list `A` of
+options, and all others together have a finite list `B` of options. If the person takes `a` and the
+others take `b`, the goal is reached with the chance `M(a, b)`. A *reading* turns each such table
+into one number between 0 and 1.
+
+| reading | number | matching pennies |
+|---|---|---|
+| a belief `β` about the others (`believed β`) | `max_a ∑_b β_b M(a, b)` | `max(β, 1 − β)` |
+| sure when seen: the others see the option of the person first (`shown`) | `max_a min_b M(a, b)` | 0 |
+| sure with secret lots: nobody sees the lot of the other side (`hidden`) | `max_x min_b ∑_a x_a M(a, b)`, `x` a lot over `A` | 1/2 |
+| sure when seeing: the person sees the option of the others first (`seeing`) | `min_b max_a M(a, b)` | 1 |
+
+In *matching pennies* both sides show heads or tails, and the person wants both to show the same. In
+every game the three sure chances stand in this order (`sureShown_le_hidden`), and the one with
+secret lots is at most the number for any belief (`believed_countsSure`).
+
+**Demands and verdicts.** The full table with fifteen axioms is in `OthersTable.lean`.
+
+| Demand | belief | seen | secret | seeing |
+|---|---|---|---|---|
+| (1) a chance that is the same whatever anybody does counts as it is; higher chances never lower the number; fewer own options never raise it | yes | yes | yes | yes |
+| (2) fewer options of the others never lower it | no | yes | yes | yes |
+| (3) if the person has one option only, the number for "one of two goals that exclude each other" is the sum of the two numbers | yes | no | no | no |
+| (4) one own option gives as much as all of them | yes | yes | no | no |
+| (5) one option of the others prevents as much as all of them | only if the belief is certain | no | no | yes |
+| (6) an own option that is a lot over other ones adds nothing | yes | no | yes | yes |
+| (7) an option of the others that is a lot over other ones adds nothing | no | yes | yes | no |
+| (8) what some lot of the person makes sure of is counted | yes | no | yes | yes |
+| (9) for any two goals, one of the person and one of the others, some common behaviour gives both sides at least their numbers | no | yes | yes | no |
+
+**What the demands leave.**
+
+* (1), (3) and (4) hold exactly if there is a law `β` on each list of options of the others for
+  which the reading is the best mean chance (`believed_iff`). So the belief need not be assumed; it
+  follows from the sum in (3).
+* (2) and (3) exclude each other (`not_adds_of_others`). With a belief the number can fall if the
+  others lose an option. Nor can a belief be read off the list of options of the others: if names
+  and repetitions in this list do not matter, (3) fails (`not_adds_of_list`), and for one own option
+  only the least and the greatest chance count (`list_pair`, after Arrow and Hurwicz).
+* (1) and (2) leave the numbers between "seen" and "seeing" (`between`). With (4) the reading is
+  "seen" (`shown_iff`), with (5) "seeing" (`seeing_iff`), and with (6) and (7) "secret"
+  (`hidden_iff`, a version of a theorem of Vilkas, 1963).
+* (8) and (9) together hold for "secret" and for nothing else, without any other demand
+  (`atOnce_iff`).
+* No axiom in these lists can be left out (`OthersNeeded.lean`).
+
+**Goals that name the own action.** A waypoint is an action of the person together with the state
+that comes next. Such a goal is reached only with one option `a`. Then "seen", "secret" and "seeing"
+agree, and every reading with (1) and (2) gives `min_b M(a, b)`, the least chance over what the
+others may do (`named_goal`). A belief gives the mean `∑_b β_b M(a, b)` (`named_believed`). So for
+the waypoints of the metric there are two cases only, a belief or the least chance, and it does not
+matter who sees what.
+
+**Whole plays.** Let both sides choose at the same time in each move, let chance pick the next
+situation, and let both remember everything (`Contest`). The greatest number that some plan of the
+person makes sure of, against every plan of the others, is found from the end backwards, with
+"secret" in each move (`Contest.sureIn_isGreatest`). For a goal that is a path of situations it is
+the product of the sure chances of the moves (`Contest.sureAlong_isGreatest`). The metric multiplies
+the chances of waypoints in the same way. So the count of all paths keeps its form with sure chances
+`s(y)`: `V = 1 + ∑_y s(y)^ζ V(after y)` (`Contest.total_move`, here without volumes and without
+discounting).
+
+**New options of others.** If the others have fewer options in some moves, this count does not fall
+(`Contest.total_fewer`, `ζ ≥ 0`). So with sure chances no new option of another person or of the
+robot raises the power of a person, and new options of the robot never raise the power of all (by
+hand, also with volumes and discounting: all formulas grow with the chances). With a belief,
+whatever it is, a new option of the others raises the power of a person in some cases
+(`not_adds_of_others`) and lowers it in others (by hand).
+
+**Several persons at once.** Let each person have one goal, and let each number be the sure chance
+with secret lots against all others together. Then some common behaviour gives everybody at least
+the own number (`everybody_atOnce`), and in a whole play the same holds for a person and the others
+(`Contest.both_in_play`). With three persons or more there can be more to share out: if three
+persons vote, nobody can make anything sure (`vote_sure`), and yet both results can have the chance
+1/2 (`vote_atOnce`). So (8) and (9) fix the number for two sides, a person or a group against all
+others.
+
+**Several beliefs.** Between one belief and "secret" lies a family: the best chance that some lot
+gives under each belief of a given set (`FromBeliefs`, after Gilboa and Schmeidler, 1989). It has
+five axioms: higher chances never lower the number; (6); some own lot gives as much as all options;
+known chances mix as chances do; and a coin that decides which of two goals counts is worth at least
+the mean of the two numbers (`beliefs_iff`, `beliefs_needed`). In this family (2) leaves "secret"
+(`beliefs_others`), and (3) leaves one belief (`beliefs_adds`).
+
+**A belief about the people, caution about the robot.** In a paper of Heitzig and Potham (2025,
+arXiv:2508.00159, equation (1)) a person assesses an option by the mean over what the other people
+do and, inside of it, the least chance over what the robot may do. For three sides this is
+`max_a ∑_p β_p min_r M(a, p, r)` (`cautious`). It holds exactly under (1) and (4), "fewer options of
+the robot never lower the number", "one fixed reply of the robot to what the people do prevents as
+much as all its options", and (3) where the robot has no choice (`cautious_iff`). In that paper this
+number predicts what the person does. The chance that counts as power there is then the one under
+the rule that the robot really follows.
+
 ## 8. What is open
 
 * Infinitely many players, and landings with infinitely many values. Durations with any law and
@@ -885,5 +986,8 @@ give the two versions.
   lists yet. The powers in the counterexamples are given, not computed from goals. On a hierarchy
   every player counts in every situation and for the same number of humans, so a group that grows or
   shrinks has to be split into several players.
+* What a person can reach while others act (Section 7.3): a robot that does not see what the other
+  people do, with the least chance outside of the mean; whole plays of three sides or more;
+  infinitely many options; plays that need not end.
 * The robot's rule is not part of the list (`notes/phase-b-decision-rules.md`,
   `notes/constrained-rules.md`).

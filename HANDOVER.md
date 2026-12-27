@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 05:05 UTC)
+## Resume here (27 December 2026, 05:13 UTC)
 
-- **State.** `main` is at merge batch 90 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 91 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,20 +16,18 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session, batch 91: which chance goes into the metric if other people act,
-  too (`Trial/AxiomPool/Others*.lean`, eight new files in the main checkout, uncommitted until the
-  merge; copies in the private folder `drafts/task-orders/lean/`). All proofs are done and built;
-  the explanations of the arguments are being written, then note, registers and merge. No agent and
-  no helper session runs. The weekly limit is read from the newest `rate_limit_event` of this
-  session (field `seven_day.utilization`): 86 % at 04:43 UTC, 27 December; it resets on 30 December,
-  23:00 UTC. From 95 % on nothing new is begun; only the closing order is done.
-- **Next, in this order.** (1) Batch 91: explanations, note (`notes/weighted-metric.md`;
-  `notes/readings.md`, entry on what the others do meanwhile), registers, merge, generated files.
-  (2) The paper: a part on the inputs (Section on open problems, item on the inputs). (3) A reading
-  of the whole paper draft for order and consistency. (4) Other open points:
-  `notes/proposed-rule.md`, Section 10; `notes/weighted-metric.md`, Section 8. (5) The reference
-  site after some more batches. (6) Closing order at 95 % of the weekly limit: all committed and
-  pushed, paper built and sent, private copies made, this file true.
+- **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
+  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 86 % at 05:02 UTC,
+  27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
+  closing order is done.
+- **Next, in this order.** (1) The generated files after batch 91. (2) The paper draft (private
+  folder `drafts/paper-power/`): a part on the inputs (what the others do meanwhile), and the item
+  on the inputs in the list of open problems; claims and index; build, push, send the PDF. (3) A
+  reading of the whole draft for order and consistency. (4) Open points: ways to help several
+  persons that react to what each has got so far (`notes/proposed-rule.md`, Section 10); several
+  harms with the readings of what the humans may do; `notes/weighted-metric.md`, Section 8. (5) The
+  reference site after some more batches. (6) Closing order at 95 % of the weekly limit: all
+  committed and pushed, paper built and sent, private copies made, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -59,7 +57,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 90 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 91 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -272,6 +270,23 @@ step, is in `HISTORY.md`.
   to 1 and 0. In plays of separate choices all schedules with the same chances are equally good on
   average, and one lot has the greatest mean square distance (`turns_spread_le`, `inTurn_spread`).
   Note: `notes/proposed-rule.md`, Sections 9.3, 9.6 and 10.
+- **Merge batch 91 (27 December, GATE-OK at 05:13 UTC): what a person can reach while others act,
+  too.** For one goal, with options of the person and options of all others together
+  (`Trial/AxiomPool/Others*.lean`, nine files; `notes/weighted-metric.md`, Section 7.3). Four ways
+  to turn the table of chances into one number, each fixed by axioms: a belief about the others
+  (`Others.believed_iff`: the belief follows from "chances of exclusive goals add up"), and the
+  chance that is sure when the others see the person's choice (`shown_iff`), with secret lots
+  (`hidden_iff`), and when the person sees the others (`seeing_iff`). "Chances add up" and "fewer
+  options of the others never hurt" exclude each other (`not_adds_of_others`). The number with
+  secret lots is the only one that counts what can be made sure of and that both sides can get at
+  once (`atOnce_iff`). If the goal names the own action, as a waypoint of the note does, the three
+  sure chances agree (`named_goal`). Also a set of beliefs (`beliefs_iff`), and a belief about the
+  people with caution about the robot (`cautious_iff`, the way in which equation (1) of
+  arXiv:2508.00159 assesses an option). Whole plays: the sure chance of a path is the product of the
+  sure chances of its moves (`Contest.sureAlong_isGreatest`), so the count of the metric keeps its
+  form, and new options of others never raise it (`Contest.total_fewer`). No axiom in the lists can
+  be left out (`OthersNeeded.lean`); a table of fifteen axioms and four readings is in
+  `OthersTable.lean`.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 
