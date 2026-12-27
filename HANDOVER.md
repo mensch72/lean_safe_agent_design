@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 05:42 UTC)
+## Resume here (27 December 2026, 05:46 UTC)
 
 - **State.** `main` is at merge batch 91 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -18,13 +18,15 @@ step, is in `HISTORY.md`.
   definitions mean and what else could be meant.
 - **Running**: the main session. Batch 91 is merged, with its generated files and its part in the
   paper draft (Section 8.6, private folder `drafts/paper-power/`). In work: batch 92, a model that
-  is only roughly right (`Trial/Power/Rough*.lean`, not merged yet, copies in the private folder
-  `drafts/task-orders/lean/`): proved are the bounds for the complete metric on hierarchies with a
-  fixed policy and with the note's rule; next come misplaced chance and the goal-free metrics. Two
-  agents read the whole paper draft for contradictions. The weekly limit is read from the newest
-  `rate_limit_event` of this session (field `seven_day.utilization`): 86 % at 05:17 UTC, 27
-  December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the closing
-  order is done.
+  is only roughly right (`Trial/Power/Rough*.lean`, `Trial/Rules/Rough*.lean`,
+  `Trial/GoalFree/Rough*.lean`, not merged yet, copies in the private folder
+  `drafts/task-orders/lean/`): all proofs are done (bounds for the complete metric on hierarchies
+  with a fixed policy and with the note's rule; misplaced chance; the goal-free metrics); next come
+  the docstrings, the note, the registers and the merge. Two agents read the whole paper draft for
+  contradictions; the report on the second half has come and is being worked in. The weekly limit is
+  read from the newest `rate_limit_event` of this session (field `seven_day.utilization`): 86 % at
+  05:17 UTC, 27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun;
+  only the closing order is done.
 - **Next, in this order.** (1) Finish batch 92 (Lean, docstrings, note, registers, merge, generated
   files, paper). (2) Correct the paper draft after the reading. (3) Open points: ways to help
   several persons that react to what each has got so far (`notes/proposed-rule.md`, Section 10);
