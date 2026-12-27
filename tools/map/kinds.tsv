@@ -782,6 +782,7 @@ Trial/Rules/LedgerAheadShare	version		shares of what a person would get alone, w
 Trial/Rules/LedgerEven	version		who has got least first: totals that stay close; no way has both close totals and shares
 Trial/Rules/LedgerLimits	verdicts		without a lot the loss has to grow like the square root of the number of choices
 Trial/Rules/LedgerMany	verdicts		with N persons the loss has to grow like the square root of n log N
+Trial/Rules/LedgerSharp	verdicts		the factor in the bound for the loss with a record is the least one that holds for any number of persons
 Trial/Rules/LedgerSoft	version		help with a record and with probabilities near those of the lot
 Trial/Rules/Losses	version		three charges side by side, each characterised by axioms
 Trial/Rules/OverseerPlans	link		the overseer's capability is the best of all behaviours that may order at random

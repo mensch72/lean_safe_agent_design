@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 13:06 UTC)
+## Resume here (27 December 2026, 13:16 UTC)
 
-- **State.** `main` is at merge batch 109 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 110 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,16 +16,17 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. No agent and no helper session runs. The merge batches 1 to 109 are
-  on `main`, and the paper draft (private folder `drafts/paper-power/`, 131 pages) is in step with
-  them. The generated files of batch 109 (browser, map) follow. The weekly limit is read from the
-  newest `rate_limit_event` of this session (field `seven_day.utilization`): 95 % at 12:53 UTC, 27
-  December; it resets on 30 December, 23:00 UTC. At about 98 % the session stops with everything in
-  order; an hourly scheduled task wakes it after the reset.
-- **Next, in this order.** (1) The constant of the least loss with a record
-  (`notes/proposed-rule.md`, Section 10). (2) The other open points there and in
-  `notes/goal-free.md`, Section 18. (3) Statements of the paper draft that are still marked "by
-  hand". (4) The private reference page of definitions, which shows the state of batch 88.
+- **Running**: the main session. No agent and no helper session runs. The merge batches 1 to 110 are
+  on `main`. The weekly limit is read from the newest `rate_limit_event` of this session (field
+  `seven_day.utilization`): 95 % at 13:09 UTC, 27 December; it resets on 30 December, 23:00 UTC. At
+  about 98 % the session stops with everything in order; an hourly scheduled task wakes it after the
+  reset.
+- **Next, in this order.** (1) The generated files after batch 110, and its result in the paper
+  draft (private folder `drafts/paper-power/`, in step with batch 109): Theorem 14.23. (2)
+  Statements of the paper draft that are still marked "by hand". (3) Open points of
+  `notes/proposed-rule.md`, Section 10, `notes/weighted-metric.md`, Section 8, and
+  `notes/goal-free.md`, Section 18. (4) The private reference page of definitions, which shows the
+  state of batch 88.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -55,7 +56,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 109 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 110 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -503,6 +504,15 @@ step, is in `HISTORY.md`.
   them as one likes, for every number of moves (`Rough.both_grow`). Its situations are finite trees
   (`Trial/Rules/RoughTrees.lean`), with one person, one model and a robot with two actions. Note:
   `notes/weighted-metric.md`, Section 7.4.
+- **Merge batch 110 (27 December, GATE-OK at 13:16 UTC): the factor in the bound for the loss with a
+  record is the least one.** Help for several persons that keeps a record of what was due to each of
+  them and of what each has got: `Ledger.ledger_loss` says that without drawing a lot nobody has to
+  lose more than `G √(n ln N / 2)` in `n` choices, for `N` persons and gains between 0 and `G`.
+  `Ledger.loss_log` (`Trial/Rules/LedgerSharp.lean`): for every way to help without a lot and at
+  least 8 persons there is a play of `n` choices in which somebody loses at least `G √(n ln N / 2)
+  (1 − 5/√(2 ln N) − 2 ln N / n)`. So a bound `c G √(n ln N)` can be promised for all `N ≥ 2` and `n
+  ≥ 1` if and only if `c ≥ √(1/2)` (`Ledger.least_factor`). Note: `notes/proposed-rule.md`, Section
+  9.3. For a fixed number of persons, for example two, the least loss is open (Section 10).
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

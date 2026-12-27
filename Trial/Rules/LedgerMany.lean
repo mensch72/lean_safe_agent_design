@@ -4,9 +4,10 @@ import Mathlib.Data.Nat.Log
 /-!
 # With many persons somebody can lack an amount of the order `√(n log N)`
 
-`Ledger.lean` has a way to help that draws no lot and with which nobody lacks more than `G √(n ln N
-/ 2)` after `n` choices, for `N` persons and gains between `0` and `G`. This file shows that no way
-to help that draws no lot does better than that by more than a constant factor.
+`Ledger.lean` has a way to help that draws no lot and with which nobody lacks more than
+`G √(n ln N / 2)` after `n` choices, for `N` persons and gains between `0` and `G`. This file shows
+that no way to help that draws no lot does better than that by more than a constant factor.
+`LedgerSharp.lean` shows that for many persons and long plays this factor goes to 1.
 
 * `loss_many`: for each way to help that draws no lot, for `N ≥ 2` persons and `n ≥ ⌊log₂ N⌋`, there
   is a play of at most `n` choices after which somebody has got at least `G √(n ⌊log₂ N⌋) / 10` less

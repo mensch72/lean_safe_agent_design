@@ -970,6 +970,26 @@ times the mean distance of a random walk from its start (`two_kinds`). With `N` 
 `⌊log₂ N⌋` divisions into two kinds, one for each binary digit of a person's number. Each division
 gets its own block of choices, and some person is on the side that lacks more in every block.
 
+*The factor `√(1/2)` is the least one, too* (`LedgerSharp.lean`). For at least 8 persons, every way
+to help without a lot and every `n ≥ 1`, there is a play of `n` choices after which somebody lacks
+at least `G √(n ln N / 2) · (1 − 5/√(2 ln N) − 2 ln N / n)` (`loss_log`). The factor in brackets
+goes to 1 if `N` grows and `n` grows faster than `ln N` (`loss_limit`). So the robot can promise
+that nobody lacks more than `c G √(n ln N)`, for all `N ≥ 2` and all `n ≥ 1`, if and only if
+`c ≥ √(1/2)` (`least_factor`). But the factor in brackets grows slowly: for fewer than about 270,000
+persons it is negative, and then only `loss_many` says something.
+
+In these plays, too, each choice has two actions, and the lot gives each the chance 1/2. A robot
+that tosses a coin in every choice would let the lack of each person go up and down like a random
+walk. With many persons some of these walks go far up. The offers are made such that the robot
+cannot avoid this by its choice. Take for each person the mean square of the part of this walk above
+a bound, as if the robot tossed a coin from now on, and add this up over all persons. There is
+always an offer after which this sum is the same for both actions (`even_steps`). One person needs a
+smaller step for this, so the sum falls by at most 1 in each choice.
+
+For a fixed number of persons the least loss is smaller, and its constant is not known here. For two
+persons `ledger_loss` gives `0.589 G √n`. A recursion over the choices finds offers with which
+somebody lacks at least `0.306 G √n` for `n = 800` **[numerically]**.
+
 *The same with probabilities.* `softLedger` draws the action, with probabilities proportional to
 `lot(a) · after(a)^(−γ)`. Here `after(a)` is the sum above after the action `a`. For `γ = 0` this is
 the lot itself. Every probability stays within the factor `exp(lam G γ)` of the one in the lot
@@ -1275,9 +1295,9 @@ type is helped as if it was sure, now and later; the lots of Section 9.3 count w
   chosen (rulings 118 and 123).
 * With the own values there may be several solutions. Several sentences pick one of them (Section
   6); they stand side by side, too.
-* **[open]** Several principals: with a record (Section 9.3), the exact constant of the least loss,
-  whose order is `G √(n log N)`. Where situations recur (Section 8), a reading of the contribution
-  to harm that depends on the policy, and a sentence that picks one of several behaviours that fit.
+* **[open]** Several principals: with a record (Section 9.3), the least loss for a fixed number of
+  persons, for example two. Where situations recur (Section 8), a reading of the contribution to
+  harm that depends on the policy, and a sentence that picks one of several behaviours that fit.
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set
