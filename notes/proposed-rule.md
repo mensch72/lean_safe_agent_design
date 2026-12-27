@@ -723,10 +723,65 @@ What holds **[Lean]**:
   number whose expected rise above its present value costs at least `K` a unit rises on average by
   at most `k·(C + log N)/K` in `k` choices (`play_charged`).
 
-The facts on exaggerating speak of one choice whose later behaviour is given. What a person can gain
-over a whole play is open: what they say also changes how the robot goes on later. Shortfalls of the
-goals of several persons are losses of several people, so the three ways to charge them in Section
-9.2 and their axioms fit them, too.
+Shortfalls of the goals of several persons are losses of several people, so the three ways to charge
+them in Section 9.2 and their axioms fit them, too.
+
+**Over a whole play** (`Trial/Rules/PrincipalsPlay*.lean`, **[Lean]**). The facts on exaggerating
+speak of one choice whose later behaviour is given. But what people say also changes how the robot
+goes on later. Let a play be a finite tree of choices of the robot and of events with known
+probabilities (`Course`), and let person `i` say how good each end is. The robot follows person `i`
+alone, with the strength `α_i`, if in each choice it takes an action with a probability proportional
+to `exp(α_i q)`, where `q` is what the action is worth for `i` given how the robot goes on
+(`alone`). For several persons with weights `w_i` that add up to 1 there are now two lotteries.
+
+* *One lot before the play* (`lotOnce`) decides whom the robot serves in the whole play.
+* *A new lot in every choice* (`lotEach`) decides whom it serves in this choice; what an action is
+  worth is computed for what really follows. This is `Proposal.ServesByLot`.
+
+**By axioms**, for strengths that are not 0 and at least three ends. The idea is that of `ReadsOwn`:
+only what the robot would do for each person alone counts.
+
+| version | holds exactly if | theorem |
+|---|---|---|
+| one lot before the play | the ends have a law (`GivesLaws`), and the probability of each event at the end reads only the probabilities that it would have if the robot served each person alone in the whole play (`ReadsAlone`) | `lotOnce_iff` |
+| a new lot in every choice, always with the same weights | the robot only looks ahead (`LooksAhead`), and the probability of an action reads only the probabilities that it would have in this choice for each person alone, with what really follows (`ReadsAloneNow`) | `lotEach_iff` |
+
+*The robot only looks ahead* means: what it does in the rest of a play is what it would do if the
+rest were the whole play. This is how behaviour is usually computed, backwards from the ends. One
+sum (`oneSum`) only looks ahead, too. What holds, for weights `w_i > 0`, strengths `α_i > 0` and at
+least two persons:
+
+| property | one lot before the play | a new lot in every choice | one sum |
+|---|---|---|---|
+| the robot only looks ahead | no (`lotOnce_not_ahead`) | yes | yes |
+| of what person `i` would get if served alone, counted from a lower bound of their values, they get at least the share `w_i` in the whole play (`ShareOfPlay`) | yes (`once_share`) | no (`ahead_no_share`) | no (`ahead_no_share`) |
+| whatever person `i` says, the probability of each event at the end changes by at most `w_i` (`SmallSayOnPlay`) | yes (`once_say`) | no, for two persons and `w_i < 1/2` (`each_not_smallSay`) | no (`sum_takeOver_play`) |
+
+* *Shares need a memory.* No way to help that only looks ahead gives everybody their share in every
+  play, whatever the strengths are (`ahead_no_share`). One lot before the play remembers whom it
+  serves. The lot need not be drawn and kept: the robot behaves in the same way if it draws a lot in
+  every choice and changes the chances by Bayes' rule. After the action `a` the chance `w_i` becomes
+  `w_i π_i(a) / ∑_j w_j π_j(a)`, where `π_i(a)` is the probability of `a` if it served `i` alone
+  (`once_robot`).
+* *What a wrong report can gain.* With one lot before the play at most `w_i` times the difference
+  between the best that the robot could do for person `i` and what it does if it serves `i` alone
+  (`once_gain`). This bound is sharp: who reports the values times `K` is served as with the
+  strength `K α_i`, and with a great `K` gets as near to the bound as one likes (`alone_scale`,
+  `once_exaggerate`). The difference comes from the softness of the robot. It is at most `1/α_i`
+  times the sum of the logarithms of the numbers of actions, over the choices of the robot in the
+  play (`best_le_alone`). With one sum each person has a report for which the robot does almost the
+  best that it can do for any aim of theirs (`sum_takeOver_play`).
+* *A threat.* With a new lot in every choice a person with a small weight can get almost everything.
+  The robot can stop the play or let it go on; if it goes on, it chooses between `C` and `D`. Person
+  1, with the weight `w`, values stopping with 1 and all else with 0. Person 2 values `C` with 1,
+  `D` with 0 and stopping with `1 − 3w/4`. If both say so, going on is worth about `1 − w/2` to
+  person 2. So the robot goes on when the lot falls on person 2, and person 1 gets about `w`. If
+  person 1 claims to like `D`, too, going on is worth only about `1 − w` to person 2. Now the robot
+  stops on whomever the lot falls, and person 1 gets about 1 (`each_threat`, for great strengths).
+
+The facts on one lot before the play need nothing but that the report of person `i` changes only
+what the robot does when the lot falls on `i`. So `once_say` and `once_share` hold for any rule for
+one person, also with the restraints of Section 3 **[by hand]**.
 
 ### 9.4 On a hierarchy of models
 
@@ -843,9 +898,9 @@ two ways the level depends on the path, so the state has to hold it **[by hand]*
   6); they stand side by side, too.
 * **[open]** Several harms with the readings that ask what the humans may do; on a hierarchy of
   models the axioms for several harms, and overseers of whom one is enough or who act together.
-  Several principals: what a person can gain by exaggerating over a whole play. Where situations
-  recur (Section 8), a reading of the contribution to harm that depends on the policy, and a
-  sentence that picks one of several behaviours that fit.
+  Several principals: other ways to help that remember what has been done, between the two lotteries
+  of Section 9.3. Where situations recur (Section 8), a reading of the contribution to harm that
+  depends on the policy, and a sentence that picks one of several behaviours that fit.
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set
@@ -870,11 +925,13 @@ two ways the level depends on the path, so the state has to hold it **[by hand]*
   `SeesEach`), several principals (`sumRule`, `worstRule`, `lotteryRule`, `Served`,
   `Proposal.worth`, `.ServesAll`, `.ServesByLot`) with the axioms on them (`AllAgree`, `NoZero`,
   `ReadsOwn`, `SplitFree`, `OthersFree`, `AllRaised`, `RaiseCounts`, `SmallSay`, `CanTakeOver`,
-  `Assured`), and the same on a hierarchy (`HierProposal.ObeysWith`, `OpenHier.leastEnd`,
-  `.riseEnd`, `.conflictEnd`, `HierOverseer`, `HierServed`, `HierProposal.ServesAll`,
-  `.ServesByLot`); a promise and the best chance that listed actions give (`Proposal.Promise`,
-  `.ExactPromise`, `.bestChance`, `.UsesOnly`, `HierProposal.Promise`, `.bestAttain`, `.Steps`,
-  `.Discounts`), a lot whose result is seen (`Luck`, `HandOn`) with the axioms on it, and "at least
-  as good" for a level that is to be met (`AsGood`, `SeveralAxiom.HoldsExact`); the losses of one
-  play (`lossMean`, `lossChance`), the principal's best chance (`bestGoal`, `ActsAlone`), and what
-  the robot can promise where people do not see its lots (`OpenHier.hiddenLeast`, `.lotRise`).
+  `Assured`), the same over a whole play (`Course`, `lotOnce`, `lotEach`, `oneSum`, `Helps`,
+  `LooksAhead`, `ShareOfPlay`, `SmallSayOnPlay`, `ReadsAlone`, `ReadsAloneNow`), and the same on a
+  hierarchy (`HierProposal.ObeysWith`, `OpenHier.leastEnd`, `.riseEnd`, `.conflictEnd`,
+  `HierOverseer`, `HierServed`, `HierProposal.ServesAll`, `.ServesByLot`); a promise and the best
+  chance that listed actions give (`Proposal.Promise`, `.ExactPromise`, `.bestChance`, `.UsesOnly`,
+  `HierProposal.Promise`, `.bestAttain`, `.Steps`, `.Discounts`), a lot whose result is seen
+  (`Luck`, `HandOn`) with the axioms on it, and "at least as good" for a level that is to be met
+  (`AsGood`, `SeveralAxiom.HoldsExact`); the losses of one play (`lossMean`, `lossChance`), the
+  principal's best chance (`bestGoal`, `ActsAlone`), and what the robot can promise where people do
+  not see its lots (`OpenHier.hiddenLeast`, `.lotRise`).

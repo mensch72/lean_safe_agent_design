@@ -69,8 +69,8 @@ name = "Models that are uncertain among several"
 notes = ["weighted-metric"]
 ask = "What is the metric if it is not known which of several models holds?"
 main = []
-also = ["SafeAgents.Uncertain.eachModel_eachPerson_iff", "SafeAgents.Uncertain.onlyChances_iff", "SafeAgents.Uncertain.sameInEach_onlyChances_iff", "SafeAgents.Uncertain.eachPerson_onlyChances_iff", "SafeAgents.Uncertain.modelsLast_eachPerson_iff", "SafeAgents.Uncertain.personsLast_eachModel_iff", "SafeAgents.Uncertain.exchange_iff_mean", "SafeAgents.Uncertain.beliefs_timeRule"]
-order = "`UncertainModels` (from the powers), `UncertainGoals` (from the chances of the goals), `UncertainClash` (which demands exclude each other), `UncertainLearning` (what an observation changes, distances, over time). `UncertainMean` is a theorem on means that the first one uses. For one person whose situation is not known: `CountInfo…`."
+also = ["SafeAgents.Uncertain.eachModel_eachPerson_iff", "SafeAgents.Uncertain.onlyChances_iff", "SafeAgents.Uncertain.sameInEach_onlyChances_iff", "SafeAgents.Uncertain.eachPerson_onlyChances_iff", "SafeAgents.Uncertain.modelsLast_eachPerson_iff", "SafeAgents.Uncertain.personsLast_eachModel_iff", "SafeAgents.Uncertain.exchange_iff_mean", "SafeAgents.Uncertain.beliefs_timeRule", "SafeAgents.Uncertain.look_iff"]
+order = "`UncertainModels` (from the powers), `UncertainGoals` (from the chances of the goals), `UncertainClash` (which demands exclude each other), `UncertainLearning` (what an observation changes, distances, over time), `UncertainLook` (the only version that a mere look leaves unchanged on average). `UncertainMean` is a theorem on means that the first one uses. For one person whose situation is not known: `CountInfo…`."
 modules = ["Power/Uncertain*"]
 
 [[topic]]
@@ -215,8 +215,8 @@ name = "Several harms, several principals, several overseers"
 notes = ["proposed-rule"]
 ask = "What does the rule become with several harms, principals or overseers, and what does each way to combine them allow?"
 main = []
-also = ["SafeAgents.Constrained.sum_iff", "SafeAgents.Constrained.lottery_iff", "SafeAgents.Constrained.worst_iff", "SafeAgents.Constrained.Proposal.conflict_iff"]
-order = "`ProposalPlus` (further parts of the rule), `Damage`, `Overseers`, `Principals`; the hierarchy versions are in the next topic (`HierPlus`, `HierDamage`, `HierPrincipals`)."
+also = ["SafeAgents.Constrained.sum_iff", "SafeAgents.Constrained.lottery_iff", "SafeAgents.Constrained.worst_iff", "SafeAgents.Constrained.Proposal.conflict_iff", "SafeAgents.Constrained.Course.lotOnce_iff", "SafeAgents.Constrained.Course.lotEach_iff", "SafeAgents.Constrained.Course.ahead_no_share"]
+order = "`ProposalPlus` (further parts of the rule), `Damage`, `Overseers`, `Principals` (one choice; `PrincipalsPlay…` for whole plays); the hierarchy versions are in the next topic (`HierPlus`, `HierDamage`, `HierPrincipals`)."
 modules = ["Rules/Damage*", "Rules/Solo", "Rules/Overseers*", "Rules/Principals*", "Rules/ProposalPlus", "Rules/Losses"]
 
 [[topic]]

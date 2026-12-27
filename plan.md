@@ -5346,10 +5346,11 @@ user's choice among the candidates. Until then a formula appears here only as a 
   for every `ζ ≥ 1` there is a world with a ceiling and no consistent policy
   (`OpenHier.Garden.ceiling_not_enough`, `Trial/Rules/VersionsMany*.lean`).
   If it is uncertain which of finitely many models holds: three versions, which of four demands each
-  of them meets, and which demands exclude each other (`Uncertain.eachModel_eachPerson_iff`,
-  `.sameInEach_onlyChances_iff`, `Trial/Power/Uncertain*.lean`; the note, Section 7.2). Left:
-  landings with infinitely many values. Weaker versions of single axioms and what they leave:
-  `Trial/Power/Versions*.lean`, `Trial/GoalFree/Versions*.lean`.
+  of them meets, which demands exclude each other, and which version a mere look leaves unchanged on
+  average (`Uncertain.eachModel_eachPerson_iff`, `.sameInEach_onlyChances_iff`, `.look_iff`,
+  `Trial/Power/Uncertain*.lean`; the note, Section 7.2). Left: landings with infinitely many values.
+  Weaker versions of single axioms and what they leave: `Trial/Power/Versions*.lean`,
+  `Trial/GoalFree/Versions*.lean`.
 - 3.13 The pool of candidate axioms (added 25 December 2026, on the user's question; ruling 120).
   Further axioms from the literature on social choice, on time and risk, on freedom of choice and on
   information, stated in Lean (those that add up over humans for players that stand for several

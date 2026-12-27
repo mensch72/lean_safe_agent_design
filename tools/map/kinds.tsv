@@ -618,6 +618,7 @@ Trial/Power/TrajCountTreeModel	example		a check that the hypotheses of the tree 
 Trial/Power/UncertainClash	verdicts		which demands go together if it is uncertain which model holds
 Trial/Power/UncertainGoals	version		power from the chances of the goals, averaged over the models
 Trial/Power/UncertainLearning	verdicts		what an observation changes, how far the versions are apart, long-term power on beliefs
+Trial/Power/UncertainLook	verdicts		the only version for uncertain models that a mere look leaves unchanged on average
 Trial/Power/UncertainMean	tools		for UncertainModels: only the mean does not see how two drawn numbers go together
 Trial/Power/UncertainModels	version		power if it is uncertain which model holds: first over the persons or first over the models
 Trial/Power/VersionsAdversary	version		the greatest and the least long-term power over all that people may do
@@ -749,6 +750,10 @@ Trial/Rules/Overseers	version
 Trial/Rules/OverseersExample	example
 Trial/Rules/OverseersGroup	version
 Trial/Rules/Principals	version		a characterisation of the lottery (`lottery_iff`)
+Trial/Rules/PrincipalsPlay	version		several principals over a whole play: one lot before it, a lot in every choice, one sum
+Trial/Rules/PrincipalsPlayGain	verdicts		what a person gains by exaggerating over a whole play
+Trial/Rules/PrincipalsPlayOwn	version		axioms that leave one lot before the play, or a new lot in every choice
+Trial/Rules/PrincipalsPlayShare	verdicts		shares of a whole play exclude rules that only look ahead; a threat
 Trial/Rules/PrincipalsRule	version
 Trial/Rules/PrincipalsSay	verdicts		for the two rules of Principals
 Trial/Rules/PrincipalsWorst	version

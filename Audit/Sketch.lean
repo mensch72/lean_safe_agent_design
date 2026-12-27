@@ -560,6 +560,7 @@ import Trial.Power.TrajCountTreeModel
 import Trial.Power.UncertainClash
 import Trial.Power.UncertainGoals
 import Trial.Power.UncertainLearning
+import Trial.Power.UncertainLook
 import Trial.Power.UncertainMean
 import Trial.Power.UncertainModels
 import Trial.Power.VersionsAdversary
@@ -691,6 +692,10 @@ import Trial.Rules.Overseers
 import Trial.Rules.OverseersExample
 import Trial.Rules.OverseersGroup
 import Trial.Rules.Principals
+import Trial.Rules.PrincipalsPlay
+import Trial.Rules.PrincipalsPlayGain
+import Trial.Rules.PrincipalsPlayOwn
+import Trial.Rules.PrincipalsPlayShare
 import Trial.Rules.PrincipalsRule
 import Trial.Rules.PrincipalsSay
 import Trial.Rules.PrincipalsWorst

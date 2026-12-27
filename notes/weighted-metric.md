@@ -790,6 +790,7 @@ section are **[Lean]** (`Trial/Power/Uncertain*.lean`) but where it says "by han
 | what gives all at least as much power in each model gives them at least as much | no | yes | exactly if `λ = ξ` |
 | only the prospects of each player, taken alone, count: with which probability the player has which power | exactly if `ζ = 1` | exactly if `λ = ξ` | yes |
 | only the averaged chances of the goals count | yes | no | no (for `ζ = 1` by hand) |
+| a look that changes nothing for the players changes nothing on average: `2^(−λ U)` before it is the mean of those after it (see below) | no | yes, for its own `λ` | exactly if `λ = ξ` |
 
 **What the demands leave.** The first demand is always asked.
 
@@ -816,12 +817,33 @@ and the other goal in the other model. The power is the same in both. The averag
 and 1/2, and `2 · (1/2)^ζ ≠ 1` for `ζ ≠ 1`. For `ζ = 1` take two players, one of whom has a goal in
 the one model, and the other one in the other model.
 
-**What an observation changes.** An observation changes the belief by Bayes' rule. For "models last"
-the number `2^(−λ U)` before the observation is the mean of those after it (`modelsLast_learn`). For
-"chances first" and `ζ ≥ 1` the count of the goals of a player before the observation is at most the
-mean of the counts after it, and for `ζ ≤ 1` at least this mean (`count_before_le`,
-`count_after_le`). So for `ζ > 1` this version can give more power, on average, only because whoever
-computes it has learnt something, although nothing has changed for the players.
+**A look.** An observation changes the belief by Bayes' rule. Let us call it a *look* if it changes
+nothing else: the chances of the players in each model stay the same. For "models last" the number
+`2^(−λ U)` before a look is the mean of those after it (`modelsLast_learn`). This property singles
+the version out. Let `f` be any known metric of what a model contains, and let a version `U` give
+`f` if one model is certain. Then `2^(−λ U)` is unchanged on average by every look exactly for
+`U = −(1/λ) log₂ ∑_m p(m) 2^(−λ f(m))` (`look_iff`, `λ ≠ 0`; for the power of all
+`modelsLast_look_iff`). The proof looks at the observation that tells the model. "Chances first" has
+the property for no `λ > 0` (`chancesFirst_not_look`, at least two goals). For this version and
+`ζ ≥ 1` the count of the goals of a player before the observation is at most the mean of the counts
+after it, and for `ζ ≤ 1` at least this mean (`count_before_le`, `count_after_le`). So for `ζ > 1`
+this version can give more power, on average, only because whoever computes it has learnt something,
+although nothing has changed for the players.
+
+**A look and a loss.** This matters for a robot that is not to lower the power of all, since such a
+robot can also look.
+
+* *Models last, `λ > 0`.* A look never makes up for a loss. If an act leaves all at most as much
+  power as before in each model, then `2^(−λ P)` is on average not smaller after the act and any
+  look (`look_never_pays`), and greater if the act takes something away in a model that is possible
+  (`look_never_pays_strict`).
+* *Chances first, `ζ > 1`.* A look can make up for a loss. Let there be `k` equally likely models,
+  in each of them one goal that is reached surely, another one in each. An act shows which model
+  holds and leaves only the chance `δ` of the goal there. For every `δ > 0` there is a `k` for which
+  the count does not fall (`look_pays`). For `ζ = 2` and `k = 4` the chance `δ = 1/2` is enough: the
+  count is 1.25 before and after the act (by hand).
+* *Chances first, `ζ < 1`.* A mere look can lower the count, here from `1 + k^(1 − ζ)` to 2,
+  although it takes nothing away (`look_costs`).
 
 **How far apart the versions are.** For `ζ ≥ 1` and `k` equally likely models the power of a player
 from the averaged chances is at most `(1/ζ) log₂` of the mean count, and at most `(1 − 1/ζ) log₂ k`

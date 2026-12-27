@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 02:58 UTC)
+## Resume here (27 December 2026, 03:10 UTC)
 
-- **State.** `main` is at merge batch 87 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 88 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,26 +16,17 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session works on merge batch 88 (copies of the present state and
-  `PROGRESS.md` in the private folder `drafts/task-orders/`): (a) uncertain models, a look that
-  changes nothing for the persons (`Trial/Power/UncertainLook.lean`, proved); (b) several principals
-  over a whole play (`Trial/Rules/PrincipalsPlay.lean`, `PrincipalsPlayGain.lean`,
-  `PrincipalsPlayShare.lean`, proved and explained; `PrincipalsPlayOwn.lean`, axioms that leave
-  exactly one lot before the play or exactly one lot in every choice, in work); notes in work. No
-  agent and no helper session runs. The weekly limit is read from the newest `rate_limit_event` of
-  this session (field `seven_day.utilization`): 84 % at 02:10 UTC, 27 December; from 95 % on only
-  the closing order.
-- **Next, in this order.** (1) Merge batch 88. (a) For uncertain models exactly one version of a
-  given order has the property that a look which changes nothing for the persons changes nothing on
-  average. (b) What one of several persons can gain by exaggerating over a whole play: with one lot
-  at the start at most its weight times what the softness of the robot costs; with one sum
-  everything; no way of helping that only looks ahead gives everybody their share of the whole play.
-  Then explanations, `notes/weighted-metric.md` (7.2), `notes/proposed-rule.md` (9.3, 10),
-  registers, paper draft. (2) The private site "What the definitions say" for the batches 81 to 88.
-  (3) The other open points of `notes/proposed-rule.md`, Section 10, and of
-  `notes/weighted-metric.md`, Section 8. (4) From 95 % of the weekly limit on: nothing new, only the
-  closing order (all committed and pushed, paper built, pushed and sent, this file true and
-  complete).
+- **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
+  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 85 % at 02:57 UTC,
+  27 December; from 95 % on only the closing order.
+- **Next, in this order.** (1) The generated files after batch 88. (2) The paper draft (private
+  folder `drafts/paper-power/`): looks in the section on uncertain models, several persons over a
+  whole play in the section on the robot's behaviour, with claims and index of formal statements;
+  build, push, send the PDF. (3) The private site "What the definitions say" for the batches that it
+  does not cover yet (it shows the state of batch 80). (4) The open points of
+  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8. (5) From 95 %
+  of the weekly limit on: nothing new, only the closing order (all committed and pushed, paper
+  built, pushed and sent, this file true and complete).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -65,7 +56,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 87 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 88 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -224,6 +215,26 @@ step, is in `HISTORY.md`.
   What an observation changes, how far the versions are apart, long-term power on beliefs:
   `UncertainLearning.lean`. New files: `UncertainMean`, `UncertainModels`, `UncertainGoals`,
   `UncertainClash`, `UncertainLearning`. Notes: `notes/weighted-metric.md`, Sections 7.2 and 8.
+- **Merge batch 88 (27 December, GATE-OK at 03:10 UTC): looks, and several principals over a whole
+  play.** (a) It is uncertain which of several models holds, and an observation tells something
+  about it and changes nothing for the persons: for each known metric `f` exactly one version leaves
+  `2^(−η U)` unchanged on average, `U = −(1/η) log₂ ∑ p 2^(−η f)` (`Uncertain.look_iff`); for the
+  power of all this is "the models last" (`.modelsLast_look_iff`), never "the chances first"
+  (`.chancesFirst_not_look`). With the models last a look never makes up for a loss
+  (`.look_never_pays`, `_strict`); with the chances first it can if `ζ > 1` (`.look_pays`), and if
+  `ζ < 1` a mere look lowers the count (`.look_costs`). (b) The robot serves several persons over a
+  whole play (`Constrained.Course`): one lot before the play, a new lot in every choice, or one sum.
+  One idea, only what the robot would do for each person alone counts, leaves exactly the first if
+  it is asked for the whole play (`.lotOnce_iff`), and exactly the second if it is asked in every
+  choice of a robot that only looks ahead (`.lotEach_iff`). One lot before the play gives everybody
+  the share of their weight (`.once_share`), and a report changes no probability by more than the
+  weight (`.once_say`) and gains at most the weight times what the softness of the robot costs
+  (`.once_gain`, sharp by `.once_exaggerate`); but it has to remember whom it serves. No way to help
+  that only looks ahead gives everybody their share in every play (`.ahead_no_share`), and with a
+  new lot in every choice a person with a small weight can get almost everything by a threat
+  (`.each_threat`, `.each_not_smallSay`). Files `Trial/Power/UncertainLook.lean`,
+  `Trial/Rules/PrincipalsPlay.lean`, `PrincipalsPlayGain.lean`, `PrincipalsPlayShare.lean`,
+  `PrincipalsPlayOwn.lean`; notes `weighted-metric.md` (7.2), `proposed-rule.md` (9.3, 10).
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 
