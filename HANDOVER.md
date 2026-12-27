@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 01:37 UTC)
+## Resume here (27 December 2026, 01:44 UTC)
 
 - **State.** `main` is at merge batch 86 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -26,11 +26,13 @@ step, is in `HISTORY.md`.
   done (all committed and pushed, paper built, pushed and sent, private copies, this file). Ruling
   123 (26 December) holds: only decisions that cannot be undone go to the user. The private site
   "What the definitions say" is that of batch 80.
-- **Next, in this order.** (1) The generated files after batch 86. (2) The paper draft (private
-  folder `drafts/paper-power/`): the results of batch 86 after the theorem on the metrics for which
-  only counts what is possible, open problem, new claims, index of formal statements; build, push,
-  send the PDF. (3) The private site "What the definitions say" for the batches 81 to 86. (4) The
-  open points of `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
+- **Next, in this order.** (1) The paper draft (private folder `drafts/paper-power/`, pushed; 102
+  pages) has all results up to merge batch 86. Go on reading it for errors and unclear places. (2)
+  The private site "What the definitions say" for the batches 81 to 86. (3) The open points of
+  `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8, first a metric
+  for models that are uncertain among several, and several harms if people may do whatever they can.
+  (4) From 95 % of the weekly limit on: nothing new, only the closing order (all committed and
+  pushed, paper built, pushed and sent, this file true).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
