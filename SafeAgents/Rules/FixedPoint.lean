@@ -57,7 +57,7 @@ def behaviours (c : I → Prop) (l : I → List A) : Set (I → A → ℝ) :=
 /-- The behaviours form a product of sets, one for each state.
 
 * `I`, `A`: the states and the actions (implicit)
-* `c`, `l`: as in `behaviours`
+* `c`, `[DecidablePred c]`, `l`: as in `behaviours`; it is decided where the robot chooses
 
 The result is that equation. -/
 theorem behaviours_eq (c : I → Prop) [DecidablePred c] (l : I → List A) : behaviours c l =
@@ -97,7 +97,8 @@ theorem isCompact_behaviours (c : I → Prop) (l : I → List A) : IsCompact (be
 compact, in a space that may have infinitely many dimensions, and finitely many linear and
 continuous numbers tell its elements apart.
 
-* `E`: the space, with its structure (implicit)
+* `E`, `[AddCommGroup E]`, `[Module ℝ E]`, `[TopologicalSpace E]`: the space, with its sums,
+  multiples and topology (`E` implicit)
 * `J`, `[Fintype J]`: the names of the numbers, finitely many (`J` implicit)
 * `S`, `hconv`, `hcomp`, `hne`: the set, convex, compact and not empty (`S` implicit)
 * `π`, `hπ`, `hinj`: the numbers of each element; they are continuous and tell the elements of the
@@ -186,7 +187,8 @@ theorem behaviours_nonempty {c : I → Prop} {l : I → List A}
 many actions.
 
 * `I`, `A`, `[Finite I]`: the states, finitely many, and the actions (`I`, `A` implicit)
-* `c`, `l`, `hne`: the states where the robot chooses, and the menus (implicit); there is a behaviour
+* `c`, `l`, `hne`: the states where the robot chooses, and the menus (implicit); there is a
+  behaviour
 * `F`, `hF`, `hcont`: a continuous map that sends every behaviour to a behaviour (`F` implicit)
 
 The result is a behaviour that the map leaves fixed. -/

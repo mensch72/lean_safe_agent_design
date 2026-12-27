@@ -51,8 +51,8 @@ theorem jensen_lt {ℓ : Meas ℝ ℝ} (hℓ : ℓ.IsProb) (ho : ∃ a ∈ ℓ.s
 
 The result is a strict inequality. -/
 theorem certEquiv_lt_pos {ℓ : Meas ℝ ℝ} (hℓ : ℓ.IsProb)
-    (ho : ∃ a ∈ ℓ.support, ∃ b ∈ ℓ.support, a ≠ b) {lam lam' : ℝ} (h0 : 0 < lam) (hlt : lam < lam') :
-    certEquiv lam' ℓ < certEquiv lam ℓ := by
+    (ho : ∃ a ∈ ℓ.support, ∃ b ∈ ℓ.support, a ≠ b) {lam lam' : ℝ} (h0 : 0 < lam)
+    (hlt : lam < lam') : certEquiv lam' ℓ < certEquiv lam ℓ := by
   have h0' := h0.trans hlt
   have hinj : Function.Injective fun x : ℝ => (2 : ℝ) ^ (-(lam * x)) := fun x y hxy => by
     have h1 := congrArg (Real.logb 2) hxy

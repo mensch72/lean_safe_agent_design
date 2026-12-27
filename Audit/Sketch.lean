@@ -446,6 +446,8 @@ import Trial.Power.CertEquivLimits
 import Trial.Power.CertEquivOrder
 import Trial.Power.CertEquivRule
 import Trial.Power.CompoundCut
+import Trial.Power.CompoundEvents
+import Trial.Power.CompoundExamples
 import Trial.Power.CompoundGeneric
 import Trial.Power.CompoundH1Not
 import Trial.Power.CompoundSame
@@ -480,6 +482,7 @@ import Trial.Power.Data
 import Trial.Power.DecisionFormsClosed
 import Trial.Power.DecisionNamesForms
 import Trial.Power.DecisionVerdictsTwo
+import Trial.Power.DrawnRec
 import Trial.Power.Embedding
 import Trial.Power.EmbeddingOcc
 import Trial.Power.EndlessExample
@@ -530,6 +533,9 @@ import Trial.Power.RandNeededCuts
 import Trial.Power.RandNeededMix
 import Trial.Power.RandNeededRules
 import Trial.Power.RandNeededSteady
+import Trial.Power.RefineRandom
+import Trial.Power.RefineRandomFactor
+import Trial.Power.RefineRandomMean
 import Trial.Power.Relabel
 import Trial.Power.RelabelCountW
 import Trial.Power.RelabelLevels

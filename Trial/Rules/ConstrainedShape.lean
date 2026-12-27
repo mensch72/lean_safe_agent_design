@@ -344,7 +344,8 @@ theorem actProb_bentData (P : Par) (r : ℝ) (l : List A) (x : A → ℝ × ℝ)
 The result is that equivalence. -/
 theorem bentRule_iff (P : Par) (c : ChoicePoint A) (r : ℝ) (p : A → ℝ) :
     bentRule P c r p ↔ r = c.level ∧ p = actProb (bentData P r) c.menu c.data := by
-  have e : ∀ r, r = c.level → P.law c.bent r = actProb (bentData P r) c.menu c.data := fun r hr => by
+  have e : ∀ r, r = c.level → P.law c.bent r = actProb (bentData P r) c.menu c.data := by
+    intro r hr
     funext a
     rw [actProb_bentData, hr]
     rfl

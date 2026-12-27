@@ -14,9 +14,10 @@ Both readings are here, none is chosen.
 * **Waypoints `(a, s′)`**: `Hierarchy.mergedCount`. Landings with one action and one settled
   situation are one waypoint; their volumes add up, and so do their probabilities.
 * **Comparison** (`mergedCount_le_count`): for `ζ ≥ 1` the second is at most the first. They agree
-  when no two landings of a move with one action can lead to the same situation [by hand]. Example
-  [by hand]: `z` leads under `a` to the exits `e₁` with 9/10 and `e₂` with 1/10, both lead to `T`,
-  all weights and the count at `T` are 1, `ζ = 2`; the first reading gives
+  when no two landings of a move with one action can lead to the same situation
+  (`mergedCount_eq_count`, `Trial/Power/CompoundExamples.lean`). Example (`TwoTab.both_counts`, same
+  file): `z` leads under `a` to the exits `e₁` with 9/10 and `e₂` with 1/10, both lead to `T`, all
+  weights and the count at `T` are 1, `ζ = 2`; the first reading gives
   `1 + 81/100 + 1/100 = 91/50`, the second `1 + 1/2 = 3/2`.
 * A limit of the second reading: a model gives the probability of a landing when the human aims at
   that landing. If the human can steer between the landings that are merged, the probabilities added

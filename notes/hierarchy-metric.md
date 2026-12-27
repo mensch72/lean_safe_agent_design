@@ -49,8 +49,9 @@ note's objects, what is proved about them, and what is not yet defined. Nothing 
    defined and none is chosen: `Hierarchy.count` with the waypoints `(a, x′, s′)` (`count_split`),
    and `Hierarchy.mergedCount` with `(a, s′)`, where the volumes and the probabilities of the
    landings that lead to `s′` add up (`CompoundMerge.lean`). For `ζ ≥ 1` the second is at most the
-   first (`mergedCount_le_count`) [Lean]. Example [by hand]: under `a` the exits `e₁` (9/10) and
-   `e₂` (1/10), both to `T`, all weights 1, `ζ = 2`: 91/50 against 3/2.
+   first (`mergedCount_le_count`), and they agree if no two landings of a move with one action can
+   lead to the same `s′` (`mergedCount_eq_count`). Example (`TwoTab.both_counts`): under `a` the
+   exits `e₁` (9/10) and `e₂` (1/10), both to `T`, all weights 1, `ζ = 2`: 91/50 against 3/2.
 4. *The starts of stretches.* `IsSit` asks that the coarse state starts the stretch that the next
    model refines; the note says that it lies in it. This matters only for a situation that is
    observed in the middle of a coarse move.
@@ -109,16 +110,42 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
 * **Why (H1) fails.** The count after a refinement is the count of the goals that end inside the
   new model plus the contribution of the itineraries through it (`count_eq_within_add`), and under
   consistency and proportionality the second part is exactly what the coarse move contributed
-  (`passage_of_proportional`). The goals that end at an intermediate state are new. In a variant of
-  the metric that counts goals at coarse events only, (H1) holds as worded [by hand].
+  (`passage_of_proportional`). The goals that end at an intermediate state are new. If only goals
+  that end at events of the coarsest model count (`rootCount`, `CompoundEvents.lean`), (H1) holds as
+  worded, for every `ζ` (`axiomH1_rootCount`), and (H3) for `ζ ≥ 1` (`axiomH3_rootCount`). A fine
+  model then says only how well coarse events can be reached; what a person can do during a coarse
+  move does not count.
 * **What "consistent" has to say.** (H3) needs only that the volumes of the parts add up to at most
   the volume of the whole, and their capabilities to at least its capability (`SubConsistent`). The
   note asks for equality of the capabilities; that excludes the case in which the human can steer
   between the parts, where the capabilities add up to more.
-* **(H3) is about the count.** The powerlessness `L` weighs the lengths of stretches, so a
-  consistent refinement can lower it [by hand].
-* **(GR) assumes a new draw at every waypoint.** With one draw shared by all waypoints the factors
-  of an itinerary are not independent, and the result is not a change of the yardstick [by hand].
+* **(H3) is about the count, not about long-term power.** A consistent refinement can raise the
+  level L and can lower it, also if the coarse and the fine model have the same durations and the
+  same default landings (`CompoundExamples.lean`). One coarse move of two units of time, one person:
+  * an event in the middle of the move, one landing: L rises, for all parameters
+    (`TwoTab.chain_level`);
+  * two landings, one of them worth much, and the choice is made in the first half of the move: L
+    falls, for all parameters, if that landing is worth enough (`TwoTab.fork_level`). The coarse
+    model says for the whole move that the person can have the good landing; the fine model
+    shows that this is lost after half of the time if nobody aims at it.
+* **(GR) with the refined model as an object** (`RefineRandom*.lean`). Nature splits every landing
+  into `n` micro-landings of equal volume, between which nobody can steer, and draws the shares of
+  the probability.
+  * *Mean count.* If the draws at different states are independent, the mean of the refined counts is
+    the count with the expected terms (`WayModel.integral_count_micro`), so the count with the
+    yardstick `p₀ C^(1/(ζ−1))`; in a hierarchy the draws have to be new in every situation
+    (`integral_splitCount_unit`). With one draw shared by all landings no yardstick gives the mean
+    count, unless the factor is constant (`shared_draw`).
+  * *Limit of many micro-landings.* Let the shares be independent positive numbers `X` of one law,
+    divided by their sum. **For almost every draw** the refined count tends to the coarse count with
+    the yardstick `p₀ C^(1/(ζ−1))`, where `C = E X^ζ / (E X)^ζ` (`Hierarchy.tendsto_count_micro`).
+    This needs no independence between landings. For the symmetric Dirichlet law
+    `C = Γ(α+ζ)/(α^ζ Γ(α))` (`splitFactor_gamma`), for `ζ = 2` this is `1 + 1/α`. For `ζ > 1` it is
+    more than 1 unless nature splits evenly (`splitFactor_eq_one_iff`).
+
+  So the count of a coarse model is, with a yardstick fitted to the assumed law, an approximation of
+  almost all fine refinements of this kind, and not only a lower bound of them. The law has to be
+  assumed, and the refinement is of one kind only: it adds detail in which nobody can steer.
 
 ## 4. Other theorems [Lean]
 
@@ -149,9 +176,6 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
   the first in the form of an equation (`count_split`), the second for one model.
 * A rank of the situations derived from the ranks of the models; that hand-overs and moves keep
   `IsSit`.
-* The variant of the note that counts goals at coarse events only.
-* (GR) with a random refined model as an object, and the limit `C = Γ(α+ζ)/(α^ζ Γ(α))` of many
-  micro-waypoints.
 * That a soft rule can be its own forecast: `π_r` depends on the situation, the law of a move in a
   model (`moveLaw`) on the state only, so for a model that is entered from two places such a rule
   may not be expressible [by hand].
@@ -163,7 +187,8 @@ The readings 1 to 6 of Section 1, the reading `RoundModel.wayModel`, and:
 
 1. waypoints `(a, x′, s′)` or `(a, s′)`;
 2. `Q_r` with or without the duration of the move: both stay (ruling 118);
-3. (H1): drop it, restrict it to stretches of one move, or count goals at coarse events only;
+3. (H1): drop it, restrict it to stretches of one move, or count goals at coarse events only
+   (`rootCount`);
 4. "consistent" with equality of the capabilities or with "at most the sum";
 5. (GR) as an axiom or as a rule for the yardstick of a coarse model;
 6. the discount as a parameter with the durations in the model (as here), or discounted

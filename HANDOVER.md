@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 22:30 UTC)
+## Resume here (27 December 2026, 23:09 UTC)
 
-- **State.** `main` is at merge batch 114 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 115 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,30 +16,29 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 115 (see "Next"). Since 27 December, 20:12 UTC, the session that had made the
-  merge of 19 December goes on, on a machine and an account of its own and without agents. It works
-  in one checkout, makes one gate per batch there, and pushes to `main` only. The merge batches 1 to
-  114 are on `main`; the generated files are those of batch 113. Files that have not passed the gate
-  yet are kept in the private folder `drafts/merge-tools/b115/`. The paper draft (private folder
-  `drafts/paper-power/`) is in step with `main` and has no mark "by hand" any more. The weekly limit
-  of this account stood at 8 % at 21:51 UTC, 27 December, and is reset on 1 January, 10:00 UTC. The
-  user, 27 December: "do it economically! keep pushing regularly, and stop when reaching 95% of the
-  weekly usage limit.", "before the 95% limit, only stop when you have a blocker that only i can
-  resolve and nothing else can be done instead." (ruling 124), and "when a 5-hour limit lifts,
-  always resume automatically (set a trigger!)" (ruling 125).
-- **Next, in this order.** (1) Batch 115, files in `drafts/merge-tools/b115/`: what the hierarchy
-  files still say "by hand". Random refinement (GR): the refined model as a model with a random law,
-  its expected count, and the factor for shares drawn from a Dirichlet law with its limit
-  (`CompoundGeneric`); an example for the powerlessness `L` under a refinement (`CompoundRefine`)
-  and for the two readings of waypoints (`CompoundMerge`). (2) The generated files
-  (`tools/browser/build.py`, `tools/map/map.py`), after batch 115. (3) The user's wish of 27
-  December (ruling 126): a plausible and interesting example with at least three levels, one of them
-  continuous, and at least two humans and two robots; in Lean, with a note. (4) Open points of the
-  notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
-  `notes/proposed-rule.md` Section 10; further marks "by hand" in Lean headers and in the notes on
-  power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). (5) The reference site for the user
-  (state of batch 88) can be brought up to date. When this list is done, the session looks for the
-  next useful work itself (ruling 124).
+- **Running**: batch 116, the example with three levels (see "Next"). Since 27 December, 20:12 UTC,
+  the session that had made the merge of 19 December goes on, on a machine and an account of its own
+  and without agents. It works in one checkout, makes one gate per batch there, and pushes to `main`
+  only. The merge batches 1 to 115 are on `main`; the generated files are those of batch 113. Files
+  that have not passed the gate yet are kept in the private folder `drafts/merge-tools/b116/`. The
+  paper draft (private folder `drafts/paper-power/`) is in step with `main` and has no mark "by
+  hand" any more. The weekly limit of this account stood at 12 % at 22:40 UTC, 27 December, and is
+  reset on 1 January, 10:00 UTC. The user, 27 December: "do it economically! keep pushing regularly,
+  and stop when reaching 95% of the weekly usage limit.", "before the 95% limit, only stop when you
+  have a blocker that only i can resolve and nothing else can be done instead." (ruling 124), and
+  "when a 5-hour limit lifts, always resume automatically (set a trigger!)" (ruling 125).
+- **Next, in this order.** (1) Batch 116, the user's wish of 27 December (ruling 126): a plausible
+  and interesting example with at least three levels, one of them continuous, and at least two
+  humans and two robots; in Lean, with a note. The story: a person in a wheelchair and one on foot
+  want to cross a street and catch a minibus; two delivery robots choose whether to wait on the kerb
+  ramp or beside it. Levels: the day, the way (a bus that leaves at a random moment), the crossing
+  (metres and seconds, real numbers). Files in `drafts/merge-tools/b116/`. (2) The generated files
+  (`tools/browser/build.py`, `tools/map/map.py`), after batch 116. (3) Open points of the notes:
+  `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md`
+  Section 10; further marks "by hand" in Lean headers and in the notes on power
+  (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). (4) The reference site for the user (state of
+  batch 88) can be brought up to date. When this list is done, the session looks for the next useful
+  work itself (ruling 124).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -76,7 +75,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 114 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 115 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -589,6 +588,22 @@ step, is in `HISTORY.md`.
   of the next one (`present_of_next_iff`). `notes/phase-b-certainty-equivalents.md` has no open
   point any more; three points of `notes/phase-b-decision-rules.md` that later theorems had settled
   are marked so. The paper's appendix says both things after its theorem on certainty equivalents.
+- **Merge batch 115 (27 December, GATE-OK at 23:08 UTC): what a coarse model says about finer
+  ones.** The points that the hierarchy files had marked "by hand" are theorems now. A coarse
+  waypoint is split into parts with random shares, and each part again
+  (`Trial/Power/RefineRandom.lean`): for almost every fine refinement of this kind the refined count
+  tends to the coarse one with another unit of volume, `p₀ · splitFactor ζ ν ^ (1/(ζ−1))`
+  (`Hierarchy.tendsto_count_micro`), so a coarse count is an approximation and no lower bound. The
+  factor is at least 1, and 1 only for shares in proportion to the volumes; for shares from a
+  symmetric Dirichlet law it is a quotient of Gamma functions (`splitFactor_gamma`,
+  `RefineRandomFactor.lean`). The mean of the refined count has a closed form too
+  (`RefineRandomMean.lean`). A count that sees only the events of the coarsest model meets (H1) and
+  (H3) as worded; it is another reading of a hierarchy (`axiomH1_rootCount`, `CompoundEvents.lean`).
+  `CompoundExamples.lean`: the two readings of a waypoint give 91/50 and 3/2 in one example and
+  agree when no two landings can be confused (`Hierarchy.mergedCount_eq_count`); long-term power can
+  rise and can fall when a move is refined consistently (`TwoTab.chain_level`, `TwoTab.fork_level`),
+  so (H3) has no counterpart for it. `notes/hierarchy-metric.md`, Section 3, and the paper's new
+  subsection "When the model is coarse" tell this.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

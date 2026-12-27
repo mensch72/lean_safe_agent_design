@@ -15,8 +15,10 @@ For the axioms of `SafeAgents/Power/CompoundAxioms.lean`.
 * **Verdicts**: `axiomH1Step_compoundCount` (every multiplicative term that splits, every ordered
   field) and `axiomH3_compoundCount` (the note's term with `ζ ≥ 1`). Both rest on one induction,
   `AddsModel.count_rel`.
-* (H3) is about the count of a human. The powerlessness `L` can fall under a consistent refinement:
-  it weighs the lengths of the stretches, which a refinement may change [by hand].
+* (H3) is about the count of a human. The level L can rise or fall under a consistent refinement,
+  also if durations and landings stay the same: L adds up the power at every event over time, and a
+  finer model shows events in the middle of a coarse move, at which a person has other power than at
+  its start (`TwoTab.chain_level`, `TwoTab.fork_level`, `Trial/Power/CompoundExamples.lean`).
 -/
 
 namespace SafeAgents

@@ -13,8 +13,8 @@ probability is dropped.
   action with the greatest certainty equivalent, with equal chances among the best ones
   (`greatestRule`).
 * **`sureForm_closed_iff`**: the same for rules that read a number for each action.
-* **`leastRule_same`**: on costs the rule that takes a least cost, with equal chances, is the case of
-  `bestClass_iff` (`Trial/Rules/VersionsLuceForm.lean`) in which every cost is a class of its own.
+* **`leastRule_same`**: on costs the rule that takes a least cost, with equal chances, is the case
+  of `bestClass_iff` (`Trial/Rules/VersionsLuceForm.lean`) in which every cost is a class of its own.
 
 **The idea.** By `bestClass_iff` the data are ordered in classes, and only the best class that is
 present is used. A value is in a class at least as good as every lower one. If some value `x` shares
@@ -62,8 +62,9 @@ theorem bestClass_single {V : Type} {up : V → V → Prop} (hup : ∀ x y, up x
         rw [hup (x b) (x a) ((mem_topOf.1 hb).2 a (mem_topOf.1 ha).1)
           ((mem_topOf.1 ha).2 b (mem_topOf.1 hb).1), mul_one]
     show actProb (luceRule v) (topOf up l x) x a = actProb (luceRule fun _ => 1) (topOf up l x) x a
-    rw [actProb_luceRule _ (topOf_nodup up x hl) _ ha, actProb_luceRule _ (topOf_nodup up x hl) _ ha,
-      e, List.sum_map_mul_left, ← div_div, div_self (hv _)]
+    rw [actProb_luceRule _ (topOf_nodup up x hl) _ ha,
+      actProb_luceRule _ (topOf_nodup up x hl) _ ha, e, List.sum_map_mul_left, ← div_div,
+      div_self (hv _)]
   · show actProb (luceRule v) (topOf up l x) x a = actProb (luceRule fun _ => 1) (topOf up l x) x a
     rw [actProb_luceRule_out _ _ _ ha, actProb_luceRule_out _ _ _ ha]
 
@@ -159,12 +160,14 @@ theorem sureForm_closed_iff (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z
   · rintro (h | h)
     · obtain ⟨-, -, h4, h5, h6⟩ := (sureForm_iff hA hR).2 h
       exact ⟨h4, h5, h6⟩
-    · have htop : ∀ (l : List A) (x : A → ℝ) (t : ℝ), topOf (fun x y => y ≤ x) l (fun b => x b + t) =
-          topOf (fun x y => y ≤ x) l x := fun l x t => by
+    · have htop : ∀ (l : List A) (x : A → ℝ) (t : ℝ),
+          topOf (fun x y => y ≤ x) l (fun b => x b + t) =
+            topOf (fun x y => y ≤ x) l x := fun l x t => by
         classical
         exact List.filter_congr fun b _ => by simp
       refine ⟨h.symm.axiomD4 (bestClassRule_axiomD4 classOrder_ge _), fun t =>
-        h.symm.invariantUnder fun l x hm _ a ha => ?_, h.symm.axiomD6 fun l x hm a ha b hb hab => ?_⟩
+        h.symm.invariantUnder fun l x hm _ a ha => ?_,
+        h.symm.axiomD6 fun l x hm a ha b hb hab => ?_⟩
       · show actProb (luceRule fun _ : ℝ => 1) (topOf (fun x y => y ≤ x) l fun b => x b + t)
             (fun b => x b + t) a =
           actProb (luceRule fun _ : ℝ => 1) (topOf (fun x y => y ≤ x) l x) x a

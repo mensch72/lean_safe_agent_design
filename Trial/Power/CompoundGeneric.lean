@@ -13,16 +13,17 @@ metric should be the expected count on the refined model.
   `C = grFactor ζ ν = E ∑ⱼ n^(ζ−1) Pⱼ^ζ` does not depend on the waypoint; `C ≥ 1` for `ζ ≥ 1`
   (`one_le_grFactor`).
 * **The count** (`microTerm`): with the expected contribution as the term, `Hierarchy.count` is the
-  expected count when nature draws at every waypoint, independently of the draws elsewhere [by
-  hand: the count is linear, and an itinerary of an acyclic model passes each waypoint once]. With
-  one draw shared by all waypoints the factors of an itinerary are not independent, and (GR) does
-  not take this form.
+  expected count when nature draws at every waypoint, independently of the draws elsewhere
+  (`WayModel.integral_count_micro`, `Hierarchy.integral_splitCount`,
+  `Trial/Power/RefineRandomMean.lean`). With one draw shared by all waypoints the factors of an
+  itinerary are not independent, and (GR) does not take this form (`shared_draw`, same file).
 * **Verdict** (`axiomGR_iff`): the count with the yardstick `p₁` is the expected refined count with
   the yardstick `p₀` on every hierarchy exactly if `p₁ = p₀ C^(1/(ζ−1))`. So (GR) holds with one
   yardstick on both sides only for `C = 1` (`axiomGR_same_iff`), and otherwise it is a rule for
   carrying the yardstick over from a fine model to a coarse one.
-* Not here: the limit of many micro-waypoints under a Dirichlet law,
-  `C = Γ(α+ζ)/(α^ζ Γ(α))` [by hand], and the refined model as a model with a random law.
+* The refined model as a model with a random law, and the limit of many micro-waypoints, for the
+  symmetric Dirichlet law with `C = Γ(α+ζ)/(α^ζ Γ(α))`: `Trial/Power/RefineRandom.lean`,
+  `RefineRandomFactor.lean`.
 -/
 
 open MeasureTheory

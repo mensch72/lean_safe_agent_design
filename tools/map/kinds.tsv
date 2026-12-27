@@ -504,6 +504,8 @@ Trial/Power/CertEquivLimits	version		certainty equivalents if a better law need 
 Trial/Power/CertEquivOrder	version		the certainty equivalents fall with their parameter; no step from the next to the present long-term power for other exponents
 Trial/Power/CertEquivRule	version
 Trial/Power/CompoundCut	verdicts
+Trial/Power/CompoundEvents	version		only events of the coarsest model count; then a consistent refinement changes nothing
+Trial/Power/CompoundExamples	example		two readings of a waypoint; a finer model can raise and lower long-term power
 Trial/Power/CompoundGeneric	version		another axiom: a random split of waypoints must not change the expected count
 Trial/Power/CompoundH1Not	needed		counterexample to a claim of the public note
 Trial/Power/CompoundSame	needed		without this condition two actions with the same consequence can get different values
@@ -538,6 +540,7 @@ Trial/Power/Data	tools		Levels/Entity uses its helpers on policies
 Trial/Power/DecisionFormsClosed	version		the characterisations of DecisionFormsCost without positive probabilities
 Trial/Power/DecisionNamesForms	version		the characterisations of decision rules without the axiom on names, which follows
 Trial/Power/DecisionVerdictsTwo	needed		DecisionForms and DecisionFormsCost need at least three actions
+Trial/Power/DrawnRec	tools		linear recursions with random coefficients: limits and means
 Trial/Power/Embedding	link
 Trial/Power/EmbeddingOcc	link		over any ordered field; SafeAgents/Power/EmbeddingOcc.lean has the real numbers
 Trial/Power/EndlessExample	example		count and long-term power in closed form; when the count is finite
@@ -588,6 +591,9 @@ Trial/Power/RandNeededCuts	version		the shortest list for one move: the clause o
 Trial/Power/RandNeededMix	tools		for RandNeededCuts
 Trial/Power/RandNeededRules	needed
 Trial/Power/RandNeededSteady	version		a shorter list for one move, with a characterisation
+Trial/Power/RefineRandom	verdicts		the count of a coarse model is the limit of the counts of almost all fine ones, with another unit of volume
+Trial/Power/RefineRandomFactor	verdicts		the factor for that unit, for the symmetric Dirichlet law and in general
+Trial/Power/RefineRandomMean	verdicts		the mean count over the random refinements; one draw for all landings fails
 Trial/Power/Relabel	tools		defines the relation; every linear metric is invariant
 Trial/Power/RelabelCountW	version
 Trial/Power/RelabelLevels	verdicts		the forms of the paper meet the axioms of invariance

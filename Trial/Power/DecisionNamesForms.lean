@@ -47,7 +47,8 @@ theorem names_of_strict_costs (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠
     (hr : r.IsRule) (h3 : AxiomD3 costs r) (h4 : AxiomD4 costs r) (h6 : AxiomD6Strict costs id r)
     (hi : ∀ a b, a ≠ b → ∀ t ∈ costs, ∀ u ∈ costs,
       actProb r [a, b] (fun _ => t) a = actProb r [a, b] (fun _ => u) a) : AxiomD2 costs r :=
-  names_of_strict hA (hr.isRuleOn costs) h3 h4 h6 ⟨1, mem_Ioi.2 one_pos, 2, mem_Ioi.2 two_pos, one_lt_two⟩
+  names_of_strict hA (hr.isRuleOn costs) h3 h4 h6
+    ⟨1, mem_Ioi.2 one_pos, 2, mem_Ioi.2 two_pos, one_lt_two⟩
     (fun t ht u _ h => ⟨(t + u) / 2, lt_trans (show (0 : ℝ) < t from ht) (by
       show t < (t + u) / 2
       have : t < u := h

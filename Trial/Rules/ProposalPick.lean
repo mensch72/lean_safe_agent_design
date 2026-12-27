@@ -15,11 +15,11 @@ the state, and among those that agree in it a second one. The two numbers are re
 then the least mass of what the overseer cannot prevent; `Pick.steerFirst` takes the two in the
 other order; `Pick.powerLeast` takes the least long-term power first.
 
-**`picked_exactly_one`**: in a model with finitely many states, exactly one
-behaviour follows the rule and is picked in this way, if the two numbers together determine `r` and
-`m`. The levels may read the present choice and later ones, and have to be continuous. The strength
-`b_L` has to be a continuous function of `r`.
-**`own_picked_exactly_one`** says this for the proposed formula with the project's measures.
+**The theorem** (`picked_exactly_one`): in a model with finitely many states, exactly one behaviour
+follows the rule and is picked in this way, if the two numbers together determine `r` and `m`. The
+levels may read the present choice and later ones, and have to be continuous. The strength `b_L` has
+to be a continuous function of `r`. `own_picked_exactly_one` says this for the proposed formula with
+the project's measures.
 
 **The proof.** Given the later choices, the solutions at a state form a compact set that is not
 empty, so the two numbers have a greatest value on it. The levels `r` and `m` and the later choices

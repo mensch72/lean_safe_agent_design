@@ -345,8 +345,9 @@ theorem startRef_no_shortfall [DecidableEq St] {P : Par} (hP : P.Ok) {L : RoundL
     (ha : a ∈ W.model.robotMenu s) :
     p s a = Real.exp (P.weight x * P.betaA * (W.point L p s).assist a +
         (1 - P.weight x) * P.betaP * (W.point L p s).after a) /
-      ((W.model.robotMenu s).map fun b => Real.exp (P.weight x * P.betaA * (W.point L p s).assist b +
-        (1 - P.weight x) * P.betaP * (W.point L p s).after b)).sum := by
+      ((W.model.robotMenu s).map fun b =>
+        Real.exp (P.weight x * P.betaA * (W.point L p s).assist b +
+          (1 - P.weight x) * P.betaP * (W.point L p s).after b)).sum := by
   obtain ⟨r, hr, e⟩ := h.1.2 s hs
   obtain rfl : r = x := hr
   have hn : ∀ b ∈ W.model.robotMenu s, P.net (W.point L p s) r b =
@@ -355,7 +356,8 @@ theorem startRef_no_shortfall [DecidableEq St] {P : Par} (hP : P.Ok) {L : RoundL
     rw [Par.net_eq, max_eq_left (sub_nonpos.2 (hx b hb)), mul_zero, sub_zero]
   have e' : p s a = P.law (W.point L p s) r a := congrFun e a
   rw [e', law_apply hP.beta_pos (c := W.point L p s) (hW.wf.form.robotMenu_ok s hs).2 r ha, hn a ha]
-  exact congrArg (fun z => _ / z) (congrArg List.sum (List.map_congr_left fun b hb => by rw [hn b hb]))
+  exact congrArg (fun z => _ / z)
+    (congrArg List.sum (List.map_congr_left fun b hb => by rw [hn b hb]))
 
 /-- **At the start state the version `startRef` solves the equation of the own version.**
 
