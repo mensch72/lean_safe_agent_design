@@ -80,7 +80,7 @@ notes = ["weighted-metric", "axiom-pool"]
 ask = "Which chance of a goal counts if it also depends on what the other people and the robot do?"
 main = []
 also = ["SafeAgents.Others.believed_iff", "SafeAgents.Others.shown_iff", "SafeAgents.Others.seeing_iff", "SafeAgents.Others.hidden_iff", "SafeAgents.Others.atOnce_iff", "SafeAgents.Others.beliefs_iff", "SafeAgents.Others.cautious_iff", "SafeAgents.Others.not_adds_of_others", "SafeAgents.Others.named_goal", "SafeAgents.Others.Contest.sureAlong_isGreatest", "SafeAgents.Others.Contest.total_fewer"]
-order = "`OthersTable` has the table of all verdicts. The files behind it: `OthersReadings` (sure chances), `OthersBelief` (a belief), `OthersAtOnce` (both sides at once), `OthersBeliefs` (several beliefs), `OthersRobot` (the robot apart from the people), `OthersPlay` (whole plays); `OthersValue` has the minimax theorem. `Others` and `OthersGames` are earlier: a round with a second player, and the power of a group."
+order = "`OthersTable` has the table of all verdicts. The files behind it: `OthersReadings` (sure chances), `OthersBelief` (a belief), `OthersAtOnce` (both sides at once), `OthersBeliefs` (several beliefs), `OthersRobot` (the robot apart from the people), `OthersPlay` (whole plays), `OthersCount` (whole plays with volumes and discounting); `OthersValue` has the minimax theorem. `Others` and `OthersGames` are earlier: a round with a second player, and the power of a group."
 modules = ["AxiomPool/Others*"]
 
 [[topic]]

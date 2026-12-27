@@ -332,6 +332,10 @@ the greatest value over the laws `p` on the plans. These metrics lie between the
     plan. Among the metrics that meet the five axioms and `AxiomSeenLot` it holds exactly for those
     with an order `β < 0` for which a sure outcome of volume 2 is worth `1/β` bits, so that
     `1 + (ζ − 1) β = 0`. For the others `1 + (ζ − 1) β > 0` (`SureForm.mul_order_le_one`).
+  * **What a lot does** (`seen_lot_raises`, `Trial/GoalFree/LowPowerLots.lean`). With `β < 0` the
+    mean after the draw is at least the value before, `X(lot γ S) ≤ ∑_c γ_c X(S_c)`. The two are
+    equal only if all results of the lot are worth the same. This is the reverse of
+    `AxiomLotNoGain`.
   * **These metrics lie between two** (`Trial/GoalFree/OnlyPossible*.lean`). Fix `β < 0` and
     `r ≥ 0`, and let `ζ = 1 − 1/β`. Two of the metrics are `(1/β) log₂` of a least sum
     `∑_y u_y^β b_y^(1 − β)` over weights `b_y ≥ 0` on the outcomes:

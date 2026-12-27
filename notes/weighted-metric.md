@@ -939,15 +939,15 @@ person makes sure of, against every plan of the others, is found from the end ba
 "secret" in each move (`Contest.sureIn_isGreatest`). For a goal that is a path of situations it is
 the product of the sure chances of the moves (`Contest.sureAlong_isGreatest`). The metric multiplies
 the chances of waypoints in the same way. So the count of all paths keeps its form with sure chances
-`s(y)`: `V = 1 + ∑_y s(y)^ζ V(after y)` (`Contest.total_move`, here without volumes and without
-discounting).
+`s(y)`: `V = 1 + ∑_y s(y)^ζ V(after y)` (`Contest.total_move`). With volumes and discounting each
+path has a weight in addition, and the count is still found move by move (`Contest.count_move`).
 
-**New options of others.** If the others have fewer options in some moves, this count does not fall
-(`Contest.total_fewer`, `ζ ≥ 0`). So with sure chances no new option of another person or of the
-robot raises the power of a person, and new options of the robot never raise the power of all (by
-hand, also with volumes and discounting: all formulas grow with the chances). With a belief,
-whatever it is, a new option of the others raises the power of a person in some cases
-(`not_adds_of_others`) and lowers it in others (by hand).
+**New options of others.** If the others have fewer options in some moves, this count does not fall,
+with any weights of the paths (`Contest.count_fewer`, `ζ ≥ 0`; without weights
+`Contest.total_fewer`). So with sure chances no new option of another person or of the robot raises
+the power of a person, and new options of the robot never raise the power of all
+(`Contest.everybody_fewer`). With a belief, whatever it is, a new option of the others raises the
+power of a person in some cases (`not_adds_of_others`) and lowers it in others (by hand).
 
 **Several persons at once.** Let each person have one goal, and let each number be the sure chance
 with secret lots against all others together. Then some common behaviour gives everybody at least

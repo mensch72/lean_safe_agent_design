@@ -69,6 +69,7 @@ import Trial.AxiomPool.OrdersCompared
 import Trial.AxiomPool.OthersAtOnce
 import Trial.AxiomPool.OthersBelief
 import Trial.AxiomPool.OthersBeliefs
+import Trial.AxiomPool.OthersCount
 import Trial.AxiomPool.OthersJoined
 import Trial.AxiomPool.OthersNeeded
 import Trial.AxiomPool.OthersPlay
@@ -135,6 +136,7 @@ import Trial.GoalFree.LowPower
 import Trial.GoalFree.LowPowerAbove
 import Trial.GoalFree.LowPowerBelow
 import Trial.GoalFree.LowPowerCore
+import Trial.GoalFree.LowPowerLots
 import Trial.GoalFree.LowPowerParts
 import Trial.GoalFree.LowPowerSlots
 import Trial.GoalFree.LowPowerTilt

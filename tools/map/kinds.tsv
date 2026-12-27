@@ -126,6 +126,7 @@ Trial/AxiomPool/OrdersCompared	link		which order gives more power, by the expone
 Trial/AxiomPool/OthersAtOnce	verdicts		whether both sides can get their numbers at the same time
 Trial/AxiomPool/OthersBelief	version		a belief about the others, from the sum of the chances of exclusive goals
 Trial/AxiomPool/OthersBeliefs	version		a set of beliefs about the others
+Trial/AxiomPool/OthersCount	version		sure chances in a whole play, with volumes and discounting; new options of others
 Trial/AxiomPool/OthersJoined	verdicts		coalitions and annexations, seen from the power of all humans together
 Trial/AxiomPool/OthersNeeded	verdicts		no axiom in the lists of the other files can be left out
 Trial/AxiomPool/OthersPlay	version		sure chances in a whole play
@@ -193,6 +194,7 @@ Trial/GoalFree/LowPower	version		further metrics that meet the common axioms, or
 Trial/GoalFree/LowPowerAbove	tools		for LowPowerUnique: not more power
 Trial/GoalFree/LowPowerBelow	tools		for LowPowerUnique: not less power
 Trial/GoalFree/LowPowerCore	tools		for LowPowerAbove: the bound up to factors
+Trial/GoalFree/LowPowerLots	verdicts		for orders below 0 a lot that is seen raises power on average
 Trial/GoalFree/LowPowerParts	tools		for LowPowerCore: parts of a situation, and menus with bounded chances
 Trial/GoalFree/LowPowerSlots	tools		for LowPowerBelow: plans drawn by means of slots
 Trial/GoalFree/LowPowerTilt	tools		for LowPowerCore: a part of a law with a bounded ratio
