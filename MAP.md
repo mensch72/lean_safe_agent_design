@@ -3,18 +3,18 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 862 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 868 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
-The modules stand under 52 topics. The mark in front of a module:
+The modules stand under 53 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 269: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 273: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 90: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 125: which axioms a given metric or rule meets, without a characterisation
+  * **verdicts**, 126: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 118: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
-  * **example**, 90: worked numbers, or a test that a definition can be computed
+  * **example**, 91: worked numbers, or a test that a definition can be computed
   * **tools**, 168: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
@@ -47,6 +47,7 @@ The modules stand under 52 topics. The mark in front of a module:
 | [What long-term power is compared with](#what-long-term-power-is-compared-with) | A decline from which level: the present one, the one at the start, the greatest that some action leaves? |  | 16 | 37 |
 | [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 38 |
 | [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 18 |
+| [A principal whose wishes are uncertain](#a-principal-whose-wishes-are-uncertain) | The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do? |  |  | 6 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
 | [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 15 |
 | [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 31 |
@@ -1055,6 +1056,28 @@ What does the rule become with several harms, principals or overseers, and what 
 | example | [`Rules/OverseersExample`](Trial/Rules/OverseersExample.lean) | Two overseers and a switch: what each version of the rule notices |
 | tools | [`Rules/ProposalPlus`](Trial/Rules/ProposalPlus.lean) | The proposed rule with further parts (one further cost in the score; used for several overseers and several principals) |
 | tools | [`Rules/Solo`](Trial/Rules/Solo.lean) | Small plays in which the robot alone decides (used by DamageExample) |
+
+### A principal whose wishes are uncertain
+
+The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do?
+
+* [`Constrained.Wishes.mean_iff`](Trial/Rules/WishesRules.lean#L130): the mean over the belief, by axioms.
+* [`Constrained.Wishes.draw_iff`](Trial/Rules/WishesRules.lean#L205): the drawn type, by axioms.
+* [`Constrained.Wishes.draw_iff_hint`](Trial/Rules/Wishes.lean#L171): the drawn type, by two axioms: a sure type is helped softly, and a hint changes nothing on average.
+* [`Constrained.Quest.mean_near_most`](Trial/Rules/WishesPlay.lean#L230): how near the soft robot comes to the best one.
+* [`Constrained.Quest.hint_can_hurt`](Trial/Rules/WishesAsk.lean#L98): a hint can hurt, whatever the strength of the help is: two types agree on the better one of two ends, and a hint that tells the type lowers the mean of how good the end is.
+* [`Constrained.Quest.draw_no_ask`](Trial/Rules/WishesAsk.lean#L332): a drawn type sees no use in asking: to look for a sign first and then to go on as after the action `i` has the same probability as `i`.
+* **Read first**: `Wishes` (the two rules and the axioms on sure types, hints and types that find the same), `WishesRules` (the characterisations), `WishesSay` (what one type can change), `WishesPlay` and `WishesAsk` (whole plays), `WishesAskExample`. `VersionsHint` in the topic of the proposed rule treats the value instead of the behaviour.
+* Notes: [`proposed-rule`](notes/proposed-rule.md).
+
+| | in the trial, `Trial/` | what it holds |
+|---|---|---|
+| version | [`Rules/Wishes`](Trial/Rules/Wishes.lean) | If it is uncertain what the principal wants: the mean, or a type that is drawn (an uncertain principal: the mean over the belief, or a type drawn by the belief) |
+| version | [`Rules/WishesAsk`](Trial/Rules/WishesAsk.lean) | A hint that hurts, and a robot that sees no use in asking (a type drawn in every choice; a hint that hurts; who sees a use in asking) |
+| version | [`Rules/WishesPlay`](Trial/Rules/WishesPlay.lean) | Uncertain wishes over a whole play: the mean, and what a hint can cost (the mean over a whole play with signs: distance from the best, cost of a hint) |
+| version | [`Rules/WishesRules`](Trial/Rules/WishesRules.lean) | The mean over the belief, and a drawn type: both by axioms (axioms that leave the mean, or the drawn type) |
+| verdicts | [`Rules/WishesSay`](Trial/Rules/WishesSay.lean) | How much can a type with a small probability change? (what one type can change under the two rules of Wishes) |
+| example | [`Rules/WishesAskExample`](Trial/Rules/WishesAskExample.lean) | An example: should the robot ask first? (ask first or choose at once, with two opposite types) |
 
 ### Helping well enough: a level that is promised
 
