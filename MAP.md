@@ -3,7 +3,7 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 925 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 926 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 55 topics. The mark in front of a module:
 
@@ -12,7 +12,7 @@ The modules stand under 55 topics. The mark in front of a module:
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
   * **version**, 297: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 92: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 148: which axioms a given metric or rule meets, without a characterisation
+  * **verdicts**, 149: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 119: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
   * **example**, 94: worked numbers, or a test that a definition can be computed
   * **tools**, 173: lemmas and constructions that other files use
@@ -28,7 +28,7 @@ The modules stand under 55 topics. The mark in front of a module:
 | [Axioms on the power of all and on long-term power](#axioms-on-the-power-of-all-and-on-long-term-power) | Which axioms force the aggregate over people with their numbers, and the discounted sum over time? |  | 14 | 27 |
 | [One list of axioms for the whole metric](#one-list-of-axioms-for-the-whole-metric) | Do the axioms leave exactly the metric of the note, with exactly one choice of its six numbers? | 1 | 6 | 7 |
 | [Plays that may never end](#plays-that-may-never-end) | What is the metric where situations can recur? | 1 | 8 | 7 |
-| [Models that are uncertain among several](#models-that-are-uncertain-among-several) | What is the metric if it is not known which of several models holds? |  |  | 6 |
+| [Models that are uncertain among several](#models-that-are-uncertain-among-several) | What is the metric if it is not known which of several models holds? |  |  | 7 |
 | [What a person can reach while others act, too](#what-a-person-can-reach-while-others-act-too) | Which chance of a goal counts if it also depends on what the other people and the robot do? |  | 3 | 10 |
 | [A model that is only roughly right](#a-model-that-is-only-roughly-right) | How far off are the metric and the robot's behaviour if the chances in the model are not quite right? |  |  | 20 |
 | [Births, deaths, and which human lives which life](#births-deaths-and-which-human-lives-which-life) | Who is counted if people are born or die, and does it matter which human lives which life? |  |  | 42 |
@@ -329,7 +329,7 @@ What is the metric if it is not known which of several models holds?
 * [`Uncertain.exchange_iff_mean`](Trial/Power/UncertainMean.lean#L466): the three demands hold exactly for the mean.
 * [`Uncertain.beliefs_timeRule`](Trial/Power/UncertainLearning.lean#L517): long-term power on beliefs.
 * [`Uncertain.look_iff`](Trial/Power/UncertainLook.lean#L115): exactly one version for uncertain models gives the known metric for a certain model and is changed by no look on average: `U = −(1/η) log₂ ∑_m p(m) 2^(−η f(m))`.
-* **Read first**: `UncertainModels` (from the powers), `UncertainGoals` (from the chances of the goals), `UncertainClash` (which demands exclude each other), `UncertainLearning` (what an observation changes, distances, over time), `UncertainLook` (the only version that a mere look leaves unchanged on average). `UncertainMean` is a theorem on means that the first one uses. For one person whose situation is not known: `CountInfo…`.
+* **Read first**: `UncertainModels` (from the powers), `UncertainGoals` (from the chances of the goals), `UncertainClash` (which demands exclude each other), `UncertainLearning` (what an observation changes, distances, over time), `UncertainLeast` (how much averaged chances can hide), `UncertainLook` (the only version that a mere look leaves unchanged on average). `UncertainMean` is a theorem on means that the first one uses. For one person whose situation is not known: `CountInfo…`.
 * Notes: [`weighted-metric`](notes/weighted-metric.md).
 
 | | in the trial, `Trial/` | what it holds |
@@ -338,6 +338,7 @@ What is the metric if it is not known which of several models holds?
 | version | [`Power/UncertainModels`](Trial/Power/UncertainModels.lean) | Power when it is uncertain which of several models holds: the models or the persons first (power if it is uncertain which model holds: first over the persons or first over the models) |
 | verdicts | [`Power/UncertainClash`](Trial/Power/UncertainClash.lean) | Uncertain models: which demands go together (which demands go together if it is uncertain which model holds) |
 | verdicts | [`Power/UncertainLearning`](Trial/Power/UncertainLearning.lean) | Uncertain models: what an observation changes, how far the versions are apart, and long-term power (what an observation changes, how far the versions are apart, long-term power on beliefs) |
+| verdicts | [`Power/UncertainLeast`](Trial/Power/UncertainLeast.lean) | How much averaged chances can hide: the least bound (how much averaged chances can hide: the bound is the least one) |
 | verdicts | [`Power/UncertainLook`](Trial/Power/UncertainLook.lean) | A look that changes nothing for the persons (the only version for uncertain models that a mere look leaves unchanged on average) |
 | tools | [`Power/UncertainMean`](Trial/Power/UncertainMean.lean) | Only the mean does not see how two drawn numbers go together (for UncertainModels: only the mean does not see how two drawn numbers go together) |
 
