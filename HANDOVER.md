@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 05:58 UTC)
+## Resume here (27 December 2026, 06:05 UTC)
 
 - **State.** `main` is at merge batch 92 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,19 +16,21 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. No agent and no helper session runs. In work: the generated files
-  after batch 92, and the corrections of the paper draft after the two readers' reports of 27
-  December (task 2 of the list below). The weekly limit is read from the newest `rate_limit_event`
-  of this session (field `seven_day.utilization`): 88 % at 05:47 UTC, 27 December; it resets on 30
-  December, 23:00 UTC. From 95 % on nothing new is begun; only the closing order is done.
-- **Next, in this order.** (1) The generated files after batch 92. (2) The paper draft (private
-  folder `drafts/paper-power/`): the corrections from the two readers' reports of 27 December (both
-  in `drafts/paper-power/reports/`), and a part on a model that is only roughly right. (3) Open
-  points: whether the bound for the soft rule has to grow in every step (`notes/weighted-metric.md`,
-  Section 8); ways to help several persons that react to what each has got so far
-  (`notes/proposed-rule.md`, Section 10); several harms with the readings of what the humans may do.
-  (4) The reference site after some more batches. (5) Closing order at 95 % of the weekly limit: all
-  committed and pushed, paper built and sent, private copies made, this file true.
+- **Running**: the main session. No agent and no helper session runs. In work: the corrections of
+  the paper draft after the two readers' reports of 27 December (private folder
+  `drafts/paper-power/`; reports in its `reports/`). The first half is corrected; the section
+  without goals and the section on behaviour are being split into two each. The weekly limit is read
+  from the newest `rate_limit_event` of this session (field `seven_day.utilization`): 88 % at 05:47
+  UTC, 27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
+  closing order is done.
+- **Next, in this order.** (1) Done: the generated files after batch 92. (2) The paper draft
+  (private folder `drafts/paper-power/`): the corrections from the two readers' reports of 27
+  December (both in `drafts/paper-power/reports/`), and a part on a model that is only roughly
+  right. (3) Open points: whether the bound for the soft rule has to grow in every step
+  (`notes/weighted-metric.md`, Section 8); ways to help several persons that react to what each has
+  got so far (`notes/proposed-rule.md`, Section 10); several harms with the readings of what the
+  humans may do. (4) The reference site after some more batches. (5) Closing order at 95 % of the
+  weekly limit: all committed and pushed, paper built and sent, private copies made, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
