@@ -2,20 +2,20 @@
 
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
-* **The library**, `SafeAgents/`, 672 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 949 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The library**, `SafeAgents/`, 673 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
+* **The trial**, `Trial/`, 962 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
-The modules stand under 55 topics. The mark in front of a module:
+The modules stand under 56 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 300: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 303: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 93: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 153: which axioms a given metric or rule meets, without a characterisation
+  * **verdicts**, 156: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 120: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
-  * **example**, 108: worked numbers, or a test that a definition can be computed
-  * **tools**, 173: lemmas and constructions that other files use
+  * **example**, 114: worked numbers, or a test that a definition can be computed
+  * **tools**, 174: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
 ## Topics
@@ -23,7 +23,8 @@ The modules stand under 55 topics. The mark in front of a module:
 | topic | question | main theorems | library | trial |
 |---|---|---|---|---|
 | **The metric of the published note** | | | | |
-| [One model out of a hierarchy, and its count](#one-model-out-of-a-hierarchy-and-its-count) | How is the metric computed from a hierarchy of models that refine each other? |  | 15 | 6 |
+| [One model out of a hierarchy, and its count](#one-model-out-of-a-hierarchy-and-its-count) | How is the metric computed from a hierarchy of models that refine each other? |  | 16 | 12 |
+| [An example with three levels: two robots at a kerb ramp](#an-example-with-three-levels-two-robots-at-a-kerb-ramp) | What does a hierarchy of models show that one model does not? |  |  | 5 |
 | [Axioms on the count of one person](#axioms-on-the-count-of-one-person) | Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints? |  | 15 | 33 |
 | [Axioms on the power of all and on long-term power](#axioms-on-the-power-of-all-and-on-long-term-power) | Which axioms force the aggregate over people with their numbers, and the discounted sum over time? |  | 14 | 27 |
 | [One list of axioms for the whole metric](#one-list-of-axioms-for-the-whole-metric) | Do the axioms leave exactly the metric of the note, with exactly one choice of its six numbers? | 1 | 6 | 8 |
@@ -54,7 +55,7 @@ The modules stand under 55 topics. The mark in front of a module:
 | [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 17 |
 | [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 31 |
 | [Aspirations instead of maximisation](#aspirations-instead-of-maximisation) | Can a robot meet an aspiration, a set of acceptable values, without maximising anything? | 2 | 7 | 11 |
-| [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 10 | 27 |
+| [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 10 | 29 |
 | **The axioms of the EMPO paper** | | | | |
 | [The objects that the axioms speak of](#the-objects-that-the-axioms-speak-of) | Which data does a metric read, and on which domain? |  | 2 | 7 |
 | [What holds, what fails, what repairs it](#what-holds-what-fails-what-repairs-it) | Do the paper's axioms leave its metrics, level by level? | 5 | 264 | 40 |
@@ -96,7 +97,8 @@ The modules stand under 55 topics. The mark in front of a module:
 How is the metric computed from a hierarchy of models that refine each other?
 
 * [`handoverNeutral_iff`](SafeAgents/Power/CompoundSplit.lean#L276): The split in proportion to the hand-over is the only neutral one: for `ζ > 1`, among the splits with positive parts that add up to the volume of the waypoint, the hand-over is neutral exactly for `S = R`.
-* [`axiomGR_iff`](Trial/Power/CompoundGeneric.lean#L208): (GR) fixes the yardstick: the count with the yardstick `p₁` is the expected count of the refined model with the yardstick `p₀`, on every hierarchy, exactly if `p₁ = p₀ C^(1/(ζ−1))`, where `C` is the factor of the random split.
+* [`axiomGR_iff`](Trial/Power/CompoundGeneric.lean#L209): (GR) fixes the yardstick: the count with the yardstick `p₁` is the expected count of the refined model with the yardstick `p₀`, on every hierarchy, exactly if `p₁ = p₀ C^(1/(ζ−1))`, where `C` is the factor of the random split.
+* [`Hierarchy.tendsto_count_micro`](Trial/Power/RefineRandom.lean#L708): A coarse model approximates almost every fine random refinement of it.
 * **Read first**: `Compound` (the compound model and its count), `CompoundLevels` (scale factors), `CompoundLow` (long-term power), `CompoundMetric` (the metric in bits). `HierUnder` gives the hierarchy for a given policy of the robot.
 * Notes: [`hierarchy-metric`](notes/hierarchy-metric.md), [`weighted-metric`](notes/weighted-metric.md).
 
@@ -117,15 +119,41 @@ How is the metric computed from a hierarchy of models that refine each other?
 | link | [`Power/CompoundGoals`](SafeAgents/Power/CompoundGoals.lean) | Goals as itineraries, and the count of one model as a sum over goals (recursive count = sum over goals; three files use it) |
 | link | [`Power/CompoundSingle`](SafeAgents/Power/CompoundSingle.lean) | A hierarchy of one single model gives the weighted count of the round model (also: the only function that solves the equations of the count of one model) |
 | tools | [`Power/CompoundRefine`](SafeAgents/Power/CompoundRefine.lean) | What refining one stretch of a model does to the count (for CompoundVerdicts) |
+|  | [`Power/CompoundRank`](SafeAgents/Power/CompoundRank.lean) | A rank of situations from ranks of the models |
 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
+| version | [`Power/CompoundEvents`](Trial/Power/CompoundEvents.lean) | The count in which only events of some models count (only events of the coarsest model count; then a consistent refinement changes nothing) |
 | version | [`Power/CompoundGeneric`](Trial/Power/CompoundGeneric.lean) | If a random split of waypoints must not change the count, the unit of volume is fixed (another axiom: a random split of waypoints must not change the expected count) |
 | link | [`Power/CompoundSplitAct`](Trial/Power/CompoundSplitAct.lean) | The split at a hand-over from the axiom on splitting an action (derives the neutrality of hand-overs from the axiom on splitting an action) |
 | verdicts | [`Power/CompoundCut`](Trial/Power/CompoundCut.lean) | The count of a model depends on the rest of the hierarchy only through its exit values |
 | verdicts | [`Power/CompoundVerdicts`](Trial/Power/CompoundVerdicts.lean) | A consistent refinement never lowers the count; when it leaves the count unchanged |
+| verdicts | [`Power/RefineRandom`](Trial/Power/RefineRandom.lean) | A finer model of which only a law is known: the count tends to that of another unit of volume (the count of a coarse model is the limit of the counts of almost all fine ones, with another unit of volume) |
+| verdicts | [`Power/RefineRandomFactor`](Trial/Power/RefineRandomFactor.lean) | The factor of a random refinement (the factor for that unit, for the symmetric Dirichlet law and in general) |
+| verdicts | [`Power/RefineRandomMean`](Trial/Power/RefineRandomMean.lean) | The mean count over the random refinements (the mean count over the random refinements; one draw for all landings fails) |
 | needed | [`Power/CompoundH1Not`](Trial/Power/CompoundH1Not.lean) | Counterexample: a refinement with proportional capabilities can change the count (counterexample to a claim of the public note) |
 | needed | [`Power/CompoundSame`](Trial/Power/CompoundSame.lean) | All actions of one decision must be evaluated on the same hierarchy of models (without this condition two actions with the same consequence can get different values) |
+| example | [`Power/CompoundExamples`](Trial/Power/CompoundExamples.lean) | A coarse move and the model that refines it: three examples (two readings of a waypoint; a finer model can raise and lower long-term power) |
+| tools | [`Power/DrawnRec`](Trial/Power/DrawnRec.lean) | Linear recursions with randomly drawn coefficients (linear recursions with random coefficients: limits and means) |
+
+### An example with three levels: two robots at a kerb ramp
+
+What does a hierarchy of models show that one model does not?
+
+* [`Ramp.Street.order_two`](Trial/Power/RampOrder.lean#L755): The day and the way: still, the more robots on the ramp, the better, for all parameters.
+* [`Ramp.Street.order_near`](Trial/Power/RampOrder.lean#L799): All three levels, Ada near the ramp: both robots on the ramp is the worst of the four joint actions, one of them on the ramp is best, no matter which, for all parameters.
+* [`Ramp.together_corner`](Trial/Power/RampNumbers.lean#L569): What robots do that decide together, with the soft rule of the metric and `β = 20`, from 12 m away.
+* [`Ramp.alone_corner`](Trial/Power/RampNumbers.lean#L686): What robots do that decide each for itself, with `β = 20`, from 12 m away.
+* **Read first**: `RampModel` (the story and the models), `RampCount` (closed forms), `RampOrder` (which joint action is best), `RampRobots` (robots that decide each for itself), `RampNumbers` (one corner in numbers).
+* Notes: [`example-ramp`](notes/example-ramp.md).
+
+| | in the trial, `Trial/` | what it holds |
+|---|---|---|
+| example | [`Power/RampCount`](Trial/Power/RampCount.lean) | The two robots at the ramp: the counts and the powerlessness at every situation (closed forms for the example with three levels (RampModel)) |
+| example | [`Power/RampModel`](Trial/Power/RampModel.lean) | An example with three levels: two robots at a kerb ramp (two persons, two robots, three levels, the finest one continuous (note example-ramp)) |
+| example | [`Power/RampNumbers`](Trial/Power/RampNumbers.lean) | The two robots at the ramp: one corner in numbers (the same in numbers) |
+| example | [`Power/RampOrder`](Trial/Power/RampOrder.lean) | The two robots at the ramp: what one, two and three levels say (the finest level turns the best joint action into the worst, for all parameters) |
+| example | [`Power/RampRobots`](Trial/Power/RampRobots.lean) | The two robots at the ramp: deciding together or each for itself (two robots that decide each for itself, and their forecasts of each other) |
 
 ### Axioms on the count of one person
 
@@ -1412,6 +1440,8 @@ Which axioms force the power law or the exponential rule, and which policy does 
 | version | [`Power/AdversaryPlayers`](Trial/Power/AdversaryPlayers.lean) | The worst case over whom? Two versions of the adversarial basis (over all players, or over the AI players only; an example shows that they differ) |
 | version | [`Power/CertEquivClosed`](Trial/Power/CertEquivClosed.lean) | The rules on laws of long-term power, if actions may have probability 0 (the rules on laws of long-term power, if actions may have probability 0) |
 | version | [`Power/CertEquivConsistent`](Trial/Power/CertEquivConsistent.lean) | Which certainty equivalent agrees with the long-term power metric |
+| version | [`Power/CertEquivLimits`](Trial/Power/CertEquivLimits.lean) | Certainty equivalents, if a better law need not have a higher one (certainty equivalents if a better law need not have a higher one: the least and the greatest value join) |
+| version | [`Power/CertEquivOrder`](Trial/Power/CertEquivOrder.lean) | The family of certainty equivalents is ordered by `λ` (the certainty equivalents fall with their parameter; no step from the next to the present long-term power for other exponents) |
 | version | [`Power/CertEquivRule`](Trial/Power/CertEquivRule.lean) | Decision rules that read laws of `L` through a certainty equivalent |
 | version | [`Power/DecisionFormsClosed`](Trial/Power/DecisionFormsClosed.lean) | Decision rules that may give an action the probability 0 (the characterisations of DecisionFormsCost without positive probabilities) |
 | version | [`Power/DecisionNamesForms`](Trial/Power/DecisionNamesForms.lean) | The forms of a rule of choice, without the axiom on names (the characterisations of decision rules without the axiom on names, which follows) |
@@ -2661,7 +2691,7 @@ Which known theorems on functional equations do the proofs use, and how do our f
 
 ## Same definition, two names
 
-94 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
+95 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
 
 | definition | the same as | why there are two |
 |---|---|---|
@@ -2669,6 +2699,7 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `AxiomL4SC` (`SafeAgents/Power/Axioms/L`) | `AxiomP5SC` (`SafeAgents/Power/Axioms/P`) | the same words for different types |
 | `AxiomL5S` (`SafeAgents/Power/Axioms/L`) | `AxiomP8S` (`SafeAgents/Power/Axioms/P`) | the same words for different types |
 | `AxiomL5a` (`SafeAgents/Power/Axioms/L`) | `AxiomP8o` (`SafeAgents/Power/Axioms/P`) | the same words for different types |
+| `AxiomM2Weak` (`Trial/Power/CertEquivLimits`) | `WholeLow.AxiomEndsNeverWorse` (`Trial/Power/VersionsWeakMono`) |  |
 | `Births.canon` (`Trial/Power/BirthsMeansForm`) | `Lives.merged` (`Trial/Power/WeightedLives`) | the same words for different types |
 | `Births.scaled` (`Trial/Power/BirthsMeansScale`) | `Pool.scale` (`Trial/AxiomPool/AcrossHumans`) | the same words for different types |
 | `BldgExample.always` (`SafeAgents/Levels/Hierarchy`) | `MisspecExample.aim` (`SafeAgents/Analyst/MisspecEx`), `AdversaryEx.sure` (`Trial/Power/AdversaryPlayers`), `SeveralEx.person` (`Trial/Analyst/SeveralEx`), `CIRL.Talked.always` (`Trial/CIRL/VersionsWishes`), `OpenOthers.Bound.same` (`Trial/Levels/VersionsLeast`), `Mind.CostTime.PutOff.rule` (`Trial/Mind/VersionsCostTimeEx`) | data of examples |
@@ -2755,7 +2786,7 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `WholeLow.IsMoveLaw` (`SafeAgents/Power/WholeLowRule`) | `WholeLow.IsEndLaw` (`Trial/Power/VersionsEndWeight`), `WholeLow.IsTopLaw` (`Trial/Power/WholeLowTop`) | without and with the value `∞` |
 | `WholeLow.twoMoves` (`SafeAgents/Power/WholeLowRule`) | `WholeLow.twoMovesTop` (`Trial/Power/WholeLowTop`) | without and with the value `∞` |
 | `coinLaw` (`SafeAgents/Power/DecisionVerdictsLaw`) | `Constrained.evenCoin` (`Trial/Rules/VersionsBestChanceExample`) | the same words for different types |
-| `cutErase` (`SafeAgents/Power/EndlessCut`) | `withoutPlans` (`Trial/Rules/VersionsPlansBook`) | the same words for different types |
+| `cutErase` (`SafeAgents/Power/EndlessCut`) | `withoutPlans` (`Trial/Rules/VersionsPlansBook`), `Hierarchy.forget` (`Trial/Power/RefineRandom`) | the same words for different types |
 | `goalContribution` (`SafeAgents/Power/IPPointwiseGen`) | `goalContributionReal` (`Trial/Power/TrajCountReal`) | whole and real exponents |
 | `listPowSum` (`SafeAgents/Power/IPPointwise`) | `Steerability.attCount` (`SafeAgents/Steer/Strategic`), `Steerability.fleetCount` (`SafeAgents/Steer/Strategic`) | the same sum for different quantities; whole exponents in the last one |
 | `players` (`SafeAgents/Models/Basics`) | `GoalFree.pairs` (`Trial/GoalFree/NoLotsTypes`), `Likeness.others` (`Trial/Power/VersionsLikenessPartly`) | the same words for different types |

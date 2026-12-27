@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 23:42 UTC)
+## Resume here (27 December 2026, 23:48 UTC)
 
 - **State.** `main` is at merge batch 116 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,24 +16,24 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the generated files for the batches 114 to 116 (see "Next"). Since 27 December, 20:12
-  UTC, the session that had made the merge of 19 December goes on, on a machine and an account of
-  its own and without agents. It works in one checkout, makes one gate per batch there, and pushes
-  to `main` only. The merge batches 1 to 116 are on `main`; the generated files are those of batch
-  113. Files that have not passed the gate yet are kept in the private folder
-  `drafts/merge-tools/b<batch>/`. The paper draft (private folder `drafts/paper-power/`) is in step
-  with `main`; the example of batch 116 is its Section "An example with three levels". The weekly
-  limit of this account stood at 15 % at 23:34 UTC, 27 December, and is reset on 1 January, 10:00
-  UTC. The user, 27 December: "do it economically! keep pushing regularly, and stop when reaching
-  95% of the weekly usage limit.", "before the 95% limit, only stop when you have a blocker that
-  only i can resolve and nothing else can be done instead." (ruling 124), and "when a 5-hour limit
-  lifts, always resume automatically (set a trigger!)" (ruling 125).
-- **Next, in this order.** (1) The generated files (`tools/browser/build.py`, `tools/map/map.py`)
-  for the batches 114 to 116. (2) Open points of the notes: `notes/weighted-metric.md` Section 8,
+- **Running**: open points of `notes/weighted-metric.md` (see "Next"). Since 27 December, 20:12 UTC,
+  the session that had made the merge of 19 December goes on, on a machine and an account of its own
+  and without agents. It works in one checkout, makes one gate per batch there, and pushes to `main`
+  only. The merge batches 1 to 116 and their generated files are on `main`. Files that have not
+  passed the gate yet are kept in the private folder `drafts/merge-tools/b<batch>/`. The paper draft
+  (private folder `drafts/paper-power/`) is in step with `main`; the example of batch 116 is its
+  Section "An example with three levels". The weekly limit of this account stood at 15 % at 23:42
+  UTC, 27 December, and is reset on 1 January, 10:00 UTC. The user, 27 December: "do it
+  economically! keep pushing regularly, and stop when reaching 95% of the weekly usage limit.",
+  "before the 95% limit, only stop when you have a blocker that only i can resolve and nothing else
+  can be done instead." (ruling 124), and "when a 5-hour limit lifts, always resume automatically
+  (set a trigger!)" (ruling 125).
+- **Next, in this order.** (1) Open points of the notes: `notes/weighted-metric.md` Section 8,
   `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10; further marks "by hand" in
-  Lean headers and in the notes on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). (3)
+  Lean headers and in the notes on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). (2)
   The reference site for the user (state of batch 88) can be brought up to date. When this list is
-  done, the session looks for the next useful work itself (ruling 124).
+  done, the session looks for the next useful work itself (ruling 124). After each two or three
+  batches the generated files (`tools/browser/build.py`, `tools/map/map.py`).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
