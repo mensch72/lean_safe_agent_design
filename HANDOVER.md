@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 02:48 UTC)
+## Resume here (27 December 2026, 02:58 UTC)
 
 - **State.** `main` is at merge batch 87 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -20,9 +20,11 @@ step, is in `HISTORY.md`.
   `PROGRESS.md` in the private folder `drafts/task-orders/`): (a) uncertain models, a look that
   changes nothing for the persons (`Trial/Power/UncertainLook.lean`, proved); (b) several principals
   over a whole play (`Trial/Rules/PrincipalsPlay.lean`, `PrincipalsPlayGain.lean`,
-  `PrincipalsPlayShare.lean`, proved); explanations and notes in work. No agent and no helper
-  session runs. The weekly limit is read from the newest `rate_limit_event` of this session (field
-  `seven_day.utilization`): 84 % at 02:10 UTC, 27 December; from 95 % on only the closing order.
+  `PrincipalsPlayShare.lean`, proved and explained; `PrincipalsPlayOwn.lean`, axioms that leave
+  exactly one lot before the play or exactly one lot in every choice, in work); notes in work. No
+  agent and no helper session runs. The weekly limit is read from the newest `rate_limit_event` of
+  this session (field `seven_day.utilization`): 84 % at 02:10 UTC, 27 December; from 95 % on only
+  the closing order.
 - **Next, in this order.** (1) Merge batch 88. (a) For uncertain models exactly one version of a
   given order has the property that a look which changes nothing for the persons changes nothing on
   average. (b) What one of several persons can gain by exaggerating over a whole play: with one lot
