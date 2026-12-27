@@ -692,24 +692,27 @@ theorem RoundCap.bounds (H : RoundCap C) (hpos : 0 < gacGap C) {v : ℝ} (hv : v
   · exact ⟨mul_nonneg hq.1 hpos.le, by
       nlinarith [hq.1, hq.2, H.gap_lt_one]⟩
 
-/-- The value of a law that has the weights `a` at 1 and `b` at 0 and in addition the part `μ`. The
-proof takes the numbers of `μ` one by one: the weight `r` at `x` is as good as the weight `r x` at 1
-and `r (1 − x)` at 0.
+/-- The value of a law that has the weights `a` at 1 and `b` at 0 and in addition the part `μ`, if
+the value `ψ x` of a sure step before each number `x` is known. The proof takes the numbers of `μ`
+one by one: the weight `r` at `x` is as good as the weight `r ψ x / γ` at 1 and the rest of `r` at
+0.
 
 * `C`: the capability (implicit)
 * `H`: `C` meets (C2a), (C3) and (CF)
 * `h6`: `C` meets (C6a)
-* `hpos`: `γ` is positive
-* `hs`: a sure step multiplies by `γ`
+* `hpos`: `γ`, the capability one sure step before the goal, is positive
+* `ψ`, `hs`: `ψ x` is the capability one sure step before a state with the capability `x`
+* `hψ`: it lies between 0 and `γ`
 * `μ`: the other part of the law
 
-The result: the law is worth `γ` times its mean, for all `a` and `b` such that the weights add up to
-1. -/
+The result: the law is worth `γ a` plus the mean of `ψ` under `μ`, for all `a` and `b` such that the
+weights add up to 1. -/
 theorem RoundCap.mean_aux (H : RoundCap C) (h6 : AxiomC6a C (roundDomain ℝ)) (hpos : 0 < gacGap C)
-    (hs : ∀ x ∈ stepValues C, lawVal C (Finsupp.single x 1) = gacGap C * x) :
+    {ψ : ℝ → ℝ} (hs : ∀ x ∈ stepValues C, lawVal C (Finsupp.single x 1) = ψ x)
+    (hψ : ∀ x ∈ stepValues C, 0 ≤ ψ x ∧ ψ x ≤ gacGap C) :
     ∀ μ : Meas ℝ ℝ, Fits C μ → ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a + b + Meas.mass μ = 1 →
       lawVal C (μ + (Finsupp.single 1 a + Finsupp.single 0 b)) =
-        gacGap C * (a + Meas.expect μ fun x => x) := by
+        gacGap C * a + Meas.expect μ ψ := by
   classical
   intro μ
   have f1 : ∀ {w : ℝ}, 0 ≤ w → Fits C (Finsupp.single 1 w) := fun h =>
@@ -745,56 +748,61 @@ theorem RoundCap.mean_aux (H : RoundCap C) (h6 : AxiomC6a C (roundDomain ℝ)) (
           zero_add]
         exact Finsupp.mem_support_iff.1 hv
     have hxV := hμ.2 x hxs
-    obtain ⟨hx0, hx1⟩ := H.bounds hpos hxV
+    obtain ⟨hψ0, hψ1⟩ := hψ x hxV
+    set t := ψ x / gacGap C with ht
+    have hx0 : 0 ≤ t := div_nonneg hψ0 hpos.le
+    have hx1 : t ≤ 1 := (div_le_one hpos).2 hψ1
+    have hxt : ψ x = gacGap C * t := by rw [ht, mul_div_cancel₀ _ hpos.ne']
     rw [Meas.mass_add', Meas.mass_single'] at hm
     have hR0 : 0 ≤ Meas.mass R' := Finsupp.sum_nonneg fun v _ => (Meas.nonNeg_iff _).1 hR'.1 v
     have hr1 : r ≤ 1 := by linarith
-    have hrx : 0 ≤ r * x := mul_nonneg hr0.le hx0
-    have hrx' : 0 ≤ r * (1 - x) := mul_nonneg hr0.le (sub_nonneg.2 hx1)
-    have hrx1 : r * x ≤ 1 := by nlinarith
-    -- the atom at `x` is worth as much as `r x` at 1 and `r (1 - x)` at 0
+    have hrx : 0 ≤ r * t := mul_nonneg hr0.le hx0
+    have hrx' : 0 ≤ r * (1 - t) := mul_nonneg hr0.le (sub_nonneg.2 hx1)
+    have hrx1 : r * t ≤ 1 := by nlinarith
+    -- the atom at `x` is worth as much as `r t` at 1 and `r (1 - t)` at 0
     have hR : Fits C (R' + (Finsupp.single 1 a + Finsupp.single 0 b)) :=
       hR'.add ((f1 ha).add (f0 hb))
     have hRm : Meas.mass (R' + (Finsupp.single 1 a + Finsupp.single 0 b)) = 1 - r := by
       simp only [Meas.mass_add', Meas.mass_single']; linarith
     have hc := (H.cancel h6 _ hR (Finsupp.single x r)
-      (Finsupp.single 1 (r * x) + Finsupp.single 0 (r * (1 - x))) (Fits.single hxV hr0.le)
+      (Finsupp.single 1 (r * t) + Finsupp.single 0 (r * (1 - t))) (Fits.single hxV hr0.le)
       ((f1 hrx).add (f0 hrx')) (by rw [hRm, Meas.mass_single']; ring)
       (by rw [hRm]; simp only [Meas.mass_add', Meas.mass_single']; ring)).2 (by
-        rw [hRm, H.scale_single hxV hr0.le hr1, hs x hxV, add_assoc, ← Finsupp.single_add,
-          show r * (1 - x) + (1 - r) = 1 - r * x by ring,
+        rw [hRm, H.scale_single hxV hr0.le hr1, hs x hxV, hxt, add_assoc, ← Finsupp.single_add,
+          show r * (1 - t) + (1 - r) = 1 - r * t by ring,
           H.scale_single one_mem_stepValues hrx hrx1, H.lawVal_one]
         ring)
-    have hi := ih hR' (a + r * x) (b + r * (1 - x)) (add_nonneg ha hrx) (add_nonneg hb hrx')
+    have hi := ih hR' (a + r * t) (b + r * (1 - t)) (add_nonneg ha hrx) (add_nonneg hb hrx')
       (by linarith)
     have e₁ : Finsupp.single x r + R' + (Finsupp.single 1 a + Finsupp.single 0 b) =
         Finsupp.single x r + (R' + (Finsupp.single 1 a + Finsupp.single (0 : ℝ) b)) := by abel
-    have e₂ : Finsupp.single 1 (r * x) + Finsupp.single 0 (r * (1 - x)) +
+    have e₂ : Finsupp.single 1 (r * t) + Finsupp.single 0 (r * (1 - t)) +
         (R' + (Finsupp.single 1 a + Finsupp.single 0 b)) =
-        R' + (Finsupp.single 1 (a + r * x) + Finsupp.single (0 : ℝ) (b + r * (1 - x))) := by
+        R' + (Finsupp.single 1 (a + r * t) + Finsupp.single (0 : ℝ) (b + r * (1 - t))) := by
       rw [Finsupp.single_add, Finsupp.single_add]
       abel
     rw [e₁, hc, e₂, hi, Meas.expect_add]
-    have e₃ : Meas.expect (Finsupp.single x r : Meas ℝ ℝ) (fun x => x) = r * x := by
+    have e₃ : Meas.expect (Finsupp.single x r : Meas ℝ ℝ) ψ = r * ψ x := by
       simp [Meas.expect, Finsupp.sum_single_index]
-    rw [e₃]
+    rw [e₃, hxt]
     ring
 
-/-- **Each law is worth `γ` times its mean.**
+/-- **Each law is worth the mean of what its numbers are worth for sure.**
 
 * `C`: the capability (implicit)
 * `H`: `C` meets (C2a), (C3) and (CF)
 * `h6`: `C` meets (C6a)
-* `hpos`: `γ` is positive
-* `hs`: a sure step multiplies by `γ`
+* `hpos`: `γ`, the capability one sure step before the goal, is positive
+* `ψ`, `hs`: `ψ x` is the capability one sure step before a state with the capability `x`
+* `hψ`: it lies between 0 and `γ`
 * `ℓ`, `hℓ`, `hm`: the law; it fits, and its weights add up to 1
 
-The result is the equation. -/
+The result is the equation. For `ψ x = γ x` it says that each law is worth `γ` times its mean. -/
 theorem RoundCap.mean (H : RoundCap C) (h6 : AxiomC6a C (roundDomain ℝ)) (hpos : 0 < gacGap C)
-    (hs : ∀ x ∈ stepValues C, lawVal C (Finsupp.single x 1) = gacGap C * x) {ℓ : Meas ℝ ℝ}
-    (hℓ : Fits C ℓ) (hm : Meas.mass ℓ = 1) :
-    lawVal C ℓ = gacGap C * Meas.expect ℓ fun x => x := by
-  have h := H.mean_aux h6 hpos hs ℓ hℓ 0 0 le_rfl le_rfl (by linarith)
+    {ψ : ℝ → ℝ} (hs : ∀ x ∈ stepValues C, lawVal C (Finsupp.single x 1) = ψ x)
+    (hψ : ∀ x ∈ stepValues C, 0 ≤ ψ x ∧ ψ x ≤ gacGap C) {ℓ : Meas ℝ ℝ}
+    (hℓ : Fits C ℓ) (hm : Meas.mass ℓ = 1) : lawVal C ℓ = Meas.expect ℓ ψ := by
+  have h := H.mean_aux h6 hpos hs hψ ℓ hℓ 0 0 le_rfl le_rfl (by linarith)
   simpa using h
 
 /-- **The capability is the mean of `γ ^ τ`** at each state of each model, by induction over the
@@ -836,7 +844,12 @@ theorem RoundCap.eq_paperC (H : RoundCap C) (h6 : AxiomC6a C (roundDomain ℝ)) 
         obtain ⟨y, hy, rfl⟩ := FinDist.charges_map_iff.1 (FinDist.charges_of_mem_support hv)
         exact (hnext y hy).2⟩
       have hval : C.val M π h g s = gacGap C * Meas.expect ℓ fun x => x := by
-        rw [← H.mean h6 hpos hs hfit hℓP.2]
+        have hm := H.mean h6 hpos hs (fun x hx => by
+          have hb := H.bounds hpos hx
+          exact ⟨mul_nonneg hpos.le hb.1, mul_le_of_le_one_right hpos.le hb.2⟩) hfit hℓP.2
+        rw [show Meas.expect ℓ (fun x => gacGap C * x) = gacGap C * Meas.expect ℓ fun x => x by
+          simp only [Meas.expect, smul_eq_mul, Finsupp.mul_sum, mul_left_comm]] at hm
+        rw [← hm]
         exact H.eq_lawVal hfit hℓP.2
           ⟨n, St, Ar, Ah, Γ, M, π, h, g, s, hM, hg, hta, hte, rfl, rfl⟩
       have hE : Meas.expect ℓ (fun x => x) =

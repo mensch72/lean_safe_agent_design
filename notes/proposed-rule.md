@@ -958,6 +958,18 @@ of at most `n` choices after which somebody lacks at least `κ²/(17 N) · G √
 fixed bound holds for plays of every length (`no_full_share`). For items that are given to one of
 several persons, and with envy in the place of shares, the order `√n` is known (Benade et al. 2018).
 
+*With many persons this loss has to grow like `√(n log N)`* (`LedgerMany.lean`). If an action may
+help several persons at once, then for every way to help without a lot, every `N ≥ 2` and every
+`n ≥ ⌊log₂ N⌋` there is a play of at most `n` choices after which somebody lacks at least
+`G √(n ⌊log₂ N⌋) / 10` (`loss_many`). With at least `2^n` persons somebody can lack `n G / 2` after
+`n` choices (`loss_crowd`). So the bound of `ledger_loss` is the best possible one up to a constant
+factor, which is less than 8 for `n ≥ ⌊log₂ N⌋` **[number by hand]**. In these plays each choice has
+two actions, and the lot gives each the chance 1/2. For two kinds of persons there are offers with
+which the robot gains nothing by its choice, and one of the kinds lacks at the end at least `G/4`
+times the mean distance of a random walk from its start (`two_kinds`). With `N` persons there are
+`⌊log₂ N⌋` divisions into two kinds, one for each binary digit of a person's number. Each division
+gets its own block of choices, and some person is on the side that lacks more in every block.
+
 *The same with probabilities.* `softLedger` draws the action, with probabilities proportional to
 `lot(a) · after(a)^(−γ)`. Here `after(a)` is the sum above after the action `a`. For `γ = 0` this is
 the lot itself. Every probability stays within the factor `exp(lam G γ)` of the one in the lot
@@ -1263,9 +1275,9 @@ type is helped as if it was sure, now and later; the lots of Section 9.3 count w
   chosen (rulings 118 and 123).
 * With the own values there may be several solutions. Several sentences pick one of them (Section
   6); they stand side by side, too.
-* **[open]** Several principals: with a record (Section 9.3), the exact least loss. Where situations
-  recur (Section 8), a reading of the contribution to harm that depends on the policy, and a
-  sentence that picks one of several behaviours that fit.
+* **[open]** Several principals: with a record (Section 9.3), the exact constant of the least loss,
+  whose order is `G √(n log N)`. Where situations recur (Section 8), a reading of the contribution
+  to harm that depends on the policy, and a sentence that picks one of several behaviours that fit.
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set

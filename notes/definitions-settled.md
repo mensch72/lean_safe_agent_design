@@ -217,6 +217,7 @@ in are asked.
 | `paperC` | The capability is the mean of `γ^τ`, `τ` the first time at which the goal holds. A goal that holds at the start counts 1. | |
 | `AxiomCF`, `AxiomCFs` | A risk that everything fails at the next step, whatever happens else, multiplies the capability by the chance that it does not; in the second version by some factor that depends only on this chance. | `AxiomCM` (chances multiply if nothing else can happen). For risks at the start of a wait: `AxiomCFtSM`, `AxiomCFtTick`. |
 | `AxiomCDs`, `AxiomCD`, `AxiomCR` | A sure step costs a fixed factor. The second round before a sure success costs the same factor as the first. A risk may come before or after a sure step. | With waits: `AxiomCDtSM`, `AxiomCDtTick`, `AxiomCRtSM`, `AxiomCRtTick`. |
+| `AxiomCN` | No capability lies below 0, which is the value of a goal that cannot be reached. | Left out where consistent delay is asked for, since it follows there. |
 | `LossNotMadeUp` | One person's loss from the level `x` to `x₀` is not made up by any gains of a given number of others. | The number and the levels are arguments; the bound is a theorem. |
 | `MenuOptimal` | A menu size is optimal among a given set of sizes if none of them gives a larger sum over the goals. | |
 | `AxiomP5aSMEq` | The axiom (P5a), on a common factor on all capabilities, asked only between situations with equally many counted people. | The paper's wording, without this condition, stands beside it. |

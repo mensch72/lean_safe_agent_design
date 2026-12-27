@@ -187,8 +187,23 @@ signs, some law that can reach the goal would be worth as much as "fail" (`Round
 | (CR) | the mean of `min(2 GAC(s′)², GAC(s′))/2` | `risk_needed` |
 | (CD) | the last round before the goal costs the factor 1/2, each earlier round the factor 1/4 | `delay_needed` |
 
-The examples for (CR) and (CD) also show that (CDs) is needed. By hand only: without (CD) exactly
-the capabilities E[γ β^(τ − 1)] with 0 < γ < 1 and 0 < β ≤ 1 are left.
+The examples for (CR) and (CD) also show that (CDs) is needed.
+
+*Without consistent delay* (`Trial/Power/RoundCapabilityDelay.lean`). Let (CN) say that no GAC is
+negative (`AxiomCN`). On the Round domain (C2a), (C3), (C6a), (CF), (CR) and (CN) hold if and only
+if there are numbers γ and β with 0 < γ < 1 and 0 < β ≤ 1 such that GAC is 1 in g, 0 at an end
+outside g, and at all other states
+
+    GAC(s) = γ P(s′ ∈ g) + β E[GAC(s′) 1(s′ ∉ g)]
+
+(`roundCapability_lag_iff`). That is, GAC(s) = E[γ β^(τ − 1)] = (γ/β) E β^τ at every state s outside
+g (`lagCap_eq`), where β^τ is 0 if g is not reached: the round that reaches g costs the factor γ and
+each round before it the factor β. (CD) holds exactly if β = γ (`lagCap_axiomCD_iff`). Without (CN)
+negative values are left, too: if one takes such a GAC with the other sign outside g, (C2a), (C3),
+(C6a), (CF) and (CR) still hold (`sign_needed`). With (CD) the sign follows from the other axioms.
+For γ ≤ β < 1 a weight of this form for a delay is called quasi-hyperbolic discounting in economics
+([Laibson 1997](https://doi.org/10.1162/003355397555253)). [Montiel Olea and Strzalecki
+2014](https://doi.org/10.1093/qje/qju017) have axioms for it on streams of consumption.
 
 Source note: (CD) is in the paper's source as a commented-out axiom (C7), "Consistent Delay
 Discounting", with the same content in ratio form.

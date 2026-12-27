@@ -538,6 +538,7 @@ import Trial.Power.RoughNumbers
 import Trial.Power.RoughShift
 import Trial.Power.Round
 import Trial.Power.RoundCapability
+import Trial.Power.RoundCapabilityDelay
 import Trial.Power.RoundCapabilityForms
 import Trial.Power.RoundCapabilityNeeded
 import Trial.Power.RoundCopy
@@ -719,6 +720,7 @@ import Trial.Rules.LedgerAheadLimits
 import Trial.Rules.LedgerAheadShare
 import Trial.Rules.LedgerEven
 import Trial.Rules.LedgerLimits
+import Trial.Rules.LedgerMany
 import Trial.Rules.LedgerSoft
 import Trial.Rules.Losses
 import Trial.Rules.OverseerPlans

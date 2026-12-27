@@ -596,6 +596,7 @@ Trial/Power/RoughNumbers	tools		numbers, laws and levels that are right up to a 
 Trial/Power/RoughShift	verdicts		for which exponents and volumes misplaced chance has a bounded effect, at the last choice of a play
 Trial/Power/Round	example		the definitions are in `SafeAgents/Models/Round.lean`
 Trial/Power/RoundCapability	version		five axioms that leave exactly the capability of the EMPO paper in rounds
+Trial/Power/RoundCapabilityDelay	version		the capabilities that are left without consistent delay: one factor for the last round, another for each earlier one
 Trial/Power/RoundCapabilityForms	version		the first theorem on capability in both directions; chances that multiply in place of failure scaling
 Trial/Power/RoundCapabilityNeeded	needed		one capability for each of the axioms of RoundCapability
 Trial/Power/RoundCopy	verdicts		the axiom is `AxiomRoundCopy` in `SafeAgents/Power/Axioms/RoundCopy.lean`
@@ -777,6 +778,7 @@ Trial/Rules/LedgerAheadLimits	verdicts		when a share of the whole play can be pr
 Trial/Rules/LedgerAheadShare	version		shares of what a person would get alone, with new lots and with a record
 Trial/Rules/LedgerEven	version		who has got least first: totals that stay close; no way has both close totals and shares
 Trial/Rules/LedgerLimits	verdicts		without a lot the loss has to grow like the square root of the number of choices
+Trial/Rules/LedgerMany	verdicts		with N persons the loss has to grow like the square root of n log N
 Trial/Rules/LedgerSoft	version		help with a record and with probabilities near those of the lot
 Trial/Rules/Losses	version		three charges side by side, each characterised by axioms
 Trial/Rules/OverseerPlans	link		the overseer's capability is the best of all behaviours that may order at random

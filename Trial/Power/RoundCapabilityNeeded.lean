@@ -17,7 +17,8 @@ this one. Some of them are given by a rule for one step.
 * `fail_needed`, (CF): the capability is the square of the mean of `√C(s′)/2`.
 * `risk_needed`, (CR): the capability is the mean of `min(2 C(s′)², C(s′))/2`.
 * `delay_needed`, (CD): the last round before the goal costs the factor 1/2 and each earlier round
-  the factor 1/4.
+  the factor 1/4 (`lagCap`). `RoundCapabilityDelay.lean` shows which capabilities are left without
+  (CD).
 
 By `sureStep_iff_delays` the last two also show that (CDs) is needed.
 -/
@@ -312,13 +313,13 @@ theorem Meas.expect_single' (x p : ℝ) (ψ : ℝ → ℝ) :
 
 section Mean
 
-/-- A function of the next capability with values between 0 and 1/2 that is 0 only at 0.
+/-- A function of the next capability with values from 0 on and below 1 that is 0 only at 0.
 
 * `ψ`: the function
 
 The result is that proposition. -/
 def SmallWorth (ψ : ℝ → ℝ) : Prop :=
-  ∀ x : ℝ, 0 ≤ x → x ≤ 1 → 0 ≤ ψ x ∧ ψ x ≤ 1 / 2 ∧ (ψ x = 0 ↔ x = 0)
+  ∀ x : ℝ, 0 ≤ x → x ≤ 1 → 0 ≤ ψ x ∧ ψ x < 1 ∧ (ψ x = 0 ↔ x = 0)
 
 variable {ψ F : ℝ → ℝ}
 
@@ -327,10 +328,10 @@ variable {ψ F : ℝ → ℝ}
 * `ψ`, `hψ`: the function
 * `ℓ`, `hℓ`, `hs`: a law on the numbers between 0 and 1
 
-The result: the mean lies between 0 and 1/2, and it is 0 only if the number is 0 for sure. -/
+The result: the mean is not negative and below 1, and it is 0 only if the number is 0 for sure. -/
 theorem SmallWorth.expect (hψ : SmallWorth ψ) {ℓ : Meas ℝ ℝ} (hℓ : Meas.IsProb ℓ)
     (hs : ∀ v ∈ ℓ.support, 0 ≤ v ∧ v ≤ 1) :
-    0 ≤ Meas.expect ℓ ψ ∧ Meas.expect ℓ ψ ≤ 1 / 2 ∧
+    0 ≤ Meas.expect ℓ ψ ∧ Meas.expect ℓ ψ < 1 ∧
       (Meas.expect ℓ ψ = 0 ↔ ∀ v ∈ ℓ.support, v = 0) := by
   have hw := (Meas.nonNeg_iff ℓ).1 hℓ.1
   have e : Meas.expect ℓ ψ = ∑ v ∈ ℓ.support, ℓ v * ψ v := rfl
@@ -338,13 +339,16 @@ theorem SmallWorth.expect (hψ : SmallWorth ψ) {ℓ : Meas ℝ ℝ} (hℓ : Mea
     mul_nonneg (hw v) (hψ v (hs v hv).1 (hs v hv).2).1
   rw [e]
   refine ⟨Finset.sum_nonneg hn, ?_, ?_⟩
-  · calc ∑ v ∈ ℓ.support, ℓ v * ψ v ≤ ∑ v ∈ ℓ.support, ℓ v * (1 / 2) :=
-          Finset.sum_le_sum fun v hv =>
-            mul_le_mul_of_nonneg_left (hψ v (hs v hv).1 (hs v hv).2).2.1 (hw v)
-      _ = 1 / 2 := by
-          rw [← Finset.sum_mul]
-          have : ∑ v ∈ ℓ.support, ℓ v = 1 := hℓ.2
-          rw [this, one_mul]
+  · have h1 : ∑ v ∈ ℓ.support, ℓ v = 1 := hℓ.2
+    have hne : ℓ.support.Nonempty := by
+      by_contra hcon
+      rw [Finset.not_nonempty_iff_eq_empty.1 hcon, Finset.sum_empty] at h1
+      exact zero_ne_one h1
+    calc ∑ v ∈ ℓ.support, ℓ v * ψ v < ∑ v ∈ ℓ.support, ℓ v * 1 :=
+          Finset.sum_lt_sum_of_nonempty hne fun v hv =>
+            mul_lt_mul_of_pos_left (hψ v (hs v hv).1 (hs v hv).2).2.1
+              (lt_of_le_of_ne (hw v) (Finsupp.mem_support_iff.1 hv).symm)
+      _ = 1 := by simp only [mul_one, h1]
   · rw [Finset.sum_eq_zero_iff_of_nonneg hn]
     refine forall₂_congr fun v hv => ?_
     rw [mul_eq_zero_iff_left (Finsupp.mem_support_iff.1 hv)]
@@ -353,18 +357,18 @@ theorem SmallWorth.expect (hψ : SmallWorth ψ) {ℓ : Meas ℝ ℝ} (hℓ : Mea
 /-- A growing function of such a mean is a rule for one step.
 
 * `ψ`, `hψ`: the function whose mean is taken
-* `F`, `hF0`, `hF`, `hF1`: the outer function: 0 at 0, strictly growing, and below 1 at 1/2
+* `F`, `hF0`, `hF`, `hF1`: the outer function: 0 at 0, strictly growing, and at most 1 at 1
 
 The result is `StepRule`. -/
 theorem SmallWorth.stepRule (hψ : SmallWorth ψ) (hF0 : F 0 = 0)
-    (hF : StrictMonoOn F (Set.Ici 0)) (hF1 : F (1 / 2) < 1) :
+    (hF : StrictMonoOn F (Set.Ici 0)) (hF1 : F 1 ≤ 1) :
     StepRule fun ℓ => F (Meas.expect ℓ ψ) := by
   intro ℓ hℓ hs
   obtain ⟨h0, h1, h2⟩ := hψ.expect hℓ hs
   refine ⟨?_, ?_, ?_⟩
   · rw [← hF0]
     exact hF.monotoneOn Set.self_mem_Ici h0 h0
-  · exact (hF.monotoneOn h0 (by norm_num : (0 : ℝ) ≤ 1 / 2) h1).trans_lt hF1
+  · exact (hF h0 (zero_le_one : (0 : ℝ) ≤ 1) h1).trans_le hF1
   · have h := hF.injOn.eq_iff h0 (Set.self_mem_Ici (a := (0 : ℝ)))
     rw [hF0] at h
     exact h.trans h2
@@ -372,11 +376,11 @@ theorem SmallWorth.stepRule (hψ : SmallWorth ψ) (hF0 : F 0 = 0)
 /-- A growing function of a mean meets (C6a).
 
 * `ψ`, `hψ`: the function whose mean is taken
-* `F`, `hF0`, `hF`, `hF1`: the outer function: 0 at 0, strictly growing, and below 1 at 1/2
+* `F`, `hF0`, `hF`, `hF1`: the outer function: 0 at 0, strictly growing, and at most 1 at 1
 
 The result is the axiom. -/
 theorem SmallWorth.axiomC6a (hψ : SmallWorth ψ) (hF0 : F 0 = 0)
-    (hF : StrictMonoOn F (Set.Ici 0)) (hF1 : F (1 / 2) < 1) :
+    (hF : StrictMonoOn F (Set.Ici 0)) (hF1 : F 1 ≤ 1) :
     AxiomC6a (recCap fun ℓ => F (Meas.expect ℓ ψ)) (roundDomain ℝ) := by
   have hΦ := hψ.stepRule hF0 hF hF1
   have key : ∀ {ℓ ℓ' : Meas ℝ ℝ} {c c' : ℝ},
@@ -522,15 +526,151 @@ theorem fail_needed : ∃ C : RoundGACObject ℝ, AxiomC2a C (roundDomain ℝ) �
 
 The result is the conjunction. -/
 theorem SmallWorth.linear {ψ : ℝ → ℝ} (hψ : SmallWorth ψ) :
-    StepRule (fun ℓ => id (Meas.expect ℓ ψ)) ∧
-      AxiomC6a (recCap fun ℓ => id (Meas.expect ℓ ψ)) (roundDomain ℝ) ∧
-      AxiomCF (recCap fun ℓ => id (Meas.expect ℓ ψ)) (roundDomain ℝ) := by
+    StepRule (fun ℓ => Meas.expect ℓ ψ) ∧
+      AxiomC6a (recCap fun ℓ => Meas.expect ℓ ψ) (roundDomain ℝ) ∧
+      AxiomCF (recCap fun ℓ => Meas.expect ℓ ψ) (roundDomain ℝ) := by
   have hF : StrictMonoOn (id : ℝ → ℝ) (Set.Ici 0) := strictMonoOn_id
-  have hΦ := hψ.stepRule (F := id) rfl hF (by norm_num)
-  refine ⟨hΦ, hψ.axiomC6a rfl hF (by norm_num), hΦ.axiomCF fun ℓ p _ _ => ?_⟩
+  have hΦ := hψ.stepRule (F := id) rfl hF le_rfl
+  refine ⟨hΦ, hψ.axiomC6a (F := id) rfl hF le_rfl, StepRule.axiomCF hΦ fun ℓ p _ _ => ?_⟩
   have h0 : ψ 0 = 0 := (hψ 0 le_rfl zero_le_one).2.2.2 rfl
-  simp only [id, Meas.expect_add, Meas.expect_smul, Meas.expect_single', h0, mul_zero, add_zero,
+  simp only [Meas.expect_add, Meas.expect_smul, Meas.expect_single', h0, mul_zero, add_zero,
     smul_eq_mul]
+
+section Lag
+
+/-- What a sure step before a state with the capability `x` is worth if the round before the goal
+costs the factor `γ` and each earlier round the factor `β`: `γ` if `x = 1`, that is if the state is
+in the goal, and else `β x`.
+
+* `γ`: the factor of the round before the goal
+* `β`: the factor of each earlier round
+* `x`: the capability after the step
+
+The result is a number. -/
+noncomputable def lagWorth (γ β x : ℝ) : ℝ := if x = 1 then γ else β * x
+
+/-- One step before the goal it is `γ`.
+
+* `γ`, `β`: the two factors
+
+The result is the equation. -/
+theorem lagWorth_one (γ β : ℝ) : lagWorth γ β 1 = γ := ite_eq_left rfl
+
+/-- Outside the goal it is `β` times the capability.
+
+* `γ`, `β`: the two factors
+* `x`, `hx`: the capability after the step; it is not 1
+
+The result is the equation. -/
+theorem lagWorth_of_ne (γ β : ℝ) {x : ℝ} (hx : x ≠ 1) : lagWorth γ β x = β * x := ite_eq_right hx
+
+/-- **Capability with two factors for delay**: 1 in the goal, 0 at an end outside it, and else `γ`
+times the chance that the next state is in the goal plus `β` times the mean of the next capability
+outside the goal. A goal that is reached for sure after `k` rounds has the capability `γ β^(k − 1)`.
+
+* `γ`: the factor of the round before the goal
+* `β`: the factor of each earlier round
+
+The result is the capability. For `β = γ` it is `C(s) = γ E C(s′)`. -/
+noncomputable def lagCap (γ β : ℝ) : RoundGACObject ℝ :=
+  recCap fun ℓ => Meas.expect ℓ (lagWorth γ β)
+
+variable {γ β : ℝ}
+
+/-- The worth of a sure step is a function that rules for one step can use.
+
+* `γ`, `h0`, `h1`: what the round before the goal costs: a factor between 0 and 1
+* `β`, `hb`, `hb1`: what each earlier round costs: a factor above 0 and at most 1
+
+The result is `SmallWorth`. -/
+theorem lagWorth_small (h0 : 0 < γ) (h1 : γ < 1) (hb : 0 < β) (hb1 : β ≤ 1) :
+    SmallWorth (lagWorth γ β) := fun x x0 x1 => by
+  by_cases hx : x = 1
+  · rw [hx, lagWorth_one]
+    exact ⟨h0.le, h1, by simp [h0.ne']⟩
+  · rw [lagWorth_of_ne γ β hx]
+    exact ⟨mul_nonneg hb.le x0, (mul_le_of_le_one_left x0 hb1).trans_lt (lt_of_le_of_ne x1 hx),
+      mul_eq_zero_iff_left hb.ne'⟩
+
+/-- The capability before a risk: with the chance `p` a state with the capability `x`, else failure.
+
+* `γ`, `h0`, `h1`: what the round before the goal costs: a factor between 0 and 1
+* `β`, `hb`, `hb1`: what each earlier round costs: a factor above 0 and at most 1
+* `x`, `p`: the capability after the risk and the chance to get there
+* `c`, `hc`: a capability that belongs to this law
+
+The result is its value. -/
+theorem lagCap_mix (h0 : 0 < γ) (h1 : γ < 1) (hb : 0 < β) (hb1 : β ≤ 1) {x p c : ℝ}
+    (hc : GACStep (lagCap γ β) (roundDomain ℝ) (Finsupp.single x p + Finsupp.single 0 (1 - p)) c) :
+    c = p * lagWorth γ β x := by
+  rw [((lagWorth_small h0 h1 hb hb1).linear.1.gacStep hc).1]
+  simp only [Meas.expect_add, Meas.expect_single', lagWorth_of_ne γ β zero_ne_one, mul_zero,
+    add_zero]
+
+/-- The capability before a sure step.
+
+* `γ`, `h0`, `h1`: what the round before the goal costs: a factor between 0 and 1
+* `β`, `hb`, `hb1`: what each earlier round costs: a factor above 0 and at most 1
+* `x`: the capability after the step (implicit)
+* `c`, `hc`: a capability that belongs to this law
+
+The result is its value. -/
+theorem lagCap_sure (h0 : 0 < γ) (h1 : γ < 1) (hb : 0 < β) (hb1 : β ≤ 1) {x c : ℝ}
+    (hc : GACStep (lagCap γ β) (roundDomain ℝ) (Finsupp.single x 1) c) : c = lagWorth γ β x := by
+  rw [((lagWorth_small h0 h1 hb hb1).linear.1.gacStep hc).1, Meas.expect_single', one_mul]
+
+/-- A capability at a state outside the goal is below 1, by (C3).
+
+* `C`, `h3`: the capability; it meets (C3)
+* `ℓ`, `c`, `hc`: a law of the next capability and the capability that belongs to it
+
+The result is the inequality. -/
+theorem GACStep.lt_one {C : RoundGACObject ℝ} (h3 : AxiomC3 C (roundDomain ℝ)) {ℓ : Meas ℝ ℝ}
+    {c : ℝ} (hc : GACStep C (roundDomain ℝ) ℓ c) : c < 1 := by
+  obtain ⟨n, St, Ar, Ah, Γ, M, π, h, g, s, hM, hg, hta, -, -, rfl⟩ := hc
+  exact (h3 M π h g s hM hg).2 hta
+
+/-- It makes no difference whether a risk comes before or after a sure step: (CR) holds.
+
+* `γ`, `h0`, `h1`: what the round before the goal costs: a factor between 0 and 1
+* `β`, `hb`, `hb1`: what each earlier round costs: a factor above 0 and at most 1
+
+The result is the axiom. -/
+theorem lagCap_axiomCR (h0 : 0 < γ) (h1 : γ < 1) (hb : 0 < β) (hb1 : β ≤ 1) :
+    AxiomCR (lagCap γ β) (roundDomain ℝ) := by
+  intro x p y z c c' _ _ hy hc hz hc'
+  have h3 : AxiomC3 (lagCap γ β) (roundDomain ℝ) :=
+    (lagWorth_small h0 h1 hb hb1).linear.1.axiomC3
+  rw [lagCap_sure h0 h1 hb hb1 hc, lagCap_mix h0 h1 hb hb1 hc',
+    lagWorth_of_ne γ β (GACStep.lt_one h3 hy).ne, lagWorth_of_ne γ β (GACStep.lt_one h3 hz).ne,
+    lagCap_mix h0 h1 hb hb1 hy, lagCap_sure h0 h1 hb hb1 hz]
+  ring
+
+/-- **The second round of delay costs the same factor as the first only if the two factors are
+equal.**
+
+* `γ`, `h0`, `h1`: what the round before the goal costs: a factor between 0 and 1
+* `β`, `hb`, `hb1`: what each earlier round costs: a factor above 0 and at most 1
+
+The result: (CD) holds if and only if `β = γ`. -/
+theorem lagCap_axiomCD_iff (h0 : 0 < γ) (h1 : γ < 1) (hb : 0 < β) (hb1 : β ≤ 1) :
+    AxiomCD (lagCap γ β) (roundDomain ℝ) ↔ β = γ := by
+  obtain ⟨hΦ, -, hF⟩ := (lagWorth_small h0 h1 hb hb1).linear
+  constructor
+  · intro h
+    have H : RoundCap (lagCap γ β) := ⟨hΦ.axiomC2a, hΦ.axiomC3, hF⟩
+    have s1 := H.step (Fits.single one_mem_stepValues zero_le_one) (Meas.mass_single' 1 1)
+    have e1 := lagCap_sure h0 h1 hb hb1 s1
+    rw [H.lawVal_one] at e1 s1
+    have s2 := H.step (Fits.single gap_mem_stepValues zero_le_one) (Meas.mass_single' _ 1)
+    have e2 := h _ _ s1 s2
+    rw [lagCap_sure h0 h1 hb hb1 s2, e1, lagWorth_one, lagWorth_of_ne γ β h1.ne] at e2
+    exact mul_right_cancel₀ h0.ne' e2
+  · rintro rfl a b ha hb'
+    rw [lagCap_sure h0 h1 hb hb1 hb', lagCap_sure h0 h1 hb hb1 ha, lagWorth_one,
+      lagWorth_of_ne _ _ h1.ne]
+
+end Lag
 
 /-- **(CD) is needed**: if the last round before the goal costs the factor 1/2 and each earlier
 round the factor 1/4, all axioms but (CD) hold.
@@ -539,54 +679,15 @@ The result: there is such a capability. -/
 theorem delay_needed : ∃ C : RoundGACObject ℝ, AxiomC2a C (roundDomain ℝ) ∧
     AxiomC3 C (roundDomain ℝ) ∧ AxiomC6a C (roundDomain ℝ) ∧ AxiomCF C (roundDomain ℝ) ∧
     AxiomCR C (roundDomain ℝ) ∧ ¬ AxiomCD C (roundDomain ℝ) := by
-  classical
-  set ψ : ℝ → ℝ := fun x => if x = 1 then 1 / 2 else x / 4 with hψd
-  have hψ1 : ψ 1 = 1 / 2 := by simp [hψd]
-  have hψx : ∀ {x : ℝ}, x ≠ 1 → ψ x = x / 4 := fun h => by simp [hψd, h]
-  have hψ : SmallWorth ψ := fun x h0 h1 => by
-    by_cases hx : x = 1
-    · rw [hx, hψ1]
-      norm_num
-    · rw [hψx hx]
-      refine ⟨by positivity, by linarith, ?_⟩
-      constructor <;> intro h <;> linarith
-  obtain ⟨hΦ, h6, hF⟩ := hψ.linear
-  have hmix : ∀ {x p c : ℝ}, GACStep (recCap fun ℓ => id (Meas.expect ℓ ψ)) (roundDomain ℝ)
-      (Finsupp.single x p + Finsupp.single 0 (1 - p)) c → c = p * ψ x := fun {x p c} hc => by
-    rw [(hΦ.gacStep hc).1]
-    simp only [id, Meas.expect_add, Meas.expect_single', hψx zero_ne_one, zero_div, mul_zero,
-      add_zero]
-  have hsure : ∀ {x c : ℝ}, GACStep (recCap fun ℓ => id (Meas.expect ℓ ψ)) (roundDomain ℝ)
-      (Finsupp.single x 1) c → c = ψ x := fun {x c} hc => by
-    rw [(hΦ.gacStep hc).1]
-    simp only [id, Meas.expect_single', one_mul]
-  have hpt : ∀ {x c : ℝ}, GACStep (recCap fun ℓ => id (Meas.expect ℓ ψ)) (roundDomain ℝ)
-      (Finsupp.single x 1) c → ψ x ≤ 1 / 2 := fun {x c} hc => by
-    have h := (hΦ.gacStep hc).2.2 x (by simp)
-    exact (hψ x h.1 h.2).2.1
-  refine ⟨recCap fun ℓ => id (Meas.expect ℓ ψ), hΦ.axiomC2a, hΦ.axiomC3, h6, hF, ?_, fun h => ?_⟩
-  · intro x p y z c c' hp0 hp1 hy hc hz hc'
-    have hx := hpt hz
-    have hy1 : y ≠ 1 := by
-      rw [hmix hy]
-      intro h
-      nlinarith [mul_le_mul hp1 hx (by
-        have h := (hΦ.gacStep hz).2.2 x (by simp)
-        exact (hψ x h.1 h.2).1) zero_le_one]
-    have hz1 : z ≠ 1 := by
-      rw [hsure hz]
-      intro h
-      linarith
-    rw [hsure hc, hmix hc', hψx hy1, hψx hz1, hmix hy, hsure hz]
-    ring
-  · have H : RoundCap (recCap fun ℓ => id (Meas.expect ℓ ψ)) := ⟨hΦ.axiomC2a, hΦ.axiomC3, hF⟩
-    have h1 := H.step (Fits.single one_mem_stepValues zero_le_one) (Meas.mass_single' 1 1)
-    have e1 := hsure h1
-    rw [H.lawVal_one, hψ1] at e1
-    have h2 := H.step (Fits.single gap_mem_stepValues zero_le_one) (Meas.mass_single' _ 1)
-    have e2 := h _ _ (by rw [H.lawVal_one] at h1; exact h1) h2
-    rw [hsure h2, e1, hψx (by norm_num)] at e2
-    norm_num at e2
+  have h0 : (0 : ℝ) < 1 / 2 := by norm_num
+  have h1 : (1 / 2 : ℝ) < 1 := by norm_num
+  have hb : (0 : ℝ) < 1 / 4 := by norm_num
+  have hb1 : (1 / 4 : ℝ) ≤ 1 := by norm_num
+  obtain ⟨hΦ, h6, hF⟩ := (lagWorth_small h0 h1 hb hb1).linear
+  exact ⟨lagCap (1 / 2) (1 / 4), hΦ.axiomC2a, hΦ.axiomC3, h6, hF, lagCap_axiomCR h0 h1 hb hb1,
+    fun h => by
+      have := (lagCap_axiomCD_iff h0 h1 hb hb1).1 h
+      norm_num at this⟩
 
 /-- **(CR) is needed**: the mean of `min(2 C(s′)², C(s′))/2` meets all axioms but (CR). Two sure
 steps cost 1/4, but a sure step to a state with the capability 1/4 costs more than the factor 1/2.
@@ -612,30 +713,30 @@ theorem risk_needed : ∃ C : RoundGACObject ℝ, AxiomC2a C (roundDomain ℝ) �
       · rintro rfl
         simp
   obtain ⟨hΦ, h6, hF⟩ := hψ.linear
-  have hsure : ∀ {x c : ℝ}, GACStep (recCap fun ℓ => id (Meas.expect ℓ ψ)) (roundDomain ℝ)
+  have hsure : ∀ {x c : ℝ}, GACStep (recCap fun ℓ => Meas.expect ℓ ψ) (roundDomain ℝ)
       (Finsupp.single x 1) c → c = ψ x := fun {x c} hc => by
     rw [(hΦ.gacStep hc).1]
-    simp only [id, Meas.expect_single', one_mul]
+    simp only [Meas.expect_single', one_mul]
   have hψ1 : ψ 1 = 1 / 2 := by rw [hψd]; norm_num
   have hψh : ψ (1 / 2) = 1 / 4 := by rw [hψd]; norm_num
   have hψq : ψ (1 / 4) = 1 / 16 := by rw [hψd]; norm_num
-  have H : RoundCap (recCap fun ℓ => id (Meas.expect ℓ ψ)) := ⟨hΦ.axiomC2a, hΦ.axiomC3, hF⟩
-  have hγ : gacGap (recCap fun ℓ => id (Meas.expect ℓ ψ)) = 1 / 2 := by
+  have H : RoundCap (recCap fun ℓ => Meas.expect ℓ ψ) := ⟨hΦ.axiomC2a, hΦ.axiomC3, hF⟩
+  have hγ : gacGap (recCap fun ℓ => Meas.expect ℓ ψ) = 1 / 2 := by
     have h1 := H.step (Fits.single one_mem_stepValues zero_le_one) (Meas.mass_single' 1 1)
     have e1 := hsure h1
     rwa [H.lawVal_one, hψ1] at e1
-  refine ⟨recCap fun ℓ => id (Meas.expect ℓ ψ), hΦ.axiomC2a, hΦ.axiomC3, h6, hF, fun h => ?_, ?_⟩
-  · have hh : (1 / 2 : ℝ) ∈ stepValues (recCap fun ℓ => id (Meas.expect ℓ ψ)) :=
+  refine ⟨recCap fun ℓ => Meas.expect ℓ ψ, hΦ.axiomC2a, hΦ.axiomC3, h6, hF, fun h => ?_, ?_⟩
+  · have hh : (1 / 2 : ℝ) ∈ stepValues (recCap fun ℓ => Meas.expect ℓ ψ) :=
       Or.inr ⟨1, Set.right_mem_Icc.2 zero_le_one, by rw [hγ]; norm_num⟩
-    have hq : (1 / 4 : ℝ) ∈ stepValues (recCap fun ℓ => id (Meas.expect ℓ ψ)) :=
+    have hq : (1 / 4 : ℝ) ∈ stepValues (recCap fun ℓ => Meas.expect ℓ ψ) :=
       Or.inr ⟨1 / 2, ⟨by norm_num, by norm_num⟩, by rw [hγ]; norm_num⟩
-    have hst : ∀ {x : ℝ}, x ∈ stepValues (recCap fun ℓ => id (Meas.expect ℓ ψ)) →
-        GACStep (recCap fun ℓ => id (Meas.expect ℓ ψ)) (roundDomain ℝ) (Finsupp.single x 1) (ψ x) :=
+    have hst : ∀ {x : ℝ}, x ∈ stepValues (recCap fun ℓ => Meas.expect ℓ ψ) →
+        GACStep (recCap fun ℓ => Meas.expect ℓ ψ) (roundDomain ℝ) (Finsupp.single x 1) (ψ x) :=
       fun {x} hx => by
         have h := H.step (Fits.single hx zero_le_one) (Meas.mass_single' x 1)
         rwa [hsure h] at h
-    have hmix : ∀ {x : ℝ}, x ∈ stepValues (recCap fun ℓ => id (Meas.expect ℓ ψ)) →
-        GACStep (recCap fun ℓ => id (Meas.expect ℓ ψ)) (roundDomain ℝ)
+    have hmix : ∀ {x : ℝ}, x ∈ stepValues (recCap fun ℓ => Meas.expect ℓ ψ) →
+        GACStep (recCap fun ℓ => Meas.expect ℓ ψ) (roundDomain ℝ)
           (Finsupp.single x (1 / 2) + Finsupp.single 0 (1 - 1 / 2)) (1 / 2 * ψ x) :=
       fun {x} hx => by
         have h := H.step ((Fits.single hx (by norm_num : (0 : ℝ) ≤ 1 / 2)).add

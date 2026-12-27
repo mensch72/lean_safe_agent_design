@@ -31,7 +31,8 @@ the choices that have really come about. The proof replaces the lot in each choi
 that keeps the mean of the lack small. This method is known from algorithms (Raghavan 1988). What
 one choice adds is bounded by Hoeffding's lemma (`exp_mean_le_eighth`).
 
-`LedgerLimits.lean` shows that the order `√n` of the loss cannot be avoided without a lot.
+`LedgerLimits.lean` shows that the order `√n` of the loss cannot be avoided without a lot, and
+`LedgerMany.lean` that it has to grow like `√(n log N)` with the number of persons.
 `LedgerSoft.lean` has a version with probabilities. `LedgerEven.lean` compares this way with ways
 that keep the totals of all persons close to each other.
 -/
