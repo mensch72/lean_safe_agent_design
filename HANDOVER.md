@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 20:17 UTC)
+## Resume here (27 December 2026, 20:40 UTC)
 
 - **State.** `main` is at merge batch 111 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,23 +16,25 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 112 (see "Next"). Since 27 December, 20:12 UTC, the session that had done the
-  waves 1 to 11 goes on, on a machine and an account of its own and without agents. It works in one
-  checkout, makes one gate per batch there, and pushes to `main` only. A full build of the library,
-  the trial layer and the audit runs since 20:15 UTC, since the compiled files on this machine were
-  432 commits old. The merge batches 1 to 111 are on `main`, and the generated files belong to batch
-  111. The paper draft (private folder `drafts/paper-power/`, 131 pages) is in step with `main`. The
-  weekly limit of this account stood at 0 % at 20:12 UTC, 27 December, and is reset on 1 January,
-  10:00 UTC. The user, 27 December: "do it economically! keep pushing regularly, and stop when
-  reaching 95% of the weekly usage limit."
-- **Next, in this order.** (1) Batch 112, further remarks that were only calculated by hand. Two
-  files are proved, but have no docstrings and no entries in the registers yet; a third is a first
-  draft that does not compile. They lie in the private folder `drafts/merge-tools/b112/`; its
-  `README.md` says what each statement covers and which steps are left. Nothing of it is on `main`.
-  (2) The small examples of `notes/proposed-rule.md` that are still marked **[by hand]**. (3) Open
-  points of the notes: `notes/proposed-rule.md` Section 10, `notes/weighted-metric.md` Section 8,
-  `notes/goal-free.md` Section 18. (4) The reference site for the user (state of batch 88) can be
-  brought up to date.
+- **Running**: batch 112 (see "Next"). Since 27 December, 20:12 UTC, the session that had made the
+  merge of 19 December goes on, on a machine and an account of its own and without agents. It works
+  in one checkout, makes one gate per batch there, and pushes to `main` only. The merge batches 1 to
+  111 are on `main`, and the generated files belong to batch 111. The five files of batch 112 are
+  proved, with docstrings, notes and registers; a copy is in the private folder
+  `drafts/merge-tools/b112/`. They wait for the first full build on this machine, whose compiled
+  files were 432 commits old. The paper draft (private folder `drafts/paper-power/`, 131 pages) is
+  in step with `main`. The weekly limit of this account stood at 0 % at 20:12 UTC, 27 December, and
+  is reset on 1 January, 10:00 UTC. The user, 27 December: "do it economically! keep pushing
+  regularly, and stop when reaching 95% of the weekly usage limit.", and "before the 95% limit, only
+  stop when you have a blocker that only i can resolve and nothing else can be done instead."
+  (ruling 124).
+- **Next, in this order.** (1) Batch 112, the remarks that the paper still marks as calculated by
+  hand: gate, commit, generated files, then the marks in the paper and its section "The calculations
+  by hand". (2) The small examples of `notes/proposed-rule.md`, `notes/weighted-metric.md` and
+  `notes/goal-free.md` that are still marked "by hand". (3) Open points of the notes:
+  `notes/proposed-rule.md` Section 10, `notes/weighted-metric.md` Section 8, `notes/goal-free.md`
+  Section 18. (4) The reference site for the user (state of batch 88) can be brought up to date.
+  When this list is done, the session looks for the next useful work itself (ruling 124).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -41,7 +43,7 @@ step, is in `HISTORY.md`.
   only to be mentioned: a section on axioms without goals for the published note is drafted (private
   `drafts/note-goalfree/`) and goes online only at the user's word; the paper stays one draft until
   a submission is near (private `drafts/paper-power/SPLIT.md`).
-- **How the work is organised.**All work goes to `main` (ruling 114). One session works alone, in
+- **How the work is organised.** All work goes to `main` (ruling 114). One session works alone, in
   the one checkout `/home/user/lean_safe_agent_design`: it writes and tries Lean files there, builds
   the new modules, runs `scripts/gate.sh`, commits the files of the batch by name and pushes. Until
   the gate is done, the new files are kept in the private folder `drafts/merge-tools/b<n>/`. The
@@ -51,8 +53,8 @@ step, is in `HISTORY.md`.
   `ccr-bf0cd22b-nf1891` along with `main`; this session leaves that branch as it is. The briefs of
   the agents are in the private `drafts/briefs-2026-12-24/` (standing rules: `wave12-common.md`),
   their reports in `drafts/task-<name>/`.
-- **Usage limits and automatic resumption.**The limits are a window of five hours, which starts with
-  the first use after a reset, and a week. A session reads both from its own newest
+- **Usage limits and automatic resumption.** The limits are a window of five hours, which starts
+  with the first use after a reset, and a week. A session reads both from its own newest
   `rate_limit_event`: `list_events` of the session itself with `kinds: ["rate_limit_event"]`,
   `limit: 100`; fields `unifiedWindows.five_hour` and `.seven_day`. At 95 % of the week nothing new
   is begun: what is finished is committed and pushed, and this file is made true. The user's

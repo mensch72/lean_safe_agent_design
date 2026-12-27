@@ -5226,6 +5226,17 @@ Read as follows.
   amends plan rule 37 and ruling 117.
 * Recommendations stay reserved for papers (ruling 119).
 
+### Ruling 124. Work goes on until 95 % of the weekly limit
+
+Ruled on 27 December 2026. The user had asked to continue the work economically, with regular
+pushes, and "stop when reaching 95% of the weekly usage limit". Then, in the user's words: "before
+the 95% limit, only stop when you have a blocker that only i can resolve and nothing else can be
+done instead."
+
+Read as follows. A list of tasks that is done is no reason to stop: the session then looks for the
+next useful work itself, in the order of `plan.md`, `HANDOVER.md` and the open points of the notes.
+A question to the user does not stop the work either, as long as something else can be done.
+
 **The trial layer sorted by kind; files without content of their own deleted (batch 74, 26 December
 2026).** Each of the trial modules that no main theorem needs has a kind in `tools/map/kinds.tsv`:
 another version side by side with others, a link between two notions, verdicts on axioms, a proof
