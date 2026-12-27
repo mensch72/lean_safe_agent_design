@@ -147,10 +147,14 @@ import Trial.GoalFree.OnePlan
 import Trial.GoalFree.OnlyPossible
 import Trial.GoalFree.OnlyPossibleAbove
 import Trial.GoalFree.OnlyPossibleBelow
+import Trial.GoalFree.OnlyPossibleCosts
 import Trial.GoalFree.OnlyPossibleDiffer
 import Trial.GoalFree.OnlyPossibleIff
 import Trial.GoalFree.OnlyPossibleLimit
+import Trial.GoalFree.OnlyPossibleMixed
+import Trial.GoalFree.OnlyPossibleOther
 import Trial.GoalFree.OnlyPossibleTwo
+import Trial.GoalFree.OnlyPossibleValues
 import Trial.GoalFree.OrderLoss
 import Trial.GoalFree.OrdersBelow
 import Trial.GoalFree.PeopleNeededLists

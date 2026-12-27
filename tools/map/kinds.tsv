@@ -205,10 +205,14 @@ Trial/GoalFree/OnePlan	example		negative values of both metrics for a single unc
 Trial/GoalFree/OnlyPossible	tools		for OnlyPossibleIff: metrics from admissible weights on the outcomes
 Trial/GoalFree/OnlyPossibleAbove	tools		for OnlyPossibleIff: the upper bound
 Trial/GoalFree/OnlyPossibleBelow	tools		for OnlyPossibleIff: the lower bound
+Trial/GoalFree/OnlyPossibleCosts	tools		for OnlyPossibleValues: weights from costs of the outcomes with an exponent
 Trial/GoalFree/OnlyPossibleDiffer	example		three plans and three outcomes where two metrics with the same powers of sure outcomes differ
 Trial/GoalFree/OnlyPossibleIff	version		metrics for which only counts what is possible: a least and a greatest one, and all metrics of the axioms on options
 Trial/GoalFree/OnlyPossibleLimit	link		the least of these metrics is the limit of the metrics of its order
+Trial/GoalFree/OnlyPossibleMixed	tools		for OnlyPossibleOther: a further rule for the weights from each rule
+Trial/GoalFree/OnlyPossibleOther	version		a second family of these metrics, not contained in the first; the metrics are not ordered
 Trial/GoalFree/OnlyPossibleTwo	tools		for OnlyPossibleIff: the two rules for the weights
+Trial/GoalFree/OnlyPossibleValues	version		metrics for which only counts what is possible: a family from the least to the greatest one; all values between them are taken
 Trial/GoalFree/OrderLoss	verdicts		a metric takes the mean of one order only; for orders but 0 and 1 the cost of a lot varies
 Trial/GoalFree/OrdersBelow	tools		for LowPower
 Trial/GoalFree/PeopleNeededLists	needed		people_needed: for every metric for one human under which unrelated outlooks add up

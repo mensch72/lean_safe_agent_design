@@ -342,12 +342,27 @@ the greatest value over the laws `p` on the plans. These metrics lie between the
 
     Every metric for which only what is possible counts, with this `β` and this `r`, lies between
     these two in every situation (**`onlyPossible_range`**). The two agree on sure outcomes, but not
-    everywhere. With three outcomes of volume 1 and three plans, each of which can reach another
-    pair of them, the least sums are `3 (2/3)^(1 − β)` and `3 (1/2)^(1 − β)` (`two_onlyPossible`).
-    The first metric is the limit of `lowPower β ζ' r'` for `ζ' → ζ` from below, with `ζ' r' = ζ r`
-    (`leastPossible_limit`). How many metrics lie between the two is open.
-  * **So all metrics are found, up to this one gap** (`optionMetrics_cases`): a metric that meets
-    the five axioms and `AxiomSeenLot` is `powerOfOrder β ζ r` for three numbers, or it lies between
+    everywhere (`two_onlyPossible`). With three outcomes of volume 1 and three plans, each of which
+    can reach another pair of them, the first least sum is at least `3 (2/3)^(1 − β)`
+    (`plan_threeWays`) and the second at most `3 (1/2)^(1 − β)` (`block_threeWays`). The first
+    metric is the limit of `lowPower β ζ' r'` for `ζ' → ζ` from below, with `ζ' r' = ζ r`
+    (`leastPossible_limit`).
+  * **All values between the two are taken** (`Trial/GoalFree/OnlyPossibleValues.lean`). For each
+    number `p ≥ 1` there is a further metric of this kind, `betweenPossible p`. Let each outcome `y`
+    have a cost `d_y ≥ 0`, and let a plan cost `(∑_y d_y^p)^(1/p)`, summed over the outcomes that it
+    can lead to. Weights are admissible if for all costs some plan costs at most `∑_y b_y d_y`. For
+    `p = 1` the metric is `leastPossible` (`betweenPossible_one`). With a greater `p` the power is
+    not smaller; it is continuous in `p`, and it tends to `mostPossible`
+    (`betweenPossible_tendsto`). So in each situation the powers of all metrics of this kind are
+    exactly the numbers between the two bounds (**`onlyPossible_values`**).
+  * **But this family does not contain all of them** (**`onlyPossible_others`**,
+    `Trial/GoalFree/OnlyPossibleOther.lean`). A second family, `mixedPossible q` for `q ≥ 1`, takes
+    the weights that are at least a mean of weights `d` whose powers `d_y^q` add up to at least 1 on
+    every set of outcomes that each plan can hit. For `q = 3/2` its metric is not in the first
+    family. The metrics of this kind are not even ordered: there are two of them, each of which
+    gives more power than the other in some situation (`onlyPossible_incomparable`).
+  * **So the metrics are known up to this one gap** (`optionMetrics_cases`): a metric that meets the
+    five axioms and `AxiomSeenLot` is `powerOfOrder β ζ r` for three numbers, or it lies between
     `leastPossible` and `mostPossible` for some `β < 0` and `r ≥ 0`.
 * **An inequality is enough for `β = 1`** (`options_noGain_iff`). If in addition the *number of
   options* does not rise on average when a lot is drawn, `∑_c γ_c 2^(X(S_c)) ≤ 2^(X(lot γ S))`
@@ -1103,6 +1118,24 @@ of it: the chance of the part and the volume that it gets cancel (`SureForm.only
    each plan. So its loss is at most the sum of its volumes times the numbers `g_y`, whatever its
    volumes are. Written with weights `b_y`, this says that the weights add up to at least 1 on this
    set.
+4. *All values between the two* (`OnlyPossibleCosts.lean`, `OnlyPossibleValues.lean`). Sums of
+   powers can be formed in steps. So the least cost of a plan for two situations one after the other
+   is the least cost of a plan for the first, if each of its outcomes costs what the best plan for
+   the second one then costs. This gives the demands of `WeightRule`. For `p = 1` the rule is that
+   of `leastPossible`: if no way to draw a plan has at most the given weights, a plane separates two
+   convex sets, and its slopes are costs for which every plan costs too much. With `n` outcomes,
+   going from `p` to a greater `p'` changes the admissible weights by at most the factor
+   `n^(1/p − 1/p')`, and the rule of `mostPossible` differs from that for `p` by at most the factor
+   `n^(1/p)`. So the power is continuous in `p` and comes as near to `mostPossible` as one likes,
+   and each value between is taken.
+5. *A metric outside this family* (`OnlyPossibleMixed.lean`, `OnlyPossibleOther.lean`). If a rule
+   for the weights meets the demands, then so does the rule of the means of weights with admissible
+   powers (`WeightRule.mixed`). Take three outcomes and three plans, each of which avoids another
+   outcome. For equal volumes the new metric with `q = 3/2` is above `leastPossible`. Now let the
+   third outcome have a small volume, so that its weight hardly matters. Then the least sum is the
+   smallest if the other two have the weight 1/2. The first family with `p > 1` then allows a weight
+   below 1 on the third, but the new rule asks for the full weight 1. So there the new metric is
+   below all of them.
 
 **Menus alone, with any scale: only the capacities of all orders** (`AllOrders.lean`,
 `AllOrdersBasics.lean` in `Trial/GoalFree/`). A free choice among `n` sure outcomes has `log₂ n`
@@ -1234,8 +1267,9 @@ strictly increasing function of the measure, and the fifth one also with the uni
 
 ## 18. Open
 
-* How many metrics lie between `leastPossible` and `mostPossible`, for a given order `β < 0` and a
-  given `r ≥ 0` (Section 9). All other metrics that meet the five axioms and `AxiomSeenLot` are
+* All metrics between `leastPossible` and `mostPossible`, for a given order `β < 0` and a given
+  `r ≥ 0` (Section 9). Two families of them are known, but no list of all, and no further axiom on
+  this list that leaves only one. All other metrics that meet the five axioms and `AxiomSeenLot` are
   known (`everyOrder_iff`).
 * A goal in `RevealingGoals/` is a set of courses, and its capability is discounted up to the
   moment at which the goal is certain. The published note counts paths of waypoints in several

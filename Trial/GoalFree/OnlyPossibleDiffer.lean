@@ -88,6 +88,20 @@ theorem weightSum_threeWays (ρ s : ℝ) (b : Fin 3 → ℝ) :
     show (1 : ℝ) * 2 ^ (ρ * (s * 0)) * b y ^ (1 + ρ) = _
     simp
 
+/-- the weight 1/2 on each of the three outcomes is admissible for `BlockWeights`: no plan is sure
+to avoid a set of two outcomes, but some plan is sure to avoid a single one.
+
+The result is the property. -/
+theorem half_threeWays : BlockWeights threeWays fun _ => 1 / 2 := by
+  refine ⟨fun _ => by norm_num, fun C hC => ?_⟩
+  obtain ⟨y, hy, -⟩ := hC (0 : Fin 3)
+  obtain ⟨z, hz, hz'⟩ := hC y
+  have yz : z ≠ y := fun e => hz' (ite_eq_left e)
+  have h2 : 2 ≤ C.card := Finset.one_lt_card.2 ⟨z, hz, y, hy, yz⟩
+  have h3 : (2 : ℝ) ≤ C.card := by exact_mod_cast h2
+  rw [Finset.sum_const, nsmul_eq_mul]
+  linarith
+
 /-- with `BlockWeights` the loss is at most `3 (1/2)^(1 + ρ)`.
 
 * `ρ`: minus the order of the mean after a seen lot
@@ -96,16 +110,7 @@ theorem weightSum_threeWays (ρ s : ℝ) (b : Fin 3 → ℝ) :
 The result is the inequality. -/
 theorem block_threeWays (ρ s : ℝ) :
     weightLoss BlockWeights ρ s threeWays ≤ 3 * (1 / 2) ^ (1 + ρ) := by
-  have h : BlockWeights threeWays fun _ => 1 / 2 := by
-    refine ⟨fun _ => by norm_num, fun C hC => ?_⟩
-    obtain ⟨y, hy, -⟩ := hC (0 : Fin 3)
-    obtain ⟨z, hz, hz'⟩ := hC y
-    have yz : z ≠ y := fun e => hz' (ite_eq_left e)
-    have h2 : 2 ≤ C.card := Finset.one_lt_card.2 ⟨z, hz, y, hy, yz⟩
-    have h3 : (2 : ℝ) ≤ C.card := by exact_mod_cast h2
-    rw [Finset.sum_const, nsmul_eq_mul]
-    linarith
-  refine (blockWeights_rule.loss_le ok_threeWays h).trans
+  refine (blockWeights_rule.loss_le ok_threeWays half_threeWays).trans
     (le_of_eq ((weightSum_threeWays ρ s _).trans ?_))
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   norm_num

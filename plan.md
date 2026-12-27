@@ -4975,8 +4975,9 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   the mean and each admissible pair of the two other numbers, orders below 0 among them
   (`everyOrder_iff`, `Trial/GoalFree/EveryOrderIff.lean`); where only counts which outcomes are
   possible, every such metric lies between a least and a greatest one with the same two numbers
-  (`onlyPossible_range`, `Trial/GoalFree/OnlyPossibleIff.lean`). For prospects the family between
-  the two has a list of its own, for exactly one choice of its three numbers
+  (`onlyPossible_range`, `Trial/GoalFree/OnlyPossibleIff.lean`), and in each situation all values
+  between them are taken (`onlyPossible_values`, `OnlyPossibleValues.lean`). For prospects the
+  family between the two has a list of its own, for exactly one choice of its three numbers
   (`prospectOptionAxioms_existsUnique`, `ProspectsFamilyIff.lean`); its axiom on seen lots follows
   from the other five
   (`noLotAxioms_iff`, `NoLotsFamily.lean`). If neither volumes nor delays matter and a free choice

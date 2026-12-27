@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 01:27 UTC)
+## Resume here (27 December 2026, 01:37 UTC)
 
-- **State.** `main` is at merge batch 85 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 86 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -26,19 +26,11 @@ step, is in `HISTORY.md`.
   done (all committed and pushed, paper built, pushed and sent, private copies, this file). Ruling
   123 (26 December) holds: only decisions that cannot be undone go to the user. The private site
   "What the definitions say" is that of batch 80.
-- **Next, in this order.** (1) Merge batch 86, in work in the main checkout, not yet committed
-  (copies in the private folder `drafts/task-orders/lean/`): `Trial/GoalFree/OnlyPossibleCosts.lean`
-  and `OnlyPossibleValues.lean` (proved, with explanations): a family of metrics `betweenPossible
-  r`, `r ≥ 1`, from `leastPossible` to `mostPossible`, and in each situation the powers of all
-  metrics of this kind are exactly the numbers between the two (`onlyPossible_values`).
-  `OnlyPossibleMixed.lean`: from each rule for the weights and each `q ≥ 1` a further one (weights
-  that are at least a mean of weights whose powers of order `q` are admissible); with `BlockWeights`
-  this gives a second family, and it is not contained in the first (by hand; the example is
-  `threeWays` with a small volume of one outcome). Then `notes/goal-free.md` Sections 9, 16, 18,
-  registers. (2) The paper draft (private folder `drafts/paper-power/`): the theorem of batch 85 is
-  pushed; add batch 86, send the PDF. (3) The private site "What the definitions say" for the
-  batches 81 to 86. (4) The open points of `notes/proposed-rule.md`, Section 10, and of
-  `notes/weighted-metric.md`, Section 8.
+- **Next, in this order.** (1) The generated files after batch 86. (2) The paper draft (private
+  folder `drafts/paper-power/`): the results of batch 86 after the theorem on the metrics for which
+  only counts what is possible, open problem, new claims, index of formal statements; build, push,
+  send the PDF. (3) The private site "What the definitions say" for the batches 81 to 86. (4) The
+  open points of `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -68,7 +60,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 85 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 86 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -203,6 +195,17 @@ step, is in `HISTORY.md`.
   `powerOfOrder` with three numbers, or lies between these two (`optionMetrics_cases`). Open: how
   many metrics lie strictly between them. New files `Trial/GoalFree/OnlyPossible*.lean` (seven);
   `PartialReads` in `LowPowerUnused.lean`. `notes/goal-free.md`, Sections 9, 16 and 18.
+- **Merge batch 86 (27 December, GATE-OK at 01:37 UTC): between the least and the greatest metric
+  for which only counts what is possible all values are taken.** For each order `β < 0` and each
+  rate there is a family of such metrics, `betweenPossible p` with `p ≥ 1`, that starts with
+  `leastPossible` and tends to `mostPossible`; so in each situation the powers of all metrics of
+  this kind are exactly the numbers between the two bounds (`onlyPossible_values`,
+  `Trial/GoalFree/OnlyPossibleValues.lean`), and there are infinitely many of these metrics
+  (`onlyPossible_infinite`). The family does not contain all of them: `mixedPossible (3/2)` is
+  another one, and the metrics of this kind are not ordered (`onlyPossible_others`,
+  `onlyPossible_incomparable`, `OnlyPossibleOther.lean`). New files: `OnlyPossibleCosts`,
+  `OnlyPossibleValues`, `OnlyPossibleMixed`, `OnlyPossibleOther`. Notes: `notes/goal-free.md`,
+  Sections 9, 16 and 18. Open: a list of all these metrics, and an axiom that singles one out.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 
