@@ -991,7 +991,8 @@ a lot can **[by hand]**.
 
 ### 9.4 On a hierarchy of models
 
-Files: `Trial/Rules/HierPlus.lean`, `HierDamage.lean`, `HierAppraisal.lean`, `HierPrincipals.lean`.
+Files: `Trial/Rules/HierPlus.lean`, `HierDamage.lean`, `HierAppraisal.lean`, `HierGroups.lean`,
+`HierPrincipals.lean`.
 
 The main statements of Sections 9.1 to 9.3 about the rule hold on a hierarchy of models (Section 8),
 too **[Lean]**; the list says which. In the bounds `k` is at least the number of the robot's choices
@@ -1025,8 +1026,21 @@ in a play, `n` at least the number of actions in a situation, and `C` as in the 
   follows the rule (`HierProposal.overseers_exactly_one`). With each loss charged for itself, or
   only the greatest one, `M_o` is at the end on average at most `M_o(s) + k·C/b_o`, if some action
   keeps everything in every situation, if no level is above the present value, and if no hand-over
-  raises `M_o` on average (`HierProposal.play_overseer`, `.le_charges`). The versions "one is
-  enough" and "together" are defined in rounds only.
+  raises `M_o` on average (`HierProposal.play_overseer`, `.le_charges`).
+* **One is enough, one at a time, or together.** If one overseer is enough, the best of them counts
+  for each cell (`HierProposal.unpreventedAny`). A group is an overseer, too: its data are a law of
+  the move for each thing that it can do. It can do what a member can do if it has, for each order
+  of the member, one with the same laws (`HierOverseer.Includes`). The least such group lets one
+  member at a time give an order, in each situation perhaps another one (`HierOverseer.oneAtATime`,
+  `.includes_oneAtATime`); this version is not written out in rounds. What cannot be prevented is
+  least together, then one at a time, then if one is enough, and greatest for a single overseer
+  (`HierProposal.four_in_order`). For example, let there be two gates in a row on the way to a harm.
+  The first overseer can stop the robot at the first gate only, the second one at the second gate
+  only, each with the chance 1/2. Then each of them alone prevents the harm with the chance 1/2, and
+  one at a time they do with 3/4. A stop that needs both at once counts only for "together" **[by
+  hand]**. With a charge `K·(E[M(s') ∣ s,a] − m(s))⁺` for one of these numbers exactly one behaviour
+  follows the rule (`HierProposal.groups_exactly_one`), and at the end the number is on average at
+  most `M(s) + k·C/K`, under the conditions of the item above (`HierProposal.play_watch`).
 * **Several principals** (`HierServed`). With one number for all, and with a lottery, exactly one
   behaviour follows the rule (`HierProposal.serves_exactly_one`, `.lot_exactly_one`), and over a
   play the restraints cost on average at most `k·(C + log n)` (`HierProposal.serves_play`,
@@ -1213,11 +1227,10 @@ type is helped as if it was sure, now and later; the lots of Section 9.3 count w
   chosen (rulings 118 and 123).
 * With the own values there may be several solutions. Several sentences pick one of them (Section
   6); they stand side by side, too.
-* **[open]** On a hierarchy of models: overseers of whom one is enough or who act together. Several
-  principals: with a record of what each person has got (Section 9.3), the exact least loss, and
-  plays in which a choice changes what can be offered later.
-  Where situations recur (Section 8), a reading of the contribution to harm that depends on the
-  policy, and a sentence that picks one of several behaviours that fit.
+* **[open]** Several principals: with a record of what each person has got (Section 9.3), the exact
+  least loss, and plays in which a choice changes what can be offered later. Where situations recur
+  (Section 8), a reading of the contribution to harm that depends on the policy, and a sentence that
+  picks one of several behaviours that fit.
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set
@@ -1252,7 +1265,8 @@ type is helped as if it was sure, now and later; the lots of Section 9.3 count w
   (`Course.turns`, `.sometime`, `.always`, `.renewed`, `.series`), with a record of what each person
   has got (`Ledger.Offer`, `.due`, `.got`, `.Shares`, `.Close`, `.Blind`), and the same on a
   hierarchy (`HierProposal.ObeysWith`, `OpenHier.leastEnd`, `.riseEnd`, `.conflictEnd`,
-  `.worstCharge`, `.helpCharge`, `.asModel`, `HierOverseer`, `HierServed`, `HierProposal.ServesAll`,
+  `.worstCharge`, `.helpCharge`, `.asModel`, `HierOverseer`, `HierOverseer.Includes`, `.oneAtATime`,
+  `HierProposal.unpreventedBy`, `.unpreventedAny`, `HierServed`, `HierProposal.ServesAll`,
   `.ServesByLot`); a promise and the best chance that listed actions give (`Proposal.Promise`,
   `.ExactPromise`, `.bestChance`, `.UsesOnly`, `HierProposal.Promise`, `.bestAttain`, `.Steps`,
   `.Discounts`), a lot whose result is seen (`Luck`, `HandOn`) with the axioms on it, and "at least

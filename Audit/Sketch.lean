@@ -704,6 +704,7 @@ import Trial.Rules.EndlessRuleThree
 import Trial.Rules.HierAppraisal
 import Trial.Rules.HierDamage
 import Trial.Rules.HierExample
+import Trial.Rules.HierGroups
 import Trial.Rules.HierPlayExample
 import Trial.Rules.HierPlus
 import Trial.Rules.HierPrincipals

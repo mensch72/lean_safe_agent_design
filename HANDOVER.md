@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 08:14 UTC)
+## Resume here (27 December 2026, 08:24 UTC)
 
-- **State.** `main` is at merge batch 97 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 98 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -17,17 +17,16 @@ step, is in `HISTORY.md`.
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
 - **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
-  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 91 % at 08:08 UTC,
+  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 91 % at 08:18 UTC,
   27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
   closing order is done.
-- **Next, in this order.** (1) The generated files after batch 97, and its results in the paper
-  draft (private folder `drafts/paper-power/`, in step with batch 96; one sentence after the
-  proposition on several harms and one row of `claims.md`). (2) Open points: on a hierarchy,
-  overseers of whom one is enough or who act together (`notes/proposed-rule.md`, Section 10); the
-  least factor for `η < 1` (`notes/weighted-metric.md`, Section 8); what a record can promise if a
-  choice changes later offers. (3) The reference site after some more batches. (4) Closing order at
-  95 % of the weekly limit: all committed and pushed, paper built and sent, private copies made,
-  this file true.
+- **Next, in this order.** (1) The generated files after batch 98, and its results in the paper
+  draft (private folder `drafts/paper-power/`, in step with batch 97; the paragraph on several
+  overseers and the remarks on hierarchies after the proposition on several persons, one row of
+  `claims.md`). (2) Open points: the least factor for `η < 1` (`notes/weighted-metric.md`, Section
+  8); what a record can promise if a choice changes later offers (`notes/proposed-rule.md`, Section
+  10). (3) The reference site after some more batches. (4) Closing order at 95 % of the weekly
+  limit: all committed and pushed, paper built and sent, private copies made, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -57,7 +56,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 97 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 98 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -369,6 +368,18 @@ step, is in `HISTORY.md`.
   (`HierProposal.worst_several_exactly_one`, `.play_worstCharge`). File:
   `Trial/Rules/HierAppraisal.lean`. Texts: `notes/proposed-rule.md`, Sections 9.4 and 10. Still open
   on hierarchies: overseers of whom one is enough or who act together.
+- **Merge batch 98 (27 December, GATE-OK at 08:24 UTC): several overseers on a hierarchy of models
+  of whom one is enough, who act one at a time, or together.** So far these ways to read several
+  overseers were defined in rounds only. On a hierarchy a group is an overseer, too, with a law of
+  the move for each thing that it can do; it can do what a member can do if it has, for each order
+  of the member, one with the same laws (`HierOverseer.Includes`). The least such group lets one
+  member at a time give an order (`HierOverseer.oneAtATime`, `.includes_oneAtATime`), a version that
+  lies between the two. What cannot be prevented is least together, then one at a time, then if one
+  is enough, and greatest for a single overseer (`HierProposal.four_in_order`). With a charge for
+  each of these numbers exactly one behaviour follows the rule, and over a play the number rises on
+  average by at most the budget of the choices (`HierProposal.groups_exactly_one`, `.play_watch`).
+  File: `Trial/Rules/HierGroups.lean`. Texts: `notes/proposed-rule.md`, Sections 9.4 and 10. With
+  this, nothing of Section 9 is left that holds in rounds only.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 
