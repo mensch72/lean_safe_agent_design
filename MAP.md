@@ -3,7 +3,7 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 932 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 935 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 55 topics. The mark in front of a module:
 
@@ -11,10 +11,10 @@ The modules stand under 55 topics. The mark in front of a module:
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
   * **version**, 298: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
-  * **link**, 92: compares two metrics, two layers, or a notion of this project with one from the literature
+  * **link**, 93: compares two metrics, two layers, or a notion of this project with one from the literature
   * **verdicts**, 153: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 119: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
-  * **example**, 95: worked numbers, or a test that a definition can be computed
+  * **example**, 97: worked numbers, or a test that a definition can be computed
   * **tools**, 173: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
@@ -26,7 +26,7 @@ The modules stand under 55 topics. The mark in front of a module:
 | [One model out of a hierarchy, and its count](#one-model-out-of-a-hierarchy-and-its-count) | How is the metric computed from a hierarchy of models that refine each other? |  | 15 | 6 |
 | [Axioms on the count of one person](#axioms-on-the-count-of-one-person) | Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints? |  | 15 | 33 |
 | [Axioms on the power of all and on long-term power](#axioms-on-the-power-of-all-and-on-long-term-power) | Which axioms force the aggregate over people with their numbers, and the discounted sum over time? |  | 14 | 27 |
-| [One list of axioms for the whole metric](#one-list-of-axioms-for-the-whole-metric) | Do the axioms leave exactly the metric of the note, with exactly one choice of its six numbers? | 1 | 6 | 7 |
+| [One list of axioms for the whole metric](#one-list-of-axioms-for-the-whole-metric) | Do the axioms leave exactly the metric of the note, with exactly one choice of its six numbers? | 1 | 6 | 8 |
 | [Plays that may never end](#plays-that-may-never-end) | What is the metric where situations can recur? | 1 | 8 | 7 |
 | [Models that are uncertain among several](#models-that-are-uncertain-among-several) | What is the metric if it is not known which of several models holds? |  |  | 7 |
 | [What a person can reach while others act, too](#what-a-person-can-reach-while-others-act-too) | Which chance of a goal counts if it also depends on what the other people and the robot do? |  | 3 | 11 |
@@ -35,7 +35,7 @@ The modules stand under 55 topics. The mark in front of a module:
 | **Power without goals** | | | | |
 | [One choice with finitely many outcomes](#one-choice-with-finitely-many-outcomes) | Which axioms that name no goal leave exactly the individual power of the note? | 1 | 15 | 9 |
 | [Klyubin's empowerment and its regularised version](#klyubins-empowerment-and-its-regularised-version) | Which axioms hold exactly for a channel capacity, and how does it compare with individual power? | 3 | 23 | 12 |
-| [The family between the two metrics](#the-family-between-the-two-metrics) | What lies between the regularised version and individual power, and which list of axioms holds for all of it? | 1 | 17 | 31 |
+| [The family between the two metrics](#the-family-between-the-two-metrics) | What lies between the regularised version and individual power, and which list of axioms holds for all of it? | 1 | 17 | 32 |
 | [Several rounds, and how well a goal can be read from behaviour](#several-rounds-and-how-well-a-goal-can-be-read-from-behaviour) | How do the metrics of a whole play compare with the predictability of a goal? | 1 | 4 | 7 |
 | [Random times, plans that may fail, any number of plans](#random-times-plans-that-may-fail-any-number-of-plans) | Do the characterisations hold where outcomes come at random times or not at all? |  | 11 | 31 |
 | [Any set of outcomes](#any-set-of-outcomes) | What remains if the outcomes form any measurable space? |  |  | 14 |
@@ -48,7 +48,7 @@ The modules stand under 55 topics. The mark in front of a module:
 | [Families of rules, from axioms](#families-of-rules-from-axioms) | Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability? | 1 | 16 | 16 |
 | [What long-term power is compared with](#what-long-term-power-is-compared-with) | A decline from which level: the present one, the one at the start, the greatest that some action leaves? |  | 16 | 37 |
 | [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 38 |
-| [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 41 |
+| [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 42 |
 | [A principal whose wishes are uncertain](#a-principal-whose-wishes-are-uncertain) | The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do? |  |  | 6 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
 | [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 17 |
@@ -263,7 +263,7 @@ Do the axioms leave exactly the metric of the note, with exactly one choice of i
 * **Main theorem** [`timeMetricAxioms_iff_unique`](SafeAgents/Power/RandMetricSure.lean#L305): The characterisation with exactly one choice of the numbers: a power metric on hierarchies with random durations meets the axioms if and only if there is exactly one choice of the six numbers, with the signs of `Numbers.Ok`, for which it has the values of the note's metric.
 * [`WholeMetric.metricAxioms_iff`](SafeAgents/Power/WholeMetricIff.lean#L572): One list of axioms characterises the complete weighted metric (main theorem).
 * [`timeMetric_sure`](SafeAgents/Power/RandMetricSure.lean#L267): On sure durations the metric for random durations is the metric for numbers.
-* **Read first**: `RandMetric` states the list for durations with any law, `RandMetricSure` has the theorem. `WholeMetric…` is the list for sure durations, a special case of the metric (`timeMetric_sure`); there each of the 31 axioms is shown to be needed (`WholeMetricIndep`).
+* **Read first**: `RandMetric` states the list for durations with any law, `RandMetricSure` has the theorem. `WholeMetric…` is the list for sure durations, a special case of the metric (`timeMetric_sure`); there each of the 31 axioms is shown to be needed (`WholeMetricIndep`). `RemarksLevels` has small facts about the formulas: units, limits, numbers.
 * Notes: [`weighted-metric`](notes/weighted-metric.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -283,6 +283,7 @@ Do the axioms leave exactly the metric of the note, with exactly one choice of i
 | link | [`Power/WholeMetricRound`](Trial/Power/WholeMetricRound.lean) | The complete weighted metric on models of the Round domain (also compares the recursion of long-term power with that of the EMPO paper) |
 | needed | [`Power/WholeMetricIndep`](Trial/Power/WholeMetricIndep.lean) | Each axiom on the complete weighted metric is independent of all the others (final theorem on the independence of the 31 axioms; waits with finitely many values) |
 | needed | [`Power/WholeMetricRival`](Trial/Power/WholeMetricRival.lean) | Power metrics that break exactly one axiom on the count (the examples on the count, for WholeMetricIndep) |
+| example | [`Power/RemarksLevels`](Trial/Power/RemarksLevels.lean) | Small facts about the closed formulas (numbers of examples, limits and changes of units for the closed formulas) |
 | tools | [`Power/WholeMetricClauses`](Trial/Power/WholeMetricClauses.lean) | The list of axioms on the complete weighted metric, clause by clause (gives a name to each of the 31 axioms, for the independence proofs) |
 
 ### Plays that may never end
@@ -613,7 +614,7 @@ What lies between the regularised version and individual power, and which list o
 * [`GoalFree.optionMetrics_cases`](Trial/GoalFree/OnlyPossibleIff.lean#L155): all metrics that meet the axioms on options and take some mean after a seen lot.
 * [`GoalFree.coinAtLeast_family_iff`](Trial/GoalFree/VersionsCoinAtLeast.lean#L345): the list of the family together with this version of the coin axiom: it holds exactly for the metrics of the family with `β < 1`.
 * [`GoalFree.mixPower_meets`](Trial/GoalFree/VersionsMix.lean#L44): the mix keeps the axioms that ask for one inequality or for a sum.
-* **Read first**: `Between` (the metrics), `Family` (one list for all orders `β`). `Mean…` and `Order…` are lemmas on means of an order. `EveryOrder…`: one list for all orders up to 1, orders below 0 among them; `LowPower…` has the metrics of these orders and the proof that there are no others. `OnlyPossible…`: the case that this list leaves out, where only counts which outcomes are possible. `VersionsCoinAtLeast`: a coin costs at least the unit; `VersionsMix`: mixtures of the two ends.
+* **Read first**: `Between` (the metrics), `Family` (one list for all orders `β`), `HitOrMiss` (an example with numbers). `Mean…` and `Order…` are lemmas on means of an order. `EveryOrder…`: one list for all orders up to 1, orders below 0 among them; `LowPower…` has the metrics of these orders and the proof that there are no others. `OnlyPossible…`: the case that this list leaves out, where only counts which outcomes are possible. `VersionsCoinAtLeast`: a coin costs at least the unit; `VersionsMix`: mixtures of the two ends.
 * Notes: [`goal-free`](notes/goal-free.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -652,6 +653,7 @@ What lies between the regularised version and individual power, and which list o
 | verdicts | [`GoalFree/LotStrict`](Trial/GoalFree/LotStrict.lean) | When a lot is drawn, power falls on average (strict version of a verdict in GoalFree/Family: when exactly the average falls) |
 | verdicts | [`GoalFree/LowPowerLots`](Trial/GoalFree/LowPowerLots.lean) | Metrics of an order below 0: a lot that is seen raises power on average (for orders below 0 a lot that is seen raises power on average) |
 | verdicts | [`GoalFree/OrderLoss`](Trial/GoalFree/OrderLoss.lean) | Means of any order: which order, and what a lot costs (a metric takes the mean of one order only; for orders but 0 and 1 the cost of a lot varies) |
+| example | [`GoalFree/HitOrMiss`](Trial/GoalFree/HitOrMiss.lean) | Many plans that mostly fail: one example for all the metrics without goals (1024 plans that mostly fail: the values of all metrics of the family follow from the axioms) |
 | example | [`GoalFree/OnlyPossibleDiffer`](Trial/GoalFree/OnlyPossibleDiffer.lean) | Metrics for which only counts what is possible: the two metrics differ (three plans and three outcomes where two metrics with the same powers of sure outcomes differ) |
 | tools | [`GoalFree/EveryOrder`](Trial/GoalFree/EveryOrder.lean) | Metrics for which only what is possible counts (for EveryOrderIff: metrics for which only what is possible counts) |
 | tools | [`GoalFree/LowPowerAbove`](Trial/GoalFree/LowPowerAbove.lean) | A mean of negative order after a seen lot: power is at most that of `lowPower` (for LowPowerUnique: not more power) |
@@ -1172,6 +1174,7 @@ What does the rule become with several harms, principals or overseers, and what 
 | version | [`Rules/PrincipalsWorst`](Trial/Rules/PrincipalsWorst.lean) | Several principals at one choice: the worst off first |
 | link | [`Rules/AppraisalPeople`](Trial/Rules/AppraisalPeople.lean) | What the worst and the best case promise, whatever the humans do (what the worst and the best case say about what the humans can bring about) |
 | link | [`Rules/AppraisalVersions`](Trial/Rules/AppraisalVersions.lean) | Several harms by the mean, the worst and the best case (the mean, the worst and the best case; when the two ways of charging agree) |
+| link | [`Rules/PrincipalsTurnsAll`](Trial/Rules/PrincipalsTurnsAll.lean) | A list drawn before the play, or a next person drawn after each choice: the same rules (a list of persons drawn before the play, or the next person drawn after each choice: the same rules) |
 | verdicts | [`Rules/LedgerAheadLimits`](Trial/Rules/LedgerAheadLimits.lean) | When a share of the whole play can be promised, and when not (when a share of the whole play can be promised: neither condition can be left out) |
 | verdicts | [`Rules/LedgerLimits`](Trial/Rules/LedgerLimits.lean) | Without a lot somebody can lack an amount of the order `√n` (without a lot the loss has to grow like the square root of the number of choices) |
 | verdicts | [`Rules/LedgerMany`](Trial/Rules/LedgerMany.lean) | With many persons somebody can lack an amount of the order `√(n log N)` (with N persons the loss has to grow like the square root of n log N) |
