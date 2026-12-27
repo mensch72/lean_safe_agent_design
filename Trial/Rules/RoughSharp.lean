@@ -6,8 +6,9 @@ import Trial.Rules.RoughRule
 A model is only roughly right, and the robot follows the soft rule `2^{β Q}` with the values of this
 model. How far off are the levels of the metric? `near_rule` in `RoughRule.lean` has a bound that
 grows by the factor `1 + 2β(1 + 1/η)` with every move. This file replaces the factor by `1 + 2β
-max(1, 1/η)` (`near_rule_sharp`). For `η ≥ 1` this is `1 + 2β`, and `RoughGrowsFactor.lean` shows
-that no smaller factor will do.
+max(1, 1/η)` (`near_rule_sharp`). No smaller factor will do: `RoughGrowsFactor.lean`
+shows it for `η ≥ 1`, where this is `1 + 2β`, and `RoughGrowsLevel.lean` for `η ≤ 1`, where it is
+`1 + 2β/η`. The bound for the power can be lowered for `η < 1` (`RoughGrowsLeast.lean`).
 
 ## The idea
 

@@ -857,6 +857,8 @@ Trial/Rules/ReferenceStartExist	version		for both versions of ReferenceStart
 Trial/Rules/ReferenceStartVerdicts	verdicts		(K2) to (K5) fail on whole models
 Trial/Rules/RoughGrows	tools		limits for the example in which errors have to grow
 Trial/Rules/RoughGrowsFactor	verdicts		with the soft rule the error has to grow by a factor with every move; the least bounds
+Trial/Rules/RoughGrowsLeast	verdicts		the least bounds for the errors of power and long-term level, for all exponents
+Trial/Rules/RoughGrowsLevel	verdicts		for a small exponent of the long-term level its errors can grow faster than by 1 + 2β
 Trial/Rules/RoughGrowsRule	example		the metric and the soft rule in this example
 Trial/Rules/RoughGrowsWorld	example		a robot that can help a person or turn away
 Trial/Rules/RoughHier	tools		two hierarchies whose chances are nearly the same: the error of each part of the metric

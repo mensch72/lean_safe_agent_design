@@ -976,8 +976,8 @@ the rule that the robot really follows.
 A robot computes the metric from its models, and no model is quite right. This section says how far
 off the metric and the behaviour are then. All statements are **[Lean]**
 (`Trial/Power/RoughNumbers.lean`, `RoughShift.lean`; `Trial/Rules/RoughHier.lean`, `RoughRule.lean`,
-`RoughSharp.lean`, `RoughGrowsFactor.lean`) but where it says "by hand". Models that are cut or
-discretised are in `notes/error-bounds.md`.
+`RoughSharp.lean`, `RoughGrowsFactor.lean`, `RoughGrowsLevel.lean`, `RoughGrowsLeast.lean`) but
+where it says "by hand". Models that are cut or discretised are in `notes/error-bounds.md`.
 
 **Two kinds of errors.** Either the chances are wrong by a small factor: two numbers are *right up
 to the factor* `2^ε` if neither is more than `2^ε` times the other (`Upto`). Or some chance is in
@@ -1012,21 +1012,41 @@ of this bound (`near_rule_sharp`). A simpler estimate has the factor `1 + 2β(1 
 (`rule_tendsto`). A robot that always takes the action of the greatest value has no such bound (by
 hand): where two actions are worth the same, the smallest error decides between them.
 
-**This factor cannot be avoided.** Let all chances be right, and only the values at the edge a
-little wrong (`ε = 0`). For every number `B` below `(1 + 2β)^n ε₀` there are two hierarchies like
-this in which `P` differs by more than `B` bits with `n` moves left, and so does `L`. They have one
-person, one model and two actions of the robot (`error_grows`). So for `η ≥ 1` the least bounds are
-exactly `(1 + 2β)^n ε₀` (`bound_iff`). For `β = 1/2`, for example, the error can double with every
-move, while it does not grow at all if the behaviour is fixed. For `η < 1` the least factor lies
-between `1 + 2β` and `1 + 2β/η`.
+**This factor cannot be avoided.** Let all chances and times be right, and only the values at the
+edge a little wrong (`ε = 0`), and let `λ` be as above. Which bounds depend only on the numbers of
+the metric, on `ε₀` and on the number `n` of moves left? For all positive numbers of the metric the
+least ones are (`bounds_iff`)
 
-*The example.* In each place the robot can help the person on, or turn away, and then the play goes
-on at a mirrored place. Turning away is worth about `j` bits more in the long run, so the robot
-helps with a chance of about `2^(−βj)`. In bits, the power of the person is the power after help,
-less `β` times the difference between the two long-term levels, plus a constant. If the levels are
-wrong by `a` bits after help and by `−a` bits after turning away, this difference is wrong by `2a`,
-and the power before the move by `(1 + 2β) a`. At the mirrored place the errors have the opposite
-signs, so the same happens again with every move. The factor holds in the limit of large `j`.
+* `λ^n ε₀` bits for `L`, and
+* `(1 + min(1, η) (λ^n − 1)) ε₀` bits for `P`.
+
+For every pair of numbers below these two there are two hierarchies in which both errors are
+greater, with one person, one model and two actions of the robot (`pace_grows`). For `η ≥ 1` both
+bounds are `(1 + 2β)^n ε₀` (`bound_iff`): for `β = 1/2`, for example, the errors can double with
+every move, while they do not grow at all if the behaviour is fixed. For `η < 1` the errors of `L`
+can grow faster, by the factor `1 + 2β/η`, and those of `P` stay smaller by about the factor `η`. If
+chances and times are a little wrong, too, there is a bound for `P` of the same kind (`near_power`);
+whether it is the least one is open.
+
+*The example for `η ≥ 1`* (`error_grows`). In each place the robot can help the person on, or turn
+away, and then the play goes on at a mirrored place. Turning away is worth about `j` bits more in
+the long run, so the robot helps with a chance of about `2^(−βj)`. In bits, the power of the person
+is the power after help, less `β` times the difference between the two long-term levels, plus a
+constant. If the levels are wrong by `a` bits after help and by `−a` bits after turning away, this
+difference is wrong by `2a`, and the power before the move by `(1 + 2β) a`. At the mirrored place
+the errors have the opposite signs, so the same happens again with every move. The factor holds in
+the limit of large `j`.
+
+*The example for `η ≤ 1`* (`errors_grow`) uses that the rule of the note leaves out how long a move
+takes. If the robot helps, the person can go to the next place at once, but does so only with the
+chance `2^(−j)`; else the play goes on at the mirrored place after a very long time. If the robot
+turns away, the play goes on after a very long time, too, and at the next place itself. So in the
+robot's rating of help the mirrored place counts, since this is what probably happens. In `L` only
+the next place counts, since what comes so late is discounted. Let the levels be wrong by `a` bits
+at the next place and by `−a` bits at the mirrored one. Then the chance of help is wrong by `−2βa`
+bits, `L` before the move by `a + (2β/η) a`, and `P` by `−2βa` in addition to what it is wrong by
+after the move. If all moves take equally long, this example does not work; the least factor is open
+then.
 
 **Chance in the wrong place.** Take the last choice of a play and one own action. The count is
 `V = 1 + ∑_y w_y^(1−ζ) q_y^ζ`, and the misplaced chance is `d = ∑_y |q_y − q'_y|`. Is the error of
@@ -1067,8 +1087,8 @@ Section 13.
 * What a person can reach while others act (Section 7.3): a robot that does not see what the other
   people do, with the least chance outside of the mean; whole plays of three sides or more;
   infinitely many options; plays that need not end.
-* A model that is only roughly right (Section 7.4): the least factor by which the errors grow with
-  every move for `η < 1`; errors in the volumes, the menus and the waypoints; a bound for misplaced
-  chance over a whole play in terms of what can be done afterwards.
+* A model that is only roughly right (Section 7.4): the least bounds if chances and times are wrong,
+  too, and, for `η < 1`, if all moves take equally long; errors in the volumes, the menus and the
+  waypoints; a bound for misplaced chance over a whole play in terms of what can be done afterwards.
 * The robot's rule is not part of the list (`notes/phase-b-decision-rules.md`,
   `notes/constrained-rules.md`).

@@ -8,7 +8,7 @@ import Trial.Rules.RoughSharp
 hierarchy are wrong by at most `ε₀` bits and all chances are right, the power in a situation with
 `n` moves left is wrong by at most `(1 + 2β max(1, 1/η))^n ε₀` bits, if the robot follows the soft
 rule in both hierarchies. This file shows that such a factor cannot be avoided, and that it is the
-least one for `η ≥ 1`.
+least one for `η ≥ 1`. The least bounds for all `η > 0` are in `RoughGrowsLeast.lean`.
 
 * `error_grows`: for every number `B` below `(1 + 2β)^n ε₀` there are two hierarchies like this in
   which the power differs by more than `B` bits. The same holds for the long-term level.
