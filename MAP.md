@@ -3,16 +3,16 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 911 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 914 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 55 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 292: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 294: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 92: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 140: which axioms a given metric or rule meets, without a characterisation
+  * **verdicts**, 141: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 118: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
   * **example**, 94: worked numbers, or a test that a definition can be computed
   * **tools**, 173: lemmas and constructions that other files use
@@ -48,7 +48,7 @@ The modules stand under 55 topics. The mark in front of a module:
 | [Families of rules, from axioms](#families-of-rules-from-axioms) | Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability? | 1 | 16 | 16 |
 | [What long-term power is compared with](#what-long-term-power-is-compared-with) | A decline from which level: the present one, the one at the start, the greatest that some action leaves? |  | 16 | 37 |
 | [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 38 |
-| [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 36 |
+| [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 39 |
 | [A principal whose wishes are uncertain](#a-principal-whose-wishes-are-uncertain) | The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do? |  |  | 6 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
 | [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 17 |
@@ -440,7 +440,7 @@ Who is counted if people are born or die, and does it matter which human lives w
 * [`Births.kindsNumbers_iff`](Trial/Power/BirthsKindsNumbersForm.lean#L251): Kinds of players and groups of the same numbers: weights and one divisor are all that is left open.
 * [`Births.HasKindDivisor.separable_iff`](Trial/Power/BirthsKindsNumbersLists.lean#L32): A further player changes no comparison of any two groups exactly if the divisor is constant.
 * [`Births.term_not_three`](Trial/Power/BirthsCriticalTimeLists.lean#L237): All three demands contradict each other, as they do for powers.
-* [`Births.value_lists`](Trial/Power/BirthsCriticalTimeValues.lean#L177): Which rules the demands on the values leave: each two leave exactly one, with the amount `k` of those who live at both moments, and all three contradict each other.
+* [`Births.value_lists`](Trial/Power/BirthsCriticalTimeValues.lean#L178): Which rules the demands on the values leave: each two leave exactly one, with the amount `k` of those who live at both moments, and all three contradict each other.
 * **Read first**: `BirthsMoment` (one moment), `BirthsNumbers` (what the axioms without births leave open), `BirthsNumbersTable`, `BirthsCritical`; `BirthsTime` (over time), `BirthsTimeHier` (on hierarchies); `BirthsKinds` (players of several kinds), `BirthsSeen…` (which rules over time the axioms leave, if a metric sees who lives now and there), `BirthsAny…` (the same for any metric of one moment, for example the mean), `BirthsWhole…` (for sums, if the metric may look at whole lives; `BirthsWholeTable` has the verdicts on eight rules); `Newborn` and `GeneralBirths` state further axioms on who is counted; `WeightedLives` for players that stand for several humans. `BirthsKindsNumbers…`: several kinds of players with a divisor; `BirthsCriticalTime…`: a critical level over time.
 * Notes: [`entities`](notes/entities.md), [`axiom-pool`](notes/axiom-pool.md).
 
@@ -1118,7 +1118,10 @@ What does the rule become with several harms, principals or overseers, and what 
 * [`Ledger.loss_needed`](Trial/Rules/LedgerLimits.lean#L471): without a lot, somebody can lack an amount of the order `√n` after `n` choices, whatever way to help the robot follows.
 * [`Ledger.leastFirst_iff`](Trial/Rules/LedgerEven.lean#L142): which ways keep the totals so close.
 * [`Ledger.not_close_and_shares`](Trial/Rules/LedgerEven.lean#L441): no way to help keeps the totals close and gives everybody a share.
-* **Read first**: `ProposalPlus` (further parts of the rule), `Damage`, `Appraisal` (the same if it is left open what the humans do), `Overseers`, `Principals` (one choice; `PrincipalsPlay…` for whole plays, `PrincipalsTurns…` for taking turns), `Ledger…` (help with a record of what each person has got); the hierarchy versions are in the next topic (`HierPlus`, `HierDamage`, `HierAppraisal`, `HierGroups`, `HierPrincipals`).
+* [`Constrained.Course.record_share`](Trial/Rules/LedgerAheadShare.lean#L203): What a record gives without a lot: at least `V_i − (1 − w i) Z_i − G √(2 K ln N)` for everybody.
+* [`Constrained.Course.record_for_lots`](Trial/Rules/LedgerAheadShare.lean#L65): A record can replace the lots: everybody gets at least what the lots give on average, less `G √(2 K ln N)`.
+* [`Constrained.Course.small_steps_no_share`](Trial/Rules/LedgerAheadLimits.lean#L413): Small steps are not enough for a share.
+* **Read first**: `ProposalPlus` (further parts of the rule), `Damage`, `Appraisal` (the same if it is left open what the humans do), `Overseers`, `Principals` (one choice; `PrincipalsPlay…` for whole plays, `PrincipalsTurns…` for taking turns), `Ledger…` (help with a record of what each person has got; `LedgerAhead…` for whole plays); the hierarchy versions are in the next topic (`HierPlus`, `HierDamage`, `HierAppraisal`, `HierGroups`, `HierPrincipals`).
 * Notes: [`proposed-rule`](notes/proposed-rule.md).
 
 | | in the trial, `Trial/` | what it holds |
@@ -1131,6 +1134,8 @@ What does the rule become with several harms, principals or overseers, and what 
 | version | [`Rules/DamageRule`](Trial/Rules/DamageRule.lean) | The proposed rule with several harms (bounds and exactly one behaviour, for both ways of charging in DamageSeveral) |
 | version | [`Rules/DamageSeveral`](Trial/Rules/DamageSeveral.lean) | Several harms: charged one by one, or together |
 | version | [`Rules/Ledger`](Trial/Rules/Ledger.lean) | Help that keeps a record of what each person has got (help for several persons with a record: shares of the mean of the lot in every play, without a lot) |
+| version | [`Rules/LedgerAhead`](Trial/Rules/LedgerAhead.lean) | A record in plays whose choices change what comes later (a record over whole plays whose choices change what comes later; Ledger has rows of choices) |
+| version | [`Rules/LedgerAheadShare`](Trial/Rules/LedgerAheadShare.lean) | Shares of what a person gets if the robot helps them alone, where choices change what comes later (shares of what a person would get alone, with new lots and with a record) |
 | version | [`Rules/LedgerEven`](Trial/Rules/LedgerEven.lean) | Totals that stay close, or shares: no way to help has both (who has got least first: totals that stay close; no way has both close totals and shares) |
 | version | [`Rules/LedgerSoft`](Trial/Rules/LedgerSoft.lean) | Help with a record and with probabilities (help with a record and with probabilities near those of the lot) |
 | version | [`Rules/Losses`](Trial/Rules/Losses.lean) | How the losses of several people are charged together (three charges side by side, each characterised by axioms) |
@@ -1146,6 +1151,7 @@ What does the rule become with several harms, principals or overseers, and what 
 | version | [`Rules/PrincipalsWorst`](Trial/Rules/PrincipalsWorst.lean) | Several principals at one choice: the worst off first |
 | link | [`Rules/AppraisalPeople`](Trial/Rules/AppraisalPeople.lean) | What the worst and the best case promise, whatever the humans do (what the worst and the best case say about what the humans can bring about) |
 | link | [`Rules/AppraisalVersions`](Trial/Rules/AppraisalVersions.lean) | Several harms by the mean, the worst and the best case (the mean, the worst and the best case; when the two ways of charging agree) |
+| verdicts | [`Rules/LedgerAheadLimits`](Trial/Rules/LedgerAheadLimits.lean) | When a share of the whole play can be promised, and when not (when a share of the whole play can be promised: neither condition can be left out) |
 | verdicts | [`Rules/LedgerLimits`](Trial/Rules/LedgerLimits.lean) | Without a lot somebody can lack an amount of the order `√n` (without a lot the loss has to grow like the square root of the number of choices) |
 | verdicts | [`Rules/PrincipalsPlayGain`](Trial/Rules/PrincipalsPlayGain.lean) | What a person gains by exaggerating, over a whole play (what a person gains by exaggerating over a whole play) |
 | verdicts | [`Rules/PrincipalsPlayShare`](Trial/Rules/PrincipalsPlayShare.lean) | Shares of a whole play, and ways to help that only look ahead (shares of a whole play exclude rules that only look ahead; a threat) |
@@ -2605,7 +2611,7 @@ Which known theorems on functional equations do the proofs use, and how do our f
 
 ## Same definition, two names
 
-94 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
+93 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
 
 | definition | the same as | why there are two |
 |---|---|---|
@@ -2614,7 +2620,6 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `AxiomL5S` (`SafeAgents/Power/Axioms/L`) | `AxiomP8S` (`SafeAgents/Power/Axioms/P`) | the same words for different types |
 | `AxiomL5a` (`SafeAgents/Power/Axioms/L`) | `AxiomP8o` (`SafeAgents/Power/Axioms/P`) | the same words for different types |
 | `Births.canon` (`Trial/Power/BirthsMeansForm`) | `Lives.merged` (`Trial/Power/WeightedLives`) | the same words for different types |
-| `Births.livingAt` (`Trial/Power/BirthsCriticalTimeValues`) | `Entity.aliveAt` (`Trial/Levels/EntityBirths`) |  |
 | `Births.scaled` (`Trial/Power/BirthsMeansScale`) | `Pool.scale` (`Trial/AxiomPool/AcrossHumans`) | the same words for different types |
 | `BldgExample.always` (`SafeAgents/Levels/Hierarchy`) | `MisspecExample.aim` (`SafeAgents/Analyst/MisspecEx`), `AdversaryEx.sure` (`Trial/Power/AdversaryPlayers`), `SeveralEx.person` (`Trial/Analyst/SeveralEx`), `CIRL.Talked.always` (`Trial/CIRL/VersionsWishes`), `OpenOthers.Bound.same` (`Trial/Levels/VersionsLeast`), `Mind.CostTime.PutOff.rule` (`Trial/Mind/VersionsCostTimeEx`) | data of examples |
 | `BldgExample.chi` (`SafeAgents/Levels/Hierarchy`) | `RevisionExample.chi` (`SafeAgents/Levels/Revision`) | data of examples |
@@ -2635,7 +2640,7 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `EventGameForm.pathLawFrom` (`SafeAgents/Core/Fin`) | `KernelForm.pathLawFrom` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `EventGameForm.weight` (`SafeAgents/Core/Fin`) | `KernelForm.weight` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `GoalFree.AxiomsShared` (`SafeAgents/GoalFree/Situations`) | `GoalFree.ProspectShared` (`SafeAgents/GoalFree/Prospects`) | one list for two classes of situations |
-| `GoalFree.echo` (`Trial/GoalFree/VersionsEndStateExamples`) | `Others.pennies` (`Trial/AxiomPool/OthersAtOnce`), `CIRL.TwoButtons.left` (`Trial/CIRL/VersionsBeliefTwo`), `Entity.Team.fixed` (`Trial/Levels/EntityTeamEx`), `EntryCount.Halves.rows` (`Trial/Levels/FamilyCount`), `Mind.Urn.bet` (`Trial/Mind/VersionsLawSet`) | data of examples |
+| `GoalFree.echo` (`Trial/GoalFree/VersionsEndStateExamples`) | `Others.pennies` (`Trial/AxiomPool/OthersAtOnce`), `CIRL.TwoButtons.left` (`Trial/CIRL/VersionsBeliefTwo`), `Constrained.Course.mine` (`Trial/Rules/LedgerAheadLimits`), `Entity.Team.fixed` (`Trial/Levels/EntityTeamEx`), `EntryCount.Halves.rows` (`Trial/Levels/FamilyCount`), `Mind.Urn.bet` (`Trial/Mind/VersionsLawSet`) | data of examples |
 | `GoalSet.par` (`SafeAgents/Models/Domains/Parallel/Product`) | `GoalSet.prod` (`SafeAgents/Models/Domains/Operations`) | the same words for different types |
 | `HierMetric.Same` (`SafeAgents/Power/WholeMetricNumbers`) | `HierMetricTop.Same` (`Trial/Power/WholeMetricTop`) | without and with the value `∞` |
 | `HierProposal.Unseen` (`Trial/Rules/OverseerPlans`) | `OpenHier.Hides` (`Trial/Rules/VersionsHiddenHier`), `Constrained.Proposal.Unseen` (`Trial/Rules/VersionsHidden`) | in rounds and on hierarchies |
@@ -2659,7 +2664,7 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `Pool.AxiomDeathLeastAny` (`SafeAgents/AxiomPool/OthersGoals`) | `Pool.AxiomLeastPower` (`Trial/AxiomPool/OptionsChance`) | one demand under two headings of the catalogue |
 | `Pool.Menu.Ok` (`SafeAgents/AxiomPool/Menus`) | `Entity.Team.Ok` (`Trial/Levels/EntityTeam`) | the same words for different types |
 | `Pool.soft` (`Trial/AxiomPool/RoundsBehaviour`) | `Constrained.Course.soft` (`Trial/Rules/PrincipalsPlay`) | the same words for different types |
-| `Pool.through` (`SafeAgents/AxiomPool/Volumes`) | `Others.ownMix` (`Trial/AxiomPool/OthersValue`), `Uncertain.seenChance` (`Trial/Power/UncertainLearning`) |  |
+| `Pool.through` (`SafeAgents/AxiomPool/Volumes`) | `Others.ownMix` (`Trial/AxiomPool/OthersValue`), `Uncertain.seenChance` (`Trial/Power/UncertainLearning`) | the same sum for the volumes behind a channel, for a lot of a person, and for a belief |
 | `PowerPolicy.cap` (`Trial/Examples/PowerPolicy`) | `PowerRound.cap` (`Trial/Examples/PowerRound`) | data of examples |
 | `PowerPolicy.capTab` (`Trial/Examples/PowerPolicy`) | `PowerRound.capTab` (`Trial/Examples/PowerRound`) | data of examples |
 | `RoundModel.IsChild` (`SafeAgents/Power/Axioms/CountTree`) | `RoundForm.Next` (`Trial/Power/Embedding`) | the same words for different types |
