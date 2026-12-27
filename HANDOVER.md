@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 00:23 UTC)
+## Resume here (27 December 2026, 00:35 UTC)
 
 - **State.** `main` is at merge batch 84 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -26,11 +26,12 @@ step, is in `HISTORY.md`.
   done (all committed and pushed, paper built, pushed and sent, private copies, this file). Ruling
   123 (26 December) holds: only decisions that cannot be undone go to the user. The private site
   "What the definitions say" is that of batch 80.
-- **Next, in this order.** (1) The generated files after batch 84. (2) The paper draft: the theorem
-  of batch 84, open problem 5, claims E54 and E65, the index of formal statements; build, push, send
-  the PDF. (3) The private site "What the definitions say" for the batches 81 to 84. (4) The metrics
-  for which only counts which outcomes are possible: two of them in Lean, if the weekly limit allows
-  it (by hand in the private folder `drafts/task-orders/`). (5) The open points of
+- **Next, in this order.** (1) The metrics for which only counts which outcomes are possible: two of
+  them in Lean. In work in the main checkout, not yet committed: `Trial/GoalFree/OnlyPossible.lean`
+  (general construction, all errors gone) and `Trial/GoalFree/OnlyPossibleTwo.lean` (the two
+  metrics, nearly done); then an example on which they differ, docstrings, `notes/goal-free.md`
+  Section 9, registers, merge batch 85, the paper draft. (2) Send the PDF of the paper draft. (3)
+  The private site "What the definitions say" for the batches 81 to 84. (4) The open points of
   `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
