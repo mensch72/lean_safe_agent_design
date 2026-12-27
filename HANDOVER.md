@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 03:21 UTC)
+## Resume here (27 December 2026, 03:35 UTC)
 
 - **State.** `main` is at merge batch 88 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -19,14 +19,20 @@ step, is in `HISTORY.md`.
 - **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
   the newest `rate_limit_event` of this session (field `seven_day.utilization`): 85 % at 02:57 UTC,
   27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
-  closing order below is done.
-- **Next, in this order.** (a) Several people to help over a whole play: ways to help that remember
-  what has been done, between one lot before the play and a new lot in every choice (Section 10 of
-  `notes/proposed-rule.md`): definitions, axioms, what each person is assured of, what a report can
-  gain. (b) The other open points of that section and of Section 8 of `notes/weighted-metric.md`.
-  (c) The private paper draft holds everything up to batch 88 (`drafts/paper-power/`, 107 pages);
-  the private page "What the definitions say" is brought to batch 88. (d) Closing order at 95 % of
-  the weekly limit: all committed and pushed, paper built and stored, this file true.
+  closing order below is done. Merge batch 89 is in work in the main checkout, not committed yet:
+  `Trial/Rules/Wishes.lean`, `WishesRules.lean`, `WishesSay.lean`, `WishesPlay.lean` (proofs done,
+  explanations missing), `WishesAsk.lean` (begun); copies in the private `drafts/task-orders/lean/`.
+- **Next, in this order.** (a) Batch 89: what the robot does if it is uncertain what its principal
+  wants. Versions: the mean of the utilities over the belief (`meanRule`), or a guess drawn by the
+  belief (`drawRule`). Proved so far: each of them by axioms (`mean_iff`, `draw_iff`,
+  `draw_iff_hint`), who can take over, a bound on a common scale (`mean_say_bounded`), and over a
+  whole play how near the mean comes to the best possible and what a hint can cost
+  (`Quest.mean_near_most`, `Quest.hint_loss_le`). To do: who sees a use in asking, an example of a
+  hint that hurts, explanations, a section of `notes/proposed-rule.md`, registers, merge, generated
+  files, paper (Section 11). (b) Ways to help several people that remember what has been done,
+  between the two lotteries (Section 10 of that note), and Section 8 of `notes/weighted-metric.md`.
+  (c) Closing order at 95 % of the weekly limit: all committed and pushed, paper built and stored,
+  this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
