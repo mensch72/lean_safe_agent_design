@@ -502,7 +502,7 @@ The model is the one in rounds of Section 3; Section 9.4 is about hierarchies of
 
 ### 9.1 Several harms
 
-Files: `Trial/Rules/Damage*.lean`, `Solo.lean`, `Appraisal*.lean`.
+Files: `Trial/Rules/Damage*.lean`, `Solo.lean`, `Appraisal*.lean`. The last part, on which axioms single out each way to look at the next move, is about one harm as well.
 
 The robot may be asked to avoid several harms. Harm `j` is a set of end states with a strength `β_j
 ≥ 0`. Let `V_j(s)` be the least probability of harm `j` that the robot can still reach. Two ways to
@@ -652,6 +652,32 @@ Suppose that at every state some action keeps everything. Then, whatever the hum
 
 The more is charged, the rarer is an action that keeps everything. In the dilemma there is none for
 the first and for the third way **[by hand]**.
+
+**What singles out each way to look ahead** (`Trial/Rules/AppraisalLaws.lean`,
+`AppraisalPossible.lean`, **[Lean]**). The numbers that are rated are damages, so "higher" means
+worse. *By sums*, for finitely many states:
+
+| axiom on the appraisal | what is left |
+|---|---|
+| the rating of every sum is the sum of the ratings | the mean under one law of the next state, for each state and action: one belief (`Appraisal.adds_iff`) |
+| a factor that is not negative can be taken out, and the rating of a sum is at most the sum of the ratings | the greatest mean over some set of laws: the worst of several beliefs (`.subAdds_iff`) |
+| the same with "at least" | the least mean over some set of laws: the best of several beliefs (`.superAdds_iff`) |
+
+The second line is well known for measures of risk (Artzner, Delbaen, Eber and Heath 1999), the
+third one for choice under uncertainty (Gilboa and Schmeidler 1989).
+
+*By possibilities.* Let there be a rating for every list of what the humans may do, and let it
+always lie between the least and the greatest mean that they can bring about. Then:
+
+* fewer possibilities of the humans are never rated higher if and only if the rating is the worst
+  case (`.worst_iff_fewer`);
+* fewer possibilities are never rated lower if and only if it is the best case (`.help_iff_more`);
+* the two exclude each other as soon as two possibilities have different means (`.fewer_exclusion`).
+
+So if the robot is never to be charged more for leaving the humans more possibilities, only the best
+case is left (`.help_more_charge`), which counts only what nobody can undo later (Section 5). And in
+the worst case the robot can promise the more, the fewer possibilities the humans have; in the best
+case it is the other way round (`.promise_fewer`).
 
 ### 9.2 Several overseers
 
@@ -1197,7 +1223,8 @@ type is helped as if it was sure, now and later; the lots of Section 9.3 count w
   for several harms (`Proposal.AddsUp`, `.LeastFree`, `.FreeFor`, `Harms`, `totalDamage`,
   `Proposal.chargeEach`, `.chargeAll`, `.conflictOf`, `.NoInfluence`), the same for every way to rate
   the next state (`Appraisal`, `.mean`, `.worst`, `.help`, `.least`, `.run`, `.AddsUp`, `Damages`,
-  `.charge`, `.each`, `.all`, `.both`, `.NewHarm`, `.Splits`, `Proposal.endIf`), the measures for several
+  `.charge`, `.each`, `.all`, `.both`, `.NewHarm`, `.Splits`, `Proposal.endIf`) and the axioms on
+  these ways (`Rating.Sound`, `Appraisal.Reading`, `.Between`, `.FewerLower`, `.FewerHigher`), the measures for several
   overseers (`Proposal.unpreventedBy`, `.unpreventedAny`, `.unpreventedTogether`, `.groupLaws`) and
   the axioms on the losses of several people (`SumsUp`, `Splits`, `OnlyGreatest`, `OneWay`,
   `SeesEach`), several principals (`sumRule`, `worstRule`, `lotteryRule`, `Served`,

@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 07:50 UTC)
+## Resume here (27 December 2026, 07:52 UTC)
 
-- **State.** `main` is at merge batch 95 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 96 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,20 +16,18 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session, on merge batch 96: which axioms single out the mean, the worst and
-  the best case as ways to look at the next move (`Trial/Rules/AppraisalLaws.lean`,
-  `AppraisalPossible.lean`; proved and explained in the main checkout, not yet merged). Three agents
-  compare the 98 newest claims of the paper draft with the Lean statements (reports in the private
-  folder `drafts/audit-14/` when they are done); their corrections are then applied to the paper
-  and, where needed, to the notes. The weekly limit is read from the newest `rate_limit_event` of
-  this session (field `seven_day.utilization`): 90 % at 07:49 UTC, 27 December; it resets on 30
-  December, 23:00 UTC. From 95 % on nothing new is begun; only the closing order is done.
-- **Next, in this order.** (1) Merge batch 96, with its results in the paper draft (private folder
-  `drafts/paper-power/`, in step with batch 95). (2) Apply the corrections of the three readers. (3)
-  Open points: several harms on a hierarchy of models (`notes/proposed-rule.md`, Section 10); the
-  least factor for `η < 1` (`notes/weighted-metric.md`, Section 8). (4) The reference site after
-  some more batches. (5) Closing order at 95 % of the weekly limit: all committed and pushed, paper
-  built and sent, private copies made, this file true.
+- **Running**: the main session. Three agents read the paper draft (see the next entry); no helper
+  session runs. The weekly limit is read from the newest `rate_limit_event` of this session (field
+  `seven_day.utilization`): 90 % at 07:49 UTC, 27 December; it resets on 30 December, 23:00 UTC.
+  From 95 % on nothing new is begun; only the closing order is done.
+- **Next, in this order.** (1) The generated files after batch 96, and its results in the paper
+  draft (private folder `drafts/paper-power/`, in step with batch 95). (2) Three agents compare the
+  98 newest claims of the paper draft with the Lean statements (reports in the private folder
+  `drafts/audit-14/` when they are done): apply their corrections to the paper and, where needed, to
+  the notes. (3) Open points: several harms on a hierarchy of models (`notes/proposed-rule.md`,
+  Section 10); the least factor for `η < 1` (`notes/weighted-metric.md`, Section 8). (4) The
+  reference site after some more batches. (5) Closing order at 95 % of the weekly limit: all
+  committed and pushed, paper built and sent, private copies made, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -59,7 +57,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 95 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 96 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -349,6 +347,16 @@ step, is in `HISTORY.md`.
   second means, and the charge one by one is 1 (`means_charges`); in the older dilemma it is the
   other way round. When the two ways agree: `.each_eq_all`. When every new harm can be charged while
   some action stays free: `.newHarm_free_iff`.
+- **Merge batch 96 (27 December, GATE-OK at 07:52 UTC): which axioms single out each way to look at
+  the next move.** The readings of the contribution to harm look at the next move by the mean over a
+  prediction, by the worst or by the best that the humans may do. So far they stood side by side;
+  now axioms tell them apart (`notes/proposed-rule.md`, end of Section 9.1).
+  `Trial/Rules/AppraisalLaws.lean`, `AppraisalPossible.lean`: if the rating of every sum is the sum
+  of the ratings, the rating is the mean under one belief (`Appraisal.adds_iff`); with "at most" it
+  is the worst of several beliefs, with "at least" the best (`.subAdds_iff`, `.superAdds_iff`; the
+  first is well known for measures of risk). For ratings that read what the humans may do: fewer
+  possibilities are never rated higher only in the worst case, and never lower only in the best case
+  (`.worst_iff_fewer`, `.help_iff_more`), and the two exclude each other (`.fewer_exclusion`).
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

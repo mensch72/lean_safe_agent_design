@@ -676,7 +676,9 @@ import Trial.Resp.VersionsLotsMean
 import Trial.Rules.Appraisal
 import Trial.Rules.AppraisalExample
 import Trial.Rules.AppraisalHarms
+import Trial.Rules.AppraisalLaws
 import Trial.Rules.AppraisalPeople
+import Trial.Rules.AppraisalPossible
 import Trial.Rules.AppraisalRule
 import Trial.Rules.AppraisalVersions
 import Trial.Rules.ConstrainedContinuity

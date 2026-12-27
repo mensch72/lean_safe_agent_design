@@ -734,7 +734,9 @@ Trial/Resp/VersionsLotsMean	link		the mean of what the lots add; it is 0 only if
 Trial/Rules/Appraisal	version		one theory for the readings 1, 3 and with help: which charges add up, and which are left
 Trial/Rules/AppraisalExample	example		a second means: the charges one by one and together lead to different behaviour in the worst case
 Trial/Rules/AppraisalHarms	version		several harms for every way to rate the next state; the axioms of each way of charging
+Trial/Rules/AppraisalLaws	tools		ratings that add up are means; ratings with "at most the sum" are the worst of several laws; used by AppraisalPossible
 Trial/Rules/AppraisalPeople	link		what the worst and the best case say about what the humans can bring about
+Trial/Rules/AppraisalPossible	version		which axioms single out the mean, the worst and the best case as ways to look at the next move
 Trial/Rules/AppraisalRule	version		bounds whatever the humans do, and exactly one behaviour, for lists of damages
 Trial/Rules/AppraisalVersions	link		the mean, the worst and the best case; when the two ways of charging agree
 Trial/Rules/ConstrainedContinuity	needed		two axioms exclude each other
