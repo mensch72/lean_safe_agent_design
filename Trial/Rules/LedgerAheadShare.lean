@@ -1,4 +1,5 @@
 import Trial.Rules.LedgerAhead
+import Trial.Rules.PrincipalsPlayGain
 
 /-!
 # Shares of what a person gets if the robot helps them alone, where choices change what comes later
@@ -9,13 +10,16 @@ what the choices can take from `V_i`, added up over the play (`Course.stakes`). 
 person `i` with the chance `w i`.
 
 * `Course.lots_share`: **a new lot in every choice gives person `i` at least `V_i − (1 − w i) Z_i`**
-  on average.
-* `Course.record_share`: **a record gives everybody at least `V_i − (1 − w i) Z_i − G √(2 K ln N)`
+  on average. In it the robot acts as if it would help this one person from then on.
+* `Course.each_share`: in `Course.lotEach` the values of the actions are computed for what really
+  follows, with all later lots. There the same holds, less `w i · softness 0 T / α i`, if `V_i` is
+  the best that the robot could do for person `i`: this is what the softness of the help costs them.
+* `Course.record_share`: **a record gives everybody at least `V_i − (1 − w i) Z_i − G √(K ln N / 2)`
   without a lot**, on average over chance, if no choice changes a number `V_i` by more than `G`.
 * `Course.share_of_stakes`: if `Z_i ≤ V_i`, then `V_i − (1 − w i) Z_i ≥ w i V_i`. So everybody gets
   the share `w i` of `V_i`, up to the last term.
 * `Course.record_for_lots`: **a record can replace any lots that only look ahead.** Everybody gets
-  at least what the lots give on average, less `G √(2 K ln N)`, where `G` bounds what a choice
+  at least what the lots give on average, less `G √(K ln N / 2)`, where `G` bounds what a choice
   changes of these means.
 
 Two ways to help one person alone: `Course.softly`, for which `V_i` is `Course.alone`, and
@@ -63,7 +67,7 @@ theorem promise_lots (s : Ahead Ω) (x : I → Ω → ℝ) :
   chance _ _ _ _ := le_rfl
 
 /-- **A record can replace the lots**: everybody gets at least what the lots give on average, less
-`G √(2 K ln N)`.
+`G √(K ln N / 2)`.
 
 * `Ω`: the ends of the play (implicit)
 * `I`: the persons (implicit)
@@ -82,7 +86,7 @@ theorem record_for_lots [Fintype I] (hI : 2 ≤ Fintype.card I) {G : ℝ} (hG : 
     (hK : 0 < K) {s : Ahead Ω} (hs : ∀ n next, IsLaw (s n next)) (x : I → Ω → ℝ) {T : Course Ω}
     (hT : T.Ok) (hS : ∀ i, T.Steps G (worth s (x i))) (hn : T.choices ≤ K) :
     ∃ f, Sure T f ∧
-      ∀ i, worth s (x i) T - G * √(2 * K * Real.log (Fintype.card I)) ≤ f (x i) :=
+      ∀ i, worth s (x i) T - G * √(K * Real.log (Fintype.card I) / 2) ≤ f (x i) :=
   (promise_lots s x).kept hI hG hK hs hT hS hn
 
 /-- **A new lot in every choice** decides whom the robot helps in this choice, as if it would help
@@ -200,7 +204,7 @@ theorem lots_share [Fintype I] {w : I → ℝ} (hw : IsLaw w) {help : I → Ahea
       worth (mixed w help) (x i) T :=
   (promise_share hw hh x).le_worth (mixed_law hw hh) i hT
 
-/-- **What a record gives without a lot**: at least `V_i − (1 − w i) Z_i − G √(2 K ln N)` for
+/-- **What a record gives without a lot**: at least `V_i − (1 − w i) Z_i − G √(K ln N / 2)` for
 everybody.
 
 * `Ω`: the ends of the play (implicit)
@@ -224,7 +228,7 @@ theorem record_share [Fintype I] (hI : 2 ≤ Fintype.card I) {G : ℝ} (hG : 0 <
     (hS : ∀ i, T.Steps G (worth (help i) (x i))) (hn : T.choices ≤ K) :
     ∃ f, Sure T f ∧ ∀ i, worth (help i) (x i) T -
       (1 - w i) * stakes (worth (help i) (x i)) T -
-        G * √(2 * K * Real.log (Fintype.card I)) ≤ f (x i) :=
+        G * √(K * Real.log (Fintype.card I) / 2) ≤ f (x i) :=
   (promise_share hw hh x).kept hI hG hK (mixed_law hw hh) hT hS hn
 
 /-- If the choices can take at most what a person gets alone, the promise is at least the share `w`
@@ -356,6 +360,117 @@ theorem worth_greedy (y : Ω → ℝ) : ∀ T : Course Ω, worth (greedy y) y T 
   | chance _ q next => by
     show ∑ k, q k * worth (greedy y) y (next k) = ∑ k, q k * best y (next k)
     exact sum_congr rfl fun k _ => by rw [worth_greedy y (next k)]
+
+/-- Soft help with the strength `α` loses in one choice at most the logarithm of the number of
+actions, divided by `α`, against any one action.
+
+* `α`, `hα`: the strength of the help, a positive number
+* `n`: one less than the number of actions (implicit)
+* `q`: the value of each action
+* `k`: the action
+
+The result is an inequality. -/
+theorem soft_ge {α : ℝ} (hα : 0 < α) {n : ℕ} (q : Fin (n + 1) → ℝ) (k : Fin (n + 1)) :
+    q k - Real.log (n + 1) / α ≤ ∑ j, soft α q j * q j := by
+  have h3 := soft_loss (fun j => α * q j) k
+  have h4 : ∑ j, soft 1 (fun j => α * q j) j * (α * q j) =
+      α * ∑ j, soft 1 (fun j => α * q j) j * q j := by
+    rw [mul_sum]
+    exact sum_congr rfl fun j _ => by ring
+  rw [h4] at h3
+  rw [soft_one, sub_le_iff_le_add, ← sub_le_iff_le_add', le_div_iff₀ hα]
+  linarith
+
+/-- **What a new lot in every choice gives if the values are computed for what really follows**, as
+in `lotEach`: at least `V_i − (1 − w i) Z_i` on average, less `w i · softness 0 T / α i`. Here `V_i`
+is the best that the robot could do for person `i`, and `Z_i` what the choices can take from it,
+added up.
+
+* `Ω`: the ends of the play (implicit)
+* `I`: the persons (implicit)
+* `[Fintype I]`: finitely many persons
+* `α`: the strength of the help for each person (implicit)
+* `w`, `hw`: the chances of the persons, which add up to 1
+* `x`: for each person, how good each end is
+* `i`, `hα`: a person for whom the strength is positive
+* `T`: the play (implicit)
+
+The result: if the events of the play have proper probabilities, an inequality. -/
+theorem each_share [Fintype I] {α w : I → ℝ} (hw : IsLaw w) (x : I → Ω → ℝ) {i : I}
+    (hα : 0 < α i) : ∀ {T : Course Ω}, T.Ok →
+      best (x i) T - (1 - w i) * stakes (best (x i)) T - w i * (softness 0 T / α i) ≤
+        lotEach α w x T (x i)
+  | done ω, _ => by simp [best, softness, lotEach, stakes]
+  | robot n next, h => by
+    classical
+    have hw1 : w i ≤ 1 := hw.2 ▸ single_le_sum (fun j _ => hw.1 j) (mem_univ i)
+    have IH := fun k => each_share hw x hα (h k)
+    set V := best (x i) with hV
+    set U : Fin (n + 1) → ℝ := fun k => lotEach α w x (next k) (x i) with hU
+    set m := univ.inf' univ_nonempty fun k => V (next k) with hm
+    set S := univ.sup' univ_nonempty fun k => stakes V (next k) with hS
+    set L := univ.sup' univ_nonempty fun k => softness 0 (next k) with hL
+    have h1 : stakes V (robot n next) = (V (robot n next) - m) + S := rfl
+    have h2 : softness 0 (robot n next) = 0 + Real.log (n + 1) + L := rfl
+    have hk : ∀ k, V (next k) - (1 - w i) * S - w i * (L / α i) ≤ U k := fun k => by
+      have a : stakes V (next k) ≤ S := le_sup' (fun k => stakes V (next k)) (mem_univ k)
+      have b : softness 0 (next k) ≤ L := le_sup' (fun k => softness 0 (next k)) (mem_univ k)
+      have c := mul_le_mul_of_nonneg_left a (sub_nonneg.2 hw1)
+      have d := mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right b hα.le) (hw.1 i)
+      have := IH k
+      linarith
+    obtain ⟨k, _, hbest⟩ := exists_mem_eq_sup' univ_nonempty fun k => V (next k)
+    have hb : V (robot n next) = V (next k) := hbest
+    have own := soft_ge hα U k
+    have all : ∀ l, m - (1 - w i) * S - w i * (L / α i) ≤
+        ∑ j, soft (α l) (fun j => lotEach α w x (next j) (x l)) j * U j := fun l => by
+      have hs := soft_law (α l) fun j => lotEach α w x (next j) (x l)
+      calc m - (1 - w i) * S - w i * (L / α i)
+          = ∑ j, soft (α l) (fun j => lotEach α w x (next j) (x l)) j *
+              (m - (1 - w i) * S - w i * (L / α i)) := by rw [← sum_mul, hs.2, one_mul]
+        _ ≤ _ := sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (by
+            have a : m ≤ V (next j) := inf'_le (fun k => V (next k)) (mem_univ j)
+            linarith [hk j]) (hs.1 j)
+    have h4 : lotEach α w x (robot n next) (x i) =
+        ∑ l, w l * ∑ j, soft (α l) (fun j => lotEach α w x (next j) (x l)) j * U j := by
+      show ∑ j, (∑ l, w l * soft (α l) (fun j => lotEach α w x (next j) (x l)) j) * U j = _
+      simp only [sum_mul, mul_sum]
+      rw [sum_comm]
+      exact sum_congr rfl fun l _ => sum_congr rfl fun j _ => by ring
+    rw [h4, h1, h2, ← add_sum_erase univ _ (mem_univ i)]
+    have a : ∑ l ∈ univ.erase i, w l * (m - (1 - w i) * S - w i * (L / α i)) ≤
+        ∑ l ∈ univ.erase i, w l *
+          ∑ j, soft (α l) (fun j => lotEach α w x (next j) (x l)) j * U j :=
+      sum_le_sum fun l _ => mul_le_mul_of_nonneg_left (all l) (hw.1 l)
+    have b : ∑ l ∈ univ.erase i, w l * (m - (1 - w i) * S - w i * (L / α i)) =
+        (1 - w i) * (m - (1 - w i) * S - w i * (L / α i)) := by
+      rw [← sum_mul]
+      have := add_sum_erase univ w (mem_univ i)
+      rw [hw.2] at this
+      rw [← this]
+      ring
+    have c := mul_le_mul_of_nonneg_left (own.trans' (sub_le_sub_right (hk k) _)) (hw.1 i)
+    have e : (0 + Real.log (n + 1) + L) / α i = Real.log (n + 1) / α i + L / α i := by ring
+    rw [e]
+    rw [hb]
+    have f : w i * (V (next k) - (1 - w i) * S - w i * (L / α i) - Real.log (↑n + 1) / α i) =
+      w i * V (next k) - w i * (1 - w i) * S - w i * (w i * (L / α i)) -
+        w i * (Real.log (↑n + 1) / α i) := by ring
+    rw [f] at c
+    have g : (1 - w i) * (m - (1 - w i) * S - w i * (L / α i)) =
+      (1 - w i) * m - (1 - w i) * (1 - w i) * S - (1 - w i) * (w i * (L / α i)) := by ring
+    rw [g] at b
+    linarith
+  | chance n q next, h => by
+    have IH := fun k => each_share hw x hα (h.2 k)
+    show ∑ k, q k * best (x i) (next k) - (1 - w i) * ∑ k, q k * stakes (best (x i)) (next k) -
+      w i * ((∑ k, q k * softness 0 (next k)) / α i) ≤ ∑ k, q k * lotEach α w x (next k) (x i)
+    rw [sum_div, mul_sum, mul_sum, ← sum_sub_distrib, ← sum_sub_distrib]
+    refine sum_le_sum fun k _ => ?_
+    have := mul_le_mul_of_nonneg_left (IH k) (h.1.1 k)
+    calc _ = q k * (best (x i) (next k) - (1 - w i) * stakes (best (x i)) (next k) -
+        w i * (softness 0 (next k) / α i)) := by ring
+      _ ≤ _ := this
 
 end Course
 

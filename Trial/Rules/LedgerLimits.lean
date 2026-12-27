@@ -3,8 +3,8 @@ import Trial.Rules.Ledger
 /-!
 # Without a lot somebody can lack an amount of the order `√n`
 
-`Ledger.lean` has a way to help that draws no lot and with which nobody lacks more than `G √(2 n ln
-N)` after `n` choices. Here is the other side. In the plays of this file each action helps one
+`Ledger.lean` has a way to help that draws no lot and with which nobody lacks more than
+`G √(n ln N / 2)` after `n` choices. Here is the other side. In the plays of this file each action helps one
 person: the action `k` gives person `k` the gain `g k` and nobody else anything, and the lot helps
 person `k` with the chance `c k` (`own c g`).
 

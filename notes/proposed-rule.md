@@ -942,13 +942,14 @@ the person has really got. If a new lot is drawn in every choice, everybody gets
 what is due (`lot_exact`). But in a single play somebody can have bad luck.
 
 *No lot has to be drawn.* Let the robot take in each choice an action after which
-`∑_j exp(2(1 − θ)/G · (θ due_j − got_j))` is least (`ledger`). Then in every play each of the `N`
-persons gets at least `θ due_j − G ln N / (2(1 − θ))`, for every `θ < 1` (`ledger_share`). For plays
-of at most `n` choices and the right `θ` nobody gets less than `due_j − G √(2 n ln N)`
-(`ledger_loss`). If the lot of each choice decides whom the robot serves, person `j` with the chance
-`w_j`, then `due_j` is at least `w_j` times what `j` would get on average if the robot served them
-alone in each of these choices (`alone_le_due`, `ledger_alone`). The proof uses a known method,
-which replaces a lot by the action that keeps a mean small (Raghavan 1988).
+`∑_j exp(lam · (θ due_j − got_j))` is least (`ledger`). With `lam = 2(1 − θ)/G` each of the `N`
+persons gets in every play at least `θ due_j − G ln N / (2(1 − θ))`, for every `θ < 1`
+(`ledger_share`). For plays of at most `n` choices, with `θ = 1` and the right `lam`, nobody gets
+less than `due_j − G √(n ln N / 2)` (`ledger_loss`). If the lot of each choice decides whom the
+robot serves, person `j` with the chance `w_j`, then `due_j` is at least `w_j` times what `j` would
+get on average if the robot served them alone in each of these choices (`alone_le_due`,
+`ledger_alone`). The proof uses a known method, which replaces a lot by the action that keeps a mean
+small (Raghavan 1988), and Hoeffding's lemma (Hoeffding 1963; `exp_mean_le_eighth`).
 
 *A loss of this order cannot be avoided.* Let each action help one person, who gains, while the
 others gain nothing, and let the lot help person `k` with the chance `c_k`. If two persons have at
@@ -959,13 +960,13 @@ several persons, and with envy in the place of shares, the order `√n` is known
 
 *The same with probabilities.* `softLedger` draws the action, with probabilities proportional to
 `lot(a) · after(a)^(−γ)`. Here `after(a)` is the sum above after the action `a`. For `γ = 0` this is
-the lot itself. Every probability stays within the factor `exp(2(1 − θ)γ)` of the one in the lot
+the lot itself. Every probability stays within the factor `exp(lam G γ)` of the one in the lot
 (`softLedger_near_lot`), and the greater `γ`, the smaller the mean of the sum after the choice
-(`softLedger_mono`). For every `γ ≥ 0`, and with `θ = 1 − y/(2nG)`, the probability that after `n`
-choices somebody lacks `y` or more is at most `N exp(−y²/(2 n G²))` (`soft_loss`). Except for a
-constant factor, the logarithm of the sum is minus the mean `W` of the rule "the worst off first",
-taken over what each person has got after the action, with sizes that depend on what is due. So
-`softLedger` is the lottery times this rule on the totals **[by hand]**.
+(`softLedger_mono`). For every `γ ≥ 0`, with `θ = 1` and `lam = 4y/(n G²)`, the probability that
+after `n` choices somebody lacks `y` or more is at most `N exp(−2y²/(n G²))` (`soft_loss`). Except
+for a constant factor, the logarithm of the sum is minus the mean `W` of the rule "the worst off
+first", taken over what each person has got after the action, with sizes that depend on what is due.
+So `softLedger` is the lottery times this rule on the totals **[by hand]**.
 
 *Equal totals instead of shares.* If each action helps one person only, the robot can also always
 help the one who has got least so far, counted per `m_j`, for example per human if player `j` stands
@@ -1000,7 +1001,13 @@ For `N ≥ 2` persons with the chances `w_i`, and at most `K` choices on each wa
 |---|---|---|
 | one lot before the play | `w_i V_i`, if no end is worth less than 0 to them (`once_share`) | always |
 | a new lot in every choice | `V_i − (1 − w_i) Z_i` (`lots_share`) | if `Z_i ≤ V_i` |
-| a record, no lot | `V_i − (1 − w_i) Z_i − G √(2 K ln N)` (`record_share`) | if `Z_i ≤ V_i` and `G √K` is small |
+| a record, no lot | `V_i − (1 − w_i) Z_i − G √(K ln N / 2)` (`record_share`) | if `Z_i ≤ V_i` and `G √K` is small |
+
+In the second row the robot serves the person on whom the lot falls as it would serve them alone
+from then on (`mixed`). In `lotEach` it reckons with all later lots. If `V_i` is the best that the
+robot could do for a person, then `lotEach`, too, gives at least `V_i − (1 − w_i) Z_i`, less
+`w_i Λ/α_i` for the softness of the robot. `Λ` adds the logarithm of the number of actions for each
+choice of the robot, as in `softness` (`each_share`).
 
 In the last row the mean is over chance only. The record writes down in each choice, for each
 person, what the lot would leave them of `V_i` on average, less what the action leaves them
@@ -1015,8 +1022,8 @@ changes this by more than `ε`; but every way without a lot leaves somebody at m
 lot in every choice leaves both at most `ε` (`small_steps_no_share`).
 
 A record can also take the place of any lots that only look ahead, for example of `lotEach`:
-everybody gets on average over chance at least what the lots give on average, less `G √(2 K ln N)`,
-where `G` now bounds what a choice changes of these means (`record_for_lots`).
+everybody gets on average over chance at least what the lots give on average, less
+`G √(K ln N / 2)`, where `G` now bounds what a choice changes of these means (`record_for_lots`).
 
 ### 9.4 On a hierarchy of models
 

@@ -22,10 +22,10 @@ lot in every choice about whom it helps. What can it promise if it keeps a recor
   if the lots are `p` and the record reads `V i`.
 
 `Promise.le_worth`: **with the lots each person gets at least `U i` on average.** `Promise.kept`:
-**with a record and no lot each person gets at least `U i − G √(2 K ln N)`, on average over
+**with a record and no lot each person gets at least `U i − G √(K ln N / 2)`, on average over
 chance,** if there are `N ≥ 2` persons, at most `K` choices on each way through the play, and no
-choice changes a number `V i` by more than `G`. The proof is the one of `Ledger.ledger_share`: the
-sum above grows by at most the factor `exp(lam² G²/2)` in each choice, whatever comes later.
+choice changes a number `V i` by more than `G`. The proof is the one of `Ledger.ledger_loss`: the
+sum above grows by at most the factor `exp(lam² G²/8)` in each choice, whatever comes later.
 
 `LedgerAheadShare.lean` gets shares from this, and `LedgerAheadLimits.lean` shows that its
 conditions are needed.
@@ -188,55 +188,6 @@ theorem Promise.le_worth {p : Ahead Ω} {x : I → Ω → ℝ} {V U : I → Cour
   | .chance _ q next, hT => (h.chance ..).trans
       (sum_le_sum fun k _ => mul_le_mul_of_nonneg_left (h.le_worth hp i (hT.2 k)) (hT.1.1 k))
 
-/-- The mean of `exp(lam (μ − X))` is at most `exp(lam² G²/2)`, where `μ` is the mean of `X`.
-
-* `n`: one less than the number of actions (implicit)
-* `p`, `hp`: a law on the actions
-* `X`, `G`, `hG`, `hX`: a number for each action; two of them differ by at most `G > 0`
-* `lam`, `hl`: a factor, not negative
-
-The result is an inequality. -/
-theorem exp_step {n : ℕ} {p X : Fin (n + 1) → ℝ} (hp : IsLaw p) {G lam : ℝ} (hG : 0 < G)
-    (hl : 0 ≤ lam) (hX : ∀ k l, X k - X l ≤ G) :
-    ∑ k, p k * Real.exp (lam * (∑ j, p j * X j - X k)) ≤ Real.exp (lam ^ 2 * G ^ 2 / 2) := by
-  obtain ⟨m, hm⟩ := Finite.exists_min X
-  have hY : ∀ k, 0 ≤ X k - X m := fun k => sub_nonneg.2 (hm k)
-  have key := Ledger.exp_mean_le (θ := 1 - lam * G / 2) hp hG
-    (by have := mul_nonneg hl hG.le; linarith) hY (fun k => hX k m)
-  have e : ∑ j, p j * (X j - X m) = ∑ j, p j * X j - X m := by
-    simp only [mul_sub, sum_sub_distrib, ← sum_mul, hp.2, one_mul]
-  have hμ : ∑ j, p j * (X j - X m) ≤ G := by
-    calc ∑ j, p j * (X j - X m) ≤ ∑ j, p j * G :=
-          sum_le_sum fun k _ => mul_le_mul_of_nonneg_left (hX k m) (hp.1 k)
-      _ = G := by rw [← sum_mul, hp.2, one_mul]
-  set μ := ∑ j, p j * (X j - X m) with hμd
-  clear_value μ
-  have h1 : ∀ k, Real.exp (lam * (∑ j, p j * X j - X k)) ≤ Real.exp (lam ^ 2 * G ^ 2 / 2) *
-      Real.exp (2 * (1 - (1 - lam * G / 2)) / G * ((1 - lam * G / 2) * μ - (X k - X m))) := by
-    intro k
-    rw [← Real.exp_add]
-    refine Real.exp_le_exp.2 ?_
-    have hc : 2 * (1 - (1 - lam * G / 2)) / G = lam := by
-      field_simp
-      ring
-    rw [hc]
-    have h3 : ∑ j, p j * X j = μ + X m := by linarith
-    have h4 : lam ^ 2 * G * μ ≤ lam ^ 2 * G * G :=
-      mul_le_mul_of_nonneg_left hμ (by positivity)
-    rw [h3]
-    nlinarith
-  calc ∑ k, p k * Real.exp (lam * (∑ j, p j * X j - X k))
-      ≤ ∑ k, p k * (Real.exp (lam ^ 2 * G ^ 2 / 2) *
-        Real.exp (2 * (1 - (1 - lam * G / 2)) / G * ((1 - lam * G / 2) * μ - (X k - X m)))) :=
-        sum_le_sum fun k _ => mul_le_mul_of_nonneg_left (h1 k) (hp.1 k)
-    _ = Real.exp (lam ^ 2 * G ^ 2 / 2) * ∑ k, p k *
-        Real.exp (2 * (1 - (1 - lam * G / 2)) / G * ((1 - lam * G / 2) * μ - (X k - X m))) := by
-        rw [mul_sum]
-        exact sum_congr rfl fun k _ => by ring
-    _ ≤ Real.exp (lam ^ 2 * G ^ 2 / 2) * 1 :=
-        mul_le_mul_of_nonneg_left key (Real.exp_pos _).le
-    _ = _ := mul_one _
-
 variable [Fintype I]
 
 /-- What a person lacks after an action: what they lacked before, plus the mean of `V i` under the
@@ -331,25 +282,25 @@ theorem sure_byRecord (lam : ℝ) (p : Ahead Ω) (V : I → Course Ω → ℝ) :
   | chance _ _ next, R => Sure.chance fun k => sure_byRecord lam p V (next k) R
 
 /-- After the action `leastLack` the sum of the numbers `exp(lam · lack)` is at most `exp(lam²
-G²/2)` times what it was.
+G²/8)` times what it was.
 
 * `Ω`: the ends of the play (implicit)
 * `I`: the persons (implicit)
 * `n`: one less than the number of actions (implicit)
 * `[Fintype I]`: finitely many persons
-* `lam`, `hl`: how strongly a lack counts, a positive number
-* `G`, `hG`, `hS`: the bound, which is positive; this choice changes no number `V i` by more
+* `lam`: how strongly a lack counts
+* `G`, `hS`: the bound; this choice changes no number `V i` by more
 * `p`, `hp`: the lots, which are a law at this choice
 * `V`: for each person, the number that the record reads, at each point of the play (implicit)
 * `next`: the rest of the play after each action (implicit)
 * `R`: what each person lacks so far
 
 The result is an inequality. -/
-theorem lack_step {lam G : ℝ} (hl : 0 < lam) (hG : 0 < G) {p : Ahead Ω}
+theorem lack_step (lam : ℝ) {G : ℝ} {p : Ahead Ω}
     {V : I → Course Ω → ℝ} {n : ℕ} {next : Fin (n + 1) → Course Ω} (hp : IsLaw (p n next))
     (hS : ∀ i k l, V i (next k) - V i (next l) ≤ G) (R : I → ℝ) :
     ∑ i, Real.exp (lam * lacks p V next R (leastLack lam p V next R) i) ≤
-      (∑ i, Real.exp (lam * R i)) * Real.exp (lam ^ 2 * G ^ 2 / 2) := by
+      (∑ i, Real.exp (lam * R i)) * Real.exp (lam ^ 2 * G ^ 2 / 8) := by
   have h0 := (exists_leastLack lam p V next R).choose_spec
   calc ∑ i, Real.exp (lam * lacks p V next R (leastLack lam p V next R) i)
       = ∑ k, p n next k *
@@ -364,9 +315,9 @@ theorem lack_step {lam G : ℝ} (hl : 0 < lam) (hG : 0 < G) {p : Ahead Ω}
         refine sum_congr rfl fun i _ => sum_congr rfl fun k _ => ?_
         rw [lacks, mul_add, Real.exp_add]
         ring
-    _ ≤ ∑ i, Real.exp (lam * R i) * Real.exp (lam ^ 2 * G ^ 2 / 2) :=
+    _ ≤ ∑ i, Real.exp (lam * R i) * Real.exp (lam ^ 2 * G ^ 2 / 8) :=
         sum_le_sum fun i _ => mul_le_mul_of_nonneg_left
-          (exp_step hp hG hl.le fun k l => hS i k l) (Real.exp_pos _).le
+          (Ledger.exp_mean_le_eighth hp (fun k l => hS i k l) lam) (Real.exp_pos _).le
     _ = _ := by rw [sum_mul]
 
 /-- **What the record loses against the promise**, for any strength `lam` and whatever each person
@@ -376,7 +327,7 @@ lacks at the start.
 * `I`: the persons (implicit)
 * `[Fintype I]`: finitely many persons
 * `lam`, `hl`: how strongly a lack counts, a positive number
-* `G`, `hG`: the bound, which is positive
+* `G`: the bound (implicit)
 * `p`, `hp`: the lots, which are laws
 * `x`: for each person, how good each end is (implicit)
 * `V`: for each person, the number that the record reads, at each point of the play (implicit)
@@ -386,12 +337,12 @@ lacks at the start.
 
 The result: for a play whose events have proper probabilities and in which no choice changes a
 number `V i` by more than `G`, an inequality for each person. -/
-theorem Promise.record {lam G : ℝ} (hl : 0 < lam) (hG : 0 < G) {p : Ahead Ω}
+theorem Promise.record {lam G : ℝ} (hl : 0 < lam) {p : Ahead Ω}
     {x : I → Ω → ℝ} {V U : I → Course Ω → ℝ} (h : Promise p x V U)
     (hp : ∀ n next, IsLaw (p n next)) :
     ∀ {T : Course Ω}, T.Ok → (∀ i, T.Steps G (V i)) → ∀ (R : I → ℝ) (i : I),
       U i T + R i - byRecord lam p V T R (x i) ≤
-        Real.log (∑ j, Real.exp (lam * R j)) / lam + T.choices * (lam * G ^ 2 / 2)
+        Real.log (∑ j, Real.exp (lam * R j)) / lam + T.choices * (lam * G ^ 2 / 8)
   | .done ω, _, _, R, i => by
     have h1 := h.done i ω
     have h2 : Real.exp (lam * R i) ≤ ∑ j, Real.exp (lam * R j) :=
@@ -400,27 +351,27 @@ theorem Promise.record {lam G : ℝ} (hl : 0 < lam) (hG : 0 < G) {p : Ahead Ω}
     have h3 : R i ≤ Real.log (∑ j, Real.exp (lam * R j)) / lam := by
       rw [le_div_iff₀ hl, mul_comm]
       exact (Real.le_log_iff_exp_le ((Real.exp_pos _).trans_le h2)).2 h2
-    have h4 : ((Course.done ω : Course Ω).choices : ℝ) * (lam * G ^ 2 / 2) = 0 := by simp [choices]
+    have h4 : ((Course.done ω : Course Ω).choices : ℝ) * (lam * G ^ 2 / 8) = 0 := by simp [choices]
     rw [h4]
     show U i (Course.done ω) + R i - x i ω ≤ _
     linarith
   | .robot n next, hT, hS, R, i => by
     set k := leastLack lam p V next R with hk
-    have ih := h.record hl hG hp (hT k) (fun j => (hS j).2 k) (lacks p V next R k) i
+    have ih := h.record hl hp (hT k) (fun j => (hS j).2 k) (lacks p V next R k) i
     have h1 := h.robot i n next k
-    have hs := lack_step hl hG (hp n next) (fun j => (hS j).1) R
+    have hs := lack_step lam (hp n next) (fun j => (hS j).1) R
     rw [← hk] at hs
     have hpos : 0 < ∑ j, Real.exp (lam * lacks p V next R k j) :=
       sum_pos (fun j _ => Real.exp_pos _) ⟨i, mem_univ i⟩
     have hpos' : 0 < ∑ j, Real.exp (lam * R j) :=
       sum_pos (fun j _ => Real.exp_pos _) ⟨i, mem_univ i⟩
     have h2 : Real.log (∑ j, Real.exp (lam * lacks p V next R k j)) / lam ≤
-        Real.log (∑ j, Real.exp (lam * R j)) / lam + lam * G ^ 2 / 2 := by
+        Real.log (∑ j, Real.exp (lam * R j)) / lam + lam * G ^ 2 / 8 := by
       have a := Real.log_le_log hpos hs
       rw [Real.log_mul hpos'.ne' (Real.exp_pos _).ne', Real.log_exp] at a
       rw [div_le_iff₀ hl]
-      have b : (Real.log (∑ j, Real.exp (lam * R j)) / lam + lam * G ^ 2 / 2) * lam =
-          Real.log (∑ j, Real.exp (lam * R j)) + lam ^ 2 * G ^ 2 / 2 := by
+      have b : (Real.log (∑ j, Real.exp (lam * R j)) / lam + lam * G ^ 2 / 8) * lam =
+          Real.log (∑ j, Real.exp (lam * R j)) + lam ^ 2 * G ^ 2 / 8 := by
         field_simp
       rw [b]
       exact a
@@ -432,7 +383,7 @@ theorem Promise.record {lam G : ℝ} (hl : 0 < lam) (hG : 0 < G) {p : Ahead Ω}
       rw [b]
       push_cast
       exact_mod_cast Nat.succ_le_succ a
-    have h4 : 0 ≤ lam * G ^ 2 / 2 := by positivity
+    have h4 : 0 ≤ lam * G ^ 2 / 8 := by positivity
     have h5 := mul_le_mul_of_nonneg_right h3 h4
     have h6 : byRecord lam p V (Course.robot n next) R (x i) =
         byRecord lam p V (next k) (lacks p V next R k) (x i) := rfl
@@ -442,15 +393,15 @@ theorem Promise.record {lam G : ℝ} (hl : 0 < lam) (hG : 0 < G) {p : Ahead Ω}
     nlinarith
   | .chance n q next, hT, hS, R, i => by
     have h1 := h.chance i n q next
-    have ih := fun k => h.record hl hG hp (hT.2 k) (fun j => hS j k) R i
+    have ih := fun k => h.record hl hp (hT.2 k) (fun j => hS j k) R i
     have h2 : ∀ k, ((next k).choices : ℝ) ≤
         ((Course.chance n q next : Course Ω).choices : ℝ) := fun k => by
       have a : (next k).choices ≤ univ.sup fun k => (next k).choices :=
         le_sup (f := fun k => (next k).choices) (mem_univ k)
       exact_mod_cast a
-    have h4 : 0 ≤ lam * G ^ 2 / 2 := by positivity
+    have h4 : 0 ≤ lam * G ^ 2 / 8 := by positivity
     set B := Real.log (∑ j, Real.exp (lam * R j)) / lam +
-      ((Course.chance n q next : Course Ω).choices : ℝ) * (lam * G ^ 2 / 2) with hB
+      ((Course.chance n q next : Course Ω).choices : ℝ) * (lam * G ^ 2 / 8) with hB
     have h3 : ∀ k, U i (next k) + R i - byRecord lam p V (next k) R (x i) ≤ B := fun k =>
       (ih k).trans (by have := mul_le_mul_of_nonneg_right (h2 k) h4; linarith)
     have h5 : ∑ k, q k * (U i (next k) + R i - byRecord lam p V (next k) R (x i)) ≤ B := by
@@ -462,7 +413,7 @@ theorem Promise.record {lam G : ℝ} (hl : 0 < lam) (hG : 0 < G) {p : Ahead Ω}
     show U i (Course.chance n q next) + R i - ∑ k, q k * byRecord lam p V (next k) R (x i) ≤ B
     linarith
 
-/-- **A record keeps the promise without a lot**, up to `G √(2 K ln N)` for `N` persons.
+/-- **A record keeps the promise without a lot**, up to `G √(K ln N / 2)` for `N` persons.
 
 * `Ω`: the ends of the play (implicit)
 * `I`: the persons (implicit)
@@ -484,27 +435,29 @@ theorem Promise.kept (hI : 2 ≤ Fintype.card I) {G : ℝ} (hG : 0 < G) {K : ℕ
     {p : Ahead Ω} {x : I → Ω → ℝ} {V U : I → Course Ω → ℝ} (h : Promise p x V U)
     (hp : ∀ n next, IsLaw (p n next)) {T : Course Ω} (hT : T.Ok) (hS : ∀ i, T.Steps G (V i))
     (hn : T.choices ≤ K) :
-    ∃ f, Sure T f ∧ ∀ i, U i T - G * √(2 * K * Real.log (Fintype.card I)) ≤ f (x i) := by
+    ∃ f, Sure T f ∧ ∀ i, U i T - G * √(K * Real.log (Fintype.card I) / 2) ≤ f (x i) := by
   have hN : 0 < Real.log (Fintype.card I) := Real.log_pos (by exact_mod_cast hI)
   have hK' : (0 : ℝ) < K := by exact_mod_cast hK
-  set r := √(2 * K * Real.log (Fintype.card I)) with hr
+  set r := √(K * Real.log (Fintype.card I) / 2) with hr
   have hr0 : 0 < r := Real.sqrt_pos.2 (by positivity)
-  have hr2 : r ^ 2 = 2 * K * Real.log (Fintype.card I) := Real.sq_sqrt (by positivity)
-  set lam := r / (K * G) with hlam
+  have hr2 : r ^ 2 = K * Real.log (Fintype.card I) / 2 := Real.sq_sqrt (by positivity)
+  set lam := 4 * r / (K * G) with hlam
   have hl : 0 < lam := by positivity
   refine ⟨byRecord lam p V T fun _ => 0, sure_byRecord .., fun i => ?_⟩
-  have h1 := h.record hl hG hp hT hS (fun _ => 0) i
+  have h1 := h.record hl hp hT hS (fun _ => 0) i
   have h2 : ∑ _j : I, Real.exp (lam * 0) = Fintype.card I := by simp
   rw [h2] at h1
-  have h3 : (T.choices : ℝ) * (lam * G ^ 2 / 2) ≤ K * (lam * G ^ 2 / 2) :=
+  have h3 : (T.choices : ℝ) * (lam * G ^ 2 / 8) ≤ K * (lam * G ^ 2 / 8) :=
     mul_le_mul_of_nonneg_right (by exact_mod_cast hn) (by positivity)
   have h4 : Real.log (Fintype.card I) / lam = G * r / 2 := by
-    have : Real.log (Fintype.card I) = r ^ 2 / (2 * K) := by rw [hr2]; field_simp
+    have : Real.log (Fintype.card I) = 2 * r ^ 2 / K := by rw [hr2]; field_simp
     rw [this, hlam]
     field_simp
-  have h5 : (K : ℝ) * (lam * G ^ 2 / 2) = G * r / 2 := by
+    norm_num
+  have h5 : (K : ℝ) * (lam * G ^ 2 / 8) = G * r / 2 := by
     rw [hlam]
     field_simp
+    norm_num
   rw [h4] at h1
   linarith
 

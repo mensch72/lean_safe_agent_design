@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 08:48 UTC)
+## Resume here (27 December 2026, 09:00 UTC)
 
-- **State.** `main` is at merge batch 99 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 100 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -17,15 +17,15 @@ step, is in `HISTORY.md`.
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
 - **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
-  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 91 % at 08:38 UTC,
+  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 92 % at 08:56 UTC,
   27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
   closing order is done.
-- **Next, in this order.** (1) The generated files after batch 99, and its results in the paper
-  draft (private folder `drafts/paper-power/`, in step with batch 98; after the theorem on shares
-  without luck, one row of `claims.md`). (2) The least factor for `η < 1`
-  (`notes/weighted-metric.md`, Section 8). (3) The reference site after some more batches. (4)
-  Closing order at 95 % of the weekly limit: all committed and pushed, paper built and sent, private
-  copies made, this file true.
+- **Next, in this order.** (1) The generated files after batch 100, and the results of the batches
+  99 and 100 in the paper draft (private folder `drafts/paper-power/`, in step with batch 98; the
+  theorem on shares without luck gets the better constant, and after it comes one on whole plays;
+  rows of `claims.md` from R77 on). (2) The least factor for `η < 1` (`notes/weighted-metric.md`,
+  Section 8). (3) The reference site after some more batches. (4) Closing order at 95 % of the
+  weekly limit: all committed and pushed, paper built and sent, private copies made, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -55,7 +55,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 99 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 100 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -394,6 +394,18 @@ step, is in `HISTORY.md`.
   `LedgerAheadLimits.lean`. Texts: `notes/proposed-rule.md`, Sections 9.3 and 10. Also:
   `Births.livingAt` is gone, `Entity.aliveAt` is used instead; `MAP.md` now gives a reason for every
   group of equal definitions.
+- **Merge batch 100 (27 December, GATE-OK at 09:00 UTC): help with a record loses only half as
+  much.** (1) With Hoeffding's lemma (`Ledger.exp_mean_le_eighth`) nobody lacks more than `G √(n ln
+  N / 2)` after at most `n` choices, for `N` persons and gains between 0 and `G`
+  (`Ledger.ledger_loss`; before: `G √(2 n ln N)`). The same holds over whole plays whose choices
+  change what comes later (`Course.record_for_lots`, `.record_share`). With probabilities near those
+  of the lot somebody lacks `y` or more with a probability of at most `N exp(−2y²/(n G²))`
+  (`.soft_loss`; before: `N exp(−y²/(2 n G²))`). For this the strength `lam` of the record is free
+  now: `Ledger.lack`, `.ledger` and `.softLedger` take `lam` and not `G`; with `lam = 2(1 − θ)/G`
+  they are what they were. (2) In `Course.lotEach`, too, where the robot reckons with all later
+  lots, person `i` gets at least `V_i − (1 − w_i) Z_i`, less what the softness of the robot costs
+  (`Course.each_share`). Files: `Trial/Rules/Ledger.lean`, `LedgerSoft.lean`, `LedgerAhead.lean`,
+  `LedgerAheadShare.lean`. Texts: `notes/proposed-rule.md`, Section 9.3.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

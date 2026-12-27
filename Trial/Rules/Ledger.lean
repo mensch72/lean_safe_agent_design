@@ -2,6 +2,8 @@ import SafeAgents.Models.Basics
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+import Mathlib.Probability.Moments.SubGaussian
+import Mathlib.Probability.ProbabilityMassFunction.Integrals
 
 /-!
 # Help that keeps a record of what each person has got
@@ -13,19 +15,21 @@ average the mean of the lot. But in a single play somebody can have bad luck. Th
 no lot has to be drawn. The robot can keep a record: for each person what the lots would have given
 on average (`due`), and what the person has really got (`got`).
 
-* `ledger G θ`: the way to help with this record. In each choice it takes an action after which
-  `lack G θ due got = ∑_j exp(2(1−θ)/G · (θ due_j − got_j))` is least.
+* `ledger lam θ`: the way to help with this record. In each choice it takes an action after which
+  `lack lam θ due got = ∑_j exp(lam · (θ due_j − got_j))` is least. The number `lam` says how
+  strongly a lack counts, and `θ` which part of what is due is to be reached.
 * `ledger_share`: in every play each of the `N` persons gets at least `θ due_j − G ln N / (2(1−θ))`,
-  for every number `θ < 1`.
-* `ledger_loss`: for plays of at most `n` choices there is a `θ` with which nobody gets less than
-  `due_j − G √(2 n ln N)`.
+  for every number `θ < 1` and with `lam = 2(1−θ)/G`.
+* `ledger_loss`: for plays of at most `n` choices there is a `lam` with which, for `θ = 1`, nobody
+  gets less than `due_j − G √(n ln N / 2)`.
 * `ledger_alone`: if in each choice a lot with the chances `w_j` decides whom the robot serves,
   person `j` gets in every play at least the part `θ w_j` of what they would get on average if the
   robot served them alone in each of these choices, up to the same constant.
 
 The offers may depend in any way on what has happened before. Then `due` is the mean of the lots in
 the choices that have really come about. The proof replaces the lot in each choice by the action
-that keeps the mean of the lack small. This method is known from algorithms (Raghavan 1988).
+that keeps the mean of the lack small. This method is known from algorithms (Raghavan 1988). What
+one choice adds is bounded by Hoeffding's lemma (`exp_mean_le_eighth`).
 
 `LedgerLimits.lean` shows that the order `√n` of the loss cannot be avoided without a lot.
 `LedgerSoft.lean` has a version with probabilities. `LedgerEven.lean` compares this way with ways
@@ -178,6 +182,58 @@ theorem exp_mean_le [Fintype A] {p X : A → ℝ} (hp : IsLaw p) {G θ : ℝ} (h
     _ ≤ 1 := Real.exp_le_one_iff.2
         (mul_nonpos_of_nonneg_of_nonpos (div_nonneg m0 hG.le) (by linarith))
 
+/-- one choice and one person, for any strength: if an action is drawn by the lot, the mean of
+`exp(lam (m − X))` is at most `exp(lam² G²/8)`. Here `X` is the gain and `m` its mean, and two gains
+differ by at most `G`. This is Hoeffding's lemma for a law on finitely many actions.
+
+* `A`: the robot's actions (implicit)
+* `[Fintype A]`: finitely many actions
+* `p`: the lot (implicit)
+* `X`: the gain of this person for each action (implicit)
+* `hp`: `IsLaw p`
+* `G`: by how much two gains can differ (implicit)
+* `hX`: `∀ (a b : A), X a - X b ≤ G`
+* `lam`: how strongly a lack counts
+
+The result is the inequality. -/
+theorem exp_mean_le_eighth [Fintype A] {p X : A → ℝ} (hp : IsLaw p) {G : ℝ}
+    (hX : ∀ a b, X a - X b ≤ G) (lam : ℝ) :
+    ∑ a, p a * Real.exp (lam * (∑ b, p b * X b - X a)) ≤ Real.exp (lam ^ 2 * G ^ 2 / 8) := by
+  classical
+  let _ : MeasurableSpace A := ⊤
+  have _ : MeasurableSingletonClass A := ⟨fun _ => trivial⟩
+  have ne : Nonempty A := by
+    by_contra h
+    rw [not_nonempty_iff] at h
+    have := hp.2
+    simp at this
+  have G0 : 0 ≤ G := by simpa using hX (Classical.arbitrary A) (Classical.arbitrary A)
+  let q : PMF A := PMF.ofFintype (fun a => ENNReal.ofReal (p a)) (by
+    rw [← ENNReal.ofReal_sum_of_nonneg fun a _ => hp.1 a, hp.2, ENNReal.ofReal_one])
+  have hq : ∀ f : A → ℝ, ∫ a, f a ∂q.toMeasure = ∑ a, p a * f a := fun f => by
+    rw [PMF.integral_eq_sum]
+    refine sum_congr rfl fun a _ => ?_
+    rw [PMF.ofFintype_apply, ENNReal.toReal_ofReal (hp.1 a), smul_eq_mul]
+  set m := univ.inf' univ_nonempty X with hm
+  have h1 : ∀ a, X a ∈ Set.Icc m (m + G) := fun a => by
+    refine ⟨inf'_le X (mem_univ a), ?_⟩
+    obtain ⟨b, _, hb⟩ := exists_mem_eq_inf' univ_nonempty X
+    have := hX a b
+    rw [hm, hb]
+    linarith
+  have h2 := (ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc (μ := q.toMeasure)
+    (measurable_from_top (f := X)).aemeasurable (Filter.Eventually.of_forall h1)).mgf_le (-lam)
+  rw [ProbabilityTheory.mgf, hq, hq] at h2
+  have h3 : ∀ a, Real.exp (lam * (∑ b, p b * X b - X a)) =
+      Real.exp (-lam * (X a - ∑ b, p b * X b)) := fun a => by congr 1; ring
+  simp only [h3]
+  refine h2.trans (Real.exp_le_exp.2 (le_of_eq ?_))
+  have h4 : ((‖m + G - m‖₊ / 2 : NNReal) ^ 2 : NNReal) = (G / 2) ^ 2 := by
+    push_cast
+    rw [add_sub_cancel_left, Real.norm_of_nonneg G0]
+  rw [h4]
+  ring
+
 variable [Fintype A] [Fintype P]
 
 /-- **how much all persons together lack.** Each person counts by the exponential of the shortfall
@@ -185,14 +241,14 @@ variable [Fintype A] [Fintype P]
 
 * `P`: the persons (implicit)
 * `[Fintype P]`: finitely many persons
-* `G`: the greatest gain in one choice
+* `lam`: how strongly a lack counts
 * `θ`: the part of what is due that is to be reached
 * `D`: what is due to each person so far
 * `T`: what each person has got so far
 
 The result is a positive number. -/
-noncomputable def lack (G θ : ℝ) (D T : P → ℝ) : ℝ :=
-  ∑ j, Real.exp (2 * (1 - θ) / G * (θ * D j - T j))
+noncomputable def lack (lam θ : ℝ) (D T : P → ℝ) : ℝ :=
+  ∑ j, Real.exp (lam * (θ * D j - T j))
 
 /-- one of the actions leaves the least lack.
 
@@ -201,16 +257,16 @@ noncomputable def lack (G θ : ℝ) (D T : P → ℝ) : ℝ :=
 * `[Fintype A]`: finitely many actions
 * `[Fintype P]`: finitely many persons
 * `[Nonempty A]`: there is at least one action
-* `G`: the greatest gain in one choice
+* `lam`: how strongly a lack counts
 * `θ`: the part of what is due that is to be reached
 * `D`: what is due to each person so far
 * `T`: what each person has got so far
 * `o`: the offer
 
 The result is such an action. -/
-theorem exists_least [Nonempty A] (G θ : ℝ) (D T : P → ℝ) (o : Offer A P) :
-    ∃ a, ∀ b, lack G θ (fun j => D j + o.mean j) (fun j => T j + o.gain a j) ≤
-      lack G θ (fun j => D j + o.mean j) (fun j => T j + o.gain b j) :=
+theorem exists_least [Nonempty A] (lam θ : ℝ) (D T : P → ℝ) (o : Offer A P) :
+    ∃ a, ∀ b, lack lam θ (fun j => D j + o.mean j) (fun j => T j + o.gain a j) ≤
+      lack lam θ (fun j => D j + o.mean j) (fun j => T j + o.gain b j) :=
   Finite.exists_min _
 
 /-- an action that leaves the least lack.
@@ -220,15 +276,15 @@ theorem exists_least [Nonempty A] (G θ : ℝ) (D T : P → ℝ) (o : Offer A P)
 * `[Fintype A]`: finitely many actions
 * `[Fintype P]`: finitely many persons
 * `[Nonempty A]`: there is at least one action
-* `G`: the greatest gain in one choice
+* `lam`: how strongly a lack counts
 * `θ`: the part of what is due that is to be reached
 * `D`: what is due to each person so far
 * `T`: what each person has got so far
 * `o`: the offer
 
 The result is an action. -/
-noncomputable def pick [Nonempty A] (G θ : ℝ) (D T : P → ℝ) (o : Offer A P) : A :=
-  (exists_least G θ D T o).choose
+noncomputable def pick [Nonempty A] (lam θ : ℝ) (D T : P → ℝ) (o : Offer A P) : A :=
+  (exists_least lam θ D T o).choose
 
 /-- what a person has got so far if the robot always takes an action that leaves the least lack.
 
@@ -237,13 +293,13 @@ noncomputable def pick [Nonempty A] (G θ : ℝ) (D T : P → ℝ) (o : Offer A 
 * `[Fintype A]`: finitely many actions
 * `[Fintype P]`: finitely many persons
 * `[Nonempty A]`: there is at least one action
-* `G`: the greatest gain in one choice
+* `lam`: how strongly a lack counts
 * `θ`: the part of what is due that is to be reached
 
 The result is a number. -/
-noncomputable def kept [Nonempty A] (G θ : ℝ) : List (Offer A P) → P → ℝ
+noncomputable def kept [Nonempty A] (lam θ : ℝ) : List (Offer A P) → P → ℝ
   | [], _ => 0
-  | o :: l, j => kept G θ l j + o.gain (pick G θ (due l) (kept G θ l) o) j
+  | o :: l, j => kept lam θ l j + o.gain (pick lam θ (due l) (kept lam θ l) o) j
 
 /-- **the way to help with a record**: always an action that leaves the least lack. The record
 consists of `due` and of what each person has got.
@@ -253,13 +309,13 @@ consists of `due` and of what each person has got.
 * `[Fintype A]`: finitely many actions
 * `[Fintype P]`: finitely many persons
 * `[Nonempty A]`: there is at least one action
-* `G`: the greatest gain in one choice
+* `lam`: how strongly a lack counts
 * `θ`: the part of what is due that is to be reached
 
 The result is an action, given the list of all offers with the present one first. -/
-noncomputable def ledger [Nonempty A] (G θ : ℝ) : List (Offer A P) → A
+noncomputable def ledger [Nonempty A] (lam θ : ℝ) : List (Offer A P) → A
   | [] => Classical.arbitrary A
-  | o :: l => pick G θ (due l) (kept G θ l) o
+  | o :: l => pick lam θ (due l) (kept lam θ l) o
 
 /-- the record of the robot is right.
 
@@ -268,83 +324,120 @@ noncomputable def ledger [Nonempty A] (G θ : ℝ) : List (Offer A P) → A
 * `[Fintype A]`: finitely many actions
 * `[Fintype P]`: finitely many persons
 * `[Nonempty A]`: there is at least one action
-* `G`: the greatest gain in one choice
+* `lam`: how strongly a lack counts
 * `θ`: the part of what is due that is to be reached
 * `l`: the offers of the play so far, the newest first
 * `j`: the person
 
 The result is the equation. -/
-theorem got_ledger [Nonempty A] (G θ : ℝ) : ∀ (l : List (Offer A P)) (j : P),
-    got (ledger G θ) l j = kept G θ l j
+theorem got_ledger [Nonempty A] (lam θ : ℝ) : ∀ (l : List (Offer A P)) (j : P),
+    got (ledger lam θ) l j = kept lam θ l j
   | [], _ => rfl
   | o :: l, j => by
-    show got (ledger G θ) l j + o.gain (ledger G θ (o :: l)) j = _
-    rw [got_ledger G θ l j]
+    show got (ledger lam θ) l j + o.gain (ledger lam θ (o :: l)) j = _
+    rw [got_ledger lam θ l j]
     rfl
 
-/-- with an action that leaves the least lack, the lack does not rise. The reason: if the lot is
-drawn, the lack does not rise on average.
+/-- with an action that leaves the least lack, the lack grows by at most the factor `c`, if this
+holds for each person on average when the lot is drawn.
 
 * `A`: the robot's actions (implicit)
 * `P`: the persons (implicit)
 * `[Fintype A]`: finitely many actions
 * `[Fintype P]`: finitely many persons
 * `[Nonempty A]`: there is at least one action
-* `G`: the greatest gain in one choice (implicit)
+* `lam`: how strongly a lack counts (implicit)
 * `θ`: the part of what is due that is to be reached (implicit)
-* `hG`: `0 < G`
-* `h1`: `θ ≤ 1`
+* `c`: the factor (implicit)
 * `D`: what is due to each person so far
 * `T`: what each person has got so far
 * `o`: the offer (implicit)
-* `ho`: `o.Within G`
+* `ho`: `IsLaw o.lot`
+* `hc`: with the lot the exponential of what a person lacks grows on average by at most `c`
 
 The result is the inequality. -/
-theorem lack_pick [Nonempty A] {G θ : ℝ} (hG : 0 < G) (h1 : θ ≤ 1) (D T : P → ℝ)
-    {o : Offer A P} (ho : o.Within G) :
-    lack G θ (fun j => D j + o.mean j) (fun j => T j + o.gain (pick G θ D T o) j) ≤
-      lack G θ D T := by
-  have hm := (exists_least G θ D T o).choose_spec
-  set a₀ := pick G θ D T o
-  set lam := 2 * (1 - θ) / G with hl
-  calc lack G θ (fun j => D j + o.mean j) (fun j => T j + o.gain a₀ j)
-      = ∑ a, o.lot a * lack G θ (fun j => D j + o.mean j) (fun j => T j + o.gain a₀ j) := by
-        rw [← sum_mul, ho.law.2, one_mul]
-    _ ≤ ∑ a, o.lot a * lack G θ (fun j => D j + o.mean j) (fun j => T j + o.gain a j) :=
-        sum_le_sum fun a _ => mul_le_mul_of_nonneg_left (hm a) (ho.law.1 a)
+theorem lack_pick [Nonempty A] {lam θ c : ℝ} (D T : P → ℝ) {o : Offer A P} (ho : IsLaw o.lot)
+    (hc : ∀ j, ∑ a, o.lot a * Real.exp (lam * (θ * o.mean j - o.gain a j)) ≤ c) :
+    lack lam θ (fun j => D j + o.mean j) (fun j => T j + o.gain (pick lam θ D T o) j) ≤
+      lack lam θ D T * c := by
+  have hm := (exists_least lam θ D T o).choose_spec
+  set a₀ := pick lam θ D T o
+  calc lack lam θ (fun j => D j + o.mean j) (fun j => T j + o.gain a₀ j)
+      = ∑ a, o.lot a * lack lam θ (fun j => D j + o.mean j) (fun j => T j + o.gain a₀ j) := by
+        rw [← sum_mul, ho.2, one_mul]
+    _ ≤ ∑ a, o.lot a * lack lam θ (fun j => D j + o.mean j) (fun j => T j + o.gain a j) :=
+        sum_le_sum fun a _ => mul_le_mul_of_nonneg_left (hm a) (ho.1 a)
     _ = ∑ j, Real.exp (lam * (θ * D j - T j)) *
           ∑ a, o.lot a * Real.exp (lam * (θ * o.mean j - o.gain a j)) := by
-        simp only [lack, mul_sum, ← hl]
+        simp only [lack, mul_sum]
         rw [sum_comm]
         refine sum_congr rfl fun j _ => sum_congr rfl fun a _ => ?_
         rw [mul_left_comm, ← Real.exp_add]
         ring_nf
-    _ ≤ ∑ j, Real.exp (lam * (θ * D j - T j)) * 1 :=
-        sum_le_sum fun j _ => mul_le_mul_of_nonneg_left
-          (exp_mean_le ho.law hG h1 (fun a => ho.nonneg a j) fun a => ho.le a j)
-            (Real.exp_pos _).le
-    _ = lack G θ D T := by simp only [mul_one, lack, hl]
+    _ ≤ ∑ j, Real.exp (lam * (θ * D j - T j)) * c :=
+        sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (hc j) (Real.exp_pos _).le
+    _ = lack lam θ D T * c := by rw [← sum_mul, lack]
 
-/-- so in every play the lack stays at most the number of persons, its value at the start.
+/-- so after some choices the lack is at most the number of persons, its value at the start, times
+the factor `c` for each choice.
 
 * `A`: the robot's actions (implicit)
 * `P`: the persons (implicit)
 * `[Fintype A]`: finitely many actions
 * `[Fintype P]`: finitely many persons
 * `[Nonempty A]`: there is at least one action
-* `G`: the greatest gain in one choice (implicit)
+* `lam`: how strongly a lack counts (implicit)
 * `θ`: the part of what is due that is to be reached (implicit)
-* `hG`: `0 < G`
-* `h1`: `θ ≤ 1`
+* `c`, `h0`: a factor, not negative (the number is implicit)
 * `l`: the offers of the play so far, the newest first
 
-The result is the inequality. -/
-theorem lack_kept [Nonempty A] {G θ : ℝ} (hG : 0 < G) (h1 : θ ≤ 1) :
-    ∀ l : List (Offer A P), (∀ o ∈ l, o.Within G) →
-      lack G θ (due l) (kept G θ l) ≤ Fintype.card P
+The result is the inequality, for offers of which each one has a law as its lot and for which the
+exponential of what a person lacks grows on average by at most `c`. -/
+theorem lack_kept [Nonempty A] {lam θ c : ℝ} (h0 : 0 ≤ c) :
+    ∀ l : List (Offer A P), (∀ o ∈ l, IsLaw o.lot ∧
+      ∀ j, ∑ a, o.lot a * Real.exp (lam * (θ * o.mean j - o.gain a j)) ≤ c) →
+      lack lam θ (due l) (kept lam θ l) ≤ Fintype.card P * c ^ l.length
   | [], _ => by simp [lack, due, kept]
-  | o :: l, h => (lack_pick hG h1 (due l) (kept G θ l) (h o (List.mem_cons_self ..))).trans
-      (lack_kept hG h1 l fun o' ho' => h o' (List.mem_cons_of_mem _ ho'))
+  | o :: l, h => by
+    have ho := h o (List.mem_cons_self ..)
+    refine (lack_pick (due l) (kept lam θ l) ho.1 ho.2).trans ?_
+    rw [List.length_cons, pow_succ, ← mul_assoc]
+    exact mul_le_mul_of_nonneg_right
+      (lack_kept h0 l fun o' ho' => h o' (List.mem_cons_of_mem _ ho')) h0
+
+/-- **with the record nobody lacks much**, for any strength `lam`.
+
+* `A`: the robot's actions (implicit)
+* `P`: the persons (implicit)
+* `[Fintype A]`: finitely many actions
+* `[Fintype P]`: finitely many persons
+* `[Nonempty A]`: there is at least one action
+* `lam`, `hl`: how strongly a lack counts, a positive number (the number is implicit)
+* `θ`: the part of what is due that is to be reached (implicit)
+* `c`, `h0`: a positive factor (the number is implicit)
+* `l`: the offers of the play, the newest first (implicit)
+* `h`: each offer has a law as its lot, and with it the exponential of what a person lacks grows on
+  average by at most `c`
+* `j`: the person
+
+The result is the inequality. -/
+theorem ledger_lack [Nonempty A] {lam θ c : ℝ} (hl : 0 < lam) (h0 : 0 < c) {l : List (Offer A P)}
+    (h : ∀ o ∈ l, IsLaw o.lot ∧
+      ∀ j, ∑ a, o.lot a * Real.exp (lam * (θ * o.mean j - o.gain a j)) ≤ c) (j : P) :
+    θ * due l j - (Real.log (Fintype.card P) + l.length * Real.log c) / lam ≤
+      got (ledger lam θ) l j := by
+  have a1 : Real.exp (lam * (θ * due l j - kept lam θ l j)) ≤ Fintype.card P * c ^ l.length :=
+    (single_le_sum (f := fun j => Real.exp (lam * (θ * due l j - kept lam θ l j)))
+      (fun j _ => (Real.exp_pos _).le) (mem_univ j)).trans (lack_kept h0.le l h)
+  have N0 : (0 : ℝ) < Fintype.card P := Nat.cast_pos.2 (Fintype.card_pos_iff.2 ⟨j⟩)
+  have a2 := (Real.le_log_iff_exp_le (mul_pos N0 (pow_pos h0 _))).2 a1
+  rw [Real.log_mul N0.ne' (pow_pos h0 _).ne', Real.log_pow] at a2
+  have a3 : θ * due l j - kept lam θ l j ≤
+      (Real.log (Fintype.card P) + l.length * Real.log c) / lam := by
+    rw [le_div_iff₀ hl, mul_comm]
+    exact a2
+  rw [got_ledger]
+  linarith
 
 /-- **with the record everybody gets in every play nearly the mean of the lot**, up to the part `1 −
 θ` and a constant that does not depend on the length of the play. Nothing is left to luck.
@@ -365,65 +458,16 @@ theorem lack_kept [Nonempty A] {G θ : ℝ} (hG : 0 < G) (h1 : θ ≤ 1) :
 The result is the inequality. -/
 theorem ledger_share [Nonempty A] {G θ : ℝ} (hG : 0 < G) (h1 : θ < 1)
     {l : List (Offer A P)} (h : ∀ o ∈ l, o.Within G) (j : P) :
-    θ * due l j - G * Real.log (Fintype.card P) / (2 * (1 - θ)) ≤ got (ledger G θ) l j := by
+    θ * due l j - G * Real.log (Fintype.card P) / (2 * (1 - θ)) ≤
+      got (ledger (2 * (1 - θ) / G) θ) l j := by
   have hl : 0 < 2 * (1 - θ) / G := div_pos (by linarith) hG
-  have a1 : Real.exp (2 * (1 - θ) / G * (θ * due l j - kept G θ l j)) ≤ Fintype.card P :=
-    (single_le_sum (f := fun j => Real.exp (2 * (1 - θ) / G * (θ * due l j - kept G θ l j)))
-      (fun j _ => (Real.exp_pos _).le) (mem_univ j)).trans (lack_kept hG h1.le l h)
-  have a2 := (Real.le_log_iff_exp_le (Nat.cast_pos.2 (Fintype.card_pos_iff.2 ⟨j⟩))).2 a1
-  rw [got_ledger]
-  have a3 : θ * due l j - kept G θ l j ≤ Real.log (Fintype.card P) / (2 * (1 - θ) / G) := by
-    rw [le_div_iff₀ hl, mul_comm]
-    exact a2
-  have a4 : Real.log (Fintype.card P) / (2 * (1 - θ) / G) =
-      G * Real.log (Fintype.card P) / (2 * (1 - θ)) := by
-    rw [div_div_eq_mul_div, mul_comm]
-  linarith
+  have a := ledger_lack (θ := θ) hl one_pos (l := l) (fun o ho => ⟨(h o ho).law, fun j =>
+    exp_mean_le (h o ho).law hG h1.le (fun a => (h o ho).nonneg a j) fun a => (h o ho).le a j⟩) j
+  rw [Real.log_one, mul_zero, add_zero, div_div_eq_mul_div, mul_comm (Real.log _)] at a
+  exact a
 
-omit [Fintype P] in
-/-- in each choice at most `G` is due.
-
-* `A`: the robot's actions (implicit)
-* `P`: the persons (implicit)
-* `[Fintype A]`: finitely many actions
-* `G`: the greatest gain in one choice (implicit)
-* `l`: the offers of the play so far, the newest first (implicit)
-
-The result is the inequality. -/
-theorem due_le {G : ℝ} : ∀ {l : List (Offer A P)}, (∀ o ∈ l, o.Within G) → ∀ j : P,
-    due l j ≤ l.length * G
-  | [], _, _ => by simp [due]
-  | o :: l, h, j => by
-    have h1 := due_le (l := l) (fun o' ho' => h o' (List.mem_cons_of_mem _ ho')) j
-    have ho := h o (List.mem_cons_self ..)
-    have h2 : o.mean j ≤ G := by
-      calc o.mean j ≤ ∑ a, o.lot a * G :=
-            sum_le_sum fun a _ => mul_le_mul_of_nonneg_left (ho.le a j) (ho.law.1 a)
-        _ = G := by rw [← sum_mul, ho.law.2, one_mul]
-    show due l j + o.mean j ≤ _
-    rw [List.length_cons]
-    push_cast
-    linarith
-
-omit [Fintype P] in
-/-- nobody loses anything.
-
-* `A`: the robot's actions (implicit)
-* `P`: the persons (implicit)
-* `[Fintype A]`: finitely many actions
-* `G`: the greatest gain in one choice (implicit)
-* `w`: the way to help
-* `l`: the offers of the play so far, the newest first (implicit)
-
-The result is the inequality. -/
-theorem got_nonneg {G : ℝ} (w : List (Offer A P) → A) : ∀ {l : List (Offer A P)},
-    (∀ o ∈ l, o.Within G) → ∀ j : P, 0 ≤ got w l j
-  | [], _, _ => le_rfl
-  | o :: _, h, j => add_nonneg (got_nonneg w (fun o' ho' => h o' (List.mem_cons_of_mem _ ho')) j)
-      ((h o (List.mem_cons_self ..)).nonneg _ j)
-
-/-- **in plays of at most `n` choices nobody lacks more than `G √(2 n ln N)`**, for `N` persons and
-with the right number `θ`. So in long plays the loss is a small part of what is due.
+/-- **in plays of at most `n` choices nobody lacks more than `G √(n ln N / 2)`**, for `N` persons
+and with the right strength `lam`. So in long plays the loss is a small part of what is due.
 
 * `A`: the robot's actions (implicit)
 * `P`: the persons (implicit)
@@ -439,45 +483,33 @@ with the right number `θ`. So in long plays the loss is a small part of what is
 The result is a way to help, and the bound for every play. -/
 theorem ledger_loss [Nonempty A] {G : ℝ} (hG : 0 < G) (hP : 2 ≤ Fintype.card P) {n : ℕ}
     (hn : 0 < n) : ∃ w : List (Offer A P) → A, ∀ l, (∀ o ∈ l, o.Within G) → l.length ≤ n →
-      ∀ j, due l j - G * √(2 * n * Real.log (Fintype.card P)) ≤ got w l j := by
+      ∀ j, due l j - G * √(n * Real.log (Fintype.card P) / 2) ≤ got w l j := by
   set L := Real.log (Fintype.card P) with hL
   have L0 : 0 < L := Real.log_pos (by exact_mod_cast hP)
   have n0 : (0 : ℝ) < n := Nat.cast_pos.2 hn
-  have r0 : 0 < 2 * n * L := by positivity
-  by_cases ht : L ≤ 2 * n
-  · -- the loss `t` that balances the two parts
-    set t := √(L / (2 * n)) with ht'
-    have t0 : 0 < t := Real.sqrt_pos.2 (by positivity)
-    have t1 : t ≤ 1 := Real.sqrt_le_one.2 ((div_le_one (by positivity)).2 ht)
-    have t2 : t * (2 * n) = √(2 * n * L) := by
-      have : (2 * (n : ℝ)) = √(2 * n) * √(2 * n) := (Real.mul_self_sqrt (by positivity)).symm
-      rw [ht', Real.sqrt_div L0.le, Real.sqrt_mul (by positivity : (0 : ℝ) ≤ 2 * n)]
-      have h3 : √(2 * (n : ℝ)) ≠ 0 := (Real.sqrt_pos.2 (by positivity)).ne'
-      nth_rewrite 2 [this]
-      field_simp
-    have t3 : L / (2 * t) = √(2 * n * L) / 2 := by
-      have : L = t * t * (2 * n) := by
-        rw [ht', Real.mul_self_sqrt (by positivity)]
-        field_simp
-      rw [← t2, this]
-      field_simp
-    refine ⟨ledger G (1 - t), fun l hl hln j => ?_⟩
-    have h := ledger_share (θ := 1 - t) hG (by linarith) hl j
-    rw [sub_sub_cancel, mul_div_assoc, ← hL, t3] at h
-    have h2 : due l j ≤ n * G := (due_le hl j).trans
-      (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hln) hG.le)
-    have h3 := mul_le_mul_of_nonneg_left h2 t0.le
-    have h4 : t * (n * G) = G * (√(2 * n * L) / 2) := by rw [← t2]; ring
-    linarith
-  · refine ⟨ledger G 0, fun l hl hln j => ?_⟩
-    have h2 : due l j ≤ n * G := (due_le hl j).trans
-      (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hln) hG.le)
-    have h3 : (n : ℝ) ≤ √(2 * n * L) := Real.le_sqrt_of_sq_le (by nlinarith [not_le.1 ht])
-    have h4 := mul_le_mul_of_nonneg_right h3 hG.le
-    have h5 := got_nonneg (ledger G 0) hl j
-    linarith
-
-/-! ### If a lot decides whom the robot serves -/
+  set r := √(n * L / 2) with hr
+  have r0 : 0 < r := Real.sqrt_pos.2 (by positivity)
+  have r2 : r * r = n * L / 2 := Real.mul_self_sqrt (by positivity)
+  set lam := 4 * r / (n * G) with hlam
+  have l0 : 0 < lam := by positivity
+  refine ⟨ledger lam 1, fun l hl hln j => ?_⟩
+  have a := ledger_lack (θ := 1) l0 (Real.exp_pos (lam ^ 2 * G ^ 2 / 8)) (l := l)
+    (fun o ho => ⟨(hl o ho).law, fun j => by
+      simp only [one_mul]
+      exact exp_mean_le_eighth (hl o ho).law (fun a b => by
+        linarith [(hl o ho).le a j, (hl o ho).nonneg b j]) lam⟩) j
+  rw [Real.log_exp, one_mul, ← hL] at a
+  have h1 : (l.length : ℝ) ≤ n := Nat.cast_le.2 hln
+  have h2 : (L + l.length * (lam ^ 2 * G ^ 2 / 8)) / lam ≤ (L + n * (lam ^ 2 * G ^ 2 / 8)) / lam :=
+    div_le_div_of_nonneg_right (by
+      have := mul_le_mul_of_nonneg_right h1 (by positivity : 0 ≤ lam ^ 2 * G ^ 2 / 8)
+      linarith) l0.le
+  have h3 : (L + n * (lam ^ 2 * G ^ 2 / 8)) / lam = G * r := by
+    have e : L = 2 * (r * r) / n := by rw [r2]; field_simp
+    rw [e, hlam]
+    field_simp
+    ring
+  linarith
 
 /-- one choice in which the robot could serve each person alone. For each person there is a law over
 the actions, with which it would do so.
@@ -599,7 +631,7 @@ theorem ledger_alone [Nonempty A] {w : P → ℝ} (hw : IsLaw w) {G θ : ℝ} (h
     (h1 : θ < 1) {l : List (Turn A P)} (hu : ∀ u ∈ l, ∀ i, IsLaw (u.wish i))
     (hg : ∀ u ∈ l, ∀ a j, 0 ≤ u.gain a j ∧ u.gain a j ≤ G) (j : P) :
     θ * (w j * aloneGets l j) - G * Real.log (Fintype.card P) / (2 * (1 - θ)) ≤
-      got (ledger G θ) (l.map (Turn.offer w)) j := by
+      got (ledger (2 * (1 - θ) / G) θ) (l.map (Turn.offer w)) j := by
   have h2 := ledger_share hG h1 (l := l.map (Turn.offer w)) (fun o ho => by
     obtain ⟨u, hu', rfl⟩ := List.mem_map.1 ho
     exact offer_within hw (hu u hu') (fun a j => (hg u hu' a j).1) fun a j => (hg u hu' a j).2) j

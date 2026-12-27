@@ -327,7 +327,8 @@ def Shares [Fintype P] (c : P → ℝ) (G θ C : ℝ) (w : List (Offer P P) → 
 The result is this statement. -/
 theorem ledger_shares [Fintype P] [Nonempty P] {c : P → ℝ} (hc : IsLaw c) {G θ : ℝ} (hG : 0 < G)
     (h1 : θ < 1) :
-    Shares c G θ (G * Real.log (Fintype.card P) / (2 * (1 - θ))) (ledger G θ) :=
+    Shares c G θ (G * Real.log (Fintype.card P) / (2 * (1 - θ)))
+      (ledger (2 * (1 - θ) / G) θ) :=
   fun _ hl j => ledger_share hG h1 (fun o ho => by
     obtain ⟨g, hg, rfl⟩ := hl o ho
     exact own_within hc hg) j
