@@ -801,6 +801,7 @@ import Trial.Rules.ReferenceStartDoor
 import Trial.Rules.ReferenceStartExist
 import Trial.Rules.ReferenceStartVerdicts
 import Trial.Rules.RoughBoth
+import Trial.Rules.RoughBothLeast
 import Trial.Rules.RoughEven
 import Trial.Rules.RoughEvenGrows
 import Trial.Rules.RoughFixed
@@ -814,6 +815,7 @@ import Trial.Rules.RoughGrowsWorld
 import Trial.Rules.RoughHier
 import Trial.Rules.RoughRule
 import Trial.Rules.RoughSharp
+import Trial.Rules.RoughTrees
 import Trial.Rules.SeveralOrder
 import Trial.Rules.SeveralOrderForm
 import Trial.Rules.SeveralPlay

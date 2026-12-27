@@ -859,6 +859,7 @@ Trial/Rules/ReferenceStartDoor	needed		the start version does not determine the 
 Trial/Rules/ReferenceStartExist	version		for both versions of ReferenceStart
 Trial/Rules/ReferenceStartVerdicts	verdicts		(K2) to (K5) fail on whole models
 Trial/Rules/RoughBoth	verdicts		better bounds for a robot that follows the soft rule if chances and times are wrong, too
+Trial/Rules/RoughBothLeast	verdicts		the bounds of `RoughBoth` are the least ones
 Trial/Rules/RoughEven	verdicts		slower growth of the errors if all moves of a situation take equally long
 Trial/Rules/RoughEvenGrows	verdicts		an example with many equal actions, and the least bounds if all moves take equally long
 Trial/Rules/RoughFixed	verdicts		a sharper bound for the error of the long-term level if the robot does the same in both models
@@ -872,6 +873,7 @@ Trial/Rules/RoughGrowsWorld	example		a robot that can help a person or turn away
 Trial/Rules/RoughHier	tools		two hierarchies whose chances are nearly the same: the error of each part of the metric
 Trial/Rules/RoughRule	verdicts		how far off the metric and the robot are if the model is only roughly right
 Trial/Rules/RoughSharp	verdicts		a sharper bound for the errors if the robot follows the soft rule
+Trial/Rules/RoughTrees	example		two hierarchies whose situations are finite trees, for the least bounds if chances and end values are wrong
 Trial/Rules/SeveralOrder	verdicts		for each axiom the exact condition; the characterisation is in SeveralOrderForm
 Trial/Rules/SeveralOrderForm	version		also: none of the three axioms follows from the others
 Trial/Rules/SeveralPlay	version		what the rule with several constraints guarantees over a play

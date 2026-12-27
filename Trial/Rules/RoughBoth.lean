@@ -29,9 +29,9 @@ they differ by at most `L + ε/η` bits, and the probabilities of the actions by
   move with their discounts. So its bound is the larger one of two, plus `ε/η`: one from the present
   power, and one from the levels after the move, which grows by `x/η`.
 
-If `ε = 0`, these are the least bounds (`bounds_iff` in `RoughGrowsLeast.lean`). If `β = 0`, they
-are the bounds for the same behaviour in both hierarchies, and these are the least ones, too
-(`fixedBounds_iff` in `RoughFixedGrows.lean`). Whether they are the least ones in general is open.
+These are the least bounds, for all positive numbers of the metric (`bothBounds_iff` in
+`RoughBothLeast.lean`). For `β = 0` they are the bounds for the same behaviour in both hierarchies,
+and these are the least ones, too (`fixedBounds_iff` in `RoughFixedGrows.lean`).
 -/
 
 namespace SafeAgents

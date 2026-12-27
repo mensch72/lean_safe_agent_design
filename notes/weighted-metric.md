@@ -978,10 +978,10 @@ the rule that the robot really follows.
 A robot computes the metric from its models, and no model is quite right. This section says how far
 off the metric and the behaviour are then. All statements are **[Lean]**
 (`Trial/Power/RoughNumbers.lean`, `RoughShift.lean`; `Trial/Rules/RoughHier.lean`, `RoughRule.lean`,
-`RoughFixed.lean`, `RoughFixedGrows.lean`, `RoughSharp.lean`, `RoughBoth.lean`,
-`RoughGrowsFactor.lean`, `RoughGrowsLevel.lean`, `RoughGrowsLeast.lean`, `RoughEven.lean`,
-`RoughEvenGrows.lean`) but where it says "by hand". Models that are cut or discretised are in
-`notes/error-bounds.md`.
+`RoughFixed.lean`, `RoughFixedGrows.lean`, `RoughSharp.lean`, `RoughBoth.lean`, `RoughTrees.lean`,
+`RoughBothLeast.lean`, `RoughGrowsFactor.lean`, `RoughGrowsLevel.lean`, `RoughGrowsLeast.lean`,
+`RoughEven.lean`, `RoughEvenGrows.lean`) but where it says "by hand". Models that are cut or
+discretised are in `notes/error-bounds.md`.
 
 **Two kinds of errors.** Either the chances are wrong by a small factor: two numbers are *right up
 to the factor* `2^ε` if neither is more than `2^ε` times the other (`Upto`). Or some chance is in
@@ -1039,8 +1039,14 @@ as above, let `n ≥ 1` moves be left, and let `S = 1 + λ + … + λ^(n−1)`. 
   `λ^n ε₀ + λ^(n−1) ε + λ S ε/η` bits for `L` (`rule_fast`).
 
 So for `β > 0` an error of `ε` bits in every move counts like `λ^n ε`, up to a constant factor, and
-no longer like `n λ^n ε`. For `ε = 0` and for `β = 0` these are the least bounds (`bounds_iff`,
-`fixedBounds_iff`). Whether they are the least ones in general is open.
+no longer like `n λ^n ε`.
+
+**These are the least bounds**, for all errors `ε ≥ 0` and `ε₀ ≥ 0` and for all positive numbers of
+the metric (`bothBounds_iff` in `RoughBothLeast.lean`). One pair of hierarchies comes as close to
+them as one likes, for all `n` (`both_grow`). It has one person, one model and a robot with two
+actions with two outcomes each. Its situations are finite trees, so that each error can be given its
+worst direction (`RoughTrees.lean`). The cases `ε = 0` and `β = 0` were known before (`bounds_iff`,
+`fixedBounds_iff`).
 
 **This factor cannot be avoided.** Let all chances and times be right, and only the values at the
 edge a little wrong (`ε = 0`), and let `λ` be as above. Which bounds depend only on the numbers of
@@ -1143,9 +1149,8 @@ separate the metrics there: `notes/goal-free.md`, Section 13.
 * What a person can reach while others act (Section 7.3): a robot that does not see what the other
   people do, with the least chance outside of the mean; whole plays of three sides or more;
   infinitely many options; plays that need not end.
-* A model that is only roughly right (Section 7.4): whether `near_both` has the least bounds;
-  for moves of equal length and `β > η (1 + β)`, the least bounds if the robot has only a few
-  actions; errors in the volumes, the menus and the waypoints; a bound for misplaced chance over a
-  whole play in terms of what can be done afterwards.
+* A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,
+  the least bounds if the robot has only a few actions; errors in the volumes, the menus and the
+  waypoints; a bound for misplaced chance over a whole play in terms of what can be done afterwards.
 * The robot's rule is not part of the list (`notes/phase-b-decision-rules.md`,
   `notes/constrained-rules.md`).
