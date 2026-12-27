@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 14:03 UTC)
+## Resume here (27 December 2026, 20:17 UTC)
 
 - **State.** `main` is at merge batch 111 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,13 +16,15 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: nothing. The session that ran wave 12 stopped on 27 December, 14:05 UTC, at the
-  user's word, so that another session can go on. No agent, helper session, build, scheduled task or
-  status script runs. The merge batches 1 to 111 are on `main`, and the generated files belong to
-  batch 111. The paper draft (private folder `drafts/paper-power/`, 131 pages) is in step with
-  `main`. The weekly limit stood at 96 % at 13:44 UTC, 27 December, and is reset on 30 December,
-  23:00 UTC; a session can read it from its own newest `rate_limit_event` (field
-  `seven_day.utilization`).
+- **Running**: batch 112 (see "Next"). Since 27 December, 20:12 UTC, the session that had done the
+  waves 1 to 11 goes on, on a machine and an account of its own and without agents. It works in one
+  checkout, makes one gate per batch there, and pushes to `main` only. A full build of the library,
+  the trial layer and the audit runs since 20:15 UTC, since the compiled files on this machine were
+  432 commits old. The merge batches 1 to 111 are on `main`, and the generated files belong to batch
+  111. The paper draft (private folder `drafts/paper-power/`, 131 pages) is in step with `main`. The
+  weekly limit of this account stood at 0 % at 20:12 UTC, 27 December, and is reset on 1 January,
+  10:00 UTC. The user, 27 December: "do it economically! keep pushing regularly, and stop when
+  reaching 95% of the weekly usage limit."
 - **Next, in this order.** (1) Batch 112, further remarks that were only calculated by hand. Two
   files are proved, but have no docstrings and no entries in the registers yet; a third is a first
   draft that does not compile. They lie in the private folder `drafts/merge-tools/b112/`; its
@@ -39,28 +41,30 @@ step, is in `HISTORY.md`.
   only to be mentioned: a section on axioms without goals for the published note is drafted (private
   `drafts/note-goalfree/`) and goes online only at the user's word; the paper stays one draft until
   a submission is near (private `drafts/paper-power/SPLIT.md`).
-- **How the work is organised.** All work goes to `main` (ruling 114); the public branch
-  `ccr-bf0cd22b-nf1891` is kept at the same commit by the scripts. There are two working copies: the
-  main checkout `/home/user/lean_safe_agent_design`, where Lean files are changed and tried, and the
-  worktree `/home/user/lsad-gate`, where a batch is assembled, passes the gate and is committed. The
-  scripts for this are in the private folder `drafts/merge-tools/` (read `README.md` there first;
-  `w12assemble`, then `w12chain`; `w12finish docs` for Markdown only, `w12finish tools` for
-  scripts). Agents work with uncommitted files in the main checkout and never commit; briefs are in
-  the private `drafts/briefs-2026-12-24/` (standing rules: `wave12-common.md`), reports in
-  `drafts/task-<name>/`. At most three agents at a time.
-- **Usage limits and automatic resumption.** The limit is a window of five hours that starts with
-  the first use after a reset; on 26 December the resets fell on about 03:00 and 08:00 UTC, and they
-  can move. The user's instructions: "make sure to always automatically resume all sessions when the
-  limit resets!", "and keep autoresuming", and (25 December, 12:15 UTC) "can you please make sure to
-  always automatically resume? mabye by setting a regular trigger?"; if one model's limit is used
-  up, continue on the other. The three scheduled tasks of wave 12 are switched off since 27
-  December, 13:59 UTC, but not deleted, because each of them wakes a session that has stopped: the
-  hourly "Wave 12 watchdog" (`trig_015Bnc1RdwxrDKMjox8xkmjx`, minute 3) the former main session, two
-  more the helper sessions A and B. A session that goes on with the work sets up an hourly task of
-  its own, bound to itself, three minutes after the minute of the resets; the prompt of the old one
-  is the model. An agent whose context has grown beyond about 250 000 tokens is retired after its
-  round, and a fresh one continues from its report. The machine is stopped during a pause and
-  started again afterwards: files stay, processes are gone.
+- **How the work is organised.**All work goes to `main` (ruling 114). One session works alone, in
+  the one checkout `/home/user/lean_safe_agent_design`: it writes and tries Lean files there, builds
+  the new modules, runs `scripts/gate.sh`, commits the files of the batch by name and pushes. Until
+  the gate is done, the new files are kept in the private folder `drafts/merge-tools/b<n>/`. The
+  scripts in the private folder `drafts/merge-tools/` (read `README.md` there first) were made for
+  two checkouts and several agents: a worktree `/home/user/lsad-gate`, in which `w12assemble` and
+  `w12chain` assemble a batch, gate and commit it. They also move the public branch
+  `ccr-bf0cd22b-nf1891` along with `main`; this session leaves that branch as it is. The briefs of
+  the agents are in the private `drafts/briefs-2026-12-24/` (standing rules: `wave12-common.md`),
+  their reports in `drafts/task-<name>/`.
+- **Usage limits and automatic resumption.**The limits are a window of five hours, which starts with
+  the first use after a reset, and a week. A session reads both from its own newest
+  `rate_limit_event`: `list_events` of the session itself with `kinds: ["rate_limit_event"]`,
+  `limit: 100`; fields `unifiedWindows.five_hour` and `.seven_day`. At 95 % of the week nothing new
+  is begun: what is finished is committed and pushed, and this file is made true. The user's
+  instructions on resumption: "make sure to always automatically resume all sessions when the limit
+  resets!", "and keep autoresuming". This session sends itself one message for each window, three
+  minutes after the reset (the next one: 28 December, 01:13 UTC), and none after the 95 %. The three
+  scheduled tasks of wave 12 are switched off since 27 December, 13:59 UTC, but not deleted, because
+  each of them wakes a session that has stopped: the hourly "Wave 12 watchdog"
+  (`trig_015Bnc1RdwxrDKMjox8xkmjx`, minute 3) the former main session, two more the helper sessions
+  A and B. An agent whose context has grown beyond about 250 000 tokens is retired after its round,
+  and a fresh one continues from its report. The machine is stopped during a pause and started again
+  afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
   each step has given is in the entries of the merge batches 1 to 111 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
