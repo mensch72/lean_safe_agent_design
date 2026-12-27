@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (26 December 2026, 23:55 UTC)
+## Resume here (27 December 2026, 00:00 UTC)
 
 - **State.** `main` is at merge batch 83 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -29,9 +29,15 @@ step, is in `HISTORY.md`.
   December, 23:00 UTC. The private paper draft (folder `drafts/paper-power/` of the private storage,
   100 pages) has the results of batches 76 to 83 since 26 December, 23:36 UTC; the user has the PDF.
   Now running: metrics with a mean of a negative order after a seen lot, with volumes and delays
-  (item 1 below). Ruling 123 (26 December) holds: "only ask me decisions that cause lock ins.
-  remember, we don't settle on any candidates, just characterize them and might recommend some in
-  papers".
+  (item 1 below). Both bounds are proved in Lean since 26 December, 23:59 UTC (files
+  `LowPower{Unused,Parts,Tilt,Core,Above,Slots,Below}.lean`, not yet in `main`; copies in the
+  private folder `drafts/task-orders/lean/`): with the volume exponent `b`, the rate `s` and the
+  order `−ρ`, always `bρ ≤ 1`, and for `bρ < 1` the metric is `lowPower (−ρ) (1+b) (s log 2/(1+b))`.
+  For `bρ = 1` there are at least two metrics (calculation by hand). Still to do: the theorem on
+  uniqueness, docstrings, the old files `AllOrders{Slots,Below,Parts,Tilt,Above}.lean` out,
+  registers, notes, paper, batch 84. Ruling 123 (26 December) holds: "only ask me decisions that
+  cause lock ins. remember, we don't settle on any candidates, just characterize them and might
+  recommend some in papers".
 - **Next, in this order.** (1) Metrics with a mean of a negative order after a seen lot where
   volumes and delays matter (`notes/goal-free.md`, Section 18); the plan of the proof is in the
   private folder `drafts/task-orders/`, `PROGRESS.md`. (2) The private site "What the definitions
