@@ -3,16 +3,16 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 926 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 928 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 55 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 297: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 298: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 92: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 149: which axioms a given metric or rule meets, without a characterisation
+  * **verdicts**, 150: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 119: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
   * **example**, 94: worked numbers, or a test that a definition can be computed
   * **tools**, 173: lemmas and constructions that other files use
@@ -29,13 +29,13 @@ The modules stand under 55 topics. The mark in front of a module:
 | [One list of axioms for the whole metric](#one-list-of-axioms-for-the-whole-metric) | Do the axioms leave exactly the metric of the note, with exactly one choice of its six numbers? | 1 | 6 | 7 |
 | [Plays that may never end](#plays-that-may-never-end) | What is the metric where situations can recur? | 1 | 8 | 7 |
 | [Models that are uncertain among several](#models-that-are-uncertain-among-several) | What is the metric if it is not known which of several models holds? |  |  | 7 |
-| [What a person can reach while others act, too](#what-a-person-can-reach-while-others-act-too) | Which chance of a goal counts if it also depends on what the other people and the robot do? |  | 3 | 10 |
+| [What a person can reach while others act, too](#what-a-person-can-reach-while-others-act-too) | Which chance of a goal counts if it also depends on what the other people and the robot do? |  | 3 | 11 |
 | [A model that is only roughly right](#a-model-that-is-only-roughly-right) | How far off are the metric and the robot's behaviour if the chances in the model are not quite right? |  |  | 20 |
 | [Births, deaths, and which human lives which life](#births-deaths-and-which-human-lives-which-life) | Who is counted if people are born or die, and does it matter which human lives which life? |  |  | 42 |
 | **Power without goals** | | | | |
 | [One choice with finitely many outcomes](#one-choice-with-finitely-many-outcomes) | Which axioms that name no goal leave exactly the individual power of the note? | 1 | 15 | 9 |
 | [Klyubin's empowerment and its regularised version](#klyubins-empowerment-and-its-regularised-version) | Which axioms hold exactly for a channel capacity, and how does it compare with individual power? | 3 | 23 | 12 |
-| [The family between the two metrics](#the-family-between-the-two-metrics) | What lies between the regularised version and individual power, and which list of axioms holds for all of it? | 1 | 17 | 30 |
+| [The family between the two metrics](#the-family-between-the-two-metrics) | What lies between the regularised version and individual power, and which list of axioms holds for all of it? | 1 | 17 | 31 |
 | [Several rounds, and how well a goal can be read from behaviour](#several-rounds-and-how-well-a-goal-can-be-read-from-behaviour) | How do the metrics of a whole play compare with the predictability of a goal? | 1 | 4 | 7 |
 | [Random times, plans that may fail, any number of plans](#random-times-plans-that-may-fail-any-number-of-plans) | Do the characterisations hold where outcomes come at random times or not at all? |  | 11 | 31 |
 | [Any set of outcomes](#any-set-of-outcomes) | What remains if the outcomes form any measurable space? |  |  | 14 |
@@ -357,7 +357,7 @@ Which chance of a goal counts if it also depends on what the other people and th
 * [`Others.named_goal`](Trial/AxiomPool/OthersReadings.lean#L584): Goals that name the own option: if the goal is reached only with the option `a`, each reading with the four axioms gives the least chance over what the others may do.
 * [`Others.Contest.sureAlong_isGreatest`](Trial/AxiomPool/OthersPlay.lean#L426): For a goal that is a path the sure chances are multiplied: the greatest chance of the path that some plan of the person makes sure of is the product of the sure chances of the moves.
 * [`Others.Contest.total_fewer`](Trial/AxiomPool/OthersPlay.lean#L577): With fewer options of the others the sum over all paths does not fall.
-* **Read first**: `OthersTable` has the table of all verdicts. The files behind it: `OthersReadings` (sure chances), `OthersBelief` (a belief), `OthersAtOnce` (both sides at once), `OthersBeliefs` (several beliefs), `OthersRobot` (the robot apart from the people), `OthersPlay` (whole plays); `OthersValue` has the minimax theorem. `Others` and `OthersGames` are earlier: a round with a second player, and the power of a group.
+* **Read first**: `OthersTable` has the table of all verdicts. The files behind it: `OthersReadings` (sure chances), `OthersBelief` (a belief), `OthersAtOnce` (both sides at once), `OthersBeliefs` (several beliefs), `OthersRobot` (the robot apart from the people), `OthersPlay` (whole plays), `OthersCount` (whole plays with volumes and discounting); `OthersValue` has the minimax theorem. `Others` and `OthersGames` are earlier: a round with a second player, and the power of a group.
 * Notes: [`weighted-metric`](notes/weighted-metric.md), [`axiom-pool`](notes/axiom-pool.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -370,6 +370,7 @@ Which chance of a goal counts if it also depends on what the other people and th
 |---|---|---|
 | version | [`AxiomPool/OthersBelief`](Trial/AxiomPool/OthersBelief.lean) | A belief about the others (a belief about the others, from the sum of the chances of exclusive goals) |
 | version | [`AxiomPool/OthersBeliefs`](Trial/AxiomPool/OthersBeliefs.lean) | Several beliefs at once, and the least mean (a set of beliefs about the others) |
+| version | [`AxiomPool/OthersCount`](Trial/AxiomPool/OthersCount.lean) | New options of the others: the count with volumes and discounting (sure chances in a whole play, with volumes and discounting; new options of others) |
 | version | [`AxiomPool/OthersPlay`](Trial/AxiomPool/OthersPlay.lean) | What a person can make sure of in a whole play (sure chances in a whole play) |
 | version | [`AxiomPool/OthersReadings`](Trial/AxiomPool/OthersReadings.lean) | Which number describes what a person can reach while others act, too (sure chances: seen by the others, with secret lots, seeing the others) |
 | version | [`AxiomPool/OthersRobot`](Trial/AxiomPool/OthersRobot.lean) | A belief about the other people and caution about the robot (a belief about the other people and caution about the robot) |
@@ -646,6 +647,7 @@ What lies between the regularised version and individual power, and which list o
 | link | [`GoalFree/BetweenBent`](Trial/GoalFree/BetweenBent.lean) | The whole family as Klyubin's empowerment with chances changed at a price (each metric of the family is the regularised empowerment with a price for luck) |
 | link | [`GoalFree/OnlyPossibleLimit`](Trial/GoalFree/OnlyPossibleLimit.lean) | Metrics for which only counts what is possible: the least one is a limit (the least of these metrics is the limit of the metrics of its order) |
 | verdicts | [`GoalFree/LotStrict`](Trial/GoalFree/LotStrict.lean) | When a lot is drawn, power falls on average (strict version of a verdict in GoalFree/Family: when exactly the average falls) |
+| verdicts | [`GoalFree/LowPowerLots`](Trial/GoalFree/LowPowerLots.lean) | Metrics of an order below 0: a lot that is seen raises power on average (for orders below 0 a lot that is seen raises power on average) |
 | verdicts | [`GoalFree/OrderLoss`](Trial/GoalFree/OrderLoss.lean) | Means of any order: which order, and what a lot costs (a metric takes the mean of one order only; for orders but 0 and 1 the cost of a lot varies) |
 | example | [`GoalFree/OnlyPossibleDiffer`](Trial/GoalFree/OnlyPossibleDiffer.lean) | Metrics for which only counts what is possible: the two metrics differ (three plans and three outcomes where two metrics with the same powers of sure outcomes differ) |
 | tools | [`GoalFree/EveryOrder`](Trial/GoalFree/EveryOrder.lean) | Metrics for which only what is possible counts (for EveryOrderIff: metrics for which only what is possible counts) |
