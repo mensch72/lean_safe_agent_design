@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 00:47 UTC)
+## Resume here (27 December 2026, 00:54 UTC)
 
 - **State.** `main` is at merge batch 84 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -27,16 +27,16 @@ step, is in `HISTORY.md`.
   123 (26 December) holds: only decisions that cannot be undone go to the user. The private site
   "What the definitions say" is that of batch 80.
 - **Next, in this order.** (1) The case that the theorem on all orders leaves out (only what is
-  possible counts), merge batch 85. In work in the main checkout, not yet committed:
-  `Trial/GoalFree/OnlyPossible.lean` (general construction), `OnlyPossibleTwo.lean` (the two
-  metrics), `OnlyPossibleDiffer.lean` (they differ), `OnlyPossibleBelow.lean` (each metric of this
-  case has at least the values of the smaller one), all without errors; `OnlyPossibleAbove.lean` (at
-  most those of the larger one), in work; changed `LowPowerUnused.lean`, `LowPowerSlots.lean`,
-  `LowPowerBelow.lean` (`PartialReads`, `le_sum_of_slots`). Copies: private folder
-  `drafts/task-orders/lean/`. Then docstrings, `notes/goal-free.md` Sections 9, 16, 18, registers,
-  the paper draft. (2) Send the PDF of the paper draft. (3) The private site "What the definitions
-  say" for the batches 81 to 85. (4) The open points of `notes/proposed-rule.md`, Section 10, and of
-  `notes/weighted-metric.md`, Section 8.
+  possible counts), merge batch 85. All proofs are done in the main checkout, not yet committed:
+  `Trial/GoalFree/OnlyPossible.lean`, `OnlyPossibleTwo.lean`, `OnlyPossibleDiffer.lean`,
+  `OnlyPossibleBelow.lean`, `OnlyPossibleAbove.lean`, `OnlyPossibleIff.lean` (`onlyPossible_range`:
+  a least and a greatest metric of this case; `optionMetrics_cases`: all metrics of the axioms),
+  `OnlyPossibleLimit.lean` (the least one is the limit of the others); changed
+  `LowPowerUnused.lean`, `LowPowerSlots.lean`, `LowPowerBelow.lean` (`PartialReads`,
+  `le_sum_of_slots`). Copies: private folder `drafts/task-orders/lean/`. Still to do: docstrings,
+  `notes/goal-free.md` Sections 9, 16, 18, registers, gate, the paper draft. (2) Send the PDF of the
+  paper draft. (3) The private site "What the definitions say" for the batches 81 to 85. (4) The
+  open points of `notes/proposed-rule.md`, Section 10, and of `notes/weighted-metric.md`, Section 8.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
