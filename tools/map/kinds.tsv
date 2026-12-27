@@ -139,6 +139,7 @@ Trial/AxiomPool/OwnTrade	verdicts
 Trial/AxiomPool/Recursion	verdicts		states the axioms; the table is proved in RecursionVerdicts
 Trial/AxiomPool/RecursionLemmas	tools		for Recursion
 Trial/AxiomPool/RecursionVerdicts	verdicts		proves the table in Recursion
+Trial/AxiomPool/RemarksLives	example		two persons who change places, a belief in matching pennies, a limit over time
 Trial/AxiomPool/RoundsBehaviour	verdicts
 Trial/AxiomPool/RoundsCopies	verdicts
 Trial/AxiomPool/RoundsSeeing	verdicts
@@ -247,6 +248,8 @@ Trial/GoalFree/ProspectsNet	tools		for ProspectsAgree
 Trial/GoalFree/ProspectsRows	tools		for ProspectsFamily
 Trial/GoalFree/ProspectsSlots	tools		for ProspectsAgree
 Trial/GoalFree/RegularisedMore	verdicts
+Trial/GoalFree/RemarksPlans	example		two counts where chance decides, single states as goals, numbers of two examples
+Trial/GoalFree/RemarksWide	example		infinite power meets the five axioms on wide prospects
 Trial/GoalFree/RevealingPower	link
 Trial/GoalFree/Revelation	link		bounds from the goal-revelation paper, for situations
 Trial/GoalFree/Rough	verdicts		which metrics without goals have a bound for small errors in the chances
@@ -254,6 +257,7 @@ Trial/GoalFree/RoughCases	verdicts		the mean in bits after a seen lot has no bou
 Trial/GoalFree/RoughLeast	version		the least bounds, and the metrics that have one
 Trial/GoalFree/RoughLots	version		errors in the chances of a seen lot, and a list for the individual power
 Trial/GoalFree/RoughMissing	verdicts		misplaced chance: no metric without goals has a bound
+Trial/GoalFree/SeparatePlans	needed		zero-error power: five axioms on situations do not imply the one on seen lots
 Trial/GoalFree/VersionsActsFixed	version		acts fixed in advance; with an example that tells the two metrics apart
 Trial/GoalFree/VersionsBetterOne	version		the better of two situations in the place of the sum; uniqueness: VersionsBetterOneAbove
 Trial/GoalFree/VersionsBetterOneAbove	version		characterisation of the worth of the best plan
@@ -595,7 +599,10 @@ Trial/Power/RelabelSM	version
 Trial/Power/RelabelTick	version
 Trial/Power/RelabelTraj	verdicts
 Trial/Power/RelabelUnique	verdicts		a check of the definition: there is exactly one relabelled model; no file uses it
+Trial/Power/RemarksBeliefs	example		beliefs on models with the persons last, after a waypoint, and on new options of others
+Trial/Power/RemarksGames	example		copies of goals beside a game that stands still, entries of a table of aggregates, a discounted sum of powers
 Trial/Power/RemarksLevels	example		numbers of examples, limits and changes of units for the closed formulas
+Trial/Power/RemarksUncertain	example		two doors in two models, what has been seen as the situation, rates that add up
 Trial/Power/RoughNumbers	tools		numbers, laws and levels that are right up to a factor
 Trial/Power/RoughShift	verdicts		for which exponents and volumes misplaced chance has a bounded effect, at the last choice of a play
 Trial/Power/Round	example		the definitions are in `SafeAgents/Models/Round.lean`
@@ -862,6 +869,11 @@ Trial/Rules/ReferenceRoundDoorThree	needed		the version `own` does not determine
 Trial/Rules/ReferenceStartDoor	needed		the start version does not determine the behaviour: at least three solutions
 Trial/Rules/ReferenceStartExist	version		for both versions of ReferenceStart
 Trial/Rules/ReferenceStartVerdicts	verdicts		(K2) to (K5) fail on whole models
+Trial/Rules/RemarksHier	example		a hand-over with a random result, any weight of the present in long-term power
+Trial/Rules/RemarksLots	example		one lot before any rule for one person, two draws after a hint, a level that depends on the path
+Trial/Rules/RemarksRounds	example		help in rounds and on a hierarchy, a robot that stays in a room for ever
+Trial/Rules/RemarksRules	example		a gate and a child, two overseers one at a time, one sum over the persons, a hint in numbers
+Trial/Rules/RemarksWays	example		a door, a corridor and a guess; places where no action keeps everything
 Trial/Rules/RoughBoth	verdicts		better bounds for a robot that follows the soft rule if chances and times are wrong, too
 Trial/Rules/RoughBothLeast	verdicts		the bounds of `RoughBoth` are the least ones
 Trial/Rules/RoughEven	verdicts		slower growth of the errors if all moves of a situation take equally long

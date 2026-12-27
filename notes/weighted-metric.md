@@ -8,7 +8,7 @@ main theorem: `SafeAgents/Power/WholeMetric.lean`, `WholeMetricIff.lean`, `Whole
 players), `Power/WholeLow*.lean` in `SafeAgents/` and `Trial/` (long-term power); durations with any
 law: `Power/Rand*.lean` in `SafeAgents/` and `Trial/`, `SemiMarkovMetric.lean`; plays that may never
 end: `Power/Endless*.lean` in `SafeAgents/` and `Trial/`. Tags: **[Lean]** proved with the standard
-axioms and no `sorry`, **[by hand]**, **[open]**.
+axioms and no `sorry`, **[open]**.
 
 No axiom here is required, and the note does not rate the axioms or the versions (rulings 46, 109
 and 119 of `DECISIONS.md`). It says which axioms tell the versions apart.
@@ -325,13 +325,14 @@ element, so for real waits and for ticks.
 
 *Moves whose duration has any law* (`RandTime`: probabilities on `[0, ∞)`, exponential clocks
 included) are such a monoid too, with the sum of independent durations. There the axioms leave more
-discounts than Laplace transforms, for example the product of two of them (by hand), because they
-do not say that a random duration is a chance over sure ones. One more axiom says this, "only the
-joint law of time and later power counts". The list then holds exactly for the formula of Section 1
-with `E[e^(−ω_r D)]` as the discount of a random duration `D`, for some `η`, `κ`, `ω_r > 0`
-(`WholeLow.lowRand_iff`, `SafeAgents/Power/RandLow.lean` **[Lean]**). No continuity is assumed: a
-discount that is multiplicative over independent durations, positive, below 1 and affine under
-chance is a Laplace transform (`RandTime.isDisc_affine_iff`, `RandDisc.lean` **[Lean]**).
+discounts than Laplace transforms, for example the product of two of them (`rand_lawOnly_needed`,
+`Trial/Power/RandNeededRules.lean`), because they do not say that a random duration is a chance over
+sure ones. One more axiom says this, "only the joint law of time and later power counts". The list
+then holds exactly for the formula of Section 1 with `E[e^(−ω_r D)]` as the discount of a random
+duration `D`, for some `η`, `κ`, `ω_r > 0` (`WholeLow.lowRand_iff`, `SafeAgents/Power/RandLow.lean`
+**[Lean]**). No continuity is assumed: a discount that is multiplicative over independent durations,
+positive, below 1 and affine under chance is a Laplace transform (`RandTime.isDisc_affine_iff`,
+`RandDisc.lean` **[Lean]**).
 
 If a duration may have any law, three demands of the complete list follow from the others
 (`Trial/Power/RandNeeded*.lean` **[Lean]**): that a larger probability counts more, (V5)
@@ -677,6 +678,13 @@ that who lives now counts as if it always lived (`whole_death_moment`).
   For `η → ∞` only the lowest power that can occur matters: the level over cases with the weights
   `u_k` exceeds the lowest power by at most `(1/η) log₂ (1/u_k)`, with `k` the case where it occurs
   (`.levelL_between`, `.levelL_tendsto`).
+* *Further small facts* **[Lean]** (`Trial/Power/RemarksGames.lean`, `RemarksUncertain.lean`). If a
+  goal is reached half as reliably, this costs one bit in the metric of Section 1, and `ζ` bits if
+  the power is `log₂ ∑ v C^ζ` as in the EMPO paper (`Remarks.half_costs`). If a person's world ends
+  at a constant rate, this rate adds to the rate `r` of the discount (`.rates_add`). A plain
+  discounted sum of the present powers along a play cannot be the power over the play, if a game
+  that stands still is to add its own power: it would add more, the longer the other game takes
+  (`.not_axiomT8S_sum`).
 * *Earlier theorems* characterise parts of the metric on other kinds of models: the state weights on
   Round models (`firstTheoremCountWeightedAll`); the weights of players and the form of `P` for
   goals that are sets of states (`smFirstTheoremPWeightedScale`); time weights and `η > 0` on the
@@ -704,11 +712,11 @@ with positive probability, or else it leads to situations of lower rank only (`.
 * if the numbers `V_h` are finite whatever the robot does, some policy is consistent
   (`steady_exists`, by Brouwer's theorem; finitely many actions of the robot);
 * there may be several. A robot may stay in a room, where the same situation comes back, or leave it
-  for good; outside `V_L = 15`, and staying for ever would give `V_L = 1` **[by hand]**. With `β =
-  2η` and a discount of `13/16` per move, exactly three policies are consistent: it stays with
-  chance `4/5`, `25/26` or `64/65`. In the room `V_L` is then `15/2`, `3` or `15/8`
-  (`EndlessExample.steady_iff`, `.steady_value`). A robot that will leave soon has less reason to
-  stay now;
+  for good; outside `V_L = 15`, and staying for ever would give `V_L = 1` (`.stay_value`,
+  `Trial/Rules/RemarksRounds.lean`). With `β = 2η` and a discount of `13/16` per move, exactly three
+  policies are consistent: it stays with chance `4/5`, `25/26` or `64/65`. In the room `V_L` is then
+  `15/2`, `3` or `15/8` (`EndlessExample.steady_iff`, `.steady_value`). A robot that will leave soon
+  has less reason to stay now;
 * plays that are cut off after `n` moves have an end, so there the rule can be computed from the
   numbers that are assumed at the cut (`OpenHier.CutRun`). If the numbers have limits as `n` grows,
   and those of `V_L` are positive, the limit is a consistent policy (`CutRun.limit`). Which one it
@@ -781,7 +789,8 @@ the model `m` the player `h` reaches the goal `g`, a path of waypoints, with the
 when aiming at it, and has the power `I(m, h)`. How much power do all have now if nobody says which
 model holds? The belief `p` is that of whoever computes the number, for example the robot. What the
 players know belongs to each model: it decides how well they do there. All statements of this
-section are **[Lean]** (`Trial/Power/Uncertain*.lean`) but where it says "by hand".
+section are **[Lean]** (`Trial/Power/Uncertain*.lean`, `RemarksUncertain.lean`,
+`RemarksBeliefs.lean`).
 
 **Three versions.**
 
@@ -799,7 +808,7 @@ section are **[Lean]** (`Trial/Power/Uncertain*.lean`) but where it says "by han
 | if all models agree, the number is the known one | yes | yes | yes |
 | what gives all at least as much power in each model gives them at least as much | no | yes | exactly if `λ = ξ` |
 | only the prospects of each player, taken alone, count: with which probability the player has which power | exactly if `ζ = 1` | exactly if `λ = ξ` | yes |
-| only the averaged chances of the goals count | yes | no | no (for `ζ = 1` by hand) |
+| only the averaged chances of the goals count | yes | no | no |
 | a look that changes nothing for the players changes nothing on average: `2^(−λ U)` before it is the mean of those after it (see below) | no | yes, for its own `λ` | exactly if `λ = ξ` |
 
 **What the demands leave.** The first demand is always asked.
@@ -863,24 +872,28 @@ bits less (`even_models_bits`). This is the least bound that depends only on `ζ
 `1 + n` and `1 + n k^(1 − ζ)`, and for many doors the difference comes as near to the bound as one
 likes. Let a player surely reach one goal in each of `k` equally likely models, another one in each.
 Then the power is `1/ζ` in each model, and `(1/ζ) log₂ (1 + k^(1 − ζ))` from the averaged chances
-(`own_goals`). With many models this goes to 0 for `ζ > 1` and grows without bound for `ζ < 1`.
+(`own_goals`). With many models this goes to 0 for `ζ > 1` and grows without bound for `ζ < 1`. For
+two models and `ζ = 2` these are 0.5 and 0.29 bits, and only for `ζ = 1` the two numbers agree
+(`Remarks.two_doors_bits`, `.two_doors_iff`; `Trial/Power/RemarksUncertain.lean`).
 
 **Over time.** The metric of Section 1 can be used in two ways if the model is uncertain, and they
 give the two versions.
 
 * *The situations tell which model holds.* Nature draws the model in a first move without duration,
-  and the players are not told. Then the formula of Section 1 gives, by hand,
-  `2^(−η L) = ∑_m p(m) 2^(−η L(m))`: "models last" with `λ = η`. This number obeys the rule for `L`
-  on beliefs, too (`beliefs_timeRule`, for finitely many situations and waits that are the same in
-  all models): the present power is "models last" with `λ = η`, and what is seen next changes the
-  belief. So if the axioms of Section 6 are asked for such a play as well, they fix the order `λ`;
-  the third demand holds then exactly if `η = ξ`.
+  and the players are not told. Then the formula of Section 1 gives
+  `2^(−η L) = ∑_m p(m) 2^(−η L(m))`: "models last" with `λ = η` (`Remarks.model_drawn_first`). This
+  number obeys the rule for `L` on beliefs, too (`beliefs_timeRule`, for finitely many situations
+  and waits that are the same in all models): the present power is "models last" with `λ = η`, and
+  what is seen next changes the belief. So if the axioms of Section 6 are asked for such a play as
+  well, they fix the order `λ`; the third demand holds then exactly if `η = ξ`.
 * *The situations are what has been seen, and the belief is a part of them.* Then the chances `q` of
   the waypoints are averages under the belief. The count of the goals is the one of "chances first"
-  for the paths of what is seen (`RoundModel.beliefCount_rec`, for rounds and goals of volume 1,
+  for the paths of what is seen (`Remarks.seenCount_eq` for trees of what can be seen, with any
+  volumes; `RoundModel.beliefCount_rec` for rounds and goals of volume 1,
   `Trial/Power/CountInfoBelief.lean`). The belief after a waypoint is the one if `h` aims at it. If
   only nature's part of the laws is uncertain, this is the belief after this waypoint whoever acts
-  how, since a waypoint contains the actions (by hand).
+  how, since a waypoint contains the actions (`Uncertain.belief_whoever`,
+  `Trial/Power/RemarksBeliefs.lean`).
 
 ### 7.3 Which chance counts if others act, too
 
@@ -888,7 +901,7 @@ The metric reads, for each waypoint, the chance to reach it when aiming at it, d
 time that this takes. In most situations this number depends on what the others do meanwhile, that
 is, the other people and the robot. The models say what it is, and no axiom in Sections 3 to 6 asks
 where it comes from. This section lists ways to get it, and says which demands leave which way. All
-statements are **[Lean]** (`Trial/AxiomPool/Others*.lean`) but where it says "by hand".
+statements are **[Lean]** (`Trial/AxiomPool/Others*.lean`; `Trial/Power/RemarksBeliefs.lean`).
 
 **One goal as a game.** Fix a person, a situation and a goal. The person has a finite list `A` of
 options, and all others together have a finite list `B` of options. If the person takes `a` and the
@@ -902,9 +915,10 @@ into one number between 0 and 1.
 | sure with secret lots: nobody sees the lot of the other side (`hidden`) | `max_x min_b ∑_a x_a M(a, b)`, `x` a lot over `A` | 1/2 |
 | sure when seeing: the person sees the option of the others first (`seeing`) | `min_b max_a M(a, b)` | 1 |
 
-In *matching pennies* both sides show heads or tails, and the person wants both to show the same. In
-every game the three sure chances stand in this order (`sureShown_le_hidden`), and the one with
-secret lots is at most the number for any belief (`believed_countsSure`).
+In *matching pennies* both sides show heads or tails, and the person wants both to show the same
+(`pennies_values`, and `Pool.pennies_belief` for a belief). In every game the three sure chances
+stand in this order (`sureShown_le_hidden`), and the one with secret lots is at most the number for
+any belief (`believed_countsSure`).
 
 **Demands and verdicts.** The full table with fifteen axioms is in `OthersTable.lean`.
 
@@ -957,7 +971,8 @@ with any weights of the paths (`Contest.count_fewer`, `ζ ≥ 0`; without weight
 `Contest.total_fewer`). So with sure chances no new option of another person or of the robot raises
 the power of a person, and new options of the robot never raise the power of all
 (`Contest.everybody_fewer`). With a belief, whatever it is, a new option of the others raises the
-power of a person in some cases (`not_adds_of_others`) and lowers it in others (by hand).
+power of a person in some cases (`not_adds_of_others`) and lowers it in others (`new_option_moves`,
+`Trial/Power/RemarksBeliefs.lean`).
 
 **Several persons at once.** Let each person have one goal, and let each number be the sure chance
 with secret lots against all others together. Then some common behaviour gives everybody at least
@@ -990,8 +1005,8 @@ off the metric and the behaviour are then. All statements are **[Lean]**
 (`Trial/Power/RoughNumbers.lean`, `RoughShift.lean`; `Trial/Rules/RoughHier.lean`, `RoughRule.lean`,
 `RoughFixed.lean`, `RoughFixedGrows.lean`, `RoughSharp.lean`, `RoughBoth.lean`, `RoughTrees.lean`,
 `RoughBothLeast.lean`, `RoughGrowsFactor.lean`, `RoughGrowsLevel.lean`, `RoughGrowsLeast.lean`,
-`RoughEven.lean`, `RoughEvenGrows.lean`) but where it says "by hand". Models that are cut or
-discretised are in `notes/error-bounds.md`.
+`RoughEven.lean`, `RoughEvenGrows.lean`). Models that are cut or discretised are in
+`notes/error-bounds.md`.
 
 **Two kinds of errors.** Either the chances are wrong by a small factor: two numbers are *right up
 to the factor* `2^ε` if neither is more than `2^ε` times the other (`Upto`). Or some chance is in

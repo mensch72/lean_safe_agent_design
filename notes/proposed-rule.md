@@ -176,15 +176,15 @@ the chance of harm at `W(s)` or below, and against every policy the humans can b
 `W(s)`, if they see the robot's action before they act (`Proposal.worstHarm_guaranteed`,
 `.worstHarm_reached` **[Lean]**).
 
-Three small examples **[by hand]**. (a) The robot leaves a door open, and harm needs a person who
-walks through: variant 1 gives 0, the variants 2 to 4 give 1. (b) The robot takes the left or the
-right way, a person does the same at the same time, and harm occurs if both are the same: variant 3
-gives 1 for either way, the others give 0. Here `W` is 1 at the start, but a robot that draws lots,
-and is not seen before the person acts, could promise 1/2. The variants do not count this: their
-strategies name one action at each state. (c) An action leads to a guess, left or right, against a
-person who decides at the same time; a wrong guess is a harm. The action has the risk 0, since a
-robot that knew the person's way would guess right; but nobody can make use of that. The risk is
-charged to the guess.
+Three small examples (`Ways.ways_charges` **[Lean]**; `Trial/Rules/RemarksWays.lean`). (a) The robot
+leaves a door open, and harm needs a person who walks through: variant 1 gives 0, the variants 2 to
+4 give 1. (b) The robot takes the left or the right way, a person does the same at the same time,
+and harm occurs if both are the same: variant 3 gives 1 for either way, the others give 0. Here `W`
+is 1 at the start, but a robot that draws lots, and is not seen before the person acts, could
+promise 1/2 (`Ways.corridor_hidden`). The variants do not count this: their strategies name one
+action at each state. (c) An action leads to a guess, left or right, against a person who decides at
+the same time; a wrong guess is a harm. The action has the risk 0, since a robot that knew the
+person's way would guess right; but nobody can make use of that. The risk is charged to the guess.
 
 *Lots that people do not see* **[Lean]**, in rounds. Let the humans not see the robot's present
 action, and let the robot draw lots. Then it can promise, from each state on, the value of a
@@ -243,11 +243,12 @@ reading that does not depend on the robot's policy (`const_exactly_one`, `own_co
 
 With reading 3 the starting point is higher than with reading 1: `W(s) ≥ V(s)`, if the humans may do
 what the robot predicts (`Proposal.leastHarm_le_worstHarm` **[Lean]**); and an action counts in full
-although the harm may be very unlikely. Example **[by hand]**: the robot can leave a gate open,
-which saves time, or shut it. It predicts that a child goes near the gate with probability 1/1000,
-and then harm occurs. Leaving the gate open contributes 0.001 in the readings 1 and 2, and 1 in
-reading 3. If the prediction is wrong and the child does go there, the readings 1 and 2 restrain the
-robot only by `0.001·b_R`.
+although the harm may be very unlikely. Example: the robot can leave a gate open, which saves time,
+or shut it. It predicts that a child goes near the gate with probability 1/1000, and then harm
+occurs. Leaving the gate open contributes 0.001 in the readings 1 and 2, and 1 in reading 3
+(`OpenHier.HiddenCoin.gate_guess`, `.gate_values` **[Lean]**; `Trial/Rules/RemarksRules.lean`). If
+the prediction is wrong and the child does go there, the readings 1 and 2 restrain the robot only by
+`0.001·b_R`.
 
 **What a whole play can cost.** Say that an action *keeps everything* if the present goal is met
 well enough after it, `L` is expected to stay at `r(s)` or above, `M` is expected to stay at `m(s)`
@@ -378,6 +379,10 @@ laws, the quantities are the old ones (`OpenHier.V_given`, `.VL_given`, `.consis
   likelier the long way, the more goals the human can reach now; so the better is the time that the
   long way takes, and the likelier is the long way. The greatest `P(s)` belongs to 3/5
   (`HierExample.picked_long` **[Lean]**).
+  All this holds for the weight `1/ω_r` of the present in `V_L`, the one of the published note, and
+  for any other positive weight `κ`: then `V_L` is `κ ω_r` times the one for `1/ω_r` with other
+  values at the edge, so the same policies fit (`OpenHier.weighMove_eq`, `.isVL_iff`,
+  `.weighRule_picked` **[Lean]**).
 
 **The formula of Section 2 on a hierarchy** (`HierProposal`). Its parts are read as follows.
 
@@ -422,8 +427,11 @@ such a number (`OpenHier.choices_rank`). Let `C = α·U + ln n`. Then **[Lean]**
 Two things are new. The rule reads the level that belongs to the mean of `V_L`. It is at most the
 mean of the level `L`, and a hand-over never lowers the mean of `L`; both by Jensen's inequality
 (`OpenHier.Q_le_after`, `.L_hand_le` **[Lean]**). So a bound on what the rule reads is one on `L`
-itself. With `M` it is different: at a hand-over with a random result the mean of `M` can rise, and
-the robot has no part in this **[by hand]**. So only the changes at the robot's moves are added up;
+itself. With `M` it is different: at a hand-over with a random result the mean of `M` never falls,
+as long as no chance to prevent something is below the floor `ε`, and it rises if one of these
+chances depends on the result; the robot has no part in this (`HierProposal.unprevented_hand_le`,
+`.unprevented_hand_lt`; in an example `M` goes from 1 to 3/2, `HierExample.coin_hand`;
+`Trial/Rules/RemarksHier.lean` **[Lean]**). So only the changes at the robot's moves are added up;
 if no hand-over raises the mean, the whole rise is bounded (`HierProposal.play_steer` **[Lean]**).
 The hypotheses can be met. In the example with two models the long way keeps everything, with the
 robot's own levels as references, and all weighted losses are together at most `ln 2`
@@ -652,7 +660,7 @@ Suppose that at every state some action keeps everything. Then, whatever the hum
 | both | both bounds (`.play_both`) |
 
 The more is charged, the rarer is an action that keeps everything. In the dilemma there is none for
-the first and for the third way **[by hand]**.
+the first and for the third way (`dilemma_none` **[Lean]**; `Trial/Rules/RemarksWays.lean`).
 
 **What singles out each way to look ahead** (`Trial/Rules/AppraisalLaws.lean`,
 `AppraisalPossible.lean`, **[Lean]**). The numbers that are rated are damages, so "higher" means
@@ -750,7 +758,7 @@ level be above the present value, `m_o(s) ≤ M_o(s)`. Then after `k` choices **
 
 As in Section 6, such an action need not exist. In the example with the switch there is none after
 the start, where an overseer can stop the robot alone: nobody is expected to press, so the `M_o` of
-this overseer is expected to rise to `G` **[by hand]**.
+this overseer is expected to rise to `G` (`switch_none` **[Lean]**; `Trial/Rules/RemarksWays.lean`).
 
 ### 9.3 Several principals
 
@@ -777,9 +785,14 @@ Q_i(a))`. Three rules for all of them together stand side by side.
 
 The first idea, `AxiomD4`, and the last one, `ReadsOwn`, hold together only if one person decides
 alone (`one_decides_iff` **[Lean]**). In the second row it matters that the players may differ from
-action to action: then a number that is added to all values changes the rule with one sum `∑_i ω_i
-Q_i(a)`, since it counts more for an action with more persons. For the same players in all actions
-this sum meets all the axioms of the row, too **[by hand]**.
+action to action: then a number that is added to all values changes the rule with one sum
+`∑_i ω_i Q_i(a)`, since it counts more for an action with more persons. For the same players in all
+actions this sum meets all the axioms of the row, too (`sum_seven`; `sum_not_allRaised` for
+different ones; `Trial/Rules/RemarksRules.lean`). It is also the product of the probabilities that
+the rules for the single persons give an action, made to add up to 1 (`sum_is_product`). If
+probabilities of several persons are multiplied in this way, each with an exponent, evidence can be
+learnt before or after the pooling exactly if the exponents add up to 1 (`pool_learn_iff`). So for
+one sum over two or more persons it matters which comes first (`sum_not_learn`).
 
 **What people can gain by exaggerating.** The robot learns the values from what people say or do. So
 it matters what a person can reach by saying something else, and what is assured to them whatever
@@ -889,7 +902,8 @@ least two persons:
 
 The facts on one lot before the play need nothing but that the report of person `i` changes only
 what the robot does when the lot falls on `i`. So `once_say` and `once_share` hold for any rule for
-one person, also with the restraints of Section 3 **[by hand]**.
+one person, also with the restraints of Section 3 (`anyOnce_say`, `anyOnce_share`,
+`Proposal.obeys_once` **[Lean]**; `Trial/Rules/RemarksLots.lean`).
 
 **Taking turns** (`Trial/Rules/PrincipalsTurns*.lean`, **[Lean]**). Between the two lotteries there
 are ways to help that remember whom they have served. A *schedule* is a list that says whom the
@@ -965,12 +979,13 @@ help several persons at once, then for every way to help without a lot, every `N
 `n ≥ ⌊log₂ N⌋` there is a play of at most `n` choices after which somebody lacks at least
 `G √(n ⌊log₂ N⌋) / 10` (`loss_many`). With at least `2^n` persons somebody can lack `n G / 2` after
 `n` choices (`loss_crowd`). So the bound of `ledger_loss` is the best possible one up to a constant
-factor, which is less than 8 for `n ≥ ⌊log₂ N⌋` **[number by hand]**. In these plays each choice has
-two actions, and the lot gives each the chance 1/2. For two kinds of persons there are offers with
-which the robot gains nothing by its choice, and one of the kinds lacks at the end at least `G/4`
-times the mean distance of a random walk from its start (`two_kinds`). With `N` persons there are
-`⌊log₂ N⌋` divisions into two kinds, one for each binary digit of a person's number. Each division
-gets its own block of choices, and some person is on the side that lacks more in every block.
+factor, which is less than 8 for all `N ≥ 2` and `n ≥ ⌊log₂ N⌋` (`loss_factor`,
+`Trial/Rules/RemarksLots.lean`). In these plays each choice has two actions, and the lot gives each
+the chance 1/2. For two kinds of persons there are offers with which the robot gains nothing by its
+choice, and one of the kinds lacks at the end at least `G/4` times the mean distance of a random
+walk from its start (`two_kinds`). With `N` persons there are `⌊log₂ N⌋` divisions into two kinds,
+one for each binary digit of a person's number. Each division gets its own block of choices, and
+some person is on the side that lacks more in every block.
 
 *The factor `√(1/2)` is the least one, too* (`LedgerSharp.lean`). For at least 8 persons, every way
 to help without a lot and every `n ≥ 1`, there is a play of `n` choices after which somebody lacks
@@ -1000,7 +1015,8 @@ the lot itself. Every probability stays within the factor `exp(lam G γ)` of the
 after `n` choices somebody lacks `y` or more is at most `N exp(−2y²/(n G²))` (`soft_loss`). Except
 for a constant factor, the logarithm of the sum is minus the mean `W` of the rule "the worst off
 first", taken over what each person has got after the action, with sizes that depend on what is due.
-So `softLedger` is the lottery times this rule on the totals **[by hand]**.
+So `softLedger` is the lottery times this rule on the totals (`softLedger_worst`,
+`Trial/Rules/RemarksLots.lean`).
 
 *Equal totals instead of shares.* If each action helps one person only, the robot can also always
 help the one who has got least so far, counted per `m_j`, for example per human if player `j` stands
@@ -1194,7 +1210,8 @@ its probability.
 **Where this is weak.** A promise is for one goal; where the present goal changes, nothing is
 promised. All chances are those of the robot's model. The axioms after luck speak of one lot. Along
 a whole play the same fraction is the level `θ·B(s)`, which a state gives by itself; in the other
-two ways the level depends on the path, so the state has to hold it **[by hand]**.
+two ways the level depends on the path, so the state has to hold it (`path_matters` **[Lean]**, two
+ways to the same state; `Trial/Rules/RemarksLots.lean`).
 
 ### 9.6 If the robot does not know what its principal wants
 
@@ -1288,8 +1305,11 @@ choice. That free information never hurts who maximises expected utility is a re
 type counts; the drawn type compares nothing between types. That a hint changes nothing on average
 is asked of each choice taken alone. For two choices together it fails for the drawn type, too:
 without a hint the two draws are independent, and after a hint that tells the type both fall on this
-type **[by hand]**. In the model the robot's own actions tell it nothing about the type. A drawn
-type is helped as if it was sure, now and later; the lots of Section 9.3 count what really follows.
+type. So a hint makes the same choice twice at least as likely, and more likely unless all types
+that may hold choose alike (`draw_twice`, `draw_twice_iff` **[Lean]**;
+`Trial/Rules/RemarksLots.lean`). In the model the robot's own actions tell it nothing about the
+type. A drawn type is helped as if it was sure, now and later; the lots of Section 9.3 count what
+really follows.
 
 ## 10. Open points, and the definitions that carry meaning
 
@@ -1305,7 +1325,8 @@ type is helped as if it was sure, now and later; the lots of Section 9.3 count w
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set
   of states in rounds, with a law of the humans under that goal; on a hierarchy it is a chain of
   waypoints, and its chance also counts the discount of the present move. The other quantities have
-  the same form; assistance differs by the factor of one round's discount **[by hand]**.
+  the same form; assistance differs by the factor of one round's discount
+  (`HierProposal.assist_unit` **[Lean]**; `Trial/Rules/RemarksRounds.lean`).
 * The belief is a function of the state. That it follows Bayes' rule is not demanded in Lean, except
   in the plays of Section 9.6.
 * Definitions that carry meaning (`notes/readings.md`, Section 5, says of the main ones what each

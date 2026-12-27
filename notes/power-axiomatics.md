@@ -200,9 +200,9 @@ outside g, and at all other states
 g (`lagCap_eq`), where β^τ is 0 if g is not reached: the round that reaches g costs the factor γ and
 each round before it the factor β. (CD) holds exactly if β = γ (`lagCap_axiomCD_iff`). Without (CN)
 negative values are left, too: if one takes such a GAC with the other sign outside g, (C2a), (C3),
-(C6a), (CF) and (CR) still hold (`sign_needed`). With (CD) the sign follows from the other axioms.
-For γ ≤ β < 1 a weight of this form for a delay is called quasi-hyperbolic discounting in economics
-([Laibson 1997](https://doi.org/10.1162/003355397555253)). [Montiel Olea and Strzalecki
+(C6a), (CF) and (CR) still hold (`turned_lag`, `sign_needed`). With (CD) the sign follows from the
+other axioms. For γ ≤ β < 1 a weight of this form for a delay is called quasi-hyperbolic discounting
+in economics ([Laibson 1997](https://doi.org/10.1162/003355397555253)). [Montiel Olea and Strzalecki
 2014](https://doi.org/10.1093/qje/qju017) have axioms for it on streams of consumption.
 
 Source note: (CD) is in the paper's source as a commented-out axiom (C7), "Consistent Delay

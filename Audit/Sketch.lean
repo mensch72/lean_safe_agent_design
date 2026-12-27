@@ -82,6 +82,7 @@ import Trial.AxiomPool.OwnTrade
 import Trial.AxiomPool.Recursion
 import Trial.AxiomPool.RecursionLemmas
 import Trial.AxiomPool.RecursionVerdicts
+import Trial.AxiomPool.RemarksLives
 import Trial.AxiomPool.RoundsBehaviour
 import Trial.AxiomPool.RoundsCopies
 import Trial.AxiomPool.RoundsSeeing
@@ -189,6 +190,8 @@ import Trial.GoalFree.ProspectsNet
 import Trial.GoalFree.ProspectsRows
 import Trial.GoalFree.ProspectsSlots
 import Trial.GoalFree.RegularisedMore
+import Trial.GoalFree.RemarksPlans
+import Trial.GoalFree.RemarksWide
 import Trial.GoalFree.RevealingPower
 import Trial.GoalFree.Revelation
 import Trial.GoalFree.Rough
@@ -196,6 +199,7 @@ import Trial.GoalFree.RoughCases
 import Trial.GoalFree.RoughLeast
 import Trial.GoalFree.RoughLots
 import Trial.GoalFree.RoughMissing
+import Trial.GoalFree.SeparatePlans
 import Trial.GoalFree.VersionsActsFixed
 import Trial.GoalFree.VersionsBetterOne
 import Trial.GoalFree.VersionsBetterOneAbove
@@ -537,7 +541,10 @@ import Trial.Power.RelabelSM
 import Trial.Power.RelabelTick
 import Trial.Power.RelabelTraj
 import Trial.Power.RelabelUnique
+import Trial.Power.RemarksBeliefs
+import Trial.Power.RemarksGames
 import Trial.Power.RemarksLevels
+import Trial.Power.RemarksUncertain
 import Trial.Power.RoughNumbers
 import Trial.Power.RoughShift
 import Trial.Power.Round
@@ -804,6 +811,11 @@ import Trial.Rules.ReferenceRoundDoorThree
 import Trial.Rules.ReferenceStartDoor
 import Trial.Rules.ReferenceStartExist
 import Trial.Rules.ReferenceStartVerdicts
+import Trial.Rules.RemarksHier
+import Trial.Rules.RemarksLots
+import Trial.Rules.RemarksRounds
+import Trial.Rules.RemarksRules
+import Trial.Rules.RemarksWays
 import Trial.Rules.RoughBoth
 import Trial.Rules.RoughBothLeast
 import Trial.Rules.RoughEven

@@ -71,7 +71,7 @@ ask = "What is the metric if it is not known which of several models holds?"
 main = []
 also = ["SafeAgents.Uncertain.eachModel_eachPerson_iff", "SafeAgents.Uncertain.onlyChances_iff", "SafeAgents.Uncertain.sameInEach_onlyChances_iff", "SafeAgents.Uncertain.eachPerson_onlyChances_iff", "SafeAgents.Uncertain.modelsLast_eachPerson_iff", "SafeAgents.Uncertain.personsLast_eachModel_iff", "SafeAgents.Uncertain.exchange_iff_mean", "SafeAgents.Uncertain.beliefs_timeRule", "SafeAgents.Uncertain.look_iff"]
 order = "`UncertainModels` (from the powers), `UncertainGoals` (from the chances of the goals), `UncertainClash` (which demands exclude each other), `UncertainLearning` (what an observation changes, distances, over time), `UncertainLeast` (how much averaged chances can hide), `UncertainLook` (the only version that a mere look leaves unchanged on average). `UncertainMean` is a theorem on means that the first one uses. For one person whose situation is not known: `CountInfo…`."
-modules = ["Power/Uncertain*"]
+modules = ["Power/Uncertain*", "Power/RemarksUncertain", "Power/RemarksBeliefs"]
 
 [[topic]]
 part = "The metric of the published note"
@@ -111,7 +111,7 @@ ask = "Which axioms that name no goal leave exactly the individual power of the 
 main = ["SafeAgents.GoalFree.goalFree_iff"]
 also = ["SafeAgents.GoalFree.TakesSpread.fails", "SafeAgents.GoalFree.AxiomLotLoss.of_scale", "SafeAgents.GoalFree.meanTime_iff"]
 order = "`Situations` states the five axioms, `Unique` has the theorem. `Needed` and `NeededPlans` show which axioms are needed; `Differences` has axioms on which this metric and Klyubin's empowerment part. `KnownMeasures` has a table of other measures in use and the axioms they meet; its last rows are in `KnownPlans` and `KnownGoals`. `VersionsMeanTime`: delays averaged by volumes."
-modules = ["GoalFree/Situations*", "GoalFree/Complete", "GoalFree/Own", "GoalFree/Unique*", "GoalFree/Differences", "GoalFree/Needed*", "GoalFree/Options*", "GoalFree/OnePlan", "GoalFree/VersionsSinglePlans", "GoalFree/Known*", "GoalFree/VersionsMeanTime*"]
+modules = ["GoalFree/Situations*", "GoalFree/Complete", "GoalFree/Own", "GoalFree/Unique*", "GoalFree/Differences", "GoalFree/Needed*", "GoalFree/SeparatePlans", "GoalFree/Options*", "GoalFree/OnePlan", "GoalFree/VersionsSinglePlans", "GoalFree/Known*", "GoalFree/VersionsMeanTime*"]
 
 [[topic]]
 part = "Power without goals"
@@ -141,7 +141,7 @@ ask = "How do the metrics of a whole play compare with the predictability of a g
 main = ["SafeAgents.GoalFree.game_chain"]
 also = ["SafeAgents.GoalFree.actsFixed_le", "SafeAgents.GoalFree.klyubin_endMenu_le", "SafeAgents.GoalFree.coinBits_le_klyubin"]
 order = "`Rounds`, `RoundsCapacity`, then `RevealingGame`. `VersionsActsFixed`, `VersionsEndState`: acts fixed in advance, and only the last state counts; `VersionsOverlap`: goals that overlap."
-modules = ["GoalFree/Rounds*", "GoalFree/Reveal*", "GoalFree/Revelation", "GoalFree/VersionsActsFixed", "GoalFree/VersionsEndState*", "GoalFree/VersionsOverlap*"]
+modules = ["GoalFree/Rounds*", "GoalFree/RemarksPlans", "GoalFree/Reveal*", "GoalFree/Revelation", "GoalFree/VersionsActsFixed", "GoalFree/VersionsEndState*", "GoalFree/VersionsOverlap*"]
 
 [[topic]]
 part = "Power without goals"
@@ -161,7 +161,7 @@ ask = "What remains if the outcomes form any measurable space?"
 main = []
 also = ["SafeAgents.GoalFree.wideAxioms_existsUnique", "SafeAgents.GoalFree.bounded_existsUnique"]
 order = "`Wide`, `WideForm`, `WideFinite` (finitely many outcomes as a special case), `WideBeyond` (where the five axioms are not enough)."
-modules = ["GoalFree/Wide*"]
+modules = ["GoalFree/Wide*", "GoalFree/RemarksWide"]
 
 [[topic]]
 part = "Power without goals"
@@ -197,7 +197,7 @@ notes = ["axiom-pool"]
 ask = "Which axioms on equity, on time and on risk hold for which order of aggregation?"
 main = []
 order = "`Orders` states the three orders of aggregation. `GeneralLives`, `GeneralTimes`, `GeneralStretches` and `GeneralStretchLaws` state axioms for every prospect with chance; the ones for sure courses (`Transfers`, `Trades`, `Stretches`, `OverTime`, …) follow. The axioms on births stand under “Births, deaths, and which human lives which life”."
-modules = ["AxiomPool/Orders*", "AxiomPool/Chance*", "AxiomPool/Compare", "AxiomPool/AcrossHumans", "AxiomPool/Agree", "AxiomPool/Stretches", "AxiomPool/Trades*", "AxiomPool/Transfers*", "AxiomPool/Future*", "AxiomPool/OverTime", "AxiomPool/OwnTrade", "AxiomPool/TwoWorlds", "AxiomPool/LaterLives", "AxiomPool/General(Lives|StretchLaws|Stretches|Times)", "AxiomPool/AddBits", "AxiomPool/Recursion*", "AxiomPool/KeepOpen"]
+modules = ["AxiomPool/Orders*", "AxiomPool/RemarksLives", "AxiomPool/Chance*", "AxiomPool/Compare", "AxiomPool/AcrossHumans", "AxiomPool/Agree", "AxiomPool/Stretches", "AxiomPool/Trades*", "AxiomPool/Transfers*", "AxiomPool/Future*", "AxiomPool/OverTime", "AxiomPool/OwnTrade", "AxiomPool/TwoWorlds", "AxiomPool/LaterLives", "AxiomPool/General(Lives|StretchLaws|Stretches|Times)", "AxiomPool/AddBits", "AxiomPool/Recursion*", "AxiomPool/KeepOpen"]
 
 [[topic]]
 part = "Rules of the robot"
@@ -237,7 +237,7 @@ ask = "What does the rule become with several harms, principals or overseers, an
 main = []
 also = ["SafeAgents.Constrained.sum_iff", "SafeAgents.Constrained.lottery_iff", "SafeAgents.Constrained.worst_iff", "SafeAgents.Constrained.Proposal.conflict_iff", "SafeAgents.Constrained.Appraisal.together_iff", "SafeAgents.Constrained.Appraisal.worst_addsUp_iff", "SafeAgents.Constrained.Appraisal.newHarm_free_iff", "SafeAgents.Constrained.Appraisal.subAdds_iff", "SafeAgents.Constrained.Appraisal.worst_iff_fewer", "SafeAgents.Constrained.Appraisal.help_iff_more", "SafeAgents.Constrained.Course.lotOnce_iff", "SafeAgents.Constrained.Course.lotEach_iff", "SafeAgents.Constrained.Course.ahead_no_share", "SafeAgents.Constrained.Course.lotOnce_iff_say", "SafeAgents.Constrained.Course.turns_iff", "SafeAgents.Constrained.Course.turns_spread_le", "SafeAgents.Ledger.ledger_share", "SafeAgents.Ledger.loss_needed", "SafeAgents.Ledger.loss_many", "SafeAgents.Ledger.leastFirst_iff", "SafeAgents.Ledger.not_close_and_shares", "SafeAgents.Constrained.Course.record_share", "SafeAgents.Constrained.Course.record_for_lots", "SafeAgents.Constrained.Course.small_steps_no_share"]
 order = "`ProposalPlus` (further parts of the rule), `Damage`, `Appraisal` (the same if it is left open what the humans do), `Overseers`, `Principals` (one choice; `PrincipalsPlay…` for whole plays, `PrincipalsTurns…` for taking turns), `Ledger…` (help with a record of what each person has got; `LedgerAhead…` for whole plays); the hierarchy versions are in the next topic (`HierPlus`, `HierDamage`, `HierAppraisal`, `HierGroups`, `HierPrincipals`)."
-modules = ["Rules/Damage*", "Rules/Appraisal*", "Rules/Solo", "Rules/Overseers*", "Rules/Principals*", "Rules/Ledger*", "Rules/ProposalPlus", "Rules/Losses"]
+modules = ["Rules/RemarksRules", "Rules/RemarksHier", "Rules/RemarksWays", "Rules/RemarksLots", "Rules/RemarksRounds", "Rules/Damage*", "Rules/Appraisal*", "Rules/Solo", "Rules/Overseers*", "Rules/Principals*", "Rules/Ledger*", "Rules/ProposalPlus", "Rules/Losses"]
 
 [[topic]]
 part = "Rules of the robot"
@@ -316,7 +316,7 @@ ask = "Do the paper's axioms leave its metrics, level by level?"
 main = ["SafeAgents.firstTheoremGAC_uncond", "SafeAgents.firstTheoremIPRound_uncond", "SafeAgents.firstTheoremPRoundSum_uncond", "SafeAgents.firstTheoremTRoundSC", "SafeAgents.firstTheoremLRoundSC"]
 also = ["SafeAgents.roundCapability_form_iff", "SafeAgents.roundCapability_iff", "SafeAgents.roundCapability_factors_iff", "SafeAgents.roundCapability_lag_iff"]
 order = "The first theorems are proved in the library. Here are the claims that turned out false, with their counter-models, and the paper's own formulas (`Axioms/Paper`). `RoundCapability…`: which axioms leave exactly the paper's capability in rounds."
-modules = ["Power/Axioms/*", "Power/(PaperResults*|IPPointwise*|LPBellman*|Limit*|Z2MatchGen*|Embedding*|RoundCopy|RoundCapability*)"]
+modules = ["Power/Axioms/*", "Power/RemarksGames", "Power/(PaperResults*|IPPointwise*|LPBellman*|Limit*|Z2MatchGen*|Embedding*|RoundCopy|RoundCapability*)"]
 
 [[topic]]
 part = "The axioms of the EMPO paper"

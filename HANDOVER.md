@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 20:40 UTC)
+## Resume here (27 December 2026, 21:20 UTC)
 
-- **State.** `main` is at merge batch 111 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 112 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,22 +16,20 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 112 (see "Next"). Since 27 December, 20:12 UTC, the session that had made the
+- **Running**: batch 113 (see "Next"). Since 27 December, 20:12 UTC, the session that had made the
   merge of 19 December goes on, on a machine and an account of its own and without agents. It works
   in one checkout, makes one gate per batch there, and pushes to `main` only. The merge batches 1 to
-  111 are on `main`, and the generated files belong to batch 111. The five files of batch 112 are
-  proved, with docstrings, notes and registers; a copy is in the private folder
-  `drafts/merge-tools/b112/`. They wait for the first full build on this machine, whose compiled
-  files were 432 commits old. The paper draft (private folder `drafts/paper-power/`, 131 pages) is
-  in step with `main`. The weekly limit of this account stood at 0 % at 20:12 UTC, 27 December, and
-  is reset on 1 January, 10:00 UTC. The user, 27 December: "do it economically! keep pushing
-  regularly, and stop when reaching 95% of the weekly usage limit.", and "before the 95% limit, only
-  stop when you have a blocker that only i can resolve and nothing else can be done instead."
-  (ruling 124).
-- **Next, in this order.** (1) Batch 112, the remarks that the paper still marks as calculated by
-  hand: gate, commit, generated files, then the marks in the paper and its section "The calculations
-  by hand". (2) The small examples of `notes/proposed-rule.md`, `notes/weighted-metric.md` and
-  `notes/goal-free.md` that are still marked "by hand". (3) Open points of the notes:
+  112 are on `main`; the generated files belong to batch 111 and are being made again. Files that
+  have not passed the gate yet are kept in the private folder `drafts/merge-tools/b113/`. The paper
+  draft (private folder `drafts/paper-power/`, 130 pages) is in step with `main` and has no mark "by
+  hand" any more. The weekly limit of this account stood at 0 % at 20:12 UTC, 27 December, and is
+  reset on 1 January, 10:00 UTC. The user, 27 December: "do it economically! keep pushing regularly,
+  and stop when reaching 95% of the weekly usage limit.", and "before the 95% limit, only stop when
+  you have a blocker that only i can resolve and nothing else can be done instead." (ruling 124).
+- **Next, in this order.** (1) Batch 113: the fixed law by Brouwer's theorem for finitely many
+  actions on each menu, not in all (`exists_fixed_law`, then `StepRule.picked_exactly_one` and what
+  follows from it in the library), and the four marks "by hand" in `notes/constrained-rules.md`. (2)
+  The generated files (`tools/browser/build.py`, `tools/map/map.py`). (3) Open points of the notes:
   `notes/proposed-rule.md` Section 10, `notes/weighted-metric.md` Section 8, `notes/goal-free.md`
   Section 18. (4) The reference site for the user (state of batch 88) can be brought up to date.
   When this list is done, the session looks for the next useful work itself (ruling 124).
@@ -68,7 +66,7 @@ step, is in `HISTORY.md`.
   and a fresh one continues from its report. The machine is stopped during a pause and started again
   afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 111 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 112 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -536,6 +534,25 @@ step, is in `HISTORY.md`.
   `Trial/GoalFree/HitOrMiss.lean`: 1024 plans that mostly fail, with the values of all metrics of
   the family from the axioms alone (`GoalFree.hitOrMiss_numbers`). Notes: `notes/proposed-rule.md`
   Section 9.3, `notes/weighted-metric.md` Section 7, `notes/goal-free.md` Section 9.
+- **Merge batch 112 (27 December, GATE-OK at 21:20 UTC): examples and remarks of three notes and of
+  the paper that were only calculated by hand, now in Lean.** Goals: two ways to count where chance
+  decides, single states as goals, the numbers of an example (`Trial/GoalFree/RemarksPlans.lean`);
+  infinite power on wide prospects (`RemarksWide.lean`); and zero-error power, the number of plans
+  whose outcomes do not overlap, which meets five axioms of the goal-free note but not the one on
+  seen lots (`SeparatePlans.lean`, `seenLot_not_implied`). Power: two doors in two models, and what
+  has been seen as the situation (`Trial/Power/RemarksUncertain.lean`); copies of goals, and a
+  discounted sum of powers (`RemarksGames.lean`); beliefs after a waypoint and about new options of
+  others (`RemarksBeliefs.lean`); two persons who change places
+  (`Trial/AxiomPool/RemarksLives.lean`); and `RoundCapabilityDelay.lean` now has its example for all
+  discounts and lags (`turned_lag`). The robot's rule: a gate and a child, two overseers one at a
+  time, one sum over the persons (`Trial/Rules/RemarksRules.lean`); a hand-over with a random
+  result, any weight of the present in `V_L` (`RemarksHier.lean`); a door, a corridor and a guess,
+  and places where no action keeps everything (`RemarksWays.lean`); one lot before any rule for one
+  person, two draws after a hint, a level that depends on the path (`RemarksLots.lean`); help in
+  rounds and on a hierarchy, a robot that stays in a room for ever (`RemarksRounds.lean`).
+  `notes/goal-free.md` and `notes/weighted-metric.md` have no mark "by hand" any more,
+  `notes/proposed-rule.md` has one (that finitely many actions on each menu suffice), and the paper
+  has none.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

@@ -1,7 +1,7 @@
 # Power without goals: axioms for individual power and for two versions of Klyubin's empowerment
 
-Status (26 December 2026): everything is proved in Lean unless marked "[by hand]"
-(`Trial/GoalFree/`, plan task 3.8 (h), rulings 121 and 122).
+Status (27 December 2026): everything is proved in Lean (`SafeAgents/GoalFree/`, `Trial/GoalFree/`;
+plan task 3.8 (h), rulings 121 and 122).
 
 ## 1. The question and the answer in brief
 
@@ -408,8 +408,9 @@ own with the chance 1/8, and otherwise fails, all failures being the same outcom
 `E = 10/8 = 1.25`, and `I_h` for `ζ = 1`, `r = 0` is `log₂ (1024/8 + 7/8) = 7.0`: a free choice
 among 1024 targets is worth 10 bits, and to count on a hit costs 3 (`hitOrMiss_numbers`). Both
 numbers follow from the axioms alone. So does the one of the metrics between: with the order `β` it
-is `(1/β) log₂ (1024^β/8 + 7/8)`, for example 2.6, 4.6 and 6.1 bits for `β = 1/4`, `1/2` and `3/4`
-(`hitOrMiss_mean`; the last three numbers are rounded by hand).
+is `(1/β) log₂ (1024^β/8 + 7/8)`, for example 2.65, 4.57 and 6.07 bits for `β = 1/4`, `1/2` and
+`3/4` (`hitOrMiss_mean`; the numbers: `Remarks.hitOrMiss_rounded` in
+`Trial/GoalFree/RemarksPlans.lean`).
 
 ## 10. Several rounds
 
@@ -426,6 +427,11 @@ place, as in the published note. All results are in `RoundsCapacity.lean`.
   with the same factor `g_ay = (P(y | a) / v_y)^(ζ−1) e^(−ζ r d_y)`, and with `N_y`, `V_y` for the
   numbers after the waypoint `y`. The 1 is for "stop here". Over the chance move, `N` takes the
   geometric mean and `V` the arithmetic mean.
+* Two remarks (`Trial/GoalFree/RemarksPlans.lean`). In a play in which nothing more or three acts
+  are open, each with the chance 1/2, `N = 3` and `V = 3.5` (`Remarks.coin_counts`). And `log₂ N`
+  obeys the recursion for the greatest value of causal entropy plus reward: each act has the reward
+  `∑_y P(y | a) log₂ g_ay`, to which the mean of the later values is added, and the acts are joined
+  by a soft maximum (`.bitsCount_soft`).
 * **A discount for each round, without "stop here"** (`roundsCapacity ζ r γ`): 0 at the end, and
   before it `max_p (I(p) + ∑_a p_a (c_a + γ ∑_y P(y | a) E_y))`. For volumes 1 and delays 0, `c_a`
   is minus `ζ − 1` times the entropy of the waypoint given the act. **`roundsCapacity_le`**: for
@@ -438,7 +444,10 @@ place, as in the published note. All results are in `RoundsCapacity.lean`.
 The count `V` has one term for each course up to a stop. This matters: with one term for each state
 in the place of one for each course, the last inequality fails if courses can merge. With `n` rounds
 of two sure options each, where the same two states follow after both, the recursion with `γ = 1`
-gives `n` bits, and there are only `2n + 1` states [by hand].
+gives `n` bits, and there are only `2n + 1` states. So for `n ≥ 3` the capacity is greater than
+`log₂` of the count of states (`Remarks.states_too_few`). The same can happen if only the chances of
+the goals are discounted, and the information about the next state is not: with one such round this
+is so exactly for `γ < 1/2` (`.waits_only_for_goals`).
 
 **Acts fixed in advance, and the end alone** **[Lean]** (`Trial/GoalFree/VersionsActsFixed.lean`,
 `VersionsEndState*.lean`). A plan is a strategy here, and an outcome is a whole course. Suppose that
@@ -908,11 +917,14 @@ asked for.
 Two remarks. With `AxiomLotForChoice` in place of the last two axioms, that is for the list of
 Section 4, the axiom on seen lots cannot be left out on prospects either (`Prospect.seenLot_needed`,
 `ProspectsNeeded.lean`). On situations, where no plan fails, the corresponding five axioms
-(`OptionAxioms`) do not imply it [by hand]: the capacity of order 0, `log₂` of the greatest value
-over the laws `p` of the plans of `min_y 1/p({a : q_a(y) > 0})`, meets them and takes the least
-value after a lot that is seen. The same formula on prospects breaks `AxiomMorePlans`: it gives one
-bit to the choice between two outcomes that each come with the chance 1/2 only, and none to the one
-plan that brings either of them with the chance 1/2.
+(`OptionAxioms`) do not imply it (`seenLot_not_implied`, `Trial/GoalFree/SeparatePlans.lean`): the
+capacity of order 0, `log₂` of the greatest value over the laws `p` of the plans of
+`min_y 1/p({a : q_a(y) > 0})`, meets them (`separateBits_axioms`) and takes the least value after a
+lot that is seen (`separate_lot`). In Lean this number is the greatest total weight that plans can
+have if no outcome is possible under plans with a total weight above 1, which is the same. The same
+formula on prospects breaks `AxiomMorePlans`: it gives one bit to the choice between two outcomes
+that each come with the chance 1/2 only, and none to the one plan that brings either of them with
+the chance 1/2 (`separate_not_better`).
 
 *Why no other metric.* Take a prospect `n` times. Split its outcomes by slots of time
 (`ProspectShared.le_slots`, `.slots_le`), keep finitely many plans, which are as good as all of them
@@ -981,8 +993,8 @@ of the densities of countably many of the `q_a` (`exists_iSup_withDensity`). The
 `WideFinite.lean`, `WideNow.lean`, `WideWaits.lean`, `WideUpper.lean`, `WideIff.lean`,
 `WideBeyond.lean`). The constructions make sense for wide prospects too, so the five axioms can be
 asked of all wide prospects of a class (`FiveOn`). One condition goes with them there, since values
-may be infinite: with finitely many outcomes the value is a real number. (The constant `∞` meets
-the five axioms themselves [by hand].) Call a wide prospect *bounded*
+may be infinite: with finitely many outcomes the value is a real number. (The constant `∞` meets the
+five axioms themselves: `top_meets_five`, `RemarksWide.lean`.) Call a wide prospect *bounded*
 (`WideProspect.Bounded`) if the volume `v` of all outcomes together is finite, and if for one number
 `C` no plan reaches a set `B` with a chance above `C v(B)`.
 

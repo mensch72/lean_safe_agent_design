@@ -16,8 +16,9 @@ the second round of delay may cost another factor than the first.
 * `lagCap_eq`: outside the goal this is `γ / β` times the EMPO paper's capability with the factor
   `β`. For `γ ≤ β < 1` a weight of this form for a delay is called quasi-hyperbolic discounting in
   economics.
-* `sign_needed`: (CN) is needed here, since without it capabilities with negative values are left,
-  too. With (CD) in its place the sign follows (`RoundCap.gap_pos`).
+* `turned_lag`, `sign_needed`: (CN) is needed here. If one turns the sign of `lagCap γ β` outside
+  the goal, all other axioms still hold, for all `γ` and `β`. With (CD) in the place of (CN) the
+  sign follows (`RoundCap.gap_pos`).
 
 The proof is that of `roundCapability_iff`, with one more step: `β` is at most 1, since otherwise a
 long chain of sure rounds before the goal would have a capability above 1 at its start, against (C3)
@@ -473,17 +474,22 @@ theorem map_turnSign_risk (ℓ : Meas ℝ ℝ) (p : ℝ) :
   unfold Meas.map
   rw [Finsupp.mapDomain_add, Finsupp.mapDomain_smul, Finsupp.mapDomain_single, turnSign_zero]
 
-/-- **(CN) is needed**: if one turns the signs outside the goal, all axioms but (CN) still hold.
+/-- **The formula with the other sign outside the goal** meets all axioms but (CN), for all factors.
 
-The result: there is a capability that meets (C2a), (C3), (C6a), (CF) and (CR), but not (CN). -/
-theorem sign_needed : ∃ C : RoundGACObject ℝ, AxiomC2a C (roundDomain ℝ) ∧
-    AxiomC3 C (roundDomain ℝ) ∧ AxiomC6a C (roundDomain ℝ) ∧ AxiomCF C (roundDomain ℝ) ∧
-    AxiomCR C (roundDomain ℝ) ∧ ¬ AxiomCN C (roundDomain ℝ) := by
-  have h0 : (0 : ℝ) < 1 / 2 := by norm_num
-  have h1 : (1 / 2 : ℝ) < 1 := by norm_num
-  obtain ⟨h2, h3, h6, hF, hR, hN⟩ := (roundCapability_lag_iff (lagCap (1 / 2) (1 / 2))).2
-    ⟨1 / 2, 1 / 2, h0, h1, h0, h1.le, fun _ _ _ _ _ _ _ => rfl⟩
-  set C := lagCap (1 / 2) (1 / 2)
+* `γ`, `h0`, `h1`: the factor of the round that reaches the goal, between 0 and 1 (`γ` implicit)
+* `β`, `hb0`, `hb1`: the factor of each round before it, positive and at most 1 (`β` implicit)
+
+The result: the turned capability meets (C2a), (C3), (C6a), (CF) and (CR), but not (CN). -/
+theorem turned_lag {γ β : ℝ} (h0 : 0 < γ) (h1 : γ < 1) (hb0 : 0 < β) (hb1 : β ≤ 1) :
+    AxiomC2a (turnCap (lagCap γ β)) (roundDomain ℝ) ∧
+      AxiomC3 (turnCap (lagCap γ β)) (roundDomain ℝ) ∧
+      AxiomC6a (turnCap (lagCap γ β)) (roundDomain ℝ) ∧
+      AxiomCF (turnCap (lagCap γ β)) (roundDomain ℝ) ∧
+      AxiomCR (turnCap (lagCap γ β)) (roundDomain ℝ) ∧
+      ¬ AxiomCN (turnCap (lagCap γ β)) (roundDomain ℝ) := by
+  obtain ⟨h2, h3, h6, hF, hR, hN⟩ := (roundCapability_lag_iff (lagCap γ β)).2
+    ⟨γ, β, h0, h1, hb0, hb1, fun _ _ _ _ _ _ _ => rfl⟩
+  set C := lagCap γ β
   have h3' : AxiomC3 (turnCap C) (roundDomain ℝ) := by
     intro n St Ar Ah Γ M π h g s hM hg
     refine ⟨fun hta => ?_, fun hta => ?_⟩
@@ -513,7 +519,7 @@ theorem sign_needed : ∃ C : RoundGACObject ℝ, AxiomC2a C (roundDomain ℝ) �
     have t' := (turnCap_gacStep h3 hN s').1
     rw [map_turnSign_risk] at t'
     linarith [hF _ p _ _ hp0 hp1 t t']
-  refine ⟨turnCap C, h2', h3', ?_, hF', ?_, fun hcon => ?_⟩
+  refine ⟨h2', h3', ?_, hF', ?_, fun hcon => ?_⟩
   · intro μ₁ μ₂ p x x' c₁ c₂ c₁' c₂' hp s₁ s₂ s₁' s₂'
     have t₁ := (turnCap_gacStep h3 hN s₁).1
     have t₂ := (turnCap_gacStep h3 hN s₂).1
@@ -537,6 +543,15 @@ theorem sign_needed : ∃ C : RoundGACObject ℝ, AxiomC2a C (roundDomain ℝ) �
     refine H.gap_ne_zero ?_
     rw [← H.lawVal_one]
     exact le_antisymm (turnCap_gacStep h3 hN s).2 (hcon.step s)
+
+/-- **(CN) is needed**: if one turns the signs outside the goal, all axioms but (CN) still hold.
+
+The result: there is a capability that meets (C2a), (C3), (C6a), (CF) and (CR), but not (CN). -/
+theorem sign_needed : ∃ C : RoundGACObject ℝ, AxiomC2a C (roundDomain ℝ) ∧
+    AxiomC3 C (roundDomain ℝ) ∧ AxiomC6a C (roundDomain ℝ) ∧ AxiomCF C (roundDomain ℝ) ∧
+    AxiomCR C (roundDomain ℝ) ∧ ¬ AxiomCN C (roundDomain ℝ) :=
+  ⟨_, turned_lag (γ := 1 / 2) (β := 1 / 2) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num)⟩
 
 end Turn
 
