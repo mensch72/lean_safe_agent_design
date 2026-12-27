@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 02:18 UTC)
+## Resume here (27 December 2026, 02:36 UTC)
 
 - **State.** `main` is at merge batch 87 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,16 +16,24 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
-  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 84 % at 01:38 UTC,
-  27 December; from 95 % on only the closing order.
-- **Next, in this order.** (1) Batch 87 is merged, its generated files are pushed, and the paper
-  draft has a section on uncertain models (private folder `drafts/paper-power/`, 105 pages). (2)
-  Batch 88: one more demand on uncertain models, that a look which changes nothing for the persons
-  changes nothing on average, and then the open points of `notes/proposed-rule.md`, Section 10, and
-  of `notes/weighted-metric.md`, Section 8. (3) The private site "What the definitions say" for the
-  batches 81 to 87. (4) From 95 % of the weekly limit on: nothing new, only the closing order (all
-  committed and pushed, paper built, pushed and sent, this file true and complete).
+- **Running**: the main session works on merge batch 88 (copies of the present state and
+  `PROGRESS.md` in the private folder `drafts/task-orders/`): (a) uncertain models, a look that
+  changes nothing for the persons (`Trial/Power/UncertainLook.lean`, proved); (b) several principals
+  over a whole play (`Trial/Rules/PrincipalsPlay.lean`, `PrincipalsPlayGain.lean`, proved;
+  `PrincipalsPlayShare.lean` in work). No agent and no helper session runs. The weekly limit is read
+  from the newest `rate_limit_event` of this session (field `seven_day.utilization`): 84 % at 02:10
+  UTC, 27 December; from 95 % on only the closing order.
+- **Next, in this order.** (1) Merge batch 88. (a) For uncertain models exactly one version of a
+  given order has the property that a look which changes nothing for the persons changes nothing on
+  average. (b) What one of several persons can gain by exaggerating over a whole play: with one lot
+  at the start at most its weight times what the softness of the robot costs; with one sum
+  everything; no way of helping that only looks ahead gives everybody their share of the whole play.
+  Then explanations, `notes/weighted-metric.md` (7.2), `notes/proposed-rule.md` (9.3, 10),
+  registers, paper draft. (2) The private site "What the definitions say" for the batches 81 to 88.
+  (3) The other open points of `notes/proposed-rule.md`, Section 10, and of
+  `notes/weighted-metric.md`, Section 8. (4) From 95 % of the weekly limit on: nothing new, only the
+  closing order (all committed and pushed, paper built, pushed and sent, this file true and
+  complete).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
