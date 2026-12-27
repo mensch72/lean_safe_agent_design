@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 03:59 UTC)
+## Resume here (27 December 2026, 04:16 UTC)
 
 - **State.** `main` is at merge batch 89 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,25 +17,26 @@ step, is in `HISTORY.md`.
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
 - **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
-  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 85 % at 03:49 UTC,
+  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 85 % at 04:01 UTC,
   27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
-  closing order is done. The dump for the browser after batch 89 runs in the gate worktree
-  (`tools/browser/build.py`). Merge batch 90 is in work in the main checkout, not committed yet:
-  `Trial/Rules/PrincipalsPlaySay.lean`, `PrincipalsTurns.lean` (copies in the private
-  `drafts/task-orders/lean/`).
-- **Next, in this order.** (1) The generated files after batch 89 (dump, map, checks). (2) The paper
-  draft has the section on uncertain wishes (Section 11.9, 109 pages); after the dump:
-  `check_names.py`, private push, PDF to the user. (3) Batch 90: ways to help several people that
-  remember what has been done. Proved: one lot before the play holds exactly if agreement of all is
-  followed and nobody's report counts for more than the weight times what it would count alone
-  (`Course.lotOnce_iff_say`, for one choice `lottery_iff_say`); if people take turns by a schedule,
-  the say of a person is at most the chance to be helped at some time, and the share at least the
-  chance to be helped always (`Course.turns_say`, `.turns_share`). To do: that both bounds are
-  sharp, so that among schedules only one lot before the play has a small say or gives shares; that
-  turns lower the risk where a play consists of separate choices; explanations, note (Section 9.3),
-  registers, merge, paper. (4) The open points of `notes/weighted-metric.md`, Section 8. (5) Closing
-  order at 95 % of the weekly limit: all committed and pushed, paper built and sent, private copies
-  made, this file true.
+  closing order is done. Merge batch 90 is in work in the main checkout, not committed yet:
+  `Trial/Rules/PrincipalsPlaySay.lean`, `PrincipalsTurns.lean`, `PrincipalsTurnsVeto.lean`,
+  `PrincipalsTurnsIff.lean`, `PrincipalsTurnsRenew.lean`, `PrincipalsTurnsSpread.lean` (all proofs
+  done, no `sorry`; copies in the private `drafts/task-orders/lean/`; explanations still missing).
+- **Next, in this order.** (1) Batch 90, ways to help several people that remember what has been
+  done. Proved: one lot before the play holds exactly if agreement of all is followed and nobody's
+  report counts for more than the weight times what it would count alone (`Course.lotOnce_iff_say`;
+  for one choice `lottery_iff_say`; for a drawn wish `Wishes.draw_iff_say`); if people take turns by
+  a schedule, the say of a person in plays with at most K choices is exactly the chance to be helped
+  at some time and the share exactly the chance to be helped always (`Course.turns_say`,
+  `.turns_share`, `.turns_say_sharp`, `.turns_share_sharp`), so that only one lot before the play
+  has a small say or gives shares (`Course.turns_iff`); a lot that is renewed with a fixed chance
+  (`Course.renew_always`, `.renew_sometime`); separate choices: the same mean, and one lot has the
+  greatest risk (`Course.turns_mean`, `.turns_spread`, `.turns_spread_le`, `.inTurn_spread`). To do:
+  explanations of all arguments, note (Section 9.3 and Section 10 of `notes/proposed-rule.md`),
+  registers, merge, dump, paper (Section 11). (2) The open points of `notes/weighted-metric.md`,
+  Section 8. (3) Closing order at 95 % of the weekly limit: all committed and pushed, paper built
+  and sent, private copies made, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
