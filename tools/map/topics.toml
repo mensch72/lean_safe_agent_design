@@ -235,8 +235,8 @@ name = "Several harms, several principals, several overseers"
 notes = ["proposed-rule"]
 ask = "What does the rule become with several harms, principals or overseers, and what does each way to combine them allow?"
 main = []
-also = ["SafeAgents.Constrained.sum_iff", "SafeAgents.Constrained.lottery_iff", "SafeAgents.Constrained.worst_iff", "SafeAgents.Constrained.Proposal.conflict_iff", "SafeAgents.Constrained.Appraisal.together_iff", "SafeAgents.Constrained.Appraisal.worst_addsUp_iff", "SafeAgents.Constrained.Appraisal.newHarm_free_iff", "SafeAgents.Constrained.Appraisal.subAdds_iff", "SafeAgents.Constrained.Appraisal.worst_iff_fewer", "SafeAgents.Constrained.Appraisal.help_iff_more", "SafeAgents.Constrained.Course.lotOnce_iff", "SafeAgents.Constrained.Course.lotEach_iff", "SafeAgents.Constrained.Course.ahead_no_share", "SafeAgents.Constrained.Course.lotOnce_iff_say", "SafeAgents.Constrained.Course.turns_iff", "SafeAgents.Constrained.Course.turns_spread_le", "SafeAgents.Ledger.ledger_share", "SafeAgents.Ledger.loss_needed", "SafeAgents.Ledger.leastFirst_iff", "SafeAgents.Ledger.not_close_and_shares"]
-order = "`ProposalPlus` (further parts of the rule), `Damage`, `Appraisal` (the same if it is left open what the humans do), `Overseers`, `Principals` (one choice; `PrincipalsPlay…` for whole plays, `PrincipalsTurns…` for taking turns), `Ledger…` (help with a record of what each person has got); the hierarchy versions are in the next topic (`HierPlus`, `HierDamage`, `HierAppraisal`, `HierGroups`, `HierPrincipals`)."
+also = ["SafeAgents.Constrained.sum_iff", "SafeAgents.Constrained.lottery_iff", "SafeAgents.Constrained.worst_iff", "SafeAgents.Constrained.Proposal.conflict_iff", "SafeAgents.Constrained.Appraisal.together_iff", "SafeAgents.Constrained.Appraisal.worst_addsUp_iff", "SafeAgents.Constrained.Appraisal.newHarm_free_iff", "SafeAgents.Constrained.Appraisal.subAdds_iff", "SafeAgents.Constrained.Appraisal.worst_iff_fewer", "SafeAgents.Constrained.Appraisal.help_iff_more", "SafeAgents.Constrained.Course.lotOnce_iff", "SafeAgents.Constrained.Course.lotEach_iff", "SafeAgents.Constrained.Course.ahead_no_share", "SafeAgents.Constrained.Course.lotOnce_iff_say", "SafeAgents.Constrained.Course.turns_iff", "SafeAgents.Constrained.Course.turns_spread_le", "SafeAgents.Ledger.ledger_share", "SafeAgents.Ledger.loss_needed", "SafeAgents.Ledger.leastFirst_iff", "SafeAgents.Ledger.not_close_and_shares", "SafeAgents.Constrained.Course.record_share", "SafeAgents.Constrained.Course.record_for_lots", "SafeAgents.Constrained.Course.small_steps_no_share"]
+order = "`ProposalPlus` (further parts of the rule), `Damage`, `Appraisal` (the same if it is left open what the humans do), `Overseers`, `Principals` (one choice; `PrincipalsPlay…` for whole plays, `PrincipalsTurns…` for taking turns), `Ledger…` (help with a record of what each person has got; `LedgerAhead…` for whole plays); the hierarchy versions are in the next topic (`HierPlus`, `HierDamage`, `HierAppraisal`, `HierGroups`, `HierPrincipals`)."
 modules = ["Rules/Damage*", "Rules/Appraisal*", "Rules/Solo", "Rules/Overseers*", "Rules/Principals*", "Rules/Ledger*", "Rules/ProposalPlus", "Rules/Losses"]
 
 [[topic]]
@@ -555,6 +555,10 @@ why = "the same words for different types"
 [[twice]]
 names = ["EventGameForm.capCount", "EventGameForm.capCountR", "goalContribution*"]
 why = "whole and real exponents"
+
+[[twice]]
+names = ["Pool.through", "Others.ownMix", "Uncertain.seenChance"]
+why = "the same sum for the volumes behind a channel, for a lot of a person, and for a belief"
 
 [[twice]]
 names = ["RoundModel.IsChild", "RoundForm.Next"]

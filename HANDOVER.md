@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 08:31 UTC)
+## Resume here (27 December 2026, 08:48 UTC)
 
-- **State.** `main` is at merge batch 98 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 99 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,19 +16,16 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. No agent and no helper session runs. The paper draft (private
-  folder `drafts/paper-power/`, 127 pages) is in step with batch 98 and has a table of symbols now
-  (its Appendix K). The weekly limit is read from the newest `rate_limit_event` of this session
-  (field `seven_day.utilization`): 91 % at 08:27 UTC, 27 December; it resets on 30 December, 23:00
-  UTC. From 95 % on nothing new is begun; only the closing order is done.
-- **Next, in this order.** (1) Batch 99: what a record can promise if a choice changes later offers
-  (`notes/proposed-rule.md`, Section 10). Idea, so far by hand only: measure what a choice takes
-  from what each person could still get if the robot helped this person alone; then
-  `Ledger.ledger_loss` speaks about whole plays. In the same batch the two groups of equal
-  definitions for which `MAP.md` gives no reason (`Births.livingAt`, `Pool.through`). (2) The least
-  factor for `η < 1` (`notes/weighted-metric.md`, Section 8). (3) The reference site after some more
-  batches. (4) Closing order at 95 % of the weekly limit: all committed and pushed, paper built and
-  sent, private copies made, this file true.
+- **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
+  the newest `rate_limit_event` of this session (field `seven_day.utilization`): 91 % at 08:38 UTC,
+  27 December; it resets on 30 December, 23:00 UTC. From 95 % on nothing new is begun; only the
+  closing order is done.
+- **Next, in this order.** (1) The generated files after batch 99, and its results in the paper
+  draft (private folder `drafts/paper-power/`, in step with batch 98; after the theorem on shares
+  without luck, one row of `claims.md`). (2) The least factor for `η < 1`
+  (`notes/weighted-metric.md`, Section 8). (3) The reference site after some more batches. (4)
+  Closing order at 95 % of the weekly limit: all committed and pushed, paper built and sent, private
+  copies made, this file true.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -58,7 +55,7 @@ step, is in `HISTORY.md`.
   after its round, and a fresh one continues from its report. The machine is stopped during a pause
   and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 98 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 99 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -382,6 +379,21 @@ step, is in `HISTORY.md`.
   average by at most the budget of the choices (`HierProposal.groups_exactly_one`, `.play_watch`).
   File: `Trial/Rules/HierGroups.lean`. Texts: `notes/proposed-rule.md`, Sections 9.4 and 10. With
   this, nothing of Section 9 is left that holds in rounds only.
+- **Merge batch 99 (27 December, GATE-OK at 08:48 UTC): what a record can promise over a whole play
+  if a choice changes what comes later.** The robot helps several persons in a finite tree of
+  choices and events, without a lot, and counts from the start of the play. (1) A record can take
+  the place of any lots that only look ahead: everybody gets on average over chance at least what
+  the lots give, less `G √(2 K ln N)`, for `N` persons, at most `K` choices, and if no choice
+  changes one of these means by more than `G` (`Course.record_for_lots`). (2) Let `V_i` be what
+  person `i` gets if the robot helps them alone, and `Z_i` what the choices can take from it, added
+  up over the play. A new lot in every choice gives at least `V_i − (1 − w_i) Z_i` (`.lots_share`),
+  and a record the same less `G √(2 K ln N)` (`.record_share`); so everybody gets about the share
+  `w_i` of `V_i` if `Z_i ≤ V_i` and no single choice takes much. Separate choices meet the first
+  condition (`.stakes_series_le`). (3) Neither condition can be left out (`.forEver_no_share`,
+  `.small_steps_no_share`). Files: `Trial/Rules/LedgerAhead.lean`, `LedgerAheadShare.lean`,
+  `LedgerAheadLimits.lean`. Texts: `notes/proposed-rule.md`, Sections 9.3 and 10. Also:
+  `Births.livingAt` is gone, `Entity.aliveAt` is used instead; `MAP.md` now gives a reason for every
+  group of equal definitions.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

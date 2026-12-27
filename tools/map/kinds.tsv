@@ -769,6 +769,9 @@ Trial/Rules/HierPrincipals	version		in rounds: PrincipalsRule
 Trial/Rules/HierPromise	version		in rounds: Promise and PromiseBest
 Trial/Rules/HierSum	version		in rounds: `Proposal.harmChance_eq_sum`
 Trial/Rules/Ledger	version		help for several persons with a record: shares of the mean of the lot in every play, without a lot
+Trial/Rules/LedgerAhead	version		a record over whole plays whose choices change what comes later; Ledger has rows of choices
+Trial/Rules/LedgerAheadLimits	verdicts		when a share of the whole play can be promised: neither condition can be left out
+Trial/Rules/LedgerAheadShare	version		shares of what a person would get alone, with new lots and with a record
 Trial/Rules/LedgerEven	version		who has got least first: totals that stay close; no way has both close totals and shares
 Trial/Rules/LedgerLimits	verdicts		without a lot the loss has to grow like the square root of the number of choices
 Trial/Rules/LedgerSoft	version		help with a record and with probabilities near those of the lot

@@ -1,3 +1,4 @@
+import Trial.Levels.EntityBirths
 import Trial.Power.BirthsCriticalTimeLists
 
 /-!
@@ -22,7 +23,7 @@ and *death* those who live now. So the level over time is then the one of one mo
 ranking for one population leaves it open in the second rule, and does not show it in the others.
 
 Under the second rule the sum at a situation is the one that ranks groups at one moment, over those
-who live there (`personSum_livesThere`).
+who live there (`personSum_livesThere`, with the group `Entity.aliveAt`).
 -/
 
 namespace SafeAgents
@@ -235,17 +236,6 @@ theorem value_lists (hT : LevelTerm p.ξ k T) :
 
 /-! ### The sum at one moment -/
 
-open Classical in
-/-- the powers of those who live in a situation.
-
-* `S`: the situations (implicit)
-* `m`: the population of lives
-* `u`: the situation
-
-The result is a group at one moment. -/
-noncomputable def livingAt (m : Population (Life S)) (u : S) : Population ℝ :=
-  (m.filter fun q => q.2.alive u).map fun q => (q.1, q.2.power u)
-
 /-- **Under the rule that counts those who live there, the sum is the one that ranks groups at one
 moment** (`critical_iff`, with `k = 2^(−ξ c)`).
 
@@ -256,20 +246,20 @@ moment** (`critical_iff`, with `k = 2^(−ξ c)`).
 
 The result is the equation. -/
 theorem personSum_livesThere (ξ k : ℝ) (m : Population (Life S)) (s u : S) :
-    personSum (countTerm ξ k livesThere) m s u = loss ξ k (livingAt m u) := by
+    personSum (countTerm ξ k livesThere) m s u = loss ξ k (Entity.aliveAt m u) := by
   classical
   induction m using Multiset.induction_on with
-  | empty => simp [personSum, loss, livingAt]
+  | empty => simp [personSum, loss, Entity.aliveAt]
   | cons q m ih =>
     obtain ⟨ω, l⟩ := q
     rw [personSum_cons, ih]
     by_cases h : l.alive u
     · have hk : livesThere (seen l s u) = true := decide_eq_true h
-      rw [countTerm, ite_eq_left hk, livingAt, livingAt,
+      rw [countTerm, ite_eq_left hk, Entity.aliveAt, Entity.aliveAt,
         Multiset.filter_cons_of_pos (p := fun q : ℝ × Life S => q.2.alive u) m h,
         Multiset.map_cons, loss, loss, Multiset.map_cons, Multiset.sum_cons]
     · have hk : ¬ livesThere (seen l s u) = true := fun h' => h (of_decide_eq_true h')
-      rw [countTerm, ite_eq_right hk, livingAt, livingAt,
+      rw [countTerm, ite_eq_right hk, Entity.aliveAt, Entity.aliveAt,
         Multiset.filter_cons_of_neg (p := fun q : ℝ × Life S => q.2.alive u) m h, mul_zero,
         zero_add]
 

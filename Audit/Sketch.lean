@@ -711,6 +711,9 @@ import Trial.Rules.HierPrincipals
 import Trial.Rules.HierPromise
 import Trial.Rules.HierSum
 import Trial.Rules.Ledger
+import Trial.Rules.LedgerAhead
+import Trial.Rules.LedgerAheadLimits
+import Trial.Rules.LedgerAheadShare
 import Trial.Rules.LedgerEven
 import Trial.Rules.LedgerLimits
 import Trial.Rules.LedgerSoft

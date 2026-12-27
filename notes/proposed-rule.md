@@ -983,11 +983,40 @@ total `got_i/m_i` at most `G/m_i` above all others (`leastFirst_iff`). Equal tot
 the gains `g_k` are the same in all `n` choices, everybody ends near the level `n/∑_k (m_k/g_k)`
 (`close_level`). So a person to whom help brings little holds all others down (`close_held_down`).
 
-*What is not covered.* `due` counts the lots of the choices that really come about. If an early
-choice decides whom the robot can serve later, this can be far less than what the robot would reach
-for a person whom it serves from the start. One lot before the play gives everybody a share of that,
-on average (`once_share`). If the first choice decides for ever between two persons, no way without
-a lot can **[by hand]**.
+*If choices change what comes later* (`LedgerAhead.lean`, `LedgerAheadShare.lean`,
+`LedgerAheadLimits.lean`, in the namespace `Course`). `due` counts the lots of the choices that
+really come about. If an early choice decides whom the robot can serve later, this can be far less
+than what the robot would reach for a person whom it serves from the start. So let a whole play be a
+finite tree (`Course`), and count from its start. Let `V_i` be what person `i` gets on average, from
+each point of the play on, if the robot serves them alone, in any way that only looks ahead, for
+example `alone` or `best`. Two numbers decide what the robot can promise:
+
+* `G`: no choice changes a `V_i` by more than `G` (`Steps`);
+* `Z_i`: what the choices can take from `V_i`, added up over the play (`stakes`).
+
+For `N ≥ 2` persons with the chances `w_i`, and at most `K` choices on each way through the play:
+
+| way to serve several persons | person `i` gets on average at least | this is about the share `w_i V_i` |
+|---|---|---|
+| one lot before the play | `w_i V_i`, if no end is worth less than 0 to them (`once_share`) | always |
+| a new lot in every choice | `V_i − (1 − w_i) Z_i` (`lots_share`) | if `Z_i ≤ V_i` |
+| a record, no lot | `V_i − (1 − w_i) Z_i − G √(2 K ln N)` (`record_share`) | if `Z_i ≤ V_i` and `G √K` is small |
+
+In the last row the mean is over chance only. The record writes down in each choice, for each
+person, what the lot would leave them of `V_i` on average, less what the action leaves them
+(`byRecord`). Separate choices, none of which changes what is offered later, have `Z_i ≤ V_i` if no
+gain is negative (`stakes_series_le`, for `best`).
+
+*Neither condition can be left out.* If one choice decides for ever whom the robot serves, then
+`Z_i = V_i`, but without a lot all persons but one get nothing (`forEver_no_share`). And let help
+for one of two persons take a small part of what the other one can still get, in each choice. Then
+for every `ε > 0` there is a play in which each of them would get 1 if served alone, and no choice
+changes this by more than `ε`; but every way without a lot leaves somebody at most `ε`, and a new
+lot in every choice leaves both at most `ε` (`small_steps_no_share`).
+
+A record can also take the place of any lots that only look ahead, for example of `lotEach`:
+everybody gets on average over chance at least what the lots give on average, less `G √(2 K ln N)`,
+where `G` now bounds what a choice changes of these means (`record_for_lots`).
 
 ### 9.4 On a hierarchy of models
 
@@ -1227,10 +1256,9 @@ type is helped as if it was sure, now and later; the lots of Section 9.3 count w
   chosen (rulings 118 and 123).
 * With the own values there may be several solutions. Several sentences pick one of them (Section
   6); they stand side by side, too.
-* **[open]** Several principals: with a record of what each person has got (Section 9.3), the exact
-  least loss, and plays in which a choice changes what can be offered later. Where situations recur
-  (Section 8), a reading of the contribution to harm that depends on the policy, and a sentence that
-  picks one of several behaviours that fit.
+* **[open]** Several principals: with a record (Section 9.3), the exact least loss. Where situations
+  recur (Section 8), a reading of the contribution to harm that depends on the policy, and a
+  sentence that picks one of several behaviours that fit.
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set
@@ -1263,9 +1291,10 @@ type is helped as if it was sure, now and later; the lots of Section 9.3 count w
   (`Course`, `lotOnce`, `lotEach`, `oneSum`, `Helps`, `LooksAhead`, `ShareOfPlay`, `SmallSayOnPlay`,
   `ReadsAlone`, `ReadsAloneNow`, `UnanimousOnPlay`, `SayCountsOnPlay`) and by schedules
   (`Course.turns`, `.sometime`, `.always`, `.renewed`, `.series`), with a record of what each person
-  has got (`Ledger.Offer`, `.due`, `.got`, `.Shares`, `.Close`, `.Blind`), and the same on a
-  hierarchy (`HierProposal.ObeysWith`, `OpenHier.leastEnd`, `.riseEnd`, `.conflictEnd`,
-  `.worstCharge`, `.helpCharge`, `.asModel`, `HierOverseer`, `HierOverseer.Includes`, `.oneAtATime`,
+  has got (`Ledger.Offer`, `.due`, `.got`, `.Shares`, `.Close`, `.Blind`; over whole plays
+  `Course.Ahead`, `.Sure`, `.Steps`, `.stakes`, `.byRecord`), and the same on a hierarchy
+  (`HierProposal.ObeysWith`, `OpenHier.leastEnd`, `.riseEnd`, `.conflictEnd`, `.worstCharge`,
+  `.helpCharge`, `.asModel`, `HierOverseer`, `HierOverseer.Includes`, `.oneAtATime`,
   `HierProposal.unpreventedBy`, `.unpreventedAny`, `HierServed`, `HierProposal.ServesAll`,
   `.ServesByLot`); a promise and the best chance that listed actions give (`Proposal.Promise`,
   `.ExactPromise`, `.bestChance`, `.UsesOnly`, `HierProposal.Promise`, `.bestAttain`, `.Steps`,
