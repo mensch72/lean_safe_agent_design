@@ -4,10 +4,10 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 13:53 UTC)
+## Resume here (27 December 2026, 14:03 UTC)
 
-- **State.** `main` is at merge batch 111 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
-  5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
+- **State.** `main` is at merge batch 111 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+  to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
   4.2 is done for the variants 0 to 4 and 4.4 for metrics that read a model at its waypoints. The 58
@@ -16,19 +16,21 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the main session. No agent and no helper session runs. The merge batches 1 to 111 are
-  on `main`, and the generated files belong to batch 111. The paper draft (private folder
-  `drafts/paper-power/`, 131 pages) is in step with `main`. The weekly limit is read from the newest
-  `rate_limit_event` of this session (field `seven_day.utilization`): 96 % at 13:44 UTC, 27
-  December; at about 98 % the session stops with everything in order and goes on after the reset (30
-  December, 23:00 UTC).
-- **Next, in this order.** (1) Batch 112, further remarks that are only calculated by hand so far:
-  rounds in which different paths meet in one state (`notes/goal-free.md`, Section 10), and the
-  small examples of `notes/proposed-rule.md` that are marked **[by hand]**; unfinished files will
-  lie in the private folder `drafts/merge-tools/b112/plain/`. (2) Open points of the notes:
-  `notes/proposed-rule.md` Section 10, `notes/weighted-metric.md` Section 8, `notes/goal-free.md`
-  Section 18. (3) After the reset the reference site for the user (state of batch 88) can be brought
-  up to date.
+- **Running**: nothing. The session that ran wave 12 stopped on 27 December, 14:05 UTC, at the
+  user's word, so that another session can go on. No agent, helper session, build, scheduled task or
+  status script runs. The merge batches 1 to 111 are on `main`, and the generated files belong to
+  batch 111. The paper draft (private folder `drafts/paper-power/`, 131 pages) is in step with
+  `main`. The weekly limit stood at 96 % at 13:44 UTC, 27 December, and is reset on 30 December,
+  23:00 UTC; a session can read it from its own newest `rate_limit_event` (field
+  `seven_day.utilization`).
+- **Next, in this order.** (1) Batch 112, further remarks that were only calculated by hand. Two
+  files are proved, but have no docstrings and no entries in the registers yet; a third is a first
+  draft that does not compile. They lie in the private folder `drafts/merge-tools/b112/`; its
+  `README.md` says what each statement covers and which steps are left. Nothing of it is on `main`.
+  (2) The small examples of `notes/proposed-rule.md` that are still marked **[by hand]**. (3) Open
+  points of the notes: `notes/proposed-rule.md` Section 10, `notes/weighted-metric.md` Section 8,
+  `notes/goal-free.md` Section 18. (4) The reference site for the user (state of batch 88) can be
+  brought up to date.
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -51,12 +53,14 @@ step, is in `HISTORY.md`.
   can move. The user's instructions: "make sure to always automatically resume all sessions when the
   limit resets!", "and keep autoresuming", and (25 December, 12:15 UTC) "can you please make sure to
   always automatically resume? mabye by setting a regular trigger?"; if one model's limit is used
-  up, continue on the other. The scheduled task "Wave 12 watchdog" (`trig_015Bnc1RdwxrDKMjox8xkmjx`,
-  hourly at minute 3, no end time) wakes the main session, which resumes its agents and moves the
-  task if the minute of the resets has moved; two more scheduled tasks wake the helper sessions A
-  and B, which are idle. An agent whose context has grown beyond about 250 000 tokens is retired
-  after its round, and a fresh one continues from its report. The machine is stopped during a pause
-  and started again afterwards: files stay, processes are gone.
+  up, continue on the other. The three scheduled tasks of wave 12 are switched off since 27
+  December, 13:59 UTC, but not deleted, because each of them wakes a session that has stopped: the
+  hourly "Wave 12 watchdog" (`trig_015Bnc1RdwxrDKMjox8xkmjx`, minute 3) the former main session, two
+  more the helper sessions A and B. A session that goes on with the work sets up an hourly task of
+  its own, bound to itself, three minutes after the minute of the resets; the prompt of the old one
+  is the model. An agent whose context has grown beyond about 250 000 tokens is retired after its
+  round, and a fresh one continues from its report. The machine is stopped during a pause and
+  started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
   each step has given is in the entries of the merge batches 1 to 111 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
@@ -595,6 +599,10 @@ lake build              # the main library
 Lake also fetches GameTheory (`elazarg/GameTheory`, pinned at the tag `v4.36.0`) and its dependency
 on first use; the default build compiles nothing of GameTheory. `lake build Trial` compiles the 23
 modules of it that the trial bridge imports (about 30 s).
+
+The scripts with which batches are assembled, checked and merged are in the private folder
+`drafts/merge-tools/`. Its `README.md` says how to set them up (folder `/home/user/bin`, gate
+worktree, scratch folder) and gives the sequences.
 
 Unpublished background material is not in this public repository. Restore it from the private
 repository (see `literature/README.md` for what belongs where):
