@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 21:20 UTC)
+## Resume here (27 December 2026, 21:28 UTC)
 
 - **State.** `main` is at merge batch 112 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -19,17 +19,21 @@ step, is in `HISTORY.md`.
 - **Running**: batch 113 (see "Next"). Since 27 December, 20:12 UTC, the session that had made the
   merge of 19 December goes on, on a machine and an account of its own and without agents. It works
   in one checkout, makes one gate per batch there, and pushes to `main` only. The merge batches 1 to
-  112 are on `main`; the generated files belong to batch 111 and are being made again. Files that
-  have not passed the gate yet are kept in the private folder `drafts/merge-tools/b113/`. The paper
-  draft (private folder `drafts/paper-power/`, 130 pages) is in step with `main` and has no mark "by
-  hand" any more. The weekly limit of this account stood at 0 % at 20:12 UTC, 27 December, and is
-  reset on 1 January, 10:00 UTC. The user, 27 December: "do it economically! keep pushing regularly,
-  and stop when reaching 95% of the weekly usage limit.", and "before the 95% limit, only stop when
-  you have a blocker that only i can resolve and nothing else can be done instead." (ruling 124).
-- **Next, in this order.** (1) Batch 113: the fixed law by Brouwer's theorem for finitely many
-  actions on each menu, not in all (`exists_fixed_law`, then `StepRule.picked_exactly_one` and what
-  follows from it in the library), and the four marks "by hand" in `notes/constrained-rules.md`. (2)
-  The generated files (`tools/browser/build.py`, `tools/map/map.py`). (3) Open points of the notes:
+  112 are on `main`, with the generated files of batch 112. Files that have not passed the gate yet
+  are kept in the private folder `drafts/merge-tools/b113/`. The paper draft (private folder
+  `drafts/paper-power/`, 130 pages) is in step with `main` and has no mark "by hand" any more. The
+  weekly limit of this account stood at 6 % at 21:24 UTC, 27 December, and is reset on 1 January,
+  10:00 UTC. The user, 27 December: "do it economically! keep pushing regularly, and stop when
+  reaching 95% of the weekly usage limit.", and "before the 95% limit, only stop when you have a
+  blocker that only i can resolve and nothing else can be done instead." (ruling 124).
+- **Next, in this order.** (1) Batch 113, files in `drafts/merge-tools/b113/`: fixed points of rules
+  on menus for finitely many actions on each menu, not in all (new file
+  `SafeAgents/Rules/FixedPoint.lean`; then `[Finite Ar]` goes in `ProposalBrouwer`, `StepRule`,
+  `EndlessRuleExists` and what follows from them); that names do not matter follows from the other
+  axioms on a choice for all three forms (`names_of_same` for data in a set, then the forms of
+  `notes/phase-b-decision-rules.md` and the theorem on soft rules of the paper with one demand
+  less); the four marks "by hand" in `notes/constrained-rules.md`. (2) The generated files
+  (`tools/browser/build.py`, `tools/map/map.py`). (3) Open points of the notes:
   `notes/proposed-rule.md` Section 10, `notes/weighted-metric.md` Section 8, `notes/goal-free.md`
   Section 18. (4) The reference site for the user (state of batch 88) can be brought up to date.
   When this list is done, the session looks for the next useful work itself (ruling 124).

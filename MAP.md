@@ -3,7 +3,7 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 935 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 947 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 55 topics. The mark in front of a module:
 
@@ -13,8 +13,8 @@ The modules stand under 55 topics. The mark in front of a module:
   * **version**, 298: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 93: compares two metrics, two layers, or a notion of this project with one from the literature
   * **verdicts**, 153: which axioms a given metric or rule meets, without a characterisation
-  * **needed**, 119: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
-  * **example**, 97: worked numbers, or a test that a definition can be computed
+  * **needed**, 120: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
+  * **example**, 108: worked numbers, or a test that a definition can be computed
   * **tools**, 173: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
@@ -28,27 +28,27 @@ The modules stand under 55 topics. The mark in front of a module:
 | [Axioms on the power of all and on long-term power](#axioms-on-the-power-of-all-and-on-long-term-power) | Which axioms force the aggregate over people with their numbers, and the discounted sum over time? |  | 14 | 27 |
 | [One list of axioms for the whole metric](#one-list-of-axioms-for-the-whole-metric) | Do the axioms leave exactly the metric of the note, with exactly one choice of its six numbers? | 1 | 6 | 8 |
 | [Plays that may never end](#plays-that-may-never-end) | What is the metric where situations can recur? | 1 | 8 | 7 |
-| [Models that are uncertain among several](#models-that-are-uncertain-among-several) | What is the metric if it is not known which of several models holds? |  |  | 7 |
+| [Models that are uncertain among several](#models-that-are-uncertain-among-several) | What is the metric if it is not known which of several models holds? |  |  | 9 |
 | [What a person can reach while others act, too](#what-a-person-can-reach-while-others-act-too) | Which chance of a goal counts if it also depends on what the other people and the robot do? |  | 3 | 11 |
 | [A model that is only roughly right](#a-model-that-is-only-roughly-right) | How far off are the metric and the robot's behaviour if the chances in the model are not quite right? |  |  | 23 |
 | [Births, deaths, and which human lives which life](#births-deaths-and-which-human-lives-which-life) | Who is counted if people are born or die, and does it matter which human lives which life? |  |  | 42 |
 | **Power without goals** | | | | |
-| [One choice with finitely many outcomes](#one-choice-with-finitely-many-outcomes) | Which axioms that name no goal leave exactly the individual power of the note? | 1 | 15 | 9 |
+| [One choice with finitely many outcomes](#one-choice-with-finitely-many-outcomes) | Which axioms that name no goal leave exactly the individual power of the note? | 1 | 15 | 10 |
 | [Klyubin's empowerment and its regularised version](#klyubins-empowerment-and-its-regularised-version) | Which axioms hold exactly for a channel capacity, and how does it compare with individual power? | 3 | 23 | 12 |
 | [The family between the two metrics](#the-family-between-the-two-metrics) | What lies between the regularised version and individual power, and which list of axioms holds for all of it? | 1 | 17 | 32 |
-| [Several rounds, and how well a goal can be read from behaviour](#several-rounds-and-how-well-a-goal-can-be-read-from-behaviour) | How do the metrics of a whole play compare with the predictability of a goal? | 1 | 4 | 7 |
+| [Several rounds, and how well a goal can be read from behaviour](#several-rounds-and-how-well-a-goal-can-be-read-from-behaviour) | How do the metrics of a whole play compare with the predictability of a goal? | 1 | 4 | 8 |
 | [Random times, plans that may fail, any number of plans](#random-times-plans-that-may-fail-any-number-of-plans) | Do the characterisations hold where outcomes come at random times or not at all? |  | 11 | 31 |
-| [Any set of outcomes](#any-set-of-outcomes) | What remains if the outcomes form any measurable space? |  |  | 14 |
+| [Any set of outcomes](#any-set-of-outcomes) | What remains if the outcomes form any measurable space? |  |  | 15 |
 | [Several persons, hierarchies, the complete metric](#several-persons-hierarchies-the-complete-metric) | Do axioms that name no goal leave exactly the complete metric of the note, on every hierarchy? | 1 | 8 | 5 |
 | **A pool of candidate axioms** | | | | |
 | [One choice: outcomes, volumes, channels, options](#one-choice-outcomes-volumes-channels-options) | Which axioms from the literature on choice and information hold for the metric of the note, and for which numbers? |  | 7 | 19 |
 | [Several decisions in a row](#several-decisions-in-a-row) | The same for games of several rounds. |  | 8 | 8 |
-| [Several people, time and chance](#several-people-time-and-chance) | Which axioms on equity, on time and on risk hold for which order of aggregation? |  |  | 30 |
+| [Several people, time and chance](#several-people-time-and-chance) | Which axioms on equity, on time and on risk hold for which order of aggregation? |  |  | 31 |
 | **Rules of the robot** | | | | |
 | [Families of rules, from axioms](#families-of-rules-from-axioms) | Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability? | 1 | 16 | 16 |
 | [What long-term power is compared with](#what-long-term-power-is-compared-with) | A decline from which level: the present one, the one at the start, the greatest that some action leaves? |  | 16 | 37 |
 | [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 38 |
-| [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 42 |
+| [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 47 |
 | [A principal whose wishes are uncertain](#a-principal-whose-wishes-are-uncertain) | The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do? |  |  | 6 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
 | [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 17 |
@@ -57,7 +57,7 @@ The modules stand under 55 topics. The mark in front of a module:
 | [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 9 | 25 |
 | **The axioms of the EMPO paper** | | | | |
 | [The objects that the axioms speak of](#the-objects-that-the-axioms-speak-of) | Which data does a metric read, and on which domain? |  | 2 | 7 |
-| [What holds, what fails, what repairs it](#what-holds-what-fails-what-repairs-it) | Do the paper's axioms leave its metrics, level by level? | 5 | 264 | 39 |
+| [What holds, what fails, what repairs it](#what-holds-what-fails-what-repairs-it) | Do the paper's axioms leave its metrics, level by level? | 5 | 264 | 40 |
 | [Moves that take time: the SemiMarkov and the Tick domain](#moves-that-take-time-the-semimarkov-and-the-tick-domain) | The same where moves have durations. | 5 |  | 35 |
 | [Goals as trajectories: which count of possibilities](#goals-as-trajectories-which-count-of-possibilities) | If a goal is a course of events, which weighted count of courses do the axioms leave? | 3 | 12 | 38 |
 | [Renaming, and the order of simultaneous events](#renaming-and-the-order-of-simultaneous-events) | Do the metrics ignore names, and the order in which simultaneous moves are written? |  | 4 | 22 |
@@ -341,6 +341,8 @@ What is the metric if it is not known which of several models holds?
 | verdicts | [`Power/UncertainLearning`](Trial/Power/UncertainLearning.lean) | Uncertain models: what an observation changes, how far the versions are apart, and long-term power (what an observation changes, how far the versions are apart, long-term power on beliefs) |
 | verdicts | [`Power/UncertainLeast`](Trial/Power/UncertainLeast.lean) | How much averaged chances can hide: the least bound (how much averaged chances can hide: the bound is the least one) |
 | verdicts | [`Power/UncertainLook`](Trial/Power/UncertainLook.lean) | A look that changes nothing for the persons (the only version for uncertain models that a mere look leaves unchanged on average) |
+| example | [`Power/RemarksBeliefs`](Trial/Power/RemarksBeliefs.lean) | Small facts about beliefs: which model holds, and what others do (beliefs on models with the persons last, after a waypoint, and on new options of others) |
+| example | [`Power/RemarksUncertain`](Trial/Power/RemarksUncertain.lean) | Small facts about uncertain models and about the rates of time (two doors in two models, what has been seen as the situation, rates that add up) |
 | tools | [`Power/UncertainMean`](Trial/Power/UncertainMean.lean) | Only the mean does not see how two drawn numbers go together (for UncertainModels: only the mean does not see how two drawn numbers go together) |
 
 ### What a person can reach while others act, too
@@ -549,6 +551,7 @@ Which axioms that name no goal leave exactly the individual power of the note?
 | verdicts | [`GoalFree/KnownPlans`](Trial/GoalFree/KnownPlans.lean) | Power without goals: measures that read how the plans are written down (measures that change if a plan is written down twice) |
 | needed | [`GoalFree/Needed`](Trial/GoalFree/Needed.lean) | Power without goals: which axioms cannot be left out (four of the five axioms) |
 | needed | [`GoalFree/NeededPlans`](Trial/GoalFree/NeededPlans.lean) | Power without goals: that further plans do not lower power cannot be left out (the fifth axiom; the others are in GoalFree/Needed) |
+| needed | [`GoalFree/SeparatePlans`](Trial/GoalFree/SeparatePlans.lean) | Plans whose outcomes do not overlap: five axioms that do not imply the one on seen lots (zero-error power: five axioms on situations do not imply the one on seen lots) |
 | example | [`GoalFree/OnePlan`](Trial/GoalFree/OnePlan.lean) | A single plan with an uncertain outcome, and two plans that end in even lots (negative values of both metrics for a single uncertain plan) |
 | tools | [`GoalFree/VersionsMeanTimeSteps`](Trial/GoalFree/VersionsMeanTimeSteps.lean) | Average times when outcomes blur: the axioms and the main step (for VersionsMeanTime) |
 
@@ -697,6 +700,7 @@ How do the metrics of a whole play compare with the predictability of a goal?
 | version | [`GoalFree/VersionsOverlap`](Trial/GoalFree/VersionsOverlap.lean) | Goals that may overlap: how much the course tells about the goal (goals that overlap: a lower bound for how well a goal can be read) |
 | link | [`GoalFree/RevealingPower`](Trial/GoalFree/RevealingPower.lean) | The individual power of the goal-revelation paper is the metric with random times |
 | link | [`GoalFree/Revelation`](Trial/GoalFree/Revelation.lean) | How well the outcome predicts the goal (bounds from the goal-revelation paper, for situations) |
+| example | [`GoalFree/RemarksPlans`](Trial/GoalFree/RemarksPlans.lean) | Small examples about plans, coins and states (two counts where chance decides, single states as goals, numbers of two examples) |
 | example | [`GoalFree/VersionsEndStateExamples`](Trial/GoalFree/VersionsEndStateExamples.lean) | Only the state at the end counts: two examples (for VersionsEndState) |
 | example | [`GoalFree/VersionsOverlapSharp`](Trial/GoalFree/VersionsOverlapSharp.lean) | Goals that may overlap: the bound is reached (the bound of VersionsOverlap is reached) |
 
@@ -776,6 +780,7 @@ What remains if the outcomes form any measurable space?
 | version | [`GoalFree/WideForm`](Trial/GoalFree/WideForm.lean) | Power without goals for any set of outcomes: six axioms single out the note's metric (characterisation with a sixth axiom, on all prospects with any outcomes) |
 | version | [`GoalFree/WideIff`](Trial/GoalFree/WideIff.lean) | Any set of outcomes: five axioms suffice for finite volume and bounded densities (characterisation with five axioms, for finite volume and bounded densities) |
 | needed | [`GoalFree/WideBeyond`](Trial/GoalFree/WideBeyond.lean) | Power without goals: where five axioms are not enough (both conditions of WideIff (finite volume, bounded densities) are needed) |
+| example | [`GoalFree/RemarksWide`](Trial/GoalFree/RemarksWide.lean) | The five axioms on wide prospects do not keep infinite power out (infinite power meets the five axioms on wide prospects) |
 | example | [`GoalFree/WideExample`](Trial/GoalFree/WideExample.lean) | Power without goals: placing a marker on a line (the power is log₂(1/error) + (1/ζ) log₂(length)) |
 | tools | [`GoalFree/WideBounded`](Trial/GoalFree/WideBounded.lean) | Power without goals: wide prospects with a finite volume and bounded densities (the class of prospects on which WideIff holds) |
 | tools | [`GoalFree/WideCells`](Trial/GoalFree/WideCells.lean) | Power without goals: finite descriptions of a space of outcomes (for Wide and WideForm) |
@@ -918,6 +923,7 @@ Which axioms on equity, on time and on risk hold for which order of aggregation?
 | verdicts | [`AxiomPool/TradesLives`](Trial/AxiomPool/TradesLives.lean) | Trades, for the orders that go through the lives |
 | verdicts | [`AxiomPool/Transfers`](Trial/AxiomPool/Transfers.lean) | Transfers of power between humans |
 | verdicts | [`AxiomPool/TransfersLives`](Trial/AxiomPool/TransfersLives.lean) | Transfers of own long-term power |
+| example | [`AxiomPool/RemarksLives`](Trial/AxiomPool/RemarksLives.lean) | Small facts about lives, about what the others do, and about a large exponent (two persons who change places, a belief in matching pennies, a limit over time) |
 | tools | [`AxiomPool/ChanceLemmas`](Trial/AxiomPool/ChanceLemmas.lean) | The pool of axioms: tools for the axioms on chance and time |
 | tools | [`AxiomPool/Compare`](Trial/AxiomPool/Compare.lean) | Tools on the three orders: one human alone, and more power in one situation |
 | tools | [`AxiomPool/RecursionLemmas`](Trial/AxiomPool/RecursionLemmas.lean) | The pool of axioms: tools for the axioms on courses of events with chance (for Recursion) |
@@ -1188,6 +1194,11 @@ What does the rule become with several harms, principals or overseers, and what 
 | example | [`Rules/AppraisalExample`](Trial/Rules/AppraisalExample.lean) | An example: a second means (a second means: the charges one by one and together lead to different behaviour in the worst case) |
 | example | [`Rules/DamageExample`](Trial/Rules/DamageExample.lean) | A dilemma: two harms, and at one state one of them must happen (shows that the two ways of charging in DamageSeveral can lead to different behaviour) |
 | example | [`Rules/OverseersExample`](Trial/Rules/OverseersExample.lean) | Two overseers and a switch: what each version of the rule notices |
+| example | [`Rules/RemarksHier`](Trial/Rules/RemarksHier.lean) | Two remarks on the rules on a hierarchy of models (a hand-over with a random result, any weight of the present in long-term power) |
+| example | [`Rules/RemarksLots`](Trial/Rules/RemarksLots.lean) | Small facts about lots, ledgers, promises and hints (one lot before any rule for one person, two draws after a hint, a level that depends on the path) |
+| example | [`Rules/RemarksRounds`](Trial/Rules/RemarksRounds.lean) | Two remarks on the rule on a hierarchy: help in rounds, and a robot that stays for ever (help in rounds and on a hierarchy, a robot that stays in a room for ever) |
+| example | [`Rules/RemarksRules`](Trial/Rules/RemarksRules.lean) | Small examples and remarks on the rules of the robot (a gate and a child, two overseers one at a time, one sum over the persons, a hint in numbers) |
+| example | [`Rules/RemarksWays`](Trial/Rules/RemarksWays.lean) | A door, a corridor and a guess: which way of counting sees what (a door, a corridor and a guess; places where no action keeps everything) |
 | tools | [`Rules/AppraisalLaws`](Trial/Rules/AppraisalLaws.lean) | Ratings that add up, and ratings by the worst of several beliefs (ratings that add up are means; ratings with "at most the sum" are the worst of several laws; used by AppraisalPossible) |
 | tools | [`Rules/ProposalPlus`](Trial/Rules/ProposalPlus.lean) | The proposed rule with further parts (one further cost in the score; used for several overseers and several principals) |
 | tools | [`Rules/Solo`](Trial/Rules/Solo.lean) | Small plays in which the robot alone decides (used by DamageExample) |
@@ -1458,7 +1469,7 @@ Do the paper's axioms leave its metrics, level by level?
 * [`roundCapability_form_iff`](Trial/Power/RoundCapabilityForms.lean#L556): The first theorem on capability in both directions: in rounds the axioms (C1a) to (C6a) hold if and only if the capability is 1 in the goal, 0 at an end outside it, and `F (E f(C(s′)))` elsewhere, for some continuous and strictly growing `f` and `F` with `F (f 0) = 0` and `F (f 1) < 1`.
 * [`roundCapability_iff`](Trial/Power/RoundCapability.lean#L1110): Five axioms leave exactly the EMPO paper's capability in rounds: (C2a), the capability is 0 exactly if the goal cannot be reached; (C3), it is 1 in the goal and below 1 elsewhere; (C6a), what two laws have in common does not matter for which is better; (CF), failure scaling; and (CDs), a sure step ….
 * [`roundCapability_factors_iff`](Trial/Power/RoundCapabilityForms.lean#L1000): Chances that multiply in place of failure scaling: (C1a) to (C6a), (CM) and (CDs) hold if and only if the capability is `(E κ ^ τ) ^ σ` for some `κ` between 0 and 1 and some `σ > 0`.
-* [`roundCapability_lag_iff`](Trial/Power/RoundCapabilityDelay.lean#L337): Capability in rounds without consistent delay.
+* [`roundCapability_lag_iff`](Trial/Power/RoundCapabilityDelay.lean#L338): Capability in rounds without consistent delay.
 * **Read first**: The first theorems are proved in the library. Here are the claims that turned out false, with their counter-models, and the paper's own formulas (`Axioms/Paper`). `RoundCapability…`: which axioms leave exactly the paper's capability in rounds.
 * Notes: [`power-axiomatics`](notes/power-axiomatics.md), [`phase-a-gac-ip`](notes/phase-a-gac-ip.md), [`phase-a-ip-findings`](notes/phase-a-ip-findings.md), [`phase-a-ptl-findings`](notes/phase-a-ptl-findings.md), [`phase-b-embedding`](notes/phase-b-embedding.md), [`phase-b-ip-lp`](notes/phase-b-ip-lp.md).
 
@@ -1764,6 +1775,7 @@ Do the paper's axioms leave its metrics, level by level?
 | needed | [`Power/PaperResultsMenuNearest`](Trial/Power/PaperResultsMenuNearest.lean) | The optimal size of a menu is not always the nearest integer to the peak |
 | needed | [`Power/RoundCapabilityNeeded`](Trial/Power/RoundCapabilityNeeded.lean) | Each of the axioms on capability in rounds is needed (one capability for each of the axioms of RoundCapability) |
 | needed | [`Power/Z2MatchGen`](Trial/Power/Z2MatchGen.lean) | On general models, formula (2) fails the composition axioms asked for all pairs (also defines the weaker axiom that Z2MatchGenMore studies) |
+| example | [`Power/RemarksGames`](Trial/Power/RemarksGames.lean) | Small facts about pairs of games, discounted sums and capabilities (copies of goals beside a game that stands still, entries of a table of aggregates, a discounted sum of powers) |
 | tools | [`Power/Axioms/FirstIPVerdictZGadget`](Trial/Power/Axioms/FirstIPVerdictZGadget.lean) | The model used in the proof of formula (2) for individual power on general models (used in FirstIPVerdictZProof) |
 | tools | [`Power/Axioms/FirstIPVerdictZProof`](Trial/Power/Axioms/FirstIPVerdictZProof.lean) | First part of the proof of formula (2) for individual power on general models (used in FirstIPVerdictZMain) |
 | tools | [`Power/Axioms/FirstIPVerdictZRec`](Trial/Power/Axioms/FirstIPVerdictZRec.lean) | General models in which the records of the humans obey their laws, and an empty claim (its domain is used further; its claim is empty, the later form is `FirstTheoremIPZFaithful`) |
