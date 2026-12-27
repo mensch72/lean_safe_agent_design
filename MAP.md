@@ -3,19 +3,19 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 670 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 874 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 883 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
-The modules stand under 53 topics. The mark in front of a module:
+The modules stand under 54 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 276: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 281: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 90: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 129: which axioms a given metric or rule meets, without a characterisation
+  * **verdicts**, 132: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 118: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
   * **example**, 91: worked numbers, or a test that a definition can be computed
-  * **tools**, 168: lemmas and constructions that other files use
+  * **tools**, 169: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
 ## Topics
@@ -29,6 +29,7 @@ The modules stand under 53 topics. The mark in front of a module:
 | [One list of axioms for the whole metric](#one-list-of-axioms-for-the-whole-metric) | Do the axioms leave exactly the metric of the note, with exactly one choice of its six numbers? | 1 | 6 | 7 |
 | [Plays that may never end](#plays-that-may-never-end) | What is the metric where situations can recur? | 1 | 8 | 7 |
 | [Models that are uncertain among several](#models-that-are-uncertain-among-several) | What is the metric if it is not known which of several models holds? |  |  | 6 |
+| [What a person can reach while others act, too](#what-a-person-can-reach-while-others-act-too) | Which chance of a goal counts if it also depends on what the other people and the robot do? |  | 3 | 10 |
 | [Births, deaths, and which human lives which life](#births-deaths-and-which-human-lives-which-life) | Who is counted if people are born or die, and does it matter which human lives which life? |  |  | 42 |
 | **Power without goals** | | | | |
 | [One choice with finitely many outcomes](#one-choice-with-finitely-many-outcomes) | Which axioms that name no goal leave exactly the individual power of the note? | 1 | 15 | 9 |
@@ -39,7 +40,7 @@ The modules stand under 53 topics. The mark in front of a module:
 | [Any set of outcomes](#any-set-of-outcomes) | What remains if the outcomes form any measurable space? |  |  | 14 |
 | [Several persons, hierarchies, the complete metric](#several-persons-hierarchies-the-complete-metric) | Do axioms that name no goal leave exactly the complete metric of the note, on every hierarchy? | 1 | 8 | 5 |
 | **A pool of candidate axioms** | | | | |
-| [One choice: outcomes, volumes, channels, options](#one-choice-outcomes-volumes-channels-options) | Which axioms from the literature on choice and information hold for the metric of the note, and for which numbers? |  | 10 | 20 |
+| [One choice: outcomes, volumes, channels, options](#one-choice-outcomes-volumes-channels-options) | Which axioms from the literature on choice and information hold for the metric of the note, and for which numbers? |  | 7 | 19 |
 | [Several decisions in a row](#several-decisions-in-a-row) | The same for games of several rounds. |  | 8 | 8 |
 | [Several people, time and chance](#several-people-time-and-chance) | Which axioms on equity, on time and on risk hold for which order of aggregation? |  |  | 30 |
 | **Rules of the robot** | | | | |
@@ -338,6 +339,43 @@ What is the metric if it is not known which of several models holds?
 | verdicts | [`Power/UncertainLearning`](Trial/Power/UncertainLearning.lean) | Uncertain models: what an observation changes, how far the versions are apart, and long-term power (what an observation changes, how far the versions are apart, long-term power on beliefs) |
 | verdicts | [`Power/UncertainLook`](Trial/Power/UncertainLook.lean) | A look that changes nothing for the persons (the only version for uncertain models that a mere look leaves unchanged on average) |
 | tools | [`Power/UncertainMean`](Trial/Power/UncertainMean.lean) | Only the mean does not see how two drawn numbers go together (for UncertainModels: only the mean does not see how two drawn numbers go together) |
+
+### What a person can reach while others act, too
+
+Which chance of a goal counts if it also depends on what the other people and the robot do?
+
+* [`Others.believed_iff`](Trial/AxiomPool/OthersBelief.lean#L238): The best mean chance over a belief: a reading has the five axioms exactly if there is a law on each list of options of the others such that the reading is the best mean chance on all tables of chances.
+* [`Others.shown_iff`](Trial/AxiomPool/OthersReadings.lean#L639): If one own option is enough: a reading has the four axioms and `AxiomShown` exactly if it is `sureShown` on all tables of chances.
+* [`Others.seeing_iff`](Trial/AxiomPool/OthersReadings.lean#L679): If one option of the others is enough: a reading has the four axioms and `AxiomSeeing` exactly if it is `sureSeeing` on all tables of chances.
+* [`Others.hidden_iff`](Trial/AxiomPool/OthersReadings.lean#L760): If lots add nothing new, for neither side: a reading has `AxiomSure`, `AxiomRise`, `AxiomOwnLots` and `AxiomOthersLots` exactly if it is the sure chance with secret lots, `sureHidden`, on all tables of chances.
+* [`Others.atOnce_iff`](Trial/AxiomPool/OthersAtOnce.lean#L103): The only reading that counts what can be made sure of and that both sides can reach at once is the sure chance with secret lots.
+* [`Others.beliefs_iff`](Trial/AxiomPool/OthersBeliefs.lean#L327): A set of beliefs: a reading has the five axioms exactly if there is a nonempty set of laws on each list of options of the others such that the reading is the best chance that some lot gives under each of them.
+* [`Others.cautious_iff`](Trial/AxiomPool/OthersRobot.lean#L221): A belief about the people and caution about the robot: a reading for three sides has the seven axioms exactly if it is the mixed reading for some belief, on all tables of chances.
+* [`Others.not_adds_of_others`](Trial/AxiomPool/OthersBelief.lean#L268): A belief about the others or more options never help: not both.
+* [`Others.named_goal`](Trial/AxiomPool/OthersReadings.lean#L584): Goals that name the own option: if the goal is reached only with the option `a`, each reading with the four axioms gives the least chance over what the others may do.
+* [`Others.Contest.sureAlong_isGreatest`](Trial/AxiomPool/OthersPlay.lean#L426): For a goal that is a path the sure chances are multiplied: the greatest chance of the path that some plan of the person makes sure of is the product of the sure chances of the moves.
+* [`Others.Contest.total_fewer`](Trial/AxiomPool/OthersPlay.lean#L577): With fewer options of the others the sum over all paths does not fall.
+* **Read first**: `OthersTable` has the table of all verdicts. The files behind it: `OthersReadings` (sure chances), `OthersBelief` (a belief), `OthersAtOnce` (both sides at once), `OthersBeliefs` (several beliefs), `OthersRobot` (the robot apart from the people), `OthersPlay` (whole plays); `OthersValue` has the minimax theorem. `Others` and `OthersGames` are earlier: a round with a second player, and the power of a group.
+* Notes: [`weighted-metric`](notes/weighted-metric.md), [`axiom-pool`](notes/axiom-pool.md).
+
+| | in the library, `SafeAgents/` | what it holds |
+|---|---|---|
+| R (1) | [`AxiomPool/OthersGoals`](SafeAgents/AxiomPool/OthersGoals.lean) | The pool of axioms: humans and goals without influence, links and delays |
+| P | [`AxiomPool/OthersGames`](SafeAgents/AxiomPool/OthersGames.lean) | The pool of axioms: examples with a second player, and the power of groups |
+| verdicts | [`AxiomPool/Others`](SafeAgents/AxiomPool/Others.lean) | The pool of axioms: freedom of choice when others move too |
+
+| | in the trial, `Trial/` | what it holds |
+|---|---|---|
+| version | [`AxiomPool/OthersBelief`](Trial/AxiomPool/OthersBelief.lean) | A belief about the others (a belief about the others, from the sum of the chances of exclusive goals) |
+| version | [`AxiomPool/OthersBeliefs`](Trial/AxiomPool/OthersBeliefs.lean) | Several beliefs at once, and the least mean (a set of beliefs about the others) |
+| version | [`AxiomPool/OthersPlay`](Trial/AxiomPool/OthersPlay.lean) | What a person can make sure of in a whole play (sure chances in a whole play) |
+| version | [`AxiomPool/OthersReadings`](Trial/AxiomPool/OthersReadings.lean) | Which number describes what a person can reach while others act, too (sure chances: seen by the others, with secret lots, seeing the others) |
+| version | [`AxiomPool/OthersRobot`](Trial/AxiomPool/OthersRobot.lean) | A belief about the other people and caution about the robot (a belief about the other people and caution about the robot) |
+| verdicts | [`AxiomPool/OthersAtOnce`](Trial/AxiomPool/OthersAtOnce.lean) | Can both sides get at the same time what their numbers say? (whether both sides can get their numbers at the same time) |
+| verdicts | [`AxiomPool/OthersJoined`](Trial/AxiomPool/OthersJoined.lean) | Players who join, with the humans they stand for (coalitions and annexations, seen from the power of all humans together) |
+| verdicts | [`AxiomPool/OthersNeeded`](Trial/AxiomPool/OthersNeeded.lean) | No axiom in the lists can be left out (no axiom in the lists of the other files can be left out) |
+| verdicts | [`AxiomPool/OthersTable`](Trial/AxiomPool/OthersTable.lean) | The table of verdicts: four readings, fifteen axioms (fifteen axioms and four readings) |
+| tools | [`AxiomPool/OthersValue`](Trial/AxiomPool/OthersValue.lean) | What a person can make sure of, whatever the others do (the sure chance with secret lots (minimax theorem), and what the other files use of it) |
 
 ### Births, deaths, and which human lives which life
 
@@ -730,12 +768,9 @@ Which axioms from the literature on choice and information hold for the metric o
 | R (1) | [`AxiomPool/ChannelsLoss`](SafeAgents/AxiomPool/ChannelsLoss.lean) | The pool of axioms without goals: lost outcomes and noise |
 | R (1) | [`AxiomPool/ChannelsNumbers`](SafeAgents/AxiomPool/ChannelsNumbers.lean) | The pool of axioms without goals: numbers of outcomes and of options |
 | R (8) | [`AxiomPool/Menus`](SafeAgents/AxiomPool/Menus.lean) | The pool of axioms: what one person can bring about |
-| R (1) | [`AxiomPool/OthersGoals`](SafeAgents/AxiomPool/OthersGoals.lean) | The pool of axioms: humans and goals without influence, links and delays |
 | R (1) | [`AxiomPool/Volumes`](SafeAgents/AxiomPool/Volumes.lean) | The pool of axioms: volumes behind a channel |
-| P | [`AxiomPool/OthersGames`](SafeAgents/AxiomPool/OthersGames.lean) | The pool of axioms: examples with a second player, and the power of groups |
 | verdicts | [`AxiomPool/ChannelsMeaning`](SafeAgents/AxiomPool/ChannelsMeaning.lean) | The pool of axioms without goals: power read as information, guesses or goals attained (one round, information, guesses, goals attained; several rounds: GeneralRoundsNumbers) |
 | verdicts | [`AxiomPool/ChannelsSplit`](SafeAgents/AxiomPool/ChannelsSplit.lean) | The pool of axioms without goals: outcomes split by lot, and names (one round; several rounds: GeneralRoundsSplit) |
-| verdicts | [`AxiomPool/Others`](SafeAgents/AxiomPool/Others.lean) | The pool of axioms: freedom of choice when others move too |
 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
@@ -756,7 +791,6 @@ Which axioms from the literature on choice and information hold for the metric o
 | verdicts | [`AxiomPool/OptionsPrevent`](Trial/AxiomPool/OptionsPrevent.lean) | To attain and to prevent, with volumes and times (extends a verdict of OptionsWidths to outcomes with volumes and times) |
 | verdicts | [`AxiomPool/OptionsRedundant`](Trial/AxiomPool/OptionsRedundant.lean) | The pool of axioms: options that make each other redundant |
 | verdicts | [`AxiomPool/OptionsWidths`](Trial/AxiomPool/OptionsWidths.lean) | The pool of axioms: prevention, best options, and what a choice changes (OptionsPrevent and OptionsDifference extend two of the verdicts) |
-| verdicts | [`AxiomPool/OthersJoined`](Trial/AxiomPool/OthersJoined.lean) | Players who join, with the humans they stand for (coalitions and annexations, seen from the power of all humans together) |
 | needed | [`AxiomPool/ShortListNeeded`](Trial/AxiomPool/ShortListNeeded.lean) | The short list of axioms for one round: each is needed, and a fifth one gives `ζ > 1` (also: a fifth axiom gives the range of the exponent above 1) |
 | tools | [`AxiomPool/OptionsLemmas`](Trial/AxiomPool/OptionsLemmas.lean) | The pool of axioms: freedom of choice, lemmas |
 
@@ -2536,7 +2570,7 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `EventGameForm.pathLawFrom` (`SafeAgents/Core/Fin`) | `KernelForm.pathLawFrom` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `EventGameForm.weight` (`SafeAgents/Core/Fin`) | `KernelForm.weight` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `GoalFree.AxiomsShared` (`SafeAgents/GoalFree/Situations`) | `GoalFree.ProspectShared` (`SafeAgents/GoalFree/Prospects`) | one list for two classes of situations |
-| `GoalFree.echo` (`Trial/GoalFree/VersionsEndStateExamples`) | `CIRL.TwoButtons.left` (`Trial/CIRL/VersionsBeliefTwo`), `Entity.Team.fixed` (`Trial/Levels/EntityTeamEx`), `EntryCount.Halves.rows` (`Trial/Levels/FamilyCount`), `Mind.Urn.bet` (`Trial/Mind/VersionsLawSet`) | data of examples |
+| `GoalFree.echo` (`Trial/GoalFree/VersionsEndStateExamples`) | `Others.pennies` (`Trial/AxiomPool/OthersAtOnce`), `CIRL.TwoButtons.left` (`Trial/CIRL/VersionsBeliefTwo`), `Entity.Team.fixed` (`Trial/Levels/EntityTeamEx`), `EntryCount.Halves.rows` (`Trial/Levels/FamilyCount`), `Mind.Urn.bet` (`Trial/Mind/VersionsLawSet`) | data of examples |
 | `GoalSet.par` (`SafeAgents/Models/Domains/Parallel/Product`) | `GoalSet.prod` (`SafeAgents/Models/Domains/Operations`) | the same words for different types |
 | `HierMetric.Same` (`SafeAgents/Power/WholeMetricNumbers`) | `HierMetricTop.Same` (`Trial/Power/WholeMetricTop`) | without and with the value `∞` |
 | `HierProposal.Unseen` (`Trial/Rules/OverseerPlans`) | `OpenHier.Hides` (`Trial/Rules/VersionsHiddenHier`), `Constrained.Proposal.Unseen` (`Trial/Rules/VersionsHidden`) | in rounds and on hierarchies |
@@ -2557,7 +2591,7 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `Pool.AxiomDeathLeastAny` (`SafeAgents/AxiomPool/OthersGoals`) | `Pool.AxiomLeastPower` (`Trial/AxiomPool/OptionsChance`) | one demand under two headings of the catalogue |
 | `Pool.Menu.Ok` (`SafeAgents/AxiomPool/Menus`) | `Entity.Team.Ok` (`Trial/Levels/EntityTeam`) | the same words for different types |
 | `Pool.soft` (`Trial/AxiomPool/RoundsBehaviour`) | `Constrained.Course.soft` (`Trial/Rules/PrincipalsPlay`) | the same words for different types |
-| `Pool.through` (`SafeAgents/AxiomPool/Volumes`) | `Uncertain.seenChance` (`Trial/Power/UncertainLearning`) | the same words for different types |
+| `Pool.through` (`SafeAgents/AxiomPool/Volumes`) | `Others.ownMix` (`Trial/AxiomPool/OthersValue`), `Uncertain.seenChance` (`Trial/Power/UncertainLearning`) |  |
 | `PowerPolicy.cap` (`Trial/Examples/PowerPolicy`) | `PowerRound.cap` (`Trial/Examples/PowerRound`) | data of examples |
 | `PowerPolicy.capTab` (`Trial/Examples/PowerPolicy`) | `PowerRound.capTab` (`Trial/Examples/PowerRound`) | data of examples |
 | `RoundModel.IsChild` (`SafeAgents/Power/Axioms/CountTree`) | `RoundForm.Next` (`Trial/Power/Embedding`) | the same words for different types |
