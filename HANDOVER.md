@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 02:13 UTC)
+## Resume here (27 December 2026, 02:18 UTC)
 
 - **State.** `main` is at merge batch 87 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -19,13 +19,13 @@ step, is in `HISTORY.md`.
 - **Running**: the main session. No agent and no helper session runs. The weekly limit is read from
   the newest `rate_limit_event` of this session (field `seven_day.utilization`): 84 % at 01:38 UTC,
   27 December; from 95 % on only the closing order.
-- **Next, in this order.** (1) The generated files after batch 87. (2) The paper draft (private
-  folder `drafts/paper-power/`): a section on uncertain models with claims and index of formal
-  statements; build, push, send the PDF. (3) The private site "What the definitions say" for the
-  batches 81 to 87. (4) The open points of `notes/proposed-rule.md`, Section 10, and of
-  `notes/weighted-metric.md`, Section 8. (5) From 95 % of the weekly limit on: nothing new, only the
-  closing order (all committed and pushed, paper built, pushed and sent, this file true and
-  complete).
+- **Next, in this order.** (1) Batch 87 is merged, its generated files are pushed, and the paper
+  draft has a section on uncertain models (private folder `drafts/paper-power/`, 105 pages). (2)
+  Batch 88: one more demand on uncertain models, that a look which changes nothing for the persons
+  changes nothing on average, and then the open points of `notes/proposed-rule.md`, Section 10, and
+  of `notes/weighted-metric.md`, Section 8. (3) The private site "What the definitions say" for the
+  batches 81 to 87. (4) From 95 % of the weekly limit on: nothing new, only the closing order (all
+  committed and pushed, paper built, pushed and sent, this file true and complete).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
