@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 20:16 UTC)
+## Resume here (28 December 2026, 20:21 UTC)
 
 - **State.** `main` is at merge batch 143 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,8 +16,7 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: nothing runs. Everything is at batch 143, except the paper draft (batch 142); the
-  generated files are being built.
+- **Running**: nothing runs. Everything is at batch 143, except the paper draft (batch 142).
 - **Next, in this order.** (1) the paper draft for batch 143 (Section 9.5 and Section 14.3 on
   accounts; claims from X225, rows in the index of formal statements), (2) Open points of the notes:
   `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md`
