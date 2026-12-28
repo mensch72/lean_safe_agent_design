@@ -478,6 +478,8 @@ Trial/Power/BirthsKindsNumbersForm	version		weights for the kinds and one diviso
 Trial/Power/BirthsKindsNumbersLists	version		the lists for the three rules over time, with a divisor; when the divisor is constant
 Trial/Power/BirthsKindsNumbersSeen	verdicts		each demand over time as a condition on the weights and the divisor
 Trial/Power/BirthsKindsNumbersWeights	tools		for BirthsKindsNumbersForm
+Trial/Power/BirthsLevelForm	version		a critical level over time: copies of all humans leave a power on each side of the level
+Trial/Power/BirthsLevelLists	version		the lists for the three rules with a critical level, for all exponents; what happens near the level
 Trial/Power/BirthsMeans	tools		means over groups of people, first facts; for BirthsMeansForm
 Trial/Power/BirthsMeansForm	version		all means over groups of people, by axioms
 Trial/Power/BirthsMeansScale	tools		only the shares of the numbers count, without continuity; for BirthsMeansForm
@@ -491,6 +493,7 @@ Trial/Power/BirthsNumbersTable	verdicts		what each axiom on births asks of this 
 Trial/Power/BirthsSeen	version		metrics that see whether a human lives now and there; the axioms over time
 Trial/Power/BirthsSeenAxioms	verdicts		each axiom over time as a condition on the weights
 Trial/Power/BirthsSeenLists	version		the lists for the rules (A), (B) and (C) over time
+Trial/Power/BirthsSigned	version		the lists for the three rules, for losses of any sign
 Trial/Power/BirthsTime	version		definitions of the rules of counting and the axioms; first facts on all rules
 Trial/Power/BirthsTimeHier	link		every course of events occurs in a hierarchy, so the counterexamples hold there too
 Trial/Power/BirthsTimeVerdicts	verdicts

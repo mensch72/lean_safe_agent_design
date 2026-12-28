@@ -616,6 +616,30 @@ no death is a gain exactly if `c ≤ 0` (`there_noGain`). If the values themselv
 compares different populations too, the axioms leave the same three rules, with the level of one
 moment (`value_lists`, `BirthsCriticalTimeValues.lean`).
 
+*A critical level, for all exponents* (batch 121; `BirthsSigned.lean`, `BirthsLevelForm.lean`,
+`BirthsLevelLists.lean`). Let `x = ∑ ω (2^(−ξ I) − 2^(−ξ c))` be the sum of those who count. It is
+positive if they fall short of the level `c`, and negative if they are above it. At one moment only
+the order of these sums is given, so over time any increasing function of `x` could be added up. One
+axiom settles this, *copies*: if every human is replaced by the same number `t > 0` of humans with
+the same life, two courses of events compare as before. With the axioms on one moment
+(`critical_iff`) and two of *absent*, *death* and *own values* it leaves exactly, up to an amount
+and a factor, `x^r` for a shortfall and `−b |x|^r` for a surplus (`level_all_iff`,
+`level_there_iff`, `level_now_iff`); all three demands contradict each other (`level_not_three`).
+
+* *One number more.* Besides the exponent over time `η = r ξ` there is `b > 0`, how much a surplus
+  counts against a shortfall. The note's metric does not have it, since without a level there is no
+  surplus.
+* *Near the level.* Let a group with the power `c > 0` gain or lose a little power. If `η > ξ`, this
+  counts for nothing in the first order; if `η < ξ`, it counts more than in any proportion
+  (`level_near`). It counts in proportion, and gains count as losses do, exactly if `η = ξ` and
+  `b = 1` (`level_small_iff`). Then the long-term value is the mean of the discounted sums from
+  above.
+* *The soft rule.* The note's rule weighs an action by a power of the long-term loss that is
+  expected after it. With a level, losses have both signs. If the odds of two actions may read their
+  losses only, and copies of all humans do not change them, then the robot sees only on which side
+  of the level an action leads (`weigh_copies`). A soft rule with a level has to read more, for
+  instance how many humans live now.
+
 *If a metric may look at whole lives.* Now let the weight of a human depend on the whole set of
 situations in which it lives, past ones included, and on `s` and `u` (`BirthsWhole*.lean`). One more
 axiom is then used, *reach*: only what can still come about matters. It holds exactly if the weight
@@ -1211,10 +1235,9 @@ left all levels are too low, by at most 0.76 bits.
   and what the robot is to do where there is none (Section 7.1).
 * Births and deaths, beyond Section 6: at one moment and over time, lists of axioms leave exactly
   one version each, and over time they do so for every metric of one moment in which a common gain
-  counts in full, and for a critical level if `η = ξ`. For a critical level and `η ≠ ξ` there are no
-  lists yet. The powers in the counterexamples are given, not computed from goals. On a hierarchy
-  every player counts in every situation and for the same number of humans, so a group that grows or
-  shrinks has to be split into several players.
+  counts in full, and with a critical level for all exponents. The powers in the counterexamples are
+  given, not computed from goals. On a hierarchy every player counts in every situation and for the
+  same number of humans, so a group that grows or shrinks has to be split into several players.
 * What a person can reach while others act (Section 7.3): a robot that does not see what the other
   people do, with the least chance outside of the mean; whole plays of three sides or more;
   infinitely many options; plays that need not end.

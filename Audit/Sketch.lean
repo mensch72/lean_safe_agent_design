@@ -420,6 +420,8 @@ import Trial.Power.BirthsKindsNumbersForm
 import Trial.Power.BirthsKindsNumbersLists
 import Trial.Power.BirthsKindsNumbersSeen
 import Trial.Power.BirthsKindsNumbersWeights
+import Trial.Power.BirthsLevelForm
+import Trial.Power.BirthsLevelLists
 import Trial.Power.BirthsMeans
 import Trial.Power.BirthsMeansForm
 import Trial.Power.BirthsMeansScale
@@ -433,6 +435,7 @@ import Trial.Power.BirthsNumbersTable
 import Trial.Power.BirthsSeen
 import Trial.Power.BirthsSeenAxioms
 import Trial.Power.BirthsSeenLists
+import Trial.Power.BirthsSigned
 import Trial.Power.BirthsTime
 import Trial.Power.BirthsTimeHier
 import Trial.Power.BirthsTimeVerdicts

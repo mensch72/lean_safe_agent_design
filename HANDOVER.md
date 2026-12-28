@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 02:54 UTC)
+## Resume here (28 December 2026, 03:09 UTC)
 
-- **State.** `main` is at merge batch 120 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 121 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,11 +16,11 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the paper and the short document for batch 120, then batch 121, persons who are born
-  or die on a hierarchy of models (see "Next"). Since 27 December, 20:12 UTC, the session that had
+- **Running**: the paper and the short document for batch 121, then batch 122, the robot's soft rule
+  where persons are born or die (see "Next"). Since 27 December, 20:12 UTC, the session that had
   made the merge of 19 December goes on, on a machine and an account of its own and without agents.
   It works in one checkout, makes one gate per batch there, and pushes to `main` only. The merge
-  batches 1 to 120 are on `main`; the generated files are at batch 119. Files that have not passed
+  batches 1 to 121 are on `main`; the generated files are at batch 119. Files that have not passed
   the gate yet are kept in the private folder `drafts/merge-tools/b<batch>/`. The paper draft
   (private folder `drafts/paper-power/`, 134 pages) is in step with `main`. The short document on
   one candidate metric, which the user asked for in December, is up to date with batch 119 (4 pages,
@@ -32,15 +32,15 @@ step, is in `HISTORY.md`.
   (ruling 124), and "when a 5-hour limit lifts, always resume automatically (set a trigger!)"
   (ruling 125).
 - **Next, in this order.** (1) The points that the short document lists as "without a theorem yet":
-  persons who are born or die, long-term power for events at a finite rate. (2) Open points of the
-  notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
-  `notes/proposed-rule.md` Section 10; further marks "by hand" in Lean headers and in the notes on
-  power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session
-  looks for the next useful work itself (ruling 124). After each two or three batches the generated
-  files (`tools/browser/build.py`, `tools/map/map.py`). The private reference page for the user
-  ("What the definitions say", state of batch 88) belongs to another account and cannot be reached
-  from here; it needs no change, because no definition behind a main theorem has changed since
-  (compared on 27 December).
+  the soft rule where persons are born or die (batch 122), long-term power for events at a finite
+  rate. (2) Open points of the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md`
+  Section 18, `notes/proposed-rule.md` Section 10; further marks "by hand" in Lean headers and in
+  the notes on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done,
+  the session looks for the next useful work itself (ruling 124). After each two or three batches
+  the generated files (`tools/browser/build.py`, `tools/map/map.py`). The private reference page for
+  the user ("What the definitions say", state of batch 88) belongs to another account and cannot be
+  reached from here; it needs no change, because no definition behind a main theorem has changed
+  since (compared on 27 December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -77,7 +77,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 120 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 121 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -694,6 +694,20 @@ step, is in `HISTORY.md`.
   fits the soft rule (`ChainHier.consistent_exactly_one`), and all this is an ordinary hierarchy
   with a copy of each model for each chain above it (`copies`). In `notes/hierarchy-metric.md`,
   Section 4; two points of its Section 5 are settled. Results only, no choice of a version.
+- **Merge batch 121 (28 December, GATE-OK at 03:09 UTC): births and deaths over time with a critical
+  level, for all exponents.** Until now there were lists of axioms only for `η = ξ`. *Any sign*
+  (`Trial/Power/BirthsSigned.lean`): with a critical level `c` a group has a loss `x = ∑ ω (2^(−ξ I)
+  − 2^(−ξ c))` of either sign; the three demands *absent*, *death* and *own values* leave the same
+  rules on who counts as before, for any function of the group that is added up over time. *The
+  form* (`BirthsLevelForm.lean`, `BirthsLevelLists.lean`): if copies of all humans change no
+  comparison, the long-term value adds up `x^r` for a shortfall and `−b |x|^r` for a surplus, with
+  two free numbers, `η = r ξ` and `b > 0` (`level_all_iff`, `level_there_iff`, `level_now_iff`,
+  `level_not_three`). *Near the level* small changes count for nothing in the first order if `η > ξ`
+  and more than in any proportion if `η < ξ` (`level_near`); they count in proportion, and gains as
+  losses do, exactly if `η = ξ` and `b = 1` (`level_small_iff`). *The soft rule:* if it reads only
+  the long-term losses and copies change nothing, the robot sees only on which side of the level an
+  action leads (`weigh_copies`). In `notes/weighted-metric.md`, Section 6.1. Results only, no choice
+  of a version.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 
