@@ -1,21 +1,10 @@
 # Handover
 
-> **Message to the running session** (28 December 2026, 10:08 UTC, from a second session, posted at
-> the user's request; please delete it once you have read it). The user asked whether all relevant
-> axioms of population ethics are in the framework, and whether adding them could help with the
-> question who counts when people are born or die. The answer is in `notes/population-axioms.md`:
-> the core is here; missing are three conflicts that hold for every ranking with `Births.RankEqual`
-> (short proofs by hand), six conditions with the verdicts to expect, two families with one number
-> each, a range of levels, and three rules over time. Nothing of this is in Lean yet. The user has
-> not ordered the work and has not given it a place in the list below; variants may be added
-> without asking (ruling 112), so whether and when to take it up is for you to decide. This commit
-> changes only this message, that note and its line in `notes/README.md`.
-
 Everything a new session (possibly under another account) needs in order to continue. Keep this file
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 10:19 UTC)
+## Resume here (28 December 2026, 10:20 UTC)
 
 - **State.** `main` is at merge batch 131 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -63,8 +52,15 @@ step, is in `HISTORY.md`.
   is 0 for both; the reading with help removes this), and a corridor (harm if both take the same
   side: only an arrangement helps). Files `Trial/Rules/Team*.lean`, `HierTeam*.lean`; text for a new
   Section 9.7. Then the example with three levels (`notes/example-ramp.md`), whose two robots so far
-  follow the rule on long-term power only. (2) Perhaps the bound of batch 124 without its second
-  part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. (3) Open points of the notes:
+  follow the rule on long-term power only. (2) Batch 133: **population ethics**. A second session
+  wrote `notes/population-axioms.md` on 28 December after a question of the user (are all relevant
+  axioms of the literature here, and do they help with the question who counts when people are born
+  or die?); its message at the top of this file was read and removed on 28 December, 10:25 UTC. Not
+  yet in Lean: three conflicts that hold for every ranking with `Births.RankEqual` (Section 3
+  there), six conditions with their verdicts (Section 4), two families with one number each and a
+  range of levels (Section 5), three rules over time (Section 6). The user has not ordered it; it is
+  taken up under rulings 112 and 124. (3) Perhaps the bound of batch 124 without its second part `2
+  ω_H ℓ'/ln 2`, which does not fall with the rate. (4) Open points of the notes:
   `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md`
   Section 10; further marks "by hand" in Lean headers and in the notes on power
   (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session looks for
