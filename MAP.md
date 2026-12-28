@@ -3,7 +3,7 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 673 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 1010 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 1013 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 56 topics. The mark in front of a module:
 
@@ -11,11 +11,11 @@ The modules stand under 56 topics. The mark in front of a module:
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
   * **version**, 313: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
-  * **link**, 100: compares two metrics, two layers, or a notion of this project with one from the literature
+  * **link**, 101: compares two metrics, two layers, or a notion of this project with one from the literature
   * **verdicts**, 173: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 120: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
-  * **example**, 119: worked numbers, or a test that a definition can be computed
-  * **tools**, 183: lemmas and constructions that other files use
+  * **example**, 120: worked numbers, or a test that a definition can be computed
+  * **tools**, 184: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
 ## Topics
@@ -23,7 +23,7 @@ The modules stand under 56 topics. The mark in front of a module:
 | topic | question | main theorems | library | trial |
 |---|---|---|---|---|
 | **The metric of the published note** | | | | |
-| [One model out of a hierarchy, and its count](#one-model-out-of-a-hierarchy-and-its-count) | How is the metric computed from a hierarchy of models that refine each other? |  | 16 | 47 |
+| [One model out of a hierarchy, and its count](#one-model-out-of-a-hierarchy-and-its-count) | How is the metric computed from a hierarchy of models that refine each other? |  | 16 | 50 |
 | [An example with three levels: two robots at a kerb ramp](#an-example-with-three-levels-two-robots-at-a-kerb-ramp) | What does a hierarchy of models show that one model does not? |  |  | 5 |
 | [Axioms on the count of one person](#axioms-on-the-count-of-one-person) | Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints? |  | 15 | 33 |
 | [Axioms on the power of all and on long-term power](#axioms-on-the-power-of-all-and-on-long-term-power) | Which axioms force the aggregate over people with their numbers, and the discounted sum over time? |  | 14 | 27 |
@@ -127,10 +127,11 @@ How is the metric computed from a hierarchy of models that refine each other?
 | version | [`Power/CompoundGeneric`](Trial/Power/CompoundGeneric.lean) | If a random split of waypoints must not change the count, the unit of volume is fixed (another axiom: a random split of waypoints must not change the expected count) |
 | version | [`Power/RefineTimeMetric`](Trial/Power/RefineTimeMetric.lean) | A metric in continuous time, and the metric when events are recorded (a metric in continuous time: stays count their length, and long-term power follows the power through them) |
 | version | [`Power/WideLoop`](Trial/Power/WideLoop.lean) | A robot that follows its own soft rule where the states fill a continuum (on a continuum of states exactly one behaviour of the robot follows the soft rule of its own metric; the same on every grid) |
-| version | [`Power/WideModel`](Trial/Power/WideModel.lean) | The metric for a model whose states fill a continuum (the metric for a model whose states fill a continuum: integrals over the next state) |
+| version | [`Power/WideModel`](Trial/Power/WideModel.lean) | The metric for a model whose states fill a continuum (the metric for a model whose states fill a continuum: integrals over the landings) |
 | link | [`Power/CompoundSplitAct`](Trial/Power/CompoundSplitAct.lean) | The split at a hand-over from the axiom on splitting an action (derives the neutrality of hand-overs from the axiom on splitting an action) |
 | link | [`Power/OneModel`](Trial/Power/OneModel.lean) | Every hierarchy is one model (every hierarchy is one model with the same metric; so its count is a sum over trajectory goals) |
 | link | [`Power/WideError`](Trial/Power/WideError.lean) | How near the metric on a grid is to that on a continuum (how near the metric on a grid is to that on a continuum, in bits, by how much the data vary within the cells) |
+| link | [`Power/WideFix`](Trial/Power/WideFix.lean) | The grids fix the metric on a continuum (given the metric of finite models, the metric with integrals is the only limit on ever finer grids; the same for the robot's own rule) |
 | link | [`Power/WideGrid`](Trial/Power/WideGrid.lean) | The model on a grid (the finite model that a grid of cells gives, and its metric written with integrals) |
 | link | [`Power/WideGridLimit`](Trial/Power/WideGridLimit.lean) | On ever finer grids the power of people tends to that of the continuum (on ever finer grids the counts and powers of people tend to those of the continuum) |
 | link | [`Power/WideGridLow`](Trial/Power/WideGridLow.lean) | On ever finer grids long-term power and the robot's rule tend to those of the continuum (the same for long-term power, the values of actions and the soft rule) |
@@ -161,14 +162,16 @@ How is the metric computed from a hierarchy of models that refine each other?
 | example | [`Power/WideKeep`](Trial/Power/WideKeep.lean) | An example with a robot that follows its own rule on a continuum: keeping the steering in order (a robot that follows its own rule and can keep the steering in order while a person drives) |
 | example | [`Power/WideSteer`](Trial/Power/WideSteer.lean) | An example with a continuum of states: steering along a closed track (steering along a closed track: only the peak of the density of the error matters) |
 | example | [`Power/WideSteerError`](Trial/Power/WideSteerError.lean) | How near a grid is in the example of the closed track (how near a grid is on the closed track, with numbers) |
+| example | [`Power/WideVisit`](Trial/Power/WideVisit.lean) | An example with two levels, of which the coarser one is a continuum: a drive and a walk (a drive and a walk in turn: two levels, of which the coarser one is a continuum) |
 | tools | [`Power/DrawnRec`](Trial/Power/DrawnRec.lean) | Linear recursions with randomly drawn coefficients (linear recursions with random coefficients: limits and means) |
 | tools | [`Power/EventSpread`](Trial/Power/EventSpread.lean) | Many events in a stay, evenly spread in the limit (many events in a stay, evenly spread in the limit: discounted numbers and sums over the parts of the stay) |
 | tools | [`Power/GridDens`](Trial/Power/GridDens.lean) | What a small cell adds per volume (what a small cell adds per volume, for all parameters of a compact space at once) |
-| tools | [`Power/GridTools`](Trial/Power/GridTools.lean) | Integrals as limits of sums over the cells of a grid (sums over the cells of ever finer grids tend to integrals; for the files WideGrid*) |
+| tools | [`Power/GridTools`](Trial/Power/GridTools.lean) | Sums over the cells of a grid, and uniform limits (sums over the cells of ever finer grids tend to integrals; for the files WideGrid*) |
 | tools | [`Power/LackHarmonic`](Trial/Power/LackHarmonic.lean) | The mean of the lack of power lies between two means of the counts (for exponents at most ζ the mean lack of power is at most the lack of power of the harmonic means of the counts) |
 | tools | [`Power/LackMean`](Trial/Power/LackMean.lean) | The mean of the lack of power, if the counts are random (the mean lack of power for random counts, against the lack of power of the mean counts) |
 | tools | [`Power/PoissonEvents`](Trial/Power/PoissonEvents.lean) | Events that come as in a Poisson process (the mean of one over the number of the events that are still to come, for a Poisson process and for a given number of independent times) |
 | tools | [`Power/StayCount`](Trial/Power/StayCount.lean) | The count with a value for each stay (the count with a value for each stay; means and limits over such values) |
+| tools | [`Power/VolumeShares`](Trial/Power/VolumeShares.lean) | Volumes that depend on the state, and where a landing leads (volumes that depend on the state, and where a landing leads; for the files Wide*) |
 | tools | [`Power/WideLoopLimit`](Trial/Power/WideLoopLimit.lean) | One step of the loop on ever finer grids (one step of the loop between the rule and the metric, on ever finer grids; for WideOwnRule) |
 
 ### An example with three levels: two robots at a kerb ramp
@@ -2752,7 +2755,7 @@ Which known theorems on functional equations do the proofs use, and how do our f
 
 ## Same definition, two names
 
-96 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
+98 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
 
 | definition | the same as | why there are two |
 |---|---|---|
@@ -2847,6 +2850,8 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `WholeCount.famCount` (`SafeAgents/Power/WholeCountFamily`) | `WholeCount.timeFam` (`Trial/Power/RandNeededCountFam`) | for sure and for random times |
 | `WholeLow.IsMoveLaw` (`SafeAgents/Power/WholeLowRule`) | `WholeLow.IsEndLaw` (`Trial/Power/VersionsEndWeight`), `WholeLow.IsTopLaw` (`Trial/Power/WholeLowTop`) | without and with the value `∞` |
 | `WholeLow.twoMoves` (`SafeAgents/Power/WholeLowRule`) | `WholeLow.twoMovesTop` (`Trial/Power/WholeLowTop`) | without and with the value `∞` |
+| `WideModel.Keeps` (`Trial/Power/WideGrid`) | `WideOpen.Keeps` (`Trial/Power/WideLoop`) | the same words for different types |
+| `WideModel.Near` (`Trial/Power/WideError`) | `WideOpen.Near` (`Trial/Power/WideOwnError`) | the same words for different types |
 | `coinLaw` (`SafeAgents/Power/DecisionVerdictsLaw`) | `Constrained.evenCoin` (`Trial/Rules/VersionsBestChanceExample`) | the same words for different types |
 | `cutErase` (`SafeAgents/Power/EndlessCut`) | `withoutPlans` (`Trial/Rules/VersionsPlansBook`), `Hierarchy.forget` (`Trial/Power/RefineRandom`) | the same words for different types |
 | `goalContribution` (`SafeAgents/Power/IPPointwiseGen`) | `goalContributionReal` (`Trial/Power/TrajCountReal`) | whole and real exponents |

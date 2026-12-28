@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 08:16 UTC)
+## Resume here (28 December 2026, 08:21 UTC)
 
 - **State.** `main` is at merge batch 129 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,20 +16,20 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: paper and generated files for batch 129, then batch 130 (see "Next"). Since 27
-  December, 20:12 UTC, the session that had made the merge of 19 December goes on, on a machine and
-  an account of its own and without agents. It works in one checkout, makes one gate per batch
-  there, and pushes to `main` only. The merge batches 1 to 129 are on `main`; the generated files
-  are at batch 128. Files that have not passed the gate yet are kept in the private folder
-  `drafts/merge-tools/b<batch>/`. The paper draft (private folder `drafts/paper-power/`, 140 pages)
-  is in step with `main` up to batch 128. The short document on one candidate metric, which the user
-  asked for in December, is up to date with batch 125 (4 pages, private folder
-  `drafts/power-variant/`; the user has the version of batch 124, sent on 28 December, 04:27 UTC).
-  The weekly limit of this account stood at 40 % at 07:57 UTC, 28 December, and is reset on 1
-  January, 10:00 UTC. The user, 27 December: "do it economically! keep pushing regularly, and stop
-  when reaching 95% of the weekly usage limit.", "before the 95% limit, only stop when you have a
-  blocker that only i can resolve and nothing else can be done instead." (ruling 124), and "when a
-  5-hour limit lifts, always resume automatically (set a trigger!)" (ruling 125).
+- **Running**: batch 130 (see "Next"). Since 27 December, 20:12 UTC, the session that had made the
+  merge of 19 December goes on, on a machine and an account of its own and without agents. It works
+  in one checkout, makes one gate per batch there, and pushes to `main` only. The merge batches 1 to
+  129 are on `main`; so are the generated files. Files that have not passed the gate yet are kept in
+  the private folder `drafts/merge-tools/b<batch>/`. The paper draft (private folder
+  `drafts/paper-power/`, 140 pages) is in step with `main` up to batch 129. The short document on
+  one candidate metric, which the user asked for in December, is up to date with batch 125 (4 pages,
+  private folder `drafts/power-variant/`; the user has the version of batch 124, sent on 28
+  December, 04:27 UTC). The weekly limit of this account stood at 41 % at 08:17 UTC, 28 December,
+  and is reset on 1 January, 10:00 UTC. The user, 27 December: "do it economically! keep pushing
+  regularly, and stop when reaching 95% of the weekly usage limit.", "before the 95% limit, only
+  stop when you have a blocker that only i can resolve and nothing else can be done instead."
+  (ruling 124), and "when a 5-hour limit lifts, always resume automatically (set a trigger!)"
+  (ruling 125).
 - **Next, in this order.** (1) Batch 130, promised to the user on 28 December: **the rule that
   assists within limits** (`notes/proposed-rule.md`: assistance, present goal, long-term power,
   overseer, contribution to harm) **for models whose states fill a continuum**. So far this is
