@@ -541,6 +541,10 @@ import Trial.Power.RandNeededSteady
 import Trial.Power.RefineRandom
 import Trial.Power.RefineRandomFactor
 import Trial.Power.RefineRandomMean
+import Trial.Power.RefineRandomMetric
+import Trial.Power.RefineTime
+import Trial.Power.RefineTimeExample
+import Trial.Power.RefineTimeRandom
 import Trial.Power.Relabel
 import Trial.Power.RelabelCountW
 import Trial.Power.RelabelLevels
@@ -588,6 +592,8 @@ import Trial.Power.SemiMarkovMetric
 import Trial.Power.SemiMarkovReadings
 import Trial.Power.SemiMarkovWay
 import Trial.Power.Shape
+import Trial.Power.StayCount
+import Trial.Power.StayLength
 import Trial.Power.TickExamples
 import Trial.Power.TickReadings
 import Trial.Power.TrajCountAgree

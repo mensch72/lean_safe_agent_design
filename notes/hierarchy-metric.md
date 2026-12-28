@@ -131,8 +131,8 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
 * **(GR) with the refined model as an object** (`RefineRandom*.lean`). Nature splits every landing
   into `n` micro-landings of equal volume, between which nobody can steer, and draws the shares of
   the probability.
-  * *Mean count.* If the draws at different states are independent, the mean of the refined counts is
-    the count with the expected terms (`WayModel.integral_count_micro`), so the count with the
+  * *Mean count.* If the draws at different states are independent, the mean of the refined counts
+    is the count with the expected terms (`WayModel.integral_count_micro`), so the count with the
     yardstick `p₀ C^(1/(ζ−1))`; in a hierarchy the draws have to be new in every situation
     (`integral_splitCount_unit`). With one draw shared by all landings no yardstick gives the mean
     count, unless the factor is constant (`shared_draw`).
@@ -142,10 +142,42 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
     This needs no independence between landings. For the symmetric Dirichlet law
     `C = Γ(α+ζ)/(α^ζ Γ(α))` (`splitFactor_gamma`), for `ζ = 2` this is `1 + 1/α`. For `ζ > 1` it is
     more than 1 unless nature splits evenly (`splitFactor_eq_one_iff`).
+  * *Limit for the whole metric* (`RefineRandomMetric.lean`, batch 117). With the same change of the
+    yardstick (`MetricPar.forSplit`) the same holds for the powers `P` and `L`, for the values `Q`
+    of the robot's actions and for the probabilities of its rule (`tendsto_metricP_micro`,
+    `tendsto_metricVL_micro`, `tendsto_metricL_micro`, `tendsto_metricQ_micro`,
+    `tendsto_metricPi_micro`). The reason: the micro-landings of a state all have the same count
+    (`count_micro_label`), and the higher levels are continuous in finitely many counts.
 
-  So the count of a coarse model is, with a yardstick fitted to the assumed law, an approximation of
-  almost all fine refinements of this kind, and not only a lower bound of them. The law has to be
-  assumed, and the refinement is of one kind only: it adds detail in which nobody can steer.
+  So the metric of a coarse model is, with a yardstick fitted to the assumed law, an approximation
+  of the metric of almost all fine refinements of this kind, and not only a lower bound; a robot
+  that uses the coarse model does nearly what it would do with almost any of the fine ones. The law
+  has to be assumed, and the refinement is of one kind only: it adds places between which nobody can
+  steer.
+* **Detail in time: events that a model does not record** (`RefineTime*.lean`, `StayLength.lean`,
+  batch 117). A finer model can record events during a stay, whose moments nobody can steer. Here no
+  other yardstick helps.
+  * *What records change.* The count of the refined hierarchy is the coarse one with
+    `1 + ∑ₖ e^(−ζ ω_H tₖ)` in place of the 1 of the stay, for events at the times `tₖ` after its
+    beginning (`Hierarchy.ticks`, `Hierarchy.count_ticks`): each recorded event is one more goal.
+  * *What a stay may add.* Let a stay of the length `d` add `u(d) ≥ 0` in place of 1, and let
+    `ρ = ζ ω_H`. What a recorded event adds depends on nothing but its moment exactly if
+    `u(d) = α + λ ∫₀^d e^(−ρt) dt` (`stay_event_iff`), and recorded events change nothing exactly if
+    also `α = 0` (`stay_cut_iff`). The note has `α = 1`, `λ = 0`; `α = 0` is a count of time
+    (`stayCount_ticks_time`).
+  * *What `λ` means.* If events come at the rate `λ` during the stays and are independent of what
+    people do, the mean of the refined count is the coarse count with `1 + λ ∫₀^ℓ e^(−ρt) dt` for a
+    stay of the length `ℓ` (`ComesAtRate`, `Hierarchy.integral_count_ticks`; a Poisson process is a
+    case, `comesAtRate_of_indep`). So one number carries what is assumed about missing events, as
+    `p₀` carries what is assumed about missing places. The note's count assumes that none is
+    missing.
+  * *Dense records.* If more and more events are recorded, the count divided by the rate tends to
+    the count of time, for almost every draw (`Hierarchy.tendsto_count_ticks`).
+  * *It can matter for a decision* (`RefineTimeExample.lean`). A museum closes in an hour and a
+    half; one can choose between two rooms now, or between three in an hour. The coarse count
+    prefers to wait, for every `ζ` and every `p₀` (`Museum.coarse_order`, 7 against 5). With `λ`
+    events an hour it is `7 + 5λ/2` against `5 + 3λ`, so the order changes at `λ = 4`
+    (`Museum.rate_order`), and dense records prefer the two rooms now (`Museum.dense_order`).
 
 ## 4. Other theorems [Lean]
 
@@ -180,6 +212,8 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
   of the models is in `SafeAgents/Power/CompoundRank.lean` since batch 116:
   `Hierarchy.LevelNumbers.lawful` gives `Lawful` and `FlowLaw` for a hierarchy in which every event
   of a model lowers the number of its state.)
+* The long-term power `L` when events are recorded: the power then changes during a stay, and `L`
+  adds it up along the stay.
 * That a soft rule can be its own forecast: `π_r` depends on the situation, the law of a move in a
   model (`moveLaw`) on the state only, so for a model that is entered from two places such a rule
   may not be expressible [by hand].

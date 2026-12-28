@@ -599,6 +599,10 @@ Trial/Power/RandNeededSteady	version		a shorter list for one move, with a charac
 Trial/Power/RefineRandom	verdicts		the count of a coarse model is the limit of the counts of almost all fine ones, with another unit of volume
 Trial/Power/RefineRandomFactor	verdicts		the factor for that unit, for the symmetric Dirichlet law and in general
 Trial/Power/RefineRandomMean	verdicts		the mean count over the random refinements; one draw for all landings fails
+Trial/Power/RefineRandomMetric	verdicts		the same limit for the powers P and L, the values of the robot's actions and its rule
+Trial/Power/RefineTime	verdicts		the count when a finer model records events during the stays
+Trial/Power/RefineTimeExample	example		a museum: the assumed rate of unrecorded events decides which of two options is better
+Trial/Power/RefineTimeRandom	verdicts		events at random times: the mean of the count, and its limit when very many are recorded
 Trial/Power/Relabel	tools		defines the relation; every linear metric is invariant
 Trial/Power/RelabelCountW	version
 Trial/Power/RelabelLevels	verdicts		the forms of the paper meet the axioms of invariance
@@ -646,6 +650,8 @@ Trial/Power/SemiMarkovMetric	link		the characterisation for any law of durations
 Trial/Power/SemiMarkovReadings	tools		its five claims are decided in LevelCEnd, I6nI2aNot, P5aExpClaims and Z2Empty
 Trial/Power/SemiMarkovWay	link		the reading of such a model as a hierarchy, used by SemiMarkovMetric
 Trial/Power/Shape	example		tests, not metrics; Examples/Design uses its joint recursion
+Trial/Power/StayCount	tools		the count with a value for each stay; means and limits over such values
+Trial/Power/StayLength	verdicts		what a stay may add so that recorded events change the count only by a term for the event
 Trial/Power/TickExamples	example
 Trial/Power/TickReadings	tools		its five claims are decided in LevelCEnd, I6nI2aNot, P5aExpClaims and Z2Empty
 Trial/Power/TrajCountAgree	link		recursion against integral over goals; natural exponent, any contribution function

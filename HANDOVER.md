@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (27 December 2026, 23:52 UTC)
+## Resume here (28 December 2026, 01:39 UTC)
 
-- **State.** `main` is at merge batch 116 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 117 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,34 +16,33 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 117, a count that does not depend on how finely time is cut (see "Next"). Since
-  27 December, 20:12 UTC, the session that had made the merge of 19 December goes on, on a machine
-  and an account of its own and without agents. It works in one checkout, makes one gate per batch
-  there, and pushes to `main` only. The merge batches 1 to 116 and their generated files are on
-  `main`. Files that have not passed the gate yet are kept in the private folder
+- **Running**: batch 118, long-term power that follows the power through every stay (see "Next").
+  Since 27 December, 20:12 UTC, the session that had made the merge of 19 December goes on, on a
+  machine and an account of its own and without agents. It works in one checkout, makes one gate per
+  batch there, and pushes to `main` only. The merge batches 1 to 117 are on `main`, their generated
+  files up to batch 116. Files that have not passed the gate yet are kept in the private folder
   `drafts/merge-tools/b<batch>/`. The paper draft (private folder `drafts/paper-power/`) is in step
-  with `main`; the example of batch 116 is its Section "An example with three levels". The short
-  document on one candidate metric, which the user asked for in December, is up to date (4 pages,
-  private folder `drafts/power-variant/`; sent to the user on 27 December, 23:51 UTC). The weekly
-  limit of this account stood at 16 % at 23:49 UTC, 27 December, and is reset on 1 January, 10:00
-  UTC. The user, 27 December: "do it economically! keep pushing regularly, and stop when reaching
-  95% of the weekly usage limit.", "before the 95% limit, only stop when you have a blocker that
-  only i can resolve and nothing else can be done instead." (ruling 124), and "when a 5-hour limit
-  lifts, always resume automatically (set a trigger!)" (ruling 125).
-- **Next, in this order.** (1) Batch 117: refinement in time. The count of paths grows without bound
-  if a wait is cut into more and more events. If the 1 for each event is replaced by a term for the
-  length of the stay, the count does not depend on the cut exactly if this term is the discounted
-  length, `(1 − r^d)/(−ln r)` for a step with the factor `r^d`; that is the variant D-t of the
-  user's draft on weighted metrics. To be done: the functional equation, the count with this term on
-  hierarchies, cuts, limits; a variant beside the metric, no choice. (2) Open points of the notes:
-  `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md`
-  Section 10; further marks "by hand" in Lean headers and in the notes on power
-  (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session looks for
-  the next useful work itself (ruling 124). After each two or three batches the generated files
-  (`tools/browser/build.py`, `tools/map/map.py`). The private reference page for the user ("What the
-  definitions say", state of batch 88) belongs to another account and cannot be reached from here;
-  it needs no change, because no definition behind a main theorem has changed since (compared on 27
-  December).
+  with `main`; the results of batch 117 are in its Section "When the model is coarse". The short
+  document on one candidate metric, which the user asked for in December, is up to date with batch
+  117 (4 pages, private folder `drafts/power-variant/`; the version of batch 116 was sent to the
+  user on 27 December, 23:51 UTC). The weekly limit of this account stood at 17 % at 01:14 UTC, 28
+  December, and is reset on 1 January, 10:00 UTC. The user, 27 December: "do it economically! keep
+  pushing regularly, and stop when reaching 95% of the weekly usage limit.", "before the 95% limit,
+  only stop when you have a blocker that only i can resolve and nothing else can be done instead."
+  (ruling 124), and "when a 5-hour limit lifts, always resume automatically (set a trigger!)"
+  (ruling 125).
+- **Next, in this order.** (1) Batch 118: long-term power and time. The candidate metric takes the
+  power at the beginning of a stay for the whole stay. If events are recorded during the stay, the
+  power changes at each of them. To be done: the count of powerlessness under recorded events in
+  closed form; its limit for dense records; how far the coarse value can be off. (2) Open points of
+  the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
+  `notes/proposed-rule.md` Section 10; further marks "by hand" in Lean headers and in the notes on
+  power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session
+  looks for the next useful work itself (ruling 124). After each two or three batches the generated
+  files (`tools/browser/build.py`, `tools/map/map.py`). The private reference page for the user
+  ("What the definitions say", state of batch 88) belongs to another account and cannot be reached
+  from here; it needs no change, because no definition behind a main theorem has changed since
+  (compared on 27 December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -80,7 +79,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 116 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 117 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -625,6 +624,24 @@ step, is in `HISTORY.md`.
   the library: `Power/CompoundRank.lean`, which gets the rank of a hierarchy from numbers of levels
   of its models (an open point of `notes/hierarchy-metric.md`). The numbers of the example settle
   nothing.
+- **Merge batch 117 (28 December, GATE-OK at 01:39 UTC): what a coarse model leaves out in time, and
+  the whole metric under detail in places.** Batch 115 showed that the count of a coarse model is,
+  with a fitted yardstick, the limit of the counts of almost all refinements that add places between
+  which nobody can steer. Two questions were left. *Detail in time.* A finer model can record events
+  during a stay. Each one adds `e^(−ζ ω_H t)` to the 1 of the stay (`Hierarchy.count_ticks`,
+  `Trial/Power/RefineTime.lean`), and no yardstick can stand for that. A term `u(d)` for a stay in
+  place of the 1 is compatible with such records exactly if `u(d) = α + λ ∫₀^d e^(−ρt) dt`
+  (`stay_event_iff`, `StayLength.lean`); the note has `λ = 0`, a count of time has `α = 0`. If
+  events come at the rate `λ`, the mean of the refined count is the count with `1 + λ ∫₀^ℓ e^(−ρt)
+  dt`, and for ever denser records the count divided by the rate tends to the count of time, for
+  almost every draw (`RefineTimeRandom.lean`). So one number carries the assumption about missing
+  events, as `p₀` carries the one about missing places. An example in which it reverses an order
+  (`RefineTimeExample.lean`): two rooms of a museum now or three in an hour; the coarse count
+  prefers to wait for every `ζ` and `p₀`, and more than four missing events an hour reverse this.
+  *The whole metric.* For random detail in places the limit holds for the powers `P` and `L` as
+  well, for the values of the robot's actions and for the probabilities of its rule
+  (`RefineRandomMetric.lean`). In `notes/hierarchy-metric.md`, Section 3, in the paper draft and in
+  the short document on one candidate metric. Results only, no choice of a version.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 
