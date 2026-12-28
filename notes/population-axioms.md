@@ -1,9 +1,9 @@
-# Population ethics: which axioms are here, and which are missing
+# Population ethics: which axioms are here, and what follows from them
 
-*28 December 2026. Written by a second session at the user's request, for the session that works on
-`main`. **[Lean]** marks what is proved in the repository. **[by hand]** marks calculations on
-paper; they were also tried out with numbers, but they are not in Lean. The note compares versions
-and recommends none (ruling 119). New conditions are described in words and have no names yet.*
+*28 December 2026. Written by a second session at the user's request; the main session has since put
+its calculations into Lean and corrected one of them (batch 133, files `Trial/Power/Births…`). The
+note compares versions and recommends none (ruling 119). **[Lean]** marks what is proved in the
+repository, **[by hand]** a calculation on paper.*
 
 ## 1. The question and a short answer
 
@@ -12,15 +12,16 @@ of people. After an overview of its literature the user asked on 28 December: "F
 do we have all the relevant axioms imported into our framework? Or could we do that to make a better
 decision regarding the question who counts and so on?"
 
-* *The core is here* (Section 2): the total, the mean, a critical level, divisors of any kind, and
-  three rules over time, with verdicts and with complete lists of axioms.
-* *The general conflicts are missing* (Section 3). The tables show version by version which axiom
-  fails. Three conflicts hold for *every* ranking that meets the axioms on groups of equal number,
-  and the proofs are short.
-* *Some conditions, families and rules are missing* (Sections 4 to 6). One condition changes a
-  verdict: beside others who are the same in both options, the mean does not avoid the repugnant
+* *The core was here already* (Section 2): the total, the mean, a critical level, divisors of any
+  kind, and three rules over time, with verdicts and with complete lists of axioms.
+* *The general conflicts are new* (Section 3, **[Lean]**). The tables showed version by version
+  which axiom fails. Three conflicts hold for *every* ranking that meets the axioms on groups of
+  equal number.
+* *Some conditions, families and rules are new* (Sections 4 to 6, **[Lean]**). One condition changes
+  a verdict: beside others who are the same in both options, the mean does not avoid the repugnant
   conclusion.
 * *For the decision* (Section 7) this shows what each answer costs. It does not give the answer.
+* Section 8 says what is still missing.
 
 ## 2. What is here
 
@@ -39,148 +40,184 @@ decision regarding the question who counts and so on?"
 
 Let a ranking of groups meet the axioms on groups of equal number, `Births.RankEqual`. Then every
 group is as good as equally many humans who all have its mean power, and of two such groups of
-equals with the same number the one with more power is better (`Births.rankEqual_iff`, **[Lean]**).
-The total, the mean, a level and every divisor are of this kind.
+equals with the same number the one with more power is better (`Births.rankEqual_iff`). The total,
+the mean, a level and every divisor are of this kind.
 
 Let `b` be the level just above which a power is called small, `(n, x)` a group of `n` humans with
-the power `x`, and let `<` say "is worse than". One step is common to the three proofs, which are
-**[by hand]**. Let `y < x'`. If enough humans with the power `y` join a group, its mean power is
-below `x'`; so the group is then worse than equally many humans with the power `x'`.
+the power `x`, and let `<` say "is worse than". One step is common to the three proofs, which are in
+`BirthsConflicts.lean` **[Lean]**. Let `y < x'`. If enough humans with the power `y` join a group,
+its mean power is below `x'`; so the group is then worse than equally many humans with the power
+`x'`, also if these have some others beside them (`RankEqual.many_lt`).
 
-1. **Mere addition from `b` on leads to the repugnant conclusion above `b`** (the mere addition
-   paradox, Parfit 1984). Let it never be worse to add humans who have more than `b`. For any
-   `(n, x)` and any `x' > b` take `y` between `b` and `x'`. Then, for large `K`,
+1. **Mere addition from `b` on leads to the repugnant conclusion above `b`**
+   (`RankEqual.repugnant_of_addition`; the mere addition paradox, Parfit 1984). Let it never be
+   worse to add humans who have more than `b` (`AxiomAdditionFrom b`). For any `(n, x)` and any
+   `x' > b` take `y` between `b` and `x'`. Then, for large `K`,
 
    `(n, x) ≤ (n, x) + (K, y) < (n + K, x')`.
 
-2. **No sadistic conclusion for `b > 0` leads to the repugnant conclusion above `b`.** So
-   `AxiomNoSadistic b` and `AxiomNoRepugnant b` exclude each other. Let a few of the `n` humans,
-   `ε` of them, be powerless, and let the others have the power `w ≥ x` with which the group is as
-   good as before. Then, for large `K`,
+2. **No sadistic conclusion for `b > 0` leads to the repugnant conclusion above `b`**
+   (`RankEqual.repugnant_of_noSadistic`). So `AxiomNoSadistic b` and `AxiomNoRepugnant b` exclude
+   each other. Let a few of the `n` humans, `ε` of them, be powerless, and let the others have the
+   power `w ≥ x` with which the group is as good as before. Then, for large `K`,
 
    `(n, x) = (n − ε, w) + (ε, 0) ≤ (n − ε, w) + (K, y) < (n − ε + K, x')`.
 
-3. **Arrhenius's two weak conditions exclude each other** (2011). For `b > 0`, and as far as the
-   proof needs them, they say:
-   * *weak non-sadism*: there are a power `a < b` and a number `n₀` such that it is never better to
-     add `(n₀, a)` than to add any number of humans with any power above `b`, whatever group they
-     join;
-   * *weak quality addition*: for every group `X` there are groups `(n₁, u)` and `(m, a')` with
-     `a' < b`, and a power `y₀ > b`, such that it is at least as good to add `(n₁, u)` to `X` as to
-     add `(m, a')` together with any number of humans with any power between `b` and `y₀`.
+3. **Arrhenius's two weak conditions exclude each other** (`RankEqual.not_nonSadism_quality`; 2011).
+   As far as the proof needs them, they say:
+   * *weak non-sadism* (`AxiomWeakNonSadism b`): there are a power `a < b` and a number `n₀` such
+     that it is never better to add `(n₀, a)` than to add any number of humans with any power above
+     `b`, whatever group they join;
+   * *weak quality addition* (`AxiomWeakQuality b h`): for every group `X` there are groups
+     `(n₁, u)`, with `u` at least `h`, and `(m, a')`, with `a' < b`, and a power `y₀ > b`, such that
+     it is at least as good to add `(n₁, u)` to `X` as to add `(m, a')` together with any number of
+     humans with any power above `b` and up to `y₀`.
 
-   Take `(n₀, a)` from the first condition, and for `X` a large group with one power above 0. The
-   second condition gives `(n₁, u)`, `(m, a')` and `y₀`. Since `X` is large, there is a group `D`
-   such that `X + (n₁, u)` and `D + (n₀, a)` have the same number and are equally good. Let
-   `b < y < y₀`. Let `k` be large, and choose `K` so that the numbers agree in the last step:
+   Take `(n₀, a)` from the first condition, and `X = (n₀, a)`. The second condition gives `(n₁, u)`,
+   `(m, a')` and `y₀`. Read `(n₀, a) + (n₁, u)` in both ways. Let `b < y < y₀`. For large `K`, and
+   with `k` such that the numbers agree in the last step,
 
-   `X + (n₁, u) = D + (n₀, a) ≤ D + (K, y) < X + (m, a') + (k, y₀)`,
+   `(n₁, u) + (n₀, a) ≤ (n₁, u) + (K, y) < (n₀, a) + (m, a') + (k, y₀) ≤ (n₀, a) + (n₁, u)`.
 
-   against the second condition.
+   This needs no large group `X`, since the first condition is asked for every group beside.
 
-The other three conditions of Arrhenius's theorem (egalitarian dominance, general non-extreme
-priority, non-elitism) compare groups of equal number, and every ranking with `Births.RankEqual`
-meets them **[by hand]**. So his impossibility theorem holds here with `Births.RankEqual` in their
-place.
+The other three conditions of Arrhenius's theorem compare groups of equal number. *Egalitarian
+dominance* and *non-elitism* hold for every ranking with `Births.RankEqual`
+(`RankEqual.dominance`, `RankEqual.nonElitism`). *General non-extreme priority* holds exactly if the
+order of the mean is not negative (`nonExtreme_iff`): with a negative order the most powerful count
+most, and a gain for one human can outweigh any number of others. (An earlier version of this note
+said that every ranking with `Births.RankEqual` meets it.) If no gain of one human compensates
+everything (`AxiomNoCompRank`), the order is positive. So his impossibility theorem holds here with
+`Births.RankEqual` and `AxiomNoCompRank` in the place of the three conditions
+(`RankEqual.arrhenius`).
 
-## 4. Conditions that are missing, with the verdicts to expect
+## 4. Further conditions, with their verdicts
 
 One moment, `ξ > 0`, `b ≥ 0`, and `b > 0` in the lines 5 and 6. "Holds" says that the version meets
 the condition. The last column is the divisor `u(N) = N^θ` with `0 < θ < 1`, and
 `c_θ = log₂(1/θ)/ξ` (Section 5). The total of all humans, with a power `z` for those who do not
-live, ranks like the level `z`. The first line is **[Lean]** (for divisors
-`Births.noRepugnant_iff`), the others are **[by hand]**.
+live, ranks like the level `z`. All lines are **[Lean]**: for the total and a level
+`RanksBy.demands` and `RanksBy.weakDemands` (`BirthsDemands.lean`), for the mean and `N^θ`
+`RanksPower.demands` and `RanksPower.weakDemands` (`BirthsDemandsPower.lean`), and for any divisor
+in the first line `Births.noRepugnant_iff`.
 
 | | Condition | total | mean | level `c` | `N^θ` |
 |---|---|---|---|---|---|
-| | no repugnant conclusion above `b`, as it is here | holds | holds | iff `b < c` | holds |
-| 1 | the same beside others | holds | **fails** | iff `b < c` | iff `b < c_θ` |
-| 2 | no *very* repugnant conclusion, beside others | holds | fails | iff `b < c` | iff `b < c_θ` |
-| 3 | no *strong* sadistic conclusion for `b` | fails | holds | iff `b ≥ c` | fails |
-| 4 | mere addition from `b` on | fails | fails | iff `b ≥ c` | fails |
-| 5 | weak non-sadism for `b` | fails | fails | iff `b ≥ c` | fails |
-| 6 | weak quality addition above `b` | holds | holds | iff `b < c` | holds |
+| | no repugnant conclusion above `b`, both groups alone: `AxiomNoRepugnant b` | holds | holds | iff `b < c` | holds |
+| 1 | the same beside others: `AxiomNoRepugnantBeside b` | holds | **fails** | iff `b < c` | iff `b < c_θ` |
+| 2 | no *very* repugnant conclusion, beside others: `AxiomNoVeryRepugnant b` | holds | fails | iff `b < c` | iff `b < c_θ` |
+| 3 | no *strong* sadistic conclusion for `b`: `AxiomNoStrongSadistic b` | fails | holds | iff `b ≥ c` | fails |
+| 4 | mere addition from `b` on: `AxiomAdditionFrom b` | fails | fails | iff `b ≥ c` | fails |
+| 5 | weak non-sadism for `b`: `AxiomWeakNonSadism b` | fails | fails | iff `b ≥ c` | fails |
+| 6 | weak quality addition above `b`: `AxiomWeakQuality b h`, for every `h` | holds | holds | iff `b < c` | holds |
 
 1. *Beside others* (Spears and Budolfson 2021). `AxiomNoRepugnant b` compares `n` humans with the
    power `x`, alone, and `k ≥ n` humans with the power `x' > b`, alone. Now the same group stands
    beside both, and it may be chosen last. Beside a large powerless group, `n` humans hardly change
    the mean, however much power they have, but enough humans with `x'` bring it close to `x'`. (The
-   paper does not ask for `k ≥ n`; this is taken over from `AxiomNoRepugnant b`.)
+   paper does not ask for `k ≥ n`; this is taken over from `AxiomNoRepugnant b`.) If `θ` is below
+   the powerlessness at `b`, no group beside has this effect (`RanksPower.no_crowd`).
 2. *Very repugnant* (Arrhenius 2003): any given number of powerless humans joins the `k` humans.
 3. *Strong sadistic*, the mirror image of the repugnant one: for every group of powerless humans
    some group, at least as large, of humans who all have more than `b` is worse. If a ranking has
-   existence independence, then at every level `b` exactly one of the two conclusions arises: the
-   repugnant one if `b ≥ c`, the strong sadistic one if `b < c`.
+   existence independence, then at every level `b` exactly one of the two conclusions arises
+   (`one_conclusion`): the repugnant one if `b ≥ c`, the strong sadistic one if `b < c`.
 4. `AxiomAddition` asks for some power from which on a birth is no loss. This condition names the
    power, as conflict 1 needs it.
 
 ## 5. How many numbers are left
 
-*A level.* Let a ranking meet `Births.RankEqual`, with a mean of an order `ξ > 0`, and existence
-independence. With a condition of regularity on the numbers of humans, exactly the rankings by
+*A level.* Let a ranking meet `Births.RankEqual`, no compensation (`AxiomNoCompRank`), and existence
+independence (`AxiomSeparable`). With a condition of regularity on the numbers of humans exactly the
+rankings by
 
 `∑_h ω_h 2^(−ξ I_h) − k N`, where less ranks higher,
 
-are left, with one real `k` **[by hand]**. The total is `k = 0`. For `0 < k ≤ 1` it is the critical
-level `c = log₂(1/k)/ξ`, which is **[Lean]** where `c` is given (`Births.critical_iff`). For `k > 1`
-every birth is a gain, and for `k < 0` every birth is a loss that is larger than under the total. So
-the total and the levels are one family with one number `c` between 0 and ∞: the power with which
-one more human is neither a gain nor a loss. The mean is outside.
+are left, with `ξ > 0` and one real `k` (`level_family`, `BirthsFamilies.lean`, **[Lean]**). The
+total is `k = 0`. For `0 < k ≤ 1` it is the critical level `c = log₂(1/k)/ξ`; that case was proved
+before for a given `c` (`Births.critical_iff`). For `k > 1` every birth is a gain, and for `k < 0`
+every birth is a loss that is larger than under the total. So the total and the levels are one
+family with one number `c` between 0 and ∞: the power with which one more human is neither a gain
+nor a loss. The mean is outside.
 
-*A level relative to the group.* Let a ranking of the same kind meet a common shift
-(`AxiomCommonShift`) and *copies*: if every human is replaced by the same number of humans with the
-same power, no comparison changes. With a condition of regularity the divisor `N^θ` is left, with
-one real `θ` **[by hand]**: `θ = 0` is the total and `θ = 1` the mean. If the mean power of a group
-is `P̄`, then a human with the power `P̄ + log₂(1/θ)/ξ` who joins is neither a gain nor a loss, to
-first order in the number of those who join. So again one number is left, now a distance from the
-group: ∞ for the total, 0 for the mean. Only the total is in both families.
+*A level relative to the group.* Let a ranking of the same kind meet, instead of existence
+independence, a *common shift* (`AxiomShiftAll`: if everybody gains the same, no comparison changes)
+and *copies* (`AxiomCopies`: if every human is replaced by the same number of humans with the same
+power, no comparison changes). With the same regularity the rankings by
+
+`(∑_h ω_h 2^(−ξ I_h)) / N^θ`, where less ranks higher,
+
+are left, with one real `θ` (`power_family`, **[Lean]**): `θ = 0` is the total and `θ = 1` the mean.
+If the mean power of a group is `P̄`, then a human with the power `P̄ + log₂(1/θ)/ξ` who joins is
+neither a gain nor a loss, to first order in the number of those who join (`birth_rate`). So again
+one number is left, now a distance from the group: ∞ for the total, 0 for the mean. A level meets
+copies, too (`copies_of_level`), but only the total is in both families (`both_families`).
+
+*The condition of regularity* (`AxiomFewMore`): there is some group of equals such that a few more
+humans can be compensated by some change of the common power. It says no more about how numbers and
+powers weigh against each other. Each axiom of the two lists is needed, this one too
+(`level_needed`, `power_needed`, `BirthsFamiliesNot.lean`).
 
 *A range of levels.* A group counts as better only if it is better for every level in `[c₁, c₂]`.
-Then some groups cannot be compared (Rabinowicz 2009; Gustafsson 2020). **[by hand]**:
+Then some groups cannot be compared (Rabinowicz 2009; Gustafsson 2020). `BirthsRange.lean`,
+**[Lean]**, with the two ends deciding (`atLeast_iff_ends`, `better_iff_ends`):
 
-* There is no repugnant conclusion above `b` iff `b < c₂`, and no sadistic one for `b > 0` iff
-  `c₁ ≤ b ≤ c₂`. So both are avoided for `c₁ ≤ b < c₂`. This does not contradict conflict 2, since
-  "is not better than" is not transitive here.
+* There is no repugnant conclusion above `b` iff `b < c₂` (`range_repugnant`), and no sadistic one
+  for `b > 0` iff `c₁ ≤ b ≤ c₂` (`range_sadistic`). So both are avoided for `c₁ ≤ b < c₂`, and the
+  strong sadistic one, too (iff `c₁ ≤ b`, `range_strongSadistic`). This does not contradict
+  conflict 2, since "is not better than" is not transitive here.
 * With "at least as good as", weak non-sadism holds iff `b ≥ c₂` and weak quality addition iff
-  `b < c₁`, so never both. With "is not worse than" it is `b ≥ c₁` and `b < c₂`.
+  `b < c₁`, so never both. With "is not worse than" it is `b ≥ c₁` and `b < c₂`
+  (`range_weakNonSadism`, `range_weakQuality`).
 * The price: exactly if `b < c₂`, every group of powerless humans is not worse than some group of
-  humans who all have more than `b`.
+  humans who all have more than `b` (`range_price`).
 
-A range is not a `Births.Version`, since versions are real numbers. The conditions would have to be
-stated for relations, and the robot would need a rule for options that cannot be compared. Views on
-which enough humans above some power outrank any number below it are not real numbers either.
+A range is not a `Births.Version`, since versions are real numbers; it is stated as a relation. The
+robot would need a rule for options that cannot be compared. Views on which enough humans above some
+power outrank any number below it are not real numbers either.
 
 ## 6. Who counts over time
 
-The rules here see of each human whether it lives now and whether it lives there, where the sum is
-taken (`Births.SeenKind`). The literature has views that see more.
+The rules (A), (B) and (C) see of each human whether it lives now and whether it lives there, where
+the sum is taken (`Births.SeenKind`). The literature has views that see more, or see it differently.
 
+* *The asymmetry* (Narveson 1973; Frick 2020): a birth with the power `b` or more changes nothing,
+  and a birth with less is a loss. At one moment its first half contradicts `AxiomMorePower`. Over
+  time it gives a fourth rule (`asymTerm`, `BirthsTimeViews.lean`, **[Lean]**): who lives now adds
+  `2^(−ξ x)`, and who does not live now but lives there adds `max(2^(−ξ x) − 2^(−ξ b), 0)`.
+  * Births to come are never a gain, and they change nothing if all who are born have at least `b`
+    wherever they live (`asym_births`). If the robot chooses whether somebody with the power `x` is
+    born, it never does better by the birth, and the birth is as good as none exactly if `x ≥ b`
+    (`asym_choice`).
+  * *Absent* holds. *Death* holds exactly for `b = 0`, where the rule is (C): the earlier death of
+    somebody who is not born yet can remove what this human lacks to `b`. The newborn count in full
+    later, so *own values* and the same order now and later fail as under (C) (`asym_verdicts`).
 * *Necessitarian* (Singer 1993): somebody who is not born yet counts exactly if the birth does not
-  depend on the robot. Rule (C) counts nobody who is not born yet. The two differ where the robot
-  can take power from people who will live in any case: for (C) this is no loss now, for the
-  necessitarian rule it is one. The rule needs a third mark, and there are two ways to define it: a
-  birth in every play under every policy of the robot, or a birth with the same chance under every
-  policy. Who is born may depend on small things (the non-identity problem, Parfit 1984); so what
-  counts as the same player in a model has a say in this rule, and in (C).
+  depend on the robot. Rule (C) counts nobody who is not born yet. In Lean the mark says: under
+  every policy of the robot the human lives at some time in every play (`Must`, `must_iff`), and the
+  rule is (C) with this mark in the place of "lives now" (`necessary`, `necAt`).
+  * If all who are sure to live already do, the two rules agree (`necAt_now`). They differ where the
+    robot can take power from people who will live in any case: for (C) this is no loss now, for the
+    necessitarian rule it is one (`crossing_choice`, an example with one choice).
+  * The mark stays until the birth, and as long as nobody's mark changes the present value reads the
+    same marks as the later ones (`Must.step`, `necAt_settled`).
+  * There is a second way to define the mark: a birth with the same chance under every policy. It is
+    not in Lean. Who is born may depend on small things (the non-identity problem, Parfit 1984); so
+    what counts as the same player in a model has a say in this rule, and in (C).
 * *Actualist*: those count who will in fact live. This mark depends on the present choice of the
   robot itself, and the theorem on exactly one behaviour (`Trial/Rules/HierLack.lean`) lets the
   present lack of power read only what the robot does later. Whether a consistent behaviour exists,
   and how many there are, is open.
-* *The asymmetry* (Narveson 1973; Frick 2020): a birth with the power `b` or more changes nothing,
-  and a birth with less is a loss. At one moment its first half contradicts `AxiomMorePower`. Over
-  time it gives a fourth rule: who lives now adds `2^(−ξ x)`, and who does not live now but lives
-  there adds `max(2^(−ξ x) − 2^(−ξ b), 0)`. This is a `Births.PersonTerm`. As under (C) the newborn
-  count in full later, so the axiom *own values* fails **[by hand]**.
 
 ## 7. What this does for the decision who counts
 
 * *At one moment* two questions are left. First, may others who are the same in both options matter
   (then a common shift can be kept), or may they not (then existence independence is kept)? Only the
-  total keeps both. Second, one number: the level `c`, or, if copies change nothing, the distance
-  from the group. The table of Section 4 says which conclusions come with it at a level `b`; `b`
-  itself is the parameter N21 of `notes/normative-parameters.md`.
+  total keeps both (`both_families`). Second, one number: the level `c`, or, if copies change
+  nothing, the distance from the group. The table of Section 4 says which conclusions come with it
+  at a level `b`; `b` itself is the parameter N21 of `notes/normative-parameters.md`.
 * *Over time* the question is which two of *absent*, *death* and *own values* are kept, and whether
-  births that do not depend on the robot are treated like the others.
+  births that do not depend on the robot are treated like the others, and good births like bad ones.
 * *Rule (C) stands outside the conflicts* for births that are still to come: it does not count them,
   so it meets `AxiomNeutralBirthsTime` and `AxiomNoSadisticTime`. What it gives up instead is that
   the robot ranks alike now and later (`AxiomSameOrder`), and that a loss of power of the unborn is
@@ -198,16 +235,19 @@ What to keep in mind:
   group beside is given first, and it fails condition 1, where that group is chosen last.
 * Numbers of humans are real numbers here. Conflict 2 uses this for the small number `ε`.
 
-## 8. A possible order
+## 8. What is still missing
 
-By how much each step shows for its length, not by importance: (1) the three conflicts for any
-ranking with `Births.RankEqual`; (2) the conditions 1 to 4, as new lines of the table at one moment;
-(3) the two families of Section 5; (4) the range, as a relation; (5) the necessitarian rule and the
-asymmetry over time, with new lines in the table on what the robot does about a birth and a death
-(batch 122).
+* *Over time:* the actualist view; the second way to define the necessitarian mark; lists of axioms
+  that leave exactly the asymmetry, or exactly the necessitarian rule; and what these two rules do
+  to a robot that can bring about a birth or a death on a hierarchy of models (for (A), (B) and (C)
+  see Section 6.1 of `notes/weighted-metric.md`, batch 122).
+* *At one moment:* a rule for a robot whose options cannot be compared, for a range of levels; and
+  views on which enough humans above some power outrank any number below it.
+* *Both together:* the axioms of this note for one moment are asked there only. No theorem says what
+  they ask of a metric over time.
 
-The user has asked the question of Section 1 and wanted this note; there is no order to do the work,
-and no place in the list of `HANDOVER.md`. Variants may be added without asking (ruling 112).
+Variants may be added without asking (ruling 112); none of these has a place in the list of
+`HANDOVER.md`.
 
 ## 9. Sources
 

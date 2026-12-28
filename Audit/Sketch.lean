@@ -407,11 +407,16 @@ import Trial.Power.BirthsAnyKinds
 import Trial.Power.BirthsAnyLists
 import Trial.Power.BirthsAnyOrder
 import Trial.Power.BirthsAnyWhole
+import Trial.Power.BirthsConflicts
 import Trial.Power.BirthsCritical
 import Trial.Power.BirthsCriticalTime
 import Trial.Power.BirthsCriticalTimeDemands
 import Trial.Power.BirthsCriticalTimeLists
 import Trial.Power.BirthsCriticalTimeValues
+import Trial.Power.BirthsDemands
+import Trial.Power.BirthsDemandsPower
+import Trial.Power.BirthsFamilies
+import Trial.Power.BirthsFamiliesNot
 import Trial.Power.BirthsKinds
 import Trial.Power.BirthsKindsNumbers
 import Trial.Power.BirthsKindsNumbersAffine
@@ -432,6 +437,7 @@ import Trial.Power.BirthsMomentVerdicts
 import Trial.Power.BirthsNumbers
 import Trial.Power.BirthsNumbersLists
 import Trial.Power.BirthsNumbersTable
+import Trial.Power.BirthsRange
 import Trial.Power.BirthsSeen
 import Trial.Power.BirthsSeenAxioms
 import Trial.Power.BirthsSeenLists
@@ -439,6 +445,7 @@ import Trial.Power.BirthsSigned
 import Trial.Power.BirthsTime
 import Trial.Power.BirthsTimeHier
 import Trial.Power.BirthsTimeVerdicts
+import Trial.Power.BirthsTimeViews
 import Trial.Power.BirthsWhole
 import Trial.Power.BirthsWholeAxioms
 import Trial.Power.BirthsWholeLists

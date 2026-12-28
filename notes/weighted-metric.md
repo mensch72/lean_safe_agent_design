@@ -502,6 +502,14 @@ more human with this power never changes the rank, and no compensation, the rank
 `∑_h ω_h (2^(−ξ I_h) − 2^(−ξ c))`, where less ranks higher, for some `ξ > 0` (`critical_iff`), and
 `c` is determined (`critical_unique`, `BirthsCritical.lean`).
 
+The level need not be given (batch 133, `notes/population-axioms.md`). Ask no compensation, and that
+a few more humans can be compensated by some change of power. Then existence independence leaves
+exactly the rankings by `∑_h ω_h 2^(−ξ I_h) − k N` with one real number `k` (`level_family`), and a
+common shift with copies leaves exactly the divisors `N^θ` with one real number `θ`
+(`power_family`); only the total is in both families (`both_families`, `BirthsFamilies.lean`).
+Whatever ranking one takes, three conflicts of population ethics hold (`BirthsConflicts.lean`); for
+example, at every level `b > 0` it has the repugnant or the sadistic conclusion.
+
 *Over time*, for `ξ, η > 0`, there are three rules for the sum inside `L`: (A) all humans, (B) those
 who live where the sum is taken, (C) those who live where `L` is evaluated, at all later situations.
 
@@ -514,6 +522,10 @@ who live where the sum is taken, (C) those who live where `L` is evaluated, at a
 | a model can be cut where the values for the counted set are given | holds | holds | holds |
 | a model can be cut where the version's own values are given | holds | holds | fails |
 | an earlier and a later evaluation rank two situations alike | holds | holds | fails |
+
+Two more rules are in `BirthsTimeViews.lean` (batch 133; `notes/population-axioms.md`, Section 6).
+In one, births to come are a loss only as far as the newborn fall short of a power `b`; in the
+other, those who are not born yet count exactly if they will live whatever the robot does.
 
 *Which of them the axioms leave, over time.* Now no rule is given. Let a metric see of each human,
 beside the power at the situation `u` where the sum is taken, only whether the human lives now, at

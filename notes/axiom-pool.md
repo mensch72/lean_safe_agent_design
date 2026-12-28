@@ -166,6 +166,26 @@ the total with the dead and the unborn at a given power. There a birth adds a pl
 the total every birth lowers the value; in the table above the newborn are players of the model
 before their birth.
 
+The next axioms compare groups of different numbers at one moment, read as a ranking. `b` is the
+level just above which a power is called small. The first column is the note's sum over all humans
+of the model, with a power `c` for those who do not live, or a critical level `c`; the second is the
+total of those who live. `BirthsConflicts.lean`, `BirthsDemands.lean`, `BirthsDemandsPower.lean`,
+`BirthsFamilies.lean`; what follows from them is in `notes/population-axioms.md`.
+
+| Axiom | Sentence | all, or a level `c` | who lives: total | who lives: mean |
+|---|---|---|---|---|
+| `AxiomAdditionFrom b` | More humans who all have more than `b` are never a loss. | iff `c ≤ b` | fails | fails |
+| `AxiomNoRepugnantBeside b` | It is not so that for few humans, however powerful, some large number of humans with any given power above `b` is better, if the same others may stand beside both. | iff `b < c` | holds | fails |
+| `AxiomNoVeryRepugnant b` | The same, where also any given number of powerless humans joins the many. | iff `b < c` | holds | fails |
+| `AxiomNoStrongSadistic b` | It is not so that for every group of powerless humans some group, at least as large, of humans who all have more than `b` is worse. | iff `c ≤ b` | fails | holds |
+| `AxiomWeakNonSadism b`, `b > 0` | There is some group with a power below `b` that is never better to add than any number of humans with more than `b`. | iff `c ≤ b` | fails | fails |
+| `AxiomWeakQuality b h`, `b > 0` | Whatever group is given, some humans with a power of at least `h` are as good to add as some humans with less than `b` together with any number of humans just above `b`, or better. | iff `b < c` | holds | holds |
+| `AxiomDominance` | If all have the same power, this is better than if as many humans all have less. | holds | holds | holds |
+| `AxiomNonElitism` | To lower a few humans somewhat is no loss if enough others rise to the same power by it. | holds | holds | holds |
+| `AxiomNonExtreme` | A given gain for enough humans outweighs a given gain for one, however powerful that one is. | holds | holds | holds |
+| `AxiomShiftAll` | If everybody gains the same, no comparison between groups of any numbers changes. | fails | holds | holds |
+| `AxiomCopies` | If every human is replaced by the same number of humans with the same power, no comparison changes. | holds | holds | holds |
+
 ## 5. What one human or one group can bring about
 
 `Others*.lean`, `Volumes.lean`, `Rewriting.lean`, `KeepOpen.lean`; `uncertain_iff` is in

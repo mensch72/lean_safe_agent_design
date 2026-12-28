@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 11:43 UTC)
+## Resume here (28 December 2026, 12:25 UTC)
 
-- **State.** `main` is at merge batch 132 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 133 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,30 +16,25 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: nothing in Lean. Batch 132 (several robots) is in the library, in the generated files
-  (browser, map) and in the paper draft (new Section 14.7 "Several robots", claims X140 to X149; the
-  index of the formal statements now also names what batches 114 to 131 added). Next: the short
-  document on the rule within limits, and the example with three levels.
-- **Next, in this order.** (1) A paragraph on several robots in the short document on the rule
-  within limits (`drafts/assist-rule/`). Then the example with three levels
+- **Running**: nothing in Lean. Batch 133 (population ethics) is in the library. Next: its passage
+  in the paper draft, the generated files, and the example with three levels with limits (batch
+  134).
+- **Next, in this order.** (1) A passage on batch 133 in the paper draft (claims from X150 on, near
+  the births; new numbered statements need a row in the index), and the generated files
+  (`tools/browser/build.py`, `tools/map/map.py`). (2) Batch 134: the example with three levels
   (`notes/example-ramp.md`), whose two robots so far follow the rule on long-term power only: with
   limits on harm and on the overseer, once with a right forecast of each other, once with an
-  arrangement. (2) Batch 133: **population ethics**. A second session wrote
-  `notes/population-axioms.md` on 28 December after a question of the user (are all relevant axioms
-  of the literature here, and do they help with the question who counts when people are born or
-  die?); its message at the top of this file was read and removed on 28 December, 10:25 UTC. Not yet
-  in Lean: three conflicts that hold for every ranking with `Births.RankEqual` (Section 3 there),
-  six conditions with their verdicts (Section 4), two families with one number each and a range of
-  levels (Section 5), three rules over time (Section 6). The user has not ordered it; it is taken up
-  under rulings 112 and 124. (3) Perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln
-  2`, which does not fall with the rate. (4) Open points of the notes: `notes/weighted-metric.md`
-  Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10; further marks "by
-  hand" in Lean headers and in the notes on power (`notes/power-axiomatics.md`,
-  `notes/phase-b-*.md`). When this list is done, the session looks for the next useful work itself
-  (ruling 124). After each two or three batches the generated files (`tools/browser/build.py`,
-  `tools/map/map.py`). The private reference page for the user ("What the definitions say", state of
-  batch 88) belongs to another account and cannot be reached from here; it needs no change, because
-  no definition behind a main theorem has changed since (compared on 27 December).
+  arrangement. (3) What `notes/population-axioms.md`, Section 8 lists as missing, above all what a
+  robot does about births and deaths under the two new rules of `BirthsTimeViews.lean`, as batch 122
+  has it for the other three. (4) Perhaps the bound of batch 124 without its second part `2 ω_H
+  ℓ'/ln 2`, which does not fall with the rate. (5) Open points of the notes:
+  `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md`
+  Section 10; further marks "by hand" in Lean headers and in the notes on power
+  (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session looks for
+  the next useful work itself (ruling 124). After each two or three batches the generated files. The
+  private reference page for the user ("What the definitions say", state of batch 88) belongs to
+  another account and cannot be reached from here; it needs no change, because no definition behind
+  a main theorem has changed since (compared on 27 December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -76,7 +71,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 132 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 133 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -886,6 +881,22 @@ step, is in `HISTORY.md`.
   behaviour fits (`.careful_le`, `.careful_exactly_one`, `.harm_le_charges`, `.exists_arrangement`).
   `HierTeamTurns.lean`: in turns the rule is that for one robot, and all three ways to count agree.
   Rules for the docstrings: private `drafts/merge-tools/filldoc-rules-132.py`.
+- **Merge batch 133 (28 December, GATE-OK at 12:25:20 UTC): population ethics** (seven new files in
+  `Trial/Power/`; `notes/population-axioms.md`, by a second session after a question of the user, is
+  now in Lean except for its Section 8). `BirthsConflicts.lean`: three conflicts that hold for
+  *every* ranking that meets the axioms on groups of equal number: mere addition from a level `b` on
+  brings the repugnant conclusion above `b`; so does the axiom against the sadistic conclusion for
+  `b > 0`; Arrhenius's two weak conditions exclude each other. One claim of the note was wrong and
+  is corrected: general non-extreme priority holds exactly if the order of the mean is not negative
+  (`nonExtreme_iff`). `BirthsDemands.lean`, `BirthsDemandsPower.lean`: six further demands, each as
+  a condition on the level `c` or on the power `θ` of the number in the divisor; beside others the
+  mean has the repugnant conclusion. `BirthsFamilies.lean`: existence independence leaves one real
+  number (a level), a common shift with copies leaves one real number (`θ`), only the total has
+  both; one axiom of regularity is used, and `BirthsFamiliesNot.lean` shows that every axiom is
+  needed. `BirthsRange.lean`: a range of levels as a relation avoids the repugnant and both sadistic
+  conclusions, at a price. `BirthsTimeViews.lean`: the asymmetry of births as a fourth rule on who
+  counts over time, and the rule by which those count who will live whatever the robot does. Rules
+  for the docstrings: private `drafts/merge-tools/filldoc-rules-133.py`.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

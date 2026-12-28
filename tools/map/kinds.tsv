@@ -465,11 +465,16 @@ Trial/Power/BirthsAnyKinds	tools		which kinds of players count, for any metric o
 Trial/Power/BirthsAnyLists	version		the lists for the three rules over time, for any metric of one moment; the mean
 Trial/Power/BirthsAnyOrder	version		the axiom on the order of later situations; a contradiction with fewer demands
 Trial/Power/BirthsAnyWhole	version		the lists for the three rules, for metrics that look at whole lives, for any metric of one moment
+Trial/Power/BirthsConflicts	verdicts		three conflicts of population ethics that hold for every ranking of groups with RankEqual
 Trial/Power/BirthsCritical	version		the versions with a critical level, by axioms on a ranking
 Trial/Power/BirthsCriticalTime	version		definitions: rankings over time with a critical level; first facts and the example
 Trial/Power/BirthsCriticalTimeDemands	verdicts		each demand on the ranking as a condition on the terms; powers as a case
 Trial/Power/BirthsCriticalTimeLists	version		the lists for the three rules, as rankings with a critical level; verdicts on births and deaths
 Trial/Power/BirthsCriticalTimeValues	version		the same lists for demands on the values
+Trial/Power/BirthsDemands	verdicts		further demands on numbers of humans, and the verdicts for the total and a critical level
+Trial/Power/BirthsDemandsPower	verdicts		the same demands for the mean and for powers of the number as the divisor
+Trial/Power/BirthsFamilies	version		two families of rankings, each with one number, by axioms; only the total is in both
+Trial/Power/BirthsFamiliesNot	needed		each axiom of the two lists of BirthsFamilies is needed
 Trial/Power/BirthsKinds	version		groups with players of several kinds: exactly one weight for each kind
 Trial/Power/BirthsKindsNumbers	version		definitions: groups with players of several kinds, and a divisor; the formula meets the axioms
 Trial/Power/BirthsKindsNumbersAffine	tools		for BirthsKindsNumbersForm
@@ -490,6 +495,7 @@ Trial/Power/BirthsMomentVerdicts	verdicts
 Trial/Power/BirthsNumbers	version		the axioms without a comparison of different numbers leave one function of the number of humans
 Trial/Power/BirthsNumbersLists	version		the lists for the total and for the mean
 Trial/Power/BirthsNumbersTable	verdicts		what each axiom on births asks of this function
+Trial/Power/BirthsRange	version		a range of critical levels as a relation: groups that cannot be compared; the demands as conditions on the two ends
 Trial/Power/BirthsSeen	version		metrics that see whether a human lives now and there; the axioms over time
 Trial/Power/BirthsSeenAxioms	verdicts		each axiom over time as a condition on the weights
 Trial/Power/BirthsSeenLists	version		the lists for the rules (A), (B) and (C) over time
@@ -497,6 +503,7 @@ Trial/Power/BirthsSigned	version		the lists for the three rules, for losses of a
 Trial/Power/BirthsTime	version		definitions of the rules of counting and the axioms; first facts on all rules
 Trial/Power/BirthsTimeHier	link		every course of events occurs in a hierarchy, so the counterexamples hold there too
 Trial/Power/BirthsTimeVerdicts	verdicts
+Trial/Power/BirthsTimeViews	version		two more views on who counts over time: the asymmetry, and those who will live whatever the robot does
 Trial/Power/BirthsWhole	version		metrics that may look at the whole life; the axioms for them
 Trial/Power/BirthsWholeAxioms	verdicts		each axiom as a condition on the weights of whole lives
 Trial/Power/BirthsWholeLists	version		the lists for the three rules, for whole lives
