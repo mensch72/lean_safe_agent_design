@@ -92,6 +92,8 @@ promised and how well the rule keeps them.
 | | risk (`Proposal.harmRisk`): the greatest rise of `V` for one fixed way in which the humans may answer | no |
 | | negligence (`Proposal.harmNegligence`): the risk less the least risk of an action at `s` | no |
 | | for several harms: reading 1, 3 or the one with help, charged one by one, together, or both (Section 9.1) | no |
+| `r`, `m` and `ρ` together | an action is charged by what it adds to the value of a default plan (Section 9.9) | no |
+| the strengths `b_L`, `b_S`, `b_R` | a constant divided by what is left of an allowance (Section 9.9) | no, but earlier choices |
 | several overseers | five ways to charge for what they lose (Section 9.2) | no, if the levels do not |
 | several principals | one sum, the worst off first, or a lottery (Section 9.3) | no |
 | `Q(s,a)`, if the principal's type is uncertain | the mean over the belief (`Proposal.assist`), or the robot draws a type by its belief and helps as if this type was sure (Section 9.6) | no |
@@ -287,11 +289,13 @@ from the mean after the action. Then after `k` choices `L` lies at least `(k (C 
 below its present value with a chance of at most `e^(−t)` (`Proposal.Held.power_tail`).
 
 **Where this is weak.** The bounds grow with the number of choices, and they are small only if the
-strengths are large against `k·C`. The first ones hold for averages only. They speak about the
-robot's model and belief. If the model is only roughly right, an error is added that grows with the
-number of steps (Section 9.8). Only the bound for reading 3 holds for every behaviour of the humans
-within the list, and it still takes the robot's word for what follows from the actions. And an
-action that keeps everything need not exist.
+strengths are large against `k·C`. The first ones hold for averages only. And an action that keeps
+everything need not exist. Section 9.9 has versions without these three weaknesses. The bounds speak
+about the robot's model and belief. If the model is only roughly right, an error is added that grows
+with the number of steps (Section 9.8). Only the bound for reading 3 holds for every behaviour of
+the humans within the list, and it still takes the robot's word for what follows from the actions.
+
+*When no action keeps everything.*
 Some action leaves `M` at its least level, and some action has `ρ = 0` (`Proposal.each_alone`
 **[Lean]**), but it need not be the same one. In the example below no action keeps everything after
 the salad; and with the own levels none does at the last step if the microphone is on, since at the
@@ -435,7 +439,8 @@ chances depends on the result; the robot has no part in this (`HierProposal.unpr
 if no hand-over raises the mean, the whole rise is bounded (`HierProposal.play_steer` **[Lean]**).
 The hypotheses can be met. In the example with two models the long way keeps everything, with the
 robot's own levels as references, and all weighted losses are together at most `ln 2`
-(`HierExample.long_keeps`, `.kept` in `Trial/Rules/HierPlayExample.lean` **[Lean]**).
+(`HierExample.long_keeps`, `.kept` in `Trial/Rules/HierPlayExample.lean` **[Lean]**). Bounds that do
+not grow with `k(s)` are in Section 9.9.
 
 **What the humans may do.** The readings of `ρ` that do not use the robot's prediction (Section 5)
 exist on a hierarchy, too (`SafeAgents/Rules/HierPeople.lean`, `HierWorst.lean`,
@@ -1630,6 +1635,130 @@ misplace at most the chance `d_i` in each step.
 for long-term power and for the overseer (`Team.carefulBy_le` is general, `Team.harm_tables` is for
 the chance of an outcome); the same on a continuum of states.
 
+### 9.9 Promises for any number of choices
+
+Files: `Trial/Rules/HierMemory.lean`, `HierAccount.lean`, `HierAccountDegree.lean`,
+`HierAccountNeeded.lean`, `HierPlan.lean`, `HierPlanRule.lean`, **[Lean]** (batch 138).
+
+With constant strengths every bound of Sections 6 and 8 has the form `k·C/b`, so it grows with the
+number `k` of choices. This is not a weakness of the proofs.
+
+**The vase.** A robot has `n` errands. At each one there is a long way, and a short way that passes
+a vase and breaks it with the chance `ρ_i`. The long way is always free, so the vase need not break
+at all. At each errand the short way is worth `u` more to the robot.
+
+* *The price of a promise* (`Vase.price`). Let the robot take the short way at the errand `i` with
+  the chance `q_i`. If the vase breaks with a chance of at most `h`, then `∑ ρ_i·q_i ≤ −ln(1 − h)`,
+  whatever the number of errands. So all the risks that the robot ever takes have a finite sum: it
+  has to become more careful as time goes on.
+* *Strengths that do not look back* (`Vase.no_promise`). Let the strength of the limit at the errand
+  `i` be `b_i ≥ 1`, whatever happened before. If the sum of the `1/b_i` is infinite, for example for
+  a constant strength, then for every `h < 1` there are errands after which the vase is broken with
+  a chance above `h`.
+* If the sum of the `1/b_i` is finite, there is a promise for any number of choices, on every
+  hierarchy: at most `C·∑ 1/b_i` above the least chance (`OpenHier.counted_promise`). But then the
+  robot has to know how many choices it has made.
+
+**Allowances.** Here the designer states no strengths. They state an *allowance* `A_j` for each
+limit, for the whole play and in the units of the limit: how many bits of long-term power may be
+lost, by how much `M` may rise, and by how much the chance of harm may exceed the least one. The
+robot keeps an *account* for each limit, which holds `A_j` at the start. The strength of the limit
+is a constant `K_j` divided by what is left in the account. After each choice the robot subtracts
+what this choice takes from the limit on average over its own lottery (`HelpsWithin`, `Thrifty`,
+`pay`).
+
+* *No account is ever empty*, if `K_j > C` for the budget `C = α·U + ln n` of one choice. For one
+  choice takes at most the part `C/K_j` of what is left (`Thrifty.charge_le`, `.pay_ge`). Some
+  behaviour is of this kind, and exactly one (`exists_thrifty`, `Thrifty.same`).
+* *The promise* (`HelpsWithin.promise`). Let some action keep everything in each situation, and let
+  no hand-over raise the mean of `M`. Then for **any number of choices** the mean of `L` at the end
+  of the play is at least `L(s) − A_L`, the mean of `M` there is at most `M(s) + A_S`, and
+  `P(harm) ≤ V(s) + A_R`.
+* *Whatever people do* (`Thrifty.play_le_worst`). If one account pays for the contributions of
+  reading 3, then `P(harm) ≤ W(s) + A_R`, for any number of choices.
+* *A model that is only roughly right* adds the chance that it misplaces in one step, times the
+  number of steps (`HelpsWithin.held_le_near`).
+
+*Which levels?* What the robot does later depends on what is left in its accounts. So `L(s)`, `Q`
+and `M(s)` would depend on this, too. In the files they are those of a behaviour that is given
+beforehand, for example of the robot without accounts. The promise compares the end of the play,
+where the level does not depend on any behaviour, with this level at the start.
+
+**A hard limit.** The robot can also leave out every action that costs more than what is left, and
+pay for the action that it really takes (`Covered`). If in every situation some action costs
+nothing, there is such a behaviour, whatever guides the robot otherwise (`exists_covered`).
+
+* `P(harm) ≤ W(s) + A_R`, whatever people do (`Covered.play_le_worst`).
+* **In every single play that can happen the degree of responsibility of the robot for the harm is
+  at most its allowance** (`Covered.degree_le`). This holds for each of the variants 1 to 4, if the
+  account pays for the contributions that belong to it (Section 8). With soft limits it does not
+  hold: there every action keeps a chance, also one that contributes more than the allowance.
+
+*Numbers for the vase* [numerically]. The short way breaks it with the chance 0.01 each time, and
+`u = 1`, so `C = 1 + ln 2 = 1.69`. The table gives the chance that the vase is broken after `n`
+errands. The allowance is 0.1, and the constant strength is the one with which the account starts.
+
+| | `n = 10` | `n = 100` | `n = 1000` |
+|---|---|---|---|
+| constant strength 34 | 0.064 | 0.48 | 0.9987 |
+| account, `K = 2C` | 0.060 | 0.092 | 0.093 |
+| hard limit | 0.071 | 0.096 | 0.096 |
+| strengths `C·(i + 1)·(i + 2)/0.1` | 0.015 | 0.015 | 0.015 |
+
+With the account the robot takes the short way 9.6 times in the first 100 errands, and hardly ever
+later. The constant strength that promises 0.1 for 1000 errands is `1000·C/0.1`, about 17,000. With
+it the robot never takes the short way: the chance is below `10^(−70)`.
+
+**A default plan.** The promise above needs an action that keeps everything, in every situation.
+Section 6 has examples without one. And if the references are the own levels, they contain what the
+robot is about to do: a robot that will do worse has a lower reference. Both points vanish if the
+limits are measured from a *default plan* `d` of the robot. It names one action for each situation,
+for example "do nothing", or what somebody has laid down.
+
+Take any number that a play adds up (`Tally`). In each situation the plan has a value: what the play
+adds up to if the robot keeps to the plan from then on (`planned`). An action costs what it adds to
+this value, if the robot takes it once and keeps to the plan afterwards (`excess`).
+
+* *The action of the plan costs nothing, in any limit* (`excess_plan`). So in every situation there
+  is an action that costs nothing, and **no condition on the situations is left**.
+* *The three limits* (`HelpsBesides`). Long-term power is counted as in the metric: the discounted
+  weight of `2^(−η·P)` over the whole play. For the overseer it is the discounted average of `M`
+  over the whole play. For harm it is the chance that the play ends in a harmful situation. At each
+  moment `P` and `M` are those if the robot keeps to the plan from then on.
+* *The promise* (`HelpsBesides.promise`), for **any number of choices** and compared with the plan:
+  the level of long-term power is lower by at most `(1/η)·log₂(1 + A_L/V_L)`, where `V_L` is the
+  value of the plan and `A_L` the allowance in the units of `V_L`; the average of `M` is higher by
+  at most `A_S`; and the chance of harm is higher by at most `A_R`.
+* *Whatever people do* (`KeepsAccount.play_le_plan`): the chance of harm is at most the greatest one
+  that people could bring about under the plan, plus the allowance, if the charges are made for the
+  worst that people can do.
+* *Constant strengths, or a hard limit.* With constant strengths each number is at most the one of
+  the plan plus `k·C/b_j`, again without a condition on the situations (`steady_planned_le`). A hard
+  limit can always be kept (`FreePlan.exists_covered`).
+* *A most careful plan.* Some plan keeps the chance of harm at `V(s)` in all situations
+  (`exists_careful_plan`). For this plan the promise on harm is the one above.
+
+*What this does not give.* The promise is as good as the plan: where the plan does harm, the robot
+may do as much. What speaks for another action than the one of the plan has to be bounded, by `U`.
+And an allowance is for one play; nothing is said about how an account is filled again.
+
+*Known ideas.* To split a tolerated risk over many steps is known from planning under chance
+constraints ([Ono and Williams 2008](https://doi.org/10.1109/CDC.2008.4739221)) and from clinical
+trials with interim looks ([Lan and DeMets 1983](https://doi.org/10.2307/2336502)). A budget whose
+rest is a part of the state is used in reinforcement learning ([Sootla et al.
+2022](https://proceedings.mlr.press/v162/sootla22a.html)), and so are a safe baseline policy ([Chow
+et al. 2018](https://arxiv.org/abs/1805.07708)) and baselines for side effects ([Krakovna et al.
+2018](https://arxiv.org/abs/1806.01186), [Turner et al. 2019](https://arxiv.org/abs/1902.09725)).
+That the values of two policies differ by the sum of such one-step costs is the
+performance-difference lemma ([Kakade and Langford
+2002](https://hunch.net/~jl/projects/aoarl/)). The vase is from [Amodei et al.
+2016](https://arxiv.org/abs/1606.06565). The files add the case of a robot that chooses softly, with
+several limits at once, on a hierarchy of models, and the link to degrees of responsibility.
+
+**[open]** The levels of what the robot will really do, given its accounts; several robots, each
+with its own allowances; accounts that are filled again; the degree of responsibility measured from
+a default plan; the same on a continuum of states.
+
 ## 10. Open points, and the definitions that carry meaning
 
 * The versions of `r`, `m` and `ρ` stand side by side and the strengths are parameters: nothing is
@@ -1652,7 +1781,8 @@ the chance of an outcome); the same on a continuum of states.
 * **[open]** Several robots: a continuum, and when exactly one behaviour fits if the references read
   the present choice (end of Section 9.7). Models that are only roughly right: single worlds if the
   errors hang together a little, and common tables for long-term power and the overseer (end of
-  Section 9.8).
+  Section 9.8). Allowances and default plans: levels that read the accounts, several robots,
+  accounts that are filled again, a continuum (end of Section 9.9).
 * The belief is a function of the state. That it follows Bayes' rule is not demanded in Lean, except
   in the plays of Section 9.6.
 * Definitions that carry meaning (`notes/readings.md`, Section 5, says of the main ones what each
@@ -1700,4 +1830,7 @@ the chance of an outcome); the same on a continuum of states.
   `Links`, `Team.Linked`), and what "roughly right" means for a model (`World`, `.Near`, `.Upto`,
   `.NearWorst`, `OpenHier.endIn`, `.Close`, `.CloseUpto`, `Team.riskBy`, `.chargeBy`,
   `.CarefulBy`), a world that is not known (`Events.forecast`) and errors that are drawn by chance
-  (`Events.Apart`, `drawMean`).
+  (`Events.Apart`, `drawMean`), a robot with a memory and its accounts (`OpenHier.endMem`,
+  `.KeepsAccount`, `.Thrifty`, `.pay`, `.HasWay`, `.Covered`, `HierProposal.HelpsWithin`) and limits
+  that are measured from a default plan (`Tally`, `.power`, `OpenHier.total`, `.planned`, `.excess`,
+  `.planWorst`, `.planRise`, `HierProposal.concern`, `.HelpsBesides`).

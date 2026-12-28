@@ -846,6 +846,9 @@ Trial/Rules/EndlessRuleOne	version
 Trial/Rules/EndlessRuleSwing	needed		although exactly one policy is consistent in the example
 Trial/Rules/EndlessRuleThree	needed		the condition `β ≤ η` of EndlessRuleOne cannot be weakened
 Trial/Rules/FinestState	verdicts		only the state of the finest model matters in a proper situation; the soft rule is its own forecast
+Trial/Rules/HierAccount	version		the rule that assists within limits with allowances instead of strengths: the promises do not grow with the number of choices
+Trial/Rules/HierAccountDegree	version		a hard limit on a hierarchy: in every single play the degree of responsibility of the robot is at most its allowance
+Trial/Rules/HierAccountNeeded	needed		an example with a vase: no constant strength of a limit gives a promise for any number of choices
 Trial/Rules/HierActual	version		the actualist view on who counts when people are born or die: some behaviour of the robot fits, and there can be several
 Trial/Rules/HierAppraisal	version		in rounds: Appraisal, AppraisalHarms, AppraisalVersions and AppraisalRule; the numbers are those of the play in rounds
 Trial/Rules/HierBirths	version		the soft rule for every way to count persons who are born or die, and what it does to a robot that can bring about a death
@@ -853,6 +856,9 @@ Trial/Rules/HierDamage	version		in rounds: DamageSeveral and DamageRule
 Trial/Rules/HierExample	needed		a variant of the note's rule has exactly three solutions here; also: the hypotheses can be met
 Trial/Rules/HierGroups	version		in rounds: OverseersGroup; "one at a time" is on the hierarchy only
 Trial/Rules/HierLack	version		the soft rule on a hierarchy with any present lack of power
+Trial/Rules/HierMemory	tools		a robot with a memory, and what an account in this memory promises
+Trial/Rules/HierPlan	version		limits that are measured from a default plan: its action breaks none of them
+Trial/Rules/HierPlanRule	version		the three limits of the rule with allowances and a default plan: no condition on the situations
 Trial/Rules/HierPlayExample	example		the hypotheses of `HierProposal.play_all` can be met
 Trial/Rules/HierPlus	version		in rounds: ProposalPlus and Overseers
 Trial/Rules/HierPrincipals	version		in rounds: PrincipalsRule

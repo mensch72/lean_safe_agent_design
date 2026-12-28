@@ -788,6 +788,9 @@ import Trial.Rules.EndlessRuleOne
 import Trial.Rules.EndlessRuleSwing
 import Trial.Rules.EndlessRuleThree
 import Trial.Rules.FinestState
+import Trial.Rules.HierAccount
+import Trial.Rules.HierAccountDegree
+import Trial.Rules.HierAccountNeeded
 import Trial.Rules.HierActual
 import Trial.Rules.HierAppraisal
 import Trial.Rules.HierBirths
@@ -795,6 +798,9 @@ import Trial.Rules.HierDamage
 import Trial.Rules.HierExample
 import Trial.Rules.HierGroups
 import Trial.Rules.HierLack
+import Trial.Rules.HierMemory
+import Trial.Rules.HierPlan
+import Trial.Rules.HierPlanRule
 import Trial.Rules.HierPlayExample
 import Trial.Rules.HierPlus
 import Trial.Rules.HierPrincipals

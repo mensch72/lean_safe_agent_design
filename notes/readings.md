@@ -1503,11 +1503,17 @@ possible chance)` is at most `k (α U + log N)`. Here `k` is the number of choic
 greatest number of actions in a menu. So great numbers `b` make every loss small. (On a hierarchy
 the rise of `M` is counted at the robot’s moves, not at hand-overs.)
 
-* *Could also be meant:* A bound that holds in each single play, not only on average.
-* *In Lean:* It cannot hold for sure, as every action keeps a chance. The chance that the losses of
-  one play, as the rule reads them, exceed k(αU + log N) by t is at most e^(−t), in rounds and on
-  hierarchies; for what happens this fails, but holds with (βd)²/2 more for each choice, if no
-  landing differs from its mean by more than d. `Constrained.Proposal.Held.play_stay`
+* *Could also be meant:* A bound that does not grow with `k`, a bound that holds in each single
+  play, or a comparison with a default plan of the robot.
+* *In Lean:* All three exist for other versions of the limits. With an allowance for each limit in
+  the place of a strength the bound does not grow (`HierProposal.HelpsWithin.promise`), and with a
+  default plan it needs no condition on the situations (`HierProposal.HelpsBesides.promise`). With a
+  hard limit the degree of responsibility is bounded in every single play
+  (`OpenHier.Covered.degree_le`); `notes/proposed-rule.md`, Section 9.9. With constant strengths a
+  bound for each play cannot hold for sure, as every action keeps a chance. The chance that the
+  losses of one play, as the rule reads them, exceed k(αU + log N) by t is at most e^(−t), in rounds
+  and on hierarchies; for what happens this fails, but holds with (βd)²/2 more for each choice, if
+  no landing differs from its mean by more than d. `Constrained.Proposal.Held.play_stay`
   (`SafeAgents/Rules/ProposalBoundsParts.lean`); `Constrained.ManyPlay.stay_forever`
   (`Trial/Rules/SeveralPlay.lean`); `Constrained.Proposal.Held.play_tail`
   (`Trial/Rules/VersionsTail.lean`); `HierProposal.play_tail` (`Trial/Rules/VersionsTailHier.lean`);
