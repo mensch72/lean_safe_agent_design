@@ -3,19 +3,19 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 673 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 1053 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 1059 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 56 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 325: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 329: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 102: compares two metrics, two layers, or a notion of this project with one from the literature
   * **verdicts**, 183: which axioms a given metric or rule meets, without a characterisation
-  * **needed**, 121: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
+  * **needed**, 122: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
   * **example**, 125: worked numbers, or a test that a definition can be computed
-  * **tools**, 195: lemmas and constructions that other files use
+  * **tools**, 196: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
 ## Topics
@@ -52,7 +52,7 @@ The modules stand under 56 topics. The mark in front of a module:
 | [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 47 |
 | [A principal whose wishes are uncertain](#a-principal-whose-wishes-are-uncertain) | The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do? |  |  | 6 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
-| [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 31 |
+| [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 37 |
 | [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 31 |
 | [Aspirations instead of maximisation](#aspirations-instead-of-maximisation) | Can a robot meet an aspiration, a set of acceptable values, without maximising anything? | 2 | 7 | 11 |
 | [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 10 | 29 |
@@ -1408,7 +1408,11 @@ The note's rule and the proposed rule on a hierarchy of models: does exactly one
 * [`OpenHier.births_exactly_one`](Trial/Rules/HierBirths.lean#L87): Exactly one behaviour follows the soft rule, however persons who are born or die are counted.
 * [`weigh_level_iff`](Trial/Rules/BirthsCopies.lean#L53): The soft rules for a critical level that copies of all persons and a common lack do not change.
 * [`Team.obeys_exactly_one_of_weak`](Trial/Rules/HierTeamWeak.lean#L172): Weak interplay leaves exactly one behaviour, on every hierarchy of models: let several robots choose at the same time, each by the rule that assists within limits, with references that do not read the present choice.
-* **Read first**: `HierBack` (values computed backwards), `HierRule` (the note's rule), `HierProposal` (the proposed rule), `HierPlay` (a whole play), `HierDegree` (degrees of responsibility). `HierRounds` reads a hierarchy as a model in rounds, so results on rounds can be used. `VersionsPlans…`: a robot that chooses plans that bind it. `ClosedSits` and `FinestState`: in a proper situation only the state of the finest model matters, and the soft rule is its own forecast; `ChainHier`: laws that read the place where a model was entered. `HierLack`: the soft rule with any present lack of power; `HierBirths` and `BirthsCopies`: persons who are born or die.
+* [`HierProposal.HelpsWithin.promise`](Trial/Rules/HierAccount.lean#L603): The promises of the rule with allowances.
+* [`HierProposal.HelpsBesides.promise`](Trial/Rules/HierPlanRule.lean#L510): The promises of the rule with allowances and a default plan, for any number of choices.
+* [`OpenHier.Covered.degree_le`](Trial/Rules/HierAccountDegree.lean#L246): In every play that is possible the degree of responsibility of the robot for the harm is at most its allowance, in each of the variants 1 to 4, if one of the accounts pays for the contributions of that variant.
+* [`Vase.no_promise`](Trial/Rules/HierAccountNeeded.lean#L477): Without a finite sum there is no promise: if the sum of `1/b i` is infinite, then for every `h < 1` there are errands, each with a risk that can be avoided, after which the vase is broken with a chance above `h`.
+* **Read first**: `HierBack` (values computed backwards), `HierRule` (the note's rule), `HierProposal` (the proposed rule), `HierPlay` (a whole play), `HierDegree` (degrees of responsibility). `HierRounds` reads a hierarchy as a model in rounds, so results on rounds can be used. `VersionsPlans…`: a robot that chooses plans that bind it. `ClosedSits` and `FinestState`: in a proper situation only the state of the finest model matters, and the soft rule is its own forecast; `ChainHier`: laws that read the place where a model was entered. `HierLack`: the soft rule with any present lack of power; `HierBirths` and `BirthsCopies`: persons who are born or die. Promises for any number of choices: `HierMemory` (a robot with a memory), `HierAccount…` (an allowance for each limit in the place of a strength), `HierPlan…` (limits that are measured from a default plan).
 * Notes: [`proposed-rule`](notes/proposed-rule.md), [`weighted-metric`](notes/weighted-metric.md), [`hierarchy-metric`](notes/hierarchy-metric.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -1429,12 +1433,16 @@ The note's rule and the proposed rule on a hierarchy of models: does exactly one
 |---|---|---|
 | version | [`Rules/BirthsCopies`](Trial/Rules/BirthsCopies.lean) | A soft rule for a critical level (the soft rules that go with a critical level: per head of those who live now) |
 | version | [`Rules/ChainHier`](Trial/Rules/ChainHier.lean) | Hierarchies whose laws read the place where a model was entered (a hierarchy whose laws may read the place where a model was entered, by copies of the models) |
+| version | [`Rules/HierAccount`](Trial/Rules/HierAccount.lean) | Allowances instead of strengths: promises that do not grow with the number of choices (the rule that assists within limits with allowances instead of strengths: the promises do not grow with the number of choices) |
+| version | [`Rules/HierAccountDegree`](Trial/Rules/HierAccountDegree.lean) | A robot whose responsibility for a harm never exceeds an allowance (a hard limit on a hierarchy: in every single play the degree of responsibility of the robot is at most its allowance) |
 | version | [`Rules/HierActual`](Trial/Rules/HierActual.lean) | The actualist view: those count who will in fact live (the actualist view on who counts when people are born or die: some behaviour of the robot fits, and there can be several) |
 | version | [`Rules/HierAppraisal`](Trial/Rules/HierAppraisal.lean) | Several harms on a hierarchy of models, if it is left open what the humans do (in rounds: Appraisal, AppraisalHarms, AppraisalVersions and AppraisalRule; the numbers are those of the play in rounds) |
 | version | [`Rules/HierBirths`](Trial/Rules/HierBirths.lean) | The soft rule on a hierarchy when persons are born or die (the soft rule for every way to count persons who are born or die, and what it does to a robot that can bring about a death) |
 | version | [`Rules/HierDamage`](Trial/Rules/HierDamage.lean) | Several harms, on a hierarchy of models (in rounds: DamageSeveral and DamageRule) |
 | version | [`Rules/HierGroups`](Trial/Rules/HierGroups.lean) | Several overseers on a hierarchy of models: one is enough, one at a time, or together (in rounds: OverseersGroup; "one at a time" is on the hierarchy only) |
 | version | [`Rules/HierLack`](Trial/Rules/HierLack.lean) | The soft rule on a hierarchy, for any present lack of power (the soft rule on a hierarchy with any present lack of power) |
+| version | [`Rules/HierPlan`](Trial/Rules/HierPlan.lean) | Limits that are measured from a default plan (limits that are measured from a default plan: its action breaks none of them) |
+| version | [`Rules/HierPlanRule`](Trial/Rules/HierPlanRule.lean) | The rule that helps within limits, with a default plan (the three limits of the rule with allowances and a default plan: no condition on the situations) |
 | version | [`Rules/HierPlus`](Trial/Rules/HierPlus.lean) | The proposed rule with further parts, on a hierarchy of models (in rounds: ProposalPlus and Overseers) |
 | version | [`Rules/HierPrincipals`](Trial/Rules/HierPrincipals.lean) | The proposed rule with several principals, on a hierarchy of models (in rounds: PrincipalsRule) |
 | version | [`Rules/HierPromise`](Trial/Rules/HierPromise.lean) | A promised level is kept on a hierarchy of models (in rounds: Promise and PromiseBest) |
@@ -1451,12 +1459,14 @@ The note's rule and the proposed rule on a hierarchy of models: does exactly one
 | link | [`Rules/OverseerPlans`](Trial/Rules/OverseerPlans.lean) | The overseer's capability is the best of all its plans, on hierarchies of models (the overseer's capability is the best of all behaviours that may order at random) |
 | verdicts | [`Rules/FinestState`](Trial/Rules/FinestState.lean) | In a proper situation only the state of the finest model matters (only the state of the finest model matters in a proper situation; the soft rule is its own forecast) |
 | verdicts | [`Rules/HierTeamWeak`](Trial/Rules/HierTeamWeak.lean) | Several robots on a hierarchy of models: when exactly one behaviour fits (several robots that choose at the same time on a hierarchy: if their present choices bear little on one another, exactly one behaviour of all fits) |
+| needed | [`Rules/HierAccountNeeded`](Trial/Rules/HierAccountNeeded.lean) | The vase: why a robot has to keep an account (an example with a vase: no constant strength of a limit gives a promise for any number of choices) |
 | needed | [`Rules/HierExample`](Trial/Rules/HierExample.lean) | The robot's rules on a hierarchy of models: an example with two models (a variant of the note's rule has exactly three solutions here; also: the hypotheses can be met) |
 | example | [`Rules/ChainHierExample`](Trial/Rules/ChainHierExample.lean) | A ride in a lift: why the way back has to know the place (a ride in a lift: with one model of the ride an ordinary hierarchy cannot say what comes next) |
 | example | [`Rules/HierPlayExample`](Trial/Rules/HierPlayExample.lean) | The bound over a whole play: the hypotheses can be met (the hypotheses of `HierProposal.play_all` can be met) |
 | example | [`Rules/OverseerPlansExample`](Trial/Rules/OverseerPlansExample.lean) | The overseer's capability on the example with two levels (an overseer who sees the present action can prevent more) |
 | example | [`Rules/VersionsHabitHome`](Trial/Rules/VersionsHabitHome.lean) | With the robot's own levels, its habits can decide where it ends (with own present levels two habits stay apart) |
 | tools | [`Rules/ClosedSits`](Trial/Rules/ClosedSits.lean) | Only the situations that can come about matter (the metric and the soft rule on a set of situations that no hand-over and no move leaves, such as the proper ones) |
+| tools | [`Rules/HierMemory`](Trial/Rules/HierMemory.lean) | A robot with a memory, and an account that it keeps there (a robot with a memory, and what an account in this memory promises) |
 | tools | [`Rules/VersionsPlansBook`](Trial/Rules/VersionsPlansBook.lean) | On a hierarchy: plans that bind the robot for a while (the hierarchy in which the robot chooses plans that bind it) |
 
 ### The note's rule and the proposed rule where situations recur

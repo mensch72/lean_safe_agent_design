@@ -11,15 +11,16 @@ a moment are those if the robot keeps to its default plan from then on.
 * **Long-term power** is counted as in the metric of the published note: the discounted weight of
   `2^(−η P)` over the whole play (`Tally.power`). For the default plan this is the value `V_L`
   (`planned_power`).
-* **The overseer**: the discounted average, over the whole play, of what they cannot prevent.
+* **The overseer**: what they cannot prevent, `M`, added up over the whole play with the same
+  discount.
 * **Harm**: whether the play ends in a harmful situation.
 
 **`HelpsBesides.promise`**: a robot with an allowance for each of the three, compared with its
 default plan. For **any number of choices**, and **without a condition on the situations**: the
 level of long-term power of the real play is at least the one of the default plan minus
-`(1/η) log₂ (1 + m/V_L)` for the allowance `m`; what the overseer cannot prevent is on average at
-most the one under the plan plus the allowance; and the chance of harm is at most the one under the
-plan plus the allowance.
+`(1/η) log₂ (1 + m/V_L)` for the allowance `m`; the sum for the overseer is on average at most the
+one under the plan plus the allowance; and the chance of harm is at most the one under the plan plus
+the allowance.
 
 * **`KeepsAccount.play_le_plan`**: the same whatever people do, if the charges are made for the
   worst that they can do (`planRise`). The plan is compared with itself under the worst people
@@ -447,9 +448,9 @@ open OpenHier
 variable {B Γ Θ : Type} (D : HierProposal H A Ar B Γ Θ ι St) [Fintype H]
 
 /-- **What the three limits of the rule count.** Long-term power: the discounted weight of
-`2^(−η P)`. The overseer: the discounted average of `M`, what they cannot prevent. Harm: whether the
-play ends in a harmful situation. The levels `P` and `M` at a moment are those if the robot keeps to
-its default plan from then on.
+`2^(−η P)`. The overseer: `M`, what they cannot prevent, added up with the same discount. Harm:
+whether the play ends in a harmful situation. The levels `P` and `M` at a moment are those if the
+robot keeps to its default plan from then on.
 
 * `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, their actions, the robot's actions, the
   names of the models, the states of each model, and the parts of a proposal: tasks of an overseer,

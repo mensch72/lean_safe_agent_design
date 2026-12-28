@@ -1722,13 +1722,13 @@ this value, if the robot takes it once and keeps to the plan afterwards (`excess
 * *The action of the plan costs nothing, in any limit* (`excess_plan`). So in every situation there
   is an action that costs nothing, and **no condition on the situations is left**.
 * *The three limits* (`HelpsBesides`). Long-term power is counted as in the metric: the discounted
-  weight of `2^(−η·P)` over the whole play. For the overseer it is the discounted average of `M`
-  over the whole play. For harm it is the chance that the play ends in a harmful situation. At each
-  moment `P` and `M` are those if the robot keeps to the plan from then on.
+  weight of `2^(−η·P)` over the whole play. For the overseer `M` is added up over the whole play
+  with the same discount. For harm it is the chance that the play ends in a harmful situation. At
+  each moment `P` and `M` are those if the robot keeps to the plan from then on.
 * *The promise* (`HelpsBesides.promise`), for **any number of choices** and compared with the plan:
   the level of long-term power is lower by at most `(1/η)·log₂(1 + A_L/V_L)`, where `V_L` is the
-  value of the plan and `A_L` the allowance in the units of `V_L`; the average of `M` is higher by
-  at most `A_S`; and the chance of harm is higher by at most `A_R`.
+  value of the plan and `A_L` the allowance in the units of `V_L`; the sum for the overseer is
+  higher by at most `A_S`; and the chance of harm is higher by at most `A_R`.
 * *Whatever people do* (`KeepsAccount.play_le_plan`): the chance of harm is at most the greatest one
   that people could bring about under the plan, plus the allowance, if the charges are made for the
   worst that people can do.
