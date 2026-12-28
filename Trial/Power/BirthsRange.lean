@@ -28,7 +28,8 @@ at `b`. This does not contradict the conflicts of `Trial/Power/BirthsConflicts.l
 better than" is not transitive here. The price is **`range_price`**: exactly if `b < c₂`, every
 group of powerless humans is not worse than some group of humans who all have more than `b`.
 
-What a robot does with options that cannot be compared is not said here.
+What a robot can do with options that cannot be compared is the subject of
+`Trial/Power/BirthsRangeRule.lean` and `Trial/Rules/HierRange.lean`.
 -/
 
 namespace SafeAgents

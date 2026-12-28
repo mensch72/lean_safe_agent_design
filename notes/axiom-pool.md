@@ -403,7 +403,9 @@ Whatever is counted in a game, the two versions cannot both meet the first axiom
 - `AxiomCrossNotBetterChance` and `AxiomWeakPastChance` for `timeChanceHumans`: whether `η ≤ θ ≤ ξ`
   is needed is not proved. `AxiomFutureEquityChance` for `timeHumansChance` and `timeChanceHumans`:
   whether the conditions without chance are enough is not proved.
-- No theorem links the axioms on births for one moment with those over time.
+- The axioms on births for one moment are linked with those over time only for one choice between
+  two groups who would be born (`Trial/Power/BirthsAhead.lean`; `notes/population-axioms.md`,
+  Section 7).
 
 ## 10. A pattern in the tables
 

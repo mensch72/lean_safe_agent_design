@@ -402,6 +402,7 @@ import Trial.Power.Axioms.PaperT8b
 import Trial.Power.Axioms.Parallel
 import Trial.Power.Axioms.SumForm
 import Trial.Power.Bases
+import Trial.Power.BirthsAhead
 import Trial.Power.BirthsAny
 import Trial.Power.BirthsAnyKinds
 import Trial.Power.BirthsAnyLists
@@ -415,6 +416,7 @@ import Trial.Power.BirthsCriticalTimeLists
 import Trial.Power.BirthsCriticalTimeValues
 import Trial.Power.BirthsDemands
 import Trial.Power.BirthsDemandsPower
+import Trial.Power.BirthsEvery
 import Trial.Power.BirthsFamilies
 import Trial.Power.BirthsFamiliesNot
 import Trial.Power.BirthsKinds
@@ -438,14 +440,17 @@ import Trial.Power.BirthsNumbers
 import Trial.Power.BirthsNumbersLists
 import Trial.Power.BirthsNumbersTable
 import Trial.Power.BirthsRange
+import Trial.Power.BirthsRangeRule
 import Trial.Power.BirthsSeen
 import Trial.Power.BirthsSeenAxioms
 import Trial.Power.BirthsSeenLists
 import Trial.Power.BirthsSigned
+import Trial.Power.BirthsThreshold
 import Trial.Power.BirthsTime
 import Trial.Power.BirthsTimeHier
 import Trial.Power.BirthsTimeVerdicts
 import Trial.Power.BirthsTimeViews
+import Trial.Power.BirthsViewLists
 import Trial.Power.BirthsWhole
 import Trial.Power.BirthsWholeAxioms
 import Trial.Power.BirthsWholeLists
@@ -809,6 +814,7 @@ import Trial.Rules.HierPlayExample
 import Trial.Rules.HierPlus
 import Trial.Rules.HierPrincipals
 import Trial.Rules.HierPromise
+import Trial.Rules.HierRange
 import Trial.Rules.HierReal
 import Trial.Rules.HierRealRule
 import Trial.Rules.HierRefill
@@ -822,6 +828,7 @@ import Trial.Rules.HierTeamPlay
 import Trial.Rules.HierTeamTurns
 import Trial.Rules.HierTeamWeak
 import Trial.Rules.HierUnreliable
+import Trial.Rules.HierViewLists
 import Trial.Rules.HierViews
 import Trial.Rules.Ledger
 import Trial.Rules.LedgerAhead

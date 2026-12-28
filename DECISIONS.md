@@ -5256,6 +5256,16 @@ at least two humans and two robots."
 * It is worked out in Lean, with numbers, and told in a note that can be read without the Lean
   files. The parameters in it are examples and settle nothing (rulings 46 and 119).
 
+### Ruling 127. The message on population axioms is worked in
+
+*28 December 2026, the user, in chat, literally:* "did you see the other session's message about
+population axioms? can you incorporate this?"
+
+* The message is `notes/population-axioms.md` (commit `5732464`). Its five proposals were Lean
+  theorems already (batches 133 and 136); one of its claims was wrong and is corrected there
+  (general non-extreme priority). The points that its Section 8 left open are batch 141.
+* Nothing is chosen by it: the note says what each answer costs (rulings 46 and 119).
+
 **The trial layer sorted by kind; files without content of their own deleted (batch 74, 26 December
 2026).** Each of the trial modules that no main theorem needs has a kind in `tools/map/kinds.tsv`:
 another version side by side with others, a link between two notions, verdicts on axioms, a proof

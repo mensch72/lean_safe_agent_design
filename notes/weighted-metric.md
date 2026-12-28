@@ -525,7 +525,9 @@ who live where the sum is taken, (C) those who live where `L` is evaluated, at a
 
 Two more rules are in `BirthsTimeViews.lean` (batch 133; `notes/population-axioms.md`, Section 6).
 In one, births to come are a loss only as far as the newborn fall short of a power `b`; in the
-other, those who are not born yet count exactly if they will live whatever the robot does.
+other, those who are not born yet count exactly if they will live whatever the robot does. For both,
+and for the actualist view below, lists of axioms leave exactly this rule (`BirthsViewLists.lean`,
+`Trial/Rules/HierViewLists.lean`; batch 141).
 
 *Which of them the axioms leave, over time.* Now no rule is given. Let a metric see of each human,
 beside the power at the situation `u` where the sum is taken, only whether the human lives now, at

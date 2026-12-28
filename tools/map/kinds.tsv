@@ -460,6 +460,7 @@ Trial/Power/Axioms/PaperT8b	verdicts		a corollary of `PaperTLTerminal` in Findin
 Trial/Power/Axioms/Parallel	tools		its two claims hold emptily; the later form is `FirstTheoremIPZFaithful`
 Trial/Power/Axioms/SumForm	verdicts
 Trial/Power/Bases	needed		the definitions are in `SafeAgents/Power/Axioms/Bases.lean`, the repair in BasesMin.lean
+Trial/Power/BirthsAhead	verdicts		births to come: a metric that ranks groups alike before and after they are born inherits the conflicts of one moment
 Trial/Power/BirthsAny	verdicts		each axiom over time as an identity at one moment, for any metric with common gains
 Trial/Power/BirthsAnyKinds	tools		which kinds of players count, for any metric of groups; for the other BirthsAny files
 Trial/Power/BirthsAnyLists	version		the lists for the three rules over time, for any metric of one moment; the mean
@@ -473,6 +474,7 @@ Trial/Power/BirthsCriticalTimeLists	version		the lists for the three rules, as r
 Trial/Power/BirthsCriticalTimeValues	version		the same lists for demands on the values
 Trial/Power/BirthsDemands	verdicts		further demands on numbers of humans, and the verdicts for the total and a critical level
 Trial/Power/BirthsDemandsPower	verdicts		the same demands for the mean and for powers of the number as the divisor
+Trial/Power/BirthsEvery	verdicts		Arrhenius's impossibility theorem for every transitive way to compare groups, numbers or not; without the repugnant conclusion one of two neighbouring powers outranks the other
 Trial/Power/BirthsFamilies	version		two families of rankings, each with one number, by axioms; only the total is in both
 Trial/Power/BirthsFamiliesNot	needed		each axiom of the two lists of BirthsFamilies is needed
 Trial/Power/BirthsKinds	version		groups with players of several kinds: exactly one weight for each kind
@@ -496,14 +498,17 @@ Trial/Power/BirthsNumbers	version		the axioms without a comparison of different 
 Trial/Power/BirthsNumbersLists	version		the lists for the total and for the mean
 Trial/Power/BirthsNumbersTable	verdicts		what each axiom on births asks of this function
 Trial/Power/BirthsRange	version		a range of critical levels as a relation: groups that cannot be compared; the demands as conditions on the two ends
+Trial/Power/BirthsRangeRule	version		what a robot can do with a range of critical levels: only avoid what is worse for all, choose by odds, or have a limit for each end
 Trial/Power/BirthsSeen	version		metrics that see whether a human lives now and there; the axioms over time
 Trial/Power/BirthsSeenAxioms	verdicts		each axiom over time as a condition on the weights
 Trial/Power/BirthsSeenLists	version		the lists for the rules (A), (B) and (C) over time
 Trial/Power/BirthsSigned	version		the lists for the three rules, for losses of any sign
+Trial/Power/BirthsThreshold	verdicts		views on which enough persons above a threshold outrank any number below it: what they keep and what they give up
 Trial/Power/BirthsTime	version		definitions of the rules of counting and the axioms; first facts on all rules
 Trial/Power/BirthsTimeHier	link		every course of events occurs in a hierarchy, so the counterexamples hold there too
 Trial/Power/BirthsTimeVerdicts	verdicts
 Trial/Power/BirthsTimeViews	version		two more views on who counts over time: the asymmetry, and those who will live whatever the robot does
+Trial/Power/BirthsViewLists	version		lists of axioms that leave exactly the asymmetry, the necessitarian or the actualist view; persons who count with a weight
 Trial/Power/BirthsWhole	version		metrics that may look at the whole life; the axioms for them
 Trial/Power/BirthsWholeAxioms	verdicts		each axiom as a condition on the weights of whole lives
 Trial/Power/BirthsWholeLists	version		the lists for the three rules, for whole lives
@@ -867,6 +872,7 @@ Trial/Rules/HierPlayExample	example		the hypotheses of `HierProposal.play_all` c
 Trial/Rules/HierPlus	version		in rounds: ProposalPlus and Overseers
 Trial/Rules/HierPrincipals	version		in rounds: PrincipalsRule
 Trial/Rules/HierPromise	version		in rounds: Promise and PromiseBest
+Trial/Rules/HierRange	version		an account for each end of a range of critical levels gives a promise for every level between them
 Trial/Rules/HierReal	version		the levels of the metric for what a robot with accounts will really do, and what accounts of its lotteries promise for them
 Trial/Rules/HierRealRule	version		the complete rule that assists within limits, with default plan, accounts and foresight: it always exists and keeps all promises for what the robot will really do
 Trial/Rules/HierRefill	version		accounts that are filled up by so much per unit of time
@@ -880,6 +886,7 @@ Trial/Rules/HierTeamPlay	version		what several robots that assist within limits 
 Trial/Rules/HierTeamTurns	link		if the robots take turns, the rule for several robots is the rule for one robot; all three ways to count harm agree
 Trial/Rules/HierTeamWeak	verdicts		several robots that choose at the same time on a hierarchy: if their present choices bear little on one another, exactly one behaviour of all fits
 Trial/Rules/HierUnreliable	needed		a robot that opens one of two doors by a coin: for `ζ > 1` accounts of single actions promise nothing about power
+Trial/Rules/HierViewLists	version		the lists for the necessitarian and the actualist view on a hierarchy of models, with chances
 Trial/Rules/HierViews	version		what a robot does about births and deaths under the asymmetry and under the necessitarian view, beside the three older rules
 Trial/Rules/Ledger	version		help for several persons with a record: shares of the mean of the lot in every play, without a lot
 Trial/Rules/LedgerAhead	version		a record over whole plays whose choices change what comes later; Ledger has rows of choices

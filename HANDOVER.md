@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 18:38 UTC)
+## Resume here (28 December 2026, 19:31 UTC)
 
-- **State.** `main` is at merge batch 140 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 141 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,17 +16,20 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: nothing. Everything is at batch 140: Lean, registers, notes, generated files, paper
-  draft (161 pages, Section 14.3) and the short document on the rule within limits (4 pages).
-- **Next, in this order.** (1) Perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln
-  2`, which does not fall with the rate. (2) Open points of the notes: `notes/weighted-metric.md`
-  Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10,
-  `notes/population-axioms.md` Section 8; further marks "by hand" in Lean headers and in the notes
-  on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session
-  looks for the next useful work itself (ruling 124). After each two or three batches the generated
-  files. The private reference page for the user ("What the definitions say", state of batch 88)
-  belongs to another account and cannot be reached from here; it needs no change, because no
-  definition behind a main theorem has changed since (compared on 27 December).
+- **Running**: batch 141 (population axioms, ruling 127) is in Lean, registers and notes. Under way:
+  the generated files and the passage of the paper draft (Section 9.5).
+- **Next, in this order.** (1) Batch 142: accounts of the lotteries of several robots
+  (`notes/proposed-rule.md`, Section 9.9), and accounts of robots with different models; a first
+  file is ready (private `drafts/merge-tools/b142/`, with a plan in its `README.md`). (2) Open
+  points of the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
+  `notes/proposed-rule.md` Section 10, `notes/population-axioms.md` Section 8; further marks "by
+  hand" in Lean headers and in the notes on power (`notes/power-axiomatics.md`,
+  `notes/phase-b-*.md`); perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln 2`,
+  which does not fall with the rate. When this list is done, the session looks for the next useful
+  work itself (ruling 124). After each two or three batches the generated files. The private
+  reference page for the user ("What the definitions say", state of batch 88) belongs to another
+  account and cannot be reached from here; it needs no change, because no definition behind a main
+  theorem has changed since (compared on 27 December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -63,7 +66,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 140 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 141 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -1005,6 +1008,25 @@ step, is in `HISTORY.md`.
   always exists, without any condition on the situations (`exists_plansAhead`), and keeps all
   promises (`PlansAhead.promise`); with one more account the degree of responsibility is in every
   single play at most the part of the plan plus the allowance (`PlansAhead.degree_le`).
+- **Merge batch 141 (28 December, GATE-OK at 19:31 UTC): population axioms, what was still missing**
+  (ruling 127). `Trial/Power/BirthsEvery.lean`, `BirthsThreshold.lean`, `BirthsViewLists.lean`,
+  `BirthsAhead.lean`, `BirthsRangeRule.lean`, `Trial/Rules/HierRange.lean`, `HierViewLists.lean`;
+  `notes/population-axioms.md`, Sections 3 and 5 to 8. *Every way to compare groups:* Arrhenius's
+  impossibility theorem holds for every reflexive and transitive relation between groups, complete
+  or not, with or without numbers (`arrhenius_every`); under a complete one without the repugnant
+  conclusion one power outranks another one that is as close to it as one likes
+  (`PersonNoRepugnant.neighbours_outrank`). *Views with a threshold* avoid the repugnant and the
+  sadistic conclusion, but any number of persons may then lose any part of their power for one who
+  crosses the threshold (`threshold_holds`, `threshold_sacrifice`, `threshold_price`). *Lists of
+  axioms* that leave exactly the asymmetry (`asymAxioms_iff`), the necessitarian and the actualist
+  view (`markedAt_must`, `markedAt_sure`; with chances on a hierarchy `chance_low`, `lives_unique`,
+  `surelyLives_unique`). *Births to come:* if a metric ranks groups alike before and after they are
+  born, the conflicts for one moment hold for births to come (`ahead_conflict`); the asymmetry and
+  rule (C) avoid them by giving this up. *A range of levels:* a robot that only avoids what is worse
+  for every level gets anywhere in two steps (`range_anywhere`); odds that read both ends are the
+  soft rule of one level (`rangeOdds_level`); an account for each end gives a promise for every
+  level between them (`OpenHier.range_promise`). Still open: which of several behaviours that fit
+  the actualist view.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

@@ -91,6 +91,25 @@ everything (`AxiomNoCompRank`), the order is positive. So his impossibility theo
 `Births.RankEqual` and `AxiomNoCompRank` in the place of the three conditions
 (`RankEqual.arrhenius`).
 
+**The same without numbers** (batch 141, `BirthsEvery.lean`, **[Lean]**). A real number for each
+group is much to ask. Let a group now be given person by person, and let groups be compared by any
+relation "is at least as good as" that is reflexive and transitive. It need not come from a number,
+and it may leave some groups incomparable. Then dominance of equality, no elitism, no extreme
+priority, weak non-sadism and weak quality addition still exclude each other (`arrhenius_every`). So
+neither lexical orders nor incomplete ones are a way out of Arrhenius's theorem. The conditions are
+asked here for all differences of power. Arrhenius asks some of them for slight differences only,
+and assumes that finitely many slight steps lead from each level to each other one; views that deny
+this are discussed by Thomas and by Carlson.
+
+*Neighbouring powers.* Say that a power `x` outranks a power `x' < x` if some number of persons with
+`x` is at least as good as any larger number of persons with `x'`. If groups can always be compared
+and dominance of equality holds, then there is no repugnant conclusion above `b` only if, for every
+`ε > 0`, there are two powers above `b`, at most `ε` apart, of which the higher one outranks the
+lower one (`PersonNoRepugnant.neighbours_outrank`). This can have two reasons. Under the total, or a
+level `c > b`, more persons with a power below `c` are a loss. Or more persons are a gain, but no
+number of them makes up for the small difference. Then there is a jump, as under a threshold
+(Section 5).
+
 ## 4. Further conditions, with their verdicts
 
 One moment, `ξ > 0`, `b ≥ 0`, and `b > 0` in the lines 5 and 6. "Holds" says that the version meets
@@ -172,9 +191,40 @@ Then some groups cannot be compared (Rabinowicz 2009; Gustafsson 2020). `BirthsR
 * The price: exactly if `b < c₂`, every group of powerless humans is not worse than some group of
   humans who all have more than `b` (`range_price`).
 
-A range is not a `Births.Version`, since versions are real numbers; it is stated as a relation. The
-robot would need a rule for options that cannot be compared. Views on which enough humans above some
-power outrank any number below it are not real numbers either.
+A range is not a `Births.Version`, since versions are real numbers; it is stated as a relation.
+*What can a robot do with options that cannot be compared?* Three answers (batch 141,
+`BirthsRangeRule.lean`, `Trial/Rules/HierRange.lean`, **[Lean]**):
+
+* *Only avoid what is worse for every level.* This excludes nothing in the long run: from any group
+  the robot gets to any other one in two steps. First enough persons are born who have a power
+  inside the range, and from there everything is allowed (`range_anywhere`).
+* *Choose by odds* that read how much worse an option is for the two ends of the range. If only
+  differences matter, and what is at least as good for both ends is at least as likely, then the
+  odds are exponential with one weight for each end (`rangeOdds_iff`), and the robot follows the
+  soft rule for one single level of the range (`rangeOdds_level`). So nothing is left of the range.
+* *Have a limit for each end*, measured from a default plan (Section 9.9 of
+  `notes/proposed-rule.md`). A birth is charged for what the person lacks to the upper end `c₂`, and
+  to prevent a birth is charged for what the person has beyond the lower end `c₁`
+  (`rangeExcess_birth`). So the robot leaves births with a power inside the range as they are in its
+  default. If it keeps one account for each end, it has a promise for every level of the range:
+  along the play the powerlessness that goes with this level is on average at most the one under the
+  plan plus what the larger of the two accounts allows (`range_promise`), and such a behaviour
+  always exists (`exists_range_rule`).
+
+*Views with a threshold* (batch 141, `BirthsThreshold.lean`, **[Lean]**). Some views say that enough
+persons with at least the power `T` outrank any number of persons with less. The simplest one counts
+the persons above `T` first, and only if this number is the same it looks at the loss against a
+level. It can be given by a real number (`threshold_number`).
+
+* With the level `b > 0` and a threshold `T > b` it has neither the repugnant conclusion above `b`
+  nor the sadistic one for `b`, and it meets dominance of equality, weak non-sadism and weak quality
+  addition (`threshold_holds`).
+* It pays with no elitism, no extreme priority and the common shift (`threshold_fails`): any number
+  of persons below `T` may lose any part of their power for one person who crosses `T`
+  (`threshold_sacrifice`).
+* No version of it can do better: a reflexive and transitive way to compare groups that puts some
+  number of equals, beside every group, above any number of persons below `T > b` fails one of
+  dominance of equality, no elitism, no extreme priority and weak non-sadism (`threshold_price`).
 
 ## 6. Who counts over time
 
@@ -212,6 +262,27 @@ the sum is taken (`Births.SeenKind`). The literature has views that see more, or
   **[Lean]**). It need not be the only one: if the robot decides which of two persons is born, a
   decided robot can settle on either of them, whatever power they would have (`actual_either`).
 
+*Lists of axioms that leave exactly one view* (batch 141, `BirthsViewLists.lean`,
+`Trial/Rules/HierViewLists.lean`, **[Lean]**). All lists begin alike: among those who live now and
+there the metric is the published one, and one more player of any kind changes no comparison. That
+leaves one term for each kind of player, which is not negative (`kindBase_iff`).
+
+* *The asymmetry* (`asymAxioms_iff`): who lives now counts whether or not they live there; who lives
+  neither now nor there changes nothing; the birth of somebody with at least `b` changes nothing;
+  and below `b` it does not matter which of two powers somebody has who is to be born, and which one
+  somebody who lives now. Each of the four is needed (`asym_each_needed`). The last one says that
+  below `b` a power counts as much for those to be born as for the living.
+* *Players who count with a weight* (`chanceAxioms_iff`): the weight 0 changes nothing, and a
+  positive weight `w` counts like `w` times as many players who live now and there. On a hierarchy
+  of models this leaves exactly the metric in which everybody counts with their chance
+  (`chance_low`).
+* *Which weight?* Who lives counts fully. Who does not live yet counts as after what comes next. If
+  this is the mean over what the robot will really do, only the actualist weight is left
+  (`lives_unique`; without degrees `sure_unique`). If it is the least value over the robot's
+  actions, only the necessitarian weight is left (`surelyLives_unique`; without degrees
+  `must_unique`). So the two views differ in one word: what the robot *will* do, or what it *can*
+  do.
+
 *What a robot does under these views* is in a table in Section 6.1 of `notes/weighted-metric.md`
 (batch 136, **[Lean]**), beside (A), (B) and (C): a death, a birth, more or less power for a person
 who is born in any case, and the choice between two persons one of whom will be born. In short:
@@ -238,6 +309,16 @@ who is born in any case, and the choice between two persons one of whom will be 
   so it meets `AxiomNeutralBirthsTime` and `AxiomNoSadisticTime`. What it gives up instead is that
   the robot ranks alike now and later (`AxiomSameOrder`), and that a loss of power of the unborn is
   a loss now (`AxiomLaterLoss`); the verdicts are in Section 4 of `notes/axiom-pool.md` **[Lean]**.
+* *What the conditions for one moment ask over time* (batch 141, `BirthsAhead.lean`, **[Lean]**).
+  They matter to a robot when it chooses who will be born. If it chooses between two groups who
+  would be born, its metric compares what the births add, summed over the persons
+  (`births_compare`). Let it rank living groups by a level, let who never lives change nothing, and
+  let it rank groups alike before and after they are born. Then births to come are ranked by a
+  level, too (`bornLoss_level`). So all conflicts of Section 3 hold for them (`ahead_conflict`), and
+  whoever avoids the repugnant and the sadistic conclusion for births to come ranks some groups in
+  another way before than after they are born (`ahead_price`). The asymmetry and rule (C) do so.
+  Their second price: more power for all who will be born is not always better (`asym_ahead`,
+  `now_ahead`).
 * The axioms show what each answer costs. By conflict 2 every ranking of Section 3 has the repugnant
   or the sadistic conclusion at every level `b > 0`. The axioms do not say which answer is right; a
   recommendation belongs in a paper (ruling 119).
@@ -253,17 +334,21 @@ What to keep in mind:
 
 ## 8. What is still missing
 
-* *Over time:* lists of axioms that leave exactly the asymmetry, exactly the necessitarian rule or
-  exactly the actualist view; and for the actualist view a sentence that picks one of several
-  behaviours that fit. The greatest long-term power, which does this for the proposed rule
-  (`own_picked`), needs an answer here to the question whose power it is.
-* *At one moment:* a rule for a robot whose options cannot be compared, for a range of levels; and
-  views on which enough humans above some power outrank any number below it.
-* *Both together:* the axioms of this note for one moment are asked there only. No theorem says what
-  they ask of a metric over time.
+The first version of this section listed lists of axioms for the views of Section 6, a rule for a
+range of levels, views with a threshold, and a theorem on what the conditions for one moment ask
+over time. Batch 141 has them. Left are:
 
-Variants may be added without asking (ruling 112); none of these has a place in the list of
-`HANDOVER.md`.
+* *A sentence that picks one of several behaviours that fit the actualist view.* The greatest
+  long-term power, which does this for the proposed rule (`own_picked`), needs an answer here to the
+  question whose power it is.
+* *Slight differences.* In `arrhenius_every` the conditions are asked for all differences of power,
+  and not only for slight ones, as in Arrhenius's paper.
+* *Births to come in general.* The theorems of `BirthsAhead.lean` are on one choice between two
+  groups who would be born, and not on whole plays with chance.
+* *Thresholds over time.* A view with a threshold is not continuous in the powers, and no metric for
+  whole plays is built on it here.
+
+Variants may be added without asking (ruling 112).
 
 ## 9. Sources
 
@@ -282,6 +367,8 @@ their wording is not checked.
 * Blackorby, C., Bossert, W. and Donaldson, D. (2005) *Population Issues in Social Choice Theory,
   Welfare Economics, and Ethics*. Cambridge University Press.
 * Broome, J. (2004) *Weighing Lives*. Oxford University Press.
+* Carlson, E. (2015) 'On some impossibility theorems in population ethics'. Draft, University of
+  Uppsala.
 * Chappell, R.Y., Meissner, D. and MacAskill, W. (2023) 'Population ethics', in *An Introduction to
   Utilitarianism*. https://www.utilitarianism.net/population-ethics.
 * Frick, J. (2020) 'Conditional reasons and the procreation asymmetry', *Philosophical
@@ -298,3 +385,4 @@ their wording is not checked.
 * Singer, P. (1993) *Practical Ethics*, 2nd edn. Cambridge University Press.
 * Spears, D. and Budolfson, M. (2021) 'Repugnant conclusions', *Social Choice and Welfare*, 57,
   pp. 567–588. doi:10.1007/s00355-021-01321-2. Working paper: IZA Discussion Paper 12668.
+* Thomas, T. 'Reconstructing Arrhenius's impossibility theorems'. Manuscript, University of Oxford.

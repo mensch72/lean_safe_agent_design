@@ -26,6 +26,9 @@ beside `m`. The first two conflicts add humans with a power between `b` and `x'`
 small sacrifice. For the third let `X` be the group that weak non-sadism names, and `D` the group
 that weak quality addition names for `X`. Then `X` together with `D` can be read in both ways.
 
+`Trial/Power/BirthsEvery.lean` has Arrhenius's theorem for every way to compare groups, numbers or
+not.
+
 The wording of the conditions is discussed in `notes/population-axioms.md`, Section 3. Numbers of
 humans are real numbers here; the second conflict uses this for a small number `ε`.
 -/

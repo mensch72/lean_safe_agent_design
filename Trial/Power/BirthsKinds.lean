@@ -242,7 +242,7 @@ theorem KindGroupAxioms.agg {k₀ : K} {Φ : Multiset (K × ℝ × ℝ) → ℝ}
 
 * `K`: the kinds (implicit)
 * `k₀`, `Φ`: the reference kind and the power of groups (implicit)
-* `ξ`, `hξ`, `hf`: the exponent, for which groups of the reference kind have the formula
+* `ξ`, `hf`: the exponent, for which groups of the reference kind have the formula
 * `v`, `hv`: the number of beings
 
 The result is the value of the group. -/
@@ -257,13 +257,16 @@ theorem value_lone {k₀ : K} {Φ : Multiset (K × ℝ × ℝ) → ℝ} {ξ : �
 by the same number `a ≥ 0` when the player joins.
 
 * `K`: the kinds (implicit)
-* `k₀`, `Φ`, `h`: the reference kind, and a power of groups that meets the axioms
+* `k₀`, `Φ`: the reference kind and the power of groups (implicit)
+* `hs`: what two groups share does not matter for their comparison
 * `ξ`, `hξ`, `hf`: the exponent, for which groups of the reference kind have the formula
 * `q`, `hω`, `hx`: the further player
 
 The result is that there is such a number. -/
-theorem KindGroupAxioms.exists_add {k₀ : K} {Φ : Multiset (K × ℝ × ℝ) → ℝ}
-    (h : KindGroupAxioms k₀ Φ) {ξ : ℝ} (hξ : 0 < ξ)
+theorem exists_add_of_separable {k₀ : K} {Φ : Multiset (K × ℝ × ℝ) → ℝ}
+    (hs : ∀ (q : K × ℝ × ℝ) (m m' : Multiset (K × ℝ × ℝ)), 0 < q.2.1 → 0 ≤ q.2.2 →
+      IsKindGroup k₀ m → IsKindGroup k₀ m' → (Φ (q ::ₘ m) ≤ Φ (q ::ₘ m') ↔ Φ m ≤ Φ m'))
+    {ξ : ℝ} (hξ : 0 < ξ)
     (hf : ∀ m, IsProfile m → Φ (ofKind k₀ m) = aggOf ξ m) (q : K × ℝ × ℝ)
     (hω : 0 < q.2.1) (hx : 0 ≤ q.2.2) :
     ∃ a : ℝ, 0 ≤ a ∧ ∀ m, IsKindGroup k₀ m → lowOf ξ (Φ (q ::ₘ m)) = lowOf ξ (Φ m) + a := by
@@ -276,8 +279,8 @@ theorem KindGroupAxioms.exists_add {k₀ : K} {Φ : Multiset (K × ℝ × ℝ) �
     have hv := lowOf_pos ξ (Φ m)
     have e : Φ m = Φ {(k₀, lowOf ξ (Φ m), 0)} := by
       rw [value_lone hf hv, levelL_lowOf hξ.ne']
-    exact le_antisymm ((h.separable r _ _ hr hr' hm (hlone hv)).2 e.le)
-      ((h.separable r _ _ hr hr' (hlone hv) hm).2 e.ge)
+    exact le_antisymm ((hs r _ _ hr hr' hm (hlone hv)).2 e.le)
+      ((hs r _ _ hr hr' (hlone hv) hm).2 e.ge)
   -- the new value as a function of the old one
   set g : ℝ → ℝ := fun v => lowOf ξ (Φ (q ::ₘ {(k₀, v, 0)})) with hg
   have hgpos : ∀ v, 0 < g v := fun v => lowOf_pos _ _
@@ -387,7 +390,7 @@ theorem kinds_iff (k₀ : K) (Φ : Multiset (K × ℝ × ℝ) → ℝ) :
       intro k ω x
       by_cases hω : 0 < ω
       · by_cases hx : 0 ≤ x
-        · obtain ⟨a, h0, ha⟩ := h.exists_add hξ hf (k, ω, x) hω hx
+        · obtain ⟨a, h0, ha⟩ := exists_add_of_separable h.separable hξ hf (k, ω, x) hω hx
           exact ⟨a, fun _ _ => ⟨h0, ha⟩⟩
         · exact ⟨0, fun _ h' => absurd h' hx⟩
       · exact ⟨0, fun h' => absurd h' hω⟩
