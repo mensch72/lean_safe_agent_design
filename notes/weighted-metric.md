@@ -1354,12 +1354,12 @@ where `k` is the number of moves left and `q` the condition of the steering now.
 nothing depends on what the robot does, and it services the steering with the probability 1/2
 (`keep_last`). With at least two moves left it does so with a probability above 1/2 (`keep_more`).
 
-**How near a given grid is** (batch 128). What counts is how much the data vary within a cell
-(`Varies`). As in Section 7.4, two numbers differ by at most `e` bits if neither is more than `2^e`
-times the other. Let the density of what people can reach vary by at most `a` bits with the landing
-and by at most `s` bits with the start, let the density of the robot's actions and their outcomes
-vary by at most `b` bits with the start, and let the durations vary by at most `t` bits, as lengths
-and in the discount. Let at most `n` moves be left.
+**How near a given grid is** (batch 128). What counts is how much the data differ between a state
+and the point of its cell (`Varies`). As in Section 7.4, two numbers differ by at most `e` bits if
+neither is more than `2^e` times the other. Let the density of what people can reach vary by at most
+`a` bits with the landing and by at most `s` bits with the start, let the density of the robot's
+actions and their outcomes vary by at most `b` bits with the start, and let the durations vary by at
+most `t` bits, as lengths and in the discount. Let at most `n` moves be left.
 
 *If the robot's behaviour is given* (`WideError.lean`), every `I_h` and `P` are off by at most
 `n (a + s)` bits (`gridI_error`, `gridP_error`), and `L` by at most `n (a + s + (b + 2t)/η)` bits
@@ -1379,11 +1379,11 @@ as bad is open.
 state is further than `δ` from the point of its cell, all four numbers are proportional to `δ`
 (`varies_of_dist`), and so are the bounds. So half as large cells halve the bound.
 
-*Conditions.* All states of a cell have the same rank, and the model ends at all of them or at none.
-A density that is 0 at one point of a cell is 0 in the whole cell. If the edge of what a person can
-reach cuts through a cell, the grid puts chance in a wrong place, and the error also depends on how
-much power there is elsewhere (Section 7.4). The numbers at the edge of the model vary within the
-cells by no more than those before.
+*Conditions.* The point of a cell has the rank of all its states, and the model ends at all of them
+or at none. A density that is 0 at one state of a cell is 0 in the whole cell. If the edge of what a
+person can reach cuts through a cell, the grid puts chance in a wrong place, and the error also
+depends on how much power there is elsewhere (Section 7.4). The numbers at the edge of the model
+vary within the cells by no more than those before.
 
 *In the example of the track* (`WideSteerError.lean`), let the logarithm of the error's density
 change by at most `K` per unit of length. Then `I` on the grid differs from the formula above by at

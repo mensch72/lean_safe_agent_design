@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 07:09 UTC)
+## Resume here (28 December 2026, 07:18 UTC)
 
 - **State.** `main` is at merge batch 128 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -19,9 +19,9 @@ step, is in `HISTORY.md`.
 - **Running**: batch 129 (see "Next"). Since 27 December, 20:12 UTC, the session that had made the
   merge of 19 December goes on, on a machine and an account of its own and without agents. It works
   in one checkout, makes one gate per batch there, and pushes to `main` only. The merge batches 1 to
-  128 are on `main`; the generated files are at batch 126. Files that have not passed the gate yet
-  are kept in the private folder `drafts/merge-tools/b<batch>/`. The paper draft (private folder
-  `drafts/paper-power/`, 139 pages) is in step with `main` up to batch 127. The short document on
+  128 are on `main`; so are the generated files. Files that have not passed the gate yet are kept in
+  the private folder `drafts/merge-tools/b<batch>/`. The paper draft (private folder
+  `drafts/paper-power/`, 140 pages) is in step with `main` up to batch 128. The short document on
   one candidate metric, which the user asked for in December, is up to date with batch 125 (4 pages,
   private folder `drafts/power-variant/`; the user has the version of batch 124, sent on 28
   December, 04:27 UTC). The weekly limit of this account stood at 36 % at 07:04 UTC, 28 December,
@@ -30,11 +30,10 @@ step, is in `HISTORY.md`.
   stop when you have a blocker that only i can resolve and nothing else can be done instead."
   (ruling 124), and "when a 5-hour limit lifts, always resume automatically (set a trigger!)"
   (ruling 125).
-- **Next, in this order.** (1) The paper for batch 128 (claims from X130; private), then the
-  generated files. (2) Batch 129: a continuum of states at any level of a hierarchy, not only at the
-  finest one (`notes/weighted-metric.md`, Sections 7.5 and 8), and what fixes the metric on a
-  continuum if that of finite models is given. Then perhaps the bound of batch 124 without its
-  second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. (3) Open points of the notes:
+- **Next, in this order.** (1) Batch 129: a continuum of states at any level of a hierarchy, not
+  only at the finest one (`notes/weighted-metric.md`, Sections 7.5 and 8), and what fixes the metric
+  on a continuum if that of finite models is given. Then perhaps the bound of batch 124 without its
+  second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. (2) Open points of the notes:
   `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md`
   Section 10; further marks "by hand" in Lean headers and in the notes on power
   (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session looks for
