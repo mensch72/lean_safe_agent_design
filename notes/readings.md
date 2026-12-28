@@ -1195,6 +1195,10 @@ situations only.
   `HierProposal.habits_end` (`Trial/Rules/VersionsHabitRules.lean`); `Constrained.home_habits_two`
   (`Trial/Rules/VersionsHabitHome.lean`); `OpenHier.consistent_given`
   (`SafeAgents/Rules/HierRule.lean`).
+* *In Lean, too:* In a tree of models this policy depends on the state of the finest model only. So
+  it can stand in the models as the forecast of what the robot does, and no other forecast is given
+  back by the rule. `OpenHier.finest_state`, `OpenHier.own_forecast_iff`
+  (`Trial/Rules/FinestState.lean`).
 * *Definitions:* `OpenHier.Consistent` (`SafeAgents/Rules/HierRule.lean`).
 
 **The numbers and their unit.** The seven numbers are those of the note. Here the unit of long-term

@@ -228,6 +228,36 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
 * `CompoundLow.lean`, `CompoundAct.lean`: the equations of `V_L` and of the values of actions.
 * `CompoundSound.lean`: with sound data and continuation counts at least 1 every count is at least 1
   (`one_le_count`).
+* `CompoundRank.lean`: a rank of the situations from numbers of the levels of the models (batch
+  116): `Hierarchy.LevelNumbers.lawful` gives `Lawful` and `FlowLaw` for a hierarchy in which every
+  event of a model lowers the number of its state.
+
+**What a model knows about the place where it was entered** (batch 120; `Trial/Rules/`).
+
+* *Nothing, in the hierarchies above* (`ClosedSits.lean`, `FinestState.lean`). In a tree of models
+  hand-overs and moves lead from proper situations to proper ones (`closed_isSit`). An exit draws
+  the state of the model above anew, by a law that reads the exit only. So in proper situations the
+  power of each person, long-term power and the soft rule depend only on the state of the finest
+  model (`finest_state`). One count per person, one long-term count and one choice of the robot are
+  enough for each state of each model: the work to compute the metric grows with the sum of the
+  sizes of the models, not with their product.
+* *The soft rule is its own forecast.* The note computes the metric from laws under the robot's rule
+  `π_r`. The rule depends on the situation, the laws of a model on its state only. By the last point
+  this is no obstacle. There is exactly one forecast of what the robot does in each state of each
+  model such that the soft rule that one reads off the metric is the forecast, wherever the robot
+  chooses in a proper situation (`own_forecast_iff`), and the metric is then that for a robot that
+  follows the soft rule (`own_forecast`).
+* *If the place is to matter* (`ChainHier.lean`, `ChainHierExample.lean`). The same detailed model
+  is often of use in many places. A ride in a lift can be part of a visit or of a day at work, and
+  what comes next depends on which of them it is. With one model of the ride the hierarchies above
+  cannot say this (`exit_forgets`, `ride_not_open`). In a `ChainHier` every law may read the chain
+  above a model: waypoints, volumes, menus, moves and hand-overs, and also to which model an exit
+  leads, so one detailed model can serve several coarse ones. The metric obeys the same formulas,
+  with these laws (`V_hand`, `V_move`, `VL_hand`, `VL_move`, `Q_eq`), and exactly one behaviour fits
+  the soft rule (`ChainHier.consistent_exactly_one`). It is the metric of an ordinary hierarchy that
+  has a copy of each model for each chain above it (`copies`). So the results on ordinary
+  hierarchies hold here, too. If no law reads the chain, all this is the metric and the rule from
+  above (`V_ofOpen`, `VL_ofOpen`, `consistent_ofOpen`).
 
 * **An example with three levels**, two persons and two robots: `example-ramp.md` (batch 116).
 
@@ -235,16 +265,9 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
 
 * The compound model as one `WayModel`, and the count of a hierarchy as a sum over goals; Lean has
   the first in the form of an equation (`count_split`), the second for one model.
-* That hand-overs and moves keep `IsSit`. (A rank of the situations derived from numbers of levels
-  of the models is in `SafeAgents/Power/CompoundRank.lean` since batch 116:
-  `Hierarchy.LevelNumbers.lawful` gives `Lawful` and `FlowLaw` for a hierarchy in which every event
-  of a model lowers the number of its state.)
 * The long-term power for events at a finite rate `λ`: the mean count at every moment of a stay is
   known, but the mean of the lack of power is more than the lack of power of the mean count, as the
   power `−η/ζ` is convex [by hand]. How much more is open.
-* That a soft rule can be its own forecast: `π_r` depends on the situation, the law of a move in a
-  model (`moveLaw`) on the state only, so for a model that is entered from two places such a rule
-  may not be expressible [by hand].
 
 ## 6. Where another definition is possible
 

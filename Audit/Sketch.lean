@@ -725,6 +725,9 @@ import Trial.Rules.AppraisalPeople
 import Trial.Rules.AppraisalPossible
 import Trial.Rules.AppraisalRule
 import Trial.Rules.AppraisalVersions
+import Trial.Rules.ChainHier
+import Trial.Rules.ChainHierExample
+import Trial.Rules.ClosedSits
 import Trial.Rules.ConstrainedContinuity
 import Trial.Rules.ConstrainedCounter
 import Trial.Rules.ConstrainedDecline
@@ -745,6 +748,7 @@ import Trial.Rules.EndlessRuleHelp
 import Trial.Rules.EndlessRuleOne
 import Trial.Rules.EndlessRuleSwing
 import Trial.Rules.EndlessRuleThree
+import Trial.Rules.FinestState
 import Trial.Rules.HierAppraisal
 import Trial.Rules.HierDamage
 import Trial.Rules.HierExample

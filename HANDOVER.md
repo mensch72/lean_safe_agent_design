@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 02:43 UTC)
+## Resume here (28 December 2026, 02:54 UTC)
 
-- **State.** `main` is at merge batch 119 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 120 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,24 +16,24 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 120, hand-overs and laws that depend on where a model was entered (see "Next").
-  Since 27 December, 20:12 UTC, the session that had made the merge of 19 December goes on, on a
-  machine and an account of its own and without agents. It works in one checkout, makes one gate per
-  batch there, and pushes to `main` only. The merge batches 1 to 119 are on `main`, with their
-  generated files. Files that have not passed the gate yet are kept in the private folder
-  `drafts/merge-tools/b<batch>/`. The paper draft (private folder `drafts/paper-power/`, 134 pages)
-  is in step with `main`. The short document on one candidate metric, which the user asked for in
-  December, is up to date with batch 119 (4 pages, private folder `drafts/power-variant/`; the
-  version of batch 116 was sent to the user on 27 December, 23:51 UTC). The weekly limit of this
-  account stood at 22 % at 02:35 UTC, 28 December, and is reset on 1 January, 10:00 UTC. The user,
-  27 December: "do it economically! keep pushing regularly, and stop when reaching 95% of the weekly
-  usage limit.", "before the 95% limit, only stop when you have a blocker that only i can resolve
-  and nothing else can be done instead." (ruling 124), and "when a 5-hour limit lifts, always resume
-  automatically (set a trigger!)" (ruling 125).
+- **Running**: the paper and the short document for batch 120, then batch 121, persons who are born
+  or die on a hierarchy of models (see "Next"). Since 27 December, 20:12 UTC, the session that had
+  made the merge of 19 December goes on, on a machine and an account of its own and without agents.
+  It works in one checkout, makes one gate per batch there, and pushes to `main` only. The merge
+  batches 1 to 120 are on `main`; the generated files are at batch 119. Files that have not passed
+  the gate yet are kept in the private folder `drafts/merge-tools/b<batch>/`. The paper draft
+  (private folder `drafts/paper-power/`, 134 pages) is in step with `main`. The short document on
+  one candidate metric, which the user asked for in December, is up to date with batch 119 (4 pages,
+  private folder `drafts/power-variant/`; the version of batch 116 was sent to the user on 27
+  December, 23:51 UTC). The weekly limit of this account stood at 22 % at 02:35 UTC, 28 December,
+  and is reset on 1 January, 10:00 UTC. The user, 27 December: "do it economically! keep pushing
+  regularly, and stop when reaching 95% of the weekly usage limit.", "before the 95% limit, only
+  stop when you have a blocker that only i can resolve and nothing else can be done instead."
+  (ruling 124), and "when a 5-hour limit lifts, always resume automatically (set a trigger!)"
+  (ruling 125).
 - **Next, in this order.** (1) The points that the short document lists as "without a theorem yet":
-  hand-overs that depend on more than the exit (batch 120: a copy of a model for each chain above
-  it), persons who are born or die, long-term power for events at a finite rate. (2) Open points of
-  the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
+  persons who are born or die, long-term power for events at a finite rate. (2) Open points of the
+  notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
   `notes/proposed-rule.md` Section 10; further marks "by hand" in Lean headers and in the notes on
   power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session
   looks for the next useful work itself (ruling 124). After each two or three batches the generated
@@ -77,7 +77,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 119 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 120 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -677,6 +677,23 @@ step, is in `HISTORY.md`.
   for everybody, for all together and in the long run (`lacking_fixed`): with `ζ = 2`, ten moves and
   a tenth missing in each, by at most 0.76 bits. In `notes/weighted-metric.md`, Section 7.4. Results
   only, no choice of a version.
+- **Merge batch 120 (28 December, GATE-OK at 02:54 UTC): what a model knows about the place where it
+  was entered.** *Nothing, in an ordinary hierarchy* (`Trial/Rules/ClosedSits.lean`,
+  `FinestState.lean`). An exit draws the state of the model above anew, by a law that reads the exit
+  only. So in proper situations of a tree of models the power of each person, long-term power and
+  the soft rule depend only on the state of the finest model (`OpenHier.finest_state`): one number
+  for each state of each model is enough, and the work to compute the metric grows with the sum of
+  the sizes of the models, not with their product. Hand-overs and moves lead from proper situations
+  to proper ones (`closed_isSit`). *The soft rule is its own forecast:* the note computes the metric
+  from laws under the robot's rule, and there is exactly one forecast for each state of each model
+  that the rule gives back (`own_forecast`, `own_forecast_iff`). *If the place is to matter*
+  (`ChainHier.lean`, `ChainHierExample.lean`): one detailed model, such as a ride in a lift, is of
+  use in many places, and what comes next depends on where it was entered. Ordinary hierarchies with
+  one model of the ride cannot say this (`exit_forgets`, `ride_not_open`). In a `ChainHier` every
+  law may read the chain above a model; the metric obeys the same formulas, exactly one behaviour
+  fits the soft rule (`ChainHier.consistent_exactly_one`), and all this is an ordinary hierarchy
+  with a copy of each model for each chain above it (`copies`). In `notes/hierarchy-metric.md`,
+  Section 4; two points of its Section 5 are settled. Results only, no choice of a version.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 
