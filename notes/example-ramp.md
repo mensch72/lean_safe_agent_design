@@ -271,14 +271,14 @@ says by how much. For very small `ξ` it is the other way round, by a little: fo
 `ξ < 0.019·ζ` the fixed arrangement is better [computed, not proved].
 
 *How strongly?* The theorem says which choice is best, but not by how much. It is very little, as
-soon as more mornings follow (level L, in bits; all exponents 2, a discount rate of one in eight
-hours) [computed, not proved]:
+soon as more mornings follow (level L, in bits; exponents, discount rate and evening as in
+Section 5) [computed, not proved]:
 
 | mornings, today included | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| today's best robot against the other one | 0 | 0.0006 | 0.00004 | 0.00003 |
-| against both robots on the ramp | 0.19 | 0.044 | 0.009 | 0.002 |
-| chance that a soft choice with `β = 20` blocks the ramp | 0.026 | 0.157 | 0.229 | 0.245 |
+| today's best robot against the other one | 0 | 0.0004 | 0.00003 | 0.00002 |
+| against both robots on the ramp | 0.12 | 0.028 | 0.006 | 0.001 |
+| chance that a soft choice with `β = 20` blocks the ramp | 0.066 | 0.188 | 0.236 | 0.247 |
 
 So robots that look ahead over four mornings, and choose softly with a fixed `β`, choose almost at
 random. The ramp is then blocked on nearly every fourth morning. The reason is not the ramp. Power
