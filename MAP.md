@@ -3,7 +3,7 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 673 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 975 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 978 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 56 topics. The mark in front of a module:
 
@@ -12,7 +12,7 @@ The modules stand under 56 topics. The mark in front of a module:
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
   * **version**, 304: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 93: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 165: which axioms a given metric or rule meets, without a characterisation
+  * **verdicts**, 168: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 120: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
   * **example**, 115: worked numbers, or a test that a definition can be computed
   * **tools**, 176: lemmas and constructions that other files use
@@ -31,7 +31,7 @@ The modules stand under 56 topics. The mark in front of a module:
 | [Plays that may never end](#plays-that-may-never-end) | What is the metric where situations can recur? | 1 | 8 | 7 |
 | [Models that are uncertain among several](#models-that-are-uncertain-among-several) | What is the metric if it is not known which of several models holds? |  |  | 9 |
 | [What a person can reach while others act, too](#what-a-person-can-reach-while-others-act-too) | Which chance of a goal counts if it also depends on what the other people and the robot do? |  | 3 | 11 |
-| [A model that is only roughly right](#a-model-that-is-only-roughly-right) | How far off are the metric and the robot's behaviour if the chances in the model are not quite right? |  |  | 23 |
+| [A model that is only roughly right](#a-model-that-is-only-roughly-right) | How far off are the metric and the robot's behaviour if the chances in the model are not quite right? |  |  | 26 |
 | [Births, deaths, and which human lives which life](#births-deaths-and-which-human-lives-which-life) | Who is counted if people are born or die, and does it matter which human lives which life? |  |  | 42 |
 | **Power without goals** | | | | |
 | [One choice with finitely many outcomes](#one-choice-with-finitely-many-outcomes) | Which axioms that name no goal leave exactly the individual power of the note? | 1 | 15 | 10 |
@@ -469,8 +469,11 @@ How far off are the metric and the robot's behaviour if the chances in the model
 | verdicts | [`Rules/RoughGrowsFactor`](Trial/Rules/RoughGrowsFactor.lean) | With the soft rule, the error has to grow by a factor with every move (with the soft rule the error has to grow by a factor with every move; the least bounds) |
 | verdicts | [`Rules/RoughGrowsLeast`](Trial/Rules/RoughGrowsLeast.lean) | The least bounds for the errors of power and long-term level (the least bounds for the errors of power and long-term level, for all exponents) |
 | verdicts | [`Rules/RoughGrowsLevel`](Trial/Rules/RoughGrowsLevel.lean) | For a small exponent of the long-term level, errors can grow faster (for a small exponent of the long-term level its errors can grow faster than by 1 + 2β) |
+| verdicts | [`Rules/RoughMissing`](Trial/Rules/RoughMissing.lean) | What wrong volumes, missing waypoints and misplaced chance cost in a single step (what wrong volumes, missing waypoints and misplaced chance cost per move and over a whole play) |
+| verdicts | [`Rules/RoughMissingLeast`](Trial/Rules/RoughMissingLeast.lean) | Missing waypoints and misplaced chance: the bounds cannot be better (a corridor with two doors in every hall: the bounds for missing waypoints and misplaced chance are the least ones) |
 | verdicts | [`Rules/RoughRule`](Trial/Rules/RoughRule.lean) | How far off the metric and the robot are if the model is only roughly right (how far off the metric and the robot are if the model is only roughly right) |
 | verdicts | [`Rules/RoughSharp`](Trial/Rules/RoughSharp.lean) | A sharper bound for a robot that follows the soft rule (a sharper bound for the errors if the robot follows the soft rule) |
+| verdicts | [`Rules/RoughSteps`](Trial/Rules/RoughSteps.lean) | Errors of single steps add up, whatever they come from (errors of single steps add up, whatever they come from; the same with the soft rule) |
 | example | [`Rules/RoughGrowsRule`](Trial/Rules/RoughGrowsRule.lean) | What the metric and the soft rule give in the example (the metric and the soft rule in this example) |
 | example | [`Rules/RoughGrowsWorld`](Trial/Rules/RoughGrowsWorld.lean) | An example: a robot that can help or turn away (a robot that can help a person or turn away) |
 | example | [`Rules/RoughTrees`](Trial/Rules/RoughTrees.lean) | A world whose situations are finite trees, for errors of the model (two hierarchies whose situations are finite trees, for the least bounds if chances and end values are wrong) |
@@ -2704,7 +2707,7 @@ Which known theorems on functional equations do the proofs use, and how do our f
 
 ## Same definition, two names
 
-95 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
+96 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
 
 | definition | the same as | why there are two |
 |---|---|---|
@@ -2762,6 +2765,7 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `Pool.through` (`SafeAgents/AxiomPool/Volumes`) | `Others.ownMix` (`Trial/AxiomPool/OthersValue`), `Uncertain.seenChance` (`Trial/Power/UncertainLearning`) | the same sum for the volumes behind a channel, for a lot of a person, and for a belief |
 | `PowerPolicy.cap` (`Trial/Examples/PowerPolicy`) | `PowerRound.cap` (`Trial/Examples/PowerRound`) | data of examples |
 | `PowerPolicy.capTab` (`Trial/Examples/PowerPolicy`) | `PowerRound.capTab` (`Trial/Examples/PowerRound`) | data of examples |
+| `Rough.doorFactor` (`Trial/Rules/RoughMissingLeast`) | `Rough.pathFactor` (`Trial/Rules/RoughGrowsRule`) |  |
 | `RoundModel.IsChild` (`SafeAgents/Power/Axioms/CountTree`) | `RoundForm.Next` (`Trial/Power/Embedding`) | the same words for different types |
 | `SMGadget.record` (`SafeAgents/Power/Axioms/SMGadgets`) | `TickGadget.record` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`), `TickWaitGadget.record` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`) | data of examples |
 | `SMGadget.target` (`SafeAgents/Power/Axioms/SMGadgets`) | `TickGadget.target` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`) | data of examples |
