@@ -276,15 +276,15 @@ hours) [computed, not proved]:
 
 | mornings, today included | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| today's best robot against the other one | 0 | 0.00015 | 0.0000008 | 0.00000004 |
-| against both robots on the ramp | 0.52 | 0.012 | 0.00017 | 0.000003 |
-| chance that a soft choice with `β = 20` blocks the ramp | 0.0003 | 0.22 | 0.2496 | 0.25 |
+| today's best robot against the other one | 0 | 0.0006 | 0.00004 | 0.00003 |
+| against both robots on the ramp | 0.19 | 0.044 | 0.009 | 0.002 |
+| chance that a soft choice with `β = 20` blocks the ramp | 0.026 | 0.157 | 0.229 | 0.245 |
 
 So robots that look ahead over four mornings, and choose softly with a fixed `β`, choose almost at
-random. The ramp is then blocked on every fourth morning. The reason is not the ramp. Power counts
-what one can still do, so the lack is largest at the very end; the last mornings make up nearly the
-whole sum, and today's choice cannot change them. The soft rule of the published note compares
-*ratios* of such sums, and the ratio of two large sums that differ by little is close to 1.
+random. The ramp is then blocked on nearly every fourth morning. The reason is not the ramp. Power
+counts what one can still do, so the lack is largest at the very end; the last mornings make up
+nearly the whole sum, and today's choice cannot change them. The soft rule of the published note
+compares *ratios* of such sums, and the ratio of two large sums that differ by little is close to 1.
 
 One number is worse with turns: the bound on what the robots may cost Ada, since now both robots use
 up their allowances. Somebody who wants the same bound as before gives each robot half of it.
