@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 22:12 UTC)
+## Resume here (28 December 2026, 22:37 UTC)
 
-- **State.** `main` is at merge batch 145 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 146 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,11 +16,10 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: nothing runs. Everything is at batch 145, also the paper draft (169 pages) and the
-  generated files.
-- **Next, in this order.** (1) Batch 146: the ramp example over many mornings: accounts that are
-  carried over from one play to the next, constant strengths, a fixed arrangement or turns. (2) Open
-  points of the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
+- **Running**: nothing runs. Everything is at batch 146; the paper draft and the generated files
+  follow (state batch 145, 169 pages).
+- **Next, in this order.** (1) Paper passage and generated files for batch 146. (2) Open points of
+  the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
   `notes/proposed-rule.md` Section 10, `notes/population-axioms.md` Section 8; further marks "by
   hand" in Lean headers and in the notes on power (`notes/power-axiomatics.md`,
   `notes/phase-b-*.md`); perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln 2`,
@@ -65,7 +64,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 145 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 146 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -1082,6 +1081,24 @@ step, is in `HISTORY.md`.
   on which an account for charges that read the own later behaviour promises nothing
   (`Ladder.own_account_fails`). Note: `notes/proposed-rule.md`, new Section 9.10 (with a table of
   the known test cases), three rows in Section 5.
+- **Merge batch 146 (28 December, GATE-OK at 22:37 UTC): a year of mornings at the ramp.**
+  `Trial/Rules/HierSeries.lean`: plays that follow each other, for example one day after the other,
+  with accounts that are carried over. The mean number of harms in any number of plays is at most
+  the one that the default plans would bring, plus one allowance, plus what is paid in between
+  (`Series.Fine.count_le`, `.planned_le`), and the chance that a harm happens at all is at most this
+  mean (`.happens_le`); with constant strengths the harms add up (`Series.plain`).
+  `Trial/Power/RampYear.lean`: the two robots at the kerb ramp on every morning of a year: the exact
+  number of mornings on which Ada misses the minibus (`Street.year_count`), and bounds that do not
+  grow with the number of mornings (`.year_le`, `.year_fixed`, `.year_ever`); in the numbers of the
+  example 20 of 250 mornings with constant strengths, and at most 0.16 (fixed arrangement) or 0.32
+  (turns) for ever with an allowance of 0.2 per robot (`.corner_plain`, `.corner_accounts`).
+  `Trial/Power/RampTurns.lean`: the metric when people look ahead over several mornings. For one
+  morning it does not matter which robot waits on the ramp (`Street.turns_same`); for two or more,
+  and `ξ ≥ ζ`, taking turns leaves less lack of long-term power than any fixed arrangement
+  (`.turns_better`), turns fit the metric (`.turns_fit`), and a fixed arrangement does not
+  (`.fixed_unfit`): the parcel should go to the person who will have less from tomorrow on
+  (`.poorer_first`). Note: `notes/example-ramp.md`, new Section 8 (the old Sections 8 and 9 are now
+  9 and 10), and a paragraph in `notes/proposed-rule.md`, Section 9.9.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

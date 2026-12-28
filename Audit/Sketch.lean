@@ -550,6 +550,8 @@ import Trial.Power.RampNumbers
 import Trial.Power.RampOrder
 import Trial.Power.RampRobots
 import Trial.Power.RampTeam
+import Trial.Power.RampTurns
+import Trial.Power.RampYear
 import Trial.Power.RandNeeded
 import Trial.Power.RandNeededChance
 import Trial.Power.RandNeededCount
@@ -829,6 +831,7 @@ import Trial.Rules.HierRange
 import Trial.Rules.HierReal
 import Trial.Rules.HierRealRule
 import Trial.Rules.HierRefill
+import Trial.Rules.HierSeries
 import Trial.Rules.HierSum
 import Trial.Rules.HierSurePlays
 import Trial.Rules.HierTeam

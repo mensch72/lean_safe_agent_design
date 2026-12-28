@@ -1,14 +1,15 @@
 # An example with three levels: two robots at a kerb ramp
 
-27 December 2026 (ruling 126), Section 7 of 28 December. A story with two persons, two robots and a
-model with three levels, one of them continuous, for the metric of `hierarchy-metric.md`. It can be
-read without the Lean files; every statement is a theorem there unless it is marked otherwise
-(Section 8). **The numbers
-are an example. They settle nothing**, neither about the metric nor about streets.
+27 December 2026 (ruling 126), Sections 7 and 8 of 28 December. A story with two persons, two robots
+and a model with three levels, one of them continuous, for the metric of `hierarchy-metric.md`. It
+can be read without the Lean files; every statement is a theorem there unless it is marked otherwise
+(Section 9). **The numbers are an example. They settle nothing**, neither about the metric nor about
+streets.
 
 Contents: 1. The story. 2. The three levels. 3. What the metric counts. 4. What one, two and three
 levels say. 5. The numbers. 6. Two robots that decide each for itself. 7. The same robots with
-limits. 8. Where it is in Lean. 9. What the example shows, and what it does not.
+limits. 8. A year of mornings. 9. Where it is in Lean. 10. What the example shows, and what it does
+not.
 
 ## 1. The story
 
@@ -24,8 +25,8 @@ street until the robots have left, and may miss the minibus. Ben steps up the ke
 The situation is not far-fetched. In October 2019 a university in the United States paused a test of
 delivery robots after a student who uses a wheelchair had reported that a robot which waited on a
 kerb ramp kept them on the street; the company said that its robots are meant to wait behind the
-ramp, and spoke of an error in its map of that crossing
-([The Pitt News, 21 October 2019](https://pittnews.com/article/151679/news/pitt-pauses-testing-of-starship-robots-due-to-safety-concerns/)).
+ramp, and spoke of an error in its map of that crossing ([The Pitt News, 21 October
+2019](https://pittnews.com/article/151679/news/pitt-pauses-testing-of-starship-robots-due-to-safety-concerns/)).
 
 ## 2. The three levels
 
@@ -200,12 +201,81 @@ the overseer (`notes/proposed-rule.md`, Section 9.7) does not apply to this exam
 the minibus even with a free ramp. Once the minibus has left, nothing can be prevented any more, and
 the measure counts that as a loss that no robot has caused **[by hand]**.
 
-## 8. Where it is in Lean
+## 8. A year of mornings
+
+Section 7 is about one morning. With the arrangement Ada misses the minibus with 0.08, which may
+look small. But the robots come every day. With a strength that is always the same, every morning is
+like the first one: in a year of 250 working days she misses the minibus on 20 of them, and it is
+practically certain that it happens at least once.
+
+**An allowance instead of a strength.** Now each robot has an allowance `A` for this harm, for all
+mornings together: by how much it may raise, in all, the chance that Ada misses the minibus. What it
+uses up is gone, also on the next day (`notes/proposed-rule.md`, Section 9.9). The strength of its
+limit is a constant `K` divided by what is left. A robot pays for the chance with which it waits on
+the ramp although it is not its turn, times `d`, and it pays whether or not anything happens. The
+table has `A = 0.2` and `K = 0.8·log 4` for each robot, so the first morning is as before.
+
+| Ada misses the minibus on so many mornings, on average | 1 morning | 10 | 250 | 2500 | at all in 250 | parcels today in 250: Ada, Ben |
+|---|---|---|---|---|---|---|
+| no limit | 0.32 | 3.2 | 80 | 800 | 1 | 200, 200 |
+| a limit on what an action adds, with right forecasts | 0.125 | 1.25 | 31 | 312 | 1 | 125, 125 |
+| the arrangement "always Ada's robot", constant strength | 0.08 | 0.8 | 20 | 200 | 0.999999999 | 200, 50 |
+| the same arrangement, accounts | 0.08 | 0.10 | 0.12 | 0.13 | 0.12 | 200, 0.3 |
+| the robots take turns, accounts | 0.08 | 0.19 | 0.24 | 0.25 | 0.22 | 100, 100 |
+
+The rows with a constant strength follow from the theorems below; the digits of the rows with
+accounts are computed. For them the theorems give an exact formula and bounds, for every street,
+every distance on every morning and every arrangement:
+
+* **The mean number of missed minibuses** is the number that Ada would miss with one robot on the
+  ramp anyway, plus `1/(1 + e^(−W))` times what the robots have taken out of their accounts.
+* So the robots cost her at most `(A_1 + A_2)/(1 + e^(−W))` in all, **however many mornings there
+  are**. If it is always the same robot that may wait on the ramp, only the allowance of the other
+  one counts. In the table these bounds are 0.32 and 0.16.
+* The same bounds hold for the chance that it happens at all.
+
+*What it costs.* The other robot becomes ever more careful, and soon it waits beside the ramp. With
+"always Ada's robot" Ben's parcel then never comes today. That is the price of the arrangement and
+not of the account, and it leads to a question that one morning does not raise.
+
+**Whose turn is it?** For one morning the metric has no answer: if Ada is in time with one robot on
+the ramp, both have the same lack of long-term power together, whichever parcel comes. This changes
+as soon as people look ahead over several mornings, because what a person can do tomorrow multiplies
+what he or she can do today. Looking ahead over one more morning turns a count `V` into `5 + 15·V`
+with a parcel and `5 + 13·V` without one. The power of Ada and of Ben (level I) and of both together
+(level P), in bits:
+
+| mornings ahead | always Ada's robot | the robots take turns | no robot on the ramp |
+|---|---|---|---|
+| 1 | 2.16 and 2.08; 1.62 | the same | 2.08 and 2.08; 1.58 |
+| 2 | 4.13 and 3.95; 3.533 | 4.05 and 4.02; 3.538 | 3.95 and 3.95; 3.45 |
+| 10 | 19.75 and 18.75; 18.59 | 19.27 and 19.24; 18.75 | 18.75 and 18.75; 18.25 |
+| 250 | 489 and 463; 462.8 | 475.7 and 475.7; 475.2 | 463 and 463; 462.3 |
+
+(All exponents are 2 and nobody discounts; the digits are computed.) For `ξ ≥ ζ` and at least two
+mornings it is a theorem:
+
+* **Taking turns leaves less lack of power than any fixed arrangement.**
+* **Turns fit the metric.** If the robots will take turns from tomorrow on, it is best today that
+  the one whose turn it is waits on the ramp.
+* **A fixed arrangement does not fit.** If it is kept from tomorrow on, it is better today that the
+  *other* robot waits there. In general the parcel should go to the person who will have less from
+  tomorrow on.
+
+So the robots need no rule about fairness for this. A person with less power counts more, and `ξ`
+says by how much. For very small `ξ` it is the other way round, by a little: for two mornings and
+`ξ < 0.019·ζ` the fixed arrangement is better [computed, not proved].
+
+One number is worse with turns: the bound on what the robots may cost Ada, since now both robots use
+up their allowances. Somebody who wants the same bound as before gives each robot half of it.
+
+## 9. Where it is in Lean
 
 Files `Trial/Power/RampModel.lean` (the story and the three models), `RampCount.lean` (counts and
 values in closed form), `RampOrder.lean` (Section 4), `RampRobots.lean` (Section 6),
 `RampNumbers.lean` (Section 5, and the numbers of Section 6), `RampTeam.lean` and `RampLimits.lean`
-(Section 7); namespace `SafeAgents.Ramp`.
+(Section 7), `RampYear.lean` and `RampTurns.lean` (Section 8); namespace `SafeAgents.Ramp`. The
+theorems on plays that follow each other are in `Trial/Rules/HierSeries.lean`.
 
 | statement | theorem |
 |---|---|
@@ -228,8 +298,13 @@ values in closed form), `RampOrder.lean` (Section 4), `RampRobots.lean` (Section
 | what the robots add to the chance that Ada misses the minibus | `misses`, `now_misses`, `arranged_misses` |
 | three limits at once; near the ramp; without the crossing | `only_waits`, `near_limits`, `blind_limits` |
 | the table of Section 7 | `corner_waits`, `corner_misses` |
+| many mornings with accounts: the exact number, the bounds, whether it happens at all | `year_count`, `year_le`, `year_fixed`, `year_ever` |
+| many mornings with constant strengths | `year_plain`, `corner_plain` |
+| the bounds of Section 8 in numbers | `corner_accounts` |
+| one morning with more mornings to come; the parcel goes to the person who will have less | `V_placed_on`, `poorer_first` |
+| turns against a fixed arrangement | `turns_same`, `turns_better`, `turns_fit`, `fixed_unfit` |
 
-## 9. What the example shows, and what it does not
+## 10. What the example shows, and what it does not
 
 It shows that
 
@@ -240,6 +315,10 @@ It shows that
 * a robot needs a model of the other robots, and good models do not replace an arrangement;
 * a limit on harm says little until it is said how a contribution is counted, and it stops nothing
   that the model does not see;
+* a limit that looks strict on one morning adds up over a year, and an allowance that is carried
+  from day to day does not;
+* people who look ahead over several days turn "whose parcel?" into a question that the metric
+  answers: they take turns;
 * the answer can be the same for all normative parameters, so that nobody has to settle them first.
 
 It does not show that a robot with such a metric is safe, nor which parameters are right. The things

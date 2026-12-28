@@ -1672,7 +1672,8 @@ accounts: Section 9.9.
 
 Files: `Trial/Rules/HierMemory.lean`, `HierAccount.lean`, `HierAccountDegree.lean`,
 `HierAccountNeeded.lean`, `HierPlan.lean`, `HierPlanRule.lean` (batch 138); `HierRefill.lean`,
-`HierTeamAccount.lean`, `HierTeamDegree.lean` (batch 139), **[Lean]**.
+`HierTeamAccount.lean`, `HierTeamDegree.lean` (batch 139), `HierSeries.lean` (batch 146),
+**[Lean]**.
 
 With constant strengths every bound of Sections 6 and 8 has the form `k·C/b`, so it grows with the
 number `k` of choices. This is not a weakness of the proofs.
@@ -1791,6 +1792,16 @@ an upper limit. Then the promise above holds with more on the right-hand side
 For the vase with 0.1 at the start, 0.0001 more after each errand and `K = 2·0.57`, the chance that
 the vase is broken after 10, 100, 1000 and 5000 errands is 0.067, 0.10, 0.18 and 0.45; the bounds
 are 0.101, 0.11, 0.2 and 0.6 [numerically].
+
+**From one play to the next** (`Trial/Rules/HierSeries.lean`; batch 146). A play can be a day, and
+the next day begins with what is left in the accounts. Then the promise on harm holds for all days
+together: the mean number of harms in `n` plays is at most the one that the default plans would
+bring, plus one allowance `A_R` for all plays, plus what is paid in between
+(`Series.Fine.planned_le`). The chance that harm happens at all has the same bound
+(`Series.Fine.happens_le`). The plays may differ in every way. With constant strengths each play
+stands alone, and the numbers of harms add up (`Series.plain`). `notes/example-ramp.md`, Section 8,
+has an example with two robots and the mornings of a year: 20 harms with a constant strength against
+0.12 with accounts that begin with the same strength.
 
 **Several robots, each with its own allowances** (`Trial/Rules/HierTeamAccount.lean`,
 `HierTeamDegree.lean`). The robots choose at the same time. They have an arrangement (Section 9.7),
@@ -2152,4 +2163,5 @@ everything between them.
   `HierProposal.realWish`, `.PlansAhead`, `OpenHier.Foresees`), and the same for several robots
   (`Constrained.lotCharge`, `Team.Affords`, `.Plans`, `.ownWish`, `.PlansAhead`, `.lotBy`), and what
   an action is compared with (`OpenHier.change`, `Tally.costs`, `.savings`, `OpenHier.own`,
-  `.ownGap`, `HierProposal.refPlan`, `.capPlan`, `.harmPlan`).
+  `.ownGap`, `HierProposal.refPlan`, `.capPlan`, `.harmPlan`; a series of plays and what is counted
+  over it (`Series`, `Series.count`, `.never`)).

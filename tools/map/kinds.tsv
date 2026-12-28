@@ -608,6 +608,8 @@ Trial/Power/RampNumbers	example		the same in numbers
 Trial/Power/RampOrder	example		the finest level turns the best joint action into the worst, for all parameters
 Trial/Power/RampRobots	example		two robots that decide each for itself, and their forecasts of each other
 Trial/Power/RampTeam	example		the two robots as a team, each with the rule that assists within limits
+Trial/Power/RampTurns	example		looking ahead over several mornings: the metric asks the two robots to take turns
+Trial/Power/RampYear	example		a year of mornings: constant strengths add up, accounts that are carried over do not
 Trial/Power/RandNeeded	needed		also tools for the two files that follow it (RandNeededRules, RandNeededChance)
 Trial/Power/RandNeededChance	needed
 Trial/Power/RandNeededCount	version		25 conditions in place of 28; three of them follow from the others
@@ -887,6 +889,7 @@ Trial/Rules/HierRange	version		an account for each end of a range of critical le
 Trial/Rules/HierReal	version		the levels of the metric for what a robot with accounts will really do, and what accounts of its lotteries promise for them
 Trial/Rules/HierRealRule	version		the complete rule that assists within limits, with default plan, accounts and foresight: it always exists and keeps all promises for what the robot will really do
 Trial/Rules/HierRefill	version		accounts that are filled up by so much per unit of time
+Trial/Rules/HierSeries	tools		plays that follow each other, with accounts that are carried over: the promise on harm holds for all plays together
 Trial/Rules/HierSum	version		in rounds: `Proposal.harmChance_eq_sum`
 Trial/Rules/HierSurePlays	version		accounts of lotteries that charge the dearest action: promises for every single play, among them the degree of responsibility beside a default plan
 Trial/Rules/HierTeam	version		the rule that assists within limits, for several robots on a hierarchy: some behaviour follows it, and exactly one if they take turns
