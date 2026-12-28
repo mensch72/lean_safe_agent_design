@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 19:31 UTC)
+## Resume here (28 December 2026, 19:37 UTC)
 
 - **State.** `main` is at merge batch 141 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,8 +16,9 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 141 (population axioms, ruling 127) is in Lean, registers and notes. Under way:
-  the generated files and the passage of the paper draft (Section 9.5).
+- **Running**: nothing. Everything is at batch 141: Lean, registers, notes, generated files, and the
+  paper draft (private, Section 9.5 for population axioms). Batch 142 (accounts of lotteries for
+  several robots) is being written; its files lie in the private `drafts/merge-tools/b142/`.
 - **Next, in this order.** (1) Batch 142: accounts of the lotteries of several robots
   (`notes/proposed-rule.md`, Section 9.9), and accounts of robots with different models; a first
   file is ready (private `drafts/merge-tools/b142/`, with a plan in its `README.md`). (2) Open
