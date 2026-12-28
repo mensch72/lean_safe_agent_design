@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 23:44 UTC)
+## Resume here (28 December 2026, 23:55 UTC)
 
-- **State.** `main` is at merge batch 151 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 152 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,9 +16,8 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the paper draft (173 pages) and the generated files (browser, MAP) are at batch 151.
-  The session reads through the paper passages of batches 137 to 151 and looks for the next useful
-  work.
+- **Running**: the paper draft (173 pages) is at batch 152, the generated files (browser, MAP) at
+  batch 151.
 - **Next, in this order.** (1) Open points of the notes: `notes/weighted-metric.md` Section 8,
   `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10, `notes/population-axioms.md`
   Section 8; the rule in units of the present lack on endless plays, on a continuum and with rough
@@ -65,7 +64,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 151 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 152 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -1168,6 +1167,16 @@ step, is in `HISTORY.md`.
     present lack is at most one if the weights of the persons add up to at most one
     (`.nowLack_le_one`).
   * Note: `proposed-rule.md` Section 9.11.
+- **Merge batch 152 (28 December, GATE-OK at 23:54 UTC): blocking the ramp in hours.**
+  `Trial/Power/RampHours.lean` (new), `Trial/Rules/HierHours.lean` (one theorem more).
+  * At the corner of the example, blocking the ramp costs at least two hours of the present lack of
+    power, for any number of later mornings, if the robots take turns (`Ramp.Street.corner_hours`;
+    so far only computed). A soft choice in units of the present lack therefore blocks it with a
+    chance of at most `e^(−2.5) < 0.083` with 10 in the place of `β/η` (`.corner_careful`), against
+    0.24 to 0.26 for the soft rule of the published note.
+  * Constant strengths in units that depend on the situation: compared with a default plan the loss
+    is at most `C B/b` for each choice to come (`OpenHier.steady_units_le`).
+  * Notes: `proposed-rule.md` Section 9.11, `weighted-metric.md` 7.6, `example-ramp.md` Section 8.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

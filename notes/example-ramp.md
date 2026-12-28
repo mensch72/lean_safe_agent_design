@@ -291,6 +291,12 @@ sums, and the ratio of two large sums that differ by little is close to 1. `weig
 Section 7.6, has this in general, and other rules side by side. The limits of Section 7 do not have
 this problem, since they are about the chance of a harm.
 
+About the fourth row this much is proved. If the robots take turns, blocking the ramp costs at least
+two hours of the present lack of power, for any number of later mornings (`Street.corner_hours`).
+Here an hour of the present lack is as much lack of power as an hour would bring in which people
+could do what they can right before the choice. So the chance in the fourth row is at most
+`e^(−2.5) < 0.083`, for any number of mornings (`Street.corner_careful`).
+
 One number is worse with turns: the bound on what the robots may cost Ada, since now both robots use
 up their allowances. Somebody who wants the same bound as before gives each robot half of it.
 
@@ -299,9 +305,9 @@ up their allowances. Somebody who wants the same bound as before gives each robo
 Files `Trial/Power/RampModel.lean` (the story and the three models), `RampCount.lean` (counts and
 values in closed form), `RampOrder.lean` (Section 4), `RampRobots.lean` (Section 6),
 `RampNumbers.lean` (Section 5, and the numbers of Section 6), `RampTeam.lean` and `RampLimits.lean`
-(Section 7), `RampYear.lean`, `RampTurns.lean`, `RampTurnsLevel.lean` and `RampAhead.lean` (Section
-8); namespace `SafeAgents.Ramp`. The theorems on plays that follow each other are in
-`Trial/Rules/HierSeries.lean`.
+(Section 7), `RampYear.lean`, `RampTurns.lean`, `RampTurnsLevel.lean`, `RampAhead.lean` and
+`RampHours.lean` (Section 8); namespace `SafeAgents.Ramp`. The theorems on plays that follow each
+other are in `Trial/Rules/HierSeries.lean`.
 
 | statement | theorem |
 |---|---|
@@ -331,6 +337,7 @@ values in closed form), `RampOrder.lean` (Section 4), `RampRobots.lean` (Section
 | turns against a fixed arrangement | `turns_same`, `turns_better`, `turns_fit`, `fixed_unfit` |
 | the same for the lack added up over all mornings; exactly the turns are best | `VL_placed_any`, `poorer_first_all`, `turns_better_all`, `best_iff_turns`, `corner_turns` |
 | how strongly the soft rule prefers it, with many mornings to come | `VL_ahead`, `careless`, `careless_in_the_end`, `corner_careless` |
+| what it costs in hours to block the ramp, with many mornings to come | `both_ge`, `nowLack_ahead`, `corner_hours`, `corner_careful` |
 
 ## 10. What the example shows, and what it does not
 

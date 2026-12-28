@@ -22,6 +22,8 @@ depends on what the robot does now, so the rule with this limit is an equation f
   what the account holds, times a bound on the present lack. This holds for any number of choices.
   By `OpenHier.nowLack_le_one` the bound can be 1 if the weights of the persons add up to at most
   one.
+* **`OpenHier.steady_units_le`**: without an account, with constant strengths in such units, the
+  same excess is at most `C B/b` for each choice to come, if the units are at most `B`.
 -/
 
 namespace SafeAgents
@@ -383,8 +385,8 @@ if `u s` is at most `B`.
 * `c`, `hc`: what a play adds up; later parts count at most fully
 * `d`: the default plan (implicit)
 * `u`, `hu`: the units: positive numbers, at most `B`
-* `h`: the robot pays from the account for each action what this adds to the sum of the plan, divided
-  by `u s`
+* `h`: the robot pays from the account for each action what this adds to the sum of the plan,
+  divided by `u s`
 * `s`: a situation; the robot chooses there where this is needed
 * `m`, `hm`: the memory, one that can occur
 
@@ -400,6 +402,119 @@ theorem KeepsAccount.hours_le (hN : N.Ok) (hS : N.Sound) {c : Tally ι St Ar}
   calc N.excess c d s a = u s * (N.excess c d s a / u s) := (mul_div_cancel₀ _ h1.ne').symm
     _ ≤ B * (N.excess c d s a / u s) :=
         mul_le_mul_of_nonneg_right (hu s hs).2 (div_nonneg (excess_nonneg s a) h1.le)
+
+/-- **Constant strengths in units that depend on the situation**,
+    for example in units of the present
+lack of power: compared with the default plan each choice costs people on average at most `C B/b`.
+
+* `H`, `A`, `Ar`, `ι`, `St`: the players, their actions, the robot's actions, the names of the
+  models, the states of each model (implicit)
+* `N`: the hierarchy of models (implicit)
+* `J`, `[Fintype J]`: the names of the limits, finitely many
+* `c`: the numbers that are collected, one for each limit (implicit)
+* `d`: the default plan: one action for every situation (implicit)
+* `hN`: the hierarchy is well formed: every step leads to a lower rank
+* `hS`: the signs of the metric, and all chances are probabilities
+* `hc`: what comes later counts at most fully
+* `hd`: the action of the plan is on the menu
+* `w`: what speaks for an action apart from the limits (implicit)
+* `b`, `hb`: the strength of each limit, a positive number
+* `u`, `hu`: the unit of each limit in each situation: a positive number, at most `B`
+* `B`, `hB`: a bound on the units of each limit, not negative
+* `p`, `h`: the behaviour: a soft choice in which each limit has the strength `b` per unit `u`
+* `U`: what another action can be worth more (implicit)
+* `hw`: no action is worth more than `U` above the one of the default plan
+* `n`, `hn`: a bound on the number of actions
+* `C`, `hC`: a budget of one choice for `U` and `n`
+* `k`, `hk`: a bound on the number of choices to come
+* `j`: one of the limits
+* `s`: the situation
+
+The result is a bound that grows with the number of choices to come. -/
+theorem steady_units_le {J : Type} [Fintype J] {c : J → Tally ι St Ar} {d : Sit ι St → Ar}
+    (hN : N.Ok) (hS : N.Sound)
+    (hc : ∀ j D, 0 ≤ D → 0 ≤ (c j).fade D ∧ (c j).fade D ≤ 1)
+    (hd : ∀ s, N.Moves s → d s ∈ N.base.menuAt s) {w : Sit ι St → Ar → ℝ} {b B : J → ℝ}
+    {u : J → Sit ι St → ℝ}
+    (hb : ∀ j, 0 < b j) (hu : ∀ j s, N.Moves s → 0 < u j s ∧ u j s ≤ B j)
+    (hB : ∀ j, 0 ≤ B j) {p : Sit ι St → Ar → ℝ} (h : ∀ s, N.Moves s →
+      p s ∈ lawsOn (N.base.menuAt s).toList ∧ ∀ a ∈ N.base.menuAt s,
+        p s a = Real.exp (w s a - ∑ j, b j / u j s * N.excess (c j) d s a) /
+          ∑ x ∈ N.base.menuAt s, Real.exp (w s x - ∑ j, b j / u j s * N.excess (c j) d s x)) {U : ℝ}
+    (hw : ∀ s, N.Moves s → ∀ a ∈ N.base.menuAt s, w s a - w s (d s) ≤ U) {n : ℕ}
+    (hn : ∀ s, N.Moves s → (N.base.menuAt s).card ≤ n) {C : ℝ} (hC : IsBudget U n C)
+    {k : Sit ι St → ℕ}
+    (hk : N.Choices k) (j : J) (s : Sit ι St) :
+    N.total (c j) (fun _ _ _ => ()) (fun _ => p) s () ≤
+      N.planned (c j) d s + k s * (C * B j / b j) := by
+  classical
+  have hC0 : 0 ≤ C * B j / b j := div_nonneg (mul_nonneg hC.1 (hB j)) (hb j).le
+  have h2 : N.KeepsAccount (fun _ _ _ => ()) (fun _ : Unit => p) (fun _ => True)
+      (fun _ s a => N.excess (c j) d s a - C * B j / b j) fun _ => 0 :=
+    { laws := fun _ s _ hs => (h s hs).1
+      stays := fun _ _ _ _ _ _ _ => trivial
+      nonneg := fun _ _ => le_rfl
+      pays := fun _ s _ hs => by
+        have e : ∀ x, w s x - ∑ j', b j' / u j' s * N.excess (c j') d s x =
+            w s x - ∑ j' ∈ univ.erase j, b j' / u j' s * N.excess (c j') d s x -
+              b j / u j s * N.excess (c j) d s x := fun x => by
+          rw [← Finset.add_sum_erase univ (fun j' => b j' / u j' s * N.excess (c j') d s x)
+              (mem_univ j)]
+          ring
+        have h3 := hC.charge_le (p := p s) (ch := N.excess (c j) d s) (w := fun x => w s x -
+          ∑ j' ∈ univ.erase j, b j' / u j' s * N.excess (c j') d s x)
+          (div_pos (hb j) (hu j s hs).1) (fun x hx => by
+            rw [(h s hs).2 x hx, e x]
+            exact congrArg _ (sum_congr rfl fun y _ => by rw [e y])) (hd s hs)
+              (excess_plan hN hs (hd s hs)).le (fun x hx => by
+                have h4 : 0 ≤ ∑ j' ∈ univ.erase j, b j' / u j' s * N.excess (c j') d s x :=
+                  sum_nonneg fun j' _ => mul_nonneg (div_pos (hb j') (hu j' s hs).1).le
+                    (excess_nonneg _ _)
+                have h5 : ∑ j' ∈ univ.erase j, b j' / u j' s * N.excess (c j') d s (d s) = 0 :=
+                  sum_eq_zero fun j' _ => by rw [excess_plan hN hs (hd s hs), mul_zero]
+                simp only [h5]
+                linarith [hw s hs x hx]) (hn s hs)
+        have h6 := meanAct_lin (N.base.menuAt s) (p s) (N.excess (c j) d s) (fun _ => 1) 1
+          (-(C * B j / b j))
+        rw [meanAct_const (h s hs).1] at h6
+        refine (le_of_eq ((congrArg _ (funext fun a => ?_)).trans h6)).trans ?_
+        · show N.excess (c j) d s a - C * B j / b j + 0 = _
+          ring
+        · have h7 : meanAct (N.base.menuAt s) (p s) (N.excess (c j) d s) ≤
+              C * B j / b j := by
+            refine h3.trans ?_
+            rw [div_div_eq_mul_div]
+            exact div_le_div_of_nonneg_right
+              (mul_le_mul_of_nonneg_left (hu j s hs).2 hC.1) (hb j).le
+          linarith }
+  have h8 := h2.total_le (c := c j) hN hS (hc j)
+    (f := fun s => N.planned (c j) d s + k s * (C * B j / b j))
+    (fun s hs he => by
+      rw [planned_edge hs he]
+      linarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) (k s)) hC0])
+    (fun s μ hμ => by
+      refine (Meas.expect_mono (hS.handed s μ hμ).1 (g := fun s' => N.planned (c j) d s' +
+        k s * (C * B j / b j)) fun s' hs' => ?_).trans ?_
+      · have h9 : (k s' : ℝ) ≤ k s := by exact_mod_cast hk.hand s μ hμ s' hs'
+        have h10 := mul_le_mul_of_nonneg_right h9 hC0
+        linarith
+      · rw [Meas.expect_add_fun, compound_expect_const, (hS.handed s μ hμ).2, mul_one,
+          planned_hand hN hμ])
+    (fun s _ _ hs a ha => by
+      have h9 := moveMean_le hS hs ha (k := (k s - 1) * (C * B j / b j))
+        (g := fun D s' => (c j).during s a D + (c j).fade D *
+          (N.planned (c j) d s' + k s' * (C * B j / b j)))
+        (g' := fun D s' => (c j).during s a D + (c j).fade D * N.planned (c j) d s')
+          fun ix up' e' m hm hD => by
+            subst e'
+            have h10 : (k ((⟨ix.1, m.2⟩ : Σ i, St i) :: up') : ℝ) + 1 ≤ k (ix :: up') := by
+              exact_mod_cast hk.move ix up' hs a ha m hm
+            have h11 := mul_le_mul_of_nonneg_right (sub_le_sub_right h10 1) hC0
+            have h12 := mul_le_mul_of_nonneg_right (hc j _ hD).2 (mul_nonneg
+              (Nat.cast_nonneg (α := ℝ) (k ((⟨ix.1, m.2⟩ : Σ i, St i) :: up'))) hC0)
+            linarith
+      linarith [step_le_excess (N := N) (c := c j) (d := d) s a]) s () trivial
+  simpa using h8
 
 /-- The present lack of power is at most one if the weights of the persons add up to at most one.
 

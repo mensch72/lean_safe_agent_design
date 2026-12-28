@@ -546,6 +546,7 @@ import Trial.Power.PolicyModelTree1Commit
 import Trial.Power.PolicyModelVolume
 import Trial.Power.RampAhead
 import Trial.Power.RampCount
+import Trial.Power.RampHours
 import Trial.Power.RampLimits
 import Trial.Power.RampModel
 import Trial.Power.RampNumbers

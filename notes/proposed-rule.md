@@ -2082,8 +2082,8 @@ everything between them.
 
 ### 9.11 The loss of power: in bits or in hours
 
-Files: `Trial/Rules/HierBits.lean` (batch 150), `Trial/Rules/HierHours.lean` (batch 151),
-**[Lean]**.
+Files: `Trial/Rules/HierBits.lean` (batch 150), `Trial/Rules/HierHours.lean` (batches 151 and 152),
+`Trial/Power/RampHours.lean` (batch 152), **[Lean]**.
 
 The term `b_L·(r − E[L(s')|s,a])⁺` charges an action for the *bits* of long-term power by which it
 falls below the reference. In a long play this charge can be very small, however much people lose
@@ -2106,8 +2106,10 @@ lies ahead in any case, what happens today changes its logarithm by a small part
   influence on it. Let the robot have such a limit of the strength `b`, and let some action keep to
   the reference. Then one choice costs people on average at most as much as `C/b` hours of their
   present lack (`.timeOver_promise`); `C` is the budget of one choice (Section 6), and `b` is
-  counted per hour. At the ramp, blocking it costs between 2.6 and 2.9 hours of the present lack,
-  for any number of mornings, and leaving it empty costs 0.4 hours [computed].
+  counted per hour.
+* *At the ramp, in hours.* If the robots take turns, blocking the ramp costs at least two hours of
+  the present lack, for any number of mornings (`Ramp.Street.corner_hours`). Computed: between 2.6
+  and 2.9 hours, and 0.4 hours for leaving it empty.
 
 * *Some behaviour fits.* The limit in hours reads the present lack `u`, which depends on what the
   robot does now. It can be added to every version of the rule that has a solution by the general
@@ -2128,6 +2130,9 @@ lies ahead in any case, what happens today changes its logarithm by a small part
   persons add up to at most one, `u_max = 1` will do (`.nowLack_le_one`). So the robot costs people
   in all, on average, at most as much as `A` hours in which nobody can do anything, however long the
   play is. As in Section 9.9, `P` is the power that people have if the robot returns to its plan.
+* *Without an account.* With the constant strength `b` per hour, `V_L` exceeds the value of the plan
+  by at most `C·u_max/b` for each choice to come (`.steady_units_le`). So the promise grows with
+  the number of choices, as for the other limits.
 
 What this means for the other parts of the rule:
 

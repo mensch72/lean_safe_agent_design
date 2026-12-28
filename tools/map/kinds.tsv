@@ -604,6 +604,7 @@ Trial/Power/PolicyModelTree1Commit	needed
 Trial/Power/PolicyModelVolume	version
 Trial/Power/RampAhead	example		with many mornings to come the soft choice at the ramp becomes a random one
 Trial/Power/RampCount	example		closed forms for the example with three levels (RampModel)
+Trial/Power/RampHours	example		blocking the ramp costs at least two hours of the present lack of power, for any number of later mornings; a soft choice in such units stays careful
 Trial/Power/RampLimits	example		the two robots with limits: what each way to count the contribution to harm makes them do
 Trial/Power/RampModel	example		two persons, two robots, three levels, the finest one continuous (note example-ramp)
 Trial/Power/RampNumbers	example		the same in numbers
