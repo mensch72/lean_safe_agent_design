@@ -1545,12 +1545,35 @@ common factor of all costs and of `u` changes nothing", hold exactly for `e^(−
 the place of `β/η`, it blocks the ramp with a chance between 0.010 and 0.015, for any number of
 mornings [computed].
 
-Two remarks. The lack before the choice depends on what the robot itself will do now; with it as `u`
-the rule is an equation for the behaviour, like the rules with a reference in
-`notes/constrained-rules.md`. How many solutions it has is not studied. And limits do not all escape
+**On a hierarchy of models** (batch 149, `Trial/Rules/HierPresent.lean` **[Lean]**). Take the
+present lack per unit of time, `u = 2^(−η P(s))`. Then `c_a/u` is a time: for so long the present
+lack would have to go on to add up to `c_a`. So `β` is a rate. An action that costs as much more as
+one hour of the present lack is less likely by the factor `e^(−β · 1 h)`. The number `P(s)` depends
+on what the robot does now, so the rule is an equation for the behaviour. If every play ends:
+
+* At least one behaviour fits. Exactly one of those that fit has in every situation the greatest
+  `P(s)` among the choices that solve the equation there with the same later choices
+  (`OpenHier.present_picked`).
+* Of two solutions in a situation the one with more present power is also the more careful one: it
+  has the smaller mean of `c_a` (`.present_order`). So the one that is picked is best in both
+  respects.
+* Let the present lack be at least `m`, whatever the robot does. Let it change by at most `K d` if
+  the chances of the robot's present choice change by `d` (half the sum of the differences), and let
+  the numbers `c_a` differ by at most `R`. If `β K R < 4 m²` in every situation, exactly one
+  behaviour fits (`.present_exactly_one`). If what the robot does now does not change what people
+  can do now, then `K = 0`, and this holds for every `β`. It is so at the ramp, where people expect
+  what the robots usually do.
+* There can be three (`Present.three_fit`). Let the robot stand in the way of a person or not. If it
+  does, the person can do one thing instead of ten; `ζ = 1`, `η = 8`. For a suitable `β` the robot
+  is in the way with a chance below 0.02, between 0.04 and 0.27, or above 0.37, and each of the
+  three fits. A careless robot leaves the person little power now, and beside this large present
+  lack a later loss seems small.
+
+**Limits.** Not all limits of the rule that assists within limits (`notes/proposed-rule.md`) escape
 the effect. A limit on the chance of a harm keeps its strength in a long play, since a chance is not
 added up with anything later. A limit on the loss of long-term power is in units of `L`, and it
-weakens like the soft rule (`notes/proposed-rule.md`).
+weakens like the soft rule: a loss that lasts only for a short time is a small part of a bit if much
+lies ahead.
 
 ## 8. What is open
 

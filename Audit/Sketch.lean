@@ -828,6 +828,7 @@ import Trial.Rules.HierPlanOwn
 import Trial.Rules.HierPlanRule
 import Trial.Rules.HierPlayExample
 import Trial.Rules.HierPlus
+import Trial.Rules.HierPresent
 import Trial.Rules.HierPrincipals
 import Trial.Rules.HierPromise
 import Trial.Rules.HierRange

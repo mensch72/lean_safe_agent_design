@@ -886,6 +886,7 @@ Trial/Rules/HierPlanOwn	version		the action of a default plan as the reference, 
 Trial/Rules/HierPlanRule	version		the three limits of the rule with allowances and a default plan: no condition on the situations
 Trial/Rules/HierPlayExample	example		the hypotheses of `HierProposal.play_all` can be met
 Trial/Rules/HierPlus	version		in rounds: ProposalPlus and Overseers
+Trial/Rules/HierPresent	version		the rule in units of the present lack on hierarchies: how many behaviours fit
 Trial/Rules/HierPrincipals	version		in rounds: PrincipalsRule
 Trial/Rules/HierPromise	version		in rounds: Promise and PromiseBest
 Trial/Rules/HierRange	version		an account for each end of a range of critical levels gives a promise for every level between them
