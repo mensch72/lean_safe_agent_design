@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 14:50 UTC)
+## Resume here (28 December 2026, 15:12 UTC)
 
 - **State.** `main` is at merge batch 136 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,9 +16,16 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: nothing in Lean. Batch 136 (births and deaths on a hierarchy under three more views
-  on who counts) is on `main`, in the generated files and in the paper draft (Section 9.5,
-  Proposition 9.11 and Table 9, claims X169 to X172).
+- **Running**: batch 137, proved but not yet through the gate. The files are in private
+  `drafts/merge-tools/b137/` and (uncommitted) in the checkout: `Trial/Rules/TeamWeak.lean`,
+  `HierTeamWeak.lean` (several robots that choose at once: weak interplay leaves exactly one
+  behaviour, the bound 4 is sharp: `four_is_sharp` in `Trial/Power/RampLimits.lean`),
+  `RoughForecast.lean` (if it is not known which world holds, only the forecast counts),
+  `RoughApart.lean` (errors that have nothing to do with each other: right on average, `√n δ` in a
+  single world; two bridges: errors that hang together). Still to do: argument lists, imports in
+  `Audit/Sketch.lean`, topics, kinds, `NAMES.md`, `Trial/REGISTER.md`, Sections 9.7, 9.8 and 10 of
+  `notes/proposed-rule.md`, gate, push; then the paper (Sections 14.7, 14.8, open list), the short
+  document, generated files.
 - **Next, in this order.** (1) A read-through of the passages that batches 116 to 136 appended to
   the paper draft (private `drafts/paper-power/`): one line of argument, no repetitions, the same
   words for the same things. (2) Perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln
