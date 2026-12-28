@@ -808,6 +808,7 @@ import Trial.Rules.HierGroups
 import Trial.Rules.HierLack
 import Trial.Rules.HierLottery
 import Trial.Rules.HierMemory
+import Trial.Rules.HierOneBest
 import Trial.Rules.HierPlan
 import Trial.Rules.HierPlanRule
 import Trial.Rules.HierPlayExample
@@ -824,7 +825,9 @@ import Trial.Rules.HierTeam
 import Trial.Rules.HierTeamAccount
 import Trial.Rules.HierTeamArranged
 import Trial.Rules.HierTeamDegree
+import Trial.Rules.HierTeamLottery
 import Trial.Rules.HierTeamPlay
+import Trial.Rules.HierTeamReal
 import Trial.Rules.HierTeamTurns
 import Trial.Rules.HierTeamWeak
 import Trial.Rules.HierUnreliable
@@ -920,6 +923,7 @@ import Trial.Rules.RemarksLots
 import Trial.Rules.RemarksRounds
 import Trial.Rules.RemarksRules
 import Trial.Rules.RemarksWays
+import Trial.Rules.RoughAccount
 import Trial.Rules.RoughApart
 import Trial.Rules.RoughBoth
 import Trial.Rules.RoughBothLeast

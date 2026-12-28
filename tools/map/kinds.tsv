@@ -866,6 +866,7 @@ Trial/Rules/HierGroups	version		in rounds: OverseersGroup; "one at a time" is on
 Trial/Rules/HierLack	version		the soft rule on a hierarchy with any present lack of power
 Trial/Rules/HierLottery	version		a robot that pays for its lotteries and plans what it spends: there is always such a behaviour, and it keeps its accounts
 Trial/Rules/HierMemory	tools		a robot with a memory, and what an account in this memory promises
+Trial/Rules/HierOneBest	verdicts		when a robot with allowances has exactly one best lottery: always if what it can afford is convex, and not in general for `ζ > 1`
 Trial/Rules/HierPlan	version		limits that are measured from a default plan: its action breaks none of them
 Trial/Rules/HierPlanRule	version		the three limits of the rule with allowances and a default plan: no condition on the situations
 Trial/Rules/HierPlayExample	example		the hypotheses of `HierProposal.play_all` can be met
@@ -882,7 +883,9 @@ Trial/Rules/HierTeam	version		the rule that assists within limits, for several r
 Trial/Rules/HierTeamAccount	version		several robots that choose at the same time, each with its own allowances: the sum of the allowances bounds what the team can make worse
 Trial/Rules/HierTeamArranged	version		several robots with an arrangement: all limits hold at once, whatever each robot expects of the others
 Trial/Rules/HierTeamDegree	version		several robots with hard limits: in every single play the degree of responsibility of the group is at most the sum of the allowances
+Trial/Rules/HierTeamLottery	version		several robots, each of which pays for its own lotteries as if the others used the worst ones: together they are like one robot with the sum of the accounts
 Trial/Rules/HierTeamPlay	version		what several robots that assist within limits can lose over a whole play
+Trial/Rules/HierTeamReal	version		what several robots with accounts promise together about what they will really do, and the complete rule for a team
 Trial/Rules/HierTeamTurns	link		if the robots take turns, the rule for several robots is the rule for one robot; all three ways to count harm agree
 Trial/Rules/HierTeamWeak	verdicts		several robots that choose at the same time on a hierarchy: if their present choices bear little on one another, exactly one behaviour of all fits
 Trial/Rules/HierUnreliable	needed		a robot that opens one of two doors by a coin: for `ζ > 1` accounts of single actions promise nothing about power
@@ -978,6 +981,7 @@ Trial/Rules/RemarksLots	example		one lot before any rule for one person, two dra
 Trial/Rules/RemarksRounds	example		help in rounds and on a hierarchy, a robot that stays in a room for ever
 Trial/Rules/RemarksRules	example		a gate and a child, two overseers one at a time, one sum over the persons, a hint in numbers
 Trial/Rules/RemarksWays	example		a door, a corridor and a guess; places where no action keeps everything
+Trial/Rules/RoughAccount	verdicts		robots with accounts in a world that their models describe only roughly: the errors add up in proportion to the number of steps
 Trial/Rules/RoughApart	verdicts		errors of the model that have nothing to do with each other: right on average, and a small error in a single world
 Trial/Rules/RoughBoth	verdicts		better bounds for a robot that follows the soft rule if chances and times are wrong, too
 Trial/Rules/RoughBothLeast	verdicts		the bounds of `RoughBoth` are the least ones

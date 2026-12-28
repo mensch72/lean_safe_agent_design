@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 19:37 UTC)
+## Resume here (28 December 2026, 19:58 UTC)
 
-- **State.** `main` is at merge batch 141 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 142 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,13 +16,10 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: nothing. Everything is at batch 141: Lean, registers, notes, generated files, and the
-  paper draft (private, Section 9.5 for population axioms). Batch 142 (accounts of lotteries for
-  several robots) is being written; its files lie in the private `drafts/merge-tools/b142/`.
-- **Next, in this order.** (1) Batch 142: accounts of the lotteries of several robots
-  (`notes/proposed-rule.md`, Section 9.9), and accounts of robots with different models; a first
-  file is ready (private `drafts/merge-tools/b142/`, with a plan in its `README.md`). (2) Open
-  points of the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
+- **Running**: the generated files for batch 142 (browser of the library, map). Lean, registers and
+  notes are at batch 142; the paper draft (private) is at batch 141.
+- **Next, in this order.** (1) The paper draft (private, Section 14) for batch 142. (2) Open points
+  of the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
   `notes/proposed-rule.md` Section 10, `notes/population-axioms.md` Section 8; further marks "by
   hand" in Lean headers and in the notes on power (`notes/power-axiomatics.md`,
   `notes/phase-b-*.md`); perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln 2`,
@@ -67,7 +64,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 141 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 142 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -1028,6 +1025,25 @@ step, is in `HISTORY.md`.
   soft rule of one level (`rangeOdds_level`); an account for each end gives a promise for every
   level between them (`OpenHier.range_promise`). Still open: which of several behaviours that fit
   the actualist view.
+- **Merge batch 142 (28 December, GATE-OK at 19:57 UTC): several robots that pay for their
+  lotteries, accounts in a roughly known world, and when there is one best lottery.**
+  `Trial/Rules/HierTeamLottery.lean`, `HierTeamReal.lean`, `RoughAccount.lean`, `HierOneBest.lean`;
+  `notes/proposed-rule.md`, Section 9.9. *Several robots:* what the lottery of one robot adds to a
+  loss depends on the lotteries of the others, so each robot is charged for the worst of them
+  (`Constrained.lotCharge`); the charges of all robots add up to at least what the joint lottery
+  costs (`rise_le_lotCharge`). So all promises of batch 140 hold for the team with the sums of the
+  allowances (`Team.Affords.promise`, `.play_le`, `.degree_le`). For this each robot only has to be
+  able to pay for what it does; the robots may have contradicting ideas of what all will do
+  (`Team.affords_mixed`). The complete rule for a team can always be followed
+  (`Team.exists_plansAhead`). *A roughly known world:* wrong models do not use up the allowances
+  faster; the bound on the harm grows by the error of one step for each step
+  (`OpenHier.KeepsLot.harm_world`), and for robots with different models and a common table of risks
+  by twice the sum of their errors and the error of the table (`Team.Affords.harm_world`). *One best
+  lottery:* for each payment there is exactly one if what the robot can afford is convex
+  (`OpenHier.LotCosts.exactly_one_best`), so for mean costs, for the dearest action and for the
+  power of persons if `ζ ≤ 1`; for `ζ > 1` there can be two (`Doors.two_best`). Still open: when
+  exactly one behaviour follows the complete rule of a team; common tables for power and the
+  overseer; a continuum.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

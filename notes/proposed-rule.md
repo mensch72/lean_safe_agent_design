@@ -206,7 +206,9 @@ hierarchy `HierProposal.canPrevent_isGreatest`, `Trial/Rules/OverseerPlans.lean`
 sees the present action before they order can prevent at least as much, and in an example more, 1
 and not 1/2 (`canPreventSeen_isGreatest`, `capability_seen`, `capability_unseen`). On a hierarchy
 the statement needs that the forecasts for moves under an order are probabilities
-(`HierProposal.OrdersOk`); the laws of a hierarchy do not contain this (`ok_ordered`).
+(`HierProposal.OrdersOk`); the laws of a hierarchy do not contain this (`ok_ordered`). To bring an
+outcome about is to prevent its complement. So the list of sets can also say what the overseer shall
+be able to bring about.
 
 *If the humans see the robot's action first* **[Lean]** (`Trial/Rules/VersionsSeen*.lean`). Split
 each round into two: the robot acts, then the humans answer what they see. In the variants 1 and 2
@@ -1660,7 +1662,8 @@ misplace at most the chance `d_i` in each step.
 
 **[open]** How far off single worlds are if the errors hang together a little; tables of all robots
 for long-term power and for the overseer (`Team.carefulBy_le` is general, `Team.harm_tables` is for
-the chance of an outcome); the same on a continuum of states.
+the chance of an outcome); the same on a continuum of states. Robots with different models that keep
+accounts: Section 9.9.
 
 ### 9.9 Promises for any number of choices
 
@@ -1887,10 +1890,61 @@ one behaviour fits a score that reads the robot's own later choices and what is 
 (`OpenHier.foresees_covered`; `Trial/Rules/HierForesight.lean`). But its real levels are not
 defined, for the reason above.
 
+**Exactly one best lottery?** (`Trial/Rules/HierOneBest.lean`; batch 142). The number that the
+complete rule makes as great as possible has a strictly concave part, the entropy. So for each
+payment there is **exactly one best lottery if the lotteries that the robot can afford form a convex
+set** (`OpenHier.LotCosts.exactly_one_best`). This is so for the harm and for long-term power, for
+the dearest action, and for the power of persons if `ζ ≤ 1` (`OpenHier.mean_convex`,
+`.dearest_convex`, `.personLoss_convex`). For `ζ > 1` there can be two best ones (`Doors.two_best`):
+a robot that has to open one of two equally good doors, and that cannot afford to toss a coin, may
+nearly always open the first door or nearly always the second one. Two payments can also be equally
+good. The promises do not depend on which best pair the robot takes.
+
+**Several robots that pay for their lotteries** (`Trial/Rules/HierTeamLottery.lean`,
+`HierTeamReal.lean`; batch 142). What the lottery of one robot adds to the loss of a person depends
+on the lotteries of the others, and the loss is no sum over the robots. A robot does not know the
+lotteries of the others. So it is charged for the worst of them: for the most that the loss can rise
+if this robot goes over from its part of the plan to its lottery (`Constrained.lotCharge`). Its part
+of the plan is free.
+
+* *The charges add up* (`Constrained.rise_le_lotCharge`). For every loss that depends continuously
+  on the joint lottery, the joint lottery costs at most the sum of the charges of all robots.
+* *The promises above hold for the team*, with the sums `∑_i A_ij` of the allowances of all robots
+  in the place of `A_j` (`Team.Affords.promise`). In particular each person keeps at least the share
+  `1 − ∑_i A_ih` of the number `V_h`. The bound on harm also holds whatever people do
+  (`Team.Affords.play_le`). And in every single play the degree of responsibility of all robots
+  together is at most the part of the plan plus the sum of the allowances, if each robot also pays
+  for its dearest action (`Team.Affords.degree_le`).
+* *Little is needed for this.* The robots share the plan, and each of them pays for its lotteries
+  out of its own accounts (`Team.Affords`). They need not plan well, and they need not know what the
+  others have left. Each robot may have its own idea of what all of them will do, and these ideas
+  may contradict each other (`Team.affords_mixed`).
+* *The complete rule for a team* (`Team.PlansAhead`). Each robot takes the best pair of a lottery
+  and a payment that it can afford. For this it supposes that the others now do their part of the
+  plan, and that later all do what they will really do. Such a behaviour always exists
+  (`Team.exists_plansAhead`). It need not be the only one: what is best for one robot depends on
+  what the others will do.
+
+The price is caution, as in Section 9.7: each robot pays as if the others did the worst that they
+can do.
+
+**Accounts and rough models** (`Trial/Rules/RoughAccount.lean`; batch 142). Let the world be as in
+Section 9.8: in each step the model of a robot misplaces at most the chance `δ`. Then for a robot
+that pays for its lotteries, and for at most `n` steps, the harm in the world is at most as likely
+as the model says for the default plan, plus what is left of the allowance, plus `n·δ`
+(`OpenHier.KeepsLot.harm_world`). So wrong models do not use up the allowance faster: only the
+errors themselves grow with the number of steps. For several robots with different models `M_i` let
+there be a common table that says how likely the harm is in each situation if all keep to the plan.
+Each robot uses its own model to see where its actions lead, and the common table to see how bad
+that is (`Team.lotBy`). Then the harm is at most as likely as in the table, plus the sum of the
+allowances, plus `n·(2·∑_i δ_i + δ')`, where `δ'` is the error of the model with which the table was
+made (`Team.Affords.harm_world`). With a table of its own for each robot there is no such bound
+(`Pile.own_tables_fail`, Section 9.8).
+
 *What this does not give.* The promise is as good as the plan: where the plan does harm, the robot
 may do as much. Except for the complete rule, what speaks for another action than the one of the
-plan has to be bounded, by `U`. And with several robots the plan has to be common, and so has the
-model.
+plan has to be bounded, by `U`. And several robots need a common plan. Their models may differ, but
+then they need a common table of risks.
 
 *Known ideas.* To split a tolerated risk over many steps is known from planning under chance
 constraints ([Ono and Williams 2008](https://doi.org/10.1109/CDC.2008.4739221)) and from clinical
@@ -1905,9 +1959,10 @@ performance-difference lemma ([Kakade and Langford
 2016](https://arxiv.org/abs/1606.06565). The files add the case of a robot that chooses softly, with
 several limits at once, on a hierarchy of models, and the link to degrees of responsibility.
 
-**[open]** When exactly one behaviour follows the complete rule (two payments can be equally good);
-accounts of the lotteries of several robots, which act on a person together; accounts of robots that
-have different models; the same on a continuum of states.
+**[open]** When exactly one behaviour follows the complete rule of a team, and which payment a robot
+takes if two are equally good. Whether the orders of the overseer leave a convex set of lotteries.
+Common tables for the power of persons, for long-term power and for the overseer, if the robots have
+different models. The same on a continuum of states.
 
 ## 10. Open points, and the definitions that carry meaning
 
@@ -1931,8 +1986,8 @@ have different models; the same on a continuum of states.
 * **[open]** Several robots: a continuum, and when exactly one behaviour fits if the references read
   the present choice (end of Section 9.7). Models that are only roughly right: single worlds if the
   errors hang together a little, and common tables for long-term power and the overseer (end of
-  Section 9.8). Allowances and default plans: when exactly one behaviour follows the complete rule,
-  lotteries of several robots, robots with different models, a continuum (end of Section 9.9).
+  Section 9.8). Allowances and default plans: when exactly one behaviour follows the complete rule
+  of a team, a continuum (end of Section 9.9).
 * The belief is a function of the state. That it follows Bayes' rule is not demanded in Lean, except
   in the plays of Section 9.6.
 * Definitions that carry meaning (`notes/readings.md`, Section 5, says of the main ones what each
@@ -1988,5 +2043,6 @@ have different models; the same on a continuum of states.
   accounts of several robots (`Team.share`, `.Thrifty`, `.Covered`, `.payEach`, `.spendEach`), what
   a robot with accounts will really do (`OpenHier.realV`, `.realP`, `.realL`, `.KeepsLot`,
   `.personLoss`, `HierProposal.realPrevent`, `.orderLoss`, `.lotCost`), what can come out of a
-  lottery (`OpenHier.dearest`, `.beyond`) and the complete rule (`OpenHier.Plans`,
-  `HierProposal.realWish`, `.PlansAhead`, `OpenHier.Foresees`).
+  lottery (`OpenHier.dearest`, `.beyond`), the complete rule (`OpenHier.Plans`,
+  `HierProposal.realWish`, `.PlansAhead`, `OpenHier.Foresees`), and the same for several robots
+  (`Constrained.lotCharge`, `Team.Affords`, `.Plans`, `.ownWish`, `.PlansAhead`, `.lotBy`).

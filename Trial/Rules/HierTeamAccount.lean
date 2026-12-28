@@ -27,6 +27,9 @@ doing `x` in place of its arranged part, whatever the others do (`share`).
 
 So the designer of a fleet divides the risk that the fleet may take.  A new robot gets its allowance
 from the others or raises the total.
+
+Robots that pay for their lotteries, so that the promises hold for what they will really do:
+`Trial/Rules/HierTeamLottery.lean`, `Trial/Rules/HierTeamReal.lean`.
 -/
 
 namespace SafeAgents

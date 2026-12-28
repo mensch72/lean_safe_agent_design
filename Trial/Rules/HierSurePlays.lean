@@ -31,11 +31,79 @@ open HierProposal (meanAct)
 
 variable {H A Ar C ι J M : Type} {St : ι → Type}
 
+namespace Constrained
+
+variable {t : Finset A} {y p : A → ℝ}
+
+open Classical in
+/-- The cost of the dearest action that a lottery on a menu can choose, and 0 if none costs
+anything.
+
+* `A`: the actions (implicit)
+* `t`: the menu
+* `y`: what each action costs
+* `p`: the lottery
+
+The result is a number. -/
+noncomputable def dearestIn (t : Finset A) (y p : A → ℝ) : ℝ :=
+  max 0 (lmax (fun a => if p a = 0 then 0 else y a) t.toList)
+
+/-- An action that can come out costs at most as much as the dearest one, on any menu.
+
+* `A`, `t`, `y`, `p`: as in `dearestIn` (implicit)
+* `a`, `ha`, `hp`: an action of the menu that can come out
+
+The result is an inequality. -/
+theorem le_dearestIn {a : A} (ha : a ∈ t) (hp : p a ≠ 0) : y a ≤ dearestIn t y p := by
+  classical
+  have h1 := le_lmax (fun a => if p a = 0 then 0 else y a) (Finset.mem_toList.2 ha)
+  rw [ite_eq_right hp] at h1
+  exact h1.trans (le_max_right _ _)
+
+/-- On any menu the dearest action costs at most `c` if and only if this holds for each action that
+can come out.
+
+* `A`, `t`, `y`, `p`: as in `dearestIn` (implicit)
+* `hne`: the menu is not empty
+* `c`, `hc`: a bound that is not negative
+
+The result is an equivalence. -/
+theorem dearestIn_le_iff (hne : t.Nonempty) {c : ℝ} (hc : 0 ≤ c) :
+    dearestIn t y p ≤ c ↔ ∀ a ∈ t, p a ≠ 0 → y a ≤ c := by
+  classical
+  refine ⟨fun h a ha hp => (le_dearestIn ha hp).trans h, fun h => max_le hc
+    (lmax_le _ hne.toList_ne_nil fun a ha => ?_)⟩
+  show (if p a = 0 then 0 else y a) ≤ c
+  split_ifs with h1
+  · exact hc
+  · exact h a (Finset.mem_toList.1 ha) h1
+
+/-- On any menu the lotteries whose dearest action costs at most `c` form a closed set.
+
+* `A`, `t`, `y`: as in `dearestIn` (implicit)
+* `hne`: the menu is not empty
+* `c`, `hc`: a bound that is not negative
+
+The result is that the set is closed. -/
+theorem dearestIn_closed (hne : t.Nonempty) {c : ℝ} (hc : 0 ≤ c) :
+    IsClosed {p | p ∈ lawsOn t.toList ∧ dearestIn t y p ≤ c} := by
+  have e : {p | p ∈ lawsOn t.toList ∧ dearestIn t y p ≤ c} =
+      lawsOn t.toList ∩ ⋂ a ∈ {a | a ∈ t ∧ ¬ y a ≤ c}, {p : A → ℝ | p a = 0} := by
+    ext p
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter, dearestIn_le_iff hne hc,
+      and_imp]
+    exact and_congr_right fun _ => ⟨fun h a ha h1 => by_contra fun h2 => h1 (h a ha h2),
+      fun h a ha h1 => by_contra fun h2 => h1 (h a ha h2)⟩
+  rw [e]
+  exact (isCompact_lawsOn _).isClosed.inter (isClosed_biInter fun a _ =>
+    isClosed_eq (continuous_apply a) continuous_const)
+
+end Constrained
+
 namespace OpenHier
 
 variable (N : OpenHier H A Ar ι St)
 
-open Classical in
 /-- **The cost of the dearest action that can come out of a lottery**, and 0 if none costs anything.
 
 * `H`, `A`, `Ar`, `ι`, `St`: the players, their actions, the robot's actions, the names of the
@@ -47,7 +115,7 @@ open Classical in
 
 The result is a number. -/
 noncomputable def dearest (y : Sit ι St → Ar → ℝ) (s : Sit ι St) (p : Ar → ℝ) : ℝ :=
-  max 0 (lmax (fun a => if p a = 0 then 0 else y s a) (N.base.menuAt s).toList)
+  dearestIn (N.base.menuAt s) (y s) p
 
 /-- **By how much an action costs more than the one of the default plan.**
 
@@ -74,11 +142,7 @@ variable {N} {y : Sit ι St → Ar → ℝ} {d : Sit ι St → Ar} {s : Sit ι S
 
 The result is an inequality. -/
 theorem le_dearest {a : Ar} (ha : a ∈ N.base.menuAt s) (hp : p a ≠ 0) : y s a ≤ N.dearest y s p :=
-  by
-  classical
-  have h1 := le_lmax (fun a => if p a = 0 then 0 else y s a) (Finset.mem_toList.2 ha)
-  rw [ite_eq_right hp] at h1
-  exact h1.trans (le_max_right _ _)
+  le_dearestIn ha hp
 
 /-- The dearest action costs at most `c` if and only if this holds for each action that can come
 out.
@@ -91,14 +155,8 @@ out.
 
 The result is an equivalence. -/
 theorem dearest_le_iff (hne : (N.base.menuAt s).Nonempty) {c : ℝ} (hc : 0 ≤ c) :
-    N.dearest y s p ≤ c ↔ ∀ a ∈ N.base.menuAt s, p a ≠ 0 → y s a ≤ c := by
-  classical
-  refine ⟨fun h a ha hp => (le_dearest ha hp).trans h, fun h => max_le hc
-    (lmax_le _ hne.toList_ne_nil fun a ha => ?_)⟩
-  show (if p a = 0 then 0 else y s a) ≤ c
-  split_ifs with h1
-  · exact hc
-  · exact h a (Finset.mem_toList.1 ha) h1
+    N.dearest y s p ≤ c ↔ ∀ a ∈ N.base.menuAt s, p a ≠ 0 → y s a ≤ c :=
+  dearestIn_le_iff hne hc
 
 /-- The lotteries whose dearest action costs at most `c` form a closed set.
 
@@ -112,17 +170,8 @@ theorem dearest_le_iff (hne : (N.base.menuAt s).Nonempty) {c : ℝ} (hc : 0 ≤ 
 
 The result is that the set is closed. -/
 theorem dearest_closed (hne : (N.base.menuAt s).Nonempty) {c : ℝ} (hc : 0 ≤ c) :
-    IsClosed {p | p ∈ lawsOn (N.base.menuAt s).toList ∧ N.dearest y s p ≤ c} := by
-  have e : {p | p ∈ lawsOn (N.base.menuAt s).toList ∧ N.dearest y s p ≤ c} =
-      lawsOn (N.base.menuAt s).toList ∩
-        ⋂ a ∈ {a | a ∈ N.base.menuAt s ∧ ¬ y s a ≤ c}, {p : Ar → ℝ | p a = 0} := by
-    ext p
-    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter, dearest_le_iff hne hc, and_imp]
-    exact and_congr_right fun _ => ⟨fun h a ha h1 => by_contra fun h2 => h1 (h a ha h2),
-      fun h a ha h1 => by_contra fun h2 => h1 (h a ha h2)⟩
-  rw [e]
-  exact (isCompact_lawsOn _).isClosed.inter (isClosed_biInter fun a _ =>
-    isClosed_eq (continuous_apply a) continuous_const)
+    IsClosed {p | p ∈ lawsOn (N.base.menuAt s).toList ∧ N.dearest y s p ≤ c} :=
+  dearestIn_closed hne hc
 
 /-- A lottery that takes the action of the plan for sure costs nothing if that action does.
 

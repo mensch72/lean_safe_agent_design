@@ -20,7 +20,8 @@ open.
   `(1 - 2 ^ (1 - ζ)) / 2`.
 
 So for `ζ > 1` limits on power need accounts of lotteries (`Trial/Rules/HierLottery.lean`). For
-`ζ ≤ 1` accounts of actions are enough (`OpenHier.personLoss_le_mean`).
+`ζ ≤ 1` accounts of actions are enough (`OpenHier.personLoss_le_mean`). A robot that cannot afford
+the toss may have two best lotteries here: `Doors.two_best` in `Trial/Rules/HierOneBest.lean`.
 -/
 
 namespace SafeAgents

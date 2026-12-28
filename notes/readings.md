@@ -1511,7 +1511,8 @@ the rise of `M` is counted at the robot’s moves, not at hand-overs.)
   hard limit the degree of responsibility is bounded in every single play
   (`OpenHier.Covered.degree_le`), also for several robots with one allowance each
   (`Team.Covered.degree_le`). A robot that pays for its lotteries and plans what it spends keeps
-  all this for what it will really do (`HierProposal.PlansAhead.promise`, `.degree_le`);
+  all this for what it will really do (`HierProposal.PlansAhead.promise`, `.degree_le`), and so do
+  several robots of this kind together (`Team.Affords.promise`, `.degree_le`);
   `notes/proposed-rule.md`, Section 9.9. A smaller number than
   `αU + log N` does, too, and the least one is known (`isBudget_iff_forall`, `Vase.least_in_plays`).
   With constant strengths a bound for each play cannot hold for sure, as every action keeps a

@@ -236,6 +236,40 @@ noncomputable def lotCost [Fintype H] (D : HierProposal H A Ar B Γ Θ ι St) (d
   | .inr .harm => fun s p =>
     meanAct (D.hier.base.menuAt s) p (D.hier.excess (.last D.harmEnd) d s)
 
+/-- What a lottery costs depends continuously on it.
+
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, their actions, the robot's actions, the
+  parts of a proposal (tasks of an overseer, present goals, types of the principal), the names of
+  the models, the states of each model (implicit)
+* `D`: the data (implicit)
+* `d`: the default plan (implicit)
+* `[Fintype H]`: finitely many players
+* `hS`: its laws are laws of chances
+* `j`: a person or a limit
+* `s`, `hs`: a situation in which the robot moves
+
+The result is that the cost is continuous. -/
+theorem lotCost_cont [Fintype H] (hS : D.hier.Sound) (j : H ⊕ Limit) {s : Sit ι St}
+    (hs : D.hier.Moves s) : Continuous (D.lotCost d j s) := by
+  have hm : ∀ f : Ar → ℝ, Continuous fun p : Ar → ℝ => meanAct (D.hier.base.menuAt s) p f :=
+    fun f => continuous_finsetSum _ fun a _ => (continuous_apply a).mul continuous_const
+  match j with
+  | .inl h =>
+    refine continuous_const.max (continuous_const.sub (Continuous.div_const ?_ _))
+    match s, hs with
+    | [], hs => exact absurd hs.2 (by simp [atEdge])
+    | ix :: up, hs =>
+      refine continuous_const.add (continuous_finsetSum _ fun y _ => Continuous.mul
+        (continuous_const.mul ((Real.continuous_rpow_const hS.zeta.le).comp ?_)) continuous_const)
+      exact continuous_finsetSum _ fun a _ => (continuous_apply a).mul continuous_const
+  | .inr .power => exact hm _
+  | .inr .steer =>
+    have h1 : ∀ c, Continuous fun p => D.orderLoss d c s p := fun c =>
+      continuous_const.max (continuous_const.sub
+        (continuous_lminmax (l := D.ordersAt s) fun x _ => hm _).2)
+    exact continuous_const.max (continuous_lminmax (l := D.cells) fun c _ => h1 c).2
+  | .inr .harm => exact hm _
+
 /-- **The costs are sound**: what the robot can afford forms a closed set, no cost is negative, and
 the plan costs nothing.
 
@@ -254,27 +288,7 @@ The result says that the costs are sound. -/
 theorem lotCosts [Fintype H] (hD : D.Ok) (hS : D.hier.Sound) (hO : D.OrdersOk)
     (hd : ∀ s, D.hier.Moves s → d s ∈ D.hier.base.menuAt s) :
     D.hier.LotCosts d (D.lotCost d) where
-  closed j s hs c _ := by
-    refine closed_of_cont ?_ c
-    have hm : ∀ f : Ar → ℝ, Continuous fun p : Ar → ℝ => meanAct (D.hier.base.menuAt s) p f :=
-      fun f => continuous_finsetSum _ fun a _ => (continuous_apply a).mul continuous_const
-    match j with
-    | .inl h =>
-      refine (continuous_const.max (continuous_const.sub (Continuous.div_const ?_ _))).continuousOn
-      match s, hs with
-      | [], hs => exact absurd hs.2 (by simp [atEdge])
-      | ix :: up, hs =>
-        refine continuous_const.add (continuous_finsetSum _ fun y _ => Continuous.mul
-          (continuous_const.mul ((Real.continuous_rpow_const hS.zeta.le).comp ?_)) continuous_const)
-        exact continuous_finsetSum _ fun a _ => (continuous_apply a).mul continuous_const
-    | .inr .power => exact (hm _).continuousOn
-    | .inr .steer =>
-      have h1 : ∀ c, Continuous fun p => D.orderLoss d c s p := fun c =>
-        continuous_const.max (continuous_const.sub
-          (continuous_lminmax (l := D.ordersAt s) fun x _ => hm _).2)
-      exact (continuous_const.max
-        (continuous_lminmax (l := D.cells) fun c _ => h1 c).2).continuousOn
-    | .inr .harm => exact (hm _).continuousOn
+  closed j _ hs c _ := closed_of_cont (lotCost_cont hS j hs).continuousOn c
   nonneg j s hs p hp := by
     match j with
     | .inl h => exact le_max_left _ _

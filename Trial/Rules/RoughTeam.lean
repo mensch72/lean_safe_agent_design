@@ -25,6 +25,9 @@ the limits promise depends on whose tables they respect:
 * If each robot respects its own table only, the bound has errors that grow with the square of the
   number of steps (`Team.harm_own_tables`). They can really grow like this, and no strength of the
   limits prevents it: `Pile.own_tables_fail` in `Trial/Rules/RoughTables.lean`.
+
+Robots with accounts and a common table: `Team.Affords.harm_world` in
+`Trial/Rules/RoughAccount.lean`.
 -/
 
 namespace SafeAgents
