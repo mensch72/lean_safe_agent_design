@@ -3,19 +3,19 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 673 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 1013 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 1018 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 56 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 313: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 315: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 101: compares two metrics, two layers, or a notion of this project with one from the literature
   * **verdicts**, 173: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 120: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
-  * **example**, 120: worked numbers, or a test that a definition can be computed
-  * **tools**, 184: lemmas and constructions that other files use
+  * **example**, 121: worked numbers, or a test that a definition can be computed
+  * **tools**, 186: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
 ## Topics
@@ -48,7 +48,7 @@ The modules stand under 56 topics. The mark in front of a module:
 | **Rules of the robot** | | | | |
 | [Families of rules, from axioms](#families-of-rules-from-axioms) | Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability? | 1 | 17 | 16 |
 | [What long-term power is compared with](#what-long-term-power-is-compared-with) | A decline from which level: the present one, the one at the start, the greatest that some action leaves? |  | 16 | 37 |
-| [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 38 |
+| [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 43 |
 | [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 47 |
 | [A principal whose wishes are uncertain](#a-principal-whose-wishes-are-uncertain) | The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do? |  |  | 6 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
@@ -1138,7 +1138,7 @@ Help one principal softly, keep long-term power and steerability, avoid responsi
 * [`Constrained.Proposal.canPrevent_isGreatest`](Trial/Rules/OverseerPlansRound.lean#L258): The overseer's capability is the greatest chance to prevent the cell, over all strategies that the overseer can follow.
 * [`Constrained.Proposal.Held.play_tail`](Trial/Rules/VersionsTail.lean#L356): One play: if at every state some action keeps everything, the chance that the losses of `k` choices, as the rule reads them, add up to at least `k (α U + log N) + t` is at most `e^(−t)`.
 * [`Constrained.bestGoal_isGreatest`](Trial/Rules/VersionsBestChance.lean#L305): The best chance is the greatest chance over all strategies of the person, for a given policy of the robot.
-* **Read first**: `Proposal` (the rule), `ProposalExists`, `ProposalBounds`. `ProposalHarm`, `ProposalKnown`, `ProposalWorst` and `Proposal…Degree` treat the six readings of the contribution to harm; `ProposalExample…` is one worked example. `VersionsTail…`: how likely one play loses much more than the mean; `VersionsBestChance`: the principal's best chance in the place of the forecast.
+* **Read first**: `Proposal` (the rule), `ProposalExists`, `ProposalBounds`. `ProposalHarm`, `ProposalKnown`, `ProposalWorst` and `Proposal…Degree` treat the six readings of the contribution to harm; `ProposalExample…` is one worked example. `VersionsTail…`: how likely one play loses much more than the mean; `VersionsBestChance`: the principal's best chance in the place of the forecast. `WideProposal…`: the rule for models whose states fill a continuum.
 * Notes: [`proposed-rule`](notes/proposed-rule.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -1178,6 +1178,8 @@ Help one principal softly, keep long-term power and steerability, avoid responsi
 | version | [`Rules/VersionsTail`](Trial/Rules/VersionsTail.lean) | How likely the losses of one play exceed the average bound (how likely one play's losses exceed the average bound; in rounds) |
 | version | [`Rules/VersionsTailHappens`](Trial/Rules/VersionsTailHappens.lean) | What the rule reads and what happens in one play (VersionsTail for what happens, not for what the rule reads: false as stated, holds with a further term) |
 | version | [`Rules/VersionsTailHier`](Trial/Rules/VersionsTailHier.lean) | How likely the losses of one play exceed the average bound, on a hierarchy of models (VersionsTail on hierarchies) |
+| version | [`Rules/WideProposal`](Trial/Rules/WideProposal.lean) | The rule that assists within limits, on a continuum of states (the rule that assists within limits, for a model whose states fill a continuum: exactly one behaviour, the limit of those on ever finer grids) |
+| version | [`Rules/WideProposalPlay`](Trial/Rules/WideProposalPlay.lean) | What the rule with limits can cost over a whole play, on a continuum of states (what the limits can cost over a whole play on a continuum; the chance of harm) |
 | link | [`Rules/OverseerPlansRound`](Trial/Rules/OverseerPlansRound.lean) | The overseer's capability is the best of all its plans, in rounds (OverseerPlans in rounds) |
 | link | [`Rules/ProposalDegree`](Trial/Rules/ProposalDegree.lean) | The sum of the contributions to harm is a degree of responsibility (with the library `Responsibility/`, variants 1 to 4) |
 | link | [`Rules/ProposalOneChoice`](Trial/Rules/ProposalOneChoice.lean) | A contribution to harm, given the later choices, is the degree of a single decision (with the library `Responsibility/`, variants 1 to 4) |
@@ -1199,8 +1201,11 @@ Help one principal softly, keep long-term power and steerability, avoid responsi
 | example | [`Rules/VersionsHintExample`](Trial/Rules/VersionsHintExample.lean) | A cup of tea: a hint, the mean and the best guess (the mean over the belief and the most likely type) |
 | example | [`Rules/VersionsSeenExample`](Trial/Rules/VersionsSeenExample.lean) | An example: the risk grows from 0 to 1 if people see the action (the risk grows from 0 to 1) |
 | example | [`Rules/VersionsStoppedExample`](Trial/Rules/VersionsStoppedExample.lean) | Two examples: stopping the robot is not enough, or not needed (the two are not the same) |
+| example | [`Rules/WideProposalExample`](Trial/Rules/WideProposalExample.lean) | An example of the rule with limits on a continuum: a crate and a nesting ground (a crate slides to a shore with a nesting ground; the rule in closed form) |
 | tools | [`Rules/ProposalRange`](Trial/Rules/ProposalRange.lean) | The ranges of the quantities of the proposed rule |
 | tools | [`Rules/VersionsGame`](Trial/Rules/VersionsGame.lean) | A small game in which one side draws lots that the other side does not see (the value of a finite zero-sum game; for VersionsHidden) |
+| tools | [`Rules/WideRule`](Trial/Rules/WideRule.lean) | Soft rules that read finitely many numbers, on a continuum of states (soft rules on a continuum that read finitely many means over the next state; for WideProposal) |
+| tools | [`Rules/WideRuleLimit`](Trial/Rules/WideRuleLimit.lean) | Soft rules that read finitely many numbers: the limit of ever finer grids (the same rules on ever finer grids; for WideProposal) |
 
 ### Several harms, several principals, several overseers
 

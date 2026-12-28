@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 09:01 UTC)
+## Resume here (28 December 2026, 09:05 UTC)
 
 - **State.** `main` is at merge batch 130 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,25 +16,32 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the paper and the generated files for batch 130, then "Next". Since 27 December,
-  20:12 UTC, the session that had made the merge of 19 December goes on, on a machine and an account
-  of its own and without agents. It works in one checkout, makes one gate per batch there, and
-  pushes to `main` only. The merge batches 1 to 130 are on `main`; the generated files are at batch
-  129. Files that have not passed the gate yet are kept in the private folder
-  `drafts/merge-tools/b<batch>/`. The paper draft (private folder `drafts/paper-power/`, 140 pages)
-  is in step with `main` up to batch 129. The short document on one candidate metric, which the user
-  asked for in December, is up to date with batch 125 (4 pages, private folder
-  `drafts/power-variant/`; the user has the version of batch 124, sent on 28 December, 04:27 UTC).
-  The weekly limit of this account stood at 44 % at 08:54 UTC, 28 December, and is reset on 1
-  January, 10:00 UTC. The user, 27 December: "do it economically! keep pushing regularly, and stop
-  when reaching 95% of the weekly usage limit.", "before the 95% limit, only stop when you have a
-  blocker that only i can resolve and nothing else can be done instead." (ruling 124), and "when a
-  5-hour limit lifts, always resume automatically (set a trigger!)" (ruling 125).
-- **Next, in this order.** (1) The paper draft and the generated files for batch 130. (2) Perhaps
-  the bound of batch 124 without its second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate.
-  (3) Open points of the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section
-  18, `notes/proposed-rule.md` Section 10; further marks "by hand" in Lean headers and in the notes
-  on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session
+- **Running**: batch 131 (see "Next"). Since 27 December, 20:12 UTC, the session that had made the
+  merge of 19 December goes on, on a machine and an account of its own and without agents. It works
+  in one checkout, makes one gate per batch there, and pushes to `main` only. The merge batches 1 to
+  130 are on `main`; so are the generated files. Files that have not passed the gate yet are kept in
+  the private folder `drafts/merge-tools/b<batch>/`. The paper draft (private folder
+  `drafts/paper-power/`, 141 pages) is in step with `main` up to batch 130. The short document on
+  one candidate metric, which the user asked for in December, is up to date with batch 125 (4 pages,
+  private folder `drafts/power-variant/`; the user has the version of batch 124, sent on 28
+  December, 04:27 UTC). The weekly limit of this account stood at 44 % at 08:54 UTC, 28 December,
+  and is reset on 1 January, 10:00 UTC. The user, 27 December: "do it economically! keep pushing
+  regularly, and stop when reaching 95% of the weekly usage limit.", "before the 95% limit, only
+  stop when you have a blocker that only i can resolve and nothing else can be done instead."
+  (ruling 124), and "when a 5-hour limit lifts, always resume automatically (set a trigger!)"
+  (ruling 125).
+- **Next, in this order.** (1) Batch 131: the rule that assists within limits on a continuum of
+  states with **the own present levels** as references, `r = L(s)` and `m = M(s)`, which is the
+  formula the user gave (`notes/proposed-rule.md`, Section 2). Wanted: a measurable behaviour that
+  follows the rule, exactly one with the greatest `L(s)` and then the least `M(s)` in every state,
+  and bounds on the fall of `L` and the rise of `M` over a whole play. Then a short document (3 to 4
+  pages, private) on this rule for hierarchies of models, as an answer to the user's questions of 28
+  December about robots that "softly assist while not disempowering and not becoming less steerable"
+  and "not becoming responsible for some particular outcome". (2) Perhaps the bound of batch 124
+  without its second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. (3) Open points of the
+  notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
+  `notes/proposed-rule.md` Section 10; further marks "by hand" in Lean headers and in the notes on
+  power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session
   looks for the next useful work itself (ruling 124). After each two or three batches the generated
   files (`tools/browser/build.py`, `tools/map/map.py`). The private reference page for the user
   ("What the definitions say", state of batch 88) belongs to another account and cannot be reached
