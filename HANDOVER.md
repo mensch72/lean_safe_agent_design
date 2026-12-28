@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 11:37 UTC)
+## Resume here (28 December 2026, 11:43 UTC)
 
 - **State.** `main` is at merge batch 132 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,14 +16,15 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: nothing in Lean. Batch 132 (several robots) is in the library; its passage in the
-  paper draft, the generated files (browser, map) and the short document on the rule within limits
-  come next.
-- **Next, in this order.** (1) After batch 132: the passage on several robots in the paper draft and
-  the short document on the rule within limits (`drafts/assist-rule/`), the generated files. Then
-  the example with three levels (`notes/example-ramp.md`), whose two robots so far follow the rule
-  on long-term power only: with limits on harm and on the overseer, once with a right forecast of
-  each other, once with an arrangement. (2) Batch 133: **population ethics**. A second session wrote
+- **Running**: nothing in Lean. Batch 132 (several robots) is in the library, in the generated files
+  (browser, map) and in the paper draft (new Section 14.7 "Several robots", claims X140 to X149; the
+  index of the formal statements now also names what batches 114 to 131 added). Next: the short
+  document on the rule within limits, and the example with three levels.
+- **Next, in this order.** (1) A paragraph on several robots in the short document on the rule
+  within limits (`drafts/assist-rule/`). Then the example with three levels
+  (`notes/example-ramp.md`), whose two robots so far follow the rule on long-term power only: with
+  limits on harm and on the overseer, once with a right forecast of each other, once with an
+  arrangement. (2) Batch 133: **population ethics**. A second session wrote
   `notes/population-axioms.md` on 28 December after a question of the user (are all relevant axioms
   of the literature here, and do they help with the question who counts when people are born or
   die?); its message at the top of this file was read and removed on 28 December, 10:25 UTC. Not yet

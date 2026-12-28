@@ -3,19 +3,19 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 673 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 1026 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 1034 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 56 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 317: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
-  * **link**, 101: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 173: which axioms a given metric or rule meets, without a characterisation
+  * **version**, 320: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **link**, 102: compares two metrics, two layers, or a notion of this project with one from the literature
+  * **verdicts**, 174: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 120: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
-  * **example**, 121: worked numbers, or a test that a definition can be computed
-  * **tools**, 192: lemmas and constructions that other files use
+  * **example**, 122: worked numbers, or a test that a definition can be computed
+  * **tools**, 194: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
 ## Topics
@@ -48,11 +48,11 @@ The modules stand under 56 topics. The mark in front of a module:
 | **Rules of the robot** | | | | |
 | [Families of rules, from axioms](#families-of-rules-from-axioms) | Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability? | 1 | 17 | 16 |
 | [What long-term power is compared with](#what-long-term-power-is-compared-with) | A decline from which level: the present one, the one at the start, the greatest that some action leaves? |  | 16 | 37 |
-| [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 50 |
+| [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 54 |
 | [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 47 |
 | [A principal whose wishes are uncertain](#a-principal-whose-wishes-are-uncertain) | The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do? |  |  | 6 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
-| [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 24 |
+| [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 28 |
 | [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 31 |
 | [Aspirations instead of maximisation](#aspirations-instead-of-maximisation) | Can a robot meet an aspiration, a set of acceptable values, without maximising anything? | 2 | 7 | 11 |
 | [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 10 | 29 |
@@ -1139,7 +1139,7 @@ Help one principal softly, keep long-term power and steerability, avoid responsi
 * [`Constrained.Proposal.canPrevent_isGreatest`](Trial/Rules/OverseerPlansRound.lean#L258): The overseer's capability is the greatest chance to prevent the cell, over all strategies that the overseer can follow.
 * [`Constrained.Proposal.Held.play_tail`](Trial/Rules/VersionsTail.lean#L356): One play: if at every state some action keeps everything, the chance that the losses of `k` choices, as the rule reads them, add up to at least `k (α U + log N) + t` is at most `e^(−t)`.
 * [`Constrained.bestGoal_isGreatest`](Trial/Rules/VersionsBestChance.lean#L305): The best chance is the greatest chance over all strategies of the person, for a given policy of the robot.
-* **Read first**: `Proposal` (the rule), `ProposalExists`, `ProposalBounds`. `ProposalHarm`, `ProposalKnown`, `ProposalWorst` and `Proposal…Degree` treat the six readings of the contribution to harm; `ProposalExample…` is one worked example. `VersionsTail…`: how likely one play loses much more than the mean; `VersionsBestChance`: the principal's best chance in the place of the forecast. `WideProposal…`: the rule for models whose states fill a continuum; `WideOwn…`: the same with the robot's own present levels as references.
+* **Read first**: `Proposal` (the rule), `ProposalExists`, `ProposalBounds`. `ProposalHarm`, `ProposalKnown`, `ProposalWorst` and `Proposal…Degree` treat the six readings of the contribution to harm; `ProposalExample…` is one worked example. `VersionsTail…`: how likely one play loses much more than the mean; `VersionsBestChance`: the principal's best chance in the place of the forecast. `WideProposal…`: the rule for models whose states fill a continuum; `WideOwn…`: the same with the robot's own present levels as references; `Team…`: several robots that choose at the same time (on a hierarchy `HierTeam…`, in the topic on hierarchies).
 * Notes: [`proposed-rule`](notes/proposed-rule.md).
 
 | | in the library, `SafeAgents/` | what it holds |
@@ -1188,6 +1188,7 @@ Help one principal softly, keep long-term power and steerability, avoid responsi
 | link | [`Rules/ProposalOneChoice`](Trial/Rules/ProposalOneChoice.lean) | A contribution to harm, given the later choices, is the degree of a single decision (with the library `Responsibility/`, variants 1 to 4) |
 | link | [`Rules/ProposalStrict`](Trial/Rules/ProposalStrict.lean) | Strict causation and the contributions to harm (with variant 0 of the library `Responsibility/`) |
 | link | [`Rules/ProposalTreeWF`](Trial/Rules/ProposalTreeWF.lean) | The tree of a play is well formed (so the theorems of `Responsibility/` on well-formed trees apply; no file uses it) |
+| verdicts | [`Rules/TeamExcuse`](Trial/Rules/TeamExcuse.lean) | Harm that no single robot can change excuses every robot (harm that no single robot can change excuses every robot, if each contribution is counted by a right forecast of the others) |
 | needed | [`Rules/ProposalExampleStrict`](Trial/Rules/ProposalExampleStrict.lean) | Tea or salad: a risk is not strict causation (the converse of `Proposal.sum_pos_of_strict` (ProposalStrict) fails) |
 | needed | [`Rules/ProposalExampleTwo`](Trial/Rules/ProposalExampleTwo.lean) | Tea or salad: the proposed formula has two solutions (with the robot's own levels as references the behaviour is not determined) |
 | needed | [`Rules/ProposalHarmLate`](Trial/Rules/ProposalHarmLate.lean) | Contributions to harm, given the robot's later choices: two claims on their sum fail (refutes two claims; both hold for the first reading (`Proposal.harmChance_eq_sum`)) |
@@ -1198,6 +1199,7 @@ Help one principal softly, keep long-term power and steerability, avoid responsi
 | example | [`Rules/ProposalExampleOwn`](Trial/Rules/ProposalExampleOwn.lean) | Tea or salad: the robot's own levels at the start |
 | example | [`Rules/ProposalExamplePick`](Trial/Rules/ProposalExamplePick.lean) | Tea or salad: which of the two solutions is picked |
 | example | [`Rules/ProposalExampleTable`](Trial/Rules/ProposalExampleTable.lean) | Tea or salad: the table of the example |
+| example | [`Rules/TeamExamples`](Trial/Rules/TeamExamples.lean) | Four examples: robots that choose once, at the same time (a door, two of three, a ramp, a corridor: where each way to count the contribution to harm fails) |
 | example | [`Rules/VersionsBestChanceExample`](Trial/Rules/VersionsBestChanceExample.lean) | A further option can lower the forecast, but not the best chance (where the forecast falls with a further option, and where it exceeds the best chance) |
 | example | [`Rules/VersionsCorridor`](Trial/Rules/VersionsCorridor.lean) | A corridor: with hidden lots the robot can promise 1/2, without them nothing (hidden lots: 1/2 against 1) |
 | example | [`Rules/VersionsHiddenHierCoin`](Trial/Rules/VersionsHiddenHierCoin.lean) | On a hierarchy: what hidden lots gain (a hidden lot halves the harm that can be promised; also: compares with the seen version) |
@@ -1206,6 +1208,8 @@ Help one principal softly, keep long-term power and steerability, avoid responsi
 | example | [`Rules/VersionsStoppedExample`](Trial/Rules/VersionsStoppedExample.lean) | Two examples: stopping the robot is not enough, or not needed (the two are not the same) |
 | example | [`Rules/WideProposalExample`](Trial/Rules/WideProposalExample.lean) | An example of the rule with limits on a continuum: a crate and a nesting ground (a crate slides to a shore with a nesting ground; the rule in closed form) |
 | tools | [`Rules/ProposalRange`](Trial/Rules/ProposalRange.lean) | The ranges of the quantities of the proposed rule |
+| tools | [`Rules/TeamHarm`](Trial/Rules/TeamHarm.lean) | Who contributed to harm: one joint choice of several robots (three ways to count the contribution to harm of robots that choose at the same time, and what each gives; for HierTeam) |
+| tools | [`Rules/TeamRule`](Trial/Rules/TeamRule.lean) | Several robots that choose at the same time (soft rules for several robots that choose at the same time: solutions exist, and one is picked in turns; for HierTeam) |
 | tools | [`Rules/VersionsGame`](Trial/Rules/VersionsGame.lean) | A small game in which one side draws lots that the other side does not see (the value of a finite zero-sum game; for VersionsHidden) |
 | tools | [`Rules/WideAlong`](Trial/Rules/WideAlong.lean) | Means over a whole play, for a measurable behaviour (means over a whole play on a continuum, for a behaviour that is only measurable; for WideOwnPlay) |
 | tools | [`Rules/WideOwn`](Trial/Rules/WideOwn.lean) | Soft rules that read the robot's own present levels, on a continuum of states (soft rules on a continuum that read the robot's own present levels: at most one behaviour is picked; for WideOwnProposal) |
@@ -1388,10 +1392,14 @@ The note's rule and the proposed rule on a hierarchy of models: does exactly one
 | version | [`Rules/HierPrincipals`](Trial/Rules/HierPrincipals.lean) | The proposed rule with several principals, on a hierarchy of models (in rounds: PrincipalsRule) |
 | version | [`Rules/HierPromise`](Trial/Rules/HierPromise.lean) | A promised level is kept on a hierarchy of models (in rounds: Promise and PromiseBest) |
 | version | [`Rules/HierSum`](Trial/Rules/HierSum.lean) | The avoidable part of the chance of harm, on a hierarchy of models (in rounds: `Proposal.harmChance_eq_sum`) |
+| version | [`Rules/HierTeam`](Trial/Rules/HierTeam.lean) | The rule that assists within limits, for several robots on a hierarchy of models (the rule that assists within limits, for several robots on a hierarchy: some behaviour follows it, and exactly one if they take turns) |
+| version | [`Rules/HierTeamArranged`](Trial/Rules/HierTeamArranged.lean) | Several robots with an arrangement: all limits hold at once (several robots with an arrangement: all limits hold at once, whatever each robot expects of the others) |
+| version | [`Rules/HierTeamPlay`](Trial/Rules/HierTeamPlay.lean) | What several robots that assist within limits do over a whole play (what several robots that assist within limits can lose over a whole play) |
 | version | [`Rules/VersionsHabit`](Trial/Rules/VersionsHabit.lean) | A soft rule applied again and again, from any habits (a rule applied again and again, from any habit; any rule of steps) |
 | version | [`Rules/VersionsHabitRules`](Trial/Rules/VersionsHabitRules.lean) | From the robot's habits to the policy that fits its own consequences (the same for the proposed rule and the rule of the note) |
 | version | [`Rules/VersionsPlans`](Trial/Rules/VersionsPlans.lean) | On a hierarchy: the note's rule if the robot chooses plans (the note's rule for a robot that chooses plans) |
 | version | [`Rules/VersionsPlansRepeat`](Trial/Rules/VersionsPlansRepeat.lean) | On a hierarchy: the robot may repeat an action for a number of moves (plans that repeat an action; also: plans of one move give back the former rule) |
+| link | [`Rules/HierTeamTurns`](Trial/Rules/HierTeamTurns.lean) | If the robots take turns, each follows the rule for one robot (if the robots take turns, the rule for several robots is the rule for one robot; all three ways to count harm agree) |
 | link | [`Rules/OverseerPlans`](Trial/Rules/OverseerPlans.lean) | The overseer's capability is the best of all its plans, on hierarchies of models (the overseer's capability is the best of all behaviours that may order at random) |
 | verdicts | [`Rules/FinestState`](Trial/Rules/FinestState.lean) | In a proper situation only the state of the finest model matters (only the state of the finest model matters in a proper situation; the soft rule is its own forecast) |
 | needed | [`Rules/HierExample`](Trial/Rules/HierExample.lean) | The robot's rules on a hierarchy of models: an example with two models (a variant of the note's rule has exactly three solutions here; also: the hypotheses can be met) |
@@ -2768,7 +2776,7 @@ Which known theorems on functional equations do the proofs use, and how do our f
 
 ## Same definition, two names
 
-98 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
+99 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
 
 | definition | the same as | why there are two |
 |---|---|---|
@@ -2781,6 +2789,7 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `Births.copies` (`Trial/Power/BirthsLevelForm`) | `Births.scaled` (`Trial/Power/BirthsMeansScale`), `Pool.scale` (`Trial/AxiomPool/AcrossHumans`) |  |
 | `BldgExample.always` (`SafeAgents/Levels/Hierarchy`) | `MisspecExample.aim` (`SafeAgents/Analyst/MisspecEx`), `AdversaryEx.sure` (`Trial/Power/AdversaryPlayers`), `SeveralEx.person` (`Trial/Analyst/SeveralEx`), `CIRL.Talked.always` (`Trial/CIRL/VersionsWishes`), `OpenOthers.Bound.same` (`Trial/Levels/VersionsLeast`), `Mind.CostTime.PutOff.rule` (`Trial/Mind/VersionsCostTimeEx`) | data of examples |
 | `BldgExample.chi` (`SafeAgents/Levels/Hierarchy`) | `RevisionExample.chi` (`SafeAgents/Levels/Revision`) | data of examples |
+| `Constrained.joint` (`Trial/Rules/TeamRule`) | `Others.apart` (`Trial/AxiomPool/OthersAtOnce`) | the same words for different types |
 | `CountObject.onSemiMarkov` (`SafeAgents/Power/CountSM`) | `IPObject.onRound` (`SafeAgents/Power/Axioms/OnRound`) | the same words for different types |
 | `EventGameForm.Succ` (`SafeAgents/Core/Fin`) | `SMInstT.Link` (`SafeAgents/Power/Axioms/SMInstTLinked`) | the same words for different types |
 | `EventGameForm.Timed` (`SafeAgents/Models/Domains/SemiMarkov`) | `KernelForm.Timed` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
