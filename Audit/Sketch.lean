@@ -728,6 +728,7 @@ import Trial.Rules.AppraisalPeople
 import Trial.Rules.AppraisalPossible
 import Trial.Rules.AppraisalRule
 import Trial.Rules.AppraisalVersions
+import Trial.Rules.BirthsCopies
 import Trial.Rules.ChainHier
 import Trial.Rules.ChainHierExample
 import Trial.Rules.ClosedSits
@@ -753,9 +754,11 @@ import Trial.Rules.EndlessRuleSwing
 import Trial.Rules.EndlessRuleThree
 import Trial.Rules.FinestState
 import Trial.Rules.HierAppraisal
+import Trial.Rules.HierBirths
 import Trial.Rules.HierDamage
 import Trial.Rules.HierExample
 import Trial.Rules.HierGroups
+import Trial.Rules.HierLack
 import Trial.Rules.HierPlayExample
 import Trial.Rules.HierPlus
 import Trial.Rules.HierPrincipals

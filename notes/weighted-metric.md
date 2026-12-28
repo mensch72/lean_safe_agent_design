@@ -640,6 +640,36 @@ and a factor, `x^r` for a shortfall and `−b |x|^r` for a surplus (`level_all_i
   of the level an action leads (`weigh_copies`). A soft rule with a level has to read more, for
   instance how many humans live now.
 
+*The robot's rule* (batch 122; `HierLack.lean`, `HierBirths.lean` and `BirthsCopies.lean` in
+`Trial/Rules/`). On a hierarchy of models, let any number take the place of the present lack of
+power `2^(−η P(u))`. It may read the situation `s` of the evaluation, too, and it may read the
+robot's behaviour from `u` on. Then exactly one behaviour of the robot follows the soft rule
+(`Lack.exactly_one`). So this holds for every way to count persons who are born or die, also if
+later robots count others than the robot now does, as with (C) (`births_exactly_one`), and with a
+critical level (`level_exactly_one`). If everybody counts, it is the note's rule
+(`everyone_follows`).
+
+What do the ways to count lead to? Let the robot have two actions: after one of them two persons
+live on for ever, after the other one the first of them is dead, or is not born, and the second one
+has the same power (`fate`). For all parameters:
+
+| who counts | a death | a birth | theorem |
+|---|---|---|---|
+| everybody (A) | less likely, if the person has power | more likely, if the person has power | `fate_everybody` |
+| who lives there (B) | more likely | less likely | `fate_there` |
+| (B) with a critical level | more likely exactly if the person has less power than the level | less likely exactly if so | `fate_level` |
+| the mean of those who live there | more likely exactly if the person has less power than the other one | less likely exactly if so | `fate_mean` |
+| who lives now (C) | less likely, if the person has power | equally likely | `fate_now` |
+
+*A soft rule for a level.* Let the weight of an action read the long-term lack `x` expected after
+it and the number `N` of humans who live now, be positive, and not increase with `x`. The odds of
+two actions stay the same under copies of all humans, and if the same lack is added after both,
+exactly if the weight is `2^(−β x / N^r)` with some `β ≥ 0`, up to a factor that depends on `N`
+(`weigh_level_iff`). None of these rules but the indifferent one also keeps the odds if humans are
+added who live now and whom the actions do not affect (`weigh_unaffected`): the more of them there
+are, the less decided the robot is. On a hierarchy exactly one behaviour follows the rule, and
+copies do not change it (`per_head_exactly_one`, `per_head_copies`).
+
 *If a metric may look at whole lives.* Now let the weight of a human depend on the whole set of
 situations in which it lives, past ones included, and on `s` and `u` (`BirthsWhole*.lean`). One more
 axiom is then used, *reach*: only what can still come about matters. It holds exactly if the weight
@@ -1236,8 +1266,10 @@ left all levels are too low, by at most 0.76 bits.
 * Births and deaths, beyond Section 6: at one moment and over time, lists of axioms leave exactly
   one version each, and over time they do so for every metric of one moment in which a common gain
   counts in full, and with a critical level for all exponents. The powers in the counterexamples are
-  given, not computed from goals. On a hierarchy every player counts in every situation and for the
-  same number of humans, so a group that grows or shrinks has to be split into several players.
+  given, not computed from goals. In the metric of Section 6 every player counts in every situation
+  of a hierarchy and for the same number of humans, so a group that grows or shrinks has to be split
+  into several players; `countedLow` of batch 122 takes numbers that depend on the situation, but
+  the lists of axioms are not proved for it.
 * What a person can reach while others act (Section 7.3): a robot that does not see what the other
   people do, with the least chance outside of the mean; whole plays of three sides or more;
   infinitely many options; plays that need not end.

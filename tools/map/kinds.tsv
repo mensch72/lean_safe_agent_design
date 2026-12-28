@@ -786,6 +786,7 @@ Trial/Rules/AppraisalPeople	link		what the worst and the best case say about wha
 Trial/Rules/AppraisalPossible	version		which axioms single out the mean, the worst and the best case as ways to look at the next move
 Trial/Rules/AppraisalRule	version		bounds whatever the humans do, and exactly one behaviour, for lists of damages
 Trial/Rules/AppraisalVersions	link		the mean, the worst and the best case; when the two ways of charging agree
+Trial/Rules/BirthsCopies	version		the soft rules that go with a critical level: per head of those who live now
 Trial/Rules/ChainHier	version		a hierarchy whose laws may read the place where a model was entered, by copies of the models
 Trial/Rules/ChainHierExample	example		a ride in a lift: with one model of the ride an ordinary hierarchy cannot say what comes next
 Trial/Rules/ClosedSits	tools		the metric and the soft rule on a set of situations that no hand-over and no move leaves, such as the proper ones
@@ -811,9 +812,11 @@ Trial/Rules/EndlessRuleSwing	needed		although exactly one policy is consistent i
 Trial/Rules/EndlessRuleThree	needed		the condition `β ≤ η` of EndlessRuleOne cannot be weakened
 Trial/Rules/FinestState	verdicts		only the state of the finest model matters in a proper situation; the soft rule is its own forecast
 Trial/Rules/HierAppraisal	version		in rounds: Appraisal, AppraisalHarms, AppraisalVersions and AppraisalRule; the numbers are those of the play in rounds
+Trial/Rules/HierBirths	version		the soft rule for every way to count persons who are born or die, and what it does to a robot that can bring about a death
 Trial/Rules/HierDamage	version		in rounds: DamageSeveral and DamageRule
 Trial/Rules/HierExample	needed		a variant of the note's rule has exactly three solutions here; also: the hypotheses can be met
 Trial/Rules/HierGroups	version		in rounds: OverseersGroup; "one at a time" is on the hierarchy only
+Trial/Rules/HierLack	version		the soft rule on a hierarchy with any present lack of power
 Trial/Rules/HierPlayExample	example		the hypotheses of `HierProposal.play_all` can be met
 Trial/Rules/HierPlus	version		in rounds: ProposalPlus and Overseers
 Trial/Rules/HierPrincipals	version		in rounds: PrincipalsRule
