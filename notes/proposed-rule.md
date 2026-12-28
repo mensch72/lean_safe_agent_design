@@ -2080,6 +2080,40 @@ about is a person and not a belt, the least harm as the reference makes the limi
 this person, and the plan "do nothing" does not. Both stand side by side here, and `mixed_le`
 everything between them.
 
+### 9.11 The loss of power: in bits or in hours
+
+File: `Trial/Rules/HierBits.lean` (batch 150), **[Lean]**.
+
+The term `b_L·(r − E[L(s')|s,a])⁺` charges an action for the *bits* of long-term power by which it
+falls below the reference. In a long play this charge can be very small, however much people lose
+for a short time. The level `L` is the logarithm of a sum over all later time. If most of this sum
+lies ahead in any case, what happens today changes its logarithm by a small part of a bit
+(`notes/weighted-metric.md`, Section 7.6).
+
+* *A limit in bits is then nearly no limit.* Let the numbers `E_a V_L` of all actions lie between
+  `W` and `W + s`. Then every action has the chance that it would have without this limit, up to a
+  factor `e^(±b_L s/(W η ln 2))`, whatever the reference is (`Present.bits_weak`).
+* *At the ramp* (`notes/example-ramp.md`). With six or more mornings to come, no joint action of the
+  two robots costs more than 0.0024 bits, not even the one that blocks the ramp
+  (`Ramp.Street.corner_bits`). Computed: 0.12 bits for one morning alone, 0.028, 0.0056 and 0.0013
+  for two, three and four mornings, and 0.00001 for seven.
+* *The same loss in hours.* It can be measured in units of the present lack of power, by
+  `(E_a V_L − r)⁺/u` with `u = 2^(−η P(s))` (`OpenHier.timeOver`). This is a time: for so long the
+  present lack would have to go on to add up to as much. What lies ahead in any case has no
+  influence on it. Let the robot have such a limit of the strength `b`, and let some action keep to
+  the reference. Then one choice costs people on average at most as much as `C/b` hours of their
+  present lack (`.timeOver_promise`); `C` is the budget of one choice (Section 6), and `b` is
+  counted per hour. At the ramp, blocking it costs between 2.6 and 2.9 hours of the present lack,
+  for any number of mornings, and leaving it empty costs 0.4 hours [computed].
+
+What this means for the other parts of the rule:
+
+* A limit on the *chance of a harm* keeps its strength in a long play, since a chance is not added
+  up with anything that comes later. So does the wish that the principal reaches a goal well enough.
+* The *accounts that compare with a plan* (Section 9.9) are kept in the units of `V_L`, a lack of
+  power times a time, and not in bits. They do not have the problem. An allowance for the bits of
+  `L` (`HelpsWithin`) has it.
+
 ## 10. Open points, and the definitions that carry meaning
 
 * The versions of `r`, `m` and `ρ` stand side by side and the strengths are parameters: nothing is

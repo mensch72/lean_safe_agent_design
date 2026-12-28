@@ -812,6 +812,7 @@ import Trial.Rules.HierBirths
 import Trial.Rules.HierBirthsCost
 import Trial.Rules.HierBirthsLevel
 import Trial.Rules.HierBirthsReal
+import Trial.Rules.HierBits
 import Trial.Rules.HierBudget
 import Trial.Rules.HierDamage
 import Trial.Rules.HierDoing

@@ -1,6 +1,31 @@
 import SafeAgents.Rules.HierOwn
 import Trial.Rules.TeamWeak
 
+/-!
+# The rule in units of the present lack, on whole hierarchies of models
+
+`Trial/Power/DecisionAhead.lean` characterises the rule `π(a) ∝ exp (−β c(a)/u)`, whose choices do
+not become careless when much lies ahead in any case. Here `c(a) = E_a V_L` is the lack of power
+that lies ahead after `a`, and `u = 2^(−η P(s))` is the present lack per unit of time. So `c(a)/u`
+is a time: for so long the present lack would have to go on to add up to as much. `P(s)` depends on
+what the robot does now, so the rule is an equation for the behaviour.
+
+* **`OpenHier.present_picked`**: if every play ends, at least one behaviour fits, and exactly one of
+  those that fit has in every situation the greatest `P(s)` among the choices that solve the
+  equation there with the same later choices.
+* **`OpenHier.present_order`**: of two solutions in a situation the one with more present power also
+  has the smaller mean of `c(a)`. `Present.mean_cost_anti`: a stronger soft choice has a lower mean
+  cost.
+* **`OpenHier.present_exactly_one`**: exactly one behaviour fits if `β K R < 4 m²` in every
+  situation. Here `m` is the least present lack, `K` says how strongly the present lack depends on
+  the lottery of the robot, and `R` how much the numbers `c(a)` differ. If what the robot does now
+  does not change what people can do now, `K = 0`.
+* **`Present.three_fit`**: with two actions there can be three solutions. A careless robot leaves
+  the person little power now, and then a later loss seems small.
+* `OpenHier.present_odds`: the odds of two actions read only the difference of the two numbers
+  `c(a)`, so what lies ahead in any case has no influence.
+-/
+
 namespace SafeAgents
 
 open Hierarchy Constrained Finset
@@ -154,30 +179,7 @@ theorem Solves.unique {x y : A → ℝ} (hx : Solves t c u b x) (hy : Solves t c
   rw [h7] at h6
   nlinarith [mul_lt_mul_of_pos_right h8 (sub_pos.2 hlt)]
 
-/-!
-# The rule in units of the present lack, on whole hierarchies of models
-
-`Trial/Power/DecisionAhead.lean` characterises the rule `π(a) ∝ exp (−β c(a)/u)`, whose choices do
-not become careless when much lies ahead in any case. Here `c(a) = E_a V_L` is the lack of power
-that lies ahead after `a`, and `u = 2^(−η P(s))` is the present lack per unit of time. So `c(a)/u`
-is a time: for so long the present lack would have to go on to add up to as much. `P(s)` depends on
-what the robot does now, so the rule is an equation for the behaviour.
-
-* **`OpenHier.present_picked`**: if every play ends, at least one behaviour fits, and exactly one of
-  those that fit has in every situation the greatest `P(s)` among the choices that solve the
-  equation there with the same later choices.
-* **`OpenHier.present_order`**: of two solutions in a situation the one with more present power also
-  has the smaller mean of `c(a)`. `Present.mean_cost_anti`: a stronger soft choice has a lower mean
-  cost.
-* **`OpenHier.present_exactly_one`**: exactly one behaviour fits if `β K R < 4 m²` in every
-  situation. Here `m` is the least present lack, `K` says how strongly the present lack depends on
-  the lottery of the robot, and `R` how much the numbers `c(a)` differ. If what the robot does now
-  does not change what people can do now, `K = 0`.
-* **`Present.three_fit`**: with two actions there can be three solutions. A careless robot leaves
-  the person little power now, and then a later loss seems small.
-* `OpenHier.present_odds`: the odds of two actions read only the difference of the two numbers
-  `c(a)`, so what lies ahead in any case has no influence.
--/
+/-! ### Three behaviours that fit -/
 
 /-- The present lack of a person who can do ten things if the robot stays out of the way and one
 thing if it stands in the way, for `ζ = 1` and `η = 8`, in units of the least lack: `(V/10)^(−8)`

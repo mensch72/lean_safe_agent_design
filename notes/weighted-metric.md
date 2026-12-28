@@ -1569,11 +1569,11 @@ on what the robot does now, so the rule is an equation for the behaviour. If eve
   three fits. A careless robot leaves the person little power now, and beside this large present
   lack a later loss seems small.
 
-**Limits.** Not all limits of the rule that assists within limits (`notes/proposed-rule.md`) escape
-the effect. A limit on the chance of a harm keeps its strength in a long play, since a chance is not
-added up with anything later. A limit on the loss of long-term power is in units of `L`, and it
-weakens like the soft rule: a loss that lasts only for a short time is a small part of a bit if much
-lies ahead.
+**Limits.** A limit on the chance of a harm keeps its strength in a long play, since a chance is not
+added up with anything later. A limit on the loss of long-term power in bits weakens like the soft
+rule: a loss that lasts only for a short time is a small part of a bit if much lies ahead
+(`Present.bits_weak`, `Trial/Rules/HierBits.lean` **[Lean]**; `notes/proposed-rule.md`, Section
+9.11, also for the same limit in units of the present lack).
 
 ## 8. What is open
 

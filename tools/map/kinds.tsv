@@ -870,6 +870,7 @@ Trial/Rules/HierBirths	version		the soft rule for every way to count persons who
 Trial/Rules/HierBirthsCost	example		a birth that costs somebody else power, under each way to count
 Trial/Rules/HierBirthsLevel	version		long-term power for what the robot will really do, with a critical level
 Trial/Rules/HierBirthsReal	version		long-term power for what the robot will really do, with births and any weights that are not negative
+Trial/Rules/HierBits	version		a limit on the loss of power in bits is weak if much lies ahead; the same limit in units of the present lack
 Trial/Rules/HierBudget	version		the bounds of HierPlay and HierWorstRule with this least number, and no smaller one works for whole plays
 Trial/Rules/HierDamage	version		in rounds: DamageSeveral and DamageRule
 Trial/Rules/HierDoing	version		doing and allowing: what a limit charges for if it compares with a default plan or with the least harm; savings and refunds

@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 23:22 UTC)
+## Resume here (28 December 2026, 23:29 UTC)
 
-- **State.** `main` is at merge batch 149 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 150 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,20 +16,19 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 150 is in work: what the effect of batch 148 means for the limit on the loss of
-  power in the rule that assists within limits. The paper draft (172 pages) is at batch 149, the
-  generated files (browser, MAP) at batch 148.
-- **Next, in this order.** (1) Batch 150: a limit on the loss of long-term power in bits hardly
-  notices a loss that lasts only for a short time if much lies ahead; a limit in units of the
-  present lack does (`notes/proposed-rule.md`, new section). (2) Open points of the notes:
-  `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md`
-  Section 10, `notes/population-axioms.md` Section 8; further marks "by hand" in Lean headers and in
-  the notes on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`); perhaps the bound of batch
-  124 without its second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. When this list is
-  done, the session looks for the next useful work itself (ruling 124). After each two or three
-  batches the generated files. The private reference page for the user ("What the definitions say",
-  state of batch 88) belongs to another account and cannot be reached from here; it needs no change,
-  because no definition behind a main theorem has changed since (compared on 27 December).
+- **Running**: the paper draft gets a paragraph on batch 150; the generated files (browser, MAP) are
+  being brought to batch 150. The paper draft (172 pages) is at batch 149.
+- **Next, in this order.** (1) Generated files and a paragraph of the paper draft for batch 150. (2)
+  Open points of the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
+  `notes/proposed-rule.md` Section 10, `notes/population-axioms.md` Section 8; the rule in units of
+  the present lack on endless plays, on a continuum and with rough models; further marks "by hand"
+  in Lean headers and in the notes on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`);
+  perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln 2`, which does not fall with
+  the rate. When this list is done, the session looks for the next useful work itself (ruling 124).
+  After each two or three batches the generated files. The private reference page for the user
+  ("What the definitions say", state of batch 88) belongs to another account and cannot be reached
+  from here; it needs no change, because no definition behind a main theorem has changed since
+  (compared on 27 December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -66,7 +65,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 149 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 150 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -1117,30 +1116,45 @@ step, is in `HISTORY.md`.
 - **Merge batch 148 (28 December, GATE-OK at 23:08 UTC): what lies ahead in any case makes the soft
   choice careless.** The soft rule of the published note compares ratios of the numbers `E_a V_L`.
   If an action matters only for today, the lack of power that lies ahead in any case is a common
-  summand of these numbers, and it brings the ratios close to 1. * `Trial/Power/DecisionAhead.lean`:
-  bounds and the limit for the power law and for the metric's soft rule (`powerLaw_near`,
-  `powerLaw_ahead`, `softRule_near`); a rule in units of the present lack, and that it is the only
-  soft rule that neither another unit nor a common later cost changes (`presentRule`,
-  `presentForm_iff`). `uniformForm_iff` says that a rule on costs alone cannot have both properties,
-  except the uniform one. * `Trial/Power/RampAhead.lean`: at the ramp the chance of each of the four
-  joint actions of the robots tends to 1/4 with the number of mornings to come
-  (`Street.careless_in_the_end`), also of the one that blocks the ramp; from six later mornings on
-  it is between 0.24 and 0.26 (`Street.corner_careless`), for one morning alone 0.066. * Notes:
-  `weighted-metric.md` Section 7.6 (with the versions side by side), `phase-b-decision-rules.md`
-  Section 7, `example-ramp.md` Section 8. No version is chosen (ruling 46). Open: how many
-  behaviours fit the rule in units of the present lack, if this lack is read from the metric itself.
+  summand of these numbers, and it brings the ratios close to 1.
+  * `Trial/Power/DecisionAhead.lean`: bounds and the limit for the power law and for the metric's
+    soft rule (`powerLaw_near`, `powerLaw_ahead`, `softRule_near`); a rule in units of the present
+    lack, and that it is the only soft rule that neither another unit nor a common later cost
+    changes (`presentRule`, `presentForm_iff`). `uniformForm_iff` says that a rule on costs alone
+    cannot have both properties, except the uniform one.
+  * `Trial/Power/RampAhead.lean`: at the ramp the chance of each of the four joint actions of the
+    robots tends to 1/4 with the number of mornings to come (`Street.careless_in_the_end`), also of
+    the one that blocks the ramp; from six later mornings on it is between 0.24 and 0.26
+    (`Street.corner_careless`), for one morning alone 0.066.
+  * Notes: `weighted-metric.md` Section 7.6 (with the versions side by side),
+    `phase-b-decision-rules.md` Section 7, `example-ramp.md` Section 8. No version is chosen (ruling
+    46). Open: how many behaviours fit the rule in units of the present lack, if this lack is read
+    from the metric itself.
 - **Merge batch 149 (28 December, GATE-OK at 23:22 UTC): how many behaviours fit the rule in units
   of the present lack.** `Trial/Rules/HierPresent.lean` (new): the rule `π(a) ∝ e^(−β c(a)/u)` of
   batch 148 on whole hierarchies of models, with the lack ahead `c(a) = E_a V_L` and the present
   lack `u = 2^(−η P(s))` per unit of time, so that `β` is a rate. `P(s)` depends on the choice
-  itself. * At least one behaviour fits, and exactly one of them has in every situation the greatest
-  `P(s)` among the solutions there (`OpenHier.present_picked`). Of two solutions in a situation the
-  one with more present power has less lack ahead (`.present_order`). * Exactly one behaviour fits
-  at all if `β K R < 4 m²` in every situation (`.present_exactly_one`); three can fit
-  (`Present.three_fit`): a careless robot leaves people little power now, and then a later loss
-  seems small. * Note: `weighted-metric.md` Section 7.6; there also a remark on limits: a limit on
-  the chance of a harm keeps its strength in a long play, a limit on the loss of long-term power
-  does not.
+  itself.
+  * At least one behaviour fits, and exactly one of them has in every situation the greatest `P(s)`
+    among the solutions there (`OpenHier.present_picked`). Of two solutions in a situation the one
+    with more present power has less lack ahead (`.present_order`).
+  * Exactly one behaviour fits at all if `β K R < 4 m²` in every situation (`.present_exactly_one`);
+    three can fit (`Present.three_fit`): a careless robot leaves people little power now, and then a
+    later loss seems small.
+  * Note: `weighted-metric.md` Section 7.6; there also a remark on limits: a limit on the chance of
+    a harm keeps its strength in a long play, a limit on the loss of long-term power does not.
+- **Merge batch 150 (28 December, GATE-OK at 23:29 UTC): a limit on the loss of power, in bits or in
+  hours.** `Trial/Rules/HierBits.lean` (new), for the rule that assists within limits.
+  * If most of the lack of power lies ahead in any case, a limit in bits is nearly no limit,
+    whatever its reference is (`Present.bits_weak`). At the ramp no joint action costs more than
+    0.0024 bits with six or more mornings to come, not even the one that blocks the ramp
+    (`Ramp.Street.corner_bits`).
+  * The same loss in units of the present lack of power is a time (`OpenHier.timeOver`), and one
+    choice costs people on average at most `C/b` units of time (`.timeOver_promise`). At the ramp
+    blocking it costs 2.6 to 2.9 hours for any number of mornings [computed].
+  * Limits on the chance of a harm and accounts that compare with a plan do not have the problem.
+  * Note: `proposed-rule.md` Section 9.11. The header of `Trial/Rules/HierPresent.lean` now stands
+    at the top of the file.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 
