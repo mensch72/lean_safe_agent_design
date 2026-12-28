@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 03:23 UTC)
+## Resume here (28 December 2026, 03:29 UTC)
 
 - **State.** `main` is at merge batch 122 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,12 +16,11 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the generated files, then the paper and the short document for batch 122, then batch
-  123, long-term power if events come at random at a finite rate (see "Next"). Since 27 December,
-  20:12 UTC, the session that had made the merge of 19 December goes on, on a machine and an account
-  of its own and without agents. It works in one checkout, makes one gate per batch there, and
-  pushes to `main` only. The merge batches 1 to 122 are on `main`; the generated files are at batch
-  119. Files that have not passed the gate yet are kept in the private folder
+- **Running**: batch 123, long-term power if events come at random at a finite rate (see "Next").
+  Since 27 December, 20:12 UTC, the session that had made the merge of 19 December goes on, on a
+  machine and an account of its own and without agents. It works in one checkout, makes one gate per
+  batch there, and pushes to `main` only. The merge batches 1 to 122 are on `main`; the generated
+  files are at batch 122. Files that have not passed the gate yet are kept in the private folder
   `drafts/merge-tools/b<batch>/`. The paper draft (private folder `drafts/paper-power/`, 136 pages)
   is in step with `main` up to batch 121. The short document on one candidate metric, which the user
   asked for in December, is up to date with batch 121 (4 pages, private folder

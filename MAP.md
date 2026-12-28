@@ -3,19 +3,19 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 673 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 978 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 988 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 56 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 304: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 311: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 93: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 168: which axioms a given metric or rule meets, without a characterisation
+  * **verdicts**, 169: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 120: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
-  * **example**, 115: worked numbers, or a test that a definition can be computed
-  * **tools**, 176: lemmas and constructions that other files use
+  * **example**, 116: worked numbers, or a test that a definition can be computed
+  * **tools**, 177: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
 ## Topics
@@ -32,7 +32,7 @@ The modules stand under 56 topics. The mark in front of a module:
 | [Models that are uncertain among several](#models-that-are-uncertain-among-several) | What is the metric if it is not known which of several models holds? |  |  | 9 |
 | [What a person can reach while others act, too](#what-a-person-can-reach-while-others-act-too) | Which chance of a goal counts if it also depends on what the other people and the robot do? |  | 3 | 11 |
 | [A model that is only roughly right](#a-model-that-is-only-roughly-right) | How far off are the metric and the robot's behaviour if the chances in the model are not quite right? |  |  | 26 |
-| [Births, deaths, and which human lives which life](#births-deaths-and-which-human-lives-which-life) | Who is counted if people are born or die, and does it matter which human lives which life? |  |  | 42 |
+| [Births, deaths, and which human lives which life](#births-deaths-and-which-human-lives-which-life) | Who is counted if people are born or die, and does it matter which human lives which life? |  |  | 45 |
 | **Power without goals** | | | | |
 | [One choice with finitely many outcomes](#one-choice-with-finitely-many-outcomes) | Which axioms that name no goal leave exactly the individual power of the note? | 1 | 15 | 10 |
 | [Klyubin's empowerment and its regularised version](#klyubins-empowerment-and-its-regularised-version) | Which axioms hold exactly for a channel capacity, and how does it compare with individual power? | 3 | 23 | 12 |
@@ -52,7 +52,7 @@ The modules stand under 56 topics. The mark in front of a module:
 | [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 47 |
 | [A principal whose wishes are uncertain](#a-principal-whose-wishes-are-uncertain) | The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do? |  |  | 6 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
-| [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 17 |
+| [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 24 |
 | [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 31 |
 | [Aspirations instead of maximisation](#aspirations-instead-of-maximisation) | Can a robot meet an aspiration, a set of acceptable values, without maximising anything? | 2 | 7 | 11 |
 | [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 10 | 29 |
@@ -441,6 +441,10 @@ How far off are the metric and the robot's behaviour if the chances in the model
 * [`Rough.evenBounds_iff`](Trial/Rules/RoughEvenGrows.lean#L1039): The least bounds if all moves of a situation take equally long.
 * [`Rough.near_lasting`](Trial/Rules/RoughFixed.lean#L201): If the robot does the same in both hierarchies, the long-term levels differ by at most `ε₀ + max(n + 1/η, 1 + n/η) ε` bits in a situation of rank `n ≥ 1`, that is, with at most `n` moves left, and by at most `ε₀` bits at the edge.
 * [`Rough.fixedBounds_iff`](Trial/Rules/RoughFixedGrows.lean#L898): The least bounds if the robot does the same in both hierarchies.
+* [`Rough.steps_fixed`](Trial/Rules/RoughSteps.lean#L656): Errors of single steps add up if the robot does the same.
+* [`Rough.steps_rule`](Trial/Rules/RoughSteps.lean#L875): Errors of single steps if the robot follows the soft rule in each hierarchy.
+* [`Rough.missingBound_iff`](Trial/Rules/RoughMissingLeast.lean#L439): The bound for missing waypoints is the least one: for all positive numbers of the metric and every share `δ < 1`, a bound that depends only on them and on the number `n` of moves left holds if and only if it is at least `n log₂ (1/(1 − δ))/ζ`.
+* [`Rough.misplacedBound_iff`](Trial/Rules/RoughMissingLeast.lean#L577): The bound for misplaced chance is the least one, too: for all positive numbers of the metric and every share `δ < 1`, a bound that depends only on them and on the number `n` of moves left holds if and only if it is at least `n log₂ (1/(1 − δ))/min(ζ, 1)`.
 * [`Rough.rule_tendsto`](Trial/Rules/RoughRule.lean#L481): if the models get better and better, the behaviour goes to the behaviour in the right model.
 * [`Rough.steady_any`](Trial/Power/RoughShift.lean#L525): if all volumes can occur, misplaced chance has a bounded effect just if `ζ = 1`.
 * [`Rough.steady_large`](Trial/Power/RoughShift.lean#L497): if every volume is at least 1, misplaced chance has a bounded effect just if `ζ ≥ 1`.
@@ -449,7 +453,7 @@ How far off are the metric and the robot's behaviour if the chances in the model
 * [`GoalFree.roughOrder_iff`](Trial/GoalFree/RoughLeast.lean#L292): The metrics without goals that have a bound for small errors in the chances.
 * [`GoalFree.lotRough_family_iff`](Trial/GoalFree/RoughLots.lean#L251): The individual power from the effect of errors in a seen lot.
 * [`GoalFree.shift_not_bdd`](Trial/GoalFree/RoughMissing.lean#L164): No metric with the axioms on options and on seen lots has a bound for misplaced chance, however little of it there is.
-* **Read first**: `RoughNumbers` (what right up to a factor means), `RoughHier` and `RoughRule` (the complete metric and the rule of the note), `RoughSharp` (a sharper bound), `RoughBoth` (better bounds if chances and times are wrong, too), `RoughTrees` and `RoughBothLeast` (an example, and that these bounds are the least ones), `RoughGrows`, `RoughGrowsWorld`, `RoughGrowsRule`, `RoughGrowsFactor` (an example in which the errors have to grow with every move), `RoughGrowsLevel` (one for `η ≤ 1`, in which they grow faster), `RoughGrowsLeast` (the least bounds for power and long-term level), `RoughEven` (all moves of a situation take equally long), `RoughEvenGrows` (the example and the least bounds for this case), `RoughFixed` (the same behaviour in both models: a sharper bound for the long-term level), `RoughFixedGrows` (two examples and the least bounds for this case), `RoughShift` (chance in the wrong place). For metrics without goals: `Rough` (bounds), `RoughCases` (Klyubin's empowerment has none), `RoughLeast` (the least bounds, and which metrics have one), `RoughLots` (errors in a seen lot), `RoughMissing` (misplaced chance).
+* **Read first**: `RoughNumbers` (what right up to a factor means), `RoughHier` and `RoughRule` (the complete metric and the rule of the note), `RoughSharp` (a sharper bound), `RoughBoth` (better bounds if chances and times are wrong, too), `RoughTrees` and `RoughBothLeast` (an example, and that these bounds are the least ones), `RoughGrows`, `RoughGrowsWorld`, `RoughGrowsRule`, `RoughGrowsFactor` (an example in which the errors have to grow with every move), `RoughGrowsLevel` (one for `η ≤ 1`, in which they grow faster), `RoughGrowsLeast` (the least bounds for power and long-term level), `RoughEven` (all moves of a situation take equally long), `RoughEvenGrows` (the example and the least bounds for this case), `RoughFixed` (the same behaviour in both models: a sharper bound for the long-term level), `RoughFixedGrows` (two examples and the least bounds for this case), `RoughShift` (chance in the wrong place), `RoughSteps` (errors of single steps, whatever they come from), `RoughMissing` and `RoughMissingLeast` (wrong volumes, missing waypoints, misplaced chance over a whole play, with the least bounds). For metrics without goals: `Rough` (bounds), `RoughCases` (Klyubin's empowerment has none), `RoughLeast` (the least bounds, and which metrics have one), `RoughLots` (errors in a seen lot), `RoughMissing` (misplaced chance).
 * Notes: [`weighted-metric`](notes/weighted-metric.md), [`goal-free`](notes/goal-free.md), [`error-bounds`](notes/error-bounds.md).
 
 | | in the trial, `Trial/` | what it holds |
@@ -507,7 +511,10 @@ Who is counted if people are born or die, and does it matter which human lives w
 * [`Births.HasKindDivisor.separable_iff`](Trial/Power/BirthsKindsNumbersLists.lean#L32): A further player changes no comparison of any two groups exactly if the divisor is constant.
 * [`Births.term_not_three`](Trial/Power/BirthsCriticalTimeLists.lean#L237): All three demands contradict each other, as they do for powers.
 * [`Births.value_lists`](Trial/Power/BirthsCriticalTimeValues.lean#L178): Which rules the demands on the values leave: each two leave exactly one, with the amount `k` of those who live at both moments, and all three contradict each other.
-* **Read first**: `BirthsMoment` (one moment), `BirthsNumbers` (what the axioms without births leave open), `BirthsNumbersTable`, `BirthsCritical`; `BirthsTime` (over time), `BirthsTimeHier` (on hierarchies); `BirthsKinds` (players of several kinds), `BirthsSeen…` (which rules over time the axioms leave, if a metric sees who lives now and there), `BirthsAny…` (the same for any metric of one moment, for example the mean), `BirthsWhole…` (for sums, if the metric may look at whole lives; `BirthsWholeTable` has the verdicts on eight rules); `Newborn` and `GeneralBirths` state further axioms on who is counted; `WeightedLives` for players that stand for several humans. `BirthsKindsNumbers…`: several kinds of players with a divisor; `BirthsCriticalTime…`: a critical level over time.
+* [`Births.level_there_iff`](Trial/Power/BirthsLevelLists.lean#L197): Who never lives again changes nothing, and own values suffice: who lives there counts.
+* [`Births.level_small_iff`](Trial/Power/BirthsLevelLists.lean#L413): Small changes near the level count in proportion exactly if the losses are added up: the exponent over time is the one across humans, and a surplus counts as much as a shortfall.
+* [`Births.weigh_copies`](Trial/Power/BirthsLevelLists.lean#L488): A soft rule that reads only the losses sees only their signs, if copies change nothing.
+* **Read first**: `BirthsMoment` (one moment), `BirthsNumbers` (what the axioms without births leave open), `BirthsNumbersTable`, `BirthsCritical`; `BirthsTime` (over time), `BirthsTimeHier` (on hierarchies); `BirthsKinds` (players of several kinds), `BirthsSeen…` (which rules over time the axioms leave, if a metric sees who lives now and there), `BirthsAny…` (the same for any metric of one moment, for example the mean), `BirthsWhole…` (for sums, if the metric may look at whole lives; `BirthsWholeTable` has the verdicts on eight rules); `Newborn` and `GeneralBirths` state further axioms on who is counted; `WeightedLives` for players that stand for several humans. `BirthsKindsNumbers…`: several kinds of players with a divisor; `BirthsCriticalTime…`: a critical level over time, as rankings, for `η = ξ`; `BirthsSigned`, `BirthsLevelForm`, `BirthsLevelLists`: for all exponents.
 * Notes: [`entities`](notes/entities.md), [`axiom-pool`](notes/axiom-pool.md).
 
 | | in the trial, `Trial/` | what it holds |
@@ -523,12 +530,15 @@ Who is counted if people are born or die, and does it matter which human lives w
 | version | [`Power/BirthsKindsNumbers`](Trial/Power/BirthsKindsNumbers.lean) | Groups with players of several kinds, and a divisor: the axioms (definitions: groups with players of several kinds, and a divisor; the formula meets the axioms) |
 | version | [`Power/BirthsKindsNumbersForm`](Trial/Power/BirthsKindsNumbersForm.lean) | Groups with players of several kinds, and a divisor: what the axioms leave (weights for the kinds and one divisor that reads the numbers of all kinds, by axioms) |
 | version | [`Power/BirthsKindsNumbersLists`](Trial/Power/BirthsKindsNumbersLists.lean) | Groups with players of several kinds, and a divisor: who counts, and when the divisor is constant (the lists for the three rules over time, with a divisor; when the divisor is constant) |
+| version | [`Power/BirthsLevelForm`](Trial/Power/BirthsLevelForm.lean) | A critical level and how losses count over time (a critical level over time: copies of all humans leave a power on each side of the level) |
+| version | [`Power/BirthsLevelLists`](Trial/Power/BirthsLevelLists.lean) | Births and deaths over time with a critical level, for all exponents (the lists for the three rules with a critical level, for all exponents; what happens near the level) |
 | version | [`Power/BirthsMeansForm`](Trial/Power/BirthsMeansForm.lean) | The form of all means over groups of people (all means over groups of people, by axioms) |
 | version | [`Power/BirthsMoment`](Trial/Power/BirthsMoment.lean) | Births and deaths at one moment, who is counted (definitions of the versions and axioms; one impossibility theorem on the critical level) |
 | version | [`Power/BirthsNumbers`](Trial/Power/BirthsNumbers.lean) | What births and deaths leave open: one function of the number of humans (the axioms without a comparison of different numbers leave one function of the number of humans) |
 | version | [`Power/BirthsNumbersLists`](Trial/Power/BirthsNumbersLists.lean) | The lists for the total and for the mean, and what no divisor can do (the lists for the total and for the mean) |
 | version | [`Power/BirthsSeen`](Trial/Power/BirthsSeen.lean) | Births and deaths over time: how much who counts, by what is seen of a life (metrics that see whether a human lives now and there; the axioms over time) |
 | version | [`Power/BirthsSeenLists`](Trial/Power/BirthsSeenLists.lean) | Births and deaths over time: three axioms, each two of which single out one rule (the lists for the rules (A), (B) and (C) over time) |
+| version | [`Power/BirthsSigned`](Trial/Power/BirthsSigned.lean) | Births and deaths over time, when the loss of a group can have any sign (the lists for the three rules, for losses of any sign) |
 | version | [`Power/BirthsTime`](Trial/Power/BirthsTime.lean) | Births and deaths over time, who is counted (definitions of the rules of counting and the axioms; first facts on all rules) |
 | version | [`Power/BirthsWhole`](Trial/Power/BirthsWhole.lean) | Births and deaths over time: metrics that may look at the whole life (metrics that may look at the whole life; the axioms for them) |
 | version | [`Power/BirthsWholeLists`](Trial/Power/BirthsWholeLists.lean) | Births and deaths over time: three rules, for metrics that may look at the whole life (the lists for the three rules, for whole lives) |
@@ -1304,8 +1314,14 @@ The note's rule and the proposed rule on a hierarchy of models: does exactly one
 * [`OpenHier.plans_exactly_one`](Trial/Rules/VersionsPlans.lean#L59): Exactly one policy over plans fits the note's rule.
 * [`OpenHier.hiddenLeast_least`](Trial/Rules/VersionsHiddenHier.lean#L396): `V(s)` is the least number that the robot can promise, if the humans do not see its present action.
 * [`OpenHier.V_plan_le_answer`](Trial/Rules/VersionsSeenFirst.lean#L120): A plan that is made without seeing the robot's action never gives a greater `V_h` than the best answer to each action, in any hierarchy and under any policy of the robot.
-* **Read first**: `HierBack` (values computed backwards), `HierRule` (the note's rule), `HierProposal` (the proposed rule), `HierPlay` (a whole play), `HierDegree` (degrees of responsibility). `HierRounds` reads a hierarchy as a model in rounds, so results on rounds can be used. `VersionsPlans…`: a robot that chooses plans that bind it.
-* Notes: [`proposed-rule`](notes/proposed-rule.md), [`weighted-metric`](notes/weighted-metric.md).
+* [`OpenHier.finest_state`](Trial/Rules/FinestState.lean#L221): One number for each state of each model is enough.
+* [`OpenHier.own_forecast_iff`](Trial/Rules/FinestState.lean#L343): There is exactly one forecast that is its own soft rule.
+* [`ChainHier.consistent_exactly_one`](Trial/Rules/ChainHier.lean#L563): Exactly one behaviour of the robot fits the soft rule, though every law may depend on the place where a model was entered.
+* [`OpenHier.Lack.exactly_one_by`](Trial/Rules/HierLack.lean#L316): Exactly one behaviour follows the soft rule, whatever counts as the present lack of power, and however the long-term lack is turned into the value of an action.
+* [`OpenHier.births_exactly_one`](Trial/Rules/HierBirths.lean#L87): Exactly one behaviour follows the soft rule, however persons who are born or die are counted.
+* [`weigh_level_iff`](Trial/Rules/BirthsCopies.lean#L53): The soft rules for a critical level that copies of all persons and a common lack do not change.
+* **Read first**: `HierBack` (values computed backwards), `HierRule` (the note's rule), `HierProposal` (the proposed rule), `HierPlay` (a whole play), `HierDegree` (degrees of responsibility). `HierRounds` reads a hierarchy as a model in rounds, so results on rounds can be used. `VersionsPlans…`: a robot that chooses plans that bind it. `ClosedSits` and `FinestState`: in a proper situation only the state of the finest model matters, and the soft rule is its own forecast; `ChainHier`: laws that read the place where a model was entered. `HierLack`: the soft rule with any present lack of power; `HierBirths` and `BirthsCopies`: persons who are born or die.
+* Notes: [`proposed-rule`](notes/proposed-rule.md), [`weighted-metric`](notes/weighted-metric.md), [`hierarchy-metric`](notes/hierarchy-metric.md).
 
 | | in the library, `SafeAgents/` | what it holds |
 |---|---|---|
@@ -1323,9 +1339,13 @@ The note's rule and the proposed rule on a hierarchy of models: does exactly one
 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
+| version | [`Rules/BirthsCopies`](Trial/Rules/BirthsCopies.lean) | A soft rule for a critical level (the soft rules that go with a critical level: per head of those who live now) |
+| version | [`Rules/ChainHier`](Trial/Rules/ChainHier.lean) | Hierarchies whose laws read the place where a model was entered (a hierarchy whose laws may read the place where a model was entered, by copies of the models) |
 | version | [`Rules/HierAppraisal`](Trial/Rules/HierAppraisal.lean) | Several harms on a hierarchy of models, if it is left open what the humans do (in rounds: Appraisal, AppraisalHarms, AppraisalVersions and AppraisalRule; the numbers are those of the play in rounds) |
+| version | [`Rules/HierBirths`](Trial/Rules/HierBirths.lean) | The soft rule on a hierarchy when persons are born or die (the soft rule for every way to count persons who are born or die, and what it does to a robot that can bring about a death) |
 | version | [`Rules/HierDamage`](Trial/Rules/HierDamage.lean) | Several harms, on a hierarchy of models (in rounds: DamageSeveral and DamageRule) |
 | version | [`Rules/HierGroups`](Trial/Rules/HierGroups.lean) | Several overseers on a hierarchy of models: one is enough, one at a time, or together (in rounds: OverseersGroup; "one at a time" is on the hierarchy only) |
+| version | [`Rules/HierLack`](Trial/Rules/HierLack.lean) | The soft rule on a hierarchy, for any present lack of power (the soft rule on a hierarchy with any present lack of power) |
 | version | [`Rules/HierPlus`](Trial/Rules/HierPlus.lean) | The proposed rule with further parts, on a hierarchy of models (in rounds: ProposalPlus and Overseers) |
 | version | [`Rules/HierPrincipals`](Trial/Rules/HierPrincipals.lean) | The proposed rule with several principals, on a hierarchy of models (in rounds: PrincipalsRule) |
 | version | [`Rules/HierPromise`](Trial/Rules/HierPromise.lean) | A promised level is kept on a hierarchy of models (in rounds: Promise and PromiseBest) |
@@ -1335,10 +1355,13 @@ The note's rule and the proposed rule on a hierarchy of models: does exactly one
 | version | [`Rules/VersionsPlans`](Trial/Rules/VersionsPlans.lean) | On a hierarchy: the note's rule if the robot chooses plans (the note's rule for a robot that chooses plans) |
 | version | [`Rules/VersionsPlansRepeat`](Trial/Rules/VersionsPlansRepeat.lean) | On a hierarchy: the robot may repeat an action for a number of moves (plans that repeat an action; also: plans of one move give back the former rule) |
 | link | [`Rules/OverseerPlans`](Trial/Rules/OverseerPlans.lean) | The overseer's capability is the best of all its plans, on hierarchies of models (the overseer's capability is the best of all behaviours that may order at random) |
+| verdicts | [`Rules/FinestState`](Trial/Rules/FinestState.lean) | In a proper situation only the state of the finest model matters (only the state of the finest model matters in a proper situation; the soft rule is its own forecast) |
 | needed | [`Rules/HierExample`](Trial/Rules/HierExample.lean) | The robot's rules on a hierarchy of models: an example with two models (a variant of the note's rule has exactly three solutions here; also: the hypotheses can be met) |
+| example | [`Rules/ChainHierExample`](Trial/Rules/ChainHierExample.lean) | A ride in a lift: why the way back has to know the place (a ride in a lift: with one model of the ride an ordinary hierarchy cannot say what comes next) |
 | example | [`Rules/HierPlayExample`](Trial/Rules/HierPlayExample.lean) | The bound over a whole play: the hypotheses can be met (the hypotheses of `HierProposal.play_all` can be met) |
 | example | [`Rules/OverseerPlansExample`](Trial/Rules/OverseerPlansExample.lean) | The overseer's capability on the example with two levels (an overseer who sees the present action can prevent more) |
 | example | [`Rules/VersionsHabitHome`](Trial/Rules/VersionsHabitHome.lean) | With the robot's own levels, its habits can decide where it ends (with own present levels two habits stay apart) |
+| tools | [`Rules/ClosedSits`](Trial/Rules/ClosedSits.lean) | Only the situations that can come about matter (the metric and the soft rule on a set of situations that no hand-over and no move leaves, such as the proper ones) |
 | tools | [`Rules/VersionsPlansBook`](Trial/Rules/VersionsPlansBook.lean) | On a hierarchy: plans that bind the robot for a while (the hierarchy in which the robot chooses plans that bind it) |
 
 ### The note's rule and the proposed rule where situations recur
@@ -2717,7 +2740,7 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `AxiomL5a` (`SafeAgents/Power/Axioms/L`) | `AxiomP8o` (`SafeAgents/Power/Axioms/P`) | the same words for different types |
 | `AxiomM2Weak` (`Trial/Power/CertEquivLimits`) | `WholeLow.AxiomEndsNeverWorse` (`Trial/Power/VersionsWeakMono`) |  |
 | `Births.canon` (`Trial/Power/BirthsMeansForm`) | `Lives.merged` (`Trial/Power/WeightedLives`) | the same words for different types |
-| `Births.scaled` (`Trial/Power/BirthsMeansScale`) | `Pool.scale` (`Trial/AxiomPool/AcrossHumans`) | the same words for different types |
+| `Births.copies` (`Trial/Power/BirthsLevelForm`) | `Births.scaled` (`Trial/Power/BirthsMeansScale`), `Pool.scale` (`Trial/AxiomPool/AcrossHumans`) |  |
 | `BldgExample.always` (`SafeAgents/Levels/Hierarchy`) | `MisspecExample.aim` (`SafeAgents/Analyst/MisspecEx`), `AdversaryEx.sure` (`Trial/Power/AdversaryPlayers`), `SeveralEx.person` (`Trial/Analyst/SeveralEx`), `CIRL.Talked.always` (`Trial/CIRL/VersionsWishes`), `OpenOthers.Bound.same` (`Trial/Levels/VersionsLeast`), `Mind.CostTime.PutOff.rule` (`Trial/Mind/VersionsCostTimeEx`) | data of examples |
 | `BldgExample.chi` (`SafeAgents/Levels/Hierarchy`) | `RevisionExample.chi` (`SafeAgents/Levels/Revision`) | data of examples |
 | `CountObject.onSemiMarkov` (`SafeAgents/Power/CountSM`) | `IPObject.onRound` (`SafeAgents/Power/Axioms/OnRound`) | the same words for different types |
