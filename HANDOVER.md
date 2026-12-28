@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 04:27 UTC)
+## Resume here (28 December 2026, 04:38 UTC)
 
-- **State.** `main` is at merge batch 124 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 125 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,25 +16,25 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 125, the count of a hierarchy as a sum over its goals (see "Next"). Since 27
-  December, 20:12 UTC, the session that had made the merge of 19 December goes on, on a machine and
-  an account of its own and without agents. It works in one checkout, makes one gate per batch
-  there, and pushes to `main` only. The merge batches 1 to 124 are on `main`; the generated files
-  are at batch 124. Files that have not passed the gate yet are kept in the private folder
-  `drafts/merge-tools/b<batch>/`. The paper draft (private folder `drafts/paper-power/`, 138 pages)
-  is in step with `main` up to batch 124. The short document on one candidate metric, which the user
-  asked for in December, is up to date with batch 124 (4 pages, private folder
+- **Running**: batch 126, events as in a Poisson process with a discount of the persons (see
+  "Next"). Since 27 December, 20:12 UTC, the session that had made the merge of 19 December goes on,
+  on a machine and an account of its own and without agents. It works in one checkout, makes one
+  gate per batch there, and pushes to `main` only. The merge batches 1 to 125 are on `main`; the
+  generated files are at batch 124. Files that have not passed the gate yet are kept in the private
+  folder `drafts/merge-tools/b<batch>/`. The paper draft (private folder `drafts/paper-power/`, 138
+  pages) is in step with `main` up to batch 124. The short document on one candidate metric, which
+  the user asked for in December, is up to date with batch 124 (4 pages, private folder
   `drafts/power-variant/`; this version was sent to the user on 28 December, 04:27 UTC). The weekly
   limit of this account stood at 29 % at 04:20 UTC, 28 December, and is reset on 1 January, 10:00
   UTC. The user, 27 December: "do it economically! keep pushing regularly, and stop when reaching
   95% of the weekly usage limit.", "before the 95% limit, only stop when you have a blocker that
   only i can resolve and nothing else can be done instead." (ruling 124), and "when a 5-hour limit
   lifts, always resume automatically (set a trigger!)" (ruling 125).
-- **Next, in this order.** (1) Batch 125: the count of a hierarchy as a sum over its goals, and for
-  many missing events the way from the formula with the rate `λ` to the metric in continuous time.
-  (2) Open points of the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section
-  18, `notes/proposed-rule.md` Section 10; further marks "by hand" in Lean headers and in the notes
-  on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session
+- **Next, in this order.** (1) Batch 126: the bound of batch 124 without its second part `2 ω_H
+  ℓ'/ln 2`, which does not fall with the rate; then batch 125 and 126 in the paper. (2) Open points
+  of the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
+  `notes/proposed-rule.md` Section 10; further marks "by hand" in Lean headers and in the notes on
+  power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session
   looks for the next useful work itself (ruling 124). After each two or three batches the generated
   files (`tools/browser/build.py`, `tools/map/map.py`). The private reference page for the user
   ("What the definitions say", state of batch 88) belongs to another account and cannot be reached
@@ -76,7 +76,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 124 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 125 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -751,6 +751,17 @@ step, is in `HISTORY.md`.
   `RefineTimeSpread.lean` now has its general steps for random numbers of events; the statements of
   batch 123 are as before, but `ae_stayCount_mono`, `le_left_draw` and `rate_le_full` say more. In
   `notes/hierarchy-metric.md`, Section 3. Open: the same for `ξ > ζ` or `η > ζ`.
+- **Merge batch 125 (28 December, GATE-OK at 04:36 UTC): every hierarchy is one model, and many
+  missing events** (two files in `Trial/Power/`). `OneModel.lean`: a hierarchy can be read as one
+  model (`Hierarchy.asOne`). Its states are pairs of the situation in which the last move landed and
+  the settled one after the hand-overs; volumes and chances get the factor of the hand-over. At
+  every settled situation it has the same counts, `P`, `V_L`, `L`, values of the robot's actions and
+  soft rule (`asOne_metric`). So theorems on single models hold for hierarchies, and the count of a
+  hierarchy is a sum over its goals (`metricV_eq_sum_goals`), which was open in Section 5 of
+  `notes/hierarchy-metric.md`. `RefineTimeManyEvents.lean`: the formula with the rate `λ` of missing
+  events, less `(1/ζ) log₂ λ`, is never below the metric in continuous time and above it by at most
+  `(1/ζ) log₂(1 + α/((1 − δ) λ d₀))` bits (`rateL_mem_time`); this was marked "by hand" in Section
+  3.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

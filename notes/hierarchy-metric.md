@@ -233,8 +233,13 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
 
   So the formula for a coarse model that allows for missing events has one more parameter, the rate
   `λ`, which replaces the 1 of a stay by `1 + λ ∫₀^ℓ e^(−ρt) dt`, and reads the power at every
-  moment of a stay (`rateVL`). For `λ = 0` and with the power held it is the note's formula, and for
-  large `λ` it comes near to the metric in continuous time, which needs no `λ` [by hand].
+  moment of a stay (`rateVL`). For `λ = 0` and with the power held it is the note's formula. For
+  large `λ` it comes near to the metric in continuous time, which needs no `λ` (batch 125;
+  `RefineTimeManyEvents.lean`). Let the counts at the edge be measured in units of `λ`, too. Less
+  the summand `(1/ζ) log₂ λ`, which is the same in all situations, the formula is never below the
+  metric in continuous time, and above it by at most `(1/ζ) log₂ (1 + 1/((1 − δ) λ d₀))` bits
+  (`rateL_mem_time`). Here `d₀ = ∫₀^ℓ₀ e^(−ρt) dt` for the shortest stay `ℓ₀`, and in continuous
+  time every stay has at most the share `δ` of what lies ahead.
 
 ## 4. Other theorems [Lean]
 
@@ -255,6 +260,17 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
 * `CompoundSingle.lean`: a hierarchy of one model has the count of that model; for the reading
   `RoundModel.wayModel` of a Round model this is the weighted count N2-w
   (`RoundModel.single_count_eq_n2Weight`).
+* `OneModel.lean` (batch 125, trial): conversely, **every hierarchy is one model** (`asOne`). Its
+  states are pairs: the situation in which the last move landed, and the settled one after the
+  hand-overs. The first one is needed because the volume of a waypoint `(a, x′, s′)` reads the state
+  `x′` in which the finest model landed. The one model has the weight `Ψ_h(a) Ψ(x′) R(s′ | x′)` and
+  the discounted chance `q_h(y | x) R(s′ | x′)` for this waypoint (`asOne_wayW`, `asOne_aimQ`). At
+  every settled situation it has the same counts, `P`, `V_L`, `L`, values of the robot's actions and
+  soft rule, in both forms (`asOne_metric`). So each theorem on the metric of single models holds
+  for hierarchies, too. In particular the count of a hierarchy is a sum over its goals,
+  `V_h(s) = ∑_g μ(g)^(1−ζ) C(g)^ζ` (`metricV_eq_sum_goals`). A goal is a finite sequence of such
+  waypoints, and `μ(g)` and `C(g)` are the products of their volumes and of their discounted
+  chances.
 * `CompoundLow.lean`, `CompoundAct.lean`: the equations of `V_L` and of the values of actions.
 * `CompoundSound.lean`: with sound data and continuation counts at least 1 every count is at least 1
   (`one_le_count`).
@@ -293,8 +309,6 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
 
 ## 5. Not yet defined or proved
 
-* The compound model as one `WayModel`, and the count of a hierarchy as a sum over goals; Lean has
-  the first in the form of an equation (`count_split`), the second for one model.
 * Long-term power for events that come as in a Poisson process, if `ξ > ζ` or `η > ζ`: the formula
   with the mean count is above the mean (`levelL_mean_mem`), but for these exponents a bound that
   falls with the rate is proved for given numbers of events only.

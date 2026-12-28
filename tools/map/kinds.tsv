@@ -559,6 +559,7 @@ Trial/Power/LevelCEnd	version		states the empty claims of LevelCSelection, TickR
 Trial/Power/LevelCSelection	verdicts		its 25 claims on the form hold emptily; LevelCEnd states them anew, steps read at the event's end
 Trial/Power/LimitI	verdicts
 Trial/Power/LimitPTL	verdicts
+Trial/Power/OneModel	link		every hierarchy is one model with the same metric; so its count is a sum over trajectory goals
 Trial/Power/Operations	needed		the definitions are in `SafeAgents/Models/Domains/Operations.lean`
 Trial/Power/OperationsProdCounter	needed		the example behind `IsRound.not_prodNextWaypointAt` in Operations
 Trial/Power/P5aExpClaims	version
@@ -613,6 +614,7 @@ Trial/Power/RefineTimeDense	verdicts		power and long-term power for ever denser 
 Trial/Power/RefineTimeExample	example		a museum: the assumed rate of unrecorded events decides which of two options is better
 Trial/Power/RefineTimeHeld	verdicts		how far the long-term power is off if the power at the beginning of a stay is held for the whole stay
 Trial/Power/RefineTimeLow	verdicts		the count of powerlessness when a finer model records events during the stays
+Trial/Power/RefineTimeManyEvents	verdicts		with many missing events the formula with a rate is near to the metric in continuous time: how near
 Trial/Power/RefineTimeMean	verdicts		long-term power if events come at random at a finite rate: the mean over all records lies between the coarse model and the formula with the mean count
 Trial/Power/RefineTimeMetric	version		a metric in continuous time: stays count their length, and long-term power follows the power through them
 Trial/Power/RefineTimePoisson	verdicts		long-term power if events come as in a Poisson process: how far the formula with the mean count is above the mean over all records

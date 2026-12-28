@@ -501,6 +501,7 @@ import Trial.Power.LevelCEnd
 import Trial.Power.LevelCSelection
 import Trial.Power.LimitI
 import Trial.Power.LimitPTL
+import Trial.Power.OneModel
 import Trial.Power.Operations
 import Trial.Power.OperationsProdCounter
 import Trial.Power.P5aExpClaims
@@ -555,6 +556,7 @@ import Trial.Power.RefineTimeDense
 import Trial.Power.RefineTimeExample
 import Trial.Power.RefineTimeHeld
 import Trial.Power.RefineTimeLow
+import Trial.Power.RefineTimeManyEvents
 import Trial.Power.RefineTimeMean
 import Trial.Power.RefineTimeMetric
 import Trial.Power.RefineTimePoisson
