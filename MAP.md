@@ -3,14 +3,14 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 673 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 1100 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 1101 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 56 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 356: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 357: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 102: compares two metrics, two layers, or a notion of this project with one from the literature
   * **verdicts**, 189: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 123: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
@@ -52,7 +52,7 @@ The modules stand under 56 topics. The mark in front of a module:
 | [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 47 |
 | [A principal whose wishes are uncertain](#a-principal-whose-wishes-are-uncertain) | The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do? |  |  | 6 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
-| [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 66 |
+| [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 67 |
 | [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 31 |
 | [Aspirations instead of maximisation](#aspirations-instead-of-maximisation) | Can a robot meet an aspiration, a set of acceptable values, without maximising anything? | 2 | 7 | 11 |
 | [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 10 | 30 |
@@ -1489,6 +1489,7 @@ The note's rule and the proposed rule on a hierarchy of models: does exactly one
 | version | [`Rules/HierDoing`](Trial/Rules/HierDoing.lean) | Doing and allowing: what the limits charge for (doing and allowing: what a limit charges for if it compares with a default plan or with the least harm; savings and refunds) |
 | version | [`Rules/HierForesight`](Trial/Rules/HierForesight.lean) | A robot with a memory that foresees what it will do (a robot that pays for the action that comes out: with hard limits exactly one behaviour fits its own forecast) |
 | version | [`Rules/HierGroups`](Trial/Rules/HierGroups.lean) | Several overseers on a hierarchy of models: one is enough, one at a time, or together (in rounds: OverseersGroup; "one at a time" is on the hierarchy only) |
+| version | [`Rules/HierHours`](Trial/Rules/HierHours.lean) | The rule within limits with the limit on power in hours (the rule within limits with the limit on power in units of the present lack: a behaviour that fits exists; accounts in units of time) |
 | version | [`Rules/HierLack`](Trial/Rules/HierLack.lean) | The soft rule on a hierarchy, for any present lack of power (the soft rule on a hierarchy with any present lack of power) |
 | version | [`Rules/HierLottery`](Trial/Rules/HierLottery.lean) | A robot that pays for its lotteries (a robot that pays for its lotteries and plans what it spends: there is always such a behaviour, and it keeps its accounts) |
 | version | [`Rules/HierOwed`](Trial/Rules/HierOwed.lean) | What a robot with accounts owes to a person, from the birth on (what a robot with an account for each person owes to a person from the birth on, and what a deadly risk costs) |
