@@ -1257,7 +1257,8 @@ left all levels are too low, by at most 0.76 bits.
 
 `Trial/Power/WideModel.lean`, `WideGrid.lean`, `WideGridLimit.lean`, `WideGridLow.lean`,
 `WideSteer.lean` (batch 126); `WideLoop.lean`, `WideLoopLimit.lean`, `WideOwnRule.lean`,
-`WideKeep.lean` (batch 127). [Lean], except what is marked [by hand].
+`WideKeep.lean` (batch 127); `WideError.lean`, `WideOwnError.lean`, `WideSteerError.lean`
+(batch 128). [Lean], except what is marked [by hand].
 
 Where a person drives, the next state is a place, and the places fill a continuum. A sum over the
 next states makes no sense there. A computer divides the places into finitely many cells. Does the
@@ -1353,20 +1354,61 @@ where `k` is the number of moves left and `q` the condition of the steering now.
 nothing depends on what the robot does, and it services the steering with the probability 1/2
 (`keep_last`). With at least two moves left it does so with a probability above 1/2 (`keep_more`).
 
+**How near a given grid is** (batch 128). What counts is how much the data vary within a cell
+(`Varies`). As in Section 7.4, two numbers differ by at most `e` bits if neither is more than `2^e`
+times the other. Let the density of what people can reach vary by at most `a` bits with the landing
+and by at most `s` bits with the start, let the density of the robot's actions and their outcomes
+vary by at most `b` bits with the start, and let the durations vary by at most `t` bits, as lengths
+and in the discount. Let at most `n` moves be left.
+
+*If the robot's behaviour is given* (`WideError.lean`), every `I_h` and `P` are off by at most
+`n (a + s)` bits (`gridI_error`, `gridP_error`), and `L` by at most `n (a + s + (b + 2t)/η)` bits
+(`gridL_error`). Each probability of the soft rule for these values is off by a factor of at most
+`2β` times as many bits (`gridPi_upto`). So the errors of the moves add up. Nothing depends on the
+number of cells or of persons, on `p₀`, `ζ` or `ξ`.
+
+*If the robot follows its own rule* (`WideOwnError.lean`), let `λ = 1 + 2β max(1, 1/η)` as in
+Section 7.4, and let `S = a + s + (λ b + 2t)/η`. Then `I_h`, `P` and `L` are off by at most
+`S (λ + λ² + … + λ^n)` bits (`follows_I_error`, `follows_P_error`, `follows_L_error`), and each
+probability of the robot by a factor of at most `2β` times as many bits (`follows_error`). For
+`β = 0` this is the bound for a given behaviour (`gap_of_beta`). For models with wrong data the
+factor `λ` for each move cannot be avoided (`bothBounds_iff`); whether the errors of a grid can be
+as bad is open.
+
+*The size of the cells.* If the logarithms of the data to base 2 have bounded slopes, and if no
+state is further than `δ` from the point of its cell, all four numbers are proportional to `δ`
+(`varies_of_dist`), and so are the bounds. So half as large cells halve the bound.
+
+*Conditions.* All states of a cell have the same rank, and the model ends at all of them or at none.
+A density that is 0 at one point of a cell is 0 in the whole cell. If the edge of what a person can
+reach cuts through a cell, the grid puts chance in a wrong place, and the error also depends on how
+much power there is elsewhere (Section 7.4). The numbers at the edge of the model vary within the
+cells by no more than those before.
+
+*In the example of the track* (`WideSteerError.lean`), let the logarithm of the error's density
+change by at most `K` per unit of length. Then `I` on the grid differs from the formula above by at
+most `2Kδ` bits for each move that is left (`steer_error`). For `K = 10`, so that the density halves
+with each tenth of the track, 100 equal cells give an error of at most 0.1 bits for each move. In a
+long play the error is about a quarter of the bound, if `p₀ ≤ 1` [by hand]: where the continuum has
+the peak of the density, the grid has the mean over a cell around it.
+
 **Hierarchies.** Every hierarchy is one model whose states are pairs of situations
 (`notes/hierarchy-metric.md`, Section 4). Such a pair can have a place in it. So the definition and
-the theorem also serve for hierarchies in which a level has a continuum of states and in which the
-chances of the hand-overs are continuous [by hand].
+the theorems also serve for hierarchies whose finest level has a continuum of states, if the chances
+of the hand-overs are continuous [by hand]. If the places are at a coarser level, a place stays the
+same while a finer model runs. Then the next situation has no density with respect to one volume for
+all situations, and the theorems do not apply as they stand (Section 8).
 
 ## 8. What is open
 
-* Infinitely many players. For landings that fill a continuum there is the metric and its limit
-  theorem (Section 7.5), also for a robot that follows its own rule, but neither a characterisation
-  by axioms in several rounds nor a bound of the error by the size of the cells; the durations are
-  fixed there, and the rule whose value counts the present stay is left out. Durations with any law
-  and plays that may never end are covered (Section 2). Which axioms are needed is settled where
-  every play ends (Section 6); whether each of them is still needed if the limits of cut plays are
-  asked as well is open, since a rival formula need not have such limits.
+* Infinitely many players. For landings that fill a continuum there is the metric, its limit theorem
+  and a bound of the error on a grid (Section 7.5), also for a robot that follows its own rule, but
+  no characterisation by axioms in several rounds. The bound does not cover densities that are 0 in
+  a part of a cell. The durations are fixed there, and the rule whose value counts the present stay
+  is left out, and so are hierarchies with a continuum at another level than the finest one.
+  Durations with any law and plays that may never end are covered (Section 2). Which axioms are
+  needed is settled where every play ends (Section 6); whether each of them is still needed if the
+  limits of cut plays are asked as well is open, since a rival formula need not have such limits.
 * Models that are uncertain among several (Section 7.2): infinitely many models, waits whose law
   depends on the model, and a theorem for whole hierarchies.
 * Where plays may go on for ever: which of several consistent policies the robot's rule is to mean,

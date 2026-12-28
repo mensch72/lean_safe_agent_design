@@ -694,6 +694,7 @@ import Trial.Power.WholeMetricIndep
 import Trial.Power.WholeMetricRival
 import Trial.Power.WholeMetricRound
 import Trial.Power.WholeMetricTop
+import Trial.Power.WideError
 import Trial.Power.WideGrid
 import Trial.Power.WideGridLimit
 import Trial.Power.WideGridLow
@@ -701,8 +702,10 @@ import Trial.Power.WideKeep
 import Trial.Power.WideLoop
 import Trial.Power.WideLoopLimit
 import Trial.Power.WideModel
+import Trial.Power.WideOwnError
 import Trial.Power.WideOwnRule
 import Trial.Power.WideSteer
+import Trial.Power.WideSteerError
 import Trial.Power.Z2Empty
 import Trial.Power.Z2EmptyEnd
 import Trial.Power.Z2Match

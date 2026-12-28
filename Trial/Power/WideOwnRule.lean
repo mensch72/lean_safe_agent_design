@@ -14,7 +14,8 @@ continuous at each state that is not in the closure of the states where the mode
 (`continuousAt_follows`). `exists_tendsto_follows` says all of it in one sentence.
 
 So a computation with finitely many states finds the behaviour and the metric of the continuum as
-nearly as one likes, although both are found together and not one after the other.
+nearly as one likes, although both are found together and not one after the other. How far off a
+given grid is: `WideOwnError.lean`.
 -/
 
 namespace SafeAgents

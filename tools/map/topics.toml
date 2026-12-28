@@ -21,7 +21,7 @@ ask = "How is the metric computed from a hierarchy of models that refine each ot
 main = []
 also = ["SafeAgents.handoverNeutral_iff", "SafeAgents.axiomGR_iff", "SafeAgents.Hierarchy.tendsto_count_micro"]
 order = "`Compound` (the compound model and its count), `CompoundLevels` (scale factors), `CompoundLow` (long-term power), `CompoundMetric` (the metric in bits). `HierUnder` gives the hierarchy for a given policy of the robot."
-modules = ["Power/Compound*", "Power/HierUnder", "Power/OneModel", "Power/WideModel", "Power/WideGrid*", "Power/WideSteer", "Power/WideLoop*", "Power/WideOwnRule", "Power/WideKeep", "Power/GridTools", "Power/GridDens", "Power/DrawnRec", "Power/RefineRandom*", "Power/RefineTime*", "Power/EventSpread*", "Power/LackMean", "Power/LackHarmonic", "Power/PoissonEvents", "Power/StayCount", "Power/StayLength"]
+modules = ["Power/Compound*", "Power/HierUnder", "Power/OneModel", "Power/WideModel", "Power/WideGrid*", "Power/WideSteer*", "Power/WideError", "Power/WideOwnError", "Power/WideLoop*", "Power/WideOwnRule", "Power/WideKeep", "Power/GridTools", "Power/GridDens", "Power/DrawnRec", "Power/RefineRandom*", "Power/RefineTime*", "Power/EventSpread*", "Power/LackMean", "Power/LackHarmonic", "Power/PoissonEvents", "Power/StayCount", "Power/StayLength"]
 
 [[topic]]
 part = "The metric of the published note"

@@ -752,6 +752,7 @@ Trial/Power/WholeMetricIndep	needed		final theorem on the independence of the 31
 Trial/Power/WholeMetricRival	needed		the examples on the count, for WholeMetricIndep
 Trial/Power/WholeMetricRound	link		also compares the recursion of long-term power with that of the EMPO paper
 Trial/Power/WholeMetricTop	version		long-term power may take the value infinity
+Trial/Power/WideError	link		how near the metric on a grid is to that on a continuum, in bits, by how much the data vary within the cells
 Trial/Power/WideGrid	link		the finite model that a grid of cells gives, and its metric written with integrals
 Trial/Power/WideGridLimit	link		on ever finer grids the counts and powers of people tend to those of the continuum
 Trial/Power/WideGridLow	link		the same for long-term power, the values of actions and the soft rule
@@ -759,8 +760,10 @@ Trial/Power/WideKeep	example		a robot that follows its own rule and can keep the
 Trial/Power/WideLoop	version		on a continuum of states exactly one behaviour of the robot follows the soft rule of its own metric; the same on every grid
 Trial/Power/WideLoopLimit	tools		one step of the loop between the rule and the metric, on ever finer grids; for WideOwnRule
 Trial/Power/WideModel	version		the metric for a model whose states fill a continuum: integrals over the next state
+Trial/Power/WideOwnError	link		the same for a robot that follows the soft rule of its own metric: the errors feed back
 Trial/Power/WideOwnRule	link		on ever finer grids the behaviours that follow their own rule, and their metrics, tend to those on the continuum
 Trial/Power/WideSteer	example		steering along a closed track: only the peak of the density of the error matters
+Trial/Power/WideSteerError	example		how near a grid is on the closed track, with numbers
 Trial/Power/Z2Empty	needed
 Trial/Power/Z2EmptyEnd	needed
 Trial/Power/Z2Match	version		states the claims; Z2MatchProof decides them

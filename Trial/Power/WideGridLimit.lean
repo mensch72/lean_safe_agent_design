@@ -13,7 +13,8 @@ states form a compact metric space, and chances have continuous densities (`Wide
 * `tendsto_gridI`, `tendsto_gridP`, `tendsto_gridLow`: so do the powers `I_h`, the power of all `P`
   and the lack of power `2^(−η P)`.
 
-`GridDens.lean` has the main step: what a small cell adds per volume.
+`GridDens.lean` has the main step: what a small cell adds per volume. How far off a given grid is:
+`WideError.lean`.
 
 So here a coarse description is not a lower bound, and nothing grows with the number of cells: it is
 an approximation. The reason is that nobody can aim at a point: the chance to land in a small cell
