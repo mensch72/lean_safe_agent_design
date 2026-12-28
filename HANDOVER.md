@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 16:45 UTC)
+## Resume here (28 December 2026, 17:07 UTC)
 
-- **State.** `main` is at merge batch 137 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 138 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,11 +16,7 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 138, allowances instead of strengths: the robot of the rule within limits keeps
-  an account for each limit, and the promises no longer grow with the number of choices. New files
-  `Trial/Rules/HierMemory.lean`, `HierAccount.lean`, `HierAccountDegree.lean`,
-  `HierAccountNeeded.lean` (code complete and checked; still to come: argument lists, registers,
-  notes, gate, paper, short document). Backup in private `drafts/merge-tools/b138/`.
+- **Running**: nothing in Lean. After batch 138: generated files, paper, short document.
 - **Next, in this order.** (1) Perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln
   2`, which does not fall with the rate. (2) Open points of the notes: `notes/weighted-metric.md`
   Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10,
@@ -66,7 +62,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 137 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 138 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -959,6 +955,23 @@ step, is in `HISTORY.md`.
   `.power_apart`, `.steer_apart`), and a single world is typically off by `√n δ` and not by `n δ`
   (`Events.Apart.square_drawn`, `KeepsLimits.harm_apart_rare`); if the errors hang together, being
   right on average in each step is not enough (`TwoBridges.together`).
+- **Merge batch 138 (28 December, GATE-OK at 17:06 UTC): the rule within limits with promises for
+  any number of choices.** Six files in `Trial/Rules/`; note: `notes/proposed-rule.md`, Section 9.9.
+  With constant strengths the bounds on a whole play grow with the number of choices, and this
+  cannot be avoided: in `HierAccountNeeded.lean` a robot does errands past a vase, and a promise for
+  any number of errands exists only if the strengths grow so fast that the sum of their inverses is
+  finite (`Vase.no_promise`, `Vase.price`; `OpenHier.counted_promise`). `HierMemory.lean`: a robot
+  with a memory outside the model, and an account that it keeps there (`KeepsAccount.endMem_le`,
+  with a model that is only roughly right `.endMem_le_near`, whatever people do `.play_le`).
+  `HierAccount.lean`: an *allowance* for each limit; the strength is a constant divided by what is
+  left; each protected number gets worse on average by at most its allowance
+  (`HierProposal.HelpsWithin.promise`). `HierAccountDegree.lean`: with a hard limit the degree of
+  responsibility of the robot is at most its allowance in every single play, whatever people do
+  (`Covered.degree_le`). `HierPlan.lean`, `HierPlanRule.lean`: limits that are measured from a
+  *default plan* of the robot; its action costs nothing in any limit (`excess_plan`), so no
+  condition on the situations is left (`HierProposal.HelpsBesides.promise`; whatever people do
+  `KeepsAccount.play_le_plan`; with constant strengths `steady_planned_le`). Open: levels that read
+  the accounts, several robots, accounts that are filled again, a continuum.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 
