@@ -110,6 +110,83 @@ theorem rateCount_time (Hy : Hierarchy ℝ ℝ H A Ar ι St) (m : MetricPar) (�
   unfold rateCount timeCount
   simp only [one_mul, zero_add]
 
+/-- **The count is at least what the present stay adds**, for any values of the stays that are not
+negative, if the counts at the edge are not negative either.
+
+* `H`, `A`, `Ar`, `ι`, `St`, `Hy`, `m`: the hierarchy and the parameters (implicit)
+* `hl`, `hs`, `hu`: the hierarchy is lawful and sound, and the parameters have the usual signs
+* `u`, `h0`: the values of the stays, not negative (the first one implicit)
+* `W`, `hW`: the counts at the edge, not negative (the first one implicit)
+* `h`: the player
+
+The result has two parts: no count is negative, and at a situation where one can stay it is at
+least what the stay adds. -/
+theorem le_stayCount {Hy : Hierarchy ℝ ℝ H A Ar ι St} {m : MetricPar} (hl : Hy.Lawful)
+    (hs : Hy.Sound) (hu : m.Usual) {u : (i : ι) → St i → ℝ} (h0 : ∀ i x, 0 ≤ u i x)
+    {W : H → Sit ι St → ℝ} (hW : ∀ h s, 0 ≤ W h s) (h : H) :
+    (∀ s, 0 ≤ Hy.stayCount (termReal m.ζ) m.p₀ (expFactor m.ωH) u W h s) ∧
+      ∀ i x up, Hy.hand (⟨i, x⟩ :: up) = none → (Hy.model i).terminal x = false →
+        u i x ≤ Hy.stayCount (termReal m.ζ) m.p₀ (expFactor m.ωH) u W h (⟨i, x⟩ :: up) := by
+  have hterm : ∀ i x y, 0 ≤ (Hy.model i).wayTerm (termReal m.ζ) m.p₀ (expFactor m.ωH) h x y :=
+    fun i x y => mul_nonneg
+      (Real.rpow_nonneg (div_nonneg (WayModel.wayW_pos (hs.model i) h y).le hu.hp.le) _)
+      (Real.rpow_nonneg (Meas.expect_nonneg ((hs.model i).aim_sub h x y).1
+        fun d _ => (expFactor_pos _ d).le) _)
+  have hmove : ∀ i x up, Hy.hand (⟨i, x⟩ :: up) = none → (Hy.model i).terminal x = false →
+      (∀ y ∈ (Hy.model i).ways h x,
+        0 ≤ Hy.stayCount (termReal m.ζ) m.p₀ (expFactor m.ωH) u W h (⟨i, y.2⟩ :: up)) →
+        u i x ≤ Hy.stayCount (termReal m.ζ) m.p₀ (expFactor m.ωH) u W h (⟨i, x⟩ :: up) := by
+    intro i x up hh hx hpos
+    rw [stayCount_move hl _ _ _ _ _ _ hh hx]
+    exact le_add_of_nonneg_right
+      (Finset.sum_nonneg fun y hy => mul_nonneg (hterm i x y) (hpos y hy))
+  have hall : ∀ s, 0 ≤ Hy.stayCount (termReal m.ζ) m.p₀ (expFactor m.ωH) u W h s := fun s => by
+    induction hn : Hy.rank s using Nat.strong_induction_on generalizing s with
+    | _ n ih =>
+      cases hμ : Hy.hand s with
+      | some μ' =>
+        rw [stayCount_hand hl _ _ _ _ _ _ hμ]
+        exact Meas.expect_nonneg (hs.hand_prob hμ).1 fun s' hs' =>
+          ih _ (hn ▸ hl.hand s μ' hμ s' hs') s' rfl
+      | none =>
+        cases ha : Hy.atEdge s with
+        | true =>
+          rw [stayCount_edge hl _ _ _ _ _ _ hμ ha]
+          exact hW h s
+        | false =>
+          rcases s with _ | ⟨⟨i, x⟩, up⟩
+          · exact absurd ha (by simp [atEdge])
+          · exact (h0 i x).trans
+              (hmove i x up hμ ha fun y hy => ih _ (hn ▸ hl.way i x up hμ ha h y hy) _ rfl)
+  exact ⟨hall, fun i x up hh hx => hmove i x up hh hx fun y _ => hall _⟩
+
+/-- **More for each stay, more for the count**: if each stay counts `v` more, then the count at a
+stay grows by at least the `v` of this stay.
+
+* `H`, `A`, `Ar`, `ι`, `St`, `Hy`, `m`: the hierarchy and the parameters (implicit)
+* `hl`, `hs`, `hu`: the hierarchy is lawful and sound, and the parameters have the usual signs
+* `u`: the values of the stays
+* `v`, `h0`: what is added to them, not negative (the first one implicit)
+* `W`: the counts at the edge
+* `h`: the player
+
+The result has two parts: no count falls, and the bound at a situation where one can stay. -/
+theorem add_le_stayCount {Hy : Hierarchy ℝ ℝ H A Ar ι St} {m : MetricPar} (hl : Hy.Lawful)
+    (hs : Hy.Sound) (hu : m.Usual) (u : (i : ι) → St i → ℝ) {v : (i : ι) → St i → ℝ}
+    (h0 : ∀ i x, 0 ≤ v i x) (W : H → Sit ι St → ℝ) (h : H) :
+    (∀ s, Hy.stayCount (termReal m.ζ) m.p₀ (expFactor m.ωH) u W h s ≤
+      Hy.stayCount (termReal m.ζ) m.p₀ (expFactor m.ωH) (fun i x => u i x + v i x) W h s) ∧
+      ∀ i x up, Hy.hand (⟨i, x⟩ :: up) = none → (Hy.model i).terminal x = false →
+        Hy.stayCount (termReal m.ζ) m.p₀ (expFactor m.ωH) u W h (⟨i, x⟩ :: up) + v i x ≤
+          Hy.stayCount (termReal m.ζ) m.p₀ (expFactor m.ωH) (fun i x => u i x + v i x) W h
+            (⟨i, x⟩ :: up) := by
+  have e := fun s => congrFun (stayCount_add hl (termReal m.ζ) m.p₀ (expFactor m.ωH) u v W
+    (fun _ _ => 0) h) s
+  simp only [add_zero] at e
+  obtain ⟨h1, h2⟩ := le_stayCount hl hs hu h0 (W := fun _ _ => 0) (fun _ _ => le_rfl) h
+  exact ⟨fun s => by rw [e]; exact le_add_of_nonneg_right (h1 s),
+    fun i x up hh hx => by rw [e]; exact add_le_add le_rfl (h2 i x up hh hx)⟩
+
 /-- **The count is at least what the present stay adds**, if the counts at the edge are not
 negative.
 
@@ -125,41 +202,9 @@ theorem le_rateCount {Hy : Hierarchy ℝ ℝ H A Ar ι St} {m : MetricPar} {ℓ 
     (hℓ : ∀ i x, 0 ≤ ℓ i x) (hα : 0 ≤ α) (hlam : 0 ≤ lam) (hW : ∀ h s, 0 ≤ W h s) (h : H) :
     (∀ s, 0 ≤ Hy.rateCount m ℓ α lam W h s) ∧ ∀ i x up, Hy.hand (⟨i, x⟩ :: up) = none →
       (Hy.model i).terminal x = false → α + lam * stayLen (m.ζ * m.ωH) (ℓ i x) ≤
-        Hy.rateCount m ℓ α lam W h (⟨i, x⟩ :: up) := by
-  have hterm : ∀ i x y, 0 ≤ (Hy.model i).wayTerm (termReal m.ζ) m.p₀ (expFactor m.ωH) h x y :=
-    fun i x y => mul_nonneg
-      (Real.rpow_nonneg (div_nonneg (WayModel.wayW_pos (hs.model i) h y).le hu.hp.le) _)
-      (Real.rpow_nonneg (Meas.expect_nonneg ((hs.model i).aim_sub h x y).1
-        fun d _ => (expFactor_pos _ d).le) _)
-  have hmove : ∀ i x up, Hy.hand (⟨i, x⟩ :: up) = none → (Hy.model i).terminal x = false →
-      (∀ y ∈ (Hy.model i).ways h x, 0 ≤ Hy.rateCount m ℓ α lam W h (⟨i, y.2⟩ :: up)) →
-        α + lam * stayLen (m.ζ * m.ωH) (ℓ i x) ≤ Hy.rateCount m ℓ α lam W h (⟨i, x⟩ :: up) := by
-    intro i x up hh hx hpos
-    unfold rateCount
-    rw [stayCount_move hl _ _ _ _ _ _ hh hx]
-    exact le_add_of_nonneg_right
-      (Finset.sum_nonneg fun y hy => mul_nonneg (hterm i x y) (hpos y hy))
-  have hall : ∀ s, 0 ≤ Hy.rateCount m ℓ α lam W h s := fun s => by
-    induction hn : Hy.rank s using Nat.strong_induction_on generalizing s with
-    | _ n ih =>
-      cases hμ : Hy.hand s with
-      | some μ' =>
-        unfold rateCount
-        rw [stayCount_hand hl _ _ _ _ _ _ hμ]
-        exact Meas.expect_nonneg (hs.hand_prob hμ).1 fun s' hs' =>
-          ih _ (hn ▸ hl.hand s μ' hμ s' hs') s' rfl
-      | none =>
-        cases ha : Hy.atEdge s with
-        | true =>
-          unfold rateCount
-          rw [stayCount_edge hl _ _ _ _ _ _ hμ ha]
-          exact hW h s
-        | false =>
-          rcases s with _ | ⟨⟨i, x⟩, up⟩
-          · exact absurd ha (by simp [atEdge])
-          · exact (add_nonneg hα (mul_nonneg hlam (stayLen_nonneg _ (hℓ i x)))).trans
-              (hmove i x up hμ ha fun y hy => ih _ (hn ▸ hl.way i x up hμ ha h y hy) _ rfl)
-  exact ⟨hall, fun i x up hh hx => hmove i x up hh hx fun y _ => hall _⟩
+        Hy.rateCount m ℓ α lam W h (⟨i, x⟩ :: up) :=
+  le_stayCount hl hs hu
+    (fun i x => add_nonneg hα (mul_nonneg hlam (stayLen_nonneg _ (hℓ i x)))) hW h
 
 variable [Fintype H]
 

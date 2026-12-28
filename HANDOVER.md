@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 03:29 UTC)
+## Resume here (28 December 2026, 04:03 UTC)
 
-- **State.** `main` is at merge batch 122 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 123 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,22 +16,22 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 123, long-term power if events come at random at a finite rate (see "Next").
-  Since 27 December, 20:12 UTC, the session that had made the merge of 19 December goes on, on a
-  machine and an account of its own and without agents. It works in one checkout, makes one gate per
-  batch there, and pushes to `main` only. The merge batches 1 to 122 are on `main`; the generated
-  files are at batch 122. Files that have not passed the gate yet are kept in the private folder
-  `drafts/merge-tools/b<batch>/`. The paper draft (private folder `drafts/paper-power/`, 136 pages)
-  is in step with `main` up to batch 121. The short document on one candidate metric, which the user
-  asked for in December, is up to date with batch 121 (4 pages, private folder
+- **Running**: batch 124, long-term power if events come as in a Poisson process (see "Next"). Since
+  27 December, 20:12 UTC, the session that had made the merge of 19 December goes on, on a machine
+  and an account of its own and without agents. It works in one checkout, makes one gate per batch
+  there, and pushes to `main` only. The merge batches 1 to 123 are on `main`; the generated files
+  are at batch 122. Files that have not passed the gate yet are kept in the private folder
+  `drafts/merge-tools/b<batch>/`. The paper draft (private folder `drafts/paper-power/`, 137 pages)
+  is in step with `main` up to batch 122. The short document on one candidate metric, which the user
+  asked for in December, is up to date with batch 122 (4 pages, private folder
   `drafts/power-variant/`; the version of batch 116 was sent to the user on 27 December, 23:51 UTC).
-  The weekly limit of this account stood at 25 % at 03:21 UTC, 28 December, and is reset on 1
+  The weekly limit of this account stood at 27 % at 04:01 UTC, 28 December, and is reset on 1
   January, 10:00 UTC. The user, 27 December: "do it economically! keep pushing regularly, and stop
   when reaching 95% of the weekly usage limit.", "before the 95% limit, only stop when you have a
   blocker that only i can resolve and nothing else can be done instead." (ruling 124), and "when a
   5-hour limit lifts, always resume automatically (set a trigger!)" (ruling 125).
-- **Next, in this order.** (1) The point that the short document lists as "without a theorem yet":
-  long-term power for events at a finite rate (batch 123). (2) Open points of the notes:
+- **Next, in this order.** (1) Batch 124: the bound of batch 123 for a random number of events (a
+  Poisson process), then the paper and the short document. (2) Open points of the notes:
   `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md`
   Section 10; further marks "by hand" in Lean headers and in the notes on power
   (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session looks for
@@ -76,7 +76,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 122 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 123 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -722,6 +722,20 @@ step, is in `HISTORY.md`.
   if unaffected persons are added (`weigh_unaffected`); exactly one behaviour follows the rule on a
   hierarchy, and copies do not change it (`per_head_exactly_one`, `per_head_copies`). In
   `notes/weighted-metric.md`, Section 6.1. Results only, no choice of a version.
+- **Merge batch 123 (28 December, GATE-OK at 04:03 UTC): long-term power if events come at random at
+  a finite rate** (three files in `Trial/Power/`; the point that the short document listed as
+  "without a theorem yet"). `LackMean.lean`: the mean lack of power for random counts is at least
+  the lack of power of the mean counts (`lowWeight_le_mean`), and at most by a bound times the mean
+  square error greater (`mean_lowWeight_le`). `RefineTimeMean.lean`: whoever records more events
+  never finds less long-term power, for every record (`metricL_le_ticks`); the mean over all records
+  lies between the coarse model and the formula with the mean count (`levelL_mean_mem`), and these
+  two are near each other if few events are missing (`rateL_le_metricL`). `RefineTimeSpread.lean`:
+  for a given number of events in every stay, at times that are independent in pairs, the formula is
+  above the mean by at most `(θ + 1) (1 − δ)^(−(θ+3)) / (ζ λ ℓ₀ ln 2) + 2 ω_H ℓ'/ln 2` bits, with `θ
+  = max(ξ, η)/ζ`, so the first part falls like one over the rate (`rateL_le_mean`,
+  `rateL_le_mean_rate`). Lemmas were added to `RefineTimeHeld.lean` and `RefineTimeRandom.lean`;
+  their statements are as before. In `notes/hierarchy-metric.md`, Section 3. Open: a random number
+  of events, as in a Poisson process.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

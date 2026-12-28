@@ -495,6 +495,7 @@ import Trial.Power.EventSpreadRandom
 import Trial.Power.I6nI2aNot
 import Trial.Power.IPPointwiseLog
 import Trial.Power.IPPointwiseRound
+import Trial.Power.LackMean
 import Trial.Power.LevelCEnd
 import Trial.Power.LevelCSelection
 import Trial.Power.LimitI
@@ -552,9 +553,11 @@ import Trial.Power.RefineTimeDense
 import Trial.Power.RefineTimeExample
 import Trial.Power.RefineTimeHeld
 import Trial.Power.RefineTimeLow
+import Trial.Power.RefineTimeMean
 import Trial.Power.RefineTimeMetric
 import Trial.Power.RefineTimeRandom
 import Trial.Power.RefineTimeRule
+import Trial.Power.RefineTimeSpread
 import Trial.Power.Relabel
 import Trial.Power.RelabelCountW
 import Trial.Power.RelabelLevels

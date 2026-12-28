@@ -96,6 +96,22 @@ theorem sortedTimes_mem {n : ℕ} {τ : ℕ → ℝ} {k : ℕ} (hk : k < n) :
   obtain ⟨j, hj, e⟩ := Multiset.mem_map.1 ((Multiset.mem_sort _).1 h1)
   exact ⟨j, Multiset.mem_range.1 hj, e.symm⟩
 
+/-- The sorted times are in order from the first event on.
+
+* `n`, `τ`: the number and the times of the events (implicit)
+* `k`, `hk`: the number of an event that is not the last one (the first one implicit)
+
+The result is an inequality. -/
+theorem sortedTimes_succ_le {n : ℕ} {τ : ℕ → ℝ} {k : ℕ} (hk : k + 1 < n) :
+    sortedTimes n τ (k + 1) ≤ sortedTimes n τ (k + 2) := by
+  have hlen : (((Multiset.range n).map τ).sort).length = n := by
+    rw [Multiset.length_sort, Multiset.card_map, Multiset.card_range]
+  show List.getD _ k 0 ≤ List.getD _ (k + 1) 0
+  rw [List.getD_eq_getElem _ _ (by rw [hlen]; omega),
+    List.getD_eq_getElem _ _ (by rw [hlen]; omega)]
+  exact List.pairwise_iff_getElem.1 (Multiset.pairwise_sort _ _) k (k + 1) _ _
+    (Nat.lt_succ_self k)
+
 /-- **The sorted times are in order**, if none is negative.
 
 * `n`, `τ`: the number and the times of the events (implicit)
@@ -110,14 +126,7 @@ theorem sortedTimes_le_succ {n : ℕ} {τ : ℕ → ℝ} (h0 : ∀ k < n, 0 ≤ 
     obtain ⟨j, hj, e⟩ := sortedTimes_mem (τ := τ) hk
     rw [e]
     exact h0 j hj
-  | succ k =>
-    have hlen : (((Multiset.range n).map τ).sort).length = n := by
-      rw [Multiset.length_sort, Multiset.card_map, Multiset.card_range]
-    show List.getD _ k 0 ≤ List.getD _ (k + 1) 0
-    rw [List.getD_eq_getElem _ _ (by rw [hlen]; omega),
-      List.getD_eq_getElem _ _ (by rw [hlen]; omega)]
-    exact List.pairwise_iff_getElem.1 (Multiset.pairwise_sort _ _) k (k + 1) _ _
-      (Nat.lt_succ_self k)
+  | succ k => exact sortedTimes_succ_le hk
 
 /-- The sorted times lie in the stay if the times do.
 
@@ -160,6 +169,69 @@ structure ComesAtRate {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (n : �
   rate : ∀ B, MeasurableSet B →
     ∑' k, μ {ω | k < n ω ∧ τ k ω ∈ B} = ENNReal.ofReal lam * volume (B ∩ Set.Icc 0 ℓ)
 
+/-- **The mean of a sum over the events** is the rate times the integral over the stay.
+
+* `Ω`, `[MeasurableSpace Ω]`, `μ`: the chances and their law (implicit)
+* `n`, `τ`, `lam`, `ℓ`: as in `ComesAtRate` (implicit)
+* `h`: the events come at the rate `lam`
+* `hlam`: the rate is not negative
+* `F`, `hF`, `h0`, `hi`: what an event counts, by its time: measurable, not negative, and with an
+  integral over the stay (the first one implicit)
+
+The result has two parts: the sum is integrable, and an equality. -/
+theorem ComesAtRate.integral_sum {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {n : Ω → ℕ}
+    {τ : ℕ → Ω → ℝ} {lam ℓ : ℝ} (h : ComesAtRate μ n τ lam ℓ) (hlam : 0 ≤ lam)
+    {F : ℝ → ℝ} (hF : Measurable F) (h0 : ∀ x, 0 ≤ F x) (hi : IntegrableOn F (Set.Icc 0 ℓ)) :
+    Integrable (fun ω => ∑ k ∈ Finset.range (n ω), F (τ k ω)) μ ∧
+      ∫ ω, ∑ k ∈ Finset.range (n ω), F (τ k ω) ∂μ = lam * ∫ x in Set.Icc 0 ℓ, F x := by
+  have hA : ∀ k, MeasurableSet {ω | k < n ω} := fun k => h.number (measurableSet_Ioi (a := k))
+  set G : ℝ → ENNReal := fun x => ENNReal.ofReal (F x) with hG
+  have hGm : Measurable G := hF.ennreal_ofReal
+  have hν : Measure.sum (fun k => (μ.restrict {ω | k < n ω}).map (τ k)) =
+      ENNReal.ofReal lam • volume.restrict (Set.Icc 0 ℓ) := by
+    ext B hB
+    rw [Measure.sum_apply _ hB, smul_apply, Measure.restrict_apply hB, smul_eq_mul,
+      ← h.rate B hB]
+    refine tsum_congr fun k => ?_
+    rw [Measure.map_apply (h.time k) hB, Measure.restrict_apply (h.time k hB)]
+    congr 1
+    ext ω
+    exact and_comm
+  have hm : ∀ k, Measurable fun ω => {ω | k < n ω}.indicator (fun ω => G (τ k ω)) ω := fun k =>
+    (hGm.comp (h.time k)).indicator (hA k)
+  have hnn : ∀ ω, 0 ≤ ∑ k ∈ Finset.range (n ω), F (τ k ω) := fun ω =>
+    Finset.sum_nonneg fun _ _ => h0 _
+  have e1 : ∀ ω, ENNReal.ofReal (∑ k ∈ Finset.range (n ω), F (τ k ω)) =
+      ∑' k, {ω | k < n ω}.indicator (fun ω => G (τ k ω)) ω := fun ω => by
+    rw [ENNReal.ofReal_sum_of_nonneg fun _ _ => h0 _, tsum_eq_sum (s := Finset.range (n ω))]
+    · exact Finset.sum_congr rfl fun k hk =>
+        (Set.indicator_of_mem (s := {ω | k < n ω}) (Finset.mem_range.1 hk)
+          (fun ω => G (τ k ω))).symm
+    · intro k hk
+      exact Set.indicator_of_notMem (fun h' : k < n ω => hk (Finset.mem_range.2 h')) _
+  have hS : Measurable fun ω => ∑ k ∈ Finset.range (n ω), F (τ k ω) := by
+    have e : (fun ω => ∑ k ∈ Finset.range (n ω), F (τ k ω)) = fun ω =>
+        (∑' k, {ω | k < n ω}.indicator (fun ω => G (τ k ω)) ω).toReal := funext fun ω => by
+      rw [← e1 ω, ENNReal.toReal_ofReal (hnn ω)]
+    rw [e]
+    exact (Measurable.tsum hm).ennreal_toReal
+  have h1 : ∫⁻ ω, ENNReal.ofReal (∑ k ∈ Finset.range (n ω), F (τ k ω)) ∂μ =
+      ENNReal.ofReal (lam * ∫ x in Set.Icc 0 ℓ, F x) := by
+    simp_rw [e1]
+    rw [lintegral_tsum fun k => (hm k).aemeasurable]
+    have e2 : ∀ k, ∫⁻ ω, {ω | k < n ω}.indicator (fun ω => G (τ k ω)) ω ∂μ =
+        ∫⁻ x, G x ∂((μ.restrict {ω | k < n ω}).map (τ k)) := fun k => by
+      rw [lintegral_indicator (hA k), lintegral_map hGm (h.time k)]
+    simp_rw [e2]
+    rw [← lintegral_sum_measure, hν, lintegral_smul_measure, smul_eq_mul,
+      ← ofReal_integral_eq_lintegral_ofReal hi (Eventually.of_forall h0),
+      ← ENNReal.ofReal_mul hlam]
+  refine ⟨⟨hS.aestronglyMeasurable, ?_⟩, ?_⟩
+  · rw [hasFiniteIntegral_iff_ofReal (Eventually.of_forall hnn), h1]
+    exact ENNReal.ofReal_lt_top
+  · rw [integral_eq_lintegral_of_nonneg_ae (Eventually.of_forall hnn) hS.aestronglyMeasurable, h1,
+      ENNReal.toReal_ofReal (mul_nonneg hlam (integral_nonneg h0))]
+
 /-- **The mean discounted number of events** is the rate times the discounted length of the stay.
 
 * `Ω`, `[MeasurableSpace Ω]`, `μ`: the space of the draws and its law (implicit)
@@ -174,58 +246,9 @@ theorem ComesAtRate.integral {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (ρ : ℝ) :
     Integrable (fun ω => ∑ k ∈ Finset.range (n ω), expFactor ρ (τ k ω)) μ ∧
       ∫ ω, ∑ k ∈ Finset.range (n ω), expFactor ρ (τ k ω) ∂μ = lam * stayLen ρ ℓ := by
-  have hA : ∀ k, MeasurableSet {ω | k < n ω} := fun k => h.number (measurableSet_Ioi (a := k))
-  set F : ℝ → ENNReal := fun x => ENNReal.ofReal (expFactor ρ x) with hF
-  have hFm : Measurable F := (continuous_expFactor ρ).measurable.ennreal_ofReal
-  have hν : Measure.sum (fun k => (μ.restrict {ω | k < n ω}).map (τ k)) =
-      ENNReal.ofReal lam • volume.restrict (Set.Icc 0 ℓ) := by
-    ext B hB
-    rw [Measure.sum_apply _ hB, smul_apply, Measure.restrict_apply hB, smul_eq_mul,
-      ← h.rate B hB]
-    refine tsum_congr fun k => ?_
-    rw [Measure.map_apply (h.time k) hB, Measure.restrict_apply (h.time k hB)]
-    congr 1
-    ext ω
-    exact and_comm
-  have hm : ∀ k, Measurable fun ω => {ω | k < n ω}.indicator (fun ω => F (τ k ω)) ω := fun k =>
-    (hFm.comp (h.time k)).indicator (hA k)
-  have hnn : ∀ ω, 0 ≤ ∑ k ∈ Finset.range (n ω), expFactor ρ (τ k ω) := fun ω =>
-    Finset.sum_nonneg fun _ _ => (expFactor_pos _ _).le
-  have e1 : ∀ ω, ENNReal.ofReal (∑ k ∈ Finset.range (n ω), expFactor ρ (τ k ω)) =
-      ∑' k, {ω | k < n ω}.indicator (fun ω => F (τ k ω)) ω := fun ω => by
-    rw [ENNReal.ofReal_sum_of_nonneg fun _ _ => (expFactor_pos _ _).le,
-      tsum_eq_sum (s := Finset.range (n ω))]
-    · exact Finset.sum_congr rfl fun k hk =>
-        (Set.indicator_of_mem (s := {ω | k < n ω}) (Finset.mem_range.1 hk)
-          (fun ω => F (τ k ω))).symm
-    · intro k hk
-      exact Set.indicator_of_notMem (fun h' : k < n ω => hk (Finset.mem_range.2 h')) _
-  have hG : Measurable fun ω => ∑ k ∈ Finset.range (n ω), expFactor ρ (τ k ω) := by
-    have e : (fun ω => ∑ k ∈ Finset.range (n ω), expFactor ρ (τ k ω)) = fun ω =>
-        (∑' k, {ω | k < n ω}.indicator (fun ω => F (τ k ω)) ω).toReal := funext fun ω => by
-      rw [← e1 ω, ENNReal.toReal_ofReal (hnn ω)]
-    rw [e]
-    exact (Measurable.tsum hm).ennreal_toReal
-  have h1 : ∫⁻ ω, ENNReal.ofReal (∑ k ∈ Finset.range (n ω), expFactor ρ (τ k ω)) ∂μ =
-      ENNReal.ofReal (lam * stayLen ρ ℓ) := by
-    simp_rw [e1]
-    rw [lintegral_tsum fun k => (hm k).aemeasurable]
-    have e2 : ∀ k, ∫⁻ ω, {ω | k < n ω}.indicator (fun ω => F (τ k ω)) ω ∂μ =
-        ∫⁻ x, F x ∂((μ.restrict {ω | k < n ω}).map (τ k)) := fun k => by
-      rw [lintegral_indicator (hA k), lintegral_map hFm (h.time k)]
-    simp_rw [e2]
-    have hi : Integrable (fun x => expFactor ρ x) (volume.restrict (Set.Icc 0 ℓ)) :=
-      (continuous_expFactor ρ).integrableOn_Icc
-    rw [← lintegral_sum_measure, hν, lintegral_smul_measure, smul_eq_mul,
-      ← ofReal_integral_eq_lintegral_ofReal hi
-        (Eventually.of_forall fun _ => (expFactor_pos _ _).le),
-      ← ENNReal.ofReal_mul hlam, stayLen, intervalIntegral.integral_of_le hℓ,
-      integral_Icc_eq_integral_Ioc]
-  refine ⟨⟨hG.aestronglyMeasurable, ?_⟩, ?_⟩
-  · rw [hasFiniteIntegral_iff_ofReal (Eventually.of_forall hnn), h1]
-    exact ENNReal.ofReal_lt_top
-  · rw [integral_eq_lintegral_of_nonneg_ae (Eventually.of_forall hnn) hG.aestronglyMeasurable, h1,
-      ENNReal.toReal_ofReal (mul_nonneg hlam (stayLen_nonneg ρ hℓ))]
+  have key := h.integral_sum hlam (continuous_expFactor ρ).measurable
+    (fun _ => (expFactor_pos _ _).le) (continuous_expFactor ρ).integrableOn_Icc
+  rwa [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hℓ] at key
 
 /-- **Independent times that are spread evenly over the stay come at a rate**, if their number does
 not depend on them. With a number that has a Poisson law this is the Poisson process; the number may

@@ -200,6 +200,25 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
     short, beside what lies ahead and beside the time scale of the persons' discount, one can hold
     the power. Without a discount of the persons and with `λ > 0` holding it always gives too much
     long-term power (`heldVL_lt`).
+  * *Is the mean count enough?* (Batch 123; `LackMean.lean`, `RefineTimeMean.lean`,
+    `RefineTimeSpread.lean`.) `rateVL` reads the lack of power of the *mean* counts at every moment.
+    The events come at random, and the lack of power is convex in the counts. So the mean of the
+    lack is greater (`lowWeight_le_mean`), and the formula gives too much long-term power, never too
+    little. How much?
+    * Whoever records more events never finds less long-term power, for every record
+      (`metricL_le_ticks`). So the mean over all records lies between the coarse model and the
+      formula (`levelL_mean_mem`; the mean is taken where the metric takes means, before the
+      logarithm).
+    * *Few events are missing.* The two ends are at most `(1/ζ) log₂ (1/(1 − δ)) + ω_H ℓ'/ln 2` bits
+      from each other, if the coarse count is everywhere at least the share `1 − δ` of the mean
+      count and no stay is longer than `ℓ'` (`rateL_le_metricL`).
+    * *Many events are missing.* Let every stay have a given number of events, at times that are
+      independent in pairs. Let them be at most the share `δ` of what lies ahead, and let every stay
+      last at least `ℓ₀`. Then the formula is at most
+      `(θ + 1) (1 − δ)^(−(θ+3)) / (ζ λ ℓ₀ ln 2) + 2 ω_H ℓ'/ln 2` bits above the mean, with
+      `θ = max(ξ, η)/ζ` (`rateL_le_mean_rate`; `comesAtRate_of_split` gives such times). The first
+      part falls like `1/λ`: for `ζ = ξ = η = 1`, `δ = 0.1` and 1000 events in the shortest stay it
+      is 0.004 bits. Without a discount of the persons there is no second part.
 
   So the formula for a coarse model that allows for missing events has one more parameter, the rate
   `λ`, which replaces the 1 of a stay by `1 + λ ∫₀^ℓ e^(−ρt) dt`, and reads the power at every
@@ -265,9 +284,9 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
 
 * The compound model as one `WayModel`, and the count of a hierarchy as a sum over goals; Lean has
   the first in the form of an equation (`count_split`), the second for one model.
-* The long-term power for events at a finite rate `λ`: the mean count at every moment of a stay is
-  known, but the mean of the lack of power is more than the lack of power of the mean count, as the
-  power `−η/ζ` is convex [by hand]. How much more is open.
+* Long-term power for events at a finite rate, if the number of the events of a stay is random too,
+  as in a Poisson process: the formula with the mean count is above the mean (`levelL_mean_mem`),
+  but a bound that falls with the rate is proved for given numbers only.
 
 ## 6. Where another definition is possible
 
