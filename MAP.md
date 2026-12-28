@@ -3,7 +3,7 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 673 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 1092 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 1095 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 56 topics. The mark in front of a module:
 
@@ -14,8 +14,8 @@ The modules stand under 56 topics. The mark in front of a module:
   * **link**, 102: compares two metrics, two layers, or a notion of this project with one from the literature
   * **verdicts**, 189: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 123: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
-  * **example**, 127: worked numbers, or a test that a definition can be computed
-  * **tools**, 196: lemmas and constructions that other files use
+  * **example**, 129: worked numbers, or a test that a definition can be computed
+  * **tools**, 197: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
 ## Topics
@@ -24,7 +24,7 @@ The modules stand under 56 topics. The mark in front of a module:
 |---|---|---|---|---|
 | **The metric of the published note** | | | | |
 | [One model out of a hierarchy, and its count](#one-model-out-of-a-hierarchy-and-its-count) | How is the metric computed from a hierarchy of models that refine each other? |  | 16 | 51 |
-| [An example with three levels: two robots at a kerb ramp](#an-example-with-three-levels-two-robots-at-a-kerb-ramp) | What does a hierarchy of models show that one model does not? |  |  | 7 |
+| [An example with three levels: two robots at a kerb ramp](#an-example-with-three-levels-two-robots-at-a-kerb-ramp) | What does a hierarchy of models show that one model does not? |  |  | 9 |
 | [Axioms on the count of one person](#axioms-on-the-count-of-one-person) | Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints? |  | 15 | 33 |
 | [Axioms on the power of all and on long-term power](#axioms-on-the-power-of-all-and-on-long-term-power) | Which axioms force the aggregate over people with their numbers, and the discounted sum over time? |  | 14 | 27 |
 | [One list of axioms for the whole metric](#one-list-of-axioms-for-the-whole-metric) | Do the axioms leave exactly the metric of the note, with exactly one choice of its six numbers? | 1 | 6 | 8 |
@@ -52,7 +52,7 @@ The modules stand under 56 topics. The mark in front of a module:
 | [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 47 |
 | [A principal whose wishes are uncertain](#a-principal-whose-wishes-are-uncertain) | The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do? |  |  | 6 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
-| [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 63 |
+| [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 64 |
 | [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 31 |
 | [Aspirations instead of maximisation](#aspirations-instead-of-maximisation) | Can a robot meet an aspiration, a set of acceptable values, without maximising anything? | 2 | 7 | 11 |
 | [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 10 | 29 |
@@ -187,7 +187,9 @@ What does a hierarchy of models show that one model does not?
 * [`Ramp.Street.blind_limits`](Trial/Power/RampLimits.lean#L1634): Without the crossing in the model even all three limits together hold nobody back: both robots wait on the ramp at least as often as without limits, because the model shows no reason not to.
 * [`Ramp.Street.now_several`](Trial/Power/RampLimits.lean#L1428): If the limit is strong, at least three behaviours obey the rule with right forecasts: one in which both robots do the same, one in which Ada's robot waits on the ramp more often than Ben's, and one in which Ben's does.
 * [`Ramp.Street.corner_waits`](Trial/Power/RampLimits.lean#L1704): The numbers for Ada 12 m from the ramp, if a parcel is worth `W = log 4`, so that without a limit each robot waits on the ramp with the probability 4/5, and the limit has the strength `b = 4 log 4`: still 4/5 if only what nobody could prevent any more is charged; 1/2 with right forecasts; 4/5 and ….
-* **Read first**: `RampModel` (the story and the models), `RampCount` (closed forms), `RampOrder` (which joint action is best), `RampRobots` (robots that decide each for itself), `RampNumbers` (one corner in numbers), `RampTeam` (the two robots as a team, each with its own rule), `RampLimits` (what limits make them do).
+* [`Ramp.Street.corner_accounts`](Trial/Power/RampYear.lean#L786): The street corner over many mornings, with accounts: a parcel is worth `log 4` today, and each robot has an allowance of `1/5` and a price of `4/5 * log 4` divided by what is left.
+* [`Ramp.Street.turns_better`](Trial/Power/RampTurns.lean#L534): Taking turns is better than any fixed arrangement: for two or more mornings it leaves less lack of long-term power.
+* **Read first**: `RampModel` (the story and the models), `RampCount` (closed forms), `RampOrder` (which joint action is best), `RampRobots` (robots that decide each for itself), `RampNumbers` (one corner in numbers), `RampTeam` (the two robots as a team, each with its own rule), `RampLimits` (what limits make them do), `RampYear` (many mornings, with accounts), `RampTurns` (whose turn it is).
 * Notes: [`example-ramp`](notes/example-ramp.md).
 
 | | in the trial, `Trial/` | what it holds |
@@ -199,6 +201,8 @@ What does a hierarchy of models show that one model does not?
 | example | [`Power/RampOrder`](Trial/Power/RampOrder.lean) | The two robots at the ramp: what one, two and three levels say (the finest level turns the best joint action into the worst, for all parameters) |
 | example | [`Power/RampRobots`](Trial/Power/RampRobots.lean) | The two robots at the ramp: deciding together or each for itself (two robots that decide each for itself, and their forecasts of each other) |
 | example | [`Power/RampTeam`](Trial/Power/RampTeam.lean) | The two robots at the kerb ramp as a team, each with its own rule (the two robots as a team, each with the rule that assists within limits) |
+| example | [`Power/RampTurns`](Trial/Power/RampTurns.lean) | Turns at the ramp: the metric when people look ahead over several mornings (looking ahead over several mornings: the metric asks the two robots to take turns) |
+| example | [`Power/RampYear`](Trial/Power/RampYear.lean) | A year of mornings at the ramp (a year of mornings: constant strengths add up, accounts that are carried over do not) |
 
 ### Axioms on the count of one person
 
@@ -1524,6 +1528,7 @@ The note's rule and the proposed rule on a hierarchy of models: does exactly one
 | example | [`Rules/VersionsHabitHome`](Trial/Rules/VersionsHabitHome.lean) | With the robot's own levels, its habits can decide where it ends (with own present levels two habits stay apart) |
 | tools | [`Rules/ClosedSits`](Trial/Rules/ClosedSits.lean) | Only the situations that can come about matter (the metric and the soft rule on a set of situations that no hand-over and no move leaves, such as the proper ones) |
 | tools | [`Rules/HierMemory`](Trial/Rules/HierMemory.lean) | A robot with a memory, and an account that it keeps there (a robot with a memory, and what an account in this memory promises) |
+| tools | [`Rules/HierSeries`](Trial/Rules/HierSeries.lean) | Many plays one after the other, with accounts that are carried over (plays that follow each other, with accounts that are carried over: the promise on harm holds for all plays together) |
 | tools | [`Rules/VersionsPlansBook`](Trial/Rules/VersionsPlansBook.lean) | On a hierarchy: plans that bind the robot for a while (the hierarchy in which the robot chooses plans that bind it) |
 
 ### The note's rule and the proposed rule where situations recur
