@@ -3,7 +3,7 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 673 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 1041 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 1043 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 56 topics. The mark in front of a module:
 
@@ -14,7 +14,7 @@ The modules stand under 56 topics. The mark in front of a module:
   * **link**, 102: compares two metrics, two layers, or a notion of this project with one from the literature
   * **verdicts**, 177: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 121: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
-  * **example**, 122: worked numbers, or a test that a definition can be computed
+  * **example**, 124: worked numbers, or a test that a definition can be computed
   * **tools**, 194: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
@@ -24,7 +24,7 @@ The modules stand under 56 topics. The mark in front of a module:
 |---|---|---|---|---|
 | **The metric of the published note** | | | | |
 | [One model out of a hierarchy, and its count](#one-model-out-of-a-hierarchy-and-its-count) | How is the metric computed from a hierarchy of models that refine each other? |  | 16 | 51 |
-| [An example with three levels: two robots at a kerb ramp](#an-example-with-three-levels-two-robots-at-a-kerb-ramp) | What does a hierarchy of models show that one model does not? |  |  | 5 |
+| [An example with three levels: two robots at a kerb ramp](#an-example-with-three-levels-two-robots-at-a-kerb-ramp) | What does a hierarchy of models show that one model does not? |  |  | 7 |
 | [Axioms on the count of one person](#axioms-on-the-count-of-one-person) | Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints? |  | 15 | 33 |
 | [Axioms on the power of all and on long-term power](#axioms-on-the-power-of-all-and-on-long-term-power) | Which axioms force the aggregate over people with their numbers, and the discounted sum over time? |  | 14 | 27 |
 | [One list of axioms for the whole metric](#one-list-of-axioms-for-the-whole-metric) | Do the axioms leave exactly the metric of the note, with exactly one choice of its six numbers? | 1 | 6 | 8 |
@@ -183,16 +183,22 @@ What does a hierarchy of models show that one model does not?
 * [`Ramp.Street.order_near`](Trial/Power/RampOrder.lean#L799): All three levels, Ada near the ramp: both robots on the ramp is the worst of the four joint actions, one of them on the ramp is best, no matter which, for all parameters.
 * [`Ramp.together_corner`](Trial/Power/RampNumbers.lean#L569): What robots do that decide together, with the soft rule of the metric and `β = 20`, from 12 m away.
 * [`Ramp.alone_corner`](Trial/Power/RampNumbers.lean#L686): What robots do that decide each for itself, with `β = 20`, from 12 m away.
-* **Read first**: `RampModel` (the story and the models), `RampCount` (closed forms), `RampOrder` (which joint action is best), `RampRobots` (robots that decide each for itself), `RampNumbers` (one corner in numbers).
+* [`Ramp.Street.near_limits`](Trial/Power/RampLimits.lean#L1508): Ada near the ramp, all three levels in the model: each of the three limits is enough to keep the second robot off.
+* [`Ramp.Street.blind_limits`](Trial/Power/RampLimits.lean#L1581): Without the crossing in the model even all three limits together hold nobody back: both robots wait on the ramp at least as often as without limits, because the model shows no reason not to.
+* [`Ramp.Street.now_several`](Trial/Power/RampLimits.lean#L1375): If the limit is strong, at least three behaviours obey the rule with right forecasts: one in which both robots do the same, one in which Ada's robot waits on the ramp more often than Ben's, and one in which Ben's does.
+* [`Ramp.Street.corner_waits`](Trial/Power/RampLimits.lean#L1651): The numbers for Ada 12 m from the ramp, if a parcel is worth `W = log 4`, so that without a limit each robot waits on the ramp with the probability 4/5, and the limit has the strength `b = 4 log 4`: still 4/5 if only what nobody could prevent any more is charged; 1/2 with right forecasts; 4/5 and ….
+* **Read first**: `RampModel` (the story and the models), `RampCount` (closed forms), `RampOrder` (which joint action is best), `RampRobots` (robots that decide each for itself), `RampNumbers` (one corner in numbers), `RampTeam` (the two robots as a team, each with its own rule), `RampLimits` (what limits make them do).
 * Notes: [`example-ramp`](notes/example-ramp.md).
 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
 | example | [`Power/RampCount`](Trial/Power/RampCount.lean) | The two robots at the ramp: the counts and the powerlessness at every situation (closed forms for the example with three levels (RampModel)) |
+| example | [`Power/RampLimits`](Trial/Power/RampLimits.lean) | The two robots at the kerb ramp, with limits: what each reading makes them do (the two robots with limits: what each way to count the contribution to harm makes them do) |
 | example | [`Power/RampModel`](Trial/Power/RampModel.lean) | An example with three levels: two robots at a kerb ramp (two persons, two robots, three levels, the finest one continuous (note example-ramp)) |
 | example | [`Power/RampNumbers`](Trial/Power/RampNumbers.lean) | The two robots at the ramp: one corner in numbers (the same in numbers) |
 | example | [`Power/RampOrder`](Trial/Power/RampOrder.lean) | The two robots at the ramp: what one, two and three levels say (the finest level turns the best joint action into the worst, for all parameters) |
 | example | [`Power/RampRobots`](Trial/Power/RampRobots.lean) | The two robots at the ramp: deciding together or each for itself (two robots that decide each for itself, and their forecasts of each other) |
+| example | [`Power/RampTeam`](Trial/Power/RampTeam.lean) | The two robots at the kerb ramp as a team, each with its own rule (the two robots as a team, each with the rule that assists within limits) |
 
 ### Axioms on the count of one person
 
