@@ -3,7 +3,7 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 673 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 988 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 994 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 56 topics. The mark in front of a module:
 
@@ -12,10 +12,10 @@ The modules stand under 56 topics. The mark in front of a module:
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
   * **version**, 311: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 93: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 169: which axioms a given metric or rule meets, without a characterisation
+  * **verdicts**, 172: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 120: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
   * **example**, 116: worked numbers, or a test that a definition can be computed
-  * **tools**, 177: lemmas and constructions that other files use
+  * **tools**, 180: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
 ## Topics
@@ -23,7 +23,7 @@ The modules stand under 56 topics. The mark in front of a module:
 | topic | question | main theorems | library | trial |
 |---|---|---|---|---|
 | **The metric of the published note** | | | | |
-| [One model out of a hierarchy, and its count](#one-model-out-of-a-hierarchy-and-its-count) | How is the metric computed from a hierarchy of models that refine each other? |  | 16 | 25 |
+| [One model out of a hierarchy, and its count](#one-model-out-of-a-hierarchy-and-its-count) | How is the metric computed from a hierarchy of models that refine each other? |  | 16 | 31 |
 | [An example with three levels: two robots at a kerb ramp](#an-example-with-three-levels-two-robots-at-a-kerb-ramp) | What does a hierarchy of models show that one model does not? |  |  | 5 |
 | [Axioms on the count of one person](#axioms-on-the-count-of-one-person) | Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints? |  | 15 | 33 |
 | [Axioms on the power of all and on long-term power](#axioms-on-the-power-of-all-and-on-long-term-power) | Which axioms force the aggregate over people with their numbers, and the discounted sum over time? |  | 14 | 27 |
@@ -138,8 +138,11 @@ How is the metric computed from a hierarchy of models that refine each other?
 | verdicts | [`Power/RefineTimeDense`](Trial/Power/RefineTimeDense.lean) | Ever denser records: power and long-term power tend to those in continuous time (power and long-term power for ever denser records of events tend to those in continuous time) |
 | verdicts | [`Power/RefineTimeHeld`](Trial/Power/RefineTimeHeld.lean) | Holding the power over a stay: how far the long-term power can be off (how far the long-term power is off if the power at the beginning of a stay is held for the whole stay) |
 | verdicts | [`Power/RefineTimeLow`](Trial/Power/RefineTimeLow.lean) | Long-term power when events are recorded during the stays (the count of powerlessness when a finer model records events during the stays) |
+| verdicts | [`Power/RefineTimeMean`](Trial/Power/RefineTimeMean.lean) | Long-term power if events come at random at a finite rate (long-term power if events come at random at a finite rate: the mean over all records lies between the coarse model and the formula with the mean count) |
+| verdicts | [`Power/RefineTimePoisson`](Trial/Power/RefineTimePoisson.lean) | Long-term power if events come as in a Poisson process (long-term power if events come as in a Poisson process: how far the formula with the mean count is above the mean over all records) |
 | verdicts | [`Power/RefineTimeRandom`](Trial/Power/RefineTimeRandom.lean) | Events on the way that nobody has recorded, and of which only a rate is known (events at random times: the mean of the count, and its limit when very many are recorded) |
 | verdicts | [`Power/RefineTimeRule`](Trial/Power/RefineTimeRule.lean) | The robot's rule for ever denser records (the robot's rule for ever denser records of events tends to the rule in continuous time) |
+| verdicts | [`Power/RefineTimeSpread`](Trial/Power/RefineTimeSpread.lean) | How far the formula with the mean count is off if many events are missing (for a given number of independent events in every stay the formula is above the mean by a term that falls like one over the rate) |
 | verdicts | [`Power/StayLength`](Trial/Power/StayLength.lean) | The value of a stay: what may depend on where time is cut (what a stay may add so that recorded events change the count only by a term for the event) |
 | needed | [`Power/CompoundH1Not`](Trial/Power/CompoundH1Not.lean) | Counterexample: a refinement with proportional capabilities can change the count (counterexample to a claim of the public note) |
 | needed | [`Power/CompoundSame`](Trial/Power/CompoundSame.lean) | All actions of one decision must be evaluated on the same hierarchy of models (without this condition two actions with the same consequence can get different values) |
@@ -147,6 +150,9 @@ How is the metric computed from a hierarchy of models that refine each other?
 | example | [`Power/RefineTimeExample`](Trial/Power/RefineTimeExample.lean) | An example in which the assumed rate of unrecorded events decides what is better (a museum: the assumed rate of unrecorded events decides which of two options is better) |
 | tools | [`Power/DrawnRec`](Trial/Power/DrawnRec.lean) | Linear recursions with randomly drawn coefficients (linear recursions with random coefficients: limits and means) |
 | tools | [`Power/EventSpread`](Trial/Power/EventSpread.lean) | Many events in a stay, evenly spread in the limit (many events in a stay, evenly spread in the limit: discounted numbers and sums over the parts of the stay) |
+| tools | [`Power/LackHarmonic`](Trial/Power/LackHarmonic.lean) | The mean of the lack of power lies between two means of the counts (for exponents at most ζ the mean lack of power is at most the lack of power of the harmonic means of the counts) |
+| tools | [`Power/LackMean`](Trial/Power/LackMean.lean) | The mean of the lack of power, if the counts are random (the mean lack of power for random counts, against the lack of power of the mean counts) |
+| tools | [`Power/PoissonEvents`](Trial/Power/PoissonEvents.lean) | Events that come as in a Poisson process (the mean of one over the number of the events that are still to come, for a Poisson process and for a given number of independent times) |
 | tools | [`Power/StayCount`](Trial/Power/StayCount.lean) | The count with a value for each stay (the count with a value for each stay; means and limits over such values) |
 
 ### An example with three levels: two robots at a kerb ramp
