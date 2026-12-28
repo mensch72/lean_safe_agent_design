@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 17:16 UTC)
+## Resume here (28 December 2026, 17:46 UTC)
 
-- **State.** `main` is at merge batch 138 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 139 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,8 +16,8 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: nothing in Lean. Paper draft (158 pages, Section 14.3) and the short document on the
-  rule within limits are at batch 138.
+- **Running**: nothing in Lean. Next: generated files, the paper draft (Section 14) and the short
+  document on the rule within limits for batch 139.
 - **Next, in this order.** (1) Perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln
   2`, which does not fall with the rate. (2) Open points of the notes: `notes/weighted-metric.md`
   Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10,
@@ -63,7 +63,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 138 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 139 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -973,6 +973,21 @@ step, is in `HISTORY.md`.
   condition on the situations is left (`HierProposal.HelpsBesides.promise`; whatever people do
   `KeepsAccount.play_le_plan`; with constant strengths `steady_planned_le`). Open: levels that read
   the accounts, several robots, accounts that are filled again, a continuum.
+- **Merge batch 139 (28 December, GATE-OK at 17:46 UTC): the least budget of one choice, accounts
+  that are filled up, several robots each with its own allowances.** Five new files in
+  `Trial/Rules/`; note: `notes/proposed-rule.md`, Sections 6 and 9.9. `Budget.lean`: what one soft
+  choice costs on average is at most `C` for every `C ≥ 0` with `(n − 1)·e^(U − 1) ≤ C·e^C`; the
+  least such number is Lambert's function, a third to two thirds of the old constant `U + ln n` in
+  the cases of the note's table, and no smaller number works (`isBudget_iff_forall`), also not for
+  whole plays (`Vase.least_in_plays` in `HierBudget.lean`, which has the old bounds with the new
+  constant). The files of batch 138 now use any budget. `HierRefill.lean`: at most `ρ` per unit of
+  time is paid into an account (`HierProposal.HelpsBesides.promise_filled`). `HierTeamAccount.lean`:
+  several robots that choose at the same time, each with its own allowances; each pays for its share
+  beside an arrangement, needs no forecast of the others, and the sum of the allowances bounds what
+  the team makes worse, for any number of choices (`Team.Thrifty.promise`), whatever people do
+  (`Team.play_le`). `HierTeamDegree.lean`: with hard limits the degree of responsibility of the
+  robots as a group is at most this sum in every single play (`Team.Covered.degree_le`). Open:
+  levels that read the accounts, robots with different models, a continuum.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

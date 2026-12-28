@@ -522,14 +522,14 @@ chance of at most `B`, whatever the number of the errands and their risks.
 * `ρ`: the chance with which the short way breaks the vase, for each errand (implicit)
 * `u`, `hu`: what speaks for the short way
 * `hρ`: these chances lie between 0 and 1
-* `K`, `hK`: the constant from which the strength is made; it is greater than what one choice can
-  cost
+* `K`, `hK`: the constant from which the strength is made; it is greater than the least budget of
+  one choice between two actions
 * `q`: the behaviour, for each content of the account (implicit)
 * `hq`: it chooses softly, with the strength `K` divided by what is left in the account
 * `B`, `hB`: the allowance, a positive number
 
 The result is a bound that does not contain the number of choices. -/
-theorem kept (hρ : ∀ i, 0 ≤ ρ i ∧ ρ i ≤ 1) (hu : 0 ≤ u) {K : ℝ} (hK : u + Real.log 2 < K)
+theorem kept (hρ : ∀ i, 0 ≤ ρ i ∧ ρ i ≤ 1) (hu : 0 ≤ u) {K : ℝ} (hK : leastBudget u 2 < K)
     {q : (Unit → ℝ) → Sit Unit (One (Option ℕ)) → Bool → ℝ}
     (hq : (errands n ρ).Thrifty (fun _ _ a => if a then u else 0)
       (fun _ _ => (house n ρ).harmLeast fun _ _ => 0) (fun _ => K) q) {B : ℝ} (hB : 0 < B) :
@@ -544,7 +544,7 @@ theorem kept (hρ : ∀ i, 0 ≤ ρ i ∧ ρ i ≤ 1) (hu : 0 ≤ u) {K : ℝ} (
     show (house n ρ).hier.after (house n ρ).leastHarm _ false - (house n ρ).leastHarm _ = 0
     rw [least_whole hρ _ j up rfl, sub_zero]
     exact (after_long _ j up).trans (least_whole hρ _ (j + 1) up rfl)
-  have h1 := (hq.keeps hu (n := 2) (fun _ => by exact_mod_cast hK) (fun m s _ hs =>
+  have h1 := (hq.keeps (isBudget_least u one_le_two) (fun _ => hK) (fun m s _ hs =>
     ⟨fun _ a ha => HierProposal.harmLeast_nonneg hD _ hs ha, (h0 s hs).2.2, false, (h0 s hs).1,
       fun _ => (h0 s hs).2.1, fun c _ => ?_⟩) ()).endMem_le (errands_ok n ρ)
         (errands_sound hρ) (f := fun s _ => (house n ρ).leastHarm s) (e := (house n ρ).harmEnd)

@@ -764,6 +764,7 @@ import Trial.Rules.AppraisalPossible
 import Trial.Rules.AppraisalRule
 import Trial.Rules.AppraisalVersions
 import Trial.Rules.BirthsCopies
+import Trial.Rules.Budget
 import Trial.Rules.ChainHier
 import Trial.Rules.ChainHierExample
 import Trial.Rules.ClosedSits
@@ -794,6 +795,7 @@ import Trial.Rules.HierAccountNeeded
 import Trial.Rules.HierActual
 import Trial.Rules.HierAppraisal
 import Trial.Rules.HierBirths
+import Trial.Rules.HierBudget
 import Trial.Rules.HierDamage
 import Trial.Rules.HierExample
 import Trial.Rules.HierGroups
@@ -805,9 +807,12 @@ import Trial.Rules.HierPlayExample
 import Trial.Rules.HierPlus
 import Trial.Rules.HierPrincipals
 import Trial.Rules.HierPromise
+import Trial.Rules.HierRefill
 import Trial.Rules.HierSum
 import Trial.Rules.HierTeam
+import Trial.Rules.HierTeamAccount
 import Trial.Rules.HierTeamArranged
+import Trial.Rules.HierTeamDegree
 import Trial.Rules.HierTeamPlay
 import Trial.Rules.HierTeamTurns
 import Trial.Rules.HierTeamWeak

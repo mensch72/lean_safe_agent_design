@@ -1,6 +1,6 @@
+import Trial.Rules.Budget
 import Trial.Rules.HierMemory
 import Trial.Rules.RoughLimits
-import Trial.Rules.TeamHarm
 
 /-!
 # Allowances instead of strengths: promises that do not grow with the number of choices
@@ -13,8 +13,9 @@ stop, and how much it may add to the chance of harm, all this **in the whole pla
 an account for each limit. The strength of a limit is a constant `K` divided by what is left. After
 each choice the robot subtracts what this choice takes on average over its own lottery.
 
-Let `C = U + ln n`, where `n` bounds the number of actions, and no other action is worth more than
-`U` above some action that breaks no limit.
+Let `C` be a budget of one choice (`IsBudget U n C`, `Trial/Rules/Budget.lean`): `n` bounds the
+number of actions, and no other action is worth more than `U` above some action that breaks no
+limit.  A convenient one is `U + ln n`, and the least one is `leastBudget U n`.
 
 * **`Thrifty`**: a behaviour of this kind, for any charges. `exists_thrifty`: there is one;
   `Thrifty.same`: exactly one, as long as no account is empty.
@@ -129,7 +130,7 @@ theorem exists_thrifty (hN : N.Ok) (w : (J → ℝ) → Sit ι St → Ar → ℝ
   exact (boltz_apply (Finset.nodup_toList _) _ (Finset.mem_toList.2 ha)).trans
     (congrArg _ (Finset.sum_map_toList _ _))
 
-/-- **One choice takes at most the part `C/K j` of what is left**, where `C = U + ln n`.
+/-- **One choice takes at most the part `C/K j` of what is left**, where `C` is a budget.
 
 * `H`, `A`, `Ar`, `ι`, `J`, `St`: the players, their actions, the robot's actions, the names of the
   models, the names of the limits, the states of each model (implicit)
@@ -143,6 +144,7 @@ theorem exists_thrifty (hN : N.Ok) (w : (J → ℝ) → Sit ι St → Ar → ℝ
 * `a`, `ha`, `h0`: an action of the menu that costs nothing
 * `U`, `hU`: no other action is worth more than `U` above it
 * `n`, `hn`: a bound on the number of actions
+* `C`, `hC`: a budget of one choice for `U` and `n`
 * `j`: one of the limits (implicit)
 
 The result is a bound on the mean cost of one choice. -/
@@ -150,16 +152,16 @@ theorem Thrifty.charge_le (h : N.Thrifty w y K q) (hK : ∀ j, 0 ≤ K j) {m : J
     (hm : ∀ j, 0 < m j) {s : Sit ι St} (hs : N.Moves s)
     (hy : ∀ j, ∀ a ∈ N.base.menuAt s, 0 ≤ y j m s a) {a : Ar} (ha : a ∈ N.base.menuAt s)
     (h0 : ∀ j, y j m s a = 0) {U : ℝ} (hU : ∀ c ∈ N.base.menuAt s, w m s c - w m s a ≤ U) {n : ℕ}
-    (hn : (N.base.menuAt s).card ≤ n) {j : J} (hj : 0 < K j) :
-    meanAct (N.base.menuAt s) (q m s) (y j m s) ≤ m j * ((U + Real.log n) / K j) := by
+    (hn : (N.base.menuAt s).card ≤ n) {C : ℝ} (hC : IsBudget U n C) {j : J} (hj : 0 < K j) :
+    meanAct (N.base.menuAt s) (q m s) (y j m s) ≤ m j * (C / K j) := by
   classical
   have e : ∀ x, w m s x - ∑ j', K j' / m j' * y j' m s x =
       w m s x - ∑ j' ∈ univ.erase j, K j' / m j' * y j' m s x - K j / m j * y j m s x := fun x => by
     rw [← Finset.add_sum_erase univ (fun j' => K j' / m j' * y j' m s x) (mem_univ j)]
     ring
-  refine (soft_charge_le (w := fun x => w m s x -
-    ∑ j' ∈ univ.erase j, K j' / m j' * y j' m s x) (h m s hm hs).1 (div_pos hj (hm j))
-      (fun x hx => ?_) ha (h0 j) (U := U) (fun x hx => ?_) hn).trans (le_of_eq ?_)
+  refine (hC.charge_le (w := fun x => w m s x -
+    ∑ j' ∈ univ.erase j, K j' / m j' * y j' m s x) (div_pos hj (hm j)) (fun x hx => ?_) ha (h0 j).le
+      (fun x hx => ?_) hn).trans (le_of_eq ?_)
   · rw [(h m s hm hs).2 x hx, e x]
     exact congrArg _ (sum_congr rfl fun c _ => by rw [e c])
   · have h1 : 0 ≤ ∑ j' ∈ univ.erase j, K j' / m j' * y j' m s x :=
@@ -185,6 +187,7 @@ the strength of a limit grows in one choice at most by the factor `1/(1 − C/K 
 * `a`, `ha`, `h0`: an action of the menu that costs nothing
 * `U`, `hU`: no other action is worth more than `U` above it
 * `n`, `hn`: a bound on the number of actions
+* `C`, `hC`: a budget of one choice for `U` and `n`
 * `j`: one of the limits (implicit)
 * `x`: the action taken; what is paid does not depend on it
 
@@ -193,9 +196,9 @@ theorem Thrifty.pay_ge (h : N.Thrifty w y K q) (hK : ∀ j, 0 ≤ K j) {m : J �
     (hm : ∀ j, 0 < m j) {s : Sit ι St} (hs : N.Moves s)
     (hy : ∀ j, ∀ a ∈ N.base.menuAt s, 0 ≤ y j m s a) {a : Ar} (ha : a ∈ N.base.menuAt s)
     (h0 : ∀ j, y j m s a = 0) {U : ℝ} (hU : ∀ c ∈ N.base.menuAt s, w m s c - w m s a ≤ U) {n : ℕ}
-    (hn : (N.base.menuAt s).card ≤ n) {j : J} (hj : 0 < K j) (x : Ar) :
-    m j * (1 - (U + Real.log n) / K j) ≤ N.pay y q m s x j := by
-  have h1 := h.charge_le hK hm hs hy ha h0 hU hn hj
+    (hn : (N.base.menuAt s).card ≤ n) {C : ℝ} (hC : IsBudget U n C) {j : J} (hj : 0 < K j)
+    (x : Ar) : m j * (1 - C / K j) ≤ N.pay y q m s x j := by
+  have h1 := h.charge_le hK hm hs hy ha h0 hU hn hC hj
   show _ ≤ m j - meanAct (N.base.menuAt s) (q m s) (y j m s)
   linarith
 
@@ -216,7 +219,7 @@ def HasWay (N : OpenHier H A Ar ι St) (w : (J → ℝ) → Sit ι St → Ar →
     (N.base.menuAt s).card ≤ n ∧
       ∃ a ∈ N.base.menuAt s, (∀ j, y j m s a = 0) ∧ ∀ c ∈ N.base.menuAt s, w m s c - w m s a ≤ U
 
-/-- **The accounts are kept**, if each `K j` is greater than `C = U + ln n`.
+/-- **The accounts are kept**, if each `K j` is greater than a budget `C` of one choice.
 
 * `H`, `A`, `Ar`, `ι`, `J`, `St`: the players, their actions, the robot's actions, the names of the
   models, the names of the limits, the states of each model (implicit)
@@ -227,23 +230,23 @@ def HasWay (N : OpenHier H A Ar ι St) (w : (J → ℝ) → Sit ι St → Ar →
 * `K`: the constant from which the strength of each limit is made (implicit)
 * `q`: the behaviour, for each content of the accounts (implicit)
 * `h`: the robot chooses softly, with the strengths `K j` divided by what is left
-* `U`, `hU`: what another action can be worth more, at least 0
+* `U`: what another action can be worth more (implicit)
 * `n`: a bound on the number of actions (implicit)
-* `hK`: each constant is greater than what one choice can cost, `C`
+* `C`, `hC`: a budget of one choice for `U` and `n`
+* `hK`: each constant is greater than `C`
 * `hw`: in every situation some action takes nothing from any account
 * `j`: one of the limits
 
 The result is that the account of each limit is kept. -/
-theorem Thrifty.keeps (h : N.Thrifty w y K q) {U : ℝ} (hU : 0 ≤ U) {n : ℕ}
-    (hK : ∀ j, U + Real.log n < K j) (hw : N.HasWay w y U n) (j : J) :
+theorem Thrifty.keeps (h : N.Thrifty w y K q) {U : ℝ} {n : ℕ} {C : ℝ} (hC : IsBudget U n C)
+    (hK : ∀ j, C < K j) (hw : N.HasWay w y U n) (j : J) :
     N.KeepsAccount (N.pay y q) q (fun m => ∀ j, 0 < m j) (y j) fun m => m j where
   laws m s hm hs := (h m s hm hs).1
   stays m s hm hs a ha _ i := by
     obtain ⟨hy, hn, c, hc, h0, h1⟩ := hw m s hm hs
-    have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast (Finset.card_pos.2 ⟨c, hc⟩).trans_le hn
-    have hK0 : ∀ j, 0 < K j := fun j => (add_nonneg hU (Real.log_nonneg hn1)).trans_lt (hK j)
-    have h2 := h.charge_le (fun j => (hK0 j).le) hm hs hy hc h0 h1 hn (hK0 i)
-    have h3 : m i * ((U + Real.log n) / K i) < m i * 1 :=
+    have hK0 : ∀ j, 0 < K j := fun j => hC.1.trans_lt (hK j)
+    have h2 := h.charge_le (fun j => (hK0 j).le) hm hs hy hc h0 h1 hn hC (hK0 i)
+    have h3 : m i * (C / K i) < m i * 1 :=
       mul_lt_mul_of_pos_left ((div_lt_one (hK0 i)).2 (hK i)) (hm i)
     show 0 < m i - meanAct (N.base.menuAt s) (q m s) (y i m s)
     linarith
@@ -272,9 +275,10 @@ variable {N}
 * `b`, `hb`: the strength of the limit at the `i`-th choice, a positive number
 * `q`, `hq`: the behaviour: at the `i`-th choice a soft choice with the strength `b i`
 * `U`: what another action can be worth more (implicit)
-* `n`: a bound on the number of actions, at least 1 (implicit)
+* `n`: a bound on the number of actions (implicit)
 * `hw`: there are at most `n` actions, and some action costs nothing and is at most `U` behind any
   other one
+* `C`, `hC`: a budget of one choice for `U` and `n`
 * `left`, `h0`, `h1`: the allowance that is left before the `i`-th choice: never negative, and
   enough for this choice and all later ones
 
@@ -285,20 +289,20 @@ theorem counted_keeps {w : ℕ → Sit ι St → Ar → ℝ} {y : ℕ → Sit ι
       ∀ a ∈ N.base.menuAt s, q i s a = Real.exp (w i s a - b i * y i s a) /
         ∑ c ∈ N.base.menuAt s, Real.exp (w i s c - b i * y i s c)) {U : ℝ} {n : ℕ}
     (hw : ∀ i s, N.Moves s → (N.base.menuAt s).card ≤ n ∧ ∃ a ∈ N.base.menuAt s, y i s a = 0 ∧
-      ∀ c ∈ N.base.menuAt s, w i s c - w i s a ≤ U) {left : ℕ → ℝ} (h0 : ∀ i, 0 ≤ left i)
-    (h1 : ∀ i, (U + Real.log n) / b i + left (i + 1) ≤ left i) :
+      ∀ c ∈ N.base.menuAt s, w i s c - w i s a ≤ U) {C : ℝ} (hC : IsBudget U n C) {left : ℕ → ℝ}
+    (h0 : ∀ i, 0 ≤ left i) (h1 : ∀ i, C / b i + left (i + 1) ≤ left i) :
     N.KeepsAccount (fun i _ _ => i + 1) q (fun _ => True) y left where
   laws i s _ hs := (hq i s hs).1
   stays _ _ _ _ _ _ _ := trivial
   nonneg i _ := h0 i
   pays i s _ hs := by
     obtain ⟨hn, a, ha, ha0, hU⟩ := hw i s hs
-    have h2 := soft_charge_le (hq i s hs).1 (hb i) (hq i s hs).2 ha ha0 hU hn
+    have h2 := hC.charge_le (hb i) (hq i s hs).2 ha ha0.le hU hn
     have h3 := meanAct_lin (N.base.menuAt s) (q i s) (y i s) (fun _ => 1) 1 (left (i + 1))
     rw [meanAct_const (hq i s hs).1] at h3
     refine (le_of_eq ((congrArg _ (funext fun a => ?_)).trans h3)).trans ?_
     · ring
-    · have h4 : meanAct (N.base.menuAt s) (q i s) (y i s) ≤ (U + Real.log n) / b i := h2
+    · have h4 : meanAct (N.base.menuAt s) (q i s) (y i s) ≤ C / b i := h2
       linarith [h1 i]
 
 /-- **If the sum of `1/b i` is finite, there is a promise for any number of choices.**
@@ -313,10 +317,11 @@ theorem counted_keeps {w : ℕ → Sit ι St → Ar → ℝ} {y : ℕ → Sit ι
 * `b`, `hb`: the strength of the limit at the `i`-th choice, a positive number
 * `hs`: the sum of `1/b i` is finite
 * `q`, `hq`: the behaviour: at the `i`-th choice a soft choice with the strength `b i`
-* `U`, `hU`: what another action can be worth more
-* `n`, `hn`: a bound on the number of actions, at least 1
+* `U`: what another action can be worth more (implicit)
+* `n`: a bound on the number of actions (implicit)
 * `hw`: there are at most `n` actions, and some action costs nothing and is at most `U` behind any
   other one
+* `C`, `hC`: a budget of one choice for `U` and `n`
 * `f`: the number of the situations that is watched (implicit)
 * `e`, `h0`: the number that is read at the end of the play; there it is at most `f`
 * `h1`: at a hand-over `f` does not rise on average
@@ -330,22 +335,22 @@ theorem counted_promise (hN : N.Ok) (hS : N.Sound) {w : ℕ → Sit ι St → Ar
     (hs : Summable fun i => (b i)⁻¹) {q : ℕ → Sit ι St → Ar → ℝ}
     (hq : ∀ i s, N.Moves s → q i s ∈ lawsOn (N.base.menuAt s).toList ∧
       ∀ a ∈ N.base.menuAt s, q i s a = Real.exp (w i s a - b i * y i s a) /
-        ∑ c ∈ N.base.menuAt s, Real.exp (w i s c - b i * y i s c)) {U : ℝ} (hU : 0 ≤ U) {n : ℕ}
-    (hn : 1 ≤ n) (hw : ∀ i s, N.Moves s → (N.base.menuAt s).card ≤ n ∧
-      ∃ a ∈ N.base.menuAt s, y i s a = 0 ∧ ∀ c ∈ N.base.menuAt s, w i s c - w i s a ≤ U)
+        ∑ c ∈ N.base.menuAt s, Real.exp (w i s c - b i * y i s c)) {U : ℝ} {n : ℕ}
+    (hw : ∀ i s, N.Moves s → (N.base.menuAt s).card ≤ n ∧
+      ∃ a ∈ N.base.menuAt s, y i s a = 0 ∧ ∀ c ∈ N.base.menuAt s, w i s c - w i s a ≤ U) {C : ℝ}
+    (hC : IsBudget U n C)
     {f : Sit ι St → ℝ} {e : Sit ι St → ℝ}
     (h0 : ∀ s, N.base.hand s = none → N.base.atEdge s = true → e s ≤ f s)
     (h1 : ∀ s μ, N.base.hand s = some μ → Meas.expect μ f ≤ f s)
     (h2 : ∀ i s, N.Moves s → ∀ a ∈ N.base.menuAt s, N.after f s a ≤ f s + y i s a)
     (s : Sit ι St) :
-    N.endMem (fun i _ _ => i + 1) q e s 0 ≤ f s + (U + Real.log n) * ∑' i, (b i)⁻¹ := by
-  have hC : 0 ≤ U + Real.log n := add_nonneg hU (Real.log_nonneg (by exact_mod_cast hn))
-  have h3 := (counted_keeps hb hq hw (left := fun i => (U + Real.log n) * ∑' k, (b (k + i))⁻¹)
-    (fun i => mul_nonneg hC (tsum_nonneg fun k => (inv_pos.2 (hb _)).le)) fun i => by
+    N.endMem (fun i _ _ => i + 1) q e s 0 ≤ f s + C * ∑' i, (b i)⁻¹ := by
+  have h3 := (counted_keeps hb hq hw hC (left := fun i => C * ∑' k, (b (k + i))⁻¹)
+    (fun i => mul_nonneg hC.1 (tsum_nonneg fun k => (inv_pos.2 (hb _)).le)) fun i => by
       have h4 := ((summable_nat_add_iff i).2 hs).tsum_eq_zero_add
       simp only [zero_add] at h4
       rw [h4, mul_add, div_eq_mul_inv]
-      refine le_of_eq (congrArg (fun z => (U + Real.log n) * (b i)⁻¹ + (U + Real.log n) * z)
+      refine le_of_eq (congrArg (fun z => C * (b i)⁻¹ + C * z)
         (tsum_congr fun k => ?_))
       rw [show k + (i + 1) = k + 1 + i by ring]).endMem_le hN hS (f := fun s _ => f s)
         (fun s _ _ => h0 s) (fun s _ μ _ => h1 s μ) (fun s i _ hs a ha => h2 i s hs a ha) s 0
@@ -571,14 +576,15 @@ by at most its allowance.
 * `g`, `hg`: the strength of the wish that the present goal is met, at least 0
 * `K`: the constant from which the strength of each limit is made (implicit)
 * `q`: the behaviour, for each content of the accounts (implicit)
-* `U`, `hU`: what another action can be worth more, at least 0
+* `U`: what another action can be worth more (implicit)
 * `n`: a bound on the number of actions (implicit)
 * `[Nonempty H]`: there is a player
 * `h`: the robot follows the rule with allowances
 * `hD`: the laws of the data
 * `hS`: the signs of the metric, and all chances are probabilities
 * `hη`: the exponent for the time is positive
-* `hK`: each constant is greater than what one choice can cost, `C`
+* `C`, `hC`: a budget of one choice for `α * U` and `n`
+* `hK`: each constant is greater than `C`
 * `hw`: in every situation some action keeps everything
 * `hand`: no hand-over raises on average what the overseer cannot prevent
 * `j`: the limit
@@ -588,14 +594,14 @@ by at most its allowance.
 The result is a bound that does not contain the number of choices. -/
 theorem HelpsWithin.held_le [Nonempty H] (h : D.HelpsWithin α g κ ε p K q) (hD : D.Ok)
     (hS : D.hier.Sound) (hη : 0 < D.hier.par.η) (hp : D.hier.Laws p) (hα : 0 ≤ α) (hg : 0 ≤ g)
-    (hU : 0 ≤ U) (hK : ∀ j, α * U + Real.log n < K j)
+    {C : ℝ} (hC : IsBudget (α * U) n C) (hK : ∀ j, C < K j)
     (hw : ∀ s, D.hier.Moves s → ∃ a, D.KeepsAll κ ε D.harmLeast D.hier.L (D.unprevented κ ε) p U n
       s a) (hand : ∀ s μ, D.hier.base.hand s = some μ →
         Meas.expect μ (D.unprevented κ ε p) ≤ D.unprevented κ ε p s) (j : Limit) (s : Sit ι St)
     {m : Limit → ℝ} (hm : ∀ j, 0 < m j) :
     D.hier.endMem (D.hier.pay (fun j _ => D.toll κ ε p j) q) q (D.held κ ε p j) s m ≤
       D.held κ ε p j s + m j :=
-  (OpenHier.Thrifty.keeps h (mul_nonneg hα hU) hK (hasWay hD hα hg hw) j).endMem_le hD.hier hS
+  (OpenHier.Thrifty.keeps h hC hK (hasWay hD hα hg hw) j).endMem_le hD.hier hS
     (f := fun s _ => D.held κ ε p j s) (fun _ _ _ _ _ => le_rfl)
     (fun _ _ _ _ hμ => held_hand_le hD hS hη hp hand j hμ)
     (fun _ _ _ hs _ ha => after_held_le hD hS hη hp j hs ha) s m hm
@@ -613,14 +619,15 @@ theorem HelpsWithin.held_le [Nonempty H] (h : D.HelpsWithin α g κ ε p K q) (h
 * `g`, `hg`: the strength of the wish that the present goal is met, at least 0
 * `K`: the constant from which the strength of each limit is made (implicit)
 * `q`: the behaviour, for each content of the accounts (implicit)
-* `U`, `hU`: what another action can be worth more, at least 0
+* `U`: what another action can be worth more (implicit)
 * `n`: a bound on the number of actions (implicit)
 * `[Nonempty H]`: there is a player
 * `h`: the robot follows the rule with allowances
 * `hD`: the laws of the data
 * `hS`: the signs of the metric, and all chances are probabilities
 * `hη`: the exponent for the time is positive
-* `hK`: each constant is greater than what one choice can cost, `C`
+* `C`, `hC`: a budget of one choice for `α * U` and `n`
+* `hK`: each constant is greater than `C`
 * `hw`: in every situation some action keeps everything
 * `hand`: no hand-over raises on average what the overseer cannot prevent
 * `s`: the situation
@@ -630,7 +637,7 @@ The result has three parts: long-term power, what the overseer cannot prevent, a
 harm. -/
 theorem HelpsWithin.promise [Nonempty H] (h : D.HelpsWithin α g κ ε p K q) (hD : D.Ok)
     (hS : D.hier.Sound) (hη : 0 < D.hier.par.η) (hp : D.hier.Laws p) (hα : 0 ≤ α) (hg : 0 ≤ g)
-    (hU : 0 ≤ U) (hK : ∀ j, α * U + Real.log n < K j)
+    {C : ℝ} (hC : IsBudget (α * U) n C) (hK : ∀ j, C < K j)
     (hw : ∀ s, D.hier.Moves s → ∃ a, D.KeepsAll κ ε D.harmLeast D.hier.L (D.unprevented κ ε) p U n
       s a) (hand : ∀ s μ, D.hier.base.hand s = some μ →
         Meas.expect μ (D.unprevented κ ε p) ≤ D.unprevented κ ε p s) (s : Sit ι St)
@@ -641,7 +648,7 @@ theorem HelpsWithin.promise [Nonempty H] (h : D.HelpsWithin α g κ ε p K q) (h
           D.unprevented κ ε p s + m .steer ∧
         D.hier.endMem (D.hier.pay (fun j _ => D.toll κ ε p j) q) q D.harmEnd s m ≤
           D.leastHarm s + m .harm := by
-  have key := fun j => h.held_le hD hS hη hp hα hg hU hK hw hand j s hm
+  have key := fun j => h.held_le hD hS hη hp hα hg hC hK hw hand j s hm
   refine ⟨?_, key .steer, ?_⟩
   · have h1 := key .power
     have h2 := OpenHier.endMem_neg (up := D.hier.pay (fun j _ => D.toll κ ε p j) q) (q := q)
@@ -649,7 +656,7 @@ theorem HelpsWithin.promise [Nonempty H] (h : D.HelpsWithin α g κ ε p K q) (h
     have h3 : D.hier.endMem (D.hier.pay (fun j _ => D.toll κ ε p j) q) q
       (fun s => -D.hier.L p s) s m ≤ -D.hier.L p s + m .power := h1
     linarith
-  · exact (OpenHier.Thrifty.keeps h (mul_nonneg hα hU) hK (hasWay hD hα hg hw) .harm).endMem_le
+  · exact (OpenHier.Thrifty.keeps h hC hK (hasWay hD hα hg hw) .harm).endMem_le
       hD.hier hS (f := fun s _ => D.leastHarm s)
       (fun s _ _ hs he => (leastHarm_ended (OpenHier.ended_iff.2 ⟨hs, he⟩)).ge)
       (fun _ _ _ _ hμ => (leastHarm_hand hD hμ).ge)
@@ -669,14 +676,15 @@ step adds at most `δ` times the range of the protected number for each step.
 * `g`, `hg`: the strength of the wish that the present goal is met, at least 0
 * `K`: the constant from which the strength of each limit is made (implicit)
 * `q`: the behaviour, for each content of the accounts (implicit)
-* `U`, `hU`: what another action can be worth more, at least 0
+* `U`: what another action can be worth more (implicit)
 * `n`: a bound on the number of actions (implicit)
 * `[Nonempty H]`: there is a player
 * `h`: the robot follows the rule with allowances
 * `hD`: the laws of the data
 * `hS`: the signs of the metric, and all chances are probabilities
 * `hη`: the exponent for the time is positive
-* `hK`: each constant is greater than what one choice can cost, `C`
+* `C`, `hC`: a budget of one choice for `α * U` and `n`
+* `hK`: each constant is greater than `C`
 * `hw`: in every situation some action keeps everything
 * `hand`: no hand-over raises on average what the overseer cannot prevent
 * `N'`: the world, a hierarchy with the same situations and menus as the model (implicit)
@@ -694,7 +702,7 @@ The result is a bound that contains the rank of the start, which is at least the
 come. -/
 theorem HelpsWithin.held_le_near [Nonempty H] (h : D.HelpsWithin α g κ ε p K q) (hD : D.Ok)
     (hS : D.hier.Sound) (hη : 0 < D.hier.par.η) (hp : D.hier.Laws p) (hα : 0 ≤ α) (hg : 0 ≤ g)
-    (hU : 0 ≤ U) (hK : ∀ j, α * U + Real.log n < K j)
+    {C : ℝ} (hC : IsBudget (α * U) n C) (hK : ∀ j, C < K j)
     (hw : ∀ s, D.hier.Moves s → ∃ a, D.KeepsAll κ ε D.harmLeast D.hier.L (D.unprevented κ ε) p U n
       s a) (hand : ∀ s μ, D.hier.base.hand s = some μ →
         Meas.expect μ (D.unprevented κ ε p) ≤ D.unprevented κ ε p s) {N' : OpenHier H A Ar ι St}
@@ -704,7 +712,7 @@ theorem HelpsWithin.held_le_near [Nonempty H] (h : D.HelpsWithin α g κ ε p K 
     (hm : ∀ j, 0 < m j) :
     N'.endMem (D.hier.pay (fun j _ => D.toll κ ε p j) q) q (D.held κ ε p j) s m ≤
       D.held κ ε p j s + N'.base.rank s * (δ * R) + m j :=
-  (OpenHier.Thrifty.keeps h (mul_nonneg hα hU) hK (hasWay hD hα hg hw) j).endMem_le_near hS hN' hS'
+  (OpenHier.Thrifty.keeps h hC hK (hasWay hD hα hg hw) j).endMem_le_near hS hN' hS'
     hf hδ hn hR (fun _ _ _ => le_rfl) (fun _ _ hμ => held_hand_le hD hS hη hp hand j hμ)
     (fun _ _ _ hs _ ha => after_held_le hD hS hη hp j hs ha) s m hm
 

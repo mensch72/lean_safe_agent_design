@@ -506,22 +506,23 @@ situations, except that the wish for another action than the one of the plan is 
 * `K`: the constant from which the strength of each limit is made (implicit)
 * `q`: the behaviour, for each content of the accounts (implicit)
 * `h`: the robot chooses softly, with the strengths `K j` divided by what is left
-* `U`, `hU`: what another action can be worth more, at least 0
+* `U`: what another action can be worth more (implicit)
 * `hw`: no action is worth more than `U` above the one of the default plan
 * `n`, `hn`: a bound on the number of actions
-* `hK`: each constant is greater than what one choice can cost, `C`
+* `C`, `hC`: a budget of one choice for `U` and `n`
+* `hK`: each constant is greater than `C`
 * `j`: one of the limits
 
 The result is that the account of each limit is kept. -/
 theorem Thrifty.keeps_plan [Fintype J] (hd : ∀ s, N.Moves s → d s ∈ N.base.menuAt s)
     {y : J → Sit ι St → Ar → ℝ} (hy : N.FreePlan d y) {w : (J → ℝ) → Sit ι St → Ar → ℝ}
     {K : J → ℝ} {q : (J → ℝ) → Sit ι St → Ar → ℝ} (h : N.Thrifty w (fun j _ => y j) K q) {U : ℝ}
-    (hU : 0 ≤ U) (hw : ∀ m s, (∀ j, 0 < m j) → N.Moves s → ∀ a ∈ N.base.menuAt s,
-      w m s a - w m s (d s) ≤ U) {n : ℕ} (hn : ∀ s, N.Moves s → (N.base.menuAt s).card ≤ n)
-    (hK : ∀ j, U + Real.log n < K j) (j : J) :
+    (hw : ∀ m s, (∀ j, 0 < m j) → N.Moves s → ∀ a ∈ N.base.menuAt s, w m s a - w m s (d s) ≤ U)
+    {n : ℕ} (hn : ∀ s, N.Moves s → (N.base.menuAt s).card ≤ n) {C : ℝ} (hC : IsBudget U n C)
+    (hK : ∀ j, C < K j) (j : J) :
     N.KeepsAccount (N.pay (fun j _ => y j) q) q (fun m => ∀ j, 0 < m j) (fun _ => y j)
       fun m => m j :=
-  h.keeps hU hK (fun m s hm hs => ⟨fun j => (hy j s hs).1, hn s hs, d s, hd s hs,
+  h.keeps hC hK (fun m s hm hs => ⟨fun j => (hy j s hs).1, hn s hs, d s, hd s hs,
     fun j => (hy j s hs).2, hw m s hm hs⟩) j
 
 /-- **The same with constant strengths**: then the promise grows with the number `k` of choices, but
@@ -540,9 +541,10 @@ it needs no condition on the situations either.
 * `w`: what speaks for an action apart from the limits (implicit)
 * `b`, `hb`: the strength of each limit, a positive number
 * `p`, `h`: the behaviour: a soft choice with these strengths
-* `U`, `hU`: what another action can be worth more, at least 0
+* `U`: what another action can be worth more (implicit)
 * `hw`: no action is worth more than `U` above the one of the default plan
-* `n`, `h1`, `hn`: a bound on the number of actions, at least 1
+* `n`, `hn`: a bound on the number of actions
+* `C`, `hC`: a budget of one choice for `U` and `n`
 * `k`, `hk`: a bound on the number of choices to come
 * `j`: one of the limits
 * `s`: the situation
@@ -555,16 +557,16 @@ theorem steady_planned_le [Fintype J] {c : J → Tally ι St Ar} (hN : N.Ok) (hS
       p s ∈ lawsOn (N.base.menuAt s).toList ∧ ∀ a ∈ N.base.menuAt s,
         p s a = Real.exp (w s a - ∑ j, b j * N.excess (c j) d s a) /
           ∑ x ∈ N.base.menuAt s, Real.exp (w s x - ∑ j, b j * N.excess (c j) d s x)) {U : ℝ}
-    (hU : 0 ≤ U) (hw : ∀ s, N.Moves s → ∀ a ∈ N.base.menuAt s, w s a - w s (d s) ≤ U) {n : ℕ}
-    (h1 : 1 ≤ n) (hn : ∀ s, N.Moves s → (N.base.menuAt s).card ≤ n) {k : Sit ι St → ℕ}
+    (hw : ∀ s, N.Moves s → ∀ a ∈ N.base.menuAt s, w s a - w s (d s) ≤ U) {n : ℕ}
+    (hn : ∀ s, N.Moves s → (N.base.menuAt s).card ≤ n) {C : ℝ} (hC : IsBudget U n C)
+    {k : Sit ι St → ℕ}
     (hk : N.Choices k) (j : J) (s : Sit ι St) :
     N.total (c j) (fun _ _ _ => ()) (fun _ => p) s () ≤
-      N.planned (c j) d s + k s * ((U + Real.log n) / b j) := by
+      N.planned (c j) d s + k s * (C / b j) := by
   classical
-  have hC : 0 ≤ (U + Real.log n) / b j :=
-    div_nonneg (add_nonneg hU (Real.log_nonneg (by exact_mod_cast h1))) (hb j).le
+  have hC0 : 0 ≤ C / b j := div_nonneg hC.1 (hb j).le
   have h2 : N.KeepsAccount (fun _ _ _ => ()) (fun _ : Unit => p) (fun _ => True)
-      (fun _ s a => N.excess (c j) d s a - (U + Real.log n) / b j) fun _ => 0 :=
+      (fun _ s a => N.excess (c j) d s a - C / b j) fun _ => 0 :=
     { laws := fun _ s _ hs => (h s hs).1
       stays := fun _ _ _ _ _ _ _ => trivial
       nonneg := fun _ _ => le_rfl
@@ -574,11 +576,11 @@ theorem steady_planned_le [Fintype J] {c : J → Tally ι St Ar} (hN : N.Ok) (hS
               b j * N.excess (c j) d s x := fun x => by
           rw [← Finset.add_sum_erase univ (fun j' => b j' * N.excess (c j') d s x) (mem_univ j)]
           ring
-        have h3 := soft_charge_le (w := fun x => w s x -
-          ∑ j' ∈ univ.erase j, b j' * N.excess (c j') d s x) (h s hs).1 (hb j) (fun x hx => by
+        have h3 := hC.charge_le (p := p s) (ch := N.excess (c j) d s) (w := fun x => w s x -
+          ∑ j' ∈ univ.erase j, b j' * N.excess (c j') d s x) (hb j) (fun x hx => by
             rw [(h s hs).2 x hx, e x]
             exact congrArg _ (sum_congr rfl fun y _ => by rw [e y])) (hd s hs)
-              (excess_plan hN hs (hd s hs)) (U := U) (fun x hx => by
+              (excess_plan hN hs (hd s hs)).le (fun x hx => by
                 have h4 : 0 ≤ ∑ j' ∈ univ.erase j, b j' * N.excess (c j') d s x :=
                   sum_nonneg fun j' _ => mul_nonneg (hb j').le (excess_nonneg _ _)
                 have h5 : ∑ j' ∈ univ.erase j, b j' * N.excess (c j') d s (d s) = 0 :=
@@ -586,39 +588,39 @@ theorem steady_planned_le [Fintype J] {c : J → Tally ι St Ar} (hN : N.Ok) (hS
                 simp only [h5]
                 linarith [hw s hs x hx]) (hn s hs)
         have h6 := meanAct_lin (N.base.menuAt s) (p s) (N.excess (c j) d s) (fun _ => 1) 1
-          (-((U + Real.log n) / b j))
+          (-(C / b j))
         rw [meanAct_const (h s hs).1] at h6
         refine (le_of_eq ((congrArg _ (funext fun a => ?_)).trans h6)).trans ?_
-        · show N.excess (c j) d s a - (U + Real.log n) / b j + 0 = _
+        · show N.excess (c j) d s a - C / b j + 0 = _
           ring
         · have h7 : meanAct (N.base.menuAt s) (p s) (N.excess (c j) d s) ≤
-            (U + Real.log n) / b j := h3
+            C / b j := h3
           linarith }
   have h8 := h2.total_le (c := c j) hN hS (hc j)
-    (f := fun s => N.planned (c j) d s + k s * ((U + Real.log n) / b j))
+    (f := fun s => N.planned (c j) d s + k s * (C / b j))
     (fun s hs he => by
       rw [planned_edge hs he]
-      linarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) (k s)) hC])
+      linarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) (k s)) hC0])
     (fun s μ hμ => by
       refine (Meas.expect_mono (hS.handed s μ hμ).1 (g := fun s' => N.planned (c j) d s' +
-        k s * ((U + Real.log n) / b j)) fun s' hs' => ?_).trans ?_
+        k s * (C / b j)) fun s' hs' => ?_).trans ?_
       · have h9 : (k s' : ℝ) ≤ k s := by exact_mod_cast hk.hand s μ hμ s' hs'
-        have h10 := mul_le_mul_of_nonneg_right h9 hC
+        have h10 := mul_le_mul_of_nonneg_right h9 hC0
         linarith
       · rw [Meas.expect_add_fun, compound_expect_const, (hS.handed s μ hμ).2, mul_one,
           planned_hand hN hμ])
     (fun s _ _ hs a ha => by
-      have h9 := moveMean_le hS hs ha (k := (k s - 1) * ((U + Real.log n) / b j))
+      have h9 := moveMean_le hS hs ha (k := (k s - 1) * (C / b j))
         (g := fun D s' => (c j).during s a D + (c j).fade D *
-          (N.planned (c j) d s' + k s' * ((U + Real.log n) / b j)))
+          (N.planned (c j) d s' + k s' * (C / b j)))
         (g' := fun D s' => (c j).during s a D + (c j).fade D * N.planned (c j) d s')
           fun ix up' e' m hm hD => by
             subst e'
             have h10 : (k ((⟨ix.1, m.2⟩ : Σ i, St i) :: up') : ℝ) + 1 ≤ k (ix :: up') := by
               exact_mod_cast hk.move ix up' hs a ha m hm
-            have h11 := mul_le_mul_of_nonneg_right (sub_le_sub_right h10 1) hC
+            have h11 := mul_le_mul_of_nonneg_right (sub_le_sub_right h10 1) hC0
             have h12 := mul_le_mul_of_nonneg_right (hc j _ hD).2 (mul_nonneg
-              (Nat.cast_nonneg (α := ℝ) (k ((⟨ix.1, m.2⟩ : Σ i, St i) :: up'))) hC)
+              (Nat.cast_nonneg (α := ℝ) (k ((⟨ix.1, m.2⟩ : Σ i, St i) :: up'))) hC0)
             linarith
       linarith [step_le_excess (N := N) (c := c j) (d := d) s a]) s () trivial
   simpa using h8

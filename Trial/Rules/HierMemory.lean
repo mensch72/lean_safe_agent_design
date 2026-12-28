@@ -216,6 +216,54 @@ structure KeepsAccount (N : OpenHier H A Ar ι St) (up : M → Sit ι St → Ar 
   pays : ∀ m s, I m → N.Moves s →
     meanAct (N.base.menuAt s) (q m s) (fun a => y m s a + left (up m s a)) ≤ left m
 
+/-- An account that is kept for some costs is kept for smaller ones.
+
+* `H`, `A`, `Ar`, `ι`, `M`, `St`: the players, their actions, the robot's actions, the names of the
+  models, the contents of the memory, the states of each model (implicit)
+* `N`, `up`, `q`: the hierarchy of models, how the memory changes, the behaviour (implicit)
+* `I`: which contents of the memory are allowed (implicit)
+* `y`, `y'`: the two costs (implicit)
+* `left`: what is left in the account (implicit)
+* `h`: the account is kept for the costs `y`
+* `hy`: no action of a menu costs more by `y'` than by `y`
+
+The result is that the account is kept for the costs `y'`. -/
+theorem KeepsAccount.mono {I : M → Prop} {y y' : M → Sit ι St → Ar → ℝ} {left : M → ℝ}
+    (h : N.KeepsAccount up q I y left)
+    (hy : ∀ m s, I m → N.Moves s → ∀ a ∈ N.base.menuAt s, y' m s a ≤ y m s a) :
+    N.KeepsAccount up q I y' left where
+  laws := h.laws
+  stays := h.stays
+  nonneg := h.nonneg
+  pays m s hm hs := (Finset.sum_le_sum fun a ha => mul_le_mul_of_nonneg_left
+    (add_le_add_left (hy m s hm hs a ha) _) ((h.laws m s hm hs).1 a)).trans (h.pays m s hm hs)
+
+/-- **Accounts add up**: if each of several accounts is kept for its own costs, the sum of what is
+left is an account for the sum of the costs.
+
+* `H`, `A`, `Ar`, `ι`, `M`, `St`: the players, their actions, the robot's actions, the names of the
+  models, the contents of the memory, the states of each model (implicit)
+* `N`, `up`, `q`: the hierarchy of models, how the memory changes, the behaviour (implicit)
+* `I`: which contents of the memory are allowed (implicit)
+* `X`: the names of the accounts (implicit)
+* `S`, `hS`: the accounts that are added, at least one
+* `y`, `left`: the costs and what is left, for each account (implicit)
+* `h`: each account is kept
+
+The result is that the sum is kept. -/
+theorem KeepsAccount.sum {I : M → Prop} {X : Type} {S : Finset X} (hS : S.Nonempty)
+    {y : X → M → Sit ι St → Ar → ℝ} {left : X → M → ℝ}
+    (h : ∀ x ∈ S, N.KeepsAccount up q I (y x) (left x)) :
+    N.KeepsAccount up q I (fun m s a => ∑ x ∈ S, y x m s a) fun m => ∑ x ∈ S, left x m := by
+  obtain ⟨x0, h0⟩ := hS
+  refine ⟨(h x0 h0).laws, (h x0 h0).stays, fun m hm => Finset.sum_nonneg fun x hx =>
+    (h x hx).nonneg m hm, fun m s hm hs => ?_⟩
+  refine le_trans (le_of_eq ?_) (Finset.sum_le_sum fun x hx => (h x hx).pays m s hm hs)
+  unfold meanAct
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [← Finset.mul_sum, Finset.sum_add_distrib]
+
 /-- **What an account promises.**
 
 * `H`, `A`, `Ar`, `ι`, `M`, `St`: the players, their actions, the robot's actions, the names of the

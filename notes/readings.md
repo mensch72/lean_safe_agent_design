@@ -1509,16 +1509,18 @@ the rise of `M` is counted at the robot’s moves, not at hand-overs.)
   the place of a strength the bound does not grow (`HierProposal.HelpsWithin.promise`), and with a
   default plan it needs no condition on the situations (`HierProposal.HelpsBesides.promise`). With a
   hard limit the degree of responsibility is bounded in every single play
-  (`OpenHier.Covered.degree_le`); `notes/proposed-rule.md`, Section 9.9. With constant strengths a
-  bound for each play cannot hold for sure, as every action keeps a chance. The chance that the
-  losses of one play, as the rule reads them, exceed k(αU + log N) by t is at most e^(−t), in rounds
-  and on hierarchies; for what happens this fails, but holds with (βd)²/2 more for each choice, if
-  no landing differs from its mean by more than d. `Constrained.Proposal.Held.play_stay`
-  (`SafeAgents/Rules/ProposalBoundsParts.lean`); `Constrained.ManyPlay.stay_forever`
-  (`Trial/Rules/SeveralPlay.lean`); `Constrained.Proposal.Held.play_tail`
-  (`Trial/Rules/VersionsTail.lean`); `HierProposal.play_tail` (`Trial/Rules/VersionsTailHier.lean`);
-  `Constrained.not_HappenedTail`, `Constrained.Proposal.Held.power_tail`
-  (`Trial/Rules/VersionsTailHappens.lean`).
+  (`OpenHier.Covered.degree_le`), also for several robots with one allowance each
+  (`Team.Covered.degree_le`); `notes/proposed-rule.md`, Section 9.9. A smaller number than
+  `αU + log N` does, too, and the least one is known (`isBudget_iff_forall`, `Vase.least_in_plays`).
+  With constant strengths a bound for each play cannot hold for sure, as every action keeps a
+  chance. The chance that the losses of one play, as the rule reads them, exceed k(αU + log N) by t
+  is at most e^(−t), in rounds and on hierarchies; for what happens this fails, but holds with
+  (βd)²/2 more for each choice, if no landing differs from its mean by more than d.
+  `Constrained.Proposal.Held.play_stay` (`SafeAgents/Rules/ProposalBoundsParts.lean`);
+  `Constrained.ManyPlay.stay_forever` (`Trial/Rules/SeveralPlay.lean`);
+  `Constrained.Proposal.Held.play_tail` (`Trial/Rules/VersionsTail.lean`); `HierProposal.play_tail`
+  (`Trial/Rules/VersionsTailHier.lean`); `Constrained.not_HappenedTail`,
+  `Constrained.Proposal.Held.power_tail` (`Trial/Rules/VersionsTailHappens.lean`).
 * *Definitions:* `Constrained.sumOf`, `Constrained.laterOf` (`SafeAgents/Rules/PlayBounds.lean`);
   `OpenHier.playSum`, `OpenHier.endMean`, `OpenHier.Choices` (`SafeAgents/Rules/HierPlay.lean`).
 

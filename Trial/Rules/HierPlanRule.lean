@@ -469,6 +469,23 @@ noncomputable def concern (κ : ℕ) (ε : ℝ) (d : Sit ι St → Ar) : Limit �
       atEnd := fun s => D.unprevented κ ε (keepTo d) s / D.hier.par.ωr }
   | .harm => .last D.harmEnd
 
+/-- **What an action costs beside the default plan**, for each of the three limits: how much worse
+the number of this limit gets on average if the robot takes the action once and keeps to the plan
+afterwards. It does not depend on the accounts.
+
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, their actions, the robot's actions, the
+  names of the models, the states of each model, and the parts of a proposal: tasks of an overseer,
+  present goals, types of the principal (implicit)
+* `[Fintype H]`: finitely many players
+* `D`: the parts of the rule on a hierarchy
+* `κ`, `ε`: the reading of the overseer's control: the exponent, the smallest chance that counts
+* `d`: the default plan
+
+The result is a cost for each limit, content of the accounts, situation and action. -/
+noncomputable def besides (κ : ℕ) (ε : ℝ) (d : Sit ι St → Ar) :
+    Limit → (Limit → ℝ) → Sit ι St → Ar → ℝ :=
+  fun j _ => D.hier.excess (D.concern κ ε d j) d
+
 /-- **The rule with allowances and a default plan.**
 
 * `H`, `A`, `Ar`, `ι`, `St`, `B`, `Γ`, `Θ`: the players, their actions, the robot's actions, the
@@ -485,7 +502,7 @@ noncomputable def concern (κ : ℕ) (ε : ℝ) (d : Sit ι St → Ar) : Limit �
 The result is a condition on the behaviour. -/
 def HelpsBesides (w : (Limit → ℝ) → Sit ι St → Ar → ℝ) (κ : ℕ) (ε : ℝ) (d : Sit ι St → Ar)
     (K : Limit → ℝ) (q : (Limit → ℝ) → Sit ι St → Ar → ℝ) : Prop :=
-  D.hier.Thrifty w (fun j _ => D.hier.excess (D.concern κ ε d j) d) K q
+  D.hier.Thrifty w (D.besides κ ε d) K q
 
 variable {D} {κ : ℕ} {ε : ℝ} {d : Sit ι St → Ar} {w : (Limit → ℝ) → Sit ι St → Ar → ℝ}
   {K : Limit → ℝ} {q : (Limit → ℝ) → Sit ι St → Ar → ℝ}
@@ -508,6 +525,47 @@ theorem fade_concern (hS : D.hier.Sound) (j : Limit) (t : ℝ) (ht : 0 ≤ t) :
   | steer => exact fade_power (N := D.hier) (d := d) hS t ht
   | harm => exact ⟨zero_le_one, le_rfl⟩
 
+/-- **The promise of accounts that are kept for the three limits.** Compared with the default plan,
+long-term power, control and the chance of the outcome get worse on average by at most what is in
+the accounts, whoever keeps them.
+
+* `H`, `A`, `Ar`, `B`, `Γ`, `Θ`, `ι`, `St`: the players, their actions, the robot's actions, the
+  names of the models, the states of each model, and the parts of a proposal: tasks of an overseer,
+  present goals, types of the principal (implicit)
+* `M`: the contents of the memory (implicit)
+* `[Fintype H]`: finitely many players
+* `D`, `hD`: the parts of the rule on a hierarchy; they are well formed
+* `κ`, `ε`: the reading of the overseer's control: the exponent, the smallest chance that counts
+  (implicit)
+* `d`, `hd`: the default plan; its action is on the menu
+* `hS`: the signs of the metric, and all chances are probabilities
+* `hη`: the aversion to long-term risk is positive
+* `I`: which contents of the memory are allowed (implicit)
+* `up`, `q`: how the memory changes, the behaviour (implicit)
+* `left`, `h`: what is left for each limit; for each limit the account is kept
+* `s`: the situation
+* `m`, `hm`: the memory at the start, an allowed one
+
+The result is three bounds: on long-term power, on what the overseer can no longer prevent, and on
+the chance of the outcome. -/
+theorem promise_of_accounts (hD : D.Ok) (hS : D.hier.Sound) (hη : 0 < D.hier.par.η)
+    (hd : ∀ s, D.hier.Moves s → d s ∈ D.hier.base.menuAt s) {I : M → Prop}
+    {up : M → Sit ι St → Ar → M} {q : M → Sit ι St → Ar → ℝ} {left : Limit → M → ℝ}
+    (h : ∀ j, D.hier.KeepsAccount up q I (fun _ => D.hier.excess (D.concern κ ε d j) d) (left j))
+    (s : Sit ι St) {m : M} (hm : I m) :
+    D.hier.L (keepTo d) s -
+        1 / D.hier.par.η * Real.logb 2 (1 + left .power m / D.hier.VL (keepTo d) s) ≤
+        levelL D.hier.par.η (D.hier.total (.power D.hier d) up q s m) ∧
+      D.hier.total (D.concern κ ε d .steer) up q s m ≤
+        D.hier.planned (D.concern κ ε d .steer) d s + left .steer m ∧
+      D.hier.endMem up q D.harmEnd s m ≤ D.harmChance (keepTo d) s + left .harm m := by
+  refine ⟨(h .power).power_ge hD.hier hS hη hd s m hm,
+    (h .steer).planned_le hD.hier hS (fade_concern hS .steer) s m hm, ?_⟩
+  have h1 := (h .harm).planned_le hD.hier hS (fade_concern hS .harm) s m hm
+  have h2 : D.concern κ ε d .harm = .last D.harmEnd := rfl
+  rw [h2, total_last hD.hier, planned_last hD.hier hd] at h1
+  exact h1
+
 /-- **The promises of the rule with allowances and a default plan**, for any number of choices. No
 condition is put on the situations: only the wish for another action than the one of the plan is
 bounded.
@@ -527,10 +585,11 @@ bounded.
 * `hS`: the signs of the metric, and all chances are probabilities
 * `hη`: the exponent for the time is positive
 * `hd`: the action of the plan is on the menu
-* `U`, `hU`: what another action can be worth more, at least 0
+* `U`: what another action can be worth more (implicit)
 * `hw`: no action is worth more than `U` above the one of the default plan
 * `n`, `hn`: a bound on the number of actions
-* `hK`: each constant is greater than what one choice can cost, `C`
+* `C`, `hC`: a budget of one choice for `U` and `n`
+* `hK`: each constant is greater than `C`
 * `s`: the situation
 * `m`, `hm`: what is in each account, a positive number
 
@@ -538,26 +597,23 @@ The result has three parts: long-term power, what the overseer cannot prevent, a
 harm. -/
 theorem HelpsBesides.promise (h : D.HelpsBesides w κ ε d K q) (hD : D.Ok) (hS : D.hier.Sound)
     (hη : 0 < D.hier.par.η) (hd : ∀ s, D.hier.Moves s → d s ∈ D.hier.base.menuAt s) {U : ℝ}
-    (hU : 0 ≤ U) (hw : ∀ m s, (∀ j, 0 < m j) → D.hier.Moves s → ∀ a ∈ D.hier.base.menuAt s,
+    (hw : ∀ m s, (∀ j, 0 < m j) → D.hier.Moves s → ∀ a ∈ D.hier.base.menuAt s,
       w m s a - w m s (d s) ≤ U) {n : ℕ}
-    (hn : ∀ s, D.hier.Moves s → (D.hier.base.menuAt s).card ≤ n)
-    (hK : ∀ j, U + Real.log n < K j) (s : Sit ι St) {m : Limit → ℝ} (hm : ∀ j, 0 < m j) :
+    (hn : ∀ s, D.hier.Moves s → (D.hier.base.menuAt s).card ≤ n) {C : ℝ} (hC : IsBudget U n C)
+    (hK : ∀ j, C < K j) (s : Sit ι St) {m : Limit → ℝ} (hm : ∀ j, 0 < m j) :
     D.hier.L (keepTo d) s -
         1 / D.hier.par.η * Real.logb 2 (1 + m .power / D.hier.VL (keepTo d) s) ≤
-        levelL D.hier.par.η (D.hier.total (.power D.hier d)
-          (D.hier.pay (fun j _ => D.hier.excess (D.concern κ ε d j) d) q) q s m) ∧
-      D.hier.total (D.concern κ ε d .steer)
-          (D.hier.pay (fun j _ => D.hier.excess (D.concern κ ε d j) d) q) q s m ≤
+        levelL D.hier.par.η
+          (D.hier.total (.power D.hier d) (D.hier.pay (D.besides κ ε d) q) q s m) ∧
+      D.hier.total (D.concern κ ε d .steer) (D.hier.pay (D.besides κ ε d) q) q s m ≤
         D.hier.planned (D.concern κ ε d .steer) d s + m .steer ∧
-      D.hier.endMem (D.hier.pay (fun j _ => D.hier.excess (D.concern κ ε d j) d) q) q D.harmEnd s
-        m ≤ D.harmChance (keepTo d) s + m .harm := by
-  have key := fun j => Thrifty.keeps_plan hd (freePlan_excess hD.hier hd (D.concern κ ε d)) h hU hw
-    hn hK j
-  refine ⟨(key .power).power_ge hD.hier hS hη hd s m hm,
-    (key .steer).planned_le hD.hier hS (fade_concern hS .steer) s m hm, ?_⟩
-  have h1 := (key .harm).planned_le hD.hier hS (fade_concern hS .harm) s m hm
-  have h2 : D.concern κ ε d .harm = .last D.harmEnd := rfl
-  rw [h2, total_last hD.hier, planned_last hD.hier hd] at h1
+      D.hier.endMem (D.hier.pay (D.besides κ ε d) q) q D.harmEnd s m ≤
+        D.harmChance (keepTo d) s + m .harm := by
+  have key : ∀ j, D.hier.KeepsAccount (D.hier.pay (D.besides κ ε d) q) q (fun m => ∀ j, 0 < m j)
+      (fun _ => D.hier.excess (D.concern κ ε d j) d) fun m => m j :=
+    fun j => Thrifty.keeps_plan hd (freePlan_excess hD.hier hd (D.concern κ ε d)) h hw hn hC hK j
+  have h1 := promise_of_accounts (κ := κ) (ε := ε) (d := d) (up := D.hier.pay (D.besides κ ε d) q)
+    (q := q) (I := fun m => ∀ j, 0 < m j) (left := fun j m => m j) hD hS hη hd key s (m := m) hm
   exact h1
 
 omit [Fintype H] in

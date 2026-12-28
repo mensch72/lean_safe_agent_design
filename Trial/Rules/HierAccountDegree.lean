@@ -172,9 +172,10 @@ its accounts is for the harm that the worst people could bring about.
 * `K`: the constant from which the strength of each limit is made (implicit)
 * `q`: the behaviour, for each content of the accounts (implicit)
 * `h`: the robot chooses softly, with the strengths `K j` divided by what is left
-* `U`, `hU`: what another action can be worth more, at least 0
+* `U`: what another action can be worth more (implicit)
 * `n`: a bound on the number of actions (implicit)
-* `hK`: each constant is greater than what one choice can cost, `C`
+* `C'`, `hC`: a budget of one choice for `U` and `n`
+* `hK`: each constant is greater than `C'`
 * `hw`: in every situation some action takes nothing from any account
 * `j`, `hj`: one of the accounts pays for the contributions to harm by what the robot can still
   promise
@@ -187,12 +188,12 @@ its accounts is for the harm that the worst people could bring about.
 The result is a bound that does not contain the number of choices. -/
 theorem Thrifty.play_le_worst [Fintype J] {w : (J → ℝ) → Sit ι St → Ar → ℝ}
     {y : J → (J → ℝ) → Sit ι St → Ar → ℝ} {K : J → ℝ} {q : (J → ℝ) → Sit ι St → Ar → ℝ}
-    (h : N.Thrifty w y K q) {U : ℝ} (hU : 0 ≤ U) {n : ℕ} (hK : ∀ j, U + Real.log n < K j)
+    (h : N.Thrifty w y K q) {U : ℝ} {n : ℕ} {C' : ℝ} (hC : IsBudget U n C') (hK : ∀ j, C' < K j)
     (hw : N.HasWay w y U n) {j : J} (hj : ∀ m s a, y j m s a = N.worstRise R e s a) (hN : N.Ok)
     (hS : N.Sound) (hR : R.Ok N) (hν : R.Within N ν) {m : J → ℝ} (hm : ∀ j, 0 < m j)
     (s : Sit ι St) :
     N.playPast R ν (fun past => q (memory (N.pay y q) m past)) e s [] ≤ N.worst R e s + m j :=
-  (h.keeps hU hK hw j).play_le hN hS hR hν (f := fun s _ => N.worst R e s)
+  (h.keeps hC hK hw j).play_le hN hS hR hν (f := fun s _ => N.worst R e s)
     (fun _ _ _ hs he => (worst_edge hs he).ge) (fun _ _ _ _ hμ => (worst_hand hN hμ).ge)
     (fun s m _ _ a _ c hc => by
       have h1 : R.after (N.worst R e) s a c ≤ R.afterWorst (N.worst R e) s a := le_lmax _ hc

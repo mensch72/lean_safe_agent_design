@@ -273,6 +273,29 @@ every state has such an action, and that `r(s) ≥ L(s)` and `m(s) ≤ M(s)`, as
 In words: each choice has a budget `C`. The robot can spend it on losses, since it chooses softly
 and since it is drawn to assistance. The stronger a restraint, the less can be lost for this budget.
 
+**The least budget** **[Lean]** (`Trial/Rules/Budget.lean`, `HierBudget.lean`; batch 139). The
+number `α·U + log N` is not the least one that works. Let a soft choice have at most `N` actions,
+let one of them cost nothing, and let no other one be liked more by more than `u = α·U`. Then the
+choice costs at most `C` on average for every `C ≥ 0` with `(N − 1)·e^(u − 1) ≤ C·e^C`
+(`IsBudget.cost_le`). The least such number solves this as an equation (`leastBudget_spec`): it is
+Lambert's function `W` at `(N − 1)·e^(u − 1)`. No smaller number works, neither for one choice
+(`isBudget_iff_forall`) nor for whole plays: for every number of errands of the vase in Section 9.9,
+and every smaller `C`, there are a strength `b` and a risk for which the bound `k·C/b` fails
+(`Vase.least_in_plays`). The table gives the least budget, and in brackets `u + log N`
+[numerically].
+
+| `u` | `N = 2` | `N = 3` | `N = 5` | `N = 20` |
+|---|---|---|---|---|
+| 0 | 0.28 (0.69) | 0.46 (1.10) | 0.72 (1.61) | 1.52 (3.00) |
+| 1 | 0.57 (1.69) | 0.85 (2.10) | 1.20 (2.61) | 2.17 (4.00) |
+| 2 | 1 (2.69) | 1.38 (3.10) | 1.80 (3.61) | 2.89 (5.00) |
+| 5 | 2.93 (5.69) | 3.45 (6.10) | 4 (6.61) | 5.28 (8.00) |
+
+So the bounds above hold with about a third to two thirds of `C`. In Lean this is written down for
+the bounds on long-term power, `M` and harm on a hierarchy (`HierProposal.power_le_budget`,
+`.steer_le_budget`, `.harm_le_budget`, and `.worst_le_budget` for whatever the humans do) and for
+the accounts of Section 9.9.
+
 If no action keeps everything, compare the robot with any plan that picks one action at each state.
 Let no other action there give more than `U` units of assistance more. Then the robot's expected
 losses are at most those of the picked actions at the states that the robot visits, plus `k·C`
@@ -415,7 +438,8 @@ each state has to be finite (`Constrained.fixed_on_behaviours`, `SafeAgents/Rule
 6, with the value `Q_r(s,a)` in the place of the expected level `L` (`HierProposal.KeepsAll`).
 Suppose that in every situation where the robot chooses some action does so, that there are at most
 `n` actions, and that at most `k(s)` choices are still to come in `s`; the rank of the hierarchy is
-such a number (`OpenHier.choices_rank`). Let `C = α·U + ln n`. Then **[Lean]**:
+such a number (`OpenHier.choices_rank`). Let `C = α·U + ln n`; a smaller number does, too ("The
+least budget" in Section 6). Then **[Lean]**:
 
 * if `r(s) ≥ L(s)` and `m(s) ≤ M(s)`, the expected shortfalls of the present goal, the fall of `L`
   until the edge, the expected changes of `M` at the moves, and `P(harm) − V(s)`, each times its
@@ -1479,6 +1503,8 @@ whatever the others do. Then:
   none.
 * *Exactly one behaviour fits*, although all choose at the same time, if what the robots like reads
   only later choices (`Team.careful_exactly_one`).
+* *For any number of choices.* If each robot has its own allowances in the place of the strengths,
+  the bound does not grow with `k` (Section 9.9, "Several robots").
 * *For harm there is always an arrangement*, one with the least chance of harm that the robots can
   reach together (`Team.exists_arrangement`, `Team.keeps_harmChance`). For power and the overseer it
   is an assumption, as "some action breaks no limit" is for one robot.
@@ -1638,7 +1664,8 @@ the chance of an outcome); the same on a continuum of states.
 ### 9.9 Promises for any number of choices
 
 Files: `Trial/Rules/HierMemory.lean`, `HierAccount.lean`, `HierAccountDegree.lean`,
-`HierAccountNeeded.lean`, `HierPlan.lean`, `HierPlanRule.lean`, **[Lean]** (batch 138).
+`HierAccountNeeded.lean`, `HierPlan.lean`, `HierPlanRule.lean` (batch 138); `HierRefill.lean`,
+`HierTeamAccount.lean`, `HierTeamDegree.lean` (batch 139), **[Lean]**.
 
 With constant strengths every bound of Sections 6 and 8 has the form `k·C/b`, so it grows with the
 number `k` of choices. This is not a weakness of the proofs.
@@ -1667,9 +1694,10 @@ is a constant `K_j` divided by what is left in the account. After each choice th
 what this choice takes from the limit on average over its own lottery (`HelpsWithin`, `Thrifty`,
 `pay`).
 
-* *No account is ever empty*, if `K_j > C` for the budget `C = α·U + ln n` of one choice. For one
-  choice takes at most the part `C/K_j` of what is left (`Thrifty.charge_le`, `.pay_ge`). Some
-  behaviour is of this kind, and exactly one (`exists_thrifty`, `Thrifty.same`).
+* *No account is ever empty*, if `K_j > C` for some budget `C` of one choice, for example the least
+  one (Section 6). For one choice takes at most the part `C/K_j` of what is left
+  (`Thrifty.charge_le`, `.pay_ge`). Some behaviour is of this kind, and exactly one
+  (`exists_thrifty`, `Thrifty.same`).
 * *The promise* (`HelpsWithin.promise`). Let some action keep everything in each situation, and let
   no hand-over raise the mean of `M`. Then for **any number of choices** the mean of `L` at the end
   of the play is at least `L(s) − A_L`, the mean of `M` there is at most `M(s) + A_S`, and
@@ -1707,7 +1735,8 @@ errands. The allowance is 0.1, and the constant strength is the one with which t
 
 With the account the robot takes the short way 9.6 times in the first 100 errands, and hardly ever
 later. The constant strength that promises 0.1 for 1000 errands is `1000·C/0.1`, about 17,000. With
-it the robot never takes the short way: the chance is below `10^(−70)`.
+it the robot never takes the short way: the chance is below `10^(−70)`. With the least budget, 0.57,
+and `K = 2·0.57` the account gives 0.067, 0.094 and 0.095.
 
 **A default plan.** The promise above needs an action that keeps everything, in every situation.
 Section 6 has examples without one. And if the references are the own levels, they contain what the
@@ -1738,9 +1767,56 @@ this value, if the robot takes it once and keeps to the plan afterwards (`excess
 * *A most careful plan.* Some plan keeps the chance of harm at `V(s)` in all situations
   (`exists_careful_plan`). For this plan the promise on harm is the one above.
 
+**Accounts that are filled up** (`Trial/Rules/HierRefill.lean`). A robot that works for years may
+need more than one allowance for the whole play. Let at most `ρ_j` per unit of time that a move
+lasts be paid into the account of the limit `j`. It can be less, for example because the account has
+an upper limit. Then the promise above holds with more on the right-hand side
+(`HelpsBesides.promise_filled`):
+
+* *Long-term power and the overseer.* Both are counted with the discount rate `ω_r`, so what is paid
+  in late counts less: `A_L + ρ_L/ω_r` and `A_S + ρ_S/ω_r` take the places of `A_L` and `A_S`,
+  however long the play is.
+* *Harm.* `A_R + ρ_R·T(s)` takes the place of `A_R`, where `T(s)` is the longest mean time that can
+  still be left (`OpenHier.restTime`). So the designer states a rate, a chance of harm per unit of
+  time. For plays of any length this gives no bound below 1, and none is possible if the robot uses
+  up what it gets: with a constant rate of harm, harm comes at some time.
+
+For the vase with 0.1 at the start, 0.0001 more after each errand and `K = 2·0.57`, the chance that
+the vase is broken after 10, 100, 1000 and 5000 errands is 0.067, 0.10, 0.18 and 0.45; the bounds
+are 0.101, 0.11, 0.2 and 0.6 [numerically].
+
+**Several robots, each with its own allowances** (`Trial/Rules/HierTeamAccount.lean`,
+`HierTeamDegree.lean`). The robots choose at the same time. They have an arrangement (Section 9.7),
+and it is their common default plan. Robot `i` has an allowance `A_ij` of its own for each limit `j`
+and keeps its own accounts. It pays for its *share*: the most that it can make the number worse by
+leaving its arranged part, whatever the others do (`Team.share`). It needs no forecast of the others
+and need not know their accounts, and there is exactly one behaviour of this kind
+(`Team.exists_thrifty`, `Team.Thrifty.same`).
+
+* *The sum of the allowances counts.* A joint action costs at most the sum of the shares
+  (`Team.le_sum_share`). So a team with accounts is like one robot with the sum of the accounts
+  (`Team.Thrifty.keeps_sum`, and with hard limits `Team.Covered.keeps_sum`). For any number of
+  choices long-term power, control and the chance of harm are worse than under the arrangement by at
+  most `∑_i A_ij`, in the units above (`Team.Thrifty.promise`; with payments per unit of time
+  `.promise_filled`), and the bound on harm also holds whatever people do (`Team.play_le`).
+* *Each robot needs a constant for itself only*: `K_ij` has to be greater than a budget of one
+  choice of robot `i`, however many robots there are.
+* *Degrees of responsibility.* With hard limits the shares of each robot add up to at most its own
+  allowance in every play that can happen, whatever the others and the people do
+  (`Team.Covered.sum_le`). And if the arranged joint action contributes nothing to the harm, **the
+  degree of responsibility of the robots as a group is at most `∑_i A_iR` in every such play**
+  (`Team.Covered.degree_le`), for each of the variants 1 to 4. For the variants 1, 2 and 4 such an
+  arrangement always exists (`Team.exists_sparing`).
+* *Passing on.* Robots may give each other parts of what they have left: the theorems ask only that
+  the sum does not grow (`KeepsAccount.fill`, with nothing paid in).
+
+So whoever sets up a fleet divides the harm that the fleet as a whole may risk. If each new robot
+brings the same allowance along, the bound grows with the number of robots; if it does not, every
+robot has less.
+
 *What this does not give.* The promise is as good as the plan: where the plan does harm, the robot
 may do as much. What speaks for another action than the one of the plan has to be bounded, by `U`.
-And an allowance is for one play; nothing is said about how an account is filled again.
+And with several robots the plan has to be common, and so has the model.
 
 *Known ideas.* To split a tolerated risk over many steps is known from planning under chance
 constraints ([Ono and Williams 2008](https://doi.org/10.1109/CDC.2008.4739221)) and from clinical
@@ -1755,9 +1831,9 @@ performance-difference lemma ([Kakade and Langford
 2016](https://arxiv.org/abs/1606.06565). The files add the case of a robot that chooses softly, with
 several limits at once, on a hierarchy of models, and the link to degrees of responsibility.
 
-**[open]** The levels of what the robot will really do, given its accounts; several robots, each
-with its own allowances; accounts that are filled again; the degree of responsibility measured from
-a default plan; the same on a continuum of states.
+**[open]** The levels of what the robot will really do, given its accounts; the degree of
+responsibility measured from a default plan; accounts of robots that have different models; the same
+on a continuum of states.
 
 ## 10. Open points, and the definitions that carry meaning
 
@@ -1781,8 +1857,8 @@ a default plan; the same on a continuum of states.
 * **[open]** Several robots: a continuum, and when exactly one behaviour fits if the references read
   the present choice (end of Section 9.7). Models that are only roughly right: single worlds if the
   errors hang together a little, and common tables for long-term power and the overseer (end of
-  Section 9.8). Allowances and default plans: levels that read the accounts, several robots,
-  accounts that are filled again, a continuum (end of Section 9.9).
+  Section 9.8). Allowances and default plans: levels that read the accounts, robots with different
+  models, a continuum (end of Section 9.9).
 * The belief is a function of the state. That it follows Bayes' rule is not demanded in Lean, except
   in the plays of Section 9.6.
 * Definitions that carry meaning (`notes/readings.md`, Section 5, says of the main ones what each
@@ -1833,4 +1909,6 @@ a default plan; the same on a continuum of states.
   (`Events.Apart`, `drawMean`), a robot with a memory and its accounts (`OpenHier.endMem`,
   `.KeepsAccount`, `.Thrifty`, `.pay`, `.HasWay`, `.Covered`, `HierProposal.HelpsWithin`) and limits
   that are measured from a default plan (`Tally`, `.power`, `OpenHier.total`, `.planned`, `.excess`,
-  `.planWorst`, `.planRise`, `HierProposal.concern`, `.HelpsBesides`).
+  `.planWorst`, `.planRise`, `HierProposal.concern`, `.HelpsBesides`), what one choice can cost
+  (`IsBudget`), what is paid into an account (`OpenHier.restTime`, `HierProposal.filling`) and the
+  accounts of several robots (`Team.share`, `.Thrifty`, `.Covered`, `.payEach`, `.spendEach`).
