@@ -12,7 +12,7 @@ theories about AI systems acting among people in one mathematical framework:
 Results that are proved once (backward induction, reduction of a model to a coarser one, updating
 of beliefs) should then serve every strand, and the strands should become combinable.
 
-**Status on 27 December 2026.** The repository has two layers; `MAP.md` says how many modules each
+**Status on 28 December 2026.** The repository has two layers; `MAP.md` says how many modules each
 of them has.
 
 - *The library* `SafeAgents/` holds the 58 main theorems, which `MAP.md` lists by topic, and
@@ -40,6 +40,23 @@ lists the others. So read the definitions of a theorem before you cite it.
 No metric, axiom or rule is recommended here. The library puts versions side by side and proves
 which axioms each of them satisfies, and which axioms single one of them out.
 
+## What to read first
+
+Each of these notes can be read without the Lean files and ends with the names of the theorems.
+
+- `notes/example-ramp.md`: a story with two persons and two delivery robots at a kerb ramp, and a
+  model with three levels, from a day down to seconds and metres. The finest level turns the best
+  joint action into the worst one.
+- `notes/weighted-metric.md`: which axioms hold exactly for the weighted metric of human power on
+  hierarchies of models, for one person, for all persons and over time.
+- `notes/proposed-rule.md`: a robot that assists softly and keeps limits: on what it takes from
+  people's power, on what an overseer can no longer prevent, and on its contribution to a harm that
+  is named beforehand. What these limits promise for any number of choices, for several robots and
+  with models that are only roughly right.
+- `notes/population-axioms.md`: the axioms of population ethics, and what a robot does about births
+  and deaths under each way to count.
+- `notes/readings.md`: what the definitions behind the main theorems say in plain words.
+
 ## Documents
 
 | File | Content |
@@ -48,7 +65,7 @@ which axioms each of them satisfies, and which axioms single one of them out.
 | `plan.md` | the plan: purpose, glossary, mathematical design, decisions, workplan, working rules |
 | `DECISIONS.md` | the rulings of the user, and what was decided on the design and in Lean (with plan Section 6) |
 | `NAMES.md` | names and symbols: literature against framework and Lean (from Checkpoint 0 on) |
-| `notes/` | notes on the libraries this project builds on and on the background materials |
+| `notes/` | notes on the results by topic, on the libraries this project builds on and on the background materials; `notes/README.md` lists them |
 | `checkpoints/` | one note per finished stage |
 | `HANDOVER.md` | the current state of the work, for whoever continues it |
 | `HISTORY.md` | what was done until 26 December 2026, step by step (a record, not kept up to date) |
