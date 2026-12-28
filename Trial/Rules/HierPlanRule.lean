@@ -27,6 +27,9 @@ the allowance.
   (`planWorst`).
 * `exists_careful_plan`: some plan keeps the chance of harm at its least level. For such a plan the
   promise on harm is the one of `Trial/Rules/HierAccount.lean`.
+
+In each situation long-term power and control are read here for a robot that returns to its plan.
+`Trial/Rules/HierReal.lean` and `HierRealRule.lean` read them for what the robot will really do.
 -/
 
 namespace SafeAgents

@@ -94,6 +94,7 @@ promised and how well the rule keeps them.
 | | for several harms: reading 1, 3 or the one with help, charged one by one, together, or both (Section 9.1) | no |
 | `r`, `m` and `ρ` together | an action is charged by what it adds to the value of a default plan (Section 9.9) | no |
 | the strengths `b_L`, `b_S`, `b_R` | a constant divided by what is left of an allowance (Section 9.9) | no, but earlier choices |
+| the limits as a whole | the robot takes the best pair of a lottery and a payment from its accounts (Section 9.9) | yes: it plans what it spends |
 | several overseers | five ways to charge for what they lose (Section 9.2) | no, if the levels do not |
 | several principals | one sum, the worst off first, or a lottery (Section 9.3) | no |
 | `Q(s,a)`, if the principal's type is uncertain | the mean over the belief (`Proposal.assist`), or the robot draws a type by its belief and helps as if this type was sure (Section 9.6) | no |
@@ -1814,9 +1815,82 @@ So whoever sets up a fleet divides the harm that the fleet as a whole may risk. 
 brings the same allowance along, the bound grows with the number of robots; if it does not, every
 robot has less.
 
+**What the robot will really do** (`Trial/Rules/HierReal.lean`, `HierRealRule.lean`; batch 140). The
+promises above read long-term power and control for a robot that returns to its plan. But the robot
+goes on choosing by chance, and what it does depends on what is left in its accounts. People have to
+live with what it will really do. Two changes make the promises hold for that.
+
+* *The robot pays for its lottery*, and not for the action that comes out. Then what is left is a
+  function of the past situations, and all numbers of the metric can be computed for what the robot
+  will really do (`OpenHier.realV`, `.realP`, `.realL`, `HierProposal.realPrevent`). If it paid for
+  the action that comes out, its later choices would depend on an action that people may not have
+  seen, and the metric does not say how to read that.
+* *One account for each person.* The number `V_h` behind the power of a person is not linear in the
+  robot's probabilities. So a lottery can take more from a person than its actions do. It costs the
+  share of `V_h` that it takes away, if the robot keeps to the plan afterwards
+  (`OpenHier.personLoss`).
+
+*Why accounts of actions are not enough* (`Trial/Rules/HierUnreliable.lean`). Each morning a robot
+opens one of two doors, and a person can go through the one that is open. Both doors are equally
+good. Whichever door the robot opens today, the person loses nothing if the door of the plan is open
+from tomorrow on (`Doors.actions_are_free`). But if the robot tosses a coin every morning, the
+person cannot plan anything. For `ζ = 2` and ten mornings `V` is 2.0 in the place of 11, which is
+0.50 bits in the place of 1.73, and **for `ζ > 1` the share that is left goes to 0 with the number
+of mornings** (`Doors.power_is_gone`). An account of lotteries sees this: each toss costs at least
+`(1 − 2^(1−ζ))/2` (`Doors.toss_costs`). For `ζ ≤ 1` accounts of actions are enough
+(`OpenHier.personLoss_le_mean`).
+
+*The promises* (`HierProposal.real_promise`), in every situation, for any number of choices, for
+what the robot will really do, and compared with the plan:
+
+* each person `h` keeps at least the share `1 − A_h` of the number `V_h`;
+* long-term power is lower by at most `(1/ζ)·log₂(1/(1 − A)) + (1/η)·log₂(1 + A_L/V_L)` bits, where
+  `A < 1` is the greatest allowance of a person;
+* the overseer can prevent each outcome of its list with a chance that is lower by at most `A_S`
+  (the account charges for the outcome that suffers most);
+* the harm is more likely by at most `A_R`.
+
+*What an account for a person restricts* is surprise, and not deviation. The robot may leave the
+plan as often as it likes, if people can foresee it and it is as good for them. In the example with
+`ζ = 2` and an allowance of 0.1 for ten mornings it can open the other door by surprise with the
+chance 0.006 each morning, 0.06 in all [numerically]. But it can change the door as often as it
+likes if the situation says which one will be open.
+
+**The complete rule** (`HierProposal.PlansAhead`). Now the robot can also read what it will really
+do. The accounts are kept in whole units. In each situation the robot takes a lottery `p` over its
+actions, and it pays whole units from its accounts that cover what `p` costs. Among all pairs of a
+lottery and a payment that it can afford it takes a best one for
+
+`∑_a p(a)·w(a) + entropy of p`,  where  `w(a) = α·Q(s,a) − b_G·(y(s) − G(s,a))⁺`.
+
+Here `Q` and `G` read what the robot will really do later, with what is left after the payment. So
+the robot saves what it will need later. Without limits this is the soft rule
+(`OpenHier.lotteryWorth_best`).
+
+* *There is always a behaviour of this kind* (`exists_plansAhead`), for every default plan and all
+  strengths. No condition on the situations is needed, no bound `U` on what speaks for an action,
+  and no budget `C`: the limits are hard for the lottery and soft for each single action.
+* *It keeps the four promises* (`PlansAhead.promise`). One account can also serve several persons,
+  if it charges for the greatest loss of one of them.
+* *Whatever people do* (`PlansAhead.play_le`): with an account that charges what the worst people
+  could make of the lottery, the chance of harm is at most the greatest one under the plan plus the
+  allowance.
+* *In every single play* (`PlansAhead.degree_le`): with an account that charges for the dearest
+  action that can come out (`OpenHier.dearest`), by how much it raises the risk more than the action
+  of the plan does, **the degree of responsibility of the robot is at most the part that is due to
+  the actions of the plan in the situations of this play, plus the allowance**. This holds for each
+  of the variants 1 to 4. For the variants 1, 2 and 4 there is always a plan whose part is 0
+  (`OpenHier.exists_safe_plan` for variant 2). All these accounts can be kept at once (`fullCosts`).
+
+*A robot that pays for the action that comes out* can also have foresight. With hard limits exactly
+one behaviour fits a score that reads the robot's own later choices and what is left then
+(`OpenHier.foresees_covered`; `Trial/Rules/HierForesight.lean`). But its real levels are not
+defined, for the reason above.
+
 *What this does not give.* The promise is as good as the plan: where the plan does harm, the robot
-may do as much. What speaks for another action than the one of the plan has to be bounded, by `U`.
-And with several robots the plan has to be common, and so has the model.
+may do as much. Except for the complete rule, what speaks for another action than the one of the
+plan has to be bounded, by `U`. And with several robots the plan has to be common, and so has the
+model.
 
 *Known ideas.* To split a tolerated risk over many steps is known from planning under chance
 constraints ([Ono and Williams 2008](https://doi.org/10.1109/CDC.2008.4739221)) and from clinical
@@ -1831,9 +1905,9 @@ performance-difference lemma ([Kakade and Langford
 2016](https://arxiv.org/abs/1606.06565). The files add the case of a robot that chooses softly, with
 several limits at once, on a hierarchy of models, and the link to degrees of responsibility.
 
-**[open]** The levels of what the robot will really do, given its accounts; the degree of
-responsibility measured from a default plan; accounts of robots that have different models; the same
-on a continuum of states.
+**[open]** When exactly one behaviour follows the complete rule (two payments can be equally good);
+accounts of the lotteries of several robots, which act on a person together; accounts of robots that
+have different models; the same on a continuum of states.
 
 ## 10. Open points, and the definitions that carry meaning
 
@@ -1857,8 +1931,8 @@ on a continuum of states.
 * **[open]** Several robots: a continuum, and when exactly one behaviour fits if the references read
   the present choice (end of Section 9.7). Models that are only roughly right: single worlds if the
   errors hang together a little, and common tables for long-term power and the overseer (end of
-  Section 9.8). Allowances and default plans: levels that read the accounts, robots with different
-  models, a continuum (end of Section 9.9).
+  Section 9.8). Allowances and default plans: when exactly one behaviour follows the complete rule,
+  lotteries of several robots, robots with different models, a continuum (end of Section 9.9).
 * The belief is a function of the state. That it follows Bayes' rule is not demanded in Lean, except
   in the plays of Section 9.6.
 * Definitions that carry meaning (`notes/readings.md`, Section 5, says of the main ones what each
@@ -1911,4 +1985,8 @@ on a continuum of states.
   that are measured from a default plan (`Tally`, `.power`, `OpenHier.total`, `.planned`, `.excess`,
   `.planWorst`, `.planRise`, `HierProposal.concern`, `.HelpsBesides`), what one choice can cost
   (`IsBudget`), what is paid into an account (`OpenHier.restTime`, `HierProposal.filling`) and the
-  accounts of several robots (`Team.share`, `.Thrifty`, `.Covered`, `.payEach`, `.spendEach`).
+  accounts of several robots (`Team.share`, `.Thrifty`, `.Covered`, `.payEach`, `.spendEach`), what
+  a robot with accounts will really do (`OpenHier.realV`, `.realP`, `.realL`, `.KeepsLot`,
+  `.personLoss`, `HierProposal.realPrevent`, `.orderLoss`, `.lotCost`), what can come out of a
+  lottery (`OpenHier.dearest`, `.beyond`) and the complete rule (`OpenHier.Plans`,
+  `HierProposal.realWish`, `.PlansAhead`, `OpenHier.Foresees`).

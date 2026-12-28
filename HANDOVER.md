@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 18:21 UTC)
+## Resume here (28 December 2026, 18:31 UTC)
 
-- **State.** `main` is at merge batch 139 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 140 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,11 +16,8 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 140, what the limits promise about what the robot will really do (six new files
-  `Trial/Rules/HierForesight.lean`, `HierReal.lean`, `HierLottery.lean`, `HierSurePlays.lean`,
-  `HierRealRule.lean`, `HierUnreliable.lean`; all proofs check, backed up in private
-  `drafts/merge-tools/b140/`; argument lists, registers and notes are missing). Paper draft (158
-  pages, Section 14), generated files and the short document are at batch 139.
+- **Running**: nothing in Lean. Paper draft (158 pages, Section 14), generated files and the short
+  document on the rule within limits are at batch 139; the paper is being brought to batch 140.
 - **Next, in this order.** (1) Perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln
   2`, which does not fall with the rate. (2) Open points of the notes: `notes/weighted-metric.md`
   Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10,
@@ -66,7 +63,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 139 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 140 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -991,6 +988,23 @@ step, is in `HISTORY.md`.
   (`Team.play_le`). `HierTeamDegree.lean`: with hard limits the degree of responsibility of the
   robots as a group is at most this sum in every single play (`Team.Covered.degree_le`). Open:
   levels that read the accounts, robots with different models, a continuum.
+- **Merge batch 140 (28 December, GATE-OK at 18:31 UTC): what the limits promise about what the
+  robot will really do.** `Trial/Rules/HierReal.lean`, `HierLottery.lean`, `HierSurePlays.lean`,
+  `HierRealRule.lean`, `HierUnreliable.lean`, `HierForesight.lean`; `notes/proposed-rule.md`,
+  Section 9.9. The promises of batch 138 read long-term power and control for a robot that returns
+  to its default plan. Now they hold for its real behaviour, its randomness and its accounts
+  included. For that the robot pays for its lottery and not for the action that comes out, and it
+  has one account for each person. Then in every situation and for any number of choices each person
+  keeps at least the share `1 − A_h` of `V_h`, long-term power falls by at most the allowances in
+  bits, the overseer can prevent each outcome with a chance that is at most `A_S` lower, and the
+  harm is at most `A_R` more likely than under the plan (`HierProposal.real_promise`). *Why
+  lotteries:* a robot that opens one of two equally good doors by a coin breaks no limit with any
+  single action, but for `ζ > 1` nearly all power is gone after enough mornings
+  (`Doors.power_is_gone`). *The complete rule:* the robot takes the best pair of a lottery and a
+  payment in whole units, and reads what it will really do later with what is left; such a behaviour
+  always exists, without any condition on the situations (`exists_plansAhead`), and keeps all
+  promises (`PlansAhead.promise`); with one more account the degree of responsibility is in every
+  single play at most the part of the plan plus the allowance (`PlansAhead.degree_le`).
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 
