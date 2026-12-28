@@ -224,7 +224,7 @@ values in closed form), `RampOrder.lean` (Section 4), `RampRobots.lean` (Section
 | the two robots as a team, each with its own rule; what is settled after the choice | `couriers_ok`, `play_sound`, `harmChance_placed`, `assist_before`, `VL_placed`, `unprevented_placed` |
 | the rule on three levels comes down to one choice | `obeys_before`, `waits_eq` |
 | the three ways to count a contribution | `joined_waits`, `now_waits`, `arranged_waits` |
-| one behaviour that fits, or at least three | `now_unique`, `now_several`, `limits_exactly_one` |
+| one behaviour that fits, or at least three | `now_unique`, `now_several`, `four_is_sharp`, `limits_exactly_one` |
 | what the robots add to the chance that Ada misses the minibus | `misses`, `now_misses`, `arranged_misses` |
 | three limits at once; near the ramp; without the crossing | `only_waits`, `near_limits`, `blind_limits` |
 | the table of Section 7 | `corner_waits`, `corner_misses` |

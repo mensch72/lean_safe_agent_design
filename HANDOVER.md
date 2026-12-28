@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 15:12 UTC)
+## Resume here (28 December 2026, 15:21 UTC)
 
-- **State.** `main` is at merge batch 136 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 137 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,27 +16,20 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 137, proved but not yet through the gate. The files are in private
-  `drafts/merge-tools/b137/` and (uncommitted) in the checkout: `Trial/Rules/TeamWeak.lean`,
-  `HierTeamWeak.lean` (several robots that choose at once: weak interplay leaves exactly one
-  behaviour, the bound 4 is sharp: `four_is_sharp` in `Trial/Power/RampLimits.lean`),
-  `RoughForecast.lean` (if it is not known which world holds, only the forecast counts),
-  `RoughApart.lean` (errors that have nothing to do with each other: right on average, `√n δ` in a
-  single world; two bridges: errors that hang together). Still to do: argument lists, imports in
-  `Audit/Sketch.lean`, topics, kinds, `NAMES.md`, `Trial/REGISTER.md`, Sections 9.7, 9.8 and 10 of
-  `notes/proposed-rule.md`, gate, push; then the paper (Sections 14.7, 14.8, open list), the short
-  document, generated files.
-- **Next, in this order.** (1) A read-through of the passages that batches 116 to 136 appended to
-  the paper draft (private `drafts/paper-power/`): one line of argument, no repetitions, the same
-  words for the same things. (2) Perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln
-  2`, which does not fall with the rate. (3) Open points of the notes: `notes/weighted-metric.md`
-  Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10,
-  `notes/population-axioms.md` Section 8; further marks "by hand" in Lean headers and in the notes
-  on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session
-  looks for the next useful work itself (ruling 124). After each two or three batches the generated
-  files. The private reference page for the user ("What the definitions say", state of batch 88)
-  belongs to another account and cannot be reached from here; it needs no change, because no
-  definition behind a main theorem has changed since (compared on 27 December).
+- **Running**: nothing in Lean. Batch 137 is on `main`. Next steps for it: generated files (browser,
+  map), then the paper (Sections 14.7 and 14.8, open list, claims from X173) and the short document
+  `drafts/assist-rule/`.
+- **Next, in this order.** (1) Batch 137 in the paper draft (private `drafts/paper-power/`, Sections
+  14.7, 14.8 and 15) and in the short document (private `drafts/assist-rule/`). (2) Perhaps the
+  bound of batch 124 without its second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. (3)
+  Open points of the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
+  `notes/proposed-rule.md` Section 10, `notes/population-axioms.md` Section 8; further marks "by
+  hand" in Lean headers and in the notes on power (`notes/power-axiomatics.md`,
+  `notes/phase-b-*.md`). When this list is done, the session looks for the next useful work itself
+  (ruling 124). After each two or three batches the generated files. The private reference page for
+  the user ("What the definitions say", state of batch 88) belongs to another account and cannot be
+  reached from here; it needs no change, because no definition behind a main theorem has changed
+  since (compared on 27 December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -73,7 +66,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 136 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 137 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -948,6 +941,24 @@ step, is in `HISTORY.md`.
   (`fitsActual_exists`, by Brouwer's theorem; the general tool is `StepRule.follows_through`), and
   there can be several: if either one person will be born or another one, both choices justify
   themselves (`actual_either`).
+- **Merge batch 137 (28 December, GATE-OK at 15:21 UTC): several robots that bear little on one
+  another, and errors of the model that do not all go in the same direction.** Four files in
+  `Trial/Rules/`; note: `notes/proposed-rule.md`, Sections 9.7 and 9.8. `TeamWeak.lean`: a soft
+  choice moves by at most a quarter of what the scores move against each other (`soft_apart`); if
+  what each robot can move for robot `i`, times the strengths, adds up to less than 4, or with
+  weights, only one list of choices fits (`once_unique`); if each robot answers to earlier ones
+  only, this always holds (`weak_of_order`); harm by the forecast alone (`once_unique_given`).
+  `HierTeamWeak.lean`: then exactly one behaviour of all robots fits on every hierarchy
+  (`Team.obeys_exactly_one_of_weak`), with the numbers for each part of the score (`Links`,
+  `Team.Linked`, `Team.linked_…`). The number 4 is sharp (`Ramp.four_is_sharp` in
+  `Trial/Power/RampLimits.lean`). `RoughForecast.lean`: if it is not known which world holds, what
+  happens on average is what happens in the world of the forecasts by Bayes' rule
+  (`Events.mean_endIn`), so only the errors against the forecast count (`KeepsLimits.harm_unknown`).
+  `RoughApart.lean`: errors of different steps that have nothing to do with each other, right on
+  average: all three limits hold on average without an error term (`KeepsLimits.harm_apart`,
+  `.power_apart`, `.steer_apart`), and a single world is typically off by `√n δ` and not by `n δ`
+  (`Events.Apart.square_drawn`, `KeepsLimits.harm_apart_rare`); if the errors hang together, being
+  right on average in each step is not enough (`TwoBridges.together`).
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

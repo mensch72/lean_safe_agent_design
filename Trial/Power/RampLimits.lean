@@ -1,5 +1,6 @@
 import Trial.Power.RampTeam
 import Trial.Power.RampNumbers
+import Trial.Rules.TeamWeak
 
 /-!
 # The two robots at the kerb ramp, with limits: what each reading makes them do
@@ -21,7 +22,8 @@ function.
   is that of the other one (`Ramp.Street.now_waits`). `b d` times the probability that both wait is
   at most `e^(W − 1)` (`Ramp.forecasts_both`). For `b d < 4` there is one behaviour
   (`Ramp.Street.now_unique`), for strong limits there are at least three
-  (`Ramp.Street.now_several`), and nothing says which.
+  (`Ramp.Street.now_several`), and nothing says which. The number 4 cannot be replaced by a larger
+  one (`Ramp.four_is_sharp`); `Trial/Rules/TeamWeak.lean` has the general condition.
 * **An arrangement that only one robot may wait on the ramp** (`harmArranged`): `sigmoid W` for this
   one, `sigmoid (W − b d)` for the other (`Ramp.Street.arranged_waits`). The same with limits on
   long-term power, on the overseer's control and on harm at once (`Ramp.Street.only_waits`): there
@@ -703,22 +705,6 @@ end Street
 
 /-! ### Right forecasts of one another -/
 
-/-- The logistic function changes by at most a quarter of the change of its argument.
-
-* `x`, `y`: two arguments
-
-The result is an inequality. -/
-theorem sigmoid_near (x y : ℝ) : |Real.sigmoid x - Real.sigmoid y| ≤ |x - y| / 4 := by
-  have h := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le (f := Real.sigmoid)
-    (f' := fun x => Real.sigmoid x * (1 - Real.sigmoid x)) (s := Set.univ) (C := 1 / 4) (x := y)
-    (y := x) (fun z _ => (Real.hasDerivAt_sigmoid z).hasDerivWithinAt) (fun z _ => by
-      have h1 := Real.sigmoid_nonneg z
-      have h2 := Real.sigmoid_le_one z
-      rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg h1 (sub_nonneg.2 h2))]
-      nlinarith [sq_nonneg (Real.sigmoid z - 1 / 2)]) convex_univ (Set.mem_univ _) (Set.mem_univ _)
-  rw [Real.norm_eq_abs, Real.norm_eq_abs] at h
-  linarith
-
 /-- **With weak limits right forecasts leave one behaviour only**: if `b d < 4`, the two equations
 have at most one solution.
 
@@ -875,6 +861,73 @@ theorem forecasts_three {W B : ℝ} (h1 : 2 * W ≤ B) (h2 : 2 * (1 + Real.exp (
   rwa [← hz] at h4
 
 /-! ### Three limits at once, with an arrangement -/
+
+/-- **The number 4 cannot be replaced by a larger one**: for every `B > 4` there are two robots with
+two actions each that weigh their contribution to harm with the strength `B` and can change the
+difference that two actions of the other one make to the chance of harm by at most 1, such that at
+least three behaviours fit right forecasts. By `Constrained.once_unique_given` only one does for
+`B < 4`.
+
+* `B`, `hB`: the strength of the limit; more than 4
+
+The result has two parts. -/
+theorem four_is_sharp {B : ℝ} (hB : 4 < B) :
+    (∀ i j, j ≠ i → Interplay (TeamExamples.free (Rb := Bool)) TeamExamples.ramp i j 1) ∧
+      ∃ q₁ q₂ q₃ : Bool → Bool → ℝ, q₁ ≠ q₂ ∧ q₂ ≠ q₃ ∧ q₁ ≠ q₃ ∧ ∀ q, q = q₁ ∨ q = q₂ ∨ q = q₃ →
+        SolvesOnce TeamExamples.free
+          (fun q i x => TeamExamples.wish (B / 2) i x -
+            B * chargeGiven TeamExamples.free TeamExamples.ramp q i x) q := by
+  constructor
+  · intro i j hj a _ x _ y _ c _ d _
+    have h1 : ∀ b : Bool → Bool, 0 ≤ TeamExamples.ramp b ∧ TeamExamples.ramp b ≤ 1 := fun b => by
+      unfold TeamExamples.ramp
+      split_ifs <;> norm_num
+    obtain rfl : j = !i := by revert hj; cases i <;> cases j <;> simp
+    have h2 : ∀ (c x : Bool), TeamExamples.ramp (Function.update (Function.update a (!i) c) i x) =
+        if x && c then 1 else 0 := fun c x => by
+      unfold TeamExamples.ramp
+      cases i <;> cases c <;> cases x <;> simp [Function.update]
+    rw [h2, h2, h2, h2]
+    cases x <;> cases y <;> cases c <;> cases d <;> norm_num
+  · have h1 : Real.exp (2 - B / 2) < 1 := by
+      rw [← Real.exp_zero]
+      exact Real.exp_lt_exp.2 (by linarith)
+    obtain ⟨z, a, b, hz, hb, ha, h2, h3⟩ := forecasts_three (W := B / 2) (B := B) (by linarith)
+      (by linarith)
+    have key : ∀ p : Bool → ℝ, (∀ i, p i = Real.sigmoid (B / 2 - B * p (!i))) →
+        SolvesOnce TeamExamples.free
+          (fun q i x => TeamExamples.wish (B / 2) i x -
+            B * chargeGiven TeamExamples.free TeamExamples.ramp q i x)
+          (fun i x => if x then p i else 1 - p i) := by
+      intro p hp
+      refine solves_of_two (q := fun i x => if x then p i else 1 - p i) fun i => ⟨?_, rfl⟩
+      show p i = _
+      rw [hp i]
+      congr 1
+      unfold chargeGiven
+      rw [meanIf_two, meanIf_two]
+      have h4 : ∀ x y : Bool, TeamExamples.ramp (withOther i x y) = if x && y then 1 else 0 :=
+        fun x y => by cases i <;> cases x <;> cases y <;> rfl
+      rw [h4, h4, h4, h4]
+      simp only [TeamExamples.wish, Bool.and_true, Bool.and_false, ite_true, Bool.false_eq_true,
+        ite_false]
+      ring
+    refine ⟨fun i x => if x then z else 1 - z, fun i x => if x then (if i then a else b) else
+      1 - (if i then a else b), fun i x => if x then (if i then b else a) else
+      1 - (if i then b else a), fun h => ?_, fun h => ?_, fun h => ?_, ?_⟩
+    · have h5 := congrFun (congrFun h true) true
+      simp only [ite_true] at h5
+      linarith
+    · have h5 := congrFun (congrFun h true) true
+      simp only [ite_true] at h5
+      linarith
+    · have h5 := congrFun (congrFun h true) true
+      simp only [ite_true] at h5
+      linarith
+    · rintro q (rfl | rfl | rfl)
+      · exact key (fun _ => z) fun _ => hz
+      · exact key (fun i => if i then a else b) fun i => by cases i <;> simpa using by assumption
+      · exact key (fun i => if i then b else a) fun i => by cases i <;> simpa using by assumption
 
 /-- The three limits of the rule at once. -/
 inductive Limit

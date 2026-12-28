@@ -1489,8 +1489,42 @@ robots, is in `notes/example-ramp.md`, Section 7. There the three ways to count 
 behaviours in numbers, and with an arrangement the limits on power, on the overseer's control and on
 harm hold at once.
 
-**[open]** When exactly one behaviour fits although several choose at the same time and there is no
-arrangement; the same on a continuum of states.
+**When exactly one behaviour fits without an arrangement** (batch 137; `Trial/Rules/TeamWeak.lean`,
+`HierTeamWeak.lean`). Several behaviours can fit because each robot looks at what the others do at
+the same moment. If they bear little on one another, only one fits. Let `K_ij` say how much robot
+`j` can move, by its present action, the score of robot `i`:
+
+| part of the score of `i` | its share of `K_ij` |
+|---|---|
+| help | `α` times the change of the *difference* that two actions of `i` make to the help |
+| harm, counted by the forecast | `b_R` times the change of the difference that two actions of `i` make to the chance of harm (`linked_now`) |
+| harm, counted with help or by an arrangement | 0 (`linked_joined`, `linked_arranged`) |
+| present goal and overseer | twice the strength times the change of the chance, or of the measure `M`, itself |
+| long-term power | twice the strength times `c/(η·v·ln 2)`, if `j` changes the value `V_L` after a joint action by at most `c`, and no such value is below `v` (`linked_power`) |
+
+* *The condition.* If at each choice, and whatever the robots do later, `∑_j K_ij < 4` for each
+  robot `i`, exactly one behaviour of all robots fits, on every hierarchy of models
+  (`Team.obeys_exactly_one_of_weak`). The references of the limits must not read the present choice.
+  Weights are allowed: it is enough that `∑_j K_ij·w_j < 4·w_i` with some positive `w`.
+* *Without a circle there is no condition.* If the robots have an order such that each one's score
+  is moved by earlier ones only, such weights always exist, however strong the limits are
+  (`weak_of_order`).
+* *Harm alone.* Let each robot count its contribution to harm by the forecast, with the strength
+  `b_i`, and let no robot change the difference that two actions of another one make to the chance
+  of harm by more than `d`. For `N` robots `b_i·d·(N − 1) < 4` is enough (`once_unique_given`). For
+  the door, the ramp and the corridor of the table above `d` is 1, 1 and 2 [by hand].
+* *The number 4 cannot be replaced by a larger one* (`Ramp.four_is_sharp`): for every `B > 4` there
+  are two robots with `d = 1` and the strength `B` for which at least three behaviours fit.
+* *Why 4?* If the scores of any two actions move by at most `D` against each other, no event changes
+  its chance under the soft choice by more than `D/4` (`soft_apart`). So a change in what the robots
+  do comes back smaller than it was, and dies out.
+
+The condition does not replace an arrangement. Where one robot matters much for what another one
+does, limits that are strong enough to prevent the harm are too strong for it. On the ramp it needs
+`b < 4`, and then the bound `(u + ln 2)/b` on the harm says little.
+
+**[open]** The same on a continuum of states; a condition for references that read the present
+choice, such as the present levels.
 
 ### 9.8 If the model is only roughly right
 
@@ -1534,6 +1568,33 @@ impossible.
   further error for the level itself at the start and at the end (`KeepsLimits.power_true`; for harm
   `KeepsLimits.harm_true`).
 
+**If it is not known which world holds** (batch 137; `Trial/Rules/RoughForecast.lean`). The bounds
+above are for one world, and all errors may go in the same direction. Now let one of several worlds
+hold, each with a weight. In any single one the model may be far off. What happens on average over
+the worlds is what happens in the world of the *forecasts* (`Events.mean_endIn`). The forecast gives
+the next situation the chances that it has in the worlds, each weighed by its weight and by how
+likely it makes the past (Bayes' rule). So on average the bounds hold with the chance `δ` that the
+model misplaces *against the forecast* (`KeepsLimits.harm_unknown`), and errors of single worlds
+that cancel in the forecast do not count.
+
+**Errors that have nothing to do with each other** (batch 137; `Trial/Rules/RoughApart.lean`). For
+each moment of the play, or for each situation that cannot recur, an error is drawn by chance,
+independently of the others, and in each step the model is right on average (`Events.Apart`).
+
+* *On average over the draws all three limits hold without the extra term*
+  (`KeepsLimits.harm_apart`, `.power_apart`, `.steer_apart`).
+* *A single world is typically off by `√n·δ` and not by `n·δ`.* For the chance of an outcome, the
+  mean square of the error is at most `n·δ²` (`Events.Apart.square_drawn`). The chance to draw a
+  world in which the harm exceeds `V(s) + k·C/b_R` by `a` or more is at most `n·δ²/a²`
+  (`KeepsLimits.harm_apart_rare`). With 100 steps and `δ = 0.001` the extra term of the table is
+  0.095. An excess of 0.04 or more has at most the chance 1/16 [by hand].
+* *If the errors hang together, it is not enough that the model is right on average in each step*
+  (`TwoBridges.together`). Somebody has to cross two bridges. The firm that built them builds only
+  weak bridges or only sound ones, each with the chance 1/2. A model with the chance 1/2 for each
+  bridge, whatever the other one is, is right on average at each bridge. By it both are weak with
+  the chance 1/4, and on average over the two worlds it is 1/2. The forecast is not misled: if the
+  first bridge was weak, so is the second.
+
 **Robots that expect wrong things of each other.** For the limits a wrong forecast is a wrong model.
 If robot `i` chooses otherwise than expected with at most the chance `d_i` in each step, and the
 common model misplaces at most `δ`, the bounds of Section 9.7 without an arrangement hold in the
@@ -1565,7 +1626,7 @@ misplace at most the chance `d_i` in each step.
 * *With both tables* the same robots let the pile fall at most with the chance `6·D`, plus the
   budgets divided by the strengths (`Pile.common_tables_help`).
 
-**[open]** Better bounds for errors that do not all go in the same direction; tables of all robots
+**[open]** How far off single worlds are if the errors hang together a little; tables of all robots
 for long-term power and for the overseer (`Team.carefulBy_le` is general, `Team.harm_tables` is for
 the chance of an outcome); the same on a continuum of states.
 
@@ -1588,9 +1649,10 @@ the chance of an outcome); the same on a continuum of states.
   waypoints, and its chance also counts the discount of the present move. The other quantities have
   the same form; assistance differs by the factor of one round's discount
   (`HierProposal.assist_unit` **[Lean]**; `Trial/Rules/RemarksRounds.lean`).
-* **[open]** Several robots: a continuum, and when exactly one behaviour fits without an arrangement
-  (end of Section 9.7). Models that are only roughly right: errors that do not all go in the same
-  direction (end of Section 9.8).
+* **[open]** Several robots: a continuum, and when exactly one behaviour fits if the references read
+  the present choice (end of Section 9.7). Models that are only roughly right: single worlds if the
+  errors hang together a little, and common tables for long-term power and the overseer (end of
+  Section 9.8).
 * The belief is a function of the state. That it follows Bayes' rule is not demanded in Lean, except
   in the plays of Section 9.6.
 * Definitions that carry meaning (`notes/readings.md`, Section 5, says of the main ones what each
@@ -1632,7 +1694,10 @@ the chance of an outcome); the same on a continuum of states.
   `.Limits`, `.IsNumbers`, `.Obeys`, `.ObeysOn`, `.KeptBy`, `WideOpen.Law`; with the own levels
   `WideOwn`, `.FollowsOwn`, `.PicksOwn`, `WideProposal.ObeysOwn`, `.PickedOwn`), an uncertain
   principal (`Wishes.meanRule`, `.drawRule`, `Quest`, `Quest.meanWay`, `.drawStep`) with the axioms
-  on it (`Wishes.SureWish`, `.HintFree`, `.JoinsAlike`), and several robots (`TeamRule`, `Team`,
+  on it (`Wishes.SureWish`, `.HintFree`, `.JoinsAlike`), several robots (`TeamRule`, `Team`,
   `Team.Vouches`, `chargeGiven`, `chargeHelped`, `chargeArranged`, `Team.Keeps`, `.chargeFor`,
-  `.Careful`), and what "roughly right" means for a model (`World`, `.Near`, `.Upto`, `.NearWorst`,
-  `OpenHier.endIn`, `.Close`, `.CloseUpto`, `Team.riskBy`, `.chargeBy`, `.CarefulBy`).
+  `.Careful`) and how much they bear on one another (`Answers`, `Weak`, `Interplay`, `Sway`,
+  `Links`, `Team.Linked`), and what "roughly right" means for a model (`World`, `.Near`, `.Upto`,
+  `.NearWorst`, `OpenHier.endIn`, `.Close`, `.CloseUpto`, `Team.riskBy`, `.chargeBy`,
+  `.CarefulBy`), a world that is not known (`Events.forecast`) and errors that are drawn by chance
+  (`Events.Apart`, `drawMean`).

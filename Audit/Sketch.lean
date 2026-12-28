@@ -804,6 +804,7 @@ import Trial.Rules.HierTeam
 import Trial.Rules.HierTeamArranged
 import Trial.Rules.HierTeamPlay
 import Trial.Rules.HierTeamTurns
+import Trial.Rules.HierTeamWeak
 import Trial.Rules.HierViews
 import Trial.Rules.Ledger
 import Trial.Rules.LedgerAhead
@@ -895,12 +896,14 @@ import Trial.Rules.RemarksLots
 import Trial.Rules.RemarksRounds
 import Trial.Rules.RemarksRules
 import Trial.Rules.RemarksWays
+import Trial.Rules.RoughApart
 import Trial.Rules.RoughBoth
 import Trial.Rules.RoughBothLeast
 import Trial.Rules.RoughEven
 import Trial.Rules.RoughEvenGrows
 import Trial.Rules.RoughFixed
 import Trial.Rules.RoughFixedGrows
+import Trial.Rules.RoughForecast
 import Trial.Rules.RoughGrows
 import Trial.Rules.RoughGrowsFactor
 import Trial.Rules.RoughGrowsLeast
@@ -928,6 +931,7 @@ import Trial.Rules.TeamExamples
 import Trial.Rules.TeamExcuse
 import Trial.Rules.TeamHarm
 import Trial.Rules.TeamRule
+import Trial.Rules.TeamWeak
 import Trial.Rules.VersionsBestChance
 import Trial.Rules.VersionsBestChanceExample
 import Trial.Rules.VersionsCopies

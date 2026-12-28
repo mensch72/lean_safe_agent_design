@@ -862,6 +862,7 @@ Trial/Rules/HierTeam	version		the rule that assists within limits, for several r
 Trial/Rules/HierTeamArranged	version		several robots with an arrangement: all limits hold at once, whatever each robot expects of the others
 Trial/Rules/HierTeamPlay	version		what several robots that assist within limits can lose over a whole play
 Trial/Rules/HierTeamTurns	link		if the robots take turns, the rule for several robots is the rule for one robot; all three ways to count harm agree
+Trial/Rules/HierTeamWeak	verdicts		several robots that choose at the same time on a hierarchy: if their present choices bear little on one another, exactly one behaviour of all fits
 Trial/Rules/HierViews	version		what a robot does about births and deaths under the asymmetry and under the necessitarian view, beside the three older rules
 Trial/Rules/Ledger	version		help for several persons with a record: shares of the mean of the lot in every play, without a lot
 Trial/Rules/LedgerAhead	version		a record over whole plays whose choices change what comes later; Ledger has rows of choices
@@ -953,12 +954,14 @@ Trial/Rules/RemarksLots	example		one lot before any rule for one person, two dra
 Trial/Rules/RemarksRounds	example		help in rounds and on a hierarchy, a robot that stays in a room for ever
 Trial/Rules/RemarksRules	example		a gate and a child, two overseers one at a time, one sum over the persons, a hint in numbers
 Trial/Rules/RemarksWays	example		a door, a corridor and a guess; places where no action keeps everything
+Trial/Rules/RoughApart	verdicts		errors of the model that have nothing to do with each other: right on average, and a small error in a single world
 Trial/Rules/RoughBoth	verdicts		better bounds for a robot that follows the soft rule if chances and times are wrong, too
 Trial/Rules/RoughBothLeast	verdicts		the bounds of `RoughBoth` are the least ones
 Trial/Rules/RoughEven	verdicts		slower growth of the errors if all moves of a situation take equally long
 Trial/Rules/RoughEvenGrows	verdicts		an example with many equal actions, and the least bounds if all moves take equally long
 Trial/Rules/RoughFixed	verdicts		a sharper bound for the error of the long-term level if the robot does the same in both models
 Trial/Rules/RoughFixedGrows	verdicts		two examples without a choice for the robot, and the least bounds if it does the same in both models
+Trial/Rules/RoughForecast	verdicts		if it is not known which world holds, only the forecast counts on average
 Trial/Rules/RoughGrows	tools		limits for the example in which errors have to grow
 Trial/Rules/RoughGrowsFactor	verdicts		with the soft rule the error has to grow by a factor with every move; the least bounds
 Trial/Rules/RoughGrowsLeast	verdicts		the least bounds for the errors of power and long-term level, for all exponents
@@ -986,6 +989,7 @@ Trial/Rules/TeamExamples	example		a door, two of three, a ramp, a corridor: wher
 Trial/Rules/TeamExcuse	verdicts		harm that no single robot can change excuses every robot, if each contribution is counted by a right forecast of the others
 Trial/Rules/TeamHarm	tools		three ways to count the contribution to harm of robots that choose at the same time, and what each gives; for HierTeam
 Trial/Rules/TeamRule	tools		soft rules for several robots that choose at the same time: solutions exist, and one is picked in turns; for HierTeam
+Trial/Rules/TeamWeak	verdicts		several robots that choose at the same time: a condition under which only one behaviour fits
 Trial/Rules/VersionsBestChance	version		the principal's best chance over all strategies, beside the forecast
 Trial/Rules/VersionsBestChanceExample	example		where the forecast falls with a further option, and where it exceeds the best chance
 Trial/Rules/VersionsCopies	version		a copy of an action takes nothing from the others; what this excludes
