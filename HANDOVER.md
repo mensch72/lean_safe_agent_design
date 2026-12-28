@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 10:00 UTC)
+## Resume here (28 December 2026, 10:19 UTC)
 
 - **State.** `main` is at merge batch 131 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,23 +16,29 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 132, several robots that each assist within limits (see "Next"). Since 27
-  December, 20:12 UTC, the session that had made the merge of 19 December goes on, on a machine and
-  an account of its own and without agents. It works in one checkout, makes one gate per batch
-  there, and pushes to `main` only. The merge batches 1 to 131 are on `main`; so are the generated
-  files. Files that have not passed the gate yet are kept in the private folder
-  `drafts/merge-tools/b<batch>/`. The paper draft (private folder `drafts/paper-power/`, 142 pages)
-  is in step with `main` up to batch 131. The short document on one candidate metric, which the user
-  asked for in December, is up to date with batch 125 (4 pages, private folder
-  `drafts/power-variant/`; the user has the version of batch 124, sent on 28 December, 04:27 UTC).
-  The short document on the robot that assists within limits (3 pages, state of batch 131, private
-  folder `drafts/assist-rule/`) was sent to the user on 28 December, 09:55 UTC, as an answer to
-  their questions of that day. The weekly limit of this account stood at 48 % at 10:00 UTC, 28
-  December, and is reset on 1 January, 10:00 UTC. The user, 27 December: "do it economically! keep
-  pushing regularly, and stop when reaching 95% of the weekly usage limit.", "before the 95% limit,
-  only stop when you have a blocker that only i can resolve and nothing else can be done instead."
-  (ruling 124), and "when a 5-hour limit lifts, always resume automatically (set a trigger!)"
-  (ruling 125).
+- **Running**: batch 132, several robots that each assist within limits (see "Next"). Proved so far,
+  without docstrings (backup in the private folder `drafts/merge-tools/b132/`):
+  `Trial/Rules/TeamRule.lean` (joint choices, existence, exactly one in turns), `TeamHarm.lean`
+  (three ways to charge a robot for harm: given what the others do now, with their help, against an
+  arrangement), `HierTeam.lean` (the rule on hierarchies: `exists_obeys`, `obeys_exactly_one`,
+  `own_picked`), `HierTeamPlay.lean` (bounds over a play). Still to do: the arrangement on
+  hierarchies, the theorem that harm which one robot alone cannot change excuses everyone, examples,
+  docstrings, registers, note, gate. Since 27 December, 20:12 UTC, the session that had made the
+  merge of 19 December goes on, on a machine and an account of its own and without agents. It works
+  in one checkout, makes one gate per batch there, and pushes to `main` only. The merge batches 1 to
+  131 are on `main`; so are the generated files. Files that have not passed the gate yet are kept in
+  the private folder `drafts/merge-tools/b<batch>/`. The paper draft (private folder
+  `drafts/paper-power/`, 142 pages) is in step with `main` up to batch 131. The short document on
+  one candidate metric, which the user asked for in December, is up to date with batch 125 (4 pages,
+  private folder `drafts/power-variant/`; the user has the version of batch 124, sent on 28
+  December, 04:27 UTC). The short document on the robot that assists within limits (3 pages, state
+  of batch 131, private folder `drafts/assist-rule/`) was sent to the user on 28 December, 09:55
+  UTC, as an answer to their questions of that day. The weekly limit of this account stood at 49 %
+  at 10:20 UTC, 28 December, and is reset on 1 January, 10:00 UTC. The user, 27 December: "do it
+  economically! keep pushing regularly, and stop when reaching 95% of the weekly usage limit.",
+  "before the 95% limit, only stop when you have a blocker that only i can resolve and nothing else
+  can be done instead." (ruling 124), and "when a 5-hour limit lifts, always resume automatically
+  (set a trigger!)" (ruling 125).
 - **Next, in this order.** (1) Batch 132: **several robots, each of which assists within limits**.
   So far one robot follows the rule of `notes/proposed-rule.md`, and all others are part of the
   forecast. Wanted, on a hierarchy of models: behaviours of all robots at once such that each
