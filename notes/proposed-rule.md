@@ -2090,9 +2090,11 @@ for a short time. The level `L` is the logarithm of a sum over all later time. I
 lies ahead in any case, what happens today changes its logarithm by a small part of a bit
 (`notes/weighted-metric.md`, Section 7.6).
 
-* *A limit in bits is then nearly no limit.* Let the numbers `E_a V_L` of all actions lie between
-  `W` and `W + s`. Then every action has the chance that it would have without this limit, up to a
-  factor `e^(±b_L s/(W η ln 2))`, whatever the reference is (`Present.bits_weak`).
+* *A limit in bits is then nearly no limit.* Let `V_L(s')` lie between `W` and `W + d` after every
+  action. Then every action has the chance that it would have without this limit, up to a factor
+  `e^(±b_L d/(W η ln 2))`, whatever the reference is (`Present.bits_weak`). The theorem is on plain
+  numbers; it holds for the level of the mean of `V_L` and for the mean of `L`, since both belong to
+  a number between the same bounds.
 * *At the ramp* (`notes/example-ramp.md`). With six or more mornings to come, no joint action of the
   two robots costs more than 0.0024 bits, not even the one that blocks the ramp
   (`Ramp.Street.corner_bits`). Computed: 0.12 bits for one morning alone, 0.028, 0.0056 and 0.0013
@@ -2111,8 +2113,10 @@ What this means for the other parts of the rule:
 * A limit on the *chance of a harm* keeps its strength in a long play, since a chance is not added
   up with anything that comes later. So does the wish that the principal reaches a goal well enough.
 * The *accounts that compare with a plan* (Section 9.9) are kept in the units of `V_L`, a lack of
-  power times a time, and not in bits. They do not have the problem. An allowance for the bits of
-  `L` (`HelpsWithin`) has it.
+  power times a time. They do not have the problem as long as their allowance is meant in these
+  units, for example as a number of hours of a known lack. An allowance that is stated in bits is a
+  share of `V_L`, and in a long play a short loss takes next to nothing from it. The same holds for
+  the allowance for the bits of `L` (`HelpsWithin`).
 
 ## 10. Open points, and the definitions that carry meaning
 

@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 23:29 UTC)
+## Resume here (28 December 2026, 23:34 UTC)
 
 - **State.** `main` is at merge batch 150 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,19 +16,21 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the paper draft gets a paragraph on batch 150; the generated files (browser, MAP) are
-  being brought to batch 150. The paper draft (172 pages) is at batch 149.
-- **Next, in this order.** (1) Generated files and a paragraph of the paper draft for batch 150. (2)
-  Open points of the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
-  `notes/proposed-rule.md` Section 10, `notes/population-axioms.md` Section 8; the rule in units of
-  the present lack on endless plays, on a continuum and with rough models; further marks "by hand"
-  in Lean headers and in the notes on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`);
-  perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln 2`, which does not fall with
-  the rate. When this list is done, the session looks for the next useful work itself (ruling 124).
-  After each two or three batches the generated files. The private reference page for the user
-  ("What the definitions say", state of batch 88) belongs to another account and cannot be reached
-  from here; it needs no change, because no definition behind a main theorem has changed since
-  (compared on 27 December).
+- **Running**: batch 151 is in work: a behaviour that fits the rule within limits with the limit on
+  power in hours, and accounts in hours (`Trial/Rules/HierHours.lean`). The paper draft (173 pages)
+  and the generated files (browser, MAP) are at batch 150.
+- **Next, in this order.** (1) Batch 151: does a behaviour always exist that fits the rule within
+  limits with the limit on power in hours, and what does an account in hours promise
+  (`notes/proposed-rule.md`, Section 9.11). (2) Open points of the notes: `notes/weighted-metric.md`
+  Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10,
+  `notes/population-axioms.md` Section 8; the rule in units of the present lack on endless plays, on
+  a continuum and with rough models; further marks "by hand" in Lean headers and in the notes on
+  power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`); perhaps the bound of batch 124 without
+  its second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. When this list is done, the
+  session looks for the next useful work itself (ruling 124). After each two or three batches the
+  generated files. The private reference page for the user ("What the definitions say", state of
+  batch 88) belongs to another account and cannot be reached from here; it needs no change, because
+  no definition behind a main theorem has changed since (compared on 27 December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by

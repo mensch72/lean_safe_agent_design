@@ -3,14 +3,14 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 673 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 1098 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 1100 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 56 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 354: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 356: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 102: compares two metrics, two layers, or a notion of this project with one from the literature
   * **verdicts**, 189: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 123: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
@@ -52,7 +52,7 @@ The modules stand under 56 topics. The mark in front of a module:
 | [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 47 |
 | [A principal whose wishes are uncertain](#a-principal-whose-wishes-are-uncertain) | The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do? |  |  | 6 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
-| [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 64 |
+| [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 66 |
 | [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 31 |
 | [Aspirations instead of maximisation](#aspirations-instead-of-maximisation) | Can a robot meet an aspiration, a set of acceptable values, without maximising anything? | 2 | 7 | 11 |
 | [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 10 | 30 |
@@ -1483,6 +1483,7 @@ The note's rule and the proposed rule on a hierarchy of models: does exactly one
 | version | [`Rules/HierBirths`](Trial/Rules/HierBirths.lean) | The soft rule on a hierarchy when persons are born or die (the soft rule for every way to count persons who are born or die, and what it does to a robot that can bring about a death) |
 | version | [`Rules/HierBirthsLevel`](Trial/Rules/HierBirthsLevel.lean) | The promise for long-term power with a critical level (long-term power for what the robot will really do, with a critical level) |
 | version | [`Rules/HierBirthsReal`](Trial/Rules/HierBirthsReal.lean) | Long-term power for what the robot will really do, with births (long-term power for what the robot will really do, with births and any weights that are not negative) |
+| version | [`Rules/HierBits`](Trial/Rules/HierBits.lean) | A limit on the loss of power: in bits or in hours (a limit on the loss of power in bits is weak if much lies ahead; the same limit in units of the present lack) |
 | version | [`Rules/HierBudget`](Trial/Rules/HierBudget.lean) | The promises of the rule within limits with the least budget (the bounds of HierPlay and HierWorstRule with this least number, and no smaller one works for whole plays) |
 | version | [`Rules/HierDamage`](Trial/Rules/HierDamage.lean) | Several harms, on a hierarchy of models (in rounds: DamageSeveral and DamageRule) |
 | version | [`Rules/HierDoing`](Trial/Rules/HierDoing.lean) | Doing and allowing: what the limits charge for (doing and allowing: what a limit charges for if it compares with a default plan or with the least harm; savings and refunds) |
@@ -1495,6 +1496,7 @@ The note's rule and the proposed rule on a hierarchy of models: does exactly one
 | version | [`Rules/HierPlanOwn`](Trial/Rules/HierPlanOwn.lean) | The action of a plan as the reference, and the robot's own behaviour later on (the action of a default plan as the reference, given the robot's own behaviour later on) |
 | version | [`Rules/HierPlanRule`](Trial/Rules/HierPlanRule.lean) | The rule that helps within limits, with a default plan (the three limits of the rule with allowances and a default plan: no condition on the situations) |
 | version | [`Rules/HierPlus`](Trial/Rules/HierPlus.lean) | The proposed rule with further parts, on a hierarchy of models (in rounds: ProposalPlus and Overseers) |
+| version | [`Rules/HierPresent`](Trial/Rules/HierPresent.lean) | The rule in units of the present lack, on whole hierarchies of models (the rule in units of the present lack on hierarchies: how many behaviours fit) |
 | version | [`Rules/HierPrincipals`](Trial/Rules/HierPrincipals.lean) | The proposed rule with several principals, on a hierarchy of models (in rounds: PrincipalsRule) |
 | version | [`Rules/HierPromise`](Trial/Rules/HierPromise.lean) | A promised level is kept on a hierarchy of models (in rounds: Promise and PromiseBest) |
 | version | [`Rules/HierRange`](Trial/Rules/HierRange.lean) | A range of levels on a hierarchy: an account for each end (an account for each end of a range of critical levels gives a promise for every level between them) |
