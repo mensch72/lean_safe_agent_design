@@ -441,6 +441,43 @@ theorem mean_loss_le (hl : l.Nonneg) {b : Ar} (h : D.KeepsAll l p w x Q b) {U : 
         exact add_le_add_right h3 _
 
 omit [Fintype Θ] in
+/-- What an action takes from long-term power, times its strength, is at most the whole loss.
+
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `Θ`, `Γ`, `B`, `C`, `K`: as in `mean_loss_le`
+* `[MeasurableSpace Y]`, `[Fintype Ar]`, `[Fintype C]`, `[Fintype K]`: as in `mean_loss_le`
+* `D`, `l`, `p`, `w`, `x`, `Q`, `hl`: as in `mean_loss_le`
+* `b`: the robot's action
+
+The result is an inequality. -/
+theorem power_le_loss (hl : l.Nonneg) (b : Ar) : l.weights.power (l.ref (D.refAt x) Q) *
+    max 0 (l.ref (D.refAt x) Q - Q b) ≤ D.loss l p w x Q b := by
+  unfold loss
+  have h1 := mul_nonneg hl.aspire (le_max_left 0 (D.enough x - D.reach p w x b))
+  have h2 := mul_nonneg hl.steer
+    (le_max_left 0 (D.lostAfter l p w x b - l.cap (D.capAt x) (D.lostAfter l p w x)))
+  have h3 := mul_nonneg hl.harm (harm_nonneg (D := D) (l := l) (p := p) (w := w) (x := x) b)
+  linarith
+
+omit [Fintype Θ] in
+/-- What an action adds to the lack of control, times its strength, is at most the whole loss.
+
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `Θ`, `Γ`, `B`, `C`, `K`: as in `mean_loss_le`
+* `[MeasurableSpace Y]`, `[Fintype Ar]`, `[Fintype C]`, `[Fintype K]`: as in `mean_loss_le`
+* `D`, `l`, `p`, `w`, `x`, `Q`, `hl`: as in `mean_loss_le`
+* `b`: the robot's action
+
+The result is an inequality. -/
+theorem steer_le_loss (hl : l.Nonneg) (b : Ar) : l.weights.steer *
+    max 0 (D.lostAfter l p w x b - l.cap (D.capAt x) (D.lostAfter l p w x)) ≤
+      D.loss l p w x Q b := by
+  unfold loss
+  have h1 := mul_nonneg hl.aspire (le_max_left 0 (D.enough x - D.reach p w x b))
+  have h2 := mul_nonneg (hl.power (l.ref (D.refAt x) Q))
+    (le_max_left 0 (l.ref (D.refAt x) Q - Q b))
+  have h3 := mul_nonneg hl.harm (harm_nonneg (D := D) (l := l) (p := p) (w := w) (x := x) b)
+  linarith
+
+omit [Fintype Θ] in
 /-- The contribution to harm, times its strength, is at most the whole loss.
 
 * `H`, `A`, `Ar`, `J`, `S`, `Y`, `Θ`, `Γ`, `B`, `C`, `K`: as in `mean_loss_le`
@@ -759,13 +796,156 @@ omit [Fintype Ar] [Fintype Θ] [Fintype C] [Fintype K] [Fintype Γ] [Fintype B] 
 * `f`, `hf`: the law of the landing; it can be added up
 * `v`, `hv`: the number at each state; it is tame
 
+The result is an integrability.
+
+* `N`: the exceptions (implicit)
+
 The result is an integrability. -/
 theorem integrable_next {O : WideOpen H A Ar J S Y} (hO : O.Ok) {f : Y → ℝ}
-    (hf : Integrable f (O.vol x)) {v : S → ℝ} (hv : Tame O.border v) :
+    (hf : Integrable f (O.vol x)) {N : Set S} {v : S → ℝ} (hv : Tame N v) :
     Integrable (fun z => f z * v (O.next x z)) (O.vol x) := by
   obtain ⟨M, hM⟩ := hv.bdd
   exact hf.mul_bdd (c := M) (hv.meas.comp (hO.lands.next_meas x)).aestronglyMeasurable
     (Eventually.of_forall fun z => hM _)
+
+omit [Fintype Γ] [CompactSpace J] [Nonempty J] [CompactSpace S] [FirstCountableTopology S]
+  [OpensMeasurableSpace S] [MeasurableSingletonClass Y] [Nonempty H] in
+open Classical in
+/-- **The chance that the play ends in harm, if the others do what is predicted**: the bound of
+`harm_least_le` for a behaviour that chooses by the scores and under which the least chance of harm
+is bounded and measurable.
+
+The result is an inequality.
+
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `Θ`, `Γ`, `B`, `C`, `K`, `[MeasurableSpace Y]`: as in
+  `WideProposal` (all but the instance implicit)
+* `[PseudoMetricSpace Y]`, `[CompactSpace Y]`: the landings form a compact metric space
+* `[Fintype Ar]`, `[Nonempty Ar]`: finitely many actions of the robot, at least one
+* `[Fintype Θ]`: finitely many types of the principal
+* `[Fintype C]`: finitely many outcomes that the overseer may want to prevent
+* `[Fintype K]`: the people may do finitely many things
+* `D`: the data of the rule (implicit)
+* `l`: the parameters of the rule (implicit)
+* `w`, `hw`: the numbers that are found backwards; they belong to the behaviour
+* `[Fintype B]`: the overseer can do finitely many things
+* `[Fintype A]`: finitely many actions of the players
+* `[Fintype H]`: finitely many players
+* `m`: the parameters of the metric (implicit)
+* `Vbar`: the counts of the players where the model ends (implicit)
+* `VLbar`: the numbers of long-term power where the model ends (implicit)
+* `φ`, `hφ`: the robot's behaviour: probabilities of its actions at each state, measurable in the
+  state
+* `[TopologicalSpace J]`: nearness of ways to aim
+* `[TopologicalSpace S]`: nearness of states
+* `[MeasurableSpace S]`: the sets of states that have a measure
+* `[BorelSpace Y]`: the measurable sets of landings are the Borel sets
+* `hO`: the conditions on the model
+* `hl'`: no strength of the rule is negative
+* `hharm`: the strength of the limit on harm is positive
+* `hread`: the rule reads the least chance of harm if the others do what is predicted
+* `hmay`: the chances under what the people do are not negative
+* `hrank`: they are 0 for landings at a state that is not of a lower rank
+* `h`: its probabilities are in proportion to `exp` of the score
+* `N`, `hwt`: the chance of harm is bounded, measurable, and continuous outside of `N`
+* `U`, `hU`: how much more another action can be worth for the principal, at most; it is not
+  negative
+* `hk`: at each state where the model goes on some action keeps everything
+* `x`: the state
+
+The result is an inequality. -/
+theorem harm_least_of (hO : D.model.Ok) (hl' : l.Nonneg) (hharm : 0 < l.weights.harm)
+    (hread : l.harm = .least) (hmay : ∀ k b x y, 0 ≤ D.may k b x y)
+    (hrank : ∀ k b, ∀ x ∉ D.model.terminal, ∀ y,
+      D.model.rank x ≤ D.model.rank (D.model.next x y) → D.may k b x y = 0)
+    (hφ : WideOpen.IsBehaviour φ) (hw : D.IsNumbers l id φ w)
+    (h : ∀ x ∉ D.model.terminal,
+      φ x = expLaw Finset.univ (D.score l id w x ((D.model.under φ).wideQ m Vbar VLbar x)))
+    {N : Set S} (hwt : Tame N fun x => w (.harm, x)) {U : ℝ} (hU : 0 ≤ U)
+    (hk : D.KeptBy l w m Vbar VLbar φ U) (x : S) :
+    D.model.along (fun x b => D.model.move b x) φ (fun x => if x ∈ D.harmful then 1 else 0)
+        (fun _ _ => 0) x ≤ w (.harm, x) + D.model.rank x *
+          ((l.weights.alpha * U + Real.log (Fintype.card Ar)) / l.weights.harm) := by
+  have hs := fun b => hO.fits _ (WideOpen.isBehaviour_single (S := S) b)
+  refine harm_le hO.fits hl' hharm (by rw [hread]; exact fun h => by cases h) hφ hw h hU hk
+    ⟨fun x b z => (hs b).move_nonneg b x z, fun x b => (hs b).move_int b x,
+      fun x hx b => ((hs b).move_prob b x hx).le, fun x hx b z hz => (hs b).move_rank b x hx z hz⟩
+    (hw.harm_nonneg hO.fits hφ.nonneg hmay hrank)
+    (fun x b => integrable_next hO ((hs b).move_int b x) hwt) (fun x _ b => ?_) x
+  rw [hread]
+  exact le_rfl
+
+omit [Fintype Γ] [CompactSpace J] [Nonempty J] [FirstCountableTopology S]
+  [OpensMeasurableSpace S] [MeasurableSingletonClass Y] [Nonempty H] in
+open Classical in
+/-- **The chance that the play ends in harm, whatever the people do**: the bound of `harm_worst_le`
+for a behaviour that chooses by the scores and under which the least chance of harm that the robot
+can promise is bounded and measurable.
+
+The result is an inequality.
+
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `Θ`, `Γ`, `B`, `C`, `K`, `[MeasurableSpace Y]`, `[Fintype Θ]`,
+  `[Fintype C]`, `[Fintype K]`, `D`, `l`, `w`, `[Fintype B]`, `[Fintype A]`, `[Fintype H]`, `m`,
+  `Vbar`, `VLbar`, `φ`, `[TopologicalSpace J]`, `[MeasurableSpace S]`, `[BorelSpace Y]`, `hO`,
+  `hl'`, `hharm`, `hmay`, `hrank`, `hφ`, `hw`, `h`, `N`, `hwt`, `U`, `hU`, `hk`, `x`: as in
+  `harm_least_of`
+* `[PseudoMetricSpace Y]`, `[CompactSpace Y]`: the landings form a compact metric space
+* `[TopologicalSpace S]`, `[CompactSpace S]`: the states form a compact space
+* `[Fintype Ar]`, `[Nonempty Ar]`: finitely many actions of the robot, at least one
+* `hread`: the rule reads the least chance of harm that the robot can promise
+* `hcont`: they are continuous in the state and the landing
+* `hmay1`: they add up to at most 1
+* `ν`, `hν0`, `hν1`: with which probabilities the people do each thing, for each state and action of
+  the robot
+
+The result is an inequality. -/
+theorem harm_worst_of (hO : D.model.Ok) (hl' : l.Nonneg) (hharm : 0 < l.weights.harm)
+    (hread : l.harm = .worst) (hmay : ∀ k b x y, 0 ≤ D.may k b x y)
+    (hrank : ∀ k b, ∀ x ∉ D.model.terminal, ∀ y,
+      D.model.rank x ≤ D.model.rank (D.model.next x y) → D.may k b x y = 0)
+    (hcont : ∀ k b, Continuous fun q : S × Y => D.may k b q.1 q.2)
+    (hmay1 : ∀ k b, ∀ x ∉ D.model.terminal, ∫ y, D.may k b x y ∂D.model.vol x ≤ 1)
+    (hφ : WideOpen.IsBehaviour φ) (hw : D.IsNumbers l id φ w)
+    (h : ∀ x ∉ D.model.terminal,
+      φ x = expLaw Finset.univ (D.score l id w x ((D.model.under φ).wideQ m Vbar VLbar x)))
+    {N : Set S} (hwt : Tame N fun x => w (.harm, x)) {U : ℝ} (hU : 0 ≤ U)
+    (hk : D.KeptBy l w m Vbar VLbar φ U) {ν : S → Ar → K → ℝ} (hν0 : ∀ x b k, 0 ≤ ν x b k)
+    (hν1 : ∀ x b, ∑ k, ν x b k = 1) (x : S) :
+    D.model.along (fun x b z => ∑ k, ν x b k * D.may k b x z) φ
+        (fun x => if x ∈ D.harmful then 1 else 0) (fun _ _ => 0) x ≤
+      w (.harm, x) + D.model.rank x *
+        ((l.weights.alpha * U + Real.log (Fintype.card Ar)) / l.weights.harm) := by
+  have h6 : ∀ k b x, Integrable (D.may k b x) (D.model.vol x) := fun k b x => by
+    have := hO.lands.steady.finite x
+    obtain ⟨M, hM⟩ := isCompact_univ.exists_bound_of_continuousOn (hcont k b).continuousOn
+    exact Integrable.of_bound ((hcont k b).comp
+      (Continuous.prodMk_right x)).measurable.aestronglyMeasurable M
+        (Eventually.of_forall fun z => hM (x, z) (mem_univ _))
+  have h7 : ∀ x b, Integrable (fun z => ∑ k, ν x b k * D.may k b x z) (D.model.vol x) :=
+    fun x b => integrable_finsetSum _ fun k _ => (h6 k b x).const_mul _
+  refine harm_le hO.fits hl' hharm (by rw [hread]; exact fun h => by cases h) hφ hw h hU hk
+    ⟨fun x b z => Finset.sum_nonneg fun k _ => mul_nonneg (hν0 x b k) (hmay k b x z), h7,
+      fun x hx b => ?_, fun x hx b z hz => Finset.sum_eq_zero fun k _ => by
+        rw [hrank k b x hx z hz, mul_zero]⟩
+    (hw.harm_nonneg hO.fits hφ.nonneg hmay hrank)
+    (fun x b => integrable_next hO (h7 x b) hwt) (fun x hx b => ?_) x
+  · rw [integral_finsetSum _ fun k _ => (h6 k b x).const_mul _]
+    simp only [integral_const_mul]
+    refine (Finset.sum_le_sum fun k _ => mul_le_mul_of_nonneg_left (hmay1 k b x hx)
+      (hν0 x b k)).trans (le_of_eq ?_)
+    simp only [mul_one, hν1]
+  · have h8 : ∀ z, (∑ k, ν x b k * D.may k b x z) * w (.harm, D.model.next x z) =
+        ∑ k, ν x b k * (D.may k b x z * w (.harm, D.model.next x z)) := fun z => by
+      rw [Finset.sum_mul]
+      exact Finset.sum_congr rfl fun k _ => mul_assoc _ _ _
+    simp only [h8]
+    rw [integral_finsetSum _ fun k _ => (integrable_next hO (h6 k b x) hwt).const_mul _]
+    simp only [integral_const_mul]
+    rw [hread]
+    calc ∑ k, ν x b k * ∫ z, D.may k b x z * w (.harm, D.model.next x z) ∂D.model.vol x
+        ≤ ∑ k, ν x b k * D.harmAfter id w x b .worst := Finset.sum_le_sum fun k _ =>
+          mul_le_mul_of_nonneg_left (Responsibility.le_lmax _ (Finset.mem_toList.2
+            (Finset.mem_univ k))) (hν0 x b k)
+      _ = D.harmAfter id w x b .worst := by rw [← Finset.sum_mul, hν1, one_mul]
 
 open Classical in
 /-- **The chance that the play ends in harm, if the others do what is predicted**, is at most the
@@ -823,19 +1003,12 @@ theorem harm_least_le (hD : D.Ok) (hl : l.Ok) (hl' : l.Nonneg) (hharm : 0 < l.we
         (fun _ _ => 0) x ≤ w (.harm, x) + D.model.rank x *
           ((l.weights.alpha * U + Real.log (Fintype.card Ar)) / l.weights.harm) := by
   have hO := hD.model.fits
-  have hs := fun b => hO _ (WideOpen.isBehaviour_single (S := S) b)
   have h2 := tame_harm hD hl hζ hp hωr hV h1 hVL h0 hφ hw .harm
   obtain ⟨h3, w', hw', h4⟩ := hφ
   have h5 : w' = w := (hw'.eq_more (WideOpen.lowers hO hζ) (lowers_rule hD) m fun _ => 0).trans
     (hw.eq_more (WideOpen.lowers hO hζ) (lowers_rule hD) m fun _ => 0).symm
   subst h5
-  refine harm_le hO hl' hharm (by rw [hread]; exact fun h => by cases h) h3 hw h4 hU hk
-    ⟨fun x b z => (hs b).move_nonneg b x z, fun x b => (hs b).move_int b x,
-      fun x hx b => ((hs b).move_prob b x hx).le, fun x hx b z hz => (hs b).move_rank b x hx z hz⟩
-    (hw.harm_nonneg hO h3.nonneg hmay hD.may_rank)
-    (fun x b => integrable_next hD.model ((hs b).move_int b x) h2) (fun x _ b => ?_) x
-  rw [hread]
-  exact le_rfl
+  exact harm_least_of hD.model hl' hharm hread hmay hD.may_rank h3 hw h4 h2 hU hk x
 
 open Classical in
 /-- **The chance that the play ends in harm, whatever the people do**, is at most the least one that
@@ -905,38 +1078,8 @@ theorem harm_worst_le (hD : D.Ok) (hl : l.Ok) (hl' : l.Nonneg) (hharm : 0 < l.we
   have h5 : w' = w := (hw'.eq_more (WideOpen.lowers hO hζ) (lowers_rule hD) m fun _ => 0).trans
     (hw.eq_more (WideOpen.lowers hO hζ) (lowers_rule hD) m fun _ => 0).symm
   subst h5
-  have h6 : ∀ k b x, Integrable (D.may k b x) (D.model.vol x) := fun k b x => by
-    have := hD.model.lands.steady.finite x
-    obtain ⟨M, hM⟩ := isCompact_univ.exists_bound_of_continuousOn (hD.may_cont k b).continuousOn
-    exact Integrable.of_bound ((hD.may_cont k b).comp
-      (Continuous.prodMk_right x)).measurable.aestronglyMeasurable M
-        (Eventually.of_forall fun z => hM (x, z) (mem_univ _))
-  have h7 : ∀ x b, Integrable (fun z => ∑ k, ν x b k * D.may k b x z) (D.model.vol x) :=
-    fun x b => integrable_finsetSum _ fun k _ => (h6 k b x).const_mul _
-  refine harm_le hO hl' hharm (by rw [hread]; exact fun h => by cases h) h3 hw h4 hU hk
-    ⟨fun x b z => Finset.sum_nonneg fun k _ => mul_nonneg (hν0 x b k) (hmay k b x z), h7,
-      fun x hx b => ?_, fun x hx b z hz => Finset.sum_eq_zero fun k _ => by
-        rw [hD.may_rank k b x hx z hz, mul_zero]⟩
-    (hw.harm_nonneg hO h3.nonneg hmay hD.may_rank)
-    (fun x b => integrable_next hD.model (h7 x b) h2) (fun x hx b => ?_) x
-  · rw [integral_finsetSum _ fun k _ => (h6 k b x).const_mul _]
-    simp only [integral_const_mul]
-    refine (Finset.sum_le_sum fun k _ => mul_le_mul_of_nonneg_left (hmay1 k b x hx)
-      (hν0 x b k)).trans (le_of_eq ?_)
-    simp only [mul_one, hν1]
-  · have h8 : ∀ z, (∑ k, ν x b k * D.may k b x z) * w' (.harm, D.model.next x z) =
-        ∑ k, ν x b k * (D.may k b x z * w' (.harm, D.model.next x z)) := fun z => by
-      rw [Finset.sum_mul]
-      exact Finset.sum_congr rfl fun k _ => mul_assoc _ _ _
-    simp only [h8]
-    rw [integral_finsetSum _ fun k _ => (integrable_next hD.model (h6 k b x) h2).const_mul _]
-    simp only [integral_const_mul]
-    rw [hread]
-    calc ∑ k, ν x b k * ∫ z, D.may k b x z * w' (.harm, D.model.next x z) ∂D.model.vol x
-        ≤ ∑ k, ν x b k * D.harmAfter id w' x b .worst := Finset.sum_le_sum fun k _ =>
-          mul_le_mul_of_nonneg_left (Responsibility.le_lmax _ (Finset.mem_toList.2
-            (Finset.mem_univ k))) (hν0 x b k)
-      _ = D.harmAfter id w' x b .worst := by rw [← Finset.sum_mul, hν1, one_mul]
+  exact harm_worst_of hD.model hl' hharm hread hmay hD.may_rank hD.may_cont hmay1 h3 hw h4 h2 hU hk
+    hν0 hν1 x
 
 end Harm
 

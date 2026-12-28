@@ -21,7 +21,7 @@ ask = "How is the metric computed from a hierarchy of models that refine each ot
 main = []
 also = ["SafeAgents.handoverNeutral_iff", "SafeAgents.axiomGR_iff", "SafeAgents.Hierarchy.tendsto_count_micro"]
 order = "`Compound` (the compound model and its count), `CompoundLevels` (scale factors), `CompoundLow` (long-term power), `CompoundMetric` (the metric in bits). `HierUnder` gives the hierarchy for a given policy of the robot."
-modules = ["Power/Compound*", "Power/HierUnder", "Power/OneModel", "Power/WideModel", "Power/WideGrid*", "Power/WideSteer*", "Power/WideError", "Power/WideOwnError", "Power/WideLoop*", "Power/WideOwnRule", "Power/WideKeep", "Power/WideFix", "Power/WideVisit", "Power/VolumeShares", "Power/GridTools", "Power/GridDens", "Power/DrawnRec", "Power/RefineRandom*", "Power/RefineTime*", "Power/EventSpread*", "Power/LackMean", "Power/LackHarmonic", "Power/PoissonEvents", "Power/StayCount", "Power/StayLength"]
+modules = ["Power/Compound*", "Power/HierUnder", "Power/OneModel", "Power/WideModel", "Power/WideGrid*", "Power/WideSteer*", "Power/WideError", "Power/WideOwnError", "Power/WideLoop*", "Power/WideOwnRule", "Power/WideKeep", "Power/WideFix", "Power/WideVisit", "Power/VolumeShares", "Power/WideMeasurable", "Power/GridTools", "Power/GridDens", "Power/DrawnRec", "Power/RefineRandom*", "Power/RefineTime*", "Power/EventSpread*", "Power/LackMean", "Power/LackHarmonic", "Power/PoissonEvents", "Power/StayCount", "Power/StayLength"]
 
 [[topic]]
 part = "The metric of the published note"
@@ -236,8 +236,8 @@ notes = ["proposed-rule"]
 ask = "Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee?"
 main = ["SafeAgents.Constrained.obeys_exactly_one", "SafeAgents.Constrained.Proposal.Held.play_all"]
 also = ["SafeAgents.Constrained.Proposal.hiddenHarm_least", "SafeAgents.Constrained.Proposal.canPrevent_isGreatest", "SafeAgents.Constrained.Proposal.Held.play_tail", "SafeAgents.Constrained.bestGoal_isGreatest"]
-order = "`Proposal` (the rule), `ProposalExists`, `ProposalBounds`. `ProposalHarm`, `ProposalKnown`, `ProposalWorst` and `Proposal…Degree` treat the six readings of the contribution to harm; `ProposalExample…` is one worked example. `VersionsTail…`: how likely one play loses much more than the mean; `VersionsBestChance`: the principal's best chance in the place of the forecast. `WideProposal…`: the rule for models whose states fill a continuum."
-modules = ["Rules/Proposal(|Bounds*|Brouwer|Cont|Degree*|Example*|Exists|Harm*|Known*|Local|OneChoice|Pick|Range|Refs|Strict|Tree*|Worst*)", "Rules/OverseerPlansRound", "Rules/VersionsHidden*", "Rules/VersionsGame", "Rules/VersionsCorridor", "Rules/VersionsSeen*", "Rules/VersionsStopped*", "Rules/VersionsHint*", "Rules/VersionsTail*", "Rules/VersionsBestChance*", "Rules/WideRule*", "Rules/WideProposal*"]
+order = "`Proposal` (the rule), `ProposalExists`, `ProposalBounds`. `ProposalHarm`, `ProposalKnown`, `ProposalWorst` and `Proposal…Degree` treat the six readings of the contribution to harm; `ProposalExample…` is one worked example. `VersionsTail…`: how likely one play loses much more than the mean; `VersionsBestChance`: the principal's best chance in the place of the forecast. `WideProposal…`: the rule for models whose states fill a continuum; `WideOwn…`: the same with the robot's own present levels as references."
+modules = ["Rules/Proposal(|Bounds*|Brouwer|Cont|Degree*|Example*|Exists|Harm*|Known*|Local|OneChoice|Pick|Range|Refs|Strict|Tree*|Worst*)", "Rules/OverseerPlansRound", "Rules/VersionsHidden*", "Rules/VersionsGame", "Rules/VersionsCorridor", "Rules/VersionsSeen*", "Rules/VersionsStopped*", "Rules/VersionsHint*", "Rules/VersionsTail*", "Rules/VersionsBestChance*", "Rules/WideRule*", "Rules/WideProposal*", "Rules/WideOwn*", "Rules/WidePick", "Rules/WideAlong"]
 
 [[topic]]
 part = "Rules of the robot"

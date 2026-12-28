@@ -551,10 +551,36 @@ pushes with the probability 0.0005 at the left end, 1/2 at `x ≈ 0.38` and 0.92
 chance of harm is then at most 0.03 above the least one that the robot can reach from the same
 place; the bound above gives 0.08 [by hand].
 
-*Not covered.* The own levels `r = L(s)` and `m = M(s)`. At each state some solution exists, but it
-is not clear whether solutions can be picked so that they form a measurable function of the state.
-The readings by risk and by negligence. An error bound for a given grid. A bound on the fall of `L`
-and on the rise of `M` over a whole play; there is one on the expected sum of the shortfalls only.
+**A continuum of states, with the own levels** `r = L(s)` and `m = M(s)` **[Lean]** (batch 131;
+`Trial/Rules/WideOwnProposal.lean`, `WideOwnPlay.lean`). These levels depend on what the robot does
+at `s` itself. So its probabilities there solve an equation, which can have several solutions. As in
+Section 6, the robot takes the one with the greatest `L(s)`, and among these the one with the least
+`M(s)` (`PickedOwn`). What is picked can jump from one state to the next one. Then the behaviour is
+no longer continuous in the state, and one has to show that its integrals have a meaning at all.
+
+* Exactly one behaviour is picked, on the states where the model goes on, and it is a measurable
+  function of the state (`exists_pickedOwn`). The references may also be other
+  measurable functions of the state and of the present level, if they are continuous in the level
+  (`RefsOk`).
+* Let some action keep everything in every state where the model goes on. Then, for every measurable
+  behaviour that obeys the rule, picked or not, the mean of `L` where the play ends is at least
+  `L(s) − k(s)·C/b_L`, and the mean of `M` there is at most `M(s) + k(s)·C/b_S`
+  (`ObeysOwn.play_power`, `.play_steer`). For the chance of harm the bounds above hold
+  (`.play_harm`, `.play_worst`). The first two bounds hold for every reference `r ≥ L(s)` and every
+  cap `m ≤ M(s)`, too (`play_power`, `play_steer`); so they hold for fixed levels of this kind.
+
+*Reason.* One goes through the ranks backwards, so the later numbers are given. At one state
+Brouwer's theorem gives a solution, and the greatest `L(s)` is reached at one of them. That some
+solution has a level of at least `c` means that a function which is continuous in the robot's
+probabilities has a zero. Since these form a compact set, it is enough to look at countably many of
+them; so this is a measurable condition on the state (`Constrained.measurable_picked`). And the mean
+of a measurable function of the next state is measurable in the present one
+(`WideGrid.Lands.measurable_integral`). For the bound on `L` one more step is needed: the level that
+belongs to the mean of `V_L` is at most the mean of the levels (`WideOpen.levelL_mean_le`).
+
+*Not covered.* Grids for the rule with the own levels. Where two solutions are nearly equally good,
+the pick on a grid may be the other one; so it is not clear whether the picked behaviours tend to
+the one on the continuum. The readings by risk and by negligence. An error bound for a given grid.
 
 ## 9. Several harms, several overseers, several principals
 
@@ -1372,8 +1398,8 @@ really follows.
 * **[open]** Several principals: with a record (Section 9.3), the least loss for a fixed number of
   persons, for example two. Where situations recur (Section 8), a reading of the contribution to
   harm that depends on the policy, and a sentence that picks one of several behaviours that fit.
-* **[open]** Models whose states fill a continuum: the rule with the own levels `r = L(s)` and
-  `m = M(s)`, the readings by risk and by negligence, and how far off a given grid is (end of
+* **[open]** Models whose states fill a continuum: grids for the rule with the own levels `r = L(s)`
+  and `m = M(s)`, the readings by risk and by negligence, and how far off a given grid is (end of
   Section 8).
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
@@ -1420,6 +1446,7 @@ really follows.
   play (`lossMean`, `lossChance`), the principal's best chance (`bestGoal`, `ActsAlone`), what the
   robot can promise where people do not see its lots (`OpenHier.hiddenLeast`, `.lotRise`), the rule
   on a continuum of states (`WideRule`, `.Follows`, `.FollowsOn`, `WideProposal`, `.Harm`,
-  `.Limits`, `.IsNumbers`, `.Obeys`, `.ObeysOn`, `.KeptBy`, `WideOpen.Law`), and an uncertain
+  `.Limits`, `.IsNumbers`, `.Obeys`, `.ObeysOn`, `.KeptBy`, `WideOpen.Law`; with the own levels
+  `WideOwn`, `.FollowsOwn`, `.PicksOwn`, `WideProposal.ObeysOwn`, `.PickedOwn`), and an uncertain
   principal (`Wishes.meanRule`, `.drawRule`, `Quest`, `Quest.meanWay`, `.drawStep`) with the axioms
   on it (`Wishes.SureWish`, `.HintFree`, `.JoinsAlike`).

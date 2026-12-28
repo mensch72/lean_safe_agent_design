@@ -703,6 +703,7 @@ import Trial.Power.WideGridLow
 import Trial.Power.WideKeep
 import Trial.Power.WideLoop
 import Trial.Power.WideLoopLimit
+import Trial.Power.WideMeasurable
 import Trial.Power.WideModel
 import Trial.Power.WideOwnError
 import Trial.Power.WideOwnRule
@@ -961,6 +962,13 @@ import Trial.Rules.VersionsTail
 import Trial.Rules.VersionsTailHappens
 import Trial.Rules.VersionsTailHier
 import Trial.Rules.VersionsThreshold
+import Trial.Rules.WideAlong
+import Trial.Rules.WideOwn
+import Trial.Rules.WideOwnNumbers
+import Trial.Rules.WideOwnPick
+import Trial.Rules.WideOwnPlay
+import Trial.Rules.WideOwnProposal
+import Trial.Rules.WidePick
 import Trial.Rules.WideProposal
 import Trial.Rules.WideProposalExample
 import Trial.Rules.WideProposalPlay

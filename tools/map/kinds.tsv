@@ -761,6 +761,7 @@ Trial/Power/WideGridLow	link		the same for long-term power, the values of action
 Trial/Power/WideKeep	example		a robot that follows its own rule and can keep the steering in order while a person drives
 Trial/Power/WideLoop	version		on a continuum of states exactly one behaviour of the robot follows the soft rule of its own metric; the same on every grid
 Trial/Power/WideLoopLimit	tools		one step of the loop between the rule and the metric, on ever finer grids; for WideOwnRule
+Trial/Power/WideMeasurable	tools		means over the landings of a function that is only measurable; for WideOwnNumbers
 Trial/Power/WideModel	version		the metric for a model whose states fill a continuum: integrals over the landings
 Trial/Power/WideOwnError	link		the same for a robot that follows the soft rule of its own metric: the errors feed back
 Trial/Power/WideOwnRule	link		on ever finer grids the behaviours that follow their own rule, and their metrics, tend to those on the continuum
@@ -1019,6 +1020,13 @@ Trial/Rules/VersionsTail	version		how likely one play's losses exceed the averag
 Trial/Rules/VersionsTailHappens	version		VersionsTail for what happens, not for what the rule reads: false as stated, holds with a further term
 Trial/Rules/VersionsTailHier	version		VersionsTail on hierarchies
 Trial/Rules/VersionsThreshold	example		the rule with a threshold as one case
+Trial/Rules/WideAlong	tools		means over a whole play on a continuum, for a behaviour that is only measurable; for WideOwnPlay
+Trial/Rules/WideOwn	tools		soft rules on a continuum that read the robot's own present levels: at most one behaviour is picked; for WideOwnProposal
+Trial/Rules/WideOwnNumbers	tools		the numbers of a behaviour that is only measurable; for WideOwnPick
+Trial/Rules/WideOwnPick	tools		for the rules of WideOwn exactly one behaviour is picked, and it is measurable; for WideOwnPlay
+Trial/Rules/WideOwnPlay	version		the rule that assists within limits with its own present levels as references, on a continuum: exactly one behaviour is picked; what it can lose over a whole play
+Trial/Rules/WideOwnProposal	version		the rule that assists within limits with the robot's own present levels as references, on a continuum of states
+Trial/Rules/WidePick	tools		a value that a list of criteria picks among the zeros of a function depends measurably on the state; for WideOwnPick
 Trial/Rules/WideProposal	version		the rule that assists within limits, for a model whose states fill a continuum: exactly one behaviour, the limit of those on ever finer grids
 Trial/Rules/WideProposalExample	example		a crate slides to a shore with a nesting ground; the rule in closed form
 Trial/Rules/WideProposalPlay	version		what the limits can cost over a whole play on a continuum; the chance of harm

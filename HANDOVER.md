@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 09:05 UTC)
+## Resume here (28 December 2026, 09:47 UTC)
 
-- **State.** `main` is at merge batch 130 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 131 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,30 +16,28 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 131 (see "Next"). Since 27 December, 20:12 UTC, the session that had made the
-  merge of 19 December goes on, on a machine and an account of its own and without agents. It works
-  in one checkout, makes one gate per batch there, and pushes to `main` only. The merge batches 1 to
-  130 are on `main`; so are the generated files. Files that have not passed the gate yet are kept in
-  the private folder `drafts/merge-tools/b<batch>/`. The paper draft (private folder
-  `drafts/paper-power/`, 141 pages) is in step with `main` up to batch 130. The short document on
-  one candidate metric, which the user asked for in December, is up to date with batch 125 (4 pages,
-  private folder `drafts/power-variant/`; the user has the version of batch 124, sent on 28
-  December, 04:27 UTC). The weekly limit of this account stood at 44 % at 08:54 UTC, 28 December,
-  and is reset on 1 January, 10:00 UTC. The user, 27 December: "do it economically! keep pushing
-  regularly, and stop when reaching 95% of the weekly usage limit.", "before the 95% limit, only
-  stop when you have a blocker that only i can resolve and nothing else can be done instead."
-  (ruling 124), and "when a 5-hour limit lifts, always resume automatically (set a trigger!)"
-  (ruling 125).
-- **Next, in this order.** (1) Batch 131: the rule that assists within limits on a continuum of
-  states with **the own present levels** as references, `r = L(s)` and `m = M(s)`, which is the
-  formula the user gave (`notes/proposed-rule.md`, Section 2). Wanted: a measurable behaviour that
-  follows the rule, exactly one with the greatest `L(s)` and then the least `M(s)` in every state,
-  and bounds on the fall of `L` and the rise of `M` over a whole play. Then a short document (3 to 4
-  pages, private) on this rule for hierarchies of models, as an answer to the user's questions of 28
-  December about robots that "softly assist while not disempowering and not becoming less steerable"
-  and "not becoming responsible for some particular outcome". (2) Perhaps the bound of batch 124
-  without its second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. (3) Open points of the
-  notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
+- **Running**: the paper draft for batch 131, then a short document (see "Next"). Since 27 December,
+  20:12 UTC, the session that had made the merge of 19 December goes on, on a machine and an account
+  of its own and without agents. It works in one checkout, makes one gate per batch there, and
+  pushes to `main` only. The merge batches 1 to 131 are on `main`; the generated files are at batch
+  130. Files that have not passed the gate yet are kept in the private folder
+  `drafts/merge-tools/b<batch>/`. The paper draft (private folder `drafts/paper-power/`, 141 pages)
+  is in step with `main` up to batch 130. The short document on one candidate metric, which the user
+  asked for in December, is up to date with batch 125 (4 pages, private folder
+  `drafts/power-variant/`; the user has the version of batch 124, sent on 28 December, 04:27 UTC).
+  The weekly limit of this account stood at 47 % at 09:48 UTC, 28 December, and is reset on 1
+  January, 10:00 UTC. The user, 27 December: "do it economically! keep pushing regularly, and stop
+  when reaching 95% of the weekly usage limit.", "before the 95% limit, only stop when you have a
+  blocker that only i can resolve and nothing else can be done instead." (ruling 124), and "when a
+  5-hour limit lifts, always resume automatically (set a trigger!)" (ruling 125).
+- **Next, in this order.** (1) The passage on batch 131 in the paper draft
+  (`parts/10-behaviour.tex`, `prop:assistwide`; `parts/11-open.tex`; claims from X138), and the
+  generated files. (2) A short document (3 to 4 pages, private folder `drafts/assist-rule/`) on the
+  rule that assists within limits, for hierarchies of models, as an answer to the user's questions
+  of 28 December about robots that "softly assist while not disempowering and not becoming less
+  steerable" and "not becoming responsible for some particular outcome". (3) Perhaps the bound of
+  batch 124 without its second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. (4) Open
+  points of the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
   `notes/proposed-rule.md` Section 10; further marks "by hand" in Lean headers and in the notes on
   power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session
   looks for the next useful work itself (ruling 124). After each two or three batches the generated
@@ -83,7 +81,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 130 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 131 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -857,6 +855,26 @@ step, is in `HISTORY.md`.
   `r = L(s)`, `m = M(s)`; the readings by risk and by negligence; an error bound for a given grid;
   bounds on the fall of `L` and the rise of `M` over a whole play. Text: `notes/proposed-rule.md`,
   end of Section 8.
+- **Merge batch 131 (28 December, GATE-OK at 09:47 UTC): the rule that assists within limits with
+  the robot's own present levels as references, on a continuum of states** (seven new files in
+  `Trial/Rules/`, one in `Trial/Power/`). In the user's formula `r = L(s)` and `m = M(s)`. These
+  depend on what the robot does at `s`, so its probabilities there solve an equation with possibly
+  several solutions. The robot takes the one with the greatest `L(s)`, then the least `M(s)`.
+  `WideOwnProposal.lean`: the notions (`WideProposal.levelNow`, `.lostNow`, `.ObeysOwn`,
+  `.PickedOwn`). `WideOwnPlay.lean`: exactly one behaviour is picked, up to what the robot does
+  where the model ends, and it is a measurable function of the state (`.exists_pickedOwn`); for
+  every measurable behaviour that obeys the rule, if some action keeps everything in every state,
+  the mean of `L` at the end is at least `L(s) − k(s)·C/b_L` (`.ObeysOwn.play_power`), the mean of
+  `M` at most `M(s) + k(s)·C/b_S` (`.play_steer`), and the chance of harm is bounded as in batch 130
+  (`.play_harm`, `.play_worst`). In general form: `WideOwn.lean`, `WideOwnNumbers.lean`,
+  `WideOwnPick.lean` (`WideRule.picksOwn_unique`, `.sound_numbers`, `.exists_picksOwn`). Tools:
+  `WidePick.lean` (`Constrained.measurable_picked`: a pick by a list of criteria among the zeros of
+  a function), `WideAlong.lean` (`WideOpen.le_along`, `.levelL_mean_le`),
+  `Power/WideMeasurable.lean` (the law of the next state is a measurable function of the present
+  one). `WideProposalPlay.lean` got four lemmas and a weaker hypothesis in `integrable_next`. Not
+  done: whether the behaviours picked on ever finer grids tend to the one on the continuum; the
+  readings by risk and by negligence; an error bound for a given grid; the note's rule whose value
+  counts the present stay. Text: `notes/proposed-rule.md`, end of Section 8.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 
