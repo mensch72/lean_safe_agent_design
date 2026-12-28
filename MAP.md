@@ -3,19 +3,19 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 673 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 962 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 975 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 56 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 303: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 304: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 93: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 156: which axioms a given metric or rule meets, without a characterisation
+  * **verdicts**, 165: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 120: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
-  * **example**, 114: worked numbers, or a test that a definition can be computed
-  * **tools**, 174: lemmas and constructions that other files use
+  * **example**, 115: worked numbers, or a test that a definition can be computed
+  * **tools**, 176: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
 ## Topics
@@ -23,7 +23,7 @@ The modules stand under 56 topics. The mark in front of a module:
 | topic | question | main theorems | library | trial |
 |---|---|---|---|---|
 | **The metric of the published note** | | | | |
-| [One model out of a hierarchy, and its count](#one-model-out-of-a-hierarchy-and-its-count) | How is the metric computed from a hierarchy of models that refine each other? |  | 16 | 12 |
+| [One model out of a hierarchy, and its count](#one-model-out-of-a-hierarchy-and-its-count) | How is the metric computed from a hierarchy of models that refine each other? |  | 16 | 25 |
 | [An example with three levels: two robots at a kerb ramp](#an-example-with-three-levels-two-robots-at-a-kerb-ramp) | What does a hierarchy of models show that one model does not? |  |  | 5 |
 | [Axioms on the count of one person](#axioms-on-the-count-of-one-person) | Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints? |  | 15 | 33 |
 | [Axioms on the power of all and on long-term power](#axioms-on-the-power-of-all-and-on-long-term-power) | Which axioms force the aggregate over people with their numbers, and the discounted sum over time? |  | 14 | 27 |
@@ -125,16 +125,29 @@ How is the metric computed from a hierarchy of models that refine each other?
 |---|---|---|
 | version | [`Power/CompoundEvents`](Trial/Power/CompoundEvents.lean) | The count in which only events of some models count (only events of the coarsest model count; then a consistent refinement changes nothing) |
 | version | [`Power/CompoundGeneric`](Trial/Power/CompoundGeneric.lean) | If a random split of waypoints must not change the count, the unit of volume is fixed (another axiom: a random split of waypoints must not change the expected count) |
+| version | [`Power/RefineTimeMetric`](Trial/Power/RefineTimeMetric.lean) | A metric in continuous time, and the metric when events are recorded (a metric in continuous time: stays count their length, and long-term power follows the power through them) |
 | link | [`Power/CompoundSplitAct`](Trial/Power/CompoundSplitAct.lean) | The split at a hand-over from the axiom on splitting an action (derives the neutrality of hand-overs from the axiom on splitting an action) |
 | verdicts | [`Power/CompoundCut`](Trial/Power/CompoundCut.lean) | The count of a model depends on the rest of the hierarchy only through its exit values |
 | verdicts | [`Power/CompoundVerdicts`](Trial/Power/CompoundVerdicts.lean) | A consistent refinement never lowers the count; when it leaves the count unchanged |
+| verdicts | [`Power/EventSpreadRandom`](Trial/Power/EventSpreadRandom.lean) | Independent events at evenly spread times are evenly spread in the limit (independent events at random times are evenly spread in the limit, for almost every draw) |
 | verdicts | [`Power/RefineRandom`](Trial/Power/RefineRandom.lean) | A finer model of which only a law is known: the count tends to that of another unit of volume (the count of a coarse model is the limit of the counts of almost all fine ones, with another unit of volume) |
 | verdicts | [`Power/RefineRandomFactor`](Trial/Power/RefineRandomFactor.lean) | The factor of a random refinement (the factor for that unit, for the symmetric Dirichlet law and in general) |
 | verdicts | [`Power/RefineRandomMean`](Trial/Power/RefineRandomMean.lean) | The mean count over the random refinements (the mean count over the random refinements; one draw for all landings fails) |
+| verdicts | [`Power/RefineRandomMetric`](Trial/Power/RefineRandomMetric.lean) | The whole metric of a model as the limit of the metrics of almost all fine refinements (the same limit for the powers P and L, the values of the robot's actions and its rule) |
+| verdicts | [`Power/RefineTime`](Trial/Power/RefineTime.lean) | A finer model that records events on the way (the count when a finer model records events during the stays) |
+| verdicts | [`Power/RefineTimeDense`](Trial/Power/RefineTimeDense.lean) | Ever denser records: power and long-term power tend to those in continuous time (power and long-term power for ever denser records of events tend to those in continuous time) |
+| verdicts | [`Power/RefineTimeHeld`](Trial/Power/RefineTimeHeld.lean) | Holding the power over a stay: how far the long-term power can be off (how far the long-term power is off if the power at the beginning of a stay is held for the whole stay) |
+| verdicts | [`Power/RefineTimeLow`](Trial/Power/RefineTimeLow.lean) | Long-term power when events are recorded during the stays (the count of powerlessness when a finer model records events during the stays) |
+| verdicts | [`Power/RefineTimeRandom`](Trial/Power/RefineTimeRandom.lean) | Events on the way that nobody has recorded, and of which only a rate is known (events at random times: the mean of the count, and its limit when very many are recorded) |
+| verdicts | [`Power/RefineTimeRule`](Trial/Power/RefineTimeRule.lean) | The robot's rule for ever denser records (the robot's rule for ever denser records of events tends to the rule in continuous time) |
+| verdicts | [`Power/StayLength`](Trial/Power/StayLength.lean) | The value of a stay: what may depend on where time is cut (what a stay may add so that recorded events change the count only by a term for the event) |
 | needed | [`Power/CompoundH1Not`](Trial/Power/CompoundH1Not.lean) | Counterexample: a refinement with proportional capabilities can change the count (counterexample to a claim of the public note) |
 | needed | [`Power/CompoundSame`](Trial/Power/CompoundSame.lean) | All actions of one decision must be evaluated on the same hierarchy of models (without this condition two actions with the same consequence can get different values) |
 | example | [`Power/CompoundExamples`](Trial/Power/CompoundExamples.lean) | A coarse move and the model that refines it: three examples (two readings of a waypoint; a finer model can raise and lower long-term power) |
+| example | [`Power/RefineTimeExample`](Trial/Power/RefineTimeExample.lean) | An example in which the assumed rate of unrecorded events decides what is better (a museum: the assumed rate of unrecorded events decides which of two options is better) |
 | tools | [`Power/DrawnRec`](Trial/Power/DrawnRec.lean) | Linear recursions with randomly drawn coefficients (linear recursions with random coefficients: limits and means) |
+| tools | [`Power/EventSpread`](Trial/Power/EventSpread.lean) | Many events in a stay, evenly spread in the limit (many events in a stay, evenly spread in the limit: discounted numbers and sums over the parts of the stay) |
+| tools | [`Power/StayCount`](Trial/Power/StayCount.lean) | The count with a value for each stay (the count with a value for each stay; means and limits over such values) |
 
 ### An example with three levels: two robots at a kerb ramp
 
@@ -2738,6 +2751,7 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `Mind.forgetReading` (`Trial/Mind/VersionsSensor`) | `SeveralEx.dropA` (`Trial/Analyst/SeveralEx`) | the same words for different types |
 | `Mind.iidChance` (`SafeAgents/Mind/Code`) | `NoisySensor.act` (`SafeAgents/Analyst/BeliefImage`), `SMGadget.pol` (`SafeAgents/Power/Axioms/SMGadgets`), `SMMulti.pol` (`SafeAgents/Power/Axioms/SMMultiGadget`), `TickGadget.pol` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`), `TickMulti.pol` (`SafeAgents/Power/Axioms/P5aExpTickGadget`), `TickWaitGadget.pol` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`), `Mind.Coin.chance` (`SafeAgents/Mind/Belief`) | data of examples |
 | `Move.forget` (`SafeAgents/Aspiration/Rule`) | `Move.fst` (`SafeAgents/Models/Domains/RoundCopy`), `Mind.Move.forgetInfo` (`SafeAgents/Mind/Belief`) | the same words for different types |
+| `Museum.at'` (`Trial/Power/RefineTimeExample`) | `Rough.sit` (`Trial/Rules/RoughGrowsWorld`), `Rough.spot` (`Trial/Rules/RoughTrees`) | the same words for different types |
 | `OpenHier.atHarm` (`SafeAgents/Rules/HierRounds`) | `Constrained.inSet` (`Trial/Rules/DamageSeveral`) | in rounds and on hierarchies |
 | `OpenHier.follow` (`SafeAgents/Rules/HierWorst`) | `Constrained.Proposal.answerBy` (`SafeAgents/Rules/ProposalKnown`) | in rounds and on hierarchies |
 | `OpenHier.predicted` (`SafeAgents/Rules/HierDegree`) | `OpenHier.asModel` (`Trial/Rules/HierAppraisal`) | in rounds and on hierarchies |
@@ -2748,7 +2762,6 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `Pool.through` (`SafeAgents/AxiomPool/Volumes`) | `Others.ownMix` (`Trial/AxiomPool/OthersValue`), `Uncertain.seenChance` (`Trial/Power/UncertainLearning`) | the same sum for the volumes behind a channel, for a lot of a person, and for a belief |
 | `PowerPolicy.cap` (`Trial/Examples/PowerPolicy`) | `PowerRound.cap` (`Trial/Examples/PowerRound`) | data of examples |
 | `PowerPolicy.capTab` (`Trial/Examples/PowerPolicy`) | `PowerRound.capTab` (`Trial/Examples/PowerRound`) | data of examples |
-| `Rough.sit` (`Trial/Rules/RoughGrowsWorld`) | `Rough.spot` (`Trial/Rules/RoughTrees`) | the same words for different types |
 | `RoundModel.IsChild` (`SafeAgents/Power/Axioms/CountTree`) | `RoundForm.Next` (`Trial/Power/Embedding`) | the same words for different types |
 | `SMGadget.record` (`SafeAgents/Power/Axioms/SMGadgets`) | `TickGadget.record` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`), `TickWaitGadget.record` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`) | data of examples |
 | `SMGadget.target` (`SafeAgents/Power/Axioms/SMGadgets`) | `TickGadget.target` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`) | data of examples |
