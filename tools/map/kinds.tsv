@@ -877,6 +877,7 @@ Trial/Rules/HierDoing	version		doing and allowing: what a limit charges for if i
 Trial/Rules/HierExample	needed		a variant of the note's rule has exactly three solutions here; also: the hypotheses can be met
 Trial/Rules/HierForesight	version		a robot that pays for the action that comes out: with hard limits exactly one behaviour fits its own forecast
 Trial/Rules/HierGroups	version		in rounds: OverseersGroup; "one at a time" is on the hierarchy only
+Trial/Rules/HierHours	version		the rule within limits with the limit on power in units of the present lack: a behaviour that fits exists; accounts in units of time
 Trial/Rules/HierLack	version		the soft rule on a hierarchy with any present lack of power
 Trial/Rules/HierLottery	version		a robot that pays for its lotteries and plans what it spends: there is always such a behaviour, and it keeps its accounts
 Trial/Rules/HierMemory	tools		a robot with a memory, and what an account in this memory promises

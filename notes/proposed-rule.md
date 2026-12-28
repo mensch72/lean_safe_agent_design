@@ -2082,7 +2082,8 @@ everything between them.
 
 ### 9.11 The loss of power: in bits or in hours
 
-File: `Trial/Rules/HierBits.lean` (batch 150), **[Lean]**.
+Files: `Trial/Rules/HierBits.lean` (batch 150), `Trial/Rules/HierHours.lean` (batch 151),
+**[Lean]**.
 
 The term `b_L·(r − E[L(s')|s,a])⁺` charges an action for the *bits* of long-term power by which it
 falls below the reference. In a long play this charge can be very small, however much people lose
@@ -2107,6 +2108,26 @@ lies ahead in any case, what happens today changes its logarithm by a small part
   present lack (`.timeOver_promise`); `C` is the budget of one choice (Section 6), and `b` is
   counted per hour. At the ramp, blocking it costs between 2.6 and 2.9 hours of the present lack,
   for any number of mornings, and leaving it empty costs 0.4 hours [computed].
+
+* *Some behaviour fits.* The limit in hours reads the present lack `u`, which depends on what the
+  robot does now. It can be added to every version of the rule that has a solution by the general
+  theorem on such equations (`OpenHier.hours_ok`), so also to the complete rule of Section 3
+  (`.limited_hours_picked`), beside its other limits or in the place of the one in bits, with
+  references that are the present levels or others (Section 6). Then at least one behaviour fits.
+  Exactly one of them has in every situation the greatest `P(s)`, and then the greatest values of
+  the reference and of the numbers by which the version without this limit is picked, among the
+  choices that solve the rule there with the same later choices (`.hours_picked`).
+* *Compared with the best that is still possible.* The reference can be the least lack ahead that
+  the robot can still reach (`.leastAhead`). Then some action costs nothing in every situation, and
+  the bound of `C/b` hours per choice holds without a condition on the situations
+  (`.hours_promise`).
+* *An account in hours.* Let the robot have a default plan (Section 9.9). For each action it pays
+  what this adds to `V_L`, divided by the present lack under the plan. Let the account hold `A`
+  hours at the start. Then for any number of choices `V_L` exceeds the value of the plan by at most
+  `A·u_max`, if `u_max` bounds the present lack (`KeepsAccount.hours_le`). If the weights of the
+  persons add up to at most one, `u_max = 1` will do (`.nowLack_le_one`). So the robot costs people
+  in all, on average, at most as much as `A` hours in which nobody can do anything, however long the
+  play is. As in Section 9.9, `P` is the power that people have if the robot returns to its plan.
 
 What this means for the other parts of the rule:
 

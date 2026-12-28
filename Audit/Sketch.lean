@@ -819,6 +819,7 @@ import Trial.Rules.HierDoing
 import Trial.Rules.HierExample
 import Trial.Rules.HierForesight
 import Trial.Rules.HierGroups
+import Trial.Rules.HierHours
 import Trial.Rules.HierLack
 import Trial.Rules.HierLottery
 import Trial.Rules.HierMemory

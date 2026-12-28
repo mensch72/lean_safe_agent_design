@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 23:34 UTC)
+## Resume here (28 December 2026, 23:40 UTC)
 
-- **State.** `main` is at merge batch 150 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 151 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,21 +16,18 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 151 is in work: a behaviour that fits the rule within limits with the limit on
-  power in hours, and accounts in hours (`Trial/Rules/HierHours.lean`). The paper draft (173 pages)
-  and the generated files (browser, MAP) are at batch 150.
-- **Next, in this order.** (1) Batch 151: does a behaviour always exist that fits the rule within
-  limits with the limit on power in hours, and what does an account in hours promise
-  (`notes/proposed-rule.md`, Section 9.11). (2) Open points of the notes: `notes/weighted-metric.md`
-  Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10,
-  `notes/population-axioms.md` Section 8; the rule in units of the present lack on endless plays, on
-  a continuum and with rough models; further marks "by hand" in Lean headers and in the notes on
-  power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`); perhaps the bound of batch 124 without
-  its second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. When this list is done, the
-  session looks for the next useful work itself (ruling 124). After each two or three batches the
-  generated files. The private reference page for the user ("What the definitions say", state of
-  batch 88) belongs to another account and cannot be reached from here; it needs no change, because
-  no definition behind a main theorem has changed since (compared on 27 December).
+- **Running**: nothing is running. The paper draft (173 pages) is at batch 151, the generated files
+  (browser, MAP) at batch 150.
+- **Next, in this order.** (1) Generated files for batch 151. (2) Open points of the notes:
+  `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md`
+  Section 10, `notes/population-axioms.md` Section 8; the rule in units of the present lack on
+  endless plays, on a continuum and with rough models; further marks "by hand" in Lean headers and
+  in the notes on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`); perhaps the bound of
+  batch 124 without its second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. When this
+  list is done, the session looks for the next useful work itself (ruling 124). After each two or
+  three batches the generated files. The private reference page for the user ("What the definitions
+  say", state of batch 88) belongs to another account and cannot be reached from here; it needs no
+  change, because no definition behind a main theorem has changed since (compared on 27 December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -67,7 +64,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 150 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 151 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -1157,6 +1154,19 @@ step, is in `HISTORY.md`.
   * Limits on the chance of a harm and accounts that compare with a plan do not have the problem.
   * Note: `proposed-rule.md` Section 9.11. The header of `Trial/Rules/HierPresent.lean` now stands
     at the top of the file.
+- **Merge batch 151 (28 December, GATE-OK at 23:39 UTC): the rule within limits with the limit on
+  power in hours.** `Trial/Rules/HierHours.lean` (new).
+  * The limit in units of the present lack of power can be added to every version of the rule that
+    has a solution by the general theorem (`OpenHier.hours_ok`), so also to the complete rule within
+    limits. Then at least one behaviour fits, and exactly one with the greatest present power
+    (`.hours_picked`, `.limited_hours_picked`).
+  * Compared with the least lack ahead that the robot can still reach, one choice costs on average
+    at most `C/b` hours, without a condition on the situations (`.hours_promise`).
+  * With an account that holds `A` hours, `V_L` exceeds the value of the default plan by at most `A`
+    times the greatest present lack, for any number of choices (`.KeepsAccount.hours_le`), and the
+    present lack is at most one if the weights of the persons add up to at most one
+    (`.nowLack_le_one`).
+  * Note: `proposed-rule.md` Section 9.11.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 
