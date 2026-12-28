@@ -252,19 +252,39 @@ with a parcel and `5 + 13·V` without one. The power of Ada and of Ben (level I)
 | 10 | 19.75 and 18.75; 18.59 | 19.27 and 19.24; 18.75 | 18.75 and 18.75; 18.25 |
 | 250 | 489 and 463; 462.8 | 475.7 and 475.7; 475.2 | 463 and 463; 462.3 |
 
-(All exponents are 2 and nobody discounts; the digits are computed.) For `ξ ≥ ζ` and at least two
-mornings it is a theorem:
+(All exponents are 2 and nobody discounts; the digits are computed.) The table is about the moment
+after the choice. The metric adds the lack of power up over time, over this morning and all later
+ones. For both numbers, for `ξ ≥ ζ` and at least two mornings, it is a theorem:
 
 * **Taking turns leaves less lack of power than any fixed arrangement.**
-* **Turns fit the metric.** If the robots will take turns from tomorrow on, it is best today that
-  the one whose turn it is waits on the ramp.
-* **A fixed arrangement does not fit.** If it is kept from tomorrow on, it is better today that the
-  *other* robot waits there. In general the parcel should go to the person who will have less from
-  tomorrow on.
+* **The parcel should go to the person who will have less from tomorrow on.** So a fixed arrangement
+  does not fit: if it is kept from tomorrow on, it is better today that the *other* robot waits on
+  the ramp.
+* **An arrangement is best on every morning if and only if the robots take turns.** Best means that
+  no joint action of the two robots is better, given that the arrangement is kept from tomorrow on:
+  neither the other robot alone, nor no robot, nor both. Which robot begins is left open. (This one
+  is for the number that the metric adds up. It also asks that Ada misses the minibus often enough
+  if both block the ramp, and that the town is worth the way; both hold at our corner.)
 
 So the robots need no rule about fairness for this. A person with less power counts more, and `ξ`
 says by how much. For very small `ξ` it is the other way round, by a little: for two mornings and
 `ξ < 0.019·ζ` the fixed arrangement is better [computed, not proved].
+
+*How strongly?* The theorem says which choice is best, but not by how much. It is very little, as
+soon as more mornings follow (level L, in bits; all exponents 2, a discount rate of one in eight
+hours) [computed, not proved]:
+
+| mornings, today included | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| today's best robot against the other one | 0 | 0.00015 | 0.0000008 | 0.00000004 |
+| against both robots on the ramp | 0.52 | 0.012 | 0.00017 | 0.000003 |
+| chance that a soft choice with `β = 20` blocks the ramp | 0.0003 | 0.22 | 0.2496 | 0.25 |
+
+So robots that look ahead over four mornings, and choose softly with a fixed `β`, choose almost at
+random. The ramp is then blocked on every fourth morning. The reason is not the ramp. Power counts
+what one can still do, so the lack is largest at the very end; the last mornings make up nearly the
+whole sum, and today's choice cannot change them. The soft rule of the published note compares
+*ratios* of such sums, and the ratio of two large sums that differ by little is close to 1.
 
 One number is worse with turns: the bound on what the robots may cost Ada, since now both robots use
 up their allowances. Somebody who wants the same bound as before gives each robot half of it.
@@ -274,8 +294,9 @@ up their allowances. Somebody who wants the same bound as before gives each robo
 Files `Trial/Power/RampModel.lean` (the story and the three models), `RampCount.lean` (counts and
 values in closed form), `RampOrder.lean` (Section 4), `RampRobots.lean` (Section 6),
 `RampNumbers.lean` (Section 5, and the numbers of Section 6), `RampTeam.lean` and `RampLimits.lean`
-(Section 7), `RampYear.lean` and `RampTurns.lean` (Section 8); namespace `SafeAgents.Ramp`. The
-theorems on plays that follow each other are in `Trial/Rules/HierSeries.lean`.
+(Section 7), `RampYear.lean`, `RampTurns.lean` and `RampTurnsLevel.lean` (Section 8); namespace
+`SafeAgents.Ramp`. The theorems on plays that follow each other are in
+`Trial/Rules/HierSeries.lean`.
 
 | statement | theorem |
 |---|---|
@@ -303,6 +324,7 @@ theorems on plays that follow each other are in `Trial/Rules/HierSeries.lean`.
 | the bounds of Section 8 in numbers | `corner_accounts` |
 | one morning with more mornings to come; the parcel goes to the person who will have less | `V_placed_on`, `poorer_first` |
 | turns against a fixed arrangement | `turns_same`, `turns_better`, `turns_fit`, `fixed_unfit` |
+| the same for the lack added up over all mornings; exactly the turns are best | `VL_placed_any`, `poorer_first_all`, `turns_better_all`, `best_iff_turns`, `corner_turns` |
 
 ## 10. What the example shows, and what it does not
 

@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 22:44 UTC)
+## Resume here (28 December 2026, 22:58 UTC)
 
-- **State.** `main` is at merge batch 146 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 147 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,19 +16,22 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: nothing runs. Everything is at batch 146, also the paper draft (170 pages) and the
-  generated files.
-- **Next, in this order.** (1) Batch 147: whose turn it is at the ramp, for the whole metric (level
-  L over all mornings), as an "if and only if": an arrangement suits the metric on every morning but
-  the last exactly if the robots take turns. (2) Open points of the notes:
-  `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md`
-  Section 10, `notes/population-axioms.md` Section 8; further marks "by hand" in Lean headers and in
-  the notes on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`); perhaps the bound of batch
-  124 without its second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. When this list is
-  done, the session looks for the next useful work itself (ruling 124). After each two or three
-  batches the generated files. The private reference page for the user ("What the definitions say",
-  state of batch 88) belongs to another account and cannot be reached from here; it needs no change,
-  because no definition behind a main theorem has changed since (compared on 27 December).
+- **Running**: batch 148 is in work. The paper draft (170 pages) and the generated files are at
+  batch 146.
+- **Next, in this order.** (1) Batch 148: what lies ahead in any case. In a long play nearly the
+  whole number `V_L` is a later lack of power that today's choice cannot change; the soft rule of
+  the published note compares ratios of `V_L`, so with a fixed `β` its choice becomes almost random
+  (`Trial/Power/DecisionAhead.lean`, in work: bounds, the limit, a rule in units of the present
+  lack; then the ramp with many mornings; note in `weighted-metric.md`, paper sentence). (2) Open
+  points of the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
+  `notes/proposed-rule.md` Section 10, `notes/population-axioms.md` Section 8; further marks "by
+  hand" in Lean headers and in the notes on power (`notes/power-axiomatics.md`,
+  `notes/phase-b-*.md`); perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln 2`,
+  which does not fall with the rate. When this list is done, the session looks for the next useful
+  work itself (ruling 124). After each two or three batches the generated files. The private
+  reference page for the user ("What the definitions say", state of batch 88) belongs to another
+  account and cannot be reached from here; it needs no change, because no definition behind a main
+  theorem has changed since (compared on 27 December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -65,7 +68,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 146 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 147 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -1100,6 +1103,19 @@ step, is in `HISTORY.md`.
   (`.fixed_unfit`): the parcel should go to the person who will have less from tomorrow on
   (`.poorer_first`). Note: `notes/example-ramp.md`, new Section 8 (the old Sections 8 and 9 are now
   9 and 10), and a paragraph in `notes/proposed-rule.md`, Section 9.9.
+- **Merge batch 147 (28 December, GATE-OK at 22:57 UTC): whose turn it is at the ramp, for the whole
+  metric.** `Trial/Power/RampTurnsLevel.lean`. Batch 146 compared the lack of power at the moment
+  after the choice; the metric adds the lack up over all mornings (`V_L`, level `L`). For this
+  number: a closed form for every joint action (`Street.VL_placed_any`); the parcel should go to the
+  person who will have less from tomorrow on (`.poorer_first_all`); one robot on the ramp is better
+  than none and than both (`.one_better`, `.both_worse`); taking turns is better than any fixed
+  arrangement (`.turns_better_all`); and **an arrangement is best on every morning, among all joint
+  actions, if and only if the robots take turns** (`.best_iff_turns`; at the corner of the example
+  for any number of mornings and all parameters with `ξ ≥ ζ`: `.corner_turns`). Note
+  `example-ramp.md`, Section 8, also says how strongly [computed]: very little, as soon as three
+  mornings follow. With a fixed `β` the soft choice is then almost a random one, because the largest
+  part of the sum lies at the very end, where today's choice changes nothing. This is a property of
+  the soft rule of the published note, not of the ramp; it is the topic of batch 148.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

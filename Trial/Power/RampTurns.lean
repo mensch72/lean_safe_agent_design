@@ -10,8 +10,8 @@ lack of long-term power of the two persons is the same (`Street.turns_same`). It
 there is a tomorrow, because what a person can do tomorrow multiplies what he or she can do today.
 
 * `Street.playOn`: one morning after which each person can still do things that are worth `next h`.
-  `Street.V_placed_on` gives the count of each person after the choice of the robots: `4 + (13 + 2)
-  * next` with the parcel and `4 + 13 * next` without it, in the numbers of `corner`.
+  `Street.V_placed_on` gives the count of each person after the choice of the robots:
+  `4 + (13 + 2) * next` with the parcel and `4 + 13 * next` without it, in the numbers of `corner`.
 * **`Street.poorer_first`**: the lack of both together is smaller if the parcel goes to the person
   who will have *less* from tomorrow on.
 * `Street.ahead`: what each person has, looking ahead over `n` mornings, if the robots keep to an
@@ -22,6 +22,10 @@ there is a tomorrow, because what a person can do tomorrow multiplies what he or
 * **`Street.turns_fit`**, **`Street.fixed_unfit`**: turns fit the metric. Given that the robots will
   take turns from tomorrow on, the one whose turn it is should go today. A fixed arrangement does
   not fit: given that it is kept from tomorrow on, the *other* robot should go today.
+
+These results are about the lack of power at the moment after the choice.
+`Trial/Power/RampTurnsLevel.lean` has them for the lack added up over all mornings, which is what
+the metric of the published note adds up, and as an "if and only if".
 
 All this holds for `ξ ≥ ζ` and on mornings on which one robot alone does not make Ada late. `ξ ≥ ζ`
 says how much inequality between persons counts; the metric itself does not need a rule about

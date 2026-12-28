@@ -551,6 +551,7 @@ import Trial.Power.RampOrder
 import Trial.Power.RampRobots
 import Trial.Power.RampTeam
 import Trial.Power.RampTurns
+import Trial.Power.RampTurnsLevel
 import Trial.Power.RampYear
 import Trial.Power.RandNeeded
 import Trial.Power.RandNeededChance

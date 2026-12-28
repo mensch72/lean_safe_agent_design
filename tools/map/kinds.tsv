@@ -609,6 +609,7 @@ Trial/Power/RampOrder	example		the finest level turns the best joint action into
 Trial/Power/RampRobots	example		two robots that decide each for itself, and their forecasts of each other
 Trial/Power/RampTeam	example		the two robots as a team, each with the rule that assists within limits
 Trial/Power/RampTurns	example		looking ahead over several mornings: the metric asks the two robots to take turns
+Trial/Power/RampTurnsLevel	example		the same for the whole metric: an arrangement is best on every morning exactly if the robots take turns
 Trial/Power/RampYear	example		a year of mornings: constant strengths add up, accounts that are carried over do not
 Trial/Power/RandNeeded	needed		also tools for the two files that follow it (RandNeededRules, RandNeededChance)
 Trial/Power/RandNeededChance	needed
