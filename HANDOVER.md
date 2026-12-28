@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 14:04 UTC)
+## Resume here (28 December 2026, 14:09 UTC)
 
 - **State.** `main` is at merge batch 135 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -17,20 +17,20 @@ step, is in `HISTORY.md`.
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
 - **Running**: nothing in Lean. Batch 135 (the limits of a robot whose model is only roughly right)
-  is on `main`; still to do for it: the passage in the paper draft (Section 14; open item 7 of
-  Section 15), the generated files and the short document on the rule within limits.
-- **Next, in this order.** (1) Paper passage, generated files and short document for batch 135. (2)
-  What `notes/population-axioms.md`, Section 8 lists as missing, above all what a robot does about
-  births and deaths under the two new rules of `BirthsTimeViews.lean`, as batch 122 has it for the
-  other three. (3) Perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln 2`, which
-  does not fall with the rate. (4) Open points of the notes: `notes/weighted-metric.md` Section 8,
-  `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10; further marks "by hand" in
-  Lean headers and in the notes on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When
-  this list is done, the session looks for the next useful work itself (ruling 124). After each two
-  or three batches the generated files. The private reference page for the user ("What the
-  definitions say", state of batch 88) belongs to another account and cannot be reached from here;
-  it needs no change, because no definition behind a main theorem has changed since (compared on 27
-  December).
+  is on `main`, in the generated files, in the paper draft (Section 14.8, claims X161 to X168) and
+  in the short document on the rule within limits, which the user has. Batch 136 is being prepared:
+  what a robot does about births and deaths under the two new rules of `BirthsTimeViews.lean`.
+- **Next, in this order.** (1) Batch 136: what `notes/population-axioms.md`, Section 8 lists as
+  missing, above all what a robot does about births and deaths under the two new rules of
+  `BirthsTimeViews.lean`, as batch 122 has it for the other three. (2) Perhaps the bound of batch
+  124 without its second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. (3) Open points of
+  the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
+  `notes/proposed-rule.md` Section 10; further marks "by hand" in Lean headers and in the notes on
+  power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session
+  looks for the next useful work itself (ruling 124). After each two or three batches the generated
+  files. The private reference page for the user ("What the definitions say", state of batch 88)
+  belongs to another account and cannot be reached from here; it needs no change, because no
+  definition behind a main theorem has changed since (compared on 27 December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
