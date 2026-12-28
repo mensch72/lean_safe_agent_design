@@ -695,7 +695,7 @@ all parameters:
 
 | who counts | a death | a birth | one person, born in both cases | either one is born or another one |
 |---|---|---|---|---|
-| everybody (A); who lives there (B) | see above | see above | more power | more power |
+| everybody (A); who lives there (B), also with a critical level; the mean of those who live there | see above | see above | more power | more power |
 | who lives now (C) | see above | see above | no difference | no difference |
 | the asymmetry | less likely | less likely exactly if the power is below `b`, never more likely | more power, exactly if the smaller one is below `b` | as for one person |
 | necessitarian | less likely | equally likely | more power | no difference |
@@ -704,7 +704,9 @@ all parameters:
 "Less likely" and "more likely" hold if the person has power. "More power" says that the action is
 more likely after which the person who lives has more power. The theorems are `older_fork`,
 `older_either`, `asym_fork`, `asym_either`, `sure_fork`, `sure_either`, `actual_fork` and
-`actual_either`.
+`actual_either`; for the mean and a critical level `mean_same` and `level_same` with `there_fork`
+and `there_either`: whenever equally many humans live after both actions, these two compare as (B)
+does.
 
 The last cell of the table is a case of choices that justify themselves. If the robot is decided
 enough, there is a behaviour that fits in which the one person is born almost surely, and another

@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 14:36 UTC)
+## Resume here (28 December 2026, 14:45 UTC)
 
 - **State.** `main` is at merge batch 136 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -935,7 +935,8 @@ step, is in `HISTORY.md`.
   (`choice`): what a robot does about a death, a birth, the power of somebody who is born in any
   case, and the choice between two persons one of whom is born, under the asymmetry (`asym_fork`,
   `asym_either`), the necessitarian view (`sure_fork`, `sure_either`) and the older rules
-  (`older_fork`, `older_either`). `HierActual.lean`: the actualist view, where those count who will
+  (`older_fork`, `older_either`, `mean_same`, `level_same`).
+  `HierActual.lean`: the actualist view, where those count who will
   in fact live; the behaviour stands on both sides of the rule. Some behaviour fits
   (`fitsActual_exists`, by Brouwer's theorem; the general tool is `StepRule.follows_through`), and
   there can be several: if either one person will be born or another one, both choices justify

@@ -26,18 +26,23 @@ hierarchy of models. The third one, the actualist view, is in `HierActual.lean`.
 persons may live or not, with more or less power, and everybody else has the same power in both. For
 all parameters:
 
-| who counts | a death | a birth | one person, born in any case | either one is born or another |
-|---|---|---|---|---| | everybody (A), or who lives there (B) | (`HierBirths`) | (`HierBirths`) |
-more power | more power | | who lives now (C) | (`HierBirths`) | (`HierBirths`) | no difference | no
-difference | | the asymmetry with the level `b` | less likely | less likely exactly if the power is
-below `b`, otherwise no difference | more power, if the smaller one is below `b` | the same | |
-necessitarian | less likely | no difference | more power | no difference |
+| who counts | a death | a birth | born in any case | the one or the other is born |
+|---|---|---|---|---|
+| everybody (A), who lives there (B) | `HierBirths` | `HierBirths` | more power | more power |
+| who lives now (C) | `HierBirths` | `HierBirths` | no difference | no difference |
+| the asymmetry, level `b` | less likely | less likely below `b` | more power up to `b` | the same |
+| necessitarian | less likely | no difference | more power | no difference |
 
-"More power" says that the action after which the person who lives has more power is the more likely
-one. The theorems are `older_fork`, `older_either`, `asym_fork`, `asym_either`, `sure_fork` and
-`sure_either`. The last column is the non-identity problem of Parfit (1984): if it depends on the
-choice *who* will live, nobody is worse off for it. The necessitarian view then sees no difference;
-the asymmetry makes none between the last two columns.
+"More power" says that the action is the more likely one after which the person who lives has more
+power; "up to `b`": if the smaller power is below `b`. A birth into the power `b` or more makes no
+difference for the asymmetry. The theorems are `older_fork`, `older_either`, `asym_fork`,
+`asym_either`, `sure_fork` and `sure_either`. The last column is the non-identity problem of Parfit
+(1984): if it depends on the choice *who* will live, nobody is worse off for it. The necessitarian
+view then sees no difference; the asymmetry makes none between the last two columns.
+
+A critical level and the mean over those who live there compare in the last two columns as (B) does:
+whenever equally many humans live after both actions, only the sum over those who live there matters
+(`mean_same`, `level_same`, `there_fork`, `there_either`).
 -/
 
 namespace SafeAgents.OpenHier
@@ -1237,5 +1242,243 @@ theorem older_either (hm : EqualEnds m len) {c : Bool → H}
     exact ⟨fun h1 => absurd h1 (lt_irrefl _), fun h1 => absurd h1.1 h⟩
 
 end
+
+section Numbers
+
+variable {H : Type} [Fintype H] {m : MetricPar} {ω : H → ℝ} {v : Bool → H → ℝ}
+  {now : H → Bool} {there : Bool → H → Bool} {len : Sit Unit Fork → ℝ}
+  {p : Sit Unit Fork → Bool → ℝ}
+
+/-- How many humans live after the action `a`.
+
+* `H`: the persons (implicit)
+* `[Fintype H]`: finitely many players
+* `ω`: the number of humans for whom each person stands
+* `there`: who lives after which action
+* `a`: the actions
+
+The result is the number. -/
+def humansThere (ω : H → ℝ) (there : Bool → H → Bool) (a : Bool) : ℝ :=
+  ∑ h, if there a h = true then ω h else 0
+
+/-- The lack of power of those who live after the action `a`, added up.
+
+* `H`: the persons (implicit)
+* `[Fintype H]`: finitely many players
+* `ξ`, `ζ`: the exponents for the sum over players and of the count
+* `ω`: the number of humans for whom each person stands
+* `v`: what each person can choose from after each action
+* `there`: who lives after which action
+* `a`: the actions
+
+The result is the sum. -/
+noncomputable def lackThere (ξ ζ : ℝ) (ω : H → ℝ) (v : Bool → H → ℝ) (there : Bool → H → Bool)
+    (a : Bool) : ℝ :=
+  ∑ h, (if there a h = true then ω h else 0) * lowOf ξ (levelI ζ (v a h))
+
+/-- **The mean over those who live there**, as a way to count for the example.
+
+* `m`, `ω`, `v`: the example: the parameters of the metric, the numbers of humans, and what each
+  person can choose from after each action
+* `now`, `there`: who lives at the start, and who lives after which action
+* `H`: the persons (implicit)
+* `[Fintype H]`: finitely many players
+* `len`: the discounted time that the last situation lasts
+
+The result is the way to count. -/
+noncomputable def meanLack (m : MetricPar) (ω : H → ℝ) (v : Bool → H → ℝ) (now : H → Bool)
+    (there : Bool → H → Bool) (len : Sit Unit Fork → ℝ) : (choice m ω v).Lack :=
+  (choice m ω v).counting (choice_ok m ω v)
+    (fun _ h u => if aliveAt now there h u = true then ω h else 0)
+    (fun _ u => ∑ h, if aliveAt now there h u = true then ω h else 0)
+    fun _ u => ((∑ h, (if aliveAt now there h u = true then ω h else 0) *
+      lowOf m.ξ (levelI m.ζ ((choice m ω v).edgeV h u))) /
+        ∑ h, if aliveAt now there h u = true then ω h else 0) ^ (m.η / m.ξ) * len u
+
+/-- **Those who live there, with a critical level `c`**, as a way to count for the example: a human
+with the power `c` changes nothing. `b` says how much a surplus counts, against a shortfall.
+
+* `m`, `ω`, `v`: the example: the parameters of the metric, the numbers of humans, and what each
+  person can choose from after each action
+* `now`, `there`: who lives at the start, and who lives after which action
+* `H`: the persons (implicit)
+* `[Fintype H]`: finitely many players
+* `len`: the discounted time that the last situation lasts
+* `c`: the critical level, a power
+* `b`: how much a surplus counts, against a shortfall; positive where this is needed
+
+The result is the way to count. -/
+noncomputable def levelLack (m : MetricPar) (ω : H → ℝ) (v : Bool → H → ℝ) (now : H → Bool)
+    (there : Bool → H → Bool) (len : Sit Unit Fork → ℝ) (c b : ℝ) : (choice m ω v).Lack :=
+  (choice m ω v).countingLevel (choice_ok m ω v) c b
+    (fun _ h u => if aliveAt now there h u = true then ω h else 0)
+    fun _ u => Births.signedPow (m.η / m.ξ) b
+      (∑ h, (if aliveAt now there h u = true then ω h else 0) *
+        (lowOf m.ξ (levelI m.ζ ((choice m ω v).edgeV h u)) - lowOf m.ξ c)) * len u
+
+/-- **If equally many humans live after both actions, the mean compares as the sum over those who
+live there.** The action with the smaller sum is the more likely one.
+
+* `m`, `ω`, `v`: the example: the parameters of the metric, the numbers of humans, and what each
+  person can choose from after each action (implicit)
+* `now`, `there`: who lives at the start, and who lives after which action (implicit)
+* `H`: the persons (implicit)
+* `[Fintype H]`: finitely many players
+* `len`: the discounted time that the last situation lasts (implicit)
+* `p`, `hp`: what the robot does; it follows the rule in question
+* `hm`: the exponents are positive, and both ends last equally long
+* `hω`, `hg`: every person stands for some humans, and somebody lives after both actions
+* `a`, `a'`: the actions (implicit)
+* `hs`: equally many humans live after both actions
+
+The result is an equivalence: the first action is less likely than the second one exactly if its sum
+is greater. -/
+theorem mean_same (hm : EqualEnds m len) (hω : ∀ h, 0 < ω h) (hg : ∃ g, ∀ a, there a g = true)
+    (hp : (meanLack m ω v now there len).Follows p) {a a' : Bool}
+    (hs : humansThere ω there a = humansThere ω there a') :
+    p start a < p start a' ↔
+      lackThere m.ξ m.ζ ω v there a' < lackThere m.ξ m.ζ ω v there a := by
+  obtain ⟨g, hg⟩ := hg
+  have h0 : ∀ a h, 0 ≤ if there a h = true then ω h else 0 := fun a h => by
+    split_ifs
+    · exact (hω h).le
+    · exact le_rfl
+  have hn : ∀ a, 0 < humansThere ω there a := fun a =>
+    Finset.sum_pos' (fun h _ => h0 a h)
+      ⟨g, Finset.mem_univ g, (hω g).trans_eq (ite_eq_left (hg a)).symm⟩
+  have hl : ∀ a, 0 < lackThere m.ξ m.ζ ω v there a := fun a =>
+    Finset.sum_pos' (fun h _ => mul_nonneg (h0 a h) (WholeLow.lowOf_pos _ _).le)
+      ⟨g, Finset.mem_univ g, mul_pos ((hω g).trans_eq (ite_eq_left (hg a)).symm)
+        (WholeLow.lowOf_pos _ _)⟩
+  have hd : ∀ a, 0 < lackThere m.ξ m.ζ ω v there a / humansThere ω there a := fun a =>
+    div_pos (hl a) (hn a)
+  have he : ∀ a, (meanLack m ω v now there len).edge start (endOf a) =
+      (lackThere m.ξ m.ζ ω v there a / humansThere ω there a) ^ (m.η / m.ξ) * len (endOf true) :=
+    fun a => congrArg (_ * ·) (hm.same a)
+  refine (choice_lt_iff hm.beta hp a a').trans ?_
+  show levelL m.η _ < levelL m.η _ ↔ _
+  rw [he a, he a', levelL, levelL, neg_mul, neg_mul, neg_lt_neg_iff,
+    mul_lt_mul_iff_right₀ (one_div_pos.2 hm.eta), Real.logb_lt_logb_iff one_lt_two
+      (mul_pos (Real.rpow_pos_of_pos (hd a') _) hm.pos)
+      (mul_pos (Real.rpow_pos_of_pos (hd a) _) hm.pos),
+    mul_lt_mul_iff_left₀ hm.pos,
+    Real.rpow_lt_rpow_iff (hd a').le (hd a).le (div_pos hm.eta hm.xi), hs,
+    div_lt_div_iff_of_pos_right (hn a')]
+
+/-- **If equally many humans live after both actions, a critical level changes nothing.** Whatever
+decreasing function turns the long-term loss into the value of an action, the action with the
+smaller sum over those who live there is the more likely one.
+
+* `m`, `ω`, `v`: the example: the parameters of the metric, the numbers of humans, and what each
+  person can choose from after each action (implicit)
+* `now`, `there`: who lives at the start, and who lives after which action (implicit)
+* `H`: the persons (implicit)
+* `[Fintype H]`: finitely many players
+* `len`: the discounted time that the last situation lasts (implicit)
+* `p`, `hp`: what the robot does; it follows the rule in question
+* `hm`: the exponents are positive, and both ends last equally long
+* `c`: the critical level, a power (implicit)
+* `b`, `hb`: how much a surplus counts, against a shortfall; positive where this is needed
+* `g`, `hg`: the value of an action as a function of the long-term loss after it; it decreases
+* `a`, `a'`: the actions (implicit)
+* `hs`: equally many humans live after both actions
+
+The result is an equivalence: the first action is less likely than the second one exactly if its sum
+is greater. -/
+theorem level_same (hm : EqualEnds m len) {c b : ℝ} (hb : 0 < b) {g : Sit Unit Fork → ℝ → ℝ}
+    (hg : StrictAnti (g start)) (hp : (levelLack m ω v now there len c b).FollowsBy g p)
+    {a a' : Bool} (hs : humansThere ω there a = humansThere ω there a') :
+    p start a < p start a' ↔
+      lackThere m.ξ m.ζ ω v there a' < lackThere m.ξ m.ζ ω v there a := by
+  have h1 : ∀ a, ∑ h, (if there a h = true then ω h else 0) *
+      (lowOf m.ξ (levelI m.ζ (v a h)) - lowOf m.ξ c) =
+        lackThere m.ξ m.ζ ω v there a - humansThere ω there a * lowOf m.ξ c := fun a => by
+    rw [lackThere, humansThere, Finset.sum_mul, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun h _ => mul_sub _ _ _
+  have he : ∀ a, (levelLack m ω v now there len c b).edge start (endOf a) =
+      Births.signedPow (m.η / m.ξ) b
+        (lackThere m.ξ m.ζ ω v there a - humansThere ω there a * lowOf m.ξ c) *
+          len (endOf true) := fun a =>
+    congrArg₂ (fun x y => Births.signedPow (m.η / m.ξ) b x * y) (h1 a) (hm.same a)
+  rw [choice_lt_iff hm.beta hp a a', hg.lt_iff_gt, he, he, mul_lt_mul_iff_left₀ hm.pos,
+    (Births.signedPow_strictMono (div_pos hm.eta hm.xi) hb).lt_iff_lt, hs, sub_lt_sub_iff_right]
+
+/-- If one person is affected and lives after both actions, equally many humans live after both, and
+the sum is smaller exactly after the action that gives this person more power.
+
+* `[Fintype H]`, `[DecidableEq H]`: finitely many persons; equality of persons is decided
+* `m`, `ω`, `v`: the example: the parameters of the metric, the numbers of humans, and what each
+  person can choose from after each action (implicit)
+* `now`, `there`: who lives at the start, and who lives after which action (implicit)
+* `H`: the persons (implicit)
+* `hξ`: the exponent for the sum over players is positive
+* `k`: the person who is affected (implicit)
+* `hO`: the choice affects nobody else
+* `ht`: this person lives after both actions
+* `a`, `a'`: the actions
+
+The result is both statements. -/
+theorem there_fork [DecidableEq H] (hξ : 0 < m.ξ) {k : H} (hO : Only {k} ω v now there)
+    (ht : ∀ a, there a k = true) (a a' : Bool) :
+    humansThere ω there a = humansThere ω there a' ∧
+      (lackThere m.ξ m.ζ ω v there a' < lackThere m.ξ m.ζ ω v there a ↔
+        levelI m.ζ (v a k) < levelI m.ζ (v a' k)) := by
+  have h1 : ∀ h, there a h = there a' h := fun h => by
+    by_cases hk : h = k
+    · rw [hk, ht, ht]
+    · exact (hO.same h (fun h2 => hk (Finset.mem_singleton.1 h2)) a a').1
+  refine ⟨Finset.sum_congr rfl fun h _ => by rw [h1 h], ?_⟩
+  rw [lackThere, lackThere, ← Finset.sum_add_sum_compl {k},
+    ← Finset.sum_add_sum_compl {k} fun h => (if there a h = true then ω h else 0) * _,
+    Finset.sum_congr (s₁ := ({k} : Finset H)ᶜ) rfl fun h hh => by
+      rw [(hO.same h (Finset.mem_compl.1 hh) a' a).2, ← h1 h],
+    add_lt_add_iff_right, Finset.sum_singleton, Finset.sum_singleton, ht, ht,
+    ite_eq_left rfl, mul_lt_mul_iff_right₀ (hO.pos k), WholeLow.lowOf_lt_iff hξ]
+
+/-- If either one person will be born or another one, equally many humans live after both actions,
+and the sum is smaller exactly if the one who is born has more power.
+
+* `[Fintype H]`, `[DecidableEq H]`: finitely many persons; equality of persons is decided
+* `m`, `ω`, `v`: the example: the parameters of the metric, the numbers of humans, and what each
+  person can choose from after each action (implicit)
+* `now`, `there`: who lives at the start, and who lives after which action (implicit)
+* `H`: the persons (implicit)
+* `hξ`: the exponent for the sum over players is positive
+* `c`: the person who is born after each action (implicit)
+* `hO`: the choice affects nobody else
+* `hE`: either one of the two is born or the other one
+* `a`, `a'`: the actions
+
+The result is both statements. -/
+theorem there_either [DecidableEq H] (hξ : 0 < m.ξ) {c : Bool → H}
+    (hO : Only {c true, c false} ω v now there) (hE : Either c ω now there) (a a' : Bool) :
+    humansThere ω there a = humansThere ω there a' ∧
+      (lackThere m.ξ m.ζ ω v there a' < lackThere m.ξ m.ζ ω v there a ↔
+        levelI m.ζ (v a (c a)) < levelI m.ζ (v a' (c a'))) := by
+  have h2 : ∀ (f : H → ℝ) a, ∑ h ∈ {c true, c false}, (if there a h = true then ω h else 0) * f h =
+      ω (c true) * f (c a) := fun f a => by
+    rw [Finset.sum_pair hE.ne]
+    cases a
+    · rw [show there false (c true) = false from hE.not_born false, hE.born false, hE.size,
+        ite_eq_left rfl, ite_eq_right Bool.false_ne_true, zero_mul, zero_add]
+    · rw [show there true (c false) = false from hE.not_born true, hE.born true,
+        ite_eq_left rfl, ite_eq_right Bool.false_ne_true, zero_mul, add_zero]
+  have h3 : ∀ a, humansThere ω there a = ω (c true) * 1 +
+      ∑ h ∈ ({c true, c false} : Finset H)ᶜ, if there true h = true then ω h else 0 := fun a => by
+    rw [humansThere, ← Finset.sum_add_sum_compl {c true, c false}, ← h2 (fun _ => 1) a]
+    exact congrArg₂ (· + ·) (Finset.sum_congr rfl fun h _ => (mul_one _).symm)
+      (Finset.sum_congr rfl fun h hh => by rw [(hO.same h (Finset.mem_compl.1 hh) a true).1])
+  have h4 : ∀ a, lackThere m.ξ m.ζ ω v there a = ω (c true) * lowOf m.ξ (levelI m.ζ (v a (c a))) +
+      ∑ h ∈ ({c true, c false} : Finset H)ᶜ, (if there true h = true then ω h else 0) *
+        lowOf m.ξ (levelI m.ζ (v true h)) := fun a => by
+    rw [lackThere, ← Finset.sum_add_sum_compl {c true, c false},
+      h2 fun h => lowOf m.ξ (levelI m.ζ (v a h))]
+    exact congrArg _ (Finset.sum_congr rfl fun h hh => by
+      have h5 := hO.same h (Finset.mem_compl.1 hh) a true
+      rw [h5.1, h5.2])
+  refine ⟨(h3 a).trans (h3 a').symm, ?_⟩
+  rw [h4, h4, add_lt_add_iff_right, mul_lt_mul_iff_right₀ (hO.pos _), WholeLow.lowOf_lt_iff hξ]
+
+end Numbers
 
 end SafeAgents.OpenHier
