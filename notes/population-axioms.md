@@ -262,12 +262,19 @@ the sum is taken (`Births.SeenKind`). The literature has views that see more, or
   robot itself. A behaviour that fits its own consequences exists all the same, as long as somebody
   lives whenever the robot decides (`OpenHier.fitsActual_exists`, `Trial/Rules/HierActual.lean`,
   **[Lean]**). It need not be the only one: if the robot decides which of two persons is born, a
-  decided robot can settle on either of them, whatever power they would have (`actual_either`). A
-  further sentence can pick one of them: go backwards from the end, compare the choices that fit by
-  any standard, for example by the long-term power in which everybody counts, and break the last
-  ties by the chance that each person will live. Then exactly one behaviour is left (batch 143,
-  `OpenHier.actual_picked`, `.actual_picked_power`, `Trial/Rules/HierActualPick.lean`, **[Lean]**).
-  Which standard to take is a normative question of its own.
+  decided robot can settle on either of them, whatever power they would have (`actual_either`). If
+  the robot chooses softly enough, exactly one behaviour fits (batch 144,
+  `OpenHier.fitsActual_exactly_one`, `Trial/Rules/HierActualWeak.lean`, **[Lean]**). It is enough
+  that in each situation `β` times the weight of those who do not live yet is less than `4·ξ` times
+  what those who live lack at least, that is their weight times `2^(−ξ m)`, if nobody ever has more
+  than `m` bits (`.fitsActual_few_unborn`). Only those need to be counted whose life the next action
+  can make more or less likely, and only by how much it can. The number 4 is the best possible
+  (`.weak_sharp`). For a more decided robot a further sentence can pick one of the behaviours that
+  fit: go backwards from the end, compare the choices that fit by any standard, for example by the
+  long-term power in which everybody counts, and break the last ties by the chance that each person
+  will live. Then exactly one behaviour is left (batch 143, `OpenHier.actual_picked`,
+  `.actual_picked_power`, `Trial/Rules/HierActualPick.lean`, **[Lean]**). Which standard to take is
+  a normative question of its own.
 
 *Lists of axioms that leave exactly one view* (batch 141, `BirthsViewLists.lean`,
 `Trial/Rules/HierViewLists.lean`, **[Lean]**). All lists begin alike: among those who live now and
@@ -345,6 +352,25 @@ who is born in any case, and the choice between two persons one of whom will be 
   its limit for long-term power, and there the question who counts comes back. The limit keeps its
   promise for every way to count persons by weights that are not negative and depend on the
   situation only (`OpenHier.KeepsLot.births_le`).
+* *With a critical level* the same limit keeps its promise, too, if persons and times are put
+  together with the same exponent, `η = ξ` (batch 144, `Trial/Rules/HierBirthsLevel.lean`,
+  **[Lean]**). The lack of all in a situation less the credit for those who live there can then be
+  negative. So the loss that the accounts of the persons allow is not a share of this net lack but a
+  number: at most `((1 − δ)^(−η/ζ) − 1)·W/ω`, where `δ` is the greatest allowance of a person, `W`
+  the greatest lack of all in one situation and `ω` the rate of the discount
+  (`OpenHier.KeepsLot.net_le`, `.planned_level`).
+* *Births that cost others something* (batch 144, `Trial/Rules/HierBirthsCost.lean`, **[Lean]**).
+  The robot decides whether somebody is born, and after the birth somebody who lives now will have
+  less power, for example because the robot will care for the new person, too. The cost is how much
+  more this person will lack, and the gain how much less the new person will lack than somebody
+  without power, both weighted. If everybody counts, those who are never born included, the birth is
+  the more likely choice exactly if the gain is more than the cost. Under (B), (C), the asymmetry
+  and the necessitarian view the birth is the less likely choice, whatever the gain
+  (`OpenHier.care_seen`, `.care_will`). With a critical level it is the more likely one exactly if
+  the new person has so much more than this level that it makes up for the cost (`.care_level`).
+  Under the actualist view it is the more likely one exactly if the cost is less than the gain times
+  the chance of this birth itself (`.care_will`). So a robot of this kind can settle on the birth or
+  against it.
 * The axioms show what each answer costs. By conflict 2 every ranking of Section 3 has the repugnant
   or the sadistic conclusion at every level `b > 0`. The axioms do not say which answer is right; a
   recommendation belongs in a paper (ruling 119).
@@ -364,14 +390,14 @@ The first version of this section listed lists of axioms for the views of Sectio
 range of levels, views with a threshold, and a theorem on what the conditions for one moment ask
 over time. Batch 141 has them. Batch 143 has a sentence that picks one of several behaviours that
 fit the actualist view, Arrhenius's theorem for slight differences, births to come in whole plays
-with chance, and births under the rule that assists within limits. Left are:
+with chance, and births under the rule that assists within limits. Batch 144 says when exactly one
+behaviour fits the actualist view anyway, and has the promise of the accounts with a critical level.
+Left are:
 
 * *Thresholds over time.* A view with a threshold is not continuous in the powers, and no metric for
   whole plays is built on it here.
-* *Exactly one behaviour for the actualist view without a further standard.* If the robot chooses
-  softly enough, only one behaviour should fit. This is not proved.
-* *Accounts and a critical level over time.* With a level the lack of power in a situation can be
-  negative. The promise for long-term power with births is proved for weights that are not negative.
+* *A critical level for `η ≠ ξ`.* Then the sum over times needs powers of negative numbers. The
+  library has them (`Births.signedPow`), but the promise of the accounts is not proved for them.
 
 Variants may be added without asking (ruling 112).
 

@@ -858,9 +858,12 @@ Trial/Rules/HierAccountDegree	version		a hard limit on a hierarchy: in every sin
 Trial/Rules/HierAccountNeeded	needed		an example with a vase: no constant strength of a limit gives a promise for any number of choices
 Trial/Rules/HierActual	version		the actualist view on who counts when people are born or die: some behaviour of the robot fits, and there can be several
 Trial/Rules/HierActualPick	version		the actualist view with a further standard that picks exactly one behaviour
+Trial/Rules/HierActualWeak	version		the actualist view: exactly one behaviour fits if the robot chooses softly enough
 Trial/Rules/HierAppraisal	version		in rounds: Appraisal, AppraisalHarms, AppraisalVersions and AppraisalRule; the numbers are those of the play in rounds
 Trial/Rules/HierBirthParts	version		with the same exponent for persons and times the lack of power over a whole play is a sum over persons, births to come included
 Trial/Rules/HierBirths	version		the soft rule for every way to count persons who are born or die, and what it does to a robot that can bring about a death
+Trial/Rules/HierBirthsCost	example		a birth that costs somebody else power, under each way to count
+Trial/Rules/HierBirthsLevel	version		long-term power for what the robot will really do, with a critical level
 Trial/Rules/HierBirthsReal	version		long-term power for what the robot will really do, with births and any weights that are not negative
 Trial/Rules/HierBudget	version		the bounds of HierPlay and HierWorstRule with this least number, and no smaller one works for whole plays
 Trial/Rules/HierDamage	version		in rounds: DamageSeveral and DamageRule

@@ -800,9 +800,12 @@ import Trial.Rules.HierAccountDegree
 import Trial.Rules.HierAccountNeeded
 import Trial.Rules.HierActual
 import Trial.Rules.HierActualPick
+import Trial.Rules.HierActualWeak
 import Trial.Rules.HierAppraisal
 import Trial.Rules.HierBirthParts
 import Trial.Rules.HierBirths
+import Trial.Rules.HierBirthsCost
+import Trial.Rules.HierBirthsLevel
 import Trial.Rules.HierBirthsReal
 import Trial.Rules.HierBudget
 import Trial.Rules.HierDamage

@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 20:27 UTC)
+## Resume here (28 December 2026, 21:30 UTC)
 
-- **State.** `main` is at merge batch 143 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 144 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,8 +16,7 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: nothing runs. Everything is at batch 143, also the paper draft and the generated
-  files.
+- **Running**: the generated files of batch 144 are being built; then the paper draft follows.
 - **Next, in this order.** (1) Batch 144: what is left in Section 8 of `notes/population-axioms.md`:
   exactly one behaviour fits the actualist view if the robot chooses softly enough; the promise for
   long-term power with a critical level; and what a robot does about the birth of somebody who will
@@ -66,7 +65,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 143 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 144 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -1058,6 +1057,16 @@ step, is in `HISTORY.md`.
   `KeepsLot.person_ge_living`), what a deadly risk costs (`personLoss_death`), and the promise for
   long-term power with any weights of persons that are not negative (`KeepsLot.births_le`). Notes:
   `notes/population-axioms.md` Sections 3, 6, 7, 8 and `notes/proposed-rule.md` Section 9.9.
+- **Merge batch 144 (28 December, GATE-OK at 21:29 UTC): when exactly one behaviour fits the
+  actualist view, a critical level under the rule with accounts, and births that cost others
+  something.** `Trial/Rules/HierActualWeak.lean`: exactly one behaviour fits the actualist view if
+  in each situation `β` times the influence of the choice on who will live is less than `4 ξ` times
+  the least lack of those who live (`fitsActual_exactly_one`, simple form `fitsActual_few_unborn`);
+  the number 4 is the best possible (`weak_sharp`). `Trial/Rules/HierBirthsLevel.lean`: the promise
+  of the accounts for long-term power with a critical level, for `η = ξ` (`KeepsLot.net_le`,
+  `planned_level`). `Trial/Rules/HierBirthsCost.lean`: the robot decides on a birth that costs
+  somebody else power; what each way to count says to it (`care_seen`, `care_will`, `care_level`).
+  Notes: `notes/population-axioms.md` Sections 6, 7, 8 and `notes/proposed-rule.md` Section 9.9.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

@@ -20,7 +20,8 @@ if the robot behaves like this (`FitsActual`).
   born with a probability as near to 1 as one likes, and another one in which the other is, also if
   their powers differ. Who will probably be born is the one for whom the robot cares.
 
-So the actualist view needs a further rule that picks one of several behaviours. For limits that are
+So the actualist view needs a further rule that picks one of several behaviours, unless the robot
+chooses softly enough: then only one fits (`Trial/Rules/HierActualWeak.lean`). For limits that are
 taken from the present level of the robot's own rule the library has such a rule (`own_picked` in
 `SafeAgents/Rules/HierProposal.lean`): the greatest long-term power. Here it is not clear for whom
 this power should be computed, as the persons who count differ between the behaviours.
@@ -886,6 +887,90 @@ theorem actual_solves (hp₀ : 0 ≤ m.p₀) (hζ : 0 < m.ζ) (hr : 0 < m.ωr) (
     rwa [Function.update_self] at h3
   exact ⟨p, (fitsActual_iff hN _ _ p).2 hp, hC⟩
 
+/-- **When a behaviour that favours one of two choices fits.** Let the chance of the choice `b` be
+`y₀`, and let the lacks of power after the two choices, read with these chances, differ so much that
+the soft rule would give `b` at least the chance `y₀`. Then some behaviour fits the actualist view
+and gives `b` at least this chance.
+
+* `H`: the persons (implicit)
+* `[Fintype H]`: finitely many persons
+* `[DecidableEq H]`: equality of persons is decided
+* `m`, `ω`, `v`: the example: the parameters of the metric, the numbers of humans, and what each
+  person can choose from after each action (implicit)
+* `now`, `there`: who lives at the start, and who lives after which action (implicit)
+* `c`, `hO`: the persons who may be born after each action; nobody else is affected
+* `hv`: each person can choose from at least 1
+* `hξ`, `hζ`, `hη`, `hp₀`, `hr`: the signs of the parameters
+* `T`, `hT`: how long each end counts, positive
+* `b`: the choice
+* `y₀`, `hy0`, `hy1`: a chance between 0 and 1
+* `h`: with this chance for `b`, the soft rule gives `b` at least the odds that belong to it
+
+The result is such a behaviour. -/
+theorem actual_beyond {c : Bool → H} (hO : Only {c true, c false} ω v now there)
+    (hv : ∀ a h, 1 ≤ v a h) (hξ : 0 < m.ξ) (hζ : 0 < m.ζ) (hη : 0 < m.η) (hp₀ : 0 ≤ m.p₀)
+    (hr : 0 < m.ωr) {T : ℝ} (hT : 0 < T) (b : Bool) {y₀ : ℝ} (hy0 : 0 < y₀) (hy1 : y₀ < 1)
+    (h : (lackAt m.ξ m.ζ ω v now there (coin b y₀) b /
+      lackAt m.ξ m.ζ ω v now there (coin b y₀) !b) ^ (m.β / m.ξ) ≤ (1 - y₀) / y₀) :
+    ∃ p, (choice m ω v).FitsActual (choice_ok m ω v) (aliveAt now there) (fun _ => T) p ∧
+      y₀ ≤ p start b := by
+  have hg : ∃ g, now g = true := hO.other.imp fun _ h => h.1
+  let F : ℝ → Bool → ℝ := fun y => lackAt m.ξ m.ζ ω v now there (coin b y)
+  have hcoin : ∀ y, 0 ≤ y → y ≤ 1 → ∀ a, 0 ≤ coin b y a := fun y h0 h1 a => by
+    unfold coin
+    split_ifs
+    · exact h0
+    · linarith
+  have hF : ∀ y, 0 ≤ y → y ≤ 1 → ∀ a, 0 < F y a := fun y h0 h1 a =>
+    lackAt_pos hO.pos hg (hcoin y h0 h1) a
+  let φ : ℝ → ℝ := fun y => F y b ^ (-(m.β / m.ξ)) /
+    (F y b ^ (-(m.β / m.ξ)) + F y (!b) ^ (-(m.β / m.ξ)))
+  have hpw : ∀ y, 0 ≤ y → y ≤ 1 → ∀ a, 0 < F y a ^ (-(m.β / m.ξ)) := fun y h0 h1 a =>
+    Real.rpow_pos_of_pos (hF y h0 h1 a) _
+  have hφ1 : φ 1 ≤ 1 := (div_le_one (add_pos (hpw 1 zero_le_one le_rfl _)
+    (hpw 1 zero_le_one le_rfl _))).2 (le_add_of_nonneg_right (hpw 1 zero_le_one le_rfl _).le)
+  have hφ0 : y₀ ≤ φ y₀ := by
+    have h1 := h
+    have h2 := hpw y₀ hy0.le hy1.le b
+    have h3 := hpw y₀ hy0.le hy1.le (!b)
+    rw [Real.div_rpow (hF y₀ hy0.le hy1.le _).le (hF y₀ hy0.le hy1.le _).le,
+      div_le_div_iff₀ (Real.rpow_pos_of_pos (hF y₀ hy0.le hy1.le _) _) hy0] at h1
+    rw [le_div_iff₀ (add_pos h2 h3), Real.rpow_neg (hF y₀ hy0.le hy1.le _).le,
+      Real.rpow_neg (hF y₀ hy0.le hy1.le _).le]
+    have h4 := Real.rpow_pos_of_pos (hF y₀ hy0.le hy1.le b) (m.β / m.ξ)
+    have h5 := Real.rpow_pos_of_pos (hF y₀ hy0.le hy1.le !b) (m.β / m.ξ)
+    rw [mul_add, ← le_sub_iff_add_le', ← one_sub_mul, ← div_eq_mul_inv, ← div_eq_mul_inv,
+      div_le_div_iff₀ h5 h4]
+    linarith
+  have hφc : ContinuousOn φ (Set.Icc y₀ 1) := by
+    have h1 : ∀ a, ContinuousOn (fun y => F y a ^ (-(m.β / m.ξ))) (Set.Icc y₀ 1) := fun a =>
+      (lackAt_cont m.ξ m.ζ b a).continuousOn.rpow_const fun y hy =>
+        Or.inl (hF y (hy0.le.trans hy.1) hy.2 a).ne'
+    exact (h1 b).div ((h1 b).add (h1 !b)) fun y hy =>
+      (add_pos (hpw y (hy0.le.trans hy.1) hy.2 _) (hpw y (hy0.le.trans hy.1) hy.2 _)).ne'
+  obtain ⟨y, hy, e⟩ : ∃ y ∈ Set.Icc y₀ 1, φ y - y = 0 :=
+    intermediate_value_Icc' hy1.le (hφc.sub continuousOn_id)
+      ⟨by simpa using hφ1, by simpa using hφ0⟩
+  have h0 := hy0.le.trans hy.1
+  obtain ⟨p, hp, hC⟩ := actual_solves (now := now) (there := there) hp₀ hζ hr hξ hη hO.pos hv hg
+    hT (C := {q | y₀ ≤ q b}) (q := coin b y)
+    (show y₀ ≤ coin b y b from hy.1.trans_eq (ite_eq_left rfl).symm) fun a => by
+      have h2 := soft_two (F := F y) (hF y h0 hy.2) m.β hT hξ hη
+      have h3 : softRule Finset.univ m.β
+          (fun a => levelL m.η (F y a ^ (m.η / m.ξ) * T)) b = y := (h2 b).trans (sub_eq_zero.1 e)
+      by_cases ha : a = b
+      · subst ha
+        exact (ite_eq_left rfl).trans h3.symm
+      · have h4 := softRule_sum (t := (Finset.univ : Finset Bool)) ⟨true, Finset.mem_univ _⟩ m.β
+          fun a => levelL m.η (F y a ^ (m.η / m.ξ) * T)
+        have h5 : coin b y a = 1 - y := ite_eq_right ha
+        rw [h5]
+        rw [Fintype.sum_bool] at h4
+        show _ = softRule Finset.univ m.β
+          (fun a => levelL m.η (F y a ^ (m.η / m.ξ) * T)) a
+        cases a <;> cases b <;> first | exact absurd rfl ha | linarith
+  exact ⟨p, hp, hC⟩
+
 /-- **If either one person will be born or another one, both choices can justify themselves.** Let
 both have some power, not necessarily the same. If the robot is decided enough, one behaviour fits
 in which the first one is born almost surely, and another one in which the second one is. So the
@@ -958,53 +1043,8 @@ theorem actual_either {ξ ζ : ℝ} (hξ : 0 < ξ) (hζ : 0 < ζ) {c : Bool → 
         (show 0 < (1 - y₀) / y₀ from div_pos (by linarith) hy0))
     refine ⟨B, fun m eξ eζ hη hp₀ hr hBm T hT => ?_⟩
     subst eξ eζ
-    let φ : ℝ → ℝ := fun y => F y b ^ (-(m.β / m.ξ)) /
-      (F y b ^ (-(m.β / m.ξ)) + F y (!b) ^ (-(m.β / m.ξ)))
-    have hpw : ∀ y, 0 ≤ y → y ≤ 1 → ∀ a, 0 < F y a ^ (-(m.β / m.ξ)) := fun y h0 h1 a =>
-      Real.rpow_pos_of_pos (hF y h0 h1 a) _
-    have hφ1 : φ 1 ≤ 1 := (div_le_one (add_pos (hpw 1 zero_le_one le_rfl _)
-      (hpw 1 zero_le_one le_rfl _))).2 (le_add_of_nonneg_right (hpw 1 zero_le_one le_rfl _).le)
-    have hφ0 : y₀ ≤ φ y₀ := by
-      have h1 := hB _ hBm
-      have h2 := hpw y₀ hy0.le hy1.le b
-      have h3 := hpw y₀ hy0.le hy1.le (!b)
-      rw [Real.div_rpow (hF y₀ hy0.le hy1.le _).le (hF y₀ hy0.le hy1.le _).le,
-        div_le_div_iff₀ (Real.rpow_pos_of_pos (hF y₀ hy0.le hy1.le _) _) hy0] at h1
-      rw [le_div_iff₀ (add_pos h2 h3), Real.rpow_neg (hF y₀ hy0.le hy1.le _).le,
-        Real.rpow_neg (hF y₀ hy0.le hy1.le _).le]
-      have h4 := Real.rpow_pos_of_pos (hF y₀ hy0.le hy1.le b) (m.β / m.ξ)
-      have h5 := Real.rpow_pos_of_pos (hF y₀ hy0.le hy1.le !b) (m.β / m.ξ)
-      rw [mul_add, ← le_sub_iff_add_le', ← one_sub_mul, ← div_eq_mul_inv, ← div_eq_mul_inv,
-        div_le_div_iff₀ h5 h4]
-      linarith
-    have hφc : ContinuousOn φ (Set.Icc y₀ 1) := by
-      have h1 : ∀ a, ContinuousOn (fun y => F y a ^ (-(m.β / m.ξ))) (Set.Icc y₀ 1) := fun a =>
-        (lackAt_cont m.ξ m.ζ b a).continuousOn.rpow_const fun y hy =>
-          Or.inl (hF y (hy0.le.trans hy.1) hy.2 a).ne'
-      exact (h1 b).div ((h1 b).add (h1 !b)) fun y hy =>
-        (add_pos (hpw y (hy0.le.trans hy.1) hy.2 _) (hpw y (hy0.le.trans hy.1) hy.2 _)).ne'
-    obtain ⟨y, hy, e⟩ : ∃ y ∈ Set.Icc y₀ 1, φ y - y = 0 :=
-      intermediate_value_Icc' hy1.le (hφc.sub continuousOn_id)
-        ⟨by simpa using hφ1, by simpa using hφ0⟩
-    have h0 := hy0.le.trans hy.1
-    obtain ⟨p, hp, hC⟩ := actual_solves (now := now) (there := there) hp₀ hζ hr hξ hη hO.pos hv hg
-      hT (C := {q | x ≤ q b}) (q := coin b y)
-      (show x ≤ coin b y b from (hxy.trans hy.1).trans_eq (ite_eq_left rfl).symm) fun a => by
-        have h2 := soft_two (F := F y) (hF y h0 hy.2) m.β hT hξ hη
-        have h3 : softRule Finset.univ m.β
-            (fun a => levelL m.η (F y a ^ (m.η / m.ξ) * T)) b = y := (h2 b).trans (sub_eq_zero.1 e)
-        by_cases ha : a = b
-        · subst ha
-          exact (ite_eq_left rfl).trans h3.symm
-        · have h4 := softRule_sum (t := (Finset.univ : Finset Bool)) ⟨true, Finset.mem_univ _⟩ m.β
-            fun a => levelL m.η (F y a ^ (m.η / m.ξ) * T)
-          have h5 : coin b y a = 1 - y := ite_eq_right ha
-          rw [h5]
-          rw [Fintype.sum_bool] at h4
-          show _ = softRule Finset.univ m.β
-            (fun a => levelL m.η (F y a ^ (m.η / m.ξ) * T)) a
-          cases a <;> cases b <;> first | exact absurd rfl ha | linarith
-    exact ⟨p, hp, hC⟩
+    obtain ⟨p, hp, h1⟩ := actual_beyond hO hv hξ hζ hη hp₀ hr hT b hy0 hy1 (hB _ hBm)
+    exact ⟨p, hp, hxy.trans h1⟩
   obtain ⟨B, hB⟩ := claim true
   obtain ⟨B', hB'⟩ := claim false
   refine ⟨max B B', fun m h1 h2 h3 h4 h5 h6 T hT b => ?_⟩

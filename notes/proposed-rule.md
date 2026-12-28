@@ -1935,7 +1935,9 @@ the robot pays only while the person lives (`OpenHier.KeepsLot.person_ge_living`
 makes each goal of a person less likely by the factor `1 - r`, for example because of a deadly risk
 `r`, costs at least `(1 - (1 - r)^ζ)(1 - 1/V)` (`OpenHier.personLoss_death`). Long-term power keeps
 its promise for every way to count persons by weights that are not negative and depend on the
-situation (`OpenHier.KeepsLot.births_le`). Which way to take is discussed in Section 7 of
+situation (`OpenHier.KeepsLot.births_le`), and also with a critical level if `η = ξ`; then the loss
+that the accounts of the persons allow is a number and not a share (`OpenHier.KeepsLot.net_le`,
+`Trial/Rules/HierBirthsLevel.lean`, batch 144). Which way to take is discussed in Section 7 of
 `notes/population-axioms.md`.
 
 **Accounts and rough models** (`Trial/Rules/RoughAccount.lean`; batch 142). Let the world be as in
