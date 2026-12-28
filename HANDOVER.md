@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 10:20 UTC)
+## Resume here (28 December 2026, 11:37 UTC)
 
-- **State.** `main` is at merge batch 131 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 132 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,59 +16,29 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 132, several robots that each assist within limits (see "Next"). Proved so far,
-  without docstrings (backup in the private folder `drafts/merge-tools/b132/`):
-  `Trial/Rules/TeamRule.lean` (joint choices, existence, exactly one in turns), `TeamHarm.lean`
-  (three ways to charge a robot for harm: given what the others do now, with their help, against an
-  arrangement), `HierTeam.lean` (the rule on hierarchies: `exists_obeys`, `obeys_exactly_one`,
-  `own_picked`), `HierTeamPlay.lean` (bounds over a play). Still to do: the arrangement on
-  hierarchies, the theorem that harm which one robot alone cannot change excuses everyone, examples,
-  docstrings, registers, note, gate. Since 27 December, 20:12 UTC, the session that had made the
-  merge of 19 December goes on, on a machine and an account of its own and without agents. It works
-  in one checkout, makes one gate per batch there, and pushes to `main` only. The merge batches 1 to
-  131 are on `main`; so are the generated files. Files that have not passed the gate yet are kept in
-  the private folder `drafts/merge-tools/b<batch>/`. The paper draft (private folder
-  `drafts/paper-power/`, 142 pages) is in step with `main` up to batch 131. The short document on
-  one candidate metric, which the user asked for in December, is up to date with batch 125 (4 pages,
-  private folder `drafts/power-variant/`; the user has the version of batch 124, sent on 28
-  December, 04:27 UTC). The short document on the robot that assists within limits (3 pages, state
-  of batch 131, private folder `drafts/assist-rule/`) was sent to the user on 28 December, 09:55
-  UTC, as an answer to their questions of that day. The weekly limit of this account stood at 49 %
-  at 10:20 UTC, 28 December, and is reset on 1 January, 10:00 UTC. The user, 27 December: "do it
-  economically! keep pushing regularly, and stop when reaching 95% of the weekly usage limit.",
-  "before the 95% limit, only stop when you have a blocker that only i can resolve and nothing else
-  can be done instead." (ruling 124), and "when a 5-hour limit lifts, always resume automatically
-  (set a trigger!)" (ruling 125).
-- **Next, in this order.** (1) Batch 132: **several robots, each of which assists within limits**.
-  So far one robot follows the rule of `notes/proposed-rule.md`, and all others are part of the
-  forecast. Wanted, on a hierarchy of models: behaviours of all robots at once such that each
-  follows its own rule, with its own principal and strengths, and has the right forecast of the
-  others. (a) They exist; if at most one robot has a choice in each situation, exactly one is left
-  with fixed references, and exactly one is picked with the own present levels. (b) Over a whole
-  play: if robots take turns, the budgets of all choices add up; if they choose at the same time, in
-  each choice the bound of every robot holds for the common loss, so the least one counts. (c)
-  Examples with two robots: a door that either of them can block (each may expect the other one to
-  block it; then the limit holds nobody back, and the contribution to harm under the right forecast
-  is 0 for both; the reading with help removes this), and a corridor (harm if both take the same
-  side: only an arrangement helps). Files `Trial/Rules/Team*.lean`, `HierTeam*.lean`; text for a new
-  Section 9.7. Then the example with three levels (`notes/example-ramp.md`), whose two robots so far
-  follow the rule on long-term power only. (2) Batch 133: **population ethics**. A second session
-  wrote `notes/population-axioms.md` on 28 December after a question of the user (are all relevant
-  axioms of the literature here, and do they help with the question who counts when people are born
-  or die?); its message at the top of this file was read and removed on 28 December, 10:25 UTC. Not
-  yet in Lean: three conflicts that hold for every ranking with `Births.RankEqual` (Section 3
-  there), six conditions with their verdicts (Section 4), two families with one number each and a
-  range of levels (Section 5), three rules over time (Section 6). The user has not ordered it; it is
-  taken up under rulings 112 and 124. (3) Perhaps the bound of batch 124 without its second part `2
-  ω_H ℓ'/ln 2`, which does not fall with the rate. (4) Open points of the notes:
-  `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md`
-  Section 10; further marks "by hand" in Lean headers and in the notes on power
-  (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session looks for
-  the next useful work itself (ruling 124). After each two or three batches the generated files
-  (`tools/browser/build.py`, `tools/map/map.py`). The private reference page for the user ("What the
-  definitions say", state of batch 88) belongs to another account and cannot be reached from here;
-  it needs no change, because no definition behind a main theorem has changed since (compared on 27
-  December).
+- **Running**: nothing in Lean. Batch 132 (several robots) is in the library; its passage in the
+  paper draft, the generated files (browser, map) and the short document on the rule within limits
+  come next.
+- **Next, in this order.** (1) After batch 132: the passage on several robots in the paper draft and
+  the short document on the rule within limits (`drafts/assist-rule/`), the generated files. Then
+  the example with three levels (`notes/example-ramp.md`), whose two robots so far follow the rule
+  on long-term power only: with limits on harm and on the overseer, once with a right forecast of
+  each other, once with an arrangement. (2) Batch 133: **population ethics**. A second session wrote
+  `notes/population-axioms.md` on 28 December after a question of the user (are all relevant axioms
+  of the literature here, and do they help with the question who counts when people are born or
+  die?); its message at the top of this file was read and removed on 28 December, 10:25 UTC. Not yet
+  in Lean: three conflicts that hold for every ranking with `Births.RankEqual` (Section 3 there),
+  six conditions with their verdicts (Section 4), two families with one number each and a range of
+  levels (Section 5), three rules over time (Section 6). The user has not ordered it; it is taken up
+  under rulings 112 and 124. (3) Perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln
+  2`, which does not fall with the rate. (4) Open points of the notes: `notes/weighted-metric.md`
+  Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10; further marks "by
+  hand" in Lean headers and in the notes on power (`notes/power-axiomatics.md`,
+  `notes/phase-b-*.md`). When this list is done, the session looks for the next useful work itself
+  (ruling 124). After each two or three batches the generated files (`tools/browser/build.py`,
+  `tools/map/map.py`). The private reference page for the user ("What the definitions say", state of
+  batch 88) belongs to another account and cannot be reached from here; it needs no change, because
+  no definition behind a main theorem has changed since (compared on 27 December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -105,7 +75,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 131 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 132 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -899,6 +869,22 @@ step, is in `HISTORY.md`.
   done: whether the behaviours picked on ever finer grids tend to the one on the continuum; the
   readings by risk and by negligence; an error bound for a given grid; the note's rule whose value
   counts the present stay. Text: `notes/proposed-rule.md`, end of Section 8.
+- **Merge batch 132 (28 December, GATE-OK at 11:37 UTC): several robots that act at the same time,
+  each of which assists within limits** (eight new files in `Trial/Rules/`;
+  `notes/proposed-rule.md`, new Section 9.7). `TeamRule.lean`: soft rules for several robots,
+  existence for any number of them, exactly one behaviour in turns. `TeamHarm.lean`: three ways to
+  count a contribution to harm (by a right forecast of the others, if they help, by an arrangement)
+  and what each gives. `TeamExcuse.lean`: harm that no single robot can change excuses everyone
+  under the first way. `TeamExamples.lean`: a door, two of three, a ramp, a corridor; the first two
+  ways fail somewhere, also both together. `HierTeam.lean`, `HierTeamPlay.lean`: the rule on a
+  hierarchy (`Team.exists_obeys`, `.own_picked`) and whole plays: for long-term power and the
+  overseer one robot that vouches for each choice is enough (`.play_power`, `.play_steer`); for harm
+  also in turns, or if one robot can keep the least chance alone (`.play_harm_turns`,
+  `.play_harm_guard`). `HierTeamArranged.lean`: with an arrangement of who does what, all limits
+  hold at once for any number of robots, whatever each expects of the others, and exactly one
+  behaviour fits (`.careful_le`, `.careful_exactly_one`, `.harm_le_charges`, `.exists_arrangement`).
+  `HierTeamTurns.lean`: in turns the rule is that for one robot, and all three ways to count agree.
+  Rules for the docstrings: private `drafts/merge-tools/filldoc-rules-132.py`.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

@@ -1389,6 +1389,104 @@ that may hold choose alike (`draw_twice`, `draw_twice_iff` **[Lean]**;
 type. A drawn type is helped as if it was sure, now and later; the lots of Section 9.3 count what
 really follows.
 
+### 9.7 Several robots
+
+Files: `Trial/Rules/Team*.lean`, `Trial/Rules/HierTeam*.lean`, **[Lean]**.
+
+Now several robots act at the same time in one hierarchy of models. Each has its own principal,
+overseer, harmful outcomes and strengths (`Team`). The score of a robot is the one of Section 2.
+What it expects from an action depends on what the other robots do in the same moment, so each part
+is a mean over that: a forecast of the other robots, which is right if the behaviour fits, just as
+for people (ruling 17). `L(s)` and `M(s)` are those of what all robots do together.
+
+**Some behaviour fits, and in turns exactly one.** For any number of robots there is a behaviour in
+which each follows its own rule (`Team.exists_obeys`). If in each situation only one robot has a
+choice, the rule is the one for a single robot, applied to the robot whose turn it is
+(`Team.obeys_turns`), and exactly one behaviour fits, or exactly one has in each situation the
+greatest `L(s)` and then the least `M(s)` (`Team.obeys_exactly_one`, `Team.own_picked`). If several
+choose at the same time, several behaviours can fit (the corridor below).
+
+**Long-term power and the overseer: one robot can vouch for a choice.** A robot *vouches* for a
+choice if it follows its rule there and, given what the others do now, has an action that breaks no
+limit (`Team.Vouches`). Let `C_i = α_i U_i + ln n_i` be its budget, as in Section 6. If for each
+choice some robot vouches, the long-term power falls over the play on average by at most the sum of
+their `C_i/b_L` (`Team.play_power`), and what the overseer cannot prevent rises by at most the sum
+of their `C_i/b_S`, if they have the same overseer and it does not rise by itself where people act
+(`Team.play_steer`). The other robots can do what
+they like. The reason is that, averaged over its own choice, what a robot expects is the mean over
+what all robots do together, the same number for every robot (`sum_meanIf`).
+
+**Harm: how is a contribution counted?** Let `V(a)` be the chance of harm after the joint action
+`a`. Three ways, which are all the same if the others have no choice (`charges_single`):
+
+* *by the forecast* (`chargeGiven`): how much more likely is harm by my action than by my best one,
+  given what the others do?
+* *with help* (`chargeHelped`): how much more likely is it than at best, if the others do their best
+  against it after my action?
+* *by an arrangement* (`chargeArranged`): the robots have agreed on a joint action `c`. How much can
+  my action, in place of my part in `c`, raise the chance of harm, whatever the others do?
+
+Four examples with one choice each. Every robot can act or not, its score for acting is higher by
+`u`, and its contribution to harm is weighed with `b` (`Trial/Rules/TeamExamples.lean`).
+
+| harm happens if | by the forecast | with help | by an arrangement |
+|---|---|---|---|
+| **a door**: at least one of two robots stands in it | can fail: up to `b = e^(u−1)` both stand there in some behaviour that fits, each with a chance of at least `1 − 1/b` | harm at most `2(u + ln 2)/b` | nobody stands there: harm at most `2(u + ln 2)/b` |
+| **two of three** robots block a corridor | can fail in the same way, up to `b = e^(u−1)/2` | fails: nobody is ever charged | nobody stands there: harm at most `3(u + ln 2)/b` |
+| **a ramp**: both of two robots drive on it | harm at most `(u + ln 2)/b` | fails: each drives with the chance `e^u/(e^u + 1)`, for every `b` | one may drive: harm at most `2(u + ln 2)/b` |
+| **a corridor**: two robots take the same side | can fail: both choose evenly, harm 1/2, for every `b` | fails: nobody is ever charged | one left, one right: harm at most `2(ln 2)/b` |
+
+With both of the first two ways at once, two of three and the corridor still fail
+(`twoOfThree_excused`, `corridor_excused`). "Can fail" means that some behaviour that fits is bad,
+not that each one is. For the door with `u = 4` and `b = 20` there are three in which both robots do
+the same; the door is blocked with the chance 0.000, 0.995 or 0.999 **[numerically]**.
+
+*Why the forecast excuses.* Suppose that after the joint action `e` no single robot can change the
+harm. A robot that expects the others to do their part in `e` is charged nothing for its own part.
+So all of them do the harm, each with a right forecast and none above its limit
+(`excused_of_strength`). In general the chance of harm has three parts for each robot: the least
+one, its own mean charge, and what it could not change alone (`mean_eq_charge_add_others`). Over a
+play the bound of Section 6 holds with the last part added (`Team.play_harm`). It is 0 if the robots
+take turns, and then the budgets of all robots add up, each times its number of turns
+(`Team.play_harm_turns`). It is also 0 for a robot that can always keep the least chance of harm
+alone; then this one robot is enough (`Team.play_harm_guard`). With help the budgets of all robots
+add up if the rise by each joint action is at most the sum of the single charges
+(`Team.play_harm_joined`), as at the door.
+
+**An arrangement makes all limits hold at once** (`Trial/Rules/HierTeamArranged.lean`). The robots
+arrange beforehand what each does in each situation if nothing speaks against it. They need not do
+it; it only says what counts as a deviation. The *protected numbers* are the chance of each harmful
+outcome, `−L`, and the `M` of each overseer, all as if everyone kept to the arrangement. The
+arrangement has to keep them: if all do their part, no such number gets worse on average
+(`Team.Keeps`). A robot is charged for a deviation by the most that this can make the number worse,
+whatever the others do. Then:
+
+* *Nothing gets worse without a charge.* For every behaviour, over a whole play a protected number
+  gets worse on average by at most the sum of the mean charges of all robots
+  (`Team.rise_le_charges`, `Team.harm_le_charges`). Compare the axiom (NRV), no responsibility
+  voids, of `Responsibility/`.
+* *All limits hold.* If each robot chooses softly by what it likes minus its weighted charges, each
+  protected number gets worse over `k` choices on average by at most `k ∑_i (U_i + ln n_i)/b_i`
+  (`Team.careful_le`). Here `U_i` is what robot `i` can gain at most, by its own lights, if it does
+  not do its part. The same `U_i` serves for all numbers.
+* *No forecast is needed.* What a robot likes can rest on a wrong forecast of the others, or on
+  none.
+* *Exactly one behaviour fits*, although all choose at the same time, if what the robots like reads
+  only later choices (`Team.careful_exactly_one`).
+* *For harm there is always an arrangement*, one with the least chance of harm that the robots can
+  reach together (`Team.exists_arrangement`, `Team.keeps_harmChance`). For power and the overseer it
+  is an assumption, as "some action breaks no limit" is for one robot.
+
+**The price.** The charge looks at the worst that the others can do. A robot that was not arranged
+to drive on the ramp hardly ever drives, also if the ramp is free, and one that was arranged to
+drive does so as if there were no limit (`ramp_arranged`). So an arrangement also decides who may do
+what, and that is a question of its own. The bounds also need a common model: `V` is the same for
+all robots.
+
+**[open]** How far the bounds without an arrangement hold if a robot's forecast of the others is
+only roughly right; when exactly one behaviour fits although several choose at the same time and
+there is no arrangement; robots with different models; the same on a continuum of states.
+
 ## 10. Open points, and the definitions that carry meaning
 
 * The versions of `r`, `m` and `ρ` stand side by side and the strengths are parameters: nothing is
@@ -1408,6 +1506,8 @@ really follows.
   waypoints, and its chance also counts the discount of the present move. The other quantities have
   the same form; assistance differs by the factor of one round's discount
   (`HierProposal.assist_unit` **[Lean]**; `Trial/Rules/RemarksRounds.lean`).
+* **[open]** Several robots: roughly right forecasts of each other, different models, a continuum
+  (end of Section 9.7).
 * The belief is a function of the state. That it follows Bayes' rule is not demanded in Lean, except
   in the plays of Section 9.6.
 * Definitions that carry meaning (`notes/readings.md`, Section 5, says of the main ones what each
@@ -1447,6 +1547,8 @@ really follows.
   robot can promise where people do not see its lots (`OpenHier.hiddenLeast`, `.lotRise`), the rule
   on a continuum of states (`WideRule`, `.Follows`, `.FollowsOn`, `WideProposal`, `.Harm`,
   `.Limits`, `.IsNumbers`, `.Obeys`, `.ObeysOn`, `.KeptBy`, `WideOpen.Law`; with the own levels
-  `WideOwn`, `.FollowsOwn`, `.PicksOwn`, `WideProposal.ObeysOwn`, `.PickedOwn`), and an uncertain
+  `WideOwn`, `.FollowsOwn`, `.PicksOwn`, `WideProposal.ObeysOwn`, `.PickedOwn`), an uncertain
   principal (`Wishes.meanRule`, `.drawRule`, `Quest`, `Quest.meanWay`, `.drawStep`) with the axioms
-  on it (`Wishes.SureWish`, `.HintFree`, `.JoinsAlike`).
+  on it (`Wishes.SureWish`, `.HintFree`, `.JoinsAlike`), and several robots (`TeamRule`, `Team`,
+  `Team.Vouches`, `chargeGiven`, `chargeHelped`, `chargeArranged`, `Team.Keeps`, `.chargeFor`,
+  `.Careful`).

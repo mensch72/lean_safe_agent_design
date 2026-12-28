@@ -848,6 +848,10 @@ Trial/Rules/HierPlus	version		in rounds: ProposalPlus and Overseers
 Trial/Rules/HierPrincipals	version		in rounds: PrincipalsRule
 Trial/Rules/HierPromise	version		in rounds: Promise and PromiseBest
 Trial/Rules/HierSum	version		in rounds: `Proposal.harmChance_eq_sum`
+Trial/Rules/HierTeam	version		the rule that assists within limits, for several robots on a hierarchy: some behaviour follows it, and exactly one if they take turns
+Trial/Rules/HierTeamArranged	version		several robots with an arrangement: all limits hold at once, whatever each robot expects of the others
+Trial/Rules/HierTeamPlay	version		what several robots that assist within limits can lose over a whole play
+Trial/Rules/HierTeamTurns	link		if the robots take turns, the rule for several robots is the rule for one robot; all three ways to count harm agree
 Trial/Rules/Ledger	version		help for several persons with a record: shares of the mean of the lot in every play, without a lot
 Trial/Rules/LedgerAhead	version		a record over whole plays whose choices change what comes later; Ledger has rows of choices
 Trial/Rules/LedgerAheadLimits	verdicts		when a share of the whole play can be promised: neither condition can be left out
@@ -963,6 +967,10 @@ Trial/Rules/SeveralPlay	version		what the rule with several constraints guarante
 Trial/Rules/SeveralPriority	needed		strict priority, continuity and an effect of the second constraint exclude each other
 Trial/Rules/SeveralRepeat	needed		the condition in SeveralPlay for protection for ever cannot simply be dropped
 Trial/Rules/Solo	tools		used by DamageExample
+Trial/Rules/TeamExamples	example		a door, two of three, a ramp, a corridor: where each way to count the contribution to harm fails
+Trial/Rules/TeamExcuse	verdicts		harm that no single robot can change excuses every robot, if each contribution is counted by a right forecast of the others
+Trial/Rules/TeamHarm	tools		three ways to count the contribution to harm of robots that choose at the same time, and what each gives; for HierTeam
+Trial/Rules/TeamRule	tools		soft rules for several robots that choose at the same time: solutions exist, and one is picked in turns; for HierTeam
 Trial/Rules/VersionsBestChance	version		the principal's best chance over all strategies, beside the forecast
 Trial/Rules/VersionsBestChanceExample	example		where the forecast falls with a further option, and where it exceeds the best chance
 Trial/Rules/VersionsCopies	version		a copy of an action takes nothing from the others; what this excludes

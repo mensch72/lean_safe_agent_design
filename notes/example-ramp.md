@@ -138,6 +138,10 @@ with which probability will the other robot be on the ramp?
   robot's goes to the bound. So without a word to each other they will block the ramp now and then,
   however good their models and however decided they are. Robots that decide together stop doing it.
 
+These robots only follow the metric. Several robots that also limit their contribution to harm are
+in `notes/proposed-rule.md`, Section 9.7. There, too, a word beforehand helps: if they have arranged
+who waits where, all their limits hold at once, whatever each of them expects of the other.
+
 ## 7. Where it is in Lean
 
 Files `Trial/Power/RampModel.lean` (the story and the three models), `RampCount.lean` (counts and

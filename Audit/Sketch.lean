@@ -790,6 +790,10 @@ import Trial.Rules.HierPlus
 import Trial.Rules.HierPrincipals
 import Trial.Rules.HierPromise
 import Trial.Rules.HierSum
+import Trial.Rules.HierTeam
+import Trial.Rules.HierTeamArranged
+import Trial.Rules.HierTeamPlay
+import Trial.Rules.HierTeamTurns
 import Trial.Rules.Ledger
 import Trial.Rules.LedgerAhead
 import Trial.Rules.LedgerAheadLimits
@@ -905,6 +909,10 @@ import Trial.Rules.SeveralPlay
 import Trial.Rules.SeveralPriority
 import Trial.Rules.SeveralRepeat
 import Trial.Rules.Solo
+import Trial.Rules.TeamExamples
+import Trial.Rules.TeamExcuse
+import Trial.Rules.TeamHarm
+import Trial.Rules.TeamRule
 import Trial.Rules.VersionsBestChance
 import Trial.Rules.VersionsBestChanceExample
 import Trial.Rules.VersionsCopies
