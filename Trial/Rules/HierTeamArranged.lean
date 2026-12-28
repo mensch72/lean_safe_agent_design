@@ -34,6 +34,8 @@ number does not get worse on average.
 *The price.* The charge looks at the worst that the others can do. A robot is charged for a
 deviation that does no harm if the others do their part (`ramp_arranged` in
 `Trial/Rules/TeamExamples.lean`), so an arrangement also decides who may do what.
+
+Here all robots have the same model. Robots with different models: `Trial/Rules/RoughTeam.lean`.
 -/
 
 namespace SafeAgents

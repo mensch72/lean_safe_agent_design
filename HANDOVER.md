@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 13:19 UTC)
+## Resume here (28 December 2026, 14:04 UTC)
 
-- **State.** `main` is at merge batch 134 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 135 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,22 +16,21 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: nothing in Lean. Batch 134 (the example with three levels, with limits) is on `main`,
-  in the generated files, in the paper draft (end of Section 14.7, claims X157 to X160) and in the
-  short document on the rule within limits. Batch 135 is being prepared: what the limits promise if
-  the robot's model, or its forecast of other robots, is only roughly right.
-- **Next, in this order.** (1) Batch 135: what the rule within limits promises if the robot's model,
-  or its forecast of other robots, is only roughly right. (2) What `notes/population-axioms.md`,
-  Section 8 lists as missing, above all what a robot does about births and deaths under the two new
-  rules of `BirthsTimeViews.lean`, as batch 122 has it for the other three. (3) Perhaps the bound of
-  batch 124 without its second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. (4) Open
-  points of the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
-  `notes/proposed-rule.md` Section 10; further marks "by hand" in Lean headers and in the notes on
-  power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session
-  looks for the next useful work itself (ruling 124). After each two or three batches the generated
-  files. The private reference page for the user ("What the definitions say", state of batch 88)
-  belongs to another account and cannot be reached from here; it needs no change, because no
-  definition behind a main theorem has changed since (compared on 27 December).
+- **Running**: nothing in Lean. Batch 135 (the limits of a robot whose model is only roughly right)
+  is on `main`; still to do for it: the passage in the paper draft (Section 14; open item 7 of
+  Section 15), the generated files and the short document on the rule within limits.
+- **Next, in this order.** (1) Paper passage, generated files and short document for batch 135. (2)
+  What `notes/population-axioms.md`, Section 8 lists as missing, above all what a robot does about
+  births and deaths under the two new rules of `BirthsTimeViews.lean`, as batch 122 has it for the
+  other three. (3) Perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln 2`, which
+  does not fall with the rate. (4) Open points of the notes: `notes/weighted-metric.md` Section 8,
+  `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10; further marks "by hand" in
+  Lean headers and in the notes on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When
+  this list is done, the session looks for the next useful work itself (ruling 124). After each two
+  or three batches the generated files. The private reference page for the user ("What the
+  definitions say", state of batch 88) belongs to another account and cannot be reached from here;
+  it needs no change, because no definition behind a main theorem has changed since (compared on 27
+  December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -68,7 +67,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 134 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 135 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -908,6 +907,25 @@ step, is in `HISTORY.md`.
   and on harm hold at once, each of them being enough near the ramp (`only_waits`, `near_limits`).
   In a model without the crossing all three together hold nobody back (`blind_limits`). Numbers for
   12 m: `corner_waits`. Rules for the docstrings: private `drafts/merge-tools/filldoc-rules-134.py`.
+- **Merge batch 135 (28 December, GATE-OK at 14:03 UTC): what a robot's limits promise if its model
+  is only roughly right.** Four files in `Trial/Rules/`; note: `notes/proposed-rule.md`, Section
+  9.8. *World* (`RoughWorld.lean`): what really happens may depend on the whole past; the model
+  misplaces at most the chance `δ` in each step (`World.Near`), or no chance in the world is more
+  than `2^e` times the one in the model (`World.Upto`). *One robot* (`RoughLimits.lean`): over `n`
+  steps each bound gets the extra term `1 − (1 − δ)^n` times the range (`KeepsLimits.harm_world`,
+  `.power_world`, `.steer_world`); with factors the bound on harm is multiplied by `2^(n e)` and
+  long-term power loses `n e/η` more (`.harm_world_upto`, `.power_world_upto`); nobody else, also
+  not with full knowledge, does less harm by more than `k C/b + 2 (1 − (1 − δ)^n)`
+  (`.harm_against`); no error at all for a robot that prepares for the worst of several models of
+  which one is right in each step (`.harm_worst_world`). *Several robots* (`RoughTeam.lean`): a
+  wrong forecast of each other is a wrong model, the errors add up (`Team.close_of_forecasts`,
+  `.harm_forecast`); with different models and an arrangement exactly one behaviour fits
+  (`.carefulBy_exactly_one`), with common tables of risks the errors grow with the number of steps
+  (`.harm_tables`), with own tables only the bound has its square (`.harm_own_tables`). *Example*
+  (`RoughTables.lean`, namespace `Pile`): two robots stack crates; with own tables only the harm
+  comes almost surely, however small the errors and however strong the limits are
+  (`own_tables_fail`), with both tables it does not (`common_tables_help`); the term `1 − (1 − δ)^n`
+  is attained (`error_attained`).
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

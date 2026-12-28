@@ -288,9 +288,10 @@ below its present value with a chance of at most `e^(−t)` (`Proposal.Held.powe
 
 **Where this is weak.** The bounds grow with the number of choices, and they are small only if the
 strengths are large against `k·C`. The first ones hold for averages only. They speak about the
-robot's model and belief: if these are wrong, they say nothing on what will happen. Only the bound
-for reading 3 holds for every behaviour of the humans within the list, and it still takes the
-robot's word for what follows from the actions. And an action that keeps everything need not exist.
+robot's model and belief. If the model is only roughly right, an error is added that grows with the
+number of steps (Section 9.8). Only the bound for reading 3 holds for every behaviour of the humans
+within the list, and it still takes the robot's word for what follows from the actions. And an
+action that keeps everything need not exist.
 Some action leaves `M` at its least level, and some action has `ρ = 0` (`Proposal.each_alone`
 **[Lean]**), but it need not be the same one. In the example below no action keeps everything after
 the salad; and with the own levels none does at the last step if the microphone is on, since at the
@@ -1481,16 +1482,92 @@ whatever the others do. Then:
 to drive on the ramp hardly ever drives, also if the ramp is free, and one that was arranged to
 drive does so as if there were no limit (`ramp_arranged`). So an arrangement also decides who may do
 what, and that is a question of its own. The bounds also need a common model: `V` is the same for
-all robots.
+all robots (Section 9.8 has robots with different models).
 
 **The ramp as a whole story**, with three levels of which one is a continuum, two persons and two
 robots, is in `notes/example-ramp.md`, Section 7. There the three ways to count harm give three
 behaviours in numbers, and with an arrangement the limits on power, on the overseer's control and on
 harm hold at once.
 
-**[open]** How far the bounds without an arrangement hold if a robot's forecast of the others is
-only roughly right; when exactly one behaviour fits although several choose at the same time and
-there is no arrangement; robots with different models; the same on a continuum of states.
+**[open]** When exactly one behaviour fits although several choose at the same time and there is no
+arrangement; the same on a continuum of states.
+
+### 9.8 If the model is only roughly right
+
+The bounds of the sections before are means in the robot's own model. This section says what is left
+of them in the world, if the model describes the world only roughly. What the world does next may
+depend on the whole past. All statements are **[Lean]** (`Trial/Rules/RoughWorld.lean`,
+`RoughLimits.lean`, `RoughTeam.lean`, `RoughTables.lean`) and hold on a hierarchy of models. Let `n`
+be the number of steps that can follow, `k` the number of choices among them, and `C` the budget of
+one choice as in Section 6.
+
+**Two ways to measure the error.** *Misplaced chance `δ`*: in each step every event has in the world
+a chance that differs by at most `δ` from the one in the model (`World.Near`). *A factor `2^e`*: in
+each step no event has in the world more than `2^e` times the chance that it has in the model
+(`World.Upto`). The second one is the stronger demand: nothing may happen that the model takes to be
+impossible.
+
+**One robot.** `V(s)` is the least chance of the harm by the model.
+
+| limit on | at most the chance `δ` misplaced in each step | right up to the factor `2^e` in each step |
+|---|---|---|
+| the harm | `P(harm) ≤ V(s) + k·C/b_R + (1 − (1 − δ)^n)` (`KeepsLimits.harm_world`) | `P(harm) ≤ 2^(n·e)·(V(s) + k·C/b_R)` (`KeepsLimits.harm_world_upto`) |
+| long-term power | `L` falls on average by at most `k·C/b_L + R·(1 − (1 − δ)^n)`, if its values lie in an interval of length `R` (`KeepsLimits.power_world`) | `L` falls on average by at most `k·C/b_L + n·e/η` (`KeepsLimits.power_world_upto`) |
+| what the overseer can no longer prevent | `M` rises on average by at most `k·C/b_S + m·ε^(−κ)·(1 − (1 − δ)^n)`, for `m` outcomes and the floor `ε` of the chances (`KeepsLimits.steer_world`) | |
+
+* *The extra term cannot be improved* (`Pile.error_attained`). In the model nothing happens, in the
+  world the harm comes with the chance `δ` in each step. Then its chance is `1 − (1 − δ)^n`,
+  whatever the robot does. This is at most `n·δ`.
+* *With factors small bounds stay small.* For a rare harm it matters that the model is right up to a
+  factor. If a chance of 0.01 may be misplaced in each step, the bound says little on a harm whose
+  chance is 0.001.
+* *Nobody else does much better* (`KeepsLimits.harm_against`). Any other conduct, also one that
+  knows the world and all that has happened, leaves a chance of harm that is lower by at most
+  `k·C/b_R + 2·(1 − (1 − δ)^n)`.
+* *Several candidate models* (`KeepsLimits.harm_worst_world`, `nearWorst_of_models`). Let the robot
+  charge itself for the worst of several models: reading 3, with these models in the place of what
+  people may do. If in each step one of them is right, not always the same one, the bound
+  `W(s) + k·C/b_R` holds in the world without any extra term.
+* *Whose long-term power?* `L` itself depends on the model. If the world is a hierarchy with the
+  same situations whose numbers are right up to factors as in `notes/weighted-metric.md`, Section
+  7.4, the limit also holds for the long-term power that this right hierarchy measures, with a
+  further error for the level itself at the start and at the end (`KeepsLimits.power_true`; for harm
+  `KeepsLimits.harm_true`).
+
+**Robots that expect wrong things of each other.** For the limits a wrong forecast is a wrong model.
+If robot `i` chooses otherwise than expected with at most the chance `d_i` in each step, and the
+common model misplaces at most `δ`, the bounds of Section 9.7 without an arrangement hold in the
+world with the extra terms above, but `δ + ∑_i d_i` in the place of `δ`
+(`Team.close_of_forecasts`, `Team.harm_forecast`, `.power_forecast`, `.steer_forecast`). With an
+arrangement no forecast is needed (Section 9.7).
+
+**Robots with different models.** Let there be an arrangement, and let each robot charge itself for
+a deviation by its own model `M_i`. A *table of risks* says for each situation how likely the harm
+is if from there on all keep to the arrangement. Each model gives such a table. Exactly one
+behaviour fits, whichever tables the robots respect (`Team.carefulBy_exactly_one`). Let `M_i`
+misplace at most the chance `d_i` in each step.
+
+* *If all respect the tables of all*, the errors grow in proportion to the number of steps: for
+  each table `j` the chance of the harm is at most the risk in this table plus
+  `k·∑_i (U_i + ln n_i)/b_ij + n·(2·∑_i d_i + d_j)` (`Team.harm_tables`).
+* *If each respects its own table only*, the bound has the error
+  `n·(n + 1)·∑_i (d_i + d_j) + n·d_j` (`Team.harm_own_tables`).
+* *The square is not a weakness of the proof* (`Pile.own_tables_fail`). Two robots stack crates, one
+  after the other. With `j` crates the pile falls in a round with the chance `1 − e^(−ε·j)`. Nobody
+  is supposed to add a crate. The robot at turn takes the pile to be one crate higher than it is,
+  and as high as it would be with another crate. By its own table another crate costs nothing, so it
+  adds one with the chance `e^u/(e^u + 1)` if this is worth `u` to it, however strong its limit is.
+  For every `D > 0` and every `h < 1` there are a number of rounds and an `ε` such that no model
+  misplaces more than the chance `D` in all rounds together, no robot sees a risk of more than `D`,
+  and the pile falls with at least the chance `h`. With 100 rounds, `ε = 0.001` and `e^u = 4` each
+  robot sees a risk below 0.1, and the pile falls with the chance 0.98 [by computation from
+  `Pile.harm_formula`].
+* *With both tables* the same robots let the pile fall at most with the chance `6·D`, plus the
+  budgets divided by the strengths (`Pile.common_tables_help`).
+
+**[open]** Better bounds for errors that do not all go in the same direction; tables of all robots
+for long-term power and for the overseer (`Team.carefulBy_le` is general, `Team.harm_tables` is for
+the chance of an outcome); the same on a continuum of states.
 
 ## 10. Open points, and the definitions that carry meaning
 
@@ -1511,8 +1588,9 @@ there is no arrangement; robots with different models; the same on a continuum o
   waypoints, and its chance also counts the discount of the present move. The other quantities have
   the same form; assistance differs by the factor of one round's discount
   (`HierProposal.assist_unit` **[Lean]**; `Trial/Rules/RemarksRounds.lean`).
-* **[open]** Several robots: roughly right forecasts of each other, different models, a continuum
-  (end of Section 9.7).
+* **[open]** Several robots: a continuum, and when exactly one behaviour fits without an arrangement
+  (end of Section 9.7). Models that are only roughly right: errors that do not all go in the same
+  direction (end of Section 9.8).
 * The belief is a function of the state. That it follows Bayes' rule is not demanded in Lean, except
   in the plays of Section 9.6.
 * Definitions that carry meaning (`notes/readings.md`, Section 5, says of the main ones what each
@@ -1556,4 +1634,5 @@ there is no arrangement; robots with different models; the same on a continuum o
   principal (`Wishes.meanRule`, `.drawRule`, `Quest`, `Quest.meanWay`, `.drawStep`) with the axioms
   on it (`Wishes.SureWish`, `.HintFree`, `.JoinsAlike`), and several robots (`TeamRule`, `Team`,
   `Team.Vouches`, `chargeGiven`, `chargeHelped`, `chargeArranged`, `Team.Keeps`, `.chargeFor`,
-  `.Careful`).
+  `.Careful`), and what "roughly right" means for a model (`World`, `.Near`, `.Upto`, `.NearWorst`,
+  `OpenHier.endIn`, `.Close`, `.CloseUpto`, `Team.riskBy`, `.chargeBy`, `.CarefulBy`).
