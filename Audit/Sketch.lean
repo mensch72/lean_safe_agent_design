@@ -495,6 +495,7 @@ import Trial.Power.CountSMFirst
 import Trial.Power.CountSMReadings
 import Trial.Power.CountSMUnique
 import Trial.Power.Data
+import Trial.Power.DecisionAhead
 import Trial.Power.DecisionFormsClosed
 import Trial.Power.DecisionNamesForms
 import Trial.Power.DecisionVerdictsTwo
@@ -543,6 +544,7 @@ import Trial.Power.PolicyModelTree1
 import Trial.Power.PolicyModelTree1Change
 import Trial.Power.PolicyModelTree1Commit
 import Trial.Power.PolicyModelVolume
+import Trial.Power.RampAhead
 import Trial.Power.RampCount
 import Trial.Power.RampLimits
 import Trial.Power.RampModel

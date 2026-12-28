@@ -1495,6 +1495,63 @@ car and can start the next trip. Let `q = p₀^(ζ−1) G^ζ`, and let `A` be th
   for each landing that is left (`visits_error`). The part `K′ δ` stems from the car, which stands
   at the point of a cell on the grid and stays there during the walk.
 
+### 7.6 How strongly the robot chooses if much lies ahead in any case
+
+*Batch 148, 28 December 2026.* The soft rule of the published note is `π(a) ∝ (E_a V_L)^(−β/η)`. It
+reads *ratios* of the numbers `E_a V_L`. This makes it independent of the unit in which power is
+counted. But it has a price that shows as soon as plays are long.
+
+Let an action matter only for today. Then `E_a V_L = c_a + W`. Here `c_a` is the lack of power that
+comes from today, and `W` is the discounted lack that lies ahead in any case. The ratio of two
+chances is `((c_b + W)/(c_a + W))^(β/η)`. The larger `W`, the closer it is to 1.
+
+* **All chances are nearly equal.** If the numbers of all `n` actions lie between `W` and `W + s`,
+  every chance is within a factor `e^(±β s/(η W))` of `1/n` (`softRule_near`, for decision rules
+  `powerLaw_near` **[Lean]**). For `W → ∞` the robot chooses at random (`powerLaw_ahead`).
+* *A long life* [by hand]. Let the lack be the same on every day, and let the discount rate be one
+  in `T` days. Then today makes up the part `1/T` of the number. An action that doubles today's lack
+  raises the number by the factor `1 + 1/T`. With `β/η = 10` and a rate of one in ten years, this
+  action is only 0.3 percent less likely than the better one.
+* *A play that ends.* Power counts what one can still do, so the lack is largest at the end. At the
+  ramp of `notes/example-ramp.md` each further morning multiplies by at least 13 what a person can
+  do. This is stronger than the discount, so the last mornings make up nearly the whole number. With
+  six or more mornings to come, each of the four joint actions of the two robots has a chance
+  between 0.24 and 0.26, also the one that blocks the ramp (`Ramp.Street.corner_careless`
+  **[Lean]**). For one morning alone that chance is 0.066. In general, for a street with `S` errands
+  and mornings of the length `D`, all four chances tend to 1/4 with the number of mornings if
+  `S^(−η/ζ) < e^(−ω_r D)` (`.careless`, `.careless_in_the_end`).
+
+So the metric may say which action is better, and a robot with a fixed `β` still takes the worse one
+almost as often. This holds for whatever matters only for a short time, however much it matters
+then.
+
+**Which rules do not have this problem?** Not one that reads only the numbers `c_a`. Let a soft rule
+have Luce's axiom. If neither a common factor (another unit) nor a common summand (what lies ahead
+in any case) changes it, it gives all actions the same chance (`uniformForm_iff`; list of the axioms
+in `notes/phase-b-decision-rules.md`). The versions side by side:
+
+| rule | another unit | what lies ahead in any case |
+|---|---|---|
+| `π(a) ∝ c_a^(−β)`, the published note | no influence | weakens the choice |
+| `π(a) ∝ e^(−β c_a)` | changes the choice: careless where people have much power | no influence |
+| the least number, surely (`β → ∞`) | no influence | no influence |
+| `π(a) ∝ e^(−β c_a/u)`, with the present lack `u` | no influence | no influence |
+
+The last rule reads one more number: a lack `u` that stands for the present, for example the lack of
+power right before the choice, if it went on. **It is the only soft rule with both properties**: for
+at least three actions, the axioms (D2), (D3), (D4), (D5′), (D6) for each `u`, together with "a
+common factor of all costs and of `u` changes nothing", hold exactly for `e^(−β c_a/u)` with some
+`β ≥ 0` (`presentForm_iff` **[Lean]**, `Trial/Power/DecisionAhead.lean`). At the ramp, with 10 in
+the place of `β/η`, it blocks the ramp with a chance between 0.010 and 0.015, for any number of
+mornings [computed].
+
+Two remarks. The lack before the choice depends on what the robot itself will do now; with it as `u`
+the rule is an equation for the behaviour, like the rules with a reference in
+`notes/constrained-rules.md`. How many solutions it has is not studied. And limits do not all escape
+the effect. A limit on the chance of a harm keeps its strength in a long play, since a chance is not
+added up with anything later. A limit on the loss of long-term power is in units of `L`, and it
+weakens like the soft rule (`notes/proposed-rule.md`).
+
 ## 8. What is open
 
 * Infinitely many players. For landings that fill a continuum there is the metric, its limit theorem

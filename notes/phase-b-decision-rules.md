@@ -157,3 +157,17 @@ Three points that were open here are settled:
 - Without (D3), the axioms (D4), (D5) and (D6) leave the power laws with `β` in `[0, ∞]`, where
   `β = ∞` is the least cost with uniform ties (`powerForm_closed_iff_three`).
 - This is the limit of the power laws for `β → ∞` at every menu (`tendsto_powerLaw_leastRule`).
+
+## 7. A rule that also reads the present lack
+
+*Added on 28 December 2026 (batch 148, `Trial/Power/DecisionAhead.lean`).* By (T4), no soft rule on
+costs has both (D5) and (D5′), except the uniform one. For the power law this means: a common later
+cost `W` weakens the choice. If all costs lie between `W` and `W + s`, every probability is within a
+factor `e^(±β s/W)` of `1/n` (`powerLaw_near` **[Lean]**), and for `W → ∞` it tends to `1/n`
+(`powerLaw_ahead` **[Lean]**).
+
+Let a rule read one more number `u > 0`, a cost that stands for the present. For each `u` it is a
+rule on costs. Let (D5) be read as "a common factor of all costs *and of* `u` changes nothing"
+(`AxiomD5Present`). For at least three actions, this together with (D2), (D3), (D4), (D5′) and (D6)
+for each `u` holds exactly for `π(a) ∝ e^(−β c(a)/u)`, `β ≥ 0` (`presentRule`, `presentForm_iff`
+**[Lean]**). What this means for the metric is in `notes/weighted-metric.md`, Section 7.6.

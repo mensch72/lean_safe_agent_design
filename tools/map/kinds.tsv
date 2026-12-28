@@ -553,6 +553,7 @@ Trial/Power/CountSMFirst	version		gives the two functions of the wait; CountSMUn
 Trial/Power/CountSMReadings	verdicts
 Trial/Power/CountSMUnique	version
 Trial/Power/Data	tools		Levels/Entity uses its helpers on policies
+Trial/Power/DecisionAhead	version		the power law when most of the cost lies ahead in any case, and a rule in units of the present lack
 Trial/Power/DecisionFormsClosed	version		the characterisations of DecisionFormsCost without positive probabilities
 Trial/Power/DecisionNamesForms	version		the characterisations of decision rules without the axiom on names, which follows
 Trial/Power/DecisionVerdictsTwo	needed		DecisionForms and DecisionFormsCost need at least three actions
@@ -601,6 +602,7 @@ Trial/Power/PolicyModelTree1	needed		a condition of `bindingGainsNothing` (Polic
 Trial/Power/PolicyModelTree1Change	needed		a condition of `bindingGainsNothing_change` cannot be left out
 Trial/Power/PolicyModelTree1Commit	needed
 Trial/Power/PolicyModelVolume	version
+Trial/Power/RampAhead	example		with many mornings to come the soft choice at the ramp becomes a random one
 Trial/Power/RampCount	example		closed forms for the example with three levels (RampModel)
 Trial/Power/RampLimits	example		the two robots with limits: what each way to count the contribution to harm makes them do
 Trial/Power/RampModel	example		two persons, two robots, three levels, the finest one continuous (note example-ramp)

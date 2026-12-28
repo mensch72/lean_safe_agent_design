@@ -272,19 +272,24 @@ says by how much. For very small `ξ` it is the other way round, by a little: fo
 
 *How strongly?* The theorem says which choice is best, but not by how much. It is very little, as
 soon as more mornings follow (level L, in bits; exponents, discount rate and evening as in
-Section 5) [computed, not proved]:
+Section 5; the digits are computed):
 
-| mornings, today included | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| today's best robot against the other one | 0 | 0.0004 | 0.00003 | 0.00002 |
-| against both robots on the ramp | 0.12 | 0.028 | 0.006 | 0.001 |
-| chance that a soft choice with `β = 20` blocks the ramp | 0.066 | 0.188 | 0.236 | 0.247 |
+| mornings, today included | 1 | 2 | 3 | 4 | 7 or more |
+|---|---|---|---|---|---|
+| today's best robot against the other one | 0 | 0.0004 | 0.00003 | 0.00002 | less |
+| against both robots on the ramp | 0.12 | 0.028 | 0.006 | 0.001 | less |
+| chance that a soft choice with `β = 20` blocks the ramp | 0.066 | 0.188 | 0.236 | 0.247 | 0.24 to 0.26 |
+| the same with costs in units of the present lack | 0.015 | 0.010 | 0.013 | 0.010 | 0.010 to 0.014 |
 
-So robots that look ahead over four mornings, and choose softly with a fixed `β`, choose almost at
-random. The ramp is then blocked on nearly every fourth morning. The reason is not the ramp. Power
-counts what one can still do, so the lack is largest at the very end; the last mornings make up
-nearly the whole sum, and today's choice cannot change them. The soft rule of the published note
-compares *ratios* of such sums, and the ratio of two large sums that differ by little is close to 1.
+The last column of the third row is a theorem (`Street.corner_careless`), and so is the limit 1/4,
+for every street on which the lack of power falls faster with each further morning than the discount
+(`Street.careless_in_the_end`). So robots that look ahead over four mornings, and choose softly with
+a fixed `β`, choose almost at random. The reason is not the ramp. Power counts what one can still
+do, so the lack is largest at the very end; the last mornings make up nearly the whole sum, and
+today's choice cannot change them. The soft rule of the published note compares *ratios* of such
+sums, and the ratio of two large sums that differ by little is close to 1. `weighted-metric.md`,
+Section 7.6, has this in general, and other rules side by side. The limits of Section 7 do not have
+this problem, since they are about the chance of a harm.
 
 One number is worse with turns: the bound on what the robots may cost Ada, since now both robots use
 up their allowances. Somebody who wants the same bound as before gives each robot half of it.
@@ -294,8 +299,8 @@ up their allowances. Somebody who wants the same bound as before gives each robo
 Files `Trial/Power/RampModel.lean` (the story and the three models), `RampCount.lean` (counts and
 values in closed form), `RampOrder.lean` (Section 4), `RampRobots.lean` (Section 6),
 `RampNumbers.lean` (Section 5, and the numbers of Section 6), `RampTeam.lean` and `RampLimits.lean`
-(Section 7), `RampYear.lean`, `RampTurns.lean` and `RampTurnsLevel.lean` (Section 8); namespace
-`SafeAgents.Ramp`. The theorems on plays that follow each other are in
+(Section 7), `RampYear.lean`, `RampTurns.lean`, `RampTurnsLevel.lean` and `RampAhead.lean` (Section
+8); namespace `SafeAgents.Ramp`. The theorems on plays that follow each other are in
 `Trial/Rules/HierSeries.lean`.
 
 | statement | theorem |
@@ -325,6 +330,7 @@ values in closed form), `RampOrder.lean` (Section 4), `RampRobots.lean` (Section
 | one morning with more mornings to come; the parcel goes to the person who will have less | `V_placed_on`, `poorer_first` |
 | turns against a fixed arrangement | `turns_same`, `turns_better`, `turns_fit`, `fixed_unfit` |
 | the same for the lack added up over all mornings; exactly the turns are best | `VL_placed_any`, `poorer_first_all`, `turns_better_all`, `best_iff_turns`, `corner_turns` |
+| how strongly the soft rule prefers it, with many mornings to come | `VL_ahead`, `careless`, `careless_in_the_end`, `corner_careless` |
 
 ## 10. What the example shows, and what it does not
 
