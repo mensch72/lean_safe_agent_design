@@ -365,7 +365,9 @@ laws, the quantities are the old ones (`OpenHier.V_given`, `.VL_given`, `.consis
   to situations where the robot has no choice (`OpenHier.consistent_exactly_one` **[Lean]**). There
   may be infinitely many states, models and chains of models; the menus, the lists of waypoints and
   the laws of the moves are finite. The reason is that `Q_r(s,a)` reads later choices only
-  (`OpenHier.Q_congr`).
+  (`OpenHier.Q_congr`). If the states of a model fill a continuum, exactly one behaviour fits as
+  well, and it is the limit of those on ever finer grids (`WideOpen.exists_tendsto_follows`
+  **[Lean]**, trial; `notes/weighted-metric.md`, Section 7.5).
 * **The variant whose value of an action counts how long the action lasts**
   (`Hierarchy.metricPiMove`). While an action lasts the power of all now counts, `P(s)`, and this
   depends on the present choice. If there is at least one human, some policy follows this rule, and

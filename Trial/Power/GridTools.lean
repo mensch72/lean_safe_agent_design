@@ -496,6 +496,21 @@ theorem tendstoUniformlyOn_comp_ge [TopologicalSpace S] {ι κ : Type*} [Fintype
     · exact le_rfl
     · exact hn i x hx
 
+omit [MeasurableSpace S] in
+/-- A positive continuous function on a compact space stays away from 0.
+
+* `S`: the space (implicit)
+* `[TopologicalSpace S]`, `[CompactSpace S]`: it is compact
+* `f`, `hf`, `h0`: the function (implicit); it is continuous and positive
+
+The result is an existence. -/
+theorem exists_pos_le [TopologicalSpace S] [CompactSpace S] {f : S → ℝ} (hf : Continuous f)
+    (h0 : ∀ x, 0 < f x) : ∃ c, 0 < c ∧ ∀ x, c ≤ f x := by
+  rcases isEmpty_or_nonempty S with hS | hS
+  · exact ⟨1, one_pos, fun x => (hS.false x).elim⟩
+  · obtain ⟨x₀, -, hx₀⟩ := isCompact_univ.exists_isMinOn univ_nonempty hf.continuousOn
+    exact ⟨f x₀, h0 x₀, fun x => hx₀ (mem_univ x)⟩
+
 /-- **On a compact metric space there are ever finer grids.**
 
 * `[PseudoMetricSpace S]`, `[CompactSpace S]`: the states form a compact metric space

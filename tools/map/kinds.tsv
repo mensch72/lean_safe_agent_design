@@ -550,6 +550,7 @@ Trial/Power/EndlessExample	example		count and long-term power in closed form; wh
 Trial/Power/EndlessLow	link		where time runs on, the limit over cut plays is the only bounded solution
 Trial/Power/EventSpread	tools		many events in a stay, evenly spread in the limit: discounted numbers and sums over the parts of the stay
 Trial/Power/EventSpreadRandom	verdicts		independent events at random times are evenly spread in the limit, for almost every draw
+Trial/Power/GridDens	tools		what a small cell adds per volume, for all parameters of a compact space at once
 Trial/Power/GridTools	tools		sums over the cells of ever finer grids tend to integrals; for the files WideGrid*
 Trial/Power/I6nI2aNot	needed
 Trial/Power/IPPointwiseLog	tools		used by TrajCountPower
@@ -754,7 +755,11 @@ Trial/Power/WholeMetricTop	version		long-term power may take the value infinity
 Trial/Power/WideGrid	link		the finite model that a grid of cells gives, and its metric written with integrals
 Trial/Power/WideGridLimit	link		on ever finer grids the counts and powers of people tend to those of the continuum
 Trial/Power/WideGridLow	link		the same for long-term power, the values of actions and the soft rule
+Trial/Power/WideKeep	example		a robot that follows its own rule and can keep the steering in order while a person drives
+Trial/Power/WideLoop	version		on a continuum of states exactly one behaviour of the robot follows the soft rule of its own metric; the same on every grid
+Trial/Power/WideLoopLimit	tools		one step of the loop between the rule and the metric, on ever finer grids; for WideOwnRule
 Trial/Power/WideModel	version		the metric for a model whose states fill a continuum: integrals over the next state
+Trial/Power/WideOwnRule	link		on ever finer grids the behaviours that follow their own rule, and their metrics, tend to those on the continuum
 Trial/Power/WideSteer	example		steering along a closed track: only the peak of the density of the error matters
 Trial/Power/Z2Empty	needed
 Trial/Power/Z2EmptyEnd	needed

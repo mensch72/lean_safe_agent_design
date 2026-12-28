@@ -275,7 +275,9 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
   continuum of states is an approximation**, and not a lower bound: on ever finer grids the whole
   metric tends to one with integrals over the next state (`weighted-metric.md`, Section 7.5). This
   is the case of Section 3 in which the parts of a small cell have nearly the same share of the
-  chance per volume, because the densities are continuous.
+  chance per volume, because the densities are continuous. `WideLoop.lean`, `WideOwnRule.lean`
+  (batch 127, trial): on the continuum exactly one behaviour of the robot follows the soft rule of
+  its own metric, and it is the limit of those on ever finer grids.
 * `CompoundLow.lean`, `CompoundAct.lean`: the equations of `V_L` and of the values of actions.
 * `CompoundSound.lean`: with sound data and continuation counts at least 1 every count is at least 1
   (`one_le_count`).

@@ -1,3 +1,4 @@
+import Trial.Power.GridDens
 import Trial.Power.WideGrid
 
 /-!
@@ -11,6 +12,8 @@ states form a compact metric space, and chances have continuous densities (`Wide
   the state.
 * `tendsto_gridI`, `tendsto_gridP`, `tendsto_gridLow`: so do the powers `I_h`, the power of all `P`
   and the lack of power `2^(−η P)`.
+
+`GridDens.lean` has the main step: what a small cell adds per volume.
 
 So here a coarse description is not a lower bound, and nothing grows with the number of cells: it is
 an approximation. The reason is that nobody can aim at a point: the chance to land in a small cell
@@ -123,199 +126,85 @@ theorem eventually_rank_eq (hW : W.Ok) (hr : TendstoUniformly (fun n z => r n z)
   by_contra hne
   exact absurd h1 (not_lt.2 (Nat.pairwise_one_le_dist (Ne.symm hne)))
 
-/-- The chances per volume hardly differ between near landings, whatever the state and the way to
-aim.
-
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype Ar]`, `[TopologicalSpace J]`,
-  `hW`: as in `exists_rank_lt`
-* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the states form a compact metric space
-* `[CompactSpace J]`: the ways to aim form a compact space
-* `h`: the player
-* `a`: the own action, or none
-* `ε`, `hε`: the error that is allowed
-
-The result is a distance. -/
-theorem aim_uniform [CompactSpace J] (hW : W.Ok) (h : H) (a : Option A) {ε : ℝ} (hε : 0 < ε) :
-    ∃ δ > 0, ∀ j x y y', dist y y' < δ → |W.aim h a j x y - W.aim h a j x y'| < ε := by
-  let f : C((S × S) × J, ℝ) := ⟨fun p => W.aim h a p.2 p.1.1 p.1.2,
-    (hW.aim_cont h a).comp (continuous_snd.prodMk continuous_fst)⟩
-  obtain ⟨δ, hδ, h1⟩ := Metric.uniformContinuous_iff.1
-    (CompactSpace.uniformContinuous_of_continuous f.curry.continuous) ε hε
-  refine ⟨δ, hδ, fun j x y y' hy => ?_⟩
-  have h2 : dist (x, y) (x, y') < δ := by
-    rw [Prod.dist_eq, dist_self]
-    exact max_lt hδ hy
-  exact (ContinuousMap.dist_apply_le_dist (f := f.curry (x, y)) (g := f.curry (x, y'))
-    j).trans_lt (h1 h2)
-
-omit [CompactSpace S] in
-/-- The greatest chance per volume is continuous in the state and the landing.
-
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype Ar]`, `[TopologicalSpace J]`,
-  `hW`: as in `exists_rank_lt`
-* `[PseudoMetricSpace S]`: the distances between states
-* `[CompactSpace J]`: the ways to aim form a compact space
-* `h`: the player
-* `a`: the own action, or none
-
-The result is a continuity. -/
-theorem continuous_reach [CompactSpace J] (hW : W.Ok) (h : H) (a : Option A) :
-    Continuous fun p : S × S => W.reach h a p.1 p.2 := by
-  have h1 := (isCompact_univ (X := J)).continuous_sSup
-    (f := fun (p : S × S) (j : J) => W.aim h a j p.1 p.2)
-    ((hW.aim_cont h a).comp (continuous_snd.prodMk continuous_fst))
-  simp only [image_univ, sSup_range] at h1
-  exact h1
-
-omit [PseudoMetricSpace S] [CompactSpace S] in
+omit [PseudoMetricSpace S] [CompactSpace S] [TopologicalSpace J] in
 /-- The greatest chance per volume is not negative.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideModel` (all but the instance implicit)
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
 * `W`: the model (implicit)
-* `hW`: the conditions on the data
+* `[Fintype Ar]`: finitely many actions of the robot
+* `hW`: the conditions at each state
 * `h`: the player
 * `a`: the own action, or none
 * `x`: the state
 * `y`: the landing
 
 The result is an inequality. -/
-theorem reach_nonneg [TopologicalSpace S] (hW : W.Ok) (h : H) (a : Option A) (x y : S) :
-    0 ≤ W.reach h a x y :=
+theorem reach_nonneg (hW : W.Fits) (h : H) (a : Option A) (x y : S) : 0 ≤ W.reach h a x y :=
   Real.iSup_nonneg fun j => hW.aim_nonneg h a j x y
 
-omit [CompactSpace S] in
-/-- No way to aim has a greater chance per volume than the greatest one.
+variable [Fintype A]
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype Ar]`, `[TopologicalSpace J]`,
-  `hW`, `h`, `a`, `x`, `y`: as in `reach_nonneg`
-* `[PseudoMetricSpace S]`: the distances between states
-* `[CompactSpace J]`: the ways to aim form a compact space
-* `j`: the way to aim
+omit [PseudoMetricSpace S] [CompactSpace S] [TopologicalSpace J] [Fintype A] in
+/-- The weight of an own action is not negative.
+
+* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype Ar]`, `hW`, `h`, `a`: as in
+  `reach_nonneg`
+* `m`: the parameters of the metric (implicit)
+* `hp`: the reference chance `p₀` is positive
 
 The result is an inequality. -/
-theorem aim_le_reach [CompactSpace J] (hW : W.Ok) (h : H) (a : Option A) (j : J) (x y : S) :
-    W.aim h a j x y ≤ W.reach h a x y := by
-  have hc : Continuous fun j => W.aim h a j x y :=
-    (hW.aim_cont h a).comp (f := fun j : J => (j, x, y)) (continuous_id.prodMk continuous_const)
-  exact le_ciSup (isCompact_range hc).bddAbove j
+theorem weight_nonneg (hW : W.Fits) (hp : 0 < m.p₀) (h : H) (a : Option A) :
+    0 ≤ (a.elim 1 (W.actW h) / m.p₀) ^ (1 - m.ζ) :=
+  Real.rpow_nonneg (div_nonneg (by
+    cases a with
+    | none => exact zero_le_one
+    | some a => exact (hW.actW_pos h a).le) hp.le) _
 
-/-- **In a small cell the chance per volume is nearly the greatest density.**
-
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype Ar]`, `[TopologicalSpace J]`,
-  `hW`, `h`, `a`: as in `reach_nonneg`
-* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the states form a compact metric space
-* `ι`, `l`: the index and how it runs (implicit)
-* `r`: the grids (implicit)
-* `[CompactSpace J]`: the ways to aim form a compact space
-* `[Nonempty J]`: there is a way to aim
-* `[BorelSpace S]`: the measurable sets are the Borel sets
-* `hr`: the grids become ever finer
-* `ε`, `hε`: the error that is allowed
-
-The result holds for all indices that are far enough. -/
-theorem eventually_cellMean [CompactSpace J] [Nonempty J] [BorelSpace S] (hW : W.Ok)
-    (hr : TendstoUniformly (fun n z => r n z) id l) (h : H) (a : Option A) {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ n in l, ∀ x z, W.vol.real (r n ⁻¹' {r n z}) ≠ 0 →
-      |W.cellChance (r n) h a x (r n z) / W.vol.real (r n ⁻¹' {r n z}) - W.reach h a x z| ≤ ε := by
-  have := hW.vol_fin
-  obtain ⟨δ, hδ, h1⟩ := aim_uniform hW h a hε
-  filter_upwards [Metric.tendstoUniformly_iff.1 hr (δ / 2) (half_pos hδ)] with n hn x z hv
-  set c : Set S := r n ⁻¹' {r n z} with hc
-  have hcm : MeasurableSet c := (r n).measurableSet_fiber _
-  have hv0 : 0 < W.vol.real c := lt_of_le_of_ne measureReal_nonneg (Ne.symm hv)
-  -- all points of the cell are near `z`
-  have hnear : ∀ z' ∈ c, dist z' z < δ := fun z' hz' => by
-    have e : r n z' = r n z := hz'
-    have h2 := hn z'
-    have h3 := hn z
-    rw [id, e] at h2
-    rw [id, dist_comm] at h3
-    exact (dist_triangle _ _ _).trans_lt (by linarith)
-  have hint : ∀ j, IntegrableOn (W.aim h a j x) c W.vol := fun j =>
-    (integrable_aim hW h a j x).integrableOn
-  have hconst : ∀ t : ℝ, ∫ _ in c, t ∂W.vol = W.vol.real c * t := fun t => by
-    rw [setIntegral_const, smul_eq_mul]
-  have hup : ∀ j, ∫ z' in c, W.aim h a j x z' ∂W.vol ≤ W.vol.real c * (W.reach h a x z + ε) :=
-    fun j => by
-      rw [← hconst]
-      refine setIntegral_mono_on (hint j) (integrable_const _).integrableOn hcm fun z' hz' => ?_
-      have h2 := (abs_lt.1 (h1 j x z' z (hnear z' hz'))).2
-      have h3 := aim_le_reach hW h a j x z
-      linarith
-  have hlow : ∀ j, W.vol.real c * (W.aim h a j x z - ε) ≤ ∫ z' in c, W.aim h a j x z' ∂W.vol :=
-    fun j => by
-      rw [← hconst]
-      refine setIntegral_mono_on (integrable_const _).integrableOn (hint j) hcm fun z' hz' => ?_
-      have h2 := (abs_lt.1 (h1 j x z' z (hnear z' hz'))).1
-      linarith
-  have hR := reach_nonneg hW h a x z
-  have h2 : W.cellChance (r n) h a x (r n z) ≤ W.vol.real c * (W.reach h a x z + ε) :=
-    Real.iSup_le hup (mul_nonneg hv0.le (by linarith))
-  have hbdd : BddAbove (range fun j => ∫ z' in c, W.aim h a j x z' ∂W.vol) :=
-    ⟨_, by rintro _ ⟨j, rfl⟩; exact hup j⟩
-  have h3 : W.reach h a x z ≤ W.cellChance (r n) h a x (r n z) / W.vol.real c + ε := by
-    refine ciSup_le fun j => ?_
-    have h4 : W.vol.real c * (W.aim h a j x z - ε) ≤ W.cellChance (r n) h a x (r n z) :=
-      (hlow j).trans (le_ciSup hbdd j)
-    rw [mul_comm, ← le_div_iff₀ hv0] at h4
-    linarith
-  rw [abs_le]
-  constructor
-  · linarith
-  · rw [sub_le_iff_le_add, div_le_iff₀ hv0]
-    linarith [mul_comm (W.vol.real c) (W.reach h a x z + ε), add_comm ε (W.reach h a x z)]
-
-omit [PseudoMetricSpace S] [CompactSpace S] [Fintype Ar] [TopologicalSpace J] in
-/-- Almost every state lies in a cell that has a volume.
+omit [PseudoMetricSpace S] [CompactSpace S] [TopologicalSpace J] in
+/-- What a landing adds per volume is not negative.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideModel` (all but the instance implicit)
-* `[MeasurableSingletonClass S]`: single states are measurable
-* `W`: the model
-* `[MeasureTheory.IsFiniteMeasure W.vol]`: the measure of the states is finite
-* `r`: the grid
+* `W`: the model (implicit)
+* `[Fintype Ar]`: finitely many actions of the robot
+* `m`: the parameters of the metric (implicit)
+* `[Fintype A]`: finitely many own actions
+* `hW`: the conditions at each state
+* `hp`: the reference chance `p₀` is positive
+* `h`: the player
+* `x`: the state
+* `y`: the landing
 
-The result holds almost everywhere. -/
-theorem ae_cell_ne_zero [MeasurableSingletonClass S] (W : WideModel H A Ar J S)
-    [IsFiniteMeasure W.vol] (r : SimpleFunc S S) :
-    ∀ᵐ z ∂W.vol, W.vol.real (r ⁻¹' {r z}) ≠ 0 := by
-  have h1 : ∀ y ∈ r.range, ∀ᵐ z ∂W.vol, r z = y → W.vol.real (r ⁻¹' {y}) ≠ 0 := fun y _ => by
-    by_cases hy : W.vol.real (r ⁻¹' {y}) = 0
-    · have h2 : W.vol (r ⁻¹' {y}) = 0 := (measureReal_eq_zero_iff).1 hy
-      filter_upwards [measure_eq_zero_iff_ae_notMem.1 h2] with z hz e
-      exact absurd e hz
-    · exact Eventually.of_forall fun _ _ => hy
-  filter_upwards [(ae_ball_iff r.range.countable_toSet).2 h1] with z hz
-  exact hz (r z) (r.mem_range_self z) rfl
-
-variable [Fintype A]
+The result is an inequality. -/
+theorem countDens_nonneg (hW : W.Fits) (hp : 0 < m.p₀) (h : H) (x y : S) :
+    0 ≤ W.countDens m h x y :=
+  Finset.sum_nonneg fun a _ => mul_nonneg (weight_nonneg hW hp h a)
+    (Real.rpow_nonneg (reach_nonneg hW h a x y) _)
 
 omit [CompactSpace S] in
 /-- What a landing adds per volume is continuous in the state and the landing.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype Ar]`, `[TopologicalSpace J]`,
-  `hW`, `h`: as in `reach_nonneg`
+* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideModel` (all but the instance implicit)
+* `W`: the model (implicit)
+* `[Fintype Ar]`: finitely many actions of the robot
+* `[TopologicalSpace J]`: nearness of ways to aim
 * `[PseudoMetricSpace S]`: the distances between states
 * `m`: the parameters of the metric (implicit)
 * `[Fintype A]`: finitely many own actions
 * `[CompactSpace J]`: the ways to aim form a compact space
+* `hW`: the conditions on the data
 * `hζ`: `ζ` is positive
+* `h`: the player
 
 The result is a continuity. -/
 theorem continuous_countDens [CompactSpace J] (hW : W.Ok) (hζ : 0 < m.ζ) (h : H) :
     Continuous fun p : S × S => W.countDens m h p.1 p.2 :=
-  continuous_finsetSum _ fun a _ => continuous_const.mul
-    ((continuous_reach hW h a).rpow_const fun _ => Or.inr hζ.le)
+  continuous_dens (fun a => hW.aim_cont h a) _ hζ.le
 
 /-- It is bounded.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype Ar]`, `[TopologicalSpace J]`,
-  `hW`, `h`: as in `reach_nonneg`
+* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype Ar]`, `[TopologicalSpace J]`, `m`,
+  `[Fintype A]`, `[CompactSpace J]`, `hW`, `hζ`, `h`: as in `continuous_countDens`
 * `[PseudoMetricSpace S]`, `[CompactSpace S]`: the states form a compact metric space
-* `m`: the parameters of the metric (implicit)
-* `[Fintype A]`: finitely many own actions
-* `[CompactSpace J]`: the ways to aim form a compact space
-* `hζ`: `ζ` is positive
 
 The result is a bound. -/
 theorem exists_countDens_le [CompactSpace J] (hW : W.Ok) (hζ : 0 < m.ζ) (h : H) :
@@ -326,73 +215,26 @@ theorem exists_countDens_le [CompactSpace J] (hW : W.Ok) (hζ : 0 < m.ζ) (h : H
 
 /-- **What a small cell adds per volume is nearly what its points add.**
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype Ar]`, `[TopologicalSpace J]`,
-  `hW`, `h`: as in `reach_nonneg`
+* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype Ar]`, `[TopologicalSpace J]`, `m`,
+  `[Fintype A]`, `[CompactSpace J]`, `hW`, `hζ`, `h`: as in `continuous_countDens`
 * `[PseudoMetricSpace S]`, `[CompactSpace S]`: the states form a compact metric space
 * `ι`, `l`: the index and how it runs (implicit)
 * `r`: the grids (implicit)
-* `m`: the parameters of the metric (implicit)
-* `[Fintype A]`: finitely many own actions
-* `[CompactSpace J]`: the ways to aim form a compact space
 * `[Nonempty J]`: there is a way to aim
 * `[BorelSpace S]`: the measurable sets are the Borel sets
 * `[MeasurableSingletonClass S]`: single states are measurable
-* `hζ`: `ζ` is positive
 * `hp`: the reference chance `p₀` is positive
 * `hr`: the grids become ever finer
 * `ε`, `hε`: the error that is allowed
 
-The result holds for all indices that are far enough. -/
+The result holds for all states and almost all landings, for all indices that are far enough. -/
 theorem eventually_gridDens [CompactSpace J] [Nonempty J] [BorelSpace S]
     [MeasurableSingletonClass S] (hW : W.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀)
     (hr : TendstoUniformly (fun n z => r n z) id l) (h : H) {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ n in l, ∀ x, ∀ᵐ z ∂W.vol, |W.gridDens m (r n) h x z - W.countDens m h x z| ≤ ε := by
+    ∀ᶠ n in l, ∀ x, ∀ᵐ z ∂W.vol, |W.gridDens m (r n) h x z - W.countDens m h x z| ≤ ε :=
   have := hW.vol_fin
-  have hc0 : ∀ a : Option A, 0 ≤ (a.elim 1 (W.actW h) / m.p₀) ^ (1 - m.ζ) := fun a =>
-    Real.rpow_nonneg (div_nonneg (by
-      cases a with
-      | none => exact zero_le_one
-      | some a => exact (hW.actW_pos h a).le) hp.le) _
-  set C : ℝ := ∑ a : Option A, (a.elim 1 (W.actW h) / m.p₀) ^ (1 - m.ζ) with hC
-  have hC0 : 0 ≤ C := Finset.sum_nonneg fun a _ => hc0 a
-  have hε1 : 0 < ε / (C + 1) := div_pos hε (by linarith)
-  -- one action after the other
-  have key : ∀ a : Option A, ∀ᶠ n in l, ∀ x z, W.vol.real (r n ⁻¹' {r n z}) ≠ 0 →
-      |(W.cellChance (r n) h a x (r n z) / W.vol.real (r n ⁻¹' {r n z})) ^ m.ζ -
-        W.reach h a x z ^ m.ζ| ≤ ε / (C + 1) := fun a => by
-    obtain ⟨B, hB⟩ := isCompact_univ.exists_bound_of_continuousOn
-      (continuous_reach hW h a).continuousOn
-    have hB' : ∀ x z, W.reach h a x z ≤ B := fun x z =>
-      (le_abs_self _).trans (hB (x, z) (mem_univ _))
-    obtain ⟨δ, hδ, h1⟩ := Metric.uniformContinuousOn_iff.1
-      ((isCompact_Icc (a := (0 : ℝ)) (b := B + 1)).uniformContinuousOn_of_continuous
-        ((continuous_id.rpow_const fun _ => Or.inr hζ.le).continuousOn (s := Icc 0 (B + 1))))
-      _ hε1
-    have hδ' : 0 < min (δ / 2) 1 := lt_min (half_pos hδ) one_pos
-    filter_upwards [eventually_cellMean hW hr h a hδ'] with n hn x z hv
-    have h2 := hn x z hv
-    have h3 := reach_nonneg hW h a x z
-    have h4 := hB' x z
-    have h5 := (abs_le.1 (h2.trans (min_le_right _ _))).2
-    refine (h1 _ ⟨div_nonneg (cellChance_nonneg hW _ _ _ _ _) measureReal_nonneg, by linarith⟩ _
-      ⟨h3, by linarith⟩ ?_).le
-    rw [Real.dist_eq]
-    exact (h2.trans (min_le_left _ _)).trans_lt (half_lt_self hδ)
-  filter_upwards [eventually_all.2 key] with n hn x
-  filter_upwards [ae_cell_ne_zero W (r n)] with z hz
-  rw [gridDens, countDens, ← Finset.sum_sub_distrib]
-  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-  calc ∑ a : Option A, |(a.elim 1 (W.actW h) / m.p₀) ^ (1 - m.ζ) *
-          (W.cellChance (r n) h a x (r n z) / W.vol.real (r n ⁻¹' {r n z})) ^ m.ζ -
-          (a.elim 1 (W.actW h) / m.p₀) ^ (1 - m.ζ) * W.reach h a x z ^ m.ζ|
-      ≤ ∑ a : Option A, (a.elim 1 (W.actW h) / m.p₀) ^ (1 - m.ζ) * (ε / (C + 1)) :=
-        Finset.sum_le_sum fun a _ => by
-          rw [← mul_sub, abs_mul, abs_of_nonneg (hc0 a)]
-          exact mul_le_mul_of_nonneg_left (hn a x z hz) (hc0 a)
-    _ = C * (ε / (C + 1)) := by rw [← Finset.sum_mul]
-    _ ≤ ε := by
-        rw [mul_div_assoc', div_le_iff₀ (by linarith)]
-        nlinarith
+  eventually_dens (fun a => hW.aim_cont h a) (fun a => hW.aim_nonneg h a)
+    (weight_nonneg hW.fits hp h) hζ hr hε
 
 /-! ## The counts -/
 
@@ -414,11 +256,11 @@ noncomputable def gridStep (W : WideModel H A Ar J S) (m : MetricPar) (Vbar : H 
     (r : SimpleFunc S S) (h : H) (x : S) (u : S → ℝ) : ℝ :=
   if x ∈ W.terminal then Vbar h x else 1 + ∫ z, W.gridDens m r h x z * u (r z) ∂W.vol
 
-omit [PseudoMetricSpace S] [CompactSpace S] in
+omit [PseudoMetricSpace S] [CompactSpace S] [TopologicalSpace J] in
 /-- A cell whose rank is not lower adds nothing.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `hW`, `h`, `x`: as in `reach_nonneg`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: as in `WideModel.Fits`
 * `m`: the parameters of the metric (implicit)
 * `[Fintype A]`: finitely many own actions
 * `[MeasurableSingletonClass S]`: single states are measurable
@@ -430,22 +272,22 @@ omit [PseudoMetricSpace S] [CompactSpace S] in
 * `hz`: the rank of the cell's point is not lower
 
 The result is an equality. -/
-theorem gridDens_eq_zero [TopologicalSpace S] [MeasurableSingletonClass S] (hW : W.Ok)
-    (hζ : 0 < m.ζ) {r : SimpleFunc S S} (hr : ∀ z, W.rank (r z) = W.rank z) (h : H) {x z : S}
+theorem gridDens_eq_zero [MeasurableSingletonClass S] (hW : W.Fits) (hζ : 0 < m.ζ)
+    {r : SimpleFunc S S} (hr : ∀ z, W.rank (r z) = W.rank z) (h : H) {x z : S}
     (hx : x ∉ W.terminal) (hz : W.rank x ≤ W.rank (r z)) : W.gridDens m r h x z = 0 :=
   Finset.sum_eq_zero fun a _ => by
     rw [cellChance_eq_zero hW hr h a hx hz, zero_div, Real.zero_rpow hζ.ne', mul_zero]
 
-omit [PseudoMetricSpace S] [CompactSpace S] in
+omit [PseudoMetricSpace S] [CompactSpace S] [TopologicalSpace J] in
 /-- One step on a grid reads the counts at states of a lower rank only.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideModel` (all but the instance implicit)
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: as in `WideModel.Fits`
 * `W`: the model (implicit)
 * `m`: the parameters of the metric (implicit)
 * `[Fintype A]`: finitely many own actions
 * `[MeasurableSingletonClass S]`: single states are measurable
-* `hW`: the conditions on the data
+* `hW`: the conditions at each state
 * `hζ`: `ζ` is positive
 * `r`: the grid (implicit)
 * `hr`: the point of a cell has the rank of its states
@@ -453,9 +295,9 @@ omit [PseudoMetricSpace S] [CompactSpace S] in
 * `h`: the player
 
 The result is that the step reads lower ranks only. -/
-theorem gridStep_local [TopologicalSpace S] [MeasurableSingletonClass S] (hW : W.Ok)
-    (hζ : 0 < m.ζ) {r : SimpleFunc S S} (hr : ∀ z, W.rank (r z) = W.rank z) (Vbar : H → S → ℝ)
-    (h : H) : RankLocal W.rank (W.gridStep m Vbar r h) := fun x v v' hv => by
+theorem gridStep_local [MeasurableSingletonClass S] (hW : W.Fits) (hζ : 0 < m.ζ)
+    {r : SimpleFunc S S} (hr : ∀ z, W.rank (r z) = W.rank z) (Vbar : H → S → ℝ) (h : H) :
+    RankLocal W.rank (W.gridStep m Vbar r h) := fun x v v' hv => by
   unfold gridStep
   split_ifs with hx
   · rfl
@@ -466,17 +308,17 @@ theorem gridStep_local [TopologicalSpace S] [MeasurableSingletonClass S] (hW : W
     · rw [hv _ hz]
     · rw [gridDens_eq_zero hW hζ hr h hx hz, zero_mul, zero_mul]
 
-omit [PseudoMetricSpace S] [CompactSpace S] in
+omit [PseudoMetricSpace S] [CompactSpace S] [TopologicalSpace J] in
 /-- The count on a grid meets its equation.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `m`, `[Fintype A]`,
   `[MeasurableSingletonClass S]`, `hW`, `hζ`, `r`, `hr`, `Vbar`, `h`: as in `gridStep_local`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: as in `WideModel.Fits`
 * `hp`: the reference chance `p₀` is positive
 * `x`: the state
 
 The result is an equality. -/
-theorem gridV_eq [TopologicalSpace S] [MeasurableSingletonClass S] (hW : W.Ok) (hζ : 0 < m.ζ)
+theorem gridV_eq [MeasurableSingletonClass S] (hW : W.Fits) (hζ : 0 < m.ζ)
     (hp : 0 < m.p₀) {r : SimpleFunc S S} (hr : ∀ z, W.rank (r z) = W.rank z) (Vbar : H → S → ℝ)
     (h : H) (x : S) : W.gridV m r Vbar h x = W.gridStep m Vbar r h x (W.gridV m r Vbar h) := by
   by_cases hx : x ∈ W.terminal
@@ -528,10 +370,10 @@ theorem tendsto_gridV (hW : W.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀)
   have hrz : ∀ z, Tendsto (fun n => r n z) l (𝓝 z) := fun z => hr.tendsto_at z
   refine tendstoUniformly_solution hK (F := W.countStep m Vbar h)
     (Fn := fun n => W.gridStep m Vbar (r n) h) (C := Tame (frontier W.terminal))
-    (countStep_local hW hζ Vbar h)
-    ((eventually_rank_eq hW hr).mono fun n hn => gridStep_local hW hζ hn Vbar h)
-    (wideV_eq hW hζ Vbar h)
-    ((eventually_rank_eq hW hr).mono fun n hn => gridV_eq hW hζ hp hn Vbar h)
+    (countStep_local hW.fits hζ Vbar h)
+    ((eventually_rank_eq hW hr).mono fun n hn => gridStep_local hW.fits hζ hn Vbar h)
+    (wideV_eq hW.fits hζ Vbar h)
+    ((eventually_rank_eq hW hr).mono fun n hn => gridV_eq hW.fits hζ hp hn Vbar h)
     (fun u hu => ?_) (fun u un hu hun => ?_) (Tame.of_continuous continuous_const _)
       (u := fun _ => 0)
   · obtain ⟨M, hM⟩ := hu.bdd
@@ -557,18 +399,19 @@ theorem tendsto_gridV (hW : W.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀)
 
 /-! ## The powers -/
 
-omit [PseudoMetricSpace S] [CompactSpace S] [CompactSpace J] [Nonempty J] [BorelSpace S]
-  [MeasurableSingletonClass S] in
+omit [PseudoMetricSpace S] [CompactSpace S] [TopologicalSpace J] [CompactSpace J] [Nonempty J]
+  [BorelSpace S] [MeasurableSingletonClass S] in
 /-- Every count is at least 1.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `m`, `[Fintype A]`, `hW`, `hζ`, `hp`,
-  `Vbar`, `h`: as in `tendsto_gridV`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `m`, `[Fintype A]`, `hζ`, `hp`, `Vbar`, `h`:
+  as in `tendsto_gridV`
+* `[Fintype Ar]`: as in `WideModel.Fits`
+* `hW`: the conditions at each state
 * `h1`: the counts where the model ends are at least 1
 * `x`: the state
 
 The result is an inequality. -/
-theorem one_le_wideV [TopologicalSpace S] (hW : W.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀)
+theorem one_le_wideV (hW : W.Fits) (hζ : 0 < m.ζ) (hp : 0 < m.p₀)
     {Vbar : H → S → ℝ} (h1 : ∀ h x, 1 ≤ Vbar h x) (h : H) (x : S) : 1 ≤ W.wideV m Vbar h x := by
   by_cases hx : x ∈ W.terminal
   · rw [wideV_end hW hζ Vbar h hx]
@@ -578,32 +421,28 @@ theorem one_le_wideV [TopologicalSpace S] (hW : W.Ok) (hζ : 0 < m.ζ) (hp : 0 <
     rw [wideV_move hW hζ Vbar h hx]
     refine le_add_of_nonneg_right (integral_nonneg fun y => ?_)
     rcases lt_or_ge (W.rank y) (W.rank x) with hy | hy
-    · refine mul_nonneg (Finset.sum_nonneg fun a _ => mul_nonneg (Real.rpow_nonneg (div_nonneg ?_
-        hp.le) _) (Real.rpow_nonneg (reach_nonneg hW h a x y) _)) (zero_le_one.trans ?_)
-      · cases a with
-        | none => exact zero_le_one
-        | some a => exact (hW.actW_pos h a).le
-      · by_cases hy' : y ∈ W.terminal
-        · rw [wideV_end hW hζ Vbar h hy']
-          exact h1 h y
-        · exact ih _ (hn ▸ hy) y hy' rfl
+    · refine mul_nonneg (countDens_nonneg hW hp h x y) (zero_le_one.trans ?_)
+      by_cases hy' : y ∈ W.terminal
+      · rw [wideV_end hW hζ Vbar h hy']
+        exact h1 h y
+      · exact ih _ (hn ▸ hy) y hy' rfl
     · show 0 ≤ W.countDens m h x y * _
       rw [countDens_eq_zero hW hζ h hx hy, zero_mul]
 
-omit [CompactSpace J] [Nonempty J] in
+omit [PseudoMetricSpace S] [CompactSpace S] [TopologicalSpace J] [CompactSpace J] [Nonempty J]
+  [BorelSpace S] in
 /-- Every count on a grid is at least 1.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype Ar]`, `[TopologicalSpace J]`, `m`,
-  `[Fintype A]`, `[BorelSpace S]`, `[MeasurableSingletonClass S]`, `hW`, `hp`, `Vbar`, `h`: as in
-  `tendsto_gridV`
-* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the states form a compact metric space
+* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype Ar]`, `m`, `[Fintype A]`,
+  `[MeasurableSingletonClass S]`, `hp`, `Vbar`, `h`: as in `tendsto_gridV`
+* `hW`: the conditions at each state
 * `[Nonempty Ar]`: the robot has an action
 * `r`: the grid
 * `h1`: the counts where the model ends are at least 1
 * `x`: the state
 
 The result is an inequality. -/
-theorem one_le_gridV [Nonempty Ar] (hW : W.Ok) (hp : 0 < m.p₀) (r : SimpleFunc S S)
+theorem one_le_gridV [Nonempty Ar] (hW : W.Fits) (hp : 0 < m.p₀) (r : SimpleFunc S S)
     {Vbar : H → S → ℝ} (h1 : ∀ h x, 1 ≤ Vbar h x) (h : H) (x : S) : 1 ≤ W.gridV m r Vbar h x :=
   (W.gridHier r).one_le_metricV (Hierarchy.single_lawful (onGrid_rankLaw W r) _)
     (Hierarchy.single_sound (onGrid_sound hW r) hW.humans_pos) hp.le (fun h s => by
@@ -634,35 +473,38 @@ theorem tendsto_of_counts [Fintype H] [Nonempty Ar] (hW : W.Ok) (hζ : 0 < m.ζ)
         (fun x => g fun h => W.wideV m Vbar h x) l := by
   have hlim := fun h => tendsto_gridV hW hζ hp hr hV h
   exact tendsto_comp_ge hg (fun h => (hlim h).1) (fun h => (hlim h).2)
-    (fun h x => one_le_wideV hW hζ hp h1 h x)
-    (Eventually.of_forall fun n h x => one_le_gridV hW hp (r n) h1 h x)
+    (fun h x => one_le_wideV hW.fits hζ hp h1 h x)
+    (Eventually.of_forall fun n h x => one_le_gridV hW.fits hp (r n) h1 h x)
 
-/-- The level of a count is continuous in the counts.
+/-- The level of a count is continuous where the counts stay away from 0.
 
 * `H`: the persons (implicit)
 * `ζ`: the exponent of the counts
+* `c`, `hc`: a positive number below the counts (the number implicit)
 * `h`: the person
 
 The result is a continuity. -/
-theorem continuousOn_levelI (ζ : ℝ) (h : H) :
-    ContinuousOn (fun v : H → ℝ => levelI ζ (v h)) {v | ∀ h, 1 ≤ v h} :=
+theorem continuousOn_levelI (ζ : ℝ) {c : ℝ} (hc : 0 < c) (h : H) :
+    ContinuousOn (fun v : H → ℝ => levelI ζ (v h)) {v | ∀ h, c ≤ v h} :=
   continuousOn_const.mul ((continuous_apply h).continuousOn.logb fun _ hv =>
-    (one_pos.trans_le (hv h)).ne')
+    (hc.trans_le (hv h)).ne')
 
-/-- The power of all is continuous in the counts.
+/-- The power of all is continuous where the counts stay away from 0.
 
 * `H`: the persons (implicit)
 * `[Fintype H]`: finitely many players
 * `[Nonempty H]`: there is a player
 * `ζ`, `ξ`: the exponents of the counts and of the persons
+* `c`, `hc`: a positive number below the counts (the number implicit)
 * `ω`, `hω`: the weights of the persons; they are positive
 
 The result is a continuity. -/
-theorem continuousOn_levelP [Fintype H] [Nonempty H] (ζ ξ : ℝ) {ω : H → ℝ} (hω : ∀ h, 0 < ω h) :
-    ContinuousOn (fun v : H → ℝ => levelP ξ ω fun h => levelI ζ (v h)) {v | ∀ h, 1 ≤ v h} := by
+theorem continuousOn_levelP [Fintype H] [Nonempty H] (ζ ξ : ℝ) {c : ℝ} (hc : 0 < c) {ω : H → ℝ}
+    (hω : ∀ h, 0 < ω h) :
+    ContinuousOn (fun v : H → ℝ => levelP ξ ω fun h => levelI ζ (v h)) {v | ∀ h, c ≤ v h} := by
   refine continuousOn_const.mul (ContinuousOn.logb (continuousOn_finsetSum _ fun h _ =>
     continuousOn_const.mul ((Real.continuous_const_rpow two_ne_zero).comp_continuousOn
-      ((continuousOn_const.mul (continuousOn_levelI ζ h)).neg))) fun v _ => ?_)
+      ((continuousOn_const.mul (continuousOn_levelI ζ hc h)).neg))) fun v _ => ?_)
   exact (Finset.sum_pos (fun h _ => mul_pos (hω h) (Real.rpow_pos_of_pos two_pos _))
     Finset.univ_nonempty).ne'
 
@@ -683,7 +525,7 @@ theorem tendsto_gridI [Fintype H] [Nonempty Ar] (hW : W.Ok) (hζ : 0 < m.ζ) (hp
     (hV : ∀ h, Continuous (Vbar h)) (h1 : ∀ h x, 1 ≤ Vbar h x) (h : H) :
     TendstoUniformly (fun n x => (W.gridHier (r n)).metricI m (Hierarchy.singleBar Vbar) h
       [⟨(), x⟩]) (W.wideI m Vbar h) l :=
-  (tendsto_of_counts hW hζ hp hr hV h1 (continuousOn_levelI m.ζ h)).2
+  (tendsto_of_counts hW hζ hp hr hV h1 (continuousOn_levelI m.ζ one_pos h)).2
 
 /-- **On ever finer grids the power of all tends to that in the continuum.**
 
@@ -703,7 +545,7 @@ theorem tendsto_gridP [Fintype H] [Nonempty H] [Nonempty Ar] (hW : W.Ok) (hζ : 
     (hV : ∀ h, Continuous (Vbar h)) (h1 : ∀ h x, 1 ≤ Vbar h x) :
     TendstoUniformly (fun n x => (W.gridHier (r n)).metricP m (Hierarchy.singleBar Vbar)
       [⟨(), x⟩]) (W.wideP m Vbar) l :=
-  (tendsto_of_counts hW hζ hp hr hV h1 (continuousOn_levelP m.ζ m.ξ hW.humans_pos)).2
+  (tendsto_of_counts hW hζ hp hr hV h1 (continuousOn_levelP m.ζ m.ξ one_pos hW.humans_pos)).2
 
 /-- The lack of power on ever finer grids tends to that in the continuum, which is bounded,
 measurable, and continuous outside of the frontier of the states where the model ends.
@@ -727,7 +569,7 @@ theorem tendsto_gridLow [Fintype H] [Nonempty H] [Nonempty Ar] (hW : W.Ok) (hζ 
   tendsto_of_counts (g := fun v => (2 : ℝ) ^ (-(m.η * levelP m.ξ W.humans fun h =>
     levelI m.ζ (v h)))) hW hζ hp hr hV h1 ((Real.continuous_const_rpow
       two_ne_zero).comp_continuousOn ((continuousOn_const.mul
-        (continuousOn_levelP m.ζ m.ξ hW.humans_pos)).neg))
+        (continuousOn_levelP m.ζ m.ξ one_pos hW.humans_pos)).neg))
 
 end WideModel
 

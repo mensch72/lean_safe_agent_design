@@ -330,17 +330,18 @@ noncomputable def gridLowStep (W : WideModel H A Ar J S) (m : MetricPar) (r : Si
     (low VLbar : S → ℝ) (x : S) (u : S → ℝ) : ℝ :=
   if x ∈ W.terminal then VLbar x else ∑ b, W.robot x b * W.gridStay m r (low x) u b x
 
-omit [PseudoMetricSpace S] [CompactSpace S] [BorelSpace S] in
+omit [TopologicalSpace J] [PseudoMetricSpace S] [CompactSpace S] [BorelSpace S] in
 /-- One step of long-term power on a grid reads the numbers at states of a lower rank only.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `m`, `hW`, `low`: as in `tendsto_gridStay`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `m`, `low`: as in `tendsto_gridStay`
+* `[Fintype Ar]`: as in `WideModel.Fits`
+* `hW`: the conditions at each state
 * `r`: the grid (implicit)
 * `hr`: the point of a cell has the rank of its states
 * `VLbar`: the numbers of long-term power where the model ends
 
 The result is that the step reads lower ranks only. -/
-theorem gridLowStep_local [TopologicalSpace S] (hW : W.Ok) {r : SimpleFunc S S}
+theorem gridLowStep_local (hW : W.Fits) {r : SimpleFunc S S}
     (hr : ∀ z, W.rank (r z) = W.rank z) (low VLbar : S → ℝ) :
     RankLocal W.rank (W.gridLowStep m r low VLbar) := fun x v v' hv => by
   unfold gridLowStep
@@ -354,8 +355,34 @@ theorem gridLowStep_local [TopologicalSpace S] (hW : W.Ok) {r : SimpleFunc S S}
     · rw [hv _ hz]
     · rw [hW.move_rank b x hx z (hr z ▸ hz), zero_mul, zero_mul]
 
-variable [Fintype H] [Fintype A] [CompactSpace J] [Nonempty J] [Nonempty H] [Nonempty Ar]
-  [MeasurableSingletonClass S]
+variable [Fintype H] [Fintype A] [MeasurableSingletonClass S]
+
+omit [TopologicalSpace J] [PseudoMetricSpace S] [CompactSpace S] [BorelSpace S] in
+/-- The counts of powerlessness on a grid meet their equation.
+
+* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideModel` (all but the instance implicit)
+* `W`: the model (implicit)
+* `[Fintype Ar]`: finitely many actions of the robot
+* `m`: the parameters of the metric (implicit)
+* `[Fintype H]`: finitely many players
+* `[Fintype A]`: finitely many own actions
+* `[MeasurableSingletonClass S]`: single states are measurable
+* `hW`: the conditions at each state
+* `r`: the grid (implicit)
+* `hr`: the point of a cell has the rank of its states
+* `Vbar`: the counts where the model ends
+* `VLbar`: the numbers of long-term power where the model ends
+* `x`: the state
+
+The result is an equality. -/
+theorem gridVL_eq (hW : W.Fits) {r : SimpleFunc S S} (hr : ∀ z, W.rank (r z) = W.rank z)
+    (Vbar : H → S → ℝ) (VLbar : S → ℝ) (x : S) : W.gridVL m r Vbar VLbar x =
+      W.gridLowStep m r (W.gridLow m r Vbar) VLbar x (W.gridVL m r Vbar VLbar) := by
+  by_cases hx : x ∈ W.terminal
+  · rw [gridLowStep, ite_eq_left hx, gridVL_end W m r Vbar VLbar hx]
+  · rw [gridLowStep, ite_eq_right hx, ← gridVL_move hW m hr Vbar VLbar hx]
+
+variable [CompactSpace J] [Nonempty J] [Nonempty H] [Nonempty Ar]
 
 /-- **On ever finer grids the counts of powerlessness tend to those of the continuum**, uniformly in
 the state.
@@ -396,14 +423,12 @@ theorem tendsto_gridVL (hW : W.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀)
       simpa using hε
   refine tendstoUniformly_solution hK (F := W.lowStep m (W.wideLow m Vbar) VLbar)
     (Fn := fun n => W.gridLowStep m (r n) (W.gridLow m (r n) Vbar) VLbar)
-    (C := Tame (frontier W.terminal)) (lowStep_local hW _ VLbar)
-    ((eventually_rank_eq hW hr).mono fun n hn => gridLowStep_local hW hn _ VLbar)
-    (wideVL_eq hW Vbar VLbar) ((eventually_rank_eq hW hr).mono fun n hn x => ?_)
+    (C := Tame (frontier W.terminal)) (lowStep_local hW.fits _ VLbar)
+    ((eventually_rank_eq hW hr).mono fun n hn => gridLowStep_local hW.fits hn _ VLbar)
+    (wideVL_eq hW.fits Vbar VLbar)
+    ((eventually_rank_eq hW hr).mono fun n hn => gridVL_eq hW.fits hn Vbar VLbar)
     (fun u hu => ?_) (fun u un hu hun => ?_)
     (Tame.of_continuous continuous_const _) (u := fun _ => 0)
-  · by_cases hx : x ∈ W.terminal
-    · rw [gridLowStep, ite_eq_left hx, gridVL_end W m (r n) Vbar VLbar hx]
-    · rw [gridLowStep, ite_eq_right hx, ← gridVL_move hW m hn Vbar VLbar hx]
   · exact (tendsto_lowStep (l := l) (un := fun _ => u) hW hr hφ hφn hlow hlown hVL hu
       (Metric.tendstoUniformly_iff.2 fun ε hε => Eventually.of_forall fun n x => by
         simpa using hε)).1
@@ -532,9 +557,9 @@ theorem le_wideVL (hW : W.Ok) (hωr : 0 < m.ωr) {Vbar : H → S → ℝ} {VLbar
   induction hn : W.rank x using Nat.strong_induction_on generalizing x with
   | _ n ih =>
     by_cases hx : x ∈ W.terminal
-    · rw [wideVL_end hW Vbar VLbar hx]
+    · rw [wideVL_end hW.fits Vbar VLbar hx]
       exact hVL x
-    · rw [wideVL_move hW Vbar VLbar hx]
+    · rw [wideVL_move hW.fits Vbar VLbar hx]
       calc c = ∑ b, W.robot x b * c := by rw [← Finset.sum_mul, hW.robot_sum, one_mul]
         _ ≤ _ := Finset.sum_le_sum fun b _ => mul_le_mul_of_nonneg_left
           (le_mean_stay hW hωr b hx (hlow x) (p := id) measurable_id ht.meas hM
@@ -567,7 +592,7 @@ theorem le_gridVL (hW : W.Ok) (hωr : 0 < m.ωr) {r : SimpleFunc S S}
     by_cases hx : x ∈ W.terminal
     · rw [gridVL_end W m r Vbar VLbar hx]
       exact hVL x
-    · rw [gridVL_move hW m hr Vbar VLbar hx]
+    · rw [gridVL_move hW.fits m hr Vbar VLbar hx]
       calc c = ∑ b, W.robot x b * c := by rw [← Finset.sum_mul, hW.robot_sum, one_mul]
         _ ≤ _ := Finset.sum_le_sum fun b _ => mul_le_mul_of_nonneg_left
           (le_mean_stay hW hωr b hx (hlow x) r.measurable
@@ -605,13 +630,9 @@ theorem exists_le_VL (hW : W.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀) (hωr : 0 < 
     ∃ c, 0 < c ∧ (∀ x, m.ωr * c ≤ W.wideLow m Vbar x) ∧ (∀ x, c ≤ W.wideVL m Vbar VLbar x) ∧
       ∀ᶠ n in l, (∀ x, m.ωr * c ≤ W.gridLow m (r n) Vbar x) ∧
         ∀ x, c ≤ W.gridVL m (r n) Vbar VLbar x := by
-  obtain ⟨c₂, hc₂, h2⟩ : ∃ c, 0 < c ∧ ∀ x, c ≤ VLbar x := by
-    rcases isEmpty_or_nonempty S with hS | hS
-    · exact ⟨1, one_pos, fun x => (hS.false x).elim⟩
-    · obtain ⟨x₀, -, hx₀⟩ := isCompact_univ.exists_isMinOn univ_nonempty hVL.continuousOn
-      exact ⟨VLbar x₀, h0 x₀, fun x => hx₀ (mem_univ x)⟩
+  obtain ⟨c₂, hc₂, h2⟩ := exists_pos_le hVL h0
   obtain ⟨hPt, hPn⟩ := tendsto_of_counts hW hζ hp hr hV h1
-    (continuousOn_levelP m.ζ m.ξ hW.humans_pos)
+    (continuousOn_levelP m.ζ m.ξ one_pos hW.humans_pos)
   obtain ⟨M, hM⟩ := hPt.bdd
   have key : ∀ P : ℝ, |P| ≤ M + 1 → (2 : ℝ) ^ (-(|m.η| * (M + 1))) ≤ (2 : ℝ) ^ (-(m.η * P)) :=
     fun P hP => (Real.rpow_le_rpow_left_iff one_lt_two).2 (neg_le_neg ((le_abs_self _).trans
@@ -742,7 +763,7 @@ theorem tendsto_of_after (hW : W.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀) (hωr : 
   obtain ⟨c, hc, -, h2, h3⟩ := exists_le_VL hW hζ hp hωr hr hV h1 hVL h0
   obtain ⟨h4, h5⟩ := tendsto_gridVL hW hζ hp hr hV h1 hVL
   obtain ⟨M, hM⟩ := h4.bdd
-  simp only [gridAfter_eq hW]
+  simp only [gridAfter_eq hW.fits]
   have h6 := fun b => tendsto_mean_move hW hr b (continuous_const (y := (1 : ℝ))) h4 h5
   simp only [mul_one] at h6
   refine tendstoUniformlyOn_comp_ge (hg c hc) hW.end_meas
@@ -781,7 +802,7 @@ theorem tendsto_of_withStay (hW : W.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀) (hωr
   obtain ⟨h5, h6⟩ := tendsto_gridVL hW hζ hp hr hV h1 hVL
   obtain ⟨h7, h8⟩ := tendsto_gridLow hW hζ hp hr hV h1
   obtain ⟨M, hM⟩ := h5.bdd
-  simp only [gridAct_eq hW]
+  simp only [gridAct_eq hW.fits]
   have h9 := fun b => tendsto_gridStay (m := m) hW hr b h7 h8 h5 h6
   refine tendstoUniformlyOn_comp_ge (hg c hc) hW.end_meas
     (f := fun b x => W.withStay m (W.wideLow m Vbar x) (W.wideVL m Vbar VLbar) b x)

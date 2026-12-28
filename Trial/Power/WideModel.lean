@@ -17,9 +17,12 @@ so the sum over the next states becomes an integral (`wideV_move`):
 Power now, long-term power and the rule are as in `CompoundMetric.lean`, with integrals over the
 next state (`wideVL_move`). `WideGrid.lean` has the model on a grid. `WideGridLimit.lean` and
 `WideGridLow.lean` prove that the metric on ever finer grids tends to this one. `WideSteer.lean` is
-an example. Specification: `notes/weighted-metric.md`, Section 7.5.
+an example. The behaviour of the robot is part of the data here; `WideLoop.lean` treats a robot that
+follows the soft rule of its own metric. Specification: `notes/weighted-metric.md`, Section 7.5.
 
 * `WideModel`: the data. `rank` is a number that every move lowers, so every play ends.
+* `WideModel.Fits`: the conditions at each single state, without a topology. `WideModel.Ok`: these
+  and continuity.
 * `wideV`, `wideI`, `wideP`, `wideLow`, `wideVL`, `wideL`, `wideQ`, `wideQMove`, `widePi`,
   `widePiMove`: the metric and the robot's rule.
 * `wideV_unique`, `wideVL_unique`: the equations have only one solution.
@@ -117,6 +120,44 @@ structure Ok [Fintype Ar] [TopologicalSpace J] [TopologicalSpace S] : Prop where
   robot_cont : ∀ b, ∀ x ∉ frontier W.terminal, ContinuousAt (fun x => W.robot x b) x
   /-- the rank is continuous -/
   rank_cont : Continuous W.rank
+
+/-- **The conditions at each single state**, without a topology: signs, total chances, and that
+every move lowers the rank. They allow a behaviour of the robot that jumps from state to state.
+
+* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideModel` (all but the instance implicit)
+* `W`: the model
+* `[Fintype Ar]`: finitely many actions of the robot
+
+The result is a proposition, the conjunction of the fields. -/
+structure Fits [Fintype Ar] : Prop where
+  /-- the volume of all states is finite -/
+  vol_fin : IsFiniteMeasure W.vol
+  /-- the weights of actions are positive -/
+  actW_pos : ∀ h a, 0 < W.actW h a
+  /-- every player stands for a positive number of persons -/
+  humans_pos : ∀ h, 0 < W.humans h
+  /-- chances are not negative -/
+  aim_nonneg : ∀ h a j x y, 0 ≤ W.aim h a j x y
+  /-- they can be added up over the landings -/
+  aim_int : ∀ h a j x, Integrable (W.aim h a j x) W.vol
+  /-- their total is at most 1 -/
+  aim_le : ∀ h a j, ∀ x ∉ W.terminal, ∫ y, W.aim h a j x y ∂W.vol ≤ 1
+  /-- one can only land at states of a lower rank -/
+  aim_rank : ∀ h a j, ∀ x ∉ W.terminal, ∀ y, W.rank x ≤ W.rank y → W.aim h a j x y = 0
+  /-- chances are not negative -/
+  move_nonneg : ∀ b x y, 0 ≤ W.move b x y
+  /-- they can be added up over the landings -/
+  move_int : ∀ b x, Integrable (W.move b x) W.vol
+  /-- their total is 1 -/
+  move_prob : ∀ b, ∀ x ∉ W.terminal, ∫ y, W.move b x y ∂W.vol = 1
+  /-- a move leads to a state of a lower rank -/
+  move_rank : ∀ b, ∀ x ∉ W.terminal, ∀ y, W.rank x ≤ W.rank y → W.move b x y = 0
+  /-- no move has a negative duration -/
+  dur_nonneg : ∀ b x y, 0 ≤ W.dur b x y
+  /-- the robot's chances are not negative -/
+  robot_nonneg : ∀ x b, 0 ≤ W.robot x b
+  /-- they add up to 1 -/
+  robot_sum : ∀ x, ∑ b, W.robot x b = 1
 
 /-- **The greatest chance per volume** with which `h` can take the action `a` and land at `y`.
 
@@ -351,15 +392,87 @@ noncomputable def widePiMove (m : MetricPar) (Vbar : H → S → ℝ) (VLbar : S
     ℝ :=
   softRule Finset.univ m.β (W.wideQMove m Vbar VLbar x) b
 
+variable {W}
+
+section Topology
+
+variable [TopologicalSpace J] [TopologicalSpace S] [CompactSpace S] [OpensMeasurableSpace S]
+
+omit [Fintype H] [Fintype A] in
+/-- The total chance to land anywhere, of one way to aim, is integrable.
+
+* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideModel` (all but the instance implicit)
+* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `W`: the model (implicit)
+* `[CompactSpace S]`: the space of the states is compact
+* `[OpensMeasurableSpace S]`: open sets of states are measurable
+* `hW`: the conditions on the data
+* `h`: the player
+* `a`: the own action, or none
+* `j`: the way to aim
+* `x`: the state
+
+The result is an integrability. -/
+theorem integrable_aim (hW : W.Ok) (h : H) (a : Option A) (j : J) (x : S) :
+    Integrable (W.aim h a j x) W.vol := by
+  have := hW.vol_fin
+  have hc : Continuous (W.aim h a j x) :=
+    (hW.aim_cont h a).comp (continuous_const.prodMk (continuous_const.prodMk continuous_id))
+  obtain ⟨M, hM⟩ := isCompact_univ.exists_bound_of_continuousOn hc.continuousOn
+  exact Integrable.of_bound hc.measurable.aestronglyMeasurable M
+    (Filter.Eventually.of_forall fun y => hM y (Set.mem_univ y))
+
+omit [Fintype H] [Fintype A] in
+/-- The chance to land anywhere if nobody aims at anything is integrable.
+
+* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[CompactSpace S]`,
+  `[OpensMeasurableSpace S]`, `hW`, `x`: as in `integrable_aim`
+* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `b`: the robot's action
+
+The result is an integrability. -/
+theorem integrable_move (hW : W.Ok) (b : Ar) (x : S) : Integrable (W.move b x) W.vol := by
+  have := hW.vol_fin
+  have hc : Continuous (W.move b x) := (hW.move_cont b).comp (continuous_const.prodMk continuous_id)
+  obtain ⟨M, hM⟩ := isCompact_univ.exists_bound_of_continuousOn hc.continuousOn
+  exact Integrable.of_bound hc.measurable.aestronglyMeasurable M
+    (Filter.Eventually.of_forall fun y => hM y (Set.mem_univ y))
+
+omit [Fintype H] [Fintype A] in
+/-- **Sound data meet the conditions at each state.**
+
+* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[CompactSpace S]`,
+  `[OpensMeasurableSpace S]`, `hW`: as in `integrable_aim`
+* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+
+The result is the weaker structure of conditions. -/
+theorem Ok.fits (hW : W.Ok) : W.Fits where
+  vol_fin := hW.vol_fin
+  actW_pos := hW.actW_pos
+  humans_pos := hW.humans_pos
+  aim_nonneg := hW.aim_nonneg
+  aim_int := integrable_aim hW
+  aim_le := hW.aim_le
+  aim_rank := hW.aim_rank
+  move_nonneg := hW.move_nonneg
+  move_int := integrable_move hW
+  move_prob := hW.move_prob
+  move_rank := hW.move_rank
+  dur_nonneg := hW.dur_nonneg
+  robot_nonneg := hW.robot_nonneg
+  robot_sum := hW.robot_sum
+
+end Topology
+
 /-! ## The equations -/
 
-variable {W} [TopologicalSpace J] [TopologicalSpace S] {m : MetricPar}
+variable {m : MetricPar}
 
 omit [Fintype H] [Fintype A] in
 /-- Nobody can land at a state whose rank is not lower.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideModel` (all but the instance implicit)
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `W`: the model (implicit)
 * `hW`: the conditions on the data
 * `h`: the player
@@ -370,7 +483,7 @@ omit [Fintype H] [Fintype A] in
 * `hy`: its rank is not lower
 
 The result is an equality. -/
-theorem reach_eq_zero (hW : W.Ok) (h : H) (a : Option A) {x y : S} (hx : x ∉ W.terminal)
+theorem reach_eq_zero (hW : W.Fits) (h : H) (a : Option A) {x y : S} (hx : x ∉ W.terminal)
     (hy : W.rank x ≤ W.rank y) : W.reach h a x y = 0 := by
   rw [reach, funext fun j => hW.aim_rank h a j x hx y hy, Real.iSup_const_zero]
 
@@ -379,13 +492,13 @@ omit [Fintype H] in
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `hW`, `h`, `x`, `y`, `hx`, `hy`: as in
   `reach_eq_zero`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype A]`: finitely many own actions
 * `m`: the parameters of the metric (implicit)
 * `hζ`: `ζ` is positive
 
 The result is an equality. -/
-theorem countDens_eq_zero (hW : W.Ok) (hζ : 0 < m.ζ) (h : H) {x y : S} (hx : x ∉ W.terminal)
+theorem countDens_eq_zero (hW : W.Fits) (hζ : 0 < m.ζ) (h : H) {x y : S} (hx : x ∉ W.terminal)
     (hy : W.rank x ≤ W.rank y) : W.countDens m h x y = 0 :=
   Finset.sum_eq_zero fun a _ => by
     rw [reach_eq_zero hW h a hx hy, Real.zero_rpow hζ.ne', mul_zero]
@@ -394,7 +507,7 @@ omit [Fintype H] in
 /-- One step of the count reads the counts at states of a lower rank only.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideModel` (all but the instance implicit)
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `W`: the model (implicit)
 * `[Fintype A]`: finitely many own actions
 * `m`: the parameters of the metric (implicit)
@@ -404,7 +517,7 @@ omit [Fintype H] in
 * `h`: the player
 
 The result is that the step reads lower ranks only. -/
-theorem countStep_local (hW : W.Ok) (hζ : 0 < m.ζ) (Vbar : H → S → ℝ) (h : H) :
+theorem countStep_local (hW : W.Fits) (hζ : 0 < m.ζ) (Vbar : H → S → ℝ) (h : H) :
     RankLocal W.rank (W.countStep m Vbar h) := fun x v v' hv => by
   unfold countStep
   split_ifs with hx
@@ -421,11 +534,11 @@ omit [Fintype H] in
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype A]`, `m`, `hW`, `hζ`, `Vbar`, `h`:
   as in `countStep_local`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `x`: the state
 
 The result is an equality. -/
-theorem wideV_eq (hW : W.Ok) (hζ : 0 < m.ζ) (Vbar : H → S → ℝ) (h : H) (x : S) :
+theorem wideV_eq (hW : W.Fits) (hζ : 0 < m.ζ) (Vbar : H → S → ℝ) (h : H) (x : S) :
     W.wideV m Vbar h x = W.countStep m Vbar h x (W.wideV m Vbar h) :=
   rankFix_eq (countStep_local hW hζ Vbar h) _ x
 
@@ -434,11 +547,11 @@ omit [Fintype H] in
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype A]`, `m`, `hW`, `hζ`, `Vbar`, `h`:
   as in `countStep_local`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `v`, `hv`: numbers that meet the equation
 
 The result is an equality of functions. -/
-theorem wideV_unique (hW : W.Ok) (hζ : 0 < m.ζ) (Vbar : H → S → ℝ) (h : H) (v : S → ℝ)
+theorem wideV_unique (hW : W.Fits) (hζ : 0 < m.ζ) (Vbar : H → S → ℝ) (h : H) (v : S → ℝ)
     (hv : ∀ x, v x = W.countStep m Vbar h x v) : v = W.wideV m Vbar h :=
   rankFix_unique (countStep_local hW hζ Vbar h) _ v hv
 
@@ -447,12 +560,12 @@ omit [Fintype H] in
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype A]`, `m`, `hW`, `hζ`, `Vbar`, `h`:
   as in `countStep_local`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `x`: the state (implicit)
 * `hx`: the model ends there
 
 The result is an equality. -/
-theorem wideV_end (hW : W.Ok) (hζ : 0 < m.ζ) (Vbar : H → S → ℝ) (h : H) {x : S}
+theorem wideV_end (hW : W.Fits) (hζ : 0 < m.ζ) (Vbar : H → S → ℝ) (h : H) {x : S}
     (hx : x ∈ W.terminal) : W.wideV m Vbar h x = Vbar h x := by
   rw [wideV_eq hW hζ, countStep, ite_eq_left hx]
 
@@ -461,12 +574,12 @@ omit [Fintype H] in
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype A]`, `m`, `hW`, `hζ`, `Vbar`, `h`:
   as in `countStep_local`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `x`: the state (implicit)
 * `hx`: the model goes on there
 
 The result is an equality. -/
-theorem wideV_move (hW : W.Ok) (hζ : 0 < m.ζ) (Vbar : H → S → ℝ) (h : H) {x : S}
+theorem wideV_move (hW : W.Fits) (hζ : 0 < m.ζ) (Vbar : H → S → ℝ) (h : H) {x : S}
     (hx : x ∉ W.terminal) :
     W.wideV m Vbar h x = 1 + ∫ y, W.countDens m h x y * W.wideV m Vbar h y ∂W.vol := by
   conv_lhs => rw [wideV_eq hW hζ, countStep, ite_eq_right hx]
@@ -475,7 +588,7 @@ omit [Fintype H] [Fintype A] in
 /-- One step of long-term power reads the values at states of a lower rank only.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideModel` (all but the instance implicit)
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `W`: the model (implicit)
 * `m`: the parameters of the metric (implicit)
 * `hW`: the conditions on the data
@@ -483,7 +596,7 @@ omit [Fintype H] [Fintype A] in
 * `VLbar`: the numbers of long-term power where the model ends
 
 The result is that the step reads lower ranks only. -/
-theorem lowStep_local (hW : W.Ok) (low VLbar : S → ℝ) :
+theorem lowStep_local (hW : W.Fits) (low VLbar : S → ℝ) :
     RankLocal W.rank (W.lowStep m low VLbar) := fun x v v' hv => by
   unfold lowStep
   split_ifs with hx
@@ -500,13 +613,13 @@ theorem lowStep_local (hW : W.Ok) (low VLbar : S → ℝ) :
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype A]`, `m`, `hW`, `Vbar`: as in
   `countStep_local`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype H]`: finitely many players
 * `VLbar`: the numbers of long-term power where the model ends
 * `x`: the state
 
 The result is an equality. -/
-theorem wideVL_eq (hW : W.Ok) (Vbar : H → S → ℝ) (VLbar : S → ℝ) (x : S) :
+theorem wideVL_eq (hW : W.Fits) (Vbar : H → S → ℝ) (VLbar : S → ℝ) (x : S) :
     W.wideVL m Vbar VLbar x = W.lowStep m (W.wideLow m Vbar) VLbar x (W.wideVL m Vbar VLbar) :=
   rankFix_eq (lowStep_local hW _ VLbar) _ x
 
@@ -514,13 +627,13 @@ theorem wideVL_eq (hW : W.Ok) (Vbar : H → S → ℝ) (VLbar : S → ℝ) (x : 
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype A]`, `m`, `hW`, `Vbar`: as in
   `countStep_local`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype H]`: finitely many players
 * `VLbar`: the numbers of long-term power where the model ends
 * `v`, `hv`: numbers that meet the equation
 
 The result is an equality of functions. -/
-theorem wideVL_unique (hW : W.Ok) (Vbar : H → S → ℝ) (VLbar : S → ℝ) (v : S → ℝ)
+theorem wideVL_unique (hW : W.Fits) (Vbar : H → S → ℝ) (VLbar : S → ℝ) (v : S → ℝ)
     (hv : ∀ x, v x = W.lowStep m (W.wideLow m Vbar) VLbar x v) : v = W.wideVL m Vbar VLbar :=
   rankFix_unique (lowStep_local hW _ VLbar) _ v hv
 
@@ -528,14 +641,14 @@ theorem wideVL_unique (hW : W.Ok) (Vbar : H → S → ℝ) (VLbar : S → ℝ) (
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype A]`, `m`, `hW`, `Vbar`: as in
   `countStep_local`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype H]`: finitely many players
 * `VLbar`: the numbers of long-term power where the model ends
 * `x`: the state (implicit)
 * `hx`: the model ends there
 
 The result is an equality. -/
-theorem wideVL_end (hW : W.Ok) (Vbar : H → S → ℝ) (VLbar : S → ℝ) {x : S}
+theorem wideVL_end (hW : W.Fits) (Vbar : H → S → ℝ) (VLbar : S → ℝ) {x : S}
     (hx : x ∈ W.terminal) : W.wideVL m Vbar VLbar x = VLbar x := by
   rw [wideVL_eq hW, lowStep, ite_eq_left hx]
 
@@ -544,14 +657,14 @@ do, with integrals over the next state.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype A]`, `m`, `hW`, `Vbar`: as in
   `countStep_local`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype H]`: finitely many players
 * `VLbar`: the numbers of long-term power where the model ends
 * `x`: the state (implicit)
 * `hx`: the model goes on there
 
 The result is an equality. -/
-theorem wideVL_move (hW : W.Ok) (Vbar : H → S → ℝ) (VLbar : S → ℝ) {x : S}
+theorem wideVL_move (hW : W.Fits) (Vbar : H → S → ℝ) (VLbar : S → ℝ) {x : S}
     (hx : x ∉ W.terminal) : W.wideVL m Vbar VLbar x = ∑ b, W.robot x b *
       W.withStay m (W.wideLow m Vbar x) (W.wideVL m Vbar VLbar) b x := by
   conv_lhs => rw [wideVL_eq hW, lowStep, ite_eq_right hx]

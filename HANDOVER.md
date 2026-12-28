@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 05:17 UTC)
+## Resume here (28 December 2026, 06:35 UTC)
 
-- **State.** `main` is at merge batch 126 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 127 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,36 +16,32 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 127, a robot that follows its own soft rule on a continuum of states (see
+- **Running**: batch 128, how near the metric on a grid is to that on a continuum of states (see
   "Next"). Since 27 December, 20:12 UTC, the session that had made the merge of 19 December goes on,
   on a machine and an account of its own and without agents. It works in one checkout, makes one
-  gate per batch there, and pushes to `main` only. The merge batches 1 to 126 are on `main`; the
+  gate per batch there, and pushes to `main` only. The merge batches 1 to 127 are on `main`; the
   generated files are at batch 126. Files that have not passed the gate yet are kept in the private
   folder `drafts/merge-tools/b<batch>/`. The paper draft (private folder `drafts/paper-power/`, 139
   pages) is in step with `main` up to batch 126. The short document on one candidate metric, which
   the user asked for in December, is up to date with batch 125 (4 pages, private folder
   `drafts/power-variant/`; the user has the version of batch 124, sent on 28 December, 04:27 UTC).
-  The weekly limit of this account stood at 32 % at 05:10 UTC, 28 December, and is reset on 1
+  The weekly limit of this account stood at 34 % at 06:35 UTC, 28 December, and is reset on 1
   January, 10:00 UTC. The user, 27 December: "do it economically! keep pushing regularly, and stop
   when reaching 95% of the weekly usage limit.", "before the 95% limit, only stop when you have a
   blocker that only i can resolve and nothing else can be done instead." (ruling 124), and "when a
   5-hour limit lifts, always resume automatically (set a trigger!)" (ruling 125).
-- **Next, in this order.** (1) Batch 127: on a continuum of states exactly one behaviour of the
-  robot follows the soft rule of its own metric, and the behaviours that do so on ever finer grids
-  tend to it. Plan: in `WideGrid.lean` weaken `WideModel.Ok` to conditions at each state
-  (`WideModel.Fits`, without a topology); let the chances of the persons depend on what the robot
-  does (`WideOpen`, `.under`); one step for a sequence of models that tends to a model; then
-  `tendstoUniformly_solution` for `V_h` and `V_L` together. (2) Batch 128: how near the metric on a
-  grid is, for densities with a Lipschitz bound. Then perhaps the bound of batch 124 without its
-  second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. (3) Open points of the notes:
-  `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md`
-  Section 10; further marks "by hand" in Lean headers and in the notes on power
-  (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session looks for
-  the next useful work itself (ruling 124). After each two or three batches the generated files
-  (`tools/browser/build.py`, `tools/map/map.py`). The private reference page for the user ("What the
-  definitions say", state of batch 88) belongs to another account and cannot be reached from here;
-  it needs no change, because no definition behind a main theorem has changed since (compared on 27
-  December).
+- **Next, in this order.** (1) The paper for batch 127 (claims from X127; private). (2) Batch 128:
+  how near the metric on a grid is, with an explicit bound by the size of the cells, for densities
+  with a Lipschitz bound; first for the counts and the power of people, then for long-term power.
+  Then perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln 2`, which does not fall
+  with the rate. (3) Open points of the notes: `notes/weighted-metric.md` Section 8,
+  `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10; further marks "by hand" in
+  Lean headers and in the notes on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When
+  this list is done, the session looks for the next useful work itself (ruling 124). After each two
+  or three batches the generated files (`tools/browser/build.py`, `tools/map/map.py`). The private
+  reference page for the user ("What the definitions say", state of batch 88) belongs to another
+  account and cannot be reached from here; it needs no change, because no definition behind a main
+  theorem has changed since (compared on 27 December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -82,7 +78,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 126 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 127 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -781,6 +777,22 @@ step, is in `HISTORY.md`.
   `WideSteer.lean`: an example in closed form, steering along a closed track (`steer_count`). Text:
   `notes/weighted-metric.md`, Section 7.5; this settles the second half of the first open point in
   Section 8 there.
+- **Merge batch 127 (28 December, GATE-OK at 06:35 UTC): a robot that follows the soft rule of its
+  own metric on a continuum of states** (five new files in `Trial/Power/`). What a person can reach
+  depends on what the robot is going to do, and the robot's soft rule reads the metric.
+  `WideLoop.lean`: on a continuum exactly one behaviour of the robot is the soft rule of the metric
+  that it makes, on the states where the model goes on (`exists_follows`, `follows_unique`), and the
+  same holds on every grid that keeps the rank (`exists_followsOn`, `followsOn_unique`).
+  `WideLoopLimit.lean`, `WideOwnRule.lean`: on ever finer grids these behaviours tend to the one on
+  the continuum, uniformly in the states where the model goes on, and so do their metrics
+  (`tendsto_follows`, `tendsto_follows_V` to `_L`; in one sentence `exists_tendsto_follows`); the
+  behaviour on the continuum is continuous outside of the closure of the states where the model ends
+  (`continuousAt_follows`). `GridDens.lean`: what a small cell adds per volume, for all parameters
+  at once. `WideKeep.lean`: an example, a person who drives while the robot can keep the steering in
+  order (`keep_last`, `keep_more`). In the files of batch 126 the equations now need only conditions
+  at each single state (`WideModel.Fits`). Only for the note's form of the rule; the form whose
+  value counts the present stay is open on a continuum. Text: `notes/weighted-metric.md`, Section
+  7.5.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

@@ -20,7 +20,7 @@ integrals.
 `onGrid_rankLaw`, `onGrid_sound`, `onGrid_flow`: this is a sound model. `gridV_move`, `gridVL_move`,
 `gridAfter_eq`, `gridAct_eq`: the equations of its metric in the form of `WideModel.lean`, with an
 integrand that is constant on cells. The metric is that of the hierarchy of this one model
-(`Hierarchy.single`).
+(`Hierarchy.single`). All this needs the conditions at each single state only (`WideModel.Fits`).
 -/
 
 namespace SafeAgents
@@ -69,84 +69,47 @@ noncomputable def onGrid [Fintype A] [Fintype Ar] (r : SimpleFunc S S) :
     ∑ y ∈ r.range, Finsupp.single (W.dur b x y, y) (∫ z in r ⁻¹' {y}, W.move b x z ∂W.vol)
   rank := W.rank
 
-variable {W} [Fintype Ar] [TopologicalSpace J] [TopologicalSpace S]
+variable {W} [Fintype Ar]
 
 /-! ## Chances in a cell -/
 
-/-- The total chance to land anywhere, of one way to aim, is integrable.
-
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideModel` (all but the instance implicit)
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
-* `W`: the model (implicit)
-* `[CompactSpace S]`: the space of the states is compact
-* `[OpensMeasurableSpace S]`: open sets of states are measurable
-* `[SecondCountableTopology S]`: the topology of the states has a countable basis
-* `hW`: the conditions on the data
-* `h`: the player
-* `a`: the own action, or none
-* `j`: the way to aim
-* `x`: the state
-
-The result is an integrability. -/
-theorem integrable_aim [CompactSpace S] [OpensMeasurableSpace S] [SecondCountableTopology S]
-    (hW : W.Ok) (h : H) (a : Option A) (j : J) (x : S) : Integrable (W.aim h a j x) W.vol := by
-  have := hW.vol_fin
-  have hc : Continuous (W.aim h a j x) :=
-    (hW.aim_cont h a).comp (continuous_const.prodMk (continuous_const.prodMk continuous_id))
-  obtain ⟨M, hM⟩ := isCompact_univ.exists_bound_of_continuousOn hc.continuousOn
-  exact Integrable.of_bound hc.measurable.aestronglyMeasurable M
-    (Filter.Eventually.of_forall fun y => hM y (Set.mem_univ y))
-
-/-- The chance to land anywhere if nobody aims at anything is integrable.
-
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[CompactSpace S]`,
-  `[OpensMeasurableSpace S]`, `[SecondCountableTopology S]`, `hW`, `x`: as in `integrable_aim`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
-* `b`: the robot's action
-
-The result is an integrability. -/
-theorem integrable_move [CompactSpace S] [OpensMeasurableSpace S] [SecondCountableTopology S]
-    (hW : W.Ok) (b : Ar) (x : S) : Integrable (W.move b x) W.vol := by
-  have := hW.vol_fin
-  have hc : Continuous (W.move b x) := (hW.move_cont b).comp (continuous_const.prodMk continuous_id)
-  obtain ⟨M, hM⟩ := isCompact_univ.exists_bound_of_continuousOn hc.continuousOn
-  exact Integrable.of_bound hc.measurable.aestronglyMeasurable M
-    (Filter.Eventually.of_forall fun y => hM y (Set.mem_univ y))
-
 /-- The chance to land in a cell is not negative.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `hW`, `h`, `a`, `x`: as in `integrable_aim`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideModel` (all but the instance implicit)
+* `W`: the model (implicit)
+* `[Fintype Ar]`: finitely many actions of the robot
+* `hW`: the conditions at each state
 * `r`: the grid
+* `h`: the player
+* `a`: the own action, or none
+* `x`: the state
 * `y`: the point of a cell
 
 The result is an inequality. -/
-theorem cellChance_nonneg (hW : W.Ok) (r : SimpleFunc S S) (h : H) (a : Option A) (x y : S) :
+theorem cellChance_nonneg (hW : W.Fits) (r : SimpleFunc S S) (h : H) (a : Option A) (x y : S) :
     0 ≤ W.cellChance r h a x y :=
   Real.iSup_nonneg fun j => integral_nonneg fun z => hW.aim_nonneg h a j x z
 
 /-- It is at most 1.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[CompactSpace S]`,
-  `[OpensMeasurableSpace S]`, `[SecondCountableTopology S]`, `hW`, `h`, `a`, `x`: as in
-  `integrable_aim`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `hW`, `h`, `a`, `x`: as in
+  `cellChance_nonneg`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `r`: the grid
 * `hx`: the model goes on there
 * `y`: the point of a cell
 
 The result is an inequality. -/
-theorem cellChance_le [CompactSpace S] [OpensMeasurableSpace S] [SecondCountableTopology S]
-    (hW : W.Ok) (r : SimpleFunc S S) (h : H) (a : Option A) {x : S} (hx : x ∉ W.terminal)
-    (y : S) : W.cellChance r h a x y ≤ 1 :=
-  Real.iSup_le (fun j => (setIntegral_le_integral (integrable_aim hW h a j x)
+theorem cellChance_le (hW : W.Fits) (r : SimpleFunc S S) (h : H) (a : Option A) {x : S}
+    (hx : x ∉ W.terminal) (y : S) : W.cellChance r h a x y ≤ 1 :=
+  Real.iSup_le (fun j => (setIntegral_le_integral (hW.aim_int h a j x)
     (Filter.Eventually.of_forall fun z => hW.aim_nonneg h a j x z)).trans (hW.aim_le h a j x hx))
     zero_le_one
 
 /-- Nobody can land in a cell whose rank is not lower.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideModel` (all but the instance implicit)
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `W`: the model (implicit)
 * `hW`: the conditions on the data
 * `r`: the grid (implicit)
@@ -160,7 +123,7 @@ theorem cellChance_le [CompactSpace S] [OpensMeasurableSpace S] [SecondCountable
 * `hy`: its rank is not lower
 
 The result is an equality. -/
-theorem cellChance_eq_zero (hW : W.Ok) {r : SimpleFunc S S} (hr : ∀ z, W.rank (r z) = W.rank z)
+theorem cellChance_eq_zero (hW : W.Fits) {r : SimpleFunc S S} (hr : ∀ z, W.rank (r z) = W.rank z)
     [MeasurableSingletonClass S] (h : H) (a : Option A) {x y : S} (hx : x ∉ W.terminal)
     (hy : W.rank x ≤ W.rank y) : W.cellChance r h a x y = 0 := by
   have e : ∀ j, ∫ z in r ⁻¹' {y}, W.aim h a j x z ∂W.vol = 0 := fun j =>
@@ -174,11 +137,11 @@ theorem cellChance_eq_zero (hW : W.Ok) {r : SimpleFunc S S} (hr : ∀ z, W.rank 
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `hW`, `r`, `hr`, `x`, `y`, `hx`, `hy`: as in
   `cellChance_eq_zero`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `b`: the robot's action
 
 The result is an equality. -/
-theorem cellMove_eq_zero (hW : W.Ok) {r : SimpleFunc S S} (hr : ∀ z, W.rank (r z) = W.rank z)
+theorem cellMove_eq_zero (hW : W.Fits) {r : SimpleFunc S S} (hr : ∀ z, W.rank (r z) = W.rank z)
     (b : Ar) {x y : S} (hx : x ∉ W.terminal) (hy : W.rank x ≤ W.rank y) :
     ∫ z in r ⁻¹' {y}, W.move b x z ∂W.vol = 0 :=
   setIntegral_eq_zero_of_forall_eq_zero fun z hz => hW.move_rank b x hx z (by
@@ -188,20 +151,18 @@ theorem cellMove_eq_zero (hW : W.Ok) {r : SimpleFunc S S} (hr : ∀ z, W.rank (r
 
 /-- The chances to land in the cells add up to 1.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[CompactSpace S]`,
-  `[OpensMeasurableSpace S]`, `[SecondCountableTopology S]`, `hW`, `x`: as in `integrable_aim`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `hW`, `x`: as in `cellChance_nonneg`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `[MeasurableSingletonClass S]`: single states are measurable
 * `r`: the grid
 * `b`: the robot's action
 * `hx`: the model goes on there
 
 The result is an equality. -/
-theorem sum_cellMove [CompactSpace S] [OpensMeasurableSpace S] [SecondCountableTopology S]
-    [MeasurableSingletonClass S] (hW : W.Ok) (r : SimpleFunc S S) (b : Ar) {x : S}
-    (hx : x ∉ W.terminal) :
+theorem sum_cellMove [MeasurableSingletonClass S] (hW : W.Fits) (r : SimpleFunc S S) (b : Ar)
+    {x : S} (hx : x ∉ W.terminal) :
     ∑ y ∈ r.range, ∫ z in r ⁻¹' {y}, W.move b x z ∂W.vol = 1 := by
-  have e := sum_grid_mul r (integrable_move hW b x) fun _ => 1
+  have e := sum_grid_mul r (hW.move_int b x) fun _ => 1
   simp only [mul_one] at e
   rw [← e, hW.move_prob b x hx]
 
@@ -209,7 +170,7 @@ theorem sum_cellMove [CompactSpace S] [OpensMeasurableSpace S] [SecondCountableT
 
 variable [Fintype A]
 
-omit [MeasurableSpace S] [TopologicalSpace S] [Fintype A] [Fintype Ar] [TopologicalSpace J] in
+omit [MeasurableSpace S] [Fintype A] [Fintype Ar] in
 /-- The mean over a law with one value.
 
 * `α`: the outcomes (implicit)
@@ -221,7 +182,6 @@ theorem expect_single_real {α : Type} (a : α) (c : ℝ) (f : α → ℝ) :
     Meas.expect (Finsupp.single a c) f = c * f a := by
   rw [Meas.expect, Finsupp.sum_single_index (by rw [zero_smul]), smul_eq_mul]
 
-omit [TopologicalSpace J] [TopologicalSpace S] in
 /-- The model on a grid ends at the same states.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `[Fintype Ar]`, `W`, `r`, `x`: as in
@@ -233,7 +193,6 @@ theorem onGrid_terminal_true {W : WideModel H A Ar J S} {r : SimpleFunc S S} {x 
     (W.onGrid r).terminal x = true ↔ x ∈ W.terminal := by
   classical exact decide_eq_true_iff
 
-omit [TopologicalSpace J] [TopologicalSpace S] in
 /-- The model on a grid goes on at the same states.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `[Fintype Ar]`, `W`, `r`, `x`: as in
@@ -245,7 +204,6 @@ theorem onGrid_terminal_false {W : WideModel H A Ar J S} {r : SimpleFunc S S} {x
     (W.onGrid r).terminal x = false ↔ x ∉ W.terminal := by
   classical exact decide_eq_false_iff_not
 
-omit [TopologicalSpace J] [TopologicalSpace S] in
 /-- Every way of the model on a grid leads to a lower rank.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideModel` (all but the instance implicit)
@@ -258,7 +216,6 @@ The result is the rank law. -/
 theorem onGrid_rankLaw (W : WideModel H A Ar J S) (r : SimpleFunc S S) :
     (W.onGrid r).RankLaw := fun _ _ _ _ hy => (Finset.mem_filter.1 hy).2.1
 
-omit [TopologicalSpace J] [TopologicalSpace S] in
 /-- The mean after an action of the robot is a sum over the cells.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `[Fintype Ar]`, `W`, `r`, `x`: as in
@@ -275,7 +232,6 @@ theorem expect_moveLawOf (W : WideModel H A Ar J S) (r : SimpleFunc S S) (x : S)
   rw [compound_expect_sum]
   exact Finset.sum_congr rfl fun y _ => expect_single_real _ _ _
 
-omit [TopologicalSpace J] [TopologicalSpace S] in
 /-- The mean over a move is the mean over what the robot is expected to do.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `[Fintype Ar]`, `W`, `r`, `x`: as in
@@ -293,9 +249,8 @@ theorem expect_moveLaw (W : WideModel H A Ar J S) (r : SimpleFunc S S) (x : S)
 
 /-- The law of the next state on a grid is a probability.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[CompactSpace S]`,
-  `[OpensMeasurableSpace S]`, `[SecondCountableTopology S]`, `hW`, `x`: as in `integrable_aim`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `hW`, `x`: as in `cellChance_nonneg`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype A]`: finitely many own actions
 * `[MeasurableSingletonClass S]`: single states are measurable
 * `r`: the grid
@@ -303,9 +258,8 @@ theorem expect_moveLaw (W : WideModel H A Ar J S) (r : SimpleFunc S S) (x : S)
 * `b`: the robot's action
 
 The result says that the law is a probability. -/
-theorem onGrid_moveOf_prob [CompactSpace S] [OpensMeasurableSpace S] [SecondCountableTopology S]
-    [MeasurableSingletonClass S] (hW : W.Ok) (r : SimpleFunc S S) {x : S} (hx : x ∉ W.terminal)
-    (b : Ar) : Meas.IsProb ((W.onGrid r).moveLawOf x b) := by
+theorem onGrid_moveOf_prob [MeasurableSingletonClass S] (hW : W.Fits) (r : SimpleFunc S S) {x : S}
+    (hx : x ∉ W.terminal) (b : Ar) : Meas.IsProb ((W.onGrid r).moveLawOf x b) := by
   classical
   have h0 : ∀ y, 0 ≤ ∫ z in r ⁻¹' {y}, W.move b x z ∂W.vol := fun y =>
     integral_nonneg fun z => hW.move_nonneg b x z
@@ -322,17 +276,15 @@ theorem onGrid_moveOf_prob [CompactSpace S] [OpensMeasurableSpace S] [SecondCoun
 
 /-- **The model on a grid is sound.**
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[CompactSpace S]`,
-  `[OpensMeasurableSpace S]`, `[SecondCountableTopology S]`, `hW`: as in `integrable_aim`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `hW`: as in `cellChance_nonneg`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype A]`: finitely many own actions
 * `[MeasurableSingletonClass S]`: single states are measurable
 * `[Nonempty Ar]`: the robot has an action
 * `r`: the grid
 
 The result says that the data are sound. -/
-theorem onGrid_sound [CompactSpace S] [OpensMeasurableSpace S] [SecondCountableTopology S]
-    [MeasurableSingletonClass S] [Nonempty Ar] (hW : W.Ok) (r : SimpleFunc S S) :
+theorem onGrid_sound [MeasurableSingletonClass S] [Nonempty Ar] (hW : W.Fits) (r : SimpleFunc S S) :
     (W.onGrid r).Sound where
   stateW_pos y := by
     show 0 < if W.vol.real (r ⁻¹' {y}) = 0 then 1 else W.vol.real (r ⁻¹' {y})
@@ -369,13 +321,13 @@ theorem onGrid_sound [CompactSpace S] [OpensMeasurableSpace S] [SecondCountableT
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `hW`, `r`, `hr`, `x`: as in
   `cellChance_eq_zero`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype A]`: finitely many own actions
 * `hx`: the model on the grid goes on there
 * `d`: the wait and the landing
 
 The result is an equality. -/
-theorem onGrid_flow (hW : W.Ok) {r : SimpleFunc S S} (hr : ∀ z, W.rank (r z) = W.rank z) (x : S)
+theorem onGrid_flow (hW : W.Fits) {r : SimpleFunc S S} (hr : ∀ z, W.rank (r z) = W.rank z) (x : S)
     (hx : (W.onGrid r).terminal x = false) :
     ∀ d ∈ ((W.onGrid r).moveLaw x).support, W.rank d.2 < W.rank x := by
   classical
@@ -442,7 +394,6 @@ noncomputable def gridV (W : WideModel H A Ar J S) (m : MetricPar) (r : SimpleFu
     (Vbar : H → S → ℝ) (h : H) (x : S) : ℝ :=
   (W.gridHier r).metricV m (Hierarchy.singleBar Vbar) h [⟨(), x⟩]
 
-omit [TopologicalSpace J] [TopologicalSpace S] in
 /-- Where the model ends its count is the given number.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `[Fintype Ar]`, `W`, `r`, `h`, `x`: as in
@@ -463,7 +414,7 @@ theorem gridV_end (W : WideModel H A Ar J S) (m : MetricPar) (r : SimpleFunc S S
 integrand that is constant on each cell.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideModel` (all but the instance implicit)
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `W`: the model (implicit)
 * `[Fintype A]`: finitely many own actions
 * `[MeasurableSingletonClass S]`: single states are measurable
@@ -479,7 +430,7 @@ integrand that is constant on each cell.
 * `hx`: the model goes on there
 
 The result is an equality. -/
-theorem gridV_move [MeasurableSingletonClass S] (hW : W.Ok) {m : MetricPar} (hζ : 0 < m.ζ)
+theorem gridV_move [MeasurableSingletonClass S] (hW : W.Fits) {m : MetricPar} (hζ : 0 < m.ζ)
     (hp : 0 < m.p₀) {r : SimpleFunc S S} (hr : ∀ z, W.rank (r z) = W.rank z) (Vbar : H → S → ℝ)
     (h : H) {x : S} (hx : x ∉ W.terminal) : W.gridV m r Vbar h x =
       1 + ∫ z, W.gridDens m r h x z * W.gridV m r Vbar h (r z) ∂W.vol := by
@@ -553,7 +504,6 @@ noncomputable def gridVL (W : WideModel H A Ar J S) (m : MetricPar) (r : SimpleF
   (W.gridHier r).metricVL m (Hierarchy.singleBar Vbar)
     (Hierarchy.singleBar (fun _ : Unit => VLbar) ()) [⟨(), x⟩]
 
-omit [TopologicalSpace J] [TopologicalSpace S] in
 /-- Where the model ends `V_L` is the given number.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `[Fintype Ar]`, `[Fintype A]`, `W`, `m`, `r`,
@@ -604,9 +554,8 @@ noncomputable def gridStay (W : WideModel H A Ar J S) (m : MetricPar) (r : Simpl
 omit [Fintype H] [Fintype A] in
 /-- The mean over the cells is an integral.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[CompactSpace S]`,
-  `[OpensMeasurableSpace S]`, `[SecondCountableTopology S]`, `hW`, `x`: as in `integrable_aim`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `hW`, `x`: as in `cellChance_nonneg`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `[MeasurableSingletonClass S]`: single states are measurable
 * `m`: the parameters of the metric
 * `r`: the grid
@@ -615,13 +564,12 @@ omit [Fintype H] [Fintype A] in
 * `b`: the robot's action
 
 The result is an equality. -/
-theorem sum_cells_stay [CompactSpace S] [OpensMeasurableSpace S] [SecondCountableTopology S]
-    [MeasurableSingletonClass S] (hW : W.Ok) (m : MetricPar) (r : SimpleFunc S S) (low : ℝ)
-    (u : S → ℝ) (b : Ar) (x : S) :
+theorem sum_cells_stay [MeasurableSingletonClass S] (hW : W.Fits) (m : MetricPar)
+    (r : SimpleFunc S S) (low : ℝ) (u : S → ℝ) (b : Ar) (x : S) :
     ∑ y ∈ r.range, (∫ z in r ⁻¹' {y}, W.move b x z ∂W.vol) *
       (low * stayExp m.ωr (W.dur b x y) + expFactor m.ωr (W.dur b x y) * u y) =
         W.gridStay m r low u b x := by
-  rw [gridStay, sum_grid_mul r (integrable_move hW b x) fun y =>
+  rw [gridStay, sum_grid_mul r (hW.move_int b x) fun y =>
     stayExp m.ωr (W.dur b x y) * low + expFactor m.ωr (W.dur b x y) * u y]
   exact Finset.sum_congr rfl fun y _ => by rw [mul_comm low]
 
@@ -630,16 +578,12 @@ integrals over the next state.
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype A]`,
   `[MeasurableSingletonClass S]`, `hW`, `m`, `r`, `hr`, `Vbar`, `x`, `hx`: as in `gridV_move`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype H]`: finitely many players
-* `[CompactSpace S]`: the space of the states is compact
-* `[OpensMeasurableSpace S]`: open sets of states are measurable
-* `[SecondCountableTopology S]`: the topology of the states has a countable basis
 * `VLbar`: the numbers of long-term power where the model ends
 
 The result is an equality. -/
-theorem gridVL_move [CompactSpace S] [OpensMeasurableSpace S] [SecondCountableTopology S]
-    [MeasurableSingletonClass S] (hW : W.Ok) (m : MetricPar) {r : SimpleFunc S S}
+theorem gridVL_move [MeasurableSingletonClass S] (hW : W.Fits) (m : MetricPar) {r : SimpleFunc S S}
     (hr : ∀ z, W.rank (r z) = W.rank z) (Vbar : H → S → ℝ) (VLbar : S → ℝ) {x : S}
     (hx : x ∉ W.terminal) : W.gridVL m r Vbar VLbar x =
       ∑ b, W.robot x b * W.gridStay m r (W.gridLow m r Vbar x) (W.gridVL m r Vbar VLbar) b x := by
@@ -656,22 +600,18 @@ theorem gridVL_move [CompactSpace S] [OpensMeasurableSpace S] [SecondCountableTo
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype A]`,
   `[MeasurableSingletonClass S]`, `hW`, `m`, `r`, `Vbar`, `x`: as in `gridV_move`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype H]`: finitely many players
-* `[CompactSpace S]`: the space of the states is compact
-* `[OpensMeasurableSpace S]`: open sets of states are measurable
-* `[SecondCountableTopology S]`: the topology of the states has a countable basis
 * `VLbar`: the numbers of long-term power where the model ends
 * `b`: the robot's action
 
 The result is an equality. -/
-theorem gridAfter_eq [CompactSpace S] [OpensMeasurableSpace S] [SecondCountableTopology S]
-    [MeasurableSingletonClass S] (hW : W.Ok) (m : MetricPar) (r : SimpleFunc S S)
+theorem gridAfter_eq [MeasurableSingletonClass S] (hW : W.Fits) (m : MetricPar) (r : SimpleFunc S S)
     (Vbar : H → S → ℝ) (VLbar : S → ℝ) (b : Ar) (x : S) :
     (W.gridHier r).afterLow ((W.gridHier r).metricVL m (Hierarchy.singleBar Vbar)
       (Hierarchy.singleBar (fun _ : Unit => VLbar) ())) b [⟨(), x⟩] =
         ∫ z, W.move b x z * W.gridVL m r Vbar VLbar (r z) ∂W.vol := by
-  rw [sum_grid_mul r (integrable_move hW b x) fun y => W.gridVL m r Vbar VLbar y]
+  rw [sum_grid_mul r (hW.move_int b x) fun y => W.gridVL m r Vbar VLbar y]
   refine (expect_moveLawOf W r x b _).trans (Finset.sum_congr rfl fun y _ => ?_)
   rw [Hierarchy.settle_none _ (Hierarchy.single_hand_one _ _ ⟨(), y⟩), Meas.expect_pure]
   rfl
@@ -680,17 +620,13 @@ theorem gridAfter_eq [CompactSpace S] [OpensMeasurableSpace S] [SecondCountableT
 
 * `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `W`, `[Fintype A]`,
   `[MeasurableSingletonClass S]`, `hW`, `m`, `r`, `Vbar`, `x`: as in `gridV_move`
-* `[Fintype Ar]`, `[TopologicalSpace J]`, `[TopologicalSpace S]`: as in `WideModel.Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype H]`: finitely many players
-* `[CompactSpace S]`: the space of the states is compact
-* `[OpensMeasurableSpace S]`: open sets of states are measurable
-* `[SecondCountableTopology S]`: the topology of the states has a countable basis
 * `VLbar`: the numbers of long-term power where the model ends
 * `b`: the robot's action
 
 The result is an equality. -/
-theorem gridAct_eq [CompactSpace S] [OpensMeasurableSpace S] [SecondCountableTopology S]
-    [MeasurableSingletonClass S] (hW : W.Ok) (m : MetricPar) (r : SimpleFunc S S)
+theorem gridAct_eq [MeasurableSingletonClass S] (hW : W.Fits) (m : MetricPar) (r : SimpleFunc S S)
     (Vbar : H → S → ℝ) (VLbar : S → ℝ) (b : Ar) (x : S) :
     (W.gridHier r).actLow ((W.gridHier r).metricLow m (Hierarchy.singleBar Vbar)) (stayExp m.ωr)
       (expFactor m.ωr) ((W.gridHier r).metricVL m (Hierarchy.singleBar Vbar)

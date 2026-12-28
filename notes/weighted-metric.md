@@ -1256,7 +1256,8 @@ left all levels are too low, by at most 0.76 bits.
 ### 7.5 When the states fill a continuum
 
 `Trial/Power/WideModel.lean`, `WideGrid.lean`, `WideGridLimit.lean`, `WideGridLow.lean`,
-`WideSteer.lean` (batch 126). [Lean], except what is marked [by hand].
+`WideSteer.lean` (batch 126); `WideLoop.lean`, `WideLoopLimit.lean`, `WideOwnRule.lean`,
+`WideKeep.lean` (batch 127). [Lean], except what is marked [by hand].
 
 Where a person drives, the next state is a place, and the places fill a continuum. A sum over the
 next states makes no sense there. A computer divides the places into finitely many cells. Does the
@@ -1315,6 +1316,43 @@ greatest value is `G`. With `k` moves left (`steer_count`)
 So only the peak of the density matters. If `p₀^(ζ−1) G^ζ > 1` and many moves are left, each of them
 is worth about `log₂ G − (1 − 1/ζ) log₂ (1/p₀)` bits [by hand].
 
+**A robot that follows its own rule.** Up to here the robot's behaviour was given. But what a person
+can reach depends on what the robot is going to do, and the robot's soft rule reads the metric. So
+let the densities be given for each action `b` of the robot, `f_{a,j,b}(x, y)`. If the robot acts at
+`x` with the probabilities `π(x)`, the density for the person is `∑_b π(x)_b f_{a,j,b}(x, y)`. This
+gives a model (`WideOpen.under`), and the model has a metric. For which `π` is the soft rule of this
+metric the behaviour `π` itself (`WideOpen.Follows`)? The rule is the one of the published note; its
+value counts from the next state on.
+
+* On the continuum exactly one behaviour does so, on the states where the model goes on
+  (`exists_follows`, `follows_unique`). The same holds on each grid on which the point of a cell has
+  the rank of the cell's states (`exists_followsOn`, `followsOn_unique`).
+* On ever finer grids these behaviours tend to the one on the continuum, uniformly in the states
+  where the model goes on (`tendsto_follows`), and so do the metrics that belong to them
+  (`tendsto_follows_V`, `tendsto_follows_I`, `tendsto_follows_P`, `tendsto_follows_VL`,
+  `tendsto_follows_L`); `exists_tendsto_follows` says all of it in one sentence.
+* The behaviour on the continuum is continuous at each state outside of the closure of the states
+  where the model ends (`continuousAt_follows`).
+
+*Conditions* (`WideOpen.Ok`): those from above, for each single action of the robot. *Reason:* the
+rule at a state reads the numbers `V_L` after the move only, and these belong to states of a lower
+rank. So the rule and the metric can be computed together from the end backwards, and each step of
+this computation is continuous. If the value of an action also counts the present stay
+(`widePiMove`), the rule at a state reads the power of people at the same state, which depends on
+this very choice (`notes/proposed-rule.md`, Section 8). That form is not treated here.
+
+*An example* (`WideKeep.lean`). The person drives along the track of the last example, but the
+steering can be in order or worn. The greatest density of the error is `G₁` if it is in order and
+`G₀ < G₁` if it is worn. During each move the robot can service the steering; then it is in order at
+the next state, otherwise it is worn. With the robot's probabilities `π_b` the count is
+(`keep_numbers`, `keepCount`)
+
+`V_k(q) = 1 + p₀^(ζ−1) G_q^ζ ∑_b π_b^ζ V_{k−1}(b)`,
+
+where `k` is the number of moves left and `q` the condition of the steering now. In the last move
+nothing depends on what the robot does, and it services the steering with the probability 1/2
+(`keep_last`). With at least two moves left it does so with a probability above 1/2 (`keep_more`).
+
 **Hierarchies.** Every hierarchy is one model whose states are pairs of situations
 (`notes/hierarchy-metric.md`, Section 4). Such a pair can have a place in it. So the definition and
 the theorem also serve for hierarchies in which a level has a continuum of states and in which the
@@ -1323,11 +1361,12 @@ chances of the hand-overs are continuous [by hand].
 ## 8. What is open
 
 * Infinitely many players. For landings that fill a continuum there is the metric and its limit
-  theorem (Section 7.5), but neither a characterisation by axioms in several rounds nor a bound of
-  the error by the size of the cells; the durations are fixed there. Durations with any law and
-  plays that may never end are covered (Section 2). Which axioms are needed is settled where every
-  play ends (Section 6); whether each of them is still needed if the limits of cut plays are asked
-  as well is open, since a rival formula need not have such limits.
+  theorem (Section 7.5), also for a robot that follows its own rule, but neither a characterisation
+  by axioms in several rounds nor a bound of the error by the size of the cells; the durations are
+  fixed there, and the rule whose value counts the present stay is left out. Durations with any law
+  and plays that may never end are covered (Section 2). Which axioms are needed is settled where
+  every play ends (Section 6); whether each of them is still needed if the limits of cut plays are
+  asked as well is open, since a rival formula need not have such limits.
 * Models that are uncertain among several (Section 7.2): infinitely many models, waits whose law
   depends on the model, and a theorem for whole hierarchies.
 * Where plays may go on for ever: which of several consistent policies the robot's rule is to mean,

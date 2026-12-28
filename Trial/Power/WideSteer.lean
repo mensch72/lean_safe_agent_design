@@ -173,7 +173,7 @@ theorem steer_count (hg : Continuous g) (h0 : ∀ y, 0 ≤ g y) (h1 : ∫ y, g y
       ∑ i ∈ Finset.range (x.2 + 1), ((1 / m.p₀) ^ (1 - m.ζ) * (⨆ z, g z) ^ m.ζ) ^ i := by
   classical
   set q : ℝ := (1 / m.p₀) ^ (1 - m.ζ) * (⨆ z, g z) ^ m.ζ with hq
-  refine (congrFun (WideModel.wideV_unique (steer_ok hg h0 h1) hζ (fun _ _ => 1) ()
+  refine (congrFun (WideModel.wideV_unique (steer_ok hg h0 h1).fits hζ (fun _ _ => 1) ()
     (fun x => ∑ i ∈ Finset.range (x.2 + 1), q ^ i) fun x => ?_) x).symm
   unfold WideModel.countStep
   by_cases hx : x.2 = 0
