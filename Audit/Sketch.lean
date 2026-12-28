@@ -668,6 +668,7 @@ import Trial.Power.VersionsTwoEnds
 import Trial.Power.VersionsWeakMono
 import Trial.Power.VersionsWeakMonoKinds
 import Trial.Power.VersionsWeakMonoRule
+import Trial.Power.VolumeShares
 import Trial.Power.WeightedLives
 import Trial.Power.WeightedLivesOrder
 import Trial.Power.WholeAggRivals
@@ -695,6 +696,7 @@ import Trial.Power.WholeMetricRival
 import Trial.Power.WholeMetricRound
 import Trial.Power.WholeMetricTop
 import Trial.Power.WideError
+import Trial.Power.WideFix
 import Trial.Power.WideGrid
 import Trial.Power.WideGridLimit
 import Trial.Power.WideGridLow
@@ -706,6 +708,7 @@ import Trial.Power.WideOwnError
 import Trial.Power.WideOwnRule
 import Trial.Power.WideSteer
 import Trial.Power.WideSteerError
+import Trial.Power.WideVisit
 import Trial.Power.Z2Empty
 import Trial.Power.Z2EmptyEnd
 import Trial.Power.Z2Match

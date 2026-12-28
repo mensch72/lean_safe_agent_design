@@ -21,23 +21,23 @@ open MeasureTheory
 /-- 1 if the number of moves left falls by one, and 0 otherwise.
 
 * `N`: the number of moves at the beginning (implicit)
-* `k`: how many moves are left
-* `k'`: how many are left after the move
+* `k`, `k'`: the number of moves that are left before and after a move
 
 The result is a real. -/
 def oneLess {N : ℕ} (k k' : Fin (N + 1)) : ℝ := if (k' : ℕ) + 1 = k then 1 else 0
 
 /-- **Steering along a closed track.**
 
-* `g`: the density of the error
-* `N`: the number of moves
+* `g`, `N`: the density of the error, and the number of moves at the beginning
 
 The result is a model whose states are a point of the track and the number of moves that are left.
 -/
 noncomputable def steer (g : AddCircle (1 : ℝ) → ℝ) (N : ℕ) :
-    WideModel Unit Empty Unit (AddCircle (1 : ℝ)) (AddCircle (1 : ℝ) × Fin (N + 1)) where
+    WideModel Unit Empty Unit (AddCircle (1 : ℝ)) (AddCircle (1 : ℝ) × Fin (N + 1))
+      (AddCircle (1 : ℝ) × Fin (N + 1)) where
   terminal := {s | s.2 = 0}
-  vol := (volume : Measure (AddCircle (1 : ℝ))).prod Measure.count
+  next _ y := y
+  vol _ := (volume : Measure (AddCircle (1 : ℝ))).prod Measure.count
   actW _ a := a.elim
   humans _ := 1
   aim _ _ j x y := g (y.1 - j) * oneLess x.2 y.2
@@ -51,7 +51,7 @@ variable {g : AddCircle (1 : ℝ) → ℝ} {N : ℕ}
 /-- One state has one move less, unless no move is left.
 
 * `N`: the number of moves at the beginning (implicit)
-* `k`: the number of moves that are left (implicit)
+* `k`: the number of moves that are left before and after a move (implicit)
 * `hk`: a move is left
 * `f`: a function of the number of moves after the move
 
@@ -69,15 +69,13 @@ theorem sum_oneLess {k : Fin (N + 1)} (hk : k ≠ 0) (f : Fin (N + 1) → ℝ) :
 /-- An integral over the states, for a product.
 
 * `N`, `k`, `hk`, `f`: as in `sum_oneLess`
-* `g`: as in `steer`
 * `φ`: a function of the point of the track
 
 The result is an equality. -/
 theorem steer_integral (φ : AddCircle (1 : ℝ) → ℝ) {k : Fin (N + 1)} (hk : k ≠ 0)
     (f : Fin (N + 1) → ℝ) :
-    ∫ y, φ y.1 * (oneLess k y.2 * f y.2) ∂(steer g N).vol =
-      (∫ y, φ y) * f ⟨k - 1, by omega⟩ := by
-  show ∫ y : AddCircle (1 : ℝ) × Fin (N + 1), _ ∂(volume.prod Measure.count) = _
+    ∫ y : AddCircle (1 : ℝ) × Fin (N + 1), φ y.1 * (oneLess k y.2 * f y.2)
+      ∂(volume.prod Measure.count) = (∫ y, φ y) * f ⟨k - 1, by omega⟩ := by
   rw [integral_prod_mul φ fun k' => oneLess k k' * f k', integral_count, sum_oneLess hk]
 
 /-- **The conditions on the data hold** for every continuous density of the error.
@@ -102,11 +100,9 @@ theorem steer_ok (hg : Continuous g) (h0 : ∀ y, 0 ≤ g y) (h1 : ∫ y, g y = 
   have hclopen : IsClopen (steer g N).terminal :=
     (isClopen_discrete ({0} : Set (Fin (N + 1)))).preimage continuous_snd
   exact
-    { vol_fin := by
-        show IsFiniteMeasure ((volume : Measure (AddCircle (1 : ℝ))).prod Measure.count)
-        infer_instance
+    { lands := WideGrid.Lands.same ((volume : Measure (AddCircle (1 : ℝ))).prod Measure.count)
+        (by rw [hclopen.frontier_eq, measure_empty])
       end_meas := hclopen.isClosed.measurableSet
-      end_null := by rw [hclopen.frontier_eq, measure_empty]
       actW_pos := fun _ a => a.elim
       humans_pos := fun _ => one_pos
       aim_nonneg := fun _ _ j x y => mul_nonneg (h0 _) (hpos _ _)
@@ -115,7 +111,7 @@ theorem steer_ok (hg : Continuous g) (h0 : ∀ y, 0 ≤ g y) (h1 : ∫ y, g y = 
           ((continuous_snd.comp (continuous_fst.comp continuous_snd)).prodMk
             (continuous_snd.comp (continuous_snd.comp continuous_snd))))
       aim_le := fun _ _ j x hx => by
-        have e := steer_integral (g := g) (fun y => g (y - j)) (k := x.2) hx fun _ => 1
+        have e := steer_integral (fun y => g (y - j)) (k := x.2) hx fun _ => 1
         simp only [mul_one] at e
         rw [integral_sub_right_eq_self] at e
         exact (e.trans h1).le
@@ -126,7 +122,7 @@ theorem steer_ok (hg : Continuous g) (h0 : ∀ y, 0 ≤ g y) (h1 : ∫ y, g y = 
       move_cont := fun _ => continuous_const.mul (hind.comp
         ((continuous_snd.comp continuous_fst).prodMk (continuous_snd.comp continuous_snd)))
       move_prob := fun _ x hx => by
-        have e := steer_integral (g := g) (fun _ => 1) (k := x.2) hx fun _ => 1
+        have e := steer_integral (fun _ => 1) (k := x.2) hx fun _ => 1
         simp only [mul_one] at e
         refine e.trans ?_
         rw [integral_const, smul_eq_mul, mul_one, measureReal_def, AddCircle.measure_univ,
@@ -140,8 +136,7 @@ theorem steer_ok (hg : Continuous g) (h0 : ∀ y, 0 ≤ g y) (h1 : ∫ y, g y = 
       robot_sum := fun _ => by simp [steer]
       robot_meas := fun _ => measurable_const
       robot_cont := fun _ _ _ => continuousAt_const
-      rank_cont := (continuous_of_discreteTopology (f := fun k : Fin (N + 1) =>
-        (k : ℕ))).comp continuous_snd }
+      rank_lt := ⟨N + 1, fun x => x.2.2⟩ }
 
 /-- The greatest chance per volume is the peak of the density if a move is left.
 
@@ -192,7 +187,8 @@ theorem steer_count (hg : Continuous g) (h0 : ∀ y, 0 ≤ g y) (h1 : ∫ y, g y
       · rw [mul_one, mul_one]
       · rw [mul_zero, mul_zero, Real.zero_rpow hζ.ne', mul_zero]
     simp only [hdens, mul_assoc]
-    rw [steer_integral (g := g) (fun _ => q) hx fun k' => ∑ i ∈ Finset.range ((k' : ℕ) + 1), q ^ i]
+    refine Eq.trans ?_ (congrArg (1 + ·) (steer_integral (fun _ => q) hx fun k' =>
+      ∑ i ∈ Finset.range ((k' : ℕ) + 1), q ^ i).symm)
     have hx' : (x.2 : ℕ) ≠ 0 := fun h => hx (Fin.ext h)
     have e1 : ∫ _ : AddCircle (1 : ℝ), q = q := by
       rw [integral_const, smul_eq_mul, measureReal_def, AddCircle.measure_univ,

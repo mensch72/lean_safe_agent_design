@@ -3,23 +3,21 @@ import Mathlib.MeasureTheory.Function.SimpleFuncDense
 import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 
 /-!
-# Integrals as limits of sums over the cells of a grid
+# Sums over the cells of a grid, and uniform limits
 
 Tools for `WideGrid.lean`, `WideGridLimit.lean` and `WideGridLow.lean`. A *grid* on a space `S` is a
 measurable map `r : S → S` with finitely many values: it sends each point to a point that stands for
-its cell.
-Grids become *finer* if `r_n(z)` tends to `z` uniformly.
+its cell. Grids become *finer* if `r_n(z)` tends to `z` uniformly. The limits of the integrals are
+in `VolumeShares.lean`.
 
 * `Tame N u`: `u` is bounded, measurable and continuous at each point outside of `N`.
-* `sum_grid`, `sum_grid_mul`: sums over the cells are integrals.
-* `tendsto_integral_grid`: if `N` has the volume 0, `u_n` tends to `u` uniformly and the weights
-  `k_n(x, z)` tend to `K(x, z)` uniformly, then `∫ k_n(x, z) u_n(r_n(z)) dz` tends to
-  `∫ K(x, z) u(z) dz` uniformly in `x`.
-* `continuous_integral_mul`: `∫ K(x, z) u(z) dz` is continuous in `x`.
+* `sum_grid`, `sum_grid_mul`: sums over the cells are integrals. `integrable_cell`: a function of
+  the point of the cell is integrable.
 * `tendstoUniformly_iterate`: if one step carries uniform limits over, so do `k` steps.
 * `comp_compact`, `tendsto_comp_continuous`, `tendsto_comp_ge`, `tendstoUniformlyOn_comp_ge`:
   continuous functions carry uniform limits over.
-* `exists_grids`: on a compact metric space there are ever finer grids.
+* `nonempty_simpleFunc`: there is a grid; `exists_grids`: on a compact metric space there are ever
+  finer grids.
 -/
 
 namespace SafeAgents
@@ -33,9 +31,9 @@ variable {S : Type*} [MeasurableSpace S]
 
 /-- **Bounded, measurable, and continuous outside of a set of exceptions.**
 
-* `S`: the points (implicit)
-* `[MeasurableSpace S]`, `[TopologicalSpace S]`: the measurable and the open sets of points
-* `N`: the exceptions
+* `S`, `[MeasurableSpace S]`, `[TopologicalSpace S]`: the space, with its measurable sets and its
+  topology (`S` implicit)
+* `N`: the exceptional set
 * `u`: the function
 
 The result is a proposition, the conjunction of the fields. -/
@@ -128,163 +126,16 @@ theorem sum_grid {vol : Measure S} [IsFiniteMeasure vol] [MeasurableSingletonCla
   simp only [one_mul, setIntegral_const, smul_eq_mul, mul_one] at e
   exact e
 
-section Limit
+/-- There is a grid on every measurable space, also on the empty one.
 
-variable [TopologicalSpace S] {ι X : Type*} {l : Filter ι}
+* `S`: the space
+* `[MeasurableSpace S]`: its measurable sets
 
-/-- On ever finer grids the values at the cells' points tend to the function, in the mean.
-
-* `S`, `[MeasurableSpace S]`, `[TopologicalSpace S]`: as in `Tame` (`S` implicit)
-* `ι`, `l`: the index and how it runs (implicit)
-* `[l.IsCountablyGenerated]`: it runs as in a sequence
-* `vol`: the measure (implicit)
-* `[MeasureTheory.IsFiniteMeasure vol]`: the measure is finite
-* `N`: the exceptional set (implicit)
-* `hN`: it has the measure 0
-* `r`: the grids (implicit)
-* `hr`: the point that stands for a state tends to that state
-* `u`, `un`: the function in the limit, and at each index (implicit)
-* `hu`, `hun`: `u` is tame, and `un` tends to it uniformly
-
-The result is a limit. -/
-theorem tendsto_mean_grid [l.IsCountablyGenerated] {vol : Measure S} [IsFiniteMeasure vol]
-    {N : Set S} (hN : vol N = 0) {r : ι → SimpleFunc S S}
-    (hr : ∀ z, Tendsto (fun n => r n z) l (𝓝 z)) {u : S → ℝ} (hu : Tame N u) {un : ι → S → ℝ}
-    (hun : TendstoUniformly un u l) :
-    Tendsto (fun n => ∫ z, |un n (r n z) - u z| ∂vol) l (𝓝 0) := by
-  obtain ⟨M, hM⟩ := hu.bdd
-  have h0 : ∫ _, (0 : ℝ) ∂vol = 0 := integral_zero _ _
-  rw [← h0]
-  refine tendsto_integral_filter_of_dominated_convergence (fun _ => 1 + M + M)
-    (Eventually.of_forall fun n => ?_) ?_ (integrable_const _) ?_
-  · exact (((r n).map (un n)).measurable.aestronglyMeasurable.sub
-      hu.meas.aestronglyMeasurable).norm
-  · refine (Metric.tendstoUniformly_iff.1 hun 1 one_pos).mono fun n hn =>
-      Eventually.of_forall fun z => ?_
-    have h1 := hn (r n z)
-    rw [Real.dist_eq, abs_sub_comm] at h1
-    have h2 := hM (r n z)
-    have h3 := hM z
-    have h4 := abs_sub_abs_le_abs_sub (un n (r n z)) (u (r n z))
-    rw [Real.norm_eq_abs, abs_abs]
-    exact (abs_sub _ _).trans (by linarith)
-  · have hN' : ∀ᵐ z ∂vol, z ∉ N := measure_eq_zero_iff_ae_notMem.1 hN
-    filter_upwards [hN'] with z hz
-    have h1 : Tendsto (fun n => un n (r n z)) l (𝓝 (u z)) := hun.tendsto_comp (hu.cont z hz) (hr z)
-    simpa using (h1.sub_const (u z)).abs
-
-/-- **Integrals as limits of sums over cells, uniformly.**
-
-* `S`, `[MeasurableSpace S]`, `[TopologicalSpace S]`, `ι`, `l`, `[l.IsCountablyGenerated]`, `vol`,
-  `[MeasureTheory.IsFiniteMeasure vol]`, `N`, `hN`, `r`, `hr`, `u`, `hu`, `un`, `hun`: as in
-  `tendsto_mean_grid`
-* `X`: the parameters (implicit)
-* `k`, `K`: the densities on the grids and the limit density (implicit)
-* `hkm`, `hKm`: they are measurable
-* `B`, `hB`: a bound of the density `K`
-* `hk`: the densities on the grids tend to `K`, uniformly in the parameter and almost everywhere
-
-The result is a uniform limit. -/
-theorem tendsto_integral_grid [l.IsCountablyGenerated] {vol : Measure S} [IsFiniteMeasure vol]
-    {N : Set S} (hN : vol N = 0) {r : ι → SimpleFunc S S}
-    (hr : ∀ z, Tendsto (fun n => r n z) l (𝓝 z)) {k : ι → X → S → ℝ} {K : X → S → ℝ}
-    (hkm : ∀ n x, AEStronglyMeasurable (k n x) vol) (hKm : ∀ x, AEStronglyMeasurable (K x) vol)
-    {B : ℝ} (hB : ∀ x z, |K x z| ≤ B)
-    (hk : ∀ ε > 0, ∀ᶠ n in l, ∀ x, ∀ᵐ z ∂vol, |k n x z - K x z| ≤ ε) {u : S → ℝ} (hu : Tame N u)
-    {un : ι → S → ℝ} (hun : TendstoUniformly un u l) :
-    TendstoUniformly (fun n x => ∫ z, k n x z * un n (r n z) ∂vol)
-      (fun x => ∫ z, K x z * u z ∂vol) l := by
-  obtain ⟨M, hM⟩ := hu.bdd
-  rcases isEmpty_or_nonempty S with hS | ⟨⟨z₀⟩⟩
-  · have e : ∀ f : S → ℝ, ∫ z, f z ∂vol = 0 := fun f => by
-      rw [show f = fun _ => 0 from funext fun z => (hS.false z).elim, integral_zero]
-    simp_rw [e]
-    exact Metric.tendstoUniformly_iff.2 fun ε hε => Eventually.of_forall fun n x => by
-      simpa using hε
-  have hM0 : 0 ≤ M := (abs_nonneg _).trans (hM z₀)
-  rw [Metric.tendstoUniformly_iff]
-  intro ε hε
-  have hv : 0 ≤ vol.real univ := measureReal_nonneg
-  set e₁ : ℝ := ε / (2 * ((M + 1) * vol.real univ + 1)) with he₁
-  have hden : 0 < 2 * ((M + 1) * vol.real univ + 1) := by positivity
-  have he₁0 : 0 < e₁ := div_pos hε hden
-  have h1 : e₁ * ((M + 1) * vol.real univ) < ε / 2 := by
-    have : e₁ * (2 * ((M + 1) * vol.real univ + 1)) = ε := div_mul_cancel₀ _ hden.ne'
-    nlinarith
-  have hδ := (tendsto_mean_grid hN hr hu hun).const_mul |B|
-  rw [mul_zero] at hδ
-  filter_upwards [hk e₁ he₁0, Metric.tendstoUniformly_iff.1 hun 1 one_pos,
-    hδ.eventually (gt_mem_nhds (half_pos hε))] with n hkn hn hδn x
-  have hun' : ∀ z, |un n (r n z)| ≤ M + 1 := fun z => by
-    have h2 := hn (r n z)
-    rw [Real.dist_eq, abs_sub_comm] at h2
-    have h3 := abs_sub_abs_le_abs_sub (un n (r n z)) (u (r n z))
-    have h4 := hM (r n z)
-    linarith
-  have hum : AEStronglyMeasurable (fun z => un n (r n z)) vol :=
-    ((r n).map (un n)).measurable.aestronglyMeasurable
-  have i1 : Integrable (fun z => k n x z * un n (r n z)) vol := by
-    refine Integrable.of_bound ((hkm n x).mul hum) ((|B| + e₁) * (M + 1)) ?_
-    filter_upwards [hkn x] with z hz
-    rw [Real.norm_eq_abs, abs_mul]
-    have h2 := abs_sub_abs_le_abs_sub (k n x z) (K x z)
-    have h3 := (hB x z).trans (le_abs_self B)
-    exact mul_le_mul (by linarith) (hun' z) (abs_nonneg _) (by positivity)
-  have i2 : Integrable (fun z => K x z * u z) vol :=
-    Integrable.of_bound ((hKm x).mul hu.meas.aestronglyMeasurable) (|B| * M)
-      (Eventually.of_forall fun z => by
-        rw [Real.norm_eq_abs, abs_mul]
-        exact mul_le_mul ((hB x z).trans (le_abs_self B)) (hM z) (abs_nonneg _) (abs_nonneg _))
-  have i3 : Integrable (fun z => |un n (r n z) - u z|) vol :=
-    Integrable.of_bound ((hum.sub hu.meas.aestronglyMeasurable).norm) (M + 1 + M)
-      (Eventually.of_forall fun z => by
-        rw [Real.norm_eq_abs, abs_abs]
-        exact (abs_sub _ _).trans (add_le_add (hun' z) (hM z)))
-  rw [dist_comm, Real.dist_eq, ← integral_sub i1 i2]
-  have h5 : ‖∫ z, (k n x z * un n (r n z) - K x z * u z) ∂vol‖ ≤
-      ∫ z, (e₁ * (M + 1) + |B| * |un n (r n z) - u z|) ∂vol := by
-    refine norm_integral_le_of_norm_le ((integrable_const _).add (i3.const_mul _)) ?_
-    filter_upwards [hkn x] with z hz
-    rw [Real.norm_eq_abs, show k n x z * un n (r n z) - K x z * u z =
-      (k n x z - K x z) * un n (r n z) + K x z * (un n (r n z) - u z) from by ring]
-    refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
-    · rw [abs_mul]
-      exact mul_le_mul hz (hun' z) (abs_nonneg _) he₁0.le
-    · rw [abs_mul]
-      exact mul_le_mul_of_nonneg_right ((hB x z).trans (le_abs_self B)) (abs_nonneg _)
-  rw [Real.norm_eq_abs, integral_add (integrable_const _) (i3.const_mul _), integral_const,
-    integral_const_mul, smul_eq_mul] at h5
-  have h6 : vol.real univ * (e₁ * (M + 1)) = e₁ * ((M + 1) * vol.real univ) := by ring
-  rw [h6] at h5
-  linarith
-
-end Limit
-
-/-- **An integral depends continuously on a parameter.**
-
-* `S`: the states (implicit)
-* `[MeasurableSpace S]`: the sets that have a measure
-* `X`, `[TopologicalSpace X]`, `[FirstCountableTopology X]`: the space of the parameters
-* `vol`: the measure (implicit)
-* `[MeasureTheory.IsFiniteMeasure vol]`: the measure is finite
-* `K`: the density (implicit)
-* `hKm`: it is measurable
-* `B`, `hB`: a bound of the density `K`
-* `hKc`: it is continuous in the parameter
-* `u`, `hu`: the function; it is measurable
-* `M`, `hM`: a bound of `u`
-
-The result is a continuity. -/
-theorem continuous_integral_mul {X : Type*} [TopologicalSpace X] [FirstCountableTopology X]
-    {vol : Measure S} [IsFiniteMeasure vol] {K : X → S → ℝ}
-    (hKm : ∀ x, AEStronglyMeasurable (K x) vol) {B : ℝ} (hB : ∀ x z, |K x z| ≤ B)
-    (hKc : ∀ z, Continuous fun x => K x z) {u : S → ℝ} (hu : Measurable u) {M : ℝ}
-    (hM : ∀ z, |u z| ≤ M) : Continuous fun x => ∫ z, K x z * u z ∂vol := by
-  refine continuous_of_dominated (fun x => (hKm x).mul hu.aestronglyMeasurable)
-    (bound := fun _ => |B| * M) (fun x => Eventually.of_forall fun z => ?_) (integrable_const _)
-    (Eventually.of_forall fun z => (hKc z).mul continuous_const)
-  rw [Real.norm_eq_abs, abs_mul]
-  exact mul_le_mul ((hB x z).trans (le_abs_self B)) (hM z) (abs_nonneg _) (abs_nonneg _)
+The result is that there is one. -/
+theorem nonempty_simpleFunc (S : Type*) [MeasurableSpace S] : Nonempty (SimpleFunc S S) := by
+  rcases isEmpty_or_nonempty S with h | ⟨⟨y⟩⟩
+  · exact ⟨SimpleFunc.ofIsEmpty⟩
+  · exact ⟨SimpleFunc.const S y⟩
 
 /-- **If one step carries uniform limits over, so do `k` steps.**
 
@@ -499,11 +350,11 @@ theorem tendstoUniformlyOn_comp_ge [TopologicalSpace S] {ι κ : Type*} [Fintype
 omit [MeasurableSpace S] in
 /-- A positive continuous function on a compact space stays away from 0.
 
-* `S`: the space (implicit)
-* `[TopologicalSpace S]`, `[CompactSpace S]`: it is compact
-* `f`, `hf`, `h0`: the function (implicit); it is continuous and positive
+* `[TopologicalSpace S]`, `[CompactSpace S]`: the states form a compact space
+* `S`: the states (implicit)
+* `f`, `hf`, `h0`: the function; it is continuous and positive
 
-The result is an existence. -/
+The result is the existence of such a bound. -/
 theorem exists_pos_le [TopologicalSpace S] [CompactSpace S] {f : S → ℝ} (hf : Continuous f)
     (h0 : ∀ x, 0 < f x) : ∃ c, 0 < c ∧ ∀ x, c ≤ f x := by
   rcases isEmpty_or_nonempty S with hS | hS
@@ -511,15 +362,32 @@ theorem exists_pos_le [TopologicalSpace S] [CompactSpace S] {f : S → ℝ} (hf 
   · obtain ⟨x₀, -, hx₀⟩ := isCompact_univ.exists_isMinOn univ_nonempty hf.continuousOn
     exact ⟨f x₀, h0 x₀, fun x => hx₀ (mem_univ x)⟩
 
+/-- A function of the point of the cell is integrable.
+
+* `Y`: the space (implicit)
+* `[MeasurableSpace Y]`: its measurable sets
+* `μ`: the measure (implicit)
+* `[MeasureTheory.IsFiniteMeasure μ]`: the measure is finite
+* `r`: the grid
+* `F`: a function of the points of the grid
+
+The result is an integrability. -/
+theorem integrable_cell {Y : Type*} [MeasurableSpace Y] {μ : Measure Y} [IsFiniteMeasure μ]
+    (r : SimpleFunc Y Y) (F : Y → ℝ) : Integrable (fun z => F (r z)) μ :=
+  (r.map F).integrable_of_isFiniteMeasure
+
 /-- **On a compact metric space there are ever finer grids.**
 
-* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the states form a compact metric space
-* `S`, `[MeasurableSpace S]`, `[OpensMeasurableSpace S]`, `[Nonempty S]`: the states, at least one;
-  open sets of states are measurable
+* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the space; it is a compact metric space
+* `[MeasurableSpace S]`, `[OpensMeasurableSpace S]`: open sets of states are measurable
+* `S`: the space (implicit)
 
 The result is a sequence of grids. -/
-theorem exists_grids [PseudoMetricSpace S] [CompactSpace S] [OpensMeasurableSpace S]
-    [Nonempty S] : ∃ r : ℕ → SimpleFunc S S, TendstoUniformly (fun n z => r n z) id atTop := by
+theorem exists_grids [PseudoMetricSpace S] [CompactSpace S] [OpensMeasurableSpace S] :
+    ∃ r : ℕ → SimpleFunc S S, TendstoUniformly (fun n z => r n z) id atTop := by
+  rcases isEmpty_or_nonempty S with h | h
+  · exact ⟨fun _ => SimpleFunc.ofIsEmpty, Metric.tendstoUniformly_iff.2 fun _ _ =>
+      Eventually.of_forall fun _ x => h.elim x⟩
   refine ⟨SimpleFunc.nearestPt (TopologicalSpace.denseSeq S), ?_⟩
   rw [Metric.tendstoUniformly_iff]
   intro ε hε

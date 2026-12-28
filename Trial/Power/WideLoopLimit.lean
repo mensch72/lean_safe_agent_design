@@ -29,7 +29,7 @@ namespace WideGrid
 
 /-- A continuous function on a compact space, of a tame argument, is tame.
 
-* `S`, `[MeasurableSpace S]`, `[TopologicalSpace S]`: the states
+* `S`, `[MeasurableSpace S]`, `[TopologicalSpace S]`: as in `Tame` (`S` implicit)
 * `E`, `[TopologicalSpace E]`, `[CompactSpace E]`, `[MeasurableSpace E]`,
   `[OpensMeasurableSpace E]`: the space of the arguments; it is compact, and its open sets are
   measurable
@@ -69,25 +69,28 @@ end WideGrid
 
 namespace WideOpen
 
-variable {H A Ar J S : Type} [MeasurableSpace S] {O : WideOpen H A Ar J S} [Fintype Ar]
+variable {H A Ar J S Y : Type} [MeasurableSpace Y] {O : WideOpen H A Ar J S Y} [Fintype Ar]
 
 variable (O) in
 /-- **The data are sound**: signs, total chances, continuity and ranks, for each action of the
 robot.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
 * `O`: the model without a behaviour of the robot
 * `[TopologicalSpace J]`: nearness of ways to aim
 * `[TopologicalSpace S]`: nearness of states
+* `[MeasurableSpace S]`: the sets that have a measure
+* `[TopologicalSpace Y]`: nearness of landings
 
 The result is a proposition, the conjunction of the fields. -/
-structure Ok [TopologicalSpace J] [TopologicalSpace S] : Prop where
-  /-- the volume of all states is finite -/
-  vol_fin : IsFiniteMeasure O.vol
+structure Ok [TopologicalSpace J] [TopologicalSpace S] [MeasurableSpace S] [TopologicalSpace Y] :
+    Prop where
+  /-- volumes and next states change continuously with the state, and almost no landing leads to
+  the frontier of the states where the model ends -/
+  lands : Lands O.vol O.next (frontier O.terminal)
   /-- the set of states where the model ends is measurable -/
   end_meas : MeasurableSet O.terminal
-  /-- its frontier has no volume -/
-  end_null : O.vol (frontier O.terminal) = 0
   /-- the weights of actions are positive -/
   actW_pos : ∀ h a, 0 < O.actW h a
   /-- every player stands for a positive number of persons -/
@@ -95,61 +98,60 @@ structure Ok [TopologicalSpace J] [TopologicalSpace S] : Prop where
   /-- chances are not negative -/
   aim_nonneg : ∀ h a j b x y, 0 ≤ O.aimIf h a j b x y
   /-- they are continuous in the way to aim, the state and the landing -/
-  aim_cont : ∀ h a b, Continuous fun p : J × S × S => O.aimIf h a p.1 b p.2.1 p.2.2
+  aim_cont : ∀ h a b, Continuous fun p : J × S × Y => O.aimIf h a p.1 b p.2.1 p.2.2
   /-- their total is at most 1 -/
-  aim_le : ∀ h a j b, ∀ x ∉ O.terminal, ∫ y, O.aimIf h a j b x y ∂O.vol ≤ 1
-  /-- one can only land at states of a lower rank -/
-  aim_rank : ∀ h a j b, ∀ x ∉ O.terminal, ∀ y, O.rank x ≤ O.rank y → O.aimIf h a j b x y = 0
+  aim_le : ∀ h a j b, ∀ x ∉ O.terminal, ∫ y, O.aimIf h a j b x y ∂O.vol x ≤ 1
+  /-- one can only land where the play goes on at a lower rank -/
+  aim_rank : ∀ h a j b, ∀ x ∉ O.terminal, ∀ y, O.rank x ≤ O.rank (O.next x y) →
+    O.aimIf h a j b x y = 0
   /-- chances are not negative -/
   move_nonneg : ∀ b x y, 0 ≤ O.move b x y
   /-- they are continuous in the state and the landing -/
-  move_cont : ∀ b, Continuous fun p : S × S => O.move b p.1 p.2
+  move_cont : ∀ b, Continuous fun p : S × Y => O.move b p.1 p.2
   /-- their total is 1 -/
-  move_prob : ∀ b, ∀ x ∉ O.terminal, ∫ y, O.move b x y ∂O.vol = 1
+  move_prob : ∀ b, ∀ x ∉ O.terminal, ∫ y, O.move b x y ∂O.vol x = 1
   /-- a move leads to a state of a lower rank -/
-  move_rank : ∀ b, ∀ x ∉ O.terminal, ∀ y, O.rank x ≤ O.rank y → O.move b x y = 0
+  move_rank : ∀ b, ∀ x ∉ O.terminal, ∀ y, O.rank x ≤ O.rank (O.next x y) → O.move b x y = 0
   /-- no move has a negative duration -/
   dur_nonneg : ∀ b x y, 0 ≤ O.dur b x y
   /-- durations are continuous in the state and the landing -/
-  dur_cont : ∀ b, Continuous fun p : S × S => O.dur b p.1 p.2
-  /-- the rank is continuous -/
-  rank_cont : Continuous O.rank
+  dur_cont : ∀ b, Continuous fun p : S × Y => O.dur b p.1 p.2
+  /-- there is a greatest rank -/
+  rank_lt : ∃ K, ∀ x, O.rank x < K
 
 section Conditions
 
-variable [TopologicalSpace J] [TopologicalSpace S] [CompactSpace S] [OpensMeasurableSpace S]
+variable [TopologicalSpace J] [TopologicalSpace S] [MeasurableSpace S] [TopologicalSpace Y]
+  [CompactSpace Y] [OpensMeasurableSpace Y]
 
 /-- A robot that acts with the same probabilities at all states makes a sound model.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
-* `O`: the model without a behaviour of the robot (implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[TopologicalSpace J]`,
+  `[TopologicalSpace S]`, `[MeasurableSpace S]`, `[TopologicalSpace Y]`: as in `Ok`
 * `[Fintype Ar]`: finitely many actions of the robot
-* `[TopologicalSpace J]`: nearness of ways to aim
-* `[TopologicalSpace S]`: nearness of states
-* `[CompactSpace S]`: the space of the states is compact
-* `[OpensMeasurableSpace S]`: open sets of states are measurable
+* `[CompactSpace Y]`: the space of the landings is compact
+* `[OpensMeasurableSpace Y]`: open sets of landings are measurable
 * `hO`: the conditions on the data
 * `q`, `h0`, `h1`: probabilities of the robot's actions
 
 The result is the list of conditions. -/
 theorem Ok.under_const (hO : O.Ok) {q : Ar → ℝ} (h0 : ∀ b, 0 ≤ q b) (h1 : ∑ b, q b = 1) :
     (O.under fun _ => q).Ok where
-  vol_fin := hO.vol_fin
+  lands := hO.lands
   end_meas := hO.end_meas
-  end_null := hO.end_null
   actW_pos := hO.actW_pos
   humans_pos := hO.humans_pos
   aim_nonneg h a j x y := Finset.sum_nonneg fun b _ => mul_nonneg (h0 b) (hO.aim_nonneg h a j b x y)
   aim_cont h a := continuous_finsetSum _ fun b _ => continuous_const.mul (hO.aim_cont h a b)
   aim_le h a j x hx := by
-    have := hO.vol_fin
-    have hi : ∀ b, Integrable (O.aimIf h a j b x) O.vol := fun b => by
+    have := hO.lands.steady.finite x
+    have hi : ∀ b, Integrable (O.aimIf h a j b x) (O.vol x) := fun b => by
       have hc : Continuous (O.aimIf h a j b x) :=
         (hO.aim_cont h a b).comp (continuous_const.prodMk (continuous_const.prodMk continuous_id))
-      obtain ⟨M, hM⟩ := (isCompact_univ (X := S)).exists_bound_of_continuousOn hc.continuousOn
+      obtain ⟨M, hM⟩ := (isCompact_univ (X := Y)).exists_bound_of_continuousOn hc.continuousOn
       exact Integrable.of_bound hc.measurable.aestronglyMeasurable M
         (Eventually.of_forall fun y => hM y (mem_univ y))
-    show ∫ y, ∑ b, q b * O.aimIf h a j b x y ∂O.vol ≤ 1
+    show ∫ y, ∑ b, q b * O.aimIf h a j b x y ∂O.vol x ≤ 1
     rw [integral_finsetSum _ fun b _ => (hi b).const_mul (q b), ← h1]
     refine Finset.sum_le_sum fun b _ => ?_
     rw [integral_const_mul]
@@ -166,13 +168,17 @@ theorem Ok.under_const (hO : O.Ok) {q : Ar → ℝ} (h0 : ∀ b, 0 ≤ q b) (h1 
   robot_sum _ := h1
   robot_meas _ := measurable_const
   robot_cont _ _ _ := continuousAt_const
-  rank_cont := hO.rank_cont
+  rank_lt := hO.rank_lt
 
 /-- So does a robot that always takes the same action.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `[TopologicalSpace J]`,
-  `[TopologicalSpace S]`, `[CompactSpace S]`, `[OpensMeasurableSpace S]`, `hO`: as in `under_const`
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[TopologicalSpace J]`,
+  `[TopologicalSpace S]`, `[MeasurableSpace S]`, `[TopologicalSpace Y]`: as in `Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
+* `[CompactSpace Y]`: the space of the landings is compact
+* `[OpensMeasurableSpace Y]`: open sets of landings are measurable
 * `[DecidableEq Ar]`: equality of actions is decidable
+* `hO`: the conditions on the data
 * `b`: the robot's action
 
 The result is the list of conditions. -/
@@ -184,13 +190,17 @@ theorem Ok.under_one [DecidableEq Ar] (hO : O.Ok) (b : Ar) :
 /-- **Whatever the robot does, the conditions at each state hold**, also for a behaviour that jumps
 from state to state.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `[TopologicalSpace J]`,
-  `[TopologicalSpace S]`, `[CompactSpace S]`, `[OpensMeasurableSpace S]`, `hO`: as in `under_const`
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[TopologicalSpace J]`,
+  `[TopologicalSpace S]`, `[MeasurableSpace S]`, `[TopologicalSpace Y]`: as in `Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
+* `[CompactSpace Y]`: the space of the landings is compact
+* `[OpensMeasurableSpace Y]`: open sets of landings are measurable
+* `hO`: the conditions on the data
 
 The result holds for every behaviour of the robot. -/
 theorem Ok.fits (hO : O.Ok) : O.Fits := fun _ hφ =>
   have h := fun x => (hO.under_const (hφ.nonneg x) (hφ.sum_one x)).fits
-  { vol_fin := hO.vol_fin
+  { vol_fin := hO.lands.steady.finite
     actW_pos := hO.actW_pos
     humans_pos := hO.humans_pos
     aim_nonneg := fun i a j x => (h x).aim_nonneg i a j x
@@ -207,8 +217,8 @@ theorem Ok.fits (hO : O.Ok) : O.Fits := fun _ hφ =>
 
 end Conditions
 
-variable [Fintype A] {m : MetricPar} [TopologicalSpace J] [CompactSpace J] [PseudoMetricSpace S]
-  [CompactSpace S]
+variable [Fintype A] {m : MetricPar} [TopologicalSpace J] [CompactSpace J] [TopologicalSpace S]
+  [CompactSpace S] [MeasurableSpace S] [PseudoMetricSpace Y] [CompactSpace Y]
 
 /-! ## What a landing adds, for all probabilities of the robot's actions at once -/
 
@@ -233,52 +243,58 @@ instance compactSpace_probs : CompactSpace (probs Ar) := by
   exact IsClosed.inter (isClosed_le (α := Ar → ℝ) (f := fun _ => 0) continuous_const continuous_id)
     (isClosed_eq (continuous_finsetSum _ fun b _ => continuous_apply b) continuous_const)
 
-omit [Fintype A] [CompactSpace J] [CompactSpace S] in
+omit [Fintype A] [CompactSpace J] [CompactSpace S] [CompactSpace Y] in
 /-- The chance of a person is continuous in the probabilities of the robot's actions too.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `[TopologicalSpace J]`,
-  `hO`: as in `under_const`
-* `[PseudoMetricSpace S]`: the distances between states
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[TopologicalSpace J]`,
+  `[TopologicalSpace S]`, `[MeasurableSpace S]`: as in `Ok`
+* `[Fintype Ar]`: finitely many actions of the robot
+* `[PseudoMetricSpace Y]`: the distances between landings
+* `hO`: the conditions on the data
 * `h`: the player
 * `a`: the own action, or none
 
 The result is a continuity. -/
 theorem continuous_mix (hO : O.Ok) (h : H) (a : Option A) :
-    Continuous fun q : J × (probs Ar × S) × S =>
+    Continuous fun q : J × (probs Ar × S) × Y =>
       ∑ b, q.2.1.1.1 b * O.aimIf h a q.1 b q.2.1.2 q.2.2 :=
   continuous_finsetSum _ fun b _ => ((continuous_apply b).comp (continuous_subtype_val.comp
     (continuous_fst.comp (continuous_fst.comp continuous_snd)))).mul ((hO.aim_cont h a b).comp
       (continuous_fst.prodMk ((continuous_snd.comp (continuous_fst.comp continuous_snd)).prodMk
         (continuous_snd.comp continuous_snd))))
 
-omit [CompactSpace S] in
+omit [CompactSpace S] [CompactSpace Y] in
 /-- What a landing adds per volume is continuous in the probabilities of the robot's actions, in the
 state and in the landing.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
+* `[TopologicalSpace J]`, `[CompactSpace J]`: the ways to aim form a compact space
 * `O`: the model without a behaviour of the robot (implicit)
 * `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype A]`: finitely many own actions
 * `m`: the parameters of the metric (implicit)
-* `[TopologicalSpace J]`: nearness of ways to aim
-* `[CompactSpace J]`: the ways to aim form a compact space
-* `[PseudoMetricSpace S]`: the distances between states
+* `[TopologicalSpace S]`: nearness of states
+* `[MeasurableSpace S]`: the sets that have a measure
+* `[PseudoMetricSpace Y]`: the distances between landings
 * `hO`: the conditions on the data
 * `hζ`: `ζ` is positive
 * `h`: the player
 
 The result is a continuity. -/
 theorem continuous_densAt (hO : O.Ok) (hζ : 0 < m.ζ) (h : H) :
-    Continuous fun q : (probs Ar × S) × S => O.densAt m q.1.1 h q.1.2 q.2 :=
+    Continuous fun q : (probs Ar × S) × Y => O.densAt m q.1.1 h q.1.2 q.2 :=
   continuous_dens (P := probs Ar × S)
     (f := fun a j q y => ∑ b, q.1.1 b * O.aimIf h a j b q.2 y) (continuous_mix hO h)
     (fun a => (a.elim 1 (O.actW h) / m.p₀) ^ (1 - m.ζ)) hζ.le
 
 /-- It is bounded.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `[Fintype A]`, `m`,
-  `[TopologicalSpace J]`, `[CompactSpace J]`, `hO`, `hζ`, `h`: as in `continuous_densAt`
-* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the states form a compact metric space
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `[Fintype A]`, `m`,
+  `[MeasurableSpace S]`, `hO`, `hζ`, `h`: as in `continuous_densAt`
+* `[PseudoMetricSpace Y]`, `[CompactSpace Y]`: the landings form a compact metric space
+* `[TopologicalSpace S]`, `[CompactSpace S]`: the states form a compact space
+* `[TopologicalSpace J]`, `[CompactSpace J]`: the ways to aim form a compact space
 
 The result is a bound. -/
 theorem exists_densAt_le (hO : O.Ok) (hζ : 0 < m.ζ) (h : H) :
@@ -287,23 +303,25 @@ theorem exists_densAt_le (hO : O.Ok) (hζ : 0 < m.ζ) (h : H) :
     (continuous_densAt (m := m) hO hζ h).continuousOn
   exact ⟨B, fun q x z => hB ((q, x), z) (mem_univ _)⟩
 
-variable [BorelSpace S] [MeasurableSingletonClass S] [Nonempty J] {ι : Type} {l : Filter ι}
-  {r : ι → SimpleFunc S S}
+variable [BorelSpace Y] [MeasurableSingletonClass Y] [Nonempty J] {ι : Type} {l : Filter ι}
+  {r : ι → SimpleFunc Y Y}
 
-/-- **What a small cell adds per volume is nearly what its points add**, if the robot acts on the
-grid with nearly the same probabilities as on the continuum.
+/-- **What a small cell adds per volume is nearly what its points add**, for all probabilities of
+the robot's actions at once.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
-* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the states form a compact metric space
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
+* `[PseudoMetricSpace Y]`, `[CompactSpace Y]`: the landings form a compact metric space
+* `[TopologicalSpace S]`, `[CompactSpace S]`: the states form a compact space
+* `[TopologicalSpace J]`, `[CompactSpace J]`, `[Nonempty J]`: the ways to aim form a compact space
+  with at least one point
+* `[BorelSpace Y]`, `[MeasurableSingletonClass Y]`: the measurable sets of landings are the Borel
+  sets, and single landings are measurable
 * `O`: the model without a behaviour of the robot (implicit)
 * `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype A]`: finitely many own actions
 * `m`: the parameters of the metric (implicit)
-* `[TopologicalSpace J]`: nearness of ways to aim
-* `[CompactSpace J]`: the ways to aim form a compact space
-* `[BorelSpace S]`: the measurable sets are the Borel sets
-* `[MeasurableSingletonClass S]`: single states are measurable
-* `[Nonempty J]`: there is a way to aim
+* `[MeasurableSpace S]`: the sets that have a measure
 * `ι`, `l`: the index and how it runs (implicit)
 * `r`: the grids (implicit)
 * `hO`: the conditions on the data
@@ -311,81 +329,64 @@ grid with nearly the same probabilities as on the continuum.
 * `hp`: the reference chance `p₀` is positive
 * `hr`: the grids become ever finer
 * `h`: the player
-* `φ`, `φn`: the robot's behaviour on the continuum and on the grids (implicit)
-* `hφ`, `hφn`: they are probabilities of its actions
-* `hlim`: the behaviours on the grids tend uniformly to that on the continuum
 * `ε`, `hε`: the error that is allowed
 
 The result holds for all states and almost all landings, for all indices that are far enough. -/
 theorem eventually_densOn (hO : O.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀)
-    (hr : TendstoUniformly (fun n z => r n z) id l) (h : H) {φ : S → Ar → ℝ}
-    (hφ : IsBehaviour φ) {φn : ι → S → Ar → ℝ} (hφn : ∀ n, IsBehaviour (φn n))
-    (hlim : TendstoUniformly φn φ l) {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ n in l, ∀ x, ∀ᵐ z ∂O.vol,
-      |O.densOn m (r n) (φn n x) h x z - O.densAt m (φ x) h x z| ≤ ε := by
-  have := hO.vol_fin
-  obtain ⟨δ, hδ, h1⟩ := Metric.uniformContinuous_iff.1
-    (CompactSpace.uniformContinuous_of_continuous (continuous_densAt (m := m) hO hζ h)) _
-    (half_pos hε)
+    (hr : TendstoUniformly (fun n z => r n z) id l) (h : H) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ n in l, ∀ q : probs Ar × S, ∀ᵐ z ∂O.vol q.2,
+      |O.densOn m (r n) q.1 h q.2 z - O.densAt m q.1 h q.2 z| ≤ ε := by
+  have := fun q : probs Ar × S => hO.lands.steady.finite q.2
   have hw : ∀ a : Option A, 0 ≤ (a.elim 1 (O.actW h) / m.p₀) ^ (1 - m.ζ) := fun a =>
     Real.rpow_nonneg (div_nonneg (by
       cases a with
       | none => exact zero_le_one
       | some a => exact (hO.actW_pos h a).le) hp.le) _
-  have h2 := eventually_dens (vol := O.vol) (P := probs Ar × S)
+  exact eventually_dens (vol := fun q : probs Ar × S => O.vol q.2) (P := probs Ar × S)
     (f := fun (a : Option A) j q y => ∑ b, q.1.1 b * O.aimIf h a j b q.2 y) (continuous_mix hO h)
     (fun a j q y => Finset.sum_nonneg fun b _ => mul_nonneg (q.1.2.1 b)
-      (hO.aim_nonneg h a j b q.2 y)) hw hζ hr (half_pos hε)
-  filter_upwards [h2, Metric.tendstoUniformly_iff.1 hlim δ hδ] with n hn hn' x
-  let q : probs Ar := ⟨φ x, hφ.nonneg x, hφ.sum_one x⟩
-  let q' : probs Ar := ⟨φn n x, (hφn n).nonneg x, (hφn n).sum_one x⟩
-  filter_upwards [hn (q', x)] with z hz
-  have h3 : dist ((q', x), z) ((q, x), z) < δ := by
-    rw [Prod.dist_eq, Prod.dist_eq, dist_self, dist_self, dist_comm]
-    exact max_lt (max_lt (hn' x) hδ) hδ
-  have h4 := h1 h3
-  rw [Real.dist_eq] at h4
-  have h5 : |O.densOn m (r n) (φn n x) h x z - O.densAt m (φn n x) h x z| ≤ ε / 2 := hz
-  have h6 : |O.densAt m (φn n x) h x z - O.densAt m (φ x) h x z| < ε / 2 := h4
-  exact (abs_sub_le _ _ _).trans (by linarith)
+      (hO.aim_nonneg h a j b q.2 y)) hw hζ hr hε
 
-omit [TopologicalSpace J] [CompactSpace J] [PseudoMetricSpace S] [CompactSpace S] [BorelSpace S]
-  [Nonempty J] [MeasurableSingletonClass S] in
+omit [TopologicalSpace J] [CompactSpace J] [TopologicalSpace S] [CompactSpace S]
+  [MeasurableSpace S] [PseudoMetricSpace Y] [CompactSpace Y] [BorelSpace Y] [Nonempty J]
+  [MeasurableSingletonClass Y] in
 /-- What a landing in a cell adds per volume is measurable in the landing.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `[Fintype Ar]`, `[Fintype A]`, `O`, `m`, `h`: as
-  in `continuous_densAt`
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `[Fintype Ar]`, `[Fintype A]`, `O`, `m`,
+  `h`: as in `continuous_densAt`
 * `r`: the grid
 * `q`: the probabilities of the robot's actions
 * `x`: the state
 
 The result is a measurability. -/
-theorem measurable_densOn (O : WideOpen H A Ar J S) (m : MetricPar) (r : SimpleFunc S S)
+theorem measurable_densOn (O : WideOpen H A Ar J S Y) (m : MetricPar) (r : SimpleFunc Y Y)
     (q : Ar → ℝ) (h : H) (x : S) : Measurable fun z => O.densOn m r q h x z :=
   (r.map fun y => ∑ a : Option A, (a.elim 1 (O.actW h) / m.p₀) ^ (1 - m.ζ) *
-    ((O.under fun _ => q).cellChance r h a x y / O.vol.real (r ⁻¹' {y})) ^ m.ζ).measurable
+    ((O.under fun _ => q).cellChance r h a x y / (O.vol x).real (r ⁻¹' {y})) ^ m.ζ).measurable
 
-omit [CompactSpace J] [CompactSpace S] [MeasurableSingletonClass S] [Nonempty J] in
+omit [CompactSpace J] [CompactSpace S] [MeasurableSingletonClass Y] [Nonempty J] in
 /-- What a landing adds per volume is not negative.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `[Fintype A]`, `m`,
-  `[TopologicalSpace J]`, `[BorelSpace S]`, `hO`, `hp`, `h`: as in `eventually_densOn`
-* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the states form a compact metric space
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `[Fintype A]`, `m`,
+  `[TopologicalSpace J]`, `[TopologicalSpace S]`, `[MeasurableSpace S]`, `[BorelSpace Y]`, `hO`,
+  `hp`, `h`: as in `eventually_densOn`
+* `[PseudoMetricSpace Y]`, `[CompactSpace Y]`: the landings form a compact metric space
 * `q`: the probabilities of the robot's actions
 * `x`: the state
 * `z`: the landing
 
 The result is an inequality. -/
-theorem densAt_nonneg [CompactSpace S] (hO : O.Ok) (hp : 0 < m.p₀) (h : H) (q : probs Ar)
-    (x z : S) : 0 ≤ O.densAt m q h x z :=
+theorem densAt_nonneg (hO : O.Ok) (hp : 0 < m.p₀) (h : H) (q : probs Ar) (x : S)
+    (z : Y) : 0 ≤ O.densAt m q h x z :=
   WideModel.countDens_nonneg (hO.fits _ ⟨fun _ => q.2.1, fun _ => q.2.2⟩) hp h x z
 
-omit [CompactSpace J] [MeasurableSingletonClass S] [Nonempty J] in
+omit [CompactSpace J] [CompactSpace S] [MeasurableSingletonClass Y] [Nonempty J] in
 /-- One step of a count gives at least 1.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `[Fintype A]`, `m`,
-  `[TopologicalSpace J]`, `[BorelSpace S]`, `hO`, `hp`, `h`: as in `eventually_densOn`
-* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the states form a compact metric space
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `[Fintype A]`, `m`,
+  `[TopologicalSpace J]`, `[TopologicalSpace S]`, `[MeasurableSpace S]`, `[BorelSpace Y]`, `hO`,
+  `hp`, `h`: as in `eventually_densOn`
+* `[PseudoMetricSpace Y]`, `[CompactSpace Y]`: the landings form a compact metric space
 * `Vbar`: the counts where the model ends (implicit)
 * `h1`: the counts where the model ends are at least 1
 * `u`, `h0`: the counts at the next states; those of the players are not negative
@@ -400,16 +401,17 @@ theorem one_le_countAt (hO : O.Ok) (hp : 0 < m.p₀) {Vbar : H → S → ℝ} (h
   split_ifs with hx
   · exact h1 h x
   · exact le_add_of_nonneg_right (integral_nonneg fun z =>
-      mul_nonneg (densAt_nonneg hO hp h q x z) (h0 h z))
+      mul_nonneg (densAt_nonneg hO hp h q x z) (h0 h _))
 
 attribute [local irreducible] densAt densOn
 
-omit [CompactSpace S] [Nonempty J] [MeasurableSingletonClass S] in
+omit [CompactSpace S] [CompactSpace Y] [Nonempty J] [MeasurableSingletonClass Y] in
 /-- What a landing adds per volume is measurable in the landing.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `[Fintype A]`, `m`,
-  `[TopologicalSpace J]`, `[CompactSpace J]`, `[PseudoMetricSpace S]`, `[BorelSpace S]`, `hO`, `hζ`,
-  `h`: as in `eventually_densOn`
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `[Fintype A]`, `m`,
+  `[TopologicalSpace S]`, `[MeasurableSpace S]`, `[PseudoMetricSpace Y]`, `[BorelSpace Y]`, `hO`,
+  `hζ`, `h`: as in `eventually_densOn`
+* `[TopologicalSpace J]`, `[CompactSpace J]`: the ways to aim form a compact space
 * `q`: the probabilities of the robot's actions
 * `x`: the state
 
@@ -419,27 +421,52 @@ theorem measurable_densAt (hO : O.Ok) (hζ : 0 < m.ζ) (h : H) (q : probs Ar) (x
   ((continuous_densAt (m := m) hO hζ h).comp (f := fun y => ((q, x), y))
     (continuous_const.prodMk continuous_id)).measurable
 
+omit [Fintype A] [TopologicalSpace J] [CompactSpace J] [Nonempty J] [BorelSpace Y]
+  [MeasurableSingletonClass Y] [MeasurableSpace S] in
+/-- **Fine grids keep the rank** if the rank after a landing is continuous, so that it is constant
+near each landing.
+
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
+* `[PseudoMetricSpace Y]`, `[CompactSpace Y]`: the landings form a compact metric space
+* `[TopologicalSpace S]`, `[CompactSpace S]`: the states form a compact space
+* `O`: the model without a behaviour of the robot (implicit)
+* `[Fintype Ar]`: finitely many actions of the robot
+* `ι`, `l`: the index and how it runs (implicit)
+* `r`: the grids (implicit)
+* `hc`: the rank of the next state is continuous, so it does not jump within small cells
+* `hr`: the grids become ever finer
+
+The result holds for all indices that are far enough. -/
+theorem eventually_keeps (hc : Continuous fun p : S × Y => O.rank (O.next p.1 p.2))
+    (hr : TendstoUniformly (fun n z => r n z) id l) : ∀ᶠ n in l, O.Keeps (r n) :=
+  WideModel.eventually_keeps (W := O.under fun _ _ => 0) hc hr
+
 /-! ## One step of the loop -/
 
-variable [l.IsCountablyGenerated] {Vbar : H → S → ℝ} {VLbar : S → ℝ} {u : Option H × S → ℝ}
+variable [FirstCountableTopology S] [OpensMeasurableSpace S] [l.IsCountablyGenerated]
+  {Vbar : H → S → ℝ} {VLbar : S → ℝ} {u : Option H × S → ℝ}
   {un : ι → Option H × S → ℝ}
 
-omit [Fintype A] [CompactSpace J] [Nonempty J] [MeasurableSingletonClass S] in
+omit [Fintype A] [CompactSpace J] [Nonempty J] [MeasurableSingletonClass Y] in
 /-- **The soft rule for given counts** on ever finer grids tends to that on the continuum, if the
 counts of powerlessness stay away from 0.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
-* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the states form a compact metric space
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
+* `[PseudoMetricSpace Y]`, `[CompactSpace Y]`: the landings form a compact metric space
+* `[TopologicalSpace S]`, `[CompactSpace S]`, `[FirstCountableTopology S]`: the states form a
+  compact space, and each state has a countable basis of neighbourhoods
+* `[MeasurableSpace S]`, `[OpensMeasurableSpace S]`: open sets of states are measurable
+* `[Fintype Ar]`, `[Nonempty Ar]`: finitely many actions of the robot, at least one
 * `O`: the model without a behaviour of the robot (implicit)
-* `[Fintype Ar]`: finitely many actions of the robot
 * `m`: the parameters of the metric (implicit)
 * `[TopologicalSpace J]`: nearness of ways to aim
-* `[BorelSpace S]`: the measurable sets are the Borel sets
+* `[BorelSpace Y]`: the measurable sets of landings are the Borel sets
 * `ι`, `l`: the index and how it runs (implicit)
 * `r`: the grids (implicit)
 * `[l.IsCountablyGenerated]`: it runs as in a sequence
 * `u`, `un`: the counts on the continuum and on the grids (implicit)
-* `[Nonempty Ar]`: the robot has an action
 * `hO`: the conditions on the data
 * `hr`: the grids become ever finer
 * `hu`, `hun`: the counts of powerlessness are tame, and those on the grids tend to them uniformly
@@ -462,36 +489,40 @@ theorem tendsto_ruleFor [Nonempty Ar] (hO : O.Ok) (hr : TendstoUniformly (fun n 
   obtain ⟨M, hM⟩ := hu.bdd
   have hc' : 0 < min (c / 2) 1 := lt_min (half_pos hc) one_pos
   refine tendsto_comp_ge (κ := Ar) (WideModel.continuousOn_softRule m.η m.β hc' b)
-    (f := fun b' x => if x ∈ O.terminal then 1 else ∫ z, O.move b' x z * u (none, id z) ∂O.vol)
+    (f := fun b' x => if x ∈ O.terminal then 1 else
+      ∫ z, O.move b' x z * u (none, O.next x (id z)) ∂O.vol x)
     (fn := fun n b' x => if x ∈ O.terminal then 1 else
-      ∫ z, O.move b' x z * un n (none, r n z) ∂O.vol)
+      ∫ z, O.move b' x z * un n (none, O.next x (r n z)) ∂O.vol x)
     (fun b' => Tame.ite hO.end_meas (Tame.of_continuous continuous_const _)
       (Tame.of_continuous (h1 b').1 _))
     (fun b' => tendstoUniformly_ite (fun _ => 1) (h1 b').2) (fun b' x => ?_) ?_
   · split_ifs with hx
     · exact min_le_right _ _
     · exact (min_le_left _ _).trans ((half_le_self hc.le).trans
-        (WideModel.le_mean_move hW b' hx hu.meas hM fun z _ => hcu z))
+        (WideModel.le_mean_move hW b' hx (hu.meas.comp (hO.lands.next_meas x)) (fun z => hM _)
+          fun z _ => hcu _))
   · filter_upwards [Metric.tendstoUniformly_iff.1 hun (c / 2) (half_pos hc)] with n hn b' x
     split_ifs with hx
     · exact min_le_right _ _
-    · obtain ⟨C, hC⟩ := ((r n).map fun x => un n (none, x)).exists_forall_norm_le
+    · obtain ⟨C, hC⟩ := ((r n).map fun y => un n (none, O.next x y)).exists_forall_norm_le
       refine (min_le_left _ _).trans (WideModel.le_mean_move hW b' hx
-        ((r n).map fun x => un n (none, x)).measurable hC fun z _ => ?_)
-      have h2 := hn (r n z)
+        ((r n).map fun y => un n (none, O.next x y)).measurable hC fun z _ => ?_)
+      have h2 := hn (O.next x (r n z))
       rw [Real.dist_eq] at h2
       have h3 := (abs_lt.1 h2).2
-      have h4 := hcu (r n z)
-      show c / 2 ≤ un n (none, r n z)
+      have h4 := hcu (O.next x (r n z))
+      show c / 2 ≤ un n (none, O.next x (r n z))
       linarith
 
-omit [CompactSpace S] [BorelSpace S] [CompactSpace J] [Nonempty J] [MeasurableSingletonClass S]
-  [Fintype A] [TopologicalSpace J] in
+omit [CompactSpace S] [PseudoMetricSpace Y] [CompactSpace Y] [BorelSpace Y] [CompactSpace J]
+  [Nonempty J] [MeasurableSingletonClass Y] [Fintype A] [TopologicalSpace J]
+  [FirstCountableTopology S] [OpensMeasurableSpace S] in
 /-- A state together with what a tame behaviour does there depends measurably on the state, and
 continuously outside of the frontier of the states where the model ends.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `[PseudoMetricSpace S]`,
-  `φ`, `hφ`: as in `eventually_densOn`
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `[TopologicalSpace S]`,
+  `[MeasurableSpace S]`: as in `continuous_densAt`
+* `φ`, `hφ`: the robot's behaviour: probabilities of its actions at each state
 * `hφt`: it is tame outside of the frontier of the states where the model ends
 
 The result is a measurability and a continuity. -/
@@ -504,16 +535,20 @@ theorem tame_point {φ : S → Ar → ℝ} (hφ : IsBehaviour φ)
     (Topology.IsInducing.subtypeVal.continuousAt_iff.2
       (continuousAt_pi.2 fun b => (hφt b).cont x hx)).prodMk continuousAt_id⟩
 
-omit [Nonempty J] [MeasurableSingletonClass S] in
+omit [Nonempty J] [MeasurableSingletonClass Y] in
 /-- One step of a count for a tame behaviour gives a tame count.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `[Fintype A]`, `m`,
-  `[TopologicalSpace J]`, `[CompactSpace J]`, `[BorelSpace S]`, `hO`, `hζ`, `h`, `φ`, `hφ`: as in
-  `eventually_densOn`
-* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the states form a compact metric space
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `[Fintype A]`, `m`,
+  `[BorelSpace Y]`, `hO`, `hζ`, `h`: as in `eventually_densOn`
+* `[PseudoMetricSpace Y]`, `[CompactSpace Y]`: the landings form a compact metric space
+* `[TopologicalSpace S]`, `[CompactSpace S]`, `[FirstCountableTopology S]`: the states form a
+  compact space, and each state has a countable basis of neighbourhoods
+* `[MeasurableSpace S]`, `[OpensMeasurableSpace S]`: open sets of states are measurable
+* `[TopologicalSpace J]`, `[CompactSpace J]`: the ways to aim form a compact space
 * `Vbar`: the counts where the model ends (implicit)
 * `u`, `hu`: the counts at the next states; those of this player are tame
 * `hV`: the count of this player where the model ends is continuous
+* `φ`, `hφ`: the robot's behaviour: probabilities of its actions at each state
 * `hφt`: it is tame outside of the frontier of the states where the model ends
 
 The result is a tame function. -/
@@ -522,31 +557,32 @@ theorem tame_countAt (hO : O.Ok) (hζ : 0 < m.ζ) {h : H} (hV : Continuous (Vbar
     (hu : Tame (frontier O.terminal) fun x => u (some h, x)) :
     Tame (frontier O.terminal) (fun x => O.countAt (O.densAt m) id Vbar (φ x) h x u) := by
   classical
-  have := hO.vol_fin
-  obtain ⟨B, hB⟩ := exists_densAt_le (m := m) hO hζ h
-  have hcont := continuous_densAt (m := m) hO hζ h
-  obtain ⟨M, hM⟩ := hu.bdd
   have hG : Continuous fun q : probs Ar × S =>
-      1 + ∫ z, O.densAt m q.1 h q.2 z * u (some h, z) ∂O.vol :=
-    continuous_const.add (continuous_integral_mul (K := fun (q : probs Ar × S) z =>
-      O.densAt m q.1 h q.2 z) (fun q => (measurable_densAt hO hζ h q.1 q.2).aestronglyMeasurable)
-      (fun q z => hB q.1 q.2 z)
-      (fun z => hcont.comp (f := fun q => (q, z)) (continuous_id.prodMk continuous_const))
-      hu.meas hM)
+      1 + ∫ z, O.densAt m q.1 h q.2 z * u (some h, O.next q.2 z) ∂O.vol q.2 :=
+    continuous_const.add ((hO.lands.comp continuous_snd).continuous_integral
+      (continuous_densAt (m := m) hO hζ h) hu)
   obtain ⟨he, hec⟩ := tame_point hφ hφt
   exact Tame.ite hO.end_meas (Tame.of_continuous hV _) (Tame.comp hG he hec)
 
+omit [OpensMeasurableSpace S] in
 /-- **One step of a count** on ever finer grids tends to that on the continuum, for behaviours that
 tend to one.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `[Fintype A]`, `m`,
-  `[TopologicalSpace J]`, `[CompactSpace J]`, `[BorelSpace S]`, `[MeasurableSingletonClass S]`,
-  `[Nonempty J]`, `ι`, `l`, `r`, `hO`, `hζ`, `hp`, `hr`, `h`, `φ`, `hφ`, `φn`, `hφn`, `hlim`: as in
-  `eventually_densOn`
-* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the states form a compact metric space
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `[Fintype A]`, `m`,
+  `[MeasurableSpace S]`, `ι`, `l`, `r`, `hO`, `hζ`, `hp`, `hr`, `h`: as in `eventually_densOn`
+* `[PseudoMetricSpace Y]`, `[CompactSpace Y]`: the landings form a compact metric space
+* `[TopologicalSpace S]`, `[CompactSpace S]`, `[FirstCountableTopology S]`: the states form a
+  compact space, and each state has a countable basis of neighbourhoods
+* `[TopologicalSpace J]`, `[CompactSpace J]`, `[Nonempty J]`: the ways to aim form a compact space
+  with at least one point
+* `[BorelSpace Y]`, `[MeasurableSingletonClass Y]`: the measurable sets of landings are the Borel
+  sets, and single landings are measurable
 * `[l.IsCountablyGenerated]`: it runs as in a sequence
 * `u`, `un`: the counts at the next states, on the continuum and on the grids (implicit)
 * `Vbar`: the counts where the model ends
+* `φ`, `φn`: the robot's behaviour on the continuum and on the grids (implicit)
+* `hφ`, `hφn`: they are probabilities of its actions
+* `hlim`: the behaviours on the grids tend uniformly to that on the continuum
 * `hu`, `hun`: those of this player are tame, and those on the grids tend to them uniformly
 
 The result is a uniform limit. -/
@@ -558,31 +594,39 @@ theorem tendsto_countAt (hO : O.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀)
     TendstoUniformly (fun n x => O.countAt (O.densOn m (r n)) (r n) Vbar (φn n x) h x (un n))
       (fun x => O.countAt (O.densAt m) id Vbar (φ x) h x u) l := by
   classical
-  have := hO.vol_fin
-  obtain ⟨B, hB⟩ := exists_densAt_le (m := m) hO hζ h
-  have h1 := tendsto_integral_grid hO.end_null (fun z => hr.tendsto_at z)
-    (k := fun n x z => O.densOn m (r n) (φn n x) h x z) (K := fun x z => O.densAt m (φ x) h x z)
-    (fun n x => (measurable_densOn O m (r n) (φn n x) h x).aestronglyMeasurable)
-    (fun x => (measurable_densAt hO hζ h ⟨φ x, hφ.nonneg x, hφ.sum_one x⟩ x).aestronglyMeasurable)
-    (fun x z => hB ⟨φ x, hφ.nonneg x, hφ.sum_one x⟩ x z)
-    (fun ε hε => eventually_densOn hO hζ hp hr h hφ hφn hlim hε) hu hun
+  have hcont := continuous_densAt (m := m) hO hζ h
+  have hL := hO.lands.comp (π := fun q : probs Ar × S => q.2) continuous_snd
+  -- for all probabilities of the robot's actions at once
+  have h1 := hL.tendsto_integral (fun z => hr.tendsto_at z)
+    (k := fun n q z => O.densOn m (r n) q.1 h q.2 z) (K := fun q z => O.densAt m q.1 h q.2 z)
+    (fun n q => (measurable_densOn O m (r n) q.1 h q.2).aestronglyMeasurable) hcont
+    (fun ε hε => eventually_densOn hO hζ hp hr h hε) hu hun
+  have hG := hL.continuous_integral (K := fun q z => O.densAt m q.1 h q.2 z) hcont hu
   refine tendstoUniformly_ite (Vbar h) ?_
   rw [Metric.tendstoUniformly_iff] at h1 ⊢
   intro ε hε
-  filter_upwards [h1 ε hε] with n hn x
+  obtain ⟨δ, hδ, h2⟩ := uniform_landing (Q := S) (S := probs Ar)
+    (f := fun x q => ∫ z, O.densAt m q h x z * u (some h, O.next x z) ∂O.vol x)
+    (hG.comp (continuous_snd.prodMk continuous_fst)) (half_pos hε)
+  filter_upwards [h1 (ε / 2) (half_pos hε), Metric.tendstoUniformly_iff.1 hlim δ hδ]
+    with n hn hn' x
   rw [dist_add_left]
-  exact hn x
+  have h3 := hn (⟨φn n x, (hφn n).nonneg x, (hφn n).sum_one x⟩, x)
+  have h4 := h2 x ⟨φ x, hφ.nonneg x, hφ.sum_one x⟩ ⟨φn n x, (hφn n).nonneg x, (hφn n).sum_one x⟩
+    (hn' x)
+  rw [← Real.dist_eq] at h4
+  exact (dist_triangle _ _ _).trans_lt ((add_lt_add h4 h3).trans_eq (add_halves ε))
 
 variable [Fintype H]
 
-omit [MeasurableSpace S] [Fintype Ar] [Fintype A] [TopologicalSpace J] [CompactSpace J]
-  [PseudoMetricSpace S] [CompactSpace S] [BorelSpace S] [MeasurableSingletonClass S] [Nonempty J]
-  [l.IsCountablyGenerated] in
+omit [MeasurableSpace Y] [Fintype Ar] [Fintype A] [TopologicalSpace J] [CompactSpace J]
+  [TopologicalSpace S] [CompactSpace S] [MeasurableSpace S] [PseudoMetricSpace Y] [CompactSpace Y]
+  [BorelSpace Y] [MeasurableSingletonClass Y] [Nonempty J] [FirstCountableTopology S]
+  [OpensMeasurableSpace S] [l.IsCountablyGenerated] in
 /-- The lack of power is continuous in the counts where these stay away from 0.
 
+* `[Fintype H]`, `[Nonempty H]`: finitely many players, at least one
 * `H`, `m`, `c`, `hc`: as in `tendsto_ruleFor`
-* `[Fintype H]`: finitely many players
-* `[Nonempty H]`: there is a player
 * `w`, `hw`: the weights of the players; they are positive
 
 The result is a continuity. -/
@@ -593,17 +637,19 @@ theorem continuousOn_low [Nonempty H] (m : MetricPar) {w : H → ℝ} (hw : ∀ 
     (WideModel.continuousOn_levelP m.ζ m.ξ hc hw)).neg)
 
 omit [Fintype Ar] [Fintype A] [TopologicalSpace J] [CompactSpace J] [CompactSpace S]
-  [MeasurableSingletonClass S] [Nonempty J] [BorelSpace S] [l.IsCountablyGenerated] in
+  [PseudoMetricSpace Y] [CompactSpace Y] [MeasurableSingletonClass Y] [Nonempty J] [BorelSpace Y]
+  [FirstCountableTopology S] [OpensMeasurableSpace S] [l.IsCountablyGenerated] in
 /-- **The lack of power for counts that are at least 1** is tame, stays away from 0, and tends to
 its value for the continuum.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
+* `[Fintype H]`, `[Nonempty H]`: finitely many players, at least one
 * `O`: the model without a behaviour of the robot (implicit)
 * `m`: the parameters of the metric (implicit)
-* `[PseudoMetricSpace S]`: the distances between states
+* `[TopologicalSpace S]`: nearness of states
+* `[MeasurableSpace S]`: the sets that have a measure
 * `ι`, `l`: the index and how it runs (implicit)
-* `[Fintype H]`: finitely many players
-* `[Nonempty H]`: there is a player
 * `hw`: each player stands for a positive number of persons
 * `N`: the exceptional set (implicit)
 * `v`, `hv`: the counts in the limit; they are tame
@@ -639,10 +685,8 @@ variable (O) in
 /-- **The numbers with which the loop works**: each count is tame, the counts of the players are not
 negative, and the counts of powerlessness stay away from 0.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
-* `O`: the model without a behaviour of the robot
-* `[PseudoMetricSpace S]`: the distances between states
-* `u`: the counts of all states
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[TopologicalSpace S]`,
+  `[MeasurableSpace S]`, `u`: as in `tendsto_ruleFor`
 
 The result is a proposition, the conjunction of the fields. -/
 structure Good (u : Option H × S → ℝ) : Prop where
@@ -657,18 +701,23 @@ structure Good (u : Option H × S → ℝ) : Prop where
 /-- **One step of the loop** gives such numbers again, and on ever finer grids it tends to that on
 the continuum.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `[Fintype A]`, `m`,
-  `[TopologicalSpace J]`, `[CompactSpace J]`, `[BorelSpace S]`, `[MeasurableSingletonClass S]`,
-  `[Nonempty J]`, `ι`, `l`, `r`, `hO`, `hζ`, `hp`, `hr`: as in `eventually_densOn`
-* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the states form a compact metric space
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype A]`, `m`, `ι`, `l`, `r`,
+  `hO`, `hζ`, `hp`, `hr`: as in `eventually_densOn`
+* `[PseudoMetricSpace Y]`, `[CompactSpace Y]`: the landings form a compact metric space
+* `[TopologicalSpace S]`, `[CompactSpace S]`, `[FirstCountableTopology S]`: the states form a
+  compact space, and each state has a countable basis of neighbourhoods
+* `[MeasurableSpace S]`, `[OpensMeasurableSpace S]`: open sets of states are measurable
+* `[TopologicalSpace J]`, `[CompactSpace J]`, `[Nonempty J]`: the ways to aim form a compact space
+  with at least one point
+* `[BorelSpace Y]`, `[MeasurableSingletonClass Y]`: the measurable sets of landings are the Borel
+  sets, and single landings are measurable
+* `[Fintype H]`, `[Nonempty H]`: finitely many players, at least one
+* `[Fintype Ar]`, `[Nonempty Ar]`: finitely many actions of the robot, at least one
 * `[l.IsCountablyGenerated]`: it runs as in a sequence
 * `Vbar`: the counts where the model ends (implicit)
 * `VLbar`: the numbers of long-term power where the model ends (implicit)
 * `u`, `hu`: the counts on the continuum; they are such numbers
 * `un`, `hun`: the counts on the grids; they tend to `u` uniformly
-* `[Fintype H]`: finitely many players
-* `[Nonempty H]`: there is a player
-* `[Nonempty Ar]`: the robot has an action
 * `hωr`: the robot's discount rate is positive
 * `hV`: the counts where the model ends are continuous
 * `h1`: the counts where the model ends are at least 1
@@ -722,8 +771,9 @@ theorem tendsto_loopStep [Nonempty H] [Nonempty Ar] (hO : O.Ok) (hζ : 0 < m.ζ)
           = ∑ b, O.ruleFor m id u x b * min (c₁ / m.ωr) (min c₂ c) := by
             rw [← Finset.sum_mul, hφ.sum_one, one_mul]
         _ ≤ _ := Finset.sum_le_sum fun b _ => mul_le_mul_of_nonneg_left
-          (WideModel.le_mean_stay hW hωr b hx h8 (p := id) measurable_id (hu.tame none).meas hM
-            fun z _ => (min_le_right _ _).trans ((min_le_right _ _).trans (hcu z)))
+          (WideModel.le_mean_stay hW hωr b hx h8 (p := id) measurable_id
+            ((hu.tame none).meas.comp (hO.lands.next_meas x)) (fun z => hM _)
+            fun z _ => (min_le_right _ _).trans ((min_le_right _ _).trans (hcu _)))
           (hφ.nonneg x b)
   · cases o with
     | some h => exact hl h

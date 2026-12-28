@@ -1319,6 +1319,8 @@ really follows.
 * **[open]** Several principals: with a record (Section 9.3), the least loss for a fixed number of
   persons, for example two. Where situations recur (Section 8), a reading of the contribution to
   harm that depends on the policy, and a sentence that picks one of several behaviours that fit.
+* **[open]** Models whose states fill a continuum. For the rule of the published note there is a
+  theorem (Section 8), for the rule with limits there is none yet.
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set

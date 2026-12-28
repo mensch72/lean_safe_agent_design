@@ -1258,7 +1258,8 @@ left all levels are too low, by at most 0.76 bits.
 `Trial/Power/WideModel.lean`, `WideGrid.lean`, `WideGridLimit.lean`, `WideGridLow.lean`,
 `WideSteer.lean` (batch 126); `WideLoop.lean`, `WideLoopLimit.lean`, `WideOwnRule.lean`,
 `WideKeep.lean` (batch 127); `WideError.lean`, `WideOwnError.lean`, `WideSteerError.lean`
-(batch 128). [Lean], except what is marked [by hand].
+(batch 128); `VolumeShares.lean`, `WideFix.lean`, `WideVisit.lean` (batch 129, which also puts all
+these files into the general form below). [Lean], except what is marked [by hand].
 
 Where a person drives, the next state is a place, and the places fill a continuum. A sum over the
 next states makes no sense there. A computer divides the places into finitely many cells. Does the
@@ -1271,17 +1272,23 @@ the region. Let `f_a = sup_j f_{a,j}`. Then a region of the volume `v` adds
 `(Ψ_h(a) v/p₀)^(1−ζ) (f_a v)^ζ = (Ψ_h(a)/p₀)^(1−ζ) f_a^ζ v`, times the count that follows, and the
 sum becomes an integral (`wideV_move`):
 
-`V_h(x) = 1 + ∑_a (Ψ_h(a)/p₀)^(1−ζ) ∫ f_a(x, y)^ζ V_h(y) dΨ(y)`.
+`V_h(x) = 1 + ∑_a (Ψ_h(a)/p₀)^(1−ζ) ∫ f_a(x, y)^ζ V_h(next(x, y)) dΨ_x(y)`.
+
+*Where a landing leads.* In a model by itself the landing `y` is the next state. In a hierarchy a
+move of a fine model changes only the state of this model, and the place in a coarser model stays as
+it is. So `y` leads to a state `next(x, y)` that can keep parts of `x`. The volume `Ψ_x` may depend
+on the state, too. If a hand-over is random, the landing also names its outcome, and the probability
+of the outcome is a factor of the volume, as in the published note (`v_y = Ψ_h(a) Ψ(x′) Pr(s′)/p₀`).
 
 For one round this is the integral of `notes/goal-free.md`, Section 15. The power of all, long-term
 power and the robot's rule are as in Section 1; their means over the next state are integrals, too.
 Let every move lower a rank, for example the number of moves that are left. Then each system of
 equations has exactly one solution (`wideV_unique`, `wideVL_unique`).
 
-**On ever finer grids the metric tends to this one.** A grid divides the states into finitely many
+**On ever finer grids the metric tends to this one.** A grid divides the landings into finitely many
 cells and names one point for each cell. The finite model on the grid (`onGrid`) has these points as
-its states. The weight of a point is the volume of its cell, and the chance of a cell is the best
-chance to land in it. Now let the cells shrink, so that every state tends to the point that stands
+its landings. The weight of a point is the volume of its cell, and the chance of a cell is the best
+chance to land in it. Now let the cells shrink, so that every landing tends to the point that stands
 for it, uniformly. Then
 
 * `V_h`, `I_h`, `P`, `V_L` and `L` tend to the numbers of the continuum, uniformly in the state
@@ -1290,11 +1297,15 @@ for it, uniformly. Then
   states where the model goes on (`tendsto_gridQ`, `tendsto_gridPi`; with the present stay
   `tendsto_gridQMove`, `tendsto_gridPiMove`).
 
-*Conditions* (`WideModel.Ok`). The states form a compact metric space with a finite total volume,
-and the ways to aim a compact space. The densities are continuous in the state, the place and the
-way to aim, and the durations in the state and the place. What the robot is expected to do is
-continuous except at the edge of the set of states where the model ends, and this edge has the
-volume 0. On every such space there are ever finer grids (`exists_grids`).
+*Conditions* (`WideModel.Ok`). The landings form a compact metric space, the states and the ways to
+aim compact spaces. The densities are continuous in the state, the landing and the way to aim, and
+the durations in the state and the landing. All volumes `Ψ_x` are shares of one finite volume, and
+the shares change continuously with `x` (`Steady`). The next state depends continuously on the start
+and the landing, except for landings without volume, and almost no landing leads to the edge of the
+set of states where the model ends (`Lands`). What the robot is expected to do is continuous except
+at this edge. Besides, on fine grids a landing and the point of its cell have to lead to states with
+the same rank; this holds if the rank of the next state is continuous (`eventually_keeps`). On every
+compact metric space there are ever finer grids (`exists_grids`).
 
 *Reason.* The chance to land in a cell falls with its volume. There are more and more cells, but
 what each of them adds falls in the same proportion. So neither the shape of the cells nor the
@@ -1307,6 +1318,12 @@ point speaks for a whole cell [by hand]. If each cell could be hit with the same
 small it is, there would be no limit: to halve the error gives one more bit (`power_marker`,
 `power_markerAny` there). So what makes the metric independent of the grid is the limit to the
 precision with which people can aim, and not a smallest cell.
+
+**So the grids fix the metric.** Say that numbers for each person's power, the power of all and
+long-term power are to be the limits of those on some sequence of ever finer grids, at every state.
+Exactly the metric with the integrals does this (`WideModel.grids_fix_metric`). So where the finite
+metric is given, the one on a continuum is no further choice. The same holds for the robot that
+follows its own rule below (`WideOpen.grids_fix_rule`).
 
 *An example* (`WideSteer.lean`). A person drives along a closed track of the length 1. In each move
 the person chooses a point of the track and lands near it. The error has a continuous density whose
@@ -1326,8 +1343,8 @@ metric the behaviour `π` itself (`WideOpen.Follows`)? The rule is the one of th
 value counts from the next state on.
 
 * On the continuum exactly one behaviour does so, on the states where the model goes on
-  (`exists_follows`, `follows_unique`). The same holds on each grid on which the point of a cell has
-  the rank of the cell's states (`exists_followsOn`, `followsOn_unique`).
+  (`exists_follows`, `follows_unique`). The same holds on each grid on which a landing and the point
+  of its cell lead to states with the same rank (`exists_followsOn`, `followsOn_unique`).
 * On ever finer grids these behaviours tend to the one on the continuum, uniformly in the states
   where the model goes on (`tendsto_follows`), and so do the metrics that belong to them
   (`tendsto_follows_V`, `tendsto_follows_I`, `tendsto_follows_P`, `tendsto_follows_VL`,
@@ -1354,36 +1371,39 @@ where `k` is the number of moves left and `q` the condition of the steering now.
 nothing depends on what the robot does, and it services the steering with the probability 1/2
 (`keep_last`). With at least two moves left it does so with a probability above 1/2 (`keep_more`).
 
-**How near a given grid is** (batch 128). What counts is how much the data differ between a state
-and the point of its cell (`Varies`). As in Section 7.4, two numbers differ by at most `e` bits if
-neither is more than `2^e` times the other. Let the density of what people can reach vary by at most
-`a` bits with the landing and by at most `s` bits with the start, let the density of the robot's
-actions and their outcomes vary by at most `b` bits with the start, and let the durations vary by at
-most `t` bits, as lengths and in the discount. Let at most `n` moves be left.
+**How near a given grid is** (batches 128, 129). On a grid each landing is replaced by the point of
+its cell. So after some moves the grid is at another state than the continuum, but at a near one.
+What counts is how much the data differ within a cell and between near states (`Varies`). As in
+Section 7.4, two numbers differ by at most `e` bits if neither is more than `2^e` times the other.
+Let the density of what people can reach vary by at most `a` bits with the landing and by at most
+`s` bits with the start, the volumes by at most `v` bits with the start, the density of the robot's
+actions and their outcomes by at most `b` bits with the start, and the durations by at most `t`
+bits, as lengths and in the discount. Let at most `n` moves be left, and let the powers where the
+model ends differ by at most `e` bits between near states.
 
 *If the robot's behaviour is given* (`WideError.lean`), every `I_h` and `P` are off by at most
-`n (a + s)` bits (`gridI_error`, `gridP_error`), and `L` by at most `n (a + s + (b + 2t)/η)` bits
-(`gridL_error`). Each probability of the soft rule for these values is off by a factor of at most
-`2β` times as many bits (`gridPi_upto`). So the errors of the moves add up. Nothing depends on the
-number of cells or of persons, on `p₀`, `ζ` or `ξ`.
+`e + n (a + s + v/ζ)` bits (`gridI_error`, `gridP_error`), and `L` by at most
+`e + n (a + s + v/ζ + (b + v + 2t)/η)` bits (`gridL_error`). Each probability of the soft rule for
+these values is off by a factor of at most `2β` times as many bits (`gridPi_upto`). So the errors of
+the moves add up. Nothing depends on the number of cells or of persons, on `p₀` or `ξ`.
 
 *If the robot follows its own rule* (`WideOwnError.lean`), let `λ = 1 + 2β max(1, 1/η)` as in
-Section 7.4, and let `S = a + s + (λ b + 2t)/η`. Then `I_h`, `P` and `L` are off by at most
-`S (λ + λ² + … + λ^n)` bits (`follows_I_error`, `follows_P_error`, `follows_L_error`), and each
-probability of the robot by a factor of at most `2β` times as many bits (`follows_error`). For
-`β = 0` this is the bound for a given behaviour (`gap_of_beta`). For models with wrong data the
-factor `λ` for each move cannot be avoided (`bothBounds_iff`); whether the errors of a grid can be
-as bad is open.
+Section 7.4, and let `S = a + s + v/ζ + (λ (b + v) + 2t)/η`. Then `I_h`, `P` and `L` are off by at
+most `S (1 + λ + … + λ^(n−1)) + λ^n e` bits (`follows_I_error`, `follows_P_error`,
+`follows_L_error`), and each probability of the robot by a factor of at most `2β` times as many bits
+(`follows_error`). For `β = 0` this is the bound for a given behaviour (`gap_of_beta`). For models
+with wrong data the factor `λ` for each move cannot be avoided (`bothBounds_iff`); whether the
+errors of a grid can be as bad is open.
 
-*The size of the cells.* If the logarithms of the data to base 2 have bounded slopes, and if no
-state is further than `δ` from the point of its cell, all four numbers are proportional to `δ`
-(`varies_of_dist`), and so are the bounds. So half as large cells halve the bound.
+*The size of the cells.* Let the logarithms of the data to base 2 have bounded slopes, let no
+landing be further than `δ` from the point of its cell, and let states at a distance of at most `δ`
+lead to such states. Then `a`, `s`, `v`, `b` and `t` are proportional to `δ` (`varies_of_dist`), and
+so are the bounds if `e = 0`. So half as large cells halve the bound.
 
-*Conditions.* The point of a cell has the rank of all its states, and the model ends at all of them
-or at none. A density that is 0 at one state of a cell is 0 in the whole cell. If the edge of what a
-person can reach cuts through a cell, the grid puts chance in a wrong place, and the error also
-depends on how much power there is elsewhere (Section 7.4). The numbers at the edge of the model
-vary within the cells by no more than those before.
+*Conditions.* Near states have the same rank, and the model ends at both or at none. A density that
+is 0 at one point of a cell is 0 in the whole cell. If the edge of what a person can reach cuts
+through a cell, the grid puts chance in a wrong place, and the error also depends on how much power
+there is elsewhere (Section 7.4).
 
 *In the example of the track* (`WideSteerError.lean`), let the logarithm of the error's density
 change by at most `K` per unit of length. Then `I` on the grid differs from the formula above by at
@@ -1392,20 +1412,41 @@ with each tenth of the track, 100 equal cells give an error of at most 0.1 bits 
 long play the error is about a quarter of the bound, if `p₀ ≤ 1` [by hand]: where the continuum has
 the peak of the density, the grid has the mean over a cell around it.
 
-**Hierarchies.** Every hierarchy is one model whose states are pairs of situations
-(`notes/hierarchy-metric.md`, Section 4). Such a pair can have a place in it. So the definition and
-the theorems also serve for hierarchies whose finest level has a continuum of states, if the chances
-of the hand-overs are continuous [by hand]. If the places are at a coarser level, a place stays the
-same while a finer model runs. Then the next situation has no density with respect to one volume for
-all situations, and the theorems do not apply as they stand (Section 8).
+**Hierarchies with a continuum at any level** (batch 129). Every hierarchy is one model
+(`notes/hierarchy-metric.md`, Section 4). If some of its models have a continuum of states, a state
+of this one model contains the places at all active levels. A landing is the new state of the finest
+of them together with the outcome of the hand-overs, `next` keeps the places at the other levels,
+and `Ψ_x` contains the probabilities of the hand-overs. So with compact spaces, continuous densities
+and continuous probabilities of the hand-overs this section covers such hierarchies [by hand; no
+file defines them in general].
+
+*An example with two levels* (`WideVisit.lean`). A person drives along a closed track of the length
+1, chooses a point of it and parks near this point. The error has a density with the greatest value
+`G`. Then the finer model starts: the person walks along a second track, chooses a point of it and
+ends near it. How exact the walk is depends on the place `z` of the car, and the greatest value of
+its density is `G′(z)`. The car stays at `z` during the walk. Afterwards the person is back in the
+car and can start the next trip. Let `q = p₀^(ζ−1) G^ζ`, and let `A` be the mean of
+`p₀^(ζ−1) G′(z)^ζ` over all places `z`. Then with `n` trips left the count in the car is `C_n`, with
+`C₀ = 1` and `C_{n+1} = 1 + q (1 + A C_n)`. On foot, with `n` trips left after the walk, it is
+`1 + p₀^(ζ−1) G′(z)^ζ C_n` (`visits_count`).
+
+* In the car the place of the car does not matter. On foot the person has more power at `z` than at
+  `z′` exactly if `G′(z) > G′(z′)` (`visits_place`).
+* Let the logarithms of both densities change by at most `K` per unit of length with the landing,
+  and that of the walk by at most `K′` with the place of the car. If no point is further than `δ`
+  from the point of its cell, the person's power on the grid is off by at most `(2K + K′) δ` bits
+  for each landing that is left (`visits_error`). The part `K′ δ` stems from the car, which stands
+  at the point of a cell on the grid and stays there during the walk.
 
 ## 8. What is open
 
 * Infinitely many players. For landings that fill a continuum there is the metric, its limit theorem
-  and a bound of the error on a grid (Section 7.5), also for a robot that follows its own rule, but
-  no characterisation by axioms in several rounds. The bound does not cover densities that are 0 in
-  a part of a cell. The durations are fixed there, and the rule whose value counts the present stay
-  is left out, and so are hierarchies with a continuum at another level than the finest one.
+  and a bound of the error on a grid (Section 7.5), also for a robot that follows its own rule and
+  for places at several levels, but no characterisation by axioms in several rounds. What there is
+  instead: given the metric of finite models, it is the only one that is a limit of those on ever
+  finer grids. The bound does not cover densities that are 0 in a part of a cell. The durations are
+  fixed there, and the rule whose value counts the present stay is left out. That a hierarchy with a
+  continuum at some of its levels is a model of this kind is shown by an example only.
   Durations with any law and plays that may never end are covered (Section 2). Which axioms are
   needed is settled where every play ends (Section 6); whether each of them is still needed if the
   limits of cut plays are asked as well is open, since a rival formula need not have such limits.

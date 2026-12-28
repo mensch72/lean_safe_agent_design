@@ -15,7 +15,7 @@ robot does what the soft rule for the metric of that model says (`WideOpen.Follo
 the counts of powerlessness after the move only, and those belong to states of a lower rank.
 
 Both cases are one lemma. `dens q h x z` stands for what a landing of the player `h` at `z` adds per
-volume if the robot acts at `x` with the probabilities `q`, and `p z` is the point at which the
+volume if the robot acts at `x` with the probabilities `q`, and `p z` is the landing after which the
 values for `z` are read: `z` itself on the continuum, the point of the cell of `z` on a grid.
 `Trial/Power/WideOwnRule.lean` shows that the behaviours on ever finer grids tend to that on the
 continuum, and `Trial/Power/WideKeep.lean` is an example.
@@ -29,36 +29,33 @@ open MeasureTheory WideGrid
 `WideModel`, but the persons' chances are given for each action of the robot, and there is no
 behaviour of the robot.
 
-* `H`: the players
-* `A`: the actions of the players
-* `Ar`: the actions of the robot
-* `J`: the ways to aim
-* `S`: the states
-* `[MeasurableSpace S]`: the measurable sets of states
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideModel`
 
 The result is a type; its fields are the data. -/
-structure WideOpen (H A Ar J S : Type) [MeasurableSpace S] where
+structure WideOpen (H A Ar J S Y : Type) [MeasurableSpace Y] where
   /-- the states where the model ends -/
   terminal : Set S
-  /-- the volume -/
-  vol : Measure S
+  /-- `next x y`: the state where the play goes on after the landing `y` from `x` -/
+  next : S → Y → S
+  /-- `vol x`: the volume of a set of landings, seen from the state `x` -/
+  vol : S → Measure Y
   /-- the weight of an action of a player -/
   actW : H → A → ℝ
   /-- the number of persons a player stands for -/
   humans : H → ℝ
   /-- the chance per volume of the player `h` to take the action `a` (or none) and land at `y`, with
   the way `j` to aim, if the robot takes `b` at `x`: `aimIf h a j b x y` -/
-  aimIf : H → Option A → J → Ar → S → S → ℝ
+  aimIf : H → Option A → J → Ar → S → Y → ℝ
   /-- the chance per volume to land at `y` if nobody aims and the robot takes `b` at `x` -/
-  move : Ar → S → S → ℝ
+  move : Ar → S → Y → ℝ
   /-- how long the move takes -/
-  dur : Ar → S → S → ℝ
+  dur : Ar → S → Y → ℝ
   /-- a number that every move lowers -/
   rank : S → ℕ
 
 namespace WideOpen
 
-variable {H A Ar J S : Type} [MeasurableSpace S] (O : WideOpen H A Ar J S) [Fintype Ar]
+variable {H A Ar J S Y : Type} [MeasurableSpace Y] (O : WideOpen H A Ar J S Y) [Fintype Ar]
 
 /-- **A behaviour of the robot**: probabilities of its actions at each state.
 
@@ -77,14 +74,16 @@ structure IsBehaviour (φ : S → Ar → ℝ) : Prop where
 /-- **The model that a behaviour of the robot makes**: the chance of a person is the mean of those
 for the single actions of the robot.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
 * `O`: the model without a behaviour of the robot
 * `[Fintype Ar]`: finitely many actions of the robot
 * `φ`: the robot's behaviour
 
 The result is a model. -/
-noncomputable def under (φ : S → Ar → ℝ) : WideModel H A Ar J S where
+noncomputable def under (φ : S → Ar → ℝ) : WideModel H A Ar J S Y where
   terminal := O.terminal
+  next := O.next
   vol := O.vol
   actW := O.actW
   humans := O.humans
@@ -96,7 +95,8 @@ noncomputable def under (φ : S → Ar → ℝ) : WideModel H A Ar J S where
 
 /-- **The conditions at each single state**, for whatever the robot does.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
 * `O`: the model without a behaviour of the robot
 * `[Fintype Ar]`: finitely many actions of the robot
 
@@ -109,7 +109,8 @@ open Classical in
 /-- **The soft rule for given counts of powerlessness** after the move. Where the model ends nothing
 is to be decided, and all actions have the same probability.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
 * `O`: the model without a behaviour of the robot
 * `[Fintype Ar]`: finitely many actions of the robot
 * `m`: the parameters of the metric
@@ -119,14 +120,15 @@ is to be decided, and all actions have the same probability.
 * `b`: the robot's action
 
 The result is a real. -/
-noncomputable def ruleFor (m : MetricPar) (p : S → S) (u : Option H × S → ℝ) (x : S) (b : Ar) : ℝ :=
+noncomputable def ruleFor (m : MetricPar) (p : Y → Y) (u : Option H × S → ℝ) (x : S) (b : Ar) : ℝ :=
   softRule Finset.univ m.β (fun b => levelL m.η (if x ∈ O.terminal then 1 else
-    ∫ z, O.move b x z * u (none, p z) ∂O.vol)) b
+    ∫ z, O.move b x z * u (none, O.next x (p z)) ∂O.vol x)) b
 
 open Classical in
 /-- The count of a player at a state, from the counts at the next states.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
 * `O`: the model without a behaviour of the robot
 * `dens`: what a landing of each player adds per volume
 * `p`: the point at which the counts are read for a landing
@@ -137,13 +139,14 @@ open Classical in
 * `u`: the counts at the next states: those of the players and those of powerlessness
 
 The result is a real. -/
-noncomputable def countAt (dens : (Ar → ℝ) → H → S → S → ℝ) (p : S → S) (Vbar : H → S → ℝ)
+noncomputable def countAt (dens : (Ar → ℝ) → H → S → Y → ℝ) (p : Y → Y) (Vbar : H → S → ℝ)
     (q : Ar → ℝ) (h : H) (x : S) (u : Option H × S → ℝ) : ℝ :=
-  if x ∈ O.terminal then Vbar h x else 1 + ∫ z, dens q h x z * u (some h, p z) ∂O.vol
+  if x ∈ O.terminal then Vbar h x else 1 + ∫ z, dens q h x z * u (some h, O.next x (p z)) ∂O.vol x
 
 /-- The lack of power for given counts of the players.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
 * `O`: the model without a behaviour of the robot
 * `[Fintype H]`: finitely many players
 * `m`: the parameters of the metric
@@ -157,7 +160,8 @@ open Classical in
 /-- The count of powerlessness at a state, from the counts of the players there and the counts of
 powerlessness at the next states.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
 * `O`: the model without a behaviour of the robot
 * `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype H]`: finitely many players
@@ -170,16 +174,17 @@ powerlessness at the next states.
 * `u`: the counts at the next states: those of the players and those of powerlessness
 
 The result is a real. -/
-noncomputable def lowAt [Fintype H] (m : MetricPar) (p : S → S) (VLbar : S → ℝ) (q : Ar → ℝ) (x : S)
+noncomputable def lowAt [Fintype H] (m : MetricPar) (p : Y → Y) (VLbar : S → ℝ) (q : Ar → ℝ) (x : S)
     (v : H → ℝ) (u : Option H × S → ℝ) : ℝ :=
   if x ∈ O.terminal then VLbar x else ∑ b, q b * ∫ z, O.move b x z *
     (stayExp m.ωr (O.dur b x (p z)) * O.lowFor m v +
-      expFactor m.ωr (O.dur b x (p z)) * u (none, p z)) ∂O.vol
+      expFactor m.ωr (O.dur b x (p z)) * u (none, O.next x (p z))) ∂O.vol x
 
 /-- **`u` is the metric for the behaviour `φ`**: `u (some h, x)` is the count of the player `h` at
 `x`, and `u (none, x)` the count of powerlessness.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
 * `O`: the model without a behaviour of the robot
 * `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype H]`: finitely many players
@@ -192,14 +197,15 @@ noncomputable def lowAt [Fintype H] (m : MetricPar) (p : S → S) (VLbar : S →
 * `u`: the counts of all states
 
 The result is a proposition. -/
-def IsMetric [Fintype H] (m : MetricPar) (dens : (Ar → ℝ) → H → S → S → ℝ) (p : S → S)
+def IsMetric [Fintype H] (m : MetricPar) (dens : (Ar → ℝ) → H → S → Y → ℝ) (p : Y → Y)
     (Vbar : H → S → ℝ) (VLbar : S → ℝ) (φ : S → Ar → ℝ) (u : Option H × S → ℝ) : Prop :=
   ∀ x, (∀ h, u (some h, x) = O.countAt dens p Vbar (φ x) h x u) ∧
     u (none, x) = O.lowAt m p VLbar (φ x) x (fun h => u (some h, x)) u
 
 /-- One step of the counts for a robot that follows the soft rule for these counts.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
 * `O`: the model without a behaviour of the robot
 * `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype H]`: finitely many players
@@ -210,8 +216,8 @@ def IsMetric [Fintype H] (m : MetricPar) (dens : (Ar → ℝ) → H → S → S 
 * `VLbar`: the numbers of long-term power where the model ends
 
 The result is a real. -/
-noncomputable def loopStep [Fintype H] (m : MetricPar) (dens : (Ar → ℝ) → H → S → S → ℝ)
-    (p : S → S) (Vbar : H → S → ℝ) (VLbar : S → ℝ) :
+noncomputable def loopStep [Fintype H] (m : MetricPar) (dens : (Ar → ℝ) → H → S → Y → ℝ)
+    (p : Y → Y) (Vbar : H → S → ℝ) (VLbar : S → ℝ) :
     Option H × S → (Option H × S → ℝ) → ℝ
   | (some h, x), u => O.countAt dens p Vbar (O.ruleFor m p u x) h x u
   | (none, x), u => O.lowAt m p VLbar (O.ruleFor m p u x) x
@@ -219,35 +225,34 @@ noncomputable def loopStep [Fintype H] (m : MetricPar) (dens : (Ar → ℝ) → 
 
 /-- The landings that count belong to states of a lower rank.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `dens`, `p`: as in
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `dens`, `p`: as in
   `IsMetric`
 
 The result is a proposition, the conjunction of the fields. -/
-structure Lowers (dens : (Ar → ℝ) → H → S → S → ℝ) (p : S → S) : Prop where
+structure Lowers (dens : (Ar → ℝ) → H → S → Y → ℝ) (p : Y → Y) : Prop where
   /-- what a landing of a player adds -/
   dens_zero : ∀ q : Ar → ℝ, (∀ b, 0 ≤ q b) → ∑ b, q b = 1 → ∀ h, ∀ x ∉ O.terminal, ∀ z,
-    O.rank x ≤ O.rank (p z) → dens q h x z = 0
+    O.rank x ≤ O.rank (O.next x (p z)) → dens q h x z = 0
   /-- the chance per volume to land if nobody aims -/
-  move_zero : ∀ b, ∀ x ∉ O.terminal, ∀ z, O.rank x ≤ O.rank (p z) → O.move b x z = 0
+  move_zero : ∀ b, ∀ x ∉ O.terminal, ∀ z, O.rank x ≤ O.rank (O.next x (p z)) → O.move b x z = 0
 
-variable {O} {m : MetricPar} {dens : (Ar → ℝ) → H → S → S → ℝ} {p : S → S} {Vbar : H → S → ℝ}
+variable {O} {m : MetricPar} {dens : (Ar → ℝ) → H → S → Y → ℝ} {p : Y → Y} {Vbar : H → S → ℝ}
   {VLbar : S → ℝ} {u u' : Option H × S → ℝ} {x : S}
 
 /-- The soft rule is a behaviour.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `m`, `p`, `u`: as in
-  `ruleFor`
-* `[Nonempty Ar]`: the robot has an action
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `m`, `p`, `u`: as in `ruleFor`
+* `[Fintype Ar]`, `[Nonempty Ar]`: finitely many actions of the robot, at least one
 
 The result is a behaviour of the robot. -/
-theorem isBehaviour_ruleFor [Nonempty Ar] (m : MetricPar) (p : S → S) (u : Option H × S → ℝ) :
+theorem isBehaviour_ruleFor [Nonempty Ar] (m : MetricPar) (p : Y → Y) (u : Option H × S → ℝ) :
     IsBehaviour (O.ruleFor m p u) :=
   ⟨fun _ b => softRule_nonneg _ _ _ b, fun _ => softRule_sum Finset.univ_nonempty _ _⟩
 
 /-- The soft rule at a state reads the counts at states of a lower rank only.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `m`, `p`, `u`, `x`: as in
-  `ruleFor`
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `m`, `p`, `u`, `x`: as
+  in `ruleFor`
 * `dens`: what a landing of each player adds per volume (implicit)
 * `u'`, `hu`: two families of counts that agree at states of a lower rank
 * `hd`: the landings that count belong to states of a lower rank
@@ -262,14 +267,15 @@ theorem ruleFor_congr (hd : O.Lowers dens p)
   · refine funext fun b => congrArg (softRule Finset.univ m.β · b) (funext fun b => ?_)
     congr 1
     refine integral_congr_ae (Filter.Eventually.of_forall fun z => ?_)
-    show O.move b x z * u (none, p z) = O.move b x z * u' (none, p z)
-    rcases lt_or_ge (O.rank (p z)) (O.rank x) with hz | hz
-    · rw [hu (none, p z) hz]
+    show O.move b x z * u (none, O.next x (p z)) = O.move b x z * u' (none, O.next x (p z))
+    rcases lt_or_ge (O.rank (O.next x (p z))) (O.rank x) with hz | hz
+    · rw [hu (none, O.next x (p z)) hz]
     · rw [hd.move_zero b x hx z hz, zero_mul, zero_mul]
 
 /-- The count at a state reads the counts at states of a lower rank only.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
 * `O`: the model without a behaviour of the robot (implicit)
 * `[Fintype Ar]`: finitely many actions of the robot
 * `dens`: what a landing of each player adds per volume (implicit)
@@ -291,17 +297,17 @@ theorem countAt_congr (hd : O.Lowers dens p) {q : Ar → ℝ} (h0 : ∀ b, 0 ≤
   · rfl
   · congr 1
     refine integral_congr_ae (Filter.Eventually.of_forall fun z => ?_)
-    show dens q h x z * u (some h, p z) = dens q h x z * u' (some h, p z)
-    rcases lt_or_ge (O.rank (p z)) (O.rank x) with hz | hz
-    · rw [hu (some h, p z) hz]
+    show dens q h x z * u (some h, O.next x (p z)) = dens q h x z * u' (some h, O.next x (p z))
+    rcases lt_or_ge (O.rank (O.next x (p z))) (O.rank x) with hz | hz
+    · rw [hu (some h, O.next x (p z)) hz]
     · rw [hd.dens_zero q h0 h1 h x hx z hz, zero_mul, zero_mul]
 
 variable [Fintype H]
 
 /-- The count of powerlessness at a state reads the counts at states of a lower rank only.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `m`, `p`, `VLbar`, `u`, `x`,
-  `[Fintype H]`, `q`, `v`: as in `lowAt`
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `m`, `p`, `VLbar`, `u`,
+  `x`, `[Fintype H]`, `q`, `v`: as in `lowAt`
 * `dens`: what a landing of each player adds per volume (implicit)
 * `u'`, `hu`: two families of counts that agree at states of a lower rank
 * `hd`: the landings that count belong to states of a lower rank
@@ -316,15 +322,16 @@ theorem lowAt_congr (hd : O.Lowers dens p) (q : Ar → ℝ) (v : H → ℝ)
   · refine Finset.sum_congr rfl fun b _ => ?_
     congr 1
     refine integral_congr_ae (Filter.Eventually.of_forall fun z => ?_)
-    show O.move b x z * (_ + _ * u (none, p z)) = O.move b x z * (_ + _ * u' (none, p z))
-    rcases lt_or_ge (O.rank (p z)) (O.rank x) with hz | hz
-    · rw [hu (none, p z) hz]
+    show O.move b x z * (_ + _ * u (none, O.next x (p z))) =
+      O.move b x z * (_ + _ * u' (none, O.next x (p z)))
+    rcases lt_or_ge (O.rank (O.next x (p z))) (O.rank x) with hz | hz
+    · rw [hu (none, O.next x (p z)) hz]
     · rw [hd.move_zero b x hx z hz, zero_mul, zero_mul]
 
 /-- **A behaviour has at most one metric.**
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `m`, `dens`, `p`, `Vbar`,
-  `VLbar`, `u`, `[Fintype H]`, `φ`: as in `IsMetric`
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `m`, `dens`, `p`,
+  `Vbar`, `VLbar`, `u`, `[Fintype H]`, `φ`: as in `IsMetric`
 * `u'`, `h'`: another one
 * `hd`: the landings that count belong to states of a lower rank
 * `hφ`: the robot's behaviour: probabilities of its actions at each state
@@ -352,16 +359,16 @@ theorem IsMetric.unique (hd : O.Lowers dens p) {φ : S → Ar → ℝ} (hφ : Is
 
 /-- One step of the loop reads the counts at states of a lower rank only.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
+* `[Fintype Ar]`, `[Nonempty Ar]`: finitely many actions of the robot, at least one
 * `O`: the model without a behaviour of the robot (implicit)
-* `[Fintype Ar]`: finitely many actions of the robot
 * `m`: the parameters of the metric (implicit)
 * `dens`: what a landing of each player adds per volume (implicit)
 * `p`: the point at which the counts are read for a landing (implicit)
 * `Vbar`: the counts where the model ends (implicit)
 * `VLbar`: the numbers of long-term power where the model ends (implicit)
 * `[Fintype H]`: finitely many players
-* `[Nonempty Ar]`: the robot has an action
 * `hd`: the landings that count belong to states of a lower rank
 
 The result is that the step reads lower ranks only. -/
@@ -383,8 +390,9 @@ theorem loopStep_local [Nonempty Ar] (hd : O.Lowers dens p) :
 /-- **The loop has a solution**: a behaviour and its metric such that the behaviour is the soft rule
 for the metric.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `dens`, `p`, `[Fintype H]`,
-  `[Nonempty Ar]`, `hd`, `m`, `Vbar`, `VLbar`: as in `loopStep_local`
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `dens`, `p`, `[Fintype H]`, `hd`, `m`,
+  `Vbar`, `VLbar`: as in `loopStep_local`
+* `[Fintype Ar]`, `[Nonempty Ar]`: finitely many actions of the robot, at least one
 
 The result is a solution of the loop. -/
 theorem exists_loop [Nonempty Ar] (hd : O.Lowers dens p) (m : MetricPar) (Vbar : H → S → ℝ)
@@ -401,8 +409,8 @@ theorem exists_loop [Nonempty Ar] (hd : O.Lowers dens p) (m : MetricPar) (Vbar :
 /-- If a behaviour agrees with the soft rule for its own metric wherever the model goes on, then its
 metric solves the loop.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `m`, `dens`, `p`, `Vbar`,
-  `VLbar`, `u`, `[Fintype H]`, `φ`: as in `IsMetric`
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `m`, `dens`, `p`,
+  `Vbar`, `VLbar`, `u`, `[Fintype H]`, `φ`: as in `IsMetric`
 * `h`: a metric of this behaviour
 * `hφ`: the robot's behaviour; it is the soft rule for `u` where the model goes on
 * `y`: the player, or none for powerlessness, and the state
@@ -431,10 +439,12 @@ theorem IsMetric.loop {φ : S → Ar → ℝ} (h : O.IsMetric m dens p Vbar VLba
 
 /-- **The loop has one solution only.**
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `m`, `dens`, `p`, `Vbar`,
-  `VLbar`, `[Fintype H]`, `[Nonempty Ar]`, `hd`: as in `loopStep_local`
-* `u`, `h`: a solution of the loop
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `m`, `dens`, `p`, `Vbar`, `VLbar`, `u`,
+  `[Fintype H]`: as in `IsMetric`
+* `[Fintype Ar]`, `[Nonempty Ar]`: finitely many actions of the robot, at least one
 * `u'`, `h'`: another one
+* `hd`: the landings that count belong to states of a lower rank
+* `h`: a solution of the loop
 
 The result is an equality of functions. -/
 theorem loop_unique [Nonempty Ar] (hd : O.Lowers dens p)
@@ -452,7 +462,8 @@ omit [Fintype H] in
 /-- What a landing of the player `h` at `z` adds per volume if the robot acts at `x` with the
 probabilities `q`.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
 * `O`: the model without a behaviour of the robot
 * `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype A]`: finitely many own actions
@@ -463,14 +474,16 @@ probabilities `q`.
 * `z`: the landing
 
 The result is a real. -/
-noncomputable def densAt (m : MetricPar) (q : Ar → ℝ) (h : H) (x z : S) : ℝ :=
+noncomputable def densAt (m : MetricPar) (q : Ar → ℝ) (h : H) (x : S)
+    (z : Y) : ℝ :=
   (O.under fun _ => q).countDens m h x z
 
 variable (O) in
 /-- The numbers of the metric for a behaviour of the robot: the counts of the players and the count
 of powerlessness.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
 * `O`: the model without a behaviour of the robot
 * `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype H]`: finitely many players
@@ -490,7 +503,8 @@ variable (O) in
 /-- **The robot follows the soft rule of its own metric**: wherever the model goes on it does what
 the soft rule for the metric of the model says that its behaviour makes.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
 * `O`: the model without a behaviour of the robot
 * `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype H]`: finitely many players
@@ -504,7 +518,7 @@ The result is a proposition. -/
 def Follows (m : MetricPar) (Vbar : H → S → ℝ) (VLbar : S → ℝ) (φ : S → Ar → ℝ) : Prop :=
   IsBehaviour φ ∧ ∀ x ∉ O.terminal, ∀ b, φ x b = (O.under φ).widePi m Vbar VLbar x b
 
-omit [MeasurableSpace S] [Fintype H] [Fintype A] in
+omit [MeasurableSpace Y] [Fintype H] [Fintype A] in
 /-- If the robot takes one action only, that is a behaviour.
 
 * `Ar`, `S`, `[Fintype Ar]`, `b`: as in `ruleFor`
@@ -519,7 +533,8 @@ theorem isBehaviour_single [DecidableEq Ar] (b : Ar) :
 omit [Fintype H] in
 /-- On the continuum the landings that count belong to states of a lower rank.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
 * `O`: the model without a behaviour of the robot (implicit)
 * `[Fintype Ar]`: finitely many actions of the robot
 * `m`: the parameters of the metric (implicit)
@@ -536,7 +551,7 @@ theorem lowers (hO : O.Fits) (hζ : 0 < m.ζ) : O.Lowers (O.densAt m) id := by
 
 /-- The numbers of the metric are the metric in the sense of the loop.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `m`, `[Fintype H]`,
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `m`, `[Fintype H]`,
   `[Fintype A]`, `φ`, `Vbar`, `VLbar`: as in `numbers`
 * `hO`: the conditions at each state, whatever the robot does
 * `hζ`: `ζ` is positive
@@ -551,7 +566,7 @@ theorem isMetric_numbers (hO : O.Fits) (hζ : 0 < m.ζ) (Vbar : H → S → ℝ)
 
 /-- The rule of the loop is the soft rule of the metric.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `m`, `Vbar`, `VLbar`,
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `m`, `Vbar`, `VLbar`,
   `[Fintype H]`, `[Fintype A]`, `φ`: as in `numbers`
 * `x`: the state (implicit)
 * `hx`: the model goes on there
@@ -565,9 +580,8 @@ theorem ruleFor_numbers (hx : x ∉ O.terminal) :
 
 /-- What the robot follows, in the words of the loop.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `m`: as in `numbers`
-* `Vbar`, `VLbar`, `[Fintype H]`, `[Fintype A]`: as in `numbers`
-* `φ`: the robot's behaviour (implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`: as in `numbers`
+* `m`, `Vbar`, `VLbar`, `[Fintype H]`, `[Fintype A]`, `φ`: as in `numbers`, too
 
 The result is an equivalence. -/
 theorem follows_iff : O.Follows m Vbar VLbar φ ↔ IsBehaviour φ ∧
@@ -576,13 +590,13 @@ theorem follows_iff : O.Follows m Vbar VLbar φ ↔ IsBehaviour φ ∧
 
 /-- **Some behaviour of the robot follows the soft rule of its own metric.**
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
+* `[Fintype Ar]`, `[Nonempty Ar]`: finitely many actions of the robot, at least one
 * `O`: the model without a behaviour of the robot (implicit)
-* `[Fintype Ar]`: finitely many actions of the robot
 * `m`: the parameters of the metric (implicit)
 * `[Fintype H]`: finitely many players
 * `[Fintype A]`: finitely many own actions
-* `[Nonempty Ar]`: the robot has an action
 * `hO`: the conditions at each state, whatever the robot does
 * `hζ`: `ζ` is positive
 * `Vbar`: the counts where the model ends
@@ -598,7 +612,7 @@ theorem exists_follows [Nonempty Ar] (hO : O.Fits) (hζ : 0 < m.ζ) (Vbar : H �
 
 /-- The metric of a behaviour that follows its own rule solves the loop.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `m`, `Vbar`, `VLbar`,
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `m`, `Vbar`, `VLbar`,
   `[Fintype H]`, `[Fintype A]`, `hO`, `hζ`: as in `exists_follows`
 * `φ`: the robot's behaviour (implicit)
 * `h`: it follows the soft rule of its own metric
@@ -612,8 +626,9 @@ theorem Follows.loop (h : O.Follows m Vbar VLbar φ) (hO : O.Fits) (hζ : 0 < m.
 
 /-- **All behaviours that do so have the same metric.**
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `m`, `Vbar`, `VLbar`,
-  `[Fintype H]`, `[Fintype A]`, `[Nonempty Ar]`, `hO`, `hζ`: as in `exists_follows`
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `m`, `Vbar`, `VLbar`, `[Fintype H]`,
+  `[Fintype A]`, `hO`, `hζ`: as in `exists_follows`
+* `[Fintype Ar]`, `[Nonempty Ar]`: finitely many actions of the robot, at least one
 * `φ`: the robot's behaviour (implicit)
 * `φ'`, `h'`: another such behaviour
 * `h`: it follows the soft rule of its own metric
@@ -626,8 +641,9 @@ theorem numbers_unique [Nonempty Ar] (hO : O.Fits) (hζ : 0 < m.ζ) (h : O.Follo
 
 /-- **They are the same behaviour** on the states where the model goes on.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `m`, `Vbar`, `VLbar`,
-  `[Fintype H]`, `[Fintype A]`, `[Nonempty Ar]`, `hO`, `hζ`: as in `exists_follows`
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `m`, `Vbar`, `VLbar`, `[Fintype H]`,
+  `[Fintype A]`, `hO`, `hζ`: as in `exists_follows`
+* `[Fintype Ar]`, `[Nonempty Ar]`: finitely many actions of the robot, at least one
 * `x`: the state (implicit)
 * `φ`: the robot's behaviour (implicit)
 * `φ'`, `h'`: another such behaviour
@@ -641,14 +657,29 @@ theorem follows_unique [Nonempty Ar] (hO : O.Fits) (hζ : 0 < m.ζ) (h : O.Follo
 
 /-! ## Grids -/
 
-variable [MeasurableSingletonClass S] {r : SimpleFunc S S}
+variable [MeasurableSingletonClass Y] {r : SimpleFunc Y Y}
 
 variable (O) in
-omit [Fintype H] [MeasurableSingletonClass S] in
+omit [Fintype Ar] [Fintype H] [Fintype A] [MeasurableSingletonClass Y] in
+/-- **The grid keeps the rank**: from each state the point of a cell leads to the same rank as the
+landings in the cell.
+
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
+* `O`: the model without a behaviour of the robot
+* `r`: the grid
+
+The result is a proposition. -/
+def Keeps (r : SimpleFunc Y Y) : Prop :=
+  ∀ x z, O.rank (O.next x (r z)) = O.rank (O.next x z)
+
+variable (O) in
+omit [Fintype H] [MeasurableSingletonClass Y] in
 /-- What a landing of the player `h` in the cell of `z` adds per volume if the robot acts at `x`
 with the probabilities `q`.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
 * `O`: the model without a behaviour of the robot
 * `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype A]`: finitely many own actions
@@ -660,28 +691,30 @@ with the probabilities `q`.
 * `z`: the landing
 
 The result is a real. -/
-noncomputable def densOn (m : MetricPar) (r : SimpleFunc S S) (q : Ar → ℝ) (h : H) (x z : S) : ℝ :=
+noncomputable def densOn (m : MetricPar) (r : SimpleFunc Y Y) (q : Ar → ℝ) (h : H) (x : S)
+    (z : Y) : ℝ :=
   (O.under fun _ => q).gridDens m r h x z
 
 variable (O) in
-omit [MeasurableSingletonClass S] in
+omit [MeasurableSingletonClass Y] in
 /-- The numbers of the metric on a grid for a behaviour of the robot.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `[Fintype H]`,
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `[Fintype H]`,
   `[Fintype A]`, `m`, `Vbar`, `VLbar`, `φ`: as in `numbers`
 * `r`: the grid
 
 The result is a real for each pair of a player (or none) and a state. -/
-noncomputable def numbersOn (m : MetricPar) (r : SimpleFunc S S) (Vbar : H → S → ℝ) (VLbar : S → ℝ)
+noncomputable def numbersOn (m : MetricPar) (r : SimpleFunc Y Y) (Vbar : H → S → ℝ) (VLbar : S → ℝ)
     (φ : S → Ar → ℝ) : Option H × S → ℝ
   | (some h, x) => (O.under φ).gridV m r Vbar h x
   | (none, x) => (O.under φ).gridVL m r Vbar VLbar x
 
 variable (O) in
-omit [MeasurableSingletonClass S] in
+omit [MeasurableSingletonClass Y] in
 /-- **The robot follows the soft rule of its own metric on a grid.**
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
 * `O`: the model without a behaviour of the robot
 * `[Fintype Ar]`: finitely many actions of the robot
 * `[Fintype H]`: finitely many players
@@ -693,46 +726,49 @@ omit [MeasurableSingletonClass S] in
 * `φ`: the robot's behaviour
 
 The result is a proposition. -/
-def FollowsOn (m : MetricPar) (r : SimpleFunc S S) (Vbar : H → S → ℝ) (VLbar : S → ℝ)
+def FollowsOn (m : MetricPar) (r : SimpleFunc Y Y) (Vbar : H → S → ℝ) (VLbar : S → ℝ)
     (φ : S → Ar → ℝ) : Prop :=
   IsBehaviour φ ∧ ∀ x ∉ O.terminal, ∀ b, φ x b = ((O.under φ).gridHier r).metricPi m
-    (Hierarchy.singleBar Vbar) (Hierarchy.singleBar (fun _ : Unit => VLbar) ()) [⟨(), x⟩] b
+    (WideModel.gridBar Vbar) (WideModel.gridBarL VLbar) (WideModel.gridAt x) b
 
 omit [Fintype H] in
 /-- On a grid that keeps the rank the cells that count belong to points of a lower rank.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
 * `O`: the model without a behaviour of the robot (implicit)
 * `[Fintype Ar]`: finitely many actions of the robot
 * `m`: the parameters of the metric (implicit)
 * `[Fintype A]`: finitely many own actions
-* `[MeasurableSingletonClass S]`: single states are measurable
+* `[MeasurableSingletonClass Y]`: single landings are measurable
 * `r`: the grid (implicit)
 * `hO`: the conditions at each state, whatever the robot does
 * `hζ`: `ζ` is positive
-* `hr`: the point of a cell has the rank of its states
+* `hr`: the grid keeps the rank: a landing and the point of its cell lead to states with the same
+  rank
 
 The result is that the landings lower the rank. -/
-theorem lowersOn (hO : O.Fits) (hζ : 0 < m.ζ) (hr : ∀ z, O.rank (r z) = O.rank z) :
+theorem lowersOn (hO : O.Fits) (hζ : 0 < m.ζ) (hr : O.Keeps r) :
     O.Lowers (O.densOn m r) r := by
   classical
   exact ⟨fun q h0 h1 h x hx z hz => WideModel.gridDens_eq_zero
     (hO _ ⟨fun _ => h0, fun _ => h1⟩) hζ hr h hx hz,
-    fun b x hx z hz => (hO _ (isBehaviour_single b)).move_rank b x hx z (hz.trans (hr z).le)⟩
+    fun b x hx z hz => (hO _ (isBehaviour_single b)).move_rank b x hx z (hz.trans (hr x z).le)⟩
 
 /-- The numbers of the metric on a grid are the metric in the sense of the loop.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `m`, `[Fintype H]`,
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `m`, `[Fintype H]`,
   `[Fintype A]`, `hO`, `hζ`, `Vbar`, `VLbar`: as in `exists_follows`
 * `φ`, `hφ`: the robot's behaviour: probabilities of its actions at each state
-* `[MeasurableSingletonClass S]`: single states are measurable
+* `[MeasurableSingletonClass Y]`: single landings are measurable
 * `r`: the grid (implicit)
 * `hp`: the reference chance `p₀` is positive
-* `hr`: the point of a cell has the rank of its states
+* `hr`: the grid keeps the rank: a landing and the point of its cell lead to states with the same
+  rank
 
 The result is the metric in the sense of `IsMetric`. -/
 theorem isMetric_numbersOn (hO : O.Fits) (hζ : 0 < m.ζ) (hp : 0 < m.p₀)
-    (hr : ∀ z, O.rank (r z) = O.rank z) (Vbar : H → S → ℝ) (VLbar : S → ℝ)
+    (hr : O.Keeps r) (Vbar : H → S → ℝ) (VLbar : S → ℝ)
     (hφ : IsBehaviour φ) :
     O.IsMetric m (O.densOn m r) r Vbar VLbar φ (O.numbersOn m r Vbar VLbar φ) := fun x =>
   ⟨fun h => WideModel.gridV_eq (hO φ hφ) hζ hp hr Vbar h x,
@@ -740,69 +776,76 @@ theorem isMetric_numbersOn (hO : O.Fits) (hζ : 0 < m.ζ) (hp : 0 < m.p₀)
 
 /-- The rule of the loop is the soft rule of the metric on the grid.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `m`, `Vbar`, `VLbar`,
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `m`, `Vbar`, `VLbar`,
   `[Fintype H]`, `[Fintype A]`, `φ`, `r`: as in `FollowsOn`
 * `x`: the state (implicit)
-* `[MeasurableSingletonClass S]`: single states are measurable
+* `[MeasurableSingletonClass Y]`: single landings are measurable
 * `hO`: the conditions at each state, whatever the robot does
+* `hr`: the grid keeps the rank: a landing and the point of its cell lead to states with the same
+  rank
 * `hφ`: the robot's behaviour: probabilities of its actions at each state
 * `hx`: the model goes on there
 
 The result is an equality. -/
-theorem ruleFor_numbersOn (hO : O.Fits) (hφ : IsBehaviour φ) (hx : x ∉ O.terminal) :
+theorem ruleFor_numbersOn (hO : O.Fits) (hr : O.Keeps r) (hφ : IsBehaviour φ)
+    (hx : x ∉ O.terminal) :
     O.ruleFor m r (O.numbersOn m r Vbar VLbar φ) x = fun b =>
-      ((O.under φ).gridHier r).metricPi m (Hierarchy.singleBar Vbar)
-        (Hierarchy.singleBar (fun _ : Unit => VLbar) ()) [⟨(), x⟩] b := by
+      ((O.under φ).gridHier r).metricPi m (WideModel.gridBar Vbar)
+        (WideModel.gridBarL VLbar) (WideModel.gridAt x) b := by
   unfold ruleFor
   simp only [hx, ite_false]
   refine funext fun b => congrArg (softRule Finset.univ m.β · b) (funext fun b' => ?_)
-  exact congrArg (levelL m.η) (WideModel.gridAfter_eq (hO φ hφ) m r Vbar VLbar b' x).symm
+  exact congrArg (levelL m.η) (WideModel.gridAfter_eq (hO φ hφ) m hr Vbar VLbar b' x).symm
 
 /-- What the robot follows on a grid, in the words of the loop.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `m`, `Vbar`, `VLbar`,
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `m`, `Vbar`, `VLbar`,
   `[Fintype H]`, `[Fintype A]`, `φ`, `r`: as in `FollowsOn`
-* `[MeasurableSingletonClass S]`: single states are measurable
+* `[MeasurableSingletonClass Y]`: single landings are measurable
 * `hO`: the conditions at each state, whatever the robot does
+* `hr`: the grid keeps the rank: a landing and the point of its cell lead to states with the same
+  rank
 
 The result is an equivalence. -/
-theorem followsOn_iff (hO : O.Fits) : O.FollowsOn m r Vbar VLbar φ ↔ IsBehaviour φ ∧
+theorem followsOn_iff (hO : O.Fits) (hr : O.Keeps r) : O.FollowsOn m r Vbar VLbar φ ↔
+    IsBehaviour φ ∧
     ∀ x ∉ O.terminal, φ x = O.ruleFor m r (O.numbersOn m r Vbar VLbar φ) x :=
   and_congr_right fun hφ => forall₂_congr fun x hx => by
-    rw [ruleFor_numbersOn hO hφ hx, funext_iff]
+    rw [ruleFor_numbersOn hO hr hφ hx, funext_iff]
 
 /-- **On a grid that keeps the rank some behaviour of the robot follows the soft rule of its own
 metric.**
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`: as in `WideOpen` (all but the instance implicit)
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
+* `[Fintype Ar]`, `[Nonempty Ar]`: finitely many actions of the robot, at least one
 * `O`: the model without a behaviour of the robot (implicit)
-* `[Fintype Ar]`: finitely many actions of the robot
 * `m`: the parameters of the metric (implicit)
 * `[Fintype H]`: finitely many players
 * `[Fintype A]`: finitely many own actions
-* `[MeasurableSingletonClass S]`: single states are measurable
+* `[MeasurableSingletonClass Y]`: single landings are measurable
 * `r`: the grid (implicit)
-* `[Nonempty Ar]`: the robot has an action
 * `hO`: the conditions at each state, whatever the robot does
 * `hζ`: `ζ` is positive
 * `hp`: the reference chance `p₀` is positive
-* `hr`: the point of a cell has the rank of its states
+* `hr`: the grid keeps the rank: a landing and the point of its cell lead to states with the same
+  rank
 * `Vbar`: the counts where the model ends
 * `VLbar`: the numbers of long-term power where the model ends
 
 The result is the existence of such a behaviour. -/
 theorem exists_followsOn [Nonempty Ar] (hO : O.Fits) (hζ : 0 < m.ζ) (hp : 0 < m.p₀)
-    (hr : ∀ z, O.rank (r z) = O.rank z) (Vbar : H → S → ℝ) (VLbar : S → ℝ) :
+    (hr : O.Keeps r) (Vbar : H → S → ℝ) (VLbar : S → ℝ) :
     ∃ φ, O.FollowsOn m r Vbar VLbar φ := by
   obtain ⟨u, -, h2⟩ := exists_loop (lowersOn hO hζ hr) m Vbar VLbar
   have h3 := isBehaviour_ruleFor (O := O) m r u
-  refine ⟨_, (followsOn_iff hO).2 ⟨h3, fun x _ => ?_⟩⟩
+  refine ⟨_, (followsOn_iff hO hr).2 ⟨h3, fun x _ => ?_⟩⟩
   rw [← h2.unique (lowersOn hO hζ hr) h3 (isMetric_numbersOn hO hζ hp hr Vbar VLbar h3)]
 
 /-- The metric on a grid of a behaviour that follows its own rule there solves the loop.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `m`, `Vbar`, `VLbar`,
-  `[Fintype H]`, `[Fintype A]`, `[MeasurableSingletonClass S]`, `r`, `hO`, `hζ`, `hp`, `hr`: as in
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `m`, `Vbar`, `VLbar`,
+  `[Fintype H]`, `[Fintype A]`, `[MeasurableSingletonClass Y]`, `r`, `hO`, `hζ`, `hp`, `hr`: as in
   `exists_followsOn`
 * `φ`: the robot's behaviour (implicit)
 * `h`: it follows the soft rule of its own metric on the grid
@@ -810,16 +853,17 @@ theorem exists_followsOn [Nonempty Ar] (hO : O.Fits) (hζ : 0 < m.ζ) (hp : 0 < 
 
 The result is an equality. -/
 theorem FollowsOn.loop (h : O.FollowsOn m r Vbar VLbar φ) (hO : O.Fits) (hζ : 0 < m.ζ)
-    (hp : 0 < m.p₀) (hr : ∀ z, O.rank (r z) = O.rank z) (y : Option H × S) :
+    (hp : 0 < m.p₀) (hr : O.Keeps r) (y : Option H × S) :
     O.numbersOn m r Vbar VLbar φ y =
       O.loopStep m (O.densOn m r) r Vbar VLbar y (O.numbersOn m r Vbar VLbar φ) :=
-  (isMetric_numbersOn hO hζ hp hr Vbar VLbar h.1).loop ((followsOn_iff hO).1 h).2 y
+  (isMetric_numbersOn hO hζ hp hr Vbar VLbar h.1).loop ((followsOn_iff hO hr).1 h).2 y
 
 /-- **There is only one** on the states where the model goes on.
 
-* `H`, `A`, `Ar`, `J`, `S`, `[MeasurableSpace S]`, `O`, `[Fintype Ar]`, `m`, `Vbar`, `VLbar`,
-  `[Fintype H]`, `[Fintype A]`, `[MeasurableSingletonClass S]`, `r`, `[Nonempty Ar]`, `hO`, `hζ`,
-  `hp`, `hr`: as in `exists_followsOn`
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `m`, `Vbar`, `VLbar`, `[Fintype H]`,
+  `[Fintype A]`, `[MeasurableSingletonClass Y]`, `r`, `hO`, `hζ`, `hp`, `hr`: as in
+  `exists_followsOn`
+* `[Fintype Ar]`, `[Nonempty Ar]`: finitely many actions of the robot, at least one
 * `x`: the state (implicit)
 * `φ`: the robot's behaviour (implicit)
 * `φ'`, `h'`: another such behaviour
@@ -828,9 +872,9 @@ theorem FollowsOn.loop (h : O.FollowsOn m r Vbar VLbar φ) (hO : O.Fits) (hζ : 
 
 The result is an equality of functions. -/
 theorem followsOn_unique [Nonempty Ar] (hO : O.Fits) (hζ : 0 < m.ζ) (hp : 0 < m.p₀)
-    (hr : ∀ z, O.rank (r z) = O.rank z) (h : O.FollowsOn m r Vbar VLbar φ)
+    (hr : O.Keeps r) (h : O.FollowsOn m r Vbar VLbar φ)
     (h' : O.FollowsOn m r Vbar VLbar φ') (hx : x ∉ O.terminal) : φ x = φ' x := by
-  rw [((followsOn_iff hO).1 h).2 x hx, ((followsOn_iff hO).1 h').2 x hx,
+  rw [((followsOn_iff hO hr).1 h).2 x hx, ((followsOn_iff hO hr).1 h').2 x hx,
     loop_unique (lowersOn hO hζ hr) (h.loop hO hζ hp hr) (h'.loop hO hζ hp hr)]
 
 end WideOpen

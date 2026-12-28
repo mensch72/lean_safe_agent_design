@@ -277,7 +277,10 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
   is the case of Section 3 in which the parts of a small cell have nearly the same share of the
   chance per volume, because the densities are continuous. `WideLoop.lean`, `WideOwnRule.lean`
   (batch 127, trial): on the continuum exactly one behaviour of the robot follows the soft rule of
-  its own metric, and it is the limit of those on ever finer grids.
+  its own metric, and it is the limit of those on ever finer grids. Since batch 129 the place at a
+  coarse level can stay the same while a finer model runs, so the continuum can be at any level;
+  `WideVisit.lean` is an example with a drive and a walk. `WideFix.lean`: given the metric of finite
+  models, no other metric on a continuum is the limit of those on ever finer grids.
 * `CompoundLow.lean`, `CompoundAct.lean`: the equations of `V_L` and of the values of actions.
 * `CompoundSound.lean`: with sound data and continuation counts at least 1 every count is at least 1
   (`one_le_count`).

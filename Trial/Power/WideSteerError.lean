@@ -44,15 +44,15 @@ attribute [local instance] finMetric
 * `K`, `hK`, `hg`: the logarithm of the density to base 2 changes by at most `K` per unit of length;
   `K` is not negative
 * `δ`, `hδ`, `hδ0`: a bound of the distance between a point of the track and the point of its cell
-* `ω`: the data vary within the cells by at most as many bits as in `Varies` (implicit)
+* `ω`: the discount rate (implicit)
 * `r`, `hr`: the grid; the point of a cell has the same number of moves left
 
-The result is a bound of the variation within the cells. -/
+The result is a bound of how much the data vary. -/
 theorem steer_varies (h0 : ∀ y, 0 ≤ g y) {K δ ω : ℝ} (hK : 0 ≤ K)
     (hg : ∀ u v, g u ≤ 2 ^ (K * dist u v) * g v)
     {r : SimpleFunc (AddCircle (1 : ℝ) × Fin (N + 1)) (AddCircle (1 : ℝ) × Fin (N + 1))}
     (hr : ∀ z, (r z).2 = z.2) (hδ : ∀ z, dist (r z).1 z.1 ≤ δ) (hδ0 : 0 ≤ δ) :
-    (steer g N).Varies r ω (2 * K * δ) 0 0 0 := by
+    (steer g N).Varies r ((steer g N).Near δ) ω (2 * K * δ) 0 0 0 0 := by
   have h1 : ∀ k k' : Fin (N + 1), 0 ≤ oneLess k k' := fun k k' => by
     unfold oneLess
     split_ifs <;> norm_num
@@ -60,11 +60,17 @@ theorem steer_varies (h0 : ∀ y, 0 ≤ g y) {K δ ω : ℝ} (hK : 0 ≤ K)
     rw [zero_mul]
     exact ⟨⟨by simp, by simp⟩, by simp⟩
   have h := WideModel.varies_of_dist (W := steer g N) (r := r) (ω := ω) (K := K) (K' := 0)
-    (K'' := 0) (T := 0)
+    (K'' := 0) (k := 0) (T := 0)
     (fun z => by
       rw [Prod.dist_eq, hr, dist_self]
-      exact max_le (hδ z) hδ0) hK le_rfl le_rfl le_rfl hδ0 (fun z => congrArg Fin.val (hr z))
-    (fun z => by show (r z).2 = 0 ↔ z.2 = 0; rw [hr]) (fun _ _ j x y => mul_nonneg (h0 _) (h1 _ _))
+      exact max_le (hδ z) hδ0) hK le_rfl le_rfl le_rfl le_rfl hδ0
+    (fun _ z => ⟨by
+      show dist (r z) z ≤ δ
+      rw [Prod.dist_eq, hr, dist_self]
+      exact max_le (hδ z) hδ0, congrArg Fin.val (hr z), by
+        show (r z).2 = 0 ↔ z.2 = 0
+        rw [hr]⟩)
+    (fun _ _ j x y => mul_nonneg (h0 _) (h1 _ _))
     (fun x _ y => by
       show 0 ≤ (1 : ℝ) * (1 * oneLess x.2 y.2)
       rw [one_mul, one_mul]
@@ -81,6 +87,7 @@ theorem steer_varies (h0 : ∀ y, 0 ≤ g y) {K δ ω : ℝ} (hK : 0 ≤ K)
       have hx' : x.2 = x'.2 := Fin.ext hx
       show g (y.1 - j) * oneLess x.2 y.2 ≤ _ * (g (y.1 - j) * oneLess x'.2 y.2)
       rw [hx', zero_mul, Real.rpow_zero, one_mul])
+    (fun _ _ _ => nearVol_self (zero_mul _).ge _)
     (fun _ x x' y hx => by
       have hx' : x.2 = x'.2 := Fin.ext hx
       show (1 : ℝ) * (1 * oneLess x.2 y.2) ≤ 2 ^ (0 * dist x x') * (1 * (1 * oneLess x'.2 y.2))
@@ -108,13 +115,14 @@ theorem steer_error (hc : Continuous g) (h0 : ∀ y, 0 ≤ g y) (h1 : ∫ y, g y
     {r : SimpleFunc (AddCircle (1 : ℝ) × Fin (N + 1)) (AddCircle (1 : ℝ) × Fin (N + 1))}
     (hr : ∀ z, (r z).2 = z.2) (hδ : ∀ z, dist (r z).1 z.1 ≤ δ) (hδ0 : 0 ≤ δ) {m : MetricPar}
     (hζ : 0 < m.ζ) (hp : 0 < m.p₀) (x : AddCircle (1 : ℝ) × Fin (N + 1)) :
-    |((steer g N).gridHier r).metricI m (Hierarchy.singleBar fun _ _ => 1) () [⟨(), x⟩]
+    |((steer g N).gridHier r).metricI m (WideModel.gridBar fun _ _ => 1) () (WideModel.gridAt x)
       - levelI m.ζ (∑ i ∈ Finset.range (x.2 + 1),
           ((1 / m.p₀) ^ (1 - m.ζ) * (⨆ z, g z) ^ m.ζ) ^ i)| ≤ x.2 * (2 * K * δ) := by
-  have h := WideModel.gridI_error (m := m) (Vbar := fun _ _ => 1) (steer_ok (N := N) hc h0 h1)
-    (steer_varies (ω := 0) h0 hK hg hr hδ hδ0) hζ hp (fun _ => continuous_const)
-      (fun _ _ => le_rfl) (fun _ _ _ => upto_self (mul_zero _).ge zero_le_one) () x
-  rw [WideModel.wideI, steer_count hc h0 h1 hζ, add_zero] at h
+  have hv := steer_varies (N := N) (ω := 0) h0 hK hg hr hδ hδ0
+  have h := WideModel.gridI_error (m := m) (Vbar := fun _ _ => 1) (e := 0)
+    (steer_ok (N := N) hc h0 h1) hv hζ hp (fun _ => continuous_const) (fun _ _ => le_rfl) le_rfl
+      (fun _ _ _ _ _ => upto_self (mul_zero _).ge zero_le_one) () (hv.refl x)
+  rw [WideModel.wideI, steer_count hc h0 h1 hζ, zero_div, add_zero, add_zero, zero_add] at h
   exact h
 
 /-- **An error whose density falls by `K` bits per unit of distance.**

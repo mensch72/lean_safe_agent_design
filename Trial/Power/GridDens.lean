@@ -22,9 +22,9 @@ namespace WideGrid
 /-- A function that is continuous in a compact parameter and a landing hardly differs between near
 landings, whatever the parameter.
 
-* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the states form a compact metric space
+* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the space; it is a compact metric space
 * `Q`, `[TopologicalSpace Q]`, `[CompactSpace Q]`: the parameters; they form a compact space
-* `S`: the states (implicit)
+* `S`: the landings (implicit)
 * `f`, `hf`: the function; it is continuous in both together
 * `ε`, `hε`: the error that is allowed
 
@@ -42,12 +42,11 @@ variable {J P S : Type*} [TopologicalSpace J] [CompactSpace J] [TopologicalSpace
 
 /-- The greatest density is continuous in the parameter and the landing.
 
+* `[TopologicalSpace J]`, `[CompactSpace J]`: the ways to aim form a compact space
 * `J`: the ways to aim (implicit)
 * `P`, `[TopologicalSpace P]`: the parameters
-* `S`: the states (implicit)
-* `[TopologicalSpace J]`: nearness of ways to aim
-* `[CompactSpace J]`: the ways to aim form a compact space
-* `[TopologicalSpace S]`: nearness of states
+* `S`: the landings (implicit)
+* `[TopologicalSpace S]`: nearness of landings
 * `f`, `hf`: the density; it is continuous in the way to aim, the parameter and the landing together
 
 The result is a continuity. -/
@@ -61,8 +60,9 @@ theorem continuous_greatest [TopologicalSpace S] {f : J → P → S → ℝ}
 
 /-- No way to aim has a greater density than the greatest one.
 
-* `J`, `P`, `S`, `[TopologicalSpace J]`, `[CompactSpace J]`, `[TopologicalSpace P]`,
-  `[TopologicalSpace S]`, `f`, `hf`: as in `continuous_greatest`
+* `[TopologicalSpace J]`, `[CompactSpace J]`: the ways to aim form a compact space
+* `J`, `P`, `S`, `[TopologicalSpace P]`, `[TopologicalSpace S]`, `f`, `hf`: as in
+  `continuous_greatest`
 * `j`: a way to aim
 * `p`: the parameter
 * `y`: the landing
@@ -77,9 +77,9 @@ theorem le_greatest [TopologicalSpace S] {f : J → P → S → ℝ}
 
 /-- Almost every state lies in a cell that has a volume.
 
-* `S`: the states (implicit)
-* `[MeasurableSpace S]`: the sets that have a measure
-* `[MeasurableSingletonClass S]`: single states are measurable
+* `S`: the landings (implicit)
+* `[MeasurableSpace S]`: the measurable sets of landings, the Borel sets
+* `[MeasurableSingletonClass S]`: single landings are measurable
 * `vol`: the measure
 * `[MeasureTheory.IsFiniteMeasure vol]`: the measure is finite
 * `r`: the grid
@@ -97,24 +97,22 @@ theorem ae_cell_ne_zero [MeasurableSpace S] [MeasurableSingletonClass S] (vol : 
   exact hz (r z) (r.mem_range_self z) rfl
 
 variable [PseudoMetricSpace S] [CompactSpace S] [CompactSpace P] [Nonempty J] [MeasurableSpace S]
-  [BorelSpace S] {vol : Measure S} [IsFiniteMeasure vol] {ι : Type*} {l : Filter ι}
+  [BorelSpace S] {vol : P → Measure S} [∀ p, IsFiniteMeasure (vol p)] {ι : Type*} {l : Filter ι}
   {r : ι → SimpleFunc S S}
 
 /-- **In a small cell the chance per volume is nearly the greatest density**, for all parameters at
 once.
 
-* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the states form a compact metric space
+* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the space; it is a compact metric space
+* `[TopologicalSpace J]`, `[CompactSpace J]`, `[Nonempty J]`: the ways to aim form a compact space
+  with at least one point
 * `J`: the ways to aim (implicit)
 * `P`, `[TopologicalSpace P]`: the parameters
-* `S`: the states (implicit)
-* `[TopologicalSpace J]`: nearness of ways to aim
-* `[CompactSpace J]`: the ways to aim form a compact space
+* `S`: the landings (implicit)
 * `[CompactSpace P]`: they form a compact space
-* `[Nonempty J]`: there is a way to aim
-* `[MeasurableSpace S]`: the sets that have a measure
-* `[BorelSpace S]`: the measurable sets are the Borel sets
-* `vol`: the measure (implicit)
-* `[MeasureTheory.IsFiniteMeasure vol]`: the measure is finite
+* `[MeasurableSpace S]`, `[BorelSpace S]`: the measurable sets of landings, the Borel sets
+* `vol`, `[∀ (p : P), MeasureTheory.IsFiniteMeasure (vol p)]`: the volumes at each parameter; they
+  are finite
 * `ι`, `l`: the index and how it runs (implicit)
 * `r`: the grids (implicit)
 * `f`, `hf`: the density; it is continuous in the way to aim, the parameter and the landing together
@@ -127,8 +125,8 @@ enough. -/
 theorem eventually_cell {f : J → P → S → ℝ}
     (hf : Continuous fun q : J × P × S => f q.1 q.2.1 q.2.2) (h0 : ∀ j p y, 0 ≤ f j p y)
     (hr : TendstoUniformly (fun n z => r n z) id l) {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ n in l, ∀ p z, vol.real (r n ⁻¹' {r n z}) ≠ 0 →
-      |(⨆ j, ∫ z' in r n ⁻¹' {r n z}, f j p z' ∂vol) / vol.real (r n ⁻¹' {r n z}) -
+    ∀ᶠ n in l, ∀ p z, (vol p).real (r n ⁻¹' {r n z}) ≠ 0 →
+      |(⨆ j, ∫ z' in r n ⁻¹' {r n z}, f j p z' ∂vol p) / (vol p).real (r n ⁻¹' {r n z}) -
         ⨆ j, f j p z| ≤ ε := by
   obtain ⟨δ, hδ, h1⟩ := uniform_landing (Q := J × P) (f := fun q y => f q.1 q.2 y)
     (hf.comp ((continuous_fst.comp continuous_fst).prodMk
@@ -136,7 +134,7 @@ theorem eventually_cell {f : J → P → S → ℝ}
   filter_upwards [Metric.tendstoUniformly_iff.1 hr (δ / 2) (half_pos hδ)] with n hn p z hv
   set c : Set S := r n ⁻¹' {r n z} with hc
   have hcm : MeasurableSet c := (r n).measurableSet_fiber _
-  have hv0 : 0 < vol.real c := lt_of_le_of_ne measureReal_nonneg (Ne.symm hv)
+  have hv0 : 0 < (vol p).real c := lt_of_le_of_ne measureReal_nonneg (Ne.symm hv)
   -- all points of the cell are near `z`
   have hnear : ∀ z' ∈ c, dist z' z < δ := fun z' hz' => by
     have e : r n z' = r n z := hz'
@@ -145,33 +143,33 @@ theorem eventually_cell {f : J → P → S → ℝ}
     rw [id, e] at h2
     rw [id, dist_comm] at h3
     exact (dist_triangle _ _ _).trans_lt (by linarith)
-  have hint : ∀ j, IntegrableOn (f j p) c vol := fun j => by
+  have hint : ∀ j, IntegrableOn (f j p) c (vol p) := fun j => by
     have hj : Continuous (f j p) :=
       hf.comp (continuous_const.prodMk (continuous_const.prodMk continuous_id))
     obtain ⟨M, hM⟩ := (isCompact_univ (X := S)).exists_bound_of_continuousOn hj.continuousOn
     exact (Integrable.of_bound hj.measurable.aestronglyMeasurable M
       (Eventually.of_forall fun y => hM y (mem_univ y))).integrableOn
-  have hconst : ∀ t : ℝ, ∫ _ in c, t ∂vol = vol.real c * t := fun t => by
+  have hconst : ∀ t : ℝ, ∫ _ in c, t ∂vol p = (vol p).real c * t := fun t => by
     rw [setIntegral_const, smul_eq_mul]
-  have hup : ∀ j, ∫ z' in c, f j p z' ∂vol ≤ vol.real c * ((⨆ j, f j p z) + ε) := fun j => by
+  have hup : ∀ j, ∫ z' in c, f j p z' ∂vol p ≤ (vol p).real c * ((⨆ j, f j p z) + ε) := fun j => by
     rw [← hconst]
     refine setIntegral_mono_on (hint j) (integrable_const _).integrableOn hcm fun z' hz' => ?_
     have h2 := (abs_lt.1 (h1 (j, p) z' z (hnear z' hz'))).2
     have h3 := le_greatest hf j p z
     linarith
-  have hlow : ∀ j, vol.real c * (f j p z - ε) ≤ ∫ z' in c, f j p z' ∂vol := fun j => by
+  have hlow : ∀ j, (vol p).real c * (f j p z - ε) ≤ ∫ z' in c, f j p z' ∂vol p := fun j => by
     rw [← hconst]
     refine setIntegral_mono_on (integrable_const _).integrableOn (hint j) hcm fun z' hz' => ?_
     have h2 := (abs_lt.1 (h1 (j, p) z' z (hnear z' hz'))).1
     linarith
   have hR : 0 ≤ ⨆ j, f j p z := Real.iSup_nonneg fun j => h0 j p z
-  have h2 : ⨆ j, ∫ z' in c, f j p z' ∂vol ≤ vol.real c * ((⨆ j, f j p z) + ε) :=
+  have h2 : ⨆ j, ∫ z' in c, f j p z' ∂vol p ≤ (vol p).real c * ((⨆ j, f j p z) + ε) :=
     Real.iSup_le hup (mul_nonneg hv0.le (by linarith))
-  have hbdd : BddAbove (range fun j => ∫ z' in c, f j p z' ∂vol) :=
+  have hbdd : BddAbove (range fun j => ∫ z' in c, f j p z' ∂vol p) :=
     ⟨_, by rintro _ ⟨j, rfl⟩; exact hup j⟩
-  have h3 : ⨆ j, f j p z ≤ (⨆ j, ∫ z' in c, f j p z' ∂vol) / vol.real c + ε := by
+  have h3 : ⨆ j, f j p z ≤ (⨆ j, ∫ z' in c, f j p z' ∂vol p) / (vol p).real c + ε := by
     refine ciSup_le fun j => ?_
-    have h4 : vol.real c * (f j p z - ε) ≤ ⨆ j, ∫ z' in c, f j p z' ∂vol :=
+    have h4 : (vol p).real c * (f j p z - ε) ≤ ⨆ j, ∫ z' in c, f j p z' ∂vol p :=
       (hlow j).trans (le_ciSup hbdd j)
     rw [mul_comm, ← le_div_iff₀ hv0] at h4
     linarith
@@ -179,37 +177,47 @@ theorem eventually_cell {f : J → P → S → ℝ}
   constructor
   · linarith
   · rw [sub_le_iff_le_add, div_le_iff₀ hv0]
-    linarith [mul_comm (vol.real c) ((⨆ j, f j p z) + ε), add_comm ε (⨆ j, f j p z)]
+    linarith [mul_comm ((vol p).real c) ((⨆ j, f j p z) + ε), add_comm ε (⨆ j, f j p z)]
 
 /-- **What a small cell adds per volume is nearly what its points add**, for all parameters at once:
 a weighted sum of powers of the greatest densities.
 
-* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the states form a compact metric space
-* `J`, `P`, `S`, `[TopologicalSpace J]`, `[CompactSpace J]`, `[TopologicalSpace P]`,
-  `[CompactSpace P]`, `[Nonempty J]`, `[MeasurableSpace S]`, `[BorelSpace S]`, `vol`,
-  `[MeasureTheory.IsFiniteMeasure vol]`, `ι`, `l`, `r`, `hr`, `ε`, `hε`: as in `eventually_cell`
-* `[MeasurableSingletonClass S]`: single states are measurable
+* `[PseudoMetricSpace S]`, `[CompactSpace S]`: the space; it is a compact metric space
+* `[TopologicalSpace J]`, `[CompactSpace J]`, `[Nonempty J]`: the ways to aim form a compact space
+  with at least one point
+* `J`: the ways to aim (implicit)
+* `P`, `[TopologicalSpace P]`: the parameters
+* `S`: the landings (implicit)
+* `[CompactSpace P]`: they form a compact space
+* `[MeasurableSpace S]`, `[BorelSpace S]`: the measurable sets of landings, the Borel sets
+* `vol`, `[∀ (p : P), MeasureTheory.IsFiniteMeasure (vol p)]`: the volumes at each parameter; they
+  are finite
+* `ι`, `l`: the index and how it runs (implicit)
+* `r`: the grids (implicit)
+* `[MeasurableSingletonClass S]`: single landings are measurable
 * `κ`, `[Fintype κ]`: finitely many kinds of landing
 * `f`, `hf`: the densities of each kind of landing; they are continuous in the way to aim, the
   parameter and the landing together
 * `h0`: the densities are not negative
 * `w`, `hw`: their weights; they are not negative
 * `ζ`, `hζ`: the exponent; it is positive
+* `hr`: the grids become ever finer
+* `ε`, `hε`: the error that is allowed
 
 The result holds for all parameters and almost all landings, for all indices that are far enough. -/
 theorem eventually_dens [MeasurableSingletonClass S] {κ : Type*} [Fintype κ]
     {f : κ → J → P → S → ℝ} (hf : ∀ i, Continuous fun q : J × P × S => f i q.1 q.2.1 q.2.2)
     (h0 : ∀ i j p y, 0 ≤ f i j p y) {w : κ → ℝ} (hw : ∀ i, 0 ≤ w i) {ζ : ℝ} (hζ : 0 < ζ)
     (hr : TendstoUniformly (fun n z => r n z) id l) {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ n in l, ∀ p, ∀ᵐ z ∂vol,
-      |∑ i, w i * ((⨆ j, ∫ z' in r n ⁻¹' {r n z}, f i j p z' ∂vol) /
-          vol.real (r n ⁻¹' {r n z})) ^ ζ - ∑ i, w i * (⨆ j, f i j p z) ^ ζ| ≤ ε := by
+    ∀ᶠ n in l, ∀ p, ∀ᵐ z ∂vol p,
+      |∑ i, w i * ((⨆ j, ∫ z' in r n ⁻¹' {r n z}, f i j p z' ∂vol p) /
+          (vol p).real (r n ⁻¹' {r n z})) ^ ζ - ∑ i, w i * (⨆ j, f i j p z) ^ ζ| ≤ ε := by
   set C : ℝ := ∑ i, w i with hC
   have hC0 : 0 ≤ C := Finset.sum_nonneg fun i _ => hw i
   have hε1 : 0 < ε / (C + 1) := div_pos hε (by linarith)
   -- one summand after the other
-  have key : ∀ i, ∀ᶠ n in l, ∀ p z, vol.real (r n ⁻¹' {r n z}) ≠ 0 →
-      |((⨆ j, ∫ z' in r n ⁻¹' {r n z}, f i j p z' ∂vol) / vol.real (r n ⁻¹' {r n z})) ^ ζ -
+  have key : ∀ i, ∀ᶠ n in l, ∀ p z, (vol p).real (r n ⁻¹' {r n z}) ≠ 0 →
+      |((⨆ j, ∫ z' in r n ⁻¹' {r n z}, f i j p z' ∂vol p) / (vol p).real (r n ⁻¹' {r n z})) ^ ζ -
         (⨆ j, f i j p z) ^ ζ| ≤ ε / (C + 1) := fun i => by
     obtain ⟨B, hB⟩ := isCompact_univ.exists_bound_of_continuousOn
       (continuous_greatest (hf i)).continuousOn
@@ -230,11 +238,11 @@ theorem eventually_dens [MeasurableSingletonClass S] {κ : Type*} [Fintype κ]
     rw [Real.dist_eq]
     exact (h2.trans (min_le_left _ _)).trans_lt (half_lt_self hδ)
   filter_upwards [eventually_all.2 key] with n hn p
-  filter_upwards [ae_cell_ne_zero vol (r n)] with z hz
+  filter_upwards [ae_cell_ne_zero (vol p) (r n)] with z hz
   rw [← Finset.sum_sub_distrib]
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-  calc ∑ i, |w i * ((⨆ j, ∫ z' in r n ⁻¹' {r n z}, f i j p z' ∂vol) /
-          vol.real (r n ⁻¹' {r n z})) ^ ζ - w i * (⨆ j, f i j p z) ^ ζ|
+  calc ∑ i, |w i * ((⨆ j, ∫ z' in r n ⁻¹' {r n z}, f i j p z' ∂vol p) /
+          (vol p).real (r n ⁻¹' {r n z})) ^ ζ - w i * (⨆ j, f i j p z) ^ ζ|
       ≤ ∑ i, w i * (ε / (C + 1)) := Finset.sum_le_sum fun i _ => by
         rw [← mul_sub, abs_mul, abs_of_nonneg (hw i)]
         exact mul_le_mul_of_nonneg_left (hn i p z hz) (hw i)
@@ -246,13 +254,10 @@ theorem eventually_dens [MeasurableSingletonClass S] {κ : Type*} [Fintype κ]
 omit [MeasurableSpace S] [BorelSpace S] [Nonempty J] [CompactSpace S] [CompactSpace P] in
 /-- What a landing adds per volume is continuous in the parameter and the landing.
 
-* `J`, `P`, `S`, `[TopologicalSpace J]`, `[CompactSpace J]`, `[TopologicalSpace P]`,
-  `[PseudoMetricSpace S]`: as in `eventually_cell`
-* `κ`, `[Fintype κ]`: finitely many kinds of landing
-* `f`, `hf`: the densities of each kind of landing; they are continuous in the way to aim, the
-  parameter and the landing together
-* `w`: their weights; they are not negative
-* `ζ`, `hζ`: the exponent; it is not negative
+* `[TopologicalSpace J]`, `[CompactSpace J]`: the ways to aim form a compact space
+* `J`, `P`, `S`, `[TopologicalSpace P]`, `[PseudoMetricSpace S]`, `κ`, `[Fintype κ]`, `f`, `hf`,
+  `w`, `ζ`: as in `eventually_dens`
+* `hζ`: the exponent; it is not negative
 
 The result is a continuity. -/
 theorem continuous_dens {κ : Type*} [Fintype κ] {f : κ → J → P → S → ℝ}

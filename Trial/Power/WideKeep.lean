@@ -35,9 +35,11 @@ point of the track, the number of moves left, and whether the steering is in ord
 
 The result is a model. -/
 noncomputable def keep (g : Bool → AddCircle (1 : ℝ) → ℝ) (N : ℕ) :
-    WideOpen Unit Empty Bool (AddCircle (1 : ℝ)) (AddCircle (1 : ℝ) × Fin (N + 1) × Bool) where
+    WideOpen Unit Empty Bool (AddCircle (1 : ℝ)) (AddCircle (1 : ℝ) × Fin (N + 1) × Bool)
+      (AddCircle (1 : ℝ) × Fin (N + 1) × Bool) where
   terminal := {s | s.2.1 = 0}
-  vol := (volume : Measure (AddCircle (1 : ℝ))).prod Measure.count
+  next _ y := y
+  vol _ := (volume : Measure (AddCircle (1 : ℝ))).prod Measure.count
   actW _ a := a.elim
   humans _ := 1
   aimIf _ _ j b x y := g x.2.2 (y.1 - j) * (oneLess x.2.1 y.2.1 * if y.2.2 = b then 1 else 0)
@@ -49,7 +51,7 @@ variable {g : Bool → AddCircle (1 : ℝ) → ℝ} {N : ℕ}
 
 /-- An integral over the states, for a product, if one move less is left.
 
-* `g`, `N`: as in `keep`
+* `N`: as in `keep`
 * `φ`: a function of the point of the track
 * `k`, `hk`: the number of moves that are left; it is not 0
 * `f`: a function of the number of moves and of the condition of the steering after the move
@@ -57,9 +59,8 @@ variable {g : Bool → AddCircle (1 : ℝ) → ℝ} {N : ℕ}
 The result is an equality. -/
 theorem keep_integral (φ : AddCircle (1 : ℝ) → ℝ) {k : Fin (N + 1)} (hk : k ≠ 0)
     (f : Fin (N + 1) × Bool → ℝ) :
-    ∫ y, φ y.1 * (oneLess k y.2.1 * f y.2) ∂(keep g N).vol =
-      (∫ y, φ y) * ∑ b, f (⟨k - 1, by omega⟩, b) := by
-  show ∫ y : AddCircle (1 : ℝ) × Fin (N + 1) × Bool, _ ∂(volume.prod Measure.count) = _
+    ∫ y : AddCircle (1 : ℝ) × Fin (N + 1) × Bool, φ y.1 * (oneLess k y.2.1 * f y.2)
+      ∂(volume.prod Measure.count) = (∫ y, φ y) * ∑ b, f (⟨k - 1, by omega⟩, b) := by
   rw [integral_prod_mul φ fun k' : Fin (N + 1) × Bool => oneLess k k'.1 * f k', integral_count,
     Fintype.sum_prod_type_right]
   congr 1
@@ -81,8 +82,8 @@ theorem track_one : ∫ _ : AddCircle (1 : ℝ), (1 : ℝ) = 1 := by
 The result is an equality. -/
 theorem keep_move {x : AddCircle (1 : ℝ) × Fin (N + 1) × Bool} (hx : x.2.1 ≠ 0) (b : Bool)
     (f : Fin (N + 1) × Bool → ℝ) :
-    ∫ y, (keep g N).move b x y * f y.2 ∂(keep g N).vol = f (⟨x.2.1 - 1, by omega⟩, b) := by
-  have e := keep_integral (g := g) (fun _ => 1) hx fun k => (if k.2 = b then 1 else 0) * f k
+    ∫ y, (keep g N).move b x y * f y.2 ∂(keep g N).vol x = f (⟨x.2.1 - 1, by omega⟩, b) := by
+  have e := keep_integral (fun _ => 1) hx fun k => (if k.2 = b then 1 else 0) * f k
   rw [track_one, one_mul, Finset.sum_eq_single b (fun b' _ h => by
     rw [ite_eq_right h, zero_mul]) fun h => absurd (Finset.mem_univ b) h, ite_eq_left rfl,
     one_mul] at e
@@ -116,11 +117,9 @@ theorem keep_ok (hg : ∀ q, Continuous (g q)) (h0 : ∀ q y, 0 ≤ g q y) (h1 :
   have hgu : Continuous fun p : Bool × AddCircle (1 : ℝ) => g p.1 p.2 :=
     continuous_prod_of_discrete_left.2 hg
   exact
-    { vol_fin := by
-        show IsFiniteMeasure ((volume : Measure (AddCircle (1 : ℝ))).prod Measure.count)
-        infer_instance
+    { lands := WideGrid.Lands.same ((volume : Measure (AddCircle (1 : ℝ))).prod Measure.count)
+        (by rw [hclopen.frontier_eq, measure_empty])
       end_meas := hclopen.isClosed.measurableSet
-      end_null := by rw [hclopen.frontier_eq, measure_empty]
       actW_pos := fun _ a => a.elim
       humans_pos := fun _ => one_pos
       aim_nonneg := fun _ _ j b x y => mul_nonneg (h0 _ _) (hpos b x.2 y.2)
@@ -130,7 +129,7 @@ theorem keep_ok (hg : ∀ q, Continuous (g q)) (h0 : ∀ q y, 0 ≤ g q y) (h1 :
             ((continuous_snd.comp (continuous_fst.comp continuous_snd)).prodMk
               (continuous_snd.comp (continuous_snd.comp continuous_snd))))
       aim_le := fun _ _ j b x hx => by
-        have e := keep_integral (g := g) (fun y => g x.2.2 (y - j)) (k := x.2.1) hx
+        have e := keep_integral (fun y => g x.2.2 (y - j)) (k := x.2.1) hx
           fun k => if k.2 = b then 1 else 0
         rw [Finset.sum_ite_eq' Finset.univ b fun _ => (1 : ℝ), ite_eq_left (Finset.mem_univ b),
           mul_one, integral_sub_right_eq_self] at e
@@ -149,8 +148,7 @@ theorem keep_ok (hg : ∀ q, Continuous (g q)) (h0 : ∀ q y, 0 ≤ g q y) (h1 :
         rw [hrank b x y h, mul_zero]
       dur_nonneg := fun _ _ _ => zero_le_one
       dur_cont := fun _ => continuous_const
-      rank_cont := (continuous_of_discreteTopology (f := fun k : Fin (N + 1) =>
-        (k : ℕ))).comp (continuous_fst.comp continuous_snd) }
+      rank_lt := ⟨N + 1, fun x => x.2.1.2⟩ }
 
 /-! ## The recursion over the number of moves left -/
 
@@ -302,7 +300,7 @@ theorem keep_loop (hζ : 0 < m.ζ) (y : Option Unit × AddCircle (1 : ℝ) × Fi
       unfold WideOpen.countAt keepCount
       rw [ite_eq_right hx']
       congr 1
-      have e := keep_integral (g := g) (fun _ => 1) hx fun k' => (1 / m.p₀) ^ (1 - m.ζ) *
+      have e := keep_integral (fun _ => 1) hx fun k' => (1 / m.p₀) ^ (1 - m.ζ) *
         (keepRule m (keepNum m G k none) k'.2 * G x.2.2) ^ m.ζ * keepNum m G k'.1 (some ()) k'.2
       rw [track_one, one_mul] at e
       rw [← e]
