@@ -1019,6 +1019,11 @@ Trial/Rules/VersionsTail	version		how likely one play's losses exceed the averag
 Trial/Rules/VersionsTailHappens	version		VersionsTail for what happens, not for what the rule reads: false as stated, holds with a further term
 Trial/Rules/VersionsTailHier	version		VersionsTail on hierarchies
 Trial/Rules/VersionsThreshold	example		the rule with a threshold as one case
+Trial/Rules/WideProposal	version		the rule that assists within limits, for a model whose states fill a continuum: exactly one behaviour, the limit of those on ever finer grids
+Trial/Rules/WideProposalExample	example		a crate slides to a shore with a nesting ground; the rule in closed form
+Trial/Rules/WideProposalPlay	version		what the limits can cost over a whole play on a continuum; the chance of harm
+Trial/Rules/WideRule	tools		soft rules on a continuum that read finitely many means over the next state; for WideProposal
+Trial/Rules/WideRuleLimit	tools		the same rules on ever finer grids; for WideProposal
 Trial/Rules/Wishes	version		an uncertain principal: the mean over the belief, or a type drawn by the belief
 Trial/Rules/WishesAsk	version		a type drawn in every choice; a hint that hurts; who sees a use in asking
 Trial/Rules/WishesAskExample	example		ask first or choose at once, with two opposite types

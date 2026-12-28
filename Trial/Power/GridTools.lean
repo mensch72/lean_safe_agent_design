@@ -60,26 +60,27 @@ theorem Tame.of_continuous [TopologicalSpace S] [CompactSpace S] [OpensMeasurabl
   obtain ⟨M, hM⟩ := (isCompact_univ (X := S)).exists_bound_of_continuousOn hu.continuousOn
   exact ⟨⟨M, fun x => hM x (mem_univ x)⟩, hu.measurable, fun x _ => hu.continuousAt⟩
 
-/-- Two tame functions, one on a set and the other one outside of it, are together tame, with the
-frontier of the set as exceptions.
+/-- Two tame functions, one on a set and the other one outside of it, are together tame if the
+frontier of the set belongs to the exceptions.
 
 * `S`, `[MeasurableSpace S]`, `[TopologicalSpace S]`: as in `Tame` (`S` implicit)
-* `T`, `hT`: the set on which the first function counts; it is measurable
+* `T`, `hT`: the set on which the first function counts; it is measurable (`T` implicit)
+* `N`, `hN`: the exceptions; the frontier of `T` belongs to them (`N` implicit)
 * `[DecidablePred fun x ↦ x ∈ T]`: membership in `T` is decidable
 * `f`, `g`: the two functions (implicit)
-* `hf`, `hg`: they are tame outside of the frontier of `T`
+* `hf`, `hg`: they are tame outside of the exceptions
 
 The result is a tame function. -/
-theorem Tame.ite [TopologicalSpace S] {T : Set S} (hT : MeasurableSet T)
-    [DecidablePred (· ∈ T)] {f g : S → ℝ} (hf : Tame (frontier T) f) (hg : Tame (frontier T) g) :
-    Tame (frontier T) fun x => if x ∈ T then f x else g x := by
+theorem Tame.ite [TopologicalSpace S] {T N : Set S} (hT : MeasurableSet T) (hN : frontier T ⊆ N)
+    [DecidablePred (· ∈ T)] {f g : S → ℝ} (hf : Tame N f) (hg : Tame N g) :
+    Tame N fun x => if x ∈ T then f x else g x := by
   obtain ⟨M, hM⟩ := hf.bdd
   obtain ⟨M', hM'⟩ := hg.bdd
   refine ⟨⟨max M M', fun x => ?_⟩, Measurable.ite hT hf.meas hg.meas, fun x hx => ?_⟩
   · by_cases h : x ∈ T
     · simpa only [h, ite_true] using (hM x).trans (le_max_left _ _)
     · simpa only [h, ite_false] using (hM' x).trans (le_max_right _ _)
-  · have hx' := hx
+  · have hx' : x ∉ frontier T := fun h => hx (hN h)
     rw [frontier_eq_closure_inter_closure, mem_inter_iff, not_and_or] at hx'
     rcases hx' with hx' | hx'
     · refine (hg.cont x hx).congr (Eventually.mono (isClosed_closure.isOpen_compl.mem_nhds hx')
@@ -316,22 +317,23 @@ theorem tendstoUniformly_ite {ι : Type*} {l : Filter ι} {T : Set S} [Decidable
 
 * `S`, `[MeasurableSpace S]`, `[TopologicalSpace S]`, `ι`, `κ`, `[Fintype κ]`, `l`, `c`, `g`, `hg`,
   `f`, `fn`, `hfn`: as in `tendsto_comp_ge`
-* `T`, `hT`: the set that is left out; it is measurable
-* `hf`: the limits are tame outside of the frontier of `T`
+* `T`, `hT`: the set that is left out; it is measurable (`T` implicit)
+* `N`, `hN`: the exceptions; the frontier of `T` belongs to them (`N` implicit)
+* `hf`: the limits are tame outside of the exceptions
 * `hc`, `hcn`: the values outside of `T` are at least `c`, from some index on
 
 The result is a uniform limit outside of `T`. -/
 theorem tendstoUniformlyOn_comp_ge [TopologicalSpace S] {ι κ : Type*} [Fintype κ] {l : Filter ι}
-    {c : ℝ} {g : (κ → ℝ) → ℝ} (hg : ContinuousOn g {v | ∀ i, c ≤ v i}) {T : Set S}
-    (hT : MeasurableSet T) {f : κ → S → ℝ} {fn : ι → κ → S → ℝ}
-    (hf : ∀ i, Tame (frontier T) (f i)) (hfn : ∀ i, TendstoUniformly (fun n => fn n i) (f i) l)
+    {c : ℝ} {g : (κ → ℝ) → ℝ} (hg : ContinuousOn g {v | ∀ i, c ≤ v i}) {T N : Set S}
+    (hT : MeasurableSet T) (hN : frontier T ⊆ N) {f : κ → S → ℝ} {fn : ι → κ → S → ℝ}
+    (hf : ∀ i, Tame N (f i)) (hfn : ∀ i, TendstoUniformly (fun n => fn n i) (f i) l)
     (hc : ∀ i, ∀ x ∉ T, c ≤ f i x) (hcn : ∀ᶠ n in l, ∀ i, ∀ x ∉ T, c ≤ fn n i x) :
     TendstoUniformlyOn (fun n x => g fun i => fn n i x) (fun x => g fun i => f i x) l Tᶜ := by
   classical
-  have hconst : Tame (frontier T) fun _ : S => c :=
+  have hconst : Tame N fun _ : S => c :=
     ⟨⟨|c|, fun _ => le_rfl⟩, measurable_const, fun _ _ => continuousAt_const⟩
   have h1 := (tendsto_comp_ge hg (f := fun i x => if x ∈ T then c else f i x)
-    (fn := fun n i x => if x ∈ T then c else fn n i x) (fun i => Tame.ite hT hconst (hf i))
+    (fn := fun n i x => if x ∈ T then c else fn n i x) (fun i => Tame.ite hT hN hconst (hf i))
     (fun i => tendstoUniformly_ite (fun _ => c) (hfn i)) (fun i x => ?_)
     (hcn.mono fun n hn i x => ?_)).2
   · rw [Metric.tendstoUniformly_iff] at h1

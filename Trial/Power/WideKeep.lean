@@ -38,6 +38,7 @@ noncomputable def keep (g : Bool → AddCircle (1 : ℝ) → ℝ) (N : ℕ) :
     WideOpen Unit Empty Bool (AddCircle (1 : ℝ)) (AddCircle (1 : ℝ) × Fin (N + 1) × Bool)
       (AddCircle (1 : ℝ) × Fin (N + 1) × Bool) where
   terminal := {s | s.2.1 = 0}
+  border := ∅
   next _ y := y
   vol _ := (volume : Measure (AddCircle (1 : ℝ))).prod Measure.count
   actW _ a := a.elim
@@ -118,7 +119,8 @@ theorem keep_ok (hg : ∀ q, Continuous (g q)) (h0 : ∀ q y, 0 ≤ g q y) (h1 :
     continuous_prod_of_discrete_left.2 hg
   exact
     { lands := WideGrid.Lands.same ((volume : Measure (AddCircle (1 : ℝ))).prod Measure.count)
-        (by rw [hclopen.frontier_eq, measure_empty])
+        measure_empty
+      end_border := hclopen.frontier_eq.subset
       end_meas := hclopen.isClosed.measurableSet
       actW_pos := fun _ a => a.elim
       humans_pos := fun _ => one_pos
@@ -259,7 +261,7 @@ theorem keep_ruleFor {G : Bool → ℝ} {x : AddCircle (1 : ℝ) × Fin (N + 1) 
     (hx : x.2.1 ≠ 0) : (keep g N).ruleFor m id (fun y => keepNum m G y.2.2.1 y.1 y.2.2.2) x =
       keepRule m (keepNum m G (x.2.1 - 1) none) := by
   have hx' : x ∉ (keep g N).terminal := hx
-  unfold WideOpen.ruleFor
+  unfold WideOpen.ruleFor WideOpen.meanAt
   simp only [hx', ite_false]
   refine funext fun b => congrArg (softRule Finset.univ m.β · b) (funext fun b' => ?_)
   exact congrArg (levelL m.η) (keep_move hx b' fun k => keepNum m G k.1 none k.2)

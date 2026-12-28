@@ -525,7 +525,7 @@ variable [TopologicalSpace J] [CompactSpace J] [Nonempty J] [TopologicalSpace S]
 
 The result is a tame function. -/
 theorem tame_wideV (hW : W.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀) (hV : ∀ h, Continuous (Vbar h))
-    (h : H) : Tame (frontier W.terminal) (W.wideV m Vbar h) := by
+    (h : H) : Tame W.border (W.wideV m Vbar h) := by
   obtain ⟨r⟩ := nonempty_simpleFunc Y
   exact (tendsto_gridV (l := (⊥ : Filter Unit)) (r := fun _ => r) hW hζ hp
     (fun _ _ => eventually_bot) eventually_bot hV h).1
@@ -816,7 +816,7 @@ variable [Fintype H] [Nonempty H] {VLbar : S → ℝ}
 The result is a tame function with a positive lower bound. -/
 theorem tame_wideVL (hW : W.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀) (hωr : 0 < m.ωr)
     (hV : ∀ h, Continuous (Vbar h)) (h1 : ∀ h x, 1 ≤ Vbar h x) (hVL : Continuous VLbar)
-    (h0 : ∀ x, 0 < VLbar x) [Nonempty Ar] : Tame (frontier W.terminal) (W.wideVL m Vbar VLbar) ∧
+    (h0 : ∀ x, 0 < VLbar x) [Nonempty Ar] : Tame W.border (W.wideVL m Vbar VLbar) ∧
       ∃ c, 0 < c ∧ ∀ x, c ≤ W.wideVL m Vbar VLbar x := by
   obtain ⟨r⟩ := nonempty_simpleFunc Y
   refine ⟨(tendsto_gridVL (l := (⊥ : Filter Unit)) (r := fun _ => r) hW hζ hp

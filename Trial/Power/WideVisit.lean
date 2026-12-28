@@ -42,6 +42,7 @@ noncomputable def visits (g : AddCircle (1 : ℝ) → ℝ)
     WideModel Unit Empty Unit (AddCircle (1 : ℝ)) (AddCircle (1 : ℝ) × Fin (2 * N + 1))
       (AddCircle (1 : ℝ)) where
   terminal := {x | x.2 = 0}
+  border := ∅
   next x y := (if Even (x.2 : ℕ) then y else x.1, ⟨x.2 - 1, by omega⟩)
   vol _ := volume
   actW _ a := a.elim
@@ -100,9 +101,8 @@ theorem visits_ok (hg : Continuous g) (h0 : ∀ y, 0 ≤ g y) (h1 : ∫ y, g y =
         { steady := Steady.const volume
           next_meas := fun x => (hnext.comp (continuous_const.prodMk continuous_id)).measurable
           next_cont := fun x => Filter.Eventually.of_forall fun y => hnext.continuousAt
-          next_null := fun x => Filter.Eventually.of_forall fun y => by
-            rw [hclopen.frontier_eq]
-            exact Set.notMem_empty _ }
+          next_null := fun x => Filter.Eventually.of_forall fun y => Set.notMem_empty _ }
+      end_border := hclopen.frontier_eq.subset
       end_meas := hclopen.isClosed.measurableSet
       actW_pos := fun _ a => a.elim
       humans_pos := fun _ => one_pos

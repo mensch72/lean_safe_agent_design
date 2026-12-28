@@ -87,8 +87,10 @@ The result is a proposition, the conjunction of the fields. -/
 structure Ok [TopologicalSpace J] [TopologicalSpace S] [MeasurableSpace S] [TopologicalSpace Y] :
     Prop where
   /-- volumes and next states change continuously with the state, and almost no landing leads to
-  the frontier of the states where the model ends -/
-  lands : Lands O.vol O.next (frontier O.terminal)
+  the border -/
+  lands : Lands O.vol O.next O.border
+  /-- the frontier of the states where the model ends belongs to the border -/
+  end_border : frontier O.terminal ⊆ O.border
   /-- the set of states where the model ends is measurable -/
   end_meas : MeasurableSet O.terminal
   /-- the weights of actions are positive -/
@@ -138,6 +140,7 @@ The result is the list of conditions. -/
 theorem Ok.under_const (hO : O.Ok) {q : Ar → ℝ} (h0 : ∀ b, 0 ≤ q b) (h1 : ∑ b, q b = 1) :
     (O.under fun _ => q).Ok where
   lands := hO.lands
+  end_border := hO.end_border
   end_meas := hO.end_meas
   actW_pos := hO.actW_pos
   humans_pos := hO.humans_pos
@@ -449,6 +452,73 @@ variable [FirstCountableTopology S] [OpensMeasurableSpace S] [l.IsCountablyGener
   {un : ι → Option H × S → ℝ}
 
 omit [Fintype A] [CompactSpace J] [Nonempty J] [MeasurableSingletonClass Y] in
+/-- **A function of the mean powerlessness after each action** on ever finer grids tends to that on
+the continuum, if the counts of powerlessness stay away from 0.
+
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
+* `[PseudoMetricSpace Y]`, `[CompactSpace Y]`: the landings form a compact metric space
+* `[TopologicalSpace S]`, `[CompactSpace S]`, `[FirstCountableTopology S]`: the states form a
+  compact space, and each state has a countable basis of neighbourhoods
+* `[MeasurableSpace S]`, `[OpensMeasurableSpace S]`: open sets of states are measurable
+* `[Fintype Ar]`, `[Nonempty Ar]`: finitely many actions of the robot, at least one
+* `O`: the model without a behaviour of the robot (implicit)
+* `[TopologicalSpace J]`: nearness of ways to aim
+* `[BorelSpace Y]`: the measurable sets of landings are the Borel sets
+* `ι`, `l`: the index and how it runs (implicit)
+* `r`: the grids (implicit)
+* `[l.IsCountablyGenerated]`: it runs as in a sequence
+* `u`, `un`: the counts on the continuum and on the grids (implicit)
+* `hO`: the conditions on the data
+* `hr`: the grids become ever finer
+* `hu`, `hun`: the counts of powerlessness are tame, and those on the grids tend to them uniformly
+* `c`, `hc`, `hcu`: a positive lower bound of the counts of powerlessness
+* `g`, `hg`: the function; it is continuous where all means are at least some positive number
+
+The result is a tame function and a uniform limit. -/
+theorem tendsto_ofMeans [Nonempty Ar] (hO : O.Ok) (hr : TendstoUniformly (fun n z => r n z) id l)
+    (hu : Tame O.border fun x => u (none, x)) {c : ℝ} (hc : 0 < c)
+    (hcu : ∀ x, c ≤ u (none, x))
+    (hun : TendstoUniformly (fun n x => un n (none, x)) (fun x => u (none, x)) l)
+    {g : (Ar → ℝ) → ℝ} (hg : ∀ c > 0, ContinuousOn g {v | ∀ b, c ≤ v b}) :
+    Tame O.border (fun x => g fun b => O.meanAt id u x b) ∧
+      TendstoUniformly (fun n x => g fun b => O.meanAt (r n) (un n) x b)
+        (fun x => g fun b => O.meanAt id u x b) l := by
+  classical
+  obtain ⟨b₀⟩ := ‹Nonempty Ar›
+  have hW := hO.under_one b₀
+  have h1 := fun b' => WideModel.tendsto_mean_move hW hr b' (continuous_const (y := (1 : ℝ)))
+    (u := fun x => u (none, x)) hu hun
+  simp only [mul_one] at h1
+  obtain ⟨M, hM⟩ := hu.bdd
+  have hc' : 0 < min (c / 2) 1 := lt_min (half_pos hc) one_pos
+  refine tendsto_comp_ge (κ := Ar) (hg _ hc')
+    (f := fun b' x => if x ∈ O.terminal then 1 else
+      ∫ z, O.move b' x z * u (none, O.next x (id z)) ∂O.vol x)
+    (fn := fun n b' x => if x ∈ O.terminal then 1 else
+      ∫ z, O.move b' x z * un n (none, O.next x (r n z)) ∂O.vol x)
+    (fun b' => Tame.ite hO.end_meas hO.end_border (Tame.of_continuous continuous_const _)
+      (Tame.of_continuous (h1 b').1 _))
+    (fun b' => tendstoUniformly_ite (fun _ => 1) (h1 b').2) (fun b' x => ?_) ?_
+  · split_ifs with hx
+    · exact min_le_right _ _
+    · exact (min_le_left _ _).trans ((half_le_self hc.le).trans
+        (WideModel.le_mean_move hW b' hx (hu.meas.comp (hO.lands.next_meas x)) (fun z => hM _)
+          fun z _ => hcu _))
+  · filter_upwards [Metric.tendstoUniformly_iff.1 hun (c / 2) (half_pos hc)] with n hn b' x
+    split_ifs with hx
+    · exact min_le_right _ _
+    · obtain ⟨C, hC⟩ := ((r n).map fun y => un n (none, O.next x y)).exists_forall_norm_le
+      refine (min_le_left _ _).trans (WideModel.le_mean_move hW b' hx
+        ((r n).map fun y => un n (none, O.next x y)).measurable hC fun z _ => ?_)
+      have h2 := hn (O.next x (r n z))
+      rw [Real.dist_eq] at h2
+      have h3 := (abs_lt.1 h2).2
+      have h4 := hcu (O.next x (r n z))
+      show c / 2 ≤ un n (none, O.next x (r n z))
+      linarith
+
+omit [Fintype A] [CompactSpace J] [Nonempty J] [MeasurableSingletonClass Y] in
 /-- **The soft rule for given counts** on ever finer grids tends to that on the continuum, if the
 counts of powerlessness stay away from 0.
 
@@ -475,61 +545,30 @@ counts of powerlessness stay away from 0.
 
 The result is a uniform limit. -/
 theorem tendsto_ruleFor [Nonempty Ar] (hO : O.Ok) (hr : TendstoUniformly (fun n z => r n z) id l)
-    (hu : Tame (frontier O.terminal) fun x => u (none, x)) {c : ℝ} (hc : 0 < c)
+    (hu : Tame O.border fun x => u (none, x)) {c : ℝ} (hc : 0 < c)
     (hcu : ∀ x, c ≤ u (none, x))
     (hun : TendstoUniformly (fun n x => un n (none, x)) (fun x => u (none, x)) l) (b : Ar) :
-    Tame (frontier O.terminal) (fun x => O.ruleFor m id u x b) ∧
+    Tame O.border (fun x => O.ruleFor m id u x b) ∧
       TendstoUniformly (fun n x => O.ruleFor m (r n) (un n) x b) (fun x => O.ruleFor m id u x b)
-        l := by
-  classical
-  have hW := hO.under_one b
-  have h1 := fun b' => WideModel.tendsto_mean_move hW hr b' (continuous_const (y := (1 : ℝ)))
-    (u := fun x => u (none, x)) hu hun
-  simp only [mul_one] at h1
-  obtain ⟨M, hM⟩ := hu.bdd
-  have hc' : 0 < min (c / 2) 1 := lt_min (half_pos hc) one_pos
-  refine tendsto_comp_ge (κ := Ar) (WideModel.continuousOn_softRule m.η m.β hc' b)
-    (f := fun b' x => if x ∈ O.terminal then 1 else
-      ∫ z, O.move b' x z * u (none, O.next x (id z)) ∂O.vol x)
-    (fn := fun n b' x => if x ∈ O.terminal then 1 else
-      ∫ z, O.move b' x z * un n (none, O.next x (r n z)) ∂O.vol x)
-    (fun b' => Tame.ite hO.end_meas (Tame.of_continuous continuous_const _)
-      (Tame.of_continuous (h1 b').1 _))
-    (fun b' => tendstoUniformly_ite (fun _ => 1) (h1 b').2) (fun b' x => ?_) ?_
-  · split_ifs with hx
-    · exact min_le_right _ _
-    · exact (min_le_left _ _).trans ((half_le_self hc.le).trans
-        (WideModel.le_mean_move hW b' hx (hu.meas.comp (hO.lands.next_meas x)) (fun z => hM _)
-          fun z _ => hcu _))
-  · filter_upwards [Metric.tendstoUniformly_iff.1 hun (c / 2) (half_pos hc)] with n hn b' x
-    split_ifs with hx
-    · exact min_le_right _ _
-    · obtain ⟨C, hC⟩ := ((r n).map fun y => un n (none, O.next x y)).exists_forall_norm_le
-      refine (min_le_left _ _).trans (WideModel.le_mean_move hW b' hx
-        ((r n).map fun y => un n (none, O.next x y)).measurable hC fun z _ => ?_)
-      have h2 := hn (O.next x (r n z))
-      rw [Real.dist_eq] at h2
-      have h3 := (abs_lt.1 h2).2
-      have h4 := hcu (O.next x (r n z))
-      show c / 2 ≤ un n (none, O.next x (r n z))
-      linarith
+        l :=
+  tendsto_ofMeans hO hr hu hc hcu hun fun _ hc' => WideModel.continuousOn_softRule m.η m.β hc' b
 
 omit [CompactSpace S] [PseudoMetricSpace Y] [CompactSpace Y] [BorelSpace Y] [CompactSpace J]
   [Nonempty J] [MeasurableSingletonClass Y] [Fintype A] [TopologicalSpace J]
   [FirstCountableTopology S] [OpensMeasurableSpace S] in
 /-- A state together with what a tame behaviour does there depends measurably on the state, and
-continuously outside of the frontier of the states where the model ends.
+continuously outside of the border.
 
 * `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype Ar]`, `[TopologicalSpace S]`,
   `[MeasurableSpace S]`: as in `continuous_densAt`
 * `φ`, `hφ`: the robot's behaviour: probabilities of its actions at each state
-* `hφt`: it is tame outside of the frontier of the states where the model ends
+* `hφt`: it is tame outside of the border
 
 The result is a measurability and a continuity. -/
 theorem tame_point {φ : S → Ar → ℝ} (hφ : IsBehaviour φ)
-    (hφt : ∀ b, Tame (frontier O.terminal) fun x => φ x b) :
+    (hφt : ∀ b, Tame O.border fun x => φ x b) :
     Measurable (fun x => ((⟨φ x, hφ.nonneg x, hφ.sum_one x⟩, x) : probs Ar × S)) ∧
-      ∀ x ∉ frontier O.terminal,
+      ∀ x ∉ O.border,
         ContinuousAt (fun x => ((⟨φ x, hφ.nonneg x, hφ.sum_one x⟩, x) : probs Ar × S)) x :=
   ⟨((Measurable.of_eval fun b => (hφt b).meas).subtype_mk).prodMk measurable_id, fun x hx =>
     (Topology.IsInducing.subtypeVal.continuousAt_iff.2
@@ -549,20 +588,20 @@ omit [Nonempty J] [MeasurableSingletonClass Y] in
 * `u`, `hu`: the counts at the next states; those of this player are tame
 * `hV`: the count of this player where the model ends is continuous
 * `φ`, `hφ`: the robot's behaviour: probabilities of its actions at each state
-* `hφt`: it is tame outside of the frontier of the states where the model ends
+* `hφt`: it is tame outside of the border
 
 The result is a tame function. -/
 theorem tame_countAt (hO : O.Ok) (hζ : 0 < m.ζ) {h : H} (hV : Continuous (Vbar h))
-    {φ : S → Ar → ℝ} (hφ : IsBehaviour φ) (hφt : ∀ b, Tame (frontier O.terminal) fun x => φ x b)
-    (hu : Tame (frontier O.terminal) fun x => u (some h, x)) :
-    Tame (frontier O.terminal) (fun x => O.countAt (O.densAt m) id Vbar (φ x) h x u) := by
+    {φ : S → Ar → ℝ} (hφ : IsBehaviour φ) (hφt : ∀ b, Tame O.border fun x => φ x b)
+    (hu : Tame O.border fun x => u (some h, x)) :
+    Tame O.border (fun x => O.countAt (O.densAt m) id Vbar (φ x) h x u) := by
   classical
   have hG : Continuous fun q : probs Ar × S =>
       1 + ∫ z, O.densAt m q.1 h q.2 z * u (some h, O.next q.2 z) ∂O.vol q.2 :=
     continuous_const.add ((hO.lands.comp continuous_snd).continuous_integral
       (continuous_densAt (m := m) hO hζ h) hu)
   obtain ⟨he, hec⟩ := tame_point hφ hφt
-  exact Tame.ite hO.end_meas (Tame.of_continuous hV _) (Tame.comp hG he hec)
+  exact Tame.ite hO.end_meas hO.end_border (Tame.of_continuous hV _) (Tame.comp hG he hec)
 
 omit [OpensMeasurableSpace S] in
 /-- **One step of a count** on ever finer grids tends to that on the continuum, for behaviours that
@@ -589,7 +628,7 @@ The result is a uniform limit. -/
 theorem tendsto_countAt (hO : O.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀)
     (hr : TendstoUniformly (fun n z => r n z) id l) (Vbar : H → S → ℝ) {h : H}
     {φ : S → Ar → ℝ} (hφ : IsBehaviour φ) {φn : ι → S → Ar → ℝ} (hφn : ∀ n, IsBehaviour (φn n))
-    (hlim : TendstoUniformly φn φ l) (hu : Tame (frontier O.terminal) fun x => u (some h, x))
+    (hlim : TendstoUniformly φn φ l) (hu : Tame O.border fun x => u (some h, x))
     (hun : TendstoUniformly (fun n x => un n (some h, x)) (fun x => u (some h, x)) l) :
     TendstoUniformly (fun n x => O.countAt (O.densOn m (r n)) (r n) Vbar (φn n x) h x (un n))
       (fun x => O.countAt (O.densAt m) id Vbar (φ x) h x u) l := by
@@ -682,21 +721,103 @@ theorem tendsto_lowFor [Nonempty H] (hw : ∀ h, 0 < O.humans h) {N : Set S} {v 
   exact mul_le_mul_of_nonneg_left (hM x) (abs_nonneg _)
 
 variable (O) in
-/-- **The numbers with which the loop works**: each count is tame, the counts of the players are not
-negative, and the counts of powerlessness stay away from 0.
+/-- **The numbers with which the loop works**: each count is tame, the counts of the players are at
+least 1, and the counts of powerlessness stay away from 0.
 
 * `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[TopologicalSpace S]`,
   `[MeasurableSpace S]`, `u`: as in `tendsto_ruleFor`
 
 The result is a proposition, the conjunction of the fields. -/
 structure Good (u : Option H × S → ℝ) : Prop where
-  /-- each count is bounded, measurable, and continuous outside of the frontier of the states where
-  the model ends -/
-  tame : ∀ o, Tame (frontier O.terminal) fun x => u (o, x)
-  /-- the counts of the players are not negative -/
-  nonneg : ∀ h x, 0 ≤ u (some h, x)
+  /-- each count is bounded, measurable, and continuous outside of the border -/
+  tame : ∀ o, Tame O.border fun x => u (o, x)
+  /-- the counts of the players are at least 1 -/
+  one_le : ∀ h x, 1 ≤ u (some h, x)
   /-- the counts of powerlessness are at least some positive number -/
   away : ∃ c, 0 < c ∧ ∀ x, c ≤ u (none, x)
+
+/-- **One step of the metric** gives such numbers again, and on ever finer grids it tends to that on
+the continuum, if the behaviours of the robot on the grids tend to one on the continuum.
+
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype A]`, `m`, `ι`, `l`, `r`,
+  `hO`, `hζ`, `hp`, `hr`: as in `eventually_densOn`
+* `[PseudoMetricSpace Y]`, `[CompactSpace Y]`: the landings form a compact metric space
+* `[TopologicalSpace S]`, `[CompactSpace S]`, `[FirstCountableTopology S]`: the states form a
+  compact space, and each state has a countable basis of neighbourhoods
+* `[MeasurableSpace S]`, `[OpensMeasurableSpace S]`: open sets of states are measurable
+* `[TopologicalSpace J]`, `[CompactSpace J]`, `[Nonempty J]`: the ways to aim form a compact space
+  with at least one point
+* `[BorelSpace Y]`, `[MeasurableSingletonClass Y]`: the measurable sets of landings are the Borel
+  sets, and single landings are measurable
+* `[Fintype H]`, `[Nonempty H]`: finitely many players, at least one
+* `[Fintype Ar]`, `[Nonempty Ar]`: finitely many actions of the robot, at least one
+* `[l.IsCountablyGenerated]`: it runs as in a sequence
+* `Vbar`: the counts where the model ends (implicit)
+* `VLbar`: the numbers of long-term power where the model ends (implicit)
+* `φ`, `hφ`, `hφt`: the robot's behaviour on the continuum; it is tame (`φ` implicit)
+* `φn`, `hφn`, `hlim`: its behaviours on the grids; they tend to `φ` uniformly (`φn` implicit)
+* `u`, `hu`: the counts on the continuum; they are such numbers
+* `un`, `hun`: the counts on the grids; they tend to `u` uniformly
+* `hωr`: the robot's discount rate is positive
+* `hV`: the counts where the model ends are continuous
+* `h1`: the counts where the model ends are at least 1
+* `hVL`: the numbers of long-term power where the model ends are continuous
+* `h0`: the numbers of long-term power where the model ends are positive
+
+The result says that the numbers on the continuum are of this kind, and gives a uniform limit. -/
+theorem tendsto_metricStep [Nonempty H] [Nonempty Ar] (hO : O.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀)
+    (hωr : 0 < m.ωr) (hr : TendstoUniformly (fun n z => r n z) id l)
+    (hV : ∀ h, Continuous (Vbar h)) (h1 : ∀ h x, 1 ≤ Vbar h x) (hVL : Continuous VLbar)
+    (h0 : ∀ x, 0 < VLbar x) {φ : S → Ar → ℝ} (hφ : IsBehaviour φ)
+    (hφt : ∀ b, Tame O.border fun x => φ x b) {φn : ι → S → Ar → ℝ}
+    (hφn : ∀ n, IsBehaviour (φn n))
+    (hlim : ∀ b, TendstoUniformly (fun n x => φn n x b) (fun x => φ x b) l) (hu : O.Good u)
+    (hun : TendstoUniformly un u l) :
+    O.Good (fun y => O.metricStep m (O.densAt m) id Vbar VLbar φ y u) ∧
+      TendstoUniformly
+        (fun n y => O.metricStep m (O.densOn m (r n)) (r n) Vbar VLbar (φn n) y (un n))
+        (fun y => O.metricStep m (O.densAt m) id Vbar VLbar φ y u) l := by
+  classical
+  obtain ⟨b₀⟩ := ‹Nonempty Ar›
+  have hW := hO.under_one b₀
+  have : Nonempty Ar := ⟨b₀⟩
+  obtain ⟨c, hc, hcu⟩ := hu.away
+  have hun' := tendstoUniformly_copies.1 hun
+  have ht := fun h => tame_countAt hO hζ (hV h) hφ hφt (hu.tame (some h))
+  have hl := fun h => tendsto_countAt hO hζ hp hr Vbar hφ hφn (tendstoUniformly_pi_real hlim)
+    (hu.tame (some h)) (hun' (some h))
+  have h2 := fun h x => one_le_countAt (m := m) hO hp h1
+    (fun h x => zero_le_one.trans (hu.one_le h x)) ⟨φ x, hφ.nonneg x, hφ.sum_one x⟩ h x
+  obtain ⟨h3, h4, c₁, hc₁, h5⟩ := tendsto_lowFor (m := m) hO.humans_pos ht h2 hl
+  obtain ⟨c₂, hc₂, h6⟩ := exists_pos_le hVL h0
+  have h7 := WideModel.tendsto_lowStep (m := m) hW hr (φ := fun b x => φ x b) hφt
+    (φn := fun n b x => φn n x b) hlim h3 h4 hVL (hu.tame none) (hun' none)
+  refine ⟨⟨fun o => ?_, h2, min (c₁ / m.ωr) (min c₂ c),
+    lt_min (div_pos hc₁ hωr) (lt_min hc₂ hc), fun x => ?_⟩,
+    tendstoUniformly_copies.2 fun o => ?_⟩
+  · cases o with
+    | some h => exact ht h
+    | none => exact h7.1
+  · show _ ≤ O.lowAt m id VLbar (φ x) x _ u
+    unfold lowAt
+    split_ifs with hx
+    · exact (min_le_right _ _).trans ((min_le_left _ _).trans (h6 x))
+    · obtain ⟨M, hM⟩ := (hu.tame none).bdd
+      have h8 : m.ωr * min (c₁ / m.ωr) (min c₂ c) ≤ O.lowFor m fun h =>
+          O.countAt (O.densAt m) id Vbar (φ x) h x u :=
+        ((mul_le_mul_of_nonneg_left (min_le_left _ _) hωr.le).trans
+          (mul_div_cancel₀ _ hωr.ne').le).trans (h5 x)
+      calc min (c₁ / m.ωr) (min c₂ c)
+          = ∑ b, φ x b * min (c₁ / m.ωr) (min c₂ c) := by
+            rw [← Finset.sum_mul, hφ.sum_one, one_mul]
+        _ ≤ _ := Finset.sum_le_sum fun b _ => mul_le_mul_of_nonneg_left
+          (WideModel.le_mean_stay hW hωr b hx h8 (p := id) measurable_id
+            ((hu.tame none).meas.comp (hO.lands.next_meas x)) (fun z => hM _)
+            fun z _ => (min_le_right _ _).trans ((min_le_right _ _).trans (hcu _)))
+          (hφ.nonneg x b)
+  · cases o with
+    | some h => exact hl h
+    | none => exact h7.2
 
 /-- **One step of the loop** gives such numbers again, and on ever finer grids it tends to that on
 the continuum.
@@ -733,51 +854,12 @@ theorem tendsto_loopStep [Nonempty H] [Nonempty Ar] (hO : O.Ok) (hζ : 0 < m.ζ)
       TendstoUniformly
         (fun n y => O.loopStep m (O.densOn m (r n)) (r n) Vbar VLbar y (un n))
         (fun y => O.loopStep m (O.densAt m) id Vbar VLbar y u) l := by
-  classical
-  obtain ⟨b₀⟩ := ‹Nonempty Ar›
-  have hW := hO.under_one b₀
-  have : Nonempty Ar := ⟨b₀⟩
   obtain ⟨c, hc, hcu⟩ := hu.away
-  have hun' := tendstoUniformly_copies.1 hun
-  have hrule := fun b => tendsto_ruleFor (m := m) hO hr (hu.tame none) hc hcu (hun' none) b
-  have hφ := isBehaviour_ruleFor (O := O) m id u
-  have ht := fun h => tame_countAt hO hζ (hV h) hφ (fun b => (hrule b).1) (hu.tame (some h))
-  have hl := fun h => tendsto_countAt hO hζ hp hr Vbar hφ
-    (fun n => isBehaviour_ruleFor (O := O) m (r n) (un n))
-    (tendstoUniformly_pi_real fun b => (hrule b).2) (hu.tame (some h)) (hun' (some h))
-  have h2 := fun h x => one_le_countAt (m := m) hO hp h1 hu.nonneg
-    ⟨O.ruleFor m id u x, hφ.nonneg x, hφ.sum_one x⟩ h x
-  obtain ⟨h3, h4, c₁, hc₁, h5⟩ := tendsto_lowFor (m := m) hO.humans_pos ht h2 hl
-  obtain ⟨c₂, hc₂, h6⟩ := exists_pos_le hVL h0
-  have h7 := WideModel.tendsto_lowStep (m := m) hW hr (φ := fun b x => O.ruleFor m id u x b)
-    (fun b => (hrule b).1) (φn := fun n b x => O.ruleFor m (r n) (un n) x b)
-    (fun b => (hrule b).2) h3 h4 hVL (hu.tame none) (hun' none)
-  refine ⟨⟨fun o => ?_, fun h x => zero_le_one.trans (h2 h x), min (c₁ / m.ωr) (min c₂ c),
-    lt_min (div_pos hc₁ hωr) (lt_min hc₂ hc), fun x => ?_⟩,
-    tendstoUniformly_copies.2 fun o => ?_⟩
-  · cases o with
-    | some h => exact ht h
-    | none => exact h7.1
-  · show _ ≤ O.lowAt m id VLbar (O.ruleFor m id u x) x _ u
-    unfold lowAt
-    split_ifs with hx
-    · exact (min_le_right _ _).trans ((min_le_left _ _).trans (h6 x))
-    · obtain ⟨M, hM⟩ := (hu.tame none).bdd
-      have h8 : m.ωr * min (c₁ / m.ωr) (min c₂ c) ≤ O.lowFor m fun h =>
-          O.countAt (O.densAt m) id Vbar (O.ruleFor m id u x) h x u :=
-        ((mul_le_mul_of_nonneg_left (min_le_left _ _) hωr.le).trans
-          (mul_div_cancel₀ _ hωr.ne').le).trans (h5 x)
-      calc min (c₁ / m.ωr) (min c₂ c)
-          = ∑ b, O.ruleFor m id u x b * min (c₁ / m.ωr) (min c₂ c) := by
-            rw [← Finset.sum_mul, hφ.sum_one, one_mul]
-        _ ≤ _ := Finset.sum_le_sum fun b _ => mul_le_mul_of_nonneg_left
-          (WideModel.le_mean_stay hW hωr b hx h8 (p := id) measurable_id
-            ((hu.tame none).meas.comp (hO.lands.next_meas x)) (fun z => hM _)
-            fun z _ => (min_le_right _ _).trans ((min_le_right _ _).trans (hcu _)))
-          (hφ.nonneg x b)
-  · cases o with
-    | some h => exact hl h
-    | none => exact h7.2
+  have hrule := fun b => tendsto_ruleFor (m := m) hO hr (hu.tame none) hc hcu
+    (tendstoUniformly_copies.1 hun none) b
+  exact tendsto_metricStep hO hζ hp hωr hr hV h1 hVL h0 (isBehaviour_ruleFor (O := O) m id u)
+    (fun b => (hrule b).1) (fun n => isBehaviour_ruleFor (O := O) m (r n) (un n))
+    (fun b => (hrule b).2) hu hun
 
 end WideOpen
 

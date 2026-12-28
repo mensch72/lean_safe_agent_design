@@ -961,6 +961,11 @@ import Trial.Rules.VersionsTail
 import Trial.Rules.VersionsTailHappens
 import Trial.Rules.VersionsTailHier
 import Trial.Rules.VersionsThreshold
+import Trial.Rules.WideProposal
+import Trial.Rules.WideProposalExample
+import Trial.Rules.WideProposalPlay
+import Trial.Rules.WideRule
+import Trial.Rules.WideRuleLimit
 import Trial.Rules.Wishes
 import Trial.Rules.WishesAsk
 import Trial.Rules.WishesAskExample

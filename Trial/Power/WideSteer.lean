@@ -36,6 +36,7 @@ noncomputable def steer (g : AddCircle (1 : ℝ) → ℝ) (N : ℕ) :
     WideModel Unit Empty Unit (AddCircle (1 : ℝ)) (AddCircle (1 : ℝ) × Fin (N + 1))
       (AddCircle (1 : ℝ) × Fin (N + 1)) where
   terminal := {s | s.2 = 0}
+  border := ∅
   next _ y := y
   vol _ := (volume : Measure (AddCircle (1 : ℝ))).prod Measure.count
   actW _ a := a.elim
@@ -101,7 +102,8 @@ theorem steer_ok (hg : Continuous g) (h0 : ∀ y, 0 ≤ g y) (h1 : ∫ y, g y = 
     (isClopen_discrete ({0} : Set (Fin (N + 1)))).preimage continuous_snd
   exact
     { lands := WideGrid.Lands.same ((volume : Measure (AddCircle (1 : ℝ))).prod Measure.count)
-        (by rw [hclopen.frontier_eq, measure_empty])
+        measure_empty
+      end_border := hclopen.frontier_eq.subset
       end_meas := hclopen.isClosed.measurableSet
       actW_pos := fun _ a => a.elim
       humans_pos := fun _ => one_pos

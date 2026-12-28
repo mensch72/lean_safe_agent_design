@@ -10,8 +10,8 @@ the one on the continuum**, uniformly in the states where the model goes on (`te
 so do the metrics that belong to them: the count and the power of each person, the power of all, the
 count of powerlessness and long-term power (`tendsto_follows_V`, `tendsto_follows_I`,
 `tendsto_follows_P`, `tendsto_follows_VL`, `tendsto_follows_L`). The behaviour on the continuum is
-continuous at each state that is not in the closure of the states where the model ends
-(`continuousAt_follows`). `exists_tendsto_follows` says all of it in one sentence.
+continuous at each state that is neither in the closure of the states where the model ends nor on
+the border (`continuousAt_follows`). `exists_tendsto_follows` says all of it in one sentence.
 
 So a computation with finitely many states finds the behaviour and the metric of the continuum as
 nearly as one likes, although both are found together and not one after the other. How far off a
@@ -88,7 +88,7 @@ theorem tendsto_loop {u : Option H × S → ℝ} {un : ι → Option H × S → 
     (hk.mono fun n hn => loopStep_local (lowersOn hO.fits hζ hn)) hu hun (C := O.Good)
     (fun v hv => (tendsto_loopStep hO hζ hp hωr hr hV h1 hVL h0 hv (hconst v)).1)
     (fun v vn hv hvn => (tendsto_loopStep hO hζ hp hωr hr hV h1 hVL h0 hv hvn).2)
-    (u := fun _ => 1) ⟨fun _ => Tame.of_continuous continuous_const _, fun _ _ => zero_le_one,
+    (u := fun _ => 1) ⟨fun _ => Tame.of_continuous continuous_const _, fun _ _ => le_rfl,
       1, one_pos, fun _ => le_rfl⟩
 
 variable {φ : S → Ar → ℝ} {φn : ι → S → Ar → ℝ}
@@ -243,7 +243,7 @@ theorem exists_tendsto_follows (hO : O.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀) (h
   exact ⟨φ, φn, hφ, h3, tendsto_follows hO hζ hp hωr hr hk hV h1 hVL h0 hφ h3⟩
 
 /-- **The behaviour that follows its own rule on the continuum is continuous** at each state that is
-not in the closure of the states where the model ends.
+neither in the closure of the states where the model ends nor on the border.
 
 * `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `O`, `[Fintype A]`, `m`, `Vbar`, `VLbar`,
   `φ`, `hO`, `hζ`, `hp`, `hωr`, `hV`, `h1`, `hVL`, `h0`, `hφ`: as in `tendsto_numbers`
@@ -259,19 +259,20 @@ not in the closure of the states where the model ends.
 * `[Fintype Ar]`, `[Nonempty Ar]`: finitely many actions of the robot, at least one
 * `x`: the state (implicit)
 * `hx`: it is not in the closure of the states where the model ends
+* `hb`: it is not on the border
 * `b`: the robot's action
 
 The result is a continuity. -/
 theorem continuousAt_follows (hO : O.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀) (hωr : 0 < m.ωr)
     (hV : ∀ h, Continuous (Vbar h)) (h1 : ∀ h x, 1 ≤ Vbar h x) (hVL : Continuous VLbar)
     (h0 : ∀ x, 0 < VLbar x) (hφ : O.Follows m Vbar VLbar φ) {x : S} (hx : x ∉ closure O.terminal)
-    (b : Ar) : ContinuousAt (fun x => φ x b) x := by
+    (hb : x ∉ O.border) (b : Ar) : ContinuousAt (fun x => φ x b) x := by
   obtain ⟨s⟩ := nonempty_simpleFunc Y
   have h2 := good_numbers hO hζ hp hωr hV h1 hVL h0 hφ
   obtain ⟨c, hc, hcu⟩ := h2.away
   have h3 := (tendsto_ruleFor (m := m) (l := (⊥ : Filter Unit))
     (r := fun _ => s) (un := fun _ _ => 0) hO (fun _ _ => eventually_bot)
-    (h2.tame none) hc hcu (fun _ _ => eventually_bot) b).1.cont x fun h => hx h.1
+    (h2.tame none) hc hcu (fun _ _ => eventually_bot) b).1.cont x hb
   refine h3.congr ?_
   filter_upwards [isClosed_closure.isOpen_compl.mem_nhds hx] with y hy
   exact (congrFun ((follows_iff.1 hφ).2 y fun h => hy (subset_closure h)) b).symm

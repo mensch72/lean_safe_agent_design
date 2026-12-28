@@ -503,6 +503,59 @@ has no discount. As a function of the policy it is continuous as long as every a
 (`StayGame.stay_continuous`), and it can jump where an action loses its last chance (`leak_jump`).
 The rule gives every action a chance, so a policy that fits exists all the same.
 
+**A continuum of states** **[Lean]** (batch 130; `Trial/Rules/WideProposal.lean`,
+`WideProposalPlay.lean`, `WideProposalExample.lean`). In the model of Section 7.5 of
+`notes/weighted-metric.md` a move leads to a landing, and all chances are densities on the space of
+the landings. The parts of the formula become integrals over the landings. For each type of the
+principal, for each goal, for each thing that the overseer can do and for each thing that people may
+do there is such a density, for each action of the robot (`WideProposal`). `Q`, `G`, `M` and the
+chance of harm are found backwards from the states where the model ends, with the robot's own
+behaviour (`IsNumbers`); `Q_r(s,a)` is the value in the metric on the continuum. Harm is read in one
+of four ways: readings 1 to 3 of Section 5 and the one with help.
+
+* If `r` and `m` are fixed levels, or read later choices only, exactly one behaviour follows the
+  rule, on the states where the model goes on (`exists_obeys`, `obeys_unique`). So it is on each
+  grid that keeps the rank (`exists_obeysOn`, `obeysOn_unique`). There all integrals are sums over
+  the cells.
+* On ever finer grids these behaviours tend to the one on the continuum, uniformly in the state
+  (`exists_tendsto_obeys`). It is continuous except on the closure of the states where the model
+  ends and on a border that almost no landing hits (`continuousAt_obeys`). To the border belong the
+  edges of the harmful region, of the goals and of the outcomes that the overseer can prevent.
+* The bounds for a whole play hold here, too. Let some action keep everything in every state where
+  the model goes on, let no action be worth more than `U` above it for the principal, and let `k(s)`
+  be the rank, which bounds the number of moves to come. Then the expected sum of the shortfalls
+  that the score reads, each times its strength, is at most `k(s)·C` (`losses_le`). With reading 1
+  the chance of harm is at most `V(s) + k(s)·C/b_R` (`harm_least_le`). With reading 3 it is at most
+  `W(s) + k(s)·C/b_R`, whatever people do, with probabilities that may depend on the state and on
+  the robot's action (`harm_worst_le`).
+
+*Conditions* (`WideProposal.Ok`): those on the model of the metric; the densities are continuous in
+the state and the landing; and the other data are bounded, and continuous outside of the border.
+*Reason:* the rule is a continuous function of finitely many means over the next state, and these
+belong to states of a lower rank. This holds for every soft rule of this kind
+(`Trial/Rules/WideRule.lean`, `WideRuleLimit.lean`; `WideRule.exists_tendsto_follows`).
+
+*An example.* A person lets a crate slide down to a shore of length 1, whose left half is a nesting
+ground. The crate starts at the place `x` along the shore. It arrives after two minutes and lands
+anywhere with the same chance. If the robot pushes, it arrives after one minute, but it lands rather
+on the side where it started, with the density `1 + (1 − 2x)(1 − 2y)` at the place `y`. The person
+gains 1 on arrival, discounted at the rate `ρ`. So pushing saves a minute everywhere, but it changes
+the chance of harm by `(1 − 2x)/4`: up on the left, down on the right. The robot pushes with the
+probability
+
+`1/(1 + exp(b_R (1 − 2x)/4 − α (e^{−ρ} − e^{−2ρ})))`
+
+(`crate_rule`), for each of the four ways to read harm, and whatever the other three limits are,
+since the two actions do not differ in what these read. For `ρ = 1/2`, `α = 10` and `b_R = 40` it
+pushes with the probability 0.0005 at the left end, 1/2 at `x ≈ 0.38` and 0.92 in the middle. The
+chance of harm is then at most 0.03 above the least one that the robot can reach from the same
+place; the bound above gives 0.08 [by hand].
+
+*Not covered.* The own levels `r = L(s)` and `m = M(s)`. At each state some solution exists, but it
+is not clear whether solutions can be picked so that they form a measurable function of the state.
+The readings by risk and by negligence. An error bound for a given grid. A bound on the fall of `L`
+and on the rise of `M` over a whole play; there is one on the expected sum of the shortfalls only.
+
 ## 9. Several harms, several overseers, several principals
 
 The model is the one in rounds of Section 3; Section 9.4 is about hierarchies of models.
@@ -1319,8 +1372,9 @@ really follows.
 * **[open]** Several principals: with a record (Section 9.3), the least loss for a fixed number of
   persons, for example two. Where situations recur (Section 8), a reading of the contribution to
   harm that depends on the policy, and a sentence that picks one of several behaviours that fit.
-* **[open]** Models whose states fill a continuum. For the rule of the published note there is a
-  theorem (Section 8), for the rule with limits there is none yet.
+* **[open]** Models whose states fill a continuum: the rule with the own levels `r = L(s)` and
+  `m = M(s)`, the readings by risk and by negligence, and how far off a given grid is (end of
+  Section 8).
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set
@@ -1364,6 +1418,8 @@ really follows.
   `.Discounts`), a lot whose result is seen (`Luck`, `HandOn`) with the axioms on it, and "at least
   as good" for a level that is to be met (`AsGood`, `SeveralAxiom.HoldsExact`); the losses of one
   play (`lossMean`, `lossChance`), the principal's best chance (`bestGoal`, `ActsAlone`), what the
-  robot can promise where people do not see its lots (`OpenHier.hiddenLeast`, `.lotRise`), and an
-  uncertain principal (`Wishes.meanRule`, `.drawRule`, `Quest`, `Quest.meanWay`, `.drawStep`) with
-  the axioms on it (`Wishes.SureWish`, `.HintFree`, `.JoinsAlike`).
+  robot can promise where people do not see its lots (`OpenHier.hiddenLeast`, `.lotRise`), the rule
+  on a continuum of states (`WideRule`, `.Follows`, `.FollowsOn`, `WideProposal`, `.Harm`,
+  `.Limits`, `.IsNumbers`, `.Obeys`, `.ObeysOn`, `.KeptBy`, `WideOpen.Law`), and an uncertain
+  principal (`Wishes.meanRule`, `.drawRule`, `Quest`, `Quest.meanWay`, `.drawStep`) with the axioms
+  on it (`Wishes.SureWish`, `.HintFree`, `.JoinsAlike`).

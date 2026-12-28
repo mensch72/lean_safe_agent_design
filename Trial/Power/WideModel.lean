@@ -57,6 +57,8 @@ The result is a type; its fields are the data. -/
 structure WideModel (H A Ar J S Y : Type) [MeasurableSpace Y] where
   /-- the states at which the model ends -/
   terminal : Set S
+  /-- the border: the states where the robot's behaviour may jump from one value to another -/
+  border : Set S
   /-- `next x y`: the state where the play goes on after the landing `y` from `x` -/
   next : S → Y → S
   /-- `vol x`: the volume `Ψ_x` of a set of landings, seen from the state `x` -/
@@ -86,7 +88,8 @@ variable {H A Ar J S Y : Type} [MeasurableSpace Y] (W : WideModel H A Ar J S Y)
 continuously on the state, on the landing and on the way to aim; the volumes seen from the states
 are shares of one volume and change continuously with the state; where a landing leads to depends
 continuously on the start and on the landing, except for a set of landings without volume; and
-almost no landing leads to the frontier of the states where the model ends.
+almost no landing leads to the border, which contains the frontier of the states where the model
+ends.
 
 * `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideModel` (all but the instance
   implicit)
@@ -100,8 +103,10 @@ The result is a proposition, the conjunction of the fields. -/
 structure Ok [Fintype Ar] [TopologicalSpace J] [TopologicalSpace S] [MeasurableSpace S]
     [TopologicalSpace Y] : Prop where
   /-- volumes and next states change continuously with the state, and almost no landing leads to
-  the frontier of the states where the model ends -/
-  lands : WideGrid.Lands W.vol W.next (frontier W.terminal)
+  the border -/
+  lands : WideGrid.Lands W.vol W.next W.border
+  /-- the frontier of the states where the model ends belongs to the border -/
+  end_border : frontier W.terminal ⊆ W.border
   /-- the set of states where the model ends is measurable -/
   end_meas : MeasurableSet W.terminal
   /-- the weights of actions are positive -/
@@ -134,8 +139,8 @@ structure Ok [Fintype Ar] [TopologicalSpace J] [TopologicalSpace S] [MeasurableS
   robot_sum : ∀ x, ∑ b, W.robot x b = 1
   /-- they are measurable -/
   robot_meas : ∀ b, Measurable fun x => W.robot x b
-  /-- they are continuous outside of the frontier of the states where the model ends -/
-  robot_cont : ∀ b, ∀ x ∉ frontier W.terminal, ContinuousAt (fun x => W.robot x b) x
+  /-- they are continuous outside of the border -/
+  robot_cont : ∀ b, ∀ x ∉ W.border, ContinuousAt (fun x => W.robot x b) x
   /-- there is a greatest rank -/
   rank_lt : ∃ K, ∀ x, W.rank x < K
 

@@ -35,6 +35,8 @@ The result is a type; its fields are the data. -/
 structure WideOpen (H A Ar J S Y : Type) [MeasurableSpace Y] where
   /-- the states where the model ends -/
   terminal : Set S
+  /-- the border: the states where the robot's behaviour may jump from one value to another -/
+  border : Set S
   /-- `next x y`: the state where the play goes on after the landing `y` from `x` -/
   next : S → Y → S
   /-- `vol x`: the volume of a set of landings, seen from the state `x` -/
@@ -83,6 +85,7 @@ for the single actions of the robot.
 The result is a model. -/
 noncomputable def under (φ : S → Ar → ℝ) : WideModel H A Ar J S Y where
   terminal := O.terminal
+  border := O.border
   next := O.next
   vol := O.vol
   actW := O.actW
@@ -106,6 +109,21 @@ def Fits : Prop := ∀ φ : S → Ar → ℝ, IsBehaviour φ → (O.under φ).Fi
 /-! ## The loop, for the continuum and for a grid at once -/
 
 open Classical in
+/-- The mean count of powerlessness after an action of the robot, from given counts at the next
+states. Where the model ends nothing is to be decided, and the number is 1.
+
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
+* `O`: the model without a behaviour of the robot
+* `p`: the point at which the counts are read for a landing
+* `u`: the counts at the next states: those of the players and those of powerlessness
+* `x`: the state
+* `b`: the robot's action
+
+The result is a real. -/
+noncomputable def meanAt (p : Y → Y) (u : Option H × S → ℝ) (x : S) (b : Ar) : ℝ :=
+  if x ∈ O.terminal then 1 else ∫ z, O.move b x z * u (none, O.next x (p z)) ∂O.vol x
+
 /-- **The soft rule for given counts of powerlessness** after the move. Where the model ends nothing
 is to be decided, and all actions have the same probability.
 
@@ -121,8 +139,7 @@ is to be decided, and all actions have the same probability.
 
 The result is a real. -/
 noncomputable def ruleFor (m : MetricPar) (p : Y → Y) (u : Option H × S → ℝ) (x : S) (b : Ar) : ℝ :=
-  softRule Finset.univ m.β (fun b => levelL m.η (if x ∈ O.terminal then 1 else
-    ∫ z, O.move b x z * u (none, O.next x (p z)) ∂O.vol x)) b
+  softRule Finset.univ m.β (fun b => levelL m.η (O.meanAt p u x b)) b
 
 open Classical in
 /-- The count of a player at a state, from the counts at the next states.
@@ -202,6 +219,27 @@ def IsMetric [Fintype H] (m : MetricPar) (dens : (Ar → ℝ) → H → S → Y 
   ∀ x, (∀ h, u (some h, x) = O.countAt dens p Vbar (φ x) h x u) ∧
     u (none, x) = O.lowAt m p VLbar (φ x) x (fun h => u (some h, x)) u
 
+/-- One step of the counts under a behaviour of the robot.
+
+* `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
+  implicit)
+* `O`: the model without a behaviour of the robot
+* `[Fintype Ar]`: finitely many actions of the robot
+* `[Fintype H]`: finitely many players
+* `m`: the parameters of the metric
+* `dens`: what a landing of each player adds per volume
+* `p`: the point at which the counts are read for a landing
+* `Vbar`: the counts where the model ends
+* `VLbar`: the numbers of long-term power where the model ends
+* `φ`: the robot's behaviour
+
+The result is a real, for a name of a count with a state, and for the counts of all states. -/
+noncomputable def metricStep [Fintype H] (m : MetricPar) (dens : (Ar → ℝ) → H → S → Y → ℝ)
+    (p : Y → Y) (Vbar : H → S → ℝ) (VLbar : S → ℝ) (φ : S → Ar → ℝ) :
+    Option H × S → (Option H × S → ℝ) → ℝ
+  | (some h, x), u => O.countAt dens p Vbar (φ x) h x u
+  | (none, x), u => O.lowAt m p VLbar (φ x) x (fun h => O.countAt dens p Vbar (φ x) h x u) u
+
 /-- One step of the counts for a robot that follows the soft rule for these counts.
 
 * `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideOpen` (all but the instance
@@ -215,13 +253,13 @@ def IsMetric [Fintype H] (m : MetricPar) (dens : (Ar → ℝ) → H → S → Y 
 * `Vbar`: the counts where the model ends
 * `VLbar`: the numbers of long-term power where the model ends
 
+* `y`: the name of a count, and the state
+* `u`: the counts of all states
+
 The result is a real. -/
 noncomputable def loopStep [Fintype H] (m : MetricPar) (dens : (Ar → ℝ) → H → S → Y → ℝ)
-    (p : Y → Y) (Vbar : H → S → ℝ) (VLbar : S → ℝ) :
-    Option H × S → (Option H × S → ℝ) → ℝ
-  | (some h, x), u => O.countAt dens p Vbar (O.ruleFor m p u x) h x u
-  | (none, x), u => O.lowAt m p VLbar (O.ruleFor m p u x) x
-      (fun h => O.countAt dens p Vbar (O.ruleFor m p u x) h x u) u
+    (p : Y → Y) (Vbar : H → S → ℝ) (VLbar : S → ℝ) (y : Option H × S) (u : Option H × S → ℝ) : ℝ :=
+  O.metricStep m dens p Vbar VLbar (O.ruleFor m p u) y u
 
 /-- The landings that count belong to states of a lower rank.
 
@@ -261,7 +299,7 @@ The result is an equality. -/
 theorem ruleFor_congr (hd : O.Lowers dens p)
     (hu : ∀ y : Option H × S, O.rank y.2 < O.rank x → u y = u' y) :
     O.ruleFor m p u x = O.ruleFor m p u' x := by
-  unfold ruleFor
+  unfold ruleFor meanAt
   split_ifs with hx
   · rfl
   · refine funext fun b => congrArg (softRule Finset.univ m.β · b) (funext fun b => ?_)
@@ -574,7 +612,7 @@ theorem isMetric_numbers (hO : O.Fits) (hζ : 0 < m.ζ) (Vbar : H → S → ℝ)
 The result is an equality. -/
 theorem ruleFor_numbers (hx : x ∉ O.terminal) :
     O.ruleFor m id (O.numbers m Vbar VLbar φ) x = (O.under φ).widePi m Vbar VLbar x := by
-  unfold ruleFor
+  unfold ruleFor meanAt
   simp only [hx, ite_false]
   rfl
 
@@ -792,7 +830,7 @@ theorem ruleFor_numbersOn (hO : O.Fits) (hr : O.Keeps r) (hφ : IsBehaviour φ)
     O.ruleFor m r (O.numbersOn m r Vbar VLbar φ) x = fun b =>
       ((O.under φ).gridHier r).metricPi m (WideModel.gridBar Vbar)
         (WideModel.gridBarL VLbar) (WideModel.gridAt x) b := by
-  unfold ruleFor
+  unfold ruleFor meanAt
   simp only [hx, ite_false]
   refine funext fun b => congrArg (softRule Finset.univ m.β · b) (funext fun b' => ?_)
   exact congrArg (levelL m.η) (WideModel.gridAfter_eq (hO φ hφ) m hr Vbar VLbar b' x).symm

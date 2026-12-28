@@ -146,7 +146,7 @@ duration and one that depends on the next state. The limit is continuous in the 
 
 The result says that the limit is continuous, and gives a uniform limit. -/
 theorem tendsto_mean_move (hW : W.Ok) (hr : TendstoUniformly (fun n z => r n z) id l) (b : Ar)
-    {φ : ℝ → ℝ} (hφ : Continuous φ) {u : S → ℝ} (hu : Tame (frontier W.terminal) u)
+    {φ : ℝ → ℝ} (hφ : Continuous φ) {u : S → ℝ} (hu : Tame W.border u)
     {un : ι → S → ℝ} (hun : TendstoUniformly un u l) :
     (Continuous fun x => ∫ z, W.move b x z * φ (W.dur b x z) * u (W.next x z) ∂W.vol x) ∧
       TendstoUniformly (fun n x => ∫ z, W.move b x z * φ (W.dur b x (r n z)) *
@@ -258,10 +258,10 @@ to the same for the continuum.
 
 The result says that the limit is tame, and gives a uniform limit. -/
 theorem tendsto_gridStay (hW : W.Ok) (hr : TendstoUniformly (fun n z => r n z) id l) (b : Ar)
-    {low : S → ℝ} (hlow : Tame (frontier W.terminal) low) {lown : ι → S → ℝ}
-    (hlown : TendstoUniformly lown low l) {u : S → ℝ} (hu : Tame (frontier W.terminal) u)
+    {low : S → ℝ} (hlow : Tame W.border low) {lown : ι → S → ℝ}
+    (hlown : TendstoUniformly lown low l) {u : S → ℝ} (hu : Tame W.border u)
     {un : ι → S → ℝ} (hun : TendstoUniformly un u l) :
-    Tame (frontier W.terminal) (fun x => W.withStay m (low x) u b x) ∧
+    Tame W.border (fun x => W.withStay m (low x) u b x) ∧
       TendstoUniformly (fun n x => W.gridStay m (r n) (lown n x) (un n) b x)
         (fun x => W.withStay m (low x) u b x) l := by
   have h1 := tendsto_mean_move hW hr b (continuous_stayExp m.ωr)
@@ -314,12 +314,12 @@ behaviour of the robot that tends to a limit.
 
 The result says that the limit is tame, and gives a uniform limit. -/
 theorem tendsto_lowStep (hW : W.Ok) (hr : TendstoUniformly (fun n z => r n z) id l)
-    {φ : Ar → S → ℝ} (hφ : ∀ b, Tame (frontier W.terminal) (φ b)) {φn : ι → Ar → S → ℝ}
+    {φ : Ar → S → ℝ} (hφ : ∀ b, Tame W.border (φ b)) {φn : ι → Ar → S → ℝ}
     (hφn : ∀ b, TendstoUniformly (fun n => φn n b) (φ b) l)
-    {low : S → ℝ} (hlow : Tame (frontier W.terminal) low) {lown : ι → S → ℝ}
+    {low : S → ℝ} (hlow : Tame W.border low) {lown : ι → S → ℝ}
     (hlown : TendstoUniformly lown low l) {VLbar : S → ℝ} (hVL : Continuous VLbar) {u : S → ℝ}
-    (hu : Tame (frontier W.terminal) u) {un : ι → S → ℝ} (hun : TendstoUniformly un u l) :
-    Tame (frontier W.terminal) (fun x => if x ∈ W.terminal then VLbar x else
+    (hu : Tame W.border u) {un : ι → S → ℝ} (hun : TendstoUniformly un u l) :
+    Tame W.border (fun x => if x ∈ W.terminal then VLbar x else
         ∑ b, φ b x * W.withStay m (low x) u b x) ∧
       TendstoUniformly (fun n x => if x ∈ W.terminal then VLbar x else
           ∑ b, φn n b x * W.gridStay m (r n) (lown n x) (un n) b x)
@@ -332,7 +332,8 @@ theorem tendsto_lowStep (hW : W.Ok) (hr : TendstoUniformly (fun n z => r n z) id
     (f := Sum.elim φ fun b x => W.withStay m (low x) u b x)
     (fn := fun n => Sum.elim (φn n) fun b x => W.gridStay m (r n) (lown n x) (un n) b x)
     (Sum.forall.2 ⟨hφ, fun b => (h1 b).1⟩) (Sum.forall.2 ⟨hφn, fun b => (h1 b).2⟩)
-  exact ⟨Tame.ite hW.end_meas (Tame.of_continuous hVL _) h2, tendstoUniformly_ite _ h3⟩
+  exact ⟨Tame.ite hW.end_meas hW.end_border (Tame.of_continuous hVL _) h2,
+    tendstoUniformly_ite _ h3⟩
 
 open Classical in
 /-- One step of long-term power on a grid.
@@ -439,11 +440,11 @@ theorem tendsto_gridVL (hW : W.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀)
     (hr : TendstoUniformly (fun n z => r n z) id l) (hk : ∀ᶠ n in l, W.Keeps (r n))
     {Vbar : H → S → ℝ}
     (hV : ∀ h, Continuous (Vbar h)) (h1 : ∀ h x, 1 ≤ Vbar h x) {VLbar : S → ℝ}
-    (hVL : Continuous VLbar) : Tame (frontier W.terminal) (W.wideVL m Vbar VLbar) ∧
+    (hVL : Continuous VLbar) : Tame W.border (W.wideVL m Vbar VLbar) ∧
       TendstoUniformly (fun n => W.gridVL m (r n) Vbar VLbar) (W.wideVL m Vbar VLbar) l := by
   obtain ⟨K, hK⟩ := hW.rank_lt
   obtain ⟨hlow, hlown⟩ := tendsto_gridLow hW hζ hp hr hk hV h1
-  have hφ : ∀ b, Tame (frontier W.terminal) fun x => W.robot x b := fun b =>
+  have hφ : ∀ b, Tame W.border fun x => W.robot x b := fun b =>
     ⟨⟨1, fun x => by
       rw [abs_of_nonneg (hW.robot_nonneg x b), ← hW.robot_sum x]
       exact Finset.single_le_sum (fun b _ => hW.robot_nonneg x b) (Finset.mem_univ b)⟩,
@@ -453,7 +454,7 @@ theorem tendsto_gridVL (hW : W.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀)
       simpa using hε
   refine tendstoUniformly_solution hK (F := W.lowStep m (W.wideLow m Vbar) VLbar)
     (Fn := fun n => W.gridLowStep m (r n) (W.gridLow m (r n) Vbar) VLbar)
-    (C := Tame (frontier W.terminal)) (lowStep_local hW.fits _ VLbar)
+    (C := Tame W.border) (lowStep_local hW.fits _ VLbar)
     (hk.mono fun n hn => gridLowStep_local hW.fits hn _ VLbar)
     (wideVL_eq hW.fits Vbar VLbar)
     (hk.mono fun n hn => gridVL_eq hW.fits hn Vbar VLbar)
@@ -589,7 +590,7 @@ the model ends are at least `c`.
 The result is an inequality. -/
 theorem le_wideVL (hW : W.Ok) (hωr : 0 < m.ωr) {Vbar : H → S → ℝ} {VLbar : S → ℝ} {c : ℝ}
     (hlow : ∀ x, m.ωr * c ≤ W.wideLow m Vbar x) (hVL : ∀ x, c ≤ VLbar x)
-    (ht : Tame (frontier W.terminal) (W.wideVL m Vbar VLbar)) (x : S) :
+    (ht : Tame W.border (W.wideVL m Vbar VLbar)) (x : S) :
     c ≤ W.wideVL m Vbar VLbar x := by
   obtain ⟨M, hM⟩ := ht.bdd
   induction hn : W.rank x using Nat.strong_induction_on generalizing x with
@@ -827,7 +828,7 @@ theorem tendsto_of_after (hW : W.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀) (hωr : 
   refine TendstoUniformlyOn.congr (F := fun n x => g fun b => ∫ z, W.move b x z *
     W.gridVL m (r n) Vbar VLbar (W.next x (r n z)) ∂W.vol x) ?_ (hk.mono fun n hn x _ =>
       congrArg g (funext fun b => (gridAfter_eq hW.fits m hn Vbar VLbar b x).symm))
-  refine tendstoUniformlyOn_comp_ge (hg c hc) hW.end_meas
+  refine tendstoUniformlyOn_comp_ge (hg c hc) hW.end_meas hW.end_border
     (f := fun b x => W.after (W.wideVL m Vbar VLbar) b x)
     (fn := fun n b x => ∫ z, W.move b x z *
       W.gridVL m (r n) Vbar VLbar (W.next x (r n z)) ∂W.vol x)
@@ -879,7 +880,7 @@ theorem tendsto_of_withStay (hW : W.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀) (hωr
   refine TendstoUniformlyOn.congr (F := fun n x => g fun b => W.gridStay m (r n)
     (W.gridLow m (r n) Vbar x) (W.gridVL m (r n) Vbar VLbar) b x) ?_ (hk.mono fun n hn x _ =>
       congrArg g (funext fun b => (gridAct_eq hW.fits m hn Vbar VLbar b x).symm))
-  refine tendstoUniformlyOn_comp_ge (hg c hc) hW.end_meas
+  refine tendstoUniformlyOn_comp_ge (hg c hc) hW.end_meas hW.end_border
     (f := fun b x => W.withStay m (W.wideLow m Vbar x) (W.wideVL m Vbar VLbar) b x)
     (fn := fun n b x => W.gridStay m (r n) (W.gridLow m (r n) Vbar x)
       (W.gridVL m (r n) Vbar VLbar) b x) (fun b => (h9 b).1) (fun b => (h9 b).2)

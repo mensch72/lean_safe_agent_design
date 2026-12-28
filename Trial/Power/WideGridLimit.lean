@@ -329,8 +329,7 @@ variable [CompactSpace J] [Nonempty J] [BorelSpace Y] [MeasurableSingletonClass 
   [l.IsCountablyGenerated]
 
 /-- **On ever finer grids the counts tend to the count of the continuum**, uniformly in the state.
-That count is bounded, measurable, and continuous outside of the frontier of the states where the
-model ends.
+That count is bounded, measurable, and continuous outside of the border.
 
 * `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`: as in `WideModel` (all but the instance
   implicit)
@@ -363,19 +362,19 @@ theorem tendsto_gridV (hW : W.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀)
     (hr : TendstoUniformly (fun n z => r n z) id l) (hk : ∀ᶠ n in l, W.Keeps (r n))
     {Vbar : H → S → ℝ}
     (hV : ∀ h, Continuous (Vbar h)) (h : H) :
-    Tame (frontier W.terminal) (W.wideV m Vbar h) ∧
+    Tame W.border (W.wideV m Vbar h) ∧
       TendstoUniformly (fun n => W.gridV m (r n) Vbar h) (W.wideV m Vbar h) l := by
   classical
   obtain ⟨K, hK⟩ := hW.rank_lt
   have hcont := continuous_countDens (m := m) hW hζ h
   refine tendstoUniformly_solution hK (F := W.countStep m Vbar h)
-    (Fn := fun n => W.gridStep m Vbar (r n) h) (C := Tame (frontier W.terminal))
+    (Fn := fun n => W.gridStep m Vbar (r n) h) (C := Tame W.border)
     (countStep_local hW.fits hζ Vbar h)
     (hk.mono fun n hn => gridStep_local hW.fits hζ hn Vbar h) (wideV_eq hW.fits hζ Vbar h)
     (hk.mono fun n hn => gridV_eq hW.fits hζ hp hn Vbar h)
     (fun u hu => ?_) (fun u un hu hun => ?_) (Tame.of_continuous continuous_const _)
       (u := fun _ => 0)
-  · exact Tame.ite hW.end_meas (Tame.of_continuous (hV h) _) (Tame.of_continuous
+  · exact Tame.ite hW.end_meas hW.end_border (Tame.of_continuous (hV h) _) (Tame.of_continuous
       (continuous_const.add (hW.lands.continuous_integral hcont hu)) _)
   · have h1 := hW.lands.tendsto_integral (fun z => hr.tendsto_at z)
       (k := fun n x z => W.gridDens m (r n) h x z) (K := fun x z => W.countDens m h x z)
@@ -472,7 +471,7 @@ theorem tendsto_of_counts [Fintype H] [Nonempty Ar] (hW : W.Ok) (hζ : 0 < m.ζ)
     {Vbar : H → S → ℝ}
     (hV : ∀ h, Continuous (Vbar h)) (h1 : ∀ h x, 1 ≤ Vbar h x) {g : (H → ℝ) → ℝ}
     (hg : ContinuousOn g {v | ∀ h, 1 ≤ v h}) :
-    Tame (frontier W.terminal) (fun x => g fun h => W.wideV m Vbar h x) ∧
+    Tame W.border (fun x => g fun h => W.wideV m Vbar h x) ∧
       TendstoUniformly (fun n x => g fun h => W.gridV m (r n) Vbar h x)
         (fun x => g fun h => W.wideV m Vbar h x) l := by
   have hlim := fun h => tendsto_gridV hW hζ hp hr hk hV h
@@ -561,7 +560,7 @@ theorem tendsto_gridP [Fintype H] [Nonempty H] [Nonempty Ar] (hW : W.Ok) (hζ : 
   (tendsto_of_counts hW hζ hp hr hk hV h1 (continuousOn_levelP m.ζ m.ξ one_pos hW.humans_pos)).2
 
 /-- The lack of power on ever finer grids tends to that in the continuum, which is bounded,
-measurable, and continuous outside of the frontier of the states where the model ends.
+measurable, and continuous outside of the border.
 
 * `H`, `A`, `Ar`, `J`, `S`, `Y`, `[MeasurableSpace Y]`, `W`, `ι`, `l`, `r`, `m`, `[Fintype A]`,
   `[l.IsCountablyGenerated]`, `hW`, `hζ`, `hp`, `hr`, `hk`, `Vbar`, `hV`: as in `tendsto_gridV`
@@ -582,7 +581,7 @@ theorem tendsto_gridLow [Fintype H] [Nonempty H] [Nonempty Ar] (hW : W.Ok) (hζ 
     (hp : 0 < m.p₀) (hr : TendstoUniformly (fun n z => r n z) id l)
     (hk : ∀ᶠ n in l, W.Keeps (r n)) {Vbar : H → S → ℝ}
     (hV : ∀ h, Continuous (Vbar h)) (h1 : ∀ h x, 1 ≤ Vbar h x) :
-    Tame (frontier W.terminal) (W.wideLow m Vbar) ∧
+    Tame W.border (W.wideLow m Vbar) ∧
       TendstoUniformly (fun n => W.gridLow m (r n) Vbar) (W.wideLow m Vbar) l :=
   tendsto_of_counts (g := fun v => (2 : ℝ) ^ (-(m.η * levelP m.ξ W.humans fun h =>
     levelI m.ζ (v h)))) hW hζ hp hr hk hV h1 ((Real.continuous_const_rpow

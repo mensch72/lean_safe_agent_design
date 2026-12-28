@@ -1301,11 +1301,12 @@ for it, uniformly. Then
 aim compact spaces. The densities are continuous in the state, the landing and the way to aim, and
 the durations in the state and the landing. All volumes `Ψ_x` are shares of one finite volume, and
 the shares change continuously with `x` (`Steady`). The next state depends continuously on the start
-and the landing, except for landings without volume, and almost no landing leads to the edge of the
-set of states where the model ends (`Lands`). What the robot is expected to do is continuous except
-at this edge. Besides, on fine grids a landing and the point of its cell have to lead to states with
-the same rank; this holds if the rank of the next state is continuous (`eventually_keeps`). On every
-compact metric space there are ever finer grids (`exists_grids`).
+and the landing, except for landings without volume. There may be a *border*, a set of states that
+almost no landing leads to; it contains the edge of the set of states where the model ends
+(`Lands`). What the robot is expected to do is continuous except on the border. Besides, on fine
+grids a landing and the point of its cell have to lead to states with the same rank; this holds if
+the rank of the next state is continuous (`eventually_keeps`). On every compact metric space there
+are ever finer grids (`exists_grids`).
 
 *Reason.* The chance to land in a cell falls with its volume. There are more and more cells, but
 what each of them adds falls in the same proportion. So neither the shape of the cells nor the
@@ -1350,14 +1351,16 @@ value counts from the next state on.
   (`tendsto_follows_V`, `tendsto_follows_I`, `tendsto_follows_P`, `tendsto_follows_VL`,
   `tendsto_follows_L`); `exists_tendsto_follows` says all of it in one sentence.
 * The behaviour on the continuum is continuous at each state outside of the closure of the states
-  where the model ends (`continuousAt_follows`).
+  where the model ends and of the border (`continuousAt_follows`).
 
 *Conditions* (`WideOpen.Ok`): those from above, for each single action of the robot. *Reason:* the
 rule at a state reads the numbers `V_L` after the move only, and these belong to states of a lower
 rank. So the rule and the metric can be computed together from the end backwards, and each step of
 this computation is continuous. If the value of an action also counts the present stay
 (`widePiMove`), the rule at a state reads the power of people at the same state, which depends on
-this very choice (`notes/proposed-rule.md`, Section 8). That form is not treated here.
+this very choice (`notes/proposed-rule.md`, Section 8). That form is not treated here. The rule that
+assists within limits reads more than the metric, and the same results hold for it (batch 130; the
+same section).
 
 *An example* (`WideKeep.lean`). The person drives along the track of the last example, but the
 steering can be in order or worn. The greatest density of the error is `G₁` if it is in order and

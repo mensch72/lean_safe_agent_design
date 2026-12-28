@@ -720,7 +720,8 @@ theorem loop_upto {u' : Option H × S → ℝ} (hO : O.Ok) (hv : O.Varies r near
             rw [mul_add, mul_add m.ζ DV, hζD]; ring]
         refine count_shift (hv.vol hn hx) ?_
           (integrable_loop hO hζ hg h (hφ.nonneg _) (hφ.sum_one _) _) (fun z => mul_nonneg
-            (densAt_nonneg hO hp h ⟨φ x, hφ.nonneg x, hφ.sum_one x⟩ x z) (hg.nonneg h _)) ?_ ?_
+            (densAt_nonneg hO hp h ⟨φ x, hφ.nonneg x, hφ.sum_one x⟩ x z)
+            (zero_le_one.trans (hg.one_le h _))) ?_ ?_
         · exact integrable_cell r fun y => (∑ o : Option A,
             (o.elim 1 (O.actW h) / m.p₀) ^ (1 - m.ζ) *
               ((O.under fun _ => φ' x').cellChance r h o x' y / (O.vol x').real (r ⁻¹' {y})) ^
