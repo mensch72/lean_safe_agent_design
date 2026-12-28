@@ -20,6 +20,8 @@ robot, and each robot reads what the others do *now* (a right forecast; ruling 1
   follows its own score.
 * **`TeamRule.exists_picked`**, `TeamRule.exists_follows`: such a behaviour exists, also one that a
   list of numbers picks among all of them. *Reason:* Brouwer's fixed point theorem at each state.
+  `TeamRule.exists_follows_at`: choices at one state that follow the rule there whatever comes later
+  belong to such a behaviour.
 * **`TeamRule.follows_unique`**, **`TeamRule.picked_unique`**: there is only one if the robots take
   turns (`TeamRule.Turns`: at each state all but one have a single action) and the score of the
   robot whose turn it is does not read its own choice (`TeamRule.Free`), or the numbers that pick
@@ -649,6 +651,38 @@ theorem exists_follows (hR : R.Ok) : ∃ p, R.Follows p := by
   obtain ⟨p, hp⟩ := exists_picked hR (crit := []) (fun _ h => absurd h List.not_mem_nil)
     fun _ h => absurd h List.not_mem_nil
   exact ⟨p, hp.follows⟩
+
+omit [DecidableEq A] in
+/-- **Also one with given choices at one state exists, if these choices follow the rule there
+whatever comes later.** So several such choices at a state give several behaviours that follow the
+rule everywhere.
+
+* `[Fintype Rb]`, `[DecidableEq Rb]`: finitely many robots; equality of robots is decided
+* `X`, `Rb`, `A`, `R`, `hR`: as in `exists_picked`
+* `s₀`, `hs₀`: a state at which robots choose (`s₀` implicit)
+* `q₀`, `h₀`: the given choices; they follow the rule at `s₀` for all later choices (`q₀` implicit)
+
+The result says that such a behaviour exists. -/
+theorem exists_follows_at (hR : R.Ok) {s₀ : X} (hs₀ : R.moves s₀) {q₀ : Rb → A → ℝ}
+    (h₀ : ∀ P, R.whole.Laws P → R.SolvesAt P s₀ q₀) : ∃ p, R.Follows p ∧ p s₀ = q₀ := by
+  obtain ⟨P, hP, h⟩ := StepRule.build (R := R.whole)
+    (fun s hs => Finset.toList_eq_nil.not.2
+      (Fintype.piFinset_nonempty.2 (hR.nonempty s hs)).ne_empty)
+    (fun s _ => Finset.nodup_toList _)
+    (good := fun P s Q => ∃ q, R.SolvesAt P s q ∧ joint q = Q ∧ (s = s₀ → q = q₀))
+    (fun P hP s hs => by
+      by_cases e : s = s₀
+      · subst e
+        exact ⟨joint q₀, joint_mem (h₀ P hP).1, q₀, h₀ P hP, rfl, fun _ => rfl⟩
+      · obtain ⟨q, hq⟩ := solves_exists hR hP hs
+        exact ⟨joint q, joint_mem hq.1, q, hq, rfl, fun h => absurd h e⟩)
+    (fun P P' hP hP' s hs hl Q _ h => by
+      obtain ⟨q, hq, e⟩ := h
+      exact ⟨q, hq.congr hR hP hP' hs hl, e⟩)
+  choose! p hp using h
+  have hl : R.whole.Laws (together p) := fun s hs => joint_mem (hp s hs).1.1
+  exact ⟨p, fun s hs => (hp s hs).1.congr hR hP hl hs fun s' hs' _ => (hp s' hs').2.1.symm,
+    (hp s₀ hs₀).2.2 rfl⟩
 
 omit [Fintype Rb] [DecidableEq Rb] [DecidableEq A] in
 /-- If the robots take turns, the robots whose turn it is not have only one way to choose.

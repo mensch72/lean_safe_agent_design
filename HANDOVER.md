@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 12:31 UTC)
+## Resume here (28 December 2026, 13:12 UTC)
 
-- **State.** `main` is at merge batch 133 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 134 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,23 +16,22 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: nothing in Lean. Batch 133 (population ethics) is in the library, in the generated
-  files (browser, map) and in the paper draft (Section 9.4: Propositions on conflicts and on the two
-  families, claims X150 to X156). Next: the example with three levels with limits (batch 134).
-- **Next, in this order.** (1) Batch 134: the example with three levels (`notes/example-ramp.md`),
-  whose two robots so far follow the rule on long-term power only: with limits on harm and on the
-  overseer, once with a right forecast of each other, once with an arrangement. (2) What
-  `notes/population-axioms.md`, Section 8 lists as missing, above all what a robot does about births
-  and deaths under the two new rules of `BirthsTimeViews.lean`, as batch 122 has it for the other
-  three. (3) Perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln 2`, which does not
-  fall with the rate. (4) Open points of the notes: `notes/weighted-metric.md` Section 8,
-  `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10; further marks "by hand" in
-  Lean headers and in the notes on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When
-  this list is done, the session looks for the next useful work itself (ruling 124). After each two
-  or three batches the generated files. The private reference page for the user ("What the
-  definitions say", state of batch 88) belongs to another account and cannot be reached from here;
-  it needs no change, because no definition behind a main theorem has changed since (compared on 27
-  December).
+- **Running**: nothing in Lean. Batch 134 (the example with three levels, with limits) is on `main`;
+  its passage in the paper draft, a passage in the short document on the rule within limits and the
+  generated files come next. Batch 133 (population ethics) is in the generated files and in the
+  paper draft (Section 9.5, claims X150 to X156).
+- **Next, in this order.** (1) The paper passage, the short document and the generated files for
+  batch 134. (2) What `notes/population-axioms.md`, Section 8 lists as missing, above all what a
+  robot does about births and deaths under the two new rules of `BirthsTimeViews.lean`, as batch 122
+  has it for the other three. (3) Perhaps the bound of batch 124 without its second part `2 ω_H
+  ℓ'/ln 2`, which does not fall with the rate. (4) Open points of the notes:
+  `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md`
+  Section 10; further marks "by hand" in Lean headers and in the notes on power
+  (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session looks for
+  the next useful work itself (ruling 124). After each two or three batches the generated files. The
+  private reference page for the user ("What the definitions say", state of batch 88) belongs to
+  another account and cannot be reached from here; it needs no change, because no definition behind
+  a main theorem has changed since (compared on 27 December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -69,7 +68,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 133 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 134 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -895,6 +894,20 @@ step, is in `HISTORY.md`.
   conclusions, at a price. `BirthsTimeViews.lean`: the asymmetry of births as a fourth rule on who
   counts over time, and the rule by which those count who will live whatever the robot does. Rules
   for the docstrings: private `drafts/merge-tools/filldoc-rules-133.py`.
+- **Merge batch 134 (28 December, GATE-OK at 13:12 UTC): the example with three levels, with
+  limits** (`Trial/Power/RampTeam.lean`, `Trial/Power/RampLimits.lean`; `notes/example-ramp.md`, new
+  Section 7). The two robots at the kerb ramp now each have a principal of their own and the rule
+  that assists within limits, on the day, the way and the crossing with its continuum. After the
+  choice everything is settled, so the rule comes down to one choice of two robots (`waits_eq`). One
+  robot on the ramp does no harm, two can cost Ada her minibus. A limit on the contribution to that
+  harm holds nobody back if a robot is charged only for what all together could not prevent any more
+  (`joined_waits`); with right forecasts it works, but strong limits leave at least three behaviours
+  (`now_waits`, `now_several`, with the new general lemma `TeamRule.exists_follows_at`), weak ones
+  exactly one (`now_unique`); with an arrangement that only one robot may wait there, each robot has
+  a probability of its own (`arranged_waits`), and the limits on power, on the overseer's control
+  and on harm hold at once, each of them being enough near the ramp (`only_waits`, `near_limits`).
+  In a model without the crossing all three together hold nobody back (`blind_limits`). Numbers for
+  12 m: `corner_waits`. Rules for the docstrings: private `drafts/merge-tools/filldoc-rules-134.py`.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

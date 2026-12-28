@@ -1483,6 +1483,11 @@ drive does so as if there were no limit (`ramp_arranged`). So an arrangement als
 what, and that is a question of its own. The bounds also need a common model: `V` is the same for
 all robots.
 
+**The ramp as a whole story**, with three levels of which one is a continuum, two persons and two
+robots, is in `notes/example-ramp.md`, Section 7. There the three ways to count harm give three
+behaviours in numbers, and with an arrangement the limits on power, on the overseer's control and on
+harm hold at once.
+
 **[open]** How far the bounds without an arrangement hold if a robot's forecast of the others is
 only roughly right; when exactly one behaviour fits although several choose at the same time and
 there is no arrangement; robots with different models; the same on a continuum of states.

@@ -1,13 +1,14 @@
 # An example with three levels: two robots at a kerb ramp
 
-27 December 2026 (ruling 126). A story with two persons, two robots and a model with three levels,
-one of them continuous, for the metric of `hierarchy-metric.md`. It can be read without the Lean
-files; every statement is a theorem there unless it is marked otherwise (Section 7). **The numbers
+27 December 2026 (ruling 126), Section 7 of 28 December. A story with two persons, two robots and a
+model with three levels, one of them continuous, for the metric of `hierarchy-metric.md`. It can be
+read without the Lean files; every statement is a theorem there unless it is marked otherwise
+(Section 8). **The numbers
 are an example. They settle nothing**, neither about the metric nor about streets.
 
 Contents: 1. The story. 2. The three levels. 3. What the metric counts. 4. What one, two and three
-levels say. 5. The numbers. 6. Two robots that decide each for itself. 7. Where it is in Lean.
-8. What the example shows, and what it does not.
+levels say. 5. The numbers. 6. Two robots that decide each for itself. 7. The same robots with
+limits. 8. Where it is in Lean. 9. What the example shows, and what it does not.
 
 ## 1. The story
 
@@ -51,9 +52,9 @@ Ada's robot, Ben's robot, both.
 For each person the metric counts the things that they can still bring about, each with the
 probability with which they succeed if they try. Say there are ten things to do in town and three in
 the quarter; a parcel that arrives today is one thing more, wherever its owner is. To be at a place
-counts one, too. So at the stop each of them can choose from 1 + (1 + 10) + (1 + 3) = 16 things if the
-minibus is there and no parcel comes, and Ada from 1 + (1 + 3) = 5 if it has left. If it has left,
-Ben is on it or could have been: nothing holds him up.
+counts one, too. So at the stop each of them can choose from 1 + (1 + 10) + (1 + 3) = 16 things if
+the minibus is there and no parcel comes, and Ada from 1 + (1 + 3) = 5 if it has left. If it has
+left, Ben is on it or could have been: nothing holds him up.
 
 The powerlessness of a person falls with this count, the powerlessness of both is a sum over the two
 that weighs the worse-off person more, and the robots look at its mean over the time to come. All
@@ -138,15 +139,73 @@ with which probability will the other robot be on the ramp?
   robot's goes to the bound. So without a word to each other they will block the ramp now and then,
   however good their models and however decided they are. Robots that decide together stop doing it.
 
-These robots only follow the metric. Several robots that also limit their contribution to harm are
-in `notes/proposed-rule.md`, Section 9.7. There, too, a word beforehand helps: if they have arranged
-who waits where, all their limits hold at once, whatever each of them expects of the other.
+These robots only follow the metric. The next section gives each of them limits as well.
 
-## 7. Where it is in Lean
+## 7. The same robots with limits
+
+Now each robot has the rule that assists within limits (`notes/proposed-rule.md`). It helps its own
+person: today's parcel is worth something, less the later it comes. And it has a limit on its
+contribution to one particular harm: that Ada misses the minibus. The limit is soft. The rule takes
+an action the more often the higher its score is, and what the action adds to the harm is taken off
+the score, times a strength `b`.
+
+Three numbers matter. `W` is what waiting on the ramp brings a robot's person today. `d` is by how
+much the chance that Ada misses the minibus rises if both robots wait there; at 12 m it is 1/2. One
+robot alone raises it by nothing. Without a limit a robot waits on the ramp with the probability
+`1/(1 + e^(−W))`.
+
+**No robot does the harm alone, so everything depends on how a contribution is counted.** For Ada
+12 m from the ramp, `W = log 4` and `b = 4 log 4` (chosen to give short numbers):
+
+| what a robot is charged for | each waits on the ramp with | both do with | Ada misses the minibus with | parcels today, on average |
+|---|---|---|---|---|
+| nothing; or anything, but in a model without the crossing | 0.8 and 0.8 | 0.64 | 0.32 | 1.6 |
+| harm that all robots together could not prevent any more | 0.8 and 0.8 | 0.64 | 0.32 | 1.6 |
+| harm that its action adds, given what the other one does | 0.5 and 0.5 | 0.25 | 0.125 | 1 |
+| not keeping to an arrangement: only Ada's robot may wait there | 0.8 and 0.2 | 0.16 | 0.08 | 1 |
+
+In general, for all parameters:
+
+* **What all could still prevent together holds nobody back**, however strong the limit is. Each
+  robot can say that the other one could have kept off the ramp.
+* **What an action adds, with a right forecast of the other robot.** Each robot waits on the ramp
+  with the probability `1/(1 + e^(−W + b d q))`, where `q` is the probability that the other one
+  does. The robots then add at most `e^(W − 1)/b` to the chance that Ada misses the minibus. But two
+  equations for two robots can have several solutions. For `b d < 4` there is one, and both robots
+  do the same. For strong limits (`b d` at least `2 W` and more than `2 + 2 e^(2 − W)`) there are at
+  least three: both hesitate alike, or one waits on the ramp more often and the other one less, this
+  way round or the other. Nothing in the rule says which. If each robot expects a different one, the
+  forecasts are wrong again.
+* **An arrangement** makes one of these behaviours the only one. The robot that may wait on the ramp
+  does so as if there were no limit, the other one with the probability `1/(1 + e^(−W + b d))`,
+  whatever they expect of each other. Now the robots add at most `d e^(W − b d)`, which falls much
+  faster with the strength of the limit than `1/b`.
+
+**Three limits at once.** With such an arrangement each robot can also have a limit on the loss of
+long-term power (the level L of Section 5) and one on what an overseer can no longer prevent. When
+the robots choose, somebody can still order both off the ramp. Afterwards the harm can be prevented
+only as far as Ada is still in time. There is exactly one behaviour that fits. If Ada is near, in
+the sense of Section 4, each of the three limits is enough to keep the second robot off the ramp: it
+costs power, it costs control, and it adds harm. None of them keeps the first robot off, and the one
+on power even speaks for it, because a parcel today is an option more.
+
+**Limits do not replace the model.** Take the crossing out of the model, and even all three limits
+together hold nobody back: both robots wait on the ramp at least as often as with no limit at all.
+In that model nothing speaks against it. A limit can only stop what the model lets the robot see.
+
+Two remarks, neither of them in Lean. If the robots chose one after the other and the second one saw
+what the first one did, no arrangement would be needed: with these numbers both would wait on the
+ramp with 0.16 again, and 1.12 parcels would come today **[by hand]**. And the general theorem on
+the overseer (`notes/proposed-rule.md`, Section 9.7) does not apply to this example if Ada can miss
+the minibus even with a free ramp. Once the minibus has left, nothing can be prevented any more, and
+the measure counts that as a loss that no robot has caused **[by hand]**.
+
+## 8. Where it is in Lean
 
 Files `Trial/Power/RampModel.lean` (the story and the three models), `RampCount.lean` (counts and
 values in closed form), `RampOrder.lean` (Section 4), `RampRobots.lean` (Section 6),
-`RampNumbers.lean` (Section 5, and the numbers of Section 6); namespace `SafeAgents.Ramp`.
+`RampNumbers.lean` (Section 5, and the numbers of Section 6), `RampTeam.lean` and `RampLimits.lean`
+(Section 7); namespace `SafeAgents.Ramp`.
 
 | statement | theorem |
 |---|---|
@@ -162,8 +221,15 @@ values in closed form), `RampOrder.lean` (Section 4), `RampRobots.lean` (Section
 | the forecast that is right | `exists_unique_forecast`, `forecast_mem`, `forecast_near` |
 | a decided rule for robots that decide together | `tendsto_softRule_zero` |
 | the numbers of Section 6 | `alone_corner` |
+| the two robots as a team, each with its own rule; what is settled after the choice | `couriers_ok`, `play_sound`, `harmChance_placed`, `assist_before`, `VL_placed`, `unprevented_placed` |
+| the rule on three levels comes down to one choice | `obeys_before`, `waits_eq` |
+| the three ways to count a contribution | `joined_waits`, `now_waits`, `arranged_waits` |
+| one behaviour that fits, or at least three | `now_unique`, `now_several`, `limits_exactly_one` |
+| what the robots add to the chance that Ada misses the minibus | `misses`, `now_misses`, `arranged_misses` |
+| three limits at once; near the ramp; without the crossing | `only_waits`, `near_limits`, `blind_limits` |
+| the table of Section 7 | `corner_waits`, `corner_misses` |
 
-## 8. What the example shows, and what it does not
+## 9. What the example shows, and what it does not
 
 It shows that
 
@@ -172,6 +238,8 @@ It shows that
   coarsest one through the law that it hands back;
 * harm can need two robots, so that neither of them does anything wrong when seen alone;
 * a robot needs a model of the other robots, and good models do not replace an arrangement;
+* a limit on harm says little until it is said how a contribution is counted, and it stops nothing
+  that the model does not see;
 * the answer can be the same for all normative parameters, so that nobody has to settle them first.
 
 It does not show that a robot with such a metric is safe, nor which parameters are right. The things
