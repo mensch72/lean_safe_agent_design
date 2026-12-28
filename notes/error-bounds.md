@@ -11,7 +11,8 @@ value in the discretised model. `R` is the range of the metric, its highest minu
 
 How far off the metric and the robot's behaviour are if the chances themselves are only roughly
 right is in `notes/weighted-metric.md`, Section 7.4, and for metrics without goals in
-`notes/goal-free.md`, Section 13.
+`notes/goal-free.md`, Section 13. That the metric on ever finer grids of places tends to one with
+integrals is in `notes/weighted-metric.md`, Section 7.5.
 
 ## 1. The bounds at a glance
 

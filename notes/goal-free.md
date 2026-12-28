@@ -1328,8 +1328,10 @@ strictly increasing function of the measure, and the fifth one also with the uni
   rounds, and discounts up to the last waypoint. Section 11 has the goals of the paper as the
   outcomes of one prospect. No theorem compares the two counts on one play.
 * Any number of outcomes (Section 15): the axioms on groups and on long-term power there, where the
-  power of a person may be `∞`; several rounds with infinitely many waypoints; whether a weaker
-  axiom than the one on finite descriptions suffices on prospects that are not bounded.
+  power of a person may be `∞`; the axioms for several rounds with infinitely many waypoints (the
+  metric itself, as a limit on ever finer grids, is in `notes/weighted-metric.md`, Section 7.5);
+  whether a weaker axiom than the one on finite descriptions suffices on prospects that are not
+  bounded.
 * In Section 15 a plan names for each waypoint one plan of what comes after it, not one for each
   moment at which the waypoint may be reached. The published note's count would be the same [by
   hand], since the best continuation for a given course does not depend on the moment.

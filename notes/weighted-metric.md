@@ -1253,9 +1253,78 @@ all together, now and in the long run (`lacking_fixed`). For example, let the wa
 lacks make up at most a tenth of the count in every situation, and let `ζ = 2`. Then with ten moves
 left all levels are too low, by at most 0.76 bits.
 
+### 7.5 When the states fill a continuum
+
+`Trial/Power/WideModel.lean`, `WideGrid.lean`, `WideGridLimit.lean`, `WideGridLow.lean`,
+`WideSteer.lean` (batch 126). [Lean], except what is marked [by hand].
+
+Where a person drives, the next state is a place, and the places fill a continuum. A sum over the
+next states makes no sense there. A computer divides the places into finitely many cells. Does the
+result then depend on the cells?
+
+**The metric with integrals.** Nobody can aim at one exact place. Let the place where `h` lands have
+a density: in the state `x`, with the own action `a` (or none) and the way to aim `j`, the
+discounted chance to land in a small region around `y` is `f_{a,j}(x, y)` times the volume `Ψ` of
+the region. Let `f_a = sup_j f_{a,j}`. Then a region of the volume `v` adds
+`(Ψ_h(a) v/p₀)^(1−ζ) (f_a v)^ζ = (Ψ_h(a)/p₀)^(1−ζ) f_a^ζ v`, times the count that follows, and the
+sum becomes an integral (`wideV_move`):
+
+`V_h(x) = 1 + ∑_a (Ψ_h(a)/p₀)^(1−ζ) ∫ f_a(x, y)^ζ V_h(y) dΨ(y)`.
+
+For one round this is the integral of `notes/goal-free.md`, Section 15. The power of all, long-term
+power and the robot's rule are as in Section 1; their means over the next state are integrals, too.
+Let every move lower a rank, for example the number of moves that are left. Then each system of
+equations has exactly one solution (`wideV_unique`, `wideVL_unique`).
+
+**On ever finer grids the metric tends to this one.** A grid divides the states into finitely many
+cells and names one point for each cell. The finite model on the grid (`onGrid`) has these points as
+its states. The weight of a point is the volume of its cell, and the chance of a cell is the best
+chance to land in it. Now let the cells shrink, so that every state tends to the point that stands
+for it, uniformly. Then
+
+* `V_h`, `I_h`, `P`, `V_L` and `L` tend to the numbers of the continuum, uniformly in the state
+  (`tendsto_gridV`, `tendsto_gridI`, `tendsto_gridP`, `tendsto_gridVL`, `tendsto_gridL`);
+* so do the values of the robot's actions and the probabilities of its soft rule, uniformly in the
+  states where the model goes on (`tendsto_gridQ`, `tendsto_gridPi`; with the present stay
+  `tendsto_gridQMove`, `tendsto_gridPiMove`).
+
+*Conditions* (`WideModel.Ok`). The states form a compact metric space with a finite total volume,
+and the ways to aim a compact space. The densities are continuous in the state, the place and the
+way to aim, and the durations in the state and the place. What the robot is expected to do is
+continuous except at the edge of the set of states where the model ends, and this edge has the
+volume 0. On every such space there are ever finer grids (`exists_grids`).
+
+*Reason.* The chance to land in a cell falls with its volume. There are more and more cells, but
+what each of them adds falls in the same proportion. So neither the shape of the cells nor the
+points that stand for them matter in the limit.
+
+**An approximation, and not a lower bound.** The metric of a coarse grid is an approximation of what
+one gets on finer ones. For one round, `ζ ≥ 1` and `V̄_h = 1` it is a lower bound at the same time
+(`notes/goal-free.md`, Section 15). In several rounds it can also lie above the limit, since one
+point speaks for a whole cell [by hand]. If each cell could be hit with the same chance however
+small it is, there would be no limit: to halve the error gives one more bit (`power_marker`,
+`power_markerAny` there). So what makes the metric independent of the grid is the limit to the
+precision with which people can aim, and not a smallest cell.
+
+*An example* (`WideSteer.lean`). A person drives along a closed track of the length 1. In each move
+the person chooses a point of the track and lands near it. The error has a continuous density whose
+greatest value is `G`. With `k` moves left (`steer_count`)
+
+`V = ∑_{i=0}^{k} (p₀^(ζ−1) G^ζ)^i`.
+
+So only the peak of the density matters. If `p₀^(ζ−1) G^ζ > 1` and many moves are left, each of them
+is worth about `log₂ G − (1 − 1/ζ) log₂ (1/p₀)` bits [by hand].
+
+**Hierarchies.** Every hierarchy is one model whose states are pairs of situations
+(`notes/hierarchy-metric.md`, Section 4). Such a pair can have a place in it. So the definition and
+the theorem also serve for hierarchies in which a level has a continuum of states and in which the
+chances of the hand-overs are continuous [by hand].
+
 ## 8. What is open
 
-* Infinitely many players, and landings with infinitely many values. Durations with any law and
+* Infinitely many players. For landings that fill a continuum there is the metric and its limit
+  theorem (Section 7.5), but neither a characterisation by axioms in several rounds nor a bound of
+  the error by the size of the cells; the durations are fixed there. Durations with any law and
   plays that may never end are covered (Section 2). Which axioms are needed is settled where every
   play ends (Section 6); whether each of them is still needed if the limits of cut plays are asked
   as well is open, since a rival formula need not have such limits.

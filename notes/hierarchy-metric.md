@@ -271,6 +271,11 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
   `V_h(s) = ∑_g μ(g)^(1−ζ) C(g)^ζ` (`metricV_eq_sum_goals`). A goal is a finite sequence of such
   waypoints, and `μ(g)` and `C(g)` are the products of their volumes and of their discounted
   chances.
+* `WideModel.lean`, `WideGridLimit.lean`, `WideGridLow.lean` (batch 126, trial): **a grid on a
+  continuum of states is an approximation**, and not a lower bound: on ever finer grids the whole
+  metric tends to one with integrals over the next state (`weighted-metric.md`, Section 7.5). This
+  is the case of Section 3 in which the parts of a small cell have nearly the same share of the
+  chance per volume, because the densities are continuous.
 * `CompoundLow.lean`, `CompoundAct.lean`: the equations of `V_L` and of the values of actions.
 * `CompoundSound.lean`: with sound data and continuation counts at least 1 every count is at least 1
   (`one_le_count`).
