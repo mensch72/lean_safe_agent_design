@@ -6,7 +6,7 @@ step, is in `HISTORY.md`.
 
 ## Resume here (28 December 2026, 21:34 UTC)
 
-- **State.** `main` is at merge batch 144 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 145 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -67,7 +67,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 144 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 145 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -1069,6 +1069,21 @@ step, is in `HISTORY.md`.
   `planned_level`). `Trial/Rules/HierBirthsCost.lean`: the robot decides on a birth that costs
   somebody else power; what each way to count says to it (`care_seen`, `care_will`, `care_level`).
   Notes: `notes/population-axioms.md` Sections 6, 7, 8 and `notes/proposed-rule.md` Section 9.9.
+- **Merge batch 145 (28 December, GATE-OK at 22:04 UTC): doing and allowing, and the known test
+  cases for side effects.** `Trial/Rules/HierDoing.lean`: limits that are measured from a default
+  plan never speak for an action against the one of the plan (`FreePlan.no_pull`,
+  `Thrifty.no_pull`); they agree with the ones measured from the least harm if and only if the plan
+  leaves the least harm everywhere (`rise_eq_excess_iff`); what a play adds up to is the value of
+  the plan, plus what the robot pays, less what it saves (`total_split`), so without refunds savings
+  stay saved (`KeepsAccount.saved_le`), and with refunds the old promise holds (`.refund_le`); harm
+  that is let happen can count in part (`.mixed_le`). `Trial/Rules/HierPlanOwn.lean`: the three
+  references after the action of the plan, given the robot's own later behaviour: exactly one
+  behaviour, no condition on the situations, at most `k·C/b_R` (`plan_exactly_one`, `plan_harm_le`);
+  why (`own_split`); when the present level as the reference charges an action
+  (`present_charge_iff`). `Trial/Rules/SideEffects.lean`: the vase on a belt (`Belt`), and a ladder
+  on which an account for charges that read the own later behaviour promises nothing
+  (`Ladder.own_account_fails`). Note: `notes/proposed-rule.md`, new Section 9.10 (with a table of
+  the known test cases), three rows in Section 5.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

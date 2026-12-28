@@ -809,6 +809,7 @@ import Trial.Rules.HierBirthsLevel
 import Trial.Rules.HierBirthsReal
 import Trial.Rules.HierBudget
 import Trial.Rules.HierDamage
+import Trial.Rules.HierDoing
 import Trial.Rules.HierExample
 import Trial.Rules.HierForesight
 import Trial.Rules.HierGroups
@@ -818,6 +819,7 @@ import Trial.Rules.HierMemory
 import Trial.Rules.HierOneBest
 import Trial.Rules.HierOwed
 import Trial.Rules.HierPlan
+import Trial.Rules.HierPlanOwn
 import Trial.Rules.HierPlanRule
 import Trial.Rules.HierPlayExample
 import Trial.Rules.HierPlus
@@ -962,6 +964,7 @@ import Trial.Rules.SeveralOrderForm
 import Trial.Rules.SeveralPlay
 import Trial.Rules.SeveralPriority
 import Trial.Rules.SeveralRepeat
+import Trial.Rules.SideEffects
 import Trial.Rules.Solo
 import Trial.Rules.TeamExamples
 import Trial.Rules.TeamExcuse

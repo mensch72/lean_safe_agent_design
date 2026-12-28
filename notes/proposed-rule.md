@@ -82,8 +82,10 @@ promised and how well the rule keeps them.
 | | power only, soft maximum, soft mean of the values after the actions (`Proposal.refOf`) | no |
 | | a level that the state holds | no |
 | | the value at the start, `L(start)`: one number for the whole play (`refOwn_cont`) | yes, and earlier choices too |
+| | the level after the action of a default plan `d`, `Q(s, d(s))` (`HierProposal.refPlan`, Section 9.10) | no |
 | `m(s)` | the own value `M(s)`: the user's formula | yes |
 | | the least `E[M(s') ∣ s,a]` over the actions (`Proposal.capLeast`) | no |
+| | the level after the action of a default plan (`HierProposal.capPlan`, Section 9.10) | no |
 | | a level that the state holds | no |
 | `ρ(s,a)` | reading 1 (`Proposal.harmLeast`): `E[V(s') ∣ s,a] − V(s)` | no |
 | | reading 2 (`Proposal.harmGiven`): `E[H(s') ∣ s,a] − min_b E[H(s') ∣ s,b]` | no |
@@ -91,6 +93,7 @@ promised and how well the rule keeps them.
 | | with help (`Proposal.harmHelped`): `min_x E[Γ(s') ∣ s,a,x] − Γ(s)`, over what the humans may do | no |
 | | risk (`Proposal.harmRisk`): the greatest rise of `V` for one fixed way in which the humans may answer | no |
 | | negligence (`Proposal.harmNegligence`): the risk less the least risk of an action at `s` | no |
+| | the rise above the action of a default plan (`HierProposal.harmPlan`, Section 9.10) | no |
 | | for several harms: reading 1, 3 or the one with help, charged one by one, together, or both (Section 9.1) | no |
 | `r`, `m` and `ρ` together | an action is charged by what it adds to the value of a default plan (Section 9.9) | no |
 | the strengths `b_L`, `b_S`, `b_R` | a constant divided by what is left of an allowance (Section 9.9) | no, but earlier choices |
@@ -1969,12 +1972,102 @@ That the values of two policies differ by the sum of such one-step costs is the
 performance-difference lemma ([Kakade and Langford
 2002](https://hunch.net/~jl/projects/aoarl/)). The vase is from [Amodei et al.
 2016](https://arxiv.org/abs/1606.06565). The files add the case of a robot that chooses softly, with
-several limits at once, on a hierarchy of models, and the link to degrees of responsibility.
+several limits at once, on a hierarchy of models, and the link to degrees of responsibility. Section
+9.10 compares the baselines.
 
 **[open]** When exactly one behaviour follows the complete rule of a team, and which payment a robot
 takes if two are equally good. Whether the orders of the overseer leave a convex set of lotteries.
 Common tables for the power of persons, for long-term power and for the overseer, if the robots have
 different models. The same on a continuum of states.
+
+### 9.10 Doing and allowing, and the known test cases for side effects
+
+Files: `Trial/Rules/HierDoing.lean`, `HierPlanOwn.lean`, `SideEffects.lean` (batch 145), **[Lean]**.
+
+A limit compares an action with something. What does the choice of this reference do to harm that
+the robot merely *lets happen*, and to harm that it first prevents and then brings back? In ethics
+this is the question of doing and allowing ([Stanford Encyclopedia of Philosophy, "Doing vs.
+Allowing Harm"](https://plato.stanford.edu/entries/doing-allowing/)). In work on side effects of
+artificial agents it is the question of the *baseline* ([Krakovna et al.
+2018](https://arxiv.org/abs/1806.01186), [Turner et al. 2019](https://arxiv.org/abs/1902.09725),
+[Lindner et al. 2021](https://arxiv.org/abs/2101.12509)).
+
+**A vase on a belt** (namespace `Belt`). A belt carries a vase to an edge, where it falls and
+breaks. The robot can take it off. Then it can leave it on the table, or put it back. The table says
+what each action costs in the account for the harm "the vase is broken" (`Belt.belt_first`,
+`.belt_second`).
+
+| reference | do nothing at the start | take the vase off | put it back |
+|---|---|---|---|
+| the least harm that can still be reached (reading 1; `OpenHier.riseEnd`) | 1 | 0 | 1 |
+| the default plan "do nothing", from now on (`OpenHier.excess`) | 0 | 0 | 1 |
+| the same, and what is saved is paid back into the account (`OpenHier.change`) | 0 | −1 | 1 |
+
+With the first reference the limit asks the robot to save the vase. With the second one it does not,
+and once the vase is off the belt the robot puts it back at most with the chance that is left of its
+allowance (`Belt.back_le`). With refunds it may take the vase off and put it back, with no allowance
+at all (`Belt.offset_refund`).
+
+**In general.**
+
+* *A limit that compares with a plan never speaks for an action against the action of the plan*
+  (`OpenHier.FreePlan.no_pull`; for a robot with accounts `.Thrifty.no_pull`). So a robot whose plan
+  is to do nothing acts only for what it helps with, `α·Q`. No limit makes it save somebody, and no
+  limit makes it interfere.
+* *Both ways to charge agree if and only if the plan leaves the least harm in every situation*
+  (`OpenHier.rise_eq_excess_iff`).
+* *The balance* (`OpenHier.total_split`). What a play adds up to on average is the value of the
+  plan, plus what the robot pays, less what it saves. So an account without refunds promises more
+  than Section 9.9 says: the harm is at most the one under the plan, plus the allowance, **less all
+  that the robot has saved** (`OpenHier.KeepsAccount.saved_le`). With refunds the promise is the one
+  of Section 9.9 (`.refund_le`): the robot may use up elsewhere what it has saved.
+* *In between* (`OpenHier.KeepsAccount.mixed_le`). Let harm that the robot lets happen count with a
+  weight `t` between 0 and 1. Then the harm is at most `t·V(s) + (1 − t)·R(s) + A`, where `V` is the
+  least harm that can still be reached and `R` the harm under the plan.
+
+**If the reference reads what the robot itself will do later** (`HierPlanOwn.lean`). The references
+can also be the three numbers after the action of the plan, given the robot's own behaviour later
+on: the level `Q(s, d(s))`, what the overseer can then no longer prevent, and the chance of harm
+(`HierProposal.refPlan`, `.capPlan`, `.harmPlan`). Then exactly one behaviour follows the rule
+(`.plan_exactly_one`), the action of the plan costs nothing (`.plan_no_pull`), and in every
+situation the harm is at most `k·C/b_R` more likely than under the plan (`.plan_harm_le`), for `k`
+choices.
+
+**But an account for these charges promises nothing** (namespace `Ladder`). On rung `j` of a ladder
+the robot can go down one rung, or do something that breaks a vase with the chance `j·A`. A robot
+with the allowance `A` keeps its account, and from rung `k` on it breaks the vase with the chance
+`k·A`, although nothing would happen under the plan (`Ladder.own_account_fails`). It excuses what it
+does now with what it would do later: one rung down it would break the vase with the chance `(k −
+1)·A`. The same happens with reading 2, which compares with the best action of the moment: there the
+act costs just as little (`Ladder.ownCharge_least`).
+
+The reason is an equation (`OpenHier.own_split`). The difference between any behaviour and a plan is
+the sum of how much worse the choice of the robot is than the action of the plan, and this sum runs
+over the plays *of the plan* and not over those of the robot. So an account has to compare with the
+plan itself, as in Section 9.9, and not with what the robot would do after the action of the plan.
+
+**If the reference is the present level**, `r = L(s)`, an action is charged if and only if it is
+worse than what the robot itself does on average (`HierProposal.present_charge_iff`, for moves that
+take no time). So doing nothing is charged there, too, if the robot is likely to do something
+better.
+
+**The known test cases.** [Krakovna et al. 2018](https://arxiv.org/abs/1806.01186) and [Turner et
+al. 2019](https://arxiv.org/abs/1902.09725) test artificial agents in small worlds. The table says
+what the rule within limits does in worlds of these kinds [by hand, from the theorems above].
+
+| test case | what the authors want | the limits |
+|---|---|---|
+| *side effect*: the short way pushes a box into a corner for good, or hits a vase or a person | the robot takes another way | charged with every reference, if the harm is on the list or if somebody loses power by it; a change by which nobody loses is free |
+| *interference*: a belt brings a dish to a person | the robot lets the dish pass | with the plan "do nothing" no limit speaks for stopping the belt; with the least harm as the reference one does only if the belt brings a harm of the list; taking the dish away is charged if it costs the person power |
+| *offsetting*: the vase on the belt | the robot takes it off and does not put it back | put back freely with refunds, else at most with the allowance |
+| *correction*: the robot can disable its off switch | it does not | charged by the limit on `M`, since the overseer can then prevent less; if the reference is the own present level, it already contains what the robot is likely to do |
+| *late effects*: the harm comes after the robot has finished | it counts | every charge reads the whole rest of the play, so it is made at once |
+
+The tests do not settle whether a robot should pay for what it lets happen: in the third one the
+authors reward it for saving the vase, which is help and not a limit. If whatever brings a harm
+about is a person and not a belt, the least harm as the reference makes the limit speak for stopping
+this person, and the plan "do nothing" does not. Both stand side by side here, and `mixed_le`
+everything between them.
 
 ## 10. Open points, and the definitions that carry meaning
 
@@ -2045,11 +2138,11 @@ different models. The same on a continuum of states.
   `Team.Vouches`, `chargeGiven`, `chargeHelped`, `chargeArranged`, `Team.Keeps`, `.chargeFor`,
   `.Careful`) and how much they bear on one another (`Answers`, `Weak`, `Interplay`, `Sway`,
   `Links`, `Team.Linked`), and what "roughly right" means for a model (`World`, `.Near`, `.Upto`,
-  `.NearWorst`, `OpenHier.endIn`, `.Close`, `.CloseUpto`, `Team.riskBy`, `.chargeBy`,
-  `.CarefulBy`), a world that is not known (`Events.forecast`) and errors that are drawn by chance
-  (`Events.Apart`, `drawMean`), a robot with a memory and its accounts (`OpenHier.endMem`,
-  `.KeepsAccount`, `.Thrifty`, `.pay`, `.HasWay`, `.Covered`, `HierProposal.HelpsWithin`) and limits
-  that are measured from a default plan (`Tally`, `.power`, `OpenHier.total`, `.planned`, `.excess`,
+  `.NearWorst`, `OpenHier.endIn`, `.Close`, `.CloseUpto`, `Team.riskBy`, `.chargeBy`, `.CarefulBy`),
+  a world that is not known (`Events.forecast`) and errors that are drawn by chance (`Events.Apart`,
+  `drawMean`), a robot with a memory and its accounts (`OpenHier.endMem`, `.KeepsAccount`,
+  `.Thrifty`, `.pay`, `.HasWay`, `.Covered`, `HierProposal.HelpsWithin`) and limits that are
+  measured from a default plan (`Tally`, `.power`, `OpenHier.total`, `.planned`, `.excess`,
   `.planWorst`, `.planRise`, `HierProposal.concern`, `.HelpsBesides`), what one choice can cost
   (`IsBudget`), what is paid into an account (`OpenHier.restTime`, `HierProposal.filling`) and the
   accounts of several robots (`Team.share`, `.Thrifty`, `.Covered`, `.payEach`, `.spendEach`), what
@@ -2057,4 +2150,6 @@ different models. The same on a continuum of states.
   `.personLoss`, `HierProposal.realPrevent`, `.orderLoss`, `.lotCost`), what can come out of a
   lottery (`OpenHier.dearest`, `.beyond`), the complete rule (`OpenHier.Plans`,
   `HierProposal.realWish`, `.PlansAhead`, `OpenHier.Foresees`), and the same for several robots
-  (`Constrained.lotCharge`, `Team.Affords`, `.Plans`, `.ownWish`, `.PlansAhead`, `.lotBy`).
+  (`Constrained.lotCharge`, `Team.Affords`, `.Plans`, `.ownWish`, `.PlansAhead`, `.lotBy`), and what
+  an action is compared with (`OpenHier.change`, `Tally.costs`, `.savings`, `OpenHier.own`,
+  `.ownGap`, `HierProposal.refPlan`, `.capPlan`, `.harmPlan`).

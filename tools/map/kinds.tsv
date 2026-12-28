@@ -867,6 +867,7 @@ Trial/Rules/HierBirthsLevel	version		long-term power for what the robot will rea
 Trial/Rules/HierBirthsReal	version		long-term power for what the robot will really do, with births and any weights that are not negative
 Trial/Rules/HierBudget	version		the bounds of HierPlay and HierWorstRule with this least number, and no smaller one works for whole plays
 Trial/Rules/HierDamage	version		in rounds: DamageSeveral and DamageRule
+Trial/Rules/HierDoing	version		doing and allowing: what a limit charges for if it compares with a default plan or with the least harm; savings and refunds
 Trial/Rules/HierExample	needed		a variant of the note's rule has exactly three solutions here; also: the hypotheses can be met
 Trial/Rules/HierForesight	version		a robot that pays for the action that comes out: with hard limits exactly one behaviour fits its own forecast
 Trial/Rules/HierGroups	version		in rounds: OverseersGroup; "one at a time" is on the hierarchy only
@@ -876,6 +877,7 @@ Trial/Rules/HierMemory	tools		a robot with a memory, and what an account in this
 Trial/Rules/HierOneBest	verdicts		when a robot with allowances has exactly one best lottery: always if what it can afford is convex, and not in general for `ζ > 1`
 Trial/Rules/HierOwed	version		what a robot with an account for each person owes to a person from the birth on, and what a deadly risk costs
 Trial/Rules/HierPlan	version		limits that are measured from a default plan: its action breaks none of them
+Trial/Rules/HierPlanOwn	version		the action of a default plan as the reference, given the robot's own behaviour later on
 Trial/Rules/HierPlanRule	version		the three limits of the rule with allowances and a default plan: no condition on the situations
 Trial/Rules/HierPlayExample	example		the hypotheses of `HierProposal.play_all` can be met
 Trial/Rules/HierPlus	version		in rounds: ProposalPlus and Overseers
@@ -1020,6 +1022,7 @@ Trial/Rules/SeveralOrderForm	version		also: none of the three axioms follows fro
 Trial/Rules/SeveralPlay	version		what the rule with several constraints guarantees over a play
 Trial/Rules/SeveralPriority	needed		strict priority, continuity and an effect of the second constraint exclude each other
 Trial/Rules/SeveralRepeat	needed		the condition in SeveralPlay for protection for ever cannot simply be dropped
+Trial/Rules/SideEffects	example		a vase on a belt (offsetting), and a ladder on which an account promises nothing
 Trial/Rules/Solo	tools		used by DamageExample
 Trial/Rules/TeamExamples	example		a door, two of three, a ramp, a corridor: where each way to count the contribution to harm fails
 Trial/Rules/TeamExcuse	verdicts		harm that no single robot can change excuses every robot, if each contribution is counted by a right forecast of the others
