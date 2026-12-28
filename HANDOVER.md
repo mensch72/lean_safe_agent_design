@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 19:58 UTC)
+## Resume here (28 December 2026, 20:02 UTC)
 
 - **State.** `main` is at merge batch 142 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,10 +16,14 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the generated files for batch 142 (browser of the library, map). Lean, registers and
-  notes are at batch 142; the paper draft (private) is at batch 141.
-- **Next, in this order.** (1) The paper draft (private, Section 14) for batch 142. (2) Open points
-  of the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
+- **Running**: nothing. Everything is at batch 142: Lean, registers, notes, generated files, the
+  paper draft (private, Section 14) and the short document on the rule within limits (private
+  `drafts/assist-rule/`). Batch 143 (the last open points on population axioms, and births under the
+  rule that assists within limits) is being written.
+- **Next, in this order.** (1) Batch 143: `notes/population-axioms.md` Section 8 (slight
+  differences; a sentence that picks one behaviour for the actualist view; births to come in whole
+  plays with chance), and what limits for each person say about births. (2) Open points of the
+  notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
   `notes/proposed-rule.md` Section 10, `notes/population-axioms.md` Section 8; further marks "by
   hand" in Lean headers and in the notes on power (`notes/power-axiomatics.md`,
   `notes/phase-b-*.md`); perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln 2`,
