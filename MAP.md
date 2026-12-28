@@ -3,18 +3,18 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 673 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 1095 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 1098 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 56 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 353: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 354: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 102: compares two metrics, two layers, or a notion of this project with one from the literature
   * **verdicts**, 189: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 123: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
-  * **example**, 129: worked numbers, or a test that a definition can be computed
+  * **example**, 131: worked numbers, or a test that a definition can be computed
   * **tools**, 197: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
@@ -24,7 +24,7 @@ The modules stand under 56 topics. The mark in front of a module:
 |---|---|---|---|---|
 | **The metric of the published note** | | | | |
 | [One model out of a hierarchy, and its count](#one-model-out-of-a-hierarchy-and-its-count) | How is the metric computed from a hierarchy of models that refine each other? |  | 16 | 51 |
-| [An example with three levels: two robots at a kerb ramp](#an-example-with-three-levels-two-robots-at-a-kerb-ramp) | What does a hierarchy of models show that one model does not? |  |  | 9 |
+| [An example with three levels: two robots at a kerb ramp](#an-example-with-three-levels-two-robots-at-a-kerb-ramp) | What does a hierarchy of models show that one model does not? |  |  | 11 |
 | [Axioms on the count of one person](#axioms-on-the-count-of-one-person) | Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints? |  | 15 | 33 |
 | [Axioms on the power of all and on long-term power](#axioms-on-the-power-of-all-and-on-long-term-power) | Which axioms force the aggregate over people with their numbers, and the discounted sum over time? |  | 14 | 27 |
 | [One list of axioms for the whole metric](#one-list-of-axioms-for-the-whole-metric) | Do the axioms leave exactly the metric of the note, with exactly one choice of its six numbers? | 1 | 6 | 8 |
@@ -55,7 +55,7 @@ The modules stand under 56 topics. The mark in front of a module:
 | [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 64 |
 | [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 31 |
 | [Aspirations instead of maximisation](#aspirations-instead-of-maximisation) | Can a robot meet an aspiration, a set of acceptable values, without maximising anything? | 2 | 7 | 11 |
-| [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 10 | 29 |
+| [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 10 | 30 |
 | **The axioms of the EMPO paper** | | | | |
 | [The objects that the axioms speak of](#the-objects-that-the-axioms-speak-of) | Which data does a metric read, and on which domain? |  | 2 | 7 |
 | [What holds, what fails, what repairs it](#what-holds-what-fails-what-repairs-it) | Do the paper's axioms leave its metrics, level by level? | 5 | 264 | 40 |
@@ -188,12 +188,15 @@ What does a hierarchy of models show that one model does not?
 * [`Ramp.Street.now_several`](Trial/Power/RampLimits.lean#L1428): If the limit is strong, at least three behaviours obey the rule with right forecasts: one in which both robots do the same, one in which Ada's robot waits on the ramp more often than Ben's, and one in which Ben's does.
 * [`Ramp.Street.corner_waits`](Trial/Power/RampLimits.lean#L1704): The numbers for Ada 12 m from the ramp, if a parcel is worth `W = log 4`, so that without a limit each robot waits on the ramp with the probability 4/5, and the limit has the strength `b = 4 log 4`: still 4/5 if only what nobody could prevent any more is charged; 1/2 with right forecasts; 4/5 and ….
 * [`Ramp.Street.corner_accounts`](Trial/Power/RampYear.lean#L786): The street corner over many mornings, with accounts: a parcel is worth `log 4` today, and each robot has an allowance of `1/5` and a price of `4/5 * log 4` divided by what is left.
-* [`Ramp.Street.turns_better`](Trial/Power/RampTurns.lean#L534): Taking turns is better than any fixed arrangement: for two or more mornings it leaves less lack of long-term power.
-* **Read first**: `RampModel` (the story and the models), `RampCount` (closed forms), `RampOrder` (which joint action is best), `RampRobots` (robots that decide each for itself), `RampNumbers` (one corner in numbers), `RampTeam` (the two robots as a team, each with its own rule), `RampLimits` (what limits make them do), `RampYear` (many mornings, with accounts), `RampTurns` (whose turn it is).
+* [`Ramp.Street.turns_better`](Trial/Power/RampTurns.lean#L538): Taking turns is better than any fixed arrangement: for two or more mornings it leaves less lack of long-term power.
+* [`Ramp.Street.best_iff_turns`](Trial/Power/RampTurnsLevel.lean#L1309): An arrangement is best on every morning if and only if the robots take turns.
+* [`Ramp.Street.corner_careless`](Trial/Power/RampAhead.lean#L444): At the corner of the example, with six or more mornings to come, each of the four joint actions has a chance between 0.24 and 0.26, also the one that blocks the ramp.
+* **Read first**: `RampModel` (the story and the models), `RampCount` (closed forms), `RampOrder` (which joint action is best), `RampRobots` (robots that decide each for itself), `RampNumbers` (one corner in numbers), `RampTeam` (the two robots as a team, each with its own rule), `RampLimits` (what limits make them do), `RampYear` (many mornings, with accounts), `RampTurns` (whose turn it is), `RampTurnsLevel` (the same for the whole metric), `RampAhead` (how strongly the soft rule prefers it).
 * Notes: [`example-ramp`](notes/example-ramp.md).
 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
+| example | [`Power/RampAhead`](Trial/Power/RampAhead.lean) | The ramp with many mornings to come: the soft choice becomes careless (with many mornings to come the soft choice at the ramp becomes a random one) |
 | example | [`Power/RampCount`](Trial/Power/RampCount.lean) | The two robots at the ramp: the counts and the powerlessness at every situation (closed forms for the example with three levels (RampModel)) |
 | example | [`Power/RampLimits`](Trial/Power/RampLimits.lean) | The two robots at the kerb ramp, with limits: what each reading makes them do (the two robots with limits: what each way to count the contribution to harm makes them do) |
 | example | [`Power/RampModel`](Trial/Power/RampModel.lean) | An example with three levels: two robots at a kerb ramp (two persons, two robots, three levels, the finest one continuous (note example-ramp)) |
@@ -202,6 +205,7 @@ What does a hierarchy of models show that one model does not?
 | example | [`Power/RampRobots`](Trial/Power/RampRobots.lean) | The two robots at the ramp: deciding together or each for itself (two robots that decide each for itself, and their forecasts of each other) |
 | example | [`Power/RampTeam`](Trial/Power/RampTeam.lean) | The two robots at the kerb ramp as a team, each with its own rule (the two robots as a team, each with the rule that assists within limits) |
 | example | [`Power/RampTurns`](Trial/Power/RampTurns.lean) | Turns at the ramp: the metric when people look ahead over several mornings (looking ahead over several mornings: the metric asks the two robots to take turns) |
+| example | [`Power/RampTurnsLevel`](Trial/Power/RampTurnsLevel.lean) | Turns at the ramp, for the whole metric (the same for the whole metric: an arrangement is best on every morning exactly if the robots take turns) |
 | example | [`Power/RampYear`](Trial/Power/RampYear.lean) | A year of mornings at the ramp (a year of mornings: constant strengths add up, accounts that are carried over do not) |
 
 ### Axioms on the count of one person
@@ -1649,6 +1653,7 @@ Which axioms force the power law or the exponential rule, and which policy does 
 | version | [`Power/CertEquivLimits`](Trial/Power/CertEquivLimits.lean) | Certainty equivalents, if a better law need not have a higher one (certainty equivalents if a better law need not have a higher one: the least and the greatest value join) |
 | version | [`Power/CertEquivOrder`](Trial/Power/CertEquivOrder.lean) | The family of certainty equivalents is ordered by `λ` (the certainty equivalents fall with their parameter; no step from the next to the present long-term power for other exponents) |
 | version | [`Power/CertEquivRule`](Trial/Power/CertEquivRule.lean) | Decision rules that read laws of `L` through a certainty equivalent |
+| version | [`Power/DecisionAhead`](Trial/Power/DecisionAhead.lean) | A soft choice when most of the cost lies ahead in any case (the power law when most of the cost lies ahead in any case, and a rule in units of the present lack) |
 | version | [`Power/DecisionFormsClosed`](Trial/Power/DecisionFormsClosed.lean) | Decision rules that may give an action the probability 0 (the characterisations of DecisionFormsCost without positive probabilities) |
 | version | [`Power/DecisionNamesForms`](Trial/Power/DecisionNamesForms.lean) | The forms of a rule of choice, without the axiom on names (the characterisations of decision rules without the axiom on names, which follows) |
 | version | [`Power/PolicyModelBinding`](Trial/Power/PolicyModelBinding.lean) | Binding later choices gains nothing (if power is evaluated under models that read capability only) |
