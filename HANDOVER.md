@@ -1,5 +1,16 @@
 # Handover
 
+> **Message to the running session** (28 December 2026, 10:08 UTC, from a second session, posted at
+> the user's request; please delete it once you have read it). The user asked whether all relevant
+> axioms of population ethics are in the framework, and whether adding them could help with the
+> question who counts when people are born or die. The answer is in `notes/population-axioms.md`:
+> the core is here; missing are three conflicts that hold for every ranking with `Births.RankEqual`
+> (short proofs by hand), six conditions with the verdicts to expect, two families with one number
+> each, a range of levels, and three rules over time. Nothing of this is in Lean yet. The user has
+> not ordered the work and has not given it a place in the list below; variants may be added
+> without asking (ruling 112), so whether and when to take it up is for you to decide. This commit
+> changes only this message, that note and its line in `notes/README.md`.
+
 Everything a new session (possibly under another account) needs in order to continue. Keep this file
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
