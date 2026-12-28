@@ -3,19 +3,19 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 673 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 994 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 1002 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 56 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 311: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
-  * **link**, 93: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 172: which axioms a given metric or rule meets, without a characterisation
+  * **version**, 312: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **link**, 97: compares two metrics, two layers, or a notion of this project with one from the literature
+  * **verdicts**, 173: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 120: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
-  * **example**, 116: worked numbers, or a test that a definition can be computed
-  * **tools**, 180: lemmas and constructions that other files use
+  * **example**, 117: worked numbers, or a test that a definition can be computed
+  * **tools**, 181: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
 
 ## Topics
@@ -23,7 +23,7 @@ The modules stand under 56 topics. The mark in front of a module:
 | topic | question | main theorems | library | trial |
 |---|---|---|---|---|
 | **The metric of the published note** | | | | |
-| [One model out of a hierarchy, and its count](#one-model-out-of-a-hierarchy-and-its-count) | How is the metric computed from a hierarchy of models that refine each other? |  | 16 | 31 |
+| [One model out of a hierarchy, and its count](#one-model-out-of-a-hierarchy-and-its-count) | How is the metric computed from a hierarchy of models that refine each other? |  | 16 | 39 |
 | [An example with three levels: two robots at a kerb ramp](#an-example-with-three-levels-two-robots-at-a-kerb-ramp) | What does a hierarchy of models show that one model does not? |  |  | 5 |
 | [Axioms on the count of one person](#axioms-on-the-count-of-one-person) | Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints? |  | 15 | 33 |
 | [Axioms on the power of all and on long-term power](#axioms-on-the-power-of-all-and-on-long-term-power) | Which axioms force the aggregate over people with their numbers, and the discounted sum over time? |  | 14 | 27 |
@@ -126,7 +126,12 @@ How is the metric computed from a hierarchy of models that refine each other?
 | version | [`Power/CompoundEvents`](Trial/Power/CompoundEvents.lean) | The count in which only events of some models count (only events of the coarsest model count; then a consistent refinement changes nothing) |
 | version | [`Power/CompoundGeneric`](Trial/Power/CompoundGeneric.lean) | If a random split of waypoints must not change the count, the unit of volume is fixed (another axiom: a random split of waypoints must not change the expected count) |
 | version | [`Power/RefineTimeMetric`](Trial/Power/RefineTimeMetric.lean) | A metric in continuous time, and the metric when events are recorded (a metric in continuous time: stays count their length, and long-term power follows the power through them) |
+| version | [`Power/WideModel`](Trial/Power/WideModel.lean) | The metric for a model whose states fill a continuum (the metric for a model whose states fill a continuum: integrals over the next state) |
 | link | [`Power/CompoundSplitAct`](Trial/Power/CompoundSplitAct.lean) | The split at a hand-over from the axiom on splitting an action (derives the neutrality of hand-overs from the axiom on splitting an action) |
+| link | [`Power/OneModel`](Trial/Power/OneModel.lean) | Every hierarchy is one model (every hierarchy is one model with the same metric; so its count is a sum over trajectory goals) |
+| link | [`Power/WideGrid`](Trial/Power/WideGrid.lean) | The model on a grid (the finite model that a grid of cells gives, and its metric written with integrals) |
+| link | [`Power/WideGridLimit`](Trial/Power/WideGridLimit.lean) | On ever finer grids the power of people tends to that of the continuum (on ever finer grids the counts and powers of people tend to those of the continuum) |
+| link | [`Power/WideGridLow`](Trial/Power/WideGridLow.lean) | On ever finer grids long-term power and the robot's rule tend to those of the continuum (the same for long-term power, the values of actions and the soft rule) |
 | verdicts | [`Power/CompoundCut`](Trial/Power/CompoundCut.lean) | The count of a model depends on the rest of the hierarchy only through its exit values |
 | verdicts | [`Power/CompoundVerdicts`](Trial/Power/CompoundVerdicts.lean) | A consistent refinement never lowers the count; when it leaves the count unchanged |
 | verdicts | [`Power/EventSpreadRandom`](Trial/Power/EventSpreadRandom.lean) | Independent events at evenly spread times are evenly spread in the limit (independent events at random times are evenly spread in the limit, for almost every draw) |
@@ -138,6 +143,7 @@ How is the metric computed from a hierarchy of models that refine each other?
 | verdicts | [`Power/RefineTimeDense`](Trial/Power/RefineTimeDense.lean) | Ever denser records: power and long-term power tend to those in continuous time (power and long-term power for ever denser records of events tend to those in continuous time) |
 | verdicts | [`Power/RefineTimeHeld`](Trial/Power/RefineTimeHeld.lean) | Holding the power over a stay: how far the long-term power can be off (how far the long-term power is off if the power at the beginning of a stay is held for the whole stay) |
 | verdicts | [`Power/RefineTimeLow`](Trial/Power/RefineTimeLow.lean) | Long-term power when events are recorded during the stays (the count of powerlessness when a finer model records events during the stays) |
+| verdicts | [`Power/RefineTimeManyEvents`](Trial/Power/RefineTimeManyEvents.lean) | Many missing events: the way to continuous time (with many missing events the formula with a rate is near to the metric in continuous time: how near) |
 | verdicts | [`Power/RefineTimeMean`](Trial/Power/RefineTimeMean.lean) | Long-term power if events come at random at a finite rate (long-term power if events come at random at a finite rate: the mean over all records lies between the coarse model and the formula with the mean count) |
 | verdicts | [`Power/RefineTimePoisson`](Trial/Power/RefineTimePoisson.lean) | Long-term power if events come as in a Poisson process (long-term power if events come as in a Poisson process: how far the formula with the mean count is above the mean over all records) |
 | verdicts | [`Power/RefineTimeRandom`](Trial/Power/RefineTimeRandom.lean) | Events on the way that nobody has recorded, and of which only a rate is known (events at random times: the mean of the count, and its limit when very many are recorded) |
@@ -148,8 +154,10 @@ How is the metric computed from a hierarchy of models that refine each other?
 | needed | [`Power/CompoundSame`](Trial/Power/CompoundSame.lean) | All actions of one decision must be evaluated on the same hierarchy of models (without this condition two actions with the same consequence can get different values) |
 | example | [`Power/CompoundExamples`](Trial/Power/CompoundExamples.lean) | A coarse move and the model that refines it: three examples (two readings of a waypoint; a finer model can raise and lower long-term power) |
 | example | [`Power/RefineTimeExample`](Trial/Power/RefineTimeExample.lean) | An example in which the assumed rate of unrecorded events decides what is better (a museum: the assumed rate of unrecorded events decides which of two options is better) |
+| example | [`Power/WideSteer`](Trial/Power/WideSteer.lean) | An example with a continuum of states: steering along a closed track (steering along a closed track: only the peak of the density of the error matters) |
 | tools | [`Power/DrawnRec`](Trial/Power/DrawnRec.lean) | Linear recursions with randomly drawn coefficients (linear recursions with random coefficients: limits and means) |
 | tools | [`Power/EventSpread`](Trial/Power/EventSpread.lean) | Many events in a stay, evenly spread in the limit (many events in a stay, evenly spread in the limit: discounted numbers and sums over the parts of the stay) |
+| tools | [`Power/GridTools`](Trial/Power/GridTools.lean) | Integrals as limits of sums over the cells of a grid (sums over the cells of ever finer grids tend to integrals; for the files WideGrid*) |
 | tools | [`Power/LackHarmonic`](Trial/Power/LackHarmonic.lean) | The mean of the lack of power lies between two means of the counts (for exponents at most ζ the mean lack of power is at most the lack of power of the harmonic means of the counts) |
 | tools | [`Power/LackMean`](Trial/Power/LackMean.lean) | The mean of the lack of power, if the counts are random (the mean lack of power for random counts, against the lack of power of the mean counts) |
 | tools | [`Power/PoissonEvents`](Trial/Power/PoissonEvents.lean) | Events that come as in a Poisson process (the mean of one over the number of the events that are still to come, for a Poisson process and for a given number of independent times) |

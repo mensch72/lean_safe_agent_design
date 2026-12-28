@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 05:12 UTC)
+## Resume here (28 December 2026, 05:17 UTC)
 
 - **State.** `main` is at merge batch 126 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -20,9 +20,9 @@ step, is in `HISTORY.md`.
   "Next"). Since 27 December, 20:12 UTC, the session that had made the merge of 19 December goes on,
   on a machine and an account of its own and without agents. It works in one checkout, makes one
   gate per batch there, and pushes to `main` only. The merge batches 1 to 126 are on `main`; the
-  generated files are at batch 124. Files that have not passed the gate yet are kept in the private
-  folder `drafts/merge-tools/b<batch>/`. The paper draft (private folder `drafts/paper-power/`, 138
-  pages) is in step with `main` up to batch 125. The short document on one candidate metric, which
+  generated files are at batch 126. Files that have not passed the gate yet are kept in the private
+  folder `drafts/merge-tools/b<batch>/`. The paper draft (private folder `drafts/paper-power/`, 139
+  pages) is in step with `main` up to batch 126. The short document on one candidate metric, which
   the user asked for in December, is up to date with batch 125 (4 pages, private folder
   `drafts/power-variant/`; the user has the version of batch 124, sent on 28 December, 04:27 UTC).
   The weekly limit of this account stood at 32 % at 05:10 UTC, 28 December, and is reset on 1
@@ -30,11 +30,14 @@ step, is in `HISTORY.md`.
   when reaching 95% of the weekly usage limit.", "before the 95% limit, only stop when you have a
   blocker that only i can resolve and nothing else can be done instead." (ruling 124), and "when a
   5-hour limit lifts, always resume automatically (set a trigger!)" (ruling 125).
-- **Next, in this order.** (1) Batch 126 in the paper; the generated files (they are at batch 124).
-  (2) Batch 127: on a continuum of states there is exactly one behaviour of the robot that follows
-  the soft rule of its own metric, and the behaviours on ever finer grids tend to it
-  (`tendsto_lowStep` is made for this). Then perhaps the bound of batch 124 without its second part
-  `2 ω_H ℓ'/ln 2`, which does not fall with the rate. (3) Open points of the notes:
+- **Next, in this order.** (1) Batch 127: on a continuum of states exactly one behaviour of the
+  robot follows the soft rule of its own metric, and the behaviours that do so on ever finer grids
+  tend to it. Plan: in `WideGrid.lean` weaken `WideModel.Ok` to conditions at each state
+  (`WideModel.Fits`, without a topology); let the chances of the persons depend on what the robot
+  does (`WideOpen`, `.under`); one step for a sequence of models that tends to a model; then
+  `tendstoUniformly_solution` for `V_h` and `V_L` together. (2) Batch 128: how near the metric on a
+  grid is, for densities with a Lipschitz bound. Then perhaps the bound of batch 124 without its
+  second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. (3) Open points of the notes:
   `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md`
   Section 10; further marks "by hand" in Lean headers and in the notes on power
   (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session looks for
