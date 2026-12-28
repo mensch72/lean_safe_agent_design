@@ -915,8 +915,11 @@ Trial/Rules/RoughGrowsLevel	verdicts		for a small exponent of the long-term leve
 Trial/Rules/RoughGrowsRule	example		the metric and the soft rule in this example
 Trial/Rules/RoughGrowsWorld	example		a robot that can help a person or turn away
 Trial/Rules/RoughHier	tools		two hierarchies whose chances are nearly the same: the error of each part of the metric
+Trial/Rules/RoughMissing	verdicts		what wrong volumes, missing waypoints and misplaced chance cost per move and over a whole play
+Trial/Rules/RoughMissingLeast	verdicts		a corridor with two doors in every hall: the bounds for missing waypoints and misplaced chance are the least ones
 Trial/Rules/RoughRule	verdicts		how far off the metric and the robot are if the model is only roughly right
 Trial/Rules/RoughSharp	verdicts		a sharper bound for the errors if the robot follows the soft rule
+Trial/Rules/RoughSteps	verdicts		errors of single steps add up, whatever they come from; the same with the soft rule
 Trial/Rules/RoughTrees	example		two hierarchies whose situations are finite trees, for the least bounds if chances and end values are wrong
 Trial/Rules/SeveralOrder	verdicts		for each axiom the exact condition; the characterisation is in SeveralOrderForm
 Trial/Rules/SeveralOrderForm	version		also: none of the three axioms follows from the others

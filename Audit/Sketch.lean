@@ -857,8 +857,11 @@ import Trial.Rules.RoughGrowsLevel
 import Trial.Rules.RoughGrowsRule
 import Trial.Rules.RoughGrowsWorld
 import Trial.Rules.RoughHier
+import Trial.Rules.RoughMissing
+import Trial.Rules.RoughMissingLeast
 import Trial.Rules.RoughRule
 import Trial.Rules.RoughSharp
+import Trial.Rules.RoughSteps
 import Trial.Rules.RoughTrees
 import Trial.Rules.SeveralOrder
 import Trial.Rules.SeveralOrderForm

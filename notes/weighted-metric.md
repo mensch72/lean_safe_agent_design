@@ -1005,8 +1005,8 @@ off the metric and the behaviour are then. All statements are **[Lean]**
 (`Trial/Power/RoughNumbers.lean`, `RoughShift.lean`; `Trial/Rules/RoughHier.lean`, `RoughRule.lean`,
 `RoughFixed.lean`, `RoughFixedGrows.lean`, `RoughSharp.lean`, `RoughBoth.lean`, `RoughTrees.lean`,
 `RoughBothLeast.lean`, `RoughGrowsFactor.lean`, `RoughGrowsLevel.lean`, `RoughGrowsLeast.lean`,
-`RoughEven.lean`, `RoughEvenGrows.lean`). Models that are cut or discretised are in
-`notes/error-bounds.md`.
+`RoughEven.lean`, `RoughEvenGrows.lean`, `RoughSteps.lean`, `RoughMissing.lean`,
+`RoughMissingLeast.lean`). Models that are cut or discretised are in `notes/error-bounds.md`.
 
 **Two kinds of errors.** Either the chances are wrong by a small factor: two numbers are *right up
 to the factor* `2^ε` if neither is more than `2^ε` times the other (`Upto`). Or some chance is in
@@ -1155,6 +1155,50 @@ and `V` can be as large as one likes. What counts is therefore the misplaced cha
 what can be done afterwards. For metrics without goals the same is proved, and small factors
 separate the metrics there: `notes/goal-free.md`, Section 13.
 
+**Errors of a single move, whatever they come from** (`StepNear`). A model can also have wrong
+volumes, or lack waypoints that people have. One need not study each such case for a whole play.
+Take two hierarchies, one of them the model and the other one the truth. The *one-step formulas*
+give `V` and `V_L` before a move from the values after it. Put the values of the first hierarchy
+into the one-step formulas of the second one. In every situation let the result be right up to `εV`
+bits for each `I_h` and up to `εL` bits for `L`, and let the values at the edge be right up to `ε₀`
+bits. Then with at most `n ≥ 1` moves left
+
+* if the robot does the same in both, every `I_h` and `P` are right up to `ε₀ + n εV` bits, and `L`
+  up to `ε₀ + εV + εL + (n − 1) max(εV, εL)` bits (`steps_fixed`);
+* if it follows the soft rule in each of them, all three are right up to `λ^n (ε₀ + n (εV + εL))`
+  bits, with the same `λ` as above, and so is each of its probabilities (`steps_rule`).
+
+Either of the two can be the model. If the values of the model are put into the right formulas, the
+question in each situation is: if everything went on as the model says after this move, how wrong
+would the model be about this move?
+
+**What a move costs.** Let `δ < 1` be a share, and let `b = log₂ (1/(1 − δ))`. This is 0.15 for a
+tenth and 1 for a half.
+
+| what is wrong | condition in every situation | bits per move for `I_h` and `P` |
+|---|---|---|
+| volumes, or the yardstick | right up to the factor `2^d` | `|1 − ζ| d/ζ` |
+| waypoints are missing, or do not exist | they make up at most the share `δ` of the count | `b/ζ` |
+| chance is misplaced, `ζ ≥ 1` | it alone would give at most the count `δ^ζ V` | `b` |
+| chance is misplaced, `ζ ≤ 1` | it alone would give at most the count `δ V` | `b/ζ` |
+
+The first two rows are `otherWays_fixed`, the other ones `otherChances_fixed`. What the misplaced
+chance alone would give is `∑_y v_y^(1−ζ) |q_y − q'_y|^ζ V(s_y)`: here the chance and what can be
+done afterwards come together. If chance is misplaced in the moves of the robot, this costs `b/η`
+bits of `L` per move, if it alone would give at most the share `δ` of `V_L`. For `ζ ≥ 1` the third
+row rests on Minkowski's inequality: the `ζ`-th root of the count is a norm of the chances.
+
+**Again the least bounds.** For all positive numbers of the metric and every `δ < 1` the bounds
+`n b/ζ` for missing waypoints and `n b/min(ζ, 1)` for misplaced chance are the least ones that
+depend only on these numbers and on `n` (`missingBound_iff`, `misplacedBound_iff`). The example is a
+corridor of `n` halls with two doors in each of them and very much to do at its end, and a model
+that does not know the right doors. In every hall the same share is missing again.
+
+**The direction.** A model that only lacks waypoints shows too little power, for each person and for
+all together, now and in the long run (`lacking_fixed`). For example, let the waypoints that it
+lacks make up at most a tenth of the count in every situation, and let `ζ = 2`. Then with ten moves
+left all levels are too low, by at most 0.76 bits.
+
 ## 8. What is open
 
 * Infinitely many players, and landings with infinitely many values. Durations with any law and
@@ -1175,7 +1219,8 @@ separate the metrics there: `notes/goal-free.md`, Section 13.
   people do, with the least chance outside of the mean; whole plays of three sides or more;
   infinitely many options; plays that need not end.
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,
-  the least bounds if the robot has only a few actions; errors in the volumes, the menus and the
-  waypoints; a bound for misplaced chance over a whole play in terms of what can be done afterwards.
+  the least bounds if the robot has only a few actions; a model in which the robot has other actions
+  than in the world; the least bounds for missing waypoints and misplaced chance if the robot
+  follows the soft rule.
 * The robot's rule is not part of the list (`notes/phase-b-decision-rules.md`,
   `notes/constrained-rules.md`).
