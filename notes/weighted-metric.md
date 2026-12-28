@@ -673,6 +673,44 @@ has the same power (`fate`). For all parameters:
 | the mean of those who live there | more likely exactly if the person has less power than the other one | less likely exactly if so | `fate_mean` |
 | who lives now (C) | less likely, if the person has power | equally likely | `fate_now` |
 
+*Three more views* (batch 136; `HierViews.lean` and `HierActual.lean` in `Trial/Rules/`). Section 6
+of `notes/population-axioms.md` has the asymmetry (births below a power `b` are a loss, others are
+neutral), the necessitarian view (who will live whatever the robot does counts) and the actualist
+view (who will in fact live counts). On a hierarchy of models:
+
+* In the necessitarian view a person counts with the least chance, over all behaviours of the robot,
+  that it lives at some time (`surelyLives`, `surelyLives_least`). So a birth with the chance `c`
+  that does not depend on the robot counts with the weight `c`. As for the asymmetry, exactly one
+  behaviour follows the soft rule (`term_exactly_one`).
+* In the actualist view a person counts with the chance that it will live if the robot behaves as it
+  does. The behaviour then stands on both sides of the rule (`FitsActual`). Some behaviour fits as
+  long as somebody lives whenever the robot decides (`fitsActual_exists`), and there can be several.
+* If the robot gives every action some probability, as a soft rule does, who will live for sure
+  lives whatever the robot does (`lives_eq_one_iff`).
+
+Now let the robot choose once between two courses of events (`choice`). Everybody else has the same
+power in both. The last two columns have two new questions: a person is born in both cases, with
+more or less power; or the choice decides *which* of two persons is born, with different power. For
+all parameters:
+
+| who counts | a death | a birth | one person, born in both cases | either one is born or another one |
+|---|---|---|---|---|
+| everybody (A); who lives there (B) | see above | see above | more power | more power |
+| who lives now (C) | see above | see above | no difference | no difference |
+| the asymmetry | less likely | less likely exactly if the power is below `b`, never more likely | more power, exactly if the smaller one is below `b` | as for one person |
+| necessitarian | less likely | equally likely | more power | no difference |
+| actualist | less likely | more likely | more power | several behaviours fit |
+
+"Less likely" and "more likely" hold if the person has power. "More power" says that the action is
+more likely after which the person who lives has more power. The theorems are `older_fork`,
+`older_either`, `asym_fork`, `asym_either`, `sure_fork`, `sure_either`, `actual_fork` and
+`actual_either`.
+
+The last cell of the table is a case of choices that justify themselves. If the robot is decided
+enough, there is a behaviour that fits in which the one person is born almost surely, and another
+one in which the other person is, also if their powers differ (`actual_either`): the robot cares for
+the person who will probably be born, and so makes this birth more likely.
+
 *A soft rule for a level.* Let the weight of an action read the long-term lack `x` expected after
 it and the number `N` of humans who live now, be positive, and not increase with `x`. The odds of
 two actions stay the same under copies of all humans, and if the same lack is added after both,

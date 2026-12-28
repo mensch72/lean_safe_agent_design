@@ -34,9 +34,10 @@ situations; **`must_iff`** shows that it says this). The rule is (C) with this m
   power `x` or `y`, the rule prefers more power, and (C) sees no difference; if the choice decides
   about the birth, the rule sees no difference either.
 
-*What is left out.* A birth that has the same chance below 1 under every policy does not count here,
-though it does not depend on the robot. The actualist view, on which those count who will in fact
-live, lets the mark depend on the robot's present choice; it is not treated.
+*Elsewhere.* A birth that has the same chance below 1 under every policy does not count here, though
+it does not depend on the robot. `Trial/Rules/HierViews.lean` has the mark in degrees, which covers
+it, and shows on a hierarchy of models what a robot does under both views. The actualist view, on
+which those count who will in fact live, is in `Trial/Rules/HierActual.lean`.
 -/
 
 namespace SafeAgents

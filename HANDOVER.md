@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 14:09 UTC)
+## Resume here (28 December 2026, 14:36 UTC)
 
-- **State.** `main` is at merge batch 135 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 136 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,17 +16,16 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: nothing in Lean. Batch 135 (the limits of a robot whose model is only roughly right)
-  is on `main`, in the generated files, in the paper draft (Section 14.8, claims X161 to X168) and
-  in the short document on the rule within limits, which the user has. Batch 136 is being prepared:
-  what a robot does about births and deaths under the two new rules of `BirthsTimeViews.lean`.
-- **Next, in this order.** (1) Batch 136: what `notes/population-axioms.md`, Section 8 lists as
-  missing, above all what a robot does about births and deaths under the two new rules of
-  `BirthsTimeViews.lean`, as batch 122 has it for the other three. (2) Perhaps the bound of batch
-  124 without its second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. (3) Open points of
-  the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
-  `notes/proposed-rule.md` Section 10; further marks "by hand" in Lean headers and in the notes on
-  power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session
+- **Running**: nothing in Lean. Batch 136 (births and deaths on a hierarchy under three more views
+  on who counts) is on `main`; the generated files and the passage in the paper draft (Section 9.5,
+  claims from X169) follow at once.
+- **Next, in this order.** (1) A read-through of the passages that batches 116 to 136 appended to
+  the paper draft (private `drafts/paper-power/`): one line of argument, no repetitions, the same
+  words for the same things. (2) Perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln
+  2`, which does not fall with the rate. (3) Open points of the notes: `notes/weighted-metric.md`
+  Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10,
+  `notes/population-axioms.md` Section 8; further marks "by hand" in Lean headers and in the notes
+  on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session
   looks for the next useful work itself (ruling 124). After each two or three batches the generated
   files. The private reference page for the user ("What the definitions say", state of batch 88)
   belongs to another account and cannot be reached from here; it needs no change, because no
@@ -67,7 +66,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 135 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 136 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -926,6 +925,21 @@ step, is in `HISTORY.md`.
   comes almost surely, however small the errors and however strong the limits are
   (`own_tables_fail`), with both tables it does not (`common_tables_help`); the term `1 − (1 − δ)^n`
   is attained (`error_attained`).
+- **Merge batch 136 (28 December, GATE-OK at 14:36 UTC): births and deaths on a hierarchy under
+  three more views on who counts.** Two files in `Trial/Rules/`; notes: `notes/weighted-metric.md`,
+  Section 6.1 ("Three more views", with a table), and `notes/population-axioms.md`, Sections 6 and
+  8. `HierViews.lean`: every way to count with a term for each player, which may read the situation
+  of the decision, has exactly one behaviour (`OpenHier.term_exactly_one`); the necessitarian view
+  in degrees (`surelyLives`, the least chance over all behaviours of the robot that a player lives
+  at some time; `surelyLives_least`, `lives_eq_one_iff`); one choice between two courses of events
+  (`choice`): what a robot does about a death, a birth, the power of somebody who is born in any
+  case, and the choice between two persons one of whom is born, under the asymmetry (`asym_fork`,
+  `asym_either`), the necessitarian view (`sure_fork`, `sure_either`) and the older rules
+  (`older_fork`, `older_either`). `HierActual.lean`: the actualist view, where those count who will
+  in fact live; the behaviour stands on both sides of the rule. Some behaviour fits
+  (`fitsActual_exists`, by Brouwer's theorem; the general tool is `StepRule.follows_through`), and
+  there can be several: if either one person will be born or another one, both choices justify
+  themselves (`actual_either`).
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

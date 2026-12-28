@@ -201,13 +201,29 @@ the sum is taken (`Births.SeenKind`). The literature has views that see more, or
     necessitarian rule it is one (`crossing_choice`, an example with one choice).
   * The mark stays until the birth, and as long as nobody's mark changes the present value reads the
     same marks as the later ones (`Must.step`, `necAt_settled`).
-  * There is a second way to define the mark: a birth with the same chance under every policy. It is
-    not in Lean. Who is born may depend on small things (the non-identity problem, Parfit 1984); so
-    what counts as the same player in a model has a say in this rule, and in (C).
+  * The mark also exists in degrees: a human counts with the least chance, over all behaviours of
+    the robot, that it lives at some time (`OpenHier.surelyLives`, `Trial/Rules/HierViews.lean`,
+    **[Lean]**). So a birth with the same chance `c` under every policy counts with the weight `c`.
+  * Who is born may depend on small things (the non-identity problem, Parfit 1984); so what counts
+    as the same player in a model has a say in this rule, and in (C).
 * *Actualist*: those count who will in fact live. This mark depends on the present choice of the
-  robot itself, and the theorem on exactly one behaviour (`Trial/Rules/HierLack.lean`) lets the
-  present lack of power read only what the robot does later. Whether a consistent behaviour exists,
-  and how many there are, is open.
+  robot itself. A behaviour that fits its own consequences exists all the same, as long as somebody
+  lives whenever the robot decides (`OpenHier.fitsActual_exists`, `Trial/Rules/HierActual.lean`,
+  **[Lean]**). It need not be the only one: if the robot decides which of two persons is born, a
+  decided robot can settle on either of them, whatever power they would have (`actual_either`).
+
+*What a robot does under these views* is in a table in Section 6.1 of `notes/weighted-metric.md`
+(batch 136, **[Lean]**), beside (A), (B) and (C): a death, a birth, more or less power for a person
+who is born in any case, and the choice between two persons one of whom will be born. In short:
+
+* The death of somebody with power is more likely than its survival under (B); under (B) with a
+  level if the person has less power than the level; and under the mean over those who live there if
+  it has less than the others. Under all other rules it is less likely.
+* A birth is more likely than no birth under (A) and the actualist view as soon as the person has
+  some power; under (B) with a level, and under the mean, if it has enough. Under the asymmetry, the
+  necessitarian view and (C) it is never the more likely option.
+* Under (C) nothing that happens to the unborn makes a difference. Under the necessitarian view this
+  is so for those whose birth depends on the robot.
 
 ## 7. What this does for the decision who counts
 
@@ -237,10 +253,10 @@ What to keep in mind:
 
 ## 8. What is still missing
 
-* *Over time:* the actualist view; the second way to define the necessitarian mark; lists of axioms
-  that leave exactly the asymmetry, or exactly the necessitarian rule; and what these two rules do
-  to a robot that can bring about a birth or a death on a hierarchy of models (for (A), (B) and (C)
-  see Section 6.1 of `notes/weighted-metric.md`, batch 122).
+* *Over time:* lists of axioms that leave exactly the asymmetry, exactly the necessitarian rule or
+  exactly the actualist view; and for the actualist view a sentence that picks one of several
+  behaviours that fit. The greatest long-term power, which does this for the proposed rule
+  (`own_picked`), needs an answer here to the question whose power it is.
 * *At one moment:* a rule for a robot whose options cannot be compared, for a range of levels; and
   views on which enough humans above some power outrank any number below it.
 * *Both together:* the axioms of this note for one moment are asked there only. No theorem says what

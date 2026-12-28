@@ -788,6 +788,7 @@ import Trial.Rules.EndlessRuleOne
 import Trial.Rules.EndlessRuleSwing
 import Trial.Rules.EndlessRuleThree
 import Trial.Rules.FinestState
+import Trial.Rules.HierActual
 import Trial.Rules.HierAppraisal
 import Trial.Rules.HierBirths
 import Trial.Rules.HierDamage
@@ -803,6 +804,7 @@ import Trial.Rules.HierTeam
 import Trial.Rules.HierTeamArranged
 import Trial.Rules.HierTeamPlay
 import Trial.Rules.HierTeamTurns
+import Trial.Rules.HierViews
 import Trial.Rules.Ledger
 import Trial.Rules.LedgerAhead
 import Trial.Rules.LedgerAheadLimits

@@ -846,6 +846,7 @@ Trial/Rules/EndlessRuleOne	version
 Trial/Rules/EndlessRuleSwing	needed		although exactly one policy is consistent in the example
 Trial/Rules/EndlessRuleThree	needed		the condition `β ≤ η` of EndlessRuleOne cannot be weakened
 Trial/Rules/FinestState	verdicts		only the state of the finest model matters in a proper situation; the soft rule is its own forecast
+Trial/Rules/HierActual	version		the actualist view on who counts when people are born or die: some behaviour of the robot fits, and there can be several
 Trial/Rules/HierAppraisal	version		in rounds: Appraisal, AppraisalHarms, AppraisalVersions and AppraisalRule; the numbers are those of the play in rounds
 Trial/Rules/HierBirths	version		the soft rule for every way to count persons who are born or die, and what it does to a robot that can bring about a death
 Trial/Rules/HierDamage	version		in rounds: DamageSeveral and DamageRule
@@ -861,6 +862,7 @@ Trial/Rules/HierTeam	version		the rule that assists within limits, for several r
 Trial/Rules/HierTeamArranged	version		several robots with an arrangement: all limits hold at once, whatever each robot expects of the others
 Trial/Rules/HierTeamPlay	version		what several robots that assist within limits can lose over a whole play
 Trial/Rules/HierTeamTurns	link		if the robots take turns, the rule for several robots is the rule for one robot; all three ways to count harm agree
+Trial/Rules/HierViews	version		what a robot does about births and deaths under the asymmetry and under the necessitarian view, beside the three older rules
 Trial/Rules/Ledger	version		help for several persons with a record: shares of the mean of the lot in every play, without a lot
 Trial/Rules/LedgerAhead	version		a record over whole plays whose choices change what comes later; Ledger has rows of choices
 Trial/Rules/LedgerAheadLimits	verdicts		when a share of the whole play can be promised: neither condition can be left out
