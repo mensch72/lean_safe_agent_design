@@ -81,6 +81,19 @@ The result is an inequality. -/
 theorem stayLen_nonneg (ρ : ℝ) {d : ℝ} (hd : 0 ≤ d) : 0 ≤ stayLen ρ d :=
   intervalIntegral.integral_nonneg hd fun _ _ => (expFactor_pos _ _).le
 
+/-- A longer stay has the greater discounted length.
+
+* `ρ`: the discount rate
+* `d`, `d'`, `h`: the two lengths (the first two implicit)
+
+The result is an inequality. -/
+theorem stayLen_mono (ρ : ℝ) {d d' : ℝ} (h : d ≤ d') : stayLen ρ d ≤ stayLen ρ d' := by
+  have h1 := stayLen_add ρ d (d' - d)
+  rw [add_sub_cancel] at h1
+  rw [h1]
+  exact le_add_of_nonneg_right
+    (mul_nonneg (expFactor_pos _ _).le (stayLen_nonneg ρ (sub_nonneg.2 h)))
+
 /-- The discounted length of a stay that takes time is positive.
 
 * `ρ`: the rate

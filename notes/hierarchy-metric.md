@@ -155,8 +155,8 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
   has to be assumed, and the refinement is of one kind only: it adds places between which nobody can
   steer.
 * **Detail in time: events that a model does not record** (`RefineTime*.lean`, `StayLength.lean`,
-  batch 117). A finer model can record events during a stay, whose moments nobody can steer. Here no
-  other yardstick helps.
+  `EventSpread*.lean`, batches 117 and 118). A finer model can record events during a stay, whose
+  moments nobody can steer. Here no other yardstick helps.
   * *What records change.* The count of the refined hierarchy is the coarse one with
     `1 + ∑ₖ e^(−ζ ω_H tₖ)` in place of the 1 of the stay, for events at the times `tₖ` after its
     beginning (`Hierarchy.ticks`, `Hierarchy.count_ticks`): each recorded event is one more goal.
@@ -178,6 +178,33 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
     prefers to wait, for every `ζ` and every `p₀` (`Museum.coarse_order`, 7 against 5). With `λ`
     events an hour it is `7 + 5λ/2` against `5 + 3λ`, so the order changes at `λ = 4`
     (`Museum.rate_order`), and dense records prefer the two rooms now (`Museum.dense_order`).
+  * *Long-term power has to follow the power through a stay.* The note gives a whole stay the power
+    at its beginning. If events are recorded, the power changes at each of them: after the `k`-th
+    one `e^(ρtₖ) (V − ∑_{j<k} e^(−ρtⱼ))` lies ahead, for the count `V` at the beginning
+    (`count_ticks_label`), and `V_L` adds up the lack of power part by part (`metricVL_ticks`).
+  * *The limit for the whole metric* (batch 118). For ever denser records, whose events are evenly
+    spread in the limit (`DenseRecords`), the powers `P` and `L` grow like `(1/ζ) log₂ λ` with the
+    rate `λ` of the records, the same for all situations. Less this term they tend to the powers of
+    a metric in continuous time (`tendsto_metricP_dense`, `tendsto_metricL_dense`), and the soft
+    rule tends to the soft rule of that metric (`tendsto_metricPi_dense`). In it the count of time
+    replaces the count, and a stay of the length `ℓ` adds `∫₀^ℓ e^(−ω_r τ) 2^(−η P(τ)) dτ` to `V_L`,
+    where `P(τ)` is the power of the counts `e^(ρτ) (V − ∫₀^τ e^(−ρt) dt)` that lie ahead at the
+    time `τ`. The only condition is that something lies beyond every stay for everybody
+    (`timeCount_pos`). Independent events at random times give such records for almost every draw
+    (`denseRecords_random`).
+  * *Does it matter?* (`RefineTimeHeld.lean`.) Let a stay add `α + λ ∫₀^ℓ e^(−ρt) dt`. Following the
+    power in place of holding it lowers `L` by at most `(1/ζ) log₂ (1/(1 − δ))` bits, if the
+    unrecorded events of a stay are at most the share `δ` of what lies ahead, and raises it by at
+    most `ω_H ℓ'/ln 2` bits, if no stay is longer than `ℓ'` (`rateL_bounds`). With the note's own
+    count (`α = 1`, `λ = 0`) it can only raise `L` (`metricL_bounds`). So for models whose stays are
+    short, beside what lies ahead and beside the time scale of the persons' discount, one can hold
+    the power. Without a discount of the persons and with `λ > 0` holding it always gives too much
+    long-term power (`heldVL_lt`).
+
+  So the formula for a coarse model that allows for missing events has one more parameter, the rate
+  `λ`, which replaces the 1 of a stay by `1 + λ ∫₀^ℓ e^(−ρt) dt`, and reads the power at every
+  moment of a stay (`rateVL`). For `λ = 0` and with the power held it is the note's formula, and for
+  large `λ` it comes near to the metric in continuous time, which needs no `λ` [by hand].
 
 ## 4. Other theorems [Lean]
 
@@ -212,8 +239,9 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
   of the models is in `SafeAgents/Power/CompoundRank.lean` since batch 116:
   `Hierarchy.LevelNumbers.lawful` gives `Lawful` and `FlowLaw` for a hierarchy in which every event
   of a model lowers the number of its state.)
-* The long-term power `L` when events are recorded: the power then changes during a stay, and `L`
-  adds it up along the stay.
+* The long-term power for events at a finite rate `λ`: the mean count at every moment of a stay is
+  known, but the mean of the lack of power is more than the lack of power of the mean count, as the
+  power `−η/ζ` is convex [by hand]. How much more is open.
 * That a soft rule can be its own forecast: `π_r` depends on the situation, the law of a move in a
   model (`moveLaw`) on the state only, so for a model that is entered from two places such a rule
   may not be expressible [by hand].

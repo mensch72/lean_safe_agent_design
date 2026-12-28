@@ -487,6 +487,8 @@ import Trial.Power.Embedding
 import Trial.Power.EmbeddingOcc
 import Trial.Power.EndlessExample
 import Trial.Power.EndlessLow
+import Trial.Power.EventSpread
+import Trial.Power.EventSpreadRandom
 import Trial.Power.I6nI2aNot
 import Trial.Power.IPPointwiseLog
 import Trial.Power.IPPointwiseRound
@@ -543,8 +545,13 @@ import Trial.Power.RefineRandomFactor
 import Trial.Power.RefineRandomMean
 import Trial.Power.RefineRandomMetric
 import Trial.Power.RefineTime
+import Trial.Power.RefineTimeDense
 import Trial.Power.RefineTimeExample
+import Trial.Power.RefineTimeHeld
+import Trial.Power.RefineTimeLow
+import Trial.Power.RefineTimeMetric
 import Trial.Power.RefineTimeRandom
+import Trial.Power.RefineTimeRule
 import Trial.Power.Relabel
 import Trial.Power.RelabelCountW
 import Trial.Power.RelabelLevels

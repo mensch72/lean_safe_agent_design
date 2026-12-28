@@ -379,13 +379,13 @@ label `k` what has been passed is taken away, and what is left is counted from t
 * `Hy`: the coarse hierarchy
 * `n`, `t`: the numbers and the times of the events
 * `ρ`: the rate at which later things count less
-* `u`: the values of the parts of a stay
+* `u`: the values of the parts of a stay, for each situation and each number of an event
 * `S`: the values of the coarse situations
 * the last argument: the situation with labels
 
 The result is a real number. -/
 noncomputable def tickValue (Hy : Hierarchy ℝ ℝ H A Ar ι St) (n : (i : ι) → St i → ℕ)
-    (t : (i : ι) → St i → ℕ → ℝ) (ρ : ℝ) (u : (i : ι) → St i → ℕ → ℝ) (S : Sit ι St → ℝ) :
+    (t : (i : ι) → St i → ℕ → ℝ) (ρ : ℝ) (u : Sit ι St → ℕ → ℝ) (S : Sit ι St → ℝ) :
     (Sit ι fun i => St i × Fin (N + 1)) → ℝ
   | [] => S []
   | iz :: up =>
@@ -393,8 +393,9 @@ noncomputable def tickValue (Hy : Hierarchy ℝ ℝ H A Ar ι St) (n : (i : ι) 
       S (⟨iz.1, iz.2.1⟩ :: forget up)
     else expFactor ρ (-t iz.1 iz.2.1 (min iz.2.2.1 (n iz.1 iz.2.1))) *
       (S (⟨iz.1, iz.2.1⟩ :: forget up) - ∑ k ∈ Finset.range (min iz.2.2.1 (n iz.1 iz.2.1)),
-        expFactor ρ (t iz.1 iz.2.1 k) * u iz.1 iz.2.1 k) +
-      (u iz.1 iz.2.1 iz.2.2.1 - u iz.1 iz.2.1 (min iz.2.2.1 (n iz.1 iz.2.1)))
+        expFactor ρ (t iz.1 iz.2.1 k) * u (⟨iz.1, iz.2.1⟩ :: forget up) k) +
+      (u (⟨iz.1, iz.2.1⟩ :: forget up) iz.2.2.1 -
+        u (⟨iz.1, iz.2.1⟩ :: forget up) (min iz.2.2.1 (n iz.1 iz.2.1)))
 
 /-- At the label 0 it is the value of the coarse situation.
 
@@ -405,13 +406,169 @@ noncomputable def tickValue (Hy : Hierarchy ℝ ℝ H A Ar ι St) (n : (i : ι) 
 
 The result is an equality. -/
 theorem tickValue_zero (Hy : Hierarchy ℝ ℝ H A Ar ι St) (ht : ∀ i x, t i x 0 = 0) (ρ : ℝ)
-    (u : (i : ι) → St i → ℕ → ℝ) (S : Sit ι St → ℝ) (i : ι) (x : St i)
+    (u : Sit ι St → ℕ → ℝ) (S : Sit ι St → ℝ) (i : ι) (x : St i)
     (up : Sit ι fun i => St i × Fin (N + 1)) :
     Hy.tickValue n t ρ u S (⟨i, (x, 0)⟩ :: up) = S (⟨i, x⟩ :: forget up) := by
   show (if _ then _ else _) = _
   split_ifs
   · rfl
   · simp [ht, expFactor_zero]
+
+/-- At a label up to the last event, in a state that one can stay in.
+
+* `H`, `A`, `Ar`, `ι`, `St`, `N`, `n`, `t`: as in `tickValue` (implicit)
+* `Hy`, `ρ`, `u`, `S`: as in `tickValue`
+* `i`, `x`, `k`, `up`: the situation (implicit)
+* `hh`, `hx`: it is settled, and the state is not terminal
+* `hk`: the label is a number of an event of the state
+
+The result is an equality. -/
+theorem tickValue_stay (Hy : Hierarchy ℝ ℝ H A Ar ι St) (ρ : ℝ) (u : Sit ι St → ℕ → ℝ)
+    (S : Sit ι St → ℝ) {i : ι} {x : St i} {k : Fin (N + 1)}
+    {up : Sit ι fun i => St i × Fin (N + 1)} (hh : Hy.hand (⟨i, x⟩ :: forget up) = none)
+    (hx : (Hy.model i).terminal x = false) (hk : k.1 ≤ n i x) :
+    Hy.tickValue n t ρ u S (⟨i, (x, k)⟩ :: up) = expFactor ρ (-t i x k.1) *
+      (S (⟨i, x⟩ :: forget up) -
+        ∑ j ∈ Finset.range k.1, expFactor ρ (t i x j) * u (⟨i, x⟩ :: forget up) j) := by
+  refine (ite_eq_right (by rw [hh, hx]; simp)).trans ?_
+  simp only [min_eq_left hk, sub_self, add_zero]
+
+/-- **How to solve an equation on the refined hierarchy.** Let `R s f` be the right side of a linear
+equation at the situation `s`, for the values `f`. If a hand-over takes the mean, the edge has given
+values, the step to the next event adds `u` and discounts by its length, and the last step adds `u`
+and has the discount of the coarse move without the time passed, then `tickValue` solves it.
+
+* `H`, `A`, `Ar`, `ι`, `St`, `Hy`, `N`, `p₀`, `n`, `t`: the refined hierarchy (implicit)
+* `hn`: `N` is a bound on the numbers of events
+* `ht`: the times begin at 0
+* `ρ`: the rate
+* `u`: the values of the parts of the stays
+* `S`: the values of the coarse situations
+* `R`: the right side of the equation
+* `h1`, `h1'`: a hand-over takes the mean, in the refined and in the coarse hierarchy
+* `h2`: the edge
+* `h3`: the steps to the next event
+* `h4`: the last step
+* `s`: a situation with labels
+
+The result is the equation. -/
+theorem tickValue_solves (hn : ∀ i x, n i x ≤ N) (ht : ∀ i x, t i x 0 = 0) (ρ : ℝ)
+    (u : Sit ι St → ℕ → ℝ) (S : Sit ι St → ℝ)
+    (R : (Sit ι fun i => St i × Fin (N + 1)) → ((Sit ι fun i => St i × Fin (N + 1)) → ℝ) → ℝ)
+    (h1 : ∀ s μ, (Hy.ticks N p₀ n t).hand s = some μ → ∀ f, R s f = Meas.expect μ f)
+    (h1' : ∀ s μ, Hy.hand s = some μ → S s = Meas.expect μ S)
+    (h2 : ∀ s, (Hy.ticks N p₀ n t).hand s = none → (Hy.ticks N p₀ n t).atEdge s = true →
+      ∀ f, R s f = S (forget s))
+    (h3 : ∀ i x (k : Fin (N + 1)) up, (Hy.ticks N p₀ n t).hand (⟨i, (x, k)⟩ :: up) = none →
+      (Hy.model i).terminal x = false → k.1 < n i x → ∀ f, R (⟨i, (x, k)⟩ :: up) f =
+        u (⟨i, x⟩ :: forget up) k.1 + expFactor ρ (t i x (k.1 + 1) - t i x k.1) *
+          f (⟨i, (x, Fin.ofNat (N + 1) (k.1 + 1))⟩ :: up))
+    (h4 : ∀ i x (k : Fin (N + 1)) up, (Hy.ticks N p₀ n t).hand (⟨i, (x, k)⟩ :: up) = none →
+      Hy.hand (⟨i, x⟩ :: forget up) = none → (Hy.model i).terminal x = false → ¬ k.1 < n i x →
+      ∀ f, (∀ y, f (⟨i, (y, 0)⟩ :: up) = S (⟨i, y⟩ :: forget up)) →
+        R (⟨i, (x, k)⟩ :: up) f = u (⟨i, x⟩ :: forget up) k.1 + expFactor ρ (-t i x (n i x)) *
+          (S (⟨i, x⟩ :: forget up) - ∑ j ∈ Finset.range (n i x + 1),
+            expFactor ρ (t i x j) * u (⟨i, x⟩ :: forget up) j))
+    (s : Sit ι fun i => St i × Fin (N + 1)) :
+    Hy.tickValue n t ρ u S s = R s (Hy.tickValue n t ρ u S) := by
+  have h0 := hand_micro (Hy := Hy) (P := fun _ _ _ (_ : Fin (N + 1)) => 0) s
+  rw [← hand_ticks (p₀ := p₀) (n := n) (t := t)] at h0
+  cases hμ : (Hy.ticks N p₀ n t).hand s with
+  | some μ =>
+    rw [hμ] at h0
+    have hc : Hy.hand (forget s) = some (Meas.map forget μ) := h0.symm
+    rw [h1 s μ hμ]
+    have e1 : Hy.tickValue n t ρ u S s = S (forget s) := by
+      cases s with
+      | nil => rfl
+      | cons iz up =>
+        exact ite_eq_left (Or.inl (by
+          show (Hy.hand (forget (iz :: up))).isSome = true
+          rw [hc]; rfl))
+    rw [e1, h1' _ _ hc, Meas.expect_map]
+    refine Meas.expect_congr fun s' hs' => ?_
+    obtain ⟨i, x, up, rfl⟩ := ticks_hand_label hμ hs'
+    rw [tickValue_zero Hy ht]
+    rfl
+  | none =>
+    rw [hμ] at h0
+    have hc : Hy.hand (forget s) = none := h0.symm
+    cases s with
+    | nil => exact (h2 _ hμ rfl _).symm
+    | cons iz up =>
+      obtain ⟨i, x, k⟩ := iz
+      change Hy.hand (⟨i, x⟩ :: forget up) = none at hc
+      cases hterm : (Hy.model i).terminal x with
+      | true => exact (ite_eq_left (Or.inr hterm)).trans (h2 _ hμ hterm _).symm
+      | false =>
+        by_cases hk : k.1 < n i x
+        · rw [h3 i x k up hμ hterm hk, tickValue_stay Hy ρ u S hc hterm hk.le]
+          have hv : (Fin.ofNat (N + 1) (k.1 + 1)).1 = k.1 + 1 :=
+            tick_next_val (by have := hn i x; omega)
+          rw [tickValue_stay Hy ρ u S hc hterm (hv.trans_le (Nat.succ_le_of_lt hk)), hv,
+            Finset.sum_range_succ, ← mul_assoc, ← expFactor_add]
+          have e3 : t i x (k.1 + 1) - t i x k.1 + -t i x (k.1 + 1) = -t i x k.1 := by ring
+          have e4 : expFactor ρ (-t i x k.1) * expFactor ρ (t i x k.1) = 1 := by
+            rw [← expFactor_add, neg_add_cancel, expFactor_zero]
+          rw [e3]
+          linear_combination (u (⟨i, x⟩ :: forget up) k.1) * e4
+        · rw [h4 i x k up hμ hc hterm hk _ fun y => tickValue_zero Hy ht ρ u S i y up,
+            Finset.sum_range_succ]
+          refine (ite_eq_right (by rw [hc, hterm]; simp)).trans ?_
+          simp only [min_eq_right (not_lt.1 hk)]
+          have e4 : expFactor ρ (-t i x (n i x)) * expFactor ρ (t i x (n i x)) = 1 := by
+            rw [← expFactor_add, neg_add_cancel, expFactor_zero]
+          linear_combination (u (⟨i, x⟩ :: forget up) (n i x)) * e4
+
+/-- **The count of a hierarchy that records events on the way, at every event**: what has been
+passed is taken away from the count of the coarse hierarchy with another value for each stay, and
+the rest is counted from the present moment (`tickValue_stay`).
+
+* `H`, `A`, `Ar`, `ι`, `St`, `Hy`, `N`, `p₀`, `n`, `t`: the refined hierarchy (implicit)
+* `hl`, `hs`: the coarse hierarchy is lawful and sound
+* `hn`: `N` is a bound on the numbers of events
+* `hp`: the yardstick is positive
+* `ht`: the times begin at 0
+* `ζ`, `ω`: the exponent and the rate of the persons
+* `u`: the value of the part of a stay that follows the `k`-th event
+* `Vbar`, `h`: the values at the edge, which do not read the labels, and the human
+
+The result is an equality of functions. -/
+theorem stayCount_ticks_eq (hl : Hy.Lawful) (hs : Hy.Sound) (hn : ∀ i x, n i x ≤ N) (hp : 0 < p₀)
+    (ht : ∀ i x, t i x 0 = 0) (ζ ω : ℝ) (u : (i : ι) → St i → ℕ → ℝ) (Vbar : H → Sit ι St → ℝ)
+    (h : H) :
+    (Hy.ticks N p₀ n t).stayCount (termReal ζ) p₀ (expFactor ω)
+        (fun i z => u i z.1 z.2.1) (fun h s => Vbar h (forget s)) h =
+      Hy.tickValue n t (ζ * ω) (fun s k => match s with | [] => 0 | ix :: _ => u ix.1 ix.2 k)
+        (Hy.stayCount (termReal ζ) p₀ (expFactor ω)
+          (fun i x => ∑ k ∈ Finset.range (n i x + 1), expFactor (ζ * ω) (t i x k) * u i x k)
+          Vbar h) := by
+  refine (stayCount_unique (ticks_lawful hl hn p₀ t) _ _ _ _ _ _ _ ?_).symm
+  refine tickValue_solves (p₀ := p₀) hn ht (ζ * ω) _ _ (fun s f => stayConst _ _ _ s +
+    Meas.expect (countKern _ (termReal ζ) p₀ (expFactor ω) h s) f)
+    (fun s μ hμ f => stayConst_add_expect_hand _ _ _ _ _ _ _ _ hμ)
+    (fun s μ hμ => stayCount_hand hl _ _ _ _ _ _ hμ) (fun s hh he f => ?_)
+    (fun i x k up hh hx hk f => ?_) fun i x k up hh hc hx hk f hf => ?_
+  · refine (stayConst_add_expect_edge _ _ _ _ _ _ _ _ hh he).trans ?_
+    have h0 := hand_micro (Hy := Hy) (P := fun _ _ _ (_ : Fin (N + 1)) => 0) s
+    rw [← hand_ticks (p₀ := p₀) (n := n) (t := t), hh] at h0
+    exact (stayCount_edge hl _ _ _ _ _ _ h0.symm (by cases s <;> exact he)).symm
+  · refine (stayConst_add_expect_move _ _ _ _ _ _ _ _ hh hx).trans ?_
+    have hw : ((Hy.ticks N p₀ n t).model i).ways h (x, k) =
+        {(none, (x, Fin.ofNat (N + 1) (k.1 + 1)))} := ite_eq_left hk
+    rw [hw, Finset.sum_singleton, tick_term Hy hp hn ζ ω h i x k hk]
+  · refine (stayConst_add_expect_move _ _ _ _ _ _ _ _ hh hx).trans ?_
+    have hw : ((Hy.ticks N p₀ n t).model i).ways h (x, k) =
+        ((Hy.model i).ways h x).map ⟨fun y => (y.1, (y.2, 0)), fun a b hab => by
+          simp only [Prod.mk.injEq] at hab
+          exact Prod.ext hab.1 hab.2.1⟩ := ite_eq_right hk
+    rw [hw, Finset.sum_map, stayCount_move hl _ _ _ _ _ _ hc hx, add_sub_cancel_left,
+      Finset.mul_sum]
+    congr 1
+    refine Finset.sum_congr rfl fun y _ => ?_
+    show ((Hy.ticks N p₀ n t).model i).wayTerm (termReal ζ) p₀ (expFactor ω) h (x, k)
+      (y.1, (y.2, 0)) * f (⟨i, (y.2, 0)⟩ :: up) = _
+    rw [tick_term_last hs ζ ω h i x k hk y, hf, mul_assoc]
 
 /-- **The count of a hierarchy that records events on the way is the count of the coarse one with
 another value for each stay**: the values of its parts, discounted by the times at which they begin.
@@ -436,112 +593,11 @@ theorem stayCount_ticks (hl : Hy.Lawful) (hs : Hy.Sound) (hn : ∀ i x, n i x �
       Hy.stayCount (termReal ζ) p₀ (expFactor ω)
         (fun i x => ∑ k ∈ Finset.range (n i x + 1), expFactor (ζ * ω) (t i x k) * u i x k)
         Vbar h s := by
-  set U : (i : ι) → St i → ℝ := fun i x =>
-    ∑ k ∈ Finset.range (n i x + 1), expFactor (ζ * ω) (t i x k) * u i x k with hU
-  set S := Hy.stayCount (termReal ζ) p₀ (expFactor ω) U Vbar h with hS
-  have hl' := ticks_lawful hl hn p₀ t
-  have main : Hy.tickValue n t (ζ * ω) u S = (Hy.ticks N p₀ n t).stayCount (termReal ζ) p₀
-      (expFactor ω) (fun i z => u i z.1 z.2.1) (fun h s => Vbar h (forget s)) h := by
-    refine stayCount_unique hl' _ _ _ _ _ _ _ fun s => ?_
-    have h1 := hand_micro (Hy := Hy) (P := fun _ _ _ (_ : Fin (N + 1)) => 0) s
-    rw [← hand_ticks (p₀ := p₀) (n := n) (t := t)] at h1
-    cases hμ : (Hy.ticks N p₀ n t).hand s with
-    | some μ =>
-      rw [hμ] at h1
-      have h2 : Hy.hand (forget s) = some (Meas.map forget μ) := h1.symm
-      rw [stayConst_add_expect_hand _ _ _ _ _ _ _ _ hμ]
-      have e1 : Hy.tickValue n t (ζ * ω) u S s = S (forget s) := by
-        cases s with
-        | nil => rfl
-        | cons iz up =>
-          show (if _ then _ else _) = _
-          exact ite_eq_left (Or.inl (by
-            show (Hy.hand (forget (iz :: up))).isSome = true
-            rw [h2]; rfl))
-      rw [e1, hS, stayCount_hand hl _ _ _ _ _ _ h2, Meas.expect_map]
-      refine Meas.expect_congr fun s' hs' => ?_
-      obtain ⟨i, x, up, rfl⟩ := ticks_hand_label hμ hs'
-      rw [tickValue_zero Hy ht]
-      rfl
-    | none =>
-      rw [hμ] at h1
-      have h2 : Hy.hand (forget s) = none := h1.symm
-      cases s with
-      | nil =>
-        rw [stayConst_add_expect_edge _ _ _ _ _ _ _ _ hμ rfl]
-        exact stayCount_edge hl _ _ _ _ _ _ rfl rfl
-      | cons iz up =>
-        obtain ⟨i, x, k⟩ := iz
-        change Hy.hand (⟨i, x⟩ :: forget up) = none at h2
-        cases hterm : (Hy.model i).terminal x with
-        | true =>
-          rw [stayConst_add_expect_edge _ _ _ _ _ _ _ _ hμ hterm]
-          refine (ite_eq_left (Or.inr hterm)).trans ?_
-          exact stayCount_edge hl _ _ _ _ _ _ h2 hterm
-        | false =>
-          rw [stayConst_add_expect_move _ _ _ _ _ _ _ _ hμ hterm]
-          have hno : ∀ x' : St i, x' = x → ¬ ((Hy.hand (⟨i, x'⟩ :: forget up)).isSome = true ∨
-              (Hy.model i).terminal x' = true) := fun x' hx' => by
-            rw [hx', h2, hterm]
-            simp
-          have eL : Hy.tickValue n t (ζ * ω) u S (⟨i, (x, k)⟩ :: up) =
-              expFactor (ζ * ω) (-t i x (min k.1 (n i x))) * (S (⟨i, x⟩ :: forget up) -
-                ∑ j ∈ Finset.range (min k.1 (n i x)), expFactor (ζ * ω) (t i x j) * u i x j) +
-                (u i x k.1 - u i x (min k.1 (n i x))) := ite_eq_right (hno x rfl)
-          rw [eL]
-          by_cases hk : k.1 < n i x
-          · have hw : ((Hy.ticks N p₀ n t).model i).ways h (x, k) =
-                {(none, (x, Fin.ofNat (N + 1) (k.1 + 1)))} := ite_eq_left hk
-            rw [hw, Finset.sum_singleton, tick_term Hy hp hn ζ ω h i x k hk]
-            have hv : (Fin.ofNat (N + 1) (k.1 + 1)).1 = k.1 + 1 :=
-              tick_next_val (by have := hn i x; omega)
-            have eR : Hy.tickValue n t (ζ * ω) u S
-                (⟨i, (x, Fin.ofNat (N + 1) (k.1 + 1))⟩ :: up) =
-                  expFactor (ζ * ω) (-t i x (k.1 + 1)) * (S (⟨i, x⟩ :: forget up) -
-                    ∑ j ∈ Finset.range (k.1 + 1), expFactor (ζ * ω) (t i x j) * u i x j) := by
-              refine (ite_eq_right (hno x rfl)).trans ?_
-              show expFactor (ζ * ω) (-t i x (min (Fin.ofNat (N + 1) (k.1 + 1)).1 (n i x))) *
-                (_ - ∑ j ∈ Finset.range (min (Fin.ofNat (N + 1) (k.1 + 1)).1 (n i x)), _) +
-                (u i x (Fin.ofNat (N + 1) (k.1 + 1)).1 -
-                  u i x (min (Fin.ofNat (N + 1) (k.1 + 1)).1 (n i x))) = _
-              rw [hv, min_eq_left (Nat.succ_le_of_lt hk), sub_self, add_zero]
-            rw [eR, min_eq_left hk.le, Finset.sum_range_succ, sub_self, add_zero, ← mul_assoc,
-              ← expFactor_add]
-            have e3 : t i x (k.1 + 1) - t i x k.1 + -t i x (k.1 + 1) = -t i x k.1 := by ring
-            have e4 : expFactor (ζ * ω) (-t i x k.1) * expFactor (ζ * ω) (t i x k.1) = 1 := by
-              rw [← expFactor_add, neg_add_cancel, expFactor_zero]
-            rw [e3]
-            linear_combination (u i x k.1) * e4
-          · have hw : ((Hy.ticks N p₀ n t).model i).ways h (x, k) =
-                ((Hy.model i).ways h x).map ⟨fun y => (y.1, (y.2, 0)), fun a b hab => by
-                  simp only [Prod.mk.injEq] at hab
-                  exact Prod.ext hab.1 hab.2.1⟩ := ite_eq_right hk
-            rw [hw, Finset.sum_map]
-            have eS : S (⟨i, x⟩ :: forget up) = U i x + ∑ y ∈ (Hy.model i).ways h x,
-                (Hy.model i).wayTerm (termReal ζ) p₀ (expFactor ω) h x y *
-                  S (⟨i, y.2⟩ :: forget up) := stayCount_move hl _ _ _ _ _ _ h2 hterm
-            have eY : ∀ y ∈ (Hy.model i).ways h x,
-                ((Hy.ticks N p₀ n t).model i).wayTerm (termReal ζ) p₀
-                    (expFactor ω) h (x, k) (y.1, (y.2, 0)) *
-                  Hy.tickValue n t (ζ * ω) u S (⟨i, (y.2, 0)⟩ :: up) =
-                expFactor (ζ * ω) (-t i x (n i x)) * ((Hy.model i).wayTerm (termReal ζ) p₀
-                  (expFactor ω) h x y * S (⟨i, y.2⟩ :: forget up)) :=
-              fun y _ => by
-                rw [tick_term_last hs ζ ω h i x k hk y, tickValue_zero Hy ht, mul_assoc]
-            refine Eq.trans ?_ (congrArg (fun z => u i x k.1 + z)
-              (Finset.sum_congr rfl eY)).symm
-            rw [← Finset.mul_sum, eS, min_eq_right (not_lt.1 hk), hU]
-            simp only
-            rw [Finset.sum_range_succ]
-            have e4 : expFactor (ζ * ω) (-t i x (n i x)) * expFactor (ζ * ω) (t i x (n i x)) =
-                1 := by
-              rw [← expFactor_add, neg_add_cancel, expFactor_zero]
-            linear_combination (u i x (n i x)) * e4
-  rw [← main]
+  rw [stayCount_ticks_eq hl hs hn hp ht]
   cases s with
   | nil => rfl
   | cons ix up =>
-    refine (tickValue_zero Hy ht (ζ * ω) u S ix.1 ix.2 (label (N + 1) up)).trans ?_
+    refine (tickValue_zero Hy ht (ζ * ω) _ _ ix.1 ix.2 (label (N + 1) up)).trans ?_
     rw [forget_label]
 
 /-- **The count of the hierarchy that records events on the way.** Each event at the time `tₖ` of a

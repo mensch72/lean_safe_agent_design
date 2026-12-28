@@ -545,6 +545,8 @@ Trial/Power/Embedding	link
 Trial/Power/EmbeddingOcc	link		over any ordered field; SafeAgents/Power/EmbeddingOcc.lean has the real numbers
 Trial/Power/EndlessExample	example		count and long-term power in closed form; when the count is finite
 Trial/Power/EndlessLow	link		where time runs on, the limit over cut plays is the only bounded solution
+Trial/Power/EventSpread	tools		many events in a stay, evenly spread in the limit: discounted numbers and sums over the parts of the stay
+Trial/Power/EventSpreadRandom	verdicts		independent events at random times are evenly spread in the limit, for almost every draw
 Trial/Power/I6nI2aNot	needed
 Trial/Power/IPPointwiseLog	tools		used by TrajCountPower
 Trial/Power/IPPointwiseRound	version		pointwise, used by no file; `SafeAgents.firstP_ip_nonneg` has it from the capability axioms
@@ -601,8 +603,13 @@ Trial/Power/RefineRandomFactor	verdicts		the factor for that unit, for the symme
 Trial/Power/RefineRandomMean	verdicts		the mean count over the random refinements; one draw for all landings fails
 Trial/Power/RefineRandomMetric	verdicts		the same limit for the powers P and L, the values of the robot's actions and its rule
 Trial/Power/RefineTime	verdicts		the count when a finer model records events during the stays
+Trial/Power/RefineTimeDense	verdicts		power and long-term power for ever denser records of events tend to those in continuous time
 Trial/Power/RefineTimeExample	example		a museum: the assumed rate of unrecorded events decides which of two options is better
+Trial/Power/RefineTimeHeld	verdicts		how far the long-term power is off if the power at the beginning of a stay is held for the whole stay
+Trial/Power/RefineTimeLow	verdicts		the count of powerlessness when a finer model records events during the stays
+Trial/Power/RefineTimeMetric	version		a metric in continuous time: stays count their length, and long-term power follows the power through them
 Trial/Power/RefineTimeRandom	verdicts		events at random times: the mean of the count, and its limit when very many are recorded
+Trial/Power/RefineTimeRule	verdicts		the robot's rule for ever denser records of events tends to the rule in continuous time
 Trial/Power/Relabel	tools		defines the relation; every linear metric is invariant
 Trial/Power/RelabelCountW	version
 Trial/Power/RelabelLevels	verdicts		the forms of the paper meet the axioms of invariance
