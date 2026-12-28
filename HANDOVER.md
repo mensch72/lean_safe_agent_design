@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 20:02 UTC)
+## Resume here (28 December 2026, 20:16 UTC)
 
-- **State.** `main` is at merge batch 142 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 143 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,22 +16,18 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: nothing. Everything is at batch 142: Lean, registers, notes, generated files, the
-  paper draft (private, Section 14) and the short document on the rule within limits (private
-  `drafts/assist-rule/`). Batch 143 (the last open points on population axioms, and births under the
-  rule that assists within limits) is being written.
-- **Next, in this order.** (1) Batch 143: `notes/population-axioms.md` Section 8 (slight
-  differences; a sentence that picks one behaviour for the actualist view; births to come in whole
-  plays with chance), and what limits for each person say about births. (2) Open points of the
-  notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
-  `notes/proposed-rule.md` Section 10, `notes/population-axioms.md` Section 8; further marks "by
-  hand" in Lean headers and in the notes on power (`notes/power-axiomatics.md`,
-  `notes/phase-b-*.md`); perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln 2`,
-  which does not fall with the rate. When this list is done, the session looks for the next useful
-  work itself (ruling 124). After each two or three batches the generated files. The private
-  reference page for the user ("What the definitions say", state of batch 88) belongs to another
-  account and cannot be reached from here; it needs no change, because no definition behind a main
-  theorem has changed since (compared on 27 December).
+- **Running**: nothing runs. Everything is at batch 143, except the paper draft (batch 142); the
+  generated files are being built.
+- **Next, in this order.** (1) the paper draft for batch 143 (Section 9.5 and Section 14.3 on
+  accounts; claims from X225, rows in the index of formal statements), (2) Open points of the notes:
+  `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md`
+  Section 10, `notes/population-axioms.md` Section 8; further marks "by hand" in Lean headers and in
+  the notes on power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`); perhaps the bound of batch
+  124 without its second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. When this list is
+  done, the session looks for the next useful work itself (ruling 124). After each two or three
+  batches the generated files. The private reference page for the user ("What the definitions say",
+  state of batch 88) belongs to another account and cannot be reached from here; it needs no change,
+  because no definition behind a main theorem has changed since (compared on 27 December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -68,7 +64,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 142 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 143 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -1048,6 +1044,18 @@ step, is in `HISTORY.md`.
   power of persons if `ζ ≤ 1`; for `ζ > 1` there can be two (`Doors.two_best`). Still open: when
   exactly one behaviour follows the complete rule of a team; common tables for power and the
   overseer; a continuum.
+- **Merge batch 143 (28 December, GATE-OK at 20:16 UTC): the last open points on population axioms,
+  and births under the rule that assists within limits.** `Trial/Power/BirthsSlight.lean`:
+  Arrhenius's theorem also holds if no elitism and no extreme priority are asked for slight
+  differences only (`arrhenius_slight`). `Trial/Rules/HierActualPick.lean`: among the behaviours
+  that fit the actualist view exactly one is picked by any further standard, with the chances to
+  live as last ties (`actual_picked`). `Trial/Rules/HierBirthParts.lean`: for `η = ξ` the lack of
+  power over a whole play is a sum over persons, births to come included (`long_parts`,
+  `part_waits`). `Trial/Rules/HierOwed.lean`, `HierBirthsReal.lean`: the account of a person is
+  silent before the birth and keeps its promise from the birth on (`personLoss_unborn`,
+  `KeepsLot.person_ge_living`), what a deadly risk costs (`personLoss_death`), and the promise for
+  long-term power with any weights of persons that are not negative (`KeepsLot.births_le`). Notes:
+  `notes/population-axioms.md` Sections 3, 6, 7, 8 and `notes/proposed-rule.md` Section 9.9.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

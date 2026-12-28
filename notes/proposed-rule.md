@@ -1928,6 +1928,16 @@ of the plan is free.
 The price is caution, as in Section 9.7: each robot pays as if the others did the worst that they
 can do.
 
+**Births and deaths** (`Trial/Rules/HierOwed.lean`, `HierBirthsReal.lean`; batch 143). The account
+of a person is silent before the birth: nothing can be taken from somebody who has no waypoint yet
+(`OpenHier.personLoss_unborn`). From the birth on the promise holds as for everybody else, also if
+the robot pays only while the person lives (`OpenHier.KeepsLot.person_ge_living`). A lottery that
+makes each goal of a person less likely by the factor `1 - r`, for example because of a deadly risk
+`r`, costs at least `(1 - (1 - r)^ζ)(1 - 1/V)` (`OpenHier.personLoss_death`). Long-term power keeps
+its promise for every way to count persons by weights that are not negative and depend on the
+situation (`OpenHier.KeepsLot.births_le`). Which way to take is discussed in Section 7 of
+`notes/population-axioms.md`.
+
 **Accounts and rough models** (`Trial/Rules/RoughAccount.lean`; batch 142). Let the world be as in
 Section 9.8: in each step the model of a robot misplaces at most the chance `δ`. Then for a robot
 that pays for its lotteries, and for at most `n` steps, the harm in the world is at most as likely

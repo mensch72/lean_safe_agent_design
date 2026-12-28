@@ -503,6 +503,7 @@ Trial/Power/BirthsSeen	version		metrics that see whether a human lives now and t
 Trial/Power/BirthsSeenAxioms	verdicts		each axiom over time as a condition on the weights
 Trial/Power/BirthsSeenLists	version		the lists for the rules (A), (B) and (C) over time
 Trial/Power/BirthsSigned	version		the lists for the three rules, for losses of any sign
+Trial/Power/BirthsSlight	verdicts		Arrhenius's impossibility theorem if two of the conditions are asked for slight differences only
 Trial/Power/BirthsThreshold	verdicts		views on which enough persons above a threshold outrank any number below it: what they keep and what they give up
 Trial/Power/BirthsTime	version		definitions of the rules of counting and the axioms; first facts on all rules
 Trial/Power/BirthsTimeHier	link		every course of events occurs in a hierarchy, so the counterexamples hold there too
@@ -856,8 +857,11 @@ Trial/Rules/HierAccount	version		the rule that assists within limits with allowa
 Trial/Rules/HierAccountDegree	version		a hard limit on a hierarchy: in every single play the degree of responsibility of the robot is at most its allowance
 Trial/Rules/HierAccountNeeded	needed		an example with a vase: no constant strength of a limit gives a promise for any number of choices
 Trial/Rules/HierActual	version		the actualist view on who counts when people are born or die: some behaviour of the robot fits, and there can be several
+Trial/Rules/HierActualPick	version		the actualist view with a further standard that picks exactly one behaviour
 Trial/Rules/HierAppraisal	version		in rounds: Appraisal, AppraisalHarms, AppraisalVersions and AppraisalRule; the numbers are those of the play in rounds
+Trial/Rules/HierBirthParts	version		with the same exponent for persons and times the lack of power over a whole play is a sum over persons, births to come included
 Trial/Rules/HierBirths	version		the soft rule for every way to count persons who are born or die, and what it does to a robot that can bring about a death
+Trial/Rules/HierBirthsReal	version		long-term power for what the robot will really do, with births and any weights that are not negative
 Trial/Rules/HierBudget	version		the bounds of HierPlay and HierWorstRule with this least number, and no smaller one works for whole plays
 Trial/Rules/HierDamage	version		in rounds: DamageSeveral and DamageRule
 Trial/Rules/HierExample	needed		a variant of the note's rule has exactly three solutions here; also: the hypotheses can be met
@@ -867,6 +871,7 @@ Trial/Rules/HierLack	version		the soft rule on a hierarchy with any present lack
 Trial/Rules/HierLottery	version		a robot that pays for its lotteries and plans what it spends: there is always such a behaviour, and it keeps its accounts
 Trial/Rules/HierMemory	tools		a robot with a memory, and what an account in this memory promises
 Trial/Rules/HierOneBest	verdicts		when a robot with allowances has exactly one best lottery: always if what it can afford is convex, and not in general for `ζ > 1`
+Trial/Rules/HierOwed	version		what a robot with an account for each person owes to a person from the birth on, and what a deadly risk costs
 Trial/Rules/HierPlan	version		limits that are measured from a default plan: its action breaks none of them
 Trial/Rules/HierPlanRule	version		the three limits of the rule with allowances and a default plan: no condition on the situations
 Trial/Rules/HierPlayExample	example		the hypotheses of `HierProposal.play_all` can be met

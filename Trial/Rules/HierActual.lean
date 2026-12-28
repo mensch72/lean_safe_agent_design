@@ -24,6 +24,8 @@ So the actualist view needs a further rule that picks one of several behaviours.
 taken from the present level of the robot's own rule the library has such a rule (`own_picked` in
 `SafeAgents/Rules/HierProposal.lean`): the greatest long-term power. Here it is not clear for whom
 this power should be computed, as the persons who count differ between the behaviours.
+
+A sentence that picks exactly one behaviour that fits: `Trial/Rules/HierActualPick.lean`.
 -/
 
 namespace SafeAgents

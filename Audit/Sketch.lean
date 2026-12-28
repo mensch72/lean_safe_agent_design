@@ -445,6 +445,7 @@ import Trial.Power.BirthsSeen
 import Trial.Power.BirthsSeenAxioms
 import Trial.Power.BirthsSeenLists
 import Trial.Power.BirthsSigned
+import Trial.Power.BirthsSlight
 import Trial.Power.BirthsThreshold
 import Trial.Power.BirthsTime
 import Trial.Power.BirthsTimeHier
@@ -798,8 +799,11 @@ import Trial.Rules.HierAccount
 import Trial.Rules.HierAccountDegree
 import Trial.Rules.HierAccountNeeded
 import Trial.Rules.HierActual
+import Trial.Rules.HierActualPick
 import Trial.Rules.HierAppraisal
+import Trial.Rules.HierBirthParts
 import Trial.Rules.HierBirths
+import Trial.Rules.HierBirthsReal
 import Trial.Rules.HierBudget
 import Trial.Rules.HierDamage
 import Trial.Rules.HierExample
@@ -809,6 +813,7 @@ import Trial.Rules.HierLack
 import Trial.Rules.HierLottery
 import Trial.Rules.HierMemory
 import Trial.Rules.HierOneBest
+import Trial.Rules.HierOwed
 import Trial.Rules.HierPlan
 import Trial.Rules.HierPlanRule
 import Trial.Rules.HierPlayExample

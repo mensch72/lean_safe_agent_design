@@ -96,10 +96,12 @@ group is much to ask. Let a group now be given person by person, and let groups 
 relation "is at least as good as" that is reflexive and transitive. It need not come from a number,
 and it may leave some groups incomparable. Then dominance of equality, no elitism, no extreme
 priority, weak non-sadism and weak quality addition still exclude each other (`arrhenius_every`). So
-neither lexical orders nor incomplete ones are a way out of Arrhenius's theorem. The conditions are
-asked here for all differences of power. Arrhenius asks some of them for slight differences only,
-and assumes that finitely many slight steps lead from each level to each other one; views that deny
-this are discussed by Thomas and by Carlson.
+neither lexical orders nor incomplete ones are a way out of Arrhenius's theorem. Arrhenius asks two
+of the conditions, no elitism and no extreme priority, for slight differences only. This is enough
+here, too (batch 143, `BirthsSlight.lean`, `arrhenius_slight`): call a difference slight if it is at
+most `δ`, for any `δ > 0`. Then finitely many slight steps lead from each power to each other one.
+Arrhenius assumes this for levels of welfare; views that deny it are discussed by Thomas and by
+Carlson.
 
 *Neighbouring powers.* Say that a power `x` outranks a power `x' < x` if some number of persons with
 `x` is at least as good as any larger number of persons with `x'`. If groups can always be compared
@@ -260,7 +262,12 @@ the sum is taken (`Births.SeenKind`). The literature has views that see more, or
   robot itself. A behaviour that fits its own consequences exists all the same, as long as somebody
   lives whenever the robot decides (`OpenHier.fitsActual_exists`, `Trial/Rules/HierActual.lean`,
   **[Lean]**). It need not be the only one: if the robot decides which of two persons is born, a
-  decided robot can settle on either of them, whatever power they would have (`actual_either`).
+  decided robot can settle on either of them, whatever power they would have (`actual_either`). A
+  further sentence can pick one of them: go backwards from the end, compare the choices that fit by
+  any standard, for example by the long-term power in which everybody counts, and break the last
+  ties by the chance that each person will live. Then exactly one behaviour is left (batch 143,
+  `OpenHier.actual_picked`, `.actual_picked_power`, `Trial/Rules/HierActualPick.lean`, **[Lean]**).
+  Which standard to take is a normative question of its own.
 
 *Lists of axioms that leave exactly one view* (batch 141, `BirthsViewLists.lean`,
 `Trial/Rules/HierViewLists.lean`, **[Lean]**). All lists begin alike: among those who live now and
@@ -319,6 +326,25 @@ who is born in any case, and the choice between two persons one of whom will be 
   another way before than after they are born (`ahead_price`). The asymmetry and rule (C) do so.
   Their second price: more power for all who will be born is not always better (`asym_ahead`,
   `now_ahead`).
+* *Births to come in whole plays* (batch 143, `Trial/Rules/HierBirthParts.lean`, **[Lean]**). If
+  persons and times are put together with the same exponent, `η = ξ`, the lack of power over a whole
+  play is a sum over persons, for every behaviour, on every hierarchy of models, with chance
+  (`OpenHier.long_parts`, `.after_parts`). As long as a person does not count, for example before
+  the birth, his or her part is the mean of the later part, discounted by the time until then
+  (`.part_waits`). So a robot compares births to come by their mean discounted parts. For `η ≠ ξ`
+  the parts of persons who live at the same time depend on each other.
+* *The rule that assists within limits* (`notes/proposed-rule.md`, Section 9.9; batch 143,
+  `Trial/Rules/HierOwed.lean`, `HierBirthsReal.lean`, **[Lean]**). A robot can have an account for
+  each person and pay from it for what its lotteries take from this person. Nothing can be taken
+  from somebody who is not born yet (`OpenHier.personLoss_unborn`). So these accounts never speak
+  for or against a birth. From the birth on the person has the same promise as everybody else, at
+  least the share `1 - A` of the number `V` under the default plan
+  (`OpenHier.KeepsLot.person_ge_living`). A lottery that makes each goal of a person less likely by
+  the factor `1 - r`, for example because he or she dies with the chance `r`, costs at least `(1 -
+  (1 - r)^ζ)(1 - 1/V)` (`OpenHier.personLoss_death`). What the robot does about births is left to
+  its limit for long-term power, and there the question who counts comes back. The limit keeps its
+  promise for every way to count persons by weights that are not negative and depend on the
+  situation only (`OpenHier.KeepsLot.births_le`).
 * The axioms show what each answer costs. By conflict 2 every ranking of Section 3 has the repugnant
   or the sadistic conclusion at every level `b > 0`. The axioms do not say which answer is right; a
   recommendation belongs in a paper (ruling 119).
@@ -336,17 +362,16 @@ What to keep in mind:
 
 The first version of this section listed lists of axioms for the views of Section 6, a rule for a
 range of levels, views with a threshold, and a theorem on what the conditions for one moment ask
-over time. Batch 141 has them. Left are:
+over time. Batch 141 has them. Batch 143 has a sentence that picks one of several behaviours that
+fit the actualist view, Arrhenius's theorem for slight differences, births to come in whole plays
+with chance, and births under the rule that assists within limits. Left are:
 
-* *A sentence that picks one of several behaviours that fit the actualist view.* The greatest
-  long-term power, which does this for the proposed rule (`own_picked`), needs an answer here to the
-  question whose power it is.
-* *Slight differences.* In `arrhenius_every` the conditions are asked for all differences of power,
-  and not only for slight ones, as in Arrhenius's paper.
-* *Births to come in general.* The theorems of `BirthsAhead.lean` are on one choice between two
-  groups who would be born, and not on whole plays with chance.
 * *Thresholds over time.* A view with a threshold is not continuous in the powers, and no metric for
   whole plays is built on it here.
+* *Exactly one behaviour for the actualist view without a further standard.* If the robot chooses
+  softly enough, only one behaviour should fit. This is not proved.
+* *Accounts and a critical level over time.* With a level the lack of power in a situation can be
+  negative. The promise for long-term power with births is proved for weights that are not negative.
 
 Variants may be added without asking (ruling 112).
 

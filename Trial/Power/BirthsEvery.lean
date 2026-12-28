@@ -38,6 +38,9 @@ number with the higher one, and these comparisons could be put one after the oth
 A view with a jump can escape Arrhenius's theorem by denying his assumption on slight steps. Here
 powers are real numbers and the conditions are asked for all differences, so this way out is not
 open.
+
+The same if two of the conditions are asked for slight differences only:
+`Trial/Power/BirthsSlight.lean`.
 -/
 
 namespace SafeAgents
