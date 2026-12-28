@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (28 December 2026, 04:03 UTC)
+## Resume here (28 December 2026, 04:22 UTC)
 
-- **State.** `main` is at merge batch 123 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 124 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,30 +16,29 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: batch 124, long-term power if events come as in a Poisson process (see "Next"). Since
-  27 December, 20:12 UTC, the session that had made the merge of 19 December goes on, on a machine
-  and an account of its own and without agents. It works in one checkout, makes one gate per batch
-  there, and pushes to `main` only. The merge batches 1 to 123 are on `main`; the generated files
-  are at batch 122. Files that have not passed the gate yet are kept in the private folder
-  `drafts/merge-tools/b<batch>/`. The paper draft (private folder `drafts/paper-power/`, 137 pages)
-  is in step with `main` up to batch 122. The short document on one candidate metric, which the user
-  asked for in December, is up to date with batch 122 (4 pages, private folder
+- **Running**: the paper and the short document for the batches 123 and 124, then batch 125 (see
+  "Next"). Since 27 December, 20:12 UTC, the session that had made the merge of 19 December goes on,
+  on a machine and an account of its own and without agents. It works in one checkout, makes one
+  gate per batch there, and pushes to `main` only. The merge batches 1 to 124 are on `main`; the
+  generated files are at batch 122. Files that have not passed the gate yet are kept in the private
+  folder `drafts/merge-tools/b<batch>/`. The paper draft (private folder `drafts/paper-power/`, 137
+  pages) is in step with `main` up to batch 122. The short document on one candidate metric, which
+  the user asked for in December, is up to date with batch 122 (4 pages, private folder
   `drafts/power-variant/`; the version of batch 116 was sent to the user on 27 December, 23:51 UTC).
   The weekly limit of this account stood at 27 % at 04:01 UTC, 28 December, and is reset on 1
   January, 10:00 UTC. The user, 27 December: "do it economically! keep pushing regularly, and stop
   when reaching 95% of the weekly usage limit.", "before the 95% limit, only stop when you have a
   blocker that only i can resolve and nothing else can be done instead." (ruling 124), and "when a
   5-hour limit lifts, always resume automatically (set a trigger!)" (ruling 125).
-- **Next, in this order.** (1) Batch 124: the bound of batch 123 for a random number of events (a
-  Poisson process), then the paper and the short document. (2) Open points of the notes:
-  `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18, `notes/proposed-rule.md`
-  Section 10; further marks "by hand" in Lean headers and in the notes on power
-  (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session looks for
-  the next useful work itself (ruling 124). After each two or three batches the generated files
-  (`tools/browser/build.py`, `tools/map/map.py`). The private reference page for the user ("What the
-  definitions say", state of batch 88) belongs to another account and cannot be reached from here;
-  it needs no change, because no definition behind a main theorem has changed since (compared on 27
-  December).
+- **Next, in this order.** (1) The paper and the short document for the batches 123 and 124. (2)
+  Open points of the notes: `notes/weighted-metric.md` Section 8, `notes/goal-free.md` Section 18,
+  `notes/proposed-rule.md` Section 10; further marks "by hand" in Lean headers and in the notes on
+  power (`notes/power-axiomatics.md`, `notes/phase-b-*.md`). When this list is done, the session
+  looks for the next useful work itself (ruling 124). After each two or three batches the generated
+  files (`tools/browser/build.py`, `tools/map/map.py`). The private reference page for the user
+  ("What the definitions say", state of batch 88) belongs to another account and cannot be reached
+  from here; it needs no change, because no definition behind a main theorem has changed since
+  (compared on 27 December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -76,7 +75,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 123 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 124 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -736,6 +735,21 @@ step, is in `HISTORY.md`.
   `rateL_le_mean_rate`). Lemmas were added to `RefineTimeHeld.lean` and `RefineTimeRandom.lean`;
   their statements are as before. In `notes/hierarchy-metric.md`, Section 3. Open: a random number
   of events, as in a Poisson process.
+- **Merge batch 124 (28 December, GATE-OK at 04:21 UTC): long-term power if events come as in a
+  Poisson process** (three files in `Trial/Power/`). `LackHarmonic.lean`: for exponents `ξ, η ≤ ζ`
+  the mean lack of power is at most the lack of power of the harmonic means of the counts, whatever
+  their law is (`mean_lowWeight_le_harmonic`). `PoissonEvents.lean`: for the number `B` of the
+  events that are still to come at a time of a stay the mean of `1/(1 + B)` is at most one over the
+  mean of `B`, for a Poisson process and for a given number of independent times (`ComesRegularly`,
+  `comesRegularly_poisson`, `comesRegularly_fixed`). `RefineTimePoisson.lean`: from this alone, with
+  nothing asked of different stays together, the formula with the mean count is above the mean over
+  all records by at most `(1/ζ) log₂(1 + 1/(λ ℓ₀) + 2/R) + 2 ω_H ℓ'/ln 2` bits, with the count `R`
+  beyond every stay (`rateL_le_mean_regular`), so always by at most `(1/ζ) log₂(3 + 1/(λ ℓ₀))` plus
+  the second part (`rateL_le_mean_always`), and with the share `δ` of the present stay by `(1/ζ)
+  log₂(1 + (1 + δ)/((1 − δ) λ ℓ₀))` plus the second part (`rateL_le_mean_share`).
+  `RefineTimeSpread.lean` now has its general steps for random numbers of events; the statements of
+  batch 123 are as before, but `ae_stayCount_mono`, `le_left_draw` and `rate_le_full` say more. In
+  `notes/hierarchy-metric.md`, Section 3. Open: the same for `ξ > ζ` or `η > ζ`.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

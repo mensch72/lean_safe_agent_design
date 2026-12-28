@@ -19,7 +19,8 @@ in the counts. This file says what is true for every rate.
   coarse count is at least the share `1 − δ` of the mean count, then they differ by at most
   `(1/ζ) log₂(1/(1 − δ)) + ω_H ℓ'/ln 2` bits, for stays up to the length `ℓ'`.
 
-How far the formula is above the mean if many events are missing is in `RefineTimeSpread.lean`.
+How far the formula is above the mean if many events are missing is in `RefineTimeSpread.lean`, and
+for a random number of events, as in a Poisson process, in `RefineTimePoisson.lean`.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -741,6 +742,35 @@ noncomputable def drawLow {Ω : Type*} (Hy : Hierarchy ℝ ℝ H A Ar ι St) (m 
     (ix :: up) (upTo (n ix.1 ix.2 ω) (sortedTimes (n ix.1 ix.2 ω) fun k => τ ix.1 ix.2 k ω) σ)
 
 omit [Fintype H] [Nonempty H] in
+/-- A count with random values of the stays is measurable in the draw.
+
+* `H`, `A`, `Ar`, `ι`, `St`, `Hy`: the hierarchy (implicit)
+* `hl`: it is lawful
+* `term`, `p₀`, `disc`: the weight of a waypoint, the unit of volume and the discount
+* `Ω`, `[MeasurableSpace Ω]`: the space of the draws (implicit)
+* `u`, `hu`: the values of the stays, measurable (the first one implicit)
+* `W`: the counts at the edge
+* `h`: the player
+* `s`: the situation
+
+The result is measurability. -/
+theorem measurable_stayCount (hl : Hy.Lawful) (term : ℝ → ℝ → ℝ) (p₀ : ℝ) (disc : ℝ → ℝ)
+    {u : Ω → (i : ι) → St i → ℝ} (hu : ∀ i x, Measurable fun ω => u ω i x) (W : H → Sit ι St → ℝ)
+    (h : H) (s : Sit ι St) : Measurable fun ω => Hy.stayCount term p₀ disc (u ω) W h s := by
+  obtain ⟨g, hg⟩ := exists_linSolve_eq_expect (V := ℝ)
+    (Hy.countKern_rankDecreasing hl.hand hl.way term p₀ disc h) s
+  unfold stayCount
+  simp only [hg]
+  refine Finset.measurable_sum _ fun s' _ => Measurable.const_mul ?_ _
+  unfold stayConst
+  split_ifs
+  · exact measurable_const
+  · exact measurable_const
+  · rcases s' with _ | ⟨ix, up⟩
+    · exact measurable_const
+    · exact hu _ _
+
+omit [Fintype H] [Nonempty H] in
 /-- The count of a record is measurable in the draw.
 
 * `H`, `A`, `Ar`, `ι`, `St`, `Hy`, `m`: the hierarchy and the parameters (implicit)
@@ -756,19 +786,11 @@ theorem measurable_recordCount (hl : Hy.Lawful) (hn : ∀ i x, Measurable (n i x
     (hτ : ∀ i x k, Measurable (τ i x k)) (W : H → Sit ι St → ℝ) (h : H) (s : Sit ι St) :
     Measurable fun ω => Hy.recordCount m (fun i x => n i x ω)
       (fun i x => sortedTimes (n i x ω) fun k => τ i x k ω) W h s := by
-  obtain ⟨g, hg⟩ := exists_linSolve_eq_expect (V := ℝ)
-    (Hy.countKern_rankDecreasing hl.hand hl.way (termReal m.ζ) m.p₀ (expFactor m.ωH) h) s
-  unfold recordCount stayCount
-  simp only [hg, sum_sortedTimes _ _ (expFactor (m.ζ * m.ωH))]
-  refine Finset.measurable_sum _ fun s' _ => Measurable.const_mul ?_ _
-  unfold stayConst
-  split_ifs
-  · exact measurable_const
-  · exact measurable_const
-  · rcases s' with _ | ⟨ix, up⟩
-    · exact measurable_const
-    · exact measurable_const.add (measurable_sum_events (hn _ _) fun k =>
-        (continuous_expFactor _).measurable.comp (hτ _ _ k))
+  unfold recordCount
+  simp only [sum_sortedTimes _ _ (expFactor (m.ζ * m.ωH))]
+  exact measurable_stayCount hl _ _ _ (fun i x => measurable_const.add
+    (measurable_sum_events (hn i x) fun k =>
+      (continuous_expFactor _).measurable.comp (hτ i x k))) W h s
 
 /-- **The lack of power at a time of a stay is measurable in the draw and the time, and bounded.**
 

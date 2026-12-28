@@ -219,6 +219,17 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
       `θ = max(ξ, η)/ζ` (`rateL_le_mean_rate`; `comesAtRate_of_split` gives such times). The first
       part falls like `1/λ`: for `ζ = ξ = η = 1`, `δ = 0.1` and 1000 events in the shortest stay it
       is 0.004 bits. Without a discount of the persons there is no second part.
+    * *The number of events is random too, as in a Poisson process* (batch 124; `LackHarmonic.lean`,
+      `PoissonEvents.lean`, `RefineTimePoisson.lean`). Let `ξ ≤ ζ` and `η ≤ ζ`. Then the mean lack
+      of power is at most the lack of power of the *harmonic* means of the counts
+      (`mean_lowWeight_le_harmonic`). So it is enough to know how often few events are still to
+      come: for their number `B` at any time of a stay the mean of `1/(1 + B)` is at most one over
+      the mean of `B`. This holds for the Poisson process and for a given number of independent
+      times (`comesRegularly_poisson`, `comesRegularly_fixed`), and nothing is asked of different
+      stays together. The first part of the bound is then
+      `(1/ζ) log₂ (1 + (1 + δ)/((1 − δ) λ ℓ₀))` bits, with the share `δ` from above
+      (`rateL_le_mean_share`): 0.002 bits in the example. Whatever the share is, it is at most
+      `(1/ζ) log₂ (3 + 1/(λ ℓ₀))` bits (`rateL_le_mean_always`).
 
   So the formula for a coarse model that allows for missing events has one more parameter, the rate
   `λ`, which replaces the 1 of a stay by `1 + λ ∫₀^ℓ e^(−ρt) dt`, and reads the power at every
@@ -284,9 +295,9 @@ count only (`CompoundGeneric.lean`). That a model is added is a relation between
 
 * The compound model as one `WayModel`, and the count of a hierarchy as a sum over goals; Lean has
   the first in the form of an equation (`count_split`), the second for one model.
-* Long-term power for events at a finite rate, if the number of the events of a stay is random too,
-  as in a Poisson process: the formula with the mean count is above the mean (`levelL_mean_mem`),
-  but a bound that falls with the rate is proved for given numbers only.
+* Long-term power for events that come as in a Poisson process, if `ξ > ζ` or `η > ζ`: the formula
+  with the mean count is above the mean (`levelL_mean_mem`), but for these exponents a bound that
+  falls with the rate is proved for given numbers of events only.
 
 ## 6. Where another definition is possible
 

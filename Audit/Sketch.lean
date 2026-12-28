@@ -495,6 +495,7 @@ import Trial.Power.EventSpreadRandom
 import Trial.Power.I6nI2aNot
 import Trial.Power.IPPointwiseLog
 import Trial.Power.IPPointwiseRound
+import Trial.Power.LackHarmonic
 import Trial.Power.LackMean
 import Trial.Power.LevelCEnd
 import Trial.Power.LevelCSelection
@@ -505,6 +506,7 @@ import Trial.Power.OperationsProdCounter
 import Trial.Power.P5aExpClaims
 import Trial.Power.PaperResultsCor1
 import Trial.Power.PaperResultsMenuNearest
+import Trial.Power.PoissonEvents
 import Trial.Power.PolicyModelBinding
 import Trial.Power.PolicyModelChange
 import Trial.Power.PolicyModelChangeBinding
@@ -555,6 +557,7 @@ import Trial.Power.RefineTimeHeld
 import Trial.Power.RefineTimeLow
 import Trial.Power.RefineTimeMean
 import Trial.Power.RefineTimeMetric
+import Trial.Power.RefineTimePoisson
 import Trial.Power.RefineTimeRandom
 import Trial.Power.RefineTimeRule
 import Trial.Power.RefineTimeSpread

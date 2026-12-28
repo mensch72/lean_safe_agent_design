@@ -553,6 +553,7 @@ Trial/Power/EventSpreadRandom	verdicts		independent events at random times are e
 Trial/Power/I6nI2aNot	needed
 Trial/Power/IPPointwiseLog	tools		used by TrajCountPower
 Trial/Power/IPPointwiseRound	version		pointwise, used by no file; `SafeAgents.firstP_ip_nonneg` has it from the capability axioms
+Trial/Power/LackHarmonic	tools		for exponents at most ζ the mean lack of power is at most the lack of power of the harmonic means of the counts
 Trial/Power/LackMean	tools		the mean lack of power for random counts, against the lack of power of the mean counts
 Trial/Power/LevelCEnd	version		states the empty claims of LevelCSelection, TickReadings, SemiMarkovReadings anew
 Trial/Power/LevelCSelection	verdicts		its 25 claims on the form hold emptily; LevelCEnd states them anew, steps read at the event's end
@@ -563,6 +564,7 @@ Trial/Power/OperationsProdCounter	needed		the example behind `IsRound.not_prodNe
 Trial/Power/P5aExpClaims	version
 Trial/Power/PaperResultsCor1	version
 Trial/Power/PaperResultsMenuNearest	needed
+Trial/Power/PoissonEvents	tools		the mean of one over the number of the events that are still to come, for a Poisson process and for a given number of independent times
 Trial/Power/PolicyModelBinding	version		if power is evaluated under models that read capability only
 Trial/Power/PolicyModelChange	version		the change is an index of the capability; in PolicyModelSwitch the state shows it
 Trial/Power/PolicyModelChangeBinding	version		the theorem of PolicyModelBinding with a change at a rate per unit of time
@@ -613,6 +615,7 @@ Trial/Power/RefineTimeHeld	verdicts		how far the long-term power is off if the p
 Trial/Power/RefineTimeLow	verdicts		the count of powerlessness when a finer model records events during the stays
 Trial/Power/RefineTimeMean	verdicts		long-term power if events come at random at a finite rate: the mean over all records lies between the coarse model and the formula with the mean count
 Trial/Power/RefineTimeMetric	version		a metric in continuous time: stays count their length, and long-term power follows the power through them
+Trial/Power/RefineTimePoisson	verdicts		long-term power if events come as in a Poisson process: how far the formula with the mean count is above the mean over all records
 Trial/Power/RefineTimeRandom	verdicts		events at random times: the mean of the count, and its limit when very many are recorded
 Trial/Power/RefineTimeRule	verdicts		the robot's rule for ever denser records of events tends to the rule in continuous time
 Trial/Power/RefineTimeSpread	verdicts		for a given number of independent events in every stay the formula is above the mean by a term that falls like one over the rate
