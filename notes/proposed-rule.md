@@ -1832,6 +1832,13 @@ and need not know their accounts, and there is exactly one behaviour of this kin
   arrangement always exists (`Team.exists_sparing`).
 * *Passing on.* Robots may give each other parts of what they have left: the theorems ask only that
   the sum does not grow (`KeepsAccount.fill`, with nothing paid in).
+* *A robot that keeps no limits* (`Trial/Rules/HierTeamBeside.lean`, batch 154). Let some robots
+  keep their accounts, and let the others do whatever they want. The former still add at most the
+  sum of *their* allowances, for any number of choices: the number is worse than under the
+  arrangement by at most this sum, and by `σ` for each choice to come, if the others together can
+  make it worse by at most `σ` with one choice (`Team.beside`). So robots with accounts cannot be
+  drawn along. What the others do no rule for the former can limit. If the former could prevent it,
+  their accounts do not ask them to, since they compare with the arrangement (Section 9.10).
 
 So whoever sets up a fleet divides the harm that the fleet as a whole may risk. If each new robot
 brings the same allowance along, the bound grows with the number of robots; if it does not, every

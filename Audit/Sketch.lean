@@ -845,6 +845,7 @@ import Trial.Rules.HierSurePlays
 import Trial.Rules.HierTeam
 import Trial.Rules.HierTeamAccount
 import Trial.Rules.HierTeamArranged
+import Trial.Rules.HierTeamBeside
 import Trial.Rules.HierTeamDegree
 import Trial.Rules.HierTeamLottery
 import Trial.Rules.HierTeamPlay

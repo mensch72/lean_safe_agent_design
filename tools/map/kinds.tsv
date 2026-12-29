@@ -903,6 +903,7 @@ Trial/Rules/HierSurePlays	version		accounts of lotteries that charge the dearest
 Trial/Rules/HierTeam	version		the rule that assists within limits, for several robots on a hierarchy: some behaviour follows it, and exactly one if they take turns
 Trial/Rules/HierTeamAccount	version		several robots that choose at the same time, each with its own allowances: the sum of the allowances bounds what the team can make worse
 Trial/Rules/HierTeamArranged	version		several robots with an arrangement: all limits hold at once, whatever each robot expects of the others
+Trial/Rules/HierTeamBeside	version		robots that keep accounts beside robots that keep no limits: the former add at most their own allowances
 Trial/Rules/HierTeamDegree	version		several robots with hard limits: in every single play the degree of responsibility of the group is at most the sum of the allowances
 Trial/Rules/HierTeamLottery	version		several robots, each of which pays for its own lotteries as if the others used the worst ones: together they are like one robot with the sum of the accounts
 Trial/Rules/HierTeamPlay	version		what several robots that assist within limits can lose over a whole play

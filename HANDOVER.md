@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (29 December 2026, 00:04 UTC)
+## Resume here (29 December 2026, 00:10 UTC)
 
-- **State.** `main` is at merge batch 153 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 154 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,7 +16,7 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the paper draft (174 pages) is at batch 153, the generated files (browser, MAP) at
+- **Running**: the paper draft (174 pages) is at batch 154, the generated files (browser, MAP) at
   batch 152.
 - **Next, in this order.** (1) Open points of the notes: `notes/weighted-metric.md` Section 8,
   `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10, `notes/population-axioms.md`
@@ -64,7 +64,7 @@ step, is in `HISTORY.md`.
   about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
   machine is stopped during a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 153 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 154 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -1188,6 +1188,14 @@ step, is in `HISTORY.md`.
     actions, and small relative errors change them only a little, all odds are 1
     (`.steady_uniform`).
   * Notes: `proposed-rule.md` Sections 2 and 9.11, `weighted-metric.md` 7.6.
+- **Merge batch 154 (29 December, GATE-OK at 00:10 UTC): robots that keep accounts beside robots
+  that keep no limits.** `Trial/Rules/HierTeamBeside.lean` (new).
+  * What the robots with accounts add to a sum over the play is at most the sum of their own
+    allowances, whatever the others do; the others add at most `σ` for each choice to come, if that
+    is what they can make worse together with one choice (`Team.beside`, `.keeps_beside`).
+  * A general lemma behind it: an account that covers the costs up to `σ` per choice
+    (`OpenHier.KeepsAccount.planned_beside`).
+  * Note: `proposed-rule.md` Section 9.9.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 
