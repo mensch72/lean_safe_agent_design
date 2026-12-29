@@ -2142,6 +2142,8 @@ lies ahead in any case, what happens today changes its logarithm by a small part
   persons add up to at most one, `u_max = 1` will do (`.nowLack_le_one`). So the robot costs people
   in all, on average, at most as much as `A` hours in which nobody can do anything, however long the
   play is. As in Section 9.9, `P` is the power that people have if the robot returns to its plan.
+  If several robots keep such accounts, their hours add up (`Team.Thrifty.hours`,
+  `Trial/Rules/HierTeamHours.lean`, batch 155).
 * *Without an account.* With the constant strength `b` per hour, `V_L` exceeds the value of the plan
   by at most `C·u_max/b` for each choice to come (`.steady_units_le`). So the promise grows with
   the number of choices, as for the other limits.

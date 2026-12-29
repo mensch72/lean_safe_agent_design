@@ -1527,6 +1527,23 @@ the rise of `M` is counted at the robot’s moves, not at hand-overs.)
 * *Definitions:* `Constrained.sumOf`, `Constrained.laterOf` (`SafeAgents/Rules/PlayBounds.lean`);
   `OpenHier.playSum`, `OpenHier.endMean`, `OpenHier.Choices` (`SafeAgents/Rules/HierPlay.lean`).
 
+**The unit of a loss of power.** The limit on long-term power counts the bits by which `L` falls
+below the reference.
+
+* *Could also be meant:* Count the lack of power times the time for which it lasts, in units of the
+  present lack. That is a time: for so long the present lack would have to go on to add up to as
+  much. If much lies ahead in any case, a short loss is next to nothing in bits, but not in hours.
+  The hours need a better model: small errors about later times can mislead the robot.
+* *In Lean:* Both limits exist. `Present.bits_weak` (`Trial/Rules/HierBits.lean`) says how weak the
+  limit in bits is in a long play, `Present.bits_sturdy` (`Trial/Rules/HierErrors.lean`) how little
+  an error of the model matters for it. With the limit in hours some behaviour fits
+  (`OpenHier.limited_hours_picked`), and an account in hours bounds the loss over the whole play
+  (`OpenHier.KeepsAccount.hours_le`, both in `Trial/Rules/HierHours.lean`), also for several robots
+  (`Team.Thrifty.hours`, `Trial/Rules/HierTeamHours.lean`). No rule has the advantages of both units
+  (`Present.steady_uniform`, `Trial/Rules/HierErrors.lean`); `notes/proposed-rule.md`, Section 9.11.
+* *Definitions:* `OpenHier.aheadLack`, `OpenHier.nowLack` (`Trial/Rules/HierPresent.lean`);
+  `OpenHier.timeOver` (`Trial/Rules/HierBits.lean`).
+
 ### Which axioms lead to this form
 
 For a rule with several limits and at least three actions, Lean has proved: six axioms hold exactly

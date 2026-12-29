@@ -905,6 +905,7 @@ Trial/Rules/HierTeamAccount	version		several robots that choose at the same time
 Trial/Rules/HierTeamArranged	version		several robots with an arrangement: all limits hold at once, whatever each robot expects of the others
 Trial/Rules/HierTeamBeside	version		robots that keep accounts beside robots that keep no limits: the former add at most their own allowances
 Trial/Rules/HierTeamDegree	version		several robots with hard limits: in every single play the degree of responsibility of the group is at most the sum of the allowances
+Trial/Rules/HierTeamHours	version		several robots, each with accounts in units of the present lack of power: the hours add up
 Trial/Rules/HierTeamLottery	version		several robots, each of which pays for its own lotteries as if the others used the worst ones: together they are like one robot with the sum of the accounts
 Trial/Rules/HierTeamPlay	version		what several robots that assist within limits can lose over a whole play
 Trial/Rules/HierTeamReal	version		what several robots with accounts promise together about what they will really do, and the complete rule for a team
