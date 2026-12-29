@@ -4,9 +4,9 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (29 December 2026, 00:21 UTC)
+## Resume here (29 December 2026, 09:02 UTC)
 
-- **State.** `main` is at merge batch 155 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 156 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -16,10 +16,11 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: nothing. The week reached 95 % on 29 December, 00:15 UTC, so nothing new was begun
-  after batch 155. Everything is committed and pushed; the paper draft (174 pages) and the generated
-  files (browser, MAP) are at batch 155, the short documents at batch 153 (`drafts/assist-rule/`)
-  and 148 (`drafts/power-variant/`).
+- **Running**: nothing. The week reached 95 % on 29 December, 00:15 UTC. After that only the user's
+  review points of 29 December were fixed (batch 156), and nothing else is begun before the week
+  resets. Everything is committed and pushed; the paper draft (178 pages) is at batch 156, the
+  generated files (browser, MAP) are at batch 155, the short documents at batch 153
+  (`drafts/assist-rule/`) and 148 (`drafts/power-variant/`).
 - **Next, in this order.** (1) Open points of the notes: `notes/weighted-metric.md` Section 8,
   `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10, `notes/population-axioms.md`
   Section 8; the rule in units of the present lack on endless plays, on a continuum and with rough
@@ -72,7 +73,7 @@ step, is in `HISTORY.md`.
   retired after its round, and a fresh one continues from its report. The machine is stopped during
   a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
-  each step has given is in the entries of the merge batches 1 to 155 below. (The entries before
+  each step has given is in the entries of the merge batches 1 to 156 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
 - **Merge batch 76 (26 December, GATE-OK at 13:43 UTC): helping well enough.** A level for the
   present goal of the principal can be promised: numbers for the states that some action hands on
@@ -1211,6 +1212,19 @@ step, is in `HISTORY.md`.
     hold (`Team.Thrifty.hours`).
   * Notes: `proposed-rule.md` Section 9.11; `readings.md` has a new entry on the unit of a loss of
     power (bits or hours).
+- **Merge batch 156 (29 December, GATE-OK at 09:01 UTC): the user's review points of 29 December.**
+  No new theorem.
+  * Old wording corrected: since batch 113 the robot's actions in all may be infinitely many, and
+    only each menu has to be finite (header of `SafeAgents/Rules/HierProposal.lean`, `readings.md`
+    twice, `weighted-metric.md`, `proposed-rule.md` Section 3, `DECISIONS.md`).
+  * `readings.md` states 147 entries in Lean; `scripts/check_sources.py` compares these numbers with
+    the text from now on.
+  * `lakefile.toml`: the comment says that the default build needs the package
+    `fixed-point-theorems`, which GameTheory brings with it.
+  * Paper draft: the numbers that Lean has not checked have a mark, and a program computes them
+    again (`check_numbers.py`); all claims are used, and all main theorems are named; `check.py` and
+    `check_names.py` are stricter and give an exit code. New claims X272, X273, K4; the next free
+    numbers are X274 and K5.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 

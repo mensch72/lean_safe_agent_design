@@ -43,11 +43,11 @@ hours of the present lack of power instead, which needs a better model (Section 
 ## 3. The model
 
 A play goes in rounds. In each round the robot and the humans act at the same time, then chance
-picks the next state. There are finitely many states and robot actions, and every play ends: a
-number, the *rank* of the state, falls in every round. This is the Round domain of the project. It
-was taken because the measure `L` is defined there. A state may record the past. So the robot's
-belief, the present goal of the principal, and what has happened so far can all be read off the
-state.
+picks the next state. There are finitely many states, each menu of the robot is finite, and every
+play ends: a number, the *rank* of the state, falls in every round. This is the Round domain of the
+project. It was taken because the measure `L` is defined there. A state may record the past. So the
+robot's belief, the present goal of the principal, and what has happened so far can all be read off
+the state.
 
 The structure `Proposal` adds to such a model: the humans whose power counts; the principal, their
 present goal at each state and the level `y`; the robot's belief at each state about the *type* of

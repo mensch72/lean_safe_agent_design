@@ -6,13 +6,17 @@
    (a file that is not reachable is never built).
 3. No file under SafeAgents/Core/ imports GameTheory, the responsibility library or
    RevealingGoals (import rule of plan Section 7.3).
-4. Imports go downwards only (plan Section 7.3, decision 17). The layers are in `LAYERS` below. A file
-   imports modules of its own folder and of lower layers only, never of another folder of its own
-   layer; the root file SafeAgents.lean imports any. A folder of SafeAgents/ that is not in this list
-   is reported, so that a new folder gets its layer here.
+4. Imports go downwards only (plan Section 7.3, decision 17). The layers are in `LAYERS` below. A
+   file imports modules of its own folder and of lower layers only, never of another folder of its
+   own layer; the root file SafeAgents.lean imports any. A folder of SafeAgents/ that is not in this
+   list is reported, so that a new folder gets its layer here.
 5. No file under SafeAgents/ imports GameTheory, so that the default build compiles nothing of it.
+   (The package `fixed-point-theorems`, which GameTheory brings with it, may be imported.)
+6. The numbers of entries in the introduction of `notes/readings.md` are right: how many entries say
+   `In Lean`, `In Lean, in part`, `Not in Lean`, and how many say none of these.
 Exit code 1 if a check fails.
 """
+import re
 import sys
 from pathlib import Path
 
@@ -86,9 +90,29 @@ def library_of(module):
     return parts[1] if len(parts) > 1 else None
 
 
+def readings_errors():
+    """Check 6. An entry of `notes/readings.md` begins with a bold title at the start of a line and
+    ends before the next entry or heading."""
+    text = (ROOT / 'notes' / 'readings.md').read_text(encoding='utf-8')
+    entries = [re.split(r'^#', e, flags=re.M)[0]
+               for e in re.split(r'^(?=\*\*)', text, flags=re.M)[1:]]
+    marks = ['*In Lean:*', '*In Lean, in part:*', '*Not in Lean:*']
+    found = [sum(m in e for e in entries) for m in marks]
+    found.append(sum(all(m not in e for m in marks) for e in entries))
+    intro = ' '.join(text.split('\n## ')[0].split())
+    stated = re.search(
+        r'\((\d+) entries\).*?\((\d+)\).*?\((\d+)\)\. The other (\d+) entries', intro)
+    if stated is None:
+        return ['notes/readings.md: the introduction does not state the numbers of entries']
+    if [int(n) for n in stated.groups()] != found:
+        return [f'notes/readings.md: the introduction states {[int(n) for n in stated.groups()]} '
+                f'entries (in Lean, in part, not, others), the text has {found}']
+    return []
+
+
 def main():
     files = sorted((ROOT / 'SafeAgents').rglob('*.lean'))
-    errors = []
+    errors = readings_errors()
     for f in [ROOT / 'SafeAgents.lean'] + files:
         own = library_of(module_of(f))
         if own is not None and own not in LAYERS:

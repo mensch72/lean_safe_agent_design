@@ -818,7 +818,8 @@ with positive probability, or else it leads to situations of lower rank only (`.
 * where every play ends, this is the consistent policy that is known already (`Consistent.steady`,
   `Steady.eq_metric`);
 * if the numbers `V_h` are finite whatever the robot does, some policy is consistent
-  (`steady_exists`, by Brouwer's theorem; finitely many actions of the robot);
+  (`steady_exists`, by Brouwer's theorem; each menu is finite, but the robot's actions in all may be
+  infinitely many);
 * there may be several. A robot may stay in a room, where the same situation comes back, or leave it
   for good; outside `V_L = 15`, and staying for ever would give `V_L = 1` (`.stay_value`,
   `Trial/Rules/RemarksRounds.lean`). With `β = 2η` and a discount of `13/16` per move, exactly three

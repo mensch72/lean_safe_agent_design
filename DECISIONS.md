@@ -5113,10 +5113,10 @@ consistent with the rule of the published note. Defaults for objection: a policy
 situation, so the hierarchy is unrolled, with one node for each chain of models; on a hierarchy the
 present goal names the next waypoint to aim at, the overseer has a law of the move for each thing
 they can do, and the cells and harms are sets of situations at the edge. With the robot's own
-present levels, and finitely many actions of the robot in all, one more sentence picks one of
-several solutions. On hierarchies one such sentence is stated for the proposed rule (`own_picked`),
-and the theorem behind it allows others (`StepRule.picked_exactly_one`); in rounds several stand
-side by side (`Pick`). None is adopted.
+present levels one more sentence picks one of several solutions; each menu is finite, and since
+batch 113 the robot's actions in all may be infinitely many. On hierarchies one such sentence is
+stated for the proposed rule (`own_picked`), and the theorem behind it allows others
+(`StepRule.picked_exactly_one`); in rounds several stand side by side (`Pick`). None is adopted.
 
 **The proposed rule of the robot in one model (wave 12, 26 December 2026; rulings 86, 88 to 92, 118
 and 119; `notes/proposed-rule.md`).** The user's rule is one definition,

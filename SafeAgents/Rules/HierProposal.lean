@@ -30,10 +30,10 @@ published note. In every situation where the robot chooses,
   and exactly one is picked: in every situation, among the choices that solve the rule there with
   the same later choices, it has the greatest `L(s)`, and among those the least `M(s)`.
 
-The states, the models and the chains of models may be infinitely many. The menus, the lists of
-waypoints and the laws of the moves are finite. For **`own_picked`** the robot has finitely many
-actions in all, there is at least one human, the floor `ε` in `M` is positive, and `b_L` is a
-continuous function of `r`.
+The states, the actions, the models and the chains of models may be infinitely many. The menus, the
+lists of waypoints, the laws of the moves and the set of humans are finite. For **`own_picked`**
+there is at least one human, the floor `ε` in `M` is positive, and `b_L` is a continuous function
+of `r`.
 -/
 
 namespace SafeAgents

@@ -13,7 +13,7 @@ How to read an entry:
 * The first paragraph says what the definition says. “Lean has proved” means a theorem, not an
   assumption.
 * *Could also be meant* names another version.
-* *In Lean* says where that version is or what is known about it (146 entries); *in Lean, in part*,
+* *In Lean* says where that version is or what is known about it (147 entries); *in Lean, in part*,
   that only a part or a special case is there (11); *not in Lean*, that it is missing (2). The other
   11 entries have a remark or nothing.
 * *Definitions* are the Lean names, without the prefix `SafeAgents.`, with their files. Fields and
@@ -1222,9 +1222,9 @@ holds if situations could recur.
 
 **What a consistent policy is there.** A policy together with numbers `V_h ≥ 1` and `V_L > 0` that
 solve the formulas of the note under this policy, such that the rule gives the policy back. Lean has
-proved that there is at least one, if there are finitely many situations and actions, if time goes
-on (see “Time goes on”) and if, for every policy, the weighted numbers of goals are finite. There
-may be several.
+proved that there is at least one, if there are finitely many situations, if time goes on (see “Time
+goes on”) and if, for every policy, the weighted numbers of goals are finite. There may be several.
+Each menu is finite, but the actions in all may be infinitely many.
 
 * *Could also be meant:* The limit of the policies for plays that are cut off later and later. (It
   need not exist: in an example the policies swing for ever.)
@@ -1446,9 +1446,10 @@ an equation for the behaviour.
 
 **Levels that read later choices only.** If the levels `r` and `m` read the robot’s later choices
 only, exactly one behaviour fits the rule. It is computed backwards from the end of the play. If
-they are the present values, as in the proposal, at least one behaviour fits, provided that there
-are finitely many actions (for models in rounds also finitely many states) and that `b_L` does not
-jump when the level changes; and there may be several.
+they are the present values, as in the proposal, at least one behaviour fits, provided that `b_L`
+does not jump when the level changes (for models in rounds also that there are finitely many
+states); and there may be several. Each menu is finite, but the actions in all may be infinitely
+many.
 
 * *Could also be meant:* Where several fit, one more sentence says which is meant, for example the
   one that keeps the most long-term power. (This version is there, too.)
