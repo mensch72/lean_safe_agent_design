@@ -817,6 +817,7 @@ import Trial.Rules.HierBits
 import Trial.Rules.HierBudget
 import Trial.Rules.HierDamage
 import Trial.Rules.HierDoing
+import Trial.Rules.HierErrors
 import Trial.Rules.HierExample
 import Trial.Rules.HierForesight
 import Trial.Rules.HierGroups

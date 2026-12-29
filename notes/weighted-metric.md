@@ -1546,7 +1546,10 @@ the place of `β/η`, it blocks the ramp with a chance between 0.010 and 0.015, 
 mornings [computed]. This much is proved: if the robots take turns, the chance is at most
 `e^(−2.5) < 0.083`, for any number of mornings, since blocking the ramp costs at least two hours of
 the present lack of power (`Ramp.Street.corner_careful`, `.corner_hours`,
-`Trial/Power/RampHours.lean` **[Lean]**, batch 152).
+`Trial/Power/RampHours.lean` **[Lean]**, batch 152). It has a price: every rule on which what lies
+ahead in any case has no influence can be fooled by small relative errors of the numbers `c_a`, if
+enough lies ahead (`Present.steady_uniform`, `Trial/Rules/HierErrors.lean` **[Lean]**, batch 153;
+`notes/proposed-rule.md`, Section 9.11).
 
 **On a hierarchy of models** (batch 149, `Trial/Rules/HierPresent.lean` **[Lean]**). Take the
 present lack per unit of time, `u = 2^(−η P(s))`. Then `c_a/u` is a time: for so long the present

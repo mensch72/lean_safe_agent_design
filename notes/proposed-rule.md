@@ -35,6 +35,11 @@ Here `x⁺` is `x` if `x > 0`, else 0. The next state is `s'`, and `E[…]` is a
 robot's model. The last four parts count losses only: more than enough brings no bonus. A loss makes
 an action less likely; it never excludes it. In Lean: `Proposal.score`, `Proposal.Obeys`.
 
+Two things show only in long plays. With constant strengths the limits promise less with each
+further choice; an account for each limit keeps the promise for any number of choices (Section 9.9).
+And in bits of `L` a short loss of power is next to nothing if much lies ahead; it can be counted in
+hours of the present lack of power instead, which needs a better model (Section 9.11).
+
 ## 3. The model
 
 A play goes in rounds. In each round the robot and the humans act at the same time, then chance
@@ -2083,7 +2088,7 @@ everything between them.
 ### 9.11 The loss of power: in bits or in hours
 
 Files: `Trial/Rules/HierBits.lean` (batch 150), `Trial/Rules/HierHours.lean` (batches 151 and 152),
-`Trial/Power/RampHours.lean` (batch 152), **[Lean]**.
+`Trial/Power/RampHours.lean` (batch 152), `Trial/Rules/HierErrors.lean` (batch 153), **[Lean]**.
 
 The term `b_L·(r − E[L(s')|s,a])⁺` charges an action for the *bits* of long-term power by which it
 falls below the reference. In a long play this charge can be very small, however much people lose
@@ -2133,6 +2138,17 @@ lies ahead in any case, what happens today changes its logarithm by a small part
 * *Without an account.* With the constant strength `b` per hour, `V_L` exceeds the value of the plan
   by at most `C·u_max/b` for each choice to come (`.steady_units_le`). So the promise grows with
   the number of choices, as for the other limits.
+* *The price: errors of the model.* Let the robot's model be wrong about `V_L` by a share `ε`. In
+  bits this is an error of at most `log₂(1 + ε)/η`, however much lies ahead, so the limit in bits is
+  sturdy: every chance is wrong at most by the factor `e^(±2 b_L log₂(1 + ε)/η)`
+  (`Present.bits_sturdy`). In hours it is an error of `ε V_L/u`, and this grows with what lies
+  ahead. Then a robot with the limit in hours can be nearly sure to take the wrong action
+  (`Present.hours_fooled`). Only an error that is the same for all actions has no influence, for
+  example a wrong value of what comes after today in any case (`Present.model_near`).
+* *No rule has both.* Let what lies ahead in any case have no influence on the odds of two actions,
+  and let small relative errors change them only a little. Then all actions are equally likely
+  (`Present.steady_uniform`). So a limit that sees a short loss in a long play needs a model that is
+  right about the *differences* between the actions, also about those that come late.
 
 What this means for the other parts of the rule:
 

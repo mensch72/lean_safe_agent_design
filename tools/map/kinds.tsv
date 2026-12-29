@@ -875,6 +875,7 @@ Trial/Rules/HierBits	version		a limit on the loss of power in bits is weak if mu
 Trial/Rules/HierBudget	version		the bounds of HierPlay and HierWorstRule with this least number, and no smaller one works for whole plays
 Trial/Rules/HierDamage	version		in rounds: DamageSeveral and DamageRule
 Trial/Rules/HierDoing	version		doing and allowing: what a limit charges for if it compares with a default plan or with the least harm; savings and refunds
+Trial/Rules/HierErrors	verdicts		what an error of the robot's model does to a limit on the loss of power in bits and to one in units of the present lack; no rule is both steady and sturdy
 Trial/Rules/HierExample	needed		a variant of the note's rule has exactly three solutions here; also: the hypotheses can be met
 Trial/Rules/HierForesight	version		a robot that pays for the action that comes out: with hard limits exactly one behaviour fits its own forecast
 Trial/Rules/HierGroups	version		in rounds: OverseersGroup; "one at a time" is on the hierarchy only
