@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (29 December 2026, 09:02 UTC)
+## Resume here (29 December 2026, 09:05 UTC)
 
 - **State.** `main` is at merge batch 156 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -19,7 +19,7 @@ step, is in `HISTORY.md`.
 - **Running**: nothing. The week reached 95 % on 29 December, 00:15 UTC. After that only the user's
   review points of 29 December were fixed (batch 156), and nothing else is begun before the week
   resets. Everything is committed and pushed; the paper draft (178 pages) is at batch 156, the
-  generated files (browser, MAP) are at batch 155, the short documents at batch 153
+  generated files (browser, MAP) are at batch 156, the short documents at batch 153
   (`drafts/assist-rule/`) and 148 (`drafts/power-variant/`).
 - **Next, in this order.** (1) Open points of the notes: `notes/weighted-metric.md` Section 8,
   `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10, `notes/population-axioms.md`
