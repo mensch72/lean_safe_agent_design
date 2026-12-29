@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Resume here (29 December 2026, 00:15 UTC)
+## Resume here (29 December 2026, 00:21 UTC)
 
 - **State.** `main` is at merge batch 155 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -16,18 +16,23 @@ step, is in `HISTORY.md`.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: the paper draft (174 pages) is at batch 155, the generated files (browser, MAP) at
-  batch 154.
+- **Running**: nothing. The week reached 95 % on 29 December, 00:15 UTC, so nothing new was begun
+  after batch 155. Everything is committed and pushed; the paper draft (174 pages) and the generated
+  files (browser, MAP) are at batch 155, the short documents at batch 153 (`drafts/assist-rule/`)
+  and 148 (`drafts/power-variant/`).
 - **Next, in this order.** (1) Open points of the notes: `notes/weighted-metric.md` Section 8,
   `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10, `notes/population-axioms.md`
   Section 8; the rule in units of the present lack on endless plays, on a continuum and with rough
   models; further marks "by hand" in Lean headers and in the notes on power
   (`notes/power-axiomatics.md`, `notes/phase-b-*.md`); perhaps the bound of batch 124 without its
-  second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. When this list is done, the
-  session looks for the next useful work itself (ruling 124). After each two or three batches the
-  generated files. The private reference page for the user ("What the definitions say", state of
-  batch 88) belongs to another account and cannot be reached from here; it needs no change, because
-  no definition behind a main theorem has changed since (compared on 27 December).
+  second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. (2) Ideas not begun: a robot that
+  learns (`harm_unknown` with `δ = 0`); an account in the states of any hierarchy; default plans on
+  a continuum; the failure of `ex:pile` in the paper for robots that take turns; thresholds over
+  time. When this list is done, the session looks for the next useful work itself (ruling 124).
+  After each two or three batches the generated files. The private reference page for the user
+  ("What the definitions say", state of batch 88) belongs to another account and cannot be reached
+  from here; it needs no change, because no definition behind a main theorem has changed since
+  (compared on 27 December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -57,12 +62,15 @@ step, is in `HISTORY.md`.
   December, 21:54 UTC ("Safe agents: resume after a five-hour limit",
   `trig_01TvLHsH1b5ZxQPoZGtpZiZ6`): if work was cut off it goes on, if it is under way the message
   needs no answer. At 95 % of the week the session switches it off (`update_trigger`, `enabled:
-  false`); after a new week begins it is switched on again. The three scheduled tasks of wave 12 are
-  switched off since 27 December, 13:59 UTC, but not deleted, because each of them wakes a session
-  that has stopped: the hourly "Wave 12 watchdog" (`trig_015Bnc1RdwxrDKMjox8xkmjx`, minute 3) the
-  former main session, two more the helper sessions A and B. An agent whose context has grown beyond
-  about 250 000 tokens is retired after its round, and a fresh one continues from its report. The
-  machine is stopped during a pause and started again afterwards: files stay, processes are gone.
+  false`); after a new week begins it is switched on again. It was switched off on 29 December, when
+  the week reached 95 %. The week resets on 1 January 2027, 10:00 UTC; a task that runs once wakes
+  this session at 10:13 UTC that day ("Safe agents: resume in the new week"), and the session then
+  switches the hourly task on again. The three scheduled tasks of wave 12 are switched off since 27
+  December, 13:59 UTC, but not deleted, because each of them wakes a session that has stopped: the
+  hourly "Wave 12 watchdog" (`trig_015Bnc1RdwxrDKMjox8xkmjx`, minute 3) the former main session, two
+  more the helper sessions A and B. An agent whose context has grown beyond about 250 000 tokens is
+  retired after its round, and a fresh one continues from its report. The machine is stopped during
+  a pause and started again afterwards: files stay, processes are gone.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11. What
   each step has given is in the entries of the merge batches 1 to 155 below. (The entries before
   batch 76 are in `HISTORY.md`; the results are described in the notes, see `notes/README.md`.)
