@@ -43,7 +43,8 @@ So `a V_(t+1) ≤ V_t` and the total use `∑_{t < K} (V_t − a V_(t+1))` is at
   inequality `rpow_neg_tangent` and the weights `roundCandV_lambda`. **`roundCandV_use_pos`**:
   every date uses something; **`roundCandV_stock_tail`**: the stock left from date `1` is
   `V_1 ((1 − a k) geomSum k (K − 2) + k^(K − 2))`; **`roundCandV_share_tendsto`**: the share of
-  the best plan at date `1` tends to `(1 − k)/(1 − a k)` as the horizon grows.
+  the best plan at date `1` tends to `(1 − k)/(1 − a k)` as the horizon grows;
+  **`roundCandV_best_one`**: in one round the candidate is best without any ban condition.
 -/
 
 namespace SafeAgents
@@ -1460,6 +1461,47 @@ theorem roundCandV_share_tendsto {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (h
     (roundCandV_pos ha0 ha1 hg0 hR (by omega)).ne'
   rw [show M + 2 - 2 = M by omega]
   field_simp [h1]
+
+
+/-- **One round**: for `K = 1` the candidate plan is best (there is no ban condition in one
+round): `V_0 = R`, `V_1 = 0`. -/
+theorem roundCandV_best_one {a g θ R : ℝ} (hθ : 0 < θ) (hR : 0 < R) :
+    RoundPlan 1 a R (roundCandV 1 a g θ R) ∧
+      ∀ W : ℕ → ℝ, RoundPlan 1 a R W →
+        roundLoss g θ 1 (roundCandV 1 a g θ R) ≤ roundLoss g θ 1 W := by
+  have hV0 : roundCandV 1 a g θ R 0 = R := by
+    unfold roundCandV
+    simp [roundD, geomSum]
+  have hV1 : roundCandV 1 a g θ R 1 = 0 := roundCandV_eq_zero 1 a g θ R
+  refine ⟨⟨roundCandV_eq_zero 1 a g θ R, ?_, ?_, ?_⟩, ?_⟩
+  · intro t ht
+    have ht0 : t = 0 := by omega
+    subst ht0
+    rw [hV0]
+    exact hR
+  · intro t ht
+    have ht0 : t = 0 := by omega
+    subst ht0
+    rw [hV0, hV1, mul_zero]
+    exact hR.le
+  · change roundTotalUse a 1 (roundCandV 1 a g θ R) ≤ R
+    unfold roundTotalUse
+    simp [hV0, hV1]
+  · intro W hW
+    have hW1 : W 1 = 0 := hW.1
+    have hW0 : 0 < W 0 := hW.2.1 0 (by omega)
+    have hbudget : W 0 - a * W 1 ≤ R := by
+      have h := hW.2.2.2
+      simpa [Finset.sum_range_succ] using h
+    have hW0le : W 0 ≤ R := by rw [hW1] at hbudget; linarith
+    have hlhs : roundLoss g θ 1 (roundCandV 1 a g θ R) = R ^ (-θ) := by
+      unfold roundLoss
+      simp [hV0]
+    have hrhs : roundLoss g θ 1 W = W 0 ^ (-θ) := by
+      unfold roundLoss
+      simp
+    rw [hlhs, hrhs]
+    exact Real.rpow_le_rpow_of_nonpos hW0 hW0le (by linarith)
 
 end TwoRates
 
