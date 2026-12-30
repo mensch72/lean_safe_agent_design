@@ -1500,7 +1500,7 @@ threshold (`stockOwnFoldLowerRoot_eq_upperRoot_iff`,
 `stockOwnFoldLowerRoot_lt_upperRoot_iff`).
 
 **Equality refinements for the loss ratio and the small-strength bounds** [Lean].
-`LossRatioEqualityRefinements.lean` (namespace `…OwnFixedPoint.FoldSensitivity`? see file): for
+`LossRatioEqualityRefinements.lean` (namespace `…OwnFixedPoint.LossRatioEqualityRefinements`): for
 `c ≤ S` distinct nonnegative robot discounts give a strict comparison of the loss ratios
 (`quadraticLossRatio_lt_of_lt_of_c_le_S`,
 `stockOwnLossRatio_lt_of_gammar_lt_of_lossC_le_lossS`) with an exact equality criterion
