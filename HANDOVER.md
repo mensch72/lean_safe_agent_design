@@ -230,6 +230,20 @@ the held maximum), `transfer_any_start`, `transfer_expected_held_any`,
 `AnyFixedPoint`, `secondFixedPoint_iff_general`, `togetherFixedPoint_iff_general`,
 `exists_secondFixedPoint`, `exists_togetherFixedPoint`, `second_connectedBranch`,
 `together_connectedBranch`, `exists_anyFixedPoint`, `canPrevent_start_by`, `groupPrevents_start`;
+`ParameterHomotopyEngine.lean`: `isClosed_completedGraphOn_univ`, `fst_completedGraphOn_univ`,
+`connectedComponentIn_completedGraphOn_univ`, `fst_connectedComponentIn_completedGraphOn_univ`,
+`fst_completedGraphOn_Ici`, `fst_connectedComponentIn_completedGraphOn_Ici`,
+`zero_not_mem_fst_completedGraphOn_Ici_constant_neg`;
+`CandidatePolicyHomotopy.lean`: `strengthGraph`, `isConnected_strengthGraph`,
+`isPathConnected_strengthGraph`, `fst_connectedComponentIn_strengthGraph`, `softmaxPolicy`,
+`continuous_softmaxPolicy`, `softmaxPolicy_zero`, `tendsto_softmaxPolicy_atTop_of_strict`,
+`fst_connectedComponentIn_softmaxStrengthGraph_Ici`;
+`ParScaledOwnBranch.lean`: `branchScaledPar`, `high_branchScaled_own_iff`,
+`low_branchScaled_own_iff`, `highBranchScaledGraph_eq`, `fst_connectedComponentIn_highBranchScaledGraph`,
+`tendsto_highBranchScaledRef_atTop`, `tendsto_highBranchScaled_law_true_atTop`;
+`ParThresholdOwnBranch.lean`: `low_own_iff_of_nonneg_crit`, `lowGraphOn_eq`,
+`isConnected_lowGraphOn`, `isConnected_lowCritGraph`, `fst_lowCritGraph`,
+`isConnected_lowBandGraph`;
 `TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,

@@ -993,6 +993,60 @@ strength (`secondFixedPoint_zero_iff`, `togetherFixedPoint_zero_iff`) and the co
 is not affine; here only existence is proved, by continuity (`continuous_anyCapability`,
 `continuous_anyMeasure`, `exists_anyFixedPoint`).
 
+**Completed graphs and parameter homotopy engine** [Lean]. `ParameterHomotopyEngine.lean`
+(namespace `…OwnFixedPoint.ParameterHomotopyEngine`): for a monotone `L : ℝ → ℝ` the completed
+graph on `univ` is closed (`isClosed_completedGraphOn_univ`), contains the ordinary graph
+(`self_mem_completedGraphOn_univ`), projects onto `univ` (`fst_completedGraphOn_univ`), and is
+the connected component through any ordinary point (`connectedComponentIn_completedGraphOn_univ`,
+`fst_connectedComponentIn_completedGraphOn_univ`); on `Ici 0` with `0 ≤ L 0` the relative
+completed graph contains the ordinary graph (`self_mem_completedGraphOn_Ici`) and its component
+projects exactly onto `Ici 0` (`fst_completedGraphOn_Ici`,
+`fst_connectedComponentIn_completedGraphOn_Ici`); the hypothesis `0 ≤ L 0` cannot be dropped
+(constant `−1`: `zero_not_mem_fst_completedGraphOn_Ici_constant_neg`).
+
+**Strength graphs of candidate policies** [Lean]. `CandidatePolicyHomotopy.lean` (namespace
+`SafeAgents.CandidatePolicyHomotopy`): `strengthGraph π s` is the image of the strength set `s`
+under `β ↦ (β, π β)`; a continuous selection gives a preconnected, connected, path-connected
+graph over a preconnected, connected, path-connected parameter set (`isPreconnected_strengthGraph`,
+`isConnected_strengthGraph`, `isPathConnected_strengthGraph`), with
+`fst_strengthGraph : Prod.fst '' strengthGraph π s = s`; over a preconnected set the graph is
+the connected component through any point (`connectedComponentIn_strengthGraph`,
+`fst_connectedComponentIn_strengthGraph`). For the finite Boltzmann policy
+`softmaxPolicy l q β = a ↦ boltz l (β q) a`: continuous in `β` (`continuous_softmaxPolicy`),
+uniform on the menu at `β = 0` (`softmaxPolicy_zero`), point mass at a strict maximizer as
+`β → ∞` (`tendsto_softmaxPolicy_atTop_of_strict`), and over `Ici 0` the graph is connected and
+path-connected (`isConnected_softmaxStrengthGraph_Ici`,
+`isPathConnected_softmaxStrengthGraph_Ici`) and the component through `(0, softmaxPolicy l q 0)`
+projects onto `Ici 0` (`fst_connectedComponentIn_softmaxStrengthGraph_Ici`).
+
+**`Par` own reference in a scaled strength parameter and in the threshold** [Lean].
+`ParScaledOwnBranch.lean` (namespace `…Constrained.ParOwnBranch`): scaling both strengths of
+`strengthPar` by a common `t` (`branchScaledPar baseA baseP t = strengthPar.withStrengths
+(t baseA) (t baseP)`), the own equation at `highPoint` resp. `lowPoint` stays explicit
+(`high_branchScaled_own_iff`, `low_branchScaled_own_iff`: `r = highRef (t baseA)`, resp.
+`r = lowRef (t baseP)`); the scaled graphs `highBranchScaledGraph`, `lowBranchScaledGraph` over
+`t ≥ 0` are continuous curves (`highBranchScaledGraph_eq`, `lowBranchScaledGraph_eq`),
+connected (`isConnected_highBranchScaledGraph`, `isConnected_lowBranchScaledGraph`), their
+components through `(0, highRef 0)` resp. `(0, lowRef 0)` are the whole graph and project onto
+`Ici 0` (`fst_connectedComponentIn_highBranchScaledGraph`,
+`fst_connectedComponentIn_lowBranchScaledGraph`); for positive base strength the scaled reference
+is strictly increasing (`strictMono_highBranchScaledRef`, `strictMono_lowBranchScaledRef`), with
+limits `5/4` resp. `−3/4` as `t → 0⁺` (`tendsto_highBranchScaledRef_zero`,
+`tendsto_lowBranchScaledRef_zero`) and `3/2` resp. `−1/2` as `t → ∞`
+(`tendsto_highBranchScaledRef_atTop`, `tendsto_lowBranchScaledRef_atTop`), and the selected
+probability of `true` is the scaled sigmoid `Real.sigmoid (t baseA)` resp.
+`Real.sigmoid (t baseP)` (`highBranchScaled_law_true_eq`, `lowBranchScaled_law_true_eq`),
+tending to `1/2` at `0` and `1` at `∞`. `ParThresholdOwnBranch.lean` (same namespace): for any
+`P` with `P.Ok` and `P.crit ≥ 0`, at `lowPoint` every own reference is `lowRef P.betaP`
+independently of the threshold, band, floor, penalty coefficients and `β_A`
+(`low_own_iff_of_nonneg_crit`, also least and greatest: `low_ownLeast_iff_of_nonneg_crit`,
+`low_ownGreatest_iff_of_nonneg_crit`); hence for any family of `P` with valid parameters and
+nonnegative threshold the whole own-reference graph over a parameter set `s` is the graph of
+the continuous branch `t ↦ lowRef ((F t).betaP)` (`lowGraphOn_eq`, connected if `s` is connected
+and `β_P` continuous: `isConnected_lowGraphOn`), in particular over the threshold ray `crit ≥ 0`
+and the band ray `band > 0` (`isConnected_lowCritGraph`, `fst_lowCritGraph`,
+`isConnected_lowBandGraph`, `fst_lowBandGraph`).
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`
