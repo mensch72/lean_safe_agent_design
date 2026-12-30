@@ -444,6 +444,7 @@ import Trial.Power.Axioms.TwoRatesFunctionalRules
 import Trial.Power.Axioms.TwoRatesSoftmaxHomotopy
 import Trial.Power.Axioms.SwitchSteerOwn
 import Trial.Power.Axioms.SwitchOwnTopological
+import Trial.Power.Axioms.SwitchSteerBranch
 import Trial.Power.Axioms.TwoRatesStockOwnCrossing
 import Trial.Power.Axioms.TwoRatesStockOwnParameterEndpoints
 import Trial.Power.Axioms.TwoRatesStockOwnIntermediate

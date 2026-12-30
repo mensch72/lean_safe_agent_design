@@ -842,7 +842,13 @@ for the equation `x = logistic (b · delta A₀ A₁ M x)` with `charge A M = ma
 continuous `M` on `[0,1]`: if `delta` is antitone on `[1/2, 1]` and nonpositive on `[0,1]`, the
 connected component of the fixed-point set through `(0, 1/2)` has strength projection exactly
 `[0, ∞)` (`fst_connectedComponentIn_graph`), with an explicit nonconstant example
-(`fst_connectedComponentIn_graph_example`).
+(`fst_connectedComponentIn_graph_example`). Instantiating the abstract theorem with
+`A₀ = fullDeficit κ ε`, `A₁ = 0`, `M x = measure changeStop κ ε x` (so that `delta =
+−scalarShortfall`, `SwitchSteerBranch.lean`: `delta_changeStop_eq`, `next_changeStop_eq`,
+`fixedPoint_changeStop_iff`) gives the connected-component theorem for the steerability
+own-reference equation itself: `switch_steer_fst_connectedComponentIn_graph` — the connected
+component of the bounded fixed-point set of the scalar steerability equation through
+`(0, 1/2)` has strength projection exactly `[0, ∞)`.
 
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if

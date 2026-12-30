@@ -198,6 +198,8 @@ saddle-node instance;
 `exists_scalarFixedPoint`, `least`, `greatest`, `least_mono_strength`, `scalarFixedPoint_iff_log`);
 `SwitchOwnTopological.lean`: `fst_connectedComponentIn_graph`,
 `fst_connectedComponentIn_graph_example`;
+`SwitchSteerBranch.lean`: `delta_changeStop_eq`, `next_changeStop_eq`,
+`fixedPoint_changeStop_iff`, `switch_steer_fst_connectedComponentIn_graph`;
 `TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,
