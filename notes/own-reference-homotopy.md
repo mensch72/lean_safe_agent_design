@@ -787,6 +787,35 @@ boundary case `r(1/2) = ℓ_use` (`stockOwnGreatest_tendsto_one_of_ref_half_eq`)
 all sufficiently large `β` (`exists_two_stockOwnFixedPoint_of_ref_half_le_of_ref_one_gt`,
 `exists_two_stockOwnFixedPoint_of_ref_half_eq`), so multiplicity really occurs.
 
+
+
+**Scaling, γr branch continuity, a sharper threshold and local folds** [Lean]. `StockOwnScaling.lean`
+(namespace `…OwnFixedPoint.Scaling`): the scalar equation depends on `(γh, ζ, η)` only through
+`A = γh^ζ` and `θ = η/ζ`, with the exact symmetry `(γh, ζ, η) ↦ (γh^c, ζ/c, η/c)` for `c ≠ 0`
+preserving the powers, losses, own reference, map, fixed points, iterates, least and greatest
+fixed points, and uniqueness (`stockOwn_rpow_scale`, `stockOwn_theta_scale`,
+`stockHoldLoss_scale`, `stockOwnLoss_scale`, `stockOwnNext_scale`, `stockOwnFixedPoint_scale`,
+`stockOwnLeast_scale`, `stockOwnGreatest_scale`, `stockOwnFixedPoint_unique_scale`), with the
+canonical normalization `ζ = 1` (`stockOwnNext_normalize`, `stockOwnFixedPoint_normalize`,
+`stockOwnLeast_normalize`, `stockOwnGreatest_normalize`, `stockOwnNext_of_invariants_eq`) and
+scale invariance of the small-strength criteria (`stockOwn_small_beta_criterion_scale`,
+`stockOwn_soft_beta_criterion_scale`, `stockOwn_gammaR_small_beta_criterion_scale`).
+`StockOwnGammaRBranchContinuity.lean` (namespace `…OwnFixedPoint.GammaRBranchContinuity`): limits
+of fixed points on the γr slice are fixed points (`stockOwnFixedPoint_of_tendsto_gammaR`); the
+least fixed point is right-continuous and the greatest left-continuous in γr
+(`continuousWithinAt_stockOwnLeast_gammaR_right`, `continuousWithinAt_stockOwnGreatest_gammaR_left`),
+and both are continuous at a uniqueness parameter (`continuousAt_stockOwnLeast_gammaR_of_unique`,
+`continuousAt_stockOwnGreatest_gammaR_of_unique`). `StockOwnSharpThreshold.lean` (namespace
+`…ParameterHomotopy`): the sharper `max ((1 − S)/S) ((1 − c)/c)` constant replaces the planned
+`(2 − S − c)/min S c` in the uniform γr theorems
+(`stockOwnFixedPoint_existsUnique_of_gammaR_small_beta_sharp`,
+`gammaRMap_existsUnique_of_small_beta_sharp`,
+`fst_connectedComponentIn_stockOwnSγr_of_small_beta_sharp`). `StockOwnLocalFoldCalculus.lean`
+(namespace `…OwnFixedPoint.LocalFoldCalculus`): the scalar implicit branch with derivative
+(`exists_local_hasDerivAt_branch`: from `F(p₀, x₀) = 0`, partial derivatives in `p` and `x` near
+`(p₀, x₀)`, continuous coefficients and `∂_x F(p₀, x₀) ≠ 0`, a locally unique branch `ψ` through
+`(p₀, x₀)` is differentiable with `ψ'(p₀) = −F_p/F_x`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. For arbitrary strength `β` the `γr` slice is compact and its

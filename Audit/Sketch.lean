@@ -460,6 +460,7 @@ import Trial.Power.OwnReference.StockOwnEtaZetaGeneralBetaCompactness
 import Trial.Power.OwnReference.StockOwnEtaZetaSmallStrength
 import Trial.Power.OwnReference.StockOwnFilledGraph
 import Trial.Power.OwnReference.StockOwnGammaR
+import Trial.Power.OwnReference.StockOwnGammaRBranchContinuity
 import Trial.Power.OwnReference.StockOwnGammaRSmallStrength
 import Trial.Power.OwnReference.StockOwnGammahBranchContinuity
 import Trial.Power.OwnReference.StockOwnGammahGeneralBetaCompactness
@@ -471,6 +472,7 @@ import Trial.Power.OwnReference.StockOwnJointContinuity
 import Trial.Power.OwnReference.StockOwnJointSlice
 import Trial.Power.OwnReference.StockOwnJumps
 import Trial.Power.OwnReference.StockOwnLimit
+import Trial.Power.OwnReference.StockOwnLocalFoldCalculus
 import Trial.Power.OwnReference.StockOwnMultiplicity
 import Trial.Power.OwnReference.StockOwnNoDiscount
 import Trial.Power.OwnReference.StockOwnOrder
@@ -479,6 +481,8 @@ import Trial.Power.OwnReference.StockOwnParameterInfrastructure
 import Trial.Power.OwnReference.StockOwnRegularity
 import Trial.Power.OwnReference.StockOwnRoot
 import Trial.Power.OwnReference.StockOwnSaddleNode
+import Trial.Power.OwnReference.StockOwnScaling
+import Trial.Power.OwnReference.StockOwnSharpThreshold
 import Trial.Power.OwnReference.StockOwnSmallBeta
 import Trial.Power.OwnReference.StockOwnSmallStrengthHomotopy
 import Trial.Power.OwnReference.StockOwnSoftComparison

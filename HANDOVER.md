@@ -19,7 +19,9 @@ own-reference fixed-point and parameter-homotopy work that grew out of Section 1
 its own note, `notes/own-reference-homotopy.md`; its Lean files are in `Trial/Power/OwnReference/`
 (the stock chain instance `StockChain.lean`, `StockOwn*.lean`, the `Par*` and `Switch*` files, the
 `Round*` candidates, `FunctionalRules`, `SoftmaxHomotopy` and the abstract selection and
-completed-graph tools), while the two-rates files stay in `Trial/Power/Axioms/`.** **Lean
+completed-graph tools), while the two-rates files stay in `Trial/Power/Axioms/`.** The newest additions there are the scaling reduction (`StockOwnScaling.lean`),
+the γr branch continuity (`StockOwnGammaRBranchContinuity.lean`), the sharper γr threshold
+(`StockOwnSharpThreshold.lean`) and the scalar local-branch lemma (`StockOwnLocalFoldCalculus.lean`). **Lean
 begun in `Trial/Power/Axioms/TwoRates.lean`: the sums of a mere wait (`geomSum`, `waitWeight`),
 their closed forms, the loss-sum bounds behind Axioms A and B, the bounded/unbounded
 dichotomy (`promiseSum_bounded_iff`, `waitB_iff`), the equality case at `a = g`
