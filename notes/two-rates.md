@@ -329,8 +329,10 @@ What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/`.
    `disc_rpow_le`, and `disc_rpow_lt_disc_all_iff`: `(disc ω_H d)^ζ < disc ω_r d` for every stay
    that is not sure zero exactly if `ζ ≥ 1` and `ω_r < ζ ω_H`, with the counterexamples
    `not_disc_rpow_lt_disc_sure` and `exists_twoPoint_not_lt`.
-3. **Not in Lean.** Theorem C in rounds: exchange a little use between two neighbouring dates. The
-   condition for a use at the first date follows in the same way.
+3. **[Lean, the numbers only]** Theorem C in rounds: exchange a little use between two neighbouring
+   dates. The condition for a use at the first date follows in the same way. Not in Lean; the
+   arithmetic thresholds of Axiom C(β) and of Section 7 are: `bits_held_iff`, `range_nonempty_iff`,
+   `bits_held_margin`, `bits_held_margin_doubling` in `TwoRates.lean`.
 4. **[Lean, in part]** Choices during the wait: the first case (`choices_course_A_iff`) and, for
    `m a > 1`, the criterion `promiseSum_waitCount_bounded_iff` (`(m a)^θ g > 1`,
    `TwoRatesChoices.lean`). Goals that are states are not treated separately.
