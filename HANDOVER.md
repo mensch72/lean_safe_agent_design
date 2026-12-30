@@ -130,6 +130,12 @@ fixed points (`stockOwnLeast`, `stockOwnGreatest`, `exists_least_stockOwnFixedPo
 monotonicity in `β` (`stockOwnLeast_mono_beta`, `stockOwnGreatest_mono_beta`), and
 convergence of every orbit from `[1/2, 1]` to a fixed point (`stockOwnIterFrom`,
 `exists_stockOwnIterFrom_tendsto`);
+`TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
+(`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
+of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,
+`continuousWithinAt_stockOwnGreatest_right`), continuity at uniqueness parameters
+(`continuousWithinAt_stockOwnLeast_of_unique`, `continuousWithinAt_stockOwnGreatest_of_unique`,
+`…_of_small_beta`);
 `TwoRatesStockOwnSoftComparison.lean`: clipped shortfall `stockRefGap`, soft benchmark
 `stockSoftBenchmark`, `stockOwnNext_eq_stockLogistic_gap`, the exact endpoint tests
 `stockOwnFixedPoint_half_iff` and `stockOwnFixedPoint_soft_iff`, `stockOwnFixedPoint_strict_interior`,

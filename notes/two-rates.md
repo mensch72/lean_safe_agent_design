@@ -571,6 +571,16 @@ started in `[1/2, 1]` converges to a fixed point between the least and the great
 (`stockOwnIterFrom`, `exists_stockOwnIterFrom_tendsto`: nondecreasing when `x₀ ≤ f x₀`,
 nonincreasing when `f x₀ ≤ x₀`).
 
+**Continuity in the strength** [Lean]. `TwoRatesStockOwnContinuity.lean` (namespace
+`…OwnFixedPoint.BetaContinuity`): the limit of fixed points is a fixed point
+(`stockOwnFixedPoint_of_tendsto_of_tendsto`, from joint continuity of the map in `(β, x)`); the
+least fixed point is left-continuous at every `β > 0` (`continuousWithinAt_stockOwnLeast_left`)
+and the greatest right-continuous at every `β ≥ 0` (`continuousWithinAt_stockOwnGreatest_right`),
+each without uniqueness assumptions; at a parameter with a unique fixed point both maps are
+continuous on `[0, ∞)` (`continuousWithinAt_stockOwnLeast_of_unique`,
+`continuousWithinAt_stockOwnGreatest_of_unique`), in particular at every parameter satisfying
+the small-strength bound (`…_of_small_beta`).
+
 **Comparison with the soft-maximum benchmark** [Lean]. `TwoRatesStockOwnSoftComparison.lean`
 writes the map as `stockLogistic (β * gap (r x))` with the clipped shortfall
 `gap r = max 0 (r − ℓ_use) − max 0 (r − ℓ_hold)` (`stockRefGap`,

@@ -425,6 +425,7 @@ import Trial.Power.Axioms.TwoRatesStockOwnSmallBeta
 import Trial.Power.Axioms.TwoRatesStockOwnContraction
 import Trial.Power.Axioms.TwoRatesStockOwnRoot
 import Trial.Power.Axioms.TwoRatesStockOwnBetaStatics
+import Trial.Power.Axioms.TwoRatesStockOwnContinuity
 import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.Bases
 import Trial.Power.BirthsAhead
