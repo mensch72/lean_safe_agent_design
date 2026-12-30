@@ -4,10 +4,10 @@ import Mathlib.Topology.Order.MonotoneConvergence
 /-!
 # The own-reference fixed point on the stock: least and greatest solutions
 
-On the five-state stock chain (`Trial/Power/Axioms/TwoRatesStockChain.lean`) the own-reference
+On the five-state stock chain (`Trial/Power/OwnReference/StockChain.lean`) the own-reference
 rule at the start is the scalar equation `stockOwnFixedPoint γh ζ γr η β x`, that is
 `x = stockOwnNext γh ζ γr η β x`. For `γh > 0`, `η/ζ > 0`, `γr ≥ 0` and `β ≥ 0` the map
-`stockOwnNext` is monotone and continuous on `[0, 1]` (`TwoRatesStockOwnRegularity.lean`) and
+`stockOwnNext` is monotone and continuous on `[0, 1]` (`StockOwnRegularity.lean`) and
 sends `[1/2, 1]` into itself (`stockOwnNext_ge_half`, `stockOwnNext_lt_one`). Hence its fixed
 points form a non-empty complete lattice: there is a least and a greatest fixed point, every
 fixed point lies between them, and they are the limits of the iteration of the map from `1/2`

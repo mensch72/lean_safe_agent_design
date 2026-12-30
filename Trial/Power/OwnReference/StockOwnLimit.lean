@@ -78,7 +78,7 @@ theorem stockOwnFixedPoint_iff_log {γh ζ γr η : ℝ} {β x : ℝ} :
     field_simp [hx0.ne']
     ring
 
-/-! ## Positivity of the mixed loss (the pure losses are in `TwoRatesStockOwnRegularity.lean`) -/
+/-! ## Positivity of the mixed loss (the pure losses are in `StockOwnRegularity.lean`) -/
 
 lemma stockOwnLoss_pos_on (hγh : 0 ≤ γh) (hγr : 0 ≤ γr)
     {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :

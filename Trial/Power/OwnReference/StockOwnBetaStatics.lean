@@ -7,7 +7,7 @@ import Trial.Power.OwnReference.StockOwnSmallBeta
 # Comparative statics in the strength `β` and endpoint structure
 
 This file continues the own-reference fixed-point analysis of the five-state stock
-chain (`Trial/Power/Axioms/TwoRatesStockOwn*.lean`) for the general regime `γr > 0`.
+chain (`Trial/Power/OwnReference/StockOwn*.lean`) for the general regime `γr > 0`.
 
 We prove:
 

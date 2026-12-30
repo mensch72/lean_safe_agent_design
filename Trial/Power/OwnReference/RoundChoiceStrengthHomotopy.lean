@@ -6,7 +6,7 @@ import Trial.Power.OwnReference.RoundChoiceLimits
 /-!
 # Reference and strength homotopies for the reduced two-round choice
 
-This file extends `Trial/Power/Axioms/CandidatePolicyHomotopy.lean` from a
+This file extends `Trial/Power/OwnReference/CandidatePolicyHomotopy.lean` from a
 fixed-score Boltzmann policy to the candidate policy `roundSoftPolicy` of the
 reduced two-round stock choice.  Two continuous parameters are treated:
 

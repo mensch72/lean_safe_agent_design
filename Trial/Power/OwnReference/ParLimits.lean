@@ -5,7 +5,7 @@ import Mathlib.Order.Filter.AtTopBot.Field
 /-!
 # Limits of the constrained family `Par`
 
-This file continues `Trial/Power/Axioms/ParHomotopy.lean` with the asymptotic
+This file continues `Trial/Power/OwnReference/ParHomotopy.lean` with the asymptotic
 behaviour of the constrained policy in its reference and strength parameters.
 -/
 
