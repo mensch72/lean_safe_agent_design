@@ -1,10 +1,23 @@
-import Trial.Power.Axioms.TwoRatesRounds
+import Trial.Power.Axioms.TwoRatesBanned
 
 /-!
 # The initial-ban regime for Theorem C in rounds
 
-This file develops a finite-horizon KKT certificate and an explicit candidate
-whose first positive-use date is selected by a one-dimensional peak condition.
+`notes/two-rates.md`, Section 6. A finite-horizon KKT certificate and an explicit candidate
+whose first positive-use date is selected by a one-dimensional peak condition:
+
+* `roundPeakH`, `roundBanRho`, `roundPeakD`, `roundBanCandV`: the convolution `H_s`, the first
+  tail ratio `ρ_s`, the stock normalisation `D K s` and the candidate with ban length `s`
+  (dormant through `s`, then the geometric tail).
+* `roundBanCandV_plan`, `roundBanCandV_totalUse`: the candidate is a plan using the whole stock
+  whenever `a * roundBanRho a g θ s ≤ 1`; by `roundBan_step_iff` this is the peak condition
+  `H_(s+1) ≤ H_s`.
+* `roundPeakH_eq_roundBanH`, `roundPeakH_succ_sub`: bridge to the notation of
+  `TwoRatesBanned.lean`; the increment of `H` is `a^s roundBanD`.
+* `roundMarginal_roundBanCandV_of_ban`: through the ban prefix (`t ≤ s < K`), the cumulative
+  marginal value `roundMarginal` at `t` is `(a^s C)^(−θ−1)` times `roundBanH a g θ t`.
+* `roundBracket_roundBanCandV_prefix`: hence the exchange brackets of the candidate are
+  nonnegative on its ban prefix wherever `roundBanD a g θ t ≥ 0`.
 -/
 
 namespace SafeAgents
@@ -550,6 +563,125 @@ theorem roundBan_step_iff {a g θ : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
       rw [Real.one_rpow, Real.mul_rpow ha0.le hρ.le, hρpow, hfactor]
       exact hdiv
     exact (Real.rpow_le_rpow_iff (mul_nonneg ha0.le hρ.le) zero_le_one hq).1 hpow
+
+
+/-! ### The buffer between the two notations for `H` and `D` -/
+
+theorem roundPeakB_eq_roundBanE {a g θ : ℝ} (ha0 : 0 < a) :
+    roundPeakB a g θ = roundBanE a g θ := by
+  unfold roundPeakB roundBanE roundBanB
+  rw [mul_left_comm a g, mul_comm a (a ^ θ), ← Real.rpow_add_one ha0.ne' θ]
+
+theorem roundPeakH_eq_roundBanH {a g θ : ℝ} (ha0 : 0 < a) (s : ℕ) :
+    roundPeakH a (roundPeakB a g θ) s = roundBanH a g θ s := by
+  have hb : roundPeakB a g θ = a * roundBanB a g θ := by
+    rw [roundPeakB_eq_roundBanE ha0, roundBanE]
+  unfold roundPeakH roundBanH geomSum
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j hj => ?_
+  have hjs : j ≤ s := by have := Finset.mem_range.mp hj; omega
+  rw [hb, mul_pow]
+  calc a ^ (s - j) * (a ^ j * roundBanB a g θ ^ j)
+      = (a ^ (s - j) * a ^ j) * roundBanB a g θ ^ j := by ring
+    _ = a ^ s * roundBanB a g θ ^ j := by
+          rw [← pow_add, show s - j + j = s by omega]
+
+theorem roundPeakH_succ_sub {a g θ : ℝ} (ha0 : 0 < a) (s : ℕ) :
+    roundPeakH a (roundPeakB a g θ) (s + 1) - roundPeakH a (roundPeakB a g θ) s =
+      a ^ s * roundBanD a g θ s := by
+  rw [roundPeakH_eq_roundBanH ha0 (s + 1), roundPeakH_eq_roundBanH ha0 s]
+  exact roundBanH_succ_sub ha0 s
+
+
+/-- **The cumulative marginal values of the candidate through its ban prefix**:
+for `t ≤ s < K`, `roundMarginal` at `t` is `(a^s C)^(−θ−1)` times `roundBanH a g θ t`. -/
+theorem roundMarginal_roundBanCandV_of_ban {K : ℕ} {a g θ R : ℝ}
+    (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (_hθ : 0 < θ) (hR : 0 < R)
+    {s : ℕ} (hsK : s < K) :
+    ∀ t, t ≤ s →
+      roundMarginal a g θ (roundBanCandV K a g θ R s) t =
+        (a ^ s * (R / roundPeakD K a g θ s)) ^ (-(θ + 1)) * roundBanH a g θ t := by
+  intro t
+  induction t with
+  | zero =>
+      intro hts
+      rw [roundMarginal_zero]
+      have hV0 : roundBanCandV K a g θ R s 0 = a ^ s * (R / roundPeakD K a g θ s) := by
+        rw [roundBanCandV_of_ban a g θ R s (by omega) (by omega)]
+        congr 1
+      have hH0 : roundBanH a g θ 0 = 1 := by
+        simp [roundBanH, geomSum]
+      rw [hV0, hH0, mul_one]
+  | succ t ih =>
+      intro hts
+      have hts' : t ≤ s := by omega
+      rw [roundMarginal_succ, ih hts']
+      set C : ℝ := R / roundPeakD K a g θ s with hC
+      have hCpos : 0 < C := by
+        rw [hC]
+        exact div_pos hR (roundPeakD_pos ha0 ha1 hg0 s)
+      have hVt1 : roundBanCandV K a g θ R s (t + 1) =
+          a ^ (s - (t + 1)) * C := by
+        rw [roundBanCandV_of_ban a g θ R s (by omega) (by omega)]
+      have hHrec : roundBanH a g θ (t + 1) =
+          a * roundBanH a g θ t + (roundPeakB a g θ) ^ (t + 1) := by
+        rw [← roundPeakH_eq_roundBanH ha0 (t + 1), ← roundPeakH_eq_roundBanH ha0 t]
+        exact roundPeakH_succ_a t
+      rw [hHrec]
+      have hcore : g ^ (t + 1) * (roundBanCandV K a g θ R s (t + 1)) ^ (-(θ + 1)) =
+          (a ^ s * C) ^ (-(θ + 1)) * (roundPeakB a g θ) ^ (t + 1) := by
+        rw [hVt1]
+        have hnat : ((s - (t + 1) : ℕ) : ℝ) = (s : ℝ) - (t : ℝ) - 1 := by
+          rw [Nat.cast_sub (by omega : t + 1 ≤ s)]
+          push_cast
+          ring
+        have hL : (a ^ (s - (t + 1))) ^ (-(θ + 1)) =
+            a ^ (((s - (t + 1) : ℕ) : ℝ) * (-(θ + 1))) := by
+          rw [Real.rpow_natCast_mul ha0.le]
+        have hR : (a ^ s * C) ^ (-(θ + 1)) =
+            (a ^ s) ^ (-(θ + 1)) * C ^ (-(θ + 1)) :=
+          Real.mul_rpow (pow_pos ha0 s).le hCpos.le
+        rw [hR]
+        rw [Real.mul_rpow (pow_pos ha0 (s - (t + 1))).le hCpos.le]
+        have hRs : (a ^ s) ^ (-(θ + 1)) = a ^ ((s : ℝ) * (-(θ + 1))) := by
+          rw [Real.rpow_natCast_mul ha0.le]
+        rw [hL, hRs]
+        have hsplit : a ^ ((s : ℝ) * (-(θ + 1))) * a ^ ((θ + 1) * ((t + 1 : ℕ) : ℝ)) =
+            a ^ (((s - (t + 1) : ℕ) : ℝ) * (-(θ + 1))) := by
+          rw [← Real.rpow_add ha0]
+          congr 1
+          rw [hnat]
+          push_cast
+          ring
+        rw [← hsplit]
+        have hb : (roundPeakB a g θ) ^ (t + 1) =
+            g ^ (t + 1) * a ^ ((θ + 1) * ((t + 1 : ℕ) : ℝ)) := by
+          unfold roundPeakB
+          rw [mul_pow]
+          congr 1
+          rw [← Real.rpow_mul_natCast ha0.le]
+        rw [hb]
+        ring
+      rw [hcore]
+      ring
+
+
+/-- **Prefix brackets of the candidate are nonnegative** when the crossing sequence is:
+for `t < s < K` and `0 ≤ roundBanD a g θ t`, `0 ≤ roundBracket a g θ t
+(roundBanCandV K a g θ R s)`. -/
+theorem roundBracket_roundBanCandV_prefix {K : ℕ} {a g θ R : ℝ}
+    (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (hθ : 0 < θ) (hR : 0 < R)
+    {s : ℕ} (hsK : s < K) {t : ℕ} (hts : t < s) (hD : 0 ≤ roundBanD a g θ t) :
+    0 ≤ roundBracket a g θ t (roundBanCandV K a g θ R s) := by
+  rw [roundBracket_eq_roundMarginal_sub]
+  have h0 := roundMarginal_roundBanCandV_of_ban ha0 ha1 hg0 hθ hR hsK t (by omega)
+  have h1 := roundMarginal_roundBanCandV_of_ban ha0 ha1 hg0 hθ hR hsK (t + 1) (by omega)
+  have hCpos : 0 < R / roundPeakD K a g θ s :=
+    div_pos hR (roundPeakD_pos ha0 ha1 hg0 s)
+  have hfac : 0 < (a ^ s * (R / roundPeakD K a g θ s)) ^ (-(θ + 1)) :=
+    Real.rpow_pos_of_pos (mul_pos (pow_pos ha0 s) hCpos) _
+  rw [h1, h0, ← mul_sub, roundBanH_succ_sub ha0 t]
+  exact mul_nonneg hfac.le (mul_nonneg (pow_nonneg ha0.le t) hD)
 
 end TwoRates
 

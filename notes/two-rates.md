@@ -373,7 +373,9 @@ What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/`.
    `exists_roundBanD_crossing`). In `TwoRatesBanPlan.lean` the candidate `roundBanCandV` (an
    initial ban of `s` dates, then the geometric tail) is a plan using the whole stock
    (`roundBanCandV_plan`, `roundBanCandV_totalUse`) whenever `a * roundBanRho a g θ s ≤ 1`, which
-   is the peak condition `roundBanH a b (s + 1) ≤ roundBanH a b s` (`roundBan_step_iff`); the
+   is the peak condition `roundPeakH a b (s + 1) ≤ roundPeakH a b s` (`roundBan_step_iff`). Through
+   the ban prefix the cumulative marginal value is
+   `(a^s C)^(−θ−1) * roundBanH a g θ t` (`roundMarginal_roundBanCandV_of_ban`); the remaining
    bracket check and optimality of this candidate are the next step.
 4. **[Lean, in part]** Choices during the wait: the first case (`choices_course_A_iff`) and, for
    `m a > 1`, the criterion `promiseSum_waitCount_bounded_iff` (`(m a)^θ g > 1`,
