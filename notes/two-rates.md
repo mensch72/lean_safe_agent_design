@@ -490,6 +490,20 @@ uses exactly `R`, and has exact loss and power at `K + 1` (`roundHoldCandV_plan`
 `(a R)^(−θ) + g R^(−θ)` (`roundHoldCandV_two`, `roundHoldCandV_two_eq_roundTwoV`,
 `roundLoss_roundHoldCandV_two`).
 
+**Closed forms of the candidate losses at general `K`** [Lean]. `TwoRatesRoundClosedForms.lean`
+(namespace `SafeAgents.TwoRates`): for the no-ban candidate,
+`roundLoss g θ K (roundCandV K a g θ R) = (R / roundD K a g θ)^(−θ) * roundD K a g θ
+= R^(−θ) * roundD K a g θ^(θ+1)` (`roundLoss_roundCandV`, `roundLoss_roundCandV_eq_rpow`), with
+`roundD` in the rational geometric-sum form `1 + (1 − a) c0 (1 − k^(K−1))/(1 − k)`
+(`roundD_eq_closed`, `geomSum_eq_div`), so the long-term power is
+`θ logb 2 R − (θ + 1) logb 2 (roundD K a g θ)` (`roundL_roundCandV`). For the ban candidate the
+loss is the two geometric blocks
+`(R/roundPeakD)^(−θ) ((a^s)^(−θ) geomSum (g a^θ) (s + 1) + g^(s+1) roundBanRho^(−θ)
+geomSum (roundK g θ) (K − s − 1))` (`roundLoss_roundBanCandV`, fully closed with
+`(1 − r^N)/(1 − r)` in `roundLoss_roundBanCandV_closed` and `roundPeakD_eq_closed`), with the
+power `roundL_roundBanCandV`; at `s = 0` the prefix ratio is the no-ban first ratio
+(`roundBanRho_zero`).
+
 **Worked numbers** [numerically]: `tools/rates/rule_on_stock.py`, `θ = 1`, `R = 1`, and the
 strengths `β = β_A = β_L = β_P = band = floor = scale = 1`, `crit = 0` of `workedPar`, at the
 soft-maximum reference:
