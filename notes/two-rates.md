@@ -565,6 +565,23 @@ from `1` (`stockOwnIterOne_tendsto`); every fixed point lies between them
 (`stockOwnLeast_le_of_fixedPoint`, `le_stockOwnGreatest_of_fixedPoint`), and the fixed point is
 unique exactly when the two extreme ones coincide (`stockOwnFixedPoint_unique_iff`).
 
+**Comparison with the soft-maximum benchmark** [Lean]. `TwoRatesStockOwnSoftComparison.lean`
+writes the map as `stockLogistic (β * gap (r x))` with the clipped shortfall
+`gap r = max 0 (r − ℓ_use) − max 0 (r − ℓ_hold)` (`stockRefGap`,
+`stockOwnNext_eq_stockLogistic_gap`) and `p = stockLogistic (β (ℓ_hold − ℓ_use))`
+(`stockSoftBenchmark`). For `β > 0` and `ℓ_use < ℓ_hold`, `1/2` is a fixed point exactly when
+`r(1/2) ≤ ℓ_use` (`stockOwnFixedPoint_half_iff`) and `p` exactly when `ℓ_hold ≤ r(p)`
+(`stockOwnFixedPoint_soft_iff`); if neither holds, every fixed point lies strictly between
+`1/2` and `p` (`stockOwnFixedPoint_strict_interior`). For `γr > 0`, `r(p) ≤ ℓ_use` makes `1/2`
+the unique fixed point (`stockOwnFixedPoint_half_unique_of_soft_ref_le_use`) and
+`ℓ_hold ≤ r(1/2)` makes `p` the unique one (`stockOwnFixedPoint_soft_unique_of_half_ref_ge_hold`).
+Every fixed point obeys the one-step bracket
+`stockLogistic (β gap (r (1/2))) ≤ x ≤ stockLogistic (β gap (r p))`
+(`stockOwnFixedPoint_endpoint_gap_bracket`), tighter than `[1/2, p]`. Three fully explicit
+numeric examples cover the strict interior and the two unique regimes
+(`explicit_strict_interior_example`, `explicit_unique_half_example`,
+`explicit_unique_soft_example`).
+
 **What is not done.** In the stock chain the two-rates least-loss identities hold at `s0` only up
 to the terminal count of `2` or `1` (the `1` in `V = 1 + a V′`), not exactly as `roundLoss`; the
 chain has fixed counts (`1 + γh^ζ` against `1`), so the no-ban regime is not represented there;

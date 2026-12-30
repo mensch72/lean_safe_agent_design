@@ -419,6 +419,7 @@ import Trial.Power.Axioms.TwoRatesStockOwnConstants
 import Trial.Power.Axioms.TwoRatesStockOwnNoDiscount
 import Trial.Power.Axioms.TwoRatesStockOwnRegularity
 import Trial.Power.Axioms.TwoRatesStockOwnOrder
+import Trial.Power.Axioms.TwoRatesStockOwnSoftComparison
 import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.Bases
 import Trial.Power.BirthsAhead

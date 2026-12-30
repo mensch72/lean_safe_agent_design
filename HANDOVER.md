@@ -127,6 +127,12 @@ monotonicity of the own reference on `[0,1]`, continuity of `stockOwnNext` in `x
 fixed points (`stockOwnLeast`, `stockOwnGreatest`, `exists_least_stockOwnFixedPoint`,
 `exists_greatest_stockOwnFixedPoint`), as limits of the iteration from `1/2` and from `1`
 (`stockOwnIterHalf_tendsto`, `stockOwnIterOne_tendsto`), `stockOwnFixedPoint_unique_iff`;
+`TwoRatesStockOwnSoftComparison.lean`: clipped shortfall `stockRefGap`, soft benchmark
+`stockSoftBenchmark`, `stockOwnNext_eq_stockLogistic_gap`, the exact endpoint tests
+`stockOwnFixedPoint_half_iff` and `stockOwnFixedPoint_soft_iff`, `stockOwnFixedPoint_strict_interior`,
+the unique regimes `stockOwnFixedPoint_half_unique_of_soft_ref_le_use` and
+`stockOwnFixedPoint_soft_unique_of_half_ref_ge_hold`, the bracket
+`stockOwnFixedPoint_endpoint_gap_bracket`, and three explicit examples;
 `TwoRatesStockOwnConstants.lean`:
 closed forms `stockOwnHoldLoss`, `stockOwnUseLoss`, `stockOwnStartHoldLoss`, `stockOwnStartUseLoss`
 and `stockOwn_holdLoss_lt_useLoss`), with the general evaluation
