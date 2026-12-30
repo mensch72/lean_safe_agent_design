@@ -1,7 +1,7 @@
 # Two rates: how fast the future fades for a person, and for the robot
 
 *30 December 2026. A proposal, written down after a question of the user. The sums, the loss-sum bounds, the `a < g` / `g ≤ a` sum criteria, the equality case, the bound on the growth of assets and the first case of choices during the wait are in Lean
-(`Trial/Power/Axioms/TwoRates.lean`); the mere wait in the metric of the main theorem is in
+(`Trial/Power/Axioms/TwoRates.lean`), as are the ranges in which A and B hold together; the mere wait in the metric of the main theorem is in
 `Trial/Power/Axioms/TwoRatesWait.lean` (`V` and `V_L` of a wait, the difference of `V_L` as
 `g^K` times the `promiseSum`, and the two criteria for one promise: never pays if `a < g` and
 the later loss is above the bound, pays from some `K₀` on if `g ≤ a < 1`). The axioms are not

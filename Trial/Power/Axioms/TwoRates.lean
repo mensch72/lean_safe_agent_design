@@ -32,6 +32,12 @@ less in `V_L`.
   (that is `rbar < ω_r` or `ζ ω_H ≤ ω_r`).
 * **`choices_course_A_iff`**: with `m` choices at each stay the factor is `m a`, and
   `m a < g` exactly if `ω_r + ln m / d < ζ ω_H`.
+* **`waitB_growth_exp_iff`**: with other options that grow at rate `β` the discount of the loss
+  is `e^(−(ω_r + (1 + η/ζ)β) d)`, and Axiom B holds exactly if `ζ ω_H ≤ ω_r + (1 + η/ζ) β`.
+* **`waitA_and_waitB_growth_iff`**: A and B together hold exactly for
+  `ω_r < ζ ω_H ≤ ω_r + (1 + η/ζ) β`.
+* **`waitA_and_waitB_restricted_iff`**: with assets of growth at most `e^(r̄ d)`, A and B
+  together hold exactly for `r̄ < ω_r < ζ ω_H`.
 -/
 
 namespace SafeAgents
@@ -799,6 +805,47 @@ theorem choices_course_A_iff {m ζ ωH ωr d : ℝ} (hm : 0 < m) (hd : 0 < d) :
     have h2 : (ωr + Real.log m / d) * d = ωr * d + Real.log m := by
       field_simp [hd.ne']
     linarith
+
+
+/-- **Axiom B when the other options grow at rate `β`**: the discount of the person's loss is
+`e^(−(ω_r + (1 + η/ζ)β) d)` in place of `e^(−ω_r d)`; the sum condition holds exactly if
+`ζ ω_H ≤ ω_r + (1 + η/ζ) β`. -/
+theorem waitB_growth_exp_iff {ζ η β ωH ωr d : ℝ} (hd : 0 < d) :
+    (∀ R : ℝ, 0 < R → Real.exp (-(ζ * ωH * d)) * R < 1 → ∃ K0 : ℕ, ∀ K ≥ K0,
+        R ^ K * waitWeight (Real.exp (-(ζ * ωH * d)))
+          (Real.exp (-((ωr + (1 + η / ζ) * β) * d))) K ≤ 1) ↔
+      ζ * ωH ≤ ωr + (1 + η / ζ) * β := by
+  have h := waitB_iff (a := Real.exp (-(ζ * ωH * d)))
+    (g := Real.exp (-((ωr + (1 + η / ζ) * β) * d))) (Real.exp_pos _) (Real.exp_pos _)
+  rw [h]
+  exact exp_wait_le hd
+
+/-- **Axioms A and B together, with other options that grow at rate `β`**: they hold exactly for
+`ω_r < ζ ω_H ≤ ω_r + (1 + η/ζ) β`. This is the first range of Section 5 of the note. -/
+theorem waitA_and_waitB_growth_iff {ζ η β ωH ωr d : ℝ} (hd : 0 < d) :
+    (gammaH ωH ^ ζ < gammaR ωr ∧
+      ∀ R : ℝ, 0 < R → Real.exp (-(ζ * ωH * d)) * R < 1 → ∃ K0 : ℕ, ∀ K ≥ K0,
+        R ^ K * waitWeight (Real.exp (-(ζ * ωH * d)))
+          (Real.exp (-((ωr + (1 + η / ζ) * β) * d))) K ≤ 1) ↔
+      ωr < ζ * ωH ∧ ζ * ωH ≤ ωr + (1 + η / ζ) * β := by
+  rw [gammaH_rpow_lt_gammaR_iff, waitB_growth_exp_iff hd]
+
+/-- **Axioms A and B together, with a bound `r̄` on the growth of the asset**: they hold exactly
+for `r̄ < ω_r < ζ ω_H`, that is `γ_h^ζ < γ_r < e^(−r̄)`. This is the second range of Section 5
+of the note. -/
+theorem waitA_and_waitB_restricted_iff {ζ ωH ωr rbar d : ℝ} (hd : 0 < d) :
+    (gammaH ωH ^ ζ < gammaR ωr ∧
+      ∀ R : ℝ, 0 < R → R ≤ Real.exp (rbar * d) →
+        Real.exp (-(ζ * ωH * d)) * R < 1 → ∃ K0 : ℕ, ∀ K ≥ K0,
+          R ^ K * waitWeight (Real.exp (-(ζ * ωH * d))) (Real.exp (-(ωr * d))) K ≤ 1) ↔
+      rbar < ωr ∧ ωr < ζ * ωH := by
+  rw [gammaH_rpow_lt_gammaR_iff, waitB_restricted_exp_iff hd]
+  constructor
+  · rintro ⟨h1, h2 | h2⟩
+    · exact ⟨h2, h1⟩
+    · exact absurd h1 (not_lt.mpr h2)
+  · rintro ⟨h1, h2⟩
+    exact ⟨h2, Or.inl h1⟩
 
 end TwoRates
 

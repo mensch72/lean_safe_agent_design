@@ -19,8 +19,9 @@ begun in `Trial/Power/Axioms/TwoRates.lean`: the sums of a mere wait (`geomSum`,
 their closed forms, the loss-sum bounds behind Axioms A and B, the bounded/unbounded
 dichotomy (`promiseSum_bounded_iff`, `waitB_iff`), the equality case at `a = g`
 (`promiseSum_at_eq_bounds`, `geomSum_max_eq_iff`), the bound on the growth of assets
-(`waitB_restricted_iff`, `waitB_restricted_exp_iff`) and the first case of choices during the
-wait (`choices_course_A_iff`); and the mere wait in the metric of the main theorem
+(`waitB_restricted_iff`, `waitB_restricted_exp_iff`), the ranges in which A and B hold together
+(`waitA_and_waitB_growth_iff`, `waitA_and_waitB_restricted_iff`) and the first case of choices
+during the wait (`choices_course_A_iff`); and the mere wait in the metric of the main theorem
 (`Trial/Power/Axioms/TwoRatesWait.lean`: `waitHier_metricV`, `waitHier_metricVL`,
 `waitHier_metricVL_sub`, and for one promise `waitHier_promise_not_pays` (`a < g`) and
 `waitHier_promise_pays_eventually` (`g ≤ a < 1`)). No axiom is stated on a model yet.** The session that wrote
