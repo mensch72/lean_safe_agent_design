@@ -76,6 +76,7 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
 * **`waitHier_asset_value_tendsto_zero_gen`**, **`waitHier_asset_value_tendsto_zero_fixed_gen`**,
   **`waitHier_asset_value_tendsto_zero_lt_gen`**: the three vanishing results for the value of an
   asset at the edge, for a general unit of volume `p₀ > 0`.
+* **`waitHier_axiomA_witness_gen`**: the witness of Axiom A for a general unit of volume `p₀ > 0`.
 -/
 
 namespace SafeAgents
@@ -1708,6 +1709,23 @@ theorem waitHier_asset_value_tendsto_zero_lt_gen {d : ℝ} (hd : 0 < d) (m : Met
 
 /-! ### General unit of volume `p₀` -/
 
+
+
+/-- **Axiom A on a mere wait for a general unit of volume `p₀`**: if
+`p₀^(ζ−1) expFactor ω_H d ^ ζ < expFactor ω_r d`, there is a promise that never pays, however
+long the wait before it is. -/
+theorem waitHier_axiomA_witness_gen {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : 0 < m.p₀)
+    (hag : m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ < expFactor m.ωr d) :
+    ∃ (Vx0 Vy0 Lx Ly : ℝ), 1 ≤ Vx0 ∧ Vx0 < Vy0 ∧
+      ∀ K : ℕ, (waitHier K d).metricVL m (fun _ _ => Vx0) (fun _ => Lx) [⟨(), 0⟩] ≤
+        (waitHier K d).metricVL m (fun _ _ => Vy0) (fun _ => Ly) [⟨(), 0⟩] := by
+  refine ⟨1, 2, 0, (1 / m.ωr) * (1 - expFactor m.ωr d) * (m.η / m.ζ) * 1 *
+      (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ / (expFactor m.ωr d - m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ)),
+    le_rfl, one_lt_two, fun K => ?_⟩
+  refine waitHier_promise_not_pays_gen hd m hζ hξ hη hr hp hag le_rfl (by norm_num)
+    (by norm_num) ?_ K
+  norm_num
 
 end TwoRates
 
