@@ -55,7 +55,14 @@ courses of events give `waitCount (m a)` (`choiceWaitHier_count`), goals as stat
 (`account_bounded_iff`); along a finite play and on a finite hierarchy of height at most `N` the
 account is at most `horizonBound M R N = M ∑_{i<N+1} R^i` (`FinitePlay.account_le_horizonBound`,
 `FinitePlay.account_le_horizonBound_of_height_le`), and `M/(1 − R)` if `R < 1`
-(`FinitePlay.account_le_inv`) in `Trial/Power/Axioms/TwoRatesAccountFinite.lean`. Theorem C in rounds is in `Trial/Power/Axioms/TwoRatesRounds.lean`: the
+(`FinitePlay.account_le_inv`) in `Trial/Power/Axioms/TwoRatesAccountFinite.lean`; general play:
+`TwoRatesPlayAccount.lean` (`playAccount_closed`, `playAccount_closed_prefProd`,
+`playAccount_const`, `playAccount_bounded_of_contracting`, `playAccount_unbounded_of_eventually_one_le`,
+`periodic_prod_eq`) and `TwoRatesGeneralAccount.lean` (`accountAlong`, `accountWeight`,
+`accountAlong_closed`, `accountAlong_prefix_formula_not_valid`, `accountAlong_le_of_periodic`,
+`accountAlong_unbounded_of_periodic_one_le`, `twoCycleAccount_bounded`); finite acyclic graphs:
+`TwoRatesAccountAcyclic.lean` (`pathAccount_bound`, `follows_length_le_card_of_acyclic`,
+`pathAccount_bound_of_acyclic`, `pathAccount_bound_of_acyclic_simple`, `acyclic_of_rank`). Theorem C in rounds is in `Trial/Power/Axioms/TwoRatesRounds.lean`: the
 exchange bracket under shifting use between neighbouring dates (`roundExchange_nonneg`,
 `roundExchange_nonpos`), the ban at the first date (`roundBan_first`:
 `1 ≤ a + g a^(θ+1)`, i.e. `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`), the geometric counts

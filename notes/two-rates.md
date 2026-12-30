@@ -534,6 +534,30 @@ at most `N` has every play's account at most `horizonBound M R N`
 independent of the length (`FinitePlay.account_le_inv`). A branching diamond with `u = 1`,
 `ρ = 2` attains the bound `7`.
 
+**The account along a general play** [Lean]. `TwoRatesPlayAccount.lean` and
+`TwoRatesGeneralAccount.lean` (namespace `SafeAgents.TwoRates`): for a factor sequence `ρ` and
+increments `u`, the recursion `m 0 = u 0`, `m (n+1) = u (n+1) + ρ n * m n` has the closed form
+`m N = ∑_{k ≤ N} u k * ∏_{j < N − k} ρ (k + j)` (`playAccount_closed`; with prefix products for
+nonzero factors, `playAccount_closed_prefProd`: `u k * prefProd ρ N / prefProd ρ k`;
+`accountAlong_closed` with `accountWeight`), and constant factors recover the mere-wait
+`account` (`playAccount_const`, `accountAlong_const`). Note the factor of `u k` is the product
+of the steps after `k`, not before: the prefix-product formula fails (`accountAlong_prefix_formula_not_valid`).
+Boundedness: uniform contraction `0 ≤ ρ n ≤ θ < 1` with `0 ≤ u n ≤ M` gives `m N ≤ M/(1 − θ)`
+(`accountAlong_le_of_uniform_contraction`, `playAccount_bounded_of_contracting`); `ρ n ≥ 1`
+eventually with `u n ≥ c > 0` gives unboundedness (`accountAlong_unbounded_of_eventually_one_le`,
+`playAccount_unbounded_of_eventually_one_le`, even `→ +∞`: `playAccount_tendsto_atTop_of_eventually_one_le`);
+for strictly positive `L`-periodic factors, period product `q < 1` gives boundedness
+(`accountAlong_le_of_periodic`) and `q ≥ 1` unboundedness
+(`accountAlong_unbounded_of_periodic_one_le`); explicit two-cycle with factors `2` and `1/4`
+(product `1/2`, first factor above `1`): bound `24` (`twoCycleAccount_bounded`).
+`TwoRatesAccountAcyclic.lean` (namespace `SafeAgents.TwoRatesFinite`): a play is a list of
+states with `pathAccount`; `|pathAccount| ≤ M geomSum R (length)` (`pathAccount_bound`); in a
+finite acyclic graph (`Acyclic`, `Follows`) a play repeats no state
+(`follows_nodup_of_acyclic`) and has length at most `|V|` (`follows_length_le_card_of_acyclic`),
+so every play's account is at most `M geomSum R |V|` (`pathAccount_bound_of_acyclic`) and at
+most `M |V| (max 1 R)^|V|` (`pathAccount_bound_of_acyclic_simple`); a strict rank gives
+acyclicity (`acyclic_of_rank`).
+
 **Worked numbers** [numerically]: `tools/rates/rule_on_stock.py`, `θ = 1`, `R = 1`, and the
 strengths `β = β_A = β_L = β_P = band = floor = scale = 1`, `crit = 0` of `workedPar`, at the
 soft-maximum reference:

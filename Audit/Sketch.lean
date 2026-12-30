@@ -405,6 +405,9 @@ import Trial.Power.Axioms.SumForm
 import Trial.Power.Axioms.TwoRates
 import Trial.Power.Axioms.TwoRatesAccount
 import Trial.Power.Axioms.TwoRatesAccountFinite
+import Trial.Power.Axioms.TwoRatesPlayAccount
+import Trial.Power.Axioms.TwoRatesAccountAcyclic
+import Trial.Power.Axioms.TwoRatesGeneralAccount
 import Trial.Power.Axioms.TwoRatesBanned
 import Trial.Power.Axioms.TwoRatesBanPlan
 import Trial.Power.Axioms.TwoRatesChoice
