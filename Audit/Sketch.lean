@@ -406,11 +406,13 @@ import Trial.Power.Axioms.TwoRates
 import Trial.Power.Axioms.TwoRatesAccount
 import Trial.Power.Axioms.TwoRatesAccountAcyclic
 import Trial.Power.Axioms.TwoRatesAccountFinite
+import Trial.Power.Axioms.TwoRatesBanComparison
 import Trial.Power.Axioms.TwoRatesBanPlan
 import Trial.Power.Axioms.TwoRatesBanned
 import Trial.Power.Axioms.TwoRatesCandFeasibility
 import Trial.Power.Axioms.TwoRatesChoice
 import Trial.Power.Axioms.TwoRatesChoiceWait
+import Trial.Power.Axioms.TwoRatesDateStatics
 import Trial.Power.Axioms.TwoRatesChoices
 import Trial.Power.Axioms.TwoRatesGeneralAccount
 import Trial.Power.Axioms.TwoRatesHoldFirst

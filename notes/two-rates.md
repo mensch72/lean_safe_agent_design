@@ -653,7 +653,17 @@ subtrahends disappear and the geometric tail lengths are exactly `N`; the closed
 `tendsto_roundBanRho_horizon`), are strictly monotone in the horizon
 (`strictMono_roundD_succ`, `strictMono_roundPeakD_add_ban`), and the tail difference is explicit
 (`roundDInf_sub_roundD_succ`, `dist_roundD_succ_eq_tail`) in
-`Trial/Power/Axioms/TwoRatesHorizonTail.lean`. The own-reference fixed point, its branches and its
+`Trial/Power/Axioms/TwoRatesHorizonTail.lean`. Ban comparisons: the normalised peak weight
+`b^s / roundPeakH a b s` strictly decreases with the ban length `s`, hence `roundBanRho` strictly
+decreases (`roundPeakH_pow_div_succ_lt`, `strictAnti_roundBanRho`) and stays below the no-ban
+constants (`roundBanRho_lt_roundC0`, `roundK_lt_roundC0`) in
+`Trial/Power/Axioms/TwoRatesBanComparison.lean`. Date statics: restarting the suffix clock at each
+date, the prefix loss, the discounted remaining loss and the remaining use are monotone in the
+prefix length while the undiscounted suffix loss need not be; the date-one continuation after
+holding first is the fresh tail problem and compares strictly with the longer no-ban candidate
+(`Trial/Power/Axioms/TwoRatesDateStatics.lean`: `roundSuffix_one_roundHoldSucc`,
+`roundPlanChoiceAt_one`, `roundLoss_mono_prefix`, `roundTotalUse_roundSuffix_antitone`,
+`roundLoss_roundSuffix_discounted_antitone`). The own-reference fixed point, its branches and its
 parameter homotopies are in `notes/own-reference-homotopy.md`.
 
 ## References
