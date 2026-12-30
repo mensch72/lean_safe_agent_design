@@ -85,6 +85,8 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
   release at once (adding `ε` to the count at the start only) lowers it, for all `0 ≤ ε ≤ 1`.
 * **`waitHier_once_pos`**: for `ε > 0` a release at once lowers `V_L` at the start by a positive
   amount.
+* **`waitHier_axiomB_strict`**: for `g ≤ a < 1`, `a R < 1` and `0 < ε ≤ 1`, a release of
+  `ε R^K` after `K` stays is, for all large `K`, strictly worse for `V_L` than a release at once.
 -/
 
 namespace SafeAgents
@@ -1931,6 +1933,72 @@ theorem waitHier_once_pos {d : ℝ} (hd : 0 < d) (m : MetricPar)
     Real.rpow_lt_rpow_of_neg hWpos (by linarith) (by linarith)
   apply mul_pos htw
   linarith
+
+
+/-- **Axiom B on the mere wait, strict form (`g ≤ a < 1`)**: for `R` with `a R < 1` and
+`0 < ε ≤ 1`, a release of `ε R^K` after `K` stays is, for all large `K`, strictly worse for `V_L`
+at the start than a release at once. -/
+theorem waitHier_axiomB_strict {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : m.p₀ = 1)
+    {V0 Lx : ℝ} (hV0 : 1 ≤ V0)
+    (hga : expFactor m.ωr d ≤ expFactor m.ωH d ^ m.ζ)
+    (ha1 : expFactor m.ωH d ^ m.ζ < 1)
+    {R : ℝ} (hR : 0 < R) (haR : expFactor m.ωH d ^ m.ζ * R < 1)
+    {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1) :
+    ∃ K0 : ℕ, ∀ K ≥ K0,
+      (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+        (waitHier K d).metricVL m (fun _ _ => V0 + ε * R ^ K) (fun _ => Lx) [⟨(), 0⟩] <
+      stayExp m.ωr d *
+        (waitCount (expFactor m.ωH d ^ m.ζ) V0 K ^ (-(m.η / m.ζ)) -
+          (waitCount (expFactor m.ωH d ^ m.ζ) V0 K + ε) ^ (-(m.η / m.ζ))) := by
+  set a : ℝ := expFactor m.ωH d ^ m.ζ with ha_def
+  set g : ℝ := expFactor m.ωr d with hg_def
+  set θ : ℝ := m.η / m.ζ with hθ_def
+  have ha0 : 0 < a := Real.rpow_pos_of_pos (Real.exp_pos _) _
+  have hg0 : 0 < g := Real.exp_pos _
+  have hg1 : g < 1 := expFactor_lt_one hr hd
+  have hθ0 : 0 < θ := div_pos hη hζ
+  have htw : 0 < stayExp m.ωr d := div_pos (sub_pos.2 hg1) hr
+  set M : ℝ := 1 / (1 - a) + V0 with hM
+  have hM0 : 0 < M := by
+    have h1 : 0 < 1 / (1 - a) := by positivity
+    rw [hM]; linarith
+  have hcpos : 0 < stayExp m.ωr d * θ * ((M + 1) ^ (-(θ + 1)) * ε) := by
+    have h1 : 0 < (M + 1) ^ (-(θ + 1)) := Real.rpow_pos_of_pos (by linarith) _
+    positivity
+  have hlim := waitHier_asset_value_tendsto_zero hd m hζ hξ hη hr hp (V0 := V0) (ε := ε)
+    (Lx := Lx) hV0 hε0.le hR hga ha1 haR
+  have hev : ∀ᶠ K : ℕ in atTop,
+      (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+        (waitHier K d).metricVL m (fun _ _ => V0 + ε * R ^ K) (fun _ => Lx) [⟨(), 0⟩] <
+        stayExp m.ωr d * θ * ((M + 1) ^ (-(θ + 1)) * ε) :=
+    hlim.eventually (Iio_mem_nhds hcpos)
+  rw [Filter.eventually_atTop] at hev
+  obtain ⟨K0, hK0⟩ := hev
+  refine ⟨K0, fun K hK => ?_⟩
+  have hW1 : 1 ≤ waitCount a V0 K := one_le_waitCount ha0.le hV0 K
+  have hWpos : 0 < waitCount a V0 K := by linarith
+  have hWle : waitCount a V0 K ≤ M := waitCount_le_of_lt_one ha0.le ha1 hV0 K
+  have hdiff := (rpow_neg_sub_bounds (θ := θ) (x := waitCount a V0 K)
+    (y := waitCount a V0 K + ε) (M := M + 1) hθ0 hW1 (le_add_of_nonneg_right hε0.le)
+    (by linarith)).1
+  have hdiff' : θ * (M + 1) ^ (-(θ + 1)) * ε ≤
+      waitCount a V0 K ^ (-θ) - (waitCount a V0 K + ε) ^ (-θ) := by
+    have hεeq : waitCount a V0 K + ε - waitCount a V0 K = ε := by ring
+    rwa [hεeq] at hdiff
+  have honce : stayExp m.ωr d * θ * ((M + 1) ^ (-(θ + 1)) * ε) ≤
+      stayExp m.ωr d * (waitCount a V0 K ^ (-θ) - (waitCount a V0 K + ε) ^ (-θ)) := by
+    have h5 : θ * ((M + 1) ^ (-(θ + 1)) * ε) ≤
+        waitCount a V0 K ^ (-θ) - (waitCount a V0 K + ε) ^ (-θ) := by
+      have := hdiff'
+      linarith [show θ * ((M + 1) ^ (-(θ + 1)) * ε) =
+        θ * (M + 1) ^ (-(θ + 1)) * ε by ring]
+    calc stayExp m.ωr d * θ * ((M + 1) ^ (-(θ + 1)) * ε)
+        = stayExp m.ωr d * (θ * ((M + 1) ^ (-(θ + 1)) * ε)) := by ring
+      _ ≤ stayExp m.ωr d *
+          (waitCount a V0 K ^ (-θ) - (waitCount a V0 K + ε) ^ (-θ)) :=
+          mul_le_mul_of_nonneg_left h5 htw.le
+  exact lt_of_lt_of_le (hK0 K hK) honce
 
 end TwoRates
 
