@@ -1148,6 +1148,33 @@ a zero of the quadratic (`stockOwnMiddleFold_iff_quad`), and for a strict middle
 derivative of `y ↦ stockOwnPhi ... y` vanishes at `x` exactly when the middle derivative vanishes
 (`hasDerivAt_stockOwnPhi_zero_iff_middleDeriv`).
 
+**Sharp total multiplicity: at most three fixed points** [Lean].
+`StockOwnTotalCardinality.lean` (namespace `…OwnFixedPoint.TotalCardinality`): for all `γh > 0`,
+`η/ζ > 0`, `γr ≥ 0` and `β ≥ 0` there are no four strictly ordered own-reference fixed points
+(`false_of_four_ordered_stockOwnFixedPoint`), covering the degenerate cases `γr = 0` (unique) and
+`β = 0` (unique `1/2`), the strict outer regimes, the middle regime (quadratic derivative
+obstruction) and the two kink boundaries (`StockOwnTotalBoundary`). Hence the set
+`stockOwnFixedPoints γh ζ γr η β` has at most three elements
+(`encard_stockOwnFixedPoints_le_three`, `ncard_stockOwnFixedPoints_le_three`,
+`finite_stockOwnFixedPoints`), and the bound is sharp: the explicit intermediate example
+`γh = 3, ζ = 1, γr = 9/5, η = 3, β = 2 log 2` has exactly three
+(`encard_stockOwnFixedPoints_intermediate_example`).
+
+**A bounded `Par` component projects onto a finite interval** [Lean].
+`ParFiniteComponentExample.lean` (namespace `…Constrained.ParFiniteComponent`): for the explicit
+example `finitePar`/`finitePoint` the zero-based own-reference component projects onto a finite
+interval: there is `b` with `log 3 ≤ b < log 16` such that
+`Prod.fst '' connectedComponentIn finiteGraph (0, 0) = Icc 0 b`
+(`finite_component_projection_eq_Icc`), hence the projection is not `Ici 0`
+(`finite_component_projection_ne_Ici`). The proof exhibits a continuous branch
+`finiteBranch t ∈ finiteGraph` for `t ∈ [0, log 3]` (`finiteBranch_mem_connectedComponent`,
+`finite_Icc_log_three_subset_fst_connectedComponent`), shows the component stays below the line
+`r = 7` because the graph avoids it and `7` is never an own reference
+(`finite_connectedComponentIn_subset_lt_seven`), while at scale `log 16` every own reference is
+above `7` (`finite_log_sixteen_not_mem_fst_connectedComponent`); so the component is clopenly
+separated from scale `log 16` and the a priori `Icc 0 b` or `Ici 0` alternative
+(`fst_connectedComponentIn_parOwnGraph_zero_eq_Icc_or_Ici`) cannot be `Ici 0`.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
@@ -1156,11 +1183,8 @@ thresholds are sufficient, not known to be sharp; the improved `improvedLossRati
 `StockOwnExactThreshold.lean` gives the exact optimal uniform ratio in that regime. The
 general-strength projections are proved in `StockOwnGeneralBetaProjection.lean` (in `γr`),
 `StockOwnBetaGeneralProjection.lean` (in `β`) and `StockOwnEtaGeneralProjection.lean` (in `η`);
-the `ζ` and `γh` slices at arbitrary strength remain open. `StockOwnGeneralMultiplicity.lean` excludes four
-ordered middle-regime fixed points at any positive strength and `StockOwnTotalMultiplicity.lean`
-allows at most one fixed point in each strict outer regime, but no bound on the total number of
-fixed points at general strength is proved (fixed points with the own reference exactly at one of
-the two continuation powers are not counted). For the
+the `ζ` and `γh` slices at arbitrary strength remain open. the total number of own-reference fixed points at general strength is at most three
+(`StockOwnTotalCardinality.lean`), and the bound is sharp. For the
 constrained family `Par` the own-reference graph can be disconnected (the `jumpPar` example), and
 general own-reference branches beyond the explicit `highPoint`/`lowPoint` cases are not
 classified. For the steerability own reference the homotopy is complete for one overseer and for

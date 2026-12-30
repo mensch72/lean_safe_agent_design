@@ -431,6 +431,7 @@ import Trial.Power.OwnReference.GeneralContinuation
 import Trial.Power.OwnReference.MonotoneParameterProjection
 import Trial.Power.OwnReference.ParContinuity
 import Trial.Power.OwnReference.ParFiniteComponentBase
+import Trial.Power.OwnReference.ParFiniteComponentExample
 import Trial.Power.OwnReference.ParGeneralOwnCompactness
 import Trial.Power.OwnReference.ParGeneralOwnHomotopy
 import Trial.Power.OwnReference.ParGeneralOwnProjection
@@ -510,6 +511,7 @@ import Trial.Power.OwnReference.StockOwnSoftComparison
 import Trial.Power.OwnReference.StockOwnSoftThreshold
 import Trial.Power.OwnReference.StockOwnTotalMultiplicity
 import Trial.Power.OwnReference.StockOwnTotalBoundary
+import Trial.Power.OwnReference.StockOwnTotalCardinality
 import Trial.Power.OwnReference.StockOwnZeroStrengthLimit
 import Trial.Power.OwnReference.StockOwnZetaZeroBoundary
 import Trial.Power.OwnReference.StockOwnZetaSlice
