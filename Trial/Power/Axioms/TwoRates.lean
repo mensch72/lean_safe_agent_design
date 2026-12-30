@@ -51,6 +51,9 @@ less in `V_L`.
   `ω_r ≤ r < ζ ω_H`: at `R = e^(r d)` one has `a R < 1` and `R^K w(K) > 1` for every `K ≥ 1`.
 * **`theoremC_T0_pos`**, **`bits_held_pos`**: for positive rates the ban `T₀` and the bits held
   back in Theorem C are positive.
+* **`geomSum_tendsto_inv`**, **`rounds_share`**: `geomSum r K → 1/(1 − r)` for `0 ≤ r < 1`; with
+  use of the share `1 − k` every round the count over `K` rounds tends to the share
+  `(1 − k)/(1 − γ_h^ζ k)` of what is left (Theorem C in rounds).
 -/
 
 namespace SafeAgents
@@ -1069,6 +1072,28 @@ theorem bits_held_pos {ζ η ωH ωr : ℝ} (hζ : 0 < ζ) (hη : 0 < η) (hωH 
   apply Real.logb_pos one_lt_two
   have h1 : 0 < (ζ + η) * ωH / ωr := by positivity
   linarith
+
+
+/-- **The geometric sum converges**: for `0 ≤ r < 1`, `geomSum r K → 1/(1 − r)`. -/
+theorem geomSum_tendsto_inv {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
+    Tendsto (fun K : ℕ => geomSum r K) atTop (nhds (1 / (1 - r))) := by
+  have h1 : 1 - r ≠ 0 := by linarith
+  have h2 := tendsto_pow_atTop_nhds_zero_of_lt_one hr0 hr1
+  have h3 : Tendsto (fun K : ℕ => (1 - r ^ K) / (1 - r)) atTop (nhds ((1 - 0) / (1 - r))) :=
+    (tendsto_const_nhds.sub h2).div_const (1 - r)
+  rw [sub_zero] at h3
+  refine h3.congr fun K => ?_
+  rw [← geomSum_mul_one_sub r K]
+  field_simp [h1]
+
+/-- **The share of the count in rounds** (Theorem C of the note): if a stock is used by the
+share `1 − k` every round, `n_t = (1 − k) k^t R`, and `a = γ_h^ζ`, then `V_0` over `K` rounds is
+`(1 − k) R geomSum (a k) K`, and for `a k < 1` its limit is the share
+`(1 − k)/(1 − γ_h^ζ k)` of what is left. -/
+theorem rounds_share {a k R : ℝ} (hak0 : 0 ≤ a * k) (hak1 : a * k < 1) :
+    Tendsto (fun K : ℕ => (1 - k) * R * geomSum (a * k) K) atTop
+      (nhds ((1 - k) * R * (1 / (1 - a * k)))) :=
+  (geomSum_tendsto_inv hak0 hak1).const_mul ((1 - k) * R)
 
 end TwoRates
 
