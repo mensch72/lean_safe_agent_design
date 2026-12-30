@@ -55,6 +55,8 @@ less in `V_L`.
   for `0 ≤ r < 1`; with use of the share `1 − k` every round the count over `K` rounds tends to
   the share `(1 − k)/(1 − γ_h^ζ k)` of what is left (Theorem C in rounds), in particular with
   `k = γ_r^(ζ/(ζ + η))`.
+* **`example_two_two_one`**: the example of Section 7 (`ζ = η = 2`, `β = 1`): the bits held are
+  at most `1` exactly if `ω_H/ω_r ≤ 3/4`, and a ratio with `1/2 < ω_H/ω_r` exists.
 -/
 
 namespace SafeAgents
@@ -1119,6 +1121,21 @@ theorem rounds_share_gamma {ζ η ωH ωr R : ℝ} (hζ : 0 < ζ) (hη : 0 < η)
   have hk1 : gammaR ωr ^ (ζ / (ζ + η)) < 1 := Real.rpow_lt_one hγR0.le hγR1 hexp
   refine rounds_share (mul_nonneg ha0 hk0) ?_
   nlinarith
+
+
+/-- **Example of Section 7**: with `ζ = η = 2` and `β = 1`, the bits held back are
+`(1/2) log₂ (1 + 4 ω_H/ω_r) ≤ 1` exactly if `ω_H/ω_r ≤ 3/4`, and such a ratio exists with
+`ω_H/ω_r > 1/2`. -/
+theorem example_two_two_one :
+    (∀ x : ℝ, 0 ≤ x → ((1 / 2 : ℝ) * Real.logb 2 (1 + 4 * x) ≤ 1 ↔ x ≤ 3 / 4)) ∧
+      (∃ x : ℝ, (1 / 2 : ℝ) < x ∧ x ≤ 3 / 4) := by
+  constructor
+  · intro x hx
+    have h := bits_held_iff (ζ := 2) (η := 2) (ωH := x) (ωr := 1) (β := 1)
+      (by norm_num) (by norm_num) hx (by norm_num)
+    norm_num at h
+    exact h
+  · exact ⟨5 / 8, by norm_num, by norm_num⟩
 
 end TwoRates
 
