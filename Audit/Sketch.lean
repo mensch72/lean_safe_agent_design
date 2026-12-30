@@ -420,6 +420,7 @@ import Trial.Power.Axioms.TwoRatesPlayAccount
 import Trial.Power.Axioms.TwoRatesPolicy
 import Trial.Power.Axioms.TwoRatesRoundClosedForms
 import Trial.Power.Axioms.TwoRatesRoundKChoice
+import Trial.Power.Axioms.TwoRatesRoundSuffixChoice
 import Trial.Power.Axioms.TwoRatesRounds
 import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.OwnReference.AbstractFixedPointSelection
@@ -469,6 +470,7 @@ import Trial.Power.OwnReference.StockOwnContraction
 import Trial.Power.OwnReference.StockOwnCrossing
 import Trial.Power.OwnReference.StockOwnDisplacementInterlacing
 import Trial.Power.OwnReference.StockOwnDynamics
+import Trial.Power.OwnReference.StockOwnEndpointSelectionLimits
 import Trial.Power.OwnReference.StockOwnEtaGeneralProjection
 import Trial.Power.OwnReference.StockOwnEtaGlobalProjection
 import Trial.Power.OwnReference.StockOwnEtaInfinity
@@ -530,6 +532,7 @@ import Trial.Power.OwnReference.StockOwnStrictParameterStatics
 import Trial.Power.OwnReference.StockOwnTotalMultiplicity
 import Trial.Power.OwnReference.StockOwnTotalBoundary
 import Trial.Power.OwnReference.StockOwnTotalCardinality
+import Trial.Power.OwnReference.StockOwnUniqueCardinality
 import Trial.Power.OwnReference.StockOwnZeroStrengthLimit
 import Trial.Power.OwnReference.StockOwnZetaSelectionRegularity
 import Trial.Power.OwnReference.StockOwnZetaZeroBoundary

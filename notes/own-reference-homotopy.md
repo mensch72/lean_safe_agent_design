@@ -1406,6 +1406,26 @@ slice the threshold is neither monotone nor antitone
 `not_antitone_stockOwnFoldStrengthThreshold_gammaR_three_one_one`), so monotonicity in `γr` fails
 without the loss condition.
 
+**Uniqueness below the fold threshold** [Lean]. `StockOwnUniqueCardinality.lean` (namespace
+`…OwnFixedPoint.UniqueCardinality`): below the fold-strength threshold the fixed-point set is a
+subsingleton (`subsingleton_stockOwnFixedPoints_of_lt_strengthThreshold`,
+`encard_stockOwnFixedPoints_le_one_of_lt_strengthThreshold`,
+`ncard_stockOwnFixedPoints_le_one_of_lt_strengthThreshold`, no existence hypothesis and no
+positivity of `ζ` needed); with the standard existence hypotheses it is exactly a singleton
+(`stockOwnFixedPoints_eq_singleton_of_lt_strengthThreshold`,
+`encard_stockOwnFixedPoints_eq_one_of_lt_strengthThreshold`,
+`ncard_stockOwnFixedPoints_eq_one_of_lt_strengthThreshold`). The degenerate regimes are explicit:
+at `β = 0` the fixed-point set is `{1/2}` (`stockOwnFixedPoints_zero_beta_eq_singleton`), at
+`γr = 0` it is the logistic singleton (`stockOwnFixedPoints_zero_discount_eq_singleton`).
+
+**Endpoint limits for arbitrary fixed-point selections** [Lean].
+`StockOwnEndpointSelectionLimits.lean` (namespace `…OwnFixedPoint.EndpointSelectionLimits`): the
+extreme-branch limits in `StockOwnParameterEndpoints` also determine every fixed-point selection
+(no continuity or measurability): as `γh → 0⁺`, as `η → 0⁺`, and as `ζ → ∞`
+(`tendsto_gammah_zero_right_of_fixedPoint_selection`,
+`tendsto_eta_zero_right_of_fixedPoint_selection`,
+`tendsto_zeta_atTop_of_fixedPoint_selection`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

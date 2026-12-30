@@ -632,7 +632,13 @@ comparison with the least-loss plans stay here.
 to the terminal count of `2` or `1` (the `1` in `V = 1 + a V′`), not exactly as `roundLoss`; the
 chain has fixed counts (`1 + γh^ζ` against `1`), so the no-ban regime is not represented there;
 `roundChoice` is the one-state family at the soft-maximum reference, with `present` a dummy; the
-policy for general `K` is not computed. The own-reference fixed point, its branches and its
+policy for general `K` is not computed. The choice between two suffix plans at an arbitrary
+date `t` of the `K`-round model is analysed in `Trial/Power/Axioms/TwoRatesRoundSuffixChoice.lean`:
+the suffix `roundSuffix t V` reindexes the counts from date `t`, loss and total use split exactly
+into prefix and suffix, the suffix of a feasible plan is feasible, and the date-`t` preference,
+odds and least-loss statements (`roundPlanChoiceAt_net_sub`,
+`roundPlanChoiceAt_law_false_le_true_iff`, `roundPlanChoiceAt_leastLoss_le`,
+`exists_roundPlanChoiceAt_max`) have the same form as the date-zero ones. The own-reference fixed point, its branches and its
 parameter homotopies are in `notes/own-reference-homotopy.md`.
 
 ## References
