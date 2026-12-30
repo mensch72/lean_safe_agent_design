@@ -1103,6 +1103,16 @@ while at scale `log 16` every own reference is strictly above `7`
 (`finite_at_log_sixteen_gt_seven`). These are the bounds for isolating the zero-based component in
 a finite interval `[0, b]`.
 
+**The full nonnegative `η` slice** [Lean]. `StockOwnEtaGlobalProjection.lean` (namespace
+`…OwnFixedPoint.GeneralEtaStrengthExhaustion`): the raw slice `stockOwnSηNonneg β γh ζ γr` over
+all `η ≥ 0` (including the degenerate point `η = 0`), the inclusions
+`stockOwnSηIcc β γh ζ γr 0 T ⊆ stockOwnSηNonneg`, and the compact-exhaustion argument give, at
+arbitrary strength `β ≥ 0` and for `γh, ζ > 0`, `γr ≥ 0`,
+`Prod.fst '' connectedComponentIn (stockOwnSηNonneg β γh ζ γr) (0, 1/2) = Set.Ici 0`
+(`fst_connectedComponentIn_stockOwnSηNonneg_zero_of_compact_exhaustion`), with the union of the
+compact zero-based components preconnected (`isPreconnected_iUnion_connectedComponentIn_stockOwnSηIcc_zero`)
+and already projecting onto `[0, ∞)`.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

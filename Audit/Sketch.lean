@@ -464,6 +464,7 @@ import Trial.Power.OwnReference.StockOwnContinuity
 import Trial.Power.OwnReference.StockOwnContraction
 import Trial.Power.OwnReference.StockOwnCrossing
 import Trial.Power.OwnReference.StockOwnEtaGeneralProjection
+import Trial.Power.OwnReference.StockOwnEtaGlobalProjection
 import Trial.Power.OwnReference.StockOwnEtaMultiplicity
 import Trial.Power.OwnReference.StockOwnEtaSlice
 import Trial.Power.OwnReference.StockOwnEtaZetaGeneralBetaCompactness
