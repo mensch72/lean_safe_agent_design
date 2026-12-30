@@ -458,7 +458,11 @@ times the difference of the powers (`roundSoftPolicy_odds`), and the two compari
 reference too (`roundSoftPolicy_ban_le`, `roundSoftPolicy_noBan_le`; for the least-loss plan as
 the use action, `roundCandV_two_eq_roundTwoV`). With a strict ban condition `1 < a + g a^(θ+1)`
 the holding plan has strictly smaller loss than any plan with use at date 0
-(`roundLoss_roundTwoV_lt`), so the preference for holding is strict (`roundSoftPolicy_ban_lt`).
+(`roundLoss_roundTwoV_lt`), so the preference for holding is strict (`roundSoftPolicy_ban_lt`,
+and `twoRoundChoice_ban_lt` at any reference at least both powers). For general `K`, at any date
+of a `K`-round stock the rule weakly prefers not to shift use to date 0 (`shiftUse_pref`, from
+`roundTailL_shiftUse_lt`), and with equal assistance it prefers the action of greater long-term
+power at any reference at least both powers (`twoRoundChoice_le_of_le`, `twoRoundChoice_lt_of_lt`).
 
 **Worked numbers** [numerically]: `tools/rates/rule_on_stock.py`, `θ = 1`, `R = 1`, and the
 strengths `β = β_A = β_L = β_P = band = floor = scale = 1`, `crit = 0` of `workedPar`, at the

@@ -33,7 +33,10 @@ the project's candidate rules do on the same stock.
   reference `r` at least both powers, the difference of the net scores of the one-state rule family
   `Par` is `(B(r) + (1 − w(r)) β_P) (ℓhold − ℓuse)`; **`twoRoundChoice_odds`** gives the odds as
   `exp` of that. So the rule prefers the action with the higher long-term power.
-  **`twoRoundChoice_ban_le`**: in the ban regime (`1 ≤ a + g a^(θ+1)`, where `roundBanV2` has least
+  **`twoRoundChoice_le_of_le`** (and **`twoRoundChoice_lt_of_lt`**): with equal assistance and a
+  reference at least both powers the rule prefers the action of greater long-term power;
+  **`shiftUse_pref`**: at any date of a `K`-round stock it weakly prefers not to shift use to
+  date 0; **`twoRoundChoice_ban_le`**: in the ban regime (`1 ≤ a + g a^(θ+1)`, where `roundBanV2` has least
   loss) the rule weakly prefers holding; **`twoRoundChoice_use_le`**: when there is no ban
   (`a + g a^(θ+1) < 1`, where `roundCandV` has least loss) it weakly prefers using as `roundCandV`
   does. In both cases use keeps a strictly positive probability (`law_pos`).
@@ -428,6 +431,63 @@ theorem twoRoundChoice_odds {P : Par} (hP : P.Ok) {ℓhold ℓuse r : ℝ}
       fun b => Real.exp (P.net (twoRoundChoice ℓhold ℓuse) r b)).sum ≠ 0 :=
     (sum_exp_pos (List.ne_nil_of_mem ht) _).ne'
   rw [div_div_div_cancel_right₀ hS, ← Real.exp_sub, twoRoundChoice_net_sub hh hu]
+
+/-- **At two actions with equal assistance the rule prefers the greater long-term power**,
+for a reference at least both powers: `twoRoundChoice` with `ℓ₁ ≥ ℓ₂` gives the action of power
+`ℓ₁` (`true`) at least the probability of the other, whenever the rule family `Par` has the signs
+of `Par.Ok`. -/
+theorem twoRoundChoice_le_of_le {P : Par} (hP : P.Ok) {ℓ₁ ℓ₂ r : ℝ} (h : ℓ₂ ≤ ℓ₁)
+    (h₁ : ℓ₁ ≤ r) (h₂ : ℓ₂ ≤ r) :
+    P.law (twoRoundChoice ℓ₁ ℓ₂) r false ≤ P.law (twoRoundChoice ℓ₁ ℓ₂) r true := by
+  have hnd : (twoRoundChoice ℓ₁ ℓ₂).menu.Nodup := by simp [twoRoundChoice]
+  have hf : false ∈ (twoRoundChoice ℓ₁ ℓ₂).menu := by simp [twoRoundChoice]
+  have ht : true ∈ (twoRoundChoice ℓ₁ ℓ₂).menu := by simp [twoRoundChoice]
+  rw [law_le_iff hP.beta_pos hnd r hf ht]
+  have hsub := twoRoundChoice_net_sub (P := P) (ℓhold := ℓ₁) (ℓuse := ℓ₂) (r := r) h₁ h₂
+  have hcoef : 0 ≤ P.penalty r + (1 - P.weight r) * P.betaP := by
+    have h1 : 0 ≤ P.penalty r := (par_penalty_pos hP r).le
+    have h2 : 0 ≤ 1 - P.weight r := by linarith [(par_weight_bounds P r).2]
+    have h3 : 0 ≤ P.betaP := hP.betaP_pos.le
+    nlinarith
+  have hdiff : 0 ≤ ℓ₁ - ℓ₂ := sub_nonneg.2 h
+  have hnet : 0 ≤ P.net (twoRoundChoice ℓ₁ ℓ₂) r true - P.net (twoRoundChoice ℓ₁ ℓ₂) r false := by
+    rw [hsub]
+    exact mul_nonneg hcoef hdiff
+  linarith
+
+/-- **Strict preference for the greater long-term power** at two actions with equal assistance
+and a reference at least both powers: if `ℓ₁ > ℓ₂` then `twoRoundChoice` gives `true` strictly
+more probability than `false`. -/
+theorem twoRoundChoice_lt_of_lt {P : Par} (hP : P.Ok) {ℓ₁ ℓ₂ r : ℝ} (h : ℓ₂ < ℓ₁)
+    (h₁ : ℓ₁ ≤ r) (h₂ : ℓ₂ ≤ r) :
+    P.law (twoRoundChoice ℓ₁ ℓ₂) r false < P.law (twoRoundChoice ℓ₁ ℓ₂) r true := by
+  have hnd : (twoRoundChoice ℓ₁ ℓ₂).menu.Nodup := by simp [twoRoundChoice]
+  have hf : false ∈ (twoRoundChoice ℓ₁ ℓ₂).menu := by simp [twoRoundChoice]
+  have ht : true ∈ (twoRoundChoice ℓ₁ ℓ₂).menu := by simp [twoRoundChoice]
+  rw [law_lt_iff hP.beta_pos hnd r hf ht]
+  have hsub := twoRoundChoice_net_sub (P := P) (ℓhold := ℓ₁) (ℓuse := ℓ₂) (r := r) h₁ h₂
+  have hcoef : 0 < P.penalty r + (1 - P.weight r) * P.betaP := by
+    have h1 : 0 < P.penalty r := par_penalty_pos hP r
+    have h2 : 0 ≤ 1 - P.weight r := by linarith [(par_weight_bounds P r).2]
+    have h3 : 0 ≤ P.betaP := hP.betaP_pos.le
+    nlinarith
+  have hdiff : 0 < ℓ₁ - ℓ₂ := sub_pos.2 h
+  have hnet : 0 < P.net (twoRoundChoice ℓ₁ ℓ₂) r true - P.net (twoRoundChoice ℓ₁ ℓ₂) r false := by
+    rw [hsub]
+    exact mul_pos hcoef hdiff
+  linarith
+
+/-- **At any date of a `K`-round stock the rule weakly prefers not to shift use to date 0**:
+shifting `δ > 0` of use from date 1 to date 0 lowers the long-term power from date 1 on
+(`roundTailL_shiftUse_lt`, general `K ≥ 2`), so with equal assistance and a reference at least
+both powers the rule gives the shifting action no greater probability than staying with `V`. -/
+theorem shiftUse_pref {a g θ δ : ℝ} (hg0 : 0 < g) (hθ : 0 < θ) {K : ℕ} (hK : 2 ≤ K)
+    {V : ℕ → ℝ} (hV : ∀ t, 1 ≤ t → t < K → 0 < V t) (hδ : 0 < δ) (hV1 : 0 < V 1 - δ)
+    {P : Par} (hP : P.Ok) {r : ℝ}
+    (hr : roundTailL g θ K V ≤ r) (hu : roundTailL g θ K (shiftUse a 0 δ V) ≤ r) :
+    P.law (twoRoundChoice (roundTailL g θ K V) (roundTailL g θ K (shiftUse a 0 δ V))) r false ≤
+      P.law (twoRoundChoice (roundTailL g θ K V) (roundTailL g θ K (shiftUse a 0 δ V))) r true :=
+  twoRoundChoice_le_of_le hP (roundTailL_shiftUse_lt hg0 hθ hK hV hδ hV1).le hr hu
 
 /-- **In the ban regime the candidate rule weakly prefers holding** at date 0. If
 `1 ≤ a + g a^(θ + 1)` and the reference `r` is at least both long-term powers, then the rule
