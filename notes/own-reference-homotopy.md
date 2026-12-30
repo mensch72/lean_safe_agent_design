@@ -1499,6 +1499,24 @@ between), `stockOwnFoldRootOffset_eq_zero_iff`, and the two roots coincide exact
 threshold (`stockOwnFoldLowerRoot_eq_upperRoot_iff`,
 `stockOwnFoldLowerRoot_lt_upperRoot_iff`).
 
+**Equality refinements for the loss ratio and the small-strength bounds** [Lean].
+`LossRatioEqualityRefinements.lean` (namespace `…OwnFixedPoint.FoldSensitivity`? see file): for
+`c ≤ S` distinct nonnegative robot discounts give a strict comparison of the loss ratios
+(`quadraticLossRatio_lt_of_lt_of_c_le_S`,
+`stockOwnLossRatio_lt_of_gammar_lt_of_lossC_le_lossS`) with an exact equality criterion
+(`quadraticLossRatio_eq_iff_of_le_of_c_le_S`,
+`stockOwnLossRatio_eq_iff_of_gammar_le_of_lossC_le_lossS`), and the square-root fold threshold
+inherits the strict comparison and the iff characterisation
+(`stockOwnFoldStrengthThreshold_lt_of_gammar_lt_of_lossC_le_lossS`,
+`stockOwnFoldStrengthThreshold_eq_iff_of_gammar_le_of_lossC_le_lossS`,
+`stockOwnFoldStrengthThreshold_lt_iff_of_gammar_le_of_lossC_le_lossS`).
+
+`SmallStrengthEquality.lean` (namespace `…OwnFixedPoint.SmallStrengthEquality`): the sharp and
+planned uniform small-strength bounds coincide exactly when `max S c = 1`
+(`max_lossRatio_eq_planned_iff_max_eq_one`, `sharp_eq_planned_iff_max_eq_one`); in the
+nondegenerate regime `0 < γh`, `η/ζ > 0` the sharp bound is strictly better
+(`sharp_lt_planned`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

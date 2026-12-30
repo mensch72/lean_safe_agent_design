@@ -148,6 +148,16 @@ theorem tendsto_geomSum_roundK_one (θ : ℝ) (N : ℕ) :
   have h := (continuousAt_geomSum 1 N).tendsto.comp (tendsto_roundK_one θ)
   simpa only [Function.comp_def, geomSum_at_one] using h
 
+/-- The geometric round ratio at unit discount. -/
+theorem roundK_at_one (θ : ℝ) : roundK 1 θ = 1 := by
+  simp [roundK]
+
+/-- The no-ban normalisation at unit discount, with its geometric sum evaluated. -/
+theorem roundD_at_one (K : ℕ) (a θ : ℝ) :
+    roundD K a 1 θ = 1 + (1 - a) * roundC0 a 1 θ * ((K - 1 : ℕ) : ℝ) := by
+  unfold roundD
+  rw [roundK_at_one, geomSum_at_one]
+
 /-- The no-ban stock normalisation tends to one at zero discount. -/
 theorem tendsto_roundD_zero {a θ : ℝ} (hθ : 0 < θ) (K : ℕ) :
     Tendsto (fun g : ℝ => roundD K a g θ) (nhdsWithin 0 (Ioi 0)) (nhds 1) := by
@@ -159,7 +169,8 @@ theorem tendsto_roundD_zero {a θ : ℝ} (hθ : 0 < θ) (K : ℕ) :
 /-- The no-ban stock normalisation has an explicit finite limit at unit discount. -/
 theorem tendsto_roundD_one {a θ : ℝ} (hθ : 0 < θ) (K : ℕ) :
     Tendsto (fun g : ℝ => roundD K a g θ) (nhdsWithin 1 (Iio 1))
-      (nhds (1 + (1 - a) * roundC0 a 1 θ * ((K - 1 : ℕ) : ℝ))) := by
+      (nhds (roundD K a 1 θ)) := by
+  rw [roundD_at_one]
   have hprod := (tendsto_roundC0_one a θ hθ).mul
     (tendsto_geomSum_roundK_one θ (K - 1))
   have h := (hprod.const_mul (1 - a)).const_add 1
@@ -182,9 +193,7 @@ theorem tendsto_roundBanRho_zero {a θ : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
       (fun g : ℝ => g * (roundPeakB a g θ) ^ s /
         ((1 - a) * roundPeakH a (roundPeakB a g θ) s))
       (nhdsWithin 0 (Ioi 0)) (nhds 0) := by
-    have hdiv := hnum.div hden hne
-    rw [zero_div] at hdiv
-    exact hdiv
+    convert hnum.div hden hne using 1; simp
   have h := hbase.rpow_const_nhds_zero (roundDiscount_exponent_pos hθ)
   simpa only [roundBanRho, Real.zero_rpow (roundDiscount_exponent_pos hθ).ne'] using h
 
@@ -209,7 +218,15 @@ theorem tendsto_roundBanRho_one {a θ : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
   have hbase := hnum.div hden hne
   have h := hbase.rpow_const (p := 1 / (θ + 1))
     (Or.inr (roundDiscount_exponent_pos hθ).le)
-  simpa only [roundBanRho, Pi.div_apply] using h
+  unfold roundBanRho
+  convert h using 1
+
+/-- The fixed-ban normalisation at unit discount, with its geometric sum evaluated. -/
+theorem roundPeakD_at_one (K s : ℕ) (a θ : ℝ) :
+    roundPeakD K a 1 θ s =
+      1 + (1 - a) * roundBanRho a 1 θ s * ((K - s - 1 : ℕ) : ℝ) := by
+  unfold roundPeakD
+  rw [roundK_at_one, geomSum_at_one]
 
 /-- The fixed-ban stock normalisation tends to one at zero discount. -/
 theorem tendsto_roundPeakD_zero {a θ : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
@@ -224,11 +241,109 @@ theorem tendsto_roundPeakD_zero {a θ : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
 theorem tendsto_roundPeakD_one {a θ : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
     (hθ : 0 < θ) (K s : ℕ) :
     Tendsto (fun g : ℝ => roundPeakD K a g θ s) (nhdsWithin 1 (Iio 1))
-      (nhds (1 + (1 - a) * roundBanRho a 1 θ s * ((K - s - 1 : ℕ) : ℝ))) := by
+      (nhds (roundPeakD K a 1 θ s)) := by
+  rw [roundPeakD_at_one]
   have hprod := (tendsto_roundBanRho_one ha0 ha1 hθ s).mul
     (tendsto_geomSum_roundK_one θ (K - s - 1))
   have h := (hprod.const_mul (1 - a)).const_add 1
   simpa only [roundPeakD, mul_assoc] using h
+
+/-- The unit-discount no-ban normalisation is positive. -/
+theorem roundD_one_pos {a θ : ℝ} (ha1 : a < 1) (hθ : 0 < θ) (K : ℕ) :
+    0 < roundD K a 1 θ := by
+  rw [roundD_at_one]
+  have hc : 0 < roundC0 a 1 θ := roundC0_pos ha1 zero_lt_one
+  have hN : 0 ≤ ((K - 1 : ℕ) : ℝ) := Nat.cast_nonneg _
+  positivity
+
+/-- The unit-discount fixed-ban normalisation is positive. -/
+theorem roundPeakD_one_pos {a θ : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
+    (hθ : 0 < θ) (K s : ℕ) : 0 < roundPeakD K a 1 θ s := by
+  rw [roundPeakD_at_one]
+  have hρ : 0 < roundBanRho a 1 θ s := roundBanRho_pos ha0 ha1 zero_lt_one s
+  have hN : 0 ≤ ((K - s - 1 : ℕ) : ℝ) := Nat.cast_nonneg _
+  positivity
+
+/-- At zero discount the no-ban candidate concentrates its date-zero count at `R`
+and all its other counts at zero. -/
+theorem tendsto_roundCandV_zero {a θ R : ℝ} (hθ : 0 < θ) (K t : ℕ) :
+    Tendsto (fun g : ℝ => roundCandV K a g θ R t) (nhdsWithin 0 (Ioi 0))
+      (nhds (if t < K ∧ t = 0 then R else 0)) := by
+  have hC : Tendsto (fun g : ℝ => R / roundD K a g θ) (nhdsWithin 0 (Ioi 0))
+      (nhds (R / 1)) :=
+    tendsto_const_nhds.div (tendsto_roundD_zero hθ K) one_ne_zero
+  by_cases htK : t < K
+  · by_cases ht0 : t = 0
+    · subst t
+      simpa [roundCandV, htK] using hC
+    · have h := ((tendsto_roundC0_zero (a := a) hθ).mul hC).mul
+        ((tendsto_roundK_zero hθ).pow (t - 1))
+      simpa [roundCandV, htK, ht0] using h
+  · simp [roundCandV, htK]
+
+/-- At unit discount the no-ban candidate converges date by date to the profile
+obtained by evaluating every ratio and normalisation at `g = 1`. -/
+theorem tendsto_roundCandV_one {a θ R : ℝ} (ha1 : a < 1) (hθ : 0 < θ) (K t : ℕ) :
+    Tendsto (fun g : ℝ => roundCandV K a g θ R t) (nhdsWithin 1 (Iio 1))
+      (nhds (if t < K then
+        if t = 0 then R / roundD K a 1 θ
+        else roundC0 a 1 θ * (R / roundD K a 1 θ)
+      else 0)) := by
+  have hC : Tendsto (fun g : ℝ => R / roundD K a g θ) (nhdsWithin 1 (Iio 1))
+      (nhds (R / roundD K a 1 θ)) :=
+    tendsto_const_nhds.div (tendsto_roundD_one hθ K) (roundD_one_pos ha1 hθ K).ne'
+  by_cases htK : t < K
+  · by_cases ht0 : t = 0
+    · subst t
+      simpa [roundCandV, htK] using hC
+    · have hpow : Tendsto (fun g : ℝ => roundK g θ ^ (t - 1))
+          (nhdsWithin 1 (Iio 1)) (nhds 1) := by
+        simpa using (tendsto_roundK_one θ).pow (t - 1)
+      have h := ((tendsto_roundC0_one a θ hθ).mul hC).mul hpow
+      simpa [roundCandV, htK, ht0] using h
+  · simp [roundCandV, htK]
+
+/-- At zero discount the fixed-ban candidate converges on its ban prefix to
+`a ^ (s - t) * R`, and to zero on its tail and outside the horizon. -/
+theorem tendsto_roundBanCandV_zero {a θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
+    (hθ : 0 < θ) (K s t : ℕ) :
+    Tendsto (fun g : ℝ => roundBanCandV K a g θ R s t) (nhdsWithin 0 (Ioi 0))
+      (nhds (if t < K then if t ≤ s then a ^ (s - t) * R else 0 else 0)) := by
+  have hC : Tendsto (fun g : ℝ => R / roundPeakD K a g θ s) (nhdsWithin 0 (Ioi 0))
+      (nhds (R / 1)) :=
+    tendsto_const_nhds.div (tendsto_roundPeakD_zero ha0 ha1 hθ K s) one_ne_zero
+  by_cases htK : t < K
+  · by_cases hts : t ≤ s
+    · have h := hC.const_mul (a ^ (s - t))
+      simpa [roundBanCandV, htK, hts] using h
+    · have h := ((tendsto_roundBanRho_zero ha0 ha1 hθ s).mul hC).mul
+        ((tendsto_roundK_zero hθ).pow (t - s - 1))
+      simpa [roundBanCandV, htK, hts] using h
+  · simp [roundBanCandV, htK]
+
+/-- At unit discount the fixed-ban candidate converges date by date to the profile
+obtained by evaluating every ratio and normalisation at `g = 1`. -/
+theorem tendsto_roundBanCandV_one {a θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
+    (hθ : 0 < θ) (K s t : ℕ) :
+    Tendsto (fun g : ℝ => roundBanCandV K a g θ R s t) (nhdsWithin 1 (Iio 1))
+      (nhds (if t < K then
+        if t ≤ s then a ^ (s - t) * (R / roundPeakD K a 1 θ s)
+        else roundBanRho a 1 θ s * (R / roundPeakD K a 1 θ s)
+      else 0)) := by
+  have hC : Tendsto (fun g : ℝ => R / roundPeakD K a g θ s) (nhdsWithin 1 (Iio 1))
+      (nhds (R / roundPeakD K a 1 θ s)) :=
+    tendsto_const_nhds.div (tendsto_roundPeakD_one ha0 ha1 hθ K s)
+      (roundPeakD_one_pos ha0 ha1 hθ K s).ne'
+  by_cases htK : t < K
+  · by_cases hts : t ≤ s
+    · have h := hC.const_mul (a ^ (s - t))
+      simpa [roundBanCandV, htK, hts] using h
+    · have hpow : Tendsto (fun g : ℝ => roundK g θ ^ (t - s - 1))
+          (nhdsWithin 1 (Iio 1)) (nhds 1) := by
+        simpa using (tendsto_roundK_one θ).pow (t - s - 1)
+      have h := ((tendsto_roundBanRho_one ha0 ha1 hθ s).mul hC).mul hpow
+      simpa [roundBanCandV, htK, hts] using h
+  · simp [roundBanCandV, htK]
 
 end TwoRates
 

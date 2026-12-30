@@ -436,6 +436,7 @@ import Trial.Power.OwnReference.CandidatePolicyHomotopy
 import Trial.Power.OwnReference.CompactExhaustion
 import Trial.Power.OwnReference.FunctionalRules
 import Trial.Power.OwnReference.GeneralContinuation
+import Trial.Power.OwnReference.LossRatioEqualityRefinements
 import Trial.Power.OwnReference.MonotoneParameterProjection
 import Trial.Power.OwnReference.ParContinuity
 import Trial.Power.OwnReference.ParFiniteComponentBase
@@ -455,6 +456,7 @@ import Trial.Power.OwnReference.ParameterHomotopyEngine
 import Trial.Power.OwnReference.RoundChoiceLimits
 import Trial.Power.OwnReference.RoundChoiceStrengthHomotopy
 import Trial.Power.OwnReference.RoundSoftStrengthHomotopy
+import Trial.Power.OwnReference.SmallStrengthEquality
 import Trial.Power.OwnReference.SoftmaxHomotopy
 import Trial.Power.OwnReference.StockChain
 import Trial.Power.OwnReference.StockOwn
