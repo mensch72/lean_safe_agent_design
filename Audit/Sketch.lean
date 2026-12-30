@@ -426,6 +426,7 @@ import Trial.Power.OwnReference.AbstractFixedPointSelection
 import Trial.Power.OwnReference.AnyAggregationBranch
 import Trial.Power.OwnReference.CandidatePolicyHomotopy
 import Trial.Power.OwnReference.CompactExhaustion
+import Trial.Power.OwnReference.EtaZero
 import Trial.Power.OwnReference.FunctionalRules
 import Trial.Power.OwnReference.GeneralContinuation
 import Trial.Power.OwnReference.MonotoneParameterProjection

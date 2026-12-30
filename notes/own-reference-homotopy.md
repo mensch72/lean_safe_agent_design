@@ -1055,6 +1055,13 @@ slices.
 is the hypothesis needed to include the boundary fibre `γh = 0` in the general-strength `γh`
 slice argument.
 
+**The degenerate value `η = 0`** [Lean]. `EtaZero.lean` (namespace `…OwnFixedPoint.EtaZero`): at
+`η = 0` the constants are `S = 1`, `c = 1`, the two continuation powers coincide
+(`stockHoldAfter_zero_eta`), the own-reference map is constant `1/2`
+(`stockOwnNext_zero_eta`), and `1/2` is the unique fixed point at `η = 0`
+(`stockOwnFixedPoint_zero_eta_iff`). Together with the continuity in `η` this is the anchor of the
+general-strength `η` slice, like `β = 0` for the strength slice.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
