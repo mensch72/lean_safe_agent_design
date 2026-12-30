@@ -675,6 +675,22 @@ the mixed plan differs on the relevant dates) and the feasible set is convex und
 `roundLoss_roundMix_le`, `roundLoss_roundMix_lt`). The own-reference fixed point, its branches and its
 parameter homotopies are in `notes/own-reference-homotopy.md`.
 
+Scale invariance: multiplying every count by a positive constant scales total use by that
+constant, the loss by `c^(−θ)`, and the feasible set accordingly; least-loss plans are exactly
+scaled copies (`Trial/Power/Axioms/TwoRatesScaleInvariance.lean`: `roundScale`,
+`roundTotalUse_roundScale`, `roundPlan_roundScale`, `roundPlan_roundScale_iff`,
+`roundLoss_roundScale`, `roundLeastLoss_roundScale_iff`, `roundLeastLoss_eq_roundScale`), and at
+a fixed positive horizon a larger stock has strictly smaller optimal loss
+(`roundLeastLoss_loss_lt_of_stock_lt`, `roundLeastLoss_roundL_lt_of_stock_lt`); the explicit
+no-ban and initial-ban candidates are linear in the stock (`roundCandV_roundScale`,
+`roundBanCandV_roundScale`). Horizon and discount statics of the candidates: the no-ban
+candidate's loss is strictly increasing and its long-term power strictly decreasing in the
+horizon (`Trial/Power/Axioms/TwoRatesCandidateStatics.lean`:
+`strictMono_roundLoss_roundCandV_succ`, `strictAnti_roundL_roundCandV_succ`), with explicit limits
+at `g → 0⁺` and `g → 1⁻` for the no-ban and initial-ban candidates
+(`tendsto_roundLoss_roundCandV_zero`, `tendsto_roundLoss_roundCandV_one`,
+`tendsto_roundLoss_roundBanCandV_one`, and the `roundL` versions).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

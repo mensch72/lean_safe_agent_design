@@ -1517,6 +1517,30 @@ planned uniform small-strength bounds coincide exactly when `max S c = 1`
 nondegenerate regime `0 < γh`, `η/ζ > 0` the sharp bound is strictly better
 (`sharp_lt_planned`).
 
+`StockOwnFoldThresholdBoundaries.lean` (namespace `…OwnFixedPoint.FoldThresholdBoundaries`):
+one-parameter boundary limits of the two explicit fold thresholds. As `ζ → 0⁺` both tend to
+`log 2` (`tendsto_stockOwnFoldThresholds_zeta_zero_right`); as `γh → ∞` both have explicit finite
+radical limits in terms of `stockLossC ζ η` (`tendsto_stockOwnFoldThresholds_gammah_atTop`); as
+`γh → 0⁺` both have explicit finite limits from the boundary losses `1 + γr + γr²` and
+`1 + γr + stockLossC ζ η * γr²` (`tendsto_stockOwnFoldThresholds_gammah_zero_right`, through
+`tendsto_stockLossS_gammah_zero_right`); and the large-`ζ` limit is piecewise: for `1 < γh` the
+limiting losses stay strictly ordered and both thresholds have finite radical limits
+(`tendsto_stockOwnFoldThresholds_zeta_atTop_of_one_lt`), while for `0 < γh ≤ 1` the limiting
+losses coincide and the upper threshold tends to `+∞`, the lower one to `0`
+(`tendsto_stockOwnFoldThresholds_zeta_atTop_of_le_one`).
+
+`StockOwnGlobalDynamics.lean` (namespace `…OwnFixedPoint.GlobalDynamics`): global consequences of
+the displacement-sign dynamics. No nonfixed periodic orbit of the stock map exists: a positive
+return to the initial point forces a fixed point (`eq_self_of_orbit_eq_self_of_pos`,
+`stockOwnFixedPoint_of_iterFrom_eq_self_of_pos`); every orbit started at a fixed point is constant
+(`stockOwnIterFrom_eq_const_of_fixedPoint`); the arbitrary-start iteration at `1/2` (at `1`) is
+the least-fixed-point (greatest-fixed-point) iteration (`stockOwnIterFrom_half_eq`,
+`stockOwnIterFrom_one_eq`); and in the three-middle-fixed-point regime the basin of the left
+fixed point `x` is exactly `{x₀ ∈ [1/2,1] : x₀ < y}`, that of the middle one is `{y}`, and that
+of the right one is `{x₀ ∈ [1/2,1] : y < x₀}`
+(`stockOwnIterFrom_tendsto_iff_of_three_ordered_middleFixedPoint` and its `left`/`middle`/`right`
+`_iff` corollaries).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

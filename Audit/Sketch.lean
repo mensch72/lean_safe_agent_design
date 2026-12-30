@@ -410,6 +410,7 @@ import Trial.Power.Axioms.TwoRatesBanComparison
 import Trial.Power.Axioms.TwoRatesBanPlan
 import Trial.Power.Axioms.TwoRatesBanned
 import Trial.Power.Axioms.TwoRatesCandFeasibility
+import Trial.Power.Axioms.TwoRatesCandidateStatics
 import Trial.Power.Axioms.TwoRatesChoice
 import Trial.Power.Axioms.TwoRatesChoiceWait
 import Trial.Power.Axioms.TwoRatesDateStatics
@@ -428,6 +429,7 @@ import Trial.Power.Axioms.TwoRatesRoundClosedForms
 import Trial.Power.Axioms.TwoRatesRoundKChoice
 import Trial.Power.Axioms.TwoRatesRoundSuffixChoice
 import Trial.Power.Axioms.TwoRatesRounds
+import Trial.Power.Axioms.TwoRatesScaleInvariance
 import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.OwnReference.AbstractFixedPointSelection
 import Trial.Power.OwnReference.AntitoneParameterProjection
@@ -494,6 +496,7 @@ import Trial.Power.OwnReference.StockOwnFoldCalculus
 import Trial.Power.OwnReference.StockOwnFoldQuadratic
 import Trial.Power.OwnReference.StockOwnFoldResidual
 import Trial.Power.OwnReference.StockOwnFoldSensitivity
+import Trial.Power.OwnReference.StockOwnFoldThresholdBoundaries
 import Trial.Power.OwnReference.StockOwnFoldThresholdContinuity
 import Trial.Power.OwnReference.StockOwnFoldCharacterisation
 import Trial.Power.OwnReference.StockOwnFoldExistence
@@ -514,6 +517,7 @@ import Trial.Power.OwnReference.StockOwnGeneralBetaProjection
 import Trial.Power.OwnReference.StockOwnGeneralMultiplicity
 import Trial.Power.OwnReference.StockOwnGeneralStrengthSlices
 import Trial.Power.OwnReference.StockOwnGlobalCensus
+import Trial.Power.OwnReference.StockOwnGlobalDynamics
 import Trial.Power.OwnReference.StockOwnImprovedThreshold
 import Trial.Power.OwnReference.StockOwnIntermediate
 import Trial.Power.OwnReference.StockOwnIntermediateExample
