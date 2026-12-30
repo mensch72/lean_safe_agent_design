@@ -4,7 +4,8 @@
 (`Trial/Power/Axioms/TwoRates.lean`), as are the ranges in which A and B hold together; the mere wait in the metric of the main theorem is in
 `Trial/Power/Axioms/TwoRatesWait.lean` (`V` and `V_L` of a wait, the difference of `V_L` as
 `g^K` times the `promiseSum`, and the two criteria for one promise: never pays if `a < g` and
-the later loss is above the bound, pays from some `K₀` on if `g ≤ a < 1`). The axioms are not
+the later loss is above the bound, pays from some `K₀` on if `g ≤ a < 1`; Axiom B on the mere
+wait holds for `g ≤ a < 1` and fails for `a < g`). The axioms are not
 yet stated on a model; waits of all laws are begun in `Trial/Power/Axioms/TwoRatesLaws.lean`
 (Jensen's inequality `(disc ω_H d)^ζ ≤ disc (ζ ω_H) d` for `ζ ≥ 1`; `a < g` for every law if
 `ω_r < ζ ω_H`; and a sure or two-point stay with `a ≥ g` if `ζ ω_H ≤ ω_r` or `ζ < 1`; so the
@@ -326,8 +327,12 @@ What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/`.
    the level `L`: `waitHier_metricL_lt_of_metricVL_lt`). Axiom B on the metric for `g ≤ a < 1` is
    `waitHier_axiomB_bound`: a release of `ε R^K` after `K` stays lowers `V_L` at the start by at
    most what a release at once lowers it (`waitHier_axiomB_strict`: strictly worse for large `K`
-   when `ε > 0`). The converse case `a < g` and the statement that a release after `K` stays is
-   worth `R^K w(K)` times one at once are only in the sums.
+   when `ε > 0`). For `a < g` Axiom B fails on the metric too: at the growth rate
+   `R = e^((ζω_H + ω_r)d/2)` a release of `ε R^K` after `K` stays beats a release at once for
+   arbitrarily large `K` and some `ε` (`waitHier_axiomB_fails`), through the value of an asset at
+   the edge written as a sum over the moments before its release
+   (`waitHier_metricVL_sub_const_sum`); the statement that a release after `K` stays is worth
+   `R^K w(K)` times one at once is only in the sums.
 2. **[Lean, the factor condition]** Stays of all laws (`TwoRatesLaws.lean`): Jensen's inequality
    `disc_rpow_le`, and `disc_rpow_lt_disc_all_iff`: `(disc ω_H d)^ζ < disc ω_r d` for every stay
    that is not sure zero exactly if `ζ ≥ 1` and `ω_r < ζ ω_H`, with the counterexamples

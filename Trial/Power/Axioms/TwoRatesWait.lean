@@ -89,6 +89,12 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
   `ε R^K` after `K` stays is, for all large `K`, strictly worse for `V_L` than a release at once.
 * **`waitHier_axiomB_bound_gen`**, **`waitHier_axiomB_strict_gen`**: the same two forms for a
   general unit of volume `p₀ > 0`.
+* **`waitHier_metricVL_sub_const_sum`**: the value of an asset at the edge is `stayExp ω_r d`
+  times `∑_{t < K} g^(K − (t + 1)) (V(t + 1)^(−θ) − V′(t + 1)^(−θ))`.
+* **`waitHier_axiomB_fails`**: Axiom B fails on the mere wait when `ω_r < ζ ω_H`: at the growth
+  rate `R = e^((ζ ω_H + ω_r) d / 2)` (so `a R < 1`), for every `K₀` there are `K ≥ K₀` and
+  `0 < ε ≤ 1` such that a release of `ε R^K` after `K` stays lowers `V_L` at the start strictly
+  more than a release at once.
 -/
 
 namespace SafeAgents
@@ -2159,6 +2165,298 @@ theorem waitHier_axiomB_strict_gen {d : ℝ} (hd : 0 < d) (m : MetricPar)
           (waitCount a V0 K ^ (-θ) - (waitCount a V0 K + ε) ^ (-θ)) :=
           mul_le_mul_of_nonneg_left h5 htw.le
   exact lt_of_lt_of_le (hK0 K hK) honce
+
+
+/-- **The value of an asset at the edge as a sum over the moments before it**: raising the
+continuation count at the edge by `δ ≥ 0` lowers `V_L` at the start by `stayExp ω_r d` times
+`∑_{t < K} g^(K − (t + 1)) (V(t + 1)^(−θ) − V′(t + 1)^(−θ))`, with `V = waitCount a V0`,
+`V′ = waitCount a (V0 + δ)`, `a = expFactor ω_H d ^ ζ`, `g = expFactor ω_r d`, `θ = η/ζ`. -/
+theorem waitHier_metricVL_sub_const_sum {K : ℕ} (d : ℝ) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hp : m.p₀ = 1)
+    {V0 δ Lx : ℝ} (hV0 : 1 ≤ V0) (hδ : 0 ≤ δ) :
+    (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+        (waitHier K d).metricVL m (fun _ _ => V0 + δ) (fun _ => Lx) [⟨(), 0⟩] =
+      stayExp m.ωr d * ∑ t ∈ Finset.range K,
+        (expFactor m.ωr d) ^ (K - (t + 1)) *
+          (waitCount (expFactor m.ωH d ^ m.ζ) V0 (t + 1) ^ (-(m.η / m.ζ)) -
+            waitCount (expFactor m.ωH d ^ m.ζ) (V0 + δ) (t + 1) ^ (-(m.η / m.ζ))) := by
+  have h := waitHier_metricVL_sub_const (K := K) d m hζ hξ hη hp (Vx0 := V0) (Vy0 := V0 + δ)
+    (Lx := Lx) (Ly := Lx) hV0 (by linarith)
+  simp only [sub_self, add_zero] at h
+  rw [h]
+  set a := expFactor m.ωH d ^ m.ζ with ha_def
+  set g := expFactor m.ωr d with hg_def
+  set θ := m.η / m.ζ with hθ_def
+  have hgne : g ≠ 0 := by
+    rw [hg_def, expFactor]
+    exact (Real.exp_pos _).ne'
+  unfold promiseSum lossAt
+  rw [show stayExp m.ωr d = (1 - g) / m.ωr by rw [stayExp, ← hg_def]]
+  have hterm : ∀ t ∈ Finset.range K,
+      g ^ K * ((g⁻¹) ^ (t + 1) * (waitCount a V0 (t + 1) ^ (-θ) -
+          waitCount a (V0 + δ) (t + 1) ^ (-θ))) =
+        g ^ (K - (t + 1)) * (waitCount a V0 (t + 1) ^ (-θ) -
+          waitCount a (V0 + δ) (t + 1) ^ (-θ)) := by
+    intro t ht
+    have hlt : t + 1 ≤ K := Nat.succ_le_of_lt (Finset.mem_range.mp ht)
+    have hpow : g ^ K * (g⁻¹) ^ (t + 1) = g ^ (K - (t + 1)) := by
+      rw [inv_pow, ← pow_sub₀ g hgne hlt]
+    calc g ^ K * ((g⁻¹) ^ (t + 1) * (waitCount a V0 (t + 1) ^ (-θ) -
+          waitCount a (V0 + δ) (t + 1) ^ (-θ)))
+        = (g ^ K * (g⁻¹) ^ (t + 1)) * (waitCount a V0 (t + 1) ^ (-θ) -
+          waitCount a (V0 + δ) (t + 1) ^ (-θ)) := by ring
+      _ = g ^ (K - (t + 1)) * (waitCount a V0 (t + 1) ^ (-θ) -
+          waitCount a (V0 + δ) (t + 1) ^ (-θ)) := by rw [hpow]
+  calc g ^ K * ((1 / m.ωr) * (1 - g) * ∑ t ∈ Finset.range K,
+        (g⁻¹) ^ (t + 1) * (waitCount a V0 (t + 1) ^ (-θ) -
+          waitCount a (V0 + δ) (t + 1) ^ (-θ)))
+      = (1 - g) / m.ωr * (g ^ K * ∑ t ∈ Finset.range K,
+          (g⁻¹) ^ (t + 1) * (waitCount a V0 (t + 1) ^ (-θ) -
+            waitCount a (V0 + δ) (t + 1) ^ (-θ))) := by ring
+    _ = (1 - g) / m.ωr * ∑ t ∈ Finset.range K, g ^ K *
+          ((g⁻¹) ^ (t + 1) * (waitCount a V0 (t + 1) ^ (-θ) -
+            waitCount a (V0 + δ) (t + 1) ^ (-θ))) := by rw [Finset.mul_sum]
+    _ = (1 - g) / m.ωr * ∑ t ∈ Finset.range K, g ^ (K - (t + 1)) *
+          (waitCount a V0 (t + 1) ^ (-θ) -
+            waitCount a (V0 + δ) (t + 1) ^ (-θ)) := by
+          congr 1
+          exact Finset.sum_congr rfl hterm
+
+
+/-- **Axiom B fails on the mere wait when `ω_r < ζ ω_H`**: at the growth rate
+`R = e^((ζ ω_H + ω_r) d / 2)` (so `a R < 1`), for every `K₀` there are `K ≥ K₀` and
+`0 < ε ≤ 1` such that a release of `ε R^K` after `K` stays lowers `V_L` at the start strictly
+more than a release at once (adding `ε` to the count at the start only). -/
+theorem waitHier_axiomB_fails {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : m.p₀ = 1)
+    (hrate : m.ωr < m.ζ * m.ωH)
+    {V0 Lx : ℝ} (hV0 : 1 ≤ V0) :
+    ∃ R : ℝ, 0 < R ∧ expFactor m.ωH d ^ m.ζ * R < 1 ∧
+      ∀ K0 : ℕ, ∃ K : ℕ, K0 ≤ K ∧ ∃ ε : ℝ, 0 < ε ∧ ε ≤ 1 ∧
+        stayExp m.ωr d *
+          (waitCount (expFactor m.ωH d ^ m.ζ) V0 K ^ (-(m.η / m.ζ)) -
+            (waitCount (expFactor m.ωH d ^ m.ζ) V0 K + ε) ^ (-(m.η / m.ζ))) <
+        (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+          (waitHier K d).metricVL m (fun _ _ => V0 + ε * R ^ K) (fun _ => Lx) [⟨(), 0⟩] := by
+  set A : ℝ := m.ζ * m.ωH with hA
+  set G : ℝ := m.ωr with hG
+  set θ : ℝ := m.η / m.ζ with hθ
+  set a : ℝ := expFactor m.ωH d ^ m.ζ with ha_def
+  set g : ℝ := expFactor m.ωr d with hg_def
+  set R : ℝ := Real.exp ((A + G) / 2 * d) with hR_def
+  have hG0 : 0 < G := hr
+  have hGltA : G < A := hrate
+  have hA0 : 0 < A := lt_trans hG0 hGltA
+  have hAeq : a = Real.exp (-(A * d)) := by
+    rw [ha_def, expFactor_rpow, hA]
+  have hg_eq : g = Real.exp (-(G * d)) := by
+    rw [hg_def, hG, expFactor]
+  have ha0 : 0 < a := by rw [hAeq]; exact Real.exp_pos _
+  have hg0 : 0 < g := by rw [hg_eq]; exact Real.exp_pos _
+  have ha1 : a < 1 := by
+    rw [hAeq, ← Real.exp_zero]
+    exact Real.exp_lt_exp.2 (by nlinarith)
+  have hg1 : g < 1 := by
+    rw [hg_eq, ← Real.exp_zero]
+    exact Real.exp_lt_exp.2 (by nlinarith)
+  have hθ0 : 0 < θ := div_pos hη hζ
+  have htw : 0 < stayExp m.ωr d := by
+    rw [stayExp, ← hg_def]
+    exact div_pos (sub_pos.2 hg1) hr
+  have hR0 : 0 < R := by rw [hR_def]; exact Real.exp_pos _
+  have haR : a * R < 1 := by
+    rw [hAeq, hR_def, ← Real.exp_add, ← Real.exp_zero, Real.exp_lt_exp]
+    nlinarith [hd, hGltA]
+  refine ⟨R, hR0, haR, fun K0 => ?_⟩
+  set M : ℝ := 1 / (1 - a) + V0 + 1 with hM
+  have hMpos : 0 < M := by
+    have h1 : 0 < 1 / (1 - a) := by positivity
+    rw [hM]; linarith
+  set lam : ℝ := (A - G) / 4 * d with hlam
+  have hlampos : 0 < lam := by
+    have h1 : 0 < A - G := sub_pos.2 hGltA
+    rw [hlam]; positivity
+  have htend : Tendsto (fun K : ℕ => Real.exp (lam * (K : ℝ))) atTop atTop := by
+    have h1 : Tendsto (fun K : ℕ => lam * (K : ℝ)) atTop atTop :=
+      Filter.Tendsto.const_mul_atTop hlampos (tendsto_natCast_atTop_atTop (R := ℝ))
+    exact Real.tendsto_exp_atTop.comp h1
+  have hev : ∀ᶠ K : ℕ in atTop, M ^ (θ + 1) < Real.exp (lam * (K : ℝ)) :=
+    htend.eventually (Ioi_mem_atTop (M ^ (θ + 1)))
+  rw [Filter.eventually_atTop] at hev
+  obtain ⟨K1, hK1⟩ := hev
+  set K : ℕ := max K0 (max K1 8) with hK_def
+  have hKge : K0 ≤ K := by rw [hK_def]; exact le_max_left _ _
+  have hK8 : 8 ≤ K := by
+    rw [hK_def]; exact le_trans (le_max_right _ _) (le_max_right _ _)
+  have hKK1 : K1 ≤ K := by
+    rw [hK_def]; exact le_trans (le_max_left K1 8) (le_max_right K0 (max K1 8))
+  refine ⟨K, hKge, ?_⟩
+  set j1 : ℕ := K / 4 with hj1_def
+  have hj1pos : 1 ≤ j1 := by rw [hj1_def]; omega
+  have hj1K : j1 ≤ K := by rw [hj1_def]; omega
+  have hj1le : (j1 : ℝ) ≤ (K : ℝ) / 4 := by
+    rw [hj1_def]
+    exact Nat.cast_div_le
+  set δ : ℝ := (a ^ j1)⁻¹ with hδ_def
+  set ε : ℝ := δ / R ^ K with hε_def
+  have hδpos : 0 < δ := by rw [hδ_def]; exact inv_pos.2 (pow_pos ha0 j1)
+  have hRpow : 0 < R ^ K := pow_pos hR0 K
+  have hεpos : 0 < ε := by rw [hε_def]; exact div_pos hδpos hRpow
+  have hεδ : ε * R ^ K = δ := by
+    rw [hε_def]
+    field_simp [hRpow.ne']
+  have hja : a ^ j1 * δ = 1 := by
+    rw [hδ_def]; exact mul_inv_cancel₀ (pow_ne_zero _ ha0.ne')
+  have haj : a ^ j1 ≠ 0 := pow_ne_zero _ ha0.ne'
+  have hε1 : ε ≤ 1 := by
+    have hprod : a ^ j1 * R ^ K = Real.exp (d * ((A + G) / 2 * (K : ℝ) - A * (j1 : ℝ))) := by
+      have h2 : a ^ j1 = Real.exp (-(A * d) * (j1 : ℝ)) := by
+        rw [hAeq, ← Real.exp_nat_mul]
+        congr 1; ring
+      have h3 : R ^ K = Real.exp ((A + G) / 2 * d * (K : ℝ)) := by
+        rw [hR_def, ← Real.exp_nat_mul]
+        congr 1; ring
+      rw [h2, h3, ← Real.exp_add]
+      congr 1; ring
+    have hexp : 0 ≤ d * ((A + G) / 2 * (K : ℝ) - A * (j1 : ℝ)) := by
+      have hK0 : (0 : ℝ) ≤ K := Nat.cast_nonneg K
+      have hkj : (j1 : ℝ) * 4 ≤ (K : ℝ) := by linarith
+      have hmul : A * ((j1 : ℝ) * 4) ≤ A * (K : ℝ) := mul_le_mul_of_nonneg_left hkj hA0.le
+      have hnonneg : 0 ≤ (A + G) / 2 * (K : ℝ) - A * (j1 : ℝ) := by nlinarith [hmul, hA0, hG0, hK0]
+      exact mul_nonneg hd.le hnonneg
+    have hge1 : 1 ≤ a ^ j1 * R ^ K := by
+      rw [hprod, ← Real.exp_zero]
+      exact Real.exp_le_exp.2 hexp
+    have h4 : δ ≤ R ^ K := by
+      rw [hδ_def]
+      have h5 := mul_le_mul_of_nonneg_left hge1 (inv_nonneg.2 (pow_pos ha0 j1).le)
+      rw [mul_one] at h5
+      have heq : (a ^ j1)⁻¹ * (a ^ j1 * R ^ K) = R ^ K := by
+        rw [← mul_assoc, inv_mul_cancel₀ haj, one_mul]
+      rwa [heq] at h5
+    rw [hε_def, div_le_one hRpow]
+    exact h4
+  refine ⟨ε, hεpos, hε1, ?_⟩
+  have hsum := waitHier_metricVL_sub_const_sum (K := K) d m hζ hξ hη hp
+    (V0 := V0) (δ := ε * R ^ K) (Lx := Lx) hV0 (by positivity)
+  have hVplus : ∀ j : ℕ, waitCount a (V0 + ε * R ^ K) j =
+      waitCount a V0 j + a ^ j * δ := by
+    intro j
+    rw [hεδ]
+    have h := waitCount_sub a V0 (V0 + δ) j
+    have h' : V0 + δ - V0 = δ := by ring
+    rw [h'] at h
+    linarith
+  have hVle : ∀ j : ℕ, waitCount a V0 j ≤ 1 / (1 - a) + V0 :=
+    fun j => waitCount_le_of_lt_one ha0.le ha1 hV0 j
+  have hVge : ∀ j : ℕ, 1 ≤ waitCount a V0 j :=
+    fun j => one_le_waitCount ha0.le hV0 j
+  have hterm_nonneg : ∀ t ∈ Finset.range K,
+      0 ≤ g ^ (K - (t + 1)) *
+        (waitCount a V0 (t + 1) ^ (-θ) - waitCount a (V0 + ε * R ^ K) (t + 1) ^ (-θ)) := by
+    intro t ht
+    apply mul_nonneg (pow_nonneg hg0.le _)
+    rw [hVplus (t + 1)]
+    have hx1 : 1 ≤ waitCount a V0 (t + 1) := hVge _
+    have hxpos : 0 < waitCount a V0 (t + 1) := by linarith
+    have hle : waitCount a V0 (t + 1) ≤ waitCount a V0 (t + 1) + a ^ (t + 1) * δ := by
+      have hnn : 0 ≤ a ^ (t + 1) * δ := mul_nonneg (pow_nonneg ha0.le _) hδpos.le
+      linarith
+    have hrp := Real.rpow_le_rpow_of_nonpos hxpos hle (by linarith : -θ ≤ 0)
+    linarith
+  have hj1mem : j1 - 1 ∈ Finset.range K := Finset.mem_range.2 (by omega)
+  have hsingle := Finset.single_le_sum
+    (f := fun t : ℕ => g ^ (K - (t + 1)) *
+      (waitCount a V0 (t + 1) ^ (-θ) - waitCount a (V0 + ε * R ^ K) (t + 1) ^ (-θ)))
+    hterm_nonneg hj1mem
+  have hj1sub : j1 - 1 + 1 = j1 := Nat.sub_add_cancel hj1pos
+  rw [hj1sub] at hsingle
+  have hx1 : 1 ≤ waitCount a V0 j1 := hVge j1
+  have hxle : waitCount a V0 j1 ≤ 1 / (1 - a) + V0 := hVle j1
+  have hVp : waitCount a (V0 + ε * R ^ K) j1 = waitCount a V0 j1 + 1 := by
+    rw [hVplus j1, hja]
+  have hyM : waitCount a (V0 + ε * R ^ K) j1 ≤ M := by
+    rw [hVp, hM]; linarith
+  have hxy : waitCount a V0 j1 ≤ waitCount a (V0 + ε * R ^ K) j1 := by
+    rw [hVp]; linarith
+  have hpt := (rpow_neg_sub_bounds (θ := θ) (x := waitCount a V0 j1)
+    (y := waitCount a (V0 + ε * R ^ K) j1) (M := M) hθ0 hx1 hxy hyM).1
+  have hdiff1 : waitCount a (V0 + ε * R ^ K) j1 - waitCount a V0 j1 = 1 := by
+    rw [hVp]; ring
+  rw [hdiff1, mul_one] at hpt
+  have hterm_lb : θ * M ^ (-(θ + 1)) * g ^ (K - j1) ≤
+      g ^ (K - j1) * (waitCount a V0 j1 ^ (-θ) -
+        waitCount a (V0 + ε * R ^ K) j1 ^ (-θ)) := by
+    have hgK : 0 ≤ g ^ (K - j1) := pow_nonneg hg0.le _
+    have h1 := mul_le_mul_of_nonneg_left hpt hgK
+    linarith [mul_comm (g ^ (K - j1)) (θ * M ^ (-(θ + 1)))]
+  have hD_lb : stayExp m.ωr d * (θ * M ^ (-(θ + 1)) * g ^ (K - j1)) ≤
+      (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+        (waitHier K d).metricVL m (fun _ _ => V0 + ε * R ^ K) (fun _ => Lx) [⟨(), 0⟩] := by
+    rw [hsum]
+    exact mul_le_mul_of_nonneg_left (hterm_lb.trans hsingle) htw.le
+  have hupper : stayExp m.ωr d *
+        (waitCount a V0 K ^ (-θ) - (waitCount a V0 K + ε) ^ (-θ)) ≤
+      stayExp m.ωr d * (θ * ε) := by
+    apply mul_le_mul_of_nonneg_left _ htw.le
+    have hK1' : 1 ≤ waitCount a V0 K := hVge K
+    have hxy' : waitCount a V0 K ≤ waitCount a V0 K + ε := by linarith
+    have hpt' := (rpow_neg_sub_bounds (θ := θ) (x := waitCount a V0 K)
+      (y := waitCount a V0 K + ε) (M := waitCount a V0 K + ε) hθ0 hK1' hxy' le_rfl).2
+    have hsub : waitCount a V0 K + ε - waitCount a V0 K = ε := by ring
+    rwa [hsub] at hpt'
+  have hprod_ge : Real.exp (lam * (K : ℝ)) ≤ g ^ (K - j1) * a ^ j1 * R ^ K := by
+    have h1 : g ^ (K - j1) = Real.exp (-(G * d) * ((K : ℝ) - j1)) := by
+      rw [hg_eq, ← Real.exp_nat_mul]
+      congr 1
+      rw [Nat.cast_sub hj1K]
+      ring
+    have h2 : a ^ j1 = Real.exp (-(A * d) * (j1 : ℝ)) := by
+      rw [hAeq, ← Real.exp_nat_mul]
+      congr 1; ring
+    have h3 : R ^ K = Real.exp ((A + G) / 2 * d * (K : ℝ)) := by
+      rw [hR_def, ← Real.exp_nat_mul]
+      congr 1; ring
+    rw [h1, h2, h3, ← Real.exp_add, ← Real.exp_add]
+    apply Real.exp_le_exp.2
+    rw [hlam]
+    have hgoal : -(G * d) * ((K : ℝ) - j1) + -(A * d) * (j1 : ℝ) + (A + G) / 2 * d * (K : ℝ) -
+        (A - G) / 4 * d * (K : ℝ) = (A - G) * d * ((K : ℝ) / 4 - (j1 : ℝ)) := by ring
+    have hnonneg : 0 ≤ (A - G) * d * ((K : ℝ) / 4 - (j1 : ℝ)) := by
+      refine mul_nonneg (mul_nonneg (sub_pos.2 hGltA).le hd.le) ?_
+      linarith [hj1le]
+    linarith [hgoal, hnonneg]
+  have hKM : M ^ (θ + 1) < g ^ (K - j1) * a ^ j1 * R ^ K :=
+    lt_of_lt_of_le (hK1 K hKK1) hprod_ge
+  have hmul : M ^ (θ + 1) * ε < g ^ (K - j1) * a ^ j1 * R ^ K * ε :=
+    mul_lt_mul_of_pos_right hKM hεpos
+  have hcancel : g ^ (K - j1) * a ^ j1 * R ^ K * ε = g ^ (K - j1) := by
+    rw [hε_def, hδ_def]
+    have hRne : R ^ K ≠ 0 := hRpow.ne'
+    field_simp [haj, hRne]
+  rw [hcancel] at hmul
+  have hMpow : M ^ (-(θ + 1)) * M ^ (θ + 1) = 1 := by
+    rw [Real.rpow_neg hMpos.le]
+    exact inv_mul_cancel₀ (ne_of_gt (Real.rpow_pos_of_pos hMpos _))
+  have hfac : 0 < stayExp m.ωr d * θ * M ^ (-(θ + 1)) := by
+    have h1 : 0 < M ^ (-(θ + 1)) := Real.rpow_pos_of_pos hMpos _
+    positivity
+  have hstep := mul_lt_mul_of_pos_left hmul hfac
+  have hL : stayExp m.ωr d * θ * M ^ (-(θ + 1)) * (M ^ (θ + 1) * ε) =
+      stayExp m.ωr d * θ * ε := by
+    calc stayExp m.ωr d * θ * M ^ (-(θ + 1)) * (M ^ (θ + 1) * ε)
+        = stayExp m.ωr d * θ * (M ^ (-(θ + 1)) * M ^ (θ + 1)) * ε := by ring
+      _ = stayExp m.ωr d * θ * 1 * ε := by rw [hMpow]
+      _ = stayExp m.ωr d * θ * ε := by ring
+  rw [hL] at hstep
+  calc stayExp m.ωr d *
+        (waitCount a V0 K ^ (-θ) - (waitCount a V0 K + ε) ^ (-θ))
+      ≤ stayExp m.ωr d * (θ * ε) := hupper
+    _ < stayExp m.ωr d * θ * M ^ (-(θ + 1)) * g ^ (K - j1) := by
+        simpa [mul_assoc] using hstep
+    _ ≤ (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+          (waitHier K d).metricVL m (fun _ _ => V0 + ε * R ^ K) (fun _ => Lx) [⟨(), 0⟩] := by
+        simpa [mul_assoc] using hD_lb
 
 
 end TwoRates
