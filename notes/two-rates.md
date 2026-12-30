@@ -638,7 +638,15 @@ the suffix `roundSuffix t V` reindexes the counts from date `t`, loss and total 
 into prefix and suffix, the suffix of a feasible plan is feasible, and the date-`t` preference,
 odds and least-loss statements (`roundPlanChoiceAt_net_sub`,
 `roundPlanChoiceAt_law_false_le_true_iff`, `roundPlanChoiceAt_leastLoss_le`,
-`exists_roundPlanChoiceAt_max`) have the same form as the date-zero ones. The own-reference fixed point, its branches and its
+`exists_roundPlanChoiceAt_max`, `roundPlanChoiceAt_softPolicy_true`,
+`roundPlanChoiceAt_softPolicy_false`, `roundCandV_choiceAt_le`,
+`roundPlanChoiceAt_roundSuffix_leastLoss_le`) have the same form as the date-zero ones.
+Hold-first feasibility: prepending a dormant date preserves every tail constraint, so the extended
+plan is feasible exactly when its positive-length tail is, giving a sharp threshold statement for
+the explicit no-ban candidate (including equality) and closed forms at every positive tail horizon
+(`Trial/Power/Axioms/TwoRatesHoldFirstFeasibility.lean`: `roundHoldSucc_plan_iff`,
+`roundHoldCandV_plan_iff_threshold_le`, `roundHoldCandV_plan_two`,
+`roundLoss_roundHoldCandV_succ_closed`). The own-reference fixed point, its branches and its
 parameter homotopies are in `notes/own-reference-homotopy.md`.
 
 ## References

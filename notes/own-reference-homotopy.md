@@ -1426,6 +1426,13 @@ extreme-branch limits in `StockOwnParameterEndpoints` also determine every fixed
 `tendsto_eta_zero_right_of_fixedPoint_selection`,
 `tendsto_zeta_atTop_of_fixedPoint_selection`).
 
+**Fixed-point cluster points at the large-`ζ` boundary** [Lean].
+`StockOwnZetaInfinityFixedPoint.lean` (namespace `…OwnFixedPoint.ZetaInfinity`): the pointwise
+limit of the own-reference map at `ζ → ∞` upgrades to joint convergence along varying parameters
+and points (`tendsto_stockOwnNext_atTop_of_tendsto`), so every convergent fixed-point selection
+satisfies the explicit limiting equation (`stockOwnFixedPoint_cluster_atTop`,
+`stockOwnFixedPoint_tendsto_atTop`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

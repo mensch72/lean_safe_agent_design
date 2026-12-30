@@ -414,6 +414,7 @@ import Trial.Power.Axioms.TwoRatesChoiceWait
 import Trial.Power.Axioms.TwoRatesChoices
 import Trial.Power.Axioms.TwoRatesGeneralAccount
 import Trial.Power.Axioms.TwoRatesHoldFirst
+import Trial.Power.Axioms.TwoRatesHoldFirstFeasibility
 import Trial.Power.Axioms.TwoRatesLaws
 import Trial.Power.Axioms.TwoRatesMetric
 import Trial.Power.Axioms.TwoRatesPlayAccount
@@ -539,6 +540,7 @@ import Trial.Power.OwnReference.StockOwnZetaZeroBoundary
 import Trial.Power.OwnReference.StockOwnZetaExhaustion
 import Trial.Power.OwnReference.StockOwnZetaGeneralProjection
 import Trial.Power.OwnReference.StockOwnZetaInfinity
+import Trial.Power.OwnReference.StockOwnZetaInfinityFixedPoint
 import Trial.Power.OwnReference.StockOwnZetaSlice
 import Trial.Power.OwnReference.SwitchAggregations
 import Trial.Power.OwnReference.SwitchAnyAudit

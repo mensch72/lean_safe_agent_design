@@ -185,6 +185,29 @@ theorem roundPlanChoiceAt_odds {P : Par} (hP : P.Ok)
         (roundL g θ (K - t) V - roundL g θ (K - t) W)) := by
   exact twoRoundChoice_odds hP hVr hWr
 
+/-- **Soft-maximum probability of `V` at date `t`.**  This is the date-zero
+Boltzmann formula with both powers computed on the remaining `K - t` rounds. -/
+theorem roundPlanChoiceAt_softPolicy_true {P : Par} (hP : 0 < P.beta)
+    (g θ : ℝ) (t K : ℕ) (V W : ℕ → ℝ) :
+    roundSoftPolicy P (roundPlanChoiceAt g θ t K V W) true =
+      let r := softMax P.beta (roundPlanChoiceAt g θ t K V W).menu
+        (roundPlanChoiceAt g θ t K V W).after
+      Real.exp ((P.penalty r + (1 - P.weight r) * P.betaP) * roundL g θ (K - t) V) /
+        (Real.exp ((P.penalty r + (1 - P.weight r) * P.betaP) * roundL g θ (K - t) V) +
+          Real.exp ((P.penalty r + (1 - P.weight r) * P.betaP) * roundL g θ (K - t) W)) := by
+  exact roundPlanChoice_softPolicy_true hP g θ (K - t) V W
+
+/-- Soft-maximum probability of `W` at date `t`. -/
+theorem roundPlanChoiceAt_softPolicy_false {P : Par} (hP : 0 < P.beta)
+    (g θ : ℝ) (t K : ℕ) (V W : ℕ → ℝ) :
+    roundSoftPolicy P (roundPlanChoiceAt g θ t K V W) false =
+      let r := softMax P.beta (roundPlanChoiceAt g θ t K V W).menu
+        (roundPlanChoiceAt g θ t K V W).after
+      Real.exp ((P.penalty r + (1 - P.weight r) * P.betaP) * roundL g θ (K - t) W) /
+        (Real.exp ((P.penalty r + (1 - P.weight r) * P.betaP) * roundL g θ (K - t) V) +
+          Real.exp ((P.penalty r + (1 - P.weight r) * P.betaP) * roundL g θ (K - t) W)) := by
+  exact roundPlanChoice_softPolicy_false hP g θ (K - t) V W
+
 /-- A least-loss feasible continuation is weakly preferred at date `t` to every
 other feasible continuation on the same remaining horizon and stock bound. -/
 theorem roundPlanChoiceAt_leastLoss_le {t K : ℕ} {a g θ R : ℝ} {V W : ℕ → ℝ}
@@ -214,6 +237,71 @@ theorem roundPlanChoiceAt_leastLoss_lt {t K : ℕ} {a g θ R : ℝ} {V W : ℕ �
   exact (roundPlanChoiceAt_law_false_lt_true_iff hP
     (roundLoss_pos hg0 (by omega) hV.2.1) (roundLoss_pos hg0 (by omega) hW.2.1) hrV hrW).2 hlt
 
+/-- **No-ban candidate at an arbitrary date.**  On the remaining `K - t`
+rounds, `roundCandV` is weakly preferred to every feasible residual plan, exactly
+as at date zero. -/
+theorem roundCandV_choiceAt_le {t K : ℕ} {a g θ R : ℝ}
+    (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R)
+    (hcond : a + g * a ^ (θ + 1) < 1) (ht : t < K)
+    {W : ℕ → ℝ} (hW : RoundPlan (K - t) a R W)
+    {P : Par} (hP : P.Ok) {r : ℝ}
+    (hrV : roundL g θ (K - t) (roundCandV (K - t) a g θ R) ≤ r)
+    (hrW : roundL g θ (K - t) W ≤ r) :
+    P.law (roundPlanChoiceAt g θ t K (roundCandV (K - t) a g θ R) W) r false ≤
+      P.law (roundPlanChoiceAt g θ t K (roundCandV (K - t) a g θ R) W) r true := by
+  exact roundCandV_choice_le (K := K - t) ha0 ha1 hg0 hg1 hθ hR hcond (by omega) hW hP hrV hrW
+
+/-- Strict form of the no-ban candidate comparison at an arbitrary date. -/
+theorem roundCandV_choiceAt_lt {t K : ℕ} {a g θ R : ℝ}
+    (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R)
+    (hcond : a + g * a ^ (θ + 1) < 1) (ht : t < K)
+    {W : ℕ → ℝ} (hW : RoundPlan (K - t) a R W)
+    (hlt : roundLoss g θ (K - t) (roundCandV (K - t) a g θ R) <
+      roundLoss g θ (K - t) W)
+    {P : Par} (hP : P.Ok) {r : ℝ}
+    (hrV : roundL g θ (K - t) (roundCandV (K - t) a g θ R) ≤ r)
+    (hrW : roundL g θ (K - t) W ≤ r) :
+    P.law (roundPlanChoiceAt g θ t K (roundCandV (K - t) a g θ R) W) r false <
+      P.law (roundPlanChoiceAt g θ t K (roundCandV (K - t) a g θ R) W) r true := by
+  exact roundCandV_choice_lt (K := K - t) ha0 ha1 hg0 hg1 hθ hR hcond (by omega) hW hlt hP hrV hrW
+
+/-- **Full-plan form at date `t`.**  If the suffix of a feasible `K`-round plan
+`V` has no greater loss than the suffix of every feasible `K`-round plan, then
+the date-`t` rule weakly prefers that suffix to the suffix of `W`.  Thus the
+least-loss comparison applies to feasible continuations of the original stock,
+not only to an abstract residual problem. -/
+theorem roundPlanChoiceAt_roundSuffix_leastLoss_le {K t : ℕ} {a g θ R : ℝ} {V W : ℕ → ℝ}
+    (hg0 : 0 < g) (ht : t < K)
+    (hV : RoundPlan K a R V) (hW : RoundPlan K a R W)
+    (hleast : ∀ U : ℕ → ℝ, RoundPlan K a R U →
+      roundLoss g θ (K - t) (roundSuffix t V) ≤
+        roundLoss g θ (K - t) (roundSuffix t U))
+    {P : Par} (hP : P.Ok) {r : ℝ}
+    (hrV : roundL g θ (K - t) (roundSuffix t V) ≤ r)
+    (hrW : roundL g θ (K - t) (roundSuffix t W) ≤ r) :
+    P.law (roundPlanChoiceAt g θ t K (roundSuffix t V) (roundSuffix t W)) r false ≤
+      P.law (roundPlanChoiceAt g θ t K (roundSuffix t V) (roundSuffix t W)) r true := by
+  apply (roundPlanChoiceAt_law_false_le_true_iff hP
+    (roundLoss_pos hg0 (by omega) (roundPlan_roundSuffix hV ht.le).2.1)
+    (roundLoss_pos hg0 (by omega) (roundPlan_roundSuffix hW ht.le).2.1) hrV hrW).2
+  exact hleast W hW
+
+/-- Strict full-plan form: a suffix with strictly smaller loss than another
+feasible plan's suffix has strictly greater probability at date `t`. -/
+theorem roundPlanChoiceAt_roundSuffix_leastLoss_lt {K t : ℕ} {a g θ R : ℝ} {V W : ℕ → ℝ}
+    (hg0 : 0 < g) (ht : t < K)
+    (hV : RoundPlan K a R V) (hW : RoundPlan K a R W)
+    (hlt : roundLoss g θ (K - t) (roundSuffix t V) <
+      roundLoss g θ (K - t) (roundSuffix t W))
+    {P : Par} (hP : P.Ok) {r : ℝ}
+    (hrV : roundL g θ (K - t) (roundSuffix t V) ≤ r)
+    (hrW : roundL g θ (K - t) (roundSuffix t W) ≤ r) :
+    P.law (roundPlanChoiceAt g θ t K (roundSuffix t V) (roundSuffix t W)) r false <
+      P.law (roundPlanChoiceAt g θ t K (roundSuffix t V) (roundSuffix t W)) r true := by
+  exact (roundPlanChoiceAt_law_false_lt_true_iff hP
+    (roundLoss_pos hg0 (by omega) (roundPlan_roundSuffix hV ht.le).2.1)
+    (roundLoss_pos hg0 (by omega) (roundPlan_roundSuffix hW ht.le).2.1) hrV hrW).2 hlt
+
 /-- **A least-loss continuation exists at every nonterminal date.**  For every
 positive remaining stock `R`, some feasible plan on the remaining `K - t` rounds
 is weakly preferred by the date-`t` rule to every other feasible continuation,
@@ -227,5 +315,19 @@ theorem exists_roundPlanChoiceAt_max {t K : ℕ} {a g θ R : ℝ}
           P.law (roundPlanChoiceAt g θ t K V W) r false ≤
             P.law (roundPlanChoiceAt g θ t K V W) r true := by
   exact exists_roundPlanChoice_max ha0 ha1 hg0 hg1 hθ hR (by omega)
+
+/-- Strict form of arbitrary-date least-loss existence: every feasible residual
+plan with strictly larger loss receives strictly smaller probability. -/
+theorem exists_roundPlanChoiceAt_max_strict {t K : ℕ} {a g θ R : ℝ}
+    (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R)
+    (ht : t < K) :
+    ∃ V : ℕ → ℝ, RoundPlan (K - t) a R V ∧
+      ∀ (W : ℕ → ℝ), RoundPlan (K - t) a R W →
+        roundLoss g θ (K - t) V < roundLoss g θ (K - t) W →
+          ∀ (P : Par), P.Ok → ∀ r : ℝ,
+            roundL g θ (K - t) V ≤ r → roundL g θ (K - t) W ≤ r →
+              P.law (roundPlanChoiceAt g θ t K V W) r false <
+                P.law (roundPlanChoiceAt g θ t K V W) r true := by
+  exact exists_roundPlanChoice_max_strict ha0 ha1 hg0 hg1 hθ hR (by omega)
 
 end SafeAgents.TwoRates
