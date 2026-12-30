@@ -1364,6 +1364,41 @@ since every fixed point lies between them, every fixed-point selection has the s
 (`tendsto_gammar_zero_right_of_fixedPoint_selection`) without any continuity or measurability
 assumption.
 
+**Dynamics selected by the displacement sign** [Lean]. `StockOwnDynamics.lean` (namespace
+`…OwnFixedPoint.Dynamics`): for a continuous nondecreasing self-map of a compact interval, a
+strict displacement sign on a one-sided interval forces every orbit started there to converge to
+the endpoint at which the sign points (`tendsto_orbit_of_pos_on_left`,
+`tendsto_orbit_of_neg_on_right`); instantiated to `stockOwnNext` with the interlacing signs:
+the iterates from a point below the least fixed point converge up to it
+(`stockOwnIterFrom_tendsto_least_of_lt`), from above the greatest fixed point down to it
+(`stockOwnIterFrom_tendsto_greatest_of_gt`), from the left gap of three ordered middle fixed points
+to the middle one (`stockOwnIterFrom_tendsto_left_gap_of_three_ordered_middleFixedPoint`) and from
+the right gap to the middle one
+(`stockOwnIterFrom_tendsto_right_gap_of_three_ordered_middleFixedPoint`). Also
+`stockOwnNext_sub_self_pos_of_lt_least`, `stockOwnNext_sub_self_neg_of_gt_greatest`,
+`stockOwnExtremes_eq_of_three_ordered`.
+
+**Set-valued fixed-point correspondence and upper hemicontinuity** [Lean].
+`StockOwnFixedPointCorrespondence.lean` (namespace `…OwnFixedPoint.Correspondence`): for a jointly
+continuous family `F : X → Y → Y` the fixed-point fibres are closed (`isClosed_fixedPointFibre`)
+and compact when `Y` is compact (`isCompact_fixedPointFibre`); the set-valued correspondence is
+upper hemicontinuous (`upperHemicontinuous_fixedPointFibre`, `upperHemicontinuous_image`,
+no compactness of the parameter space and no uniqueness). Instantiated to `stockOwnNext`:
+compact nonempty fibres (`isCompact_parameterFixedPointFibre`,
+`nonempty_parameterFixedPointFibre`) and upper hemicontinuity of the parameterised own-reference
+fixed-point fibre (`upperHemicontinuous_parameterFixedPointFibre`).
+
+**Comparative statics of the fold-strength threshold** [Lean]. `StockOwnFoldSensitivity.lean`
+(namespace `…OwnFixedPoint.FoldSensitivity`): the explicit threshold is a decreasing function of
+the relative loss gap `(U − H)/H` (`stockOwnFoldStrengthThreshold_le_of_lossRatio_le`,
+`sqrtThreshold_le_of_lossRatio_le`); hence the threshold is antitone in `γh` and `η`, monotone in
+`ζ` (`stockOwnFoldStrengthThreshold_le_of_gammah_le`, `…_of_eta_le`, `…_of_zeta_le`) and antitone
+in `γr` when `stockLossC ≤ stockLossS`
+(`stockOwnFoldStrengthThreshold_le_of_gammar_le_of_lossC_le_lossS`). In the concrete slice
+`γh = 3`, `ζ = η = 1` the threshold is `5 log 2` at `γr = 1` and at `γr = 5/2` but strictly
+smaller at the intermediate `γr = 3/2`, where it equals
+`log 2 · (4 + √7)/(4 − √7)`, showing the monotonicity in `γr` fails without the loss condition.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
