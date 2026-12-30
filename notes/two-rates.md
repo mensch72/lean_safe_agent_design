@@ -446,7 +446,11 @@ reference `r` at least both powers the net score difference is
 action with the greater long-term power: in the ban regime (`1 ≤ a + g a^(θ+1)`, where the hold
 plan has least loss) it weakly prefers holding (`twoRoundChoice_ban_le`), and when there is no ban
 (`a + g a^(θ+1) < 1`, where `roundCandV` has least loss) it weakly prefers using as `roundCandV`
-does (`twoRoundChoice_use_le`).
+does (`twoRoundChoice_use_le`). At the soft-maximum reference `r = softMax β menu after`, which is
+at least both powers, the odds are `exp` of that coefficient times the difference of the powers
+(`roundSoftPolicy_odds`), and the two comparisons hold at that reference too
+(`roundSoftPolicy_ban_le`, `roundSoftPolicy_noBan_le`; for the least-loss plan as the use action,
+`roundCandV_two_eq_roundTwoV`).
 
 **Worked numbers** [numerically]: `tools/rates/rule_on_stock.py`, `θ = 1`, `R = 1`, and the
 strengths `β = β_A = β_L = β_P = band = floor = scale = 1`, `crit = 0` of `workedPar`, at the

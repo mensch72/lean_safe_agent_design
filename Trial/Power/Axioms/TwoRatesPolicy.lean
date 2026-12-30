@@ -343,11 +343,11 @@ noncomputable def twoRoundChoice (ℓhold ℓuse : ℝ) : ChoicePoint Bool where
 /-- **The net score difference of two actions with equal assistance** at a choice point, for a
 reference at least both levels: it is `(B(r) + (1 − w(r)) β_P)` times the difference of the
 levels. -/
-theorem net_sub_of_assist_zero {A : Type} {P : Par} {c : ChoicePoint A} {r : ℝ} {x y : A}
-    (hx : c.assist x = 0) (hy : c.assist y = 0) (hr : c.after x ≤ r) (hu : c.after y ≤ r) :
+theorem net_sub_of_assist_eq {A : Type} {P : Par} {c : ChoicePoint A} {r : ℝ} {x y : A}
+    (hxy : c.assist x = c.assist y) (hr : c.after x ≤ r) (hu : c.after y ≤ r) :
     P.net c r x - P.net c r y =
       (P.penalty r + (1 - P.weight r) * P.betaP) * (c.after x - c.after y) := by
-  rw [Par.net_eq, Par.net_eq, hx, hy,
+  rw [Par.net_eq, Par.net_eq, hxy,
     max_eq_right (sub_nonneg.2 hr), max_eq_right (sub_nonneg.2 hu)]
   ring
 
@@ -356,8 +356,8 @@ theorem net_sub_of_assist_zero {A : Type} {P : Par} {c : ChoicePoint A} {r : ℝ
 theorem twoRoundChoice_net_sub {P : Par} {ℓhold ℓuse r : ℝ} (hh : ℓhold ≤ r) (hu : ℓuse ≤ r) :
     P.net (twoRoundChoice ℓhold ℓuse) r true - P.net (twoRoundChoice ℓhold ℓuse) r false =
       (P.penalty r + (1 - P.weight r) * P.betaP) * (ℓhold - ℓuse) := by
-  have h := net_sub_of_assist_zero (P := P) (c := twoRoundChoice ℓhold ℓuse) (r := r)
-    (x := true) (y := false) rfl rfl hh hu
+  have h := net_sub_of_assist_eq (P := P) (c := twoRoundChoice ℓhold ℓuse) (r := r)
+    (x := true) (y := false) rfl hh hu
   simpa [twoRoundChoice] using h
 
 /-- The penalty of the rule family is positive under the signs of `Par.Ok`. -/

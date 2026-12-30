@@ -20,6 +20,14 @@ at date 0 and `R - x` at date 1.  Thus `x = 0` is the banned-start plan and
 form below.  In the no-ban regime the geometric amount prescribed by
 `roundCandV` can be used as `x`; in the ban regime that candidate need not be
 feasible, so this file does not misrepresent it as a robot action.
+
+* `roundCandV_two_eq_roundTwoV`: in the no-ban regime the least-loss plan of two rounds is a
+  `roundTwoV`, with date-0 use `V 0 − a V 1`.
+* `roundSoftPolicy_odds`: at the soft-maximum reference the odds of two actions with equal
+  assistance are `exp` of `(B(r) + (1 − w(r)) β_P)` times the difference of their long-term powers.
+* `roundSoftPolicy_ban_le` / `roundSoftPolicy_noBan_le`: at that reference the rule weakly prefers
+  holding in the ban regime and using as `roundCandV` does when there is no ban, with equal
+  assistance values.
 -/
 
 namespace SafeAgents.TwoRates
@@ -216,6 +224,143 @@ theorem roundSoftPolicy_use_lt_one (P : Par) (hP : 0 < P.beta)
         (roundChoice a g θ R x qH qU).after) .use) := Real.exp_pos _
   apply (div_lt_one (by positivity)).2
   linarith
+
+/-- **The least-loss plan of two rounds in the no-ban regime is a `roundTwoV`**: its date-0 use is
+`x = V 0 − a V 1` and the rest is used at date 1. -/
+theorem roundCandV_two_eq_roundTwoV {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
+    (hR : 0 < R) :
+    roundCandV 2 a g θ R =
+      roundTwoV a R (roundCandV 2 a g θ R 0 - a * roundCandV 2 a g θ R 1) := by
+  set V := roundCandV 2 a g θ R with hV
+  set x := V 0 - a * V 1 with hx
+  have htot : roundTotalUse a 2 V = R := roundCandV_totalUse ha0 ha1 hg0 hR (by norm_num)
+  rw [roundTotalUse_eq (roundCandV_eq_zero 2 a g θ R)] at htot
+  rw [show 2 - 1 = 1 by norm_num, Finset.sum_range_one] at htot
+  have hRx : R - x = V 1 := by rw [hx]; linarith
+  have hV0 : x + a * (R - x) = V 0 := by rw [hRx, hx]; ring
+  funext t
+  by_cases h0 : t = 0
+  · subst h0; simp [roundTwoV, hV0]
+  by_cases h1 : t = 1
+  · subst h1; simp [roundTwoV, hRx]
+  have ht2 : ¬ t < 2 := by omega
+  have hzero : V t = 0 := by
+    rw [hV]
+    simp [roundCandV, ht2]
+  rw [hzero]
+  simp [roundTwoV, h0, h1]
+
+/-- **At the soft-maximum reference the odds of two actions with equal assistance** are `exp` of
+the coefficient `B(r) + (1 − w(r)) β_P` times the difference of their long-term powers. The
+reference `r = softMax β menu after` is at least both powers (`le_softMax`), so the shortfalls are
+active. -/
+theorem roundSoftPolicy_odds {P : Par} (hP : P.Ok) {A : Type} {c : ChoicePoint A}
+    (hn : c.menu.Nodup) {x y : A} (hx : x ∈ c.menu) (hy : y ∈ c.menu)
+    (hxy : c.assist x = c.assist y) :
+    roundSoftPolicy P c x / roundSoftPolicy P c y =
+      Real.exp ((P.penalty (softMax P.beta c.menu c.after) +
+          (1 - P.weight (softMax P.beta c.menu c.after)) * P.betaP) *
+        (c.after x - c.after y)) := by
+  set r := softMax P.beta c.menu c.after
+  have hr : c.after x ≤ r := le_softMax hP.beta_pos c.after hx
+  have hu : c.after y ≤ r := le_softMax hP.beta_pos c.after hy
+  have hb : 0 < P.law c r y := law_pos hP.beta_pos hn r hy
+  have hrat := law_ratio hP.beta_pos hn r hx hy
+  have hdiv : P.law c r x / P.law c r y = Real.exp (P.net c r x - P.net c r y) := by
+    rw [Real.exp_sub, div_eq_div_iff hb.ne' (Real.exp_pos _).ne']
+    exact hrat.trans (mul_comm _ _)
+  show P.law c r x / P.law c r y = _
+  rw [hdiv, net_sub_of_assist_eq hxy hr hu]
+
+/-- **At its soft-maximum reference the rule in the ban regime weakly prefers holding**, with
+assistance values equal (`q` for both actions): the hold plan `roundTwoV a R 0` has least loss, so
+at least the long-term power of the use plan `roundTwoV a R x`. -/
+theorem roundSoftPolicy_ban_le {P : Par} (hP : P.Ok) {a g θ R x q : ℝ} (ha0 : 0 < a)
+    (ha1 : a < 1) (hg0 : 0 < g) (hθ : 0 < θ) (hR : 0 < R)
+    (hx : 0 ≤ x) (hxR : x < R) (hban : 1 ≤ a + g * a ^ (θ + 1)) :
+    roundSoftPolicy P (roundChoice a g θ R x q q) .use ≤
+      roundSoftPolicy P (roundChoice a g θ R x q q) .hold := by
+  have hn : (roundChoice a g θ R x q q).menu.Nodup := by simp [roundChoice]
+  have hh : .hold ∈ (roundChoice a g θ R x q q).menu := by simp [roundChoice]
+  have hu : .use ∈ (roundChoice a g θ R x q q).menu := by simp [roundChoice]
+  have hq : (roundChoice a g θ R x q q).assist .hold = (roundChoice a g θ R x q q).assist .use :=
+    rfl
+  set c := roundChoice a g θ R x q q with hc
+  set r := softMax P.beta c.menu c.after with hrdef
+  -- the odds of hold against use are at least 1
+  have hR0 : 0 < R := lt_of_le_of_lt hx hxR
+  have hle : roundL g θ 2 (roundTwoV a R x) ≤ roundL g θ 2 (roundTwoV a R 0) := by
+    have hplan := roundTwoV_plan (a := a) (R := R) (x := x) ha0 hR hx hxR
+    have hleast := (roundTwoHold_leastLoss_iff (a := a) (g := g) (θ := θ) (R := R)
+      ha0 ha1 hg0 hθ hR).2 hban
+    have hposx : 0 < roundLoss g θ 2 (roundTwoV a R x) :=
+      roundLoss_roundTwoV_pos ha0 hg0 hx hxR
+    have hpos0 : 0 < roundLoss g θ 2 (roundTwoV a R 0) := by
+      have hplan0 := roundTwoV_plan (a := a) (R := R) (x := 0) ha0 hR0 le_rfl hR0
+      exact roundLoss_pos hg0 (by norm_num) hplan0.2.1
+    rw [roundL_le_iff hposx hpos0]
+    exact hleast (roundTwoV a R x) hplan
+  have hcoef : 0 ≤ P.penalty r + (1 - P.weight r) * P.betaP := by
+    have h1 : 0 ≤ P.penalty r := (par_penalty_pos hP r).le
+    have h2 : 0 ≤ 1 - P.weight r := by linarith [(par_weight_bounds P r).2]
+    have h3 : 0 ≤ P.betaP := hP.betaP_pos.le
+    nlinarith
+  have hdiff : 0 ≤ c.after .hold - c.after .use := by
+    simp only [c, roundChoice]
+    linarith
+  have hb : 0 < roundSoftPolicy P c .use := roundSoftPolicy_use_pos P hP.beta_pos a g θ R x q q
+  rw [← one_le_div hb]
+  rw [roundSoftPolicy_odds hP hn hh hu hq]
+  exact Real.one_le_exp (mul_nonneg hcoef hdiff)
+
+/-- **At its soft-maximum reference the rule in the no-ban regime weakly prefers using**, with
+assistance values equal (`q` for both actions): the use action is the least-loss plan
+`roundCandV` (`roundCandV_two_eq_roundTwoV`), which has at least the long-term power of the hold
+plan `roundBanV2`. -/
+theorem roundSoftPolicy_noBan_le {P : Par} (hP : P.Ok) {a g θ R q : ℝ} (ha0 : 0 < a)
+    (ha1 : a < 1) (hg0 : 0 < g) (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R)
+    (hcond : a + g * a ^ (θ + 1) < 1) :
+    roundSoftPolicy P (roundChoice a g θ R
+        (roundCandV 2 a g θ R 0 - a * roundCandV 2 a g θ R 1) q q) .hold ≤
+      roundSoftPolicy P (roundChoice a g θ R
+        (roundCandV 2 a g θ R 0 - a * roundCandV 2 a g θ R 1) q q) .use := by
+  set x := roundCandV 2 a g θ R 0 - a * roundCandV 2 a g θ R 1 with hx
+  set c := roundChoice a g θ R x q q with hc
+  have hnd : c.menu.Nodup := by simp [c, roundChoice]
+  have hh : .hold ∈ c.menu := by simp [c, roundChoice]
+  have hu : .use ∈ c.menu := by simp [c, roundChoice]
+  have hq : c.assist .hold = c.assist .use := rfl
+  set r := softMax P.beta c.menu c.after with hrdef
+  have hle : c.after .hold ≤ c.after .use := by
+    have hV : roundCandV 2 a g θ R =
+        roundTwoV a R (roundCandV 2 a g θ R 0 - a * roundCandV 2 a g θ R 1) :=
+      roundCandV_two_eq_roundTwoV ha0 ha1 hg0 hR
+    have hleast := (roundCandV_leastLoss (K := 2) ha0 ha1 hg0 hg1 hθ hR hcond).2
+    have hplanB := roundBanV2_plan (a := a) (R := R) ha0 hR
+    have hplanV := (roundCandV_leastLoss (K := 2) ha0 ha1 hg0 hg1 hθ hR hcond).1
+    have hlossle : roundLoss g θ 2 (roundCandV 2 a g θ R) ≤
+        roundLoss g θ 2 (roundBanV2 a R) := hleast _ hplanB
+    have hposV : 0 < roundLoss g θ 2 (roundCandV 2 a g θ R) :=
+      roundLoss_pos hg0 (by norm_num) hplanV.2.1
+    have hposB : 0 < roundLoss g θ 2 (roundBanV2 a R) :=
+      roundLoss_pos hg0 (by norm_num) hplanB.2.1
+    have hLle : roundL g θ 2 (roundBanV2 a R) ≤ roundL g θ 2 (roundCandV 2 a g θ R) :=
+      (roundL_le_iff hposB hposV).2 hlossle
+    show roundL g θ 2 (roundTwoV a R 0) ≤ roundL g θ 2 (roundTwoV a R x)
+    rw [roundTwoV_hold, hx, ← hV]
+    exact hLle
+  have hcoef : 0 ≤ P.penalty r + (1 - P.weight r) * P.betaP := by
+    have h1 : 0 ≤ P.penalty r := (par_penalty_pos hP r).le
+    have h2 : 0 ≤ 1 - P.weight r := by linarith [(par_weight_bounds P r).2]
+    have h3 : 0 ≤ P.betaP := hP.betaP_pos.le
+    nlinarith
+  have hdiff : 0 ≤ c.after .use - c.after .hold := by linarith
+  have hh_pos : 0 < roundSoftPolicy P c .hold := by
+    show 0 < P.law c r .hold
+    exact law_pos hP.beta_pos (by simp [c, roundChoice]) r hh
+  rw [← one_le_div hh_pos]
+  rw [roundSoftPolicy_odds hP hnd hu hh hq.symm]
+  exact Real.one_le_exp (mul_nonneg hcoef hdiff)
 
 /-- **Ban benchmark versus actual soft rule.**  When the two-round ban
 criterion holds and `0 ≤ x < R`, the use profile is feasible and the hold
