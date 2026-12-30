@@ -549,6 +549,22 @@ two rules give the same hold probability at `β = 1`
 (`stockOwnNext_zero_discount_tendsto_one`). The own reference itself is strictly below the
 soft-maximum reference for the same policy (`stock_refOwn_lt_softMax_zero_discount`).
 
+**Regularity and order of the own-reference map** [Lean]. `TwoRatesStockOwnRegularity.lean`:
+the two full losses and the mixed loss on `[0,1]` are positive, the own-reference loss is
+(strictly) antitone in `x` and the own reference `r(x)` is (strictly) monotone on `[0,1]`; the
+map `x ↦ stockOwnNext` is continuous in `x` at every point of `[0,1]`
+(`continuousOn_stockOwnNext_unit`) and continuous in `β` (`continuous_stockOwnNext_beta`). The
+difference of the two power scores is `β * min (max 0 (r − ℓ_use)) (ℓ_hold − ℓ_use)`
+(`stockPowerScore_gap_eq_min`, a clamped shortfall), which yields the monotonicity of the map:
+nondecreasing in `x` on `[0,1]` for `β ≥ 0` (`stockOwnNext_monotoneOn_unit`) and nondecreasing
+in `β` (`stockOwnNext_monotone_beta`). In `TwoRatesStockOwnOrder.lean` the fixed points therefore
+have a least and a greatest element (`exists_least_stockOwnFixedPoint`,
+`exists_greatest_stockOwnFixedPoint`): the least, `stockOwnLeast`, is the limit of the map
+iterated from `1/2` (`stockOwnIterHalf_tendsto`), the greatest, `stockOwnGreatest`, the limit
+from `1` (`stockOwnIterOne_tendsto`); every fixed point lies between them
+(`stockOwnLeast_le_of_fixedPoint`, `le_stockOwnGreatest_of_fixedPoint`), and the fixed point is
+unique exactly when the two extreme ones coincide (`stockOwnFixedPoint_unique_iff`).
+
 **What is not done.** In the stock chain the two-rates least-loss identities hold at `s0` only up
 to the terminal count of `2` or `1` (the `1` in `V = 1 + a V′`), not exactly as `roundLoss`; the
 chain has fixed counts (`1 + γh^ζ` against `1`), so the no-ban regime is not represented there;

@@ -417,6 +417,8 @@ import Trial.Power.Axioms.TwoRatesStockChain
 import Trial.Power.Axioms.TwoRatesStockOwn
 import Trial.Power.Axioms.TwoRatesStockOwnConstants
 import Trial.Power.Axioms.TwoRatesStockOwnNoDiscount
+import Trial.Power.Axioms.TwoRatesStockOwnRegularity
+import Trial.Power.Axioms.TwoRatesStockOwnOrder
 import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.Bases
 import Trial.Power.BirthsAhead

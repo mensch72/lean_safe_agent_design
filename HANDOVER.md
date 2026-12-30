@@ -119,6 +119,14 @@ at `β = 1` (`stock_obeys_own_hold_eq_soft_zero_discount`), so no global order
 (`own_soft_ordering_depends_on_beta`), tending to `1` as `β → ∞`
 (`stockOwnNext_zero_discount_tendsto_one`), and the own reference is strictly below the
 soft-maximum reference (`stock_refOwn_lt_softMax_zero_discount`));
+`TwoRatesStockOwnRegularity.lean`: positivity and (strict) antitonicity of the own loss,
+monotonicity of the own reference on `[0,1]`, continuity of `stockOwnNext` in `x` and in `β`
+(`continuousOn_stockOwnNext_unit`, `continuous_stockOwnNext_beta`), the score-gap clamp identity
+`stockPowerScore_gap_eq_min`, and the monotonicity of the map (`stockOwnNext_monotoneOn_unit`,
+`stockOwnNext_monotone_beta`); `TwoRatesStockOwnOrder.lean`: least and greatest own-reference
+fixed points (`stockOwnLeast`, `stockOwnGreatest`, `exists_least_stockOwnFixedPoint`,
+`exists_greatest_stockOwnFixedPoint`), as limits of the iteration from `1/2` and from `1`
+(`stockOwnIterHalf_tendsto`, `stockOwnIterOne_tendsto`), `stockOwnFixedPoint_unique_iff`;
 `TwoRatesStockOwnConstants.lean`:
 closed forms `stockOwnHoldLoss`, `stockOwnUseLoss`, `stockOwnStartHoldLoss`, `stockOwnStartUseLoss`
 and `stockOwn_holdLoss_lt_useLoss`), with the general evaluation
