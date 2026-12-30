@@ -45,6 +45,9 @@ So `a V_(t+1) ≤ V_t` and the total use `∑_{t < K} (V_t − a V_(t+1))` is at
   `V_1 ((1 − a k) geomSum k (K − 2) + k^(K − 2))`; **`roundCandV_share_tendsto`**: the share of
   the best plan at date `1` tends to `(1 − k)/(1 − a k)` as the horizon grows;
   **`roundCandV_best_one`**: in one round the candidate is best without any ban condition.
+* **`roundBanV2`**, **`roundBanV2_best_iff`**: in two rounds the plan `V_0 = a R`, `V_1 = R` that
+  uses nothing at the first date is best exactly if `1 ≤ a + g a^(θ + 1)` (that is
+  `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`).
 -/
 
 namespace SafeAgents
@@ -1502,6 +1505,140 @@ theorem roundCandV_best_one {a g θ R : ℝ} (hθ : 0 < θ) (hR : 0 < R) :
       simp
     rw [hlhs, hrhs]
     exact Real.rpow_le_rpow_of_nonpos hW0 hW0le (by linarith)
+
+
+/-- **The plan of two rounds that uses nothing at the first date and all at the second**:
+`V_0 = a R`, `V_1 = R`, `V_2 = 0`. -/
+noncomputable def roundBanV2 (a R : ℝ) : ℕ → ℝ :=
+  fun t => if t = 0 then a * R else if t = 1 then R else 0
+
+theorem roundBanV2_plan {a R : ℝ} (ha0 : 0 < a) (hR : 0 < R) :
+    RoundPlan 2 a R (roundBanV2 a R) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp [roundBanV2]
+  · intro t ht
+    have ht' : t = 0 ∨ t = 1 := by omega
+    rcases ht' with rfl | rfl
+    · simp [roundBanV2]; exact mul_pos ha0 hR
+    · simp [roundBanV2]; exact hR
+  · intro t ht
+    have ht' : t = 0 ∨ t = 1 := by omega
+    rcases ht' with rfl | rfl
+    · simp [roundBanV2]
+    · simp [roundBanV2]
+      exact hR.le
+  · change roundTotalUse a 2 (roundBanV2 a R) ≤ R
+    unfold roundTotalUse
+    simp [Finset.sum_range_succ, roundBanV2]
+
+/-- **The ban criterion in two rounds**: the plan that uses nothing at date `0` and all at date
+`1` is best exactly if `1 ≤ a + g a^(θ + 1)` (that is `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`). -/
+theorem roundBanV2_best_iff {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
+    (hθ : 0 < θ) (hR : 0 < R) :
+    (∀ W : ℕ → ℝ, RoundPlan 2 a R W →
+      roundLoss g θ 2 (roundBanV2 a R) ≤ roundLoss g θ 2 W) ↔
+      1 ≤ a + g * a ^ (θ + 1) := by
+  constructor
+  · intro hbest
+    exact roundBan_first (roundBanV2_plan ha0 hR) hbest hθ ha0 ha1 hg0 (by norm_num)
+      (by simp [roundBanV2]) (by simp [roundBanV2, hR])
+  · intro hcond W hW
+    set V := roundBanV2 a R with hV
+    have hV0 : V 0 = a * R := by simp [hV, roundBanV2]
+    have hV1 : V 1 = R := by simp [hV, roundBanV2]
+    have hV2 : V 2 = 0 := by simp [hV, roundBanV2]
+    have hV0pos : 0 < V 0 := by rw [hV0]; exact mul_pos ha0 hR
+    have hV1pos : 0 < V 1 := by rw [hV1]; exact hR
+    have hstep : ∀ t < 2,
+        θ * (g ^ t * V t ^ (-(θ + 1)) * (V t - W t)) ≤
+          g ^ t * (W t ^ (-θ) - V t ^ (-θ)) := by
+      intro t ht
+      have hVt : 0 < V t := by
+        have ht' : t = 0 ∨ t = 1 := by omega
+        rcases ht' with rfl | rfl
+        · exact hV0pos
+        · exact hV1pos
+      have hWt : 0 < W t := hW.2.1 t ht
+      have h := rpow_neg_tangent (θ := θ) hθ hVt hWt
+      have h' : θ * (V t ^ (-(θ + 1)) * (V t - W t)) =
+          -(θ * V t ^ (-(θ + 1)) * (W t - V t)) := by ring
+      have hmul := mul_le_mul_of_nonneg_left h (pow_nonneg hg0.le t)
+      calc θ * (g ^ t * V t ^ (-(θ + 1)) * (V t - W t))
+          = g ^ t * (θ * (V t ^ (-(θ + 1)) * (V t - W t))) := by ring
+        _ ≤ g ^ t * (W t ^ (-θ) - V t ^ (-θ)) := by
+              rw [h']
+              simpa [mul_assoc] using hmul
+    -- the weight at date `1` is at least `(1 − a)` times the weight at date `0`
+    have hlam : (1 - a) * V 0 ^ (-(θ + 1)) ≤ g * V 1 ^ (-(θ + 1)) := by
+      rw [hV0, hV1, Real.mul_rpow ha0.le hR.le]
+      have h1 : (1 - a) * a ^ (-(θ + 1)) ≤ g := by
+        have hcond' : 1 - a ≤ g * a ^ (θ + 1) := by linarith
+        have hneg : 0 ≤ a ^ (-(θ + 1)) := (Real.rpow_pos_of_pos ha0 _).le
+        have hmul := mul_le_mul_of_nonneg_right hcond' hneg
+        have heq : g * a ^ (θ + 1) * a ^ (-(θ + 1)) = g := by
+          rw [mul_assoc, ← Real.rpow_add ha0]
+          rw [show θ + 1 + -(θ + 1) = 0 by ring, Real.rpow_zero, mul_one]
+        rw [heq] at hmul
+        exact hmul
+      have hRneg : 0 ≤ R ^ (-(θ + 1)) := (Real.rpow_pos_of_pos hR _).le
+      have hmul := mul_le_mul_of_nonneg_right h1 hRneg
+      calc (1 - a) * (a ^ (-(θ + 1)) * R ^ (-(θ + 1)))
+          = (1 - a) * a ^ (-(θ + 1)) * R ^ (-(θ + 1)) := by ring
+        _ ≤ g * R ^ (-(θ + 1)) := hmul
+    -- the count of a plan at date `1` is at most `R`
+    have hW1le : W 1 ≤ R := by
+      have htot : roundTotalUse a 2 W ≤ R := hW.2.2.2
+      rw [roundTotalUse_eq hW.1] at htot
+      rw [show 2 - 1 = 1 by norm_num, Finset.sum_range_one] at htot
+      have hs := hW.2.2.1 0 (by norm_num)
+      linarith
+    -- the weighted sum is nonnegative
+    have hsum_nonneg : 0 ≤ ∑ t ∈ Finset.range 2, g ^ t * V t ^ (-(θ + 1)) * (V t - W t) := by
+      rw [Finset.sum_range_succ, Finset.sum_range_one]
+      simp only [pow_zero, one_mul, pow_one]
+      have hb1 := mul_le_mul_of_nonneg_right hlam (sub_nonneg.2 hW1le)
+      have hVuse : roundTotalUse a 2 V = V 0 + (1 - a) * V 1 := by
+        rw [roundTotalUse_eq (K := 2) (a := a) (V := V) (by rw [hV2])]
+        rw [show 2 - 1 = 1 by norm_num, Finset.sum_range_one]
+      have hWuse : roundTotalUse a 2 W = W 0 + (1 - a) * W 1 := by
+        rw [roundTotalUse_eq (K := 2) (a := a) (V := W) hW.1]
+        rw [show 2 - 1 = 1 by norm_num, Finset.sum_range_one]
+      have hVval : roundTotalUse a 2 V = R := by
+        rw [hVuse, hV0, hV1]; ring
+      have hWle : roundTotalUse a 2 W ≤ R := hW.2.2.2
+      rw [hWuse] at hWle
+      have hinner : 0 ≤ (V 0 - W 0) + (1 - a) * (V 1 - W 1) := by linarith
+      have hv0pow : 0 < V 0 ^ (-(θ + 1)) := Real.rpow_pos_of_pos hV0pos _
+      have hbase : 0 ≤ V 0 ^ (-(θ + 1)) * ((V 0 - W 0) + (1 - a) * (V 1 - W 1)) :=
+        mul_nonneg hv0pow.le hinner
+      have hbd : V 0 ^ (-(θ + 1)) * ((V 0 - W 0) + (1 - a) * (V 1 - W 1)) ≤
+          V 0 ^ (-(θ + 1)) * (V 0 - W 0) + g * V 1 ^ (-(θ + 1)) * (V 1 - W 1) := by
+        have hb1' : (1 - a) * V 0 ^ (-(θ + 1)) * (V 1 - W 1) ≤
+            g * V 1 ^ (-(θ + 1)) * (V 1 - W 1) := hb1
+        have hdecomp : V 0 ^ (-(θ + 1)) * ((V 0 - W 0) + (1 - a) * (V 1 - W 1)) =
+            V 0 ^ (-(θ + 1)) * (V 0 - W 0) +
+              (1 - a) * V 0 ^ (-(θ + 1)) * (V 1 - W 1) := by ring
+        rw [hdecomp]
+        linarith
+      linarith
+    -- combine
+    have hdiff : roundLoss g θ 2 W - roundLoss g θ 2 V =
+        ∑ t ∈ Finset.range 2, g ^ t * (W t ^ (-θ) - V t ^ (-θ)) := by
+      unfold roundLoss
+      rw [← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun t _ => ?_
+      ring
+    have hsum_step := Finset.sum_le_sum (fun t ht => hstep t (Finset.mem_range.mp ht))
+    have hθsum : (∑ t ∈ Finset.range 2,
+        θ * (g ^ t * V t ^ (-(θ + 1)) * (V t - W t))) =
+        θ * (∑ t ∈ Finset.range 2, g ^ t * V t ^ (-(θ + 1)) * (V t - W t)) := by
+      rw [Finset.mul_sum]
+    have hnonneg : 0 ≤ roundLoss g θ 2 W - roundLoss g θ 2 V := by
+      rw [hdiff]
+      refine le_trans ?_ hsum_step
+      rw [hθsum]
+      exact mul_nonneg hθ.le hsum_nonneg
+    linarith
 
 end TwoRates
 
