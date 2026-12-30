@@ -17,8 +17,11 @@ import Mathlib.Analysis.Convex.Integral
   "Axiom A holds for stays of all laws if `ζ ω_H > ω_r` and `ζ ≥ 1`".
 * **`not_disc_rpow_lt_disc_sure`**: if `ζ ω_H ≤ ω_r`, every sure stay of positive length has
   `¬ (disc ω_H d)^ζ < disc ω_r d`.
-* **`twoPoint`**, **`disc_twoPoint`**: the stay that is short with probability `p` and long
-  otherwise, with discount `p e^(−ω ε) + (1 − p) e^(−ω T)`.
+* **`twoPoint`**, **`disc_twoPoint`**, **`disc_twoPoint_half`**: the stay that is short with
+  probability `p` and long otherwise, with discount `p e^(−ω ε) + (1 − p) e^(−ω T)`; for
+  `p = 1/2` and `ε = 0` it is `(1 + e^(−ω T))/2`.
+* **`exists_twoPoint_not_lt`**: if `ζ < 1`, a long enough two-point stay has
+  `(disc ω_H d)^ζ ≥ disc ω_r d`, so Axiom A fails for stays of all laws.
 -/
 
 namespace SafeAgents
@@ -161,6 +164,61 @@ theorem disc_twoPoint (ω : ℝ) (hω : 0 ≤ ω) (p : ℝ≥0∞) (ε T : ℝ) 
   show laplace ω (p • Measure.dirac ε + (1 - p) • Measure.dirac T) = _
   rw [laplace_add hω (twoPoint_part p ε hε hp) (twoPoint_part (1 - p) T hT (tsub_le_self))]
   rw [laplace_smul_dirac, laplace_smul_dirac]
+
+
+/-- **The discount of the stay `0` with probability `1/2` and `T` otherwise**:
+`(1 + e^(−ω T)) / 2`. -/
+theorem disc_twoPoint_half (ω T : ℝ) (hω : 0 ≤ ω) (hT : 0 ≤ T) :
+    RandTime.disc ω (twoPoint (1 / 2) 0 T le_rfl hT (by norm_num)) =
+      (1 + expFactor ω T) / 2 := by
+  rw [disc_twoPoint ω hω]
+  have h1 : ((1 / 2 : ℝ≥0∞)).toReal = 1 / 2 := by norm_num
+  have h2 : ((1 - 1 / 2 : ℝ≥0∞)).toReal = 1 / 2 := by norm_num
+  rw [h1, h2]
+  simp [expFactor]
+  ring
+
+
+/-- **Axiom A fails for stays of all laws when `ζ < 1`**: there is a two-point stay with
+`(disc ω_H d)^ζ ≥ disc ω_r d` (take the short stay `0` with probability `1/2` and a long stay
+`T` with probability `1/2`). -/
+theorem exists_twoPoint_not_lt {ζ ωH ωr : ℝ} (hζ0 : 0 < ζ) (hζ1 : ζ < 1) (hωH : 0 ≤ ωH)
+    (hωr : 0 < ωr) :
+    ∃ T : ℝ, ∃ hT : 0 ≤ T,
+      ¬ RandTime.disc ωH (twoPoint (1 / 2) 0 T le_rfl hT (by norm_num)) ^ ζ <
+        RandTime.disc ωr (twoPoint (1 / 2) 0 T le_rfl hT (by norm_num)) := by
+  set δ : ℝ := (1 / 2 : ℝ) ^ ζ - 1 / 2 with hδdef
+  have hδpos : 0 < δ := by
+    have h : (1 / 2 : ℝ) < (1 / 2 : ℝ) ^ ζ := by
+      simpa using Real.rpow_lt_rpow_of_exponent_gt (x := (1 / 2 : ℝ)) (by norm_num)
+        (by norm_num) hζ1
+    linarith
+  have hδle : δ ≤ 1 := by
+    have h1 : (1 / 2 : ℝ) ^ ζ ≤ 1 := Real.rpow_le_one (by norm_num) (by norm_num) hζ0.le
+    linarith
+  set T : ℝ := Real.log (1 / δ) / ωr with hTdef
+  have hT : 0 ≤ T := by
+    apply div_nonneg _ hωr.le
+    apply Real.log_nonneg
+    rw [le_div_iff₀ hδpos]
+    linarith
+  refine ⟨T, hT, ?_⟩
+  have hexp : expFactor ωr T = δ := by
+    rw [expFactor, hTdef]
+    have harg : -(ωr * (Real.log (1 / δ) / ωr)) = -Real.log (1 / δ) := by
+      field_simp [hωr.ne']
+    rw [harg, Real.exp_neg, Real.exp_log (by positivity : (0 : ℝ) < 1 / δ)]
+    field_simp [hδpos.ne']
+  have hωr0 : 0 ≤ ωr := hωr.le
+  rw [disc_twoPoint_half ωr T hωr0 hT, disc_twoPoint_half ωH T hωH hT, hexp]
+  have hx0 : 0 ≤ expFactor ωH T := (Real.exp_pos _).le
+  have hge : (1 / 2 : ℝ) ^ ζ ≤ ((1 + expFactor ωH T) / 2) ^ ζ := by
+    apply Real.rpow_le_rpow (by norm_num) _ hζ0.le
+    linarith
+  have hδ' : (1 / 2 : ℝ) ^ ζ = 1 / 2 + δ := by rw [hδdef]; ring
+  rw [hδ'] at hge
+  intro hlt
+  linarith
 
 end TwoRates
 
