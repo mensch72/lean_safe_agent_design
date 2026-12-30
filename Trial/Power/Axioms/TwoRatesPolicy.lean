@@ -353,6 +353,19 @@ noncomputable def twoRoundChoice (ℓhold ℓuse : ℝ) : ChoicePoint Bool where
   present := fun _ => 0
   level := 0
 
+/-- **The net score difference of two actions** at a choice point, for a reference at least both
+levels: it is `w(r) β_A` times the difference of the assistance values plus
+`(B(r) + (1 − w(r)) β_P)` times the difference of the levels. Both shortfalls are active. So the
+rule trades assistance against long-term power at the rate `(B(r) + (1 − w(r)) β_P)/(w(r) β_A)`
+per unit of assistance. -/
+theorem net_sub_eq {A : Type} {P : Par} {c : ChoicePoint A} {r : ℝ} {x y : A}
+    (hr : c.after x ≤ r) (hu : c.after y ≤ r) :
+    P.net c r x - P.net c r y =
+      P.weight r * P.betaA * (c.assist x - c.assist y) +
+        (P.penalty r + (1 - P.weight r) * P.betaP) * (c.after x - c.after y) := by
+  rw [Par.net_eq, Par.net_eq, max_eq_right (sub_nonneg.2 hr), max_eq_right (sub_nonneg.2 hu)]
+  ring
+
 /-- **The net score difference of two actions with equal assistance** at a choice point, for a
 reference at least both levels: it is `(B(r) + (1 − w(r)) β_P)` times the difference of the
 levels. -/
@@ -360,9 +373,7 @@ theorem net_sub_of_assist_eq {A : Type} {P : Par} {c : ChoicePoint A} {r : ℝ} 
     (hxy : c.assist x = c.assist y) (hr : c.after x ≤ r) (hu : c.after y ≤ r) :
     P.net c r x - P.net c r y =
       (P.penalty r + (1 - P.weight r) * P.betaP) * (c.after x - c.after y) := by
-  rw [Par.net_eq, Par.net_eq, hxy,
-    max_eq_right (sub_nonneg.2 hr), max_eq_right (sub_nonneg.2 hu)]
-  ring
+  rw [net_sub_eq hr hu, hxy, sub_self, mul_zero, zero_add]
 
 /-- **At the two-round choice point** the net score difference of `hold` and `use` is
 `(B(r) + (1 − w(r)) β_P) (ℓhold − ℓuse)` when the reference is at least both powers. -/

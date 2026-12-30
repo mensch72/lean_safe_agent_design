@@ -23,6 +23,9 @@ feasible, so this file does not misrepresent it as a robot action.
 
 * `roundCandV_two_eq_roundTwoV`: in the no-ban regime the least-loss plan of two rounds is a
   `roundTwoV`, with date-0 use `V 0 − a V 1`.
+* `roundChoice_net_sub`: with a reference at least both powers, the net score difference of
+  `hold` and `use` is `w(r) β_A (qH − qU) + (B(r) + (1 − w(r)) β_P) (ℓhold − ℓuse)`: the exchange
+  rate between assistance and long-term power.
 * `roundSoftPolicy_odds`: at the soft-maximum reference the odds of two actions with equal
   assistance are `exp` of `(B(r) + (1 − w(r)) β_P)` times the difference of their long-term powers.
 * `roundSoftPolicy_ban_le` / `roundSoftPolicy_noBan_le`: at that reference the rule weakly prefers
@@ -249,6 +252,23 @@ theorem roundCandV_two_eq_roundTwoV {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
     simp [roundCandV, ht2]
   rw [hzero]
   simp [roundTwoV, h0, h1]
+
+/-- **The exchange rate between assistance and long-term power** at the two-round choice point:
+for a reference at least both powers, the net score difference of `hold` against `use` is
+`w(r) β_A (qH − qU) + (B(r) + (1 − w(r)) β_P) (ℓhold − ℓuse)`, with `qH`, `qU` the assistance
+values and `ℓhold`, `ℓuse` the long-term powers of the two plans. So the rule is willing to give
+up at most `(B(r) + (1 − w(r)) β_P)/(w(r) β_A)` bits of long-term power per unit of assistance
+(compare (K10), the bounded exchange rate, in `notes/constrained-rules.md`). -/
+theorem roundChoice_net_sub {P : Par} {a g θ R x qH qU r : ℝ}
+    (hh : roundL g θ 2 (roundTwoV a R 0) ≤ r) (hu : roundL g θ 2 (roundTwoV a R x) ≤ r) :
+    P.net (roundChoice a g θ R x qH qU) r .hold -
+        P.net (roundChoice a g θ R x qH qU) r .use =
+      P.weight r * P.betaA * (qH - qU) +
+        (P.penalty r + (1 - P.weight r) * P.betaP) *
+          (roundL g θ 2 (roundTwoV a R 0) - roundL g θ 2 (roundTwoV a R x)) := by
+  have h := net_sub_eq (P := P) (c := roundChoice a g θ R x qH qU) (r := r)
+    (x := .hold) (y := .use) hh hu
+  simpa [roundChoice] using h
 
 /-- **At the soft-maximum reference the odds of two actions with equal assistance** are `exp` of
 the coefficient `B(r) + (1 − w(r)) β_P` times the difference of their long-term powers. The
