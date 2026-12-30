@@ -456,6 +456,7 @@ import Trial.Power.Axioms.ParOwnBranch
 import Trial.Power.Axioms.SwitchGeneral
 import Trial.Power.Axioms.SwitchGeneralStop
 import Trial.Power.Axioms.SwitchAnyAudit
+import Trial.Power.Axioms.SwitchAggregations
 import Trial.Power.Axioms.SwitchOwnDynamics
 import Trial.Power.Axioms.TwoRatesStockOwnCrossing
 import Trial.Power.Axioms.TwoRatesStockOwnParameterEndpoints

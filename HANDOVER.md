@@ -225,6 +225,11 @@ saddle-node instance;
 capability is the maximum of the two expected individual capabilities, not the expectation of
 the held maximum), `transfer_any_start`, `transfer_expected_held_any`,
 `transfer_unpreventedAny_start_ne_expected_held_deficit`;
+`SwitchAggregations.lean`: `obeys_reference_fixedPoint`, `obeys_first_start`, `obeys_second_start`,
+`obeys_together_start`, `obeys_any_start`, `SecondFixedPoint`, `TogetherFixedPoint`,
+`AnyFixedPoint`, `secondFixedPoint_iff_general`, `togetherFixedPoint_iff_general`,
+`exists_secondFixedPoint`, `exists_togetherFixedPoint`, `second_connectedBranch`,
+`together_connectedBranch`, `exists_anyFixedPoint`, `canPrevent_start_by`, `groupPrevents_start`;
 `TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,

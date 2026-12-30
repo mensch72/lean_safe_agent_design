@@ -966,6 +966,33 @@ deficit computed from the expected held capability is `0` (`transfer_expected_he
 the affine template of `SwitchGeneral`; its scalar equation needs the max-of-two-affines start
 capability.
 
+**The scalar equation for the four aggregations** [Lean]. `SwitchAggregations.lean`
+(namespace `…Constrained.SwitchOwn.Aggregations`): for any reference `R` used both as the
+steerability measure and as its cap, a behaviour obeying the rule satisfies the scalar
+fixed-point equation at `.start` with the start value of `R` and the two continuation values after
+the robot's actions (`obeys_steerVersions_start`, `obeys_steerVersions_start_exp`,
+`obeys_reference_fixedPoint`). The four aggregations get explicit start capabilities and
+scalar measures: `affineCapability`, `secondCapability`, `anyCapability`, `togetherCapability`,
+`scalarMeasure`, the reference families `firstReference`, `secondReference`, `anyReference`,
+`togetherReference`, their versions `firstVersions`, `secondVersions`, `anyVersions`,
+`togetherVersions` (`referenceVersions`), and their start measures
+(`firstCanPrevent_start_policy`, `secondCanPrevent_start_policy`, `anyPrevents_start_policy`,
+`togetherCanPrevent_start_policy`, `firstReference_start_policy`, …) and continuations
+(`after_firstReference_start`, …); also the general start formulas `canPrevent_start_by`,
+`firstCanPrevent_start`, `secondCanPrevent_start`, `groupPrevents_start`,
+`togetherCanPrevent_start`. The first overseer's own reference satisfies the unrestricted
+`GeneralFixedPoint stop b κ ε x` (`obeys_first_start`), and the "one is enough" reference
+satisfies `AnyFixedPoint stop b κ ε x` (`obeys_any_start`). Relabelling the switch table as
+`secondStop` (only the second overseer may stop) or `togetherStop` (only both together), the
+second and joint equations `SecondFixedPoint` and `TogetherFixedPoint` are exactly
+`GeneralFixedPoint` of the relabelled table (`secondFixedPoint_iff_general`,
+`togetherFixedPoint_iff_general`), so they inherit existence for every strength
+(`exists_secondFixedPoint`, `exists_togetherFixedPoint`), the unique fixed point `1/2` at zero
+strength (`secondFixedPoint_zero_iff`, `togetherFixedPoint_zero_iff`) and the connected branch
+(`second_connectedBranch`, `together_connectedBranch`). For "one is enough" the start capability
+is not affine; here only existence is proved, by continuity (`continuous_anyCapability`,
+`continuous_anyMeasure`, `exists_anyFixedPoint`).
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`
