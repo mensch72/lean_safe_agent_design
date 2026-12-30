@@ -244,6 +244,23 @@ the held maximum), `transfer_any_start`, `transfer_expected_held_any`,
 `ParThresholdOwnBranch.lean`: `low_own_iff_of_nonneg_crit`, `lowGraphOn_eq`,
 `isConnected_lowGraphOn`, `isConnected_lowCritGraph`, `fst_lowCritGraph`,
 `isConnected_lowBandGraph`;
+`AbstractFixedPointSelection.lean`: `continuous_uniqueFixedPointSelection`,
+`fixedPointGraph`, `isClosed_fixedPointGraph`, `isConnected_fixedPointGraph`,
+`isPathConnected_fixedPointGraph`, `not_exists_continuous_jumpMap_selection`;
+`ParGeneralOwnHomotopy.lean`: `parScale`, `parOwnGraph`, `isClosed_parOwnGraph`,
+`fst_parOwnGraph`, `ownLeast_exists_of_beta_floor_pos`, `jumpPar`, `jumpPoint`,
+`jumpGraph_isolation`;
+`RoundChoiceStrengthHomotopy.lean`: `Par.withStrengthScale`, `Par.withStrengthScale_net`,
+`roundSoftScalePolicy_eq_softmaxPolicy`, `continuous_roundSoftScalePolicy`,
+`roundSoftScalePolicy_monotone_of_max`, `tendsto_roundSoftScalePolicy_roundChoice_ban`,
+`roundSoftScalePolicy_roundChoice_ban_hold_strictMono`, `continuous_roundJointLaw`,
+`isConnected_roundJointGraph`;
+`RoundSoftStrengthHomotopy.lean`: `roundSoftScalePar`, `roundSoftScalePar_net`,
+`continuous_roundSoftStrengthPolicy`, `tendsto_roundSoftStrengthPolicy_atTop`,
+`fst_connectedComponentIn_roundSoftStrengthGraph_Ici`;
+`StockOwnMultiplicity.lean`: `stockMiddleCubic`, `stockOwnPhi_two_log_eq_log`,
+`stockOwnFixedPoint_two_log_iff_middleCubic`, `stockMiddleCubic_monic_eq_zero`,
+`eq_or_eq_or_eq_of_stockMiddleFixedPoint`;
 `TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,

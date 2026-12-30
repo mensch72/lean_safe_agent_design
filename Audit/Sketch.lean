@@ -461,6 +461,11 @@ import Trial.Power.Axioms.ParameterHomotopyEngine
 import Trial.Power.Axioms.CandidatePolicyHomotopy
 import Trial.Power.Axioms.ParScaledOwnBranch
 import Trial.Power.Axioms.ParThresholdOwnBranch
+import Trial.Power.Axioms.AbstractFixedPointSelection
+import Trial.Power.Axioms.ParGeneralOwnHomotopy
+import Trial.Power.Axioms.RoundChoiceStrengthHomotopy
+import Trial.Power.Axioms.RoundSoftStrengthHomotopy
+import Trial.Power.Axioms.StockOwnMultiplicity
 import Trial.Power.Axioms.SwitchOwnDynamics
 import Trial.Power.Axioms.TwoRatesStockOwnCrossing
 import Trial.Power.Axioms.TwoRatesStockOwnParameterEndpoints

@@ -1047,6 +1047,100 @@ and `β_P` continuous: `isConnected_lowGraphOn`), in particular over the thresho
 and the band ray `band > 0` (`isConnected_lowCritGraph`, `fst_lowCritGraph`,
 `isConnected_lowBandGraph`, `fst_lowBandGraph`).
 
+**Abstract unique-fixed-point selection** [Lean]. `AbstractFixedPointSelection.lean` (namespace
+`SafeAgents.AbstractParameterHomotopy`): for a jointly continuous `F : X → Y → Y` into a compact
+Hausdorff space `Y`, if every fibre has exactly one fixed point, the unique fixed-point selection
+is continuous (`continuous_uniqueFixedPointSelection`), the fixed-point graph `fixedPointGraph F`
+is closed (`isClosed_fixedPointGraph`) and equals the graph of the selection
+(`fixedPointGraph_eq_graphOn_uniqueFixedPointSelection`), projects onto `X` (`fst_fixedPointGraph`),
+is connected / path-connected when `X` is (`isConnected_fixedPointGraph`,
+`isPathConnected_fixedPointGraph`), the component through any point is the whole graph
+(`connectedComponentIn_fixedPointGraph`, `pathComponentIn_fixedPointGraph`), with a relative
+form over a subtype parameter domain (`exists_continuous_fixedPointSelectionOn`). Without fibre-wise
+uniqueness the conclusion fails: the jointly continuous `jumpMap` on `[0, 1]` has unique fixed point
+`0` for `x < 0`, unique `1` for `x > 0`, and every point fixed at `x = 0`; its fixed-point graph is
+closed and projects onto `ℝ`, but no continuous fixed-point selection exists
+(`isClosed_fixedPointGraph_jumpMap`, `fst_fixedPointGraph_jumpMap`,
+`not_unique_fixedPoint_jumpMap_zero`, `not_exists_continuous_jumpMap_selection`).
+
+**General `Par` parameter homotopies and a least-branch jump** [Lean]. `ParGeneralOwnHomotopy.lean`
+(namespace `…Constrained.ParGeneralOwnHomotopy`): scaling both varying strengths by a common `t`
+(`parScale P t = P.withStrengths (t β_A) (t β_P)`), own-reference existence and compactness need
+only `P.beta > 0` and `P.floor > 0`: every nonnegative scale has an own reference
+(`parScale_own_exists`), every fibre is compact (`isCompact_parScale_own`), the complete
+nonnegative-scale graph `parOwnGraph P c` is closed (`isClosed_parOwnGraph`) and projects onto
+`Ici 0` (`fst_parOwnGraph`), and least and greatest own references exist at every scale
+(`ownLeast_exists_of_beta_floor_pos`, `ownGreatest_exists_of_beta_floor_pos`). Connectedness can
+fail: for the explicit `jumpPar` (`β_P = 1/8`) and `jumpPoint` (`present p = 8 p true − 12`,
+continuations `0` and `−8`), the point `(0, −8)` is an isolated point of the complete graph
+(`jumpGraph_isolation`): every own reference at `t ≥ 0` lies in `[−8, −4]` (`jump_own_bounds`), so
+the component of `(0, −8)` projects only to `{0}`.
+
+**Strength and reference homotopies of the two-round soft rule** [Lean].
+`RoundChoiceStrengthHomotopy.lean` (namespace `SafeAgents.CandidatePolicyHomotopy.RoundChoiceHomotopy`,
+with `Par.withStrengthScale` scaling `β_A`, `β_L`, `β_P` together): scaling the three score strengths
+scales every net score by `t` (`Par.withStrengthScale_net`) and the scaled law is the Boltzmann law
+at strength `t` of the unscaled scores (`Par.withStrengthScale_law_eq_boltz`); the scaled
+`roundSoftPolicy` reduces exactly to the finite Boltzmann policy with the unscaled net scores
+(`roundSoftScalePolicy_eq_softmaxPolicy`), is continuous in `t` (`continuous_roundSoftScalePolicy`),
+uniform on the menu at `t = 0` (`roundSoftScalePolicy_zero`), tends to the point mass at a strict
+net-score maximiser as `t → ∞` (`tendsto_roundSoftScalePolicy_atTop_of_strict`), has connected and
+path-connected graph over `Ici 0` and `Icc 0 1` (`isConnected_roundSoftScaleGraph_Ici`,
+`isPathConnected_roundSoftScaleGraph_Icc`), and the component through the uniform policy at `0`
+projects onto `Ici 0` and onto `Icc 0 1` and contains the original policy at `1`
+(`fst_connectedComponentIn_roundSoftScaleGraph_Ici`,
+`mem_connectedComponentIn_roundSoftScaleGraph_Icc_one`); a net-score maximiser's probability is
+monotone, strictly monotone if not tied (`roundSoftScalePolicy_monotone_of_max`,
+`roundSoftScalePolicy_strictMono_of_max`). For equal assistance in `roundChoice` the better
+continuation has strictly larger net score (`roundChoice_net_hold_gt_use`,
+`roundChoice_net_use_gt_hold`, `roundChoice_strictMax_hold`, `roundChoice_strictMax_use`); hence in
+the ban regime (`1 < a + g a^(θ+1)`) the whole policy tends to the point mass on `hold` and the
+`hold` probability is strictly increasing in `t` from `1/2` to `1`
+(`tendsto_roundSoftScalePolicy_roundChoice_ban`,
+`roundSoftScalePolicy_roundChoice_ban_hold_strictMono`), and at the geometric no-ban candidate
+(`a + g a^(θ+1) < 1`) the policy tends to the point mass on `use` with the `use` probability strictly
+increasing (`tendsto_roundSoftScalePolicy_roundChoice_noBan`,
+`roundSoftScalePolicy_roundChoice_noBan_use_strictMono`). The reference is a second homotopy
+parameter: `r ↦ P.law c r` is continuous when `floor > 0` (`continuous_roundRefPolicy`), its graph
+over any preconnected reference set is connected and its component projects onto the set
+(`connectedComponentIn_roundRefGraph`, `fst_connectedComponentIn_roundRefGraph`), the joint
+reference-strength map `(r, t) ↦ (P.withStrengthScale t).law c r` is jointly continuous
+(`continuous_roundJointLaw`) and its graph over a connected set of pairs is connected and projects
+onto the set (`isConnected_roundJointGraph`, `connectedComponentIn_roundJointGraph`,
+`isConnected_roundJointGraph_Icc_prod`).
+
+**Strength homotopy of the two-round soft rule at fixed penalty** [Lean].
+`RoundSoftStrengthHomotopy.lean` (namespace `SafeAgents.TwoRates.RoundSoftStrengthHomotopy`):
+scaling only `β_A` and `β_P` by a common `t` (`roundSoftScalePar`), the net score at the fixed
+soft-maximum reference is `t * roundSoftSlope + roundSoftResidual` (`roundSoftScalePar_net`), so
+the scaled policy is a Boltzmann law of affine scores (`roundSoftStrengthPolicy_eq_boltz`),
+continuous in `t` for `P.beta > 0` and `P.floor > 0` (`continuous_roundSoftStrengthPolicy`), equal
+at `t = 0` to the residual Boltzmann law (`roundSoftStrengthPolicy_zero`) with zero-right limit,
+tending as `t → ∞` to the Boltzmann law on the slope maximisers with the residual breaking ties
+(`tendsto_roundSoftStrengthPolicy_atTop`; a strict maximiser gets probability `1`:
+`tendsto_roundSoftStrengthPolicy_atTop_of_strict`), with connected and path-connected strength graph
+over `Ici 0` and component through `(0, ·)` projecting onto `Ici 0`
+(`isConnected_roundSoftStrengthGraph`, `fst_connectedComponentIn_roundSoftStrengthGraph_Ici`); for
+`roundChoice` the slopes and residuals are explicit (`roundSoftSlope_roundChoice_hold`,
+`roundSoftResidual_roundChoice_use`, …), the policy path is continuous, the component projects onto
+`Ici 0`, the zero-scale use probability is the explicit residual Boltzmann probability, and if
+`use` has larger slope its probability tends to `1`
+(`tendsto_roundChoiceStrengthPolicy_use_atTop_of_hold_lt`).
+
+**Multiplicity of middle-regime fixed points on the stock** [Lean]. `StockOwnMultiplicity.lean`
+(namespace `…OwnFixedPoint.Multiplicity`): at strength `2 log 2`, in the middle regime
+(`ℓ_hold < stockOwnLoss x < stockUseTailLoss`), `stockOwnPhi` is the logarithm of the explicit
+rational expression `x (stockOwnLoss / stockUseTailLoss)^2 / (1 − x)`
+(`stockOwnPhi_two_log_eq_log`), so its sign is the sign of the cubic
+`stockMiddleCubic = x (stockOwnLoss)^2 − (1 − x)(stockUseTailLoss)^2`
+(`stockOwnPhi_two_log_sign_iff`), and a middle fixed point is exactly a root of that cubic
+(`stockOwnFixedPoint_two_log_iff_middleCubic`); the cubic expands with leading coefficient
+`(stockHoldLoss − stockUseLoss)^2` (`stockMiddleCubic_eq_expanded`), nonzero when `γh > 0`,
+`η/ζ > 0`, `γr > 0` (`stockHoldLoss_lt_stockUseLoss`), giving a monic cubic
+(`stockMiddleCubic_monic_eq_zero`, `stockMiddleFixedPoint_monic_eq_zero`), so among any four
+middle-regime fixed points at `2 log 2` at least two are equal
+(`eq_or_eq_or_eq_of_stockMiddleFixedPoint`).
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`
