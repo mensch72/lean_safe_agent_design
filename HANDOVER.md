@@ -154,6 +154,18 @@ fixed points (`stockOwnLeast`, `stockOwnGreatest`, `exists_least_stockOwnFixedPo
 monotonicity in `β` (`stockOwnLeast_mono_beta`, `stockOwnGreatest_mono_beta`), and
 convergence of every orbit from `[1/2, 1]` to a fixed point (`stockOwnIterFrom`,
 `exists_stockOwnIterFrom_tendsto`);
+`TwoRatesStockOwnComparativeStatics.lean`: pointwise monotonicity in the parameters
+(`stockOwnNext_le_of_gammah_le`, `stockOwnNext_le_of_eta_le`, `stockOwnNext_le_of_zeta_le`,
+`stockOwnNext_le_of_gammar_le`) and the eight extreme-fixed-point comparative statics
+(`stockOwnLeast_le_of_gammah_le` etc.); `TwoRatesStockOwnContinuation.lean`:
+`exists_local_continuous_branch_of_hasDerivAt`, `exists_local_stockOwnFixedPoint_branch_zero_discount`;
+`TwoRatesStockOwnGammaR.lean`: `stockOwnLeast_zero_discount`, `stockOwnGreatest_zero_discount`,
+`stockOwnLeast_eq_half_of_ref_one_le`, the threshold `stockOwnRef_one_le_useAfter_of_threshold`,
+`stockOwnFixedPoint_iff_half_of_threshold`, `stockOwnFixedPoint_iff_half_of_sixteen_le`,
+and the counterexample `not_isConnected_closure_monotoneStepGraph`;
+`TwoRatesStockOwnSaddleNode.lean`: `saddle_least_critical`, `saddle_not_fixed_of_beta_gt`,
+`saddle_least_gt_three_quarters`, `saddle_least_jump_bound`,
+`not_continuousAt_stockOwnLeast_saddle`;
 `TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,

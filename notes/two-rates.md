@@ -667,6 +667,50 @@ continuous on `[0, ∞)` (`continuousWithinAt_stockOwnLeast_of_unique`,
 `continuousWithinAt_stockOwnGreatest_of_unique`), in particular at every parameter satisfying
 the small-strength bound (`…_of_small_beta`).
 
+**Comparative statics in the parameters** [Lean]. `TwoRatesStockOwnComparativeStatics.lean`
+(namespace `…OwnFixedPoint.ComparativeStatics`): for `x ∈ [0,1]` and `β ≥ 0` the own-reference
+map is pointwise nondecreasing in `γh` (`stockOwnNext_le_of_gammah_le`) and in `η`
+(`stockOwnNext_le_of_eta_le`) and pointwise nonincreasing in `ζ` (`stockOwnNext_le_of_zeta_le`)
+and in `γr` (`stockOwnNext_le_of_gammar_le`); the iteration comparison lemmas
+(`stockOwnLeast_le_of_next_le`, `stockOwnGreatest_le_of_next_le`) lift each to both extremes:
+`stockOwnLeast` and `stockOwnGreatest` are nondecreasing in `γh` and `η` and nonincreasing in
+`ζ` and `γr` (all eight theorems are in the file).
+
+**Local continuation** [Lean]. `TwoRatesStockOwnContinuation.lean` (namespace
+`…OwnFixedPoint.Continuation`): the scalar implicit-function statement
+`exists_local_continuous_branch_of_hasDerivAt` — if `F β₀ x₀ = 0`, both partial derivatives
+exist near `(β₀, x₀)` and are continuous there, and `∂ₓF` at `(β₀, x₀)` is nonzero, then there
+is a continuous local zero branch through `x₀`, locally unique. For `γr = 0`,
+`∂ₓ stockOwnPhi = 1/(1 − x) + 1/x > 0`, so every interior fixed point lies on a locally unique
+continuous branch in `β` (`exists_local_stockOwnFixedPoint_branch_zero_discount`), and the
+explicit logistic branch is recovered.
+
+**The `γr` endpoints and a sufficient threshold** [Lean]. `TwoRatesStockOwnGammaR.lean`
+(namespace `…OwnFixedPoint.GammaRHomotopy`): at `γr = 0` both extremes equal
+`stockLogistic (β * stockHoldAfter γh ζ 0 η)` (`stockOwnLeast_zero_discount`,
+`stockOwnGreatest_zero_discount`); if `r(1) ≤ ℓu` both equal `1/2`
+(`stockOwnLeast_eq_half_of_ref_one_le`, `stockOwnGreatest_eq_half_of_ref_one_le`). Since
+`γr² 2^(−η/ζ) ≤ stockHoldLoss` (`sq_mul_two_rpow_neg_le_stockHoldLoss`), the explicit threshold
+`γr ≥ max 1 (2 / 2^(−η/ζ))` makes `r(1) ≤ ℓu` (`stockOwnRef_one_le_useAfter_of_threshold`),
+hence the fixed point is uniquely `1/2` for every real `β`
+(`stockOwnFixedPoint_iff_half_of_threshold`) and both extremes are `1/2`
+(`stockOwnExtremes_eq_half_of_threshold`); at `γh = 3, ζ = 1, η = 3` the threshold is `γr ≥ 16`
+(`stockOwnFixedPoint_iff_half_of_sixteen_le`). A caveat proved in the same file: the closure
+of the graph of a monotone function need not be connected
+(`not_isConnected_closure_monotoneStepGraph`: at a jump the vertical segment is missing), so a
+connected-branch statement must use the filled-in graph or the fixed-point set itself.
+
+**Discontinuity of the least branch in `β`** [Lean]. `TwoRatesStockOwnSaddleNode.lean`
+(namespace `…OwnFixedPoint.SaddleNode`): at `ζ = 1`, `γr = 17/10`,
+`θ = −logb 2 (81/850)`, `γh = (9/100)^(−1/θ) − 1` and `β₀ = 2 log 2` all losses are rational
+(`stockOwnLoss … x = 9 (325 − 289 x)/625`), and the middle-regime equation is the cubic
+`4x(325 − 289x)² − 140625(1 − x) = 4·289² (x − 25/34)² (x − 225/289)`. So `25/34` and `225/289`
+are fixed points at `β₀` (`saddle_fixed_double_root`, `saddle_fixed_high_root`) and the least
+fixed point at `β₀` is `25/34` (`saddle_least_critical`); for every `β > β₀` there is no fixed
+point at or below `3/4` (`saddle_not_fixed_of_beta_gt`) and the least fixed point is `> 3/4`
+(`saddle_least_gt_three_quarters`); the jump exceeds `1/68` (`saddle_least_jump_bound`) and
+the least branch is not continuous at `β₀` (`not_continuousAt_stockOwnLeast_saddle`).
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`

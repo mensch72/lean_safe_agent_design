@@ -430,6 +430,10 @@ import Trial.Power.Axioms.TwoRatesStockOwnContraction
 import Trial.Power.Axioms.TwoRatesStockOwnRoot
 import Trial.Power.Axioms.TwoRatesStockOwnBetaStatics
 import Trial.Power.Axioms.TwoRatesStockOwnContinuity
+import Trial.Power.Axioms.TwoRatesStockOwnComparativeStatics
+import Trial.Power.Axioms.TwoRatesStockOwnContinuation
+import Trial.Power.Axioms.TwoRatesStockOwnGammaR
+import Trial.Power.Axioms.TwoRatesStockOwnSaddleNode
 import Trial.Power.Axioms.TwoRatesStockOwnIntermediate
 import Trial.Power.Axioms.TwoRatesStockOwnIntermediateExample
 import Trial.Power.Axioms.TwoRatesCandFeasibility
