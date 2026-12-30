@@ -73,14 +73,14 @@ at the moment, so fetch and merge before each batch.
 
 ## Resume here (30 December 2026, 10:25 UTC)
 
-- **State.** Remote `main` is at merge batch 156 of wave 12 (`388c09c`, GATE-OK, standard axioms
-  only). Local commits after it (GATE-OK) close the open point of `notes/population-axioms.md`
-  §8 for a critical level with `η ≠ ξ` (`Trial/Power/BirthsSignedBound.lean`,
-  `Trial/Rules/HierBirthsSigned.lean`), prove (T7d) for all three forms of Proposition 5 and (T7a)
-  for the second and third (`SafeAgents/Power/Axioms/TForms.lean`,
-  `Trial/Power/Axioms/TFormsAxiomT7a.lean`), and commit the three wording fixes in
-  `notes/readings.md` and the independent review notes of 24, 27 and 29 December; they are not yet
-  pushed. The Stages 3
+- **State.** Remote `main` is at `cd34490e5` (two-rates note after batch 156, GATE-OK, standard
+  axioms only). Local commits after it (GATE-OK) close the open point of
+  `notes/population-axioms.md` §8 for a critical level with `η ≠ ξ`
+  (`Trial/Power/BirthsSignedBound.lean`, `Trial/Rules/HierBirthsSigned.lean`), prove (T7d) for all
+  three forms of Proposition 5 and (T7a) for the second and third
+  (`SafeAgents/Power/Axioms/TForms.lean`, `Trial/Power/Axioms/TFormsAxiomT7a.lean`), and commit the
+  three wording fixes in `notes/readings.md` and the independent review notes of 24, 27 and 29
+  December; they are not yet pushed to the public repository. The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -91,10 +91,12 @@ at the moment, so fetch and merge before each batch.
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
 - **Running**: nothing. The week reached 95 % on 29 December, 00:15 UTC; the work after batch 156
-  was done on 30 December. It is committed locally on `main` (GATE-OK) but **not pushed**: `git
-  push omm main` fails because this container has no credentials for
-  `mensch72/lean_safe_agent_design`, and the platform GitHub connection is bound to the private
-  `mensch72/-claude-sandbox`. A session with push access must push `main`. The paper draft (178
+  was done on 30 December. It is committed locally on `main` (GATE-OK) and saved in the connected
+  private repository `mensch72/-claude-sandbox` on branch `work-after-156` (`work-after-156.mbox`,
+  `WORK-AFTER-156.md`), but **not pushed** to the public repository: `git push omm main` fails
+  because this container has no credentials for `mensch72/lean_safe_agent_design`, and the platform
+  GitHub connection is bound to `mensch72/-claude-sandbox`. A session with public push access must
+  apply the mbox or push `main`. The paper draft (178
   pages) is at batch 156, the generated files (browser, MAP) are at batch 156, the short documents
   at batch 153 (`drafts/assist-rule/`) and 148 (`drafts/power-variant/`).
 - **Next, in this order.** (1) Open points of the notes: `notes/weighted-metric.md` Section 8,
