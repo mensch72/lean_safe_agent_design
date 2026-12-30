@@ -67,6 +67,9 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
 * **`waitHier_promise_not_pays_gen`**, **`waitHier_promise_pays_eventually_gen`**: the two
   promise criteria for a general unit of volume `p₀ > 0` and
   `a = p₀^(ζ−1) * expFactor ωH d ^ ζ`.
+* **`waitHier_metricVL_pos_gen`**, **`waitHier_metricL_lt_of_metricVL_lt_gen`**,
+  **`waitHier_metricL_le_of_metricVL_le_gen`**: positivity of `V_L` at the start of the wait and the
+  two comparisons of `L`, for a general unit of volume `p₀ > 0`.
 -/
 
 namespace SafeAgents
@@ -1369,6 +1372,91 @@ theorem waitHier_promise_pays_eventually_gen {d : ℝ} (hd : 0 < d) (m : MetricP
     apply mul_pos hgk
     linarith
   linarith
+
+
+
+
+theorem waitHier_metricVL_pos_gen {K : ℕ} {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : 0 < m.p₀)
+    (Vbar : Unit → Sit Unit (fun _ => ℕ) → ℝ) (hV : ∀ h s, 1 ≤ Vbar h s)
+    (VLbar : Sit Unit (fun _ => ℕ) → ℝ) (hL : 0 < VLbar [⟨(), K⟩]) :
+    0 < (waitHier K d).metricVL m Vbar VLbar [⟨(), 0⟩] := by
+  have hg0 : 0 < expFactor m.ωr d := Real.exp_pos _
+  have hg1 : expFactor m.ωr d < 1 := expFactor_lt_one hr hd
+  have hstay : 0 < stayExp m.ωr d := div_pos (sub_pos.2 hg1) hr
+  rw [waitHier_metricVL_gen K d m hζ hξ hη hp Vbar hV VLbar 0 (Nat.zero_le K)]
+  simp only [Nat.sub_zero, zero_add]
+  have hS : 0 ≤ ∑ t ∈ Finset.range K, (expFactor m.ωr d) ^ t *
+      waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar () [⟨(), K⟩]) (K - t) ^ (-(m.η / m.ζ)) := by
+    refine Finset.sum_nonneg fun t _ => mul_nonneg (pow_nonneg hg0.le _) ?_
+    exact (Real.rpow_pos_of_pos (by
+      have := one_le_waitCount (a := m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ)
+        (mul_pos (Real.rpow_pos_of_pos hp _) (Real.rpow_pos_of_pos (Real.exp_pos _) _)).le (hV () [⟨(), K⟩]) (K - t)
+      linarith) _).le
+  have h1 : 0 ≤ stayExp m.ωr d * (∑ t ∈ Finset.range K, (expFactor m.ωr d) ^ t *
+      waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar () [⟨(), K⟩]) (K - t) ^ (-(m.η / m.ζ))) :=
+    mul_nonneg hstay.le hS
+  have h2 : 0 < (expFactor m.ωr d) ^ K * VLbar [⟨(), K⟩] := mul_pos (pow_pos hg0 K) hL
+  linarith
+
+
+
+theorem waitHier_metricL_lt_of_metricVL_lt_gen {K : ℕ} {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : 0 < m.p₀)
+    (Vbar_x Vbar_y : Unit → Sit Unit (fun _ => ℕ) → ℝ)
+    (hVx : ∀ h s, 1 ≤ Vbar_x h s) (hVy : ∀ h s, 1 ≤ Vbar_y h s)
+    (VLbar_x VLbar_y : Sit Unit (fun _ => ℕ) → ℝ)
+    (hLx : 0 < VLbar_x [⟨(), K⟩]) (hLy : 0 < VLbar_y [⟨(), K⟩])
+    (hlt : (waitHier K d).metricVL m Vbar_y VLbar_y [⟨(), 0⟩] <
+      (waitHier K d).metricVL m Vbar_x VLbar_x [⟨(), 0⟩]) :
+    (waitHier K d).metricL m Vbar_x VLbar_x [⟨(), 0⟩] <
+      (waitHier K d).metricL m Vbar_y VLbar_y [⟨(), 0⟩] := by
+  have hg0 : 0 < expFactor m.ωr d := Real.exp_pos _
+  have hg1 : expFactor m.ωr d < 1 := expFactor_lt_one hr hd
+  have hstay : 0 < stayExp m.ωr d := div_pos (sub_pos.2 hg1) hr
+  have hpos : ∀ (Vbar : Unit → Sit Unit (fun _ => ℕ) → ℝ) (VLbar : Sit Unit (fun _ => ℕ) → ℝ),
+      (∀ h s, 1 ≤ Vbar h s) → 0 < VLbar [⟨(), K⟩] →
+        0 < (waitHier K d).metricVL m Vbar VLbar [⟨(), 0⟩] := by
+    intro Vbar VLbar hV hL
+    rw [waitHier_metricVL_gen K d m hζ hξ hη hp Vbar hV VLbar 0 (Nat.zero_le K)]
+    simp only [Nat.sub_zero, zero_add]
+    have hS : 0 ≤ ∑ t ∈ Finset.range K, (expFactor m.ωr d) ^ t *
+        waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar () [⟨(), K⟩]) (K - t) ^ (-(m.η / m.ζ)) := by
+      refine Finset.sum_nonneg fun t _ => mul_nonneg (pow_nonneg hg0.le _) ?_
+      exact (Real.rpow_pos_of_pos (by
+        have := one_le_waitCount (a := m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ)
+          (mul_pos (Real.rpow_pos_of_pos hp _) (Real.rpow_pos_of_pos (Real.exp_pos _) _)).le (hV () [⟨(), K⟩]) (K - t)
+        linarith) _).le
+    have h1 : 0 ≤ stayExp m.ωr d * (∑ t ∈ Finset.range K, (expFactor m.ωr d) ^ t *
+        waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar () [⟨(), K⟩]) (K - t) ^ (-(m.η / m.ζ))) :=
+      mul_nonneg hstay.le hS
+    have h2 : 0 < (expFactor m.ωr d) ^ K * VLbar [⟨(), K⟩] := mul_pos (pow_pos hg0 K) hL
+    linarith
+  have hpos_x := hpos Vbar_x VLbar_x hVx hLx
+  have hpos_y := hpos Vbar_y VLbar_y hVy hLy
+  unfold Hierarchy.metricL levelL
+  have hlog := Real.logb_lt_logb one_lt_two hpos_y hlt
+  have hη' : 0 < 1 / m.η := one_div_pos.2 hη
+  nlinarith
+
+
+
+theorem waitHier_metricL_le_of_metricVL_le_gen {K : ℕ} {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : 0 < m.p₀)
+    (Vbar_x Vbar_y : Unit → Sit Unit (fun _ => ℕ) → ℝ)
+    (hVx : ∀ h s, 1 ≤ Vbar_x h s) (hVy : ∀ h s, 1 ≤ Vbar_y h s)
+    (VLbar_x VLbar_y : Sit Unit (fun _ => ℕ) → ℝ)
+    (hLx : 0 < VLbar_x [⟨(), K⟩]) (hLy : 0 < VLbar_y [⟨(), K⟩])
+    (hle : (waitHier K d).metricVL m Vbar_y VLbar_y [⟨(), 0⟩] ≤
+      (waitHier K d).metricVL m Vbar_x VLbar_x [⟨(), 0⟩]) :
+    (waitHier K d).metricL m Vbar_x VLbar_x [⟨(), 0⟩] ≤
+      (waitHier K d).metricL m Vbar_y VLbar_y [⟨(), 0⟩] := by
+  have hpos_x := waitHier_metricVL_pos_gen hd m hζ hξ hη hr hp Vbar_x hVx VLbar_x hLx
+  have hpos_y := waitHier_metricVL_pos_gen hd m hζ hξ hη hr hp Vbar_y hVy VLbar_y hLy
+  unfold Hierarchy.metricL levelL
+  have hlog := Real.logb_le_logb_of_le one_lt_two hpos_y hle
+  have hη' : 0 < 1 / m.η := one_div_pos.2 hη
+  nlinarith
 
 
 
