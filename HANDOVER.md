@@ -89,7 +89,11 @@ feasible, closed-form loss `roundLoss_roundTwoV`; `roundChoice`, `roundSoftPolic
 `worked_noBan_contrast`) and `Trial/Power/Axioms/TwoRatesMetric.lean`
 (`twoRatesCount`, `twoRates_presentCost`, `paperLP_eq_neg_logb_discSum_of_restLaw_pure`: the
 paper's `paperLP` on a pure trajectory is `roundL` for `ξ = 1/ζ`, `ρ = 1`). Numbers:
-`tools/rates/rule_on_stock.py`; `notes/two-rates.md` Section 11. A full `Proposal` instance on a
+`tools/rates/rule_on_stock.py`; `notes/two-rates.md` Section 11. The paper draft in the private
+sandbox (`lean_safe_agent_design/drafts/paper-power/`) has this as its Section 15, "Two rates, and
+what a rule does with them": `parts/10z-two-rates.tex`, claims N1--N9, rows in the index of the
+formal statements, an open item, and two numbers in `check_numbers.py`; committed and pushed to its
+`main` as `ea7a5fa0a` (all three check scripts pass, draft 184 pages). A full `Proposal` instance on a
 five-state stock chain is `Trial/Power/Axioms/TwoRatesStockChain.lean` (`stockModel`, `stock_wf`,
 `stockData`, `stockData_ok`, `stockVersions` with `stockLP = paperLP γh ζ (1/ζ) γr η 1` and the
 soft-maximum reference, `stock_obeys_exactly_one`, `stock_count_s0` = `1 + γh^ζ`,
