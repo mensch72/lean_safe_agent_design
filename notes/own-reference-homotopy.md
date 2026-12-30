@@ -1462,6 +1462,26 @@ fixed point in advance, convergence when the contraction constant is below `1`
 bound (`stockOwnFixedPoint_eq_of_contraction_lt_one`,
 `existsUnique_stockOwnFixedPoint_of_contraction_lt_one`).
 
+**Residual signs at a middle fold and residual-based iteration bounds** [Lean].
+`StockOwnFoldResidual.lean` (namespaces `…OwnFixedPoint.FoldResidual` and
+`…OwnFixedPoint.Contraction`): at a middle fold point `(β*, x*)` the strength dependence of the
+fixed-point function is explicit: `stockOwnPhi β₁ x − stockOwnPhi β₂ x` factors through
+`(β₁ − β₂)`, the fold point has `stockOwnDelta < 0` and
+`stockOwnPhi β x = (β − β*) · stockOwnDelta` with the same sign structure
+(`stockOwnPhi_eq_strength_sub_mul_delta_of_stockOwnMiddleFold`); hence for `β < β*` the residual
+at `x*` is positive and `stockOwnNext` lies above the diagonal there, and for `β > β*` it is
+negative and `stockOwnNext` lies below
+(`stockOwnPhi_pos_of_strength_lt_of_stockOwnMiddleFold`,
+`stockOwnPhi_neg_of_strength_gt_of_stockOwnMiddleFold`,
+`stockOwnNext_lt_of_strength_lt_of_stockOwnMiddleFold`,
+`lt_stockOwnNext_of_strength_gt_of_stockOwnMiddleFold`,
+`eventually_stockOwnPhi_sub_phi_strength_sign_of_stockOwnMiddleFold`). For the iteration: the
+one-step displacement is at most a quarter of the absolute logarithmic residual
+(`dist_stockOwnNext_le_abs_stockOwnPhi_quarter`), giving the error bound
+`dist_fixedPoint_le_abs_stockOwnPhi_div` and the geometric arbitrary-start bound
+`dist_stockOwnIterFrom_fixedPoint_le_pow_mul_abs_stockOwnPhi_div` driven by the initial
+logarithmic residual.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
