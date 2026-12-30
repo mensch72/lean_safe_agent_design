@@ -426,7 +426,8 @@ works against using early.
 
 **The long-term power of a plan is the candidate metric's own `L`** [Lean]. Put
 `roundL g θ K V = −logb 2 (roundLoss g θ K V)` in bits (`TwoRatesPolicy.lean`); it falls as the
-loss rises (`roundL_le_iff`), so a least-loss plan maximises it (`roundCandV_roundL`,
+loss rises (`roundL_le_iff`), so a least-loss plan maximises it: some plan does in every `K`-round
+stock (`exists_roundL_max`), and the candidates do in their regimes (`roundCandV_roundL`,
 `roundBanV2_roundL`). For one counted human with `ξ = 1/ζ` and `ρ = 1`, the paper's `paperLP` on a
 pure trajectory is `−logb 2` of the discounted sum of `V(s)^(−η/ζ)` with `g = γ_r` and
 `θ = η/ζ` (`paperLP_eq_neg_logb_discSum_of_restLaw_pure`, `discSum_range_roundLoss`,

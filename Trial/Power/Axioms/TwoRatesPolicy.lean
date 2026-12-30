@@ -19,8 +19,8 @@ the project's candidate rules do on the same stock.
   score agree and the strength of the restraint of power is not negative, the rule never gives the
   action with the lower long-term power the higher probability.
 * **`roundL`**: the long-term power of a plan in bits, `L = −logb 2 (roundLoss g θ K V)`. It is
-  antitone in the loss (`roundL_le_iff`), so a least-loss plan maximises `L`: **`roundCandV_roundL`**
-  (no ban) and **`roundBanV2_roundL`** (ban in two rounds).
+  antitone in the loss (`roundL_le_iff`), so a least-loss plan maximises `L`: **`exists_roundL_max`** (every `K`-round
+  stock), **`roundCandV_roundL`** (no ban) and **`roundBanV2_roundL`** (ban in two rounds).
 * **`roundTailL`, `roundTailL_shiftUse_lt`**: the long-term power from date 1 on of a profile over
   `K` rounds; shifting use from date 1 to date 0 (`shiftUse a 0 δ V`, `δ > 0`) lowers it strictly.
   So the restraint of power in the candidate rule always works against using early.
@@ -249,6 +249,19 @@ theorem roundBanV2_roundL {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 
   rw [roundL_le_iff (roundLoss_pos hg0 (by norm_num) hW.2.1)
     (roundLoss_pos hg0 (by norm_num) hB.2.1)]
   exact hleast W hW
+
+/-- **Some plan maximises the long-term power in every `K`-round stock** with `K ≥ 1`: the
+least-loss plan (`exists_leastLossRoundPlan_ban`, an initial ban and then a geometric tail; or
+`roundCandV` when there is no ban). -/
+theorem exists_roundL_max {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
+    (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R) (hK : 1 ≤ K) :
+    ∃ V : ℕ → ℝ, RoundPlan K a R V ∧
+      ∀ W : ℕ → ℝ, RoundPlan K a R W → roundL g θ K W ≤ roundL g θ K V := by
+  obtain ⟨V, hVplan, hVleast⟩ := exists_leastLossRoundPlan_ban ha0 ha1 hg0 hg1 hθ hR hK
+  refine ⟨V, hVplan, fun W hW => ?_⟩
+  rw [roundL_le_iff (roundLoss_pos hg0 (by omega) hW.2.1)
+    (roundLoss_pos hg0 (by omega) hVplan.2.1)]
+  exact hVleast W hW
 
 /-- **The long-term power from date 1 on** of a profile `V` over `K` rounds: `−logb 2` of the
 loss over the dates `1, …, K − 1`. This is the long-term power that the rule reads after an action
