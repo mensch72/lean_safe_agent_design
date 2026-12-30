@@ -93,7 +93,8 @@ paper's `paperLP` on a pure trajectory is `roundL` for `ξ = 1/ζ`, `ρ = 1`). N
 sandbox (`lean_safe_agent_design/drafts/paper-power/`) has this as its Section 15, "Two rates, and
 what a rule does with them": `parts/10z-two-rates.tex`, claims N1--N9, rows in the index of the
 formal statements, an open item, and two numbers in `check_numbers.py`; committed and pushed to its
-`main` as `ea7a5fa0a` (all three check scripts pass, draft 184 pages). A full `Proposal` instance on a
+`main` as `ea7a5fa0a`, followed by `55968de37` (the own-reference fixed point and the strict
+preference; all three check scripts pass, draft 184 pages). A full `Proposal` instance on a
 five-state stock chain is `Trial/Power/Axioms/TwoRatesStockChain.lean` (`stockModel`, `stock_wf`,
 `stockData`, `stockData_ok`, `stockVersions` with `stockLP = paperLP γh ζ (1/ζ) γr η 1` and the
 soft-maximum reference, `stock_obeys_exactly_one`, `stock_count_s0` = `1 + γh^ζ`,
