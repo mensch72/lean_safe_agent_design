@@ -1047,6 +1047,14 @@ general lemmas (`isPreconnected_iUnion_connectedComponentIn`,
 `image_iUnion_connectedComponentIn_eq`) apply to any exhaustion of a parameter set by compact
 slices.
 
+**Boundary monotonicity in `γh` and the general-strength slices** [Lean].
+`StockOwnGeneralStrengthSlices.lean` (namespace `…OwnFixedPoint.GeneralStrengthSlices`):
+`stockOwnNext_le_of_gammah_le_nonneg` extends the pointwise monotonicity in `γh`
+(`stockOwnNext_le_of_gammah_le`) to the boundary `γh = 0`, i.e. `0 ≤ γh₁ ≤ γh₂`, `ζ, η > 0`,
+`γr, β ≥ 0`, `x ∈ [0,1]` gives `stockOwnNext γh₁ ζ γr η β x ≤ stockOwnNext γh₂ ζ γr η β x`. This
+is the hypothesis needed to include the boundary fibre `γh = 0` in the general-strength `γh`
+slice argument.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

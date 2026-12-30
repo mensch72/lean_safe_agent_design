@@ -478,6 +478,7 @@ import Trial.Power.OwnReference.StockOwnGammahSlice
 import Trial.Power.OwnReference.StockOwnGeneralBetaCompactness
 import Trial.Power.OwnReference.StockOwnGeneralBetaProjection
 import Trial.Power.OwnReference.StockOwnGeneralMultiplicity
+import Trial.Power.OwnReference.StockOwnGeneralStrengthSlices
 import Trial.Power.OwnReference.StockOwnImprovedThreshold
 import Trial.Power.OwnReference.StockOwnIntermediate
 import Trial.Power.OwnReference.StockOwnIntermediateExample
