@@ -423,6 +423,7 @@ import Trial.Power.Axioms.TwoRatesRoundKChoice
 import Trial.Power.Axioms.TwoRatesRounds
 import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.OwnReference.AbstractFixedPointSelection
+import Trial.Power.OwnReference.AntitoneParameterProjection
 import Trial.Power.OwnReference.AnyAggregationBranch
 import Trial.Power.OwnReference.CandidatePolicyHomotopy
 import Trial.Power.OwnReference.CompactExhaustion

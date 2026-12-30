@@ -95,14 +95,14 @@ theorem finite_connectedComponentIn_subset_lt_seven :
     isOpen_lt continuous_const hcont
   have hUcompl : U = {q : finiteGraph | (7 : ℝ) < q.1.2}ᶜ := by
     ext q
-    simp only [U, mem_setOf_eq, mem_preimage, mem_compl_iff]
+    simp only [U, mem_ofPred_eq, mem_preimage, mem_compl_iff]
     constructor
     · intro hq h7
       exact absurd h7 (not_lt.mpr hq.le)
     · intro hq
       have hle : q.1.2 ≤ 7 := le_of_not_gt hq
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have heq : q.1.2 = 7 := le_antisymm hle hlt
       have hown : own (finiteFamily q.1.1) finitePoint q.1.2 := q.2.2
       rw [heq] at hown

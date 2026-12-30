@@ -978,7 +978,11 @@ horizontal fibres are intervals by monotonicity in the parameter, nonempty by th
 value theorem, and the zero-set lemma
 `ZeroSetProjection.isConnected_of_isCompact_of_snd_surjective_of_preconnected_fibre` connects the
 two endpoint fixed points. This packages the argument of the `γr` and `β` slice projections for
-all monotone parameters.
+all monotone parameters. `AntitoneParameterProjection.lean` (same namespace) gives the
+order-dual `fst_connectedComponentIn_of_isCompact_of_antitone_of_endpoint_signs`: for a compact
+zero set of a residual antitone in the parameter with reversed endpoint signs
+(`0 ≤ g a x` and `g b x ≤ 0` on `[c,d]`) the component of `(a,c)` projects onto `[a,b]`; the proof
+negates the residual and applies the monotone lemma.
 
 **Large-scale limits in the explicit jump family** [Lean]. `ParJumpLimits.lean` (namespace
 `…Constrained.ParJumpLimits`): for every function `r` with `own (jumpFamily t) jumpPoint (r t)`
