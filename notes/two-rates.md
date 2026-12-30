@@ -312,15 +312,35 @@ A simpler way is one more limit in the rule within limits, on the loss of the *p
 
 ## 10. What could be done in Lean
 
-1. The sums: `S(K)` and `R^K w(K)`, bounded or not. Then Theorems A and B for the metric of the main
-   theorem, with `K` idle stays in front of a model; also A′ and the equality `γ_r = γ_h^ζ`.
-2. Stays of all laws: Axiom A exactly if `ζ ω_H > ω_r` and `ζ ≥ 1`.
-3. Theorem C in rounds: exchange a little use between two neighbouring dates. The condition for a
-   use at the first date follows in the same way.
-4. Choices during the wait, and the difference between goals that are states and courses of events.
-5. The rule of Section 9 on finite hierarchies: does binding still gain anything?
-6. The changes of Section 4: other options that grow at a rate `β`, a bound `r̄` on the growth of
-   the asset, and the ranges in which A and B then hold together.
+What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/`.
+
+1. **[Lean, in part]** The sums: `S(K)` and `R^K w(K)`, bounded or not (`TwoRates.lean`:
+   `geomSum`, `waitWeight`, `promiseSum`, the criteria `promiseSum_bounded_iff`, `waitB_iff`,
+   `waitB_restricted_iff`, `waitB_growth_exp_iff`, the ranges `waitA_and_waitB_growth_iff`,
+   `waitA_and_waitB_restricted_iff`, the equality case at `a = g` `promiseSum_at_eq_bounds`; A′
+   `promiseSum_linear_iff` in `TwoRatesChoices.lean`). The mere wait in the metric of the main
+   theorem (`TwoRatesWait.lean`: `waitHier_metricV`, `waitHier_metricVL`, `waitHier_metricVL_sub`,
+   the criteria for one promise `waitHier_promise_not_pays`, `waitHier_promise_pays_eventually`,
+   also for a general unit of volume `p₀`; the value of an asset at the edge
+   `waitHier_metricVL_sub_le`, `waitHier_metricVL_sub_ge`, `waitHier_asset_value_tendsto_zero`;
+   the level `L`: `waitHier_metricL_lt_of_metricVL_lt`). Axiom B itself on the metric (release at
+   once against release after `K` stays) is not stated; the sums behind it are.
+2. **[Lean, the factor condition]** Stays of all laws (`TwoRatesLaws.lean`): Jensen's inequality
+   `disc_rpow_le`, and `disc_rpow_lt_disc_all_iff`: `(disc ω_H d)^ζ < disc ω_r d` for every stay
+   that is not sure zero exactly if `ζ ≥ 1` and `ω_r < ζ ω_H`, with the counterexamples
+   `not_disc_rpow_lt_disc_sure` and `exists_twoPoint_not_lt`.
+3. **Not in Lean.** Theorem C in rounds: exchange a little use between two neighbouring dates. The
+   condition for a use at the first date follows in the same way.
+4. **[Lean, in part]** Choices during the wait: the first case (`choices_course_A_iff`) and, for
+   `m a > 1`, the criterion `promiseSum_waitCount_bounded_iff` (`(m a)^θ g > 1`,
+   `TwoRatesChoices.lean`). Goals that are states are not treated separately.
+5. **[Lean, on a mere wait]** The rule of Section 9: `TwoRatesAccount.lean` (`account_closed`,
+   `account_bounded_iff`, `account_mere_wait_bounded_iff`: the account stays bounded exactly if
+   `a < g`). On finite hierarchies: not.
+6. **[Lean]** The changes of Section 4: other options that grow at a rate `β`
+   (`waitB_growth_exp_iff`), a bound `r̄` on the growth of the asset
+   (`waitB_restricted_exp_iff`), and the ranges in which A and B then hold together
+   (`waitA_and_waitB_growth_iff`, `waitA_and_waitB_restricted_iff`).
 
 ## References
 
