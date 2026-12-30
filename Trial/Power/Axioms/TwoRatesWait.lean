@@ -60,6 +60,8 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
 * **`waitModel_wayTerm_gen`**, **`waitHier_count_gen`**, **`waitHier_metricV_gen`**: for a general
   unit of volume `p₀ > 0` the count of the mere wait is
   `waitCount (p₀^(ζ−1) * expFactor ωH d ^ ζ) V0 (K − x)`.
+* **`waitHier_metricVL_eq_lowCount_gen`**, **`waitHier_metricVL_gen`**: and the powerlessness
+  count `V_L` has the same closed form with that `a`.
 -/
 
 namespace SafeAgents
@@ -1165,6 +1167,54 @@ theorem waitHier_metricV_gen (K : ℕ) (d : ℝ) (m : MetricPar) (hp : 0 < m.p�
       waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar () [⟨(), K⟩]) (K - x) := by
   unfold Hierarchy.metricV
   exact waitHier_count_gen K d m.ζ m.ωH m.p₀ hp Vbar x hx
+
+
+/-- the powerlessness of the metric on a mere wait for a general unit of volume, without
+logarithms: `V^(−η/ζ)`. -/
+theorem waitHier_metricVL_eq_lowCount_gen (K : ℕ) (d : ℝ) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hp : 0 < m.p₀)
+    (Vbar : Unit → Sit Unit (fun _ => ℕ) → ℝ) (hV : ∀ h s, 1 ≤ Vbar h s)
+    (VLbar : Sit Unit (fun _ => ℕ) → ℝ) :
+    (waitHier K d).metricVL m Vbar VLbar =
+      (waitHier K d).lowCount
+        (fun s => (waitHier K d).metricV m Vbar () s ^ (-(m.η / m.ζ)))
+        (stayExp m.ωr) (expFactor m.ωr) VLbar := by
+  have hl := waitHier_lawful K d
+  have hs := waitHier_sound K d
+  rw [Hierarchy.metricVL_eq hl hs hp.le hV]
+  congr 1
+  funext s
+  have h1 : 0 < (waitHier K d).metricV m Vbar () s :=
+    zero_lt_one.trans_le (Hierarchy.one_le_metricV hl hs hp.le hV () s)
+  unfold lowWeight lowAgg
+  rw [Fintype.sum_unique]
+  show (1 * (waitHier K d).metricV m Vbar () s ^ (-(m.ξ / m.ζ))) ^ (m.η / m.ξ) = _
+  rw [one_mul, ← Real.rpow_mul h1.le]
+  congr 1
+  field_simp
+
+/-- **The powerlessness count `V_L` of the metric on a mere wait for a general unit of volume**:
+at state `x ≤ K`, `V_L x = stayExp ω_r d * ∑_{t < K − x} g^t * V(x + t)^(−η/ζ) + g^(K − x)
+VLbar K`, with `g = expFactor ω_r d` and `V = metricV`. -/
+theorem waitHier_metricVL_gen (K : ℕ) (d : ℝ) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hp : 0 < m.p₀)
+    (Vbar : Unit → Sit Unit (fun _ => ℕ) → ℝ) (hV : ∀ h s, 1 ≤ Vbar h s)
+    (VLbar : Sit Unit (fun _ => ℕ) → ℝ) (x : ℕ) (hx : x ≤ K) :
+    (waitHier K d).metricVL m Vbar VLbar [⟨(), x⟩] =
+      stayExp m.ωr d * (∑ t ∈ Finset.range (K - x),
+        (expFactor m.ωr d) ^ t *
+          waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar () [⟨(), K⟩])
+            (K - (x + t)) ^ (-(m.η / m.ζ))) +
+        (expFactor m.ωr d) ^ (K - x) * VLbar [⟨(), K⟩] := by
+  rw [waitHier_metricVL_eq_lowCount_gen K d m hζ hξ hη hp Vbar hV VLbar,
+    waitHier_lowCount K d _ (stayExp m.ωr) (expFactor m.ωr) VLbar x hx]
+  congr 1
+  congr 1
+  refine Finset.sum_congr rfl fun t ht => ?_
+  have hxt : x + t ≤ K := by
+    have := Finset.mem_range.mp ht
+    omega
+  rw [waitHier_metricV_gen K d m hp Vbar (x + t) hxt]
 
 end TwoRates
 
