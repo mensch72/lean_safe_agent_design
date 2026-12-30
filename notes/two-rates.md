@@ -929,6 +929,26 @@ the varying strength, equals `5/4` (resp. `−3/4`) at strength `0`, and its gra
 and projects onto all real values of the strength (`isConnected_highGraph`, `fst_highGraph`, and
 the low analogues).
 
+**General `stop` predicate** [Lean]. `SwitchGeneral.lean` (namespace `…Constrained.SwitchOwn`):
+for an arbitrary `stop : Bool → Bool → Bool → Bool`, the capability at the start is affine in `x`,
+so it is `x`, `1 − x` or constant (`general_capability_eq_of_increasing`,
+`general_capability_eq_of_decreasing`, `general_capability_eq_of_firstCan_eq`); the continuation
+values are `gap κ ε (firstCan stop a)` (`general_charge_gap`) and every behaviour obeying the
+own-steerability versions satisfies the scalar equation `GeneralFixedPoint stop b κ ε x`
+(`obeys_general_start`); the exponent gap is antitone on `[0,1]` (`general_delta_antitoneOn`),
+nonpositive in the increasing case and nonnegative in the decreasing one
+(`general_delta_nonpos_of_increasing`, `general_delta_nonneg_of_decreasing`), and zero in the
+constant case. There is a fixed point for every real `b` (`exists_generalFixedPoint`), unique at
+`b = 0` (`generalFixedPoint_zero_iff`); for `b ≥ 0` the map is monotone on the unit interval, so
+there are least and greatest fixed points with extremality and comparative statics in `b`
+(increasing in the nonpositive-gap regime, decreasing in the nonnegative-gap regime:
+`generalNext_strength_mono_of_nonpos`, `generalNext_strength_anti_of_nonneg`); the connected
+component through `(0, 1/2)` projects onto `[0, ∞)` in both non-constant regimes and in general
+(`general_connectedBranch`), with two concrete non-pure stop tables (`generalEitherStop`,
+`generalTransferStop`). `SwitchGeneralStop.lean` gives an independent formulation of the same
+general-stop equation (`delta_stop_eq`, `obeys_stop_start`, `exists_stopFixedPoint`,
+`stopLeast`, `stopGreatest`).
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`

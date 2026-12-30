@@ -217,6 +217,10 @@ saddle-node instance;
 `tendsto_law_betaP_atTop_tie_uniform`;
 `ParOwnBranch.lean`: `high_own_iff`, `low_own_iff`, `isConnected_highGraph`, `fst_highGraph`
 (the own-reference fixed point of `Par` in two explicit regimes);
+`SwitchGeneral.lean`: `generalNext`, `GeneralFixedPoint`, `obeys_general_start`,
+`exists_generalFixedPoint`, `generalLeast`, `generalGreatest`, `general_connectedBranch`
+(general `stop` predicate for the steerability own reference); `SwitchGeneralStop.lean`:
+`delta_stop_eq`, `obeys_stop_start`, `exists_stopFixedPoint`, `stopLeast`, `stopGreatest`;
 `TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,
