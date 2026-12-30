@@ -38,6 +38,8 @@ less in `V_L`.
   `ω_r < ζ ω_H ≤ ω_r + (1 + η/ζ) β`.
 * **`waitA_and_waitB_restricted_iff`**: with assets of growth at most `e^(r̄ d)`, A and B
   together hold exactly for `r̄ < ω_r < ζ ω_H`.
+* **`waitB_fails_witness`**: if `a < g`, the growth rate `R = 1/g` has `a R < 1` and
+  `R^K w(K) > 1` for all `K ≥ 1`, so Axiom B fails.
 -/
 
 namespace SafeAgents
@@ -846,6 +848,16 @@ theorem waitA_and_waitB_restricted_iff {ζ ωH ωr rbar d : ℝ} (hd : 0 < d) :
     · exact absurd h1 (not_lt.mpr h2)
   · rintro ⟨h1, h2⟩
     exact ⟨h2, Or.inl h1⟩
+
+
+/-- **Axiom B fails when `a < g`**: at the growth rate `R = 1/g`, for which `a R < 1`, a release
+after any positive number of stays pays more than a release at once, `R^K w(K) > 1`. -/
+theorem waitB_fails_witness {a g : ℝ} (ha : 0 < a) (hag : a < g) :
+    ∃ R : ℝ, 0 < R ∧ a * R < 1 ∧ ∀ K : ℕ, 1 ≤ K → 1 < R ^ K * waitWeight a g K := by
+  have hgpos : 0 < g := ha.trans hag
+  refine ⟨1 / g, one_div_pos.2 hgpos, ?_, fun K hK => waitWeight_inv_gt_one ha hag hK⟩
+  rw [mul_one_div, div_lt_one hgpos]
+  exact hag
 
 end TwoRates
 
