@@ -415,7 +415,7 @@ robot. The project's candidate rules decide step by step: the soft formula of
 (`Par.rule`, `notes/constrained-rules.md`). What they do on the two-rates stock is computed in
 `Trial/Power/Axioms/TwoRatesPolicy.lean`, `TwoRatesChoice.lean` and `TwoRatesMetric.lean`. The
 paper draft in the private sandbox has the two rates as Section 15 (`drafts/paper-power`,
-`parts/10z-two-rates.tex`, claims N1--N9; sandbox commits `ea7a5fa0a`, `55968de37`).
+`parts/10z-two-rates.tex`, claims N1--N9; sandbox commits `ea7a5fa0a`, `55968de37`, `a94ad893f`).
 
 **The rule never bans an action** [Lean]. Under `Proposal.Obeys` every action of the robot's menu
 at a state that is not terminal has a strictly positive probability (`obey_pos`), since the softmax
