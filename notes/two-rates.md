@@ -1183,6 +1183,41 @@ regimes separated by `stockUseAfter`, `stockOwnRef` and `stockHoldAfter`
 (`hasDerivAt_stockOwnPhi_x_of_ref_lt_use`, `…_of_between`, `…_of_hold_lt_ref`,
 `hasDerivAt_stockOwnPhi_beta`), for local continuation.
 
+**The η slice and general-strength compactness** [Lean]. `StockOwnEtaSlice.lean` (namespace
+`…OwnFixedPoint.EtaSlice`): the own-reference map is jointly continuous in `(η, y)` on `η > 0`
+and `y ∈ [1/2, 1]` (`continuous_stockOwnNext_eta_ioi`, `continuous_etaOwnNext`); its fixed points
+are the scalar ones (`etaOwnNext_eq_self_iff`, `etaOwnNextOn_eq_self_iff`); under the
+small-strength threshold at `η₂`, every `0 < η ≤ η₂` has a unique fixed point
+(`existsUnique_etaOwnNext`, `existsUnique_etaOwnNextOn`) and the η-slice `stockOwnSη` over
+`[η₁, η₂]` (`0 < η₁ ≤ η₂`) and `stockOwnSηIoc` over `(0, η₂]` are connected, equal their own
+components, and project onto `[η₁, η₂]` resp. `(0, η₂]` (`isConnected_stockOwnSη`,
+`fst_stockOwnSη`, `connectedComponentIn_stockOwnSη`, `fst_connectedComponentIn_stockOwnSη`,
+`isConnected_stockOwnSηIoc`, `fst_connectedComponentIn_stockOwnSηIoc`); the threshold is also
+written with `S` and `c` at the endpoint (`eta_small_threshold_ratio_iff`,
+`eta_small_threshold_explicit_at_endpoint`, `isConnected_stockOwnSη_of_explicit_threshold`).
+`StockOwnJointContinuity.lean` (namespace `…OwnFixedPoint.JointContinuity`): the map is jointly
+continuous in all six coordinates on the physical domain `γh > 0, ζ > 0, γr ≥ 0, η > 0,
+x ∈ [0, 1]` (`continuousAt_stockOwnJointNext`, `continuousOn_stockOwnJointNext`,
+`continuous_stockOwnNext_joint`). `StockOwnGeneralBetaCompactness.lean` (namespace
+`…OwnFixedPoint.GeneralBetaCompactness`): at arbitrary `β ≥ 0` without uniqueness, the slice
+`stockOwnSβIcc` over a compact strength interval `[a, b]` is closed and compact, projects onto
+`[a, b]`, its fibres are nonempty compact, the projection is a closed map, and every component
+projects onto a closed interval with no gaps (meeting both endpoint fibres implies projecting
+onto all of `[a, b]`) (`isClosed_stockOwnSβIcc`, `isCompact_stockOwnSβIcc`, `fst_stockOwnSβIcc`,
+`nonempty_isCompact_stockOwnβFibre`, `isClosedMap_fst_stockOwnSβIcc`,
+`fst_connectedComponentIn_stockOwnSβIcc_eq_Icc`,
+`fst_connectedComponentIn_stockOwnSβIcc_of_endpoints`); the same for the `γr` slice over a
+compact interval `[a, b]` at fixed arbitrary `β` (`stockOwnSγrIcc`, `isCompact_stockOwnSγrIcc`,
+`fst_stockOwnSγrIcc`, `fst_connectedComponentIn_stockOwnSγrIcc_eq_Icc`,
+`fst_connectedComponentIn_stockOwnSγrIcc_of_endpoints`). `StockOwnEtaMultiplicity.lean`
+(namespace `…OwnFixedPoint.EtaMultiplicity`): `stockOwnPhi` is continuous in `η` at fixed `x`
+(`continuousAt_stockOwnPhi_eta`); in the explicit example (`γh = 3`, `ζ = 1`, `γr = 9/5`,
+`β = 2 log 2`) the fixed point is unique for every `0 < η ≤ 1`
+(`existsUnique_stockOwnFixedPoint_eta_le_one_example`), while three ordered fixed points persist
+on a neighbourhood of `η = 3` (`intermediate_phi_signs`,
+`eventually_exists_three_stockOwnFixedPoint_eta`,
+`eventually_not_existsUnique_stockOwnFixedPoint_eta`).
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`

@@ -276,6 +276,17 @@ the held maximum), `transfer_any_start`, `transfer_expected_held_any`,
 `existsUnique_stockOwnFixedPoint_of_eta_le`, `existsUnique_stockOwnFixedPoint_of_zeta_le`;
 `GeneralContinuation.lean`: `hasDerivAt_stockOwnPhi_x_of_between`,
 `hasDerivAt_stockOwnPhi_beta`;
+`StockOwnEtaSlice.lean`: `etaOwnNext`, `continuous_etaOwnNext`, `existsUnique_etaOwnNext`,
+`isConnected_stockOwnSη`, `fst_connectedComponentIn_stockOwnSη`,
+`isConnected_stockOwnSηIoc`, `fst_connectedComponentIn_stockOwnSηIoc`;
+`StockOwnJointContinuity.lean`: `continuous_stockOwnNext_joint`, `continuousOn_stockOwnJointNext`;
+`StockOwnGeneralBetaCompactness.lean`: `stockOwnSβIcc`, `isCompact_stockOwnSβIcc`,
+`fst_connectedComponentIn_stockOwnSβIcc_eq_Icc`, `stockOwnSγrIcc`,
+`fst_connectedComponentIn_stockOwnSγrIcc_eq_Icc`,
+`fst_connectedComponentIn_stockOwnSγrIcc_of_endpoints`;
+`StockOwnEtaMultiplicity.lean`: `continuousAt_stockOwnPhi_eta`,
+`existsUnique_stockOwnFixedPoint_eta_le_one_example`,
+`eventually_exists_three_stockOwnFixedPoint_eta`;
 `TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,
