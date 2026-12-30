@@ -425,4 +425,45 @@ theorem eq_or_eq_or_eq_of_monic_cubic_roots {b c d x y z w : ℝ}
     · exact Or.inr (Or.inl (sub_eq_zero.mp h))
     · exact Or.inr (Or.inr (sub_eq_zero.mp h))
 
+
+/-- The explicit cubic written with leading coefficient one: an equation for its roots. -/
+theorem intermediateCubic_monic_eq_zero {w : ℝ} (hw : intermediateCubic w = 0) :
+    w ^ 3 + (-(2 * 8089 * 7371 : ℝ) / 7371 ^ 2) * w ^ 2 +
+      ((8089 ^ 2 + 20070400 : ℝ) / 7371 ^ 2) * w + (-20070400 / 7371 ^ 2 : ℝ) = 0 := by
+  unfold intermediateCubic at hw
+  have h7371 : (7371 : ℝ) ^ 2 ≠ 0 := by norm_num
+  have hmul : w ^ 3 + (-(2 * 8089 * 7371 : ℝ) / 7371 ^ 2) * w ^ 2 +
+      ((8089 ^ 2 + 20070400 : ℝ) / 7371 ^ 2) * w + (-20070400 / 7371 ^ 2 : ℝ) =
+      (w * (8089 - 7371 * w) ^ 2 + 20070400 * (w - 1)) / 7371 ^ 2 := by
+    field_simp [h7371]
+    ring
+  rw [hmul, hw, zero_div]
+
+/-- **The explicit example has exactly three fixed points.**  At `γh = 3`, `ζ = 1`,
+`γr = 9/5`, `η = 3` and `β = 2 log 2` there are `x, y, z` with distinct values such that the
+own-reference fixed points are exactly `x`, `y` and `z`. -/
+theorem eq_or_eq_or_eq_stockOwnFixedPoint_intermediate_example :
+    ∃ x y z : ℝ, x ≠ y ∧ x ≠ z ∧ y ≠ z ∧
+      ∀ w : ℝ, stockOwnFixedPoint 3 1 (9 / 5) 3 (2 * Real.log 2) w ↔
+        w = x ∨ w = y ∨ w = z := by
+  obtain ⟨x, y, z, hx, hy, hz, hx1, hx2, hy1, hy2, hz1, hz2⟩ :=
+    exists_three_stockOwnFixedPoint_intermediate_example
+  have hxy : x ≠ y := by linarith
+  have hxz : x ≠ z := by linarith
+  have hyz : y ≠ z := by linarith
+  refine ⟨x, y, z, hxy, hxz, hyz, fun w => ⟨fun hw => ?_, fun hw => ?_⟩⟩
+  · have hx' := intermediateCubic_monic_eq_zero
+      (intermediateCubic_eq_zero_of_stockOwnFixedPoint hx)
+    have hy' := intermediateCubic_monic_eq_zero
+      (intermediateCubic_eq_zero_of_stockOwnFixedPoint hy)
+    have hz' := intermediateCubic_monic_eq_zero
+      (intermediateCubic_eq_zero_of_stockOwnFixedPoint hz)
+    have hw' := intermediateCubic_monic_eq_zero
+      (intermediateCubic_eq_zero_of_stockOwnFixedPoint hw)
+    exact eq_or_eq_or_eq_of_monic_cubic_roots hx' hy' hz' hw' hxy hxz hyz
+  · rcases hw with rfl | rfl | rfl
+    · exact hx
+    · exact hy
+    · exact hz
+
 end SafeAgents.StockChain.OwnFixedPoint.IntermediateRegime

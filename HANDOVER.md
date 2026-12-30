@@ -142,7 +142,8 @@ three fixed points from alternating signs (`exists_three_stockOwnFixedPoint_of_p
 `TwoRatesStockOwnIntermediateExample.lean`: `exists_stockOwnFixedPoint_of_intermediate_endpoint_signs`,
 the explicit three-fixed-point example at `γh = 3, ζ = 1, γr = 9/5, η = 3, β = 2 log 2`
 (`exists_three_stockOwnFixedPoint_intermediate_example`, `intermediateCubic`,
-`intermediateCubic_eq_zero_of_stockOwnFixedPoint`);
+`intermediateCubic_eq_zero_of_stockOwnFixedPoint`,
+`eq_or_eq_or_eq_stockOwnFixedPoint_intermediate_example`: exactly three fixed points there);
 `TwoRatesStockOwnSoftComparison.lean`: clipped shortfall `stockRefGap`, soft benchmark
 `stockSoftBenchmark`, `stockOwnNext_eq_stockLogistic_gap`, the exact endpoint tests
 `stockOwnFixedPoint_half_iff` and `stockOwnFixedPoint_soft_iff`, `stockOwnFixedPoint_strict_interior`,

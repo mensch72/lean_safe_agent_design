@@ -595,7 +595,9 @@ fully explicit example with three fixed points: at `γh = 3`, `ζ = 1`, `γr = 9
 `(4/5, 16384/16505)` (`exists_three_stockOwnFixedPoint_intermediate_example`); every fixed
 point of that example lies in `(1/2, 16384/16505)`
 (`stockOwnFixedPoint_intermediate_example_strict_interior`) and is a root of the explicit
-cubic `intermediateCubic` (`intermediateCubic_eq_zero_of_stockOwnFixedPoint`).
+cubic `intermediateCubic` (`intermediateCubic_eq_zero_of_stockOwnFixedPoint`); the cubic is
+monic after division (`intermediateCubic_monic_eq_zero`), so there are exactly three fixed
+points there (`eq_or_eq_or_eq_stockOwnFixedPoint_intermediate_example`).
 
 **Comparison with the soft-maximum benchmark** [Lean]. `TwoRatesStockOwnSoftComparison.lean`
 writes the map as `stockLogistic (β * gap (r x))` with the clipped shortfall
