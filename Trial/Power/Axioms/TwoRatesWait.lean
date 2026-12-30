@@ -73,6 +73,9 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
 * **`waitHier_metricVL_sub_le_gen`**, **`waitHier_metricVL_sub_ge_gen`**,
   **`waitHier_metricVL_sub_nonneg_gen`**: the bounds for the value of an asset at the edge and
   its nonnegativity, for a general unit of volume `p₀ > 0`.
+* **`waitHier_asset_value_tendsto_zero_gen`**, **`waitHier_asset_value_tendsto_zero_fixed_gen`**,
+  **`waitHier_asset_value_tendsto_zero_lt_gen`**: the three vanishing results for the value of an
+  asset at the edge, for a general unit of volume `p₀ > 0`.
 -/
 
 namespace SafeAgents
@@ -1583,6 +1586,127 @@ theorem waitHier_metricVL_sub_nonneg_gen {K : ℕ} {d : ℝ} (hd : 0 < d) (m : M
     lt_of_lt_of_le zero_lt_one (one_le_waitCount ha0 hV0 (t + 1))
   have hrp := Real.rpow_le_rpow_of_nonpos hpos hle (by linarith : -(m.η / m.ζ) ≤ 0)
   linarith
+
+
+
+theorem waitHier_asset_value_tendsto_zero_gen {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : 0 < m.p₀)
+    {V0 ε Lx : ℝ} (hV0 : 1 ≤ V0) (hε : 0 ≤ ε) {R : ℝ} (hR : 0 < R)
+    (hga : expFactor m.ωr d ≤ m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ)
+    (ha1 : m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ < 1)
+    (haR : m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ * R < 1) :
+    Tendsto (fun K : ℕ =>
+      (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+        (waitHier K d).metricVL m (fun _ _ => V0 + ε * R ^ K) (fun _ => Lx) [⟨(), 0⟩])
+      atTop (nhds 0) := by
+  set a := m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ with ha_def
+  set g := expFactor m.ωr d with hg_def
+  have ha0 : 0 ≤ a := (mul_pos (Real.rpow_pos_of_pos hp _) (Real.rpow_pos_of_pos (Real.exp_pos _) _)).le
+  have hg0 : 0 < g := Real.exp_pos _
+  have hg1 : g < 1 := expFactor_lt_one hr hd
+  have hupper : ∀ K : ℕ,
+      (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+        (waitHier K d).metricVL m (fun _ _ => V0 + ε * R ^ K) (fun _ => Lx) [⟨(), 0⟩] ≤
+      (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * ε * (R ^ K * waitWeight a g K) := by
+    intro K
+    have h := waitHier_metricVL_sub_le_gen (K := K) hd m hζ hξ hη hr hp (V0 := V0)
+      (δ := ε * R ^ K) (Lx := Lx) hV0 (by positivity : (0 : ℝ) ≤ ε * R ^ K) ha1
+    calc (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+          (waitHier K d).metricVL m (fun _ _ => V0 + ε * R ^ K) (fun _ => Lx) [⟨(), 0⟩]
+        ≤ (1 / m.ωr) * (1 - expFactor m.ωr d) * (m.η / m.ζ) * (ε * R ^ K) *
+            (waitWeight (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (expFactor m.ωr d) K -
+              (expFactor m.ωr d) ^ K) := h
+      _ = (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * (ε * R ^ K) *
+            (waitWeight a g K - g ^ K) := by rw [← hg_def, ← ha_def]
+      _ ≤ (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * (ε * R ^ K) * waitWeight a g K := by
+            have h1 : waitWeight a g K - g ^ K ≤ waitWeight a g K := by
+              linarith [pow_nonneg hg0.le K]
+            exact mul_le_mul_of_nonneg_left h1 (by positivity)
+      _ = (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * ε * (R ^ K * waitWeight a g K) := by ring
+  have hlim : Tendsto (fun K : ℕ =>
+      (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * ε * (R ^ K * waitWeight a g K)) atTop (nhds 0) := by
+    have hw := waitWeight_R_tendsto_zero ha0 hg0.le hga hR.le haR
+    simpa using hw.const_mul ((1 / m.ωr) * (1 - g) * (m.η / m.ζ) * ε)
+  refine squeeze_zero (fun K => ?_) (fun K => hupper K) hlim
+  exact waitHier_metricVL_sub_nonneg_gen hd m hζ hξ hη hr hp hV0 (by positivity)
+
+
+
+theorem waitHier_asset_value_tendsto_zero_fixed_gen {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : 0 < m.p₀)
+    {V0 δ Lx : ℝ} (hV0 : 1 ≤ V0) (hδ : 0 ≤ δ)
+    (ha1 : m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ < 1) :
+    Tendsto (fun K : ℕ =>
+      (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+        (waitHier K d).metricVL m (fun _ _ => V0 + δ) (fun _ => Lx) [⟨(), 0⟩])
+      atTop (nhds 0) := by
+  set a := m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ with ha_def
+  set g := expFactor m.ωr d with hg_def
+  have ha0 : 0 ≤ a := (mul_pos (Real.rpow_pos_of_pos hp _) (Real.rpow_pos_of_pos (Real.exp_pos _) _)).le
+  have hg0 : 0 < g := Real.exp_pos _
+  have hg1 : g < 1 := expFactor_lt_one hr hd
+  have hlim : Tendsto (fun K : ℕ =>
+      (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * δ * waitWeight a g K) atTop (nhds 0) := by
+    have hw := waitWeight_tendsto_zero ha0 ha1 hg0.le hg1
+    simpa using hw.const_mul ((1 / m.ωr) * (1 - g) * (m.η / m.ζ) * δ)
+  refine squeeze_zero (fun K => ?_) (fun K => ?_) hlim
+  · exact waitHier_metricVL_sub_nonneg_gen hd m hζ hξ hη hr hp hV0 hδ
+  · have h := waitHier_metricVL_sub_le_gen (K := K) hd m hζ hξ hη hr hp (V0 := V0) (δ := δ) (Lx := Lx)
+      hV0 hδ ha1
+    calc (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+          (waitHier K d).metricVL m (fun _ _ => V0 + δ) (fun _ => Lx) [⟨(), 0⟩]
+        ≤ (1 / m.ωr) * (1 - expFactor m.ωr d) * (m.η / m.ζ) * δ *
+            (waitWeight (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (expFactor m.ωr d) K -
+              (expFactor m.ωr d) ^ K) := h
+      _ = (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * δ * (waitWeight a g K - g ^ K) := by
+            rw [← hg_def, ← ha_def]
+      _ ≤ (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * δ * waitWeight a g K := by
+            have h1 : waitWeight a g K - g ^ K ≤ waitWeight a g K := by
+              linarith [pow_nonneg hg0.le K]
+            exact mul_le_mul_of_nonneg_left h1 (by positivity)
+
+
+
+theorem waitHier_asset_value_tendsto_zero_lt_gen {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : 0 < m.p₀)
+    {V0 ε Lx : ℝ} (hV0 : 1 ≤ V0) (hε : 0 ≤ ε) {R : ℝ} (hR : 0 < R)
+    (hag : m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ < expFactor m.ωr d)
+    (hRg : R * expFactor m.ωr d < 1) :
+    Tendsto (fun K : ℕ =>
+      (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+        (waitHier K d).metricVL m (fun _ _ => V0 + ε * R ^ K) (fun _ => Lx) [⟨(), 0⟩])
+      atTop (nhds 0) := by
+  set a := m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ with ha_def
+  set g := expFactor m.ωr d with hg_def
+  have ha0 : 0 < a := mul_pos (Real.rpow_pos_of_pos hp _) (Real.rpow_pos_of_pos (Real.exp_pos _) _)
+  have hg0 : 0 < g := Real.exp_pos _
+  have hg1 : g < 1 := expFactor_lt_one hr hd
+  have ha1 : a < 1 := hag.trans hg1
+  have hlim : Tendsto (fun K : ℕ => R ^ K * g ^ K) atTop (nhds 0) := by
+    have h := tendsto_pow_atTop_nhds_zero_of_lt_one (mul_nonneg hR.le hg0.le) hRg
+    simpa [mul_pow] using h
+  have hlim2 : Tendsto (fun K : ℕ =>
+      (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * ε * (a / (g - a)) * (R ^ K * g ^ K)) atTop (nhds 0) := by
+    simpa using hlim.const_mul ((1 / m.ωr) * (1 - g) * (m.η / m.ζ) * ε * (a / (g - a)))
+  refine squeeze_zero (fun K => ?_) (fun K => ?_) hlim2
+  · exact waitHier_metricVL_sub_nonneg_gen hd m hζ hξ hη hr hp hV0 (by positivity)
+  · have h := waitHier_metricVL_sub_le_gen (K := K) hd m hζ hξ hη hr hp (V0 := V0)
+      (δ := ε * R ^ K) (Lx := Lx) hV0 (by positivity : (0 : ℝ) ≤ ε * R ^ K) ha1
+    have hw := waitWeight_sub_pow_le ha0 hag K
+    calc (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+          (waitHier K d).metricVL m (fun _ _ => V0 + ε * R ^ K) (fun _ => Lx) [⟨(), 0⟩]
+        ≤ (1 / m.ωr) * (1 - expFactor m.ωr d) * (m.η / m.ζ) * (ε * R ^ K) *
+            (waitWeight (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (expFactor m.ωr d) K -
+              (expFactor m.ωr d) ^ K) := h
+      _ = (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * (ε * R ^ K) * (waitWeight a g K - g ^ K) := by
+            rw [← hg_def, ← ha_def]
+      _ ≤ (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * (ε * R ^ K) * (a / (g - a) * g ^ K) := by
+            apply mul_le_mul_of_nonneg_left hw
+            positivity
+      _ = (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * ε * (a / (g - a)) * (R ^ K * g ^ K) := by ring
+
+
+/-! ### General unit of volume `p₀` -/
 
 
 end TwoRates
