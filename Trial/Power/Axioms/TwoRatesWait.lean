@@ -83,6 +83,8 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
 * **`waitHier_axiomB_bound`**: Axiom B on the mere wait for `g ≤ a < 1`: for `R` with `a R < 1`
   and large `K`, releasing `ε R^K` after `K` stays lowers `V_L` at the start by at most what a
   release at once (adding `ε` to the count at the start only) lowers it, for all `0 ≤ ε ≤ 1`.
+* **`waitHier_once_pos`**: for `ε > 0` a release at once lowers `V_L` at the start by a positive
+  amount.
 -/
 
 namespace SafeAgents
@@ -1908,6 +1910,27 @@ theorem waitHier_axiomB_bound {d : ℝ} (hd : 0 < d) (m : MetricPar)
       nlinarith [hkey, hε]
     exact mul_le_mul_of_nonneg_left h1 (mul_nonneg htw.le hθ0.le)
   exact hedge'.trans (hle.trans honce)
+
+
+/-- **A release at once helps strictly**: for `ε > 0` adding `ε` to the count at the start lowers
+`V_L` at the start by a positive amount `stayExp ω_r d * (V(0)^(−θ) − (V(0) + ε)^(−θ))`. -/
+theorem waitHier_once_pos {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hη : 0 < m.η) (hr : 0 < m.ωr)
+    {V0 ε : ℝ} (hV0 : 1 ≤ V0) (hε : 0 < ε) (K : ℕ) :
+    0 < stayExp m.ωr d *
+      (waitCount (expFactor m.ωH d ^ m.ζ) V0 K ^ (-(m.η / m.ζ)) -
+        (waitCount (expFactor m.ωH d ^ m.ζ) V0 K + ε) ^ (-(m.η / m.ζ))) := by
+  have ha0 : 0 ≤ expFactor m.ωH d ^ m.ζ := (Real.rpow_pos_of_pos (Real.exp_pos _) _).le
+  have hg1 : expFactor m.ωr d < 1 := expFactor_lt_one hr hd
+  have htw : 0 < stayExp m.ωr d := div_pos (sub_pos.2 hg1) hr
+  have hθ0 : 0 < m.η / m.ζ := div_pos hη hζ
+  have hW1 : 1 ≤ waitCount (expFactor m.ωH d ^ m.ζ) V0 K := one_le_waitCount ha0 hV0 K
+  have hWpos : 0 < waitCount (expFactor m.ωH d ^ m.ζ) V0 K := by linarith
+  have hlt : (waitCount (expFactor m.ωH d ^ m.ζ) V0 K + ε) ^ (-(m.η / m.ζ)) <
+      waitCount (expFactor m.ωH d ^ m.ζ) V0 K ^ (-(m.η / m.ζ)) :=
+    Real.rpow_lt_rpow_of_neg hWpos (by linarith) (by linarith)
+  apply mul_pos htw
+  linarith
 
 end TwoRates
 
