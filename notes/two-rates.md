@@ -750,7 +750,7 @@ are `1/2` (`stockOwnExtremes_eq_half_of_power_bound`). Corollaries: `θ ≤ 1` w
 `stockOwnSmallGammaHThreshold ζ γr η = (γr² 2^(−η/ζ)/((1 + γr)(η/ζ)))^(1/ζ)`
 (`stockOwnFixedPoint_iff_half_of_small_gammah`, `exists_small_gammah_unique_half`); large `ζ`
 for `0 < γh ≤ 1` with `2(1 + γr) η ≤ γr² ζ` (`stockOwnFixedPoint_iff_half_of_large_zeta`);
-small `η` (`stockOwnFixedPoint_iff_half_of_small_eta`, `exists_small_eta_unique_half');
+small `η` (`stockOwnFixedPoint_iff_half_of_small_eta`, `exists_small_eta_unique_half`);
 e.g. `γh = 1/4`, `ζ = 1`, `γr = 1`, `η = 1` has unique fixed point `1/2`
 (`stockOwnFixedPoint_iff_half_of_quarter_example`). Limits: both extreme branches tend to
 `1/2` as `γh → 0⁺` (`tendsto_stockOwnExtremes_small_gammah`), as `η → 0⁺`
