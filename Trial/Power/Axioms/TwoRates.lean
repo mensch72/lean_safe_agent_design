@@ -55,6 +55,8 @@ less in `V_L`.
   for `0 ≤ r < 1`; with use of the share `1 − k` every round the count over `K` rounds tends to
   the share `(1 − k)/(1 − γ_h^ζ k)` of what is left (Theorem C in rounds), in particular with
   `k = γ_r^(ζ/(ζ + η))`.
+* **`delay_cost_bits`**: if a stay carries the factor `e^(−ζ ω_H d)` and `b` independent bits
+  multiply the count by `2^b`, a delay of one stay costs `ζ ω_H d / ln 2` bits.
 * **`example_two_two_one`**: the example of Section 7 (`ζ = η = 2`, `β = 1`): the bits held are
   at most `1` exactly if `ω_H/ω_r ≤ 3/4`, and a ratio with `1/2 < ω_H/ω_r` exists.
 -/
@@ -1136,6 +1138,29 @@ theorem example_two_two_one :
     norm_num at h
     exact h
   · exact ⟨5 / 8, by norm_num, by norm_num⟩
+
+/-- **A delay costs a fixed number of bits.** If a stay of length `d` carries the factor
+`a = e^(−ζ ω_H d)` in the count and `b` independent bits multiply the count by `2^b`, then a
+delay of one stay costs `ζ ω_H d / ln 2` bits: `e^(−ζ ω_H d) * 2^(ζ ω_H d / ln 2) = 1`, and no
+other number of bits does. -/
+theorem delay_cost_bits {ζ ωH d : ℝ} :
+    Real.exp (-(ζ * ωH * d)) * (2 : ℝ) ^ (ζ * ωH * d / Real.log 2) = 1 ∧
+      ∀ b : ℝ, Real.exp (-(ζ * ωH * d)) * (2 : ℝ) ^ b = 1 ↔
+        b = ζ * ωH * d / Real.log 2 := by
+  have hln : Real.log 2 ≠ 0 := (Real.log_pos (by norm_num)).ne'
+  have h2b : ∀ b : ℝ, (2 : ℝ) ^ b = Real.exp (Real.log 2 * b) :=
+    fun b => Real.rpow_def_of_pos (by norm_num) b
+  have hexp : ∀ b : ℝ, Real.exp (-(ζ * ωH * d)) * (2 : ℝ) ^ b = 1 ↔
+      Real.log 2 * b = ζ * ωH * d := by
+    intro b
+    rw [h2b b, ← Real.exp_add, Real.exp_eq_one_iff]
+    constructor <;> intro h' <;> linarith
+  have hexp' : ∀ b : ℝ, Real.exp (-(ζ * ωH * d)) * (2 : ℝ) ^ b = 1 ↔
+      b = ζ * ωH * d / Real.log 2 := by
+    intro b
+    rw [hexp b, eq_div_iff hln]
+    constructor <;> intro h' <;> linarith
+  exact ⟨(hexp' (ζ * ωH * d / Real.log 2)).2 rfl, hexp'⟩
 
 end TwoRates
 

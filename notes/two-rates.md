@@ -160,6 +160,8 @@ differently **[by hand; numbers: `tools/rates/bits.py`]**:
 
 * *A delay costs a fixed number of bits*, `ζ ω_H / ln 2` per unit of time, however many there are.
   For `ζ = 2` and `ω_H` = 1 % a year, 1000 bits in 100 years count as 997 bits today.
+  [Lean, the factor: `delay_cost_bits` in `TwoRates.lean`: `e^(−ζ ω_H d) · 2^b = 1` iff
+  `b = ζ ω_H d / ln 2`.]
 * *The wait grows in proportion to the number of bits, for all rates.* If people use what they may
   use, the least-loss plan allows nothing at first and then everything on one date, after the time
   `(θ b ln 2 + ln(1 + ω_r/(η ω_H))) / (ω_r + η ω_H)`. For `η = ζ = 2` and two rates of 1 % a year
