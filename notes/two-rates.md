@@ -472,6 +472,24 @@ of a `K`-round stock the rule weakly prefers not to shift use to date 0 (`shiftU
 `roundTailL_shiftUse_lt`), and with equal assistance it prefers the action of greater long-term
 power at any reference at least both powers (`twoRoundChoice_le_of_le`, `twoRoundChoice_lt_of_lt`).
 
+**How far the explicit candidates go at general `K`** [Lean]. `TwoRatesCandFeasibility.lean`:
+for `0 < a < 1`, `0 < g < 1`, `θ > 0`, `R > 0` and `K ≥ 2`, the no-ban candidate
+`roundCandV K a g θ R` is a `RoundPlan` exactly when `a + g a^(θ+1) ≤ 1`
+(`roundCandV_plan_iff_threshold_le`, with `a * roundC0 a g θ ≤ 1 ↔ a + g a^(θ+1) ≤ 1`), so it
+is still feasible at equality but not in a strict ban regime
+(`not_roundCandV_plan_of_strict_ban`); in one round it is always feasible
+(`roundCandV_plan_one_of_strict_ban`). Examples witness the boundary (`a = 3/4`, `g = 4/9`,
+`θ = 1`) and strict-ban infeasibility (`a = 3/4`, `g = 1/2`, `θ = 1`). `TwoRatesHoldFirst.lean`:
+the hold-first profile `roundHoldSucc a W` (counts `a W 0, W 0, W 1, …`), with date-zero use
+zero, total use unchanged, loss `(a W 0)^(−θ) + g · roundLoss g θ K W` and the same for
+`roundL`, and feasibility transfer (`roundHoldSucc_plan`); `roundHoldCandV K a g θ R` (hold at
+date 0, then the no-ban candidate for the remaining dates) is feasible in the no-ban regime,
+uses exactly `R`, and has exact loss and power at `K + 1` (`roundHoldCandV_plan`,
+`roundHoldCandV_totalUse`, `roundLoss_roundHoldCandV_succ`, `roundL_roundHoldCandV_succ`); at
+`K = 2` it coincides with `roundBanV2` and with `roundTwoV a R 0`, with loss
+`(a R)^(−θ) + g R^(−θ)` (`roundHoldCandV_two`, `roundHoldCandV_two_eq_roundTwoV`,
+`roundLoss_roundHoldCandV_two`).
+
 **Worked numbers** [numerically]: `tools/rates/rule_on_stock.py`, `θ = 1`, `R = 1`, and the
 strengths `β = β_A = β_L = β_P = band = floor = scale = 1`, `crit = 0` of `workedPar`, at the
 soft-maximum reference:

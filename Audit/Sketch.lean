@@ -428,6 +428,8 @@ import Trial.Power.Axioms.TwoRatesStockOwnBetaStatics
 import Trial.Power.Axioms.TwoRatesStockOwnContinuity
 import Trial.Power.Axioms.TwoRatesStockOwnIntermediate
 import Trial.Power.Axioms.TwoRatesStockOwnIntermediateExample
+import Trial.Power.Axioms.TwoRatesCandFeasibility
+import Trial.Power.Axioms.TwoRatesHoldFirst
 import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.Bases
 import Trial.Power.BirthsAhead

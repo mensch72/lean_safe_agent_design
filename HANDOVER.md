@@ -88,7 +88,13 @@ feasible, closed-form loss `roundLoss_roundTwoV`; `roundChoice`, `roundSoftPolic
 `roundSoftPolicy_noBan_le`; worked numbers `workedPar`, `worked_ban_contrast`,
 `worked_noBan_contrast`) and `Trial/Power/Axioms/TwoRatesMetric.lean`
 (`twoRatesCount`, `twoRates_presentCost`, `paperLP_eq_neg_logb_discSum_of_restLaw_pure`: the
-paper's `paperLP` on a pure trajectory is `roundL` for `ξ = 1/ζ`, `ρ = 1`). Numbers:
+paper's `paperLP` on a pure trajectory is `roundL` for `ξ = 1/ζ`, `ρ = 1`).
+`TwoRatesCandFeasibility.lean`: `roundCandV_plan_iff_threshold_le` (the no-ban candidate is
+feasible iff `a + g a^(θ+1) ≤ 1` for `K ≥ 2`), `not_roundCandV_plan_of_strict_ban`,
+`roundCandV_plan_one_of_strict_ban`, boundary and strict-ban examples;
+`TwoRatesHoldFirst.lean`: `roundHoldSucc`, `roundLoss_roundHoldSucc`, `roundHoldSucc_plan`,
+`roundHoldCandV`, `roundHoldCandV_plan`, `roundLoss_roundHoldCandV_succ`,
+`roundHoldCandV_two`, `roundHoldCandV_two_eq_roundTwoV`. Numbers:
 `tools/rates/rule_on_stock.py`; `notes/two-rates.md` Section 11. The paper draft in the private
 sandbox (`lean_safe_agent_design/drafts/paper-power/`) has this as its Section 15, "Two rates, and
 what a rule does with them": `parts/10z-two-rates.tex`, claims N1--N9, rows in the index of the
