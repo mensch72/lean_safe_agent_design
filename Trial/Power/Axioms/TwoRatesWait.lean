@@ -42,6 +42,10 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
   continuation powerlessness); not lowering it does not raise `L`.
 * **`waitHier_metricVL_pos`**: the powerlessness count at the start of the wait is positive when
   the continuation powerlessness at the edge is.
+* **`waitWeight_succ_left`**, **`g_pow_geomTail_eq`**: `waitWeight a g (K+1) = g * waitWeight a g K
+  + a^(K+1)`, and `g^K geomTail (a/g) K = waitWeight a g K − g^K` for `g ≠ 0`.
+* **`waitHier_metricVL_sub_le`**: the value of an asset released at the edge (raising the
+  continuation count by `δ ≥ 0`) is at most `(1/ω_r)(1 − g) θ δ (waitWeight a g K − g^K)`.
 -/
 
 namespace SafeAgents
@@ -742,6 +746,85 @@ theorem waitHier_axiomA_witness_L {d : ℝ} (hd : 0 < d) (m : MetricPar)
     (fun _ _ => show (1 : ℝ) ≤ 2 by norm_num) (fun _ _ => le_rfl)
     (fun _ => 1 + B) (fun _ => 1)
     (by linarith : 0 < (1 + B)) one_pos hnot
+
+
+/-! ### The value of an asset released at the edge -/
+
+/-- the wait weight satisfies `waitWeight a g (K + 1) = g * waitWeight a g K + a^(K+1)`. -/
+theorem waitWeight_succ_left (a g : ℝ) (K : ℕ) :
+    waitWeight a g (K + 1) = g * waitWeight a g K + a ^ (K + 1) := by
+  rw [waitWeight, waitWeight, Finset.mul_sum]
+  conv_lhs => rw [Finset.sum_range_succ']
+  simp only [Nat.sub_zero, pow_zero, one_mul]
+  congr 1
+  · refine Finset.sum_congr rfl fun t ht => ?_
+    have ht' : t ≤ K := Nat.lt_succ_iff.mp (Finset.mem_range.mp ht)
+    have h1 : K + 1 - (t + 1) = K - t := by omega
+    rw [h1, pow_succ']
+    ring
+
+/-- **The geometric tail and the wait weight**: `g^K geomTail (a/g) K = waitWeight a g K − g^K`
+for `g ≠ 0`. -/
+theorem g_pow_geomTail_eq {a g : ℝ} (hg : g ≠ 0) (K : ℕ) :
+    g ^ K * geomTail (a / g) K = waitWeight a g K - g ^ K := by
+  induction K with
+  | zero => simp [geomTail, waitWeight]
+  | succ K ih =>
+    rw [geomTail, Finset.sum_range_succ]
+    have hstep : geomTail (a / g) K = ∑ t ∈ Finset.range K, (a / g) ^ (t + 1) := rfl
+    rw [← hstep, mul_add, pow_succ']
+    have hfirst : g * g ^ K * geomTail (a / g) K = g * (waitWeight a g K - g ^ K) := by
+      rw [mul_assoc, ih]
+    have hlast : g * g ^ K * (a / g) ^ (K + 1) = a ^ (K + 1) := by
+      have hpow : g * g ^ K = g ^ (K + 1) := (pow_succ' g K).symm
+      rw [hpow, div_pow]
+      field_simp [pow_ne_zero _ hg]
+    rw [hfirst, hlast, waitWeight_succ_left]
+    ring
+
+
+/-- **The value of an asset released at the edge is at most a multiple of `waitWeight`**: for
+`a < g`, raising the continuation count at the edge by `δ ≥ 0` lowers `V_L` at the start of the
+wait by at most `(1/ω_r)(1 − g) θ δ (waitWeight a g K − g^K)`. -/
+theorem waitHier_metricVL_sub_le {K : ℕ} {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : m.p₀ = 1)
+    {V0 δ Lx : ℝ} (hV0 : 1 ≤ V0) (hδ : 0 ≤ δ)
+    (hag : expFactor m.ωH d ^ m.ζ < expFactor m.ωr d) :
+    (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+      (waitHier K d).metricVL m (fun _ _ => V0 + δ) (fun _ => Lx) [⟨(), 0⟩] ≤
+        (1 / m.ωr) * (1 - expFactor m.ωr d) * (m.η / m.ζ) * δ *
+          (waitWeight (expFactor m.ωH d ^ m.ζ) (expFactor m.ωr d) K -
+            (expFactor m.ωr d) ^ K) := by
+  set a := expFactor m.ωH d ^ m.ζ with ha_def
+  set g := expFactor m.ωr d with hg_def
+  have ha0 : 0 < a := Real.rpow_pos_of_pos (Real.exp_pos _) _
+  have hg0 : 0 < g := Real.exp_pos _
+  have hg1 : g < 1 := expFactor_lt_one hr hd
+  have hθ0 : 0 < m.η / m.ζ := div_pos hη hζ
+  have hκ0 : 0 ≤ 1 / m.ωr := (one_div_pos.2 hr).le
+  have hsub := waitHier_metricVL_sub_const K d m hζ hξ hη hp
+    (Vx0 := V0) (Vy0 := V0 + δ) (Lx := Lx) (Ly := Lx) hV0 (by linarith)
+  have hbound := (promiseSum_bounds (κ := 1 / m.ωr) (g := g) (θ := m.η / m.ζ)
+      (M := 1 / (1 - a) + (V0 + δ)) (Δ := δ) (a := a) hκ0 hg0 hg1 hθ0 hδ ha0.le
+      (fun j hj _ => one_le_waitCount ha0.le hV0 j)
+      (by intro j _ _; have := waitCount_sub a V0 (V0 + δ) j; simpa using this)
+      (fun j _ _ => waitCount_le_of_lt_one ha0.le (hag.trans hg1) (by linarith) j)
+      (K := K)).2
+  have hsub' : (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+      (waitHier K d).metricVL m (fun _ _ => V0 + δ) (fun _ => Lx) [⟨(), 0⟩] =
+        g ^ K * promiseSum (1 / m.ωr) g (m.η / m.ζ) (waitCount a V0)
+          (waitCount a (V0 + δ)) K := by
+    rw [hsub]
+    simp only [sub_self, add_zero]
+    rw [← hg_def, ← ha_def]
+  rw [hsub']
+  calc g ^ K * promiseSum (1 / m.ωr) g (m.η / m.ζ) (waitCount a V0)
+        (waitCount a (V0 + δ)) K
+      ≤ g ^ K * ((1 / m.ωr) * (1 - g) * (m.η / m.ζ) * δ * geomTail (a / g) K) :=
+        mul_le_mul_of_nonneg_left hbound (pow_nonneg hg0.le K)
+    _ = (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * δ * (g ^ K * geomTail (a / g) K) := by ring
+    _ = (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * δ * (waitWeight a g K - g ^ K) := by
+          rw [g_pow_geomTail_eq hg0.ne' K]
 
 end TwoRates
 
