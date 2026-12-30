@@ -1124,6 +1124,8 @@ all `γh ≥ 0` (`stockOwnNext_ge_half_of_gammah_nonneg`). At arbitrary strength
 `fst_connectedComponentIn_stockOwnSγhIcc_zero_of_general`, `Prod.fst '' connectedComponentIn
 (stockOwnSγhIcc β ζ γr η 0 T) (0, 1/2) = Icc 0 T`. Proof: monotone-parameter projection with
 band `[1/2, stockOwnLeast T ζ γr η β]` and monotonicity `stockOwnNext_le_of_gammah_le_nonneg`.
+Compact exhaustion then gives the same for the full nonnegative `γh` slice `stockOwnSγhNonneg`
+(`fst_connectedComponentIn_stockOwnSγhNonneg_zero_of_general`).
 
 **The `ζ → 0⁺` boundary** [Lean]. `StockOwnZetaZeroBoundary.lean` (namespace
 `…OwnFixedPoint.ZetaZeroBoundary`): for `γh > 0`, `η > 0` as `ζ → 0⁺` the start count tends to
@@ -1133,6 +1135,18 @@ band `[1/2, stockOwnLeast T ζ γr η β]` and monotonicity `stockOwnNext_le_of_
 exponents zero, so both losses equal `1 + γr + γr²` and are not continuous at `0`
 (`not_continuousAt_stockHoldLoss_zero`, `not_continuousAt_stockUseLoss_zero`). The `ζ` slice must
 therefore be treated on `ζ > 0` and cannot be anchored at `ζ = 0`.
+
+**Fold characterisation** [Lean]. `StockOwnFoldCharacterisation.lean` (namespace
+`…OwnFixedPoint.FoldCharacterisation`): in the strict middle regime the derivative of
+`stockOwnPhi` in `x` is `stockOwnMiddlePhiDeriv`, and with the positive denominator
+`stockOwnFoldQuadDen = log 2 · L(x) · x · (1 − x)` one has
+`stockOwnFoldQuad = stockOwnFoldQuadDen * stockOwnMiddlePhiDeriv`
+(`stockOwnFoldQuad_eq_den_mul_deriv`), so `stockOwnFoldQuad = 0 ↔ stockOwnMiddlePhiDeriv = 0`
+(`stockOwnFoldQuad_eq_zero_iff_deriv_eq_zero`). A middle fold is a middle-regime fixed point
+(`stockOwnMiddleFixedPoint`) with vanishing middle derivative (`stockOwnMiddleFold`), equivalently
+a zero of the quadratic (`stockOwnMiddleFold_iff_quad`), and for a strict middle fixed point the
+derivative of `y ↦ stockOwnPhi ... y` vanishes at `x` exactly when the middle derivative vanishes
+(`hasDerivAt_stockOwnPhi_zero_iff_middleDeriv`).
 
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered

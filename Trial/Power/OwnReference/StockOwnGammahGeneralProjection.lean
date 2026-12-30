@@ -1,5 +1,6 @@
 import Trial.Power.OwnReference.StockOwnGeneralStrengthSlices
 import Trial.Power.OwnReference.StockOwnEtaGeneralProjection
+import Trial.Power.OwnReference.CompactExhaustion
 
 /-!
 # General-strength projection of the zero-`γh` component
@@ -30,6 +31,7 @@ open SafeAgents.StockChain.OwnFixedPoint.ParameterHomotopy
 open SafeAgents.StockChain.OwnFixedPoint.SoftComparison
 open SafeAgents.StockChain.OwnFixedPoint.NoDiscount
 open SafeAgents.AbstractParameterHomotopy
+open SafeAgents.StockChain.OwnFixedPoint.CompactExhaustion
 
 /-! ## The degenerate boundary `γh = 0` -/
 
@@ -240,5 +242,48 @@ theorem fst_connectedComponentIn_stockOwnSγhIcc_zero_of_general
     exact fst_connectedComponentIn_of_isCompact_of_monotone_of_endpoint_signs
       hT hyTmem.1 hyTmem.2 hScompact hbase hzero hofzero hgcont hg_mono
       hac hbd ha_neg hb_pos
+
+/-- The full own-reference fixed-point slice over nonnegative `γh`. -/
+def stockOwnSγhNonneg (β ζ γr η : ℝ) : Set (ℝ × ℝ) :=
+  {p | p.1 ∈ Set.Ici 0 ∧ p.2 ∈ Set.Icc (1 / 2 : ℝ) 1 ∧
+    stockOwnFixedPoint p.1 ζ γr η β p.2}
+
+/-- The zero-boundary midpoint belongs to every compact zero-based `γh` slice. -/
+theorem mem_stockOwnSγhIcc_zero_half (ζ γr η β : ℝ)
+    (hζ : 0 < ζ) (hη : 0 < η) (hγr : 0 ≤ γr) {T : ℝ} (hT : 0 ≤ T) :
+    (0, 1 / 2) ∈ stockOwnSγhIcc β ζ γr η 0 T := by
+  refine ⟨⟨le_rfl, hT⟩, by norm_num, ?_⟩
+  exact (stockOwnFixedPoint_zero_gammah_iff (β := β) (x := (1 / 2 : ℝ))
+    hζ hη hγr).2 rfl
+
+/-- A compact zero-based `γh` slice is contained in the full nonnegative slice. -/
+theorem stockOwnSγhIcc_subset_stockOwnSγhNonneg {β ζ γr η T : ℝ} :
+    stockOwnSγhIcc β ζ γr η 0 T ⊆ stockOwnSγhNonneg β ζ γr η := by
+  intro q hq
+  exact ⟨hq.1.1, hq.2.1, hq.2.2⟩
+
+/-- The zero-boundary component in the full nonnegative `γh` slice projects
+onto `[0,∞)`, at arbitrary strength. -/
+theorem fst_connectedComponentIn_stockOwnSγhNonneg_zero_of_general
+    (ζ γr η β : ℝ) (hζ : 0 < ζ) (hη : 0 < η) (hγr : 0 ≤ γr) (hβ : 0 ≤ β) :
+    Prod.fst '' connectedComponentIn (stockOwnSγhNonneg β ζ γr η) (0, 1 / 2) =
+      Set.Ici 0 := by
+  apply image_connectedComponentIn_eq_of_compact_exhaustion
+    (S := stockOwnSγhNonneg β ζ γr η)
+    (T := fun t : Set.Ici (0 : ℝ) => stockOwnSγhIcc β ζ γr η 0 t.1)
+    (p := (0, 1 / 2)) (f := Prod.fst) (A := Set.Ici 0)
+  · rintro r ⟨q, hq, rfl⟩
+    exact hq.1
+  · intro t
+    exact mem_stockOwnSγhIcc_zero_half ζ γr η β hζ hη hγr t.2
+  · intro t
+    exact stockOwnSγhIcc_subset_stockOwnSγhNonneg
+  · intro r hr
+    refine ⟨⟨r, hr⟩, ?_⟩
+    change r ∈ Prod.fst '' connectedComponentIn
+      (stockOwnSγhIcc β ζ γr η 0 r) (0, 1 / 2)
+    rw [fst_connectedComponentIn_stockOwnSγhIcc_zero_of_general
+      ζ γr η β hζ hη hγr hβ hr]
+    exact ⟨hr, le_rfl⟩
 
 end SafeAgents.StockChain.OwnFixedPoint.GeneralGammahStrengthProjection
