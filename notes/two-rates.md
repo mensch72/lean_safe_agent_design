@@ -351,8 +351,10 @@ What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/`.
    beats, `B_t ≥ 0` if something is used at date `t + 1` and `B_t ≤ 0` if something is used at
    `t` (`roundExchange_nonneg`, `roundExchange_nonpos`). So nothing is used at the first date only
    if `a + g a^(θ+1) ≥ 1` (`roundBan_first`), and where something is used at three successive
-   dates the counts fall by the factor `k = g^(1/(θ+1))` (`roundGeom_of_exchange`). That an
-   optimal plan exists, and the share as a limit, are not in Lean.
+   dates the counts fall by the factor `k = g^(1/(θ+1))` (`roundGeom_of_exchange`); both also in
+   the discount factors of the note (`roundBan_first_gamma`, `roundGeom_of_exchange_gamma`:
+   `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`, `V_(t+1) = γ_r^(ζ/(ζ+η)) V_t`). That an optimal plan exists, and
+   the share as a limit, are not in Lean.
 4. **[Lean, in part]** Choices during the wait: the first case (`choices_course_A_iff`) and, for
    `m a > 1`, the criterion `promiseSum_waitCount_bounded_iff` (`(m a)^θ g > 1`,
    `TwoRatesChoices.lean`). Goals that are states are not treated separately.

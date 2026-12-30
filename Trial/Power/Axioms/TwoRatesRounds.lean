@@ -25,7 +25,10 @@ So `a V_(t+1) ≤ V_t` and the total use `∑_{t < K} (V_t − a V_(t+1))` is at
 * **`roundBan_first`**: in a best plan that uses nothing at the first date (`V_0 = a V_1`) but
   something at the second, `1 ≤ a + g a^(θ + 1)`, that is `γ_h^ζ + γ_r γ_h^(ζ + η) ≥ 1`.
 * **`roundGeom_of_exchange`**: if a best plan uses something at the three dates `t − 1`, `t`,
-  `t + 1`, then `V_(t+1) = k V_t` with `k = g^(1/(θ + 1))`, that is `k = γ_r^(ζ/(ζ + η))`.
+  `t + 1`, then `V_(t+1) = k V_t` with `k = g^(1/(θ + 1))`.
+* **`roundBan_first_gamma`**, **`roundGeom_of_exchange_gamma`**: the same two results in the
+  discount factors of the note, `γ_h^ζ + γ_r γ_h^(ζ + η) ≥ 1` and
+  `V_(t+1) = γ_r^(ζ/(ζ + η)) V_t` (with `gammaH_pow_exponent`, `gammaR_pow_exponent`).
 -/
 
 namespace SafeAgents
@@ -755,6 +758,68 @@ theorem roundGeom_of_exchange {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
     rw [Real.mul_rpow hk0.le hVt.le, hkpow, hEq2]
   exact ((Real.rpow_left_inj hVt1.le (mul_nonneg hk0.le hVt.le)
     (by linarith : -(θ + 1) ≠ 0)).1 hmul.symm)
+
+
+/-- **`(γ_h^ζ)^(η/ζ + 1) = γ_h^(ζ + η)`**. -/
+theorem gammaH_pow_exponent {ζ η ωH : ℝ} (hζ : 0 < ζ) :
+    (gammaH ωH ^ ζ) ^ (η / ζ + 1) = gammaH ωH ^ (ζ + η) := by
+  have hpos : 0 < gammaH ωH := Real.exp_pos _
+  rw [← Real.rpow_mul hpos.le]
+  congr 1
+  field_simp [hζ.ne']
+  ring
+
+/-- **`γ_r^(1/(η/ζ + 1)) = γ_r^(ζ/(ζ + η))`** for `ζ > 0` and `η > 0`. -/
+theorem gammaR_pow_exponent {ζ η ωr : ℝ} (hζ : 0 < ζ) (hη : 0 < η) :
+    gammaR ωr ^ (1 / (η / ζ + 1)) = gammaR ωr ^ (ζ / (ζ + η)) := by
+  congr 1
+  have hζη : ζ + η ≠ 0 := by positivity
+  field_simp [hζ.ne', hζη]
+  ring
+
+/-- **The ban at the first date in the discount factors of the note**: in a best plan with
+`a = γ_h^ζ`, `g = γ_r` and `θ = η/ζ` that uses nothing at date `0` (`V_0 = γ_h^ζ V_1`) but
+something at date `1`, `γ_h^ζ + γ_r γ_h^(ζ + η) ≥ 1`. -/
+theorem roundBan_first_gamma {K : ℕ} {ζ η ωH ωr R : ℝ} {V : ℕ → ℝ}
+    (hζ : 0 < ζ) (hη : 0 < η) (hωH : 0 < ωH)
+    (hV : RoundPlan K (gammaH ωH ^ ζ) R V)
+    (hbest : ∀ W : ℕ → ℝ, RoundPlan K (gammaH ωH ^ ζ) R W →
+      roundLoss (gammaR ωr) (η / ζ) K V ≤ roundLoss (gammaR ωr) (η / ζ) K W)
+    (hK : 2 ≤ K) (hban : V 0 = gammaH ωH ^ ζ * V 1)
+    (huse : 0 < V 1 - gammaH ωH ^ ζ * V 2) :
+    1 ≤ gammaH ωH ^ ζ + gammaR ωr * gammaH ωH ^ (ζ + η) := by
+  have hγH0 : 0 < gammaH ωH := Real.exp_pos _
+  have hγH1 : gammaH ωH < 1 := by
+    rw [gammaH, Real.exp_lt_one_iff]; linarith
+  have hγR0 : 0 < gammaR ωr := Real.exp_pos _
+  have ha1 : gammaH ωH ^ ζ < 1 := Real.rpow_lt_one hγH0.le hγH1 hζ
+  have h := roundBan_first hV hbest (div_pos hη hζ)
+    (Real.rpow_pos_of_pos hγH0 _) ha1 hγR0 hK hban huse
+  have hexp : gammaR ωr * (gammaH ωH ^ ζ) ^ (η / ζ + 1) =
+      gammaR ωr * gammaH ωH ^ (ζ + η) := by
+    rw [gammaH_pow_exponent hζ]
+  rwa [hexp] at h
+
+/-- **The counts fall at the rate `k = γ_r^(ζ/(ζ + η))`**: in a best plan that uses something at
+the three dates `t − 1`, `t`, `t + 1`, `V_(t+1) = γ_r^(ζ/(ζ + η)) V_t`. -/
+theorem roundGeom_of_exchange_gamma {K : ℕ} {ζ η ωH ωr R : ℝ} {V : ℕ → ℝ}
+    (hζ : 0 < ζ) (hη : 0 < η) (hωH : 0 < ωH)
+    (hV : RoundPlan K (gammaH ωH ^ ζ) R V)
+    (hbest : ∀ W : ℕ → ℝ, RoundPlan K (gammaH ωH ^ ζ) R W →
+      roundLoss (gammaR ωr) (η / ζ) K V ≤ roundLoss (gammaR ωr) (η / ζ) K W)
+    {t : ℕ} (ht1 : 1 ≤ t) (htK : t + 1 < K)
+    (huse_prev : 0 < V (t - 1) - gammaH ωH ^ ζ * V t)
+    (huse : 0 < V t - gammaH ωH ^ ζ * V (t + 1))
+    (huse_next : 0 < V (t + 1) - gammaH ωH ^ ζ * V (t + 2)) :
+    V (t + 1) = gammaR ωr ^ (ζ / (ζ + η)) * V t := by
+  have hγH0 : 0 < gammaH ωH := Real.exp_pos _
+  have hγH1 : gammaH ωH < 1 := by
+    rw [gammaH, Real.exp_lt_one_iff]; linarith
+  have hγR0 : 0 < gammaR ωr := Real.exp_pos _
+  have ha1 : gammaH ωH ^ ζ < 1 := Real.rpow_lt_one hγH0.le hγH1 hζ
+  have h := roundGeom_of_exchange hV hbest (div_pos hη hζ)
+    (Real.rpow_pos_of_pos hγH0 _) ha1 hγR0 ht1 htK huse_prev huse huse_next
+  rwa [gammaR_pow_exponent hζ hη] at h
 
 end TwoRates
 
