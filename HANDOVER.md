@@ -30,8 +30,14 @@ at the moment, so fetch and merge before each batch.
   price of all later power.
 - **Axiom B, no waiting without end** (against hoarding). If waiting lowers a person's power now,
   the robot holds a small asset back for a bounded time only. This holds exactly if
-  **`γ_h^ζ ≥ γ_r`**. So exactly one of A and B holds. In the weaker form "the price of a promise
-  grows at most in proportion to the wait", A goes together with B exactly at `γ_r = γ_h^ζ`.
+  **`γ_h^ζ ≥ γ_r`**. If nothing else changes, exactly one of A and B holds. In the weaker form "the
+  price of a promise grows at most in proportion to the wait", A goes together with B exactly at
+  `γ_r = γ_h^ζ`. **Added at 10:22 UTC, after a question of the user:** this needs that people's
+  other power stands still and that B is asked for assets of every growth rate. If the count of
+  their other options grows at the rate `β` by itself, B asks only `ζω_H ≤ ω_r + (1+η/ζ)β`, and A
+  and B hold together for `ω_r < ζω_H ≤ ω_r + (1+η/ζ)β`. If B is asked only for assets whose options
+  grow at most at the rate `r̄`, both hold for `r̄ < ω_r < ζω_H`. No rates meet B for large assets
+  that are gone after one use (Sections 4 and 5 of the note).
 - **Axiom C(β), at most `β` bits are held back** (against hoarding, with a number). For a stock
   whose options are gone when they are used, the best plan leaves people
   `(1/ζ) log₂(1 + (ζ+η) ω_H/ω_r)` bits below what free use would give. So C(β) holds exactly if
@@ -45,16 +51,17 @@ at the moment, so fetch and merge before each batch.
   limit: the bits of C, and small assets that wait until they have grown. And a margin in A is
   cheap: let a promise count for the time `τ` at most, so `ζω_H = ω_r + 1/τ`; then each doubling of
   the robot's horizon `1/ω_r` costs less than `1/ζ` bits. So one can take `ω_r` from how far the
-  robot should look ahead and `τ` from how long a promise may count (say, a generation), and `ω_H`
-  follows.
+  robot should look ahead (with B for slow assets: less than `1/r̄`) and `τ` from how long a promise
+  may count (say, a generation), and `ω_H` follows.
 - **What no rates repair.** The best plan begins with a ban on all use (7 to 39 years in the
   examples of the note, with `1/ω_r = 100` years), because at the start nobody has counted on
   anything yet. This needs a change of the rule: an account of what people have counted on (Section
   9 of the note; on a mere wait it stays bounded exactly if A holds), or one more limit, on the loss
   of present power `P`.
 - **Next steps** (Section 10 of the note): (1) A and B for the metric of the main theorem, the sums
-  first; (2) A for waits of all laws (exactly if `ζω_H > ω_r` and `ζ ≥ 1`); (3) C in rounds; (4) the
-  account as a rule. Then a passage in the paper draft, beside the table of the free numbers.
+  first, B also with other options that grow and with a bound on the growth of the asset; (2) A for
+  waits of all laws (exactly if `ζω_H > ω_r` and `ζ ≥ 1`); (3) C in rounds; (4) the account as a
+  rule. Then a passage in the paper draft, beside the table of the free numbers.
 
 ## Resume here (29 December 2026, 09:05 UTC)
 

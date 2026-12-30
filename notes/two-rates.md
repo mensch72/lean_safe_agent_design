@@ -106,10 +106,51 @@ more than `K₀` stays is better for `V_L` than the release at once.
 * **[computed]** `ζ ω_H = 0.2`, `ω_r = 0.1`. For `r = 0.15` the best release is after 38, 52, 67,
   82, 98 stays if `ε` is `10⁻¹, …, 10⁻⁵`. For `r = 0.05` it is after 10 stays for all of them.
 
-## 5. Exactly one of the two holds
+**What B assumes about how an asset turns into power.** `R` is the growth of the *options* that the
+asset opens, not of its amount. So Axiom B does not depend on how an amount turns into options. Nor
+does it depend on the form of the robot's loss `c`: for a small `ε` only the slope of `c` counts,
+and it is the same at all moments of the wait. B does depend on two other assumptions: the asset is
+small beside the person's other options, and their number stays the same during the wait. **[by
+hand; numbers: `tools/rates/asset_variants.py`]**
 
-Axiom A asks `ζ ω_H > ω_r` and Axiom B `ζ ω_H ≤ ω_r`. So every choice of the rates has exactly one
-of the two faults.
+| What is changed | Axiom B then holds |
+|---|---|
+| The options grow like the power `α` of the amount. | exactly if `ζ ω_H ≤ ω_r`, as before; an amount that grows at the rate `r_x` counts with `r = α r_x` |
+| The asset stays open after its release, or its options level off. | exactly if `ζ ω_H ≤ ω_r`, as before |
+| B is asked only for assets whose options grow at most at the rate `r̄`. | exactly if `r̄ < ω_r` or `ζ ω_H ≤ ω_r` |
+| The count of the other options grows at the rate `β` by itself. | exactly if `ζ ω_H ≤ ω_r + (1 + η/ζ) β` |
+| The asset is large and is gone after one use. | never |
+| It is the person's only source of power and is used in portions. | always |
+
+* *Other options that grow.* The slope of `c` then falls at the rate `(1 + η/ζ) β`, so
+  `ω_r + (1 + η/ζ) β` takes the place of `ω_r` in the proof. This is the growth term of Ramsey's
+  formula for discounting. If the person's other power grows by `b` bits per unit of time, then
+  `β = ζ b ln 2`, and B asks `γ_h^ζ ≥ γ_r · 2^(−(ζ+η) b)`.
+* *Large assets.* An asset that opens `N` times as many options as the person has otherwise is best
+  released after about `θ ln N / (ω_r + θ (ζ ω_H − r))`, if `N` is large. This grows with `N` for
+  all rates. For `r = 0` it is `η ln 2 / (ω_r + η ω_H)` per bit: 46 years for `η = 2` and
+  `1/ω_r = 1/ω_H = 100` years.
+* *The only source.* A stock that grows at a rate `r < ζ ω_H` is opened after the time
+  `ln(1 + (ω_r + η ω_H)/(ζ ω_H − r)) / (ω_r + η ω_H)`, however large it is. Section 6 treats
+  `r = 0`.
+* **[computed]** `η = ζ`, `ζ ω_H = 0.2`, `ω_r = 0.1`, `r = 0.15`, and `ε = 10⁻¹, 10⁻³, 10⁻⁵, 10⁻⁷`.
+  The best release is after 38, 67, 98, 129 stays for `β = 0`, after 31, 60, 95, 130 for `β = 0.02`,
+  and after 27, 38, 39, 39 for `β = 0.03`. The limit is `β = 0.025`.
+
+## 5. Exactly one of the two holds, if nothing else changes
+
+Axiom A asks `ζ ω_H > ω_r` and Axiom B `ζ ω_H ≤ ω_r`. So in the test situation every choice of the
+rates has exactly one of the two faults. With two of the changes of Section 4 both axioms can hold
+together **[by hand]**:
+
+* *Other options that grow at the rate `β > 0`:* both hold if `ω_r < ζ ω_H ≤ ω_r + (1 + η/ζ) β`.
+  Axiom A asks no more than before, because more other options only make an early promise count for
+  less.
+* *B only for assets whose options grow at most at the rate `r̄`:* both hold exactly if
+  `r̄ < ω_r < ζ ω_H`, that is `γ_h^ζ < γ_r < e^(−r̄)`. So B then limits how far the robot may look
+  ahead: if options grow by at most 2 % a year, `1/ω_r` must be less than 50 years.
+
+In the test situation itself:
 
 * A′ and B hold together exactly if **`ζ ω_H = ω_r`, that is `γ_r = γ_h^ζ`**. Then all moments have
   the same say.
@@ -231,6 +272,8 @@ A simpler way is one more limit in the rule within limits, on the loss of the *p
    use at the first date follows in the same way.
 4. Choices during the wait, and the difference between goals that are states and courses of events.
 5. The rule of Section 9 on finite hierarchies: does binding still gain anything?
+6. The changes of Section 4: other options that grow at a rate `β`, a bound `r̄` on the growth of
+   the asset, and the ranges in which A and B then hold together.
 
 ## References
 
