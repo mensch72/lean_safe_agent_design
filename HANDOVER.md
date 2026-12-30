@@ -73,14 +73,19 @@ and crossing sequence are in `Trial/Power/Axioms/TwoRatesBanned.lean` (`roundMar
 the metric, not robot policies; the robot's rules decide step by step and never optimize.
 What the candidate rules themselves do on the stock is in
 `Trial/Power/Axioms/TwoRatesPolicy.lean` (`obey_pos`: the soft rule `Proposal.Obeys` gives every
-menu action a positive probability and so never bans; `obey_odds`, `obey_lt_one`; `roundL` =
-`−logb 2 (roundLoss)`, the long-term power of a plan in bits, `roundL_le_iff`,
-`roundCandV_roundL`, `roundBanV2_roundL`; the two-round choice point `twoRoundChoice` with
-`twoRoundChoice_net_sub`, `twoRoundChoice_odds`, `twoRoundChoice_ban_le`, `twoRoundChoice_use_le`),
+menu action a positive probability and so never bans; `obey_odds`, `obey_lt_one`,
+`obey_power_pref`: with the other parts of the score equal the rule never prefers the lower
+long-term power; `roundL` = `−logb 2 (roundLoss)`, the long-term power of a plan in bits,
+`roundL_le_iff`, `roundCandV_roundL`, `roundBanV2_roundL`; `roundTailL`,
+`roundTailL_shiftUse_lt`: shifting use to date 0 lowers the power from date 1 on; the two-round
+choice point `twoRoundChoice` with `twoRoundChoice_net_sub`, `twoRoundChoice_odds`,
+`twoRoundChoice_ban_le`, `twoRoundChoice_use_le`),
 `Trial/Power/Axioms/TwoRatesChoice.lean` (`roundTwoV a R x`: a two-round plan using `x` at date 0,
 feasible, closed-form loss `roundLoss_roundTwoV`; `roundChoice`, `roundSoftPolicy`,
-`roundChoice_law_use_expanded`, the strictly mixed probabilities, worked numbers `workedPar`,
-`worked_ban_contrast`, `worked_noBan_contrast`) and `Trial/Power/Axioms/TwoRatesMetric.lean`
+`roundChoice_law_use_expanded`, the strictly mixed probabilities, `roundCandV_two_eq_roundTwoV`,
+`roundSoftPolicy_odds` at the soft-maximum reference, `roundSoftPolicy_ban_le`,
+`roundSoftPolicy_noBan_le`; worked numbers `workedPar`, `worked_ban_contrast`,
+`worked_noBan_contrast`) and `Trial/Power/Axioms/TwoRatesMetric.lean`
 (`twoRatesCount`, `twoRates_presentCost`, `paperLP_eq_neg_logb_discSum_of_restLaw_pure`: the
 paper's `paperLP` on a pure trajectory is `roundL` for `ξ = 1/ζ`, `ρ = 1`). Numbers:
 `tools/rates/rule_on_stock.py`; `notes/two-rates.md` Section 11. An independent audit of these
