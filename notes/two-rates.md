@@ -850,6 +850,35 @@ own-reference equation itself: `switch_steer_fst_connectedComponentIn_graph` —
 component of the bounded fixed-point set of the scalar steerability equation through
 `(0, 1/2)` has strength projection exactly `[0, ∞)`.
 
+**Steerability, continued** [Lean]. `SwitchOwnMirror.lean` (namespaces `…SwitchOwnTopological`
+and `…Constrained.SwitchOwn`): the mirror statement — if `delta ≥ 0` on `[0,1]` and antitone on
+`[0, 1/2]`, the connected component of the lower fixed-point graph through `(0, 1/2)` projects
+onto `[0, ∞)` (`fst_connectedComponentIn_lowerGraph`, transported by `(b,x) ↦ (b, 1−x)` from the
+upper theorem; `le_half_of_fixedPoint`), with an example `delta = 1 − x` and the concrete
+`reverseChangeStop` case (`reverseChangeStop_fst_connectedComponentIn_lowerGraph`).
+`SwitchSteerOwnLimits.lean`: as `b → ∞` the scalar policy tends to `1` where the shortfall is
+positive and to `1/2` where it vanishes (`tendsto_scalarNext_atTop_of_pos`,
+`tendsto_scalarNext_atTop_of_eq_zero`); the least and greatest fixed points have explicit
+limits (`tendsto_leastTotal_atTop_of_half_pos`, `tendsto_greatestTotal_atTop_of_half_pos`,
+`tendsto_leastTotal_atTop_of_one_eq_zero`, `tendsto_leastTotal_atTop_of_kappa_pos`,
+`tendsto_greatestTotal_atTop_of_kappa_pos`, `tendsto_leastTotal_atTop_zero_kappa`); the
+shortfall is strictly monotone in `x` for `κ > 0` (`scalarShortfall_strictMonoOn`);
+comparative statics: the extreme fixed points are antitone in the floor `ε`
+(`least_antitone_floor`, `greatest_antitone_floor`) and monotone in `κ` (`least_mono_kappa`,
+`greatest_mono_kappa`); and one-sided continuity in `b` (`continuousWithinAt_leastTotal_left`,
+`continuousWithinAt_greatestTotal_right`). `SwitchOwnDynamics.lean` (namespace
+`SafeAgents.SwitchOwnDynamics`): the iterates from `1/2` and from `1` converge to the least and
+greatest fixed points (`iterHalf_tendsto`, `iterOne_tendsto`, `leastFixed_fixedPoint`,
+`greatestFixed_fixedPoint`); every fixed point dominates the iterates from `1/2` and is
+dominated by those from `1`; every orbit from `[1/2, 1]` converges to a fixed point between
+them (`iterFrom_tendsto_of_le`, `iterFrom_tendsto_of_ge`).
+
+**The constrained family `Par`: Boltzmann form and weight** [Lean]. `ParHomotopy.lean`
+(namespace `SafeAgents.Constrained.ParHomotopy`): the family rule is the Boltzmann law of the
+net scores (`law_eq_boltz`), with `law_eq_one_div`, odds `exp (net a − net b)` (`law_odds`),
+and the assistance weight `P.weight` is nondecreasing in the reference for positive band and
+strictly increasing on `[crit, crit + band]` (`weight_monotone`, `weight_strictMonoOn`).
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`

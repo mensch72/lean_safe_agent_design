@@ -200,6 +200,12 @@ saddle-node instance;
 `fst_connectedComponentIn_graph_example`;
 `SwitchSteerBranch.lean`: `delta_changeStop_eq`, `next_changeStop_eq`,
 `fixedPoint_changeStop_iff`, `switch_steer_fst_connectedComponentIn_graph`;
+`SwitchOwnMirror.lean`: `fst_connectedComponentIn_lowerGraph`,
+`reverseChangeStop_fst_connectedComponentIn_lowerGraph`; `SwitchSteerOwnLimits.lean`:
+`tendsto_leastTotal_atTop_of_half_pos`, `least_antitone_floor`, `least_mono_kappa`,
+`continuousWithinAt_leastTotal_left`; `SwitchOwnDynamics.lean`: `iterHalf_tendsto`,
+`iterOne_tendsto`, `iterFrom_tendsto_of_le`, `iterFrom_tendsto_of_ge`; `ParHomotopy.lean`:
+`law_eq_boltz`, `law_odds`, `weight_monotone`, `weight_strictMonoOn`;
 `TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,
