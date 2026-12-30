@@ -1070,6 +1070,16 @@ stockLogistic (β (ℓ_hold − ℓ_use))` (`stockOwnFixedPoint_mem_zeroStrength
 strengths tends to `1/2` from the right with a uniform distance bound
 (`tendsto_zero_of_fixedPoint_selection_of_pos`), in particular the least and the greatest fixed
 points (`tendsto_stockOwnLeast_zero_right`, `tendsto_stockOwnGreatest_zero_right`).
+**Boundary regimes of the multiplicity count** [Lean]. `StockOwnTotalBoundary.lean` (namespace
+`…OwnFixedPoint.TotalBoundary`): a fixed point whose own reference is at most the use continuation
+power is exactly `1/2` (`eq_half_of_stockOwnFixedPoint_of_ref_le_use`), and a fixed point whose
+reference is at least the hold continuation power is exactly the soft benchmark
+(`eq_stockSoftBenchmark_of_stockOwnFixedPoint_of_hold_le_ref`), including the boundary cases
+`r = ℓ_use` and `r = ℓ_hold`. Consequently a fixed point with an earlier fixed point cannot lie in
+the non-strict low regime (`use_lt_ref_of_stockOwnFixedPoint_of_lt_of_stockOwnFixedPoint`) and one
+with a later fixed point cannot lie in the non-strict high regime
+(`ref_lt_hold_of_stockOwnFixedPoint_of_lt_of_stockOwnFixedPoint`); the middle-regime derivative is
+positive where its quadratic is positive (`stockOwnMiddlePhiDeriv_pos_of_quadratic_pos`).
 
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
